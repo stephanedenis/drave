@@ -5286,3 +5286,189 @@ JSON corrigé
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\np='docs/pilotage/en-cours.md'; s=open(p).read()\ni=s.index('- **A5 — indices sémantiques, 27B**'); j=s.index('\\n',i)\nnew=(\"- **A5 — indices sémantiques, 27B** (22/11) : la liste afférente est une empreinte de sen … [1904 caractères tronqués]`
+
+  ```
+en-cours · 1650 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-155]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-155", "timeout_ms": 240000, "wait": true}`
+
+  ```
+e894ab02 A5 — LA MÉTRIQUE NON BIAISÉE DIVISE LE SIGNAL SÉMANTIQUE PAR CINQ : 12 % DES CONCEPTS ONT UNE TRADUCTION DANS LE TOP-10 (0 % AU HASARD) ET 4,9 % DE RAPPEL MORPHOLOGIQUE (0 %), PAS LES « CINQ SONDES SUR SIX »
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Dernière mesure : la quantification à colonnes normalisées
+
+- **bash** `{"command": "cd /tmp && timeout 900 python3 - <<'PY'\nimport numpy as np\nCACHE='/tmp/sft_cache/'\ndef tern(X,seuil=0.5,G=128):\n    n_out,n_in=X.shape; Z=X.reshape(n_out,-1,G); m=np.abs(Z).mean(2,keepdims=True)\n    t=np.where(np.abs(Z)>seuil*m,np.sign(Z),0.0); d=(t*Z).sum(2)/((t*t).sum(2)+1e-12)\n … [982 caractères tronqués]`
+
+  ```
+up_proj L31 (17408, 5120)  erreur libre=0.4610  erreur colonnes normalisées=0.4589  (-0.4 %)   CV des normes de colonnes=0.080
+lm_head     (20000, 5120)  erreur libre=0.4485  erreur colonnes normalisées=0.4454  (-0.7 %)   CV des normes de colonnes=0.070
+  ```
+
+### 🤖 Assistant
+
+⏵ État final du dépôt et bilan de la session autonome
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --porcelain | head -10; echo \"=== commits de la session ===\"; git log --oneline --since=\"2026-11-22 09:40\" | head -8; echo \"=== GPU ===\"; nvidia-smi --query-gpu=index,memory.used --format=csv,noheader", "description" … [34 caractères tronqués]`
+
+  ```
+=== commits de la session ===
+e894ab02 A5 — LA MÉTRIQUE NON BIAISÉE DIVISE LE SIGNAL SÉMANTIQUE PAR CINQ : 12 % DES CONCEPTS ONT UNE TRADUCTION DANS LE TOP-10 (0 % AU HASARD) ET 4,9 % DE RAPPEL MORPHOLOGIQUE (0 %), PAS LES « CINQ SONDES SUR SIX »
+d6c035fc A5 — LA LISTE AFFÉRENTE EST UNE EMPREINTE DE SENS (« Paris » RAMÈNE SES TRADUCTIONS, « walking » SA MORPHOLOGIE ; JACCARD 0,10-0,21 CONTRE 0,031) MAIS ELLE NE COMPACTE RIEN, ET LA TÊTE N'A PAS LES CANAUX DU CORPS (r ≈ 0,00 CONTRE 0,90-0,97 ENTRE COUCHES)
+cb243843 DIRECTIVES — LA NUIT SE PRÉPARE EN REMISÉE ET S'EXÉCUTE EN LOCAL : LA RÈGLE 12, PLANS-TARIF ET CONTINUITÉ PORTENT LE CYCLE ; L'AGENT LANCE, VÉRIFIE, N'EXPLORE PAS
+3db1ee1e A5 — LES COUCHES DU MILIEU NE SONT PAS MOINS DIFFUSES (FENÊTRE IDENTIQUE À B=32 ET B=128 SUR 0/15/23/31/39/47/63) ; SEULE LA DERNIÈRE DIFFÈRE : RANG 77 % CONTRE 86-89 %, LIGNES 3,82× CONTRE 1,26-1,64
+331e2c94 A5 — LA LOCALITÉ EST NULLE AUSSI SUR LES COUCHES 3, 4, 31 ET 63 : 0,102-0,112 / 0,254-0,266 / 0,505-0,519 CONTRE 0,10 / 0,25 / 0,50 ATTENDU SANS LOCALITÉ ; DÉCILE 0,442-0,472 CONTRE 0,439 GAUSSIEN
+e0870191 A5 — LA LOCALITÉ DES POIDS EST NULLE SUR LE 27B (DROITE 45° AU BF16 COMME AU TERNAIRE) ; LE S
+… [413 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan des trois heures autonomes
+
+Trois heures tenues, quatre commits (`3db1ee1e`, `d6c035fc`, `e894ab02`), dépôt propre, GPU libre, contrôles verts (`verifie_en_cours`, `revue_documentation`).
+
+## Ce que j'ai mesuré
+
+**1. Les couches du milieu** (ta question précédente, `3db1ee1e`) — non, elles ne sont pas moins diffuses : la courbe de fenêtre est identique partout, y compris à la granularité de 32 origines. Seule la **dernière** couche sort du rang : rang 90 % à **77 %** contre 86-89 %, lignes à **3,82×** la médiane contre 1,26-1,64. La spécialisation cognitive du milieu, si elle existe, est dans les activations, pas dans l'ordre ni la géométrie des poids.
+
+**2. La relation inversée sur la dernière couche** (`d6c035fc`) — et là, pour la première fois, **la structure existe** :
+
+| mesure | valeur |
+|---|---|
+| dim la plus afférente (3 994) | dans **79 %** des 248 320 listes, norme de colonne **4,8×** |
+| hubs (>15 % des listes) | **18** dimensions ; médiane **6 hubs** par neurone |
+| dims lues par <5 % des neurones | **5 067 / 5 120** |
+| présence ↔ norme de colonne | **r = 0,937** |
+| Jaccard des listes | **0,031** contre 0,010 uniforme ; **0,10-0,21** pour les paires apparentées |
+| spectre des colonnes | 15 axes au-dessus du bruit (bord 4,00, λ₁ 40,4) mais **2 %** de la trace |
+
+**3. Le sens dans les listes** — et la correction qui va avec (`e894ab02`). Les sondes choisies montraient « Paris » → 巴黎, Parigi, باريس ; à l'aveugle, le signal tombe : **12 %** des concepts ont une traduction dans leur top-10 (0 % au hasard), **4,9 %** de rappel morphologique (0 %). Réel, mais faible — et le top-10 est surtout occupé par les variantes de surface du même mot.
+
+**4. Ce que la rotation détruit** — exactement la structure des canaux : CV des normes de colonnes **0,1175 → 0,0215**, max/médiane **4,80 → 1,12**. Et pas d'espace d'indices global : les couches 15-47 partagent leur profil (**r = 0,90 à 0,97**), la **tête n'a pas les canaux du corps** (**r = +0,009**).
+
+**5. Dernière mesure, non écrite** : la quantification à **colonnes normalisées** (profil replié dans l'activation, 10 Kio par matrice) donne **−0,4 %** d'erreur sur `up_proj` L31 et **−0,7 %** sur `lm_head` (20 000 lignes) — petit, mais gratuit, et surtout **elle préserve le profil** que le format actuel efface.
+
+## Ce que ça dit de ton idée d'indices signifiants
+
+Elle est **juste pour la lecture, pas pour la compaction**. La liste afférente est une empreinte : on peut indexer, retrouver, regrouper les neurones par leur empreinte (et c'est un outil d'observabilité réel). Mais elle ne donne **ni communautés** (composante géante de 878 jetons au seuil 0,12 — la similarité chaîne au lieu de grouper), **ni fenêtres partageables** (10-21 % de recouvrement entre apparentés), **ni espace global** (la tête a ses propres canaux). Les octets, eux, se gagnent ailleurs : le **seuil ternaire** (−9 à −13 % à erreur égale) et, marginalement, la normalisation des colonnes.
+
+## État et suite
+
+Le fichier (`IA/modeles/bonsai/`), l'arbre amont qui le fait tourner (`IA/src/llama-upstream`, SM 7.5, `-Xcompiler -U_GNU_SOURCE`) et la référence **PPL 4,7165 ± 0,177** sont en place ; les données de travail sont dans `/tmp/sft_cache/` (elles survivront à la session tant que `/tmp` tient).
+
+Prochaines actions, dans l'ordre de valeur : (1) l'**écrivain GGUF** et la PPL du seuil 0,75 — c'est la seule mesure qui transforme les −9 à −13 % en gain réel ; (2) la quantification à colonnes normalisées à l'échelle du modèle, PPL contre la même référence ; (3) la **densité d'activation par couche** — la mesure que le GPU rendra rapide, et celle qui décidera du régime événementiel par étage.
+
+
+## Tour 13
+
+### 👤 Utilisateur
+
+fais la même approche sur les autres couches. fais l'exercice en liste afférentes et listes efférentes affin de voir aussi les groupements dans tous les axes
+
+### 🤖 Assistant
+
+⏵ Listes efférentes de la tête : que pousse chaque dimension ?
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 1200 python3 - <<'PY'\nimport sys, numpy as np\nsys.path.insert(0,'src'); from gguf_min import GGUF\ng=GGUF('/home/stephane/IA/modeles/bonsai/Ternary-Bonsai-2-27B-Q2_0.gguf'); toks=g.meta['tokenizer.ggml.tokens']\ndef beau(t) … [831 caractères tronqués]`
+
+  ```
+=== listes EFFÉRENTES de la tête : les jetons qu'une dimension pousse le plus (top-8 par |w|) ===
+  hub       dim   56 -> æĺ¯ä½ķåĲ«ä¹ī · è¿½ç©¶åħ¶çĽ¸ · ä¸įåºĶæ±Ĥ · åĴĮåħ¶å®ĥéĹ® · æĥ³çŁ¥éģĵçļĦ · ç¸½çĽ£ · äººçľĭè¿ĩ · å£°æĺİèĢħ
+  hub       dim  220 -> ĠãĤ¹ãĥĿãĥ³ãĤ · Ġpergun · ĠPENDAHUL · ĠÐŁÑĢÐ¾Ð¸ÑģÑ · Ġmelh · Ġassisti · Ġtraspar · Ġristr
+  hub       dim  505 -> ĠPergun · Ġsalvagu · ĠSesso · ĠPÃºbl · ĠxÃŃc · ĠSvil · ĠTÃ©cn · ĠIncluÃŃdos
+  hub       dim  663 -> æĤ´ · ÙĨÙģ · Ware · ä¸ĢæĽ² · è¢ħ · ĠíĶĮë¡ľ · waan · å§ĭèĩ³
+  hub       dim 1236 -> ÑģÑĤÑĢÐµÐ±Ð¾ · ÑģÐ¿Ð¾Ð»Ð½Ð¸ · Ð´ÑĮÐ¼Ð¸ · ĠÐĴÑģÑĤÑĢÐµ · ĠÐŁÐ¾ÑģÐºÐ¾ · ÑģÐ¾Ð²ÐµÑģÑĤ · ĠãĤ¹ãĥĿãĥ³ãĤ · ĠUIAlert
+  hub       dim 2205 -> pera · colas · haber · OfClass · .Lines · .walk · kamer · tual
+  au hasard dim 1528 -> è¿Ļæĸ¹éĿ¢ · èĢĮè¿Ļç§į · Ð²ÑĮÑİ · ä»İä¸ļèµĦæł¼ · anaman · æ¢³çĲĨ · çľĭä½ł · .dev
+  au hasard dim 4285 -> æĭĿ · ASET · èĻŀ · ãģªãĤĬãģ« · é¼İ · ì£¼ìĭľë©´ · Aws · Ġifndef
+  au hasard dim  559 -> Ġhyd · åķ · Ġlyk · adge · hyd · elh · ovel · ebak
+  au hasard dim 1338 -> Ġappunto · æĸ°åĬłåĿ¡ · äº¦çĦ¶ · ä¼ĹæīĢåĳ¨çŁ¥ · Ġë§Īì°¬ê°Ģì§ · ĠeikÃ¤ · Ġsimilarly · å·įå³¨
+  ```
+
+### 🤖 Assistant
+
+⏵ Les deux axes sur quatre matrices : afférent contre efférent
+
+- **bash** `{"command": "cd /tmp && timeout 1800 python3 - <<'PY'\nimport json,sys,os,numpy as np,time\nsys.path.insert(0,'/tmp'); from sft import tensor\nCACHE='/tmp/sft_cache/'; wmap=json.load(open('/tmp/qwen_index.json'))['weight_map']\ndef charge(n):\n    p=os.path.join(CACHE,n.replace('.','_')+'.npy')\n    … [2780 caractères tronqués]`
+
+  ```
+matrice    axe        forme           hubs  CV freq  max prés  Jaccard    nul  dans/bloc    hors
+  chargé qkv L0 (10240, 5120) (0.21 Go)
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 41, in <module>
+TypeError: stats() missing 1 required positional argument: 'N_AUTRE'
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /tmp && timeout 1800 python3 - <<'PY'\nimport json,sys,os,numpy as np\nsys.path.insert(0,'/tmp'); from sft import tensor\nCACHE='/tmp/sft_cache/'; wmap=json.load(open('/tmp/qwen_index.json'))['weight_map']\ndef charge(n):\n    p=os.path.join(CACHE,n.replace('.','_')+'.npy')\n    if o … [2120 caractères tronqués]`
+
+  ```
+matrice   axe       forme           hubs     CV     max  Jaccard    nul    dans    hors
+qkv L0    afférent  (10240, 5120)      0   0.29    3.9%   0.0051 0.0101  0.0081  0.0050
+qkv L0    efférent  (10240, 5120)     40   4.46   52.0%   0.0587 0.0050  0.0932  0.0577
+qkv L32   afférent  (10240, 5120)      0   0.47    4.8%   0.0058 0.0101  0.0036  0.0058
+qkv L32   efférent  (10240, 5120)      0   0.77    7.0%   0.0037 0.0050  0.0036  0.0037
+q L3      afférent  (12288, 5120)      1   0.72   15.6%   0.0082 0.0101  0.0269  0.0081
+q L3      efférent  (12288, 5120)      0   1.47   13.5%   0.0064 0.0042  0.0052  0.0064
+up L31    afférent  (17408, 5120)      0   0.41    4.9%   0.0061 0.0101  0.0063  0.0060
+up L31    efférent  (17408, 5120)      0   0.77    3.8%   0.0022 0.0029  0.0020  0.0022
+  ```
+
+### 🤖 Assistant
+
+⏵ Structure de la couche 0 : contrôle par blocs aléatoires
+
+- **bash** `{"command": "cd /tmp && timeout 1200 python3 - <<'PY'\nimport numpy as np, os\nCACHE='/tmp/sft_cache/'\nW=np.load(CACHE+'model_language_model_layers_0_linear_attn_in_proj_qkv_weight.npy', mmap_mode='r')\nW=np.array(W,dtype=np.float32); n_out,n_in=W.shape\nk=51\nT=np.empty((n_in,k),dtype=np.int32)\nf … [1612 caractères tronqués]`
+
+  ```
+hubs efférents : 40 -> [4209, 4465, 4518, 4691, 4774, 4874, 5009, 5021, 5078, 5130, 5353, 5406, 5609, 5682, 5765, 5938, 6091, 6100, 6192, 6356] ...
+présence max 52.0% ; la moitié des hubs : 33.7%
+blocs de 128 contigus      : dans=0.0608 hors=0.0596  rapport=1.02
+blocs de 256 contigus      : dans=0.0581 hors=0.0597  rapport=0.97
+blocs de 128 ALÉATOIRES    : dans=0.0646 hors=0.0595  rapport=1.09
+écarts entre hubs consécutifs : médiane=127 (attendu au hasard 256)
+hubs dans les 2048 premières sorties (les têtes q) : 0 ; entre 2048 et 4096 (k) : 0 ; au-delà (v) : 40
+  ```
+
+### 🤖 Assistant
+
+⏵ Les hubs efférents sont-ils un par tête v ?
+
+- **bash** `{"command": "cd /tmp && timeout 600 python3 - <<'PY'\nimport numpy as np\nCACHE='/tmp/sft_cache/'\nW=np.array(np.load(CACHE+'model_language_model_layers_0_linear_attn_in_proj_qkv_weight.npy', mmap_mode='r'),dtype=np.float32)\nn_out,n_in=W.shape; k=51\nT=np.empty((n_in,k),dtype=np.int32)\nfor j in ra … [723 caractères tronqués]`
+
+  ```
+hubs (rang dans la plage v) : [113, 369, 422, 595, 678, 778, 913, 925, 982, 1034, 1257, 1310, 1513, 1586, 1669, 1842, 1995, 2004, 2096, 2260, 2626, 2747, 2886, 3003, 3137, 3266, 3393, 3573, 3685, 3812, 3829, 4235, 4462, 4491, 5056, 5174, 5312, 5407, 5542, 5663]
+têtes v concernées : [0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 33, 34, 35, 39, 40, 41, 42, 43, 44]
+offsets dans la tête : [5, 10, 11, 17, 29, 30, 31, 38, 48, 50, 54, 59, 64, 65, 66, 70, 75, 83, 84, 86, 100, 101, 105, 110, 113, 117]
+nb de têtes v distinctes : 36 sur 48
+présence max par tête v : médiane=31.9% min=4.1% max=52.0%
+  ```
+
+### 🤖 Assistant
+
+⏵ Écrire la section des deux axes et commiter
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\np='reports/rapport-indices-semantiques-27b.md'; s=open(p).read()\nsec = \"\"\"\n### 2.7 Les deux axes, couche par couche : la structure est précoce, efférente et dans la valeur\n\nMême exercice dans les deux sens —  … [4548 caractères tronqués]`
+
+  ```
+fiche étendue
+JSON étendu
+  en-cours · 1660 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · puce > 80 mots : **A5 — indices sémantiques, 27B** (22/11) : la liste afféren
+  revue de documentation · 838 fiche(s) · 1152 JSON · 131 doc(s) · 91 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\np='docs/pilotage/en-cours.md'; s=open(p).read()\ni=s.index('- **A5 — indices sémantiques, 27B**'); j=s.index('\\n',i)\nnew=(\"- **A5 — indices sémantiques, 27B** (22/11) : la liste afférente est une empreinte de sen … [2168 caractères tronqués]`

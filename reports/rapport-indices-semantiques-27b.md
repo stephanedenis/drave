@@ -108,6 +108,39 @@ La Hadamard du format ternaire a **aplati les canaux massifs** (facteur 5,5 en C
 valeurs aberrantes pour rendre la ternarisation uniforme — et c'est pourquoi le fichier livré ne porte plus cette
 structure.
 
+### 2.7 Les deux axes, couche par couche : la structure est précoce, efférente et dans la valeur
+
+Même exercice dans les deux sens — liste **afférente** (par neurone de sortie, ses entrées triées) et liste
+**efférente** (par dimension d'entrée, les sorties qu'elle alimente) — sur quatre matrices :
+
+| matrice | axe | hubs | CV des fréquences | présence max | Jaccard | nul |
+|---|---|---:|---:|---:|---:|---:|
+| `attn_qkv` couche 0 (10 240 × 5 120) | afférent | 0 | 0,29 | 3,9 % | 0,0051 | 0,0101 |
+| | **efférent** | **40** | **4,46** | **52,0 %** | **0,0587** | **0,0050** |
+| `attn_qkv` couche 32 (10 240 × 5 120) | afférent | 0 | 0,47 | 4,8 % | 0,0058 | 0,0101 |
+| | efférent | 0 | 0,77 | 7,0 % | 0,0037 | 0,0050 |
+| `q_proj` couche 3 (12 288 × 5 120) | afférent | 1 | 0,72 | 15,6 % | 0,0082 | 0,0101 |
+| | efférent | 0 | 1,47 | 13,5 % | 0,0064 | 0,0042 |
+| `up_proj` couche 31 (17 408 × 5 120) | afférent | 0 | 0,41 | 4,9 % | 0,0061 | 0,0101 |
+| | efférent | 0 | 0,77 | 3,8 % | 0,0022 | 0,0029 |
+
+Un seul axe est franchement structuré : **l'efférent de la couche 0**, avec 12× le nul. Et sa géométrie est précise :
+
+- les **40 hubs sont tous dans la plage `v`** (indices ≥ 4 096, soit les 48 têtes de valeur) — **aucun** dans `q` ni
+  dans `k` ;
+- ils couvrent **36 des 48 têtes v** ; par tête, un neurone de sortie est alimenté par **31,9 %** des 5 120
+  dimensions d'entrée (médiane ; max 52,0 %) ;
+- les autres matrices n'ont **aucun hub** et leur Jaccard est au niveau du nul, voire en dessous.
+
+Le groupement par blocs d'entrée, lui, ne résiste pas au contrôle : avec un échantillonnage propre, les blocs de 128
+contigus donnent un rapport **1,02** (et des blocs **aléatoires** 1,09) — le 0,0932/0,0577 de la première passe était
+un artefact d'échantillon.
+
+**Lecture** : la structure n'est ni au milieu, ni dans le FFN, ni bilatérale. Elle est **précoce** (couche 0, la plus
+proche des jetons), **efférente** (ce sont des sorties qui sont massivement lues, pas des entrées) et **dans la voie
+de la valeur**. Pour Drave, cela veut dire un régime par matrice : à la couche 0, 40 destinations « hub » à lire
+densément (une par tête v), le reste en queue ; ailleurs, pas de hub à traiter.
+
 ## 3. Le dispositif
 
 - **Modèle de base** : `Qwen/Qwen3.8-27B` bf16, `lm_head` (248 320 × 5 120, 2,5 Go) et `mlp.up_proj` des couches 0,
@@ -152,7 +185,8 @@ corps.
 Pour Drave, cela sépare deux usages qui étaient confondus :
 
 1. **l'index sémantique** (l'empreinte de 51 afférences) est un **outil de lecture** : il rend le modèle navigable,
-   il ne réduit pas les octets ;
+   il ne réduit pas les octets ; et la seule structure franche trouvée est l'**efférent de la couche 0** (40 hubs
+   dans la voie `v`), pas les listes afférentes ;
 2. **la compaction** (format, fenêtres, listes) reste bornée par la droite 45° et le seuil ternaire — c'est là que se
    trouve le gain d'octets, et il est ailleurs.
 

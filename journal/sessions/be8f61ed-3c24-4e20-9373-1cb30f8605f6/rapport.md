@@ -7,14 +7,14 @@
 | Identifiant | `be8f61ed-3c24-4e20-9373-1cb30f8605f6` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:43 |
-| Durée | 6.6 h |
-| Tours | 12 |
-| Messages | 204 |
-| Appels d'outils | 200 |
+| Durée | 7.4 h |
+| Tours | 13 |
+| Messages | 216 |
+| Appels d'outils | 210 |
 | Fichiers touchés | 6 |
-| Commandes | 155 |
+| Commandes | 164 |
 | Sous-agents | 0 |
-| Commits | 6 |
+| Commits | 7 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -42,6 +42,8 @@
 **Tour 11** — revenons aux bases. prenons la dernière couche en relation inversée. C'est à dire que pour chaque neuronne on construit une liste triée par poid des connexions afférentes et on analyse les localités relatives entre les listes pour voir les sous-ensembles
 
 **Tour 12** — l'idée est justement de remplacer les indices actuels (qui n'ont pas de sens puisque ensemencés aléatoirement, donc sans lien avec les données qu'ils portent) par des indices dont la séquence aurait plus de sens. On doit donc faire les vercteurs relatifs et correler les listes triées par poids afin d'arriver à des matrices multidimentionelles dont les indices ont du sens
+
+**Tour 13** — fais la même approche sur les autres couches. fais l'exercice en liste afférentes et listes efférentes affin de voir aussi les groupements dans tous les axes
 
 ## 2. Déroulé, étape par étape
 
@@ -549,7 +551,7 @@ La Hadamard a **aplati les canaux massifs** d'un facteur 5,5 en CV — c'est exa
 
 ### Tour 12 — l'idée est justement de remplacer les indices actuels (qui n'ont pas de sens puisque ensemencés aléatoirement, donc sans … [253 caractères tronqués]
 
-*22 appels d'outils.* Actions notables :
+*24 appels d'outils.* Actions notables :
 
 - bash — Spectre des corrélations entre dimensions d'entrée
 - job_output
@@ -565,11 +567,56 @@ La Hadamard a **aplati les canaux massifs** d'un facteur 5,5 en CV — c'est exa
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/indices-semantiques-27b.json`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-indices-semantiques-27b.md`
 - bash — Mettre l'état à jour et vérifier
-- … et 5 autres
+- … et 7 autres
 
 **Synthèse produite :**
 
-⏵ Correction : les six sondes étaient sélectionnées — la métrique non biaisée
+⏵ Bilan des trois heures autonomes
+
+Trois heures tenues, quatre commits (`3db1ee1e`, `d6c035fc`, `e894ab02`), dépôt propre, GPU libre, contrôles verts (`verifie_en_cours`, `revue_documentation`).
+
+\## Ce que j'ai mesuré
+
+**1. Les couches du milieu** (ta question précédente, `3db1ee1e`) — non, elles ne sont pas moins diffuses : la courbe de fenêtre est identique partout, y compris à la granularité de 32 origines. Seule la **dernière** couche sort du rang : rang 90 % à **77 %** contre 86-89 %, lignes à **3,82×** la médiane contre 1,26-1,64. La spécialisation cognitive du milieu, si elle existe, est dans les activations, pas dans l'ordre ni la géométrie des poids.
+
+**2. La relation inversée sur la dernière couche** (`d6c035fc`) — et là, pour la première fois, **la structure existe** :
+
+| mesure | valeur |
+|---|---|
+| dim la plus afférente (3 994) | dans **79 %** des 248 320 listes, norme de colonne **4,8×** |
+| hubs (>15 % des listes) | **18** dimensions ; médiane **6 hubs** par neurone |
+| dims lues par <5 % des neurones | **5 067 / 5 120** |
+| présence ↔ norme de colonne | **r = 0,937** |
+| Jaccard des listes | **0,031** contre 0,010 uniforme ; **0,10-0,21** pour les paires apparentées |
+| spectre des colonnes | 15 axes au-dessus du bruit (bord 4,00, λ₁ 40,4) mais **2 %** de la trace |
+
+**3. Le sens dans les listes** — et la correction qui va avec (`e894ab02`). Les sondes choisies montraient « Paris » → 巴黎, Parigi, باريس ; à l'aveugle, le signal tombe : **12 %** des concepts ont une traduction dans leur top-10 (0 % au hasard), **4,9 %** de rappel morphologique (0 %). Réel, mais faible — et le top-10 est surtout occupé par les variantes de surface du même mot.
+
+**4. Ce que la rotation détruit** — exactement la structure des canaux : CV des normes de colonnes **0,1175 → 0,0215**, max/médiane **4,80 → 1,12**. Et pas d'espace d'indices global : les couches 15-47 partagent leur profil (**r = 0,90 à 0,97**), la **tête n'a pas les canaux du corps** (**r = +0,009**).
+
+**5. Dernière mesure, non écrite** : la quantification à **colonnes normalisées** (profil replié dans l'activation, 10 Kio par matrice) donne **−0,4 %** d'erreur sur `up_proj` L31 et **−0,7 %** sur `lm_head` (20 000 lignes) — petit, mais gratuit, et surtout **elle préserve le profil** que le format actuel efface.
+
+\## Ce que ça dit de ton idée d'indices signifiants
+
+Elle est **juste pour la lecture, pas pour la compaction**. La liste afférente est une empreinte : on peut indexer, retrouver, regrouper le
+… [1175 caractères tronqués]
+
+### Tour 13 — fais la même approche sur les autres couches. fais l'exercice en liste afférentes et listes efférentes affin de voir aus … [37 caractères tronqués]
+
+*8 appels d'outils.* Actions notables :
+
+- bash — Listes efférentes des dimensions de la tête
+- bash — Comparer les deux axes sur quatre matrices
+- bash — Les deux axes, quatre matrices, corrigé
+- bash — Contrôler la structure efférente de la couche 0
+- bash — Analyser la position des hubs dans les têtes v
+- bash — Étendre fiche et JSON, valider
+- bash — Valider et commiter les deux axes
+- job_output
+
+**Synthèse produite :**
+
+⏵ Attente du hook (la puce est encore trop longue)
 
 ## 3. Travail accompli
 
@@ -626,7 +673,7 @@ La Hadamard a **aplati les canaux massifs** d'un facteur 5,5 en CV — c'est exa
 - **T1** Compiler llama.cpp amont avec gcc-15
 - **T1** Extraire les erreurs de nvcc
 - **T1** Inspecter la déclaration rsqrt de glibc
-- … et 115 autres
+- … et 124 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -754,7 +801,7 @@ La Hadamard a **aplati les canaux massifs** d'un facteur 5,5 en CV — c'est exa
 
 ## 5. Erreurs rencontrées
 
-19 sorties en erreur ou divergentes. Les premières :
+20 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : CMAKE_CUDA_FLAGS:STRING= CMAKE_CUDA_FLAGS_DEBUG:STRING=-g CMAKE_CUDA_FLAGS_MINSIZEREL:STRING=-O1 -DNDEBUG CMAKE_CUDA_FLAGS_RELEASE:STRING=-O3 -DNDEBUG CMAKE_CUDA_FLAGS_RELWITHDEBINFO:STRING=-O2 -g -DN
 - **T2** : sign_widths: [5120, 6144, 17408] len(sign_values): 28672 valeurs: [-1, 1] noms de poids signés: 401 | inverse: ['token_embd.weight'] blk.0.ffn_up.weight      codes=0.336 0.328 0.336 0.000  H=1.585 b/p
@@ -779,5 +826,6 @@ La Hadamard a **aplati les canaux massifs** d'un facteur 5,5 en CV — c'est exa
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY' p='docs/pilotage/en-cours.md' s=open(p).read() old="la fenêtre d'origines suit la **droit
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY' p='docs/pilotage/en-cours.md'; s=open(p).read() import re i=s.index('- **A5 — localité de
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY' p='journal/2026-11-22/moteur.md'; s=open(p).read() note = """ ### 16 h 20 — A5 : la liste
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY' p='docs/pilotage/en-cours.md'; s=open(p).read() i=s.index('- **A5 — indices sémantiques, 
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY' p='docs/pilotage/en-cours.md'; s=open(p).read() i=s.index('- **A5 — indices sémantiques, 
 

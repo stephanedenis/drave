@@ -181,6 +181,81 @@
         "house",
         "city"
       ]
+    },
+    "deux_axes_par_couche": {
+      "tableau": {
+        "qkv_L0": {
+          "afferent": {
+            "hubs": 0,
+            "cv": 0.29,
+            "max": 0.039,
+            "jaccard": 0.0051
+          },
+          "efferent": {
+            "hubs": 40,
+            "cv": 4.46,
+            "max": 0.52,
+            "jaccard": 0.0587
+          }
+        },
+        "qkv_L32": {
+          "afferent": {
+            "hubs": 0,
+            "cv": 0.47,
+            "max": 0.048,
+            "jaccard": 0.0058
+          },
+          "efferent": {
+            "hubs": 0,
+            "cv": 0.77,
+            "max": 0.07,
+            "jaccard": 0.0037
+          }
+        },
+        "q_L3": {
+          "afferent": {
+            "hubs": 1,
+            "cv": 0.72,
+            "max": 0.156,
+            "jaccard": 0.0082
+          },
+          "efferent": {
+            "hubs": 0,
+            "cv": 1.47,
+            "max": 0.135,
+            "jaccard": 0.0064
+          }
+        },
+        "up_L31": {
+          "afferent": {
+            "hubs": 0,
+            "cv": 0.41,
+            "max": 0.049,
+            "jaccard": 0.0061
+          },
+          "efferent": {
+            "hubs": 0,
+            "cv": 0.77,
+            "max": 0.038,
+            "jaccard": 0.0022
+          }
+        }
+      },
+      "hubs_efferents_L0": {
+        "nombre": 40,
+        "tous_dans_v": true,
+        "tetes_v_couvertes": 36,
+        "tetes_v_totales": 48,
+        "presence_max_par_tete_mediane": 0.319,
+        "presence_max": 0.52
+      },
+      "controle_blocs": {
+        "128_contigus": 1.02,
+        "256_contigus": 0.97,
+        "128_aleatoires": 1.09,
+        "verdict": "aucune localite par blocs d'entree ; le 0,0932/0,0577 de la premiere passe etait un artefact d'echantillon"
+      },
+      "verdict": "structure precoce (couche 0), efferente et dans la voie v ; absente au milieu, dans le FFN et sur l'axe afferent"
     }
   },
   "controles_negatifs": {
