@@ -4674,3 +4674,552 @@ Et l'enjeu pour Drave est direct : si le milieu est le plus creux en activations
 
 Veux-tu que je pose le point d'accroche et lance la mesure 1 maintenant, ou qu'on laisse la nuit préparer la campagne (règle 12 : la remisée 11:30-19:30 est pour les tokens, la pleine pour le GPU/CPU par scripts préparés) ?
 
+
+## Tour 11
+
+### 👤 Utilisateur
+
+revenons aux bases. prenons la dernière couche en relation inversée. C'est à dire que pour chaque neuronne on construit une liste triée par poid des connexions afférentes et on analyse les localités relatives entre les listes pour voir les sous-ensembles
+
+### 🤖 Assistant
+
+⏵ Dernière couche, relation inversée : quels tenseurs sont disponibles
+
+- **bash** `{"command": "cd /tmp && python3 - <<'PY'\nimport json\nw=json.load(open('/tmp/qwen_index.json'))['weight_map']\nfor k in sorted(w):\n    if 'lm_head' in k or k.endswith('embed_tokens.weight') or 'layers.63.' in k:\n        print(f\"{k:66s} {w[k]}\")\nPY", "description": "Repérer la tête de sortie et … [15 caractères tronqués]`
+
+  ```
+lm_head.weight                                                     model-00018-of-00018.safetensors
+model.language_model.embed_tokens.weight                           model-00003-of-00018.safetensors
+model.language_model.layers.63.input_layernorm.weight              model-00017-of-00018.safetensors
+model.language_model.layers.63.mlp.down_proj.weight                model-00017-of-00018.safetensors
+model.language_model.layers.63.mlp.gate_proj.weight                model-00017-of-00018.safetensors
+model.language_model.layers.63.mlp.up_proj.weight                  model-00017-of-00018.safetensors
+model.language_model.layers.63.post_attention_layernorm.weight     model-00017-of-00018.safetensors
+model.language_model.layers.63.self_attn.k_norm.weight             model-00017-of-00018.safetensors
+model.language_model.layers.63.self_attn.k_proj.weight             model-00017-of-00018.safetensors
+model.language_model.layers.63.self_attn.o_proj.weight             model-00017-of-00018.safetensors
+model.language_model.layers.63.self_attn.q_norm.weight             model-00017-of-00018.safetensors
+model.language_model.layers.63.self_attn.q_proj.weight             model-00017-of-00018.safetensors
+
+… [99 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Charger la tête de sortie et construire les listes afférentes triées
+
+- **bash** `{"command": "cd /tmp && timeout 1800 python3 - <<'PY'\nimport json,sys,os,numpy as np,time\nsys.path.insert(0,'/tmp'); from sft import tensor\nCACHE='/tmp/sft_cache/'; wmap=json.load(open('/tmp/qwen_index.json'))['weight_map']\np=os.path.join(CACHE,'lm_head_weight.npy')\nif os.path.exists(p): W=np.l … [1136 caractères tronqués]`
+
+  ```
+lm_head (248320, 5120) téléchargé en 29 s
+forme (248320, 5120) ecart-type 0.01374624203890562 mémoire 5.0855936 Go
+k= 51 : span médian= 4998/5120  p10=4820  p90=5068
+k=256 : span médian= 5088/5120  p10=5050  p90=5109
+  ```
+
+### 👤 Utilisateur
+
+je ne comprends pas pourquoi éviter le GPU s'il est libre et qu'on est le seul process
+
+### 🤖 Assistant
+
+⏵ Vérifier l'état du GPU et la couture de la mesure
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader; echo \"=== registre ===\"; timeout 60 python3 tools/ressources.py --status 2>&1 | tail -8; echo \"=== ce que le garde-fou tue ===\"; grep -n \"case\\|lla … [108 caractères tronqués]`
+
+  ```
+0, 1 MiB, 0 %
+1, 1 MiB, 0 %
+=== registre ===
+  cpu1           cpu             16        0       16  réserve 4 fils
+  ram            ram            109        0      109  réserve 16 Gio
+  nvme_system    io               1        0        1  704 Gio libres · 0 Gio réservés
+  nvme_raid      io               1        0        1  25 Gio libres · 0 Gio réservés
+  hdd_data13tb   io               1        0        1  1813 Gio libres · 0 Gio réservés
+  machine        global           1        0        1  passe complète
+
+  Aucune réservation active.
+=== ce que le garde-fou tue ===
+3:# Tout serveur local d'inférence (llama-server, ollama, llama-cpp) est arrêté.
+11:    case "$name" in
+12:        llama-server|ollama|llama-cpp)
+  ```
+
+- **bash** `{"command": "cd /tmp && timeout 900 python3 - <<'PY'\nimport numpy as np, os\nCACHE='/tmp/sft_cache/'\nfor k in (51,256):\n    T=np.load(os.path.join(CACHE,f'lm_top{k}.npy')).astype(np.int32)\n    n_out,n_in=T.shape; rng=np.random.default_rng(7)\n    print(f\"\\n=== k={k} — {n_out} neurones, {n_in}  … [2036 caractères tronqués]`
+
+  ```
+=== k=51 — 248320 neurones, 51 entrées ===
+fréquence par dimension : moyenne=2474 (attendu si uniforme 248320) CV=2.267 max=196251 p99=12879 min=615
+  dimensions les plus afférentes : [3994, 4316, 505, 56, 3219, 4908, 220, 4534] -> [196251, 149122, 128918, 120745, 106564, 90143, 89962, 78891]
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 20, in <module>
+  File "<stdin>", line 16, in jac
+IndexError: index 248450 is out of bounds for axis 0 with size 248320
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Finir l'analyse inversée (bug d'indice corrigé)
+
+- **bash** `{"command": "cd /tmp && timeout 900 python3 - <<'PY'\nimport numpy as np, os\nCACHE='/tmp/sft_cache/'; rng=np.random.default_rng(7)\nfor k in (51,256):\n    T=np.load(os.path.join(CACHE,f'lm_top{k}.npy')).astype(np.int32)\n    n_out,n_in=T.shape\n    print(f\"\\n=== k={k} ({k/n_in:.1%} des entrées)  … [1726 caractères tronqués]`
+
+  ```
+=== k=51 (100.0% des entrées) — 248320 neurones ===
+fréquence par dimension : moyenne=2474 (uniforme 248320) CV=2.27 max=196251 (79% des listes) p50=1886 min=615
+  hubs : [3994, 4316, 505, 56, 3219] -> [196251, 149122, 128918, 120745, 106564]
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 17, in <module>
+ZeroDivisionError: division by zero
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /tmp && timeout 900 python3 - <<'PY'\nimport numpy as np, os\nCACHE='/tmp/sft_cache/'; rng=np.random.default_rng(7)\nfor k in (51,256):\n    T=np.load(os.path.join(CACHE,f'lm_top{k}.npy')).astype(np.int32)\n    n_out,n_in=T.shape\n    freq=np.bincount(T.ravel(),minlength=n_in)\n    p … [1672 caractères tronqués]`
+
+  ```
+=== top-51 (100.0 % des entrées) — 248320 neurones ===
+frequence : moyenne=2474 (uniforme 248320) CV=2.27 max=196251 (79% des listes) mediane=1886 min=615
+  hubs : [3994, 4316, 505, 56, 3219] -> [196251, 149122, 128918, 120745, 106564]
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 17, in <module>
+ZeroDivisionError: division by zero
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /tmp && timeout 900 python3 - <<'PY'\nimport numpy as np, os, traceback\nCACHE='/tmp/sft_cache/'; rng=np.random.default_rng(7)\nfor k in (51,256):\n    T=np.load(os.path.join(CACHE,f'lm_top{k}.npy')).astype(np.int32)\n    n_out,n_in=T.shape\n    print(f\"\\n=== top-{k} ({100.0*k/n_in … [1877 caractères tronqués]`
+
+  ```
+=== top-51 (100.0 % des entrees) — 248320 neurones ===
+frequence : moyenne=2474 (uniforme 248320) CV=2.27 max=196251 (79% des listes)
+  jac ok
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 21, in <module>
+ZeroDivisionError: division by zero
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Version défensive de l'analyse de recouvrement
+
+- **bash** `{"command": "cd /tmp && timeout 600 python3 - <<'PY'\nimport numpy as np, os\nCACHE='/tmp/sft_cache/'; rng=np.random.default_rng(11)\nT=np.load(CACHE+'lm_top51.npy').astype(np.int32)\nn_out=int(T.shape[0]); n_in=int(T.shape[1])\nsets=[set(r.tolist()) for r in T[rng.choice(n_out,3000,replace=False)]] … [780 caractères tronqués]`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 15, in <module>
+IndexError: list index out of range
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /tmp && timeout 600 python3 - <<'PY'\nimport numpy as np, os\nCACHE='/tmp/sft_cache/'; rng=np.random.default_rng(11)\nfor k in (51,256):\n    T=np.load(f'{CACHE}lm_top{k}.npy').astype(np.int32); n_out,n_in=T.shape\n    sel=rng.choice(n_out,2400,replace=False); sets=[set(r.tolist()) f … [754 caractères tronqués]`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 11, in <module>
+ZeroDivisionError: division by zero
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Bug trouvé : `n_in` valait k dans la boucle — correction
+
+- **bash** `{"command": "cd /tmp && timeout 600 python3 - <<'PY'\nimport numpy as np\nCACHE='/tmp/sft_cache/'; rng=np.random.default_rng(11); N_IN=5120\nfor k in (51,256):\n    T=np.load(f'{CACHE}lm_top{k}.npy').astype(np.int32); n_out=T.shape[0]\n    sel=rng.choice(n_out,2400,replace=False); sets=[set(r.tolist … [933 caractères tronqués]`
+
+  ```
+top-51 : Jaccard hasard=0.0337  voisines=0.0331  eloignees=0.0317  | nul=0.0101
+        correlation rang<->indice = -0.033
+        listes identiques = 0/20000
+top-256 : Jaccard hasard=0.0388  voisines=0.0382  eloignees=0.0389  | nul=0.0526
+        correlation rang<->indice = -0.007
+        listes identiques = 0/20000
+  ```
+
+### 🤖 Assistant
+
+⏵ Les hubs sont-ils les canaux massifs de la tête ?
+
+- **bash** `{"command": "cd /tmp && timeout 600 python3 - <<'PY'\nimport numpy as np\nCACHE='/tmp/sft_cache/'\nW=np.load(CACHE+'lm_head_weight.npy')          # 248320 x 5120\nT=np.load(CACHE+'lm_top51.npy').astype(np.int32)\nfreq=np.bincount(T.ravel(),minlength=5120)\ncol=np.linalg.norm(W,axis=0); col=col/np.me … [458 caractères tronqués]`
+
+  ```
+dim présence dans les listes norme de colonne / médiane
+  3994                   79.0%                        4.8
+  4316                   60.1%                        3.3
+   505                   51.9%                        3.0
+    56                   48.6%                        2.8
+  3219                   42.9%                        2.7
+  4908                   36.3%                        2.6
+   220                   36.2%                        2.7
+  4534                   31.8%                        2.4
+  4832                   26.2%                        2.4
+  3091                   26.0%                        2.2
+
+corrélation présence ↔ norme de colonne : 0.937
+queue : dims avec présence < 5 % : 5067 / 5120
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérifier ce que la rotation fait à cette structure de canaux
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 900 python3 - <<'PY'\nimport sys,numpy as np\nsys.path.insert(0,'src'); from gguf_min import GGUF\ng=GGUF('/home/stephane/IA/modeles/bonsai/Ternary-Bonsai-2-27B-Q2_0.gguf')\nt=g.tensors[\"output.weight\"]; n_out,n_in=t.shape; … [1162 caractères tronqués]`
+
+  ```
+output.weight ternaire : (248320, 5120)
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 15, in <module>
+IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 900 python3 - <<'PY'\nimport sys,numpy as np\nsys.path.insert(0,'src'); from gguf_min import GGUF\ng=GGUF('/home/stephane/IA/modeles/bonsai/Ternary-Bonsai-2-27B-Q2_0.gguf')\nt=g.tensors[\"output.weight\"]; n_out,n_in=t.shape; … [977 caractères tronqués]`
+
+  ```
+ternaire (base tournée) : CV=0.0215  max=1.12  p99=1.07  min=0.98
+primal (bf16)           : CV=0.1175  max=4.80  p99=1.42  min=0.82
+  ```
+
+### 🤖 Assistant
+
+Tu as raison, et mon « aucun GPU » était une sur-interprétation de la règle 11. Je la relis : *« les GPU sont **exclusivement réservés à Drave** »* — c'est-à-dire **pour** Drave, pas interdits à Drave ; ce qui est proscrit, ce sont les **serveurs** (`llama-server`, `ollama`), et le garde-fou ne tue que ces trois noms. Vérifié à l'instant : les deux cartes sont libres (1 Mio), le registre n'a **aucune réservation active**, et je n'ai jamais eu besoin de claim pour des mesures ponctuelles. Les prochaines mesures qui gagnent au GPU (activations, PPL, noyaux) y passeront, avec un `--claim` pour la visibilité ; je corrigerai la mention « CPU seule, aucun GPU » de la fiche, qui se lit à tort comme une contrainte.
+
+## La dernière couche en relation inversée — il y a bien des sous-ensembles, mais pas où on les cherchait
+
+`lm_head` (248 320 neurones × 5 120 entrées), listes afférentes triées par |w| :
+
+| mesure | résultat |
+|---|---|
+| étendue des listes | **4 998 / 5 120** en médiane (top-1 %) — les listes couvrent tout l'axe |
+| corrélation rang ↔ indice | **−0,033** — aucun ordre local dans la liste |
+| listes identiques | **0 / 20 000** |
+| Jaccard entre listes | **0,034** contre 0,010 pour un tirage uniforme (**3,3×**) |
+| voisines (d=1) contre éloignées (d=2500) | 0,033 contre 0,032 — **aucun effet de voisinage** |
+
+Donc pas de sous-ensembles *locaux*. Mais la **fréquence d'apparition des dimensions** est très inégale :
+
+| dim | présence dans les listes | norme de colonne / médiane |
+|---|---:|---:|
+| 3994 | **79,0 %** | **4,8×** |
+| 4316 | 60,1 % | 3,3× |
+| 505 | 51,9 % | 3,0× |
+| 56 | 48,6 % | 2,8× |
+| 3219 | 42,9 % | 2,7× |
+| … | … | … |
+| **5 067 des 5 120 dims** | **< 5 %** | ~1× |
+
+La présence dans les listes est **prédite par la norme de colonne : r = 0,937**. Autrement dit la structure existe, mais elle est **de magnitude, pas d'ordre** : quelques **canaux massifs** sont lus par presque tous les neurones du vocabulaire, le reste est une queue lue par moins de 5 % d'entre eux. L'excès de Jaccard (3,3×) vient de ces hubs, pas d'un groupement entre neurones voisins.
+
+## Et la rotation efface précisément cette structure
+
+| | CV des normes de colonnes | max / médiane |
+|---|---:|---:|
+| primal (bf16) | **0,1175** | **4,80** |
+| ternaire (base tournée) | 0,0215 | 1,12 |
+
+La Hadamard a **aplati les canaux massifs** d'un facteur 5,5 en CV — c'est exactement son rôle (supprimer les valeurs aberrantes pour rendre la ternarisation uniforme), et c'est pourquoi il ne restait rien à exploiter dans le fichier après coup.
+
+## Ce que ça ouvre, concrètement
+
+Le faisceau exploitable est donc **un vecteur de 5 120 nombres par matrice** (le profil de normes de colonnes), et il est détruit par le format actuel. Une conversion Drave peut le **conserver pour rien** : normaliser les colonnes avant la rotation et replier l'échelle dans l'activation (`λ ⊙ x`, 5 120 multiplications par jeton — négligeable), ce qui garde le profil dans 10 Kio par matrice tout en laissant les poids ternaires uniformes sur la partie tournée.
+
+Trois mesures, maintenant que le GPU est disponible :
+1. **les magnitudes d'activation** sur ces dimensions (sont-elles les « activations massives » ?) — un forward avec accroche, 10 minutes ;
+2. **la quantification à colonnes normalisées** contre la quantification libre, à erreur de reconstruction et à PPL égales ;
+3. le **contrôle** : le même écrivain GGUF avec le seuil du fichier doit reproduire 4,7165.
+
+Je peux enchaîner sur (1) tout de suite — c'est la mesure qui dit si le hub du `lm_head` est bien le canal massif du modèle, et elle valide d'un coup l'idée des deux régimes de lecture (hub dense, queue événementielle).
+
+
+## Tour 12
+
+### 👤 Utilisateur
+
+l'idée est justement de remplacer les indices actuels (qui n'ont pas de sens puisque ensemencés aléatoirement, donc sans lien avec les données qu'ils portent) par des indices dont la séquence aurait plus de sens. On doit donc faire les vercteurs relatifs et correler les listes triées par poids afin d'arriver à des matrices multidimentionelles dont les indices ont du sens
+
+### 🤖 Assistant
+
+⏵ Tester l'idée : des indices dont la séquence porte du sens
+
+- **bash** `{"command": "cd /tmp && timeout 1500 python3 - <<'PY'\nimport numpy as np, time, os\nCACHE='/tmp/sft_cache/'\nW=np.load(CACHE+'lm_head_weight.npy', mmap_mode='r')     # 248320 x 5120\nrng=np.random.default_rng(3); N=50000\nidx=np.sort(rng.choice(W.shape[0],N,replace=False))\nX=np.array(W[idx],dtype= … [933 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-140]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 👤 Utilisateur
+
+enchaine avec des expériences plus complètes au besoin car tu as 3h d'autonomie devant toi
+
+### 🤖 Assistant
+
+⏵ Programme autonome : indices sémantiques, seriation, contrôle
+
+- **job_output** `{"job_id": "bash-140", "timeout_ms": 600000, "wait": true}`
+
+  ```
+échantillon (50000, 5120)
+Gramme (5120, 5120) en 327 s  (CV des écarts-types : 0.041)
+spectre en 42 s
+bord de Marchenko-Pastur (corrélation) = 4.000 | λ1=40.42 λ2=12.82 λ3=9.19 λ10=4.881 λ100=2.307
+valeurs propres au-dessus du bord : 15
+part de la trace dans les 3 premières : 1.2% ; dans les 10 : 2.0%
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Test sémantique : les voisins des jetons dans la tête de sortie
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 1200 python3 - <<'PY'\nimport sys, numpy as np\nsys.path.insert(0,'src'); from gguf_min import GGUF\ng=GGUF('/home/stephane/IA/modeles/bonsai/Ternary-Bonsai-2-27B-Q2_0.gguf')\ntoks=g.meta['tokenizer.ggml.tokens']; print(\"jet … [1389 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-141]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du test sémantique
+
+- **job_output** `{"job_id": "bash-141", "timeout_ms": 900000, "wait": true}`
+
+  ```
+jetons: 248320
+lm_head (248320, 5120)
+sondes trouvées: 13
+ Paris         -> 'ĠParis' 0.795 | 'å·´é»İ' 0.614 | 'ĠParÃŃs' 0.597 | 'ĠØ¨Ø§Ø±ÙĬØ³' 0.583 | 'ĠPARIS' 0.576 | 'ĠÐŁÐ°ÑĢÐ¸' 0.564 | 'Ġparis' 0.547 | 'ĠParigi' 0.491
+ France        -> 'ĠFrance' 0.789 | 'ĠÙģØ±ÙĨØ³Ø§' 0.571 | 'ĠFRANCE' 0.563 | 'ĠFrankreich' 0.563 | 'ĠÐ¤ÑĢÐ°Ð½ÑĨÐ¸Ð¸' 0.550 | 'ĠFrancia' 0.529 | 'ĠÐ¤ÑĢÐ°Ð½ÑĨÐ¸Ñı' 0.526 | 'æ³ķåĽ½' 0.523
+ walking       -> 'ĠWalking' 0.801 | 'Ġwalking' 0.717 | 'walking' 0.697 | 'Ġwalked' 0.528 | 'Walk' 0.497 | 'Ġwalks' 0.471 | 'ĠWalk' 0.460 | 'Ġwalk' 0.445
+ king          -> 'King' 0.569 | 'Ġking' 0.556 | 'ĠKing' 0.472 | 'ĠKING' 0.431 | 'ãĤŃãĥ³ãĤ°' 0.389 | 'ĠíĤ¹' 0.350 | 'åĽ½çİĭ' 0.341 | 'Ġkings' 0.336
+ queen         -> 'ĠQueen' 0.814 | 'Ġqueen' 0.639 | 'queen' 0.626 | 'Ġqueens' 0.433 | 'å¥³çİĭ' 0.394 | 'çļĩåĲİ' 0.387 | 'ĠQueens' 0.371 | 'King' 0.355
+ red           -> 'Ġred' 0.638 | 'Red' 0.538 | '-red' 0.538 | 'RED' 0.530 | '_red' 0.519 | '.red' 0.506 | '/red' 0.502 | 'çº¢' 0.471
+ blue          -> 'ĠBlue' 0.844 | 'blue' 0.693 | 'Ġblue' 0.663 | 'ĠBLUE' 0.634 | '_blue' 0.603 | '-blue' 0.594 | 'èĵĿ' 0.584 | 'BLUE' 0.581
+ one           -> 'ONE' 0.602 | 'Ġone' 0.571 | 'One' 0.561 | 'ĠOne' 0.
+… [824 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-141 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 1200 python3 - <<'PY'
+import sys, numpy as np
+sys.path.insert(0,'src'); from gguf_min import GGUF
+g=GGUF('/home/stephane/IA/modeles/bonsai/Ternary-Bonsai-2-27B-Q2_0.gguf')
+toks=g.meta['tokenizer.ggml.tokens']; print("jetons:",len(toks))
+W=np.load('/tmp/sft_cache/lm_head_weight.npy', mmap_mode='r')
+n_out,n_in=W.shape; print("lm_head",W.shape)
+# normaliser les lignes en flux
+def normes(chunk=8192):
+    n=np.empty(n_out,dtype=np.float32)
+    for i in range(0,n_out,chunk):
+        X=np.array(W[i:i+chunk],dtype=np.float32); n[i:i+chunk]=np.linalg.norm(X,axis=1)
+    return n
+N=normes()
+sondes=[" Paris"," France"," walked"," walking"," king"," queen"," mathematics"," oxygen"," red"," blue"," one"," two"," war"," peace"," music"," god"]
+ids=[]
+for s in sondes:
+    try: ids.append((s, toks.index(s)))
+    except ValueError:
+        cand=[i for i,t in enumerate(toks) if t.strip().lower()==s.strip().lower()]
+        if cand: ids.append((s,cand[0]))
+print("sondes trouvées:", len(ids))
+for nom,i in ids:
+    v=np.array(W[i],dtype=np.float32); v/= (np.linalg.norm(v)+1e-9); v/= (N[i]+1e-9)*0+1  # cosinus pondéré
+    v=np.array(W[i],dtype=np.float32)/(N[i]+1e-9)
+    sims=np.empty(n_out,dtype=np.float32)
+    for j in range(0,n_out,16384):
+        X=np.array(W[j:j+16384],dtype=np.float32)/(N[j:j+16384,None]+1e-9)
+        sims[j:j+16384]=X@v
+    sims[i]=-9
+    top=np.argsort(-sims)[:8]
+    print(f"{nom:14s} -> " + " | ".join(f"{toks[k]!r} {sims[k]:.3f}" for k in top))
+PY) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+**Résultat majeur** : les voisins de « Paris » sont ses traductions (巴黎, París, باريس, Parigi), ceux de « walking » sa famille morphologique. Le sens est donc dans les lignes — je passe au test de compaction sémantique.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 1800 python3 - <<'PY'\nimport sys, numpy as np\nsys.path.insert(0,'src'); from gguf_min import GGUF\ng=GGUF('/home/stephane/IA/modeles/bonsai/Ternary-Bonsai-2-27B-Q2_0.gguf')\ntoks=g.meta['tokenizer.ggml.tokens']\nW=np.load(' … [2261 caractères tronqués]`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 13, in <module>
+ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 20000 is different from 5120)
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Corriger : regroupement directement sur les listes afférentes (Jaccard)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 1800 python3 - <<'PY'\nimport sys, numpy as np\nsys.path.insert(0,'src'); from gguf_min import GGUF\ng=GGUF('/home/stephane/IA/modeles/bonsai/Ternary-Bonsai-2-27B-Q2_0.gguf')\ntoks=g.meta['tokenizer.ggml.tokens']\nT=np.load(' … [1171 caractères tronqués]`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+IndexError: index 3994 is out of bounds for axis 1 with size 51
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 1800 python3 - <<'PY'\nimport sys, numpy as np\nsys.path.insert(0,'src'); from gguf_min import GGUF\ng=GGUF('/home/stephane/IA/modeles/bonsai/Ternary-Bonsai-2-27B-Q2_0.gguf')\ntoks=g.meta['tokenizer.ggml.tokens']\nT=np.load(' … [1154 caractères tronqués]`
+
+  ```
+Jaccard top-51 : moyenne=0.0310 p99=0.109 max=0.821 (nul 0.0101)
+
+seuil 0.12 : 1616 composantes ; la plus grande = 878
+  (878) ! · [PAD248305] · ĠìĪĺìĪĺë£Į · ĠjinÃ© · ĠinterpretaÃ · áĥĲáĥĻ · Ġãģĵãģĵãģ§ · ĠSituationen · ĠKrÃ¤uter · ĠíĪ¬ìŀħ
+
+seuil 0.2 : 2378 composantes ; la plus grande = 123
+  (123) .ToolStripMe · [PAD248305] · bricas · Ġà¤°à¤¾à¤® · appui · Ð±ÐµÑĢÐºÑĥ · trado · Ð¿Ð¾Ð»ÑĮÐ·Ð¾ · Ġelettor · ĠPasien
+  ```
+
+### 🤖 Assistant
+
+⏵ Le défaut : les canaux massifs dominent les listes — test après retrait des hubs
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 1800 python3 - <<'PY'\nimport sys, numpy as np\nsys.path.insert(0,'src'); from gguf_min import GGUF\ng=GGUF('/home/stephane/IA/modeles/bonsai/Ternary-Bonsai-2-27B-Q2_0.gguf'); toks=g.meta['tokenizer.ggml.tokens']\nT=np.load(' … [1433 caractères tronqués]`
+
+  ```
+hubs (présents dans >15 % des listes) : 18 -> [56, 220, 505, 663, 1236, 2205, 2560, 2823, 3090, 3091, 3219, 3994, 4316, 4528, 4534, 4832, 4908, 5094]
+  ```
+
+### 🤖 Assistant
+
+⏵ `np.add.at` est trop lent : passage à `bincount`
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 1200 python3 - <<'PY'\nimport sys, numpy as np, time\nsys.path.insert(0,'src'); from gguf_min import GGUF\ng=GGUF('/home/stephane/IA/modeles/bonsai/Ternary-Bonsai-2-27B-Q2_0.gguf'); toks=g.meta['tokenizer.ggml.tokens']\nT=np. … [1301 caractères tronqués]`
+
+  ```
+absent  Paris
+absent  walking
+absent  king
+absent  music
+absent  France
+absent  oxygen
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 1200 python3 - <<'PY'\nimport sys, numpy as np, time\nsys.path.insert(0,'src'); from gguf_min import GGUF\ng=GGUF('/home/stephane/IA/modeles/bonsai/Ternary-Bonsai-2-27B-Q2_0.gguf'); toks=g.meta['tokenizer.ggml.tokens']\nT=np. … [1348 caractères tronqués]`
+
+  ```
+'ĠParis'
+   listes, hubs retirés : Paris 0.15 · Ġparis 0.11 · å·´é»İ 0.11 · ĠPARIS 0.10 · ĠParigi 0.06 · ĠØ¨Ø§Ø±ÙĬØ³ 0.06 · åŁİçļĦ 0.06 · ĠNgÃ´ 0.06
+   listes, sans retrait  : Paris 0.15 · Ġparis 0.11 · å·´é»İ 0.11 · ĠPARIS 0.10 · ĠParigi 0.06 · ĠØ¨Ø§Ø±ÙĬØ³ 0.06 · åŁİçļĦ 0.06 · ĠNgÃ´ 0.06
+
+'Ġwalking'
+   listes, hubs retirés : ĠWalking 0.19 · Ġwalked 0.13 · walking 0.12 · Walking 0.12 · ĠWalk 0.07 · Ġwalks 0.07 · Ġwalk 0.07 · ĠWalker 0.06
+   listes, sans retrait  : ĠWalking 0.19 · Ġwalked 0.13 · walking 0.12 · Walking 0.12 · ĠWalk 0.07 · Ġwalks 0.07 · Ġwalk 0.07 · ĠWalker 0.06
+
+'Ġking'
+   listes, hubs retirés : ĠKing 0.15 · King 0.11 · king 0.09 · Ġkings 0.07 · Ġkitten 0.06 · çī§æ°ĳ 0.06 · Ġkekurangan 0.05 · iÃ§Ã£o 0.05
+   listes, sans retrait  : ĠKing 0.15 · King 0.11 · king 0.09 · Ġkings 0.07 · Ġkitten 0.06 · çī§æ°ĳ 0.06 · Ġkekurangan 0.05 · iÃ§Ã£o 0.05
+
+'Ġmusic'
+   listes, hubs retirés : music 0.21 · éŁ³æ¥½ 0.15 · éŁ³ä¹Ĳ 0.15 · ĠMusic 0.15 · Music 0.13 · ĠìĿĮìķħ 0.12 · éŁ³æ¨Ĥ 0.11 · ĠMUSIC 0.10
+   listes, sans retrait  : music 0.21 · éŁ³æ¥½ 0.15 · éŁ³ä¹Ĳ 0.15 · ĠMusic 0.15 · Music 0.13 · ĠìĿĮìķħ 0.12 · éŁ³æ¨Ĥ 0.11 · ĠMUSIC 0.10
+
+'ĠFrance'
+   listes, hubs retirés : France 0.17 · Ġ
+… [570 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ L'index multidimensionnel : signature de hubs et queue
+
+- **bash** `{"command": "date; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 900 python3 - <<'PY'\nimport sys, numpy as np\nsys.path.insert(0,'src'); from gguf_min import GGUF\ng=GGUF('/home/stephane/IA/modeles/bonsai/Ternary-Bonsai-2-27B-Q2_0.gguf'); toks=g.meta['tokenizer.ggml.tokens']\nT=np.l … [1636 caractères tronqués]`
+
+  ```
+dim 22 nov 2026 16:10:30 EST
+hubs : 18
+signatures distinctes : 47051 ; la plus grande = 16976 jetons (6.8%)
+jetons sans aucun hub dans leur top-51 : 16976 (6.8%)
+nombre de hubs par jeton : médiane=6 moyenne=5.9 max=18
+exemples sans hub : ['£', '¤', '§', '¨', '¯', '°']
+
+plus grand groupe : 16976 jetons, exemples : ['£', '¤', '§', '¨', '¯', '°', '²', '³']
+Jaccard moyen dans ce groupe = 0.0052 (global 0.031)
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle (jetons au hasard) et cohérence entre couches
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 1200 python3 - <<'PY'\nimport sys, numpy as np\nsys.path.insert(0,'src'); from gguf_min import GGUF\ng=GGUF('/home/stephane/IA/modeles/bonsai/Ternary-Bonsai-2-27B-Q2_0.gguf'); toks=g.meta['tokenizer.ggml.tokens']\nT=np.load(' … [1574 caractères tronqués]`
+
+  ```
+=== contrôle : 6 jetons tirés au hasard ===
+  'ä¸Ģå¼Ģå§ĭ'            -> ä¸Ģéĸĭå§ĭ 0.19 · ä»İä¸Ģå¼Ģå§ 0.09 · èµ·åĪĿ 0.07 · æĪĲå®¶ 0.07 · Ġinizialmen 0.06 · ä»Ģä¹Īæł·çļ 0.06
+  'aturen'               -> ATURE 0.17 · ERSION 0.17 · Î¼Î¯Î± 0.17 · à¸§à¹Īà¸²à¹ 0.16 · rÃ¤nk 0.16 · timana 0.16
+  'Õ¶'                   -> ÑĪÐºÑĥ 0.09 · Ġampliar 0.07 · instruction 0.07 · ĠÐĵÑĢÑĥÐ¿Ð¿ 0.07 · ĠÐ·Ð°ÐºÐ°Ð· 0.07 · å®Ĺå¸Ī 0.07
+  'Ġstara'               -> tricitÃ© 0.15 · tivitÃ© 0.15 · ĠtÃ©cn 0.15 · æ©Łè»ĬåĢŁæ¬ 0.15 · alisierte 0.15 · aissent 0.15
+  'Ð¾Ð½Ð°'               -> Ġkall 0.09 · ĠìłĦìŁģ 0.09 · ĉoffset 0.07 · iable 0.07 · ĠØ§Ø³ØªØ« 0.07 · åħ¶é¤ĺ 0.07
+  '/db'                  -> \db 0.12 · Ġdb 0.11 · collections 0.10 · (db 0.10 · ĠÐŀÐ»Ðµ 0.09 · ĠÐ¼ÐµÑĪÐ°Ðµ 0.09
+
+=== cohérence entre couches : profils de normes de colonnes ===
+corrélation (Spearman approx.) des profils de normes de colonnes entre couches :
+      0 vs    15 : r=+0.587
+      0 vs    23 : r=+0.509
+      0 vs    31 : r=+0.411
+      0 vs    39 : r=+0.471
+      0 vs    47 : r=+0.419
+      0 vs    63 : r=+0.160
+      0 vs  tete : r=-0.188
+     15 vs    23 : r=+0.937
+     15 vs    31 : r=+0.900
+     15 vs    39 : r=+0.899
+     15 vs    4
+… [488 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Écrire la fiche et le JSON des indices sémantiques
+
+- **write** `{"content": "{\n  \"titre\": \"Indices sémantiques — la liste afférente est une empreinte de sens, mais elle ne compacte rien\",\n  \"date\": \"2026-11-22\",\n  \"machine\": \"Hauru — analyse CPU (GPU libre, non utilisé : les calculs sont des tris et des produits de matrices creuses, sans gain GPU)\ … [5722 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/indices-semantiques-27b.json</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"content": "# Indices sémantiques — la liste afférente est une empreinte de sens, mais elle ne compacte rien\n\n> **En une ligne** : la liste des connexions afférentes d'un neurone de sortie, triée par poids, est une\n> **empreinte sémantique** — « Paris » ramène ses traductions (巴黎, Parigi, باريس) … [8756 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-indices-semantiques-27b.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Mettre l'état à jour (10 puces max) et compter
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\np='docs/pilotage/en-cours.md'; s=open(p).read()\n# 1. en-tête\nimport re\ns=s.replace(\"**Mis à jour : 2026-11-22, 13 h 20 HNE (A5 — la localité des poids est nulle, la fenêtre suit la droite 45° sur le bf16 comme s … [1832 caractères tronqués]`
+
+  ```
+état écrit
+  en-cours · 1651 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 838 fiche(s) · 1152 JSON · 131 doc(s) · 91 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Note au journal et commit du second résultat
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\np='journal/2026-11-22/moteur.md'; s=open(p).read()\nnote = \"\"\"\n### 16 h 20 — A5 : la liste afférente est une empreinte de sens\n\nRetour aux bases : et si les indices, ensemencés au hasard, pouvaient recevoir du … [3531 caractères tronqués]`

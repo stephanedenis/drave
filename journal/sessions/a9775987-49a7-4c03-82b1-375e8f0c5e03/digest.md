@@ -4881,3 +4881,98 @@ started background job bash-170
 ⏵ Attente du commit (hook d'archivage)
 
 - **job_output** `{"job_id": "bash-170", "timeout_ms": 600000, "wait": true}`
+
+  ```
+[s/v7 cb243843] DIRECTIVES — LA NUIT SE PRÉPARE EN REMISÉE ET S'EXÉCUTE EN LOCAL : LA RÈGLE 12, PLANS-TARIF ET CONTINUITÉ PORTENT LE CYCLE ; L'AGENT LANCE, VÉRIFIE, N'EXPLORE PAS
+ 20 files changed, 723 insertions(+), 52 deletions(-)
+ create mode 100644 journal/2026-11-22/attention.md
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôles post-commit et état final
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --porcelain | wc -l; git log --oneline -3; echo \"---\"; python3 tools/taille_documents.py 2>&1 | tail -2; python3 tools/verifie_en_cours.py; python3 tools/sessions.py --check --strict; python3 tools/audit_sessions.py --ve … [72 caractères tronqués]`
+
+  ```
+0
+cb243843 DIRECTIVES — LA NUIT SE PRÉPARE EN REMISÉE ET S'EXÉCUTE EN LOCAL : LA RÈGLE 12, PLANS-TARIF ET CONTINUITÉ PORTENT LE CYCLE ; L'AGENT LANCE, VÉRIFIE, N'EXPLORE PAS
+3db1ee1e A5 — LES COUCHES DU MILIEU NE SONT PAS MOINS DIFFUSES (FENÊTRE IDENTIQUE À B=32 ET B=128 SUR 0/15/23/31/39/47/63) ; SEULE LA DERNIÈRE DIFFÈRE : RANG 77 % CONTRE 86-89 %, LIGNES 3,82× CONTRE 1,26-1,64
+331e2c94 A5 — LA LOCALITÉ EST NULLE AUSSI SUR LES COUCHES 3, 4, 31 ET 63 : 0,102-0,112 / 0,254-0,266 / 0,505-0,519 CONTRE 0,10 / 0,25 / 0,50 ATTENDU SANS LOCALITÉ ; DÉCILE 0,442-0,472 CONTRE 0,439 GAUSSIEN
+---
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  en-cours · 1593 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ plans cohérents
+  ✅ chaque mandat ouvert est dans en-cours ; chaque session d'en-cours a un plan
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/verifie_journal.py 2>&1 | tail -1; python3 tools/verifie_etat_a_jour.py --head; grep -c \"La règle du cycle de nuit\" journal/2026-11-22/README.md", "description": "P … [38 caractères tronqués]`
+
+  ```
+revue de documentation · 837 fiche(s) · 1151 JSON · 131 doc(s) · 91 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  état · dernier fait 3db1ee1e · dernier état cb243843
+  ✅ aucun fait commité après le dernier état
+1
+  ```
+
+### 🤖 Assistant
+
+⏵ Livraison des directives ajustées
+
+- **present** `{"files": [{"path": "AGENTS.md", "description": "La règle 12 réécrite : deux usages, le cycle préparer/exécuter, l'agent au minimum la nuit."}, {"path": "docs/pilotage/plans-tarif.md", "description": "Le cycle détaillé et la checklist de préparation de la nuit (6 points)."}]}`
+
+  ```
+Presented AGENTS.md
+Presented docs/pilotage/plans-tarif.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan des directives ajustées
+
+Les directives portent maintenant le cycle complet, pas seulement la fenêtre.
+
+## Ce que dit la règle 12 (`AGENTS.md`)
+
+- **Remisée 11:30 → 19:30** : tout ce qui consomme des **tokens** — penser, écrire les scripts, les lots API, **préparer la nuit**.
+- **Pleine 19:30 → 11:30** : tout ce qui consomme du **GPU/CPU** — entraîner, tester, OCR, docs — **par des scripts préparés** ; l'agent **lance, vérifie, note — il n'explore pas**.
+- **Deux files** par chantier, et **une tâche coûteuse ne commence pas en pleine**.
+
+La formulation précédente (« le travail lourd en remisée, le local en pleine ») était trop vague : elle ne disait pas que **la préparation de la nuit est elle-même un travail de remisée**, ni que l'agent qui explore à 2 h du matin paie le plein tarif.
+
+## La préparation minutieuse (`plans-tarif.md` § 3)
+
+Avant 19:30, six points obligatoires :
+
+1. l'**objectif** et le résultat attendu, **chiffré** ;
+2. les **scripts** et commandes exactes, **testés sur un échantillon** (dry-run) ;
+3. ce qui peut **échouer**, le code de sortie et la conduite (relancer, arrêter, écrire) ;
+4. le **contrôle négatif** ;
+5. le **budget** de la nuit (`cout_api.py --seuil-nuit`) ;
+6. l'**heure d'arrêt** et ce qui doit être écrit au réveil.
+
+Et la limite est nommée : *« une nuit non préparée paie le plein tarif : l'agent qui cherche, teste et relance à 2 h du matin fait exactement ce que la préparation devait lui éviter. »*
+
+`docs/methode/continuite.md` porte le même cycle côté sessions : **un goal de nuit se prépare en remisée et s'exécute en local**.
+
+## Pourquoi maintenant
+
+C'est la mesure du tour précédent qui rend la règle concrète : **1 005×** entre l'agent et le professeur, **60 %** de la facture au plein tarif, **56 %** en lecture de cache. Les chiffres restent dans la fiche (`reports/rapport-cout-deux-usages.md`) ; les directives ne portent que la règle.
+
+## Commit et contrôles
+
+- Commit **`cb243843`** : AGENTS, `plans-tarif`, `continuite`, état et récit.
+- **T0 : 3 992 / 4 000 mots** (AGENTS 1 199, en-cours 1 593, tâche 1 200) ; pour tenir, j'ai resserré sans perte les règles 1, 3, 5 et 9.
+- `verifie_en_cours`, `sessions --check --strict`, `audit --verifier`, `revue_documentation`, `verifie_journal`, `verifie_etat_a_jour` : **verts**. Arbre propre.
+
+**À noter** : une autre session a commité des mesures **A5** pendant ce travail (`3db1ee1e`) et écrit l'état au même moment. Je n'ai pas touché à son contenu ; j'ai vérifié le diff avant de committer, et l'état porte les deux lignes.
+
+**Prochaine action** : il est ~14 h, donc en **remisée** — c'est le moment de préparer la nuit (scripts, dry-run, budget, heure d'arrêt), puis d'appliquer `cout_api.py --seuil-nuit 1` sur 7 nuits.
+

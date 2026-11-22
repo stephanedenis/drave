@@ -12,8 +12,8 @@
 
 ## Sessions actives ce jour
 
-- `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Clôturer les sessions du workspace (début 2026-11-22 09:31, 4.2 h) → [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md)
-- `be8f61ed-3c24-4e20-9373-1cb30f8605f6` — Ternary-Bonsai-2-27B comme candidat pour Drave (début 2026-11-22 09:43, 4.0 h) → [rapport](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md) · [digest](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md)
+- `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Clôturer les sessions du workspace (début 2026-11-22 09:31, 4.3 h) → [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md)
+- `be8f61ed-3c24-4e20-9373-1cb30f8605f6` — Ternary-Bonsai-2-27B comme candidat pour Drave (début 2026-11-22 09:43, 6.5 h) → [rapport](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md) · [digest](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md)
 - `e181ce02-cd50-488a-a6be-e84b79d40dcc` — Documentation Drave avec diagrammes et implémentation (début 2026-10-31 17:40, 516.9 h) → [rapport](../sessions/e181ce02-cd50-488a-a6be-e84b79d40dcc/rapport.md) · [digest](../sessions/e181ce02-cd50-488a-a6be-e84b79d40dcc/digest.md)
 
 ## Mesures et rapports touchés
@@ -38,4 +38,21 @@ résultat ne dépend pas du segment de signes. La rotation n'aide pas non plus �
 Ce qui reste : **le seuil ternaire est sous-optimal**. À 0,75× la moyenne|w| au lieu de 0,5×, l'erreur baisse de
 **5 à 7 %** à 55 % de densité ; à erreur égale le coût tombe à **1,55 b/p contre 1,71**, soit **−9 à −13 %**.
 Prochaine action : écrivain GGUF puis **PPL** contre **4,7165 ± 0,177**.
+
+### 16 h 20 — A5 : la liste afférente est une empreinte de sens
+
+Retour aux bases : et si les indices, ensemencés au hasard, pouvaient recevoir du sens ? Pour chaque neurone de sortie
+de `lm_head`, la liste de ses connexions afférentes triées par |w| — puis le Jaccard entre listes. « Paris » ramène
+Paris, paris, **巴黎**, PARIS, **Parigi**, **باريس** ; « walking » ramène walked, walks, Walk ; « music » ramène **音樂**,
+**音乐**, **음악**. Cinq sondes sur six : traductions et morphologie. La liste de 51 nombres porte donc du sens.
+
+Mais la structure s'arrête là : au seuil 0,12, les composantes connexes donnent une **composante géante de 878**
+jetons (bourrage, mojibake, mots sans lien) — la similarité **chaîne** au lieu de **grouper** — et une paire
+apparentée ne partage que 10 à 21 % de ses top-51, donc aucune fenêtre partageable. Le spectre des colonnes confirme :
+**15 axes significatifs** (bord de Marchenko-Pastur 4,00, λ₁ 40,4) mais **2 % de la variance**. Et pas d'espace
+d'indices global : les couches 15-47 partagent leur profil de colonnes (r = 0,90 à 0,97), la **tête de sortie est non
+corrélée** (r = +0,009 avec la couche 31). La rotation du format ternaire aplatit ce profil (CV 0,1175 → 0,0215).
+
+Conclusion : le sens se lit dans les listes, il ne compacte pas les poids. Deux usages à séparer — l'index sémantique
+pour l'observabilité, la compaction pour les octets, et elle est bornée ailleurs (seuil ternaire).
 <!-- /notes -->

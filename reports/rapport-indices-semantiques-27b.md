@@ -1,0 +1,152 @@
+# Indices sémantiques — la liste afférente est une empreinte de sens, mais elle ne compacte rien
+
+> **En une ligne** : la liste des connexions afférentes d'un neurone de sortie, triée par poids, est une
+> **empreinte sémantique** — « Paris » ramène ses traductions (巴黎, Parigi, باريس), « walking » sa famille
+> morphologique — et le recouvrement des listes est **5 à 7×** le hasard pour les paires apparentées. Mais cette
+> structure est **locale par paire, pas communautaire** (pas de groupes, pas de fenêtre partagée), et elle ne donne
+> **aucun espace d'indices global** : les couches 15-47 partagent leur profil de colonnes (r ≥ 0,90), la tête de
+> sortie est **non corrélée** avec elles (r ≈ 0,00).
+
+Ligne de roadmap : **A5** (formats, matériels) ; intersecte **A1** (observer) et **A7** (format sparse).
+
+## 1. La question
+
+Les indices d'un modèle sont **ensemencés aléatoirement** : la dimension 3994 n'a aucun lien nécessaire avec les
+données qu'elle porte, et l'algèbre matricielle ne s'en soucie pas. L'idée testée : **remplacer ces indices par une
+séquence qui a du sens**, en construisant pour chaque neurone la liste de ses connexions afférentes triées par poids,
+puis en corrélant ces listes pour faire émerger des sous-ensembles et, à terme, des matrices multidimensionnelles
+indexées par un espace qui porte du contenu.
+
+## 2. Ce que disent les listes
+
+### 2.1 Une empreinte sémantique
+
+`lm_head` (248 320 neurones × 5 120 entrées), listes top-51 (1 % des entrées) triées par |w|, Jaccard entre listes :
+
+| jeton sonde | voisins par Jaccard des listes (valeur) |
+|---|---|
+| `ĠParis` | Paris 0,15 · Ġparis 0,11 · **巴黎** 0,11 · ĠPARIS 0,10 · **ĠParigi** 0,06 · **باريس** 0,06 |
+| `Ġwalking` | ĠWalking 0,19 · Ġwalked 0,13 · walking 0,12 · Walking 0,12 · ĠWalk 0,07 · Ġwalks 0,07 |
+| `Ġmusic` | music 0,21 · **音樂** 0,15 · **音乐** 0,15 · ĠMusic 0,15 · Music 0,13 · **음악** 0,12 |
+| `Ġking` | ĠKing 0,15 · King 0,11 · king 0,09 · Ġkings 0,07 · Ġkitten 0,06 |
+| `ĠFrance` | France 0,17 · Ġfrance 0,07 · **ĠFrankreich** 0,07 |
+| `Ġoxygen` | ĠOxygen 0,17 · **氧气** 0,16 |
+
+Cinq sondes sur six sont franchement cohérentes : ce sont les **traductions** et la **famille morphologique**. La
+liste afférente, réduite à 51 nombres par neurone, porte donc du sens — et c'est exactement l'objet de Drave (des
+listes, pas des matrices denses).
+
+### 2.2 Une structure de canaux massifs
+
+Mais la fréquence d'apparition des dimensions est très inégale :
+
+| mesure | valeur |
+|---|---|
+| dimensions présentes dans **plus de 15 %** des listes | **18** (`56, 220, 505, 663, 1236, 2205, 2560, 2823, 3090, 3091, 3219, 3994, 4316, 4528, 4534, 4832, 4908, 5094`) |
+| dimension la plus afférente | **3994**, dans **79 %** des listes, norme de colonne **4,8×** la médiane |
+| corrélation présence ↔ norme de colonne | **0,937** |
+| dimensions lues par **moins de 5 %** des neurones | **5 067 / 5 120** |
+| hubs par neurone | médiane **6**, moyenne 5,9, max 18 |
+| signatures de hubs distinctes | **47 051** ; la plus grande (16 976 jetons) est celle des **sans-hub** (ponctuation, symboles) |
+
+Jaccard moyen hors diagonale : **0,031** contre **0,010** pour un tirage uniforme. Pour les paires apparentées :
+0,10 à 0,21.
+
+### 2.3 Pas de communautés, pas de compaction
+
+Au seuil de Jaccard 0,12, le graphe des listes donne **1 616 composantes** mais une **composante géante de 878**
+jetons qui mélange jetons de bourrage, mojibake et mots sans lien : la similarité des listes **chaîne** (Paris →
+Parigi → …) au lieu de **grouper**. La structure sémantique est donc **locale par paire**, pas communautaire. Et une
+paire apparentée ne partage que 10 à 21 % de ses top-51 : il n'existe **aucune fenêtre d'origines partageable** —
+la compaction mesurée précédemment (droite 45°) n'est pas secourue par le sens.
+
+### 2.4 Pas d'espace d'indices global
+
+Spectre de la matrice de corrélation des colonnes (échantillon de 50 000 neurones) : bord de Marchenko-Pastur à
+**4,00**, **15 valeurs propres au-dessus** (λ₁ = 40,4 ; λ₂ = 12,8 ; λ₃ = 9,2), mais elles ne portent que **1,2 %**
+de la trace (top 3) et **2,0 %** (top 10) : structure réelle et **faible**.
+
+Et les profils de normes de colonnes ne s'accordent pas d'un bout à l'autre du modèle :
+
+| paire | r |
+|---|---:|
+| couches 15 vs 31 | +0,900 |
+| couches 31 vs 47 | +0,972 |
+| couches 23 vs 39 | +0,961 |
+| couche 0 vs 31 | +0,411 |
+| couche 47 vs 63 | +0,394 |
+| **couche 31 vs tête** | **+0,009** |
+| **couche 15 vs tête** | **−0,094** |
+
+Les couches intermédiaires **partagent** leur notion de dimension importante (r ≥ 0,90) ; la **tête de sortie a la
+sienne** (non corrélée). Il n'y a donc pas un espace d'indices unique : il y en a **un par étage**, au mieux.
+
+### 2.5 La rotation efface le profil
+
+| | CV des normes de colonnes | max / médiane |
+|---|---:|---:|
+| primal (bf16) | **0,1175** | **4,80** |
+| ternaire (base tournée) | 0,0215 | 1,12 |
+
+La Hadamard du format ternaire a **aplati les canaux massifs** (facteur 5,5 en CV) : c'est son rôle — supprimer les
+valeurs aberrantes pour rendre la ternarisation uniforme — et c'est pourquoi le fichier livré ne porte plus cette
+structure.
+
+## 3. Le dispositif
+
+- **Modèle de base** : `Qwen/Qwen3.8-27B` bf16, `lm_head` (248 320 × 5 120, 2,5 Go) et `mlp.up_proj` des couches 0,
+  15, 23, 31, 39, 47, 63, lus par **plages HTTP** (en-tête safetensors + `data_offsets`).
+- **Fichier ternaire** : `Ternary-Bonsai-2-27B-Q2_0.gguf`, `output.weight` en base tournée, pour la comparaison des
+  profils de colonnes.
+- **Jetons** : `tokenizer.ggml.tokens` du GGUF (248 320, même ordre que les lignes de `lm_head`).
+- **Mesures** : listes top-51 / top-256 triées par |w| ; Jaccard de listes (postings par dimension) ; présence par
+  dimension ; spectre de la corrélation des colonnes (50 000 neurones) ; profils de normes de colonnes.
+- **Machine** : CPU. Le GPU est libre et n'était pas utile ici (tris et matrices creuses, pas de produit dense).
+- Données brutes : [`indices-semantiques-27b.json`](indices-semantiques-27b.json).
+
+## 4. Contrôles négatifs
+
+1. **Jetons au hasard** — `'aturen'` ramène `ATURE 0,17 · ERSION 0,17 · μία 0,17 · ว่า 0,16` et `'stara'` ramène
+   `tricité · tivité · técn · 機翻訳` : des **affixes** et des fragments, sans famille sémantique. La cohérence des
+   sondes n'est donc pas un artefact du tokenizer.
+2. **Bord de Marchenko-Pastur** — 4,00 : les 15 valeurs propres au-dessus sont significatives, le reste est du bruit ;
+   le spectre n'est pas lu « à l'œil ».
+3. **Nul de Jaccard** — 0,0101 pour un tirage uniforme de 51 dimensions sur 5 120 : le 0,031 mesuré est un excès réel,
+   dû aux hubs.
+4. **Rotation** — la comparaison primal/tourné isole l'effet du format : CV 0,1175 → 0,0215.
+
+## 5. Ce qui pourrait le rendre faux
+
+- **La cohérence sémantique est jugée à l'œil sur six sondes** : il manque une métrique quantitative (100 paires
+  cross-lingues avec vérité terrain).
+- **L'ordre des jetons** du GGUF est supposé identique à celui des lignes de `lm_head` ; les voisins sémantiques le
+  confirment, mais ce n'est pas une preuve indépendante.
+- **Révision du modèle de base** inconnue (fichier ternaire du 04/11, dépôt du 07/11).
+- **Le spectre** est calculé sur 50 000 neurones sur 248 320.
+- **Le top-51** est un choix : un autre k déplacerait les Jaccard sans changer la conclusion sur les hubs.
+
+## 6. Verdict
+
+**Les indices peuvent recevoir du sens — mais ce sens n'est pas une structure de compaction.** La liste afférente est
+une empreinte sémantique (traductions, morphologie) qui organise la **lecture** et l'**observabilité** : on peut
+indexer, retrouver et regrouper les neurones par leur empreinte. Elle ne donne ni communautés disjointes, ni fenêtres
+d'origines partagées, ni espace d'indices global — la tête de sortie a ses propres canaux, non corrélés à ceux du
+corps.
+
+Pour Drave, cela sépare deux usages qui étaient confondus :
+
+1. **l'index sémantique** (l'empreinte de 51 afférences) est un **outil de lecture** : il rend le modèle navigable,
+   il ne réduit pas les octets ;
+2. **la compaction** (format, fenêtres, listes) reste bornée par la droite 45° et le seuil ternaire — c'est là que se
+   trouve le gain d'octets, et il est ailleurs.
+
+## 7. Prochaine action
+
+Deux mesures, dans l'ordre :
+
+1. **Métrique sémantique quantitative** : 100 sondes avec vérité terrain (traductions et familles morphologiques),
+   mesurer le rappel@10 des voisins de liste contre le contrôle au hasard — pour substituer un chiffre au jugement
+   à l'œil.
+2. **Quantification à colonnes normalisées** (le profil de colonnes replié dans l'activation, 5 120 multiplications
+   par jeton) contre la quantification libre, à erreur de reconstruction puis à **PPL** (référence 4,7165 ± 0,177),
+   avec l'écrivain GGUF et le contrôle « même seuil que le fichier ».

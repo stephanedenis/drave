@@ -7,12 +7,12 @@
 | Identifiant | `a9775987-49a7-4c03-82b1-375e8f0c5e03` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:31 |
-| Durée | 4.2 h |
+| Durée | 4.3 h |
 | Tours | 3 |
-| Messages | 174 |
-| Appels d'outils | 222 |
+| Messages | 177 |
+| Appels d'outils | 225 |
 | Fichiers touchés | 12 |
-| Commandes | 170 |
+| Commandes | 172 |
 | Sous-agents | 0 |
 | Commits | 3 |
 | Compactages de contexte | 0 |
@@ -144,7 +144,7 @@ L'agent est un client DeepSeek : chaque `assistant/message` est facturé, **la n
 
 ### Tour 3 — ajuste les directives générales des agents pour que sdh connaisse bien les règles d'économies et reporte intelligemment  … [200 caractères tronqués]
 
-*18 appels d'outils.* Actions notables :
+*21 appels d'outils.* Actions notables :
 
 - bash — Measure directive word budgets
 - bash — Rewrite rule 12 and trim to budget
@@ -160,11 +160,49 @@ L'agent est un client DeepSeek : chaque `assistant/message` est facturé, **la n
 - bash — Trim cost bullet and recheck budget
 - bash — Check journal notes and AGENTS diff
 - bash — Run all validators for directive change
-- … et 4 autres
+- … et 7 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit (hook d'archivage)
+⏵ Bilan des directives ajustées
+
+Les directives portent maintenant le cycle complet, pas seulement la fenêtre.
+
+\## Ce que dit la règle 12 (`AGENTS.md`)
+
+- **Remisée 11:30 → 19:30** : tout ce qui consomme des **tokens** — penser, écrire les scripts, les lots API, **préparer la nuit**.
+- **Pleine 19:30 → 11:30** : tout ce qui consomme du **GPU/CPU** — entraîner, tester, OCR, docs — **par des scripts préparés** ; l'agent **lance, vérifie, note — il n'explore pas**.
+- **Deux files** par chantier, et **une tâche coûteuse ne commence pas en pleine**.
+
+La formulation précédente (« le travail lourd en remisée, le local en pleine ») était trop vague : elle ne disait pas que **la préparation de la nuit est elle-même un travail de remisée**, ni que l'agent qui explore à 2 h du matin paie le plein tarif.
+
+\## La préparation minutieuse (`plans-tarif.md` § 3)
+
+Avant 19:30, six points obligatoires :
+
+1. l'**objectif** et le résultat attendu, **chiffré** ;
+2. les **scripts** et commandes exactes, **testés sur un échantillon** (dry-run) ;
+3. ce qui peut **échouer**, le code de sortie et la conduite (relancer, arrêter, écrire) ;
+4. le **contrôle négatif** ;
+5. le **budget** de la nuit (`cout_api.py --seuil-nuit`) ;
+6. l'**heure d'arrêt** et ce qui doit être écrit au réveil.
+
+Et la limite est nommée : *« une nuit non préparée paie le plein tarif : l'agent qui cherche, teste et relance à 2 h du matin fait exactement ce que la préparation devait lui éviter. »*
+
+`docs/methode/continuite.md` porte le même cycle côté sessions : **un goal de nuit se prépare en remisée et s'exécute en local**.
+
+\## Pourquoi maintenant
+
+C'est la mesure du tour précédent qui rend la règle concrète : **1 005×** entre l'agent et le professeur, **60 %** de la facture au plein tarif, **56 %** en lecture de cache. Les chiffres restent dans la fiche (`reports/rapport-cout-deux-usages.md`) ; les directives ne portent que la règle.
+
+\## Commit et contrôles
+
+- Commit **`cb243843`** : AGENTS, `plans-tarif`, `continuite`, état et récit.
+- **T0 : 3 992 / 4 000 mots** (AGENTS 1 199, en-cours 1 593, tâche 1 200) ; pour tenir, j'ai resserré sans perte les règles 1, 3, 5 et 9.
+- `verifie_en_cours`, `sessions --check --strict`, `audit --verifier`, `revue_documentation`, `verifie_journal`, `verifie_etat_a_jour` : **verts**. Arbre propre.
+
+**À noter** : une autre session a commité des mesures **A5** pendant ce travail (`3db1ee1e`) et écrit l'état au même moment. Je n'ai pas touché à son contenu ; j'ai vérifié le diff avan
+… [246 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -227,7 +265,7 @@ L'agent est un client DeepSeek : chaque `assistant/message` est facturé, **la n
 - **T1** Inspect en-cours format without long session
 - **T1** Read results protocol
 - **T1** Read continuity intro and filing rules
-- … et 130 autres
+- … et 132 autres
 
 ## 4. Mesures et résultats marquants
 

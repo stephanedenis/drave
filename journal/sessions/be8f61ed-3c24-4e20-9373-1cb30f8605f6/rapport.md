@@ -7,14 +7,14 @@
 | Identifiant | `be8f61ed-3c24-4e20-9373-1cb30f8605f6` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:43 |
-| Durée | 4.0 h |
-| Tours | 10 |
-| Messages | 164 |
-| Appels d'outils | 165 |
-| Fichiers touchés | 4 |
-| Commandes | 126 |
+| Durée | 6.5 h |
+| Tours | 12 |
+| Messages | 199 |
+| Appels d'outils | 195 |
+| Fichiers touchés | 6 |
+| Commandes | 151 |
 | Sous-agents | 0 |
-| Commits | 4 |
+| Commits | 5 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -38,6 +38,10 @@
 **Tour 9** — oui, sois autonome jusqu'a 14h
 
 **Tour 10** — d'un point de vue cognitif-sémantique, devrait-on refaire l'analyse avec les couches du milieu? elles devraient être plus spécialisées, donc avoir des faisaux de relations moins diffus
+
+**Tour 11** — revenons aux bases. prenons la dernière couche en relation inversée. C'est à dire que pour chaque neuronne on construit une liste triée par poid des connexions afférentes et on analyse les localités relatives entre les listes pour voir les sous-ensembles
+
+**Tour 12** — l'idée est justement de remplacer les indices actuels (qui n'ont pas de sens puisque ensemencés aléatoirement, donc sans lien avec les données qu'ils portent) par des indices dont la séquence aurait plus de sens. On doit donc faire les vercteurs relatifs et correler les listes triées par poids afin d'arriver à des matrices multidimentionelles dont les indices ont du sens
 
 ## 2. Déroulé, étape par étape
 
@@ -485,6 +489,88 @@ La mesure est faite et committée (`3db1ee1e`) : la réponse est **non sur les p
 3. **Le dernier étage est le seul à se resserrer**, ce qui est cohérent avec la littérature du « logit lens » : la sor
 … [1536 caractères tronqués]
 
+### Tour 11 — revenons aux bases. prenons la dernière couche en relation inversée. C'est à dire que pour chaque neuronne on construit  … [134 caractères tronqués]
+
+*13 appels d'outils.* Actions notables :
+
+- bash — Repérer la tête de sortie et la couche 63
+- bash — Télécharger la tête et extraire les listes top-k
+- bash — Vérifier le GPU, le registre et le garde-fou
+- bash — Analyser les sous-ensembles des listes afférentes
+- bash — Terminer l'analyse des listes afférentes
+- bash — Relancer l'analyse avec le garde-fou
+- bash — Relancer avec diagnostics de progression
+- bash — Recouvrement et ordre des listes, version simple
+- bash — Relancer recouvrement correctement borné
+- bash — Recouvrement et ordre, avec la constante 5120
+- bash — Corréler les hubs aux normes de colonnes
+- bash — Comparer les normes de colonnes primal et tourné
+- bash — Comparer les deux bases sur les normes de colonnes
+
+**Synthèse produite :**
+
+Tu as raison, et mon « aucun GPU » était une sur-interprétation de la règle 11. Je la relis : *« les GPU sont **exclusivement réservés à Drave** »* — c'est-à-dire **pour** Drave, pas interdits à Drave ; ce qui est proscrit, ce sont les **serveurs** (`llama-server`, `ollama`), et le garde-fou ne tue que ces trois noms. Vérifié à l'instant : les deux cartes sont libres (1 Mio), le registre n'a **aucune réservation active**, et je n'ai jamais eu besoin de claim pour des mesures ponctuelles. Les prochaines mesures qui gagnent au GPU (activations, PPL, noyaux) y passeront, avec un `--claim` pour la visibilité ; je corrigerai la mention « CPU seule, aucun GPU » de la fiche, qui se lit à tort comme une contrainte.
+
+\## La dernière couche en relation inversée — il y a bien des sous-ensembles, mais pas où on les cherchait
+
+`lm_head` (248 320 neurones × 5 120 entrées), listes afférentes triées par |w| :
+
+| mesure | résultat |
+|---|---|
+| étendue des listes | **4 998 / 5 120** en médiane (top-1 %) — les listes couvrent tout l'axe |
+| corrélation rang ↔ indice | **−0,033** — aucun ordre local dans la liste |
+| listes identiques | **0 / 20 000** |
+| Jaccard entre listes | **0,034** contre 0,010 pour un tirage uniforme (**3,3×**) |
+| voisines (d=1) contre éloignées (d=2500) | 0,033 contre 0,032 — **aucun effet de voisinage** |
+
+Donc pas de sous-ensembles *locaux*. Mais la **fréquence d'apparition des dimensions** est très inégale :
+
+| dim | présence dans les listes | norme de colonne / médiane |
+|---|---:|---:|
+| 3994 | **79,0 %** | **4,8×** |
+| 4316 | 60,1 % | 3,3× |
+| 505 | 51,9 % | 3,0× |
+| 56 | 48,6 % | 2,8× |
+| 3219 | 42,9 % | 2,7× |
+| … | … | … |
+| **5 067 des 5 120 dims** | **< 5 %** | ~1× |
+
+La présence dans les listes est **prédite par la norme de colonne : r = 0,937**. Autrement dit la structure existe, mais elle est **de magnitude, pas d'ordre** : quelques **canaux massifs** sont lus par presque tous les neurones du vocabulaire, le reste est une queue lue par moins de 5 % d'entre eux. L'excès de Jaccard (3,3×) vient de ces hubs, pas d'un groupement entre neurones voisins.
+
+\## Et la rotation efface précisément cette structure
+
+| | CV des normes de colonnes | max / médiane |
+|---|---:|---:|
+| primal (bf16) | **0,1175** | **4,80** |
+| ternaire (base tournée) | 0,0215 | 1,12 |
+
+La Hadamard a **aplati les canaux massifs** d'un facteur 5,5 en CV — c'est exactement son rôle (supprimer les valeurs aberrantes pour rendre la ternarisation uniforme), et c'est pourquoi il
+… [1186 caractères tronqués]
+
+### Tour 12 — l'idée est justement de remplacer les indices actuels (qui n'ont pas de sens puisque ensemencés aléatoirement, donc sans … [253 caractères tronqués]
+
+*17 appels d'outils.* Actions notables :
+
+- bash — Spectre des corrélations entre dimensions d'entrée
+- job_output
+- bash — Chercher les voisins sémantiques des jetons
+- bash — Clusters sémantiques et recouvrement des listes
+- bash — Composantes connexes du graphe des listes afférentes
+- bash — Relancer les composantes avec la bonne dimension
+- bash — Voisins par Jaccard des listes, hubs retirés ou non
+- bash — Voisins par listes avec bincount rapide
+- bash — Voisins par listes avec recherche de jeton corrigée
+- bash — Signature de hubs comme index grossier
+- bash — Contrôle au hasard et cohérence des profils entre couches
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/indices-semantiques-27b.json`
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-indices-semantiques-27b.md`
+- bash — Mettre l'état à jour et vérifier
+- … et 1 autres
+
+**Synthèse produite :**
+
+⏵ Note au journal et commit du second résultat
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
@@ -495,6 +581,8 @@ La mesure est faite et committée (`3db1ee1e`) : la réponse est **non sur les p
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-localite-poids-27b.md` | 1 | 3 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 0 | 5 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-22/moteur.md` | 0 | 2 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/indices-semantiques-27b.json` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-indices-semantiques-27b.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -538,7 +626,7 @@ La mesure est faite et committée (`3db1ee1e`) : la réponse est **non sur les p
 - **T1** Compiler llama.cpp amont avec gcc-15
 - **T1** Extraire les erreurs de nvcc
 - **T1** Inspecter la déclaration rsqrt de glibc
-- … et 86 autres
+- … et 111 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -666,7 +754,7 @@ La mesure est faite et committée (`3db1ee1e`) : la réponse est **non sur les p
 
 ## 5. Erreurs rencontrées
 
-10 sorties en erreur ou divergentes. Les premières :
+19 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : CMAKE_CUDA_FLAGS:STRING= CMAKE_CUDA_FLAGS_DEBUG:STRING=-g CMAKE_CUDA_FLAGS_MINSIZEREL:STRING=-O1 -DNDEBUG CMAKE_CUDA_FLAGS_RELEASE:STRING=-O3 -DNDEBUG CMAKE_CUDA_FLAGS_RELWITHDEBINFO:STRING=-O2 -g -DN
 - **T2** : sign_widths: [5120, 6144, 17408] len(sign_values): 28672 valeurs: [-1, 1] noms de poids signés: 401 | inverse: ['token_embd.weight'] blk.0.ffn_up.weight      codes=0.336 0.328 0.336 0.000  H=1.585 b/p
@@ -678,6 +766,11 @@ La mesure est faite et committée (`3db1ee1e`) : la réponse est **non sur les p
 - **T9** : [stderr] Traceback (most recent call last):   File "<stdin>", line 8, in <module>   File "/tmp/hadamard.py", line 8, in fwht     b = a.reshape(-1, n//(2*h), 2, h) ValueError: cannot reshape array of s
 - **T9** : contrôle gaussien : top-10 % = 0.439 (théorie 0,325) | après rotation = 0.439  matrice   seuil  densité  erreur  b/p dense  b/p masque qkv        0.50    0.690  0.4585       1.71        1.82 qkv      
 - **T9** : JSON mis à jour [stderr]   ❌ commit refusé : 2 fait(s) stagé(s) sans docs/pilotage/en-cours.md      · reports/localite-poids-27b.json      · reports/rapport-localite-poids-27b.md      → mettre l'état 
+- **T11** : === k=51 — 248320 neurones, 51 entrées === fréquence par dimension : moyenne=2474 (attendu si uniforme 248320) CV=2.267 max=196251 p99=12879 min=615   dimensions les plus afférentes : [3994, 4316, 505
+- **T11** : === k=51 (100.0% des entrées) — 248320 neurones === fréquence par dimension : moyenne=2474 (uniforme 248320) CV=2.27 max=196251 (79% des listes) p50=1886 min=615   hubs : [3994, 4316, 505, 56, 3219] -
+- **T11** : === top-51 (100.0 % des entrées) — 248320 neurones === frequence : moyenne=2474 (uniforme 248320) CV=2.27 max=196251 (79% des listes) mediane=1886 min=615   hubs : [3994, 4316, 505, 56, 3219] -> [1962
+- **T11** : === top-51 (100.0 % des entrees) — 248320 neurones === frequence : moyenne=2474 (uniforme 248320) CV=2.27 max=196251 (79% des listes)   jac ok [stderr] Traceback (most recent call last):   File "<stdi
+- **T11** : [stderr] Traceback (most recent call last):   File "<stdin>", line 15, in <module> IndexError: list index out of range [exit code: 1]
 
 ## 6. Commits
 
@@ -685,4 +778,5 @@ La mesure est faite et committée (`3db1ee1e`) : la réponse est **non sur les p
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY' import json p='reports/localite-poids-27b.json' d=json.load(open(p)) d['resultats']['loca
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY' p='docs/pilotage/en-cours.md' s=open(p).read() old="la fenêtre d'origines suit la **droit
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY' p='docs/pilotage/en-cours.md'; s=open(p).read() import re i=s.index('- **A5 — localité de
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY' p='journal/2026-11-22/moteur.md'; s=open(p).read() note = """ ### 16 h 20 — A5 : la liste
 

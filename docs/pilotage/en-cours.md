@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-22, 13 h 20 HNE (A5 — la localité des poids est nulle, la fenêtre suit la droite 45° sur le bf16 comme sur le ternaire ; le seul gain est le seuil ternaire, −9 à −13 % d'octets à erreur égale)**
+**Mis à jour : 2026-11-22, 16 h 30 HNE (A5 — la localité des poids est nulle, la fenêtre suit la droite 45° ; le seul gain est le seuil ternaire, −9 à −13 % ; et la liste afférente est une empreinte de sens, mais elle ne compacte rien et la tête n'a pas les canaux du corps)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 
@@ -30,7 +30,6 @@
 
 ## Ce qui est en cours
 
-- **Clôture — 5 mandats** : `29ad180d` (S), `e181ce02` (Pensée), `aeafe951` (D) et les deux hubs `1e7ef596`/`536cd5d6` sont clos avec preuve ; **3** mandats ouverts étaient hors d'`en-cours` ; [fiche](../../reports/rapport-cloture-sessions.md).
 - **Coût — deux usages** : **149,03 $** DSH contre **0,148 $** professeur (**1 005×**) ; **règle 12** : la nuit se prépare en remisée et s'exécute en local ([fiche](../../reports/rapport-cout-deux-usages.md), [cycle](../../docs/pilotage/plans-tarif.md)).
 - **N2 — 100 M mesuré · corpus épinglé** : banc apparié — greedy **0,882** vs **0,884** (34 M), répétition **6** vs **9** ; [fiche](../../reports/rapport-banc-generation-100m.md) ; **corpus épinglé** (manifeste `fae5bb73…`, `--verifie` 6,5 s) ; **val épinglé 4,6792** contre **4,0139** sur la fin du train (**+16,57 %**, mêmes poids) — [pin](../../reports/rapport-corpus-epingle.md), [val](../../reports/rapport-natif-val-deux-decoupages.md).
 - **L — le bloc langue** : contrat ; frontière script 1,0 / langue 0,137/0,9687 ; fusion réparée **0,9309/0,8226/0,8784/0,9954**.
@@ -40,6 +39,7 @@
 - **N — l'entraînement, les corpus et le décodage** (18-21/11) : 73 M **4,6792 → 3,0098** ; **150 M** v1 **2,844** / v2 **3,038** ; **nuit** : palier 1 (3,69 Go) **7,03-7,05** à 110k, il plafonne ; **rejeu des fenêtres** (défaut trouvé, `--compteur-suite` validé) ; **matrice** : dans le registre 2,68-2,74 pour tous, **hors registre le plein texte gagne** (3,58) ; [nuit](../../reports/rapport-nuit-palier1-110k.md), [matrice](../../reports/ppl-matrice-bloc2.json), [rejeu](../../reports/rapport-rejeu-des-fenetres.md), [sélection](../../reports/rapport-selection-contenu.md).
 - **A2.6 — la règle des experts** (18-19/11) : bande **7,0 Go/s** (16 : aucun gain), chemins optimisés lents, PPL **37,2013** ; **branchée** en trace sous opt-in sur le vrai 30B (**1,10 Go/jeton · 156,9 ms → VRAM**), **15/15** tests, **porte** dédiée ; la **décision**, les **bandes** et le garde des clusters ; **lire** les clusters reste ; [recon](../../reports/rapport-a2.6-reconnaissance.md), [bande](../../reports/rapport-a2.6-bande-experts.md), [branchement](../../reports/rapport-a2.6-branchement.md).
 - **A5 — localité des poids, 27B** (22/11) : la fenêtre d'origines suit la **droite 45°** sur le bf16 et le ternaire (neuf matrices, cinq couches, `B = 32` et 128 ; le milieu est plat, seule la couche 63 diffère) ; lignes **gaussiennes** (décile 0,444 contre 0,439) ; le dé-tournement exact ne récupère rien ; **seul gain, le seuil** 0,75× — **1,55 b/p contre 1,71** à erreur égale (**−9 à −13 %**) — [fiche](../../reports/rapport-localite-poids-27b.md), [JSON](../../reports/localite-poids-27b.json). Suite : **PPL** contre 4,7165.
+- **A5 — indices sémantiques, 27B** (22/11) : la liste afférente top-51 est une **empreinte de sens** (« Paris » → 巴黎, Parigi, باريس ; « walking » → walked, walks), Jaccard 0,10-0,21 contre 0,031 de moyenne et 0,010 d'uniforme ; mais **aucune communauté** (composante géante de 878 jetons) et la tête n'a **pas** les canaux du corps (r ≈ 0,00 contre 0,90-0,97 entre couches 15-47) — [fiche](../../reports/rapport-indices-semantiques-27b.md), [JSON](../../reports/indices-semantiques-27b.json). Suite : métrique quantitative puis PPL.
 
 ## Les chiffres de l'état
 
@@ -49,7 +49,7 @@
 |---|---|---|
 | portes | **91** (dont `porte-a2.6-experts` le 18/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **837** / **1151** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **838** / **1152** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **131** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **240** / **15** (14 terminés, 1 ouvert) | `python3 tools/audit_sessions.py` |
