@@ -15,11 +15,15 @@
   `tools/porte-sessions.sh`, `tools/index_reports.py`, `tools/surveille_sessions.py`,
   `journal/sessions/536cd5d6-…/`.
 - **Heartbeat** : 2026-11-03 13:42 EST
-- **Prochaine action** : la reprise est portée par `1e7ef596` (hub) : intégration, passe de portes,
-  puis les runs longs N2 ; l'état du 04/11 est la source.
+- **Prochaine action** : aucune — relais pris par `1e7ef596` (hub du 04/11), puis par les
+  sessions N2 ; session close.
 - **Ressources** : `cpu1` 1 fil, `ram` 1 Gio (claim `jour`) ; aucun GPU ; registre à jour, file vide.
 - **Nuit** : consigne `plan-travail` § 10.7 ; quatre sessions productives ; bilan 08 h.
-- **État** : en pause
+- **État** : terminé
+- **Clôture** : 2026-11-22 — le relais annoncé par le plan est allé au bout : `1e7ef596` écrit
+  l'état du 04/11 (`59329788`, `0582a6e1`) et finit la passe (83 portes, 79 vertes, 4 rouges
+  catégorisées, `14d2ac7d`) ; les runs longs N2 sont mesurés par `0733c5bb`, close le 05/11.
+  Rien n'attend cette session.
 - **Arrêt constaté** : reboot du 03/11 19 h 33 ; reprise par le hub `1e7ef596` le 04/11 08 h.
 - **Plan** : 1) ~~audit des 111 sessions et du pilotage~~ ; 2) ~~plan de session~~ ; 3) **commits par
   flux** ; 4) **état cohérent** (140/140, gold 432, N2.ac, reboot) ; 5) **mandats** (N2, S, clôture

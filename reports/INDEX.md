@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **778 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **832 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -17,8 +17,16 @@
 | [fiche-nuit-17-10.md](fiche-nuit-17-10.md) | La nuit du 17 au 18 octobre : la couche commune entrée-sortie, de 2 langues à 448 |
 | [inventaire-donnees-entrainement.md](inventaire-donnees-entrainement.md) | L'inventaire local des données pour l'entraînement |
 | [note-panini-334.md](note-panini-334.md) | Note pour Panini/NIPADA — le §334 : votre loi reproduite, votre β époque non, et pourquoi |
+| [rapport-100m-30k.md](rapport-100m-30k.md) | Le 100 M à 30 000 pas — le run de nuit |
+| [rapport-100m-palier1.md](rapport-100m-palier1.md) | Le 100 M sur le palier 1 (3,44 Go) — le test de la donnée |
+| [rapport-150m-lr.md](rapport-150m-lr.md) | Le 150 M : à lr 3e-4 le palier ne casse pas, à 1e-4 il casse vers 1 550 pas |
+| [rapport-150m-nuit.md](rapport-150m-nuit.md) | Le palier 1 : deux 142 M, deux corpus, 110 000 pas — v1 garde la PPL, v2 gagne l'échantillonnage |
 | [rapport-32b-couche-confondant.md](rapport-32b-couche-confondant.md) | Le 32 B : le pont à 0,49 — et le confondant de la couche relative |
 | [rapport-8bits.md](rapport-8bits.md) | Drave — 8 bits : la perfection est-elle atteignable ? |
+| [rapport-a2.6-bande-experts.md](rapport-a2.6-bande-experts.md) | A2.6 — la bande des experts : 7,0 Go/s à 8 fils, saturation à 8, PPL 37,2013 invariante |
+| [rapport-a2.6-branchement.md](rapport-a2.6-branchement.md) | A2.6 — la règle des experts est branchée (trace sous opt-in) : 1,10 Go/jeton, 6,99 Go/s, 156,9 ms → VRAM |
+| [rapport-a2.6-reconnaissance.md](rapport-a2.6-reconnaissance.md) | A2.6 — reconnaissance : les experts et la tête du moteur |
+| [rapport-a2.6-tete-q8.md](rapport-a2.6-tete-q8.md) | A2.6 — la tête Q8_0/Q6_K entre dans la règle, à perte nulle |
 | [rapport-a26-bilan.md](rapport-a26-bilan.md) | A2.6 — l'ordonnanceur est partiel : le générique et le KV sont faits, la tête est refusée, les experts bloqués |
 | [rapport-a26-lot-disque.md](rapport-a26-lot-disque.md) | A2.6 / A8.3 — le lot sur le disque : il accélère le calcul, il ne divise pas les lectures |
 | [rapport-a80-audit-final.md](rapport-a80-audit-final.md) | A8.0 — audit final : 19/33, les 14 restantes classées |
@@ -57,6 +65,7 @@
 | [rapport-aiguille.md](rapport-aiguille.md) | L'aiguille dans la botte de foin : où en est la mesure de qualité |
 | [rapport-analyse-flux.md](rapport-analyse-flux.md) | Analyse du flux, couche par couche |
 | [rapport-annotation-independante.md](rapport-annotation-independante.md) | Contrôle indépendant de la convention d'attachement — 20 segments annotés à la main |
+| [rapport-anti-boucle.md](rapport-anti-boucle.md) | L'anti-boucle du moteur de pensée — mesurée, pas promise |
 | [rapport-architecture-memoire.md](rapport-architecture-memoire.md) | Rapport — architecture mémoire : ce qui va en VRAM, en RAM, et sur le disque |
 | [rapport-atomes-niveaux.md](rapport-atomes-niveaux.md) | Table de correspondance — 14 atomes de Panini et 8 niveaux de Drave |
 | [rapport-atomes-prediction.md](rapport-atomes-prediction.md) | B2 — Les 14 atomes prédisent-ils les niveaux de Drave ? Le style de surface, oui ; POS, syntagmes et attachement, non |
@@ -81,6 +90,8 @@
 | [rapport-b13-porte-134.md](rapport-b13-porte-134.md) | B13 — la porte est à 134/140 : le 140/140 de 702b368c ne se rejoue pas ; quatre rouges viennent du sous-module S |
 | [rapport-b13-porte-138.md](rapport-b13-porte-138.md) | B13 — la porte est à 138/140 : les six attendus du sous-module S 00d2a01 sont fixés ; T132/T133 restent |
 | [rapport-b13-porte-140.md](rapport-b13-porte-140.md) | B13 — la porte est à 140/140 : les six attendus du sous-module S 00d2a01 sont fixés ; T132/T133 alignés sur 2/5 (distracteurs r428–r432) |
+| [rapport-banc-612.md](rapport-banc-612.md) | Le banc du modèle natif sur le gold gelé (602 phrases) |
+| [rapport-banc-generation-100m.md](rapport-banc-generation-100m.md) | N4 — le banc de génération du 100 M : la répétition tombe de 9 à 6, la composition ne vient pas |
 | [rapport-banc-generation.md](rapport-banc-generation.md) | Le banc de génération du natif — le modèle a appris les mots, pas la phrase |
 | [rapport-base-reelle.md](rapport-base-reelle.md) | B13 — la base honnête : `evaluer --reel`, 452 phrases réelles, et ce que le synthétique cachait |
 | [rapport-bilan-chantier.md](rapport-bilan-chantier.md) | J10.1 — le bilan du chantier : F1 0,7533 → 0,7902, attachement 236 → 238, Panini mesuré et borné |
@@ -121,6 +132,7 @@
 | [rapport-classement-appris.md](rapport-classement-appris.md) | B13 — classement appris des candidats d'attachement : 142/145, mais la règle live est déjà à 137 |
 | [rapport-cli-robuste.md](rapport-cli-robuste.md) | T5 — la robustesse de la CLI : `--duree`, cinq codes de sortie, aide des quatre sous-commandes, `--fichier` sans trace |
 | [rapport-cloture-chantier.md](rapport-cloture-chantier.md) | J14.1 — la clôture : 84 portes, 81 vertes, 3 rouges nommées, le tag `chantier-2026-11-14` |
+| [rapport-cloture-sessions.md](rapport-cloture-sessions.md) | Les sessions — l'audit du 2026-11-22 : 5 mandats clos sur 5, 0 abandonné |
 | [rapport-coherence-docs-2.md](rapport-coherence-docs-2.md) | Cohérence des documents avec le code — second passage |
 | [rapport-coherence-docs-3.md](rapport-coherence-docs-3.md) | Rapport — cohérence de la documentation, troisième passage |
 | [rapport-coherence-docs.md](rapport-coherence-docs.md) | Cohérence des documents avec le code — audit |
@@ -143,14 +155,19 @@
 | [rapport-coordination-s-v2.md](rapport-coordination-s-v2.md) | S — la page `/` ne sert pas la v7, le service ne tourne pas, et les 11 verdicts sont committés |
 | [rapport-coordination-s.md](rapport-coordination-s.md) | S — les 11 verdicts de `/paragraphes` ne sont pas dans git |
 | [rapport-corpus-commun.md](rapport-corpus-commun.md) | Corpus commun Panini/NIPADA ↔ Drave — UDHR, article 1 |
+| [rapport-corpus-disponibles.md](rapport-corpus-disponibles.md) | Les corpus disponibles — l'inventaire (le 22/11) |
 | [rapport-corpus-documents.md](rapport-corpus-documents.md) | Le corpus Documents — 7 496 PDF locaux, 2 992 documents, 845,7 M caractères |
+| [rapport-corpus-epingle.md](rapport-corpus-epingle.md) | N — le corpus d'entraînement est épinglé |
 | [rapport-corpus-gele.md](rapport-corpus-gele.md) | Le corpus gelé — la dérive des bancs est close |
+| [rapport-corpus-palier1.md](rapport-corpus-palier1.md) | Le corpus du palier 1 : les résumés Wikipédia, 3,69 Go à 753 o/ligne |
 | [rapport-corpus-pdf.md](rapport-corpus-pdf.md) | Le corpus PDF local — les livres et les cours |
+| [rapport-corpus-v2.md](rapport-corpus-v2.md) | Le corpus v2 est promu et épinglé : 6,90 Go dans `data/`, manifeste `9861fb39…` |
 | [rapport-corpus-wiki-texte.md](rapport-corpus-wiki-texte.md) | Le texte intégral de Wikipédia — les dix langues |
 | [rapport-corpus-wikipedia.md](rapport-corpus-wikipedia.md) | Les corpus Wikipédia par langue |
 | [rapport-couche-distante.md](rapport-couche-distante.md) | A7.6 — une couche exécutée à distance : logits identiques au bit près |
 | [rapport-couche-int8-canal.md](rapport-couche-int8-canal.md) | A7.8 — int8 par canal : l'argmax tient, le bit non |
 | [rapport-couche-int8.md](rapport-couche-int8.md) | A7.7 — int8 sur le hidden : le volume baisse, la fidélité casse |
+| [rapport-courbe-r1-r3.md](rapport-courbe-r1-r3.md) | La courbe 3 000 → 53 000 pas : la PPL baisse encore, l'échantillonnage repart au 5e tour, le greedy reste cassé |
 | [rapport-cout-chunker.md](rapport-cout-chunker.md) | Coût des règles d'attachement du chunker — O(n²) réel, cache ×12 à 160 tokens |
 | [rapport-cpu-aer.md](rapport-cpu-aer.md) | Drave — l'architecture « push » (AER) sur CPU |
 | [rapport-croisement-push-pull.md](rapport-croisement-push-pull.md) | Croisement push / pull — quand l'architecture événementielle est-elle justifiée ? |
@@ -158,8 +175,11 @@
 | [rapport-cycle-entraine.md](rapport-cycle-entraine.md) | C2 bis — le cycle ENTRAÎNÉ : ×228 au pas 4, mais il dégrade encore (et le moteur le confirme) |
 | [rapport-cycle-rapide.md](rapport-cycle-rapide.md) | Le cycle rapide : l'article 1 de l'UDHR dans 399 langues |
 | [rapport-decision-par-couche.md](rapport-decision-par-couche.md) | La décision par couche : à 20-56 % de densité, le dense gagne (2 %) ; le push est pour les couches creuses |
+| [rapport-decodage-r1.md](rapport-decodage-r1.md) | Le décodage du 73 M à 13 000 pas : top-40 à T=0,5 bat le greedy sur tous les axes |
 | [rapport-decoupage-moe.md](rapport-decoupage-moe.md) | Rapport — découpage des MoE en clusters, pour notre mode d'opération |
 | [rapport-decoupage-v41.md](rapport-decoupage-v41.md) | Rapport — Le découpage de V4.1 : la couture exacte, et l'instrument innocenté |
+| [rapport-dedup-blocs.md](rapport-dedup-blocs.md) | N — dédoublonner 7,50 Go par blocs : 954 Mio de RSS, 0 bloc écarté, 5,2 % de shingles déjà vus |
+| [rapport-dedup-lignes.md](rapport-dedup-lignes.md) | N — dédoublonner 7,50 Go par ligne : 24,7 M lignes retirées, 603 Mo (8,04 %), 1 054 Mio de RSS |
 | [rapport-deepseek.md](rapport-deepseek.md) | B9 — DeepSeek pour le langage, GPU pour le modèle natif |
 | [rapport-design-H-carte-sorties.md](rapport-design-H-carte-sorties.md) | Dessin H — la carte des points de sortie : la borne monte quand on sort tard, mais le gain atteignable s'effondre |
 | [rapport-design-H-profondeur-routee.md](rapport-design-H-profondeur-routee.md) | Dessin H — profondeur routée : la borne de l'oracle vaut ≈ 31 % des jetons, et le chemin court reste derrière le chemin long même là où il est le plus sûr |
@@ -168,6 +188,9 @@
 | [rapport-dev-test-v10.md](rapport-dev-test-v10.md) | B13 — dev/test en v10 : dev 152/152, test 68/68, l'exact est saturé et le split ne bouge plus que par la couverture |
 | [rapport-dev-test-v7.md](rapport-dev-test-v7.md) | B13 — dev/test en v7 : dev 133/134, test 62/62, le split tient sur trois découpages |
 | [rapport-dialogue-diabla.md](rapport-dialogue-diabla.md) | Le dialogue réel (DiaBLa) : +40,3 / +44,2 au 1,5 B — mais la référence est une **post-édition**, pas une traduction |
+| [rapport-diversite-sources.md](rapport-diversite-sources.md) | La diversité du corpus : les sources ne se laissent pas moissonner (503 Gutenberg, Wikisource à transclusions) |
+| [rapport-diversite-wikisource.md](rapport-diversite-wikisource.md) | D — La diversité n'est plus bloquée : Wikisource par les Pages, 4 livres, 3,48 Mo |
+| [rapport-donnees-inventaire.md](rapport-donnees-inventaire.md) | L'inventaire des données pour le palier 1 : 1,02 Go épinglés sur 3–6 Go demandés |
 | [rapport-drapeaux-ignores.md](rapport-drapeaux-ignores.md) | Drapeaux et variables « analysés mais jamais appliqués » — audit systématique |
 | [rapport-drvm-n01.md](rapport-drvm-n01.md) | N0.1 — DRVM se lit-il ? Oui, et le payload est enfin vérifié |
 | [rapport-drvm-parite.md](rapport-drvm-parite.md) | N0.3b — DRVM ↔ checkpoint : 114/114 tenseurs identiques |
@@ -215,11 +238,14 @@
 | [rapport-gold-reel-50.md](rapport-gold-reel-50.md) | R0.7 / B13 — le gold réel étendu : 50 phrases que l'heuristique rate, et ce qu'elles disent |
 | [rapport-gold-split.md](rapport-gold-split.md) | B13 — le gold coupé en dev/test : les gains généralisent (test 0,9815, dev 0,9811) |
 | [rapport-gpt-oss-perplexite.md](rapport-gpt-oss-perplexite.md) | Perplexité de gpt-oss : deux bugs réels, une prémisse fausse |
+| [rapport-gpu-scatter-grille.md](rapport-gpu-scatter-grille.md) | P1b — la grille : la banque est un remède à la contention, pas un accélérateur |
+| [rapport-gpu-scatter.md](rapport-gpu-scatter.md) | P1 — la dispersion GPU optimisée bat la projection FPGA |
 | [rapport-gpu-scores.md](rapport-gpu-scores.md) | Noyau GPU de scores d'attention — le premier des trois du top-k |
 | [rapport-gpu-tandem-nvlink.md](rapport-gpu-tandem-nvlink.md) | Le tandem GPU (2 × Quadro RTX 5000, NVLink) : ce qu'il fait, ce qu'il pourrait faire |
 | [rapport-gpu-tandem.md](rapport-gpu-tandem.md) | Les deux GPU en tandem NVLink contre le CPU — ce qui se décharge, et à quel prix |
 | [rapport-gpu-topk-selection.md](rapport-gpu-topk-selection.md) | Rapport — la sélection top-k et la somme sur GPU (noyaux 2 et 3 du plan) |
 | [rapport-gpu-topk-tout.md](rapport-gpu-topk-tout.md) | Le top-k GPU : le noyau fusionné gagne jusqu'à ~64 k clés, la chaîne séparée au-delà |
+| [rapport-grammaticalite-100m.md](rapport-grammaticalite-100m.md) | N4 — la grammaticalité du « 100 M » : moins de GV, plus de ciment, un banc piégé par la boucle |
 | [rapport-granularite-flux.md](rapport-granularite-flux.md) | Granularité des listes et volume des flux entre unités — mesuré |
 | [rapport-grappe-deportee.md](rapport-grappe-deportee.md) | A7.4 — la grappe déportée : le flux ne transporte plus les zéros |
 | [rapport-grappe-intra-couche.md](rapport-grappe-intra-couche.md) | A7.3 — la grappe intra-couche : le top-1024 (21 %) rend la même perplexité |
@@ -234,6 +260,7 @@
 | [rapport-ie-sous-familles.md](rapport-ie-sous-familles.md) | C3.2d — l'indo-européen à 14,7 % est un effet de composition |
 | [rapport-inference.md](rapport-inference.md) | Inférence complète en Rust — Qwen2.5-0.5B sans GPU, sans BLAS, sans dépendance |
 | [rapport-inventaire-panini.md](rapport-inventaire-panini.md) | Inventaire Panini — état daté du 7 novembre 2026 |
+| [rapport-j4-seconds-cadres.md](rapport-j4-seconds-cadres.md) | J4 — les seconds cadres : un second annotateur ne confirme pas l'or de rôles (F1 0,71), et certains désaccords sont les erreurs de l'or |
 | [rapport-jeux-symboliques.md](rapport-jeux-symboliques.md) | B5/B6 — les jeux symboliques : 112 surfaces, 100 % au niveau 4, 33/33 paires invariantes |
 | [rapport-kv-attention.md](rapport-kv-attention.md) | A7.11 — le KV int8 change 2,3 % des argmax d'attention |
 | [rapport-kv-cache-fenetre.md](rapport-kv-cache-fenetre.md) | A7.22 — fenêtre f32 glissante : pire que le cache mixte |
@@ -324,7 +351,11 @@
 | [rapport-n2-propre.md](rapport-n2-propre.md) | N2.h1 — Le corpus propre : la validation n'était pas tenue à l'écart, et la porte honnête vaut 3,09 |
 | [rapport-n2-r11.md](rapport-n2-r11.md) | R1.1/R1.2 — Les positions relatives ôtent l'explosion, la fenêtre entraînée donne la lecture |
 | [rapport-n2-r12-2048.md](rapport-n2-r12-2048.md) | R1.2 — La fenêtre 2 048 et le point d'équilibre : à octets constants, 1 024 gagne ; à pas constants, plus de données gagnent |
+| [rapport-n3-court.md](rapport-n3-court.md) | N3.10 — `court` : le premier profil qui change le coût |
 | [rapport-n3-inventaire.md](rapport-n3-inventaire.md) | N3 — l'inventaire exécutable : 17 portes vertes, la fiche de backlog était périmée |
+| [rapport-n3-moteurs.md](rapport-n3-moteurs.md) | N3.9 — les deux moteurs rendent le même corps |
+| [rapport-n3-route.md](rapport-n3-route.md) | N3.8 — les routes sont exécutées, et leur sémantique est mesurée |
+| [rapport-n3-variante.md](rapport-n3-variante.md) | N3.7 — les variantes d'implémentation sont un contrat |
 | [rapport-n3.1-etat.md](rapport-n3.1-etat.md) | N3.1 — l’état des opérations natives : une porte composée serait prématurée |
 | [rapport-n3.2a-service.md](rapport-n3.2a-service.md) | N3.2a — le service natif répond, et il est déterministe |
 | [rapport-n3.2b0-profondeur.md](rapport-n3.2b0-profondeur.md) | N3.2b0 — la profondeur de service est branchée, et le service lisait mal les requêtes |
@@ -348,6 +379,7 @@
 | [rapport-n4-porte-execution.md](rapport-n4-porte-execution.md) | N4 — la porte d'exécution : le chemin court entraîné est mesuré par le MOTEUR (÷1,47 et ÷1,24) |
 | [rapport-natif-exploitable.md](rapport-natif-exploitable.md) | Le modèle natif, que manque-t-il ? — la synthèse honnête (16/11) |
 | [rapport-natif-numpy.md](rapport-natif-numpy.md) | L'inférence numpy du natif — 4/4 de parité, sans torch |
+| [rapport-natif-val-deux-decoupages.md](rapport-natif-val-deux-decoupages.md) | N — la validation change tout : 4,01 ou 4,68 selon le découpage, mêmes poids |
 | [rapport-native-21m-20k.md](rapport-native-21m-20k.md) | N2.9 — student 21,63 M sur 20 000 pas : 3,381, toujours derrière 11,47 M |
 | [rapport-native-8b-warm.md](rapport-native-8b-warm.md) | N2.29 — 8 blocs réchauffés : 2,866, toujours derrière 2,708 |
 | [rapport-native-8b.md](rapport-native-8b.md) | N2.28 — 8 blocs : PPL 4,84, négatif |
@@ -405,8 +437,12 @@
 | [rapport-native-sft.md](rapport-native-sft.md) | N4.6 — SFT minimal : 24/24 vus, 0/4 tenus |
 | [rapport-native-test.md](rapport-native-test.md) | N0.11 — test Rust de la passe avant native |
 | [rapport-native-tetes.md](rapport-native-tetes.md) | N1.4 — les têtes précoces de `drave-n0` : 55,2 / 60,9 / 62,1 % |
+| [rapport-nettoyage-corpus.md](rapport-nettoyage-corpus.md) | Le corpus nettoyé : 6,874 Go, `]]` à zéro, 40,4 M lignes de contenu — le test à 30 000 pas est lancé |
 | [rapport-niah-fragilite.md](rapport-niah-fragilite.md) | Le critère de `porte-indice` ne survit pas à une reconstruction de son entrée |
 | [rapport-nli-francais-dur.md](rapport-nli-francais-dur.md) | Le NLI français plus dur que XNLI : DACCORD +26,9, GQNLI +56,7 — et le 1,5 B bat le 3 B |
+| [rapport-nuit-21-22.md](rapport-nuit-21-22.md) | La nuit du 21 au 22 novembre — ce qui a été mesuré, écrit, committé |
+| [rapport-nuit-palier1-110k.md](rapport-nuit-palier1-110k.md) | La nuit du 20-21/11 : le palier 1 à 110 000 pas, et ce que les vals disent vraiment |
+| [rapport-nuit-wikibig.md](rapport-nuit-wikibig.md) | La nuit du 19-20/11 : `wiki_big` seul, 110 000 pas — le corpus de 1 Go qui bat le mélange |
 | [rapport-ocr-cegep-64.md](rapport-ocr-cegep-64.md) | D — le corpus CEGEP à 64 documents est contaminé : DOC2 (val) est un quasi-doublon du train |
 | [rapport-ocr-cegep.md](rapport-ocr-cegep.md) | Le corpus OCR du CEGEP — 147 scans détectés, 91 uniques, 1 982 pages océrisées |
 | [rapport-ocr-pdf-restants.md](rapport-ocr-pdf-restants.md) | D — les 8 `.PDF` restants : 4 documents, 49 pages, 3 doublons — la limite est mesurée |
@@ -418,6 +454,7 @@
 | [rapport-outillage-index.md](rapport-outillage-index.md) | B13 — l'outillage repris : `index_reports` a une aide, et l'index passe de 625 à 677 fiches |
 | [rapport-p0-flux.md](rapport-p0-flux.md) | P0 — Le harnais de flux : compter ce qu'on paie, par provenance |
 | [rapport-page-s-mesure.md](rapport-page-s-mesure.md) | La page `/` de S : 369/0 contre 359/99 — la recette, et pourquoi « 0 » n'est pas « zéro verdict » |
+| [rapport-palier1-resumes.md](rapport-palier1-resumes.md) | Le palier 1 : les résumés Wikipédia, 3,69 Go — à 20 000 pas, il mène `wiki_big` |
 | [rapport-panini-334.md](rapport-panini-334.md) | J12.1 — Le §334 et les 44 œuvres : le retrieval et la prédiction de l'époque vs la filiation |
 | [rapport-panini-manifeste.md](rapport-panini-manifeste.md) | W4 — Panini : le manifeste des 26 signatures V14 et le rejeu disponible |
 | [rapport-pannes-nommees.md](rapport-pannes-nommees.md) | C11 — la panne du pair est nommée au pas et en octets |
@@ -661,6 +698,7 @@
 | [rapport-pont-semantique.md](rapport-pont-semantique.md) | Rapport — le pont linguistique-sémantique, mesuré |
 | [rapport-pool-tampons.md](rapport-pool-tampons.md) | Le pool de tampons : neutre en temps — et l'hypothèse qui l'avait motivé est réfutée |
 | [rapport-portes-p0-p9.md](rapport-portes-p0-p9.md) | Les deux portes, phase par phase (P0 → P9) |
+| [rapport-portes-rouges.md](rapport-portes-rouges.md) | Les deux portes rouges — le diagnostic (structurelles, tolérées, comprises) |
 | [rapport-pos-anglais-v2.md](rapport-pos-anglais-v2.md) | B13 — la POS passe à 83,83 % : la position du sujet tranche (R2a + R3 + R2b) |
 | [rapport-pos-anglais.md](rapport-pos-anglais.md) | POS anglaise — les 176 VERB gold tagués NOUN viennent du défaut nominal, pas de la règle de contexte |
 | [rapport-pos-nombres.md](rapport-pos-nombres.md) | B13 — les nombres ont une POS : 45 tokens réparés, zéro perte |
@@ -674,11 +712,14 @@
 | [rapport-prelire-grappe.md](rapport-prelire-grappe.md) | S4 — le préchargement par grappe : la lecture à la demande rend 29 Mo/s là où la grappe rend 1 230 |
 | [rapport-produit-bloc-l.md](rapport-produit-bloc-l.md) | Audit produit du bloc linguistique — 0 plantage sur 50 phrases, 34/50 avec une anomalie de contrat |
 | [rapport-produit-v0.md](rapport-produit-v0.md) | B13 — le premier produit : `drave` v0, une CLI qui analyse, mesure et rejoue |
+| [rapport-profils-5-modeles.md](rapport-profils-5-modeles.md) | Les profils sur cinq modèles entraînés — ce qui est stable, ce qui dépend du modèle |
+| [rapport-profils-modele.md](rapport-profils-modele.md) | Les profils sur un modèle entraîné — ce que le contrat garantit, et ce qu'il ne garantit pas |
 | [rapport-profils.md](rapport-profils.md) | U3 — `drave profils` : la détection de langue des 398 profils UDHR, exposée |
 | [rapport-programme-evolutif.md](rapport-programme-evolutif.md) | Programme « journaliser, faire évoluer » — ce que la mesure autorise |
 | [rapport-protocole-date.md](rapport-protocole-date.md) | B1 — le protocole Panini à date contrôlée : 60 paires, trois strates, et les 26 signatures qui manquent |
 | [rapport-provenance-v41.md](rapport-provenance-v41.md) | DeepSeek-V4.1 : ce que le fichier dit, et ce qu'il ne dit pas |
 | [rapport-quickstart.md](rapport-quickstart.md) | T3 — le démarrage en 5 minutes : clone public, installation, trois commandes, JSON, tagger, erreurs |
+| [rapport-r0.7-decision.md](rapport-r0.7-decision.md) | R0.7 — la décision de routage du tagger : les options, les chiffres, la recommandation |
 | [rapport-r01-graphe-document.md](rapport-r01-graphe-document.md) | R0.1 — le graphe de document : 51 pages, partitions exactes, fidélité 1,000 |
 | [rapport-r02-controleur.md](rapport-r02-controleur.md) | R0.2 — le contrôleur de lecture : 100 % de récupération à 30 % du budget |
 | [rapport-r03-banc-complet.md](rapport-r03-banc-complet.md) | R0.3 — le banc complet : 249 questions, 30 documents, et le modèle sur GPU |
@@ -695,6 +736,7 @@
 | [rapport-r06-publication.md](rapport-r06-publication.md) | R06 v6 — la cascade à confiance est publiée : deux fichiers, un seuil, une recette |
 | [rapport-r06-relecture.md](rapport-r06-relecture.md) | R06 — la relecture : relire plus ne sert à rien, changer de lecteur ne s'aiguille pas |
 | [rapport-r07-routeur.md](rapport-r07-routeur.md) | R0.5 — le routeur : le signal prédit (0,839), la règle ne transfère pas |
+| [rapport-r1-13000-pas.md](rapport-r1-13000-pas.md) | Le 73 M à 13 000 pas — l'échantillonnage décolle, le greedy se dégrade |
 | [rapport-r1-preparation.md](rapport-r1-preparation.md) | La préparation de R1.1/R1.2 — ce qui est prêt, ce qui bloque |
 | [rapport-r13-decision.md](rapport-r13-decision.md) | R13 — la décision : rester en octets, parce que le BPE ne gagne pas à octets égaux |
 | [rapport-r13-tokenisation.md](rapport-r13-tokenisation.md) | R13.0 — BPE : 3,4 à 5,2 octets par jeton, réversible ; la PPL reste à mesurer |
@@ -713,6 +755,7 @@
 | [rapport-raid0-nvme.md](rapport-raid0-nvme.md) | Le raid0 de 4 NVMe en service — débits, QPI, et ce que le moteur n'en voit pas |
 | [rapport-re-test-produit.md](rapport-re-test-produit.md) | B13 — re-test produit : 50 textes libres, la vue linéaire supprime les chevauchements |
 | [rapport-regle-placement-perte.md](rapport-regle-placement-perte.md) | A8.3 — la règle place et perte choisit le KV comme la main |
+| [rapport-rejeu-des-fenetres.md](rapport-rejeu-des-fenetres.md) | Le rejeu des fenêtres : chaque tranche rejouait le même échantillon — 110 000 pas ne valent pas 900 Mo de données neuves |
 | [rapport-replis-cible.md](rapport-replis-cible.md) | B13 — les trois retouches A3 sur le live : +1, +2, +1, et 145/145 exact/top1 |
 | [rapport-restitution-v0.md](rapport-restitution-v0.md) | B13 — la restitution v0 : 46/46 surfaces exactes, le miroir strict à 0,1087 |
 | [rapport-restitution-v1.md](rapport-restitution-v1.md) | B13 — la restitution v1 : la forme canonique à 46/46, le miroir strict reste à 0,1087 |
@@ -728,20 +771,26 @@
 | [rapport-routage-experts.md](rapport-routage-experts.md) | Rapport — le routage des experts était faux pour quatre gros modèles sur cinq |
 | [rapport-routeur-confiance.md](rapport-routeur-confiance.md) | B24 — le round-trip M1 améliore la typo, mais coûte les espaces |
 | [rapport-routeur-m1-m2.md](rapport-routeur-m1-m2.md) | B23 — routeur M1→M2 : gagne sur les espaces, perd sur les typos |
+| [rapport-rsn-comparables.md](rapport-rsn-comparables.md) | La RSN à trois niveaux — les travaux comparables |
+| [rapport-rsn.md](rapport-rsn.md) | La RSN — la fondation est posée et mesurée |
 | [rapport-s-analyseur-roles.md](rapport-s-analyseur-roles.md) | S — Le contexte tranche les homographes : 54/55 types, 131/131 rôles, 55 structures au corpus |
 | [rapport-s-analyseur.md](rapport-s-analyseur.md) | S — L'analyseur contre les structures écrites à la main : 7/7 séquences, 93,9 % de couverture |
 | [rapport-s-arbre-referents.md](rapport-s-arbre-referents.md) | S — L'arbre a une profondeur et les référents sont proposés : 99 candidats à ≥3, 294/371 formes |
 | [rapport-s-banque-partielle.md](rapport-s-banque-partielle.md) | S — La banque s'arrête à 81 lectures / 65 phrases : l'arbre manque de profondeur, les référents ne sont pas résolus |
+| [rapport-s-clitiques.md](rapport-s-clitiques.md) | S — Les deux formes que l'analyseur manquait sont retrouvées : 14/16 → 16/16 sur le gold |
 | [rapport-s-corpus-reel.md](rapport-s-corpus-reel.md) | S — L'analyseur lit le français propre (65,5 % de GN+GV), pas le CEGEP OCR (8,5 %, plancher du mélange) |
 | [rapport-s-fait-divers.md](rapport-s-fait-divers.md) | S — Le fait divers est tranché : 61/61 types, 144/144 rôles ; la tête du GN arrête le verbe |
 | [rapport-s-limites-v6.md](rapport-s-limites-v6.md) | S — Les trois limites de la v4 sont fermées : h050, h053 et « si fort que » ; 60/60 types, 142/142 rôles |
+| [rapport-s-migration-profondeur.md](rapport-s-migration-profondeur.md) | S — La profondeur entre dans la banque : 324/369 candidats appariés, 95 à profondeur ≥ 3 |
 | [rapport-s-paragraphes.md](rapport-s-paragraphes.md) | S — La banque de paragraphes passe à neuf : six paires d'Alice, sources anglaises et référents |
+| [rapport-s-retro-traduction.md](rapport-s-retro-traduction.md) | S — La rétro-traduction existe : 9/9 paragraphes traduits, 39 paires, l'alignement à raffiner |
 | [rapport-s-traductions.md](rapport-s-traductions.md) | S — La traduction contrôle le sens : 14/14 référents anaphoriques confirmés par l'anglais, le « les » → « it » retrouvé |
 | [rapport-s065.md](rapport-s065.md) | B13 — s065 : la REL « qui commence » est attachée au sujet du GV qui la suit |
 | [rapport-s4-prechargement-moteur.md](rapport-s4-prechargement-moteur.md) | S4 — la prélecture dans le moteur : le calcul ne paie plus les défauts de page |
 | [rapport-schema-v1.md](rapport-schema-v1.md) | B13 — le contrat v1 : `schema`/`version`, refus en JSON (code 3), entrées hostiles tolérées |
 | [rapport-schema-v2-doc.md](rapport-schema-v2-doc.md) | J11.4 — le contrat : le schéma v2 documenté, 6 cas / 0 échec, v1 toujours lue |
 | [rapport-schema-v2.md](rapport-schema-v2.md) | B13 — le schéma v2 : `meta.partition` et `meta.alternative` typés, version 2, v1 toujours lue |
+| [rapport-selection-contenu.md](rapport-selection-contenu.md) | La sélection du contenu : `wiki_big` seul, `wiki_fr` seul, le mélange — à pas égal sur wikitext2 |
 | [rapport-semaine-2.md](rapport-semaine-2.md) | W6 — le rapport de la semaine 2 : le tagger gagne sur les deux bases, Panini reste bloqué, la restitution sépare sans fidélité |
 | [rapport-semaine.md](rapport-semaine.md) | J5.1 — le rapport de semaine : le produit gagne 3,69 points de F1, l'intégration est bornée |
 | [rapport-semantique.md](rapport-semantique.md) | Le protocole sémantique natif — premier passage |
@@ -758,10 +807,12 @@
 | [rapport-sprint-24h.md](rapport-sprint-24h.md) | Sprint 24 h — bilan B12 → B18 |
 | [rapport-tableau-mesures.md](rapport-tableau-mesures.md) | J13.1 — la table des mesures : F1 0,7533 → 0,7902, attachement 236/237 → 238/238, base 612/602 |
 | [rapport-tableaux-casses.md](rapport-tableaux-casses.md) | Un tableau qui ne rend pas est un tableau qui n'existe pas — 17 lignes, 9 fichiers, et une porte |
+| [rapport-tagger-612.md](rapport-tagger-612.md) | R0.7 — le tagger API sur le gold 612 : POS 0,9572 contre 0,8625 (heuristique), +9,47 |
 | [rapport-tagger-auto.md](rapport-tagger-auto.md) | Y1 — le prototype du mode `auto` du tagger : l'API si la clé existe, l'heuristique sinon, sans changer le code de sortie |
 | [rapport-tagger-defaut.md](rapport-tagger-defaut.md) | W3 — la matrice du tagger : le défaut reste hors ligne (code 0), `--tagger` est la seule porte qui peut sortir 4 |
 | [rapport-tagger-erreurs.md](rapport-tagger-erreurs.md) | E2 — les cas d'erreur de `--tagger` : clé refusée = code 4, réseau et refus du modèle = repli heuristique |
 | [rapport-tagger-h50.md](rapport-tagger-h50.md) | W2 — le tagger POS sur le split 402 / H50 : +4,45 pts sur 402, +17,65 sur H50 ; il gagne sur les deux, donc la règle ne le rejette pas |
+| [rapport-tagger-lot-612-prep.md](rapport-tagger-lot-612-prep.md) | R0.7 / B13 — le lot API du tagger sur le gold 612 : la commande prête pour 11 h 30, sans appel payant |
 | [rapport-tagger-lot.md](rapport-tagger-lot.md) | X3 — le tagger en lot : 1 000 items, 672 appels réseau, 0 $ en cache chaud |
 | [rapport-tagger-option.md](rapport-tagger-option.md) | R0.7 / 1A — le tagger POS en option : +8,57 pts sur 20 phrases, +8,49 sur le gold 612 ; le défaut reste hors ligne |
 | [rapport-tete-garantie.md](rapport-tete-garantie.md) | Rapport — restriction de tête GARANTIE : exacte, et sans gain |
@@ -772,13 +823,16 @@
 | [rapport-travail-reel.md](rapport-travail-reel.md) | Le moteur est-il prêt pour du vrai travail ? |
 | [rapport-typoglycemie.md](rapport-typoglycemie.md) | La typoglycémie du modèle : il lit les lettres, pas les formes |
 | [rapport-universaux.md](rapport-universaux.md) | Rapport — base d'universaux typés |
+| [rapport-v2-slice.md](rapport-v2-slice.md) | Le corpus dédupliqué en entraînement : +2,1 % de PPL à pas égal — mais le test est confondu |
 | [rapport-v4-couches-0-1.md](rapport-v4-couches-0-1.md) | V4-Flash, couches 0 et 1 — la première comparaison étage par étage |
 | [rapport-v4-hca.md](rapport-v4-hca.md) | Les compresseurs de DeepSeek-V4 (HCA et CSA), validés contre llama.cpp |
 | [rapport-v4-reparti.md](rapport-v4-reparti.md) | V4-Flash réparti sur deux nœuds — exact, et ce qu'il coûte |
 | [rapport-v4-yarn-compresse.md](rapport-v4-yarn-compresse.md) | V4-Flash : la rotation des couches compressées était le RoPE simple |
 | [rapport-v41-couches-brouillon.md](rapport-v41-couches-brouillon.md) | V4.1 — les couches du brouillon sont dans le fichier |
 | [rapport-v41-mhc.md](rapport-v41-mhc.md) | V4.1 : la chaîne mHC **retardée**, et les trois égalités vérifiées sur le vrai modèle |
+| [rapport-val-tiers.md](rapport-val-tiers.md) | Le val tiers tranche : v1 gagne aussi sur wikitext2 (6,87 contre 7,09) — et la cause est la propreté, pas le volume |
 | [rapport-valeur-unaire.md](rapport-valeur-unaire.md) | Drave — éliminer la valeur par répétition d'adresse ? |
+| [rapport-variance-graines.md](rapport-variance-graines.md) | La variance du run-à-run : trois graines de `wiki_big` à 30 000 pas |
 | [rapport-vie-quatre-jours.md](rapport-vie-quatre-jours.md) | Quatre jours de suite — deux refusés par le protocole, un qui dégrade |
 | [rapport-vision-qwen2vl.md](rapport-vision-qwen2vl.md) | La vision n'est plus bloquée — elle est MESURÉE, et elle a tort |
 | [rapport-vitesse-v41.md](rapport-vitesse-v41.md) | Rapport — La nuit des optimisations V4.1 : ×3,54 sur la passe, et pas un chiffre changé |

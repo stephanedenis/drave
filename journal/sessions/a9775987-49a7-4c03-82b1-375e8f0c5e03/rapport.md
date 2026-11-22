@@ -1,0 +1,244 @@
+# Session a9775987 — Clôturer les sessions du workspace
+
+> **Journaux :** [le jour](../../2026-11-22/README.md) · [l'état](../../../docs/pilotage/en-cours.md) · [l'index des sessions](../../README.md#sessions).
+
+| | |
+|---|---|
+| Identifiant | `a9775987-49a7-4c03-82b1-375e8f0c5e03` |
+| Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
+| Début | 2026-11-22 09:31 |
+| Durée | 0.3 h |
+| Tours | 1 |
+| Messages | 94 |
+| Appels d'outils | 130 |
+| Fichiers touchés | 10 |
+| Commandes | 93 |
+| Sous-agents | 0 |
+| Commits | 1 |
+| Compactages de contexte | 0 |
+
+## 1. Ce qui a été demandé
+
+**Tour 1** — étudie toutes les sessions de ce workspace pouressayer d'en clore le plus
+
+## 2. Déroulé, étape par étape
+
+### Tour 1 — étudie toutes les sessions de ce workspace pouressayer d'en clore le plus
+
+*130 appels d'outils.* Actions notables :
+
+- bash — List workspace root and git state
+- bash — Look for session storage directories
+- bash — List session directories
+- bash — Read sessions manifest
+- bash — Inspect one archived session folder
+- bash — Read continuity doc mentions and archive tool header
+- bash — Read continuity/session protocol section
+- bash — Read current state document
+- bash — Read sessions.py tool
+- bash — Read two session plans
+- bash — Show session status
+- bash — Count plans and reports
+- bash — Check date, branch and working tree diff
+- bash — Read plans of paused hub/OCR sessions
+- … et 108 autres
+
+**Synthèse produite :**
+
+⏵ Attente du commit et de son hook d'archivage
+
+## 3. Travail accompli
+
+### Fichiers créés ou modifiés
+
+| Fichier | Écritures | Éditions |
+|---|---|---|
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/audit_sessions.py` | 1 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/aeafe951-9c3d-4bb5-8af7-0246a4f3d51d/plan.md` | 0 | 4 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/536cd5d6-94ac-4057-8fe9-11709a4587c7/plan.md` | 0 | 3 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/1e7ef596-93e6-45f1-b7f2-2940044b6e3a/plan.md` | 0 | 3 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/e181ce02-cd50-488a-a6be-e84b79d40dcc/plan.md` | 0 | 2 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/29ad180d-38a5-4481-a9a7-ec6ab31c895f/plan.md` | 0 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-cloture-sessions.md` | 1 | 3 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 0 | 6 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-22/README.md` | 0 | 1 |
+
+### Commandes exécutées (échantillon)
+
+- **T1** List workspace root and git state
+- **T1** Look for session storage directories
+- **T1** List session directories
+- **T1** Read sessions manifest
+- **T1** Inspect one archived session folder
+- **T1** Read continuity doc mentions and archive tool header
+- **T1** Read continuity/session protocol section
+- **T1** Read current state document
+- **T1** Read sessions.py tool
+- **T1** Read two session plans
+- **T1** Show session status
+- **T1** Count plans and reports
+- **T1** Check date, branch and working tree diff
+- **T1** Read plans of paused hub/OCR sessions
+- **T1** Inspect branches and divergence
+- **T1** Check OCR report integration and commits
+- **T1** Find sessions without report; read index
+- **T1** Compare s/v7 with master
+- **T1** Read closed session plan and handmade closure
+- **T1** Read N2 plan closure style
+- **T1** Inspect live DSH session traces for this workspace
+- **T1** Verify OCR integration evidence
+- **T1** Diff live sessions vs journal archives
+- **T1** Inspect recent and legacy session dirs
+- **T1** Read en-cours validator
+- **T1** Read today's journal and sessions gate
+- **T1** Run session checks
+- **T1** Locate remaining items T132/T133/J4/auto
+- **T1** Read session verifier rules
+- **T1** Trace S session recent activity
+- **T1** Check paragraph validation status
+- **T1** Read S status report section
+- **T1** Read tail of Pensée session report
+- **T1** Find hub integration commits
+- **T1** Inspect hub period commits and S last change
+- **T1** Check Pensée session last turns
+- **T1** Inspect uncommitted archive diffs
+- **T1** Inspect en-cours format without long session
+- **T1** Read results protocol
+- **T1** Read continuity intro and filing rules
+- … et 53 autres
+
+## 4. Mesures et résultats marquants
+
+- **T1** `7690c5f9 README — LE PALIER 1 DANS LA VITRINE : LE 34 M ÉCRIT 67 % DE MOTS RÉELS, LE 100 M 75 %, LE 100 M SUR 3,4 Go 85 % — LA DONNÉE EST LE LEVIER, PAS LA TAILLE (30× MOINS DE JETONS VUS)`
+- **T1** `| `00221850` | 2026-10-27 11:34 | 2.6 Mo | 558 Ko | 6 | 469 | 529 | 7 | 0 |`
+- **T1** `| `04ed1834` | 2026-10-08 09:18 | 0.3 Mo | 67 Ko | 1 | 27 | 42 | 0 | 0 |`
+- **T1** `| `0733c5bb` | 2026-11-02 16:14 | 3.2 Mo | 567 Ko | 10 | 861 | 794 | 2 | 0 |`
+- **T1** `| `082fe8ca` | 2026-11-06 11:17 | 1.0 Mo | 154 Ko | 1 | 118 | 144 | 1 | 0 |`
+- **T1** `| `0b0a6a0d` | 2026-10-31 17:17 | 6.4 Mo | 1148 Ko | 20 | 1709 | 1565 | 5 | 4 |`
+- **T1** `| `0b2c86eb` | 2026-10-27 10:29 | 0.9 Mo | 148 Ko | 1 | 123 | 128 | 0 | 0 |`
+- **T1** `| `0b69f616` | 2026-10-30 21:46 | 0.8 Mo | 197 Ko | 1 | 180 | 200 | 0 | 0 |`
+- **T1** `| `0c631fa9` | 2026-10-27 14:55 | 0.2 Mo | 33 Ko | 1 | 16 | 15 | 0 | 0 |`
+- **T1** `| `0f3b6070` | 2026-10-31 18:02 | 0.0 Mo | 12 Ko | 1 | 4 | 0 | 0 | 0 |`
+- **T1** `| `11b2d312` | 2026-10-01 02:50 | 0.5 Mo | 82 Ko | 1 | 42 | 60 | 0 | 0 |`
+- **T1** `| `13446299` | 2026-10-01 00:54 | 0.5 Mo | 84 Ko | 1 | 50 | 68 | 0 | 0 |`
+- **T1** `| `14114f3d` | 2026-11-06 09:31 | 1.2 Mo | 168 Ko | 1 | 124 | 140 | 0 | 0 |`
+- **T1** `| `1555bdd3` | 2026-11-06 09:31 | 1.1 Mo | 197 Ko | 1 | 139 | 164 | 4 | 0 |`
+- **T1** `| `15d4e6f4` | 2026-10-22 08:28 | 0.1 Mo | 28 Ko | 1 | 23 | 18 | 0 | 0 |`
+- **T1** `| `15fd322f` | 2026-09-30 11:47 | 0.6 Mo | 66 Ko | 1 | 57 | 67 | 0 | 0 |`
+- **T1** `| `163d631a` | 2026-10-31 17:39 | 0.0 Mo | 0 Ko | 0 | 0 | 0 | 0 | 0 |`
+- **T1** `| `174fd5ef` | 2026-11-18 09:15 | 0.7 Mo | 108 Ko | 1 | 68 | 84 | 0 | 0 |`
+- **T1** `| `1820cf6b` | 2026-10-02 19:29 | 0.3 Mo | 30 Ko | 1 | 23 | 21 | 0 | 0 |`
+- **T1** `| `18b8879c` | 2026-10-02 15:03 | 0.4 Mo | 78 Ko | 1 | 33 | 55 | 3 | 0 |`
+- **T1** `| `18c3f6d0` | 2026-10-01 05:20 | 0.3 Mo | 51 Ko | 1 | 26 | 38 | 0 | 0 |`
+- **T1** `| `1966e052` | 2026-10-08 09:18 | 0.3 Mo | 57 Ko | 1 | 22 | 33 | 0 | 0 |`
+- **T1** `| `1b0cf09a` | 2026-11-05 14:22 | 0.8 Mo | 102 Ko | 1 | 99 | 100 | 1 | 0 |`
+- **T1** `| `1e7ef596` | 2026-11-04 07:25 | 9.6 Mo | 2304 Ko | 276 | 1525 | 1512 | 12 | 6 |`
+- **T1** `| `1f9394fb` | 2026-10-29 14:10 | 0.0 Mo | 0 Ko | 0 | 0 | 0 | 0 | 0 |`
+- **T1** `| `206a4022` | 2026-11-04 15:56 | 0.4 Mo | 73 Ko | 1 | 38 | 46 | 0 | 0 |`
+- **T1** `| `22bcae27` | 2026-09-25 11:56 | 14.8 Mo | 1398 Ko | 54 | 1250 | 1227 | 19 | 4 |`
+- **T1** `| `22e518ee` | 2026-10-31 11:13 | 0.6 Mo | 175 Ko | 1 | 129 | 171 | 5 | 0 |`
+- **T1** `| `235066f5` | 2026-10-27 11:38 | 0.3 Mo | 60 Ko | 1 | 31 | 39 | 0 | 0 |`
+- **T1** `| `24001907` | 2026-11-05 19:25 | 0.9 Mo | 163 Ko | 1 | 106 | 141 | 0 | 0 |`
+- **T1** `| `24529ced` | 2026-11-05 19:25 | 1.0 Mo | 131 Ko | 1 | 99 | 97 | 0 | 0 |`
+- **T1** `| `24e34ad3` | 2026-11-14 09:53 | 0.9 Mo | 170 Ko | 1 | 142 | 165 | 1 | 0 |`
+- **T1** `| `27c99b10` | 2026-09-25 19:40 | 1.0 Mo | 61 Ko | 1 | 57 | 54 | 1 | 0 |`
+- **T1** `| `29ad180d` | 2026-11-02 16:14 | 4.0 Mo | 540 Ko | 18 | 449 | 430 | 4 | 2 |`
+- **T1** `| `2c2a6595` | 2026-10-02 15:03 | 0.4 Mo | 66 Ko | 1 | 29 | 44 | 0 | 0 |`
+- **T1** `| `2cc1ad4a` | 2026-11-05 19:25 | 0.7 Mo | 135 Ko | 1 | 79 | 96 | 2 | 0 |`
+- **T1** `| `2f51f17f` | 2026-10-22 08:14 | 0.1 Mo | 26 Ko | 1 | 18 | 17 | 0 | 0 |`
+- **T1** `| `2fd56aa5` | 2026-10-27 18:48 | 0.3 Mo | 57 Ko | 1 | 30 | 37 | 0 | 0 |`
+- **T1** `| `3144cf23` | 2026-11-05 14:47 | 0.9 Mo | 111 Ko | 1 | 82 | 83 | 0 | 0 |`
+- **T1** `| `31f26a6e` | 2026-10-02 19:26 | 0.9 Mo | 171 Ko | 1 | 85 | 111 | 0 | 0 |`
+- **T1** `| `338f8b55` | 2026-11-06 18:33 | 1.0 Mo | 136 Ko | 1 | 98 | 101 | 0 | 0 |`
+- **T1** `| `34e1d4be` | 2026-10-02 09:52 | 0.6 Mo | 105 Ko | 1 | 38 | 53 | 0 | 0 |`
+- **T1** `| `3ccd8d09` | 2026-11-06 18:33 | 0.8 Mo | 131 Ko | 1 | 113 | 117 | 0 | 0 |`
+- **T1** `| `3d5618a0` | 2026-10-02 15:02 | 1.1 Mo | 387 Ko | 1 | 73 | 85 | 1 | 0 |`
+- **T1** `| `3de141c0` | 2026-10-29 11:32 | 0.6 Mo | 79 Ko | 1 | 57 | 75 | 0 | 0 |`
+- **T1** `| `3f8f2bb8` | 2026-11-05 14:22 | 1.0 Mo | 142 Ko | 1 | 98 | 108 | 0 | 0 |`
+- **T1** `| `3fb87dc7` | 2026-11-05 23:24 | 1.0 Mo | 131 Ko | 1 | 92 | 99 | 1 | 0 |`
+- **T1** `| `42059fde` | 2026-09-30 12:20 | 1.0 Mo | 158 Ko | 1 | 112 | 157 | 1 | 0 |`
+- **T1** `| `482522d1` | 2026-10-08 09:18 | 0.5 Mo | 138 Ko | 1 | 54 | 58 | 0 | 0 |`
+- **T1** `| `48ec07ab` | 2026-10-08 09:18 | 0.5 Mo | 121 Ko | 1 | 50 | 62 | 0 | 0 |`
+- **T1** `| `49721012` | 2026-10-27 12:11 | 0.6 Mo | 84 Ko | 1 | 57 | 67 | 0 | 0 |`
+- **T1** `| `4a342d0f` | 2026-10-29 11:32 | 0.3 Mo | 65 Ko | 1 | 33 | 38 | 0 | 0 |`
+- **T1** `| `4b146dfd` | 2026-10-02 09:52 | 0.4 Mo | 47 Ko | 1 | 18 | 23 | 0 | 0 |`
+- **T1** `| `4d7a793b` | 2026-09-30 22:59 | 0.7 Mo | 93 Ko | 1 | 43 | 63 | 0 | 0 |`
+- **T1** `| `4e786d3f` | 2026-10-02 10:08 | 0.8 Mo | 178 Ko | 1 | 80 | 129 | 0 | 0 |`
+- **T1** `| `4e86f5e2` | 2026-10-27 14:55 | 0.3 Mo | 60 Ko | 1 | 25 | 37 | 0 | 0 |`
+- **T1** `| `4f3e8570` | 2026-10-12 15:30 | 4.5 Mo | 845 Ko | 13 | 865 | 822 | 9 | 2 |`
+- **T1** `| `5185ccb1` | 2026-09-30 17:03 | 1.2 Mo | 158 Ko | 1 | 102 | 123 | 0 | 0 |`
+- **T1** `| `536cd5d6` | 2026-11-02 15:33 | 4.8 Mo | 809 Ko | 79 | 571 | 501 | 1 | 4 |`
+- **T1** `| `538288b3` | 2026-11-06 21:13 | 0.6 Mo | 151 Ko | 1 | 73 | 126 | 0 | 0 |`
+- **T1** `| `53bc3288` | 2026-11-05 13:16 | 0.8 Mo | 116 Ko | 1 | 99 | 105 | 0 | 0 |`
+- **T1** `| `54621513` | 2026-10-27 09:41 | 0.9 Mo | 114 Ko | 1 | 74 | 78 | 0 | 0 |`
+- **T1** `| `564fbe3a` | 2026-09-30 18:07 | 0.7 Mo | 60 Ko | 1 | 25 | 35 | 0 | 0 |`
+- **T1** `| `56879594` | 2026-10-02 15:03 | 0.5 Mo | 137 Ko | 1 | 17 | 29 | 0 | 0 |`
+- **T1** `| `56f3ba0f` | 2026-10-27 10:30 | 0.9 Mo | 138 Ko | 1 | 116 | 144 | 3 | 0 |`
+- **T1** `| `599e9c0e` | 2026-11-06 21:13 | 0.6 Mo | 124 Ko | 1 | 65 | 107 | 0 | 0 |`
+- **T1** `| `5c1bbea7` | 2026-10-02 09:52 | 0.6 Mo | 88 Ko | 1 | 43 | 52 | 0 | 0 |`
+- **T1** `| `5ce3f080` | 2026-09-30 15:32 | 0.9 Mo | 101 Ko | 1 | 70 | 77 | 0 | 0 |`
+- **T1** `| `63d4c619` | 2026-11-05 13:11 | 0.5 Mo | 89 Ko | 1 | 53 | 70 | 0 | 0 |`
+- **T1** `| `65495a29` | 2026-11-05 13:16 | 0.8 Mo | 125 Ko | 1 | 80 | 93 | 0 | 0 |`
+- **T1** `| `6551e4dc` | 2026-10-01 11:57 | 0.6 Mo | 87 Ko | 1 | 50 | 63 | 0 | 0 |`
+- **T1** `| `657779e6` | 2026-10-27 18:48 | 0.6 Mo | 76 Ko | 1 | 55 | 61 | 0 | 0 |`
+- **T1** `| `67637ea9` | 2026-10-08 09:19 | 0.2 Mo | 45 Ko | 1 | 19 | 28 | 0 | 0 |`
+- **T1** `| `6d0c1d28` | 2026-09-30 20:04 | 0.6 Mo | 58 Ko | 1 | 31 | 36 | 0 | 0 |`
+- **T1** `| `6e7ba93b` | 2026-11-18 11:47 | 0.7 Mo | 100 Ko | 1 | 71 | 87 | 1 | 0 |`
+- **T1** `| `6f54102b` | 2026-10-27 09:41 | 0.7 Mo | 81 Ko | 1 | 67 | 69 | 1 | 0 |`
+- **T1** `| `6f65acfe` | 2026-10-27 15:11 | 0.2 Mo | 34 Ko | 1 | 15 | 16 | 0 | 0 |`
+- **T1** `| `71d57f53` | 2026-10-29 07:42 | 7.5 Mo | 1522 Ko | 55 | 1174 | 1128 | 12 | 6 |`
+- **T1** `| `7263ca42` | 2026-11-05 14:22 | 0.6 Mo | 79 Ko | 1 | 55 | 58 | 0 | 0 |`
+- **T1** `| `7557cea8` | 2026-10-28 15:21 | 0.0 Mo | 0 Ko | 0 | 0 | 0 | 0 | 0 |`
+- **T1** `| `7635f5f5` | 2026-11-06 21:13 | 0.9 Mo | 184 Ko | 1 | 108 | 159 | 0 | 0 |`
+- **T1** `| `77d26bc7` | 2026-11-07 00:49 | 0.6 Mo | 120 Ko | 1 | 66 | 94 | 0 | 0 |`
+- **T1** `| `7a63b441` | 2026-10-27 12:03 | 0.6 Mo | 106 Ko | 1 | 71 | 81 | 0 | 0 |`
+- **T1** `| `7c876089` | 2026-09-30 13:10 | 0.6 Mo | 93 Ko | 1 | 45 | 62 | 0 | 0 |`
+- **T1** `| `7d0d2578` | 2026-09-30 11:47 | 0.6 Mo | 68 Ko | 1 | 41 | 53 | 0 | 0 |`
+- **T1** `| `7f247e9c` | 2026-11-07 02:09 | 0.1 Mo | 24 Ko | 1 | 8 | 8 | 0 | 0 |`
+- **T1** `| `7f3f463f` | 2026-10-02 19:29 | 0.2 Mo | 45 Ko | 1 | 21 | 28 | 0 | 0 |`
+- **T1** `| `8156fdcb` | 2026-10-29 08:40 | 4.5 Mo | 827 Ko | 23 | 750 | 805 | 15 | 2 |`
+- **T1** `| `8288d350` | 2026-10-01 05:52 | 0.4 Mo | 75 Ko | 1 | 33 | 51 | 1 | 0 |`
+- **T1** `| `850eebf1` | 2026-10-08 09:18 | 0.4 Mo | 95 Ko | 1 | 35 | 60 | 0 | 0 |`
+- **T1** `| `8549abcb` | 2026-10-02 15:03 | 0.6 Mo | 124 Ko | 1 | 20 | 28 | 0 | 0 |`
+- **T1** `| `861d98b1` | 2026-10-19 14:15 | 0.9 Mo | 135 Ko | 1 | 102 | 102 | 1 | 0 |`
+- **T1** `| `8734fc13` | 2026-10-02 18:10 | 1.1 Mo | 158 Ko | 1 | 96 | 108 | 0 | 0 |`
+- **T1** `| `8a0aa6e5` | 2026-10-01 11:15 | 0.5 Mo | 91 Ko | 1 | 47 | 66 | 0 | 0 |`
+- **T1** `| `8b315bb2` | 2026-10-02 09:51 | 0.4 Mo | 61 Ko | 1 | 23 | 30 | 0 | 0 |`
+- **T1** `| `8b6d46ab` | 2026-10-02 08:44 | 0.9 Mo | 163 Ko | 1 | 100 | 155 | 3 | 0 |`
+- **T1** `| `8c024745` | 2026-11-18 08:58 | 0.6 Mo | 100 Ko | 1 | 74 | 90 | 1 | 0 |`
+- **T1** `| `8e04c99a` | 2026-09-30 18:07 | 0.7 Mo | 118 Ko | 1 | 59 | 85 | 0 | 0 |`
+- **T1** `| `8eda56f8` | 2026-10-27 15:11 | 0.2 Mo | 43 Ko | 1 | 19 | 27 | 1 | 0 |`
+- **T1** `| `9f4f7b6d` | 2026-11-18 10:17 | 0.4 Mo | 68 Ko | 1 | 49 | 61 | 1 | 0 |`
+- **T1** `| `9fffd87b` | 2026-10-27 18:48 | 0.2 Mo | 35 Ko | 1 | 19 | 22 | 0 | 0 |`
+- **T1** `| `a0d33fb7` | 2026-11-06 09:31 | 0.8 Mo | 179 Ko | 1 | 119 | 140 | 0 | 0 |`
+- **T1** `| `a117a3c1` | 2026-10-27 10:30 | 0.7 Mo | 106 Ko | 1 | 76 | 83 | 0 | 0 |`
+- **T1** `| `a4277668` | 2026-10-08 09:18 | 0.2 Mo | 68 Ko | 1 | 24 | 54 | 0 | 0 |`
+- **T1** `| `a4eaa4c8` | 2026-10-08 09:18 | 0.3 Mo | 60 Ko | 1 | 28 | 38 | 0 | 0 |`
+- **T1** `| `a8035275` | 2026-11-05 13:11 | 0.5 Mo | 78 Ko | 1 | 50 | 60 | 0 | 0 |`
+- **T1** `| `a9e308b7` | 2026-10-08 09:19 | 0.3 Mo | 44 Ko | 1 | 20 | 20 | 0 | 0 |`
+- **T1** `| `aa5f9fc5` | 2026-09-30 15:07 | 0.8 Mo | 129 Ko | 1 | 78 | 100 | 0 | 0 |`
+- **T1** `| `abb58991` | 2026-11-02 16:15 | 8.2 Mo | 1459 Ko | 173 | 1254 | 1021 | 12 | 8 |`
+- **T1** `| `aeafe951` | 2026-11-04 09:25 | 1.4 Mo | 273 Ko | 7 | 227 | 256 | 1 | 0 |`
+- **T1** `| `b13a6032` | 2026-10-02 15:03 | 0.3 Mo | 88 Ko | 1 | 17 | 43 | 0 | 0 |`
+- **T1** `| `b3d82ad5` | 2026-11-05 14:47 | 0.8 Mo | 113 Ko | 1 | 68 | 95 | 0 | 0 |`
+- **T1** `| `b6a672ec` | 2026-11-01 13:28 | 0.3 Mo | 67 Ko | 2 | 59 | 59 | 1 | 0 |`
+- **T1** `| `b7d4678e` | 2026-11-02 16:16 | 4.5 Mo | 903 Ko | 83 | 948 | 826 | 7 | 2 |`
+- **T1** `- **Fait** : B13 **183/183** ; **POS 86,25 %**, **238/239**.`
+- **T1** `- **N2 — 100 M mesuré · corpus épinglé** : banc apparié — greedy **0,882** vs **0,884** (34 M), répétition **6** vs **9** ; [fiche](../../reports/rapport-banc-generation-100m.md) ; **corpus épinglé** `
+- **T1** `- **N4 — grammaticalité et données** (18/11) : GV **6,90 → 1,45** (34 → 73 M) ; **135,5 Go**, **7,5 Go** exploitable ; dédup **par ligne** **8,042 %** — corpus v2 **6,90 Go** épinglé (`9861fb39…`) ; [`
+- **T1** `- **A2.6 — la règle des experts** (18-19/11) : bande **7,0 Go/s** (16 : aucun gain), chemins optimisés lents, PPL **37,2013** ; **branchée** en trace sous opt-in sur le vrai 30B (**1,10 Go/jeton · 156`
+- **T1** `| **B — l'intelligence** | **B13** | **B13 : 183/183, F1 0,7902, 238/239** ; le produit installable (roue, quickstart) ; le tagger 95,75 % ; D1–E2 ; le natif (le banc, la numpy) | **le palier 1** (le `
+- **T1** `pragmatique, r353. **D** : la diversité — débloquée par les **Pages** Wikisource (**11 livres, 8,76 Mo**) ; Gutenberg 503 ; étendre.`
+- … (tronqué)
+
+## 5. Erreurs rencontrées
+
+1 sorties en erreur ou divergentes. Les premières :
+
+- **T1** : backup/pre-scrub-20261101-133055   master   s/close * s/v7   remotes/origin/HEAD -> origin/master   remotes/origin/master   remotes/origin/s/close   remotes/origin/s/v7 --- ahead of main? 0 --- main v
+
+## 6. Commits
+
+- SESSIONS — 5 MANDATS OUVERTS SUR 5 CLOS (4 EN PAUSE + S ACTIF) ; 241 DOSSIERS AUDITÉS, 3 ÉCARTS D'ÉTAT CORRIGÉS, ZÉRO ABANDONNÉ" -m "L'audit (tools/audit_sessio
+

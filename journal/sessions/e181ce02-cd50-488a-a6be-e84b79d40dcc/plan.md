@@ -16,11 +16,19 @@
   `docs/implantation/bloc-linguistique.md`, `docs/schemas/bloc-linguistique-*.svg`,
   `reports/bloc-*`, `journal/sessions/e181ce02-…/`
 - **Heartbeat** : 2026-11-18 09:15 EST
-- **Prochaine action** : le diagnostic du natif est livré ; le corpus est **épinglé** (18/11, `reports/rapport-corpus-epingle.md`) et le 100 M est mesuré ; la suite est l'entraînement long sur le corpus épinglé.
+- **Prochaine action** : aucune — session close ; l'entraînement long attendu est fait et mesuré
+  (150 M, 19-20/11), et les trois restes (J4, `auto`, T132/T133) sont des décisions humaines
+  suivies dans `en-cours`.
 - **Note** : l'attachement est à **236/237 (0,9916)**, la couverture 0,9916, POS **86,25 %**, F1 **0,7535**, 2 spans ; la seule rouge est
   `cascade_pos` (documentée, tolérée).
 - **Arrêt** : 2026-11-02 15 h 06 (reboot) — reprise à **16 h 16** ; **actif** ; heartbeat rafraîchi.
-- **État** : en pause
+- **État** : terminé
+- **Clôture** : 2026-11-22 — l'objectif final (moteur v0) est atteint et tagué : **V3**, 86/82/4 →
+  84/2, tag `exploitable-2026-11-16` ([bilan 2](../../../reports/rapport-bilan-exploitable-2.md)) ;
+  l'entraînement long attendu est fait ([150 M](../../../reports/rapport-150m-nuit.md), 19-20/11) ;
+  les trois restes — **J4** (adjudication humaine, second annotateur 0,71), la décision **`auto`**
+  (humaine) et **T132/T133** (2/5, B13) — ne sont pas des travaux de session et restent dans
+  l'état et la roadmap.
 - **Reprise** : le 04/11 10 h 14 ; quatre modes, élision 144/144.
 - **Plan** : 1) ~~RSN plurielle, arbre d'états, cycle multi-niveaux~~ ; 2) ~~portefeuille de
   stratégies, contrat, anytime~~ ; 3) ~~state store v0 (6/6 portes T0–T4)~~ ; 4) ~~moteur v0

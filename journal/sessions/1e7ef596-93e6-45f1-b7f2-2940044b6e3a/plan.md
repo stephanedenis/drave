@@ -13,8 +13,13 @@
 - **Fichiers réservés** : `docs/pilotage/`, `journal/` (hors `sessions/<id>/`),
   `reports/README.md`, `reports/INDEX.md`, l'index git.
 - **Heartbeat** : 2026-11-05 01:55 EST
-- **Prochaine action** : **suivi docs** (N3 intégré, état au 04/11), puis la **passe** après les runs.
-- **État** : en pause
+- **Prochaine action** : aucune — session close ; la passe du 04/11 est livrée et les runs N2
+  sont portés par `0733c5bb` et `N2-GPU`.
+- **État** : terminé
+- **Clôture** : 2026-11-22 — les items 3 à 5 du plan sont faits (état au 04/11 `59329788`,
+  mandats alignés `0582a6e1`, passe **complète** finie : 83 portes, 79 vertes, 4 rouges
+  catégorisées, `14d2ac7d`) ; l'item 6 (runs longs N2) n'était pas un travail de ce mandat et
+  se poursuit dans `0733c5bb`, close le 05/11.
 - **Plan** : 1) ~~analyse des quatre sessions~~ ; 2) ~~tâches courtes~~ ; 3) **état au 04/11** ;
   4) **revue + commit** ; 5) **passe de portes** ; 6) **runs longs N2** (plus tard, sur décision).
 - **Ambition** : que la reprise ne perde rien — chaque session interrompue a une prochaine action

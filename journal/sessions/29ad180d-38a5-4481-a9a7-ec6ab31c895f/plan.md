@@ -14,12 +14,15 @@
 - **Fichiers réservés** : `tools/structures/` ; `data/structures/` ; `reports/rapport-s-*` ;
   `reports/s-banque-*` ; `journal/sessions/29ad180d-38a5-4481-a9a7-ec6ab31c895f/`.
 - **Heartbeat** : 2026-11-22 00:50 EST
-- **Prochaine action** : **reprise** : poursuivre la validation sur `/paragraphes` (a001–a003
-  faits, 8 restants), puis la rétro-traduction API et les 71 langues.
-- **État** : actif
-- **Clôture** : le 04/11 16 h 30 ; le cycle v7 (fait divers, 61/61, 144/144, 56 tests) est
-  poussé ; la fiche et l'état sont sur la branche `s/v7`, à fusionner ; la reprise est la
-  validation des paragraphes.
+- **Prochaine action** : aucune — session close ; le « 8 restants » était faux (9/9 paragraphes,
+  19/19 verdicts) et la migration `/` est faite.
+- **État** : terminé
+- **Clôture** : 2026-11-22 — le mandat est livré : types **61/61**, rôles **144/144**, **19/19**
+  verdicts, **56 tests** ; rétro-traduction **9/9**, **14/14** gold ; clitiques **16/16** et
+  **65 tests** (`6ee4fd41`, 20/11) ; **`s/v7` est fusionnée dans `master`**. Le « 8 restants »
+  est démenti par les données ([rapport-etat-s](../../../reports/rapport-etat-s.md) § 2 : 9/9,
+  19/19, le 8 était le compte des verdicts d'a001–a003). Reste humain : l'adjudication **J4**,
+  suivie dans `en-cours`.
 - **Reprise** : 2026-11-03 13 h 55 ; le retour humain (arrêt de la validation : arbre trop
   plat, référents non résolus) ouvre le cycle arbre/référents ; la banque partielle garde
   142 verdicts / 81 lectures / 65 phrases.

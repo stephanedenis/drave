@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-22, 05 h 30 HNE (la synthèse de la nuit est complète : 7 sections, le classement des 5 checkpoints, le meilleur rapport 0,842 en 15 min)**
+**Mis à jour : 2026-11-22, 09 h 45 HNE (les cinq mandats ouverts sont clos : 4 en pause + S actif ; un seul mandat vivant, l'audit des sessions)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 
@@ -13,38 +13,25 @@
 >
 > **Règle 11** : serveurs locaux arrêtés ; professeurs par l'**API DeepSeek** ; GPU à Drave.
 
-### Session `29ad180d-38a5-4481-a9a7-ec6ab31c895f` — S, les structures *(actif)*
+### Session `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Clôture, l'audit des sessions *(actif)*
 
-- **Id** : `29ad180d-38a5-4481-a9a7-ec6ab31c895f` — [`plan.md`](../../journal/sessions/29ad180d-38a5-4481-a9a7-ec6ab31c895f/plan.md).
-- **Rôle** : **S — les structures** : le banc, l'analyseur rôles/subordonnées et l'export.
-- **Plan** : validation.
-- **Ambition** : rôles.
-- **Stratégie** : contrôles.
-- **Objectif final** : gold 60.
-- **Fait** : types **61/61**, rôles **144/144** ; page **`/paragraphes`**, **19/19 verdicts `389b99f`** ; **56 tests** ; fiches [analyseur](../../reports/rapport-s-analyseur-roles.md), [limites](../../reports/rapport-s-limites-v6.md), [fait divers](../../reports/rapport-s-fait-divers.md).
-- **Ce qu'elle fait** : **session close** ; **`/paragraphes`** v7, **`/`** 369 + **profondeur** (324 appariés, **95** à ≥3) ; **`s/v7`** à fusionner.
-- **Ce que font les autres** : **hub**, **N2**, **Pensée**.
-- **Prochaine action** : **rétro-traduction** — 9/9, **14/14** gold ; les **clitiques** retrouvés (**16/16** du gold, 4 ajouts sur 216 textes, **65 tests**) ; les **71 langues** ; la migration `/` est faite (324/369).
-- **Bloquants** : aucun ; 8765 pris (lancer 9000) ; migration = choix.
-- **Journal** : [la session](../../journal/sessions/29ad180d-38a5-4481-a9a7-ec6ab31c895f/).
-
-### Session `e181ce02-cd50-488a-a6be-e84b79d40dcc` — Pensée, la RSN plurielle et le moteur N3 *(en pause)*
-
-- **Id** : `e181ce02-cd50-488a-a6be-e84b79d40dcc` — [`plan.md`](../../journal/sessions/e181ce02-cd50-488a-a6be-e84b79d40dcc/plan.md).
-- **Rôle** : **Pensée** — RSN, arbre d'états, N3 ; heuristique ; bloc linguistique.
-- **Plan** : B13 · **Stratégie** : v0 · **Ambition** : tracé · **Objectif final** : moteur v0.
-- **Fait** : B13 **183/183** ; **POS 86,25 %**, **238/239**.
-- **Ce qu'elle fait** : **W5** v3 (gold S **144/144**) ; **U1** 4,0 → 0,82 s ; **U2** roue 1 727 201 o ; **U3** profils 20/20 ; **V1** 0,8625/0,8891 ; **V2** **27/27** ; **V3** la clôture — **86/82/4** → **84/2**, tag `exploitable-2026-11-16` ([bilan 2](../../reports/rapport-bilan-exploitable-2.md)).
-- **Ce que font les autres** : N2.
-- **Prochaine action** : **J4** (fenêtre remisée 11 h 30-19 h 30) ; T132/T133 ; la décision `auto`. L'entraînement long qu'elle attendait est **fait** (150 M, 19-20/11).
-- **Bloquants** : 7B locales interdites (règle 11) ; **gold de pensée**.
-- **Journal** : [la session](../../journal/sessions/e181ce02-cd50-488a-a6be-e84b79d40dcc/).
+- **Id** : `a9775987-49a7-4c03-82b1-375e8f0c5e03` — [`plan.md`](../../journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md).
+- **Rôle** : **Clôture** — l'audit des 241 sessions et des 15 mandats ; la clôture des cinq mandats ouverts.
+- **Plan** : audit.
+- **Ambition** : aucun mandat survivant à sa session.
+- **Stratégie** : commits et fiches, pas les récits.
+- **Objectif final** : cinq mandats clos, zéro abandonné.
+- **Fait** : **5/5** mandats ouverts clos (`29ad180d`, `e181ce02`, `aeafe951`, `1e7ef596`, `536cd5d6`) ; **3** écarts d'état corrigés ; [fiche](../../reports/rapport-cloture-sessions.md), [JSON](../../reports/cloture-sessions.json).
+- **Ce qu'elle fait** : l'**audit** des 241 dossiers — **225 archives**, **1 vivante**, **15 plans** (14 `terminé`, 1 ouvert) ; le seul mandat vivant est celui-ci.
+- **Ce que font les autres** : N (le palier 1) ; B13 et R0.7 attendent **J4** et la décision `auto`.
+- **Prochaine action** : aucune mesure en attente — la clôture est livrée ; la suite est **J4** (humain), puis la porte propre de N.
+- **Bloquants** : aucun ; J4, `auto` et T132/T133 sont **humains**, pas des travaux de session.
+- **Journal** : [la session](../../journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/).
 
 ## Ce qui est en cours
 
-- **S — les structures** : 61/61 types, 144/144 rôles ; **19/19 verdicts `389b99f`** ; [v2](../../reports/rapport-coordination-s-v2.md).
+- **Clôture — 5 mandats** : `29ad180d` (S), `e181ce02` (Pensée), `aeafe951` (D) et les deux hubs `1e7ef596`/`536cd5d6` sont clos avec preuve ; **3** mandats ouverts étaient hors d'`en-cours` ; [fiche](../../reports/rapport-cloture-sessions.md).
 - **N2 — 100 M mesuré · corpus épinglé** : banc apparié — greedy **0,882** vs **0,884** (34 M), répétition **6** vs **9** ; [fiche](../../reports/rapport-banc-generation-100m.md) ; **corpus épinglé** (manifeste `fae5bb73…`, `--verifie` 6,5 s) ; **val épinglé 4,6792** contre **4,0139** sur la fin du train (**+16,57 %**, mêmes poids) — [pin](../../reports/rapport-corpus-epingle.md), [val](../../reports/rapport-natif-val-deux-decoupages.md).
-- **Pensée — B13 (actif)** : **183/183** ; **v2** **19/46** (F1 **0,5270**), **W5 — v3** **20/46** (F1 **0,5406**), gold S **144/144** ; **U2 — la roue** (autonome, gold dedans, roue sans gold → 4) ; **U3** profils 20/20 ; [v2](../../reports/rapport-restitution-v2.md), [v3](../../reports/rapport-restitution-v3.md), [roue](../../reports/rapport-roue.md), [profils](../../reports/rapport-profils.md).
 - **L — le bloc langue** : contrat ; frontière script 1,0 / langue 0,137/0,9687 ; fusion réparée **0,9309/0,8226/0,8784/0,9954**.
 - **R0.7 / W2–W3 — le tagger** : 402 **0,9198 → 0,9643**, H50 **0,6842 → 0,8607** ; défaut hors ligne **0 socket**, `--tagger` **code 4** sans clé ; **lot 612 exécuté** (11:30, **608 appels**, 87 550 tokens, **0,01869 $**) : POS **0,9572** contre **0,8625** (**+9,47**), ouvert **0,978** contre 0,7918, fermé à parité, **0 refus** — [W2](../../reports/rapport-tagger-h50.md), [lot](../../reports/rapport-tagger-612.md).
 - **Panini** : **14 atomes** ; UDHR **418/438** ; J3.2 **5/21** langues, **V14 3/21** ; B2 **négatif** ; B1 **60 paires**, **27/60**, calibration **42/44** ; CIC **42/42**, B3 **42/42** types de Bruijn ; [atomes](../../reports/rapport-atomes-niveaux.md), [B1](../../reports/rapport-protocole-date.md), [CIC](../../reports/rapport-cic-verificateur.md), [v2](../../reports/rapport-cic-v2.md).
@@ -61,8 +48,9 @@
 |---|---|---|
 | portes | **91** (dont `porte-a2.6-experts` le 18/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **834** / **1148** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **835** / **1149** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **131** (hors archive et README) | `docs/**/*.md` |
+| sessions / mandats | **240** / **15** (14 terminés, 1 ouvert) | `python3 tools/audit_sessions.py` |
 | dernière passe | **21/11 04 h 10 → 06 h 12** : **91** portes, **88/3** — `indice` (848 s) et `melange` (105 s) structurelles, et `sessions` **rouge** (heartbeat de S périmé de 1 305 min), **corrigé et re-vérifié vert** ; machine chargée (deux runs) | `work/portes/roue-1121-0410/registre.txt` |
 
 ## Les chantiers et leurs bloquants
@@ -84,9 +72,10 @@ externes** et la **prochaine action**.
 
 **N** : un run à `--compteur-suite` (données neuves) ; la porte propre (0,29) ; N4.
 **A** : les clusters et les bandes d'A2.6 ; A3.4 (Colab), A5.4 (FPGA : P2 + RTL), A6.2. **R** : la
-décision de routage du tagger (note prête, option b) ; J4 — l'or de rôles **mesuré** (second annotateur **0,71**, adjudication à faire). **S** : l'**adjudication J4** (script prêt, fenêtre remisée) ; la rétro-traduction (**14/14** gold) et les **clitiques** (16/16, 65 tests).
+décision de routage du tagger (note prête, option b) ; J4 — l'or de rôles **mesuré** (second annotateur **0,71**, adjudication à faire). **S — clos** : rétro-traduction (**14/14**) et clitiques (16/16, 65 tests) livrées ; plus de travail de session.
 **B** : B13 (gold neuronal) ; B10.3. **Panini** : 26 signatures V14, calibration 42/44. **L** : la
 pragmatique, r353. **D** : la diversité — débloquée par les **Pages** Wikisource (**11 livres, 8,76 Mo**) ; Gutenberg 503 ; étendre.
+**Sessions** : **5/5** mandats ouverts clos le 22/11, **0** abandonné ([fiche](../../reports/rapport-cloture-sessions.md)).
 
 ## Les questions ouvertes
 

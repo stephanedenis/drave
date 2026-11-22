@@ -18,14 +18,16 @@
   `journal/sessions/aeafe951-9c3d-4bb5-8af7-0246a4f3d51d/`.
 - **Heartbeat** : 2026-11-04 16:15 EST
 - **Cycle D2 (supervision)** : le re-split 64 du hub est **contaminé** — DOC2 (val) a 18/20 fenêtres de 500 o dans l'ancien train (17 001 o contigus), DOC1 24/26 ; le 8 Ko exact est 0 mais insuffisant ; **corpus propre 62** prêt dans `work/ocr/cegep64/propre/` (SHA `f57154df…`), restauration à appliquer par le hub ; fiche [ocr-cegep-64](../../../reports/rapport-ocr-cegep-64.md).
-- **Prochaine action** : **intégration par le hub** — `git add reports/rapport-ocr-pdf-restants.md
-  reports/ocr-pdf-restants.json docs/pilotage/en-cours.md` ; compteur fiches **623→624**
-  (JSON 717 inchangé) ; ligne D (voir la fiche).
+- **Prochaine action** : aucune — session close ; l'intégration attendue est faite (`3e736901`).
 - **Fait** : **8 scans / 58 p** qualifiés (22 `.PDF` natifs exclus, 307–3 688 car/p) ; OCR
   **90,1 s** ; **4 documents / 49 p / 54 167 car.** retenus ; 3 doublons identiques au texte
   et 1 formulaire de 210 car. nommés ; manifeste et fiche
   [`rapport-ocr-pdf-restants`](../../../reports/rapport-ocr-pdf-restants.md).
-- **État** : en pause
+- **État** : terminé
+- **Clôture** : 2026-11-22 — l'intégration que la session attendait est commitée (`3e736901` :
+  fiche liée, compteurs 623→624) et la ligne D de l'état dit « D — clos : les 8 `.PDF` OCRisés
+  (4 documents, 49 p, 54 167 car.) ». Le re-split 8 Ko du corpus CEGEP est une autre ligne
+  (D2/hub), pas un reste de ce mandat.
 - **Plan** : 1) plan + claim cpu1 ; 2) détection sur le texte intégral (contrôle : un `.PDF`
   natif doit être exclu) ; 3) OCR `--liste` (8 ouvriers) ; 4) dédup + 8 Ko + manifeste ;
   5) fiche + JSON ; 6) ligne d'état proposée au hub, commit explicite.
