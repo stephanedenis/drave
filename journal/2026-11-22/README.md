@@ -5,14 +5,14 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**21 commits** · **3 session(s)** · **6 thème(s)**
+**22 commits** · **3 session(s)** · **6 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | distribue | 2 | [distribue.md](distribue.md) |
-| docs | 1 | [docs.md](docs.md) |
+| docs | 2 | [docs.md](docs.md) |
 | memoire | 4 | [memoire.md](memoire.md) |
 | mesures | 10 | [mesures.md](mesures.md) |
 | modele | 3 | [modele.md](modele.md) |
@@ -22,8 +22,8 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `a9775987-49a7-4c03-82b1-375e8f0c5e03` | Clôturer les sessions du workspace | 2026-11-22 09:31 | 0.3 h | [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md) |
-| `be8f61ed-3c24-4e20-9373-1cb30f8605f6` | Ternary-Bonsai-2-27B comme candidat pour Drave | 2026-11-22 09:43 | 0.2 h | [rapport](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md) · [digest](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md) |
+| `a9775987-49a7-4c03-82b1-375e8f0c5e03` | Clôturer les sessions du workspace | 2026-11-22 09:31 | 0.7 h | [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md) |
+| `be8f61ed-3c24-4e20-9373-1cb30f8605f6` | Ternary-Bonsai-2-27B comme candidat pour Drave | 2026-11-22 09:43 | 0.5 h | [rapport](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md) · [digest](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md) |
 | `e181ce02-cd50-488a-a6be-e84b79d40dcc` | Documentation Drave avec diagrammes et implémentation | 2026-10-31 17:40 | 516.9 h | [rapport](../sessions/e181ce02-cd50-488a-a6be-e84b79d40dcc/rapport.md) · [digest](../sessions/e181ce02-cd50-488a-a6be-e84b79d40dcc/digest.md) |
 
 ## Tous les commits (heure réelle)
@@ -51,6 +51,7 @@
 | 04:59 | `7690c5f9` | README — LE PALIER 1 DANS LA VITRINE : LE 34 M ÉCRIT 67 % DE MOTS RÉELS, LE 100 M 75 %, LE 100 M SUR 3,4 Go 85 % — LA DONNÉE EST LE LEVIER, PAS LA TAILLE (30× MOINS DE JETONS VUS) |
 | 05:21 | `e08f8903` | PALIER 1, 3 000 PAS — 0,842 DE MOTS VALIDES EN 15 MINUTES CONTRE 0,854 EN 2 H 25 : LE MEILLEUR RAPPORT TEMPS/QUALITÉ DU NATIF, UN PLATEAU NET (ZÉRO RÉPÉTITION, 3 NON-UTF-8 CONTRE 13) ; LE CLASSEMENT DES CINQ CHECKPOINTS EST ÉCRIT |
 | 05:25 | `06c912f6` | SYNTHÈSE — LE CLASSEMENT FINAL DES CINQ CHECKPOINTS EST COMPLET : 34 M 0,666 · 100 M 1 Go 0,755/0,763 · 100 M 3,44 Go 0,842 (15 MIN) / 0,854 (2 H 25) ; LE MEILLEUR RAPPORT TEMPS/QUALITÉ EST 15 MINUTES POUR 0,842 |
+| 09:52 | `d916d591` | SESSIONS — 5 MANDATS OUVERTS SUR 5 CLOS (4 EN PAUSE + S ACTIF) ; 241 DOSSIERS AUDITÉS, 3 ÉCARTS D'ÉTAT CORRIGÉS, ZÉRO ABANDONNÉ |
 
 ## Le récit de la journée (écrit à la main)
 
@@ -75,4 +76,18 @@ l'audit, **hors mandat**.
 Les restes ne sont pas perdus : **J4** (adjudication humaine du second annotateur, **0,71**), la
 décision **`auto`** et **T132/T133** (**2/5**) restent dans l'[état](../../docs/pilotage/en-cours.md)
 et la roadmap. **5/5** clos, **0** abandonné.
+### Le coût des deux usages (10 h 00 → 10 h 20)
+
+La nuit du 21-22 avait conclu « **Aucun appel API** : tout a été local » — vrai pour le
+professeur, faux pour l'agent. Le compteur ([`cout_api.py`](../../tools/cout_api.py),
+[fiche](../../reports/rapport-cout-deux-usages.md)) a lu les **240 traces** : **58 153 messages**
+d'agent, **19,51 Md tokens**, **149,03 $** ; le professeur, **1 890 appels** et **0,148 $** —
+**1 005×**. **60 %** au plein tarif, **56 %** en lecture de cache ; les **5 sessions les plus
+longues** font **43,5 %** de la facture. La nuit du 21-22 a coûté **0,512 $** (335 messages,
+week-end remisé) ; la plus chère de la semaine est la nuit **15 → 16/11 : 4,07 $**, dont
+**3,16 $** au plein tarif.
+
+La règle est corrigée : **DSH (l'agent) est un client API** — la nuit, il paie ; le local ne
+couvre que les outils. Le travail lourd (agent et professeur) va en remisée ; la nuit, l'agent
+lance des scripts et n'explore pas. Prochaine mesure : `--seuil-nuit 1` sur 7 nuits.
 <!-- /notes -->

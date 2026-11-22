@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-22, 09 h 45 HNE (les cinq mandats ouverts sont clos : 4 en pause + S actif ; un seul mandat vivant, l'audit des sessions)**
+**Mis à jour : 2026-11-22, 10 h 15 HNE (le coût des deux usages : l'agent 149,03 $ contre le professeur 0,148 $, 1 005× ; 60 % au plein tarif)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 
@@ -13,24 +13,25 @@
 >
 > **Règle 11** : serveurs locaux arrêtés ; professeurs par l'**API DeepSeek** ; GPU à Drave.
 
-### Session `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Clôture, l'audit des sessions *(actif)*
+### Session `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Coût, les deux usages de DeepSeek *(actif)*
 
 - **Id** : `a9775987-49a7-4c03-82b1-375e8f0c5e03` — [`plan.md`](../../journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md).
-- **Rôle** : **Clôture** — l'audit des 241 sessions et des 15 mandats ; la clôture des cinq mandats ouverts.
-- **Plan** : audit.
-- **Ambition** : aucun mandat survivant à sa session.
-- **Stratégie** : commits et fiches, pas les récits.
-- **Objectif final** : cinq mandats clos, zéro abandonné.
-- **Fait** : **5/5** mandats ouverts clos (`29ad180d`, `e181ce02`, `aeafe951`, `1e7ef596`, `536cd5d6`) ; **3** écarts d'état corrigés ; [fiche](../../reports/rapport-cloture-sessions.md), [JSON](../../reports/cloture-sessions.json).
-- **Ce qu'elle fait** : l'**audit** des 241 dossiers — **225 archives**, **1 vivante**, **15 plans** (14 `terminé`, 1 ouvert) ; le seul mandat vivant est celui-ci.
+- **Rôle** : **Coût** — mesurer l'agent (**DSH**) et le **professeur**, corriger la règle de la fenêtre pleine.
+- **Plan** : coût.
+- **Ambition** : le prix d'une tâche en deux lignes, et la nuit plus jamais « gratuite » par convention.
+- **Stratégie** : les traces d'abord, le prix par fenêtre, puis la règle.
+- **Objectif final** : deux compteurs, une règle de nuit, des leviers chiffrés.
+- **Fait** : **1 005×** — **149,03 $** DSH contre **0,148 $** professeur sur 54 jours ; **60 %** au plein tarif ; **56 %** en lecture de cache ; borne haute **169,41 $** ; **5/5** mandats clos (`d916d591`) ; [fiche](../../reports/rapport-cout-deux-usages.md), [JSON](../../reports/cout-api.json).
+- **Ce qu'elle fait** : la règle des **deux usages** ; les leviers — **−44,67 $** en déplaçant le plein, **−41,9 $** (projection) en divisant le contexte, la nuit à scripts.
 - **Ce que font les autres** : N (le palier 1) ; B13 et R0.7 attendent **J4** et la décision `auto`.
-- **Prochaine action** : aucune mesure en attente — la clôture est livrée ; la suite est **J4** (humain), puis la porte propre de N.
-- **Bloquants** : aucun ; J4, `auto` et T132/T133 sont **humains**, pas des travaux de session.
+- **Prochaine action** : appliquer `cout_api.py --seuil-nuit 1` sur les 7 prochaines nuits ; viser **< 30 %** au plein.
+- **Bloquants** : aucun ; la remise du week-end est à confirmer (borne **169,41 $**).
 - **Journal** : [la session](../../journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/).
 
 ## Ce qui est en cours
 
 - **Clôture — 5 mandats** : `29ad180d` (S), `e181ce02` (Pensée), `aeafe951` (D) et les deux hubs `1e7ef596`/`536cd5d6` sont clos avec preuve ; **3** mandats ouverts étaient hors d'`en-cours` ; [fiche](../../reports/rapport-cloture-sessions.md).
+- **Coût — deux usages** : **149,03 $** DSH contre **0,148 $** professeur (**1 005×**) ; **60 %** au plein, **56 %** en cache ; la nuit 15→16 **4,07 $** ; [fiche](../../reports/rapport-cout-deux-usages.md).
 - **N2 — 100 M mesuré · corpus épinglé** : banc apparié — greedy **0,882** vs **0,884** (34 M), répétition **6** vs **9** ; [fiche](../../reports/rapport-banc-generation-100m.md) ; **corpus épinglé** (manifeste `fae5bb73…`, `--verifie` 6,5 s) ; **val épinglé 4,6792** contre **4,0139** sur la fin du train (**+16,57 %**, mêmes poids) — [pin](../../reports/rapport-corpus-epingle.md), [val](../../reports/rapport-natif-val-deux-decoupages.md).
 - **L — le bloc langue** : contrat ; frontière script 1,0 / langue 0,137/0,9687 ; fusion réparée **0,9309/0,8226/0,8784/0,9954**.
 - **R0.7 / W2–W3 — le tagger** : 402 **0,9198 → 0,9643**, H50 **0,6842 → 0,8607** ; défaut hors ligne **0 socket**, `--tagger` **code 4** sans clé ; **lot 612 exécuté** (11:30, **608 appels**, 87 550 tokens, **0,01869 $**) : POS **0,9572** contre **0,8625** (**+9,47**), ouvert **0,978** contre 0,7918, fermé à parité, **0 refus** — [W2](../../reports/rapport-tagger-h50.md), [lot](../../reports/rapport-tagger-612.md).
@@ -48,8 +49,9 @@
 |---|---|---|
 | portes | **91** (dont `porte-a2.6-experts` le 18/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **835** / **1149** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **836** / **1150** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **131** (hors archive et README) | `docs/**/*.md` |
+| coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **240** / **15** (14 terminés, 1 ouvert) | `python3 tools/audit_sessions.py` |
 | dernière passe | **21/11 04 h 10 → 06 h 12** : **91** portes, **88/3** — `indice` (848 s) et `melange` (105 s) structurelles, et `sessions` **rouge** (heartbeat de S périmé de 1 305 min), **corrigé et re-vérifié vert** ; machine chargée (deux runs) | `work/portes/roue-1121-0410/registre.txt` |
 
@@ -76,12 +78,14 @@ décision de routage du tagger (note prête, option b) ; J4 — l'or de rôles *
 **B** : B13 (gold neuronal) ; B10.3. **Panini** : 26 signatures V14, calibration 42/44. **L** : la
 pragmatique, r353. **D** : la diversité — débloquée par les **Pages** Wikisource (**11 livres, 8,76 Mo**) ; Gutenberg 503 ; étendre.
 **Sessions** : **5/5** mandats ouverts clos le 22/11, **0** abandonné ([fiche](../../reports/rapport-cloture-sessions.md)).
+**Coût** : le **plein** de l'agent (**89,35 $**) — déplacer le travail lourd en remisée, sessions courtes, nuit à scripts ; la remise du week-end à confirmer (**169,41 $** si fausse).
 
 ## Les questions ouvertes
 
 - **R1** : **1 024 octets** ? → **R1.2** (3,0107 à octets constants).
 - **N2** : **< 2,5** ? → **oui par la fenêtre** : 2,4759 / 2,4373 au grand corpus (1 024, 30 k pas) ; la porte **propre** reste à 2,7856.
 - **A5.4** : 4 cartes + ring 40G (17/11) ; **P1 tranché** : la dispersion GPU **29,37 G év/s** bat la projection FPGA (19,3) → le kernel GPU.
+- **Coût** : la **remise du week-end** est-elle réelle ? → vérifier la page officielle ; sans elle, la borne est **169,41 $** au lieu de **149,03 $**.
 - **Pensée** : l'**absence** est-elle annotable ? → le **v0 suivant** tranche ; la
   restitution v1 **ne monte pas** (0,1087) ; la v3 sépare les cinq rôles (**18/18**) mais le
   gold v2 reste à **20/46** ; J4 (or de rôles) suit.

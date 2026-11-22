@@ -1,20 +1,28 @@
-# Les plans de travail par fenêtre tarifaire — l'API à tarif réduit, le local au plein tarif
+# Les plans de travail par fenêtre tarifaire — deux usages de l'API, et le local
 
 > **Le principe.** DeepSeek applique un **tarif réduit** pendant la fenêtre **UTC 16:30 → 00:30**
 > (la Chine 00:30 → 08:30), et un tarif plein le reste du temps. Pour le Canada (EST, UTC−5),
 > la fenêtre remisée tombe **11:30 → 19:30** — c'est-à-dire **l'après-midi de travail** ; la
 > fenêtre pleine couvre **19:30 → 11:30** (la nuit et le matin).
 >
-> **La règle.** On place les tâches **qui appellent l'API** dans la fenêtre remisée, et on garde
-> **une file de tâches locales** (GPU, CPU, docs, tests) pour la fenêtre pleine — de sorte que
-> **rien n'attende** et que le coût API soit minimal.
+> **Deux usages, deux coûts.** **DSH (l'agent)** est un client DeepSeek : chaque tour est
+> facturé, et **la nuit au plein tarif** — le local ne rend pas l'agent gratuit. Le
+> **professeur** (`tools/llm/` : tagger, distillation, juges) est l'autre usage. Ils se mesurent
+> séparément (`tools/cout_api.py`) et s'optimisent séparément : l'agent par la **durée de
+> session** et la **fenêtre**, le professeur par le **lot** et le **cache**. La fiche
+> [`rapport-cout-deux-usages`](../../reports/rapport-cout-deux-usages.md) porte les chiffres.
+>
+> **La règle.** Le **travail lourd** — celui de l'agent comme celui du professeur — va dans la
+> fenêtre remisée ; la fenêtre pleine garde **le local** (GPU, tests, docs) **et l'agent au
+> minimum** (scripts, décisions courtes) ; deux files par chantier, et **la nuit n'est jamais
+> « zéro API » par convention**.
 
 ## 1. Les deux fenêtres (heure du Canada, EST)
 
 | fenêtre | heures (EST) | heures (Chine) | tarif | ce qu'on y fait |
 |---|---|---|---|---|
-| **remisée** | **11:30 → 19:30** | 00:30 → 08:30 | **−50 %** (chat) / **−75 %** (raisonneur) | **tout ce qui appelle l'API** : le tagger, la distillation, les sorties de modèle |
-| **pleine** | **19:30 → 11:30** | 08:30 → 00:30 | plein | **tout ce qui est local** : l'entraînement GPU, les bancs, les tests, les docs, les portes |
+| **remisée** | **11:30 → 19:30** | 00:30 → 08:30 | **−50 %** (chat) / **−75 %** (raisonneur) | **tout le travail lourd** : l'agent (DSH), le tagger, la distillation, les sorties de modèle |
+| **pleine** | **19:30 → 11:30** | 08:30 → 00:30 | plein | **le local** (GPU, bancs, tests, docs, portes) **et l'agent au minimum** : scripts, décisions courtes, pas d'exploration |
 
 **Les week-ends** : DeepSeek applique le tarif réduit **toute la journée** les samedis et dimanches
 (la mesure de la presse, à revérifier sur la page officielle). **La règle locale** : le samedi et
@@ -34,7 +42,8 @@ le dimanche, la fenêtre remisée couvre **toute la journée** — on y place le
 
 **Les trois chantiers qui gagnent le plus à la fenêtre remisée** : **N** (la distillation est
 gourmande en tokens), **R** (le tagger), **B13** (les sorties de modèle). Les autres sont
-**locaux par nature** — c'est déjà la bonne nouvelle : la fenêtre pleine ne les ralentit pas.
+**locaux par nature** — mais **l'agent qui les pilote ne l'est pas** : c'est lui qui paie la
+fenêtre, et c'est lui qu'on déplace ou qu'on raccourcit.
 
 ## 3. La journée type
 
@@ -42,7 +51,7 @@ gourmande en tokens), **R** (le tagger), **B13** (les sorties de modèle). Les a
 |---|---|---|
 | 08:00 → 11:30 | **pleine** | le local : le GPU (l'entraînement), les tests, les docs, les portes |
 | **11:30 → 19:30** | **remisée** | **l'API** : le tagger, la distillation, les sorties ; le local en parallèle (le GPU) |
-| 19:30 → 08:00 | **pleine** | le local : les longs runs GPU, les passes, le rangement |
+| 19:30 → 08:00 | **pleine** | le local : les longs runs GPU, les passes, le rangement ; **l'agent au minimum** (les scripts, pas l'exploration) |
 
 **La file « jamais en attente »** : chaque chantier a **deux files** — une **API** (pour la
 fenêtre remisée) et une **locale** (pour la pleine). Si la fenêtre bascule et que la file API est
@@ -55,6 +64,9 @@ vide, on prend la locale ; si la locale est vide, on prend l'API (mais seulement
 - Les **bancs** (génération, grammaticalité, PPL) : locaux.
 - Le **cache** du client DeepSeek (`data/deepseek/cache/`) : il évite de payer deux fois le même
   texte — un appel déjà fait en remisée reste gratuit en pleine.
+- Le **compteur** `tools/cout_api.py` : il sépare **DSH** (les traces de session) et le
+  **professeur** (les journaux `enseignant*.jsonl`), prix chaque tour à sa fenêtre, et sort le
+  coût par jour, par nuit et par session (`--seuil` pour une garde).
 
 ## 5. Les limites
 
@@ -64,4 +76,7 @@ vide, on prend la locale ; si la locale est vide, on prend l'API (mais seulement
 - **Le week-end** : la mesure de presse (le 17/11) est à confirmer sur la page officielle.
 - **La qualité** : un lot d'API en remisée n'est pas plus mauvais ; c'est le **même** modèle.
 - **Les tâches locales ne paient pas** : elles consomment le GPU/CPU de la machine — le vrai
-  coût, c'est le temps (et l'électricité), pas les tokens.
+  coût, c'est le temps (et l'électricité), pas les tokens. **Mais l'agent qui les pilote paie** :
+  une nuit « locale » avec 2 000 messages d'agent n'est pas une nuit gratuite.
+- **La remise du week-end** est une règle du dépôt, à confirmer sur la page officielle ; sans
+  elle, la facture de l'agent est plus haute (la fiche donne les deux bornes).

@@ -183,7 +183,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `a4277668` | Tu travailles dans le dépôt | 2026-10-08 09:18 | 0.1 h | 1 | 54 | 0 | 0 | [rapport](sessions/a4277668-3825-4797-bf0b-d7addcbb569d/rapport.md) |
 | `a4eaa4c8` | Tu travailles dans le dépôt | 2026-10-08 09:18 | 0.0 h | 1 | 38 | 0 | 0 | [rapport](sessions/a4eaa4c8-11e2-4ca3-bcb1-b28919cb601a/rapport.md) |
 | `a8035275` | Tu travailles dans le dépôt | 2026-11-05 13:11 | 0.5 h | 1 | 60 | 1 | 0 | [rapport](sessions/a8035275-c7b9-4713-a6ab-7b859cd72306/rapport.md) |
-| `a9775987` | Clôturer les sessions du workspace | 2026-11-22 09:31 | 0.3 h | 1 | 130 | 10 | 1 | [rapport](sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) |
+| `a9775987` | Clôturer les sessions du workspace | 2026-11-22 09:31 | 0.7 h | 2 | 201 | 12 | 2 | [rapport](sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) |
 | `a9e308b7` | Tu travailles dans le dépôt | 2026-10-08 09:19 | 0.1 h | 1 | 20 | 0 | 0 | [rapport](sessions/a9e308b7-5d50-4bb3-8e31-4c8e6f261a6d/rapport.md) |
 | `aa5f9fc5` | Tu es vérificateur de documentation | 2026-09-30 15:07 | 0.2 h | 1 | 100 | 1 | 0 | [rapport](sessions/aa5f9fc5-9450-4118-b65f-e8b99a28519d/rapport.md) |
 | `abb58991` | Reprise session L/B13 et mise à jour plan | 2026-11-02 16:15 | 25.1 h | 173 | 1021 | 49 | 108 | [rapport](sessions/abb58991-fe0a-4d6e-b039-6552b09f8454/rapport.md) |
@@ -202,7 +202,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `bd15cc5b` | Dépôt /home/stephane/GitHub/Qtrinet, s | 2026-10-27 12:44 | 0.2 h | 1 | 28 | 0 | 0 | [rapport](sessions/bd15cc5b-58b9-4b6f-9439-022d486e8a0a/rapport.md) |
 | `bd6322ed` | Tu travailles dans le dépôt | 2026-11-06 09:31 | 0.6 h | 1 | 65 | 2 | 0 | [rapport](sessions/bd6322ed-6792-4188-9d4c-6cae09c3ef4e/rapport.md) |
 | `bdefb627` | Tu travailles en **lecture seule** | 2026-11-07 09:56 | 1.2 h | 1 | 160 | 2 | 0 | [rapport](sessions/bdefb627-485e-44d1-b11c-d15dd2e6b640/rapport.md) |
-| `be8f61ed` | Ternary-Bonsai-2-27B comme candidat pour Drave | 2026-11-22 09:43 | 0.2 h | 1 | 38 | 0 | 0 | [rapport](sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md) |
+| `be8f61ed` | Ternary-Bonsai-2-27B comme candidat pour Drave | 2026-11-22 09:43 | 0.5 h | 3 | 93 | 0 | 0 | [rapport](sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md) |
 | `bf49d867` | Tu travailles dans le dépôt | 2026-11-06 11:17 | 1.8 h | 1 | 105 | 2 | 0 | [rapport](sessions/bf49d867-4b23-49e1-b214-9a2fd542fb1b/rapport.md) |
 | `c25f97d1` | Tu travailles dans le dépôt | 2026-09-30 11:47 | 0.2 h | 1 | 104 | 1 | 0 | [rapport](sessions/c25f97d1-9a4d-41da-b983-004f793afe43/rapport.md) |
 | `c27ff712` | Tu travailles dans le dépôt | 2026-11-05 19:25 | 0.9 h | 1 | 67 | 3 | 0 | [rapport](sessions/c27ff712-ac49-4750-90d4-76f59bedb5ca/rapport.md) |

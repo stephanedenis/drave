@@ -7,12 +7,12 @@
 | Identifiant | `be8f61ed-3c24-4e20-9373-1cb30f8605f6` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:43 |
-| Durée | 0.2 h |
-| Tours | 1 |
-| Messages | 31 |
-| Appels d'outils | 38 |
+| Durée | 0.5 h |
+| Tours | 3 |
+| Messages | 83 |
+| Appels d'outils | 93 |
 | Fichiers touchés | 0 |
-| Commandes | 29 |
+| Commandes | 75 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -21,11 +21,15 @@
 
 **Tour 1** — https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf est-il un bon candidat à utiliser pour Drave sur cette machine
 
+**Tour 2** — concentre-toi sur drave comme moteur (celui en rust+cuda). il faudra probablement convertir le modèle trinaire Bonsai dans notre format et aménager une architecture optimisée pour notre matériel.
+
+**Tour 3** — quand on parle de ternaire format drave, on parle bien des liste + et liste -, qui ignore les poids à zéro?
+
 ## 2. Déroulé, étape par étape
 
 ### Tour 1 — https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf est-il un bon candidat à utiliser pour Drave sur cette machine
 
-*38 appels d'outils.* Actions notables :
+*60 appels d'outils.* Actions notables :
 
 - bash — Inspecter les ressources matérielles
 - web_fetch
@@ -41,11 +45,114 @@
 - bash — Vérifier les périphériques CUDA et le support Hadamard
 - bash — Lire les rapports 30B et débits mesurés
 - bash — Sonder le support d'architectures du binaire
-- … et 19 autres
+- … et 36 autres
 
 **Synthèse produite :**
 
-⏵ Vérification que la VRAM est libérée
+⏵ Suivi de la compilation isolée
+
+### Tour 2 — concentre-toi sur drave comme moteur (celui en rust+cuda). il faudra probablement convertir le modèle trinaire Bonsai da … [75 caractères tronqués]
+
+*27 appels d'outils.* Actions notables :
+
+- bash — Cartographier le moteur drave-core
+- bash — Lister les quantifications et l'architecture du moteur
+- bash — Comprendre le chemin GPU du moteur
+- bash — Lister architectures et formats du moteur
+- bash — Chercher les architectures et le scan SSM implémentés
+- bash — Vérifier le câblage KDA, hybride et BF16
+- bash — Inventorier les noyaux GPU existants
+- bash — Extraire la structure block_q2_0
+- job_output
+- read
+- bash — Mesurer codes ternaires, entropie et échelles
+- bash — Calculer le budget de conversion exact
+- bash — Vérifier le dispatch hybride et le tokenizer
+- bash — Lire le noyau de projection Q8_0
+- … et 11 autres
+
+**Synthèse produite :**
+
+⏵ Rédaction du verdict chiffré
+
+Voici le verdict, avec ce que j'ai mesuré sur la machine et non seulement ce que dit la fiche.
+
+\## 1. C'est un bon candidat — pour une raison précise, et pas celle qu'on croit
+
+**Oui, et c'est probablement le meilleur modèle ternaire disponible pour ça** : il est *strictement* ternaire, et après conversion il tient sur **une seule** carte. Mais le gain de Drave ne viendra pas de la sparité : je l'ai mesurée, elle est inexploitable. Il viendra des **octets** et de la **disparition de la multiplication**.
+
+Mesures faites sur le fichier (`Q2_0`, 7,63 Go, `qwen35`) :
+
+| mesure | résultat |
+|---|---|
+| codes 2 bits (0/1/2/3) | 33,6 % / **32,8 %** / 33,6 % / **0,000** → aucun `+2`, ternaire strict |
+| entropie de la distribution | **1,585 b/poids** = log₂3 → uniforme, aucun gain d'un codage entropique |
+| blocs de 64 tout-zéro | **0** → la sparité ne se saute pas ; une liste d'événements coûterait ≥ 2 b/poids, donc *plus* que le code dense |
+| échelles des 2 blocs de 64 consécutifs | **100 % identiques** → le g128 d'origine est intact : une f16 par 128 |
+| signes Hadamard | **28 672 valeurs ±1** (5120/6144/17408), **partagés par les 401 tenseurs**, bloc 1024 ; `token_embd` seul en base inverse |
+
+\## 2. Le budget de conversion
+
+| | paramètres | taille |
+|---|---:|---:|
+| ternaire actuel (Q2_0, 2,25 b/p) | 26,87 G | 7,557 Go |
+| **ternaire format Drave** (base-3 5 trits/octet + f16/128, 1,71 b/p) | 26,87 G | **5,743 Go** |
+| non ternaire (f32 + bf16, gardé tel quel) | 0,026 G | 0,058 Go |
+| **total** | | **5,80 Go (−23,8 %)** |
+
+En bloc aligné (128 trits = 26 octets + 2 d'échelle = 1,75 b/p) : 5,88 Go. Échelles en 8 bits : 5,59 Go.
+
+\## 3. Ce que ça donne sur ce matériel (mesuré aujourd'hui)
+
+Ton binaire installé (b11017) **ne sait pas lire ce fichier** : pas de support `prism.hadamard` — j'ai vérifié, il produit du charabia (`angkat有成效`). J'ai donc compilé un arbre amont séparé (`/home/stephane/IA/src/llama-upstream`, `8d60873`, SM 7.5 uniquement) :
+
+| | une RTX 5000 | deux cartes (layer split) |
+|---|---:|---:|
+| pp512 | **619,8 t/s** | 630,9 t/s |
+| tg128 | **32,94 t/s** | 34,57 t/s (**+5 %**) |
+| profondeur 4096 | 31,48 t/s (−4,4 %) | — |
+| PPL sur la prose du dépôt | **4,7165 ± 0,177** | — |
+| sortie (« The capital of France is ») | `[Start thinking] … Final: Paris.` | — |
+
+Deux enseignements d'architecture :
+
+- **7,63 Go à 32,94 t/s = 251 Go/s**, soit **56 % du plafond bande passante** de la carte (448 Go/s, plafond 58,8 t/s). 
+… [3603 caractères tronqués]
+
+### Tour 3 — quand on parle de ternaire format drave, on parle bien des liste + et liste -, qui ignore les poids à zéro?
+
+*6 appels d'outils.* Actions notables :
+
+- bash — Relire le vocabulaire des listes
+- bash — Lire la représentation « liste » du moteur
+- bash — Mesurer les quatre encodages sur les trits réels
+- bash — Lire le seuil dense/listes du glossaire
+- bash — Vérifier la densité sur d'autres familles
+- bash — Lire la conclusion de la parcimonie imposée
+
+**Synthèse produite :**
+
+Non — et la distinction est importante. Ce que j'ai proposé, c'est du **ternaire dense** (blocs de 128 trits packés en base-3), pas les listes ±. Les listes existent bien dans le moteur — `list.rs` a exactement ça, `SignedDelta` : « deux listes triées de positions (+, −) par ligne, écarts en varint, **zéro bit de valeur** ». Mais je les ai écartées pour ces poids, et voici la mesure.
+
+\## Les quatre encodages, sur les vrais trits du fichier
+
+Densité non-nulle mesurée : **67,2–67,3 %**, identique sur *toutes* les familles testées (`ffn_up`, `ffn_down`, `ssm_out`, `attn_q`, `attn_v`, `output.weight`, `token_embd`, `blk.63`) — c'est une propriété du schéma ternaire, pas d'un tenseur.
+
+| encodage | bits/poids | pour 26,87 G de poids | sur une carte 16 Go ? |
+|---|---:|---:|---|
+| **`SignedDelta`** (listes ±, varint) | **5,38** | **18,1 Go** | non |
+| `BitmapSign` (1 b masque + 1 b signe + échelle) | 1,797 | 6,04 Go | oui |
+| **ternaire dense** base-3 + f16/128 | **1,710** | **5,74 Go** | oui |
+| Q2_0 actuel | 2,25 | 7,56 Go | oui |
+
+Le ternaire dense gagne, et ce n'est pas un hasard : **l'entropie mesurée est exactement 1,585 b/poids = log₂3**. La distribution est uniforme (33,6 / 32,8 / 33,6 %), donc c'est le plancher informationnel — aucune représentation sans perte ne peut descendre en dessous, listes comprises. Les listes ne font que s'en éloigner : un écart de position tient dans un octet (les écarts moyens valent ~2), soit **8 bits par non-nul → 5,38 b/p à 67 % de densité**.
+
+\## Le seuil, et pourquoi il n'est pas atteint ici
+
+L'arithmétique est nette : les listes ± battent le dense ternaire sous **22 % de densité non-nulle** (8p < 1,585 → p < 0,198). C'est le même ordre que la frontière que le projet a déjà mesurée — le glossaire la fixe à **~22 % de densité d'activation** pour le chemin push. Mais cette frontière-là porte sur les **activations**, pas sur les poids d'un modèle ternaire, qui sont à 67 % par construction.
+
+Et à 20 % de densité, les listes vaudraient 1,6 b/p contre 1,585 au dense : **même à ce niveau ce serait une quasi-égalité**, pas un gain. Les listes ne gagnent vraiment qu'en dessous de ~10 %, ou quand les valeurs gardent plus de 2 bits (là `SparseK` reprend l'avantage). Conclusion : **le ternaire seul ne fait pas payer les listes ; il faudrait un modèle 5 à 8× plus creux** — c'est la ligne « parcimonie imposée », dont la campagne a mesuré le prix : 13 % d'événements en moins pour 0,5 % de perplexité, et un gain CPU mangé par la contenti
+… [1836 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -85,6 +192,18 @@
 - **T1** Voir l'occupation GPU et CPU du processus
 - **T1** Arrêter le processus et libérer la VRAM
 - **T1** Vérifier la libération de la VRAM
+- **T1** Lancer et lire le journal après 45 s
+- **T1** Lire le journal du début à la fin
+- **T1** Arrêter le processus de test
+- **T1** Comparer l'arbre local à l'amont
+- **T1** Cloner et compiler llama.cpp amont pour SM 7.5
+- **T1** Chercher la ligne ternaire du projet
+- **T1** Lire le journal CMake
+- **T1** Identifier le compilateur compatible utilisé
+- **T1** Compiler llama.cpp amont avec gcc-15
+- **T1** Extraire les erreurs de nvcc
+- **T1** Inspecter la déclaration rsqrt de glibc
+- … et 35 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -154,4 +273,43 @@
 - **T1** `[still running after 60000ms; moved to background job bash-26]`
 - **T1** `0, 7614 MiB, 0 %`
 - **T1** `1, 122 MiB, 0 %`
+- **T2** `//! 6,5 Go/s contre 380 Go/s en lecture locale et 20 Go/s sur CPU. Déplacer les`
+- **T2** `blk.0.ffn_up.weight      codes=0.336 0.328 0.336 0.000  H=1.585 b/p  blocs-tout-zéro=0  échelles-pair-identiques=100.0%  d∈[0.007484,0.01799] distinctes=917`
+- **T2** `blk.0.attn_qkv.weight    codes=0.336 0.328 0.336 0.000  H=1.585 b/p  blocs-tout-zéro=0  échelles-pair-identiques=100.0%  d∈[0.005802,0.03757] distinctes=1896`
+- **T2** `blk.0.ffn_down.weight    codes=0.336 0.328 0.336 0.000  H=1.585 b/p  blocs-tout-zéro=0  échelles-pair-identiques=100.0%  d∈[0.00856,0.01823] distinctes=803`
+- **T2** `blk.0.ssm_out.weight     codes=0.336 0.328 0.336 0.000  H=1.585 b/p  blocs-tout-zéro=0  échelles-pair-identiques=100.0%  d∈[0.01124,0.06201] distinctes=1324`
+- **T2** `total Drave : 5.801 Go  (-23.8 %)`
+- **T2** `variante échelles 8 bits : 5.591 Go  (-26.6 %)`
+- **T2** `asm volatile("shfl.sync.down.b32 %0, %1, %2, 0x1f, 0xffffffff;"`
+- **T2** `asm volatile("shfl.sync.bfly.b32 %0, %1, %2, 0x1f, 0xffffffff;"`
+- **T2** `// des adresses distantes de `nb × 34` octets, donc chaque accès était une`
+- **T2** `// transaction distincte — mesuré : la tête passait de 23 à 159 ms, et le`
+- **T2** `// adresses consécutives (34 octets d'écart), donc une warp couvre ~1 Ko`
+- **T2** `0.02.791.786 I perplexity: tokenization took 0.012 ms`
+- **T2** `0.02.792.409 I perplexity: tokenization took 0.012 ms`
+- **T2** `0.04.014.057 I perplexity: tokenization took 1279.86 ms`
+- **T3** `83:   du projet : le chemin « push » (listes) bat le dense en dessous de ~22 % de`
+- **T3** `blk.0.ffn_up.weight    densité=67.2% | SignedDelta= 5.38 b/p | BitmapSign=1.67 b/p | ternaire dense=1.71 b/p | Q2_0=2.25 b/p`
+- **T3** `blk.0.ssm_out.weight   densité=67.2% | SignedDelta= 5.38 b/p | BitmapSign=1.67 b/p | ternaire dense=1.71 b/p | Q2_0=2.25 b/p`
+- **T3** `blk.0.ffn_down.weight  densité=67.2% | SignedDelta= 5.38 b/p | BitmapSign=1.67 b/p | ternaire dense=1.71 b/p | Q2_0=2.25 b/p`
+- **T3** `2 319 lignes de Rust sans dépendance, 5,3 G événements/s sur CPU, 16 jetons`
+- **T3** `du projet : le chemin « push » (listes) bat le dense en dessous de ~22 % de`
+- **T3** `output.weight            densité non-nulle = 67.3%`
+- **T3** `token_embd.weight        densité non-nulle = 67.2%`
+- **T3** `blk.3.attn_q.weight      densité non-nulle = 67.2%`
+- **T3** `blk.3.attn_v.weight      densité non-nulle = 67.2%`
+- **T3** `blk.3.ffn_up.weight      densité non-nulle = 67.2%`
+- **T3** `blk.0.ssm_out.weight     densité non-nulle = 67.2%`
+- **T3** `blk.63.ffn_down.weight   densité non-nulle = 67.2%`
+- **T3** `94-| mesure | charge machine | −15 % d'événements → |`
+- **T3** `96-| première campagne | modérée | **−12,7 %** de CPU |`
+- **T3** `97-| seconde campagne | load 8-14 | **−3,0 %** de CPU |`
+- **T3** `110-   l'entraîner** — mais le budget est modeste : ~13 % d'événements pour ~0,5 %`
+
+## 5. Erreurs rencontrées
+
+2 sorties en erreur ou divergentes. Les premières :
+
+- **T1** : CMAKE_CUDA_FLAGS:STRING= CMAKE_CUDA_FLAGS_DEBUG:STRING=-g CMAKE_CUDA_FLAGS_MINSIZEREL:STRING=-O1 -DNDEBUG CMAKE_CUDA_FLAGS_RELEASE:STRING=-O3 -DNDEBUG CMAKE_CUDA_FLAGS_RELWITHDEBINFO:STRING=-O2 -g -DN
+- **T2** : sign_widths: [5120, 6144, 17408] len(sign_values): 28672 valeurs: [-1, 1] noms de poids signés: 401 | inverse: ['token_embd.weight'] blk.0.ffn_up.weight      codes=0.336 0.328 0.336 0.000  H=1.585 b/p
 

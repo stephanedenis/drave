@@ -1,25 +1,29 @@
-# Plan de session — la clôture des mandats et l'audit des sessions
+# Plan de session — le coût des deux usages de DeepSeek
 
-> **Mandat ouvert** le 2026-11-22 09 h 35 HNE sur demande humaine : étudier toutes les
-> sessions du workspace et en clore le plus possible. Ce plan est le contrat de la
-> clôture : il dit ce qui est vérifié, ce qui est clos, et ce qui reste ouvert.
+> **Mandat du 2026-11-22 10 h 15 HNE**, après la clôture des cinq mandats (commit `d916d591`) :
+> l'humain demande d'optimiser la consommation de **nuit à plein tarif** et de séparer deux
+> usages confondus — **DeepSeek dans DSH** (l'agent) et **DeepSeek comme professeur** (les
+> scripts de `tools/llm/`).
 
 - **Session** : `a9775987-49a7-4c03-82b1-375e8f0c5e03`
-- **Rôle** : **Clôture** — l'audit des sessions archivées et des mandats, la clôture des
-  mandats ouverts (quatre en pause et S), l'état, la fiche et le compte.
-- **Périmètre** : `journal/sessions/*/plan.md`, `docs/pilotage/en-cours.md`,
-  `reports/rapport-cloture-sessions.md`, `reports/cloture-sessions.json`,
-  `tools/audit_sessions.py`, `journal/2026-11-22/`.
+- **Rôle** : **Coût** — mesurer les deux usages de l'API, nommer la confusion, poser la règle
+  de la fenêtre pleine et les leviers chiffrés.
+- **Périmètre** : `tools/cout_api.py`, `reports/rapport-cout-deux-usages.md`,
+  `reports/cout-api.json`, `docs/pilotage/plans-tarif.md`, `AGENTS.md` (règle 12),
+  `docs/methode/ressources.md`, `docs/pilotage/en-cours.md`.
 - **Fichiers réservés** : les mêmes ; aucun autre mandat n'écrit.
-- **Heartbeat** : 2026-11-22 09:45 EST
-- **Prochaine action** : aucune mesure en attente — la clôture est livrée (5/5 mandats,
-  fiche et JSON) ; la suite est **J4** (humain), puis la porte propre de N.
+- **Heartbeat** : 2026-11-22 10:15 EST
+- **Prochaine action** : la fiche, la règle et l'état sont livrés ; appliquer
+  `cout_api.py --seuil-nuit 1` sur les 7 prochaines nuits et re-mesurer la part du plein.
 - **État** : actif
-- **Ambition** : qu'aucun mandat ne survive à sa session — un plan `en pause` depuis
-  trois semaines n'est pas un travail, c'est une dette d'état.
-- **Stratégie** : lire le plan et la dernière trace de chaque mandat, vérifier sa prochaine
-  action contre les commits et les fiches (pas contre le récit), puis clore ou nommer ce
-  qui reste ; contrôle négatif = l'audit retrouve les 3 mandats ouverts absents d'`en-cours`
-  avant la clôture, et 0 après.
-- **Objectif final** : 5 mandats clos sur 5, 0 mandat abandonné, les restes humains (J4,
-  `auto`, T132/T133) portés par l'état, une fiche et un JSON rejouables.
+- **Fait — clôture** : les cinq mandats ouverts sont clos (`d916d591`) ; S, Pensée, D et les deux
+  hubs ont leur preuve ; il ne reste que des décisions humaines (J4, `auto`, T132/T133).
+- **Fait — coût** : `tools/cout_api.py` lit **240 traces**, **58 153 messages**, **19,51 Md
+  tokens** ; **149,03 $** DSH, **0,148 $** professeur, **60 %** au plein tarif, **56 %** de la
+  facture en lecture de cache.
+- **Ambition** : que le prix d'une tâche se lise en deux lignes — l'agent et le professeur — et
+  que la nuit ne soit plus « gratuite » par convention.
+- **Stratégie** : mesurer d'abord (fenêtres, tokens, sessions), puis corriger la règle et le plan ;
+  contrôle négatif = l'autotest des prix et la borne haute sans remise du week-end (**169,41 $**).
+- **Objectif final** : deux compteurs séparés, une règle de nuit explicite, une fiche avec le
+  chiffre, le contrôle et les leviers chiffrés.

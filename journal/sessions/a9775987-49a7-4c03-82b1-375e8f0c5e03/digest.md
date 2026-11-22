@@ -2710,3 +2710,1688 @@ started background job bash-93
 ⏵ Attente du commit et de son hook d'archivage
 
 - **job_output** `{"job_id": "bash-93", "timeout_ms": 600000, "wait": true}`
+
+  ```
+--- staged:
+27
+[s/v7 d916d591] SESSIONS — 5 MANDATS OUVERTS SUR 5 CLOS (4 EN PAUSE + S ACTIF) ; 241 DOSSIERS AUDITÉS, 3 ÉCARTS D'ÉTAT CORRIGÉS, ZÉRO ABANDONNÉ
+ 27 files changed, 8902 insertions(+), 70 deletions(-)
+ create mode 100644 journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md
+ create mode 100644 journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md
+ create mode 100644 journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md
+ create mode 100644 journal/sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md
+ create mode 100644 journal/sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md
+ create mode 100644 reports/cloture-sessions.json
+ create mode 100644 reports/rapport-cloture-sessions.md
+ create mode 100644 tools/audit_sessions.py
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification post-commit : arbre propre et portes légères
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short | head -20; echo \"--- head\"; git log -1 --format='%h %ci %s' | cut -c1-140; echo \"---\"; python3 tools/verifie_en_cours.py; python3 tools/sessions.py --check --strict; python3 tools/audit_sessions.py --verifier  … [68 caractères tronqués]`
+
+  ```
+--- head
+d916d591 2026-11-22 09:52:08 -0500 SESSIONS — 5 MANDATS OUVERTS SUR 5 CLOS (4 EN PAUSE + S ACTIF) ; 241 DOSSIERS AUDITÉS, 3 ÉCARTS D'ÉTAT CO
+---
+  en-cours · 1354 mots · 7 sections · 1 session(s) · 9 puces · 4 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ plans cohérents
+  ✅ chaque mandat ouvert est dans en-cours ; chaque session d'en-cours a un plan
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/revue_documentation.py 2>&1 | tail -3; echo \"revue=$?\"; grep -m2 \"commits\\*\\* \\|session(s)\" journal/2026-11-22/README.md", "description": "Run review and check journal counts"}`
+
+  ```
+revue de documentation · 835 fiche(s) · 1149 JSON · 131 doc(s) · 91 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+revue=0
+**21 commits** · **3 session(s)** · **6 thème(s)**
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle final : la ligne du commit est-elle au journal, et l'inventaire est-il stable ?
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"d916d591\\|SESSIONS —\" journal/2026-11-22/README.md | head -3; echo \"---\"; python3 tools/audit_sessions.py | head -7; echo \"---\"; git status --porcelain | wc -l", "description": "Verify journal row and final audit coun … [4 caractères tronqués]`
+
+  ```
+---
+sessions · inventaire
+  241 dossier(s) · 225 archive(s) · 15 mandat(s)
+  mandat terminé : 14
+  mandat ouvert : 1
+  session vivante : 1
+  sans trace DSH : 1 — N2-GPU
+  ⏵ a9775987-49a7-4c03 · actif    · 2026-11-22 09:45 EST
+---
+0
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe finale : porte sessions, fraîcheur de l'état, cohérence des chiffres de la fiche
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && bash tools/porte-sessions.sh; echo \"porte=$?\"; python3 tools/verifie_etat_a_jour.py --head; echo \"fraicheur=$?\"", "description": "Run sessions gate and freshness check"}`
+
+  ```
+autotest OK : plan valide, périmètre dupliqué refusé, champ manquant refusé, pause sans heartbeat exigé, mandat long avec claim accepté, reservation imbriquée avertie sans refus
+  ✅ plans cohérents
+PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+porte=0
+  état · dernier fait d916d591 · dernier état d916d591
+  ✅ aucun fait commité après le dernier état
+fraicheur=0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"240\\|239\\|238\\|207\\|129\" reports/rapport-cloture-sessions.md; echo \"--- INDEX\"; grep -n \"cloture-sessions\" reports/INDEX.md", "description": "Scan report for stale numbers"}`
+
+  ```
+16:  archivés + la session de clôture), **240 traces DSH** (`session*.jsonl.zstd`) et **1 session
+--- INDEX
+135:| [rapport-cloture-sessions.md](rapport-cloture-sessions.md) | Les sessions — l'audit du 2026-11-22 : 5 mandats clos sur 5, 0 abandonné |
+  ```
+
+### 🤖 Assistant
+
+⏵ Relevé final des mandats et du commit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/sessions.py --status 2>&1 | grep -E \"terminé|actif|en pause\" | sed 's/  */ /g' | cut -c1-150; echo \"---\"; git show --stat --oneline d916d591 | head -32", "description": "Final mandate status and commit stats"}`
+
+  ```
+0733c5bb-f90b-4f58 · terminé · 24454 min · N2 (200 000 pas sur le mélange, PPL domaine/littérature/anglais/wikitext2, courbe de longueur), R1.1/R1.2 
+ 0b0a6a0d-05f5-4308 · terminé · 30321 min · N2.h — corpus propre, porte honnête, généralité, verrou de longueur
+ 0b69f616-5c75-4c34 · terminé · 32395 min · R0.4, R0.5, R13, R4.1–R4.3, en-cours, roadmap, backlog
+ 1e7ef596-93e6-45f1 · terminé · 24961 min · docs/pilotage/` (en-cours, roadmap, chantiers, plan-travail, références), journal/` (hors `sessions/<id>/`
+ 22e518ee-81b8-4081 · terminé · 31566 min · archives de sessions, journal, en-cours, roadmap, backlog, outillage d'archivage
+ 29ad180d-38a5-4481 · terminé · 546 min · S (structures) — S-analyseur rôles/subordonnées · S-banque · S-export au corpus.
+ 536cd5d6-94ac-4057 · terminé · 27134 min · pilotage (en-cours, roadmap, chantiers, plan-travail, références), backlog, journal (hors `sessions/<id>/`
+ 71d57f53-8b41-4220 · terminé · 32899 min · docs/pilotage/en-cours.md, docs/methode/continuite.md, tools/sessions.py, journal/sessions/README.md, jour
+ 8156fdcb-5033-4ba4 · terminé · 32903 min · R0.1–R0.5
+ N2-GPU · terminé · 32931 min · N2
+ a9775987-49a7-4c03 · actif · 11 min · journal/se
+… [2450 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Dernier contrôle d'arbre et livraison des fichiers
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --porcelain | head; echo \"status_lines=$(git status --porcelain | wc -l)\"; git log --oneline -1", "description": "Final clean-tree check"}`
+
+  ```
+status_lines=0
+d916d591 SESSIONS — 5 MANDATS OUVERTS SUR 5 CLOS (4 EN PAUSE + S ACTIF) ; 241 DOSSIERS AUDITÉS, 3 ÉCARTS D'ÉTAT CORRIGÉS, ZÉRO ABANDONNÉ
+  ```
+
+- **present** `{"files": [{"path": "reports/rapport-cloture-sessions.md", "description": "L'audit complet : 241 sessions, 15 mandats, les 5 clôtures avec preuve, le contrôle négatif et les limites."}, {"path": "reports/cloture-sessions.json", "description": "L'inventaire machine des 241 sessions (état, heartbeat,  … [37 caractères tronqués]`
+
+  ```
+Presented reports/rapport-cloture-sessions.md
+Presented reports/cloture-sessions.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan de la clôture
+
+J'ai audité **tout `journal/sessions/`** : **241 dossiers**, dont **15 mandats** (14 `terminé`, 1 ouvert) et **225 sessions sans mandat**. Cinq mandats étaient encore ouverts — **les cinq sont clos**, avec preuve committée.
+
+## Les cinq clôtures
+
+| mandat | ce qui le ferme | reste |
+|---|---|---|
+| **S** `29ad180d` | le « 8 restants » était **faux** : 9/9 paragraphes, 19/19 verdicts ; `s/v7` fusionnée ; dernier travail `6ee4fd41` (20/11) | J4 (humain) |
+| **Pensée** `e181ce02` | objectif final atteint : **V3**, 86/82/4 → 84/2, tag `exploitable-2026-11-16` ; le 150 M attendu est fait et mesuré | J4, `auto`, T132/T133 |
+| **D** `aeafe951` | l'intégration attendue est là : `3e736901` (fiche liée, compteurs 624, ligne D close) | re-split 8 Ko (autre ligne) |
+| **Hub 04/11** `1e7ef596` | état `59329788`, mandats `0582a6e1`, passe **finie** : 83 portes, 79 vertes, 4 rouges catégorisées (`14d2ac7d`) | runs N2 portés par `0733c5bb` |
+| **Hub 02/11** `536cd5d6` | relais pris par `1e7ef596` le 04/11 08:55 | aucun |
+
+**3 écarts d'état** ont été corrigés : `1e7ef596`, `536cd5d6` et `aeafe951` étaient `en pause` **hors** de `en-cours` — des plans qui survivaient à leur session.
+
+## Ce qui reste (et n'est pas un mandat)
+
+- **J4** — adjudication humaine de l'or de rôles (second annotateur **0,71**) ;
+- la décision **`auto`** du tagger (humaine, prototype **30/30**) ;
+- **T132/T133** — 2/5, B13 ; et le **gold de pensée**.
+
+Ils restent dans `docs/pilotage/en-cours.md` et la roadmap — pas dans un plan mort.
+
+## Contrôle et livrables
+
+- **Contrôle négatif** : `tools/audit_sessions.py --verifier` trouvait **3** mandats ouverts hors état **avant**, **0 après** ; `--autotest` vérifie les trois refus (mandat hors état, session fantôme, mandat déclaré accepté).
+- **Fiche** : `reports/rapport-cloture-sessions.md` ; **inventaire** : `reports/cloture-sessions.json` ; **outil rejouable** : `tools/audit_sessions.py`.
+- **Commit** : `d916d591` — *5 mandats ouverts sur 5 clos ; 241 dossiers audités, 3 écarts corrigés, zéro abandonné*.
+- **Portes vertes** : `porte-sessions`, `verifie_en_cours` (1354 mots, 1 session), `sessions --check --strict`, `audit --verifier`, `revue_documentation` (835 fiches / 1149 JSON / 131 docs / 91 portes), `verifie_journal` (241 sessions), `taille_documents`, `verifie_etat_a_jour --head`. Arbre propre.
+
+## Deux limites nommées
+
+1. **Le rapport ne vaut pas clôture** : l'archivage est automatique à chaque commit — les 241 dossiers ont un `rapport.md`, y compris les sessions vivantes. C'est le **plan** qui fait le mandat ; les 225 sessions sans plan sont des tâches courtes, pas des mandats.
+2. Une **session concurrente** (`be8f61ed`, Ternary-Bonsai-2-27B) s'est ouverte à 09 h 43 **pendant** l'audit : pas de plan, donc hors mandat ; elle a été archivée par le hook. Si elle écrit `en-cours` après ce commit, sa ligne est à vérifier.
+
+Il reste **un seul mandat actif** : la session de clôture elle-même (celle-ci), sans mesure en attente. Les cinq anciens mandats sont fermés.
+
+
+## Tour 2
+
+### 👤 Utilisateur
+
+la consommation de nuit (à tarif élevé) doit être optimisée d'avantage. Il semble y avoir une confusion entre Utiliser DeepSeek dans dsh et comme professeur. Ces 2 usages doivent être considérés dans l'optimisations des couts des tâches
+
+### 🤖 Assistant
+
+⏵ Nouvelle tâche : cartographier les deux consommations DeepSeek (DSH vs professeur)
+
+Je commence par l'infrastructure de coûts existante et la règle tarifaire.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,160p docs/pilotage/plans-tarif.md", "description": "Read pricing plan document"}`
+
+  ```
+# Les plans de travail par fenêtre tarifaire — l'API à tarif réduit, le local au plein tarif
+
+> **Le principe.** DeepSeek applique un **tarif réduit** pendant la fenêtre **UTC 16:30 → 00:30**
+> (la Chine 00:30 → 08:30), et un tarif plein le reste du temps. Pour le Canada (EST, UTC−5),
+> la fenêtre remisée tombe **11:30 → 19:30** — c'est-à-dire **l'après-midi de travail** ; la
+> fenêtre pleine couvre **19:30 → 11:30** (la nuit et le matin).
+>
+> **La règle.** On place les tâches **qui appellent l'API** dans la fenêtre remisée, et on garde
+> **une file de tâches locales** (GPU, CPU, docs, tests) pour la fenêtre pleine — de sorte que
+> **rien n'attende** et que le coût API soit minimal.
+
+## 1. Les deux fenêtres (heure du Canada, EST)
+
+| fenêtre | heures (EST) | heures (Chine) | tarif | ce qu'on y fait |
+|---|---|---|---|---|
+| **remisée** | **11:30 → 19:30** | 00:30 → 08:30 | **−50 %** (chat) / **−75 %** (raisonneur) | **tout ce qui appelle l'API** : le tagger, la distillation, les sorties de modèle |
+| **pleine** | **19:30 → 11:30** | 08:30 → 00:30 | plein | **tout ce qui est local** : l'entraînement GPU, les bancs, les tests, les docs, les portes |
+
+**Les week-ends** : DeepSeek appli
+… [3275 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls tools | grep -iE \"cout|tarif|conso|token|prix|budget|deepseek|enseignant\" ; echo \"--- reports\"; ls reports | grep -iE \"cout|tarif|conso|token|prix|budget|deepseek|professeur\" | head -30", "description": "Find cost-related to … [17 caractères tronqués]`
+
+  ```
+budget_execution_locale.py
+cout_bascule.py
+distiller_budget.py
+entrainer_native_tokens.py
+eval_n2_budget.py
+mesurer_cout.py
+politique-budget.sh
+porte-budget.sh
+porte-consolidation.sh
+porte-deepseek.sh
+porte-tokenizer-kimi.sh
+tokenize_llama
+tokenize_llama.cpp
+tokenizer_bpe.py
+tokenizer_kimi
+--- reports
+a80-porte-budget.json
+a80-porte-consolidation.json
+deepseek-mesures-300.json
+deepseek-mesures.json
+deepseek-natif-300.json
+n2-budget.json
+native-professeur-10k.json
+native-professeur-20k.json
+native-professeur-30k.json
+native-professeur.json
+pensee-cout-chunker.json
+pensee-professeur.json
+r13-tokenisation.json
+r44-cout.json
+rapport-a80-porte-budget.md
+rapport-a80-porte-consolidation.md
+rapport-budget-attention-allocation.md
+rapport-budget-decision.md
+rapport-budget-kimi-k3.md
+rapport-consolidation-balayage.md
+rapport-consolidation-c7.md
+rapport-consolidation-structure-partagee.md
+rapport-cout-chunker.md
+rapport-deepseek.md
+rapport-n2-budget.md
+rapport-n2-professeur.md
+rapport-native-professeur-10k.md
+rapport-native-professeur-20k.md
+rapport-native-professeur-30k.md
+rapport-native-professeur.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture des compteurs de coût existants et du client professeur
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,120p tools/mesurer_cout.py; echo \"=== cout_bascule\"; sed -n 1,80p tools/cout_bascule.py", "description": "Read cost measurement tools"}`
+
+  ```
+#!/usr/bin/env python3
+"""mesurer_cout.py — R4.4 : ce que le prétraitement et l'OCR coûtent, par page et par famille.
+
+POURQUOI CE FICHIER. La métrique du lecteur n'est pas le débit : c'est la **compréhension par
+unité de calcul** (R0.2). Le coût de l'OCR est donc un terme de la mesure, pas un détail. Ce banc
+chronomètre, sur les scans de développement, le prétraitement (`nettoyer_scan.auto`) et l'OCR
+(`graphe_document_ocr.manifeste`), page par page, famille par famille.
+
+CE QU'IL MESURE : des secondes, sur une machine à 40 cœurs, avec tesseract 5.5.3 — une **borne**
+indicative, pas une référence portable (le temps dépend du CPU et du nombre de threads).
+
+Usage : python3 tools/mesurer_cout.py --pages 3 --sortie reports/r44-cout.json
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+import sys
+import time
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import graphe_document_ocr  # noqa: E402
+import mesurer_ocr  # noqa: E402
+import nettoyer_scan  # noqa: E402
+
+RACINE = pathlib.Path(__file__).resolve().parent.parent
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--corpus", type=pathlib
+… [6194 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rn \"DSH\\|professeur\" docs/pilotage/plans-tarif.md docs/methode/ressources.md AGENTS.md | head -30; echo \"=== enseignant\"; grep -n \"cout\\|coût\\|token\\|prix\\|USD\\|tarif\\|deepseek\" tools/llm/enseignant.py | head -40", … [49 caractères tronqués]`
+
+  ```
+docs/methode/ressources.md:55:- **DeepSeek** : professeur et juge ; ses sorties peuvent servir à **distiller** `route` (licence
+docs/methode/ressources.md:91:## Les GPU et les professeurs
+docs/methode/ressources.md:93:Les deux GPU sont **exclusivement réservés à Drave** et à ses tâches d'apprentissage. Les **professeurs**
+docs/methode/ressources.md:97:le professeur passent `DEEPSEEK_KEY_FILE=/home/stephane/.config/drave/deepseek.key` (vérifié le
+AGENTS.md:57:11. **Les GPU sont exclusivement réservés à Drave** ; les **professeurs** passent par l'**API
+AGENTS.md:78:| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+=== enseignant
+5:l'usage (tokens), la latence et le cache. Il ne contient **aucune clé**. Les
+16:        --sortie data/deepseek/enseignant.jsonl --limite 5 --dry-run
+18:        --prompts tools/llm/prompts_publics.jsonl --sortie data/deepseek/enseignant.jsonl
+29:    from .deepseek import DeepSeek, ErreurDeepSeek
+31:    from deepseek import DeepSeek, ErreurDeepSeek
+61:            max_tokens: int = 1024, cache: bool = True,
+72:             "tokens_entree": 0, "tokens_sortie": 0,
+79:                                   temperatu
+… [418 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche du prix, des journaux d'appels et de la structure des traces DSH
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -la data/deepseek/ 2>/dev/null | head; echo \"=== deepseek.py\"; sed -n 1,100p tools/llm/deepseek.py", "description": "Inspect teacher client and logs"}`
+
+  ```
+total 5016
+drwxr-xr-x. 1 stephane stephane     574 26 oct 15:08 .
+drwxr-xr-x. 1 stephane stephane    2750 20 nov 23:16 ..
+drwxr-xr-x. 1 stephane stephane  518742 15 nov 01:38 cache
+drwxr-xr-x. 1 stephane stephane      50 26 oct 11:25 distillation
+drwxr-xr-x. 1 stephane stephane      50 26 oct 11:39 distillation-300
+drwxr-xr-x. 1 stephane stephane      50 26 oct 11:39 distillation-300-controle
+drwxr-xr-x. 1 stephane stephane      50 26 oct 14:46 distillation-600
+drwxr-xr-x. 1 stephane stephane      50 26 oct 14:46 distillation-600-controle
+drwxr-xr-x. 1 stephane stephane      50 26 oct 15:08 distillation-910
+=== deepseek.py
+#!/usr/bin/env python3
+"""deepseek.py — le professeur externe, sans poids locaux.
+
+POURQUOI CE MODULE. Le dépôt garde ses GPU et ses CPU pour le **modèle natif**
+Drave (`entrainer_moteur.py`, `drave-core`) et pour les mesures **boîte blanche**
+(perplexité, activations, flux, sondes). Le **langage** — traduire, juger,
+générer, évaluer — passe par une API : on ne charge plus un Qwen de 7/14/32 B
+pour cela. DeepSeek est ce **professeur externe** ; ses sorties peuvent servir à
+entraîner/distiller l'élève natif (autorisation explicite du propriétaire de la
+licence).
+
+
+… [3068 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rn \"0,01869\\|0.01869\\|prix\\|tarif\\|USD\\|\\\\$\" tools/llm/*.py tools/*.py 2>/dev/null | grep -iE \"prix|tarif|usd|cout|coût\" | head -30", "description": "Find pricing computation code"}`
+
+  ```
+tools/cache_pont.py:6:essai. Hors de question de balayer des réglages à ce prix.
+tools/essai_decharge.py:36:parcimonie entraînée tient à notre échelle, à quel prix en qualité, et à quel
+tools/essai_decharge.py:37:prix en TEMPS.
+tools/exporter_gguf.py:256:                    # routé creux ne peut pas être mesuré. Le prix est la taille
+tools/lecture.py:49:    r"pourcentage|taille|valeur|montant|date|durée|nombre|prix|poids|part|proportion)|"
+tools/objectif_du_pont.py:33:du professeur, au prix d'un peu de fidélité. Le point intéressant est le taux
+tools/ou_est_le_contenu.py:213:    print(f"# cible, mais au prix de 0,139 de fidélité et avec une courbe NON MONOTONE.")
+tools/saturation.py:2:"""SATURATION — à quel gain la dynamique devient-elle creuse, et à quel prix ?
+tools/verifier_faq.py:130:    """Le coût : 0 $ d'API par défaut ; 1 appel/phrase et ~0,02 $ pour 612 avec le tagger."""
+  ```
+
+### 🤖 Assistant
+
+⏵ Structure des traces DSH : y a-t-il les tokens et le modèle ?
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && F=$(ls journal/sessions/*/session.v4.jsonl.zstd | head -1); echo \"$F\"; zstd -dc \"$F\" | head -3 | cut -c1-600; echo \"=== types\"; zstd -dc \"$F\" | python3 -c \"\nimport sys,json,collections\ntypes=collections.Counter(); keys=col … [588 caractères tronqués]`
+
+  ```
+journal/sessions/00221850-90de-4287-90ee-324a35e504cd/session.v4.jsonl.zstd
+{"type":"session","version":4,"id":"00221850-90de-4287-90ee-324a35e504cd","createdAt":1793115244113,"cwd":"/home/stephane/Data13TB/stephane/GitHub/Qtrinet","isSeeded":false,"delegationDepth":0,"agentPreset":"standard"}
+{"type":"permission/preset","seq":0,"time":1793115244132,"data":{"preset":"danger-full-access"}}
+{"type":"sandbox/mode","seq":1,"time":1793115244136,"data":{"mode":"danger-full-access"}}
+=== types
+[('tool/call', 529), ('tool/result', 529), ('session-log-deepseek/delivery-accepted', 451), ('step/start', 450), ('assistant/message', 450), ('step/end', 450), ('user/message', 19), ('agent/inbox/spliced', 16), ('turn/start', 6), ('turn/end', 6), ('session/title', 2), ('goal/change', 2), ('session', 1), ('permission/preset', 1), ('sandbox/mode', 1)]
+usage lines: 459
+models: [('deepseek-flash', 1355), ('codestral-22b-v0.1-q4_k_m.gguf', 1), ('Qwen2.5-VL-7B-Instruct-Q4_K_M.gguf', 1)]
+keys: [('type', 2919), ('seq', 2918), ('time', 2918), ('data', 2918), ('surfaceOp', 999), ('sourceEventSeqs', 529), ('version', 1), ('id', 1), ('createdAt', 1), ('cwd', 1), ('isSeeded', 1), ('delegationDepth', 1), ('agentP
+… [113 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Détail d'un message assistant : quels compteurs de tokens sont enregistrés ?
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && F=journal/sessions/00221850-90de-4287-90ee-324a35e504cd/session.v4.jsonl.zstd; zstd -dc \"$F\" | python3 -c \"\nimport sys,json\nfor l in sys.stdin:\n    r=json.loads(l)\n    if r.get('type')=='assistant/message':\n        print(json … [109 caractères tronqués]`
+
+  ```
+{
+ "type": "assistant/message",
+ "seq": 20,
+ "time": 1793115357047,
+ "data": {
+  "turn": 1,
+  "step": 1,
+  "message": {
+   "role": "assistant",
+   "content": [
+    {
+     "type": "reasoning",
+     "text": "Let me understand the task. The user says: \"this work session focuses exclusively on the documentation presentation tooling. The goal is to isolate this tool to put it in a public repo on GitHub and evolve it independently from the Drave-Qtrinet project.\"\n\nSo I need to explore the repository, find the documentation presentation tooling, understand it, and prepare it for isolation into a standalone public GitHub repo.\n\nLet me start by exploring the workspace."
+    },
+    {
+     "type": "text",
+     "text": "⏵ Exploration du dépôt pour localiser l'outillage de présentation de la documentation\n\nJe commence par cartographier le dépôt et repérer ce qui relève de la présentation de la documentation."
+    },
+    {
+     "type": "tool-call",
+     "id": "call_00_dHiNL955wehNMnLGXSUx5536",
+     "name": "bash",
+     "arguments": "{\"command\": \"pwd && ls -la\", \"description\": \"List repository root contents\"}"
+    },
+    {
+     "type": "tool-call",
+     "id": "call_01_sq9i8kTW1BM
+… [1373 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && F=journal/sessions/00221850-90de-4287-90ee-324a35e504cd/session.v4.jsonl.zstd; zstd -dc \"$F\" | python3 -c \"\nimport sys,json\nfor l in sys.stdin:\n    r=json.loads(l)\n    if r.get('type') in ('step/end','session-log-deepseek/deli … [222 caractères tronqués]`
+
+  ```
+session-log-deepseek/delivery-accepted
+{
+ "type": "session-log-deepseek/delivery-accepted",
+ "seq": 17,
+ "time": 1793115354676,
+ "data": {
+  "sessionId": "00221850-90de-4287-90ee-324a35e504cd",
+  "sessionFormatVersion": 4,
+  "throughSeq": 16
+ }
+}
+---
+session-log-deepseek/delivery-accepted
+{
+ "type": "session-log-deepseek/delivery-accepted",
+ "seq": 18,
+ "time": 1793115354755,
+ "data": {
+  "sessionId": "00221850-90de-4287-90ee-324a35e504cd",
+  "sessionFormatVersion": 4,
+  "throughSeq": 16
+ }
+}
+---
+step/end
+{
+ "type": "step/end",
+ "seq": 25,
+ "time": 1793115357801,
+ "data": {
+  "turn": 1,
+  "step": 1
+ }
+}
+---
+[stderr]
+zstd: error 70 : Write error : cannot write block : Broken pipe
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche des prix unitaires utilisés dans les fiches
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rn \"0,01869\\|0.01869\\|0,02177\\|par million\\|/M tokens\\|\\\\$/M\\|prix du token\\|tarif\" reports/*.md docs/**/*.md 2>/dev/null | head -30", "description": "Find unit prices in reports/docs"}`
+
+  ```
+reports/rapport-coordination-r.md:149:([tarifs](https://api-docs.deepseek.com/quick_start/pricing)). Le run a consommé, d'après les
+reports/rapport-coordination-r.md:153:| tarif | entrée hit | entrée miss | sortie | **total** |
+reports/rapport-exemples-tagger.md:129:   `deepseek-chat` ; un changement de routage, de prompt ou de tarif déplace le coût et, à la
+reports/rapport-faq.md:124:   15/11 sur 612 phrases, pas un tarif garanti ; le cache peut rejouer une réponse ancienne.
+reports/rapport-n2-multilingue.md:51:Le multilingue coûte **0,65 bit/octet** en français et en rapporte **0,8 à 3,4** dans les neuf autres langues. À 11,47 M, dix langues est un partage serré : pour la porte N2, la base française seule reste la référence ; pour la ligne R (lire des documents dans dix langues), c'est un levier direct. La question ouverte est une **loi d'échelle** : à quel nombre de paramètres la dilution disparaît-elle ? Elle se mesure en refaisant tourner les trois bases à 21,65 M (N2.h5) — la capacité double, la question devient « combien de langues par million de paramètres ».
+reports/rapport-r0.7-decision.md:30:3. **Le coût est négligeable** : 0,01869 $ remisé pour 612 phrases (0,03738 $ pl
+… [3035 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"coût\\|cout\\|token\\|\\\\$\" reports/rapport-tagger-612.md | head -25; echo \"=== lot\"; grep -n \"coût\\|cout\\|token\\|\\\\$\" reports/rapport-tagger-lot.md | head -20", "description": "Read tagger cost details"}`
+
+  ```
+9:> le gold, le coût prédit) · `analyser --jsonl --tagger` puis `evaluer --tagger --json` · gold
+10:> **612 phrases** (hand + reel + synthétique), 3 179 tokens · données
+23:**Le coût réel** : 611 appels (608 réseau, 3 cache), **87 550 tokens**, **0,01869 $** remisé
+24:(0,03738 $ plein), **612,6 s** (10 min 13). Le prep avait prédit **608 appels et 87 550 tokens** :
+35:   token count bas) — le contrôle du prep est passé.
+42:- **Le coût prédit = le coût réel** (608 appels, 87 550 tokens) : le prep s'appuyait sur les `usage`
+55:- **Un seul run, un seul modèle** (`deepseek-chat`) : la version du modèle peut changer ; le coût
+64:(+18,6). Le coût du passage complet est de **2 centimes** pour 612 phrases — le seul obstacle est la
+=== lot
+1:# X3 — le tagger en lot : 1 000 items, 672 appels réseau, 0 $ en cache chaud
+6:> appels réseau** à froid, **99 971 tokens**, **685,2 s**, **87,6 items/min**, **40,8 Mo** de
+7:> pic RSS, **0,02177 $** pour le lot (**0,032157 $** extrapolé à 1 000 textes uniques hors
+8:> pointe, **0,064315 $** en pointe). Le **cache chaud** rejoue les mêmes 1 000 items en
+9:> **2,635 s**, avec **0 réseau, 0 token, 0 $** et **1 000/1 000 sorties identiques**.
+11:> passage 
+… [1168 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Prototype de compteur : tokens DSH et prix par fenêtre sur une trace
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport subprocess,json,datetime,collections\nF='journal/sessions/00221850-90de-4287-90ee-324a35e504cd/session.v4.jsonl.zstd'\nraw=subprocess.run(['zstd','-dc',F],capture_output=True).stdout.decode('utf-8','replace') … [861 caractères tronqués]`
+
+  ```
+messages 450 tokens {'inputTokens': 257208, 'outputTokens': 417078, 'cacheReadTokens': 147096576, 'cacheWriteTokens': 0, 'totalTokens': 147770862}
+debut 2026-10-27 11:35:57.047000 fin 2026-10-27 16:29:53.195000
+cout hors pointe $0.730118  plein $1.460235
+  ```
+
+### 🤖 Assistant
+
+⏵ Où sont les journaux du professeur et que contient le cache ?
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && find data/deepseek -name \"*.jsonl\" | head -20; echo \"--- count\"; find data/deepseek -name \"*.jsonl\" | wc -l; echo \"--- cache sample\"; find data/deepseek/cache -name \"*.json\" | head -2; F=$(find data/deepseek/cache -name \"* … [245 caractères tronqués]`
+
+  ```
+data/deepseek/enseignant.jsonl
+data/deepseek/enseignant-300.jsonl
+data/deepseek/prompts_publics_600.jsonl
+data/deepseek/enseignant-600.jsonl
+data/deepseek/prompts_publics_910.jsonl
+data/deepseek/enseignant-910.jsonl
+--- count
+6
+--- cache sample
+data/deepseek/cache/bba41960c02a8224eb3ec160fc09d0e6ea03236cc2c1028cc0863d7b7cf94496.json
+data/deepseek/cache/81f5b153dec542e0f72afc117f19e8238643de31ce7d7fe95f809d421c561223.json
+<class 'dict'> ['contenu', 'modele', 'usage', 'raisonnement', 'latence_s', 'recu_le', 'brut']
+{"contenu": "vivant", "modele": "deepseek-flash", "usage": {"prompt_tokens": 14, "completion_tokens": 2, "total_tokens": 16, "prompt_tokens_details": {"cached_tokens": 0}, "prompt_cache_hit_tokens": 0, "prompt_cache_miss_tokens": 14}, "raisonnement": null, "latence_s": 0.868, "recu_le": "2026-10-26T11:22:15-0400", "brut": {"id": "3c2bd407-4851-417e-ac37-c2470368a2c6", "object": "chat.completion", "created": 1793028134, "model": "deepseek-flash", "choices": [{"index": 0, "message": {"role": "assistant", "content": "vivant"}, "logprobs": null, "finish_reason": "stop"}], "usage": {"prompt_tokens": 14, "completion_tokens": 2, "total_tokens": 16, "prompt_tokens_details": {"cach
+… [238 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rn \"enseignant.jsonl\\|usage\" tools/llm/enseignant.py | head -30; echo \"=== politique budget\"; sed -n 1,80p tools/politique-budget.sh 2>/dev/null; echo \"=== porte budget\"; sed -n 1,60p tools/porte-budget.sh 2>/dev/null",  … [62 caractères tronqués]`
+
+  ```
+5:l'usage (tokens), la latence et le cache. Il ne contient **aucune clé**. Les
+16:        --sortie data/deepseek/enseignant.jsonl --limite 5 --dry-run
+18:        --prompts tools/llm/prompts_publics.jsonl --sortie data/deepseek/enseignant.jsonl
+85:            usage = r.usage or {}
+87:            stats["tokens_entree"] += int(usage.get("prompt_tokens", 0))
+88:            stats["tokens_sortie"] += int(usage.get("completion_tokens", 0))
+97:                "usage": usage,
+114:    ap.add_argument("--sortie", default="data/deepseek/enseignant.jsonl")
+=== politique budget
+#!/bin/bash
+# politique-budget.sh — LE BUDGET D'ATTENTION A-T-IL UNE BONNE TAILLE PAR TEXTE ?
+#
+# LA QUESTION, ET ELLE EST CELLE DU PLAN (C5 modulation, C10 budgets). Le dépôt a mesuré :
+#   · garder **la moitié** des clés coûte de **+0,4 % à +3,0 %** selon le texte, le **quart** de
+#     +2,8 % à +49,2 % (rapport-loi-frontiere-fenetre.md) ;
+#   · et **où** dépenser (uniforme ou par couche) est un levier de **second ordre**
+#     (rapport-budget-attention-allocation.md).
+# Ce qui n'est pas mesuré est la conséquence pratique : si le coût dépend du texte, alors **un
+# budget uniforme est soit trop cher, soit insuffisant** —
+… [6256 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Format des journaux professeur et volume
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for f in data/deepseek/enseignant*.jsonl; do echo \"=== $f $(wc -l < \"$f\") lignes\"; head -1 \"$f\" | cut -c1-500; done", "description": "Inspect teacher JSONL logs"}`
+
+  ```
+=== data/deepseek/enseignant-300.jsonl 310 lignes
+{"id": "udhr-01-fra", "system": "Tu es un traducteur professionnel. Réponds uniquement par la traduction, sans commentaire.", "prompt": "Traduis en français l'article 1 de la Déclaration universelle des droits de l'homme. Réponds uniquement par la traduction.\n\nAll human beings are born free and equal in dignity and rights. They are endowed with reason and conscience and should act towards one another in a spirit of brotherhood.", "reponse": "Tous les êtres humains naissent libres et égaux en d
+=== data/deepseek/enseignant-600.jsonl 610 lignes
+{"id": "udhr-01-fra", "system": "Tu es un traducteur professionnel. Réponds uniquement par la traduction, sans commentaire.", "prompt": "Traduis en français l'article 1 de la Déclaration universelle des droits de l'homme. Réponds uniquement par la traduction.\n\nAll human beings are born free and equal in dignity and rights. They are endowed with reason and conscience and should act towards one another in a spirit of brotherhood.", "reponse": "Tous les êtres humains naissent libres et égaux en d
+=== data/deepseek/enseignant-910.jsonl 910 lignes
+{"id": "udhr-01-fra", "system": "Tu es un traduc
+… [998 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json,glob,collections\nfor f in glob.glob('data/deepseek/enseignant*.jsonl'):\n    n=0; tok=collections.Counter(); modeles=collections.Counter(); tmin=None;tmax=None\n    for l in open(f,encoding='utf-8'):\n  … [478 caractères tronqués]`
+
+  ```
+data/deepseek/enseignant.jsonl 60 {'in': 5552, 'out': 10857, 'hit': 0, 'miss': 5552} [('deepseek-flash', 60)]
+data/deepseek/enseignant-300.jsonl 310 {'in': 34112, 'out': 32436, 'hit': 0, 'miss': 34112} [('deepseek-flash', 310)]
+data/deepseek/enseignant-600.jsonl 610 {'in': 67782, 'out': 61784, 'hit': 0, 'miss': 67782} [('deepseek-flash', 610)]
+data/deepseek/enseignant-910.jsonl 910 {'in': 101542, 'out': 89758, 'hit': 0, 'miss': 101542} [('deepseek-flash', 910)]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des modules et du temps de lecture des 240 traces
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"from zoneinfo import ZoneInfo; print(ZoneInfo('America/Toronto'))\" 2>&1; python3 -c \"import zstandard; print('zstandard ok', zstandard.__version__)\" 2>&1; du -sh journal/sessions 2>/dev/null; ls journal/sessions/*/ses … [87 caractères tronqués]`
+
+  ```
+America/Toronto
+zstandard ok 0.25.0
+462M	journal/sessions
+240
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time (zstd -dc journal/sessions/e181ce02-cd50-488a-a6be-e84b79d40dcc/session.v4.jsonl.zstd | grep -ac '\"type\":\"assistant/message\"')", "description": "Time decompression of largest trace"}`
+
+  ```
+4341
+[stderr]
+
+real	0m0,582s
+user	0m0,430s
+sys	0m0,257s
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture du compteur des deux usages (DSH et professeur), prix par fenêtre
+
+- **write** `{"content": "#!/usr/bin/env python3\n\"\"\"cout_api.py — les deux usages de DeepSeek, mesurés séparément.\n\nLE PROBLÈME. « L'API » du dépôt ne désigne qu'un usage : le **professeur** (les\nscripts de `tools/llm/`). Mais DSH lui-même est un client DeepSeek : chaque tour\nde l'agent est facturé, de n … [13999 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/cout_api.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/cout_api.py')\nt=p.read_text()\nt=t.replace(\"\"\"            remise = est_remise(dt, weekend_remise)\n            nuit = dt.hour + dt.minute / 60.0 >= REMISE_FIN or dt.hour + d … [827 caractères tronqués]`
+
+  ```
+fixed
+  ✅ autotest : remisé/plein, bornes 11:30 et 19:30, week-end, zéro
+autotest=0
+coût API · les deux usages de DeepSeek (prix deepseek-flash du 2026-11-13)
+  DSH (l'agent)   :   7729 messages ·   1853600197 tokens ·  14.386 $
+    fenêtres      : remisé   6.868 $ · plein   7.518 $ · nuit  11.863 $ (dont plein   7.518 $)
+  professeur      :   1890 appels ·       403823 tokens ·   0.148 $ (remisé ; les journaux n'ont pas d'heure)
+  TOTAL           :  14.534 $ · 8 jour(s) · 240 trace(s)
+
+  par jour (les 12 plus coûteux) :
+    2026-11-15    4.513 $  · plein  0.000 $ · nuit  3.564 $ ·  3712 messages
+    2026-11-16    3.369 $  · plein  3.164 $ · nuit  3.164 $ ·  1600 messages
+    2026-11-18    2.507 $  · plein  1.987 $ · nuit  1.987 $ ·   811 messages
+    2026-11-20    1.184 $  · plein  1.020 $ · nuit  1.020 $ ·   374 messages
+    2026-11-19    1.146 $  · plein  0.819 $ · nuit  0.819 $ ·   389 messages
+    2026-11-17    0.855 $  · plein  0.528 $ · nuit  0.528 $ ·   322 messages
+    2026-11-22    0.421 $  · plein  0.000 $ · nuit  0.421 $ ·   271 messages
+    2026-11-21    0.390 $  · plein  0.000 $ · nuit  0.360 $ ·   250 messages
+
+  par session (les 10 plus coûteuses) :
+    d67a9bb1-090
+… [1269 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mesure complète des deux usages sur toutes les traces (remisé et borne haute)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/cout_api.py --json /tmp/cout-api-tout.json > /tmp/cout-tout.txt 2>&1; echo \"exit=$?\"; head -12 /tmp/cout-tout.txt", "description": "Measure all DSH traces and teacher logs", "run_in_background": true}`
+
+  ```
+started background job bash-120
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json\n# décomposition de la semaine 15-22 depuis le run rapide n'est pas sauvé ; on attend le run complet.\nprint('attente')\nPY", "description": "Placeholder while full scan runs"}`
+
+  ```
+attente
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche des affirmations « zéro appel API » à confronter à la mesure
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rn \"zéro appel\\|0 appel\\|aucun appel\\|sans appel API\\|pas d'appel\" docs reports journal/2026-11-2* 2>/dev/null | head -20", "description": "Find zero-API claims"}`
+
+  ```
+docs/archive/verification-kimi-k3.md:275:~147 000 appels par couple (couche, jeton). Le coût n'est pas le calcul, c'est
+docs/produit/README.md:552:tentée ; sans clé, il n'y a **aucun appel**, donc **aucune ligne de coût**.
+docs/produit/README.md:560:| **refus de texte** | aucun appel API | **3** | annotation de refus (`refus="vide"`) | `tagger auto · heuristique (clé présente ; refus du texte, aucun appel)` |
+docs/produit/README.md:959:Le défaut n'ouvre aucun appel : **0 $ d'API** (seul le CPU local est consommé). L'option
+reports/rapport-memoire-travail-n5.md:4:> et la suite que la fiche du 13/10 appelait : **un entraînement**.
+reports/rapport-r06-cascade.md:30:9 appels de modèle et ~18 s. Ailleurs, la cascade ne coûte rien (0 appel) et ne change rien.
+reports/rapport-r06-calibration.md:37:Le modèle manquait sur les 20 questions du pilote ; il est rejoué (40 appels GPU) :
+reports/rapport-pensee-necessaire.md:6:> il consomme **20 appels** et **n'atteint pas** le but. Le neuronal n'est plus seulement
+reports/rapport-pensee-gold-neuronal.md:6:> **0 refus**, **180 appels**. La cascade **garde** les classes fermées de l'heuristique (**0,9392**)
+reports/rapport-pensee-gold-neuronal.md:1
+… [1368 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rn \"nuit\\|mode nuit\" docs/methode/ressources.md docs/pilotage/plans-tarif.md | head -20; echo \"=== porte deepseek\"; sed -n 1,50p tools/porte-deepseek.sh", "description": "Read night rules and DeepSeek gate"}`
+
+  ```
+docs/pilotage/plans-tarif.md:6:> fenêtre pleine couvre **19:30 → 11:30** (la nuit et le matin).
+=== porte deepseek
+#!/bin/bash
+# porte-deepseek.sh — le banc externe, sans réseau et sans clé.
+#
+# CE QU'ELLE VERROUILLE :
+#   1. les tests de l'adaptateur, du corpus professeur et de la distillation
+#      (transport factice, aucun appel réseau, aucune clé réelle) ;
+#   2. le dry-run de l'adaptateur : réponse déterministe, pas de requête ;
+#   3. les 60 prompts publics : 50 traductions UDHR + 10 questions de jeux ;
+#   4. le dry-run du corpus professeur : il écrit, mais `distillation.py`
+#      l'ignore — un faux professeur ne devient jamais un corpus d'entraînement.
+#
+# La mesure **live** est opt-in : `DEEPSEEK_API_KEY=... DEEPSEEK_LIVE=1
+# bash tools/porte-deepseek.sh`. Sans clé, la porte est verte et le dit.
+set -u
+cd "$(dirname "$0")/.."
+export PYTHONPATH="$PWD/tools${PYTHONPATH:+:$PYTHONPATH}"
+T="${JOURNAUX:-/tmp}/deepseek-porte"
+rm -rf "$T"; mkdir -p "$T"
+
+echo "  === tests (adaptateur, corpus, distillation) ==="
+python3 -m unittest discover -s tools/llm/tests -t tools || exit 1
+
+echo "  === dry-run de l'adaptateur ==="
+python3 tools/llm/deepseek.py --prompt "test de la porte" --d
+… [1411 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-120 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/cout_api.py --json /tmp/cout-api-tout.json > /tmp/cout-tout.txt 2>&1; echo "exit=$?"; head -12 /tmp/cout-tout.txt) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Le balayage complet est terminé : lecture des chiffres
+
+- **job_output** `{"job_id": "bash-120"}`
+
+  ```
+exit=0
+coût API · les deux usages de DeepSeek (prix deepseek-flash du 2026-11-13)
+  DSH (l'agent)   :  58153 messages ·  19511709305 tokens · 149.026 $
+    fenêtres      : remisé  59.679 $ · plein  89.347 $ · nuit 109.733 $ (dont plein  89.347 $)
+  professeur      :   1890 appels ·       403823 tokens ·   0.148 $ (remisé ; les journaux n'ont pas d'heure)
+  TOTAL           : 149.175 $ · 54 jour(s) · 240 trace(s)
+
+  par jour (les 12 plus coûteux) :
+    2026-11-02   16.401 $  · plein 13.970 $ · nuit 13.970 $ ·  4620 messages
+    2026-10-02    8.689 $  · plein  6.188 $ · nuit  6.188 $ ·  3157 messages
+    2026-10-27    8.092 $  · plein  5.464 $ · nuit  5.464 $ ·  2845 messages
+    2026-10-29    7.206 $  · plein  4.000 $ · nuit  4.000 $ ·  2501 messages
+    2026-11-05    6.609 $  · plein  3.904 $ · nuit  3.904 $ ·  2645 messages
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Analyse : décomposition du coût, ratio des deux usages, nuits
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,60p /tmp/cout-tout.txt", "description": "Read full cost scan output"}`
+
+  ```
+coût API · les deux usages de DeepSeek (prix deepseek-flash du 2026-11-13)
+  DSH (l'agent)   :  58153 messages ·  19511709305 tokens · 149.026 $
+    fenêtres      : remisé  59.679 $ · plein  89.347 $ · nuit 109.733 $ (dont plein  89.347 $)
+  professeur      :   1890 appels ·       403823 tokens ·   0.148 $ (remisé ; les journaux n'ont pas d'heure)
+  TOTAL           : 149.175 $ · 54 jour(s) · 240 trace(s)
+
+  par jour (les 12 plus coûteux) :
+    2026-11-02   16.401 $  · plein 13.970 $ · nuit 13.970 $ ·  4620 messages
+    2026-10-02    8.689 $  · plein  6.188 $ · nuit  6.188 $ ·  3157 messages
+    2026-10-27    8.092 $  · plein  5.464 $ · nuit  5.464 $ ·  2845 messages
+    2026-10-29    7.206 $  · plein  4.000 $ · nuit  4.000 $ ·  2501 messages
+    2026-11-05    6.609 $  · plein  3.904 $ · nuit  3.904 $ ·  2645 messages
+    2026-11-06    5.564 $  · plein  4.767 $ · nuit  4.767 $ ·  1902 messages
+    2026-11-01    5.418 $  · plein  0.000 $ · nuit  3.968 $ ·  2267 messages
+    2026-11-04    5.061 $  · plein  2.472 $ · nuit  2.472 $ ·  1738 messages
+    2026-11-03    4.646 $  · plein  3.217 $ · nuit  3.217 $ ·  1390 messages
+    2026-10-01    4.520 $  · plein  3.974 $ · nuit  3.974 $ ·  
+… [2676 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json\nd=json.load(open('/tmp/cout-api-tout.json'))\nt=d['dsh']['total']; p=d['professeur']\nprint('DSH',t['cout'],'teacher',p['cout'],'ratio',round(t['cout']/p['cout'],1))\nprint('tokens hit/miss/out:',t['hit … [672 caractères tronqués]`
+
+  ```
+DSH 149.02625781900008 teacher 0.14824919999999997 ratio 1005.2
+tokens hit/miss/out: 19381820287 70502837 59386181
+cout decompo (remise): hit 58.145 miss 10.575 out 35.632
+plein share 60.0%  nuit share 73.6%
+jours 54 sessions 232
+bbd6969f-0f70-42b2-895 24.408 9161 2026-09-28T14:46 2026-10-07T21:14
+e181ce02-cd50-488a-a6b 12.133 4340 2026-10-31T17:43 2026-11-22T05:33
+d629d7d7-e122-4596-875 10.248 3473 2026-10-19T12:03 2026-10-25T06:41
+f0969e87-af0c-43b1-93c 10.208 3223 2026-10-25T21:36 2026-10-29T14:26
+d31b3d9b-58e4-4d34-85f 7.862 3226 2026-10-08T09:11 2026-10-11T08:14
+fc167f70-be8b-4c63-be5 6.859 2504 2026-10-14T13:07 2026-10-19T11:30
+fe3c05f0-834b-44f2-873 5.416 1942 2026-10-31T17:35 2026-11-02T13:25
+abb58991-fe0a-4d6e-b03 4.283 1048 2026-11-02T16:16 2026-11-03T17:19
+  ```
+
+### 🤖 Assistant
+
+⏵ Borne haute (sans remise week-end) et identification des sessions les plus coûteuses
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/cout_api.py --sans-weekend-remise --json /tmp/cout-api-plein.json > /tmp/cout-plein.txt 2>&1; echo \"exit=$?\"; head -6 /tmp/cout-plein.txt", "description": "Measure upper bound without weekend discount", "run_in_backgr … [12 caractères tronqués]`
+
+  ```
+started background job bash-126
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for s in bbd6969f-0f70-42b2-895 d629d7d7-e122-4596-875 f0969e87-af0c-43b1-93c d31b3d9b-58e4-4d34-85e fc167f70-be8b-4c63-be5 d67a9bb1-090e-4f69; do f=$(ls -d journal/sessions/${s}* 2>/dev/null | head -1); echo \"=== ${f##*/}\"; grep - … [139 caractères tronqués]`
+
+  ```
+=== bbd6969f-0f70-42b2-8951-64d1f2f36d2e
+# Session bbd6969f — Continue avec REPRISE.md
+=== d629d7d7-e122-4596-8757-f4264a2b15cf
+# Session d629d7d7 — Continue the work
+=== f0969e87-af0c-43b1-93cf-f278d9c90846
+# Session f0969e87 — Optimiser couches linguistiques jeux symboliques
+=== 
+=== fc167f70-be8b-4c63-be5e-3c0d3c0ba1c3
+# Session fc167f70 — Projet Drave continuer
+=== d67a9bb1-090e-4f69-baf2-a831c00aa275
+# Session d67a9bb1 — Intérêt pour le FPGA maintenant
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout du découpage par nuit (19:30 → 11:30) et du seuil de garde
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/cout_api.py')\nt=p.read_text()\nt=t.replace('''    par_jour: dict[str, dict] = {}\n    par_session: dict[str, dict] = {}''','''    par_jour: dict[str, dict] = {}\n    par_nuit:  … [2901 caractères tronqués]`
+
+  ```
+patched
+  ✅ autotest : remisé/plein, bornes 11:30 et 19:30, week-end, zéro
+autotest=0
+  ```
+
+### 👤 Utilisateur
+
+background job bash-126 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/cout_api.py --sans-weekend-remise --json /tmp/cout-api-plein.json > /tmp/cout-plein.txt 2>&1; echo "exit=$?"; head -6 /tmp/cout-plein.txt) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Lecture de la borne haute, puis mesure finale avec le découpage par nuit
+
+- **job_output** `{"job_id": "bash-126"}`
+
+  ```
+exit=0
+coût API · les deux usages de DeepSeek (prix deepseek-flash du 2026-11-13)
+  DSH (l'agent)   :  58153 messages ·  19511709305 tokens · 169.412 $
+    fenêtres      : remisé  39.293 $ · plein 130.119 $ · nuit 130.119 $ (dont plein 130.119 $)
+  professeur      :   1890 appels ·       403823 tokens ·   0.148 $ (remisé ; les journaux n'ont pas d'heure)
+  TOTAL           : 169.560 $ · 54 jour(s) · 240 trace(s)
+
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/cout_api.py --json reports/cout-api.json > /tmp/cout-final.txt 2>&1; echo \"exit=$?\"; sed -n 1,8p /tmp/cout-final.txt; echo \"...\"; grep -A14 \"par nuit\" /tmp/cout-final.txt | head -16", "description": "Final full sc … [52 caractères tronqués]`
+
+  ```
+started background job bash-129
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du balayage final (table des nuits)
+
+- **job_output** `{"job_id": "bash-129", "timeout_ms": 300000, "wait": true}`
+
+  ```
+exit=0
+coût API · les deux usages de DeepSeek (prix deepseek-flash du 2026-11-13)
+  DSH (l'agent)   :  58153 messages ·  19511709305 tokens · 149.026 $
+    fenêtres      : remisé  59.679 $ · plein  89.347 $ · nuit 109.733 $ (dont plein  89.347 $)
+  professeur      :   1890 appels ·       403823 tokens ·   0.148 $ (remisé ; les journaux n'ont pas d'heure)
+  TOTAL           : 149.175 $ · 54 jour(s) · 240 trace(s)
+
+  par jour (les 12 plus coûteux) :
+    2026-11-02   16.401 $  · plein 13.970 $ · nuit 13.970 $ ·  4620 messages
+...
+  par nuit (19:30 → 11:30, étiquetée par le matin) :
+    nuit du 2026-11-22    0.512 $  · plein  0.000 $ ·   335 messages
+    nuit du 2026-11-21    0.508 $  · plein  0.239 $ ·   242 messages
+    nuit du 2026-11-20    0.973 $  · plein  0.973 $ ·   248 messages
+    nuit du 2026-11-19    0.718 $  · plein  0.718 $ ·   221 messages
+    nuit du 2026-11-18    2.124 $  · plein  2.124 $ ·   586 messages
+    nuit du 2026-11-17    0.300 $  · plein  0.300 $ ·    93 messages
+    nuit du 2026-11-16    4.066 $  · plein  3.164 $ ·  2345 messages
+    nuit du 2026-11-15    2.662 $  · plein  0.000 $ ·  2134 messages
+    nuit du 2026-11-14    3.559 $  · plein  1.297 $ ·  2385 mes
+… [285 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-129 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/cout_api.py --json reports/cout-api.json > /tmp/cout-final.txt 2>&1; echo "exit=$?"; sed -n 1,8p /tmp/cout-final.txt; echo "..."; grep -A14 "par nuit" /tmp/cout-final.txt | head -16) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Recherche de la formulation exacte de la confusion dans le récit de la nuit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rn \"Aucune requête DeepSeek\\|zéro appel API\\|0 appel API\\|aucun appel API\\|conformément au mode nuit\" journal/sessions/e181ce02-cd50-488a-a6be-e84b79d40dcc/digest.md reports/rapport-nuit-21-22.md 2>/dev/null | head -10",  … [43 caractères tronqués]`
+
+  ```
+journal/sessions/e181ce02-cd50-488a-a6be-e84b79d40dcc/digest.md:65812:> heuristique, **code 0** après **3 essais** ; refus de texte → **code 3**, **aucun appel API**.
+journal/sessions/e181ce02-cd50-488a-a6be-e84b79d40dcc/digest.md:74274:**Aucune requête DeepSeek** n'a été faite ; tout est local (le GPU pour le run, le CPU pour les tests). Je continue et je committerai chaque tranche.
+journal/sessions/e181ce02-cd50-488a-a6be-e84b79d40dcc/digest.md:75764:**Aucune requête DeepSeek** ; tout a été local (GPU + CPU). Je continue le mode nuit jusqu'à 8 h — les prochaines tranches seront le rangement des journaux et la relecture de la documentation, toujours sans API.
+journal/sessions/e181ce02-cd50-488a-a6be-e84b79d40dcc/digest.md:76962:Le dépôt est **propre et poussé** ; tout est documenté, mesuré, committé. **Aucune requête DeepSeek** pendant toute la nuit — tout a été local (GPU et CPU).
+journal/sessions/e181ce02-cd50-488a-a6be-e84b79d40dcc/digest.md:77153:Tout est **local, zéro appel API** (conformément au mode nuit) : les runs sur GPU (2× RTX 5000), les tests (`tools/tests/test_rsn.py` 5/5, `test_moteur.py` 7/7, `tools/rsn_interface.py` 3/3 CONFORME), les portes documentaires (revue, 
+… [405 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json\nd=json.load(open('reports/cout-api.json'))\nt=d['dsh']['total']; p=d['professeur']\nprint('DSH',round(t['cout'],3),'remise',round(t['cout_remise'],3),'plein',round(t['cout_plein'],3),'nuit',round(t['cou … [743 caractères tronqués]`
+
+  ```
+DSH 149.026 remise 59.679 plein 89.347 nuit 109.733
+tokens 19381820287 70502837 59386181
+total general 149.175 ratio 1005.2
+top5 64.86 part 43.5
+semaine 14.386 plein 7.518 nuit 11.863
+nuits {'2026-11-15': 2.66, '2026-11-16': 4.07, '2026-11-17': 0.3, '2026-11-18': 2.12, '2026-11-19': 0.72, '2026-11-20': 0.97, '2026-11-21': 0.51, '2026-11-22': 0.51}
+  ```
+
+### 🤖 Assistant
+
+⏵ Réécriture du mandat de session vers le coût des deux usages
+
+- **write** `{"content": "# Plan de session — le coût des deux usages de DeepSeek\n\n> **Mandat du 2026-11-22 10 h 15 HNE**, après la clôture des cinq mandats (commit `d916d591`) :\n> l'humain demande d'optimiser la consommation de **nuit à plein tarif** et de séparer deux\n> usages confondus — **DeepSeek dans D … [1849 caractères tronqués]`
+
+  ```
+Error: cannot write "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md": file changed since it was read — re-read the file, then retry
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 45,110p docs/methode/ressources.md", "description": "Read resources doc professor section"}`
+
+  ```
+- **Règle** : les portes d'abord ; ensuite deux entraînements GPU en parallèle, données et docs sur
+  les cœurs physiques restants. Ne pas lancer quatre gros travaux CPU « pour aller plus vite » : le
+  SMT et les verrous de `/tmp` se disputent.
+
+## La répartition du 26/10 — le langage hors GPU
+
+Décision : **le langage sort des GPU**. Les 2 × RTX 5000 et les CPU servent au **modèle natif**
+(`route`, `drave-core`) et aux mesures **boîte blanche** (perplexité, activations, flux, sondes) ;
+le langage (traduction, jugements, génération, évaluation) passe par l'API **DeepSeek**.
+
+- **DeepSeek** : professeur et juge ; ses sorties peuvent servir à **distiller** `route` (licence
+  explicitement autorisée). Aucun Qwen 3B/7B/14B/32B n'est chargé pour le langage.
+- **GPU** : `entrainer_moteur.py` (CUDA), `drave-core`, les portes blanches ; 16 Go par carte,
+  NVLink.
+- **CPU** : `tools/jeux` (RSN, 71 langues, règles, recherche, maîtres), les portes, les mesures
+  hors modèle.
+- **Qwen2.5-0.5B** ne reste que comme **référence blanche** des portes historiques, jusqu'à ce que
+  `route` les reprenne.
+- **Secrets** : clé par variable ou fichier `0600` ; jamais dans le dépôt, le cache ou un message
+ 
+… [2894 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md", "limit": 10}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md</path>
+<type>file</type>
+<content>
+1: # Plan de session — la clôture des mandats et l'audit des sessions
+2: 
+3: > **Mandat ouvert** le 2026-11-22 09 h 35 HNE sur demande humaine : étudier toutes les
+4: > sessions du workspace et en clore le plus possible. Ce plan est le contrat de la
+5: > clôture : il dit ce qui est vérifié, ce qui est clos, et ce qui reste ouvert.
+6: 
+7: - **Session** : `a9775987-49a7-4c03-82b1-375e8f0c5e03`
+8: - **Rôle** : **Clôture** — l'audit des sessions archivées et des mandats, la clôture des
+9:   mandats ouverts (quatre en pause et S), l'état, la fiche et le compte.
+10: - **Périmètre** : `journal/sessions/*/plan.md`, `docs/pilotage/en-cours.md`,
+
+(Showing lines 1-10 of 25. Use offset=11 to continue.)
+</content>
+  ```
+
+- **write** `{"content": "# Plan de session — le coût des deux usages de DeepSeek\n\n> **Mandat du 2026-11-22 10 h 15 HNE**, après la clôture des cinq mandats (commit `d916d591`) :\n> l'humain demande d'optimiser la consommation de **nuit à plein tarif** et de séparer deux\n> usages confondus — **DeepSeek dans D … [1849 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md</path>
+<type>file</type>
+<content>
+Updated file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Décomposition exacte du coût par type de token (hit, miss, sortie)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/cout_api.py')\nt=p.read_text()\nt=t.replace('''    tot = {\"messages\": 0, \"miss\": 0, \"sortie\": 0, \"hit\": 0, \"ecriture\": 0,\n           \"cout\": 0.0, \"cout_remise\": 0 … [1547 caractères tronqués]`
+
+  ```
+started background job bash-133
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de la règle et du plan tarifaire : deux usages, deux files
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\n# 1. AGENTS.md — règle 12\np=pathlib.Path('AGENTS.md'); t=p.read_text()\nold=\"\"\"12. **La tarification de l'API a deux fenêtres** : **remisé** pendant **UTC 16:30 → 00:30**\n    (la Chine 00:30 → 0 … [1874 caractères tronqués]`
+
+  ```
+AGENTS + ressources ok
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/plans-tarif.md'); t=p.read_text()\nold=\"\"\"# Les plans de travail par fenêtre tarifaire — l'API à tarif réduit, le local au plein tarif\n\n> **Le principe.** DeepSeek  … [5180 caractères tronqués]`
+
+  ```
+plans-tarif ok
+  ```
+
+### 👤 Utilisateur
+
+background job bash-133 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'
+import pathlib
+p=pathlib.Path('tools/cout_api.py')
+t=p.read_text()
+t=t.replace('''    tot = {"messages": 0, "miss": 0, "sortie": 0, "hit": 0, "ecriture": 0,
+           "cout": 0.0, "cout_remise": 0.0, "cout_plein": 0.0, "cout_nuit": 0.0,
+           "cout_nuit_plein": 0.0}''','''    tot = {"messages": 0, "miss": 0, "sortie": 0, "hit": 0, "ecriture": 0,
+           "cout": 0.0, "cout_remise": 0.0, "cout_plein": 0.0, "cout_nuit": 0.0,
+           "cout_nuit_plein": 0.0, "cout_hit": 0.0, "cout_miss": 0.0,
+           "cout_sortie": 0.0}''')
+t=t.replace('''            miss, sortie, hit, ecriture = usage_de(m["usage"])
+            c = cout(miss, sortie, hit, ecriture, remise)''','''            miss, sortie, hit, ecriture = usage_de(m["usage"])
+            facteur = 1.0 if remise else FACTEUR_PLEIN
+            c_hit = facteur * hit * PRIX["hit"] / 1e6
+            c_miss = facteur * (miss + ecriture) * PRIX["miss"] / 1e6
+            c_sortie = facteur * sortie * PRIX["sortie"] / 1e6
+            c = c_hit + c_miss + c_sortie''')
+t=t.replace('''            tot["cout"] += c
+            tot["cout_remise" if remise else "cout_plein"] += c''','''            tot["cout"] += c
+            tot["cout_hit"] += c_hit
+            tot["cout_miss"] += c_miss
+            tot["cout_sortie"] += c_sortie
+            tot["cout_remise" if remise else "cout_plein"] += c''')
+p.write_text(t)
+print('patched')
+PY
+python3 tools/cout_api.py --autotest && python3 tools/cout_api.py --json reports/cout-api.json > /tmp/cout-final.txt 2>&1; echo "exit=$?"; head -6 /tmp/cout-final.txt) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 👤 Utilisateur
+
+<system-reminder>
+Updated instructions from: AGENTS.md
+
+This file changed after it was loaded. Use the following content instead of the previously loaded instructions from this file.
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants.** Dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; ne pas les recopier ici.
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. Le détail n'est pas ici : il est dans [`docs/methode/`](docs/methode/)
+> (tableau § 3). L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+> [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+
+## 1. La vision (l'essentiel)
+
+**Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. Construire le moteur et modèle optimisé qui rend cette structure observable, décomposable, répartissable et rejouable permet d'atteindre de nouveaux sommets. L'approche par **bus d'événements** rend chaque bloc fonctionnel optimisable, comparable et substituable (neuronal là où l'intuition aide, computationnel là où la fiabilité prime).
+
+Né du besoin de faire tourner des modèles **de types différents** sur des machines **limitées**, de les
+**combiner**, de les **décomposer** en couches et grappes exécutables par du matériel divers, voire **distribué
+en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejouer** des événements.
+
+
+## 2. Les règles non négociables
+
+1. **Rangement** : `docs/` = état, vision, concepts (ce qui reste vrai quand les chiffres changent) ; `reports/` =
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat qui traîne dans
+   `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+   rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R…). *Sans contrôle négatif, ce n'est pas un
+   résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; le registre est dans `$JOURNAUX/registre.txt` (affiché au
+   lancement) et le verdict se lit par `awk '$2 != 0'` — **jamais** par les marqueurs ni à travers un tube. Rouges
+   tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   [`docs/methode/portes.md`](docs/methode/portes.md)
+4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
+   `tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. Leur avertissement :
+   la surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
+6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
+   la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
+7. **La roadmap** ([`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md)) : chaque chantier a une **prochaine action** ; l'ordre est la **valeur** et les **dépendances**, jamais une date. Un chantier est **fini** quand il est
+   mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
+8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
+   — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+9. **Les illustrations sont des SVG.** Aucun **ASCII art** dans un bloc de code. Un schéma est un
+   **`.svg`** — direct, ou généré par **docwatch** depuis `.mmd`/`.puml` (l'image pointe vers
+   `<source>.svg`) — avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+   `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
+   → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. Les tâches
+    indépendantes : **sous-agents** (2–4), sans toucher `en-cours`/`roadmap`/`AGENTS` ; ils
+    rendent un **diff**. **État** : une session écrit `en-cours` à la fois ; aucun fait
+    sans sa ligne (hook `verifie_etat_a_jour.py`). Git : `git add` explicite. La clôture met `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **Les GPU sont exclusivement réservés à Drave** ; les **professeurs** passent par l'**API
+    DeepSeek** (`tools/llm/enseignant.py`), jamais par un serveur local (`llama-server`,
+    `ollama`). Garde-fous : `hauru-gpu-guard` (timer 30 s), `porte-ressources` (contrôle GPU).
+    → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+
+12. **Deux usages de DeepSeek, deux coûts** : **DSH (l'agent)** est un client API — chaque tour
+    est facturé, **la nuit au plein tarif** ; le **professeur** (`tools/llm/`) est l'autre usage.
+    Fenêtre **remisée 11:30 → 19:30** (UTC 16:30 → 00:30), **pleine** le reste. Le **travail
+    lourd** (agent et professeur) en remisée ; le **local** en pleine (entraînement, tests, docs)
+    **et l'agent au minimum** ; **deux files** par chantier. Mesure : `tools/cout_api.py`. →
+    [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
+
+## 3. Routage : lire le document de sa tâche, pas les autres
+
+| si la tâche est… | lire |
+|---|---|
+| comprendre la **vision** (les flots, les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
+| la **roadmap** (A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la lecture rapide** et son backlog | [`docs/theorie/lecture-rapide.md`](docs/theorie/lecture-rapide.md) · [`docs/pilotage/backlog/index.md`](docs/pilotage/backlog/index.md) |
+| comprendre la mission et les priorités | [`docs/methode/mission.md`](docs/methode/mission.md) |
+| écrire un résultat (fiche, JSON, commit, journal) | [`docs/methode/resultats.md`](docs/methode/resultats.md) |
+| ranger un fichier, revue de documentation, synthèse | [`docs/methode/rangement.md`](docs/methode/rangement.md) |
+| **charger le contexte** | [`docs/methode/contexte.md`](docs/methode/contexte.md) |
+| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+| **rapporter à l'humain, un round** | [`docs/methode/relations-humaines.md`](docs/methode/relations-humaines.md) |
+| **dessiner un schéma** | [`docs/methode/illustrations.md`](docs/methode/illustrations.md) |
+| lancer ou lire les portes | [`docs/methode/portes.md`](docs/methode/portes.md) |
+| étudier Panini/Nipada, la généalogie | [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md) |
+| concevoir un test d'entrée/sortie, corriger | [`docs/methode/miroir.md`](docs/methode/miroir.md) |
+| planifier une campagne, le matériel | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+| **le protocole sémantique** (rejouer, convergence, sens → texte, raisonnement gelé) | [`docs/theorie/protocole-semantique.md`](docs/theorie/protocole-semantique.md) |
+| **l'état courant** (synthèse + chantiers + questions) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
+| le **vocabulaire** (couche vs étage, termes du dépôt) | [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md) |
+| **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
+| la carte de la documentation | [`docs/README.md`](docs/README.md) |
+
+> **Chargement facultatif.** Les documents de cette table, `en-cours`, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le fichier de tâche suffit. Charger « pour être
+> complet » coûte et périme.
+
+> **Le contexte est un budget.** Par défaut : `AGENTS.md` + `en-cours` + **un** document de tâche
+> ([`docs/methode/contexte.md`](docs/methode/contexte.md) ; vérifier `tools/taille_documents.py`).
+
+## 4. Le minimum avant de conclure
+
+- l'état est à jour dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) (synthèse, chantiers, questions en attente) ;
+- la **roadmap** est à jour : le chantier fini y est marqué, le suivant est désigné ;
+- la fiche est dans `reports/`, le récit dans `journal/`, le commit porte le chiffre ;
+- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+- la revue de documentation passe, et les liens résolvent.
+- le budget de contexte est vérifié : `python3 tools/taille_documents.py`.
+- l'état est court et reprenable : `tools/verifie_en_cours.py` ; journal : `tools/verifie_journal.py`.
+- les schémas sont des SVG valides et référencés : `tools/verifier_schemas.py`.
+
+</system-reminder>
+
+### 🤖 Assistant
+
+⏵ Lecture du balayage final avec la décomposition par type
+
+- **job_output** `{"job_id": "bash-133"}`
+
+  ```
+patched
+  ✅ autotest : remisé/plein, bornes 11:30 et 19:30, week-end, zéro
+exit=0
+coût API · les deux usages de DeepSeek (prix deepseek-flash du 2026-11-13)
+  DSH (l'agent)   :  58153 messages ·  19511709305 tokens · 149.026 $
+    fenêtres      : remisé  59.679 $ · plein  89.347 $ · nuit 109.733 $ (dont plein  89.347 $)
+  professeur      :   1890 appels ·       403823 tokens ·   0.148 $ (remisé ; les journaux n'ont pas d'heure)
+  TOTAL           : 149.175 $ · 54 jour(s) · 240 trace(s)
+
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json\nd=json.load(open('reports/cout-api.json'))\nt=d['dsh']['total']; p=d['professeur']\nprint('DSH',round(t['cout'],3),'hit',round(t['cout_hit'],3),t['cout_hit']/t['cout'],'miss',round(t['cout_miss'],3),'so … [386 caractères tronqués]`
+
+  ```
+DSH 149.026 hit 83.728 0.5618337244346041 miss 15.034 sortie 50.264 0.3372846901990085
+tokens 19381820287 70502837 59386181 total 19511709305
+teacher 0.148 ratio 1005.2
+total 149.175
+jours 54 nuits 51
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle indépendant d'une session et chiffres pour la fiche
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json\nd=json.load(open('reports/cout-api.json'))\ns=d['dsh']['par_session']\nk=[x for x in s if x.startswith('00221850')][0]\nprint('00221850', round(s[k]['cout'],6), s[k]['messages'], s[k]['debut'], s[k]['fi … [477 caractères tronqués]`
+
+  ```
+00221850 0.730118 450 2026-10-27T11:35:57.047000-04:00 2026-10-27T16:29:53.195000-04:00
+par message 0.002563
+par appel prof 7.844e-05
+semaine 14.386 7.518 11.863
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -d journal/sessions/d31b3d9b* && grep -m1 \"^# \" journal/sessions/d31b3d9b*/rapport.md", "description": "Get fifth session title"}`
+
+  ```
+journal/sessions/d31b3d9b-58e4-4d34-85fa-381b6f6a6a76
+# Session d31b3d9b — Où en est-on
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche : la confusion, les 1 005×, les nuits et les leviers
+
+- **write** `{"content": "# Le coût des deux usages de DeepSeek — l'agent coûte 1 005× le professeur\n\n> **Le chiffre.** Sur **54 jours** de traces : **DSH (l'agent) 149,03 $** ; **professeur 0,148 $** —\n> **1 005×**. **60 %** du coût de l'agent est au **plein tarif** (**89,35 $**) et **74 %** tombent\n> dans  … [9930 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-cout-deux-usages.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour de l'état : la ligne coût et la règle de nuit
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "limit": 50}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md</path>
+<type>file</type>
+<content>
+1: # En ce moment
+2: 
+3: **Mis à jour : 2026-11-22, 09 h 45 HNE (les cinq mandats ouverts sont clos : 4 en pause + S actif ; un seul mandat vivant, l'audit des sessions)**
+4: 
+5: > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
+6: 
+7: ## Sessions en cours
+8: 
+9: > Contrat : [`continuite.md`](../methode/continuite.md) · sessions terminées :
+10: > [`journal/sessions/`](../../journal/sessions/). Chaque session expose son mandat dans son
+11: > `plan.md` (`python3 tools/sessions.py --status`). **Une session écrit l'état à la fois** :
+12: > le hook pre-commit refuse un fait sans ligne d'état ; une session arrêtée passe `État : en pause`.
+13: >
+14: > **Règle 11** : serveurs locaux arrêtés ; professeurs par l'**API DeepSeek** ; GPU à Drave.
+15: 
+16: ### Session `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Clôture, l'audit des sessions *(actif)*
+17: 
+18: - **Id** : `a9775987-49a7-4c03-82b1-375e8f0c5e03` — [`plan.md`](../../journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md).
+19: - **Rôle** : **Clôture** — l
+… [4814 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace(\"**Mis à jour : 2026-11-22, 09 h 45 HNE (les cinq mandats ouverts sont clos : 4 en pause + S actif ; un seul mandat vivant,  … [5256 caractères tronqués]`
+
+  ```
+en-cours updated
+  en-cours · 1505 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+e=0
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de deux chiffres de la fiche (heures 08-11 et moyenne des nuits)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/rapport-cout-deux-usages.md'); t=p.read_text()\nt=t.replace(\"**19-23 h** (≈44,9 $) et **08-11 h** (≈34,1 $)\",\"**19-23 h** (≈44,9 $) et **08-11 h** (≈36,1 $)\")\nt=t.replace … [328 caractères tronqués]`
+
+  ```
+fiches: 836 json: 1150
+  833 fiches → reports/INDEX.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Compteurs de l'état et récit du jour
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace(\"| fichiers / JSON de résultats | **835** / **1149** |\",\"| fichiers / JSON de résultats | **836** / **1150** |\")\np.write … [1434 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 836 fiche(s) · 1150 JSON · 131 doc(s) · 91 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+revue=0
+  en-cours · 1505 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  journal · 54 jour(s) · 241 session(s) · 2986 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout d'une garde sur la dernière nuit (`--seuil-nuit`) et correction des commandes
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/cout_api.py'); t=p.read_text()\nt=t.replace('''    ap.add_argument(\"--seuil\", type=float, metavar=\"DOLLARS\",\n                    help=\"code 1 si le coût mesuré dépasse ce  … [1058 caractères tronqués]`
+
+  ```
+started background job bash-142
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/rapport-cout-deux-usages.md'); t=p.read_text()\nt=t.replace(\"La nuit, le seuil est petit et l'agent lance des scripts, il n'explore pas.\",\n            \"La nuit, le seuil e … [999 caractères tronqués]`
+
+  ```
+ok
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du test de la garde de nuit
+
+- **job_output** `{"job_id": "bash-142", "timeout_ms": 180000, "wait": true}`
+
+  ```
+patched
+  ✅ autotest : remisé/plein, bornes 11:30 et 19:30, week-end, zéro
+    22h   10.569 $ ·  3266  ████████████████████████████████████████
+    23h    8.964 $ ·  3053  ████████████████████████████████████████
+  ✅ seuil de nuit tenu : 2026-11-22 0.512 $ ≤ 1.000 $
+guard=0
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Derniers contrôles et mise à jour du mandat
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md'); t=p.read_text()\nt=t.replace(\"- **Heartbeat** : 2026-11-22 10:15 EST\",\"- **Heartbeat** : 2026-11-22 10:25 EST\")\nt … [651 caractères tronqués]`
+
+  ```
+plan updated
+  ✅ plans cohérents
+s=0
+  T0 max : 3894 mots (budget 4 000)
+  ❌ 1 violation(s) :
+  ✅ chaque mandat ouvert est dans en-cours ; chaque session d'en-cours a un plan
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/revue_documentation.py 2>&1 | tail -3; python3 tools/verifie_journal.py 2>&1 | tail -2; git status --short | head -20", "description": "Run doc review and check status"}`
+
+  ```
+revue de documentation · 836 fiche(s) · 1150 JSON · 131 doc(s) · 91 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  journal · 54 jour(s) · 241 session(s) · 2986 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+ M AGENTS.md
+ M docs/methode/ressources.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/plans-tarif.md
+ M journal/2026-11-22/README.md
+ M journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md
+ M reports/INDEX.md
+?? reports/cout-api.json
+?? reports/rapport-cout-deux-usages.md
+?? tools/cout_api.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Une violation de budget est apparue : je l'identifie
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/taille_documents.py 2>&1 | grep -B2 -A2 \"violation\\|❌\" ; echo \"---\"; python3 tools/taille_documents.py 2>&1 | tail -20", "description": "Identify budget violation"}`
+
+  ```
+· 70 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ❌ 1 violation(s) :
+     · AGENTS.md : 1216 mots > budget 1200 (T0)
+---
+    3072    341 DATÉ      0  docs/implantation/convertisseur.md
+    2962    364   T1   5000  docs/theorie/glossaire/02-modeles-et-architectures.md
+    2896    352 DATÉ      0  docs/implantation/configuration-nvme-raid-amd.md
+    2799    239   T1   2800  reports/README.md
+    2482    167   T1   2500  docs/pilotage/references-non-regression.md
+    2111    218   T1   2500  docs/pilotage/utilisation.md
+    2013    183   T1   2500  docs/theorie/jeux-symboliques.md
+    2010    219   T1   5000  docs/theorie/glossaire/01-le-projet-ses-noms-sa-methode.md
+    1942    218   T1   5000  docs/theorie/glossaire/04-le-moteur-drave-execution-structures-out.md
+    1942    172   T1   2000  REPRISE.md
+    1932    108   T1   2500  docs/pilotage/manques.md
+    1931    185   T1   2500  docs/implantation/format-flux.md
+    1833    210   T1   5000  docs/theorie/glossaire/
+… [435 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('AGENTS.md'); t=p.read_text()\nold=\"\"\"12. **Deux usages de DeepSeek, deux coûts** : **DSH (l'agent)** est un client API — chaque tour\n    est facturé, **la nuit au plein tarif** ;  … [1067 caractères tronqués]`
+
+  ```
+rule trimmed
+  T0 max : 3880 mots (budget 4 000)
+  ❌ 1 violation(s) :
+     · AGENTS.md : 1202 mots > budget 1200 (T0)
+  ```
+
+### 👤 Utilisateur
+
+<system-reminder>
+Updated instructions from: AGENTS.md
+
+This file changed after it was loaded. Use the following content instead of the previously loaded instructions from this file.
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants.** Dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; ne pas les recopier ici.
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. Le détail n'est pas ici : il est dans [`docs/methode/`](docs/methode/)
+> (tableau § 3). L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+> [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+
+## 1. La vision (l'essentiel)
+
+**Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. Construire le moteur et modèle optimisé qui rend cette structure observable, décomposable, répartissable et rejouable permet d'atteindre de nouveaux sommets. L'approche par **bus d'événements** rend chaque bloc fonctionnel optimisable, comparable et substituable (neuronal là où l'intuition aide, computationnel là où la fiabilité prime).
+
+Né du besoin de faire tourner des modèles **de types différents** sur des machines **limitées**, de les
+**combiner**, de les **décomposer** en couches et grappes exécutables par du matériel divers, voire **distribué
+en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejouer** des événements.
+
+
+## 2. Les règles non négociables
+
+1. **Rangement** : `docs/` = état, vision, concepts (ce qui reste vrai quand les chiffres changent) ; `reports/` =
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat qui traîne dans
+   `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+   rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R…). *Sans contrôle négatif, ce n'est pas un
+   résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; le registre est dans `$JOURNAUX/registre.txt` (affiché au
+   lancement) et le verdict se lit par `awk '$2 != 0'` — **jamais** par les marqueurs ni à travers un tube. Rouges
+   tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   [`docs/methode/portes.md`](docs/methode/portes.md)
+4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
+   `tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. Leur avertissement :
+   la surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
+6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
+   la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
+7. **La roadmap** ([`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md)) : chaque chantier a une **prochaine action** ; l'ordre est la **valeur** et les **dépendances**, jamais une date. Un chantier est **fini** quand il est
+   mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
+8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
+   — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+9. **Les illustrations sont des SVG.** Aucun **ASCII art** dans un bloc de code. Un schéma est un
+   **`.svg`** — direct, ou généré par **docwatch** depuis `.mmd`/`.puml` (l'image pointe vers
+   `<source>.svg`) — avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+   `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
+   → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. Les tâches
+    indépendantes : **sous-agents** (2–4), sans toucher `en-cours`/`roadmap`/`AGENTS` ; ils
+    rendent un **diff**. **État** : une session écrit `en-cours` à la fois ; aucun fait
+    sans sa ligne (hook `verifie_etat_a_jour.py`). Git : `git add` explicite. La clôture met `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **Les GPU sont exclusivement réservés à Drave** ; les **professeurs** passent par l'**API
+    DeepSeek** (`tools/llm/enseignant.py`), jamais par un serveur local (`llama-server`,
+    `ollama`). Garde-fous : `hauru-gpu-guard` (timer 30 s), `porte-ressources` (contrôle GPU).
+    → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+
+12. **Deux usages de DeepSeek, deux coûts** : **DSH (l'agent)** est un client API, facturé au
+    tour et **au plein tarif la nuit** ; le **professeur** (`tools/llm/`) est l'autre. Fenêtre
+    **remisée 11:30 → 19:30**, **pleine** le reste : le **travail lourd** en remisée, le **local**
+    en pleine **et l'agent au minimum** ; **deux files**. Outil : `tools/cout_api.py`. →
+    [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
+
+## 3. Routage : lire le document de sa tâche, pas les autres
+
+| si la tâche est… | lire |
+|---|---|
+| comprendre la **vision** (les flots, les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
+| la **roadmap** (A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la lecture rapide** et son backlog | [`docs/theorie/lecture-rapide.md`](docs/theorie/lecture-rapide.md) · [`docs/pilotage/backlog/index.md`](docs/pilotage/backlog/index.md) |
+| comprendre la mission et les priorités | [`docs/methode/mission.md`](docs/methode/mission.md) |
+| écrire un résultat (fiche, JSON, commit, journal) | [`docs/methode/resultats.md`](docs/methode/resultats.md) |
+| ranger un fichier, revue de documentation, synthèse | [`docs/methode/rangement.md`](docs/methode/rangement.md) |
+| **charger le contexte** | [`docs/methode/contexte.md`](docs/methode/contexte.md) |
+| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+| **rapporter à l'humain, un round** | [`docs/methode/relations-humaines.md`](docs/methode/relations-humaines.md) |
+| **dessiner un schéma** | [`docs/methode/illustrations.md`](docs/methode/illustrations.md) |
+| lancer ou lire les portes | [`docs/methode/portes.md`](docs/methode/portes.md) |
+| étudier Panini/Nipada, la généalogie | [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md) |
+| concevoir un test d'entrée/sortie, corriger | [`docs/methode/miroir.md`](docs/methode/miroir.md) |
+| planifier une campagne, le matériel | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+| **le protocole sémantique** (rejouer, convergence, sens → texte, raisonnement gelé) | [`docs/theorie/protocole-semantique.md`](docs/theorie/protocole-semantique.md) |
+| **l'état courant** (synthèse + chantiers + questions) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
+| le **vocabulaire** (couche vs étage, termes du dépôt) | [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md) |
+| **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
+| la carte de la documentation | [`docs/README.md`](docs/README.md) |
+
+> **Chargement facultatif.** Les documents de cette table, `en-cours`, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le fichier de tâche suffit. Charger « pour être
+> complet » coûte et périme.
+
+> **Le contexte est un budget.** Par défaut : `AGENTS.md` + `en-cours` + **un** document de tâche
+> ([`docs/methode/contexte.md`](docs/methode/contexte.md) ; vérifier `tools/taille_documents.py`).
+
+## 4. Le minimum avant de conclure
+
+- l'état est à jour dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) (synthèse, chantiers, questions en attente) ;
+- la **roadmap** est à jour : le chantier fini y est marqué, le suivant est désigné ;
+- la fiche est dans `reports/`, le récit dans `journal/`, le commit porte le chiffre ;
+- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+- la revue de documentation passe, et les liens résolvent.
+- le budget de contexte est vérifié : `python3 tools/taille_documents.py`.
+- l'état est court et reprenable : `tools/verifie_en_cours.py` ; journal : `tools/verifie_journal.py`.
+- les schémas sont des SVG valides et référencés : `tools/verifier_schemas.py`.
+
+</system-reminder>
+
+### 🤖 Assistant
+
+⏵ Dernier resserrage de la règle 12 (budget AGENTS 1 200 mots)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('AGENTS.md'); t=p.read_text()\nold=\"\"\"12. **Deux usages de DeepSeek, deux coûts** : **DSH (l'agent)** est un client API, facturé au\n    tour et **au plein tarif la nuit** ; le **pr … [930 caractères tronqués]`
+
+  ```
+T0 max : 3874 mots (budget 4 000)
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+### 👤 Utilisateur
+
+<system-reminder>
+Updated instructions from: AGENTS.md
+
+This file changed after it was loaded. Use the following content instead of the previously loaded instructions from this file.
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants.** Dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; ne pas les recopier ici.
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. Le détail n'est pas ici : il est dans [`docs/methode/`](docs/methode/)
+> (tableau § 3). L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+> [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+
+## 1. La vision (l'essentiel)
+
+**Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. Construire le moteur et modèle optimisé qui rend cette structure observable, décomposable, répartissable et rejouable permet d'atteindre de nouveaux sommets. L'approche par **bus d'événements** rend chaque bloc fonctionnel optimisable, comparable et substituable (neuronal là où l'intuition aide, computationnel là où la fiabilité prime).
+
+Né du besoin de faire tourner des modèles **de types différents** sur des machines **limitées**, de les
+**combiner**, de les **décomposer** en couches et grappes exécutables par du matériel divers, voire **distribué
+en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejouer** des événements.
+
+
+## 2. Les règles non négociables
+
+1. **Rangement** : `docs/` = état, vision, concepts (ce qui reste vrai quand les chiffres changent) ; `reports/` =
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat qui traîne dans
+   `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+   rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R…). *Sans contrôle négatif, ce n'est pas un
+   résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; le registre est dans `$JOURNAUX/registre.txt` (affiché au
+   lancement) et le verdict se lit par `awk '$2 != 0'` — **jamais** par les marqueurs ni à travers un tube. Rouges
+   tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   [`docs/methode/portes.md`](docs/methode/portes.md)
+4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
+   `tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. Leur avertissement :
+   la surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
+6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
+   la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
+7. **La roadmap** ([`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md)) : chaque chantier a une **prochaine action** ; l'ordre est la **valeur** et les **dépendances**, jamais une date. Un chantier est **fini** quand il est
+   mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
+8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
+   — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+9. **Les illustrations sont des SVG.** Aucun **ASCII art** dans un bloc de code. Un schéma est un
+   **`.svg`** — direct, ou généré par **docwatch** depuis `.mmd`/`.puml` (l'image pointe vers
+   `<source>.svg`) — avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+   `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
+   → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. Les tâches
+    indépendantes : **sous-agents** (2–4), sans toucher `en-cours`/`roadmap`/`AGENTS` ; ils
+    rendent un **diff**. **État** : une session écrit `en-cours` à la fois ; aucun fait
+    sans sa ligne (hook `verifie_etat_a_jour.py`). Git : `git add` explicite. La clôture met `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **Les GPU sont exclusivement réservés à Drave** ; les **professeurs** passent par l'**API
+    DeepSeek** (`tools/llm/enseignant.py`), jamais par un serveur local (`llama-server`,
+    `ollama`). Garde-fous : `hauru-gpu-guard` (timer 30 s), `porte-ressources` (contrôle GPU).
+    → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+
+12. **Deux usages de DeepSeek, deux coûts** : **DSH (l'agent)** est un client API, **au plein
+    tarif la nuit** ; le **professeur** (`tools/llm/`) est l'autre. Fenêtre **remisée 11:30 →
+    19:30**, **pleine** le reste : le **travail lourd** en remisée, le **local** en pleine **et
+    l'agent au minimum** ; **deux files**. `tools/cout_api.py`. →
+    [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
+
+## 3. Routage : lire le document de sa tâche, pas les autres
+
+| si la tâche est… | lire |
+|---|---|
+| comprendre la **vision** (les flots, les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
+| la **roadmap** (A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la lecture rapide** et son backlog | [`docs/theorie/lecture-rapide.md`](docs/theorie/lecture-rapide.md) · [`docs/pilotage/backlog/index.md`](docs/pilotage/backlog/index.md) |
+| comprendre la mission et les priorités | [`docs/methode/mission.md`](docs/methode/mission.md) |
+| écrire un résultat (fiche, JSON, commit, journal) | [`docs/methode/resultats.md`](docs/methode/resultats.md) |
+| ranger un fichier, revue de documentation, synthèse | [`docs/methode/rangement.md`](docs/methode/rangement.md) |
+| **charger le contexte** | [`docs/methode/contexte.md`](docs/methode/contexte.md) |
+| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+| **rapporter à l'humain, un round** | [`docs/methode/relations-humaines.md`](docs/methode/relations-humaines.md) |
+| **dessiner un schéma** | [`docs/methode/illustrations.md`](docs/methode/illustrations.md) |
+| lancer ou lire les portes | [`docs/methode/portes.md`](docs/methode/portes.md) |
+| étudier Panini/Nipada, la généalogie | [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md) |
+| concevoir un test d'entrée/sortie, corriger | [`docs/methode/miroir.md`](docs/methode/miroir.md) |
+| planifier une campagne, le matériel | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+| **le protocole sémantique** (rejouer, convergence, sens → texte, raisonnement gelé) | [`docs/theorie/protocole-semantique.md`](docs/theorie/protocole-semantique.md) |
+| **l'état courant** (synthèse + chantiers + questions) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
+| le **vocabulaire** (couche vs étage, termes du dépôt) | [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md) |
+| **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
+| la carte de la documentation | [`docs/README.md`](docs/README.md) |
+
+> **Chargement facultatif.** Les documents de cette table, `en-cours`, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le fichier de tâche suffit. Charger « pour être
+> complet » coûte et périme.
+
+> **Le contexte est un budget.** Par défaut : `AGENTS.md` + `en-cours` + **un** document de tâche
+> ([`docs/methode/contexte.md`](docs/methode/contexte.md) ; vérifier `tools/taille_documents.py`).
+
+## 4. Le minimum avant de conclure
+
+- l'état est à jour dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) (synthèse, chantiers, questions en attente) ;
+- la **roadmap** est à jour : le chantier fini y est marqué, le suivant est désigné ;
+- la fiche est dans `reports/`, le récit dans `journal/`, le commit porte le chiffre ;
+- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+- la revue de documentation passe, et les liens résolvent.
+- le budget de contexte est vérifié : `python3 tools/taille_documents.py`.
+- l'état est court et reprenable : `tools/verifie_en_cours.py` ; journal : `tools/verifie_journal.py`.
+- les schémas sont des SVG valides et référencés : `tools/verifier_schemas.py`.
+
+</system-reminder>
+
+### 🤖 Assistant
+
+⏵ Contrôles finaux avant le commit du coût
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M %Z'; python3 tools/verifie_en_cours.py; echo \"e=$?\"; python3 tools/sessions.py --check --strict; echo \"s=$?\"; python3 tools/audit_sessions.py --verifier | tail -1; python3 tools/revue_documentation.py 2>&1 | tail -2; … [146 caractères tronqués]`
+
+  ```
+10:15 EST
+  en-cours · 1504 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+e=0
+  ✅ plans cohérents
+s=0
+  ✅ chaque mandat ouvert est dans en-cours ; chaque session d'en-cours a un plan
+  revue de documentation · 836 fiche(s) · 1150 JSON · 131 doc(s) · 91 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  état · dernier fait d916d591 · dernier état d916d591
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ Alignement de l'heure et commit du résultat coût
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text().replace('10 h 20 HNE','10 h 15 HNE'); p.write_text(t)\np=pathlib.Path('journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md'); t= … [493 caractères tronqués]`
+
+  ```
+times ok
+10
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/rapport-cout-deux-usages.md'); t=p.read_text().replace('§ 61','ligne 61'); p.write_text(t)\nPY\ngit add reports/rapport-cout-deux-usages.md && git commit -m \"COÛT — L'AGENT D … [953 caractères tronqués]`
+
+  ```
+started background job bash-151
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit (hook d'archivage)
+
+- **job_output** `{"job_id": "bash-151", "timeout_ms": 600000, "wait": true}`

@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **832 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **833 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -169,6 +169,7 @@
 | [rapport-couche-int8.md](rapport-couche-int8.md) | A7.7 — int8 sur le hidden : le volume baisse, la fidélité casse |
 | [rapport-courbe-r1-r3.md](rapport-courbe-r1-r3.md) | La courbe 3 000 → 53 000 pas : la PPL baisse encore, l'échantillonnage repart au 5e tour, le greedy reste cassé |
 | [rapport-cout-chunker.md](rapport-cout-chunker.md) | Coût des règles d'attachement du chunker — O(n²) réel, cache ×12 à 160 tokens |
+| [rapport-cout-deux-usages.md](rapport-cout-deux-usages.md) | Le coût des deux usages de DeepSeek — l'agent coûte 1 005× le professeur |
 | [rapport-cpu-aer.md](rapport-cpu-aer.md) | Drave — l'architecture « push » (AER) sur CPU |
 | [rapport-croisement-push-pull.md](rapport-croisement-push-pull.md) | Croisement push / pull — quand l'architecture événementielle est-elle justifiée ? |
 | [rapport-cycle-c2.md](rapport-cycle-c2.md) | C2 — le cycle à deux régions : exact au premier pas, **divergent** ensuite (14,65 → 2 988 en 4 pas) |

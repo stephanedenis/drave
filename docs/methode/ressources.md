@@ -54,6 +54,10 @@ le langage (traduction, jugements, génération, évaluation) passe par l'API **
 
 - **DeepSeek** : professeur et juge ; ses sorties peuvent servir à **distiller** `route` (licence
   explicitement autorisée). Aucun Qwen 3B/7B/14B/32B n'est chargé pour le langage.
+- **Deux usages de l'API, deux coûts** : **DSH (l'agent)** est lui aussi un client DeepSeek —
+  chaque tour est facturé, et la nuit au plein tarif ; le **professeur** (`tools/llm/`) est
+  l'autre. Le local ne couvre que les outils : il ne rend pas l'agent gratuit. Mesure et règle :
+  [`plans-tarif.md`](../pilotage/plans-tarif.md).
 - **GPU** : `entrainer_moteur.py` (CUDA), `drave-core`, les portes blanches ; 16 Go par carte,
   NVLink.
 - **CPU** : `tools/jeux` (RSN, 71 langues, règles, recherche, maîtres), les portes, les mesures

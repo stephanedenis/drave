@@ -7,25 +7,27 @@
 | Identifiant | `a9775987-49a7-4c03-82b1-375e8f0c5e03` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:31 |
-| Durée | 0.3 h |
-| Tours | 1 |
-| Messages | 94 |
-| Appels d'outils | 130 |
-| Fichiers touchés | 10 |
-| Commandes | 93 |
+| Durée | 0.7 h |
+| Tours | 2 |
+| Messages | 153 |
+| Appels d'outils | 201 |
+| Fichiers touchés | 12 |
+| Commandes | 151 |
 | Sous-agents | 0 |
-| Commits | 1 |
+| Commits | 2 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
 
 **Tour 1** — étudie toutes les sessions de ce workspace pouressayer d'en clore le plus
 
+**Tour 2** — la consommation de nuit (à tarif élevé) doit être optimisée d'avantage. Il semble y avoir une confusion entre Utiliser DeepSeek dans dsh et comme professeur. Ces 2 usages doivent être considérés dans l'optimisations des couts des tâches
+
 ## 2. Déroulé, étape par étape
 
 ### Tour 1 — étudie toutes les sessions de ce workspace pouressayer d'en clore le plus
 
-*130 appels d'outils.* Actions notables :
+*138 appels d'outils.* Actions notables :
 
 - bash — List workspace root and git state
 - bash — Look for session storage directories
@@ -41,11 +43,69 @@
 - bash — Count plans and reports
 - bash — Check date, branch and working tree diff
 - bash — Read plans of paused hub/OCR sessions
-- … et 108 autres
+- … et 116 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit et de son hook d'archivage
+⏵ Bilan de la clôture
+
+J'ai audité **tout `journal/sessions/`** : **241 dossiers**, dont **15 mandats** (14 `terminé`, 1 ouvert) et **225 sessions sans mandat**. Cinq mandats étaient encore ouverts — **les cinq sont clos**, avec preuve committée.
+
+\## Les cinq clôtures
+
+| mandat | ce qui le ferme | reste |
+|---|---|---|
+| **S** `29ad180d` | le « 8 restants » était **faux** : 9/9 paragraphes, 19/19 verdicts ; `s/v7` fusionnée ; dernier travail `6ee4fd41` (20/11) | J4 (humain) |
+| **Pensée** `e181ce02` | objectif final atteint : **V3**, 86/82/4 → 84/2, tag `exploitable-2026-11-16` ; le 150 M attendu est fait et mesuré | J4, `auto`, T132/T133 |
+| **D** `aeafe951` | l'intégration attendue est là : `3e736901` (fiche liée, compteurs 624, ligne D close) | re-split 8 Ko (autre ligne) |
+| **Hub 04/11** `1e7ef596` | état `59329788`, mandats `0582a6e1`, passe **finie** : 83 portes, 79 vertes, 4 rouges catégorisées (`14d2ac7d`) | runs N2 portés par `0733c5bb` |
+| **Hub 02/11** `536cd5d6` | relais pris par `1e7ef596` le 04/11 08:55 | aucun |
+
+**3 écarts d'état** ont été corrigés : `1e7ef596`, `536cd5d6` et `aeafe951` étaient `en pause` **hors** de `en-cours` — des plans qui survivaient à leur session.
+
+\## Ce qui reste (et n'est pas un mandat)
+
+- **J4** — adjudication humaine de l'or de rôles (second annotateur **0,71**) ;
+- la décision **`auto`** du tagger (humaine, prototype **30/30**) ;
+- **T132/T133** — 2/5, B13 ; et le **gold de pensée**.
+
+Ils restent dans `docs/pilotage/en-cours.md` et la roadmap — pas dans un plan mort.
+
+\## Contrôle et livrables
+
+- **Contrôle négatif** : `tools/audit_sessions.py --verifier` trouvait **3** mandats ouverts hors état **avant**, **0 après** ; `--autotest` vérifie les trois refus (mandat hors état, session fantôme, mandat déclaré accepté).
+- **Fiche** : `reports/rapport-cloture-sessions.md` ; **inventaire** : `reports/cloture-sessions.json` ; **outil rejouable** : `tools/audit_sessions.py`.
+- **Commit** : `d916d591` — *5 mandats ouverts sur 5 clos ; 241 dossiers audités, 3 écarts corrigés, zéro abandonné*.
+- **Portes vertes** : `porte-sessions`, `verifie_en_cours` (1354 mots, 1 session), `sessions --check --strict`, `audit --verifier`, `revue_documentation` (835 fiches / 1149 JSON / 131 docs / 91 portes), `verifie_journal` (241 sessions), `taille_documents`, `verifie_etat_a_jour --head`. Arbre propre.
+
+\## Deux limites nommées
+
+1. **Le rapport ne vaut pas clôture** : l'archivage est automatique à chaque commit — les 241 dossiers ont un 
+… [541 caractères tronqués]
+
+### Tour 2 — la consommation de nuit (à tarif élevé) doit être optimisée d'avantage. Il semble y avoir une confusion entre Utiliser D … [116 caractères tronqués]
+
+*63 appels d'outils.* Actions notables :
+
+- bash — Read pricing plan document
+- bash — Find cost-related tools and reports
+- bash — Read cost measurement tools
+- bash — Find DSH vs professor mentions
+- bash — Inspect teacher client and logs
+- bash — Find pricing computation code
+- bash — Inspect DSH trace event schema
+- bash — Show one assistant message event
+- bash — Show step end and delivery events
+- bash — Find unit prices in reports/docs
+- bash — Read tagger cost details
+- bash — Compute one session cost
+- bash — Find teacher logs and cache format
+- bash — Read teacher usage logging and budget policy
+- … et 43 autres
+
+**Synthèse produite :**
+
+⏵ Attente du commit (hook d'archivage)
 
 ## 3. Travail accompli
 
@@ -54,7 +114,7 @@
 | Fichier | Écritures | Éditions |
 |---|---|---|
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/audit_sessions.py` | 1 | 1 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md` | 3 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/aeafe951-9c3d-4bb5-8af7-0246a4f3d51d/plan.md` | 0 | 4 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/536cd5d6-94ac-4057-8fe9-11709a4587c7/plan.md` | 0 | 3 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/1e7ef596-93e6-45f1-b7f2-2940044b6e3a/plan.md` | 0 | 3 |
@@ -63,6 +123,8 @@
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-cloture-sessions.md` | 1 | 3 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 0 | 6 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-22/README.md` | 0 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/cout_api.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-cout-deux-usages.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -106,7 +168,7 @@
 - **T1** Inspect en-cours format without long session
 - **T1** Read results protocol
 - **T1** Read continuity intro and filing rules
-- … et 53 autres
+- … et 111 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -241,4 +303,5 @@
 ## 6. Commits
 
 - SESSIONS — 5 MANDATS OUVERTS SUR 5 CLOS (4 EN PAUSE + S ACTIF) ; 241 DOSSIERS AUDITÉS, 3 ÉCARTS D'ÉTAT CORRIGÉS, ZÉRO ABANDONNÉ" -m "L'audit (tools/audit_sessio
+- COÛT — L'AGENT DSH COÛTE 1 005× LE PROFESSEUR (149,03 \$ CONTRE 0,148 \$ SUR 54 JOURS) ; 60 % AU PLEIN TARIF, 56 % EN LECTURE DE CACHE — LA NUIT N'EST PAS « ZÉR
 
