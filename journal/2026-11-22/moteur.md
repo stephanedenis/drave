@@ -13,7 +13,7 @@
 ## Sessions actives ce jour
 
 - `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Clôturer les sessions du workspace (début 2026-11-22 09:31, 4.3 h) → [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md)
-- `be8f61ed-3c24-4e20-9373-1cb30f8605f6` — Ternary-Bonsai-2-27B comme candidat pour Drave (début 2026-11-22 09:43, 7.4 h) → [rapport](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md) · [digest](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md)
+- `be8f61ed-3c24-4e20-9373-1cb30f8605f6` — Ternary-Bonsai-2-27B comme candidat pour Drave (début 2026-11-22 09:43, 8.3 h) → [rapport](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md) · [digest](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md)
 - `e181ce02-cd50-488a-a6be-e84b79d40dcc` — Documentation Drave avec diagrammes et implémentation (début 2026-10-31 17:40, 516.9 h) → [rapport](../sessions/e181ce02-cd50-488a-a6be-e84b79d40dcc/rapport.md) · [digest](../sessions/e181ce02-cd50-488a-a6be-e84b79d40dcc/digest.md)
 
 ## Mesures et rapports touchés
@@ -55,4 +55,21 @@ corrélée** (r = +0,009 avec la couche 31). La rotation du format ternaire apla
 
 Conclusion : le sens se lit dans les listes, il ne compacte pas les poids. Deux usages à séparer — l'index sémantique
 pour l'observabilité, la compaction pour les octets, et elle est bornée ailleurs (seuil ternaire).
+
+### 18 h 45 — A5 : ce que vaut un ordre « signifiant »
+
+Dernière question du cycle : réorganiser les adresses pour optimiser les listes. Coût mesuré par l'entropie des écarts
+(codage optimal) sur `up_proj` L31 : à toutes les densités de masque (1 % à 60 %), le codage par écarts est **au
+plancher d'entropie à 0,3 % près**, et l'ordre par norme de colonne (les canaux massifs d'abord) est celui qui
+l'atteint — gain **−0,1 à −1,9 %**. Sur les listes efférentes de la tête, l'ordre des jetons déduit de leurs trois
+afférences dominantes donne **−2,4 %** (688 → 677 bits).
+
+Au passage, une correction : ma première mesure annonçait 12-14 % avec `Σ log₂(écart)`, qui **sous-estime** la longueur
+du code. Le vrai gain d'un ordre signifiant est de **0 à 2,5 %**.
+
+Le levier n'est donc pas l'ordre, c'est la **représentation** : à 40 % de densité, un masque à écarts (4 975 bits) +
+les signes (2 048) + les échelles (640) = **7 663 bits** contre **8 756** pour le ternaire dense, soit **−12,5 % à
+erreur de reconstruction égale** (0,4622 contre 0,4585).
+
+Trois commits pour ce cycle : `99a5a436` (les deux axes), `a2c18ef8` (l'état), et celui-ci.
 <!-- /notes -->

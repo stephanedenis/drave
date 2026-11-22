@@ -7,14 +7,14 @@
 | Identifiant | `be8f61ed-3c24-4e20-9373-1cb30f8605f6` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:43 |
-| Durée | 7.4 h |
-| Tours | 13 |
-| Messages | 218 |
-| Appels d'outils | 212 |
+| Durée | 8.3 h |
+| Tours | 14 |
+| Messages | 229 |
+| Appels d'outils | 221 |
 | Fichiers touchés | 6 |
-| Commandes | 165 |
+| Commandes | 173 |
 | Sous-agents | 0 |
-| Commits | 8 |
+| Commits | 9 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -44,6 +44,8 @@
 **Tour 12** — l'idée est justement de remplacer les indices actuels (qui n'ont pas de sens puisque ensemencés aléatoirement, donc sans lien avec les données qu'ils portent) par des indices dont la séquence aurait plus de sens. On doit donc faire les vercteurs relatifs et correler les listes triées par poids afin d'arriver à des matrices multidimentionelles dont les indices ont du sens
 
 **Tour 13** — fais la même approche sur les autres couches. fais l'exercice en liste afférentes et listes efférentes affin de voir aussi les groupements dans tous les axes
+
+**Tour 14** — approfondie les recherche pour identifier des moyens d'optimiser en donnant un sens aux adresses des neuronnes (réorganiser pour optimiser les listes)
 
 ## 2. Déroulé, étape par étape
 
@@ -617,7 +619,59 @@ Elle est **juste pour la lecture, pas pour la compaction**. La liste afférente 
 
 **Synthèse produite :**
 
-⏵ Attente du hook (la puce est encore trop longue)
+⏵ Bilan de l'exercice à deux axes
+
+Fait, commité (`99a5a436`, `a2c18ef8`), contrôles verts. Le résultat tient en une phrase : **la seule structure franche est précoce, efférente et dans la voie de la valeur** — les autres axes et les autres couches sont plats.
+
+\## Le tableau
+
+Listes top-51 dans les deux sens, quatre matrices, quatre couches :
+
+| matrice | axe | hubs | CV des fréquences | présence max | Jaccard | nul |
+|---|---|---:|---:|---:|---:|---:|
+| `attn_qkv` **couche 0** | afférent | 0 | 0,29 | 3,9 % | 0,0051 | 0,0101 |
+| | **efférent** | **40** | **4,46** | **52,0 %** | **0,0587** | **0,0050** |
+| `attn_qkv` couche 32 | afférent | 0 | 0,47 | 4,8 % | 0,0058 | 0,0101 |
+| | efférent | 0 | 0,77 | 7,0 % | 0,0037 | 0,0050 |
+| `q_proj` couche 3 | afférent | 1 | 0,72 | 15,6 % | 0,0082 | 0,0101 |
+| | efférent | 0 | 1,47 | 13,5 % | 0,0064 | 0,0042 |
+| `up_proj` couche 31 (FFN) | afférent | 0 | 0,41 | 4,9 % | 0,0061 | 0,0101 |
+| | efférent | 0 | 0,77 | 3,8 % | 0,0022 | 0,0029 |
+
+L'axe efférent de la couche 0 est à **12× le nul**. Sa géométrie :
+
+- les **40 hubs sont tous dans la plage `v`** (indices ≥ 4 096 = les 48 têtes de valeur), **aucun** dans `q` ni `k` ;
+- ils couvrent **36 des 48 têtes v** ; par tête, un neurone de sortie est alimenté par **31,9 %** des 5 120 entrées (médiane, max 52 %) ;
+- partout ailleurs, **aucun hub** et un Jaccard au niveau du nul — voire en dessous sur l'axe afférent (0,0051 contre 0,0101).
+
+\## Le contrôle qui a corrigé ma première passe
+
+Ma première mesure donnait un groupement par blocs d'entrée (0,0932 dans le bloc contre 0,0577 hors bloc). Avec un échantillonnage propre : blocs de 128 contigus **1,02**, blocs de 128 **aléatoires** 1,09 — c'était un **artefact d'échantillon**, pas une localité. Je l'ai écrit dans la fiche plutôt que de le garder.
+
+\## Ce que ça dit
+
+1. **L'asymétrie est le fait principal** : les destinations sont structurées (40 sorties massivement lues), les origines ne le sont pas. Le « groupement » est dans les neurones de sortie, pas dans les dimensions d'entrée.
+2. **C'est précoce, pas central** : couche 0, la plus proche des jetons — ce qui s'explique (son entrée est le plongement du jeton, pas un mélange contextuel). Le milieu et le FFN sont plats, et la dernière couche l'est aussi sur cet axe (elle n'a que la queue de rang et les outliers de lignes).
+3. **C'est la voie de la valeur uniquement** : `q` et `k` n'ont aucun hub. Dans le GDN, la valeur est ce qui alimente l'état récurrent — les hubs sont don
+… [830 caractères tronqués]
+
+### Tour 14 — approfondie les recherche pour identifier des moyens d'optimiser en donnant un sens aux adresses des neuronnes (réorgani … [30 caractères tronqués]
+
+*9 appels d'outils.* Actions notables :
+
+- bash — Coût des listes selon l'ordre des adresses
+- bash — Coût du masque top-k selon l'ordre
+- bash — Entropie des écarts par densité et par ordre
+- bash — Inspecter les positions du top-51 d'une ligne
+- bash — Coût corrigé par densité et par ordre
+- bash — Coût d'entropie des listes efférentes
+- bash — Étendre fiche et JSON avec le plancher d'entropie
+- bash — Valider et commiter l'optimisation mesurée
+- job_output
+
+**Synthèse produite :**
+
+⏵ Écrire l'optimisation mesurée (et la correction de la métrique)
 
 ## 3. Travail accompli
 
@@ -674,7 +728,7 @@ Elle est **juste pour la lecture, pas pour la compaction**. La liste afférente 
 - **T1** Compiler llama.cpp amont avec gcc-15
 - **T1** Extraire les erreurs de nvcc
 - **T1** Inspecter la déclaration rsqrt de glibc
-- … et 125 autres
+- … et 133 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -830,4 +884,5 @@ Elle est **juste pour la lecture, pas pour la compaction**. La liste afférente 
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY' p='docs/pilotage/en-cours.md'; s=open(p).read() i=s.index('- **A5 — indices sémantiques, 
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY' p='docs/pilotage/en-cours.md'; s=open(p).read() i=s.index('- **A5 — indices sémantiques, 
 - ÉTAT — LA PUCE A5 DES INDICES SÉMANTIQUES RAMENÉE SOUS 80 MOTS : 58 MOTS, LE VERDICT ET LES DEUX LIENS CONSERVÉS" && git log --oneline -1
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY' p='docs/pilotage/en-cours.md'; s=open(p).read() i=s.index('- **A5 — indices sémantiques, 
 

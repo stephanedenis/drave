@@ -5494,3 +5494,182 @@ The command keeps running in the background. You will be notified when it finish
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\np='docs/pilotage/en-cours.md'; s=open(p).read()\ni=s.index('- **A5 — indices sémantiques, 27B**'); j=s.index('\\n',i)\nnew=(\"- **A5 — indices sémantiques, 27B** (22/11) : l'empreinte de sens est **faible mais réell … [789 caractères tronqués]`
+
+  ```
+en-cours · 1642 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 838 fiche(s) · 1152 JSON · 131 doc(s) · 91 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-165]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-165", "timeout_ms": 240000, "wait": true}`
+
+  ```
+a2c18ef8 ÉTAT — LA PUCE A5 DES INDICES SÉMANTIQUES RAMENÉE SOUS 80 MOTS : 58 MOTS, LE VERDICT ET LES DEUX LIENS CONSERVÉS
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan de l'exercice à deux axes
+
+Fait, commité (`99a5a436`, `a2c18ef8`), contrôles verts. Le résultat tient en une phrase : **la seule structure franche est précoce, efférente et dans la voie de la valeur** — les autres axes et les autres couches sont plats.
+
+## Le tableau
+
+Listes top-51 dans les deux sens, quatre matrices, quatre couches :
+
+| matrice | axe | hubs | CV des fréquences | présence max | Jaccard | nul |
+|---|---|---:|---:|---:|---:|---:|
+| `attn_qkv` **couche 0** | afférent | 0 | 0,29 | 3,9 % | 0,0051 | 0,0101 |
+| | **efférent** | **40** | **4,46** | **52,0 %** | **0,0587** | **0,0050** |
+| `attn_qkv` couche 32 | afférent | 0 | 0,47 | 4,8 % | 0,0058 | 0,0101 |
+| | efférent | 0 | 0,77 | 7,0 % | 0,0037 | 0,0050 |
+| `q_proj` couche 3 | afférent | 1 | 0,72 | 15,6 % | 0,0082 | 0,0101 |
+| | efférent | 0 | 1,47 | 13,5 % | 0,0064 | 0,0042 |
+| `up_proj` couche 31 (FFN) | afférent | 0 | 0,41 | 4,9 % | 0,0061 | 0,0101 |
+| | efférent | 0 | 0,77 | 3,8 % | 0,0022 | 0,0029 |
+
+L'axe efférent de la couche 0 est à **12× le nul**. Sa géométrie :
+
+- les **40 hubs sont tous dans la plage `v`** (indices ≥ 4 096 = les 48 têtes de valeur), **aucun** dans `q` ni `k` ;
+- ils couvrent **36 des 48 têtes v** ; par tête, un neurone de sortie est alimenté par **31,9 %** des 5 120 entrées (médiane, max 52 %) ;
+- partout ailleurs, **aucun hub** et un Jaccard au niveau du nul — voire en dessous sur l'axe afférent (0,0051 contre 0,0101).
+
+## Le contrôle qui a corrigé ma première passe
+
+Ma première mesure donnait un groupement par blocs d'entrée (0,0932 dans le bloc contre 0,0577 hors bloc). Avec un échantillonnage propre : blocs de 128 contigus **1,02**, blocs de 128 **aléatoires** 1,09 — c'était un **artefact d'échantillon**, pas une localité. Je l'ai écrit dans la fiche plutôt que de le garder.
+
+## Ce que ça dit
+
+1. **L'asymétrie est le fait principal** : les destinations sont structurées (40 sorties massivement lues), les origines ne le sont pas. Le « groupement » est dans les neurones de sortie, pas dans les dimensions d'entrée.
+2. **C'est précoce, pas central** : couche 0, la plus proche des jetons — ce qui s'explique (son entrée est le plongement du jeton, pas un mélange contextuel). Le milieu et le FFN sont plats, et la dernière couche l'est aussi sur cet axe (elle n'a que la queue de rang et les outliers de lignes).
+3. **C'est la voie de la valeur uniquement** : `q` et `k` n'ont aucun hub. Dans le GDN, la valeur est ce qui alimente l'état récurrent — les hubs sont donc dans le chemin qui écrit l'état.
+4. **Pour Drave** : un régime par matrice, mais simple — à la couche 0, 40 destinations « hub » à lire densément (une par tête v), le reste en queue ; ailleurs, aucun hub à traiter. Ajouté à ce qu'on savait déjà : l'axe afférent est une empreinte de sens faible (12 % de traductions, 4,9 % de morphologie), la compaction reste bornée par la droite 45° et le seuil ternaire (−9 à −13 %).
+
+État : cinq commits sur le chantier A5 cette session (`e0870191` → `a2c18ef8`), fiche et JSON à jour, `verifie_en_cours` et `revue_documentation` verts, dépôt propre, GPU libre. La mesure non écrite qui reste en réserve : la quantification à colonnes normalisées (**−0,4 %** sur `up_proj` L31, **−0,7 %** sur `lm_head`, pour 10 Kio par matrice) — et la suite reste l'écrivain GGUF puis la PPL contre 4,7165.
+
+
+## Tour 14
+
+### 👤 Utilisateur
+
+approfondie les recherche pour identifier des moyens d'optimiser en donnant un sens aux adresses des neuronnes (réorganiser pour optimiser les listes)
+
+### 🤖 Assistant
+
+⏵ Approfondir : le coût réel des listes selon l'ordre des adresses
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 1800 python3 - <<'PY'\nimport sys, numpy as np\nsys.path.insert(0,'src'); from gguf_min import GGUF\ng=GGUF('/home/stephane/IA/modeles/bonsai/Ternary-Bonsai-2-27B-Q2_0.gguf')\nW=np.load('/tmp/sft_cache/lm_head_weight.npy', mm … [2569 caractères tronqués]`
+
+  ```
+coût par liste efférente (51 jetons parmi 248320), en bits :
+  ordre naturel du vocabulaire : 585.8
+  ordre aléatoire              : 599.4
+  ordre 'sémantique' (3 afférences dominantes) : 513.9
+  borne d'un tirage uniforme   : 624.7 (log2(N/k)*k)
+
+coût par liste afférente (51 dims parmi 5120), en bits :
+  ordre naturel   : 309.1
+  ordre aléatoire : 309.8
+  ordre par norme de colonne décroissante : 271.9
+  borne uniforme  : 339.1
+  ```
+
+### 🤖 Assistant
+
+⏵ Le masque top-k : coût réel avec et sans ordre signifiant
+
+- **bash** `{"command": "cd /tmp && timeout 1200 python3 - <<'PY'\nimport numpy as np\nCACHE='/tmp/sft_cache/'\nW=np.load(CACHE+'model_language_model_layers_31_mlp_up_proj_weight.npy', mmap_mode='r')\nn_out,n_in=W.shape; rng=np.random.default_rng(6); lignes=np.sort(rng.choice(n_out,2000,replace=False))\nX=np.ar … [1718 caractères tronqués]`
+
+  ```
+densité    bitmap  entropie H(p)  listes nature  listes par norme  listes aléatoire
+     60%      5120           4971           1647              1637              1647
+     40%      5120           4971           2027              2005              2027
+     25%      5120           4154           1979              1946              1980
+     10%      5120           2401           1388              1350              1389
+
+dans un masque top-40 % : présence des 20 dims les plus gardées = [0.49, 0.488, 0.484, 0.478, 0.476, 0.476, 0.474, 0.474, 0.472, 0.472, 0.472, 0.472, 0.471, 0.47, 0.47, 0.47, 0.469, 0.468, 0.468, 0.468]
+présence médiane de toutes les dims = 0.411 (attendu 0,40)
+  ```
+
+### 🤖 Assistant
+
+⏵ Métrique correcte : entropie des écarts, sur six densités
+
+- **bash** `{"command": "cd /tmp && timeout 1200 python3 - <<'PY'\nimport numpy as np\nX=np.load('/tmp/up31_ech.npy'); n_rows,n_in=X.shape\nCACHE='/tmp/sft_cache/'\nW=np.load(CACHE+'model_language_model_layers_31_mlp_up_proj_weight.npy', mmap_mode='r')\nnormes=np.linalg.norm(np.asarray(W[::20],dtype=np.float32) … [1334 caractères tronqués]`
+
+  ```
+densité   bitmap  H(masque)   naturel   norme  aléatoire  gain norme
+      1%     5120        414       115     113        115       -1.7 %
+      5%     5120       1466       378     375        379       -1.0 %
+     10%     5120       2401       612     608        612       -0.6 %
+     25%     5120       4154      1050    1048       1050       -0.3 %
+     40%     5120       4971      1255    1253       1255       -0.1 %
+     60%     5120       4971      1255    1254       1255       -0.1 %
+
+(le coût « listes » est l'entropie empirique des écarts, codage optimal ; bitmap = 5120 bits)
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérifier : les positions du top-1 % sont-elles groupées ?
+
+- **bash** `{"command": "cd /tmp && timeout 600 python3 - <<'PY'\nimport numpy as np\nX=np.load('/tmp/up31_ech.npy'); row=X[0]\nk=51; pos=np.sort(np.argpartition(-np.abs(row),k-1)[:k])\ng=np.diff(np.concatenate(([-1],pos)))\nprint(\"positions du top-51 (ligne 0) :\", pos[:20].tolist(), \"...\")\nprint(\"écarts  … [376 caractères tronqués]`
+
+  ```
+positions du top-51 (ligne 0) : [244, 464, 716, 878, 973, 1008, 1060, 1064, 1110, 1124, 1159, 1172, 1174, 1338, 1344, 1522, 1622, 1697, 1764, 1917] ...
+écarts : [245, 220, 252, 162, 95, 35, 52, 4, 46, 14, 35, 13, 2, 164, 6, 178, 100, 75, 67, 153]
+moyenne des écarts 91.61 max 329 médiane 65.0
+valeur |w| au top-51 : min 0.02917 max 0.05249
+valeur |w| médiane de la ligne 0.007202
+  ```
+
+### 🤖 Assistant
+
+⏵ Bug de normalisation : recalcul du coût par liste
+
+- **bash** `{"command": "cd /tmp && timeout 1200 python3 - <<'PY'\nimport numpy as np\nX=np.load('/tmp/up31_ech.npy'); n_rows,n_in=X.shape\nW=np.load('/tmp/sft_cache/model_language_model_layers_31_mlp_up_proj_weight.npy', mmap_mode='r')\nnormes=np.linalg.norm(np.asarray(W[::20],dtype=np.float32),axis=0)\nordre= … [1234 caractères tronqués]`
+
+  ```
+densité   bitmap   H(p) N  naturel   norme   aléat.  gain norme  vs log2(N)k
+      1%     5120      414      422     414      422       -1.9 %          628
+      5%     5120     1466     1477    1462     1477       -1.0 %         3154
+     10%     5120     2401     2412    2397     2412       -0.6 %         6309
+     25%     5120     4154     4165    4154     4165       -0.3 %        15772
+     40%     5120     4971     4983    4975     4983       -0.1 %        25235
+     60%     5120     4971     4983    4978     4983       -0.1 %        37853
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérifier le gain efférent avec la métrique d'entropie
+
+- **bash** `{"command": "cd /tmp && timeout 900 python3 - <<'PY'\nimport numpy as np\nTe=np.load('/tmp/sft_cache/lm_eff51.npy')     # 5120 dims x 51 jetons\nT=np.load('/tmp/sft_cache/lm_top51.npy')      # 248320 jetons x 51 dims\nn_tok=T.shape[0]; n_dim=T.shape[1]\nsig=T[:,:3].astype(np.int64); cle=sig[:,0]*(n_ … [1189 caractères tronqués]`
+
+  ```
+listes EFFÉRENTES de la tête (51 jetons parmi 248 320), coût d'entropie par liste :
+  ordre naturel du vocabulaire : 688 bits
+  ordre aléatoire              : 694 bits
+  ordre sémantique (3 afférences dominantes) : 677 bits
+  plancher d'entropie du masque : 698 bits
+  ```
+
+### 🤖 Assistant
+
+⏵ Écrire l'optimisation mesurée (et la correction de la métrique)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\np='reports/rapport-indices-semantiques-27b.md'; s=open(p).read()\nsec = \"\"\"\n### 2.8 Ce que vaut vraiment un ordre « signifiant » : le plancher d'entropie\n\nLe coût d'une liste de positions se mesure proprement  … [3192 caractères tronqués]`
+
+  ```
+fiche étendue
+JSON étendu
+  revue de documentation · 838 fiche(s) · 1152 JSON · 131 doc(s) · 91 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\np='docs/pilotage/en-cours.md'; s=open(p).read()\ni=s.index('- **A5 — indices sémantiques, 27B**'); j=s.index('\\n',i)\nnew=(\"- **A5 — indices sémantiques, 27B** (22/11) : l'empreinte de sens est **faible mais réell … [3526 caractères tronqués]`

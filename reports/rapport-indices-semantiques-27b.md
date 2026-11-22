@@ -141,6 +141,36 @@ proche des jetons), **efférente** (ce sont des sorties qui sont massivement lue
 de la valeur**. Pour Drave, cela veut dire un régime par matrice : à la couche 0, 40 destinations « hub » à lire
 densément (une par tête v), le reste en queue ; ailleurs, pas de hub à traiter.
 
+### 2.8 Ce que vaut vraiment un ordre « signifiant » : le plancher d'entropie
+
+Le coût d'une liste de positions se mesure proprement par l'**entropie des écarts** (codage optimal), et non par
+`Σ log₂(écart)` — cette dernière formule sous-estime le code et m'a d'abord fait croire à un gain de 12-14 %.
+
+`up_proj` couche 31, 2 000 lignes échantillonnées, coût par ligne de 5 120 poids (en bits) :
+
+| densité du masque | bitmap | plancher `N·H(p)` | listes, ordre naturel | listes, **ordre par norme** | listes, ordre aléatoire |
+|---|---:|---:|---:|---:|---:|
+| 1 % | 5 120 | 414 | 422 | **414** | 422 |
+| 5 % | 5 120 | 1 466 | 1 477 | **1 462** | 1 477 |
+| 10 % | 5 120 | 2 401 | 2 412 | **2 397** | 2 412 |
+| 25 % | 5 120 | 4 154 | 4 165 | **4 154** | 4 165 |
+| 40 % | 5 120 | 4 971 | 4 983 | **4 975** | 4 983 |
+| 60 % | 5 120 | 4 971 | 4 983 | **4 978** | 4 983 |
+
+Le codage par écarts est **au plancher d'entropie à 0,3 % près** à toutes les densités, et l'ordre par norme de
+colonne (les canaux massifs d'abord) est celui qui l'atteint : le gain de l'ordre est de **−0,1 à −1,9 %**.
+
+Même résultat sur les listes **efférentes** de la tête (51 jetons parmi 248 320, ordre des jetons déduit de leurs trois
+afférences dominantes) : **688** bits en ordre naturel, **694** au hasard, **677** en ordre sémantique — **−2,4 %**,
+pour un plancher de masque à 698 bits (le code passe sous le plancher binomial parce que la structure des hubs rend le
+masque non i.i.d.).
+
+**Conclusion** : donner du sens aux adresses (hubs d'abord, jetons triés par leur empreinte) fait gagner **0 à 2,5 %**
+sur l'encodage des listes, parce que ces listes sont **déjà à leur plancher**. Le levier n'est pas l'ordre, c'est le
+**choix de représentation** : à 40 % de densité, le masque à écarts (4 975 bits) + les signes (2 048) + les échelles
+(640) coûtent **7 663 bits** contre **8 756** pour le ternaire dense — **−12,5 % à erreur de reconstruction égale**
+(0,4622 contre 0,4585 mesurés plus haut).
+
 ## 3. Le dispositif
 
 - **Modèle de base** : `Qwen/Qwen3.8-27B` bf16, `lm_head` (248 320 × 5 120, 2,5 Go) et `mlp.up_proj` des couches 0,

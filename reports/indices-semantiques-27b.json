@@ -256,6 +256,40 @@
         "verdict": "aucune localite par blocs d'entree ; le 0,0932/0,0577 de la premiere passe etait un artefact d'echantillon"
       },
       "verdict": "structure precoce (couche 0), efferente et dans la voie v ; absente au milieu, dans le FFN et sur l'axe afferent"
+    },
+    "ordre_et_plancher_d_entropie": {
+      "cout_par_liste_up_L31": {
+        "densite_1pct": {
+          "bitmap": 5120,
+          "plancher": 414,
+          "naturel": 422,
+          "norme": 414,
+          "aleatoire": 422
+        },
+        "densite_10pct": {
+          "bitmap": 5120,
+          "plancher": 2401,
+          "naturel": 2412,
+          "norme": 2397,
+          "aleatoire": 2412
+        },
+        "densite_40pct": {
+          "bitmap": 5120,
+          "plancher": 4971,
+          "naturel": 4983,
+          "norme": 4975,
+          "aleatoire": 4983
+        }
+      },
+      "efferent_lm_head": {
+        "naturel": 688,
+        "aleatoire": 694,
+        "semantique": 677,
+        "plancher_masque": 698,
+        "gain_semantique": -0.024
+      },
+      "verdict": "l'ordre signifiant gagne 0 a 2,5 % : les listes sont au plancher d'entropie ; l'ancien 12-14 % venait de la formule somme log2(ecart), qui sous-estime le code",
+      "levier_reel": "representation : masque a ecarts 4975 + signes 2048 + echelles 640 = 7663 bits contre 8756 pour le ternaire dense a 40 % de densite, soit -12,5 % a erreur egale"
     }
   },
   "controles_negatifs": {
