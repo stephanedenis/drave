@@ -1,8 +1,9 @@
 # Indices sémantiques — la liste afférente est une empreinte de sens, mais elle ne compacte rien
 
-> **En une ligne** : la liste des connexions afférentes d'un neurone de sortie, triée par poids, est une
-> **empreinte sémantique** — « Paris » ramène ses traductions (巴黎, Parigi, باريس), « walking » sa famille
-> morphologique — et le recouvrement des listes est **5 à 7×** le hasard pour les paires apparentées. Mais cette
+> **En une ligne** : la liste des connexions afférentes d'un neurone de sortie, triée par poids, porte une
+> **empreinte sémantique faible mais réelle** — 12 % des concepts ont une traduction dans leur top-10 (0 % au
+> hasard) et 4,9 % de rappel morphologique (0 % au hasard) ; le recouvrement des listes est **5 à 7×** le hasard
+> pour les paires apparentées. Mais cette
 > structure est **locale par paire, pas communautaire** (pas de groupes, pas de fenêtre partagée), et elle ne donne
 > **aucun espace d'indices global** : les couches 15-47 partagent leur profil de colonnes (r ≥ 0,90), la tête de
 > sortie est **non corrélée** avec elles (r ≈ 0,00).
@@ -35,6 +36,21 @@ indexées par un espace qui porte du contenu.
 Cinq sondes sur six sont franchement cohérentes : ce sont les **traductions** et la **famille morphologique**. La
 liste afférente, réduite à 51 nombres par neurone, porte donc du sens — et c'est exactement l'objet de Drave (des
 listes, pas des matrices denses).
+
+### 2.1 bis La métrique non biaisée : signal réel mais faible
+
+Les six sondes du § 2.1 ont été choisies après coup parmi les réussites — c'est un biais de sélection qu'il faut
+corriger par une métrique automatique, sur des listes de concepts fixées d'avance :
+
+| test | mesure | contrôle |
+|---|---|---|
+| **traductions** (16 concepts × 2-5 langues) | au moins une traduction dans le top-10 : **2/16 = 12 %** | **0/200** pour un jeton au hasard |
+| **familles morphologiques** (24 bases × 3,4 formes) | rappel@10 : **0,049** | **0,000** (famille d'une autre base) |
+
+Le signal n'est donc pas nul — 12 % contre 0 %, 4,9 % contre 0 — mais il est **faible**, et très inférieur à
+l'impression laissée par les sondes choisies. `Paris`, `music` et `king` réussissent ; `water`, `fire`, `tree`,
+`house`, `city` échouent. Le top-10 est surtout occupé par les **variantes de surface** du même mot (avec ou sans
+espace, capitales, mojibake), pas par les traductions.
 
 ### 2.2 Une structure de canaux massifs
 
@@ -117,8 +133,8 @@ structure.
 
 ## 5. Ce qui pourrait le rendre faux
 
-- **La cohérence sémantique est jugée à l'œil sur six sondes** : il manque une métrique quantitative (100 paires
-  cross-lingues avec vérité terrain).
+- **La cohérence sémantique est faible** (12 % de traductions, 4,9 % de morphologie) et dépend des concepts : un
+  dictionnaire plus large pourrait déplacer les chiffres ; les six sondes du § 2.1 sont un biais de sélection.
 - **L'ordre des jetons** du GGUF est supposé identique à celui des lignes de `lm_head` ; les voisins sémantiques le
   confirment, mais ce n'est pas une preuve indépendante.
 - **Révision du modèle de base** inconnue (fichier ternaire du 04/11, dépôt du 07/11).
@@ -127,7 +143,7 @@ structure.
 
 ## 6. Verdict
 
-**Les indices peuvent recevoir du sens — mais ce sens n'est pas une structure de compaction.** La liste afférente est
+**Les indices peuvent recevoir du sens — mais ce sens est faible, et ce n'est pas une structure de compaction.** La liste afférente est
 une empreinte sémantique (traductions, morphologie) qui organise la **lecture** et l'**observabilité** : on peut
 indexer, retrouver et regrouper les neurones par leur empreinte. Elle ne donne ni communautés disjointes, ni fenêtres
 d'origines partagées, ni espace d'indices global — la tête de sortie a ses propres canaux, non corrélés à ceux du

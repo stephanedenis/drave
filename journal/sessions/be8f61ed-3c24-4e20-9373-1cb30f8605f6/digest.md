@@ -5223,3 +5223,66 @@ Created file
 ⏵ Note au journal et commit du second résultat
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\np='journal/2026-11-22/moteur.md'; s=open(p).read()\nnote = \"\"\"\n### 16 h 20 — A5 : la liste afférente est une empreinte de sens\n\nRetour aux bases : et si les indices, ensemencés au hasard, pouvaient recevoir du … [3531 caractères tronqués]`
+
+  ```
+journal écrit
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-151]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-151", "timeout_ms": 240000, "wait": true}`
+
+  ```
+d6c035fc A5 — LA LISTE AFFÉRENTE EST UNE EMPREINTE DE SENS (« Paris » RAMÈNE SES TRADUCTIONS, « walking » SA MORPHOLOGIE ; JACCARD 0,10-0,21 CONTRE 0,031) MAIS ELLE NE COMPACTE RIEN, ET LA TÊTE N'A PAS LES CANAUX DU CORPS (r ≈ 0,00 CONTRE 0,90-0,97 ENTRE COUCHES)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Métrique quantitative : familles morphologiques et traductions
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 1500 python3 - <<'PY'\nimport sys, numpy as np, unicodedata\nsys.path.insert(0,'src'); from gguf_min import GGUF\ng=GGUF('/home/stephane/IA/modeles/bonsai/Ternary-Bonsai-2-27B-Q2_0.gguf'); toks=g.meta['tokenizer.ggml.tokens'] … [3795 caractères tronqués]`
+
+  ```
+Familles morphologiques : 24 bases, 3.4 formes en moyenne
+  rappel@10 = 0.049  contre contrôle (famille d'une autre base) = 0.000
+
+Traductions : 16 concepts | au moins une traduction dans le top-10 = 2/16 (12%)
+   water    0/3 traductions dans le top-10
+   fire     0/1 traductions dans le top-10
+   king     0/3 traductions dans le top-10
+   sun      0/1 traductions dans le top-10
+   tree     0/1 traductions dans le top-10
+   book     0/2 traductions dans le top-10
+   house    0/2 traductions dans le top-10
+   city     0/2 traductions dans le top-10
+   river    0/1 traductions dans le top-10
+   bread    0/2 traductions dans le top-10
+contrôle : un jeton au hasard ramène une traduction de « water » dans 0/200 cas
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction : les six sondes étaient sélectionnées — la métrique non biaisée
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\np='reports/rapport-indices-semantiques-27b.md'; s=open(p).read()\nsec = \"\"\"\n### 2.1 bis La métrique non biaisée : signal réel mais faible\n\nLes six sondes du § 2.1 ont été choisies après coup parmi les réussite … [2477 caractères tronqués]`
+
+  ```
+fiche corrigée
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json\np='reports/indices-semantiques-27b.json'; d=json.load(open(p))\nd['resultats']['metrique_non_biaisee']={\n \"traductions\":{\"concepts\":16,\"au_moins_une_dans_le_top10\":2,\"taux\":0.12,\"controle_jeto … [2158 caractères tronqués]`
+
+  ```
+JSON corrigé
+état et journal corrigés
+  en-cours · 1662 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · puce > 80 mots : **A5 — indices sémantiques, 27B** (22/11) : la liste afféren
+  revue de documentation · 838 fiche(s) · 1152 JSON · 131 doc(s) · 91 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\np='docs/pilotage/en-cours.md'; s=open(p).read()\ni=s.index('- **A5 — indices sémantiques, 27B**'); j=s.index('\\n',i)\nnew=(\"- **A5 — indices sémantiques, 27B** (22/11) : la liste afférente est une empreinte de sen … [1904 caractères tronqués]`

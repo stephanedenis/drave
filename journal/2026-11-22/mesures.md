@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (12)
+## Commits du jour (13)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -20,17 +20,18 @@
 | 05:25 | `06c912f6` | SYNTHÈSE — LE CLASSEMENT FINAL DES CINQ CHECKPOINTS EST COMPLET : 34 M 0,666 · 100 M 1 Go 0,755/0,763 · 100 M 3,44 Go 0,842 (15 MIN) / 0,854 (2 H 25) ; LE MEILLEUR RAPPORT TEMPS/QUALITÉ EST 15 MINUTES POUR 0,842 | `en-cours.md`, `README.md`, `mesures.md` (+6) |
 | 10:15 | `e50c2cfc` | COÛT — L'AGENT DSH COÛTE 1 005× LE PROFESSEUR (149,03 $ CONTRE 0,148 $ SUR 54 JOURS) ; 60 % AU PLEIN TARIF, 56 % EN LECTURE DE CACHE — LA NUIT N'EST PAS « ZÉRO API » | `AGENTS.md`, `ressources.md`, `en-cours.md` (+19) |
 | 12:37 | `331e2c94` | A5 — LA LOCALITÉ EST NULLE AUSSI SUR LES COUCHES 3, 4, 31 ET 63 : 0,102-0,112 / 0,254-0,266 / 0,505-0,519 CONTRE 0,10 / 0,25 / 0,50 ATTENDU SANS LOCALITÉ ; DÉCILE 0,442-0,472 CONTRE 0,439 GAUSSIEN | `en-cours.md`, `README.md`, `modele.md` (+7) |
+| 16:12 | `d6c035fc` | A5 — LA LISTE AFFÉRENTE EST UNE EMPREINTE DE SENS (« Paris » RAMÈNE SES TRADUCTIONS, « walking » SA MORPHOLOGIE ; JACCARD 0,10-0,21 CONTRE 0,031) MAIS ELLE NE COMPACTE RIEN, ET LA TÊTE N'A PAS LES CANAUX DU CORPS (r ≈ 0,00 CONTRE 0,90-0,97 ENTRE COUCHES) | `en-cours.md`, `README.md`, `attention.md` (+14) |
 
 ## Chiffres du jour
 
-`0,102` · `0,112` · `0,254` · `0,266` · `0,505` · `0,519` · `0,442` · `0,472` · `0,439` · `60 %` · `56 %` · `0,148`
+`0,031` · `0,102` · `0,112` · `0,254` · `0,266` · `0,505` · `0,519` · `0,442` · `0,472` · `0,439` · `60 %` · `56 %`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
 ## Sessions actives ce jour
 
 - `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Clôturer les sessions du workspace (début 2026-11-22 09:31, 4.3 h) → [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md)
-- `be8f61ed-3c24-4e20-9373-1cb30f8605f6` — Ternary-Bonsai-2-27B comme candidat pour Drave (début 2026-11-22 09:43, 6.5 h) → [rapport](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md) · [digest](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md)
+- `be8f61ed-3c24-4e20-9373-1cb30f8605f6` — Ternary-Bonsai-2-27B comme candidat pour Drave (début 2026-11-22 09:43, 6.6 h) → [rapport](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md) · [digest](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md)
 - `e181ce02-cd50-488a-a6be-e84b79d40dcc` — Documentation Drave avec diagrammes et implémentation (début 2026-10-31 17:40, 516.9 h) → [rapport](../sessions/e181ce02-cd50-488a-a6be-e84b79d40dcc/rapport.md) · [digest](../sessions/e181ce02-cd50-488a-a6be-e84b79d40dcc/digest.md)
 
 ## Mesures et rapports touchés
@@ -41,6 +42,7 @@
 - [reports/rapport-banc-612.md](../../reports/rapport-banc-612.md)
 - [reports/rapport-corpus-disponibles.md](../../reports/rapport-corpus-disponibles.md)
 - [reports/rapport-cout-deux-usages.md](../../reports/rapport-cout-deux-usages.md)
+- [reports/rapport-indices-semantiques-27b.md](../../reports/rapport-indices-semantiques-27b.md)
 - [reports/rapport-localite-poids-27b.md](../../reports/rapport-localite-poids-27b.md)
 - [reports/rapport-natif-exploitable.md](../../reports/rapport-natif-exploitable.md)
 - [reports/rapport-nuit-21-22.md](../../reports/rapport-nuit-21-22.md)

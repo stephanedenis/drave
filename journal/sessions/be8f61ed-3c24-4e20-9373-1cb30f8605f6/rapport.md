@@ -7,14 +7,14 @@
 | Identifiant | `be8f61ed-3c24-4e20-9373-1cb30f8605f6` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:43 |
-| Durée | 6.5 h |
+| Durée | 6.6 h |
 | Tours | 12 |
-| Messages | 199 |
-| Appels d'outils | 195 |
+| Messages | 204 |
+| Appels d'outils | 200 |
 | Fichiers touchés | 6 |
-| Commandes | 151 |
+| Commandes | 155 |
 | Sous-agents | 0 |
-| Commits | 5 |
+| Commits | 6 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -549,7 +549,7 @@ La Hadamard a **aplati les canaux massifs** d'un facteur 5,5 en CV — c'est exa
 
 ### Tour 12 — l'idée est justement de remplacer les indices actuels (qui n'ont pas de sens puisque ensemencés aléatoirement, donc sans … [253 caractères tronqués]
 
-*17 appels d'outils.* Actions notables :
+*22 appels d'outils.* Actions notables :
 
 - bash — Spectre des corrélations entre dimensions d'entrée
 - job_output
@@ -565,11 +565,11 @@ La Hadamard a **aplati les canaux massifs** d'un facteur 5,5 en CV — c'est exa
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/indices-semantiques-27b.json`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-indices-semantiques-27b.md`
 - bash — Mettre l'état à jour et vérifier
-- … et 1 autres
+- … et 5 autres
 
 **Synthèse produite :**
 
-⏵ Note au journal et commit du second résultat
+⏵ Correction : les six sondes étaient sélectionnées — la métrique non biaisée
 
 ## 3. Travail accompli
 
@@ -626,7 +626,7 @@ La Hadamard a **aplati les canaux massifs** d'un facteur 5,5 en CV — c'est exa
 - **T1** Compiler llama.cpp amont avec gcc-15
 - **T1** Extraire les erreurs de nvcc
 - **T1** Inspecter la déclaration rsqrt de glibc
-- … et 111 autres
+- … et 115 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -779,4 +779,5 @@ La Hadamard a **aplati les canaux massifs** d'un facteur 5,5 en CV — c'est exa
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY' p='docs/pilotage/en-cours.md' s=open(p).read() old="la fenêtre d'origines suit la **droit
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY' p='docs/pilotage/en-cours.md'; s=open(p).read() import re i=s.index('- **A5 — localité de
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY' p='journal/2026-11-22/moteur.md'; s=open(p).read() note = """ ### 16 h 20 — A5 : la liste
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY' p='docs/pilotage/en-cours.md'; s=open(p).read() i=s.index('- **A5 — indices sémantiques, 
 

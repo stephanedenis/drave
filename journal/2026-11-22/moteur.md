@@ -13,7 +13,7 @@
 ## Sessions actives ce jour
 
 - `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Clôturer les sessions du workspace (début 2026-11-22 09:31, 4.3 h) → [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md)
-- `be8f61ed-3c24-4e20-9373-1cb30f8605f6` — Ternary-Bonsai-2-27B comme candidat pour Drave (début 2026-11-22 09:43, 6.5 h) → [rapport](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md) · [digest](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md)
+- `be8f61ed-3c24-4e20-9373-1cb30f8605f6` — Ternary-Bonsai-2-27B comme candidat pour Drave (début 2026-11-22 09:43, 6.6 h) → [rapport](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md) · [digest](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md)
 - `e181ce02-cd50-488a-a6be-e84b79d40dcc` — Documentation Drave avec diagrammes et implémentation (début 2026-10-31 17:40, 516.9 h) → [rapport](../sessions/e181ce02-cd50-488a-a6be-e84b79d40dcc/rapport.md) · [digest](../sessions/e181ce02-cd50-488a-a6be-e84b79d40dcc/digest.md)
 
 ## Mesures et rapports touchés
@@ -44,7 +44,7 @@ Prochaine action : écrivain GGUF puis **PPL** contre **4,7165 ± 0,177**.
 Retour aux bases : et si les indices, ensemencés au hasard, pouvaient recevoir du sens ? Pour chaque neurone de sortie
 de `lm_head`, la liste de ses connexions afférentes triées par |w| — puis le Jaccard entre listes. « Paris » ramène
 Paris, paris, **巴黎**, PARIS, **Parigi**, **باريس** ; « walking » ramène walked, walks, Walk ; « music » ramène **音樂**,
-**音乐**, **음악**. Cinq sondes sur six : traductions et morphologie. La liste de 51 nombres porte donc du sens.
+**音乐**, **음악**. Sur six sondes choisies, cinq répondent — mais ce choix est un biais : la métrique automatique (16 concepts × 2-5 langues, 24 familles morphologiques) donne **12 %** de traductions dans le top-10 contre 0 % au hasard et **4,9 %** de rappel morphologique contre 0. Le signal est réel, il est faible, et la liste de 51 nombres porte surtout les variantes de surface du même mot.
 
 Mais la structure s'arrête là : au seuil 0,12, les composantes connexes donnent une **composante géante de 878**
 jetons (bourrage, mojibake, mots sans lien) — la similarité **chaîne** au lieu de **grouper** — et une paire

@@ -16,41 +16,137 @@
   },
   "resultats": {
     "semantique_des_listes": {
-      "ĠParis": ["Paris 0.15", "Ġparis 0.11", "巴黎 0.11", "ĠPARIS 0.10", "ĠParigi 0.06", "باريس 0.06"],
-      "Ġwalking": ["ĠWalking 0.19", "Ġwalked 0.13", "walking 0.12", "Walking 0.12", "ĠWalk 0.07", "Ġwalks 0.07"],
-      "Ġmusic": ["music 0.21", "音樂 0.15", "音乐 0.15", "ĠMusic 0.15", "Music 0.13", "음악 0.12"],
-      "Ġking": ["ĠKing 0.15", "King 0.11", "king 0.09", "Ġkings 0.07", "Ġkitten 0.06"],
-      "ĠFrance": ["France 0.17", "Ġfrance 0.07", "ĠFrankreich 0.07"],
-      "Ġoxygen": ["ĠOxygen 0.17", "氧气 0.16"],
-      "verdict": "les listes top-51 portent la famille morphologique ET les traductions ; 5 sondes sur 6 sont coherentes, France la plus faible"
+      "ĠParis": [
+        "Paris 0.15",
+        "Ġparis 0.11",
+        "巴黎 0.11",
+        "ĠPARIS 0.10",
+        "ĠParigi 0.06",
+        "باريس 0.06"
+      ],
+      "Ġwalking": [
+        "ĠWalking 0.19",
+        "Ġwalked 0.13",
+        "walking 0.12",
+        "Walking 0.12",
+        "ĠWalk 0.07",
+        "Ġwalks 0.07"
+      ],
+      "Ġmusic": [
+        "music 0.21",
+        "音樂 0.15",
+        "音乐 0.15",
+        "ĠMusic 0.15",
+        "Music 0.13",
+        "음악 0.12"
+      ],
+      "Ġking": [
+        "ĠKing 0.15",
+        "King 0.11",
+        "king 0.09",
+        "Ġkings 0.07",
+        "Ġkitten 0.06"
+      ],
+      "ĠFrance": [
+        "France 0.17",
+        "Ġfrance 0.07",
+        "ĠFrankreich 0.07"
+      ],
+      "Ġoxygen": [
+        "ĠOxygen 0.17",
+        "氧气 0.16"
+      ],
+      "verdict": "sondes choisies apres coup : voir metrique_non_biaisee pour le chiffre non biaise"
     },
-    "jaccard": {"moyenne_hors_diagonale": 0.0310, "nul_uniforme": 0.0101, "p99": 0.109, "max": 0.821,
-                "paires_semantiques": [0.10, 0.21]},
+    "jaccard": {
+      "moyenne_hors_diagonale": 0.031,
+      "nul_uniforme": 0.0101,
+      "p99": 0.109,
+      "max": 0.821,
+      "paires_semantiques": [
+        0.1,
+        0.21
+      ]
+    },
     "structure_des_hubs": {
       "hubs_presents_dans_plus_de_15_pct_des_listes": 18,
-      "liste_des_hubs": [56, 220, 505, 663, 1236, 2205, 2560, 2823, 3090, 3091, 3219, 3994, 4316, 4528, 4534, 4832, 4908, 5094],
-      "dim_la_plus_afferente": {"dim": 3994, "presence": 0.79, "norme_de_colonne_sur_mediane": 4.8},
+      "liste_des_hubs": [
+        56,
+        220,
+        505,
+        663,
+        1236,
+        2205,
+        2560,
+        2823,
+        3090,
+        3091,
+        3219,
+        3994,
+        4316,
+        4528,
+        4534,
+        4832,
+        4908,
+        5094
+      ],
+      "dim_la_plus_afferente": {
+        "dim": 3994,
+        "presence": 0.79,
+        "norme_de_colonne_sur_mediane": 4.8
+      },
       "correlation_presence_norme": 0.937,
       "dims_lues_par_moins_de_5_pct": 5067,
-      "hubs_par_jeton": {"mediane": 6, "moyenne": 5.9, "max": 18},
+      "hubs_par_jeton": {
+        "mediane": 6,
+        "moyenne": 5.9,
+        "max": 18
+      },
       "signatures_de_hubs_distinctes": 47051,
       "plus_grande_signature": 16976
     },
     "spectre_des_colonnes": {
-      "echantillon": 50000, "bord_marchenko_pastur": 4.0,
-      "valeurs_propres": {"1": 40.42, "2": 12.82, "3": 9.19, "10": 4.881, "100": 2.307},
+      "echantillon": 50000,
+      "bord_marchenko_pastur": 4.0,
+      "valeurs_propres": {
+        "1": 40.42,
+        "2": 12.82,
+        "3": 9.19,
+        "10": 4.881,
+        "100": 2.307
+      },
       "au_dessus_du_bord": 15,
-      "part_de_la_trace": {"3_premieres": 0.012, "10_premieres": 0.020},
+      "part_de_la_trace": {
+        "3_premieres": 0.012,
+        "10_premieres": 0.02
+      },
       "verdict": "15 axes significatifs mais 2 % de la variance : structure reelle et faible"
     },
     "coherence_entre_couches": {
-      "correlations_des_profils_de_colonnes": {"0_vs_31": 0.411, "15_vs_31": 0.900, "23_vs_39": 0.961, "31_vs_47": 0.972,
-        "0_vs_63": 0.160, "47_vs_63": 0.394, "15_vs_tete": -0.094, "31_vs_tete": 0.009, "0_vs_tete": -0.188},
+      "correlations_des_profils_de_colonnes": {
+        "0_vs_31": 0.411,
+        "15_vs_31": 0.9,
+        "23_vs_39": 0.961,
+        "31_vs_47": 0.972,
+        "0_vs_63": 0.16,
+        "47_vs_63": 0.394,
+        "15_vs_tete": -0.094,
+        "31_vs_tete": 0.009,
+        "0_vs_tete": -0.188
+      },
       "verdict": "les couches 15-47 partagent leur profil (r >= 0.90) ; la tete de sortie est non correlee avec elles (r ~ 0) : pas d'espace d'indices global"
     },
     "rotation_et_normes_de_colonnes": {
-      "primal": {"cv": 0.1175, "max_sur_mediane": 4.80, "p99": 1.42},
-      "ternaire_tourne": {"cv": 0.0215, "max_sur_mediane": 1.12, "p99": 1.07},
+      "primal": {
+        "cv": 0.1175,
+        "max_sur_mediane": 4.8,
+        "p99": 1.42
+      },
+      "ternaire_tourne": {
+        "cv": 0.0215,
+        "max_sur_mediane": 1.12,
+        "p99": 1.07
+      },
       "verdict": "la rotation aplatit les canaux massifs d'un facteur 5,5 en CV"
     },
     "compaction": {
@@ -58,12 +154,41 @@
       "plus_grande_composante": 878,
       "coherence_de_la_plus_grande": "non : melange de jetons de bourrage, de mojibake et de mots sans lien",
       "verdict": "la structure semantique est locale par paire, pas communautaire : aucun groupe ne partage une fenetre d'origines"
+    },
+    "metrique_non_biaisee": {
+      "traductions": {
+        "concepts": 16,
+        "au_moins_une_dans_le_top10": 2,
+        "taux": 0.12,
+        "controle_jeton_au_hasard": "0/200"
+      },
+      "morphologie": {
+        "bases": 24,
+        "formes_moyennes": 3.4,
+        "rappel10": 0.049,
+        "controle_famille_autre_base": 0.0
+      },
+      "verdict": "signal reel mais faible (12 % et 4,9 % contre 0) ; les six sondes du resultat qualitatif sont un biais de selection",
+      "concepts_reussis": [
+        "Paris",
+        "music",
+        "king"
+      ],
+      "concepts_rates": [
+        "water",
+        "fire",
+        "tree",
+        "house",
+        "city"
+      ]
     }
   },
   "controles_negatifs": {
-    "jetons_au_hasard": {"exemple_1": "'aturen' -> ATURE 0.17, ERSION 0.17, μία 0.17, ว่า 0.16, ränk 0.16",
+    "jetons_au_hasard": {
+      "exemple_1": "'aturen' -> ATURE 0.17, ERSION 0.17, μία 0.17, ว่า 0.16, ränk 0.16",
       "exemple_2": "'stara' -> tricité 0.15, tivité 0.15, técn 0.15, 機翻訳 0.15",
-      "verdict": "les jetons tires au hasard ramenent des affixes et des fragments sans famille semantique : la coherence des sondes n'est pas un artefact du tokenizer"},
+      "verdict": "les jetons tires au hasard ramenent des affixes et des fragments sans famille semantique : la coherence des sondes n'est pas un artefact du tokenizer"
+    },
     "bord_de_marchenko_pastur": "4,00 : les 15 valeurs propres au-dessus sont significatives, les autres sont du bruit",
     "nul_de_jaccard": "0,0101 pour un tirage uniforme de 51 dimensions sur 5120"
   },
