@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**22 commits** · **3 session(s)** · **6 thème(s)**
+**23 commits** · **3 session(s)** · **6 thème(s)**
 
 ## Thèmes du jour
 
@@ -14,7 +14,7 @@
 | distribue | 2 | [distribue.md](distribue.md) |
 | docs | 2 | [docs.md](docs.md) |
 | memoire | 4 | [memoire.md](memoire.md) |
-| mesures | 10 | [mesures.md](mesures.md) |
+| mesures | 11 | [mesures.md](mesures.md) |
 | modele | 3 | [modele.md](modele.md) |
 | moteur | 1 | [moteur.md](moteur.md) |
 
@@ -22,8 +22,8 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `a9775987-49a7-4c03-82b1-375e8f0c5e03` | Clôturer les sessions du workspace | 2026-11-22 09:31 | 0.7 h | [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md) |
-| `be8f61ed-3c24-4e20-9373-1cb30f8605f6` | Ternary-Bonsai-2-27B comme candidat pour Drave | 2026-11-22 09:43 | 0.5 h | [rapport](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md) · [digest](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md) |
+| `a9775987-49a7-4c03-82b1-375e8f0c5e03` | Clôturer les sessions du workspace | 2026-11-22 09:31 | 0.8 h | [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md) |
+| `be8f61ed-3c24-4e20-9373-1cb30f8605f6` | Ternary-Bonsai-2-27B comme candidat pour Drave | 2026-11-22 09:43 | 2.9 h | [rapport](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md) · [digest](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md) |
 | `e181ce02-cd50-488a-a6be-e84b79d40dcc` | Documentation Drave avec diagrammes et implémentation | 2026-10-31 17:40 | 516.9 h | [rapport](../sessions/e181ce02-cd50-488a-a6be-e84b79d40dcc/rapport.md) · [digest](../sessions/e181ce02-cd50-488a-a6be-e84b79d40dcc/digest.md) |
 
 ## Tous les commits (heure réelle)
@@ -52,6 +52,7 @@
 | 05:21 | `e08f8903` | PALIER 1, 3 000 PAS — 0,842 DE MOTS VALIDES EN 15 MINUTES CONTRE 0,854 EN 2 H 25 : LE MEILLEUR RAPPORT TEMPS/QUALITÉ DU NATIF, UN PLATEAU NET (ZÉRO RÉPÉTITION, 3 NON-UTF-8 CONTRE 13) ; LE CLASSEMENT DES CINQ CHECKPOINTS EST ÉCRIT |
 | 05:25 | `06c912f6` | SYNTHÈSE — LE CLASSEMENT FINAL DES CINQ CHECKPOINTS EST COMPLET : 34 M 0,666 · 100 M 1 Go 0,755/0,763 · 100 M 3,44 Go 0,842 (15 MIN) / 0,854 (2 H 25) ; LE MEILLEUR RAPPORT TEMPS/QUALITÉ EST 15 MINUTES POUR 0,842 |
 | 09:52 | `d916d591` | SESSIONS — 5 MANDATS OUVERTS SUR 5 CLOS (4 EN PAUSE + S ACTIF) ; 241 DOSSIERS AUDITÉS, 3 ÉCARTS D'ÉTAT CORRIGÉS, ZÉRO ABANDONNÉ |
+| 10:15 | `e50c2cfc` | COÛT — L'AGENT DSH COÛTE 1 005× LE PROFESSEUR (149,03 $ CONTRE 0,148 $ SUR 54 JOURS) ; 60 % AU PLEIN TARIF, 56 % EN LECTURE DE CACHE — LA NUIT N'EST PAS « ZÉRO API » |
 
 ## Le récit de la journée (écrit à la main)
 

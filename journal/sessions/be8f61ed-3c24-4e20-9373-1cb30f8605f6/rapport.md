@@ -7,14 +7,14 @@
 | Identifiant | `be8f61ed-3c24-4e20-9373-1cb30f8605f6` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:43 |
-| Durée | 0.5 h |
-| Tours | 3 |
-| Messages | 83 |
-| Appels d'outils | 93 |
-| Fichiers touchés | 0 |
-| Commandes | 75 |
+| Durée | 2.9 h |
+| Tours | 9 |
+| Messages | 148 |
+| Appels d'outils | 153 |
+| Fichiers touchés | 4 |
+| Commandes | 119 |
 | Sous-agents | 0 |
-| Commits | 0 |
+| Commits | 1 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -24,6 +24,18 @@
 **Tour 2** — concentre-toi sur drave comme moteur (celui en rust+cuda). il faudra probablement convertir le modèle trinaire Bonsai dans notre format et aménager une architecture optimisée pour notre matériel.
 
 **Tour 3** — quand on parle de ternaire format drave, on parle bien des liste + et liste -, qui ignore les poids à zéro?
+
+**Tour 4** — ok, mais est-ce que les adresses sont relatives? est-ce que les listes sont bien séparées par couches pour tenir dans des unités différentes. Peut-on optimiser les adresses des noeuds en fonction de l'ensemble des listes d'une couche pour identifier des grappes de destinations?
+
+**Tour 5** — inverse les relations pour établir les grappes. C'est à dire que c'est les listes qui s'abonnent aux événements. On doit découpler les listes de sorties et créer des grappes de destinations très denses. Pour chaque couche on aura des patterns différents de relations et des optimisations de groupements de listes potentiellement différentes.
+
+**Tour 6** — il y a un trè gros travail d'analyse des relations à faire. allons-y couche par couche, car je m'attends à des résultats différents d'une couche à l'autre. On est bien dans un modèle rigide à sens unique où il n'existe aucun neuronne qui contourne la couche suivante? dans ce cas on doit optimiser les adresses en triant les noeuds de destination pour aller chercher des groupements avec chevauchemen … [42 caractères tronqués]
+
+**Tour 7** — Hadamard inverse et analyse
+
+**Tour 8** — l'idée de base de l'étude en cours : les traitements matriciels n'ont aucun intérêt dans l'ordre des éléments d'une matrice. La création des modèles est essentiellement régie par les dimensions naturelles des tailles de matrices dans les supports matériels. Drave, au contraire, manipule des flux d'événements et à tout intérêt à avoir une forte localité des origines et destinations afin de réduire  … [342 caractères tronqués]
+
+**Tour 9** — oui, sois autonome jusqu'a 14h
 
 ## 2. Déroulé, étape par étape
 
@@ -154,12 +166,264 @@ L'arithmétique est nette : les listes ± battent le dense ternaire sous **22 % 
 Et à 20 % de densité, les listes vaudraient 1,6 b/p contre 1,585 au dense : **même à ce niveau ce serait une quasi-égalité**, pas un gain. Les listes ne gagnent vraiment qu'en dessous de ~10 %, ou quand les valeurs gardent plus de 2 bits (là `SparseK` reprend l'avantage). Conclusion : **le ternaire seul ne fait pas payer les listes ; il faudrait un modèle 5 à 8× plus creux** — c'est la ligne « parcimonie imposée », dont la campagne a mesuré le prix : 13 % d'événements en moins pour 0,5 % de perplexité, et un gain CPU mangé par la contenti
 … [1836 caractères tronqués]
 
+### Tour 4 — ok, mais est-ce que les adresses sont relatives? est-ce que les listes sont bien séparées par couches pour tenir dans de … [158 caractères tronqués]
+
+*5 appels d'outils.* Actions notables :
+
+- bash — Lire SignedDelta : adresses absolues ou relatives
+- bash — Lire BitmapSign et SparseK
+- bash — Mesurer équilibre des destinations et coût des adresses
+- bash — Calculer le coût de codes d'écarts plus serrés
+- bash — Lire le format des grappes
+
+**Synthèse produite :**
+
+⏵ Rédaction : adresses, découpage, grappes mesurées
+
+Trois réponses distinctes, et pour la troisième j'ai mesuré — elle est nette.
+
+\## 1. Adresses : oui, relatives — mais l'encodage est 2,8× au-dessus de son propre optimum
+
+`SignedDelta` (et `FusedSign`) encodent bien en **écarts préfixés** : `varint(len_pos), varint(len_neg)` puis `c − prev`, avec `prev` remis à 0 à chaque ligne. Chaque ligne est donc **autoportante** : aucune adresse absolue, rien à recalculer globalement, et `row_start` donne l'entrée dans la ligne. C'est la bonne propriété pour le découpage.
+
+Mais le coût mesuré sur les vrais trits est mauvais :
+
+| encodage des écarts | bits/poids (+ échelle) |
+|---|---:|
+| varint actuel (1 octet/écart) | **5,50** |
+| code 3 bits + échappement | **2,60** |
+| code 2 bits + échappement | 3,84 |
+| plancher d'un encodage optimal deux flux | 1,97 |
+| **ternaire dense base-3** | **1,71** |
+
+Les écarts ont une moyenne de 2,97 (`P(1) = 0,335`, `P(≤3) = 0,707`) : un octet par écart gaspille 5 bits sur 8. Même optimisé à la limite entropique, **les listes ne peuvent pas battre le dense** — et c'est structurel : séparer + et − en deux flux géométriques coûte 1,97 b/p contre 1,585 pour le code joint, soit **+16 %** que l'information ne justifie pas. À noter que `FusedSign` attaque déjà le bon problème (une seule liste triée → accès **monotone** à l'accumulateur, au lieu de sauter entre les deux moitiés), mais il ajoute 1 bit de signe par événement.
+
+\## 2. Séparation par couche : le mécanisme existe, mais il découpe des experts, pas des couches
+
+Le format grappes (`commun.gguf` + `cluster-XX.gguf`, `mapping.tsv`) est **autonome par fichier** : un nœud n'ouvre que ce qu'il sert — mesuré sur Qwen3-30B-A3B, 3,20 Go au lieu de 18,56. Mais il tranche des **experts MoE**. Bonsai est **dense** (0 expert) : `commun.gguf` prendrait les 64 couches entières. Il faudrait un convertisseur « par plage de lignes », pas par expert.
+
+Ce qui est déjà vrai et qui suffit : chaque tenseur porte ses listes avec son `row_start`, donc **une tranche de lignes est autoportante**. Conséquence nette pour la répartition :
+
+- **découpe en lignes (sorties)** : gratuite, aucun changement de format, aucun all-reduce — chaque unité possède ses lignes et leurs listes ; il ne circule que **x**, 5120 f32 = 20 Ko par couche (négligeable sur NVLink, 0,1 ms pour les 64 couches).
+- **découpe en colonnes (entrées)** : impossible sans all-reduce de **y**, parce que les listes sont ligne-major sur l'axe d'en
+… [2399 caractères tronqués]
+
+### Tour 5 — inverse les relations pour établir les grappes. C'est à dire que c'est les listes qui s'abonnent aux événements. On doit … [221 caractères tronqués]
+
+*2 appels d'outils.* Actions notables :
+
+- bash — Calculer l'amplification des accès colonne
+- bash — Calculer le budget par régime d'entrée
+
+**Synthèse produite :**
+
+⏵ Rédaction : inversion, grappes mesurées, piège des échelles
+
+L'inversion est la bonne réponse, et elle a un chiffre qui la justifie. Mais elle bute sur un détail du format que je n'avais pas vu — l'échelle g128 est transversale au sens de lecture.
+
+\## 1. Pourquoi l'inversion est nécessaire : 585×
+
+Une colonne lue dans la disposition ligne-major actuelle coûte **585× les octets utiles** (une ligne de cache de 128 o par ligne de sortie, pour 1,75 bit de charge utile) :
+
+| matrice | 1 événement (colonne utile) | accès colonne en ligne-major | amplification |
+|---|---:|---:|---:|
+| `ffn_up` | 3 808 o | 655 360 o | **585×** |
+| `attn_qkv` | 1 120 o | 655 360 o | **585×** |
+| bloc 16×16 | 3,5 o | 56 o | 16× |
+
+C'est **la** raison du plafond mesuré du projet — « 10× moins d'événements ne donnent que 2× de vitesse » : le chemin push payait du scatter, pas des octets. Dans l'inversion, l'adresse disparaît de la boucle chaude : **l'événement *est* l'adresse**. Un événement = une charge utile contiguë (3,8 Ko pour `ffn_up`, 1,1 Ko pour `attn_qkv`), plus aucune liste à décoder.
+
+\## 2. « Grappes de destinations très denses » : mesuré, une seule granularité existe
+
+Mesures sur `blk.0.ffn_up`, 4 096 positions d'entrée × 17 408 destinations :
+
+| statistique | valeur |
+|---|---:|
+| support par destination (sortie) | 2 754 ± 31 — **CV 1,1 %** (bruit de Poisson) |
+| support par bloc de 128 destinations | **CV 0,01 %**, max/min **1,00** |
+| Jaccard entre destinations voisines | 0,5035 |
+| Jaccard prédit par un support i.i.d. | 0,506 |
+
+*(Correction de mon message précédent : les axes étaient inversés — le CV 0,0004 était par position d'entrée, le 0,0111 par destination. Les valeurs de blocs, elles, portaient bien sur les destinations.)*
+
+Conséquence : **aucune communauté de destinations n'existe** ; le support ne porte que sa densité. La grappe dense optimale est donc **la plage de sorties entière** — la table d'abonnement est pleine, et elle s'évapore. Toute grappe plus fine ajoute une table sans rien gagner. En revanche, la découpe en deux plages (une par carte) est gratuite et **sans all-reduce** : ce qui circule est l'événement (index + valeur = 8 o), pas le vecteur de 20 Ko. C'est exactement la forme répartissable de la vision.
+
+\## 3. Ce qui varie par couche, c'est la *densité d'entrée*, pas le graphe des poids
+
+| famille | entrée | paramètres | part | Go @1,75 |
+|---|---|---:|---:|---:|
+| `ffn_gate`/`ffn_up` | résidu (dense) | 11,41 G | 42,5 % | 2,50 |
+| `ffn_down` | 
+… [3349 caractères tronqués]
+
+### Tour 6 — il y a un trè gros travail d'analyse des relations à faire. allons-y couche par couche, car je m'attends à des résultats … [322 caractères tronqués]
+
+*9 appels d'outils.* Actions notables :
+
+- bash — Lister les tenseurs de la couche 0
+- bash — Chercher la question du mode direct dans les docs
+- bash — Comparer l'ordre des dimensions avec llama.cpp
+- bash — Mesurer la structure des six matrices de la couche 0
+- bash — Mesurer les profils d'échelle par tête
+- bash — Mesurer la concentration des profils par tête
+- bash — Comparer les couches 0-4 et 63
+- job_output
+- bash — Mesurer la concentration des profils globaux
+
+**Synthèse produite :**
+
+⏵ Rédaction de l'étude de la couche 0 et du balayage
+
+\## 1. D'abord la question du câblage : à sens unique **au niveau des couches**, mais pas sans contournements
+
+Le graphe `qwen35` (lu dans `src/models/qwen35.cpp`, amont) est sans ambiguïté :
+
+- **aucun neurone ne saute une couche**, aucune arête inter-couches, `inpL` ne dépend que de la couche précédente ;
+- mais **deux contournements additifs pleine largeur par couche** : `cur = cur + inpSA` (autour du bloc GDN/attention) et `cur = cur + ffn_residual` (autour du FFN, où `ffn_residual` est le tenseur *avant* `post_attention_norm`). Les deux font 5120 dims, sans porte ni masque.
+
+C'est **la** raison structurelle de ce qu'on a mesuré plus tôt : chaque destination reçoit les 5120 dimensions **deux fois par couche**, une fois par le résidu et une fois par le bloc. Les 71,3 % de poids à entrée résiduelle n'ont donc pas d'entrée creuse à espérer — le résidu est l'entrée. Et au niveau de la couche, on est bien dans une chaîne de losanges, pas dans un graphe : `t_layer_inp[il]` enregistre l'entrée de chaque couche (une prise pour l'analyse), ce n'est pas une arête.
+
+\## 2. Couche 0 : le support est *exactement* i.i.d.
+
+Six matrices ternaires, lecture avec l'appariement correct des blocs (64 valeurs le long de l'axe d'entrée, une f16 par groupe, deux groupes partagent l'échelle → g128) :
+
+| matrice | forme (sorties × entrées) | densité | CV blocs 128 | min/max bloc | Jaccard voisin | i.i.d. prédit |
+|---|---|---:|---:|---:|---:|---:|
+| `attn_qkv` | 10 240 × 5 120 | 0,6722 | 3,5·10⁻⁴ | 0,998 | 0,5067 | 0,5062 |
+| `attn_gate` | 6 144 × 5 120 | 0,6722 | 4,0·10⁻⁴ | 0,998 | 0,5064 | 0,5063 |
+| `ssm_out` | 5 120 × 6 144 | 0,6723 | 4,1·10⁻⁴ | 0,997 | 0,5063 | 0,5063 |
+| `ffn_gate` | 17 408 × 5 120 | 0,6723 | 3,6·10⁻⁴ | 0,998 | 0,5064 | 0,5063 |
+| `ffn_up` | 17 408 × 5 120 | 0,6723 | 3,7·10⁻⁴ | 0,997 | 0,5063 | 0,5064 |
+| `ffn_down` | 5 120 × 17 408 | 0,6722 | 3,4·10⁻⁴ | 0,997 | 0,5063 | 0,5063 |
+
+Le Jaccard mesuré **égale la prédiction i.i.d. à la quatrième décimale**, sur les six matrices. Trier les nœuds de destination par leur support ne peut donc rien révéler : il n'y a pas de communauté à trouver, la densité est invariante à toute granularité (CV 10⁻⁴).
+
+\## 3. Le seul porteur de structure, ce sont les échelles — et le balayage confirme ton intuition
+
+Corrélation des profils *log-échelle* dans un groupe de 128 destinations vs hors groupe :
+
+| couche | type | matrice | dans le groupe | hors groupe | énergie max/min |
+… [4189 caractères tronqués]
+
+### Tour 7 — Hadamard inverse et analyse
+
+*7 appels d'outils.* Actions notables :
+
+- bash — Valider le dé-tournement sur une matrice plantée
+- bash — Valider les deux conventions de dé-tournement
+- bash — Revalider après correction de la FWHT
+- bash — Dé-tourner et comparer les bases avec contrôles nuls
+- bash — Vérifier l'aller-retour sur 5120 dimensions
+- bash — Analyser la base primale et les contrôles nuls
+- bash — Tester la robustesse au segment de signes
+
+**Synthèse produite :**
+
+\## 1. Ce qui est construit, et comment c'est validé
+
+`fwht` (Sylvester normalisée, par blocs de 1024), `unrotate(W_s) = (W_s ⊙ D) H`, `rotate(W) = (W H) ⊙ D`. Aller-retour : **7·10⁻⁷** sur 5120 dims (5 blocs), **0,0** sur le fichier réel.
+
+Le contrôle qui valide la convention est une matrice **plantée** (512×1024, 8 blocs diagonaux, densité 0,125, quantifiée en ternaire g128 exactement comme le fichier) :
+
+| dé-tournement | corr(quantifié, recouvré) | énergie bloc diagonal / reste |
+|---|---:|---:|
+| **`W_s D H` — la bonne** | **+1,0000** | 5,5·10⁸ |
+| `W_s H D` — l'autre ordre | −0,0001 | 1,04 |
+| aucun | −0,0003 | 1,00 |
+
+Donc : le pipeline est juste, et le mauvais ordre des signes est **discriminé** (il ne retrouve rien). Coût : **3,1 s** pour 10 240×5 120 — l'analyse des 64 couches est faisable hors ligne. *(Au passage, un bug attrapé : ma première FWHT écrasait son entrée, l'aller-retour était silencieusement faux ; corrigé, vérifié par H² = I.)*
+
+\## 2. Sur la couche 0 (`attn_qkv`) : rien à récupérer
+
+| base | dims pour 80 % de l'énergie (plat = 4096) | max/min du profil | cos inter-têtes | kurtosis des poids |
+|---|---:|---:|---:|---:|
+| **tournée** (ce que lit le GPU) | 3 963 | 1,90 | +0,989 | 2,20 |
+| **primale** (dé-tournée) | 3 875 | **2,99** | +0,967 | 4,37 |
+| nulle — lignes permutées | 3 896 | 2,64 | +0,983 | 3,54 |
+| nulle — signes faux | 3 870 | **3,00** | +0,976 | 3,59 |
+
+La base primale est **indiscernable de la nulle** : max/min 2,99 contre 3,00, 3 875 contre 3 870 dims, kurtosis 4,37 contre 3,59 (des poids entraînés normaux sont à 10-50, pas à 4). Et c'est robuste à l'ambiguïté du segment de signes : segment correct 3 811 dims, autre segment 3 810, signes aléatoires 3 810 — **le même résultat dans les trois hypothèses**.
+
+\## 3. Pourquoi c'est structurel et pas un accident de mesure
+
+Deux théorèmes, et ils se combinent mal :
+
+1. **La rotation est orthogonale** ⇒ toute structure de Gram est **invariante** : spectre, similarités de lignes et de colonnes, corrélations de profils entre têtes. Le dé-tournement ne peut donc *rien* apporter pour ces quantités — et c'est précisément là que vivait le seul signal mesuré de la couche 0 (les têtes, +0,117/+0,144).
+2. Ce que le dé-tournement pouvait restaurer, c'est **l'alignement sur les axes** — quelles dimensions d'entrée. Or la quantification ternaire l'a détruit : son erreur est i.i.d. dans la base tournée, et une transformée orthogonale d'un bruit i.i.d. reste un bruit i.i.d. Le bruit est donc i
+… [2088 caractères tronqués]
+
+### Tour 8 — l'idée de base de l'étude en cours : les traitements matriciels n'ont aucun intérêt dans l'ordre des éléments d'une matr … [622 caractères tronqués]
+
+*3 appels d'outils.* Actions notables :
+
+- bash — Mesurer la compressibilité de l'enveloppe d'échelle
+- bash — Mesurer la compaction en fenêtre, réel contre planté
+- bash — Contrôle planté à fenêtre partagée et tronçons
+
+**Synthèse produite :**
+
+\## A. Votre thèse, formalisée et outillée
+
+L'énoncé se traduit en une quantité mesurable, que j'appelle la **courbe de fenêtre** : pour un groupe de destinations (ici 128 = une tête), quelle fraction de la **masse** des poids tombe dans la meilleure fenêtre de `W` origines ? C'est exactement « la localité des origines et des destinations » — et c'est ce qui décide de la taille des listes : une fenêtre = un intervalle, donc deux nombres au lieu de `W` positions.
+
+Le contrôle qui valide la métrique : une matrice plantée où chaque groupe de 128 destinations lit une fenêtre de 640 origines **partagée** (densité 0,672 dedans, zéro dehors).
+
+| `W` origines | 128 | 256 | 512 | 1024 | 2048 | 4096 |
+|---|---:|---:|---:|---:|---:|---:|
+| **planté** (fenêtre 640 partagée) | 20,2 % | 40,2 % | 80,1 % | **100 %** | 100 % | 100 % |
+| **réel** (attn_qkv, couche 0, 32 têtes) | 2,5 % | 5,0 % | 10,0 % | 20,0 % | 40,0 % | 80,0 % |
+| ligne 45° (aucune localité) | 2,5 % | 5,0 % | 10,0 % | 20,0 % | 40,0 % | 80,0 % |
+
+Le réel est **exactement sur la ligne 45°, au dixième près, à chaque taille de fenêtre**. Et le nombre de tronçons contigus par destination : **1 137,8** pour le réel, 141,6 pour le planté, 1 pour une bande idéale. La métrique sait trouver la structure — elle la trouve à 100 % dès 1024 sur le contrôle — et sur ce fichier elle ne trouve rien.
+
+\## B. Ce n'est pas un accident de mesure, c'est un théorème
+
+Pour une matrice dont le support est i.i.d. de densité `p` (mesuré : 0,6722, identique à toutes les échelles, Jaccard = prédiction i.i.d. à la 4ᵉ décimale, dé-tournement indiscernable d'un nul) :
+
+- la masse dans une fenêtre de `W` origines vaut **exactement `W/n_in`**, quelle que soit la permutation — une permutation d'une matrice i.i.d. redonne une matrice i.i.d. ;
+- et les trits portent exactement `log₂3 = 1,585` bit, sans redondance : **aucune représentation sans perte ne peut descendre sous 5,74 Go**. Le réordonnancement ne peut pas compacter ce qui n'a pas de redondance.
+
+Autrement dit : votre transformation est réelle, mais elle ne peut pas être une **permutation** de ce fichier. Une permutation ne change que le coût de *codage* des listes, or ici il n'y a plus de liste à coder — le support est du bruit uniforme.
+
+\## C. Ce que la transformation doit donc être
+
+La localité ne peut pas être *retrouvée*, elle doit être **imposée à la quantification** : choisir une permutation des origines et une fenêtre par groupe de destinations, puis laisser le quantifieur terna
+… [2681 caractères tronqués]
+
+### Tour 9 — oui, sois autonome jusqu'a 14h
+
+*34 appels d'outils.* Actions notables :
+
+- bash — Vérifier l'heure et l'espace disque
+- web_fetch
+- bash — Récupérer l'index et les noms de la couche 0
+- bash — Télécharger deux tenseurs par requêtes partielles
+- bash — Télécharger et cacher les cinq tenseurs de la couche 0
+- bash — Mesurer la localité du bf16 et l'effet de la rotation
+- bash — Mesurer masque top-k contre erreur et octets
+- bash — Généraliser le gain top-k et tester la concentration tournée
+- bash — Contrôler la métrique et balayer le seuil ternaire
+- bash — Relancer le contrôle et le balayage
+- bash — Trancher la théorie et comparer les bases
+- read
+- bash — Trouver la ligne de roadmap à nommer
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/localite-poids-27b.json`
+- … et 18 autres
+
+**Synthèse produite :**
+
+⏵ Attente du hook de commit
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/localite-poids-27b.json` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-localite-poids-27b.md` | 1 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 0 | 5 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-22/moteur.md` | 0 | 2 |
 
 ### Commandes exécutées (échantillon)
 
@@ -203,7 +467,7 @@ Et à 20 % de densité, les listes vaudraient 1,6 b/p contre 1,585 au dense : **
 - **T1** Compiler llama.cpp amont avec gcc-15
 - **T1** Extraire les erreurs de nvcc
 - **T1** Inspecter la déclaration rsqrt de glibc
-- … et 35 autres
+- … et 79 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -305,11 +569,45 @@ Et à 20 % de densité, les listes vaudraient 1,6 b/p contre 1,585 au dense : **
 - **T3** `96-| première campagne | modérée | **−12,7 %** de CPU |`
 - **T3** `97-| seconde campagne | load 8-14 | **−3,0 %** de CPU |`
 - **T3** `110-   l'entraîner** — mais le budget est modeste : ~13 % d'événements pour ~0,5 %`
+- **T4** `code 2 bits + échappement 1 octet : couverture 55.8% -> 3.72 b/p (+ échelle f16/128 = 3.84 b/p)`
+- **T4** `code 3 bits + échappement 1 octet : couverture 91.5% -> 2.48 b/p (+ échelle f16/128 = 2.60 b/p)`
+- **T4** `code 4 bits + échappement 1 octet : couverture 99.7% -> 2.71 b/p (+ échelle f16/128 = 2.83 b/p)`
+- **T4** `18,56** et **625 ms au lieu de 3,9 s** sur Qwen3-30B-A3B.`
+- **T5** `ffn_gate/up (entrée = résidu)               128       11.41 G  42.5%     2.50 Go`
+- **T5** `ffn_down (entrée = silu(gate)*up)            64        5.70 G  21.2%     1.25 Go`
+- **T5** `qkvz (entrée = résidu)                       96        4.03 G  15.0%     0.88 Go`
+- **T5** `ssm_out (entrée = norme à porte)             48        1.51 G   5.6%     0.33 Go`
+- **T5** `sortie (norme finale, dense)                  1        1.27 G   4.7%     0.28 Go`
+- **T5** `plongement (table, non matvec)                1        1.27 G   4.7%     0.28 Go`
+- **T5** `attn_q/k/v (entrée = résidu)                 48        1.17 G   4.4%     0.26 Go`
+- **T5** `attn_output (entrée = attn)                  16        0.50 G   1.9%     0.11 Go`
+- **T5** `TOTAL                                       402       26.87 G 100.0%     5.88 Go`
+- **T5** `poids dont l'entrée est une activation intermédiaire (creusable) : 7.72 G = 28.7%`
+- **T5** `poids dont l'entrée est le résidu (dense)                      : 19.15 G = 71.3%`
+- **T5** `à densité 50% sur les seules entrées intermédiaires : 5.03 Go/jeton (0.26x)  -> plafond 448 Go/s : 89 t/s`
+- **T5** `à densité 22% sur les seules entrées intermédiaires : 4.56 Go/jeton (0.28x)  -> plafond 448 Go/s : 98 t/s`
+- **T5** `à densité 13% sur les seules entrées intermédiaires : 4.41 Go/jeton (0.29x)  -> plafond 448 Go/s : 102 t/s`
+- **T6** `docs/pilotage/roadmap.md:350:2. **Le saut de calcul existe, le saut de contenu n'existe pas.** La sortie précoce gagne **24,05 %** de temps en`
+- **T6** `docs/theorie/histoire.md:12:| **le virage événementiel** | l'idée qui a tout changé : ne plus multiplier des matrices, mais **pousser des listes d'activation** vers leurs destinations (AER, *Address E`
+- **T6** `groupes d'entrée portant 80 % de l'énergie, par groupe de 128 destinations : médiane=32/40 min=32 max=32`
+- **T6** `groupes d'entrée portant 80 % de l'énergie, par groupe de 128 destinations : médiane=32/40 min=31 max=32`
+- … (tronqué)
 
 ## 5. Erreurs rencontrées
 
-2 sorties en erreur ou divergentes. Les premières :
+9 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : CMAKE_CUDA_FLAGS:STRING= CMAKE_CUDA_FLAGS_DEBUG:STRING=-g CMAKE_CUDA_FLAGS_MINSIZEREL:STRING=-O1 -DNDEBUG CMAKE_CUDA_FLAGS_RELEASE:STRING=-O3 -DNDEBUG CMAKE_CUDA_FLAGS_RELWITHDEBINFO:STRING=-O2 -g -DN
 - **T2** : sign_widths: [5120, 6144, 17408] len(sign_values): 28672 valeurs: [-1, 1] noms de poids signés: 401 | inverse: ['token_embd.weight'] blk.0.ffn_up.weight      codes=0.336 0.328 0.336 0.000  H=1.585 b/p
+- **T4** : matrice échantillon : (4096, 17408) densité 0.6723   par ligne    moyenne= 11703.3 écart-type=   4.3 CV=0.0004 min=11696 max=11724   par colonne  moyenne=  2753.7 écart-type=  30.6 CV=0.0111 min=2631 
+- **T7** : [stderr] Traceback (most recent call last):   File "<stdin>", line 10, in <module> ValueError: could not broadcast input array from shape (64,128) into shape (64,0) [exit code: 1]
+- **T7** : segments de signes : [5120, 6144, 17408] -> (0, 5120) (5120, 11264) (11264, 28672) [stderr] Traceback (most recent call last):   File "<stdin>", line 23, in <module>   File "/tmp/hadamard.py", line 22
+- **T8** : réel : 4096 destinations, densité 0.6722 réel (attn_qkv couche 0)   W=256: 5.0%  W=512:10.0%  W=1024:20.0%  W=2048:40.0%  W=4096:80.0%   (ligne 45° = 5% … 80%) planté : fenêtre de 640    W=256: 6.2%  
+- **T9** : === localité du bf16 de base (avant toute quantification) === qkv   (10240, 5120)  fenêtre sur 10/25/50 % des origines -> 0.11  0.27  0.52   (sans localité : 0.10 0.25 0.50) | top10 % d'une destinatio
+- **T9** : [stderr] Traceback (most recent call last):   File "<stdin>", line 8, in <module>   File "/tmp/hadamard.py", line 8, in fwht     b = a.reshape(-1, n//(2*h), 2, h) ValueError: cannot reshape array of s
+- **T9** : contrôle gaussien : top-10 % = 0.439 (théorie 0,325) | après rotation = 0.439  matrice   seuil  densité  erreur  b/p dense  b/p masque qkv        0.50    0.690  0.4585       1.71        1.82 qkv      
+
+## 6. Commits
+
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/en-cours.md reports/rapport-localite-poids-27b.md reports/localite-poids-27b.json jo
 

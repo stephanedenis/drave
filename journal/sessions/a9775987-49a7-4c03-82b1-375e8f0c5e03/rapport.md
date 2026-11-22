@@ -7,12 +7,12 @@
 | Identifiant | `a9775987-49a7-4c03-82b1-375e8f0c5e03` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:31 |
-| Durée | 0.7 h |
+| Durée | 0.8 h |
 | Tours | 2 |
-| Messages | 153 |
-| Appels d'outils | 201 |
+| Messages | 156 |
+| Appels d'outils | 204 |
 | Fichiers touchés | 12 |
-| Commandes | 151 |
+| Commandes | 153 |
 | Sous-agents | 0 |
 | Commits | 2 |
 | Compactages de contexte | 0 |
@@ -85,7 +85,7 @@ Ils restent dans `docs/pilotage/en-cours.md` et la roadmap — pas dans un plan 
 
 ### Tour 2 — la consommation de nuit (à tarif élevé) doit être optimisée d'avantage. Il semble y avoir une confusion entre Utiliser D … [116 caractères tronqués]
 
-*63 appels d'outils.* Actions notables :
+*66 appels d'outils.* Actions notables :
 
 - bash — Read pricing plan document
 - bash — Find cost-related tools and reports
@@ -101,11 +101,44 @@ Ils restent dans `docs/pilotage/en-cours.md` et la roadmap — pas dans un plan 
 - bash — Compute one session cost
 - bash — Find teacher logs and cache format
 - bash — Read teacher usage logging and budget policy
-- … et 43 autres
+- … et 46 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit (hook d'archivage)
+⏵ Bilan du coût des deux usages
+
+La confusion est réelle, et elle est **plus grosse que le plan tarifaire ne le supposait** : sur 54 jours de traces, l'agent coûte **1 005×** le professeur.
+
+\## Les deux usages, mesurés
+
+| | DSH (l'agent) | professeur | total |
+|---|---:|---:|---:|
+| messages / appels | **58 153** | **1 890** | — |
+| tokens | **19,51 Md** | **403 823** | — |
+| coût | **149,03 $** | **0,148 $** | **149,18 $** |
+| part | **99,9 %** | **0,1 %** | 100 % |
+
+L'agent est un client DeepSeek : chaque `assistant/message` est facturé, **la nuit au plein tarif**. Le plan tarifaire ne parlait que du professeur ; le récit de la nuit du 21-22 concluait « **Aucun appel API** » — vrai pour le professeur, faux pour l'agent : cette nuit a coûté **0,512 $** (335 messages). La nuit la plus chère de la semaine est **15 → 16/11 : 4,07 $**, dont **3,16 $** au plein tarif.
+
+\## Où part l'argent
+
+- **60 % au plein tarif** : **89,35 $** ; **74 %** dans la fenêtre **19:30 → 11:30** (**109,73 $**).
+- **56 % en lecture de cache** (**83,73 $**) : ce sont les **sessions longues** qui coûtent, pas les tokens de sortie (33,7 %) ni le miss (10,1 %).
+- Les **5 sessions les plus longues** font **43,5 %** de la facture (**64,86 $**), toutes > 3 000 messages — la plus grosse : 9 161 messages, **24,41 $**.
+- Le **professeur** (0,15 $, + 0,04 $ de lots tagger documentés) est du bruit à cette échelle.
+
+\## Les leviers, chiffrés
+
+1. **Déplacer le travail lourd de l'agent vers 11:30 → 19:30** : le plein (89,35 $) divisé par deux → **−44,67 $ (−30 %)**. Les heures à viser : 19-23 h (≈44,9 $) et 08-11 h (≈36,1 $).
+2. **Raccourcir les sessions** : contexte frais au lieu de 3 000-9 000 messages ; projection (à vérifier) **−41,9 $ (−28 %)** si le contexte moyen est divisé par deux. La clôture des cinq mandats (`d916d591`) est déjà ce levier.
+3. **La nuit = scripts locaux, agent au minimum** : la nuit 15→16 a consommé **2 345 messages** pour 4,07 $ ; une nuit de scripts (≈100 messages) coûterait **≈0,17 $**. Cible : **< 1 $ de plein par nuit active** (moyenne actuelle **1,07 $**).
+4. **Le professeur** : on garde lot en remisée + cache, on n'y investit pas d'ingénierie.
+
+\## Ce qui est en place
+
+- **`tools/cout_api.py`** : sépare **DSH** (traces de session) et **professeur** (journaux `enseignant*.jsonl`), prix chaque message à **sa** fenêtre, sort le coût par jour, **par nuit**, par session et par type (`--seuil`, `--seuil-nuit`, `--autotest`).
+- **Règle 12 corrigée** (`AGENTS.md`) : « DSH es
+… [1235 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -168,7 +201,7 @@ Ils restent dans `docs/pilotage/en-cours.md` et la roadmap — pas dans un plan 
 - **T1** Inspect en-cours format without long session
 - **T1** Read results protocol
 - **T1** Read continuity intro and filing rules
-- … et 111 autres
+- … et 113 autres
 
 ## 4. Mesures et résultats marquants
 

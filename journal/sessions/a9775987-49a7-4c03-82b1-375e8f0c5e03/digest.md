@@ -4395,3 +4395,100 @@ started background job bash-151
 ⏵ Attente du commit (hook d'archivage)
 
 - **job_output** `{"job_id": "bash-151", "timeout_ms": 600000, "wait": true}`
+
+  ```
+[s/v7 e50c2cfc] COÛT — L'AGENT DSH COÛTE 1 005× LE PROFESSEUR (149,03 $ CONTRE 0,148 $ SUR 54 JOURS) ; 60 % AU PLEIN TARIF, 56 % EN LECTURE DE CACHE — LA NUIT N'EST PAS « ZÉRO API »
+ 22 files changed, 6587 insertions(+), 88 deletions(-)
+ create mode 100644 reports/cout-api.json
+ create mode 100644 reports/rapport-cout-deux-usages.md
+ create mode 100644 tools/cout_api.py
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôles post-commit et état final
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --porcelain | wc -l; git log --oneline -2; echo \"---\"; python3 tools/verifie_en_cours.py; python3 tools/sessions.py --check --strict; python3 tools/audit_sessions.py --verifier | tail -1; python3 tools/verifie_etat_a_jou … [56 caractères tronqués]`
+
+  ```
+0
+e50c2cfc COÛT — L'AGENT DSH COÛTE 1 005× LE PROFESSEUR (149,03 $ CONTRE 0,148 $ SUR 54 JOURS) ; 60 % AU PLEIN TARIF, 56 % EN LECTURE DE CACHE — LA NUIT N'EST PAS « ZÉRO API »
+d916d591 SESSIONS — 5 MANDATS OUVERTS SUR 5 CLOS (4 EN PAUSE + S ACTIF) ; 241 DOSSIERS AUDITÉS, 3 ÉCARTS D'ÉTAT CORRIGÉS, ZÉRO ABANDONNÉ
+---
+  en-cours · 1504 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ plans cohérents
+  ✅ chaque mandat ouvert est dans en-cours ; chaque session d'en-cours a un plan
+  état · dernier fait e50c2cfc · dernier état e50c2cfc
+  ✅ aucun fait commité après le dernier état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | tail -2; python3 tools/verifie_journal.py 2>&1 | tail -1", "description": "Post-commit doc and budget checks"}`
+
+  ```
+revue de documentation · 836 fiche(s) · 1150 JSON · 131 doc(s) · 91 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+### 🤖 Assistant
+
+⏵ Livraison de la fiche et de l'inventaire des coûts
+
+- **present** `{"files": [{"path": "reports/rapport-cout-deux-usages.md", "description": "La mesure des deux usages de DeepSeek : 1 005×, 60 % au plein tarif, les nuits, les leviers chiffrés."}, {"path": "reports/cout-api.json", "description": "L'inventaire complet : coût par jour, par nuit, par session et par typ … [15 caractères tronqués]`
+
+  ```
+Presented reports/rapport-cout-deux-usages.md
+Presented reports/cout-api.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan du coût des deux usages
+
+La confusion est réelle, et elle est **plus grosse que le plan tarifaire ne le supposait** : sur 54 jours de traces, l'agent coûte **1 005×** le professeur.
+
+## Les deux usages, mesurés
+
+| | DSH (l'agent) | professeur | total |
+|---|---:|---:|---:|
+| messages / appels | **58 153** | **1 890** | — |
+| tokens | **19,51 Md** | **403 823** | — |
+| coût | **149,03 $** | **0,148 $** | **149,18 $** |
+| part | **99,9 %** | **0,1 %** | 100 % |
+
+L'agent est un client DeepSeek : chaque `assistant/message` est facturé, **la nuit au plein tarif**. Le plan tarifaire ne parlait que du professeur ; le récit de la nuit du 21-22 concluait « **Aucun appel API** » — vrai pour le professeur, faux pour l'agent : cette nuit a coûté **0,512 $** (335 messages). La nuit la plus chère de la semaine est **15 → 16/11 : 4,07 $**, dont **3,16 $** au plein tarif.
+
+## Où part l'argent
+
+- **60 % au plein tarif** : **89,35 $** ; **74 %** dans la fenêtre **19:30 → 11:30** (**109,73 $**).
+- **56 % en lecture de cache** (**83,73 $**) : ce sont les **sessions longues** qui coûtent, pas les tokens de sortie (33,7 %) ni le miss (10,1 %).
+- Les **5 sessions les plus longues** font **43,5 %** de la facture (**64,86 $**), toutes > 3 000 messages — la plus grosse : 9 161 messages, **24,41 $**.
+- Le **professeur** (0,15 $, + 0,04 $ de lots tagger documentés) est du bruit à cette échelle.
+
+## Les leviers, chiffrés
+
+1. **Déplacer le travail lourd de l'agent vers 11:30 → 19:30** : le plein (89,35 $) divisé par deux → **−44,67 $ (−30 %)**. Les heures à viser : 19-23 h (≈44,9 $) et 08-11 h (≈36,1 $).
+2. **Raccourcir les sessions** : contexte frais au lieu de 3 000-9 000 messages ; projection (à vérifier) **−41,9 $ (−28 %)** si le contexte moyen est divisé par deux. La clôture des cinq mandats (`d916d591`) est déjà ce levier.
+3. **La nuit = scripts locaux, agent au minimum** : la nuit 15→16 a consommé **2 345 messages** pour 4,07 $ ; une nuit de scripts (≈100 messages) coûterait **≈0,17 $**. Cible : **< 1 $ de plein par nuit active** (moyenne actuelle **1,07 $**).
+4. **Le professeur** : on garde lot en remisée + cache, on n'y investit pas d'ingénierie.
+
+## Ce qui est en place
+
+- **`tools/cout_api.py`** : sépare **DSH** (traces de session) et **professeur** (journaux `enseignant*.jsonl`), prix chaque message à **sa** fenêtre, sort le coût par jour, **par nuit**, par session et par type (`--seuil`, `--seuil-nuit`, `--autotest`).
+- **Règle 12 corrigée** (`AGENTS.md`) : « DSH est un client API, au plein tarif la nuit » ; le travail lourd en remisée, le local en pleine **et l'agent au minimum**.
+- **`plans-tarif.md`** et **`ressources.md`** : les deux usages, deux files, la nuit plus jamais « zéro API » par convention.
+- **Fiche** `reports/rapport-cout-deux-usages.md`, **JSON** `reports/cout-api.json`, **état** mis à jour (ligne coût, cible, question de la remise week-end).
+- **Commit** `e50c2cfc` ; arbre propre.
+
+**Contrôles** : `--autotest` (bornes 11:30/19:30, week-end, 1 M = 0,753 $) ; recalcul indépendant de la session `00221850` : **0,730118 $** à la main et par l'outil ; borne haute sans remise week-end **169,41 $**. Portes, revue de documentation, journal, budgets : vertes.
+
+**Limites** : prix du 2026-11-13 (les tokens sont l'invariant, pas les dollars) ; remise week-end à confirmer (d'où la borne 169,41 $) ; traces arrêtées au 22/11 09:52 ; le professeur est sous-compté (journaux sans heure) ; c'est une **estimation au tarif public**, pas la facture.
+
+**Prochaine action** : `cout_api.py --seuil-nuit 1` sur les 7 prochaines nuits, et viser **< 30 %** de la facture au plein tarif (contre 60 %). Si la cible ne tient pas, le levier restant est la **longueur des sessions**, pas le prix.
+
