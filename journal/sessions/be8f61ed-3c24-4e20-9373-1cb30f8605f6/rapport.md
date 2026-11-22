@@ -7,14 +7,14 @@
 | Identifiant | `be8f61ed-3c24-4e20-9373-1cb30f8605f6` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:43 |
-| Durée | 2.9 h |
-| Tours | 9 |
-| Messages | 153 |
-| Appels d'outils | 159 |
+| Durée | 3.9 h |
+| Tours | 10 |
+| Messages | 162 |
+| Appels d'outils | 165 |
 | Fichiers touchés | 4 |
-| Commandes | 122 |
+| Commandes | 126 |
 | Sous-agents | 0 |
-| Commits | 3 |
+| Commits | 4 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -36,6 +36,8 @@
 **Tour 8** — l'idée de base de l'étude en cours : les traitements matriciels n'ont aucun intérêt dans l'ordre des éléments d'une matrice. La création des modèles est essentiellement régie par les dimensions naturelles des tailles de matrices dans les supports matériels. Drave, au contraire, manipule des flux d'événements et à tout intérêt à avoir une forte localité des origines et destinations afin de réduire  … [342 caractères tronqués]
 
 **Tour 9** — oui, sois autonome jusqu'a 14h
+
+**Tour 10** — d'un point de vue cognitif-sémantique, devrait-on refaire l'analyse avec les couches du milieu? elles devraient être plus spécialisées, donc avoir des faisaux de relations moins diffus
 
 ## 2. Déroulé, étape par étape
 
@@ -412,7 +414,51 @@ La localité ne peut pas être *retrouvée*, elle doit être **imposée à la qu
 
 **Synthèse produite :**
 
-⏵ Étendre la fiche aux cinq couches mesurées
+⏵ Bilan autonome de la session
+
+Fait jusqu'à 14 h, sans GPU, deux commits (`e0870191`, `331e2c94`). Le résultat est net et il est négatif sur la thèse de la localité.
+
+\## Ce qui a été mesuré
+
+**Neuf matrices sur cinq couches** (0, 3, 4, 31, 63) de `Qwen3.8-27B` bf16, lues par **requêtes HTTP partielles** (en-tête `safetensors` + `data_offsets`) — pas de téléchargement des 55,6 Go — contre le fichier `Ternary-Bonsai-2-27B` Q2_0.
+
+| mesure | résultat |
+|---|---|
+| courbe de fenêtre (10/25/50 % des origines) | **0,102–0,112 · 0,254–0,266 · 0,505–0,519** — la droite 45° est 0,10/0,25/0,50 |
+| fichier ternaire (128→4 096 origines) | **2,5 · 5 · 10 · 20 · 40 · 80 %** — exactement `W/n_in` |
+| part du décile supérieur | **0,442–0,472** contre **0,4393** attendu d'une gaussienne |
+| dé-tournement Hadamard | exact (aller-retour 0,0), mais primal **indiscernable de deux nuls** ; identique avec d'autres signes |
+| rotation contre erreur ternaire | neutre sur `qkv`, **+2,2 %** sur `down` |
+| seuil ternaire 0,75× au lieu de 0,5× | erreur **−5 à −7 %** à 55 % de densité ; **1,49–1,55 b/p contre 1,71** à erreur égale |
+
+\## Ce que ça veut dire
+
+**L'« essence d'une structure jamais étudiée » n'est pas dans les poids de ce modèle.** Les lignes sont gaussiennes, la fenêtre suit exactement la droite 45° : il n'y a pas de localité à révéler, ni avant ni après quantification, ni après dé-tournement. Le matériel standard rend le désordre gratuit, mais l'entraînement rend aussi les poids **maximalement entropiques** — il n'y a pas de redondance d'ordre à récupérer.
+
+Deux conséquences : la conversion Drave devra **créer** la structure (permutation + fenêtres imposées à la quantification, payées en qualité), et le seul gain gratuit identifié est le **seuil de quantification** : **−9 à −13 %** de la charge ternaire (5,74 Go → 4,90–5,22 Go) à erreur de reconstruction égale.
+
+Les contrôles sont en place : fenêtre plantée retrouvée à 100 % dès 1 024 origines, gaussienne synthétique à 0,4391 pour 0,4393 en théorie, dé-tournement d'une matrice plantée recouvré à corr 1,0000 et mauvaise convention rejetée à −0,0001, robustesse au segment de signes.
+
+\## Livrables
+
+- [fiche](../../reports/rapport-localite-poids-27b.md) et [JSON](../../reports/localite-poids-27b.json) (dispositif, chiffres, quatre contrôles, ce qui pourrait rendre faux) ;
+- présentation en une puce dans `en-cours`, note dans `journal/2026-11-22/moteur.md`, deux commits avec le chiffre dans le titre ;
+- l'arbre amont qui fait
+… [561 caractères tronqués]
+
+### Tour 10 — d'un point de vue cognitif-sémantique, devrait-on refaire l'analyse avec les couches du milieu? elles devraient être plu … [64 caractères tronqués]
+
+*6 appels d'outils.* Actions notables :
+
+- bash — Batterie sur les couches du milieu
+- job_output
+- bash — Ajouter la section des couches du milieu
+- bash — Étendre le JSON et l'état
+- bash — Valider l'état et commiter l'extension
+
+**Synthèse produite :**
+
+⏵ Le milieu est plat ; seule la dernière couche diffère — j'ajoute à la fiche
 
 ## 3. Travail accompli
 
@@ -467,7 +513,7 @@ La localité ne peut pas être *retrouvée*, elle doit être **imposée à la qu
 - **T1** Compiler llama.cpp amont avec gcc-15
 - **T1** Extraire les erreurs de nvcc
 - **T1** Inspecter la déclaration rsqrt de glibc
-- … et 82 autres
+- … et 86 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -613,4 +659,5 @@ La localité ne peut pas être *retrouvée*, elle doit être **imposée à la qu
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/en-cours.md reports/rapport-localite-poids-27b.md reports/localite-poids-27b.json jo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY' import json p='reports/localite-poids-27b.json' d=json.load(open(p)) d['resultats']['loca
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY' p='docs/pilotage/en-cours.md' s=open(p).read() old="la fenêtre d'origines suit la **droit
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY' p='docs/pilotage/en-cours.md'; s=open(p).read() import re i=s.index('- **A5 — localité de
 

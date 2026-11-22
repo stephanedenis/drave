@@ -7,12 +7,12 @@
 | Identifiant | `a9775987-49a7-4c03-82b1-375e8f0c5e03` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:31 |
-| Durée | 0.8 h |
-| Tours | 2 |
-| Messages | 156 |
-| Appels d'outils | 204 |
+| Durée | 4.1 h |
+| Tours | 3 |
+| Messages | 158 |
+| Appels d'outils | 205 |
 | Fichiers touchés | 12 |
-| Commandes | 153 |
+| Commandes | 154 |
 | Sous-agents | 0 |
 | Commits | 2 |
 | Compactages de contexte | 0 |
@@ -22,6 +22,8 @@
 **Tour 1** — étudie toutes les sessions de ce workspace pouressayer d'en clore le plus
 
 **Tour 2** — la consommation de nuit (à tarif élevé) doit être optimisée d'avantage. Il semble y avoir une confusion entre Utiliser DeepSeek dans dsh et comme professeur. Ces 2 usages doivent être considérés dans l'optimisations des couts des tâches
+
+**Tour 3** — ajuste les directives générales des agents pour que sdh connaisse bien les règles d'économies et reporte intelligemment les travaux couteux aux périodes à rabais et concentrer les travaux lourds localement pour les longues périodes à tarif élevé, moyennant une préparation minutieuse faite pendant la période économique.
 
 ## 2. Déroulé, étape par étape
 
@@ -140,6 +142,16 @@ L'agent est un client DeepSeek : chaque `assistant/message` est facturé, **la n
 - **Règle 12 corrigée** (`AGENTS.md`) : « DSH es
 … [1235 caractères tronqués]
 
+### Tour 3 — ajuste les directives générales des agents pour que sdh connaisse bien les règles d'économies et reporte intelligemment  … [200 caractères tronqués]
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Measure directive word budgets
+
+**Synthèse produite :**
+
+⏵ Mesure du budget d'AGENTS pour insérer le cycle sans dépasser 1 200 mots
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
@@ -201,7 +213,7 @@ L'agent est un client DeepSeek : chaque `assistant/message` est facturé, **la n
 - **T1** Inspect en-cours format without long session
 - **T1** Read results protocol
 - **T1** Read continuity intro and filing rules
-- … et 113 autres
+- … et 114 autres
 
 ## 4. Mesures et résultats marquants
 

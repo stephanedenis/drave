@@ -4352,3 +4352,148 @@ JSON mis à jour
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\np='docs/pilotage/en-cours.md'\ns=open(p).read()\nold=\"la fenêtre d'origines suit la **droite 45°** sur le bf16 et le ternaire ;\"\nnew=\"la fenêtre d'origines suit la **droite 45°** sur le bf16 et le ternaire (neuf … [959 caractères tronqués]`
+
+  ```
+en-cours mis à jour
+  en-cours · 1568 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-122]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-122", "timeout_ms": 180000, "wait": true}`
+
+  ```
+331e2c94 A5 — LA LOCALITÉ EST NULLE AUSSI SUR LES COUCHES 3, 4, 31 ET 63 : 0,102-0,112 / 0,254-0,266 / 0,505-0,519 CONTRE 0,10 / 0,25 / 0,50 ATTENDU SANS LOCALITÉ ; DÉCILE 0,442-0,472 CONTRE 0,439 GAUSSIEN
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan autonome de la session
+
+Fait jusqu'à 14 h, sans GPU, deux commits (`e0870191`, `331e2c94`). Le résultat est net et il est négatif sur la thèse de la localité.
+
+## Ce qui a été mesuré
+
+**Neuf matrices sur cinq couches** (0, 3, 4, 31, 63) de `Qwen3.8-27B` bf16, lues par **requêtes HTTP partielles** (en-tête `safetensors` + `data_offsets`) — pas de téléchargement des 55,6 Go — contre le fichier `Ternary-Bonsai-2-27B` Q2_0.
+
+| mesure | résultat |
+|---|---|
+| courbe de fenêtre (10/25/50 % des origines) | **0,102–0,112 · 0,254–0,266 · 0,505–0,519** — la droite 45° est 0,10/0,25/0,50 |
+| fichier ternaire (128→4 096 origines) | **2,5 · 5 · 10 · 20 · 40 · 80 %** — exactement `W/n_in` |
+| part du décile supérieur | **0,442–0,472** contre **0,4393** attendu d'une gaussienne |
+| dé-tournement Hadamard | exact (aller-retour 0,0), mais primal **indiscernable de deux nuls** ; identique avec d'autres signes |
+| rotation contre erreur ternaire | neutre sur `qkv`, **+2,2 %** sur `down` |
+| seuil ternaire 0,75× au lieu de 0,5× | erreur **−5 à −7 %** à 55 % de densité ; **1,49–1,55 b/p contre 1,71** à erreur égale |
+
+## Ce que ça veut dire
+
+**L'« essence d'une structure jamais étudiée » n'est pas dans les poids de ce modèle.** Les lignes sont gaussiennes, la fenêtre suit exactement la droite 45° : il n'y a pas de localité à révéler, ni avant ni après quantification, ni après dé-tournement. Le matériel standard rend le désordre gratuit, mais l'entraînement rend aussi les poids **maximalement entropiques** — il n'y a pas de redondance d'ordre à récupérer.
+
+Deux conséquences : la conversion Drave devra **créer** la structure (permutation + fenêtres imposées à la quantification, payées en qualité), et le seul gain gratuit identifié est le **seuil de quantification** : **−9 à −13 %** de la charge ternaire (5,74 Go → 4,90–5,22 Go) à erreur de reconstruction égale.
+
+Les contrôles sont en place : fenêtre plantée retrouvée à 100 % dès 1 024 origines, gaussienne synthétique à 0,4391 pour 0,4393 en théorie, dé-tournement d'une matrice plantée recouvré à corr 1,0000 et mauvaise convention rejetée à −0,0001, robustesse au segment de signes.
+
+## Livrables
+
+- [fiche](../../reports/rapport-localite-poids-27b.md) et [JSON](../../reports/localite-poids-27b.json) (dispositif, chiffres, quatre contrôles, ce qui pourrait rendre faux) ;
+- présentation en une puce dans `en-cours`, note dans `journal/2026-11-22/moteur.md`, deux commits avec le chiffre dans le titre ;
+- l'arbre amont qui fait tourner le modèle est en place (`/home/stephane/IA/src/llama-upstream`, SM 7.5, `-Xcompiler -U_GNU_SOURCE`), le fichier à `/home/stephane/IA/modeles/bonsai/`, la référence **PPL 4,7165 ± 0,177**.
+
+**Prochaine action** : écrivain GGUF (Q2_0 + en-tête `prism.hadamard`) pour produire le modèle à seuil 0,75 et 1,00 et mesurer la PPL — contrôle négatif : le même écrivain avec le seuil du fichier doit reproduire 4,7165. C'est la seule mesure qui transforme les −9 à −13 % d'octets en gain réel ; tant qu'elle n'est pas faite, l'erreur de Frobenius n'engage rien.
+
+
+## Tour 10
+
+### 👤 Utilisateur
+
+d'un point de vue cognitif-sémantique, devrait-on refaire l'analyse avec les couches du milieu? elles devraient être plus spécialisées, donc avoir des faisaux de relations moins diffus
+
+### 🤖 Assistant
+
+⏵ Intuition à tester : les couches du milieu sont-elles moins diffuses ?
+
+- **bash** `{"command": "date; cd /tmp && timeout 1500 python3 - <<'PY'\nimport json,sys,os,numpy as np,time\nsys.path.insert(0,'/tmp'); from sft import tensor\nCACHE='/tmp/sft_cache/'; wmap=json.load(open('/tmp/qwen_index.json'))['weight_map']\ndef charge(nom):\n    p=os.path.join(CACHE,nom.replace('.','_')+'. … [1425 caractères tronqués]`
+
+  ```
+dim 22 nov 2026 13:36:51 EST
+[still running after 60000ms; moved to background job bash-123]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente des couches du milieu
+
+- **job_output** `{"job_id": "bash-123", "timeout_ms": 600000, "wait": true}`
+
+  ```
+couche   fenêtre B=32 (10/25/50%)                  B=128  rang90/96 rang90 % in   ligne max/méd  colonnes >10x
+      0    0.104   0.258   0.510    0.102  0.255  0.506         83         86%            1.64              0
+     15    0.105   0.259   0.511    0.102  0.255  0.506         84         88%            1.30              0
+     23    0.106   0.261   0.514    0.104  0.257  0.508         85         89%            1.26              0
+     31    0.106   0.262   0.515    0.103  0.255  0.507         84         88%            1.49              0
+     39    0.106   0.262   0.515    0.104  0.259  0.511         85         89%            1.58              0
+     47    0.106   0.261   0.515    0.103  0.256  0.508         85         89%            1.51              0
+     63    0.105   0.260   0.512    0.103  0.256  0.508         74         77%            3.82              0
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-123 (bash: date; cd /tmp && timeout 1500 python3 - <<'PY'
+import json,sys,os,numpy as np,time
+sys.path.insert(0,'/tmp'); from sft import tensor
+CACHE='/tmp/sft_cache/'; wmap=json.load(open('/tmp/qwen_index.json'))['weight_map']
+def charge(nom):
+    p=os.path.join(CACHE,nom.replace('.','_')+'.npy')
+    if os.path.exists(p): return np.load(p)
+    W=tensor(nom,wmap); np.save(p,W); return W
+def courbe(W,B,gsize=128):
+    n_out,n_in=W.shape; nb=n_in//B
+    E=(W.reshape(n_out//gsize,gsize,nb,B)**2).sum(axis=(1,3)); tot=E.sum(1,keepdims=True)
+    E=np.sort(E/tot,axis=1)[:,::-1]; C=np.cumsum(E,axis=1)
+    return [float(C[:,max(1,int(round(f*nb)))-1].mean()) for f in (0.10,0.25,0.50)]
+def rang90(W,k=96,seed=0):
+    rng=np.random.default_rng(seed); X=W-W.mean(0,keepdims=True)
+    Q,_=np.linalg.qr(X@rng.normal(size=(X.shape[1],k)).astype(np.float32))
+    B=Q.T@X; s=np.linalg.svd(B,compute_uv=False)
+    e=np.cumsum(s**2)/np.sum(s**2); return int((e<0.90).sum()+1)
+print(f"{'couche':>7s} {'fenêtre B=32 (10/25/50%)':>26s} {'B=128':>22s} {'rang90/96':>10s} {'rang90 % in':>11s} "
+      f"{'ligne max/méd':>15s} {'colonnes >10x':>14s}")
+for L in (0,15,23,31,39,47,63):
+    nom=f"model.language_model.layers.{L}.mlp.up_proj.weight"
+    W=charge(nom)
+    c32=courbe(W,32); c128=courbe(W,128); r=rang90(W)
+    nl=np.linalg.norm(W,axis=1); nc=np.linalg.norm(W,axis=0)
+    n_out,n_in=W.shape
+    cols=int((nc>10*np.median(nc)).sum())
+    print(f"{L:>7d} {c32[0]:8.3f}{c32[1]:8.3f}{c32[2]:8.3f}  {c128[0]:7.3f}{c128[1]:7.3f}{c128[2]:7.3f} "
+          f"{r:10d} {100*r/96:10.0f}% {nl.max()/np.median(nl):15.2f} {cols:14d}")
+    del W
+PY) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Le milieu est plat ; seule la dernière couche diffère — j'ajoute à la fiche
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\np='reports/rapport-localite-poids-27b.md'\ns=open(p).read()\nsec = \"\"\"\n### 2.6 Les couches du milieu ne sont pas moins diffuses — la seule qui diffère est la dernière\n\nHypothèse testée : si les couches du mili … [2080 caractères tronqués]`
+
+  ```
+fiche étendue
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json\np='reports/localite-poids-27b.json'; d=json.load(open(p))\nd['resultats']['couches_du_milieu']={\n \"tenseur\":\"mlp.up_proj\",\n \"fenetre_B32\":{\"L0\":[0.104,0.258,0.510],\"L15\":[0.105,0.259,0.511], … [1168 caractères tronqués]`
+
+  ```
+JSON étendu
+état mis à jour
+  en-cours · 1585 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · puce > 80 mots : **A5 — localité des poids, 27B** (22/11) : la fenêtre d'orig
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\np='docs/pilotage/en-cours.md'; s=open(p).read()\nimport re\ni=s.index('- **A5 — localité des poids, 27B**'); j=s.index('\\n',i)\nnew=(\"- **A5 — localité des poids, 27B** (22/11) : la fenêtre d'origines suit la **dr … [2030 caractères tronqués]`

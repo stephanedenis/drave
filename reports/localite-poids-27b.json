@@ -343,6 +343,83 @@
         "L63_down": 0.472
       },
       "verdict": "la couche 0 est representative ; la plus eloignee de la gaussienne est L63 (0,472)"
+    },
+    "couches_du_milieu": {
+      "tenseur": "mlp.up_proj",
+      "fenetre_B32": {
+        "L0": [
+          0.104,
+          0.258,
+          0.51
+        ],
+        "L15": [
+          0.105,
+          0.259,
+          0.511
+        ],
+        "L23": [
+          0.106,
+          0.261,
+          0.514
+        ],
+        "L31": [
+          0.106,
+          0.262,
+          0.515
+        ],
+        "L39": [
+          0.106,
+          0.262,
+          0.515
+        ],
+        "L47": [
+          0.106,
+          0.261,
+          0.515
+        ],
+        "L63": [
+          0.105,
+          0.26,
+          0.512
+        ]
+      },
+      "fenetre_B128": {
+        "L0": [
+          0.102,
+          0.255,
+          0.506
+        ],
+        "L31": [
+          0.103,
+          0.255,
+          0.507
+        ],
+        "L63": [
+          0.103,
+          0.256,
+          0.508
+        ]
+      },
+      "rang_90_sur_96": {
+        "L0": 83,
+        "L15": 84,
+        "L23": 85,
+        "L31": 84,
+        "L39": 85,
+        "L47": 85,
+        "L63": 74
+      },
+      "ligne_max_sur_mediane": {
+        "L0": 1.64,
+        "L15": 1.3,
+        "L23": 1.26,
+        "L31": 1.49,
+        "L39": 1.58,
+        "L47": 1.51,
+        "L63": 3.82
+      },
+      "colonnes_au_dela_de_10x": 0,
+      "verdict": "le milieu n'est pas moins diffus (fenetre identique a B=32 et B=128) ; seule la couche 63 differe : rang 77 % contre 86-89 %, lignes 3,82x contre 1,26-1,64"
     }
   },
   "controles_negatifs": {

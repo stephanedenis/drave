@@ -92,6 +92,35 @@ R² de l'identité de la tête sur les log-échelles, et rang nécessaire pour 9
 Une seule matrice de la couche 0 a une enveloppe franchement bas rang. L'enveloppe coûte **0,125 b/p = 7 % du fichier** :
 le gain plafonne donc à quelques pour cent, et seulement sur quelques matrices.
 
+### 2.6 Les couches du milieu ne sont pas moins diffuses — la seule qui diffère est la dernière
+
+Hypothèse testée : si les couches du milieu sont les plus **spécialisées** cognitivement, leurs destinations
+devraient avoir des **faisceaux d'origines moins diffus**. Mesuré sur `mlp.up_proj` (17 408 × 5 120) à deux
+granularités, plus le rang et les valeurs extrêmes :
+
+| couche | fenêtre `B = 32` (10/25/50 %) | fenêtre `B = 128` (10/25/50 %) | rang 90 % (sur 96) | ligne max/méd |
+|---|---|---|---|---|
+| 0 | 0,104 · 0,258 · 0,510 | 0,102 · 0,255 · 0,506 | 83 (86 %) | 1,64 |
+| 15 | 0,105 · 0,259 · 0,511 | 0,102 · 0,255 · 0,506 | 84 (88 %) | 1,30 |
+| 23 | 0,106 · 0,261 · 0,514 | 0,104 · 0,257 · 0,508 | 85 (89 %) | 1,26 |
+| 31 | 0,106 · 0,262 · 0,515 | 0,103 · 0,255 · 0,507 | 84 (88 %) | 1,49 |
+| 39 | 0,106 · 0,262 · 0,515 | 0,104 · 0,259 · 0,511 | 85 (89 %) | 1,58 |
+| 47 | 0,106 · 0,261 · 0,515 | 0,103 · 0,256 · 0,508 | 85 (89 %) | 1,51 |
+| **63** | 0,105 · 0,260 · 0,512 | 0,103 · 0,256 · 0,508 | **74 (77 %)** | **3,82** |
+
+Deux lectures :
+
+1. **La courbe de fenêtre est identique partout**, y compris à la granularité de 32 origines : le milieu n'a pas de
+   faisceaux moins diffus. La localité d'ordre n'est pas une propriété de la position de la couche.
+2. **Seule la dernière couche diffère**, et dans l'autre sens que l'intuition : son rang à 90 % tombe de 86-89 % à
+   **77 %**, et ses destinations ont des normes **3,82×** la médiane (contre 1,26-1,64 ailleurs). C'est cohérent avec
+   une tâche de sortie de dimension effective plus basse (projection sur le vocabulaire), pas avec une spécialisation
+   sémantique du milieu.
+
+La spécialisation cognitive du milieu, si elle existe, est donc du côté des **activations** (directions de features),
+pas de la géométrie ni de l'ordre des poids. C'est la mesure suivante — densité d'activation par couche, avec le
+même contrôle (masque aléatoire de même densité) — et elle est indépendante de tout ce qui précède.
+
 ## 3. Le dispositif
 
 - **Modèle de base** : `Qwen/Qwen3.8-27B`, bf16, 27,78 G de paramètres, 18 fragments `safetensors`. Lu par
