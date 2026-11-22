@@ -4279,3 +4279,76 @@ The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-22/mote
 ⏵ Commit du résultat
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/en-cours.md reports/rapport-localite-poids-27b.md reports/localite-poids-27b.json journal/2026-11-22/moteur.md && git status --porcelain | grep -E \"^[AM]\" && git commit -q -F - <<'MSG' && git log --oneline -1\ … [1825 caractères tronqués]`
+
+  ```
+M  docs/pilotage/en-cours.md
+M  journal/2026-11-22/moteur.md
+A  reports/localite-poids-27b.json
+A  reports/rapport-localite-poids-27b.md
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-119]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du hook de commit
+
+- **job_output** `{"job_id": "bash-119", "timeout_ms": 300000, "wait": true}`
+
+  ```
+e0870191 A5 — LA LOCALITÉ DES POIDS EST NULLE SUR LE 27B (DROITE 45° AU BF16 COMME AU TERNAIRE) ; LE SEUL GAIN EST LE SEUIL : 1,55 B/P CONTRE 1,71 À ERREUR ÉGALE, −9 À −13 %
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérifier que la couche 0 est représentative : couches 3, 4, 31, 63
+
+- **bash** `{"command": "cd /tmp && timeout 1500 python3 - <<'PY'\nimport json,sys,os,numpy as np,time\nsys.path.insert(0,'/tmp'); from sft import tensor\nfrom hadamard import fwht\nCACHE='/tmp/sft_cache/'; wmap=json.load(open('/tmp/qwen_index.json'))['weight_map']\ndef charge(nom):\n    p=os.path.join(CACHE,no … [1157 caractères tronqués]`
+
+  ```
+couche   tenseur                forme                fenêtre 10/25/50 %  décile
+3        up                     (17408, 5120)      0.102  0.254  0.505   0.442
+3        down                   (5120, 17408)      0.107  0.257  0.510   0.442
+4        up                     (17408, 5120)      0.102  0.254  0.505   0.443
+4        down                   (5120, 17408)      0.107  0.257  0.510   0.443
+31       up                     (17408, 5120)      0.103  0.255  0.507   0.451
+31       down                   (5120, 17408)      0.106  0.255  0.507   0.450
+63       up                     (17408, 5120)      0.103  0.256  0.508   0.446
+63       down                   (5120, 17408)      0.112  0.266  0.519   0.472
+  ```
+
+### 🤖 Assistant
+
+⏵ Étendre la fiche aux cinq couches mesurées
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-localite-poids-27b.md", "new_string": "| **sans aucune localité** (`W/n_in`) | **0,10** | **0,25** | **0,50** |\n\nLes couches **3, 4, 31 et 63** (mêmes tenseurs `up_proj` et `down_proj`) donnent **0,102–0,112 · 0,254–0,2 … [254 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-localite-poids-27b.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-localite-poids-27b.md", "new_string": "- **Cinq couches** sont sondées (0, 3, 4, 31, 63 ; neuf matrices) ; les couches intermédiaires ne sont pas toutes\n  testées, et la courbe de fenêtre est par groupe de 128 destinatio … [232 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-localite-poids-27b.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json\np='reports/localite-poids-27b.json'\nd=json.load(open(p))\nd['resultats']['localite_couches_3_4_31_63']={\n \"tenseurs\":[\"mlp.up_proj\",\"mlp.down_proj\"],\n \"fenetres_10_25_50_pct\":{\"L3_up\":[0.10 … [1968 caractères tronqués]`
+
+  ```
+JSON mis à jour
+[stderr]
+  ❌ commit refusé : 2 fait(s) stagé(s) sans docs/pilotage/en-cours.md
+     · reports/localite-poids-27b.json
+     · reports/rapport-localite-poids-27b.md
+     → mettre l'état à jour, puis `git add docs/pilotage/en-cours.md`
+  ⛔ commit refusé : un fait sans ligne d'état.
+     mets docs/pilotage/en-cours.md à jour, puis :
+     git add docs/pilotage/en-cours.md
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\np='docs/pilotage/en-cours.md'\ns=open(p).read()\nold=\"la fenêtre d'origines suit la **droite 45°** sur le bf16 et le ternaire ;\"\nnew=\"la fenêtre d'origines suit la **droite 45°** sur le bf16 et le ternaire (neuf … [959 caractères tronqués]`

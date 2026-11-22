@@ -33,6 +33,10 @@ bf16 (fenêtres alignées sur des blocs de 128) :
 | `down_proj` (5 120 × 17 408) | 0,11 | 0,26 | 0,52 |
 | **sans aucune localité** (`W/n_in`) | **0,10** | **0,25** | **0,50** |
 
+Les couches **3, 4, 31 et 63** (mêmes tenseurs `up_proj` et `down_proj`) donnent **0,102–0,112 · 0,254–0,266 ·
+0,505–0,519**, avec un décile de 0,442–0,472 : la couche 0 est représentative, y compris la dernière couche (0,472,
+la moins gaussienne des neuf matrices).
+
 Et dans le fichier ternaire `Ternary-Bonsai-2-27B-Q2_0.gguf`, la même courbe pour
 `W = 128, 256, 512, 1024, 2048, 4096` donne **2,5 % · 5,0 % · 10,0 % · 20,0 % · 40,0 % · 80,0 %** : exactement `W/n_in`
 au dixième près, à chaque taille.
@@ -120,8 +124,8 @@ le gain plafonne donc à quelques pour cent, et seulement sur quelques matrices.
 
 - **L'erreur de Frobenius n'est pas la PPL.** Un gain d'octets à erreur égale peut déplacer la PPL dans les deux sens :
   seul un passage par le modèle complet tranche.
-- **Une seule couche** (la couche 0) est sondée en détail ; la courbe de fenêtre est par groupe de 128 destinations, et
-  d'autres granularités ne sont pas testées.
+- **Cinq couches** sont sondées (0, 3, 4, 31, 63 ; neuf matrices) ; les couches intermédiaires ne sont pas toutes
+  testées, et la courbe de fenêtre est par groupe de 128 destinations — d'autres granularités ne sont pas testées.
 - **Mon quantifieur n'est pas exactement celui de Prism** (30,9 % de zéros contre 32,8 %) : un déplacement de seuil de
   ±0,05 change les erreurs de quelques pour cent.
 - **Révision du modèle de base** : le fichier ternaire date du 04/11, le dépôt du 07/11 ; une révision différente

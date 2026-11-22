@@ -9,12 +9,12 @@
 | Début | 2026-11-22 09:43 |
 | Durée | 2.9 h |
 | Tours | 9 |
-| Messages | 148 |
-| Appels d'outils | 153 |
+| Messages | 153 |
+| Appels d'outils | 159 |
 | Fichiers touchés | 4 |
-| Commandes | 119 |
+| Commandes | 122 |
 | Sous-agents | 0 |
-| Commits | 1 |
+| Commits | 3 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -392,7 +392,7 @@ La localité ne peut pas être *retrouvée*, elle doit être **imposée à la qu
 
 ### Tour 9 — oui, sois autonome jusqu'a 14h
 
-*34 appels d'outils.* Actions notables :
+*40 appels d'outils.* Actions notables :
 
 - bash — Vérifier l'heure et l'espace disque
 - web_fetch
@@ -408,11 +408,11 @@ La localité ne peut pas être *retrouvée*, elle doit être **imposée à la qu
 - read
 - bash — Trouver la ligne de roadmap à nommer
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/localite-poids-27b.json`
-- … et 18 autres
+- … et 23 autres
 
 **Synthèse produite :**
 
-⏵ Attente du hook de commit
+⏵ Étendre la fiche aux cinq couches mesurées
 
 ## 3. Travail accompli
 
@@ -421,7 +421,7 @@ La localité ne peut pas être *retrouvée*, elle doit être **imposée à la qu
 | Fichier | Écritures | Éditions |
 |---|---|---|
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/localite-poids-27b.json` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-localite-poids-27b.md` | 1 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-localite-poids-27b.md` | 1 | 3 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 0 | 5 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-22/moteur.md` | 0 | 2 |
 
@@ -467,7 +467,7 @@ La localité ne peut pas être *retrouvée*, elle doit être **imposée à la qu
 - **T1** Compiler llama.cpp amont avec gcc-15
 - **T1** Extraire les erreurs de nvcc
 - **T1** Inspecter la déclaration rsqrt de glibc
-- … et 79 autres
+- … et 82 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -595,7 +595,7 @@ La localité ne peut pas être *retrouvée*, elle doit être **imposée à la qu
 
 ## 5. Erreurs rencontrées
 
-9 sorties en erreur ou divergentes. Les premières :
+10 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : CMAKE_CUDA_FLAGS:STRING= CMAKE_CUDA_FLAGS_DEBUG:STRING=-g CMAKE_CUDA_FLAGS_MINSIZEREL:STRING=-O1 -DNDEBUG CMAKE_CUDA_FLAGS_RELEASE:STRING=-O3 -DNDEBUG CMAKE_CUDA_FLAGS_RELWITHDEBINFO:STRING=-O2 -g -DN
 - **T2** : sign_widths: [5120, 6144, 17408] len(sign_values): 28672 valeurs: [-1, 1] noms de poids signés: 401 | inverse: ['token_embd.weight'] blk.0.ffn_up.weight      codes=0.336 0.328 0.336 0.000  H=1.585 b/p
@@ -606,8 +606,11 @@ La localité ne peut pas être *retrouvée*, elle doit être **imposée à la qu
 - **T9** : === localité du bf16 de base (avant toute quantification) === qkv   (10240, 5120)  fenêtre sur 10/25/50 % des origines -> 0.11  0.27  0.52   (sans localité : 0.10 0.25 0.50) | top10 % d'une destinatio
 - **T9** : [stderr] Traceback (most recent call last):   File "<stdin>", line 8, in <module>   File "/tmp/hadamard.py", line 8, in fwht     b = a.reshape(-1, n//(2*h), 2, h) ValueError: cannot reshape array of s
 - **T9** : contrôle gaussien : top-10 % = 0.439 (théorie 0,325) | après rotation = 0.439  matrice   seuil  densité  erreur  b/p dense  b/p masque qkv        0.50    0.690  0.4585       1.71        1.82 qkv      
+- **T9** : JSON mis à jour [stderr]   ❌ commit refusé : 2 fait(s) stagé(s) sans docs/pilotage/en-cours.md      · reports/localite-poids-27b.json      · reports/rapport-localite-poids-27b.md      → mettre l'état 
 
 ## 6. Commits
 
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/en-cours.md reports/rapport-localite-poids-27b.md reports/localite-poids-27b.json jo
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY' import json p='reports/localite-poids-27b.json' d=json.load(open(p)) d['resultats']['loca
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY' p='docs/pilotage/en-cours.md' s=open(p).read() old="la fenêtre d'origines suit la **droit
 

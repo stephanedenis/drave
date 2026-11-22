@@ -6,13 +6,52 @@
     "modele_base": "Qwen/Qwen3.8-27B (bf16, 27.78 G parametres, 18 fragments safetensors)",
     "acces": "requetes HTTP partielles (en-tete safetensors + data_offsets), aucun telechargement complet",
     "tenseurs": {
-      "qkv": {"nom": "model.language_model.layers.0.linear_attn.in_proj_qkv.weight", "forme": [10240, 5120], "octets": 104857600},
-      "z": {"nom": "model.language_model.layers.0.linear_attn.in_proj_z.weight", "forme": [6144, 5120], "octets": 62914560},
-      "out": {"nom": "model.language_model.layers.0.linear_attn.out_proj.weight", "forme": [5120, 6144], "octets": 62914560},
-      "up": {"nom": "model.language_model.layers.0.mlp.up_proj.weight", "forme": [17408, 5120], "octets": 178257920},
-      "down": {"nom": "model.language_model.layers.0.mlp.down_proj.weight", "forme": [5120, 17408], "octets": 178257920}
+      "qkv": {
+        "nom": "model.language_model.layers.0.linear_attn.in_proj_qkv.weight",
+        "forme": [
+          10240,
+          5120
+        ],
+        "octets": 104857600
+      },
+      "z": {
+        "nom": "model.language_model.layers.0.linear_attn.in_proj_z.weight",
+        "forme": [
+          6144,
+          5120
+        ],
+        "octets": 62914560
+      },
+      "out": {
+        "nom": "model.language_model.layers.0.linear_attn.out_proj.weight",
+        "forme": [
+          5120,
+          6144
+        ],
+        "octets": 62914560
+      },
+      "up": {
+        "nom": "model.language_model.layers.0.mlp.up_proj.weight",
+        "forme": [
+          17408,
+          5120
+        ],
+        "octets": 178257920
+      },
+      "down": {
+        "nom": "model.language_model.layers.0.mlp.down_proj.weight",
+        "forme": [
+          5120,
+          17408
+        ],
+        "octets": 178257920
+      }
     },
-    "modele_ternaire": {"fichier": "Ternary-Bonsai-2-27B-Q2_0.gguf", "taille_octets": 7626008928, "quantification": "Q2_0 (2 bits par poids, blocs de 64, echelle f16, g128 effectif)"},
+    "modele_ternaire": {
+      "fichier": "Ternary-Bonsai-2-27B-Q2_0.gguf",
+      "taille_octets": 7626008928,
+      "quantification": "Q2_0 (2 bits par poids, blocs de 64, echelle f16, g128 effectif)"
+    },
     "metriques": {
       "courbe_de_fenetre": "part de l'energie d'un groupe de 128 destinations contenue dans la meilleure fenetre de W origines (alignee sur des blocs de 128) ; reference sans localite = W/n_in",
       "part_du_decile": "part de l'energie d'une destination prise par ses 10 % de plus grandes entrees ; reference gaussienne = 0.4393",
@@ -22,55 +61,316 @@
   },
   "resultats": {
     "localite_bf16_couche0": {
-      "fenetres_10_25_50_pct": {"qkv": [0.11, 0.27, 0.52], "z": [0.11, 0.27, 0.53], "out": [0.11, 0.27, 0.52], "down": [0.11, 0.26, 0.52]},
-      "reference_45_degres": [0.10, 0.25, 0.50],
+      "fenetres_10_25_50_pct": {
+        "qkv": [
+          0.11,
+          0.27,
+          0.52
+        ],
+        "z": [
+          0.11,
+          0.27,
+          0.53
+        ],
+        "out": [
+          0.11,
+          0.27,
+          0.52
+        ],
+        "down": [
+          0.11,
+          0.26,
+          0.52
+        ]
+      },
+      "reference_45_degres": [
+        0.1,
+        0.25,
+        0.5
+      ],
       "verdict": "aucune localite : la fenetre suit exactement la droite 45 degres"
     },
     "localite_ternaire_stocke": {
-      "fenetres_128_256_512_1024_2048_4096": [0.025, 0.050, 0.100, 0.200, 0.400, 0.800],
+      "fenetres_128_256_512_1024_2048_4096": [
+        0.025,
+        0.05,
+        0.1,
+        0.2,
+        0.4,
+        0.8
+      ],
       "verdict": "exactement W/n_in au dixieme pres a chaque taille"
     },
-    "part_du_decile_superieur": {"qkv": 0.444, "z": 0.445, "out": 0.446, "down": 0.444, "gaussienne_mesuree": 0.4391, "gaussienne_theorie": 0.4393, "verdict": "les lignes sont gaussiennes : la concentration apparente est une statistique d'ordre, pas une structure"},
-    "erreur_ternaire_seuil_0_5": {"qkv": 0.4585, "out": 0.4778, "down": 0.4485, "densite": 0.690},
+    "part_du_decile_superieur": {
+      "qkv": 0.444,
+      "z": 0.445,
+      "out": 0.446,
+      "down": 0.444,
+      "gaussienne_mesuree": 0.4391,
+      "gaussienne_theorie": 0.4393,
+      "verdict": "les lignes sont gaussiennes : la concentration apparente est une statistique d'ordre, pas une structure"
+    },
+    "erreur_ternaire_seuil_0_5": {
+      "qkv": 0.4585,
+      "out": 0.4778,
+      "down": 0.4485,
+      "densite": 0.69
+    },
     "balayage_du_seuil": {
-      "qkv": {"0.50": [0.690, 0.4585], "0.75": [0.550, 0.4341], "1.00": [0.425, 0.4532], "1.25": [0.318, 0.5132], "1.50": [0.231, 0.5988]},
-      "down": {"0.50": [0.690, 0.4485], "0.75": [0.549, 0.4146], "1.00": [0.424, 0.4332], "1.25": [0.318, 0.5139], "1.50": [0.230, 0.5767]}
+      "qkv": {
+        "0.50": [
+          0.69,
+          0.4585
+        ],
+        "0.75": [
+          0.55,
+          0.4341
+        ],
+        "1.00": [
+          0.425,
+          0.4532
+        ],
+        "1.25": [
+          0.318,
+          0.5132
+        ],
+        "1.50": [
+          0.231,
+          0.5988
+        ]
+      },
+      "down": {
+        "0.50": [
+          0.69,
+          0.4485
+        ],
+        "0.75": [
+          0.549,
+          0.4146
+        ],
+        "1.00": [
+          0.424,
+          0.4332
+        ],
+        "1.25": [
+          0.318,
+          0.5139
+        ],
+        "1.50": [
+          0.23,
+          0.5767
+        ]
+      }
     },
     "masque_top_k": {
-      "qkv": {"top50": [0.4385, 1.62, 1.62], "top40": [0.4622, 1.49, 1.52], "top30": [0.5274, 1.31, 1.43]},
-      "out": {"top50": [0.4554, 1.62, 1.62], "top40": [0.4734, 1.49, 1.52], "top30": [0.5197, 1.31, 1.42]},
-      "down": {"top50": [0.4141, 1.62, 1.62], "top40": [0.4494, 1.50, 1.52], "top30": [0.5153, 1.31, 1.42]},
+      "qkv": {
+        "top50": [
+          0.4385,
+          1.62,
+          1.62
+        ],
+        "top40": [
+          0.4622,
+          1.49,
+          1.52
+        ],
+        "top30": [
+          0.5274,
+          1.31,
+          1.43
+        ]
+      },
+      "out": {
+        "top50": [
+          0.4554,
+          1.62,
+          1.62
+        ],
+        "top40": [
+          0.4734,
+          1.49,
+          1.52
+        ],
+        "top30": [
+          0.5197,
+          1.31,
+          1.42
+        ]
+      },
+      "down": {
+        "top50": [
+          0.4141,
+          1.62,
+          1.62
+        ],
+        "top40": [
+          0.4494,
+          1.5,
+          1.52
+        ],
+        "top30": [
+          0.5153,
+          1.31,
+          1.42
+        ]
+      },
       "lecture": "trois valeurs : erreur, b/p avec positions a l'entropie, b/p avec masque de 1 bit"
     },
     "rotation": {
-      "erreur_ternaire_par_taille_de_bloc": {"64": 0.4589, "128": 0.4590, "256": 0.4588, "512": 0.4587, "1024": 0.4586},
-      "primal_contre_tourne": {"qkv": [0.4585, 0.4590, 0.4586], "down": [0.4485, 0.4585, 0.4586]},
+      "erreur_ternaire_par_taille_de_bloc": {
+        "64": 0.4589,
+        "128": 0.459,
+        "256": 0.4588,
+        "512": 0.4587,
+        "1024": 0.4586
+      },
+      "primal_contre_tourne": {
+        "qkv": [
+          0.4585,
+          0.459,
+          0.4586
+        ],
+        "down": [
+          0.4485,
+          0.4585,
+          0.4586
+        ]
+      },
       "lecture": "la taille de bloc de la Hadamard ne change pas l'erreur ; la rotation n'aide pas (et coute 2,2 % sur down)"
     },
     "detournement_hadamard": {
-      "validation_matrice_plantee": {"correlation_bonne_convention": 1.0000, "correlation_mauvaise_convention": -0.0001, "correlation_sans_detournement": -0.0003},
-      "couche0_qkv_primale_contre_nulles": {"primal": [3875, 2.99, 4.37], "nulle_permutee": [3896, 2.64, 3.54], "nulle_signes_faux": [3870, 3.00, 3.59], "lecture": "[dims pour 80 % de l'energie, max/min du profil, kurtosis]"},
-      "robustesse_segment_de_signes": {"segment_correct": 3811, "autre_segment": 3810, "signes_aleatoires": 3810},
+      "validation_matrice_plantee": {
+        "correlation_bonne_convention": 1.0,
+        "correlation_mauvaise_convention": -0.0001,
+        "correlation_sans_detournement": -0.0003
+      },
+      "couche0_qkv_primale_contre_nulles": {
+        "primal": [
+          3875,
+          2.99,
+          4.37
+        ],
+        "nulle_permutee": [
+          3896,
+          2.64,
+          3.54
+        ],
+        "nulle_signes_faux": [
+          3870,
+          3.0,
+          3.59
+        ],
+        "lecture": "[dims pour 80 % de l'energie, max/min du profil, kurtosis]"
+      },
+      "robustesse_segment_de_signes": {
+        "segment_correct": 3811,
+        "autre_segment": 3810,
+        "signes_aleatoires": 3810
+      },
       "cout": "3,1 s pour 10240 x 5120 (5 blocs de 1024)"
     },
     "enveloppe_d_echelle": {
-      "r2_par_tete": {"attn_qkv_L0": 0.307, "attn_gate_L0": 0.113, "ssm_out_L0": 0.031, "ssm_out_L1": 0.017, "attn_output_L3": 0.019, "ffn_up_L0": 0.078},
-      "rang_pour_90_pct": {"attn_qkv_L0": 4, "attn_gate_L0": 23, "ssm_out_L0": 21, "ssm_out_L1": 35, "attn_output_L3": 35, "ffn_up_L0": 33},
+      "r2_par_tete": {
+        "attn_qkv_L0": 0.307,
+        "attn_gate_L0": 0.113,
+        "ssm_out_L0": 0.031,
+        "ssm_out_L1": 0.017,
+        "attn_output_L3": 0.019,
+        "ffn_up_L0": 0.078
+      },
+      "rang_pour_90_pct": {
+        "attn_qkv_L0": 4,
+        "attn_gate_L0": 23,
+        "ssm_out_L0": 21,
+        "ssm_out_L1": 35,
+        "attn_output_L3": 35,
+        "ffn_up_L0": 33
+      },
       "cout": "0.125 b/p = 7 % du fichier"
+    },
+    "localite_couches_3_4_31_63": {
+      "tenseurs": [
+        "mlp.up_proj",
+        "mlp.down_proj"
+      ],
+      "fenetres_10_25_50_pct": {
+        "L3_up": [
+          0.102,
+          0.254,
+          0.505
+        ],
+        "L3_down": [
+          0.107,
+          0.257,
+          0.51
+        ],
+        "L4_up": [
+          0.102,
+          0.254,
+          0.505
+        ],
+        "L4_down": [
+          0.107,
+          0.257,
+          0.51
+        ],
+        "L31_up": [
+          0.103,
+          0.255,
+          0.507
+        ],
+        "L31_down": [
+          0.106,
+          0.255,
+          0.507
+        ],
+        "L63_up": [
+          0.103,
+          0.256,
+          0.508
+        ],
+        "L63_down": [
+          0.112,
+          0.266,
+          0.519
+        ]
+      },
+      "part_du_decile": {
+        "L3": 0.442,
+        "L4": 0.443,
+        "L31": 0.451,
+        "L63": 0.446,
+        "L63_down": 0.472
+      },
+      "verdict": "la couche 0 est representative ; la plus eloignee de la gaussienne est L63 (0,472)"
     }
   },
   "controles_negatifs": {
-    "fenetre_partagee_plantee": {"fenetres_128_256_512_1024_2048_4096": [0.202, 0.402, 0.801, 1.0, 1.0, 1.0], "verdict": "la metrique trouve une localite plantee des 1024 origines"},
-    "gaussienne_synthetique": {"part_du_decile": 0.4391, "theorie": 0.4393, "verdict": "la valeur mesuree sur le modele est celle d'une gaussienne"},
+    "fenetre_partagee_plantee": {
+      "fenetres_128_256_512_1024_2048_4096": [
+        0.202,
+        0.402,
+        0.801,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "verdict": "la metrique trouve une localite plantee des 1024 origines"
+    },
+    "gaussienne_synthetique": {
+      "part_du_decile": 0.4391,
+      "theorie": 0.4393,
+      "verdict": "la valeur mesuree sur le modele est celle d'une gaussienne"
+    },
     "detournement_sur_matrice_plantee": "recouvre la structure (corr 1.0000) et rejette la mauvaise convention (-0.0001)",
     "signes_faux_et_autre_segment": "profil identique au segment correct : le verdict ne depend pas du segment de signes"
   },
   "ce_qui_pourrait_le_rendre_faux": [
     "l'erreur de Frobenius n'est pas la PPL : un gain d'octets a erreur egale peut deplacer la PPL dans les deux sens",
-    "une seule couche mesuree (couche 0) ; la conclusion 'pas de localite' est par groupe de 128 destinations",
+    "neuf matrices sur cinq couches (0, 3, 4, 31, 63) ; les couches intermediaires non sondees",
     "mon quantifieur ternaire n'est pas exactement celui de Prism (30,9 % de zeros contre 32,8 % dans le fichier)",
     "le modele de base a peut-etre une revision differente de celle quantifiee par Prism (fichier du 04/11, depot du 07/11)",
-    "l'acces par plages suppose les offsets safetensors ; les formes et les ecarts-types obtenus (0,0157) le confirment, mais un decalage donnerait des valeurs aberrantes"
+    "l'acces par plages suppose les offsets safetensors ; les formes et les ecarts-types obtenus (0,0157) le confirment"
   ],
   "prochaine_action": "PPL d'une quantification a seuil 0,75 et 1,0 (meme taux d'erreur, 1,50-1,55 b/p) : requiere un ecrivain GGUF, non construit a ce jour"
 }
