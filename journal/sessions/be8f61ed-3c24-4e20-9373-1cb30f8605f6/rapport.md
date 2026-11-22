@@ -9,12 +9,12 @@
 | Début | 2026-11-22 09:43 |
 | Durée | 7.4 h |
 | Tours | 13 |
-| Messages | 216 |
-| Appels d'outils | 210 |
+| Messages | 218 |
+| Appels d'outils | 212 |
 | Fichiers touchés | 6 |
-| Commandes | 164 |
+| Commandes | 165 |
 | Sous-agents | 0 |
-| Commits | 7 |
+| Commits | 8 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -603,7 +603,7 @@ Elle est **juste pour la lecture, pas pour la compaction**. La liste afférente 
 
 ### Tour 13 — fais la même approche sur les autres couches. fais l'exercice en liste afférentes et listes efférentes affin de voir aus … [37 caractères tronqués]
 
-*8 appels d'outils.* Actions notables :
+*10 appels d'outils.* Actions notables :
 
 - bash — Listes efférentes des dimensions de la tête
 - bash — Comparer les deux axes sur quatre matrices
@@ -613,6 +613,7 @@ Elle est **juste pour la lecture, pas pour la compaction**. La liste afférente 
 - bash — Étendre fiche et JSON, valider
 - bash — Valider et commiter les deux axes
 - job_output
+- bash — Raccourcir la puce et commiter
 
 **Synthèse produite :**
 
@@ -673,7 +674,7 @@ Elle est **juste pour la lecture, pas pour la compaction**. La liste afférente 
 - **T1** Compiler llama.cpp amont avec gcc-15
 - **T1** Extraire les erreurs de nvcc
 - **T1** Inspecter la déclaration rsqrt de glibc
-- … et 124 autres
+- … et 125 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -828,4 +829,5 @@ Elle est **juste pour la lecture, pas pour la compaction**. La liste afférente 
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY' p='journal/2026-11-22/moteur.md'; s=open(p).read() note = """ ### 16 h 20 — A5 : la liste
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY' p='docs/pilotage/en-cours.md'; s=open(p).read() i=s.index('- **A5 — indices sémantiques, 
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY' p='docs/pilotage/en-cours.md'; s=open(p).read() i=s.index('- **A5 — indices sémantiques, 
+- ÉTAT — LA PUCE A5 DES INDICES SÉMANTIQUES RAMENÉE SOUS 80 MOTS : 58 MOTS, LE VERDICT ET LES DEUX LIENS CONSERVÉS" && git log --oneline -1
 

@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (13)
+## Commits du jour (14)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -21,6 +21,7 @@
 | 10:15 | `e50c2cfc` | COÛT — L'AGENT DSH COÛTE 1 005× LE PROFESSEUR (149,03 $ CONTRE 0,148 $ SUR 54 JOURS) ; 60 % AU PLEIN TARIF, 56 % EN LECTURE DE CACHE — LA NUIT N'EST PAS « ZÉRO API » | `AGENTS.md`, `ressources.md`, `en-cours.md` (+19) |
 | 12:37 | `331e2c94` | A5 — LA LOCALITÉ EST NULLE AUSSI SUR LES COUCHES 3, 4, 31 ET 63 : 0,102-0,112 / 0,254-0,266 / 0,505-0,519 CONTRE 0,10 / 0,25 / 0,50 ATTENDU SANS LOCALITÉ ; DÉCILE 0,442-0,472 CONTRE 0,439 GAUSSIEN | `en-cours.md`, `README.md`, `modele.md` (+7) |
 | 16:12 | `d6c035fc` | A5 — LA LISTE AFFÉRENTE EST UNE EMPREINTE DE SENS (« Paris » RAMÈNE SES TRADUCTIONS, « walking » SA MORPHOLOGIE ; JACCARD 0,10-0,21 CONTRE 0,031) MAIS ELLE NE COMPACTE RIEN, ET LA TÊTE N'A PAS LES CANAUX DU CORPS (r ≈ 0,00 CONTRE 0,90-0,97 ENTRE COUCHES) | `en-cours.md`, `README.md`, `attention.md` (+14) |
+| 17:04 | `99a5a436` | A5 — LES DEUX AXES, COUCHE PAR COUCHE : LA SEULE STRUCTURE FRANCHE EST EFFÉRENTE ET PRÉCOCE (COUCHE 0, 40 HUBS TOUS DANS LA VOIE v, 36 TÊTES SUR 48, 12× LE NUL) ; AUCUN HUB AU MILIEU, DANS LE FFN, NI SUR L'AXE AFFÉRENT | `en-cours.md`, `README.md`, `attention.md` (+13) |
 
 ## Chiffres du jour
 

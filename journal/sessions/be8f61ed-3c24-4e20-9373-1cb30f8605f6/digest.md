@@ -5472,3 +5472,25 @@ JSON étendu
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\np='docs/pilotage/en-cours.md'; s=open(p).read()\ni=s.index('- **A5 — indices sémantiques, 27B**'); j=s.index('\\n',i)\nnew=(\"- **A5 — indices sémantiques, 27B** (22/11) : la liste afférente est une empreinte de sen … [2168 caractères tronqués]`
+
+  ```
+❌ 1 anomalie(s) :
+     · puce > 80 mots : **A5 — indices sémantiques, 27B** (22/11) : la liste afféren
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-164]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du hook (la puce est encore trop longue)
+
+- **job_output** `{"job_id": "bash-164", "timeout_ms": 240000, "wait": true}`
+
+  ```
+99a5a436 A5 — LES DEUX AXES, COUCHE PAR COUCHE : LA SEULE STRUCTURE FRANCHE EST EFFÉRENTE ET PRÉCOCE (COUCHE 0, 40 HUBS TOUS DANS LA VOIE v, 36 TÊTES SUR 48, 12× LE NUL) ; AUCUN HUB AU MILIEU, DANS LE FFN, NI SUR L'AXE AFFÉRENT
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\np='docs/pilotage/en-cours.md'; s=open(p).read()\ni=s.index('- **A5 — indices sémantiques, 27B**'); j=s.index('\\n',i)\nnew=(\"- **A5 — indices sémantiques, 27B** (22/11) : l'empreinte de sens est **faible mais réell … [789 caractères tronqués]`
