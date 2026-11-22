@@ -7,14 +7,14 @@
 | Identifiant | `a9775987-49a7-4c03-82b1-375e8f0c5e03` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:31 |
-| Durée | 4.1 h |
+| Durée | 4.2 h |
 | Tours | 3 |
-| Messages | 158 |
-| Appels d'outils | 205 |
+| Messages | 174 |
+| Appels d'outils | 222 |
 | Fichiers touchés | 12 |
-| Commandes | 154 |
+| Commandes | 170 |
 | Sous-agents | 0 |
-| Commits | 2 |
+| Commits | 3 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -144,13 +144,27 @@ L'agent est un client DeepSeek : chaque `assistant/message` est facturé, **la n
 
 ### Tour 3 — ajuste les directives générales des agents pour que sdh connaisse bien les règles d'économies et reporte intelligemment  … [200 caractères tronqués]
 
-*1 appels d'outils.* Actions notables :
+*18 appels d'outils.* Actions notables :
 
 - bash — Measure directive word budgets
+- bash — Rewrite rule 12 and trim to budget
+- bash — Add preparation cycle and checklist
+- bash — Add night cycle to continuity, state and journal
+- bash — Fix continuity budget and timestamps
+- bash — Show violation detail
+- bash — Trim state and recheck T0 budget
+- bash — Final trim for T0 budget
+- bash — Read en-cours header line
+- bash — Inspect concurrent state changes
+- bash — Diff en-cours against HEAD
+- bash — Trim cost bullet and recheck budget
+- bash — Check journal notes and AGENTS diff
+- bash — Run all validators for directive change
+- … et 4 autres
 
 **Synthèse produite :**
 
-⏵ Mesure du budget d'AGENTS pour insérer le cycle sans dépasser 1 200 mots
+⏵ Attente du commit (hook d'archivage)
 
 ## 3. Travail accompli
 
@@ -213,7 +227,7 @@ L'agent est un client DeepSeek : chaque `assistant/message` est facturé, **la n
 - **T1** Inspect en-cours format without long session
 - **T1** Read results protocol
 - **T1** Read continuity intro and filing rules
-- … et 114 autres
+- … et 130 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -349,4 +363,5 @@ L'agent est un client DeepSeek : chaque `assistant/message` est facturé, **la n
 
 - SESSIONS — 5 MANDATS OUVERTS SUR 5 CLOS (4 EN PAUSE + S ACTIF) ; 241 DOSSIERS AUDITÉS, 3 ÉCARTS D'ÉTAT CORRIGÉS, ZÉRO ABANDONNÉ" -m "L'audit (tools/audit_sessio
 - COÛT — L'AGENT DSH COÛTE 1 005× LE PROFESSEUR (149,03 \$ CONTRE 0,148 \$ SUR 54 JOURS) ; 60 % AU PLEIN TARIF, 56 % EN LECTURE DE CACHE — LA NUIT N'EST PAS « ZÉR
+- DIRECTIVES — LA NUIT SE PRÉPARE EN REMISÉE ET S'EXÉCUTE EN LOCAL : LA RÈGLE 12, PLANS-TARIF ET CONTINUITÉ PORTENT LE CYCLE ; L'AGENT LANCE, VÉRIFIE, N'EXPLORE P
 

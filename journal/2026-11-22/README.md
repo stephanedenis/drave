@@ -5,12 +5,13 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**25 commits** · **3 session(s)** · **6 thème(s)**
+**26 commits** · **3 session(s)** · **7 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
+| attention | 1 | [attention.md](attention.md) |
 | distribue | 2 | [distribue.md](distribue.md) |
 | docs | 2 | [docs.md](docs.md) |
 | memoire | 4 | [memoire.md](memoire.md) |
@@ -22,8 +23,8 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `a9775987-49a7-4c03-82b1-375e8f0c5e03` | Clôturer les sessions du workspace | 2026-11-22 09:31 | 4.1 h | [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md) |
-| `be8f61ed-3c24-4e20-9373-1cb30f8605f6` | Ternary-Bonsai-2-27B comme candidat pour Drave | 2026-11-22 09:43 | 3.9 h | [rapport](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md) · [digest](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md) |
+| `a9775987-49a7-4c03-82b1-375e8f0c5e03` | Clôturer les sessions du workspace | 2026-11-22 09:31 | 4.2 h | [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md) |
+| `be8f61ed-3c24-4e20-9373-1cb30f8605f6` | Ternary-Bonsai-2-27B comme candidat pour Drave | 2026-11-22 09:43 | 4.0 h | [rapport](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md) · [digest](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md) |
 | `e181ce02-cd50-488a-a6be-e84b79d40dcc` | Documentation Drave avec diagrammes et implémentation | 2026-10-31 17:40 | 516.9 h | [rapport](../sessions/e181ce02-cd50-488a-a6be-e84b79d40dcc/rapport.md) · [digest](../sessions/e181ce02-cd50-488a-a6be-e84b79d40dcc/digest.md) |
 
 ## Tous les commits (heure réelle)
@@ -55,6 +56,7 @@
 | 10:15 | `e50c2cfc` | COÛT — L'AGENT DSH COÛTE 1 005× LE PROFESSEUR (149,03 $ CONTRE 0,148 $ SUR 54 JOURS) ; 60 % AU PLEIN TARIF, 56 % EN LECTURE DE CACHE — LA NUIT N'EST PAS « ZÉRO API » |
 | 12:33 | `e0870191` | A5 — LA LOCALITÉ DES POIDS EST NULLE SUR LE 27B (DROITE 45° AU BF16 COMME AU TERNAIRE) ; LE SEUL GAIN EST LE SEUIL : 1,55 B/P CONTRE 1,71 À ERREUR ÉGALE, −9 À −13 % |
 | 12:37 | `331e2c94` | A5 — LA LOCALITÉ EST NULLE AUSSI SUR LES COUCHES 3, 4, 31 ET 63 : 0,102-0,112 / 0,254-0,266 / 0,505-0,519 CONTRE 0,10 / 0,25 / 0,50 ATTENDU SANS LOCALITÉ ; DÉCILE 0,442-0,472 CONTRE 0,439 GAUSSIEN |
+| 13:38 | `3db1ee1e` | A5 — LES COUCHES DU MILIEU NE SONT PAS MOINS DIFFUSES (FENÊTRE IDENTIQUE À B=32 ET B=128 SUR 0/15/23/31/39/47/63) ; SEULE LA DERNIÈRE DIFFÈRE : RANG 77 % CONTRE 86-89 %, LIGNES 3,82× CONTRE 1,26-1,64 |
 
 ## Le récit de la journée (écrit à la main)
 
@@ -93,4 +95,12 @@ week-end remisé) ; la plus chère de la semaine est la nuit **15 → 16/11 : 4,
 La règle est corrigée : **DSH (l'agent) est un client API** — la nuit, il paie ; le local ne
 couvre que les outils. Le travail lourd (agent et professeur) va en remisée ; la nuit, l'agent
 lance des scripts et n'explore pas. Prochaine mesure : `--seuil-nuit 1` sur 7 nuits.
+### La règle du cycle de nuit (13 h 35 → 13 h 45)
+
+La mesure du coût a montré que la nuit est le plein tarif de l'agent : la règle 12 dit désormais
+**préparer en remisée, exécuter en local**. La fenêtre **11:30-19:30** sert à penser et écrire les
+scripts ; **19:30-11:30** exécute les runs GPU/CPU, et l'agent **lance, vérifie, note — il
+n'explore pas**. La checklist (objectif chiffré, scripts testés, échec, contrôle négatif, budget,
+heure d'arrêt) est dans [plans-tarif](../../docs/pilotage/plans-tarif.md) § 3. Une nuit non
+préparée paie le plein tarif : c'est le levier, pas une formalité.
 <!-- /notes -->

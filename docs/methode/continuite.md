@@ -16,6 +16,8 @@
 | fin de cycle | résultat + fiche + commit + `en-cours` + roadmap | jamais « le temps est écoulé » |
 
 - **Un cycle = un sous-chantier**, pas un round : plusieurs heures et délégations possibles.
+- **Le cycle de nuit** : préparer en remisée (plan, scripts, contrôles), exécuter en local ;
+  l'agent lance, vérifie, note, il n'explore pas. [`plans-tarif`](../pilotage/plans-tarif.md) § 3.
 - **On ne s'arrête pas sur un compteur** : si la limite tombe avant un résultat, écrire `en-cours` +
   [`REPRISE`](../../REPRISE.md), committer, puis `update_goal resume`.
 - **Un cycle bloqué** se **nomme** et l'on prend la **ligne suivante**.

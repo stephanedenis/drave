@@ -4492,3 +4492,392 @@ L'agent est un client DeepSeek : chaque `assistant/message` est facturé, **la n
 
 **Prochaine action** : `cout_api.py --seuil-nuit 1` sur les 7 prochaines nuits, et viser **< 30 %** de la facture au plein tarif (contre 60 %). Si la cible ne tient pas, le levier restant est la **longueur des sessions**, pas le prix.
 
+
+## Tour 3
+
+### 👤 Utilisateur
+
+ajuste les directives générales des agents pour que sdh connaisse bien les règles d'économies et reporte intelligemment les travaux couteux aux périodes à rabais et concentrer les travaux lourds localement pour les longues périodes à tarif élevé, moyennant une préparation minutieuse faite pendant la période économique.
+
+### 🤖 Assistant
+
+⏵ Mesure du budget d'AGENTS pour insérer le cycle sans dépasser 1 200 mots
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport re,pathlib\nfor f in ('AGENTS.md','docs/pilotage/plans-tarif.md','docs/methode/continuite.md','docs/methode/ressources.md'):\n    t=pathlib.Path(f).read_text()\n    print(f, len(re.findall(r'\\S+',t)), 'mots' … [81 caractères tronqués]`
+
+  ```
+AGENTS.md 1196 mots
+docs/pilotage/plans-tarif.md 1019 mots
+docs/methode/continuite.md 1174 mots
+docs/methode/ressources.md 1120 mots
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. Les tâches
+    indépendantes : **sous-agents** (2–4), sans toucher `en-cours`/`roadmap`/`AGENTS` ; ils
+    rendent un **diff**. **État** : une session écrit `en-cours` à la fois ; aucun fait
+    sans sa ligne (hook `verifie_etat_a_jour.py`). Git : `git add` explicite. La clôture met `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **Les GPU sont exclusivement réservés à Drave** ; les **professeurs** passent par l'**API
+    DeepSeek** (`tools/llm/enseignant.py`), jamais par un serveur local (`llama-server`,
+    `ollama`). Garde-fous : `hauru-gpu-guard` (timer 30 s), `porte-ressources` (contrôle GPU).
+    → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+
+12. **Deux usages de DeepSeek, deux coûts** : **DSH (l'agent)** est un client API, **au plein
+    tarif la nuit** ; le **professeur** (`tools/llm/`) est l'aut
+… [335 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Réécriture de la règle 12 : préparer en remisée, exécuter en local la nuit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('AGENTS.md'); t=p.read_text()\n# 1) trims pour faire de la place (le budget est 1 200 mots)\nt=t.replace(\"`docs/` = état, vision, concepts (ce qui reste vrai quand les chiffres change … [2078 caractères tronqués]`
+
+  ```
+AGENTS mots : 1199
+  T0 max : 3956 mots (budget 4 000)
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+### 👤 Utilisateur
+
+<system-reminder>
+Updated instructions from: AGENTS.md
+
+This file changed after it was loaded. Use the following content instead of the previously loaded instructions from this file.
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants.** Dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; ne pas les recopier ici.
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. Le détail n'est pas ici : il est dans [`docs/methode/`](docs/methode/)
+> (tableau § 3). L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+> [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+
+## 1. La vision (l'essentiel)
+
+**Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. Construire le moteur et modèle optimisé qui rend cette structure observable, décomposable, répartissable et rejouable permet d'atteindre de nouveaux sommets. L'approche par **bus d'événements** rend chaque bloc fonctionnel optimisable, comparable et substituable (neuronal là où l'intuition aide, computationnel là où la fiabilité prime).
+
+Né du besoin de faire tourner des modèles **de types différents** sur des machines **limitées**, de les
+**combiner**, de les **décomposer** en couches et grappes exécutables par du matériel divers, voire **distribué
+en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejouer** des événements.
+
+
+## 2. Les règles non négociables
+
+1. **Rangement** : `docs/` = état, vision, concepts ; `reports/` =
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat qui traîne dans
+   `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+   rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R…). *Sans contrôle négatif, ce n'est pas un
+   résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; le registre est dans `$JOURNAUX/registre.txt` et le verdict se lit par `awk '$2 != 0'` — **jamais** par les marqueurs ni à travers un tube. Rouges
+   tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   [`docs/methode/portes.md`](docs/methode/portes.md)
+4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
+   `tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. La surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
+6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
+   la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
+7. **La roadmap** ([`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md)) : chaque chantier a une **prochaine action** ; l'ordre est la **valeur** et les **dépendances**, jamais une date. Un chantier est **fini** quand il est
+   mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
+8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
+   — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+9. **Les illustrations sont des SVG.** Aucun **ASCII art**. Un schéma est un **`.svg`**
+   (direct ou généré par **docwatch** depuis `.mmd`/`.puml`) avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+   `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
+   → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. Les tâches
+    indépendantes : **sous-agents** (2–4), sans toucher `en-cours`/`roadmap`/`AGENTS` ; ils
+    rendent un **diff**. **État** : une session écrit `en-cours` à la fois ; aucun fait
+    sans sa ligne (hook `verifie_etat_a_jour.py`). Git : `git add` explicite. La clôture met `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **Les GPU sont exclusivement réservés à Drave** ; les **professeurs** passent par l'**API
+    DeepSeek** (`tools/llm/enseignant.py`), jamais par un serveur local (`llama-server`,
+    `ollama`). Garde-fous : `hauru-gpu-guard` (timer 30 s), `porte-ressources` (contrôle GPU).
+    → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+
+12. **Deux usages de DeepSeek, deux coûts** : **DSH (l'agent)** est un client API, **au plein
+    tarif la nuit** ; le **professeur** (`tools/llm/`) est l'autre. **Remisée 11:30 → 19:30** :
+    les **tokens** — penser, écrire les scripts, les lots, **la nuit se prépare** ; **pleine
+    19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
+    **l'agent au minimum** (lancer, vérifier, noter — pas explorer). **Deux files** ; une tâche
+    coûteuse ne commence pas en pleine. `tools/cout_api.py`. →
+    [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
+
+## 3. Routage : lire le document de sa tâche, pas les autres
+
+| si la tâche est… | lire |
+|---|---|
+| comprendre la **vision** (les flots, les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
+| la **roadmap** (A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la lecture rapide** et son backlog | [`docs/theorie/lecture-rapide.md`](docs/theorie/lecture-rapide.md) · [`docs/pilotage/backlog/index.md`](docs/pilotage/backlog/index.md) |
+| comprendre la mission et les priorités | [`docs/methode/mission.md`](docs/methode/mission.md) |
+| écrire un résultat (fiche, JSON, commit, journal) | [`docs/methode/resultats.md`](docs/methode/resultats.md) |
+| ranger un fichier, revue de documentation, synthèse | [`docs/methode/rangement.md`](docs/methode/rangement.md) |
+| **charger le contexte** | [`docs/methode/contexte.md`](docs/methode/contexte.md) |
+| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+| **rapporter à l'humain, un round** | [`docs/methode/relations-humaines.md`](docs/methode/relations-humaines.md) |
+| **dessiner un schéma** | [`docs/methode/illustrations.md`](docs/methode/illustrations.md) |
+| lancer ou lire les portes | [`docs/methode/portes.md`](docs/methode/portes.md) |
+| étudier Panini/Nipada, la généalogie | [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md) |
+| concevoir un test d'entrée/sortie, corriger | [`docs/methode/miroir.md`](docs/methode/miroir.md) |
+| planifier une campagne, le matériel | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+| **le protocole sémantique** (rejouer, convergence, sens → texte, raisonnement gelé) | [`docs/theorie/protocole-semantique.md`](docs/theorie/protocole-semantique.md) |
+| **l'état courant** (synthèse + chantiers + questions) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
+| le **vocabulaire** (couche vs étage, termes du dépôt) | [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md) |
+| **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
+| la carte de la documentation | [`docs/README.md`](docs/README.md) |
+
+> **Chargement facultatif.** Les documents de cette table, `en-cours`, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le fichier de tâche suffit. Charger « pour être
+> complet » coûte et périme.
+
+> **Le contexte est un budget.** Par défaut : `AGENTS.md` + `en-cours` + **un** document de tâche
+> ([`docs/methode/contexte.md`](docs/methode/contexte.md) ; vérifier `tools/taille_documents.py`).
+
+## 4. Le minimum avant de conclure
+
+- l'état est à jour dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) (synthèse, chantiers, questions en attente) ;
+- la **roadmap** est à jour : le chantier fini y est marqué, le suivant est désigné ;
+- la fiche est dans `reports/`, le récit dans `journal/`, le commit porte le chiffre ;
+- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+- la revue de documentation passe, et les liens résolvent.
+- le budget de contexte est vérifié : `python3 tools/taille_documents.py`.
+- l'état est court et reprenable : `tools/verifie_en_cours.py` ; journal : `tools/verifie_journal.py`.
+- les schémas sont des SVG valides et référencés : `tools/verifier_schemas.py`.
+
+</system-reminder>
+
+### 🤖 Assistant
+
+⏵ Ajout du cycle détaillé et de la checklist de préparation dans `plans-tarif.md`
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/plans-tarif.md'); t=p.read_text()\nold=\"\"\"## 3. La journée type\n\n| heure (EST) | fenêtre | la file |\n|---|---|---|\n| 08:00 → 11:30 | **pleine** | le local : le GP … [3779 caractères tronqués]`
+
+  ```
+plans-tarif ok
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+4
+  ```
+
+### 🤖 Assistant
+
+⏵ Le cycle entre dans continuité, l'état et le récit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M' && python3 - <<'PY'\nimport pathlib\n# continuité : le cycle de nuit\np=pathlib.Path('docs/methode/continuite.md'); t=p.read_text()\nold=\"- **Un cycle = un sous-chantier**, pas un round : plusieurs heures et délégation … [4055 caractères tronqués]`
+
+  ```
+13:41
+ok
+  ❌ 2 violation(s) :
+     · docs/methode/continuite.md : 1209 mots > budget 1200 (T0)
+  en-cours · 1620 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 🤖 Assistant
+
+⏵ Deux corrections : le budget de `continuite.md` et l'heure réelle (13 h 45)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/methode/continuite.md'); t=p.read_text()\nold=\"\"\"- **Le cycle de nuit** : un goal de nuit se **prépare en remisée** (plan, scripts, contrôles,\n  budget) et s'**exécute en loc … [1137 caractères tronqués]`
+
+  ```
+ok
+  ❌ 1 violation(s) :
+  en-cours · 1620 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ plans cohérents
+  ```
+
+### 🤖 Assistant
+
+⏵ Identification de la violation restante
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/taille_documents.py 2>&1 | grep -A3 \"violation\"; python3 - <<'PY'\nimport re,pathlib\nt=pathlib.Path('docs/methode/continuite.md').read_text(); print('continuite',len(re.findall(r'\\S+',t)))\nt=pathlib.Path('AGENTS.md … [104 caractères tronqués]`
+
+  ```
+❌ 1 violation(s) :
+     · T0 : 4019 mots (AGENTS + en-cours + une tâche) > budget 4 000
+continuite 1200
+AGENTS 1199
+  ```
+
+### 🤖 Assistant
+
+⏵ Resserrage de l'état pour le budget T0 (4 000 mots)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace(\"**1 005×** — **149,03 $** DSH contre **0,148 $** professeur sur 54 jours ; **60 %** au plein tarif ; **56 %** en lecture de … [1114 caractères tronqués]`
+
+  ```
+en-cours 1603
+  T0 max : 4002 mots (budget 4 000)
+  ❌ 1 violation(s) :
+  en-cours · 1603 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nt=t.replace(\"(la règle du cycle : la nuit se prépare en remisée et s'exécute en local ; le coût des deux usages est mesuré)\",\n         … [263 caractères tronqués]`
+
+  ```
+en-cours 1603
+  T0 max : 4002 mots (budget 4 000)
+  ❌ 1 violation(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,4p docs/pilotage/en-cours.md", "description": "Read en-cours header line"}`
+
+  ```
+# En ce moment
+
+**Mis à jour : 2026-11-22, 13 h 20 HNE (A5 — la localité des poids est nulle, la fenêtre suit la droite 45° sur le bf16 comme sur le ternaire ; le seul gain est le seuil ternaire, −9 à −13 % d'octets à erreur égale)**
+  ```
+
+### 🤖 Assistant
+
+⏵ Une autre session a écrit l'état : je lis la version courante avant de toucher quoi que ce soit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short; echo \"--- HEAD\"; git log --oneline -3; echo \"--- grep\"; grep -n \"a9775987\\|Coût — deux usages\\|1 005\\|cycle\\|A5\" docs/pilotage/en-cours.md | head -20", "description": "Inspect concurrent state changes"}`
+
+  ```
+M AGENTS.md
+ M docs/methode/continuite.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/plans-tarif.md
+ M journal/2026-11-22/README.md
+ M journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md
+--- HEAD
+3db1ee1e A5 — LES COUCHES DU MILIEU NE SONT PAS MOINS DIFFUSES (FENÊTRE IDENTIQUE À B=32 ET B=128 SUR 0/15/23/31/39/47/63) ; SEULE LA DERNIÈRE DIFFÈRE : RANG 77 % CONTRE 86-89 %, LIGNES 3,82× CONTRE 1,26-1,64
+331e2c94 A5 — LA LOCALITÉ EST NULLE AUSSI SUR LES COUCHES 3, 4, 31 ET 63 : 0,102-0,112 / 0,254-0,266 / 0,505-0,519 CONTRE 0,10 / 0,25 / 0,50 ATTENDU SANS LOCALITÉ ; DÉCILE 0,442-0,472 CONTRE 0,439 GAUSSIEN
+e0870191 A5 — LA LOCALITÉ DES POIDS EST NULLE SUR LE 27B (DROITE 45° AU BF16 COMME AU TERNAIRE) ; LE SEUL GAIN EST LE SEUIL : 1,55 B/P CONTRE 1,71 À ERREUR ÉGALE, −9 À −13 %
+--- grep
+3:**Mis à jour : 2026-11-22, 13 h 20 HNE (A5 — la localité des poids est nulle, la fenêtre suit la droite 45° sur le bf16 comme sur le ternaire ; le seul gain est le seuil ternaire, −9 à −13 % d'octets à erreur égale)**
+16:### Session `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Coût, les deux usages de DeepSeek *(actif)*
+18:- **Id** : `a9775987-49a7-4c03-82b1-375e8f0c5e03` — [`plan.md`](../../
+… [2046 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git diff docs/pilotage/en-cours.md | head -80", "description": "Diff en-cours against HEAD"}`
+
+  ```
+diff --git a/docs/pilotage/en-cours.md b/docs/pilotage/en-cours.md
+index 93da5d9e..fe5cacb5 100644
+--- a/docs/pilotage/en-cours.md
++++ b/docs/pilotage/en-cours.md
+@@ -21,17 +21,17 @@
+ - **Ambition** : le prix d'une tâche en deux lignes, et la nuit plus jamais « gratuite » par convention.
+ - **Stratégie** : les traces d'abord, le prix par fenêtre, puis la règle.
+ - **Objectif final** : deux compteurs, une règle de nuit, des leviers chiffrés.
+-- **Fait** : **1 005×** — **149,03 $** DSH contre **0,148 $** professeur sur 54 jours ; **60 %** au plein tarif ; **56 %** en lecture de cache ; borne haute **169,41 $** ; **5/5** mandats clos (`d916d591`) ; [fiche](../../reports/rapport-cout-deux-usages.md), [JSON](../../reports/cout-api.json).
+-- **Ce qu'elle fait** : la règle des **deux usages** ; les leviers — **−44,67 $** en déplaçant le plein, **−41,9 $** (projection) en divisant le contexte, la nuit à scripts.
++- **Fait** : **1 005×** — **149,03 $** DSH contre **0,148 $** professeur ; **60 %** au plein tarif ; **56 %** en lecture de cache ; borne haute **169,41 $** ; **règle 12** et **cycle de préparation** ; **5/5** mandats clos (`d916d591`) ; [fiche](../../reports/rapport-cout-deux-usa
+… [2566 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Une autre session a commité l'A5 : je n'y touche pas, je resserre ma ligne de coût
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\nold=\"- **Coût — deux usages** : **149,03 $** DSH contre **0,148 $** professeur (**1 005×**) ; **60 %** au plein, **56 %** en cache ; [fi … [692 caractères tronqués]`
+
+  ```
+en-cours 1603
+  T0 max : 3992 mots (budget 4 000)
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+ AGENTS.md                                          | 21 ++++++++--------
+ docs/methode/continuite.md                         |  2 ++
+ docs/pilotage/en-cours.md                          |  8 +++----
+ docs/pilotage/plans-tarif.md                       | 28 +++++++++++++++++++---
+ journal/2026-11-22/README.md                       |  9 +++++++
+ .../a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md   |  6 ++---
+ 6 files changed, 53 insertions(+), 21 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des diffs et des quatre contrôles avant commit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -c \"La clôture des sessions\\|Le coût des deux usages\\|La règle du cycle\" journal/2026-11-22/README.md; git diff AGENTS.md | head -70", "description": "Check journal notes and AGENTS diff"}`
+
+  ```
+3
+diff --git a/AGENTS.md b/AGENTS.md
+index e76cf310..012ffec5 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -19,22 +19,20 @@ en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejo
+ 
+ ## 2. Les règles non négociables
+ 
+-1. **Rangement** : `docs/` = état, vision, concepts (ce qui reste vrai quand les chiffres changent) ; `reports/` =
++1. **Rangement** : `docs/` = état, vision, concepts ; `reports/` =
+    résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat qui traîne dans
+    `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+ 2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+    rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+    `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R…). *Sans contrôle négatif, ce n'est pas un
+    résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+-3. **Les portes** : `bash tools/toutes-les-portes.sh` ; le registre est dans `$JOURNAUX/registre.txt` (affiché au
+-   lancement) et le verdict se l
+… [4010 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/verifie_en_cours.py; python3 tools/sessions.py --check --strict; python3 tools/audit_sessions.py --verifier | tail -1; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/verifie_journal.py 2>&1 | tail -1 … [60 caractères tronqués]`
+
+  ```
+en-cours · 1593 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ plans cohérents
+  ✅ chaque mandat ouvert est dans en-cours ; chaque session d'en-cours a un plan
+  revue de documentation · 837 fiche(s) · 1151 JSON · 131 doc(s) · 91 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit des directives : la nuit se prépare en remisée, s'exécute en local
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/taille_documents.py 2>&1 | tail -2; git add AGENTS.md docs/methode/continuite.md docs/pilotage/en-cours.md docs/pilotage/plans-tarif.md journal/2026-11-22/README.md journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/ … [104 caractères tronqués]`
+
+  ```
+✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+ AGENTS.md                                          | 21 ++++++++--------
+ docs/methode/continuite.md                         |  2 ++
+ docs/pilotage/en-cours.md                          |  8 +++----
+ docs/pilotage/plans-tarif.md                       | 28 +++++++++++++++++++---
+ journal/2026-11-22/README.md                       |  9 +++++++
+ .../a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md   |  6 ++---
+ 6 files changed, 53 insertions(+), 21 deletions(-)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"Le cycle : préparer\\|La préparation est le contrat\\|heure d'arrêt\\|nuit non préparée\" docs/pilotage/plans-tarif.md; wc -w docs/pilotage/plans-tarif.md", "description": "Verify pricing plan checklist content"}`
+
+  ```
+48:## 3. Le cycle : préparer en remisée, exécuter en local
+52:| **11:30 → 19:30** (remisée) | **penser et écrire** : le plan de la nuit, les scripts, les commandes exactes, les résultats attendus, le contrôle négatif, le budget, l'heure d'arrêt ; les lots API (tagger, distillation) | des tokens, **moitié prix** |
+56:**La préparation est le contrat de la nuit.** Avant 19:30, il faut :
+63:6. l'**heure d'arrêt** et ce qui doit être écrit au réveil.
+102:- **Une nuit non préparée paie le plein tarif** : l'agent qui cherche, teste et relance à 2 h du
+1303 docs/pilotage/plans-tarif.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git commit -m \"DIRECTIVES — LA NUIT SE PRÉPARE EN REMISÉE ET S'EXÉCUTE EN LOCAL : LA RÈGLE 12, PLANS-TARIF ET CONTINUITÉ PORTENT LE CYCLE ; L'AGENT LANCE, VÉRIFIE, N'EXPLORE PAS\" -m \"La mesure du coût (1 005×, 60 % au plein tarif) … [811 caractères tronqués]`
+
+  ```
+started background job bash-170
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit (hook d'archivage)
+
+- **job_output** `{"job_id": "bash-170", "timeout_ms": 600000, "wait": true}`

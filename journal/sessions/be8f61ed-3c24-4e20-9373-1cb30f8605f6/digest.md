@@ -4497,3 +4497,180 @@ JSON étendu
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\np='docs/pilotage/en-cours.md'; s=open(p).read()\nimport re\ni=s.index('- **A5 — localité des poids, 27B**'); j=s.index('\\n',i)\nnew=(\"- **A5 — localité des poids, 27B** (22/11) : la fenêtre d'origines suit la **dr … [2030 caractères tronqués]`
+
+  ```
+en-cours · 1583 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-126]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-126", "timeout_ms": 180000, "wait": true}`
+
+  ```
+3db1ee1e A5 — LES COUCHES DU MILIEU NE SONT PAS MOINS DIFFUSES (FENÊTRE IDENTIQUE À B=32 ET B=128 SUR 0/15/23/31/39/47/63) ; SEULE LA DERNIÈRE DIFFÈRE : RANG 77 % CONTRE 86-89 %, LIGNES 3,82× CONTRE 1,26-1,64
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+<system-reminder>
+Updated instructions from: AGENTS.md
+
+This file changed after it was loaded. Use the following content instead of the previously loaded instructions from this file.
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants.** Dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; ne pas les recopier ici.
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. Le détail n'est pas ici : il est dans [`docs/methode/`](docs/methode/)
+> (tableau § 3). L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+> [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+
+## 1. La vision (l'essentiel)
+
+**Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. Construire le moteur et modèle optimisé qui rend cette structure observable, décomposable, répartissable et rejouable permet d'atteindre de nouveaux sommets. L'approche par **bus d'événements** rend chaque bloc fonctionnel optimisable, comparable et substituable (neuronal là où l'intuition aide, computationnel là où la fiabilité prime).
+
+Né du besoin de faire tourner des modèles **de types différents** sur des machines **limitées**, de les
+**combiner**, de les **décomposer** en couches et grappes exécutables par du matériel divers, voire **distribué
+en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejouer** des événements.
+
+
+## 2. Les règles non négociables
+
+1. **Rangement** : `docs/` = état, vision, concepts ; `reports/` =
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat qui traîne dans
+   `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+   rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R…). *Sans contrôle négatif, ce n'est pas un
+   résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; le registre est dans `$JOURNAUX/registre.txt` et le verdict se lit par `awk '$2 != 0'` — **jamais** par les marqueurs ni à travers un tube. Rouges
+   tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   [`docs/methode/portes.md`](docs/methode/portes.md)
+4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
+   `tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. La surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
+6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
+   la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
+7. **La roadmap** ([`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md)) : chaque chantier a une **prochaine action** ; l'ordre est la **valeur** et les **dépendances**, jamais une date. Un chantier est **fini** quand il est
+   mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
+8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
+   — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+9. **Les illustrations sont des SVG.** Aucun **ASCII art**. Un schéma est un **`.svg`**
+   (direct ou généré par **docwatch** depuis `.mmd`/`.puml`) avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+   `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
+   → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. Les tâches
+    indépendantes : **sous-agents** (2–4), sans toucher `en-cours`/`roadmap`/`AGENTS` ; ils
+    rendent un **diff**. **État** : une session écrit `en-cours` à la fois ; aucun fait
+    sans sa ligne (hook `verifie_etat_a_jour.py`). Git : `git add` explicite. La clôture met `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **Les GPU sont exclusivement réservés à Drave** ; les **professeurs** passent par l'**API
+    DeepSeek** (`tools/llm/enseignant.py`), jamais par un serveur local (`llama-server`,
+    `ollama`). Garde-fous : `hauru-gpu-guard` (timer 30 s), `porte-ressources` (contrôle GPU).
+    → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+
+12. **Deux usages de DeepSeek, deux coûts** : **DSH (l'agent)** est un client API, **au plein
+    tarif la nuit** ; le **professeur** (`tools/llm/`) est l'autre. **Remisée 11:30 → 19:30** :
+    les **tokens** — penser, écrire les scripts, les lots, **la nuit se prépare** ; **pleine
+    19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
+    **l'agent au minimum** (lancer, vérifier, noter — pas explorer). **Deux files** ; une tâche
+    coûteuse ne commence pas en pleine. `tools/cout_api.py`. →
+    [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
+
+## 3. Routage : lire le document de sa tâche, pas les autres
+
+| si la tâche est… | lire |
+|---|---|
+| comprendre la **vision** (les flots, les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
+| la **roadmap** (A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la lecture rapide** et son backlog | [`docs/theorie/lecture-rapide.md`](docs/theorie/lecture-rapide.md) · [`docs/pilotage/backlog/index.md`](docs/pilotage/backlog/index.md) |
+| comprendre la mission et les priorités | [`docs/methode/mission.md`](docs/methode/mission.md) |
+| écrire un résultat (fiche, JSON, commit, journal) | [`docs/methode/resultats.md`](docs/methode/resultats.md) |
+| ranger un fichier, revue de documentation, synthèse | [`docs/methode/rangement.md`](docs/methode/rangement.md) |
+| **charger le contexte** | [`docs/methode/contexte.md`](docs/methode/contexte.md) |
+| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+| **rapporter à l'humain, un round** | [`docs/methode/relations-humaines.md`](docs/methode/relations-humaines.md) |
+| **dessiner un schéma** | [`docs/methode/illustrations.md`](docs/methode/illustrations.md) |
+| lancer ou lire les portes | [`docs/methode/portes.md`](docs/methode/portes.md) |
+| étudier Panini/Nipada, la généalogie | [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md) |
+| concevoir un test d'entrée/sortie, corriger | [`docs/methode/miroir.md`](docs/methode/miroir.md) |
+| planifier une campagne, le matériel | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+| **le protocole sémantique** (rejouer, convergence, sens → texte, raisonnement gelé) | [`docs/theorie/protocole-semantique.md`](docs/theorie/protocole-semantique.md) |
+| **l'état courant** (synthèse + chantiers + questions) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
+| le **vocabulaire** (couche vs étage, termes du dépôt) | [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md) |
+| **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
+| la carte de la documentation | [`docs/README.md`](docs/README.md) |
+
+> **Chargement facultatif.** Les documents de cette table, `en-cours`, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le fichier de tâche suffit. Charger « pour être
+> complet » coûte et périme.
+
+> **Le contexte est un budget.** Par défaut : `AGENTS.md` + `en-cours` + **un** document de tâche
+> ([`docs/methode/contexte.md`](docs/methode/contexte.md) ; vérifier `tools/taille_documents.py`).
+
+## 4. Le minimum avant de conclure
+
+- l'état est à jour dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) (synthèse, chantiers, questions en attente) ;
+- la **roadmap** est à jour : le chantier fini y est marqué, le suivant est désigné ;
+- la fiche est dans `reports/`, le récit dans `journal/`, le commit porte le chiffre ;
+- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+- la revue de documentation passe, et les liens résolvent.
+- le budget de contexte est vérifié : `python3 tools/taille_documents.py`.
+- l'état est court et reprenable : `tools/verifie_en_cours.py` ; journal : `tools/verifie_journal.py`.
+- les schémas sont des SVG valides et référencés : `tools/verifier_schemas.py`.
+
+</system-reminder>
+
+### 🤖 Assistant
+
+⏵ Réponse : le milieu n'est pas moins diffus, et pourquoi
+
+La mesure est faite et committée (`3db1ee1e`) : la réponse est **non sur les poids**, et l'intuition n'est pas fausse — elle vise le mauvais objet.
+
+## Les couches du milieu, mesurées
+
+`mlp.up_proj` (17 408 × 5 120), deux granularités de fenêtre, rang à 90 % (SVD aléatoire, 96 composantes), queue des normes de lignes :
+
+| couche | fenêtre `B = 32` (10/25/50 %) | fenêtre `B = 128` | rang 90 % | ligne max/méd |
+|---|---|---|---|---|
+| 0 | 0,104 · 0,258 · 0,510 | 0,102 · 0,255 · 0,506 | 83 (86 %) | 1,64 |
+| 15 | 0,105 · 0,259 · 0,511 | 0,102 · 0,255 · 0,506 | 84 (88 %) | 1,30 |
+| 23 | 0,106 · 0,261 · 0,514 | 0,104 · 0,257 · 0,508 | 85 (89 %) | 1,26 |
+| **31** | 0,106 · 0,262 · 0,515 | 0,103 · 0,255 · 0,507 | 84 (88 %) | 1,49 |
+| 39 | 0,106 · 0,262 · 0,515 | 0,104 · 0,259 · 0,511 | 85 (89 %) | 1,58 |
+| 47 | 0,106 · 0,261 · 0,515 | 0,103 · 0,256 · 0,508 | 85 (89 %) | 1,51 |
+| **63** | 0,105 · 0,260 · 0,512 | 0,103 · 0,256 · 0,508 | **74 (77 %)** | **3,82** |
+
+**Le milieu n'est pas moins diffus** : la courbe de fenêtre est identique partout, y compris à 32 origines — et c'est là que la granularité fine aurait dû révéler un faisceau serré. Et la seule couche qui sort du rang est la **dernière**, dans l'autre sens que l'intuition : rang 77 % au lieu de 86-89 %, destinations à 3,82× la médiane. C'est la signature d'une tâche de sortie de dimension effective basse (projection sur le vocabulaire), pas d'une spécialisation du milieu.
+
+## Pourquoi l'intuition ne se vérifie pas là
+
+1. **Un « faisceau de relations » cognitif est un sous-espace, pas un intervalle d'indices.** Un ensemble de destinations qui répondent à la même *feature* partage une direction dans l'espace d'activation — et une direction n'est pas un bloc contigu des origines. La localité d'ordre exigerait que la base des features soit alignée sur les axes, ce qu'elle n'est pas : c'est exactement ce que la rotation de Hadamard rend explicite (et ce que son dé-tournement ne récupère pas — mesuré).
+2. **La spécialisation des transformers est distribuée, pas concentrée.** Le milieu reste à rang 86-89 % : pas de goulot de basse dimension au milieu. C'est la *superposition* — beaucoup de features réparties, pas quelques dimensions dédiées. C'est précisément pour cela qu'on entraîne des dictionnaires creux (SAE) au lieu de lire les axes.
+3. **Le dernier étage est le seul à se resserrer**, ce qui est cohérent avec la littérature du « logit lens » : la sortie est de dimension effective plus basse, donc plus structurée — en rang et en valeurs extrêmes, pas en ordre.
+
+## Ce qui testerait vraiment l'hypothèse cognitive
+
+La spécialisation du milieu est du côté des **activations**. Trois mesures, dans l'ordre de valeur :
+
+1. **Densité d'activation par couche** (sortie de `silu(gate)·up` et sortie d'attention), à k fixé, avec **masque aléatoire de même densité** comme contrôle — c'est la mesure qui dit si les faisceaux sont moins diffus en profondeur.
+2. **Concentration des features** (part de l'énergie dans le top-k des dimensions actives) par couche, même contrôle.
+3. **Profil de « logit lens »** par profondeur, pour situer l'étage sémantique.
+
+Il faut un point d'accroche dans le graphe : une vingtaine de lignes dans l'arbre amont que j'ai compilé (dump d'un tenseur par couche sur un forward), puis l'analyse est la même qu'ici. Ordre de grandeur : 10 minutes de code, 2 minutes de run.
+
+Et l'enjeu pour Drave est direct : si le milieu est le plus creux en activations, alors **le régime d'abonnement par événements doit varier avec la profondeur** — dense aux deux bouts, événementiel au milieu. C'est ta phrase « chaque couche aura des patterns différents », mais elle se vérifie sur les flux, pas sur les matrices : les poids, eux, sont plats partout.
+
+Veux-tu que je pose le point d'accroche et lance la mesure 1 maintenant, ou qu'on laisse la nuit préparer la campagne (règle 12 : la remisée 11:30-19:30 est pour les tokens, la pleine pour le GPU/CPU par scripts préparés) ?
+

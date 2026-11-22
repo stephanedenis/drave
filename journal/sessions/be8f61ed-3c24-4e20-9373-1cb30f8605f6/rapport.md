@@ -7,9 +7,9 @@
 | Identifiant | `be8f61ed-3c24-4e20-9373-1cb30f8605f6` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:43 |
-| Durée | 3.9 h |
+| Durée | 4.0 h |
 | Tours | 10 |
-| Messages | 162 |
+| Messages | 164 |
 | Appels d'outils | 165 |
 | Fichiers touchés | 4 |
 | Commandes | 126 |
@@ -458,7 +458,32 @@ Les contrôles sont en place : fenêtre plantée retrouvée à 100 % dès 1 024 
 
 **Synthèse produite :**
 
-⏵ Le milieu est plat ; seule la dernière couche diffère — j'ajoute à la fiche
+⏵ Réponse : le milieu n'est pas moins diffus, et pourquoi
+
+La mesure est faite et committée (`3db1ee1e`) : la réponse est **non sur les poids**, et l'intuition n'est pas fausse — elle vise le mauvais objet.
+
+\## Les couches du milieu, mesurées
+
+`mlp.up_proj` (17 408 × 5 120), deux granularités de fenêtre, rang à 90 % (SVD aléatoire, 96 composantes), queue des normes de lignes :
+
+| couche | fenêtre `B = 32` (10/25/50 %) | fenêtre `B = 128` | rang 90 % | ligne max/méd |
+|---|---|---|---|---|
+| 0 | 0,104 · 0,258 · 0,510 | 0,102 · 0,255 · 0,506 | 83 (86 %) | 1,64 |
+| 15 | 0,105 · 0,259 · 0,511 | 0,102 · 0,255 · 0,506 | 84 (88 %) | 1,30 |
+| 23 | 0,106 · 0,261 · 0,514 | 0,104 · 0,257 · 0,508 | 85 (89 %) | 1,26 |
+| **31** | 0,106 · 0,262 · 0,515 | 0,103 · 0,255 · 0,507 | 84 (88 %) | 1,49 |
+| 39 | 0,106 · 0,262 · 0,515 | 0,104 · 0,259 · 0,511 | 85 (89 %) | 1,58 |
+| 47 | 0,106 · 0,261 · 0,515 | 0,103 · 0,256 · 0,508 | 85 (89 %) | 1,51 |
+| **63** | 0,105 · 0,260 · 0,512 | 0,103 · 0,256 · 0,508 | **74 (77 %)** | **3,82** |
+
+**Le milieu n'est pas moins diffus** : la courbe de fenêtre est identique partout, y compris à 32 origines — et c'est là que la granularité fine aurait dû révéler un faisceau serré. Et la seule couche qui sort du rang est la **dernière**, dans l'autre sens que l'intuition : rang 77 % au lieu de 86-89 %, destinations à 3,82× la médiane. C'est la signature d'une tâche de sortie de dimension effective basse (projection sur le vocabulaire), pas d'une spécialisation du milieu.
+
+\## Pourquoi l'intuition ne se vérifie pas là
+
+1. **Un « faisceau de relations » cognitif est un sous-espace, pas un intervalle d'indices.** Un ensemble de destinations qui répondent à la même *feature* partage une direction dans l'espace d'activation — et une direction n'est pas un bloc contigu des origines. La localité d'ordre exigerait que la base des features soit alignée sur les axes, ce qu'elle n'est pas : c'est exactement ce que la rotation de Hadamard rend explicite (et ce que son dé-tournement ne récupère pas — mesuré).
+2. **La spécialisation des transformers est distribuée, pas concentrée.** Le milieu reste à rang 86-89 % : pas de goulot de basse dimension au milieu. C'est la *superposition* — beaucoup de features réparties, pas quelques dimensions dédiées. C'est précisément pour cela qu'on entraîne des dictionnaires creux (SAE) au lieu de lire les axes.
+3. **Le dernier étage est le seul à se resserrer**, ce qui est cohérent avec la littérature du « logit lens » : la sor
+… [1536 caractères tronqués]
 
 ## 3. Travail accompli
 

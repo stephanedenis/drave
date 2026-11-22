@@ -19,22 +19,20 @@ en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejo
 
 ## 2. Les règles non négociables
 
-1. **Rangement** : `docs/` = état, vision, concepts (ce qui reste vrai quand les chiffres changent) ; `reports/` =
+1. **Rangement** : `docs/` = état, vision, concepts ; `reports/` =
    résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat qui traîne dans
    `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
 2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
    rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
    `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R…). *Sans contrôle négatif, ce n'est pas un
    résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
-3. **Les portes** : `bash tools/toutes-les-portes.sh` ; le registre est dans `$JOURNAUX/registre.txt` (affiché au
-   lancement) et le verdict se lit par `awk '$2 != 0'` — **jamais** par les marqueurs ni à travers un tube. Rouges
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; le registre est dans `$JOURNAUX/registre.txt` et le verdict se lit par `awk '$2 != 0'` — **jamais** par les marqueurs ni à travers un tube. Rouges
    tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
    [`docs/methode/portes.md`](docs/methode/portes.md)
 4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
    `tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
 5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
-   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. Leur avertissement :
-   la surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. La surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
    test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
 6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
    la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
@@ -42,9 +40,8 @@ en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejo
    mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
 8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
    — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
-9. **Les illustrations sont des SVG.** Aucun **ASCII art** dans un bloc de code. Un schéma est un
-   **`.svg`** — direct, ou généré par **docwatch** depuis `.mmd`/`.puml` (l'image pointe vers
-   `<source>.svg`) — avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+9. **Les illustrations sont des SVG.** Aucun **ASCII art**. Un schéma est un **`.svg`**
+   (direct ou généré par **docwatch** depuis `.mmd`/`.puml`) avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
    `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
    → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
 10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
@@ -60,9 +57,11 @@ en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejo
     → [`docs/methode/ressources.md`](docs/methode/ressources.md)
 
 12. **Deux usages de DeepSeek, deux coûts** : **DSH (l'agent)** est un client API, **au plein
-    tarif la nuit** ; le **professeur** (`tools/llm/`) est l'autre. Fenêtre **remisée 11:30 →
-    19:30**, **pleine** le reste : le **travail lourd** en remisée, le **local** en pleine **et
-    l'agent au minimum** ; **deux files**. `tools/cout_api.py`. →
+    tarif la nuit** ; le **professeur** (`tools/llm/`) est l'autre. **Remisée 11:30 → 19:30** :
+    les **tokens** — penser, écrire les scripts, les lots, **la nuit se prépare** ; **pleine
+    19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
+    **l'agent au minimum** (lancer, vérifier, noter — pas explorer). **Deux files** ; une tâche
+    coûteuse ne commence pas en pleine. `tools/cout_api.py`. →
     [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
 
 ## 3. Routage : lire le document de sa tâche, pas les autres

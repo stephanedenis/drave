@@ -45,12 +45,31 @@ gourmande en tokens), **R** (le tagger), **B13** (les sorties de modèle). Les a
 **locaux par nature** — mais **l'agent qui les pilote ne l'est pas** : c'est lui qui paie la
 fenêtre, et c'est lui qu'on déplace ou qu'on raccourcit.
 
-## 3. La journée type
+## 3. Le cycle : préparer en remisée, exécuter en local
+
+| quand | ce qu'on fait | ce que ça coûte |
+|---|---|---|
+| **11:30 → 19:30** (remisée) | **penser et écrire** : le plan de la nuit, les scripts, les commandes exactes, les résultats attendus, le contrôle négatif, le budget, l'heure d'arrêt ; les lots API (tagger, distillation) | des tokens, **moitié prix** |
+| **19:30 → 11:30** (pleine) | **exécuter** : les runs GPU/CPU, les tests, l'OCR, les docs, par les scripts préparés ; l'agent **lance, vérifie, note** — il n'explore pas | le GPU/CPU local ; quelques tours d'agent |
+| **11:30** (remisée) | **lire et décider** : les résultats de la nuit sont analysés au début de la remisée, pas à 08:00 | des tokens, moitié prix |
+
+**La préparation est le contrat de la nuit.** Avant 19:30, il faut :
+
+1. l'**objectif** et le résultat attendu, **chiffré** ;
+2. les **scripts** et les **commandes exactes**, testés sur un échantillon (le *dry-run*) ;
+3. ce qui peut **échouer**, le code de sortie et la conduite (relancer, arrêter, écrire) ;
+4. le **contrôle négatif** ;
+5. le **budget** de la nuit (`python3 tools/cout_api.py --seuil-nuit`) ;
+6. l'**heure d'arrêt** et ce qui doit être écrit au réveil.
+
+**Sans cette préparation, la nuit n'est pas un run : c'est une session d'agent au plein tarif.**
+
+**La journée type** — les mêmes heures, vues comme une file :
 
 | heure (EST) | fenêtre | la file |
 |---|---|---|
-| 08:00 → 11:30 | **pleine** | le local : le GPU (l'entraînement), les tests, les docs, les portes |
-| **11:30 → 19:30** | **remisée** | **l'API** : le tagger, la distillation, les sorties ; le local en parallèle (le GPU) |
+| 08:00 → 11:30 | **pleine** | le local : le GPU (l'entraînement), les tests, les docs, les portes ; l'agent **déjà préparé** |
+| **11:30 → 19:30** | **remisée** | **l'API et la préparation** : le tagger, la distillation, les scripts de la nuit ; le local en parallèle (le GPU) |
 | 19:30 → 08:00 | **pleine** | le local : les longs runs GPU, les passes, le rangement ; **l'agent au minimum** (les scripts, pas l'exploration) |
 
 **La file « jamais en attente »** : chaque chantier a **deux files** — une **API** (pour la
@@ -80,3 +99,6 @@ vide, on prend la locale ; si la locale est vide, on prend l'API (mais seulement
   une nuit « locale » avec 2 000 messages d'agent n'est pas une nuit gratuite.
 - **La remise du week-end** est une règle du dépôt, à confirmer sur la page officielle ; sans
   elle, la facture de l'agent est plus haute (la fiche donne les deux bornes).
+- **Une nuit non préparée paie le plein tarif** : l'agent qui cherche, teste et relance à 2 h du
+  matin fait exactement ce que la préparation devait lui éviter. La checklist ci-dessus n'est pas
+  une formalité, c'est le levier.

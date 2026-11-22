@@ -21,17 +21,17 @@
 - **Ambition** : le prix d'une tâche en deux lignes, et la nuit plus jamais « gratuite » par convention.
 - **Stratégie** : les traces d'abord, le prix par fenêtre, puis la règle.
 - **Objectif final** : deux compteurs, une règle de nuit, des leviers chiffrés.
-- **Fait** : **1 005×** — **149,03 $** DSH contre **0,148 $** professeur sur 54 jours ; **60 %** au plein tarif ; **56 %** en lecture de cache ; borne haute **169,41 $** ; **5/5** mandats clos (`d916d591`) ; [fiche](../../reports/rapport-cout-deux-usages.md), [JSON](../../reports/cout-api.json).
-- **Ce qu'elle fait** : la règle des **deux usages** ; les leviers — **−44,67 $** en déplaçant le plein, **−41,9 $** (projection) en divisant le contexte, la nuit à scripts.
+- **Fait** : **1 005×** — **149,03 $** DSH contre **0,148 $** professeur ; **60 %** au plein tarif ; **56 %** en lecture de cache ; borne haute **169,41 $** ; **règle 12** et **cycle de préparation** ; **5/5** mandats clos (`d916d591`) ; [fiche](../../reports/rapport-cout-deux-usages.md), [JSON](../../reports/cout-api.json).
+- **Ce qu'elle fait** : les **deux usages** et les leviers : **−44,67 $** en déplaçant le plein, **−41,9 $** (projection) par un contexte court, la nuit à scripts.
 - **Ce que font les autres** : N (le palier 1) ; B13 et R0.7 attendent **J4** et la décision `auto`.
-- **Prochaine action** : appliquer `cout_api.py --seuil-nuit 1` sur les 7 prochaines nuits ; viser **< 30 %** au plein.
+- **Prochaine action** : appliquer le **cycle** (préparer avant 19:30, exécuter en local) et `cout_api.py --seuil-nuit 1` sur les 7 prochaines nuits ; viser **< 30 %** au plein.
 - **Bloquants** : aucun ; la remise du week-end est à confirmer (borne **169,41 $**).
 - **Journal** : [la session](../../journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/).
 
 ## Ce qui est en cours
 
 - **Clôture — 5 mandats** : `29ad180d` (S), `e181ce02` (Pensée), `aeafe951` (D) et les deux hubs `1e7ef596`/`536cd5d6` sont clos avec preuve ; **3** mandats ouverts étaient hors d'`en-cours` ; [fiche](../../reports/rapport-cloture-sessions.md).
-- **Coût — deux usages** : **149,03 $** DSH contre **0,148 $** professeur (**1 005×**) ; **60 %** au plein, **56 %** en cache ; la nuit 15→16 **4,07 $** ; [fiche](../../reports/rapport-cout-deux-usages.md).
+- **Coût — deux usages** : **149,03 $** DSH contre **0,148 $** professeur (**1 005×**) ; **règle 12** : la nuit se prépare en remisée et s'exécute en local ([fiche](../../reports/rapport-cout-deux-usages.md), [cycle](../../docs/pilotage/plans-tarif.md)).
 - **N2 — 100 M mesuré · corpus épinglé** : banc apparié — greedy **0,882** vs **0,884** (34 M), répétition **6** vs **9** ; [fiche](../../reports/rapport-banc-generation-100m.md) ; **corpus épinglé** (manifeste `fae5bb73…`, `--verifie` 6,5 s) ; **val épinglé 4,6792** contre **4,0139** sur la fin du train (**+16,57 %**, mêmes poids) — [pin](../../reports/rapport-corpus-epingle.md), [val](../../reports/rapport-natif-val-deux-decoupages.md).
 - **L — le bloc langue** : contrat ; frontière script 1,0 / langue 0,137/0,9687 ; fusion réparée **0,9309/0,8226/0,8784/0,9954**.
 - **R0.7 / W2–W3 — le tagger** : 402 **0,9198 → 0,9643**, H50 **0,6842 → 0,8607** ; défaut hors ligne **0 socket**, `--tagger` **code 4** sans clé ; **lot 612 exécuté** (11:30, **608 appels**, 87 550 tokens, **0,01869 $**) : POS **0,9572** contre **0,8625** (**+9,47**), ouvert **0,978** contre 0,7918, fermé à parité, **0 refus** — [W2](../../reports/rapport-tagger-h50.md), [lot](../../reports/rapport-tagger-612.md).
