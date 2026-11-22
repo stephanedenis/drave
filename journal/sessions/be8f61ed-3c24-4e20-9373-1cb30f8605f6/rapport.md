@@ -7,14 +7,14 @@
 | Identifiant | `be8f61ed-3c24-4e20-9373-1cb30f8605f6` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:43 |
-| Durée | 8.3 h |
+| Durée | 8.4 h |
 | Tours | 14 |
-| Messages | 229 |
-| Appels d'outils | 221 |
+| Messages | 232 |
+| Appels d'outils | 224 |
 | Fichiers touchés | 6 |
-| Commandes | 173 |
+| Commandes | 175 |
 | Sous-agents | 0 |
-| Commits | 9 |
+| Commits | 10 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -657,7 +657,7 @@ Ma première mesure donnait un groupement par blocs d'entrée (0,0932 dans le bl
 
 ### Tour 14 — approfondie les recherche pour identifier des moyens d'optimiser en donnant un sens aux adresses des neuronnes (réorgani … [30 caractères tronqués]
 
-*9 appels d'outils.* Actions notables :
+*12 appels d'outils.* Actions notables :
 
 - bash — Coût des listes selon l'ordre des adresses
 - bash — Coût du masque top-k selon l'ordre
@@ -668,6 +668,8 @@ Ma première mesure donnait un groupement par blocs d'entrée (0,0932 dans le bl
 - bash — Étendre fiche et JSON avec le plancher d'entropie
 - bash — Valider et commiter l'optimisation mesurée
 - job_output
+- bash — Raccourcir encore la puce et vérifier
+- bash — Commiter la puce raccourcie
 
 **Synthèse produite :**
 
@@ -728,7 +730,7 @@ Ma première mesure donnait un groupement par blocs d'entrée (0,0932 dans le bl
 - **T1** Compiler llama.cpp amont avec gcc-15
 - **T1** Extraire les erreurs de nvcc
 - **T1** Inspecter la déclaration rsqrt de glibc
-- … et 133 autres
+- … et 135 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -885,4 +887,5 @@ Ma première mesure donnait un groupement par blocs d'entrée (0,0932 dans le bl
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY' p='docs/pilotage/en-cours.md'; s=open(p).read() i=s.index('- **A5 — indices sémantiques, 
 - ÉTAT — LA PUCE A5 DES INDICES SÉMANTIQUES RAMENÉE SOUS 80 MOTS : 58 MOTS, LE VERDICT ET LES DEUX LIENS CONSERVÉS" && git log --oneline -1
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY' p='docs/pilotage/en-cours.md'; s=open(p).read() i=s.index('- **A5 — indices sémantiques, 
+- ÉTAT — LA PUCE A5 RAMENÉE À 55 MOTS : LE VERDICT SUR L'ORDRE (0-2,5 %) ET SUR LE MASQUE (−12,5 %) CONSERVÉ, LES LIENS AUSSI" && git log --oneline -3 && git stat
 

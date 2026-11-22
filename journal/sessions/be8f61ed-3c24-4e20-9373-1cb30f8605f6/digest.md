@@ -5673,3 +5673,31 @@ JSON étendu
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\np='docs/pilotage/en-cours.md'; s=open(p).read()\ni=s.index('- **A5 — indices sémantiques, 27B**'); j=s.index('\\n',i)\nnew=(\"- **A5 — indices sémantiques, 27B** (22/11) : l'empreinte de sens est **faible mais réell … [3526 caractères tronqués]`
+
+  ```
+état et journal écrits
+  ❌ 1 anomalie(s) :
+     · puce > 80 mots : **A5 — indices sémantiques, 27B** (22/11) : l'empreinte de s
+  revue de documentation · 838 fiche(s) · 1152 JSON · 131 doc(s) · 91 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-173]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-173", "timeout_ms": 240000, "wait": true}`
+
+  ```
+2685cf58 A5 — L'ORDRE SIGNIFIANT DES ADRESSES NE GAGNE QUE 0 À 2,5 % (LES LISTES SONT AU PLANCHER D'ENTROPIE À 0,3 % PRÈS) ; LE LEVIER EST LA REPRÉSENTATION : MASQUE À 40 % + SIGNES + ÉCHELLES = 7 663 BITS CONTRE 8 756 POUR LE TERNAIRE DENSE, −12,5 % À ERREUR ÉGALE
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\np='docs/pilotage/en-cours.md'; s=open(p).read()\ni=s.index('- **A5 — indices sémantiques, 27B**'); j=s.index('\\n',i)\nnew=(\"- **A5 — indices sémantiques, 27B** (22/11) : l'empreinte de sens est **faible mais réell … [568 caractères tronqués]`
+
+  ```
+en-cours · 1646 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/en-cours.md && git commit -q -m \"ÉTAT — LA PUCE A5 RAMENÉE À 55 MOTS : LE VERDICT SUR L'ORDRE (0-2,5 %) ET SUR LE MASQUE (−12,5 %) CONSERVÉ, LES LIENS AUSSI\" && git log --oneline -3 && git status --porcelain | … [56 caractères tronqués]`
