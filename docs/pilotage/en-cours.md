@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-23, 13 h 35 HNE (l'agent local : 5/5, 3,2× ; règle 11 amendée, garde-fou allowlist testé)**
+**Mis à jour : 2026-11-23, 13 h 20 HNE (l'agent local : 5/5, 3,2× ; règle 11 amendée, garde-fou allowlist testé)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 

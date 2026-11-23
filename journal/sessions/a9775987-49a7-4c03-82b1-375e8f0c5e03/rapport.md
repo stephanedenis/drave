@@ -9,12 +9,12 @@
 | Début | 2026-11-22 09:31 |
 | Durée | 27.8 h |
 | Tours | 14 |
-| Messages | 297 |
-| Appels d'outils | 348 |
+| Messages | 300 |
+| Appels d'outils | 352 |
 | Fichiers touchés | 19 |
-| Commandes | 274 |
+| Commandes | 277 |
 | Sous-agents | 0 |
-| Commits | 6 |
+| Commits | 7 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -672,7 +672,7 @@ dsh headless --patch tools/agent-local/cordis.local.yml "Lis README.md et dis-mo
 
 ### Tour 14 — go
 
-*19 appels d'outils.* Actions notables :
+*23 appels d'outils.* Actions notables :
 
 - bash — Read GPU guard script and systemd units
 - read
@@ -688,11 +688,11 @@ dsh headless --patch tools/agent-local/cordis.local.yml "Lis README.md et dis-mo
 - bash — Add stop mode and version allowlist
 - bash — Amend AGENTS rule 11 and trim to budget
 - bash — Show the two budget violations
-- … et 5 autres
+- … et 8 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit (hook d'archivage)
+⏵ Attente du commit d'état
 
 ## 3. Travail accompli
 
@@ -762,7 +762,7 @@ dsh headless --patch tools/agent-local/cordis.local.yml "Lis README.md et dis-mo
 - **T1** Inspect en-cours format without long session
 - **T1** Read results protocol
 - **T1** Read continuity intro and filing rules
-- … et 234 autres
+- … et 237 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -904,4 +904,5 @@ dsh headless --patch tools/agent-local/cordis.local.yml "Lis README.md et dis-mo
 - PASSE DE NUIT — 91 PORTES, 88 VERTES, 3 ROUGES : INDICE (829 S) ET MELANGE (107 S) STRUCTURELLES, SESSIONS TRANSIENTE (HEARTBEAT PÉRIMÉ DE 651 MIN) REJOUÉE VERT
 - AGENT LOCAL — QWEN3-30B-A3B PILOTE DSH : 5/5 OUTILS COMME LA FRONTIÈRE, 0,42 S CONTRE 1,34 S (3,2×), 52-60 T/S, 32 K SANS TRONCATURE ; LE SOUS-AGENT EST APPELÉ"
 - RÈGLE 11 — L'AGENT LOCAL ENTRE DANS LA POLITIQUE : GPU0 EN PRIORITÉ BASSE, PRÉEMPTION (serve.sh stop), ALLOWLIST DU GARDE-FOU TESTÉE (PRINCIPAL LAISSÉ, SECOND T
+- ÉTAT — HEARTBEAT À 13 H 20 ; LA POLITIQUE EST COMMITÉE (RÈGLE 11, GARDE-FOU ALLOWLISTÉ, PROFIL local), LA PRÉEMPTION EST serve.sh stop"
 

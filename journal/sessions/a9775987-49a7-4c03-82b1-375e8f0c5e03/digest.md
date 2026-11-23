@@ -8041,3 +8041,63 @@ started background job bash-274
 ⏵ Attente du commit (hook d'archivage)
 
 - **job_output** `{"job_id": "bash-274", "timeout_ms": 900000, "wait": true}`
+
+  ```
+[s/v7 c50c719e] RÈGLE 11 — L'AGENT LOCAL ENTRE DANS LA POLITIQUE : GPU0 EN PRIORITÉ BASSE, PRÉEMPTION (serve.sh stop), ALLOWLIST DU GARDE-FOU TESTÉE (PRINCIPAL LAISSÉ, SECOND TUÉ) ; PROFESSEURS À L'API, PROFIL local PERSISTANT
+ 22 files changed, 884 insertions(+), 74 deletions(-)
+ create mode 100644 journal/2026-11-23/docs.md
+ create mode 100644 journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/digest.md
+ create mode 100644 journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/rapport.md
+ create mode 100644 tools/agent-local/gpu-guard.allow
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôles post-commit : la politique est en place, le garde-fou actif.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short | head -8; echo \"---\"; git log --oneline -2; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/verifie_en_cours.py; python3 tools/verifie_etat_a_jour.py --head", "description": "Post-commit revie … [24 caractères tronqués]`
+
+  ```
+---
+c50c719e RÈGLE 11 — L'AGENT LOCAL ENTRE DANS LA POLITIQUE : GPU0 EN PRIORITÉ BASSE, PRÉEMPTION (serve.sh stop), ALLOWLIST DU GARDE-FOU TESTÉE (PRINCIPAL LAISSÉ, SECOND TUÉ) ; PROFESSEURS À L'API, PROFIL local PERSISTANT
+8c137d90 THÉORIE — LES DEUX ENTROPIES : L'ENTROPIE ALIGNÉE (SUPPORT, BLOCS, ADRESSES) EST UN ARTEFACT DE LA SYMÉTRIE DE PERMUTATION, DE L'INIT ET DE LA BASE ; L'ENTROPIE SPECTRALE EST LA FONCTION, FORCÉE PAR LA DONNÉE — LES QUATRE PROGRAMMES SONT RÉAJUSTÉS
+  revue de documentation · 841 fiche(s) · 1159 JSON · 132 doc(s) · 91 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  en-cours · 1581 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  état · dernier fait c50c719e · dernier état c50c719e
+  ✅ aucun fait commité après le dernier état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/sessions.py --check --strict 2>&1 | head -4; python3 tools/audit_sessions.py --verifier | tail -1; python3 tools/verifie_journal.py 2>&1 | tail -1; echo \"=== serveur\"; curl -s -m 2 http://127.0.0.1:8000/health; echo;  … [181 caractères tronqués]`
+
+  ```
+❌ mandat périmé (96 min) : a9775987-49a7-4c03-82b1-375e8f0c5e03 — heartbeat à rafraîchir
+  ✅ chaque mandat ouvert est dans en-cours ; chaque session d'en-cours a un plan
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+=== serveur
+{"status":"ok"}
+active
+  ❌ 2 violation(s) :
+     · docs/README.md : 1022 mots > budget 1000 (T1)
+     · docs/pilotage/roadmap.md : 9275 mots > budget 9000 (T1)
+  ```
+
+### 🤖 Assistant
+
+⏵ Le heartbeat est périmé (96 min) : je le rafraîchis et j'inscris la politique dans le plan.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text().replace('2026-11-23, 13 h 35 HNE','2026-11-23, 13 h 20 HNE'); p.write_text(t)\np=pathlib.Path('journal/sessions/a9775987-49a7-4c03-82b1-37 … [814 caractères tronqués]`
+
+  ```
+started background job bash-277
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit d'état
+
+- **job_output** `{"job_id": "bash-277", "timeout_ms": 900000, "wait": true}`
