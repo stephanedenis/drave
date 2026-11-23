@@ -7,14 +7,14 @@
 | Identifiant | `be8f61ed-3c24-4e20-9373-1cb30f8605f6` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:43 |
-| Durée | 24.6 h |
-| Tours | 19 |
-| Messages | 269 |
-| Appels d'outils | 250 |
+| Durée | 25.1 h |
+| Tours | 20 |
+| Messages | 282 |
+| Appels d'outils | 260 |
 | Fichiers touchés | 8 |
-| Commandes | 195 |
+| Commandes | 201 |
 | Sous-agents | 0 |
-| Commits | 14 |
+| Commits | 15 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -56,6 +56,8 @@
 **Tour 18** — On étudiera donc les modèles qui ont le plus grand nombre de couches en premier et on analysera couche par couche pour caractériser la topologie de connectivité de chaque couche
 
 **Tour 19** — go
+
+**Tour 20** — go
 
 ## 2. Déroulé, étape par étape
 
@@ -912,7 +914,58 @@ Les mesures lourdes sur les **12 couches structurées** (43, 47, 49, 51, 55, 57,
 
 **Synthèse produite :**
 
-⏵ Modularité : structure réelle mais faible — l'ajouter à la fiche
+⏵ Bilan : modularité mesurée, suite prête
+
+Fait et commité (`43316839`). La parallélisation a tenu : 36 matrices (12 couches × 3), co-occurrence exacte 5120², 16 processus, une poignée de minutes.
+
+\## Ce que la modularité dit
+
+| matrice | Q | nul | z |
+|---|---:|---:|---:|
+| L60 `in_proj_qkv` | **+0,0387** | −0,0004 | +326 |
+| L62 `out_proj` | +0,0380 | −0,0003 | +196 |
+| L40 `in_proj_qkv` | +0,0349 | −0,0003 | +324 |
+| L63 `q_proj` | +0,0348 | −0,0005 | +260 |
+| L43 `o_proj` | +0,0331 | −0,0003 | +410 |
+| L57 `in_proj_qkv` | +0,0312 | −0,0003 | +299 |
+| **`mlp.up_proj`** (les 12 couches) | **+0,0046 à +0,0122** | −0,0002 | +58 à +163 |
+
+**Statistiquement certaine** (z de 58 à 410), **pratiquement faible** : Q ≤ 0,04, là où une communauté franche se lit au-delà de 0,3. C'est la même histoire que tout le chantier : un support quasi uniforme ne laisse que des écarts de second ordre. Et le FFN reste le plus bas — le contrôle interne tient une troisième fois.
+
+L'assortativité des degrés a été calculée mais sa normalisation est fausse pour des arêtes pondérées : je ne la reporte pas.
+
+\## Ce que ça change pour les dérivés
+
+L'élagage « par communautés » **ne peut pas être vendu comme une découverte** : il doit être jugé à **bits égaux** contre la magnitude. C'est précisément le contrôle de coût que les campagnes d'élagage classiques n'ont pas, et c'est là que le chantier A6 a une chance d'être original.
+
+\## La suite : la campagne de dérivés
+
+Le protocole est fixé et prêt à tourner (statique, parallèle, sans exécution) :
+
+- **12 couches structurées** (32, 40, 43, 47, 49, 51, 55, 57, 59, 60, 62, 63) × **5 familles** (magnitude, structuré, topologique-hubs, conscient du coût, aléatoire) × **3 densités** (20, 40, 60 %) ;
+- **quatre mesures** par dérivé : énergie retenue, erreur de reconstruction, **coût en bits** (masque à écarts + signes + échelles), **fidélité des hubs** ;
+- **la frontière de Pareto** bits ↔ erreur, par famille et par couche ;
+- **deux contrôles obligatoires** : l'aléatoire à densité égale, et le contrôle de coût (un élagage qui ne réduit pas l'entropie du masque n'est pas un gain Drave).
+
+Sortie : les deux ou trois dérivés à matérialiser dans le format Drave, et le chiffre à opposer aux −12,5 % du masque à 40 % déjà mesuré sur le modèle ternaire.
+
+Dis « go » et je lance la campagne — ou dis-moi si tu veux d'abord un critère topologique supplémentaire (résistance effective, centralité spectrale) dans la comparaison.
+
+### Tour 20 — go
+
+*10 appels d'outils.* Actions notables :
+
+- bash — Campagne de dérivés en parallèle
+- job_output
+- bash — Corriger le calcul des écarts et relancer
+- bash — Appliquer la correction et relancer la campagne
+- bash — Frontière de Pareto et contrôles de la campagne
+- bash — Écrire la section des dérivés et mettre l'état à jour
+- bash — Committer la campagne de dérivés
+
+**Synthèse produite :**
+
+⏵ Écrire les dérivés : la frontière de Pareto
 
 ## 3. Travail accompli
 
@@ -971,7 +1024,7 @@ Les mesures lourdes sur les **12 couches structurées** (43, 47, 49, 51, 55, 57,
 - **T1** Compiler llama.cpp amont avec gcc-15
 - **T1** Extraire les erreurs de nvcc
 - **T1** Inspecter la déclaration rsqrt de glibc
-- … et 155 autres
+- … et 161 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1133,4 +1186,5 @@ Les mesures lourdes sur les **12 couches structurées** (43, 47, 49, 51, 55, 57,
 - OUTILS — LE LECTEUR SAFETENSORS PAR PLAGES ET LE MODULE HADAMARD ENTRENT DANS tools/ POUR LE CHANTIER D'ÉLAGAGE : AUCUN TÉLÉCHARGEMENT DE 55,6 Go, DÉ-TOURNEMENT
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-topologie-64-couches.md reports/topologie-64-couches-agrege.json reports/topologie
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY' p='docs/pilotage/en-cours.md'; s=open(p).read() i=s.index('- **A5 clos / A6 ouvert**'); j
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-topologie-64-couches.md reports/derives-27b.json docs/pilotage/en-cours.md journal
 

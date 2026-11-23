@@ -110,4 +110,14 @@ structure communautaire est donc statistiquement certaine et **pratiquement faib
 au-delà de 0,3). Le FFN reste le plus bas et sert de contrôle. Conséquence pour les dérivés : l'élagage « par
 communautés » doit être comparé à la magnitude **à bits égaux**, pas proclamé.
 
+
+### 23/11 — A6 : la campagne de dérivés et la Pareto
+
+12 couches × 3 matrices × 5 familles × 3 densités, statique. **Aux budgets serrés, les familles structurées
+gagnent** : à erreur ≈ 0,72, les hubs (colonnes entières) coûtent **3 972 bits** contre ≈ 5 700 pour la magnitude ;
+à 0,63, le conscient-du-coût coûte 5 113 contre 5 714. **Aux budgets larges, la magnitude est seule** (0,470 à
+8 172 bits, aucune famille structurée n'y arrive). Et le **conscient-du-coût domine le structuré naïf partout**
+(2 638 contre 5 088 à 20 %) : choisir des positions regroupées dans l'ordre par norme paie à masse égale.
+Le contrôle aléatoire est le plus mauvais partout.
+
 <!-- /notes -->

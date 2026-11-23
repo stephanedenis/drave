@@ -6311,3 +6311,257 @@ The command keeps running in the background. You will be notified when it finish
   ```
 
 - **job_output** `{"job_id": "bash-195", "timeout_ms": 240000, "wait": true}`
+
+  ```
+43316839 A6 — LA MODULARITÉ EST STATISTIQUEMENT CERTAINE ET PRATIQUEMENT FAIBLE (Q DE +0,0046 À +0,0387, z DE +58 À +410, FFN À 0,005) ; L'ÉLAGAGE PAR COMMUNAUTÉS DEVRA ÊTRE COMPARÉ À BITS ÉGAUX
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan : modularité mesurée, suite prête
+
+Fait et commité (`43316839`). La parallélisation a tenu : 36 matrices (12 couches × 3), co-occurrence exacte 5120², 16 processus, une poignée de minutes.
+
+## Ce que la modularité dit
+
+| matrice | Q | nul | z |
+|---|---:|---:|---:|
+| L60 `in_proj_qkv` | **+0,0387** | −0,0004 | +326 |
+| L62 `out_proj` | +0,0380 | −0,0003 | +196 |
+| L40 `in_proj_qkv` | +0,0349 | −0,0003 | +324 |
+| L63 `q_proj` | +0,0348 | −0,0005 | +260 |
+| L43 `o_proj` | +0,0331 | −0,0003 | +410 |
+| L57 `in_proj_qkv` | +0,0312 | −0,0003 | +299 |
+| **`mlp.up_proj`** (les 12 couches) | **+0,0046 à +0,0122** | −0,0002 | +58 à +163 |
+
+**Statistiquement certaine** (z de 58 à 410), **pratiquement faible** : Q ≤ 0,04, là où une communauté franche se lit au-delà de 0,3. C'est la même histoire que tout le chantier : un support quasi uniforme ne laisse que des écarts de second ordre. Et le FFN reste le plus bas — le contrôle interne tient une troisième fois.
+
+L'assortativité des degrés a été calculée mais sa normalisation est fausse pour des arêtes pondérées : je ne la reporte pas.
+
+## Ce que ça change pour les dérivés
+
+L'élagage « par communautés » **ne peut pas être vendu comme une découverte** : il doit être jugé à **bits égaux** contre la magnitude. C'est précisément le contrôle de coût que les campagnes d'élagage classiques n'ont pas, et c'est là que le chantier A6 a une chance d'être original.
+
+## La suite : la campagne de dérivés
+
+Le protocole est fixé et prêt à tourner (statique, parallèle, sans exécution) :
+
+- **12 couches structurées** (32, 40, 43, 47, 49, 51, 55, 57, 59, 60, 62, 63) × **5 familles** (magnitude, structuré, topologique-hubs, conscient du coût, aléatoire) × **3 densités** (20, 40, 60 %) ;
+- **quatre mesures** par dérivé : énergie retenue, erreur de reconstruction, **coût en bits** (masque à écarts + signes + échelles), **fidélité des hubs** ;
+- **la frontière de Pareto** bits ↔ erreur, par famille et par couche ;
+- **deux contrôles obligatoires** : l'aléatoire à densité égale, et le contrôle de coût (un élagage qui ne réduit pas l'entropie du masque n'est pas un gain Drave).
+
+Sortie : les deux ou trois dérivés à matérialiser dans le format Drave, et le chiffre à opposer aux −12,5 % du masque à 40 % déjà mesuré sur le modèle ternaire.
+
+Dis « go » et je lance la campagne — ou dis-moi si tu veux d'abord un critère topologique supplémentaire (résistance effective, centralité spectrale) dans la comparaison.
+
+
+## Tour 20
+
+### 👤 Utilisateur
+
+go
+
+### 🤖 Assistant
+
+⏵ Campagne de dérivés : 5 familles × 3 densités × 12 couches (16 processus)
+
+- **bash** `{"command": "cat > /tmp/derives.py <<'PY'\nimport json, os, sys, numpy as np, urllib.request\nBASE=\"https://huggingface.co/Qwen/Qwen3.8-27B/resolve/main/\"\nCACHE=\"/tmp/sft_cache\"; wmap=json.load(open('/tmp/qwen_index.json'))['weight_map']\ndef get(a,b,shard):\n    req=urllib.request.Request(BASE … [4978 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-196]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la campagne de dérivés
+
+- **job_output** `{"job_id": "bash-196", "timeout_ms": 900000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **job_output** `{"job_id": "bash-196", "timeout_ms": 900000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Le calcul des écarts est trop lent (scan global) — arrêt et correction
+
+- **bash** `{"command": "pkill -f derives.py; sleep 1; cd /tmp && python3 - <<'PY'\ns=open('derives.py').read()\nold=\"\"\"    pos=np.nonzero(M); gaps=[]\n    for r in np.unique(pos[0])[:800]:\n        cols=inv[pos[1][pos[0]==r]]; cols=np.sort(cols)\n        gaps.append(np.diff(np.concatenate(([-1],cols))))\"\" … [528 caractères tronqués]`
+
+  ```
+(no output)
+[killed by signal: SIGTERM]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-196 (bash: cat > /tmp/derives.py <<'PY'
+import json, os, sys, numpy as np, urllib.request
+BASE="https://huggingface.co/Qwen/Qwen3.8-27B/resolve/main/"
+CACHE="/tmp/sft_cache"; wmap=json.load(open('/tmp/qwen_index.json'))['weight_map']
+def get(a,b,shard):
+    req=urllib.request.Request(BASE+shard,headers={"Range":f"bytes={a}-{b}"})
+    with urllib.request.urlopen(req,timeout=180) as r: return r.read()
+def header(shard):
+    p=os.path.join(CACHE,shard+".json")
+    if os.path.exists(p): return json.load(open(p))
+    n=int.from_bytes(get(0,7,shard),"little"); h=json.loads(get(8,8+n-1,shard)); json.dump(h,open(p,"w")); return h
+def lignes(nom,nrows=4096):
+    shard=wmap[nom]; h=header(shard); s,e=h[nom]["data_offsets"]; shape=h[nom]["shape"]
+    N=int.from_bytes(get(0,7,shard),"little"); large=shape[1]*2
+    n=min(nrows,shape[0]); raw=get(8+N+s, 8+N+s+n*large-1, shard)
+    return (np.frombuffer(raw,dtype=np.uint16).astype(np.uint32)<<16).view(np.float32).reshape(n,shape[1])
+def entropie(g):
+    p=np.bincount(g.astype(np.int64))/len(g); p=p[p>0]; return float(-(p*np.log2(p)).sum())
+def mesures(X,M,inv,nom):
+    n,n_in=X.shape; k=int(M.sum()/n)
+    W2=X*X; tot=W2.sum(); ret=(W2*M).sum()/tot
+    Z=(X*M).reshape(n,-1,128); m=np.abs(Z).mean(2,keepdims=True)
+    t=np.where(np.abs(Z)>0.5*m,np.sign(Z),0.0); d=(t*Z).sum(2)/((t*t).sum(2)+1e-12)
+    Xh=(t*d[:,:,None]).reshape(n,n_in)
+    err=float(np.linalg.norm((X-Xh))/np.linalg.norm(X))
+    pos=np.nonzero(M); gaps=[]
+    for r in np.unique(pos[0])[:800]:
+        cols=inv[pos[1][pos[0]==r]]; cols=np.sort(cols)
+        gaps.append(np.diff(np.concatenate(([-1],cols))))
+    g=np.concatenate(gaps)
+    bits_mask=np.log2(n_in)+len(g)/min(n,800)*entropie(g)
+    bits_sign=M.sum()/n
+    bits_scale=16*( (M.reshape(n,-1,128).any(2)).sum()/n )
+    return dict(energie=float(ret),erreur=err,bits=float(bits_mask+bits_sign+bits_scale),
+                bits_masque=float(bits_mask),densite=float(M.mean()))
+def tache(nom):
+    try:
+        X=lignes(nom); n,n_in=X.shape; k=51
+        col=np.linalg.norm(X,axis=0); ordre=np.argsort(-col); inv=np.empty(n_in,dtype=np.int32); inv[ordre]=np.arange(n_in)
+        hubs=col>=np.percentile(col,99)
+        W2=X*X; hub_e=W2[:,hubs].sum()
+        res={}
+        for f in (0.2,0.4,0.6):
+            kk=int(f*n_in)
+            # 1 magnitude
+            M=np.zeros_like(X,dtype=bool); np.put_along_axis(M,np.argpartition(-np.abs(X),kk-1,axis=1)[:,:kk],True,1)
+            res[f"mag_{int(f*100)}"]=mesures(X,M,inv,nom); del M
+            # 2 structuré : blocs de 128 dans l'ordre naturel
+            nb=n_in//128; B=max(1,int(f*nb)); E=W2.reshape(n,nb,128).sum(2)
+            keep=np.argsort(-E,axis=1)[:,:B]
+            M=np.zeros((n,nb),dtype=bool); np.put_along_axis(M,keep,True,1)
+            res[f"struct_{int(f*100)}"]=mesures(X,np.repeat(M,128,axis=1),inv,nom); del M
+            # 3 hubs : colonnes entières (les plus fortes normes)
+            c=kk; M=np.zeros(n_in,dtype=bool); M[ordre[:c]]=True
+            res[f"hubs_{int(f*100)}"]=mesures(X,np.broadcast_to(M,(n,n_in)),inv,nom); del M
+            # 4 conscient du coût : fenêtres de 8 dans l'ordre par norme
+            Xo=np.empty_like(X); Xo[:,inv]=X
+            W2o=Xo*Xo; nw=n_in//8; Ew=W2o.reshape(n,nw,8).sum(2); K=max(1,int(f*nw))
+            keep=np.argsort(-Ew,axis=1)[:,:K]
+            Mo=np.zeros((n,nw),dtype=bool); np.put_along_axis(Mo,keep,True,1)
+            Mo=np.repeat(Mo,8,axis=1); M=np.empty_like(Mo); M[:,ordre]=Mo
+            res[f"cout_{int(f*100)}"]=mesures(X,M,inv,nom); del M,Mo,Xo
+            # 5 aléatoire
+            rng=np.random.default_rng(0); M=np.zeros_like(X,dtype=bool)
+            for i in range(0,n,1024):
+                a=M[i:i+1024]
+                for r in range(a.shape[0]): a[r,rng.choice(n_in,kk,replace=False)]=True
+            res[f"alea_{int(f*100)}"]=mesures(X,M,inv,nom); del M
+        return nom,res
+    except Exception as e:
+        return nom,{"erreur":str(e)}
+if __name__=='__main__':
+    LAYERS=[32,40,43,47,49,51,55,57,59,60,62,63]; taches=[]
+    for L in LAYERS:
+        if L%4==3: ms=[f"model.language_model.layers.{L}.self_attn.q_proj.weight",f"model.language_model.layers.{L}.mlp.up_proj.weight",f"model.language_model.layers.{L}.self_attn.o_proj.weight"]
+        else: ms=[f"model.language_model.layers.{L}.linear_attn.in_proj_qkv.weight",f"model.language_model.layers.{L}.mlp.up_proj.weight",f"model.language_model.layers.{L}.linear_attn.out_proj.weight"]
+        taches+=ms
+    from multiprocessing import Pool
+    with Pool(14) as p: res=p.map(tache,taches,chunksize=1)
+    out={r[0]:r[1] for r in res}
+    json.dump(out,open('/tmp/derives_27b.json','w'),indent=1)
+    print("écrit /tmp/derives_27b.json ;", sum(1 for r in res if 'erreur' in r[1]), "erreurs")
+    for nom in list(out)[:2]:
+        for kk,v in out[nom].items():
+            if isinstance(v,dict) and 'erreur' not in v: print(f"  {nom.split('layers.')[1][:34]:34s} {kk:10s} énergie={v['energie']:.3f} err={v['erreur']:.4f} bits={v['bits']:6.0f}")
+PY
+cd /tmp && timeout 1500 python3 derives.py 2>&1 | tail -12) finished [status: killed, signal: SIGTERM]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Le `pkill` a tué mon propre shell — correction appliquée proprement et relance
+
+- **bash** `{"command": "cd /tmp && python3 - <<'PY'\ns=open('/tmp/derives.py').read()\nold=\"\"\"    pos=np.nonzero(M); gaps=[]\n    for r in np.unique(pos[0])[:800]:\n        cols=inv[pos[1][pos[0]==r]]; cols=np.sort(cols)\n        gaps.append(np.diff(np.concatenate(([-1],cols))))\"\"\"\nnew=\"\"\"    gaps=[] … [619 caractères tronqués]`
+
+  ```
+corrigé
+pid 1060214
+[still running after 60000ms; moved to background job bash-198]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-198", "timeout_ms": 600000, "wait": true}`
+
+  ```
+écrit /tmp/derives_27b.json ; 0 erreurs
+    PID     ELAPSED %CPU
+   3048  1-01:48:22  0.1
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Analyser la campagne : frontière de Pareto et contrôles
+
+- **bash** `{"command": "cd /tmp && timeout 600 python3 - <<'PY'\nimport json, numpy as np\nR=json.load(open('/tmp/derives_27b.json'))\nfam=['mag','struct','hubs','cout','alea']\nprint(f\"{'famille':12s} {'dens':>5s} {'énergie':>8s} {'erreur':>8s} {'bits':>7s} {'bits_masque':>11s}\")\nagg={}\nfor f in fam:\n    … [1529 caractères tronqués]`
+
+  ```
+famille       dens  énergie   erreur    bits bits_masque
+mag             20    0.664   0.6147    5714        3940
+mag             40    0.878   0.4698    8172        5305
+mag             60    0.967   0.4510    9269        5310
+struct          20    0.244   0.8997    5088        3888
+struct          40    0.462   0.7988    7747        5299
+struct          60    0.656   0.6971    8972        5324
+hubs            20    0.244   0.9112    1784          12
+hubs            40    0.454   0.8215    2879          12
+hubs            60    0.653   0.7168    3972          12
+cout            20    0.378   0.8566    2638         864
+cout            40    0.615   0.7406    4050        1183
+cout            60    0.793   0.6314    5113        1156
+alea            20    0.200   0.9283    5728        3953
+alea            40    0.400   0.8461    8181        5314
+alea            60    0.600   0.7456    9274        5314
+
+frontière de Pareto (bits croissants, erreur) :
+  hubs_20      bits=  1784 erreur=0.9112
+  cout_20      bits=  2638 erreur=0.8566
+  hubs_40      bits=  2879 erreur=0.8215
+  hubs_60      bits=  3972 erreur=0.7168
+  cout_60      bits=  5113 erreur=0.6314
+  mag_20       bits=  5714 erreur=
+… [730 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Écrire les dérivés : la frontière de Pareto
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cp /tmp/derives_27b.json reports/derives-27b.json && python3 - <<'PY'\np='reports/rapport-topologie-64-couches.md'; s=open(p).read()\nsec = \"\"\"\n## 5. La campagne de dérivés : la Pareto départage les familles\n\n12 couches structu … [4374 caractères tronqués]`
+
+  ```
+fiche étendue
+état et journal écrits
+  en-cours · 1575 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 840 fiche(s) · 1157 JSON · 131 doc(s) · 91 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-topologie-64-couches.md reports/derives-27b.json docs/pilotage/en-cours.md journal/2026-11-22/moteur.md && git commit -q -F - <<'MSG' && git log --oneline -1\nA6 — LA FRONTIÈRE DE PARETO DÉPARTAGE LES FAMILLES … [1629 caractères tronqués]`

@@ -4,26 +4,28 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (1)
+## Commits du jour (2)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 08:00 | `ad9906a0` | A5 CLOS — RAPPORT FINAL DU TERNAIRE : L'ENTROPIE EST AU PLANCHER (1,585 B/P, JACCARD = I.I.D. À LA 4ᵉ DÉCIMALE), LA LOCALITÉ EST NULLE ; RESTENT LE SEUIL (−9 À −13 %) ET LE MASQUE À 40 % (−12,5 %, À VALIDER EN PPL) | `en-cours.md`, `roadmap.md`, `moteur.md` (+10) |
+| 10:15 | `43316839` | A6 — LA MODULARITÉ EST STATISTIQUEMENT CERTAINE ET PRATIQUEMENT FAIBLE (Q DE +0,0046 À +0,0387, z DE +58 À +410, FFN À 0,005) ; L'ÉLAGAGE PAR COMMUNAUTÉS DEVRA ÊTRE COMPARÉ À BITS ÉGAUX | `en-cours.md`, `moteur.md`, `README.md` (+11) |
 
 ## Chiffres du jour
 
-`−13 %` · `40 %` · `−12,5 %` · `1,585`
+`0,0046` · `0,0387` · `0,005` · `−13 %` · `40 %` · `−12,5 %` · `1,585`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
 ## Sessions actives ce jour
 
 - `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Clôturer les sessions du workspace (début 2026-11-22 09:31, 23.6 h) → [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md)
-- `be8f61ed-3c24-4e20-9373-1cb30f8605f6` — Ternary-Bonsai-2-27B comme candidat pour Drave (début 2026-11-22 09:43, 24.6 h) → [rapport](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md) · [digest](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md)
+- `be8f61ed-3c24-4e20-9373-1cb30f8605f6` — Ternary-Bonsai-2-27B comme candidat pour Drave (début 2026-11-22 09:43, 25.1 h) → [rapport](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md) · [digest](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md)
 
 ## Mesures et rapports touchés
 
 - [reports/rapport-final-bonsai-ternaire.md](../../reports/rapport-final-bonsai-ternaire.md)
+- [reports/rapport-topologie-64-couches.md](../../reports/rapport-topologie-64-couches.md)
 
 <!-- notes -->
 

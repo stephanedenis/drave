@@ -138,6 +138,55 @@ reportée.)*
    comme une découverte — il doit être comparé à la magnitude à bits égaux, et c'est la frontière de Pareto qui
    tranchera.
 
+## 5. La campagne de dérivés : la Pareto départage les familles
+
+12 couches structurées × 3 matrices, 5 familles × 3 densités, en statique : énergie retenue, erreur de reconstruction
+après quantification ternaire du jeu gardé, **coût en bits** (masque à écarts dans l'ordre par norme + signes +
+échelles), sur les quatre mesures déjà définies. Données : [derives-27b.json](derives-27b.json).
+
+| famille | densité | énergie retenue | erreur | bits / ligne |
+|---|---:|---:|---:|---:|
+| magnitude | 20 % | 0,664 | **0,6147** | 5 714 |
+| magnitude | 40 % | 0,878 | **0,4698** | 8 172 |
+| magnitude | 60 % | 0,967 | **0,4510** | 9 269 |
+| structuré (blocs 128) | 40 % | 0,462 | 0,7988 | 7 747 |
+| **hubs** (colonnes entières) | 60 % | 0,653 | 0,7168 | **3 972** |
+| **conscient du coût** (fenêtres de 8) | 60 % | 0,793 | **0,6314** | **5 113** |
+| aléatoire (contrôle) | 40 % | 0,400 | 0,8461 | 8 181 |
+
+**La frontière de Pareto** (bits croissants → erreur) :
+
+| dérivé | bits | erreur |
+|---|---:|---:|
+| `hubs_20` | 1 784 | 0,9112 |
+| `cout_20` | 2 638 | 0,8566 |
+| `hubs_40` | 2 879 | 0,8215 |
+| `hubs_60` | 3 972 | 0,7168 |
+| `cout_60` | 5 113 | 0,6314 |
+| `mag_20` | 5 714 | 0,6147 |
+| `mag_40` | 8 172 | 0,4698 |
+| `mag_60` | 9 269 | 0,4510 |
+
+**Trois lectures :**
+
+1. **Aux budgets serrés, les familles structurées gagnent** : à erreur ≈ 0,72, `hubs_60` coûte **3 972 bits** là où la
+   magnitude en demande ≈ 5 700 (et `struct_60` 8 972). À erreur ≈ 0,63, `cout_60` coûte 5 113 contre 5 714 pour
+   `mag_20`.
+2. **Aux budgets larges, la magnitude est seule** : elle atteint 0,470 à 8 172 bits, et **aucune** famille
+   structurée n'y arrive. Un dérivé unique ne peut donc pas servir les deux régimes.
+3. **Le conscient-du-coût domine le structuré naïf partout** (2 638 contre 5 088 à 20 % ; 4 050 contre 7 747 à 40 %) :
+   c'est la contribution propre du chantier — choisir les positions **regroupées** dans l'ordre par norme paie, à
+   masse gardée égale.
+
+**Le contrôle aléatoire** est le plus mauvais partout à densité égale (0,846 à 40 % pour 8 181 bits) : l'ordre des
+familles n'est pas un artefact. Et le FFN, bien que moins structuré, suit le **même ordre** — les masques de colonnes
+y sont simplement plus faciles à encoder, ce qui ne change pas la comparaison entre familles.
+
+**Ce qui pourrait rendre ce classement faux** : le coût de masque est estimé par l'entropie des écarts sur 600 lignes ;
+le masque des `hubs` est partagé par toutes les lignes (12 bits imputés par ligne, surcoût négligeable mais réel) ; et
+l'erreur de reconstruction n'est pas la perplexité — le classement à bits égaux devra être rejoué en PPL sur les deux
+ou trois dérivés retenus.
+
 ## 7. Prochaines actions
 
 1. **Les mesures lourdes sur les 12 couches structurées** : modularité et communautés de la co-occurrence (partition
