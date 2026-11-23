@@ -5855,3 +5855,53 @@ Created file
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-final-bonsai-ternaire.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md journal/2026-11-22/moteur.md && git commit -q -F - <<'MSG' && git log --oneline -1\nA5 CLOS — RAPPORT FINAL DU TERNAIRE : L'ENTROPIE  … [1414 caractères tronqués]`
+
+  ```
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-178]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-178", "timeout_ms": 240000, "wait": true}`
+
+  ```
+ad9906a0 A5 CLOS — RAPPORT FINAL DU TERNAIRE : L'ENTROPIE EST AU PLANCHER (1,585 B/P, JACCARD = I.I.D. À LA 4ᵉ DÉCIMALE), LA LOCALITÉ EST NULLE ; RESTENT LE SEUIL (−9 À −13 %) ET LE MASQUE À 40 % (−12,5 %, À VALIDER EN PPL)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérifier les modèles non quantifiés disponibles localement pour la suite
+
+- **bash** `{"command": "ls -d /home/stephane/IA/modeles/* /home/stephane/IA/modeles-lourds/* 2>/dev/null | head -10; echo \"=== safetensors locaux ===\"; find /home/stephane/IA /home/stephane/FastNVMe -maxdepth 3 -name \"*.safetensors\" 2>/dev/null | head -5; echo \"=== espace ===\"; df -h /home/stephane/IA /h … [166 caractères tronqués]`
+
+  ```
+/home/stephane/IA/modeles/bonsai
+/home/stephane/IA/modeles-lourds/DeepSeek-V4.1-Flash-Q2.gguf
+/home/stephane/IA/modeles-lourds/README.md
+/home/stephane/IA/modeles/ollama
+/home/stephane/IA/modeles/qwen3-30b-a3b-Q4_K_M.gguf
+=== safetensors locaux ===
+=== espace ===
+/dev/md0        938G  903G   26G  98% /home/stephane/IA
+/dev/nvme1n1p2  828G  123G  705G  15% /home
+Filesystem      Size  Used Avail Use% Mounted on
+=== cache de travail ===
+11G	/tmp/sft_cache
+  ```
+
+### 🤖 Assistant
+
+⏵ Sauver les outils réutilisables dans le dépôt
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport shutil\n# lecteur safetensors par plages\nsrc=open('/tmp/sft.py').read()\nopen('tools/safetensors_plages.py','w').write('''\"\"\"Lecteur `safetensors` par **requêtes HTTP partielles** (aucun téléchargement co … [1960 caractères tronqués]`
+
+  ```
+outils écrits
+-rw-r--r--. 1 stephane stephane 1559 23 nov 08:03 tools/hadamard.py
+-rw-r--r--. 1 stephane stephane 1525 23 nov 08:03 tools/safetensors_plages.py
+aller-retour 5.066394805908203e-07
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/safetensors_plages.py tools/hadamard.py && git commit -q -m \"OUTILS — LE LECTEUR SAFETENSORS PAR PLAGES ET LE MODULE HADAMARD ENTRENT DANS tools/ POUR LE CHANTIER D'ÉLAGAGE : AUCUN TÉLÉCHARGEMENT DE 55,6 Go, DÉ-TOURNEM … [134 caractères tronqués]`

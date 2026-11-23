@@ -7,14 +7,14 @@
 | Identifiant | `be8f61ed-3c24-4e20-9373-1cb30f8605f6` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:43 |
-| Durée | 22.3 h |
+| Durée | 22.4 h |
 | Tours | 16 |
-| Messages | 241 |
-| Appels d'outils | 229 |
+| Messages | 245 |
+| Appels d'outils | 233 |
 | Fichiers touchés | 7 |
-| Commandes | 178 |
+| Commandes | 181 |
 | Sous-agents | 0 |
-| Commits | 11 |
+| Commits | 12 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -748,17 +748,20 @@ Le fichier est donc **au plancher d'entropie par construction**. On ne compresse
 
 ### Tour 16 — ok, enregistre un rapport final de cette étude et on repart avec un grand modèle sans quantization pour étudier différen … [32 caractères tronqués]
 
-*5 appels d'outils.* Actions notables :
+*9 appels d'outils.* Actions notables :
 
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-final-bonsai-ternaire.md`
 - bash — Clore l'état, la roadmap et le journal
 - bash — Vérifier les deux lignes de la roadmap
 - bash — Committer le rapport final et la clôture
 - job_output
+- bash — Inventaire local des modèles non quantifiés
+- bash — Sauver le lecteur et le module Hadamard dans tools/
+- bash — Commiter les outils réutilisables
 
 **Synthèse produite :**
 
-⏵ Clore l'état, le journal et la roadmap
+⏵ Sauver les outils réutilisables dans le dépôt
 
 ## 3. Travail accompli
 
@@ -816,7 +819,7 @@ Le fichier est donc **au plancher d'entropie par construction**. On ne compresse
 - **T1** Compiler llama.cpp amont avec gcc-15
 - **T1** Extraire les erreurs de nvcc
 - **T1** Inspecter la déclaration rsqrt de glibc
-- … et 138 autres
+- … et 141 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -975,4 +978,5 @@ Le fichier est donc **au plancher d'entropie par construction**. On ne compresse
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY' p='docs/pilotage/en-cours.md'; s=open(p).read() i=s.index('- **A5 — indices sémantiques, 
 - ÉTAT — LA PUCE A5 RAMENÉE À 55 MOTS : LE VERDICT SUR L'ORDRE (0-2,5 %) ET SUR LE MASQUE (−12,5 %) CONSERVÉ, LES LIENS AUSSI" && git log --oneline -3 && git stat
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-final-bonsai-ternaire.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md journa
+- OUTILS — LE LECTEUR SAFETENSORS PAR PLAGES ET LE MODULE HADAMARD ENTRENT DANS tools/ POUR LE CHANTIER D'ÉLAGAGE : AUCUN TÉLÉCHARGEMENT DE 55,6 Go, DÉ-TOURNEMENT
 

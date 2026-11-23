@@ -5,26 +5,28 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**1 commits** · **2 session(s)** · **1 thème(s)**
+**2 commits** · **2 session(s)** · **2 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | memoire | 1 | [memoire.md](memoire.md) |
+| mesures | 1 | [mesures.md](mesures.md) |
 
 ## Sessions DSH
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `a9775987-49a7-4c03-82b1-375e8f0c5e03` | Clôturer les sessions du workspace | 2026-11-22 09:31 | 21.9 h | [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md) |
-| `be8f61ed-3c24-4e20-9373-1cb30f8605f6` | Ternary-Bonsai-2-27B comme candidat pour Drave | 2026-11-22 09:43 | 22.3 h | [rapport](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md) · [digest](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md) |
+| `a9775987-49a7-4c03-82b1-375e8f0c5e03` | Clôturer les sessions du workspace | 2026-11-22 09:31 | 22.6 h | [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md) |
+| `be8f61ed-3c24-4e20-9373-1cb30f8605f6` | Ternary-Bonsai-2-27B comme candidat pour Drave | 2026-11-22 09:43 | 22.4 h | [rapport](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md) · [digest](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md) |
 
 ## Tous les commits (heure réelle)
 
 | heure | commit | fait |
 |---|---|---|
 | 07:24 | `5cb7a711` | PASSE DE NUIT — 91 PORTES, 88 VERTES, 3 ROUGES : INDICE (829 S) ET MELANGE (107 S) STRUCTURELLES, SESSIONS TRANSIENTE (HEARTBEAT PÉRIMÉ DE 651 MIN) REJOUÉE VERTE ; MACHINE AU REPOS |
+| 08:00 | `ad9906a0` | A5 CLOS — RAPPORT FINAL DU TERNAIRE : L'ENTROPIE EST AU PLANCHER (1,585 B/P, JACCARD = I.I.D. À LA 4ᵉ DÉCIMALE), LA LOCALITÉ EST NULLE ; RESTENT LE SEUIL (−9 À −13 %) ET LE MASQUE À 40 % (−12,5 %, À VALIDER EN PPL) |
 
 ## Le récit de la journée (écrit à la main)
 

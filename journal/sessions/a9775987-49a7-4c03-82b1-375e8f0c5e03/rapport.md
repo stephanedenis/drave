@@ -7,9 +7,9 @@
 | Identifiant | `a9775987-49a7-4c03-82b1-375e8f0c5e03` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:31 |
-| Durée | 21.9 h |
-| Tours | 5 |
-| Messages | 197 |
+| Durée | 22.6 h |
+| Tours | 6 |
+| Messages | 199 |
 | Appels d'outils | 244 |
 | Fichiers touchés | 12 |
 | Commandes | 189 |
@@ -28,6 +28,8 @@
 **Tour 4** — on est la nuit
 
 **Tour 5** — go
+
+**Tour 6** — maintenant il est 8h04
 
 ## 2. Déroulé, étape par étape
 
@@ -300,6 +302,12 @@ Il est **07 h 25**, encore en **plein tarif** : je n'ouvre pas l'analyse des deu
 3. préparer la nuit suivante (scripts, dry-run, budget) avant 19 h 30.
 
 C'est exactement le cycle : la nuit a exécuté, la remisée lira et décidera.
+
+### Tour 6 — maintenant il est 8h04
+
+**Synthèse produite :**
+
+⏵ 8 h 04, plein tarif : je collecte en local pour 11 h 30, sans analyse
 
 ## 3. Travail accompli
 
