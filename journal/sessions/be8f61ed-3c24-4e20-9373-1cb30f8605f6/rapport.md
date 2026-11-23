@@ -7,14 +7,14 @@
 | Identifiant | `be8f61ed-3c24-4e20-9373-1cb30f8605f6` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:43 |
-| Durée | 8.4 h |
-| Tours | 14 |
-| Messages | 233 |
-| Appels d'outils | 224 |
-| Fichiers touchés | 6 |
-| Commandes | 175 |
+| Durée | 22.3 h |
+| Tours | 16 |
+| Messages | 241 |
+| Appels d'outils | 229 |
+| Fichiers touchés | 7 |
+| Commandes | 178 |
 | Sous-agents | 0 |
-| Commits | 10 |
+| Commits | 11 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -46,6 +46,10 @@
 **Tour 13** — fais la même approche sur les autres couches. fais l'exercice en liste afférentes et listes efférentes affin de voir aussi les groupements dans tous les axes
 
 **Tour 14** — approfondie les recherche pour identifier des moyens d'optimiser en donnant un sens aux adresses des neuronnes (réorganiser pour optimiser les listes)
+
+**Tour 15** — Y a-t-il encore de l'intérêt à tenter d'étudier un modèle trinaire pour en réduire l'entropie inhérente aux conséquences de l'ensemencement aléatoire?
+
+**Tour 16** — ok, enregistre un rapport final de cette étude et on repart avec un grand modèle sans quantization pour étudier différents types d'élagages topologiques
 
 ## 2. Déroulé, étape par étape
 
@@ -711,6 +715,51 @@ L'information d'un masque de densité `p` est `N·H(p)` — c'est un **plancher*
 Soit **−12,5 % à erreur égale** — et c'est gratuit sur le plan de l'organisation, c'est un ch
 … [1280 caractères tronqués]
 
+### Tour 15 — Y a-t-il encore de l'intérêt à tenter d'étudier un modèle trinaire pour en réduire l'entropie inhérente aux conséquences … [30 caractères tronqués]
+
+**Synthèse produite :**
+
+Non — pas pour réduire son entropie. Mais oui pour trois autres choses, et la distinction vaut d'être posée précisément.
+
+\## L'ensemencement aléatoire n'est pas la cause
+
+C'est le point qui change la conclusion. Les indices sont des **étiquettes arbitraires**, et ça n'empêche rien : la structure d'une matrice est dans sa **géométrie** (le Gram, les valeurs singulières, les similarités), qui est invariante par permutation. Un bon système de coordonnées n'a pas besoin que les étiquettes « veuillent dire » quelque chose — il doit seulement exister des coordonnées où l'objet se décrit court.
+
+Or, pour un objet **i.i.d.**, aucune coordonnée ne peut aider : sa loi est invariante par toute permutation, donc tout réordonnancement redonne le même objet. C'est un argument de symétrie, pas une opinion — et il est vérifié sur le fichier :
+
+- le Jaccard mesuré égale la prédiction i.i.d. **à la quatrième décimale** (0,5063 contre 0,5063) ;
+- le dé-tournement exact (validé sur matrice plantée à corr 1,0000) donne un primal **indiscernable de deux nuls** ;
+- l'ordre signifiant ne gagne que **0 à 2,5 %**, parce que les listes sont au plancher d'entropie à 0,3 % près.
+
+\## La vraie source d'entropie
+
+Elle est triple, et aucune n'est l'ensemencement :
+
+1. **L'entraînement** produit des poids gaussiens — mesuré : la part du décile supérieur vaut **0,444**, exactement la valeur d'une gaussienne (0,439) ; pas de sous-espace préféré.
+2. **Le format ternaire** ne garde que **1,585 bit par poids** (les trits) plus 0,125 d'enveloppe d'échelle : tout ce qui n'est pas dans le signe est *détruit*, pas caché.
+3. **La rotation de Hadamard** — repliée dans les poids pour rendre la ternarisation uniforme — **blanchit explicitement** ce qui restait : CV des normes de colonnes **0,1175 → 0,0215**, max/médiane **4,80 → 1,12**. Elle fait exactement le travail d'effacement.
+
+Le fichier est donc **au plancher d'entropie par construction**. On ne compresse pas un objet incompressible : la question est close, et c'est une mesure, pas une intuition.
+
+\## Ce qui garde de l'intérêt — trois choses, dans l'ordre
+
+**1. Dépenser les bits mieux, pas moins.** À 40 % de densité, masque à écarts (4 975 bits) + signes (2 048) + échelles (640) = **7 663 bits** contre **8 756** pour le ternaire dense, à erreur de reconstruction **égale** (0,4622 contre 0,4585) : **−12,5 %**, soit ~5,0 Go au lieu de 5,74. Ce n'est pas de la réduction d'entropie, c'est du **choix d'encodage** — et c'est conditionné à la PPL, qui n
+… [1986 caractères tronqués]
+
+### Tour 16 — ok, enregistre un rapport final de cette étude et on repart avec un grand modèle sans quantization pour étudier différen … [32 caractères tronqués]
+
+*5 appels d'outils.* Actions notables :
+
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-final-bonsai-ternaire.md`
+- bash — Clore l'état, la roadmap et le journal
+- bash — Vérifier les deux lignes de la roadmap
+- bash — Committer le rapport final et la clôture
+- job_output
+
+**Synthèse produite :**
+
+⏵ Clore l'état, le journal et la roadmap
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
@@ -723,6 +772,7 @@ Soit **−12,5 % à erreur égale** — et c'est gratuit sur le plan de l'organi
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-22/moteur.md` | 0 | 2 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/indices-semantiques-27b.json` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-indices-semantiques-27b.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-final-bonsai-ternaire.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -766,7 +816,7 @@ Soit **−12,5 % à erreur égale** — et c'est gratuit sur le plan de l'organi
 - **T1** Compiler llama.cpp amont avec gcc-15
 - **T1** Extraire les erreurs de nvcc
 - **T1** Inspecter la déclaration rsqrt de glibc
-- … et 135 autres
+- … et 138 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -924,4 +974,5 @@ Soit **−12,5 % à erreur égale** — et c'est gratuit sur le plan de l'organi
 - ÉTAT — LA PUCE A5 DES INDICES SÉMANTIQUES RAMENÉE SOUS 80 MOTS : 58 MOTS, LE VERDICT ET LES DEUX LIENS CONSERVÉS" && git log --oneline -1
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY' p='docs/pilotage/en-cours.md'; s=open(p).read() i=s.index('- **A5 — indices sémantiques, 
 - ÉTAT — LA PUCE A5 RAMENÉE À 55 MOTS : LE VERDICT SUR L'ORDRE (0-2,5 %) ET SUR LE MASQUE (−12,5 %) CONSERVÉ, LES LIENS AUSSI" && git log --oneline -3 && git stat
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-final-bonsai-ternaire.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md journa
 

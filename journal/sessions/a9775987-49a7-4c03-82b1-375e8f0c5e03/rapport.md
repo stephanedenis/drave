@@ -9,10 +9,10 @@
 | Début | 2026-11-22 09:31 |
 | Durée | 21.9 h |
 | Tours | 5 |
-| Messages | 195 |
-| Appels d'outils | 242 |
+| Messages | 197 |
+| Appels d'outils | 244 |
 | Fichiers touchés | 12 |
-| Commandes | 187 |
+| Commandes | 189 |
 | Sous-agents | 0 |
 | Commits | 4 |
 | Compactages de contexte | 0 |
@@ -251,7 +251,7 @@ Ce tour est le seul coût agent de la nuit ; le reste est GPU/CPU local. Si une 
 
 ### Tour 5 — go
 
-*12 appels d'outils.* Actions notables :
+*14 appels d'outils.* Actions notables :
 
 - bash — Check pass progress and tonight's cost guard
 - bash — Read gate pass verdict and durations
@@ -265,10 +265,41 @@ Ce tour est le seul coût agent de la nuit ; le reste est GPU/CPU local. Si une 
 - bash — Add pass narrative and check journal
 - bash — Commit the night pass result
 - job_output
+- bash — Post-commit review and freshness
+- bash — Post-commit gates and journal
 
 **Synthèse produite :**
 
-⏵ Attente du commit (hook d'archivage)
+⏵ Bilan de la passe de nuit
+
+La passe est finie : **91 portes, 88 vertes, 3 rouges**.
+
+| porte | code | durée | verdict |
+|---|---:|---:|---|
+| `indice` | 1 | 829 s | rouge **structurelle** connue (l'indice extérieur ne se sépare pas du témoin) |
+| `melange` | 1 | 107 s | rouge **structurelle** connue (l'état ne rend pas le code dans l'invite) |
+| `sessions` | 1 | 0 s | **transiente** : heartbeat de la session de clôture périmé de 651 min |
+
+La troisième était de mon fait : le mandat n'avait pas été rafraîchi depuis 13 h 45. **Heartbeat remis à 07 h 25, `porte-sessions` rejouée verte.** Les deux autres sont les rouges tolérées de `references-non-regression.md` — rien de nouveau.
+
+\## Ce qui a été fait
+
+- Passe **locale** : 22 h 51 → 00 h 49, 91 portes, borne 1 800 s/porte, machine au repos, **zéro analyse d'agent pendant la nuit** (le registre est la preuve).
+- **Registre** : `work/portes/nuit-1122-2250/registre.txt` ; contrôle par `awk '$2 != 0'` → 3 rouges nommées.
+- **État** : ligne « dernière passe » mise à jour, en-tête au 23/11.
+- **Journal** : récit de la passe ajouté.
+- **Budget** : l'état était à **4 045 mots** (les deux puces A5 de l'autre session) ; resserré à **3 954 / 4 000** sans perdre de fait — les fiches portent le détail.
+- **Commit** `5cb7a711` ; arbre propre ; revue, journaux, sessions, fraîcheur : verts.
+
+\## La suite
+
+Il est **07 h 25**, encore en **plein tarif** : je n'ouvre pas l'analyse des deux rouges, je ne relance pas de passe. Rendez-vous à **11 h 30** (remisée) pour :
+
+1. lire `indice` et `melange` dans leurs journaux et confirmer qu'elles restent structurelles ;
+2. `cout_api.py --seuil-nuit 1` sur la nuit écoulée ;
+3. préparer la nuit suivante (scripts, dry-run, budget) avant 19 h 30.
+
+C'est exactement le cycle : la nuit a exécuté, la remisée lira et décidera.
 
 ## 3. Travail accompli
 
@@ -331,7 +362,7 @@ Ce tour est le seul coût agent de la nuit ; le reste est GPU/CPU local. Si une 
 - **T1** Inspect en-cours format without long session
 - **T1** Read results protocol
 - **T1** Read continuity intro and filing rules
-- … et 147 autres
+- … et 149 autres
 
 ## 4. Mesures et résultats marquants
 

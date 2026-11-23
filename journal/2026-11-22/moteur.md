@@ -72,4 +72,18 @@ les signes (2 048) + les échelles (640) = **7 663 bits** contre **8 756** pour 
 erreur de reconstruction égale** (0,4622 contre 0,4585).
 
 Trois commits pour ce cycle : `99a5a436` (les deux axes), `a2c18ef8` (l'état), et celui-ci.
+
+### 19 h 20 — A5 clos : le rapport final, et ce qui reste
+
+Le chantier ouvert le matin se ferme sur un rapport : [Bonsai ternaire — rapport final](../../reports/rapport-final-bonsai-ternaire.md).
+Quatre impasses mesurées (pas de localité d'ordre, le dé-tournement ne récupère rien, l'ordre ne gagne que 0-2,4 %, pas
+d'espace d'indices global), deux gains réels (seuil ternaire −9 à −13 %, masque à 40 % −12,5 % à erreur égale, à valider
+en PPL), et quatre erreurs attrapées par les contrôles (la métrique `Σ log₂`, les six sondes choisies, le groupement par
+blocs, le GPU évité à tort).
+
+**La leçon qui ouvre la suite** : la structure doit être étudiée **avant** la quantification. Le programme suivant est
+donc un **grand modèle non quantifié** et des **élagages topologiques** — magnitude, structuré, support avec repousse,
+et topologique (hubs, communautés, centralité) — avec deux contrôles obligatoires : l'élagage aléatoire à densité égale,
+et un contrôle de **coût** (un élagage qui ne réduit pas l'entropie du masque n'est pas un gain Drave).
+
 <!-- /notes -->

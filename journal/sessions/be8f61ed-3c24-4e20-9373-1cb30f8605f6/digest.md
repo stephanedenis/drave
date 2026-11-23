@@ -5767,3 +5767,91 @@ Et la borne, à énoncer clairement : sur un modèle dont les poids sont **gauss
 
 Écrit dans la [fiche](../../reports/rapport-indices-semantiques-27b.md) et le [JSON](../../reports/indices-semantiques-27b.json), commité (`2685cf58`), avec la correction de la métrique et les trois contrôles. État vert, dépôt propre. La prochaine mesure reste l'écrivain GGUF puis la **PPL** — c'est elle qui validera les −12,5 % du masque sur le modèle entier.
 
+
+## Tour 15
+
+### 👤 Utilisateur
+
+Y a-t-il encore de l'intérêt à tenter d'étudier un modèle trinaire pour en réduire l'entropie inhérente aux conséquences de l'ensemencement aléatoire?
+
+### 🤖 Assistant
+
+Non — pas pour réduire son entropie. Mais oui pour trois autres choses, et la distinction vaut d'être posée précisément.
+
+## L'ensemencement aléatoire n'est pas la cause
+
+C'est le point qui change la conclusion. Les indices sont des **étiquettes arbitraires**, et ça n'empêche rien : la structure d'une matrice est dans sa **géométrie** (le Gram, les valeurs singulières, les similarités), qui est invariante par permutation. Un bon système de coordonnées n'a pas besoin que les étiquettes « veuillent dire » quelque chose — il doit seulement exister des coordonnées où l'objet se décrit court.
+
+Or, pour un objet **i.i.d.**, aucune coordonnée ne peut aider : sa loi est invariante par toute permutation, donc tout réordonnancement redonne le même objet. C'est un argument de symétrie, pas une opinion — et il est vérifié sur le fichier :
+
+- le Jaccard mesuré égale la prédiction i.i.d. **à la quatrième décimale** (0,5063 contre 0,5063) ;
+- le dé-tournement exact (validé sur matrice plantée à corr 1,0000) donne un primal **indiscernable de deux nuls** ;
+- l'ordre signifiant ne gagne que **0 à 2,5 %**, parce que les listes sont au plancher d'entropie à 0,3 % près.
+
+## La vraie source d'entropie
+
+Elle est triple, et aucune n'est l'ensemencement :
+
+1. **L'entraînement** produit des poids gaussiens — mesuré : la part du décile supérieur vaut **0,444**, exactement la valeur d'une gaussienne (0,439) ; pas de sous-espace préféré.
+2. **Le format ternaire** ne garde que **1,585 bit par poids** (les trits) plus 0,125 d'enveloppe d'échelle : tout ce qui n'est pas dans le signe est *détruit*, pas caché.
+3. **La rotation de Hadamard** — repliée dans les poids pour rendre la ternarisation uniforme — **blanchit explicitement** ce qui restait : CV des normes de colonnes **0,1175 → 0,0215**, max/médiane **4,80 → 1,12**. Elle fait exactement le travail d'effacement.
+
+Le fichier est donc **au plancher d'entropie par construction**. On ne compresse pas un objet incompressible : la question est close, et c'est une mesure, pas une intuition.
+
+## Ce qui garde de l'intérêt — trois choses, dans l'ordre
+
+**1. Dépenser les bits mieux, pas moins.** À 40 % de densité, masque à écarts (4 975 bits) + signes (2 048) + échelles (640) = **7 663 bits** contre **8 756** pour le ternaire dense, à erreur de reconstruction **égale** (0,4622 contre 0,4585) : **−12,5 %**, soit ~5,0 Go au lieu de 5,74. Ce n'est pas de la réduction d'entropie, c'est du **choix d'encodage** — et c'est conditionné à la PPL, qui n'est pas faite. C'est la seule ligne qui peut encore rendre des octets.
+
+**2. Le modèle comme cible d'exécution, pas comme fichier.** 5,8 Go sur une carte de 16 Go, 48 couches récurrentes à état constant, 16 couches d'attention : c'est un excellent objet pour le moteur événementiel — et **l'activité**, elle, n'est pas au plancher. La seule structure qui reste à découvrir est dynamique (densité d'activation par couche, concentration des features), et c'est aussi la seule qui décide du régime par étage. C'est là que le GPU, maintenant disponible, sert.
+
+**3. Le modèle *avant* quantification, et la quantification contrainte.** C'est le seul endroit où la thèse « la structure bat la taille » peut payer : le profil de colonnes (CV 0,1175), les hubs (dim 3994 : 79 % des listes, 4,8× la norme), les 40 hubs efférents de la couche 0, la stabilité du profil entre couches 15-47 (r ≥ 0,90). Un quantifieur Drave qui **préserve** ces structures (colonnes normalisées repliées dans l'activation, blocs de rotation plus petits, masques structurés) peut gagner — et c'est mesurable. Étudier le fichier déjà quantifié pour y retrouver ces structures est en revanche perdu d'avance : j'ai dépensé plusieurs heures à le vérifier.
+
+## Le critère d'arrêt
+
+Si la PPL du masque à 40 % ne montre pas le gain que promet l'erreur de reconstruction, la ligne « représentation » se ferme aussi, et il ne reste du fichier ternaire que sa valeur de **cible d'exécution** (petit, hybride, une carte). Si elle le montre, on aura gagné ~12 % de charge ternaire sans toucher à la qualité — le seul gain d'octets trouvé dans toute cette étude, avec le seuil ternaire (−9 à −13 %).
+
+Autrement dit : l'intérêt n'est plus dans « réduire l'entropie du modèle ternaire » — c'est fait, elle est minimale, et la démonstration est solide. L'intérêt est dans **où l'on met les bits** et dans **ce que le moteur fait de l'activité**. Le prochain pas qui tranche reste l'écrivain GGUF puis la PPL contre 4,7165 ± 0,177.
+
+
+## Tour 16
+
+### 👤 Utilisateur
+
+ok, enregistre un rapport final de cette étude et on repart avec un grand modèle sans quantization pour étudier différents types d'élagages topologiques
+
+### 🤖 Assistant
+
+⏵ Rédaction du rapport final de l'étude
+
+- **write** `{"content": "# Bonsai ternaire — rapport final : l'entropie est au plancher, le gain est ailleurs\n\n> **En une ligne** : sur `Ternary-Bonsai-2-27B` (Q2_0) et sur son modèle de base `Qwen3.8-27B` (bf16), **il n'y a\n> pas de structure d'ordre à découvrir** — pas de localité (droite 45° sur neuf matr … [10438 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-final-bonsai-ternaire.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Clore l'état, le journal et la roadmap
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\n# --- en-cours\np='docs/pilotage/en-cours.md'; s=open(p).read()\ns=s.replace(\"**Mis à jour : 2026-11-22, 16 h 30 HNE (A5 — la localité des poids est nulle, la fenêtre suit la droite 45° ; le seul gain est le seuil  … [3327 caractères tronqués]`
+
+  ```
+état, roadmap et journal écrits
+  en-cours · 1583 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 839 fiche(s) · 1152 JSON · 131 doc(s) · 91 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"A5\\*\\*\\|A6\\*\\*\" docs/pilotage/roadmap.md | head -4 | cut -c1-260", "description": "Vérifier les deux lignes de la roadmap"}`
+
+  ```
+288:| **A5** | formats, matériels, énergie : SIMD, PTX, FPGA, KV | ✅ / 🧱 | **A5.4 bloqué** (FPGA) ; le 8 bits tardif est gratuit (+0,03 %) ; **le ternaire 27B est clos** ([rapport final](../../reports/rapport-final-bonsai-ternaire.md)) : entropie au plancher, 
+289:| **A6** | apprendre des flux : capteur hebbien, routage MoE, [élagage](../theorie/glossaire/entrees/elagage.md) | ✅ / ⏳ | **A6.2 bloqué** (pas de MoE local) ; A6.1/A6.3 ont rendu leurs négatifs ; **A6 — l'élagage topologique démarre sur un modèle non quan
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-final-bonsai-ternaire.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md journal/2026-11-22/moteur.md && git commit -q -F - <<'MSG' && git log --oneline -1\nA5 CLOS — RAPPORT FINAL DU TERNAIRE : L'ENTROPIE  … [1414 caractères tronqués]`

@@ -5297,3 +5297,76 @@ started background job bash-187
 ⏵ Attente du commit (hook d'archivage)
 
 - **job_output** `{"job_id": "bash-187", "timeout_ms": 600000, "wait": true}`
+
+  ```
+[s/v7 5cb7a711] PASSE DE NUIT — 91 PORTES, 88 VERTES, 3 ROUGES : INDICE (829 S) ET MELANGE (107 S) STRUCTURELLES, SESSIONS TRANSIENTE (HEARTBEAT PÉRIMÉ DE 651 MIN) REJOUÉE VERTE ; MACHINE AU REPOS
+ 10 files changed, 541 insertions(+), 18 deletions(-)
+ create mode 100644 journal/2026-11-23/README.md
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôles post-commit de la passe
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --porcelain | wc -l; git log --oneline -3; python3 tools/revue_documentation.py 2>&1 | tail -3; python3 tools/verifie_etat_a_jour.py --head; python3 tools/taille_documents.py 2>&1 | tail -2", "description": "Post-commit re … [20 caractères tronqués]`
+
+  ```
+0
+5cb7a711 PASSE DE NUIT — 91 PORTES, 88 VERTES, 3 ROUGES : INDICE (829 S) ET MELANGE (107 S) STRUCTURELLES, SESSIONS TRANSIENTE (HEARTBEAT PÉRIMÉ DE 651 MIN) REJOUÉE VERTE ; MACHINE AU REPOS
+015472d9 ÉTAT — LA PUCE A5 RAMENÉE À 55 MOTS : LE VERDICT SUR L'ORDRE (0-2,5 %) ET SUR LE MASQUE (−12,5 %) CONSERVÉ, LES LIENS AUSSI
+2685cf58 A5 — L'ORDRE SIGNIFIANT DES ADRESSES NE GAGNE QUE 0 À 2,5 % (LES LISTES SONT AU PLANCHER D'ENTROPIE À 0,3 % PRÈS) ; LE LEVIER EST LA REPRÉSENTATION : MASQUE À 40 % + SIGNES + ÉCHELLES = 7 663 BITS CONTRE 8 756 POUR LE TERNAIRE DENSE, −12,5 % À ERREUR ÉGALE
+  revue de documentation · 838 fiche(s) · 1152 JSON · 131 doc(s) · 91 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  état · dernier fait 2685cf58 · dernier état 5cb7a711
+  ✅ aucun fait commité après le dernier état
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/verifie_en_cours.py; python3 tools/sessions.py --check --strict; bash tools/porte-sessions.sh | tail -2; python3 tools/verifie_journal.py 2>&1 | tail -1", "description": "Post-commit gates and journal"}`
+
+  ```
+en-cours · 1555 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ plans cohérents
+  ✅ plans cohérents
+PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan de la passe de nuit
+
+La passe est finie : **91 portes, 88 vertes, 3 rouges**.
+
+| porte | code | durée | verdict |
+|---|---:|---:|---|
+| `indice` | 1 | 829 s | rouge **structurelle** connue (l'indice extérieur ne se sépare pas du témoin) |
+| `melange` | 1 | 107 s | rouge **structurelle** connue (l'état ne rend pas le code dans l'invite) |
+| `sessions` | 1 | 0 s | **transiente** : heartbeat de la session de clôture périmé de 651 min |
+
+La troisième était de mon fait : le mandat n'avait pas été rafraîchi depuis 13 h 45. **Heartbeat remis à 07 h 25, `porte-sessions` rejouée verte.** Les deux autres sont les rouges tolérées de `references-non-regression.md` — rien de nouveau.
+
+## Ce qui a été fait
+
+- Passe **locale** : 22 h 51 → 00 h 49, 91 portes, borne 1 800 s/porte, machine au repos, **zéro analyse d'agent pendant la nuit** (le registre est la preuve).
+- **Registre** : `work/portes/nuit-1122-2250/registre.txt` ; contrôle par `awk '$2 != 0'` → 3 rouges nommées.
+- **État** : ligne « dernière passe » mise à jour, en-tête au 23/11.
+- **Journal** : récit de la passe ajouté.
+- **Budget** : l'état était à **4 045 mots** (les deux puces A5 de l'autre session) ; resserré à **3 954 / 4 000** sans perdre de fait — les fiches portent le détail.
+- **Commit** `5cb7a711` ; arbre propre ; revue, journaux, sessions, fraîcheur : verts.
+
+## La suite
+
+Il est **07 h 25**, encore en **plein tarif** : je n'ouvre pas l'analyse des deux rouges, je ne relance pas de passe. Rendez-vous à **11 h 30** (remisée) pour :
+
+1. lire `indice` et `melange` dans leurs journaux et confirmer qu'elles restent structurelles ;
+2. `cout_api.py --seuil-nuit 1` sur la nuit écoulée ;
+3. préparer la nuit suivante (scripts, dry-run, budget) avant 19 h 30.
+
+C'est exactement le cycle : la nuit a exécuté, la remisée lira et décidera.
+
