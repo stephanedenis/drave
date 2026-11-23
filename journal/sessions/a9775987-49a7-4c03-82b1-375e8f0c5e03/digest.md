@@ -9330,3 +9330,178 @@ Il me faut juste : **natif ou WSL**, le **workspace** (le repo Windows ou un clo
 
 go
 
+### 🤖 Assistant
+
+⏵ Go : je construis le profil Windows et l'exposition LAN. D'abord les ids des outils `bash`/`pwsh` et la structure du profil.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"=== local profile package\"; cat ~/.dsh/profiles/local/package.json; echo; echo \"=== local cordis.yml\"; sed -n 1,40p ~/.dsh/profiles/local/cordis.yml; echo \"=== local patch\"; sed -n 1,80p ~/.dsh/profiles/local/cordis.patch … [231 caractères tronqués]`
+
+  ```
+=== local profile package
+{
+  "name": "dsh-profile-dsh-tui",
+  "private": true,
+  "dependencies": {
+    "@deepseek-harness-tui/dsh-tui": "^0.14.0"
+  },
+  "dsh": {
+    "profile": {
+      "bundles": [
+        "@deepseek-ai/dsh-base",
+        "@deepseek-harness-tui/dsh-tui"
+      ],
+      "patchReload": "live"
+    }
+  }
+}
+
+=== local cordis.yml
+# dsh profile root — an empty entry list. The tree is composed as patches:
+# each bundle in package.json's dsh.profile.bundles, then cordis.patch.yml, then any
+# --patch overlays. Edit cordis.patch.yml, not this file.
+[]
+=== local patch
+- id: permission
+  name: '@deepseek-ai/dsh-permission-presets'
+  config:
+    presets:
+      read-only:
+        sandbox: read-only
+        approval: ask
+      workspace-write:
+        sandbox: workspace-write
+        approval: ask
+      danger-full-access:
+        sandbox: danger-full-access
+        approval: never
+    defaultPreset: danger-full-access
+- id: agent-default-model
+  config:
+    provider: hauru-local
+    model: qwen3-30b-a3b
+- id: llm-deepseek
+  name: '@deepseek-ai/dsh-llm-deepseek-api-key'
+  config:
+    models:
+    - id: deepseek-flash
+      name: DeepSeek-V4.1-Flash
+      description: V4.1 Flash — r
+… [1632 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je cherche les entrées `bash`/`pwsh` dans le bundle `dsh-base` pour le patch Windows.
+
+- **bash** `{"command": "B=~/.dsh/profiles/node_modules/@deepseek-ai/dsh-base; ls \"$B\"; echo \"=== pkg\"; python3 -c \"\nimport json\nd=json.load(open('$B/package.json'))\nfor k in ('name','version','dsh','dependencies'):\n    v=d.get(k); print(k,'=',json.dumps(v,ensure_ascii=False)[:700] if k=='dsh' else (v  … [402 caractères tronqués]`
+
+  ```
+cordis.patch.yml
+lib
+LICENSE
+package.json
+README.i18n.yaml
+README.md
+README.zh.md
+=== pkg
+name = @deepseek-ai/dsh-base
+version = 0.2.0-rc.2
+dsh = {"bundle": {"patch": "./cordis.patch.yml"}}
+dependencies = @deepseek-ai/cordis-plugin-timer, @deepseek-ai/dsh-agent, @deepseek-ai/dsh-agent-default-model, @deepseek-ai/dsh-agent-instructions, @deepseek-ai/dsh-agent-loop, @deepseek-ai/dsh-api-gateway, @deepseek-ai/dsh-attachment-local, @deepseek-ai/dsh-authorization, @deepseek-ai/dsh-bash-sandbox, @deepseek-ai/dsh-command-compact, @deepseek-ai/dsh-command-feedback, @deepseek-ai/dsh-command-goal, @deepseek-
+=== grep tools
+/home/stephane/.dsh/profiles/node_modules/@deepseek-ai/dsh-base/package.json:98:    "@deepseek-ai/dsh-tool-bash": "0.2.0-rc.2",
+/home/stephane/.dsh/profiles/node_modules/@deepseek-ai/dsh-base/package.json:102:    "@deepseek-ai/dsh-tool-pwsh": "0.2.0-rc.2",
+/home/stephane/.dsh/profiles/node_modules/@deepseek-ai/dsh-base/cordis.patch.yml:267:    - id: tool-bash
+/home/stephane/.dsh/profiles/node_modules/@deepseek-ai/dsh-base/cordis.patch.yml:268:      name: '@deepseek-ai/dsh-tool-bash'
+/home/stephane/.dsh/profiles/node_modules/@deepseek-ai/dsh-base/cordis.patch.yml:271:    - 
+… [153 caractères tronqués]
+  ```
+
+- **bash** `{"command": "B=~/.dsh/profiles/node_modules/@deepseek-ai/dsh-base; sed -n 250,300p \"$B/cordis.patch.yml\"; echo \"=== dump local tools\"; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 30 dsh local --dump-config 2>/dev/null | grep -A12 -E \"id: tool-(bash|pwsh)\" | head -40", "descri … [58 caractères tronqués]`
+
+  ```
+- id: permission
+      name: '@deepseek-ai/dsh-permission-presets'
+      config:
+        presets:
+          read-only:
+            sandbox: read-only
+            approval: ask
+          workspace-write:
+            sandbox: workspace-write
+            approval: ask
+          danger-full-access:
+            sandbox: danger-full-access
+            approval: never
+
+    - id: shell-env
+      name: '@deepseek-ai/dsh-shell-env'
+
+    - id: tool-bash
+      name: '@deepseek-ai/dsh-tool-bash'
+      disabled: !!js process.platform === 'win32'
+
+    - id: tool-pwsh
+      name: '@deepseek-ai/dsh-tool-pwsh'
+      disabled: !!js process.platform !== 'win32'
+
+    - id: tool-jobs
+      name: '@deepseek-ai/dsh-tool-jobs'
+
+    - id: fs-observation-policy
+      name: '@deepseek-ai/dsh-fs-observation-policy'
+
+    - id: tool-fs
+      name: '@deepseek-ai/dsh-tool-fs'
+
+    - id: tool-fs-search
+      name: '@deepseek-ai/dsh-tool-fs-search'
+      config:
+        sampleOverCapGlobResults: false
+
+    - id: agent-instructions
+      name: '@deepseek-ai/dsh-agent-instructions'
+      config:
+        maxBytes: 65536
+
+    - id: skill
+      name: '@deepseek-ai/dsh-skill'
+
+    - id: skill-filesystem
+      name: '@deep
+… [522 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Le bundle de base gère déjà Windows (`tool-bash` off, `tool-pwsh` on) ; je vérifie que le TUI ne désactive pas ces outils.
+
+- **bash** `{"command": "T=~/.dsh/profiles/dsh-tui/node_modules/@deepseek-harness-tui/dsh-tui; ls \"$T\"; echo \"=== pkg dsh\"; python3 -c \"\nimport json\nd=json.load(open('$T/package.json'))\nprint(json.dumps(d.get('dsh'),ensure_ascii=False)[:500])\n\"; echo \"=== tool lines\"; grep -RIn \"tool-bash\\|tool-pw … [235 caractères tronqués]`
+
+  ```
+assets
+bin
+cordis.patch.yml
+cordis.yml
+guide
+lib
+LICENSE
+node_modules
+package.json
+presets
+README.md
+tui-profile
+vendor
+=== pkg dsh
+{"bundle": {"patch": "./cordis.patch.yml"}}
+=== tool lines
+/home/stephane/.dsh/profiles/dsh-tui/node_modules/@deepseek-harness-tui/dsh-tui/presets/liangshen/agent.cordis.yml:118:- id: tool-bash
+/home/stephane/.dsh/profiles/dsh-tui/node_modules/@deepseek-harness-tui/dsh-tui/presets/liangshen/agent.cordis.yml:119:  name: '@deepseek-ai/dsh-tool-bash'
+/home/stephane/.dsh/profiles/dsh-tui/node_modules/@deepseek-harness-tui/dsh-tui/presets/liangshen/agent.cordis.yml:120:  # Disabled on EVERY platform, not just Windows: `dsh-tool-bash-persistent`
+/home/stephane/.dsh/profiles/dsh-tui/node_modules/@deepseek-harness-tui/dsh-tui/presets/liangshen/agent.cordis.yml:127:- id: tool-pwsh
+/home/stephane/.dsh/profiles/dsh-tui/node_modules/@deepseek-harness-tui/dsh-tui/presets/liangshen/agent.cordis.yml:128:  name: '@deepseek-ai/dsh-tool-pwsh'
+/home/stephane/.dsh/profiles/dsh-tui/node_modules/@deepseek-harness-tui/dsh-tui/presets/liangshen/agent.cordis.yml:157:      name: '@deepseek-ai/dsh-tool-bash-persistent'
+/home/stephane/.dsh/profiles/dsh-tui/node_modules/@deepseek-
+… [3044 caractères tronqués]
+  ```
+

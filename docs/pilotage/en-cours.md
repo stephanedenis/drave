@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-23, 14 h 25 HNE (listes : Huffman dominé ×2,10 ; préfixe partagé imposé −38 % à qualité égale)**
+**Mis à jour : 2026-11-23, 15 h 55 HNE (listes : Huffman ×2,10 ; préfixe imposé −38 % ; rodage 11,8 M −39,4 %)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 
@@ -51,7 +51,7 @@
 - **N — l'entraînement et les corpus** (18-21/11) : 73 M **4,6792 → 3,0098** ; **150 M** v1 **2,844** / v2 **3,038** ; **nuit** : le palier 1 plafonne à **7,03-7,05** ; **rejeu des fenêtres** (`--compteur-suite` validé) ; [nuit](../../reports/rapport-nuit-palier1-110k.md), [rejeu](../../reports/rapport-rejeu-des-fenetres.md), [sélection](../../reports/rapport-selection-contenu.md).
 - **A2.6 — la règle des experts** (18-19/11) : bande **7,0 Go/s**, PPL **37,2013** ; **branchée** sous opt-in (**1,10 Go/jeton · 156,9 ms → VRAM**), **15/15** tests ; restent la **décision** et la lecture des clusters ; [branchement](../../reports/rapport-a2.6-branchement.md).
 - **A5 — localité des poids, 27B** (22/11) : fenêtre **nulle**, lignes **gaussiennes** ; **seul gain, le seuil 0,75× : 1,55 b/p contre 1,71** (**−9 à −13 %**) — [fiche](../../reports/rapport-localite-poids-27b.md), [JSON](../../reports/localite-poids-27b.json).
-- **A5/A6 et les listes** (22-23/11) : le ternaire est au **plancher d'entropie** ; hubs au dernier tiers, FFN plat, **aucun groupe partagé**. **Listes** : Huffman **×2,10**, préfixe imposé **−38 %** pour **+0,0109 bpb** ; sur les vrais natifs **0,571 b/poids** à 10 % et **0 hub** — [fiche](../../reports/rapport-listes-huffman.md), [natif](../../reports/rapport-listes-modele-natif.md), [théorie](../../docs/theorie/deux-entropies.md).
+- **A5/A6 et les listes** (22-23/11) : le ternaire est au **plancher d'entropie** ; hubs au dernier tiers, FFN plat, **aucun groupe partagé**. **Listes** : Huffman **×2,10**, préfixe imposé **−38 %** pour **+0,0109 bpb** ; vrais natifs : **0,571 b/poids** à 10 %, **0 hub** — [fiche](../../reports/rapport-listes-huffman.md), [natif](../../reports/rapport-listes-modele-natif.md), [théorie](../../docs/theorie/deux-entropies.md).
 
 ## Les chiffres de l'état
 

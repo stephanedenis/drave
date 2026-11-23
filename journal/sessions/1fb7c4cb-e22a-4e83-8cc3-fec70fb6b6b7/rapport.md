@@ -7,14 +7,14 @@
 | Identifiant | `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-23 13:17 |
-| Durée | 1.7 h |
+| Durée | 1.8 h |
 | Tours | 2 |
-| Messages | 186 |
-| Appels d'outils | 204 |
+| Messages | 195 |
+| Appels d'outils | 213 |
 | Fichiers touchés | 9 |
-| Commandes | 174 |
+| Commandes | 182 |
 | Sous-agents | 0 |
-| Commits | 4 |
+| Commits | 5 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -81,7 +81,7 @@
 
 ### Tour 2 — on est sur le tarif économique, profites-en pour voir tout ce qui peut être fait pour le modèle natif et le moteur drave
 
-*39 appels d'outils.* Actions notables :
+*48 appels d'outils.* Actions notables :
 
 - bash — Check gate pass status
 - bash — Inventory native checkpoints and DRVMs
@@ -97,7 +97,7 @@
 - bash — Check plan doc and 73M progress
 - bash — Check DRVM validation of dtype/quant
 - bash — Wait for 73M measurement
-- … et 24 autres
+- … et 32 autres
 
 **Synthèse produite :**
 
@@ -161,7 +161,7 @@
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 134 autres
+- … et 142 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -256,10 +256,11 @@
 - **T2** `40% torch : dense   29.6 µs · CSR   80.1 µs · ×0.37`
 - **T2** `[still running after 60000ms; moved to background job bash-169]`
 - **T2** `[still running after 60000ms; moved to background job bash-172]`
+- **T2** `[still running after 60000ms; moved to background job bash-182]`
 
 ## 5. Erreurs rencontrées
 
-7 sorties en erreur ou divergentes. Les premières :
+8 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : [stderr] Traceback (most recent call last):   File "<string>", line 1, in <module>     import torch,numpy;print(torch.__version__, numpy.__version__, torch.cuda.is_available())     ^^^^^^^^^^^^^^^^^^ 
 - **T1** : [stderr] Traceback (most recent call last):   File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/codec_listes.py", line 540, in <module>     main()     ~~~~^^   File "/home/stephane/Data13TB/
@@ -268,6 +269,7 @@
 - **T1** : bpb 3.6601 · hubs 0 · hub_bitmap 1024.0 · huffman 1018.0 bits/liste   hubs d=0.1 graine=1     bpb 3.6616 · hubs 0 · hub_bitmap 1024.0 · huffman 949.8 bits/liste   hubs d=0.1 graine=2     bpb 3.6604 · 
 - **T1** : 0 [exit code: 1]
 - **T1** : -rw-r--r--. 1 stephane stephane 80448 23 nov 14:08 reports/listes-huffman-rodage.json 0 [exit code: 1]
+- **T2** : 1609 docs/pilotage/en-cours.md [stderr] Traceback (most recent call last):   File "<stdin>", line 2, in <module> ImportError: cannot import name 'specifiques' from 'tools.taille_documents' (/home/step
 
 ## 6. Commits
 
@@ -275,4 +277,5 @@
 - JOURNAL — LE 23/11 : L'ADRESSAGE HUFFMAN EST DOMINÉ (×2,10) ET LE PRÉFIXE PARTAGÉ IMPOSÉ EST GRATUIT EN QUALITÉ ; LES DEUX PIÈGES DE MESURE CONSIGNÉS (HUBS DILU
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/listes_modele.py tools/nuit-natif-listes.sh reports/rapport-listes-modele-natif.md reports/l
 - JOURNAL — LE 23/11 : LE TOURNAMENT « TARIF ÉCONOMIQUE » CONSIGNE LE COÛT DES LISTES SUR LES VRAIS NATIFS (0,571 B/POIDS, ZÉRO HUB) ET LE NÉGATIF DE VITESSE (CSR
+- RODAGE — LE 11,8 M REPRODUIT LE −39,4 % DU BANC (656 CONTRE 1 082 BITS/LISTE, 17 S LES 100 PAS) : LA CAMPAGNE DE NUIT TIENT EN 51 MINUTES, LE DISPOSITIF EST VAL
 

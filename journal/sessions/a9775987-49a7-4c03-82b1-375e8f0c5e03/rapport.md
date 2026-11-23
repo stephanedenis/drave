@@ -7,12 +7,12 @@
 | Identifiant | `a9775987-49a7-4c03-82b1-375e8f0c5e03` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:31 |
-| Durée | 29.5 h |
+| Durée | 29.6 h |
 | Tours | 18 |
-| Messages | 330 |
-| Appels d'outils | 374 |
+| Messages | 336 |
+| Appels d'outils | 380 |
 | Fichiers touchés | 19 |
-| Commandes | 298 |
+| Commandes | 303 |
 | Sous-agents | 0 |
 | Commits | 7 |
 | Compactages de contexte | 1 |
@@ -935,15 +935,21 @@ C'est ~30 min, et ça profite aussi à ton VS Code Windows.
 
 ### Tour 18 — go
 
-*3 appels d'outils.* Actions notables :
+*9 appels d'outils.* Actions notables :
 
 - bash — Inspect local profile and tool plugin ids
 - bash — Find bash/pwsh entries in dsh-base bundle
 - bash — Read base tool entries and composed tool config
+- bash — Check TUI package for shell tool overrides
+- read
+- bash — Add HOST and API key to serve.sh
+- bash — Restart server on LAN with key and test
+- bash — Wait for server and test auth on LAN
+- bash — Test whether API key protects inference
 
 **Synthèse produite :**
 
-⏵ Je cherche les entrées `bash`/`pwsh` dans le bundle `dsh-base` pour le patch Windows.
+⏵ Le `/v1/models` reste public ; je vérifie si la clé protège l'inférence (`/v1/chat/completions`) et la ligne de commande.
 
 ## 3. Travail accompli
 
@@ -1013,7 +1019,7 @@ C'est ~30 min, et ça profite aussi à ton VS Code Windows.
 - **T1** Inspect en-cours format without long session
 - **T1** Read results protocol
 - **T1** Read continuity intro and filing rules
-- … et 258 autres
+- … et 263 autres
 
 ## 4. Mesures et résultats marquants
 

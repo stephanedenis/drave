@@ -3571,3 +3571,128 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add journal/ && git commit -m \"JOURNAL — LE 23/11 : LE TOURNAMENT « TARIF ÉCONOMIQUE » CONSIGNE LE COÛT DES LISTES SUR LES VRAIS NATIFS (0,571 B/POIDS, ZÉRO HUB) ET LE NÉGATIF DE VITESSE (CSR ×0,5 LE DENSE), AVEC LA FILE DU NATI … [68 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-172]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **bash** `{"command": "nvidia-smi --query-gpu=index,memory.used,memory.total --format=csv 2>/dev/null | head -3", "description": "Check GPU free memory"}`
+
+  ```
+index, memory.used [MiB], memory.total [MiB]
+0, 10732 MiB, 16384 MiB
+1, 10972 MiB, 16384 MiB
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && PAS=100 GRAINES=1 DEVICE=cuda SORTIE=/tmp/natif-rodage.json LOG=work/listes/natif-rodage.log bash tools/nuit-natif-listes.sh 2>&1 | tail -3", "description": "Shakedown the native night script on GPU"}`
+
+  ```
+natif en listes · pas 100 · graines 1 · densité 0.10 · libre uniforme hubs · cuda
+log : work/listes/natif-rodage.log · sortie : /tmp/natif-rodage.json
+lancé : pid 1397226 · suivre avec  tail -f work/listes/natif-rodage.log
+  ```
+
+- **job_output** `{"job_id": "bash-172", "timeout_ms": 120000, "wait": true}`
+
+  ```
+15 files changed, 148 insertions(+), 25 deletions(-)
+ create mode 100644 journal/2026-11-23/modele.md
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "sleep 100; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -12 work/listes/natif-rodage.log", "description": "Check native shakedown progress", "timeoutMs": 140000}`
+
+  ```
+"bpb_moyen": 3.74904,
+   "bpb_ecart_type": 0.0,
+   "n": 1
+  }
+ },
+ "reference_libre": 3.70733,
+ "gain_bpb_libre": {
+  "libre@0.1": 0.0,
+  "uniforme@0.1": 0.05609,
+  "hubs@0.1": 0.04171
+ }
+}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E \"^  (libre|uniforme|hubs) d=|^    bpb |^    pas\" work/listes/natif-rodage.log | head -30 && ~/gpu-env/bin/python -c \"\nimport json;d=json.load(open('/tmp/natif-rodage.json'))\nfor r in d['runs']:\n    f=r['codecs']['ffn_to … [272 caractères tronqués]`
+
+  ```
+libre d=0.1 graine=1
+    pas     1 · bpb 7.6593 · 1 s
+    pas    25 · bpb 4.2615 · 4 s
+    pas    50 · bpb 3.9135 · 9 s
+    pas    75 · bpb 3.7665 · 13 s
+    pas   100 · bpb 3.7062 · 17 s
+    bpb 3.7073 · hubs 0 · hub_bitmap 2304.0 · huffman 2558.8 bits/liste
+  uniforme d=0.1 graine=1
+    pas     1 · bpb 7.7528 · 0 s
+    pas    25 · bpb 4.4140 · 4 s
+    pas    50 · bpb 4.0425 · 8 s
+    pas    75 · bpb 3.8607 · 12 s
+    pas   100 · bpb 3.7640 · 17 s
+    bpb 3.7634 · hubs 0 · hub_bitmap 2304.0 · huffman 2567.8 bits/liste
+  hubs d=0.1 graine=1
+    pas     1 · bpb 7.7375 · 0 s
+    pas    25 · bpb 4.3767 · 4 s
+    pas    50 · bpb 4.0050 · 8 s
+    pas    75 · bpb 3.8385 · 12 s
+    pas   100 · bpb 3.7503 · 17 s
+    bpb 3.7490 · hubs 1380 · hub_bitmap 2193.1 · huffman 2291.7 bits/liste
+libre 3.7073 35 hubs 0 {'ecarts_entropie': 1085.6, 'huffman_abs': 2558.8, 'hub_entropie': 1085.6, 'plancher_hubs': 1074.1}
+uniforme 3.7634 33 hubs 0 {'ecarts_entropie': 1085.6, 'huffman_abs': 2567.8, 'hub_entropie': 1085.6, 'plancher_hubs': 1074.1}
+hubs 3.749 34 hubs 1380 {'ecarts_entropie': 1082.4, 'huffman_abs': 2291.7, 'hub_entropie': 656.1, 'plancher_hubs': 645.6}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/natif-plan.md\"); s=p.read_text()\ns=s.replace(\"| 2 | **le 11,8 M avec préfixe imposé** | `tools/nuit-natif-listes.sh` | 1 nuit GPU | le bpb contre dense à pas égaux, … [1773 caractères tronqués]`
+
+  ```
+ok
+ok
+natif-plan 1199
+  revue de documentation · 843 fiche(s) · 1162 JSON · 132 doc(s) · 92 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/natif-plan.md\"); s=p.read_text()\ns=s.replace(\"| 2 | **le 11,8 M avec préfixe imposé** | `tools/nuit-natif-listes.sh` | 1 nuit GPU (~51 min) | le bpb contre dense à  … [1153 caractères tronqués]`
+
+  ```
+ok
+natif-plan 1194
+  T0 max : 4001 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"le ternaire est au **plancher d'entropie** ; les 64 couches — hubs au dernier tiers\",\n            \"le ternaire est au … [308 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 4001 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && wc -w docs/pilotage/en-cours.md && python3 - <<'EOF'\nimport sys, pathlib; sys.path.insert(0,'.')\nfrom tools.taille_documents import mots_hors_diagrammes, specifiques\nimport glob\nprint(\"en-cours\", mots_hors_diagrammes(pathlib.Pa … [383 caractères tronqués]`
+
+  ```
+1609 docs/pilotage/en-cours.md
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+ImportError: cannot import name 'specifiques' from 'tools.taille_documents' (/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/taille_documents.py)
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"(listes : Huffman dominé ×2,10 ; préfixe imposé −38 % ; rodage 11,8 M −39,4 %)\",\n            \"(listes : Huffman ×2,10 … [644 caractères tronqués]`
+
+  ```
+ok
+1606 docs/pilotage/en-cours.md
+  T0 max : 3998 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-listes-modele-natif.md docs/pilotage/natif-plan.md docs/pilotage/en-cours.md && git commit -m \"RODAGE — LE 11,8 M REPRODUIT LE −39,4 % DU BANC (656 CONTRE 1 082 BITS/LISTE, 17 S LES 100 PAS) : LA CAMPAGNE DE  … [123 caractères tronqués]`

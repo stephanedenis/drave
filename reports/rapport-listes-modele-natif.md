@@ -47,6 +47,18 @@ toutes les densités : comme A5 l'avait trouvé, le support découvert est au ha
 mesuré ici est donc le **plancher du régime « découvrir »** — celui qu'un modèle imposé peut
 battre de 38 à 46 % (banc).
 
+## 2 bis. Le rodage à l'échelle (100 pas, config 11,8 M)
+
+Le script de nuit a été **rodé** sur la config exacte du 11,8 M (3 bras, 100 pas, GPU) :
+le support imposé y reproduit le banc — **656,1 bits/liste avec le préfixe contre 1 082,4
+sans, soit −39,4 %** (plancher-hubs 645,6, à +1,6 %), Huffman absolu à **2 291,7** (×3,5).
+Le bpb à 100 pas donne déjà l'ordre du banc : `hubs` **3,7490** contre `uniforme` **3,7634**
+et `libre` **3,7073**. Coût mesuré : **17 s / 100 pas**, soit ≈ **8,5 min** pour 3 000 pas —
+la campagne de nuit tient en **≈ 51 min** à six courses.
+
+Ce que ce rodage n'est pas : une mesure de qualité (100 pas ne convergent pas). C'est une
+validation de dispositif — et une reproduction du **−39 %** sur un modèle 20× plus gros.
+
 ## 3. Ce que ça fait au fichier
 
 | modèle | FFN | f32 | listes 10 % + ternaire | autres tenseurs f32 | total |
