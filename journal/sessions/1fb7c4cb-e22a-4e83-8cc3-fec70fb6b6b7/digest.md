@@ -3529,3 +3529,45 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/listes_modele.py tools/nuit-natif-listes.sh reports/rapport-listes-modele-natif.md reports/listes-modele-12m.json reports/listes-modele-73m.json reports/INDEX.md docs/pilotage/natif-plan.md docs/pilotage/en-cours.md doc … [3012 caractères tronqués]`
+
+  ```
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/natif-plan.md
+M  docs/pilotage/roadmap.md
+M  reports/INDEX.md
+A  reports/listes-modele-12m.json
+A  reports/listes-modele-73m.json
+A  reports/rapport-listes-modele-natif.md
+A  tools/listes_modele.py
+A  tools/nuit-natif-listes.sh
+[still running after 60000ms; moved to background job bash-169]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-169", "timeout_ms": 180000, "wait": true}`
+
+  ```
+create mode 100644 reports/rapport-listes-modele-natif.md
+ create mode 100644 tools/listes_modele.py
+ create mode 100644 tools/nuit-natif-listes.sh
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/journal_auto.py 2>&1 | tail -2 && grep -n \"notes -->\" journal/2026-11-23/README.md", "description": "Regenerate journal"}`
+
+  ```
+journal/THEMES.md
+9 fichiers écrits · 14 commits classés
+52:<!-- notes -->
+103:<!-- /notes -->
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"journal/2026-11-23/README.md\"); s=p.read_text()\nnotes = \"\"\"### Le tournant « tarif économique » : le natif et le moteur en entier (15 h 10 → 15 h 45)\n\nLa consigne était large … [2169 caractères tronqués]`
+
+  ```
+ok
+  journal · 55 jour(s) · 245 session(s) · 3044 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add journal/ && git commit -m \"JOURNAL — LE 23/11 : LE TOURNAMENT « TARIF ÉCONOMIQUE » CONSIGNE LE COÛT DES LISTES SUR LES VRAIS NATIFS (0,571 B/POIDS, ZÉRO HUB) ET LE NÉGATIF DE VITESSE (CSR ×0,5 LE DENSE), AVEC LA FILE DU NATI … [68 caractères tronqués]`

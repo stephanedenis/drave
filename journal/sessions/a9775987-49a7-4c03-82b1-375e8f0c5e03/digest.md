@@ -9323,3 +9323,10 @@ Un TUI écrit de zéro (Rust/Textual/.NET) serait un projet bien plus gros : il 
 
 Il me faut juste : **natif ou WSL**, le **workspace** (le repo Windows ou un clone WSL), et confirmer l'IP Windows (probablement **192.168.1.129**, d'après le bail ARP). Dis-moi, et je commence par l'exposition LAN + le profil.
 
+
+## Tour 18
+
+### 👤 Utilisateur
+
+go
+

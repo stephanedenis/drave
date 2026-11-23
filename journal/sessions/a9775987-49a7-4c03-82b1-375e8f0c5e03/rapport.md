@@ -7,12 +7,12 @@
 | Identifiant | `a9775987-49a7-4c03-82b1-375e8f0c5e03` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:31 |
-| Durée | 29.4 h |
+| Durée | 29.5 h |
 | Tours | 18 |
-| Messages | 327 |
-| Appels d'outils | 371 |
+| Messages | 330 |
+| Appels d'outils | 374 |
 | Fichiers touchés | 19 |
-| Commandes | 295 |
+| Commandes | 298 |
 | Sous-agents | 0 |
 | Commits | 7 |
 | Compactages de contexte | 1 |
@@ -935,6 +935,16 @@ C'est ~30 min, et ça profite aussi à ton VS Code Windows.
 
 ### Tour 18 — go
 
+*3 appels d'outils.* Actions notables :
+
+- bash — Inspect local profile and tool plugin ids
+- bash — Find bash/pwsh entries in dsh-base bundle
+- bash — Read base tool entries and composed tool config
+
+**Synthèse produite :**
+
+⏵ Je cherche les entrées `bash`/`pwsh` dans le bundle `dsh-base` pour le patch Windows.
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
@@ -1003,7 +1013,7 @@ C'est ~30 min, et ça profite aussi à ton VS Code Windows.
 - **T1** Inspect en-cours format without long session
 - **T1** Read results protocol
 - **T1** Read continuity intro and filing rules
-- … et 255 autres
+- … et 258 autres
 
 ## 4. Mesures et résultats marquants
 

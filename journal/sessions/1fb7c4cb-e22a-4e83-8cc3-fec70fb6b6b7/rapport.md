@@ -9,12 +9,12 @@
 | Début | 2026-11-23 13:17 |
 | Durée | 1.7 h |
 | Tours | 2 |
-| Messages | 181 |
-| Appels d'outils | 198 |
+| Messages | 186 |
+| Appels d'outils | 204 |
 | Fichiers touchés | 9 |
-| Commandes | 169 |
+| Commandes | 174 |
 | Sous-agents | 0 |
-| Commits | 3 |
+| Commits | 4 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -81,7 +81,7 @@
 
 ### Tour 2 — on est sur le tarif économique, profites-en pour voir tout ce qui peut être fait pour le modèle natif et le moteur drave
 
-*33 appels d'outils.* Actions notables :
+*39 appels d'outils.* Actions notables :
 
 - bash — Check gate pass status
 - bash — Inventory native checkpoints and DRVMs
@@ -97,7 +97,7 @@
 - bash — Check plan doc and 73M progress
 - bash — Check DRVM validation of dtype/quant
 - bash — Wait for 73M measurement
-- … et 19 autres
+- … et 24 autres
 
 **Synthèse produite :**
 
@@ -161,7 +161,7 @@
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 129 autres
+- … et 134 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -255,6 +255,7 @@
 - **T2** `10% torch : dense   38.0 µs · CSR   78.3 µs · ×0.49`
 - **T2** `40% torch : dense   29.6 µs · CSR   80.1 µs · ×0.37`
 - **T2** `[still running after 60000ms; moved to background job bash-169]`
+- **T2** `[still running after 60000ms; moved to background job bash-172]`
 
 ## 5. Erreurs rencontrées
 
@@ -273,4 +274,5 @@
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/commit-msg.txt <<'EOF' LISTES — L'ADRESSAGE HUFFMAN EST DOMINÉ (×2,10) ; LE PRÉFIXE PARTAGÉ IMP
 - JOURNAL — LE 23/11 : L'ADRESSAGE HUFFMAN EST DOMINÉ (×2,10) ET LE PRÉFIXE PARTAGÉ IMPOSÉ EST GRATUIT EN QUALITÉ ; LES DEUX PIÈGES DE MESURE CONSIGNÉS (HUBS DILU
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/listes_modele.py tools/nuit-natif-listes.sh reports/rapport-listes-modele-natif.md reports/l
+- JOURNAL — LE 23/11 : LE TOURNAMENT « TARIF ÉCONOMIQUE » CONSIGNE LE COÛT DES LISTES SUR LES VRAIS NATIFS (0,571 B/POIDS, ZÉRO HUB) ET LE NÉGATIF DE VITESSE (CSR
 

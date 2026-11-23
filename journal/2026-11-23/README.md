@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**13 commits** · **4 session(s)** · **6 thème(s)**
+**14 commits** · **4 session(s)** · **7 thème(s)**
 
 ## Thèmes du jour
 
@@ -15,6 +15,7 @@
 | docs | 1 | [docs.md](docs.md) |
 | memoire | 1 | [memoire.md](memoire.md) |
 | mesures | 3 | [mesures.md](mesures.md) |
+| modele | 1 | [modele.md](modele.md) |
 | moteur | 3 | [moteur.md](moteur.md) |
 | outils | 2 | [outils.md](outils.md) |
 
@@ -24,7 +25,7 @@
 |---|---|---|---|---|
 | `12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6` | Combien font 17 × 23 | 2026-11-23 11:35 | 0.0 h | [rapport](../sessions/12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6/rapport.md) · [digest](../sessions/12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6/digest.md) |
 | `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` | Optimisation Drave natif par adressage Huffman | 2026-11-23 13:17 | 1.7 h | [rapport](../sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/rapport.md) · [digest](../sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/digest.md) |
-| `a9775987-49a7-4c03-82b1-375e8f0c5e03` | Clôturer les sessions du workspace | 2026-11-22 09:31 | 29.4 h | [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md) |
+| `a9775987-49a7-4c03-82b1-375e8f0c5e03` | Clôturer les sessions du workspace | 2026-11-22 09:31 | 29.5 h | [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md) |
 | `be8f61ed-3c24-4e20-9373-1cb30f8605f6` | Ternary-Bonsai-2-27B comme candidat pour Drave | 2026-11-22 09:43 | 27.6 h | [rapport](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md) · [digest](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md) |
 
 ## Tous les commits (heure réelle)
@@ -44,10 +45,37 @@
 | 13:21 | `c1618277` | ÉTAT — HEARTBEAT À 13 H 20 ; LA POLITIQUE EST COMMITÉE (RÈGLE 11, GARDE-FOU ALLOWLISTÉ, PROFIL local), LA PRÉEMPTION EST serve.sh stop |
 | 14:16 | `15fc7526` | LISTES — L'ADRESSAGE HUFFMAN EST DOMINÉ (×2,10) ; LE PRÉFIXE PARTAGÉ IMPOSÉ DIVISE LE SUPPORT PAR 1,62 À 1,83 À QUALITÉ ÉGALE |
 | 14:19 | `d8f53e8e` | JOURNAL — LE 23/11 : L'ADRESSAGE HUFFMAN EST DOMINÉ (×2,10) ET LE PRÉFIXE PARTAGÉ IMPOSÉ EST GRATUIT EN QUALITÉ ; LES DEUX PIÈGES DE MESURE CONSIGNÉS (HUBS DILUÉS PAR L'UNION DES BLOCS, TOP-K UNION QUI DOUBLE LA DENSITÉ) |
+| 14:56 | `e58032e9` | LISTES — SUR LES VRAIS NATIFS, LE COÛT NE DÉPEND QUE DE LA DENSITÉ (0,571 B/POIDS À 10 %, ZÉRO HUB) ; ET LE FORMAT NE GAGNE QUE LES OCTETS (CSR ×0,5 LE DENSE) |
 
 ## Le récit de la journée (écrit à la main)
 
 <!-- notes -->
+### Le tournant « tarif économique » : le natif et le moteur en entier (15 h 10 → 15 h 45)
+
+La consigne était large : profiter du tarif pour regarder **tout** ce qui peut être fait pour
+le natif et le moteur. Le résultat le plus utile de la demi-heure est un chiffre qui **borne**
+tout le reste : sur les deux `drave-n0` réellement entraînés (11,8 M et 73,4 M), le FFN rangé
+en listes coûte **0,571 b/poids à 10 %**, **0,927 à 20 %**, **1,399 à 40 %** — et les deux
+modèles donnent le même chiffre **au millième**. Le coût ne dépend que de la densité : la
+théorie le disait (`log₂ C(N,k)/N → H(d)`), la mesure le confirme sur deux largeurs
+différentes. Et les deux modèles ont **zéro hub** : le support découvert est au hasard, donc
+le 0,571 est le plancher du régime « découvrir », celui que le préfixe imposé divise par 1,62.
+
+**Le fichier, lui, ne gagne que ×4,4** (11,8 M) et ×4,8 (73,4 M) : le FFN devient ×56 plus
+petit, mais les 10 Mo de tenseurs non-FFN en f32 deviennent le poste dominant. À 8 bits pour
+le dense, on passerait à ×15 — c'est une ligne de la file, pas un détail.
+
+**Et le format ne gagne pas le temps** : à 10 % de densité, un GEMV CSR (scipy ×0,51,
+`torch.sparse_csr` ×0,49) est **deux fois plus lent** que le dense BLAS, borné par la bande
+passante (91 Go/s). La borne mémoire dit qu'un noyau dédié pourrait gagner ×3 : c'est un
+problème de **noyau**, pas d'information. La vision « coût proportionnel à l'activité » reste
+donc une hypothèse de moteur, pas un acquis — et elle est écrite comme telle.
+
+La file du natif est dans [`natif-plan.md` § 6](../../docs/pilotage/natif-plan.md) : neuf
+lignes, du moins cher au plus cher, avec le coût, le critère et ce qui est déjà préparé
+(`tools/nuit-natif-listes.sh` pour le 11,8 M à trois bras). Fiche :
+[rapport-listes-modele-natif](../../reports/rapport-listes-modele-natif.md).
+
 ### Les listes et l'adressage Huffman (13 h 17 → 15 h 00)
 
 La question venait de deux mesures : A5 avait montré que le support est au plancher d'entropie et
