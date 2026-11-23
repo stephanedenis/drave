@@ -1,36 +1,27 @@
-> **Passe — 2026-11-23 14 h 45 → 16 h 30 :** **93 portes, 87 vertes, 5 rouges** — les deux
-> **structurelles** (`indice` 861 s, `melange` 107 s) ; **`tableaux`** (une ligne de tableau
-> orpheline dans le journal du 22/11) et **`ressources`** (la porte exigeait « aucun serveur »
-> alors que la règle 11 tolère l'agent désigné) **réparées** en vérification ciblée, vertes ;
-> **`reflexe`** est **conditionnelle** : elle a besoin de ~6 Go libres sur le GPU, que l'agent
-> désigné occupe (10,5 Go) — elle passe GPU libre, elle OOM sinon (voir la ligne du tableau).
-> Deux portes ajoutées ce jour : `codec-listes` et `drvm-listes`, vertes.
-
 # Références de non-régression
+> **Passe — 2026-11-23 :** **93 portes, 87/5** — `indice` (861 s) et `melange` (107 s)
+> structurelles ; **`tableaux`** et **`ressources`** **réparées** (vertes) ; **`reflexe`**
+> **conditionnelle** (le GPU est à l'agent désigné, règle 11) ; deux portes ajoutées,
+> `codec-listes` et `drvm-listes`, vertes.
+
 
 > **Passes — 2026-11-18 à 21 :** **90/88-2** (18/11 matin et soir), puis **91 portes, 89/2** quatre fois
 > (nuit, 19/11 13 h 12, 20/11 05 h 58, 21/11 04 h 10 — `sessions` corrigé) — `indice` (854/870/870/859/836 s), `melange` (106/109/108/106/105 s),
 > les deux **structurelles** ; `sessions` **verte** ; aucune autre. Journaux `roue-1118-1057/`, `-1712/`,
 > `roue-1119-0345/`, `roue-1119-1316/`, `roue-1120-0558/`.
 
-> **Passe — 2026-11-17 20 h 42 → 22 h 39 :** **90 portes, 87 vertes, 3 rouges** — `indice` (862 s)
-> et `melange` (106 s) **structurelles** ; `sessions` (0 s) de **circonstance** (mandat périmé de
-> `e181ce02`, heartbeat à 1 896 min). **Aucune rouge nouvelle** : les quatre portes du jour
-> (`n3-variante`, `n3-route`, `n3-moteurs`, `n3-court`) et les 22 portes N3 sont vertes ; les
-> 90 portes ont tourné, cumul **6 981 s** (116 min). Journaux `work/portes/roue-1117-2042/`.
+> **Passe — 2026-11-17 :** **90 portes, 87/3** — `indice` (862 s) et `melange` (106 s)
+> structurelles ; `sessions` de circonstance (heartbeat périmé), réparée. Les 22 portes N3 vertes ;
+> cumul 6 981 s. Journal `work/portes/roue-1117-2042/`.
 
-> **Passe — 2026-11-16 00 h 45 → 03 h 01 :** **86 portes, 82 vertes, 4 rouges** — `indice` et
-> `melange` structurelles ; `produit` et `sessions` de circonstance, **réparées** en vérification
-> ciblée (V3 : `--strict` 5 tests, 27/27 exemples, autotest 183/183) → **84 vertes, 2 rouges**.
-> Journaux `work/portes/roue-1116/` et `work/portes/verif-cloture-1116/`.
+> **Passe — 2026-11-16 :** **86 portes, 82/4** — `indice`, `melange` structurelles ; `produit` et
+> `sessions` réparées en vérification ciblée → **84/2**. Journal `work/portes/roue-1116/`.
 
-> **Passe — 2026-11-15 09 h 53 → 12 h 15 :** **85 portes, 81 vertes, 4 rouges** — `indice` et
-> `melange` structurelles ; `sessions` réparée à 12 h 20 ; `prechargement` environnementale
-> (deux passes en parallèle). Journaux `work/portes-1115-09h53/` ; ciblages W6 8/9 puis 9/9.
+> **Passe — 2026-11-15 :** **85 portes, 81/4** — `indice`, `melange` structurelles ; `sessions`
+> réparée ; `prechargement` environnementale. Journal `work/portes-1115-09h53/`.
 
-> **Passe — 2026-11-14 00 h 30 :** **84 portes, 81 vertes, 3 rouges** — les deux structurelles et
-> `sessions` (mandats périmés du hub et de `e181ce02`) ; vérification ciblée à 06 h 55 : `sessions`
-> **verte**, les deux structurelles inchangées. Journal `work/portes/passe-1311-23h15.log`.
+> **Passe — 2026-11-14 :** **84 portes, 81/3** — les deux structurelles et `sessions`, réparée
+> à 06 h 55. Journal `work/portes/passe-1311-23h15.log`.
 
 > **Passe précédente — 2026-11-04 23 h 43 → 2026-11-05 02 h 12 :** **83 portes, 79 vertes,
 > 4 rouges**, 2 h 29, machine au repos : les 2 structurelles (`indice` 1 207 s, `melange` 148 s) ;

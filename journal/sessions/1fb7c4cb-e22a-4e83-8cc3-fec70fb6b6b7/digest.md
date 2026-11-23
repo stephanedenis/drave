@@ -6078,3 +6078,75 @@ The command keeps running in the background. You will be notified when it finish
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/journal_auto.py >/dev/null 2>&1; python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"journal/2026-11-23/README.md\"); s=p.read_text()\nnotes = \"\"\"### Le moteur, puis le natif (16 h 40 → 18 h 10)\n\n**Le moteur.** Le  … [2193 caractères tronqués]`
+
+  ```
+ok
+  journal · 55 jour(s) · 246 session(s) · 3056 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+[still running after 60000ms; moved to background job bash-322]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-322", "timeout_ms": 120000, "wait": true}`
+
+  ```
+[s/v7 5c625b73] JOURNAL — LE 23/11 : LE FORMAT ENTRE DANS DRVM (÷3,72 QUASI SANS PERTE QUAND LA STRUCTURE EST ENTRAÎNÉE, +18,6 % QUAND ELLE EST COMPRESSÉE APRÈS COUP) ET LE NATIF 11,3 M TRANCHE : LE PRÉFIXE GAGNE, 10 % COÛTENT +10,8 %, LA NICHE EST SOUS ~11 Mo
+ 6 files changed, 55 insertions(+), 12 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short | head -5; git log --oneline -6; echo \"---\"; python3 tools/taille_documents.py 2>&1 | grep -E \"T0 max|violation\" -A3 | head -6", "description": "Final state check"}`
+
+  ```
+?? reports/drvm-listes-12m.json
+5c625b73 JOURNAL — LE 23/11 : LE FORMAT ENTRE DANS DRVM (÷3,72 QUASI SANS PERTE QUAND LA STRUCTURE EST ENTRAÎNÉE, +18,6 % QUAND ELLE EST COMPRESSÉE APRÈS COUP) ET LE NATIF 11,3 M TRANCHE : LE PRÉFIXE GAGNE, 10 % COÛTENT +10,8 %, LA NICHE EST SOUS ~11 Mo
+a8dba2c1 PORTES — LA PASSE DU 23/11 EST CONSIGNÉE (93 PORTES, 87/5) : TABLEAUX ET RESSOURCES RÉPARÉES, REFLEXE NOMMÉE CONDITIONNELLE (LE GPU EST À L'AGENT DÉSIGNÉ), LES DEUX PORTES DES LISTES ENTRENT AU TABLEAU
+1f01a871 NATIF — À 11,3 M LE PRÉFIXE IMPOSÉ GAGNE (2,3409 CONTRE 2,3576 APRÈS COUP ET 2,3963 AU HASARD) MAIS 10 % DE FFN COÛTENT +10,8 % DE BPB ; ENCODÉ EN LISTE-H LE FICHIER PASSE À 9,40 Mo (×4,81) ET BAT LE DENSE 2 BITS DE 0,41 BPB SOUS ~11 Mo
+0011cf1b MOTEUR — LA STRUCTURE ENTRAÎNÉE REND LE FORMAT QUASI SANS PERTE (+0,0054 BPB POUR ÷3,72) LÀ OÙ LA COMPRESSION APRÈS COUP COÛTE +0,6735 ; LE HUB SE DÉTECTE À 100 %, PAS À 95 % (102 ADRESSES RECONSTRUITES CONTRE 100)
+865b866a PORTES — LA PORTE RESSOURCES SUIT LA RÈGLE 11 (L'AGENT DÉSIGNÉ EST TOLÉRÉ, L'ALLOWLIST EST LUE) ET LE JOURNAL DU 22/11 PERD SA LIGNE DE TABLEAU ORPHELINE (|UNION| EN DÉBUT DE LIGNE)
+9f79913c MOTEUR — LE FFN NATIF ENTRE DANS 
+… [521 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && head -5 reports/drvm-listes-12m.json 2>/dev/null; python3 tools/taille_documents.py 2>&1 | grep -A6 \"violation\"", "description": "Inspect orphan JSON and violations"}`
+
+  ```
+{
+ "f32_bpb": 5.3752,
+ "liste_h_bpb": 5.5901,
+ "delta": 0.2149,
+ "delta_pct": 4.0,
+  ❌ 4 violation(s) :
+     · docs/README.md : 1022 mots > budget 1000 (T1)
+     · docs/pilotage/roadmap.md : 9339 mots > budget 9000 (T1)
+     · docs/pilotage/references-non-regression.md : pas de titre (#) en tête
+     · docs/pilotage/references-non-regression.md : 2658 mots > budget 2500 (T1)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && rm -f reports/drvm-listes-12m.json && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/references-non-regression.md\"); s=p.read_text()\n# 1) le titre doit être la première ligne : on remet le bloc de passe APRÈS … [2303 caractères tronqués]`
+
+  ```
+ok
+# Références de non-régression
+> **Passe — 2026-11-23 14 h 45 → 16 h 30 :** **93 portes, 87 vertes, 5 rouges** — les deux
+> **structurelles** (`indice` 861 s, `melange` 107 s) ; **`tableaux`** (une ligne de tableau
+  ❌ 3 violation(s) :
+     · docs/README.md : 1022 mots > budget 1000 (T1)
+     · docs/pilotage/roadmap.md : 9339 mots > budget 9000 (T1)
+     · docs/pilotage/references-non-regression.md : 2580 mots > budget 2500 (T1)
+     · compteurs : en-cours.md dit 1165 JSON, le disque en a 1164
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/references-non-regression.md\"); s=p.read_text()\ns = s.replace(\"\"\"> **Passe — 2026-11-17 20 h 42 → 22 h 39 :** **90 portes, 87 vertes, 3 rouges** — `indice` (8 … [1826 caractères tronqués]`
+
+  ```
+ok
+  ❌ 3 violation(s) :
+     · docs/README.md : 1022 mots > budget 1000 (T1)
+     · docs/pilotage/roadmap.md : 9339 mots > budget 9000 (T1)
+     · docs/pilotage/references-non-regression.md : 2538 mots > budget 2500 (T1)
+  revue de documentation · 846 fiche(s) · 1164 JSON · 132 doc(s) · 93 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/references-non-regression.md\"); s=p.read_text()\ns=s.replace(\"\"\"> **Passe — 2026-11-23 14 h 45 → 16 h 30 :** **93 portes, 87 vertes, 5 rouges** — les deux\n> **str … [1421 caractères tronqués]`

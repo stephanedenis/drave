@@ -7,14 +7,14 @@
 | Identifiant | `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-23 13:17 |
-| Durée | 4.6 h |
+| Durée | 4.7 h |
 | Tours | 3 |
-| Messages | 349 |
-| Appels d'outils | 366 |
+| Messages | 355 |
+| Appels d'outils | 372 |
 | Fichiers touchés | 14 |
-| Commandes | 322 |
+| Commandes | 327 |
 | Sous-agents | 0 |
-| Commits | 12 |
+| Commits | 13 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -139,7 +139,7 @@ Le coût ne dépend **que de la densité** (même chiffre au millième sur deux 
 
 ### Tour 3 — fait les améliorations au moteur, ensuite au natif
 
-*149 appels d'outils.* Actions notables :
+*155 appels d'outils.* Actions notables :
 
 - bash — Inspect Rust DRVM tensor reading
 - bash — Read Rust tensor accessor
@@ -155,7 +155,7 @@ Le coût ne dépend **que de la densité** (même chiffre au millième sur deux 
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/drvm_listes.py`
 - bash — Fix nnz and patch numpy reader
 - bash — End-to-end test: f32 DRVM vs liste-h DRVM
-- … et 129 autres
+- … et 134 autres
 
 **Synthèse produite :**
 
@@ -224,7 +224,7 @@ Le coût ne dépend **que de la densité** (même chiffre au millième sur deux 
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 282 autres
+- … et 287 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -383,4 +383,5 @@ Le coût ne dépend **que de la densité** (même chiffre au millième sur deux 
 - NATIF — À 11,3 M LE PRÉFIXE IMPOSÉ GAGNE (2,3409 CONTRE 2,3576 APRÈS COUP ET 2,3963 AU HASARD) MAIS 10 % DE FFN COÛTENT +10,8 % DE BPB ; ENCODÉ EN LISTE-H LE FI
 - PORTES — LA PASSE DU 23/11 EST CONSIGNÉE (93 PORTES, 87/5) : TABLEAUX ET RESSOURCES RÉPARÉES, REFLEXE NOMMÉE CONDITIONNELLE (LE GPU EST À L'AGENT DÉSIGNÉ), LES 
 - JOURNAL — LE 23/11 : LE FORMAT ENTRE DANS DRVM (÷3,72 QUASI SANS PERTE QUAND LA STRUCTURE EST ENTRAÎNÉE, +18,6 % QUAND ELLE EST COMPRESSÉE APRÈS COUP) ET LE NAT
+- PORTES — LA PASSE DU 23/11 RESPECTE LE BUDGET : LE TITRE RESTE EN TÊTE, LES VIEILLES PASSES SONT RESSERRÉES, LES DEUX PORTES DES LISTES ET LA CONDITION DE REFLE
 
