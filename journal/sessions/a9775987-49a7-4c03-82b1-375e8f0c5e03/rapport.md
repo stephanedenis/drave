@@ -9,10 +9,10 @@
 | Début | 2026-11-22 09:31 |
 | Durée | 29.6 h |
 | Tours | 18 |
-| Messages | 336 |
-| Appels d'outils | 380 |
+| Messages | 337 |
+| Appels d'outils | 381 |
 | Fichiers touchés | 19 |
-| Commandes | 303 |
+| Commandes | 304 |
 | Sous-agents | 0 |
 | Commits | 7 |
 | Compactages de contexte | 1 |
@@ -935,7 +935,7 @@ C'est ~30 min, et ça profite aussi à ton VS Code Windows.
 
 ### Tour 18 — go
 
-*9 appels d'outils.* Actions notables :
+*10 appels d'outils.* Actions notables :
 
 - bash — Inspect local profile and tool plugin ids
 - bash — Find bash/pwsh entries in dsh-base bundle
@@ -946,10 +946,11 @@ C'est ~30 min, et ça profite aussi à ton VS Code Windows.
 - bash — Restart server on LAN with key and test
 - bash — Wait for server and test auth on LAN
 - bash — Test whether API key protects inference
+- bash — Test LAN chat auth and DSH local with key
 
 **Synthèse produite :**
 
-⏵ Le `/v1/models` reste public ; je vérifie si la clé protège l'inférence (`/v1/chat/completions`) et la ligne de commande.
+⏵ La clé protège bien l'inférence (401/200). Je teste depuis l'IP LAN et avec DSH local.
 
 ## 3. Travail accompli
 
@@ -1019,7 +1020,7 @@ C'est ~30 min, et ça profite aussi à ton VS Code Windows.
 - **T1** Inspect en-cours format without long session
 - **T1** Read results protocol
 - **T1** Read continuity intro and filing rules
-- … et 263 autres
+- … et 264 autres
 
 ## 4. Mesures et résultats marquants
 

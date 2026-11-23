@@ -7,14 +7,14 @@
 | Identifiant | `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-23 13:17 |
-| Durée | 1.8 h |
+| Durée | 1.9 h |
 | Tours | 2 |
-| Messages | 195 |
-| Appels d'outils | 213 |
+| Messages | 197 |
+| Appels d'outils | 215 |
 | Fichiers touchés | 9 |
-| Commandes | 182 |
+| Commandes | 183 |
 | Sous-agents | 0 |
-| Commits | 5 |
+| Commits | 6 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -81,7 +81,7 @@
 
 ### Tour 2 — on est sur le tarif économique, profites-en pour voir tout ce qui peut être fait pour le modèle natif et le moteur drave
 
-*48 appels d'outils.* Actions notables :
+*50 appels d'outils.* Actions notables :
 
 - bash — Check gate pass status
 - bash — Inventory native checkpoints and DRVMs
@@ -97,7 +97,7 @@
 - bash — Check plan doc and 73M progress
 - bash — Check DRVM validation of dtype/quant
 - bash — Wait for 73M measurement
-- … et 32 autres
+- … et 33 autres
 
 **Synthèse produite :**
 
@@ -161,7 +161,7 @@
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 142 autres
+- … et 143 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -257,6 +257,7 @@
 - **T2** `[still running after 60000ms; moved to background job bash-169]`
 - **T2** `[still running after 60000ms; moved to background job bash-172]`
 - **T2** `[still running after 60000ms; moved to background job bash-182]`
+- **T2** `[still running after 60000ms; moved to background job bash-183]`
 
 ## 5. Erreurs rencontrées
 
@@ -278,4 +279,5 @@
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/listes_modele.py tools/nuit-natif-listes.sh reports/rapport-listes-modele-natif.md reports/l
 - JOURNAL — LE 23/11 : LE TOURNAMENT « TARIF ÉCONOMIQUE » CONSIGNE LE COÛT DES LISTES SUR LES VRAIS NATIFS (0,571 B/POIDS, ZÉRO HUB) ET LE NÉGATIF DE VITESSE (CSR
 - RODAGE — LE 11,8 M REPRODUIT LE −39,4 % DU BANC (656 CONTRE 1 082 BITS/LISTE, 17 S LES 100 PAS) : LA CAMPAGNE DE NUIT TIENT EN 51 MINUTES, LE DISPOSITIF EST VAL
+- JOURNAL — LE 23/11 RÉGÉNÉRÉ APRÈS LE RODAGE DU NATIF (11,8 M, −39,4 %, 51 MIN DE CAMPAGNE)" 2>&1 | tail -2; python3 tools/verifie_journal.py 2>&1 | tail -1
 

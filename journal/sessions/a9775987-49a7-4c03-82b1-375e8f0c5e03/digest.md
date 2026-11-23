@@ -9505,3 +9505,156 @@ vendor
 … [3044 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Go. Je commence par l'exposition LAN du serveur (HOST/clé), puis je teste le 401/200.
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/agent-local/serve.sh"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/agent-local/serve.sh</path>
+<type>file</type>
+<content>
+1: #!/usr/bin/env bash
+2: # serve.sh — lance le serveur local de l'agent (llama.cpp build-cuda, SM 7.5).
+3: #
+4: # Usage : work/agent-local/serve.sh [qwen3|bonsai|gpt-oss] [port]
+5: #   qwen3    Qwen3-30B-A3B Q4_K_M   deux GPU, tensor (NVLink), 32 k
+6: #   bonsai   Ternary-Bonsai 27B     un GPU, 16 k
+7: #   gpt-oss  gpt-oss-120b MXFP4     experts en RAM, EAGLE3, 32 k
+8: #
+9: # Le port par défaut est 8000 : c'est celui du fournisseur `hauru-local`.
+10: set -euo pipefail
+11: 
+12: MODELS="$HOME/FastNVMe/models"
+13: LLAMA="$HOME/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server"
+14: CHOIX="${1:-qwen3}"
+15: PORT="${2:-8000}"
+16: 
+17: [ -x "$LLAMA" ] || { echo "binaire absent : $LLAMA" >&2; exit 2; }
+18: 
+19: # Préemption manuelle : arrêter le serveur local avant un run lourd de Drave.
+20: if [ "$CHOIX" = "stop" ]; then
+21:   if pkill -f "llama-server.*--port $PORT"; then echo "serveur local arrêté (port $PORT)"
+22:   else echo "aucun serveur local sur le port $PORT"; fi
+23:   exit 0
+24: fi
+25: 
+26: CMD=("$LLAMA")
+27: case "$CHOIX" in
+28:   qwen3)
+29:     M="$M
+… [1205 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/agent-local/serve.sh'); t=p.read_text()\nt=t.replace(\"# Usage : work/agent-local/serve.sh [qwen3|bonsai|gpt-oss] [port]\",\n            \"# Usage : tools/agent-local/serve.sh [ … [1162 caractères tronqués]`
+
+  ```
+serve.sh ok
+syntaxe ok
+#!/usr/bin/env bash
+# serve.sh — lance le serveur local de l'agent (llama.cpp build-cuda, SM 7.5).
+#
+# Usage : tools/agent-local/serve.sh [qwen3|bonsai|gpt-oss|stop] [port]
+#
+#   HOST=0.0.0.0           exposé sur le réseau local (défaut : 127.0.0.1)
+#   HAURU_LOCAL_KEY=...    clé d'API exigée par le serveur (défaut : aucune)
+#   qwen3    Qwen3-30B-A3B Q4_K_M   deux GPU, tensor (NVLink), 32 k
+#   bonsai   Ternary-Bonsai 27B     un GPU, 16 k
+#   gpt-oss  gpt-oss-120b MXFP4     experts en RAM, EAGLE3, 32 k
+#
+# Le port par défaut est 8000 : c'est celui du fournisseur `hauru-local`.
+set -euo pipefail
+
+MODELS="$HOME/FastNVMe/models"
+LLAMA="$HOME/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server"
+CHOIX="${1:-qwen3}"
+PORT="${2:-8000}"
+HOST="${HOST:-127.0.0.1}"
+KEY="${HAURU_LOCAL_KEY:-}"
+
+[ -x "$LLAMA" ] || { echo "binaire absent : $LLAMA" >&2; exit 2; }
+echo "serveur : $(basename "$M") sur $HOST:$PORT (alias $ALIAS)"
+AUTH=()
+[ -n "$KEY" ] && AUTH=(--api-key "$KEY")
+exec "${CMD[@]}" -m "$M" "${ARGS[@]}" \
+  --alias "$ALIAS" --host "$HOST" --port "$PORT" "${AUTH[@]}" --jinja --no-webui
+  ```
+
+### 🤖 Assistant
+
+⏵ Redémarrage du serveur en LAN avec clé, puis contrôle 401/200 et garde-fou.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tools/agent-local/serve.sh stop; sleep 1; setsid nohup env HOST=0.0.0.0 HAURU_LOCAL_KEY=hauru-local tools/agent-local/serve.sh qwen3 > work/agent-local/server-qwen3.log 2>&1 & echo \"démarrage\"; for i in $(seq 1 40); do sleep 2; if  … [877 caractères tronqués]`
+
+  ```
+serveur local arrêté (port 8000)
+démarrage
+prêt après 2 s
+=== écoute
+LISTEN 0      512          0.0.0.0:8000       0.0.0.0:*    users:(("llama-server",pid=1437292,fd=55))
+=== health
+503
+=== models sans clé
+503
+=== models avec clé (127)
+503
+=== models avec clé (LAN)
+503
+=== garde-fou
+2026-11-23T13:14:01-05:00 arrêté /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server (pid 1110483)
+2026-11-23T13:14:02-05:00 arrêté /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server (pid 1110483)
+active
+  ```
+
+### 🤖 Assistant
+
+⏵ Le serveur charge encore (503) : j'attends le 200 et je refais les tests.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for i in $(seq 1 30); do sleep 2; H=$(curl -s -m 1 http://127.0.0.1:8000/health 2>/dev/null); case \"$H\" in *'\"ok\"'*) echo \"prêt: $H après $((i*2)) s\"; break;; esac; done; echo \"=== health\"; curl -s -m 3 http://127.0.0.1:8000/ … [752 caractères tronqués]`
+
+  ```
+prêt: {"status":"ok"} après 2 s
+=== health
+{"status":"ok"}
+=== sans clé
+200
+=== avec clé 127
+200
+=== avec clé LAN
+200
+=== LAN sans clé
+200
+=== log
+0.00.452.887 I srv    load_model: loading model '/home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf'
+0.00.453.031 W common_fit_params: failed to fit params to free device memory: llama_params_fit is not implemented for SPLIT_MODE_TENSOR, abort
+0.00.711.818 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.05.558.851 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+0.05.569.244 I srv  llama_server: model loaded
+0.05.569.262 I srv  llama_server: listening on http://0.0.0.0:8000
+=== garde
+active
+2026-11-23T13:14:02-05:00 arrêté /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server (pid 1110483)
+  ```
+
+### 🤖 Assistant
+
+⏵ Le `/v1/models` reste public ; je vérifie si la clé protège l'inférence (`/v1/chat/completions`) et la ligne de commande.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"=== cmdline\"; ps -p 1437292 -o args= | cut -c1-500; echo \"=== chat sans clé\"; curl -s -o /tmp/chat-nokey.json -w \"%{http_code}\\n\" -m 30 http://127.0.0.1:8000/v1/chat/completions -H 'Content-Type: application/json' -d '{\ … [770 caractères tronqués]`
+
+  ```
+=== cmdline
+/home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server -m /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf -ngl 99 -sm tensor -t 20 -fa on -c 32768 --alias qwen3-30b-a3b --host 0.0.0.0 --port 8000 --api-key hauru-local --jinja --no-webui
+=== chat sans clé
+401
+{"error":{"message":"Invalid API Key","type":"authentication_error","code":401}}
+=== chat avec clé
+200
+{"choices":[{"finish_reason":"length","index":0,"message":{"role":"assistant","content":"Hello! It looks like you might have"}}],"created":1795464418,"model":"qwen3-30b-a3b","system_fingerprint":"b110
+=== props sans clé
+401
+=== slots sans clé
+401
+  ```
+

@@ -3696,3 +3696,18 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-listes-modele-natif.md docs/pilotage/natif-plan.md docs/pilotage/en-cours.md && git commit -m \"RODAGE — LE 11,8 M REPRODUIT LE −39,4 % DU BANC (656 CONTRE 1 082 BITS/LISTE, 17 S LES 100 PAS) : LA CAMPAGNE DE  … [123 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-182]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-182", "timeout_ms": 120000, "wait": true}`
+
+  ```
+[s/v7 d07d5d39] RODAGE — LE 11,8 M REPRODUIT LE −39,4 % DU BANC (656 CONTRE 1 082 BITS/LISTE, 17 S LES 100 PAS) : LA CAMPAGNE DE NUIT TIENT EN 51 MINUTES, LE DISPOSITIF EST VALIDÉ À L'ÉCHELLE
+ 18 files changed, 368 insertions(+), 45 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/journal_auto.py >/dev/null 2>&1; git add journal/ && git commit -m \"JOURNAL — LE 23/11 RÉGÉNÉRÉ APRÈS LE RODAGE DU NATIF (11,8 M, −39,4 %, 51 MIN DE CAMPAGNE)\" 2>&1 | tail -2; python3 tools/verifie_journal.py 2>&1 | t … [56 caractères tronqués]`
