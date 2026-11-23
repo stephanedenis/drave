@@ -4,13 +4,14 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (3)
+## Commits du jour (4)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 13:17 | `c50c719e` | RÈGLE 11 — L'AGENT LOCAL ENTRE DANS LA POLITIQUE : GPU0 EN PRIORITÉ BASSE, PRÉEMPTION (serve.sh stop), ALLOWLIST DU GARDE-FOU TESTÉE (PRINCIPAL LAISSÉ, SECOND TUÉ) ; PROFESSEURS À L'API, PROFIL local PERSISTANT | `AGENTS.md`, `ressources.md`, `en-cours.md` (+19) |
 | 13:21 | `c1618277` | ÉTAT — HEARTBEAT À 13 H 20 ; LA POLITIQUE EST COMMITÉE (RÈGLE 11, GARDE-FOU ALLOWLISTÉ, PROFIL local), LA PRÉEMPTION EST serve.sh stop | `en-cours.md`, `README.md`, `distribue.md` (+13) |
 | 14:16 | `15fc7526` | LISTES — L'ADRESSAGE HUFFMAN EST DOMINÉ (×2,10) ; LE PRÉFIXE PARTAGÉ IMPOSÉ DIVISE LE SUPPORT PAR 1,62 À 1,83 À QUALITÉ ÉGALE | `en-cours.md`, `roadmap.md`, `README.md` (+19) |
+| 17:49 | `a8dba2c1` | PORTES — LA PASSE DU 23/11 EST CONSIGNÉE (93 PORTES, 87/5) : TABLEAUX ET RESSOURCES RÉPARÉES, REFLEXE NOMMÉE CONDITIONNELLE (LE GPU EST À L'AGENT DÉSIGNÉ), LES DEUX PORTES DES LISTES ENTRENT AU TABLEAU | `references-non-regression.md`, `README.md`, `distribue.md` (+12) |
 
 ## Chiffres du jour
 

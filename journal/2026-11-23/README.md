@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**22 commits** · **4 session(s)** · **8 thème(s)**
+**23 commits** · **4 session(s)** · **8 thème(s)**
 
 ## Thèmes du jour
 
@@ -16,7 +16,7 @@
 | memoire | 2 | [memoire.md](memoire.md) |
 | mesures | 5 | [mesures.md](mesures.md) |
 | modele | 5 | [modele.md](modele.md) |
-| moteur | 3 | [moteur.md](moteur.md) |
+| moteur | 4 | [moteur.md](moteur.md) |
 | outils | 2 | [outils.md](outils.md) |
 | portes | 1 | [portes.md](portes.md) |
 
@@ -55,10 +55,35 @@
 | 16:28 | `865b866a` | PORTES — LA PORTE RESSOURCES SUIT LA RÈGLE 11 (L'AGENT DÉSIGNÉ EST TOLÉRÉ, L'ALLOWLIST EST LUE) ET LE JOURNAL DU 22/11 PERD SA LIGNE DE TABLEAU ORPHELINE (\|UNION\| EN DÉBUT DE LIGNE) |
 | 16:34 | `0011cf1b` | MOTEUR — LA STRUCTURE ENTRAÎNÉE REND LE FORMAT QUASI SANS PERTE (+0,0054 BPB POUR ÷3,72) LÀ OÙ LA COMPRESSION APRÈS COUP COÛTE +0,6735 ; LE HUB SE DÉTECTE À 100 %, PAS À 95 % (102 ADRESSES RECONSTRUITES CONTRE 100) |
 | 17:39 | `1f01a871` | NATIF — À 11,3 M LE PRÉFIXE IMPOSÉ GAGNE (2,3409 CONTRE 2,3576 APRÈS COUP ET 2,3963 AU HASARD) MAIS 10 % DE FFN COÛTENT +10,8 % DE BPB ; ENCODÉ EN LISTE-H LE FICHIER PASSE À 9,40 Mo (×4,81) ET BAT LE DENSE 2 BITS DE 0,41 BPB SOUS ~11 Mo |
+| 17:49 | `a8dba2c1` | PORTES — LA PASSE DU 23/11 EST CONSIGNÉE (93 PORTES, 87/5) : TABLEAUX ET RESSOURCES RÉPARÉES, REFLEXE NOMMÉE CONDITIONNELLE (LE GPU EST À L'AGENT DÉSIGNÉ), LES DEUX PORTES DES LISTES ENTRENT AU TABLEAU |
 
 ## Le récit de la journée (écrit à la main)
 
 <!-- notes -->
+### Le moteur, puis le natif (16 h 40 → 18 h 10)
+
+**Le moteur.** Le format `liste-h` entre dans DRVM : préfixe partagé transmis une fois, queue
+en écarts entropiques, valeurs int8 ou ternaires, une échelle par liste, version et Kraft
+vérifiés. Le moteur numpy décode à 1,4·10⁻⁴ des logits de référence ; le moteur Rust **refuse**
+(code 3, format nommé) au lieu de lire des f32 qui n'en sont pas — la règle du 17/11 appliquée
+au payload. Trois pièges attrapés en route : un hub à 95 % réinsère des adresses absentes (102
+contre 100 — le seuil du format est 1,0), un octet de mode sans version faisait lire un en-tête
+décalé, et `max_pos` n'était pas déclaré (le Rust le devinait, le numpy non).
+
+**Le chiffre qui décide** : compresser après coup coûte **+0,6735 bpb** ; la même structure
+**entraînée** coûte **+0,0054 bpb** pour un fichier **÷3,72**. ×62 entre les deux manières
+d'obtenir le même support.
+
+**Le natif.** La campagne de nuit, faite en avance (11,3 M, 3 000 pas, 8 courses, 67 min GPU) :
+le dense fait **2,1137** ; le préfixe imposé **2,3409** (+10,8 %), le prune → réentraînement
+**2,3576**, le masque aléatoire **2,3963**. Le préfixe gagne, mais **10 % de FFN coûte +10,8 %**
+à cette échelle — le « gratuit » du banc de 575 k ne tient pas. Encodé en `liste-h`, le modèle
+entraîné est **sans perte mesurable** et passe de **45,20 à 9,40 Mo (×4,81)** ; à taille égale
+il bat le dense 2 bits de **0,41 bpb** et le ternaire de **0,51**, mais le dense 4 bits reprend
+la main au-dessus de ~11 Mo. La niche du format est **la compression forte**.
+
+Fiches : [moteur](../../reports/rapport-drvm-listes.md), [natif 11,3 M](../../reports/rapport-natif-listes-12m.md).
+
 ### Le tournant « tarif économique » : le natif et le moteur en entier (15 h 10 → 15 h 45)
 
 La consigne était large : profiter du tarif pour regarder **tout** ce qui peut être fait pour
