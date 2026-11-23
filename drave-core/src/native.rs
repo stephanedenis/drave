@@ -96,6 +96,15 @@ impl Native {
             window: u(arch, "window")?, thought_steps: u(arch, "thought_steps")?,
             max_pos: 0,
         };
+        // REFUS EXPLICITE d'un payload que ce moteur ne décode pas. Sans cette ligne,
+        // un tenseur `liste-h` serait lu par `chunks_exact(4)` et produirait des
+        // logits qui ne sont ceux d'aucune implémentation déclarée — le défaut du
+        // DRVM d'avant le 17/11, cette fois dans le payload.
+        if let Some(t) = d.tenseurs.iter().find(|t| t.quant.is_some()) {
+            return Err(ErreurDrvm(format!(
+                "quant non exécutée par le moteur natif : {} (tenseur {})",
+                t.quant.clone().unwrap_or_default(), t.name)));
+        }
         let mut poids = HashMap::new();
         for t in &d.tenseurs {
             let b = d.tenseur(&t.name).ok_or_else(|| ErreurDrvm(format!("tenseur absent : {}", t.name)))?;

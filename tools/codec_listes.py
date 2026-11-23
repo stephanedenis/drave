@@ -76,6 +76,31 @@ def verifier_kraft(longueurs) -> float:
     return total
 
 
+def codes_canoniques(longueurs) -> np.ndarray:
+    """Les mots de code canoniques d'un jeu de longueurs — DÉTERMINISTES.
+
+    C'est ce qui rend un codebook transmissible : le décodeur reçoit les longueurs
+    (K octets) et reconstruit les codes par la même règle, sans quoi il faudrait
+    transmettre les codes eux-mêmes.
+    """
+    l = np.asarray(longueurs, dtype=np.int64)
+    K = l.size
+    codes = np.zeros(K, dtype=np.int64)
+    ordre = np.lexsort((np.arange(K), l))
+    code, prec = 0, 0
+    for i in ordre:
+        li = int(l[i])
+        if li == 0:
+            continue
+        if prec == 0:
+            code = 0
+        else:
+            code = (code + 1) << max(0, li - prec)
+        codes[i] = code
+        prec = li
+    return codes
+
+
 @dataclass
 class CodeHuffman:
     """Un code de Huffman canonique sur un alphabet d'entiers `0..K-1`.
@@ -133,19 +158,7 @@ class CodeHuffman:
                 pile.append((g, d + 1))
                 pile.append((dr, d + 1))
         # Codes canoniques : tri par (longueur, symbole).
-        ordre = np.lexsort((np.arange(K), longueurs))
-        codes = np.zeros(K, dtype=np.int64)
-        code, prec = 0, 0
-        for i in ordre:
-            l = int(longueurs[i])
-            if l == 0:
-                continue
-            if prec == 0:
-                code = 0
-            else:
-                code = (code + 1) << max(0, l - prec)
-            codes[i] = code
-            prec = l
+        codes = codes_canoniques(longueurs)
         # Une somme > 1 signifie un code indécodable : on REFUSE (c'est le défaut
         # qui a fait retirer le ×2,17 du dépôt, Σ2^−l ≈ 1,99).
         kraft = verifier_kraft(longueurs)
@@ -635,3 +648,206 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+# --------------------------------------------------------------------------- #
+# 5. Le format de matrice « liste-h » (v0) — le support ENTRE dans le conteneur
+# --------------------------------------------------------------------------- #
+#
+# Ce que ce format range, dans cet ordre :
+#   - un PRÉFIXE PARTAGÉ (les hubs, présents dans ≥ 95 % des listes) : transmis une fois ;
+#   - la QUEUE de chaque liste en écarts triés, codés par Huffman canonique (un codebook
+#     par tenseur, compté dans le payload) ;
+#   - les VALEURS en int8 signé, une échelle f32 par liste (quantification symétrique).
+#
+# Il ne suppose rien de la structure : si le modèle n'a pas de hub, h = 0 et le format
+# retombe sur le code d'écarts ; s'il en a, le préfixe est gratuit. C'est la contrepartie
+# exacte de la mesure de `reports/rapport-listes-huffman.md`.
+#
+# Ce que le format NE fait PAS : il ne réentraîne rien, il ne « découvre » pas de support —
+# il range celui qu'on lui donne (exact, ou top-k).
+
+MAGIE_LISTE_H = b"LH0\x00"
+VERSION_LISTE_H = 1
+
+
+def _listes_de(w: np.ndarray, axe: int, densite: float) -> list[np.ndarray]:
+    """Les listes d'une matrice : par ligne (axe 0) ou par colonne (axe 1)."""
+    if axe == 0:
+        return [np.flatnonzero(w[i]) for i in range(w.shape[0])]
+    return [np.flatnonzero(w[:, j]) for j in range(w.shape[1])]
+
+
+MODES_VALEURS = {"int8": 0, "ternaire": 1}
+
+
+def encoder_matrice(w: np.ndarray, axe: int = 0, densite: float = 0.0,
+                    seuil_hub: float = 0.95, valeurs: str = "int8") -> bytes:
+    """Encode une matrice 2-D en `liste-h` v0. `densite` 0 = le support exact.
+
+    `valeurs` :
+      - `int8`     : 1 octet par non-nul, échelle = max|v|/127 (quantification dense) ;
+      - `ternaire` : 1 BIT par non-nul (le signe), échelle = max|v| — c'est le régime
+        « support + signes » mesuré à 0,571 b/poids à 10 %, celui qu'un modèle
+        ENTRAÎNÉ avec le support peut tenir (le banc le dit : +0,0073 bpb à 10 %).
+    """
+    if valeurs not in MODES_VALEURS:
+        raise ValueError(valeurs)
+    import struct
+
+    w = np.asarray(w, dtype=np.float32)
+    if w.ndim != 2:
+        raise ValueError("matrice 2-D attendue")
+    if axe not in (0, 1):
+        raise ValueError("axe doit valoir 0 (lignes) ou 1 (colonnes)")
+    n_listes, largeur = (w.shape[0], w.shape[1]) if axe == 0 else (w.shape[1], w.shape[0])
+    if densite > 0:
+        k = max(1, int(round(densite * largeur)))
+        a = np.abs(w)
+        if axe == 0:
+            idx = np.argpartition(-a, k - 1, axis=1)[:, :k]
+            listes = [np.sort(idx[i]) for i in range(a.shape[0])]
+        else:
+            idx = np.argpartition(-a, k - 1, axis=0)[:k]
+            listes = [np.sort(idx[:, j]) for j in range(a.shape[1])]
+    else:
+        listes = _listes_de(w, axe, densite)
+    M = len(listes)
+
+    # 1. Le préfixe partagé.
+    presence = np.zeros(largeur, dtype=np.int64)
+    for l in listes:
+        presence[l] += 1
+    H = np.flatnonzero(presence >= seuil_hub * M) if M else np.empty(0, dtype=np.int64)
+    reste = np.setdiff1d(np.arange(largeur), H)
+    rang = np.full(largeur, -1, dtype=np.int64)
+    rang[reste] = np.arange(reste.size)
+
+    # 2. La queue : écarts sur l'alphabet réduit, un Huffman par tenseur.
+    queues, ecarts = [], []
+    for l in listes:
+        q = l[~np.isin(l, H)] if H.size else l
+        r = rang[q]
+        queues.append(r)
+        if r.size:
+            ecarts.append(np.diff(np.concatenate(([-1], r))))
+    plat = np.concatenate(ecarts) if ecarts else np.empty(0, dtype=np.int64)
+    Nq = int(reste.size)
+    if plat.size:
+        code = CodeHuffman.depuis_frequences(np.bincount(plat, minlength=Nq + 1))
+        flux, nbits = code.encoder(plat)
+        longueurs = code.longueurs.astype(np.uint8)
+    else:
+        flux, nbits, longueurs = b"", 0, np.zeros(0, dtype=np.uint8)
+
+    # 3. Les valeurs : int8 symétrique, une échelle par liste.
+    vals = []
+    echelles = np.ones(M, dtype=np.float32)
+    for i, l in enumerate(listes):
+        if l.size == 0:
+            continue
+        if axe == 0:
+            v = w[i, l]
+        else:
+            v = w[l, i]
+        s = float(np.abs(v).max()) / 127.0 if v.size else 0.0
+        s = s if s > 0 else 1.0
+        echelles[i] = np.float32(s)
+        if valeurs == "ternaire":
+            # Échelle optimale du ternaire : α = moyenne de |v| (elle minimise
+            # ||v − α·signe(v)||²), pas le max — le max est le pire choix.
+            s = float(np.abs(v).mean())
+            s = s if s > 0 else 1.0
+            echelles[i] = np.float32(s)
+            q = np.where(v < 0, -1, 1).astype(np.int8)
+        else:
+            q = np.clip(np.rint(v / s), -127, 127).astype(np.int8)
+        # Une adresse de la liste est NON NULLE par contrat : un arrondi à zéro
+        # contredirait le support transmis (et fausserait la densité mesurée).
+        # On garde le signe avec la magnitude minimale : ±1 LSB.
+        q[q == 0] = np.where(v[q == 0] < 0, -1, 1).astype(np.int8)
+        vals.append(q)
+    vals = np.concatenate(vals) if vals else np.empty(0, dtype=np.int8)
+    if valeurs == "ternaire" and vals.size:
+        bits = (vals > 0).astype(np.uint8)          # 1 = +, 0 = -
+        vals = np.packbits(bits, bitorder="big")
+    nnz = int(sum(l.size for l in listes))
+
+    # 4. Le conteneur.
+    out = bytearray()
+    out += struct.pack("<4sBBB", MAGIE_LISTE_H, VERSION_LISTE_H, axe, MODES_VALEURS[valeurs])
+    out += struct.pack("<II", n_listes, largeur)
+    out += struct.pack("<I", H.size) + H.astype("<u4").tobytes()
+    out += struct.pack("<I", M) + np.asarray([len(q) for q in queues], dtype="<u4").tobytes()
+    out += struct.pack("<I", longueurs.size) + longueurs.tobytes()
+    out += struct.pack("<II", nbits, len(flux)) + flux
+    out += struct.pack("<I", nnz) + vals.tobytes()
+    out += echelles.astype("<f4").tobytes()
+    return bytes(out)
+
+
+def decoder_matrice(bloc: bytes) -> np.ndarray:
+    """Décode un tenseur `liste-h` v0 en f32 (la forme du manifeste est vérifiée)."""
+    import struct
+
+    if len(bloc) < 19 or bloc[:4] != MAGIE_LISTE_H:
+        raise ValueError("liste-h : magie absente")
+    p = 4
+    version = bloc[p]; p += 1
+    if version != VERSION_LISTE_H:
+        raise ValueError(f"liste-h : version {version} non supportée (le décodeur lit la {VERSION_LISTE_H})")
+    axe = bloc[p]; p += 1
+    mode = bloc[p]; p += 1
+    if mode not in (0, 1):
+        raise ValueError(f"liste-h : mode de valeurs inconnu ({mode})")
+    n_listes, largeur = struct.unpack_from("<II", bloc, p); p += 8
+    h, = struct.unpack_from("<I", bloc, p); p += 4
+    H = np.frombuffer(bloc, dtype="<u4", count=h, offset=p).astype(np.int64); p += 4 * h
+    M, = struct.unpack_from("<I", bloc, p); p += 4
+    counts = np.frombuffer(bloc, dtype="<u4", count=M, offset=p).astype(np.int64); p += 4 * M
+    k, = struct.unpack_from("<I", bloc, p); p += 4
+    longueurs = np.frombuffer(bloc, dtype=np.uint8, count=k, offset=p).astype(np.int64); p += k
+    nbits, nflux = struct.unpack_from("<II", bloc, p); p += 8
+    flux = bloc[p:p + nflux]; p += nflux
+    nnz, = struct.unpack_from("<I", bloc, p); p += 4
+    if mode == 0:
+        vals = np.frombuffer(bloc, dtype=np.int8, count=nnz, offset=p).astype(np.float32)
+        p += nnz
+    else:
+        nb = (nnz + 7) // 8
+        bits = np.unpackbits(np.frombuffer(bloc, dtype=np.uint8, count=nb, offset=p),
+                             bitorder="big")[:nnz]
+        vals = np.where(bits > 0, 1.0, -1.0).astype(np.float32)
+        p += nb
+    echelles = np.frombuffer(bloc, dtype="<f4", count=M, offset=p).astype(np.float32)
+
+    reste = np.setdiff1d(np.arange(largeur), H)
+    if counts.sum():
+        if k == 0:
+            raise ValueError("liste-h : queue non vide sans codebook")
+        code = CodeHuffman(longueurs, codes_canoniques(longueurs),
+                           float(np.sum(2.0 ** (-longueurs[longueurs > 0].astype(np.float64)))),
+                           np.zeros(k))
+        gaps = code.decoder(flux, int(counts.sum()))
+    else:
+        gaps = np.empty(0, dtype=np.int64)
+
+    # Les listes complètes, dans l'ordre du flux de valeurs.
+    listes = []
+    pos = 0
+    for c in counts:
+        g = gaps[pos:pos + c]; pos += c
+        r = np.cumsum(g) - 1
+        queue = reste[r] if c else np.empty(0, dtype=np.int64)
+        listes.append(np.union1d(H, queue) if H.size else queue)
+
+    out = np.zeros((n_listes, largeur) if axe == 0 else (largeur, n_listes), dtype=np.float32)
+    pos = 0
+    for i, l in enumerate(listes):
+        n = l.size
+        v = vals[pos:pos + n] * echelles[i]; pos += n
+        if axe == 0:
+            out[i, l] = v
+        else:
+            out[l, i] = v
+    return out

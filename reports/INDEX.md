@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **841 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **842 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -195,6 +195,7 @@
 | [rapport-diversite-wikisource.md](rapport-diversite-wikisource.md) | D — La diversité n'est plus bloquée : Wikisource par les Pages, 4 livres, 3,48 Mo |
 | [rapport-donnees-inventaire.md](rapport-donnees-inventaire.md) | L'inventaire des données pour le palier 1 : 1,02 Go épinglés sur 3–6 Go demandés |
 | [rapport-drapeaux-ignores.md](rapport-drapeaux-ignores.md) | Drapeaux et variables « analysés mais jamais appliqués » — audit systématique |
+| [rapport-drvm-listes.md](rapport-drvm-listes.md) | Moteur — le FFN natif entre dans DRVM en listes (fichier ÷ 4,05) ; le Rust refuse plutôt que de lire, et la compression après coup coûte +18,6 % de bpb là où la contrainte entraînée coûte +0,30 % |
 | [rapport-drvm-n01.md](rapport-drvm-n01.md) | N0.1 — DRVM se lit-il ? Oui, et le payload est enfin vérifié |
 | [rapport-drvm-parite.md](rapport-drvm-parite.md) | N0.3b — DRVM ↔ checkpoint : 114/114 tenseurs identiques |
 | [rapport-drvm-ppl.md](rapport-drvm-ppl.md) | N0.3b — PPL DRVM ↔ GGUF : 28,7355, puis 59 / 1 076 octets ; close |

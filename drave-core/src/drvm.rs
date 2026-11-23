@@ -264,6 +264,10 @@ pub struct Tenseur {
     pub nbytes: u64,
     pub dtype: String,
     pub shape: Vec<u64>,
+    /// Format de payload déclaré par le manifeste (`liste-h`…). `None` = f32 brut.
+    /// Un consommateur qui ne sait pas le DÉCODER doit refuser, pas lire les octets
+    /// comme des f32 : c'est la règle du 17/11, appliquée au payload.
+    pub quant: Option<String>,
 }
 
 #[derive(Debug, Clone)]
@@ -496,6 +500,8 @@ impl Drvm {
             let offset = x.get("offset").and_then(Json::as_u64).ok_or_else(|| ErreurDrvm("tenseur sans offset".into()))?;
             let nbytes = x.get("nbytes").and_then(Json::as_u64).ok_or_else(|| ErreurDrvm("tenseur sans nbytes".into()))?;
             let dtype = x.get("dtype").and_then(Json::as_str).unwrap_or("f32");
+            let quant = x.get("quant").and_then(Json::as_str)
+                .filter(|q| !q.is_empty()).map(|q| q.to_string());
             let shape: Vec<u64> = x.get("shape").and_then(Json::as_array)
                 .map(|a| a.iter().filter_map(Json::as_u64).collect()).unwrap_or_default();
             if !ids.contains(bloc) { return Err(ErreurDrvm(format!("bloc inconnu pour {name}"))); }
@@ -506,7 +512,7 @@ impl Drvm {
                 return Err(ErreurDrvm(format!("tenseur hors payload : {name}")));
             }
             tenseurs.push(Tenseur { name: name.to_string(), bloc: bloc.to_string(),
-                                    offset, nbytes, dtype: dtype.to_string(), shape });
+                                    offset, nbytes, dtype: dtype.to_string(), shape, quant });
         }
         Ok(Drvm { manifeste, blocs, routes, tenseurs, payload_offset: poff, data: b })
     }

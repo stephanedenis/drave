@@ -51,9 +51,24 @@ def charger(chemin: str) -> tuple[dict[str, np.ndarray], dict]:
                 "impl non exécutée par le moteur numpy : " + ", ".join(refusees)
                 + " (le moteur numpy exécute « defaut » et « bloque »)")
         tenseurs = {}
+        from tools.codec_listes import decoder_matrice  # format des listes (numpy seul)
+        quant_vus = set()
         for t in d.manifest["tensors"]:
             brut = bytes(d.tensor(t["name"]))  # la copie libère la vue (le mmap doit se fermer)
-            arr = np.frombuffer(brut, dtype=np.float32).reshape(tuple(t["shape"])).copy()
+            q = t.get("quant")
+            quant_vus.add(q)
+            if q == "liste-h":
+                # Le tenseur n'est PAS des f32 : le lire quand même donnerait des logits
+                # qui ne sont ceux d'aucune implémentation déclarée (le défaut du DRVM
+                # d'avant le 17/11, appliqué au payload).
+                arr = decoder_matrice(brut)
+                if tuple(arr.shape) != tuple(t["shape"]):
+                    raise ValueError(f"{t['name']} : forme décodée {arr.shape} != {t['shape']}")
+            elif q in (None, ""):
+                arr = np.frombuffer(brut, dtype=np.float32).reshape(tuple(t["shape"])).copy()
+            else:
+                raise NotImplementedError(f"quant non exécutée par le moteur numpy : {q!r} "
+                                          f"(tenseur {t['name']})")
             tenseurs[t["name"]] = arr
         cfg = dict(d.manifest["model"]["architecture"])
     return tenseurs, cfg, impls

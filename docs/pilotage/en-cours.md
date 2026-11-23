@@ -35,7 +35,7 @@
 - **Ambition** : un codec mesuré en bits exacts. **Stratégie** : le codec, puis le banc, puis la nuit.
 - **Objectif final** : la liste la moins chère à qualité égale, et le code qui la lit.
 - **Fait** : Huffman d'adresses **×2,10** le code d'ensemble (invariant par permutation) ; **préfixe partagé imposé** **−38 %** (`hubs`) à **−45 %** (`hubs_zipf`), pour **+0,0073/+0,0109 bpb** contre **+0,0125** (uniforme) et **+0,0274** (prune → réentraînement) ; [fiche](../../reports/rapport-listes-huffman.md), [JSON](../../reports/listes-huffman-rodage.json).
-- **Ce qu'elle fait** : le codec, le banc et la porte `porte-codec-listes`.
+- **Ce qu'elle fait** : le codec, le banc, la porte.
 - **Ce que font les autres** : N (le palier 1) ; A (A2.6) ; R0.7 (J4).
 - **Prochaine action** : **campagne de nuit** (`tools/nuit-listes.sh`), puis `quant: "liste-h"` dans DRVM + parité de logits.
 - **Bloquants** : aucun. **Journal** : [la session](../../journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/).
@@ -51,7 +51,7 @@
 - **N — l'entraînement et les corpus** (18-21/11) : 73 M **4,6792 → 3,0098** ; **150 M** v1 **2,844** / v2 **3,038** ; **nuit** : le palier 1 plafonne à **7,03-7,05** ; **rejeu des fenêtres** (`--compteur-suite` validé) ; [nuit](../../reports/rapport-nuit-palier1-110k.md), [rejeu](../../reports/rapport-rejeu-des-fenetres.md), [sélection](../../reports/rapport-selection-contenu.md).
 - **A2.6 — la règle des experts** (18-19/11) : bande **7,0 Go/s**, PPL **37,2013** ; **branchée** sous opt-in (**1,10 Go/jeton · 156,9 ms → VRAM**), **15/15** tests ; restent la **décision** et la lecture des clusters ; [branchement](../../reports/rapport-a2.6-branchement.md).
 - **A5 — localité des poids, 27B** (22/11) : fenêtre **nulle**, lignes **gaussiennes** ; **seul gain, le seuil 0,75× : 1,55 b/p contre 1,71** (**−9 à −13 %**) — [fiche](../../reports/rapport-localite-poids-27b.md), [JSON](../../reports/localite-poids-27b.json).
-- **A5/A6 et les listes** (22-23/11) : le ternaire est au **plancher d'entropie** ; hubs au dernier tiers, FFN plat, **aucun groupe partagé**. **Listes** : Huffman **×2,10**, préfixe imposé **−38 %** pour **+0,0109 bpb** ; vrais natifs : **0,571 b/poids** à 10 %, **0 hub** — [fiche](../../reports/rapport-listes-huffman.md), [natif](../../reports/rapport-listes-modele-natif.md), [théorie](../../docs/theorie/deux-entropies.md).
+- **A5/A6 et les listes** (22-23/11) : le ternaire est au **plancher d'entropie** ; hubs au dernier tiers, FFN plat, **aucun groupe partagé**. **Listes** : Huffman **×2,10**, préfixe imposé **−38 %** pour **+0,0109 bpb** ; natifs **0,571 b/poids** à 10 %, **0 hub** ; **`liste-h` dans DRVM** (÷4,05) — après coup **+18,6 %**, entraîné **+0,3 %** — [fiche](../../reports/rapport-listes-huffman.md), [natif](../../reports/rapport-listes-modele-natif.md), [moteur](../../reports/rapport-drvm-listes.md).
 
 ## Les chiffres de l'état
 
@@ -59,9 +59,9 @@
 
 | invariant | valeur | contrôle |
 |---|---|---|
-| portes | **92** (dont `porte-codec-listes` le 23/11) | `tools/porte-*.sh` |
+| portes | **93** (dont `porte-drvm-listes` le 23/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **844** / **1162** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **845** / **1164** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **132** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **240** / **15** (14 terminés, 1 ouvert) | `python3 tools/audit_sessions.py` |
@@ -84,7 +84,7 @@ externes** et la **prochaine action**.
 
 ## Ce qui reste
 
-**Listes** : la campagne de nuit (W = 2 048, 5/10/25 %) et `quant: "liste-h"` dans DRVM + parité de logits.
+**Listes** : la nuit et le **décodeur Rust**.
 **N** : un run à `--compteur-suite` (données neuves) ; la porte propre (0,29) ; N4.
 **A** : les clusters et les bandes d'A2.6 ; A3.4 (Colab), A5.4 (FPGA : P2 + RTL), A6.2.
 **R** : la décision de routage du tagger (option b) ; J4 — l'or de rôles mesuré (second annotateur **0,71**, adjudication à faire).

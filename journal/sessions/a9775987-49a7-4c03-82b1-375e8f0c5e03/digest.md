@@ -10134,3 +10134,106 @@ started background job bash-319
 ⏵ Attente du commit (hook d'archivage, session concurrente incluse)
 
 - **job_output** `{"job_id": "bash-319", "timeout_ms": 900000, "wait": true}`
+
+  ```
+[s/v7 c7fec807] AGENT LOCAL — LE CLIENT WINDOWS EST PRÊT : TUI MIT (NODE/INK, PWSH NATIF), PROFIL local-win, INSTALLATEUR/LAUNCHER POWERSHELL, SERVEUR LAN 0.0.0.0 + CLÉ (CHAT 401/200), COPILOT/CONTINUE ; LE TEST WINDOWS RESTE
+ 30 files changed, 1424 insertions(+), 50 deletions(-)
+ create mode 100644 journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/plan.md
+ create mode 100644 journal/sessions/session-a5b9161a-4920-4dfc-9a9e-5dcef422bceb/digest.md
+ create mode 100644 reports/rapport-agent-local-windows.md
+ create mode 100644 tools/windows/README.md
+ create mode 100644 tools/windows/dsh-local.ps1
+ create mode 100644 tools/windows/install.ps1
+ create mode 100644 tools/windows/profile/cordis.patch.yml
+ create mode 100644 tools/windows/profile/cordis.yml
+ create mode 100644 tools/windows/profile/package.json
+ create mode 100644 tools/windows/settings.snippet.json
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôles post-commit et état final
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --porcelain | wc -l; git log --oneline -2; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | grep -A3 violation | head -5", "description": "Post-commit review and budgets"}`
+
+  ```
+0
+c7fec807 AGENT LOCAL — LE CLIENT WINDOWS EST PRÊT : TUI MIT (NODE/INK, PWSH NATIF), PROFIL local-win, INSTALLATEUR/LAUNCHER POWERSHELL, SERVEUR LAN 0.0.0.0 + CLÉ (CHAT 401/200), COPILOT/CONTINUE ; LE TEST WINDOWS RESTE
+dc50f6db JOURNAL — LE 23/11 RÉGÉNÉRÉ APRÈS LE RODAGE DU NATIF (11,8 M, −39,4 %, 51 MIN DE CAMPAGNE)
+  revue de documentation · 844 fiche(s) · 1162 JSON · 132 doc(s) · 92 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ❌ 2 violation(s) :
+     · docs/README.md : 1022 mots > budget 1000 (T1)
+     · docs/pilotage/roadmap.md : 9309 mots > budget 9000 (T1)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/verifie_en_cours.py | tail -1; python3 tools/sessions.py --check --strict 2>&1 | head -3; python3 tools/audit_sessions.py --verifier | tail -1; python3 tools/verifie_journal.py 2>&1 | tail -1; python3 tools/verifie_etat … [223 caractères tronqués]`
+
+  ```
+✅ état court, structuré, multi-session et reprenable
+  ✅ plans cohérents
+  ✅ chaque mandat ouvert est dans en-cours ; chaque session d'en-cours a un plan
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  état · dernier fait c7fec807 · dernier état c7fec807
+  ✅ aucun fait commité après le dernier état
+=== serveur
+{"status":"ok"}
+active
+LISTEN 0      512          0.0.0.0:8000       0.0.0.0:*    users:(("llama-server",pid=1437292,fd=55))
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan : le client Windows est prêt, le serveur est sur la LAN avec clé
+
+**C'est fait et commité (`c7fec807`).** Le TUI DSH peut tourner sur Windows, les modèles restent sur Hauru.
+
+## Côté Hauru — le serveur est maintenant sur la LAN
+
+`serve.sh` accepte `HOST` et `HAURU_LOCAL_KEY` ; le serveur tourne en `0.0.0.0:8000` avec la clé :
+
+| route | sans clé | avec `Bearer hauru-local` |
+|---|---|---|
+| `/health` | 200 | 200 |
+| `/v1/models` | **200** (public) | 200 |
+| `/v1/chat/completions` | **401** | **200** |
+| `/props`, `/slots` | 401 | 200 |
+
+Testé depuis `192.168.1.101` (chat 200 avec la clé, 401 sans), avec DSH headless local (exit 0) et le garde-fou actif (le serveur désigné est laissé). Le serveur tourne toujours (`pid 1437292`, 4 slots, 32 k).
+
+## Côté Windows — le kit est dans `tools/windows/`
+
+- **`README.md`** — le mode d'emploi complet (natif, WSL2, Copilot/Continue, sécurité, fork, dépannage).
+- **`profile/`** — le profil `local-win` : agent `hauru-local/qwen3-30b-a3b` (32 k), sous-agent `deepseek-flash` optionnel, LAN + clé.
+- **`install.ps1`** — Node ≥ 22.19, CLI DSH, profil, pnpm, test du serveur, clés Copilot (`-ConfigureVsCode`).
+- **`dsh-local.ps1`** — vérifie `/health`, puis lance `dsh local-win` sur le workspace.
+- **`settings.snippet.json`** — les clés Copilot pour `%APPDATA%\Code\User\settings.json`.
+
+Le TUI est `@deepseek-harness-tui/dsh-tui` **0.14.0, MIT** (`ccch1mneyyy/dsh-TUI`), Node/Ink, sans restriction d'OS ; le DSH de base **active `pwsh` sur Windows** et désactive `bash`. Le natif fonctionne ; WSL2 est le filet.
+
+## Côté Hauru — les clients sont alignés sur la clé
+
+`~/.config/Code/User/settings.json` : `apiKey: hauru-local` (en plus du `serverUrl` 127.0.0.1) ; `~/.continue/config.yaml` : l'entrée locale est devenue **Qwen3 30B + `apiKey`**. Dans VS Code : **« Configure Server »** (clé), **« Test Server Connection »**, **« Refresh Models »**.
+
+## Ce qui te reste à faire
+
+1. **Firewall** (une fois, avec ton mot de passe) :
+   ```bash
+   sudo ufw allow from 192.168.1.0/24 to any port 8000 proto tcp
+   ```
+2. **Windows** :
+   ```powershell
+   cd tools\windows
+   .\install.ps1 -ServerUrl http://192.168.1.101:8000 -ApiKey hauru-local
+   .\dsh-local.ps1 -Workspace C:\Users\denst02\gits\Qtrinet
+   ```
+3. **Copilot Windows** : coller `settings.snippet.json` dans `%APPDATA%\Code\User\settings.json`, puis les trois commandes de la passerelle.
+4. **Le fork** (optionnel) : `ccch1mneyyy/dsh-TUI` est MIT ; on peut y mettre un preset Windows `pwsh` d'abord, le branding et un installateur.
+
+## Note sur l'autre session
+
+Elle a commité **3 nouvelles fiches** pendant ce travail (`dc50f6db`, la campagne native 11,8 M / −39,4 %) ; sa session `1fb7c4cb` n'avait **pas de plan** — je l'ai créé (mandat, périmètre, fichiers réservés) et les compteurs sont réconciliés à **844 fiches / 1162 JSON**. Les deux budgets rouges restants — `docs/README.md` **1 022**/1 000 et `roadmap.md` **9 309**/9 000 — sont ses ajouts, non touchés ici ; la revue passe, seule la passe de budget les verra.
+

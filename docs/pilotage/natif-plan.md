@@ -78,7 +78,7 @@ celui du § 2 : chaque ligne rend un **critère** mesurable, pas une intention.
 | 2 | **le 11,8 M avec préfixe imposé** | `tools/nuit-natif-listes.sh` | ~51 min GPU | le bpb contre dense à pas égaux, et les bits/liste | 🔧 **rodé** : 100 pas, hubs **−39,4 %**, 17 s les 100 pas |
 | 3 | **le même à 34 M** | le même script, `--dim 296` | 1 nuit GPU | le gain tient-il à l'échelle ? | ⏳ après 2 |
 | 4 | **quantifier le dense non-FFN** | un quantificateur 8 bits + la PPL | 1 nuit CPU | le fichier : ×4,4 → ×15 | ⏳ |
-| 5 | **`liste-h` dans DRVM** | format + décodeur numpy + refus explicite du Rust | 1 jour | octets et **parité de logits** | ⏳ |
+| 5 | **`liste-h` dans DRVM** | fait : format, décodeur numpy, refus Rust, porte | 1 jour | fichier **÷4,05**, parité **1,4·10⁻⁴** | ✅ [fait](../../reports/rapport-drvm-listes.md) |
 | 6 | **le noyau creux** (2:4, tuilage) | un banc GEMV contre BLAS | 1 jour | le temps : aujourd'hui **×0,5** (les listes perdent) | ⏳ |
 | 7 | **la consigne courte (N4)** | `tools/sft_natif.py`, 4 consignes tenues à l'écart | 1 nuit | **0/4** aujourd'hui | ⏳ |
 | 8 | **la porte propre de N2** | un run au corpus épinglé (`--compteur-suite`) | 1 nuit | l'écart au plancher (0,29 visé) | ⏳ |

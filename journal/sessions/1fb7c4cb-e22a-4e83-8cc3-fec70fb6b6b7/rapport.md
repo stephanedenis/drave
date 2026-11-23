@@ -7,14 +7,14 @@
 | Identifiant | `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-23 13:17 |
-| Durée | 1.9 h |
-| Tours | 2 |
-| Messages | 200 |
-| Appels d'outils | 217 |
-| Fichiers touchés | 9 |
-| Commandes | 185 |
+| Durée | 3.1 h |
+| Tours | 3 |
+| Messages | 298 |
+| Appels d'outils | 315 |
+| Fichiers touchés | 13 |
+| Commandes | 277 |
 | Sous-agents | 0 |
-| Commits | 6 |
+| Commits | 7 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -22,6 +22,8 @@
 **Tour 1** — révise le roadmap et l'état actuel, puis à la lumière des derniers essais préparons un tout petit modèle en Drave natif (tu as le droit d'améliorer le moteur!) pour valider de nouveaux mécanismes d'optimisations des listes (adressage huffman)
 
 **Tour 2** — on est sur le tarif économique, profites-en pour voir tout ce qui peut être fait pour le modèle natif et le moteur drave
+
+**Tour 3** — fait les améliorations au moteur, ensuite au natif
 
 ## 2. Déroulé, étape par étape
 
@@ -135,6 +137,30 @@ Le coût ne dépend **que de la densité** (même chiffre au millième sur deux 
 | — | *N5 (50–100 M)* | le verdict 
 … [1582 caractères tronqués]
 
+### Tour 3 — fait les améliorations au moteur, ensuite au natif
+
+*98 appels d'outils.* Actions notables :
+
+- bash — Inspect Rust DRVM tensor reading
+- bash — Read Rust tensor accessor
+- bash — Find where tensors become f32
+- bash — Read Rust native tensor conversion
+- bash — Read Rust Tenseur struct and parsing
+- bash — Check Rust binary and Tenseur literals
+- bash — Add liste-h matrix codec
+- bash — Factor canonical codes and re-run autotest
+- bash — Round-trip test of the liste-h codec
+- bash — Fix zero-rounding and re-test
+- bash — Refactor manifest helper and smoke test export
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/drvm_listes.py`
+- bash — Fix nnz and patch numpy reader
+- bash — End-to-end test: f32 DRVM vs liste-h DRVM
+- … et 83 autres
+
+**Synthèse produite :**
+
+⏵ Moteur d'abord : `liste-h` dans DRVM (format, décodeur, refus explicite du Rust)
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
@@ -150,6 +176,10 @@ Le coût ne dépend **que de la densité** (même chiffre au millième sur deux 
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/listes_modele.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-listes-modele-natif.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/nuit-natif-listes.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/drvm_listes.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-drvm-listes.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bpb_natif.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-drvm-listes.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -193,7 +223,7 @@ Le coût ne dépend **que de la densité** (même chiffre au millième sur deux 
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 145 autres
+- … et 237 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -294,10 +324,27 @@ Le coût ne dépend **que de la densité** (même chiffre au millième sur deux 
 - **T2** `d07d5d39 RODAGE — LE 11,8 M REPRODUIT LE −39,4 % DU BANC (656 CONTRE 1 082 BITS/LISTE, 17 S LES 100 PAS) : LA CAMPAGNE DE NUIT TIENT EN 51 MINUTES, LE DISPOSITIF EST VALIDÉ À L'ÉCHELLE`
 - **T2** `fef6742b JOURNAL — LE 23/11 : LE TOURNAMENT « TARIF ÉCONOMIQUE » CONSIGNE LE COÛT DES LISTES SUR LES VRAIS NATIFS (0,571 B/POIDS, ZÉRO HUB) ET LE NÉGATIF DE VITESSE (CSR ×0,5 LE DENSE), AVEC LA FILE D`
 - **T2** `e58032e9 LISTES — SUR LES VRAIS NATIFS, LE COÛT NE DÉPEND QUE DE LA DENSITÉ (0,571 B/POIDS À 10 %, ZÉRO HUB) ; ET LE FORMAT NE GAGNE QUE LES OCTETS (CSR ×0,5 LE DENSE)`
+- **T3** `[still running after 60000ms; moved to background job bash-212]`
+- **T3** `[drvm-generate] 53 octets en 7.073149ms`
+- **T3** `20648db7 N3.7 — LES VARIANTES SONT UN CONTRAT : SUBSTITUTION 4,768e-07 ≤ 1e-4 · CONTRÔLE NÉGATIF 5,790e-03 > 1e-4 · COÛT 87,0/86,4 ms (0,99×)`
+- **T3** `c25fa31d N — LE REJEU DES FENÊTRES : CHAQUE TRANCHE RÉPÉTAIT LE MÊME ÉCHANTILLON — 110 000 PAS NE VALENT PAS 900 Mo DE DONNÉES NEUVES`
+- **T3** `df6b9495 N — LA VALIDATION CHANGE TOUT : 4,0139 OU 4,6792 SELON LE DÉCOUPAGE, MÊMES POIDS (+16,57 %)`
+- **T3** `4db5aac0 N2.j2 — POSITIONS ALÉATOIRES SUR 186 Mo : LE VERROU DE LONGUEUR TOMBE ENCORE (÷2,4 À 512)`
+- **T3** `f32 5.52637 liste-h 6.72644 delta 1.2001 % 21.72`
+- **T3** `blocks.0.ffn.gate.weight d=1.0 · 3.30 Mo (f32 13.11) · err max 0.00263 (rel 7.87e-03)`
+- **T3** `blocks.0.ffn.gate.weight d=0.1 · 0.53 Mo · support 327680`
+- **T3** `blocks.0.ffn.down.weight d=1.0 · 3.30 Mo (f32 13.11) · err max 0.00627 (rel 7.84e-03)`
+- **T3** `blocks.0.ffn.down.weight d=0.1 · 0.53 Mo · support 327680`
+- **T3** `73m-dense-i8.drvm 117.0 Mo`
+- **T3** `73m-lh-10-tern.drvm 61.95 Mo`
+- **T3** `73m-lh-10.drvm 67.11 Mo`
+- **T3** `int8      bpb 4.29187 (Δ +0.67354, +18.61%) · 0.63 Mo contre 2.30 · FFN x21.32`
+- **T3** `ternaire  bpb 4.29085 (Δ +0.67252, +18.59%) · 0.59 Mo contre 2.30 · FFN x39.81`
+- **T3** `[still running after 60000ms; moved to background job bash-277]`
 
 ## 5. Erreurs rencontrées
 
-8 sorties en erreur ou divergentes. Les premières :
+13 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : [stderr] Traceback (most recent call last):   File "<string>", line 1, in <module>     import torch,numpy;print(torch.__version__, numpy.__version__, torch.cuda.is_available())     ^^^^^^^^^^^^^^^^^^ 
 - **T1** : [stderr] Traceback (most recent call last):   File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/codec_listes.py", line 540, in <module>     main()     ~~~~^^   File "/home/stephane/Data13TB/
@@ -307,6 +354,11 @@ Le coût ne dépend **que de la densité** (même chiffre au millième sur deux 
 - **T1** : 0 [exit code: 1]
 - **T1** : -rw-r--r--. 1 stephane stephane 80448 23 nov 14:08 reports/listes-huffman-rodage.json 0 [exit code: 1]
 - **T2** : 1609 docs/pilotage/en-cours.md [stderr] Traceback (most recent call last):   File "<stdin>", line 2, in <module> ImportError: cannot import name 'specifiques' from 'tools.taille_documents' (/home/step
+- **T3** : {  "octets": 421724,  "octets_f32": 692016,  "rapport_ffn": 18.57,  "densite": 0.1 } f32 700252 lh 421724 FFN x 18.57 tenses 51 51 mêmes clés True FFN gate max |Δ| entre f32 et liste-h : 0.13305781781
+- **T3** : {  "octets": 421724,  "octets_f32": 692016,  "rapport_ffn": 18.57,  "densite": 0.1 } [stderr] Traceback (most recent call last):   File "<stdin>", line 13, in <module> AttributeError: 'Tensor' object 
+- **T3** : [stderr] Traceback (most recent call last):   File "<stdin>", line 9, in <module> TypeError: ecrire() missing 1 required positional argument: 'seuil_hub' [exit code: 1]
+- **T3** : [stderr] tail: cannot open 'work/listes/73m-pareto2.log' for reading: No such file or directory [exit code: 1]
+- **T3** : hubs-d0.1-g1.pt hubs-d0.1-g2.pt hubs-d0.1-g3.pt hubs_zipf-d0.1-g1.pt hubs_zipf-d0.1-g2.pt hubs_zipf-d0.1-g3.pt libre-d0.1-g1.pt libre-d0.1-g2.pt libre-d0.1-g3.pt taille-d0.1-g1.pt taille-d0.1-g2.pt ta
 
 ## 6. Commits
 
@@ -316,4 +368,5 @@ Le coût ne dépend **que de la densité** (même chiffre au millième sur deux 
 - JOURNAL — LE 23/11 : LE TOURNAMENT « TARIF ÉCONOMIQUE » CONSIGNE LE COÛT DES LISTES SUR LES VRAIS NATIFS (0,571 B/POIDS, ZÉRO HUB) ET LE NÉGATIF DE VITESSE (CSR
 - RODAGE — LE 11,8 M REPRODUIT LE −39,4 % DU BANC (656 CONTRE 1 082 BITS/LISTE, 17 S LES 100 PAS) : LA CAMPAGNE DE NUIT TIENT EN 51 MINUTES, LE DISPOSITIF EST VAL
 - JOURNAL — LE 23/11 RÉGÉNÉRÉ APRÈS LE RODAGE DU NATIF (11,8 M, −39,4 %, 51 MIN DE CAMPAGNE)" 2>&1 | tail -2; python3 tools/verifie_journal.py 2>&1 | tail -1
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/msg3.txt <<'EOF' MOTEUR — LE FFN NATIF ENTRE DANS DRVM EN LISTES : FICHIER ÷4,05, PARITÉ 1,4·10
 

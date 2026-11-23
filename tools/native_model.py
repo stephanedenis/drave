@@ -174,15 +174,13 @@ def _bloc_de(nom: str, cfg: NativeConfig) -> str:
     return "output"
 
 
-def exporter_drvm(modele: NativeModel, chemin: str, placement: str = "local",
-                  impl: str = "defaut", tolerance: float = 0.0) -> str:
-    """Exporte les poids et le graphe en DRVM v0. Retourne le hash du fichier.
+def manifeste_drvm(modele: NativeModel, placement: str = "local", impl: str = "defaut",
+                   tolerance: float = 0.0) -> dict:
+    """Le MANIFESTE seul (graphe, blocs, exécution) — partagé par les exporteurs.
 
-    `impl` et `tolerance` sont le CONTRAT d'implémentation des blocs
-    `local_mixer` : le nom du profil est public (il entre dans le hash, donc
-    dans la trace), l'algorithme est privé. `defaut` et `bloque` calculent la
-    même fonction (indifférents dans `tolerance`) ; `flou` change la fonction du
-    k-WTA (non substituable, candidat au routage). Voir `tools/drvm.py`.
+    Séparé de `exporter_drvm` pour que `tools/drvm_listes.py` écrive le MÊME graphe
+    avec un payload différent : deux exporteurs, un seul manifeste. Un manifeste
+    recopié à la main divergerait au premier champ ajouté.
     """
     cfg = modele.cfg
     blocs = [{"id": "input", "kind": "input", "inputs": [], "outputs": ["h"]}]
@@ -203,6 +201,10 @@ def exporter_drvm(modele: NativeModel, chemin: str, placement: str = "local",
                                    "n_heads": cfg.n_heads, "expert_hidden": cfg.expert_hidden,
                                    "n_experts": cfg.n_experts, "top_k": cfg.top_k,
                                    "kwta": cfg.kwta, "window": cfg.window,
+                                   # `max_pos` est DÉCLARÉ : le lecteur n'a pas à le
+                                   # deviner de la forme de `pos.weight` (le Rust le
+                                   # fait, le numpy non — deux moteurs, deux vérités).
+                                   "max_pos": cfg.max_pos,
                                    "thought_steps": cfg.thought_steps,
                                    "early_blocks": list(cfg.early_blocks)},
                   "tokenizer": {"kind": "bytes", "vocab": cfg.vocab}},
@@ -213,8 +215,25 @@ def exporter_drvm(modele: NativeModel, chemin: str, placement: str = "local",
                       "cache": {"kind": "kv", "max": cfg.window},
                       "replay": {"seed": 0}},
     }
-    specs = []
-    for nom, p in sorted(modele.state_dict().items()):
-        specs.append(TensorSpec(nom, p.detach().cpu().contiguous().numpy().tobytes(),
-                                dtype="f32", shape=tuple(p.shape), bloc=_bloc_de(nom, cfg)))
-    return write_drvm(chemin, manifeste, specs)
+    return manifeste
+
+
+def exporter_drvm(modele: NativeModel, chemin: str, placement: str = "local",
+                  impl: str = "defaut", tolerance: float = 0.0) -> str:
+    """Exporte les poids (f32) et le graphe en DRVM v0. Retourne le hash du fichier.
+
+    `impl` et `tolerance` sont le CONTRAT d'implémentation des blocs
+    `local_mixer` : le nom du profil est public (il entre dans le hash, donc
+    dans la trace), l'algorithme est privé. `defaut` et `bloque` calculent la
+    même fonction (indifférents dans `tolerance`) ; `flou` change la fonction du
+    k-WTA (non substituable, candidat au routage). Voir `tools/drvm.py`.
+    """
+    manifeste = manifeste_drvm(modele, placement, impl, tolerance)
+    return write_drvm(chemin, manifeste, specs_f32(modele))
+
+
+def specs_f32(modele: NativeModel) -> list[TensorSpec]:
+    """Les tenseurs en f32 (l'export de référence)."""
+    return [TensorSpec(nom, p.detach().cpu().contiguous().numpy().tobytes(),
+                       dtype="f32", shape=tuple(p.shape), bloc=_bloc_de(nom, modele.cfg))
+            for nom, p in sorted(modele.state_dict().items())]

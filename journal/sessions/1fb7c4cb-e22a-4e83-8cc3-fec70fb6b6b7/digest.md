@@ -3803,3 +3803,1551 @@ Le coût ne dépend **que de la densité** (même chiffre au millième sur deux 
 
 Trois commits (`e58032e9`, `d07d5d39`, `dc50f6db`) + la file dans [`natif-plan.md` § 6](docs/pilotage/natif-plan.md) ; T0 **3 998/4 000** ; revue de documentation verte ; la passe des portes tourne encore : **34/92, 0 rouge** (`work/portes/passe-1123-1445/registre.txt`), les deux dépassements de budget T1 sont antérieurs.
 
+
+## Tour 3
+
+### 👤 Utilisateur
+
+fait les améliorations au moteur, ensuite au natif
+
+### 👤 Utilisateur
+
+<system-reminder>
+Updated instructions from: AGENTS.md
+
+This file changed after it was loaded. Use the following content instead of the previously loaded instructions from this file.
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants.** Dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; ne pas les recopier ici.
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. Le détail n'est pas ici : il est dans [`docs/methode/`](docs/methode/)
+> (tableau § 3). L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+> [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+
+## 1. La vision (l'essentiel)
+
+**Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. Construire le moteur et modèle optimisé qui rend cette structure observable, décomposable, répartissable et rejouable permet d'atteindre de nouveaux sommets. L'approche par **bus d'événements** rend chaque bloc fonctionnel optimisable, comparable et substituable (neuronal là où l'intuition aide, computationnel là où la fiabilité prime).
+
+Né du besoin de faire tourner des modèles **de types différents** sur des machines **limitées**, de les
+**combiner**, de les **décomposer** en couches et grappes exécutables par du matériel divers, voire **distribué
+en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejouer** des événements.
+
+
+## 2. Les règles non négociables
+
+1. **Rangement** : `docs/` = état, vision, concepts ; `reports/` =
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat dans
+   `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+   rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R…). *Sans contrôle négatif, ce n'est pas un
+   résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; le registre est dans `$JOURNAUX/registre.txt` et le verdict se lit par `awk '$2 != 0'` — **jamais** par les marqueurs ni à travers un tube. Rouges
+   tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   [`docs/methode/portes.md`](docs/methode/portes.md)
+4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
+   `tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. La surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
+6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
+   la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
+7. **La roadmap** ([`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md)) : chaque chantier a une **prochaine action** ; l'ordre est la **valeur** et les **dépendances**, jamais une date. Un chantier est **fini** quand il est
+   mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
+8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
+   — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+9. **Les illustrations sont des SVG.** Aucun **ASCII art**. Un schéma est un **`.svg`**
+   (direct ou généré par **docwatch** depuis `.mmd`/`.puml`) avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+   `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
+   → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. Les tâches
+    indépendantes : **sous-agents** (2–4), sans toucher `en-cours`/`roadmap`/`AGENTS` ; ils
+    rendent un **diff**. **État** : une session écrit `en-cours` à la fois ; aucun fait
+    sans sa ligne (hook `verifie_etat_a_jour.py`). Git : `git add` explicite. La clôture met `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **GPU : Drave d'abord, l'agent local en priorité basse.** Un `llama.cpp` **désigné** peut
+    servir l'**agent** ; un run lourd de Drave le **préempte** (`serve.sh stop`). Les
+    **professeurs** restent à l'API ; **réseau local seulement** (clé + firewall).
+    Garde-fous : `hauru-gpu-guard` (allowlist), `porte-ressources`. → [`ressources.md`](docs/methode/ressources.md)
+
+12. **Deux usages de DeepSeek, deux coûts** : **DSH (l'agent)** est un client API, **au plein
+    tarif la nuit** ; le **professeur** (`tools/llm/`) l'autre. **Remisée 11:30 → 19:30** :
+    les **tokens** — penser, écrire les scripts, **préparer la nuit** ; **pleine
+    19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
+    **l'agent au minimum** (lancer, vérifier, noter). **Deux files** ; pas de tâche
+    coûteuse en pleine. `tools/cout_api.py`. →
+    [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
+
+## 3. Routage : lire le document de sa tâche, pas les autres
+
+| si la tâche est… | lire |
+|---|---|
+| comprendre la **vision** (les flots, les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
+| la **roadmap** (A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la lecture rapide** et son backlog | [`docs/theorie/lecture-rapide.md`](docs/theorie/lecture-rapide.md) · [`docs/pilotage/backlog/index.md`](docs/pilotage/backlog/index.md) |
+| comprendre la mission et les priorités | [`docs/methode/mission.md`](docs/methode/mission.md) |
+| écrire un résultat (fiche, JSON, commit, journal) | [`docs/methode/resultats.md`](docs/methode/resultats.md) |
+| ranger un fichier, revue de documentation, synthèse | [`docs/methode/rangement.md`](docs/methode/rangement.md) |
+| **charger le contexte** | [`docs/methode/contexte.md`](docs/methode/contexte.md) |
+| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+| **rapporter à l'humain, un round** | [`docs/methode/relations-humaines.md`](docs/methode/relations-humaines.md) |
+| **dessiner un schéma** | [`docs/methode/illustrations.md`](docs/methode/illustrations.md) |
+| lancer ou lire les portes | [`docs/methode/portes.md`](docs/methode/portes.md) |
+| étudier Panini/Nipada, la généalogie | [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md) |
+| concevoir un test d'entrée/sortie, corriger | [`docs/methode/miroir.md`](docs/methode/miroir.md) |
+| planifier une campagne, le matériel | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+| **le protocole sémantique** (rejouer, convergence, sens → texte, raisonnement gelé) | [`docs/theorie/protocole-semantique.md`](docs/theorie/protocole-semantique.md) |
+| **l'état courant** (synthèse + chantiers + questions) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
+| le **vocabulaire** (couche vs étage, termes du dépôt) | [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md) |
+| **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
+| la carte de la documentation | [`docs/README.md`](docs/README.md) |
+
+> **Chargement facultatif.** Les documents de cette table, `en-cours`, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le fichier de tâche suffit. Charger « pour être
+> complet » coûte et périme.
+
+> **Le contexte est un budget.** Par défaut : `AGENTS.md` + `en-cours` + **un** document de tâche
+> ([`docs/methode/contexte.md`](docs/methode/contexte.md) ; vérifier `tools/taille_documents.py`).
+
+## 4. Le minimum avant de conclure
+
+- l'état est à jour dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) (synthèse, chantiers, questions en attente) ;
+- la **roadmap** est à jour : le chantier fini y est marqué, le suivant est désigné ;
+- la fiche est dans `reports/`, le récit dans `journal/`, le commit porte le chiffre ;
+- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+- la revue de documentation passe, et les liens résolvent.
+- le budget de contexte est vérifié : `python3 tools/taille_documents.py`.
+- l'état est court et reprenable : `tools/verifie_en_cours.py` ; journal : `tools/verifie_journal.py`.
+- les schémas sont des SVG valides et référencés : `tools/verifier_schemas.py`.
+
+</system-reminder>
+
+### 🤖 Assistant
+
+⏵ Moteur d'abord : `liste-h` dans DRVM (format, décodeur, refus explicite du Rust)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"quant\\|dtype\\|nbytes\\|shape\" drave-core/src/drvm.rs | sed -n 1,40p", "description": "Inspect Rust DRVM tensor reading"}`
+
+  ```
+264:    pub nbytes: u64,
+265:    pub dtype: String,
+266:    pub shape: Vec<u64>,
+497:            let nbytes = x.get("nbytes").and_then(Json::as_u64).ok_or_else(|| ErreurDrvm("tenseur sans nbytes".into()))?;
+498:            let dtype = x.get("dtype").and_then(Json::as_str).unwrap_or("f32");
+499:            let shape: Vec<u64> = x.get("shape").and_then(Json::as_array)
+502:            if nbytes == 0 || offset % ALIGNEMENT as u64 != 0 {
+505:            if poff + offset as usize + nbytes as usize > b.len() {
+509:                                    offset, nbytes, dtype: dtype.to_string(), shape });
+519:        Some(&self.data[a..a + t.nbytes as usize])
+541:            r#"{{"format":"DRVM","version":0,"model":{{"name":"t"}},"graph":{graphe},"tensors":[{{"name":"b0.w","bloc":"b0","dtype":"f32","shape":[1],"offset":0,"nbytes":4,"quant":null,"sparsity":0.0}}],"execution":{{"activation":"DRVF","placement":"local"}}}}"#
+587:        std::fs::write(&d, fichier(VERSION, "quantum")).unwrap();
+728:            let shape = self.manifeste.get("tensors").and_then(Json::as_array)
+730:                .and_then(|x| x.get("shape")).and_then(Json::as_array)
+731:                .ok_or_else(|| ErreurDrvm(for
+… [414 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"fn tenseur\\|pub fn tensor\\|pub fn dequant\\|fn octets\" drave-core/src/drvm.rs | head -10 && sed -n '/pub fn tenseur/,/^    }/p' drave-core/src/drvm.rs | head -30", "description": "Read Rust tensor accessor"}`
+
+  ```
+516:    pub fn tenseur(&self, name: &str) -> Option<&[u8]> {
+    pub fn tenseur(&self, name: &str) -> Option<&[u8]> {
+        let t = self.tenseurs.iter().find(|t| t.name == name)?;
+        let a = self.payload_offset + t.offset as usize;
+        Some(&self.data[a..a + t.nbytes as usize])
+    }
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rn \"f32::from_le_bytes\\|dtype == \\|dtype.as_str\\|quant\" drave-core/src/native.rs drave-core/src/model.rs 2>/dev/null | head -20", "description": "Find where tensors become f32"}`
+
+  ```
+drave-core/src/native.rs:104:                v.push(f32::from_le_bytes(c.try_into().unwrap()));
+drave-core/src/model.rs:6://! moteur d'événements (`Pool`). Les activations sont quantifiées en int8 à la
+drave-core/src/model.rs:74:/// trompeuse : on cherche le tenseur manquant dans un GGUF de 216 Go au lieu de
+drave-core/src/model.rs:115:    // K3 est un instrument de vérification qui déquantifie les experts en f32
+drave-core/src/model.rs:124:déquantifie les experts en f32 — il sert à VÉRIFIER, pas encore à faire tourner le modèle");
+drave-core/src/model.rs:200:    // **Le mélange de tête manquant de V4.1** : ce n'est PAS un manque, c'est
+drave-core/src/model.rs:655:/// **déquantifiés** (échelle × int8), donc le produit donne la même arithmétique que le noyau
+drave-core/src/model.rs:809:        // Super-blocs de 256 poids SANS noyau dédié : déquantification puis
+drave-core/src/model.rs:812:        _ if crate::list::sans_noyau(t) => Some(Source::Dequant(t)),
+drave-core/src/model.rs:883:                eprintln!("[moe] couche {l} : « {nom} » de type {} — format sans noyau ni déquantification", crate::gguf::Gguf::nom_type(t.ttype));
+drave-core/src/model.rs:938:    let routeur = g.dequan
+… [878 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 80,130p drave-core/src/native.rs", "description": "Read Rust native tensor conversion"}`
+
+  ```
+routes: Vec<RouteExec>,
+    // N3.3c — compteurs de sparsité réelle, remis à zéro à chaque chargement.
+    appels_ffn: AtomicUsize,
+    experts_actifs: AtomicUsize,
+    canaux_actifs: AtomicUsize,
+}
+
+impl Native {
+    pub fn open(d: &Drvm) -> Result<Self, ErreurDrvm> {
+        let arch = d.manifeste.get("model").and_then(|m| m.get("architecture"))
+            .ok_or_else(|| ErreurDrvm("model.architecture absent : DRVM non natif".into()))?;
+        let mut cfg = Cfg {
+            vocab: u(arch, "vocab")?, d: u(arch, "d_model")?, n_blocks: u(arch, "n_blocks")?,
+            n_heads: u(arch, "n_heads")?, expert_hidden: u(arch, "expert_hidden")?,
+            n_experts: u(arch, "n_experts")?, top_k: u(arch, "top_k")?,
+            kwta: champ(arch, "kwta").ok().and_then(Json::as_f64).unwrap_or(0.25),
+            window: u(arch, "window")?, thought_steps: u(arch, "thought_steps")?,
+            max_pos: 0,
+        };
+        let mut poids = HashMap::new();
+        for t in &d.tenseurs {
+            let b = d.tenseur(&t.name).ok_or_else(|| ErreurDrvm(format!("tenseur absent : {}", t.name)))?;
+            let mut v = Vec::with_capacity(b.len() / 4);
+            for c in b.chunks_exact(4) {
+  
+… [1505 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 255,280p drave-core/src/drvm.rs && sed -n 490,515p drave-core/src/drvm.rs", "description": "Read Rust Tenseur struct and parsing"}`
+
+  ```
+/// d'au plus cette valeur (max |Δ| sur les logits).
+    pub tolerance: f64,
+}
+
+#[derive(Debug, Clone)]
+pub struct Tenseur {
+    pub name: String,
+    pub bloc: String,
+    pub offset: u64,
+    pub nbytes: u64,
+    pub dtype: String,
+    pub shape: Vec<u64>,
+}
+
+#[derive(Debug, Clone)]
+pub struct Drvm {
+    pub manifeste: Json,
+    pub blocs: Vec<Bloc>,
+    pub routes: Vec<Route>,
+    pub tenseurs: Vec<Tenseur>,
+    payload_offset: usize,
+    data: Vec<u8>,
+}
+
+#[derive(Debug)]
+pub struct ErreurDrvm(pub String);
+        let mut tenseurs = Vec::new();
+        let arr = manifeste.get("tensors").and_then(Json::as_array)
+            .ok_or_else(|| ErreurDrvm("section tensors absente".into()))?;
+        for x in arr {
+            let name = x.get("name").and_then(Json::as_str).ok_or_else(|| ErreurDrvm("tenseur sans nom".into()))?;
+            let bloc = x.get("bloc").and_then(Json::as_str).ok_or_else(|| ErreurDrvm("tenseur sans bloc".into()))?;
+            let offset = x.get("offset").and_then(Json::as_u64).ok_or_else(|| ErreurDrvm("tenseur sans offset".into()))?;
+            let nbytes = x.get("nbytes").and_then(Json::as_u64).ok_or_else(|| ErreurDrvm("tenseur sans nbytes".into()))?;
+    
+… [1031 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -la drave-core/target/release/drave drave-core/target/debug/drave 2>/dev/null; grep -rn \"Tenseur {\" drave-core/src/*.rs | head", "description": "Check Rust binary and Tenseur literals"}`
+
+  ```
+-rwxr-xr-x. 2 stephane stephane 36686080 18 nov 10:26 drave-core/target/debug/drave
+-rwxr-xr-x. 2 stephane stephane  3246352 19 nov 16:42 drave-core/target/release/drave
+drave-core/src/drvm.rs:260:pub struct Tenseur {
+drave-core/src/drvm.rs:508:            tenseurs.push(Tenseur { name: name.to_string(), bloc: bloc.to_string(),
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat >> tools/codec_listes.py <<'PYEOF'\n\n\n# --------------------------------------------------------------------------- #\n# 5. Le format de matrice « liste-h » (v0) — le support ENTRE dans le conteneur\n# ------------------------- … [6933 caractères tronqués]`
+
+  ```
+syntax ok
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/codec_listes.py\"); s=p.read_text()\n# 1) extraire l'assignation canonique en fonction réutilisable\ns = s.replace('''@dataclass\nclass CodeHuffman:''',\n'''def codes_canoniqu … [2156 caractères tronqués]`
+
+  ```
+ok
+    sans_hub_gain                              0.0000
+    kraft_1_1_1                                1.5000
+    plancher_10_3                              6.9069
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport sys, numpy as np\nsys.path.insert(0,'.')\nfrom tools.codec_listes import encoder_matrice, decoder_matrice\nrng=np.random.default_rng(0)\n\ndef essai(w, axe, nom, densite=0.0):\n    b=encoder_mat … [1462 caractères tronqués]`
+
+  ```
+hubs lignes                  axe 0 · octets     6407 · f32    131072 · support FAUX · err 0.0142 (1 LSB 0.0297)
+uniforme lignes              axe 0 · octets     7211 · f32    131072 · support FAUX · err 0.0136 (1 LSB 0.0283)
+uniforme colonnes            axe 1 · octets     7211 · f32    131072 · support FAUX · err 0.0136 (1 LSB 0.0283)
+vide                         axe 0 · octets      101 · f32      2048 · support OK · err 0.0000 (1 LSB 0.0000)
+une ligne pleine             axe 0 · octets      238 · f32      2048 · support FAUX · err 0.0110 (1 LSB 0.0232)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/codec_listes.py\"); s=p.read_text()\ns = s.replace('''        echelles[i] = np.float32(s)\n        valeurs.append(np.clip(np.rint(v / s), -127, 127).astype(np.int8))''',\n'''  … [2096 caractères tronqués]`
+
+  ```
+ok
+hubs                   axe 0 ·    6407 o (f32   131072) · support OK · err 0.0195 vs LSB 0.0297
+uniforme               axe 0 ·    7211 o (f32   131072) · support OK · err 0.0250 vs LSB 0.0283
+uniforme colonnes      axe 1 ·    7211 o (f32   131072) · support OK · err 0.0250 vs LSB 0.0283
+vide                   axe 0 ·     101 o (f32     2048) · support OK · err 0.0000 vs LSB 0.0000
+ligne pleine           axe 0 ·     238 o (f32     2048) · support OK · err 0.0150 vs LSB 0.0232
+valeur minuscule       axe 0 ·     168 o (f32     2048) · support OK · err 0.0000 vs LSB 0.0000
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/native_model.py\"); s=p.read_text()\nold = '''def exporter_drvm(modele: NativeModel, chemin: str, placement: str = \"local\",\n                  impl: str = \"defaut\", tolera … [3403 caractères tronqués]`
+
+  ```
+ok
+syntax ok
+e9b4b58daa0c 9
+  ```
+
+- **write** `{"content": "#!/usr/bin/env python3\n\"\"\"drvm_listes.py — écrire un DRVM dont le FFN est en LISTES (`liste-h`).\n\nPOURQUOI. `reports/rapport-listes-modele-natif.md` a mesuré ce que coûte le FFN d'un natif\nrangé en listes (0,571 b/poids de support + signes à 10 %) et `reports/rapport-listes-huffm … [5119 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/drvm_listes.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/drvm_listes.py\"); s=p.read_text()\ns = s.replace('''            bloc = encoder_matrice(w, axe=_axe(nom), densite=densite, seuil_hub=seuil_hub)\n            nnz = int(np.count … [2557 caractères tronqués]`
+
+  ```
+ok
+ok
+syntax ok
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport sys, torch, numpy as np\nsys.path.insert(0,'.')\nfrom tools.native_model import NativeModel, NativeConfig, exporter_drvm\nfrom tools.drvm_listes import ecrire\nfrom tools.drvm_infere import char … [1277 caractères tronqués]`
+
+  ```
+{
+ "octets": 421724,
+ "octets_f32": 692016,
+ "rapport_ffn": 18.57,
+ "densite": 0.1
+}
+f32 700252 lh 421724 FFN x 18.57
+tenses 51 51 mêmes clés True
+FFN gate max |Δ| entre f32 et liste-h : 0.13305781781673431
+support identique ? False
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 20, in <module>
+TypeError: logits() missing 1 required positional argument: 'ids'
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"^def logits\\|^def greedy\\|def logits(\" tools/drvm_infere.py && sed -n '/^def logits/,/^def /p' tools/drvm_infere.py | head -12", "description": "Check logits signature"}`
+
+  ```
+158:def logits(t: dict, cfg: dict, ids: list[int], pos_debut: int = 0,
+174:def greedy(t: dict, cfg: dict, prompt: str, n: int, fenetre: int,
+def logits(t: dict, cfg: dict, ids: list[int], pos_debut: int = 0,
+           impls: list[str] | None = None) -> np.ndarray:
+    n = len(ids)
+    x = t["embed.weight"][ids] + t["pos.weight"][pos_debut:pos_debut + n]
+    for i in range(cfg["n_blocks"]):
+        x = _bloc(x, t, cfg, i, impls[i] if impls else "defaut")
+        if i == cfg["n_blocks"] // 2 - 1:
+            x = x + _linear(x, t["bridge.weight"], t["bridge.bias"])
+    # la pensée : `tanh(thought(x) + thought_in(h0))`, h0 = la sortie des blocs
+    h0 = x.copy()
+    for _ in range(cfg["thought_steps"]):
+        x = np.tanh(_linear(x, t["thought.weight"], t["thought.bias"])
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport sys, torch, numpy as np, torch.nn.functional as F\nsys.path.insert(0,'.')\nfrom tools.native_model import NativeModel, NativeConfig, exporter_drvm\nfrom tools.drvm_listes import ecrire\nfrom too … [2062 caractères tronqués]`
+
+  ```
+{
+ "octets": 421724,
+ "octets_f32": 692016,
+ "rapport_ffn": 18.57,
+ "densite": 0.1
+}
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 13, in <module>
+AttributeError: 'Tensor' object has no attribute 'copy'. Did you mean: 'copy_'?
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport sys, torch, numpy as np\nsys.path.insert(0,'.')\nfrom tools.native_model import NativeModel, NativeConfig, exporter_drvm\nfrom tools.drvm_listes import ecrire\nfrom tools.drvm_infere import char … [1849 caractères tronqués]`
+
+  ```
+{
+ "octets": 421724,
+ "octets_f32": 692016,
+ "rapport_ffn": 18.57,
+ "densite": 0.1
+}
+support liste-h == top-k ? False
+valeurs max|Δ| vs top-k : 0.13290271162986755
+logits numpy f32 vs liste-h : max|Δ| 0.1454
+logits liste-h (numpy) vs torch top-k : max|Δ| 2.257517
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport sys, torch, numpy as np\nsys.path.insert(0,'.')\nfrom tools.native_model import NativeModel, NativeConfig, exporter_drvm\nfrom tools.drvm_listes import ecrire\nfrom tools.drvm_infere import char … [1428 caractères tronqués]`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+TypeError: ecrire() missing 1 required positional argument: 'seuil_hub'
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport sys, torch, numpy as np\nsys.path.insert(0,'.')\nfrom tools.native_model import NativeModel, NativeConfig, exporter_drvm\nfrom tools.drvm_listes import ecrire\nfrom tools.drvm_infere import char … [1370 caractères tronqués]`
+
+  ```
+{
+ "octets": 421724,
+ "octets_f32": 692016,
+ "rapport_ffn": 18.57,
+ "densite": 0.1
+}
+PARITÉ f32 : numpy vs torch max|Δ| 2.240244
+blocks.0.ffn.gate.weight nnz ref 1248 nnz lh 1248 ∩ 1248
+blocks.0.ffn.down.weight nnz ref 1248 nnz lh 1248 ∩ 1248
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '/^def _bloc/,/^def logits/p' tools/drvm_infere.py | head -70", "description": "Read numpy block implementation"}`
+
+  ```
+def _bloc(x: np.ndarray, t: dict, cfg: dict, i: int,
+          impl: str = "defaut") -> np.ndarray:
+    p = f"blocks.{i}"
+    h = _ln(x, t[p + ".ln1.weight"], t[p + ".ln1.bias"])
+    qkv = _linear(h, t[p + ".qkv.weight"], t[p + ".qkv.bias"], impl)
+    q, k, v = np.split(qkv, 3, axis=-1)
+    n, d = x.shape
+    nh = cfg["n_heads"]
+    dh = d // nh
+    q = q.reshape(n, nh, dh)
+    k = k.reshape(n, nh, dh)
+    v = v.reshape(n, nh, dh)
+    scores = np.einsum("ihd,jhd->hij", q, k) / np.sqrt(F32(dh))
+    # causal + fenêtre : celle du modèle, ou la fenêtre courte du profil `court`.
+    fen = max(1, cfg["window"] // 4) if impl == "court" else cfg["window"]
+    pos = np.arange(n)
+    masque = (pos[:, None] >= pos[None, :]) & ((pos[:, None] - pos[None, :]) < fen)
+    scores = np.where(masque[None, :, :], scores, -np.inf)
+    scores = scores - scores.max(-1, keepdims=True)
+    probs = np.exp(scores)
+    probs = probs / probs.sum(-1, keepdims=True)
+    y = np.einsum("hij,jhd->ihd", probs, v).reshape(n, d)
+    x = x + _linear(y, t[p + ".out.weight"], t[p + ".out.bias"], impl)
+    return x + _ffn(_ln(x, t[p + ".ln2.weight"], t[p + ".ln2.bias"]), t, cfg,
+                    p + ".ffn", impl)
+
+
+def
+… [63 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '/^def _ffn/,/^def _bloc/p' tools/drvm_infere.py", "description": "Read numpy FFN"}`
+
+  ```
+def _ffn(x: np.ndarray, t: dict, cfg: dict, prefix: str,
+         impl: str = "defaut") -> np.ndarray:
+    router = _linear(x, t[prefix + ".router.weight"], t[prefix + ".router.bias"], impl)
+    idx = np.argsort(-router, axis=-1)[..., : cfg["top_k"]]
+    poids = np.take_along_axis(router, idx, -1)
+    poids = np.exp(poids - poids.max(-1, keepdims=True))
+    poids = poids / poids.sum(-1, keepdims=True)
+    g = _linear(x, t[prefix + ".gate.weight"], t[prefix + ".gate.bias"], impl)
+    u = _linear(x, t[prefix + ".up.weight"], t[prefix + ".up.bias"], impl)
+    h = _silu(g) * u
+    ne, eh = cfg["n_experts"], cfg["expert_hidden"]
+    h = h.reshape(h.shape[0], ne, eh)
+    k = max(1, int(eh * cfg["kwta"]))
+    seuil = -np.partition(-h, k - 1, axis=-1)[..., k - 1:k]
+    h = np.where(h >= seuil, h, 0.0)
+    masque = np.zeros((h.shape[0], ne), dtype=bool)
+    np.put_along_axis(masque, idx, True, axis=-1)
+    h = h * masque[:, :, None]
+    return _linear(h.reshape(h.shape[0], ne * eh), t[prefix + ".down.weight"],
+                   t[prefix + ".down.bias"], impl)
+
+
+def _bloc(x: np.ndarray, t: dict, cfg: dict, i: int,
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport sys, torch, numpy as np\nsys.path.insert(0,'.')\nfrom tools.native_model import NativeModel, NativeConfig, exporter_drvm\nfrom tools.drvm_infere import charger, _bloc, _ln\ntorch.manual_seed(0)\ … [684 caractères tronqués]`
+
+  ```
+embed+pos max|Δ| 0.000e+00
+bloc 0 max|Δ| 4.768e-07
+bloc 1 max|Δ| 4.768e-07
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport sys, torch, numpy as np\nsys.path.insert(0,'.')\nfrom tools.native_model import NativeModel, NativeConfig, exporter_drvm\nfrom tools.drvm_infere import charger, _bloc, _linear\ntorch.manual_seed … [1420 caractères tronqués]`
+
+  ```
+après bloc 0 (+pont) max|Δ| 1.379e-01
+après bloc 1 (+pont) max|Δ| 1.980e-01
+pont seul max|Δ| 9.537e-07
+pensée max|Δ| 1.436e+00
+[stderr]
+<stdin>:15: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport sys, torch, numpy as np\nsys.path.insert(0,'.')\nfrom tools.native_model import NativeModel, NativeConfig, exporter_drvm\nfrom tools.drvm_infere import charger, _bloc, _linear\ntorch.manual_seed … [1318 caractères tronqués]`
+
+  ```
+logits torch vs numpy max|Δ| 2.384e-07
+premiers [ 0.0134013  -0.15708905 -0.12451662 -0.2672636 ] [ 0.01340129 -0.15708897 -0.12451665 -0.2672636 ]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 158,178p tools/drvm_infere.py", "description": "Read logits function"}`
+
+  ```
+def logits(t: dict, cfg: dict, ids: list[int], pos_debut: int = 0,
+           impls: list[str] | None = None) -> np.ndarray:
+    n = len(ids)
+    x = t["embed.weight"][ids] + t["pos.weight"][pos_debut:pos_debut + n]
+    for i in range(cfg["n_blocks"]):
+        x = _bloc(x, t, cfg, i, impls[i] if impls else "defaut")
+        if i == cfg["n_blocks"] // 2 - 1:
+            x = x + _linear(x, t["bridge.weight"], t["bridge.bias"])
+    # la pensée : `tanh(thought(x) + thought_in(h0))`, h0 = la sortie des blocs
+    h0 = x.copy()
+    for _ in range(cfg["thought_steps"]):
+        x = np.tanh(_linear(x, t["thought.weight"], t["thought.bias"])
+                    + _linear(h0, t["thought_in.weight"], t["thought_in.bias"]))
+    return _linear(x, t["head_byte.weight"], t["head_byte.bias"])
+
+
+def greedy(t: dict, cfg: dict, prompt: str, n: int, fenetre: int,
+           impls: list[str] | None = None) -> str:
+    ids = list(prompt.encode("utf-8")) or [32]
+    for _ in range(n):
+        contexte = ids[-fenetre:]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rn \"target/release/drave\" tools/porte-*.sh | head -5 && grep -n \"drvm\" drave-core/src/main.rs | head -20", "description": "Find Rust binary invocation"}`
+
+  ```
+tools/porte-adaptateur-sortie.sh:21:D=${D:-./drave-core/target/release/drave}
+tools/porte-budget.sh:17:D=${D:-./drave-core/target/release/drave}
+tools/porte-bus.sh:12:D=${D:-./drave-core/target/release/drave}
+tools/porte-bus-socket.sh:27:D=${D:-./drave-core/target/release/drave}
+tools/porte-c4-retard.sh:20:D=${D:-./drave-core/target/release/drave}
+73:mod drvm;
+122:        eprintln!("       drave --drvm-inspect MODELE.drvm  en-tête, graphe et tenseurs DRVM");
+175:    if args[1] == "--drvm-serve" {
+181:    if args[1] == "--drvm-native-ppl" {
+189:        let d = drvm::Drvm::open(&f).expect("DRVM");
+195:    if args[1] == "--drvm-generate-full" {
+199:        let d = drvm::Drvm::open(&f).expect("DRVM");
+203:        eprintln!("[drvm-generate-full] {} octets en {:?}", b.len(), t.elapsed());
+207:    if args[1] == "--drvm-generate" {
+208:        let f = match args.get(2) { Some(f) => f.clone(), None => { eprintln!("--drvm-generate attend un DRVM"); std::process::exit(2); } };
+211:        let d = match drvm::Drvm::open(&f) { Ok(d)=>d, Err(e)=>{eprintln!("{e}"); std::process::exit(3);} };
+215:        eprintln!("[drvm-generate] {} octets en {:?}", b.len(), t.elapsed());
+219:    if args[1] == "-
+… [481 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"drave-core/src/drvm.rs\"); s=p.read_text()\ns=s.replace('''pub struct Tenseur {\n    pub name: String,\n    pub bloc: String,\n    pub offset: u64,\n    pub nbytes: u64,\n    pub dt … [2298 caractères tronqués]`
+
+  ```
+drvm.rs ok
+native.rs ok
+drave-core/src/drvm.rs:514:            tenseurs.push(Tenseur { name: name.to_string(), bloc: bloc.to_string(),
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core && which cargo && timeout 600 cargo build --release 2>&1 | tail -6", "description": "Rebuild Rust engine"}`
+
+  ```
+/home/stephane/.cargo/bin/cargo
+[still running after 60000ms; moved to background job bash-212]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-212", "timeout_ms": 600000, "wait": true}`
+
+  ```
+|         ^^^^^^^^^^^^ help: use shorthand field pattern: `mut ids`
+     |
+     = note: `#[warn(non_shorthand_field_patterns)]` on by default
+
+warning: `drave-core` (bin "drave") generated 71 warnings (run `cargo fix --bin "drave" -p drave-core` to apply 30 suggestions)
+    Finished `release` profile [optimized] target(s) in 1m 06s
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 181,200p drave-core/src/main.rs && ./drave-core/target/release/drave --drvm-generate /tmp/p-lh.drvm 2>&1 | tail -3; echo \"code=$?\"; ./drave-core/target/release/drave --drvm-generate /tmp/p.drvm 2>&1 | tail -2; echo \"code_f3 … [55 caractères tronqués]`
+
+  ```
+if args[1] == "--drvm-native-ppl" {
+        let f = args.get(2).cloned().unwrap_or_default();
+        let mut texte = args.get(3).cloned().unwrap_or_else(|| "La France est un pays de la couche".into());
+        if let Some(f) = texte.strip_prefix('@') {
+            texte = std::fs::read_to_string(f).expect("fichier de texte illisible");
+        }
+        let limite: usize = args.get(4).and_then(|x| x.parse().ok()).unwrap_or(1024);
+        texte = texte.chars().take(limite).collect();
+        let d = drvm::Drvm::open(&f).expect("DRVM");
+        let nat = native::Native::open(&d).expect("natif");
+        let (p, n) = nat.perplexite(texte.as_bytes());
+        println!("PPL native {:.4} sur {} octets notés", p, n);
+        return;
+    }
+    if args[1] == "--drvm-generate-full" {
+        let f = args.get(2).cloned().unwrap_or_default();
+        let prompt = args.get(3).cloned().unwrap_or_else(|| "La France est un pays".into());
+        let n: usize = args.get(4).and_then(|x| x.parse().ok()).unwrap_or(32);
+        let d = drvm::Drvm::open(&f).expect("DRVM");
+        let nat = native::Native::open(&d).expect("natif");
+DRVM invalide : quant non exécutée par le moteur natif : liste-h (tense
+… [138 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"DRVM invalide\" drave-core/src/main.rs | head -5 && sed -n 219,232p drave-core/src/main.rs", "description": "Find refusal branch exit code"}`
+
+  ```
+if args[1] == "--drvm-sparsite" {
+        let f = args.get(2).cloned().unwrap_or_default();
+        let prompt = args.get(3).cloned().unwrap_or_else(|| "abc".into());
+        let d = drvm::Drvm::open(&f).expect("DRVM");
+        let n = native::Native::open(&d).expect("natif");
+        let ids: Vec<u32> = prompt.bytes().map(|b| b as u32).collect();
+        n.forward(&ids);
+        let (a, e, c) = n.sparsite();
+        println!("appels_ffn {a} experts_actifs {e} canaux_actifs {c}");
+        return;
+    }
+    if args[1] == "--drvm-generate-hex" {
+        let f = args.get(2).cloned().unwrap_or_default();
+        let prompt = args.get(3).cloned().unwrap_or_else(|| "abc".into());
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rn \"invalide\" drave-core/src/*.rs | head -8 && grep -n \"drvm.generate\\|fn generate\" drave-core/src/*.rs | head", "description": "Locate the refusal message"}`
+
+  ```
+drave-core/src/drvm.rs:141:                return Err(ErreurDrvm(format!("thought.steps invalide : {pas}")));
+drave-core/src/drvm.rs:194:            return Err(ErreurDrvm(format!("si.seuil invalide : {seuil} (route {id})")));
+drave-core/src/drvm.rs:288:        write!(f, "DRVM invalide : {}", self.0)
+drave-core/src/drvm.rs:379:                                .map_err(|_| ErreurDrvm("\\u invalide".into()))?;
+drave-core/src/drvm.rs:380:                            let n = u32::from_str_radix(h, 16).map_err(|_| ErreurDrvm("\\u invalide".into()))?;
+drave-core/src/drvm.rs:391:                        .map_err(|_| ErreurDrvm("UTF-8 invalide".into()))?;
+drave-core/src/drvm.rs:402:        let s = std::str::from_utf8(&self.b[start..self.i]).map_err(|_| ErreurDrvm("nombre invalide".into()))?;
+drave-core/src/drvm.rs:403:        let n = s.parse::<f64>().map_err(|_| ErreurDrvm(format!("nombre invalide : {s}")))?;
+drave-core/src/main.rs:195:    if args[1] == "--drvm-generate-full" {
+drave-core/src/main.rs:203:        eprintln!("[drvm-generate-full] {} octets en {:?}", b.len(), t.elapsed());
+drave-core/src/main.rs:207:    if args[1] == "--drvm-generate" {
+drave-core/src/main.rs:208:        let f = m
+… [478 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 207,219p drave-core/src/main.rs && grep -rn \"fn main\\|process::exit\" drave-core/src/main.rs | tail -5", "description": "Read drvm-generate branch"}`
+
+  ```
+if args[1] == "--drvm-generate" {
+        let f = match args.get(2) { Some(f) => f.clone(), None => { eprintln!("--drvm-generate attend un DRVM"); std::process::exit(2); } };
+        let prompt = args.get(3).cloned().unwrap_or_else(|| "La France est un pays".into());
+        let n: usize = args.get(4).and_then(|x| x.parse().ok()).unwrap_or(32);
+        let d = match drvm::Drvm::open(&f) { Ok(d)=>d, Err(e)=>{eprintln!("{e}"); std::process::exit(3);} };
+        let nat = match native::Native::open(&d) { Ok(n)=>n, Err(e)=>{eprintln!("{e}"); std::process::exit(3);} };
+        let t = std::time::Instant::now();
+        let b = nat.generer(prompt.as_bytes(), n);
+        eprintln!("[drvm-generate] {} octets en {:?}", b.len(), t.elapsed());
+        print!("{}", String::from_utf8_lossy(&b));
+        return;
+    }
+    if args[1] == "--drvm-sparsite" {
+7496:                                      std::process::exit(2) });
+7513:        std::process::exit(2);
+7707:                Err(e) => { eprintln!("  {e}"); std::process::exit(2); }
+7709:            Err(e) => { eprintln!("  épisodique : écriture de {f} impossible : {e}"); std::process::exit(2); }
+7909:                        eprintln!("indice 
+… [62 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rln \"gpu-env\\|python3\" tools/porte-n3-*.sh | head -3 && grep -n \"PY\\|python\" tools/porte-n3-generation.sh | head -5", "description": "Check how gates invoke python"}`
+
+  ```
+tools/porte-n3-cache.sh
+tools/porte-n3-composition.sh
+tools/porte-n3-court.sh
+8:PY=${PY:-/home/stephane/gpu-env/bin/python}
+12:"$PY" -c "import torch" 2>/dev/null || { echo "  ❌ $PY n'a pas torch"; exit 2; }
+15:"$PY" - "$T/m.drvm" <<'PY' || exit 2
+25:PY
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ./drave-core/target/release/drave --drvm-generate /tmp/p-lh.drvm >/dev/null 2>/tmp/err.txt; echo \"code=$?\"; cat /tmp/err.txt", "description": "Verify Rust exit code"}`
+
+  ```
+code=3
+DRVM invalide : quant non exécutée par le moteur natif : liste-h (tenseur blocks.0.ffn.down.weight)
+  ```
+
+- **write** `{"content": "#!/bin/bash\n# porte-drvm-listes.sh — le payload `liste-h` est décodable par le moteur numpy, REFUSÉ par le Rust.\n#\n# POURQUOI CETTE PORTE EXISTE. Le 23/11, le format `liste-h` entre dans DRVM : les trois\n# matrices FFN sont rangées en préfixe partagé + écarts entropiques + valeurs i … [5623 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-drvm-listes.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && chmod +x tools/porte-drvm-listes.sh && timeout 300 bash tools/porte-drvm-listes.sh 2>&1 | tail -14; echo \"exit=$?\"", "description": "Run the new DRVM list gate"}`
+
+  ```
+=== 1. le codec : support exact, valeurs à un demi-LSB ===
+Traceback (most recent call last):
+  File "<stdin>", line 18, in <module>
+AssertionError: valeur au-delà d'un demi-LSB
+exit=0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/porte-drvm-listes.sh\"); s=p.read_text()\ns=s.replace('''    ech = np.abs(w).max() / 127.0\n    assert np.abs(d - w).max() <= ech * 0.51, \"valeur au-delà d'un demi-LSB\"''',\ … [571 caractères tronqués]`
+
+  ```
+ok
+=== 1. le codec : support exact, valeurs à un demi-LSB ===
+  codec : OK (support exact, demi-LSB)
+=== 2. le moteur numpy : support == top-k, logits == référence ===
+{
+ "octets": 431324,
+ "octets_f32": 692016,
+ "rapport_ffn": 11.61,
+ "densite": 0.2
+}
+Traceback (most recent call last):
+  File "<stdin>", line 37, in <module>
+AssertionError: support liste-h != top-k
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport sys, torch, numpy as np\nsys.path.insert(0,'.')\nfrom tools.native_model import NativeModel, NativeConfig, exporter_drvm\nfrom tools.drvm_listes import ecrire\nfrom tools.drvm_infere import char … [1182 caractères tronqués]`
+
+  ```
+{
+ "octets": 431324,
+ "octets_f32": 692016,
+ "rapport_ffn": 11.61,
+ "densite": 0.2
+}
+nnz ref 2448 nnz lh 2448
+diffs 0 []
+encode direct == top-k ? True 2448
+0 [np.int64(1), np.int64(9), np.int64(12), np.int64(23), np.int64(24), np.int64(25)] [np.int64(1), np.int64(9), np.int64(12), np.int64(23), np.int64(24), np.int64(25)] [np.int64(1), np.int64(9), np.int64(12), np.int64(23), np.int64(24), np.int64(25)]
+1 [np.int64(0), np.int64(4), np.int64(13), np.int64(23), np.int64(30), np.int64(41)] [np.int64(0), np.int64(4), np.int64(13), np.int64(23), np.int64(30), np.int64(41)] [np.int64(0), np.int64(4), np.int64(13), np.int64(23), np.int64(30), np.int64(41)]
+2 [np.int64(5), np.int64(9), np.int64(10), np.int64(12), np.int64(22), np.int64(24)] [np.int64(5), np.int64(9), np.int64(10), np.int64(12), np.int64(22), np.int64(24)] [np.int64(5), np.int64(9), np.int64(10), np.int64(12), np.int64(22), np.int64(24)]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport sys, torch, numpy as np\nsys.path.insert(0,'.')\nfrom tools.native_model import NativeModel, NativeConfig\nfrom tools.drvm_listes import ecrire\nfrom tools.drvm_infere import charger\ntorch.manu … [1094 caractères tronqués]`
+
+  ```
+{
+ "octets": 431324,
+ "octets_f32": 692016,
+ "rapport_ffn": 11.61,
+ "densite": 0.2
+}
+blocks.0.ffn.router.weight          axe 0 shape (2, 48) k 10 ref 20 lh 96 égal False
+blocks.0.ffn.gate.weight            axe 1 shape (256, 48) k 51 ref 2448 lh 2448 égal True
+blocks.0.ffn.up.weight              axe 1 shape (256, 48) k 51 ref 2448 lh 2448 égal True
+blocks.0.ffn.down.weight            axe 0 shape (48, 256) k 51 ref 2448 lh 2448 égal True
+blocks.1.ffn.router.weight          axe 0 shape (2, 48) k 10 ref 20 lh 96 égal False
+blocks.1.ffn.gate.weight            axe 1 shape (256, 48) k 51 ref 2448 lh 2448 égal True
+blocks.1.ffn.up.weight              axe 1 shape (256, 48) k 51 ref 2448 lh 2448 égal True
+blocks.1.ffn.down.weight            axe 0 shape (48, 256) k 51 ref 2448 lh 2448 égal True
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/porte-drvm-listes.sh\"); s=p.read_text()\ns=s.replace(\"noms = [k for k in ref if 'ffn.' in k and k.endswith('.weight')]\",\n            \"noms = [k for k in ref if k.endswith … [263 caractères tronqués]`
+
+  ```
+ok
+ "octets_f32": 692016,
+ "rapport_ffn": 11.61,
+ "densite": 0.2
+}
+  numpy : OK (support top-k, logits 1.41e-04, f32 1.94e-07, 431324 o contre 692016)
+=== 3. le moteur Rust REFUSE le payload qu'il ne décode pas ===
+  Rust : refus explicite (code 3, format nommé)
+=== 4. le manifeste déclare le format et la sparsité ===
+  manifeste : 6 tenseurs liste-h, sparsité renseignée
+  ✅ porte-drvm-listes : verte
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport torch\nck=torch.load(\"work/n2ac/cap-1147m-512.pt\", map_location=\"cpu\", weights_only=False)\nprint(sorted(ck[\"config\"].keys()))\nfrom tools.native_model import NativeConfig\ntry:\n    print … [229 caractères tronqués]`
+
+  ```
+['d_model', 'early_blocks', 'expert_hidden', 'kwta', 'max_pos', 'n_blocks', 'n_experts', 'n_heads', 'rsn_dim', 'thought_steps', 'top_k', 'vocab', 'window']
+NativeConfig(vocab=256, d_model=224, n_blocks=6, n_heads=4, expert_hidden=288, n_experts=8, top_k=2, kwta=0.25, window=512, max_pos=2048, thought_steps=2, early_blocks=(1, 3, 5), rsn_dim=120)
+préfixes de state: ['blocks', 'bridge', 'early_heads', 'embed', 'embed_canal', 'head_byte', 'head_rsn', 'local_heads', 'pos', 'thought', 'thought_in']
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && mkdir -p work/listes && time ~/gpu-env/bin/python tools/drvm_listes.py work/n2ac/cap-1147m-512.pt --sortie work/listes/12m-lh-10.drvm --densite 0.10 2>&1 | tail -8 && ls -la work/listes/12m-lh-10.drvm work/n2ac/cap-1147m-512.drvm", " … [77 caractères tronqués]`
+
+  ```
+{
+ "octets": 11675036,
+ "octets_f32": 47264544,
+ "rapport_ffn": 23.99,
+ "densite": 0.1
+}
+-rw-r--r--. 1 stephane stephane 11675036 23 nov 15:49 work/listes/12m-lh-10.drvm
+-rw-r--r--. 1 stephane stephane 47283932  3 nov 03:33 work/n2ac/cap-1147m-512.drvm
+[stderr]
+
+real	0m5,036s
+user	0m7,307s
+sys	0m0,459s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport sys, torch, numpy as np, math, pathlib, json, time\nsys.path.insert(0,'.')\nimport torch.nn.functional as F\nfrom tools.native_model import NativeModel, NativeConfig\nfrom tools.drvm_infere impo … [1841 caractères tronqués]`
+
+  ```
+f32      bpb 5.3752 · 3 s
+liste-h  bpb 5.5901 · 3 s
+{
+ "f32_bpb": 5.3752,
+ "liste_h_bpb": 5.5901,
+ "delta": 0.2149,
+ "delta_pct": 4.0,
+ "octets_f32": 47264544,
+ "octets_liste_h": 11675036,
+ "densite": 0.1
+}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,25p tools/verifier_parite_native.py && grep -n \"perplexite\\|ppl\\|val\" tools/verifier_parite_native.py | head", "description": "Check existing parity/PPL tool"}`
+
+  ```
+#!/usr/bin/env python3
+"""verifier_parite_native.py — N0.8 : parité Rust natif ↔ Python sur plusieurs prompts.
+
+Le Rust imprime les 5 premiers logits ; ce script les compare à la référence
+PyTorch. Aucun tirage aléatoire : liste de prompts fixe.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+import re
+import subprocess
+
+import torch
+from tools.native_model import NativeConfig, NativeModel
+
+PROMPTS = [
+    "La France est un pays",
+    "Le chat dort sur",
+    "Demain, nous irons",
+    "def addition(a, b):",
+    "Once upon a time",
+]
+
+37:    vals = re.findall(r"octet\s+(\d+).*?logit\s+(-?\d+\.\d+)", out)
+38:    return [(int(a), float(b)) for a, b in vals[:k]]
+50:    m = NativeModel(cfg); m.load_state_dict(ck["state"]); m.eval()
+  ```
+
+- **write** `{"content": "#!/usr/bin/env python3\n\"\"\"bpb_natif.py — le bpb d'un modèle natif, depuis un `.pt` ou un DRVM (f32 ou `liste-h`).\n\nPOURQUOI. Une mesure de format n'est un résultat que si elle porte la QUALITÉ en face des\noctets : `reports/rapport-listes-huffman.md` a mesuré les bits, ce script m … [3847 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bpb_natif.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time ~/gpu-env/bin/python tools/bpb_natif.py --drvm work/listes/12m-lh-10.drvm --json /tmp/bpb-lh.json 2>&1 | tail -14", "description": "Test bpb tool on the liste-h DRVM", "timeoutMs": 600000}`
+
+  ```
+5
+  ],
+  "rsn_dim": 120
+ },
+ "val": "data/wiki_mix/propre/val.txt",
+ "octets_val": 2000000,
+ "seq": 512,
+ "lot": 8,
+ "n_lots": 6,
+ "jetons": 24576,
+ "bpb": 5.59008,
+ "ppl": 48.1704,
+ "parametres": 11816136
+}
+[stderr]
+
+real	0m6,297s
+user	0m48,304s
+sys	0m6,445s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && nohup bash -c '\nset -e\n~/gpu-env/bin/python tools/bpb_natif.py --pt work/n2ac/mix1024-100m-30k.pt --json work/listes/bpb-73m-f32.json\n~/gpu-env/bin/python tools/drvm_listes.py work/n2ac/mix1024-100m-30k.pt --sortie work/listes/73m … [295 caractères tronqués]`
+
+  ```
+job 1623245
+  ```
+
+- **bash** `{"command": "sleep 120; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -20 work/listes/73m-lh.log", "description": "Check 73M chain progress", "timeoutMs": 180000}`
+
+  ```
+"window": 256,
+  "max_pos": 2048,
+  "thought_steps": 2,
+  "early_blocks": [
+   1,
+   3,
+   5
+  ],
+  "rsn_dim": 120
+ },
+ "val": "data/wiki_mix/propre/val.txt",
+ "octets_val": 2000000,
+ "seq": 512,
+ "lot": 8,
+ "n_lots": 6,
+ "jetons": 24576,
+ "bpb": 6.72644,
+ "ppl": 105.8911,
+ "parametres": 73366568
+}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport sys, torch\nsys.path.insert(0,'.')\nfrom tools.native_model import NativeConfig, NativeModel\nfor p in (\"work/n2ac/cap-1147m-512.pt\",\"work/n2ac/mix1024-100m-30k.pt\"):\n    ck=torch.load(p,ma … [671 caractères tronqués]`
+
+  ```
+work/n2ac/cap-1147m-512.pt
+  manquants 0 []
+  en_trop 0 []
+  formes différentes []
+  norme moyenne des poids 733.7263793945312
+work/n2ac/mix1024-100m-30k.pt
+  manquants 0 []
+  en_trop 0 []
+  formes différentes []
+  norme moyenne des poids 1144.88623046875
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport sys, torch, pathlib\nsys.path.insert(0,'.')\nfrom tools.entrainer_native import ppl, charger\nfrom tools.native_model import NativeConfig, NativeModel\nck=torch.load(\"work/n2ac/mix1024-100m-30k … [524 caractères tronqués]`
+
+  ```
+seq 1024 : PPL 38.7221 sur 8192 jetons
+seq 512 : PPL 48.0846 sur 4096 jetons
+seq 256 : PPL 55.3805 sur 2048 jetons
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls work/n2ac/*.json | head -5 && ~/gpu-env/bin/python -c \"\nimport json,glob\nfor f in ('work/n2ac/mix1024-100m-30k.pt.json','work/n2ac/cap-1147m-512.pt.json'):\n    try:\n        d=json.load(open(f)); print(f, {k:d.get(k) for k in  … [175 caractères tronqués]`
+
+  ```
+work/n2ac/absolu-pos1152.pt.json
+work/n2ac/cap-1147m-128.pt.json
+work/n2ac/cap-1147m-512.pt.json
+work/n2ac/cap-2165m-128.pt.json
+work/n2ac/cap-2165m-512.pt.json
+work/n2ac/mix1024-100m-30k.pt.json {'corpus': 'data/wiki_mix/propre/train.txt', 'val': 'fin du train', 'canal': None, 'seq': 1024, 'lot': 8, 'pas': 30000, 'ppl_val': 2.940632766656191, 'perte_finale': 1.1791338920593262}
+work/n2ac/cap-1147m-512.pt.json {'corpus': 'data/wiki_fr/propre/train.txt', 'val': None, 'canal': None, 'seq': 512, 'lot': 8, 'pas': 8000, 'ppl_val': 3.5847328641173695, 'perte_finale': 1.361973762512207}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport sys, torch, math, torch.nn.functional as F, pathlib\nsys.path.insert(0,'.')\nfrom tools.native_model import NativeConfig, NativeModel\nfrom tools.vdc import departs_vdc\nfrom tools.entrainer_nat … [1118 caractères tronqués]`
+
+  ```
+missing 0 unexpected 0
+dtypes {torch.float32}
+compteur 0: CE principale 3.6564 (PPL 38.72) · têtes précoces ['23.377', '50.590', '54.255']
+compteur 240000: CE principale 3.8599 (PPL 47.46) · têtes précoces ['23.336', '51.600', '55.785']
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline --since=2026-11-01 -- tools/native_model.py | head -10 && git log -1 --format=\"%h %ad\" --date=short -- tools/native_model.py", "description": "Check native_model.py history"}`
+
+  ```
+20648db7 N3.7 — LES VARIANTES SONT UN CONTRAT : SUBSTITUTION 4,768e-07 ≤ 1e-4 · CONTRÔLE NÉGATIF 5,790e-03 > 1e-4 · COÛT 87,0/86,4 ms (0,99×)
+c6fb94e2 L — LECTURE DOUBLE : TOP-1 TÊTE 0,957 (0,800 RÉEL/1,0 SYNTH), 29 CIBLES AMBIGUËS
+20648db7 2026-11-17
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -la --time-style=+%m-%d_%H:%M work/n2ac/mix1024-100m-30k.pt work/n2ac/mix1024-100m-30k.pt.json work/n2ac/cap-1147m-512.pt work/n2ac/cap-1147m-512.pt.json && cat work/n2ac/cap-1147m-512.pt.json | head -20", "description": "Compare  … [24 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane  47308063 11-03_03:33 work/n2ac/cap-1147m-512.pt
+-rw-r--r--. 1 stephane stephane       505 11-03_03:33 work/n2ac/cap-1147m-512.pt.json
+-rw-r--r--. 1 stephane stephane 293510446 11-21_22:50 work/n2ac/mix1024-100m-30k.pt
+-rw-r--r--. 1 stephane stephane       731 11-21_22:50 work/n2ac/mix1024-100m-30k.pt.json
+{
+ "modele": "drave-n0-rope",
+ "parametres": 11816136,
+ "corpus": "data/wiki_fr/propre/train.txt",
+ "octets": 186089472,
+ "pas": 8000,
+ "seq": 512,
+ "lot": 8,
+ "lr": 0.0003,
+ "graine": 1,
+ "window": 512,
+ "positions": "rope",
+ "init": null,
+ "perte_finale": 1.361973762512207,
+ "ppl_val": 3.5847328641173695,
+ "jetons_val": 32768,
+ "tetes": true,
+ "drvm": "work/n2ac/cap-1147m-512.drvm",
+ "sha256_drvm": "17fa057c5056fc64231cadc2261eda38fd58cc57fe212aa87bb661fc22cc24ba",
+ "duree_s": 1665.8309054374695
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rln \"rope\\|RoPE\" tools/*.py | head -10 && grep -rn \"positions.*rope\\|\\\"rope\\\"\" tools/*.py | head -10", "description": "Find RoPE implementation"}`
+
+  ```
+tools/bloc_code.py
+tools/bloc_tableaux.py
+tools/compare_logits.py
+tools/corpus_commun.py
+tools/couche_distante.py
+tools/decoupage_familles.py
+tools/decouper_sous_familles.py
+tools/entrainer_moteur.py
+tools/essai_decharge.py
+tools/exporter_gguf.py
+tools/v41_attention_blocs.py:9:  clés  = les latents post-rotation des positions [debut_fenetre, pos]   (dq kv_rope)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rln \"rope\" tools/ src/ | head -20 && grep -rn \"positions\" tools/entrainer_native*.py | head", "description": "Search rope across code"}`
+
+  ```
+tools/mla_synthetique.py
+tools/v41_compresseur_reference.py
+tools/rope_yarn_temoin.py
+tools/tokenize_llama
+tools/v41_attention_reference.py
+tools/v41_attention_coeur.py
+tools/v41_attention_blocs.py
+tools/portes.sh
+tools/ref_logits.cpp
+tools/ref_logits_k3
+tools/ref_logits
+tools/extrait_article1.py
+tools/premiere_couche_semantique.py
+tools/essai_decharge.py
+tools/porte_mistral.py
+tools/porte-mistral.sh
+tools/__pycache__/essai_decharge.cpython-313.pyc
+tools/__pycache__/exporter_gguf.cpython-313.pyc
+tools/__pycache__/mrope_valeurs_or.cpython-313.pyc
+tools/__pycache__/genealogie_udhr.cpython-313.pyc
+tools/entrainer_native.py:73:    ap.add_argument("--positions-aleatoires", type=int, default=0,
+tools/entrainer_native.py:74:                    help="décalage de position tiré dans [0, N] à chaque pas (0 = positions fixes)")
+tools/entrainer_native.py:128:        pos = random.randint(0, a.positions_aleatoires) if a.positions_aleatoires else 0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python -c \"\nimport torch\nfor p in ('work/n2ac/cap-1147m-512.pt','work/n2ac/mix1024-100m-30k.pt'):\n    ck=torch.load(p,map_location='cpu',weights_only=False)\n    ks=sorted(ck['state'].keys()); print(p); print('  ',  … [182 caractères tronqués]`
+
+  ```
+work/n2ac/cap-1147m-512.pt
+   ['blocks.0.ffn.down.bias', 'blocks.0.ffn.down.weight', 'blocks.0.ffn.gate.bias', 'blocks.0.ffn.gate.weight', 'blocks.0.ffn.router.bias', 'blocks.0.ffn.router.weight']
+  pos? ['pos.weight']
+work/n2ac/mix1024-100m-30k.pt
+   ['blocks.0.ffn.down.bias', 'blocks.0.ffn.down.weight', 'blocks.0.ffn.gate.bias', 'blocks.0.ffn.gate.weight', 'blocks.0.ffn.router.bias', 'blocks.0.ffn.router.weight']
+  pos? ['pos.weight']
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline --since=2026-11-01 -- tools/entrainer_native.py tools/native_model.py | head -12 && git log -S \"rope\" --oneline --all -- tools/native_model.py tools/entrainer_native.py | head -5", "description": "Search git histo … [13 caractères tronqués]`
+
+  ```
+c25fa31d N — LE REJEU DES FENÊTRES : CHAQUE TRANCHE RÉPÉTAIT LE MÊME ÉCHANTILLON — 110 000 PAS NE VALENT PAS 900 Mo DE DONNÉES NEUVES
+d8972e8b N — LE 150 M : À lr 3e-4 LE PALIER NE CASSE PAS, À 1e-4 IL CASSE VERS 1 550 PAS (11,56 → 7,60)
+df6b9495 N — LA VALIDATION CHANGE TOUT : 4,0139 OU 4,6792 SELON LE DÉCOUPAGE, MÊMES POIDS (+16,57 %)
+20648db7 N3.7 — LES VARIANTES SONT UN CONTRAT : SUBSTITUTION 4,768e-07 ≤ 1e-4 · CONTRÔLE NÉGATIF 5,790e-03 > 1e-4 · COÛT 87,0/86,4 ms (0,99×)
+44fb939c GPU — L'AMP LIVRÉ (autocast + GradScaler dans entrainer_native), LE PAS RÉEL MESURÉ : 1 S SANS LES TÊTES (2,4× LE CPU NU), 9 S AVEC — LE 34 M RESTE TROP PETIT, LE GPU VAUT AUX PALIERS 100 M+
+c6fb94e2 L — LECTURE DOUBLE : TOP-1 TÊTE 0,957 (0,800 RÉEL/1,0 SYNTH), 29 CIBLES AMBIGUËS
+4db5aac0 N2.j2 — POSITIONS ALÉATOIRES SUR 186 Mo : LE VERROU DE LONGUEUR TOMBE ENCORE (÷2,4 À 512)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat work/n2ac/mix1024-100m-30k.pt.json && grep -rln '\"positions\"' tools/*.py src/*.py 2>/dev/null | head", "description": "Read full training JSON and find producer"}`
+
+  ```
+{
+ "modele": "drave-n0",
+ "parametres": 73366568,
+ "corpus": "data/wiki_mix/propre/train.txt",
+ "octets": 1017487092,
+ "val": "fin du train",
+ "octets_train": 966612738,
+ "octets_val": 50874354,
+ "epingle": "fae5bb7389c6c0a93d3d4400886d7912fe4afdb1788fe2df34eb1b3d01acb52f",
+ "pas": 30000,
+ "seq": 1024,
+ "lot": 8,
+ "lr": 0.0003,
+ "graine": 1,
+ "perte_finale": 1.1791338920593262,
+ "ppl_val": 2.940632766656191,
+ "jetons_val": 65536,
+ "tetes": false,
+ "precision_main": 0.67645263671875,
+ "precision_early": [
+  0.001708984375,
+  0.004180908203125,
+  0.0020751953125
+ ],
+ "drvm": "work/n2ac/mix1024-100m-30k.drvm",
+ "sha256_drvm": "f6e9a80152b7a98f724430fa04514313d5bebc91c4bcf76a312f793f64d066cd",
+ "duree_s": 8758.927411794662
+}
+tools/mrope_valeurs_or.py
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python -c \"\nimport pathlib\nb=pathlib.Path('data/wiki_mix/propre/train.txt').read_bytes()\nval=b[-50874354:]\npathlib.Path('/tmp/val-extrait.txt').write_bytes(val[:20000])\nprint('écrit', len(val[:20000]))\n\" && time … [212 caractères tronqués]`
+
+  ```
+écrit 20000
+PPL native 45.2496 sur 2047 octets notés
+[stderr]
+
+real	2m33,003s
+user	2m30,892s
+sys	0m0,407s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python -c \"\nimport sys, pathlib; sys.path.insert(0,'.')\nfrom tools.vdc import departs_vdc\nb=pathlib.Path('data/wiki_mix/propre/train.txt').read_bytes()\nval=b[-50874354:]\ni=departs_vdc(0,8,len(val)-1025,1024)\nprin … [330 caractères tronqués]`
+
+  ```
+départs [0, 25436664, 12718332]
+b'20-2021 : Jean Claud Makanda  .. 2021-2022 :  Djene Ntumba. 2022-2023 :  Guillaume Ilunga Palmar\xc3\xa8s Football EPFKIN Cham'
+PPL native 47.9267 sur 1019 octets notés
+[stderr]
+
+real	1m18,464s
+user	1m18,131s
+sys	0m0,331s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sha256sum work/n2ac/mix1024-100m-30k.drvm work/n2ac/cap-1147m-512.drvm | cut -c1-16 && grep -o '\"sha256_drvm\": \"[a-f0-9]*\"' work/n2ac/mix1024-100m-30k.pt.json work/n2ac/cap-1147m-512.pt.json", "description": "Compare DRVM hashes  … [15 caractères tronqués]`
+
+  ```
+f6e9a80152b7a98f
+17fa057c5056fc64
+work/n2ac/mix1024-100m-30k.pt.json:"sha256_drvm": "f6e9a80152b7a98f724430fa04514313d5bebc91c4bcf76a312f793f64d066cd"
+work/n2ac/cap-1147m-512.pt.json:"sha256_drvm": "17fa057c5056fc64231cadc2261eda38fd58cc57fe212aa87bb661fc22cc24ba"
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -5 work/listes/73m-lh.log && ls -la work/listes/73m-lh-10.drvm 2>/dev/null && grep -c \"\" work/listes/73m-lh.log", "description": "Check 73M liste-h conversion"}`
+
+  ```
+"jetons": 24576,
+ "bpb": 6.72644,
+ "ppl": 105.8911,
+ "parametres": 73366568
+}
+-rw-r--r--. 1 stephane stephane 67113180 23 nov 15:51 work/listes/73m-lh-10.drvm
+70
+  ```
+
+- **bash** `{"command": "sleep 180; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -4 work/listes/73m-lh.log && ls work/listes/bpb-73m-*.json 2>/dev/null", "description": "Wait for 73M liste-h bpb", "timeoutMs": 240000}`
+
+  ```
+"bpb": 6.72644,
+ "ppl": 105.8911,
+ "parametres": 73366568
+}
+work/listes/bpb-73m-f32.json
+work/listes/bpb-73m-lh.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat work/listes/bpb-73m-lh.json | head -20 && ~/gpu-env/bin/python -c \"\nimport json; a=json.load(open('work/listes/bpb-73m-f32.json')); b=json.load(open('work/listes/bpb-73m-lh.json'))\nprint('f32',a['bpb'],'liste-h',b['bpb'],'delt … [126 caractères tronqués]`
+
+  ```
+{
+ "source": "work/listes/73m-lh-10.drvm",
+ "kind": "drvm",
+ "config": {
+  "vocab": 256,
+  "d_model": 640,
+  "n_blocks": 6,
+  "n_heads": 4,
+  "expert_hidden": 640,
+  "n_experts": 8,
+  "top_k": 2,
+  "kwta": 0.25,
+  "window": 256,
+  "max_pos": 2048,
+  "thought_steps": 2,
+  "early_blocks": [
+   1,
+   3,
+   5
+  ],
+f32 5.52637 liste-h 6.72644 delta 1.2001 % 21.72
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/codec_listes.py\"); s=p.read_text()\n\ns=s.replace('''def encoder_matrice(w: np.ndarray, axe: int = 0, densite: float = 0.0,\n                    seuil_hub: float = 0.95) -> b … [3086 caractères tronqués]`
+
+  ```
+ok
+syntax ok
+    kraft_1_1_1                                1.5000
+    plancher_10_3                              6.9069
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/codec_listes.py\"); s=p.read_text()\ns=s.replace('if len(bloc) < 17 or bloc[:4] != MAGIE_LISTE_H:','if len(bloc) < 18 or bloc[:4] != MAGIE_LISTE_H:')\np.write_text(s); print(\ … [816 caractères tronqués]`
+
+  ```
+ok
+int8        2323 o · support OK · err max 0.025 (échelle max 3.752)
+ternaire    1203 o · support OK · err max 3.747 (échelle max 3.752)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/codec_listes.py\"); s=p.read_text()\ns=s.replace('''        if valeurs == \"ternaire\":\n            s = float(np.abs(v).max())\n            s = s if s > 0 else 1.0''',\n'''   … [2682 caractères tronqués]`
+
+  ```
+ok
+syntax ok
+  Rust : refus explicite (code 3, format nommé)
+=== 4. le manifeste déclare le format et la sparsité ===
+  manifeste : 6 tenseurs liste-h, sparsité renseignée
+  ✅ porte-drvm-listes : verte
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && nohup bash -c '\nset -e\n~/gpu-env/bin/python tools/drvm_listes.py work/n2ac/mix1024-100m-30k.pt --sortie work/listes/73m-dense-i8.drvm --densite 1.0 --valeurs int8\n~/gpu-env/bin/python tools/bpb_natif.py --drvm work/listes/73m-dens … [422 caractères tronqués]`
+
+  ```
+job 1699618
+  ```
+
+- **bash** `{"command": "sleep 240; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -6 work/listes/73m-pareto.log && ls work/listes/*.json 2>/dev/null", "description": "Check Pareto chain progress", "timeoutMs": 300000}`
+
+  ```
+"n_lots": 6,
+ "jetons": 24576,
+ "bpb": 6.34833,
+ "ppl": 81.4774,
+ "parametres": 73366568
+}
+work/listes/12m-lh-10.drvm.json
+work/listes/73m-dense-i8.drvm.json
+work/listes/73m-lh-10.drvm.json
+work/listes/73m-lh-10-tern.drvm.json
+work/listes/bpb-73m-f32.json
+work/listes/bpb-73m-i8.json
+work/listes/bpb-73m-lh.json
+work/listes/bpb-73m-tern.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport sys, torch, numpy as np, pathlib\nsys.path.insert(0,'.')\nfrom tools.codec_listes import encoder_matrice, decoder_matrice\nck=torch.load(\"work/n2ac/mix1024-100m-30k.pt\",map_location=\"cpu\",we … [761 caractères tronqués]`
+
+  ```
+blocks.0.ffn.gate.weight d=1.0 · 3.30 Mo (f32 13.11) · err max 0.00263 (rel 7.87e-03)
+blocks.0.ffn.gate.weight d=0.1 · 0.53 Mo · support 327680
+blocks.0.ffn.down.weight d=1.0 · 3.30 Mo (f32 13.11) · err max 0.00627 (rel 7.84e-03)
+blocks.0.ffn.down.weight d=0.1 · 0.53 Mo · support 327680
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python -c \"\nimport json,glob,os\nfor f in sorted(glob.glob('work/listes/bpb-73m-*.json')):\n    d=json.load(open(f)); print(os.path.basename(f), '→', d['source'], 'bpb', d['bpb'])\nfor f in sorted(glob.glob('work/list … [138 caractères tronqués]`
+
+  ```
+bpb-73m-f32.json → work/n2ac/mix1024-100m-30k.pt bpb 5.52637
+bpb-73m-i8.json → work/listes/73m-dense-i8.drvm bpb 5.52448
+bpb-73m-lh.json → work/listes/73m-lh-10.drvm bpb 6.72644
+bpb-73m-tern.json → work/listes/73m-lh-10-tern.drvm bpb 6.34833
+73m-dense-i8.drvm 117.0 Mo
+73m-lh-10-tern.drvm 61.95 Mo
+73m-lh-10.drvm 67.11 Mo
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport sys, torch, numpy as np\nsys.path.insert(0,'.')\nfrom tools.codec_listes import encoder_matrice, decoder_matrice\nck=torch.load(\"work/n2ac/mix1024-100m-30k.pt\",map_location=\"cpu\",weights_onl … [639 caractères tronqués]`
+
+  ```
+int8      support OK · err max 0.00131 · err moyen 0.000039 · max|w| 0.334
+ternaire  support OK · err max 0.24442 · err moyen 0.001438 · max|w| 0.334
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/codec_listes.py\"); s=p.read_text()\ns=s.replace('''MAGIE_LISTE_H = b\"LH0\\\\x00\"''','''MAGIE_LISTE_H = b\"LH0\\\\x00\"\nVERSION_LISTE_H = 1''')\ns=s.replace('''    out += s … [1824 caractères tronqués]`
+
+  ```
+ok
+job 1701599
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 300 bash tools/porte-drvm-listes.sh; echo \"exit=$?\"", "description": "Re-run gate after version byte"}`
+
+  ```
+=== 1. le codec : support exact, valeurs à un demi-LSB ===
+  codec : OK (support exact, demi-LSB)
+=== 2. le moteur numpy : support == top-k, logits == référence ===
+{
+ "octets": 431324,
+ "octets_f32": 692016,
+ "rapport_ffn": 11.61,
+ "densite": 0.2
+}
+  numpy : OK (support top-k, logits 1.41e-04, f32 1.94e-07, 431324 o contre 692016)
+=== 3. le moteur Rust REFUSE le payload qu'il ne décode pas ===
+  Rust : refus explicite (code 3, format nommé)
+=== 4. le manifeste déclare le format et la sparsité ===
+  manifeste : 6 tenseurs liste-h, sparsité renseignée
+  ✅ porte-drvm-listes : verte
+exit=0
+  ```
+
+- **bash** `{"command": "sleep 280; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -4 work/listes/73m-pareto2.log && ~/gpu-env/bin/python -c \"\nimport json,glob,os\nfor f in sorted(glob.glob('work/listes/bpb-73m-*.json')):\n    d=json.load(open(f)); print(os.path.basename(f),'→',d['bpb'])\nfor f in … [187 caractères tronqués]`
+
+  ```
+[stderr]
+tail: cannot open 'work/listes/73m-pareto2.log' for reading: No such file or directory
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ps -eo pid,etime,args | grep -E \"[d]rvm_listes|[b]pb_natif\" | head -5; ls -la work/listes/ | tail -8", "description": "Check running jobs and files"}`
+
+  ```
+-rw-r--r--. 1 stephane stephane      1470 23 nov 14:53 modele12m.log
+-rw-r--r--. 1 stephane stephane      1488 23 nov 14:50 modele73m.log
+-rw-r--r--. 1 stephane stephane      1349 23 nov 15:02 natif-rodage.log
+drwxr-xr-x. 1 stephane stephane       522 23 nov 14:08 pt
+drwxr-xr-x. 1 stephane stephane       100 23 nov 15:02 pt-natif
+-rw-r--r--. 1 stephane stephane       281 23 nov 13:49 rodage2.log
+-rw-r--r--. 1 stephane stephane      4928 23 nov 14:08 rodage3.log
+-rw-r--r--. 1 stephane stephane      3541 23 nov 13:46 rodage.log
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && mkdir -p work/listes && setsid nohup bash -c '\nset -e\n~/gpu-env/bin/python tools/drvm_listes.py work/n2ac/mix1024-100m-30k.pt --sortie work/listes/73m-lh-10.drvm --densite 0.10 --valeurs int8\n~/gpu-env/bin/python tools/bpb_natif.p … [915 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane 0 23 nov 16:16 work/listes/73m-pareto2.log
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python -c \"\nimport sys; sys.path.insert(0,'.')\nimport torch\nfrom tools.native_model import NativeModel, NativeConfig, exporter_drvm\ntorch.manual_seed(0)\nm=NativeModel(NativeConfig(d_model=32,n_blocks=2,n_experts=2 … [251 caractères tronqués]`
+
+  ```
+[drvm-generate] 7 octets en 497.837µs
+abcL�Ccode=0
+  ```
+
+- **bash** `{"command": "sleep 200; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -4 work/listes/73m-pareto2.log && ls -la work/listes/73m-*.drvm 2>/dev/null | awk '{print $5, $9}'", "description": "Check regeneration progress", "timeoutMs": 240000}`
+
+  ```
+"octets_f32": 47264544,
+ "rapport_ffn": 23.99,
+ "densite": 0.1
+}
+117001180 work/listes/73m-dense-i8.drvm
+67113180 work/listes/73m-lh-10.drvm
+61952220 work/listes/73m-lh-10-tern.drvm
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python -c \"\nimport json,glob,os\nfor f in sorted(glob.glob('work/listes/bpb-73m-*.json')):\n    d=json.load(open(f)); print(os.path.basename(f),'→',d['bpb'],'·',d['source'])\n\" && ls -la --time-style=+%H:%M work/list … [88 caractères tronqués]`
+
+  ```
+bpb-73m-f32.json → 5.52637 · work/n2ac/mix1024-100m-30k.pt
+bpb-73m-i8.json → 5.52448 · work/listes/73m-dense-i8.drvm
+bpb-73m-lh.json → 6.72644 · work/listes/73m-lh-10.drvm
+bpb-73m-tern.json → 6.34833 · work/listes/73m-lh-10-tern.drvm
+15:51 work/listes/bpb-73m-f32.json
+16:18 work/listes/bpb-73m-i8.json
+16:16 work/listes/bpb-73m-lh.json
+16:17 work/listes/bpb-73m-tern.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport sys, torch, numpy as np\nsys.path.insert(0,'.')\nfrom tools.drvm_infere import charger\nt8,_,_=charger(\"work/listes/73m-lh-10.drvm\")\ntt,_,_=charger(\"work/listes/73m-lh-10-tern.drvm\")\nck=to … [821 caractères tronqués]`
+
+  ```
+int8 err max 0.001314893364906311 support ok True
+ternaire err max 0.24441717565059662 support ok True
+autres tenseurs identiques : True (109 tenseurs)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport sys, torch, numpy as np\nsys.path.insert(0,'.')\nfrom tools.bpb_natif import charger_modele, bpb\nimport pathlib\ndata=torch.frombuffer(bytearray(pathlib.Path(\"data/wiki_mix/propre/val.txt\").r … [349 caractères tronqués]`
+
+  ```
+work/listes/73m-lh-10.drvm bpb 6.72644 params 640
+work/listes/73m-lh-10-tern.drvm bpb 6.34833 params 640
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls work/listes/pt/ && ~/gpu-env/bin/python - <<'EOF'\nimport sys, torch, numpy as np, pathlib, json\nsys.path.insert(0,'.')\nfrom tools.bpb_natif import charger_modele, bpb\nfrom tools.drvm_listes import ecrire\nfrom tools.native_mod … [684 caractères tronqués]`
+
+  ```
+hubs-d0.1-g1.pt
+hubs-d0.1-g2.pt
+hubs-d0.1-g3.pt
+hubs_zipf-d0.1-g1.pt
+hubs_zipf-d0.1-g2.pt
+hubs_zipf-d0.1-g3.pt
+libre-d0.1-g1.pt
+libre-d0.1-g2.pt
+libre-d0.1-g3.pt
+taille-d0.1-g1.pt
+taille-d0.1-g2.pt
+taille-d0.1-g3.pt
+uniforme-d0.1-g1.pt
+uniforme-d0.1-g2.pt
+uniforme-d0.1-g3.pt
+f32 bpb 3.61833
+{
+ "octets": 627356,
+ "octets_f32": 2302160,
+ "rapport_ffn": 21.32,
+ "densite": 0.1
+}
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bpb_natif.py", line 46, in charger_modele
+    m.load_state_dict({k: torch.tensor(v) for k, v in tens.items() if k in m.state_dict()},
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      strict=False)
+                      ^^^^^^^^^^^^^
+  File "/home/stephane/gpu-env/lib64/python3.13/site-packages/torch/nn/modules/module.py", line 2639, in load_state_dict
+    raise RuntimeError(
+    ...<3 lines>...
+    )
+RuntimeError: Error(s) in loading state_dict for NativeModel:
+	size mismatch for pos.weight: copying a param with shape torch.Size([193, 48]) from checkpoint, the shape in current model is torch.Size([2048, 4
+… [19 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/native_model.py\"); s=p.read_text()\ns=s.replace('''                                   \"kwta\": cfg.kwta, \"window\": cfg.window,\n                                   \"though … [2181 caractères tronqués]`
+
+  ```
+ok
+f32 bpb 3.61833
+{
+ "octets": 627356,
+ "octets_f32": 2302160,
+ "rapport_ffn": 21.32,
+ "densite": 0.1
+}
+int8      bpb 4.29187 (Δ +0.67354, +18.61%) · 0.63 Mo contre 2.30 · FFN x21.32
+{
+ "octets": 588764,
+ "octets_f32": 2302160,
+ "rapport_ffn": 39.81,
+ "densite": 0.1
+}
+ternaire  bpb 4.29085 (Δ +0.67252, +18.59%) · 0.59 Mo contre 2.30 · FFN x39.81
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -la --time-style=+%H:%M work/listes/12m-lh-10.drvm work/listes/73m-lh-10.drvm 2>/dev/null && tail -3 work/listes/73m-pareto2.log", "description": "Check regenerated 12M file"}`
+
+  ```
+-rw-r--r--. 1 stephane stephane 11675036 16:18 work/listes/12m-lh-10.drvm
+-rw-r--r--. 1 stephane stephane 67113180 16:16 work/listes/73m-lh-10.drvm
+ "rapport_ffn": 23.99,
+ "densite": 0.1
+}
+  ```
+
+- **write** `{"content": "# Moteur — le FFN natif entre dans DRVM en listes (fichier ÷ 4,05) ; le Rust refuse plutôt que de lire, et la compression après coup coûte +18,6 % de bpb là où la contrainte entraînée coûte +0,30 %\n\n> **En une ligne** : `liste-h` v1 est dans le conteneur — préfixe partagé, écarts\n> e … [9331 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-drvm-listes.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport json, pathlib\ndef lire(p):\n    return json.loads(pathlib.Path(p).read_text())\nres = {\n \"schema\": \"drave.drvm-listes\", \"version\": 1, \"date\": \"2026-11-23\",\n \"format\": {\"kind\": \ … [2808 caractères tronqués]`
+
+  ```
+écrit reports/drvm-listes.json
+ok
+-rw-r--r--. 1 stephane stephane 13758 23 nov 16:23 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/drvm-listes.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"**Mis à jour : 2026-11-23, 15 h 55 HNE (listes : Huffman ×2,10 ; préfixe imposé −38 % ; rodage 11,8 M −39,4 %)**\",\n    … [1584 caractères tronqués]`
+
+  ```
+ok
+1605 docs/pilotage/en-cours.md
+  T0 max : 4004 mots (budget 4 000)
+  en-cours · 1605 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"vrais natifs **0,571 b/poids** à 10 %\",\"natifs **0,571 b/poids** à 10 %\")\ns=s.replace(\"après coup **+18,6 %** de bp … [624 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 3994 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+     · compteurs : en-cours.md dit 844 fichiers, le disque en a 845
+     · compteurs : en-cours.md dit 1162 JSON, le disque en a 1164
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls reports/*.md | wc -l && ls reports/*.json | wc -l && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"| fichiers / JSON de résultats | **844** / **1163** |\",\"| fich … [297 caractères tronqués]`
+
+  ```
+845
+1164
+ok
+     · compteurs : en-cours.md dit 844 fichiers, le disque en a 845
+     · compteurs : en-cours.md dit 1162 JSON, le disque en a 1164
+  842 fiches → reports/INDEX.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"fichiers / JSON\" docs/pilotage/en-cours.md && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=re.sub(r\"\\| fichiers / JSON de résultats \\| \\*\\*[0-9]+\\*\\* / \\* … [333 caractères tronqués]`
+
+  ```
+64:| fichiers / JSON de résultats | **844** / **1162** | `reports/*.md` / `reports/*.json` |
+ok
+64:| fichiers / JSON de résultats | **845** / **1164** | `reports/*.md` / `reports/*.json` |
+  revue de documentation · 845 fiche(s) · 1164 JSON · 132 doc(s) · 93 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/roadmap.md\"); s=p.read_text()\ns=s.replace(\"; **les listes** (23/11) : Huffman **×2,10**, **préfixe imposé −38 %** à qualité égale ([fiche](../../reports/rapport-lis … [1291 caractères tronqués]`
+
+  ```
+ok
+    9312    539   T1   9000  docs/pilotage/roadmap.md
+  T0 max : 3994 mots (budget 4 000)
+     · docs/pilotage/roadmap.md : 9312 mots > budget 9000 (T1)
+natif-plan 1193
+roadmap 9312
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && bash tools/porte-codec-listes.sh 2>&1 | tail -3; echo \"codec=$?\"; bash tools/porte-drvm-listes.sh 2>&1 | tail -2; echo \"drvm=$?\"", "description": "Run both codec gates"}`
+
+  ```
+15 course(s) cohérentes : hubs, hubs_zipf, libre, taille, uniforme
+=== 4. l'autotest du codec est le même que celui de la porte (pas de dérive) ===
+  ✅ porte-codec-listes : verte
+codec=0
+  manifeste : 6 tenseurs liste-h, sparsité renseignée
+  ✅ porte-drvm-listes : verte
+drvm=0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/codec_listes.py tools/drvm_listes.py tools/drvm_infere.py tools/native_model.py tools/bpb_natif.py tools/porte-drvm-listes.sh drave-core/src/drvm.rs drave-core/src/native.rs reports/rapport-drvm-listes.md reports/drvm-l … [180 caractères tronqués]`
+
+  ```
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/natif-plan.md
+M  docs/pilotage/roadmap.md
+M  drave-core/src/drvm.rs
+M  drave-core/src/native.rs
+ M journal/README.md
+ M journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/digest.md
+ M journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/rapport.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md
+ M journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md
+M  reports/INDEX.md
+A  reports/drvm-listes.json
+A  reports/rapport-drvm-listes.md
+A  tools/bpb_natif.py
+M  tools/codec_listes.py
+M  tools/drvm_infere.py
+A  tools/drvm_listes.py
+M  tools/native_model.py
+A  tools/porte-drvm-listes.sh
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/msg3.txt <<'EOF'\nMOTEUR — LE FFN NATIF ENTRE DANS DRVM EN LISTES : FICHIER ÷4,05, PARITÉ 1,4·10⁻⁴, LE RUST REFUSE (CODE 3) ; LA COMPRESSION APRÈS COUP COÛTE +18,6 % DE BPB LÀ OÙ LA CONTRAINTE ENTRAÎNÉE COÛTE +0,30 %\n\nLe … [3071 caractères tronqués]`

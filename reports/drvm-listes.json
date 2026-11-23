@@ -1,0 +1,621 @@
+{
+ "schema": "drave.drvm-listes",
+ "version": 1,
+ "date": "2026-11-23",
+ "format": {
+  "kind": "liste-h",
+  "version": 1,
+  "valeurs": [
+   "int8",
+   "ternaire"
+  ],
+  "decodeur_numpy": "tools/drvm_infere.py",
+  "refus_rust": "Native::open (code 3)"
+ },
+ "banc": {
+  "checkpoint": "work/listes/pt/libre-d0.1-g1.pt",
+  "parametres": 575540,
+  "val": "data/wiki_mix/propre/val.txt",
+  "seq": 192,
+  "lot": 16,
+  "n_lots": 6,
+  "f32": {
+   "bpb": 3.61833,
+   "octets": 2302160
+  },
+  "liste_h_int8_10": {
+   "bpb": 4.29187,
+   "delta": 0.67354,
+   "delta_pct": 18.61,
+   "octets": 627356,
+   "rapport_ffn": 21.32
+  },
+  "liste_h_ternaire_10": {
+   "bpb": 4.29085,
+   "delta": 0.67252,
+   "delta_pct": 18.59,
+   "octets": 588764,
+   "rapport_ffn": 39.81
+  },
+  "lecture": "les valeurs (int8 contre ternaire) sont gratuites ; c'est la parcimonie qui coûte"
+ },
+ "natif_12m": {
+  "checkpoint": "work/n2ac/cap-1147m-512.pt",
+  "sortie": "work/listes/12m-lh-10.drvm",
+  "sha256": "458a1b7ef7df9a60cbc1f3589a7a96d249fa9fb518d97dd20a490da6abb2e71d",
+  "valeurs": "int8",
+  "octets": 11675036,
+  "octets_f32": 47264544,
+  "densite": 0.1,
+  "seuil_hub": 0.95,
+  "ffn": {
+   "blocks.0.ffn.down.weight": {
+    "f32": 2064384,
+    "liste-h": 86030,
+    "valeurs": "int8",
+    "rapport": 24.0,
+    "s": 0.12
+   },
+   "blocks.0.ffn.gate.weight": {
+    "f32": 2064384,
+    "liste-h": 86048,
+    "valeurs": "int8",
+    "rapport": 23.99,
+    "s": 0.11
+   },
+   "blocks.0.ffn.up.weight": {
+    "f32": 2064384,
+    "liste-h": 86044,
+    "valeurs": "int8",
+    "rapport": 23.99,
+    "s": 0.11
+   },
+   "blocks.1.ffn.down.weight": {
+    "f32": 2064384,
+    "liste-h": 86043,
+    "valeurs": "int8",
+    "rapport": 23.99,
+    "s": 0.1
+   },
+   "blocks.1.ffn.gate.weight": {
+    "f32": 2064384,
+    "liste-h": 86066,
+    "valeurs": "int8",
+    "rapport": 23.99,
+    "s": 0.11
+   },
+   "blocks.1.ffn.up.weight": {
+    "f32": 2064384,
+    "liste-h": 86040,
+    "valeurs": "int8",
+    "rapport": 23.99,
+    "s": 0.11
+   },
+   "blocks.2.ffn.down.weight": {
+    "f32": 2064384,
+    "liste-h": 86051,
+    "valeurs": "int8",
+    "rapport": 23.99,
+    "s": 0.11
+   },
+   "blocks.2.ffn.gate.weight": {
+    "f32": 2064384,
+    "liste-h": 86052,
+    "valeurs": "int8",
+    "rapport": 23.99,
+    "s": 0.11
+   },
+   "blocks.2.ffn.up.weight": {
+    "f32": 2064384,
+    "liste-h": 86052,
+    "valeurs": "int8",
+    "rapport": 23.99,
+    "s": 0.11
+   },
+   "blocks.3.ffn.down.weight": {
+    "f32": 2064384,
+    "liste-h": 86056,
+    "valeurs": "int8",
+    "rapport": 23.99,
+    "s": 0.1
+   },
+   "blocks.3.ffn.gate.weight": {
+    "f32": 2064384,
+    "liste-h": 86063,
+    "valeurs": "int8",
+    "rapport": 23.99,
+    "s": 0.11
+   },
+   "blocks.3.ffn.up.weight": {
+    "f32": 2064384,
+    "liste-h": 86043,
+    "valeurs": "int8",
+    "rapport": 23.99,
+    "s": 0.11
+   },
+   "blocks.4.ffn.down.weight": {
+    "f32": 2064384,
+    "liste-h": 86042,
+    "valeurs": "int8",
+    "rapport": 23.99,
+    "s": 0.1
+   },
+   "blocks.4.ffn.gate.weight": {
+    "f32": 2064384,
+    "liste-h": 86059,
+    "valeurs": "int8",
+    "rapport": 23.99,
+    "s": 0.11
+   },
+   "blocks.4.ffn.up.weight": {
+    "f32": 2064384,
+    "liste-h": 86053,
+    "valeurs": "int8",
+    "rapport": 23.99,
+    "s": 0.11
+   },
+   "blocks.5.ffn.down.weight": {
+    "f32": 2064384,
+    "liste-h": 86065,
+    "valeurs": "int8",
+    "rapport": 23.99,
+    "s": 0.1
+   },
+   "blocks.5.ffn.gate.weight": {
+    "f32": 2064384,
+    "liste-h": 86053,
+    "valeurs": "int8",
+    "rapport": 23.99,
+    "s": 0.11
+   },
+   "blocks.5.ffn.up.weight": {
+    "f32": 2064384,
+    "liste-h": 86056,
+    "valeurs": "int8",
+    "rapport": 23.99,
+    "s": 0.11
+   }
+  },
+  "rapport_ffn": 23.99,
+  "parametres": 11816136,
+  "note": "modèle RoPE : seule la TAILLE est interprétable, pas le bpb"
+ },
+ "natif_73m": {
+  "conversion_int8_10": {
+   "checkpoint": "work/n2ac/mix1024-100m-30k.pt",
+   "sortie": "work/listes/73m-lh-10.drvm",
+   "sha256": "88227f4c25827ac6d5ab7487dcd6b0669106c94080f38a38a3ff9d4e9dd271f3",
+   "valeurs": "int8",
+   "octets": 67113180,
+   "octets_f32": 293466272,
+   "densite": 0.1,
+   "seuil_hub": 0.95,
+   "ffn": {
+    "blocks.0.ffn.down.weight": {
+     "f32": 13107200,
+     "liste-h": 531316,
+     "valeurs": "int8",
+     "rapport": 24.67,
+     "s": 0.7
+    },
+    "blocks.0.ffn.gate.weight": {
+     "f32": 13107200,
+     "liste-h": 531340,
+     "valeurs": "int8",
+     "rapport": 24.67,
+     "s": 0.69
+    },
+    "blocks.0.ffn.up.weight": {
+     "f32": 13107200,
+     "liste-h": 531227,
+     "valeurs": "int8",
+     "rapport": 24.67,
+     "s": 0.68
+    },
+    "blocks.1.ffn.down.weight": {
+     "f32": 13107200,
+     "liste-h": 528904,
+     "valeurs": "int8",
+     "rapport": 24.78,
+     "s": 0.67
+    },
+    "blocks.1.ffn.gate.weight": {
+     "f32": 13107200,
+     "liste-h": 528454,
+     "valeurs": "int8",
+     "rapport": 24.8,
+     "s": 0.68
+    },
+    "blocks.1.ffn.up.weight": {
+     "f32": 13107200,
+     "liste-h": 529245,
+     "valeurs": "int8",
+     "rapport": 24.77,
+     "s": 0.68
+    },
+    "blocks.2.ffn.down.weight": {
+     "f32": 13107200,
+     "liste-h": 531012,
+     "valeurs": "int8",
+     "rapport": 24.68,
+     "s": 0.66
+    },
+    "blocks.2.ffn.gate.weight": {
+     "f32": 13107200,
+     "liste-h": 531093,
+     "valeurs": "int8",
+     "rapport": 24.68,
+     "s": 0.68
+    },
+    "blocks.2.ffn.up.weight": {
+     "f32": 13107200,
+     "liste-h": 531069,
+     "valeurs": "int8",
+     "rapport": 24.68,
+     "s": 0.68
+    },
+    "blocks.3.ffn.down.weight": {
+     "f32": 13107200,
+     "liste-h": 531377,
+     "valeurs": "int8",
+     "rapport": 24.67,
+     "s": 0.64
+    },
+    "blocks.3.ffn.gate.weight": {
+     "f32": 13107200,
+     "liste-h": 531328,
+     "valeurs": "int8",
+     "rapport": 24.67,
+     "s": 0.68
+    },
+    "blocks.3.ffn.up.weight": {
+     "f32": 13107200,
+     "liste-h": 531305,
+     "valeurs": "int8",
+     "rapport": 24.67,
+     "s": 0.68
+    },
+    "blocks.4.ffn.down.weight": {
+     "f32": 13107200,
+     "liste-h": 531423,
+     "valeurs": "int8",
+     "rapport": 24.66,
+     "s": 0.66
+    },
+    "blocks.4.ffn.gate.weight": {
+     "f32": 13107200,
+     "liste-h": 531319,
+     "valeurs": "int8",
+     "rapport": 24.67,
+     "s": 0.71
+    },
+    "blocks.4.ffn.up.weight": {
+     "f32": 13107200,
+     "liste-h": 531389,
+     "valeurs": "int8",
+     "rapport": 24.67,
+     "s": 0.69
+    },
+    "blocks.5.ffn.down.weight": {
+     "f32": 13107200,
+     "liste-h": 531379,
+     "valeurs": "int8",
+     "rapport": 24.67,
+     "s": 0.66
+    },
+    "blocks.5.ffn.gate.weight": {
+     "f32": 13107200,
+     "liste-h": 531388,
+     "valeurs": "int8",
+     "rapport": 24.67,
+     "s": 0.68
+    },
+    "blocks.5.ffn.up.weight": {
+     "f32": 13107200,
+     "liste-h": 531368,
+     "valeurs": "int8",
+     "rapport": 24.67,
+     "s": 0.69
+    }
+   },
+   "rapport_ffn": 24.69,
+   "parametres": 73366568
+  },
+  "conversion_ternaire_10": {
+   "checkpoint": "work/n2ac/mix1024-100m-30k.pt",
+   "sortie": "work/listes/73m-lh-10-tern.drvm",
+   "sha256": "29671ad47392a318efddb461cb84f69c043085b6557cb976e71342f087412a7f",
+   "valeurs": "ternaire",
+   "octets": 61952220,
+   "octets_f32": 293466272,
+   "densite": 0.1,
+   "seuil_hub": 0.95,
+   "ffn": {
+    "blocks.0.ffn.down.weight": {
+     "f32": 13107200,
+     "liste-h": 244596,
+     "valeurs": "ternaire",
+     "rapport": 53.59,
+     "s": 0.69
+    },
+    "blocks.0.ffn.gate.weight": {
+     "f32": 13107200,
+     "liste-h": 244620,
+     "valeurs": "ternaire",
+     "rapport": 53.58,
+     "s": 0.69
+    },
+    "blocks.0.ffn.up.weight": {
+     "f32": 13107200,
+     "liste-h": 244507,
+     "valeurs": "ternaire",
+     "rapport": 53.61,
+     "s": 0.69
+    },
+    "blocks.1.ffn.down.weight": {
+     "f32": 13107200,
+     "liste-h": 242184,
+     "valeurs": "ternaire",
+     "rapport": 54.12,
+     "s": 0.69
+    },
+    "blocks.1.ffn.gate.weight": {
+     "f32": 13107200,
+     "liste-h": 241734,
+     "valeurs": "ternaire",
+     "rapport": 54.22,
+     "s": 0.7
+    },
+    "blocks.1.ffn.up.weight": {
+     "f32": 13107200,
+     "liste-h": 242525,
+     "valeurs": "ternaire",
+     "rapport": 54.04,
+     "s": 0.7
+    },
+    "blocks.2.ffn.down.weight": {
+     "f32": 13107200,
+     "liste-h": 244292,
+     "valeurs": "ternaire",
+     "rapport": 53.65,
+     "s": 0.67
+    },
+    "blocks.2.ffn.gate.weight": {
+     "f32": 13107200,
+     "liste-h": 244373,
+     "valeurs": "ternaire",
+     "rapport": 53.64,
+     "s": 0.69
+    },
+    "blocks.2.ffn.up.weight": {
+     "f32": 13107200,
+     "liste-h": 244349,
+     "valeurs": "ternaire",
+     "rapport": 53.64,
+     "s": 0.69
+    },
+    "blocks.3.ffn.down.weight": {
+     "f32": 13107200,
+     "liste-h": 244657,
+     "valeurs": "ternaire",
+     "rapport": 53.57,
+     "s": 0.67
+    },
+    "blocks.3.ffn.gate.weight": {
+     "f32": 13107200,
+     "liste-h": 244608,
+     "valeurs": "ternaire",
+     "rapport": 53.58,
+     "s": 0.7
+    },
+    "blocks.3.ffn.up.weight": {
+     "f32": 13107200,
+     "liste-h": 244585,
+     "valeurs": "ternaire",
+     "rapport": 53.59,
+     "s": 0.71
+    },
+    "blocks.4.ffn.down.weight": {
+     "f32": 13107200,
+     "liste-h": 244703,
+     "valeurs": "ternaire",
+     "rapport": 53.56,
+     "s": 0.68
+    },
+    "blocks.4.ffn.gate.weight": {
+     "f32": 13107200,
+     "liste-h": 244599,
+     "valeurs": "ternaire",
+     "rapport": 53.59,
+     "s": 0.72
+    },
+    "blocks.4.ffn.up.weight": {
+     "f32": 13107200,
+     "liste-h": 244669,
+     "valeurs": "ternaire",
+     "rapport": 53.57,
+     "s": 0.69
+    },
+    "blocks.5.ffn.down.weight": {
+     "f32": 13107200,
+     "liste-h": 244659,
+     "valeurs": "ternaire",
+     "rapport": 53.57,
+     "s": 0.68
+    },
+    "blocks.5.ffn.gate.weight": {
+     "f32": 13107200,
+     "liste-h": 244668,
+     "valeurs": "ternaire",
+     "rapport": 53.57,
+     "s": 0.7
+    },
+    "blocks.5.ffn.up.weight": {
+     "f32": 13107200,
+     "liste-h": 244648,
+     "valeurs": "ternaire",
+     "rapport": 53.58,
+     "s": 0.71
+    }
+   },
+   "rapport_ffn": 53.68,
+   "parametres": 73366568
+  },
+  "conversion_dense_int8": {
+   "checkpoint": "work/n2ac/mix1024-100m-30k.pt",
+   "sortie": "work/listes/73m-dense-i8.drvm",
+   "sha256": "643ad7e7f946915d45a10e1b70e86d1255f5b9e71172991962f12e24bfa45ba7",
+   "valeurs": "int8",
+   "octets": 117001180,
+   "octets_f32": 293466272,
+   "densite": 1.0,
+   "seuil_hub": 0.95,
+   "ffn": {
+    "blocks.0.ffn.down.weight": {
+     "f32": 13107200,
+     "liste-h": 3302439,
+     "valeurs": "int8",
+     "rapport": 3.97,
+     "s": 0.21
+    },
+    "blocks.0.ffn.gate.weight": {
+     "f32": 13107200,
+     "liste-h": 3302439,
+     "valeurs": "int8",
+     "rapport": 3.97,
+     "s": 0.23
+    },
+    "blocks.0.ffn.up.weight": {
+     "f32": 13107200,
+     "liste-h": 3302439,
+     "valeurs": "int8",
+     "rapport": 3.97,
+     "s": 0.22
+    },
+    "blocks.1.ffn.down.weight": {
+     "f32": 13107200,
+     "liste-h": 3302439,
+     "valeurs": "int8",
+     "rapport": 3.97,
+     "s": 0.18
+    },
+    "blocks.1.ffn.gate.weight": {
+     "f32": 13107200,
+     "liste-h": 3302439,
+     "valeurs": "int8",
+     "rapport": 3.97,
+     "s": 0.23
+    },
+    "blocks.1.ffn.up.weight": {
+     "f32": 13107200,
+     "liste-h": 3302439,
+     "valeurs": "int8",
+     "rapport": 3.97,
+     "s": 0.22
+    },
+    "blocks.2.ffn.down.weight": {
+     "f32": 13107200,
+     "liste-h": 3302439,
+     "valeurs": "int8",
+     "rapport": 3.97,
+     "s": 0.17
+    },
+    "blocks.2.ffn.gate.weight": {
+     "f32": 13107200,
+     "liste-h": 3302439,
+     "valeurs": "int8",
+     "rapport": 3.97,
+     "s": 0.22
+    },
+    "blocks.2.ffn.up.weight": {
+     "f32": 13107200,
+     "liste-h": 3302439,
+     "valeurs": "int8",
+     "rapport": 3.97,
+     "s": 0.23
+    },
+    "blocks.3.ffn.down.weight": {
+     "f32": 13107200,
+     "liste-h": 3302439,
+     "valeurs": "int8",
+     "rapport": 3.97,
+     "s": 0.17
+    },
+    "blocks.3.ffn.gate.weight": {
+     "f32": 13107200,
+     "liste-h": 3302439,
+     "valeurs": "int8",
+     "rapport": 3.97,
+     "s": 0.22
+    },
+    "blocks.3.ffn.up.weight": {
+     "f32": 13107200,
+     "liste-h": 3302439,
+     "valeurs": "int8",
+     "rapport": 3.97,
+     "s": 0.22
+    },
+    "blocks.4.ffn.down.weight": {
+     "f32": 13107200,
+     "liste-h": 3302439,
+     "valeurs": "int8",
+     "rapport": 3.97,
+     "s": 0.17
+    },
+    "blocks.4.ffn.gate.weight": {
+     "f32": 13107200,
+     "liste-h": 3302439,
+     "valeurs": "int8",
+     "rapport": 3.97,
+     "s": 0.23
+    },
+    "blocks.4.ffn.up.weight": {
+     "f32": 13107200,
+     "liste-h": 3302439,
+     "valeurs": "int8",
+     "rapport": 3.97,
+     "s": 0.23
+    },
+    "blocks.5.ffn.down.weight": {
+     "f32": 13107200,
+     "liste-h": 3302439,
+     "valeurs": "int8",
+     "rapport": 3.97,
+     "s": 0.17
+    },
+    "blocks.5.ffn.gate.weight": {
+     "f32": 13107200,
+     "liste-h": 3302439,
+     "valeurs": "int8",
+     "rapport": 3.97,
+     "s": 0.23
+    },
+    "blocks.5.ffn.up.weight": {
+     "f32": 13107200,
+     "liste-h": 3302439,
+     "valeurs": "int8",
+     "rapport": 3.97,
+     "s": 0.24
+    }
+   },
+   "rapport_ffn": 3.97,
+   "parametres": 73366568
+  },
+  "bpb": {
+   "f32": 5.52637,
+   "dense_int8": 5.52448,
+   "liste_h_int8_10": 6.72644,
+   "liste_h_ternaire_10": 6.34833
+  },
+  "ecarte": "sur-apprentissage sévère (perte 1,18 nat en train contre 3,66 en validation) : la quantification agit comme un bruit régularisant (le ternaire, 186x moins précis, donne un meilleur bpb) — le point de contrôle n'est pas une référence de qualité",
+  "alerte": "son JSON annonce ppl_val 2,9406 ; le même ppl() rend 38,72, le Rust 45,25"
+ },
+ "controles": {
+  "support_exact": true,
+  "parite_logits_liste_h": 0.000141,
+  "parite_logits_f32": 1.94e-07,
+  "refus_rust_code": 3,
+  "kraft": 1.0,
+  "version_payload_refusee_si_inconnue": true
+ }
+}

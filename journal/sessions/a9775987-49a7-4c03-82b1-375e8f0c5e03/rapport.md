@@ -7,12 +7,12 @@
 | Identifiant | `a9775987-49a7-4c03-82b1-375e8f0c5e03` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:31 |
-| Durée | 29.8 h |
+| Durée | 29.9 h |
 | Tours | 18 |
-| Messages | 355 |
-| Appels d'outils | 403 |
+| Messages | 357 |
+| Appels d'outils | 405 |
 | Fichiers touchés | 25 |
-| Commandes | 319 |
+| Commandes | 321 |
 | Sous-agents | 0 |
 | Commits | 8 |
 | Compactages de contexte | 1 |
@@ -935,7 +935,7 @@ C'est ~30 min, et ça profite aussi à ton VS Code Windows.
 
 ### Tour 18 — go
 
-*32 appels d'outils.* Actions notables :
+*34 appels d'outils.* Actions notables :
 
 - bash — Inspect local profile and tool plugin ids
 - bash — Find bash/pwsh entries in dsh-base bundle
@@ -951,11 +951,56 @@ C'est ~30 min, et ça profite aussi à ton VS Code Windows.
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/windows/install.ps1`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/windows/dsh-local.ps1`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/windows/settings.snippet.json`
-- … et 18 autres
+- … et 20 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit (hook d'archivage, session concurrente incluse)
+⏵ Bilan : le client Windows est prêt, le serveur est sur la LAN avec clé
+
+**C'est fait et commité (`c7fec807`).** Le TUI DSH peut tourner sur Windows, les modèles restent sur Hauru.
+
+\## Côté Hauru — le serveur est maintenant sur la LAN
+
+`serve.sh` accepte `HOST` et `HAURU_LOCAL_KEY` ; le serveur tourne en `0.0.0.0:8000` avec la clé :
+
+| route | sans clé | avec `Bearer hauru-local` |
+|---|---|---|
+| `/health` | 200 | 200 |
+| `/v1/models` | **200** (public) | 200 |
+| `/v1/chat/completions` | **401** | **200** |
+| `/props`, `/slots` | 401 | 200 |
+
+Testé depuis `192.168.1.101` (chat 200 avec la clé, 401 sans), avec DSH headless local (exit 0) et le garde-fou actif (le serveur désigné est laissé). Le serveur tourne toujours (`pid 1437292`, 4 slots, 32 k).
+
+\## Côté Windows — le kit est dans `tools/windows/`
+
+- **`README.md`** — le mode d'emploi complet (natif, WSL2, Copilot/Continue, sécurité, fork, dépannage).
+- **`profile/`** — le profil `local-win` : agent `hauru-local/qwen3-30b-a3b` (32 k), sous-agent `deepseek-flash` optionnel, LAN + clé.
+- **`install.ps1`** — Node ≥ 22.19, CLI DSH, profil, pnpm, test du serveur, clés Copilot (`-ConfigureVsCode`).
+- **`dsh-local.ps1`** — vérifie `/health`, puis lance `dsh local-win` sur le workspace.
+- **`settings.snippet.json`** — les clés Copilot pour `%APPDATA%\Code\User\settings.json`.
+
+Le TUI est `@deepseek-harness-tui/dsh-tui` **0.14.0, MIT** (`ccch1mneyyy/dsh-TUI`), Node/Ink, sans restriction d'OS ; le DSH de base **active `pwsh` sur Windows** et désactive `bash`. Le natif fonctionne ; WSL2 est le filet.
+
+\## Côté Hauru — les clients sont alignés sur la clé
+
+`~/.config/Code/User/settings.json` : `apiKey: hauru-local` (en plus du `serverUrl` 127.0.0.1) ; `~/.continue/config.yaml` : l'entrée locale est devenue **Qwen3 30B + `apiKey`**. Dans VS Code : **« Configure Server »** (clé), **« Test Server Connection »**, **« Refresh Models »**.
+
+\## Ce qui te reste à faire
+
+1. **Firewall** (une fois, avec ton mot de passe) :
+   ```bash
+   sudo ufw allow from 192.168.1.0/24 to any port 8000 proto tcp
+   ```
+2. **Windows** :
+   ```powershell
+   cd tools\windows
+   .\install.ps1 -ServerUrl http://192.168.1.101:8000 -ApiKey hauru-local
+   .\dsh-local.ps1 -Workspace C:\Users\denst02\gits\Qtrinet
+   ```
+3. **Copilot Windows** : coller `settings.snippet.json` dans `%APPDATA%\Code\User\settings.json`, puis les trois commandes de la passerelle.
+4. **Le fork** (optionnel) : `ccch1mneyyy/dsh-TUI` est MIT ; on peut y mettre un preset Window
+… [541 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -1031,7 +1076,7 @@ C'est ~30 min, et ça profite aussi à ton VS Code Windows.
 - **T1** Inspect en-cours format without long session
 - **T1** Read results protocol
 - **T1** Read continuity intro and filing rules
-- … et 279 autres
+- … et 281 autres
 
 ## 4. Mesures et résultats marquants
 
