@@ -7,14 +7,14 @@
 | Identifiant | `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-23 13:17 |
-| Durée | 3.1 h |
+| Durée | 3.2 h |
 | Tours | 3 |
-| Messages | 298 |
-| Appels d'outils | 315 |
+| Messages | 310 |
+| Appels d'outils | 327 |
 | Fichiers touchés | 13 |
-| Commandes | 277 |
+| Commandes | 288 |
 | Sous-agents | 0 |
-| Commits | 7 |
+| Commits | 8 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -139,7 +139,7 @@ Le coût ne dépend **que de la densité** (même chiffre au millième sur deux 
 
 ### Tour 3 — fait les améliorations au moteur, ensuite au natif
 
-*98 appels d'outils.* Actions notables :
+*110 appels d'outils.* Actions notables :
 
 - bash — Inspect Rust DRVM tensor reading
 - bash — Read Rust tensor accessor
@@ -155,11 +155,11 @@ Le coût ne dépend **que de la densité** (même chiffre au millième sur deux 
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/drvm_listes.py`
 - bash — Fix nnz and patch numpy reader
 - bash — End-to-end test: f32 DRVM vs liste-h DRVM
-- … et 83 autres
+- … et 94 autres
 
 **Synthèse produite :**
 
-⏵ Moteur d'abord : `liste-h` dans DRVM (format, décodeur, refus explicite du Rust)
+⏵ Moteur livré ; je lance maintenant le natif (11,8 M, dense contre liste imposée)
 
 ## 3. Travail accompli
 
@@ -223,7 +223,7 @@ Le coût ne dépend **que de la densité** (même chiffre au millième sur deux 
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 237 autres
+- … et 248 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -341,6 +341,13 @@ Le coût ne dépend **que de la densité** (même chiffre au millième sur deux 
 - **T3** `int8      bpb 4.29187 (Δ +0.67354, +18.61%) · 0.63 Mo contre 2.30 · FFN x21.32`
 - **T3** `ternaire  bpb 4.29085 (Δ +0.67252, +18.59%) · 0.59 Mo contre 2.30 · FFN x39.81`
 - **T3** `[still running after 60000ms; moved to background job bash-277]`
+- **T3** `0, 13580 MiB, 99 %`
+- **T3** `1, 10730 MiB, 0 %`
+- **T3** `✅ 2. un adaptateur NUL ne change RIEN : « perplexité 11163272.0495 sur » = « perplexité 11163272.0495 sur »`
+- **T3** `(2 638 contre 5 088 à 20 %) : choisir des positions regroupées dans l'ordre par norme paie à masse égale.`
+- **T3** `Le bon cadre (restructurer, pas compresser) : profils ternaires par neurone (top-q % positif, bas-20 % négatif),`
+- **T3** `groupement par accord de profils, balayage des seuils, **8 couches × 3 matrices sur GPU** (torch, 2 × RTX 5000).`
+- … (tronqué)
 
 ## 5. Erreurs rencontrées
 
@@ -369,4 +376,5 @@ Le coût ne dépend **que de la densité** (même chiffre au millième sur deux 
 - RODAGE — LE 11,8 M REPRODUIT LE −39,4 % DU BANC (656 CONTRE 1 082 BITS/LISTE, 17 S LES 100 PAS) : LA CAMPAGNE DE NUIT TIENT EN 51 MINUTES, LE DISPOSITIF EST VAL
 - JOURNAL — LE 23/11 RÉGÉNÉRÉ APRÈS LE RODAGE DU NATIF (11,8 M, −39,4 %, 51 MIN DE CAMPAGNE)" 2>&1 | tail -2; python3 tools/verifie_journal.py 2>&1 | tail -1
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/msg3.txt <<'EOF' MOTEUR — LE FFN NATIF ENTRE DANS DRVM EN LISTES : FICHIER ÷4,05, PARITÉ 1,4·10
+- PORTES — LA PORTE RESSOURCES SUIT LA RÈGLE 11 (L'AGENT DÉSIGNÉ EST TOLÉRÉ, L'ALLOWLIST EST LUE) ET LE JOURNAL DU 22/11 PERD SA LIGNE DE TABLEAU ORPHELINE (|UNIO
 

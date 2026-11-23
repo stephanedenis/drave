@@ -24,12 +24,37 @@ if ! python3 tools/ressources.py --check; then
     exit 1
 fi
 echo "  ✅ registre cohérent ; les avertissements de stockage/NUMA sont affichés, pas fatals"
-echo "  === GPU : aucun serveur local d'inférence (llama-server, ollama) ==="
-if nvidia-smi --query-compute-apps=pid,process_name --format=csv,noheader 2>/dev/null \
-        | grep -Eiq 'llama-server|ollama|llama-cpp'; then
-    echo "  ❌ un serveur local occupe un GPU — les GPU sont exclusivement réservés à Drave"
+echo "  === GPU : l'agent local DÉSIGNÉ est toléré (règle 11), aucun autre serveur ==="
+# La règle 11 a changé le 23/11 : un llama.cpp DÉSIGNÉ (allowlist) peut servir l'agent en
+# priorité basse, un run lourd de Drave le préempte. Cette porte exigeait « aucun serveur »,
+# ce qui contredisait la règle : elle vérifiait l'ancien monde. Désormais elle lit l'allowlist
+# et ne refuse que ce qui n'y est pas.
+ALLOW="tools/agent-local/gpu-guard.allow"
+tolere=0
+refuse=0
+for pid in $(nvidia-smi --query-compute-apps=pid --format=csv,noheader 2>/dev/null | tr -d ' '); do
+    [ -r "/proc/$pid/cmdline" ] || continue
+    cmd=$(tr '\0' ' ' < "/proc/$pid/cmdline")
+    case "$cmd" in
+      *llama-server*|*ollama*|*llama-cpp*)
+        motif=""
+        if [ -r "$ALLOW" ]; then
+            motif=$(grep -v '^[[:space:]]*#' "$ALLOW" | grep -v '^[[:space:]]*$' | paste -sd'|' -)
+        fi
+        if [ -n "$motif" ] && printf '%s' "$cmd" | grep -Eq -- "$motif"; then
+            tolere=$((tolere+1))
+            echo "     ✅ serveur désigné de l'agent (allowlist) : ${cmd:0:100}"
+        else
+            refuse=$((refuse+1))
+            echo "     ❌ serveur non autorisé sur GPU : ${cmd:0:120}"
+        fi
+        ;;
+    esac
+done
+if [ "$refuse" != "0" ]; then
+    echo "  ❌ $refuse serveur(s) non autorisé(s) — les GPU sont réservés à Drave hors allowlist"
     exit 1
 fi
-echo "     ✅ GPU libres ou occupés par Drave ; aucun serveur local"
+echo "     ✅ GPU : Drave + $tolere serveur(s) désigné(s), aucun intrus"
 echo "✅ porte ressources verte : autotest 9 cas, registre cohérent, GPU réservés à Drave"
 exit 0

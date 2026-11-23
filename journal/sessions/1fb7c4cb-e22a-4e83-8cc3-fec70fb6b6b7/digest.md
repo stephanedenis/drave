@@ -5351,3 +5351,182 @@ A  tools/porte-drvm-listes.sh
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/msg3.txt <<'EOF'\nMOTEUR — LE FFN NATIF ENTRE DANS DRVM EN LISTES : FICHIER ÷4,05, PARITÉ 1,4·10⁻⁴, LE RUST REFUSE (CODE 3) ; LA COMPRESSION APRÈS COUP COÛTE +18,6 % DE BPB LÀ OÙ LA CONTRAINTE ENTRAÎNÉE COÛTE +0,30 %\n\nLe … [3071 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-277]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-277", "timeout_ms": 180000, "wait": true}`
+
+  ```
+create mode 100644 tools/bpb_natif.py
+ create mode 100644 tools/drvm_listes.py
+ create mode 100755 tools/porte-drvm-listes.sh
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Moteur livré ; je lance maintenant le natif (11,8 M, dense contre liste imposée)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && nohup env PAS=3000 GRAINES=\"1 2\" VARIANTES=\"libre uniforme hubs taille\" DEVICE=cuda \\\n  SORTIE=reports/listes-natif-12m.json LOG=work/listes/natif-12m.log \\\n  bash tools/nuit-natif-listes.sh > work/listes/natif-12m-lancement. … [180 caractères tronqués]`
+
+  ```
+natif en listes · pas 3000 · graines 1 2 · densité 0.10 · libre uniforme hubs taille · cuda
+log : work/listes/natif-12m.log · sortie : reports/listes-natif-12m.json
+lancé : pid 1711694 · suivre avec  tail -f work/listes/natif-12m.log
+  train 64000000 o · val 2000000 o · pin fae5bb7389c6c0a93d3d4400886d7912fe4afdb1788fe2df34eb1b3d01acb52f · cuda
+  libre d=0.1 graine=1
+    pas     1 · bpb 7.6593 · 1 s
+  ```
+
+- **bash** `{"command": "nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv 2>/dev/null | head -3; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && wc -l < work/portes/passe-1123-1445/registre.txt 2>/dev/null; awk '$2 != 0' work/portes/passe-1123-1445/registre.txt 2>/dev/null; tail -1 wo … [106 caractères tronqués]`
+
+  ```
+index, memory.used [MiB], utilization.gpu [%]
+0, 13580 MiB, 99 %
+1, 10730 MiB, 0 %
+93
+porte-indice 1 861
+porte-melange 1 107
+porte-reflexe 1 148
+porte-ressources 1 1
+porte-tableaux 1 1
+--- 87 vertes, 5 rouges ---
+Journaux complets : work/portes/passe-1123-1445
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for p in tableaux ressources reflexe; do echo \"=== $p ===\"; tail -6 work/portes/passe-1123-1445/porte-$p.log 2>/dev/null; done", "description": "Inspect the three new red gates"}`
+
+  ```
+=== tableaux ===
+  ❌ 1 tableau(x) ne rendront pas (mistune refuse le tableau ENTIER) :
+     journal/2026-11-22/moteur.md:130 — ligne de tableau sans en-tête ni séparateur (orpheline)
+  1991 fichier(s) examiné(s)
+=== ressources ===
+  ✅ autotest : 9 cas (claim, conflit, file, admission, check)
+  ✅ registre cohérent : aucune ressource sur-réservée.
+  ⚠ nvme_raid : 25 Gio libres seulement
+  ✅ registre cohérent ; les avertissements de stockage/NUMA sont affichés, pas fatals
+  === GPU : aucun serveur local d'inférence (llama-server, ollama) ===
+  ❌ un serveur local occupe un GPU — les GPU sont exclusivement réservés à Drave
+=== reflexe ===
+  ✅ 1. le moteur REFUSE l'adaptateur sans tête partielle — et il le dit (refusé plutôt qu'ignoré)
+  ✅ 2. un adaptateur NUL ne change RIEN : « perplexité 11163272.0495 sur » = « perplexité 11163272.0495 sur »
+  ❌ l'outil n'imprime pas la table d'accord :
+    )  # Calls into the C++ engine to run the backward pass
+    ^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 592.00 MiB. GPU 0 has a total capacity of 15.55 GiB of which 455.44 MiB is free. Process 1437292 has 10.47 GiB memory in use. Including non-PyTorch memory, this process has 4.6
+… [412 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 120,136p journal/2026-11-22/moteur.md && echo \"=== git status ===\" && git status --short journal/2026-11-22/moteur.md", "description": "Inspect orphan table in journal"}`
+
+  ```
+(2 638 contre 5 088 à 20 %) : choisir des positions regroupées dans l'ordre par norme paie à masse égale.
+Le contrôle aléatoire est le plus mauvais partout.
+
+
+### 23/11 — A6 : la segmentation par profils positifs et négatifs
+
+Le bon cadre (restructurer, pas compresser) : profils ternaires par neurone (top-q % positif, bas-20 % négatif),
+groupement par accord de profils, balayage des seuils, **8 couches × 3 matrices sur GPU** (torch, 2 × RTX 5000).
+
+**Pas de groupes partagés.** À q+ = 1 %, 174 groupes de taille médiane 2 couvrent 72 % (chaînage) avec un partage
+|union|/Σ = **0,95** ; à q+ = 5-20 % et seuil 0,05, **un seul groupe** couvre 100 % (chaînage classique) ; au seuil
+0,15, 47 groupes de taille 2, partage 0,86. Le **noyau négatif** (intersection des bas-20 %) est à **4 %**. Autrement
+dit : chaque neurone a son jeu de connexions **privé**, en positif comme en négatif.
+
+C'est la cinquième mesure indépendante qui dit la même chose. La segmentation que la vision demande n'existe pas dans
+ce modèle : elle doit être **produite** (quantification structurée à groupes imposés, ou entraînement avec un objectif
+de localité), et les architectures d'élagage devront être testées **sur ces 
+… [61 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 126,134p journal/2026-11-22/moteur.md | cat -A | head -12 | cut -c1-160", "description": "Show line 130 with markers"}`
+
+  ```
+Le bon cadre (restructurer, pas compresser) : profils ternaires par neurone (top-q % positif, bas-20 % nM-CM-)gatif),$
+groupement par accord de profils, balayage des seuils, **8 couches M-CM-^W 3 matrices sur GPU** (torch, 2 M-CM-^W RTX 5000).$
+$
+**Pas de groupes partagM-CM-)s.** M-CM-^@ q+ = 1 %, 174 groupes de taille mM-CM-)diane 2 couvrent 72 % (chaM-CM-.nage) avec un partage$
+|union|/M-NM-# = **0,95** ; M-CM-  q+ = 5-20 % et seuil 0,05, **un seul groupe** couvre 100 % (chaM-CM-.nage classique) ; au seuil$
+0,15, 47 groupes de taille 2, partage 0,86. Le **noyau nM-CM-)gatif** (intersection des bas-20 %) est M-CM-  **4 %**. Autrement$
+dit : chaque neurone a son jeu de connexions **privM-CM-)**, en positif comme en nM-CM-)gatif.$
+$
+C'est la cinquiM-CM-(me mesure indM-CM-)pendante qui dit la mM-CM-*me chose. La segmentation que la vision demande n'existe pas dans$
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"journal/2026-11-22/moteur.md\"); s=p.read_text()\ns=s.replace(\"avec un partage\\n|union|/Σ = **0,95** ;\",\"avec un partage |union|/Σ = **0,95** ;\")\np.write_text(s); print(\"ok\" … [284 caractères tronqués]`
+
+  ```
+ok
+  ✅ 1992 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 5321 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code)
+  ✅ la page vivante date du dernier commit (2026-11-23)
+code=0
+27:echo "  === GPU : aucun serveur local d'inférence (llama-server, ollama) ==="
+29:        | grep -Eiq 'llama-server|ollama|llama-cpp'; then
+30:    echo "  ❌ un serveur local occupe un GPU — les GPU sont exclusivement réservés à Drave"
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 20,40p tools/porte-ressources.sh && echo \"=== allowlist ===\" && cat tools/agent-local/gpu-guard.allow && grep -n \"gpu-guard\\|allow\" docs/pilotage/en-cours.md docs/methode/ressources.md | head -5", "description": "Read res … [25 caractères tronqués]`
+
+  ```
+exit 1
+fi
+if ! python3 tools/ressources.py --check; then
+    echo "  ❌ registre incohérent : une ressource est sur-réservée"
+    exit 1
+fi
+echo "  ✅ registre cohérent ; les avertissements de stockage/NUMA sont affichés, pas fatals"
+echo "  === GPU : aucun serveur local d'inférence (llama-server, ollama) ==="
+if nvidia-smi --query-compute-apps=pid,process_name --format=csv,noheader 2>/dev/null \
+        | grep -Eiq 'llama-server|ollama|llama-cpp'; then
+    echo "  ❌ un serveur local occupe un GPU — les GPU sont exclusivement réservés à Drave"
+    exit 1
+fi
+echo "     ✅ GPU libres ou occupés par Drave ; aucun serveur local"
+echo "✅ porte ressources verte : autotest 9 cas, registre cohérent, GPU réservés à Drave"
+exit 0
+=== allowlist ===
+# Serveur d'agent local autorisé : un des modèles désignés, sur le port 8000.
+-m .*(qwen3-30b-a3b-Q4_K_M|Ternary-Bonsai-2-27B-Q2_0|gpt-oss-120b-MXFP4)\.gguf .*--port 8000
+docs/pilotage/en-cours.md:45:- **Coût et agent local** : **149,03 $** DSH contre **0,148 $** professeur (**1 005×**) ; **Qwen3-30B-A3B local** : **5/5** outils, **0,42 s** contre **1,34 s** (**3,2×**), **0 $** ; **règle 11** : agent local GPU0, allowlist testée ; **Windows** : client
+… [615 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/porte-ressources.sh\"); s=p.read_text()\nold = '''echo \"  === GPU : aucun serveur local d'inférence (llama-server, ollama) ===\"\nif nvidia-smi --query-compute-apps=pid,proce … [2111 caractères tronqués]`
+
+  ```
+ok
+  ✅ registre cohérent ; les avertissements de stockage/NUMA sont affichés, pas fatals
+  === GPU : l'agent local DÉSIGNÉ est toléré (règle 11), aucun autre serveur ===
+     ✅ serveur désigné de l'agent (allowlist) : /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server -m /home/stephane/Fast
+     ✅ serveur désigné de l'agent (allowlist) : /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server -m /home/stephane/Fast
+     ✅ GPU : Drave + 2 serveur(s) désigné(s), aucun intrus
+✅ porte ressources verte : autotest 9 cas, registre cohérent, GPU réservés à Drave
+code=0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E \"^  (libre|uniforme|hubs|taille) d=|^    bpb [0-9]\" work/listes/natif-12m.log | tail -8; grep -c \"porte-sessions\" work/portes/passe-1123-1445/registre.txt; grep \"porte-sessions\" work/portes/passe-1123-1445/registre.txt" … [59 caractères tronqués]`
+
+  ```
+libre d=0.1 graine=1
+1
+porte-sessions 0 0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -6 work/listes/natif-12m.log && ps -eo pid,etime,pcpu,args | grep \"[b]ench_listes\" | head -2 && nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv,noheader", "description": "Check training liveness"}`
+
+  ```
+train 64000000 o · val 2000000 o · pin fae5bb7389c6c0a93d3d4400886d7912fe4afdb1788fe2df34eb1b3d01acb52f · cuda
+  libre d=0.1 graine=1
+    pas     1 · bpb 7.6593 · 1 s
+1711694       01:17  104 /home/stephane/gpu-env/bin/python tools/bench_listes.py --variantes libre uniforme hubs taille --densites 0.10 --graines 1 2 --pas 3000 --seq 256 --lot 32 --lr 5e-4 --dim 224 --blocs 6 --experts 8 --expert-hidden 288 --hub-frac 0.5 --n-lots-eval 10 --device cuda --octets-train 64000000 --octets-val 2000000 --sortie reports/listes-natif-12m.json --sauver work/listes/pt-natif --drvm work/listes/drave-n12-hubs.drvm
+13580 MiB, 99 %
+10730 MiB, 0 %
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/porte-ressources.sh journal/2026-11-22/moteur.md && git commit -m \"PORTES — LA PORTE RESSOURCES SUIT LA RÈGLE 11 (L'AGENT DÉSIGNÉ EST TOLÉRÉ, L'ALLOWLIST EST LUE) ET LE JOURNAL DU 22/11 PERD SA LIGNE DE TABLEAU ORPHELI … [85 caractères tronqués]`

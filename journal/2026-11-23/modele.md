@@ -4,30 +4,32 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (3)
+## Commits du jour (4)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 14:56 | `e58032e9` | LISTES — SUR LES VRAIS NATIFS, LE COÛT NE DÉPEND QUE DE LA DENSITÉ (0,571 B/POIDS À 10 %, ZÉRO HUB) ; ET LE FORMAT NE GAGNE QUE LES OCTETS (CSR ×0,5 LE DENSE) | `en-cours.md`, `natif-plan.md`, `roadmap.md` (+19) |
 | 14:59 | `fef6742b` | JOURNAL — LE 23/11 : LE TOURNAMENT « TARIF ÉCONOMIQUE » CONSIGNE LE COÛT DES LISTES SUR LES VRAIS NATIFS (0,571 B/POIDS, ZÉRO HUB) ET LE NÉGATIF DE VITESSE (CSR ×0,5 LE DENSE), AVEC LA FILE DU NATIF EN NEUF LIGNES | `README.md`, `distribue.md`, `docs.md` (+12) |
 | 15:05 | `d07d5d39` | RODAGE — LE 11,8 M REPRODUIT LE −39,4 % DU BANC (656 CONTRE 1 082 BITS/LISTE, 17 S LES 100 PAS) : LA CAMPAGNE DE NUIT TIENT EN 51 MINUTES, LE DISPOSITIF EST VALIDÉ À L'ÉCHELLE | `en-cours.md`, `natif-plan.md`, `README.md` (+15) |
+| 16:24 | `9f79913c` | MOTEUR — LE FFN NATIF ENTRE DANS DRVM EN LISTES : FICHIER ÷4,05, PARITÉ 1,4·10⁻⁴, LE RUST REFUSE (CODE 3) ; LA COMPRESSION APRÈS COUP COÛTE +18,6 % DE BPB LÀ OÙ LA CONTRAINTE ENTRAÎNÉE COÛTE +0,30 % | `en-cours.md`, `natif-plan.md`, `roadmap.md` (+25) |
 
 ## Chiffres du jour
 
-`−39,4 %` · `×0,5` · `0,571` · `10 %`
+`+18,6 %` · `+0,30 %` · `÷4,05` · `−39,4 %` · `×0,5` · `0,571` · `10 %`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
 ## Sessions actives ce jour
 
 - `12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6` — Combien font 17 × 23 (début 2026-11-23 11:35, 0.0 h) → [rapport](../sessions/12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6/rapport.md) · [digest](../sessions/12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6/digest.md)
-- `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` — Optimisation Drave natif par adressage Huffman (début 2026-11-23 13:17, 3.1 h) → [rapport](../sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/rapport.md) · [digest](../sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/digest.md)
+- `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` — Optimisation Drave natif par adressage Huffman (début 2026-11-23 13:17, 3.2 h) → [rapport](../sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/rapport.md) · [digest](../sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/digest.md)
 - `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Clôturer les sessions du workspace (début 2026-11-22 09:31, 29.9 h) → [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md)
 - `be8f61ed-3c24-4e20-9373-1cb30f8605f6` — Ternary-Bonsai-2-27B comme candidat pour Drave (début 2026-11-22 09:43, 27.6 h) → [rapport](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md) · [digest](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md)
 
 ## Mesures et rapports touchés
 
 - [reports/INDEX.md](../../reports/INDEX.md)
+- [reports/rapport-drvm-listes.md](../../reports/rapport-drvm-listes.md)
 - [reports/rapport-listes-modele-natif.md](../../reports/rapport-listes-modele-natif.md)
 
 <!-- notes -->
