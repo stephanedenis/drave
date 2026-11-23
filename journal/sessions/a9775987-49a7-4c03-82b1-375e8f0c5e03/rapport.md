@@ -7,14 +7,14 @@
 | Identifiant | `a9775987-49a7-4c03-82b1-375e8f0c5e03` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:31 |
-| Durée | 23.6 h |
-| Tours | 12 |
-| Messages | 245 |
-| Appels d'outils | 296 |
-| Fichiers touchés | 17 |
-| Commandes | 231 |
+| Durée | 26.2 h |
+| Tours | 13 |
+| Messages | 275 |
+| Appels d'outils | 326 |
+| Fichiers touchés | 18 |
+| Commandes | 256 |
 | Sous-agents | 0 |
-| Commits | 4 |
+| Commits | 5 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -42,6 +42,8 @@
 **Tour 11** — On peut télécharger d'autres modèles au besoin. on peut aussi avoir notre fork de dsh pour une autonomie totale et mettre les frontier model en subagent.
 
 **Tour 12** — oui, et d'ici là on essaie d'avoir tous les fichiers déjà téléchargés pour ne pas perdre de temps
+
+**Tour 13** — ding!
 
 ## 2. Déroulé, étape par étape
 
@@ -607,6 +609,30 @@ Si le 30B charge mal ou échoue aux outils : `serve.sh gpt-oss` (63 Go en RAM, 1
 
 Les deux risques à surveiller au premier lancement : le **KV à 32 k** sur 18,5 Go de poids (si OOM, `-c 16384`), et `-sm tensor` si le build n'a pas NCCL (repli `-sm layer`). Le reste — profil, banc, garde-fou — est prêt.
 
+### Tour 13 — ding!
+
+*30 appels d'outils.* Actions notables :
+
+- bash — Check time, GPU, guard and API key
+- bash — Stop guard, start Qwen3 server, wait for health
+- job_output
+- bash — Run 5-tool benchmark local vs API
+- bash — Fix accent normalization and rerun benchmark
+- bash — Run DSH headless with local model
+- bash — Test frontier model as subagent from local main
+- bash — Inspect trace for subagent delegation
+- bash — Inspect both headless traces and subagent config
+- bash — Show subagent call arguments and result
+- bash — Extract bench stats and GPU memory
+- bash — Separate local model usage in cost meter
+- bash — Copy benchmark JSON to reports
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-agent-local-qwen3.md`
+- … et 13 autres
+
+**Synthèse produite :**
+
+⏵ Attente du commit (hook d'archivage : sessions locales incluses)
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
@@ -630,6 +656,7 @@ Les deux risques à surveiller au premier lancement : le **KV à 32 k** sur 18,5
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/agent-local/cordis.local.yml` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/agent-local/banc.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/agent-local/check.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-agent-local-qwen3.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -673,7 +700,7 @@ Les deux risques à surveiller au premier lancement : le **KV à 32 k** sur 18,5
 - **T1** Inspect en-cours format without long session
 - **T1** Read results protocol
 - **T1** Read continuity intro and filing rules
-- … et 191 autres
+- … et 216 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -813,4 +840,5 @@ Les deux risques à surveiller au premier lancement : le **KV à 32 k** sur 18,5
 - COÛT — L'AGENT DSH COÛTE 1 005× LE PROFESSEUR (149,03 \$ CONTRE 0,148 \$ SUR 54 JOURS) ; 60 % AU PLEIN TARIF, 56 % EN LECTURE DE CACHE — LA NUIT N'EST PAS « ZÉR
 - DIRECTIVES — LA NUIT SE PRÉPARE EN REMISÉE ET S'EXÉCUTE EN LOCAL : LA RÈGLE 12, PLANS-TARIF ET CONTINUITÉ PORTENT LE CYCLE ; L'AGENT LANCE, VÉRIFIE, N'EXPLORE P
 - PASSE DE NUIT — 91 PORTES, 88 VERTES, 3 ROUGES : INDICE (829 S) ET MELANGE (107 S) STRUCTURELLES, SESSIONS TRANSIENTE (HEARTBEAT PÉRIMÉ DE 651 MIN) REJOUÉE VERT
+- AGENT LOCAL — QWEN3-30B-A3B PILOTE DSH : 5/5 OUTILS COMME LA FRONTIÈRE, 0,42 S CONTRE 1,34 S (3,2×), 52-60 T/S, 32 K SANS TRONCATURE ; LE SOUS-AGENT EST APPELÉ"
 

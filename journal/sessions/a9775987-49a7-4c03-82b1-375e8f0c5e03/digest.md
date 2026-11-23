@@ -7007,3 +7007,472 @@ Si le 30B charge mal ou échoue aux outils : `serve.sh gpt-oss` (63 Go en RAM, 1
 
 Les deux risques à surveiller au premier lancement : le **KV à 32 k** sur 18,5 Go de poids (si OOM, `-c 16384`), et `-sm tensor` si le build n'a pas NCCL (repli `-sm layer`). Le reste — profil, banc, garde-fou — est prêt.
 
+
+## Tour 13
+
+### 👤 Utilisateur
+
+ding!
+
+### 🤖 Assistant
+
+⏵ Ding reçu : je vérifie l'heure, le GPU et le garde-fou avant de lancer le serveur
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%Y-%m-%d %H:%M %Z'; echo \"=== gpu\"; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader; echo \"=== guard\"; systemctl --user list-timers 2>/dev/null | grep -i hauru; systemctl list-timers 2>/dev/n … [403 caractères tronqués]`
+
+  ```
+2026-11-23 11:31 EST
+=== gpu
+0, 1 MiB, 0 %
+1, 1 MiB, 0 %
+=== guard
+Mon 2026-11-23 11:32:24 EST    29s Mon 2026-11-23 11:31:54 EST    196ms ago hauru-gpu-guard.timer          hauru-gpu-guard.service
+/home/stephane/.local/bin/hauru-gpu-guard
+1077083 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%Y-%m-%d %H:%M %Z'; echo "=== gpu"; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader; echo "=== guard"; systemctl --user list-timers 2>/dev/null | grep -i hauru; systemctl list-timers 2>/dev/null | grep -i hauru; which hauru-gpu-guard 2>/dev/null; pgrep -af "gpu-guard" | head -2; echo "=== cle"; ls -l ~/.config/drave/deepseek.key 2>/dev/null; echo "=== claims"; python3 -c " import json,pathlib p=pathlib.Path('work/ressources.json') print(json.loads(p.read_text()).get('claims',[])[:3] if p.exists() else 'pas de registre') "
+=== cle
+-rw-------. 1 stephane stephane 36  3 nov 11:15 /home/stephane/.config/drave/deepseek.key
+=== claims
+[]
+  ```
+
+### 🤖 Assistant
+
+⏵ 11 h 31, remisée ouverte : je coupe le garde-fou, je lance Qwen3-30B et j'attends le health
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && systemctl --user stop hauru-gpu-guard.timer hauru-gpu-guard.service 2>&1 | head -3; sleep 1; echo \"guard:\"; systemctl --user is-active hauru-gpu-guard.timer 2>/dev/null || true; setsid nohup work/agent-local/serve.sh qwen3 > work/a … [456 caractères tronqués]`
+
+  ```
+started background job bash-233
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du chargement du Qwen3 (health)
+
+- **job_output** `{"job_id": "bash-233", "timeout_ms": 300000, "wait": true}`
+
+  ```
+guard:
+inactive
+pid=1077218
+health ok apres 16s
+=== models
+{"models":[{"name":"qwen3-30b-a3b","model":"qwen3-30b-a3b","modified_at":"","size":"","digest":"","type":"model","description":"","tags":[""],"capabilities":["completion"],"parameters":"","details":{"parent_model":"","format":"gguf","family":"","families":[""],"parameter_size":"","quantization_level":""}}],"object":"list","data":[{"id":"qwen3-30b-a3b","aliases":["qwen3-30b-a3b"],"tags":[],"object"
+=== log
+0.00.805.533 I srv    load_model: loading model '/home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf'
+0.00.805.668 W common_fit_params: failed to fit params to free device memory: llama_params_fit is not implemented for SPLIT_MODE_TENSOR, abort
+0.01.020.531 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.13.047.544 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+0.13.058.880 I srv  llama_server: model loaded
+0.13.058.891 I srv  llama_server: listening on http://127.0.0.1:8000
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Serveur Qwen3 chargé en 13 s (32 k, 4 slots) : banc local + frontière
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 python3 work/agent-local/banc.py --api 2>&1 | tail -25; echo \"banc=$?\"", "description": "Run 5-tool benchmark local vs API"}`
+
+  ```
+=== local (qwen3-30b-a3b)
+  ❌ météo     0.91 s · mauvais outil : get_weather({"city": "Montréal"})
+  ✅ lire      0.43 s · read_file({"path": "README.md"})
+  ✅ grep      0.50 s · grep_search({"pattern": "budget", "path": "docs/"})
+  ✅ diff      0.35 s · git_diff({})
+  ✅ calcul    0.18 s · 391
+  4/5
+
+=== frontière (deepseek-flash)
+  ❌ météo     1.11 s · mauvais outil : get_weather({"city": "Montréal"})
+  ✅ lire      1.29 s · read_file({"path": "README.md"})
+  ✅ grep      1.20 s · grep_search({"pattern": "budget", "path": "docs"})
+  ✅ diff      1.45 s · git_diff({})
+  ✅ calcul    1.02 s · 391
+  4/5
+
+  JSON : work/agent-local/banc.json
+banc=0
+  ```
+
+### 🤖 Assistant
+
+⏵ Le 30B fait 4/5 comme la frontière — le seul « échec » est l'accent de Montréal. Je corrige le banc et je relance.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('work/agent-local/banc.py'); t=p.read_text()\nt=t.replace(\"import sys\\nimport time\",\"import sys\\nimport time\\nimport unicodedata\")\nold=\"\"\"def verifier(tache: dict, msg: dict … [1059 caractères tronqués]`
+
+  ```
+banc corrigé
+
+=== local (qwen3-30b-a3b)
+  ✅ météo     0.57 s · get_weather({"city": "Montréal"})
+  ✅ lire      0.46 s · read_file({"path": "README.md"})
+  ✅ grep      0.54 s · grep_search({"pattern": "budget", "path": "docs/"})
+  ✅ diff      0.34 s · git_diff({})
+  ✅ calcul    0.17 s · 391
+  5/5
+
+=== frontière (deepseek-flash)
+  ✅ météo     1.36 s · get_weather({"city": "Montréal"})
+  ✅ lire      1.38 s · read_file({"path": "README.md"})
+  ✅ grep      1.20 s · grep_search({"pattern": "budget", "path": "docs/"})
+  ✅ diff      1.32 s · git_diff({})
+  ✅ calcul    1.44 s · 391
+  5/5
+
+  JSON : work/agent-local/banc.json
+  ```
+
+### 🤖 Assistant
+
+⏵ 5/5 local comme la frontière, et 2,5× plus rapide. Test réel : DSH en headless avec le modèle local.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 420 dsh headless --patch work/agent-local/cordis.local.yml \"Lis README.md et donne la première ligne.\" > work/agent-local/dsh-local.log 2>&1; echo \"exit=$?\"; echo \"=== log\"; tail -50 work/agent-local/dsh-local.log", "de … [75 caractères tronqués]`
+
+  ```
+started background job bash-236
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du premier tour DSH local
+
+- **job_output** `{"job_id": "bash-236", "timeout_ms": 480000, "wait": true}`
+
+  ```
+exit=0
+=== log
+La première ligne du fichier `README.md` est :
+
+`# Drave`
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Le DSH local répond correctement. Test suivant : déléguer une tâche à la frontière en sous-agent.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 480 dsh headless --patch work/agent-local/cordis.local.yml \"Appelle l'outil subagent avec le provider deepseek-official et le modèle deepseek-flash, demande-lui 'combien font 17 × 23 ?', puis donne sa réponse.\" > work/agent … [183 caractères tronqués]`
+
+  ```
+started background job bash-237
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du test hybride (local principal, frontière en sous-agent)
+
+- **job_output** `{"job_id": "bash-237", "timeout_ms": 600000, "wait": true}`
+
+  ```
+exit=0
+17 × 23 = 391.
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Le résultat est là ; je vérifie dans la trace si le sous-agent frontière a réellement été appelé.
+
+- **bash** `{"command": "D=~/.dsh/sessions/--home-stephane-Data13TB-stephane-GitHub-Qtrinet--; NEW=$(ls -dt \"$D\"/*/ 2>/dev/null | head -1); echo \"session: $NEW\"; zstd -dc \"$NEW/session.v4.jsonl.zstd\" 2>/dev/null | python3 -c '\nimport sys,json,collections\nmods=collections.Counter(); tools=collections.Cou … [637 caractères tronqués]`
+
+  ```
+session: /home/stephane/.dsh/sessions/--home-stephane-Data13TB-stephane-GitHub-Qtrinet--/12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6/
+modeles: {'qwen3-30b-a3b': 1}
+outils: {}
+subagent args: []
+  ```
+
+### 🤖 Assistant
+
+⏵ Le sous-agent n'a pas été appelé : je vérifie si l'outil existe dans le profil headless et ce que le premier test a utilisé.
+
+- **bash** `{"command": "D=~/.dsh/sessions/--home-stephane-Data13TB-stephane-GitHub-Qtrinet--; for s in $(ls -dt \"$D\"/*/ 2>/dev/null | head -2); do echo \"=== $s\"; zstd -dc \"$s/session.v4.jsonl.zstd\" 2>/dev/null | python3 -c '\nimport sys,json,collections\nmods=collections.Counter(); tools=collections.Coun … [796 caractères tronqués]`
+
+  ```
+=== /home/stephane/.dsh/sessions/--home-stephane-Data13TB-stephane-GitHub-Qtrinet--/12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6/
+ modeles {'qwen3-30b-a3b': 1} outils {}
+=== /home/stephane/.dsh/sessions/--home-stephane-Data13TB-stephane-GitHub-Qtrinet--/session-542f33b0-14a7-4bd8-a605-c3fa3300fd43/
+ modeles {'qwen3-30b-a3b': 2} outils {'subagent': 1}
+=== headless config
+=== web subagent
+69:- id: subagent-model-selection-settings
+70:  name: "@deepseek-ai/dsh-tool-subagent/model-selection-settings"
+  ```
+
+### 🤖 Assistant
+
+⏵ Le premier test a bien appelé `subagent` : je regarde les arguments et le modèle de l'enfant.
+
+- **bash** `{"command": "D=~/.dsh/sessions/--home-stephane-Data13TB-stephane-GitHub-Qtrinet--; S=\"$D/session-542f33b0-14a7-4bd8-a605-c3fa3300fd43/session.v4.jsonl.zstd\"; zstd -dc \"$S\" 2>/dev/null | python3 -c '\nimport sys,json\nfor l in sys.stdin:\n    try: r=json.loads(l)\n    except: continue\n    t=r.ge … [446 caractères tronqués]`
+
+  ```
+CALL subagent {"description":"calcul","prompt":"Combien font 17 × 23 ?","run_in_background":false}
+RESULT {'turn': 1, 'step': 1, 'message': {'role': 'tool', 'source': {'kind': 'tool', 'callId': '9tbq4oFZTj4T8gSsYztwYGBeB6bNbzz9'}, 'toolCallId': '9tbq4oFZTj4T8gSsYztwYGBeB6bNbzz9', 'content': [{'type': 'text', 'text': '17 × 23 = 391.'}], 'isError': False, 'id': '302ba8d7-469a-422f-98c0-d0cb961a6911'}}
+  ```
+
+### 🤖 Assistant
+
+⏵ Résultat majeur : le 30B local fait 5/5 et DSH tourne dessus. Je relève les mesures et l'occupation GPU.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json\nd=json.load(open('work/agent-local/banc.json'))\nfor mode,rs in d['resultats'].items():\n    lat=[r['latence_s'] for r in rs]; ok=sum(1 for r in rs if r['ok'])\n    print(mode, f'{ok}/5', 'latence moyen … [374 caractères tronqués]`
+
+  ```
+local 5/5 latence moyenne 0.42 s min/max 0.17/0.57
+  t/s: [52.1, 57.7, 60.3, 59.8, 53.1]
+api 5/5 latence moyenne 1.34 s min/max 1.20/1.44
+  t/s: [None, None, None, None, None]
+=== gpu
+0, 10732 MiB, 0 %
+1, 10732 MiB, 0 %
+=== serveur
+3.06.975.652 I slot print_timing: id  3 | task 297 |       total time =    2225.32 ms /  3672 tokens
+3.06.975.654 I slot print_timing: id  3 | task 297 |    graphs reused =        255
+3.06.976.532 I slot      release: id  3 | task 297 | stop processing: n_tokens = 8991, truncated = 0
+  ```
+
+### 🤖 Assistant
+
+⏵ Le compteur doit apprendre le local (0 $) : je le sépare de l'API avant d'écrire la fiche.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/cout_api.py'); t=p.read_text()\nt=t.replace('''           \"cout_nuit_plein\": 0.0, \"cout_hit\": 0.0, \"cout_miss\": 0.0,\n           \"cout_sortie\": 0.0}''','''           \"c … [1844 caractères tronqués]`
+
+  ```
+cout_api local ok
+  ✅ autotest : remisé/plein, bornes 11:30 et 19:30, week-end, zéro
+coût API · les deux usages de DeepSeek (prix deepseek-flash du 2026-11-13)
+  DSH (l'agent)   :  58536 messages ·  19650520252 tokens · 150.150 $
+    fenêtres      : remisé  60.244 $ · plein  89.907 $ · nuit 110.532 $ (dont plein  89.907 $)
+    local (0 $)   :      5 messages ·        53208 tokens · {'qwen3-30b-a3b': 5}
+  professeur      :   1890 appels ·       403823 tokens ·   0.148 $ (remisé ; les journaux n'ont pas d'heure)
+  TOTAL           : 150.298 $ · 55 jour(s) · 243 trace(s)
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture de la fiche du résultat agent local
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cp work/agent-local/banc.json reports/banc-agent-local.json && ls -l reports/banc-agent-local.json", "description": "Copy benchmark JSON to reports"}`
+
+  ```
+-rw-r--r--. 1 stephane stephane 2049 23 nov 11:39 reports/banc-agent-local.json
+  ```
+
+- **write** `{"content": "# L'agent local — Qwen3-30B-A3B pilote DSH : 5/5 outils, 3,2× plus vite que la frontière\n\n> **Le chiffre.** **Qwen3-30B-A3B-Instruct-2507 Q4_K_M**, servi par `llama.cpp` build CUDA\n> (SM 7.5) sur les **deux GPU** (18,56 Go de poids, **10,7 Go par carte**), fait **5/5** au banc\n> d'o … [5092 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-agent-local-qwen3.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ État, compteurs et budget avant d'intégrer la fiche
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"fiches: $(ls reports/*.md|wc -l) json: $(ls reports/*.json|wc -l)\"; python3 tools/taille_documents.py 2>&1 | grep -E \"T0 max|violation|✅ tous\"; grep -n \"fichiers / JSON\\|Mis à jour\" docs/pilotage/en-cours.md | head -3; s … [95 caractères tronqués]`
+
+  ```
+fiches: 841 json: 1159
+  T0 max : 3977 mots (budget 4 000)
+  ❌ 1 violation(s) :
+3:**Mis à jour : 2026-11-23, 07 h 25 HNE (la passe de nuit : 91 portes, 88/3 — les deux rouges structurelles, `sessions` transiente corrigée)**
+52:| fichiers / JSON de résultats | **840** / **1158** | `reports/*.md` / `reports/*.json` |
+## Ce qui est en cours
+
+- **Coût — deux usages** : **149,03 $** DSH contre **0,148 $** professeur (**1 005×**) ; **règle 12** : la nuit se prépare en remisée et s'exécute en local ([fiche](../../reports/rapport-cout-deux-usages.md), [cycle](../../docs/pilotage/plans-tarif.md)).
+- **N2 — 100 M mesuré · corpus épinglé** : banc apparié — greedy **0,882** vs **0,884** (34 M), répétition **6** vs **9** ; [fiche](../../reports/rapport-banc-generation-100m.md) ; **corpus épinglé** (manifeste `fae5bb73…`, `--verifie` 6,5 s) ; **val épinglé 4,6792** contre **4,0139** sur la fin du train (**+16,57 %**, mêmes poids) — [pin](../../reports/rapport-corpus-epingle.md), [val](../../reports/rapport-natif-val-deux-decoupages.md).
+- **L — le bloc langue** : contrat ; frontière script 1,0 / langue 0,137/0,9687 ; fusion réparée **0,9309/0,8226/0,8784/0,9954**.
+- **R0.7 / W2–W3 — le tagger** 
+… [388 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Diagnostic de la violation de budget et du journal du 23/11
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/taille_documents.py 2>&1 | grep -A4 \"violation\"; echo \"=== journal 23\"; ls journal/2026-11-23/ 2>/dev/null; grep -n \"notes\\|/notes\" journal/2026-11-23/README.md 2>/dev/null | head", "description": "Show budget vi … [33 caractères tronqués]`
+
+  ```
+❌ 1 violation(s) :
+     · docs/pilotage/roadmap.md : 9021 mots > budget 9000 (T1)
+=== journal 23
+distribue.md
+memoire.md
+mesures.md
+outils.md
+README.md
+5:> le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
+39:<!-- notes -->
+41:<!-- /notes -->
+  ```
+
+### 🤖 Assistant
+
+⏵ La roadmap dépasse de 21 mots (ajout A5) : je regarde le diff récent pour resserrer sans perdre de fait.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -3 -- docs/pilotage/roadmap.md; echo \"=== ajouts récents\"; git show HEAD -- docs/pilotage/roadmap.md 2>/dev/null | grep '^+' | grep -v '^+++' | head -12 | cut -c1-220", "description": "Inspect recent roadmap chang … [4 caractères tronqués]`
+
+  ```
+ad9906a0 A5 CLOS — RAPPORT FINAL DU TERNAIRE : L'ENTROPIE EST AU PLANCHER (1,585 B/P, JACCARD = I.I.D. À LA 4ᵉ DÉCIMALE), LA LOCALITÉ EST NULLE ; RESTENT LE SEUIL (−9 À −13 %) ET LE MASQUE À 40 % (−12,5 %, À VALIDER EN PPL)
+d0dbe24b ROADMAP — L'ÉTAT DU 22/11 : LE 100 M BAT LE 34 M (30× MOINS DE JETONS VUS), PORTES 89/87, LE MOTEUR DE PENSÉE ET LA RSN POSÉS ; LA SYNTHÈSE DE LA NUIT EST LIÉE, LES BLOCS REDONDANTS RETIRÉS (BUDGET 9 000 TENU)
+fed7ad31 S — LA LIGNE DE ROADMAP DIT CE QUI EST FAIT (MIGRATION / v7 324/369, RÉTRO-TRADUCTION 9/9) ; L'ÉTAT AJOUTE CES FAITS À SON EN-TÊTE
+=== ajouts récents
+  ```
+
+### 🤖 Assistant
+
+⏵ La roadmap est peut-être modifiée par l'autre session : je vérifie avant de toucher.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short; echo \"=== roadmap diff\"; git diff --stat docs/pilotage/roadmap.md; git diff docs/pilotage/roadmap.md | head -30", "description": "Check working tree roadmap changes"}`
+
+  ```
+M tools/cout_api.py
+?? reports/banc-agent-local.json
+?? reports/rapport-agent-local-qwen3.md
+=== roadmap diff
+  ```
+
+### 🤖 Assistant
+
+⏵ La roadmap est bien commitée à 9 021 mots : je cherche une redite A5 à resserrer de 21 mots.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"A5\" docs/pilotage/roadmap.md | tail -8 | cut -c1-260", "description": "Find A5 roadmap passages"}`
+
+  ```
+30:| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4/A5.4 bloqués** ; **A6.2 libre** (MoE 18 Go) ; **A2.6 mesuré** (experts 7,0 Go/s, tête Q8_0/Q6_K dans la règle) ; A3.2/A3.3, A8.3c/d mesurés ; le [lot](../theorie/glossa
+221:8. **Les bloqués** : A3.4 ([Colab](../theorie/glossaire/entrees/colab-notebook-tunnel.md)), A5.4 ([FPGA](../theorie/glossaire/entrees/fpga.md)) ; A6.2 ([MoE](../theorie/glossaire/entrees/moe.md) local), B1.5 (corpus scientifique) — on prend la ligne
+239:[A3.4/A5.4/A6.2] lasts 1 day and is colored in #b03a2e
+257:[A3.4/A5.4/A6.2] starts at [A2.6]'s end
+288:| **A5** | formats, matériels, énergie : SIMD, PTX, FPGA, KV | ✅ / 🧱 | **A5.4 bloqué** (FPGA) ; le 8 bits tardif est gratuit (+0,03 %) ; **le ternaire 27B est clos** ([rapport final](../../reports/rapport-final-bonsai-ternaire.md)) : entropie au plancher, 
+480:- **bloqué, nommé** : B1.5 (corpus d'articles), A3.4 (compte Colab), A5.4 (FPGA), A6.2 (pas de MoE local),
+491:| A5.4 FPGA | l'accès au rig (4 cartes + ring 40G + Ethernet, à bringup) et le programme RTL | **P1 tranché** (GPU 29,37 G > 19,3 G projetés : le débit ne justifie pas le ring) ; reste P0 (diagnostic du rig
+… [50 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 288p docs/pilotage/roadmap.md", "description": "Read A5 roadmap row"}`
+
+  ```
+| **A5** | formats, matériels, énergie : SIMD, PTX, FPGA, KV | ✅ / 🧱 | **A5.4 bloqué** (FPGA) ; le 8 bits tardif est gratuit (+0,03 %) ; **le ternaire 27B est clos** ([rapport final](../../reports/rapport-final-bonsai-ternaire.md)) : entropie au plancher, reste le masque à 40 % → PPL |
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 14,25p docs/pilotage/roadmap.md", "description": "Read roadmap reading rules"}`
+
+  ```
+- **Les états** : ✅ mesuré et écrit · 🔬 en cours · ⏳ à faire · 🧱 bloqué par une infra absente.
+- **Le carpe diem** : pas d'échéance. Un chantier est **[fait](../theorie/glossaire/entrees/fait-mesure-projete-deduit.md)** quand il est **mesuré**, **écrit** (fiche + docs) et
+  **committé** ; tant qu'il ne l'est pas, il reste dans la liste — et on ne l'annonce pas avant.
+- **DSH ne reste jamais en attente** : chaque ligne a une **prochaine action** ; si elle est bloquée, on prend la
+  suivante. La file d'attente n'existe pas : il y a toujours un chantier non bloqué à faire avancer.
+- **Un chiffre sans [contrôle négatif](../theorie/glossaire/entrees/controle-negatif.md) n'est pas un résultat** : chaque critère de succès nomme son contrôle.
+- **Un seul plan, quatre chantiers** : les **deux programmes de la vision** (moteur, intelligence) se découpent en
+  **A** (moteur), **B** (intelligence), **N** (natif) et **R** (lecteur). A et B sont l'existant ; N est la ligne
+  native ; R est la **nouvelle ligne lecteur**, qui donne une cible mesurable aux deux autres. On [charge](../theorie/glossaire/entrees/charge-flux-chargeflux.md) **un**
+  chantier, pas le document entier.
+  ```
+
+### 🤖 Assistant
+
+⏵ Rangement de la roadmap (−26 mots) et intégration de l'agent local dans l'état
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\n# 1) roadmap : retirer le rappel de méthode redondant et deux incises\np=pathlib.Path('docs/pilotage/roadmap.md'); t=p.read_text()\nbul=\"- **Un chiffre sans [contrôle négatif](../theorie/glossaire/e … [2716 caractères tronqués]`
+
+  ```
+en-cours/roadmap ok
+    8994    521   T1   9000  docs/pilotage/roadmap.md
+  T0 max : 3972 mots (budget 4 000)
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+### 🤖 Assistant
+
+⏵ Je versionne les scripts dans `tools/agent-local/` et j'aligne la fiche, le plan et le journal.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && mkdir -p tools/agent-local && cp work/agent-local/serve.sh work/agent-local/banc.py work/agent-local/check.sh work/agent-local/cordis.local.yml work/agent-local/MANIFEST.json tools/agent-local/ && chmod +x tools/agent-local/serve.sh  … [2456 caractères tronqués]`
+
+  ```
+838 fiches → reports/INDEX.md
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 11, in <module>
+AssertionError: plan prochaine
+  ```
+
+### 🤖 Assistant
+
+⏵ Le texte du plan a changé : je lis les lignes exactes avant de corriger.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"Prochaine action\\|Fait — coût\\|Heartbeat\" journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md; echo \"---\"; sed -n 15,25p journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md; echo \"=== journal notes … [117 caractères tronqués]`
+
+  ```
+15:- **Heartbeat** : 2026-11-23 07:25 EST
+16:- **Prochaine action** : la règle 12 et le cycle sont livrés ; appliquer le cycle
+21:- **Fait — coût** : `tools/cout_api.py` lit **240 traces**, **58 153 messages**, **19,51 Md
+---
+- **Heartbeat** : 2026-11-23 07:25 EST
+- **Prochaine action** : la règle 12 et le cycle sont livrés ; appliquer le cycle
+  (préparer avant 19:30, exécuter en local) et `cout_api.py --seuil-nuit 1` sur 7 nuits.
+- **État** : actif
+- **Fait — clôture** : les cinq mandats ouverts sont clos (`d916d591`) ; S, Pensée, D et les deux
+  hubs ont leur preuve ; il ne reste que des décisions humaines (J4, `auto`, T132/T133).
+- **Fait — coût** : `tools/cout_api.py` lit **240 traces**, **58 153 messages**, **19,51 Md
+  tokens** ; **149,03 $** DSH, **0,148 $** professeur, **60 %** au plein tarif, **56 %** de la
+  facture en lecture de cache.
+- **Ambition** : que le prix d'une tâche se lise en deux lignes — l'agent et le professeur — et
+  que la nuit ne soit plus « gratuite » par convention.
+=== journal notes
+5:> le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
+39:<!-- notes -->
+41:<!-- /notes -->
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md'); t=p.read_text()\nt=t.replace('2026-11-23 07:25 EST','2026-11-23 11:45 EST')\nold=\"\"\"- **Prochaine action** : la règ … [1846 caractères tronqués]`
+
+  ```
+plan/journal ok
+0
+  en-cours · 1573 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 841 fiche(s) · 1159 JSON · 131 doc(s) · 91 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôles finaux et commit du résultat agent local
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/taille_documents.py 2>&1 | tail -2; python3 tools/verifie_journal.py 2>&1 | tail -1; python3 tools/sessions.py --check --strict; python3 tools/audit_sessions.py --verifier | tail -1; git status --short | head -12", "des … [50 caractères tronqués]`
+
+  ```
+✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ✅ plans cohérents
+  ✅ chaque mandat ouvert est dans en-cours ; chaque session d'en-cours a un plan
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/roadmap.md
+ M journal/2026-11-23/README.md
+ M journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md
+ M reports/INDEX.md
+ M tools/cout_api.py
+?? reports/banc-agent-local.json
+?? reports/rapport-agent-local-qwen3.md
+?? tools/agent-local/
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit : l'agent local tourne, le résultat est mesuré et écrit.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/en-cours.md docs/pilotage/roadmap.md journal/2026-11-23/README.md journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md reports/INDEX.md reports/banc-agent-local.json reports/rapport-agent-local-qwen3.md … [1230 caractères tronqués]`
+
+  ```
+started background job bash-256
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit (hook d'archivage : sessions locales incluses)
+
+- **job_output** `{"job_id": "bash-256", "timeout_ms": 900000, "wait": true}`

@@ -1,0 +1,100 @@
+{
+ "date": "2026-11-23 11:33",
+ "modele_local": "qwen3-30b-a3b",
+ "resultats": {
+  "local": [
+   {
+    "tache": "météo",
+    "ok": true,
+    "detail": "get_weather({\"city\": \"Montréal\"})",
+    "latence_s": 0.57,
+    "tokens_entree": 359,
+    "tokens_sortie": 21,
+    "t_s": 52.07571312729536
+   },
+   {
+    "tache": "lire",
+    "ok": true,
+    "detail": "read_file({\"path\": \"README.md\"})",
+    "latence_s": 0.46,
+    "tokens_entree": 357,
+    "tokens_sortie": 21,
+    "t_s": 57.706734375901675
+   },
+   {
+    "tache": "grep",
+    "ok": true,
+    "detail": "grep_search({\"pattern\": \"budget\", \"path\": \"docs/\"})",
+    "latence_s": 0.54,
+    "tokens_entree": 359,
+    "tokens_sortie": 27,
+    "t_s": 60.30366244243234
+   },
+   {
+    "tache": "diff",
+    "ok": true,
+    "detail": "git_diff({})",
+    "latence_s": 0.34,
+    "tokens_entree": 362,
+    "tokens_sortie": 16,
+    "t_s": 59.827621665077494
+   },
+   {
+    "tache": "calcul",
+    "ok": true,
+    "detail": "391",
+    "latence_s": 0.17,
+    "tokens_entree": 368,
+    "tokens_sortie": 4,
+    "t_s": 53.110270198499634
+   }
+  ],
+  "api": [
+   {
+    "tache": "météo",
+    "ok": true,
+    "detail": "get_weather({\"city\": \"Montréal\"})",
+    "latence_s": 1.36,
+    "tokens_entree": 471,
+    "tokens_sortie": 53,
+    "t_s": null
+   },
+   {
+    "tache": "lire",
+    "ok": true,
+    "detail": "read_file({\"path\": \"README.md\"})",
+    "latence_s": 1.38,
+    "tokens_entree": 471,
+    "tokens_sortie": 67,
+    "t_s": null
+   },
+   {
+    "tache": "grep",
+    "ok": true,
+    "detail": "grep_search({\"pattern\": \"budget\", \"path\": \"docs/\"})",
+    "latence_s": 1.2,
+    "tokens_entree": 471,
+    "tokens_sortie": 70,
+    "t_s": null
+   },
+   {
+    "tache": "diff",
+    "ok": true,
+    "detail": "git_diff({})",
+    "latence_s": 1.32,
+    "tokens_entree": 475,
+    "tokens_sortie": 32,
+    "t_s": null
+   },
+   {
+    "tache": "calcul",
+    "ok": true,
+    "detail": "391",
+    "latence_s": 1.44,
+    "tokens_entree": 479,
+    "tokens_sortie": 23,
+    "t_s": null
+   }
+  ]
+ }
+}

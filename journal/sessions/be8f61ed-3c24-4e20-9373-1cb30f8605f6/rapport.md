@@ -7,12 +7,12 @@
 | Identifiant | `be8f61ed-3c24-4e20-9373-1cb30f8605f6` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:43 |
-| Durée | 25.7 h |
-| Tours | 21 |
-| Messages | 294 |
-| Appels d'outils | 269 |
+| Durée | 25.9 h |
+| Tours | 23 |
+| Messages | 303 |
+| Appels d'outils | 272 |
 | Fichiers touchés | 8 |
-| Commandes | 207 |
+| Commandes | 209 |
 | Sous-agents | 0 |
 | Commits | 16 |
 | Compactages de contexte | 0 |
@@ -60,6 +60,10 @@
 **Tour 20** — go
 
 **Tour 21** — je ne suis pas sûr que tu comprends assez la vision Drave pour cette tâche. On dirait que tu essaie des approches d'optimisations pour execution matricielle au lieu de chercher des solutions axées sur la restructuration du réseau. En Drave, on gagne à segmenter les espaces d'une même couche et établir des localités de réseaus afférents et efferents. Si on part d'un grand modèle matriciel, on doit  … [306 caractères tronqués]
+
+**Tour 22** — pour le cout en bits, évaluer s'il y a des ordonancements payants possibles afin d'adresser par deltas
+
+**Tour 23** — on ne cherche tant pas à compacter qu'a avoir des flux d'événements efficaces et optionnelement avoir des listes ordonancées qui peuvent être dynamiquement tronquées pour accélerer (compromis qualité-performance à géométrie variable)
 
 ## 2. Déroulé, étape par étape
 
@@ -1021,7 +1025,112 @@ Le chantier A6 a maintenant : la carte topologique des 64 couches, la modularit�
 
 **Synthèse produite :**
 
-⏵ La segmentation ne trouve pas de groupes : consigner et conclure
+⏵ Bilan : la segmentation ne trouve pas de groupes — et ce que ça implique
+
+Campagne faite sur **GPU** (torch 2.11, 2 × RTX 5000) : 8 couches × 3 matrices, balayage des seuils positifs (1, 5, 10, 20 %) et du seuil d'accord, avec le **noyau négatif**. Le GPU a servi : 24 matrices × 4 seuils de similarité 4096² en ~3 minutes, contre une heure sur CPU.
+
+\## Le résultat, dans le bon cadre
+
+| q+ (positifs) | seuil d'accord | groupes | taille méd. | span méd. | **partage** \|union\|/Σ | noyau négatif |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 % | 0,05 | 174 | **2** | 0,019 | **0,951** | 4 % |
+| 5 % | 0,05 | **1** | 4 096 | 1,00 | 0,005 | 0 % |
+| 10 % | 0,05 | **1** | 4 096 | 1,00 | 0,002 | 0 % |
+| 20 % | 0,15 | 47 | **2** | 0,347 | **0,859** | 4 % |
+
+Deux régimes seulement, et aucun n'est utilisable : **ou tout chaîne** (un seul groupe de 4 096 neurones dès que le seuil positif dépasse ~5 %, le défaut classique du lien simple), **ou des paires** (taille médiane 2) qui ne partagent presque rien — le partage \|union\|/Σ de 0,86 à 0,95 dit que l'union de leurs supports vaut 86-95 % de la somme : **chaque neurone a son jeu de connexions privé**.
+
+Le **noyau négatif** (l'intersection de leurs 20 % de connexions les plus faibles) est à **4 %** : les neurones ne partagent pas non plus ce qu'ils *ignorent*.
+
+C'est la **cinquième mesure indépendante** qui converge : support i.i.d. (Jaccard = prédiction à la 4ᵉ décimale), courbe de fenêtre sur la droite 45°, indistinguabilité du dé-tournement, modularité Q ≤ 0,04, et maintenant la segmentation positive/négative.
+
+\## Ce que ça veut dire pour la restructuration
+
+La vision est juste, et c'est le modèle qui ne fournit pas la matière : **il n'y a pas de localités afférentes ou efférentes à découvrir dans un réseau entraîné sans contrainte de structure**. Les groupes doivent donc être **produits**, et c'est là que l'expérience devient intéressante — elle est statique, donc faisable :
+
+1. **Imposer une partition** : G groupes de m neurones (par exemple 32 × 128 sur 4 096) et, pour chaque groupe, un **span partagé** de s origines (choisi par l'énergie agrégée du groupe, pas par neurone).
+2. **Quantifier** : les poids hors du span du groupe sont mis à zéro ; dedans, ternaire g128.
+3. **Mesurer** : énergie retenue, erreur de reconstruction, **coût en bits** (le span est adressé **une fois par groupe**, le masque est relatif au span, les signes restent par poids).
+4. **Comparer** : au **libre** (masque par neurone, sans span) **à bits
+… [758 caractères tronqués]
+
+### Tour 22 — pour le cout en bits, évaluer s'il y a des ordonancements payants possibles afin d'adresser par deltas
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Comparer les ordonnancements pour l'adressage delta
+
+**Synthèse produite :**
+
+⏵ Bilan : les ordonnancements payants pour l'adressage par deltas
+
+Mesuré sur la représentation **groupée** (32 groupes de 128 neurones, span partagé de 1 024 origines, soit 20 %), en comparant quatre ordres des origines — et c'est le résultat que tu attendais : **oui, il y a des ordonnancements payants**, mais pas ceux qu'on croit.
+
+| ordre des origines | bits du masque (L63 `q_proj`) | bits du masque (L31 `up_proj`) | tronçons par span |
+|---|---:|---:|---:|
+| naturel | 1 646 | 1 502 | 815 / 821 |
+| **par norme** (hubs d'abord) | 1 545 (**−6 %**) | 1 358 (**−10 %**) | 631 / 618 |
+| **première apparition** (groupes) | **1 427 (−13,3 %)** | **1 300 (−13,5 %)** | **498 / 535** |
+| aléatoire (contrôle) | 1 648 | 1 503 | 822 / 819 |
+
+\## Ce qui paie, et pourquoi
+
+**L'ordre « première apparition »** — trier les origines par le premier groupe dont le span les contient, puis par énergie — est le meilleur : il place le **préfixe partagé** (les hubs, que tous les groupes ont dans leur span) en tête, puis les origines **propres à chaque groupe** à la suite, une plage par groupe. Résultat : les positions d'un neurone se regroupent dans **une seule plage de son groupe** au lieu d'être éparpillées — d'où **−13,4 %** de bits de masque, et le nombre de tronçons par span tombe de 815 à **498**.
+
+C'est un ordonnancement **structurel** : il n'existe que parce qu'on a d'abord imposé la partition en groupes. Sans groupes, l'ordre par norme ne donnait que 0-2,5 % — la différence entre les deux mesures est exactement le gain de la restructuration, et il est **réel mais modeste**.
+
+\## La limite, et elle est importante
+
+Le **span lui-même ne compacte pas** : l'union des 32 spans couvre **96,9 %** des origines à la couche 63 (`q_proj`) et **76,0 %** à la couche 31 (`up_proj`). Autrement dit les groupes ne se partagent pas un *sous-espace* étroit : tous les spans recouvrent presque tout l'espace d'entrée. L'adressage du span reste donc à ~25 bits par groupe quel que soit l'ordre — c'est le préfixe partagé qui paie, pas l'intervalle.
+
+\## Ce que ça change dans le modèle de coût
+
+Le coût en bits d'un dérivé groupé se décompose maintenant en trois termes mesurés :
+
+1. **le préfixe partagé** (les hubs dans tous les spans) — une fois, quasi gratuit ;
+2. **les origines propres à chaque groupe** — adressées par plage, l'ordonnancement « première apparition » les rend contiguës (**−13 %** sur le masque) ;
+3. **les positions par neurone dans son groupe** — les deltas internes, dont le coût d
+… [633 caractères tronqués]
+
+### Tour 23 — on ne cherche tant pas à compacter qu'a avoir des flux d'événements efficaces et optionnelement avoir des listes ordonan … [113 caractères tronqués]
+
+*2 appels d'outils.* Actions notables :
+
+- bash — Courbes de troncature des listes afférentes et efférentes
+- job_output
+
+**Synthèse produite :**
+
+⏵ Bilan : les listes sont tronquables, mais sans géométrie variable
+
+Mesuré sur trois matrices, dans les deux sens — et le résultat est net : **la courbe de troncature existe, elle est lisse, et elle n'a presque rien à faire varier**.
+
+\## Les courbes
+
+| préfixe n | efférent L63 `q_proj` | efférent L31 `up_proj` | efférent L63 `o_proj` | afférent (L63 `q_proj`) |
+|---|---:|---:|---:|---:|
+| 1 | 0,6 % | 0,4 % | 0,6 % | 0,4 % |
+| 8 | 3,1 % | 2,4 % | 3,0 % | 2,3 % |
+| 32 | 8,6 % | 7,3 % | 8,4 % | 6,8 % |
+| 128 | 22,6 % | 20,7 % | 22,0 % | 18,8 % |
+| 256 | 35,4 % | 33,2 % | 34,6 % | 30,0 % |
+| **n pour 80 %** | **1 228 / 4 096** | **1 276 / 4 096** | **1 267 / 4 096** | **1 584 / 5 120** |
+
+Deux lectures, et elles commandent tout :
+
+1. **Pas de coude.** Les magnitudes d'une ligne (ou d'une colonne) sont quasi uniformes — c'est la gaussienne déjà mesurée. Un budget d'événement réaliste (lire 8 ou 32 entrées) capte **3 ou 9 %** du flux ; pour 80 % il faut lire **30 % de la liste**. Le compromis existe (couper à 30 % économise 70 % des lectures pour 20 % d'énergie perdue, soit ~10 % d'erreur sur le produit scalaire pour une activation uniforme), mais c'est une **rampe lisse**, pas un seuil.
+2. **La géométrie variable est quasi absente.** L'écart p10↔p90 du *n* nécessaire à 80 % est de quelques dizaines d'entrées sur 4 096 (1 171-1 262 pour `q_proj` ; 1 446-1 620 pour l'afférent) : toutes les origines demandent le **même budget**. Un réglage global par couche suffit — il n'y a pas de sous-population à servir plus court.
+
+\## La seule exception, et elle est cohérente
+
+**L63 `o_proj`** — la matrice la plus structurée du modèle — a la seule dispersion exploitable : à n = 256, la part captée va de **13,6 % à 87,2 %** selon l'origine, et **12,4 % des origines** atteignent déjà 80 %. C'est exactement là où la topologie mesurée (λ₁ = 429, 9 hubs) laissait attendre une géométrie variable — et elle y est, faiblement.
+
+\## Conséquence pour la vision
+
+- **La troncature dynamique est un levier global**, pas par événement : un budget par couche (et par matrice), décidé une fois, avec la courbe ci-dessus comme cahier des charges. C'est un compromis qualité-performance **réglable**, mais **uniforme**.
+- **Les hubs sont non tronquables** : les 18 dimensions massives alimentent tout le monde avec un fan-out plat — elles doivent être servies en entier, ce qui confirme qu'elles forment un préfixe dense à part.
+- **La vraie géométrie variable n'est pas dans les poids**, elle est dans l'
+… [692 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -1080,7 +1189,7 @@ Le chantier A6 a maintenant : la carte topologique des 64 couches, la modularit�
 - **T1** Compiler llama.cpp amont avec gcc-15
 - **T1** Extraire les erreurs de nvcc
 - **T1** Inspecter la déclaration rsqrt de glibc
-- … et 167 autres
+- … et 169 autres
 
 ## 4. Mesures et résultats marquants
 

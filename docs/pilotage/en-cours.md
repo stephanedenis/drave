@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-23, 07 h 25 HNE (la passe de nuit : 91 portes, 88/3 — les deux rouges structurelles, `sessions` transiente corrigée)**
+**Mis à jour : 2026-11-23, 11 h 45 HNE (l'agent local : 5/5 outils comme la frontière, 3,2× plus vite ; DSH tourne dessus)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 
@@ -24,14 +24,14 @@
 - **Fait** : **1 005×** — **149,03 $** DSH contre **0,148 $** professeur ; **60 %** au plein tarif ; **56 %** en lecture de cache ; borne haute **169,41 $** ; **règle 12** et **cycle de préparation** ; **5/5** mandats clos (`d916d591`) ; [fiche](../../reports/rapport-cout-deux-usages.md), [JSON](../../reports/cout-api.json).
 - **Ce qu'elle fait** : les **deux usages** et les leviers : **−44,67 $** en déplaçant le plein, **−41,9 $** (projection) par un contexte court, la nuit à scripts.
 - **Ce que font les autres** : N (le palier 1) ; B13 et R0.7 attendent **J4** et la décision `auto`.
-- **Prochaine action** : appliquer le **cycle** (préparer avant 19:30, exécuter en local) et `cout_api.py --seuil-nuit 1` sur les 7 prochaines nuits ; viser **< 30 %** au plein.
+- **Prochaine action** : **session longue DSH** (compaction à 32 k), **profil local persistant**, **routeur frontière**, **règle 11** (GPU0, préemption, allowlist).
 - **Bloquants** : aucun ; la remise du week-end est à confirmer (borne **169,41 $**).
 - **Journal** : [la session](../../journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/).
 
 ## Ce qui est en cours
 
-- **Coût — deux usages** : **149,03 $** DSH contre **0,148 $** professeur (**1 005×**) ; **règle 12** : la nuit se prépare en remisée et s'exécute en local ([fiche](../../reports/rapport-cout-deux-usages.md), [cycle](../../docs/pilotage/plans-tarif.md)).
-- **N2 — 100 M mesuré · corpus épinglé** : banc apparié — greedy **0,882** vs **0,884** (34 M), répétition **6** vs **9** ; [fiche](../../reports/rapport-banc-generation-100m.md) ; **corpus épinglé** (manifeste `fae5bb73…`, `--verifie` 6,5 s) ; **val épinglé 4,6792** contre **4,0139** sur la fin du train (**+16,57 %**, mêmes poids) — [pin](../../reports/rapport-corpus-epingle.md), [val](../../reports/rapport-natif-val-deux-decoupages.md).
+- **Coût et agent local** : **149,03 $** DSH contre **0,148 $** professeur (**1 005×**) ; **Qwen3-30B-A3B local** : **5/5** outils, **0,42 s** contre **1,34 s** (**3,2×**), DSH headless répond, **0 $** ; [coût](../../reports/rapport-cout-deux-usages.md), [local](../../reports/rapport-agent-local-qwen3.md).
+- **N2 — 100 M mesuré · corpus épinglé** : banc apparié — greedy **0,882** vs **0,884** (34 M), répétition **6** vs **9** ; [fiche](../../reports/rapport-banc-generation-100m.md) ; **corpus épinglé** (`fae5bb73…`) ; **val épinglé 4,6792** contre **4,0139** (**+16,57 %**) — [pin](../../reports/rapport-corpus-epingle.md), [val](../../reports/rapport-natif-val-deux-decoupages.md).
 - **L — le bloc langue** : contrat ; frontière script 1,0 / langue 0,137/0,9687 ; fusion réparée **0,9309/0,8226/0,8784/0,9954**.
 - **R0.7 / W2–W3 — le tagger** : 402 **0,9198 → 0,9643**, H50 **0,6842 → 0,8607** ; défaut hors ligne **0 socket**, `--tagger` **code 4** sans clé ; **lot 612 exécuté** (11:30, **608 appels**, 87 550 tokens, **0,01869 $**) : POS **0,9572** contre **0,8625** (**+9,47**), ouvert **0,978** contre 0,7918, fermé à parité, **0 refus** — [W2](../../reports/rapport-tagger-h50.md), [lot](../../reports/rapport-tagger-612.md).
 - **Panini** : **14 atomes** ; UDHR **418/438** ; J3.2 **5/21** langues, **V14 3/21** ; B2 **négatif** ; B1 **60 paires**, **27/60**, calibration **42/44** ; CIC **42/42**, B3 **42/42** types de Bruijn ; [atomes](../../reports/rapport-atomes-niveaux.md), [B1](../../reports/rapport-protocole-date.md), [CIC](../../reports/rapport-cic-verificateur.md), [v2](../../reports/rapport-cic-v2.md).
@@ -49,7 +49,7 @@
 |---|---|---|
 | portes | **91** (dont `porte-a2.6-experts` le 18/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **840** / **1158** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **841** / **1159** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **131** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **240** / **15** (14 terminés, 1 ouvert) | `python3 tools/audit_sessions.py` |
@@ -79,6 +79,7 @@ décision de routage du tagger (note prête, option b) ; J4 — l'or de rôles *
 pragmatique, r353. **D** : la diversité — débloquée par les **Pages** Wikisource (**11 livres, 8,76 Mo**) ; Gutenberg 503 ; étendre.
 **Sessions** : **5/5** mandats ouverts clos le 22/11, **0** abandonné ([fiche](../../reports/rapport-cloture-sessions.md)).
 **Coût** : le **plein** de l'agent (**89,35 $**) — déplacer le travail lourd en remisée, sessions courtes, nuit à scripts ; la remise du week-end à confirmer (**169,41 $** si fausse).
+**Agent local** : session longue, profil `local`, routeur frontière, règle 11.
 
 ## Les questions ouvertes
 

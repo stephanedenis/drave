@@ -1,0 +1,58 @@
+# Profil DSH — agent principal LOCAL, frontière en SOUS-AGENT.
+#
+# À appliquer sur une copie du profil `web` :
+#   dsh local --from-default-profile web
+#   cp work/agent-local/cordis.local.yml ~/.dsh/profiles/local/cordis.patch.yml
+# ou en one-shot :
+#   dsh web --patch work/agent-local/cordis.local.yml
+#
+# `llm-deepseek` reste dans la pile de base : c'est le sous-agent frontière.
+
+- id: agent-default-model
+  config:
+    provider: hauru-local
+    model: qwen3-30b-a3b
+
+- id: llm-pi-ai
+  config:
+    providers:
+      hauru-local:
+        displayName: Hauru local (llama.cpp)
+        api: openai-completions
+        baseURL: http://127.0.0.1:8000/v1
+        headers:
+          Authorization: Bearer hauru-local
+        models:
+          - id: qwen3-30b-a3b
+            name: Qwen3 30B-A3B (local)
+            contextWindow: 32768
+          - id: bonsai-27b
+            name: Bonsai 27B (local)
+            contextWindow: 16384
+          - id: gpt-oss-120b
+            name: gpt-oss-120b (local)
+            contextWindow: 32768
+      hauru-vision:
+        displayName: Hauru vision (Qwen2.5-VL 7B)
+        api: openai-completions
+        baseURL: http://127.0.0.1:8001/v1
+        headers:
+          Authorization: Bearer hauru-local
+        models:
+          - id: Qwen2.5-VL-7B-Instruct-Q4_K_M.gguf
+            name: Qwen2.5-VL 7B (vision locale)
+            contextWindow: 16384
+            input:
+              - text
+              - image
+
+- id: subagent-model-selection-settings
+  config:
+    enabled: true
+    allowedModels:
+      - provider: hauru-local
+        model: qwen3-30b-a3b
+      - provider: hauru-local
+        model: gpt-oss-120b
+      - provider: deepseek-official
+        model: deepseek-flash

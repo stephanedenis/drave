@@ -6745,3 +6745,275 @@ détail à q+ = 10 %, seuil 0.05 :
 ⏵ La segmentation ne trouve pas de groupes : consigner et conclure
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cp /tmp/segmentation_gpu.json reports/segmentation-27b.json && python3 - <<'PY'\np='docs/pilotage/en-cours.md'; s=open(p).read()\nold=\"des **hubs uniquement dans le dernier tiers**, FFN plat (contrôle), **modularité faible** (Q ≤ 0, … [2237 caractères tronqués]`
+
+  ```
+écrits
+  en-cours · 1578 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-207]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-207", "timeout_ms": 240000, "wait": true}`
+
+  ```
+643f479c A6 — LA SEGMENTATION PAR SEUILS POSITIFS ET NÉGATIFS NE TROUVE PAS DE GROUPES (PARTAGE 0,78-0,95, NOYAU NÉGATIF 4 %, PAIRES OU CHAÎNES) : CHAQUE NEURONE A SON JEU DE CONNEXIONS PRIVÉ
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan : la segmentation ne trouve pas de groupes — et ce que ça implique
+
+Campagne faite sur **GPU** (torch 2.11, 2 × RTX 5000) : 8 couches × 3 matrices, balayage des seuils positifs (1, 5, 10, 20 %) et du seuil d'accord, avec le **noyau négatif**. Le GPU a servi : 24 matrices × 4 seuils de similarité 4096² en ~3 minutes, contre une heure sur CPU.
+
+## Le résultat, dans le bon cadre
+
+| q+ (positifs) | seuil d'accord | groupes | taille méd. | span méd. | **partage** \|union\|/Σ | noyau négatif |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 % | 0,05 | 174 | **2** | 0,019 | **0,951** | 4 % |
+| 5 % | 0,05 | **1** | 4 096 | 1,00 | 0,005 | 0 % |
+| 10 % | 0,05 | **1** | 4 096 | 1,00 | 0,002 | 0 % |
+| 20 % | 0,15 | 47 | **2** | 0,347 | **0,859** | 4 % |
+
+Deux régimes seulement, et aucun n'est utilisable : **ou tout chaîne** (un seul groupe de 4 096 neurones dès que le seuil positif dépasse ~5 %, le défaut classique du lien simple), **ou des paires** (taille médiane 2) qui ne partagent presque rien — le partage \|union\|/Σ de 0,86 à 0,95 dit que l'union de leurs supports vaut 86-95 % de la somme : **chaque neurone a son jeu de connexions privé**.
+
+Le **noyau négatif** (l'intersection de leurs 20 % de connexions les plus faibles) est à **4 %** : les neurones ne partagent pas non plus ce qu'ils *ignorent*.
+
+C'est la **cinquième mesure indépendante** qui converge : support i.i.d. (Jaccard = prédiction à la 4ᵉ décimale), courbe de fenêtre sur la droite 45°, indistinguabilité du dé-tournement, modularité Q ≤ 0,04, et maintenant la segmentation positive/négative.
+
+## Ce que ça veut dire pour la restructuration
+
+La vision est juste, et c'est le modèle qui ne fournit pas la matière : **il n'y a pas de localités afférentes ou efférentes à découvrir dans un réseau entraîné sans contrainte de structure**. Les groupes doivent donc être **produits**, et c'est là que l'expérience devient intéressante — elle est statique, donc faisable :
+
+1. **Imposer une partition** : G groupes de m neurones (par exemple 32 × 128 sur 4 096) et, pour chaque groupe, un **span partagé** de s origines (choisi par l'énergie agrégée du groupe, pas par neurone).
+2. **Quantifier** : les poids hors du span du groupe sont mis à zéro ; dedans, ternaire g128.
+3. **Mesurer** : énergie retenue, erreur de reconstruction, **coût en bits** (le span est adressé **une fois par groupe**, le masque est relatif au span, les signes restent par poids).
+4. **Comparer** : au **libre** (masque par neurone, sans span) **à bits égaux**.
+
+La question qui tranche la vision : **à quelle taille de span partagé le groupe imposé égale-t-il le libre ?** Si s = 1 024 origines (20 %) donne la même erreur que le top-20 % libre, alors le groupe est **gratuit en qualité** et apporte la localité d'adressage — c'est le gain Drave. Si s doit être égal à n_in, le groupe est un habillage et ne gagne rien.
+
+C'est la prochaine mesure, et c'est la seule qui dise si la segmentation est un levier ou une étiquette. Elle utilise exactement l'infrastructure en place (lecture par plages, GPU, coût en bits au plancher d'entropie), et elle ne demande aucune inférence.
+
+Données : [segmentation-27b.json](../../reports/segmentation-27b.json). État et journal à jour, commit `643f479c`, contrôles verts.
+
+
+## Tour 22
+
+### 👤 Utilisateur
+
+pour le cout en bits, évaluer s'il y a des ordonancements payants possibles afin d'adresser par deltas
+
+### 🤖 Assistant
+
+⏵ Ordonnancements payants pour l'adressage par deltas
+
+- **bash** `{"command": "cd /tmp && timeout 900 python3 - <<'PY'\nimport numpy as np, json, sys\nsys.path.insert(0,'/tmp'); from sft import tensor\nwmap=json.load(open('/tmp/qwen_index.json'))['weight_map']\ndef lignes(nom,n=4096):\n    W=tensor(nom,wmap); return np.array(W[:n],dtype=np.float32)\ndef entropie(g … [2999 caractères tronqués]`
+
+  ```
+=== 63.self_attn.q_proj.weight ===
+
+(4096, 5120) — G=32 groupes de 128, span=1024 (20% des entrées), union=4961 (96.9%)
+ordre                  bits span bits masque  tronçons  longueur
+naturel                     24.6      1646.4     814.9      5111
+par norme (hubs d'abord)      24.6      1544.7     630.8      5001
+première apparition         24.2      1427.3     497.7      4017
+aléatoire                   24.6      1647.7     822.1      5114
+
+=== 31.mlp.up_proj.weight ===
+
+(4096, 5120) — G=32 groupes de 128, span=1024 (20% des entrées), union=3890 (76.0%)
+ordre                  bits span bits masque  tronçons  longueur
+naturel                     24.6      1502.2     821.3      5113
+par norme (hubs d'abord)      24.4      1358.3     618.2      4435
+première apparition         24.0      1300.1     534.8      3326
+aléatoire                   24.6      1502.5     819.2      5113
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan : les ordonnancements payants pour l'adressage par deltas
+
+Mesuré sur la représentation **groupée** (32 groupes de 128 neurones, span partagé de 1 024 origines, soit 20 %), en comparant quatre ordres des origines — et c'est le résultat que tu attendais : **oui, il y a des ordonnancements payants**, mais pas ceux qu'on croit.
+
+| ordre des origines | bits du masque (L63 `q_proj`) | bits du masque (L31 `up_proj`) | tronçons par span |
+|---|---:|---:|---:|
+| naturel | 1 646 | 1 502 | 815 / 821 |
+| **par norme** (hubs d'abord) | 1 545 (**−6 %**) | 1 358 (**−10 %**) | 631 / 618 |
+| **première apparition** (groupes) | **1 427 (−13,3 %)** | **1 300 (−13,5 %)** | **498 / 535** |
+| aléatoire (contrôle) | 1 648 | 1 503 | 822 / 819 |
+
+## Ce qui paie, et pourquoi
+
+**L'ordre « première apparition »** — trier les origines par le premier groupe dont le span les contient, puis par énergie — est le meilleur : il place le **préfixe partagé** (les hubs, que tous les groupes ont dans leur span) en tête, puis les origines **propres à chaque groupe** à la suite, une plage par groupe. Résultat : les positions d'un neurone se regroupent dans **une seule plage de son groupe** au lieu d'être éparpillées — d'où **−13,4 %** de bits de masque, et le nombre de tronçons par span tombe de 815 à **498**.
+
+C'est un ordonnancement **structurel** : il n'existe que parce qu'on a d'abord imposé la partition en groupes. Sans groupes, l'ordre par norme ne donnait que 0-2,5 % — la différence entre les deux mesures est exactement le gain de la restructuration, et il est **réel mais modeste**.
+
+## La limite, et elle est importante
+
+Le **span lui-même ne compacte pas** : l'union des 32 spans couvre **96,9 %** des origines à la couche 63 (`q_proj`) et **76,0 %** à la couche 31 (`up_proj`). Autrement dit les groupes ne se partagent pas un *sous-espace* étroit : tous les spans recouvrent presque tout l'espace d'entrée. L'adressage du span reste donc à ~25 bits par groupe quel que soit l'ordre — c'est le préfixe partagé qui paie, pas l'intervalle.
+
+## Ce que ça change dans le modèle de coût
+
+Le coût en bits d'un dérivé groupé se décompose maintenant en trois termes mesurés :
+
+1. **le préfixe partagé** (les hubs dans tous les spans) — une fois, quasi gratuit ;
+2. **les origines propres à chaque groupe** — adressées par plage, l'ordonnancement « première apparition » les rend contiguës (**−13 %** sur le masque) ;
+3. **les positions par neurone dans son groupe** — les deltas internes, dont le coût dépend du masque (le point mesuré à 0-2,5 % près du plancher).
+
+Donc : l'ordonnancement payant existe et il est **group-aware**, pas universel ; et il ne remplace pas la compaction du span, qui reste le verrou. La prochaine mesure qui déciderait de tout : **à quelle taille de span l'union cesse-t-elle de couvrir 97 % de l'espace ?** (s = 256, 512, 1 024, 2 048) — c'est la courbe qui dit si un groupe peut avoir un sous-espace à lui, ou si le préfixe partagé est tout ce qu'on peut espérer.
+
+*(Résultat mesuré à l'instant, pas encore écrit dans la fiche ni commité — je le fais si tu veux, avec la courbe span ↔ union en contrôle.)*
+
+
+## Tour 23
+
+### 👤 Utilisateur
+
+on ne cherche tant pas à compacter qu'a avoir des flux d'événements efficaces et optionnelement avoir des listes ordonancées qui peuvent être dynamiquement tronquées pour accélerer (compromis qualité-performance à géométrie variable)
+
+### 🤖 Assistant
+
+⏵ Reprise dans le cadre du flux : listes tronquables, géométrie variable
+
+Compris — la question n'est pas « combien d'octets » mais « **jusqu'où peut-on couper une liste à l'exécution** ». Un événement arrive sur une origine ; le lecteur parcourt la liste des destinations dans l'ordre décroissant de poids et **s'arrête** quand le budget du jeton est épuisé. Ce qui compte alors est la **courbe de troncature** : quelle part du flux capte le préfixe de longueur *n*, et **varie-t-elle d'une origine à l'autre** (la géométrie variable).
+
+⏵ Mesure des courbes de troncature, afférentes et efférentes
+
+- **bash** `{"command": "cd /tmp && timeout 900 python3 - <<'PY'\nimport numpy as np, json, sys\nsys.path.insert(0,'/tmp'); from sft import tensor\nwmap=json.load(open('/tmp/qwen_index.json'))['weight_map']\ndef lignes(nom,n=4096):\n    return np.array(tensor(nom,wmap)[:n],dtype=np.float32)\ndef courbe(M, axe,  … [2018 caractères tronqués]`
+
+  ```
+=== 63.self_attn.q_proj.weight (4096×5120) ===
+  origine→destinations (EFFÉRENT, flux)
+       n part méd.    p10    p90 part des lignes ≥80 %
+       1     0.006  0.004  0.011                  0.0%
+       2     0.010  0.007  0.019                  0.0%
+       4     0.018  0.013  0.031                  0.0%
+       8     0.031  0.023  0.050                  0.0%
+      16     0.052  0.040  0.080                  0.0%
+      32     0.086  0.069  0.126                  0.1%
+      64     0.141  0.114  0.198                  0.4%
+     128     0.226  0.183  0.307                  0.8%
+     256     0.354  0.286  0.467                  2.1%
+    n pour 80 % : médiane=1228 p10=1171 p90=1262 max=1502 (sur 4096)
+  destination←origines (AFFÉRENT)
+       n part méd.    p10    p90 part des lignes ≥80 %
+       1     0.004  0.002  0.011                  0.0%
+       2     0.007  0.004  0.019                  0.0%
+       4     0.013  0.007  0.033                  0.0%
+       8     0.023  0.013  0.053                  0.0%
+      16     0.040  0.024  0.085                  0.0%
+      32     0.068  0.041  0.135                  0.1%
+      64     0.115  0.070  0.211                  0.3%
+     128     0.188  
+… [1767 caractères tronqués]
+  ```
+
+- **job_output** `{"job_id": "bash-209", "timeout_ms": 300000, "wait": true}`
+
+  ```
+origine→destinations (EFFÉRENT, flux)
+       n part méd.    p10    p90 part des lignes ≥80 %
+       1     0.006  0.002  0.020                  0.0%
+       2     0.010  0.004  0.033                  0.0%
+       4     0.017  0.006  0.052                  0.0%
+       8     0.030  0.011  0.083                  0.1%
+      16     0.050  0.019  0.134                  0.1%
+      32     0.084  0.032  0.215                  0.2%
+      64     0.137  0.054  0.346                  0.7%
+     128     0.220  0.087  0.554                  3.4%
+     256     0.346  0.136  0.872                 12.4%
+    n pour 80 % : médiane=1267 p10=1205 p90=1300 max=1428 (sur 4096)
+  destination←origines (AFFÉRENT)
+       n part méd.    p10    p90 part des lignes ≥80 %
+       1     0.005  0.003  0.008                  0.0%
+       2     0.009  0.007  0.014                  0.0%
+       4     0.016  0.012  0.023                  0.0%
+       8     0.027  0.022  0.037                  0.0%
+      16     0.046  0.038  0.061                  0.1%
+      32     0.077  0.064  0.097                  0.1%
+      64     0.125  0.105  0.155                  0.2%
+     128     0.199  0.168  0.244                  0.3%
+     256     0
+… [143 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-209 (bash: cd /tmp && timeout 900 python3 - <<'PY'
+import numpy as np, json, sys
+sys.path.insert(0,'/tmp'); from sft import tensor
+wmap=json.load(open('/tmp/qwen_index.json'))['weight_map']
+def lignes(nom,n=4096):
+    return np.array(tensor(nom,wmap)[:n],dtype=np.float32)
+def courbe(M, axe, ns=(1,2,4,8,16,32,64,128)):
+    """part de l'énergie du flux captée par le préfixe de longueur n, par origine (axe=0) ou destination (axe=1)"""
+    A=np.sort(np.abs(M)**2, axis=axe)[:, ::-1] if axe==1 else np.sort(np.abs(M)**2, axis=axe)[::-1, :].T
+    A=np.sort(np.abs(M)**2,axis=1)[:,::-1] if axe==1 else np.sort(np.abs(M)**2,axis=0)[::-1,:].T
+    tot=A.sum(1,keepdims=True)
+    out=[]
+    for n in ns:
+        if n>A.shape[1]: break
+        out.append((n, (A[:,:n].sum(1)/tot).ravel()))
+    return out
+def n_pour(A, frac=0.8):
+    c=np.cumsum(A,axis=1)/A.sum(1,keepdims=True)
+    return np.argmax(c>=frac,axis=1)+1
+for nom in ["model.language_model.layers.63.self_attn.q_proj.weight",
+            "model.language_model.layers.31.mlp.up_proj.weight",
+            "model.language_model.layers.63.self_attn.o_proj.weight"]:
+    X=lignes(nom); n,n_in=X.shape
+    print(f"\n=== {nom.split('layers.')[1]} ({n}×{n_in}) ===", flush=True)
+    for axe,lab,longueur in ((0,'origine→destinations (EFFÉRENT, flux)',n), (1,'destination←origines (AFFÉRENT)',n_in)):
+        A=np.sort(np.abs(X)**2,axis=(1 if axe==1 else 0))
+        A=A[:,::-1] if axe==1 else A[::-1,:].T
+        A=np.sort(A,axis=1)[:,::-1]
+        tot=A.sum(1,keepdims=True)
+        print(f"  {lab}")
+        print(f"    {'n':>4s} {'part méd.':>9s} {'p10':>6s} {'p90':>6s} {'part des lignes ≥80 %':>21s}")
+        for k in (1,2,4,8,16,32,64,128,256):
+            if k>A.shape[1]: break
+            part=(A[:,:k].sum(1)/tot).ravel()
+            print(f"    {k:4d} {np.median(part):9.3f} {np.percentile(part,10):6.3f} {np.percentile(part,90):6.3f} "
+                  f"{np.mean(part>=0.8):21.1%}")
+        n80=n_pour(A); print(f"    n pour 80 % : médiane={np.median(n80):.0f} p10={np.percentile(n80,10):.0f} "
+                             f"p90={np.percentile(n80,90):.0f} max={n80.max():.0f} (sur {A.shape[1]})")
+    del X
+PY) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Bilan : les listes sont tronquables, mais sans géométrie variable
+
+Mesuré sur trois matrices, dans les deux sens — et le résultat est net : **la courbe de troncature existe, elle est lisse, et elle n'a presque rien à faire varier**.
+
+## Les courbes
+
+| préfixe n | efférent L63 `q_proj` | efférent L31 `up_proj` | efférent L63 `o_proj` | afférent (L63 `q_proj`) |
+|---|---:|---:|---:|---:|
+| 1 | 0,6 % | 0,4 % | 0,6 % | 0,4 % |
+| 8 | 3,1 % | 2,4 % | 3,0 % | 2,3 % |
+| 32 | 8,6 % | 7,3 % | 8,4 % | 6,8 % |
+| 128 | 22,6 % | 20,7 % | 22,0 % | 18,8 % |
+| 256 | 35,4 % | 33,2 % | 34,6 % | 30,0 % |
+| **n pour 80 %** | **1 228 / 4 096** | **1 276 / 4 096** | **1 267 / 4 096** | **1 584 / 5 120** |
+
+Deux lectures, et elles commandent tout :
+
+1. **Pas de coude.** Les magnitudes d'une ligne (ou d'une colonne) sont quasi uniformes — c'est la gaussienne déjà mesurée. Un budget d'événement réaliste (lire 8 ou 32 entrées) capte **3 ou 9 %** du flux ; pour 80 % il faut lire **30 % de la liste**. Le compromis existe (couper à 30 % économise 70 % des lectures pour 20 % d'énergie perdue, soit ~10 % d'erreur sur le produit scalaire pour une activation uniforme), mais c'est une **rampe lisse**, pas un seuil.
+2. **La géométrie variable est quasi absente.** L'écart p10↔p90 du *n* nécessaire à 80 % est de quelques dizaines d'entrées sur 4 096 (1 171-1 262 pour `q_proj` ; 1 446-1 620 pour l'afférent) : toutes les origines demandent le **même budget**. Un réglage global par couche suffit — il n'y a pas de sous-population à servir plus court.
+
+## La seule exception, et elle est cohérente
+
+**L63 `o_proj`** — la matrice la plus structurée du modèle — a la seule dispersion exploitable : à n = 256, la part captée va de **13,6 % à 87,2 %** selon l'origine, et **12,4 % des origines** atteignent déjà 80 %. C'est exactement là où la topologie mesurée (λ₁ = 429, 9 hubs) laissait attendre une géométrie variable — et elle y est, faiblement.
+
+## Conséquence pour la vision
+
+- **La troncature dynamique est un levier global**, pas par événement : un budget par couche (et par matrice), décidé une fois, avec la courbe ci-dessus comme cahier des charges. C'est un compromis qualité-performance **réglable**, mais **uniforme**.
+- **Les hubs sont non tronquables** : les 18 dimensions massives alimentent tout le monde avec un fan-out plat — elles doivent être servies en entier, ce qui confirme qu'elles forment un préfixe dense à part.
+- **La vraie géométrie variable n'est pas dans les poids**, elle est dans l'**activité** : un événement qui arrive sur une origine dont l'activation est faible peut être *ignoré* — c'est la parcimonie d'activation (la ligne k-WTA du projet), pas l'ordre de la liste. Les deux leviers sont indépendants : la liste tronquée règle le *fan-out*, la parcimonie règle le *nombre d'événements*.
+
+Le résultat est mesuré mais **pas encore écrit ni commité** — il complète la fiche `rapport-topologie-64-couches.md` (section « troncature dynamique ») avec les courbes, et il ne demande que l'ajout de la table et d'un JSON. Je le fais quand tu veux, avec en contrôle : la même courbe sur `lm_head` (où le fan-out est plat par construction) et sur les matrices FFN (le plancher).
+

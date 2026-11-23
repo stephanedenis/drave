@@ -12,15 +12,14 @@
   `reports/cout-api.json`, `docs/pilotage/plans-tarif.md`, `AGENTS.md` (règle 12),
   `docs/methode/ressources.md`, `docs/pilotage/en-cours.md`.
 - **Fichiers réservés** : les mêmes ; aucun autre mandat n'écrit.
-- **Heartbeat** : 2026-11-23 07:25 EST
-- **Prochaine action** : la règle 12 et le cycle sont livrés ; appliquer le cycle
-  (préparer avant 19:30, exécuter en local) et `cout_api.py --seuil-nuit 1` sur 7 nuits.
+- **Heartbeat** : 2026-11-23 11:45 EST
+- **Prochaine action** : **session longue DSH** (compaction à 32 k), **profil local
+  persistant**, **routeur frontière**, **règle 11** (GPU0, préemption, allowlist).
 - **État** : actif
 - **Fait — clôture** : les cinq mandats ouverts sont clos (`d916d591`) ; S, Pensée, D et les deux
   hubs ont leur preuve ; il ne reste que des décisions humaines (J4, `auto`, T132/T133).
-- **Fait — coût** : `tools/cout_api.py` lit **240 traces**, **58 153 messages**, **19,51 Md
-  tokens** ; **149,03 $** DSH, **0,148 $** professeur, **60 %** au plein tarif, **56 %** de la
-  facture en lecture de cache.
+- **Fait — coût** : `tools/cout_api.py` sépare **local (0 $)** et **API** ; **Qwen3-30B-A3B**
+  local fait **5/5** outils, **0,42 s** contre **1,34 s** (frontière), et **DSH tourne dessus**.
 - **Ambition** : que le prix d'une tâche se lise en deux lignes — l'agent et le professeur — et
   que la nuit ne soit plus « gratuite » par convention.
 - **Stratégie** : mesurer d'abord (fenêtres, tokens, sessions), puis corriger la règle et le plan ;

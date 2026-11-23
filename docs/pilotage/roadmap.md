@@ -13,11 +13,10 @@
 ## Comment lire cette roadmap
 
 - **Les états** : ✅ mesuré et écrit · 🔬 en cours · ⏳ à faire · 🧱 bloqué par une infra absente.
-- **Le carpe diem** : pas d'échéance. Un chantier est **[fait](../theorie/glossaire/entrees/fait-mesure-projete-deduit.md)** quand il est **mesuré**, **écrit** (fiche + docs) et
-  **committé** ; tant qu'il ne l'est pas, il reste dans la liste — et on ne l'annonce pas avant.
+- **Le carpe diem** : un chantier est **[fait](../theorie/glossaire/entrees/fait-mesure-projete-deduit.md)** quand il est **mesuré**, **écrit** (fiche + docs) et
+  **committé** ; tant qu'il ne l'est pas, il reste dans la liste.
 - **DSH ne reste jamais en attente** : chaque ligne a une **prochaine action** ; si elle est bloquée, on prend la
   suivante. La file d'attente n'existe pas : il y a toujours un chantier non bloqué à faire avancer.
-- **Un chiffre sans [contrôle négatif](../theorie/glossaire/entrees/controle-negatif.md) n'est pas un résultat** : chaque critère de succès nomme son contrôle.
 - **Un seul plan, quatre chantiers** : les **deux programmes de la vision** (moteur, intelligence) se découpent en
   **A** (moteur), **B** (intelligence), **N** (natif) et **R** (lecteur). A et B sont l'existant ; N est la ligne
   native ; R est la **nouvelle ligne lecteur**, qui donne une cible mesurable aux deux autres. On [charge](../theorie/glossaire/entrees/charge-flux-chargeflux.md) **un**

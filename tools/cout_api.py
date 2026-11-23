@@ -118,7 +118,8 @@ def mesurer_dsh(source: pathlib.Path, depuis: str | None, jusqu: str | None,
     tot = {"messages": 0, "miss": 0, "sortie": 0, "hit": 0, "ecriture": 0,
            "cout": 0.0, "cout_remise": 0.0, "cout_plein": 0.0, "cout_nuit": 0.0,
            "cout_nuit_plein": 0.0, "cout_hit": 0.0, "cout_miss": 0.0,
-           "cout_sortie": 0.0}
+           "cout_sortie": 0.0, "local_messages": 0, "local_tokens": 0,
+           "local_modeles": {}}
     par_jour: dict[str, dict] = {}
     par_nuit: dict[str, dict] = {}
     par_session: dict[str, dict] = {}
@@ -138,6 +139,13 @@ def mesurer_dsh(source: pathlib.Path, depuis: str | None, jusqu: str | None,
             if nuit_seule and not nuit:
                 continue
             miss, sortie, hit, ecriture = usage_de(m["usage"])
+            modele = m["modele"]
+            if modele and not modele.startswith("deepseek"):
+                # L'agent local ne paie pas de tokens : il consomme le GPU.
+                tot["local_messages"] += 1
+                tot["local_tokens"] += miss + sortie + hit + ecriture
+                tot["local_modeles"][modele] = tot["local_modeles"].get(modele, 0) + 1
+                continue
             facteur = 1.0 if remise else FACTEUR_PLEIN
             c_hit = facteur * hit * PRIX["hit"] / 1e6
             c_miss = facteur * (miss + ecriture) * PRIX["miss"] / 1e6
@@ -225,6 +233,9 @@ def tableau_dsh(d: dict) -> None:
     print(f"    fenêtres      : remisé {t['cout_remise']:7.3f} $ · "
           f"plein {t['cout_plein']:7.3f} $ · nuit {t['cout_nuit']:7.3f} $ "
           f"(dont plein {t['cout_nuit_plein']:7.3f} $)")
+    if t["local_messages"]:
+        print(f"    local (0 $)   : {t['local_messages']:6d} messages · "
+              f"{t['local_tokens']:12d} tokens · {t['local_modeles']}")
 
 
 def main() -> int:
