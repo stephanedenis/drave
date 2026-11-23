@@ -7,12 +7,12 @@
 | Identifiant | `a9775987-49a7-4c03-82b1-375e8f0c5e03` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:31 |
-| Durée | 33.0 h |
+| Durée | 33.1 h |
 | Tours | 19 |
-| Messages | 360 |
-| Appels d'outils | 409 |
+| Messages | 363 |
+| Appels d'outils | 413 |
 | Fichiers touchés | 25 |
-| Commandes | 324 |
+| Commandes | 325 |
 | Sous-agents | 0 |
 | Commits | 8 |
 | Compactages de contexte | 1 |
@@ -1006,16 +1006,55 @@ Le TUI est `@deepseek-harness-tui/dsh-tui` **0.14.0, MIT** (`ccch1mneyyy/dsh-TUI
 
 ### Tour 19 — comment-ce fait-il que je sois tarifé DeepSeek Pro? je croyais qu'à partir de 4.1 le pro n'existait plus?
 
-*4 appels d'outils.* Actions notables :
+*8 appels d'outils.* Actions notables :
 
 - bash — Inspect Copilot/DeepSeek settings and extension models
 - bash — Check trace models and DeepSeek API model list
 - bash — Inspect extension model mapping and professor model
 - web_search
+- bash — Inspect professor journal model field
+- web_fetch
 
 **Synthèse produite :**
 
-⏵ L'API de ton compte liste encore `deepseek-v4-pro` : je vérifie l'annonce/prix et l'extension Copilot qui l'utilise.
+⏵ Réponse : la V4.1-Pro n'existe pas, mais la V4-Pro-0813 est toujours facturée — et c'est Copilot qui l'appelle
+
+**Tu as raison sur un point, mais l'API ne l'a pas suivi.** La **V4.1-Pro** n'existe pas ; en revanche la **V4-Pro-0813** est toujours dans la grille tarifaire, et c'est elle qui te facture.
+
+\## Ce que dit l'API de ton compte
+
+`GET /models` avec ta clé renvoie **deux** modèles :
+
+- `deepseek-flash` — **DeepSeek-V4.1-Flash-1017** ;
+- **`deepseek-v4-pro`** — **DeepSeek-V4-Pro-0813**.
+
+L'annonce du 10/09 disait bien « *We're phasing out V4-Pro* » et routait les requêtes `deepseek-v4-pro` vers le Flash **jusqu'au lancement de V4.1-Pro** ([news officielle](https://api-docs.deepseek.com/news/news260910.md)). Mais le changelog a **annulé** cette suppression, et la [grille actuelle](https://api-docs.deepseek.com/quick_start/pricing/) liste toujours le Pro séparément, à ses propres tarifs ([synthèse](https://deepseek-usa.ai/models/deepseek-v4-1-flash/)). V4.1-Pro n'est pas sorti ; V4-Pro-0813, si.
+
+| $/M tokens | Flash (V4.1) | Pro (V4-Pro-0813) |
+|---|---:|---:|
+| entrée, cache hit (off-peak/peak) | 0,003 / 0,006 | **0,022 / 0,044** |
+| entrée, cache miss | 0,15 / 0,30 | **0,66 / 1,32** |
+| sortie | 0,60 / 1,20 | **1,98 / 3,96** |
+
+Le Pro coûte **4,4×** le Flash en entrée et **3,3×** en sortie — et il ne voit pas les images.
+
+\## D'où vient ta facture « Pro »
+
+Ce n'est ni DSH ni le professeur : les deux sont sur `deepseek-flash`. C'est **Copilot** :
+
+```jsonc
+"chat.utilityModel": "deepseek/deepseek-v4-pro-thinking",   // ← le Pro
+"chat.utilitySmallModel": "deepseek/deepseek-v4-flash-thinking",
+```
+
+L'extension `denizhandaklr.copilot-vscode-deepseek` expose `deepseek-v4-flash` et **`deepseek-v4-pro`** ; le modèle d'**utilité** de Copilot (titres de chat, résumés) est réglé sur le **Pro**. Chaque conversation déclenche donc des appels au Pro, facturés au tarif Pro. Le « Flash » du petit modèle passe par le nom legacy `deepseek-v4-flash`, que l'API accepte et facture au prix Flash — lui ne pose pas de problème.
+
+Le **trou du compteur** : `tools/cout_api.py` ne voit que les traces DSH et les journaux `enseignant*.jsonl`. Les appels **directs** de l'extension Copilot à l'API DeepSeek ne sont dans aucune des deux sources : c'est une **quatrième** usage (après le local, DSH et le professeur), et il est invisible dans `plans-tarif`/`rapport-cout-deux-usages`.
+
+\## Le correctif
+
+1. **`chat.utilityModel`** → le **local** (`qwen3-30b-a3b`, gratuit) ou le **Flash** 
+… [1313 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -1091,7 +1130,7 @@ Le TUI est `@deepseek-harness-tui/dsh-tui` **0.14.0, MIT** (`ccch1mneyyy/dsh-TUI
 - **T1** Inspect en-cours format without long session
 - **T1** Read results protocol
 - **T1** Read continuity intro and filing rules
-- … et 284 autres
+- … et 285 autres
 
 ## 4. Mesures et résultats marquants
 

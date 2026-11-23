@@ -6360,3 +6360,121 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"à **11,3 M** les 10 % en coûtent **+10,8 %** et le préfixe gagne (**2,3409** contre 2,3576/2,3963) ; à taille égale il b … [1091 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 4002 mots (budget 4 000)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[still running after 60000ms; moved to background job bash-336]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-336", "timeout_ms": 120000, "wait": true}`
+
+  ```
+[s/v7 c93baa9f] NATIF — LE PARETO EST MESURÉ, PLUS ESTIMÉ : LE DENSE INT4 FORMATÉ DONNE 2,1049 À 12,90 MO, LE LISTÉ ENTRAÎNÉ 2,3186 À 9,40 MO ; INT8 EST LE BON CHOIX POUR LE FORMAT (INT4 GAGNE 5 % DE TAILLE ET PERD 0,023 BPB)
+ 19 files changed, 473 insertions(+), 75 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/codec_listes.py\"); s=p.read_text()\ni=s.index(\"    def decoder(self, octets: bytes, n_symboles: int) -> np.ndarray:\")\nj=s.index(\"# --------------------------------------- … [3531 caractères tronqués]`
+
+  ```
+ok
+ok
+    kraft_1_1_1                                1.5000
+    plancher_10_3                              6.9069
+=== 4. le manifeste déclare le format et la sparsité ===
+  manifeste : 6 tenseurs liste-h, sparsité renseignée
+  ✅ porte-drvm-listes : verte
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport sys, time, os\nsys.path.insert(0,'.')\nfrom tools.drvm_infere import charger, logits\nimport numpy as np\ndef mesure(p, reps=3):\n    ts=[]\n    for _ in range(reps):\n        t0=time.perf_count … [642 caractères tronqués]`
+
+  ```
+cap-1147m-512.drvm        47.28 Mo · chargement    150 ms · logits    10 ms
+12m-lh-10.drvm            11.68 Mo · chargement    679 ms · logits     9 ms
+n12-hubs-lh.drvm           9.40 Mo · chargement    537 ms · logits     9 ms
+n12-libre-lh.drvm         17.55 Mo · chargement   1697 ms · logits    14 ms
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/codec_listes.py\"); s=p.read_text()\ns=s.replace('''    for c in counts:\n        g = gaps[pos:pos + c]; pos += c\n        r = np.cumsum(g) - 1\n        queue = reste[r] if c  … [2113 caractères tronqués]`
+
+  ```
+ok
+cap-1147m-512.drvm        47.28 Mo · chargement    173 ms
+12m-lh-10.drvm            11.68 Mo · chargement    734 ms
+n12-hubs-lh.drvm           9.40 Mo · chargement    605 ms
+n12-libre-lh.drvm         17.55 Mo · chargement    149 ms
+  manifeste : 6 tenseurs liste-h, sparsité renseignée
+  ✅ porte-drvm-listes : verte
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-drvm-listes.md\"); s=p.read_text()\ni=s.index(\"## 2 bis. Le décodeur est le goulot (mesuré)\")\nj=s.index(\"## 3. Ce qui n'est pas publié, et pourquoi\")\nnew = \"\ … [2461 caractères tronqués]`
+
+  ```
+ok
+ok
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+     mets docs/pilotage/en-cours.md à jour, puis :
+     git add docs/pilotage/en-cours.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"**Mis à jour : 2026-11-23, 16 h 30 HNE (moteur : `liste-h` dans DRVM, fichier ÷4,05 ; le Rust refuse)**\",\n             … [569 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 4002 mots (budget 4 000)
+     mets docs/pilotage/en-cours.md à jour, puis :
+     git add docs/pilotage/en-cours.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && head -3 docs/pilotage/en-cours.md && git status --short | head -6 && git diff --cached --stat && sed -n '/--index/,/sys.exit/p' tools/verifie_etat_a_jour.py | head -30", "description": "Diagnose the hook refusal"}`
+
+  ```
+# En ce moment
+
+**Mis à jour : 2026-11-23, 15 h 15 HNE (l'agent local : 5/5, 3,2× ; client Windows)**
+M  reports/drvm-listes.json
+M  reports/rapport-drvm-listes.md
+M  tools/codec_listes.py
+ reports/drvm-listes.json       | 19 +++++++----
+ reports/rapport-drvm-listes.md | 28 ++++++++++-----
+ tools/codec_listes.py          | 77 +++++++++++++++++++++++++++++++++++-------
+ 3 files changed, 97 insertions(+), 27 deletions(-)
+  --index  (hook pre-commit) : un commit qui prépare un fait (reports/, roadmap,
+           backlog) sans toucher `en-cours` est REFUSÉ ;
+  --head   : si un fait a été commité après le dernier commit d'`en-cours`, l'état
+           est en retard — la session qui le voit le corrige, sans attendre.
+
+Le journal est du récit dérivé (le hook l'archive) : il n'exige pas de ligne d'état.
+
+Usage :
+  python3 tools/verifie_etat_a_jour.py             # --head
+  python3 tools/verifie_etat_a_jour.py --index     # pour le hook
+  python3 tools/verifie_etat_a_jour.py --autotest  # contrôle négatif, dépôt temporaire
+"""
+from __future__ import annotations
+import argparse
+import pathlib
+import subprocess
+import sys
+import tempfile
+
+ETAT = "docs/pilotage/en-cours.md"
+FAITS = ("reports/"
+… [370 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"Listes\\|liste-h\" docs/pilotage/en-cours.md | head -5 && wc -w docs/pilotage/en-cours.md && git log --oneline -3", "description": "Check current en-cours content"}`
+
+  ```
+31:### Session `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` — Listes, l'adressage des poids *(actif)*
+34:- **Rôle** : **Listes** — quel code d'adresses pour un poids, après A5/A6. **Plan** : A5 et N.
+40:- **Prochaine action** : **campagne de nuit** (`tools/nuit-listes.sh`), puis `quant: "liste-h"` dans DRVM + parité de logits.
+54:- **A5/A6 et les listes** (22-23/11) : le ternaire est au **plancher d'entropie** ; hubs au dernier tiers, FFN plat, **aucun groupe partagé**. **Listes** : Huffman **×2,10** ; **`liste-h` dans DRVM** (×4,81) ; à 575 k le préfixe coûte **+0,15 %**, à **11,3 M** 10 % coûtent **+10,8 %** ; le préfixe gagne (**2,3409** contre 2,3576/2,3963), bat le 2 bits de **0,41 bpb** — [natif 11,3 M](../../reports/rapport-natif-listes-12m.md), [moteur](../../reports/rapport-drvm-listes.md).
+79:| **N — le natif** | **N2, N4** | N2 : **1 024 — 2,3911 / 2,3522** ; porte 2,7856 ; **[v2](../../reports/rapport-coordination-n2-v2.md)** ; **N4 tranché** — le banc (0,87, répétition 15), l'échelle (le vocabulaire seul), **la numpy (4/4)**, **le 2,40 non reproductible** ([alerte](../../reports/rapport-native-reproductibilite.md)) ; N5 gelé | **épingler le corpus** ([le plan](../../docs/pil
+… [785 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"le ternaire est au **plancher d'entropie** ; hubs au dernier tiers\",\"ternaire au **plancher d'entropie** ; hubs au der … [763 caractères tronqués]`

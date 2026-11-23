@@ -640,12 +640,19 @@
   "alerte": "son JSON annonce ppl_val 2,9406 ; le même ppl() rend 38,72, le Rust 45,25"
  },
  "chargement": {
-  "f32_ms": 147,
-  "liste_h_ms": 1287,
-  "rapport": 8.7,
-  "tenseurs": 127,
-  "cause": "décodeur Huffman bit à bit en Python (~3,5 M de symboles)",
-  "parade": "table de préfixes 16 bits ou décodeur Rust"
+  "f32_147ms_a_173ms": true,
+  "avant": {
+   "liste_h_12m_ms": 1287,
+   "dense_int8_ms": 1697
+  },
+  "apres": {
+   "liste_h_12m_ms": 679,
+   "hubs_10_ms": 605,
+   "dense_int8_ms": 149,
+   "f32_12m_ms": 173
+  },
+  "correction": "décodeur à table (préfixe λ bits) + raccourci dense (liste = tout l'alphabet)",
+  "lecture": "le dense int8 se charge plus vite que le f32 (moins d'octets) ; le creux 10 % reste à ~600 ms en Python"
  },
  "controles": {
   "support_exact": true,

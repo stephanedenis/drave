@@ -187,16 +187,58 @@ class CodeHuffman:
         return bytes(octets), len(bits)
 
     def decoder(self, octets: bytes, n_symboles: int) -> np.ndarray:
-        """Décode `n_symboles` symboles (le nombre est porté par l'appelant)."""
-        table: dict[tuple[int, int], int] = {}
+        """Décode `n_symboles` symboles (le nombre est porté par l'appelant).
+
+        DÉCODEUR À TABLE, pas à bit par bit : on préfixe chaque mot de code à la
+        longueur maximale λ (≤ 16) et on remplit une table de 2^λ entrées. Décoder
+        un symbole coûte alors **un décalage, un masque et une lecture**, au lieu
+        de parcourir chaque bit — c'est le goulot mesuré du chargement (1 287 ms
+        pour 11,7 Mo, 8,7× le f32, avant cette version).
+        """
+        if n_symboles == 0:
+            return np.empty(0, dtype=np.int64)
+        lmax = int(self.longueurs.max())
+        if lmax > 16:
+            return self._decoder_bit_a_bit(octets, n_symboles)
+        k = lmax
+        table = np.full(1 << k, -1, dtype=np.int64)
+        for sym in np.flatnonzero(self.longueurs > 0):
+            l = int(self.longueurs[sym])
+            prefix = int(self.codes[sym]) << (k - l)
+            table[prefix:prefix + (1 << (k - l))] = (l << 20) | int(sym)
+        masque_k = (1 << k) - 1
+        out = np.empty(n_symboles, dtype=np.int64)
+        acc, nacc, octet = 0, 0, 0
+        n = len(octets)
+        for i in range(n_symboles):
+            while nacc < k:
+                if octet >= n:
+                    if nacc == 0:
+                        raise ValueError(f"flux tronqué : {i} symboles sur {n_symboles}")
+                    acc <<= 8
+                    nacc += 8
+                    continue
+                acc = (acc << 8) | octets[octet]
+                nacc += 8
+                octet += 1
+            e = int(table[acc >> (nacc - k) & masque_k])
+            if e < 0:
+                raise ValueError("flux Huffman invalide (préfixe inconnu)")
+            l = e >> 20
+            out[i] = e & 0xFFFFF
+            nacc -= l
+            acc &= (1 << nacc) - 1 if nacc else 0
+        return out
+
+    def _decoder_bit_a_bit(self, octets: bytes, n_symboles: int) -> np.ndarray:
+        """Repli pour un code à longueur > 16 (jamais observé sur nos alphabets)."""
+        table = {}
         for s in range(self.longueurs.size):
             if self.longueurs[s] > 0:
                 table[(int(self.longueurs[s]), int(self.codes[s]))] = int(s)
         lmax = int(self.longueurs.max())
         out = np.empty(n_symboles, dtype=np.int64)
-        cur = 0
-        l = 0
-        n = 0
+        cur = l = n = 0
         for octet in octets:
             for k in range(7, -1, -1):
                 cur = (cur << 1) | ((octet >> k) & 1)
@@ -205,7 +247,7 @@ class CodeHuffman:
                 if s is not None:
                     out[n] = s
                     n += 1
-                    cur, l = 0, 0
+                    cur = l = 0
                     if n == n_symboles:
                         return out
                 elif l > lmax:
@@ -857,15 +899,26 @@ def decoder_matrice(bloc: bytes) -> np.ndarray:
         g = gaps[pos:pos + c]; pos += c
         r = np.cumsum(g) - 1
         queue = reste[r] if c else np.empty(0, dtype=np.int64)
-        listes.append(np.union1d(H, queue) if H.size else queue)
+        if H.size + queue.size == largeur:
+            listes.append(None)          # liste DENSE : pas d'index à construire
+        else:
+            listes.append(np.union1d(H, queue) if H.size else queue)
 
     out = np.zeros((n_listes, largeur) if axe == 0 else (largeur, n_listes), dtype=np.float32)
     pos = 0
     for i, l in enumerate(listes):
-        n = l.size
-        v = vals[pos:pos + n] * echelles[i]; pos += n
-        if axe == 0:
-            out[i, l] = v
+        if l is None:                    # dense : une seule affectation de rangée
+            n = out.shape[1] if axe == 0 else out.shape[0]
+            v = vals[pos:pos + n] * echelles[i]; pos += n
+            if axe == 0:
+                out[i] = v
+            else:
+                out[:, i] = v
         else:
-            out[l, i] = v
+            n = l.size
+            v = vals[pos:pos + n] * echelles[i]; pos += n
+            if axe == 0:
+                out[i, l] = v
+            else:
+                out[l, i] = v
     return out

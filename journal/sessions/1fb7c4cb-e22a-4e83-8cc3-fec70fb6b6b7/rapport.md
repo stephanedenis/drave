@@ -7,14 +7,14 @@
 | Identifiant | `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-23 13:17 |
-| Durée | 5.2 h |
+| Durée | 5.4 h |
 | Tours | 4 |
-| Messages | 367 |
-| Appels d'outils | 382 |
+| Messages | 376 |
+| Appels d'outils | 391 |
 | Fichiers touchés | 14 |
-| Commandes | 336 |
+| Commandes | 344 |
 | Sous-agents | 0 |
-| Commits | 14 |
+| Commits | 17 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -208,7 +208,7 @@ Le format n'est **pas** un gain universel : il gagne quand on descend très bas 
 
 ### Tour 4 — continue en autonomie jusqu'à l'heure de fin du tarif réduit DeepSeek
 
-*9 appels d'outils.* Actions notables :
+*18 appels d'outils.* Actions notables :
 
 - bash — Check clock and state
 - bash — Add int4 value mode
@@ -219,6 +219,12 @@ Le format n'est **pas** un gain universel : il gagne quand on descend très bas 
 - bash — Update JSON and state
 - bash — Trim state and commit exact Pareto
 - job_output
+- bash — Implement table-based Huffman decoder
+- bash — Measure load time after the table decoder
+- bash — Dense shortcut and re-measure load
+- bash — Record decoder improvement and commit
+- bash — Update state and commit decoder improvement
+- … et 3 autres
 
 **Synthèse produite :**
 
@@ -287,7 +293,7 @@ Le format n'est **pas** un gain universel : il gagne quand on descend très bas 
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 296 autres
+- … et 304 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -448,4 +454,7 @@ Le format n'est **pas** un gain universel : il gagne quand on descend très bas 
 - JOURNAL — LE 23/11 : LE FORMAT ENTRE DANS DRVM (÷3,72 QUASI SANS PERTE QUAND LA STRUCTURE EST ENTRAÎNÉE, +18,6 % QUAND ELLE EST COMPRESSÉE APRÈS COUP) ET LE NAT
 - PORTES — LA PASSE DU 23/11 RESPECTE LE BUDGET : LE TITRE RESTE EN TÊTE, LES VIEILLES PASSES SONT RESSERRÉES, LES DEUX PORTES DES LISTES ET LA CONDITION DE REFLE
 - NATIF — LE PARETO EST MESURÉ, PLUS ESTIMÉ : LE DENSE INT4 FORMATÉ DONNE 2,1049 À 12,90 MO, LE LISTÉ ENTRAÎNÉ 2,3186 À 9,40 MO ; INT8 EST LE BON CHOIX POUR LE FO
+- MOTEUR — LE DÉCODEUR À TABLE REND LE FORMAT PLUS RAPIDE QUE LE F32 EN DENSE (149 MS CONTRE 173 POUR 2,6× MOINS D'OCTETS) ET DEUX FOIS PLUS RAPIDE EN CREUX (605 
+- MOTEUR — LE DÉCODEUR À TABLE REND LE FORMAT PLUS RAPIDE QUE LE F32 EN DENSE (149 MS CONTRE 173 POUR 2,6× MOINS D'OCTETS) ET DEUX FOIS PLUS RAPIDE EN CREUX (605 
+- MOTEUR — LE DÉCODEUR À TABLE REND LE FORMAT PLUS RAPIDE QUE LE F32 EN DENSE (149 MS CONTRE 173 POUR 2,6× MOINS D'OCTETS) ET DEUX FOIS PLUS RAPIDE EN CREUX (605 
 

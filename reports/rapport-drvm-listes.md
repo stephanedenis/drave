@@ -67,15 +67,25 @@ pour le 11,8 M ; 293,5 → **67,1 Mo** (×4,37) pour le 73,4 M. Le fichier ne ga
 le FFN gagne ×24 : **les tenseurs non-FFN restés en f32 sont le poste dominant** (10,1 Mo sur
 11,7 ; 57,5 sur 67,1). C'est la ligne 4 de la file du natif qui décide du gain réel.
 
-## 2 bis. Le décodeur est le goulot (mesuré)
+## 2 bis. Le décodeur : de 8,7× plus lent à plus rapide que le f32 (mesuré, puis corrigé)
 
-Le fichier est plus petit, mais il se **charge plus lentement** : sur le 11,8 M, le DRVM f32
-se charge en **147 ms** et le `liste-h` en **1 287 ms** (×8,7), pour 127 tenseurs et un
-décodage identique au bit près. La cause est nommée : `decoder_matrice` décode le flux
-Huffman **bit par bit en Python**, et paie ~3,5 M de symboles. Le format ne tient donc pas
-sa promesse de démarrage tant que le décodeur n'est pas **vectorisé** (table de préfixes sur
-16 bits) ou **écrit en Rust**. Ce n'est pas un défaut du format, c'est celui de son
-implémentation — et c'est la raison, chiffrée, de la ligne « décodeur Rust » du § 7.
+Premier jet : le DRVM `liste-h` du 11,8 M se chargeait en **1 287 ms** contre **147 ms** en f32
+(×8,7) — le décodage Huffman **bit par bit en Python** payait ~3,5 M de symboles. Corrigé en
+deux temps, mesuré à chaque fois :
+
+| DRVM | avant | après | fichier |
+|---|---:|---:|---:|
+| 11,8 M `liste-h` 10 % | 1 287 ms | **679 ms** | 11,68 Mo |
+| 11,3 M `hubs` 10 % | — | **605 ms** | 9,40 Mo |
+| 11,3 M dense int8 | 1 697 ms | **149 ms** | 17,55 Mo |
+| référence f32 (11,8 M) | 147 ms | 173 ms | 47,28 Mo |
+
+Deux corrections : un **décodeur à table** (préfixe de chaque code à λ bits, une lecture par
+symbole au lieu de λ) et un **raccourci dense** (une liste qui couvre tout l'alphabet n'a pas
+d'index à construire). Résultat : le **dense int8 se charge plus vite que le f32** (149 contre
+173 ms — il lit 2,6× moins d'octets), et le creux à 10 % reste à ~600 ms, soit **2× mieux**
+qu'avant. Le creux paie encore ses ~1,9 M de symboles en Python ; un décodeur Rust le ferait
+tomber d'un ordre de grandeur.
 
 ## 3. Ce qui n'est pas publié, et pourquoi
 
