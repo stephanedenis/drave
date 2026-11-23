@@ -7,14 +7,14 @@
 | Identifiant | `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-23 13:17 |
-| Durée | 3.2 h |
+| Durée | 3.3 h |
 | Tours | 3 |
-| Messages | 310 |
-| Appels d'outils | 327 |
+| Messages | 321 |
+| Appels d'outils | 338 |
 | Fichiers touchés | 13 |
-| Commandes | 288 |
+| Commandes | 298 |
 | Sous-agents | 0 |
-| Commits | 8 |
+| Commits | 9 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -139,7 +139,7 @@ Le coût ne dépend **que de la densité** (même chiffre au millième sur deux 
 
 ### Tour 3 — fait les améliorations au moteur, ensuite au natif
 
-*110 appels d'outils.* Actions notables :
+*121 appels d'outils.* Actions notables :
 
 - bash — Inspect Rust DRVM tensor reading
 - bash — Read Rust tensor accessor
@@ -155,7 +155,7 @@ Le coût ne dépend **que de la densité** (même chiffre au millième sur deux 
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/drvm_listes.py`
 - bash — Fix nnz and patch numpy reader
 - bash — End-to-end test: f32 DRVM vs liste-h DRVM
-- … et 94 autres
+- … et 104 autres
 
 **Synthèse produite :**
 
@@ -223,7 +223,7 @@ Le coût ne dépend **que de la densité** (même chiffre au millième sur deux 
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 248 autres
+- … et 258 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -351,7 +351,7 @@ Le coût ne dépend **que de la densité** (même chiffre au millième sur deux 
 
 ## 5. Erreurs rencontrées
 
-13 sorties en erreur ou divergentes. Les premières :
+14 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : [stderr] Traceback (most recent call last):   File "<string>", line 1, in <module>     import torch,numpy;print(torch.__version__, numpy.__version__, torch.cuda.is_available())     ^^^^^^^^^^^^^^^^^^ 
 - **T1** : [stderr] Traceback (most recent call last):   File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/codec_listes.py", line 540, in <module>     main()     ~~~~^^   File "/home/stephane/Data13TB/
@@ -366,6 +366,7 @@ Le coût ne dépend **que de la densité** (même chiffre au millième sur deux 
 - **T3** : [stderr] Traceback (most recent call last):   File "<stdin>", line 9, in <module> TypeError: ecrire() missing 1 required positional argument: 'seuil_hub' [exit code: 1]
 - **T3** : [stderr] tail: cannot open 'work/listes/73m-pareto2.log' for reading: No such file or directory [exit code: 1]
 - **T3** : hubs-d0.1-g1.pt hubs-d0.1-g2.pt hubs-d0.1-g3.pt hubs_zipf-d0.1-g1.pt hubs_zipf-d0.1-g2.pt hubs_zipf-d0.1-g3.pt libre-d0.1-g1.pt libre-d0.1-g2.pt libre-d0.1-g3.pt taille-d0.1-g1.pt taille-d0.1-g2.pt ta
+- **T3** : libre      f32 bpb 3.61833{  "octets": 1027100,  "octets_f32": 2302160,  "rapport_ffn": 3.66,  "densite": 0.0 }  · int8 3.61830 (1.027 Mo){  "octets": 639964,  "octets_f32": 2302160,  "rapport_ffn": 1
 
 ## 6. Commits
 
@@ -377,4 +378,5 @@ Le coût ne dépend **que de la densité** (même chiffre au millième sur deux 
 - JOURNAL — LE 23/11 RÉGÉNÉRÉ APRÈS LE RODAGE DU NATIF (11,8 M, −39,4 %, 51 MIN DE CAMPAGNE)" 2>&1 | tail -2; python3 tools/verifie_journal.py 2>&1 | tail -1
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/msg3.txt <<'EOF' MOTEUR — LE FFN NATIF ENTRE DANS DRVM EN LISTES : FICHIER ÷4,05, PARITÉ 1,4·10
 - PORTES — LA PORTE RESSOURCES SUIT LA RÈGLE 11 (L'AGENT DÉSIGNÉ EST TOLÉRÉ, L'ALLOWLIST EST LUE) ET LE JOURNAL DU 22/11 PERD SA LIGNE DE TABLEAU ORPHELINE (|UNIO
+- MOTEUR — LA STRUCTURE ENTRAÎNÉE REND LE FORMAT QUASI SANS PERTE (+0,0054 BPB POUR ÷3,72) LÀ OÙ LA COMPRESSION APRÈS COUP COÛTE +0,6735 ; LE HUB SE DÉTECTE À 100
 

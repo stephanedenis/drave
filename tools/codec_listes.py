@@ -682,8 +682,13 @@ MODES_VALEURS = {"int8": 0, "ternaire": 1}
 
 
 def encoder_matrice(w: np.ndarray, axe: int = 0, densite: float = 0.0,
-                    seuil_hub: float = 0.95, valeurs: str = "int8") -> bytes:
+                    seuil_hub: float = 1.0, valeurs: str = "int8") -> bytes:
     """Encode une matrice 2-D en `liste-h` v0. `densite` 0 = le support exact.
+
+    `seuil_hub` : 1,0 par DÉFAUT, et ce n'est pas un détail. Un hub à 95 % n'est pas
+    dans toutes les listes : le décodeur, qui reconstruit `H ∪ queue`, RÉINSÉRERAIT
+    alors des adresses absentes (mesuré : 102 valeurs attendues contre 100 transmises).
+    Le préfixe n'est gratuit que s'il est TOUJOURS là — c'est sa définition.
 
     `valeurs` :
       - `int8`     : 1 octet par non-nul, échelle = max|v|/127 (quantification dense) ;

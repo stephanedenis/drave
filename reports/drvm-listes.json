@@ -1,6 +1,6 @@
 {
  "schema": "drave.drvm-listes",
- "version": 1,
+ "version": 2,
  "date": "2026-11-23",
  "format": {
   "kind": "liste-h",
@@ -9,11 +9,13 @@
    "int8",
    "ternaire"
   ],
+  "hubs": "présents dans TOUTES les listes (seuil 1,0 : 95 % réinsère des absents)",
   "decodeur_numpy": "tools/drvm_infere.py",
   "refus_rust": "Native::open (code 3)"
  },
  "banc": {
-  "checkpoint": "work/listes/pt/libre-d0.1-g1.pt",
+  "checkpoint_dense": "work/listes/pt/libre-d0.1-g1.pt",
+  "checkpoint_entraine_10": "work/listes/pt/hubs-d0.1-g1.pt",
   "parametres": 575540,
   "val": "data/wiki_mix/propre/val.txt",
   "seq": 192,
@@ -23,21 +25,48 @@
    "bpb": 3.61833,
    "octets": 2302160
   },
-  "liste_h_int8_10": {
+  "entraine_10_int8": {
+   "bpb": 3.62369,
+   "delta": 0.00536,
+   "octets": 618140,
+   "rapport_ffn": 23.93
+  },
+  "entraine_10_ternaire": {
+   "bpb": 3.71614,
+   "delta": 0.09781,
+   "octets": 579548,
+   "rapport_ffn": 50.0
+  },
+  "apres_coup_10_int8": {
    "bpb": 4.29187,
    "delta": 0.67354,
-   "delta_pct": 18.61,
    "octets": 627356,
    "rapport_ffn": 21.32
   },
-  "liste_h_ternaire_10": {
+  "apres_coup_10_ternaire": {
    "bpb": 4.29085,
    "delta": 0.67252,
-   "delta_pct": 18.59,
    "octets": 588764,
    "rapport_ffn": 39.81
   },
-  "lecture": "les valeurs (int8 contre ternaire) sont gratuites ; c'est la parcimonie qui coûte"
+  "dense_int8": {
+   "bpb": 3.6183,
+   "octets": 1027100
+  },
+  "dense_4bits_est": {
+   "bpb": 3.61867,
+   "octets": 756000,
+   "note": "FFN 4 bits + le reste f32"
+  },
+  "dense_2bits_est": {
+   "bpb": 3.7142,
+   "octets": 646000
+  },
+  "dense_ternaire_est": {
+   "bpb": 3.77081,
+   "octets": 590000
+  },
+  "lecture": "entraîné : +0,0054 bpb pour ÷3,72 ; après coup : +0,6735 pour la même taille (×62) ; à taille égale, le listé entraîné bat le dense 2 bits (0,09 bpb) et échange 0,005 bpb contre 18 % de taille face au dense 4 bits"
  },
  "natif_12m": {
   "checkpoint": "work/n2ac/cap-1147m-512.pt",
@@ -607,8 +636,16 @@
    "liste_h_int8_10": 6.72644,
    "liste_h_ternaire_10": 6.34833
   },
-  "ecarte": "sur-apprentissage sévère (perte 1,18 nat en train contre 3,66 en validation) : la quantification agit comme un bruit régularisant (le ternaire, 186x moins précis, donne un meilleur bpb) — le point de contrôle n'est pas une référence de qualité",
+  "ecarte": "sur-apprentissage sévère : la quantification agit comme un bruit régularisant (le ternaire, 186x moins précis, donne un meilleur bpb) — pas une référence",
   "alerte": "son JSON annonce ppl_val 2,9406 ; le même ppl() rend 38,72, le Rust 45,25"
+ },
+ "chargement": {
+  "f32_ms": 147,
+  "liste_h_ms": 1287,
+  "rapport": 8.7,
+  "tenseurs": 127,
+  "cause": "décodeur Huffman bit à bit en Python (~3,5 M de symboles)",
+  "parade": "table de préfixes 16 bits ou décodeur Rust"
  },
  "controles": {
   "support_exact": true,
@@ -616,6 +653,7 @@
   "parite_logits_f32": 1.94e-07,
   "refus_rust_code": 3,
   "kraft": 1.0,
-  "version_payload_refusee_si_inconnue": true
+  "version_payload_refusee_si_inconnue": true,
+  "hub_a_95pct_refuse": "mesuré : 102 adresses reconstruites contre 100 transmises"
  }
 }

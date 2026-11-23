@@ -5530,3 +5530,175 @@ train 64000000 o · val 2000000 o · pin fae5bb7389c6c0a93d3d4400886d7912fe4afdb
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/porte-ressources.sh journal/2026-11-22/moteur.md && git commit -m \"PORTES — LA PORTE RESSOURCES SUIT LA RÈGLE 11 (L'AGENT DÉSIGNÉ EST TOLÉRÉ, L'ALLOWLIST EST LUE) ET LE JOURNAL DU 22/11 PERD SA LIGNE DE TABLEAU ORPHELI … [85 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-288]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-288", "timeout_ms": 120000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 865b866a] PORTES — LA PORTE RESSOURCES SUIT LA RÈGLE 11 (L'AGENT DÉSIGNÉ EST TOLÉRÉ, L'ALLOWLIST EST LUE) ET LE JOURNAL DU 22/11 PERD SA LIGNE DE TABLEAU ORPHELINE (|UNION| EN DÉBUT DE LIGNE)
+ 15 files changed, 245 insertions(+), 31 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport sys, time, resource, numpy as np\nsys.path.insert(0,'.')\nfrom tools.drvm_infere import charger, logits\ndef mesurer(p, reps=3):\n    ts=[]\n    for _ in range(reps):\n        t0=time.perf_count … [602 caractères tronqués]`
+
+  ```
+cap-1147m-512.drvm      47.28 Mo · chargement    147 ms · 127 tenseurs
+   logits (9 octets)    10 ms · finis True
+12m-lh-10.drvm          11.68 Mo · chargement   1287 ms · 127 tenseurs
+   logits (9 octets)     9 ms · finis True
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-drvm-listes.md\"); s=p.read_text()\ns=s.replace(\"\"\"## 3. Ce qui n'est pas publié, et pourquoi\"\"\",\n\"\"\"## 2 bis. Le décodeur est le goulot (mesuré)\n\nLe fic … [1391 caractères tronqués]`
+
+  ```
+ok
+ok
+  libre d=0.1 graine=1
+    pas     1 · bpb 7.6593 · 1 s
+    pas   750 · bpb 3.5081 · 121 s
+    pas  1500 · bpb 2.5062 · 242 s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport sys, torch, numpy as np, pathlib, math\nsys.path.insert(0,'.')\nfrom tools.native_model import NativeModel, NativeConfig\nfrom tools.bpb_natif import bpb\ndata=torch.frombuffer(bytearray(pathlib … [1117 caractères tronqués]`
+
+  ```
+dense int8               bpb 3.61829 · FFN 0.442 Mo
+dense 4 bits             bpb 3.61867 · FFN 0.221 Mo
+dense 2 bits             bpb 3.71420 · FFN 0.111 Mo
+dense ternaire (signe)   bpb 3.77081 · FFN 0.055 Mo
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport sys, torch, numpy as np, pathlib\nsys.path.insert(0,'.')\nfrom tools.bpb_natif import charger_modele, bpb\nfrom tools.drvm_listes import ecrire\ndata=torch.frombuffer(bytearray(pathlib.Path(\"da … [803 caractères tronqués]`
+
+  ```
+libre      f32 bpb 3.61833{
+ "octets": 1027100,
+ "octets_f32": 2302160,
+ "rapport_ffn": 3.66,
+ "densite": 0.0
+}
+ · int8 3.61830 (1.027 Mo){
+ "octets": 639964,
+ "octets_f32": 2302160,
+ "rapport_ffn": 18.44,
+ "densite": 0.0
+}
+ · ternaire 3.79827 (0.640 Mo)
+hubs       f32 bpb 3.62366{
+ "octets": 618140,
+ "octets_f32": 2302160,
+ "rapport_ffn": 23.93,
+ "densite": 0.0
+}
+ · int8 3.62369 (0.618 Mo){
+ "octets": 579548,
+ "octets_f32": 2302160,
+ "rapport_ffn": 50.0,
+ "densite": 0.0
+}
+ · ternaire 3.71614 (0.580 Mo)
+hubs_zipf  f32 bpb 3.62512{
+ "octets": 615644,
+ "octets_f32": 2302160,
+ "rapport_ffn": 24.73,
+ "densite": 0.0
+}
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 13, in <module>
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bpb_natif.py", line 43, in charger_modele
+    tens, cfg_d, _ = charger(drvm)
+                     ~~~~~~~^^^^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/drvm_infere.py", line 64, in charger
+    arr = decoder_matrice(brut)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/codec_listes.py", line 850, in decoder_matrice
+    out[i, l] = v
+    ~~~^^^^^^
+ValueError: shape mismatch: value array of shape (
+… [78 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/codec_listes.py\"); s=p.read_text()\ns=s.replace('''def encoder_matrice(w: np.ndarray, axe: int = 0, densite: float = 0.0,\n                    seuil_hub: float = 0.95, valeur … [2216 caractères tronqués]`
+
+  ```
+ok
+=== 4. le manifeste déclare le format et la sparsité ===
+  manifeste : 6 tenseurs liste-h, sparsité renseignée
+  ✅ porte-drvm-listes : verte
+hubs       f32 3.62366{
+ "octets": 618140,
+ "octets_f32": 2302160,
+ "rapport_ffn": 23.93,
+ "densite": 0.0
+}
+ · int8 3.62369 (0.618 Mo){
+ "octets": 579548,
+ "octets_f32": 2302160,
+ "rapport_ffn": 50.0,
+ "densite": 0.0
+}
+ · ternaire 3.71614 (0.580 Mo)
+hubs_zipf  f32 3.62512{
+ "octets": 615836,
+ "octets_f32": 2302160,
+ "rapport_ffn": 24.69,
+ "densite": 0.0
+}
+ · int8 3.62510 (0.616 Mo){
+ "octets": 577244,
+ "octets_f32": 2302160,
+ "rapport_ffn": 53.46,
+ "densite": 0.0
+}
+ · ternaire 3.85460 (0.577 Mo)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-drvm-listes.md\"); s=p.read_text()\ni=s.index(\"## 2. Le chiffre\"); j=s.index(\"## 2 bis.\")\nnew = \"\"\"## 2. Le chiffre\n\n**Le banc (575 540 paramètres, validat … [2503 caractères tronqués]`
+
+  ```
+ok
+157
+    pas   750 · bpb 3.5081 · 121 s
+    pas  1500 · bpb 2.5062 · 242 s
+    pas  2250 · bpb 2.2572 · 364 s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport json, pathlib\ndef lire(p): return json.loads(pathlib.Path(p).read_text())\nres = {\n \"schema\": \"drave.drvm-listes\", \"version\": 2, \"date\": \"2026-11-23\",\n \"format\": {\"kind\": \"list … [3477 caractères tronqués]`
+
+  ```
+ok
+    pas  1500 · bpb 2.5062 · 242 s
+    pas  2250 · bpb 2.2572 · 364 s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-drvm-listes.md\"); s=p.read_text()\ns=s.replace(\"\"\"Or la même\n> parcimonie **imposée à l'entraînement** coûte **+0,0109 bpb (+0,30 %)** : le format n'a de\n> sen … [1218 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 845 fiche(s) · 1164 JSON · 132 doc(s) · 93 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+    pas  1500 · bpb 2.5062 · 242 s
+    pas  2250 · bpb 2.2572 · 364 s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -8 work/listes/natif-12m.log && ps -eo pid,etime,pcpu,args | grep \"[b]ench_listes\" | cut -c1-120 && nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv,noheader", "description": "Check training liveness again"}`
+
+  ```
+train 64000000 o · val 2000000 o · pin fae5bb7389c6c0a93d3d4400886d7912fe4afdb1788fe2df34eb1b3d01acb52f · cuda
+  libre d=0.1 graine=1
+    pas     1 · bpb 7.6593 · 1 s
+    pas   750 · bpb 3.5081 · 121 s
+    pas  1500 · bpb 2.5062 · 242 s
+    pas  2250 · bpb 2.2572 · 364 s
+1711694       06:57  100 /home/stephane/gpu-env/bin/python tools/bench_listes.py --variantes libre uniforme hubs taille 
+13580 MiB, 99 %
+10730 MiB, 0 %
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"après coup **+18,6 %**, entraîné **+0,3 %**\",\"après coup **+18,6 %**, entraîné **+0,15 %**\")\np.write_text(s) … [604 caractères tronqués]`

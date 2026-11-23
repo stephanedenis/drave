@@ -58,7 +58,7 @@ cfg = NativeConfig(d_model=48, n_blocks=2, n_experts=2, expert_hidden=128,
 m = NativeModel(cfg).eval()
 exporter_drvm(m, str(T / "f32.drvm"))
 torch.save({"config": cfg.__dict__, "state": m.state_dict()}, str(T / "m.pt"))
-r = ecrire(str(T / "m.pt"), str(T / "lh.drvm"), 0.20, 0.95)
+r = ecrire(str(T / "m.pt"), str(T / "lh.drvm"), 0.20, 1.0)
 t1, c1, _ = charger(str(T / "f32.drvm"))
 t2, c2, _ = charger(str(T / "lh.drvm"))
 ref = {k: v.detach().numpy().copy() for k, v in m.state_dict().items()}

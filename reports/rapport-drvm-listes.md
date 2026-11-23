@@ -7,8 +7,9 @@
 > de banc entraîné dense, ranger le FFN en listes à 10 % divise le FFN par 21,3 (fichier
 > ×3,67) et coûte **+0,6735 bpb (+18,6 %)** — et **int8 ou ternaire donnent le même bpb** :
 > ce n'est pas la précision des valeurs qui coûte, c'est la **parcimonie**. Or la même
-> parcimonie **imposée à l'entraînement** coûte **+0,0109 bpb (+0,30 %)** : le format n'a de
-> sens qu'avec le modèle qui la porte ([banc](rapport-listes-huffman.md)).
+> parcimonie **imposée à l'entraînement** coûte **+0,0054 bpb (+0,15 %)** en passant par le
+> format, et le fichier tombe à **0,618 Mo (÷3,72)** : le format n'a de sens qu'avec le modèle
+> qui la porte ([banc](rapport-listes-huffman.md)).
 >
 > **Lignes de roadmap** : **A — le moteur** (le format, le refus, la parité) et **N** (le
 > modèle entraîné qui rend le format rentable) · **Date** : 2026-11-23 · Données :
@@ -29,32 +30,52 @@
 
 ## 2. Le chiffre
 
-**Le banc (575 540 paramètres, entraîné dense)** — même modèle, trois rangements du FFN à 10 % :
+**Le banc (575 540 paramètres, validation épinglée, 6 lots de 16 × 192)** — le même modèle
+sous chaque rangement, et surtout **deux régimes** : compresser après coup, ou entraîner avec
+la structure.
 
-| rangement | bpb | Δ | fichier | FFN |
-|---|---:|---:|---:|---:|
-| f32 | **3,6183** | — | 2,30 Mo | 1,42 Mo |
-| listes int8 10 % | 4,2919 | **+0,6735 (+18,6 %)** | 0,63 Mo | ×21,3 |
-| listes ternaires 10 % | 4,2909 | **+0,6725 (+18,6 %)** | 0,59 Mo | ×39,8 |
+| rangement | bpb | Δ vs f32 | fichier |
+|---|---:|---:|---:|
+| f32 | 3,61833 | — | 2,302 Mo |
+| **entraîné 10 % (`hubs`) + `liste-h` int8** | **3,62369** | **+0,0054** | **0,618 Mo** |
+| entraîné 10 % + `liste-h` ternaire | 3,71614 | +0,0978 | 0,580 Mo |
+| dense int8 (`liste-h` à densité 1) | 3,61830 | +0,0000 | 1,027 Mo |
+| dense 4 bits (est.) | 3,61867 | +0,0003 | 0,756 Mo |
+| dense 2 bits (est.) | 3,71420 | +0,0959 | 0,646 Mo |
+| dense ternaire à échelles (est.) | 3,77081 | +0,1525 | 0,590 Mo |
+| **après coup 10 % (`libre` élagué) + `liste-h` int8** | **4,29187** | **+0,6735** | 0,627 Mo |
+| après coup 10 % + `liste-h` ternaire | 4,29085 | +0,6725 | 0,589 Mo |
 
-**Ce que ces trois lignes disent** : le fichier tombe de **×3,67** (int8) à **×3,91**
-(ternaire), mais le bpb est **le même** à 10⁻³ près — la précision des valeurs est
-**gratuite**, la parcimonie **coûte**. Un modèle entraîné dense puis élagué à 10 % perd
-18,6 % de bpb ; le même modèle **entraîné avec le support** ne perd que **0,30 %**
-([banc](rapport-listes-huffman.md)) : **×62 d'écart** entre « imposer » et « compresser
-après coup ».
+Trois lectures, dans l'ordre d'importance :
 
-**Les vrais natifs** (mesure de taille, et de qualité là où elle est interprétable) :
+1. **Entraîné, le format est quasi sans perte** : +0,0054 bpb (**+0,15 %**) pour un fichier
+   **÷3,72**. La quantification int8 ne coûte rien (3,62369 contre 3,62366 en f32) — c'est le
+   support qui coûte, et il a été payé **à l'entraînement**, pas après.
+2. **Compressé après coup, le même format coûte +0,6735 bpb (+18,6 %)** pour la même taille.
+   C'est le même codec, le même fichier, le même modèle : seule la **manière dont le support
+   a été obtenu** change. **×62 d'écart.**
+3. **À taille égale, le gagnant est le listé entraîné** : à 0,618 Mo il donne 3,6237, là où
+   le dense 2 bits (0,646 Mo) donne 3,7142 et le dense ternaire (0,590 Mo) 3,7708. Face au
+   dense 4 bits (0,756 Mo, 3,6187), il échange **0,005 bpb contre 18 % de taille**.
 
-| modèle | f32 | `liste-h` 10 % | fichier | FFN |
-|---|---:|---:|---:|---:|
-| 11 816 136 (W = 2 304) | 47,26 Mo | **11,68 Mo** | **×4,05** | ×23,99 |
-| 73 366 568 (W = 5 120) | 293,5 Mo | 67,1 Mo | ×4,37 | ×29,5 |
+Et le ternaire, dans le même format, coûte +0,098 bpb sur le modèle entraîné : il ne devient
+gratuit que si le modèle est **entraîné ternaire** — ce que le format permet, pas ce qu'il
+fait.
 
-Le fichier ne gagne que ×4 quand le FFN gagne ×24 : **les tenseurs non-FFN, restés en f32,
-sont devenus le poste dominant** (10,1 Mo sur 11,7 Mo pour le 11,8 M ; 57,5 sur 67,1 pour le
-73,4 M). C'est la ligne 4 de la file du natif (« quantifier le dense non-FFN ») qui décide du
-gain réel.
+**Les vrais natifs** (taille seulement, cf. § 3) : 47,26 → **11,68 Mo** (×4,05, FFN ×23,99)
+pour le 11,8 M ; 293,5 → **67,1 Mo** (×4,37) pour le 73,4 M. Le fichier ne gagne que ×4 quand
+le FFN gagne ×24 : **les tenseurs non-FFN restés en f32 sont le poste dominant** (10,1 Mo sur
+11,7 ; 57,5 sur 67,1). C'est la ligne 4 de la file du natif qui décide du gain réel.
+
+## 2 bis. Le décodeur est le goulot (mesuré)
+
+Le fichier est plus petit, mais il se **charge plus lentement** : sur le 11,8 M, le DRVM f32
+se charge en **147 ms** et le `liste-h` en **1 287 ms** (×8,7), pour 127 tenseurs et un
+décodage identique au bit près. La cause est nommée : `decoder_matrice` décode le flux
+Huffman **bit par bit en Python**, et paie ~3,5 M de symboles. Le format ne tient donc pas
+sa promesse de démarrage tant que le décodeur n'est pas **vectorisé** (table de préfixes sur
+16 bits) ou **écrit en Rust**. Ce n'est pas un défaut du format, c'est celui de son
+implémentation — et c'est la raison, chiffrée, de la ligne « décodeur Rust » du § 7.
 
 ## 3. Ce qui n'est pas publié, et pourquoi
 
@@ -104,6 +125,11 @@ propre JSON, avec deux moteurs indépendants. C'est de la même famille que l'al
    le support transmis ne mente pas (contrôle de densité).
 6. **Le manifeste déclare** la `quant` et la sparsité, et `max_pos` : l'inspection et la trace
    les voient.
+7. **Un hub à 95 % est refusé** : le décodeur réinsère le préfixe, donc une adresse présente
+   dans 95 % des listes mais absente d'une seule produisait **102 adresses reconstruites
+   contre 100 transmises** — le seuil du format est **1,0**, et c'est sa définition (« un
+   préfixe toujours là »). L'erreur a été attrapée par le `hubs_zipf` du banc, pas par une
+   relecture.
 
 ## 6. Ce qui pourrait le rendre faux
 

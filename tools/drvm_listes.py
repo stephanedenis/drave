@@ -106,7 +106,7 @@ def main() -> None:
     ap.add_argument("--sortie", required=True)
     ap.add_argument("--densite", type=float, default=0.0,
                     help="0 = le support exact du point de contrôle ; >0 = top-k par liste")
-    ap.add_argument("--seuil-hub", type=float, default=0.95)
+    ap.add_argument("--seuil-hub", type=float, default=1.0)
     ap.add_argument("--placement", default="local")
     ap.add_argument("--valeurs", choices=("int8", "ternaire"), default="int8")
     a = ap.parse_args()
