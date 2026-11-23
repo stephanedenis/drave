@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **839 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **840 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -288,6 +288,7 @@
 | [rapport-langues-maitres.md](rapport-langues-maitres.md) | B7/B8 — 71 langues pour les jeux, et les livres des maîtres mesurés |
 | [rapport-lecteur-multifichiers.md](rapport-lecteur-multifichiers.md) | Rapport — un modèle éclaté se lit comme un seul |
 | [rapport-listes-huffman.md](rapport-listes-huffman.md) | Listes — l'adressage Huffman est dominé (×2,10) ; le gain est le préfixe partagé, et il faut l'imposer (−38 %, qualité au moins égale) |
+| [rapport-listes-modele-natif.md](rapport-listes-modele-natif.md) | Listes — sur les vrais modèles natifs, le prix ne dépend que de la densité (0,571 b/poids à 10 %) |
 | [rapport-localite-activation.md](rapport-localite-activation.md) | Localité d'activation : ce que PowerInfer apporte, et ce qu'on en garde |
 | [rapport-localite-poids-27b.md](rapport-localite-poids-27b.md) | Localité et structure des poids — rien dans le bf16, rien à compacter dans le ternaire |
 | [rapport-logits-gpu-vs-cpu.md](rapport-logits-gpu-vs-cpu.md) | Rapport — pourquoi le déport des projections change (ou non) la perplexité |

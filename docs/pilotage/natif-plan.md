@@ -65,3 +65,32 @@ analyseur (les GV, le ciment).
 (50 octets cohérents, la répétition ≤ 3) est **falsifiable** ; s'il n'est pas atteint, on ne passe
 pas au palier 2. Le produit `drave` (le bloc linguistique) reste la référence : le natif ne
 devient un produit que quand il **bat** le banc, pas quand il a une PPL.
+
+## 6. La file de travail, par coût (2026-11-23)
+
+**Ce qui peut être fait sans rien attendre**, du moins cher au plus cher. Les lignes 1 et 2
+sont **mesurées ou préparées** ; aucune ne dépend d'une ressource externe. Le critère reste
+celui du § 2 : chaque ligne rend un **critère** mesurable, pas une intention.
+
+| # | item | ce qu'il faut | coût | ce qu'on lit | état |
+|---|---|---|---|---|---|
+| 1 | **le FFN des vrais natifs en listes** | le codec + les checkpoints | 1 min | **0,571 b/poids** à 10 % (×3,5 le ternaire dense), **0 hub** | ✅ [mesuré](../../reports/rapport-listes-modele-natif.md) |
+| 2 | **le 11,8 M avec préfixe imposé** | `tools/nuit-natif-listes.sh` | 1 nuit GPU | le bpb contre dense à pas égaux, et les bits/liste | 🔧 préparé |
+| 3 | **le même à 34 M** | le même script, `--dim 296` | 1 nuit GPU | le gain tient-il à l'échelle ? | ⏳ après 2 |
+| 4 | **quantifier le dense non-FFN** | un quantificateur 8 bits + la PPL | 1 nuit CPU | le fichier : ×4,4 → ×15 | ⏳ |
+| 5 | **`liste-h` dans DRVM** | format + décodeur numpy + refus explicite du Rust | 1 jour | octets et **parité de logits** | ⏳ |
+| 6 | **le noyau creux** (2:4, tuilage) | un banc GEMV contre BLAS | 1 jour | le temps : aujourd'hui **×0,5** (les listes perdent) | ⏳ |
+| 7 | **la consigne courte (N4)** | `tools/sft_natif.py`, 4 consignes tenues à l'écart | 1 nuit | **0/4** aujourd'hui | ⏳ |
+| 8 | **la porte propre de N2** | un run au corpus épinglé (`--compteur-suite`) | 1 nuit | l'écart au plancher (0,29 visé) | ⏳ |
+| 9 | **la mémoire (R2.1)** | le tampon gelé en entrée de bloc | 1 nuit | la lecture **+0,879** est-elle utilisée ? | ⏳ |
+
+**Deux avertissements mesurés**, qui changent l'ordre :
+
+- **le gain des listes est un gain d'octets, pas de temps** : à 10 % de densité, un GEMV
+  CSR (scipy et torch) est **deux fois plus lent** que le dense BLAS ; la borne mémoire dit
+  qu'un noyau dédié pourrait gagner ×3 — c'est un chantier de **noyau**, pas de format ;
+- **le fichier ne gagne que ×4,4** tant que le reste est en f32 : sans la ligne 4, on
+  optimise un cinquième du fichier.
+
+**Hors file** : **N5** attend R11 ; la **fenêtre 1 024** est mesurée (2,4759) ; **A5.4**,
+**A3.4**, **A6.2** attendent une ressource nommée — on prend la ligne suivante.

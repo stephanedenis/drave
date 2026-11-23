@@ -2920,3 +2920,612 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short | head -10 && git add journal/ && git commit -m \"JOURNAL — LE 23/11 : L'ADRESSAGE HUFFMAN EST DOMINÉ (×2,10) ET LE PRÉFIXE PARTAGÉ IMPOSÉ EST GRATUIT EN QUALITÉ ; LES DEUX PIÈGES DE MESURE CONSIGNÉS (HUBS DILUÉS P … [108 caractères tronqués]`
+
+  ```
+M journal/2026-11-23/README.md
+ M journal/2026-11-23/moteur.md
+ M journal/THEMES.md
+[still running after 60000ms; moved to background job bash-133]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-133", "timeout_ms": 180000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 d8f53e8e] JOURNAL — LE 23/11 : L'ADRESSAGE HUFFMAN EST DOMINÉ (×2,10) ET LE PRÉFIXE PARTAGÉ IMPOSÉ EST GRATUIT EN QUALITÉ ; LES DEUX PIÈGES DE MESURE CONSIGNÉS (HUBS DILUÉS PAR L'UNION DES BLOCS, TOP-K UNION QUI DOUBLE LA DENSITÉ)
+ 12 files changed, 155 insertions(+), 21 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && bash -n tools/nuit-listes.sh && echo \"nuit syntax ok\" && ~/gpu-env/bin/python tools/bench_listes.py --help 2>&1 | head -12 && python3 -c \"\nimport json; d=json.load(open('reports/listes-huffman-rodage.json'))\nprint('runs', len(d[ … [115 caractères tronqués]`
+
+  ```
+nuit syntax ok
+usage: bench_listes.py [-h] [--variantes VARIANTES [VARIANTES ...]]
+                       [--densites DENSITES [DENSITES ...]]
+                       [--graines GRAINES [GRAINES ...]] [--pas PAS]
+                       [--seq SEQ] [--lot LOT] [--lr LR] [--dim DIM]
+                       [--blocs BLOCS] [--experts EXPERTS]
+                       [--expert-hidden EXPERT_HIDDEN] [--hub-frac HUB_FRAC]
+                       [--n-lots-eval N_LOTS_EVAL]
+                       [--octets-train OCTETS_TRAIN] [--octets-val OCTETS_VAL]
+                       [--corpus CORPUS] [--val VAL] [--device DEVICE]
+                       [--sortie SORTIE] [--drvm DRVM]
+                       [--drvm-variante DRVM_VARIANTE] [--sauver SAUVER]
+
+runs 15 schema drave.bench-listes pin fae5bb73
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && wc -l work/portes/passe-1123-1445/registre.txt && grep codec work/portes/passe-1123-1445/registre.txt; tail -2 work/portes/passe-1123-1445.log", "description": "Check pass registry"}`
+
+  ```
+11 work/portes/passe-1123-1445/registre.txt
+  porte-bloc-tableaux    ✅                           2 s  ✅ porte bloc tableaux verte
+  porte-budget           ✅                          46 s    ✅ paires depassees : nommees (total, budget, pas, plafond), code 9, AUCUNE perplexite
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls tools/porte-*.sh | grep -E \"etat|doc|schema|glossaire|references\" && awk '{print $1, $2}' work/portes/passe-1123-1445/registre.txt | tail -12", "description": "Find doc/state gates and pass progress"}`
+
+  ```
+tools/porte-document.sh
+tools/porte-etat.sh
+porte-a2.6-experts 0
+porte-adaptateur-sortie 0
+porte-audit-drapeaux 0
+porte-b1110-hybride 0
+porte-balayage 0
+porte-banc-performance 0
+porte-bloc-code 0
+porte-bloc-linguistique 0
+porte-bloc-maths 0
+porte-bloc-tableaux 0
+porte-budget 0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 300 bash tools/porte-etat.sh 2>&1 | tail -6; echo \"exit=$?\"", "description": "Run state gate now"}`
+
+  ```
+en-cours · 1600 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  état · dernier fait 15fc7526 · dernier état 15fc7526
+  ✅ aucun fait commité après le dernier état
+  ✅ autotest : 6 cas, dont 3 refus attendus et 3 passes
+✅ porte état verte : aucun fait commité après le dernier état
+exit=0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 600 bash tools/porte-document.sh 2>&1 | tail -8; echo \"exit=$?\"", "description": "Run document gate"}`
+
+  ```
+data/onu/pdf/A_RES_80_1-ru.pdf                         95 régions  fidélité 1.000
+    data/onu/pdf/A_RES_80_1-zh.pdf                         83 régions  fidélité 1.000
+    data/onu/pdf/A_RES_80_10-en.pdf                       155 régions  fidélité 1.000
+    … et 24 autres
+
+✅ les 50 pages sont découpées, les partitions exactes, le rejeu identique,
+   la fidélité ≥ 0,99 et les trois contrôles négatifs se comportent comme prévu.
+✅ porte document verte
+exit=0
+  ```
+
+- **bash** `{"command": "sleep 240; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && wc -l < work/portes/passe-1123-1445/registre.txt && awk '$2 != 0' work/portes/passe-1123-1445/registre.txt | head -5 && grep codec work/portes/passe-1123-1445/registre.txt", "description": "Poll pass progress", "timeoutMs" … [9 caractères tronqués]`
+
+  ```
+18
+porte-codec-listes 0 2
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short | head -10 && echo \"---\" && git log --oneline -3 && du -sh work/listes work/portes/passe-1123-1445 2>/dev/null", "description": "Check working tree cleanliness"}`
+
+  ```
+---
+d8f53e8e JOURNAL — LE 23/11 : L'ADRESSAGE HUFFMAN EST DOMINÉ (×2,10) ET LE PRÉFIXE PARTAGÉ IMPOSÉ EST GRATUIT EN QUALITÉ ; LES DEUX PIÈGES DE MESURE CONSIGNÉS (HUBS DILUÉS PAR L'UNION DES BLOCS, TOP-K UNION QUI DOUBLE LA DENSITÉ)
+15fc7526 LISTES — L'ADRESSAGE HUFFMAN EST DOMINÉ (×2,10) ; LE PRÉFIXE PARTAGÉ IMPOSÉ DIVISE LE SUPPORT PAR 1,62 À 1,83 À QUALITÉ ÉGALE
+c1618277 ÉTAT — HEARTBEAT À 13 H 20 ; LA POLITIQUE EST COMMITÉE (RÈGLE 11, GARDE-FOU ALLOWLISTÉ, PROFIL local), LA PRÉEMPTION EST serve.sh stop
+36M	work/listes
+80K	work/portes/passe-1123-1445
+  ```
+
+### 🤖 Assistant
+
+⏵ Clôture du cycle Listes : résultat mesuré, fiche, porte, état et commits
+
+## 1. La révision demandée (roadmap + état + derniers essais)
+
+**Ce que l'état disait** : le chantier A5 est clos — le support des poids est **au plancher d'entropie** (0,3 % près), l'**ordre des adresses ne gagne que 0–2,5 %**, la localité est nulle, et le ternaire est à son plancher. La théorie [`deux-entropies.md`](docs/theorie/deux-entropies.md) en tire : *la structure s'impose à l'init, elle ne se découvre pas*. Le natif (N) est la ligne qui doit en hériter.
+
+**La question qui restait** : l'**adressage Huffman** (codes courts aux adresses fréquentes) pouvait-il battre le code d'ensemble ? La réponse a été tranchée, en négatif **et** en positif.
+
+## 2. Ce qui a été construit
+
+| pièce | rôle |
+|---|---|
+| [`tools/codec_listes.py`](tools/codec_listes.py) | Huffman canonique **Kraft vérifié** + aller-retour, bitmap, Elias gamma, **écarts entropiques**, blocs, **préfixe partagé + queue**, et les **planchers** (`log₂ C(N,k)`, `k·H(π)`, `log₂ C(N−h,k−h)`), codebook **compté** |
+| [`tools/bench_listes.py`](tools/bench_listes.py) | le **tout petit `drave-n0`** : 575 540 paramètres, octets, 3 blocs, FFN lu comme **432 listes de 1 024 adresses** ; 5 variantes, mêmes fenêtres/graines, export DRVM, checkpoints |
+| [`tools/porte-codec-listes.sh`](tools/porte-codec-listes.sh) | la porte : invariants, refus d'un code indécodable, cohérence des chiffres publiés |
+| [`tools/nuit-listes.sh`](tools/nuit-listes.sh) | la campagne préparée (W = 2 048, 5/10/25 %, 3 graines, 2 500 pas, GPU) |
+| [`reports/rapport-listes-huffman.md`](reports/rapport-listes-huffman.md) + [JSON](reports/listes-huffman-rodage.json) | la fiche (chiffres, dispositif, contrôles, ce qui pourrait la rendre fausse) |
+
+## 3. Le verdict mesuré (10 % de densité, 3 graines)
+
+| variante | bpb | Δ | support (bits/liste) |
+|---|---:|---:|---:|
+| dense (référence) | 3,6514 | — | — |
+| prune → réentraînement | 3,6788 | +0,0274 | 480,2 |
+| masque uniforme imposé | 3,6639 | +0,0125 | 479,9 |
+| **préfixe partagé imposé** | **3,6623** | **+0,0109** | **293,7 (−38,4 %)** |
+| **préfixe + queue Zipf** | **3,6587** | **+0,0073** | **250,1 (−45,5 %)** |
+
+- **Huffman sur adresses absolues : dominé** — 1 008 bits/liste, soit **×2,10** le code d'ensemble et **0,985 b/poids** (le bitmap). Il est **invariant par permutation** (0,0000 bit, vérifié) : ni l'ordre, ni la localité, ni un préfixe ne peuvent le nourrir.
+- **Ce qui gagne** : le préfixe partagé, **imposé à l'init**, divisé par 1,62 à 1,83 en bits et **gratuit** en qualité — alors que découvrir puis imposer coûte 2,5× plus de bpb.
+- Compte final : **0,34–0,39 b/poids** contre **2** au ternaire dense (**×5,2 à ×5,8**), sur le FFN.
+- Deux pièges attrapés par les contrôles : mesurer les hubs sur l'union des blocs les efface, et l'union des top-k de `gate`/`up` doublait la densité.
+
+## 4. État à jour et commits
+
+`en-cours` (1 600 mots, T0 vert), roadmap (A5/N), journal du 23/11, `reports/INDEX.md`. Commits `15fc7526` (résultat) et `d8f53e8e` (journal). La revue de documentation et les portes `etat`, `document`, `codec-listes` passent.
+
+**Ce qui reste à ne pas rater** : la passe complète des portes (92) est **lancée depuis 14 h 45** — 18/92 passées à l'heure du message, **0 rouge**, registre `work/portes/passe-1123-1445/registre.txt` ; elle prend ~90 min comme la dernière. Deux dépassements de budget T1 sont **antérieurs** (docs/README 1 022/1 000 ; roadmap 9 304/9 000, qui était déjà à 9 275 au HEAD).
+
+**Prochaine action** : la campagne de nuit (`tools/nuit-listes.sh`) pour la courbe bits ↔ bpb et la confirmation à W = 2 048, puis `quant: "liste-h"` dans DRVM avec parité de logits — c'est là que le mécanisme entre dans le moteur.
+
+
+## Tour 2
+
+### 👤 Utilisateur
+
+on est sur le tarif économique, profites-en pour voir tout ce qui peut être fait pour le modèle natif et le moteur drave
+
+### 🤖 Assistant
+
+⏵ Inventaire de ce qui est faisable pour le natif et le moteur, puis préparation
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && wc -l < work/portes/passe-1123-1445/registre.txt 2>/dev/null; awk '$2 != 0' work/portes/passe-1123-1445/registre.txt 2>/dev/null; date; tail -2 work/portes/passe-1123-1445.log 2>/dev/null", "description": "Check gate pass status"}`
+
+  ```
+30
+lun 23 nov 2026 14:42:30 EST
+  porte-fusion           ✅                           7 s    ✅ v1 refusée (code 2), trace seule refusée (code 2)
+  porte-gain             ✅                         205 s    ✅ drapeau VIVANT mais conditionnel : 0 casse (29.0206 → 1297.5437), 24 améliore (27.4439), san
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -la work/n2ac/*.drvm work/n2ac/*.pt 2>/dev/null | head -20; echo \"=== drvm existants ===\"; find work models -name \"*.drvm\" -size +1M 2>/dev/null | head -10", "description": "Inventory native checkpoints and DRVMs"}`
+
+  ```
+-rw-r--r--. 1 stephane stephane 137224476  2 nov 17:31 work/n2ac/absolu-pos1152.drvm
+-rw-r--r--. 1 stephane stephane 137248740  2 nov 17:30 work/n2ac/absolu-pos1152.pt
+-rw-r--r--. 1 stephane stephane  47283932  3 nov 04:04 work/n2ac/cap-1147m-128.drvm
+-rw-r--r--. 1 stephane stephane  47308063  3 nov 04:04 work/n2ac/cap-1147m-128.pt
+-rw-r--r--. 1 stephane stephane  47283932  3 nov 03:33 work/n2ac/cap-1147m-512.drvm
+-rw-r--r--. 1 stephane stephane  47308063  3 nov 03:33 work/n2ac/cap-1147m-512.pt
+-rw-r--r--. 1 stephane stephane  86612892  3 nov 03:55 work/n2ac/cap-2165m-128.drvm
+-rw-r--r--. 1 stephane stephane  86634271  3 nov 03:55 work/n2ac/cap-2165m-128.pt
+-rw-r--r--. 1 stephane stephane  86612892  3 nov 03:26 work/n2ac/cap-2165m-512.drvm
+-rw-r--r--. 1 stephane stephane  86634271  3 nov 03:26 work/n2ac/cap-2165m-512.pt
+-rw-r--r--. 1 stephane stephane 137246480  2 nov 17:23 work/n2ac/init-figee.pt
+-rw-r--r--. 1 stephane stephane  47308595  3 nov 15:39 work/n2ac/kd-1147m-512-a0.5.pt
+-rw-r--r--. 1 stephane stephane  47308595  3 nov 16:15 work/n2ac/kd-1147m-512-a0.9.pt
+-rw-r--r--. 1 stephane stephane 137248607  3 nov 18:13 work/n2ac/kd-mix512-15k.pt
+-rw-r--r--. 1 stephane stephane  47
+… [752 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,60p docs/pilotage/natif-plan.md 2>/dev/null", "description": "Read native plan doc"}`
+
+  ```
+# Le plan du natif — de 34 M (collages) à un modèle qui écrit
+
+> **Ce que ce document est.** Le **plan de travail** du modèle natif : les paliers, leur coût, leur
+> critère de sortie, l'ordre des chantiers. Il part du diagnostic du 16/11
+> ([`rapport-natif-exploitable.md`](../../reports/rapport-natif-exploitable.md)) : le 34 M
+> **modélise** (PPL 2,40) mais **ne compose pas** (le banc de génération). Il ne promet pas de
+> dates : il nomme les **critères** et les **dépendances**.
+
+## 1. Le diagnostic, en une ligne
+
+**La plomberie est faite** (entraînement, génération, service HTTP/Rust, DRVM, distillation, SFT) ;
+**la qualité manque** — et elle se paie en **échelle + données + alignement**, pas en jours.
+
+## 2. Les paliers
+
+| palier | modèle | données | effort (CPU/GPU) | critère de sortie (mesuré) | ce qu'on obtient |
+|---|---|---|---|---|---|
+| **0 — aujourd'hui** | 34 M | 1 Go | 3,7 h (fait) | PPL 2,40 ; 0,87 de mots valides ; répétition 15 | des collages |
+| **1 — le pas suivant** | **100–150 M** | **3–6 Go** | **~2–4 jours CPU** (ou 1–2 j GPU) | **50 octets cohérents sur 3 prompts** (le banc) ; répétition ≤ 3 | des phrases |
+| **2 — le produit** | **300–600 M** | **10–20 Go** |
+… [2715 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls drave-core/src/ && grep -rn \"quant\" drave-core/src/*.rs | head -20", "description": "Check Rust engine tensor/quant support"}`
+
+  ```
+bus.rs
+clusters.rs
+drvm.rs
+engine.rs
+engram.rs
+episodique.rs
+formats.rs
+gguf.rs
+gpu.rs
+kimi_k3.rs
+list.rs
+main.rs
+materiel.rs
+model.rs
+mrope.rs
+native.rs
+placement.rs
+tokenizer.rs
+topologie.rs
+trace_globale.rs
+drave-core/src/bus.rs:157:        assert!(b.appliquer_ligne("MODULATION gain").is_err(), "champ manquant");
+drave-core/src/clusters.rs:250:                // les contributions manquantes disparaissaient sans un mot.
+drave-core/src/clusters.rs:408:        let v0 = m.gguf.dequant("cl0/blk.0.ffn_gate_exps.weight");
+drave-core/src/clusters.rs:409:        let v1 = m.gguf.dequant("cl1/blk.0.ffn_gate_exps.weight");
+drave-core/src/clusters.rs:472:    /// Un numéro de cluster manquant doit être refusé, pas renuméroté : les
+drave-core/src/drvm.rs:541:            r#"{{"format":"DRVM","version":0,"model":{{"name":"t"}},"graph":{graphe},"tensors":[{{"name":"b0.w","bloc":"b0","dtype":"f32","shape":[1],"offset":0,"nbytes":4,"quant":null,"sparsity":0.0}}],"execution":{{"activation":"DRVF","placement":"local"}}}}"#
+drave-core/src/drvm.rs:587:        std::fs::write(&d, fichier(VERSION, "quantum")).unwrap();
+drave-core/src/engram.rs:182:/// d'un plongement quantifié), là où les 256 premiers son
+… [1127 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport torch, sys\nsys.path.insert(0,'.')\nfor p in (\"work/n2ac/cap-1147m-512.pt\",\"work/n2ac/mix1024-100m-30k.pt\"):\n    ck=torch.load(p, map_location=\"cpu\", weights_only=False)\n    cfg=ck.get(\ … [379 caractères tronqués]`
+
+  ```
+work/n2ac/cap-1147m-512.pt {'d_model': 224, 'n_blocks': 6, 'n_experts': 8, 'expert_hidden': 288, 'top_k': 2, 'window': 512, 'max_pos': 2048}
+  ffn weights: ['blocks.0.ffn.router.weight', 'blocks.0.ffn.gate.weight', 'blocks.0.ffn.up.weight', 'blocks.0.ffn.down.weight', 'blocks.1.ffn.router.weight', 'blocks.1.ffn.gate.weight'] total params 11816136
+work/n2ac/mix1024-100m-30k.pt {'d_model': 640, 'n_blocks': 6, 'n_experts': 8, 'expert_hidden': 640, 'top_k': 2, 'window': 256, 'max_pos': 2048}
+  ffn weights: ['blocks.0.ffn.router.weight', 'blocks.0.ffn.gate.weight', 'blocks.0.ffn.up.weight', 'blocks.0.ffn.down.weight', 'blocks.1.ffn.router.weight', 'blocks.1.ffn.gate.weight'] total params 73366568
+  ```
+
+- **write** `{"content": "#!/usr/bin/env python3\n\"\"\"listes_modele.py — ce que coûterait un FFN natif en LISTES, sur un vrai point de contrôle.\n\nPOURQUOI. Le banc (`tools/bench_listes.py`) mesure la structure *imposée* sur un modèle\nde 575 k. Reste la question du moteur : sur un **vrai** `drave-n0` déjà en … [6195 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/listes_modele.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time ~/gpu-env/bin/python tools/listes_modele.py work/n2ac/cap-1147m-512.pt --densites 0.10 0.20 0.40 2>&1 | tail -40", "description": "Measure list cost on the 11.8M native model"}`
+
+  ```
+work/n2ac/cap-1147m-512.pt · d_model 224 · 6 blocs · W 2304 · 11816136 paramètres
+
+  densité 10% · 4032 listes · 927360 non-nuls (9.98%) · hubs 0
+    ecarts_gamma         1308.1 bits/liste
+    ecarts_entropie      1085.6 bits/liste
+    huffman_abs          2557.5 bits/liste
+    hub_entropie         1085.6 bits/liste
+    plancher_binomial    1074.1 bits/liste
+    plancher_hubs        1074.1 bits/liste
+    → support 4.38 Mbit + signes 0.93 Mbit = 5.30 Mbit (0.571 b/poids) · ×3.5 le ternaire dense · ×56.04 le f32
+
+  densité 20% · 4032 listes · 1858752 non-nuls (20.01%) · hubs 0
+    ecarts_gamma         1893.2 bits/liste
+    ecarts_entropie      1675.8 bits/liste
+    huffman_abs          5146.7 bits/liste
+    hub_entropie         1675.8 bits/liste
+    plancher_binomial    1658.1 bits/liste
+    plancher_hubs        1658.1 bits/liste
+    → support 6.76 Mbit + signes 1.86 Mbit = 8.62 Mbit (0.927 b/poids) · ×2.16 le ternaire dense · ×34.5 le f32
+
+  densité 40% · 4032 listes · 3717504 non-nuls (40.02%) · hubs 0
+    ecarts_gamma         2476.0 bits/liste
+    ecarts_entropie      2302.5 bits/liste
+    huffman_abs         10319.4 bits/liste
+    hub_entropie         2302.5 bits/liste
+    planch
+… [242 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && nohup ~/gpu-env/bin/python tools/listes_modele.py work/n2ac/mix1024-100m-30k.pt --densites 0.10 0.20 0.40 --json reports/listes-modele-73m.json > work/listes/modele73m.log 2>&1 &\necho \"job $!\" && sleep 2 && head -3 work/listes/mod … [72 caractères tronqués]`
+
+  ```
+job 1302681
+  work/n2ac/mix1024-100m-30k.pt · d_model 640 · 6 blocs · W 5120 · 73366568 paramètres
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,50p docs/pilotage/backlog/dependances.md", "description": "Read backlog dependency frontier"}`
+
+  ```
+# Le graphe des dépendances du backlog
+
+> **Ce que ce document est.** Le **graphe** que l'index ne peut pas porter : pour chaque item des
+> quatre chantiers (A, B, N, R), ce qu'il attend, ce qu'il débloque, et de **quel type** est
+> l'arête. Il est **vérifié** par `tools/verifie_backlog.py` (arêtes mortes, cycles, priorités
+> inversées, frontière) et **dessiné** dans
+> [`backlog-dependances.svg`](../../schemas/backlog-dependances.svg).
+>
+> **Relevé du 2026-10-31.** 37 fiches, 1 ligne ouverte **sans fiche**, 43 arêtes dures,
+> 3 plafonds. La roadmap donne l'ordre, l'index donne le statut, ce document donne le graphe ;
+> les trois se contredisent s'ils sont écrits trois fois — d'où l'outil.
+
+## 1. Trois types d'arête, et pourquoi un seul ne suffit pas
+
+| type | clé de la fiche | ce que ça veut dire | effet |
+|---|---|---|---|
+| **dure** | `Dépend de` | l'artefact d'entrée n'existe pas encore | la fiche est bloquée, elle ne peut pas être mesurée |
+| **douce** | `Plafonné par` | le travail peut avancer, le résultat est borné par autre chose | la fiche avance, son chiffre est plafonné |
+| **fait** | `Contraint par` | un résultat déjà mesuré fixe le contrat | rien à attendre : la contrai
+… [1885 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"frontière\\|Frontière\" docs/pilotage/backlog/dependances.md | head -10 && python3 tools/verifie_backlog.py 2>&1 | tail -8", "description": "Check backlog frontier"}`
+
+  ```
+6:> inversées, frontière) et **dessiné** dans
+34:la frontière encadrée en vert et les **sources de blocage** nommées en bas. Elle se régénère par
+48:- **La frontière fait 4 items** : le « jamais en attente » n'est pas une file d'un seul élément.
+141:6. **Sept dépendances manquantes.** `R11` prend en entrée les frontières de section de `R01` sans
+154:## 5. La frontière : ce qui est réellement non bloqué
+172:## 6. Les priorités (instantané du 2026-10-29 ; la frontière vivante est § 5)
+236:(`en-cours.md`) ne recopie plus les statuts : il pointe la frontière et ne garde que les
+=== GRAPHE DU BACKLOG ===
+  fiches 37 · lignes sans fiche 1 · arêtes dures 43 · plafonds 3
+  profondeur 5 : R01 → R02 → R03 → R31 → R32 → R51
+  frontière (3) : A2.6, N2, N4
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 154,180p docs/pilotage/backlog/dependances.md", "description": "Read frontier section"}`
+
+  ```
+## 5. La frontière : ce qui est réellement non bloqué
+
+**Quatre items** — c'est la file « jamais en attente » réelle. Une ligne **mesurée**, **bloquée**
+ou dont une dépendance dure n'est pas levée n'y figure pas ; les lignes `bloquée` (B10.3 par le
+négatif de B10.2bis, R44 par l'OCR) en sont exclues par leur statut.
+
+| item | état | pourquoi c'est libre | la prochaine action |
+|---|---|---|---|
+| **A2.6** | partiel | `A2` mesuré ; `A6.2` est un plafond, pas une arête ; tête **refusée par décision**, `placement.rs` a **8 tests** | experts et placement dans la règle `choisir` |
+| **N2** | en cours | `N1` acquis | la **hiérarchie** (état de section, 3 graines) ; porte **< 2,5** |
+| **N3** | partiel | `N1` mesuré ; le service composé existe (N3.6) | ce qui reste des opérations natives, brique par brique |
+| **N4** | partiel | aucune arête dure ; `N2` est un plafond | la **consigne courte**, tenue à l'écart |
+
+**Ce qui n'y est pas, et pourquoi** : `A3.4`, `A5.4`, `A6.2`, `B1.5` sont bloqués par une
+ressource externe nommée ; **R44** est bloqué par l'absence d'OCR ; `B10.3` attend un **encodeur
+qui porte** ; `N5` attend `N2` et `N4` ; R1/R2/R3 attendent **N2** et le banc ; les lignes
+mes
+… [702 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,12p docs/pilotage/plan-travail.md 2>/dev/null; echo \"=== 73m ===\"; tail -12 work/listes/modele73m.log", "description": "Check plan doc and 73M progress"}`
+
+  ```
+# Le plan de travail — plusieurs sessions sur une même machine
+
+> **Ce que ce document est.** Le **pont** entre l'état ([`en-cours.md`](en-cours.md), ce qui se
+> passe maintenant) et l'ordre ([`roadmap.md`](roadmap.md), ce qu'il faut faire et dans quel
+> ordre) : **qui fait quoi, dans quel territoire, à quelle cadence, et comment on surveille les
+> fichiers qui bougent**. Il ne remplace ni l'un ni l'autre : l'état reste la source du présent,
+> la roadmap la source de l'ordre.
+>
+> **Date** : 2026-11-02. **Machine** : une seule — 40 cœurs, 125 Go de RAM, 2 GPU de 16 Go,
+> 2,0 To libres sur `Data13TB`, 34 Go sur `IA`. **Capacité** : voir
+> [`chantiers.md`](chantiers.md) § 8 (4 sessions, 4 à 6 chantiers, 2 à 4 sous-agents par session).
+>
+=== 73m ===
+  work/n2ac/mix1024-100m-30k.pt · d_model 640 · 6 blocs · W 5120 · 73366568 paramètres
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"dtype\\|sparsity\\|quant\" tools/drvm.py | head -30 && sed -n '/def _valide/,/return$/p' tools/drvm.py | head -40", "description": "Check DRVM validation of dtype/quant"}`
+
+  ```
+77:    dtype: str = "f32"
+80:    quant: str | None = None
+81:    sparsity: float = 0.0
+307:            "name": t.name, "bloc": t.bloc, "dtype": t.dtype,
+309:            "quant": t.quant, "sparsity": t.sparsity,
+def _valide(manifest: dict[str, Any]) -> None:
+    """Refuse ce que le lecteur ne sait pas exécuter — il ne l'ignore jamais."""
+    _objet("le manifeste", manifest)
+    _cles_fermees("le manifeste", manifest, CLES_RACINE)
+    for section in SECTIONS:
+        if section not in manifest:
+            raise DRVMError(f"section absente : {section}")
+    if manifest.get("format") != "DRVM":
+        raise DRVMError("format != DRVM")
+    if manifest.get("version") != VERSION:
+        raise DRVMError(f"version non supportée : {manifest.get('version')}")
+    modele = _objet("model", manifest["model"])
+    if not isinstance(modele.get("name"), str):
+        raise DRVMError("model.name absent")
+    graphe = _objet("graph", manifest["graph"])
+    _cles_fermees("graph", graphe, CLES_GRAPHE)
+    for cle in ("blocks", "regions", "routes", "heads", "thought", "bridge"):
+        _cle_absente("graph", graphe, cle)
+    blocs = graphe["blocks"]
+    if not isinstance(blocs, list) or not blocs:
+  
+… [940 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sleep 150; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -14 work/listes/modele73m.log", "description": "Wait for 73M measurement", "timeoutMs": 200000}`
+
+  ```
+huffman_abs          6238.7 bits/liste
+    hub_entropie         2411.7 bits/liste
+    plancher_binomial    2395.5 bits/liste
+    plancher_hubs        2395.5 bits/liste
+    → support 27.78 Mbit + signes 5.90 Mbit = 33.68 Mbit (0.571 b/poids) · ×3.5 le ternaire dense · ×56.04 le f32
+
+  densité 20% · 11520 listes · 11796480 non-nuls (20.00%) · hubs 0
+    ecarts_gamma         4186.0 bits/liste
+    ecarts_entropie      3721.0 bits/liste
+    huffman_abs         12564.4 bits/liste
+    hub_entropie         3721.0 bits/liste
+    plancher_binomial    3690.1 bits/liste
+    plancher_hubs        3690.1 bits/liste
+    → support 42.87 Mbit + signes 11.80 Mbit = 54.66 Mbit (0.927 b/poids) · ×2.16 le ternaire dense · ×34.53 le f32
+  ```
+
+- **bash** `{"command": "sleep 90; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -6 work/listes/modele73m.log && ls -la reports/listes-modele-73m.json 2>/dev/null", "description": "Wait for 73M 40% result", "timeoutMs": 150000}`
+
+  ```
+hub_entropie         5115.2 bits/liste
+    plancher_binomial    4964.8 bits/liste
+    plancher_hubs        4964.8 bits/liste
+    → support 58.93 Mbit + signes 23.59 Mbit = 82.52 Mbit (1.399 b/poids) · ×1.43 le ternaire dense · ×22.87 le f32
+
+  écrit : reports/listes-modele-73m.json
+-rw-r--r--. 1 stephane stephane 2464 23 nov 14:50 reports/listes-modele-73m.json
+  ```
+
+- **write** `{"content": "# Listes — sur les vrais modèles natifs, le prix ne dépend que de la densité (0,571 b/poids à 10 %)\n\n> **En une ligne** : sur les deux `drave-n0` réellement entraînés — **11 816 136** paramètres\n> (W = 2 304) et **73 366 568** paramètres (W = 5 120) — le FFN rangé en listes coûte\n>  … [6802 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-listes-modele-natif.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-listes-modele-natif.md\"); s=p.read_text()\ns=s.replace(\"Le gain sur le FFN est de **×71** (10 % de listes, valeurs ternaires)\",\n            \"Le gain sur le FFN  … [555 caractères tronqués]`
+
+  ```
+ok
+57:Le gain sur le FFN est de **×56** (10 % de listes, valeurs ternaires), mais le fichier ne
+76:- **Machine** : CPU ; 44 s pour le 11,8 M, ≈ 6 min pour le 73,4 M.
+0.1 0.571 3.5 0
+0.2 0.9267 2.16 0
+0.4 1.3991 1.43 0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && nohup ~/gpu-env/bin/python tools/listes_modele.py work/n2ac/cap-1147m-512.pt --densites 0.10 0.20 0.40 --json reports/listes-modele-12m.json > work/listes/modele12m.log 2>&1 &\necho \"job $!\"", "description": "Save 11.8M measurement … [7 caractères tronqués]`
+
+  ```
+job 1316309
+  ```
+
+- **write** `{"content": "#!/bin/bash\n# nuit-natif-listes.sh — le natif avec la structure IMPOSÉE, à l'échelle du 11,8 M.\n#\n# POURQUOI. `reports/rapport-listes-modele-natif.md` a mesuré ce que coûte un FFN natif rangé\n# en listes quand on DÉCOUVRE le support : 0,571 b/poids à 10 %, et zéro hub — donc le prix … [2313 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/nuit-natif-listes.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python -c \"\ntry:\n    import scipy; print('scipy', scipy.__version__)\nexcept Exception as e: print('no scipy', e)\nimport torch; print('torch ok')\"", "description": "Check scipy availability"}`
+
+  ```
+scipy 1.18.0
+torch ok
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport numpy as np, time, scipy.sparse as sp\nrng=np.random.default_rng(0)\nW=2304; d=224\nfor dens in (0.10,0.20,0.40):\n    A=rng.normal(size=(W,d)).astype(np.float32)\n    k=max(1,int(round(dens*d)) … [729 caractères tronqués]`
+
+  ```
+densité 10% lot  1 : dense   3030.3 µs · CSR     69.2 µs · dense/CSR 43.76×
+densité 10% lot 32 : dense   5561.6 µs · CSR   1439.8 µs · dense/CSR  3.86×
+densité 20% lot  1 : dense   4344.9 µs · CSR    134.5 µs · dense/CSR 32.29×
+densité 20% lot 32 : dense   5286.7 µs · CSR   2837.9 µs · dense/CSR  1.86×
+densité 40% lot  1 : dense   3157.5 µs · CSR    473.2 µs · dense/CSR  6.67×
+densité 40% lot 32 : dense   8974.9 µs · CSR   4466.8 µs · dense/CSR  2.01×
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 ~/gpu-env/bin/python - <<'EOF'\nimport numpy as np, time, scipy.sparse as sp, statistics, os\nrng=np.random.default_rng(0); W=2304; d=224\ndef chrono(f, n):\n    for _ in range(3): f()\n    ts … [964 caractères tronqués]`
+
+  ```
+10% · jeton : dense   22.6 µs · CSR   44.7 µs · × 0.5  | lot 32 : dense   137.1 · CSR   449.8 · ×0.30
+20% · jeton : dense   19.2 µs · CSR   88.2 µs · × 0.2  | lot 32 : dense   143.9 · CSR   894.1 · ×0.16
+40% · jeton : dense   19.4 µs · CSR  191.6 µs · × 0.1  | lot 32 : dense   139.8 · CSR  1698.5 · ×0.08
+threads: 8
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && OMP_NUM_THREADS=8 ~/gpu-env/bin/python - <<'EOF'\nimport numpy as np, torch, time, statistics\nrng=np.random.default_rng(0); W=2304; d=224\ndef chrono(f,n=500):\n    for _ in range(3): f()\n    ts=[]\n    for _ in range(5):\n         … [659 caractères tronqués]`
+
+  ```
+10% torch : dense   38.0 µs · CSR   78.3 µs · ×0.49
+40% torch : dense   29.6 µs · CSR   80.1 µs · ×0.37
+[stderr]
+<stdin>:16: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:49.)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && wc -l < work/portes/passe-1123-1445/registre.txt && awk '$2 != 0' work/portes/passe-1123-1445/registre.txt; ls -la reports/listes-modele-12m.json 2>/dev/null; tail -3 work/listes/modele12m.log", "description": "Check pass and 12M JSO … [3 caractères tronqués]`
+
+  ```
+32
+-rw-r--r--. 1 stephane stephane 2434 23 nov 14:53 reports/listes-modele-12m.json
+    → support 9.28 Mbit + signes 3.72 Mbit = 13.00 Mbit (1.399 b/poids) · ×1.43 le ternaire dense · ×22.87 le f32
+
+  écrit : reports/listes-modele-12m.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-listes-modele-natif.md\"); s=p.read_text()\nbloc = \"\"\"\n## 4 bis. Le stockage n'est pas la vitesse (mesuré aussi)\n\nLe format de listes gagne **×56 en octets** s … [2140 caractères tronqués]`
+
+  ```
+ok
+78:## 4 bis. Le stockage n'est pas la vitesse (mesuré aussi)
+137:**Quatre choses à faire, dans cet ordre** :
+143:4. **le noyau creux** : mesurer un GEMV à blocs (2:4) contre BLAS — sans lui, le gain reste
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport sys,pathlib; sys.path.insert(0,'.')\nfrom tools.taille_documents import mots_hors_diagrammes\nfor p in ('docs/pilotage/natif-plan.md','docs/pilotage/plan-travail.md'): print(p, mots_hors_diagrammes(pathlib.Path( … [60 caractères tronqués]`
+
+  ```
+docs/pilotage/natif-plan.md 737
+docs/pilotage/plan-travail.md 5384
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat >> docs/pilotage/natif-plan.md <<'EOF'\n\n## 6. La file de travail, par coût (2026-11-23)\n\n**Ce qui peut être fait sans rien attendre**, du moins cher au plus cher. Les lignes 1 et 2\nsont **mesurées ou préparées** ; aucune ne  … [2513 caractères tronqués]`
+
+  ```
+natif-plan 1200
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/natif-plan.md\"); s=p.read_text()\ns=s.replace(\"- **le fichier ne gagne que ×4,4** tant que le reste est en f32 : sans la ligne 4, on\\n  optimise 20 % du fichier.\", … [977 caractères tronqués]`
+
+  ```
+ok
+natif-plan 1183
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"**Listes** : Huffman **×2,10**, préfixe imposé **−38 %** (**−45 %** avec Zipf) pour **+0,0073/+0,0109 bpb** contre **+0, … [818 caractères tronqués]`
+
+  ```
+ok
+1607 docs/pilotage/en-cours.md
+  T0 max : 3999 mots (budget 4 000)
+
+  avertissements :
+     · 70 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+--
+  ❌ 2 violation(s) :
+     · docs/README.md : 1022 mots > budget 1000 (T1)
+     · docs/pilotage/roadmap.md : 9304 mots > budget 9000 (T1)
+  en-cours · 1607 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/roadmap.md\"); s=p.read_text()\ns=s.replace(\"| **la nuit des listes** ; **A2.6**\", \"| **la nuit des listes** (banc et natif 11,8 M) ; **A2.6**\")\np.write_text(s);  … [346 caractères tronqués]`
+
+  ```
+ok
+  840 fiches → reports/INDEX.md
+     · compteurs : en-cours.md dit 842 fichiers, le disque en a 843
+     · compteurs : en-cours.md dit 1160 JSON, le disque en a 1162
+32
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"| fichiers / JSON de résultats | **842** / **1160** |\",\"| fichiers / JSON de résultats | **843** / **1162** |\")\np.wr … [282 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 843 fiche(s) · 1162 JSON · 132 doc(s) · 92 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  porte-gain             ✅                         205 s    ✅ drapeau VIVANT mais conditionnel : 0 casse (29.0206 → 1297.5437), 24 améliore (27.4439), san
+  porte-greffe           ✅                         640 s    ✅ la porte est franchie. Ce qu'elle établit : l'injection d'état est BRANCHÉE
+  porte-harnais-invariants ✅                         113 s  ✅ porte harnais : installer une reparamétrisation laisse le modèle intact, et l'élagage
+2
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/listes_modele.py tools/nuit-natif-listes.sh reports/rapport-listes-modele-natif.md reports/listes-modele-12m.json reports/listes-modele-73m.json reports/INDEX.md docs/pilotage/natif-plan.md docs/pilotage/en-cours.md doc … [3012 caractères tronqués]`

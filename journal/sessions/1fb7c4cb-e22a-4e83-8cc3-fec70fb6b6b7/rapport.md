@@ -7,25 +7,27 @@
 | Identifiant | `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-23 13:17 |
-| Durée | 1.1 h |
-| Tours | 1 |
-| Messages | 143 |
-| Appels d'outils | 158 |
-| Fichiers touchés | 6 |
-| Commandes | 133 |
+| Durée | 1.7 h |
+| Tours | 2 |
+| Messages | 181 |
+| Appels d'outils | 198 |
+| Fichiers touchés | 9 |
+| Commandes | 169 |
 | Sous-agents | 0 |
-| Commits | 2 |
+| Commits | 3 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
 
 **Tour 1** — révise le roadmap et l'état actuel, puis à la lumière des derniers essais préparons un tout petit modèle en Drave natif (tu as le droit d'améliorer le moteur!) pour valider de nouveaux mécanismes d'optimisations des listes (adressage huffman)
 
+**Tour 2** — on est sur le tarif économique, profites-en pour voir tout ce qui peut être fait pour le modèle natif et le moteur drave
+
 ## 2. Déroulé, étape par étape
 
 ### Tour 1 — révise le roadmap et l'état actuel, puis à la lumière des derniers essais préparons un tout petit modèle en Drave natif  … [122 caractères tronqués]
 
-*158 appels d'outils.* Actions notables :
+*165 appels d'outils.* Actions notables :
 
 - bash — List root and check doc sizes
 - bash — Show recent commits and status
@@ -41,13 +43,65 @@
 - bash — Grep docs for adressage/Huffman
 - bash — Read glossary family section, find 2.17 case
 - bash — Read gap-coding and unary glossary entries
-- … et 131 autres
+- … et 138 autres
 
 **Synthèse produite :**
 
-⏵ Reading the roadmap and current state in the Drave repo
+⏵ Clôture du cycle Listes : résultat mesuré, fiche, porte, état et commits
 
-I'll start by reading the roadmap and current state documents, then look at the latest experiments.
+\## 1. La révision demandée (roadmap + état + derniers essais)
+
+**Ce que l'état disait** : le chantier A5 est clos — le support des poids est **au plancher d'entropie** (0,3 % près), l'**ordre des adresses ne gagne que 0–2,5 %**, la localité est nulle, et le ternaire est à son plancher. La théorie [`deux-entropies.md`](docs/theorie/deux-entropies.md) en tire : *la structure s'impose à l'init, elle ne se découvre pas*. Le natif (N) est la ligne qui doit en hériter.
+
+**La question qui restait** : l'**adressage Huffman** (codes courts aux adresses fréquentes) pouvait-il battre le code d'ensemble ? La réponse a été tranchée, en négatif **et** en positif.
+
+\## 2. Ce qui a été construit
+
+| pièce | rôle |
+|---|---|
+| [`tools/codec_listes.py`](tools/codec_listes.py) | Huffman canonique **Kraft vérifié** + aller-retour, bitmap, Elias gamma, **écarts entropiques**, blocs, **préfixe partagé + queue**, et les **planchers** (`log₂ C(N,k)`, `k·H(π)`, `log₂ C(N−h,k−h)`), codebook **compté** |
+| [`tools/bench_listes.py`](tools/bench_listes.py) | le **tout petit `drave-n0`** : 575 540 paramètres, octets, 3 blocs, FFN lu comme **432 listes de 1 024 adresses** ; 5 variantes, mêmes fenêtres/graines, export DRVM, checkpoints |
+| [`tools/porte-codec-listes.sh`](tools/porte-codec-listes.sh) | la porte : invariants, refus d'un code indécodable, cohérence des chiffres publiés |
+| [`tools/nuit-listes.sh`](tools/nuit-listes.sh) | la campagne préparée (W = 2 048, 5/10/25 %, 3 graines, 2 500 pas, GPU) |
+| [`reports/rapport-listes-huffman.md`](reports/rapport-listes-huffman.md) + [JSON](reports/listes-huffman-rodage.json) | la fiche (chiffres, dispositif, contrôles, ce qui pourrait la rendre fausse) |
+
+\## 3. Le verdict mesuré (10 % de densité, 3 graines)
+
+| variante | bpb | Δ | support (bits/liste) |
+|---|---:|---:|---:|
+| dense (référence) | 3,6514 | — | — |
+| prune → réentraînement | 3,6788 | +0,0274 | 480,2 |
+| masque uniforme imposé | 3,6639 | +0,0125 | 479,9 |
+| **préfixe partagé imposé** | **3,6623** | **+0,0109** | **293,7 (−38,4 %)** |
+| **préfixe + queue Zipf** | **3,6587** | **+0,0073** | **250,1 (−45,5 %)** |
+
+- **Huffman sur adresses absolues : dominé** — 1 008 bits/liste, soit **×2,10** le code d'ensemble et **0,985 b/poids** (le bitmap). Il est **invariant par permutation** (0,0000 bit, vérifié) : ni l'ordre, ni la localité, ni un préfixe ne peuvent le nourrir.
+- **Ce qui gagne** : le préfixe partag
+… [1256 caractères tronqués]
+
+### Tour 2 — on est sur le tarif économique, profites-en pour voir tout ce qui peut être fait pour le modèle natif et le moteur drave
+
+*33 appels d'outils.* Actions notables :
+
+- bash — Check gate pass status
+- bash — Inventory native checkpoints and DRVMs
+- bash — Read native plan doc
+- bash — Check Rust engine tensor/quant support
+- bash — Inspect native checkpoints config
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/listes_modele.py`
+- bash — Measure list cost on the 11.8M native model
+- bash — Launch 73M list measurement in background
+- bash — Read backlog dependency frontier
+- bash — Check backlog frontier
+- bash — Read frontier section
+- bash — Check plan doc and 73M progress
+- bash — Check DRVM validation of dtype/quant
+- bash — Wait for 73M measurement
+- … et 19 autres
+
+**Synthèse produite :**
+
+⏵ Inventaire de ce qui est faisable pour le natif et le moteur, puis préparation
 
 ## 3. Travail accompli
 
@@ -61,6 +115,9 @@ I'll start by reading the roadmap and current state documents, then look at the 
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/nuit-listes.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-listes-huffman.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 0 | 4 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/listes_modele.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-listes-modele-natif.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/nuit-natif-listes.sh` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -104,7 +161,7 @@ I'll start by reading the roadmap and current state documents, then look at the 
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 93 autres
+- … et 129 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -174,6 +231,30 @@ I'll start by reading the roadmap and current state documents, then look at the 
 - **T1** `15fc7526 LISTES — L'ADRESSAGE HUFFMAN EST DOMINÉ (×2,10) ; LE PRÉFIXE PARTAGÉ IMPOSÉ DIVISE LE SUPPORT PAR 1,62 À 1,83 À QUALITÉ ÉGALE`
 - **T1** `| 14:16 | `15fc7526` | LISTES — L'ADRESSAGE HUFFMAN EST DOMINÉ (×2,10) ; LE PRÉFIXE PARTAGÉ IMPOSÉ DIVISE LE SUPPORT PAR 1,62 À 1,83 À QUALITÉ ÉGALE |`
 - **T1** `[still running after 60000ms; moved to background job bash-133]`
+- **T1** `d8f53e8e JOURNAL — LE 23/11 : L'ADRESSAGE HUFFMAN EST DOMINÉ (×2,10) ET LE PRÉFIXE PARTAGÉ IMPOSÉ EST GRATUIT EN QUALITÉ ; LES DEUX PIÈGES DE MESURE CONSIGNÉS (HUBS DILUÉS PAR L'UNION DES BLOCS, TOP-K`
+- **T2** `densité 10% · 4032 listes · 927360 non-nuls (9.98%) · hubs 0`
+- **T2** `→ support 4.38 Mbit + signes 0.93 Mbit = 5.30 Mbit (0.571 b/poids) · ×3.5 le ternaire dense · ×56.04 le f32`
+- **T2** `densité 20% · 4032 listes · 1858752 non-nuls (20.01%) · hubs 0`
+- **T2** `→ support 6.76 Mbit + signes 1.86 Mbit = 8.62 Mbit (0.927 b/poids) · ×2.16 le ternaire dense · ×34.5 le f32`
+- **T2** `densité 40% · 4032 listes · 3717504 non-nuls (40.02%) · hubs 0`
+- **T2** `→ support 9.28 Mbit + signes 3.72 Mbit = 13.00 Mbit (1.399 b/poids) · ×1.43 le ternaire dense · ×22.87 le f32`
+- **T2** `→ support 27.78 Mbit + signes 5.90 Mbit = 33.68 Mbit (0.571 b/poids) · ×3.5 le ternaire dense · ×56.04 le f32`
+- **T2** `densité 20% · 11520 listes · 11796480 non-nuls (20.00%) · hubs 0`
+- **T2** `→ support 42.87 Mbit + signes 11.80 Mbit = 54.66 Mbit (0.927 b/poids) · ×2.16 le ternaire dense · ×34.53 le f32`
+- **T2** `→ support 58.93 Mbit + signes 23.59 Mbit = 82.52 Mbit (1.399 b/poids) · ×1.43 le ternaire dense · ×22.87 le f32`
+- **T2** `57:Le gain sur le FFN est de **×56** (10 % de listes, valeurs ternaires), mais le fichier ne`
+- **T2** `densité 10% lot  1 : dense   3030.3 µs · CSR     69.2 µs · dense/CSR 43.76×`
+- **T2** `densité 10% lot 32 : dense   5561.6 µs · CSR   1439.8 µs · dense/CSR  3.86×`
+- **T2** `densité 20% lot  1 : dense   4344.9 µs · CSR    134.5 µs · dense/CSR 32.29×`
+- **T2** `densité 20% lot 32 : dense   5286.7 µs · CSR   2837.9 µs · dense/CSR  1.86×`
+- **T2** `densité 40% lot  1 : dense   3157.5 µs · CSR    473.2 µs · dense/CSR  6.67×`
+- **T2** `densité 40% lot 32 : dense   8974.9 µs · CSR   4466.8 µs · dense/CSR  2.01×`
+- **T2** `10% · jeton : dense   22.6 µs · CSR   44.7 µs · × 0.5  | lot 32 : dense   137.1 · CSR   449.8 · ×0.30`
+- **T2** `20% · jeton : dense   19.2 µs · CSR   88.2 µs · × 0.2  | lot 32 : dense   143.9 · CSR   894.1 · ×0.16`
+- **T2** `40% · jeton : dense   19.4 µs · CSR  191.6 µs · × 0.1  | lot 32 : dense   139.8 · CSR  1698.5 · ×0.08`
+- **T2** `10% torch : dense   38.0 µs · CSR   78.3 µs · ×0.49`
+- **T2** `40% torch : dense   29.6 µs · CSR   80.1 µs · ×0.37`
+- **T2** `[still running after 60000ms; moved to background job bash-169]`
 
 ## 5. Erreurs rencontrées
 
@@ -191,4 +272,5 @@ I'll start by reading the roadmap and current state documents, then look at the 
 
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/commit-msg.txt <<'EOF' LISTES — L'ADRESSAGE HUFFMAN EST DOMINÉ (×2,10) ; LE PRÉFIXE PARTAGÉ IMP
 - JOURNAL — LE 23/11 : L'ADRESSAGE HUFFMAN EST DOMINÉ (×2,10) ET LE PRÉFIXE PARTAGÉ IMPOSÉ EST GRATUIT EN QUALITÉ ; LES DEUX PIÈGES DE MESURE CONSIGNÉS (HUBS DILU
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/listes_modele.py tools/nuit-natif-listes.sh reports/rapport-listes-modele-natif.md reports/l
 

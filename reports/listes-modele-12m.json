@@ -1,0 +1,101 @@
+{
+ "schema": "drave.listes-modele",
+ "version": 1,
+ "checkpoint": "work/n2ac/cap-1147m-512.pt",
+ "config": {
+  "d_model": 224,
+  "blocs": 6,
+  "largeur": 2304,
+  "n_experts": 8,
+  "expert_hidden": 288
+ },
+ "densites": {
+  "0.1": {
+   "densite": 0.1,
+   "n_listes": 4032,
+   "nnz": 927360,
+   "hubs_detectes": 0,
+   "bits_par_liste": {
+    "bitmap": 2304.0,
+    "ecarts_gamma": 1308.12,
+    "ecarts_entropie": 1085.64,
+    "huffman_abs": 2557.48,
+    "huffman_blocs": 2650.11,
+    "huffman_blocs_comb": 1724.95,
+    "bitmap_blocs": 2290.98,
+    "hub_bitmap": 2304.0,
+    "hub_entropie": 1085.65,
+    "hub_huffman": 2557.56,
+    "plancher_binomial": 1074.12,
+    "plancher_marginal": 2551.33,
+    "plancher_hubs": 1074.12
+   },
+   "support_bits": 4377315.3,
+   "signes_bits": 927360,
+   "total_bits": 5304675.3,
+   "b_par_poids": 0.571,
+   "f32_bits": 297271296,
+   "ternaire_dense_2b": 18579456,
+   "gain_sur_f32": 56.04,
+   "gain_sur_ternaire": 3.5
+  },
+  "0.2": {
+   "densite": 0.2,
+   "n_listes": 4032,
+   "nnz": 1858752,
+   "hubs_detectes": 0,
+   "bits_par_liste": {
+    "bitmap": 2304.0,
+    "ecarts_gamma": 1893.19,
+    "ecarts_entropie": 1675.85,
+    "huffman_abs": 5146.67,
+    "huffman_blocs": 2749.55,
+    "huffman_blocs_comb": 2309.48,
+    "bitmap_blocs": 2373.98,
+    "hub_bitmap": 2304.0,
+    "hub_entropie": 1675.85,
+    "hub_huffman": 5146.76,
+    "plancher_binomial": 1658.13,
+    "plancher_marginal": 5135.11,
+    "plancher_hubs": 1658.13
+   },
+   "support_bits": 6757011.8,
+   "signes_bits": 1858752,
+   "total_bits": 8615763.8,
+   "b_par_poids": 0.9275,
+   "f32_bits": 297271296,
+   "ternaire_dense_2b": 18579456,
+   "gain_sur_f32": 34.5,
+   "gain_sur_ternaire": 2.16
+  },
+  "0.4": {
+   "densite": 0.4,
+   "n_listes": 4032,
+   "nnz": 3717504,
+   "hubs_detectes": 0,
+   "bits_par_liste": {
+    "bitmap": 2304.0,
+    "ecarts_gamma": 2476.03,
+    "ecarts_entropie": 2302.45,
+    "huffman_abs": 10319.39,
+    "huffman_blocs": 2752.0,
+    "huffman_blocs_comb": 2863.2,
+    "bitmap_blocs": 2376.0,
+    "hub_bitmap": 2304.0,
+    "hub_entropie": 2302.46,
+    "hub_huffman": 10319.47,
+    "plancher_binomial": 2231.42,
+    "plancher_marginal": 10291.05,
+    "plancher_hubs": 2231.42
+   },
+   "support_bits": 9283496.4,
+   "signes_bits": 3717504,
+   "total_bits": 13001000.4,
+   "b_par_poids": 1.3995,
+   "f32_bits": 297271296,
+   "ternaire_dense_2b": 18579456,
+   "gain_sur_f32": 22.87,
+   "gain_sur_ternaire": 1.43
+  }
+ }
+}
