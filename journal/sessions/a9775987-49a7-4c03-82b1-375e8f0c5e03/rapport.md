@@ -7,14 +7,14 @@
 | Identifiant | `a9775987-49a7-4c03-82b1-375e8f0c5e03` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:31 |
-| Durée | 33.3 h |
+| Durée | 33.5 h |
 | Tours | 20 |
-| Messages | 368 |
-| Appels d'outils | 417 |
-| Fichiers touchés | 25 |
-| Commandes | 329 |
+| Messages | 381 |
+| Appels d'outils | 429 |
+| Fichiers touchés | 26 |
+| Commandes | 339 |
 | Sous-agents | 0 |
-| Commits | 8 |
+| Commits | 9 |
 | Compactages de contexte | 1 |
 
 ## 1. Ce qui a été demandé
@@ -1060,16 +1060,27 @@ Le **trou du compteur** : `tools/cout_api.py` ne voit que les traces DSH et les 
 
 ### Tour 20 — on doit toujours utiliser 4.1 enlève toute les configurations qui mènent à l'ancienne version. Elle est beaucoup plus ch … [74 caractères tronqués]
 
-*4 appels d'outils.* Actions notables :
+*16 appels d'outils.* Actions notables :
 
 - bash — Inventory old DeepSeek model configs
 - bash — Find active old-model configs outside archive
 - bash — Remove old model configs from active clients
 - bash — Check remaining active old-model mentions
+- bash — Fix docs/tests, remove Continue legacy, run tests
+- bash — Update AGENTS, pricing doc and tests
+- bash — Trim AGENTS and verify budget/tests
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-deepseek-v41.md`
+- bash — Update state, journal, plan and index
+- bash — Read current state bullet and counters
+- bash — Read A5 bullets and remaining section
+- bash — Apply V4.1 state, journal, plan and check budgets
+- bash — Reconcile counters and regenerate index
+- bash — Check Windows report Copilot section and git status
+- … et 2 autres
 
 **Synthèse produite :**
 
-⏵ Configs actives nettoyées (professeur, Continue, VS Code, extension). Je finis les docs/profils/usage.
+⏵ Attente du commit (hook d'archivage)
 
 ## 3. Travail accompli
 
@@ -1102,6 +1113,7 @@ Le **trou du compteur** : `tools/cout_api.py` ne voit que les traces DSH et les 
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/windows/README.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-agent-local-windows.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/plan.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-deepseek-v41.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -1145,7 +1157,7 @@ Le **trou du compteur** : `tools/cout_api.py` ne voit que les traces DSH et les 
 - **T1** Inspect en-cours format without long session
 - **T1** Read results protocol
 - **T1** Read continuity intro and filing rules
-- … et 289 autres
+- … et 299 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1289,4 +1301,5 @@ Le **trou du compteur** : `tools/cout_api.py` ne voit que les traces DSH et les 
 - RÈGLE 11 — L'AGENT LOCAL ENTRE DANS LA POLITIQUE : GPU0 EN PRIORITÉ BASSE, PRÉEMPTION (serve.sh stop), ALLOWLIST DU GARDE-FOU TESTÉE (PRINCIPAL LAISSÉ, SECOND T
 - ÉTAT — HEARTBEAT À 13 H 20 ; LA POLITIQUE EST COMMITÉE (RÈGLE 11, GARDE-FOU ALLOWLISTÉ, PROFIL local), LA PRÉEMPTION EST serve.sh stop"
 - AGENT LOCAL — LE CLIENT WINDOWS EST PRÊT : TUI MIT (NODE/INK, PWSH NATIF), PROFIL local-win, INSTALLATEUR/LAUNCHER POWERSHELL, SERVEUR LAN 0.0.0.0 + CLÉ (CHAT 4
+- DEEPSEEK — TOUT PASSE À V4.1 (deepseek-flash) : LE PRO ET LES NOMS LEGACY SORTIS DES CONFIGS (VS CODE, EXTENSION, CONTINUE, PROFESSEUR, DSH), 20 TESTS VERTS ; L
 

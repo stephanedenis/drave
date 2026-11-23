@@ -7,12 +7,12 @@
 | Identifiant | `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-23 13:17 |
-| Durée | 5.5 h |
+| Durée | 5.7 h |
 | Tours | 4 |
-| Messages | 382 |
-| Appels d'outils | 397 |
+| Messages | 389 |
+| Appels d'outils | 402 |
 | Fichiers touchés | 15 |
-| Commandes | 348 |
+| Commandes | 353 |
 | Sous-agents | 0 |
 | Commits | 18 |
 | Compactages de contexte | 0 |
@@ -208,7 +208,7 @@ Le format n'est **pas** un gain universel : il gagne quand on descend très bas 
 
 ### Tour 4 — continue en autonomie jusqu'à l'heure de fin du tarif réduit DeepSeek
 
-*24 appels d'outils.* Actions notables :
+*29 appels d'outils.* Actions notables :
 
 - bash — Check clock and state
 - bash — Add int4 value mode
@@ -224,11 +224,11 @@ Le format n'est **pas** un gain universel : il gagne quand on descend très bas 
 - bash — Dense shortcut and re-measure load
 - bash — Record decoder improvement and commit
 - bash — Update state and commit decoder improvement
-- … et 8 autres
+- … et 13 autres
 
 **Synthèse produite :**
 
-⏵ Fenêtre économique restante : je continue par la quantification dense exacte (4 bits), puis le décodeur rapide
+⏵ Pendant la courbe de densité : la mesure de sortie (génération) sur les deux modèles, comme le veut le miroir
 
 ## 3. Travail accompli
 
@@ -294,7 +294,7 @@ Le format n'est **pas** un gain universel : il gagne quand on descend très bas 
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 308 autres
+- … et 313 autres
 
 ## 4. Mesures et résultats marquants
 

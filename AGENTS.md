@@ -56,8 +56,8 @@ en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejo
     **professeurs** restent à l'API ; **réseau local seulement** (clé + firewall).
     Garde-fous : `hauru-gpu-guard` (allowlist), `porte-ressources`. → [`ressources.md`](docs/methode/ressources.md)
 
-12. **Deux usages de DeepSeek, deux coûts** : **DSH (l'agent)** est un client API, **au plein
-    tarif la nuit** ; le **professeur** (`tools/llm/`) l'autre. **Remisée 11:30 → 19:30** :
+12. **Trois usages de DeepSeek, trois coûts** : **DSH (l'agent)** est un client API, au plein
+    tarif ; le **professeur** (`tools/llm/`) et **Copilot** les autres. **Remisée 11:30 → 19:30** :
     les **tokens** — penser, écrire les scripts, **préparer la nuit** ; **pleine
     19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
     **l'agent au minimum** (lancer, vérifier, noter). **Deux files** ; pas de tâche

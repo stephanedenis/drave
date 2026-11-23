@@ -936,7 +936,7 @@ PRAGMATIQUE
   phrase [0:13] déclarative · acte=assertion · négation=non · modalité=non · double sens=non
 COUVERTURE  (confiance max par niveau)  graphème=0.99 · mot=0.98 · pos=0.95 · syntagme=0.55 ·
             phrase=0.85 · discours=0.50 · pragmatique=0.45 · document=0.70
-TAGGER API  modèle=deepseek-chat · appels=1 · réseau=1 · cache=0 · tokens=130 · latence=1.1 s
+TAGGER API  modèle=deepseek-flash · appels=1 · réseau=1 · cache=0 · tokens=130 · latence=1.1 s
 ```
 
 **Lecture.** Le POS est **identique** à celui du § 1 : `Le/DET`, `chat/NOUN`, `dort/VERB` et
@@ -971,7 +971,7 @@ PRAGMATIQUE
   phrase [0:37] déclarative · acte=assertion · négation=non · modalité=non · double sens=oui
 COUVERTURE  (confiance max par niveau)  graphème=0.99 · morphème=0.32 · mot=0.98 · pos=0.95 ·
             syntagme=0.55 · phrase=0.85 · discours=0.55 · pragmatique=0.45 · document=0.70
-TAGGER API  modèle=deepseek-chat · appels=1 · réseau=1 · cache=0 · tokens=157 · latence=1.5 s
+TAGGER API  modèle=deepseek-flash · appels=1 · réseau=1 · cache=0 · tokens=157 · latence=1.5 s
 ```
 
 **Lecture.** Le gold attend `lu/VERB` et `que/CONJ`. L'heuristique rend `lu/NOUN` (§ 2) ; le
@@ -1061,7 +1061,7 @@ PRAGMATIQUE
   phrase [0:35] déclarative · acte=assertion · négation=non · modalité=non · double sens=non
 COUVERTURE  (confiance max par niveau)  graphème=0.99 · morphème=0.32 · mot=0.98 · pos=0.95 ·
             syntagme=0.35 · phrase=0.85 · discours=0.50 · pragmatique=0.45 · document=0.70
-TAGGER API  modèle=deepseek-chat · appels=1 · réseau=1 · cache=0 · tokens=154 · latence=1.1 s
+TAGGER API  modèle=deepseek-flash · appels=1 · réseau=1 · cache=0 · tokens=154 · latence=1.1 s
 ```
 
 **Lecture.** Le gold attend `when/PRON` ; l'heuristique rend `when/CONJ` (§ 3), le tagger rend

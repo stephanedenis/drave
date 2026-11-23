@@ -13,7 +13,7 @@ from llm.enseignant import charger_prompts, generer
 
 def _client(tmp: str):
     def transport(url, entetes, corps, timeout):
-        return {"model": "deepseek-chat",
+        return {"model": "deepseek-flash",
                 "choices": [{"message": {"content": "réponse du professeur"}}],
                 "usage": {"prompt_tokens": 12, "completion_tokens": 4,
                           "total_tokens": 16}}
@@ -58,9 +58,9 @@ class TestDistillation(unittest.TestCase):
         for i in range(n):
             lignes.append({"id": f"ex-{i}", "system": "sys", "prompt": f"question {i}",
                            "reponse": f"réponse {i}", "dry_run": False,
-                           "modele": "deepseek-chat"})
+                           "modele": "deepseek-flash"})
         lignes.append({"id": "dry", "system": "sys", "prompt": "q", "reponse": "faux",
-                       "dry_run": True, "modele": "deepseek-chat"})
+                       "dry_run": True, "modele": "deepseek-flash"})
         pathlib.Path(chemin).write_text(
             "".join(json.dumps(x, ensure_ascii=False) + "\n" for x in lignes),
             encoding="utf-8")

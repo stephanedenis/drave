@@ -1,16 +1,16 @@
-# Les plans de travail par fenêtre tarifaire — trois usages, et le local
+# Les plans de travail par fenêtre tarifaire — quatre usages, et le local
 
 > **Le principe.** DeepSeek applique un **tarif réduit** pendant la fenêtre **UTC 16:30 → 00:30**
 > (la Chine 00:30 → 08:30), et un tarif plein le reste du temps. Pour le Canada (EST, UTC−5),
 > la fenêtre remisée tombe **11:30 → 19:30** — c'est-à-dire **l'après-midi de travail** ; la
 > fenêtre pleine couvre **19:30 → 11:30** (la nuit et le matin).
 >
-> **Trois usages, trois coûts.** L'**agent local** (`llama.cpp` sur un GPU dédié) ne paie pas de
+> **Quatre usages, quatre coûts.** L'**agent local** (`llama.cpp` sur un GPU dédié) ne paie pas de
 > tokens : il consomme le GPU et le kWh — c'est le mode de la nuit. L'**agent DSH**
 > (`deepseek-flash`) et le **professeur** (`tools/llm/` : tagger, distillation, juges) paient
-> l'API ; ils se mesurent séparément (`tools/cout_api.py`) et s'optimisent séparément : l'agent
+> l'API ; **Copilot** (BYOK) est le troisième usage DeepSeek. Ils se mesurent séparément (`tools/cout_api.py`) et s'optimisent séparément : l'agent
 > par la **durée de session** et la **fenêtre**, le professeur par le **lot** et le **cache**.
-> Les fiches [`rapport-cout-deux-usages`](../../reports/rapport-cout-deux-usages.md) et
+> Les fiches [`rapport-cout-deux-usages`](../../reports/rapport-cout-deux-usages.md), [`rapport-deepseek-v41`](../../reports/rapport-deepseek-v41.md) et
 > [`rapport-agent-local-qwen3`](../../reports/rapport-agent-local-qwen3.md) portent les chiffres.
 >
 > **La règle.** Le **travail API lourd** va dans la fenêtre remisée ; la fenêtre pleine garde
@@ -22,6 +22,7 @@
 > | **agent local** | `llama.cpp`, GPU0 | **kWh** | les deux, priorité basse |
 > | **agent DSH** | `deepseek-flash` | tokens | remisée de préférence |
 > | **professeur** | `tools/llm/` | tokens | remisée |
+| **Copilot** | BYOK DeepSeek | tokens | remisée |
 
 ## 1. Les deux fenêtres (heure du Canada, EST)
 

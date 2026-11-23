@@ -12,12 +12,14 @@
   `reports/cout-api.json`, `docs/pilotage/plans-tarif.md`, `AGENTS.md` (règle 12),
   `docs/methode/ressources.md`, `docs/pilotage/en-cours.md`.
 - **Fichiers réservés** : les mêmes ; aucun autre mandat n'écrit.
-- **Heartbeat** : 2026-11-23 15:15 EST
-- **Prochaine action** : **le test Windows** (`install.ps1`, `dsh-local.ps1`, Copilot) et la
-  **règle ufw** LAN ; puis la **session longue**, le **routeur**, la **préemption**.
+- **Heartbeat** : 2026-11-23 18:55 EST
+- **Prochaine action** : **Windows** (test, ufw, BYOK 4.1 natif) ; **session longue**,
+  **routeur**, **préemption**.
 - **État** : actif
 - **Fait — clôture** : les cinq mandats ouverts sont clos (`d916d591`) ; S, Pensée, D et les deux
   hubs ont leur preuve ; il ne reste que des décisions humaines (J4, `auto`, T132/T133).
+- **Fait — DeepSeek V4.1** : `deepseek-flash` partout ; le Pro retiré des configs (VS Code,
+  extension désinstallée, Continue, professeur, profils DSH) ; **20 tests** verts.
 - **Fait — Windows** : le TUI MIT (Node/Ink, `pwsh` natif) + le profil `local-win` +
   l'installateur/launcher ; le serveur LAN `0.0.0.0` + clé (`/v1/chat` 401/200) ; le test
   Windows reste.

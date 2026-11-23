@@ -17,7 +17,7 @@ paquet externe : `urllib` suffit.
 CONTRAT.
 - `DEEPSEEK_API_KEY` (ou `DSH_API_KEY`) : la clé, lue dans l'environnement ;
 - `DEEPSEEK_BASE_URL` (ou `DSH_BASE_URL`) : `https://api.deepseek.com` par défaut ;
-- `DEEPSEEK_MODEL` (ou `DSH_MODEL`) : `deepseek-chat` par défaut ;
+- `DEEPSEEK_MODEL` (ou `DSH_MODEL`) : `deepseek-flash` par défaut (V4.1) ;
 - cache : `data/deepseek/cache/<sha256>.json` (gitignoré), clé = modèle + messages
   + température + max_tokens, **jamais** la clé ;
 - `--dry-run` : aucune requête, réponse déterministe (tests et gate sans réseau).
@@ -43,7 +43,7 @@ from dataclasses import dataclass, field
 RACINE = pathlib.Path(__file__).resolve().parents[2]
 CACHE_DEFAUT = RACINE / "data" / "deepseek" / "cache"
 BASE_DEFAUT = "https://api.deepseek.com"
-MODELE_DEFAUT = "deepseek-chat"
+MODELE_DEFAUT = "deepseek-flash"
 
 
 class ErreurDeepSeek(Exception):

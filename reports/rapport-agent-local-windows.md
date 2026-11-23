@@ -55,7 +55,8 @@ le chat local et le test LAN.
   DSH de base fournit `pwsh` ; le preset `liangshen` ajoute le `bash-persistent` (à désactiver
   dans un fork Windows si l'on veut du 100 % `pwsh`).
 - **Copilot/Continue** : `%APPDATA%\Code\User\settings.json` (gateway `serverUrl`
-  `http://192.168.1.101:8000`, `apiKey` `hauru-local`, contexte 32768) ; Continue avec
+  `http://192.168.1.101:8000`, `apiKey` `hauru-local`, contexte 32768) ; le DeepSeek 4.1 en
+  **BYOK natif** (`deepseek-flash`), l'extension `denizhandaklr` retirée ; Continue avec
   `apiBase` LAN + `apiKey`.
 - **WSL2** : Ubuntu + Node + DSH + le même profil ; le TUI dans Windows Terminal ; `bash`/`rg`
   natifs ; workspace `/mnt/c/...` ou clone WSL.

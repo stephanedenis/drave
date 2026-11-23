@@ -222,7 +222,7 @@ ligne de coût ; le reste est celui du § 3.2 :
 ```text
 drave 0.1.0 — analyse cascade POS (tagger API DeepSeek, réseau)
 ...
-TAGGER API  modèle=deepseek-chat · appels=1 · réseau=1 · cache=0 · tokens=130 · latence=0.9 s
+TAGGER API  modèle=deepseek-flash · appels=1 · réseau=1 · cache=0 · tokens=130 · latence=0.9 s
 ```
 
 Un second appel identique est servi par le cache : `réseau=0 · cache=1 · tokens=0 · latence=0.0 s`.

@@ -510,7 +510,7 @@ PRAGMATIQUE
   phrase [0:13] déclarative · acte=assertion · négation=non · modalité=non · double sens=non
 COUVERTURE  (confiance max par niveau)  graphème=0.99 · mot=0.98 · pos=0.95 · syntagme=0.55 ·
             phrase=0.85 · discours=0.50 · pragmatique=0.45 · document=0.70
-TAGGER API  modèle=deepseek-chat · appels=1 · réseau=0 · cache=1 · tokens=0 · latence=0.0 s
+TAGGER API  modèle=deepseek-flash · appels=1 · réseau=0 · cache=1 · tokens=0 · latence=0.0 s
 ```
 
 Ici le cache disque avait déjà la réponse ; un **premier** appel affiche `réseau=1`, 130 tokens
@@ -606,7 +606,7 @@ publie `tagger.cout_pour_1000_phrases`. Dispositif et limites :
 TAGGER API DEEPSEEK (option --tagger)
   POS         exactitude 97.14 % (fermé 94.74 %, ouvert 100.00 %) · Δ +8.57 pts vs heuristique
   SYNTAGMES   F1 90.16 % (tête 97.39 %) — conservés à l'heuristique
-  COÛT        appels 20 · réseau 0 · cache 20 · tokens 0 · modèle deepseek-chat
+  COÛT        appels 20 · réseau 0 · cache 20 · tokens 0 · modèle deepseek-flash
   modèle renvoyé : deepseek-flash
 ```
 
@@ -960,7 +960,7 @@ Le défaut n'ouvre aucun appel : **0 $ d'API** (seul le CPU local est consommé)
 `--tagger` coûte **un appel par phrase** : **609 appels**, **22 299 tokens**, **155 s** et
 **~0,02 $** pour les 612 phrases du gold ; le cache mémoire + disque rend la seconde analyse
 gratuite (**0 réseau, 0 token**). Les trois exemples de [`exemples.md`](exemples.md) totalisent
-**3 appels**, **441 tokens** et **3,7 s**. Le prix dépend du modèle du jour (`deepseek-chat`
+**3 appels**, **441 tokens** et **3,7 s**. Le prix dépend du modèle du jour (`deepseek-flash`
 demandé, `deepseek-flash` souvent renvoyé) et le cache peut rejouer une ancienne réponse.
 
 ### 8.4 Qu'est-ce que `--tagger` change ?

@@ -11,7 +11,7 @@ from unittest.mock import patch
 from llm.deepseek import DeepSeek, ErreurDeepSeek, _cle_env
 
 
-def _reponse(contenu="bonjour", modele="deepseek-chat",
+def _reponse(contenu="bonjour", modele="deepseek-flash",
              raisonnement=None, usage=None):
     return {
         "model": modele,
@@ -54,7 +54,7 @@ class TestDeepSeek(unittest.TestCase):
         self.assertFalse(r.cache)
         self.assertTrue(vues["url"].endswith("/chat/completions"))
         self.assertEqual(vues["entetes"]["Authorization"], "Bearer test-key")
-        self.assertEqual(vues["corps"]["model"], "deepseek-chat")
+        self.assertEqual(vues["corps"]["model"], "deepseek-flash")
         self.assertEqual(vues["corps"]["messages"][0]["role"], "system")
         self.assertEqual(vues["corps"]["messages"][1]["content"], "salut")
         self.assertEqual(vues["corps"]["temperature"], 0.2)

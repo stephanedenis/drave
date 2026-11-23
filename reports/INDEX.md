@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **844 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **845 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -184,6 +184,7 @@
 | [rapport-decoupage-v41.md](rapport-decoupage-v41.md) | Rapport — Le découpage de V4.1 : la couture exacte, et l'instrument innocenté |
 | [rapport-dedup-blocs.md](rapport-dedup-blocs.md) | N — dédoublonner 7,50 Go par blocs : 954 Mio de RSS, 0 bloc écarté, 5,2 % de shingles déjà vus |
 | [rapport-dedup-lignes.md](rapport-dedup-lignes.md) | N — dédoublonner 7,50 Go par ligne : 24,7 M lignes retirées, 603 Mo (8,04 %), 1 054 Mio de RSS |
+| [rapport-deepseek-v41.md](rapport-deepseek-v41.md) | DeepSeek — tout est passé à V4.1 (`deepseek-flash`), le V4 Pro sorti des configs |
 | [rapport-deepseek.md](rapport-deepseek.md) | B9 — DeepSeek pour le langage, GPU pour le modèle natif |
 | [rapport-design-H-carte-sorties.md](rapport-design-H-carte-sorties.md) | Dessin H — la carte des points de sortie : la borne monte quand on sort tard, mais le gain atteignable s'effondre |
 | [rapport-design-H-profondeur-routee.md](rapport-design-H-profondeur-routee.md) | Dessin H — profondeur routée : la borne de l'oracle vaut ≈ 31 % des jetons, et le chemin court reste derrière le chemin long même là où il est le plus sûr |
