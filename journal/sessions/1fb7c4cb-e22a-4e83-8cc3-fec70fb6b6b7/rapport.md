@@ -7,14 +7,14 @@
 | Identifiant | `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-23 13:17 |
-| Durée | 5.4 h |
+| Durée | 5.5 h |
 | Tours | 4 |
-| Messages | 376 |
-| Appels d'outils | 391 |
-| Fichiers touchés | 14 |
-| Commandes | 344 |
+| Messages | 382 |
+| Appels d'outils | 397 |
+| Fichiers touchés | 15 |
+| Commandes | 348 |
 | Sous-agents | 0 |
-| Commits | 17 |
+| Commits | 18 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -208,7 +208,7 @@ Le format n'est **pas** un gain universel : il gagne quand on descend très bas 
 
 ### Tour 4 — continue en autonomie jusqu'à l'heure de fin du tarif réduit DeepSeek
 
-*18 appels d'outils.* Actions notables :
+*24 appels d'outils.* Actions notables :
 
 - bash — Check clock and state
 - bash — Add int4 value mode
@@ -224,7 +224,7 @@ Le format n'est **pas** un gain universel : il gagne quand on descend très bas 
 - bash — Dense shortcut and re-measure load
 - bash — Record decoder improvement and commit
 - bash — Update state and commit decoder improvement
-- … et 3 autres
+- … et 8 autres
 
 **Synthèse produite :**
 
@@ -250,6 +250,7 @@ Le format n'est **pas** un gain universel : il gagne quand on descend très bas 
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bpb_natif.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-drvm-listes.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-natif-listes-12m.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-alerte-ppl-73m.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -293,7 +294,7 @@ Le format n'est **pas** un gain universel : il gagne quand on descend très bas 
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 304 autres
+- … et 308 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -457,4 +458,5 @@ Le format n'est **pas** un gain universel : il gagne quand on descend très bas 
 - MOTEUR — LE DÉCODEUR À TABLE REND LE FORMAT PLUS RAPIDE QUE LE F32 EN DENSE (149 MS CONTRE 173 POUR 2,6× MOINS D'OCTETS) ET DEUX FOIS PLUS RAPIDE EN CREUX (605 
 - MOTEUR — LE DÉCODEUR À TABLE REND LE FORMAT PLUS RAPIDE QUE LE F32 EN DENSE (149 MS CONTRE 173 POUR 2,6× MOINS D'OCTETS) ET DEUX FOIS PLUS RAPIDE EN CREUX (605 
 - MOTEUR — LE DÉCODEUR À TABLE REND LE FORMAT PLUS RAPIDE QUE LE F32 EN DENSE (149 MS CONTRE 173 POUR 2,6× MOINS D'OCTETS) ET DEUX FOIS PLUS RAPIDE EN CREUX (605 
+- ALERTE — LE 73 M NE REPRODUIT PAS SON PPL_VAL : 2,9406 ANNONCÉ, 38,72 REMESURÉ PAR LA MÊME FONCTION, 45,25 PAR LE MOTEUR RUST ; FICHIER ET CORPUS VÉRIFIÉS, TÊTE
 

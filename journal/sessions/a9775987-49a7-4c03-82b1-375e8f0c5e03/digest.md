@@ -10564,3 +10564,47 @@ Le **trou du compteur** : `tools/cout_api.py` ne voit que les traces DSH et les 
 
 Veux-tu que j'applique le correctif maintenant ? Je peux mettre l'utilité sur le **local** (0 $) ou sur le **Flash** (prix Flash), corriger la description du profil et le défaut du professeur, et ajouter la note « quatrième usage » dans `plans-tarif`/`cout_api`. Dis-moi **local** ou **Flash** pour l'utilité.
 
+
+## Tour 20
+
+### 👤 Utilisateur
+
+on doit toujours utiliser 4.1 enlève toute les configurations qui mènent à l'ancienne version. Elle est beaucoup plus chère et à l'interne est redirrigé vers 4.1 Flash sans changement de tarif!.
+
+### 🤖 Assistant
+
+⏵ Directive reçue : tout passer à `deepseek-flash` (V4.1) et supprimer les configs Pro/legacy. Je commence par l'inventaire.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"=== repo (configs/docs)\"; grep -RIn --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=journal --exclude-dir=reports -E \"v4-pro|v4-flash|deepseek-chat|deepseek-v4|V4[ -]Pro|V4[ -]Flash\" AGENTS.md docs tools 2>/dev/ … [503 caractères tronqués]`
+
+  ```
+=== repo (configs/docs)
+docs/archive/README.md:22:| [plan-deepseek-v4-flash.md](plan-deepseek-v4-flash.md) | adapter les tests de contexte à V4-Flash |
+docs/archive/architecture-kimi-k3.md:286:| MoE à table de routage, experts empruntés au fichier | V4-Flash (256 experts), V4.1 (384) | acquis, à porter à 896 + latent |
+docs/archive/plan-deepseek-v4-flash.md:1:# Chantier — adapter les tests de contexte à DeepSeek-V4-Flash
+docs/archive/plan-deepseek-v4-flash.md:10:> communautaire** (365,71 Go, mesuré — c'est lui la cible, V4-Flash reste le
+docs/archive/plan-deepseek-v4-flash.md:13:> bloque encore V4-Flash, `--config` le nomme : **hyper-connexions** et **sortie
+docs/archive/plan-deepseek-v4-flash.md:18:disque mécanique (`/home/stephane/Data13TB/stephane/modeles/gguf/DeepSeek-V4-Flash-UD-IQ1_M/`,
+docs/archive/plan-deepseek-v4-flash.md:28:| **DeepSeek-V4.1-Flash** | modèle d'API ([api-docs](https://api-docs.deepseek.com/news/news260910/), [deepseek.com](https://www.deepseek.com/news/deepseek-v4-1-flash/)) | **oui** depuis le 02/10 — GGUF Q2 communautaire (365,71 Go), **incomplet** (`output_hc_fn/base/scale` absents alors que `hc_mult = 4` est déclaré) : `docs/plan-deepseek41-complet.md`
+… [5292 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inventaire précis (hors archives) : je cible les configs actives et je corrige.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"=== actifs (docs hors archive)\"; grep -RIn --exclude-dir=archive --exclude-dir=node_modules -E \"v4-pro|v4-flash|deepseek-chat|deepseek-v4|V4[ -]Pro|V4[ -]Flash\" AGENTS.md docs tools 2>/dev/null | grep -v \"^docs/archive\" | … [439 caractères tronqués]`
+
+  ```
+=== actifs (docs hors archive)
+docs/pilotage/manques.md:31:| **M7** | **qualité des modèles plus gros que la RAM** — coût mesuré, qualité non | V4-Flash : perplexité **659 139** (sans valeur : Q2 + fenêtre de 16 jetons) | on sait qu'ils **tournent**, pas ce qu'ils **valent** | — |
+docs/theorie/vision.md:38:   découpage suit les **poids** (2,669 Go par [jeton](../theorie/glossaire/entrees/jeton.md) pour V4-Flash contre 65 536 octets d'activation), pas une
+docs/theorie/glossaire/01-le-projet-ses-noms-sa-methode.md:113:et sur 63 prédictions de 6,4 % (mesuré sur V4-Flash,
+docs/theorie/glossaire/01-le-projet-ses-noms-sa-methode.md:129:manquante **et** écart de perplexité ≤ 1e-5 (mesuré : 4,5e-06 sur V4-Flash, 1,6e-06
+docs/theorie/glossaire/02-modeles-et-architectures.md:43:V4.1 a 18 couches CSA (ratio 2), V4-Flash en a 21 (ratio 4)
+docs/theorie/glossaire/02-modeles-et-architectures.md:96:par canal ; 20 couches de V4-Flash, validées à 0,999992 de corrélation avec
+docs/theorie/glossaire/02-modeles-et-architectures.md:132:seul latent de clé, afin que l'attention ne croisse plus avec la longueur. V4-Flash
+docs/theorie/glossaire/02-modeles-et-architectures.md:337:vocabulaire (`docs/plan-deep
+… [6527 caractères tronqués]
+  ```
+

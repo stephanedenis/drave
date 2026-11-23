@@ -1,0 +1,45 @@
+{
+ "schema": "drave.alerte-ppl",
+ "version": 1,
+ "date": "2026-11-23",
+ "checkpoint": "work/n2ac/mix1024-100m-30k.pt",
+ "parametres": 73366568,
+ "json_annonce": {
+  "ppl_val": 2.940632766656191,
+  "perte_finale": 1.1791338920593262,
+  "jetons_val": 65536,
+  "val": "fin du train",
+  "tetes": false
+ },
+ "remesure": {
+  "ppl": 38.72,
+  "ce_nat": 3.6564,
+  "dispositif": "entrainer_native.ppl(val, seq=1024, lot=8, n_lots=8, compteur=0)"
+ },
+ "rust": {
+  "ppl": 45.2496,
+  "dispositif": "drave --drvm-native-ppl, extrait de 2 047 o de la même validation"
+ },
+ "exclusions": {
+  "sha256_drvm_concorde": true,
+  "corpus_anterieur": true,
+  "chargement_complet": true,
+  "poids_f32": true
+ },
+ "temoin_neuf": {
+  "ce_nat": 5.5451,
+  "ppl": 256.0,
+  "note": "ln(256) = 5,545 : le plancher d'un modèle qui ne sait rien"
+ },
+ "lecture": "3,66 nat est appris mais loin de 1,18 ; l'écart ×13 n'est ni un fichier remplacé ni une lecture fausse",
+ "hypotheses": [
+  "le ppl_val de l'époque notait la fin du TRAIN (fenêtres vues)",
+  "le .pt sauvé avant la dernière évaluation",
+  "un changement de forward entre le 21/11 et aujourd'hui (peu plausible : dernier commit 17/11)"
+ ],
+ "corrections": [
+  "écrire l'empreinte de la validation et la fenêtre dans le JSON",
+  "recalculer le ppl sur le fichier relu juste après torch.save",
+  "refuser un JSON dont les deux PPL diffèrent"
+ ]
+}

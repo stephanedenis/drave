@@ -6478,3 +6478,58 @@ FAITS = ("reports/"
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"le ternaire est au **plancher d'entropie** ; hubs au dernier tiers\",\"ternaire au **plancher d'entropie** ; hubs au der … [763 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 3999 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+[still running after 60000ms; moved to background job bash-344]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-344", "timeout_ms": 120000, "wait": true}`
+
+  ```
+[s/v7 85632970] MOTEUR — LE DÉCODEUR À TABLE REND LE FORMAT PLUS RAPIDE QUE LE F32 EN DENSE (149 MS CONTRE 173 POUR 2,6× MOINS D'OCTETS) ET DEUX FOIS PLUS RAPIDE EN CREUX (605 MS CONTRE 1287)
+ 20 files changed, 585 insertions(+), 70 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **write** `{"content": "# Alerte — le point de contrôle 30 k du 73 M ne reproduit pas son `ppl_val` (2,9406 annoncé, 38,72 remesuré, deux moteurs)\n\n> **En une ligne** : `work/n2ac/mix1024-100m-30k.pt` (73 366 568 paramètres) porte dans son JSON\n> `ppl_val 2,9406` ; le **même** `ppl()` du **même** code, sur  … [4962 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-alerte-ppl-73m.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport sys, torch, math, json, pathlib\nsys.path.insert(0,'.')\nimport torch.nn.functional as F\nfrom tools.native_model import NativeConfig, NativeModel\nfrom tools.vdc import departs_vdc\nck=torch.lo … [2483 caractères tronqués]`
+
+  ```
+neuf    CE 5.5479 nat · PPL 256.69
+charge  CE 3.6564 nat · PPL 38.72
+ok
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\nold=\"**Listes** : Huffman **×2,10**, **`liste-h`** (×4,81, décodeur à table) ; à 575 k le préfixe coûte **+0,15 %**, à **11,3 M** 10  … [993 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 4005 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+     · compteurs : en-cours.md dit 1164 JSON, le disque en a 1165
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"le préfixe gagne (**2,3409**), bat le 2 bits de **0,41** ; **alerte** : le 73 M ne reproduit pas son `ppl_val` (2,94 … [644 caractères tronqués]`
+
+  ```
+ok
+847
+1165
+  T0 max : 3998 mots (budget 4 000)
+     · compteurs : en-cours.md dit 1166 JSON, le disque en a 1165
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=re.sub(r\"\\| fichiers / JSON de résultats \\| \\*\\*[0-9]+\\*\\* / \\*\\*[0-9]+\\*\\* \\|\",\"| fichiers / JSON de résultats |  … [656 caractères tronqués]`

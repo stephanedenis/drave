@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **843 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **844 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -65,6 +65,7 @@
 | [rapport-agent-local-windows.md](rapport-agent-local-windows.md) | Le client Windows — le TUI DSH sur la LAN, le modèle sur Hauru |
 | [rapport-aiguille-topk.md](rapport-aiguille-topk.md) | Rapport — l'attention creuse perd-elle l'information ? (aiguille × `--attn-topk`) |
 | [rapport-aiguille.md](rapport-aiguille.md) | L'aiguille dans la botte de foin : où en est la mesure de qualité |
+| [rapport-alerte-ppl-73m.md](rapport-alerte-ppl-73m.md) | Alerte — le point de contrôle 30 k du 73 M ne reproduit pas son `ppl_val` (2,9406 annoncé, 38,72 remesuré, deux moteurs) |
 | [rapport-analyse-flux.md](rapport-analyse-flux.md) | Analyse du flux, couche par couche |
 | [rapport-annotation-independante.md](rapport-annotation-independante.md) | Contrôle indépendant de la convention d'attachement — 20 segments annotés à la main |
 | [rapport-anti-boucle.md](rapport-anti-boucle.md) | L'anti-boucle du moteur de pensée — mesurée, pas promise |

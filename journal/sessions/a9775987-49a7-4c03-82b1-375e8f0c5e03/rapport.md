@@ -7,12 +7,12 @@
 | Identifiant | `a9775987-49a7-4c03-82b1-375e8f0c5e03` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:31 |
-| Durée | 33.1 h |
-| Tours | 19 |
-| Messages | 363 |
-| Appels d'outils | 413 |
+| Durée | 33.3 h |
+| Tours | 20 |
+| Messages | 368 |
+| Appels d'outils | 417 |
 | Fichiers touchés | 25 |
-| Commandes | 325 |
+| Commandes | 329 |
 | Sous-agents | 0 |
 | Commits | 8 |
 | Compactages de contexte | 1 |
@@ -56,6 +56,8 @@
 **Tour 18** — go
 
 **Tour 19** — comment-ce fait-il que je sois tarifé DeepSeek Pro? je croyais qu'à partir de 4.1 le pro n'existait plus?
+
+**Tour 20** — on doit toujours utiliser 4.1 enlève toute les configurations qui mènent à l'ancienne version. Elle est beaucoup plus chère et à l'interne est redirrigé vers 4.1 Flash sans changement de tarif!.
 
 ## 2. Déroulé, étape par étape
 
@@ -1056,6 +1058,19 @@ Le **trou du compteur** : `tools/cout_api.py` ne voit que les traces DSH et les 
 1. **`chat.utilityModel`** → le **local** (`qwen3-30b-a3b`, gratuit) ou le **Flash** 
 … [1313 caractères tronqués]
 
+### Tour 20 — on doit toujours utiliser 4.1 enlève toute les configurations qui mènent à l'ancienne version. Elle est beaucoup plus ch … [74 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Inventory old DeepSeek model configs
+- bash — Find active old-model configs outside archive
+- bash — Remove old model configs from active clients
+- bash — Check remaining active old-model mentions
+
+**Synthèse produite :**
+
+⏵ Configs actives nettoyées (professeur, Continue, VS Code, extension). Je finis les docs/profils/usage.
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
@@ -1130,7 +1145,7 @@ Le **trou du compteur** : `tools/cout_api.py` ne voit que les traces DSH et les 
 - **T1** Inspect en-cours format without long session
 - **T1** Read results protocol
 - **T1** Read continuity intro and filing rules
-- … et 285 autres
+- … et 289 autres
 
 ## 4. Mesures et résultats marquants
 
