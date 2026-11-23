@@ -6565,3 +6565,183 @@ fiche étendue
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-topologie-64-couches.md reports/derives-27b.json docs/pilotage/en-cours.md journal/2026-11-22/moteur.md && git commit -q -F - <<'MSG' && git log --oneline -1\nA6 — LA FRONTIÈRE DE PARETO DÉPARTAGE LES FAMILLES … [1629 caractères tronqués]`
+
+  ```
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-201]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-201", "timeout_ms": 240000, "wait": true}`
+
+  ```
+625c7b89 A6 — LA FRONTIÈRE DE PARETO DÉPARTAGE LES FAMILLES : AUX BUDGETS SERRÉS LES HUBS COÛTENT 3 972 BITS LÀ OÙ LA MAGNITUDE EN DEMANDE ≈ 5 700 (ERREUR 0,72) ; AUX BUDGETS LARGES LA MAGNITUDE EST SEULE ; LE CONSCIENT-DU-COÛT DOMINE LE STRUCTURÉ NAÏF PARTOUT
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan : la campagne de dérivés et la frontière de Pareto
+
+Campagne faite et commitée (`625c7b89`) : 12 couches × 3 matrices × 5 familles × 3 densités, en statique, 14 processus. Aucune erreur.
+
+## La frontière
+
+| dérivé | bits / ligne | erreur de reconstruction |
+|---|---:|---:|
+| `hubs_20` (colonnes entières, 20 %) | 1 784 | 0,911 |
+| `cout_20` (fenêtres de 8 dans l'ordre par norme) | 2 638 | 0,857 |
+| `hubs_40` | 2 879 | 0,822 |
+| `hubs_60` | **3 972** | **0,717** |
+| `cout_60` | **5 113** | **0,631** |
+| `mag_20` | 5 714 | 0,615 |
+| `mag_40` | 8 172 | **0,470** |
+| `mag_60` | 9 269 | 0,451 |
+
+## Trois lectures
+
+1. **Aux budgets serrés, les familles structurées gagnent.** À erreur ≈ 0,72, les hubs coûtent **3 972 bits** là où la magnitude en demande ≈ 5 700 (et le structuré naïf 8 972) : **1,4× moins cher** pour la même fidélité.
+2. **Aux budgets larges, la magnitude est seule.** Elle atteint 0,470 à 8 172 bits et **aucune** famille structurée n'y arrive : un dérivé unique ne peut pas servir les deux régimes.
+3. **Le conscient-du-coût domine le structuré naïf partout** (2 638 contre 5 088 à 20 %, 4 050 contre 7 747 à 40 %) — choisir des positions **regroupées** dans l'ordre par norme paie à masse gardée égale. C'est la contribution propre de ce chantier : un critère d'élagage qui intègre le coût de l'adresse, pas seulement la magnitude.
+
+Le **contrôle aléatoire est le plus mauvais partout** à densité égale (0,846 à 40 % pour 8 181 bits), et le FFN suit le même ordre — l'instrument ne fabrique pas le classement.
+
+## Les deux ou trois dérivés à retenir
+
+- **budget serré** : `hubs_60` (colonnes entières, les canaux massifs) — 3 972 bits, erreur 0,717, et il préserve la topologie des hubs par construction ;
+- **budget moyen** : `cout_60` — 5 113 bits, erreur 0,631 ;
+- **budget large** : `mag_40` — 8 172 bits, erreur 0,470, la seule option à ce niveau.
+
+## Ce qui pourrait rendre ce classement faux
+
+Le coût de masque est une estimation par l'entropie des écarts sur 600 lignes ; le masque des hubs est partagé entre les lignes (12 bits imputés par ligne, surcoût réel mais négligeable) ; et surtout **l'erreur de reconstruction n'est pas la perplexité**. Le classement à bits égaux doit être rejoué en PPL sur les trois dérivés retenus — c'est la seule mesure qui manque, et elle est hors de portée en statique.
+
+## Où on en est
+
+Le chantier A6 a maintenant : la carte topologique des 64 couches, la modularité, la Pareto des cinq familles, et deux critères qui tiennent (hubs et conscient-du-coût). La suite naturelle : **matérialiser `hubs_60` et `cout_60`** sur une ou deux couches, écrire le format Drave correspondant (colonnes partagées + masque à écarts + signes + échelles), et vérifier que le coût réel tient les 4 000 et 5 100 bits annoncés. C'est le premier dérivé exécutable — et il n'aura coûté aucune inférence pour être trouvé.
+
+Fiche mise à jour : [rapport-topologie-64-couches.md](../../reports/rapport-topologie-64-couches.md) — données : [derives-27b.json](../../reports/derives-27b.json). État et journal à jour, contrôles verts.
+
+
+## Tour 21
+
+### 👤 Utilisateur
+
+je ne suis pas sûr que tu comprends assez la vision Drave pour cette tâche. On dirait que tu essaie des approches d'optimisations pour execution matricielle au lieu de chercher des solutions axées sur la restructuration du réseau. En Drave, on gagne à segmenter les espaces d'une même couche et établir des localités de réseaus afférents et efferents. Si on part d'un grand modèle matriciel, on doit commencer par tenter de grouper ensemble les neuronnes qui ont n connexions afférentes communes, idem pour l'efferent. Il s'agit ici d'établir des seuils de connectivités positifs et négatifs qui favorisent des groupements de taille diverse avec lesquels on expérimentra des architectures d'élagage adaptés
+
+### 🤖 Assistant
+
+⏵ Reprise dans le bon cadre : segments, seuils positifs et négatifs, groupes partageant un même support
+
+Tu as raison, et la différence est de fond : j'ai optimisé le **coût d'exécution d'une matrice** (bits, reconstruction) au lieu de **restructurer le réseau**. En Drave, le gain vient d'abord de la **segmentation de l'espace d'une couche** : regrouper les neurones qui partagent *n* connexions afférentes, idem efférentes, avec des **seuils positifs et négatifs**, des groupes de tailles diverses — et c'est *sur ces groupes* qu'on essaie ensuite des architectures d'élagage. Un groupe partage un bloc d'origines : le coût de la description est **par groupe**, plus par neurone — c'est là que se trouve le levier, pas dans l'encodage.
+
+Je reformule donc la mesure à faire, et je lance la calibration :
+
+- **profil ternaire par neurone** : `+1` au-dessus du seuil positif (les *q* connexions les plus fortes), `−1` sous le seuil négatif (les plus faibles), `0` entre les deux ;
+- **groupement** par accord de profils (Jaccard sur les positifs **et** sur les négatifs), en hiérarchique, à **plusieurs seuils** → une distribution de tailles de groupes ;
+- **le gain** : pour un groupe, le **support positif partagé** (l'union) définit le bloc ; la **compaction** est `n_in / |union|`, et le **noyau négatif** (l'intersection des faibles) est la partie qu'on jette entièrement ;
+- **contrôle** : groupes aléatoires de mêmes tailles.
+
+⏵ Calibration sur la couche la plus structurée et son contrôle
+
+- **bash** `{"command": "cd /tmp && timeout 900 python3 - <<'PY'\nimport numpy as np, json\nCACHE='/tmp/sft_cache/'\ndef charge(court):\n    import os\n    p=[f for f in os.listdir(CACHE) if court in f and f.startswith('ech_')]\n    if p: return np.load(CACHE+p[0])\n    return None\n# on relit par plages si bes … [2565 caractères tronqués]`
+
+  ```
+=== 63.self_attn.q_proj.weight ((4096, 5120)) ===
+[still running after 60000ms; moved to background job bash-202]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-202", "timeout_ms": 600000, "wait": true}`
+
+  ```
+seuil 0.05 :    1 groupes, 100.0% des neurones couverts, taille médiane=4096 max=4096 | compaction médiane= 1.00x | énergie dans le span=1.000
+  seuil 0.10 :   68 groupes, 49.9% des neurones couverts, taille médiane=  2 max=1875 | compaction médiane=54.47x | énergie dans le span=0.125
+  seuil 0.20 :  141 groupes, 17.9% des neurones couverts, taille médiane=  4 max= 188 | compaction médiane=50.69x | énergie dans le span=0.180
+  seuil 0.30 :   82 groupes,  8.0% des neurones couverts, taille médiane=  4 max=  27 | compaction médiane=62.82x | énergie dans le span=0.220
+
+=== 31.mlp.up_proj.weight ((4096, 5120)) ===
+  seuil 0.05 :    1 groupes, 100.0% des neurones couverts, taille médiane=4096 max=4096 | compaction médiane= 1.00x | énergie dans le span=1.000
+  seuil 0.10 :   16 groupes,  1.6% des neurones couverts, taille médiane=  2 max=  26 | compaction médiane=53.89x | énergie dans le span=0.143
+  seuil 0.20 : aucun groupe
+  seuil 0.30 : aucun groupe
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+tu as toutes les ressources locales de la machine à ta disposition. n'hésite pas à parralléliser massivement sur cpu et gpu pour tes analyses
+
+### 🤖 Assistant
+
+⏵ Vérifier l'environnement GPU pour les produits de similarité
+
+- **bash** `{"command": "timeout 120 /home/stephane/gpu-env/bin/python -c \"\nimport torch, sys\nprint('torch', torch.__version__, '| cuda', torch.cuda.is_available(), '|', torch.cuda.device_count(), 'GPU')\nif torch.cuda.is_available(): print(torch.cuda.get_device_name(0), torch.cuda.get_device_properties(0).t … [87 caractères tronqués]`
+
+  ```
+torch 2.11.0+cu130 | cuda True | 2 GPU
+Quadro RTX 5000 15.55401611328125 GiB
+  ```
+
+### 🤖 Assistant
+
+⏵ Campagne GPU : le partage de support selon le seuil positif
+
+- **bash** `{"command": "cat > /tmp/segmentation_gpu.py <<'PY'\nimport json, sys, numpy as np, torch, urllib.request, os\nBASE=\"https://huggingface.co/Qwen/Qwen3.8-27B/resolve/main/\"\nCACHE=\"/tmp/sft_cache\"; wmap=json.load(open('/tmp/qwen_index.json'))['weight_map']\ndef get(a,b,shard):\n    req=urllib.requ … [3894 caractères tronqués]`
+
+  ```
+Traceback (most recent call last):
+  File "/tmp/segmentation_gpu.py", line 68, in <module>
+    n,r=tache(nom,dev); out[n]=r
+        ~~~~~^^^^^^^^^
+  File "/tmp/segmentation_gpu.py", line 51, in tache
+    cores.append(len(np.intersect1d.reduce([np.nonzero(Bn[i])[0] for i in c[:64]]))/n_in if len(c)>1 else 1.0)
+                     ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'numpy._ArrayFunctionDispatcher' object has no attribute 'reduce'
+  ```
+
+- **bash** `{"command": "cd /tmp && python3 - <<'PY'\ns=open('/tmp/segmentation_gpu.py').read()\ns=s.replace(\"import json, sys, numpy as np, torch, urllib.request, os\",\"import json, sys, numpy as np, torch, urllib.request, os\\nfrom functools import reduce\")\nold=\"cores.append(len(np.intersect1d.reduce([np … [442 caractères tronqués]`
+
+  ```
+corrigé
+[still running after 60000ms; moved to background job bash-205]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-205", "timeout_ms": 900000, "wait": true}`
+
+  ```
+fait 62.mlp.up_proj.weight
+fait 62.linear_attn.out_proj.weight
+fait 63.self_attn.q_proj.weight
+fait 63.mlp.up_proj.weight
+fait 63.self_attn.o_proj.weight
+écrit
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /tmp && timeout 600 python3 - <<'PY'\nimport json, numpy as np\nR=json.load(open('/tmp/segmentation_gpu.json'))\nprint(f\"{'q+':>5s} {'seuil':>6s} {'matrices':>9s} {'groupes':>8s} {'couverts':>9s} {'taille méd':>10s} {'span méd':>9s} \"\n      f\"{'partage méd':>11s} {'énergie span': … [1327 caractères tronqués]`
+
+  ```
+q+  seuil  matrices  groupes  couverts taille méd  span méd partage méd énergie span  noyau nég gain adr bits
+   1%   0.05        24      174     71.9%          2     0.019       0.951        0.098      0.039          5.72
+   1%   0.15        23       10      5.7%          2     0.017       0.817        0.176      0.039          5.86
+   5%   0.05        24        1     99.4%       4083     1.000       0.005        1.000      0.000          0.00
+   5%   0.15        22        7      4.5%          2     0.087       0.800        0.437      0.041          3.53
+  10%   0.05        24        1    100.0%       4096     1.000       0.002        1.000      0.000          0.00
+  10%   0.15        23        3      5.6%          3     0.224       0.777        0.615      0.022          2.16
+  20%   0.05        24        1    100.0%       4096     1.000       0.001        1.000      0.000          0.00
+  20%   0.15        24       47     28.5%          2     0.347       0.859        0.728      0.041          1.53
+
+détail à q+ = 10 %, seuil 0.05 :
+  0.linear_attn.in_proj_qkv.weight         groupes=   1 couverts=100.0% taille=4096 span=1.000 partage=0.002 énergie=1.000
+  0.linear_attn.out_proj.weig
+… [2799 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ La segmentation ne trouve pas de groupes : consigner et conclure
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cp /tmp/segmentation_gpu.json reports/segmentation-27b.json && python3 - <<'PY'\np='docs/pilotage/en-cours.md'; s=open(p).read()\nold=\"des **hubs uniquement dans le dernier tiers**, FFN plat (contrôle), **modularité faible** (Q ≤ 0, … [2237 caractères tronqués]`

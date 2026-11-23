@@ -120,4 +120,20 @@ gagnent** : à erreur ≈ 0,72, les hubs (colonnes entières) coûtent **3 972 b
 (2 638 contre 5 088 à 20 %) : choisir des positions regroupées dans l'ordre par norme paie à masse égale.
 Le contrôle aléatoire est le plus mauvais partout.
 
+
+### 23/11 — A6 : la segmentation par profils positifs et négatifs
+
+Le bon cadre (restructurer, pas compresser) : profils ternaires par neurone (top-q % positif, bas-20 % négatif),
+groupement par accord de profils, balayage des seuils, **8 couches × 3 matrices sur GPU** (torch, 2 × RTX 5000).
+
+**Pas de groupes partagés.** À q+ = 1 %, 174 groupes de taille médiane 2 couvrent 72 % (chaînage) avec un partage
+|union|/Σ = **0,95** ; à q+ = 5-20 % et seuil 0,05, **un seul groupe** couvre 100 % (chaînage classique) ; au seuil
+0,15, 47 groupes de taille 2, partage 0,86. Le **noyau négatif** (intersection des bas-20 %) est à **4 %**. Autrement
+dit : chaque neurone a son jeu de connexions **privé**, en positif comme en négatif.
+
+C'est la cinquième mesure indépendante qui dit la même chose. La segmentation que la vision demande n'existe pas dans
+ce modèle : elle doit être **produite** (quantification structurée à groupes imposés, ou entraînement avec un objectif
+de localité), et les architectures d'élagage devront être testées **sur ces groupes imposés**, avec le coût de qualité
+comme mesure.
+
 <!-- /notes -->

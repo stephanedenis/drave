@@ -7,14 +7,14 @@
 | Identifiant | `be8f61ed-3c24-4e20-9373-1cb30f8605f6` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:43 |
-| Durée | 25.1 h |
-| Tours | 20 |
-| Messages | 282 |
-| Appels d'outils | 260 |
+| Durée | 25.7 h |
+| Tours | 21 |
+| Messages | 294 |
+| Appels d'outils | 269 |
 | Fichiers touchés | 8 |
-| Commandes | 201 |
+| Commandes | 207 |
 | Sous-agents | 0 |
-| Commits | 15 |
+| Commits | 16 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -58,6 +58,8 @@
 **Tour 19** — go
 
 **Tour 20** — go
+
+**Tour 21** — je ne suis pas sûr que tu comprends assez la vision Drave pour cette tâche. On dirait que tu essaie des approches d'optimisations pour execution matricielle au lieu de chercher des solutions axées sur la restructuration du réseau. En Drave, on gagne à segmenter les espaces d'une même couche et établir des localités de réseaus afférents et efferents. Si on part d'un grand modèle matriciel, on doit  … [306 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -965,7 +967,61 @@ Dis « go » et je lance la campagne — ou dis-moi si tu veux d'abord un critè
 
 **Synthèse produite :**
 
-⏵ Écrire les dérivés : la frontière de Pareto
+⏵ Bilan : la campagne de dérivés et la frontière de Pareto
+
+Campagne faite et commitée (`625c7b89`) : 12 couches × 3 matrices × 5 familles × 3 densités, en statique, 14 processus. Aucune erreur.
+
+\## La frontière
+
+| dérivé | bits / ligne | erreur de reconstruction |
+|---|---:|---:|
+| `hubs_20` (colonnes entières, 20 %) | 1 784 | 0,911 |
+| `cout_20` (fenêtres de 8 dans l'ordre par norme) | 2 638 | 0,857 |
+| `hubs_40` | 2 879 | 0,822 |
+| `hubs_60` | **3 972** | **0,717** |
+| `cout_60` | **5 113** | **0,631** |
+| `mag_20` | 5 714 | 0,615 |
+| `mag_40` | 8 172 | **0,470** |
+| `mag_60` | 9 269 | 0,451 |
+
+\## Trois lectures
+
+1. **Aux budgets serrés, les familles structurées gagnent.** À erreur ≈ 0,72, les hubs coûtent **3 972 bits** là où la magnitude en demande ≈ 5 700 (et le structuré naïf 8 972) : **1,4× moins cher** pour la même fidélité.
+2. **Aux budgets larges, la magnitude est seule.** Elle atteint 0,470 à 8 172 bits et **aucune** famille structurée n'y arrive : un dérivé unique ne peut pas servir les deux régimes.
+3. **Le conscient-du-coût domine le structuré naïf partout** (2 638 contre 5 088 à 20 %, 4 050 contre 7 747 à 40 %) — choisir des positions **regroupées** dans l'ordre par norme paie à masse gardée égale. C'est la contribution propre de ce chantier : un critère d'élagage qui intègre le coût de l'adresse, pas seulement la magnitude.
+
+Le **contrôle aléatoire est le plus mauvais partout** à densité égale (0,846 à 40 % pour 8 181 bits), et le FFN suit le même ordre — l'instrument ne fabrique pas le classement.
+
+\## Les deux ou trois dérivés à retenir
+
+- **budget serré** : `hubs_60` (colonnes entières, les canaux massifs) — 3 972 bits, erreur 0,717, et il préserve la topologie des hubs par construction ;
+- **budget moyen** : `cout_60` — 5 113 bits, erreur 0,631 ;
+- **budget large** : `mag_40` — 8 172 bits, erreur 0,470, la seule option à ce niveau.
+
+\## Ce qui pourrait rendre ce classement faux
+
+Le coût de masque est une estimation par l'entropie des écarts sur 600 lignes ; le masque des hubs est partagé entre les lignes (12 bits imputés par ligne, surcoût réel mais négligeable) ; et surtout **l'erreur de reconstruction n'est pas la perplexité**. Le classement à bits égaux doit être rejoué en PPL sur les trois dérivés retenus — c'est la seule mesure qui manque, et elle est hors de portée en statique.
+
+\## Où on en est
+
+Le chantier A6 a maintenant : la carte topologique des 64 couches, la modularité, la Pareto des cinq familles, et deux critères qui tienne
+… [581 caractères tronqués]
+
+### Tour 21 — je ne suis pas sûr que tu comprends assez la vision Drave pour cette tâche. On dirait que tu essaie des approches d'opti … [586 caractères tronqués]
+
+*9 appels d'outils.* Actions notables :
+
+- bash — Calibrer la segmentation par profils positifs et négatifs
+- job_output
+- bash — Vérifier torch et CUDA
+- bash — Segmentation GPU : partage de support et noyaux négatifs
+- bash — Corriger et relancer la segmentation GPU
+- bash — Synthèse de la segmentation
+- bash — Consigner la segmentation et conclure
+
+**Synthèse produite :**
+
+⏵ La segmentation ne trouve pas de groupes : consigner et conclure
 
 ## 3. Travail accompli
 
@@ -1024,7 +1080,7 @@ Dis « go » et je lance la campagne — ou dis-moi si tu veux d'abord un critè
 - **T1** Compiler llama.cpp amont avec gcc-15
 - **T1** Extraire les erreurs de nvcc
 - **T1** Inspecter la déclaration rsqrt de glibc
-- … et 161 autres
+- … et 167 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1187,4 +1243,5 @@ Dis « go » et je lance la campagne — ou dis-moi si tu veux d'abord un critè
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-topologie-64-couches.md reports/topologie-64-couches-agrege.json reports/topologie
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY' p='docs/pilotage/en-cours.md'; s=open(p).read() i=s.index('- **A5 clos / A6 ouvert**'); j
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-topologie-64-couches.md reports/derives-27b.json docs/pilotage/en-cours.md journal
+- A6 — LA SEGMENTATION PAR SEUILS POSITIFS ET NÉGATIFS NE TROUVE PAS DE GROUPES (PARTAGE 0,78-0,95, NOYAU NÉGATIF 4 %, PAIRES OU CHAÎNES) : CHAQUE NEURONE A SON J
 
