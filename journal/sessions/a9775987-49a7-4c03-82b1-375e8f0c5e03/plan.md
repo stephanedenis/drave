@@ -12,12 +12,15 @@
   `reports/cout-api.json`, `docs/pilotage/plans-tarif.md`, `AGENTS.md` (règle 12),
   `docs/methode/ressources.md`, `docs/pilotage/en-cours.md`.
 - **Fichiers réservés** : les mêmes ; aucun autre mandat n'écrit.
-- **Heartbeat** : 2026-11-23 13:20 EST
-- **Prochaine action** : **session longue DSH** (compaction à 32 k), **profil local
-  persistant**, **routeur frontière**, **règle 11** (GPU0, préemption, allowlist).
+- **Heartbeat** : 2026-11-23 15:15 EST
+- **Prochaine action** : **le test Windows** (`install.ps1`, `dsh-local.ps1`, Copilot) et la
+  **règle ufw** LAN ; puis la **session longue**, le **routeur**, la **préemption**.
 - **État** : actif
 - **Fait — clôture** : les cinq mandats ouverts sont clos (`d916d591`) ; S, Pensée, D et les deux
   hubs ont leur preuve ; il ne reste que des décisions humaines (J4, `auto`, T132/T133).
+- **Fait — Windows** : le TUI MIT (Node/Ink, `pwsh` natif) + le profil `local-win` +
+  l'installateur/launcher ; le serveur LAN `0.0.0.0` + clé (`/v1/chat` 401/200) ; le test
+  Windows reste.
 - **Fait — politique** : la **règle 11** autorise l'agent local (GPU0, priorité basse) ; le
   garde-fou est **allowlisté** (principal laissé, second tué) ; le profil `local` est écrit ;
   la préemption est `serve.sh stop`.

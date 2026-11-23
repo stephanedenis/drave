@@ -3711,3 +3711,95 @@ The command keeps running in the background. You will be notified when it finish
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/journal_auto.py >/dev/null 2>&1; git add journal/ && git commit -m \"JOURNAL — LE 23/11 RÉGÉNÉRÉ APRÈS LE RODAGE DU NATIF (11,8 M, −39,4 %, 51 MIN DE CAMPAGNE)\" 2>&1 | tail -2; python3 tools/verifie_journal.py 2>&1 | t … [56 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-183]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-183", "timeout_ms": 120000, "wait": true}`
+
+  ```
+16 files changed, 247 insertions(+), 32 deletions(-)
+ create mode 100644 journal/sessions/session-a5b9161a-4920-4dfc-9a9e-5dcef422bceb/rapport.md
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && wc -l < work/portes/passe-1123-1445/registre.txt; awk '$2 != 0' work/portes/passe-1123-1445/registre.txt; tail -1 work/portes/passe-1123-1445.log; date; git log --oneline -4", "description": "Final status check"}`
+
+  ```
+34
+  porte-horloge          ✅                          26 s    ✅ borne atteinte : arrêt EXPLICITE (code 5) et AUCUNE perplexité rendue
+lun 23 nov 2026 15:10:27 EST
+dc50f6db JOURNAL — LE 23/11 RÉGÉNÉRÉ APRÈS LE RODAGE DU NATIF (11,8 M, −39,4 %, 51 MIN DE CAMPAGNE)
+d07d5d39 RODAGE — LE 11,8 M REPRODUIT LE −39,4 % DU BANC (656 CONTRE 1 082 BITS/LISTE, 17 S LES 100 PAS) : LA CAMPAGNE DE NUIT TIENT EN 51 MINUTES, LE DISPOSITIF EST VALIDÉ À L'ÉCHELLE
+fef6742b JOURNAL — LE 23/11 : LE TOURNAMENT « TARIF ÉCONOMIQUE » CONSIGNE LE COÛT DES LISTES SUR LES VRAIS NATIFS (0,571 B/POIDS, ZÉRO HUB) ET LE NÉGATIF DE VITESSE (CSR ×0,5 LE DENSE), AVEC LA FILE DU NATIF EN NEUF LIGNES
+e58032e9 LISTES — SUR LES VRAIS NATIFS, LE COÛT NE DÉPEND QUE DE LA DENSITÉ (0,571 B/POIDS À 10 %, ZÉRO HUB) ; ET LE FORMAT NE GAGNE QUE LES OCTETS (CSR ×0,5 LE DENSE)
+  ```
+
+- **bash** `{"command": "which at atd 2>/dev/null; systemctl is-active atd 2>/dev/null; echo \"---\"; which crontab", "description": "Check scheduling tools"}`
+
+  ```
+inactive
+---
+/usr/bin/crontab
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan de la fenêtre économique : deux mesures neuves, deux scripts de nuit, la file du natif
+
+## Ce que la fenêtre a produit (mesuré, pas supposé)
+
+**1. Le prix d'un FFN natif en listes** ([fiche](reports/rapport-listes-modele-natif.md)) — sur les **deux vrais** `drave-n0` (11,8 M, W = 2 304 et 73,4 M, W = 5 120) :
+
+| densité | 11,8 M | 73,4 M | vs ternaire dense |
+|---|---:|---:|---:|
+| 10 % | **0,571 b/poids** | **0,571** | ×3,50 |
+| 20 % | 0,927 | 0,927 | ×2,16 |
+| 40 % | 1,399 | 1,399 | ×1,43 |
+
+Le coût ne dépend **que de la densité** (même chiffre au millième sur deux largeurs) — et les deux modèles ont **zéro hub** : le 0,571 est le plancher du régime « découvrir ».
+**Le fichier, lui, ne gagne que ×4,4** (11,8 M) et ×4,8 (73,4 M) : le FFN devient ×56 plus petit, mais les 10 Mo de tenseurs non-FFN en f32 deviennent le poste dominant. À 8 bits pour le dense : **×15 à ×16**.
+
+**2. Le négatif de vitesse** — à 10 % de densité, un GEMV CSR est **deux fois plus lent** que le dense BLAS (scipy ×0,51, torch ×0,49) ; le dense est borné par la bande passante (91 Go/s). Un noyau dédié pourrait gagner ×3 : **c'est un problème de noyau, pas d'information**. Le format gagne des octets, pas du temps — pour l'instant.
+
+**3. Le rodage à l'échelle** — le script de nuit tourne sur la config 11,8 M : **−39,4 %** de support (656 contre 1 082 bits/liste), **17 s les 100 pas**, donc **≈ 51 min** pour la campagne complète : le dispositif est validé.
+
+## Le natif : ce qui peut être fait
+
+| # | item | ce qui manque | coût | critère |
+|---|---|---|---|---|
+| 1 | **11,8 M en listes imposées** | rien — `tools/nuit-natif-listes.sh` | ~51 min GPU | bpb contre dense à pas égaux |
+| 2 | **le même à 34 M** | `--dim 296` | 1 nuit | le gain tient-il à l'échelle ? |
+| 3 | **quantifier le dense non-FFN (8 bits)** | un quantificateur + PPL | 1 nuit | le fichier : ×4,4 → ×15 |
+| 4 | **la consigne courte (N4)** | `tools/sft_natif.py`, 4 consignes tenues à l'écart | 1 nuit | 0/4 → ? |
+| 5 | **la porte propre de N2 (écart 0,29)** | un run au corpus épinglé, `--compteur-suite` | 1 nuit | l'écart au plancher |
+| 6 | **la mémoire (R2.1)** | le tampon gelé en entrée de bloc | 1 nuit | le **+0,879** lu est-il utilisé ? |
+| 7 | **R1.1 — l'état de section à 1 000 o** | un schéma hiérarchique | 1–2 j + nuit | PPL stable, pas un point isolé |
+| 8 | **la sortie précoce réglée** | le seuil par l'amplitude, pas par la longueur | 1 j | −24 % de temps pour < 1,6 point |
+| — | *N5 (50–100 M)* | le verdict de R11 | gelé | — |
+
+## Le moteur : ce qui peut être fait
+
+| # | item | ce qui manque | coût | ce que ça rend |
+|---|---|---|---|---|
+| 1 | **`liste-h` dans DRVM** | format + décodeur numpy + **refus explicite** du moteur Rust | 1 j | le mécanisme entre dans le format ; parité de logits |
+| 2 | **le noyau creux** (2:4, tuilage, GPU) | un banc GEMV contre BLAS | 1 j | la vitesse : ×0,5 aujourd'hui, ×3 possible |
+| 3 | **A6 à bits égaux** | le codec comme instrument (le rapport A6 l'exigeait) | 1 j | magnitude/structuré/topologique enfin comparables |
+| 4 | **A2.6** | lire les clusters, trancher la tête | 1 j (opt-in) | la règle des experts complète |
+| 5 | **A8.3b2** | le mode de lot | ½ j | le lot ≥ 2 assumé ou réduit |
+| 6 | **l'extraction des tenseurs DRVM** | le chemin numpy/Rust (natif-plan § 4) | 1 j | le conteneur utilisable sans torch |
+| — | A5.4 (FPGA), A3.4 (Colab), A6.2 (MoE) | ressource nommée | bloqué | — |
+
+## L'ordre que je recommande, et la nuit
+
+1. **le 11,8 M en listes** (décide si le format vaut pour N) → `PAS=3000 bash tools/nuit-natif-listes.sh --preempte`
+2. **la courbe du banc** (W = 2 048, 5/10/25 %) → `bash tools/nuit-listes.sh`
+3. puis, au jour : **le dense à 8 bits**, **`liste-h`**, **le noyau creux**.
+
+## État
+
+Trois commits (`e58032e9`, `d07d5d39`, `dc50f6db`) + la file dans [`natif-plan.md` § 6](docs/pilotage/natif-plan.md) ; T0 **3 998/4 000** ; revue de documentation verte ; la passe des portes tourne encore : **34/92, 0 rouge** (`work/portes/passe-1123-1445/registre.txt`), les deux dépassements de budget T1 sont antérieurs.
+

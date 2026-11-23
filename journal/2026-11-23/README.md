@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**16 commits** · **4 session(s)** · **7 thème(s)**
+**17 commits** · **4 session(s)** · **7 thème(s)**
 
 ## Thèmes du jour
 
@@ -14,7 +14,7 @@
 | distribue | 3 | [distribue.md](distribue.md) |
 | docs | 1 | [docs.md](docs.md) |
 | memoire | 1 | [memoire.md](memoire.md) |
-| mesures | 3 | [mesures.md](mesures.md) |
+| mesures | 4 | [mesures.md](mesures.md) |
 | modele | 3 | [modele.md](modele.md) |
 | moteur | 3 | [moteur.md](moteur.md) |
 | outils | 2 | [outils.md](outils.md) |
@@ -25,7 +25,7 @@
 |---|---|---|---|---|
 | `12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6` | Combien font 17 × 23 | 2026-11-23 11:35 | 0.0 h | [rapport](../sessions/12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6/rapport.md) · [digest](../sessions/12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6/digest.md) |
 | `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` | Optimisation Drave natif par adressage Huffman | 2026-11-23 13:17 | 1.9 h | [rapport](../sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/rapport.md) · [digest](../sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/digest.md) |
-| `a9775987-49a7-4c03-82b1-375e8f0c5e03` | Clôturer les sessions du workspace | 2026-11-22 09:31 | 29.6 h | [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md) |
+| `a9775987-49a7-4c03-82b1-375e8f0c5e03` | Clôturer les sessions du workspace | 2026-11-22 09:31 | 29.8 h | [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md) |
 | `be8f61ed-3c24-4e20-9373-1cb30f8605f6` | Ternary-Bonsai-2-27B comme candidat pour Drave | 2026-11-22 09:43 | 27.6 h | [rapport](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md) · [digest](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md) |
 
 ## Tous les commits (heure réelle)
@@ -48,6 +48,7 @@
 | 14:56 | `e58032e9` | LISTES — SUR LES VRAIS NATIFS, LE COÛT NE DÉPEND QUE DE LA DENSITÉ (0,571 B/POIDS À 10 %, ZÉRO HUB) ; ET LE FORMAT NE GAGNE QUE LES OCTETS (CSR ×0,5 LE DENSE) |
 | 14:59 | `fef6742b` | JOURNAL — LE 23/11 : LE TOURNAMENT « TARIF ÉCONOMIQUE » CONSIGNE LE COÛT DES LISTES SUR LES VRAIS NATIFS (0,571 B/POIDS, ZÉRO HUB) ET LE NÉGATIF DE VITESSE (CSR ×0,5 LE DENSE), AVEC LA FILE DU NATIF EN NEUF LIGNES |
 | 15:05 | `d07d5d39` | RODAGE — LE 11,8 M REPRODUIT LE −39,4 % DU BANC (656 CONTRE 1 082 BITS/LISTE, 17 S LES 100 PAS) : LA CAMPAGNE DE NUIT TIENT EN 51 MINUTES, LE DISPOSITIF EST VALIDÉ À L'ÉCHELLE |
+| 15:07 | `dc50f6db` | JOURNAL — LE 23/11 RÉGÉNÉRÉ APRÈS LE RODAGE DU NATIF (11,8 M, −39,4 %, 51 MIN DE CAMPAGNE) |
 
 ## Le récit de la journée (écrit à la main)
 
@@ -128,4 +129,14 @@ Testé : le principal reste, un 0.6B sur 8001 meurt. La règle 11 dit désormais
 d'abord, l'agent local en priorité basse » ; `serve.sh stop` est la préemption manuelle. Le profil
 `~/.dsh/profiles/local` est écrit (copie de `dsh-tui` + l'overlay) : agent principal local,
 sous-agent `deepseek-flash`. Restent la session longue, le routeur et la préemption automatique.
+### Le client Windows (15 h 00 → 15 h 20)
+
+Le serveur est passé en `0.0.0.0:8000` avec la clé `hauru-local` : `/v1/chat/completions` rend
+**401** sans clé et **200** avec, depuis `192.168.1.101` ; `/v1/models` et `/health` restent
+publics. Le TUI `@deepseek-harness-tui/dsh-tui` 0.14.0 est **MIT** ; le DSH de base active
+`pwsh` sur Windows. Le profil `local-win`, l'installateur `install.ps1`, le launcher
+`dsh-local.ps1` et le snippet Copilot sont prêts ; le firewall LAN et le premier lancement
+Windows restent à faire. Fiche :
+[rapport-agent-local-windows](../../reports/rapport-agent-local-windows.md),
+[windows](../../tools/windows/README.md).
 <!-- /notes -->

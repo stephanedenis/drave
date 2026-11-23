@@ -53,8 +53,8 @@ en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejo
 
 11. **GPU : Drave d'abord, l'agent local en priorité basse.** Un `llama.cpp` **désigné** peut
     servir l'**agent** ; un run lourd de Drave le **préempte** (`serve.sh stop`). Les
-    **professeurs** restent à l'API. Garde-fous : `hauru-gpu-guard` (allowlist),
-    `porte-ressources`. → [`ressources.md`](docs/methode/ressources.md)
+    **professeurs** restent à l'API ; **réseau local seulement** (clé + firewall).
+    Garde-fous : `hauru-gpu-guard` (allowlist), `porte-ressources`. → [`ressources.md`](docs/methode/ressources.md)
 
 12. **Deux usages de DeepSeek, deux coûts** : **DSH (l'agent)** est un client API, **au plein
     tarif la nuit** ; le **professeur** (`tools/llm/`) l'autre. **Remisée 11:30 → 19:30** :

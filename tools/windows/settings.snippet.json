@@ -1,0 +1,14 @@
+{
+  "github.copilot.llm-gateway.serverUrl": "http://192.168.1.101:8000",
+  "github.copilot.llm-gateway.apiKey": "hauru-local",
+  "github.copilot.llm-gateway.modelContextWindows": {
+    "qwen3-30b-a3b": 32768
+  },
+  "github.copilot.llm-gateway.defaultMaxTokens": 32768,
+  "github.copilot.llm-gateway.defaultMaxOutputTokens": 4096,
+  "github.copilot.llm-gateway.enableToolCalling": true,
+  "github.copilot.llm-gateway.parallelToolCalling": false,
+  "github.copilot.llm-gateway.agentTemperature": 0.2,
+  "github.copilot.llm-gateway.requestTimeout": 600000,
+  "github.copilot.llm-gateway.enableImageInput": false
+}

@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-23, 15 h 55 HNE (listes : Huffman ×2,10 ; préfixe imposé −38 % ; rodage 11,8 M −39,4 %)**
+**Mis à jour : 2026-11-23, 15 h 15 HNE (l'agent local : 5/5, 3,2× ; client Windows)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 
@@ -24,13 +24,13 @@
 - **Fait** : **1 005×** — **149,03 $** DSH contre **0,148 $** professeur ; **60 %** au plein tarif ; **56 %** en lecture de cache ; borne haute **169,41 $** ; **règle 12** et **cycle de préparation** ; **5/5** mandats clos (`d916d591`) ; [fiche](../../reports/rapport-cout-deux-usages.md), [JSON](../../reports/cout-api.json).
 - **Ce qu'elle fait** : les **deux usages** et les leviers : **−44,67 $** en déplaçant le plein, **−41,9 $** (projection) par un contexte court, la nuit à scripts.
 - **Ce que font les autres** : N (le palier 1) ; B13 et R0.7 attendent **J4** et la décision `auto`.
-- **Prochaine action** : **session longue DSH** (compaction à 32 k), **routeur frontière**, **préemption automatique** (claim GPU → `serve.sh stop`).
+- **Prochaine action** : **test Windows** et **règle ufw** LAN ; puis **session longue**, **routeur**, **préemption**.
 - **Bloquants** : aucun ; la remise du week-end est à confirmer (borne **169,41 $**).
 - **Journal** : [la session](../../journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/).
 
 ### Session `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` — Listes, l'adressage des poids *(actif)*
 
-- **Id** : `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` — [`digest`](../../journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/digest.md).
+- **Id** : `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` — [`plan.md`](../../journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/plan.md).
 - **Rôle** : **Listes** — quel code d'adresses pour un poids, après A5/A6. **Plan** : A5 et N.
 - **Ambition** : un codec mesuré en bits exacts. **Stratégie** : le codec, puis le banc, puis la nuit.
 - **Objectif final** : la liste la moins chère à qualité égale, et le code qui la lit.
@@ -42,7 +42,7 @@
 
 ## Ce qui est en cours
 
-- **Coût et agent local** : **149,03 $** DSH contre **0,148 $** professeur (**1 005×**) ; **Qwen3-30B-A3B local** : **5/5** outils, **0,42 s** contre **1,34 s** (**3,2×**), **0 $** ; **règle 11** : agent local GPU0, allowlist testée ; [coût](../../reports/rapport-cout-deux-usages.md), [local](../../reports/rapport-agent-local-qwen3.md).
+- **Coût et agent local** : **149,03 $** DSH contre **0,148 $** professeur (**1 005×**) ; **Qwen3-30B-A3B local** : **5/5** outils, **0,42 s** contre **1,34 s** (**3,2×**), **0 $** ; **règle 11** : agent local GPU0, allowlist testée ; **Windows** : client `local-win` (TUI MIT, `pwsh`), LAN clé ; [coût](../../reports/rapport-cout-deux-usages.md), [local](../../reports/rapport-agent-local-qwen3.md), [windows](../../reports/rapport-agent-local-windows.md).
 - **N2 — 100 M mesuré · corpus épinglé** : greedy **0,882** vs **0,884** (34 M), répétition **6** vs **9** ([banc](../../reports/rapport-banc-generation-100m.md)) ; **val épinglé 4,6792** contre **4,0139** (**+16,57 %**) — [pin](../../reports/rapport-corpus-epingle.md), [val](../../reports/rapport-natif-val-deux-decoupages.md).
 - **L — le bloc langue** : contrat ; frontière script 1,0 / langue 0,137/0,9687 ; fusion réparée **0,9309/0,8226/0,8784/0,9954**.
 - **R0.7 / W2–W3 — le tagger** : 402 **0,9198 → 0,9643**, H50 **0,6842 → 0,8607** ; défaut hors ligne **0 socket** ; **lot 612** : POS **0,9572** contre **0,8625** (**+9,47**), **0 refus**, **0,01869 $** — [W2](../../reports/rapport-tagger-h50.md), [lot](../../reports/rapport-tagger-612.md).
@@ -61,7 +61,7 @@
 |---|---|---|
 | portes | **92** (dont `porte-codec-listes` le 23/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **843** / **1162** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **844** / **1162** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **132** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **240** / **15** (14 terminés, 1 ouvert) | `python3 tools/audit_sessions.py` |
@@ -91,8 +91,8 @@ externes** et la **prochaine action**.
 **B** : B13 (gold neuronal) ; B10.3. **Panini** : 26 signatures V14, calibration 42/44. **L** : la pragmatique, r353.
 **D** : la diversité — **11 livres** Wikisource (8,76 Mo) ; Gutenberg 503 ; étendre.
 **Sessions** : **5/5** mandats ouverts clos le 22/11, **0** abandonné ([fiche](../../reports/rapport-cloture-sessions.md)).
-**Coût** : le **plein** de l'agent (**89,35 $**) — déplacer le travail lourd en remisée, sessions courtes, nuit à scripts ; la remise du week-end à confirmer (**169,41 $** si fausse).
-**Agent local** : session longue, routeur frontière, préemption automatique ; le profil `local` et la règle 11 sont faits.
+**Coût** : le **plein** de l'agent (**89,35 $**) — travail lourd en remisée, sessions courtes, nuit à scripts ; remise du week-end à confirmer (**169,41 $**).
+**Agent local** : test Windows + ufw, session longue, routeur, préemption ; profil et règle 11 faits.
 
 ## Les questions ouvertes
 

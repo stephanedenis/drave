@@ -7,14 +7,14 @@
 | Identifiant | `a9775987-49a7-4c03-82b1-375e8f0c5e03` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:31 |
-| Durée | 29.6 h |
+| Durée | 29.8 h |
 | Tours | 18 |
-| Messages | 337 |
-| Appels d'outils | 381 |
-| Fichiers touchés | 19 |
-| Commandes | 304 |
+| Messages | 355 |
+| Appels d'outils | 403 |
+| Fichiers touchés | 25 |
+| Commandes | 319 |
 | Sous-agents | 0 |
-| Commits | 7 |
+| Commits | 8 |
 | Compactages de contexte | 1 |
 
 ## 1. Ce qui a été demandé
@@ -935,7 +935,7 @@ C'est ~30 min, et ça profite aussi à ton VS Code Windows.
 
 ### Tour 18 — go
 
-*10 appels d'outils.* Actions notables :
+*32 appels d'outils.* Actions notables :
 
 - bash — Inspect local profile and tool plugin ids
 - bash — Find bash/pwsh entries in dsh-base bundle
@@ -947,10 +947,15 @@ C'est ~30 min, et ça profite aussi à ton VS Code Windows.
 - bash — Wait for server and test auth on LAN
 - bash — Test whether API key protects inference
 - bash — Test LAN chat auth and DSH local with key
+- bash — Create Windows profile from local overlay
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/windows/install.ps1`
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/windows/dsh-local.ps1`
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/windows/settings.snippet.json`
+- … et 18 autres
 
 **Synthèse produite :**
 
-⏵ La clé protège bien l'inférence (401/200). Je teste depuis l'IP LAN et avec DSH local.
+⏵ Attente du commit (hook d'archivage, session concurrente incluse)
 
 ## 3. Travail accompli
 
@@ -977,6 +982,12 @@ C'est ~30 min, et ça profite aussi à ton VS Code Windows.
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/agent-local/check.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-agent-local-qwen3.md` | 1 | 0 |
 | `/home/stephane/.local/bin/hauru-gpu-guard` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/windows/install.ps1` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/windows/dsh-local.ps1` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/windows/settings.snippet.json` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/windows/README.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-agent-local-windows.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/plan.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -1020,7 +1031,7 @@ C'est ~30 min, et ça profite aussi à ton VS Code Windows.
 - **T1** Inspect en-cours format without long session
 - **T1** Read results protocol
 - **T1** Read continuity intro and filing rules
-- … et 264 autres
+- … et 279 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1163,4 +1174,5 @@ C'est ~30 min, et ça profite aussi à ton VS Code Windows.
 - AGENT LOCAL — QWEN3-30B-A3B PILOTE DSH : 5/5 OUTILS COMME LA FRONTIÈRE, 0,42 S CONTRE 1,34 S (3,2×), 52-60 T/S, 32 K SANS TRONCATURE ; LE SOUS-AGENT EST APPELÉ"
 - RÈGLE 11 — L'AGENT LOCAL ENTRE DANS LA POLITIQUE : GPU0 EN PRIORITÉ BASSE, PRÉEMPTION (serve.sh stop), ALLOWLIST DU GARDE-FOU TESTÉE (PRINCIPAL LAISSÉ, SECOND T
 - ÉTAT — HEARTBEAT À 13 H 20 ; LA POLITIQUE EST COMMITÉE (RÈGLE 11, GARDE-FOU ALLOWLISTÉ, PROFIL local), LA PRÉEMPTION EST serve.sh stop"
+- AGENT LOCAL — LE CLIENT WINDOWS EST PRÊT : TUI MIT (NODE/INK, PWSH NATIF), PROFIL local-win, INSTALLATEUR/LAUNCHER POWERSHELL, SERVEUR LAN 0.0.0.0 + CLÉ (CHAT 4
 

@@ -9,10 +9,10 @@
 | Début | 2026-11-23 13:17 |
 | Durée | 1.9 h |
 | Tours | 2 |
-| Messages | 197 |
-| Appels d'outils | 215 |
+| Messages | 200 |
+| Appels d'outils | 217 |
 | Fichiers touchés | 9 |
-| Commandes | 183 |
+| Commandes | 185 |
 | Sous-agents | 0 |
 | Commits | 6 |
 | Compactages de contexte | 0 |
@@ -81,7 +81,7 @@
 
 ### Tour 2 — on est sur le tarif économique, profites-en pour voir tout ce qui peut être fait pour le modèle natif et le moteur drave
 
-*50 appels d'outils.* Actions notables :
+*52 appels d'outils.* Actions notables :
 
 - bash — Check gate pass status
 - bash — Inventory native checkpoints and DRVMs
@@ -97,11 +97,43 @@
 - bash — Check plan doc and 73M progress
 - bash — Check DRVM validation of dtype/quant
 - bash — Wait for 73M measurement
-- … et 33 autres
+- … et 35 autres
 
 **Synthèse produite :**
 
-⏵ Inventaire de ce qui est faisable pour le natif et le moteur, puis préparation
+⏵ Bilan de la fenêtre économique : deux mesures neuves, deux scripts de nuit, la file du natif
+
+\## Ce que la fenêtre a produit (mesuré, pas supposé)
+
+**1. Le prix d'un FFN natif en listes** ([fiche](reports/rapport-listes-modele-natif.md)) — sur les **deux vrais** `drave-n0` (11,8 M, W = 2 304 et 73,4 M, W = 5 120) :
+
+| densité | 11,8 M | 73,4 M | vs ternaire dense |
+|---|---:|---:|---:|
+| 10 % | **0,571 b/poids** | **0,571** | ×3,50 |
+| 20 % | 0,927 | 0,927 | ×2,16 |
+| 40 % | 1,399 | 1,399 | ×1,43 |
+
+Le coût ne dépend **que de la densité** (même chiffre au millième sur deux largeurs) — et les deux modèles ont **zéro hub** : le 0,571 est le plancher du régime « découvrir ».
+**Le fichier, lui, ne gagne que ×4,4** (11,8 M) et ×4,8 (73,4 M) : le FFN devient ×56 plus petit, mais les 10 Mo de tenseurs non-FFN en f32 deviennent le poste dominant. À 8 bits pour le dense : **×15 à ×16**.
+
+**2. Le négatif de vitesse** — à 10 % de densité, un GEMV CSR est **deux fois plus lent** que le dense BLAS (scipy ×0,51, torch ×0,49) ; le dense est borné par la bande passante (91 Go/s). Un noyau dédié pourrait gagner ×3 : **c'est un problème de noyau, pas d'information**. Le format gagne des octets, pas du temps — pour l'instant.
+
+**3. Le rodage à l'échelle** — le script de nuit tourne sur la config 11,8 M : **−39,4 %** de support (656 contre 1 082 bits/liste), **17 s les 100 pas**, donc **≈ 51 min** pour la campagne complète : le dispositif est validé.
+
+\## Le natif : ce qui peut être fait
+
+| # | item | ce qui manque | coût | critère |
+|---|---|---|---|---|
+| 1 | **11,8 M en listes imposées** | rien — `tools/nuit-natif-listes.sh` | ~51 min GPU | bpb contre dense à pas égaux |
+| 2 | **le même à 34 M** | `--dim 296` | 1 nuit | le gain tient-il à l'échelle ? |
+| 3 | **quantifier le dense non-FFN (8 bits)** | un quantificateur + PPL | 1 nuit | le fichier : ×4,4 → ×15 |
+| 4 | **la consigne courte (N4)** | `tools/sft_natif.py`, 4 consignes tenues à l'écart | 1 nuit | 0/4 → ? |
+| 5 | **la porte propre de N2 (écart 0,29)** | un run au corpus épinglé, `--compteur-suite` | 1 nuit | l'écart au plancher |
+| 6 | **la mémoire (R2.1)** | le tampon gelé en entrée de bloc | 1 nuit | le **+0,879** lu est-il utilisé ? |
+| 7 | **R1.1 — l'état de section à 1 000 o** | un schéma hiérarchique | 1–2 j + nuit | PPL stable, pas un point isolé |
+| 8 | **la sortie précoce réglée** | le seuil par l'amplitude, pas par la longueur | 1 j | −24 % de temps pour < 1,6 point |
+| — | *N5 (50–100 M)* | le verdict 
+… [1582 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -161,7 +193,7 @@
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 143 autres
+- … et 145 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -258,6 +290,10 @@
 - **T2** `[still running after 60000ms; moved to background job bash-172]`
 - **T2** `[still running after 60000ms; moved to background job bash-182]`
 - **T2** `[still running after 60000ms; moved to background job bash-183]`
+- **T2** `dc50f6db JOURNAL — LE 23/11 RÉGÉNÉRÉ APRÈS LE RODAGE DU NATIF (11,8 M, −39,4 %, 51 MIN DE CAMPAGNE)`
+- **T2** `d07d5d39 RODAGE — LE 11,8 M REPRODUIT LE −39,4 % DU BANC (656 CONTRE 1 082 BITS/LISTE, 17 S LES 100 PAS) : LA CAMPAGNE DE NUIT TIENT EN 51 MINUTES, LE DISPOSITIF EST VALIDÉ À L'ÉCHELLE`
+- **T2** `fef6742b JOURNAL — LE 23/11 : LE TOURNAMENT « TARIF ÉCONOMIQUE » CONSIGNE LE COÛT DES LISTES SUR LES VRAIS NATIFS (0,571 B/POIDS, ZÉRO HUB) ET LE NÉGATIF DE VITESSE (CSR ×0,5 LE DENSE), AVEC LA FILE D`
+- **T2** `e58032e9 LISTES — SUR LES VRAIS NATIFS, LE COÛT NE DÉPEND QUE DE LA DENSITÉ (0,571 B/POIDS À 10 %, ZÉRO HUB) ; ET LE FORMAT NE GAGNE QUE LES OCTETS (CSR ×0,5 LE DENSE)`
 
 ## 5. Erreurs rencontrées
 

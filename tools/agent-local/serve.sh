@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 # serve.sh — lance le serveur local de l'agent (llama.cpp build-cuda, SM 7.5).
 #
-# Usage : work/agent-local/serve.sh [qwen3|bonsai|gpt-oss] [port]
+# Usage : tools/agent-local/serve.sh [qwen3|bonsai|gpt-oss|stop] [port]
+#
+#   HOST=0.0.0.0           exposé sur le réseau local (défaut : 127.0.0.1)
+#   HAURU_LOCAL_KEY=...    clé d'API exigée par le serveur (défaut : aucune)
 #   qwen3    Qwen3-30B-A3B Q4_K_M   deux GPU, tensor (NVLink), 32 k
 #   bonsai   Ternary-Bonsai 27B     un GPU, 16 k
 #   gpt-oss  gpt-oss-120b MXFP4     experts en RAM, EAGLE3, 32 k
@@ -13,6 +16,8 @@ MODELS="$HOME/FastNVMe/models"
 LLAMA="$HOME/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server"
 CHOIX="${1:-qwen3}"
 PORT="${2:-8000}"
+HOST="${HOST:-127.0.0.1}"
+KEY="${HAURU_LOCAL_KEY:-}"
 
 [ -x "$LLAMA" ] || { echo "binaire absent : $LLAMA" >&2; exit 2; }
 
@@ -55,6 +60,8 @@ esac
 
 [ -f "$M" ] || { echo "modèle absent : $M" >&2; exit 2; }
 
-echo "serveur : $(basename "$M") sur 127.0.0.1:$PORT (alias $ALIAS)"
+echo "serveur : $(basename "$M") sur $HOST:$PORT (alias $ALIAS)"
+AUTH=()
+[ -n "$KEY" ] && AUTH=(--api-key "$KEY")
 exec "${CMD[@]}" -m "$M" "${ARGS[@]}" \
-  --alias "$ALIAS" --host 127.0.0.1 --port "$PORT" --jinja --no-webui
+  --alias "$ALIAS" --host "$HOST" --port "$PORT" "${AUTH[@]}" --jinja --no-webui
