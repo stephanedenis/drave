@@ -1,0 +1,2 @@
+# Serveur d'agent local autorisé : un des modèles désignés, sur le port 8000.
+-m .*(qwen3-30b-a3b-Q4_K_M|Ternary-Bonsai-2-27B-Q2_0|gpt-oss-120b-MXFP4)\.gguf .*--port 8000

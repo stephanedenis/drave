@@ -7,14 +7,14 @@
 | Identifiant | `a9775987-49a7-4c03-82b1-375e8f0c5e03` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:31 |
-| Durée | 27.7 h |
+| Durée | 27.8 h |
 | Tours | 14 |
-| Messages | 283 |
-| Appels d'outils | 334 |
+| Messages | 297 |
+| Appels d'outils | 348 |
 | Fichiers touchés | 19 |
-| Commandes | 261 |
+| Commandes | 274 |
 | Sous-agents | 0 |
-| Commits | 5 |
+| Commits | 6 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -672,17 +672,27 @@ dsh headless --patch tools/agent-local/cordis.local.yml "Lis README.md et dis-mo
 
 ### Tour 14 — go
 
-*5 appels d'outils.* Actions notables :
+*19 appels d'outils.* Actions notables :
 
 - bash — Read GPU guard script and systemd units
 - read
 - bash — Backup the guard script
 - write `/home/stephane/.local/bin/hauru-gpu-guard`
 - bash — Test guard allowlist in dry run with second server
+- bash — Run guard for real and restart timer
+- bash — Inspect and clean the killed second server
+- bash — Harden kill and re-test guard control
+- bash — Fix guard, create local profile and validate config
+- bash — Inspect merged subagent entries
+- bash — Fix TUI subagent models and validate
+- bash — Add stop mode and version allowlist
+- bash — Amend AGENTS rule 11 and trim to budget
+- bash — Show the two budget violations
+- … et 5 autres
 
 **Synthèse produite :**
 
-⏵ Allowlist (modèle puis port) et test à blanc : le principal doit être laissé, le second arrêté.
+⏵ Attente du commit (hook d'archivage)
 
 ## 3. Travail accompli
 
@@ -752,7 +762,7 @@ dsh headless --patch tools/agent-local/cordis.local.yml "Lis README.md et dis-mo
 - **T1** Inspect en-cours format without long session
 - **T1** Read results protocol
 - **T1** Read continuity intro and filing rules
-- … et 221 autres
+- … et 234 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -893,4 +903,5 @@ dsh headless --patch tools/agent-local/cordis.local.yml "Lis README.md et dis-mo
 - DIRECTIVES — LA NUIT SE PRÉPARE EN REMISÉE ET S'EXÉCUTE EN LOCAL : LA RÈGLE 12, PLANS-TARIF ET CONTINUITÉ PORTENT LE CYCLE ; L'AGENT LANCE, VÉRIFIE, N'EXPLORE P
 - PASSE DE NUIT — 91 PORTES, 88 VERTES, 3 ROUGES : INDICE (829 S) ET MELANGE (107 S) STRUCTURELLES, SESSIONS TRANSIENTE (HEARTBEAT PÉRIMÉ DE 651 MIN) REJOUÉE VERT
 - AGENT LOCAL — QWEN3-30B-A3B PILOTE DSH : 5/5 OUTILS COMME LA FRONTIÈRE, 0,42 S CONTRE 1,34 S (3,2×), 52-60 T/S, 32 K SANS TRONCATURE ; LE SOUS-AGENT EST APPELÉ"
+- RÈGLE 11 — L'AGENT LOCAL ENTRE DANS LA POLITIQUE : GPU0 EN PRIORITÉ BASSE, PRÉEMPTION (serve.sh stop), ALLOWLIST DU GARDE-FOU TESTÉE (PRINCIPAL LAISSÉ, SECOND T
 

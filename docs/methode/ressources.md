@@ -92,15 +92,27 @@ très précieux**. Tu ne dois donc **jamais suspendre tous les travaux en attend
 - Ne t'arrête pas parce qu'une échéance est passée : *le temps imparti est un plancher, pas un plafond*
   ([`mission.md`](mission.md)).
 
-## Les GPU et les professeurs
+## Les GPU, l'agent local et les professeurs
 
-Les deux GPU sont **exclusivement réservés à Drave** et à ses tâches d'apprentissage. Les **professeurs**
-(annotation, distillation, corpus) passent par l'**API DeepSeek en ligne** — `tools/llm/enseignant.py`
-et `tools/llm/deepseek.py` ; la clé vient de `DEEPSEEK_API_KEY` ou `DEEPSEEK_KEY_FILE`. Sur Hauru,
-elle est dans **`~/.config/drave/deepseek.key`** (0600, jamais commité) : les commandes qui appellent
-le professeur passent `DEEPSEEK_KEY_FILE=/home/stephane/.config/drave/deepseek.key` (vérifié le
-03/11 : ping `OK`, `deepseek-flash`). Aucun serveur local (`llama-server`, `ollama`) ne doit tourner :
-`hauru-gpu-guard` (timer 30 s) les arrête, et `porte-ressources` échoue si l'un occupe un GPU.
+Les deux GPU sont **réservés à Drave en priorité** ; un **agent local** peut utiliser un GPU
+**dédié en priorité basse** : un run lourd le **préempte** (`serve.sh stop`) et DSH retombe sur l'API. Le serveur désigné
+est `llama-server` sur `127.0.0.1:8000` (alias `qwen3-30b-a3b`, `bonsai-27b`, `gpt-oss-120b`),
+lancé par [`serve.sh`](../../tools/agent-local/serve.sh). Le garde-fou
+`hauru-gpu-guard` lit `~/.config/drave/gpu-guard.allow` (copie :
+[`gpu-guard.allow`](../../tools/agent-local/gpu-guard.allow)) : il **laisse** ce serveur et
+**arrête** les autres.
+
+**La porte de qualité** : le banc de 5 outils
+([`banc.py`](../../tools/agent-local/banc.py)) compare le local et `deepseek-flash`
+([fiche](../../reports/rapport-agent-local-qwen3.md)) ; le profil `local` est écrit ; la **session
+longue** et le **routeur frontière** restent à valider.
+
+Les **professeurs** (annotation, distillation, corpus) passent par l'**API DeepSeek en ligne** —
+`tools/llm/enseignant.py` et `tools/llm/deepseek.py` ; la clé vient de `DEEPSEEK_API_KEY` ou
+`DEEPSEEK_KEY_FILE`. Sur Hauru, elle est dans **`~/.config/drave/deepseek.key`** (0600, jamais
+commité) : les commandes qui appellent le professeur passent
+`DEEPSEEK_KEY_FILE=/home/stephane/.config/drave/deepseek.key` (`deepseek-flash`). Aucun **autre** serveur local ne doit tourner : `hauru-gpu-guard` les arrête, et
+`porte-ressources` échoue si l'un occupe un GPU.
 
 ## Ce qui reste à l'humain
 

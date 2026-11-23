@@ -7306,3 +7306,210 @@ en-cours · 1568 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/theorie/deux-entropies.md docs/README.md docs/pilotage/roadmap.md docs/pilotage/en-cours.md journal/2026-11-22/moteur.md && git commit -q -F - <<'MSG' && git log --oneline -1\nTHÉORIE — LES DEUX ENTROPIES : L'ENTROPIE AL … [1503 caractères tronqués]`
+
+  ```
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-216]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-216", "timeout_ms": 240000, "wait": true}`
+
+  ```
+8c137d90 THÉORIE — LES DEUX ENTROPIES : L'ENTROPIE ALIGNÉE (SUPPORT, BLOCS, ADRESSES) EST UN ARTEFACT DE LA SYMÉTRIE DE PERMUTATION, DE L'INIT ET DE LA BASE ; L'ENTROPIE SPECTRALE EST LA FONCTION, FORCÉE PAR LA DONNÉE — LES QUATRE PROGRAMMES SONT RÉAJUSTÉS
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan : la théorie écrite et les chantiers réajustés
+
+## Le document
+
+**[`docs/theorie/deux-entropies.md`](../../docs/theorie/deux-entropies.md)** — la théorie, sans tableaux de chiffres (ils restent dans les fiches, liées en § 10), en dix sections :
+
+- **la symétrie de permutation** : permuter les neurones laisse la fonction identique, donc l'ordre n'a **jamais eu de raison d'être appris** — ce n'est pas une propriété manquante, c'est une symétrie ;
+- **l'initialisation et la décroissance** : le prior gaussien d'entropie maximale, et la redondance de la paramétrisation (10× en bits par poids pour quelques pour cent de qualité) ;
+- **la rotation du format** : le blanchiment délibéré, qui fait lire la platitude du fichier ternaire comme un fait du format, pas du modèle ;
+- **le spectre** : invariant, proche du bruit — la fonction utilise beaucoup de directions (superposition), et c'est la donnée qui le force ;
+- **les trois régimes** : *exploiter* (coût nul), *imposer* (coût de qualité à mesurer), *chercher* (mesuré nul, clos) ;
+- **les cinq erreurs interdites** et **ce qui pourrait renverser la conclusion** (un modèle entraîné avec une pénalité de localité, une architecture à base fixe, une mesure d'activation).
+
+La formule à retenir : **l'entropie alignée est le prix de la liberté de base ; l'entropie spectrale est le prix de la donnée.**
+
+## L'ajustement des chantiers
+
+Nouvelle section de la [roadmap](../../docs/pilotage/roadmap.md) : « Ce que les deux entropies changent ».
+
+| programme | ce qui change concrètement |
+|---|---|
+| **A — le moteur** | plus de recherche d'ordre dans les poids. Le levier est le **choix de représentation** et la **géométrie réelle** : hubs en préfixe dense, profil de colonnes préservé et replié dans l'activation, **plans de bits** comme précision progressive (un bouton par couche, pas par événement), ordonnancement **group-aware** seulement (−13 % sur les masques), et la **parcimonie d'activation** comme vrai levier d'activité. Placement : partition par **lignes** gratuite, par colonnes non. |
+| **N — le natif** | c'est lui qui hérite du plus gros changement : **la structure s'impose dès l'init** (pénalité de localité, quantification structurée entraînée) et la distillation vise un **élève structuré** — plus de compression après coup. La thèse devient : *la structure s'impose, elle ne se découvre pas*. |
+| **B — l'intelligence** | l'étage se construit sur la **géométrie sans coordonnées** (Gram, similarités), et les groupes viennent des **activations**, jamais de la topologie des poids. |
+| **R — le lecteur** | troncature et sortie précoce pilotées par l'**amplitude d'activation**, pas par la longueur des listes de poids ; le miroir entrée/sortie reste la règle. |
+
+## Ce que le dossier laisse derrière lui
+
+Le chantier A5 est **clos** : sept mesures indépendantes disent la même chose, et elles sont maintenant expliquées par une cause (la symétrie), pas seulement constatées. A6 a produit sa carte topologique, sa modularité, sa Pareto de dérivés et sa segmentation — tout cela devient un **arsenal de méthodes** pour le programme N, où la structure sera créée et non cherchée.
+
+La seule mesure qui manque à ce dossier reste la même depuis le début : **l'activation** (densité, co-utilisation, features). C'est elle qui dirait si la structure dynamique existe là où la géométrie statique est plate — et c'est la prochaine expérience naturelle, maintenant que le GPU est disponible.
+
+État vert (`verifie_en_cours`, `revue_documentation`), dépôt propre, commit `8c137d90`.
+
+
+## Tour 28
+
+### 👤 Utilisateur
+
+exit
+
+### 👤 Utilisateur
+
+<system-reminder>
+Updated instructions from: AGENTS.md
+
+This file changed after it was loaded. Use the following content instead of the previously loaded instructions from this file.
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants.** Dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; ne pas les recopier ici.
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. Le détail n'est pas ici : il est dans [`docs/methode/`](docs/methode/)
+> (tableau § 3). L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+> [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+
+## 1. La vision (l'essentiel)
+
+**Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. Construire le moteur et modèle optimisé qui rend cette structure observable, décomposable, répartissable et rejouable permet d'atteindre de nouveaux sommets. L'approche par **bus d'événements** rend chaque bloc fonctionnel optimisable, comparable et substituable (neuronal là où l'intuition aide, computationnel là où la fiabilité prime).
+
+Né du besoin de faire tourner des modèles **de types différents** sur des machines **limitées**, de les
+**combiner**, de les **décomposer** en couches et grappes exécutables par du matériel divers, voire **distribué
+en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejouer** des événements.
+
+
+## 2. Les règles non négociables
+
+1. **Rangement** : `docs/` = état, vision, concepts ; `reports/` =
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat dans
+   `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+   rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R…). *Sans contrôle négatif, ce n'est pas un
+   résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; le registre est dans `$JOURNAUX/registre.txt` et le verdict se lit par `awk '$2 != 0'` — **jamais** par les marqueurs ni à travers un tube. Rouges
+   tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   [`docs/methode/portes.md`](docs/methode/portes.md)
+4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
+   `tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. La surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
+6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
+   la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
+7. **La roadmap** ([`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md)) : chaque chantier a une **prochaine action** ; l'ordre est la **valeur** et les **dépendances**, jamais une date. Un chantier est **fini** quand il est
+   mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
+8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
+   — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+9. **Les illustrations sont des SVG.** Aucun **ASCII art**. Un schéma est un **`.svg`**
+   (direct ou généré par **docwatch** depuis `.mmd`/`.puml`) avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+   `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
+   → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. Les tâches
+    indépendantes : **sous-agents** (2–4), sans toucher `en-cours`/`roadmap`/`AGENTS` ; ils
+    rendent un **diff**. **État** : une session écrit `en-cours` à la fois ; aucun fait
+    sans sa ligne (hook `verifie_etat_a_jour.py`). Git : `git add` explicite. La clôture met `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **GPU : Drave d'abord, l'agent local en priorité basse.** Un `llama.cpp` **désigné** peut
+    servir l'**agent** ; un run lourd de Drave le **préempte** (`serve.sh stop`). Les
+    **professeurs** restent à l'API. Garde-fous : `hauru-gpu-guard` (allowlist),
+    `porte-ressources`. → [`ressources.md`](docs/methode/ressources.md)
+
+12. **Deux usages de DeepSeek, deux coûts** : **DSH (l'agent)** est un client API, **au plein
+    tarif la nuit** ; le **professeur** (`tools/llm/`) l'autre. **Remisée 11:30 → 19:30** :
+    les **tokens** — penser, écrire les scripts, **préparer la nuit** ; **pleine
+    19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
+    **l'agent au minimum** (lancer, vérifier, noter). **Deux files** ; pas de tâche
+    coûteuse en pleine. `tools/cout_api.py`. →
+    [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
+
+## 3. Routage : lire le document de sa tâche, pas les autres
+
+| si la tâche est… | lire |
+|---|---|
+| comprendre la **vision** (les flots, les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
+| la **roadmap** (A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la lecture rapide** et son backlog | [`docs/theorie/lecture-rapide.md`](docs/theorie/lecture-rapide.md) · [`docs/pilotage/backlog/index.md`](docs/pilotage/backlog/index.md) |
+| comprendre la mission et les priorités | [`docs/methode/mission.md`](docs/methode/mission.md) |
+| écrire un résultat (fiche, JSON, commit, journal) | [`docs/methode/resultats.md`](docs/methode/resultats.md) |
+| ranger un fichier, revue de documentation, synthèse | [`docs/methode/rangement.md`](docs/methode/rangement.md) |
+| **charger le contexte** | [`docs/methode/contexte.md`](docs/methode/contexte.md) |
+| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+| **rapporter à l'humain, un round** | [`docs/methode/relations-humaines.md`](docs/methode/relations-humaines.md) |
+| **dessiner un schéma** | [`docs/methode/illustrations.md`](docs/methode/illustrations.md) |
+| lancer ou lire les portes | [`docs/methode/portes.md`](docs/methode/portes.md) |
+| étudier Panini/Nipada, la généalogie | [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md) |
+| concevoir un test d'entrée/sortie, corriger | [`docs/methode/miroir.md`](docs/methode/miroir.md) |
+| planifier une campagne, le matériel | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+| **le protocole sémantique** (rejouer, convergence, sens → texte, raisonnement gelé) | [`docs/theorie/protocole-semantique.md`](docs/theorie/protocole-semantique.md) |
+| **l'état courant** (synthèse + chantiers + questions) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
+| le **vocabulaire** (couche vs étage, termes du dépôt) | [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md) |
+| **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
+| la carte de la documentation | [`docs/README.md`](docs/README.md) |
+
+> **Chargement facultatif.** Les documents de cette table, `en-cours`, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le fichier de tâche suffit. Charger « pour être
+> complet » coûte et périme.
+
+> **Le contexte est un budget.** Par défaut : `AGENTS.md` + `en-cours` + **un** document de tâche
+> ([`docs/methode/contexte.md`](docs/methode/contexte.md) ; vérifier `tools/taille_documents.py`).
+
+## 4. Le minimum avant de conclure
+
+- l'état est à jour dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) (synthèse, chantiers, questions en attente) ;
+- la **roadmap** est à jour : le chantier fini y est marqué, le suivant est désigné ;
+- la fiche est dans `reports/`, le récit dans `journal/`, le commit porte le chiffre ;
+- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+- la revue de documentation passe, et les liens résolvent.
+- le budget de contexte est vérifié : `python3 tools/taille_documents.py`.
+- l'état est court et reprenable : `tools/verifie_en_cours.py` ; journal : `tools/verifie_journal.py`.
+- les schémas sont des SVG valides et référencés : `tools/verifier_schemas.py`.
+
+</system-reminder>
+
+### 🤖 Assistant
+
+⏵ Clôture de la session
+
+Session terminée. Tout est commité et vert.
+
+## Ce que la session a laissé
+
+**Les fiches** (avec leurs JSON) : [localité des poids](../../reports/rapport-localite-poids-27b.md) · [indices sémantiques et deux axes](../../reports/rapport-indices-semantiques-27b.md) · [topologie des 64 couches](../../reports/rapport-topologie-64-couches.md) · [rapport final du ternaire](../../reports/rapport-final-bonsai-ternaire.md) · [segmentation](../../reports/segmentation-27b.json) et [dérivés](../../reports/derives-27b.json).
+
+**La théorie** : [les deux entropies](../../docs/theorie/deux-entropies.md) — l'entropie alignée est un artefact (symétrie de permutation, init, base), l'entropie spectrale est la fonction ; les quatre programmes A/B/N/R réajustés dans la roadmap.
+
+**Les outils** : `tools/safetensors_plages.py` (lecture par plages, aucun téléchargement de 55 Go) et `tools/hadamard.py` (dé-tournement validé à 5·10⁻⁷).
+
+**Les commits**, du premier au dernier : `e0870191` → `8c137d90` (16 commits sur le chantier), le dernier portant la théorie et le réajustement des programmes.
+
+**L'état** : `en-cours` à jour (10 puces, A5 clos / A6 ouvert), roadmap avec la nouvelle section, journal au fil des jours, `revue_documentation` et `verifie_en_cours` verts, dépôt propre.
+
+## La phrase à retenir
+
+> **L'entropie alignée est le prix de la liberté de base ; l'entropie spectrale est le prix de la donnée.** L'ordre des neurones n'a jamais été appris ; la structure s'impose, elle ne se découvre pas.
+
+## Reprise
+
+Deux points d'entrée, selon l'humeur du jour :
+
+1. **La mesure qui manque** : l'activation (densité, co-utilisation, features) — la seule où la structure dynamique peut exister là où la géométrie statique est plate, et le GPU est disponible pour ça.
+2. **Le programme N** : entraîner avec la structure imposée dès l'init (localité, quantification structurée), distillation vers un élève structuré — les méthodes mesurées (hubs, spans partagés, plans de bits, ordonnancement group-aware) y sont prêtes à servir.
+
+Le bloc-notes de travail (`/tmp/sft_cache`, `/tmp/topo_27b.json`, `/tmp/derives_27b.json`) survit jusqu'au prochain redémarrage ; les résultats importants sont, eux, dans le dépôt.
+

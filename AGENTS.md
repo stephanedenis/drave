@@ -20,7 +20,7 @@ en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejo
 ## 2. Les règles non négociables
 
 1. **Rangement** : `docs/` = état, vision, concepts ; `reports/` =
-   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat qui traîne dans
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat dans
    `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
 2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
    rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
@@ -51,17 +51,17 @@ en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejo
     sans sa ligne (hook `verifie_etat_a_jour.py`). Git : `git add` explicite. La clôture met `en-cours` à jour (≤ 2 000 mots).
     → [`docs/methode/continuite.md`](docs/methode/continuite.md)
 
-11. **Les GPU sont exclusivement réservés à Drave** ; les **professeurs** passent par l'**API
-    DeepSeek** (`tools/llm/enseignant.py`), jamais par un serveur local (`llama-server`,
-    `ollama`). Garde-fous : `hauru-gpu-guard` (timer 30 s), `porte-ressources` (contrôle GPU).
-    → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+11. **GPU : Drave d'abord, l'agent local en priorité basse.** Un `llama.cpp` **désigné** peut
+    servir l'**agent** ; un run lourd de Drave le **préempte** (`serve.sh stop`). Les
+    **professeurs** restent à l'API. Garde-fous : `hauru-gpu-guard` (allowlist),
+    `porte-ressources`. → [`ressources.md`](docs/methode/ressources.md)
 
 12. **Deux usages de DeepSeek, deux coûts** : **DSH (l'agent)** est un client API, **au plein
-    tarif la nuit** ; le **professeur** (`tools/llm/`) est l'autre. **Remisée 11:30 → 19:30** :
-    les **tokens** — penser, écrire les scripts, les lots, **la nuit se prépare** ; **pleine
+    tarif la nuit** ; le **professeur** (`tools/llm/`) l'autre. **Remisée 11:30 → 19:30** :
+    les **tokens** — penser, écrire les scripts, **préparer la nuit** ; **pleine
     19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
-    **l'agent au minimum** (lancer, vérifier, noter — pas explorer). **Deux files** ; une tâche
-    coûteuse ne commence pas en pleine. `tools/cout_api.py`. →
+    **l'agent au minimum** (lancer, vérifier, noter). **Deux files** ; pas de tâche
+    coûteuse en pleine. `tools/cout_api.py`. →
     [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
 
 ## 3. Routage : lire le document de sa tâche, pas les autres

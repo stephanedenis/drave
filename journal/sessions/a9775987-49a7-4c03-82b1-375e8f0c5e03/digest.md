@@ -7625,3 +7625,419 @@ OnUnitActiveSec=30s
 WantedBy=timers.target
   ```
 
+### 🤖 Assistant
+
+⏵ J'amende le garde-fou : allowlist du serveur désigné, mode dry-run pour le test, les autres tués.
+
+- **read** `{"file_path": "/home/stephane/.local/bin/hauru-gpu-guard"}`
+
+  ```
+<path>/home/stephane/.local/bin/hauru-gpu-guard</path>
+<type>file</type>
+<content>
+1: #!/bin/bash
+2: # hauru-gpu-guard — les GPU de Hauru sont exclusivement réservés à Drave.
+3: # Tout serveur local d'inférence (llama-server, ollama, llama-cpp) est arrêté.
+4: # Les tâches Drave (python tools/*, gpu-env, ref_logits) ne sont pas touchées.
+5: set -u
+6: LOG="${HAURU_GPU_LOG:-/tmp/hauru-gpu-guard.log}"
+7: pids="$(nvidia-smi --query-compute-apps=pid,process_name --format=csv,noheader 2>/dev/null)" || exit 0
+8: while IFS=, read -r pid name; do
+9:     [ -n "${pid:-}" ] || continue
+10:     pid="$(echo "$pid" | tr -d ' ')"; name="$(echo "$name" | tr -d ' ')"
+11:     case "$name" in
+12:         llama-server|ollama|llama-cpp)
+13:             kill "$pid" 2>/dev/null && echo "$(date -Is) arrêté $name (pid $pid)" >> "$LOG"
+14:             ;;
+15:     esac
+16: done <<< "$pids"
+
+(End of file - total 16 lines)
+</content>
+  ```
+
+- **bash** `{"command": "cp /home/stephane/.local/bin/hauru-gpu-guard /home/stephane/.local/bin/hauru-gpu-guard.bak-20261123 && echo backup ok; mkdir -p /home/stephane/.config/drave", "description": "Backup the guard script"}`
+
+  ```
+backup ok
+  ```
+
+- **write** `{"content": "#!/bin/bash\n# hauru-gpu-guard — les GPU de Hauru sont réservés à Drave en priorité.\n# Un serveur d'inférence local est arrêté SAUF le serveur d'agent désigné par\n# ~/.config/drave/gpu-guard.allow (port 8000 + modèle autorisé).\n# Les tâches Drave (python tools/*, gpu-env, ref_logits) … [1673 caractères tronqués]`
+
+  ```
+<path>/home/stephane/.local/bin/hauru-gpu-guard</path>
+<type>file</type>
+<content>
+Updated file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Allowlist (modèle puis port) et test à blanc : le principal doit être laissé, le second arrêté.
+
+- **bash** `{"command": "cat > /home/stephane/.config/drave/gpu-guard.allow <<'EOF'\n# Serveur d'agent local autorisé : un des modèles désignés, sur le port 8000.\n-m .*(qwen3-30b-a3b-Q4_K_M|Ternary-Bonsai-2-27B-Q2_0|gpt-oss-120b-MXFP4)\\.gguf .*--port 8000\nEOF\necho \"=== dry (principal)\"; HAURU_GPU_DRY=1 /h … [561 caractères tronqués]`
+
+  ```
+=== dry (principal)
+2026-11-23T13:12:16-05:00 laisserait /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server (pid 1077218)
+2026-11-23T13:12:16-05:00 laisserait /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server (pid 1077218)
+=== lancement du second (0.6B, port 8001)
+{"status":"ok"}
+=== dry (les deux)
+2026-11-23T13:12:25-05:00 laisserait /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server (pid 1077218)
+2026-11-23T13:12:25-05:00 arrêterait /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server (pid 1109286) : /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server -m /home/stephane/FastNVMe/models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf -ngl 99 -c 2048 --host 127.0.0.1 --port 8001 --no-webui 
+2026-11-23T13:12:25-05:00 laisserait /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server (pid 1077218)
+2026-11-23T13:12:25-05:00 arrêterait /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server (pid 1109286) : /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server -m /home/stephane/FastNVMe/models/qwen3-0.6b/Q
+… [75 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Test réel : le second serveur doit mourir, le principal survivre ; puis le timer reprend.
+
+- **bash** `{"command": "/home/stephane/.local/bin/hauru-gpu-guard; sleep 2; echo \"=== tiny 8001\"; curl -s -m 2 http://127.0.0.1:8001/health || echo \"mort\"; echo; echo \"=== principal 8000\"; curl -s -m 2 http://127.0.0.1:8000/health; echo; systemctl --user start hauru-gpu-guard.timer; sleep 35; echo \"===  … [284 caractères tronqués]`
+
+  ```
+=== tiny 8001
+mort
+
+=== principal 8000
+{"status":"ok"}
+=== apres timer
+active
+{"status":"ok"}
+1109286 /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server -m /home/stephane/FastNVMe/models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf -ngl 99 -c 2048 --host 127.0.0.1 --port 8001 --no-webui
+=== log
+2026-11-23T13:12:35-05:00 arrêté /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server (pid 1109286)
+2026-11-23T13:13:06-05:00 arrêté /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server (pid 1109286)
+2026-11-23T13:13:06-05:00 arrêté /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server (pid 1109286)
+  ```
+
+### 🤖 Assistant
+
+⏵ Le second est bien tué ; je vérifie le processus résiduel et le nettoyage.
+
+- **bash** `{"command": "ps -o pid,stat,etime,cmd -p 1109286 2>/dev/null | head -3; echo \"=== gpu apps\"; nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv,noheader; echo \"=== kill -9 si besoin\"; kill -9 1109286 2>/dev/null && echo \"kill -9 envoyé\" || echo \"déjà mort\"; sleep 1; ps … [175 caractères tronqués]`
+
+  ```
+PID STAT     ELAPSED CMD
+1109286 Ssl        01:05 /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server -m /home/stephane/FastNVMe/models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf -ngl 99 -c 2048 --host 127.0.0.1 --port 8001 --no-webui
+=== gpu apps
+1077218, /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server, 10728 MiB
+1109286, /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server, 130 MiB
+1077218, /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server, 10728 MiB
+1109286, /home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server, 130 MiB
+=== kill -9 si besoin
+kill -9 envoyé
+    PID STAT
+=== principal
+{"status":"ok"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Le SIGTERM ne suffit pas : j'ajoute SIGINT puis SIGKILL, et je re-teste le contrôle.
+
+- **bash** `{"command": "cd /home/stephane && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('/home/stephane/.local/bin/hauru-gpu-guard'); t=p.read_text()\nold1='''            else\n                kill \"$pid\" 2>/dev/null && echo \"$(date -Is) arrêté $name (pid $pid)\" >> \"$LOG\"\n            fi\n          … [1600 caractères tronqués]`
+
+  ```
+guard hardening ok
+tiny: {"status":"ok"}
+tiny apres: mort
+principal: {"status":"ok"}
+active
+[stderr]
+/home/stephane/.local/bin/hauru-gpu-guard: line 27: /proc/1110483/cmdline: No such file or directory
+  ```
+
+### 🤖 Assistant
+
+⏵ Garde-fou durci ; je crée le profil `local` persistant (copie de `dsh-tui` + overlay fusionné) et je le valide.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('/home/stephane/.local/bin/hauru-gpu-guard'); t=p.read_text()\nold='''            cmd=\"$(tr '\\\\0' ' ' < \"/proc/$pid/cmdline\" 2>/dev/null || true)\"'''\nnew='''            cmd=\"\" … [1361 caractères tronqués]`
+
+  ```
+guard proc ok
+yaml ok
+=== profil local
+fusion ok : ['permission', 'agent-default-model', 'llm-deepseek', 'llm-pi-ai', 'dsh-tui-subagent-model-selection-settings', 'subagent-model-selection-settings']
+=== dump-config
+- id: agent-default-model
+  name: '@deepseek-ai/dsh-agent-default-model'
+    provider: hauru-local
+    model: qwen3-30b-a3b
+      hauru-local:
+          Authorization: Bearer hauru-local
+          - id: qwen3-30b-a3b
+          Authorization: Bearer hauru-local
+      - id: deepseek-flash
+      - provider: hauru-local
+        model: deepseek-flash
+  ```
+
+### 🤖 Assistant
+
+⏵ Le profil fusionné a deux entrées de sous-agent : je corrige aussi l'entrée TUI (modèles autorisés).
+
+- **bash** `{"command": "grep -n -A14 \"subagent-model-selection-settings\" ~/.dsh/profiles/local/cordis.patch.yml | head -40", "description": "Inspect merged subagent entries"}`
+
+  ```
+59:- id: dsh-tui-subagent-model-selection-settings
+60-  name: '@deepseek-ai/dsh-tool-subagent/model-selection-settings'
+61-  config:
+62-    enabled: true
+63-    allowedModels:
+64-    - provider: hauru-local
+65-      model: codestral-22b-v0.1-q4_k_m.gguf
+66-    - provider: hauru-vision
+67-      model: Qwen2.5-VL-7B-Instruct-Q4_K_M.gguf
+68-    - provider: deepseek-official
+69-      model: deepseek-flash
+70:- id: subagent-model-selection-settings
+71-  config:
+72-    enabled: true
+73-    allowedModels:
+74-    - provider: hauru-local
+75-      model: qwen3-30b-a3b
+76-    - provider: hauru-local
+77-      model: gpt-oss-120b
+78-    - provider: deepseek-official
+79-      model: deepseek-flash
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de l'entrée sous-agent TUI et ajout de `serve.sh stop` (préemption manuelle)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport yaml, pathlib\np=pathlib.Path.home()/'.dsh/profiles/local/cordis.patch.yml'\ndata=yaml.safe_load(p.read_text())\nover=yaml.safe_load(pathlib.Path('tools/agent-local/cordis.local.yml').read_text())\nsub=[e for … [542 caractères tronqués]`
+
+  ```
+TUI subagent ok
+- id: dsh-tui-subagent-model-selection-settings
+  name: '@deepseek-ai/dsh-tool-subagent/model-selection-settings'
+  config:
+    enabled: true
+    allowedModels:
+    - provider: hauru-local
+      model: qwen3-30b-a3b
+    - provider: hauru-local
+      model: gpt-oss-120b
+    - provider: deepseek-official
+      model: deepseek-flash
+=== dump
+- id: dsh-tui-subagent-model-selection-settings
+  name: '@deepseek-ai/dsh-tool-subagent/model-selection-settings'
+  disabled: !!js |-
+    (() => {
+      const require = process.getBuiltinModule('node:module').createRequire(ctx.baseUrl)
+      try {
+        require.resolve('@deepseek-ai/dsh-tool-subagent/model-selection-settings')
+      } catch {
+        return true
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/agent-local/serve.sh'); t=p.read_text()\nold='''[ -x \"$LLAMA\" ] || { echo \"binaire absent : $LLAMA\" >&2; exit 2; }\n\nCMD=(\"$LLAMA\")'''\nnew='''[ -x \"$LLAMA\" ] || { echo … [610 caractères tronqués]`
+
+  ```
+serve stop ok
+# Serveur d'agent local autorisé : un des modèles désignés, sur le port 8000.
+-m .*(qwen3-30b-a3b-Q4_K_M|Ternary-Bonsai-2-27B-Q2_0|gpt-oss-120b-MXFP4)\.gguf .*--port 8000
+  ```
+
+### 🤖 Assistant
+
+⏵ La politique entre dans AGENTS (règle 11) et je resserre pour le budget.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('AGENTS.md'); t=p.read_text()\n# règle 1 : -2 mots\nt=t.replace(\"*Un résultat qui traîne dans\\n   `docs/` **déménage**.*\",\"*Un résultat dans\\n   `docs/` **déménage**.*\")\n# règle … [1613 caractères tronqués]`
+
+  ```
+AGENTS 1192
+  T0 max : 3960 mots (budget 4 000)
+  ❌ 2 violation(s) :
+  ```
+
+### 👤 Utilisateur
+
+<system-reminder>
+Updated instructions from: AGENTS.md
+
+This file changed after it was loaded. Use the following content instead of the previously loaded instructions from this file.
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants.** Dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; ne pas les recopier ici.
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. Le détail n'est pas ici : il est dans [`docs/methode/`](docs/methode/)
+> (tableau § 3). L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+> [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+
+## 1. La vision (l'essentiel)
+
+**Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. Construire le moteur et modèle optimisé qui rend cette structure observable, décomposable, répartissable et rejouable permet d'atteindre de nouveaux sommets. L'approche par **bus d'événements** rend chaque bloc fonctionnel optimisable, comparable et substituable (neuronal là où l'intuition aide, computationnel là où la fiabilité prime).
+
+Né du besoin de faire tourner des modèles **de types différents** sur des machines **limitées**, de les
+**combiner**, de les **décomposer** en couches et grappes exécutables par du matériel divers, voire **distribué
+en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejouer** des événements.
+
+
+## 2. Les règles non négociables
+
+1. **Rangement** : `docs/` = état, vision, concepts ; `reports/` =
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat dans
+   `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+   rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R…). *Sans contrôle négatif, ce n'est pas un
+   résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; le registre est dans `$JOURNAUX/registre.txt` et le verdict se lit par `awk '$2 != 0'` — **jamais** par les marqueurs ni à travers un tube. Rouges
+   tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   [`docs/methode/portes.md`](docs/methode/portes.md)
+4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
+   `tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. La surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
+6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
+   la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
+7. **La roadmap** ([`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md)) : chaque chantier a une **prochaine action** ; l'ordre est la **valeur** et les **dépendances**, jamais une date. Un chantier est **fini** quand il est
+   mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
+8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
+   — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+9. **Les illustrations sont des SVG.** Aucun **ASCII art**. Un schéma est un **`.svg`**
+   (direct ou généré par **docwatch** depuis `.mmd`/`.puml`) avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+   `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
+   → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. Les tâches
+    indépendantes : **sous-agents** (2–4), sans toucher `en-cours`/`roadmap`/`AGENTS` ; ils
+    rendent un **diff**. **État** : une session écrit `en-cours` à la fois ; aucun fait
+    sans sa ligne (hook `verifie_etat_a_jour.py`). Git : `git add` explicite. La clôture met `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **GPU : Drave d'abord, l'agent local en priorité basse.** Un `llama.cpp` **désigné** peut
+    servir l'**agent** ; un run lourd de Drave le **préempte** (`serve.sh stop`). Les
+    **professeurs** restent à l'API. Garde-fous : `hauru-gpu-guard` (allowlist),
+    `porte-ressources`. → [`ressources.md`](docs/methode/ressources.md)
+
+12. **Deux usages de DeepSeek, deux coûts** : **DSH (l'agent)** est un client API, **au plein
+    tarif la nuit** ; le **professeur** (`tools/llm/`) l'autre. **Remisée 11:30 → 19:30** :
+    les **tokens** — penser, écrire les scripts, **préparer la nuit** ; **pleine
+    19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
+    **l'agent au minimum** (lancer, vérifier, noter). **Deux files** ; pas de tâche
+    coûteuse en pleine. `tools/cout_api.py`. →
+    [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
+
+## 3. Routage : lire le document de sa tâche, pas les autres
+
+| si la tâche est… | lire |
+|---|---|
+| comprendre la **vision** (les flots, les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
+| la **roadmap** (A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la lecture rapide** et son backlog | [`docs/theorie/lecture-rapide.md`](docs/theorie/lecture-rapide.md) · [`docs/pilotage/backlog/index.md`](docs/pilotage/backlog/index.md) |
+| comprendre la mission et les priorités | [`docs/methode/mission.md`](docs/methode/mission.md) |
+| écrire un résultat (fiche, JSON, commit, journal) | [`docs/methode/resultats.md`](docs/methode/resultats.md) |
+| ranger un fichier, revue de documentation, synthèse | [`docs/methode/rangement.md`](docs/methode/rangement.md) |
+| **charger le contexte** | [`docs/methode/contexte.md`](docs/methode/contexte.md) |
+| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+| **rapporter à l'humain, un round** | [`docs/methode/relations-humaines.md`](docs/methode/relations-humaines.md) |
+| **dessiner un schéma** | [`docs/methode/illustrations.md`](docs/methode/illustrations.md) |
+| lancer ou lire les portes | [`docs/methode/portes.md`](docs/methode/portes.md) |
+| étudier Panini/Nipada, la généalogie | [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md) |
+| concevoir un test d'entrée/sortie, corriger | [`docs/methode/miroir.md`](docs/methode/miroir.md) |
+| planifier une campagne, le matériel | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+| **le protocole sémantique** (rejouer, convergence, sens → texte, raisonnement gelé) | [`docs/theorie/protocole-semantique.md`](docs/theorie/protocole-semantique.md) |
+| **l'état courant** (synthèse + chantiers + questions) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
+| le **vocabulaire** (couche vs étage, termes du dépôt) | [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md) |
+| **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
+| la carte de la documentation | [`docs/README.md`](docs/README.md) |
+
+> **Chargement facultatif.** Les documents de cette table, `en-cours`, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le fichier de tâche suffit. Charger « pour être
+> complet » coûte et périme.
+
+> **Le contexte est un budget.** Par défaut : `AGENTS.md` + `en-cours` + **un** document de tâche
+> ([`docs/methode/contexte.md`](docs/methode/contexte.md) ; vérifier `tools/taille_documents.py`).
+
+## 4. Le minimum avant de conclure
+
+- l'état est à jour dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) (synthèse, chantiers, questions en attente) ;
+- la **roadmap** est à jour : le chantier fini y est marqué, le suivant est désigné ;
+- la fiche est dans `reports/`, le récit dans `journal/`, le commit porte le chiffre ;
+- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+- la revue de documentation passe, et les liens résolvent.
+- le budget de contexte est vérifié : `python3 tools/taille_documents.py`.
+- l'état est court et reprenable : `tools/verifie_en_cours.py` ; journal : `tools/verifie_journal.py`.
+- les schémas sont des SVG valides et référencés : `tools/verifier_schemas.py`.
+
+</system-reminder>
+
+### 🤖 Assistant
+
+⏵ Deux violations sont apparues : je les identifie avant de continuer.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/taille_documents.py 2>&1 | grep -A6 \"violation\"", "description": "Show the two budget violations"}`
+
+  ```
+❌ 2 violation(s) :
+     · docs/README.md : 1022 mots > budget 1000 (T1)
+     · docs/pilotage/roadmap.md : 9275 mots > budget 9000 (T1)
+  ```
+
+### 🤖 Assistant
+
+⏵ La politique dans les docs : agent local GPU0, trois usages, garde-fou et préemption manuelle.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\n# ressources.md : la section GPU/agent local/professeurs\np=pathlib.Path('docs/methode/ressources.md'); t=p.read_text()\nold=\"\"\"## Les GPU et les professeurs\n\nLes deux GPU sont **exclusivement r … [7990 caractères tronqués]`
+
+  ```
+ressources ok
+plans-tarif ok
+  ❌ 4 violation(s) :
+     · docs/methode/ressources.md : 1250 mots > budget 1200 (T0)
+  ```
+
+### 🤖 Assistant
+
+⏵ `ressources.md` dépasse (1 250/1 200) : je le resserre de ~55 mots sans perdre la règle.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/methode/ressources.md'); t=p.read_text()\nt=t.replace(\"un run lourd (entraînement, mesure, passe) le **préempte** —\\n`tools/agent-local/serve.sh stop` avant le run — et DSH ret … [1995 caractères tronqués]`
+
+  ```
+ressources 1198
+  T0 max : 3960 mots (budget 4 000)
+  ❌ 2 violation(s) :
+  ```
+
+### 🤖 Assistant
+
+⏵ La fiche, l'état et le journal portent la politique ; je resserre et je valide.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\n# fiche : garde-fou, profil, contrôle, préemption, suite\np=pathlib.Path('reports/rapport-agent-local-qwen3.md'); t=p.read_text()\nold=\"\"\"- **Harnais** : `@deepseek-ai/dsh` **0.2.0-rc.2**, profil  … [4653 caractères tronqués]`
+
+  ```
+fiche/en-cours/journal ok
+  en-cours · 1581 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 841 fiche(s) · 1159 JSON · 132 doc(s) · 91 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit de la politique : règle 11, garde-fou allowlisté, profil `local` persistant.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add AGENTS.md docs/methode/ressources.md docs/pilotage/plans-tarif.md docs/pilotage/en-cours.md reports/rapport-agent-local-qwen3.md tools/agent-local/serve.sh tools/agent-local/gpu-guard.allow journal && git commit -m \"RÈGLE 11 … [1196 caractères tronqués]`
+
+  ```
+started background job bash-274
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit (hook d'archivage)
+
+- **job_output** `{"job_id": "bash-274", "timeout_ms": 900000, "wait": true}`

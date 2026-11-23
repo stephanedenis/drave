@@ -5,13 +5,14 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**8 commits** · **3 session(s)** · **4 thème(s)**
+**9 commits** · **4 session(s)** · **5 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | distribue | 3 | [distribue.md](distribue.md) |
+| docs | 1 | [docs.md](docs.md) |
 | memoire | 1 | [memoire.md](memoire.md) |
 | mesures | 2 | [mesures.md](mesures.md) |
 | outils | 2 | [outils.md](outils.md) |
@@ -21,8 +22,9 @@
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
 | `12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6` | Combien font 17 × 23 | 2026-11-23 11:35 | 0.0 h | [rapport](../sessions/12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6/rapport.md) · [digest](../sessions/12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6/digest.md) |
-| `a9775987-49a7-4c03-82b1-375e8f0c5e03` | Clôturer les sessions du workspace | 2026-11-22 09:31 | 27.7 h | [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md) |
-| `be8f61ed-3c24-4e20-9373-1cb30f8605f6` | Ternary-Bonsai-2-27B comme candidat pour Drave | 2026-11-22 09:43 | 27.5 h | [rapport](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md) · [digest](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md) |
+| `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` | — | 2026-11-23 13:17 | 0.0 h | [rapport](../sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/rapport.md) · [digest](../sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/digest.md) |
+| `a9775987-49a7-4c03-82b1-375e8f0c5e03` | Clôturer les sessions du workspace | 2026-11-22 09:31 | 27.8 h | [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md) |
+| `be8f61ed-3c24-4e20-9373-1cb30f8605f6` | Ternary-Bonsai-2-27B comme candidat pour Drave | 2026-11-22 09:43 | 27.6 h | [rapport](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md) · [digest](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -36,6 +38,7 @@
 | 10:50 | `625c7b89` | A6 — LA FRONTIÈRE DE PARETO DÉPARTAGE LES FAMILLES : AUX BUDGETS SERRÉS LES HUBS COÛTENT 3 972 BITS LÀ OÙ LA MAGNITUDE EN DEMANDE ≈ 5 700 (ERREUR 0,72) ; AUX BUDGETS LARGES LA MAGNITUDE EST SEULE ; LE CONSCIENT-DU-COÛT DOMINE LE STRUCTURÉ NAÏF PARTOUT |
 | 11:24 | `643f479c` | A6 — LA SEGMENTATION PAR SEUILS POSITIFS ET NÉGATIFS NE TROUVE PAS DE GROUPES (PARTAGE 0,78-0,95, NOYAU NÉGATIF 4 %, PAIRES OU CHAÎNES) : CHAQUE NEURONE A SON JEU DE CONNEXIONS PRIVÉ |
 | 11:43 | `b404eeaf` | AGENT LOCAL — QWEN3-30B-A3B PILOTE DSH : 5/5 OUTILS COMME LA FRONTIÈRE, 0,42 S CONTRE 1,34 S (3,2×), 52-60 T/S, 32 K SANS TRONCATURE ; LE SOUS-AGENT EST APPELÉ |
+| 13:10 | `8c137d90` | THÉORIE — LES DEUX ENTROPIES : L'ENTROPIE ALIGNÉE (SUPPORT, BLOCS, ADRESSES) EST UN ARTEFACT DE LA SYMÉTRIE DE PERMUTATION, DE L'INIT ET DE LA BASE ; L'ENTROPIE SPECTRALE EST LA FONCTION, FORCÉE PAR LA DONNÉE — LES QUATRE PROGRAMMES SONT RÉAJUSTÉS |
 
 ## Le récit de la journée (écrit à la main)
 
@@ -48,4 +51,12 @@ banc d'outils donne **5/5** comme `deepseek-flash`, à **0,42 s** contre **1,34 
 DSH fait **3 672 tokens**, **0 troncature** à 32 k. Le compteur sépare le local (**0 $**,
 53 208 tokens) de l'API. Fiche :
 [rapport-agent-local-qwen3](../../reports/rapport-agent-local-qwen3.md).
+### La règle 11 (13 h 10 → 13 h 35)
+
+Le garde-fou `hauru-gpu-guard` lit `~/.config/drave/gpu-guard.allow` : le serveur d'agent désigné
+(port 8000 + un des trois modèles) est **laissé**, les autres sont **tués** (SIGINT puis SIGKILL).
+Testé : le principal reste, un 0.6B sur 8001 meurt. La règle 11 dit désormais « GPU : Drave
+d'abord, l'agent local en priorité basse » ; `serve.sh stop` est la préemption manuelle. Le profil
+`~/.dsh/profiles/local` est écrit (copie de `dsh-tui` + l'overlay) : agent principal local,
+sous-agent `deepseek-flash`. Restent la session longue, le routeur et la préemption automatique.
 <!-- /notes -->

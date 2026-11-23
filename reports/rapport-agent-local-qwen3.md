@@ -19,7 +19,11 @@
   port **8000**. Chargement **13 s**, 4 slots, `n_ctx = 32768`.
 - **Harnais** : `@deepseek-ai/dsh` **0.2.0-rc.2**, profil `headless` + l'overlay
   [`cordis.local.yml`](../tools/agent-local/cordis.local.yml) (agent principal `hauru-local`,
-  frontière `deepseek-official` autorisée en sous-agent).
+  frontière `deepseek-official` autorisée en sous-agent) ; le profil **`local`** persistant
+  (`~/.dsh/profiles/local`) reprend le même overlay.
+- **Garde-fou** : `hauru-gpu-guard` lit `~/.config/drave/gpu-guard.allow` (copie
+  [`gpu-guard.allow`](../tools/agent-local/gpu-guard.allow)) ; le serveur désigné (port 8000 +
+  modèle) est **laissé**, les autres sont **arrêtés** (SIGINT puis SIGKILL).
 - **Banc** : 5 tâches d'outils (météo, lecture, grep, diff, calcul sans outil), température 0,
   même schéma d'outils OpenAI que le harnais ; `t/s` lus dans les timings du serveur.
 
@@ -57,6 +61,8 @@ Le **compteur** sépare désormais les deux : `cout_api.py` compte **5 messages 
 3. **Le calcul sans outil** : les deux modèles répondent 391 **sans** appel d'outil — le
    « pas d'outil » est un contrôle, pas un oubli.
 4. **L'alias** : `/v1/models` rend `qwen3-30b-a3b` ; c'est bien le modèle servi, pas un cache.
+5. **Le garde-fou** : le principal (Qwen3, port 8000) est **laissé**, un second (`qwen3-0.6b`,
+   port 8001) est **tué** — le contrôle de l'allowlist, en dry-run puis en réel.
 
 ## 4. Ce qui pourrait le rendre faux
 
@@ -67,8 +73,8 @@ Le **compteur** sépare désormais les deux : `cout_api.py` compte **5 messages 
 - **Le sous-agent** : le modèle local **appelle** `subagent`, mais n'a **pas** passé
   `provider: deepseek-official` ; l'enfant a pris le modèle par défaut. La frontière en
   sous-agent est **configurable**, pas encore **forcée**.
-- **Le garde-fou** : `hauru-gpu-guard` a été **arrêté** pour le test ; la politique (règle 11)
-  n'est pas encore amendée, et le serveur devrait être préempté par un run lourd de Drave.
+- **La préemption** : `serve.sh stop` est le geste ; un run lourd qui démarre sans l'arrêter
+  partagerait le GPU (non testé).
 - **L'énergie** : 10,7 Go par carte, deux GPU ; le coût local est du kWh (chauffage en
   novembre), pas des tokens — il n'est pas dans le compteur API.
 
@@ -82,10 +88,9 @@ forcer par le prompt ou un routeur.
 
 1. **Session longue** : un vrai cycle DSH (plusieurs outils, `en-cours`, commit) pour mesurer
    la compaction et la tenue à 32 k.
-2. **Profil `local` persistant** (copie de `headless`/`dsh-tui` + l'overlay) et **routeur** :
-   frontière forcée pour les tâches dures (plugin `local-router`), local pour le reste.
-3. **Règle 11** : agent local sur GPU0, préemption par les runs Drave, allowlist du garde-fou,
-   professeurs à l'API.
+2. **Routeur frontière** : forcer `deepseek-flash` pour les tâches dures (plugin
+   `local-router`), local pour le reste ; le profil `local` est écrit.
+3. **Préemption automatique** : arrêter le serveur sur un claim GPU (aujourd'hui `serve.sh stop`).
 4. **Énergie** : mesurer les kWh de la nuit locale, à côté du compteur API.
 
 ## 7. Rejouer

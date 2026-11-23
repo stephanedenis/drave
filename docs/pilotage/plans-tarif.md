@@ -1,28 +1,34 @@
-# Les plans de travail par fenêtre tarifaire — deux usages de l'API, et le local
+# Les plans de travail par fenêtre tarifaire — trois usages, et le local
 
 > **Le principe.** DeepSeek applique un **tarif réduit** pendant la fenêtre **UTC 16:30 → 00:30**
 > (la Chine 00:30 → 08:30), et un tarif plein le reste du temps. Pour le Canada (EST, UTC−5),
 > la fenêtre remisée tombe **11:30 → 19:30** — c'est-à-dire **l'après-midi de travail** ; la
 > fenêtre pleine couvre **19:30 → 11:30** (la nuit et le matin).
 >
-> **Deux usages, deux coûts.** **DSH (l'agent)** est un client DeepSeek : chaque tour est
-> facturé, et **la nuit au plein tarif** — le local ne rend pas l'agent gratuit. Le
-> **professeur** (`tools/llm/` : tagger, distillation, juges) est l'autre usage. Ils se mesurent
-> séparément (`tools/cout_api.py`) et s'optimisent séparément : l'agent par la **durée de
-> session** et la **fenêtre**, le professeur par le **lot** et le **cache**. La fiche
-> [`rapport-cout-deux-usages`](../../reports/rapport-cout-deux-usages.md) porte les chiffres.
+> **Trois usages, trois coûts.** L'**agent local** (`llama.cpp` sur un GPU dédié) ne paie pas de
+> tokens : il consomme le GPU et le kWh — c'est le mode de la nuit. L'**agent DSH**
+> (`deepseek-flash`) et le **professeur** (`tools/llm/` : tagger, distillation, juges) paient
+> l'API ; ils se mesurent séparément (`tools/cout_api.py`) et s'optimisent séparément : l'agent
+> par la **durée de session** et la **fenêtre**, le professeur par le **lot** et le **cache**.
+> Les fiches [`rapport-cout-deux-usages`](../../reports/rapport-cout-deux-usages.md) et
+> [`rapport-agent-local-qwen3`](../../reports/rapport-agent-local-qwen3.md) portent les chiffres.
 >
-> **La règle.** Le **travail lourd** — celui de l'agent comme celui du professeur — va dans la
-> fenêtre remisée ; la fenêtre pleine garde **le local** (GPU, tests, docs) **et l'agent au
-> minimum** (scripts, décisions courtes) ; deux files par chantier, et **la nuit n'est jamais
-> « zéro API » par convention**.
+> **La règle.** Le **travail API lourd** va dans la fenêtre remisée ; la fenêtre pleine garde
+> **le local** (GPU, tests, docs, agent local) **et l'agent DSH au minimum** (scripts, décisions
+> courtes) ; deux files par chantier, et **la nuit n'est jamais « zéro API » par convention**.
+>
+> | usage | qui | paie | fenêtre |
+> |---|---|---|---|
+> | **agent local** | `llama.cpp`, GPU0 | **kWh** | les deux, priorité basse |
+> | **agent DSH** | `deepseek-flash` | tokens | remisée de préférence |
+> | **professeur** | `tools/llm/` | tokens | remisée |
 
 ## 1. Les deux fenêtres (heure du Canada, EST)
 
 | fenêtre | heures (EST) | heures (Chine) | tarif | ce qu'on y fait |
 |---|---|---|---|---|
-| **remisée** | **11:30 → 19:30** | 00:30 → 08:30 | **−50 %** (chat) / **−75 %** (raisonneur) | **tout le travail lourd** : l'agent (DSH), le tagger, la distillation, les sorties de modèle |
-| **pleine** | **19:30 → 11:30** | 08:30 → 00:30 | plein | **le local** (GPU, bancs, tests, docs, portes) **et l'agent au minimum** : scripts, décisions courtes, pas d'exploration |
+| **remisée** | **11:30 → 19:30** | 00:30 → 08:30 | **−50 %** (chat) / **−75 %** (raisonneur) | **tout le travail API** : l'agent DSH, le tagger, la distillation, les sorties |
+| **pleine** | **19:30 → 11:30** | 08:30 → 00:30 | plein | **le local** : GPU/CPU, **agent local**, bancs, tests, docs ; l'agent DSH au minimum |
 
 **Les week-ends** : DeepSeek applique le tarif réduit **toute la journée** les samedis et dimanches
 (la mesure de la presse, à revérifier sur la page officielle). **La règle locale** : le samedi et
@@ -50,7 +56,7 @@ fenêtre, et c'est lui qu'on déplace ou qu'on raccourcit.
 | quand | ce qu'on fait | ce que ça coûte |
 |---|---|---|
 | **11:30 → 19:30** (remisée) | **penser et écrire** : le plan de la nuit, les scripts, les commandes exactes, les résultats attendus, le contrôle négatif, le budget, l'heure d'arrêt ; les lots API (tagger, distillation) | des tokens, **moitié prix** |
-| **19:30 → 11:30** (pleine) | **exécuter** : les runs GPU/CPU, les tests, l'OCR, les docs, par les scripts préparés ; l'agent **lance, vérifie, note** — il n'explore pas | le GPU/CPU local ; quelques tours d'agent |
+| **19:30 → 11:30** (pleine) | **exécuter** : les runs GPU/CPU, **l'agent local**, les tests, l'OCR, les docs, par les scripts préparés ; l'agent **lance, vérifie, note** — il n'explore pas | le GPU/CPU local ; quelques tours d'agent |
 | **11:30** (remisée) | **lire et décider** : les résultats de la nuit sont analysés au début de la remisée, pas à 08:00 | des tokens, moitié prix |
 
 **La préparation est le contrat de la nuit.** Avant 19:30, il faut :
@@ -83,9 +89,12 @@ vide, on prend la locale ; si la locale est vide, on prend l'API (mais seulement
 - Les **bancs** (génération, grammaticalité, PPL) : locaux.
 - Le **cache** du client DeepSeek (`data/deepseek/cache/`) : il évite de payer deux fois le même
   texte — un appel déjà fait en remisée reste gratuit en pleine.
-- Le **compteur** `tools/cout_api.py` : il sépare **DSH** (les traces de session) et le
-  **professeur** (les journaux `enseignant*.jsonl`), prix chaque tour à sa fenêtre, et sort le
-  coût par jour, par nuit et par session (`--seuil` pour une garde).
+- Le **compteur** `tools/cout_api.py` : il sépare **DSH**, le **professeur** et le **local**
+  (0 $), prix chaque tour API à sa fenêtre, et sort le coût par jour, par nuit et par session
+  (`--seuil` pour une garde).
+- L'**agent local** ([`tools/agent-local/`](../../tools/agent-local/)) : `serve.sh` (modèles,
+  `stop` pour la préemption), `banc.py`, `check.sh`, `cordis.local.yml` ; le garde-fou lit son
+  allowlist.
 
 ## 5. Les limites
 
@@ -99,6 +108,8 @@ vide, on prend la locale ; si la locale est vide, on prend l'API (mais seulement
   une nuit « locale » avec 2 000 messages d'agent n'est pas une nuit gratuite.
 - **La remise du week-end** est une règle du dépôt, à confirmer sur la page officielle ; sans
   elle, la facture de l'agent est plus haute (la fiche donne les deux bornes).
+- **L'agent local** ne paie pas de tokens mais consomme le GPU et le kWh (chauffage en hiver) ;
+  la préemption d'un run Drave est **manuelle** (`serve.sh stop`) pour l'instant.
 - **Une nuit non préparée paie le plein tarif** : l'agent qui cherche, teste et relance à 2 h du
   matin fait exactement ce que la préparation devait lui éviter. La checklist ci-dessus n'est pas
   une formalité, c'est le levier.

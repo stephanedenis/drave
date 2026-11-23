@@ -7,9 +7,9 @@
 | Identifiant | `be8f61ed-3c24-4e20-9373-1cb30f8605f6` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:43 |
-| Durée | 27.5 h |
-| Tours | 27 |
-| Messages | 319 |
+| Durée | 27.6 h |
+| Tours | 28 |
+| Messages | 323 |
 | Appels d'outils | 281 |
 | Fichiers touchés | 9 |
 | Commandes | 216 |
@@ -72,6 +72,8 @@
 **Tour 26** — l'entropie d'un modèle est elle justifiée par la réalité ou bien c'est plus un effet secondaire du mode d'apprentissage?
 
 **Tour 27** — documente-ça et ajuste ce que les différents chantiers de Drave peuvent tirer parti de ces conclusions et stratégies.
+
+**Tour 28** — exit
 
 ## 2. Déroulé, étape par étape
 
@@ -1250,7 +1252,64 @@ Le test décisif : **une structure imposée à l'entraînement peut-elle égaler
 
 **Synthèse produite :**
 
-⏵ Écrire la théorie et ajuster les chantiers
+⏵ Bilan : la théorie écrite et les chantiers réajustés
+
+\## Le document
+
+**[`docs/theorie/deux-entropies.md`](../../docs/theorie/deux-entropies.md)** — la théorie, sans tableaux de chiffres (ils restent dans les fiches, liées en § 10), en dix sections :
+
+- **la symétrie de permutation** : permuter les neurones laisse la fonction identique, donc l'ordre n'a **jamais eu de raison d'être appris** — ce n'est pas une propriété manquante, c'est une symétrie ;
+- **l'initialisation et la décroissance** : le prior gaussien d'entropie maximale, et la redondance de la paramétrisation (10× en bits par poids pour quelques pour cent de qualité) ;
+- **la rotation du format** : le blanchiment délibéré, qui fait lire la platitude du fichier ternaire comme un fait du format, pas du modèle ;
+- **le spectre** : invariant, proche du bruit — la fonction utilise beaucoup de directions (superposition), et c'est la donnée qui le force ;
+- **les trois régimes** : *exploiter* (coût nul), *imposer* (coût de qualité à mesurer), *chercher* (mesuré nul, clos) ;
+- **les cinq erreurs interdites** et **ce qui pourrait renverser la conclusion** (un modèle entraîné avec une pénalité de localité, une architecture à base fixe, une mesure d'activation).
+
+La formule à retenir : **l'entropie alignée est le prix de la liberté de base ; l'entropie spectrale est le prix de la donnée.**
+
+\## L'ajustement des chantiers
+
+Nouvelle section de la [roadmap](../../docs/pilotage/roadmap.md) : « Ce que les deux entropies changent ».
+
+| programme | ce qui change concrètement |
+|---|---|
+| **A — le moteur** | plus de recherche d'ordre dans les poids. Le levier est le **choix de représentation** et la **géométrie réelle** : hubs en préfixe dense, profil de colonnes préservé et replié dans l'activation, **plans de bits** comme précision progressive (un bouton par couche, pas par événement), ordonnancement **group-aware** seulement (−13 % sur les masques), et la **parcimonie d'activation** comme vrai levier d'activité. Placement : partition par **lignes** gratuite, par colonnes non. |
+| **N — le natif** | c'est lui qui hérite du plus gros changement : **la structure s'impose dès l'init** (pénalité de localité, quantification structurée entraînée) et la distillation vise un **élève structuré** — plus de compression après coup. La thèse devient : *la structure s'impose, elle ne se découvre pas*. |
+| **B — l'intelligence** | l'étage se construit sur la **géométrie sans coordonnées** (Gram, similarités), et les groupes 
+… [1052 caractères tronqués]
+
+### Tour 28 — exit
+
+**Synthèse produite :**
+
+⏵ Clôture de la session
+
+Session terminée. Tout est commité et vert.
+
+\## Ce que la session a laissé
+
+**Les fiches** (avec leurs JSON) : [localité des poids](../../reports/rapport-localite-poids-27b.md) · [indices sémantiques et deux axes](../../reports/rapport-indices-semantiques-27b.md) · [topologie des 64 couches](../../reports/rapport-topologie-64-couches.md) · [rapport final du ternaire](../../reports/rapport-final-bonsai-ternaire.md) · [segmentation](../../reports/segmentation-27b.json) et [dérivés](../../reports/derives-27b.json).
+
+**La théorie** : [les deux entropies](../../docs/theorie/deux-entropies.md) — l'entropie alignée est un artefact (symétrie de permutation, init, base), l'entropie spectrale est la fonction ; les quatre programmes A/B/N/R réajustés dans la roadmap.
+
+**Les outils** : `tools/safetensors_plages.py` (lecture par plages, aucun téléchargement de 55 Go) et `tools/hadamard.py` (dé-tournement validé à 5·10⁻⁷).
+
+**Les commits**, du premier au dernier : `e0870191` → `8c137d90` (16 commits sur le chantier), le dernier portant la théorie et le réajustement des programmes.
+
+**L'état** : `en-cours` à jour (10 puces, A5 clos / A6 ouvert), roadmap avec la nouvelle section, journal au fil des jours, `revue_documentation` et `verifie_en_cours` verts, dépôt propre.
+
+\## La phrase à retenir
+
+> **L'entropie alignée est le prix de la liberté de base ; l'entropie spectrale est le prix de la donnée.** L'ordre des neurones n'a jamais été appris ; la structure s'impose, elle ne se découvre pas.
+
+\## Reprise
+
+Deux points d'entrée, selon l'humeur du jour :
+
+1. **La mesure qui manque** : l'activation (densité, co-utilisation, features) — la seule où la structure dynamique peut exister là où la géométrie statique est plate, et le GPU est disponible pour ça.
+2. **Le programme N** : entraîner avec la structure imposée dès l'init (localité, quantification structurée), distillation vers un élève structuré — les méthodes mesurées (hubs, spans partagés, plans de bits, ordonnancement group-aware) y sont prêtes à servir.
+
+Le bloc-notes de travail (`/tmp/sft_cache`, `/tmp/topo_27b.json`, `/tmp/derives_27b.json`) survit jusqu'au prochain redémarrage ; les résultats importants sont, eux, dans le dépôt.
 
 ## 3. Travail accompli
 

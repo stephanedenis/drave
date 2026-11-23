@@ -16,6 +16,13 @@ PORT="${2:-8000}"
 
 [ -x "$LLAMA" ] || { echo "binaire absent : $LLAMA" >&2; exit 2; }
 
+# Préemption manuelle : arrêter le serveur local avant un run lourd de Drave.
+if [ "$CHOIX" = "stop" ]; then
+  if pkill -f "llama-server.*--port $PORT"; then echo "serveur local arrêté (port $PORT)"
+  else echo "aucun serveur local sur le port $PORT"; fi
+  exit 0
+fi
+
 CMD=("$LLAMA")
 case "$CHOIX" in
   qwen3)
