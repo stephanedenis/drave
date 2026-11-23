@@ -1,0 +1,121 @@
+# Topologie de connectivité des 64 couches — la structure se concentre à la fin
+
+> **En une ligne** : la concentration de la co-occurrence des connexions fortes (λ₁ projeté) **croît avec la
+> profondeur** (r = **+0,52**) et culmine aux couches **55-63** — la couche **63** est à **272,7** contre **125,5** au
+> minimum (couche 11). Les **hubs n'apparaissent que dans le dernier tiers** (9 à la couche 63, 12 à la 57), et les
+> projections d'attention sont plus structurées que celles du GDN (**150,5** contre **141,1**). Le FFN, lui, est
+> uniformément plat : c'est le **contrôle interne** de toute la campagne.
+
+Ligne de roadmap : **A6** (élagage) — première pièce statique du chantier.
+
+## 1. La question
+
+Étudier les modèles **profonds** en premier, et caractériser la **topologie de connectivité de chaque couche** :
+quelles entrées alimentent quelles sorties, avec quelle concentration, et comment cela évolue avec la profondeur —
+pour en déduire des représentations dérivées optimisables pour Drave.
+
+## 2. Le dispositif
+
+- **Modèle** : `Qwen/Qwen3.8-27B` **bf16 non quantifié**, lu par **plages HTTP** (4 096 lignes par matrice, 42 Mo par
+  matrice au lieu de 55,6 Go) — aucune exécution.
+- **Couverture** : **64 couches × 3 matrices** (la projection locale, le FFN `up_proj`, la projection de sortie), soit
+  **192 matrices** ; la couche de sortie `lm_head` traitée à part.
+- **Mesures par matrice** : les 51 afférences fortes de chaque sortie (top-51 par |w|), puis
+  (a) l'**entropie** et le **Gini** de la fréquence des dimensions d'entrée, (b) le nombre de **hubs** (> 15 % des
+  sorties), (c) la **présence maximale**, (d) le **CV des normes de colonnes**, (e) le **spectre projeté** de la
+  co-occurrence (128 dimensions, 6 valeurs propres).
+- **Contrôle interne** : le FFN `up_proj` de chaque couche, dont la topologie doit rester plate si l'instrument est sain.
+- **Machine** : CPU, 16 processus pour le fichier ternaire. Données : [agrégé](topologie-64-couches-agrege.json),
+  [brut bf16](topologie-64-couches-bf16.json), [brut ternaire](topologie-64-couches-ternaire.json).
+
+## 3. Ce qui est mesuré
+
+### 3.1 Un gradient de profondeur
+
+| tranche de couches | λ₁ moyen | hubs | présence max | CV des colonnes |
+|---|---:|---:|---:|---:|
+| 0-15 | 133,3 | 0 | 4,7 % | 0,049 |
+| 16-31 | 136,0 | 0 | 5,6 % | 0,059 |
+| 32-47 | 140,3 | 0,1 | 8,2 % | 0,070 |
+| 48-63 | 157,7 | 1,0 | 11,4 % | 0,080 |
+
+Les dix couches les plus structurées : **63** (272,7), **57** (226,1), **62** (210,1), **60** (172,7), **59** (166,7),
+**55** (164,6), **49** (157,1), **7** (150,7), **32** (150,3), **40** (149,8).
+Les dix moins structurées : 11, 13, 53, 3, 18, 4, 22, 19, 17, 2 — toutes sous 131.
+
+**Attention contre GDN** : λ₁ moyen **150,5** contre **141,1** ; et les outliers forts de la fin sont surtout des
+couches d'attention (55, 59, 63), avec deux GDN notables (57, 62).
+
+### 3.2 Par type de matrice
+
+| matrice | n | λ₁ moyen | λ₁ max |
+|---|---:|---:|---:|
+| `mlp.up_proj` (FFN) | 64 | **126,4** | 134,2 |
+| `linear_attn.out_proj` | 48 | 137,7 | 357,8 |
+| `linear_attn.in_proj_qkv` | 48 | 159,3 | 263,2 |
+| `self_attn.o_proj` | 16 | 161,9 | 429,0 |
+| `self_attn.q_proj` | 16 | 162,8 | 264,9 |
+
+Le FFN est **invariablement le plus plat** (126,4 ± 4) : c'est le contrôle interne, et il tient. Toute la structure
+est dans les projections, et surtout dans les **sorties** d'attention (`o_proj`, max 429 à la couche 63).
+
+### 3.3 Les hubs n'existent qu'à la fin
+
+Aucun hub avant la couche 15. Puis : 2 à la couche 15, 1 à la 47, 2 à la 55, **12 à la 57**, 6 à la 59, 9 à la 63 ;
+présence maximale jusqu'à **25,8 %** (couche 63, `q_proj`).
+
+### 3.4 Et le format ternaire détruit cette topologie
+
+Mêmes mesures sur le fichier `Ternary-Bonsai-2-27B` (240 tenseurs, 16 processus) :
+
+| | bf16 | ternaire |
+|---|---:|---:|
+| λ₁ moyen | 143,4 | 204,2 |
+| étendue | 115 → 429 | 169 → 438 |
+| corrélation entre les deux | **+0,42** | |
+| hubs (couche 63) | 9 | **0** |
+| hubs (couche 57) | 12 | **0** |
+
+La structure forte des dernières couches est **partiellement** conservée (couche 63 `o_proj` : 429 → 438) et
+**partiellement détruite** (couche 57 `out_proj` : 357,8 → 224,5 ; couche 63 `q_proj` : 264,9 → 197,9) ; les hubs
+disparaissent **partout**. La valeur plus haute du ternaire est en partie un **artefact d'échelle** (les échelles de
+groupe g128 favorisent certaines positions), à ne pas lire comme « plus de structure ».
+
+## 4. Contrôles négatifs
+
+1. **Le FFN** : 126,4 ± 4 sur les 64 couches, sans hub ni présence au-delà de 8,6 % — l'instrument ne fabrique pas de
+   structure là où il n'y en a pas.
+2. **La profondeur** : le gradient (r = +0,52) n'est pas une tendance imposée par le protocole — les couches 11, 13,
+   53 restent basses alors qu'elles sont tardives, et la couche 7 est haute alors qu'elle est précoce.
+3. **Le ternaire** : la comparaison isolée bf16/ternaire montre que la structure des hubs n'est pas une propriété
+   générique du modèle mais bien une propriété **du format d'origine**.
+
+## 5. Ce qui pourrait le rendre faux
+
+- **Le spectre projeté** est un proxy : 128 dimensions tirées au hasard, 6 valeurs propres ; une structure à plus
+  faible énergie pourrait échapper.
+- **L'échantillon** est de 4 096 lignes par matrice sur 5 120 à 17 408 : les hubs rares (présence < 2 %) sont mal
+  estimés.
+- **Le ternaire** mêle la structure des poids et celle des échelles : sa λ₁ n'est pas comparable directement.
+- **Un seul modèle** (64 couches, un seul entraînement) : le gradient de profondeur est une observation, pas une loi.
+- **Les mesures sont statiques** : aucune exécution, donc aucune PPL ; la fidélité des dérivés ne sera validée que
+  plus tard.
+
+## 6. Ce que ça donne pour les dérivés
+
+1. **Les couches 55-63 et les projections d'attention** concentrent la topologie : c'est là qu'un élagage
+   **topologique** (hubs préservés, communautés conservées) a une chance de battre la magnitude, et c'est là que le
+   format Drave doit **préserver** la structure au lieu de la blanchir.
+2. **Le FFN est plat** : la magnitude y suffit, et un traitement uniforme sur les 64 couches serait du gaspillage de
+   complexité.
+3. **La destruction par le ternaire est mesurée** : une quantification Drave qui garde les hubs et les profils de
+   colonnes est justifiée par un chiffre, pas par une intuition.
+
+## 7. Prochaines actions
+
+1. **Les mesures lourdes sur les 12 couches structurées** : modularité et communautés de la co-occurrence (partition
+   par k-moyennes dans la projection, modularité exacte sur la matrice creuse) — 16 processus, quelques minutes.
+2. **Les dérivés** : pour ces 12 couches, cinq familles d'élagage × trois densités, avec les quatre mesures statiques
+   (énergie retenue, erreur de reconstruction, coût en bits, fidélité des hubs) et la frontière de Pareto.
+3. **Le contrôle de coût** : à bits égaux, comparer magnitude et topologique — c'est la seule comparaison qui dise si
+   « donner du sens aux adresses » vaut quelque chose pour l'élagage.

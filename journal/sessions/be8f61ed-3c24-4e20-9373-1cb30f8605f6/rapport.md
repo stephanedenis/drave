@@ -7,14 +7,14 @@
 | Identifiant | `be8f61ed-3c24-4e20-9373-1cb30f8605f6` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:43 |
-| Durée | 22.4 h |
-| Tours | 16 |
-| Messages | 245 |
-| Appels d'outils | 233 |
-| Fichiers touchés | 7 |
-| Commandes | 181 |
+| Durée | 23.8 h |
+| Tours | 18 |
+| Messages | 263 |
+| Appels d'outils | 246 |
+| Fichiers touchés | 8 |
+| Commandes | 192 |
 | Sous-agents | 0 |
-| Commits | 12 |
+| Commits | 13 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -50,6 +50,10 @@
 **Tour 15** — Y a-t-il encore de l'intérêt à tenter d'étudier un modèle trinaire pour en réduire l'entropie inhérente aux conséquences de l'ensemencement aléatoire?
 
 **Tour 16** — ok, enregistre un rapport final de cette étude et on repart avec un grand modèle sans quantization pour étudier différents types d'élagages topologiques
+
+**Tour 17** — L'idée ici n'est pas d'exécuter les modèles, mais les étudier d'abord en mode statique et produire des dérivés optimisables pour l'architecture Drave
+
+**Tour 18** — On étudiera donc les modèles qui ont le plus grand nombre de couches en premier et on analysera couche par couche pour caractériser la topologie de connectivité de chaque couche
 
 ## 2. Déroulé, étape par étape
 
@@ -761,7 +765,101 @@ Le fichier est donc **au plancher d'entropie par construction**. On ne compresse
 
 **Synthèse produite :**
 
-⏵ Sauver les outils réutilisables dans le dépôt
+⏵ Bilan de clôture et préparation du chantier suivant
+
+Le rapport final est enregistré et le chantier est clos proprement.
+
+\## Ce qui est écrit
+
+**[Bonsai ternaire — rapport final](reports/rapport-final-bonsai-ternaire.md)** (commit `ad9906a0`), en onze sections : la question, le dispositif, le tableau des mesures, **ce qui est fermé** (quatre impasses), **ce qui reste ouvert** (trois lignes), **les quatre erreurs attrapées par les contrôles**, ce qui est réutilisable, le programme suivant, ce qui pourrait rendre le rapport faux, et les prochaines actions.
+
+Les deux fiches détaillées restent la référence des chiffres : [localité](reports/rapport-localite-poids-27b.md) et [indices sémantiques](reports/rapport-indices-semantiques-27b.md), avec leurs JSON. L'état, la roadmap (**A5 clos, A6 démarre**) et le journal sont à jour ; `verifie_en_cours` et `revue_documentation` verts.
+
+**Les outils sont sauvés dans le dépôt** (commit `97eab761`) : `tools/safetensors_plages.py` (lecture d'un tenseur par plage HTTP — le moyen de travailler un modèle de 55 Go sans le télécharger) et `tools/hadamard.py` (dé-tournement validé à 5·10⁻⁷), avec les conventions et les pièges en en-tête.
+
+\## Le chantier suivant : l'élagage topologique
+
+Le rapport pose le plan (§ 8) ; voici ce qu'il faut trancher avant de démarrer.
+
+**Le choix du modèle est une contrainte de faisabilité, pas de goût.** Un 27B **non quantifié** pèse 54 Go en bf16 : il ne tient **pas** dans les 31,8 Go des deux cartes, et le RAID n'a que **26 Go** libres. Trois options :
+
+| option | faisabilité | usage |
+|---|---|---|
+| **7-8B bf16** (16 Go) | tient sur une carte, itérations rapides | campagne d'élagage complète |
+| **14B bf16** (28 Go) | tient sur les deux cartes, à l'étroit | campagne + validation |
+| **27B bf16** | PPL sur CPU (~1 t/s) ou lecture par plages pour la structure seule | analyse, pas campagne |
+
+Ma recommandation : **8B ou 14B bf16 pour la campagne**, et le 27B bf16 gardé pour les analyses de structure par plages (l'infrastructure existe et ne coûte rien).
+
+**Les quatre élagages à comparer**, à densité égale :
+1. **magnitude** — la référence ;
+2. **structuré** — têtes, canaux, blocs alignés sur la granularité événementielle ;
+3. **support creux avec repousse** (type RigL) — l'état de l'art ;
+4. **topologique** — par les mesures de ce rapport : hubs afférents/efférents, communautés de listes, centralité spectrale, résistance effective.
+
+**Deux contrôles obligatoires** : l'élagage aléatoire à densit
+… [862 caractères tronqués]
+
+### Tour 17 — L'idée ici n'est pas d'exécuter les modèles, mais les étudier d'abord en mode statique et produire des dérivés optimisab … [29 caractères tronqués]
+
+**Synthèse produite :**
+
+Compris — et ça change le cadre utilement : **aucune exécution, aucune PPL, aucune contrainte de VRAM**. L'objet redevient le 27B bf16 **lu par plages** (aucun téléchargement des 55,6 Go), et le livrable est une **bibliothèque de représentations dérivées** que Drave pourra exécuter ensuite.
+
+\## Ce que « statique » permet de mesurer, et ce qu'il interdit
+
+Le mode statique donne quatre chiffres par matrice, sans forward :
+
+| mesure | définition |
+|---|---|
+| **énergie retenue** | part de `Σw²` conservée par le jeu gardé |
+| **erreur de reconstruction** | `‖W − Ŵ‖/‖W‖` après quantification du jeu gardé |
+| **coût de représentation** | bits du masque (entropie des écarts) + signes + échelles, par le modèle au plancher |
+| **fidélité structurelle** | hubs conservés, profil de colonnes préservé, recouvrement des listes |
+
+Ce qu'il interdit : la PPL. Le mode statique ne peut pas dire si un dérivé est *bon*, seulement s'il est **fidèle** et **compact**. C'est acceptable ici, parce que le chantier précédent a calibré la relation erreur ↔ qualité (à 40 % de densité, l'erreur du masque égale celle du ternaire dense) — et parce que le tri des candidats se fait sur une **frontière de Pareto**, pas sur un verdict.
+
+\## L'hypothèse qui rend le programme intéressant
+
+Le critère d'élagage classique est la magnitude. Mais dans Drave, le coût n'est pas le FLOP, c'est **le bit** — et le coût d'un poids dépend de **sa position** (un poids isolé coûte un écart plein, un poids voisin d'un autre coûte presque rien). D'où deux hypothèses testables statiquement :
+
+- **H1 — élagage conscient du coût** : à énergie retenue égale, un masque dont les positions sont **regroupées** (dans l'ordre par norme, celui qui atteint le plancher) coûte moins de bits qu'un masque de magnitude — ou garde plus d'énergie à bits égaux.
+- **H2 — topologie contre magnitude** : à bits égaux, un critère topologique (hubs préservés, communautés conservées, centralité spectrale) donne une erreur de reconstruction plus basse que la magnitude.
+
+C'est exactement « étudier en statique et produire des dérivés optimisables » : le critère d'élagage devient une décision de **format**, pas de calcul.
+
+\## Le catalogue à produire
+
+Pour chaque matrice du 27B (402 tenseurs ternaires, ~27 G de poids) et pour chaque famille × densité (20 %, 40 %, 60 %), un enregistrement JSON :
+
+| famille | critère |
+|---|---|
+| magnitude | les plus grands \|w\| par ligne |
+| structuré | têtes, canaux, blocs de 128 (la granularité Drave) |
+|
+… [1313 caractères tronqués]
+
+### Tour 18 — On étudiera donc les modèles qui ont le plus grand nombre de couches en premier et on analysera couche par couche pour c … [57 caractères tronqués]
+
+*13 appels d'outils.* Actions notables :
+
+- bash — Calibrer le profil topologique sur 4 couches
+- bash — Lancer la campagne topologique sur 64 couches
+- bash — Attendre la fin de la campagne
+- bash — Carte topologique des 64 couches
+- bash — Profil topologique du fichier ternaire en parallèle
+- bash — Déboguer le profil ternaire sur un tenseur
+- bash — Corriger et relancer le profil ternaire parallèle
+- bash — Comparer la topologie bf16 et ternaire
+- bash — Copier les JSON et produire l'agrégé
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-topologie-64-couches.md`
+- bash — Mettre l'état et le journal à jour
+- bash — Committer la carte topologique
+- job_output
+
+**Synthèse produite :**
+
+⏵ Écrire la fiche de la carte topologique et commiter
 
 ## 3. Travail accompli
 
@@ -776,6 +874,7 @@ Le fichier est donc **au plancher d'entropie par construction**. On ne compresse
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/indices-semantiques-27b.json` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-indices-semantiques-27b.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-final-bonsai-ternaire.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-topologie-64-couches.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -819,7 +918,7 @@ Le fichier est donc **au plancher d'entropie par construction**. On ne compresse
 - **T1** Compiler llama.cpp amont avec gcc-15
 - **T1** Extraire les erreurs de nvcc
 - **T1** Inspecter la déclaration rsqrt de glibc
-- … et 141 autres
+- … et 152 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -947,7 +1046,7 @@ Le fichier est donc **au plancher d'entropie par construction**. On ne compresse
 
 ## 5. Erreurs rencontrées
 
-20 sorties en erreur ou divergentes. Les premières :
+21 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : CMAKE_CUDA_FLAGS:STRING= CMAKE_CUDA_FLAGS_DEBUG:STRING=-g CMAKE_CUDA_FLAGS_MINSIZEREL:STRING=-O1 -DNDEBUG CMAKE_CUDA_FLAGS_RELEASE:STRING=-O3 -DNDEBUG CMAKE_CUDA_FLAGS_RELWITHDEBINFO:STRING=-O2 -g -DN
 - **T2** : sign_widths: [5120, 6144, 17408] len(sign_values): 28672 valeurs: [-1, 1] noms de poids signés: 401 | inverse: ['token_embd.weight'] blk.0.ffn_up.weight      codes=0.336 0.328 0.336 0.000  H=1.585 b/p
@@ -979,4 +1078,5 @@ Le fichier est donc **au plancher d'entropie par construction**. On ne compresse
 - ÉTAT — LA PUCE A5 RAMENÉE À 55 MOTS : LE VERDICT SUR L'ORDRE (0-2,5 %) ET SUR LE MASQUE (−12,5 %) CONSERVÉ, LES LIENS AUSSI" && git log --oneline -3 && git stat
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-final-bonsai-ternaire.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md journa
 - OUTILS — LE LECTEUR SAFETENSORS PAR PLAGES ET LE MODULE HADAMARD ENTRENT DANS tools/ POUR LE CHANTIER D'ÉLAGAGE : AUCUN TÉLÉCHARGEMENT DE 55,6 Go, DÉ-TOURNEMENT
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-topologie-64-couches.md reports/topologie-64-couches-agrege.json reports/topologie
 

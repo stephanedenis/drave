@@ -86,4 +86,19 @@ donc un **grand modèle non quantifié** et des **élagages topologiques** — m
 et topologique (hubs, communautés, centralité) — avec deux contrôles obligatoires : l'élagage aléatoire à densité égale,
 et un contrôle de **coût** (un élagage qui ne réduit pas l'entropie du masque n'est pas un gain Drave).
 
+
+### 23/11, 8 h 20 — A6 : la topologie des 64 couches
+
+Campagne statique sur le bf16 (lecture par plages, 4 096 lignes par matrice) : 64 couches × 3 matrices, plus le
+fichier ternaire en parallèle (16 processus). La concentration de la co-occurrence des connexions fortes **croît avec
+la profondeur** (r = +0,52) et culmine aux couches 55-63 — la 63 à **272,7** contre 125,5 au minimum. Les **hubs
+n'apparaissent que dans le dernier tiers** (9 à la 63, 12 à la 57), les projections d'attention sont plus structurées
+que le GDN (150,5 contre 141,1), et le **FFN est plat partout** (126,4 ± 4) — le contrôle interne tient.
+
+Le format ternaire **détruit** cette topologie : corrélation de seulement **+0,42** entre les deux, et les hubs
+tombent à **zéro** (9 → 0 à la couche 63). Une quantification Drave qui préserve hubs et profils de colonnes est donc
+justifiée par un chiffre.
+
+Suite : la modularité des 12 couches structurées, puis les cinq familles d'élagage à trois densités.
+
 <!-- /notes -->

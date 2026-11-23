@@ -7,12 +7,12 @@
 | Identifiant | `a9775987-49a7-4c03-82b1-375e8f0c5e03` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:31 |
-| Durée | 22.6 h |
-| Tours | 6 |
-| Messages | 199 |
-| Appels d'outils | 244 |
-| Fichiers touchés | 12 |
-| Commandes | 189 |
+| Durée | 23.6 h |
+| Tours | 12 |
+| Messages | 245 |
+| Appels d'outils | 296 |
+| Fichiers touchés | 17 |
+| Commandes | 231 |
 | Sous-agents | 0 |
 | Commits | 4 |
 | Compactages de contexte | 0 |
@@ -30,6 +30,18 @@
 **Tour 5** — go
 
 **Tour 6** — maintenant il est 8h04
+
+**Tour 7** — è quelle heure locale commence le tarif réduit et jusqu'à quelle heure
+
+**Tour 8** — devrait-on altérer la politique pour permettre d'utiliser un petit modèle local pendant la période plein tarif?
+
+**Tour 9** — Historiquement, les charges lourdes en gpu de Drave sont rares. On pourrait même utiliser un GPU a temps plein pour le harnais et un second (ou juste partage de mémoiire nvlink) pour avoir un meilleur modèle local. Le coût d'utlisation des GPU et autres ressources locales est zéro. Nous sommes en novembre au Québec. Toute énergie est dissipée en chauffage utile, autant qu'il y ait un rendement int … [18 caractères tronqués]
+
+**Tour 10** — étudie les repos /home/stephane/Data13TB/stephane/GitHub/llama.cpp-k3/ et /home/stephane/Data13TB/stephane/GitHub/llama.cpp/
+
+**Tour 11** — On peut télécharger d'autres modèles au besoin. on peut aussi avoir notre fork de dsh pour une autonomie totale et mettre les frontier model en subagent.
+
+**Tour 12** — oui, et d'ici là on essaie d'avoir tous les fichiers déjà téléchargés pour ne pas perdre de temps
 
 ## 2. Déroulé, étape par étape
 
@@ -309,6 +321,292 @@ C'est exactement le cycle : la nuit a exécuté, la remisée lira et décidera.
 
 ⏵ 8 h 04, plein tarif : je collecte en local pour 11 h 30, sans analyse
 
+### Tour 7 — è quelle heure locale commence le tarif réduit et jusqu'à quelle heure
+
+**Synthèse produite :**
+
+⏵ Réponse directe : la fenêtre remisée en heure locale
+
+**11 h 30 → 19 h 30, heure locale** (America/Toronto, **EST** en novembre).
+
+C'est la traduction de la fenêtre officielle DeepSeek, ancrée en **UTC 16:30 → 00:30** :
+
+| | UTC | Toronto (EST, UTC−5) |
+|---|---|---|
+| début remisé | 16:30 | **11:30** |
+| fin remisé | 00:30 | **19:30** |
+| plein tarif | 00:30 → 16:30 | **19:30 → 11:30** |
+
+Aujourd'hui (lundi 23/11), le tarif réduit commence donc à **11 h 30** et finit à **19 h 30** ; à 8 h 04, il reste **3 h 26** de plein tarif.
+
+Deux précisions :
+
+- **La fenêtre est ancrée en UTC**, pas en heure locale : en été (EDT, UTC−4), elle tombe **12 h 30 → 20 h 30** à Toronto. Le dépôt écrit « 11:30 → 19:30 » en EST ; c'est la même règle.
+- **Le week-end** : la règle du dépôt ([`plans-tarif.md`](docs/pilotage/plans-tarif.md)) dit « remisé toute la journée », mais elle est à confirmer sur la page officielle — c'est la question ouverte notée dans l'état, avec la borne haute à **169,41 $** si c'est faux.
+
+La page de référence reste celle de DeepSeek (`api-docs.deepseek.com`, section *pricing*) ; le dépôt en est la copie de travail.
+
+### Tour 8 — devrait-on altérer la politique pour permettre d'utiliser un petit modèle local pendant la période plein tarif?
+
+**Synthèse produite :**
+
+⏵ Réponse de politique : le petit modèle local vaut-il une exception ?
+
+Ma recommandation : **non pour le professeur, non pour l'agent en général — oui, éventuellement, pour une classe étroite de tâches, après mesure.**
+
+\## Ce que la politique protège aujourd'hui
+
+- **Règle 11** : les professeurs passent par l'API, **jamais** par un serveur local (`llama-server`, `ollama`) ; le GPU est réservé à Drave.
+- **Règle 12** : la nuit (plein tarif), on exécute **des scripts locaux**, l'agent au minimum.
+
+Un petit modèle local touche les deux : c'est un serveur local, et il prend le GPU au moment où le dépôt veut y faire tourner l'entraînement et les mesures.
+
+\## Ce que les chiffres disent
+
+| usage | coût mesuré (54 j) | part | un local le remplace ? |
+|---|---:|---:|---|
+| **agent (DSH)** | **149,03 $** | **99,9 %** | c'est le seul gros levier… mais il planifie et appelle des outils |
+| **professeur** | **0,148 $** | **0,1 %** | aucun intérêt : on économise des centimes |
+
+Le professeur est déjà négligeable ; le localiser serait du travail pour rien. L'agent est le seul enjeu — mais son coût n'est pas « le modèle » : **56 % est de la lecture de cache** (sessions longues) et **43,5 % vient de cinq sessions**. Un petit modèle local ne réduit pas ça : il change la qualité et déplace la dépense vers le GPU.
+
+\## Pourquoi un petit local ne remplace pas l'agent
+
+- **Capacité** : un 0,5B est un modèle de démonstration (les portes rouges l'ont montré) ; un 7B-14B tient sur 16 Go, mais l'agent doit **planifier, choisir des outils, tenir un état** — c'est précisément ce que le 7B local ne fait pas au niveau de `deepseek-flash`. Le dépôt l'a mesuré pour le tagging (POS local 0,8483 contre 0,9572 par l'API) ; pour l'agentique, l'écart serait plus grand.
+- **GPU** : la nuit est le créneau des **runs lourds** (entraînement, passes, mesures). Un modèle local d'agent prendrait la carte au détriment de ces runs — l'inverse du cycle qu'on vient d'écrire.
+- **Harnais** : DSH tourne sur `deepseek-flash` via `deepseek-official` ; le basculer sur un endpoint local est une capacité du harnais, pas une décision du dépôt.
+
+\## L'exception qui pourrait se défendre
+
+Un local **étroit, borné, sur CPU** (pas sur le GPU de Drave), pour des tâches de **forme** et non de jugement :
+
+- résumer un journal de run, classer des lignes, rédiger un brouillon de message de commit ;
+- **jamais** de planification, d'appel d'outils ou d'écriture d'état ;
+- **opt-in** par tâche, avec un **contrôle de qualité*
+… [867 caractères tronqués]
+
+### Tour 9 — Historiquement, les charges lourdes en gpu de Drave sont rares. On pourrait même utiliser un GPU a temps plein pour le h … [298 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- list_subagent_models
+- bash — Check local models, GPU memory and DSH config
+- bash — Read Bonsai report and locate the 27B model
+
+**Synthèse produite :**
+
+⏵ Révision de la politique : le local devient défendable, avec préemption et porte de qualité
+
+Tu as raison sur le fond, et je révise ma position : mon « non » était trop catégorique. Les faits sont là :
+
+- **Les deux GPU sont à 0 %** (16 Go chacun) ; les charges lourdes de Drave sont rares, comme tu le dis.
+- Le **Bonsai 27B ternaire** est déjà sur la machine (`/home/stephane/IA/modeles/bonsai/`, **7,63 Go**) et mesuré : **PPL 4,7165** sur la prose du dépôt, **619,8 t/s** en préfill, **32,94 t/s** en génération sur **une** RTX 5000 ([rapport](reports/rapport-final-bonsai-ternaire.md)).
+- Le harnais a déjà un fournisseur local : **`hauru-local`** sert **Codestral 22B Q4** (`list_subagent_models`).
+- En novembre au Québec, l'électricité des GPU part en **chaleur utile** : le coût marginal n'est pas zéro, mais il est faible et récupéré.
+
+\## Ce que la politique devrait devenir
+
+Trois clauses, pas un abandon :
+
+1. **Agent local autorisé sur un GPU dédié**, avec un **claim de priorité basse** : les runs lourds de Drave (entraînement, mesures) **préemptent**, et l'agent repasse à l'API pour la durée. C'est le mécanisme `work/ressources.json` qui porte déjà les claims.
+2. **Professeurs : API** (0,148 $, 0,1 %) — aucune raison de les localiser ; exception seulement si un banc le justifie.
+3. **Porte de qualité** : pas de remplacement du modèle principal avant un **rejeu de 50 tours réels** (mêmes invites, mêmes outils) contre `deepseek-flash` ; en attendant, le local est **opt-in pour les sous-agents** et les tâches de forme.
+
+\## L'architecture qui colle aux mesures
+
+| GPU | usage | pourquoi |
+|---|---|---|
+| **GPU0** | **agent local** (Bonsai 27B Q2_0, 7,63 Go) | tient sur 16 Go, 33 t/s, laisse de la place au KV |
+| **GPU1** | **Drave** (entraînement/mesures) ou **Codestral 22B** pour les sous-agents de code | un modèle par carte |
+
+Le **NVLink en layer split ne vaut pas le coup** : le rapport mesure **+5 %** seulement à deux cartes. Mieux vaut un modèle par GPU qu'un modèle partagé. La vraie contrainte n'est pas la mémoire, c'est le **contexte** : 7,63 Go de poids + le KV sur 16 Go ; il faudra vérifier la longueur utile (32 k ?) avant d'en faire l'agent principal — sinon, sous-agents à contexte court.
+
+\## Le coût, honnêtement
+
+Pas zéro : ~0,4-0,8 kW, soit **~0,8-1,3 $/jour** au tarif québécois — mais en hiver cette chaleur **remplace du chauffage**, donc le coût net est proche de zéro ; en été, il se paie. C'est **~1-2 $/jour** contre les **2,76 $/jour** moyens 
+… [923 caractères tronqués]
+
+### Tour 10 — étudie les repos /home/stephane/Data13TB/stephane/GitHub/llama.cpp-k3/ et /home/stephane/Data13TB/stephane/GitHub/llama. … [4 caractères tronqués]
+
+*16 appels d'outils.* Actions notables :
+
+- bash — Inventory both llama.cpp repos
+- bash — List repo contents, READMEs, binaries
+- bash — Check commits, CUDA flags and versions
+- bash — Inspect BeeLlama agentic serving and fork commits
+- bash — Check model support and GGUF architecture
+- bash — Read CUDA build script, provider config and server flags
+- bash — Read local provider endpoint and generic serve script
+- bash — Read host model assessment and fork base
+- bash — Check running local server and model inventory
+- bash — Read the RTX 5000 local tuning notes
+- bash — Check qwen35 support in CUDA build and GGUF inventory
+- bash — Check upstream k3 qwen35 support and build
+- bash — Inspect local GGUF sizes and architectures
+- bash — Check DeepSeek and Qwen3 MoE architecture support
+- … et 2 autres
+
+**Synthèse produite :**
+
+⏵ Étude terminée : deux rôles distincts, un seul build CUDA
+
+\## 1. Les deux dépôts
+
+| | `llama.cpp-k3` | `llama.cpp` |
+|---|---|---|
+| **nature** | amont **ggml-org** propre, `edd6e2b` (03/10) | **fork BeeLlama** (Anbeeld), branche `kvarn-full`, `origin` = ton dépôt |
+| **build** | `build/` **CPU seul** (`GGML_CUDA=OFF`, v0.25.3) | `build-cuda/` **CUDA ON, SM 7.5**, v11017 (`aca5f933b`), + `build/` CPU |
+| **usage** | **référence/oracle** : analyses CPU, PPL, correction | **stack de service locale** : agentique, KV, tuning |
+| **état** | propre, un seul commit visible, aucun patch | HEAD `a8f2635f8` (docs), build à **1 commit** de HEAD |
+
+Le « k3 » n'est pas un fork : c'est un checkout amont récent. Le fork, lui, porte tout le travail local.
+
+\## 2. Ce que le fork apporte (et qui compte pour l'agent)
+
+- **KVarN** : quantification du KV (cache) + « tail » de précision, mesurée sur Codestral — `kvarn4 + tail 1024` : **KLD 0,0010**, **98,6 %** de même top-p ; Qwen2.5-Coder-32B : 98,6 %.
+- **Serveur agentique** (`scripts/serve-agentic.sh` : gpt-oss-120b + étage « réflexe » `/v1/decision` en 55-80 ms), correctifs **d'appels d'outils** (gpt-oss `final + constrain`), protection anti-boucle de raisonnement, draft adaptatif, EAGLE3.
+- **Tuning mesuré sur ce host** (`docs/local-tuning-rtx5000.md`) : `-t 20` **sans** `--numa` ; `-sm tensor` + NCCL = **59,7 t/s** contre 39,2 en layer (**+54 %**), préfill 1604 contre 1094 ; `-fa on` (+8 %/+4 %) ; NCCL dans `~/.local/nccl` ; modèles sur NVMe.
+- **Build CUDA maison** (`scripts/build-cuda.sh`) : CUDA 13 + GCC 15 + glibc 2.43 contournés, `CMAKE_CUDA_ARCHITECTURES=75`, `GGML_CUDA_FA=ON`.
+
+Donc : **k3 = oracle CPU**, **llama.cpp = serveur GPU**. C'est le fork qu'il faut lancer.
+
+\## 3. Les modèles réellement présents
+
+| modèle | taille | arch | tien | note |
+|---|---:|---|---|---|
+| **Bonsai 27B Q2_0** | 7,2 Go | `qwen35` | **1 GPU** | 256 k de contexte, template de chat, **PPL 4,7165**, 33 t/s ; appels d'outils **non testés** |
+| **Qwen3-30B-A3B-Instruct-2507 Q4_K_M** | 18 Go | `qwen3moe` (128 experts, 8 actifs) | **2 GPU** (tensor) | 256 k, template **avec outils** ; 3 B actifs → rapide ; **meilleur candidat agent** |
+| Qwen3-0.6B Q8 | 610 Mo | `qwen3` | 1 GPU | jouet |
+| DeepSeek-V4.1-Flash Q2 | **3 Ko** | — | — | **stub inutilisable** : le V4.1 Flash local n'existe pas, seule l'API l'a |
+| Codestral 22B (fournisseur) | **absent** | — | — | le GGUF n'est plus sur disque |
+
+Les deux arbres supportent `qwen35`, `qwen3moe`, `d
+… [2377 caractères tronqués]
+
+### Tour 11 — On peut télécharger d'autres modèles au besoin. on peut aussi avoir notre fork de dsh pour une autonomie totale et mettr … [33 caractères tronqués]
+
+*7 appels d'outils.* Actions notables :
+
+- bash — Locate DSH installation and processes
+- bash — Read DSH profile config and look for source
+- bash — Inspect DSH package, plugins and docs
+- bash — Inspect the default-model plugin implementation
+- bash — Check profile structure and CLI options
+- bash — Read imported settings and subagent docs
+- bash — Check disk space and model inventory
+
+**Synthèse produite :**
+
+⏵ DSH est MIT et à plugins : l'inversion est un profil, pas un fork
+
+Bonne nouvelle : **le fork n'est pas nécessaire pour l'inversion**. DSH (`@deepseek-ai/dsh` **0.2.0-rc.2**, **MIT**, monorepo `deepseek-ai/deepseek-harness`) est un harnais **à plugins Cordis**, et le modèle principal est un simple champ de configuration.
+
+\## Ce qui est déjà possible sans toucher au code
+
+```yaml
+\# ~/.dsh/profiles/local/cordis.patch.yml
+- id: agent-default-model            # le modèle PRINCIPAL
+  config:
+    provider: hauru-local
+    model: Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf
+- id: llm-pi-ai                      # la route locale (OpenAI-compatible)
+  config:
+    providers:
+      hauru-local:
+        baseURL: http://127.0.0.1:8000/v1
+        headers: { Authorization: "Bearer hauru-local" }
+        models:
+          - id: Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf
+            contextWindow: 32768
+- id: subagent-model-selection-settings   # la frontière en SOUS-AGENT
+  config:
+    allowedModels:
+      - { provider: hauru-local, model: Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf }
+      - { provider: deepseek-official, model: deepseek-flash }
+```
+
+Le CLI sait créer le profil : `dsh local --from-default-profile web`, puis on édite son `cordis.patch.yml` (ou `dsh tui --patch ./local.yml` sans modifier le profil). Le plugin `dsh-tool-subagent` accepte déjà `provider`/`model` par délégation : **le modèle frontière en sous-agent est natif**, il suffit de l'autoriser et de dire dans les instructions quand déléguer.
+
+\## Ce qui manque, et où le mettre
+
+| besoin | profil | plugin | fork du harnais |
+|---|:--:|:--:|:--:|
+| modèle principal local | ✅ | | |
+| frontière en sous-agent | ✅ | | |
+| démarrage/santé du serveur llama.cpp | | ✅ | |
+| **repli automatique** local → API si outil invalide/timeout | | ✅ | |
+| garde de contexte pour un 32 k | | ✅ | |
+| compteur de coût local (kWh) + API | | ✅ | |
+| routage « tâche dure → sous-agent frontière » | | ✅ (prompt/plugin) | si heuristique profonde |
+| boucle d'agent modifiée | | | ✅ |
+
+Le **fork utile est donc un plugin** (`dsh-plugin-local-router`), pas le harnais : le monorepo est en RC, et un fork complet coûterait le rebasage à chaque version. Le fork du harnais ne se justifie que si la boucle elle-même doit changer (routage, compaction, budgets) au-delà de ce que Cordis expose.
+
+\## Les modèles
+
+- **Qwen3-30B-A3B-Instruct-2507 Q4_K_M** — déjà là (18 Go), `qwen3moe`, 128 experts/8 actifs, template **avec outils**, 256 k nominal. **Premier c
+… [2425 caractères tronqués]
+
+### Tour 12 — oui, et d'ici là on essaie d'avoir tous les fichiers déjà téléchargés pour ne pas perdre de temps
+
+*25 appels d'outils.* Actions notables :
+
+- bash — Check network, HF CLI and model download references
+- bash — Find download URLs and sizes
+- bash — Read fork notes on gpt-oss model sources
+- bash — List HF files for gpt-oss and Qwen2.5 7B
+- bash — Get download sizes and locate vision 7B
+- bash — Start model copies and downloads in background
+- bash — Relaunch downloads with absolute paths
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/agent-local/PLAN.md`
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/agent-local/serve.sh`
+- bash — Check llama-server flags
+- bash — Check load-mode and cmoe flags
+- bash — Check cmoe flag and download progress
+- bash — Find the CPU-MoE flag name
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/agent-local/serve.sh`
+- … et 10 autres
+
+**Synthèse produite :**
+
+⏵ Tous les fichiers sont téléchargés et vérifiés
+
+**Les quatre fichiers sont prêts sur `~/FastNVMe/models/`** (620 Go libres) :
+
+| fichier | taille | vérification |
+|---|---:|---|
+| `qwen3-30b-a3b-Q4_K_M.gguf` | 18,56 Go | copié du HDD |
+| `Ternary-Bonsai-2-27B-Q2_0.gguf` | 7,63 Go | copié du HDD |
+| `gpt-oss-120b-MXFP4.gguf` | 63,39 Go | **SHA-256 = `582bd40f…`**, celui de HF |
+| `eagle3-gpt-oss-120b-Q8_0.gguf` | 0,85 Go | **SHA = `1f428ef9…`**, celui de HF |
+
+Le téléchargement du gpt-oss a tenu ~100 Mo/s (≈10 min) ; le SHA de 63 Go a pris 5 min 22. Aucun appel API, aucun serveur lancé, aucun GPU occupé.
+
+\## Les scripts de 11 h 30
+
+Tout est dans `work/agent-local/` (ignoré par git) :
+
+- **`serve.sh`** — `qwen3` (2 GPU, tensor, 32 k), `bonsai` (1 GPU, 16 k), `gpt-oss` (experts en RAM, EAGLE3, NUMA), port 8000, alias stables.
+- **`cordis.local.yml`** — agent principal **local** (Qwen3), sous-agent **frontière** `deepseek-flash` ; les trois modèles locaux déclarés.
+- **`banc.py`** — 5 tâches d'outils (météo, lecture, grep, diff, calcul) ; local seul, ou `--api` pour comparer à `deepseek-flash`.
+- **`check.sh`** — tailles, SHA (`--sha`), santé du serveur.
+- **`PLAN.md`** — la checklist, les risques, le critère de passage (5/5 outils).
+- **`MANIFEST.json`** — les SHA et tailles attendus.
+
+\## À 11 h 30 (dans ~2 h 15)
+
+```bash
+systemctl --user stop hauru-gpu-guard.timer 2>/dev/null || true
+work/agent-local/serve.sh qwen3                 # 2 GPU, tensor, 32 k
+work/agent-local/check.sh                       # health + /v1/models
+dsh local --from-default-profile web            # puis copier cordis.local.yml
+work/agent-local/banc.py --api                  # 5/5 ? + comparaison remisée
+```
+
+Si le 30B charge mal ou échoue aux outils : `serve.sh gpt-oss` (63 Go en RAM, 12,9 t/s avec EAGLE3, appels d'outils natifs déjà validés par le fork).
+
+Les deux risques à surveiller au premier lancement : le **KV à 32 k** sur 18,5 Go de poids (si OOM, `-c 16384`), et `-sm tensor` si le build n'a pas NCCL (repli `-sm layer`). Le reste — profil, banc, garde-fou — est prêt.
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
@@ -327,6 +625,11 @@ C'est exactement le cycle : la nuit a exécuté, la remisée lira et décidera.
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-22/README.md` | 0 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/cout_api.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-cout-deux-usages.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/agent-local/PLAN.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/agent-local/serve.sh` | 2 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/agent-local/cordis.local.yml` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/agent-local/banc.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/agent-local/check.sh` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -370,7 +673,7 @@ C'est exactement le cycle : la nuit a exécuté, la remisée lira et décidera.
 - **T1** Inspect en-cours format without long session
 - **T1** Read results protocol
 - **T1** Read continuity intro and filing rules
-- … et 149 autres
+- … et 191 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -498,9 +801,11 @@ C'est exactement le cycle : la nuit a exécuté, la remisée lira et décidera.
 
 ## 5. Erreurs rencontrées
 
-1 sorties en erreur ou divergentes. Les premières :
+3 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : backup/pre-scrub-20261101-133055   master   s/close * s/v7   remotes/origin/HEAD -> origin/master   remotes/origin/master   remotes/origin/s/close   remotes/origin/s/v7 --- ahead of main? 0 --- main v
+- **T10** : -rw-r--r--. 1 stephane stephane 3,0K  1 oct 08:57 /home/stephane/FastNVMe/models/DeepSeek-V4.1-Flash/DeepSeek-V4.1-Flash-Q2.gguf -rw-r--r--. 1 stephane stephane 610M  7 oct 21:05 /home/stephane/FastNV
+- **T11** : /home/stephane/.dsh/profiles/headless: total 20 drwxr-xr-x. 1 stephane stephane  210 12 oct 10:14 . drwxr-xr-x. 1 stephane stephane   60 12 oct 10:07 .. -rw-r--r--. 1 stephane stephane 1835 12 oct 10:
 
 ## 6. Commits
 

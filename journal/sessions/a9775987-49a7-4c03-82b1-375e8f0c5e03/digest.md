@@ -5370,3 +5370,1640 @@ Il est **07 h 25**, encore en **plein tarif** : je n'ouvre pas l'analyse des deu
 
 C'est exactement le cycle : la nuit a exécuté, la remisée lira et décidera.
 
+
+## Tour 6
+
+### 👤 Utilisateur
+
+maintenant il est 8h04
+
+### 🤖 Assistant
+
+⏵ 8 h 04, plein tarif : je collecte en local pour 11 h 30, sans analyse
+
+
+## Tour 7
+
+### 👤 Utilisateur
+
+è quelle heure locale commence le tarif réduit et jusqu'à quelle heure
+
+### 🤖 Assistant
+
+⏵ Réponse directe : la fenêtre remisée en heure locale
+
+**11 h 30 → 19 h 30, heure locale** (America/Toronto, **EST** en novembre).
+
+C'est la traduction de la fenêtre officielle DeepSeek, ancrée en **UTC 16:30 → 00:30** :
+
+| | UTC | Toronto (EST, UTC−5) |
+|---|---|---|
+| début remisé | 16:30 | **11:30** |
+| fin remisé | 00:30 | **19:30** |
+| plein tarif | 00:30 → 16:30 | **19:30 → 11:30** |
+
+Aujourd'hui (lundi 23/11), le tarif réduit commence donc à **11 h 30** et finit à **19 h 30** ; à 8 h 04, il reste **3 h 26** de plein tarif.
+
+Deux précisions :
+
+- **La fenêtre est ancrée en UTC**, pas en heure locale : en été (EDT, UTC−4), elle tombe **12 h 30 → 20 h 30** à Toronto. Le dépôt écrit « 11:30 → 19:30 » en EST ; c'est la même règle.
+- **Le week-end** : la règle du dépôt ([`plans-tarif.md`](docs/pilotage/plans-tarif.md)) dit « remisé toute la journée », mais elle est à confirmer sur la page officielle — c'est la question ouverte notée dans l'état, avec la borne haute à **169,41 $** si c'est faux.
+
+La page de référence reste celle de DeepSeek (`api-docs.deepseek.com`, section *pricing*) ; le dépôt en est la copie de travail.
+
+
+## Tour 8
+
+### 👤 Utilisateur
+
+devrait-on altérer la politique pour permettre d'utiliser un petit modèle local pendant la période plein tarif?
+
+### 🤖 Assistant
+
+⏵ Réponse de politique : le petit modèle local vaut-il une exception ?
+
+Ma recommandation : **non pour le professeur, non pour l'agent en général — oui, éventuellement, pour une classe étroite de tâches, après mesure.**
+
+## Ce que la politique protège aujourd'hui
+
+- **Règle 11** : les professeurs passent par l'API, **jamais** par un serveur local (`llama-server`, `ollama`) ; le GPU est réservé à Drave.
+- **Règle 12** : la nuit (plein tarif), on exécute **des scripts locaux**, l'agent au minimum.
+
+Un petit modèle local touche les deux : c'est un serveur local, et il prend le GPU au moment où le dépôt veut y faire tourner l'entraînement et les mesures.
+
+## Ce que les chiffres disent
+
+| usage | coût mesuré (54 j) | part | un local le remplace ? |
+|---|---:|---:|---|
+| **agent (DSH)** | **149,03 $** | **99,9 %** | c'est le seul gros levier… mais il planifie et appelle des outils |
+| **professeur** | **0,148 $** | **0,1 %** | aucun intérêt : on économise des centimes |
+
+Le professeur est déjà négligeable ; le localiser serait du travail pour rien. L'agent est le seul enjeu — mais son coût n'est pas « le modèle » : **56 % est de la lecture de cache** (sessions longues) et **43,5 % vient de cinq sessions**. Un petit modèle local ne réduit pas ça : il change la qualité et déplace la dépense vers le GPU.
+
+## Pourquoi un petit local ne remplace pas l'agent
+
+- **Capacité** : un 0,5B est un modèle de démonstration (les portes rouges l'ont montré) ; un 7B-14B tient sur 16 Go, mais l'agent doit **planifier, choisir des outils, tenir un état** — c'est précisément ce que le 7B local ne fait pas au niveau de `deepseek-flash`. Le dépôt l'a mesuré pour le tagging (POS local 0,8483 contre 0,9572 par l'API) ; pour l'agentique, l'écart serait plus grand.
+- **GPU** : la nuit est le créneau des **runs lourds** (entraînement, passes, mesures). Un modèle local d'agent prendrait la carte au détriment de ces runs — l'inverse du cycle qu'on vient d'écrire.
+- **Harnais** : DSH tourne sur `deepseek-flash` via `deepseek-official` ; le basculer sur un endpoint local est une capacité du harnais, pas une décision du dépôt.
+
+## L'exception qui pourrait se défendre
+
+Un local **étroit, borné, sur CPU** (pas sur le GPU de Drave), pour des tâches de **forme** et non de jugement :
+
+- résumer un journal de run, classer des lignes, rédiger un brouillon de message de commit ;
+- **jamais** de planification, d'appel d'outils ou d'écriture d'état ;
+- **opt-in** par tâche, avec un **contrôle de qualité** : 50 tâches gelées, sortie locale comparée à `deepseek-flash` ; on n'active que si l'accord/qualité est acceptable **pour cette classe** ;
+- et seulement si la carte est **libre** (aucun run en attente).
+
+## La décision
+
+**On n'altère pas la politique maintenant.** Le levier mesuré reste, dans l'ordre : **déplacer le travail lourd en remisée** (−44,67 $), **raccourcir les sessions** (−41,9 $ en projection), **nuit à scripts** (nuit 15→16 : 4,07 $ → ≈0,17 $). Un modèle local est un **quatrième** levier, plus risqué et plus cher en ingénierie que les trois premiers.
+
+Si tu veux le trancher, le protocole est simple et se fait en remisée : 50 tâches de forme, un 7B Q4 **sur CPU**, qualité contre `deepseek-flash`, latence, occupation GPU. Selon le résultat, on écrit une **exception nommée** dans la règle 11 (pas un abandon) — ou on la refuse avec le chiffre.
+
+
+## Tour 9
+
+### 👤 Utilisateur
+
+Historiquement, les charges lourdes en gpu de Drave sont rares. On pourrait même utiliser un GPU a temps plein pour le harnais et un second (ou juste partage de mémoiire nvlink) pour avoir un meilleur modèle local. Le coût d'utlisation des GPU et autres ressources locales est zéro. Nous sommes en novembre au Québec. Toute énergie est dissipée en chauffage utile, autant qu'il y ait un rendement intellectuel associé.
+
+### 🤖 Assistant
+
+⏵ Vérification de ce que le harnais peut router localement et des modèles présents
+
+- **list_subagent_models** `{}`
+
+  ```
+hauru-local — Hauru local (llama.cpp)
+hauru-vision — Hauru vision (Qwen2.5-VL 7B)
+deepseek-official — DeepSeek
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"=== models\"; ls -la models/ 2>/dev/null; echo \"=== 27b/bonsai\"; find . -maxdepth 4 \\( -iname \"*bonsai*\" -o -iname \"*27b*\" \\) 2>/dev/null | head -10; echo \"=== gpu\"; nvidia-smi --query-gpu=index,name,memory.total,mem … [286 caractères tronqués]`
+
+  ```
+=== models
+total 863324
+drwxr-xr-x. 1 stephane stephane       100  3 nov 09:12 .
+drwxr-xr-x. 1 stephane stephane       774 16 nov 03:32 ..
+-rw-r--r--. 1 stephane stephane 352972352 25 sep 17:13 Qwen2.5-0.5B-Q4_0.gguf
+-rw-r--r--. 1 stephane stephane 531068480 25 sep 16:52 Qwen2.5-0.5B-Q8_0.gguf
+drwxr-xr-x. 1 stephane stephane       138 15 oct 09:02 vision
+=== 27b/bonsai
+./reports/localite-poids-27b.json
+./reports/rapport-localite-poids-27b.md
+./reports/indices-semantiques-27b.json
+./reports/rapport-indices-semantiques-27b.md
+./reports/rapport-final-bonsai-ternaire.md
+./.git/objects/9d/27bb728d0daee636121c20a77adbb596ac8b7d
+./.git/objects/25/df02f2da3e935777e027b8fe525955003de8cd
+./.git/objects/a6/88bb87e8fee7c52c7627b99e9373461ac1ea2d
+./.git/objects/13/1bd6c0229aad518536a8702d4fec371aa2427b
+./.git/objects/6b/4804cb93265f86e7064b5bf6c64e97cfe0527b
+=== gpu
+0, Quadro RTX 5000, 16384 MiB, 1 MiB, 0 %
+1, Quadro RTX 5000, 16384 MiB, 1 MiB, 0 %
+=== dsh config
+total 16
+drwx------. 1 stephane stephane  292 22 nov 09:01 .
+drwx--x---+ 1 stephane stephane 2444 22 nov 09:21 ..
+drwxr-xr-x. 1 stephane stephane   18 20 sep 18:09 .agent-presets
+-rw-r--r--. 1 stephane stephane   37  7 sep 13:46 .anony
+… [318 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Le harnais a un fournisseur local (`hauru-local`) : je regarde ses modèles et la qualité du 27B
+
+- **list_subagent_models** `{"provider": "hauru-local"}`
+
+  ```
+hauru-local/codestral-22b-v0.1-q4_k_m.gguf — Codestral 22B (local)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,45p reports/rapport-final-bonsai-ternaire.md; echo \"=== chemins\"; grep -n \"gguf\\|\\.gguf\\|Bonsai\\|huggingface\" reports/rapport-final-bonsai-ternaire.md | head -12; echo \"=== fichiers\"; find /home/stephane -maxdepth  … [107 caractères tronqués]`
+
+  ```
+# Bonsai ternaire — rapport final : l'entropie est au plancher, le gain est ailleurs
+
+> **En une ligne** : sur `Ternary-Bonsai-2-27B` (Q2_0) et sur son modèle de base `Qwen3.8-27B` (bf16), **il n'y a
+> pas de structure d'ordre à découvrir** — pas de localité (droite 45° sur neuf matrices, cinq couches, deux
+> granularités), pas de concentration par neurone (les lignes sont gaussiennes), pas d'espace d'indices global (la
+> tête n'a pas les canaux du corps). Le fichier ternaire est **au plancher d'entropie** : 1,585 b/poids, support
+> i.i.d., Jaccard égal à la prédiction à la quatrième décimale. Les seuls octets disponibles sont le **seuil ternaire**
+> (−9 à −13 %) et la **représentation en masque** (−12,5 % à erreur de reconstruction égale, à valider en PPL). Ce qui
+> garde de la valeur : le modèle comme **cible d'exécution** et l'étude **avant quantification**.
+
+Ce rapport clôt le chantier ouvert le 22/11 et prépare le suivant : l'**élagage topologique** sur un modèle **non
+quantifié** (§ 8).
+
+Ligne de roadmap : **A5** (formats) ; suite en **A6** (élagage).
+
+## 1. La question
+
+Un modèle ternaire est-il un bon candidat pour Drave — pour le faire tourner, et pour y trouver la « struc
+… [2409 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Révision de la politique : le local devient défendable, avec préemption et porte de qualité
+
+Tu as raison sur le fond, et je révise ma position : mon « non » était trop catégorique. Les faits sont là :
+
+- **Les deux GPU sont à 0 %** (16 Go chacun) ; les charges lourdes de Drave sont rares, comme tu le dis.
+- Le **Bonsai 27B ternaire** est déjà sur la machine (`/home/stephane/IA/modeles/bonsai/`, **7,63 Go**) et mesuré : **PPL 4,7165** sur la prose du dépôt, **619,8 t/s** en préfill, **32,94 t/s** en génération sur **une** RTX 5000 ([rapport](reports/rapport-final-bonsai-ternaire.md)).
+- Le harnais a déjà un fournisseur local : **`hauru-local`** sert **Codestral 22B Q4** (`list_subagent_models`).
+- En novembre au Québec, l'électricité des GPU part en **chaleur utile** : le coût marginal n'est pas zéro, mais il est faible et récupéré.
+
+## Ce que la politique devrait devenir
+
+Trois clauses, pas un abandon :
+
+1. **Agent local autorisé sur un GPU dédié**, avec un **claim de priorité basse** : les runs lourds de Drave (entraînement, mesures) **préemptent**, et l'agent repasse à l'API pour la durée. C'est le mécanisme `work/ressources.json` qui porte déjà les claims.
+2. **Professeurs : API** (0,148 $, 0,1 %) — aucune raison de les localiser ; exception seulement si un banc le justifie.
+3. **Porte de qualité** : pas de remplacement du modèle principal avant un **rejeu de 50 tours réels** (mêmes invites, mêmes outils) contre `deepseek-flash` ; en attendant, le local est **opt-in pour les sous-agents** et les tâches de forme.
+
+## L'architecture qui colle aux mesures
+
+| GPU | usage | pourquoi |
+|---|---|---|
+| **GPU0** | **agent local** (Bonsai 27B Q2_0, 7,63 Go) | tient sur 16 Go, 33 t/s, laisse de la place au KV |
+| **GPU1** | **Drave** (entraînement/mesures) ou **Codestral 22B** pour les sous-agents de code | un modèle par carte |
+
+Le **NVLink en layer split ne vaut pas le coup** : le rapport mesure **+5 %** seulement à deux cartes. Mieux vaut un modèle par GPU qu'un modèle partagé. La vraie contrainte n'est pas la mémoire, c'est le **contexte** : 7,63 Go de poids + le KV sur 16 Go ; il faudra vérifier la longueur utile (32 k ?) avant d'en faire l'agent principal — sinon, sous-agents à contexte court.
+
+## Le coût, honnêtement
+
+Pas zéro : ~0,4-0,8 kW, soit **~0,8-1,3 $/jour** au tarif québécois — mais en hiver cette chaleur **remplace du chauffage**, donc le coût net est proche de zéro ; en été, il se paie. C'est **~1-2 $/jour** contre les **2,76 $/jour** moyens de l'agent API (et **1,65 $/jour** au plein tarif). L'économie est réelle mais modeste ; le vrai gain est le **rendement intellectuel** du métal qui chauffe.
+
+## Le premier pas, mesurable
+
+À **11 h 30** (remisée), pas maintenant :
+
+1. ajouter le **Bonsai 27B** au fournisseur `hauru-local` (llama.cpp, `-ngl 99`, contexte à mesurer) ;
+2. **assouplir le garde-fou** : autoriser le serveur désigné sur GPU0, continuer à bloquer les autres ;
+3. **banc de rejeu** : 50 tours archivés, sortie locale contre `deepseek-flash` — appels d'outils, plans, messages de commit ;
+4. mesurer **t/s, occupation GPU, kWh**, et décider : agent principal, sous-agents seulement, ou refus documenté.
+
+La politique peut être amendée **dans sa forme dès maintenant** (l'exception existe, avec préemption et porte) ; son **activation** attend le banc. Veux-tu que j'écrive cette exception dans la règle 11 et que je prépare le banc pour 11 h 30 ?
+
+
+## Tour 10
+
+### 👤 Utilisateur
+
+étudie les repos /home/stephane/Data13TB/stephane/GitHub/llama.cpp-k3/ et /home/stephane/Data13TB/stephane/GitHub/llama.cpp/
+
+### 🤖 Assistant
+
+⏵ Étude des deux dépôts llama.cpp : état, builds et différences
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub && for d in llama.cpp-k3 llama.cpp; do echo \"==================== $d\"; du -sh \"$d\" 2>/dev/null; git -C \"$d\" status -sb 2>&1 | head -8; echo \"--- log\"; git -C \"$d\" log -6 --format='%h %ci %s' 2>&1 | cut -c1-140; echo \"--- branches\";  … [157 caractères tronqués]`
+
+  ```
+==================== llama.cpp-k3
+359M	llama.cpp-k3
+## master...origin/master
+--- log
+edd6e2b 2026-10-03 15:48:24 +0200 common : add common_is_tty() helper and fix deprecated warnings on Windows (#29860)
+--- branches
+* master
+  remotes/origin/HEAD -> origin/master
+  remotes/origin/master
+--- remotes
+origin	git@github.com:ggml-org/llama.cpp.git (fetch)
+origin	git@github.com:ggml-org/llama.cpp.git (push)
+==================== llama.cpp
+3,5G	llama.cpp
+## kvarn-full...origin/kvarn-full
+?? scripts/build-cuda.sh
+--- log
+a8f2635f8 2026-09-25 09:06:25 -0400 docs: record which models this box is good at, and why
+1346792af 2026-09-25 09:06:15 -0400 model: port Muse Glimmer support
+aca5f933b 2026-09-25 07:44:12 -0400 local: give serve-agentic.sh its reflex tier
+316b0788d 2026-09-24 17:33:26 -0400 chat: also accept a constraint marker on a final gpt-oss message
+211f1f967 2026-09-24 17:08:18 -0400 chat: accept the stray "final + constrain" form gpt-oss uses for tool calls
+879492303 2026-09-24 16:24:21 -0400 local: verify the stack runs with no Internet at all
+--- branches
+  combined
+* kvarn-full
+  master
+  thecodacus-rebase
+  remotes/beellama/HEAD -> beellama/main
+  remotes/beellama/main
+  remot
+… [276 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub && for d in llama.cpp-k3 llama.cpp; do echo \"==================== $d\"; ls \"$d\" 2>/dev/null | head -30; echo \"--- readme\"; head -12 \"$d/README.md\" 2>/dev/null; echo \"--- binaires\"; find \"$d\" -maxdepth 3 -type f \\( -name \"llama-serv … [245 caractères tronqués]`
+
+  ```
+==================== llama.cpp-k3
+AGENTS.md
+app
+AUTHORS
+benches
+build
+build-xcframework.sh
+ci
+CLAUDE.md
+cmake
+CMakeLists.txt
+CMakePresets.json
+CODEOWNERS
+common
+CONTRIBUTING.md
+conversion
+convert_hf_to_gguf.py
+convert_hf_to_gguf_update.py
+convert_llama_ggml_to_gguf.py
+convert_lora_to_gguf.py
+docs
+examples
+flake.nix
+ggml
+gguf-py
+grammars
+include
+LICENSE
+licenses
+Makefile
+media
+--- readme
+# llama.cpp
+
+![llama](https://raw.githubusercontent.com/ggml-org/llama.brand/refs/heads/master/cover/llama-cpp/cover-llama-cpp-dark.svg)
+
+<div align="center">
+
+<b>LLM inference in C/C++</b>
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/licenses/MIT)
+[![Release](https://img.shields.io/github/v/release/ggml-org/llama.cpp?filter=v*&color=brightgreen)](https://github.com/ggml-org/llama.cpp/releases?q=tag:v0)
+[![Nightly](https://img.shields.io/github/v/release/ggml-org/llama.cpp?label=nightly&filter=b*&color=orange)](https://github.com/ggml-org/llama.cpp/releases?q=b)
+[![Server](https://img.shields.io/github/actions/workflow/status/ggml-org/llama.cpp/server.yml?label=Server)](https://github.com/ggml-org/llama.cpp/actions/workflows/server.yml)
+--- binaires
+ll
+… [1424 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Les deux dépôts : amont propre vs fork BeeLlama. Je compare builds, CUDA et support du modèle
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub && echo \"=== commit 8d60873\"; for d in llama.cpp-k3 llama.cpp; do echo \"$d:\"; git -C \"$d\" log --all --oneline | grep -m1 \"^8d60873\" || echo \" absent\"; done; echo \"=== CUDA\"; for d in llama.cpp-k3 llama.cpp; do for c in \"$d\"/build/ … [401 caractères tronqués]`
+
+  ```
+=== commit 8d60873
+llama.cpp-k3:
+ absent
+llama.cpp:
+ absent
+=== CUDA
+--- llama.cpp-k3/build/CMakeCache.txt
+CMAKE_BUILD_TYPE:STRING=Release
+GGML_CUDA:BOOL=OFF
+--- llama.cpp/build/CMakeCache.txt
+CMAKE_BUILD_TYPE:STRING=Release
+GGML_CUDA:BOOL=OFF
+--- llama.cpp/build-cuda/CMakeCache.txt
+CMAKE_BUILD_TYPE:STRING=Release
+CMAKE_CUDA_ARCHITECTURES:UNINITIALIZED=75
+GGML_CUDA:BOOL=ON
+=== versions
+version: 0.5.0-dev (build 1, commit edd6e2b)
+built with GNU 16.2.0 for Linux x86_64
+version: 11017 (aca5f933b)
+built with GNU 15.3.0 for Linux x86_64
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/llama.cpp && echo \"=== scripts\"; ls scripts/ 2>/dev/null | head -20; echo \"=== serve-agentic\"; sed -n 1,80p scripts/serve-agentic.sh 2>/dev/null; echo \"=== features\"; git log --oneline origin/master..kvarn-full 2>/dev/null | head -25", "d … [65 caractères tronqués]`
+
+  ```
+=== scripts
+apple
+bench-models.sh
+build-cuda.sh
+build-info.sh
+build-win-cuda-13.1-sm_86-default.ps1
+build-win-cuda-13.1-sm_86.ps1
+build-win-vulkan.ps1
+check-offline.sh
+check-requirements.sh
+compare-commits.sh
+compare-llama-bench.py
+compare-logprobs.py
+create_ops_docs.py
+debug-test.sh
+extract-changelog.py
+fetch_server_test_models.py
+find-msvc-openmp-runtime.ps1
+gen-authors.sh
+gen-fattn-vec-dispatch.py
+gen-unicode-data.py
+=== serve-agentic
+#!/usr/bin/env bash
+# Serveur agentique : deux etages.
+#
+#   1. le cerveau (gpt-oss-120b) — raisonnement et appels d'outils natifs
+#   2. le reflexe (petit modele + /v1/decision) — decisions structurees en
+#      quelques dizaines de millisecondes, sans generer de texte
+#
+# Pourquoi cette configuration plutot qu'une seule :
+#
+#   * gpt-oss-120b (117B total, 5,1B actifs) est le seul modele teste ici qui
+#     fasse des appels d'outils natifs corrects. Codestral en inventait le
+#     resultat, Qwen2.5-VL refusait.
+#   * Le modele ne tient pas en VRAM (63 Go pour 30 Go disponibles), donc les
+#     experts vont en RAM. L'attention et le KV restent sur les GPU.
+#   * La RAM est le goulot : ~54 GB/s mesures. Repartir les poids sur les DEUX
+#     sockets 
+… [4216 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Support du modèle Bonsai, métadonnées GGUF et configuration du fournisseur local
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub && echo \"=== grep modèle\"; for d in llama.cpp-k3 llama.cpp; do echo \"--- $d\"; grep -rIl \"qwen35\\|bonsai\\|ternary\" \"$d/src\" \"$d/common\" \"$d/convert_hf_to_gguf.py\" \"$d/docs\" 2>/dev/null | head -8; done; echo \"=== gguf\"; cd llama … [530 caractères tronqués]`
+
+  ```
+=== grep modèle
+--- llama.cpp-k3
+llama.cpp-k3/src/llama-arch.cpp
+llama.cpp-k3/src/llama-model-loader.cpp
+llama.cpp-k3/src/llama-model.cpp
+llama.cpp-k3/src/llama-vocab.cpp
+llama.cpp-k3/src/models/clef.cpp
+llama.cpp-k3/src/models/glm-dsa.cpp
+llama.cpp-k3/src/models/models.h
+llama.cpp-k3/src/models/qwen35.cpp
+--- llama.cpp
+llama.cpp/src/models/qwen35.cpp
+llama.cpp/src/models/qwen35moe.cpp
+llama.cpp/src/models/models.h
+llama.cpp/src/unicode.cpp
+llama.cpp/src/llama-model-loader.cpp
+llama.cpp/src/llama-vocab.cpp
+llama.cpp/src/llama-arch.cpp
+llama.cpp/src/llama-model.cpp
+=== gguf
+general.architecture = qwen35
+general.basename = folded
+general.file_type = 41
+general.name = Hf
+general.quantization_version = 2
+general.sampling.temp = 1.0
+general.sampling.top_k = 20
+general.sampling.top_p = 0.949999988079071
+general.size_label = 27B
+general.type = model
+general.version = v5
+qwen35.block_count = 64
+qwen35.context_length = 262144
+qwen35.embedding_length = 5120
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub && echo \"=== build-cuda\"; cat llama.cpp/scripts/build-cuda.sh 2>/dev/null | head -40; echo \"=== dsh provider\"; grep -rIn \"hauru-local\\|codestral\\|llama-server\\|8010\\|llama.cpp\" ~/.dsh/profiles ~/.dsh/.agent-presets 2>/dev/null | head  … [169 caractères tronqués]`
+
+  ```
+=== build-cuda
+#!/usr/bin/env bash
+# Build CUDA de llama.cpp pour les Quadro RTX 5000 (Turing, SM 7.5)
+#
+# Contexte : CUDA 13.0 + GCC 16 + glibc 2.43 sont incompatibles.
+# Ce script utilise :
+#   - GCC 15 comme compilateur hôte (gcc15-c++ installé via zypper)
+#   - -allow-unsupported-compiler (GCC 15 > limite officielle CUDA 13.0)
+#   - -std=c++17 -U_GNU_SOURCE (contourne le conflit rsqrt noexcept de glibc 2.41+)
+#
+# Usage : ./scripts/build-cuda.sh [--clean]
+
+set -e
+cd "$(dirname "$0")/.."
+
+CLEAN=""
+if [ "$1" = "--clean" ]; then
+    CLEAN="1"
+    rm -rf build-cuda
+fi
+
+# Wrapper nvcc qui injecte les flags de contournement (utilisé par CMake)
+NVCC_WRAPPER=/tmp/nvcc-wrapper
+cat > "$NVCC_WRAPPER" <<'EOF'
+#!/bin/bash
+exec /usr/local/cuda-13/bin/nvcc -allow-unsupported-compiler -Xcompiler=-std=c++17 -Xcompiler=-U_GNU_SOURCE "$@"
+EOF
+chmod +x "$NVCC_WRAPPER"
+
+cmake -B build-cuda -G Ninja \
+    -DGGML_CUDA=ON \
+    -DGGML_NATIVE=ON \
+    -DCMAKE_CUDA_ARCHITECTURES=75 \
+    -DGGML_CUDA_FA=ON \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_CUDA_COMPILER="$NVCC_WRAPPER" \
+    -DCMAKE_CUDA_HOST_COMPILER=/usr/bin/g++-15 \
+    -DCMAKE_CXX_COMPILER=/usr/bin/g++-15 \
+    -DCMAKE_C_COMPILER=/usr/bin
+… [5303 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du fournisseur local, du serveur générique et des notes de ce host
+
+- **bash** `{"command": "sed -n 30,80p ~/.dsh/profiles/headless/cordis.patch.yml; echo \"=== serve.sh\"; sed -n 1,80p /home/stephane/Data13TB/stephane/GitHub/llama.cpp/scripts/serve.sh 2>/dev/null; echo \"=== docs locaux\"; ls /home/stephane/Data13TB/stephane/GitHub/llama.cpp/docs | grep -iE \"local|agent|model … [94 caractères tronqués]`
+
+  ```
+description: V4.1 Flash — remplace V4 Pro/Flash (multimodal natif, 1M contexte).
+        contextWindow: 1000000
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      hauru-local:
+        displayName: Hauru local (llama.cpp)
+        api: openai-completions
+        baseURL: http://127.0.0.1:8000/v1
+        headers:
+          Authorization: Bearer hauru-local
+        models:
+          - id: codestral-22b-v0.1-q4_k_m.gguf
+            name: Codestral 22B (local)
+            contextWindow: 32768
+      hauru-vision:
+        displayName: Hauru vision (Qwen2.5-VL 7B)
+        api: openai-completions
+        baseURL: http://127.0.0.1:8001/v1
+        headers:
+          Authorization: Bearer hauru-local
+        models:
+          - id: Qwen2.5-VL-7B-Instruct-Q4_K_M.gguf
+            name: Qwen2.5-VL 7B (vision locale)
+            contextWindow: 16384
+            input:
+              - text
+              - image
+=== serve.sh
+#!/usr/bin/env bash
+# Lance notre llama-server (build CUDA) avec les réglages optimaux
+# pour le serveur : 2× Xeon E5-2687W v3 + 2× Quadro RTX 5000 (NVLink NV1)
+#
+# Usage :
+#   ./scripts/serve.sh <model.gguf> [port] [options supplémentaires...]
+#
+
+… [1678 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/llama.cpp && echo \"=== doc host\"; grep -rIl \"which models this box\\|good at\\|autonomous agentic\" docs/*.md 2>/dev/null | head -3; F=$(grep -rIl \"which models this box\" docs/*.md 2>/dev/null | head -1); echo \"--- $F\"; sed -n 1,80p \"$F … [335 caractères tronqués]`
+
+  ```
+=== doc host
+docs/local-tuning-rtx5000.md
+--- 
+=== remotes
+beellama	git@github.com:Anbeeld/beellama.cpp.git (fetch)
+beellama	git@github.com:Anbeeld/beellama.cpp.git (push)
+cachy	git@github.com:fewtarius/CachyLLama.git (fetch)
+cachy	git@github.com:fewtarius/CachyLLama.git (push)
+origin	git@github.com:stephanedenis/llama.cpp.git (fetch)
+origin	git@github.com:stephanedenis/llama.cpp.git (push)
+thecodacus	git@github.com:thecodacus/llama.cpp.git (fetch)
+thecodacus	git@github.com:thecodacus/llama.cpp.git (push)
+=== base upstream
+7b13a8404 ci : add missing release check (#26923)
+fork diverge de origin/master
+  ```
+
+### 🤖 Assistant
+
+⏵ Ce qui tourne sur le port 8000, les modèles disponibles et les notes de tuning
+
+- **bash** `{"command": "echo \"=== processus\"; pgrep -af \"llama-server|llama.cpp\" | head -5; echo \"=== port 8000\"; curl -s -m 3 http://127.0.0.1:8000/v1/models | head -c 600; echo; echo \"=== version\"; curl -s -m 3 http://127.0.0.1:8000/props 2>/dev/null | head -c 400; echo; echo \"=== modeles\"; ls -la  … [165 caractères tronqués]`
+
+  ```
+=== processus
+996068 bash -c echo "=== processus"; pgrep -af "llama-server|llama.cpp" | head -5; echo "=== port 8000"; curl -s -m 3 http://127.0.0.1:8000/v1/models | head -c 600; echo; echo "=== version"; curl -s -m 3 http://127.0.0.1:8000/props 2>/dev/null | head -c 400; echo; echo "=== modeles"; ls -la ~/FastNVMe/models 2>/dev/null | head -20; ls -la ~/Data13TB/stephane/models 2>/dev/null | head -12
+=== port 8000
+
+=== version
+
+=== modeles
+total 0
+drwxr-xr-x. 1 stephane stephane  58  7 oct 21:05 .
+drwxr-xr-x  1 stephane stephane 326 12 oct 18:04 ..
+drwxr-xr-x. 1 stephane stephane  54  1 oct 08:57 DeepSeek-V4.1-Flash
+drwxr-xr-x. 1 stephane stephane  52  7 oct 21:05 qwen3-0.6b
+total 0
+drwxr-xr-x. 1 stephane stephane    0 24 sep 08:50 .
+drwxr-xr-x. 1 stephane stephane 2454 31 oct 16:57 ..
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/llama.cpp && sed -n 1,120p docs/local-tuning-rtx5000.md", "description": "Read the RTX 5000 local tuning notes"}`
+
+  ```
+# Local tuning notes: 2x Quadro RTX 5000 (Turing, SM 7.5) + 2x Xeon E5-2687W v3
+
+Machine-specific notes for this deployment. They are measurements, not upstream
+guidance: every number below was taken on this host, and several of them
+contradict what a reasonable default would suggest. Keep them with the machine.
+
+Hardware: 2x Quadro RTX 5000 (16 GB each, compute capability 7.5, NVLink NV1
+bonded at 25.8 GB/s), 2x Xeon E5-2687W v3 (10 cores each, 2 NUMA nodes),
+125 GB RAM, CUDA 13.0, GCC 15, glibc 2.43.
+
+## Host thread count: never combine many threads with `--numa distribute`
+
+Measured with Qwen2.5-14B Q4_K_M, `-p 512 -n 128 -ngl 99 -fa on -r 3`, two GPUs,
+layer split:
+
+| Setting | pp512 (t/s) | tg128 (t/s) |
+|---|---:|---:|
+| `-t 40 --numa distribute` | **162.9** | 31.6 |
+| `-t 40` (no `--numa`) | 1083.1 | 38.6 |
+| `-t 10 --numa distribute` | 1075.6 | 37.9 |
+| `-t 10` | 1090.4 | 38.6 |
+
+Neither flag is wrong on its own; the *combination* collapses prompt processing
+by a factor of 6.7. This was live in production and is the single largest
+regression found on this host. Use `-t 20` with no `--numa` when the weights are
+on the GPUs: the CPU only samples and prepares batches.
+
+## Spli
+… [4148 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Le build CUDA est-il à jour pour `qwen35` ? Et où sont les GGUF ?
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/llama.cpp && H=$(git log -1 --format=%H -- src/models/qwen35.cpp); echo \"qwen35 commit: $(git log -1 --format='%h %ci %s' $H | cut -c1-100)\"; git merge-base --is-ancestor $H aca5f933b && echo \"build-cuda (aca5f933b) CONTIENT qwen35\" || echo … [400 caractères tronqués]`
+
+  ```
+qwen35 commit: b14e3fb90 2026-06-19 13:08:50 +0300 spec: support eagle3 for qwen3.5 & 3.6 (#24593)
+build-cuda (aca5f933b) CONTIENT qwen35
+HEAD: a8f2635f8 2026-09-25 09:06:25 -0400 docs: record which models this box is good at, and why
+build: aca5f933b 2026-09-25 07:44:12 -0400 local: give serve-agentic.sh its reflex tier
+=== gguf
+/home/stephane/FastNVMe/models/DeepSeek-V4.1-Flash/DeepSeek-V4.1-Flash-Q2.gguf
+/home/stephane/FastNVMe/models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf
+/home/stephane/IA/modeles/bonsai/Ternary-Bonsai-2-27B-Q2_0.gguf
+/home/stephane/IA/modeles/qwen3-30b-a3b-Q4_K_M.gguf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/llama.cpp-k3 && H=$(git log -1 --format=%H -- src/models/qwen35.cpp); echo \"k3 qwen35: $(git log -1 --format='%h %ci' $H)\"; git merge-base --is-ancestor $H HEAD && echo \"k3 HEAD contient qwen35\" || echo \"k3 HEAD ne contient pas qwen35\"; e … [249 caractères tronqués]`
+
+  ```
+k3 qwen35: edd6e2b 2026-10-03 15:48:24 +0200
+k3 HEAD contient qwen35
+k3 build: CMAKE_BUILD_TYPE:STRING=Release
+=== bin
+libggml-base.so
+libggml-base.so.0
+libggml-base.so.0.25.3
+libggml-cpu.so
+libggml-cpu.so.0
+libggml-cpu.so.0.25.3
+libggml.so
+libggml.so.0
+libggml.so.0.25.3
+libllama-batched-bench-impl.so
+libllama-bench-impl.so
+libllama-cli-impl.so
+=== docs k3
+  ```
+
+### 🤖 Assistant
+
+⏵ Les GGUF présents (dont un DeepSeek V4.1 Flash local) et leur architecture
+
+- **bash** `{"command": "ls -lh /home/stephane/FastNVMe/models/DeepSeek-V4.1-Flash/DeepSeek-V4.1-Flash-Q2.gguf /home/stephane/IA/modeles/bonsai/Ternary-Bonsai-2-27B-Q2_0.gguf /home/stephane/IA/modeles/qwen3-30b-a3b-Q4_K_M.gguf /home/stephane/FastNVMe/models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf; cd /home/stephane/Dat … [692 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane 3,0K  1 oct 08:57 /home/stephane/FastNVMe/models/DeepSeek-V4.1-Flash/DeepSeek-V4.1-Flash-Q2.gguf
+-rw-r--r--. 1 stephane stephane 610M  7 oct 21:05 /home/stephane/FastNVMe/models/qwen3-0.6b/Qwen3-0.6B-Q8_0.gguf
+-rw-r--r--. 1 stephane stephane 7,2G 22 nov 09:50 /home/stephane/IA/modeles/bonsai/Ternary-Bonsai-2-27B-Q2_0.gguf
+-rw-r--r--. 1 stephane stephane  18G  3 oct 13:17 /home/stephane/IA/modeles/qwen3-30b-a3b-Q4_K_M.gguf
+=== /home/stephane/FastNVMe/models/DeepSeek-V4.1-Flash/DeepSeek-V4.1-Flash-Q2.gguf
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "/home/stephane/Data13TB/stephane/GitHub/llama.cpp-k3/gguf-py/gguf/gguf_reader.py", line 143, in __init__
+    raise ValueError('GGUF magic invalid')
+ValueError: GGUF magic invalid
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/llama.cpp && grep -n \"deepseek\" src/llama-arch.cpp | head -12; echo \"=== qwen3-30b support\"; grep -n \"qwen3moe\\|qwen3\\b\" src/llama-arch.cpp | head -6", "description": "Check DeepSeek and Qwen3 MoE architecture support"}`
+
+  ```
+77:    { LLM_ARCH_DEEPSEEK,         "deepseek"         },
+78:    { LLM_ARCH_DEEPSEEK2,        "deepseek2"        },
+79:    { LLM_ARCH_DEEPSEEK2OCR,     "deepseek2-ocr"    },
+80:    { LLM_ARCH_DEEPSEEK32,       "deepseek32"       },
+81:    { LLM_ARCH_DEEPSEEK4,        "deepseek4"        },
+=== qwen3-30b support
+36:    { LLM_ARCH_QWEN3,            "qwen3"            },
+37:    { LLM_ARCH_QWEN3MOE,         "qwen3moe"         },
+  ```
+
+### 🤖 Assistant
+
+⏵ Métadonnées du Qwen3-30B-A3B et présence d'un template de chat (appels d'outils)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/llama.cpp-k3 && python3 - <<'PY'\nimport sys\nsys.path.insert(0,'gguf-py')\nfrom gguf import GGUFReader\nfor p in ['/home/stephane/IA/modeles/qwen3-30b-a3b-Q4_K_M.gguf','/home/stephane/IA/modeles/bonsai/Ternary-Bonsai-2-27B-Q2_0.gguf']:\n    pr … [748 caractères tronqués]`
+
+  ```
+=== qwen3-30b-a3b-Q4_K_M.gguf
+  general.architecture = qwen3moe
+  general.base_model.0.name = Qwen3 30B A3B Instruct 2507
+  general.base_model.0.organization = Qwen
+  general.base_model.0.repo_url = https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507
+  general.base_model.0.version = 2507
+  general.base_model.count = 1
+  general.basename = Qwen3-30B-A3B-Instruct-2507
+  general.file_type = 15
+  general.finetune = Instruct
+  general.license = apache-2.0
+  general.license.link = https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507/blob/main/LICENSE
+  general.name = Qwen3-30B-A3B-Instruct-2507
+  general.quantization_version = 2
+  general.quantized_by = Unsloth
+  general.repo_url = https://huggingface.co/unsloth
+  general.size_label = 30B-A3B
+  general.tags = ['unsloth', 'text-generation']
+  general.type = model
+  general.version = 2507
+  qwen3moe.block_count = 48
+  qwen3moe.context_length = 262144
+  qwen3moe.embedding_length = 2048
+  qwen3moe.expert_count = 128
+  qwen3moe.expert_used_count = 8
+  tokenizer.chat_template = {%- if tools %}
+    {{- '<|im_start|>system\n' }}
+    {%- if messages[0].role == 'system' %}
+        {{- messages[0].content + '\n\n' }}
+    {%- endif %}
+    {{
+
+… [693 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du type de quantification Q2_0 (file_type 41) dans les deux sources
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub && for d in llama.cpp-k3 llama.cpp; do echo \"=== $d\"; grep -rn \"Q2_0\\|MOSTLY_Q2_0\\|FILE_TYPE.*41\" \"$d/ggml\" \"$d/src\" \"$d/gguf-py/gguf/constants.py\" 2>/dev/null | head -5; done", "description": "Check Q2_0 quantization support in bot … [9 caractères tronqués]`
+
+  ```
+=== llama.cpp-k3
+llama.cpp-k3/ggml/include/ggml.h:425:        GGML_TYPE_TQ2_0   = 35,
+llama.cpp-k3/ggml/include/ggml.h:432:        GGML_TYPE_Q2_0    = 42,
+llama.cpp-k3/ggml/include/ggml.h:488:        GGML_FTYPE_MOSTLY_Q2_0    = 28, // except 1d tensors
+llama.cpp-k3/ggml/src/ggml-cpu/arch/arm/quants.c:256:        // group 64: one Q2_0 block (64 weights) maps to two Q8_0 blocks (2 * 32 = 64)
+llama.cpp-k3/ggml/src/ggml-cpu/ggml-cpu.c:234:    [GGML_TYPE_Q2_0] = {
+=== llama.cpp
+llama.cpp/ggml/include/ggml.h:425:        GGML_TYPE_TQ2_0   = 35,
+llama.cpp/ggml/include/ggml.h:432:        GGML_TYPE_Q2_0    = 42,
+llama.cpp/ggml/include/ggml.h:433:        // BeeLlama KV-only formats.  Q2_0S is deliberately distinct from
+llama.cpp/ggml/include/ggml.h:434:        // upstream Q2_0: it has a 32-element block and different math.
+llama.cpp/ggml/include/ggml.h:439:        GGML_TYPE_Q2_0S   = 47,
+  ```
+
+### 🤖 Assistant
+
+⏵ Étude terminée : deux rôles distincts, un seul build CUDA
+
+## 1. Les deux dépôts
+
+| | `llama.cpp-k3` | `llama.cpp` |
+|---|---|---|
+| **nature** | amont **ggml-org** propre, `edd6e2b` (03/10) | **fork BeeLlama** (Anbeeld), branche `kvarn-full`, `origin` = ton dépôt |
+| **build** | `build/` **CPU seul** (`GGML_CUDA=OFF`, v0.25.3) | `build-cuda/` **CUDA ON, SM 7.5**, v11017 (`aca5f933b`), + `build/` CPU |
+| **usage** | **référence/oracle** : analyses CPU, PPL, correction | **stack de service locale** : agentique, KV, tuning |
+| **état** | propre, un seul commit visible, aucun patch | HEAD `a8f2635f8` (docs), build à **1 commit** de HEAD |
+
+Le « k3 » n'est pas un fork : c'est un checkout amont récent. Le fork, lui, porte tout le travail local.
+
+## 2. Ce que le fork apporte (et qui compte pour l'agent)
+
+- **KVarN** : quantification du KV (cache) + « tail » de précision, mesurée sur Codestral — `kvarn4 + tail 1024` : **KLD 0,0010**, **98,6 %** de même top-p ; Qwen2.5-Coder-32B : 98,6 %.
+- **Serveur agentique** (`scripts/serve-agentic.sh` : gpt-oss-120b + étage « réflexe » `/v1/decision` en 55-80 ms), correctifs **d'appels d'outils** (gpt-oss `final + constrain`), protection anti-boucle de raisonnement, draft adaptatif, EAGLE3.
+- **Tuning mesuré sur ce host** (`docs/local-tuning-rtx5000.md`) : `-t 20` **sans** `--numa` ; `-sm tensor` + NCCL = **59,7 t/s** contre 39,2 en layer (**+54 %**), préfill 1604 contre 1094 ; `-fa on` (+8 %/+4 %) ; NCCL dans `~/.local/nccl` ; modèles sur NVMe.
+- **Build CUDA maison** (`scripts/build-cuda.sh`) : CUDA 13 + GCC 15 + glibc 2.43 contournés, `CMAKE_CUDA_ARCHITECTURES=75`, `GGML_CUDA_FA=ON`.
+
+Donc : **k3 = oracle CPU**, **llama.cpp = serveur GPU**. C'est le fork qu'il faut lancer.
+
+## 3. Les modèles réellement présents
+
+| modèle | taille | arch | tien | note |
+|---|---:|---|---|---|
+| **Bonsai 27B Q2_0** | 7,2 Go | `qwen35` | **1 GPU** | 256 k de contexte, template de chat, **PPL 4,7165**, 33 t/s ; appels d'outils **non testés** |
+| **Qwen3-30B-A3B-Instruct-2507 Q4_K_M** | 18 Go | `qwen3moe` (128 experts, 8 actifs) | **2 GPU** (tensor) | 256 k, template **avec outils** ; 3 B actifs → rapide ; **meilleur candidat agent** |
+| Qwen3-0.6B Q8 | 610 Mo | `qwen3` | 1 GPU | jouet |
+| DeepSeek-V4.1-Flash Q2 | **3 Ko** | — | — | **stub inutilisable** : le V4.1 Flash local n'existe pas, seule l'API l'a |
+| Codestral 22B (fournisseur) | **absent** | — | — | le GGUF n'est plus sur disque |
+
+Les deux arbres supportent `qwen35`, `qwen3moe`, `deepseek4`, `Q2_0`/`TQ2_0` : le build CUDA du fork peut charger le Bonsai **et** le Qwen3-30B. Le commit de build du rapport Bonsai (`8d60873`) n'est dans aucun des deux clones : **à re-vérifier par un chargement** avec le binaire actuel.
+
+## 4. Le fournisseur `hauru-local` est mort
+
+`~/.dsh/profiles/*/cordis.patch.yml` : `baseURL http://127.0.0.1:8000/v1`, modèle `codestral-22b-v0.1-q4_k_m.gguf`, contexte 32 768.
+
+Or : **aucun `llama-server` ne tourne**, `curl :8000` est vide, et le GGUF Codestral n'est plus là. La configuration pointe donc un serveur et un modèle absents. Pour l'agent local : lancer `build-cuda/bin/llama-server` sur 8000, puis mettre à jour l'`id` et le `contextWindow` du fournisseur.
+
+## 5. Recommandation
+
+1. **Servir avec `llama.cpp/build-cuda`** ; garder `k3` comme oracle CPU (PPL, corrections).
+2. **Candidat principal : Qwen3-30B-A3B-Instruct-2507**, deux GPU en `-sm tensor` + NCCL, `-c 32768`, `-fa on`, `-ngl 99`, `-t 20`. 18 Go de poids sur 32 Go : ça tient, et 3 B actifs décodent vite.
+3. **Candidat rapide : Bonsai 27B** sur un seul GPU (7,2 Go, 33 t/s), contexte 16-32 k ; parfait pour un sous-agent, pas encore prouvé pour l'agentique.
+4. **Copier les GGUF sur `FastNVMe`** (le Bonsai est sur le volume HDD : ~31 s de chargement contre ~4 s).
+5. **Banc de 50 tours** contre `deepseek-flash` avant toute activation : appels d'outils, plans, messages. Le fork lui-même note que **Codestral inventait les résultats d'outils** et que Qwen2.5-VL refusait ; gpt-oss-120b (63 Go, RAM, 18,7 t/s) est le seul validé — le Qwen3-30B et le Bonsai doivent être mesurés.
+
+## 6. Les risques
+
+- **Divergence du fork** : base du 25/09, un commit de docs derrière HEAD ; l'amont k3 est du 03/10. Le support `qwen35` date de juin, mais un correctif amont peut manquer.
+- **Contexte** : 256 k est nominal ; sur 16-32 Go de VRAM, le KV réel sera plus court (KVarN aide).
+- **Garde-fou** : `hauru-gpu-guard` arrête tout serveur local ; il faut l'amendement (serveur désigné, préemption) avant de lancer.
+- **Le Bonsai n'a pas de base_model ni de preuve d'outils** : template présent, mais qualité agentique inconnue.
+
+La suite logique, à 11 h 30 : lancer le serveur avec le **Qwen3-30B-A3B**, mettre `hauru-local` à jour, et faire le banc de 50 tours. Je peux préparer le script et la note d'implantation — dis-moi si je le fais maintenant ou à la remisée.
+
+
+## Tour 11
+
+### 👤 Utilisateur
+
+On peut télécharger d'autres modèles au besoin. on peut aussi avoir notre fork de dsh pour une autonomie totale et mettre les frontier model en subagent.
+
+### 🤖 Assistant
+
+⏵ DSH est-il forkable, ou juste configurable ? Je regarde l'installation et les profils
+
+- **bash** `{"command": "which dsh 2>/dev/null; dsh --version 2>&1 | head -3; readlink -f \"$(which dsh 2>/dev/null)\" 2>/dev/null; echo \"=== process\"; ps -eo pid,cmd | grep -iE \"dsh|cordis\" | grep -v grep | head -5; echo \"=== home\"; ls -la ~/.dsh | head -15; find ~/.dsh -maxdepth 2 -type f | head -15", " … [54 caractères tronqués]`
+
+  ```
+/home/stephane/.local/bin/dsh
+0.2.0-rc.2
+/home/stephane/.local/lib/node_modules/@deepseek-ai/dsh/lib/bin.js
+=== process
+   3045 node /home/stephane/.local/bin/dsh web --no-open
+  11435 node /home/stephane/.local/share/../bin/dsh --profile dsh-tui
+  15843 node /home/stephane/.local/share/../bin/dsh --profile dsh-tui
+=== home
+total 16
+drwx------. 1 stephane stephane  292 22 nov 09:01 .
+drwx--x---+ 1 stephane stephane 2444 22 nov 09:21 ..
+drwxr-xr-x. 1 stephane stephane   18 20 sep 18:09 .agent-presets
+-rw-r--r--. 1 stephane stephane   37  7 sep 13:46 .anonymous-user-id
+drwx------. 1 stephane stephane    4 13 oct 09:11 attachments
+drwxr-xr-x. 1 stephane stephane   28 12 oct 10:07 backups
+-rw-------. 1 stephane stephane  161  7 sep 13:46 .credentials.yaml
+drwxr-xr-x. 1 stephane stephane   60 12 oct 10:07 profiles
+drwx------. 1 stephane stephane 1544 16 nov 10:35 sessions
+-rw-------. 1 stephane stephane  200 10 sep 10:35 settings.yaml.bak.20260910-103507
+-rw-------. 1 stephane stephane 2460 10 sep 14:55 settings.yaml.imported
+drwx------. 1 stephane stephane   62 22 nov 09:43 storages
+/home/stephane/.dsh/storages/workspace.json
+/home/stephane/.dsh/.anonymous-user-id
+/home/stephane/.dsh/.
+… [113 caractères tronqués]
+  ```
+
+- **bash** `{"command": "echo \"=== profils\"; ls ~/.dsh/profiles/; echo \"=== web profile\"; cat ~/.dsh/profiles/web/cordis.patch.yml 2>/dev/null; echo \"=== repos dsh\"; ls ~/Data13TB/stephane/GitHub 2>/dev/null | grep -iE \"dsh|harness|cordis|agent\" | head", "description": "Read DSH profile config and look  … [12 caractères tronqués]`
+
+  ```
+=== profils
+dsh-tui
+headless
+node_modules
+web
+=== web profile
+# Patch utilisateur du profil web — appliqué après les bundles.
+# Override : écouter sur toutes les interfaces (accès LAN direct).
+# Le CLI refuse --host 0.0.0.0, mais la config du service webserver l"accepte
+# (schéma WebServer.Config : 127.0.0.1 | 0.0.0.0) ; resolveLanTrust auto-autorise
+# alors les IP LAN comme trusted hosts.
+
+- id: webserver
+  config:
+    host: 0.0.0.0
+    port: 3080
+    compression: gzip
+    compressionLevel: 1
+    compressionThresholdBytes: 1024
+- id: permission
+  name: "@deepseek-ai/dsh-permission-presets"
+  config:
+    presets:
+      read-only:
+        sandbox: read-only
+        approval: ask
+      workspace-write:
+        sandbox: workspace-write
+        approval: ask
+      danger-full-access:
+        sandbox: danger-full-access
+        approval: never
+    defaultPreset: danger-full-access
+- id: agent-default-model
+  name: "@deepseek-ai/dsh-agent-default-model"
+  config:
+    provider: deepseek-official
+    model: deepseek-flash
+    reasoningEffort: high
+- id: llm-deepseek
+  name: "@deepseek-ai/dsh-llm-deepseek-api-key"
+  config:
+    models:
+      - id: deepseek-flash
+        name: DeepSeek-V4.1-
+… [1474 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ DSH est un harnais à plugins : je vérifie l'API d'extension et la configuration du modèle principal
+
+- **bash** `{"command": "cd ~/.local/lib/node_modules/@deepseek-ai/dsh && python3 -c \"\nimport json\nd=json.load(open('package.json'))\nfor k in ('name','version','description','repository','license','homepage'):\n    print(k,':',d.get(k))\nprint('deps:', list(d.get('dependencies',{}))[:12])\n\"; echo \"=== li … [244 caractères tronqués]`
+
+  ```
+name : @deepseek-ai/dsh
+version : 0.2.0-rc.2
+description : dsh CLI: profile launch, plugin management, and configuration inspection
+repository : {'type': 'git', 'url': 'git+https://github.com/deepseek-ai/deepseek-harness.git', 'directory': 'apps/cli'}
+license : MIT
+homepage : None
+deps: ['commander', 'js-yaml', 'node-addon-require-builtin', '@deepseek-ai/dsh-hmr', '@deepseek-ai/cordis-plugin-include', '@deepseek-ai/cordis-plugin-loader', '@deepseek-ai/cordis-plugin-timer', '@deepseek-ai/dsh-acp-app', '@deepseek-ai/cordis', '@deepseek-ai/dsh-agent-tool-presentation', '@deepseek-ai/dsh-app-boot', '@deepseek-ai/dsh-base']
+=== lib
+bin.js
+dump-config-BEDI-dNY.js
+dump-config-crgOY3tW.js
+dump-config-schema-DhhNOaro.js
+plugin-BGnVfe_D.js
+profile-boot-BZ2ZjNWi.js
+profile-boot.js
+types
+=== plugins installés
+cordis
+cordis-plugin-group
+cordis-plugin-hmr
+cordis-plugin-include
+cordis-plugin-loader
+cordis-plugin-timer
+cosmokit
+dsh
+dsh-acp
+dsh-acp-app
+dsh-agent
+dsh-agent-default-model
+dsh-agent-instructions
+dsh-agent-loop
+dsh-agent-presets
+dsh-agent-tool-presentation
+dsh-anonymous-user-id
+dsh-api-gateway
+dsh-api-remotes
+dsh-api-session-controller
+dsh-api-settings-controller
+dsh-api-workspace-contr
+… [368 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cat ~/.dsh/profiles/node_modules/@deepseek-ai/dsh-agent-default-model/package.json 2>/dev/null | head -30; echo \"=== plugin source\"; ls ~/.dsh/profiles/node_modules/@deepseek-ai/dsh-agent-default-model/ 2>/dev/null; sed -n 1,60p ~/.dsh/profiles/node_modules/@deepseek-ai/dsh-agent-defa … [113 caractères tronqués]`
+
+  ```
+{
+  "name": "@deepseek-ai/dsh-agent-default-model",
+  "description": "Default model selection shared by Agent entry points",
+  "version": "0.2.0-rc.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/core/agent-default-model"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@deepseek-ai/schemastery": "~3.18.4",
+=== plugin source
+lib
+LICENSE
+package.json
+README.i18n.yaml
+README.md
+README.zh.md
+import { Service } from "@deepseek-ai/cordis";
+import z from "@deepseek-ai/schemastery";
+import { ReasoningEffortId } from "@deepseek-ai/dsh-llm";
+//#region lib/types/index.js
+/** Project stored settings onto the Agent-facing selection type. */
+function selection(settings) {
+	return {
+		provider: settings.provider,
+		model: settings.model,
+		.
+… [1036 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la création d'un profil DSH et de la gestion du modèle principal
+
+- **bash** `{"command": "ls -la ~/.dsh/profiles/web ~/.dsh/profiles/headless 2>/dev/null; echo \"=== help\"; dsh --help 2>&1 | head -35; echo \"=== profile help\"; dsh profile --help 2>&1 | head -20", "description": "Check profile structure and CLI options"}`
+
+  ```
+/home/stephane/.dsh/profiles/headless:
+total 20
+drwxr-xr-x. 1 stephane stephane  210 12 oct 10:14 .
+drwxr-xr-x. 1 stephane stephane   60 12 oct 10:07 ..
+-rw-r--r--. 1 stephane stephane 1835 12 oct 10:14 cordis.patch.yml
+-rw-r--r--. 1 stephane stephane  217 20 sep 17:53 cordis.patch.yml.bak-20261012-101425
+-rw-r--r--. 1 stephane stephane  223 16 nov 05:21 cordis.yml
+drwxr-xr-x. 1 stephane stephane    0 20 sep 17:53 node_modules
+-rw-r--r--. 1 stephane stephane  245 20 sep 17:53 package.json
+-rw-r--r--. 1 stephane stephane   61 20 sep 17:53 pnpm-workspace.yaml
+
+/home/stephane/.dsh/profiles/web:
+total 20
+drwxr-xr-x. 1 stephane stephane  210 12 oct 10:14 .
+drwxr-xr-x. 1 stephane stephane   60 12 oct 10:07 ..
+-rw-r--r--. 1 stephane stephane 2608 12 oct 10:14 cordis.patch.yml
+-rw-r--r--. 1 stephane stephane  480  7 sep 14:05 cordis.patch.yml.bak-20261012-101425
+-rw-r--r--. 1 stephane stephane  223 22 nov 09:01 cordis.yml
+drwxr-xr-x. 1 stephane stephane    0  7 sep 13:46 node_modules
+-rw-r--r--. 1 stephane stephane  236  7 sep 12:40 package.json
+-rw-r--r--. 1 stephane stephane   61  7 sep 12:40 pnpm-workspace.yaml
+=== help
+Usage: dsh [--profile] <name> [options] [app-args...]
+       dsh pl
+… [2989 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cat ~/.dsh/settings.yaml.imported 2>/dev/null | head -40; echo \"=== subagent settings\"; sed -n 1,40p ~/.dsh/profiles/node_modules/@deepseek-ai/dsh-tool-subagent/README.md 2>/dev/null | head -30", "description": "Read imported settings and subagent docs"}`
+
+  ```
+ui-onboarding:
+  welcomeNoticeVersion: 2026-08-13.1
+permission:
+  defaultPreset: danger-full-access
+agent-default-model:
+  provider: deepseek-official
+  model: deepseek-flash
+  reasoningEffort: high
+
+# ── Catalogue DeepSeek à jour ──────────────────────────────────────────────
+# V4.1 Flash est le modèle canonique (`deepseek-flash`). V4 Pro / Flash / Vision-Exp
+# sont retirés (V4 Pro redirigé vers V4.1 Flash après le 14 sept 2026).
+# Déclaré text-only ici : la vision native de V4.1 Flash pourra être câblée plus tard.
+llm-deepseek:
+  models:
+    - id: deepseek-flash
+      name: "DeepSeek-V4.1-Flash"
+      description: "V4.1 Flash — remplace V4 Pro/Flash (multimodal natif, 1M contexte)."
+      contextWindow: 1000000
+
+# ── Modèle local via llama.cpp (Codestral 22B, port 8000) ─────────────────────
+# Route OpenAI-compatible déclarée à la main (dsh-llm-pi-ai). Section rechargée
+# à chaud ; la route "Hauru local" apparaît dans la page Modèles de l'UI web.
+llm-pi-ai:
+  providers:
+    hauru-local:
+      displayName: "Hauru local (llama.cpp)"
+      api: openai-completions
+      baseURL: http://127.0.0.1:8000/v1
+      # Serveur local sans clé : pi-ai exige une crédential → header factice.
+   
+… [1702 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Espace disque et modèles disponibles pour le plan « local principal, frontière en sous-agent »
+
+- **bash** `{"command": "df -h /home/stephane/FastNVMe /home/stephane/IA /home/stephane/Data13TB 2>/dev/null | sed 's/  */ /g'; echo \"=== modeles IA\"; ls -lh /home/stephane/IA/modeles 2>/dev/null | head -10; echo \"=== date\"; date '+%Y-%m-%d %H:%M %Z'", "description": "Check disk space and model inventory"}`
+
+  ```
+Filesystem Size Used Avail Use% Mounted on
+/dev/nvme1n1p2 828G 123G 704G 15% /home/stephane/FastNVMe
+/dev/md0 938G 903G 26G 98% /home/stephane/IA
+/dev/mapper/system-root 11T 9,1T 1,8T 84% /home/stephane/Data13TB
+=== modeles IA
+total 18G
+drwxr-xr-x. 2 stephane stephane 4,0K 22 nov 09:49 bonsai
+drwxr-xr-x. 4 stephane stephane 4,0K 12 oct 16:04 ollama
+-rw-r--r--. 1 stephane stephane  18G  3 oct 13:17 qwen3-30b-a3b-Q4_K_M.gguf
+=== date
+2026-11-23 08:45 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ DSH est MIT et à plugins : l'inversion est un profil, pas un fork
+
+Bonne nouvelle : **le fork n'est pas nécessaire pour l'inversion**. DSH (`@deepseek-ai/dsh` **0.2.0-rc.2**, **MIT**, monorepo `deepseek-ai/deepseek-harness`) est un harnais **à plugins Cordis**, et le modèle principal est un simple champ de configuration.
+
+## Ce qui est déjà possible sans toucher au code
+
+```yaml
+# ~/.dsh/profiles/local/cordis.patch.yml
+- id: agent-default-model            # le modèle PRINCIPAL
+  config:
+    provider: hauru-local
+    model: Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf
+- id: llm-pi-ai                      # la route locale (OpenAI-compatible)
+  config:
+    providers:
+      hauru-local:
+        baseURL: http://127.0.0.1:8000/v1
+        headers: { Authorization: "Bearer hauru-local" }
+        models:
+          - id: Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf
+            contextWindow: 32768
+- id: subagent-model-selection-settings   # la frontière en SOUS-AGENT
+  config:
+    allowedModels:
+      - { provider: hauru-local, model: Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf }
+      - { provider: deepseek-official, model: deepseek-flash }
+```
+
+Le CLI sait créer le profil : `dsh local --from-default-profile web`, puis on édite son `cordis.patch.yml` (ou `dsh tui --patch ./local.yml` sans modifier le profil). Le plugin `dsh-tool-subagent` accepte déjà `provider`/`model` par délégation : **le modèle frontière en sous-agent est natif**, il suffit de l'autoriser et de dire dans les instructions quand déléguer.
+
+## Ce qui manque, et où le mettre
+
+| besoin | profil | plugin | fork du harnais |
+|---|:--:|:--:|:--:|
+| modèle principal local | ✅ | | |
+| frontière en sous-agent | ✅ | | |
+| démarrage/santé du serveur llama.cpp | | ✅ | |
+| **repli automatique** local → API si outil invalide/timeout | | ✅ | |
+| garde de contexte pour un 32 k | | ✅ | |
+| compteur de coût local (kWh) + API | | ✅ | |
+| routage « tâche dure → sous-agent frontière » | | ✅ (prompt/plugin) | si heuristique profonde |
+| boucle d'agent modifiée | | | ✅ |
+
+Le **fork utile est donc un plugin** (`dsh-plugin-local-router`), pas le harnais : le monorepo est en RC, et un fork complet coûterait le rebasage à chaque version. Le fork du harnais ne se justifie que si la boucle elle-même doit changer (routage, compaction, budgets) au-delà de ce que Cordis expose.
+
+## Les modèles
+
+- **Qwen3-30B-A3B-Instruct-2507 Q4_K_M** — déjà là (18 Go), `qwen3moe`, 128 experts/8 actifs, template **avec outils**, 256 k nominal. **Premier candidat** : 18 Go sur 32 Go de VRAM, `-sm tensor` + NCCL, 3 B actifs → rapide.
+- **Bonsai 27B Q2_0** — déjà là (7,2 Go), un GPU, 33 t/s, template présent, mais **outils non prouvés**.
+- **gpt-oss-120b MXFP4** — à télécharger (**63 Go**, 704 Go libres sur FastNVMe) : c'est le seul modèle que le fork BeeLlama dit **fiable en appels d'outils natifs** (18,7 t/s, experts en RAM, NUMA). Le plan B si le 30B échoue.
+- **DeepSeek V4.1 Flash local** : le fichier présent fait **3 Ko** (stub) ; il n'y a pas de copie locale utilisable. La frontière reste l'API.
+- Copier Qwen3-30B et Bonsai sur **FastNVMe** (le HDD `IA` est à 98 %, et le chargement y coûte ~31 s contre ~4 s).
+
+## Les vrais risques
+
+1. **Le contexte** : le prompt système + les outils de DSH sont gros ; à `-c 32768`, le modèle local peut passer la moitié de sa fenêtre sur les instructions. C'est le point à mesurer en premier — 64 k si le KV tient avec KVarN.
+2. **Les appels d'outils** : Qwen3-30B est le meilleur candidat, mais non testé ici ; le fork note que Codestral **inventait** les résultats et que Qwen2.5-VL refusait. Le banc de 50 tours tranchera.
+3. **Le cycle de vie** : le serveur n'est pas lancé par le profil, `hauru-gpu-guard` l'arrête, et le fournisseur `hauru-local` pointe un Codestral **absent** (port 8000 vide). Il faut un service + l'amendement du garde-fou.
+4. **La version RC** : `0.2.0-rc.2` ; les plugins/profils peuvent changer. Le profil est plus tolerant qu'un fork.
+
+## L'ordre que je propose
+
+**À 11 h 30** (remisée, pas maintenant à 8 h 45) :
+
+1. copier Qwen3-30B sur FastNVMe, lancer `build-cuda/bin/llama-server -ngl 99 -sm tensor -t 20 -fa on -c 32768 --jinja` sur `:8000` ;
+2. créer le profil `local` depuis le template, appliquer le patch ci-dessus, garder `deepseek-flash` en sous-agent ;
+3. **session courte** de test : lire, écrire, `bash`, un sous-agent frontière — mesurer les appels d'outils et le contexte ;
+4. **banc de 50 tours** contre `deepseek-flash` ; si les outils cassent, télécharger **gpt-oss-120b** et refaire ;
+5. seulement ensuite, le plugin `local-router` (santé, repli, contexte, coût) — et le fork si le plugin ne suffit pas.
+
+Deux profils à terme : **`hybrid`** (local principal + frontière en sous-agent) et **`offline`** (local seul, sans clé API) — l'autonomie totale est le第二, la qualité est le premier.
+
+Veux-tu que je prépare le patch de profil, le script de serveur et le banc pour 11 h 30 ?
+
+
+## Tour 12
+
+### 👤 Utilisateur
+
+oui, et d'ici là on essaie d'avoir tous les fichiers déjà téléchargés pour ne pas perdre de temps
+
+### 🤖 Assistant
+
+⏵ Je vérifie le réseau, HF CLI et les modèles exacts attendus par le fork, puis je lance les téléchargements
+
+- **bash** `{"command": "which huggingface-cli hf curl wget aria2c 2>/dev/null; echo \"=== réseau\"; curl -sI -m 8 https://huggingface.co 2>&1 | head -3; echo \"=== refs modèles\"; cd /home/stephane/Data13TB/stephane/GitHub/llama.cpp && grep -rn \"gpt-oss-120b\\|MXFP4\\|eagle3\\|huggingface.co\" scripts/serve-a … [292 caractères tronqués]`
+
+  ```
+/usr/bin/curl
+/usr/bin/wget
+=== réseau
+HTTP/2 200 
+content-type: text/html; charset=utf-8
+content-length: 177948
+=== refs modèles
+scripts/serve-agentic.sh:4:#   1. le cerveau (gpt-oss-120b) — raisonnement et appels d'outils natifs
+scripts/serve-agentic.sh:10:#   * gpt-oss-120b (117B total, 5,1B actifs) est le seul modele teste ici qui
+scripts/serve-agentic.sh:47:MODEL="${LLAMA_AGENTIC_MODEL:-$MODELS/gpt-oss-120b-MXFP4.gguf}"
+scripts/serve-agentic.sh:48:DRAFT="${LLAMA_AGENTIC_DRAFT:-$MODELS/eagle3-gpt-oss-120b-Q8_0.gguf}"
+scripts/serve-agentic.sh:113:    --spec-type draft-eagle3 \
+docs/local-tuning-rtx5000.md:235:## gpt-oss-120b: the agentic model this machine can actually run
+docs/local-tuning-rtx5000.md:237:The models hosted before could not call tools at all. gpt-oss-120b can, and it
+docs/local-tuning-rtx5000.md:320:bandwidth-bound, so gpt-oss-120b should move from 11-13 t/s towards 22-26 t/s.
+docs/local-tuning-rtx5000.md:341:Measured on gpt-oss-120b, experts in RAM, same prompt:
+docs/local-tuning-rtx5000.md:424:| `llama-server` gpt-oss-120b + EAGLE3 | loads in 42 s, 16.8 t/s |
+docs/local-tuning-rtx5000.md:458:| brain | gpt-oss-120b + EAGLE3, experts in RAM | 8010 | reasoning,
+… [919 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/llama.cpp && grep -rn \"download\\|huggingface\\|hf.co\" docs/*.md scripts/*.sh 2>/dev/null | grep -iE \"gpt-oss|eagle|model\" | head -12; echo \"=== espace\"; df -h /home/stephane/FastNVMe | tail -1; echo \"=== taille modèles\"; du -h /home/st … [144 caractères tronqués]`
+
+  ```
+docs/android.md:37:Once the binaries are built, download your model of choice (e.g., from Hugging Face). It's recommended to place it in the `~/` directory for best performance:
+docs/android.md:85:After installing, go ahead and download the model of your choice to your host system. Then:
+docs/build-s390x.md:92:    You can find popular models pre-converted and verified at [s390x Verified Models](https://huggingface.co/collections/taronaeo/s390x-verified-models-672765393af438d0ccb72a08) or [s390x Runnable Models](https://huggingface.co/collections/taronaeo/s390x-runnable-models-686e951824198df12416017e).
+docs/build-s390x.md:100:    The model you are trying to convert must be in `safetensors` file format (for example [IBM Granite 3.3 2B](https://huggingface.co/ibm-granite/granite-3.3-2b-instruct)). Make sure you have downloaded the model repository for this case.
+docs/build-s390x.md:132:    The model you are trying to convert must be in `gguf` file format (for example [IBM Granite 3.3 2B GGUF](https://huggingface.co/ibm-granite/granite-3.3-2b-instruct-GGUF)). Make sure you have downloaded the model file for this case.
+docs/build-s390x.md:189:    Answer: Please ensure that the model yo
+… [1292 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je liste les fichiers HF exacts (gpt-oss + EAGLE3 + réflexe) et je lis les notes du fork
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/llama.cpp && sed -n 235,260p docs/local-tuning-rtx5000.md; echo \"---\"; sed -n 440,470p docs/local-tuning-rtx5000.md", "description": "Read fork notes on gpt-oss model sources"}`
+
+  ```
+## gpt-oss-120b: the agentic model this machine can actually run
+
+The models hosted before could not call tools at all. gpt-oss-120b can, and it
+lives in RAM rather than VRAM, which plays to this host's strengths. Measured
+with the three production servers stopped, 64 GB of experts in system RAM, and
+attention plus KV on the two GPUs:
+
+| Configuration | tg (t/s) | pp (t/s) | Note |
+|---|---:|---:|---|
+| `-cmoe`, mmap | 11.0 | 24 | reference |
+| `-cmoe --no-mmap` | 10.4 | **34** | prefill +42 % |
+| `-cmoe --no-mmap -ncmoe 24` | 11.1 | 35 | moving experts to GPU barely helps |
+| `-cmoe --no-mmap` + EAGLE3 | **12.9** | 33 | draft accepted 594/915 = 65 % |
+
+Native tool calling works: a `get_weather` request returns a proper
+`tool_calls` entry with `{"city": "Montreal"}`, where Codestral invented the
+result and Qwen2.5-VL refused.
+
+`--no-mmap` is worth taking: llama.cpp warns that tensor overrides to CPU with
+mmap enabled cost performance, and the prefill measurement agrees. It costs
+about a minute of load time.
+
+EAGLE3 is genuinely useful here (65 % acceptance, +24 % over the no-mmap
+baseline), unlike draft-simple on the dense models, because verifying several
+tokens amortises the same
+… [1392 caractères tronqués]
+  ```
+
+- **bash** `{"command": "for repo in ggml-org/gpt-oss-120b-GGUF Qwen/Qwen2.5-7B-Instruct-GGUF; do echo \"=== $repo\"; curl -s -m 15 \"https://huggingface.co/api/models/$repo\" | python3 -c \"\nimport json,sys\ntry: d=json.load(sys.stdin)\nexcept Exception as e: print('erreur',e); raise SystemExit\nprint(d.get(' … [263 caractères tronqués]`
+
+  ```
+=== ggml-org/gpt-oss-120b-GGUF
+ggml-org/gpt-oss-120b-GGUF gated= False
+  eagle3-gpt-oss-120b-BF16.gguf
+  eagle3-gpt-oss-120b-Q8_0.gguf
+  gpt-oss-120b-MXFP4.gguf
+=== Qwen/Qwen2.5-7B-Instruct-GGUF
+Qwen/Qwen2.5-7B-Instruct-GGUF gated= False
+  qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf
+  qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf
+  qwen2.5-7b-instruct-q8_0-00001-of-00003.gguf
+  qwen2.5-7b-instruct-q8_0-00002-of-00003.gguf
+  qwen2.5-7b-instruct-q8_0-00003-of-00003.gguf
+  ```
+
+### 🤖 Assistant
+
+⏵ Taille des fichiers HF et présence du 7B vision ; puis je lance copies et téléchargements
+
+- **bash** `{"command": "for u in \"https://huggingface.co/ggml-org/gpt-oss-120b-GGUF/resolve/main/gpt-oss-120b-MXFP4.gguf\" \"https://huggingface.co/ggml-org/gpt-oss-120b-GGUF/resolve/main/eagle3-gpt-oss-120b-Q8_0.gguf\"; do echo \"=== $u\"; curl -sIL -m 20 \"$u\" | grep -iE \"^content-length|^HTTP\" | tail -3 … [305 caractères tronqués]`
+
+  ```
+=== https://huggingface.co/ggml-org/gpt-oss-120b-GGUF/resolve/main/gpt-oss-120b-MXFP4.gguf
+content-length: 1072
+HTTP/2 200 
+content-length: 63387346208
+=== https://huggingface.co/ggml-org/gpt-oss-120b-GGUF/resolve/main/eagle3-gpt-oss-120b-Q8_0.gguf
+content-length: 1098
+HTTP/2 200 
+content-length: 849103296
+=== VL
+total 1656188
+drwxr-xr-x. 1 stephane stephane       138 15 oct 09:02 .
+drwxr-xr-x. 1 stephane stephane       100  3 nov 09:12 ..
+-rw-r--r--. 1 stephane stephane 709883360 15 oct 09:03 mmproj-Qwen2-VL-2B-Instruct-Q8_0.gguf
+-rw-r--r--. 1 stephane stephane 986046944 15 oct 09:02 Qwen2-VL-2B-Instruct-Q4_K_M.gguf
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement des copies locales et des téléchargements (63 Go + 0,85 Go) en tâche de fond
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && mkdir -p work/agent-local/downloads /home/stephane/FastNVMe/models && \\\nsetsid nohup bash -c 'cp -v /home/stephane/IA/modeles/qwen3-30b-a3b-Q4_K_M.gguf /home/stephane/FastNVMe/models/ && cp -v /home/stephane/IA/modeles/bonsai/Terna … [1168 caractères tronqués]`
+
+  ```
+=== tailles
+total 8,9G
+drwxr-xr-x. 1 stephane stephane   54  1 oct 08:57 DeepSeek-V4.1-Flash
+drwxr-xr-x. 1 stephane stephane   52  7 oct 21:05 qwen3-0.6b
+-rw-r--r--. 1 stephane stephane 8,9G 23 nov 08:53 qwen3-30b-a3b-Q4_K_M.gguf
+=== logs
+=== pids
+1007842 bash -c cp -v /home/stephane/IA/modeles/qwen3-30b-a3b-Q4_K_M.gguf /home/stephane/F
+1007843 cp -v /home/stephane/IA/modeles/qwen3-30b-a3b-Q4_K_M.gguf /home/stephane/FastNVMe/
+[stderr]
+bash: line 3: work/agent-local/downloads/gpt-oss.log: No such file or directory
+bash: line 4: work/agent-local/downloads/eagle3.log: No such file or directory
+  ```
+
+### 🤖 Assistant
+
+⏵ Les deux curl n'ont pas démarré (rép. de log absente) : je les relance avec des chemins absolus
+
+- **bash** `{"command": "D=/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/agent-local/downloads; mkdir -p \"$D\"; setsid nohup curl -L -C - --retry 5 --retry-delay 10 --connect-timeout 30 -o /home/stephane/FastNVMe/models/gpt-oss-120b-MXFP4.gguf https://huggingface.co/ggml-org/gpt-oss-120b-GGUF/resolve/ma … [656 caractères tronqués]`
+
+  ```
+=== tailles
+drwxr-xr-x. 1 stephane stephane   54  1 oct 08:57 DeepSeek-V4.1-Flash
+-rw-r--r--. 1 stephane stephane 660M 23 nov 08:54 eagle3-gpt-oss-120b-Q8_0.gguf
+-rw-r--r--. 1 stephane stephane 173M 23 nov 08:54 gpt-oss-120b-MXFP4.gguf
+drwxr-xr-x. 1 stephane stephane   52  7 oct 21:05 qwen3-0.6b
+-rw-r--r--. 1 stephane stephane  18G 23 nov 08:53 qwen3-30b-a3b-Q4_K_M.gguf
+-rw-r--r--. 1 stephane stephane 7,2G 23 nov 08:53 Ternary-Bonsai-2-27B-Q2_0.gguf
+=== logs
+-- gpt-oss
+  0 59.03G   0 151.1M   0      0 20.97M      0   48:02   00:07   47:55 24.30M-- eagle3
+ 74 809.7M  74 600.0M   0      0 83.16M      0   00:09   00:07   00:02 86.94M=== pids
+1007983 curl -L -C - --retry 5 --retry-delay 10 --connect-timeout 30 -o /home/st
+1007984 curl -L -C - --retry 5 --retry-delay 10 --connect-timeout 30 -o /home/st
+  ```
+
+### 🤖 Assistant
+
+⏵ Copies finies ; téléchargement gpt-oss en cours (~21 Mo/s, ETA ~09 h 42). J'écris les scripts de 11 h 30.
+
+- **write** `{"content": "# Agent local — préparation du 23/11 pour 11 h 30\n\n> **Fenêtre** : 11:30 → 19:30 (remisée). Rien de coûteux avant.\n> **But** : DSH avec un modèle **local** comme agent principal, la frontière\n> (`deepseek-flash`) en **sous-agent**, et un banc de 5 tâches pour trancher.\n\n## 1. Les  … [3129 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/agent-local/PLAN.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"content": "#!/usr/bin/env bash\n# serve.sh — lance le serveur local de l'agent (llama.cpp build-cuda, SM 7.5).\n#\n# Usage : work/agent-local/serve.sh [qwen3|bonsai|gpt-oss] [port]\n#   qwen3    Qwen3-30B-A3B Q4_K_M   deux GPU, tensor (NVLink), 32 k\n#   bonsai   Ternary-Bonsai 27B     un GPU, 16  … [1520 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/agent-local/serve.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des drapeaux du serveur (alias, jinja, webui) avant de figer le script
+
+- **bash** `{"command": "/home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server --help 2>&1 | grep -E \"\\-\\-alias|\\-\\-jinja|\\-\\-no-webui|\\-\\-spec-type|\\-\\-cmoe|\\-\\-no-mmap|\\-\\-flash-attn|\\-\\-split-mode\" | head -12", "description": "Check llama-server flags"}`
+
+  ```
+-fa,   --flash-attn [on|off|auto]       set Flash Attention use ('on', 'off', or 'auto', default: 'auto')
+--mmap, --no-mmap                       DEPRECATED in favor of `--load-mode`: whether to memory-map model. (if
+-sm,   --split-mode {none,layer,row,tensor}
+--spec-type none,draft-simple,draft-eagle3,draft-mtp,draft-dflash,ngram-simple,ngram-map-k,ngram-map-k4v,ngram-mod,ngram-cache
+-a,    --alias STRING                   set model name aliases, comma-separated (to be used by API)
+--ui-mcp-proxy, --webui-mcp-proxy, --no-ui-mcp-proxy, --no-webui-mcp-proxy
+--ui,  --webui, --no-ui, --no-webui     whether to enable the Web UI (default: enabled)
+--jinja, --no-jinja                     whether to use jinja template engine for chat (default: enabled)
+                                        only commonly used templates are accepted (unless --jinja is set
+                                        only commonly used templates are accepted (unless --jinja is set
+[stderr]
+grep: warning: stray \ before -
+grep: warning: stray \ before -
+grep: warning: stray \ before -
+grep: warning: stray \ before -
+grep: warning: stray \ before -
+grep: warning: stray \ before -
+grep: warning: stray \ before -
+g
+… [254 caractères tronqués]
+  ```
+
+- **bash** `{"command": "/home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server --help 2>&1 | grep -E \"load-mode|cmoe|cpu-moe\" -A2 | head -12", "description": "Check load-mode and cmoe flags"}`
+
+  ```
+--mlock                                 DEPRECATED in favor of `--load-mode`: force system to keep model in
+                                        RAM rather than swapping or compressing
+                                        (env: LLAMA_ARG_MLOCK)
+--mmap, --no-mmap                       DEPRECATED in favor of `--load-mode`: whether to memory-map model. (if
+                                        mmap disabled, slower load but may reduce pageouts if not using mlock)
+                                        (env: LLAMA_ARG_MMAP)
+--
+                                        DEPRECATED in favor of `--load-mode`: use DirectIO if available
+                                        (env: LLAMA_ARG_DIO)
+-lm,   --load-mode MODE                 model loading mode (default: mmap)
+                                        - none: no special loading mode
+                                        - mmap: memory-map model (if mmap disabled, slower load but may reduce
+  ```
+
+- **bash** `{"command": "/home/stephane/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server --help 2>&1 | grep -iE \"moe|cpu-moe\" | head -8; echo \"=== download\"; ls -lh /home/stephane/FastNVMe/models/gpt-oss-120b-MXFP4.gguf /home/stephane/FastNVMe/models/eagle3-gpt-oss-120b-Q8_0.gguf 2>/dev/null;  … [195 caractères tronqués]`
+
+  ```
+-moe-res, --moe-expert-residency, -nmoe-res, --no-moe-expert-residency
+                                        enable MoE expert residency tracking (reduces physical memory pressure
+                                        of MoE models via madvise). Requires --load-mode mmap. (default:
+                                        (env: LLAMA_ARG_MOE_EXPERT_RESIDENCY)
+-moe-res-k, --moe-resident-per-layer N
+                                        max experts kept hot per MoE layer (default: 32)
+                                        (env: LLAMA_ARG_MOE_RESIDENT_PER_LAYER)
+-moe-pwk, --moe-prewarm-top-k N         experts to prewarm per layer at startup (default: 16)
+=== download
+-rw-r--r--. 1 stephane stephane 810M 23 nov 08:54 /home/stephane/FastNVMe/models/eagle3-gpt-oss-120b-Q8_0.gguf
+-rw-r--r--. 1 stephane stephane  11G 23 nov 08:55 /home/stephane/FastNVMe/models/gpt-oss-120b-MXFP4.gguf
+ 17 59.03G  17 10.14G   0      0 91.97M      0   10:57   01:52   09:05 101.7M
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/llama.cpp && grep -rn \"cmoe\\|cpu-moe\\|cpu_moe\" common src tools/server 2>/dev/null | head -8; echo \"=== help exact\"; build-cuda/bin/llama-server --help 2>&1 | grep -E \"cpu|cmoe\" | head -8", "description": "Find the CPU-MoE flag name"}`
+
+  ```
+common/fit.cpp:526:    int64_t global_surplus_cpu_moe = 0;
+common/fit.cpp:535:        const dmds_t dmds_cpu_moe = common_get_device_memory_data_impl(
+common/fit.cpp:539:            global_surplus_cpu_moe += dmds_cpu_moe[id].free;
+common/fit.cpp:540:            global_surplus_cpu_moe -= int64_t(dmds_cpu_moe[id].mb.total()) + margins[id];
+common/fit.cpp:543:        if (global_surplus_cpu_moe > 0) {
+common/fit.cpp:545:                __func__, global_surplus_cpu_moe/MiB);
+common/fit.cpp:548:                __func__, -global_surplus_cpu_moe/MiB);
+common/fit.cpp:639:    if (hp_nex == 0 || global_surplus_cpu_moe <= 0) {
+=== help exact
+-C,    --cpu-mask M                     CPU affinity mask: arbitrarily long hex. Complements cpu-range
+-Cr,   --cpu-range lo-hi                range of CPUs for affinity. Complements --cpu-mask
+--cpu-strict <0|1>                      use strict CPU placement (default: 0)
+-Cb,   --cpu-mask-batch M               CPU affinity mask: arbitrarily long hex. Complements cpu-range-batch
+                                        (default: same as --cpu-mask)
+-Crb,  --cpu-range-batch lo-hi          ranges of CPUs for affinity. Complements --cpu-mask-batch
+--cpu-strict-b
+… [175 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Scripts de lancement et profil DSH prêts (le gpt-oss est à 11 Go, ETA ~09 h 05)
+
+- **write** `{"content": "#!/usr/bin/env bash\n# serve.sh — lance le serveur local de l'agent (llama.cpp build-cuda, SM 7.5).\n#\n# Usage : work/agent-local/serve.sh [qwen3|bonsai|gpt-oss] [port]\n#   qwen3    Qwen3-30B-A3B Q4_K_M   deux GPU, tensor (NVLink), 32 k\n#   bonsai   Ternary-Bonsai 27B     un GPU, 16  … [1657 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/agent-local/serve.sh</path>
+<type>file</type>
+<content>
+Updated file
+</content>
+  ```
+
+- **write** `{"content": "# Profil DSH — agent principal LOCAL, frontière en SOUS-AGENT.\n#\n# À appliquer sur une copie du profil `web` :\n#   dsh local --from-default-profile web\n#   cp work/agent-local/cordis.local.yml ~/.dsh/profiles/local/cordis.patch.yml\n# ou en one-shot :\n#   dsh web --patch work/agent … [1587 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/agent-local/cordis.local.yml</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"content": "#!/usr/bin/env python3\n\"\"\"banc.py — 5 tâches d'outils : le modèle local contre la frontière.\n\nCe banc ne teste pas le harnais (le prompt système complet de DSH) : il teste\nla **compétence d'appel d'outils** du modèle, sur le même format OpenAI que\ncelui que `llama-server` expose … [8039 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/agent-local/banc.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"content": "#!/usr/bin/env bash\n# check.sh — l'état des fichiers et du serveur de l'agent local.\n#\n# Usage : work/agent-local/check.sh [--sha]\n#   --sha : calcule aussi les SHA-256 (long sur 63 Go).\nset -euo pipefail\nMODELS=\"$HOME/FastNVMe/models\"\nD=\"$HOME/Data13TB/stephane/GitHub/Qtrinet … [1298 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/agent-local/check.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Tailles réelles et état des fichiers ; les scripts sont prêts
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && stat -c '%n %s' /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf /home/stephane/FastNVMe/models/Ternary-Bonsai-2-27B-Q2_0.gguf /home/stephane/FastNVMe/models/gpt-oss-120b-MXFP4.gguf /home/stephane/FastNVMe/models/eagle3-gpt-o … [306 caractères tronqués]`
+
+  ```
+/home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf 18556686752
+/home/stephane/FastNVMe/models/Ternary-Bonsai-2-27B-Q2_0.gguf 7626008928
+/home/stephane/FastNVMe/models/gpt-oss-120b-MXFP4.gguf 25157177344
+/home/stephane/FastNVMe/models/eagle3-gpt-oss-120b-Q8_0.gguf 849103296
+=== download
+ 39 59.03G  39 23.42G   0      0 100.4M      0   10:01   03:58   06:03 109.1M=== gitignore
+.gitignore:27:work/	work/agent-local/serve.sh
+  ```
+
+### 🤖 Assistant
+
+⏵ Tailles corrigées, manifeste HF et surveillance de la fin du téléchargement
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('work/agent-local/check.sh'); t=p.read_text()\nt=t.replace('18374650848','18556686752').replace('7632000000','7626008928')\np.write_text(t)\nPY\nchmod +x work/agent-local/serve.sh work … [984 caractères tronqués]`
+
+  ```
+{"eagle3-gpt-oss-120b-Q8_0.gguf": {"sha256": null, "taille": null}, "gpt-oss-120b-MXFP4.gguf": {"sha256": null, "taille": null}}
+=== check
+=== fichiers
+  ✅ qwen3-30b-a3b-Q4_K_M.gguf — 18556686752 octets
+  ✅ Ternary-Bonsai-2-27B-Q2_0.gguf — 7626008928 octets
+  ⏳ gpt-oss-120b-MXFP4.gguf — 27456352256 / 63387346208 octets
+  ✅ eagle3-gpt-oss-120b-Q8_0.gguf — 849103296 octets
+=== serveur :8000
+  ⚠ pas de serveur (lancer : work/agent-local/serve.sh qwen3)
+  ```
+
+### 🤖 Assistant
+
+⏵ SHA des LFS via les en-têtes, puis surveillance de la fin du dernier fichier
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for f in gpt-oss-120b-MXFP4.gguf eagle3-gpt-oss-120b-Q8_0.gguf; do echo \"=== $f\"; curl -sIL -m 20 \"https://huggingface.co/ggml-org/gpt-oss-120b-GGUF/resolve/main/$f\" | grep -iE \"x-linked-etag|content-length\" | tail -2; done", " … [50 caractères tronqués]`
+
+  ```
+=== gpt-oss-120b-MXFP4.gguf
+x-linked-etag: "582bd40f6886200101f4c4ed9f25f3fe80cc14c86e9e2b37746cd8904a0c622d"
+content-length: 63387346208
+=== eagle3-gpt-oss-120b-Q8_0.gguf
+x-linked-etag: "1f428ef9de7e761a34392253a6371b4a027595ccdafa18212b06d38a8db34b41"
+content-length: 849103296
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && bash -c 'f=/home/stephane/FastNVMe/models/gpt-oss-120b-MXFP4.gguf; n=63387346208; while [ \"$(stat -c %s \"$f\" 2>/dev/null || echo 0)\" -lt \"$n\" ]; do sleep 20; done; echo \"gpt-oss complet : $(stat -c %s \"$f\") octets\"'", "desc … [77 caractères tronqués]`
+
+  ```
+started background job bash-229
+  ```
+
+### 🤖 Assistant
+
+⏵ Manifeste avec les SHA, vérification de l'EAGLE3, puis attente de la fin du gpt-oss
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json,pathlib\np=pathlib.Path('work/agent-local/MANIFEST.json'); d=json.loads(p.read_text())\nd['hf']={\n 'gpt-oss-120b-MXFP4.gguf':{'sha256':'582bd40f6886200101f4c4ed9f25f3fe80cc14c86e9e2b37746cd8904a0c622d', … [393 caractères tronqués]`
+
+  ```
+manifest ok
+1f428ef9de7e761a34392253a6371b4a027595ccdafa18212b06d38a8db34b41  /home/stephane/FastNVMe/models/eagle3-gpt-oss-120b-Q8_0.gguf
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin du téléchargement gpt-oss (surveillance en fond)
+
+- **job_output** `{"job_id": "bash-229", "timeout_ms": 600000, "wait": true}`
+
+  ```
+gpt-oss complet : 63387346208 octets
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification SHA-256 du gpt-oss (63 Go) puis état final des fichiers
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time sha256sum /home/stephane/FastNVMe/models/gpt-oss-120b-MXFP4.gguf; echo \"=== check\"; work/agent-local/check.sh 2>&1 | head -12; echo \"=== espace\"; df -h /home/stephane/FastNVMe | tail -1", "description": "Verify gpt-oss SHA a … [21 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-231]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Le SHA-256 de 63 Go est en cours ; j'attends le résultat
+
+- **job_output** `{"job_id": "bash-231", "timeout_ms": 300000, "wait": true}`
+
+  ```
+582bd40f6886200101f4c4ed9f25f3fe80cc14c86e9e2b37746cd8904a0c622d  /home/stephane/FastNVMe/models/gpt-oss-120b-MXFP4.gguf
+=== check
+=== fichiers
+  ✅ qwen3-30b-a3b-Q4_K_M.gguf — 18556686752 octets
+  ✅ Ternary-Bonsai-2-27B-Q2_0.gguf — 7626008928 octets
+  ✅ gpt-oss-120b-MXFP4.gguf — 63387346208 octets
+  ✅ eagle3-gpt-oss-120b-Q8_0.gguf — 849103296 octets
+=== serveur :8000
+  ⚠ pas de serveur (lancer : work/agent-local/serve.sh qwen3)
+=== espace
+/dev/nvme1n1p2  828G  207G  620G  26% /home/stephane/FastNVMe
+[stderr]
+
+real	5m22,783s
+user	5m12,148s
+sys	0m10,605s
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Tous les fichiers sont téléchargés et vérifiés
+
+**Les quatre fichiers sont prêts sur `~/FastNVMe/models/`** (620 Go libres) :
+
+| fichier | taille | vérification |
+|---|---:|---|
+| `qwen3-30b-a3b-Q4_K_M.gguf` | 18,56 Go | copié du HDD |
+| `Ternary-Bonsai-2-27B-Q2_0.gguf` | 7,63 Go | copié du HDD |
+| `gpt-oss-120b-MXFP4.gguf` | 63,39 Go | **SHA-256 = `582bd40f…`**, celui de HF |
+| `eagle3-gpt-oss-120b-Q8_0.gguf` | 0,85 Go | **SHA = `1f428ef9…`**, celui de HF |
+
+Le téléchargement du gpt-oss a tenu ~100 Mo/s (≈10 min) ; le SHA de 63 Go a pris 5 min 22. Aucun appel API, aucun serveur lancé, aucun GPU occupé.
+
+## Les scripts de 11 h 30
+
+Tout est dans `work/agent-local/` (ignoré par git) :
+
+- **`serve.sh`** — `qwen3` (2 GPU, tensor, 32 k), `bonsai` (1 GPU, 16 k), `gpt-oss` (experts en RAM, EAGLE3, NUMA), port 8000, alias stables.
+- **`cordis.local.yml`** — agent principal **local** (Qwen3), sous-agent **frontière** `deepseek-flash` ; les trois modèles locaux déclarés.
+- **`banc.py`** — 5 tâches d'outils (météo, lecture, grep, diff, calcul) ; local seul, ou `--api` pour comparer à `deepseek-flash`.
+- **`check.sh`** — tailles, SHA (`--sha`), santé du serveur.
+- **`PLAN.md`** — la checklist, les risques, le critère de passage (5/5 outils).
+- **`MANIFEST.json`** — les SHA et tailles attendus.
+
+## À 11 h 30 (dans ~2 h 15)
+
+```bash
+systemctl --user stop hauru-gpu-guard.timer 2>/dev/null || true
+work/agent-local/serve.sh qwen3                 # 2 GPU, tensor, 32 k
+work/agent-local/check.sh                       # health + /v1/models
+dsh local --from-default-profile web            # puis copier cordis.local.yml
+work/agent-local/banc.py --api                  # 5/5 ? + comparaison remisée
+```
+
+Si le 30B charge mal ou échoue aux outils : `serve.sh gpt-oss` (63 Go en RAM, 12,9 t/s avec EAGLE3, appels d'outils natifs déjà validés par le fork).
+
+Les deux risques à surveiller au premier lancement : le **KV à 32 k** sur 18,5 Go de poids (si OOM, `-c 16384`), et `-sm tensor` si le build n'a pas NCCL (repli `-sm layer`). Le reste — profil, banc, garde-fou — est prêt.
+

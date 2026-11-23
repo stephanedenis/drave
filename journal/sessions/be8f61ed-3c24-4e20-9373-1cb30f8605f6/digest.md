@@ -5905,3 +5905,293 @@ aller-retour 5.066394805908203e-07
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/safetensors_plages.py tools/hadamard.py && git commit -q -m \"OUTILS — LE LECTEUR SAFETENSORS PAR PLAGES ET LE MODULE HADAMARD ENTRENT DANS tools/ POUR LE CHANTIER D'ÉLAGAGE : AUCUN TÉLÉCHARGEMENT DE 55,6 Go, DÉ-TOURNEM … [134 caractères tronqués]`
+
+  ```
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-181]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-181", "timeout_ms": 240000, "wait": true}`
+
+  ```
+97eab761 OUTILS — LE LECTEUR SAFETENSORS PAR PLAGES ET LE MODULE HADAMARD ENTRENT DANS tools/ POUR LE CHANTIER D'ÉLAGAGE : AUCUN TÉLÉCHARGEMENT DE 55,6 Go, DÉ-TOURNEMENT VALIDÉ À 5e-07
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan de clôture et préparation du chantier suivant
+
+Le rapport final est enregistré et le chantier est clos proprement.
+
+## Ce qui est écrit
+
+**[Bonsai ternaire — rapport final](reports/rapport-final-bonsai-ternaire.md)** (commit `ad9906a0`), en onze sections : la question, le dispositif, le tableau des mesures, **ce qui est fermé** (quatre impasses), **ce qui reste ouvert** (trois lignes), **les quatre erreurs attrapées par les contrôles**, ce qui est réutilisable, le programme suivant, ce qui pourrait rendre le rapport faux, et les prochaines actions.
+
+Les deux fiches détaillées restent la référence des chiffres : [localité](reports/rapport-localite-poids-27b.md) et [indices sémantiques](reports/rapport-indices-semantiques-27b.md), avec leurs JSON. L'état, la roadmap (**A5 clos, A6 démarre**) et le journal sont à jour ; `verifie_en_cours` et `revue_documentation` verts.
+
+**Les outils sont sauvés dans le dépôt** (commit `97eab761`) : `tools/safetensors_plages.py` (lecture d'un tenseur par plage HTTP — le moyen de travailler un modèle de 55 Go sans le télécharger) et `tools/hadamard.py` (dé-tournement validé à 5·10⁻⁷), avec les conventions et les pièges en en-tête.
+
+## Le chantier suivant : l'élagage topologique
+
+Le rapport pose le plan (§ 8) ; voici ce qu'il faut trancher avant de démarrer.
+
+**Le choix du modèle est une contrainte de faisabilité, pas de goût.** Un 27B **non quantifié** pèse 54 Go en bf16 : il ne tient **pas** dans les 31,8 Go des deux cartes, et le RAID n'a que **26 Go** libres. Trois options :
+
+| option | faisabilité | usage |
+|---|---|---|
+| **7-8B bf16** (16 Go) | tient sur une carte, itérations rapides | campagne d'élagage complète |
+| **14B bf16** (28 Go) | tient sur les deux cartes, à l'étroit | campagne + validation |
+| **27B bf16** | PPL sur CPU (~1 t/s) ou lecture par plages pour la structure seule | analyse, pas campagne |
+
+Ma recommandation : **8B ou 14B bf16 pour la campagne**, et le 27B bf16 gardé pour les analyses de structure par plages (l'infrastructure existe et ne coûte rien).
+
+**Les quatre élagages à comparer**, à densité égale :
+1. **magnitude** — la référence ;
+2. **structuré** — têtes, canaux, blocs alignés sur la granularité événementielle ;
+3. **support creux avec repousse** (type RigL) — l'état de l'art ;
+4. **topologique** — par les mesures de ce rapport : hubs afférents/efférents, communautés de listes, centralité spectrale, résistance effective.
+
+**Deux contrôles obligatoires** : l'élagage aléatoire à densité égale, et un **contrôle de coût** — un élagage qui ne réduit pas l'entropie du masque n'est pas un gain Drave, même s'il préserve la PPL. C'est la leçon du chantier qui se ferme : ce qui compte n'est pas seulement la qualité conservée, c'est la **représentation obtenue** (masque à écarts, signes, échelles) et son coût en bits.
+
+**Première mesure à faire** : la PPL du modèle intact, sur le même extrait, avec le même dispositif — c'est la référence contre laquelle tous les élagages se jugeront, et elle doit être posée avant la première coupure.
+
+Quel modèle veux-tu que je prenne en premier — un 8B bf16 pour la vitesse, un 14B pour la marge, ou le 27B en lecture de structure seule ? Dès que tu tranches, je pars sur la référence de PPL et le premier élagage (magnitude contre aléatoire), qui sont les deux points de comparaison dont tout le reste dépend.
+
+
+## Tour 17
+
+### 👤 Utilisateur
+
+L'idée ici n'est pas d'exécuter les modèles, mais les étudier d'abord en mode statique et produire des dérivés optimisables pour l'architecture Drave
+
+### 🤖 Assistant
+
+Compris — et ça change le cadre utilement : **aucune exécution, aucune PPL, aucune contrainte de VRAM**. L'objet redevient le 27B bf16 **lu par plages** (aucun téléchargement des 55,6 Go), et le livrable est une **bibliothèque de représentations dérivées** que Drave pourra exécuter ensuite.
+
+## Ce que « statique » permet de mesurer, et ce qu'il interdit
+
+Le mode statique donne quatre chiffres par matrice, sans forward :
+
+| mesure | définition |
+|---|---|
+| **énergie retenue** | part de `Σw²` conservée par le jeu gardé |
+| **erreur de reconstruction** | `‖W − Ŵ‖/‖W‖` après quantification du jeu gardé |
+| **coût de représentation** | bits du masque (entropie des écarts) + signes + échelles, par le modèle au plancher |
+| **fidélité structurelle** | hubs conservés, profil de colonnes préservé, recouvrement des listes |
+
+Ce qu'il interdit : la PPL. Le mode statique ne peut pas dire si un dérivé est *bon*, seulement s'il est **fidèle** et **compact**. C'est acceptable ici, parce que le chantier précédent a calibré la relation erreur ↔ qualité (à 40 % de densité, l'erreur du masque égale celle du ternaire dense) — et parce que le tri des candidats se fait sur une **frontière de Pareto**, pas sur un verdict.
+
+## L'hypothèse qui rend le programme intéressant
+
+Le critère d'élagage classique est la magnitude. Mais dans Drave, le coût n'est pas le FLOP, c'est **le bit** — et le coût d'un poids dépend de **sa position** (un poids isolé coûte un écart plein, un poids voisin d'un autre coûte presque rien). D'où deux hypothèses testables statiquement :
+
+- **H1 — élagage conscient du coût** : à énergie retenue égale, un masque dont les positions sont **regroupées** (dans l'ordre par norme, celui qui atteint le plancher) coûte moins de bits qu'un masque de magnitude — ou garde plus d'énergie à bits égaux.
+- **H2 — topologie contre magnitude** : à bits égaux, un critère topologique (hubs préservés, communautés conservées, centralité spectrale) donne une erreur de reconstruction plus basse que la magnitude.
+
+C'est exactement « étudier en statique et produire des dérivés optimisables » : le critère d'élagage devient une décision de **format**, pas de calcul.
+
+## Le catalogue à produire
+
+Pour chaque matrice du 27B (402 tenseurs ternaires, ~27 G de poids) et pour chaque famille × densité (20 %, 40 %, 60 %), un enregistrement JSON :
+
+| famille | critère |
+|---|---|
+| magnitude | les plus grands \|w\| par ligne |
+| structuré | têtes, canaux, blocs de 128 (la granularité Drave) |
+| topologique | colonnes de forte norme d'abord, communautés de listes, centralité |
+| **conscient du coût** | `énergie / coût d'encodage` de la position dans l'ordre par norme |
+| aléatoire | **contrôle**, à densité égale |
+
+Chaque entrée porte les quatre mesures, et la comparaison se fait **à bits égaux** — c'est le contrôle de coût qui manquait aux campagnes d'élagage classiques. La sortie est une frontière de Pareto par couche et par famille, qui désigne les deux ou trois dérivés à matérialiser dans le format Drave pour un essai d'exécution plus tard.
+
+## Premier pas
+
+Une **calibration** sur trois matrices contrastées — `up_proj` L31 (FFN dense), `attn_qkv` L0 (les 40 hubs efférents), `lm_head` (les 18 hubs afférents) — avec les cinq familles à trois densités, en statique, et la frontière bits ↔ erreur. C'est une heure de calcul, ça valide ou invalide H1 et H2, et ça fixe le protocole pour les 402 matrices.
+
+Un point à trancher avant : on garde le **27B bf16** comme objet (lecture par plages, rien à télécharger, les tenseurs déjà en cache pour une partie), ou tu préfères un modèle plus petit pour que la campagne complète soit plus rapide ? Les deux se justifient — le 27B est le modèle qui a servi à tout le chantier précédent, un 8B permettrait de balayer les 32 couches en quelques minutes.
+
+
+## Tour 18
+
+### 👤 Utilisateur
+
+On étudiera donc les modèles qui ont le plus grand nombre de couches en premier et on analysera couche par couche pour caractériser la topologie de connectivité de chaque couche
+
+### 🤖 Assistant
+
+⏵ Protocole topologique par couche : calibration sur quatre couches
+
+- **bash** `{"command": "cd /tmp && timeout 1500 python3 - <<'PY'\nimport json,sys,os,numpy as np,time\nsys.path.insert(0,'/tmp'); from sft import tensor\nCACHE='/tmp/sft_cache/'; wmap=json.load(open('/tmp/qwen_index.json'))['weight_map']\ndef lit(nom,nrows=4096):\n    p=os.path.join(CACHE,'ech_'+nom.replace('. … [2648 caractères tronqués]`
+
+  ```
+L0   linear_attn.in_proj_qkv H=12.23 gini=0.177 hubs=  0 max= 5.7% colCV=0.042 λ=['131.6', '93.6', '79.6', '76.8']
+L0   mlp.up_proj            H=12.30 gini=0.102 hubs=  0 max= 1.9% colCV=0.025 λ=['128.2', '76.8', '75.8', '75.1']
+L0   linear_attn.out_proj   H=12.36 gini=0.305 hubs=  0 max= 3.0% colCV=0.057 λ=['134.0', '77.6', '75.9', '74.7']
+L16  linear_attn.in_proj_qkv H=12.10 gini=0.262 hubs=  0 max= 8.6% colCV=0.061 λ=['152.4', '94.0', '80.0', '77.7']
+L16  mlp.up_proj            H=12.28 gini=0.130 hubs=  0 max= 3.5% colCV=0.038 λ=['127.1', '77.5', '77.1', '76.0']
+L16  linear_attn.out_proj   H=12.50 gini=0.177 hubs=  0 max= 3.3% colCV=0.037 λ=['115.6', '80.3', '76.0', '74.9']
+L32  linear_attn.in_proj_qkv H=12.04 gini=0.292 hubs=  0 max= 9.9% colCV=0.077 λ=['166.1', '97.2', '89.9', '83.6']
+L32  mlp.up_proj            H=12.21 gini=0.222 hubs=  0 max= 5.7% colCV=0.074 λ=['131.2', '81.2', '76.9', '75.9']
+L32  linear_attn.out_proj   H=12.35 gini=0.303 hubs=  0 max= 5.1% colCV=0.062 λ=['153.5', '95.0', '78.7', '77.5']
+L63  self_attn.q_proj       H=11.88 gini=0.326 hubs=  9 max=25.8% colCV=0.114 λ=['264.9', '110.4', '97.1', '87.4']
+L63  mlp.up_proj            H=12.29 gini=0.115 hubs=  0 
+… [183 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancer la campagne : 64 couches × 3 matrices, profil topologique
+
+- **bash** `{"command": "cat > /tmp/topo_campagne.py <<'PY'\nimport json, os, sys, numpy as np, urllib.request\nBASE=\"https://huggingface.co/Qwen/Qwen3.8-27B/resolve/main/\"\nCACHE=\"/tmp/sft_cache\"; os.makedirs(CACHE,exist_ok=True)\nwmap=json.load(open('/tmp/qwen_index.json'))['weight_map']\n_h={}\ndef get(a … [3131 caractères tronqués]`
+
+  ```
+pid 1019524
+couche  1 faite (GDN)
+couche  2 faite (GDN)
+couche  3 faite (attention)
+couche  4 faite (GDN)
+couche  5 faite (GDN)
+couche  6 faite (GDN)
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la campagne (64 couches)
+
+- **bash** `{"command": "for i in $(seq 1 60); do if grep -q \"écrit\" /tmp/topo_campagne.log 2>/dev/null; then break; fi; sleep 10; done; tail -3 /tmp/topo_campagne.log; echo \"=== progression ===\"; grep -c \"faite\" /tmp/topo_campagne.log", "description": "Attendre la fin de la campagne", "timeoutMs": 700000 … [1 caractères tronqués]`
+
+  ```
+couche 62 faite (GDN)
+couche 63 faite (attention)
+écrit /tmp/topo_27b.json
+=== progression ===
+64
+  ```
+
+### 👤 Utilisateur
+
+tu as toutes les ressources locales de la machine à ta disposition. n'hésite pas à parralléliser massivement sur cpu et gpu pour tes analyses
+
+### 🤖 Assistant
+
+⏵ Analyse de la carte topologique des 64 couches
+
+- **bash** `{"command": "cd /tmp && timeout 600 python3 - <<'PY'\nimport json, numpy as np\nR=json.load(open('/tmp/topo_27b.json'))\nR={int(k):v for k,v in R.items()}\ndef g(L,c,champ,defaut=np.nan):\n    d=R[L].get(c,{})\n    return d.get(champ,defaut) if isinstance(d,dict) and 'erreur' not in d else defaut\np … [1634 caractères tronqués]`
+
+  ```
+L type        λ1 proj      λ2   gini      H  hubs   maxp  colCV   (moyenne des 3 matrices)
+  0 GDN           131.3    82.6  0.195  12.29   0.0   3.5%  0.041
+  1 GDN           133.0    83.2  0.188  12.30   0.0   4.6%  0.044
+  2 GDN           130.6    85.9  0.181  12.31   0.0   3.2%  0.046
+  3 attention     128.5    84.9  0.193  12.30   0.0   5.9%  0.049
+  4 GDN           130.0    85.5  0.165  12.33   0.0   3.6%  0.043
+  5 GDN           138.2    85.6  0.184  12.30   0.0   3.9%  0.047
+  6 GDN           138.3    93.0  0.218  12.26   0.0   4.2%  0.055
+  7 attention     150.7    88.9  0.253  12.21   0.0   6.8%  0.062
+  8 GDN           140.8    83.9  0.201  12.28   0.0   4.1%  0.051
+  9 GDN           131.4    85.9  0.193  12.29   0.0   4.1%  0.049
+ 10 GDN           131.9    92.8  0.198  12.29   0.0   4.2%  0.048
+ 11 attention     125.5    80.1  0.194  12.31   0.0   5.8%  0.049
+ 12 GDN           131.5    85.7  0.193  12.29   0.0   4.6%  0.048
+ 13 GDN           127.0    87.2  0.179  12.32   0.0   4.3%  0.043
+ 14 GDN           134.2    85.2  0.193  12.29   0.0   5.2%  0.050
+ 15 attention     140.7    82.3  0.212  12.27   0.7  11.0%  0.059
+ 16 GDN           131.7    83.9  0.190  12.30   0.0  
+… [3908 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Comparaison : la topologie survit-elle au format ternaire ? (parallèle)
+
+- **bash** `{"command": "cat > /tmp/topo_ternaire.py <<'PY'\nimport sys, numpy as np, json\nfrom multiprocessing import Pool\nsys.path.insert(0,'/home/stephane/Data13TB/stephane/GitHub/Qtrinet/src')\nGGUF='/home/stephane/IA/modeles/bonsai/Ternary-Bonsai-2-27B-Q2_0.gguf'\ndef profil_tensor(args):\n    nom = args … [1924 caractères tronqués]`
+
+  ```
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib64/python3.13/multiprocessing/pool.py", line 774, in get
+    raise self._value
+numpy.exceptions.AxisError: axis 1 is out of bounds for array of dimension 1
+  ```
+
+- **bash** `{"command": "cd /tmp && timeout 300 python3 - <<'PY'\nimport sys, numpy as np\nsys.path.insert(0,'/home/stephane/Data13TB/stephane/GitHub/Qtrinet/src')\nfrom gguf_min import GGUF\ng=GGUF('/home/stephane/IA/modeles/bonsai/Ternary-Bonsai-2-27B-Q2_0.gguf')\nnom='blk.0.attn_qkv.weight'; t=g.tensors[nom] … [643 caractères tronqués]`
+
+  ```
+shape (10240, 5120) type 42
+blocs lus (327680,) attendu 327680
+q (327680, 16)
+S (327680,) c (327680, 64)
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 14, in <module>
+  File "/usr/lib64/python3.13/site-packages/numpy/_core/fromnumeric.py", line 481, in repeat
+    return _wrapfunc(a, 'repeat', repeats, axis=axis)
+  File "/usr/lib64/python3.13/site-packages/numpy/_core/fromnumeric.py", line 54, in _wrapfunc
+    return bound(*args, **kwds)
+numpy.exceptions.AxisError: axis 1 is out of bounds for array of dimension 1
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /tmp && sed -i 's/np.repeat(S,64,axis=1)/np.repeat(S[:,None],64,axis=1)/' topo_ternaire.py && timeout 900 python3 topo_ternaire.py 2>&1 | tail -3", "description": "Corriger et relancer le profil ternaire parallèle"}`
+
+  ```
+tenseurs à analyser : 240
+écrit /tmp/topo_ternaire.json
+  ```
+
+- **bash** `{"command": "cd /tmp && timeout 600 python3 - <<'PY'\nimport json, numpy as np\nB={int(k):v for k,v in json.load(open('/tmp/topo_27b.json')).items()}\nT=json.load(open('/tmp/topo_ternaire.json'))\nMAP={'linear_attn.in_proj_qkv':'attn_qkv','linear_attn.out_proj':'ssm_out','mlp.up_proj':'ffn_up',\n    … [1553 caractères tronqués]`
+
+  ```
+L type      matrice                 λ1 bf16 λ1 ternaire  rapport hubs bf16 hubs tern
+  0 GDN       linear_attn.in_proj_qkv    131.6       204.8     1.56         0         0
+  0 GDN       mlp.up_proj               128.2       192.1     1.50         0         0
+  0 GDN       linear_attn.out_proj      134.0       213.6     1.59         0         0
+ 15 attention mlp.up_proj               123.4       191.1     1.55         0         0
+ 15 attention self_attn.q_proj          173.3       222.7     1.28         2         0
+ 15 attention self_attn.o_proj          125.4       230.8     1.84         0         0
+ 31 attention mlp.up_proj               134.2       193.7     1.44         0         0
+ 31 attention self_attn.q_proj          147.5       188.5     1.28         0         0
+ 31 attention self_attn.o_proj          141.7       215.9     1.52         0         0
+ 47 attention mlp.up_proj               126.8       185.3     1.46         0         0
+ 47 attention self_attn.q_proj          161.2       187.8     1.17         1         0
+ 47 attention self_attn.o_proj          157.9       183.2     1.16         0         0
+ 55 attention mlp.up_proj               128.1       182.2     1.42    
+… [1130 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Écrire la fiche de la carte topologique et commiter
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cp /tmp/topo_27b.json reports/topologie-64-couches-bf16.json && cp /tmp/topo_ternaire.json reports/topologie-64-couches-ternaire.json && python3 - <<'PY'\nimport json\n# version lisible du JSON bf16 : profil agrégé par couche\nR={int … [1060 caractères tronqués]`
+
+  ```
+agrégé écrit, 64 couches
+12933 reports/topologie-64-couches-agrege.json
+74257 reports/topologie-64-couches-bf16.json
+28967 reports/topologie-64-couches-ternaire.json
+  ```
+
+- **write** `{"content": "# Topologie de connectivité des 64 couches — la structure se concentre à la fin\n\n> **En une ligne** : la concentration de la co-occurrence des connexions fortes (λ₁ projeté) **croît avec la\n> profondeur** (r = **+0,52**) et culmine aux couches **55-63** — la couche **63** est à **272 … [6934 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-topologie-64-couches.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\np='docs/pilotage/en-cours.md'; s=open(p).read()\ns=s.replace(\"**Mis à jour : 2026-11-22, 19 h 20 HNE (A5 clos — le ternaire est au plancher d'entropie, les seuls gains sont le seuil et le masque ; le chantier suiva … [2521 caractères tronqués]`
+
+  ```
+état et journal écrits
+  en-cours · 1584 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 840 fiche(s) · 1155 JSON · 131 doc(s) · 91 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-topologie-64-couches.md reports/topologie-64-couches-agrege.json reports/topologie-64-couches-bf16.json reports/topologie-64-couches-ternaire.json docs/pilotage/en-cours.md journal/2026-11-22/moteur.md && git  … [1548 caractères tronqués]`
