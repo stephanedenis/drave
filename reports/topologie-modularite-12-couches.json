@@ -1,0 +1,290 @@
+{
+ "model.language_model.layers.32.linear_attn.in_proj_qkv.weight": {
+  "Q": 0.006698821671307087,
+  "Qnul": -0.00032487252610735595,
+  "Qnul_sd": 8.660683670314029e-05,
+  "n_clusters": 32,
+  "assort": 3997.2646484375,
+  "densite_col": 1.0
+ },
+ "model.language_model.layers.32.mlp.up_proj.weight": {
+  "Q": 0.005240326281636953,
+  "Qnul": -0.00022123871895018965,
+  "Qnul_sd": 7.758451829431579e-05,
+  "n_clusters": 32,
+  "assort": 2463.2236328125,
+  "densite_col": 1.0
+ },
+ "model.language_model.layers.32.linear_attn.out_proj.weight": {
+  "Q": 0.009783383458852768,
+  "Qnul": -0.00021387067681644112,
+  "Qnul_sd": 9.065707854460925e-05,
+  "n_clusters": 32,
+  "assort": 2563.952880859375,
+  "densite_col": 0.9983723958333334
+ },
+ "model.language_model.layers.40.linear_attn.in_proj_qkv.weight": {
+  "Q": 0.03485613316297531,
+  "Qnul": -0.0002934974618256092,
+  "Qnul_sd": 0.00010846645454876125,
+  "n_clusters": 32,
+  "assort": 3691.77099609375,
+  "densite_col": 1.0
+ },
+ "model.language_model.layers.40.mlp.up_proj.weight": {
+  "Q": 0.005280557554215193,
+  "Qnul": -0.00020256340212654322,
+  "Qnul_sd": 7.283398736035451e-05,
+  "n_clusters": 32,
+  "assort": 2257.1484375,
+  "densite_col": 0.999609375
+ },
+ "model.language_model.layers.40.linear_attn.out_proj.weight": {
+  "Q": 0.010545817203819752,
+  "Qnul": -0.00020171304640825838,
+  "Qnul_sd": 8.234737470047548e-05,
+  "n_clusters": 32,
+  "assort": 2112.88623046875,
+  "densite_col": 0.9964192708333334
+ },
+ "model.language_model.layers.43.self_attn.q_proj.weight": {
+  "Q": 0.006913438905030489,
+  "Qnul": -0.0002767023688647896,
+  "Qnul_sd": 8.740393241168931e-05,
+  "n_clusters": 32,
+  "assort": 2928.6806640625,
+  "densite_col": 0.9900390625
+ },
+ "model.language_model.layers.43.mlp.up_proj.weight": {
+  "Q": 0.005043482407927513,
+  "Qnul": -0.000199921487364918,
+  "Qnul_sd": 6.921975000295788e-05,
+  "n_clusters": 32,
+  "assort": 2294.379150390625,
+  "densite_col": 1.0
+ },
+ "model.language_model.layers.43.self_attn.o_proj.weight": {
+  "Q": 0.03308579698204994,
+  "Qnul": -0.0002588725183159113,
+  "Qnul_sd": 8.13817314337939e-05,
+  "n_clusters": 32,
+  "assort": 2835.7705078125,
+  "densite_col": 0.99853515625
+ },
+ "model.language_model.layers.47.self_attn.q_proj.weight": {
+  "Q": 0.006782801356166601,
+  "Qnul": -0.0002920138358604163,
+  "Qnul_sd": 8.728057582629845e-05,
+  "n_clusters": 32,
+  "assort": 3183.724853515625,
+  "densite_col": 0.9966796875
+ },
+ "model.language_model.layers.47.mlp.up_proj.weight": {
+  "Q": 0.004989408887922764,
+  "Qnul": -0.00022384975454770029,
+  "Qnul_sd": 8.112974319374189e-05,
+  "n_clusters": 32,
+  "assort": 2358.892578125,
+  "densite_col": 1.0
+ },
+ "model.language_model.layers.47.self_attn.o_proj.weight": {
+  "Q": 0.013199765235185623,
+  "Qnul": -0.00028031060355715454,
+  "Qnul_sd": 8.49350108182989e-05,
+  "n_clusters": 32,
+  "assort": 3043.733154296875,
+  "densite_col": 0.9969075520833334
+ },
+ "model.language_model.layers.49.linear_attn.in_proj_qkv.weight": {
+  "Q": 0.009235636331140995,
+  "Qnul": -0.0002378886129008606,
+  "Qnul_sd": 8.705162326805294e-05,
+  "n_clusters": 32,
+  "assort": 2886.45703125,
+  "densite_col": 1.0
+ },
+ "model.language_model.layers.49.mlp.up_proj.weight": {
+  "Q": 0.009099523536860943,
+  "Qnul": -0.00020788461552001536,
+  "Qnul_sd": 8.606044139014557e-05,
+  "n_clusters": 32,
+  "assort": 2266.66162109375,
+  "densite_col": 1.0
+ },
+ "model.language_model.layers.49.linear_attn.out_proj.weight": {
+  "Q": 0.00918811559677124,
+  "Qnul": -0.0003609367413446307,
+  "Qnul_sd": 7.606234430568293e-05,
+  "n_clusters": 32,
+  "assort": 3965.402587890625,
+  "densite_col": 0.9957682291666666
+ },
+ "model.language_model.layers.51.self_attn.q_proj.weight": {
+  "Q": 0.0054670171812176704,
+  "Qnul": -0.0002908919414039701,
+  "Qnul_sd": 8.434017217950895e-05,
+  "n_clusters": 32,
+  "assort": 3238.189697265625,
+  "densite_col": 0.9802734375
+ },
+ "model.language_model.layers.51.mlp.up_proj.weight": {
+  "Q": 0.012224814854562283,
+  "Qnul": -0.0002020180836552754,
+  "Qnul_sd": 7.641853881068528e-05,
+  "n_clusters": 32,
+  "assort": 2178.3515625,
+  "densite_col": 1.0
+ },
+ "model.language_model.layers.51.self_attn.o_proj.weight": {
+  "Q": 0.016724733635783195,
+  "Qnul": -0.00029955789796076715,
+  "Qnul_sd": 9.568367386236787e-05,
+  "n_clusters": 32,
+  "assort": 3173.302001953125,
+  "densite_col": 0.9972330729166666
+ },
+ "model.language_model.layers.55.self_attn.q_proj.weight": {
+  "Q": 0.0071947029791772366,
+  "Qnul": -0.00027080191648565233,
+  "Qnul_sd": 9.025467443279922e-05,
+  "n_clusters": 32,
+  "assort": 3046.547607421875,
+  "densite_col": 0.99296875
+ },
+ "model.language_model.layers.55.mlp.up_proj.weight": {
+  "Q": 0.004819301888346672,
+  "Qnul": -0.00019660724501591176,
+  "Qnul_sd": 6.624696106882766e-05,
+  "n_clusters": 32,
+  "assort": 2168.33544921875,
+  "densite_col": 1.0
+ },
+ "model.language_model.layers.55.self_attn.o_proj.weight": {
+  "Q": 0.01341529656201601,
+  "Qnul": -0.0004815165011677891,
+  "Qnul_sd": 8.867412543622777e-05,
+  "n_clusters": 32,
+  "assort": 5271.47998046875,
+  "densite_col": 0.9939778645833334
+ },
+ "model.language_model.layers.57.linear_attn.in_proj_qkv.weight": {
+  "Q": 0.031228916719555855,
+  "Qnul": -0.0002833997714333236,
+  "Qnul_sd": 0.00010546862176852301,
+  "n_clusters": 32,
+  "assort": 3885.142578125,
+  "densite_col": 1.0
+ },
+ "model.language_model.layers.57.mlp.up_proj.weight": {
+  "Q": 0.0045532602816820145,
+  "Qnul": -0.00019333766249474138,
+  "Qnul_sd": 7.362868200289086e-05,
+  "n_clusters": 32,
+  "assort": 2200.973876953125,
+  "densite_col": 0.9998046875
+ },
+ "model.language_model.layers.57.linear_attn.out_proj.weight": {
+  "Q": 0.007573592010885477,
+  "Qnul": -0.0006047873175702989,
+  "Qnul_sd": 7.670515333302319e-05,
+  "n_clusters": 32,
+  "assort": 6441.39599609375,
+  "densite_col": 0.9931640625
+ },
+ "model.language_model.layers.59.self_attn.q_proj.weight": {
+  "Q": 0.02659282647073269,
+  "Qnul": -0.0003684107505250722,
+  "Qnul_sd": 0.00011457346408860758,
+  "n_clusters": 32,
+  "assort": 4710.36279296875,
+  "densite_col": 0.994140625
+ },
+ "model.language_model.layers.59.mlp.up_proj.weight": {
+  "Q": 0.00516482163220644,
+  "Qnul": -0.00020921239047311246,
+  "Qnul_sd": 7.50836479710415e-05,
+  "n_clusters": 32,
+  "assort": 2171.927490234375,
+  "densite_col": 0.9998046875
+ },
+ "model.language_model.layers.59.self_attn.o_proj.weight": {
+  "Q": 0.01157800666987896,
+  "Qnul": -0.0003202410589437932,
+  "Qnul_sd": 7.736956467851996e-05,
+  "n_clusters": 30,
+  "assort": 3625.044677734375,
+  "densite_col": 0.9807942708333334
+ },
+ "model.language_model.layers.60.linear_attn.in_proj_qkv.weight": {
+  "Q": 0.03871552646160126,
+  "Qnul": -0.00037799481651745737,
+  "Qnul_sd": 0.00012005389726255089,
+  "n_clusters": 32,
+  "assort": 6161.419921875,
+  "densite_col": 1.0
+ },
+ "model.language_model.layers.60.mlp.up_proj.weight": {
+  "Q": 0.004747514612972736,
+  "Qnul": -0.00021553717670030892,
+  "Qnul_sd": 8.496299415128306e-05,
+  "n_clusters": 32,
+  "assort": 2157.614990234375,
+  "densite_col": 0.9998046875
+ },
+ "model.language_model.layers.60.linear_attn.out_proj.weight": {
+  "Q": 0.010952191427350044,
+  "Qnul": -0.00020762768690474331,
+  "Qnul_sd": 7.830131653463468e-05,
+  "n_clusters": 32,
+  "assort": 2244.944091796875,
+  "densite_col": 0.9939778645833334
+ },
+ "model.language_model.layers.62.linear_attn.in_proj_qkv.weight": {
+  "Q": 0.025028806179761887,
+  "Qnul": -0.0003785768640227616,
+  "Qnul_sd": 0.00011597105913097039,
+  "n_clusters": 32,
+  "assort": 5222.51416015625,
+  "densite_col": 1.0
+ },
+ "model.language_model.layers.62.mlp.up_proj.weight": {
+  "Q": 0.005258979741483927,
+  "Qnul": -0.00019960750069003552,
+  "Qnul_sd": 7.205958536360413e-05,
+  "n_clusters": 32,
+  "assort": 2145.04638671875,
+  "densite_col": 1.0
+ },
+ "model.language_model.layers.62.linear_attn.out_proj.weight": {
+  "Q": 0.03797898441553116,
+  "Qnul": -0.00028096549795009196,
+  "Qnul_sd": 0.00019525419338606298,
+  "n_clusters": 32,
+  "assort": 4480.79345703125,
+  "densite_col": 0.990234375
+ },
+ "model.language_model.layers.63.self_attn.q_proj.weight": {
+  "Q": 0.0348193384706974,
+  "Qnul": -0.00048157834680750966,
+  "Qnul_sd": 0.00013577188656199723,
+  "n_clusters": 32,
+  "assort": 7024.02783203125,
+  "densite_col": 0.998828125
+ },
+ "model.language_model.layers.63.mlp.up_proj.weight": {
+  "Q": 0.005051129497587681,
+  "Qnul": -0.00018911968800239265,
+  "Qnul_sd": 7.881480269134045e-05,
+  "n_clusters": 32,
+  "assort": 2141.39990234375,
+  "densite_col": 1.0
+ },
+ "model.language_model.layers.63.self_attn.o_proj.weight": {
+  "Q": 0.008904804475605488,
+  "Qnul": -0.0007991593447513878,
+  "Qnul_sd": 9.709999721962959e-05,
+  "n_clusters": 29,
+  "assort": 8854.587890625,
+  "densite_col": 0.79443359375
+ }
+}

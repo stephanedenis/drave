@@ -101,4 +101,13 @@ justifiée par un chiffre.
 
 Suite : la modularité des 12 couches structurées, puis les cinq familles d'élagage à trois densités.
 
+
+### 23/11 — A6 : la modularité, réelle mais faible
+
+Co-occurrence exacte (top-51, 5120²) sur les 12 couches les plus structurées, partition des dimensions par k-moyennes
+dans la projection, 120 partitions aléatoires comme nul : Q de **+0,0046 à +0,0387**, z de **+58 à +410**. La
+structure communautaire est donc statistiquement certaine et **pratiquement faible** (une communauté franche se lit
+au-delà de 0,3). Le FFN reste le plus bas et sert de contrôle. Conséquence pour les dérivés : l'élagage « par
+communautés » doit être comparé à la magnitude **à bits égaux**, pas proclamé.
+
 <!-- /notes -->

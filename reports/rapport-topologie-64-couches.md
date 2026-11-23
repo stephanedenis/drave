@@ -81,6 +81,30 @@ La structure forte des dernières couches est **partiellement** conservée (couc
 disparaissent **partout**. La valeur plus haute du ternaire est en partie un **artefact d'échelle** (les échelles de
 groupe g128 favorisent certaines positions), à ne pas lire comme « plus de structure ».
 
+### 3.5 Modularité : statistiquement réelle, pratiquement faible
+
+Sur les 12 couches les plus structurées, co-occurrence **exacte** (top-51, 5120²) et partition des dimensions par
+k-moyennes dans la projection (k = 32), contre 120 partitions aléatoires de mêmes tailles :
+
+| matrice | Q | nul | z |
+|---|---:|---:|---:|
+| L60 `in_proj_qkv` | **+0,0387** | −0,0004 | +326 |
+| L62 `out_proj` | +0,0380 | −0,0003 | +196 |
+| L63 `q_proj` | +0,0348 | −0,0005 | +260 |
+| L40 `in_proj_qkv` | +0,0349 | −0,0003 | +324 |
+| L43 `o_proj` | +0,0331 | −0,0003 | +410 |
+| L57 `in_proj_qkv` | +0,0312 | −0,0003 | +299 |
+| L59 `q_proj` | +0,0266 | −0,0004 | +235 |
+| **`mlp.up_proj` (les 12 couches)** | **+0,0046 à +0,0122** | −0,0002 | +58 à +163 |
+
+**Lecture** : la structure communautaire existe — z de 58 à 410, sans ambiguïté statistique — mais son **amplitude
+reste faible** : Q ≤ **0,04**, là où une communauté franche se lit au-delà de 0,3. C'est cohérent avec tout le
+chantier : un support quasi uniforme ne laisse que des écarts de second ordre. Le FFN, encore une fois, est le plus
+bas (0,005) et sert de contrôle.
+
+*(L'assortativité des degrés a été calculée mais sa normalisation est fausse pour des arêtes pondérées : elle n'est pas
+reportée.)*
+
 ## 4. Contrôles négatifs
 
 1. **Le FFN** : 126,4 ± 4 sur les 64 couches, sans hub ni présence au-delà de 8,6 % — l'instrument ne fabrique pas de
@@ -110,6 +134,9 @@ groupe g128 favorisent certaines positions), à ne pas lire comme « plus de str
    complexité.
 3. **La destruction par le ternaire est mesurée** : une quantification Drave qui garde les hubs et les profils de
    colonnes est justifiée par un chiffre, pas par une intuition.
+4. **Les communautés existent mais sont faibles** (Q ≤ 0,04) : un élagage « par communautés » ne doit pas être vendu
+   comme une découverte — il doit être comparé à la magnitude à bits égaux, et c'est la frontière de Pareto qui
+   tranchera.
 
 ## 7. Prochaines actions
 

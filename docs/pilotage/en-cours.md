@@ -39,7 +39,7 @@
 - **N — l'entraînement, les corpus et le décodage** (18-21/11) : 73 M **4,6792 → 3,0098** ; **150 M** v1 **2,844** / v2 **3,038** ; **nuit** : palier 1 (3,69 Go) **7,03-7,05** à 110k, il plafonne ; **rejeu des fenêtres** (défaut trouvé, `--compteur-suite` validé) ; **matrice** : dans le registre 2,68-2,74 pour tous, **hors registre le plein texte gagne** (3,58) ; [nuit](../../reports/rapport-nuit-palier1-110k.md), [matrice](../../reports/ppl-matrice-bloc2.json), [rejeu](../../reports/rapport-rejeu-des-fenetres.md), [sélection](../../reports/rapport-selection-contenu.md).
 - **A2.6 — la règle des experts** (18-19/11) : bande **7,0 Go/s** (16 : aucun gain), chemins optimisés lents, PPL **37,2013** ; **branchée** en trace sous opt-in sur le vrai 30B (**1,10 Go/jeton · 156,9 ms → VRAM**), **15/15** tests, **porte** dédiée ; la **décision**, les **bandes** et le garde des clusters ; **lire** les clusters reste ; [recon](../../reports/rapport-a2.6-reconnaissance.md), [bande](../../reports/rapport-a2.6-bande-experts.md), [branchement](../../reports/rapport-a2.6-branchement.md).
 - **A5 — localité des poids, 27B** (22/11) : fenêtre **nulle** (droite 45° au bf16 comme au ternaire, couche 63 exceptée), lignes **gaussiennes** ; **seul gain, le seuil 0,75× : 1,55 b/p contre 1,71** à erreur égale (**−9 à −13 %**) — [fiche](../../reports/rapport-localite-poids-27b.md), [JSON](../../reports/localite-poids-27b.json). Suite : **PPL** contre 4,7165.
-- **A5 clos / A6 ouvert** (22/11-23/11) : le ternaire est au **plancher d'entropie** (localité nulle, [rapport final](../../reports/rapport-final-bonsai-ternaire.md)) ; la **carte topologique des 64 couches** montre un gradient de profondeur (λ₁ projeté **r = +0,52**, couche 63 à **272,7** contre 125,5), des **hubs uniquement dans le dernier tiers**, un FFN plat (contrôle à 126,4 ± 4) et une **destruction des hubs par le format ternaire** (9 → 0) — [carte](../../reports/rapport-topologie-64-couches.md). Suite : modularité des 12 couches structurées, puis les dérivés.
+- **A5 clos / A6 ouvert** (22/11-23/11) : le ternaire est au **plancher d'entropie** ([rapport final](../../reports/rapport-final-bonsai-ternaire.md)) ; la **carte des 64 couches** montre un gradient de profondeur (λ₁ r = +0,52), des **hubs uniquement dans le dernier tiers**, un FFN plat (contrôle), une **modularité réelle mais faible** (Q ≤ 0,04, z > 100) et une **destruction des hubs par le ternaire** (9 → 0) — [carte](../../reports/rapport-topologie-64-couches.md). Suite : les dérivés d'élagage à bits égaux.
 
 ## Les chiffres de l'état
 
@@ -49,7 +49,7 @@
 |---|---|---|
 | portes | **91** (dont `porte-a2.6-experts` le 18/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **840** / **1155** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **840** / **1156** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **131** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **240** / **15** (14 terminés, 1 ouvert) | `python3 tools/audit_sessions.py` |

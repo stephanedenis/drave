@@ -7,14 +7,14 @@
 | Identifiant | `be8f61ed-3c24-4e20-9373-1cb30f8605f6` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:43 |
-| Durée | 23.8 h |
-| Tours | 18 |
-| Messages | 263 |
-| Appels d'outils | 246 |
+| Durée | 24.6 h |
+| Tours | 19 |
+| Messages | 269 |
+| Appels d'outils | 250 |
 | Fichiers touchés | 8 |
-| Commandes | 192 |
+| Commandes | 195 |
 | Sous-agents | 0 |
-| Commits | 13 |
+| Commits | 14 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -54,6 +54,8 @@
 **Tour 17** — L'idée ici n'est pas d'exécuter les modèles, mais les étudier d'abord en mode statique et produire des dérivés optimisables pour l'architecture Drave
 
 **Tour 18** — On étudiera donc les modèles qui ont le plus grand nombre de couches en premier et on analysera couche par couche pour caractériser la topologie de connectivité de chaque couche
+
+**Tour 19** — go
 
 ## 2. Déroulé, étape par étape
 
@@ -859,7 +861,58 @@ Pour chaque matrice du 27B (402 tenseurs ternaires, ~27 G de poids) et pour chaq
 
 **Synthèse produite :**
 
-⏵ Écrire la fiche de la carte topologique et commiter
+⏵ Bilan : la carte topologique des 64 couches
+
+Campagne faite et commitée (`00b8aa14`), et la parallélisation a servi : **192 matrices bf16** lues par plages (42 Mo au lieu de 55,6 Go chacune) et **240 tenseurs ternaires** traités en 16 processus en une minute.
+
+\## La carte : la structure se concentre à la fin
+
+| tranche | λ₁ projeté | hubs | présence max | CV colonnes |
+|---|---:|---:|---:|---:|
+| 0-15 | 133,3 | 0 | 4,7 % | 0,049 |
+| 16-31 | 136,0 | 0 | 5,6 % | 0,059 |
+| 32-47 | 140,3 | 0,1 | 8,2 % | 0,070 |
+| 48-63 | **157,7** | **1,0** | **11,4 %** | **0,080** |
+
+- **Gradient de profondeur** : r = **+0,52** ; les dix couches les plus structurées sont **63** (272,7), **57** (226,1), **62** (210,1), **60** (172,7), **59** (166,7), **55** (164,6), **49**, **7**, **32**, **40**.
+- **Les hubs n'apparaissent qu'après la couche 15** : 2 à la 15, 1 à la 47, 2 à la 55, **12 à la 57**, 6 à la 59, **9 à la 63**, avec une présence maximale de **25,8 %**.
+- **Attention plus structurée que GDN** : 150,5 contre 141,1 — mais avec deux GDN notables, 57 et 62.
+- **Le FFN est plat partout** : 126,4 ± 4 sur 64 couches, sans hub. C'est le **contrôle interne** de la campagne, et il tient.
+
+\## Et le format ternaire détruit cette topologie
+
+| | bf16 | ternaire |
+|---|---:|---:|
+| λ₁ moyen | 143,4 | 204,2 |
+| corrélation entre les deux | **+0,42** | |
+| hubs, couche 63 | 9 | **0** |
+| hubs, couche 57 | 12 | **0** |
+
+La structure forte de la fin est **partiellement** conservée (couche 63 `o_proj` : 429 → 438) et **partiellement détruite** (couche 57 `out_proj` : 358 → 225 ; couche 63 `q_proj` : 265 → 198) ; les **hubs disparaissent partout**. Le λ₁ plus haut du ternaire est en partie un artefact d'échelle (g128), à ne pas lire comme plus de structure.
+
+\## Ce que ça donne pour les dérivés
+
+1. **Les couches 55-63 et les projections d'attention** concentrent la topologie : c'est là qu'un élagage **topologique** a une chance de battre la magnitude, et là que le format Drave doit **préserver** la structure.
+2. **Le FFN est plat** : la magnitude y suffit ; un traitement uniforme sur 64 couches serait du gaspillage de complexité.
+3. **La destruction par le ternaire est chiffrée** : une quantification Drave qui garde hubs et profils de colonnes n'est plus une intuition, c'est une réponse à une perte mesurée.
+
+\## Suite immédiate, avec la parallélisation
+
+Les mesures lourdes sur les **12 couches structurées** (43, 47, 49, 51, 55, 57, 59, 60, 62, 63 + 32, 40) : la **co-occurrence exacte** 
+… [808 caractères tronqués]
+
+### Tour 19 — go
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Modularité des 12 couches structurées en parallèle
+- bash — Ajouter la modularité à la fiche et à l'état
+- bash — Valider et commiter la modularité
+- job_output
+
+**Synthèse produite :**
+
+⏵ Modularité : structure réelle mais faible — l'ajouter à la fiche
 
 ## 3. Travail accompli
 
@@ -918,7 +971,7 @@ Pour chaque matrice du 27B (402 tenseurs ternaires, ~27 G de poids) et pour chaq
 - **T1** Compiler llama.cpp amont avec gcc-15
 - **T1** Extraire les erreurs de nvcc
 - **T1** Inspecter la déclaration rsqrt de glibc
-- … et 152 autres
+- … et 155 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1079,4 +1132,5 @@ Pour chaque matrice du 27B (402 tenseurs ternaires, ~27 G de poids) et pour chaq
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-final-bonsai-ternaire.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md journa
 - OUTILS — LE LECTEUR SAFETENSORS PAR PLAGES ET LE MODULE HADAMARD ENTRENT DANS tools/ POUR LE CHANTIER D'ÉLAGAGE : AUCUN TÉLÉCHARGEMENT DE 55,6 Go, DÉ-TOURNEMENT
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-topologie-64-couches.md reports/topologie-64-couches-agrege.json reports/topologie
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY' p='docs/pilotage/en-cours.md'; s=open(p).read() i=s.index('- **A5 clos / A6 ouvert**'); j
 

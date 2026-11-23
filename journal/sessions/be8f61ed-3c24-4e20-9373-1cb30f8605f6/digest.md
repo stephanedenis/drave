@@ -6195,3 +6195,119 @@ Created file
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-topologie-64-couches.md reports/topologie-64-couches-agrege.json reports/topologie-64-couches-bf16.json reports/topologie-64-couches-ternaire.json docs/pilotage/en-cours.md journal/2026-11-22/moteur.md && git  … [1548 caractères tronqués]`
+
+  ```
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-192]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-192", "timeout_ms": 240000, "wait": true}`
+
+  ```
+00b8aa14 A6 — LA TOPOLOGIE DES 64 COUCHES SE CONCENTRE À LA FIN (λ₁ PROJETÉ r = +0,52 ; COUCHE 63 À 272,7 CONTRE 125,5) ; LES HUBS N'EXISTENT QUE DANS LE DERNIER TIERS ET LE FORMAT TERNAIRE LES DÉTRUIT (9 → 0)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan : la carte topologique des 64 couches
+
+Campagne faite et commitée (`00b8aa14`), et la parallélisation a servi : **192 matrices bf16** lues par plages (42 Mo au lieu de 55,6 Go chacune) et **240 tenseurs ternaires** traités en 16 processus en une minute.
+
+## La carte : la structure se concentre à la fin
+
+| tranche | λ₁ projeté | hubs | présence max | CV colonnes |
+|---|---:|---:|---:|---:|
+| 0-15 | 133,3 | 0 | 4,7 % | 0,049 |
+| 16-31 | 136,0 | 0 | 5,6 % | 0,059 |
+| 32-47 | 140,3 | 0,1 | 8,2 % | 0,070 |
+| 48-63 | **157,7** | **1,0** | **11,4 %** | **0,080** |
+
+- **Gradient de profondeur** : r = **+0,52** ; les dix couches les plus structurées sont **63** (272,7), **57** (226,1), **62** (210,1), **60** (172,7), **59** (166,7), **55** (164,6), **49**, **7**, **32**, **40**.
+- **Les hubs n'apparaissent qu'après la couche 15** : 2 à la 15, 1 à la 47, 2 à la 55, **12 à la 57**, 6 à la 59, **9 à la 63**, avec une présence maximale de **25,8 %**.
+- **Attention plus structurée que GDN** : 150,5 contre 141,1 — mais avec deux GDN notables, 57 et 62.
+- **Le FFN est plat partout** : 126,4 ± 4 sur 64 couches, sans hub. C'est le **contrôle interne** de la campagne, et il tient.
+
+## Et le format ternaire détruit cette topologie
+
+| | bf16 | ternaire |
+|---|---:|---:|
+| λ₁ moyen | 143,4 | 204,2 |
+| corrélation entre les deux | **+0,42** | |
+| hubs, couche 63 | 9 | **0** |
+| hubs, couche 57 | 12 | **0** |
+
+La structure forte de la fin est **partiellement** conservée (couche 63 `o_proj` : 429 → 438) et **partiellement détruite** (couche 57 `out_proj` : 358 → 225 ; couche 63 `q_proj` : 265 → 198) ; les **hubs disparaissent partout**. Le λ₁ plus haut du ternaire est en partie un artefact d'échelle (g128), à ne pas lire comme plus de structure.
+
+## Ce que ça donne pour les dérivés
+
+1. **Les couches 55-63 et les projections d'attention** concentrent la topologie : c'est là qu'un élagage **topologique** a une chance de battre la magnitude, et là que le format Drave doit **préserver** la structure.
+2. **Le FFN est plat** : la magnitude y suffit ; un traitement uniforme sur 64 couches serait du gaspillage de complexité.
+3. **La destruction par le ternaire est chiffrée** : une quantification Drave qui garde hubs et profils de colonnes n'est plus une intuition, c'est une réponse à une perte mesurée.
+
+## Suite immédiate, avec la parallélisation
+
+Les mesures lourdes sur les **12 couches structurées** (43, 47, 49, 51, 55, 57, 59, 60, 62, 63 + 32, 40) : la **co-occurrence exacte** (5120² par matrice, ~107 GFLOP, 2-5 s pièce) et la **modularité** d'une partition obtenue par k-moyennes dans la projection — avec un **nul de configuration** (même degré, appariement aléatoire) comme contrôle. 60 matrices, 16 processus : une minute.
+
+C'est ce qui dira si « communauté » veut dire quelque chose ici — ou si, comme pour les composantes au seuil 0,12, tout le monde est dans le même sac. Ensuite viennent les cinq familles d'élagage × trois densités et la frontière de Pareto.
+
+Fiche : [rapport-topologie-64-couches.md](../../reports/rapport-topologie-64-couches.md) — JSON [agrégé](../../reports/topologie-64-couches-agrege.json), [bf16 brut](../../reports/topologie-64-couches-bf16.json), [ternaire](../../reports/topologie-64-couches-ternaire.json). État et journal à jour, contrôles verts.
+
+
+## Tour 19
+
+### 👤 Utilisateur
+
+go
+
+### 🤖 Assistant
+
+⏵ Modularité et communautés sur les 12 couches structurées (16 processus)
+
+- **bash** `{"command": "cat > /tmp/modularite.py <<'PY'\nimport json, os, sys, numpy as np, urllib.request\nBASE=\"https://huggingface.co/Qwen/Qwen3.8-27B/resolve/main/\"\nCACHE=\"/tmp/sft_cache\"; wmap=json.load(open('/tmp/qwen_index.json'))['weight_map']\ndef get(a,b,shard):\n    req=urllib.request.Request(B … [3789 caractères tronqués]`
+
+  ```
+32.linear_attn.in_proj_qkv.weight          Q=+0.0067 nul=-0.0003 z= +81.1 assort=+3997.265 cols>0=1.00
+32.mlp.up_proj.weight                      Q=+0.0052 nul=-0.0002 z= +70.4 assort=+2463.224 cols>0=1.00
+32.linear_attn.out_proj.weight             Q=+0.0098 nul=-0.0002 z=+110.3 assort=+2563.953 cols>0=1.00
+40.linear_attn.in_proj_qkv.weight          Q=+0.0349 nul=-0.0003 z=+324.1 assort=+3691.771 cols>0=1.00
+40.mlp.up_proj.weight                      Q=+0.0053 nul=-0.0002 z= +75.3 assort=+2257.148 cols>0=1.00
+40.linear_attn.out_proj.weight             Q=+0.0105 nul=-0.0002 z=+130.5 assort=+2112.886 cols>0=1.00
+43.self_attn.q_proj.weight                 Q=+0.0069 nul=-0.0003 z= +82.3 assort=+2928.681 cols>0=0.99
+43.mlp.up_proj.weight                      Q=+0.0050 nul=-0.0002 z= +75.8 assort=+2294.379 cols>0=1.00
+43.self_attn.o_proj.weight                 Q=+0.0331 nul=-0.0003 z=+409.7 assort=+2835.771 cols>0=1.00
+47.self_attn.q_proj.weight                 Q=+0.0068 nul=-0.0003 z= +81.1 assort=+3183.725 cols>0=1.00
+47.mlp.up_proj.weight                      Q=+0.0050 nul=-0.0002 z= +64.3 assort=+2358.893 cols>0=1.00
+47.self_attn.o_proj.weight                 Q=+0.0132 nul=-0.0003 z=
+… [2507 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Modularité : structure réelle mais faible — l'ajouter à la fiche
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cp /tmp/modularite_27b.json reports/topologie-modularite-12-couches.json && python3 - <<'PY'\np='reports/rapport-topologie-64-couches.md'; s=open(p).read()\nsec = \"\"\"\n### 3.5 Modularité : statistiquement réelle, pratiquement faib … [3482 caractères tronqués]`
+
+  ```
+fiche étendue
+état et journal écrits
+  ❌ 1 anomalie(s) :
+     · puce > 80 mots : **A5 clos / A6 ouvert** (22/11-23/11) : le ternaire est au *
+  revue de documentation · 840 fiche(s) · 1156 JSON · 131 doc(s) · 91 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\np='docs/pilotage/en-cours.md'; s=open(p).read()\ni=s.index('- **A5 clos / A6 ouvert**'); j=s.index('\\n',i)\nnew=(\"- **A5 clos / A6 ouvert** (22/11-23/11) : le ternaire est au **plancher d'entropie** \"\n\"([rappor … [1920 caractères tronqués]`
+
+  ```
+en-cours · 1578 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-195]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-195", "timeout_ms": 240000, "wait": true}`
