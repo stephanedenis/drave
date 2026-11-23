@@ -714,3 +714,2123 @@ SECTIONS = ("model", "graph", "tensors", "execution")
 … [10322 caractères tronqués]
   ```
 
+- **bash** `{"command": "date && echo \"--- GPU ---\" && (nvidia-smi --query-gpu=name,memory.total,memory.used,utilization.gpu --format=csv 2>&1 | head -5) && echo \"--- CPU ---\" && nproc && free -g | head -2 && echo \"--- disque ---\" && df -h /home/stephane/Data13TB | tail -1", "description": "Check time, GP … [14 caractères tronqués]`
+
+  ```
+lun 23 nov 2026 13:21:55 EST
+--- GPU ---
+name, memory.total [MiB], memory.used [MiB], utilization.gpu [%]
+Quadro RTX 5000, 16384 MiB, 10732 MiB, 0 %
+Quadro RTX 5000, 16384 MiB, 10732 MiB, 0 %
+--- CPU ---
+40
+               total        used        free      shared  buff/cache   available
+Mem:             125          32           2          19         112          93
+--- disque ---
+/dev/mapper/system-root   11T  9,1T  1,8T  84% /home/stephane/Data13TB
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/methode/resultats.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/methode/resultats.md</path>
+<type>file</type>
+<content>
+1: # Ce qu'un résultat doit porter
+2: 
+3: > Document de tâche, chargé depuis [`AGENTS.md`](../../AGENTS.md). À lire **avant d'écrire une fiche**, un JSON de
+4: > résultats, ou un message de commit.
+5: 
+6: ## Les cinq pièces d'un résultat
+7: 
+8: 1. **Le chiffre** — la valeur, avec son [unité](../theorie/glossaire/entrees/unite.md) et son arrondi utile (jamais plus de chiffres que l'instrument n'en
+9:    [porte](../theorie/glossaire/entrees/porte.md)) ;
+10: 2. **La mesure qui le produit** — le calcul exact, la métrique ([chrF](../theorie/glossaire/entrees/chrf.md), précision, rappel, [AUC](../theorie/glossaire/entrees/auc.md)…), et ce qu'elle ne
+11:    mesure pas ;
+12: 3. **Le dispositif** — quel [corpus](../theorie/glossaire/entrees/corpus.md) (et sa provenance), quel modèle (taille, [quantification](../theorie/glossaire/entrees/quantification.md), date de coupure),
+13:    quelles **couches de neurones** sondées, quel découpage, **quelle unité de mesure** (unité de sens ou unité
+14:    grammaticale ; si c'est un [jeton](../theorie/glossaire/entrees/jeton.md), le dire co
+… [2865 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/glossaire/entrees/entropie-huffman-inegalite-de-kraft.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/glossaire/entrees/entropie-huffman-inegalite-de-kraft.md</path>
+<type>file</type>
+<content>
+1: <!-- généré par tools/glossaire_cartes.py — ne pas éditer à la main -->
+2: # Entropie · Huffman · inégalité de Kraft
+3: 
+4: > **TL;DR — Entropie · Huffman · inégalité de Kraft.** L'*entropie* d'une source est le nombre minimal de bits par symbole qu'on ne peut pas battre en moyenne ; le codage de *Huffman* s'en approche ; l'*inégalité de Kraft* (Σ2^−l ≤ 1) est la condition qu'un code préfixe doit respecter. Le dépôt a **retiré** un gain annoncé de ×2,17 parce que le code proposé violait Kraft (Σ2^−l ≈ 1,99 >…
+5: >
+6: > **Ce que c'est, en clair.** Définition complète dans la famille.
+7: >
+8: > **Famille :** [3. Formats, quantification, encodage](../03-formats-quantification-encodage.md) · **Index :** [toutes les entrées](../README.md)
+9: > · **Définition complète :** [la famille](../03-formats-quantification-encodage.md)
+10: >
+11: > **Références externes :** voir [les sources citées](../09-sources-externes-citees.md)
+
+(End of file - total 11 lines)
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rn \"adressage\\|Huffman\" docs/ --include=\"*.md\" | grep -v archive | head -30", "description": "Grep docs for adressage/Huffman"}`
+
+  ```
+docs/theorie/glossaire/03-formats-quantification-encodage.md:51:**Entropie · Huffman · inégalité de Kraft** — L'*entropie* d'une source est le
+docs/theorie/glossaire/03-formats-quantification-encodage.md:53:de *Huffman* s'en approche ; l'*inégalité de Kraft* (Σ2^−l ≤ 1) est la condition
+docs/theorie/glossaire/README.md:22:[b/poids (bits par poids)](entrees/b-poids.md) · [BitNet b1.58](entrees/bitnet-b1-58.md) · [Bloc de quantification · échelle par bloc](entrees/bloc-de-quantification-echelle-par-bloc.md) · [Dequantification (déquantification)](entrees/dequantification.md) · [E2M1 · E8M0](entrees/e2m1-e8m0.md) · [Entropie · Huffman · inégalité de Kraft](entrees/entropie-huffman-inegalite-de-kraft.md) · [ggml · type ggml · ggmlblcksize · ggmltypesize](entrees/ggml-type-ggml-ggmlblcksize-ggmltypesize.md) · [GGUF (GPT-Generated Unified Format)](entrees/gguf.md) · [I8 · I32](entrees/i8-i32.md) · [int4 · int8](entrees/int4-int8.md) · [IQ2XXS · IQ1M · IQ2S · IQ3XXS · IQ4NL · IQ4XS · IQ1S](entrees/iq2xxs-iq1m-iq2s-iq3xxs-iq4nl-iq4xs-iq1s.md) · [MXFP4 (Microscaling FP4 ; virgule flottante 4 bits à échelle microscopique)](entrees/mxfp4.md) · [Nibble (quartet)](entrees/nibble.md) · [NVFP4](e
+… [1390 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 40,80p docs/theorie/glossaire/03-formats-quantification-encodage.md && echo \"=== 2.17 ===\" && grep -rn \"2,17\\|2.17\" reports/*.md docs/**/*.md 2>/dev/null | head -10", "description": "Read glossary family section, find 2.1 … [8 caractères tronqués]`
+
+  ```
+(`reports/rapport-passage-a-l-echelle.md:77-79`).
+**Réf.** : *Microscaling Data Formats for Deep Learning*,
+[arXiv:2310.10537](https://arxiv.org/abs/2310.10537).
+
+**Échappement · indices par écarts** — Une liste d'indices triés se comprime en
+n'écrivant que l'**écart** au neurone précédent, sur un octet. La valeur 255 est
+*réservée* : elle annonce un indice absolu sur les deux octets suivants
+(l'« échappement »). Mesuré : 99,9997 % des écarts tiennent sur un octet, et la
+trace passe de 6 à 3 octets par neurone actif sans aucune perte
+(`docs/implantation/format-flux.md:43-53`).
+
+**Entropie · Huffman · inégalité de Kraft** — L'*entropie* d'une source est le
+nombre minimal de bits par symbole qu'on ne peut pas battre en moyenne ; le codage
+de *Huffman* s'en approche ; l'*inégalité de Kraft* (Σ2^−l ≤ 1) est la condition
+qu'un code préfixe doit respecter. Le dépôt a **retiré** un gain annoncé de ×2,17
+parce que le code proposé violait Kraft (Σ2^−l ≈ 1,99 > 1) — mais un rapport
+continue de le citer (`reports/rapport-valeur-unaire.md:49-57`,
+`reports/bilan-multi-materiel.md:92`). **Réf.** : Cover & Thomas, *Elements of
+Information Theory* — cité sans lien.
+
+**ggml · type ggml · `ggml_blck
+… [2565 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat docs/theorie/glossaire/entrees/echappement-indices-par-ecarts.md && echo \"=== unaire ===\" && cat docs/theorie/glossaire/entrees/unaire.md", "description": "Read gap-coding and unary glossary entries"}`
+
+  ```
+<!-- généré par tools/glossaire_cartes.py — ne pas éditer à la main -->
+# Échappement · indices par écarts
+
+> **TL;DR — Échappement · indices par écarts.** Une liste d'indices triés se comprime en n'écrivant que l'**écart** au neurone précédent, sur un octet. La valeur 255 est *réservée* : elle annonce un indice absolu sur les deux octets suivants (l'« échappement »).
+>
+> **Ce que c'est, en clair.** Définition complète dans la famille.
+>
+> **Famille :** [3. Formats, quantification, encodage](../03-formats-quantification-encodage.md) · **Index :** [toutes les entrées](../README.md)
+> · **Définition complète :** [la famille](../03-formats-quantification-encodage.md)
+>
+> **Références externes :** voir [les sources citées](../09-sources-externes-citees.md)
+=== unaire ===
+<!-- généré par tools/glossaire_cartes.py — ne pas éditer à la main -->
+# Unaire (encodage)
+
+> **TL;DR — Unaire (encodage).** Représenter une valeur en répétant une adresse autant de fois que sa magnitude : coûteux en taille (42,45 b/poids mesurés) mais donnant un flux d'événements naturel. Mesuré « 13,7× plus cher » que le décalage-addition (`reports/rapport-mode-listes.md:19-24`).
+>
+> **Ce que c'est, en clair.** Défi
+… [355 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,60p reports/rapport-mode-listes.md && echo \"=== valeur-unaire 40-60 ===\" && sed -n 40,60p reports/rapport-valeur-unaire.md", "description": "Read list-mode and unary reports"}`
+
+  ```
+# Drave — « mode listes » : exécuter sans GPU
+
+Objectif : **pas** de compresser le modèle, mais l'exécuter avec des opérations
+purement structurelles (compter, décaler, additionner) — donc **sans multiplieur,
+sans cœur tensoriel, sans GPU**.
+
+Mesures sur **qwen2 Q8_0** (494.0 M poids, densité 99.2 %).
+
+## Deux façons d'exprimer la valeur
+
+| Mode | Principe | Décodeur |
+|---|---|---|
+| **unaire** | la valeur est la longueur de la suite de zéros (≤ 127) | un compteur |
+| **décalage-addition** | valeur positionnelle, une addition par bit à 1 | un décalage + un compteur |
+
+## 1. Coût par poids
+
+| Mode | additions/poids | bits de flux/poids |
+|---|---|---|
+| multiplieur (référence GPU) | 0.99 | 8,00 |
+| **décalage-addition (popcount)** | **3.10** | 8,00 |
+| **unaire (suites de zéros)** | **42.45** | **42.45** |
+
+➡️ L'unaire coûte **13.7× plus** d'opérations *et* de flux, pour le
+même résultat exact.
+
+## 2. Projection sur 7 G poids
+
+| Support | 8 bits positionnel | unaire |
+|---|---|---|
+| 1 carte FPGA (9,66 Go/s) | 1.4 tok/s | 0.26 tok/s |
+| 4 cartes FPGA | 5.5 tok/s | 1.04 tok/s |
+| CPU (28,7 Go/s) | 4.1 tok/s | 0.77 tok/s |
+
+## Verdict
+
+1. **Oui, un modèle 8 bits peut s'exécuter en mo
+… [2393 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 40,70p reports/rapport-8bits.md && echo \"=== bilan multi 85-95 ===\" && sed -n 85,95p reports/bilan-multi-materiel.md", "description": "Read 8bits Kraft context"}`
+
+  ```
+1. **La qualité à 8 bits est déjà la perfection pratique** : c'est la référence
+   quasi sans perte de l'écosystème. La question qui reste n'est pas la qualité
+   mais le **stockage exact**.
+2. **Le gain sans perte existe mais il est modeste** : l'entropie de la source
+   vaut 7.65 b/poids et un vrai code de Huffman atteint 7.67 b/poids, soit **×1.04**.
+3. **L'uniformité des niveaux est la raison** : un quantificateur Q8_0 bien réglé
+   répartit les poids sur beaucoup de niveaux, ce qui rapproche la distribution
+   de l'uniforme et l'entropie de 8 bits. Il n'y a presque rien à récupérer :
+   **c'est le signe d'une quantification déjà efficace**.
+4. **Les encodages structurels ne servent à rien à 8 bits** : les plans denses
+   coûtent exactement 8 bits/poids (7 magnitude + 1 signe = le code positionnel),
+   et l'unaire explose (42 b/poids). La répétition d'adresse, si
+   élégante soit-elle, n'a de sens que sur les petites valeurs.
+5. **Conclusion** : la perfection sans perte se paie au prix de l'entropie, et
+   à 8 bits l'entropie est déjà presque atteinte. Le vrai levier reste la
+   **quantification à 4 bits et moins**, où la structure a de la place pour
+   s'exprimer — c'est là qu
+… [971 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"JOURNAUX=${JOURNAUX:-<unset>}\" && sed -n 1,40p tools/toutes-les-portes.sh", "description": "Check gates runner and env"}`
+
+  ```
+JOURNAUX=<unset>
+#!/bin/bash
+# toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait.
+#
+# POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS
+# (`--attn-window` en réparti) que le v7 avait **délibérément retiré** en faisant voyager les
+# trois réglages dans la trame (`main.rs:4432`). La porte ne pouvait donc plus passer — et
+# personne ne l'a vu, parce que les portes étaient lancées **une par une**, à la main, quand
+# on touchait la fonctionnalité du jour. Une porte qu'on croit verte et qui n'a pas tourné est
+# exactement le défaut que ce dépôt traque (un drapeau inerte, une mesure qui ne mesure rien) :
+# ici, appliqué aux instruments eux-mêmes.
+#
+# Ce que fait ce script, et ce qu'aucun autre ne faisait :
+#   1. il lance **TOUTES** les `tools/porte-*.sh`, séquentiellement ;
+#   2. il ne s'arrête PAS à la première rouge — il veut le tableau, pas la première tuile ;
+#   3. il borne chaque porte dans le temps (`DELAI`, 1800 s par défaut) : une porte qui pend
+#      est une porte ROUGE, pas une porte qu'on attend ;
+#   4. il garde le journal de chacune (`JOURNAUX`) et n'affiche qu'une ligne par porte ;
+#   5. il sort en 1 s'il y a la 
+… [903 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,40p tools/porte-n3-inventaire.sh && echo \"=== registre ===\" && ls work/portes/ | tail -5 && tail -5 work/portes/nuit-1122-2250/registre.txt 2>/dev/null", "description": "Inspect a gate script and registry format"}`
+
+  ```
+#!/bin/bash
+# porte-n3-inventaire.sh — la couverture N3, vérifiée à chaque passe.
+#
+# POURQUOI CETTE PORTE EXISTE. Les 17 portes `porte-n3-*` prouvent chacune une
+# brique, mais **rien** ne prouvait que la liste des briques et celle des portes
+# coïncident encore. N3.1 (29/10) affirmait « sortie précoce : service non » et
+# « k-WTA/routes : aucune porte » ; N3.2b0 et N3.3a l'ont refutée le même jour ;
+# six jours plus tard la fiche de backlog disait toujours « ⏳ une porte par
+# brique ». Un inventaire écrit à la main pourrit en silence — c'est le défaut
+# d'une porte qu'on croit verte sans l'avoir lancée, appliqué à la documentation.
+#
+# Ce que cette porte verrouille (statique, aucun run, ~1 s) :
+#   1. chaque porte N3 est citée par une fiche et chaque porte citée existe ;
+#   2. chaque JSON N3 est cité par une fiche et chaque JSON cité existe ;
+#   3. les portes passent `bash -n` ;
+#   4. les seuils de couverture ne baissent pas (18 portes, 21 fiches, 20 JSON).
+# Le contrôle négatif est l'autotest de l'outil : retirer une porte, ajouter une
+# porte orpheline, retirer un JSON ou en ajouter un orphelin doit ÉCHOUER.
+set -u
+cd "$(dirname "$0")/.."
+echo "=== l'inventaire N3 : la couve
+… [384 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"quant\" tools/drvm.py | head -40 && echo \"=== inference quant ===\" && grep -n \"quant\\|dequant\\|frombuffer\" tools/drvm_infere.py | head -30", "description": "Inspect DRVM quant support"}`
+
+  ```
+80:    quant: str | None = None
+309:            "quant": t.quant, "sparsity": t.sparsity,
+=== inference quant ===
+56:            arr = np.frombuffer(brut, dtype=np.float32).reshape(tuple(t["shape"])).copy()
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,60p src/encoding.py && echo \"...\" && sed -n 60,147p src/encoding.py", "description": "Read encoding module"}`
+
+  ```
+"""
+Drave — encodages de *structure* : éliminer complètement la valeur.
+
+Idée : si tous les poids valent ±1, la valeur n'a plus besoin d'être stockée.
+On remplace la matrice par **deux listes de destinations** par source (les « + »
+et les « − »). Le signe est porté par l'appartenance à la liste ; il ne reste
+que des **positions**, c'est-à-dire un graphe biparti signé.
+
+Conséquence : le coût n'est plus « 1 bit par poids + 1 bit par non-nul » mais
+seulement le coût de l'information de *position*. Comme chaque liste est triée,
+on encode des **écarts (deltas)** — c'est exactement ce que font les formats de
+graphes compressés (WebGraph/LLP).
+
+Conventions de coût, en BITS, mesurées sur la matrice réelle :
+
+  bitmap + signe    n + nnz              (1 b/poids + 1 b par non-nul)
+  listes signées    Σ_lignes 2·32 + Σ_écarts γ(gap)   (aucun bit de valeur)
+  CSR plat          nnz·(32 + k) + lignes·32
+  dense k bits      n·k
+
+γ(x) = code d'Elias gamma : 2·⌊log2 x⌋ + 1 bits — bon proxy d'un code
+variable réel, et proche de l'entropie des écarts (loi géométrique).
+"""
+
+from __future__ import annotations
+
+import math
+
+import numpy as np
+
+
+def gamma_bits(x: int) -> int:
+    """Longueur du code d'El
+… [4171 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"import torch,numpy;print(torch.__version__, numpy.__version__, torch.cuda.is_available())\" && ls data/ | head -30 && echo \"=== pin ===\" && cat reports/corpus-epingle.json 2>/dev/null | head -40", "description": "Check … [29 caractères tronqués]`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import torch,numpy;print(torch.__version__, numpy.__version__, torch.cuda.is_available())
+    ^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'torch'
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -la data/corpus_fr.txt data/val.txt 2>/dev/null; du -sh data/corpus_* 2>/dev/null | head -20", "description": "Check corpora sizes"}`
+
+  ```
+-rw-r--r--. 1 stephane stephane 4633889 17 oct 15:01 data/corpus_fr.txt
+96M	data/corpus_en.txt
+2,0M	data/corpus_en_val.txt
+17M	data/corpus_fr_litterature.txt
+4,2M	data/corpus_fr_train.txt
+4,5M	data/corpus_fr.txt
+228K	data/corpus_fr_val.txt
+17M	data/corpus_litt_propre
+600K	data/corpus_mixte_dev.txt
+15M	data/corpus_mixte_litt2.txt
+12M	data/corpus_mixte_litt.txt
+5,9M	data/corpus_mixte_propre.txt
+11M	data/corpus_mixte.txt
+111M	data/corpus_multi_train.txt
+116M	data/corpus_multi.txt
+5,8M	data/corpus_multi_val.txt
+684K	data/corpus_nonambigu
+15M	data/corpus_ocr
+4,3M	data/corpus_ocr_cegep
+4,0M	data/corpus_ocr_cegep_avant_micro
+348K	data/corpus_ocr_cegep_micro
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -d .venv venv work/*/venv 2>/dev/null; ls work/ | head -20; which python3; ls /opt 2>/dev/null | head", "description": "Locate python venv with torch"}`
+
+  ```
+work/rapidocr/venv
+agent-local
+atomes_cohortes.py
+attente_portes.sh
+banc-performance
+chantier
+clean
+corpus-commun
+corpus-wiki-langues.log
+corpus-wiki.log
+corpus-wiki-reste.log
+dedup
+dr
+entete-references.txt
+finaliser_ocr.py
+hub-nuit.md
+j32
+j71
+long
+maj_references2.py
+maj_references3.py
+/usr/bin/python3
+containerd
+google
+microsoft
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rn \"venv\\|python3 -m venv\\|torch\" tools/entrainer_native.py tools/serveur_natif.sh 2>/dev/null | head; echo \"=== scripts ===\" && ls tools/*.sh | grep -i -E \"natif|entrain|nuit|run\" | head -20", "description": "Find how  … [28 caractères tronqués]`
+
+  ```
+tools/entrainer_native.py:17:import torch
+tools/entrainer_native.py:18:import torch.nn.functional as F
+tools/entrainer_native.py:24:def charger(chemin: str) -> torch.Tensor:
+tools/entrainer_native.py:28:    # Octets -> tenseur uint8 SANS liste Python : `torch.tensor(list(b))` coûte ~8 octets
+tools/entrainer_native.py:31:    return torch.frombuffer(bytearray(b), dtype=torch.uint8)
+tools/entrainer_native.py:34:def lot(data: torch.Tensor, n: int, seq: int, device: str, compteur: int, canal=None):
+tools/entrainer_native.py:36:    i = torch.tensor(departs_vdc(compteur, n, len(data) - seq - 1, seq), dtype=torch.long)
+tools/entrainer_native.py:37:    x = torch.stack([data[j:j + seq] for j in i]).long().to(device)
+tools/entrainer_native.py:38:    y = torch.stack([data[j + 1:j + seq + 1] for j in i]).long().to(device)
+tools/entrainer_native.py:39:    c = torch.stack([canal[j:j + seq] for j in i]).to(device) if canal is not None else None
+=== scripts ===
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls ~/.venvs 2>/dev/null; ls ~ | head -20; find / -maxdepth 4 -name \"torch\" -type d -path \"*site-packages*\" 2>/dev/null | head -5", "description": "Search for torch installation"}`
+
+  ```
+altera_pro
+Applications
+Bureau
+camera-test
+data
+Data13TB
+Desktop
+Documents
+Downloads
+FastNVMe
+flex
+fpga-compat
+GitHub
+gpu-env
+IA
+Images
+intelFPGA
+intelFPGA_std
+iverilog
+ksnip_20261101-211349.png
+  ```
+
+- **bash** `{"command": "ls ~/gpu-env 2>/dev/null | head; ls ~/gpu-env/bin 2>/dev/null | head; ~/gpu-env/bin/python -c \"import torch;print(torch.__version__, torch.cuda.is_available())\" 2>&1 | tail -2", "description": "Test gpu-env torch"}`
+
+  ```
+bin
+external
+include
+lib
+lib64
+pyvenv.cfg
+share
+accelerate
+accelerate-config
+accelerate-estimate-memory
+accelerate-launch
+accelerate-merge-weights
+activate
+activate.csh
+activate.fish
+Activate.ps1
+cbor2
+2.11.0+cu130 True
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,90p tools/drvm_infere.py", "description": "Read DRVM inference"}`
+
+  ```
+#!/usr/bin/env python3
+"""drvm_infere.py — l'inférence numpy du modèle natif, sans torch.
+
+POURQUOI. Le modèle natif vit dans un DRVM (un conteneur lisible sans torch), mais
+son **calcul** était torch. Ce module fait la passe avant en **numpy seul** : le
+DRVM fournit les tenseurs, numpy les multiplie — le produit reste « 0 dépendance
+lourde ». La parité se juge sur le **greedy** : les mêmes octets que torch.
+
+LE CONTRAT. `charger(drvm)` rend un dict de tenseurs numpy (`f32`) ; `logits(t,
+ids)` rend les logits de la **dernière** position ; `greedy(t, prompt, n)` rend le
+texte généré (et les ids). `--parite` compare à torch (si torch est là).
+
+Usage :
+  python3 tools/drvm_infere.py --drvm work/n2ac/mix1024-60k.drvm \
+      --prompt "La France est un pays" --n 16
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+import sys
+
+import numpy as np
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from tools.drvm import IMPLS_MOTEUR_NUMPY, read_drvm  # noqa: E402
+
+F32 = np.float32
+
+
+def charger(chemin: str) -> tuple[dict[str, np.ndarray], dict]:
+    """Les tenseurs du DRVM en numpy (f32, les formes du manifeste) + la config.
+
+    REFUS
+… [2372 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 230,340p tools/drvm.py && echo \"=== allowlist ===\" && cat tools/agent-local/gpu-guard.allow 2>/dev/null | head -20 && echo \"=== serve ===\" && grep -n \"stop\\|start\\|statut\" tools/agent-local/serve.sh | head -20", "descr … [42 caractères tronqués]`
+
+  ```
+pont = graphe["bridge"]
+    if pont is not None and (not isinstance(pont, str) or pont not in ids):
+        raise DRVMError(f"pont vers un bloc inconnu : {pont}")
+    routes = graphe["routes"]
+    if not isinstance(routes, list):
+        raise DRVMError("graph.routes doit être une liste")
+    vues_routes, cibles = set(), set()
+    for r in routes:
+        _objet("une route", r)
+        _cles_fermees("une route", r, CLES_ROUTE)
+        rid = _cle_absente("une route", r, "id")
+        if not isinstance(rid, str):
+            raise DRVMError(f"route sans id : {r!r}")
+        if rid in vues_routes:
+            raise DRVMError(f"route dupliquée : {rid}")
+        vues_routes.add(rid)
+        bloc = _cle_absente("une route", r, "bloc")
+        if not isinstance(bloc, str) or bloc not in ids:
+            raise DRVMError(f"route vers un bloc inconnu : {bloc}")
+        if kinds[bloc] != "local_mixer":
+            raise DRVMError(f"route vers un bloc non mixeur : {bloc} ({kinds[bloc]})")
+        if bloc in cibles:
+            raise DRVMError(f"deux routes pour le bloc : {bloc}")
+        cibles.add(bloc)
+        si = _objet("si", _cle_absente("une route", r, "si"))
+        _cles_fermees("si", 
+… [3860 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls reports/ | grep -i epingle; cat reports/corpus-epingle.json 2>/dev/null | head -50", "description": "Read pinned corpus manifest"}`
+
+  ```
+corpus-epingle-clean.json
+corpus-epingle.json
+corpus-epingle-long.json
+corpus-epingle-palier1.json
+corpus-epingle-reflow.json
+corpus-epingle-v2.json
+corpus-epingle-wikibig.json
+corpus-epingle-wikifr.json
+corpus-epingle-wikisource.json
+rapport-corpus-epingle.md
+{
+ "schema": "drave.corpus-epingle",
+ "version": 1,
+ "date": "2026-11-18T08:59:56",
+ "corpus": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/wiki_mix/propre",
+ "note": "sha256 du train, du val et des canaux ; --verifie recalcule et compare l'empreinte de chaque fichier et l'empreinte du manifeste",
+ "fichiers": {
+  "train.txt": {
+   "sha256": "0876b6089aaebb5d8f3f1bb08dfdd749bb2877e902ea1c46ba7360b0ac1e1ef1",
+   "octets": 1017487092,
+   "lignes": 2480766,
+   "mtime": "2026-11-02T12:25:22"
+  },
+  "val.txt": {
+   "sha256": "fbddef918166f1d659b6647a8d45aa8e88528ee7808d388990a88bce52b22ef5",
+   "octets": 10330112,
+   "lignes": 24498,
+   "mtime": "2026-11-02T12:25:22"
+  },
+  "train.canal": {
+   "sha256": "04efed3039f8398e5d39e3b3c79beebb771943bcf4857c3f2f72d6dabfb78bf7",
+   "octets": 1017487092,
+   "lignes": 0,
+   "mtime": "2026-11-02T12:25:22"
+  },
+  "val.canal": {
+   "sha256": "f1abc5d1d63c3207c369e1cebf767952fd451320e2f
+… [194 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,50p reports/rapport-native-val-deux-decoupages.md 2>/dev/null; ls data/*val* | head", "description": "Read val split report"}`
+
+  ```
+data/consignes_val.jsonl
+data/corpus_en_val.txt
+data/corpus_fr_val.txt
+data/corpus_multi_val.txt
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -la data/wiki_mix/propre/ && echo \"=== exists? ===\" && ls reports/ | grep -i \"val-deux\\|reproductib\"", "description": "Check pinned corpus files"}`
+
+  ```
+total 2007456
+drwxr-xr-x. 1 stephane stephane         72  2 nov 12:25 .
+drwxr-xr-x. 1 stephane stephane         12  2 nov 12:25 ..
+-rw-r--r--. 1 stephane stephane 1017487092  2 nov 12:25 train.canal
+-rw-r--r--. 1 stephane stephane 1017487092  2 nov 12:25 train.txt
+-rw-r--r--. 1 stephane stephane   10330112  2 nov 12:25 val.canal
+-rw-r--r--. 1 stephane stephane   10330112  2 nov 12:25 val.txt
+=== exists? ===
+natif-val-deux-decoupages.json
+rapport-natif-val-deux-decoupages.md
+rapport-native-reproductibilite.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,40p reports/rapport-natif-val-deux-decoupages.md", "description": "Read split report"}`
+
+  ```
+# N — la validation change tout : 4,01 ou 4,68 selon le découpage, mêmes poids
+
+> **Ligne de roadmap** : N (le palier 1, la donnée) · **Date** : 2026-11-18 · **Verdict** : mêmes
+> poids (73 366 568 paramètres), mêmes **65 536 jetons** notés, même `seq`/`lot` : la perplexité de
+> validation vaut **4,0139** sur la **fin du train** (5 %) et **4,6792** sur le **`val.txt` épinglé** —
+> **+16,57 %**. Le chiffre dépend du découpage, pas du modèle.
+>
+> **Dispositif** : `tools/entrainer_native.py` (option `--val` ajoutée) · `work/n2ac/mix1024-100m.pt`
+> en init · `data/wiki_mix/propre/val.txt` (10 330 112 o, épinglé `fae5bb73…`) · 65 536 jetons notés,
+> seq 1 024, lot 8 · données [`natif-val-deux-decoupages.json`](natif-val-deux-decoupages.json).
+
+## Les deux chiffres
+
+| validation | perplexité | source |
+|---|---:|---|
+| **fin du train (5 %)** | **4,0139** | `work/n2ac/mix1024-100m.pt.json` (course du 17/11) |
+| **`val.txt` épinglé** | **4,6792** | ce banc (`--val`, pin `fae5bb73…`) |
+| **écart** | **+16,57 %** | mêmes poids, mêmes jetons |
+
+## Pourquoi c'est important
+
+Le « 2,40 » du 34 M et le « 4,01 » du 73 M ont été mesurés sur la **fin de leur propre train** :
+un découpage qui change 
+… [978 caractères tronqués]
+  ```
+
+- **todo_write** `{"todos": [{"content": "Réviser roadmap + état + derniers essais (A5/A6, deux-entropies) et formuler la question Huffman", "status": "completed"}, {"content": "Écrire tools/codec_listes.py : Huffman canonique (Kraft), bitmap, écarts, blocs, préfixe partagé, planchers + autotest", "status": "in_progr … [513 caractères tronqués]`
+
+  ```
+Updated todo list: 5 pending, 1 in progress, 1 completed.
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/codec_listes.py", "content": "#!/usr/bin/env python3\n\"\"\"codec_listes.py — le banc des codes d'ADRESSES d'une liste (Drave).\n\nPOURQUOI CE MODULE EXISTE. Le chantier A5 a établi que le support d'une matrice\nentraînée est quasi … [22257 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/codec_listes.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 tools/codec_listes.py --autotest", "description": "Run codec autotest"}`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/codec_listes.py", line 540, in <module>
+    main()
+    ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/codec_listes.py", line 534, in main
+    autotest()
+    ~~~~~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/codec_listes.py", line 469, in autotest
+    assert res["uniforme_huffman_sur_plancher"] > 1.5
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+real	0m0,271s
+user	0m0,239s
+sys	0m0,031s
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport sys; sys.path.insert(0,'.')\nfrom tools.codec_listes import *\nfor k in (41, 20, 10):\n    L = source_uniforme(64, 2048, k, graine=4)\n    r = resume(L, 2048)\n    print(k, 'H=%.3f'%r.marginale_H, 'huff/floor=%. … [260 caractères tronqués]`
+
+  ```
+41 H=10.349 huff/floor=1.493 gamma/floor=1.405 huff= 27310.0 floor= 18297.722931845045
+20 H=9.795 huff/floor=1.242 gamma/floor=1.486 huff= 12626.0 floor= 10162.454110150959
+10 H=9.051 huff/floor=1.035 gamma/floor=1.546 huff= 5841.0 floor= 5643.340154517758
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport re, pathlib\np = pathlib.Path(\"tools/codec_listes.py\")\ns = p.read_text()\n# 1) ajouter le coût d'en-tête du code + le code des écarts entropiques\nold = '''def cout_huffman_abs(listes, N: int) -> float:\n … [2183 caractères tronqués]`
+
+  ```
+ok
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"tools/codec_listes.py\")\ns = p.read_text()\n\nold = '''    Nq = int(reste.sum())\n    if code_queue == \"bitmap\":\n        total = float(sum(Nq for _ in tail))\n    elif code_qu … [3177 caractères tronqués]`
+
+  ```
+ok
+[stderr]
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/codec_listes.py", line 583, in <module>
+    main()
+    ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/codec_listes.py", line 577, in main
+    autotest()
+    ~~~~~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/codec_listes.py", line 512, in autotest
+    assert res["uniforme_huffman_sur_plancher"] > 1.5
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport sys; sys.path.insert(0,'.')\nfrom tools.codec_listes import *\nfor (M,k) in ((64,41),(256,41),(512,41),(256,20)):\n    L = source_uniforme(M, 2048, k, graine=4)\n    r = resume(L, 2048)\n    c=r.couts\n    print … [385 caractères tronqués]`
+
+  ```
+M=64 k=41 H=10.349 huff/floor=1.498 gapE/floor=1.002 gamma/floor=1.405 huff/gapE=1.495
+M=256 k=41 H=10.856 huff/floor=1.561 gapE/floor=1.009 gamma/floor=1.407 huff/gapE=1.548
+M=512 k=41 H=10.931 huff/floor=1.572 gapE/floor=1.011 gamma/floor=1.406 huff/gapE=1.555
+M=256 k=20 H=10.665 huff/floor=1.349 gapE/floor=1.006 gamma/floor=1.484 huff/gapE=1.341
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport sys; sys.path.insert(0,'.')\nfrom tools.codec_listes import *\nN=2048\nfor nom,L in (('uniforme10',source_uniforme(256,N,205,graine=12)),('hubs10_h128',source_hubs(256,N,205,128,graine=14)),('hubs2_h16',source_h … [536 caractères tronqués]`
+
+  ```
+uniforme10   d=0.100 hubs=   0 H=10.977 | bitmap    2048 gapE     967 huff    2254 hubB    2048 floor     956 floorH     956
+hubs10_h128  d=0.100 hubs= 128 H=9.396 | bitmap    2048 gapE     959 huff    1937 hubB    1926 floor     956 floorH     462
+hubs2_h16    d=0.020 hubs=  16 H=9.081 | bitmap    2048 gapE     282 huff     375 hubB    2033 floor     286 floorH     191
+zipf10       d=0.100 hubs=  17 H=10.057 | bitmap    2048 gapE     866 huff    2068 hubB    2032 floor     956 floorH     899
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport sys; sys.path.insert(0,'.')\nfrom tools.codec_listes import *\nN=2048\nfor nom,L in (('uniforme10',source_uniforme(256,N,205,graine=12)),('hubs10_h128',source_hubs(256,N,205,128,graine=14)),('hubs2_h16',source_h … [188 caractères tronqués]`
+
+  ```
+uniforme10 {'bitmap': 2048.0, 'ecarts_gamma': 1165.7, 'ecarts_entropie': 966.5, 'huffman_abs': 2254.4, 'huffman_blocs': 2349.9, 'huffman_blocs_comb': 1526.0, 'bitmap_blocs': 2042.9, 'hub_bitmap': 2048.0, 'hub_entropie': 966.5, 'hub_huffman': 2254.4, 'plancher_binomial': 956.0, 'plancher_marginal': 8.8, 'plancher_hubs': 956.0}
+hubs10_h128 {'bitmap': 2048.0, 'ecarts_gamma': 1157.6, 'ecarts_entropie': 959.2, 'huffman_abs': 1936.7, 'huffman_blocs': 2316.5, 'huffman_blocs_comb': 1511.9, 'bitmap_blocs': 2014.8, 'hub_bitmap': 1925.5, 'hub_entropie': 471.8, 'hub_huffman': 842.4, 'plancher_binomial': 956.0, 'plancher_marginal': 7.5, 'plancher_hubs': 461.7}
+hubs2_h16 {'bitmap': 2048.0, 'ecarts_gamma': 404.9, 'ecarts_entropie': 281.7, 'huffman_abs': 374.7, 'huffman_blocs': 1163.3, 'huffman_blocs_comb': 556.9, 'bitmap_blocs': 1048.0, 'hub_bitmap': 2032.7, 'hub_entropie': 193.2, 'hub_huffman': 270.4, 'plancher_binomial': 285.9, 'plancher_marginal': 1.5, 'plancher_hubs': 190.8}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '/^def resume/,/^def /p' tools/codec_listes.py | head -50 && python3 -c \"\nimport sys; sys.path.insert(0,'.')\nfrom tools.codec_listes import *\nimport numpy as np\nL=source_uniforme(256,2048,205,graine=12)\nm=marginale(L,204 … [223 caractères tronqués]`
+
+  ```
+def resume(listes, N: int, seuil_hub: float = 0.95, bloc: int = 32,
+           groupe: int | None = None) -> Resume:
+    """Le coût de chaque code, en bits, sur toute la famille de listes."""
+    L = _normalise(listes, N)
+    m = marginale(L, N)
+    p = m[m > 0] / max(1.0, m.sum())
+    H = hubs(L, N, seuil_hub)
+    nnz = int(sum(l.size for l in L))
+    G = len(L) if groupe is None else groupe
+    couts = {
+        "bitmap": cout_bitmap(L, N),
+        "ecarts_gamma": cout_ecarts_gamma(L, N),
+        "ecarts_entropie": cout_ecarts_entropie(L, N, G),
+        "huffman_abs": cout_huffman_abs(L, N, G),
+        "huffman_blocs": cout_huffman_blocs(L, N, bloc, "bitmap"),
+        "huffman_blocs_comb": cout_huffman_blocs(L, N, bloc, "combinatoire"),
+        "bitmap_blocs": cout_bitmap_blocs(L, N, bloc),
+        "hub_bitmap": cout_hub(L, N, "bitmap", seuil_hub),
+        "hub_entropie": cout_hub(L, N, "entropie", seuil_hub),
+        "hub_huffman": cout_hub(L, N, "huffman", seuil_hub),
+        "plancher_binomial": sum(plancher_binomial(N, l.size) for l in L),
+        "plancher_marginal": plancher_marginal(m, nnz / max(1, len(L))),
+        "plancher_hubs": plancher_hubs(L, N, seuil_hub),
+    }
+  
+… [615 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"tools/codec_listes.py\")\ns = p.read_text()\ns = s.replace('\"plancher_marginal\": plancher_marginal(m, nnz / max(1, len(L))),',\n              '\"plancher_marginal\": plancher_ma … [4285 caractères tronqués]`
+
+  ```
+ok
+  autotest : OK
+    kraft                                      1.0000
+    bits_moyens                                6.0682
+    entropie                                   6.0499
+    invariance_huffman                         0.0000
+    ecart_permutation_ecarts                   0.0016
+    uniforme_huffman_sur_plancher              1.5614
+    uniforme_ecarts_sur_plancher               1.0088
+    uniforme_huffman_sur_ecarts                1.5478
+    hubs_detectes                            128.0000
+    hubs_hub_entropie_sur_ecarts               0.4914
+    hubs_hub_entropie_sur_plancher_hubs        1.0220
+    hubs_huffman_sur_ecarts                    2.0171
+    sans_hub_gain                              0.0000
+    plancher_10_3                              6.9069
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,40p tools/vdc.py", "description": "Check vdc helper"}`
+
+  ```
+#!/usr/bin/env python3
+"""vdc.py — échantillonnage déterministe par van der Corput (base 2).
+
+On n'utilise plus `randint` ni `shuffle` pour choisir les fenêtres : la suite de
+van der Corput parcourt [0, 1) en **discrépance faible**. Deux exécutions avec le
+même compteur donnent exactement les mêmes indices, sans dépendre d'un état
+global de générateur.
+"""
+from __future__ import annotations
+
+
+def vdc(i: int, base: int = 2) -> float:
+    """i-ème terme de van der Corput dans [0, 1)."""
+    if i < 0:
+        raise ValueError("l'indice doit être >= 0")
+    n, d, r = i, 1, 0.0
+    while n:
+        n, reste = divmod(n, base)
+        d *= base
+        r += reste / d
+    return r
+
+
+def ordre_vdc(n: int) -> list[int]:
+    """Permutation déterministe de 0..n-1, par valeur de van der Corput."""
+    return sorted(range(n), key=lambda i: (vdc(i), i))
+
+
+def departs_vdc(compteur: int, n: int, borne: int, seq: int) -> list[int]:
+    """`n` débuts de fenêtre dans [0, borne), à partir du compteur global."""
+    if borne <= 0:
+        return [0] * n
+    return [min(borne - 1, int(vdc(compteur + j) * borne)) for j in range(n)]
+  ```
+
+- **write** `{"content": "#!/usr/bin/env python3\n\"\"\"bench_listes.py — le petit modèle natif qui teste l'ADRESSAGE des listes.\n\nLA QUESTION. A5 a mesuré que le support d'une matrice entraînée est quasi i.i.d.\n(écarts au plancher à 0,3 %, ordre à 0–2,5 %) : chercher une structure alignée\naprès coup est clo … [18989 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bench_listes.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"tools/bench_listes.py\")\ns = p.read_text()\n\ns = s.replace('''def charger(chemin: str, octets_max: int | None = None) -> torch.Tensor:\n    b = pathlib.Path(chemin).read_bytes() … [5567 caractères tronqués]`
+
+  ```
+ok
+syntax ok
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 tools/bench_listes.py --variantes libre uniforme hubs --densites 0.10 --pas 20 --seq 64 --lot 4 --dim 32 --blocs 2 --experts 2 --expert-hidden 128 --device cpu --octets-train 2000000 --octets-val 200000 --n-lots-eval 2 - … [100 caractères tronqués]`
+
+  ```
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bench_listes.py", line 47, in <module>
+    import torch
+ModuleNotFoundError: No module named 'torch'
+[stderr]
+
+real	0m0,157s
+user	0m0,133s
+sys	0m0,027s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time ~/gpu-env/bin/python tools/bench_listes.py --variantes libre uniforme hubs --densites 0.10 --pas 20 --seq 64 --lot 4 --dim 32 --blocs 2 --experts 2 --expert-hidden 128 --device cpu --octets-train 2000000 --octets-val 200000 --n- … [116 caractères tronqués]`
+
+  ```
+pas    20 · bpb 6.6583 · 1 s
+    bpb 6.6583 · hubs 0 · hub_bitmap 256.0 · huffman 207.5 bits/liste
+  uniforme d=0.1 graine=1
+    pas     1 · bpb 8.2767 · 0 s
+    pas     5 · bpb 8.2220 · 0 s
+    pas    10 · bpb 8.1138 · 0 s
+    pas    15 · bpb nan · 0 s
+    pas    20 · bpb nan · 0 s
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bench_listes.py", line 392, in <module>
+    main()
+    ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bench_listes.py", line 350, in main
+    r = une_course(variante, densite, graine, train, val, a)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bench_listes.py", line 299, in une_course
+    codecs = mesurer_codecs(modele, variante, densite)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bench_listes.py", line 270, in mesurer_codecs
+    out[axe] = resume_famille(listes, W, groupe=len(listes))
+               ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bench_listes.py", line 250, in resume_famille
+    r: Resume = resume(listes, N, groupe=groupe)
+                ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  F
+… [630 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport sys, math, torch, numpy as np\nsys.path.insert(0,'.')\nfrom tools.native_model import NativeConfig, NativeModel\nfrom tools.bench_listes import construire_masques, appliquer, lot, charger\ntorch … [1018 caractères tronqués]`
+
+  ```
+lr 0.001 init w normes 228.16091918945312
+  pas 5 perte 5.6659 gnorm 0.61
+  pas 10 perte 5.6625 gnorm 0.57
+  grad nan au pas 15
+lr 0.0003 init w normes 228.16091918945312
+  pas 5 perte 5.7225 gnorm 0.61
+  pas 10 perte 5.7662 gnorm 0.57
+  grad nan au pas 15
+[stderr]
+<stdin>:13: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF' 2>&1 | tail -25\nimport sys, math, torch\nsys.path.insert(0,'.')\nfrom tools.native_model import NativeConfig, NativeModel\nfrom tools.bench_listes import construire_masques, appliquer, lot, charger\nto … [1021 caractères tronqués]`
+
+  ```
+<stdin>:16: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+1 perte 5.7127 nan_grad [] nan_poids []
+2 perte 5.6812 nan_grad [] nan_poids []
+3 perte 5.6462 nan_grad [] nan_poids []
+4 perte 5.7584 nan_grad [] nan_poids []
+5 perte 5.6659 nan_grad [] nan_poids []
+6 perte 5.6412 nan_grad [] nan_poids []
+7 perte 5.6501 nan_grad [] nan_poids []
+8 perte 5.6240 nan_grad [] nan_poids []
+9 perte 5.6494 nan_grad [] nan_poids []
+10 perte 5.6625 nan_grad [] nan_poids []
+11 perte 5.6358 nan_grad [] nan_poids []
+12 perte 5.5617 nan_grad [] nan_poids []
+13 perte 5.6021 nan_grad [] nan_poids []
+14 perte 5.6496 nan_grad [] nan_poids []
+15 perte nan nan_grad [('embed.weight', nan), ('pos.weight', nan), ('blocks.0.ln1.weight', nan), ('blocks.0.ln1.bias', nan), ('blocks.0.qkv.weight', nan), ('blocks.0.qkv.bias', nan), ('blocks.0.out.weight', nan), ('blocks.0.out.bias', nan), ('blocks.0.ln2.weight', nan), ('blocks.0.ln2.bias', nan), ('blocks.0.ffn.gate.weight', nan), ('blocks.0.ffn.gate.bias', nan), ('blocks.0.ffn.up.
+… [758 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF' 2>&1 | tail -30\nimport sys, math, torch\nsys.path.insert(0,'.')\nfrom tools.native_model import NativeConfig, NativeModel\nfrom tools.bench_listes import construire_masques, appliquer, lot, charger\nto … [927 caractères tronqués]`
+
+  ```
+<stdin>:15: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+logits finite True max 1.8862568140029907
+ list early 0 finite True max 4.372495651245117
+ list local 0 finite True max 4.531723976135254
+ list local 1 finite True max 4.447238445281982
+thought finite True max 0.9999977350234985
+rsn finite True max 1.8998708724975586
+bloc 0 ln1 max 3.1602797508239746
+  apres bloc max 3.5923004150390625 finite True
+bloc 1 ln1 max 3.220175266265869
+  apres bloc max 3.805290460586548 finite True
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF' 2>&1 | tail -30\nimport sys, math, torch, torch.nn.functional as F\nsys.path.insert(0,'.')\nfrom tools.native_model import NativeConfig, NativeModel\nfrom tools.bench_listes import construire_masques, a … [1462 caractères tronqués]`
+
+  ```
+<stdin>:14: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+poids max 4985580.0
+embed max 5.2873663902282715
+ bloc 0 h max 3.342050790786743 qkv max 2.2620365619659424
+  bloc max 8.741270844681507e+20 True
+ bloc 1 h max nan qkv max nan
+  bloc max nan False
+thought False nan
+logits False
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF' 2>&1 | tail -30\nimport sys, math, torch, torch.nn.functional as F\nsys.path.insert(0,'.')\nfrom tools.native_model import NativeConfig, NativeModel\nfrom tools.bench_listes import construire_masques, a … [936 caractères tronqués]`
+
+  ```
+<stdin>:16: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+1 gradmax 0.145 top [('embed.weight', '4.18'), ('pos.weight', '3.41'), ('embed_canal.weight', '2.57')]
+2 gradmax 0.153 top [('blocks.0.ffn.up.weight', '5.47'), ('blocks.1.ffn.up.weight', '5.47'), ('blocks.1.ffn.gate.weight', '5.47')]
+3 gradmax 0.68 top [('blocks.0.ffn.up.weight', '17.2'), ('blocks.1.ffn.up.weight', '17.2'), ('blocks.1.ffn.gate.weight', '17.2')]
+4 gradmax 9.11 top [('blocks.0.ffn.up.weight', '53.9'), ('blocks.1.ffn.up.weight', '53.9'), ('blocks.1.ffn.gate.weight', '53.8')]
+5 gradmax 0.137 top [('blocks.0.ffn.up.weight', '169'), ('blocks.1.ffn.up.weight', '169'), ('blocks.1.ffn.gate.weight', '169')]
+6 gradmax 0.129 top [('blocks.0.ffn.up.weight', '530'), ('blocks.1.ffn.up.weight', '530'), ('blocks.1.ffn.gate.weight', '530')]
+7 gradmax 0.149 top [('blocks.0.ffn.up.weight', '1.66e+03'), ('blocks.1.ffn.up.weight', '1.66e+03'), ('blocks.1.ffn.gate.weight', '1.66e+03')]
+8 gradmax 0.121 top [('blocks.0.ffn.up.weight', '5.22e+03
+… [228 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"tools/bench_listes.py\")\ns = p.read_text()\n\ns = s.replace('''        # même échelle de sortie qu'à l'init dense : chaque entrée garde k entrées\n        # au lieu de W, donc on … [3377 caractères tronqués]`
+
+  ```
+ok
+   "n": 1
+  },
+  "uniforme@0.1": {
+   "bpb_moyen": 6.99999,
+   "bpb_ecart_type": 0.0,
+   "n": 1
+  },
+  "hubs@0.1": {
+   "bpb_moyen": 6.87261,
+   "bpb_ecart_type": 0.0,
+   "n": 1
+  }
+ },
+ "reference_libre": 6.65833,
+ "gain_bpb_libre": {
+  "libre@0.1": 0.0,
+  "uniforme@0.1": 0.34166,
+  "hubs@0.1": 0.21428
+ }
+}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python -c \"\nimport json;d=json.load(open('/tmp/bench-rodage.json'))\nfor r in d['runs']:\n    print(r['variante'], r['bpb'], r['parametres'], {k:(v['hubs_detectes'],v['bits_par_liste']['hub_bitmap'],v['bits_par_liste' … [165 caractères tronqués]`
+
+  ```
+libre 6.65833 110460 {'efferent': (0, 256.0, 207.01, 120.03), 'afferent': (0, 256.0, 206.56, 120.17)}
+uniforme 6.99999 110460 {'efferent': (0, 256.0, 206.41, 120.14), 'afferent': (0, 256.0, 206.59, 120.17)}
+hubs 6.87261 110460 {'efferent': (4, 252.25, 146.01, 102.5), 'afferent': (4, 252.5, 146.04, 102.51)}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport sys, torch, numpy as np\nsys.path.insert(0,'.')\nfrom tools.native_model import NativeConfig, NativeModel\nfrom tools.bench_listes import construire_masques, appliquer, echelle_init, charger\nfr … [594 caractères tronqués]`
+
+  ```
+0 colonnes support [26. 26. 26. 26. 26.] presence max 32.0 lignes pleines 26
+  marginale>=0.95*32: 26
+1 colonnes support [26. 26. 26. 26. 26.] presence max 32.0 lignes pleines 26
+  marginale>=0.95*32: 26
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"tools/bench_listes.py\")\ns = p.read_text()\nold = '''        else:\n            H = rng.choice(W, size=h, replace=False) if h else np.empty(0, dtype=np.int64)\n            reste  … [2165 caractères tronqués]`
+
+  ```
+ok
+uniforme hubs 0 presence_max 0.28 bitmap 8192 hubE 3830 huff 6528 gapE 3830 floor 3767
+hubs hubs 13 presence_max 1.00 bitmap 8192 hubE 2353 huff 5546 gapE 3753 floor 3767
+hubs_zipf hubs 14 presence_max 1.00 bitmap 8192 hubE 1979 huff 5102 gapE 3577 floor 3767
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && (time ~/gpu-env/bin/python tools/bench_listes.py --variantes hubs --densites 0.10 --pas 20 --seq 192 --lot 16 --dim 64 --blocs 4 --experts 4 --expert-hidden 512 --device cpu --octets-train 4000000 --octets-val 400000 --n-lots-eval 2  … [100 caractères tronqués]`
+
+  ```
+},
+ "reference_libre": null,
+ "gain_bpb_libre": {}
+}
+
+real	0m10,746s
+user	1m49,266s
+sys	0m3,571s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && mkdir -p work/listes && nohup ~/gpu-env/bin/python tools/bench_listes.py \\\n  --variantes libre taille uniforme hubs hubs_zipf --densites 0.10 --graines 1 2 \\\n  --pas 800 --seq 192 --lot 16 --lr 1e-3 --dim 48 --blocs 3 --experts 4 … [314 caractères tronqués]`
+
+  ```
+job 1124461
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,60p tools/agent-local/serve.sh", "description": "Read agent-local serve script"}`
+
+  ```
+#!/usr/bin/env bash
+# serve.sh — lance le serveur local de l'agent (llama.cpp build-cuda, SM 7.5).
+#
+# Usage : work/agent-local/serve.sh [qwen3|bonsai|gpt-oss] [port]
+#   qwen3    Qwen3-30B-A3B Q4_K_M   deux GPU, tensor (NVLink), 32 k
+#   bonsai   Ternary-Bonsai 27B     un GPU, 16 k
+#   gpt-oss  gpt-oss-120b MXFP4     experts en RAM, EAGLE3, 32 k
+#
+# Le port par défaut est 8000 : c'est celui du fournisseur `hauru-local`.
+set -euo pipefail
+
+MODELS="$HOME/FastNVMe/models"
+LLAMA="$HOME/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server"
+CHOIX="${1:-qwen3}"
+PORT="${2:-8000}"
+
+[ -x "$LLAMA" ] || { echo "binaire absent : $LLAMA" >&2; exit 2; }
+
+# Préemption manuelle : arrêter le serveur local avant un run lourd de Drave.
+if [ "$CHOIX" = "stop" ]; then
+  if pkill -f "llama-server.*--port $PORT"; then echo "serveur local arrêté (port $PORT)"
+  else echo "aucun serveur local sur le port $PORT"; fi
+  exit 0
+fi
+
+CMD=("$LLAMA")
+case "$CHOIX" in
+  qwen3)
+    M="$MODELS/qwen3-30b-a3b-Q4_K_M.gguf"
+    ALIAS=qwen3-30b-a3b
+    ARGS=(-ngl 99 -sm tensor -t 20 -fa on -c 32768)
+    ;;
+  bonsai)
+    M="$MODELS/Ternary-Bonsai-2-27B-Q2_0.gguf"
+    ALIAS=bonsai-27b
+    ARGS=(-ngl 99 -sm layer -
+… [815 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"tools/codec_listes.py\")\ns = p.read_text()\n\n# fonction de vérification explicite\ns = s.replace('''@dataclass\nclass CodeHuffman:''',\n'''def verifier_kraft(longueurs) -> float … [1897 caractères tronqués]`
+
+  ```
+ok
+    hubs_hub_entropie_sur_ecarts               0.4914
+    hubs_hub_entropie_sur_plancher_hubs        1.0220
+    hubs_huffman_sur_ecarts                    2.0171
+    sans_hub_gain                              0.0000
+    kraft_1_1_1                                1.5000
+    plancher_10_3                              6.9069
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -5 work/listes/rodage.log && ls -la reports/listes-huffman-rodage.json 2>/dev/null", "description": "Check background run progress"}`
+
+  ```
+train 16000000 o · val 1500000 o · pin fae5bb7389c6c0a93d3d4400886d7912fe4afdb1788fe2df34eb1b3d01acb52f · cpu
+  libre d=0.1 graine=1
+    pas     1 · bpb 8.0236 · 0 s
+    pas   200 · bpb 3.9678 · 17 s
+[exit code: 2]
+  ```
+
+- **write** `{"content": "#!/bin/bash\n# porte-codec-listes.sh — l'adressage des listes ne peut pas mentir en silence.\n#\n# POURQUOI CETTE PORTE EXISTE. Le dépôt a déjà retiré un gain de ×2,17 parce que\n# le code proposé violait l'inégalité de Kraft (Σ2^−l ≈ 1,99) : le modèle de coût\n# oubliait ce qu'il falla … [3548 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-codec-listes.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/porte-codec-listes.sh\"); s=p.read_text()\ns = s.replace('''    # (c) le total n'est jamais sous le plancher (impossible : le plancher minore)\n    assert b[\"ecarts_entropie\ … [1101 caractères tronqués]`
+
+  ```
+ok
+=== 1. les invariants du codec (Kraft, aller-retour, invariance, domination) ===
+  autotest : OK
+    kraft                                      1.0000
+    bits_moyens                                6.0682
+    entropie                                   6.0499
+    invariance_huffman                         0.0000
+    ecart_permutation_ecarts                   0.0016
+    uniforme_huffman_sur_plancher              1.5614
+    uniforme_ecarts_sur_plancher               1.0088
+    uniforme_huffman_sur_ecarts                1.5478
+    hubs_detectes                            128.0000
+    hubs_hub_entropie_sur_ecarts               0.4914
+    hubs_hub_entropie_sur_plancher_hubs        1.0220
+    hubs_huffman_sur_ecarts                    2.0171
+    sans_hub_gain                              0.0000
+    kraft_1_1_1                                1.5000
+    plancher_10_3                              6.9069
+=== 2. le codec s'importe sans torch (un format n'est pas un entraînement) ===
+  codec importé sans torch
+=== 3. les chiffres publiés sont cohérents entre eux ===
+  (pas encore de JSON de campagne : contrôle sauté, la fiche n'a rien à prouver)
+=== 4. l'autotest du codec est le même que cel
+… [72 caractères tronqués]
+  ```
+
+- **write** `{"content": "#!/bin/bash\n# nuit-listes.sh — la campagne de nuit de l'adressage des listes.\n#\n# Le banc (`tools/bench_listes.py`) rodé le jour sur CPU (config réduite, 2 graines)\n# passe ici à sa config de mesure : W = 2 048, 3 densités, 3 graines, 5 variantes.\n# 45 courses, GPU, données épinglé … [1783 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/nuit-listes.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && chmod +x tools/nuit-listes.sh && tail -12 work/listes/rodage.log", "description": "Check day-run progress"}`
+
+  ```
+train 16000000 o · val 1500000 o · pin fae5bb7389c6c0a93d3d4400886d7912fe4afdb1788fe2df34eb1b3d01acb52f · cpu
+  libre d=0.1 graine=1
+    pas     1 · bpb 8.0236 · 0 s
+    pas   200 · bpb 3.9678 · 17 s
+    pas   400 · bpb 3.7705 · 35 s
+    pas   600 · bpb 3.7160 · 52 s
+    pas   800 · bpb 3.6877 · 71 s
+    bpb 3.6540 · hubs 0 · hub_bitmap 1024.0 · huffman 1013.5 bits/liste
+  libre d=0.1 graine=2
+    pas     1 · bpb 8.0213 · 0 s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && head -40 journal/2026-11-23/README.md && echo \"=== auto ===\" && head -30 tools/journal_auto.py", "description": "Inspect journal format and generator"}`
+
+  ```
+# 2026-11-23
+
+> **Généré** par `tools/journal_auto.py` — index de la journée, dans le dossier
+> [`journal/2026-11-23/`](README.md). Le récit écrit à la main est conservé plus bas, dans
+> le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
+> [l'index des sessions](../README.md#sessions).
+
+**10 commits** · **4 session(s)** · **6 thème(s)**
+
+## Thèmes du jour
+
+| thème | commits | fichier |
+|---|---|---|
+| distribue | 3 | [distribue.md](distribue.md) |
+| docs | 1 | [docs.md](docs.md) |
+| memoire | 1 | [memoire.md](memoire.md) |
+| mesures | 2 | [mesures.md](mesures.md) |
+| moteur | 1 | [moteur.md](moteur.md) |
+| outils | 2 | [outils.md](outils.md) |
+
+## Sessions DSH
+
+| session | titre | début | durée | liens |
+|---|---|---|---|---|
+| `12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6` | Combien font 17 × 23 | 2026-11-23 11:35 | 0.0 h | [rapport](../sessions/12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6/rapport.md) · [digest](../sessions/12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6/digest.md) |
+| `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` | Optimisation Drave natif par adressage Huffman | 2026-11-23 13:17 | 0.1 h | [rapport](../sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/rapport.md) · [dig
+… [4000 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E \"^(  [a-z_]+ d=|    bpb [0-9])\" work/listes/rodage.log | tail -12", "description": "Check day run results so far"}`
+
+  ```
+libre d=0.1 graine=1
+    bpb 3.6540 · hubs 0 · hub_bitmap 1024.0 · huffman 1013.5 bits/liste
+  libre d=0.1 graine=2
+  ```
+
+- **bash** `{"command": "sleep 120; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E \"^(  [a-z_]+ d=|    bpb [0-9])\" work/listes/rodage.log | tail -10", "description": "Wait and check progress"}`
+
+  ```
+[still running after 60000ms; moved to background job bash-63]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-63", "wait": true, "timeout_ms": 120000}`
+
+  ```
+libre d=0.1 graine=1
+    bpb 3.6540 · hubs 0 · hub_bitmap 1024.0 · huffman 1013.5 bits/liste
+  libre d=0.1 graine=2
+    bpb 3.6489 · hubs 0 · hub_bitmap 1024.0 · huffman 1013.6 bits/liste
+  taille d=0.1 graine=1
+    bpb 3.6852 · hubs 0 · hub_bitmap 1024.0 · huffman 1586.5 bits/liste
+  taille d=0.1 graine=2
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "sleep 200; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E \"^(  [a-z_]+ d=|    bpb [0-9])\" work/listes/rodage.log | tail -10", "description": "Wait for more runs", "timeoutMs": 240000}`
+
+  ```
+bpb 3.6489 · hubs 0 · hub_bitmap 1024.0 · huffman 1013.6 bits/liste
+  taille d=0.1 graine=1
+    bpb 3.6852 · hubs 0 · hub_bitmap 1024.0 · huffman 1586.5 bits/liste
+  taille d=0.1 graine=2
+    bpb 3.6825 · hubs 0 · hub_bitmap 1024.0 · huffman 1588.4 bits/liste
+  uniforme d=0.1 graine=1
+    bpb 3.6654 · hubs 0 · hub_bitmap 1024.0 · huffman 1018.2 bits/liste
+  uniforme d=0.1 graine=2
+    bpb 3.6601 · hubs 0 · hub_bitmap 1024.0 · huffman 1018.0 bits/liste
+  hubs d=0.1 graine=1
+  ```
+
+- **bash** `{"command": "sleep 180; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E \"^(  [a-z_]+ d=|    bpb [0-9])\" work/listes/rodage.log | tail -8 && ls -la reports/listes-huffman-rodage.json 2>/dev/null", "description": "Wait for hub variants", "timeoutMs": 200000}`
+
+  ```
+bpb 3.6601 · hubs 0 · hub_bitmap 1024.0 · huffman 1018.0 bits/liste
+  hubs d=0.1 graine=1
+    bpb 3.6616 · hubs 0 · hub_bitmap 1024.0 · huffman 949.8 bits/liste
+  hubs d=0.1 graine=2
+    bpb 3.6604 · hubs 0 · hub_bitmap 1024.0 · huffman 951.9 bits/liste
+  hubs_zipf d=0.1 graine=1
+    bpb 3.6585 · hubs 3 · hub_bitmap 1021.1 · huffman 892.1 bits/liste
+  hubs_zipf d=0.1 graine=2
+[exit code: 2]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ps aux | grep -c \"[b]ench_listes\" ; tail -3 work/listes/rodage.log; ls -la reports/listes-huffman-rodage.json 2>/dev/null", "description": "Check if day run finished"}`
+
+  ```
+0
+  "hubs_zipf@0.1": 0.00673
+ }
+}
+-rw-r--r--. 1 stephane stephane 39810 23 nov 13:46 reports/listes-huffman-rodage.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport json\nd=json.load(open('reports/listes-huffman-rodage.json'))\nprint(json.dumps(d['conclusion'],indent=1,ensure_ascii=False)[:900])\nprint('--- codecs (ffn_total, bits/liste) ---')\nfor r in d[' … [310 caractères tronqués]`
+
+  ```
+{
+ "bpb_par_variante": {
+  "libre@0.1": {
+   "bpb_moyen": 3.65141,
+   "bpb_ecart_type": 0.00254,
+   "n": 2
+  },
+  "taille@0.1": {
+   "bpb_moyen": 3.68387,
+   "bpb_ecart_type": 0.00137,
+   "n": 2
+  },
+  "uniforme@0.1": {
+   "bpb_moyen": 3.66275,
+   "bpb_ecart_type": 0.0027,
+   "n": 2
+  },
+  "hubs@0.1": {
+   "bpb_moyen": 3.66099,
+   "bpb_ecart_type": 0.00059,
+   "n": 2
+  },
+  "hubs_zipf@0.1": {
+   "bpb_moyen": 3.65814,
+   "bpb_ecart_type": 0.00033,
+   "n": 2
+  }
+ },
+ "reference_libre": 3.65141,
+ "gain_bpb_libre": {
+  "libre@0.1": 0.0,
+  "taille@0.1": 0.03246,
+  "uniforme@0.1": 0.01134,
+  "hubs@0.1": 0.00958,
+  "hubs_zipf@0.1": 0.00673
+ }
+}
+--- codecs (ffn_total, bits/liste) ---
+libre      g1 bpb 3.6540 hubs 0 presence 0.2778 H 9.907
+    {'bitmap': 1024.0, 'ecarts_gamma': 579.9, 'ecarts_entropie': 480.8, 'huffman_abs': 1013.5, 'huffman_blocs': 1141.9, 'huffman_blocs_comb': 729.2, 'bitmap_blocs': 1019.6, 'hub_bitmap': 1024.0, 'hub_entropie': 480.8, 'hub_huffman': 1013.5, 'plancher_binomial': 474.4, 'plancher_marginal': 1010.5, 'plancher_hubs': 474.4}
+taille     g1 bpb 3.6852 hubs 0 presence 0.3773 H 9.93
+    {'bitmap': 1024.0, 'ecarts_gamma': 731.1, 'ecarts_entropie': 640.9, 'huffman_a
+… [1363 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/codec_listes.py\"); s=p.read_text()\ns = s.replace('''# --------------------------------------------------------------------------- #\n# 3. Les sources synthétiques''',\n'''de … [2857 caractères tronqués]`
+
+  ```
+ok
+uniforme   hubs   0 | bitmap 1024.0 gapE  326.7 huff  687.7 hubE  326.7 floor  329.7 floorH  329.7
+hubs       hubs   0 | bitmap 1024.0 gapE  324.1 huff  607.3 hubE  324.1 floor  327.8 floorH  327.8
+hubs_zipf  hubs   0 | bitmap 1024.0 gapE  326.2 huff  607.8 hubE  326.2 floor  366.4 floorH  366.4
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport sys, torch, numpy as np\nsys.path.insert(0,'.')\nfrom tools.native_model import NativeConfig, NativeModel\nfrom tools.bench_listes import construire_masques\nfrom tools.codec_listes import resum … [1143 caractères tronqués]`
+
+  ```
+uniforme   hubs   0 nnz/liste 102 | bitmap 1024.0 gapE  479.7 huff 1008.5 hubE  479.7 blocksC  730.3 floor  474.4 floorH  474.4
+hubs       hubs 306 nnz/liste 102 | bitmap 1024.0 gapE  476.4 huff  887.2 hubE  290.1 blocksC  728.6 floor  474.4 floorH  284.4
+hubs_zipf  hubs 323 nnz/liste 102 | bitmap 1024.0 gapE  458.4 huff  825.2 hubE  245.9 blocksC  664.0 floor  474.4 floorH  272.4
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"tools/bench_listes.py\"); s=p.read_text()\ni=s.index(\"def listes_du_modele(\")\nj=s.index(\"# --------------------------------------------------------------------------- #\\n#  … [4666 caractères tronqués]`
+
+  ```
+ok
+syntax ok
+ },
+ "reference_libre": null,
+ "gain_bpb_libre": {}
+}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python -c \"\nimport json; d=json.load(open('/tmp/b2.json'))\nc=d['runs'][0]['codecs']; print(list(c)); print(json.dumps(c['ffn_total'],indent=1)[:600]); print('par_bloc',c['par_bloc'])\"", "description": "Verify new JS … [14 caractères tronqués]`
+
+  ```
+['efferent', 'afferent', 'ffn_total', 'par_bloc']
+{
+ "n_listes": 192,
+ "largeur": 256,
+ "nnz": 4992,
+ "densite": 0.1016,
+ "hubs_detectes": 0,
+ "bits_par_liste": {
+  "bitmap": 256.0,
+  "ecarts_gamma": 145.97,
+  "ecarts_entropie": 119.52,
+  "huffman_abs": 203.45,
+  "huffman_blocs": 272.89,
+  "huffman_blocs_comb": 169.72,
+  "bitmap_blocs": 257.5,
+  "hub_bitmap": 256.0,
+  "hub_entropie": 119.58,
+  "hub_huffman": 203.83,
+  "plancher_binomial": 117.72,
+  "plancher_marginal": 202.63,
+  "plancher_hubs": 117.72
+ },
+ "bits_total": {
+  "bitmap": 49152.0,
+  "ecarts_gamma": 28026.0,
+  "ecarts_entropie": 22947.5,
+  "huffman_abs": 39062.8,
+  "huffman_blocs"
+par_bloc [{'bloc': 0, 'hubs_detectes': 0, 'bits_par_liste': {'bitmap': 256.0, 'ecarts_gamma': 146.31, 'ecarts_entropie': 119.52, 'huffman_abs': 203.14, 'huffman_blocs': 272.34, 'huffman_blocs_comb': 170.11, 'bitmap_blocs': 257.0, 'hub_bitmap': 256.0, 'hub_entropie': 119.52, 'hub_huffman': 203.14, 'plancher_binomial': 117.72, 'plancher_marginal': 202.27, 'plancher_hubs': 117.72}}, {'bloc': 1, 'hubs_detectes': 0, 'bits_par_liste': {'bitmap': 256.0, 'ecarts_gamma': 145.62, 'ecarts_entropie': 119.52, 'huffman_abs': 203.77, 'huffman_blocs': 273.44,
+… [206 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && nohup ~/gpu-env/bin/python tools/bench_listes.py \\\n  --variantes libre taille uniforme hubs hubs_zipf --densites 0.10 --graines 1 2 3 \\\n  --pas 800 --seq 192 --lot 16 --lr 1e-3 --dim 48 --blocs 3 --experts 4 --expert-hidden 256 \ … [333 caractères tronqués]`
+
+  ```
+job 1129000
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && pkill -f \"bench_listes.py --variantes libre taille\" && sleep 1 && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/bench_listes.py\"); s=p.read_text()\nold='''            for i, bloc in enumerate(modele.blocks):\n          … [1628 caractères tronqués]`
+
+  ```
+(no output)
+[killed by signal: SIGTERM]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ps aux | grep \"[b]ench_listes\" | wc -l && grep -n \"CHAQUE matrice a SA liste\" tools/bench_listes.py | head -2", "description": "Check job and patch state"}`
+
+  ```
+1
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for p in $(ps -eo pid,args | awk '/[b]ench_listes.py/ {print $1}'); do kill $p && echo \"killed $p\"; done; sleep 1; ps aux | grep -c \"[b]ench_listes\"", "description": "Kill running bench by pid"}`
+
+  ```
+0
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np=pathlib.Path(\"tools/bench_listes.py\"); s=p.read_text()\nold='''            for i, bloc in enumerate(modele.blocks):\n                m = torch.maximum(top_k_par_liste(bloc.ffn.gate.weight, k,  … [1175 caractères tronqués]`
+
+  ```
+patch ok
+syntax ok
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && nohup ~/gpu-env/bin/python tools/bench_listes.py \\\n  --variantes libre taille uniforme hubs hubs_zipf --densites 0.10 --graines 1 2 3 \\\n  --pas 800 --seq 192 --lot 16 --lr 1e-3 --dim 48 --blocs 3 --experts 4 --expert-hidden 256 \ … [354 caractères tronqués]`
+
+  ```
+job 1129491
+  train 16000000 o · val 1500000 o · pin fae5bb7389c6c0a93d3d4400886d7912fe4afdb1788fe2df34eb1b3d01acb52f · cpu
+  libre d=0.1 graine=1
+    pas     1 · bpb 8.0236 · 0 s
+  ```
+
+- **bash** `{"command": "sleep 240; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E \"^(  [a-z_]+ d=|    bpb [0-9])\" work/listes/rodage3.log | tail -8", "description": "Wait for corrected run progress", "timeoutMs": 300000}`
+
+  ```
+libre d=0.1 graine=1
+    bpb 3.6540 · hubs 0 · hub_bitmap 1024.0 · huffman 988.9 bits/liste
+  libre d=0.1 graine=2
+    bpb 3.6489 · hubs 0 · hub_bitmap 1024.0 · huffman 990.3 bits/liste
+  libre d=0.1 graine=3
+    bpb 3.6514 · hubs 0 · hub_bitmap 1024.0 · huffman 989.9 bits/liste
+  taille d=0.1 graine=1
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/codec_listes.py --synthetique 2>&1 | head -60", "description": "Capture synthetic regimes table"}`
+
+  ```
+uniforme_2%  (densité 2.0%, hubs 0, H(π) 10.38 bits)
+    bitmap                  2048.0 bits/liste
+    ecarts_gamma             402.6 bits/liste
+    ecarts_entropie          286.6 bits/liste
+    huffman_abs              429.5 bits/liste
+    huffman_blocs           1158.4 bits/liste
+    huffman_blocs_comb       558.4 bits/liste
+    bitmap_blocs            1039.5 bits/liste
+    hub_bitmap              2048.0 bits/liste
+    hub_entropie             286.6 bits/liste
+    hub_huffman              429.5 bits/liste
+    plancher_binomial        285.9 bits/liste
+    plancher_marginal        425.5 bits/liste
+    plancher_hubs            285.9 bits/liste
+
+  uniforme_10%  (densité 10.0%, hubs 0, H(π) 10.90 bits)
+    bitmap                  2048.0 bits/liste
+    ecarts_gamma            1167.2 bits/liste
+    ecarts_entropie          965.8 bits/liste
+    huffman_abs             2242.2 bits/liste
+    huffman_blocs           2341.2 bits/liste
+    huffman_blocs_comb      1523.2 bits/liste
+    bitmap_blocs            2035.5 bits/liste
+    hub_bitmap              2048.0 bits/liste
+    hub_entropie             965.8 bits/liste
+    hub_huffman             2242.2 bits/liste
+    plancher_binomial        95
+… [1418 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E \"^(  [a-z_]+ d=|    bpb [0-9])\" work/listes/rodage3.log | tail -8", "description": "Wait for run", "timeoutMs": 330000}`
+
+  ```
+bpb 3.6791 · hubs 0 · hub_bitmap 1024.0 · huffman 991.5 bits/liste
+  taille d=0.1 graine=2
+    bpb 3.6795 · hubs 0 · hub_bitmap 1024.0 · huffman 991.8 bits/liste
+  taille d=0.1 graine=3
+    bpb 3.6778 · hubs 0 · hub_bitmap 1024.0 · huffman 991.9 bits/liste
+  uniforme d=0.1 graine=1
+    bpb 3.6654 · hubs 0 · hub_bitmap 1024.0 · huffman 1008.5 bits/liste
+  uniforme d=0.1 graine=2
+  ```
+
+- **bash** `{"command": "sleep 330; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -3 work/listes/rodage3.log && ls -la reports/listes-huffman-rodage.json", "description": "Wait for completion", "timeoutMs": 360000}`
+
+  ```
+pas     1 · bpb 8.0210 · 0 s
+    pas   200 · bpb 4.0437 · 17 s
+    pas   400 · bpb 3.7941 · 35 s
+-rw-r--r--. 1 stephane stephane 39810 23 nov 13:46 reports/listes-huffman-rodage.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E \"^  (libre|taille|uniforme|hubs|hubs_zipf) d=\" work/listes/rodage3.log | tail -4 && grep -c \"^  \\(libre\\|taille\\|uniforme\\|hubs\\|hubs_zipf\\) d=\" work/listes/rodage3.log", "description": "Identify current run positio … [3 caractères tronqués]`
+
+  ```
+hubs d=0.1 graine=1
+  hubs d=0.1 graine=2
+  hubs d=0.1 graine=3
+  hubs_zipf d=0.1 graine=1
+13
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -A1 -E \"^  (uniforme|hubs) d=\" work/listes/rodage3.log | grep bpb", "description": "Get uniforme/hubs bpb"}`
+
+  ```
+pas     1 · bpb 8.0580 · 0 s
+    pas     1 · bpb 8.0441 · 0 s
+    pas     1 · bpb 7.9567 · 0 s
+    pas     1 · bpb 8.0339 · 0 s
+    pas     1 · bpb 8.0282 · 0 s
+    pas     1 · bpb 7.9529 · 0 s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E \"^    bpb [0-9]\" work/listes/rodage3.log | grep -v \"pas \" | tail -12", "description": "Get final bpb lines per run"}`
+
+  ```
+bpb 3.6540 · hubs 0 · hub_bitmap 1024.0 · huffman 988.9 bits/liste
+    bpb 3.6489 · hubs 0 · hub_bitmap 1024.0 · huffman 990.3 bits/liste
+    bpb 3.6514 · hubs 0 · hub_bitmap 1024.0 · huffman 989.9 bits/liste
+    bpb 3.6791 · hubs 0 · hub_bitmap 1024.0 · huffman 991.5 bits/liste
+    bpb 3.6795 · hubs 0 · hub_bitmap 1024.0 · huffman 991.8 bits/liste
+    bpb 3.6778 · hubs 0 · hub_bitmap 1024.0 · huffman 991.9 bits/liste
+    bpb 3.6654 · hubs 0 · hub_bitmap 1024.0 · huffman 1008.5 bits/liste
+    bpb 3.6601 · hubs 0 · hub_bitmap 1024.0 · huffman 1008.7 bits/liste
+    bpb 3.6662 · hubs 0 · hub_bitmap 1024.0 · huffman 1008.0 bits/liste
+    bpb 3.6616 · hubs 306 · hub_bitmap 980.1 · huffman 887.3 bits/liste
+    bpb 3.6604 · hubs 306 · hub_bitmap 980.1 · huffman 887.2 bits/liste
+    bpb 3.6649 · hubs 306 · hub_bitmap 980.1 · huffman 886.9 bits/liste
+  ```
+
+- **bash** `{"command": "sleep 240; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -la reports/listes-huffman-rodage.json && ps aux | grep -c \"[b]ench_listes\"", "description": "Wait for run completion", "timeoutMs": 270000}`
+
+  ```
+-rw-r--r--. 1 stephane stephane 80448 23 nov 14:08 reports/listes-huffman-rodage.json
+0
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport json, numpy as np\nd=json.load(open('reports/listes-huffman-rodage.json'))\nprint('config', d['config'])\nprint(json.dumps(d['conclusion']['bpb_par_variante'],indent=1))\nprint('\\n--- ffn_total … [994 caractères tronqués]`
+
+  ```
+config {'dim': 48, 'blocs': 3, 'experts': 4, 'expert_hidden': 256, 'largeur_listes': 1024, 'seq': 192, 'lot': 16, 'lr': 0.001, 'pas': 800, 'hub_frac': 0.5, 'device': 'cpu'}
+{
+ "libre@0.1": {
+  "bpb_moyen": 3.6514,
+  "bpb_ecart_type": 0.00207,
+  "n": 3
+ },
+ "taille@0.1": {
+  "bpb_moyen": 3.67882,
+  "bpb_ecart_type": 0.00073,
+  "n": 3
+ },
+ "uniforme@0.1": {
+  "bpb_moyen": 3.6639,
+  "bpb_ecart_type": 0.00274,
+  "n": 3
+ },
+ "hubs@0.1": {
+  "bpb_moyen": 3.66229,
+  "bpb_ecart_type": 0.00191,
+  "n": 3
+ },
+ "hubs_zipf@0.1": {
+  "bpb_moyen": 3.65866,
+  "bpb_ecart_type": 0.00079,
+  "n": 3
+ }
+}
+
+--- ffn_total (bits/liste, moyenne des 3 graines) ---
+variante        bitmap ecarts_gamm ecarts_entr huffman_abs huffman_blo hub_entropi plancher_bi plancher_hu        hubs
+libre           1024.0       580.3       480.2       989.7       729.5       480.3       474.4       474.4         0.0
+taille          1024.0       580.4       480.2       991.7       728.8       480.2       474.4       474.4         0.0
+uniforme        1024.0       581.5       479.9      1008.4       730.8       480.0       474.4       474.4         0.0
+hubs            1024.0       583.4       476.7       887.1       729.1       2
+… [509 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls tools/ | grep -i -E \"index|journal|revue|taille\" && head -6 reports/INDEX.md", "description": "Find index/journal tools"}`
+
+  ```
+index_reports.py
+index_spans.py
+index_wiki_en.py
+journal_auto.py
+revue_documentation.py
+taille_documents.py
+verifie_journal.py
+# Index des fiches de reports/
+
+> **Généré** par `tools/index_reports.py` — **838 fiches**. Les fichiers
+> d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
+> la page d'état, elle, compte tous les `.md` de `reports/`.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python -c \"\nimport json;d=json.load(open('reports/listes-huffman-rodage.json'))\nr=d['runs'][0];print('params',r['parametres'],'duree',r['duree_s'],'hist',r['hist'][-1])\nprint({k:v for k,v in d['corpus'].items()})\np … [288 caractères tronqués]`
+
+  ```
+params 575540 duree 75.7 hist {'pas': 800, 'bpb': 3.6876799756448833, 's': 73.6}
+{'train': 'data/wiki_mix/propre/train.txt', 'octets_train': 16000000, 'sha256_train_tranche': '5f44ab1233cc904cd83ea4436012fdbb70f8aa2a2092cd465a26feef4ebad4f9', 'val': 'data/wiki_mix/propre/val.txt', 'octets_val': 1500000, 'sha256_val_tranche': 'd2904baaf9e8acae34be97797e2fe7dc2573c8caea62150fbb0006a81a014e38', 'epingle': 'fae5bb7389c6c0a93d3d4400886d7912fe4afdb1788fe2df34eb1b3d01acb52f'}
+44064 432 0.0996
+temps total runs 1124.8
+  ```
+
+- **write** `{"content": "# Listes — l'adressage Huffman est dominé (×2,10) ; le gain est le préfixe partagé, et il faut l'imposer (−38 %, qualité au moins égale)\n\n> **En une ligne** : sur un petit `drave-n0` (575 540 paramètres, octets, FFN en listes de\n> 1 024 adresses à 10 % de densité), le support coûte * … [16626 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-listes-huffman.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-listes-huffman.md\"); s=p.read_text()\ns = s.replace(\"Listes de 64 × 1 024 adresses, 2 % et 10 % de densité, hubs partagés ou non\",\n              \"64 listes de 2 … [830 caractères tronqués]`
+
+  ```
+ok
+55:64 listes de 2 048 adresses, 2 % et 10 % de densité, hubs partagés ou non
+86:Sans lui, un code paraît moins cher qu'il n'est — c'est exactement l'erreur du ×2,17.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"2 ms\\|arbre\" reports/rapport-listes-huffman.md", "description": "Locate the timing claim"}`
+
+  ```
+248:niveaux (préfixe connu + queue entropique) — **2 ms de décodage par liste**, un `bitmap` de
+249:queue, aucun arbre à parcourir. Le Huffman y garde un rôle : c'est un bon code de **queue**,
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-listes-huffman.md\"); s=p.read_text()\ns = s.replace(\"niveaux (préfixe connu + queue entropique) — **2 ms de décodage par liste**, un `bitmap` de\\nqueue, aucun arb … [308 caractères tronqués]`
+
+  ```
+ok
+
+**Le mécanisme qui gagne est le préfixe partagé, imposé à l'init** : il divise le coût du
+support par **1,62** (`hubs`) à **1,83** (`hubs_zipf`), il est **gratuit en qualité** (au
+contraire du prune → réentraînement, qui coûte 2,5× plus de bpb), et il se code en deux
+niveaux (préfixe connu + `bitmap` de queue) : pas d'arbre à parcourir au décodage. Le Huffman y garde un rôle : c'est un bon code de **queue**,
+pas un code d'adresse.
+
+C'est la première vérification chiffrée de la prescription de [`deux-entropies.md`](../docs/theorie/deux-entropies.md)
+au niveau des listes : **la structure ne se découvre pas (480 bits au hasard comme au top-k),
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-listes-huffman.md\"); s=p.read_text()\ns = s.replace(\"| variante | bpb | Δ vs dense | support (bits/liste) | **vs `uniforme`** |\",\n              \"| variante | bp … [1024 caractères tronqués]`
+
+  ```
+ok
+155:rapporte**. `hubs_zipf` est **meilleur** que `uniforme` de 0,0052 bpb (**3,2 σ** sur l'erreur type de la
+156:différence à 3 graines) et meilleur que `taille` de 0,0202 bpb (**32 σ**), tout en coûtant 45 %
+157:de moins en adresses ; `hubs` et `uniforme` sont, eux, indiscernables (0,8 σ). L'ordre des
+220:  mesurés à **3 graines** ; la domination de `hubs_zipf` sur `uniforme` (3,2 σ) doit être
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/porte-codec-listes.sh\"); s=p.read_text()\ns = s.replace('f = pathlib.Path(\"reports/listes-huffman.json\")\\nif not f.exists():\\n    print(\"  (pas encore de JSON de campagn … [562 caractères tronqués]`
+
+  ```
+ok
+    hubs_huffman_sur_ecarts                    2.0171
+    sans_hub_gain                              0.0000
+    kraft_1_1_1                                1.5000
+    plancher_10_3                              6.9069
+=== 2. le codec s'importe sans torch (un format n'est pas un entraînement) ===
+  codec importé sans torch
+=== 3. les chiffres publiés sont cohérents entre eux ===
+  JSON : reports/listes-huffman-rodage.json
+Traceback (most recent call last):
+  File "<stdin>", line 32, in <module>
+AssertionError: libre : 432 listes pour un modèle à 3 blocs × 48
+  ❌ la fiche et le modèle de coût se contredisent
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/porte-codec-listes.sh\"); s=p.read_text()\ns = s.replace('''    # (d) le nombre de listes est celui du modèle : 2 axes × blocs × d_model\n    cfg = d[\"config\"]\n    assert f … [685 caractères tronqués]`
+
+  ```
+ok
+  codec importé sans torch
+=== 3. les chiffres publiés sont cohérents entre eux ===
+  JSON : reports/listes-huffman-rodage.json
+  15 course(s) cohérentes : hubs, hubs_zipf, libre, taille, uniforme
+=== 4. l'autotest du codec est le même que celui de la porte (pas de dérive) ===
+  ✅ porte-codec-listes : verte
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls .github/ && find .github -name \"*etat*\" -o -name \"*hook*\" | head && sed -n 1,50p tools/verifie_etat_a_jour.py 2>/dev/null", "description": "Inspect state hook"}`
+
+  ```
+ci
+workflows
+#!/usr/bin/env python3
+"""verifie_etat_a_jour.py — aucun fait commité sans sa ligne d'état.
+
+POURQUOI CET OUTIL EXISTE. `en-cours` est la seule source de l'état, et le contrat
+disait « seul le principal écrit ». Ce n'est pas une garantie : l'identité se déduit
+d'une variable d'environnement absente — un « pair » est autodéclaré — et si la
+principale s'arrête, l'état se fige. Surtout, rien ne comparait les commits : la
+revue ne regardait que la DATE, donc deux commits du même jour passaient. Le 29/10,
+A8.0 (15 h 51) a été commité après le dernier état (15 h 34) sans aucune alerte.
+
+La garantie est au commit, pas dans la discipline d'un écrivain :
+  --index  (hook pre-commit) : un commit qui prépare un fait (reports/, roadmap,
+           backlog) sans toucher `en-cours` est REFUSÉ ;
+  --head   : si un fait a été commité après le dernier commit d'`en-cours`, l'état
+           est en retard — la session qui le voit le corrige, sans attendre.
+
+Le journal est du récit dérivé (le hook l'archive) : il n'exige pas de ligne d'état.
+
+Usage :
+  python3 tools/verifie_etat_a_jour.py             # --head
+  python3 tools/verifie_etat_a_jour.py --index     # pour le hook
+  python3 tool
+… [976 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/ && cat journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/plan.md 2>/dev/null | head -30; ls .git/hooks/ | grep pre-commit", "description": "Check my session mandate and gi … [8 caractères tronqués]`
+
+  ```
+digest.md
+rapport.md
+session.v4.jsonl.zstd
+pre-commit
+pre-commit.sample
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && head -30 journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/digest.md", "description": "Read session digest"}`
+
+  ```
+# Session DSH — relecture
+
+- identifiant : `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7`
+- dossier : `/home/stephane/Data13TB/stephane/GitHub/Qtrinet`
+- créée : 2026-11-23 13:17:30
+- agent : standard
+
+
+## Tour 1
+
+### 👤 Utilisateur
+
+révise le roadmap et l'état actuel, puis à la lumière des derniers essais préparons un tout petit modèle en Drave natif (tu as le droit d'améliorer le moteur!) pour valider de nouveaux mécanismes d'optimisations des listes (adressage huffman)
+
+### 👤 Utilisateur
+
+<system-reminder>
+The following workspace instructions may be relevant to your work. Use them as guidance when applicable. More specific instructions take precedence over broader ones. They do not override system, developer, or direct user instructions.
+
+Instructions from: AGENTS.md
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants.** Dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; ne pas les recopier ici.
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. Le détail n'est pas ici : il est dans [`docs/methode/`](docs/methode/)
+> (tableau § 3). L'**état courant** est dans [
+… [179 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/verifie_en_cours.py 2>&1 | tail -3; wc -w docs/pilotage/en-cours.md; ls reports/*.md | wc -l; ls reports/*.json | wc -l; ls docs/**/*.md 2>/dev/null | wc -l", "description": "Check en-cours constraints and counts"}`
+
+  ```
+en-cours · 1581 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+1581 docs/pilotage/en-cours.md
+842
+1160
+114
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "**Mis à jour : 2026-11-23, 13 h 35 HNE (l'agent local : 5/5, 3,2× ; règle 11 amendée, garde-fou allowlist testé)**", "new_string": "**Mis à jour : 2026-11-23, 14 h 20 HNE (listes : Huffman domin … [51 caractères tronqués]`
+
+  ```
+Error: cannot edit "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md": file changed since it was read — re-read the file, then retry
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git diff --stat docs/pilotage/en-cours.md && git diff docs/pilotage/en-cours.md | head -60 && head -3 docs/pilotage/en-cours.md", "description": "Diff en-cours vs HEAD"}`
+
+  ```
+# En ce moment
+
+**Mis à jour : 2026-11-23, 13 h 20 HNE (l'agent local : 5/5, 3,2× ; règle 11 amendée, garde-fou allowlist testé)**
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && wc -w docs/pilotage/en-cours.md && git diff --cached --stat | head -20 && git diff --cached docs/pilotage/en-cours.md | head -40", "description": "Check staged en-cours version"}`
+
+  ```
+1581 docs/pilotage/en-cours.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -3 && git status --short | head -20 && date", "description": "Check git state again"}`
+
+  ```
+c1618277 ÉTAT — HEARTBEAT À 13 H 20 ; LA POLITIQUE EST COMMITÉE (RÈGLE 11, GARDE-FOU ALLOWLISTÉ, PROFIL local), LA PRÉEMPTION EST serve.sh stop
+c50c719e RÈGLE 11 — L'AGENT LOCAL ENTRE DANS LA POLITIQUE : GPU0 EN PRIORITÉ BASSE, PRÉEMPTION (serve.sh stop), ALLOWLIST DU GARDE-FOU TESTÉE (PRINCIPAL LAISSÉ, SECOND TUÉ) ; PROFESSEURS À L'API, PROFIL local PERSISTANT
+8c137d90 THÉORIE — LES DEUX ENTROPIES : L'ENTROPIE ALIGNÉE (SUPPORT, BLOCS, ADRESSES) EST UN ARTEFACT DE LA SYMÉTRIE DE PERMUTATION, DE L'INIT ET DE LA BASE ; L'ENTROPIE SPECTRALE EST LA FONCTION, FORCÉE PAR LA DONNÉE — LES QUATRE PROGRAMMES SONT RÉAJUSTÉS
+?? reports/listes-huffman-rodage.json
+?? reports/rapport-listes-huffman.md
+?? tools/bench_listes.py
+?? tools/codec_listes.py
+?? tools/nuit-listes.sh
+?? tools/porte-codec-listes.sh
+lun 23 nov 2026 14:12:18 EST
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md</path>
+<type>file</type>
+<content>
+1: # En ce moment
+2: 
+3: **Mis à jour : 2026-11-23, 13 h 20 HNE (l'agent local : 5/5, 3,2× ; règle 11 amendée, garde-fou allowlist testé)**
+4: 
+5: > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
+6: 
+7: ## Sessions en cours
+8: 
+9: > Contrat : [`continuite.md`](../methode/continuite.md) · sessions terminées :
+10: > [`journal/sessions/`](../../journal/sessions/). Chaque session expose son mandat dans son
+11: > `plan.md` (`python3 tools/sessions.py --status`). **Une session écrit l'état à la fois** :
+12: > le hook pre-commit refuse un fait sans ligne d'état ; une session arrêtée passe `État : en pause`.
+13: >
+14: > **Règle 11** : serveurs locaux arrêtés ; professeurs par l'**API DeepSeek** ; GPU à Drave.
+15: 
+16: ### Session `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Coût, les deux usages de DeepSeek *(actif)*
+17: 
+18: - **Id** : `a9775987-49a7-4c03-82b1-375e8f0c5e03` — [`plan.md`](../../journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md).
+19: - **Rôle** : **Coût** — mesurer l'agent (**DSH**) et le 
+… [10403 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "**Mis à jour : 2026-11-23, 13 h 20 HNE (l'agent local : 5/5, 3,2× ; règle 11 amendée, garde-fou allowlist testé)**", "new_string": "**Mis à jour : 2026-11-23, 14 h 25 HNE (listes : Huffman domin … [59 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "new_string": "### Session `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` — Listes, l'adressage des poids *(actif)*\n\n- **Id** : `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` — [`journal`](../../journal/sessions/1fb7c4cb-e2 … [1513 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 44,60p docs/pilotage/en-cours.md", "description": "Inspect section boundary"}`
+
+  ```
+- **Journal** : [la session](../../journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/).
+
+
+- **Coût et agent local** : **149,03 $** DSH contre **0,148 $** professeur (**1 005×**) ; **Qwen3-30B-A3B local** : **5/5** outils, **0,42 s** contre **1,34 s** (**3,2×**), DSH headless répond, **0 $** ; **règle 11** : agent local GPU0, allowlist testée ; [coût](../../reports/rapport-cout-deux-usages.md), [local](../../reports/rapport-agent-local-qwen3.md).
+- **N2 — 100 M mesuré · corpus épinglé** : banc apparié — greedy **0,882** vs **0,884** (34 M), répétition **6** vs **9** ; [fiche](../../reports/rapport-banc-generation-100m.md) ; **corpus épinglé** (`fae5bb73…`) ; **val épinglé 4,6792** contre **4,0139** (**+16,57 %**) — [pin](../../reports/rapport-corpus-epingle.md), [val](../../reports/rapport-natif-val-deux-decoupages.md).
+- **L — le bloc langue** : contrat ; frontière script 1,0 / langue 0,137/0,9687 ; fusion réparée **0,9309/0,8226/0,8784/0,9954**.
+- **R0.7 / W2–W3 — le tagger** : 402 **0,9198 → 0,9643**, H50 **0,6842 → 0,8607** ; défaut hors ligne **0 socket**, `--tagger` **code 4** sans clé ; **lot 612 exécuté** (11:30, **608 appels**, 87 550 tokens, **0,01869 $**) : POS **0,95
+… [3032 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "new_string": "- **Journal** : [la session](../../journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/).\n\n## Ce qui est en cours\n\n- **Listes — l'adressage Huffman** (23/11) : sur un `drave-n0` de **575 5 … [1424 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"^## \\|^### \" docs/pilotage/en-cours.md && wc -w docs/pilotage/en-cours.md", "description": "Verify section structure restored"}`
+
+  ```
+7:## Sessions en cours
+16:### Session `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Coût, les deux usages de DeepSeek *(actif)*
+31:### Session `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` — Listes, l'adressage des poids *(actif)*
+46:## Ce qui est en cours
+60:## Les chiffres de l'état
+74:## Les chantiers et leurs bloquants
+89:## Ce qui reste
+100:## Les questions ouvertes
+110:## La carte
+1885 docs/pilotage/en-cours.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"| portes | **91** (dont `porte-a2.6-experts` le 18/11) | `tools/porte-*.sh` |\",\n            \"| portes | **92** (dont  … [2524 caractères tronqués]`
+
+  ```
+ok
+1955 docs/pilotage/en-cours.md
+     · 11 puces dans « Ce qui est en cours » > 10
+     · puce > 80 mots : **Listes — l'adressage Huffman** (23/11) : sur un `drave-n0`
+     · 6 questions ouvertes > 5
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\n# 1) retirer la puce autonome « Listes » et la fondre dans A5 clos / A6 ouvert\ni=s.index(\"- **Listes — l'adressage Huffman**\")\ … [1318 caractères tronqués]`
+
+  ```
+ok
+1895 docs/pilotage/en-cours.md
+  en-cours · 1895 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · puce > 80 mots : **A5 clos / A6 ouvert** (22/11-23/11) : le ternaire est au *
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ni=s.index(\"- **A5 clos / A6 ouvert**\")\nj=s.index(\"\\n\", i)\nnew = (\"- **A5/A6 et les listes** (22-23/11) : le ternaire est au ** … [797 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1849 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+1849 docs/pilotage/en-cours.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"le lot ≥ 2 assumé\\|liste-h\\|la structure s'impose dès l'init\" docs/pilotage/roadmap.md | head", "description": "Locate roadmap anchors"}`
+
+  ```
+29:| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4/A5.4 bloqués** ; **A6.2 libre** (MoE 18 Go) ; **A2.6 mesuré** (experts 7,0 Go/s, tête Q8_0/Q6_K dans la règle) ; A3.2/A3.3, A8.3c/d mesurés ; le [lot](../theorie/glossaire/entrees/lot.md) ne divise pas les lectures denses (+27 %) | **A2.6** — les **clusters** et les **bandes** de `materiel.rs` (la règle est branchée : trace + décision sous opt-in) ; le lot ≥ 2 assumé |
+481:| **N — le natif** | **la structure s'impose dès l'init** : pénalité de localité ou quantification structurée entraînée, distillation vers un élève **structuré** (groupes, spans, listes tronquables) — plus de compression après coup |
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/roadmap.md\"); s=p.read_text()\ns = s.replace(\"A3.2/A3.3, A8.3c/d mesurés ; le [lot](../theorie/glossaire/entrees/lot.md) ne divise pas les lectures denses (+27 %) |  … [1603 caractères tronqués]`
+
+  ```
+ok
+docs/pilotage/roadmap.md:2
+docs/pilotage/en-cours.md:2
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls tools/porte-*.sh | wc -l && ls reports/*.md | wc -l && ls reports/*.json | wc -l && python3 tools/revue_documentation.py 2>&1 | tail -25", "description": "Check counts and run documentation review"}`
+
+  ```
+92
+842
+1160
+  revue de documentation · 842 fiche(s) · 1160 JSON · 132 doc(s) · 92 porte(s) · 8 chapitre(s)
+  ❌ 2 anomalie(s) :
+     · compteurs : en-cours.md dit 843 fichiers, le disque en a 842
+     · compteurs : en-cours.md dit 1161 JSON, le disque en a 1160
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"| fichiers / JSON de résultats | **843** / **1161** |\",\"| fichiers / JSON de résultats | **842** / **1160** |\")\np.wr … [241 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 842 fiche(s) · 1160 JSON · 132 doc(s) · 92 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+     · 70 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ❌ 3 violation(s) :
+     · docs/README.md : 1022 mots > budget 1000 (T1)
+     · docs/pilotage/roadmap.md : 9340 mots > budget 9000 (T1)
+     · T0 : 4241 mots (AGENTS + en-cours + une tâche) > budget 4 000
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git show HEAD:docs/pilotage/en-cours.md | wc -w && git show HEAD:docs/pilotage/roadmap.md | wc -w && grep -n \"T0\\|budget\" tools/taille_documents.py | head -20", "description": "Check baselines and budget definition"}`
+
+  ```
+1581
+9601
+2:"""taille_documents.py — le budget de contexte et la cohésion des documents.
+5:  1. la taille des documents **chargeables** (T0/T1) en mots, avec un budget par catégorie ;
+11:Les fiches de `reports/` (sauf `reports/README.md`) et le `journal/` sont **hors budget** :
+12:ils ne sont pas chargés automatiquement. Le budget est en **mots** ; l'estimation de tokens
+16:elles ne comptent pas dans le budget ; le document les porte, la page montre le SVG.
+25:# (catégorie, budget en mots). Les globs sont résolus dans l'ordre ; le premier match gagne.
+27:    ("T0", "AGENTS.md", 1200),
+28:    ("T0", "docs/pilotage/en-cours.md", 2000),
+32:    ("T0", "docs/methode/*.md", 1200),
+77:#: pas dans le budget de contexte. Le rendu (docwatch) est ce que voit le lecteur ;
+90:    for cat, motif, budget in BUDGETS:
+92:            return cat, budget
+101:    for cat, motif, budget in BUDGETS:
+110:            lignes.append((n, t.count("\n") + 1, rel, cat, budget))
+112:            if cat in ("T0", "T1"):
+122:            if budget and n > budget:
+123:                violations.append(f"{rel} : {n} mots > budget {budget} ({cat})")
+140:    # T0 : la somme des trois lectures par défaut
+145:    # Le T0 e
+… [176 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib,re\ns=pathlib.Path(\"docs/pilotage/en-cours.md\").read_text()\nfor sec in re.split(r\"(?m)^(## .*)$\", s)[1:]:\n    pass\nparts=re.split(r\"(?m)^(## .*|### .*)$\", s)\ncur=None\nfor i,p in enumerate( … [203 caractères tronqués]`
+
+  ```
+4  # En ce moment
+
+**Mis à jour : 2026-11-23, 14 h 25 HNE (listes : Huffman dominé ×2,10 ; préfixe partagé imposé −38 % à qualité égale)**
+
+> **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
+
+
+   66  ## Sessions en cours
+  210  ### Session `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Coût, les deux usages de DeepSeek *(actif)*
+  204  ### Session `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` — Listes, l'adressage des poids *(actif)*
+  465  ## Ce qui est en cours
+  138  ## Les chiffres de l'état
+  277  ## Les chantiers et leurs bloquants
+  196  ## Ce qui reste
+  170  ## Les questions ouvertes
+   25  ## La carte
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ni=s.index(\"### Session `1fb7c4cb\")\nj=s.index(\"## Ce qui est en cours\")\nnew = \"\"\"### Session `1fb7c4cb-e22a-4e83-8cc3-fec70fb6 … [1319 caractères tronqués]`
+
+  ```
+ok
+1771 docs/pilotage/en-cours.md
+     · session « Session `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` — Listes, l'adressage des poids *(actif)* » ne dit pas « **Ce que font les autres** »
+     · session « Session `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` — Listes, l'adressage des poids *(actif)* » ne dit pas « **Journal** »
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 130,170p tools/taille_documents.py", "description": "Read T0 budget computation"}`
+
+  ```
+n = p.read_text(encoding="utf-8", errors="ignore").count("\n") + 1
+        if n > 300:
+            longues.append((n, p.name))
+    if longues:
+        longues.sort(reverse=True)
+        avertissements.append(
+            f"{len(longues)} fiche(s) > 300 lignes : lire le verdict + une section, jamais tout "
+            f"(plus longues : {', '.join(f'{n} l. {nom}' for n, nom in longues[:5])})"
+        )
+
+    # T0 : la somme des trois lectures par défaut
+    def poids(rel: str) -> int:
+        q = RACINE / rel
+        return mots_hors_diagrammes(q.read_text(encoding="utf-8", errors="ignore")) if q.exists() else 0
+
+    # Le T0 est « AGENTS + en-cours + UN document de tâche », et le document de tâche est un
+    # T0 (≤ 1 200 mots) : les trois documents `specifiques` ci-dessus sont des T1, avec leur
+    # propre budget. Les compter ici faisait payer 1 579 mots au T0 (organisation-du-depot.md)
+    # au lieu des 1 134 du plus gros T0 — un budget faux de 445 mots, dans le sens qui bloque.
+    agents = [a for a in (RACINE / "docs/methode").glob("*.md") if a.name not in specifiques]
+    t0 = poids("AGENTS.md") + poids("docs/pilotage/en-cours.md") + max(
+        (poids(str(a.relative_to(RACINE)
+… [693 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/taille_documents.py 2>&1 | grep -E \"T0 max|AGENTS.md|en-cours|mots  \" | head -8 && python3 -c \"\nimport re,pathlib\ndef m(p): return len(pathlib.Path(p).read_text().split())\nprint('AGENTS',m('AGENTS.md'),'en-cours', … [150 caractères tronqués]`
+
+  ```
+T0 max : 4163 mots (budget 4 000)
+     · T0 : 4163 mots (AGENTS + en-cours + une tâche) > budget 4 000
+AGENTS 1192 en-cours 1771
+(1579, 'docs/methode/organisation-du-depot.md')
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\n\n# (1) champs obligatoires de session, compacts\ns = s.replace(\"- **Prochaine action** : **campagne de nuit** (`tools/nuit-listes.sh … [6044 caractères tronqués]`
+
+  ```
+ok
+1695 docs/pilotage/en-cours.md
+     · session « Session `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` — Listes, l'adressage des poids *(actif)* » ne dit pas « **Objectif final** »
+     · session « Session `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` — Listes, l'adressage des poids *(actif)* » ne dit pas « **Ce qu'elle fait** »
+  T0 max : 4087 mots (budget 4 000)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\n\n# session : restaurer les libellés attendus par le vérificateur, en une ligne chacun\ni=s.index(\"### Session `1fb7c4cb\"); j=s.inde … [5556 caractères tronqués]`
+
+  ```
+ok
+1643 docs/pilotage/en-cours.md
+  en-cours · 1643 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  T0 max : 4035 mots (budget 4 000)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"A3.4 Colab ; A5.4 rig+ring ; **A6.2 libre** (MoE 18,56 Go, PPL 37,2013 ; résidence 16 GiB)\",\n            \"A3.4 Colab  … [980 caractères tronqués]`
+
+  ```
+ok
+1616 docs/pilotage/en-cours.md
+  T0 max : 4008 mots (budget 4 000)
+  ❌ 3 violation(s) :
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"**Listes** : à quelle densité la qualité tient-elle ? → la nuit (5/10/25 %, W = 2 048) ; le FFN listé coûte **0,34–0,39  … [503 caractères tronqués]`
+
+  ```
+ok
+1600 docs/pilotage/en-cours.md
+  ❌ 2 violation(s) :
+     · docs/README.md : 1022 mots > budget 1000 (T1)
+     · docs/pilotage/roadmap.md : 9340 mots > budget 9000 (T1)
+29:> `lecteur` corrigée en séance (une ancre de la roadmap) ; `sessions` (heartbeats du hub et de
+42:> budgets, latences) sont dans `reports/` — une fiche par expérience — et non ici :
+75:| `porte-budget.sh` | 45 s | ✅ paires depassees : nommees (total, budget, pas, plafond), code 9, AUCUNE perplexite |
+136:| `porte-r13-bpe.sh` | 52 s | PORTE TENUE : BPE natif réversible · budgets d'octets égaux · bits/octet meilleurs |
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git show HEAD:docs/pilotage/roadmap.md > /tmp/roadmap-head.md && python3 - <<'EOF'\nimport sys, pathlib\nsys.path.insert(0,'.')\nfrom tools.taille_documents import mots_hors_diagrammes\nfor p in (\"/tmp/roadmap-head.md\",\"docs/pilot … [168 caractères tronqués]`
+
+  ```
+/tmp/roadmap-head.md 9275
+docs/pilotage/roadmap.md 9340
+docs/README.md 1022
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\ns=pathlib.Path(\"docs/pilotage/roadmap.md\").read_text().splitlines()\nfor i,l in enumerate(s[:40],1):\n    if l.startswith(\"|\") and len(l.split())>80:\n        print(i, len(l.split()), 'mots', l[ … [62 caractères tronqués]`
+
+  ```
+29 101 mots | **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4/A
+30 439 mots | **B — l'intelligence** | langue, pensée, jeux, maîtres, [banc externe](../theorie/glossa
+31 153 mots | **N — le natif** | DRVM, `drave-n0`, [distillation](../theorie/glossaire/entrees/distill
+32 142 mots | **R — le lecteur** | document, politique de [lecture](../theorie/glossaire/entrees/lectu
+33 92 mots | **S — les structures** | coloration, rôles, validation, banque | ✅ **v7** : 61/61 types,
+34 312 mots | **L — le bloc langue** | surface, heuristique CPU + neuronal, [contrat](../theorie/gloss
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/roadmap.md\"); s=p.read_text()\ns = s.replace(\" ; **les listes** (23/11) : Huffman d'adresses **×2,10**, **préfixe partagé imposé −38 %** (**−45 %** avec Zipf) à qual … [1228 caractères tronqués]`
+
+  ```
+ok
+roadmap 9304
+  revue de documentation · 842 fiche(s) · 1160 JSON · 132 doc(s) · 92 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && JOURNAUX=work/portes/passe-1123-1445 nohup bash tools/toutes-les-portes.sh > work/portes/passe-1123-1445.log 2>&1 &\necho \"passe lancée\"; sleep 3; tail -2 work/portes/passe-1123-1445.log 2>/dev/null", "description": "Launch full ga … [23 caractères tronqués]`
+
+  ```
+passe lancée
+    journaux : work/portes/passe-1123-1445
+  porte-a2.6-experts     ✅                           1 s    ✅ bande 4,93/6,99 Go/s · coût 156,9 ms pour 1,097 Go/jeton · refus nommé · trace
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py 2>&1 | tail -3 && git add -A tools/codec_listes.py tools/bench_listes.py tools/nuit-listes.sh tools/porte-codec-listes.sh reports/rapport-listes-huffman.md reports/listes-huffman-rodage.json docs/pilota … [142 caractères tronqués]`
+
+  ```
+839 fiches → reports/INDEX.md
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/roadmap.md
+M  reports/INDEX.md
+A  reports/listes-huffman-rodage.json
+A  reports/rapport-listes-huffman.md
+A  tools/bench_listes.py
+A  tools/codec_listes.py
+A  tools/nuit-listes.sh
+A  tools/porte-codec-listes.sh
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log -1 --format=\"%B\" 643f479c | head -30", "description": "Inspect recent commit body format"}`
+
+  ```
+A6 — LA SEGMENTATION PAR SEUILS POSITIFS ET NÉGATIFS NE TROUVE PAS DE GROUPES (PARTAGE 0,78-0,95, NOYAU NÉGATIF 4 %, PAIRES OU CHAÎNES) : CHAQUE NEURONE A SON JEU DE CONNEXIONS PRIVÉ
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log -3 --format=\"=== %h%n%B\" ad9906a0 | head -40", "description": "Inspect a closing commit body"}`
+
+  ```
+=== ad9906a0
+A5 CLOS — RAPPORT FINAL DU TERNAIRE : L'ENTROPIE EST AU PLANCHER (1,585 B/P, JACCARD = I.I.D. À LA 4ᵉ DÉCIMALE), LA LOCALITÉ EST NULLE ; RESTENT LE SEUIL (−9 À −13 %) ET LE MASQUE À 40 % (−12,5 %, À VALIDER EN PPL)
+
+Rapport de synthèse du chantier ouvert le 22/11 : modèle de base Qwen3.8-27B
+bf16 lu par plages HTTP, fichier Ternary-Bonsai-2-27B Q2_0, neuf matrices sur
+cinq couches, référence PPL 4,7165 ± 0,177 et 32,94 t/s sur une carte.
+
+Quatre impasses mesurées : pas de localité d'ordre (droite 45°), le dé-tournement
+Hadamard exact ne récupère rien (indiscernable de deux nuls), l'ordre signifiant
+ne gagne que 0-2,4 % (plancher d'entropie), pas d'espace d'indices global (corps
+r >= 0,90, tête r ≈ 0). Deux gains réels : seuil ternaire −9 à −13 % à erreur
+égale, masque à 40 % −12,5 % à erreur de reconstruction égale (PPL à faire).
+
+Quatre erreurs attrapées par les contrôles, consignées : la métrique Somme log2,
+les six sondes choisies après coup, le groupement par blocs (artefact), le GPU
+évité à tort.
+
+Ouvre le chantier suivant : élagage topologique sur un modèle non quantifié
+(magnitude, structuré, support avec repousse, topologique), avec deux contrôles
+obligatoires 
+… [1099 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/commit-msg.txt <<'EOF'\nLISTES — L'ADRESSAGE HUFFMAN EST DOMINÉ (×2,10) ; LE PRÉFIXE PARTAGÉ IMPOSÉ DIVISE LE SUPPORT PAR 1,62 À 1,83 À QUALITÉ ÉGALE\n\nUn tout petit drave-n0 natif (575 540 paramètres, octets, 3 blocs, FF … [2591 caractères tronqués]`

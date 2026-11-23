@@ -7,15 +7,15 @@
 | Identifiant | `a9775987-49a7-4c03-82b1-375e8f0c5e03` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:31 |
-| Durée | 27.8 h |
-| Tours | 14 |
-| Messages | 300 |
-| Appels d'outils | 352 |
+| Durée | 28.5 h |
+| Tours | 17 |
+| Messages | 326 |
+| Appels d'outils | 371 |
 | Fichiers touchés | 19 |
-| Commandes | 277 |
+| Commandes | 295 |
 | Sous-agents | 0 |
 | Commits | 7 |
-| Compactages de contexte | 0 |
+| Compactages de contexte | 1 |
 
 ## 1. Ce qui a été demandé
 
@@ -46,6 +46,12 @@
 **Tour 13** — ding!
 
 **Tour 14** — go
+
+**Tour 15** — le serveur 127.0.0.1:8000 est-il compatible aux agents? comment l'utiliser dans copilot
+
+**Tour 16** — oui
+
+**Tour 17** — This is an automatically generated checkpoint condensing an earlier span of the conversation to free up context. Treat the captured context as established background and build on it without restating it. Continue the task directly from the messages that follow, without acknowledging this checkpoint.  <compacted-summary> ## Primary Request and Intent - Original: "étudie toutes les sessions de ce wo … [13093 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -672,7 +678,7 @@ dsh headless --patch tools/agent-local/cordis.local.yml "Lis README.md et dis-mo
 
 ### Tour 14 — go
 
-*23 appels d'outils.* Actions notables :
+*25 appels d'outils.* Actions notables :
 
 - bash — Read GPU guard script and systemd units
 - read
@@ -688,11 +694,242 @@ dsh headless --patch tools/agent-local/cordis.local.yml "Lis README.md et dis-mo
 - bash — Add stop mode and version allowlist
 - bash — Amend AGENTS rule 11 and trim to budget
 - bash — Show the two budget violations
-- … et 8 autres
+- … et 10 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit d'état
+⏵ Bilan : la politique de l'agent local est en place et testée
+
+**La règle 11 est amendée, le garde-fou est allowlisté, et le test a tranché.**
+
+\## Ce qui a changé
+
+- **`AGENTS.md` règle 11** : « GPU : Drave d'abord, l'agent local en priorité basse » — un `llama.cpp` **désigné** peut servir l'agent ; un run lourd le **préempte** (`serve.sh stop`) ; les **professeurs restent à l'API**. Le budget AGENTS tient (1 192/1 200).
+- **`ressources.md`** : la section GPU/agent local/professeurs, l'allowlist, la porte de qualité.
+- **`plans-tarif.md`** : les **trois usages** — agent local (GPU, kWh), agent DSH (API), professeur (API) — et la fenêtre de chacun.
+- **`tools/agent-local/`** : `serve.sh` gagne `stop` (préemption manuelle), l'allowlist est versionnée (`gpu-guard.allow`).
+
+\## Le garde-fou, testé
+
+`hauru-gpu-guard` lit `~/.config/drave/gpu-guard.allow` : le serveur désigné (port 8000 + qwen3-30b-a3b / bonsai-27b / gpt-oss-120b) est **laissé**, les autres sont **tués** (SIGINT puis SIGKILL).
+
+| processus | port | verdict |
+|---|---|---|
+| Qwen3-30B principal | 8000 | **laissé** |
+| Qwen3-0.6B de contrôle | 8001 | **tué** |
+
+Testé en dry-run puis en réel ; le **timer est réactivé** (`active`), et le serveur principal est toujours **healthy** (10,7 Go par GPU).
+
+\## Le profil `local` persistant
+
+`~/.dsh/profiles/local` (copie de `dsh-tui` + l'overlay) : agent principal **local**, sous-agent **`deepseek-flash`** ; les deux entrées de sélection de sous-agent (TUI et générique) sont alignées sur qwen3/gpt-oss/deepseek. Validation : `dsh local --dump-config` montre `provider: hauru-local`, `model: qwen3-30b-a3b`.
+
+\## Commits
+
+- `c50c719e` — la politique (règle 11, docs, garde-fou, profil, fiche mise à jour).
+- `c1618277` — heartbeat à 13 h 20 + la politique dans le plan.
+
+Arbre propre ; sessions, état, journal, revue, fraîcheur, audit : **verts**.
+
+\## Deux rouges qui ne sont pas de moi
+
+`python3 tools/taille_documents.py` signale :
+
+- `docs/README.md` : **1 022** mots > 1 000 ;
+- `docs/pilotage/roadmap.md` : **9 275** mots > 9 000.
+
+Ce sont des ajouts **A6/théorie de l'autre session**, commités, que je n'ai pas touchés pour ne pas écraser son travail. La revue de documentation passe (elle ne vérifie pas ces budgets), mais la **passe de portes les verra**. Ils sont à resserrer — les fiches portent déjà le détail.
+
+\## Où on en est
+
+Le serveur local tourne sur `127.0.0.1:8000`, le garde-fou est actif, et `dsh local` lance la TUI avec l'agent local. La suite, dans l'état
+… [172 caractères tronqués]
+
+### Tour 15 — le serveur 127.0.0.1:8000 est-il compatible aux agents? comment l'utiliser dans copilot
+
+*7 appels d'outils.* Actions notables :
+
+- bash — Check Copilot/VS Code installation and network
+- bash — Test models, tool call and Responses API
+- bash — Read Copilot local-model extensions configs
+- bash — Check Copilot CLI and Continue config
+- bash — Read Copilot LLM gateway README and commands
+- bash — Read gateway readme and defaults
+- bash — Read gateway setup steps and picker
+
+**Synthèse produite :**
+
+⏵ Réponse : compatible agents, et deux chemins Copilot (BYOK natif ou la passerelle déjà installée)
+
+**Oui, le serveur est compatible agents** — et je l'ai vérifié à l'instant :
+
+- `/v1/models` → `qwen3-30b-a3b` ;
+- `/v1/chat/completions` avec `tools` → `finish_reason: "tool_calls"` et `get_weather({"city":"Montréal"})` correct ;
+- `/v1/responses` → **200** ;
+- streaming et appels d'outils OpenAI ; DSH tourne dessus (5/5 au banc), et 4 slots sont ouverts.
+
+Les limites à connaître : **32 k de contexte** (`-c 32768`), **texte seulement**, 4 requêtes simultanées, 10,7 Go par GPU.
+
+\## Dans Copilot (VS Code 1.144)
+
+Deux chemins ; les deux extensions sont **déjà installées** chez toi.
+
+\### 1. La passerelle installée (`github-copilot-llm-gateway`)
+
+Son `serverUrl` par défaut est **déjà** `http://localhost:8000` — c'est exactement le serveur. Il ne reste qu'à préciser le contexte et à rafraîchir :
+
+```jsonc
+{
+  "github.copilot.llm-gateway.serverUrl": "http://localhost:8000",
+  "github.copilot.llm-gateway.modelContextWindows": { "qwen3-30b-a3b": 32768 },
+  "github.copilot.llm-gateway.defaultMaxOutputTokens": 4096,
+  "github.copilot.llm-gateway.enableToolCalling": true,
+  "github.copilot.llm-gateway.parallelToolCalling": false,
+  "github.copilot.llm-gateway.agentTemperature": 0.2,
+  "github.copilot.llm-gateway.requestTimeout": 600000,
+  "github.copilot.llm-gateway.enableImageInput": false
+}
+```
+
+Puis, dans la palette : **« Configure Server »** (URL `http://localhost:8000`, clé vide — le serveur n'en demande pas), **« Test Server Connection »**, **« Refresh Models »**. Le modèle apparaît dans le sélecteur de Copilot Chat ; choisis `qwen3-30b-a3b`, mode **Agent**. La passerelle répare en plus les appels d'outils tronqués, route les blocs `<think>` et **détecte le contexte** (`meta.n_ctx`) ; l'override `modelContextWindows` évite qu'elle prenne les 262 144 par défaut.
+
+\### 2. Le BYOK natif de VS Code (≥ 1.122)
+
+Palette → **« Chat: Manage Language Models »** → **Custom Endpoint** :
+
+- URL : `http://127.0.0.1:8000/v1`
+- clé : n'importe quoi (`hauru-local`)
+- modèle : `qwen3-30b-a3b`
+- contexte : **32768**, sortie 4096, tool calling activé.
+
+C'est le chemin le plus simple pour un modèle bien élevé ; la passerelle est le filet de sécurité.
+
+\### 3. Continue (déjà installé)
+
+Ton `~/.continue/config.yaml` pointe déjà `http://localhost:8000/v1` avec l'ancien Codestral ; remplace le modèle :
+
+```yaml
+- name: Qwen3 30B local
+  provider: llama.cpp
+  model: qwen3-30b-a3b
+  apiBase
+… [1099 caractères tronqués]
+
+### Tour 16 — oui
+
+*5 appels d'outils.* Actions notables :
+
+- read
+- bash — Check code CLI, VS Code process, model metadata
+- bash — Find the gateway context-window setting key
+- bash — Write gateway settings and validate JSON
+- bash — Run server-side gateway connection tests
+
+**Synthèse produite :**
+
+⏵ C'est écrit et testé
+
+\## Réglages écrits
+
+`~/.config/Code/User/settings.json` (sauvegarde : `settings.json.bak-20261123`, JSON valide) :
+
+```jsonc
+"github.copilot.llm-gateway.serverUrl": "http://127.0.0.1:8000",
+"github.copilot.llm-gateway.modelContextWindows": { "qwen3-30b-a3b": 32768 },
+"github.copilot.llm-gateway.defaultMaxTokens": 32768,
+"github.copilot.llm-gateway.defaultMaxOutputTokens": 4096,
+"github.copilot.llm-gateway.enableToolCalling": true,
+"github.copilot.llm-gateway.parallelToolCalling": false,
+"github.copilot.llm-gateway.agentTemperature": 0.2,
+"github.copilot.llm-gateway.requestTimeout": 600000,
+"github.copilot.llm-gateway.enableImageInput": false
+```
+
+J'ai mis `127.0.0.1` et non `localhost` (le serveur n'écoute qu'en IPv4) ; le contexte est épinglé à 32 k, le serveur le confirme.
+
+\## Test « Test Server Connection », côté serveur
+
+Je ne peux pas déclencher une commande VS Code depuis le shell ; j'ai donc exécuté **les mêmes appels** que la passerelle :
+
+| test | résultat |
+|---|---|
+| `/v1/models` | `qwen3-30b-a3b`, `n_ctx=32768`, `n_ctx_train=262144` |
+| `/v1/chat/completions` | `"OK"`, 16 tokens |
+| outils | `tool_calls : get_weather({"city":"Montréal"})` |
+| streaming | SSE `data:` avec `Bonjour` |
+| `/props` | `n_ctx=32768`, `total_slots=4` |
+
+Tout est **vert** : la connexion de la passerelle passera.
+
+\## Le clic qui reste, dans VS Code
+
+1. `Ctrl+Shift+P` → **« GitHub Copilot LLM Gateway: Test Server Connection »** (confirme dans la barre d'état) ;
+2. **« Refresh Models »** ;
+3. dans le sélecteur de Copilot Chat, choisis **`qwen3-30b-a3b`**, puis le mode **Agent**.
+
+Si la clé est demandée : **« Configure Server »** avec n'importe quoi (`hauru-local`) — le serveur n'a pas d'authentification. La passerelle détecte aussi le contexte via `meta.n_ctx` ; l'override est une ceinture.
+
+\## Les alternatives
+
+- **BYOK natif** (VS Code ≥ 1.122) : `Chat: Manage Language Models` → **Custom Endpoint** → URL `http://127.0.0.1:8000/v1`, clé libre, modèle `qwen3-30b-a3b`, contexte 32768, outils.
+- **Continue** : ton `~/.continue/config.yaml` pointe déjà `http://localhost:8000/v1` ; l'entrée s'appelle encore `Codestral 22B` et ce fichier n'existe plus — remplace `model: codestral-22b` par `model: qwen3-30b-a3b` (rôles `chat`/`edit`/`apply`).
+- **Copilot CLI** : `/usr/bin/copilot` n'est qu'un stub et le CLI ne prend pas d'endpoint local ; pour le terminal, c'est DSH (`dsh local`) ou `aider`/`opencode`.
+
+\## À savoir
+
+- **32 k de contexte** : le gateway fa
+… [611 caractères tronqués]
+
+### Tour 17 — This is an automatically generated checkpoint condensing an earlier span of the conversation to free up context. Treat t … [13373 caractères tronqués]
+
+*5 appels d'outils.* Actions notables :
+
+- bash — Check DSH portability, server options, firewall and LAN peers
+- bash — Locate dsh CLI and TUI package
+- bash — Inspect DSH CLI and TUI package platform fields
+- bash — Check TUI license, bash tool and DSH CLI help
+- bash — Confirm pwsh and bash tool platform support
+
+**Synthèse produite :**
+
+⏵ Réponse : oui, et le TUI est déjà un paquet MIT forkable ; Windows natif est supporté via `pwsh`
+
+**Oui — et c'est plus simple que prévu.** Le TUI que tu utilises n'est pas dans le cœur DSH : c'est un paquet **séparé, MIT** — `@deepseek-harness-tui/dsh-tui` 0.14.0, dépôt [`ccch1mneyyy/dsh-TUI`](https://github.com/ccch1mneyyy/dsh-TUI). C'est du **Node/Ink**, sans restriction d'OS (`engines: node ^22.19 || >=24`), et le DSH de base fournit un outil **`pwsh`** (le jumeau PowerShell de `bash`) : **Windows natif est supporté**, pas seulement WSL.
+
+\## L'architecture
+
+```
+Windows : dsh-tui (Node) ──HTTP──> Hauru : llama-server 192.168.1.101:8000/v1
+          outils pwsh/fs/git                 modèle qwen3-30b-a3b (GPU)
+```
+
+Le TUI, les fichiers et les outils tournent **sur Windows** ; le modèle et le GPU restent **sur Hauru**. Les outils `fs`, `fs-search`, `pwsh` sont cross-platform ; `bash` n'est nécessaire que si tu veux Git Bash/WSL.
+
+\## Côté Hauru (le vrai prérequis)
+
+Le serveur n'écoute que `127.0.0.1` : Windows ne peut pas le joindre. Il faut :
+
+1. **`serve.sh`** : ajouter `HOST`/`KEY` → `--host 0.0.0.0 --api-key hauru-local` (le profil DSH envoie déjà `Authorization: Bearer hauru-local`).
+2. **Firewall LAN** : `sudo ufw allow from 192.168.1.0/24 to any port 8000 proto tcp` (le `sudo -n` demande ton mot de passe ; je ne peux pas le faire seul).
+3. **Test** : `curl -H 'Authorization: Bearer hauru-local' http://192.168.1.101:8000/v1/models` ; le garde-fou reste inchangé (port 8000 + modèle désigné).
+
+C'est ~30 min, et ça profite aussi à ton VS Code Windows.
+
+\## Côté Windows
+
+**Natif (recommandé si PowerShell 7 est là)** :
+
+- Node **22.19+** ; `npm i -g @deepseek-ai/dsh` ;
+- profil `%USERPROFILE%\.dsh\profiles\local-win` : copie du profil `dsh-tui` (`package.json` + `cordis.yml` + ton patch) avec l'URL `http://192.168.1.101:8000/v1`, la clé, le modèle, le contexte 32768 ;
+- `dsh plugin --profile local-win install` puis `dsh local-win` ;
+- le `pwsh` tool (PowerShell 7) ; le `bash` désactivé dans le patch pour ne pas tenter Git Bash ;
+- un launcher `dsh-local.ps1` qui teste `/v1/models` puis lance le TUI ;
+- Windows Terminal pour l'Ink/ANSI.
+
+**WSL2 (le filet)** : Ubuntu + Node + DSH + le même profil ; le TUI dans Windows Terminal ; les outils Linux (`bash`, `rg`) ; le workspace dans WSL (`/mnt/c/...` ou un clone). C'est la voie la plus proche de ce que tu as sur Hauru.
+
+**Copilot/Continue Windows** : mêmes clés que sur Hauru, mais dans `%APPDATA%\Code\User\se
+… [2075 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -762,7 +999,7 @@ dsh headless --patch tools/agent-local/cordis.local.yml "Lis README.md et dis-mo
 - **T1** Inspect en-cours format without long session
 - **T1** Read results protocol
 - **T1** Read continuity intro and filing rules
-- … et 237 autres
+- … et 255 autres
 
 ## 4. Mesures et résultats marquants
 

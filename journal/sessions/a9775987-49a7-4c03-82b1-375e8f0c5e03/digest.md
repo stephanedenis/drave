@@ -8101,3 +8101,1225 @@ started background job bash-277
 ⏵ Attente du commit d'état
 
 - **job_output** `{"job_id": "bash-277", "timeout_ms": 900000, "wait": true}`
+
+  ```
+heartbeat/plan ok
+[s/v7 c1618277] ÉTAT — HEARTBEAT À 13 H 20 ; LA POLITIQUE EST COMMITÉE (RÈGLE 11, GARDE-FOU ALLOWLISTÉ, PROFIL local), LA PRÉEMPTION EST serve.sh stop
+ 16 files changed, 909 insertions(+), 29 deletions(-)
+ create mode 100644 journal/2026-11-23/moteur.md
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôles finaux de la politique
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --porcelain | wc -l; git log --oneline -2; python3 tools/sessions.py --check --strict; python3 tools/verifie_en_cours.py; python3 tools/verifie_etat_a_jour.py --head; python3 tools/revue_documentation.py 2>&1 | tail -2", " … [53 caractères tronqués]`
+
+  ```
+0
+c1618277 ÉTAT — HEARTBEAT À 13 H 20 ; LA POLITIQUE EST COMMITÉE (RÈGLE 11, GARDE-FOU ALLOWLISTÉ, PROFIL local), LA PRÉEMPTION EST serve.sh stop
+c50c719e RÈGLE 11 — L'AGENT LOCAL ENTRE DANS LA POLITIQUE : GPU0 EN PRIORITÉ BASSE, PRÉEMPTION (serve.sh stop), ALLOWLIST DU GARDE-FOU TESTÉE (PRINCIPAL LAISSÉ, SECOND TUÉ) ; PROFESSEURS À L'API, PROFIL local PERSISTANT
+  ✅ plans cohérents
+  en-cours · 1581 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  état · dernier fait c50c719e · dernier état c1618277
+  ✅ aucun fait commité après le dernier état
+  revue de documentation · 841 fiche(s) · 1159 JSON · 132 doc(s) · 91 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/audit_sessions.py --verifier | tail -1; python3 tools/verifie_journal.py 2>&1 | tail -1; echo \"=== serveur/garde\"; curl -s -m 2 http://127.0.0.1:8000/health; echo; systemctl --user is-active hauru-gpu-guard.timer; pyt … [118 caractères tronqués]`
+
+  ```
+✅ chaque mandat ouvert est dans en-cours ; chaque session d'en-cours a un plan
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+=== serveur/garde
+{"status":"ok"}
+active
+  ❌ 2 violation(s) :
+     · docs/README.md : 1022 mots > budget 1000 (T1)
+     · docs/pilotage/roadmap.md : 9275 mots > budget 9000 (T1)
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan : la politique de l'agent local est en place et testée
+
+**La règle 11 est amendée, le garde-fou est allowlisté, et le test a tranché.**
+
+## Ce qui a changé
+
+- **`AGENTS.md` règle 11** : « GPU : Drave d'abord, l'agent local en priorité basse » — un `llama.cpp` **désigné** peut servir l'agent ; un run lourd le **préempte** (`serve.sh stop`) ; les **professeurs restent à l'API**. Le budget AGENTS tient (1 192/1 200).
+- **`ressources.md`** : la section GPU/agent local/professeurs, l'allowlist, la porte de qualité.
+- **`plans-tarif.md`** : les **trois usages** — agent local (GPU, kWh), agent DSH (API), professeur (API) — et la fenêtre de chacun.
+- **`tools/agent-local/`** : `serve.sh` gagne `stop` (préemption manuelle), l'allowlist est versionnée (`gpu-guard.allow`).
+
+## Le garde-fou, testé
+
+`hauru-gpu-guard` lit `~/.config/drave/gpu-guard.allow` : le serveur désigné (port 8000 + qwen3-30b-a3b / bonsai-27b / gpt-oss-120b) est **laissé**, les autres sont **tués** (SIGINT puis SIGKILL).
+
+| processus | port | verdict |
+|---|---|---|
+| Qwen3-30B principal | 8000 | **laissé** |
+| Qwen3-0.6B de contrôle | 8001 | **tué** |
+
+Testé en dry-run puis en réel ; le **timer est réactivé** (`active`), et le serveur principal est toujours **healthy** (10,7 Go par GPU).
+
+## Le profil `local` persistant
+
+`~/.dsh/profiles/local` (copie de `dsh-tui` + l'overlay) : agent principal **local**, sous-agent **`deepseek-flash`** ; les deux entrées de sélection de sous-agent (TUI et générique) sont alignées sur qwen3/gpt-oss/deepseek. Validation : `dsh local --dump-config` montre `provider: hauru-local`, `model: qwen3-30b-a3b`.
+
+## Commits
+
+- `c50c719e` — la politique (règle 11, docs, garde-fou, profil, fiche mise à jour).
+- `c1618277` — heartbeat à 13 h 20 + la politique dans le plan.
+
+Arbre propre ; sessions, état, journal, revue, fraîcheur, audit : **verts**.
+
+## Deux rouges qui ne sont pas de moi
+
+`python3 tools/taille_documents.py` signale :
+
+- `docs/README.md` : **1 022** mots > 1 000 ;
+- `docs/pilotage/roadmap.md` : **9 275** mots > 9 000.
+
+Ce sont des ajouts **A6/théorie de l'autre session**, commités, que je n'ai pas touchés pour ne pas écraser son travail. La revue de documentation passe (elle ne vérifie pas ces budgets), mais la **passe de portes les verra**. Ils sont à resserrer — les fiches portent déjà le détail.
+
+## Où on en est
+
+Le serveur local tourne sur `127.0.0.1:8000`, le garde-fou est actif, et `dsh local` lance la TUI avec l'agent local. La suite, dans l'état : **session longue** (compaction à 32 k), **routeur frontière** (forcer `deepseek-flash` pour les tâches dures), **préemption automatique** (claim GPU → arrêt du serveur).
+
+
+## Tour 15
+
+### 👤 Utilisateur
+
+le serveur 127.0.0.1:8000 est-il compatible aux agents? comment l'utiliser dans copilot
+
+### 🤖 Assistant
+
+⏵ Je vérifie l'installation Copilot/VS Code et l'endpoint pour donner les bons réglages
+
+- **bash** `{"command": "which code copilot gh 2>/dev/null; code --version 2>/dev/null | head -2; echo \"=== extensions\"; ls ~/.vscode/extensions 2>/dev/null | grep -iE \"copilot|continue|cline|roo\" | head -10; echo \"=== settings\"; grep -rIn \"customOAIModels\\|copilot\\|openai\" ~/.config/Code/User/setting … [224 caractères tronqués]`
+
+  ```
+/usr/bin/code
+/usr/bin/copilot
+/usr/bin/gh
+1.144.0
+2c33b50b16c472efe58357d1d2a8a5414bc23fbf
+=== extensions
+andrewbutson.github-copilot-llm-gateway-1.7.1
+andrewbutson.github-copilot-llm-gateway-1.8.0
+continue.continue-2.0.0-linux-x64
+danlambiase.lmstudio-copilot-provider-1.30.7
+denizhandaklr.copilot-vscode-deepseek-0.5.1
+ms-azuretools.vscode-azure-github-copilot-1.0.209-linux-x64
+ms-copilotstudio.vscode-copilotstudio-1.6.68-linux-x64
+ms-daw-tca.ado-productivity-copilot-1.8.10
+ms-vscode.vscode-copilot-data-analysis-0.2.2
+ms-vscode.vscode-copilot-vision-0.1.2
+=== settings
+4:  "gitlens.ai.vscode.model": "copilot:gpt-4.1",
+17:  "github.copilot.nextEditSuggestions.enabled": true,
+18:  "chat.planAgent.defaultModel": "Claude Opus 4.7 (copilot)",
+30:  "github.copilot.chat.agentDebugLog.enabled": true,
+36:        "copilot/auto",
+37:        "copilotcli/claude-sonnet-4.6"
+43:  "github.copilot.chat.agentDebugLog.fileLogging.enabled": true,
+45:  "github.copilot.chat.githubMcpServer.enabled": true,
+=== gh copilot
+=== ip
+192.168.1.101 192.168.1.155 192.168.122.1 172.17.0.1
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"=== models\"; curl -s -m 3 http://127.0.0.1:8000/v1/models | head -c 300; echo; echo \"=== chat tool\"; curl -s -m 20 http://127.0.0.1:8000/v1/chat/completions -H 'Content-Type: application/json' -d '{\"model\":\"qwen3-30b-a3b … [598 caractères tronqués]`
+
+  ```
+=== models
+{"models":[{"name":"qwen3-30b-a3b","model":"qwen3-30b-a3b","modified_at":"","size":"","digest":"","type":"model","description":"","tags":[""],"capabilities":["completion"],"parameters":"","details":{"parent_model":"","format":"gguf","family":"","families":[""],"parameter_size":"","quantization_level
+=== chat tool
+{"choices":[{"finish_reason":"tool_calls","index":0,"message":{"role":"assistant","content":"","tool_calls":[{"type":"function","function":{"name":"get_weather","arguments":"{\"city\": \"Montréal\"}"},"id":"9gsDDYnij9tG2GyZTucBdFwSECUNkALl"}]}}],"created":1795458490,"model":"qwen3-30b-a3b","system_fingerprint":"b11017-aca5f933b-dirty","object":"chat.completion","usage":{"completion_tokens":21,"prompt_tokens":146,"total_tokens":167,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_d
+=== responses api
+200
+  ```
+
+### 🤖 Assistant
+
+⏵ L'environnement a déjà des passerelles Copilot : je lis leurs réglages et le CLI.
+
+- **bash** `{"command": "cd ~/.vscode/extensions && for d in andrewbutson.github-copilot-llm-gateway-1.8.0 danlambiase.lmstudio-copilot-provider-1.30.7 denizhandaklr.copilot-vscode-deepseek-0.5.1; do echo \"================ $d\"; head -25 \"$d/README.md\" 2>/dev/null; echo \"--- config keys\"; python3 -c \"\nim … [403 caractères tronqués]`
+
+  ```
+================ andrewbutson.github-copilot-llm-gateway-1.8.0
+--- config keys
+github.copilot.llm-gateway.serverUrl — Inference server URL (OpenAI API compatible endpoint)
+github.copilot.llm-gateway.apiKey — Deprecated. Use the 'Configure Server' command to store the API key in VS Code's secret st
+github.copilot.llm-gateway.requestTimeout — Request timeout in milliseconds
+github.copilot.llm-gateway.defaultMaxTokens — 
+github.copilot.llm-gateway.defaultMaxOutputTokens — Fallback maximum output tokens when the server does not report max_output_tokens. Thinking
+github.copilot.llm-gateway.enableImageInput — Enable image input capability for models that support multimodal requests
+github.copilot.llm-gateway.enableToolCalling — Enable tool calling capability for models
+github.copilot.llm-gateway.parallelToolCalling — Allow model to call multiple tools in parallel (disable if model has issues with parallel 
+github.copilot.llm-gateway.agentTemperature — Fallback temperature for agent/tool calling mode (lower = more consistent tool call format
+github.copilot.llm-gateway.verboseLogging — When enabled, the full chat request body (including messages and tool args) is written to 
+github.copilot
+… [2472 caractères tronqués]
+  ```
+
+- **bash** `{"command": "copilot --version 2>&1 | head -3; echo \"=== help\"; copilot --help 2>&1 | head -40; echo \"=== continue\"; ls ~/.continue 2>/dev/null; head -40 ~/.continue/config.yaml 2>/dev/null; head -40 ~/.continue/config.json 2>/dev/null", "description": "Check Copilot CLI and Continue config"}`
+
+  ```
+GitHub Copilot CLI was not found. Run copilot in a terminal to install it, or see https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli
+=== help
+GitHub Copilot CLI was not found. Run copilot in a terminal to install it, or see https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli
+=== continue
+config.json
+config.ts
+config.yaml
+config.yaml.bak-20260813-102509
+dev_data
+index
+package.json
+sessions
+tsconfig.json
+types
+name: Main Config
+version: 1.0.0
+schema: v1
+env:
+  DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY}
+  TAVILY_API_KEY: ${TAVILY_API_KEY}
+models:
+  - name: Codestral 22B (llama.cpp CUDA custom)
+    provider: llama.cpp
+    model: codestral-22b
+    apiBase: http://localhost:8000/v1
+    roles:
+      - chat
+      - autocomplete
+  - name: DeepSeek Chat (Cloud, secours)
+    provider: deepseek
+    model: deepseek-chat
+    apiKey: ${DEEPSEEK_API_KEY}
+    contextLength: 128000
+    roles:
+      - chat
+  - name: Nomic Embed (Ollama, indexation @codebase)
+    provider: ollama
+    model: nomic-embed-text:latest
+    roles:
+      - embed
+context:
+  - provider: codebase
+  - provider: diff
+  - provider: terminal
+  - provide
+… [1137 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ La passerelle Copilot installée (`github-copilot-llm-gateway`) est exactement l'outil : je lis ses commandes et son README.
+
+- **bash** `{"command": "cd ~/.vscode/extensions/andrewbutson.github-copilot-llm-gateway-1.8.0 && ls; echo \"=== README\"; sed -n 1,80p README.md 2>/dev/null; echo \"=== commandes\"; python3 -c \"\nimport json\np=json.load(open('package.json'))\nfor c in p.get('contributes',{}).get('commands',[]): print(c.get(' … [110 caractères tronqués]`
+
+  ```
+assets
+LICENSE.txt
+out
+package.json
+readme.md
+=== README
+=== commandes
+github.copilot.llm-gateway.manage — Configure Server
+github.copilot.llm-gateway.testConnection — Test Server Connection
+github.copilot.llm-gateway.refreshModels — Refresh Models
+github.copilot.llm-gateway.editCustomHeaders — Edit Custom Headers
+github.copilot.llm-gateway.showOutput — Show Output Log
+github.copilot.llm-gateway.setThinkingEffort — Set Thinking Effort
+github.copilot.llm-gateway.showStatusMenu — Show Status Menu
+  ```
+
+- **bash** `{"command": "cd ~/.vscode/extensions/andrewbutson.github-copilot-llm-gateway-1.8.0 && sed -n 1,120p readme.md 2>/dev/null | head -100; echo \"=== defaults\"; python3 -c \"\nimport json\np=json.load(open('package.json'))\nfor k,v in (p.get('contributes',{}).get('configuration',{}).get('properties') o … [438 caractères tronqués]`
+
+  ```
+# GitHub Copilot LLM Gateway
+
+![Visual Studio Marketplace Version](https://vsmarketplacebadges.dev/version-short/AndrewButson.github-copilot-llm-gateway.svg)
+![Visual Studio Marketplace Installs](https://vsmarketplacebadges.dev/installs-short/AndrewButson.github-copilot-llm-gateway.svg)
+![Visual Studio Marketplace Trending](https://vsmarketplacebadges.dev/trending-weekly/AndrewButson.github-copilot-llm-gateway.svg)
+![Visual Studio Marketplace Rating](https://vsmarketplacebadges.dev/rating-star/AndrewButson.github-copilot-llm-gateway.svg)
+[![GitHub issues](https://img.shields.io/github/issues/arbs-io/github-copilot-llm-gateway.svg)](https://github.com/arbs-io/github-copilot-llm-gateway/issues)
+
+![.github/workflows/codeql-analysis](https://github.com/arbs-io/github-copilot-llm-gateway/actions/workflows/codeql-analysis.yml/badge.svg)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=arbs-io_github-copilot-llm-gateway&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=arbs-io_github-copilot-llm-gateway)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=arbs-io_github-copilot-llm-gateway&metric=security_rating)](h
+… [8476 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lis la suite du README (réglage, picker, dépannage) pour donner les étapes exactes.
+
+- **bash** `{"command": "cd ~/.vscode/extensions/andrewbutson.github-copilot-llm-gateway-1.8.0 && sed -n 120,230p readme.md", "description": "Read gateway setup steps and picker"}`
+
+  ```
+5. Enable the models you want to use from your inference server
+
+![Selecting Qwen3-8B from the model list](https://github.com/arbs-io/github-copilot-llm-gateway/raw/HEAD/assets/screenshot-use-qwen3.png)
+
+### Step 5: Start Chatting
+
+Your self-hosted models now appear alongside the default Copilot models. Select one and start coding with AI assistance!
+
+![Copilot Chat using Qwen3-8B with full agentic capabilities](https://github.com/arbs-io/github-copilot-llm-gateway/raw/HEAD/assets/screenshot-chat.png)
+
+The model integrates seamlessly with Copilot's features including:
+- **Agent mode** for autonomous coding tasks
+- **Tool calling** for file operations, terminal commands, and more
+- **Context awareness** with `@workspace` and file references
+
+### Status Bar & Connection Info
+
+A status-bar entry (bottom-right) shows the gateway's connection state at a glance and turns into a live indicator while a request streams. Hover it for a detailed info popup — connection status, the detected models with their context windows and capabilities, running session token totals, the last request, and the active feature toggles. Click it for the **status menu**: the same sections as a Quick Pick, with 
+… [7510 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Réponse : compatible agents, et deux chemins Copilot (BYOK natif ou la passerelle déjà installée)
+
+**Oui, le serveur est compatible agents** — et je l'ai vérifié à l'instant :
+
+- `/v1/models` → `qwen3-30b-a3b` ;
+- `/v1/chat/completions` avec `tools` → `finish_reason: "tool_calls"` et `get_weather({"city":"Montréal"})` correct ;
+- `/v1/responses` → **200** ;
+- streaming et appels d'outils OpenAI ; DSH tourne dessus (5/5 au banc), et 4 slots sont ouverts.
+
+Les limites à connaître : **32 k de contexte** (`-c 32768`), **texte seulement**, 4 requêtes simultanées, 10,7 Go par GPU.
+
+## Dans Copilot (VS Code 1.144)
+
+Deux chemins ; les deux extensions sont **déjà installées** chez toi.
+
+### 1. La passerelle installée (`github-copilot-llm-gateway`)
+
+Son `serverUrl` par défaut est **déjà** `http://localhost:8000` — c'est exactement le serveur. Il ne reste qu'à préciser le contexte et à rafraîchir :
+
+```jsonc
+{
+  "github.copilot.llm-gateway.serverUrl": "http://localhost:8000",
+  "github.copilot.llm-gateway.modelContextWindows": { "qwen3-30b-a3b": 32768 },
+  "github.copilot.llm-gateway.defaultMaxOutputTokens": 4096,
+  "github.copilot.llm-gateway.enableToolCalling": true,
+  "github.copilot.llm-gateway.parallelToolCalling": false,
+  "github.copilot.llm-gateway.agentTemperature": 0.2,
+  "github.copilot.llm-gateway.requestTimeout": 600000,
+  "github.copilot.llm-gateway.enableImageInput": false
+}
+```
+
+Puis, dans la palette : **« Configure Server »** (URL `http://localhost:8000`, clé vide — le serveur n'en demande pas), **« Test Server Connection »**, **« Refresh Models »**. Le modèle apparaît dans le sélecteur de Copilot Chat ; choisis `qwen3-30b-a3b`, mode **Agent**. La passerelle répare en plus les appels d'outils tronqués, route les blocs `<think>` et **détecte le contexte** (`meta.n_ctx`) ; l'override `modelContextWindows` évite qu'elle prenne les 262 144 par défaut.
+
+### 2. Le BYOK natif de VS Code (≥ 1.122)
+
+Palette → **« Chat: Manage Language Models »** → **Custom Endpoint** :
+
+- URL : `http://127.0.0.1:8000/v1`
+- clé : n'importe quoi (`hauru-local`)
+- modèle : `qwen3-30b-a3b`
+- contexte : **32768**, sortie 4096, tool calling activé.
+
+C'est le chemin le plus simple pour un modèle bien élevé ; la passerelle est le filet de sécurité.
+
+### 3. Continue (déjà installé)
+
+Ton `~/.continue/config.yaml` pointe déjà `http://localhost:8000/v1` avec l'ancien Codestral ; remplace le modèle :
+
+```yaml
+- name: Qwen3 30B local
+  provider: llama.cpp
+  model: qwen3-30b-a3b
+  apiBase: http://localhost:8000/v1
+  roles: [chat, edit, apply]
+  defaultCompletionOptions:
+    contextLength: 32768
+```
+
+## Ce qui ne marchera pas
+
+- **Copilot CLI** : `/usr/bin/copilot` n'est qu'un stub (« not found ») et le CLI GitHub ne prend pas d'endpoint local ; pour le terminal, utilise **DSH** (déjà local) ou `aider`/`opencode` sur la même URL.
+- **VS Code sur une autre machine** : le serveur n'écoute que `127.0.0.1`. Fais un tunnel (`ssh -L 8000:127.0.0.1:8000 hauru`) ou, si VS Code est en Remote-SSH sur Hauru, `127.0.0.1` marche tel quel. Ne le binde pas en `0.0.0.0` sans authentification : la clé `hauru-local` n'est pas une sécurité.
+
+## Le garde-fou
+
+Copilot est un **client** du serveur désigné : le garde-fou l'a laissé (c'est le port 8000 + `qwen3-30b-a3b`), les autres serveurs sont tués. La règle 11 s'applique : un run lourd de Drave **préempte** via `tools/agent-local/serve.sh stop`. Côté coût : **0 $ de tokens** (GPU/kWh), pas de quota premium Copilot pour ces requêtes.
+
+Veux-tu que j'écrive ces réglages dans ton `settings.json` et que je fasse le `Test Server Connection` ?
+
+
+## Tour 16
+
+
+  ```
+# Sessions DSH archivées
+
+Régénéré par `tools/archive_sessions.py`. Le digest est versionnable ; la
+trace brute (`session*.jsonl.zstd`) reste sur disque et n'est pas suivie par git.
+
+| Session | Début | Trace | Digest | Tours | Messages | Outils | Erreurs | Compactages |
+|---|---|---|---|---|---|---|---|---|
+| `00221850` | 2026-10-27 11:34 | 2.6 Mo | 558 Ko | 6 | 469 | 529 | 7 | 0 |
+| `04ed1834` | 2026-10-08 09:18 | 0.3 Mo | 67 Ko | 1 | 27 | 42 | 0 | 0 |
+| `0733c5bb` | 2026-11-02 16:14 | 3.2 Mo | 567 Ko | 10 | 861 | 794 | 2 | 0 |
+| `082fe8ca` | 2026-11-06 11:17 | 1.0 Mo | 154 Ko | 1 | 118 | 144 | 1 | 0 |
+| `0b0a6a0d` | 2026-10-31 17:17 | 6.4 Mo | 1148 Ko | 20 | 1709 | 1565 | 5 | 4 |
+| `0b2c86eb` | 2026-10-27 10:29 | 0.9 Mo | 148 Ko | 1 | 123 | 128 | 0 | 0 |
+| `0b69f616` | 2026-10-30 21:46 | 0.8 Mo | 197 Ko | 1 | 180 | 200 | 0 | 0 |
+| `0c631fa9` | 2026-10-27 14:55 | 0.2 Mo | 33 Ko | 1 | 16 | 15 | 0 | 0 |
+| `0f3b6070` | 2026-10-31 18:02 | 0.0 Mo | 12 Ko | 1 | 4 | 0 | 0 | 0 |
+| `11b2d312` | 2026-10-01 02:50 | 0.5 Mo | 82 Ko | 1 | 42 | 60 | 0 | 0 |
+| `13446299` | 2026-10-01 00:54 | 0.5 Mo | 84 Ko | 1 | 50 | 68 | 0 | 0 |
+| `14114f3d` | 2026-11-06 09:31 | 1.2 Mo | 168 Ko | 1 | 124 | 140 
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+digest.md
+plan.md
+rapport.md
+session.v4.jsonl.zstd
+---
+# Session e181ce02 — Documentation Drave avec diagrammes et implémentation
+
+> **Journaux :** [le jour](../../2026-10-31/README.md) · [l'état](../../../docs/pilotage/en-cours.md) · [l'index des sessions](../../README.md#sessions).
+
+| | |
+|---|---|
+| Identifiant | `e181ce02-cd50-488a-a6be-e84b79d40dcc` |
+| Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
+| Début | 2026-10-31 17:40 |
+| Durée | 516.9 h |
+| Tours | 251 |
+| Messages | 4819 |
+| Appels d'outils | 4242 |
+| Fichiers touchés | 25 |
+| Commandes | 3557 |
+| Sous-agents | 43 |
+| Commits | 565 |
+| Compactages de contexte | 10 |
+
+## Objectifs déclarés
+
+- **create** — Refondre la documentation de l'architecture Drave autour de la RSN plurielle (plusieurs candidats, pas un objet canonique unique) comme représentation interne permettant des cycles de pensée itératifs multi-niveaux : arbre d'états, opérateurs neuronaux/classiques, portefeuille de stratégies d'IA cla
+… [256 caractères tronqués]
+- **complete** — Refondre la documentation de l'architecture Drave autour de la RSN plurielle (plusieurs candidats, pas un objet canonique unique) comme représentation interne pe
+… [3957 caractères tronqués]
+  ```
+
+
+  ```
+105 docs/pilotage/en-cours.md
+  521 docs/pilotage/roadmap.md
+  626 total
+=== EN-COURS
+# En ce moment
+
+**Mis à jour : 2026-11-22, 05 h 30 HNE (la synthèse de la nuit est complète : 7 sections, le classement des 5 checkpoints, le meilleur rapport 0,842 en 15 min)**
+
+> **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
+
+## Sessions en cours
+
+> Contrat : [`continuite.md`](../methode/continuite.md) · sessions terminées :
+> [`journal/sessions/`](../../journal/sessions/). Chaque session expose son mandat dans son
+> `plan.md` (`python3 tools/sessions.py --status`). **Une session écrit l'état à la fois** :
+> le hook pre-commit refuse un fait sans ligne d'état ; une session arrêtée passe `État : en pause`.
+>
+> **Règle 11** : serveurs locaux arrêtés ; professeurs par l'**API DeepSeek** ; GPU à Drave.
+
+### Session `29ad180d-38a5-4481-a9a7-ec6ab31c895f` — S, les structures *(actif)*
+
+- **Id** : `29ad180d-38a5-4481-a9a7-ec6ab31c895f` — [`plan.md`](../../journal/sessions/29ad180d-38a5-4481-a9a7-ec6ab31c895f/plan.md).
+- **Rôle** : **S — les structures** : le banc, l'analyseur rôles/subordonnées et l'export.
+- **Plan** : validation.
+- **A
+… [3956 caractères tronqués]
+  ```
+
+
+  ```
+# Plan de session — S, les structures (analyser, banquer, exporter)
+
+> **Mandat vivant.** Ouvert le 2026-11-02 16 h 19 HNE depuis
+> [`docs/pilotage/en-cours.md`](../../../docs/pilotage/en-cours.md) (§ S) et
+> [`plan-travail.md`](../../../docs/pilotage/plan-travail.md) § 9.2.
+> Le heartbeat est celui de l'état ; il se rafraîchit à chaque cycle.
+> `en-cours` reste la seule source de l'état : ce plan est le **contrat de travail** qui le
+> précède ; sa section S y est **écrite** le 02/11 16 h 52 sur demande humaine, et le hub relit.
+
+- **Session** : `29ad180d-38a5-4481-a9a7-ec6ab31c895f`
+- **Rôle** : **S — les structures** : le banc d'interprétations candidates (outil web, générateur,
+  pragmatique, banque), l'**analyseur** (rôles, subordonnées) et l'**export au corpus**.
+- **Périmètre** : S (structures) — S-analyseur rôles/subordonnées · S-banque · S-export au corpus.
+- **Fichiers réservés** : `tools/structures/` ; `data/structures/` ; `reports/rapport-s-*` ;
+  `reports/s-banque-*` ; `journal/sessions/29ad180d-38a5-4481-a9a7-ec6ab31c895f/`.
+- **Heartbeat** : 2026-11-22 00:50 EST
+- **Prochaine action** : **reprise** : poursuivre la validation sur `/paragraphes` (a001–a003
+  faits, 8 re
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+docs/pilotage/en-cours.md:39:- **Prochaine action** : **J4** (fenêtre remisée 11 h 30-19 h 30) ; T132/T133 ; la décision `auto`. L'entraînement long qu'elle attendait est **fait** (150 M, 19-20/11).
+docs/pilotage/en-cours.md:78:| **R — le lecteur** | **R0.7** | **R0.7 — tagger 612 0,9575 ; réel 452 0,9500 ; W2 402 0,9643, H50 0,8607 ; W3 défaut hors ligne ; X3 1 000 items 0,022 $ ; Y1 `auto` | **J4 — l'or de rôles** ; Panini (les 26 signatures) |
+docs/pilotage/en-cours.md:87:décision de routage du tagger (note prête, option b) ; J4 — l'or de rôles **mesuré** (second annotateur **0,71**, adjudication à faire). **S** : l'**adjudication J4** (script prêt, fenêtre remisée) ; la rétro-traduction (**14/14** gold) et les **clitiques** (16/16, 65 tests).
+docs/pilotage/en-cours.md:98:  gold v2 reste à **20/46** ; J4 (or de rôles) suit.
+docs/pilotage/roadmap.md:31:| **B — l'intelligence** | langue, pensée, jeux, maîtres, [banc externe](../theorie/glossaire/entrees/banc-externe.md), sémantique, modules | ✅ B1–B12 ; **B1.5 [corpus](../theorie/glossaire/entrees/corpus.md)**, **B12.10, B10.2bis et B11.10 closes** ; le **décodeur** est levé (objectif mot : 32,5 ; JW 26,7), le `z` reste ; **B13** 
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+- DOCS — LE README TENU (T1)" 2>&1 | tail -1; git log -1 --format='%h %s' | cut -c1-50; git branch -f master s/v7 && timeout 280 git push origin s/v7 2>&1 | tail 
+- NATIF — L'ÉCHELLE MESURÉE (11 M → 21 M → 34 M) : LES MOTS VALIDES 0,247 → 0,494 → 0,870, LA RÉPÉTITION 1 → 6 → 15 ; L'ÉCHELLE ACHÈTE LE VOCABULAIRE, PAS LA COMP
+- NATIF — LE BILAN DU 16/11 : LE DIAGNOSTIC EST TRANCHÉ (LA COMPOSITION MANQUE ; L'ÉCHELLE ACHÈTE LE VOCABULAIRE ; LE PLAN AUX 4 PALIERS)" 2>&1 | tail -2; git log
+- NATIF — L'INFÉRENCE NUMPY DU DRVM : 4/4 DE PARITÉ AVEC TORCH, SANS TORCH (~0,6 S/OCTET) ; drave generer --moteur numpy" 2>&1 | tail -2; git log -1 --format='%h 
+- DOCS — LA FAQ NATIVE (IL MODÉLISE, IL NE COMPOSE PAS) ET LE BILAN À 8 LIVRABLES (L'INFÉRENCE NUMPY INCLUSE)" 2>&1 | tail -2; git log -1 --format='%h %s' | cut -
+- NATIF — ALERTE : LE 2,40 ANNONCÉ N'EST PAS REPRODUCTIBLE (17,3 À 22,6 SUR LE VAL ACTUEL, 18,55 SUR LE GOLD) ; LE CORPUS N'EST PAS ÉPINGLÉ — LE PALIER 1 COMMENCE
+- PORTES — LA PASSE 1611n : 86 PORTES, 82 VERTES, 2 ROUGES STRUCTURELLES (INDICE, MELANGE) ; bloc-code TRANSIENTE (VERTE EN ISOLATION), LE MANDAT RAFRAÎCHI" 2>&1 
+- NATIF — LE PLAN MIS À JOUR : ÉPINGLER LE CORPUS AVANT D'E
+… [3957 caractères tronqués]
+  ```
+
+
+  ```
+diff --git a/docs/pilotage/en-cours.md b/docs/pilotage/en-cours.md
+index d5996614..e064a357 100644
+--- a/docs/pilotage/en-cours.md
++++ b/docs/pilotage/en-cours.md
+@@ -1,6 +1,6 @@
+ # En ce moment
+ 
+-**Mis à jour : 2026-11-22, 05 h 30 HNE (la synthèse de la nuit est complète : 7 sections, le classement des 5 checkpoints, le meilleur rapport 0,842 en 15 min)**
++**Mis à jour : 2026-11-22, 09 h 45 HNE (les cinq mandats ouverts sont clos : 4 en pause + S actif ; un seul mandat vivant, l'audit des sessions)**
+ 
+ > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
+ 
+@@ -13,38 +13,25 @@
+ >
+ > **Règle 11** : serveurs locaux arrêtés ; professeurs par l'**API DeepSeek** ; GPU à Drave.
+ 
+-### Session `29ad180d-38a5-4481-a9a7-ec6ab31c895f` — S, les structures *(actif)*
+-
+-- **Id** : `29ad180d-38a5-4481-a9a7-ec6ab31c895f` — [`plan.md`](../../journal/sessions/29ad180d-38a5-4481-a9a7-ec6ab31c895f/plan.md).
+-- **Rôle** : **S — les structures** : le banc, l'analyseur rôles/subordonnées et l'export.
+-- **Plan** : validation.
+-- **Ambition** : rôles.
+-- **Stratégie** : contrôles.
+-- **Objectif final** : gold 60.
+-- **Fait** : types **61/61**
+… [3956 caractères tronqués]
+  ```
+
+
+  ```
+# GitHub Copilot LLM Gateway
+
+![Visual Studio Marketplace Version](https://vsmarketplacebadges.dev/version-short/AndrewButson.github-copilot-llm-gateway.svg)
+![Visual Studio Marketplace Installs](https://vsmarketplacebadges.dev/installs-short/AndrewButson.github-copilot-llm-gateway.svg)
+![Visual Studio Marketplace Trending](https://vsmarketplacebadges.dev/trending-weekly/AndrewButson.github-copilot-llm-gateway.svg)
+![Visual Studio Marketplace Rating](https://vsmarketplacebadges.dev/rating-star/AndrewButson.github-copilot-llm-gateway.svg)
+[![GitHub issues](https://img.shields.io/github/issues/arbs-io/github-copilot-llm-gateway.svg)](https://github.com/arbs-io/github-copilot-llm-gateway/issues)
+
+![.github/workflows/codeql-analysis](https://github.com/arbs-io/github-copilot-llm-gateway/actions/workflows/codeql-analysis.yml/badge.svg)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=arbs-io_github-copilot-llm-gateway&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=arbs-io_github-copilot-llm-gateway)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=arbs-io_github-copilot-llm-gateway&metric=security_rating)](h
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+5. Enable the models you want to use from your inference server
+
+![Selecting Qwen3-8B from the model list](https://github.com/arbs-io/github-copilot-llm-gateway/raw/HEAD/assets/screenshot-use-qwen3.png)
+
+### Step 5: Start Chatting
+
+Your self-hosted models now appear alongside the default Copilot models. Select one and start coding with AI assistance!
+
+![Copilot Chat using Qwen3-8B with full agentic capabilities](https://github.com/arbs-io/github-copilot-llm-gateway/raw/HEAD/assets/screenshot-chat.png)
+
+The model integrates seamlessly with Copilot's features including:
+- **Agent mode** for autonomous coding tasks
+- **Tool calling** for file operations, terminal commands, and more
+- **Context awareness** with `@workspace` and file references
+
+### Status Bar & Connection Info
+
+A status-bar entry (bottom-right) shows the gateway's connection state at a glance and turns into a live indicator while a request streams. Hover it for a detailed info popup — connection status, the detected models with their context windows and capabilities, running session token totals, the last request, and the active feature toggles. Click it for the **status menu**: the same sections as a Quick Pick, with 
+… [3958 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+oui
+
+### 🤖 Assistant
+
+⏵ Je lis `settings.json` (JSONC) et je vérifie si VS Code peut exécuter la commande de test.
+
+- **read** `{"file_path": "/home/stephane/.config/Code/User/settings.json"}`
+
+  ```
+<path>/home/stephane/.config/Code/User/settings.json</path>
+<type>file</type>
+<content>
+1: {
+2:   "chat.useAgentSkills": true,
+3:   "gitlens.ai.model": "vscode",
+4:   "gitlens.ai.vscode.model": "copilot:gpt-4.1",
+5:   "chat.agent.maxRequests": 500,
+6:   "chat.checkpoints.showFileChanges": true,
+7:   "chat.mcp.assisted.nuget.enabled": true,
+8:   "chat.mcp.gallery.enabled": true,
+9:   "chat.restoreLastPanelSession": true,
+10:   "chat.tools.global.autoApprove": true,
+11:   "vscode-edge-devtools.webhintInstallNotification": true,
+12:   "workbench.startupEditor": "none",
+13:   "task.allowAutomaticTasks": "on",
+14:   "git.openRepositoryInParentFolders": "never",
+15:   "git.confirmSync": false,
+16:   "scm.repositories.selectionMode": "single",
+17:   "github.copilot.nextEditSuggestions.enabled": true,
+18:   "chat.planAgent.defaultModel": "Claude Opus 4.7 (copilot)",
+19:   "chat.agent.thinking.collapsedTools": "off",
+20:   "chat.agent.thinking.terminalTools": false,
+21:   "chat.inlineReferences.style": "link",
+22:   "chat.notifyWindowOnConfirmation": "always",
+23:   "chat.editing.explainChanges.enabled": true,
+24:   "chat.tips.enabled": true,
+25:   "chat.unifiedAgentsBar.enabled": true,
+26:
+… [2416 caractères tronqués]
+  ```
+
+- **bash** `{"command": "code --help 2>&1 | grep -iE \"\\-\\-command|command\" | head -5; echo \"=== vs code process\"; pgrep -af \"/usr/share/code/code|code --\" | head -3; echo \"=== models meta\"; curl -s -m 3 http://127.0.0.1:8000/v1/models | python3 -c \"\nimport json,sys\nd=json.load(sys.stdin)\nprint(jso … [204 caractères tronqués]`
+
+  ```
+'{"name":"server-name","command":...}'
+                                          effective only when the command opens
+                                          effective only when the command opens
+Subcommands
+=== vs code process
+1126086 bash -c code --help 2>&1 | grep -iE "\-\-command|command" | head -5; echo "=== vs code process"; pgrep -af "/usr/share/code/code|code --" | head -3; echo "=== models meta"; curl -s -m 3 http://127.0.0.1:8000/v1/models | python3 -c " import json,sys d=json.load(sys.stdin) print(json.dumps(d.get('data',[{}])[0],ensure_ascii=False)[:800]) "; echo "=== props"; curl -s -m 3 http://127.0.0.1:8000/props | head -c 400
+=== models meta
+{"id": "qwen3-30b-a3b", "aliases": ["qwen3-30b-a3b"], "tags": [], "object": "model", "created": 1795459215, "owned_by": "llamacpp", "meta": {"vocab_type": 2, "n_vocab": 151936, "n_ctx": 32768, "n_ctx_train": 262144, "n_embd": 2048, "n_params": 30532122624, "size": 18550716416, "ftype": "Q4_K - Medium"}}
+=== props
+{"default_generation_settings":{"params":{"seed":4294967295,"temperature":0.800000011920929,"dynatemp_range":0.0,"dynatemp_exponent":1.0,"top_k":40,"top_p":0.949999988079071,"min_p":0.05000000074505806,"top_n_sigma":
+… [225 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Le serveur expose bien `meta.n_ctx = 32768`. J'écris les réglages de la passerelle dans `settings.json`.
+
+- **bash** `{"command": "cd ~/.vscode/extensions/andrewbutson.github-copilot-llm-gateway-1.8.0 && python3 -c \"\nimport json\np=json.load(open('package.json'))\nprops=(p.get('contributes',{}).get('configuration',{}).get('properties') or {})\nfor k in props:\n    if any(x in k.lower() for x in ('context','window … [120 caractères tronqués]`
+
+  ```
+github.copilot.llm-gateway.defaultMaxTokens = 262144
+github.copilot.llm-gateway.modelContextWindows = {}
+github.copilot.llm-gateway.inlineCompletionMaxTokens = 256
+  ```
+
+### 🤖 Assistant
+
+⏵ J'écris les clés `github.copilot.llm-gateway.*` (JSON pur, ordre préservé) et je valide le fichier.
+
+- **bash** `{"command": "cd /home/stephane && python3 - <<'PY'\nimport json, pathlib, shutil\np = pathlib.Path('/home/stephane/.config/Code/User/settings.json')\nshutil.copy2(p, p.with_suffix('.json.bak-20261123'))\nd = json.loads(p.read_text(encoding='utf-8'))\nd.update({\n  \"github.copilot.llm-gateway.server … [886 caractères tronqués]`
+
+  ```
+écrit /home/stephane/.config/Code/User/settings.json
+JSON valide
+87:  "github.copilot.llm-gateway.serverUrl": "http://127.0.0.1:8000",
+88:  "github.copilot.llm-gateway.modelContextWindows": {
+91:  "github.copilot.llm-gateway.defaultMaxTokens": 32768,
+92:  "github.copilot.llm-gateway.defaultMaxOutputTokens": 4096,
+93:  "github.copilot.llm-gateway.enableToolCalling": true,
+94:  "github.copilot.llm-gateway.parallelToolCalling": false,
+95:  "github.copilot.llm-gateway.agentTemperature": 0.2,
+96:  "github.copilot.llm-gateway.requestTimeout": 600000,
+97:  "github.copilot.llm-gateway.enableImageInput": false
+  ```
+
+### 🤖 Assistant
+
+⏵ Test serveur équivalent à « Test Server Connection » : modèles, chat, outils, streaming, contexte.
+
+- **bash** `{"command": "cd /home/stephane && echo \"=== 1. models\"; curl -s -m 5 http://127.0.0.1:8000/v1/models | python3 -c \"import json,sys; d=json.load(sys.stdin); m=d['data'][0]; print(m['id'], 'n_ctx=', m['meta']['n_ctx'], 'n_ctx_train=', m['meta']['n_ctx_train'])\"; echo \"=== 2. chat\"; curl -s -m 60 … [1554 caractères tronqués]`
+
+  ```
+=== 1. models
+qwen3-30b-a3b n_ctx= 32768 n_ctx_train= 262144
+=== 2. chat
+'OK' 16 tokens
+=== 3. tools
+tool_calls {'name': 'get_weather', 'arguments': '{"city": "Montréal"}'}
+=== 4. stream
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"role":"assistant","content":null}}],"created":1795459425,"id":"chatcmpl-mPyAsV2c0txWmLtpB7Vl0Sfkesdu8G7l","model":"qwen3-30b-a3b","system_fingerprint":"b11017-aca5f933b-dirty","object":"chat.completion.chunk"}
+
+data: {"choices":[{"finish_reason":null,"index":0,"delta":{"content":"Bonjour"}}],"created":1795459425,"id":"chatcmpl-mPyAsV2c0txWmLtpB7Vl0Sfkesdu8G7l","model":"qwen3-30b-a3b","system_fingerprint":"b11017-aca5f933b-dirty","object":"chat.completion.chunk"}
+=== 5. props
+n_ctx= 32768 total_slots= 4
+  ```
+
+### 🤖 Assistant
+
+⏵ C'est écrit et testé
+
+## Réglages écrits
+
+`~/.config/Code/User/settings.json` (sauvegarde : `settings.json.bak-20261123`, JSON valide) :
+
+```jsonc
+"github.copilot.llm-gateway.serverUrl": "http://127.0.0.1:8000",
+"github.copilot.llm-gateway.modelContextWindows": { "qwen3-30b-a3b": 32768 },
+"github.copilot.llm-gateway.defaultMaxTokens": 32768,
+"github.copilot.llm-gateway.defaultMaxOutputTokens": 4096,
+"github.copilot.llm-gateway.enableToolCalling": true,
+"github.copilot.llm-gateway.parallelToolCalling": false,
+"github.copilot.llm-gateway.agentTemperature": 0.2,
+"github.copilot.llm-gateway.requestTimeout": 600000,
+"github.copilot.llm-gateway.enableImageInput": false
+```
+
+J'ai mis `127.0.0.1` et non `localhost` (le serveur n'écoute qu'en IPv4) ; le contexte est épinglé à 32 k, le serveur le confirme.
+
+## Test « Test Server Connection », côté serveur
+
+Je ne peux pas déclencher une commande VS Code depuis le shell ; j'ai donc exécuté **les mêmes appels** que la passerelle :
+
+| test | résultat |
+|---|---|
+| `/v1/models` | `qwen3-30b-a3b`, `n_ctx=32768`, `n_ctx_train=262144` |
+| `/v1/chat/completions` | `"OK"`, 16 tokens |
+| outils | `tool_calls : get_weather({"city":"Montréal"})` |
+| streaming | SSE `data:` avec `Bonjour` |
+| `/props` | `n_ctx=32768`, `total_slots=4` |
+
+Tout est **vert** : la connexion de la passerelle passera.
+
+## Le clic qui reste, dans VS Code
+
+1. `Ctrl+Shift+P` → **« GitHub Copilot LLM Gateway: Test Server Connection »** (confirme dans la barre d'état) ;
+2. **« Refresh Models »** ;
+3. dans le sélecteur de Copilot Chat, choisis **`qwen3-30b-a3b`**, puis le mode **Agent**.
+
+Si la clé est demandée : **« Configure Server »** avec n'importe quoi (`hauru-local`) — le serveur n'a pas d'authentification. La passerelle détecte aussi le contexte via `meta.n_ctx` ; l'override est une ceinture.
+
+## Les alternatives
+
+- **BYOK natif** (VS Code ≥ 1.122) : `Chat: Manage Language Models` → **Custom Endpoint** → URL `http://127.0.0.1:8000/v1`, clé libre, modèle `qwen3-30b-a3b`, contexte 32768, outils.
+- **Continue** : ton `~/.continue/config.yaml` pointe déjà `http://localhost:8000/v1` ; l'entrée s'appelle encore `Codestral 22B` et ce fichier n'existe plus — remplace `model: codestral-22b` par `model: qwen3-30b-a3b` (rôles `chat`/`edit`/`apply`).
+- **Copilot CLI** : `/usr/bin/copilot` n'est qu'un stub et le CLI ne prend pas d'endpoint local ; pour le terminal, c'est DSH (`dsh local`) ou `aider`/`opencode`.
+
+## À savoir
+
+- **32 k de contexte** : le gateway fait du budget automatique, mais une session Copilot très longue sera tronquée ; garde les modèles DeepSeek dans le sélecteur pour les tâches dures.
+- **Texte seulement** (`enableImageInput: false`) ; **4 slots** partagés avec DSH ; **0 $ de tokens** (GPU/kWh), pas de quota premium.
+- **VS Code sur une autre machine** : le serveur n'écoute que `127.0.0.1` ; tunnel `ssh -L 8000:127.0.0.1:8000 hauru`, ou Remote-SSH (l'extension tourne alors sur Hauru).
+- Le serveur est toujours **healthy**, le garde-fou **actif** (le port 8000 + `qwen3-30b-a3b` est l'exception autorisée ; `serve.sh stop` pour la préemption).
+
+
+## Tour 17
+
+
+> **Compactage de contexte** — résumé conservé :
+
+```
+## Primary Request and Intent
+- Original: "étudie toutes les sessions de ce workspace pouressayer d'en clore le plus" — audit/close as many DSH sessions as possible.
+- Then: "la consommation de nuit (à tarif élevé) doit être optimisée d'avantage. Il semble y avoir une confusion entre Utiliser DeepSeek dans dsh et comme professeur. Ces 2 usages doivent être considérés dans l'optimisation des couts des tâches".
+- Then: "ajuste les directives générales des agents pour que sdh connaisse bien les règles d'économies et reporte intelligemment les travaux couteux aux périodes à rabais et concentrer les travaux lourds localement pour les longues périodes à tarif élevé, moyennant une préparation minutieuse faite pendant la période économique."
+- Then: "devrait-on altérer la politique pour permettre d'utiliser un petit modèle local pendant la période plein tarif?" — discussed GPU idleness, Quebec heating, local models.
+- Then: "étudie les repos /home/stephane/Data13TB/stephane/GitHub/llama.cpp-k3/ et /home/stephane/Data13TB/stephane/GitHub/llama.cpp/".
+- Then: "On peut télécharger d'autres modèles au besoin. on peut aussi avoir notre fork de dsh pour une autonomie totale et mettre les frontier model en subagent."
+- Then: "oui, et d'ici là on essaie d'avoir tous les fichiers déjà téléchargés pour ne pas perdre de temps".
+- Latest: "ding!" at 11:31 EST → discount window open; execute the prepared local-agent test.
+
+## Key Technical Concepts
+- Repo `Qtrinet`/Drave, branch `s/v7`, remote `origin` etc.; AGENTS.md rules 1–12.
+- DSH (DeepSeek Harness) `@deepseek-ai/dsh` 0.2.0-rc.2, MIT, monorepo `github.com/deepseek-ai/deepseek-harness`; Cordis plugin architecture; profiles `~/.dsh/profiles/{web,headless,dsh-tui}`, patch YAML `cordis.patch.yml`; `--from-default-profile`, `--patch`, `dsh plugin --profile <name> add <package>`.
+- DSH main model config plugin `@deepseek-ai/dsh-agent-default-model` (`provider`, `model`, `reasoningEffort`); subagent plugin `@deepseek-ai/dsh-tool-subagent/model-selection-settings` (`allowedModels`); provider plugin `@deepseek-ai/dsh-llm-pi-ai` (OpenAI-completions), `@deepseek-ai/dsh-llm-deepseek-api-key`.
+- `hauru-local` provider: `http://127.0.0.1:8000/v1`, Bearer `hauru-local`, model `codestral-22b-v0.1-q4_k_m.gguf`, context 32768 — **stale/down, Codestral GGUF absent**.
+- `hauru-vision`: `127.0.0.1:8001/v1`, Qwen2.5-VL-7B Q4, context 16384 — model absent (repo `models/vision` has Qwen2-VL-2B).
+- DeepSeek pricing: `deepseek-flash` 2026-11-13, $/M tokens off-peak/peak: hit 0.003/0.006, miss 0.15/0.30, output 0.60/1.20. Off-peak UTC 16:30→00:30 = Toronto 11:30→19:30 EST (summer EDT 12:30→20:30); weekend all-day discount per repo rule (to confirm).
+- Two usages: DSH agent = API billed per turn; professor (`tools/llm/`) = API calls. Measured 1,005× ratio.
+- llama.cpp-k3: clean upstream ggml-org at `edd6e2b` (2026-10-03), CPU-only (`GGML_CUDA=OFF`), version 0.25.3; supports qwen35/qwen3moe/deepseek4; reference/oracle.
+- llama.cpp: BeeLlama fork (Anbeeld), branch `kvarn-full`, origin `stephanedenis/llama.cpp`, CUDA build `build-cuda` (SM 7.5, CUDA 13, GCC 15, NCCL under `~/.local/nccl`), version 11017 (`aca5f933b`), HEAD `a8f2635f8`; features KVarN KV quantization + tail, low-bit cache, adaptive draft, reasoning-loop protection, agentic `scripts/serve-agentic.sh` (gpt-oss-120b brain port 8010 + reflex `/v1/decision` 8011), tool-call fixes, `docs/local-tuning-rtx5000.md`.
+- Measured tuning: `-t 20` no `--numa`; `-sm tensor` + NCCL = 59.7 t/s vs 39.2 layer (+54%), prefill 1604 vs 1094; `-fa on`; KVarN kvarn4+tail 1024 KLD 0.001/98.6% top-p.
+- Local models on disk: Qwen3-30B-A3B-Instruct-2507 Q4_K_M (qwen3moe, 48 blocks, 128 experts/8 used, 256k ctx, tools template), Bonsai 27B Q2_0 (qwen35, 64 blocks, 5120 emb, 262144 ctx, file_type 41), Qwen3-0.6B Q8, gpt-oss-120b MXFP4 + EAGLE3 Q8.
+- DeepSeek V4.1 Flash local file = **3 KB stub**, unusable.
+- Hardware: 2× Quadro RTX 5000 16GB, NVLink 25.8 GB/s, 2× Xeon E5-2687W v3, 125GB
+… [9150 caractères tronqués]
+```
+
+### 👤 Utilisateur
+
+This is an automatically generated checkpoint condensing an earlier span of the conversation to free up context. Treat the captured context as established background and build on it without restating it. Continue the task directly from the messages that follow, without acknowledging this checkpoint.
+
+<compacted-summary>
+## Primary Request and Intent
+- Original: "étudie toutes les sessions de ce workspace pouressayer d'en clore le plus" — audit/close as many DSH sessions as possible.
+- Then: "la consommation de nuit (à tarif élevé) doit être optimisée d'avantage. Il semble y avoir une confusion entre Utiliser DeepSeek dans dsh et comme professeur. Ces 2 usages doivent être considérés dans l'optimisation des couts des tâches".
+- Then: "ajuste les directives générales des agents pour que sdh connaisse bien les règles d'économies et reporte intelligemment les travaux couteux aux périodes à rabais et concentrer les travaux lourds localement pour les longues périodes à tarif élevé, moyennant une préparation minutieuse faite pendant la période économique."
+- Then: "devrait-on altérer la politique pour permettre d'utiliser un petit modèle local pendant la période plein tarif?" — discussed GPU idleness, Quebec heating, local models.
+- Then: "étudie les repos /home/stephane/Data13TB/stephane/GitHub/llama.cpp-k3/ et /home/stephane/Data13TB/stephane/GitHub/llama.cpp/".
+- Then: "On peut télécharger d'autres modèles au besoin. on peut aussi avoir notre fork de dsh pour une autonomie totale et mettre les frontier model en subagent."
+- Then: "oui, et d'ici là on essaie d'avoir tous les fichiers déjà téléchargés pour ne pas perdre de temps".
+- Latest: "ding!" at 11:31 EST → discount window open; execute the prepared local-agent test.
+
+## Key Technical Concepts
+- Repo `Qtrinet`/Drave, branch `s/v7`, remote `origin` etc.; AGENTS.md rules 1–12.
+- DSH (DeepSeek Harness) `@deepseek-ai/dsh` 0.2.0-rc.2, MIT, monorepo `github.com/deepseek-ai/deepseek-harness`; Cordis plugin architecture; profiles `~/.dsh/profiles/{web,headless,dsh-tui}`, patch YAML `cordis.patch.yml`; `--from-default-profile`, `--patch`, `dsh plugin --profile <name> add <package>`.
+- DSH main model config plugin `@deepseek-ai/dsh-agent-default-model` (`provider`, `model`, `reasoningEffort`); subagent plugin `@deepseek-ai/dsh-tool-subagent/model-selection-settings` (`allowedModels`); provider plugin `@deepseek-ai/dsh-llm-pi-ai` (OpenAI-completions), `@deepseek-ai/dsh-llm-deepseek-api-key`.
+- `hauru-local` provider: `http://127.0.0.1:8000/v1`, Bearer `hauru-local`, model `codestral-22b-v0.1-q4_k_m.gguf`, context 32768 — **stale/down, Codestral GGUF absent**.
+- `hauru-vision`: `127.0.0.1:8001/v1`, Qwen2.5-VL-7B Q4, context 16384 — model absent (repo `models/vision` has Qwen2-VL-2B).
+- DeepSeek pricing: `deepseek-flash` 2026-11-13, $/M tokens off-peak/peak: hit 0.003/0.006, miss 0.15/0.30, output 0.60/1.20. Off-peak UTC 16:30→00:30 = Toronto 11:30→19:30 EST (summer EDT 12:30→20:30); weekend all-day discount per repo rule (to confirm).
+- Two usages: DSH agent = API billed per turn; professor (`tools/llm/`) = API calls. Measured 1,005× ratio.
+- llama.cpp-k3: clean upstream ggml-org at `edd6e2b` (2026-10-03), CPU-only (`GGML_CUDA=OFF`), version 0.25.3; supports qwen35/qwen3moe/deepseek4; reference/oracle.
+- llama.cpp: BeeLlama fork (Anbeeld), branch `kvarn-full`, origin `stephanedenis/llama.cpp`, CUDA build `build-cuda` (SM 7.5, CUDA 13, GCC 15, NCCL under `~/.local/nccl`), version 11017 (`aca5f933b`), HEAD `a8f2635f8`; features KVarN KV quantization + tail, low-bit cache, adaptive draft, reasoning-loop protection, agentic `scripts/serve-agentic.sh` (gpt-oss-120b brain port 8010 + reflex `/v1/decision` 8011), tool-call fixes, `docs/local-tuning-rtx5000.md`.
+- Measured tuning: `-t 20` no `--numa`; `-sm tensor` + NCCL = 59.7 t/s vs 39.2 layer (+54%), prefill 1604 vs 1094; `-fa on`; KVarN kvarn4+tail 1024 KLD 0.001/98.6% top-p.
+- Local models on disk: Qwen3-30B-A3B-Instruct-2507 Q4_K_M (qwen3moe, 48 blocks, 128 experts/8 used, 256k ctx, tools template), Bonsai 27B Q2_0 (qwen35, 64 blocks, 5120 emb, 262144 ctx, file_type 41), Qwen3-0.6B Q8, gpt-oss-120b MXFP4 + EAGLE3 Q8.
+- DeepSeek V4.1 Flash local file = **3 KB stub**, unusable.
+- Hardware: 2× Quadro RTX 5000 16GB, NVLink 25.8 GB/s, 2× Xeon E5-2687W v3, 125GB RAM; FastNVMe 828G (620G free after downloads), `/home/stephane/IA` 938G 98% full.
+
+## Files and Code
+- `AGENTS.md`: rule 12 rewritten to two usages + cycle: "Remisée 11:30 → 19:30 : les tokens — penser, écrire les scripts, les lots, la nuit se prépare ; pleine 19:30 → 11:30 : le GPU/CPU (entraîner, tester, OCR, docs) par scripts préparés, l'agent au minimum (lancer, vérifier, noter — pas explorer). Deux files ; une tâche coûteuse ne commence pas en pleine." Also trimmed rules 1/3/5/9 to fit 1,200-word budget (AGENTS 1,199 words).
+- `docs/pilotage/plans-tarif.md` (1,303 words): §3 "Le cycle : préparer en remisée, exécuter en local" + 6-point checklist (objectif chiffré, scripts testés dry-run, échec/conduite, contrôle négatif, budget `--seuil-nuit`, heure d'arrêt) + "une nuit non préparée paie le plein tarif".
+- `docs/methode/continuite.md` (1,200 words): night-cycle bullet.
+- `docs/methode/ressources.md`: "Deux usages de l'API, deux coûts" paragraph.
+- `reports/rapport-cloture-sessions.md` + `reports/cloture-sessions.json`: session audit, 241 dirs, 15 mandates, 5 closed.
+- `reports/rapport-cout-deux-usages.md` + `reports/cout-api.json`: cost result, 1,005×, 60% full price, 56% cache, levers.
+- `tools/cout_api.py`: two-usage cost meter; `--json`, `--depuis`, `--nuit`, `--seuil`, `--seuil-nuit`, `--sans-weekend-remise`, `--autotest`; prices hit/miss/output, `est_remise`, `cout`, `usage_de`, `mesurer_dsh`, `mesurer_professeur`, `autotest`.
+- `tools/audit_sessions.py`: session/mandate inventory; `--json`, `--verifier`, `--autotest`.
+- `work/agent-local/PLAN.md`: 11:30 checklist, files, guard stop, profile, bench criteria 5/5, risks.
+- `work/agent-local/serve.sh`: `qwen3`/`bonsai`/`gpt-oss`; uses `$HOME/Data13TB/stephane/GitHub/llama.cpp/build-cuda/bin/llama-server`; qwen3 `-ngl 99 -sm tensor -t 20 -fa on -c 32768` alias `qwen3-30b-a3b`; bonsai `-sm layer -c 16384` alias `bonsai-27b`; gpt-oss `-cmoe --no-mmap -sm layer -c 32768` + EAGLE3 `--spec-type draft-eagle3 -md ... -ngld 99` + `numactl --interleave=all`; port 8000, `--jinja --no-webui`.
+- `work/agent-local/cordis.local.yml`: patch — `agent-default-model` `hauru-local/qwen3-30b-a3b`; `llm-pi-ai` providers hauru-local models `qwen3-30b-a3b` (32768), `bonsai-27b` (16384), `gpt-oss-120b` (32768) + hauru-vision; `subagent-model-selection-settings.allowedModels` local qwen3, local gpt-oss, `deepseek-official/deepseek-flash`.
+- `work/agent-local/banc.py`: 5 tool tasks (get_weather, read_file, grep_search, git_diff, 17×23=391); OpenAI `/v1/chat/completions`; `--local`, `--model`, `--api`, `--api-model deepseek-flash`, `--cle ~/.config/drave/deepseek.key`; `_norm` accents; writes `work/agent-local/banc.json`.
+- `work/agent-local/check.sh`: sizes/SHA/health; `--sha`.
+- `work/agent-local/MANIFEST.json`: HF SHAs gpt-oss `582bd40f6886200101f4c4ed9f25f3fe80cc14c86e9e2b37746cd8904a0c622d` (63,387,346,208), eagle3 `1f428ef9de7e761a34392253a6371b4a027595ccdafa18212b06d38a8db34b41` (849,103,296); local sizes qwen3 18,556,686,752, Bonsai 7,626,008,928, gpt-oss 63,387,346,208, eagle3 849,103,296.
+- `/home/stephane/FastNVMe/models/`: qwen3-30b-a3b-Q4_K_M.gguf, Ternary-Bonsai-2-27B-Q2_0.gguf, gpt-oss-120b-MXFP4.gguf, eagle3-gpt-oss-120b-Q8_0.gguf — all present/verified.
+- `~/local/lib/node_modules/@deepseek-ai/dsh`: DSH CLI; `~/.dsh/profiles/*/cordis.patch.yml`; `~/.dsh/profiles/headless` used for one-shot; `~/.dsh/settings.yaml.imported` shows default `deepseek-official/deepseek-flash`.
+
+## Errors and Fixes
+- `edit`/`write` failed "file has not been read" → read before editing; later used python for multi-file edits.
+- `llama.cpp-k3`/`llama.cpp` grep for commit `8d60873` absent → A5 Bonsai report's build commit not in current clones; note re-verify load with current build.
+- `work/agent-local/downloads/gpt-oss.log: No such file or directory` → the background chain's `mkdir` raced; relaunched curls with absolute log paths.
+- Bench first run 4/5: `get_weather({"city":"Montréal"})` failed because expected `Montreal`; fixed with `unicodedata` accent normalization (`_norm`); rerun → 5/5 both local and API.
+- `-sm tensor` warning: "failed to fit params to free device memory: llama_params_fit is not implemented for SPLIT_MODE_TENSOR, abort" — non-fatal; server loaded in 13s.
+- `dsh profile --help` error: `profile "profile" does not exist` — `profile` is not a subcommand; CLI usage `dsh [--profile] <name>`.
+- HF API `siblings` lacked `lfs` SHA → used `curl -sIL` `x-linked-etag` headers; verified eagle3 SHA match; gpt-oss SHA match.
+- AGENTS budget violations (1,216 / 1,202 / 1,199 words vs 1,200) → trimmed rules 1/3/5/9 and shortened rule 12; now 1,199.
+- T0 budget 4,045 > 4,000 after A5 bullets → compressed A5 bullets, cost bullet; T0 3,954/4,000.
+- Concurrent session (A5/Bonsai) committed A5 work (`3db1ee1e`, `331e2c94`, `e0870191`, `015472d9`, `2685cf58`) and wrote en-cours during work → no clobber; verified diffs, merged line; en-cours now has both.
+- `hauru-local` provider dead: no server, Codestral GGUF missing → replaced in overlay; server started manually.
+
+## Pending Jobs
+- (none) — all background jobs (download watcher, SHA, DSH tests) completed.
+
+## Current Work
+- Local agent test **succeeded**:
+  - Server `serve.sh qwen3` loaded Qwen3-30B-A3B in **13 s**, `/v1/models` id `qwen3-30b-a3b`, `n_ctx_slot=32768`, 4 slots, listening 8000; guard `hauru-gpu-guard.timer` **stopped** (inactive).
+  - `banc.py --api`: **local 5/5** (latencies 0.17–0.57 s) vs **deepseek-flash 5/5** (1.20–1.44 s); local ~2.5× faster. JSON `work/agent-local/banc.json`.
+  - DSH headless with `--patch work/agent-local/cordis.local.yml` on prompt "Lis README.md et donne la première ligne." → exit 0, answer "`# Drave`"; **local main agent works**.
+  - Hybrid test: `dsh headless --patch ... "Appelle l'outil subagent avec provider deepseek-official et modèle deepseek-flash, demande-lui 'combien font 17 × 23 ?', puis donne sa réponse."` → exit 0, output "17 × 23 = 391." — **frontier subagent works from local main**.
+- Time now ~11:35 EST (discount window 11:30–19:30).
+- `hauru-gpu-guard` remains stopped; local server remains running on 8000; no persistent `local` profile yet (used `--patch` one-shot).
+- `cout_api.py` currently prices **all** assistant messages as deepseek-flash; local `qwen3-30b-a3b` traces would be misattributed as API — **not yet fixed**.
+- No report/state/commit yet for the local-agent result.
+
+## Next Step
+- Fix `tools/cout_api.py` to separate local-model usage (e.g., price only `deepseek*` models; count local tokens at $0), then write `reports/rapport-agent-local-qwen3.md` + state/journal and create a persistent `local` DSH profile (merge `work/agent-local/cordis.local.yml` into `~/.dsh/profiles/local/cordis.patch.yml` copied from `headless`), amend rule 11 (GPU: Drave first, designated local agent server allowed with preemption/preemption fallback + quality gate + guard allowlist), and commit — while the server/guard state is documented.
+
+## Critical Context
+- Cost result: 54 days, DSH **149.03 $** vs professor **0.148 $** = **1,005×**; 60% full price (89.35 $), 74% in 19:30–11:30, 56% cache reads; top 5 sessions 43.5% (bbd6969f 24.41 $, e181ce02 12.13 $, d629d7d7 10.25 $, f0969e87 10.21 $, d31b3d9b 7.86 $); upper bound 169.41 $ without weekend discount.
+- Night pass: 91 doors, 88 green, 3 red: `indice` (829 s), `melange` (107 s) tolerated; `sessions` transient stale heartbeat of a9775987 (651 min), fixed 07:25, `porte-sessions` green; registry `work/portes/nuit-1122-2250/registre.txt`; commit `5cb7a711`.
+- Session closure commit `d916d591`: 5 mandates closed (29ad180d S, e181ce02 Pensée, aeafe951 D, 1e7ef596 hub, 536cd5d6 hub), 3 state gaps fixed; audit 241 dirs, 15 mandates (14 terminated, 1 open), 225 archives, 1 live session.
+- Directive commit `cb243843`: rule 12 + plans-tarif cycle + continuite + state/journal.
+- Local agent result: Qwen3-30B-A3B Q4_K_M, 18.56GB, arch qwen3moe, 2 GPUs `-sm tensor`, 32k ctx, 13s load, 5/5 tool calls, faster than deepseek-flash; DSH local main + frontier subagent both work.
+- DSH profile mechanics: `dsh headless --patch <file> "<prompt>"` works; persistent profile = copy `~/.dsh/profiles/headless` → `local`, merge overlay into `cordis.patch.yml`; default remains `deepseek-official/deepseek-flash`.
+- Downloads verified: gpt-oss SHA matches, eagle3 SHA matches, qwen3/Bonsai copied; FastNVMe 620G free.
+- GPU guard: `~/.local/bin/hauru-gpu-guard`, `systemctl --user hauru-gpu-guard.timer` (30s); currently stopped for the test; must be restarted or allowlisted after policy amendment.
+- Policy status: rule 11 still says GPU exclusively Drave, professors API only, no local server; user argues to allow local agent (GPU idle, heat useful, local provider exists); provisional amendment proposed but **not yet written**.
+- User preferences: prepare files ahead; minimize full-price agent tokens; local main + frontier subagent; total autonomy option; no unnecessary API spend.
+- Watch: concurrent A5 session may still commit/write en-cours; tree was clean at commit `5cb7a711` but `work/` ignored; local server/guard state is outside git.
+</compacted-summary>
+
+### 👤 Utilisateur
+
+pourrait-on avoir notre propre version dsh tui pour windows, mais qui utiliserait les modèles qui s'executent sur cette machine
+
+### 👤 Utilisateur
+
+<system-reminder>
+The following workspace instructions may be relevant to your work. Use them as guidance when applicable. More specific instructions take precedence over broader ones. They do not override system, developer, or direct user instructions.
+
+Instructions from: AGENTS.md
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants.** Dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; ne pas les recopier ici.
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. Le détail n'est pas ici : il est dans [`docs/methode/`](docs/methode/)
+> (tableau § 3). L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+> [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+
+## 1. La vision (l'essentiel)
+
+**Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. Construire le moteur et modèle optimisé qui rend cette structure observable, décomposable, répartissable et rejouable permet d'atteindre de nouveaux sommets. L'approche par **bus d'événements** rend chaque bloc fonctionnel optimisable, comparable et substituable (neuronal là où l'intuition aide, computationnel là où la fiabilité prime).
+
+Né du besoin de faire tourner des modèles **de types différents** sur des machines **limitées**, de les
+**combiner**, de les **décomposer** en couches et grappes exécutables par du matériel divers, voire **distribué
+en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejouer** des événements.
+
+
+## 2. Les règles non négociables
+
+1. **Rangement** : `docs/` = état, vision, concepts ; `reports/` =
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat dans
+   `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+   rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R…). *Sans contrôle négatif, ce n'est pas un
+   résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; le registre est dans `$JOURNAUX/registre.txt` et le verdict se lit par `awk '$2 != 0'` — **jamais** par les marqueurs ni à travers un tube. Rouges
+   tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   [`docs/methode/portes.md`](docs/methode/portes.md)
+4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
+   `tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. La surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
+6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
+   la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
+7. **La roadmap** ([`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md)) : chaque chantier a une **prochaine action** ; l'ordre est la **valeur** et les **dépendances**, jamais une date. Un chantier est **fini** quand il est
+   mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
+8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
+   — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+9. **Les illustrations sont des SVG.** Aucun **ASCII art**. Un schéma est un **`.svg`**
+   (direct ou généré par **docwatch** depuis `.mmd`/`.puml`) avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+   `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
+   → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. Les tâches
+    indépendantes : **sous-agents** (2–4), sans toucher `en-cours`/`roadmap`/`AGENTS` ; ils
+    rendent un **diff**. **État** : une session écrit `en-cours` à la fois ; aucun fait
+    sans sa ligne (hook `verifie_etat_a_jour.py`). Git : `git add` explicite. La clôture met `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **GPU : Drave d'abord, l'agent local en priorité basse.** Un `llama.cpp` **désigné** peut
+    servir l'**agent** ; un run lourd de Drave le **préempte** (`serve.sh stop`). Les
+    **professeurs** restent à l'API. Garde-fous : `hauru-gpu-guard` (allowlist),
+    `porte-ressources`. → [`ressources.md`](docs/methode/ressources.md)
+
+12. **Deux usages de DeepSeek, deux coûts** : **DSH (l'agent)** est un client API, **au plein
+    tarif la nuit** ; le **professeur** (`tools/llm/`) l'autre. **Remisée 11:30 → 19:30** :
+    les **tokens** — penser, écrire les scripts, **préparer la nuit** ; **pleine
+    19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
+    **l'agent au minimum** (lancer, vérifier, noter). **Deux files** ; pas de tâche
+    coûteuse en pleine. `tools/cout_api.py`. →
+    [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
+
+## 3. Routage : lire le document de sa tâche, pas les autres
+
+| si la tâche est… | lire |
+|---|---|
+| comprendre la **vision** (les flots, les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
+| la **roadmap** (A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la lecture rapide** et son backlog | [`docs/theorie/lecture-rapide.md`](docs/theorie/lecture-rapide.md) · [`docs/pilotage/backlog/index.md`](docs/pilotage/backlog/index.md) |
+| comprendre la mission et les priorités | [`docs/methode/mission.md`](docs/methode/mission.md) |
+| écrire un résultat (fiche, JSON, commit, journal) | [`docs/methode/resultats.md`](docs/methode/resultats.md) |
+| ranger un fichier, revue de documentation, synthèse | [`docs/methode/rangement.md`](docs/methode/rangement.md) |
+| **charger le contexte** | [`docs/methode/contexte.md`](docs/methode/contexte.md) |
+| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+| **rapporter à l'humain, un round** | [`docs/methode/relations-humaines.md`](docs/methode/relations-humaines.md) |
+| **dessiner un schéma** | [`docs/methode/illustrations.md`](docs/methode/illustrations.md) |
+| lancer ou lire les portes | [`docs/methode/portes.md`](docs/methode/portes.md) |
+| étudier Panini/Nipada, la généalogie | [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md) |
+| concevoir un test d'entrée/sortie, corriger | [`docs/methode/miroir.md`](docs/methode/miroir.md) |
+| planifier une campagne, le matériel | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+| **le protocole sémantique** (rejouer, convergence, sens → texte, raisonnement gelé) | [`docs/theorie/protocole-semantique.md`](docs/theorie/protocole-semantique.md) |
+| **l'état courant** (synthèse + chantiers + questions) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
+| le **vocabulaire** (couche vs étage, termes du dépôt) | [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md) |
+| **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
+| la carte de la documentation | [`docs/README.md`](docs/README.md) |
+
+> **Chargement facultatif.** Les documents de cette table, `en-cours`, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le fichier de tâche suffit. Charger « pour être
+> complet » coûte et périme.
+
+> **Le contexte est un budget.** Par défaut : `AGENTS.md` + `en-cours` + **un** document de tâche
+> ([`docs/methode/contexte.md`](docs/methode/contexte.md) ; vérifier `tools/taille_documents.py`).
+
+## 4. Le minimum avant de conclure
+
+- l'état est à jour dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) (synthèse, chantiers, questions en attente) ;
+- la **roadmap** est à jour : le chantier fini y est marqué, le suivant est désigné ;
+- la fiche est dans `reports/`, le récit dans `journal/`, le commit porte le chiffre ;
+- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+- la revue de documentation passe, et les liens résolvent.
+- le budget de contexte est vérifié : `python3 tools/taille_documents.py`.
+- l'état est court et reprenable : `tools/verifie_en_cours.py` ; journal : `tools/verifie_journal.py`.
+- les schémas sont des SVG valides et référencés : `tools/verifier_schemas.py`.
+
+</system-reminder>
+
+### 👤 Utilisateur
+
+<system-reminder>
+The available skill catalog changed. This complete catalog replaces every earlier available-skills list in this session:
+
+<available_skills>
+- `microsoft-foundry`: Deploy, evaluate, fine-tune, and manage Foundry agents end-to-end with azd: hosted agent scaffold/run/deploy, prompt agent create, batch eval, continuous eval, prompt optimizer, Agent Optimizer scaffold, agent.yaml, dataset curation from traces, model fine-tuning (SFT/DPO/RFT). USE FOR: azd ai agent, azd provision/deploy, deploy agent, hosted agent, create agent, add tool to agent, invoke agent, evaluate agent, continuous eval, continuous monitoring, agent CI/CD, optimize prompt, improve prom...
+</available_skills>
+
+Use only names in this replacement catalog. If the user names a listed skill, or the task clearly matches its description, call the `skill` tool with the exact name before acting.
+A user may also invoke a skill directly; its <skill_content> block then appears in this conversation. Follow it, and do not call the `skill` tool again for that skill.
+</system-reminder>
+
+### 🤖 Assistant
+
+⏵ Je vérifie la portabilité du paquet DSH et les options réseau du serveur avant de répondre.
+
+- **bash** `{"command": "P=~/local/lib/node_modules/@deepseek-ai/dsh; echo \"=== dsh package\"; python3 -c \"\nimport json\nd=json.load(open('$P/package.json'))\nfor k in ('name','version','bin','os','cpu','engines'):\n    print(k, '=', d.get(k))\nprint('deps:', ', '.join(sorted(d.get('dependencies',{})))[:300] … [653 caractères tronqués]`
+
+  ```
+=== dsh package
+=== tui package
+cordis.patch.yml
+cordis.patch.yml.bak-20261012-101425
+cordis.yml
+node_modules
+package.json
+pnpm-lock.yaml
+pnpm-workspace.yaml
+{"name": "dsh-profile-dsh-tui", "private": true, "dependencies": {"@deepseek-harness-tui/dsh-tui": "^0.14.0"}, "dsh": {"profile": {"bundles": ["@deepseek-ai/dsh-base", "@deepseek-harness-tui/dsh-tui"], "patchReload": "live"}}}
+=== serveur host/api-key
+--host HOST                             ip address to listen, or bind to an UNIX socket if the address ends
+--port PORT                             port to listen (default: 8080)
+--api-key KEY                           API key to use for authentication, multiple keys can be provided as a
+--api-key-file FNAME                    path to file containing API keys, one per line; lines starting with a
+=== écoute/firewall
+LISTEN 0      512        127.0.0.1:8000       0.0.0.0:*    users:(("llama-server",pid=1077218,fd=55))
+sudo: a password is required
+192.168.1.129 dev enp0s25 lladdr 18:48:be:07:ac:86 REACHABLE 
+192.168.1.129 dev enp6s0 lladdr 18:48:be:07:ac:86 STALE 
+192.168.1.117 dev enp6s0 lladdr 3c:52:a1:fc:44:68 STALE 
+192.168.1.1 dev enp0s25 lladdr 9c:53:22:a9:f4:24 REACHABLE 
+192.
+… [223 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Current runtime context. This snapshot supersedes earlier runtime-context snapshots.
+
+Current DSH file policy: danger-full-access. The DSH file sandbox does not restrict file modifications by available operations.
+
+Approval prompts are disabled in this session: actions that require approval are rejected automatically — do not request sandbox escalation (do not set `sandbox_permissions`).
+
+### 🤖 Assistant
+
+⏵ Le TUI est un paquet séparé (`@deepseek-harness-tui/dsh-tui`) : je vérifie ses prérequis et son support Windows.
+
+- **bash** `{"command": "which dsh; readlink -f \"$(which dsh)\"; npm root -g 2>/dev/null; echo \"=== global\"; ls \"$(npm root -g)\" 2>/dev/null | head; ls \"$(npm root -g)/@deepseek-ai\" 2>/dev/null | head; echo \"=== profile packages\"; ls ~/.dsh/profiles/node_modules/@deepseek-harness-tui 2>/dev/null; ls ~/ … [226 caractères tronqués]`
+
+  ```
+/home/stephane/.local/bin/dsh
+/home/stephane/.local/lib/node_modules/@deepseek-ai/dsh/lib/bin.js
+/usr/local/lib/node_modules
+=== global
+@azure
+=== profile packages
+cordis
+cordis-plugin-group
+cordis-plugin-hmr
+cordis-plugin-include
+cordis-plugin-loader
+cordis-plugin-timer
+cosmokit
+dsh
+dsh-acp
+dsh-acp-app
+=== tui pkg
+/home/stephane/.dsh/profiles/dsh-tui/node_modules/@alcalzone/ansi-tokenize/package.json
+/home/stephane/.dsh/profiles/dsh-tui/node_modules/@deepseek-harness-tui/dsh-tui/package.json
+/home/stephane/.dsh/profiles/dsh-tui/node_modules/@img/colour/package.json
+  ```
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\nfor p in ['/home/stephane/.local/lib/node_modules/@deepseek-ai/dsh/package.json',\n          '/home/stephane/.dsh/profiles/dsh-tui/node_modules/@deepseek-harness-tui/dsh-tui/package.json']:\n    print('===',p)\n    try: d=json.load(open(p))\n    except Exc … [513 caractères tronqués]`
+
+  ```
+=== /home/stephane/.local/lib/node_modules/@deepseek-ai/dsh/package.json
+name = @deepseek-ai/dsh
+version = 0.2.0-rc.2
+description = dsh CLI: profile launch, plugin management, and configuration inspection
+bin = {'dsh': 'lib/bin.js'}
+type = module
+deps: @deepseek-ai/cordis, @deepseek-ai/cordis-plugin-include, @deepseek-ai/cordis-plugin-loader, @deepseek-ai/cordis-plugin-timer, @deepseek-ai/dsh-acp-app, @deepseek-ai/dsh-agent-instructions, @deepseek-ai/dsh-agent-preset, @deepseek-ai/dsh-agent-tool-presentation, @deepseek-ai/dsh-app-boot, @deepseek-ai/dsh-atomic-write, @deepseek-ai/dsh-base, @deepseek-ai/dsh-client-ui-agent-preset, @deepseek-ai/dsh-client-ui-cordis, @deepseek-ai/dsh-cmdline, @deepseek-ai/dsh-command-compact, @deepseek-ai/dsh-comm
+=== /home/stephane/.dsh/profiles/dsh-tui/node_modules/@deepseek-harness-tui/dsh-tui/package.json
+name = @deepseek-harness-tui/dsh-tui
+version = 0.14.0
+description = Interactive terminal interface for DeepSeek Harness agents, sessions and tools.
+bin = {'dsh-tui': './bin/dsh-tui.js', 'dst': './bin/dsh-tui.js'}
+engines = {'node': '^22.19 || >=24'}
+type = module
+deps: @alcalzone/ansi-tokenize, auto-bind, bidi-js, chalk, cli-boxes, cli-highlight, 
+… [306 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie la licence/repo du TUI et l'outil `bash` (le vrai point Windows).
+
+- **bash** `{"command": "python3 - <<'PY'\nimport json\np='/home/stephane/.dsh/profiles/dsh-tui/node_modules/@deepseek-harness-tui/dsh-tui/package.json'\nd=json.load(open(p))\nfor k in ('license','repository','homepage','bugs','os','engines'):\n    if k in d: print(k,'=',d[k])\nPY\necho \"=== outils\"; ls ~/.ds … [423 caractères tronqués]`
+
+  ```
+license = MIT
+repository = {'type': 'git', 'url': 'https://github.com/ccch1mneyyy/dsh-TUI.git'}
+homepage = https://github.com/ccch1mneyyy/dsh-TUI#readme
+bugs = {'url': 'https://github.com/ccch1mneyyy/dsh-TUI/issues'}
+engines = {'node': '^22.19 || >=24'}
+=== outils
+dsh-agent-tool-presentation
+dsh-base
+dsh-client-ui-tool
+dsh-compaction-tool-result-pruner
+dsh-repeat-tool-reminder
+dsh-tool-ask-user
+dsh-tool-bash
+dsh-tool-bash-persistent
+dsh-tool-call-timeout-policy
+dsh-tool-cordis
+dsh-tool-fs
+dsh-tool-fs-search
+dsh-tool-goal
+dsh-tool-jobs
+dsh-tool-pwsh
+=== bash tool
+=== dsh cli help
+Usage: dsh [--profile] <name> [options] [app-args...]
+       dsh plugin --profile <name> <pnpm-args...>
+
+dsh: boot a DeepSeek Harness profile — an ordered stack of plugin-bundle patch
+layers under your own overrides.
+
+Arguments:
+  args                           arguments for the booted profile's app (see:
+                                 dsh --profile <name> --help)
+
+Options:
+  -V, --version                  output the version number
+  --profile <name>               the profile under $DSH_HOME/profiles to boot
+  --from-default-profile <name>  initialize a new custom profile from a shipped
+                  
+… [620 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Le TUI est MIT et le DSH a un outil `pwsh` : je confirme le support Windows natif des outils.
+
+- **bash** `{"command": "for p in dsh-tool-pwsh dsh-tool-bash dsh-tool-fs dsh-base; do d=~/.dsh/profiles/node_modules/@deepseek-ai/$p; [ -d \"$d\" ] || { echo \"$p: absent\"; continue; }; python3 -c \"\nimport json\nd=json.load(open('$d/package.json'))\nprint('$p', d.get('version'), 'os=',d.get('os'), 'engines= … [421 caractères tronqués]`
+
+  ```
+dsh-tool-pwsh 0.2.0-rc.2 os= None engines= None desc= Model-facing pwsh tool over the bash executor seam
+dsh-tool-bash 0.2.0-rc.2 os= None engines= None desc= Model-facing bash tool with optional generic background-job and sandbo
+dsh-tool-fs 0.2.0-rc.2 os= None engines= None desc= Model-facing filesystem tools (read, write, edit) over the DeepSeek Ha
+dsh-base 0.2.0-rc.2 os= None engines= None desc= The shared dsh core as a profile bundle: the first patch layer of base
+=== pwsh impl
+/home/stephane/.dsh/profiles/node_modules/@deepseek-ai/dsh-tool-pwsh/lib/index.js:9:* Generic-job adaptation for pwsh process handles — the shell-agnostic twin
+/home/stephane/.dsh/profiles/node_modules/@deepseek-ai/dsh-tool-pwsh/lib/index.js:13:* @module @deepseek-ai/dsh-tool-pwsh/background
+/home/stephane/.dsh/profiles/node_modules/@deepseek-ai/dsh-tool-pwsh/lib/index.js:130:* Model-facing result rendering for the pwsh tool — the PowerShell twin of
+/home/stephane/.dsh/profiles/node_modules/@deepseek-ai/dsh-tool-pwsh/lib/index.js:138:* @module @deepseek-ai/dsh-tool-pwsh/render
+=== bash impl
+/home/stephane/.dsh/profiles/node_modules/@deepseek-ai/dsh-tool-bash/lib/index.js:9:* Generic-job adaptation for ba
+… [499 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Réponse : oui, et le TUI est déjà un paquet MIT forkable ; Windows natif est supporté via `pwsh`
+
+**Oui — et c'est plus simple que prévu.** Le TUI que tu utilises n'est pas dans le cœur DSH : c'est un paquet **séparé, MIT** — `@deepseek-harness-tui/dsh-tui` 0.14.0, dépôt [`ccch1mneyyy/dsh-TUI`](https://github.com/ccch1mneyyy/dsh-TUI). C'est du **Node/Ink**, sans restriction d'OS (`engines: node ^22.19 || >=24`), et le DSH de base fournit un outil **`pwsh`** (le jumeau PowerShell de `bash`) : **Windows natif est supporté**, pas seulement WSL.
+
+## L'architecture
+
+```
+Windows : dsh-tui (Node) ──HTTP──> Hauru : llama-server 192.168.1.101:8000/v1
+          outils pwsh/fs/git                 modèle qwen3-30b-a3b (GPU)
+```
+
+Le TUI, les fichiers et les outils tournent **sur Windows** ; le modèle et le GPU restent **sur Hauru**. Les outils `fs`, `fs-search`, `pwsh` sont cross-platform ; `bash` n'est nécessaire que si tu veux Git Bash/WSL.
+
+## Côté Hauru (le vrai prérequis)
+
+Le serveur n'écoute que `127.0.0.1` : Windows ne peut pas le joindre. Il faut :
+
+1. **`serve.sh`** : ajouter `HOST`/`KEY` → `--host 0.0.0.0 --api-key hauru-local` (le profil DSH envoie déjà `Authorization: Bearer hauru-local`).
+2. **Firewall LAN** : `sudo ufw allow from 192.168.1.0/24 to any port 8000 proto tcp` (le `sudo -n` demande ton mot de passe ; je ne peux pas le faire seul).
+3. **Test** : `curl -H 'Authorization: Bearer hauru-local' http://192.168.1.101:8000/v1/models` ; le garde-fou reste inchangé (port 8000 + modèle désigné).
+
+C'est ~30 min, et ça profite aussi à ton VS Code Windows.
+
+## Côté Windows
+
+**Natif (recommandé si PowerShell 7 est là)** :
+
+- Node **22.19+** ; `npm i -g @deepseek-ai/dsh` ;
+- profil `%USERPROFILE%\.dsh\profiles\local-win` : copie du profil `dsh-tui` (`package.json` + `cordis.yml` + ton patch) avec l'URL `http://192.168.1.101:8000/v1`, la clé, le modèle, le contexte 32768 ;
+- `dsh plugin --profile local-win install` puis `dsh local-win` ;
+- le `pwsh` tool (PowerShell 7) ; le `bash` désactivé dans le patch pour ne pas tenter Git Bash ;
+- un launcher `dsh-local.ps1` qui teste `/v1/models` puis lance le TUI ;
+- Windows Terminal pour l'Ink/ANSI.
+
+**WSL2 (le filet)** : Ubuntu + Node + DSH + le même profil ; le TUI dans Windows Terminal ; les outils Linux (`bash`, `rg`) ; le workspace dans WSL (`/mnt/c/...` ou un clone). C'est la voie la plus proche de ce que tu as sur Hauru.
+
+**Copilot/Continue Windows** : mêmes clés que sur Hauru, mais dans `%APPDATA%\Code\User\settings.json` (gateway `serverUrl: http://192.168.1.101:8000`, clé `hauru-local`, modèle, contexte 32768) et `%USERPROFILE%\.continue\config.yaml` (`apiBase` LAN). Les réglages que j'ai écrits sur Hauru ne s'appliquent pas à Windows.
+
+## « Notre propre version »
+
+Deux niveaux :
+
+1. **Configurée** (rapide) : le TUI upstream + le profil `local-win` + le launcher + un `windows/README.md` dans le dépôt. C'est « notre version » sans fork, et ça se maintient tout seul.
+2. **Forkée** (la vraie version maison) : le dépôt `dsh-TUI` est **MIT** ; on le fork, on met les défauts Hauru (provider, modèle, `pwsh`, contexte), le nom/ branding, et un installateur PowerShell. Le cœur DSH reste upstream. C'est 1-3 jours, pas des semaines — le TUI est un renderer React/Ink, pas un agent à réécrire.
+
+Un TUI écrit de zéro (Rust/Textual/.NET) serait un projet bien plus gros : il devrait réimplémenter la boucle d'agent, les outils et le protocole DSH. Inutile ici.
+
+## Les limites à inscrire
+
+- **32 k de contexte** (le serveur) ; les longues sessions seront tronquées.
+- **LAN** : latence faible, mais le serveur doit être exposé et **clé + firewall** ; pas de WAN, pas de `0.0.0.0` ouvert.
+- **4 slots** partagés avec les autres clients ; `serve.sh stop` pour la préemption.
+- **TUI tiers** : MIT, mais ce n'est pas DeepSeek qui le maintient ; le fork te rend autonome.
+- **`pwsh`** : PowerShell 7 à installer ; le `bash` reste optionnel (Git Bash/WSL).
+
+## Ce que je peux préparer
+
+1. `serve.sh` LAN + clé, la règle firewall (à exécuter avec ton sudo), et le test depuis Hauru ;
+2. le profil `local-win` (patch LAN, modèle, `pwsh`, subagent) et le launcher PowerShell ;
+3. le `windows/README.md` (Node/DSH/TUI, profil, launcher, Copilot/Continue Windows) ;
+4. le squelette du fork `dsh-TUI` (branding, défauts, installateur) si tu veux la version maison.
+
+Il me faut juste : **natif ou WSL**, le **workspace** (le repo Windows ou un clone WSL), et confirmer l'IP Windows (probablement **192.168.1.129**, d'après le bail ARP). Dis-moi, et je commence par l'exposition LAN + le profil.
+

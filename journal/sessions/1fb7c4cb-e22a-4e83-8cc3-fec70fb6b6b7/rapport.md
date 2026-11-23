@@ -7,14 +7,14 @@
 | Identifiant | `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-23 13:17 |
-| Durée | 0.1 h |
+| Durée | 1.0 h |
 | Tours | 1 |
-| Messages | 18 |
-| Appels d'outils | 28 |
-| Fichiers touchés | 0 |
-| Commandes | 17 |
+| Messages | 136 |
+| Appels d'outils | 151 |
+| Fichiers touchés | 6 |
+| Commandes | 127 |
 | Sous-agents | 0 |
-| Commits | 0 |
+| Commits | 1 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -25,7 +25,7 @@
 
 ### Tour 1 — révise le roadmap et l'état actuel, puis à la lumière des derniers essais préparons un tout petit modèle en Drave natif  … [122 caractères tronqués]
 
-*28 appels d'outils.* Actions notables :
+*151 appels d'outils.* Actions notables :
 
 - bash — List root and check doc sizes
 - bash — Show recent commits and status
@@ -41,7 +41,7 @@
 - bash — Grep docs for adressage/Huffman
 - bash — Read glossary family section, find 2.17 case
 - bash — Read gap-coding and unary glossary entries
-- … et 4 autres
+- … et 125 autres
 
 **Synthèse produite :**
 
@@ -55,6 +55,12 @@ I'll start by reading the roadmap and current state documents, then look at the 
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/codec_listes.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bench_listes.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-codec-listes.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/nuit-listes.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-listes-huffman.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 0 | 4 |
 
 ### Commandes exécutées (échantillon)
 
@@ -75,6 +81,30 @@ I'll start by reading the roadmap and current state documents, then look at the 
 - **T1** Read 8bits Kraft context
 - **T1** Check gates runner and env
 - **T1** Inspect a gate script and registry format
+- **T1** Inspect DRVM quant support
+- **T1** Read encoding module
+- **T1** Check torch, data, pinned corpus
+- **T1** Check corpora sizes
+- **T1** Locate python venv with torch
+- **T1** Find how native training is invoked
+- **T1** Search for torch installation
+- **T1** Test gpu-env torch
+- **T1** Read DRVM inference
+- **T1** Read DRVM writer and GPU guard
+- **T1** Read pinned corpus manifest
+- **T1** Read val split report
+- **T1** Check pinned corpus files
+- **T1** Read split report
+- **T1** Run codec autotest
+- **T1** Measure Huffman domination ratio
+- **T1** Add codebook cost and entropy-gap codec
+- **T1** Wire new codecs into resume and rerun autotest
+- **T1** Check domination numbers with codebook cost
+- **T1** Check hub vs uniform codec numbers
+- **T1** Print full codec table for three regimes
+- **T1** Debug plancher_marginal
+- **T1** Rewrite autotest with measured thresholds
+- … et 87 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -108,4 +138,53 @@ I'll start by reading the roadmap and current state documents, then look at the 
 - **T1** `| « Fusion divergente au rang 0 » et « 7,53 G évts/s » | **Fausses** — un état partagé à deux contrats de nettoyage ; valeurs réelles 3,66 / 4,99 G |`
 - **T1** `| Perplexité 20,29 (harnais Python) | **Invalidée** — `bpe_np.py` s'écarte du vrai pré-tokenizer Qwen2 sur 5 points (5,2 % d'identifiants). Le tokenizer Rust est conforme 737/737 ; la mesure est à rep`
 - **T1** `| « 27 PE suffisent, 3 % de la logique » | **Corrigée** — en comptant le lecteur : 51 voies, 41 % de la logique et 41 % de la M20K |`
+- **T1** `> validation vaut **4,0139** sur la **fin du train** (5 %) et **4,6792** sur le **`val.txt` épinglé** —`
+- **T1** `> **+16,57 %**. Le chiffre dépend du découpage, pas du modèle.`
+- **T1** `| **fin du train (5 %)** | **4,0139** | `work/n2ac/mix1024-100m.pt.json` (course du 17/11) |`
+- **T1** `| **écart** | **+16,57 %** | mêmes poids, mêmes jetons |`
+- **T1** `validation déplace la PPL de 16,6 %**, sans qu'une ligne du modèle change.`
+- **T1** `# NUMA : +47 % de décodage quand les experts sont en RAM (mesuré).`
+- **T1** `| `12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6` | Combien font 17 × 23 | 2026-11-23 11:35 | 0.0 h | [rapport](../sessions/12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6/rapport.md) · [digest](../sessions/12a9cd5a-0c8f`
+- **T1** `| 08:00 | `ad9906a0` | A5 CLOS — RAPPORT FINAL DU TERNAIRE : L'ENTROPIE EST AU PLANCHER (1,585 B/P, JACCARD = I.I.D. À LA 4ᵉ DÉCIMALE), LA LOCALITÉ EST NULLE ; RESTENT LE SEUIL (−9 À −13 %) ET LE MASQ`
+- **T1** `| 11:24 | `643f479c` | A6 — LA SEGMENTATION PAR SEUILS POSITIFS ET NÉGATIFS NE TROUVE PAS DE GROUPES (PARTAGE 0,78-0,95, NOYAU NÉGATIF 4 %, PAIRES OU CHAÎNES) : CHAQUE NEURONE A SON JEU DE CONNEXIONS `
+- **T1** `[still running after 60000ms; moved to background job bash-63]`
+- **T1** `uniforme_2%  (densité 2.0%, hubs 0, H(π) 10.38 bits)`
+- **T1** `uniforme_10%  (densité 10.0%, hubs 0, H(π) 10.90 bits)`
+- **T1** `hubs_2%_h64  (densité 2.0%, hubs 16, H(π) 8.60 bits)`
+- **T1** `hubs_10%_h256  (densité 10.0%, hubs 128, H(π) 9.31 bits)`
+- **T1** `55:64 listes de 2 048 adresses, 2 % et 10 % de densité, hubs partagés ou non`
+- **T1** `86:Sans lui, un code paraît moins cher qu'il n'est — c'est exactement l'erreur du ×2,17.`
+- **T1** `248:niveaux (préfixe connu + queue entropique) — **2 ms de décodage par liste**, un `bitmap` de`
+- **T1** `156:différence à 3 graines) et meilleur que `taille` de 0,0202 bpb (**32 σ**), tout en coûtant 45 %`
+- **T1** `AssertionError: libre : 432 listes pour un modèle à 3 blocs × 48`
+- **T1** `- **N2 — 100 M mesuré · corpus épinglé** : banc apparié — greedy **0,882** vs **0,884** (34 M), répétition **6** vs **9** ; [fiche](../../reports/rapport-banc-generation-100m.md) ; **corpus épinglé** `
+- **T1** `- **N4 — grammaticalité et données** (18/11) : GV **6,90 → 1,45** (34 → 73 M) ; **135,5 Go**, **7,5 Go** exploitable ; dédup **par ligne** **8,042 %** — corpus v2 **6,90 Go** épinglé (`9861fb39…`) ; [`
+- **T1** `- **A2.6 — la règle des experts** (18-19/11) : bande **7,0 Go/s** (16 : aucun gain), chemins optimisés lents, PPL **37,2013** ; **branchée** en trace sous opt-in sur le vrai 30B (**1,10 Go/jeton · 156`
+- **T1** `- **A5 — localité des poids, 27B** (22/11) : fenêtre **nulle** (droite 45° au bf16 comme au ternaire, couche 63 exceptée), lignes **gaussiennes** ; **seul gain, le seuil 0,75× : 1,55 b/p contre 1,71**`
+- **T1** `29:| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4/A5.4 bloqués** ; **A6.2 libre** (MoE 18 Go) ; **A2.6 mesuré** (experts 7,0 Go/s, tête Q8_0/Q6_K dans la règl`
+- **T1** `**Mis à jour : 2026-11-23, 14 h 25 HNE (listes : Huffman dominé ×2,10 ; préfixe partagé imposé −38 % à qualité égale)**`
+- **T1** `porte-a2.6-experts     ✅                           1 s    ✅ bande 4,93/6,99 Go/s · coût 156,9 ms pour 1,097 Go/jeton · refus nommé · trace`
+- **T1** `A6 — LA SEGMENTATION PAR SEUILS POSITIFS ET NÉGATIFS NE TROUVE PAS DE GROUPES (PARTAGE 0,78-0,95, NOYAU NÉGATIF 4 %, PAIRES OU CHAÎNES) : CHAQUE NEURONE A SON JEU DE CONNEXIONS PRIVÉ`
+- **T1** `A5 CLOS — RAPPORT FINAL DU TERNAIRE : L'ENTROPIE EST AU PLANCHER (1,585 B/P, JACCARD = I.I.D. À LA 4ᵉ DÉCIMALE), LA LOCALITÉ EST NULLE ; RESTENT LE SEUIL (−9 À −13 %) ET LE MASQUE À 40 % (−12,5 %, À V`
+- **T1** `ne gagne que 0-2,4 % (plancher d'entropie), pas d'espace d'indices global (corps`
+- **T1** `r >= 0,90, tête r ≈ 0). Deux gains réels : seuil ternaire −9 à −13 % à erreur`
+- **T1** `égale, masque à 40 % −12,5 % à erreur de reconstruction égale (PPL à faire).`
+- **T1** `ÉTAT — LA PUCE A5 RAMENÉE À 55 MOTS : LE VERDICT SUR L'ORDRE (0-2,5 %) ET SUR LE MASQUE (−12,5 %) CONSERVÉ, LES LIENS AUSSI`
+- **T1** `[still running after 60000ms; moved to background job bash-127]`
+
+## 5. Erreurs rencontrées
+
+7 sorties en erreur ou divergentes. Les premières :
+
+- **T1** : [stderr] Traceback (most recent call last):   File "<string>", line 1, in <module>     import torch,numpy;print(torch.__version__, numpy.__version__, torch.cuda.is_available())     ^^^^^^^^^^^^^^^^^^ 
+- **T1** : [stderr] Traceback (most recent call last):   File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/codec_listes.py", line 540, in <module>     main()     ~~~~^^   File "/home/stephane/Data13TB/
+- **T1** : ok [stderr] Traceback (most recent call last):   File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/codec_listes.py", line 583, in <module>     main()     ~~~~^^   File "/home/stephane/Data13
+- **T1** : train 16000000 o · val 1500000 o · pin fae5bb7389c6c0a93d3d4400886d7912fe4afdb1788fe2df34eb1b3d01acb52f · cpu   libre d=0.1 graine=1     pas     1 · bpb 8.0236 · 0 s     pas   200 · bpb 3.9678 · 17 s 
+- **T1** : bpb 3.6601 · hubs 0 · hub_bitmap 1024.0 · huffman 1018.0 bits/liste   hubs d=0.1 graine=1     bpb 3.6616 · hubs 0 · hub_bitmap 1024.0 · huffman 949.8 bits/liste   hubs d=0.1 graine=2     bpb 3.6604 · 
+- **T1** : 0 [exit code: 1]
+- **T1** : -rw-r--r--. 1 stephane stephane 80448 23 nov 14:08 reports/listes-huffman-rodage.json 0 [exit code: 1]
+
+## 6. Commits
+
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/commit-msg.txt <<'EOF' LISTES — L'ADRESSAGE HUFFMAN EST DOMINÉ (×2,10) ; LE PRÉFIXE PARTAGÉ IMP
 
