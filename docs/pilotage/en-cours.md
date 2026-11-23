@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-22, 16 h 30 HNE (A5 — la localité des poids est nulle, la fenêtre suit la droite 45° ; le seul gain est le seuil ternaire, −9 à −13 % ; et la liste afférente est une empreinte de sens, mais elle ne compacte rien et la tête n'a pas les canaux du corps)**
+**Mis à jour : 2026-11-23, 07 h 25 HNE (la passe de nuit : 91 portes, 88/3 — les deux rouges structurelles, `sessions` transiente corrigée)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 
@@ -38,8 +38,8 @@
 - **N4 — grammaticalité et données** (18/11) : GV **6,90 → 1,45** (34 → 73 M) ; **135,5 Go**, **7,5 Go** exploitable ; dédup **par ligne** **8,042 %** — corpus v2 **6,90 Go** épinglé (`9861fb39…`) ; [grammaticalité](../../reports/rapport-grammaticalite-100m.md), [données](../../reports/rapport-donnees-inventaire.md), [blocs](../../reports/rapport-dedup-blocs.md), [lignes](../../reports/rapport-dedup-lignes.md).
 - **N — l'entraînement, les corpus et le décodage** (18-21/11) : 73 M **4,6792 → 3,0098** ; **150 M** v1 **2,844** / v2 **3,038** ; **nuit** : palier 1 (3,69 Go) **7,03-7,05** à 110k, il plafonne ; **rejeu des fenêtres** (défaut trouvé, `--compteur-suite` validé) ; **matrice** : dans le registre 2,68-2,74 pour tous, **hors registre le plein texte gagne** (3,58) ; [nuit](../../reports/rapport-nuit-palier1-110k.md), [matrice](../../reports/ppl-matrice-bloc2.json), [rejeu](../../reports/rapport-rejeu-des-fenetres.md), [sélection](../../reports/rapport-selection-contenu.md).
 - **A2.6 — la règle des experts** (18-19/11) : bande **7,0 Go/s** (16 : aucun gain), chemins optimisés lents, PPL **37,2013** ; **branchée** en trace sous opt-in sur le vrai 30B (**1,10 Go/jeton · 156,9 ms → VRAM**), **15/15** tests, **porte** dédiée ; la **décision**, les **bandes** et le garde des clusters ; **lire** les clusters reste ; [recon](../../reports/rapport-a2.6-reconnaissance.md), [bande](../../reports/rapport-a2.6-bande-experts.md), [branchement](../../reports/rapport-a2.6-branchement.md).
-- **A5 — localité des poids, 27B** (22/11) : la fenêtre d'origines suit la **droite 45°** sur le bf16 et le ternaire (neuf matrices, cinq couches, `B = 32` et 128 ; le milieu est plat, seule la couche 63 diffère) ; lignes **gaussiennes** (décile 0,444 contre 0,439) ; le dé-tournement exact ne récupère rien ; **seul gain, le seuil** 0,75× — **1,55 b/p contre 1,71** à erreur égale (**−9 à −13 %**) — [fiche](../../reports/rapport-localite-poids-27b.md), [JSON](../../reports/localite-poids-27b.json). Suite : **PPL** contre 4,7165.
-- **A5 — indices sémantiques, 27B** (22/11) : l'empreinte de sens est **faible mais réelle** (12 % de traductions dans le top-10 contre 0 %) ; la **seule** structure franche est **efférente et précoce** (couche 0 : 40 hubs, tous dans `v`) ; **l'ordre des adresses ne gagne que 0-2,5 %** (plancher d'entropie) ; le levier est le masque à 40 %, **−12,5 %** à erreur égale — [fiche](../../reports/rapport-indices-semantiques-27b.md), [JSON](../../reports/indices-semantiques-27b.json).
+- **A5 — localité des poids, 27B** (22/11) : fenêtre **nulle** (droite 45° au bf16 comme au ternaire, couche 63 exceptée), lignes **gaussiennes** ; **seul gain, le seuil 0,75× : 1,55 b/p contre 1,71** à erreur égale (**−9 à −13 %**) — [fiche](../../reports/rapport-localite-poids-27b.md), [JSON](../../reports/localite-poids-27b.json). Suite : **PPL** contre 4,7165.
+- **A5 — indices sémantiques, 27B** (22/11) : l'empreinte de sens est **faible mais réelle** (12 % dans le top-10 contre 0 %) ; l'**ordre des adresses ne gagne que 0-2,5 %** (plancher d'entropie) ; le levier est le **masque à 40 %, −12,5 %** à erreur égale — [fiche](../../reports/rapport-indices-semantiques-27b.md), [JSON](../../reports/indices-semantiques-27b.json).
 
 ## Les chiffres de l'état
 
@@ -53,7 +53,7 @@
 | documents de `docs/` | **131** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **240** / **15** (14 terminés, 1 ouvert) | `python3 tools/audit_sessions.py` |
-| dernière passe | **21/11 04 h 10 → 06 h 12** : **91** portes, **88/3** — `indice` (848 s) et `melange` (105 s) structurelles, et `sessions` **rouge** (heartbeat de S périmé de 1 305 min), **corrigé et re-vérifié vert** ; machine chargée (deux runs) | `work/portes/roue-1121-0410/registre.txt` |
+| dernière passe | **22/11 22 h 51 → 23/11 00 h 49** : **91** portes, **88/3** — `indice` (829 s) et `melange` (107 s) structurelles, `sessions` transiente (heartbeat périmé de 651 min) **rejouée verte** ; machine au repos | `work/portes/nuit-1122-2250/registre.txt` |
 
 ## Les chantiers et leurs bloquants
 

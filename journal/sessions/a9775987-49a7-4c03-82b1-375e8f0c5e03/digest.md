@@ -4976,3 +4976,324 @@ C'est la mesure du tour précédent qui rend la règle concrète : **1 005×** e
 
 **Prochaine action** : il est ~14 h, donc en **remisée** — c'est le moment de préparer la nuit (scripts, dry-run, budget, heure d'arrêt), puis d'appliquer `cout_api.py --seuil-nuit 1` sur 7 nuits.
 
+
+## Tour 4
+
+### 👤 Utilisateur
+
+on est la nuit
+
+### 🤖 Assistant
+
+⏵ Vérification de l'heure et des ressources avant d'appliquer la règle de nuit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%Y-%m-%d %H:%M %Z'; echo \"--- claims\"; python3 -c \"\nimport json,pathlib\np=pathlib.Path('work/ressources.json')\nif p.exists():\n    d=json.loads(p.read_text())\n    for c in d.get('claims',[]): print(c)\n\" 2>/dev/null |  … [275 caractères tronqués]`
+
+  ```
+2026-11-22 22:50 EST
+--- claims
+--- gpu
+0, 0 %, 1 MiB
+1, 0 %, 1 MiB
+--- porte script
+#!/bin/bash
+# toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait.
+#
+# POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS
+# (`--attn-window` en réparti) que le v7 avait **délibérément retiré** en faisant voyager les
+# trois réglages dans la trame (`main.rs:4432`). La porte ne pouvait donc plus passer — et
+# personne ne l'a vu, parce que les portes étaient lancées **une par une**, à la main, quand
+# on touchait la fonctionnalité du jour. Une porte qu'on croit verte et qui n'a pas tourné est
+# exactement le défaut que ce dépôt traque (un drapeau inerte, une mesure qui ne mesure rien) :
+# ici, appliqué aux instruments eux-mêmes.
+#
+# Ce que fait ce script, et ce qu'aucun autre ne faisait :
+#   1. il lance **TOUTES** les `tools/porte-*.sh`, séquentiellement ;
+#   2. il ne s'arrête PAS à la première rouge — il veut le tableau, pas la première tuile ;
+#   3. il borne chaque porte dans le temps (`DELAI`, 1800 s par défaut) : une porte qui pend
+#      est une porte ROUGE, pas une porte qu'on attend ;
+#   4. il garde le journal de chacune (`JOURNAUX`) et
+… [668 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"next action\\|Prochaine action\\|plan de nuit\\|nuit\" docs/pilotage/en-cours.md | head -12; echo \"--- plans nuit\"; ls work/plan-nuit* docs/pilotage/plan-nuit* 2>/dev/null; echo \"--- derniere passe\"; ls -dt work/portes/ … [93 caractères tronqués]`
+
+  ```
+9:> Contrat : [`continuite.md`](../methode/continuite.md) · sessions terminées :
+21:- **Ambition** : le prix d'une tâche en deux lignes, et la nuit plus jamais « gratuite » par convention.
+23:- **Objectif final** : deux compteurs, une règle de nuit, des leviers chiffrés.
+25:- **Ce qu'elle fait** : les **deux usages** et les leviers : **−44,67 $** en déplaçant le plein, **−41,9 $** (projection) par un contexte court, la nuit à scripts.
+27:- **Prochaine action** : appliquer le **cycle** (préparer avant 19:30, exécuter en local) et `cout_api.py --seuil-nuit 1` sur les 7 prochaines nuits ; viser **< 30 %** au plein.
+33:- **Coût — deux usages** : **149,03 $** DSH contre **0,148 $** professeur (**1 005×**) ; **règle 12** : la nuit se prépare en remisée et s'exécute en local ([fiche](../../reports/rapport-cout-deux-usages.md), [cycle](../../docs/pilotage/plans-tarif.md)).
+39:- **N — l'entraînement, les corpus et le décodage** (18-21/11) : 73 M **4,6792 → 3,0098** ; **150 M** v1 **2,844** / v2 **3,038** ; **nuit** : palier 1 (3,69 Go) **7,03-7,05** à 110k, il plafonne ; **rejeu des fenêtres** (défaut trouvé, `--compteur-suite` validé) ; **matrice** : dans le registre 2,68-2,74 pour tous, *
+… [653 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ 22 h 50, fenêtre pleine : je lance la passe locale préparée, sans travail d'agent
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"JOURNAUX\\|registre\" tools/toutes-les-portes.sh | head -10", "description": "Check gates registry path convention"}`
+
+  ```
+17:#   4. il garde le journal de chacune (`JOURNAUX`) et n'affiche qu'une ligne par porte ;
+32:JOURNAUX=${JOURNAUX:-work/portes-$(date +%m%d-%Hh%M)}
+33:mkdir -p "$JOURNAUX"
+52:echo "    journaux : $JOURNAUX"
+55:    j="$JOURNAUX/$nom.log"
+75:    printf '%s %s %s\n' "$nom" "$code" "$dt" >> "$JOURNAUX/registre.txt"
+78:echo "--- $vertes vertes, $rouges rouges ---" | tee -a "$JOURNAUX/registre.txt"
+83:        tail -6 "$JOURNAUX/$nom.log" | sed 's/^/    /'
+85:    echo "Journaux complets : $JOURNAUX"
+89:echo "Journaux : $JOURNAUX"
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && D=work/portes/nuit-1122-2250 && mkdir -p \"$D\" && cat > \"$D/plan.md\" <<'PLAN'\n# Nuit du 22 au 23/11 — la passe complète des portes\n\n- **Objectif** : les 91 portes, leur verdict, le registre.\n- **Commande** : `JOURNAUX=$PWD/wor … [930 caractères tronqués]`
+
+  ```
+--- lancement
+2026-11-22 22:51 EST
+--- début
+=== PASSE COMPLÈTE DES PORTES (91 portes, borne 1800 s) ===
+    journaux : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/portes/nuit-1122-2250
+  porte-a2.6-experts     ✅                           1 s    ✅ bande 4,93/6,99 Go/s · coût 156,9 ms pour 1,097 Go/jeton · refus nommé · trace
+--- processus
+300004 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && D=work/portes/nuit-1122-2250 && mkdir -p "$D" && cat > "$D/plan.md" <<'PLAN' # Nuit du 22 au 23/11 — la passe complète des portes  - **Objectif** : les 91 portes, leur verdict, le registre. - **Commande** : `JOURNAUX=$PWD/work/portes/nuit-1122-2250 bash tools/toutes-les-portes.sh`. - **Attendu** : les vertes + les rouges tolérées (`indice`, `melange`, cf. `references-non-regression.md`) ;   toute autre rouge est une régression. - **Contrôle** : `awk '$2 != 0' work/portes/nuit-1122-2250/registre.txt` — jamais les marqueurs. - **Arrêt** : 1 800 s par porte (au-delà, la porte est rouge). - **Budget** : local (GPU/CPU), zéro token ; l'agent lance et lit à 11:30, il n'analyse pas la nuit. PLAN date '+%Y-%m-%d %H:%M %Z' > "$D/lancement.txt" && setsid nohup env JOURNAUX="$PWD/$
+… [1450 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification que la passe détachée tourne bien
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && pgrep -af \"toutes-les-portes\" | head -2; echo \"---\"; tail -2 work/portes/nuit-1122-2250/sortie.txt; echo \"--- lignes registre\"; wc -l < work/portes/nuit-1122-2250/registre.txt 2>/dev/null || echo 0", "description": "Confirm the … [32 caractères tronqués]`
+
+  ```
+300013 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && D=work/portes/nuit-1122-2250 && mkdir -p "$D" && cat > "$D/plan.md" <<'PLAN' # Nuit du 22 au 23/11 — la passe complète des portes  - **Objectif** : les 91 portes, leur verdict, le registre. - **Commande** : `JOURNAUX=$PWD/work/portes/nuit-1122-2250 bash tools/toutes-les-portes.sh`. - **Attendu** : les vertes + les rouges tolérées (`indice`, `melange`, cf. `references-non-regression.md`) ;   toute autre rouge est une régression. - **Contrôle** : `awk '$2 != 0' work/portes/nuit-1122-2250/registre.txt` — jamais les marqueurs. - **Arrêt** : 1 800 s par porte (au-delà, la porte est rouge). - **Budget** : local (GPU/CPU), zéro token ; l'agent lance et lit à 11:30, il n'analyse pas la nuit. PLAN date '+%Y-%m-%d %H:%M %Z' > "$D/lancement.txt" && setsid nohup env JOURNAUX="$PWD/$D" bash tools/toutes-les-portes.sh > "$D/sortie.txt" 2>&1 < /dev/null & echo "pid=$!" >> "$D/lancement.txt"; sleep 3; echo "--- lancement"; cat "$D/lancement.txt"; echo "--- début"; head -6 "$D/sortie.txt" 2>/dev/null; echo "--- processus"; pgrep -af "toutes-les-portes" | head -3
+300016 bash tools/toutes-les-portes.sh
+---
+    journaux : /home/steph
+… [226 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan de la nuit
+
+Vu : **22 h 51 EST**, fenêtre **pleine** (19:30 → 11:30). J'applique la règle 12 : pas de travail d'agent coûteux, on exécute local.
+
+## Lancé
+
+La **passe complète des portes** (script préparé, 91 portes, borne 1 800 s/porte) tourne en détaché :
+
+- **plan** : `work/portes/nuit-1122-2250/plan.md` — objectif, attendu, contrôle, arrêt, budget ;
+- **registre** : `work/portes/nuit-1122-2250/registre.txt` ;
+- **sortie** : `work/portes/nuit-1122-2250/sortie.txt` ;
+- **état** : PID `300016`, première porte `a2.6-experts` ✅ (1 s).
+
+**Attendu** : les vertes + les rouges **tolérées** (`indice`, `melange`, cf. `references-non-regression.md`) ; toute autre rouge est une régression. **Contrôle** : `awk '$2 != 0' work/portes/nuit-1122-2250/registre.txt` — jamais les marqueurs.
+
+## Ce que je ne fais pas cette nuit
+
+- Pas d'analyse des résultats, pas d'exploration, pas de nouveau chantier : l'agent **lance, vérifie, note**.
+- La lecture du registre, la fiche et `cout_api.py --seuil-nuit 1` attendent **11:30**, l'ouverture de la remisée.
+
+Au matin :
+
+```bash
+tail -3 work/portes/nuit-1122-2250/sortie.txt
+awk '$2 != 0' work/portes/nuit-1122-2250/registre.txt
+```
+
+Ce tour est le seul coût agent de la nuit ; le reste est GPU/CPU local. Si une porte rouge non tolérée apparaît, elle sera nommée à 11:30 — pas corrigée à chaud au plein tarif.
+
+
+## Tour 5
+
+### 👤 Utilisateur
+
+go
+
+### 🤖 Assistant
+
+⏵ « go » : je vérifie la passe et je mesure le coût de la nuit en cours
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"=== passe\"; pgrep -af \"toutes-les-portes\" | grep -v pgrep | head -2; wc -l < work/portes/nuit-1122-2250/registre.txt; tail -2 work/portes/nuit-1122-2250/sortie.txt; echo \"=== coût de la nuit (traces vivantes)\"; python3 to … [258 caractères tronqués]`
+
+  ```
+=== passe
+92
+      ❌ mandat périmé (651 min) : a9775987-49a7-4c03-82b1-375e8f0c5e03 — heartbeat à rafraîchir
+Journaux complets : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/portes/nuit-1122-2250
+=== coût de la nuit (traces vivantes)
+  DSH (l'agent)   :  58415 messages ·  19589553464 tokens · 149.547 $
+    fenêtres      : remisé  60.194 $ · plein  89.352 $ · nuit 109.978 $ (dont plein  89.352 $)
+    nuit du 2026-11-23    0.015 $  · plein  0.005 $ ·     6 messages
+    nuit du 2026-11-22    0.741 $  · plein  0.000 $ ·   463 messages
+  ✅ seuil de nuit tenu : 2026-11-23 0.015 $ ≤ 1.000 $
+  ```
+
+### 🤖 Assistant
+
+⏵ La passe est finie : je lis le verdict (le heartbeat périmé est une rouge attendue)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"=== rouges\"; awk '$2 != 0' work/portes/nuit-1122-2250/registre.txt; echo \"=== résumé\"; grep -E \"vertes|rouges|PASSE|❌\" work/portes/nuit-1122-2250/sortie.txt | tail -12; echo \"=== durées max\"; sort -k3 -n -r work/portes/ … [94 caractères tronqués]`
+
+  ```
+=== rouges
+porte-indice 1 829
+porte-melange 1 107
+porte-sessions 1 0
+--- 88 vertes, 3 rouges ---
+=== résumé
+=== PASSE COMPLÈTE DES PORTES (91 portes, borne 1800 s) ===
+  porte-indice           ❌ code 1                  829 s    ❌ l'indice extérieur tombe à 482 jetons de l'aiguille et l'indice TÉMOIN (même invite, questio
+  porte-melange          ❌ code 1                  107 s    ❌ l'état de A ne rend pas le code de A dans une
+  porte-sessions         ❌ code 1                    0 s    ❌ mandat périmé (651 min) : a9775987-49a7-4c03-82b1-375e8f0c5e03 — heartbeat à rafraîchir
+--- 88 vertes, 3 rouges ---
+      ❌ l'indice extérieur tombe à 482 jetons de l'aiguille et l'indice TÉMOIN (même invite, question qui ne la désigne pas) à 459 : l'écart est nul ou négatif, donc rien n'est établi sur ce texte (hasard 370 / témoin 370)
+      ❌ l'état de A ne rend pas le code de A dans une
+      ❌ mandat périmé (651 min) : a9775987-49a7-4c03-82b1-375e8f0c5e03 — heartbeat à rafraîchir
+=== durées max
+porte-indice 1 829
+porte-greffe 0 641
+porte-homeostasie 0 603
+porte-vision 0 565
+porte-profondeur-routee 0 527
+  ```
+
+### 🤖 Assistant
+
+⏵ Verdict : 88/3 — les deux rouges tolérées, `sessions` transiente (mon heartbeat). Je la corrige et je rejoue.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%Y-%m-%d %H:%M %Z'; stat -c '%y' work/portes/nuit-1122-2250/sortie.txt; git log --oneline -2; git status --porcelain | head; grep -n \"Heartbeat\" journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md", "description":  … [36 caractères tronqués]`
+
+  ```
+2026-11-23 07:21 EST
+2026-11-23 00:49:02.244934083 -0500
+015472d9 ÉTAT — LA PUCE A5 RAMENÉE À 55 MOTS : LE VERDICT SUR L'ORDRE (0-2,5 %) ET SUR LE MASQUE (−12,5 %) CONSERVÉ, LES LIENS AUSSI
+2685cf58 A5 — L'ORDRE SIGNIFIANT DES ADRESSES NE GAGNE QUE 0 À 2,5 % (LES LISTES SONT AU PLANCHER D'ENTROPIE À 0,3 % PRÈS) ; LE LEVIER EST LA REPRÉSENTATION : MASQUE À 40 % + SIGNES + ÉCHELLES = 7 663 BITS CONTRE 8 756 POUR LE TERNAIRE DENSE, −12,5 % À ERREUR ÉGALE
+ M journal/README.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md
+ M journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md
+ M journal/sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md
+ M journal/sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md
+15:- **Heartbeat** : 2026-11-22 13:45 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ 07 h 21, la passe a fini à 00 h 49 : je corrige le heartbeat et j'inscris le verdict
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"dernière passe\" docs/pilotage/en-cours.md; python3 tools/taille_documents.py 2>&1 | grep -E \"T0 max|violation|✅ tous\"; git log -1 --format='%ci' 015472d9; awk '$2 != 0' work/portes/nuit-1122-2250/registre.txt | wc -l", " … [52 caractères tronqués]`
+
+  ```
+56:| dernière passe | **21/11 04 h 10 → 06 h 12** : **91** portes, **88/3** — `indice` (848 s) et `melange` (105 s) structurelles, et `sessions` **rouge** (heartbeat de S périmé de 1 305 min), **corrigé et re-vérifié vert** ; machine chargée (deux runs) | `work/portes/roue-1121-0410/registre.txt` |
+  T0 max : 4045 mots (budget 4 000)
+  ❌ 1 violation(s) :
+2026-11-22 18:05:06 -0500
+4
+  ```
+
+### 🤖 Assistant
+
+⏵ T0 dépasse (4 045) : je lis l'état pour resserrer sans perdre de fait
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "offset": 31, "limit": 28}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md</path>
+<type>file</type>
+<content>
+31: ## Ce qui est en cours
+32: 
+33: - **Coût — deux usages** : **149,03 $** DSH contre **0,148 $** professeur (**1 005×**) ; **règle 12** : la nuit se prépare en remisée et s'exécute en local ([fiche](../../reports/rapport-cout-deux-usages.md), [cycle](../../docs/pilotage/plans-tarif.md)).
+34: - **N2 — 100 M mesuré · corpus épinglé** : banc apparié — greedy **0,882** vs **0,884** (34 M), répétition **6** vs **9** ; [fiche](../../reports/rapport-banc-generation-100m.md) ; **corpus épinglé** (manifeste `fae5bb73…`, `--verifie` 6,5 s) ; **val épinglé 4,6792** contre **4,0139** sur la fin du train (**+16,57 %**, mêmes poids) — [pin](../../reports/rapport-corpus-epingle.md), [val](../../reports/rapport-natif-val-deux-decoupages.md).
+35: - **L — le bloc langue** : contrat ; frontière script 1,0 / langue 0,137/0,9687 ; fusion réparée **0,9309/0,8226/0,8784/0,9954**.
+36: - **R0.7 / W2–W3 — le tagger** : 402 **0,9198 → 0,9643**, H50 **0,6842 → 0,8607** ; défaut hors ligne **0 socket**, `--tagger` **code 4** sans clé ; **lot 612 exécuté** (11:30, **608 appels**, 87 550 tokens, *
+… [4255 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Compression des deux puces A5, verdict de la passe et heartbeat à 07 h 25
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib, re\np=pathlib.Path('docs/pilotage/en-cours.md'); t=p.read_text()\n# en-tête : la passe est le dernier résultat, la date doit être celle du commit\nm=re.search(r\"\\*\\*Mis à jour : 2026-11-22, 13 h 2 … [3342 caractères tronqués]`
+
+  ```
+T0 max : 4045 mots (budget 4 000)
+  ❌ 1 violation(s) :
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+AssertionError: en-tête introuvable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,5p docs/pilotage/en-cours.md; grep -n \"Heartbeat\" journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md", "description": "Read current header exactly"}`
+
+  ```
+# En ce moment
+
+**Mis à jour : 2026-11-22, 16 h 30 HNE (A5 — la localité des poids est nulle, la fenêtre suit la droite 45° ; le seul gain est le seuil ternaire, −9 à −13 % ; et la liste afférente est une empreinte de sens, mais elle ne compacte rien et la tête n'a pas les canaux du corps)**
+
+> **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
+15:- **Heartbeat** : 2026-11-22 13:45 EST
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib, re\np=pathlib.Path('docs/pilotage/en-cours.md'); lignes=p.read_text().splitlines()\nfor i,l in enumerate(lignes):\n    if l.startswith('**Mis à jour : 2026-11-22'):\n        lignes[i]=\"**Mis à jour  … [3204 caractères tronqués]`
+
+  ```
+en-cours mots 1555
+  T0 max : 3954 mots (budget 4 000)
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+### 🤖 Assistant
+
+⏵ Heartbeat corrigé : je rejoue la porte sessions et j'ajoute le récit de la passe
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && bash tools/porte-sessions.sh; echo \"porte=$?\"; python3 tools/verifie_en_cours.py; python3 tools/sessions.py --check --strict; python3 tools/audit_sessions.py --verifier | tail -1", "description": "Re-run sessions gate after heartbe … [8 caractères tronqués]`
+
+  ```
+autotest OK : plan valide, périmètre dupliqué refusé, champ manquant refusé, pause sans heartbeat exigé, mandat long avec claim accepté, reservation imbriquée avertie sans refus
+  ✅ plans cohérents
+PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+porte=0
+  en-cours · 1555 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ plans cohérents
+  ✅ chaque mandat ouvert est dans en-cours ; chaque session d'en-cours a un plan
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('journal/2026-11-22/README.md'); t=p.read_text()\nold=\"<!-- /notes -->\"\nnew=\"\"\"### La passe de nuit (22 h 51 → 00 h 49)\n\nLa passe complète a tourné **en local**, 91 portes : ** … [590 caractères tronqués]`
+
+  ```
+journal ok
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+ M docs/pilotage/en-cours.md
+ M journal/2026-11-22/README.md
+ M journal/README.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md
+ M journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md
+ M journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md
+ M journal/sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md
+ M journal/sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit de la passe de nuit et de son verdict
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/en-cours.md journal && git commit -m \"PASSE DE NUIT — 91 PORTES, 88 VERTES, 3 ROUGES : INDICE (829 S) ET MELANGE (107 S) STRUCTURELLES, SESSIONS TRANSIENTE (HEARTBEAT PÉRIMÉ DE 651 MIN) REJOUÉE VERTE ; MACHINE  … [683 caractères tronqués]`
+
+  ```
+started background job bash-187
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente du commit (hook d'archivage)
+
+- **job_output** `{"job_id": "bash-187", "timeout_ms": 600000, "wait": true}`

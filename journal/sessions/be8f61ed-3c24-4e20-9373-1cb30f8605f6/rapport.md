@@ -9,7 +9,7 @@
 | Début | 2026-11-22 09:43 |
 | Durée | 8.4 h |
 | Tours | 14 |
-| Messages | 232 |
+| Messages | 233 |
 | Appels d'outils | 224 |
 | Fichiers touchés | 6 |
 | Commandes | 175 |
@@ -673,7 +673,43 @@ Ma première mesure donnait un groupement par blocs d'entrée (0,0932 dans le bl
 
 **Synthèse produite :**
 
-⏵ Écrire l'optimisation mesurée (et la correction de la métrique)
+⏵ Bilan : ce que vaut vraiment la réorganisation des adresses
+
+Approfondi et mesuré. Le résultat est net, et il inclut une correction de ma part : **un ordre signifiant fait gagner 0 à 2,5 %, pas 12 %** — les listes sont déjà à leur plancher d'entropie. Le levier réel est ailleurs, dans le choix de représentation.
+
+\## La bonne métrique d'abord
+
+Le coût d'une liste de positions se mesure par l'**entropie des écarts** (longueur d'un code optimal), pas par `Σ log₂(écart)` — cette dernière sous-estime le code et m'a fait annoncer 12-14 %. Le chiffre juste :
+
+`up_proj` couche 31, 2 000 lignes, coût par ligne de 5 120 poids (bits) :
+
+| densité du masque | bitmap | plancher `N·H(p)` | ordre naturel | **ordre par norme** (hubs d'abord) | ordre aléatoire |
+|---|---:|---:|---:|---:|---:|
+| 1 % | 5 120 | 414 | 422 | **414** | 422 |
+| 5 % | 5 120 | 1 466 | 1 477 | **1 462** | 1 477 |
+| 10 % | 5 120 | 2 401 | 2 412 | **2 397** | 2 412 |
+| 25 % | 5 120 | 4 154 | 4 165 | **4 154** | 4 165 |
+| 40 % | 5 120 | 4 971 | 4 983 | **4 975** | 4 983 |
+
+Le codage par écarts est **au plancher à 0,3 % près** à toutes les densités, et l'ordre par norme de colonne est celui qui l'atteint exactement. **Gain de l'ordre : −0,1 à −1,9 %.**
+
+Sur les listes **efférentes** de la tête (51 jetons parmi 248 320, ordre des jetons déduit de leurs trois afférences dominantes) : **688** bits en ordre naturel, 694 au hasard, **677** en ordre signifiant — **−2,4 %**. Le code passe même sous le plancher binomial (698 bits) parce que la structure des hubs rend le masque non i.i.d.
+
+\## Pourquoi ça ne peut pas donner plus
+
+L'information d'un masque de densité `p` est `N·H(p)` — c'est un **plancher**, pas une opinion. Un ordre ne peut agir que sur la distribution des écarts ; pour un support d'ensemble donné, cette distribution est déjà presque fixée. La seule structure disponible est celle des **hubs** (les 18 dimensions présentes dans 15 à 79 % des listes) : les mettre en tête fait atteindre le plancher. Au-delà, il n'y a rien à gagner sans changer le *contenu* du masque.
+
+\## Le levier qui reste : la représentation, pas l'ordre
+
+À 40 % de densité (le point où l'erreur de reconstruction égale le ternaire dense : 0,4622 contre 0,4585) :
+
+| représentation | bits par ligne de 5 120 |
+|---|---:|
+| ternaire dense base-3 + f16/128 | **8 756** |
+| masque à écarts (4 975) + signes (2 048) + échelles (640) | **7 663** |
+
+Soit **−12,5 % à erreur égale** — et c'est gratuit sur le plan de l'organisation, c'est un ch
+… [1280 caractères tronqués]
 
 ## 3. Travail accompli
 

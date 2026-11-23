@@ -5701,3 +5701,69 @@ en-cours · 1646 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/en-cours.md && git commit -q -m \"ÉTAT — LA PUCE A5 RAMENÉE À 55 MOTS : LE VERDICT SUR L'ORDRE (0-2,5 %) ET SUR LE MASQUE (−12,5 %) CONSERVÉ, LES LIENS AUSSI\" && git log --oneline -3 && git status --porcelain | … [56 caractères tronqués]`
+
+  ```
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[still running after 60000ms; moved to background job bash-175]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-175", "timeout_ms": 240000, "wait": true}`
+
+  ```
+015472d9 ÉTAT — LA PUCE A5 RAMENÉE À 55 MOTS : LE VERDICT SUR L'ORDRE (0-2,5 %) ET SUR LE MASQUE (−12,5 %) CONSERVÉ, LES LIENS AUSSI
+2685cf58 A5 — L'ORDRE SIGNIFIANT DES ADRESSES NE GAGNE QUE 0 À 2,5 % (LES LISTES SONT AU PLANCHER D'ENTROPIE À 0,3 % PRÈS) ; LE LEVIER EST LA REPRÉSENTATION : MASQUE À 40 % + SIGNES + ÉCHELLES = 7 663 BITS CONTRE 8 756 POUR LE TERNAIRE DENSE, −12,5 % À ERREUR ÉGALE
+a2c18ef8 ÉTAT — LA PUCE A5 DES INDICES SÉMANTIQUES RAMENÉE SOUS 80 MOTS : 58 MOTS, LE VERDICT ET LES DEUX LIENS CONSERVÉS
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan : ce que vaut vraiment la réorganisation des adresses
+
+Approfondi et mesuré. Le résultat est net, et il inclut une correction de ma part : **un ordre signifiant fait gagner 0 à 2,5 %, pas 12 %** — les listes sont déjà à leur plancher d'entropie. Le levier réel est ailleurs, dans le choix de représentation.
+
+## La bonne métrique d'abord
+
+Le coût d'une liste de positions se mesure par l'**entropie des écarts** (longueur d'un code optimal), pas par `Σ log₂(écart)` — cette dernière sous-estime le code et m'a fait annoncer 12-14 %. Le chiffre juste :
+
+`up_proj` couche 31, 2 000 lignes, coût par ligne de 5 120 poids (bits) :
+
+| densité du masque | bitmap | plancher `N·H(p)` | ordre naturel | **ordre par norme** (hubs d'abord) | ordre aléatoire |
+|---|---:|---:|---:|---:|---:|
+| 1 % | 5 120 | 414 | 422 | **414** | 422 |
+| 5 % | 5 120 | 1 466 | 1 477 | **1 462** | 1 477 |
+| 10 % | 5 120 | 2 401 | 2 412 | **2 397** | 2 412 |
+| 25 % | 5 120 | 4 154 | 4 165 | **4 154** | 4 165 |
+| 40 % | 5 120 | 4 971 | 4 983 | **4 975** | 4 983 |
+
+Le codage par écarts est **au plancher à 0,3 % près** à toutes les densités, et l'ordre par norme de colonne est celui qui l'atteint exactement. **Gain de l'ordre : −0,1 à −1,9 %.**
+
+Sur les listes **efférentes** de la tête (51 jetons parmi 248 320, ordre des jetons déduit de leurs trois afférences dominantes) : **688** bits en ordre naturel, 694 au hasard, **677** en ordre signifiant — **−2,4 %**. Le code passe même sous le plancher binomial (698 bits) parce que la structure des hubs rend le masque non i.i.d.
+
+## Pourquoi ça ne peut pas donner plus
+
+L'information d'un masque de densité `p` est `N·H(p)` — c'est un **plancher**, pas une opinion. Un ordre ne peut agir que sur la distribution des écarts ; pour un support d'ensemble donné, cette distribution est déjà presque fixée. La seule structure disponible est celle des **hubs** (les 18 dimensions présentes dans 15 à 79 % des listes) : les mettre en tête fait atteindre le plancher. Au-delà, il n'y a rien à gagner sans changer le *contenu* du masque.
+
+## Le levier qui reste : la représentation, pas l'ordre
+
+À 40 % de densité (le point où l'erreur de reconstruction égale le ternaire dense : 0,4622 contre 0,4585) :
+
+| représentation | bits par ligne de 5 120 |
+|---|---:|
+| ternaire dense base-3 + f16/128 | **8 756** |
+| masque à écarts (4 975) + signes (2 048) + échelles (640) | **7 663** |
+
+Soit **−12,5 % à erreur égale** — et c'est gratuit sur le plan de l'organisation, c'est un choix d'encodage.
+
+## Les trois recettes qui tiennent, et la borne
+
+1. **Hubs en tête** (norme de colonne décroissante) : les listes atteignent le plancher d'entropie. Coût : une permutation, zéro qualité perdue.
+2. **Masque à 40 % + signes + échelles** : **−12,5 %** à erreur de reconstruction égale.
+3. **Colonnes normalisées, échelle repliée dans l'activation** : préserve le profil des canaux que la rotation du format ternaire aplatit (CV 0,1175 → 0,0215), pour **−0,4 à −0,7 %** d'erreur et 10 Kio par matrice.
+
+Et la borne, à énoncer clairement : sur un modèle dont les poids sont **gaussiens et le support i.i.d.**, aucune réorganisation ne franchira le plancher d'entropie. Pour que l'ordre rapporte davantage, il faudrait un modèle à **structure creuse entraînée** (masques structurés, blocs, routage) — là, le support aurait de la redondance à exploiter. C'est un objectif d'entraînement, pas de conversion.
+
+Écrit dans la [fiche](../../reports/rapport-indices-semantiques-27b.md) et le [JSON](../../reports/indices-semantiques-27b.json), commité (`2685cf58`), avec la correction de la métrique et les trois contrôles. État vert, dépôt propre. La prochaine mesure reste l'écrivain GGUF puis la **PPL** — c'est elle qui validera les −12,5 % du masque sur le modèle entier.
+

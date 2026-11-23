@@ -12,7 +12,7 @@
   `reports/cout-api.json`, `docs/pilotage/plans-tarif.md`, `AGENTS.md` (règle 12),
   `docs/methode/ressources.md`, `docs/pilotage/en-cours.md`.
 - **Fichiers réservés** : les mêmes ; aucun autre mandat n'écrit.
-- **Heartbeat** : 2026-11-22 13:45 EST
+- **Heartbeat** : 2026-11-23 07:25 EST
 - **Prochaine action** : la règle 12 et le cycle sont livrés ; appliquer le cycle
   (préparer avant 19:30, exécuter en local) et `cout_api.py --seuil-nuit 1` sur 7 nuits.
 - **État** : actif

@@ -7,14 +7,14 @@
 | Identifiant | `a9775987-49a7-4c03-82b1-375e8f0c5e03` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:31 |
-| Durée | 4.3 h |
-| Tours | 3 |
-| Messages | 177 |
-| Appels d'outils | 225 |
+| Durée | 21.9 h |
+| Tours | 5 |
+| Messages | 195 |
+| Appels d'outils | 242 |
 | Fichiers touchés | 12 |
-| Commandes | 172 |
+| Commandes | 187 |
 | Sous-agents | 0 |
-| Commits | 3 |
+| Commits | 4 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -24,6 +24,10 @@
 **Tour 2** — la consommation de nuit (à tarif élevé) doit être optimisée d'avantage. Il semble y avoir une confusion entre Utiliser DeepSeek dans dsh et comme professeur. Ces 2 usages doivent être considérés dans l'optimisations des couts des tâches
 
 **Tour 3** — ajuste les directives générales des agents pour que sdh connaisse bien les règles d'économies et reporte intelligemment les travaux couteux aux périodes à rabais et concentrer les travaux lourds localement pour les longues périodes à tarif élevé, moyennant une préparation minutieuse faite pendant la période économique.
+
+**Tour 4** — on est la nuit
+
+**Tour 5** — go
 
 ## 2. Déroulé, étape par étape
 
@@ -204,6 +208,68 @@ C'est la mesure du tour précédent qui rend la règle concrète : **1 005×** e
 **À noter** : une autre session a commité des mesures **A5** pendant ce travail (`3db1ee1e`) et écrit l'état au même moment. Je n'ai pas touché à son contenu ; j'ai vérifié le diff avan
 … [246 caractères tronqués]
 
+### Tour 4 — on est la nuit
+
+*5 appels d'outils.* Actions notables :
+
+- bash — Check time, claims, GPU and gates script
+- bash — Look for a prepared night plan and last gate pass
+- bash — Check gates registry path convention
+- bash — Launch the prepared local gate pass detached
+- bash — Confirm the detached gate pass is running
+
+**Synthèse produite :**
+
+⏵ Bilan de la nuit
+
+Vu : **22 h 51 EST**, fenêtre **pleine** (19:30 → 11:30). J'applique la règle 12 : pas de travail d'agent coûteux, on exécute local.
+
+\## Lancé
+
+La **passe complète des portes** (script préparé, 91 portes, borne 1 800 s/porte) tourne en détaché :
+
+- **plan** : `work/portes/nuit-1122-2250/plan.md` — objectif, attendu, contrôle, arrêt, budget ;
+- **registre** : `work/portes/nuit-1122-2250/registre.txt` ;
+- **sortie** : `work/portes/nuit-1122-2250/sortie.txt` ;
+- **état** : PID `300016`, première porte `a2.6-experts` ✅ (1 s).
+
+**Attendu** : les vertes + les rouges **tolérées** (`indice`, `melange`, cf. `references-non-regression.md`) ; toute autre rouge est une régression. **Contrôle** : `awk '$2 != 0' work/portes/nuit-1122-2250/registre.txt` — jamais les marqueurs.
+
+\## Ce que je ne fais pas cette nuit
+
+- Pas d'analyse des résultats, pas d'exploration, pas de nouveau chantier : l'agent **lance, vérifie, note**.
+- La lecture du registre, la fiche et `cout_api.py --seuil-nuit 1` attendent **11:30**, l'ouverture de la remisée.
+
+Au matin :
+
+```bash
+tail -3 work/portes/nuit-1122-2250/sortie.txt
+awk '$2 != 0' work/portes/nuit-1122-2250/registre.txt
+```
+
+Ce tour est le seul coût agent de la nuit ; le reste est GPU/CPU local. Si une porte rouge non tolérée apparaît, elle sera nommée à 11:30 — pas corrigée à chaud au plein tarif.
+
+### Tour 5 — go
+
+*12 appels d'outils.* Actions notables :
+
+- bash — Check pass progress and tonight's cost guard
+- bash — Read gate pass verdict and durations
+- bash — Get time, HEAD and heartbeat line
+- bash — Read pass row, budget and HEAD date
+- read
+- bash — Compress A5 bullets, record pass, fix heartbeat
+- bash — Read current header exactly
+- bash — Apply header, A5 compression and pass row
+- bash — Re-run sessions gate after heartbeat fix
+- bash — Add pass narrative and check journal
+- bash — Commit the night pass result
+- job_output
+
+**Synthèse produite :**
+
+⏵ Attente du commit (hook d'archivage)
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
@@ -265,7 +331,7 @@ C'est la mesure du tour précédent qui rend la règle concrète : **1 005×** e
 - **T1** Inspect en-cours format without long session
 - **T1** Read results protocol
 - **T1** Read continuity intro and filing rules
-- … et 132 autres
+- … et 147 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -402,4 +468,5 @@ C'est la mesure du tour précédent qui rend la règle concrète : **1 005×** e
 - SESSIONS — 5 MANDATS OUVERTS SUR 5 CLOS (4 EN PAUSE + S ACTIF) ; 241 DOSSIERS AUDITÉS, 3 ÉCARTS D'ÉTAT CORRIGÉS, ZÉRO ABANDONNÉ" -m "L'audit (tools/audit_sessio
 - COÛT — L'AGENT DSH COÛTE 1 005× LE PROFESSEUR (149,03 \$ CONTRE 0,148 \$ SUR 54 JOURS) ; 60 % AU PLEIN TARIF, 56 % EN LECTURE DE CACHE — LA NUIT N'EST PAS « ZÉR
 - DIRECTIVES — LA NUIT SE PRÉPARE EN REMISÉE ET S'EXÉCUTE EN LOCAL : LA RÈGLE 12, PLANS-TARIF ET CONTINUITÉ PORTENT LE CYCLE ; L'AGENT LANCE, VÉRIFIE, N'EXPLORE P
+- PASSE DE NUIT — 91 PORTES, 88 VERTES, 3 ROUGES : INDICE (829 S) ET MELANGE (107 S) STRUCTURELLES, SESSIONS TRANSIENTE (HEARTBEAT PÉRIMÉ DE 651 MIN) REJOUÉE VERT
 

@@ -109,4 +109,12 @@ scripts ; **19:30-11:30** exécute les runs GPU/CPU, et l'agent **lance, vérifi
 n'explore pas**. La checklist (objectif chiffré, scripts testés, échec, contrôle négatif, budget,
 heure d'arrêt) est dans [plans-tarif](../../docs/pilotage/plans-tarif.md) § 3. Une nuit non
 préparée paie le plein tarif : c'est le levier, pas une formalité.
+### La passe de nuit (22 h 51 → 00 h 49)
+
+La passe complète a tourné **en local**, 91 portes : **88 vertes, 3 rouges** — `indice` (829 s) et
+`melange` (107 s), les deux structurelles tolérées, et `sessions`, **transiente** : le heartbeat de
+la session de clôture était périmé de 651 min, **corrigé à 07 h 25 et la porte rejouée verte**.
+Machine au repos, zéro token d'analyse pendant la nuit ; registre
+`work/portes/nuit-1122-2250/registre.txt`.
+
 <!-- /notes -->
