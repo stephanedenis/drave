@@ -5907,3 +5907,158 @@ natif-plan 1192
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=re.sub(r\"\\| fichiers / JSON de résultats \\| \\*\\*[0-9]+\\*\\* / \\*\\*[0-9]+\\*\\* \\|\",\"| fichiers / JSON de résultats |  … [725 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 846 fiche(s) · 1165 JSON · 132 doc(s) · 93 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  843 fiches → reports/INDEX.md
+[still running after 60000ms; moved to background job bash-312]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-312", "timeout_ms": 120000, "wait": true}`
+
+  ```
+create mode 100644 reports/listes-natif-12m.json
+ create mode 100644 reports/rapport-natif-listes-12m.md
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && nvidia-smi --query-gpu=memory.used --format=csv,noheader && timeout 400 bash tools/porte-reflexe.sh 2>&1 | tail -6; echo \"exit=$?\"", "description": "Re-run the reflexe gate", "timeoutMs": 420000}`
+
+  ```
+10730 MiB
+10730 MiB
+  ✅ 1. le moteur REFUSE l'adaptateur sans tête partielle — et il le dit (refusé plutôt qu'ignoré)
+  ✅ 2. un adaptateur NUL ne change RIEN : « perplexité 11163272.0495 sur » = « perplexité 11163272.0495 sur »
+  ❌ l'outil n'imprime pas la table d'accord :
+    )  # Calls into the C++ engine to run the backward pass
+    ^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 592.00 MiB. GPU 0 has a total capacity of 15.55 GiB of which 455.44 MiB is free. Process 1437292 has 10.47 GiB memory in use. Including non-PyTorch memory, this process has 4.63 GiB memory in use. Of the allocated memory 4.12 GiB is allocated by PyTorch, and 355.36 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+exit=0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,40p tools/porte-reflexe.sh", "description": "Read the reflexe gate"}`
+
+  ```
+#!/bin/bash
+# porte-reflexe.sh — la porte de la capacité C8 (premier pas) : le RÉFLEXE.
+#
+# LA QUESTION. Un réflexe médullaire ne remonte pas au cortex : il répond par un
+# chemin COURT. Dans le moteur, ce chemin existe déjà — `--couches 0,L` tronque le
+# modèle et `--tete-partielle` applique la tête à la fin de la plage. La question
+# mesurable n'est donc pas « peut-on faire un réflexe ? » mais **« à partir de quelle
+# profondeur un réflexe tombe-t-il d'accord avec le modèle entier ? »**.
+#
+# CE QUE LA MESURE A RÉPONDÉ : avec la TÊTE DU MODÈLE, l'accord est de 0 % jusqu'à
+# 16 couches sur 24, 8,3 % à 20, et 100 % seulement à 24. Le diagnostic est dans la
+# même table : la COSINUS entre l'état tronqué et l'état final vaut 0,037 à 1 couche,
+# 0,130 à 16 et 1,000 à 24 — **l'état intermédiaire est presque ORTHOGONAL à l'état
+# final**, et la tête du modèle lit une direction que seules les dernières couches
+# produisent.
+#
+# **CORRECTION DU 2026-10-10 — la conclusion « pas de sortie précoce utilisable » est
+# vraie de la TÊTE EMPRUNTÉE et fausse de l'ÉTAT** (voir la dernière section de cette
+# porte). Une sonde LINÉAIRE entraînée sur l'état de 16 couches lit le prochain jeton à
+# **40,
+… [1228 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 40,90p tools/porte-reflexe.sh", "description": "Read gate body"}`
+
+  ```
+cd "$(dirname "$0")/.."
+D=${D:-./drave-core/target/release/drave}
+M=${MODELE:-models/Qwen2.5-0.5B-Q8_0.gguf}
+IDS=${IDS:-/tmp/campagne24/ids_0.5B-Q8.txt}
+. tools/_corpus.sh    # régénère le corpus si /tmp a été effacé (redémarrage)
+N=${N:-32}
+T=$(mktemp -d)
+[ -s "$M" ] && [ -s "$IDS" ] || { echo "  modèle ou identifiants absents"; exit 2; }
+
+echo "=== la courbe accord ↔ profondeur (et sa cause) ==="
+timeout 1800 "$D" "$M" --reflexe-essai "$N" --ids-file "$IDS" --ctx 256 --threads 8 \
+  > "$T/r.txt" 2>&1 || { echo "  ❌ l'essai a échoué"; tail -3 "$T/r.txt"; exit 1; }
+grep -E "modèle  |référence|^ +couches" "$T/r.txt" | sed 's/^/  /'
+grep -E "^ +[0-9]+ +[0-9]" "$T/r.txt" | sed 's/^/  /'
+grep -E "ce que la courbe" -A 2 "$T/r.txt" | sed 's/^/  /'
+
+python3 - "$T/r.txt" <<'PY' || exit 1
+import re, sys
+t = open(sys.argv[1]).read()
+lignes = [l for l in t.splitlines() if re.match(r"^\s+\d+\s+\d+\.\d %", l)]
+if len(lignes) < 3:
+    sys.exit(f"  ❌ courbe illisible ({len(lignes)} lignes)")
+pts = []
+for l in lignes:
+    ch = l.split()
+    pts.append((int(ch[0]), float(ch[1]), float(ch[3]), float(ch[5]), float(ch[6])))
+# (couches, accord %, accord top-5 %, cos, ms/jeton) — le signe % est un CHAMP
+… [1280 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"reflexe-essai\" drave-core/src/main.rs | head -2 && grep -n \"cpu\\|device\\|cuda\" drave-core/src/main.rs | grep -i \"flag\\|args\\|--\" | head -8", "description": "Check CPU flag for the Rust engine"}`
+
+  ```
+132:        eprintln!("       drave <modele> --reflexe-essai N [--ids-file F]");
+644:        (opt.reflexe_essai > 0, "--reflexe-essai"),
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"indice\\|melange\\|reflexe\" docs/pilotage/references-non-regression.md | head -10 && sed -n 1,25p docs/pilotage/references-non-regression.md", "description": "Read tolerated reds list"}`
+
+  ```
+4:> (nuit, 19/11 13 h 12, 20/11 05 h 58, 21/11 04 h 10 — `sessions` corrigé) — `indice` (854/870/870/859/836 s), `melange` (106/109/108/106/105 s),
+8:> **Passe — 2026-11-17 20 h 42 → 22 h 39 :** **90 portes, 87 vertes, 3 rouges** — `indice` (862 s)
+9:> et `melange` (106 s) **structurelles** ; `sessions` (0 s) de **circonstance** (mandat périmé de
+14:> **Passe — 2026-11-16 00 h 45 → 03 h 01 :** **86 portes, 82 vertes, 4 rouges** — `indice` et
+15:> `melange` structurelles ; `produit` et `sessions` de circonstance, **réparées** en vérification
+19:> **Passe — 2026-11-15 09 h 53 → 12 h 15 :** **85 portes, 81 vertes, 4 rouges** — `indice` et
+20:> `melange` structurelles ; `sessions` réparée à 12 h 20 ; `prechargement` environnementale
+28:> 4 rouges**, 2 h 29, machine au repos : les 2 structurelles (`indice` 1 207 s, `melange` 148 s) ;
+97:| `porte-indice.sh` | 913 s | ❌ l'indice extérieur tombe à 482 jetons de l'aiguille et l'indice TÉMOIN (même invite, question qui  |
+103:| `porte-melange.sh` | 145 s | ❌ l'état de A ne rend pas le code de A dans une |
+# Références de non-régression
+
+> **Passes — 2026-11-18 à 21 :** **90/88-2** (18/11 matin et soir), puis **91 portes, 89/2** quatre fois
+>
+… [1720 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 90,110p docs/pilotage/references-non-regression.md", "description": "Read the tolerated table format"}`
+
+  ```
+| `porte-flux.sh` | 24 s | mode 4 — lot en listes           4.45e-3  ✅  (réf 60.8135 / deux nœuds 60.5427) |
+| `porte-fusion.sh` | 7 s | ✅ v1 refusée (code 2), trace seule refusée (code 2) |
+| `porte-gain.sh` | 205 s | ✅ drapeau VIVANT mais conditionnel : 0 casse (29.0206 → 1297.5437), 24 améliore (27.4439), sans fenê |
+| `porte-greffe.sh` | 626 s | ✅ la porte est franchie. Ce qu'elle établit : l'injection d'état est BRANCHÉE |
+| `porte-harnais-invariants.sh` | 109 s | ✅ porte harnais : installer une reparamétrisation laisse le modèle intact, et l'élagage |
+| `porte-homeostasie.sh` | 495 s | ✅ porte tenue (×0 exact · activité monotone · dominance reproduite) |
+| `porte-horloge.sh` | 24 s | ✅ borne atteinte : arrêt EXPLICITE (code 5) et AUCUNE perplexité rendue |
+| `porte-indice.sh` | 913 s | ❌ l'indice extérieur tombe à 482 jetons de l'aiguille et l'indice TÉMOIN (même invite, question qui  |
+| `porte-jeux.sh` | 104 s | ✅ la porte des jeux tient : 100 % au niveau 4, 33/33 paires invariantes, 0 collision, |
+| `porte-jumeaux.sh` | 28 s | PORTE TENUE : l'échange est exact, il ne crée pas de gain entre jumeaux identiques, il |
+| `porte-lecteur.sh` | 0 s | ✅ porte lecteur verte |
+| `por
+… [1037 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"codec-listes\\|drvm-listes\\|porte-reflexe\\|porte-ressources\\|porte-tableaux\" docs/pilotage/references-non-regression.md | head", "description": "Check existing rows for the new/fixed gates"}`
+
+  ```
+138:| `porte-reflexe.sh` | 141 s | ✅ 3. l'accord est mesuré AVANT (0.4 %) et APRÈS — la mesure est branchée |
+141:| `porte-ressources.sh` | 0 s | ✅ porte ressources verte : autotest 9 cas, registre cohérent, GPU réservés à Drave |
+145:| `porte-tableaux.sh` | 0 s | ✅ la page vivante date du dernier commit (2026-11-14) |
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/references-non-regression.md\"); s=p.read_text()\nentete = \"\"\"> **Passe — 2026-11-23 14 h 45 → 16 h 30 :** **93 portes, 87 vertes, 5 rouges** — les deux\n> **struct … [2247 caractères tronqués]`
+
+  ```
+ok
+1:> **Passe — 2026-11-23 14 h 45 → 16 h 30 :** **93 portes, 87 vertes, 5 rouges** — les deux
+7:> Deux portes ajoutées ce jour : `codec-listes` et `drvm-listes`, vertes.
+89:| `porte-codec-listes.sh` | 9 s | ✅ invariants du codec : Kraft, aller-retour, invariance par permutation, domination, hubs |
+96:| `porte-drvm-listes.sh` | 12 s | ✅ payload `liste-h` : support exact, logits 1,4·10⁻⁴, Rust refuse (code 3), manifeste |
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/revue_documentation.py 2>&1 | tail -1 && git add docs/pilotage/references-non-regression.md && git commit -m \"PORTES — LA PASSE DU 23/11 EST CONSIGNÉE (93 PORTES, 87/5) : TABLEAUX ET RESSOURCES RÉPARÉES, REFLEXE NOMMÉE … [158 caractères tronqués]`

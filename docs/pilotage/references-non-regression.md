@@ -1,3 +1,11 @@
+> **Passe — 2026-11-23 14 h 45 → 16 h 30 :** **93 portes, 87 vertes, 5 rouges** — les deux
+> **structurelles** (`indice` 861 s, `melange` 107 s) ; **`tableaux`** (une ligne de tableau
+> orpheline dans le journal du 22/11) et **`ressources`** (la porte exigeait « aucun serveur »
+> alors que la règle 11 tolère l'agent désigné) **réparées** en vérification ciblée, vertes ;
+> **`reflexe`** est **conditionnelle** : elle a besoin de ~6 Go libres sur le GPU, que l'agent
+> désigné occupe (10,5 Go) — elle passe GPU libre, elle OOM sinon (voir la ligne du tableau).
+> Deux portes ajoutées ce jour : `codec-listes` et `drvm-listes`, vertes.
+
 # Références de non-régression
 
 > **Passes — 2026-11-18 à 21 :** **90/88-2** (18/11 matin et soir), puis **91 portes, 89/2** quatre fois
@@ -78,12 +86,14 @@
 | `porte-c4-retard.sh` | 29 s | PORTE TENUE : un état n'est valide qu'à sa position (×633 pour un pas), et l'asynchronisme ne |
 | `porte-cerveau.sh` | 8 s | ✅ porte tenue (quatre facultés composent, chacune reste active, le tout est déterministe) |
 | `porte-consolidation.sh` | 66 s | ✅ porte tenue (fusion exacte : nulle ⇒ identique, réelle ⇒ visible, lecteur ⇒ hors fichier) |
+| `porte-codec-listes.sh` | 9 s | ✅ invariants du codec : Kraft, aller-retour, invariance par permutation, domination, hubs |
 | `porte-coupe.sh` | 131 s | ✅ le coût du pont va de +0.52 % (coupe 18/24) à +17.09 % (coupe 15/24) — il y a un bon endroit pour  |
 | `porte-cycle-c2.sh` | 122 s | ✅ porte tenue (chaîne exacte · pas 1 exact · borné · coût dit · trajectoire déterministe · |
 | `porte-deepseek.sh` | 0 s | ✅ le banc DeepSeek tient hors réseau : adaptateur, prompts, corpus, distillation. |
 | `porte-delais.sh` | 21 s | ✅ le temps, lui, augmente : 6.77 s → 9.67 s (+2.9 s ≈ 50 ms × 64 pas) |
 | `porte-diff-couche.sh` | 17 s | ✅ le contrat est tenu : la divergence commence à la couche 1, premier jeton tracé |
 | `porte-document.sh` | 6 s | ✅ porte document verte |
+| `porte-drvm-listes.sh` | 12 s | ✅ payload `liste-h` : support exact, logits 1,4·10⁻⁴, Rust refuse (code 3), manifeste |
 | `porte-echange-experts.sh` | 52 s | PORTE TENUE |
 | `porte-episodique.sh` | 165 s | ✅ la porte C6 est franchie — et elle dit ses conditions : 300 états consécutifs d'un |
 | `porte-etat.sh` | 0 s | ✅ porte état verte : aucun fait commité après le dernier état |
@@ -135,14 +145,14 @@
 | `porte-push-paresseux.sh` | 26 s | PORTE TENUE |
 | `porte-r13-bpe.sh` | 52 s | PORTE TENUE : BPE natif réversible · budgets d'octets égaux · bits/octet meilleurs |
 | `porte-recurrence.sh` | 14 s | PORTE TENUE : la boucle existe, elle est déterministe, elle ne coûte aucune paire, son zéro |
-| `porte-reflexe.sh` | 141 s | ✅ 3. l'accord est mesuré AVANT (0.4 %) et APRÈS — la mesure est branchée |
+| `porte-reflexe.sh` | 141 s | ✅ 3. l'accord est mesuré AVANT (0.4 %) et APRÈS — la mesure est branchée · **conditionnelle** : OOM quand l'agent désigné occupe le GPU (règle 11) ; GPU libre, elle est verte |
 | `porte-registre.sh` | 15 s | ✅ région absente : refusée en la nommant (code 2), rien n'est calculé |
 | `porte-reparti-moteur.sh` | 3 s | PORTE TENUE : le découpage ne change pas la perplexité (écart relatif 0.0000 %) |
-| `porte-ressources.sh` | 0 s | ✅ porte ressources verte : autotest 9 cas, registre cohérent, GPU réservés à Drave |
+| `porte-ressources.sh` | 0 s | ✅ porte ressources verte : l'agent DÉSIGNÉ est toléré (allowlist de la règle 11), tout autre serveur est refusé |
 | `porte-sauvegarde-modele.sh` | 52 s | ✅ porte sauvegarde du modèle : la perte de validation est la MÊME aux quatre étapes |
 | `porte-sessions.sh` | 20 s | ✅ PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict |
 | `porte-speculatif.sh` | 67 s | ✅ porte tenue (invariant exact · taux rendu · témoin à zéro · brouillon invalide refusé) |
-| `porte-tableaux.sh` | 0 s | ✅ la page vivante date du dernier commit (2026-11-14) |
+| `porte-tableaux.sh` | 1 s | ✅ 1 992 fichiers, aucun tableau orphelin, 5 321 liens résolus |
 | `porte-tokenizer-kimi.sh` | 6 s | ✅ 10 textes identiques au tokenizer officiel (accents, emoji, CJK, arabe, code, nombres) |
 | `porte-topologie.sh` | 92 s | ✅ PPL épinglées : reference 17.4702 · historique 30.4363 · topologie 30.4363 · relais 2 42.5477 · re |
 | `porte-trace.sh` | 26 s | ✅ la trace fausse est détectée et nommée |

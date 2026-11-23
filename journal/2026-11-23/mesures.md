@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (4)
+## Commits du jour (5)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -12,23 +12,26 @@
 | 10:15 | `43316839` | A6 — LA MODULARITÉ EST STATISTIQUEMENT CERTAINE ET PRATIQUEMENT FAIBLE (Q DE +0,0046 À +0,0387, z DE +58 À +410, FFN À 0,005) ; L'ÉLAGAGE PAR COMMUNAUTÉS DEVRA ÊTRE COMPARÉ À BITS ÉGAUX | `en-cours.md`, `moteur.md`, `README.md` (+11) |
 | 14:19 | `d8f53e8e` | JOURNAL — LE 23/11 : L'ADRESSAGE HUFFMAN EST DOMINÉ (×2,10) ET LE PRÉFIXE PARTAGÉ IMPOSÉ EST GRATUIT EN QUALITÉ ; LES DEUX PIÈGES DE MESURE CONSIGNÉS (HUBS DILUÉS PAR L'UNION DES BLOCS, TOP-K UNION QUI DOUBLE LA DENSITÉ) | `README.md`, `distribue.md`, `docs.md` (+9) |
 | 15:07 | `dc50f6db` | JOURNAL — LE 23/11 RÉGÉNÉRÉ APRÈS LE RODAGE DU NATIF (11,8 M, −39,4 %, 51 MIN DE CAMPAGNE) | `README.md`, `distribue.md`, `docs.md` (+13) |
+| 17:39 | `1f01a871` | NATIF — À 11,3 M LE PRÉFIXE IMPOSÉ GAGNE (2,3409 CONTRE 2,3576 APRÈS COUP ET 2,3963 AU HASARD) MAIS 10 % DE FFN COÛTENT +10,8 % DE BPB ; ENCODÉ EN LISTE-H LE FICHIER PASSE À 9,40 Mo (×4,81) ET BAT LE DENSE 2 BITS DE 0,41 BPB SOUS ~11 Mo | `en-cours.md`, `natif-plan.md`, `roadmap.md` (+17) |
 
 ## Chiffres du jour
 
-`−39,4 %` · `×2,10` · `0,0046` · `0,0387` · `0,005` · `−13 %` · `40 %` · `−12,5 %` · `1,585`
+`10 %` · `+10,8 %` · `×4,81` · `9,40 Mo` · `11 Mo` · `2,3409` · `2,3576` · `2,3963` · `−39,4 %` · `×2,10` · `0,0046` · `0,0387`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
 ## Sessions actives ce jour
 
 - `12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6` — Combien font 17 × 23 (début 2026-11-23 11:35, 0.0 h) → [rapport](../sessions/12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6/rapport.md) · [digest](../sessions/12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6/digest.md)
-- `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` — Optimisation Drave natif par adressage Huffman (début 2026-11-23 13:17, 4.4 h) → [rapport](../sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/rapport.md) · [digest](../sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/digest.md)
+- `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` — Optimisation Drave natif par adressage Huffman (début 2026-11-23 13:17, 4.6 h) → [rapport](../sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/rapport.md) · [digest](../sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/digest.md)
 - `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Clôturer les sessions du workspace (début 2026-11-22 09:31, 29.9 h) → [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md)
 - `be8f61ed-3c24-4e20-9373-1cb30f8605f6` — Ternary-Bonsai-2-27B comme candidat pour Drave (début 2026-11-22 09:43, 27.6 h) → [rapport](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md) · [digest](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md)
 
 ## Mesures et rapports touchés
 
+- [reports/INDEX.md](../../reports/INDEX.md)
 - [reports/rapport-final-bonsai-ternaire.md](../../reports/rapport-final-bonsai-ternaire.md)
+- [reports/rapport-natif-listes-12m.md](../../reports/rapport-natif-listes-12m.md)
 - [reports/rapport-topologie-64-couches.md](../../reports/rapport-topologie-64-couches.md)
 
 <!-- notes -->
