@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **842 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **843 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -387,6 +387,7 @@
 | [rapport-n4-dessin-b.md](rapport-n4-dessin-b.md) | N4 — le chemin court entraîné (dessin B) : ÷1,2 à ÷1,9 selon la profondeur, et deux corrections de mesure |
 | [rapport-n4-porte-execution.md](rapport-n4-porte-execution.md) | N4 — la porte d'exécution : le chemin court entraîné est mesuré par le MOTEUR (÷1,47 et ÷1,24) |
 | [rapport-natif-exploitable.md](rapport-natif-exploitable.md) | Le modèle natif, que manque-t-il ? — la synthèse honnête (16/11) |
+| [rapport-natif-listes-12m.md](rapport-natif-listes-12m.md) | Natif — le préfixe imposé gagne à l'échelle (2,3409 contre 2,3576 après coup et 2,3963 au hasard), mais 10 % de FFN coûte +10,8 % de bpb ; le format ne paie qu'en dessous de ~11 Mo |
 | [rapport-natif-numpy.md](rapport-natif-numpy.md) | L'inférence numpy du natif — 4/4 de parité, sans torch |
 | [rapport-natif-val-deux-decoupages.md](rapport-natif-val-deux-decoupages.md) | N — la validation change tout : 4,01 ou 4,68 selon le découpage, mêmes poids |
 | [rapport-native-21m-20k.md](rapport-native-21m-20k.md) | N2.9 — student 21,63 M sur 20 000 pas : 3,381, toujours derrière 11,47 M |

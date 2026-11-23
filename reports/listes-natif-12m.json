@@ -1,0 +1,2200 @@
+{
+ "schema": "drave.bench-listes",
+ "version": 1,
+ "date": "2026-11-23T17:34:15",
+ "corpus": {
+  "train": "data/wiki_mix/propre/train.txt",
+  "octets_train": 64000000,
+  "sha256_train_tranche": "8ff2f162ad2f9b93de4afcca91f3e19f6fe7117f33f6e941882b9706a72dc5d1",
+  "val": "data/wiki_mix/propre/val.txt",
+  "octets_val": 2000000,
+  "sha256_val_tranche": "8cc40a2d6112369a18a0e67616df7504ad007fc673b191391e9fe0f7d41db385",
+  "epingle": "fae5bb7389c6c0a93d3d4400886d7912fe4afdb1788fe2df34eb1b3d01acb52f"
+ },
+ "config": {
+  "dim": 224,
+  "blocs": 6,
+  "experts": 8,
+  "expert_hidden": 288,
+  "largeur_listes": 2304,
+  "seq": 256,
+  "lot": 32,
+  "lr": 0.0005,
+  "pas": 3000,
+  "hub_frac": 0.5,
+  "device": "cuda"
+ },
+ "runs": [
+  {
+   "variante": "libre",
+   "densite": 0.1,
+   "graine": 1,
+   "pas": 3000,
+   "parametres": 11299752,
+   "bpb": 2.11836,
+   "duree_s": 501.7,
+   "hist": [
+    {
+     "pas": 1,
+     "bpb": 7.659252171689407,
+     "s": 0.6
+    },
+    {
+     "pas": 750,
+     "bpb": 3.508095232993536,
+     "s": 120.6
+    },
+    {
+     "pas": 1500,
+     "bpb": 2.5062485665320615,
+     "s": 242.3
+    },
+    {
+     "pas": 2250,
+     "bpb": 2.2572106367940292,
+     "s": 364.1
+    },
+    {
+     "pas": 3000,
+     "bpb": 2.129113314899836,
+     "s": 485.8
+    }
+   ],
+   "codecs": {
+    "efferent": {
+     "n_listes": 2688,
+     "largeur": 2304,
+     "nnz": 618240,
+     "densite": 0.0998,
+     "hubs_detectes": 0,
+     "bits_par_liste": {
+      "bitmap": 2304.0,
+      "ecarts_gamma": 1308.1,
+      "ecarts_entropie": 1085.78,
+      "huffman_abs": 2557.47,
+      "huffman_blocs": 2649.73,
+      "huffman_blocs_comb": 1725.2,
+      "bitmap_blocs": 2290.69,
+      "hub_bitmap": 2304.0,
+      "hub_entropie": 1085.78,
+      "hub_huffman": 2557.51,
+      "plancher_binomial": 1074.12,
+      "plancher_marginal": 2551.2,
+      "plancher_hubs": 1074.12
+     },
+     "bits_total": {
+      "bitmap": 6193152.0,
+      "ecarts_gamma": 3516160.0,
+      "ecarts_entropie": 2918577.1,
+      "huffman_abs": 6874472.6,
+      "huffman_blocs": 7122463.0,
+      "huffman_blocs_comb": 4637341.7,
+      "bitmap_blocs": 6157376.0,
+      "hub_bitmap": 6193152.0,
+      "hub_entropie": 2918582.4,
+      "hub_huffman": 6874575.4,
+      "plancher_binomial": 2887245.7,
+      "plancher_marginal": 6857624.5,
+      "plancher_hubs": 2887245.7
+     }
+    },
+    "afferent": {
+     "n_listes": 1344,
+     "largeur": 2304,
+     "nnz": 309120,
+     "densite": 0.0998,
+     "hubs_detectes": 0,
+     "bits_par_liste": {
+      "bitmap": 2304.0,
+      "ecarts_gamma": 1306.07,
+      "ecarts_entropie": 1085.36,
+      "huffman_abs": 2539.05,
+      "huffman_blocs": 2646.01,
+      "huffman_blocs_comb": 1722.65,
+      "bitmap_blocs": 2287.69,
+      "hub_bitmap": 2304.0,
+      "hub_entropie": 1085.36,
+      "hub_huffman": 2539.22,
+      "plancher_binomial": 1074.12,
+      "plancher_marginal": 2532.39,
+      "plancher_hubs": 1074.12
+     },
+     "bits_total": {
+      "bitmap": 3096576.0,
+      "ecarts_gamma": 1755358.0,
+      "ecarts_entropie": 1458717.7,
+      "huffman_abs": 3412477.2,
+      "huffman_blocs": 3556233.0,
+      "huffman_blocs_comb": 2315243.7,
+      "bitmap_blocs": 3074656.0,
+      "hub_bitmap": 3096576.0,
+      "hub_entropie": 1458726.4,
+      "hub_huffman": 3412708.1,
+      "plancher_binomial": 1443622.9,
+      "plancher_marginal": 3403527.7,
+      "plancher_hubs": 1443622.9
+     }
+    },
+    "ffn_total": {
+     "n_listes": 4032,
+     "largeur": 2304,
+     "nnz": 927360,
+     "densite": 0.0998,
+     "hubs_detectes": 0,
+     "bits_par_liste": {
+      "bitmap": 2304.0,
+      "ecarts_gamma": 1307.42,
+      "ecarts_entropie": 1085.64,
+      "huffman_abs": 2551.32,
+      "huffman_blocs": 2648.49,
+      "huffman_blocs_comb": 1724.35,
+      "bitmap_blocs": 2289.69,
+      "hub_bitmap": 2304.0,
+      "hub_entropie": 1085.64,
+      "hub_huffman": 2551.41,
+      "plancher_binomial": 1074.12,
+      "plancher_marginal": 2544.93,
+      "plancher_hubs": 1074.12
+     },
+     "bits_total": {
+      "bitmap": 9289728.0,
+      "ecarts_gamma": 5271518.0,
+      "ecarts_entropie": 4377293.3,
+      "huffman_abs": 10286912.1,
+      "huffman_blocs": 10678696.0,
+      "huffman_blocs_comb": 6952585.4,
+      "bitmap_blocs": 9232032.0,
+      "hub_bitmap": 9289728.0,
+      "hub_entropie": 4377308.8,
+      "hub_huffman": 10287283.5,
+      "plancher_binomial": 4330868.6,
+      "plancher_marginal": 10261152.2,
+      "plancher_hubs": 4330868.6
+     }
+    },
+    "par_bloc": [
+     {
+      "bloc": 0,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1307.77,
+       "ecarts_entropie": 1085.65,
+       "huffman_abs": 2548.64,
+       "huffman_blocs": 2648.79,
+       "huffman_blocs_comb": 1724.93,
+       "bitmap_blocs": 2289.9,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1085.65,
+       "hub_huffman": 2548.64,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2541.67,
+       "plancher_hubs": 1074.12
+      }
+     },
+     {
+      "bloc": 1,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1306.45,
+       "ecarts_entropie": 1085.87,
+       "huffman_abs": 2544.36,
+       "huffman_blocs": 2646.13,
+       "huffman_blocs_comb": 1723.27,
+       "bitmap_blocs": 2287.81,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1085.87,
+       "hub_huffman": 2544.36,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2537.46,
+       "plancher_hubs": 1074.12
+      }
+     },
+     {
+      "bloc": 2,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1307.54,
+       "ecarts_entropie": 1085.78,
+       "huffman_abs": 2554.6,
+       "huffman_blocs": 2651.62,
+       "huffman_blocs_comb": 1725.58,
+       "bitmap_blocs": 2292.24,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1085.78,
+       "hub_huffman": 2554.6,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2548.13,
+       "plancher_hubs": 1074.12
+      }
+     },
+     {
+      "bloc": 3,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1308.19,
+       "ecarts_entropie": 1086.09,
+       "huffman_abs": 2559.82,
+       "huffman_blocs": 2649.52,
+       "huffman_blocs_comb": 1724.95,
+       "bitmap_blocs": 2290.48,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1086.09,
+       "hub_huffman": 2559.82,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2553.97,
+       "plancher_hubs": 1074.12
+      }
+     },
+     {
+      "bloc": 4,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1306.21,
+       "ecarts_entropie": 1085.54,
+       "huffman_abs": 2559.52,
+       "huffman_blocs": 2644.2,
+       "huffman_blocs_comb": 1722.22,
+       "bitmap_blocs": 2286.1,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1085.54,
+       "hub_huffman": 2559.52,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2553.57,
+       "plancher_hubs": 1074.12
+      }
+     },
+     {
+      "bloc": 5,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1308.36,
+       "ecarts_entropie": 1085.84,
+       "huffman_abs": 2559.46,
+       "huffman_blocs": 2650.91,
+       "huffman_blocs_comb": 1725.41,
+       "bitmap_blocs": 2291.62,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1085.84,
+       "hub_huffman": 2559.46,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2553.39,
+       "plancher_hubs": 1074.12
+      }
+     }
+    ]
+   },
+   "checkpoint": "work/listes/pt-natif/libre-d0.1-g1.pt"
+  },
+  {
+   "variante": "libre",
+   "densite": 0.1,
+   "graine": 2,
+   "pas": 3000,
+   "parametres": 11299752,
+   "bpb": 2.10904,
+   "duree_s": 501.9,
+   "hist": [
+    {
+     "pas": 1,
+     "bpb": 7.614791904718957,
+     "s": 0.3
+    },
+    {
+     "pas": 750,
+     "bpb": 3.3564856469519357,
+     "s": 121.7
+    },
+    {
+     "pas": 1500,
+     "bpb": 2.4877010115584364,
+     "s": 243.5
+    },
+    {
+     "pas": 2250,
+     "bpb": 2.2313583766989824,
+     "s": 365.4
+    },
+    {
+     "pas": 3000,
+     "bpb": 2.120530692691178,
+     "s": 487.1
+    }
+   ],
+   "codecs": {
+    "efferent": {
+     "n_listes": 2688,
+     "largeur": 2304,
+     "nnz": 618240,
+     "densite": 0.0998,
+     "hubs_detectes": 0,
+     "bits_par_liste": {
+      "bitmap": 2304.0,
+      "ecarts_gamma": 1308.44,
+      "ecarts_entropie": 1085.76,
+      "huffman_abs": 2558.74,
+      "huffman_blocs": 2650.22,
+      "huffman_blocs_comb": 1725.53,
+      "bitmap_blocs": 2291.06,
+      "hub_bitmap": 2304.0,
+      "hub_entropie": 1085.76,
+      "hub_huffman": 2558.78,
+      "plancher_binomial": 1074.12,
+      "plancher_marginal": 2552.7,
+      "plancher_hubs": 1074.12
+     },
+     "bits_total": {
+      "bitmap": 6193152.0,
+      "ecarts_gamma": 3517078.0,
+      "ecarts_entropie": 2918530.1,
+      "huffman_abs": 6877893.6,
+      "huffman_blocs": 7123786.0,
+      "huffman_blocs_comb": 4638226.7,
+      "bitmap_blocs": 6158368.0,
+      "hub_bitmap": 6193152.0,
+      "hub_entropie": 2918535.3,
+      "hub_huffman": 6877996.4,
+      "plancher_binomial": 2887245.7,
+      "plancher_marginal": 6861667.6,
+      "plancher_hubs": 2887245.7
+     }
+    },
+    "afferent": {
+     "n_listes": 1344,
+     "largeur": 2304,
+     "nnz": 309120,
+     "densite": 0.0998,
+     "hubs_detectes": 0,
+     "bits_par_liste": {
+      "bitmap": 2304.0,
+      "ecarts_gamma": 1307.08,
+      "ecarts_entropie": 1085.29,
+      "huffman_abs": 2542.99,
+      "huffman_blocs": 2647.94,
+      "huffman_blocs_comb": 1723.64,
+      "bitmap_blocs": 2289.26,
+      "hub_bitmap": 2304.0,
+      "hub_entropie": 1085.29,
+      "hub_huffman": 2543.16,
+      "plancher_binomial": 1074.12,
+      "plancher_marginal": 2536.21,
+      "plancher_hubs": 1074.12
+     },
+     "bits_total": {
+      "bitmap": 3096576.0,
+      "ecarts_gamma": 1756718.0,
+      "ecarts_entropie": 1458626.8,
+      "huffman_abs": 3417774.2,
+      "huffman_blocs": 3558827.0,
+      "huffman_blocs_comb": 2316577.8,
+      "bitmap_blocs": 3076768.0,
+      "hub_bitmap": 3096576.0,
+      "hub_entropie": 1458635.8,
+      "hub_huffman": 3418005.3,
+      "plancher_binomial": 1443622.9,
+      "plancher_marginal": 3408671.2,
+      "plancher_hubs": 1443622.9
+     }
+    },
+    "ffn_total": {
+     "n_listes": 4032,
+     "largeur": 2304,
+     "nnz": 927360,
+     "densite": 0.0998,
+     "hubs_detectes": 0,
+     "bits_par_liste": {
+      "bitmap": 2304.0,
+      "ecarts_gamma": 1307.99,
+      "ecarts_entropie": 1085.6,
+      "huffman_abs": 2553.48,
+      "huffman_blocs": 2649.46,
+      "huffman_blocs_comb": 1724.9,
+      "bitmap_blocs": 2290.46,
+      "hub_bitmap": 2304.0,
+      "hub_entropie": 1085.61,
+      "hub_huffman": 2553.57,
+      "plancher_binomial": 1074.12,
+      "plancher_marginal": 2547.21,
+      "plancher_hubs": 1074.12
+     },
+     "bits_total": {
+      "bitmap": 9289728.0,
+      "ecarts_gamma": 5273796.0,
+      "ecarts_entropie": 4377155.3,
+      "huffman_abs": 10295630.1,
+      "huffman_blocs": 10682613.0,
+      "huffman_blocs_comb": 6954804.5,
+      "bitmap_blocs": 9235136.0,
+      "hub_bitmap": 9289728.0,
+      "hub_entropie": 4377171.2,
+      "hub_huffman": 10296001.7,
+      "plancher_binomial": 4330868.6,
+      "plancher_marginal": 10270338.9,
+      "plancher_hubs": 4330868.6
+     }
+    },
+    "par_bloc": [
+     {
+      "bloc": 0,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1309.68,
+       "ecarts_entropie": 1085.9,
+       "huffman_abs": 2548.22,
+       "huffman_blocs": 2652.38,
+       "huffman_blocs_comb": 1726.71,
+       "bitmap_blocs": 2292.86,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1085.9,
+       "hub_huffman": 2548.22,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2541.3,
+       "plancher_hubs": 1074.12
+      }
+     },
+     {
+      "bloc": 1,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1307.73,
+       "ecarts_entropie": 1085.81,
+       "huffman_abs": 2550.92,
+       "huffman_blocs": 2646.27,
+       "huffman_blocs_comb": 1723.62,
+       "bitmap_blocs": 2287.76,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1085.81,
+       "hub_huffman": 2550.92,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2544.43,
+       "plancher_hubs": 1074.12
+      }
+     },
+     {
+      "bloc": 2,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1306.73,
+       "ecarts_entropie": 1085.36,
+       "huffman_abs": 2559.01,
+       "huffman_blocs": 2649.57,
+       "huffman_blocs_comb": 1724.69,
+       "bitmap_blocs": 2290.57,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1085.36,
+       "hub_huffman": 2559.01,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2552.88,
+       "plancher_hubs": 1074.12
+      }
+     },
+     {
+      "bloc": 3,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1306.29,
+       "ecarts_entropie": 1085.57,
+       "huffman_abs": 2560.2,
+       "huffman_blocs": 2651.7,
+       "huffman_blocs_comb": 1725.25,
+       "bitmap_blocs": 2292.33,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1085.57,
+       "hub_huffman": 2560.2,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2554.39,
+       "plancher_hubs": 1074.12
+      }
+     },
+     {
+      "bloc": 4,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1309.38,
+       "ecarts_entropie": 1085.95,
+       "huffman_abs": 2560.3,
+       "huffman_blocs": 2647.67,
+       "huffman_blocs_comb": 1724.35,
+       "bitmap_blocs": 2288.86,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1085.95,
+       "hub_huffman": 2560.3,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2554.57,
+       "plancher_hubs": 1074.12
+      }
+     },
+     {
+      "bloc": 5,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1308.1,
+       "ecarts_entropie": 1086.1,
+       "huffman_abs": 2558.84,
+       "huffman_blocs": 2649.42,
+       "huffman_blocs_comb": 1725.06,
+       "bitmap_blocs": 2290.38,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1086.1,
+       "hub_huffman": 2558.84,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2552.93,
+       "plancher_hubs": 1074.12
+      }
+     }
+    ]
+   },
+   "checkpoint": "work/listes/pt-natif/libre-d0.1-g2.pt"
+  },
+  {
+   "variante": "uniforme",
+   "densite": 0.1,
+   "graine": 1,
+   "pas": 3000,
+   "parametres": 11299752,
+   "bpb": 2.41039,
+   "duree_s": 499.2,
+   "hist": [
+    {
+     "pas": 1,
+     "bpb": 7.752827932023861,
+     "s": 0.3
+    },
+    {
+     "pas": 750,
+     "bpb": 3.306174874164435,
+     "s": 121.1
+    },
+    {
+     "pas": 1500,
+     "bpb": 2.733864079304646,
+     "s": 242.1
+    },
+    {
+     "pas": 2250,
+     "bpb": 2.5316374193743583,
+     "s": 363.2
+    },
+    {
+     "pas": 3000,
+     "bpb": 2.4175933158301177,
+     "s": 484.2
+    }
+   ],
+   "codecs": {
+    "efferent": {
+     "n_listes": 2688,
+     "largeur": 2304,
+     "nnz": 618240,
+     "densite": 0.0998,
+     "hubs_detectes": 0,
+     "bits_par_liste": {
+      "bitmap": 2304.0,
+      "ecarts_gamma": 1311.71,
+      "ecarts_entropie": 1085.59,
+      "huffman_abs": 2567.78,
+      "huffman_blocs": 2659.14,
+      "huffman_blocs_comb": 1730.42,
+      "bitmap_blocs": 2298.48,
+      "hub_bitmap": 2304.0,
+      "hub_entropie": 1085.59,
+      "hub_huffman": 2567.82,
+      "plancher_binomial": 1074.12,
+      "plancher_marginal": 2562.4,
+      "plancher_hubs": 1074.12
+     },
+     "bits_total": {
+      "bitmap": 6193152.0,
+      "ecarts_gamma": 3525864.0,
+      "ecarts_entropie": 2918072.9,
+      "huffman_abs": 6902192.6,
+      "huffman_blocs": 7147760.0,
+      "huffman_blocs_comb": 4651376.1,
+      "bitmap_blocs": 6178304.0,
+      "hub_bitmap": 6193152.0,
+      "hub_entropie": 2918077.7,
+      "hub_huffman": 6902295.4,
+      "plancher_binomial": 2887245.7,
+      "plancher_marginal": 6887718.8,
+      "plancher_hubs": 2887245.7
+     }
+    },
+    "afferent": {
+     "n_listes": 1344,
+     "largeur": 2304,
+     "nnz": 309120,
+     "densite": 0.0998,
+     "hubs_detectes": 0,
+     "bits_par_liste": {
+      "bitmap": 2304.0,
+      "ecarts_gamma": 1311.71,
+      "ecarts_entropie": 1085.59,
+      "huffman_abs": 2567.8,
+      "huffman_blocs": 2659.14,
+      "huffman_blocs_comb": 1730.42,
+      "bitmap_blocs": 2298.48,
+      "hub_bitmap": 2304.0,
+      "hub_entropie": 1085.6,
+      "hub_huffman": 2567.96,
+      "plancher_binomial": 1074.12,
+      "plancher_marginal": 2562.4,
+      "plancher_hubs": 1074.12
+     },
+     "bits_total": {
+      "bitmap": 3096576.0,
+      "ecarts_gamma": 1762932.0,
+      "ecarts_entropie": 1459037.9,
+      "huffman_abs": 3451127.1,
+      "huffman_blocs": 3573880.0,
+      "huffman_blocs_comb": 2325688.0,
+      "bitmap_blocs": 3089152.0,
+      "hub_bitmap": 3096576.0,
+      "hub_entropie": 1459047.3,
+      "hub_huffman": 3451332.9,
+      "plancher_binomial": 1443622.9,
+      "plancher_marginal": 3443859.4,
+      "plancher_hubs": 1443622.9
+     }
+    },
+    "ffn_total": {
+     "n_listes": 4032,
+     "largeur": 2304,
+     "nnz": 927360,
+     "densite": 0.0998,
+     "hubs_detectes": 0,
+     "bits_par_liste": {
+      "bitmap": 2304.0,
+      "ecarts_gamma": 1311.71,
+      "ecarts_entropie": 1085.59,
+      "huffman_abs": 2567.78,
+      "huffman_blocs": 2659.14,
+      "huffman_blocs_comb": 1730.42,
+      "bitmap_blocs": 2298.48,
+      "hub_bitmap": 2304.0,
+      "hub_entropie": 1085.6,
+      "hub_huffman": 2567.86,
+      "plancher_binomial": 1074.12,
+      "plancher_marginal": 2562.4,
+      "plancher_hubs": 1074.12
+     },
+     "bits_total": {
+      "bitmap": 9289728.0,
+      "ecarts_gamma": 5288796.0,
+      "ecarts_entropie": 4377109.3,
+      "huffman_abs": 10353285.4,
+      "huffman_blocs": 10721640.0,
+      "huffman_blocs_comb": 6977064.1,
+      "bitmap_blocs": 9267456.0,
+      "hub_bitmap": 9289728.0,
+      "hub_entropie": 4377125.0,
+      "hub_huffman": 10353628.3,
+      "plancher_binomial": 4330868.6,
+      "plancher_marginal": 10331578.3,
+      "plancher_hubs": 4330868.6
+     }
+    },
+    "par_bloc": [
+     {
+      "bloc": 0,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1309.15,
+       "ecarts_entropie": 1085.37,
+       "huffman_abs": 2567.6,
+       "huffman_blocs": 2652.9,
+       "huffman_blocs_comb": 1727.22,
+       "bitmap_blocs": 2293.29,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1085.37,
+       "hub_huffman": 2567.6,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2562.21,
+       "plancher_hubs": 1074.12
+      }
+     },
+     {
+      "bloc": 1,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1312.13,
+       "ecarts_entropie": 1085.7,
+       "huffman_abs": 2568.06,
+       "huffman_blocs": 2667.15,
+       "huffman_blocs_comb": 1733.44,
+       "bitmap_blocs": 2305.14,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1085.7,
+       "hub_huffman": 2568.06,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2562.47,
+       "plancher_hubs": 1074.12
+      }
+     },
+     {
+      "bloc": 2,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1313.21,
+       "ecarts_entropie": 1085.45,
+       "huffman_abs": 2567.74,
+       "huffman_blocs": 2666.72,
+       "huffman_blocs_comb": 1733.76,
+       "bitmap_blocs": 2304.86,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1085.45,
+       "hub_huffman": 2567.74,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2562.33,
+       "plancher_hubs": 1074.12
+      }
+     },
+     {
+      "bloc": 3,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1313.23,
+       "ecarts_entropie": 1086.03,
+       "huffman_abs": 2567.85,
+       "huffman_blocs": 2657.38,
+       "huffman_blocs_comb": 1729.94,
+       "bitmap_blocs": 2297.0,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1086.03,
+       "hub_huffman": 2567.85,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2562.44,
+       "plancher_hubs": 1074.12
+      }
+     },
+     {
+      "bloc": 4,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1311.22,
+       "ecarts_entropie": 1085.33,
+       "huffman_abs": 2567.67,
+       "huffman_blocs": 2654.46,
+       "huffman_blocs_comb": 1728.53,
+       "bitmap_blocs": 2294.57,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1085.33,
+       "hub_huffman": 2567.67,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2562.41,
+       "plancher_hubs": 1074.12
+      }
+     },
+     {
+      "bloc": 5,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1311.29,
+       "ecarts_entropie": 1085.68,
+       "huffman_abs": 2567.84,
+       "huffman_blocs": 2656.2,
+       "huffman_blocs_comb": 1729.65,
+       "bitmap_blocs": 2296.0,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1085.68,
+       "hub_huffman": 2567.84,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2562.51,
+       "plancher_hubs": 1074.12
+      }
+     }
+    ]
+   },
+   "checkpoint": "work/listes/pt-natif/uniforme-d0.1-g1.pt"
+  },
+  {
+   "variante": "uniforme",
+   "densite": 0.1,
+   "graine": 2,
+   "pas": 3000,
+   "parametres": 11299752,
+   "bpb": 2.38222,
+   "duree_s": 499.5,
+   "hist": [
+    {
+     "pas": 1,
+     "bpb": 7.71891398516962,
+     "s": 0.3
+    },
+    {
+     "pas": 750,
+     "bpb": 3.3283909050722893,
+     "s": 121.2
+    },
+    {
+     "pas": 1500,
+     "bpb": 2.719549275342731,
+     "s": 242.3
+    },
+    {
+     "pas": 2250,
+     "bpb": 2.510867590577609,
+     "s": 363.3
+    },
+    {
+     "pas": 3000,
+     "bpb": 2.3923745538295242,
+     "s": 484.4
+    }
+   ],
+   "codecs": {
+    "efferent": {
+     "n_listes": 2688,
+     "largeur": 2304,
+     "nnz": 618240,
+     "densite": 0.0998,
+     "hubs_detectes": 0,
+     "bits_par_liste": {
+      "bitmap": 2304.0,
+      "ecarts_gamma": 1312.59,
+      "ecarts_entropie": 1085.78,
+      "huffman_abs": 2567.8,
+      "huffman_blocs": 2659.02,
+      "huffman_blocs_comb": 1730.2,
+      "bitmap_blocs": 2298.38,
+      "hub_bitmap": 2304.0,
+      "hub_entropie": 1085.78,
+      "hub_huffman": 2567.83,
+      "plancher_binomial": 1074.12,
+      "plancher_marginal": 2562.43,
+      "plancher_hubs": 1074.12
+     },
+     "bits_total": {
+      "bitmap": 6193152.0,
+      "ecarts_gamma": 3528240.0,
+      "ecarts_entropie": 2918568.9,
+      "huffman_abs": 6902236.6,
+      "huffman_blocs": 7147452.0,
+      "huffman_blocs_comb": 4650774.1,
+      "bitmap_blocs": 6178048.0,
+      "hub_bitmap": 6193152.0,
+      "hub_entropie": 2918573.6,
+      "hub_huffman": 6902339.4,
+      "plancher_binomial": 2887245.7,
+      "plancher_marginal": 6887820.0,
+      "plancher_hubs": 2887245.7
+     }
+    },
+    "afferent": {
+     "n_listes": 1344,
+     "largeur": 2304,
+     "nnz": 309120,
+     "densite": 0.0998,
+     "hubs_detectes": 0,
+     "bits_par_liste": {
+      "bitmap": 2304.0,
+      "ecarts_gamma": 1312.59,
+      "ecarts_entropie": 1085.78,
+      "huffman_abs": 2567.82,
+      "huffman_blocs": 2659.02,
+      "huffman_blocs_comb": 1730.2,
+      "bitmap_blocs": 2298.38,
+      "hub_bitmap": 2304.0,
+      "hub_entropie": 1085.79,
+      "hub_huffman": 2567.97,
+      "plancher_binomial": 1074.12,
+      "plancher_marginal": 2562.43,
+      "plancher_hubs": 1074.12
+     },
+     "bits_total": {
+      "bitmap": 3096576.0,
+      "ecarts_gamma": 1764120.0,
+      "ecarts_entropie": 1459285.9,
+      "huffman_abs": 3451149.1,
+      "huffman_blocs": 3573726.0,
+      "huffman_blocs_comb": 2325387.0,
+      "bitmap_blocs": 3089024.0,
+      "hub_bitmap": 3096576.0,
+      "hub_entropie": 1459295.1,
+      "hub_huffman": 3451354.9,
+      "plancher_binomial": 1443622.9,
+      "plancher_marginal": 3443910.0,
+      "plancher_hubs": 1443622.9
+     }
+    },
+    "ffn_total": {
+     "n_listes": 4032,
+     "largeur": 2304,
+     "nnz": 927360,
+     "densite": 0.0998,
+     "hubs_detectes": 0,
+     "bits_par_liste": {
+      "bitmap": 2304.0,
+      "ecarts_gamma": 1312.59,
+      "ecarts_entropie": 1085.78,
+      "huffman_abs": 2567.8,
+      "huffman_blocs": 2659.02,
+      "huffman_blocs_comb": 1730.2,
+      "bitmap_blocs": 2298.38,
+      "hub_bitmap": 2304.0,
+      "hub_entropie": 1085.78,
+      "hub_huffman": 2567.88,
+      "plancher_binomial": 1074.12,
+      "plancher_marginal": 2562.43,
+      "plancher_hubs": 1074.12
+     },
+     "bits_total": {
+      "bitmap": 9289728.0,
+      "ecarts_gamma": 5292360.0,
+      "ecarts_entropie": 4377853.2,
+      "huffman_abs": 10353351.4,
+      "huffman_blocs": 10721178.0,
+      "huffman_blocs_comb": 6976161.1,
+      "bitmap_blocs": 9267072.0,
+      "hub_bitmap": 9289728.0,
+      "hub_entropie": 4377868.7,
+      "hub_huffman": 10353694.3,
+      "plancher_binomial": 4330868.6,
+      "plancher_marginal": 10331729.9,
+      "plancher_hubs": 4330868.6
+     }
+    },
+    "par_bloc": [
+     {
+      "bloc": 0,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1310.91,
+       "ecarts_entropie": 1085.55,
+       "huffman_abs": 2567.94,
+       "huffman_blocs": 2658.08,
+       "huffman_blocs_comb": 1730.04,
+       "bitmap_blocs": 2297.57,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1085.55,
+       "hub_huffman": 2567.94,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2562.55,
+       "plancher_hubs": 1074.12
+      }
+     },
+     {
+      "bloc": 1,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1313.14,
+       "ecarts_entropie": 1085.47,
+       "huffman_abs": 2567.79,
+       "huffman_blocs": 2658.36,
+       "huffman_blocs_comb": 1730.26,
+       "bitmap_blocs": 2297.86,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1085.47,
+       "hub_huffman": 2567.79,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2562.42,
+       "plancher_hubs": 1074.12
+      }
+     },
+     {
+      "bloc": 2,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1313.71,
+       "ecarts_entropie": 1085.97,
+       "huffman_abs": 2568.03,
+       "huffman_blocs": 2656.71,
+       "huffman_blocs_comb": 1729.25,
+       "bitmap_blocs": 2296.43,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1085.97,
+       "hub_huffman": 2568.03,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2562.76,
+       "plancher_hubs": 1074.12
+      }
+     },
+     {
+      "bloc": 3,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1311.0,
+       "ecarts_entropie": 1086.26,
+       "huffman_abs": 2567.52,
+       "huffman_blocs": 2653.1,
+       "huffman_blocs_comb": 1727.3,
+       "bitmap_blocs": 2293.43,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1086.26,
+       "hub_huffman": 2567.52,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2562.09,
+       "plancher_hubs": 1074.12
+      }
+     },
+     {
+      "bloc": 4,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1312.21,
+       "ecarts_entropie": 1085.73,
+       "huffman_abs": 2567.52,
+       "huffman_blocs": 2665.21,
+       "huffman_blocs_comb": 1732.11,
+       "bitmap_blocs": 2303.57,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1085.73,
+       "hub_huffman": 2567.52,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2562.18,
+       "plancher_hubs": 1074.12
+      }
+     },
+     {
+      "bloc": 5,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1314.56,
+       "ecarts_entropie": 1085.69,
+       "huffman_abs": 2568.06,
+       "huffman_blocs": 2662.67,
+       "huffman_blocs_comb": 1732.23,
+       "bitmap_blocs": 2301.43,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1085.69,
+       "hub_huffman": 2568.06,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2562.61,
+       "plancher_hubs": 1074.12
+      }
+     }
+    ]
+   },
+   "checkpoint": "work/listes/pt-natif/uniforme-d0.1-g2.pt"
+  },
+  {
+   "variante": "hubs",
+   "densite": 0.1,
+   "graine": 1,
+   "pas": 3000,
+   "parametres": 11299752,
+   "bpb": 2.35065,
+   "duree_s": 499.8,
+   "hist": [
+    {
+     "pas": 1,
+     "bpb": 7.737524227819485,
+     "s": 0.3
+    },
+    {
+     "pas": 750,
+     "bpb": 3.3688855960791444,
+     "s": 121.1
+    },
+    {
+     "pas": 1500,
+     "bpb": 2.700003275089522,
+     "s": 242.0
+    },
+    {
+     "pas": 2250,
+     "bpb": 2.4779666215369507,
+     "s": 363.0
+    },
+    {
+     "pas": 3000,
+     "bpb": 2.3550460634250534,
+     "s": 484.0
+    }
+   ],
+   "codecs": {
+    "efferent": {
+     "n_listes": 2688,
+     "largeur": 2304,
+     "nnz": 618240,
+     "densite": 0.0998,
+     "hubs_detectes": 690,
+     "bits_par_liste": {
+      "bitmap": 2304.0,
+      "ecarts_gamma": 1307.53,
+      "ecarts_entropie": 1082.42,
+      "huffman_abs": 2291.73,
+      "huffman_blocs": 2656.73,
+      "huffman_blocs_comb": 1728.41,
+      "bitmap_blocs": 2297.81,
+      "hub_bitmap": 2192.08,
+      "hub_entropie": 655.08,
+      "hub_huffman": 1275.58,
+      "plancher_binomial": 1074.12,
+      "plancher_marginal": 2286.57,
+      "plancher_hubs": 645.58
+     },
+     "bits_total": {
+      "bitmap": 6193152.0,
+      "ecarts_gamma": 3514628.0,
+      "ecarts_entropie": 2909554.9,
+      "huffman_abs": 6160172.6,
+      "huffman_blocs": 7141282.0,
+      "huffman_blocs_comb": 4645976.3,
+      "bitmap_blocs": 6176512.0,
+      "hub_bitmap": 5892312.0,
+      "hub_entropie": 1760863.6,
+      "hub_huffman": 3428753.3,
+      "plancher_binomial": 2887245.7,
+      "plancher_marginal": 6146287.0,
+      "plancher_hubs": 1735313.6
+     }
+    },
+    "afferent": {
+     "n_listes": 1344,
+     "largeur": 2304,
+     "nnz": 309120,
+     "densite": 0.0998,
+     "hubs_detectes": 690,
+     "bits_par_liste": {
+      "bitmap": 2304.0,
+      "ecarts_gamma": 1307.53,
+      "ecarts_entropie": 1082.42,
+      "huffman_abs": 2291.75,
+      "huffman_blocs": 2656.73,
+      "huffman_blocs_comb": 1728.41,
+      "bitmap_blocs": 2297.81,
+      "hub_bitmap": 2195.16,
+      "hub_entropie": 658.17,
+      "hub_huffman": 1278.79,
+      "plancher_binomial": 1074.12,
+      "plancher_marginal": 2286.57,
+      "plancher_hubs": 645.58
+     },
+     "bits_total": {
+      "bitmap": 3096576.0,
+      "ecarts_gamma": 1757314.0,
+      "ecarts_entropie": 1454778.9,
+      "huffman_abs": 3080117.1,
+      "huffman_blocs": 3570641.0,
+      "huffman_blocs_comb": 2322988.1,
+      "bitmap_blocs": 3088256.0,
+      "hub_bitmap": 2950296.0,
+      "hub_entropie": 884583.2,
+      "hub_huffman": 1718692.5,
+      "plancher_binomial": 1443622.9,
+      "plancher_marginal": 3073143.5,
+      "plancher_hubs": 867656.8
+     }
+    },
+    "ffn_total": {
+     "n_listes": 4032,
+     "largeur": 2304,
+     "nnz": 927360,
+     "densite": 0.0998,
+     "hubs_detectes": 1380,
+     "bits_par_liste": {
+      "bitmap": 2304.0,
+      "ecarts_gamma": 1307.53,
+      "ecarts_entropie": 1082.42,
+      "huffman_abs": 2291.73,
+      "huffman_blocs": 2656.73,
+      "huffman_blocs_comb": 1728.41,
+      "bitmap_blocs": 2297.81,
+      "hub_bitmap": 2193.11,
+      "hub_entropie": 656.11,
+      "hub_huffman": 1276.65,
+      "plancher_binomial": 1074.12,
+      "plancher_marginal": 2286.57,
+      "plancher_hubs": 645.58
+     },
+     "bits_total": {
+      "bitmap": 9289728.0,
+      "ecarts_gamma": 5271942.0,
+      "ecarts_entropie": 4364332.3,
+      "huffman_abs": 9240255.4,
+      "huffman_blocs": 10711923.0,
+      "huffman_blocs_comb": 6968964.4,
+      "bitmap_blocs": 9264768.0,
+      "hub_bitmap": 8842608.0,
+      "hub_entropie": 2645446.8,
+      "hub_huffman": 5147445.8,
+      "plancher_binomial": 4330868.6,
+      "plancher_marginal": 9219430.4,
+      "plancher_hubs": 2602970.4
+     }
+    },
+    "par_bloc": [
+     {
+      "bloc": 0,
+      "hubs_detectes": 115,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1300.12,
+       "ecarts_entropie": 1079.01,
+       "huffman_abs": 2291.55,
+       "huffman_blocs": 2640.18,
+       "huffman_blocs_comb": 1722.26,
+       "bitmap_blocs": 2284.14,
+       "hub_bitmap": 2191.05,
+       "hub_entropie": 654.22,
+       "hub_huffman": 1274.38,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2286.41,
+       "plancher_hubs": 645.58
+      }
+     },
+     {
+      "bloc": 1,
+      "hubs_detectes": 115,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1314.52,
+       "ecarts_entropie": 1084.3,
+       "huffman_abs": 2291.9,
+       "huffman_blocs": 2658.33,
+       "huffman_blocs_comb": 1730.61,
+       "bitmap_blocs": 2299.14,
+       "hub_bitmap": 2191.05,
+       "hub_entropie": 654.42,
+       "hub_huffman": 1274.75,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2286.88,
+       "plancher_hubs": 645.58
+      }
+     },
+     {
+      "bloc": 2,
+      "hubs_detectes": 115,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1301.08,
+       "ecarts_entropie": 1084.43,
+       "huffman_abs": 2291.7,
+       "huffman_blocs": 2649.97,
+       "huffman_blocs_comb": 1724.07,
+       "bitmap_blocs": 2292.29,
+       "hub_bitmap": 2191.05,
+       "hub_entropie": 653.6,
+       "hub_huffman": 1274.34,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2286.4,
+       "plancher_hubs": 645.58
+      }
+     },
+     {
+      "bloc": 3,
+      "hubs_detectes": 115,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1289.99,
+       "ecarts_entropie": 1082.64,
+       "huffman_abs": 2291.63,
+       "huffman_blocs": 2669.82,
+       "huffman_blocs_comb": 1734.41,
+       "bitmap_blocs": 2308.57,
+       "hub_bitmap": 2191.05,
+       "hub_entropie": 654.15,
+       "hub_huffman": 1274.42,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2286.41,
+       "plancher_hubs": 645.58
+      }
+     },
+     {
+      "bloc": 4,
+      "hubs_detectes": 115,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1307.05,
+       "ecarts_entropie": 1080.99,
+       "huffman_abs": 2291.91,
+       "huffman_blocs": 2656.24,
+       "huffman_blocs_comb": 1724.71,
+       "bitmap_blocs": 2297.43,
+       "hub_bitmap": 2191.05,
+       "hub_entropie": 654.06,
+       "hub_huffman": 1274.69,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2286.69,
+       "plancher_hubs": 645.58
+      }
+     },
+     {
+      "bloc": 5,
+      "hubs_detectes": 115,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1332.38,
+       "ecarts_entropie": 1083.17,
+       "huffman_abs": 2291.77,
+       "huffman_blocs": 2665.82,
+       "huffman_blocs_comb": 1734.42,
+       "bitmap_blocs": 2305.29,
+       "hub_bitmap": 2191.05,
+       "hub_entropie": 653.87,
+       "hub_huffman": 1274.59,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2286.59,
+       "plancher_hubs": 645.58
+      }
+     }
+    ]
+   },
+   "drvm": "0e5e5a43275eb0e38fbb90196fe0f865dd1b274770f6820bbb397a982bf1af4d",
+   "checkpoint": "work/listes/pt-natif/hubs-d0.1-g1.pt"
+  },
+  {
+   "variante": "hubs",
+   "densite": 0.1,
+   "graine": 2,
+   "pas": 3000,
+   "parametres": 11299752,
+   "bpb": 2.33111,
+   "duree_s": 499.9,
+   "hist": [
+    {
+     "pas": 1,
+     "bpb": 7.644734428199474,
+     "s": 0.3
+    },
+    {
+     "pas": 750,
+     "bpb": 3.493061025603062,
+     "s": 121.0
+    },
+    {
+     "pas": 1500,
+     "bpb": 2.6752148996727128,
+     "s": 241.9
+    },
+    {
+     "pas": 2250,
+     "bpb": 2.461363416422655,
+     "s": 362.8
+    },
+    {
+     "pas": 3000,
+     "bpb": 2.3392777480893714,
+     "s": 483.8
+    }
+   ],
+   "codecs": {
+    "efferent": {
+     "n_listes": 2688,
+     "largeur": 2304,
+     "nnz": 618240,
+     "densite": 0.0998,
+     "hubs_detectes": 690,
+     "bits_par_liste": {
+      "bitmap": 2304.0,
+      "ecarts_gamma": 1311.48,
+      "ecarts_entropie": 1082.26,
+      "huffman_abs": 2291.68,
+      "huffman_blocs": 2641.78,
+      "huffman_blocs_comb": 1721.37,
+      "bitmap_blocs": 2285.48,
+      "hub_bitmap": 2192.08,
+      "hub_entropie": 655.12,
+      "hub_huffman": 1275.59,
+      "plancher_binomial": 1074.12,
+      "plancher_marginal": 2286.55,
+      "plancher_hubs": 645.58
+     },
+     "bits_total": {
+      "bitmap": 6193152.0,
+      "ecarts_gamma": 3525256.0,
+      "ecarts_entropie": 2909114.8,
+      "huffman_abs": 6160032.6,
+      "huffman_blocs": 7101112.0,
+      "huffman_blocs_comb": 4627032.9,
+      "bitmap_blocs": 6143360.0,
+      "hub_bitmap": 5892312.0,
+      "hub_entropie": 1760951.5,
+      "hub_huffman": 3428797.3,
+      "plancher_binomial": 2887245.7,
+      "plancher_marginal": 6146235.0,
+      "plancher_hubs": 1735313.6
+     }
+    },
+    "afferent": {
+     "n_listes": 1344,
+     "largeur": 2304,
+     "nnz": 309120,
+     "densite": 0.0998,
+     "hubs_detectes": 690,
+     "bits_par_liste": {
+      "bitmap": 2304.0,
+      "ecarts_gamma": 1311.48,
+      "ecarts_entropie": 1082.26,
+      "huffman_abs": 2291.7,
+      "huffman_blocs": 2641.78,
+      "huffman_blocs_comb": 1721.37,
+      "bitmap_blocs": 2285.48,
+      "hub_bitmap": 2195.16,
+      "hub_entropie": 658.2,
+      "hub_huffman": 1278.81,
+      "plancher_binomial": 1074.12,
+      "plancher_marginal": 2286.55,
+      "plancher_hubs": 645.58
+     },
+     "bits_total": {
+      "bitmap": 3096576.0,
+      "ecarts_gamma": 1762628.0,
+      "ecarts_entropie": 1454558.6,
+      "huffman_abs": 3080047.1,
+      "huffman_blocs": 3550556.0,
+      "huffman_blocs_comb": 2313516.5,
+      "bitmap_blocs": 3071680.0,
+      "hub_bitmap": 2950296.0,
+      "hub_entropie": 884627.0,
+      "hub_huffman": 1718714.5,
+      "plancher_binomial": 1443622.9,
+      "plancher_marginal": 3073117.5,
+      "plancher_hubs": 867656.8
+     }
+    },
+    "ffn_total": {
+     "n_listes": 4032,
+     "largeur": 2304,
+     "nnz": 927360,
+     "densite": 0.0998,
+     "hubs_detectes": 1380,
+     "bits_par_liste": {
+      "bitmap": 2304.0,
+      "ecarts_gamma": 1311.48,
+      "ecarts_entropie": 1082.26,
+      "huffman_abs": 2291.68,
+      "huffman_blocs": 2641.78,
+      "huffman_blocs_comb": 1721.37,
+      "bitmap_blocs": 2285.48,
+      "hub_bitmap": 2193.11,
+      "hub_entropie": 656.15,
+      "hub_huffman": 1276.66,
+      "plancher_binomial": 1074.12,
+      "plancher_marginal": 2286.55,
+      "plancher_hubs": 645.58
+     },
+     "bits_total": {
+      "bitmap": 9289728.0,
+      "ecarts_gamma": 5287884.0,
+      "ecarts_entropie": 4363672.1,
+      "huffman_abs": 9240045.4,
+      "huffman_blocs": 10651668.0,
+      "huffman_blocs_comb": 6940549.4,
+      "bitmap_blocs": 9215040.0,
+      "hub_bitmap": 8842608.0,
+      "hub_entropie": 2645578.5,
+      "hub_huffman": 5147511.8,
+      "plancher_binomial": 4330868.6,
+      "plancher_marginal": 9219352.5,
+      "plancher_hubs": 2602970.4
+     }
+    },
+    "par_bloc": [
+     {
+      "bloc": 0,
+      "hubs_detectes": 115,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1314.62,
+       "ecarts_entropie": 1081.95,
+       "huffman_abs": 2291.77,
+       "huffman_blocs": 2675.74,
+       "huffman_blocs_comb": 1738.17,
+       "bitmap_blocs": 2313.43,
+       "hub_bitmap": 2191.05,
+       "hub_entropie": 653.88,
+       "hub_huffman": 1274.68,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2286.65,
+       "plancher_hubs": 645.58
+      }
+     },
+     {
+      "bloc": 1,
+      "hubs_detectes": 115,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1309.01,
+       "ecarts_entropie": 1079.8,
+       "huffman_abs": 2291.7,
+       "huffman_blocs": 2634.44,
+       "huffman_blocs_comb": 1716.91,
+       "bitmap_blocs": 2279.43,
+       "hub_bitmap": 2191.05,
+       "hub_entropie": 653.89,
+       "hub_huffman": 1274.63,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2286.6,
+       "plancher_hubs": 645.58
+      }
+     },
+     {
+      "bloc": 2,
+      "hubs_detectes": 115,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1315.82,
+       "ecarts_entropie": 1083.63,
+       "huffman_abs": 2291.51,
+       "huffman_blocs": 2640.57,
+       "huffman_blocs_comb": 1718.88,
+       "bitmap_blocs": 2284.57,
+       "hub_bitmap": 2191.05,
+       "hub_entropie": 654.08,
+       "hub_huffman": 1274.42,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2286.44,
+       "plancher_hubs": 645.58
+      }
+     },
+     {
+      "bloc": 3,
+      "hubs_detectes": 115,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1301.19,
+       "ecarts_entropie": 1082.77,
+       "huffman_abs": 2291.61,
+       "huffman_blocs": 2644.92,
+       "huffman_blocs_comb": 1726.0,
+       "bitmap_blocs": 2288.14,
+       "hub_bitmap": 2191.05,
+       "hub_entropie": 654.37,
+       "hub_huffman": 1274.4,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2286.46,
+       "plancher_hubs": 645.58
+      }
+     },
+     {
+      "bloc": 4,
+      "hubs_detectes": 115,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1316.06,
+       "ecarts_entropie": 1083.73,
+       "huffman_abs": 2291.85,
+       "huffman_blocs": 2627.44,
+       "huffman_blocs_comb": 1713.86,
+       "bitmap_blocs": 2273.57,
+       "hub_bitmap": 2191.05,
+       "hub_entropie": 654.0,
+       "hub_huffman": 1274.7,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2286.69,
+       "plancher_hubs": 645.58
+      }
+     },
+     {
+      "bloc": 5,
+      "hubs_detectes": 115,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1312.18,
+       "ecarts_entropie": 1081.68,
+       "huffman_abs": 2291.71,
+       "huffman_blocs": 2627.58,
+       "huffman_blocs_comb": 1714.38,
+       "bitmap_blocs": 2273.71,
+       "hub_bitmap": 2191.05,
+       "hub_entropie": 654.31,
+       "hub_huffman": 1274.43,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2286.44,
+       "plancher_hubs": 645.58
+      }
+     }
+    ]
+   },
+   "drvm": "c11f02063219773abc807605755ac0e7d14e812674e09eb0b5f862231b2392ee",
+   "checkpoint": "work/listes/pt-natif/hubs-d0.1-g2.pt"
+  },
+  {
+   "variante": "taille",
+   "densite": 0.1,
+   "graine": 1,
+   "pas": 3000,
+   "parametres": 11299752,
+   "bpb": 2.36561,
+   "duree_s": 501.5,
+   "hist": [
+    {
+     "pas": 1,
+     "bpb": 7.659252171689407,
+     "s": 0.3
+    },
+    {
+     "pas": 750,
+     "bpb": 3.508095232993536,
+     "s": 121.8
+    },
+    {
+     "pas": 1500,
+     "evenement": "prune",
+     "bpb": 6.20230252076633
+    },
+    {
+     "pas": 1500,
+     "bpb": 5.0745820101123424,
+     "s": 244.0
+    },
+    {
+     "pas": 2250,
+     "bpb": 2.4559374497792588,
+     "s": 365.4
+    },
+    {
+     "pas": 3000,
+     "bpb": 2.369079331787506,
+     "s": 486.7
+    }
+   ],
+   "codecs": {
+    "efferent": {
+     "n_listes": 2688,
+     "largeur": 2304,
+     "nnz": 618240,
+     "densite": 0.0998,
+     "hubs_detectes": 0,
+     "bits_par_liste": {
+      "bitmap": 2304.0,
+      "ecarts_gamma": 1308.69,
+      "ecarts_entropie": 1085.62,
+      "huffman_abs": 2552.35,
+      "huffman_blocs": 2650.79,
+      "huffman_blocs_comb": 1725.78,
+      "bitmap_blocs": 2291.58,
+      "hub_bitmap": 2304.0,
+      "hub_entropie": 1085.62,
+      "hub_huffman": 2552.39,
+      "plancher_binomial": 1074.12,
+      "plancher_marginal": 2545.78,
+      "plancher_hubs": 1074.12
+     },
+     "bits_total": {
+      "bitmap": 6193152.0,
+      "ecarts_gamma": 3517764.0,
+      "ecarts_entropie": 2918149.1,
+      "huffman_abs": 6860706.1,
+      "huffman_blocs": 7125333.0,
+      "huffman_blocs_comb": 4638895.7,
+      "bitmap_blocs": 6159776.0,
+      "hub_bitmap": 6193152.0,
+      "hub_entropie": 2918154.6,
+      "hub_huffman": 6860821.9,
+      "plancher_binomial": 2887245.7,
+      "plancher_marginal": 6843057.5,
+      "plancher_hubs": 2887245.7
+     }
+    },
+    "afferent": {
+     "n_listes": 1344,
+     "largeur": 2304,
+     "nnz": 309120,
+     "densite": 0.0998,
+     "hubs_detectes": 0,
+     "bits_par_liste": {
+      "bitmap": 2304.0,
+      "ecarts_gamma": 1304.67,
+      "ecarts_entropie": 1085.18,
+      "huffman_abs": 2523.79,
+      "huffman_blocs": 2642.01,
+      "huffman_blocs_comb": 1720.55,
+      "bitmap_blocs": 2284.38,
+      "hub_bitmap": 2304.0,
+      "hub_entropie": 1085.19,
+      "hub_huffman": 2523.98,
+      "plancher_binomial": 1074.12,
+      "plancher_marginal": 2516.97,
+      "plancher_hubs": 1074.12
+     },
+     "bits_total": {
+      "bitmap": 3096576.0,
+      "ecarts_gamma": 1753474.0,
+      "ecarts_entropie": 1458482.0,
+      "huffman_abs": 3391973.0,
+      "huffman_blocs": 3550861.0,
+      "huffman_blocs_comb": 2312419.0,
+      "bitmap_blocs": 3070208.0,
+      "hub_bitmap": 3096576.0,
+      "hub_entropie": 1458491.9,
+      "hub_huffman": 3392228.1,
+      "plancher_binomial": 1443622.9,
+      "plancher_marginal": 3382809.9,
+      "plancher_hubs": 1443622.9
+     }
+    },
+    "ffn_total": {
+     "n_listes": 4032,
+     "largeur": 2304,
+     "nnz": 927360,
+     "densite": 0.0998,
+     "hubs_detectes": 0,
+     "bits_par_liste": {
+      "bitmap": 2304.0,
+      "ecarts_gamma": 1307.35,
+      "ecarts_entropie": 1085.47,
+      "huffman_abs": 2542.82,
+      "huffman_blocs": 2647.87,
+      "huffman_blocs_comb": 1724.04,
+      "bitmap_blocs": 2289.18,
+      "hub_bitmap": 2304.0,
+      "hub_entropie": 1085.48,
+      "hub_huffman": 2542.92,
+      "plancher_binomial": 1074.12,
+      "plancher_marginal": 2536.18,
+      "plancher_hubs": 1074.12
+     },
+     "bits_total": {
+      "bitmap": 9289728.0,
+      "ecarts_gamma": 5271238.0,
+      "ecarts_entropie": 4376629.4,
+      "huffman_abs": 10252637.4,
+      "huffman_blocs": 10676194.0,
+      "huffman_blocs_comb": 6951314.7,
+      "bitmap_blocs": 9229984.0,
+      "hub_bitmap": 9289728.0,
+      "hub_entropie": 4376646.5,
+      "hub_huffman": 10253050.0,
+      "plancher_binomial": 4330868.6,
+      "plancher_marginal": 10225867.4,
+      "plancher_hubs": 4330868.6
+     }
+    },
+    "par_bloc": [
+     {
+      "bloc": 0,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1309.94,
+       "ecarts_entropie": 1085.71,
+       "huffman_abs": 2551.48,
+       "huffman_blocs": 2651.45,
+       "huffman_blocs_comb": 1726.17,
+       "bitmap_blocs": 2292.1,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1085.71,
+       "hub_huffman": 2551.48,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2544.68,
+       "plancher_hubs": 1074.12
+      }
+     },
+     {
+      "bloc": 1,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1308.1,
+       "ecarts_entropie": 1085.87,
+       "huffman_abs": 2546.92,
+       "huffman_blocs": 2648.58,
+       "huffman_blocs_comb": 1724.39,
+       "bitmap_blocs": 2289.81,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1085.87,
+       "hub_huffman": 2546.92,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2540.2,
+       "plancher_hubs": 1074.12
+      }
+     },
+     {
+      "bloc": 2,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1307.41,
+       "ecarts_entropie": 1085.59,
+       "huffman_abs": 2550.31,
+       "huffman_blocs": 2651.87,
+       "huffman_blocs_comb": 1726.51,
+       "bitmap_blocs": 2292.43,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1085.59,
+       "hub_huffman": 2550.31,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2543.47,
+       "plancher_hubs": 1074.12
+      }
+     },
+     {
+      "bloc": 3,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1307.23,
+       "ecarts_entropie": 1085.88,
+       "huffman_abs": 2545.7,
+       "huffman_blocs": 2648.12,
+       "huffman_blocs_comb": 1724.34,
+       "bitmap_blocs": 2289.33,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1085.88,
+       "hub_huffman": 2545.7,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2538.96,
+       "plancher_hubs": 1074.12
+      }
+     },
+     {
+      "bloc": 4,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1303.54,
+       "ecarts_entropie": 1085.18,
+       "huffman_abs": 2544.22,
+       "huffman_blocs": 2641.22,
+       "huffman_blocs_comb": 1719.78,
+       "bitmap_blocs": 2283.67,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1085.18,
+       "hub_huffman": 2544.22,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2537.32,
+       "plancher_hubs": 1074.12
+      }
+     },
+     {
+      "bloc": 5,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1307.88,
+       "ecarts_entropie": 1085.93,
+       "huffman_abs": 2542.7,
+       "huffman_blocs": 2646.17,
+       "huffman_blocs_comb": 1723.25,
+       "bitmap_blocs": 2287.76,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1085.93,
+       "hub_huffman": 2542.7,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2535.88,
+       "plancher_hubs": 1074.12
+      }
+     }
+    ]
+   },
+   "checkpoint": "work/listes/pt-natif/taille-d0.1-g1.pt"
+  },
+  {
+   "variante": "taille",
+   "densite": 0.1,
+   "graine": 2,
+   "pas": 3000,
+   "parametres": 11299752,
+   "bpb": 2.34961,
+   "duree_s": 500.8,
+   "hist": [
+    {
+     "pas": 1,
+     "bpb": 7.614791904718957,
+     "s": 0.3
+    },
+    {
+     "pas": 750,
+     "bpb": 3.3564856469519357,
+     "s": 121.6
+    },
+    {
+     "pas": 1500,
+     "evenement": "prune",
+     "bpb": 6.43626462331238
+    },
+    {
+     "pas": 1500,
+     "bpb": 4.971298517067286,
+     "s": 243.6
+    },
+    {
+     "pas": 2250,
+     "bpb": 2.454670797555654,
+     "s": 364.7
+    },
+    {
+     "pas": 3000,
+     "bpb": 2.364345423331182,
+     "s": 486.1
+    }
+   ],
+   "codecs": {
+    "efferent": {
+     "n_listes": 2688,
+     "largeur": 2304,
+     "nnz": 618240,
+     "densite": 0.0998,
+     "hubs_detectes": 0,
+     "bits_par_liste": {
+      "bitmap": 2304.0,
+      "ecarts_gamma": 1309.37,
+      "ecarts_entropie": 1085.84,
+      "huffman_abs": 2552.37,
+      "huffman_blocs": 2653.2,
+      "huffman_blocs_comb": 1726.8,
+      "bitmap_blocs": 2293.56,
+      "hub_bitmap": 2304.0,
+      "hub_entropie": 1085.84,
+      "hub_huffman": 2552.41,
+      "plancher_binomial": 1074.12,
+      "plancher_marginal": 2545.95,
+      "plancher_hubs": 1074.12
+     },
+     "bits_total": {
+      "bitmap": 6193152.0,
+      "ecarts_gamma": 3519596.0,
+      "ecarts_entropie": 2918729.1,
+      "huffman_abs": 6860760.1,
+      "huffman_blocs": 7131813.0,
+      "huffman_blocs_comb": 4641641.3,
+      "bitmap_blocs": 6165088.0,
+      "hub_bitmap": 6193152.0,
+      "hub_entropie": 2918734.6,
+      "hub_huffman": 6860875.8,
+      "plancher_binomial": 2887245.7,
+      "plancher_marginal": 6843509.4,
+      "plancher_hubs": 2887245.7
+     }
+    },
+    "afferent": {
+     "n_listes": 1344,
+     "largeur": 2304,
+     "nnz": 309120,
+     "densite": 0.0998,
+     "hubs_detectes": 0,
+     "bits_par_liste": {
+      "bitmap": 2304.0,
+      "ecarts_gamma": 1305.46,
+      "ecarts_entropie": 1085.32,
+      "huffman_abs": 2524.35,
+      "huffman_blocs": 2641.96,
+      "huffman_blocs_comb": 1720.67,
+      "bitmap_blocs": 2284.36,
+      "hub_bitmap": 2304.0,
+      "hub_entropie": 1085.33,
+      "hub_huffman": 2524.54,
+      "plancher_binomial": 1074.12,
+      "plancher_marginal": 2517.31,
+      "plancher_hubs": 1074.12
+     },
+     "bits_total": {
+      "bitmap": 3096576.0,
+      "ecarts_gamma": 1754536.0,
+      "ecarts_entropie": 1458670.0,
+      "huffman_abs": 3392731.9,
+      "huffman_blocs": 3550795.0,
+      "huffman_blocs_comb": 2312582.0,
+      "bitmap_blocs": 3070176.0,
+      "hub_bitmap": 3096576.0,
+      "hub_entropie": 1458679.9,
+      "hub_huffman": 3392986.1,
+      "plancher_binomial": 1443622.9,
+      "plancher_marginal": 3383266.8,
+      "plancher_hubs": 1443622.9
+     }
+    },
+    "ffn_total": {
+     "n_listes": 4032,
+     "largeur": 2304,
+     "nnz": 927360,
+     "densite": 0.0998,
+     "hubs_detectes": 0,
+     "bits_par_liste": {
+      "bitmap": 2304.0,
+      "ecarts_gamma": 1308.07,
+      "ecarts_entropie": 1085.66,
+      "huffman_abs": 2543.02,
+      "huffman_blocs": 2649.46,
+      "huffman_blocs_comb": 1724.76,
+      "bitmap_blocs": 2290.49,
+      "hub_bitmap": 2304.0,
+      "hub_entropie": 1085.67,
+      "hub_huffman": 2543.12,
+      "plancher_binomial": 1074.12,
+      "plancher_marginal": 2536.4,
+      "plancher_hubs": 1074.12
+     },
+     "bits_total": {
+      "bitmap": 9289728.0,
+      "ecarts_gamma": 5274132.0,
+      "ecarts_entropie": 4377397.4,
+      "huffman_abs": 10253450.4,
+      "huffman_blocs": 10682608.0,
+      "huffman_blocs_comb": 6954223.3,
+      "bitmap_blocs": 9235264.0,
+      "hub_bitmap": 9289728.0,
+      "hub_entropie": 4377414.4,
+      "hub_huffman": 10253862.0,
+      "plancher_binomial": 4330868.6,
+      "plancher_marginal": 10226776.2,
+      "plancher_hubs": 4330868.6
+     }
+    },
+    "par_bloc": [
+     {
+      "bloc": 0,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1310.18,
+       "ecarts_entropie": 1085.96,
+       "huffman_abs": 2549.62,
+       "huffman_blocs": 2653.42,
+       "huffman_blocs_comb": 1726.97,
+       "bitmap_blocs": 2293.71,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1085.96,
+       "hub_huffman": 2549.62,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2542.71,
+       "plancher_hubs": 1074.12
+      }
+     },
+     {
+      "bloc": 1,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1308.32,
+       "ecarts_entropie": 1086.0,
+       "huffman_abs": 2550.32,
+       "huffman_blocs": 2648.08,
+       "huffman_blocs_comb": 1724.41,
+       "bitmap_blocs": 2289.29,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1086.0,
+       "hub_huffman": 2550.32,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2543.5,
+       "plancher_hubs": 1074.12
+      }
+     },
+     {
+      "bloc": 2,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1307.17,
+       "ecarts_entropie": 1085.48,
+       "huffman_abs": 2552.22,
+       "huffman_blocs": 2651.41,
+       "huffman_blocs_comb": 1725.94,
+       "bitmap_blocs": 2292.1,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1085.48,
+       "hub_huffman": 2552.22,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2545.65,
+       "plancher_hubs": 1074.12
+      }
+     },
+     {
+      "bloc": 3,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1307.17,
+       "ecarts_entropie": 1085.55,
+       "huffman_abs": 2546.71,
+       "huffman_blocs": 2647.98,
+       "huffman_blocs_comb": 1723.53,
+       "bitmap_blocs": 2289.29,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1085.55,
+       "hub_huffman": 2546.71,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2540.07,
+       "plancher_hubs": 1074.12
+      }
+     },
+     {
+      "bloc": 4,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1309.93,
+       "ecarts_entropie": 1086.11,
+       "huffman_abs": 2542.5,
+       "huffman_blocs": 2654.59,
+       "huffman_blocs_comb": 1727.3,
+       "bitmap_blocs": 2294.67,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1086.11,
+       "hub_huffman": 2542.5,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2535.76,
+       "plancher_hubs": 1074.12
+      }
+     },
+     {
+      "bloc": 5,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 2304.0,
+       "ecarts_gamma": 1305.64,
+       "ecarts_entropie": 1086.01,
+       "huffman_abs": 2540.83,
+       "huffman_blocs": 2641.53,
+       "huffman_blocs_comb": 1720.67,
+       "bitmap_blocs": 2283.9,
+       "hub_bitmap": 2304.0,
+       "hub_entropie": 1086.01,
+       "hub_huffman": 2540.83,
+       "plancher_binomial": 1074.12,
+       "plancher_marginal": 2534.03,
+       "plancher_hubs": 1074.12
+      }
+     }
+    ]
+   },
+   "checkpoint": "work/listes/pt-natif/taille-d0.1-g2.pt"
+  }
+ ],
+ "conclusion": {
+  "bpb_par_variante": {
+   "libre@0.1": {
+    "bpb_moyen": 2.1137,
+    "bpb_ecart_type": 0.00466,
+    "n": 2
+   },
+   "uniforme@0.1": {
+    "bpb_moyen": 2.3963,
+    "bpb_ecart_type": 0.01409,
+    "n": 2
+   },
+   "hubs@0.1": {
+    "bpb_moyen": 2.34088,
+    "bpb_ecart_type": 0.00977,
+    "n": 2
+   },
+   "taille@0.1": {
+    "bpb_moyen": 2.35761,
+    "bpb_ecart_type": 0.008,
+    "n": 2
+   }
+  },
+  "reference_libre": 2.1137,
+  "gain_bpb_libre": {
+   "libre@0.1": 0.0,
+   "uniforme@0.1": 0.2826,
+   "hubs@0.1": 0.22718,
+   "taille@0.1": 0.24391
+  }
+ }
+}

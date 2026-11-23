@@ -7,14 +7,14 @@
 | Identifiant | `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-23 13:17 |
-| Durée | 3.3 h |
+| Durée | 4.4 h |
 | Tours | 3 |
-| Messages | 321 |
-| Appels d'outils | 338 |
-| Fichiers touchés | 13 |
-| Commandes | 298 |
+| Messages | 337 |
+| Appels d'outils | 354 |
+| Fichiers touchés | 14 |
+| Commandes | 312 |
 | Sous-agents | 0 |
-| Commits | 9 |
+| Commits | 10 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -139,7 +139,7 @@ Le coût ne dépend **que de la densité** (même chiffre au millième sur deux 
 
 ### Tour 3 — fait les améliorations au moteur, ensuite au natif
 
-*121 appels d'outils.* Actions notables :
+*137 appels d'outils.* Actions notables :
 
 - bash — Inspect Rust DRVM tensor reading
 - bash — Read Rust tensor accessor
@@ -155,7 +155,7 @@ Le coût ne dépend **que de la densité** (même chiffre au millième sur deux 
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/drvm_listes.py`
 - bash — Fix nnz and patch numpy reader
 - bash — End-to-end test: f32 DRVM vs liste-h DRVM
-- … et 104 autres
+- … et 119 autres
 
 **Synthèse produite :**
 
@@ -180,6 +180,7 @@ Le coût ne dépend **que de la densité** (même chiffre au millième sur deux 
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-drvm-listes.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bpb_natif.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-drvm-listes.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-natif-listes-12m.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -223,7 +224,7 @@ Le coût ne dépend **que de la densité** (même chiffre au millième sur deux 
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 258 autres
+- … et 272 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -379,4 +380,5 @@ Le coût ne dépend **que de la densité** (même chiffre au millième sur deux 
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/msg3.txt <<'EOF' MOTEUR — LE FFN NATIF ENTRE DANS DRVM EN LISTES : FICHIER ÷4,05, PARITÉ 1,4·10
 - PORTES — LA PORTE RESSOURCES SUIT LA RÈGLE 11 (L'AGENT DÉSIGNÉ EST TOLÉRÉ, L'ALLOWLIST EST LUE) ET LE JOURNAL DU 22/11 PERD SA LIGNE DE TABLEAU ORPHELINE (|UNIO
 - MOTEUR — LA STRUCTURE ENTRAÎNÉE REND LE FORMAT QUASI SANS PERTE (+0,0054 BPB POUR ÷3,72) LÀ OÙ LA COMPRESSION APRÈS COUP COÛTE +0,6735 ; LE HUB SE DÉTECTE À 100
+- NATIF — À 11,3 M LE PRÉFIXE IMPOSÉ GAGNE (2,3409 CONTRE 2,3576 APRÈS COUP ET 2,3963 AU HASARD) MAIS 10 % DE FFN COÛTENT +10,8 % DE BPB ; ENCODÉ EN LISTE-H LE FI
 

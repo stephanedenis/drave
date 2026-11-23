@@ -75,7 +75,7 @@ celui du § 2 : chaque ligne rend un **critère** mesurable, pas une intention.
 | # | item | ce qu'il faut | coût | ce qu'on lit | état |
 |---|---|---|---|---|---|
 | 1 | **le FFN des vrais natifs en listes** | le codec + les checkpoints | 1 min | **0,571 b/poids** à 10 % (×3,5 le ternaire dense), **0 hub** | ✅ [mesuré](../../reports/rapport-listes-modele-natif.md) |
-| 2 | **le 11,8 M avec préfixe imposé** | `tools/nuit-natif-listes.sh` | ~51 min GPU | le bpb contre dense à pas égaux, et les bits/liste | 🔧 **rodé** : 100 pas, hubs **−39,4 %**, 17 s les 100 pas |
+| 2 | **le 11,3 M avec préfixe imposé** | `tools/nuit-natif-listes.sh` | 67 min GPU | bpb contre dense à pas égaux | ✅ [fait](../../reports/rapport-natif-listes-12m.md) : **+10,8 %** à 10 %, le préfixe gagne ; niche sous ~11 Mo |
 | 3 | **le même à 34 M** | le même script, `--dim 296` | 1 nuit GPU | le gain tient-il à l'échelle ? | ⏳ après 2 |
 | 4 | **quantifier le dense non-FFN** | un quantificateur 8 bits + la PPL | 1 nuit CPU | le fichier : ×4,4 → ×15 | ⏳ |
 | 5 | **`liste-h` dans DRVM** | fait : format, décodeur numpy, refus Rust, porte | 1 jour | fichier **÷4,05**, parité **1,4·10⁻⁴** | ✅ [fait](../../reports/rapport-drvm-listes.md) |

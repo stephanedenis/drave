@@ -51,7 +51,7 @@
 - **N — l'entraînement et les corpus** (18-21/11) : 73 M **4,6792 → 3,0098** ; **150 M** v1 **2,844** / v2 **3,038** ; **nuit** : le palier 1 plafonne à **7,03-7,05** ; **rejeu des fenêtres** (`--compteur-suite` validé) ; [nuit](../../reports/rapport-nuit-palier1-110k.md), [rejeu](../../reports/rapport-rejeu-des-fenetres.md), [sélection](../../reports/rapport-selection-contenu.md).
 - **A2.6 — la règle des experts** (18-19/11) : bande **7,0 Go/s**, PPL **37,2013** ; **branchée** sous opt-in (**1,10 Go/jeton · 156,9 ms → VRAM**), **15/15** tests ; restent la **décision** et la lecture des clusters ; [branchement](../../reports/rapport-a2.6-branchement.md).
 - **A5 — localité des poids, 27B** (22/11) : fenêtre **nulle**, lignes **gaussiennes** ; **seul gain, le seuil 0,75× : 1,55 b/p contre 1,71** (**−9 à −13 %**) — [fiche](../../reports/rapport-localite-poids-27b.md), [JSON](../../reports/localite-poids-27b.json).
-- **A5/A6 et les listes** (22-23/11) : le ternaire est au **plancher d'entropie** ; hubs au dernier tiers, FFN plat, **aucun groupe partagé**. **Listes** : Huffman **×2,10**, préfixe imposé **−38 %** pour **+0,0109 bpb** ; natifs **0,571 b/poids** à 10 %, **0 hub** ; **`liste-h` dans DRVM** (÷4,05) — après coup **+18,6 %**, entraîné **+0,15 %** — [fiche](../../reports/rapport-listes-huffman.md), [natif](../../reports/rapport-listes-modele-natif.md), [moteur](../../reports/rapport-drvm-listes.md).
+- **A5/A6 et les listes** (22-23/11) : le ternaire est au **plancher d'entropie** ; hubs au dernier tiers, FFN plat, **aucun groupe partagé**. **Listes** : Huffman **×2,10** ; **`liste-h` dans DRVM** (×4,81) ; à 575 k le préfixe coûte **+0,15 %** de bpb, à **11,3 M** les 10 % en coûtent **+10,8 %** et le préfixe gagne (**2,3409** contre 2,3576/2,3963) — [banc](../../reports/rapport-listes-huffman.md), [natif 11,3 M](../../reports/rapport-natif-listes-12m.md), [moteur](../../reports/rapport-drvm-listes.md).
 
 ## Les chiffres de l'état
 
@@ -61,7 +61,7 @@
 |---|---|---|
 | portes | **93** (dont `porte-drvm-listes` le 23/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **845** / **1164** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **846** / **1165** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **132** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **240** / **15** (14 terminés, 1 ouvert) | `python3 tools/audit_sessions.py` |

@@ -1,0 +1,126 @@
+# Natif — le préfixe imposé gagne à l'échelle (2,3409 contre 2,3576 après coup et 2,3963 au hasard), mais 10 % de FFN coûte +10,8 % de bpb ; le format ne paie qu'en dessous de ~11 Mo
+
+> **En une ligne** : sur le **11 299 752** paramètres natif entraîné 3 000 pas au corpus épinglé,
+> le FFN à **10 %** coûte **+0,2272 bpb (+10,8 %)** quand la structure est **imposée avec un
+> préfixe partagé**, contre **+0,2439** (prune → réentraînement) et **+0,2826** (masque
+> aléatoire) : **le préfixe imposé est le meilleur des trois**, et il divise le coût des
+> adresses par **1,65** (656,1 contre 1 082,4 bits/liste). Encodé en `liste-h`, le modèle
+> entraîné est **quasi sans perte** (2,31855 contre 2,31879) et le fichier passe de **45,20 à
+> 9,40 Mo (×4,81)**. À taille égale, il **bat le dense 2 bits de 0,41 bpb et le dense ternaire
+> de 0,51** ; au-dessus de ~11 Mo, le **dense 4 bits** reprend la main.
+>
+> **Lignes de roadmap** : **N** (le modèle) et **A5** (la représentation) · **Date** : 2026-11-23 ·
+> Données : [`listes-natif-12m.json`](listes-natif-12m.json) · Dispositif :
+> [`bench_listes.py`](../tools/bench_listes.py), [`nuit-natif-listes.sh`](../tools/nuit-natif-listes.sh),
+> format [`rapport-drvm-listes.md`](rapport-drvm-listes.md).
+
+## 1. La question
+
+Le banc de 575 k avait donné « la structure imposée est gratuite » (+0,011 bpb à 10 %). Tient-elle
+à l'échelle, et le format `liste-h` — qui est quasi sans perte sur un modèle entraîné — donne-t-il
+un point de Pareto utile face à la quantification dense ?
+
+## 2. Les chiffres
+
+**Quatre supports, mêmes fenêtres, mêmes graines, 3 000 pas, 501 s par course (GPU).**
+
+| variante | bpb (2 graines) | Δ vs dense | hubs détectés | adresses (bits/liste) |
+|---|---:|---:|---:|---:|
+| **dense (`libre`)** | **2,1137** | — | 0 | 1 085,6 |
+| **préfixe imposé (`hubs`)** | **2,3409 ± 0,010** | **+0,2272 (+10,8 %)** | 1 380 | **656,1** |
+| prune → réentraînement (`taille`) | 2,3576 ± 0,008 | +0,2439 (+11,5 %) | 0 | 1 085,5 |
+| masque aléatoire (`uniforme`) | 2,3963 | +0,2826 (+13,4 %) | 0 | 1 085,6 |
+
+**Le préfixe imposé est le meilleur des trois supports à 10 %** : −0,0167 bpb contre le
+prune → réentraînement, −0,0554 contre le masque aléatoire — et il coûte **39,4 % d'adresses en
+moins** (656,1 contre 1 082,4, plancher-hubs 645,6 à +1,6 %). C'est la même hiérarchie que le
+banc, avec des écarts plus serrés.
+
+**Le format, sur les modèles entraînés** (support exact, densité 0, `liste-h` int8) :
+
+| modèle | f32 bpb | `liste-h` bpb | fichier f32 | fichier `liste-h` | ratio |
+|---|---:|---:|---:|---:|---:|
+| `hubs` (10 % entraîné) | 2,31879 | **2,31855** | 45,20 Mo | **9,40 Mo** | **×4,81** |
+| `libre` (dense) | 2,09058 | 2,09064 | 45,20 Mo | 17,55 Mo | ×2,58 |
+
+Le format est **sans perte mesurable** sur les deux (l'écart est dans le bruit du décodage) :
+c'est le **support** qui coûte, et il a été payé à l'entraînement.
+
+**Le Pareto à taille égale** (même modèle dense, quantifié) :
+
+| format | bpb | Δ vs f32 | fichier |
+|---|---:|---:|---:|
+| f32 | 2,0906 | — | 45,20 Mo |
+| dense 4 bits | **2,0951** | +0,0045 | 12,68 Mo |
+| **`hubs` 10 % + `liste-h`** | **2,3186** | **+0,2272** | **9,40 Mo** |
+| dense 2 bits | 2,7294 | +0,6388 | 10,36 Mo |
+| dense ternaire (échelles) | 2,8282 | +0,7376 | 9,20 Mo |
+
+**Lecture** : à **9,40 Mo**, le listé entraîné donne **2,3186**, là où le dense ternaire (9,20 Mo)
+donne **2,8282** (−0,51 bpb) et le dense 2 bits (10,36 Mo) **2,7294** (−0,41). Le listé **domine
+les deux quantifications denses basses** ; au-dessus de ~11 Mo, le **dense 4 bits** (2,0951 à
+12,68 Mo) reprend la main. La niche du format est donc **la compression forte**, pas la
+compression modérée.
+
+## 3. Le dispositif
+
+- **Modèle** : `NativeConfig(d_model=224, n_blocks=6, n_experts=8, expert_hidden=288, top_k=2,
+  kwta=0,25, window=256, thought_steps=1, early_blocks=(0,))` — **11 299 752** paramètres,
+  **W = 2 304**, 4 032 listes de 230 adresses (9,98 %).
+- **Entraînement** : 3 000 pas, `seq` 256, lot 32, AdamW `lr` 5e-4, `weight_decay` 0,01, gradient
+  clippé à 1 ; **mêmes fenêtres** (van der Corput, même compteur) et mêmes graines pour les
+  quatre variantes ; 64 Mo de train épinglé (`fae5bb73…`), validation `val.txt` (2 Mo).
+- **Variables** : `libre` (aucun masque) ; `uniforme` (10 % tiré à l'init) ; `hubs` (10 % dont
+  la moitié en canaux partagés + queue de Zipf, imposés à l'init) ; `taille` (dense, top-k par
+  magnitude à mi-parcours, puis réentraînement à masque gelé).
+- **Mesure** : bpb sur la validation épinglée (8 lots de 32 × 256), fenêtres fixes ; encodage
+  `liste-h` (densité 0 = support exact) avec `tools/drvm_listes.py`, bpb relu par le décodeur du
+  moteur (`tools/bpb_natif.py`).
+- **GPU** : une RTX 5000, 8 min par course, 67 min pour les huit.
+
+## 4. Contrôles négatifs
+
+1. **Quatre supports, mêmes données** : les fenêtres sont tirées par van der Corput sur le même
+   compteur, les graines d'init sont appariées — l'écart mesure le support, pas l'échantillon.
+2. **Deux graines** par variante, écarts-types rapportés (0,008 à 0,010).
+3. **Le déclaré contre le mesuré** : `hubs` détecte **1 380** hubs (12 groupes × 115), `uniforme` et
+   `taille` **zéro** — le codec ne s'invente pas de structure.
+4. **Le format ne maquille pas** : densité 0 = support exact du modèle masqué ; le bpb relu après
+   décodage diffère de **2,4·10⁻⁴** (bruit), et le support décodé est bit à bit celui du modèle.
+5. **Le prune → réentraînement est le contrôle du « on a tout essayé »** : il perd 0,0167 bpb
+   contre le préfixe imposé, à densité égale.
+6. **Le plancher est vérifié** : 656,1 bits/liste pour un plancher-hubs de 645,6 (+1,6 %) — le
+   codec n'est pas complaisant.
+
+## 5. Ce qui pourrait le rendre faux
+
+- **3 000 pas, c'est peu** : le modèle dense est à 2,11 bpb et **n'est pas convergé** ; un modèle
+  creux peut avoir besoin de plus de pas pour rattraper. Le +10,8 % est le coût **à ce budget**,
+  pas une constante.
+- **Une seule densité (10 %), une seule taille (11,3 M), deux graines.** La courbe 5/25 % et le
+  budget de pas sont la prochaine mesure (`tools/nuit-listes.sh`, `tools/nuit-natif-listes.sh`).
+- **Le dense 4 bits n'est pas formaté** : son bpb est mesuré par quantification en mémoire, pas
+  dans un DRVM ; sa taille est **estimée** (FFN quantifié + le reste f32).
+- **Le reste du modèle est resté en f32** : 8,04 Mo des 9,40 Mo. Quantifié à 8 bits, le fichier
+  tomberait à ~3,3 Mo et **déplacerait la niche** du format.
+- **La mesure de qualité est un bpb**, pas une génération : un modèle plus petit mais mieux
+  aligné peut écrire mieux à bpb égal ; le banc de génération n'a pas tourné.
+
+## 6. Verdict
+
+**La structure imposée gagne à l'échelle, et de peu** : le préfixe partagé est le meilleur support
+à 10 % (2,3409 contre 2,3576 après coup et 2,3963 au hasard), et il divise le coût des adresses
+par 1,65. **Mais 10 % de FFN coûte +10,8 % de bpb** — la parcimonie n'est pas gratuite à 11,3 M,
+contrairement au banc de 575 k : elle se paie, et c'est le **budget d'entraînement** qui décide.
+
+**Le format a une niche mesurée** : sous ~11 Mo, il bat les quantifications denses basses
+(−0,41 bpb contre le 2 bits, −0,51 contre le ternaire) ; au-dessus, le dense 4 bits gagne. Ce
+n'est pas « les listes sont meilleures », c'est « **les listes sont le meilleur choix quand on
+veut descendre très bas** » — et le reste du modèle, resté en f32, est ce qui empêche d'y aller.
+
+**Prochaines actions** :
+1. **la courbe de densité** (5 %, 25 %) et **plus de pas** (le modèle creux rattrape-t-il ?) ;
+2. **quantifier le reste du modèle** (8 bits) : c'est ce qui déplace la niche et rend le ×4,81 un
+   vrai levier ;
+3. **le dense 4 bits formaté** (un DRVM 4 bits) pour un Pareto exact, pas estimé ;
+4. **le banc de génération** sur les deux modèles à taille égale — le bpb n'est pas l'écriture.

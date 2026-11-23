@@ -5702,3 +5702,208 @@ train 64000000 o · val 2000000 o · pin fae5bb7389c6c0a93d3d4400886d7912fe4afdb
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"après coup **+18,6 %**, entraîné **+0,3 %**\",\"après coup **+18,6 %**, entraîné **+0,15 %**\")\np.write_text(s) … [604 caractères tronqués]`
+
+  ```
+lun 23 nov 2026 16:34:36 EST
+ok
+  T0 max : 3994 mots (budget 4 000)
+[still running after 60000ms; moved to background job bash-298]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-298", "timeout_ms": 120000, "wait": true}`
+
+  ```
+20 files changed, 330 insertions(+), 62 deletions(-)
+ create mode 100644 journal/2026-11-23/portes.md
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "sleep 420; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E \"^  (libre|uniforme|hubs|taille) d=|^    bpb [0-9]\" work/listes/natif-12m.log | tail -12", "description": "Wait and check training progress", "timeoutMs": 480000}`
+
+  ```
+libre d=0.1 graine=1
+    bpb 2.1184 · hubs 0 · hub_bitmap 2304.0 · huffman 2551.3 bits/liste
+  libre d=0.1 graine=2
+    bpb 2.1090 · hubs 0 · hub_bitmap 2304.0 · huffman 2553.5 bits/liste
+  uniforme d=0.1 graine=1
+  ```
+
+- **bash** `{"command": "sleep 480; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E \"^  (libre|uniforme|hubs|taille) d=|^    bpb [0-9]\" work/listes/natif-12m.log | tail -8", "description": "Wait for uniforme/hubs", "timeoutMs": 540000}`
+
+  ```
+libre d=0.1 graine=1
+    bpb 2.1184 · hubs 0 · hub_bitmap 2304.0 · huffman 2551.3 bits/liste
+  libre d=0.1 graine=2
+    bpb 2.1090 · hubs 0 · hub_bitmap 2304.0 · huffman 2553.5 bits/liste
+  uniforme d=0.1 graine=1
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -4 work/listes/natif-12m.log && ps -eo pid,etime,pcpu,args | grep \"[b]ench_listes\" | cut -c1-90 && nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv,noheader && date", "description": "Check run liveness"}`
+
+  ```
+pas  3000 · bpb 2.4176 · 484 s
+    bpb 2.4104 · hubs 0 · hub_bitmap 2304.0 · huffman 2567.8 bits/liste
+  uniforme d=0.1 graine=2
+    pas     1 · bpb 7.7189 · 0 s
+1711694       25:06  100 /home/stephane/gpu-env/bin/python tools/bench_listes.py --variant
+13652 MiB, 99 %
+10730 MiB, 0 %
+lun 23 nov 2026 16:52:32 EST
+  ```
+
+- **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E \"^  (libre|uniforme|hubs|taille) d=|^    bpb [0-9]\" work/listes/natif-12m.log | tail -8; date", "description": "Wait for hubs runs", "timeoutMs": 600000}`
+
+  ```
+bpb 2.1184 · hubs 0 · hub_bitmap 2304.0 · huffman 2551.3 bits/liste
+  libre d=0.1 graine=2
+    bpb 2.1090 · hubs 0 · hub_bitmap 2304.0 · huffman 2553.5 bits/liste
+  uniforme d=0.1 graine=1
+    bpb 2.4104 · hubs 0 · hub_bitmap 2304.0 · huffman 2567.8 bits/liste
+  uniforme d=0.1 graine=2
+    bpb 2.3822 · hubs 0 · hub_bitmap 2304.0 · huffman 2567.8 bits/liste
+  hubs d=0.1 graine=1
+lun 23 nov 2026 17:01:42 EST
+  ```
+
+- **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E \"^  (libre|uniforme|hubs|taille) d=|^    bpb [0-9]\" work/listes/natif-12m.log | tail -6; date", "description": "Wait for hubs results", "timeoutMs": 600000}`
+
+  ```
+bpb 2.4104 · hubs 0 · hub_bitmap 2304.0 · huffman 2567.8 bits/liste
+  uniforme d=0.1 graine=2
+    bpb 2.3822 · hubs 0 · hub_bitmap 2304.0 · huffman 2567.8 bits/liste
+  hubs d=0.1 graine=1
+    bpb 2.3506 · hubs 1380 · hub_bitmap 2193.1 · huffman 2291.7 bits/liste
+  hubs d=0.1 graine=2
+lun 23 nov 2026 17:10:53 EST
+  ```
+
+- **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E \"^  (libre|uniforme|hubs|taille) d=|^    bpb [0-9]\" work/listes/natif-12m.log | tail -6; date", "description": "Wait for hubs g2 and taille", "timeoutMs": 600000}`
+
+  ```
+bpb 2.3822 · hubs 0 · hub_bitmap 2304.0 · huffman 2567.8 bits/liste
+  hubs d=0.1 graine=1
+    bpb 2.3506 · hubs 1380 · hub_bitmap 2193.1 · huffman 2291.7 bits/liste
+  hubs d=0.1 graine=2
+    bpb 2.3311 · hubs 1380 · hub_bitmap 2193.1 · huffman 2291.7 bits/liste
+  taille d=0.1 graine=1
+lun 23 nov 2026 17:20:10 EST
+  ```
+
+- **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E \"^  (libre|uniforme|hubs|taille) d=|^    bpb [0-9]\" work/listes/natif-12m.log | tail -5; ls -la reports/listes-natif-12m.json 2>/dev/null; date", "description": "Wait for taille runs", "timeoutMs": 600000}`
+
+  ```
+hubs d=0.1 graine=2
+    bpb 2.3311 · hubs 1380 · hub_bitmap 2193.1 · huffman 2291.7 bits/liste
+  taille d=0.1 graine=1
+    bpb 2.3656 · hubs 0 · hub_bitmap 2304.0 · huffman 2542.8 bits/liste
+  taille d=0.1 graine=2
+lun 23 nov 2026 17:29:15 EST
+  ```
+
+- **bash** `{"command": "sleep 420; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -20 work/listes/natif-12m.log | head -20; ls -la reports/listes-natif-12m.json 2>/dev/null; date", "description": "Wait for the final run and JSON", "timeoutMs": 480000}`
+
+  ```
+},
+  "hubs@0.1": {
+   "bpb_moyen": 2.34088,
+   "bpb_ecart_type": 0.00977,
+   "n": 2
+  },
+  "taille@0.1": {
+   "bpb_moyen": 2.35761,
+   "bpb_ecart_type": 0.008,
+   "n": 2
+  }
+ },
+ "reference_libre": 2.1137,
+ "gain_bpb_libre": {
+  "libre@0.1": 0.0,
+  "uniforme@0.1": 0.2826,
+  "hubs@0.1": 0.22718,
+  "taille@0.1": 0.24391
+ }
+}
+-rw-r--r--. 1 stephane stephane 56828 23 nov 17:34 reports/listes-natif-12m.json
+lun 23 nov 2026 17:36:25 EST
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport json, numpy as np\nd=json.load(open('reports/listes-natif-12m.json'))\nprint('config', d['config'])\nfor v in ('libre','taille','uniforme','hubs'):\n    rs=[r for r in d['runs'] if r['variante'] … [584 caractères tronqués]`
+
+  ```
+config {'dim': 224, 'blocs': 6, 'experts': 8, 'expert_hidden': 288, 'largeur_listes': 2304, 'seq': 256, 'lot': 32, 'lr': 0.0005, 'pas': 3000, 'hub_frac': 0.5, 'device': 'cuda'}
+libre     n=2 bpb 2.1137 · hubs 0 · gapE 1085.6 · hubE 1085.6 · huff 2551.3 · floorH 1074.1 · nnz/liste 230
+taille    n=2 bpb 2.3576 · hubs 0 · gapE 1085.5 · hubE 1085.5 · huff 2542.8 · floorH 1074.1 · nnz/liste 230
+uniforme  n=2 bpb 2.3963 · hubs 0 · gapE 1085.6 · hubE 1085.6 · huff 2567.8 · floorH 1074.1 · nnz/liste 230
+hubs      n=2 bpb 2.3409 · hubs 1380 · gapE 1082.4 · hubE 656.1 · huff 2291.7 · floorH 645.6 · nnz/liste 230
+
+params 11299752 duree/run 501 s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls work/listes/pt-natif/ && ~/gpu-env/bin/python - <<'EOF'\nimport sys, torch, numpy as np, pathlib\nsys.path.insert(0,'.')\nfrom tools.bpb_natif import charger_modele, bpb\nfrom tools.drvm_listes import ecrire\ndata=torch.frombuffer … [713 caractères tronqués]`
+
+  ```
+hubs-d0.1-g1.pt
+hubs-d0.1-g2.pt
+libre-d0.1-g1.pt
+libre-d0.1-g2.pt
+taille-d0.1-g1.pt
+taille-d0.1-g2.pt
+uniforme-d0.1-g1.pt
+uniforme-d0.1-g2.pt
+libre  f32 bpb 2.09058{
+ "octets": 17548380,
+ "octets_f32": 45199008,
+ "rapport_ffn": 3.92,
+ "densite": 0.0
+}
+ · liste-h int8 bpb 2.09064 · 17.55 Mo contre 45.20 (x2.58) · FFN x3.92
+hubs   f32 bpb 2.31879{
+ "octets": 9396828,
+ "octets_f32": 45199008,
+ "rapport_ffn": 27.8,
+ "densite": 0.0
+}
+ · liste-h int8 bpb 2.31855 · 9.40 Mo contre 45.20 (x4.81) · FFN x27.8
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport sys, torch, numpy as np, pathlib\nsys.path.insert(0,'.')\nfrom tools.native_model import NativeModel, NativeConfig\nfrom tools.bpb_natif import bpb\ndata=torch.frombuffer(bytearray(pathlib.Path( … [1177 caractères tronqués]`
+
+  ```
+dense 4 bits     bpb 2.09507 · fichier estimé 12.68 Mo (FFN 4.64)
+dense 2 bits     bpb 2.72938 · fichier estimé 10.36 Mo (FFN 2.32)
+dense ternaire   bpb 2.82824 · fichier estimé 9.20 Mo (FFN 1.16)
+  ```
+
+- **write** `{"content": "# Natif — le préfixe imposé gagne à l'échelle (2,3409 contre 2,3576 après coup et 2,3963 au hasard), mais 10 % de FFN coûte +10,8 % de bpb ; le format ne paie qu'en dessous de ~11 Mo\n\n> **En une ligne** : sur le **11 299 752** paramètres natif entraîné 3 000 pas au corpus épinglé,\n>  … [7762 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-natif-listes-12m.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-natif-listes-12m.md\"); s=p.read_text()\ns=s.replace(\"`hubs` détecte **1 380** hubs (6 blocs × 230)\",\"`hubs` détecte **1 380** hubs (12 groupes × 115)\")\np.write … [1083 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 4001 mots (budget 4 000)
+  en-cours · 1602 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"à 575 k le préfixe imposé coûte **+0,15 %** de bpb\",\"à 575 k le préfixe coûte **+0,15 %** de bpb\")\np.write_text(s)\n … [1573 caractères tronqués]`
+
+  ```
+ok
+    9339    539   T1   9000  docs/pilotage/roadmap.md
+  T0 max : 4000 mots (budget 4 000)
+     · docs/pilotage/roadmap.md : 9339 mots > budget 9000 (T1)
+natif-plan 1192
+     · compteurs : en-cours.md dit 845 fichiers, le disque en a 846
+     · compteurs : en-cours.md dit 1164 JSON, le disque en a 1165
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=re.sub(r\"\\| fichiers / JSON de résultats \\| \\*\\*[0-9]+\\*\\* / \\*\\*[0-9]+\\*\\* \\|\",\"| fichiers / JSON de résultats |  … [725 caractères tronqués]`
