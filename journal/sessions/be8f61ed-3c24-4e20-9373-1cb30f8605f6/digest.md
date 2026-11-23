@@ -7017,3 +7017,292 @@ Deux lectures, et elles commandent tout :
 
 Le résultat est mesuré mais **pas encore écrit ni commité** — il complète la fiche `rapport-topologie-64-couches.md` (section « troncature dynamique ») avec les courbes, et il ne demande que l'ajout de la table et d'un JSON. Je le fais quand tu veux, avec en contrôle : la même courbe sur `lm_head` (où le fan-out est plat par construction) et sur les matrices FFN (le plancher).
 
+
+## Tour 24
+
+### 👤 Utilisateur
+
+Ça va sembler extrême et absurde en quantité de traitement, mais je veux explorer une approche itérative pour les événements. C'est à dire que les poids quantifiés efferents de chaque neuronnes seraient un ensemble de listes par bit. e.g. pour une quantization 8 bits, on aurait 8 listes, de la plus significative à la moins significative. le compromis qualité-coût s'appliquerait sur le nombre de listes appliquées, à la manière d'un convertisseur digital-analogue dont le nombre de bits pourrait varier. Une fois ce mécanisme en place, on a que des listes d'application (la liste ne contient que les adresses des bits à 1.
+
+### 🤖 Assistant
+
+⏵ Idée testable : les plans de bits comme listes d'application progressives
+
+C'est une **décomposition en plans de bits** : chaque poids 8 bits devient 8 listes d'adresses (les 1), appliquées de la plus significative à la moins significative — un convertisseur à précision variable. Deux propriétés à vérifier avant tout : **les listes sont-elles creuses** (sinon l'idée ne gagne rien), et **l'énergie captée monte-t-elle vite** avec le nombre de plans ?
+
+⏵ Mesure : densité et énergie par plan, sur une matrice réelle
+
+- **bash** `{"command": "cd /tmp && timeout 900 python3 - <<'PY'\nimport numpy as np, json, sys\nsys.path.insert(0,'/tmp'); from sft import tensor\nwmap=json.load(open('/tmp/qwen_index.json'))['weight_map']\ndef lignes(nom,n=4096): return np.array(tensor(nom,wmap)[:n],dtype=np.float32)\ndef plans(X,niv=8):\n    … [1870 caractères tronqués]`
+
+  ```
+=== 63.self_attn.q_proj.weight ===
+  |q| : médiane=27 moyenne=33.8 p99=122 max=127
+  plan  densité  cumul évén.  énergie captée  erreur relative
+     6    14.2%        14.2%           0.573           0.4273
+     5    33.5%        44.1%           0.911           0.0886
+     4    42.6%        69.7%           0.987           0.0126
+     3    46.8%        84.9%           0.999           0.0015
+     2    48.8%        92.9%           1.000           0.0002
+     1    49.8%        97.0%           1.000           0.0000
+     0    50.2%        99.0%           1.000           0.0000
+  signe (non-nuls) : 99.0% des poids — appliqué d'emblée
+  énergie captée par les 2 plans hauts, par origine : méd=0.910 p10=0.896 p90=0.924
+
+=== 31.mlp.up_proj.weight ===
+  |q| : médiane=29 moyenne=35.2 p99=122 max=127
+  plan  densité  cumul évén.  énergie captée  erreur relative
+     6    15.5%        15.5%           0.585           0.4149
+     5    35.0%        46.6%           0.919           0.0814
+     4    43.3%        71.7%           0.989           0.0111
+     3    47.1%        86.0%           0.999           0.0013
+     2    48.9%        93.5%           1.000           0.0001
+     1    49.8%        97.2% 
+… [235 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan : les plans de bits comme hiérarchie d'application
+
+Mesuré sur la quantization 8 bits (échelle par 128 entrées, plan du plus significatif au moins) — et l'idée **tient**, avec une propriété qu'il faut voir : les listes sont **emboîtées**, donc le coût d'application est l'**union** des plans, pas la somme.
+
+## La matière : densité et énergie par plan
+
+| plan (magnitude) | densité du plan | cumul des événements | énergie captée | erreur |
+|---|---:|---:|---:|---:|
+| bit 6 (poids ≥ 64/127) | 14,2 % | **14,2 %** | **57,3 %** | 0,427 |
+| + bit 5 (≥ 32) | 33,5 % | **44,1 %** | **91,1 %** | **0,089** |
+| + bit 4 (≥ 16) | 42,6 % | 69,7 % | 98,7 % | 0,013 |
+| + bit 3 (≥ 8) | 46,8 % | 84,9 % | 99,9 % | 0,0015 |
+| plan de signe | 99,0 % | — | — | à appliquer d'emblée |
+
+Le mécanisme se lit ainsi : **le plan 6 est une liste de 14 % des destinations qui porte 57 % de l'énergie** ; en ajoutant le plan 5, on applique **44 % des poids pour 91 % de l'énergie** — c'est un **seuil de magnitude sur une grille de puissances de 2**, avec la propriété décisive que les listes sont **emboîtées** (les 1 du plan haut sont inclus dans l'union des plans bas). Le convertisseur à précision variable est donc réalisable exactement comme tu le décris : on applique les plans dans l'ordre et on **s'arrête**.
+
+## Ce que ça donne, et ce que ça ne donne pas
+
+**Ça donne un vrai bouton qualité-coût, net et progressif** : 1 plan = 14 % des applications pour 57 % de l'énergie ; 2 plans = 44 % pour 91 % ; 3 plans = 70 % pour 99 %. Le coût d'application est l'union, pas la somme — sinon les plans bas (50 % de densité) ruisselleraient sur tout, et c'est le point fort de la décomposition.
+
+**Ça ne donne pas de compaction de stockage** : chaque « liste de 1 » doit porter ses **adresses** (~12 bits chacune), et le total des 1 sur 7 plans vaut ~4,5 n adresses = 54 n bits, contre 8 n bits pour le poids dense. Le gain est un gain d'**exécution** (le nombre d'événements appliqués), pas de taille de fichier — sauf si les adresses sont delta-codées par l'ordonnancement group-aware (les −13 % mesurés), ce qui reste à simuler sur ces listes emboîtées.
+
+**Et la géométrie variable est encore quasi absente** : l'énergie captée par les 2 plans hauts, calculée **par origine**, vaut 0,910 en médiane avec p10 = 0,896 et p90 = 0,924. Toutes les origines demandent les **mêmes plans** — le budget se règle par couche, pas par événement. C'est la septième mesure qui dit la même chose, et elle commence à faire un faisceau solide.
+
+## Ce que je retiens pour la suite
+
+Le seul endroit où le bouton serait *par événement* serait de moduler le nombre de plans par **l'amplitude de l'activation** (un événement faible peut se contenter de 2 plans, un fort en demande 5) — et ça, c'est mesurable statiquement : il suffit de croiser les plans avec la distribution d'activation attendue. Sans exécution, on peut au moins calculer le **seuil d'activation** en dessous duquel 2 plans suffisent pour rester sous une erreur donnée, par couche.
+
+Trois mesures à écrire, dans l'ordre : les courbes ci-dessus sur 8 matrices (dont `lm_head` et un FFN en contrôle), le coût réel des listes emboîtées avec adresses delta dans l'ordre group-aware, et le seuil d'activation par nombre de plans. Tout est statique, tout est prêt ; je n'ai pas encore commité ce lot.
+
+
+## Tour 25
+
+### 👤 Utilisateur
+
+si on voulait appliquer ça aussi aux adresses, c'est à dire prendre les 12 bits d'adresses pour en faire un arbre de listes 12 niveaux, puis trouver le meilleur arbre balancé qui pourrait substituer afin de refaire l'adressage à partir de cet arbre
+
+### 🤖 Assistant
+
+⏵ Idée : l'arbre d'adresses — entropie des adresses et arbre de préfixes
+
+L'idée est un **trie** : les 12 bits d'adresse forment un arbre de 12 niveaux, chaque nœud étant la liste des adresses qui partagent ce préfixe ; et « l'arbre balancé qui substitue » est un **code préfixe optimal** (Huffman) sur la distribution réelle des adresses. Le gain se mesure exactement : l'entropie des adresses contre 12 bits.
+
+⏵ Mesure : entropie des adresses, et code de préfixe optimal
+
+- **bash** `{"command": "cd /tmp && timeout 900 python3 - <<'PY'\nimport numpy as np, json, sys, heapq\nsys.path.insert(0,'/tmp'); from sft import tensor\nwmap=json.load(open('/tmp/qwen_index.json'))['weight_map']\ndef lignes(nom,n=4096): return np.array(tensor(nom,wmap)[:n],dtype=np.float32)\ndef entropie(f):\ … [2003 caractères tronqués]`
+
+  ```
+lm_head, afférent top-51 : 51 adresses, 12.7 M événements
+  H(adresse) = 11.68 bits | Huffman moyen = 11.71 bits | plat = 5.67 bits
+  gain du code préfixe = -106.5 %
+
+63.self_attn.q_proj.weight — plans de magnitude, adresses = les 4096 destinations
+  plan ≤6 : densité=14.2% | H(destination)=12.29 | Huffman=12.33 | plat=12.00 | gain=-2.8 %
+  plan ≤5 : densité=44.1% | H(destination)=12.32 | Huffman=12.37 | plat=12.00 | gain=-3.1 %
+  plan ≤4 : densité=69.7% | H(destination)=12.32 | Huffman=12.39 | plat=12.00 | gain=-3.2 %
+  plan ≤3 : densité=84.9% | H(destination)=12.32 | Huffman=12.39 | plat=12.00 | gain=-3.3 %
+  plan ≤2 : densité=92.9% | H(destination)=12.32 | Huffman=12.40 | plat=12.00 | gain=-3.3 %
+
+31.mlp.up_proj.weight — plans de magnitude, adresses = les 4096 destinations
+  plan ≤6 : densité=15.5% | H(destination)=12.29 | Huffman=12.32 | plat=12.00 | gain=-2.7 %
+  plan ≤5 : densité=46.6% | H(destination)=12.32 | Huffman=12.37 | plat=12.00 | gain=-3.1 %
+  plan ≤4 : densité=71.7% | H(destination)=12.32 | Huffman=12.39 | plat=12.00 | gain=-3.2 %
+  plan ≤3 : densité=86.0% | H(destination)=12.32 | Huffman=12.39 | plat=12.00 | gain=-3.3 %
+  plan ≤2 : densité=93.5% | H(destination)=12
+… [46 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan : l'arbre d'adresses se heurte à l'entropie des adresses
+
+Mesuré, et avec une correction de ma part sur la première passe (les adresses des plans sont les **5 120 dimensions d'entrée**, pas les 4 096 sorties que j'avais écrites — l'alphabet changeait la référence).
+
+## Le chiffre
+
+| cas | entropie des adresses | code préfixe optimal (Huffman) | plat | gain |
+|---|---:|---:|---:|---:|
+| plans de bits, L63 `q_proj` (dimensions) | 12,29 – 12,32 bits | 12,33 – 12,40 | **12,00** | **0 %** (le code est plus long que le plat) |
+| plans de bits, L31 `up_proj` | 12,29 – 12,32 | 12,32 – 12,40 | 12,00 | 0 % |
+| listes afférentes du `lm_head` (top-51) | **11,68** | **11,71** | 12,32 | **+5,2 %** |
+
+Deux constats, et le second est le plus important :
+
+1. **Sur les listes denses (les plans de bits), l'arbre ne peut rien** : la distribution des adresses est essentiellement uniforme — l'entropie touche le maximum (12,32/12,32) et un code préfixe *coûte* même 3 % de plus que le codage plat, à cause de la redondance entière des longueurs. Un trie de 12 niveaux sur une distribution uniforme **est** le codage plat : 12 bits, sans gain.
+2. **Sur les listes creuses et biaisées (le `lm_head`), l'arbre gagne 5,2 %** — et ce gain vient des **hubs** : quelques adresses très fréquentes prennent un code court, la queue un code long. C'est le seul endroit du modèle où l'arbre d'adresses a de la matière.
+
+## Ce que ça dit de l'idée
+
+L'arbre de préfixes est borné par l'entropie, et l'entropie des adresses est presque maximale partout — même raison que tout le reste : la distribution des poids et des supports est uniforme. **L'arbre balancé ne peut pas substituer au plat quand les adresses sont équiprobables** ; là où elles ne le sont pas (les hubs), il rapporte ~5 %, ce qui reste modeste.
+
+La lecture *hiérarchique* de l'idée — un arbre où les nœuds sont des **groupes** d'adresses co-occurrentes, et où l'adressage est un chemin dans l'arbre — se ramène à la segmentation mesurée précédemment : le partage des supports est de 0,78 à 0,95 (l'union vaut 78-95 % de la somme), donc un nœud d'arbre regroupant des adresses fréquemment ensemble **n'existe presque jamais** ; l'arbre dégénère en plat.
+
+## Ce qui reste vrai
+
+L'arbre garde un intérêt **d'exécution**, pas de codage : si les adresses sont ordonnées group-aware (les −13 % mesurés sur le masque), alors un trie à deux niveaux — « quel groupe » puis « quelle adresse dans le groupe » — réduit le **chemin de décodage** (un préfixe de groupe + un delta interne), même si le nombre total de bits est identique. C'est une optimisation de **latence de liste**, pas de taille : la hiérarchie matérielle (bloc, segment, ligne) plutôt que l'entropie.
+
+Et le seul arbre qui *paierait* vraiment en taille est celui qu'on aurait **imposé** : un arbre de groupes décidé à la quantification (comme les spans imposés de l'expérience précédente), où chaque nœud partage son support par construction. C'est encore la même conclusion : sur ce modèle, la structure se crée, elle ne se trouve pas.
+
+*(Ce lot — plans de bits, arbre d'adresses — n'est pas encore commité ; il complète la fiche topologie en deux sections, avec les contrôles : le code plat sur une distribution uniforme synthétique, et le `lm_head` comme cas biaisé.)*
+
+
+## Tour 26
+
+### 👤 Utilisateur
+
+l'entropie d'un modèle est elle justifiée par la réalité ou bien c'est plus un effet secondaire du mode d'apprentissage?
+
+### 🤖 Assistant
+
+⏵ Réponse : la question se dissout en deux entropies
+
+La réponse honnête est : **les deux, mais pas au même endroit** — et c'est la distinction qui compte pour Drave. Il y a **deux entropies** dans ce qu'on a mesuré, et elles n'ont pas la même origine.
+
+## 1. L'entropie alignée sur les axes — un artefact
+
+C'est celle que toutes mes mesures d'adresses voient : le support en ±1/0 i.i.d., la distribution gaussienne des poids, l'entropie des adresses au maximum, l'arbre de préfixes sans gain. Elle vient de trois choses, aucune n'étant la donnée :
+
+- **la symétrie de permutation de l'architecture** : permuter les neurones d'une couche (avec l'entrée et la sortie correspondantes) donne la même fonction. Le réseau n'a donc *aucune raison* d'aligner ses indices sur quoi que ce soit — il n'existe pas de base canonique. Toute structure alignée sur les axes (blocs, listes, arbres) serait **accidentelle**, pas nécessaire ;
+- **l'initialisation et la décroissance des poids** : les poids partent d'une gaussienne i.i.d. (l'init de variance contrôlée est la distribution d'entropie maximale à norme donnée), et l'entraînement les déplace dans un espace de grande dimension sans les *réorganiser*. La mesure du décile à **0,444** contre **0,439** pour une gaussienne dit exactement ça : distributionnellement, les poids sont presque restés à l'init ;
+- **la rotation du format ternaire** : elle blanchit explicitement ce qui restait (CV des colonnes 0,1175 → 0,0215). C'est un artefact de la *compression*, pas du modèle.
+
+## 2. L'entropie sans coordonnées — la réalité
+
+Le spectre, lui, est **invariant** : il ne dépend pas de la base, donc il décrit la fonction, pas la paramétrisation. Or nos mesures disent qu'il est **proche de Marchenko-Pastur** (15 valeurs propres au-dessus du bruit, 2 % de la trace) : le réseau utilise réellement **beaucoup de directions**, et ce n'est pas un artefact de l'init — une fonction de bas rang aurait un spectre concentré, et l'entraînement ne peut pas le disperser.
+
+C'est là que la donnée parle : un modèle de 27 B qui prédit du texte quelconque **a besoin** de cette richesse — ce que la littérature appelle la superposition (bien plus de « features » que de dimensions, donc non orthogonales, donc non alignées sur les axes). L'entropie spectrale est donc **justifiée par la réalité**.
+
+## 3. Ce qui trancherait, et ce que la littérature dit déjà
+
+Le test décisif : **une structure imposée à l'entraînement peut-elle égaler la qualité ?** Trois résultats connus penchent nettement du côté « artefact » :
+
+- **les réseaux creux entraînés** (SET, RigL) atteignent la qualité dense à 10-20 % des poids — la redondance de la paramétrisation est énorme ;
+- **ce modèle lui-même** : 1,72 bit par poids pour **98,2 %** de la qualité (chiffre constructeur, non reproduit ici) — 16 bits de paramètre pour 1,72 bit d'information utile ;
+- **le dé-tournement** : la base primale donne une matrice indiscernable d'un nul — la fonction n'a pas de préférence d'axe, seule la base de l'encodeur en a une.
+
+Autrement dit : **l'entropie alignée est surtout le prix de la liberté de base ; l'entropie spectrale est le prix de la donnée.**
+
+## 4. Ce que ça change pour Drave
+
+C'est une bonne nouvelle, à condition de viser le bon objet :
+
+- **Chercher de la structure alignée dans un modèle entraîné est voué à l'échec** — ce n'est pas une propriété manquante, c'est une symétrie. Sept mesures indépendantes l'ont confirmé ;
+- **La structure alignée se *crée*** — par une quantification structurée (groupes imposés, spans partagés), par un entraînement avec une pénalité de localité, ou par une distillation vers une architecture contrainte (la ligne N du projet). Le coût de qualité est mesurable, et il est probablement faible vu les 10× de redondance de la paramétrisation ;
+- **La structure sans coordonnées, elle, est déjà là** : les 15 axes significatifs, les hubs, les profils de colonnes. C'est sur elle qu'un moteur peut s'appuyer sans rien imposer — et c'est exactement le « 5 % » que l'arbre d'adresses du `lm_head` a récupéré.
+
+En une phrase : **l'ordre des neurones n'a jamais été appris, parce que rien ne le forçait — mais l'espace des directions, lui, a été appris parce que la donnée le forçait.** Le chantier Drave doit donc imposer l'ordre (et en payer le prix, faible) plutôt que le chercher, et exploiter la géométrie qui existe déjà.
+
+
+## Tour 27
+
+### 👤 Utilisateur
+
+documente-ça et ajuste ce que les différents chantiers de Drave peuvent tirer parti de ces conclusions et stratégies.
+
+### 🤖 Assistant
+
+⏵ Écrire la théorie et ajuster les chantiers
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls docs/theorie/ | head -20; echo \"=== README : section théorie ===\"; grep -n \"theorie/\" docs/README.md | head -12; echo \"=== roadmap : fin ===\"; tail -12 docs/pilotage/roadmap.md", "description": "Repérer la place de la doc th … [7 caractères tronqués]`
+
+  ```
+architecture-native.md
+carte.md
+contrat-bloc-langue.md
+genealogie-des-langues.md
+glossaire
+glossaire.md
+histoire.md
+jeux-symboliques.md
+lecture-rapide.md
+modele-natif.md
+modules-cerveau-langage.md
+parcours.md
+pensee-iterative.md
+pre-traitement-linguistique.md
+protocole-semantique.md
+rsn-3-niveaux.md
+rsn-interface.md
+semantique-universaux.md
+synthese
+vision.md
+=== README : section théorie ===
+1:# La documentation de [Drave](theorie/glossaire/entrees/drave.md) — quatre familles
+3:> **`docs/` dit ce qui reste vrai** : la méthode, l'[état](theorie/glossaire/entrees/etat.md), la théorie, l'implantation. Les **chiffres** vivent dans [`reports/`](../reports/) ; le **récit daté** dans [`journal/`](../journal/). Une page de
+13:| **comprendre le projet** | [la vision](theorie/vision.md) · [la mission](methode/mission.md) |
+14:| **faire** (résultat, [porte](theorie/glossaire/entrees/porte.md), rangement, Panini, miroir, ressources) | [`methode/`](methode/) · [l'organisation](methode/organisation-du-depot.md) · [l'utilisation](pilotage/utilisation.md) |
+30:| [`methode/ressources.md`](methode/ressources.md) | le matériel, les [GPU](theorie/glossaire/entrees/gpu-quadro-rtx-5000-miroir-vram-depor
+… [1836 caractères tronqués]
+  ```
+
+- **write** `{"content": "# Les deux entropies — pourquoi l'ordre des neurones n'a jamais été appris\n\n> **En une ligne** : dans un modèle entraîné, l'entropie mesurée sur les **axes** (le support, les blocs, les\n> adresses, les listes) est un **artefact** — de la symétrie de permutation, de l'initialisation,  … [9210 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/deux-entropies.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '54,70p' docs/README.md", "description": "Lire le tableau de la carte documentaire"}`
+
+  ```
+## Théorie — ce qui reste vrai
+
+| document | pour quoi |
+|---|---|
+| [`theorie/parcours.md`](theorie/parcours.md) | les **cinq parcours** |
+| [`theorie/vision.md`](theorie/vision.md) | la vision : les flots, les cinq axes, ce qu'elle n'est pas |
+| [`theorie/carte.md`](theorie/carte.md) | la carte des sujets, bloc par bloc |
+| [`theorie/histoire.md`](theorie/histoire.md) | [Qtrinet](theorie/glossaire/entrees/qtrinet.md) → Drave, les trois âges |
+| [`theorie/protocole-semantique.md`](theorie/protocole-semantique.md) | rejouer, converger, sens → texte, raisonnement gelé |
+| [`theorie/semantique-universaux.md`](theorie/semantique-universaux.md) | la base typée : 15 champs, 502 classes |
+| [`theorie/modules-cerveau-langage.md`](theorie/modules-cerveau-langage.md) | les modules M1–M9, le bus et les négatifs |
+| [`theorie/jeux-symboliques.md`](theorie/jeux-symboliques.md) | surface → [RSN-jeu](theorie/glossaire/entrees/rsn-jeu.md) → pensée, 71 langues, maîtres |
+| [`theorie/genealogie-des-langues.md`](theorie/genealogie-des-langues.md) | la [généalogie](theorie/glossaire/entrees/genealogie.md) et l'avertissement époque/filiation |
+| [`theorie/synthese/index.md`](theorie/synthese/index.md)
+… [317 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\n# 1. carte documentaire\np='docs/README.md'; s=open(p).read()\nold=\"| [`theorie/vision.md`](theorie/vision.md) | la vision : les flots, les cinq axes, ce qu'elle n'est pas |\"\nnew=old+\"\\n| [`theorie/deux-entropi … [4335 caractères tronqués]`
+
+  ```
+README, roadmap, état et journal écrits
+  ❌ 1 anomalie(s) :
+     · puce > 80 mots : **A5 clos / A6 ouvert** (22/11-23/11) : le ternaire est au *
+     · annotation : docs/theorie/deux-entropies.md → ../reports/rapport-indices-semantiques-27b.md (cassé)
+     · annotation : docs/theorie/deux-entropies.md → ../reports/rapport-topologie-64-couches.md (cassé)
+     · annotation : docs/theorie/deux-entropies.md → ../reports/rapport-final-bonsai-ternaire.md (cassé)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\np='docs/theorie/deux-entropies.md'; s=open(p).read()\ns=s.replace(\"](../reports/\",\"](../../reports/\")\nopen(p,'w').write(s)\np='docs/pilotage/en-cours.md'; s=open(p).read()\ni=s.index('- **A5 clos / A6 ouvert**' … [759 caractères tronqués]`
+
+  ```
+en-cours · 1568 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 841 fiche(s) · 1159 JSON · 132 doc(s) · 91 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/theorie/deux-entropies.md docs/README.md docs/pilotage/roadmap.md docs/pilotage/en-cours.md journal/2026-11-22/moteur.md && git commit -q -F - <<'MSG' && git log --oneline -1\nTHÉORIE — LES DEUX ENTROPIES : L'ENTROPIE AL … [1503 caractères tronqués]`

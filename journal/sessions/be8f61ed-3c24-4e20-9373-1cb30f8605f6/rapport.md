@@ -7,14 +7,14 @@
 | Identifiant | `be8f61ed-3c24-4e20-9373-1cb30f8605f6` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:43 |
-| Durée | 25.9 h |
-| Tours | 23 |
-| Messages | 303 |
-| Appels d'outils | 272 |
-| Fichiers touchés | 8 |
-| Commandes | 209 |
+| Durée | 27.5 h |
+| Tours | 27 |
+| Messages | 319 |
+| Appels d'outils | 281 |
+| Fichiers touchés | 9 |
+| Commandes | 216 |
 | Sous-agents | 0 |
-| Commits | 16 |
+| Commits | 17 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -64,6 +64,14 @@
 **Tour 22** — pour le cout en bits, évaluer s'il y a des ordonancements payants possibles afin d'adresser par deltas
 
 **Tour 23** — on ne cherche tant pas à compacter qu'a avoir des flux d'événements efficaces et optionnelement avoir des listes ordonancées qui peuvent être dynamiquement tronquées pour accélerer (compromis qualité-performance à géométrie variable)
+
+**Tour 24** — Ça va sembler extrême et absurde en quantité de traitement, mais je veux explorer une approche itérative pour les événements. C'est à dire que les poids quantifiés efferents de chaque neuronnes seraient un ensemble de listes par bit. e.g. pour une quantization 8 bits, on aurait 8 listes, de la plus significative à la moins significative. le compromis qualité-coût s'appliquerait sur le nombre de li … [224 caractères tronqués]
+
+**Tour 25** — si on voulait appliquer ça aussi aux adresses, c'est à dire prendre les 12 bits d'adresses pour en faire un arbre de listes 12 niveaux, puis trouver le meilleur arbre balancé qui pourrait substituer afin de refaire l'adressage à partir de cet arbre
+
+**Tour 26** — l'entropie d'un modèle est elle justifiée par la réalité ou bien c'est plus un effet secondaire du mode d'apprentissage?
+
+**Tour 27** — documente-ça et ajuste ce que les différents chantiers de Drave peuvent tirer parti de ces conclusions et stratégies.
 
 ## 2. Déroulé, étape par étape
 
@@ -1132,6 +1140,118 @@ Deux lectures, et elles commandent tout :
 - **La vraie géométrie variable n'est pas dans les poids**, elle est dans l'
 … [692 caractères tronqués]
 
+### Tour 24 — Ça va sembler extrême et absurde en quantité de traitement, mais je veux explorer une approche itérative pour les événem … [504 caractères tronqués]
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Densité et énergie des plans de bits
+
+**Synthèse produite :**
+
+⏵ Bilan : les plans de bits comme hiérarchie d'application
+
+Mesuré sur la quantization 8 bits (échelle par 128 entrées, plan du plus significatif au moins) — et l'idée **tient**, avec une propriété qu'il faut voir : les listes sont **emboîtées**, donc le coût d'application est l'**union** des plans, pas la somme.
+
+\## La matière : densité et énergie par plan
+
+| plan (magnitude) | densité du plan | cumul des événements | énergie captée | erreur |
+|---|---:|---:|---:|---:|
+| bit 6 (poids ≥ 64/127) | 14,2 % | **14,2 %** | **57,3 %** | 0,427 |
+| + bit 5 (≥ 32) | 33,5 % | **44,1 %** | **91,1 %** | **0,089** |
+| + bit 4 (≥ 16) | 42,6 % | 69,7 % | 98,7 % | 0,013 |
+| + bit 3 (≥ 8) | 46,8 % | 84,9 % | 99,9 % | 0,0015 |
+| plan de signe | 99,0 % | — | — | à appliquer d'emblée |
+
+Le mécanisme se lit ainsi : **le plan 6 est une liste de 14 % des destinations qui porte 57 % de l'énergie** ; en ajoutant le plan 5, on applique **44 % des poids pour 91 % de l'énergie** — c'est un **seuil de magnitude sur une grille de puissances de 2**, avec la propriété décisive que les listes sont **emboîtées** (les 1 du plan haut sont inclus dans l'union des plans bas). Le convertisseur à précision variable est donc réalisable exactement comme tu le décris : on applique les plans dans l'ordre et on **s'arrête**.
+
+\## Ce que ça donne, et ce que ça ne donne pas
+
+**Ça donne un vrai bouton qualité-coût, net et progressif** : 1 plan = 14 % des applications pour 57 % de l'énergie ; 2 plans = 44 % pour 91 % ; 3 plans = 70 % pour 99 %. Le coût d'application est l'union, pas la somme — sinon les plans bas (50 % de densité) ruisselleraient sur tout, et c'est le point fort de la décomposition.
+
+**Ça ne donne pas de compaction de stockage** : chaque « liste de 1 » doit porter ses **adresses** (~12 bits chacune), et le total des 1 sur 7 plans vaut ~4,5 n adresses = 54 n bits, contre 8 n bits pour le poids dense. Le gain est un gain d'**exécution** (le nombre d'événements appliqués), pas de taille de fichier — sauf si les adresses sont delta-codées par l'ordonnancement group-aware (les −13 % mesurés), ce qui reste à simuler sur ces listes emboîtées.
+
+**Et la géométrie variable est encore quasi absente** : l'énergie captée par les 2 plans hauts, calculée **par origine**, vaut 0,910 en médiane avec p10 = 0,896 et p90 = 0,924. Toutes les origines demandent les **mêmes plans** — le budget se règle par couche, pas par événement. C'est la septième mesure qui dit la même chose, et elle commence à faire un fai
+… [828 caractères tronqués]
+
+### Tour 25 — si on voulait appliquer ça aussi aux adresses, c'est à dire prendre les 12 bits d'adresses pour en faire un arbre de lis … [128 caractères tronqués]
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Entropie des adresses et gain du code de préfixe
+
+**Synthèse produite :**
+
+⏵ Bilan : l'arbre d'adresses se heurte à l'entropie des adresses
+
+Mesuré, et avec une correction de ma part sur la première passe (les adresses des plans sont les **5 120 dimensions d'entrée**, pas les 4 096 sorties que j'avais écrites — l'alphabet changeait la référence).
+
+\## Le chiffre
+
+| cas | entropie des adresses | code préfixe optimal (Huffman) | plat | gain |
+|---|---:|---:|---:|---:|
+| plans de bits, L63 `q_proj` (dimensions) | 12,29 – 12,32 bits | 12,33 – 12,40 | **12,00** | **0 %** (le code est plus long que le plat) |
+| plans de bits, L31 `up_proj` | 12,29 – 12,32 | 12,32 – 12,40 | 12,00 | 0 % |
+| listes afférentes du `lm_head` (top-51) | **11,68** | **11,71** | 12,32 | **+5,2 %** |
+
+Deux constats, et le second est le plus important :
+
+1. **Sur les listes denses (les plans de bits), l'arbre ne peut rien** : la distribution des adresses est essentiellement uniforme — l'entropie touche le maximum (12,32/12,32) et un code préfixe *coûte* même 3 % de plus que le codage plat, à cause de la redondance entière des longueurs. Un trie de 12 niveaux sur une distribution uniforme **est** le codage plat : 12 bits, sans gain.
+2. **Sur les listes creuses et biaisées (le `lm_head`), l'arbre gagne 5,2 %** — et ce gain vient des **hubs** : quelques adresses très fréquentes prennent un code court, la queue un code long. C'est le seul endroit du modèle où l'arbre d'adresses a de la matière.
+
+\## Ce que ça dit de l'idée
+
+L'arbre de préfixes est borné par l'entropie, et l'entropie des adresses est presque maximale partout — même raison que tout le reste : la distribution des poids et des supports est uniforme. **L'arbre balancé ne peut pas substituer au plat quand les adresses sont équiprobables** ; là où elles ne le sont pas (les hubs), il rapporte ~5 %, ce qui reste modeste.
+
+La lecture *hiérarchique* de l'idée — un arbre où les nœuds sont des **groupes** d'adresses co-occurrentes, et où l'adressage est un chemin dans l'arbre — se ramène à la segmentation mesurée précédemment : le partage des supports est de 0,78 à 0,95 (l'union vaut 78-95 % de la somme), donc un nœud d'arbre regroupant des adresses fréquemment ensemble **n'existe presque jamais** ; l'arbre dégénère en plat.
+
+\## Ce qui reste vrai
+
+L'arbre garde un intérêt **d'exécution**, pas de codage : si les adresses sont ordonnées group-aware (les −13 % mesurés sur le masque), alors un trie à deux niveaux — « quel groupe » puis « quelle adresse dans le groupe » — réduit le **chemin de décodage** (un préfixe de 
+… [780 caractères tronqués]
+
+### Tour 26 — l'entropie d'un modèle est elle justifiée par la réalité ou bien c'est plus un effet secondaire du mode d'apprentissage?
+
+**Synthèse produite :**
+
+⏵ Réponse : la question se dissout en deux entropies
+
+La réponse honnête est : **les deux, mais pas au même endroit** — et c'est la distinction qui compte pour Drave. Il y a **deux entropies** dans ce qu'on a mesuré, et elles n'ont pas la même origine.
+
+\## 1. L'entropie alignée sur les axes — un artefact
+
+C'est celle que toutes mes mesures d'adresses voient : le support en ±1/0 i.i.d., la distribution gaussienne des poids, l'entropie des adresses au maximum, l'arbre de préfixes sans gain. Elle vient de trois choses, aucune n'étant la donnée :
+
+- **la symétrie de permutation de l'architecture** : permuter les neurones d'une couche (avec l'entrée et la sortie correspondantes) donne la même fonction. Le réseau n'a donc *aucune raison* d'aligner ses indices sur quoi que ce soit — il n'existe pas de base canonique. Toute structure alignée sur les axes (blocs, listes, arbres) serait **accidentelle**, pas nécessaire ;
+- **l'initialisation et la décroissance des poids** : les poids partent d'une gaussienne i.i.d. (l'init de variance contrôlée est la distribution d'entropie maximale à norme donnée), et l'entraînement les déplace dans un espace de grande dimension sans les *réorganiser*. La mesure du décile à **0,444** contre **0,439** pour une gaussienne dit exactement ça : distributionnellement, les poids sont presque restés à l'init ;
+- **la rotation du format ternaire** : elle blanchit explicitement ce qui restait (CV des colonnes 0,1175 → 0,0215). C'est un artefact de la *compression*, pas du modèle.
+
+\## 2. L'entropie sans coordonnées — la réalité
+
+Le spectre, lui, est **invariant** : il ne dépend pas de la base, donc il décrit la fonction, pas la paramétrisation. Or nos mesures disent qu'il est **proche de Marchenko-Pastur** (15 valeurs propres au-dessus du bruit, 2 % de la trace) : le réseau utilise réellement **beaucoup de directions**, et ce n'est pas un artefact de l'init — une fonction de bas rang aurait un spectre concentré, et l'entraînement ne peut pas le disperser.
+
+C'est là que la donnée parle : un modèle de 27 B qui prédit du texte quelconque **a besoin** de cette richesse — ce que la littérature appelle la superposition (bien plus de « features » que de dimensions, donc non orthogonales, donc non alignées sur les axes). L'entropie spectrale est donc **justifiée par la réalité**.
+
+\## 3. Ce qui trancherait, et ce que la littérature dit déjà
+
+Le test décisif : **une structure imposée à l'entraînement peut-elle égaler la qualité ?** Trois résultats con
+… [1878 caractères tronqués]
+
+### Tour 27 — documente-ça et ajuste ce que les différents chantiers de Drave peuvent tirer parti de ces conclusions et stratégies.
+
+*7 appels d'outils.* Actions notables :
+
+- bash — Repérer la place de la doc théorie
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/deux-entropies.md`
+- bash — Lire le tableau de la carte documentaire
+- bash — Ajuster la carte, la roadmap, l'état et le journal
+- bash — Corriger les liens et la puce
+- bash — Committer la théorie et le réajustement
+- job_output
+
+**Synthèse produite :**
+
+⏵ Écrire la théorie et ajuster les chantiers
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
@@ -1146,6 +1266,7 @@ Deux lectures, et elles commandent tout :
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-indices-semantiques-27b.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-final-bonsai-ternaire.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-topologie-64-couches.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/deux-entropies.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -1189,7 +1310,7 @@ Deux lectures, et elles commandent tout :
 - **T1** Compiler llama.cpp amont avec gcc-15
 - **T1** Extraire les erreurs de nvcc
 - **T1** Inspecter la déclaration rsqrt de glibc
-- … et 169 autres
+- … et 176 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1353,4 +1474,5 @@ Deux lectures, et elles commandent tout :
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY' p='docs/pilotage/en-cours.md'; s=open(p).read() i=s.index('- **A5 clos / A6 ouvert**'); j
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-topologie-64-couches.md reports/derives-27b.json docs/pilotage/en-cours.md journal
 - A6 — LA SEGMENTATION PAR SEUILS POSITIFS ET NÉGATIFS NE TROUVE PAS DE GROUPES (PARTAGE 0,78-0,95, NOYAU NÉGATIF 4 %, PAIRES OU CHAÎNES) : CHAQUE NEURONE A SON J
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/theorie/deux-entropies.md docs/README.md docs/pilotage/roadmap.md docs/pilotage/en-cours.md j
 

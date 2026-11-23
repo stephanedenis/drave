@@ -7,12 +7,12 @@
 | Identifiant | `a9775987-49a7-4c03-82b1-375e8f0c5e03` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:31 |
-| Durée | 26.2 h |
-| Tours | 13 |
-| Messages | 275 |
-| Appels d'outils | 326 |
-| Fichiers touchés | 18 |
-| Commandes | 256 |
+| Durée | 27.7 h |
+| Tours | 14 |
+| Messages | 283 |
+| Appels d'outils | 334 |
+| Fichiers touchés | 19 |
+| Commandes | 261 |
 | Sous-agents | 0 |
 | Commits | 5 |
 | Compactages de contexte | 0 |
@@ -44,6 +44,8 @@
 **Tour 12** — oui, et d'ici là on essaie d'avoir tous les fichiers déjà téléchargés pour ne pas perdre de temps
 
 **Tour 13** — ding!
+
+**Tour 14** — go
 
 ## 2. Déroulé, étape par étape
 
@@ -611,7 +613,7 @@ Les deux risques à surveiller au premier lancement : le **KV à 32 k** sur 18,5
 
 ### Tour 13 — ding!
 
-*30 appels d'outils.* Actions notables :
+*33 appels d'outils.* Actions notables :
 
 - bash — Check time, GPU, guard and API key
 - bash — Stop guard, start Qwen3 server, wait for health
@@ -627,11 +629,60 @@ Les deux risques à surveiller au premier lancement : le **KV à 32 k** sur 18,5
 - bash — Separate local model usage in cost meter
 - bash — Copy benchmark JSON to reports
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-agent-local-qwen3.md`
-- … et 13 autres
+- … et 16 autres
 
 **Synthèse produite :**
 
-⏵ Attente du commit (hook d'archivage : sessions locales incluses)
+⏵ Bilan : l'agent local tourne, DSH est dessus
+
+**Ça tourne.** Le timer a sonné à 11 h 31 ; à 11 h 45, DSH répondait avec un modèle **100 % local**.
+
+\## Les chiffres
+
+| | local Qwen3-30B-A3B | frontière deepseek-flash |
+|---|---:|---:|
+| outils | **5/5** | **5/5** |
+| latence moyenne | **0,42 s** (0,17-0,57) | **1,34 s** (1,20-1,44) |
+| débit | **52-60 t/s** | — |
+
+- Serveur monté en **13 s**, **10 732 MiB par GPU**, `n_ctx = 32768`, 4 slots.
+- `dsh headless` sur « Lis README.md » : **« # Drave »**, prompt de **3 672 tokens**, **0 troncature**.
+- Le modèle local **appelle l'outil `subagent`** (`subagent({"description":"calcul","prompt":"Combien font 17 × 23 ?"})` → 391) : la délégation fonctionne.
+- Coût API du run local : **0 $** — 53 208 tokens locaux, comptés séparément par `cout_api.py`.
+
+\## Ce qui est en place
+
+- **Commit `b404eeaf`** : fiche [`rapport-agent-local-qwen3.md`](reports/rapport-agent-local-qwen3.md), banc [`banc-agent-local.json`](reports/banc-agent-local.json), scripts versionnés dans [`tools/agent-local/`](tools/agent-local/) (`serve.sh`, `banc.py`, `check.sh`, `cordis.local.yml`, `MANIFEST.json`).
+- État, journal, roadmap : à jour ; revue, portes, journaux, budgets **verts** ; arbre propre.
+- **Le serveur tourne** sur `127.0.0.1:8000` (health ok) ; le **garde-fou est arrêté** pour le test.
+
+\## Ce qui reste ouvert
+
+1. **Le sous-agent n'est pas forcé vers la frontière** : le modèle local appelle `subagent` mais ne passe pas `provider: deepseek-official` ; l'enfant prend le modèle par défaut. Il faut un **routeur** (prompt ou plugin) pour les tâches dures.
+2. **La session longue** : 5 tâches courtes, 32 k ; la compaction et les cycles de 20 tours ne sont pas testés.
+3. **La politique** : la règle 11 dit encore « GPU réservé à Drave, pas de serveur local ». Le garde-fou est arrêté ; il faut soit le **remettre** (et le serveur meurt), soit **écrire l'amendement** : agent local sur GPU0, préemption par les runs Drave, allowlist du serveur désigné, professeurs à l'API.
+
+Pour essayer tout de suite :
+
+```bash
+dsh headless --patch tools/agent-local/cordis.local.yml "Lis README.md et dis-moi la première ligne."
+```
+
+**La prochaine action, c'est l'amendement de la règle 11 et l'allowlist du garde-fou** — ou je remets le garde-fou et j'arrête le serveur. Tu veux que je l'écrive maintenant ?
+
+### Tour 14 — go
+
+*5 appels d'outils.* Actions notables :
+
+- bash — Read GPU guard script and systemd units
+- read
+- bash — Backup the guard script
+- write `/home/stephane/.local/bin/hauru-gpu-guard`
+- bash — Test guard allowlist in dry run with second server
+
+**Synthèse produite :**
+
+⏵ Allowlist (modèle puis port) et test à blanc : le principal doit être laissé, le second arrêté.
 
 ## 3. Travail accompli
 
@@ -657,6 +708,7 @@ Les deux risques à surveiller au premier lancement : le **KV à 32 k** sur 18,5
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/agent-local/banc.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/agent-local/check.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-agent-local-qwen3.md` | 1 | 0 |
+| `/home/stephane/.local/bin/hauru-gpu-guard` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -700,7 +752,7 @@ Les deux risques à surveiller au premier lancement : le **KV à 32 k** sur 18,5
 - **T1** Inspect en-cours format without long session
 - **T1** Read results protocol
 - **T1** Read continuity intro and filing rules
-- … et 216 autres
+- … et 221 autres
 
 ## 4. Mesures et résultats marquants
 

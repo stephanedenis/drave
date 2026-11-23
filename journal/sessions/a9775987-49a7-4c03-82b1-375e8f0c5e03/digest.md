@@ -7476,3 +7476,152 @@ started background job bash-256
 ⏵ Attente du commit (hook d'archivage : sessions locales incluses)
 
 - **job_output** `{"job_id": "bash-256", "timeout_ms": 900000, "wait": true}`
+
+  ```
+[s/v7 b404eeaf] AGENT LOCAL — QWEN3-30B-A3B PILOTE DSH : 5/5 OUTILS COMME LA FRONTIÈRE, 0,42 S CONTRE 1,34 S (3,2×), 52-60 T/S, 32 K SANS TRONCATURE ; LE SOUS-AGENT EST APPELÉ
+ 30 files changed, 2165 insertions(+), 51 deletions(-)
+ create mode 100644 journal/sessions/12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6/digest.md
+ create mode 100644 journal/sessions/12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6/rapport.md
+ create mode 100644 journal/sessions/session-542f33b0-14a7-4bd8-a605-c3fa3300fd43/digest.md
+ create mode 100644 journal/sessions/session-542f33b0-14a7-4bd8-a605-c3fa3300fd43/rapport.md
+ create mode 100644 journal/sessions/session-cdb927b4-dcca-467a-b92d-d81e6210e8d3/digest.md
+ create mode 100644 journal/sessions/session-cdb927b4-dcca-467a-b92d-d81e6210e8d3/rapport.md
+ create mode 100644 reports/banc-agent-local.json
+ create mode 100644 reports/rapport-agent-local-qwen3.md
+ create mode 100644 tools/agent-local/MANIFEST.json
+ create mode 100755 tools/agent-local/banc.py
+ create mode 100755 tools/agent-local/check.sh
+ create mode 100644 tools/agent-local/cordis.local.yml
+ create mode 100755 tools/agent-local/serve.sh
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[status: completed, exit cod
+… [5 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôles post-commit et état du serveur local
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --porcelain | wc -l; git log --oneline -2; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | tail -1; python3 tools/verifie_etat_a_jour.py --head", "description": "Post-commit re … [20 caractères tronqués]`
+
+  ```
+0
+b404eeaf AGENT LOCAL — QWEN3-30B-A3B PILOTE DSH : 5/5 OUTILS COMME LA FRONTIÈRE, 0,42 S CONTRE 1,34 S (3,2×), 52-60 T/S, 32 K SANS TRONCATURE ; LE SOUS-AGENT EST APPELÉ
+643f479c A6 — LA SEGMENTATION PAR SEUILS POSITIFS ET NÉGATIFS NE TROUVE PAS DE GROUPES (PARTAGE 0,78-0,95, NOYAU NÉGATIF 4 %, PAIRES OU CHAÎNES) : CHAQUE NEURONE A SON JEU DE CONNEXIONS PRIVÉ
+  revue de documentation · 841 fiche(s) · 1159 JSON · 131 doc(s) · 91 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  état · dernier fait b404eeaf · dernier état b404eeaf
+  ✅ aucun fait commité après le dernier état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/verifie_en_cours.py; python3 tools/sessions.py --check --strict; python3 tools/audit_sessions.py --verifier | tail -1; python3 tools/verifie_journal.py 2>&1 | tail -1; echo \"=== serveur\"; curl -s -m 3 http://127.0.0.1 … [138 caractères tronqués]`
+
+  ```
+en-cours · 1573 mots · 7 sections · 1 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ plans cohérents
+  ✅ chaque mandat ouvert est dans en-cours ; chaque session d'en-cours a un plan
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+=== serveur
+{"status":"ok"}
+0, 10732 MiB
+1, 10732 MiB
+  ```
+
+### 🤖 Assistant
+
+⏵ Livraison de la fiche de l'agent local
+
+- **present** `{"files": [{"path": "reports/rapport-agent-local-qwen3.md", "description": "Le résultat : Qwen3-30B-A3B pilote DSH, 5/5 outils, 3,2× plus vite que la frontière, limites et suite."}, {"path": "reports/banc-agent-local.json", "description": "Le banc brut des 5 tâches, local contre deepseek-flash (late … [23 caractères tronqués]`
+
+  ```
+Presented reports/rapport-agent-local-qwen3.md
+Presented reports/banc-agent-local.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan : l'agent local tourne, DSH est dessus
+
+**Ça tourne.** Le timer a sonné à 11 h 31 ; à 11 h 45, DSH répondait avec un modèle **100 % local**.
+
+## Les chiffres
+
+| | local Qwen3-30B-A3B | frontière deepseek-flash |
+|---|---:|---:|
+| outils | **5/5** | **5/5** |
+| latence moyenne | **0,42 s** (0,17-0,57) | **1,34 s** (1,20-1,44) |
+| débit | **52-60 t/s** | — |
+
+- Serveur monté en **13 s**, **10 732 MiB par GPU**, `n_ctx = 32768`, 4 slots.
+- `dsh headless` sur « Lis README.md » : **« # Drave »**, prompt de **3 672 tokens**, **0 troncature**.
+- Le modèle local **appelle l'outil `subagent`** (`subagent({"description":"calcul","prompt":"Combien font 17 × 23 ?"})` → 391) : la délégation fonctionne.
+- Coût API du run local : **0 $** — 53 208 tokens locaux, comptés séparément par `cout_api.py`.
+
+## Ce qui est en place
+
+- **Commit `b404eeaf`** : fiche [`rapport-agent-local-qwen3.md`](reports/rapport-agent-local-qwen3.md), banc [`banc-agent-local.json`](reports/banc-agent-local.json), scripts versionnés dans [`tools/agent-local/`](tools/agent-local/) (`serve.sh`, `banc.py`, `check.sh`, `cordis.local.yml`, `MANIFEST.json`).
+- État, journal, roadmap : à jour ; revue, portes, journaux, budgets **verts** ; arbre propre.
+- **Le serveur tourne** sur `127.0.0.1:8000` (health ok) ; le **garde-fou est arrêté** pour le test.
+
+## Ce qui reste ouvert
+
+1. **Le sous-agent n'est pas forcé vers la frontière** : le modèle local appelle `subagent` mais ne passe pas `provider: deepseek-official` ; l'enfant prend le modèle par défaut. Il faut un **routeur** (prompt ou plugin) pour les tâches dures.
+2. **La session longue** : 5 tâches courtes, 32 k ; la compaction et les cycles de 20 tours ne sont pas testés.
+3. **La politique** : la règle 11 dit encore « GPU réservé à Drave, pas de serveur local ». Le garde-fou est arrêté ; il faut soit le **remettre** (et le serveur meurt), soit **écrire l'amendement** : agent local sur GPU0, préemption par les runs Drave, allowlist du serveur désigné, professeurs à l'API.
+
+Pour essayer tout de suite :
+
+```bash
+dsh headless --patch tools/agent-local/cordis.local.yml "Lis README.md et dis-moi la première ligne."
+```
+
+**La prochaine action, c'est l'amendement de la règle 11 et l'allowlist du garde-fou** — ou je remets le garde-fou et j'arrête le serveur. Tu veux que je l'écrive maintenant ?
+
+
+## Tour 14
+
+### 👤 Utilisateur
+
+go
+
+### 🤖 Assistant
+
+⏵ Go : je lis le garde-fou pour y ajouter l'allowlist du serveur désigné
+
+- **bash** `{"command": "cat /home/stephane/.local/bin/hauru-gpu-guard; echo \"=== unit\"; cat ~/.config/systemd/user/hauru-gpu-guard.service 2>/dev/null; cat ~/.config/systemd/user/hauru-gpu-guard.timer 2>/dev/null | head -15", "description": "Read GPU guard script and systemd units"}`
+
+  ```
+#!/bin/bash
+# hauru-gpu-guard — les GPU de Hauru sont exclusivement réservés à Drave.
+# Tout serveur local d'inférence (llama-server, ollama, llama-cpp) est arrêté.
+# Les tâches Drave (python tools/*, gpu-env, ref_logits) ne sont pas touchées.
+set -u
+LOG="${HAURU_GPU_LOG:-/tmp/hauru-gpu-guard.log}"
+pids="$(nvidia-smi --query-compute-apps=pid,process_name --format=csv,noheader 2>/dev/null)" || exit 0
+while IFS=, read -r pid name; do
+    [ -n "${pid:-}" ] || continue
+    pid="$(echo "$pid" | tr -d ' ')"; name="$(echo "$name" | tr -d ' ')"
+    case "$name" in
+        llama-server|ollama|llama-cpp)
+            kill "$pid" 2>/dev/null && echo "$(date -Is) arrêté $name (pid $pid)" >> "$LOG"
+            ;;
+    esac
+done <<< "$pids"
+=== unit
+[Unit]
+Description=Hauru GPU guard — les GPU sont réservés à Drave
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/hauru-gpu-guard
+[Unit]
+Description=Hauru GPU guard — vérification toutes les 30 s
+[Timer]
+OnBootSec=30s
+OnUnitActiveSec=30s
+[Install]
+WantedBy=timers.target
+  ```
+

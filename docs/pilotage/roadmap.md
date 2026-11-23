@@ -468,6 +468,24 @@ rapide, graphe de document, gist, mesures et blocs structurels.
 
 ---
 
+## Ce que les deux entropies changent (22-23/11)
+
+> Théorie : [`docs/theorie/deux-entropies.md`](../theorie/deux-entropies.md). L'entropie **alignée** (support, blocs,
+> adresses) est un artefact de la symétrie de permutation, de l'init et de la base ; l'entropie **spectrale** est la
+> fonction, forcée par la donnée. Trois régimes : **exploiter** la géométrie existante (coût nul), **imposer** une
+> structure alignée (coût de qualité à mesurer), **chercher** dans un modèle entraîné (mesuré : nul, clos).
+
+| programme | ce qui change |
+|---|---|
+| **A — le moteur** | plus de recherche de structure alignée dans les poids ; le levier est le **choix de représentation** et la **géométrie réelle** : préfixe de hubs, profil de colonnes préservé, plans de bits comme précision progressive, ordonnancement group-aware seulement, parcimonie d'**activation** comme vrai levier d'activité ; partition par **lignes** gratuite, par colonnes non |
+| **N — le natif** | **la structure s'impose dès l'init** : pénalité de localité ou quantification structurée entraînée, distillation vers un élève **structuré** (groupes, spans, listes tronquables) — plus de compression après coup |
+| **B — l'intelligence** | l'étage se construit sur la **géométrie sans coordonnées** (Gram, similarités) ; les groupes viennent des **activations**, jamais de la topologie des poids |
+| **R — le lecteur** | la troncature et la sortie précoce se pilotent par l'**amplitude d'activation**, pas par la longueur des listes de poids ; le miroir entrée/sortie reste la règle |
+
+**Les erreurs interdites** : croire qu'un réordonnancement révélera des groupes ; croire que le support porte le sens ;
+lire la platitude d'un fichier quantifié comme celle du modèle ; attendre une géométrie variable par événement sur les
+poids ; confondre coût d'exécution et coût de stockage.
+
 ## La file « jamais en attente »
 
 Quand une ligne est bloquée (corpus, compte, matériel), on prend la suivante — et le travail ne s'arrête pas :

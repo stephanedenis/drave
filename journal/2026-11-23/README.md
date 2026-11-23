@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**7 commits** · **3 session(s)** · **4 thème(s)**
+**8 commits** · **3 session(s)** · **4 thème(s)**
 
 ## Thèmes du jour
 
@@ -14,15 +14,15 @@
 | distribue | 3 | [distribue.md](distribue.md) |
 | memoire | 1 | [memoire.md](memoire.md) |
 | mesures | 2 | [mesures.md](mesures.md) |
-| outils | 1 | [outils.md](outils.md) |
+| outils | 2 | [outils.md](outils.md) |
 
 ## Sessions DSH
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
 | `12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6` | Combien font 17 × 23 | 2026-11-23 11:35 | 0.0 h | [rapport](../sessions/12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6/rapport.md) · [digest](../sessions/12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6/digest.md) |
-| `a9775987-49a7-4c03-82b1-375e8f0c5e03` | Clôturer les sessions du workspace | 2026-11-22 09:31 | 26.2 h | [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md) |
-| `be8f61ed-3c24-4e20-9373-1cb30f8605f6` | Ternary-Bonsai-2-27B comme candidat pour Drave | 2026-11-22 09:43 | 25.9 h | [rapport](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md) · [digest](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md) |
+| `a9775987-49a7-4c03-82b1-375e8f0c5e03` | Clôturer les sessions du workspace | 2026-11-22 09:31 | 27.7 h | [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md) |
+| `be8f61ed-3c24-4e20-9373-1cb30f8605f6` | Ternary-Bonsai-2-27B comme candidat pour Drave | 2026-11-22 09:43 | 27.5 h | [rapport](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md) · [digest](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -35,6 +35,7 @@
 | 10:15 | `43316839` | A6 — LA MODULARITÉ EST STATISTIQUEMENT CERTAINE ET PRATIQUEMENT FAIBLE (Q DE +0,0046 À +0,0387, z DE +58 À +410, FFN À 0,005) ; L'ÉLAGAGE PAR COMMUNAUTÉS DEVRA ÊTRE COMPARÉ À BITS ÉGAUX |
 | 10:50 | `625c7b89` | A6 — LA FRONTIÈRE DE PARETO DÉPARTAGE LES FAMILLES : AUX BUDGETS SERRÉS LES HUBS COÛTENT 3 972 BITS LÀ OÙ LA MAGNITUDE EN DEMANDE ≈ 5 700 (ERREUR 0,72) ; AUX BUDGETS LARGES LA MAGNITUDE EST SEULE ; LE CONSCIENT-DU-COÛT DOMINE LE STRUCTURÉ NAÏF PARTOUT |
 | 11:24 | `643f479c` | A6 — LA SEGMENTATION PAR SEUILS POSITIFS ET NÉGATIFS NE TROUVE PAS DE GROUPES (PARTAGE 0,78-0,95, NOYAU NÉGATIF 4 %, PAIRES OU CHAÎNES) : CHAQUE NEURONE A SON JEU DE CONNEXIONS PRIVÉ |
+| 11:43 | `b404eeaf` | AGENT LOCAL — QWEN3-30B-A3B PILOTE DSH : 5/5 OUTILS COMME LA FRONTIÈRE, 0,42 S CONTRE 1,34 S (3,2×), 52-60 T/S, 32 K SANS TRONCATURE ; LE SOUS-AGENT EST APPELÉ |
 
 ## Le récit de la journée (écrit à la main)
 

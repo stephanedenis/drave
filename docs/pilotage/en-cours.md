@@ -39,7 +39,7 @@
 - **N — l'entraînement, les corpus et le décodage** (18-21/11) : 73 M **4,6792 → 3,0098** ; **150 M** v1 **2,844** / v2 **3,038** ; **nuit** : palier 1 (3,69 Go) **7,03-7,05** à 110k, il plafonne ; **rejeu des fenêtres** (défaut trouvé, `--compteur-suite` validé) ; **matrice** : dans le registre 2,68-2,74 pour tous, **hors registre le plein texte gagne** (3,58) ; [nuit](../../reports/rapport-nuit-palier1-110k.md), [matrice](../../reports/ppl-matrice-bloc2.json), [rejeu](../../reports/rapport-rejeu-des-fenetres.md), [sélection](../../reports/rapport-selection-contenu.md).
 - **A2.6 — la règle des experts** (18-19/11) : bande **7,0 Go/s** (16 : aucun gain), chemins optimisés lents, PPL **37,2013** ; **branchée** en trace sous opt-in sur le vrai 30B (**1,10 Go/jeton · 156,9 ms → VRAM**), **15/15** tests, **porte** dédiée ; la **décision**, les **bandes** et le garde des clusters ; **lire** les clusters reste ; [recon](../../reports/rapport-a2.6-reconnaissance.md), [bande](../../reports/rapport-a2.6-bande-experts.md), [branchement](../../reports/rapport-a2.6-branchement.md).
 - **A5 — localité des poids, 27B** (22/11) : fenêtre **nulle** (droite 45° au bf16 comme au ternaire, couche 63 exceptée), lignes **gaussiennes** ; **seul gain, le seuil 0,75× : 1,55 b/p contre 1,71** à erreur égale (**−9 à −13 %**) — [fiche](../../reports/rapport-localite-poids-27b.md), [JSON](../../reports/localite-poids-27b.json). Suite : **PPL** contre 4,7165.
-- **A5 clos / A6 ouvert** (22/11-23/11) : le ternaire est au **plancher d'entropie** ([rapport final](../../reports/rapport-final-bonsai-ternaire.md)) ; la **carte des 64 couches** montre un gradient de profondeur (λ₁ r = +0,52), des **hubs uniquement dans le dernier tiers**, **modularité faible** (Q ≤ 0,04) ; les **dérivés** : hubs/coût à bas bits, magnitude à haut bits ; **segmentation : pas de groupes partagés** (partage 0,78-0,95) — [carte](../../reports/rapport-topologie-64-couches.md). Suite : les dérivés d'élagage à bits égaux.
+- **A5 clos / A6 ouvert** (22/11-23/11) : le ternaire est au **plancher d'entropie** ([rapport final](../../reports/rapport-final-bonsai-ternaire.md)) ; la **carte des 64 couches** (hubs dans le dernier tiers, FFN plat, modularité faible) et la **segmentation** (pas de groupes partagés) ; les **dérivés** : hubs/coût à bas bits, magnitude à haut bits. **Théorie** : [les deux entropies](../../docs/theorie/deux-entropies.md) — l'ordre n'est pas apprenable, la géométrie l'est ; A/B/N/R réajustés dans la roadmap.
 
 ## Les chiffres de l'état
 
@@ -50,7 +50,7 @@
 | portes | **91** (dont `porte-a2.6-experts` le 18/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
 | fichiers / JSON de résultats | **841** / **1159** | `reports/*.md` / `reports/*.json` |
-| documents de `docs/` | **131** (hors archive et README) | `docs/**/*.md` |
+| documents de `docs/` | **132** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **240** / **15** (14 terminés, 1 ouvert) | `python3 tools/audit_sessions.py` |
 | dernière passe | **22/11 22 h 51 → 23/11 00 h 49** : **91** portes, **88/3** — `indice` (829 s) et `melange` (107 s) structurelles, `sessions` transiente (heartbeat périmé de 651 min) **rejouée verte** ; machine au repos | `work/portes/nuit-1122-2250/registre.txt` |

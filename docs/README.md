@@ -58,6 +58,7 @@
 |---|---|
 | [`theorie/parcours.md`](theorie/parcours.md) | les **cinq parcours** |
 | [`theorie/vision.md`](theorie/vision.md) | la vision : les flots, les cinq axes, ce qu'elle n'est pas |
+| [`theorie/deux-entropies.md`](theorie/deux-entropies.md) | les **deux entropies** : l'ordre n'est pas apprenable, la géométrie l'est — ce que chaque chantier en tire |
 | [`theorie/carte.md`](theorie/carte.md) | la carte des sujets, bloc par bloc |
 | [`theorie/histoire.md`](theorie/histoire.md) | [Qtrinet](theorie/glossaire/entrees/qtrinet.md) → Drave, les trois âges |
 | [`theorie/protocole-semantique.md`](theorie/protocole-semantique.md) | rejouer, converger, sens → texte, raisonnement gelé |

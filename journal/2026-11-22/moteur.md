@@ -136,4 +136,17 @@ ce modèle : elle doit être **produite** (quantification structurée à groupes
 de localité), et les architectures d'élagage devront être testées **sur ces groupes imposés**, avec le coût de qualité
 comme mesure.
 
+
+### 23/11 — la théorie des deux entropies
+
+Le dossier des mesures se referme sur une distinction qui vaut mieux que les chiffres : **l'entropie alignée sur les
+axes** (support, blocs, adresses, listes) est un **artefact** — la symétrie de permutation interdit à l'ordre d'être
+appris, l'init gaussienne et la décroissance maintiennent la distribution, et la rotation du format ternaire blanchit
+ce qui restait. **L'entropie spectrale** (le Gram, le rang) est la **fonction**, forcée par la donnée (la
+superposition). Trois régimes en découlent : **exploiter** la géométrie existante (coût nul), **imposer** une structure
+alignée (coût de qualité à mesurer), **chercher** dans un modèle entraîné (nul, clos).
+
+Théorie dans `docs/theorie/deux-entropies.md` ; les quatre programmes A/B/N/R sont réajustés dans la roadmap — c'est le
+natif qui hérite du plus gros changement : la structure s'impose dès l'init, elle ne se compresse pas après coup.
+
 <!-- /notes -->
