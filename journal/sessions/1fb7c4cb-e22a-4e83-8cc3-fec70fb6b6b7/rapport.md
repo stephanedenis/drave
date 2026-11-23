@@ -7,14 +7,14 @@
 | Identifiant | `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-23 13:17 |
-| Durée | 1.0 h |
+| Durée | 1.1 h |
 | Tours | 1 |
-| Messages | 136 |
-| Appels d'outils | 151 |
+| Messages | 143 |
+| Appels d'outils | 158 |
 | Fichiers touchés | 6 |
-| Commandes | 127 |
+| Commandes | 133 |
 | Sous-agents | 0 |
-| Commits | 1 |
+| Commits | 2 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -25,7 +25,7 @@
 
 ### Tour 1 — révise le roadmap et l'état actuel, puis à la lumière des derniers essais préparons un tout petit modèle en Drave natif  … [122 caractères tronqués]
 
-*151 appels d'outils.* Actions notables :
+*158 appels d'outils.* Actions notables :
 
 - bash — List root and check doc sizes
 - bash — Show recent commits and status
@@ -41,7 +41,7 @@
 - bash — Grep docs for adressage/Huffman
 - bash — Read glossary family section, find 2.17 case
 - bash — Read gap-coding and unary glossary entries
-- … et 125 autres
+- … et 131 autres
 
 **Synthèse produite :**
 
@@ -104,7 +104,7 @@ I'll start by reading the roadmap and current state documents, then look at the 
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 87 autres
+- … et 93 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -171,6 +171,9 @@ I'll start by reading the roadmap and current state documents, then look at the 
 - **T1** `égale, masque à 40 % −12,5 % à erreur de reconstruction égale (PPL à faire).`
 - **T1** `ÉTAT — LA PUCE A5 RAMENÉE À 55 MOTS : LE VERDICT SUR L'ORDRE (0-2,5 %) ET SUR LE MASQUE (−12,5 %) CONSERVÉ, LES LIENS AUSSI`
 - **T1** `[still running after 60000ms; moved to background job bash-127]`
+- **T1** `15fc7526 LISTES — L'ADRESSAGE HUFFMAN EST DOMINÉ (×2,10) ; LE PRÉFIXE PARTAGÉ IMPOSÉ DIVISE LE SUPPORT PAR 1,62 À 1,83 À QUALITÉ ÉGALE`
+- **T1** `| 14:16 | `15fc7526` | LISTES — L'ADRESSAGE HUFFMAN EST DOMINÉ (×2,10) ; LE PRÉFIXE PARTAGÉ IMPOSÉ DIVISE LE SUPPORT PAR 1,62 À 1,83 À QUALITÉ ÉGALE |`
+- **T1** `[still running after 60000ms; moved to background job bash-133]`
 
 ## 5. Erreurs rencontrées
 
@@ -187,4 +190,5 @@ I'll start by reading the roadmap and current state documents, then look at the 
 ## 6. Commits
 
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/commit-msg.txt <<'EOF' LISTES — L'ADRESSAGE HUFFMAN EST DOMINÉ (×2,10) ; LE PRÉFIXE PARTAGÉ IMP
+- JOURNAL — LE 23/11 : L'ADRESSAGE HUFFMAN EST DOMINÉ (×2,10) ET LE PRÉFIXE PARTAGÉ IMPOSÉ EST GRATUIT EN QUALITÉ ; LES DEUX PIÈGES DE MESURE CONSIGNÉS (HUBS DILU
 

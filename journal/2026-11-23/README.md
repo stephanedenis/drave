@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**11 commits** · **4 session(s)** · **6 thème(s)**
+**12 commits** · **4 session(s)** · **6 thème(s)**
 
 ## Thèmes du jour
 
@@ -15,7 +15,7 @@
 | docs | 1 | [docs.md](docs.md) |
 | memoire | 1 | [memoire.md](memoire.md) |
 | mesures | 2 | [mesures.md](mesures.md) |
-| moteur | 2 | [moteur.md](moteur.md) |
+| moteur | 3 | [moteur.md](moteur.md) |
 | outils | 2 | [outils.md](outils.md) |
 
 ## Sessions DSH
@@ -23,7 +23,7 @@
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
 | `12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6` | Combien font 17 × 23 | 2026-11-23 11:35 | 0.0 h | [rapport](../sessions/12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6/rapport.md) · [digest](../sessions/12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6/digest.md) |
-| `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` | Optimisation Drave natif par adressage Huffman | 2026-11-23 13:17 | 1.0 h | [rapport](../sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/rapport.md) · [digest](../sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/digest.md) |
+| `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` | Optimisation Drave natif par adressage Huffman | 2026-11-23 13:17 | 1.1 h | [rapport](../sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/rapport.md) · [digest](../sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/digest.md) |
 | `a9775987-49a7-4c03-82b1-375e8f0c5e03` | Clôturer les sessions du workspace | 2026-11-22 09:31 | 28.5 h | [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md) |
 | `be8f61ed-3c24-4e20-9373-1cb30f8605f6` | Ternary-Bonsai-2-27B comme candidat pour Drave | 2026-11-22 09:43 | 27.6 h | [rapport](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md) · [digest](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md) |
 
@@ -42,10 +42,45 @@
 | 13:10 | `8c137d90` | THÉORIE — LES DEUX ENTROPIES : L'ENTROPIE ALIGNÉE (SUPPORT, BLOCS, ADRESSES) EST UN ARTEFACT DE LA SYMÉTRIE DE PERMUTATION, DE L'INIT ET DE LA BASE ; L'ENTROPIE SPECTRALE EST LA FONCTION, FORCÉE PAR LA DONNÉE — LES QUATRE PROGRAMMES SONT RÉAJUSTÉS |
 | 13:17 | `c50c719e` | RÈGLE 11 — L'AGENT LOCAL ENTRE DANS LA POLITIQUE : GPU0 EN PRIORITÉ BASSE, PRÉEMPTION (serve.sh stop), ALLOWLIST DU GARDE-FOU TESTÉE (PRINCIPAL LAISSÉ, SECOND TUÉ) ; PROFESSEURS À L'API, PROFIL local PERSISTANT |
 | 13:21 | `c1618277` | ÉTAT — HEARTBEAT À 13 H 20 ; LA POLITIQUE EST COMMITÉE (RÈGLE 11, GARDE-FOU ALLOWLISTÉ, PROFIL local), LA PRÉEMPTION EST serve.sh stop |
+| 14:16 | `15fc7526` | LISTES — L'ADRESSAGE HUFFMAN EST DOMINÉ (×2,10) ; LE PRÉFIXE PARTAGÉ IMPOSÉ DIVISE LE SUPPORT PAR 1,62 À 1,83 À QUALITÉ ÉGALE |
 
 ## Le récit de la journée (écrit à la main)
 
 <!-- notes -->
+### Les listes et l'adressage Huffman (13 h 17 → 15 h 00)
+
+La question venait de deux mesures : A5 avait montré que le support est au plancher d'entropie et
+que l'ordre ne gagne que 0-2,5 %, et la théorie des [deux entropies](../../docs/theorie/deux-entropies.md)
+dit qu'il faut *imposer* la structure au lieu de la chercher. L'adressage Huffman était l'idée
+restante : donner des codes courts aux adresses fréquentes. Le codec
+[`tools/codec_listes.py`](../../tools/codec_listes.py) l'a tranchée en une après-midi.
+
+**Le fait négatif d'abord.** Un Huffman sur les adresses ne dépend que de la marginale, donc il
+est invariant par permutation : le banc le vérifie à **0,0000 bit** — réordonner les adresses ne
+peut rien lui apporter, et c'est exactement ce que A5 mesurait. À 10 % de densité il coûte
+**1 008 bits/liste** contre **480** au code d'ensemble : **×2,10**, et 0,985 b/poids, soit le
+bitmap qu'il prétendait remplacer. Le contrôle du contrôle est celui du ×2,17 retiré en son temps :
+Kraft ≤ 1 vérifié à chaque construction, aller-retour exact, et **en-tête du codebook compté**.
+
+**Le fait positif ensuite.** Un préfixe partagé — 51 canaux présents dans toutes les listes d'un
+tenseur, imposés à l'init — divise le support par **1,62**, et **1,83** avec une queue de Zipf.
+Huffman absolu n'en voit presque rien (×3,0 et ×3,3 de ce code à deux niveaux) : la marginale
+voit les hubs, elle ne voit pas qu'ils sont *toujours là*.
+
+**Le prix, qui n'était pas acquis.** Imposer ne coûte pas de qualité, il en rapporte :
+**+0,0073 bpb** (Zipf) et **+0,0109** (hubs) contre **+0,0125** pour un masque uniforme et
+**+0,0274** pour prune → réentraînement. À 10 % de densité, le FFN listé coûte **0,34 à 0,39
+b/poids** contre **2** au ternaire dense. C'est la première vérification chiffrée de « la structure
+s'impose, elle ne se découvre pas » au niveau des listes.
+
+**Deux pièges attrapés en route**, tous deux par le contrôle : mesurer les hubs sur l'union des
+blocs dilue leur présence à 1/3 et les fait disparaître (« hubs détectés = 0 » sur une structure
+imposée à 100 %) — d'où la mesure **par tenseur** ; et prendre l'union des top-k de `gate` et `up`
+doublait la densité du prune (plancher 624 au lieu de 474), ce qui rendait la comparaison fausse.
+
+Fiche : [rapport-listes-huffman](../../reports/rapport-listes-huffman.md). La campagne de nuit
+(`tools/nuit-listes.sh`, W = 2 048, 5/10/25 %, 3 graines) est préparée pour la courbe bits ↔ bpb.
+
 ### L'agent local (11 h 31 → 11 h 45)
 
 Le serveur **Qwen3-30B-A3B** est monté en **13 s** sur les deux GPU (**10,7 Go par carte**) ; le

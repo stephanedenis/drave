@@ -2834,3 +2834,89 @@ obligatoires
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/commit-msg.txt <<'EOF'\nLISTES — L'ADRESSAGE HUFFMAN EST DOMINÉ (×2,10) ; LE PRÉFIXE PARTAGÉ IMPOSÉ DIVISE LE SUPPORT PAR 1,62 À 1,83 À QUALITÉ ÉGALE\n\nUn tout petit drave-n0 natif (575 540 paramètres, octets, 3 blocs, FF … [2591 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-127]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-127", "timeout_ms": 180000, "wait": true}`
+
+  ```
+create mode 100644 reports/rapport-listes-huffman.md
+ create mode 100644 tools/bench_listes.py
+ create mode 100644 tools/codec_listes.py
+ create mode 100755 tools/nuit-listes.sh
+ create mode 100755 tools/porte-codec-listes.sh
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -1 && python3 tools/journal_auto.py 2>&1 | tail -5 && grep -n \"notes\" journal/2026-11-23/README.md | head -4", "description": "Regenerate today's journal"}`
+
+  ```
+15fc7526 LISTES — L'ADRESSAGE HUFFMAN EST DOMINÉ (×2,10) ; LE PRÉFIXE PARTAGÉ IMPOSÉ DIVISE LE SUPPORT PAR 1,62 À 1,83 À QUALITÉ ÉGALE
+  journal/2026-11-23/moteur.md
+  journal/2026-11-23/outils.md
+  journal/2026-11-23/README.md
+  journal/THEMES.md
+8 fichiers écrits · 12 commits classés
+5:> le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
+49:<!-- notes -->
+66:<!-- /notes -->
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 44,70p journal/2026-11-23/README.md", "description": "Read journal notes block"}`
+
+  ```
+| 13:21 | `c1618277` | ÉTAT — HEARTBEAT À 13 H 20 ; LA POLITIQUE EST COMMITÉE (RÈGLE 11, GARDE-FOU ALLOWLISTÉ, PROFIL local), LA PRÉEMPTION EST serve.sh stop |
+| 14:16 | `15fc7526` | LISTES — L'ADRESSAGE HUFFMAN EST DOMINÉ (×2,10) ; LE PRÉFIXE PARTAGÉ IMPOSÉ DIVISE LE SUPPORT PAR 1,62 À 1,83 À QUALITÉ ÉGALE |
+
+## Le récit de la journée (écrit à la main)
+
+<!-- notes -->
+### L'agent local (11 h 31 → 11 h 45)
+
+Le serveur **Qwen3-30B-A3B** est monté en **13 s** sur les deux GPU (**10,7 Go par carte**) ; le
+banc d'outils donne **5/5** comme `deepseek-flash`, à **0,42 s** contre **1,34 s** (**3,2×**),
+**52-60 t/s**. `dsh headless` avec l'overlay local répond, lit et appelle `subagent` ; le prompt
+DSH fait **3 672 tokens**, **0 troncature** à 32 k. Le compteur sépare le local (**0 $**,
+53 208 tokens) de l'API. Fiche :
+[rapport-agent-local-qwen3](../../reports/rapport-agent-local-qwen3.md).
+### La règle 11 (13 h 10 → 13 h 35)
+
+Le garde-fou `hauru-gpu-guard` lit `~/.config/drave/gpu-guard.allow` : le serveur d'agent désigné
+(port 8000 + un des trois modèles) est **laissé**, les autres sont **tués** (SIGINT puis SIGKILL).
+Testé : le principal reste, un 0.6B sur 8001 meurt. La règle 11 dit dé
+… [325 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"journal/2026-11-23/README.md\"); s=p.read_text()\nnotes = \"\"\"### Les listes et l'adressage Huffman (13 h 17 → 15 h 00)\n\nLa question venait de deux mesures : A5 avait montré que … [2645 caractères tronqués]`
+
+  ```
+ok
+  ❌ 3 anomalie(s) :
+     · lien mort : journal/2026-11-23/README.md → ../../../docs/theorie/deux-entropies.md
+     · lien mort : journal/2026-11-23/README.md → ../../../tools/codec_listes.py
+     · lien mort : journal/2026-11-23/README.md → ../../../reports/rapport-listes-huffman.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"journal/2026-11-23/README.md\"); s=p.read_text()\ns=s.replace(\"](../../../docs/theorie/deux-entropies.md)\",\"](../../docs/theorie/deux-entropies.md)\")\ns=s.replace(\"](../../../t … [414 caractères tronqués]`
+
+  ```
+ok
+  journal · 55 jour(s) · 245 session(s) · 3040 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  revue de documentation · 842 fiche(s) · 1160 JSON · 132 doc(s) · 92 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -5 work/portes/passe-1123-1445.log && awk '$2 != 0' work/portes/passe-1123-1445/registre.txt 2>/dev/null | head", "description": "Check gate pass progress"}`
+
+  ```
+=== PASSE COMPLÈTE DES PORTES (92 portes, borne 1800 s) ===
+    journaux : work/portes/passe-1123-1445
+  porte-a2.6-experts     ✅                           1 s    ✅ bande 4,93/6,99 Go/s · coût 156,9 ms pour 1,097 Go/jeton · refus nommé · trace
+  porte-adaptateur-sortie ✅                          68 s    ✅ porte tenue (écriture fidèle · invariant · effet · refus)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short | head -10 && git add journal/ && git commit -m \"JOURNAL — LE 23/11 : L'ADRESSAGE HUFFMAN EST DOMINÉ (×2,10) ET LE PRÉFIXE PARTAGÉ IMPOSÉ EST GRATUIT EN QUALITÉ ; LES DEUX PIÈGES DE MESURE CONSIGNÉS (HUBS DILUÉS P … [108 caractères tronqués]`
