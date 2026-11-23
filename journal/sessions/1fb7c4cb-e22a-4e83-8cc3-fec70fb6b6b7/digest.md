@@ -6150,3 +6150,213 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/references-non-regression.md\"); s=p.read_text()\ns=s.replace(\"\"\"> **Passe — 2026-11-23 14 h 45 → 16 h 30 :** **93 portes, 87 vertes, 5 rouges** — les deux\n> **str … [1421 caractères tronqués]`
+
+  ```
+ok
+  ❌ 2 violation(s) :
+     · docs/README.md : 1022 mots > budget 1000 (T1)
+     · docs/pilotage/roadmap.md : 9339 mots > budget 9000 (T1)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[still running after 60000ms; moved to background job bash-327]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-327", "timeout_ms": 120000, "wait": true}`
+
+  ```
+[s/v7 6ece560c] PORTES — LA PASSE DU 23/11 RESPECTE LE BUDGET : LE TITRE RESTE EN TÊTE, LES VIEILLES PASSES SONT RESSERRÉES, LES DEUX PORTES DES LISTES ET LA CONDITION DE REFLEXE SONT AU TABLEAU
+ 16 files changed, 114 insertions(+), 48 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short | head -3; echo \"--- portes clés ---\"; for g in codec-listes drvm-listes etat tableaux ressources; do bash tools/porte-$g.sh >/tmp/p-$g.txt 2>&1 && echo \"  $g ✅\" || echo \"  $g ❌\"; done; echo \"--- budgets --- … [201 caractères tronqués]`
+
+  ```
+--- portes clés ---
+  codec-listes ✅
+  drvm-listes ✅
+  etat ✅
+  tableaux ✅
+  ressources ✅
+--- budgets ---
+  T0 max : 4000 mots (budget 4 000)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Clôture : moteur livré, natif entraîné et mesuré
+
+## 1. Le moteur — `liste-h` entre dans DRVM
+
+**Ce qui est construit et vérifié :**
+
+| pièce | ce qu'elle fait |
+|---|---|
+| `codec_listes.py` | format v1 : **préfixe partagé** (hubs à 100 %), **écarts entropiques** (Huffman canonique, Kraft vérifié, codebook compté), valeurs **int8 ou ternaires**, une échelle f32 par liste, **version de payload** |
+| `drvm_listes.py` | convertit un point de contrôle en DRVM dont les **3 matrices FFN** sont `quant="liste-h"` (même manifeste que l'export de référence) |
+| `drvm_infere.py` | décode le payload ; refuse une `quant` inconnue |
+| `native.rs` / `drvm.rs` | **refus explicite** (code 3, format nommé) — et la `quant` du manifeste est enfin **lue**, `max_pos` **déclaré** |
+| `porte-drvm-listes` | support exact, parité de logits, refus Rust, manifeste |
+
+**Les chiffres qui décident** (mêmes poids, même validation) :
+
+| rangement | bpb | Δ | fichier |
+|---|---:|---:|---:|
+| f32 | 3,61833 | — | 2,302 Mo |
+| **structure entraînée 10 % + `liste-h`** | **3,62369** | **+0,0054** | **0,618 Mo** |
+| même format, **compressé après coup** | 4,29187 | **+0,6735** | 0,627 Mo |
+
+**×62 entre « imposer » et « compresser après coup »**, à taille identique.
+
+Et le décodeur est le goulot : 147 ms (f32) contre **1 287 ms** (liste-h) — le Huffman bit à bit en Python. Nommé, chiffré, à vectoriser.
+
+## 2. Le natif — 11,3 M, 3 000 pas, 8 courses (67 min GPU)
+
+| variante | bpb | Δ vs dense | adresses |
+|---|---:|---:|---:|
+| dense | 2,1137 | — | 1 085,6 bits/liste |
+| **préfixe imposé** | **2,3409** | **+10,8 %** | **656,1 (−39,4 %)** |
+| prune → réentraînement | 2,3576 | +11,5 % | 1 085,5 |
+| masque aléatoire | 2,3963 | +13,4 % | 1 085,6 |
+
+- **Le préfixe gagne** (−0,017 contre le prune, −0,055 contre le hasard) et coûte **1,65× moins d'adresses**.
+- **Mais 10 % de FFN coûtent +10,8 %** : le « gratuit » du banc de 575 k ne tient pas à cette échelle.
+- Encodé, le modèle entraîné est **sans perte mesurable** : **45,20 → 9,40 Mo (×4,81)**.
+- **Pareto à taille égale** : à 9,4 Mo, il bat le dense 2 bits de **0,41 bpb** et le ternaire de **0,51** ; au-dessus de ~11 Mo, le **dense 4 bits** reprend la main. **La niche du format est la compression forte.**
+
+## 3. Ce qui a changé dans le plan
+
+Le format n'est **pas** un gain universel : il gagne quand on descend très bas (≤ ~11 Mo pour un 11,3 M), et il perd face au 4 bits au-dessus. La prochaine mesure décisive est donc **la courbe de densité (5/25 %) et plus de pas** — pas un format de plus.
+
+## 4. Portes et état
+
+- **93 portes** ; la passe du jour : **87/5** — `indice` et `melange` structurelles (tolérées), **`tableaux` et `ressources` réparées** (une ligne `|union|` orpheline ; la porte exigeait « aucun serveur » alors que la règle 11 tolère l'agent désigné), **`reflexe` nommée conditionnelle** (elle a besoin de ~6 Go libres que l'agent occupe).
+- Revue de documentation ✅, T0 **4 000/4 000**, `codec-listes`, `drvm-listes`, `etat`, `tableaux`, `ressources` **vertes**.
+- Deux dépassements **antérieurs** subsistent : `docs/README` (1 022/1 000) et `roadmap` (9 339/9 000 — elle l'était déjà à 9 275 au HEAD).
+- Commits : `9f79913c`, `0011cf1b`, `1f01a871`, `a8dba2c1`, `5c625b73`, `6ece560c`.
+
+**À signaler** : `work/n2ac/mix1024-100m-30k.pt` **ne reproduit pas** le `ppl_val 2,9406` de son propre JSON (38,72 par le même `ppl()`, 45,25 par le moteur Rust) — alerte de reproductibilité de la famille du 16/11, à ouvrir en fiche.
+
+
+## Tour 4
+
+### 👤 Utilisateur
+
+continue en autonomie jusqu'à l'heure de fin du tarif réduit DeepSeek
+
+### 🤖 Assistant
+
+⏵ Fenêtre économique restante : je continue par la quantification dense exacte (4 bits), puis le décodeur rapide
+
+- **bash** `{"command": "date && cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short | head -3 && grep -n \"MODES_VALEURS\" tools/codec_listes.py | head -3", "description": "Check clock and state"}`
+
+  ```
+lun 23 nov 2026 18:21:48 EST
+ M journal/README.md
+ M journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/digest.md
+ M journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/rapport.md
+681:MODES_VALEURS = {"int8": 0, "ternaire": 1}
+699:    if valeurs not in MODES_VALEURS:
+783:    out += struct.pack("<4sBBB", MAGIE_LISTE_H, VERSION_LISTE_H, axe, MODES_VALEURS[valeurs])
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/codec_listes.py\"); s=p.read_text()\ns=s.replace('MODES_VALEURS = {\"int8\": 0, \"ternaire\": 1}','MODES_VALEURS = {\"int8\": 0, \"ternaire\": 1, \"int4\": 2}')\ns=s.replace(' … [3147 caractères tronqués]`
+
+  ```
+ok
+syntax ok
+    plancher_10_3                              6.9069
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '/# 3. Les valeurs/,/vals = np.concatenate/p' tools/codec_listes.py | head -40", "description": "Inspect the values section"}`
+
+  ```
+# 3. Les valeurs : int8 symétrique, une échelle par liste.
+    vals = []
+    echelles = np.ones(M, dtype=np.float32)
+    for i, l in enumerate(listes):
+        if l.size == 0:
+            continue
+        if axe == 0:
+            v = w[i, l]
+        else:
+            v = w[l, i]
+        s = float(np.abs(v).max()) / 127.0 if v.size else 0.0
+        s = s if s > 0 else 1.0
+        echelles[i] = np.float32(s)
+        if valeurs == "int4":
+            q = np.clip(np.rint(v / s * 7.0 / 127.0), -7, 7).astype(np.int8) if False else None
+            s4 = float(np.abs(v).max()) / 7.0
+            s4 = s4 if s4 > 0 else 1.0
+            echelles[i] = np.float32(s4)
+            q = np.clip(np.rint(v / s4), -7, 7).astype(np.int8)
+        elif valeurs == "ternaire":
+            # Échelle optimale du ternaire : α = moyenne de |v| (elle minimise
+            # ||v − α·signe(v)||²), pas le max — le max est le pire choix.
+            s = float(np.abs(v).mean())
+            s = s if s > 0 else 1.0
+            echelles[i] = np.float32(s)
+            q = np.where(v < 0, -1, 1).astype(np.int8)
+        else:
+            q = np.clip(np.rint(v / s), -127, 127).astype(np.int8)
+        # Une adresse de la list
+… [353 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/codec_listes.py\"); s=p.read_text()\ni=s.index(\"    # 3. Les valeurs : int8 symétrique, une échelle par liste.\")\nj=s.index(\"    vals = np.concatenate(vals) if vals else np … [2328 caractères tronqués]`
+
+  ```
+ok
+ok
+int8       2324 o · support OK · err max 0.0241
+int4       1684 o · support OK · err max 0.4439
+ternaire   1204 o · support OK · err max 2.3280
+DENSE int8     9511 o (f32 32768) · err max 0.0245
+DENSE int4     5415 o (f32 32768) · err max 0.4443
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport sys, torch, numpy as np, pathlib\nsys.path.insert(0,'.')\nfrom tools.bpb_natif import charger_modele, bpb\nfrom tools.drvm_listes import ecrire\ndata=torch.frombuffer(bytearray(pathlib.Path(\"da … [754 caractères tronqués]`
+
+  ```
+{
+ "octets": 12903452,
+ "octets_f32": 45199008,
+ "rapport_ffn": 7.67,
+ "densite": 1.0
+}
+libre int4     densité 1.00 · bpb 2.10490 · 12.90 Mo (x3.50) · FFN x7.67
+{
+ "octets": 8932572,
+ "octets_f32": 45199008,
+ "rapport_ffn": 42.57,
+ "densite": 0.0
+}
+hubs  int4     densité 0.00 · bpb 2.34209 · 8.93 Mo (x5.06) · FFN x42.57
+{
+ "octets": 8584860,
+ "octets_f32": 45199008,
+ "rapport_ffn": 70.75,
+ "densite": 0.0
+}
+hubs  ternaire densité 0.00 · bpb 2.52464 · 8.58 Mo (x5.26) · FFN x70.75
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-natif-listes-12m.md\"); s=p.read_text()\nold_start = s.index(\"**Le Pareto à taille égale**\")\nold_end = s.index(\"## 3. Le dispositif\")\nnew = \"\"\"**Le Pareto à … [2089 caractères tronqués]`
+
+  ```
+ok
+132
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport json, pathlib\np=pathlib.Path(\"reports/listes-natif-12m.json\"); d=json.loads(p.read_text())\nd[\"pareto_format\"]={\n \"methode\": \"DRVM complet, bpb relu par le decodeur du moteur (tools/bpb … [1615 caractères tronqués]`
+
+  ```
+ok
+ok
+  T0 max : 4012 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"à **11,3 M** les 10 % en coûtent **+10,8 %** et le préfixe gagne (**2,3409** contre 2,3576/2,3963) ; à taille égale il b … [1091 caractères tronqués]`

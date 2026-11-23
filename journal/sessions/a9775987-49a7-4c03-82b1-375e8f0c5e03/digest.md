@@ -10237,3 +10237,54 @@ Le TUI est `@deepseek-harness-tui/dsh-tui` **0.14.0, MIT** (`ccch1mneyyy/dsh-TUI
 
 Elle a commité **3 nouvelles fiches** pendant ce travail (`dc50f6db`, la campagne native 11,8 M / −39,4 %) ; sa session `1fb7c4cb` n'avait **pas de plan** — je l'ai créé (mandat, périmètre, fichiers réservés) et les compteurs sont réconciliés à **844 fiches / 1162 JSON**. Les deux budgets rouges restants — `docs/README.md` **1 022**/1 000 et `roadmap.md` **9 309**/9 000 — sont ses ajouts, non touchés ici ; la revue passe, seule la passe de budget les verra.
 
+
+## Tour 19
+
+### 👤 Utilisateur
+
+comment-ce fait-il que je sois tarifé DeepSeek Pro? je croyais qu'à partir de 4.1 le pro n'existait plus?
+
+### 🤖 Assistant
+
+⏵ Je cherche d'où vient le « Pro » : réglages Copilot, extension DeepSeek, traces DSH, API.
+
+- **bash** `{"command": "cd /home/stephane && echo \"=== settings deepseek\"; grep -n \"chat.utility\\|deepseek\\|byokUtility\" ~/.config/Code/User/settings.json; echo \"=== extension deepseek\"; D=~/.vscode/extensions/denizhandaklr.copilot-vscode-deepseek-0.5.1; python3 -c \"\nimport json\np=json.load(open('$D … [486 caractères tronqués]`
+
+  ```
+=== settings deepseek
+62:  "chat.byokUtilityModelDefault": "mainAgent",
+63:  "chat.utilityModel": "deepseek/deepseek-v4-pro-thinking",
+64:  "chat.utilitySmallModel": "deepseek/deepseek-v4-flash-thinking",
+=== extension deepseek
+version 0.5.1
+deepseek.apiKey = 
+deepseek.temperature = 1
+deepseek.baseUrl = https://api.deepseek.com
+/home/stephane/.vscode/extensions/denizhandaklr.copilot-vscode-deepseek-0.5.1/out/provider/schema.d.ts:50:    apiModel: 'deepseek-v4-flash' | 'deepseek-v4-pro';
+/home/stephane/.vscode/extensions/denizhandaklr.copilot-vscode-deepseek-0.5.1/out/provider/schema.js:38:        id: 'deepseek-v4-flash',
+/home/stephane/.vscode/extensions/denizhandaklr.copilot-vscode-deepseek-0.5.1/out/provider/schema.js:39:        apiModel: 'deepseek-v4-flash',
+/home/stephane/.vscode/extensions/denizhandaklr.copilot-vscode-deepseek-0.5.1/out/provider/schema.js:53:        id: 'deepseek-v4-pro',
+/home/stephane/.vscode/extensions/denizhandaklr.copilot-vscode-deepseek-0.5.1/out/provider/schema.js:54:        apiModel: 'deepseek-v4-pro',
+/home/stephane/.vscode/extensions/denizhandaklr.copilot-vscode-deepseek-0.5.1/out/provider.js:49:        id: 'deepseek-v4-flash',
+/home/stephane/.vscode/
+… [261 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"=== traces modèles (journal)\"; python3 - <<'PY'\nimport zstandard as zstd, pathlib, json, collections, glob, io\nc=collections.Counter()\nfor p in glob.glob('/home/stephane/.dsh/sessions/*/*/session.v4.jsonl.zstd'):\n    try: … [837 caractères tronqués]`
+
+  ```
+=== traces modèles (journal)
+[]
+=== cle/base
+-rw-------. 1 stephane stephane 36  3 nov 11:15 /home/stephane/.config/drave/deepseek.key
+18:- `DEEPSEEK_API_KEY` (ou `DSH_API_KEY`) : la clé, lue dans l'environnement ;
+19:- `DEEPSEEK_BASE_URL` (ou `DSH_BASE_URL`) : `https://api.deepseek.com` par défaut ;
+20:- `DEEPSEEK_MODEL` (ou `DSH_MODEL`) : `deepseek-chat` par défaut ;
+27:    DEEPSEEK_API_KEY=... python3 tools/llm/deepseek.py --prompt ... --json
+45:BASE_DEFAUT = "https://api.deepseek.com"
+76:    `DEEPSEEK_API_KEY` / `DSH_API_KEY` d'abord ; sinon `DEEPSEEK_KEY_FILE` /
+=== API models
+{"object":"list","data":[{"id":"deepseek-flash","object":"model","owned_by":"deepseek","name":"DeepSeek-V4.1-Flash","context_window":1048576,"max_output_tokens":393216,"input_modalities":["text","image"],"output_modalities":["text"],"effort":{"supported_levels":["low","high","max"],"default_level":"high"},"api_capabilities":{"anthropic_messages":{"system_prompt_update":"in-history","tool_update":"addition-only"}}},{"id":"deepseek-v4-pro","object":"model","owned_by":"deepseek","name":"DeepSeek-V4-Pro","context_window":1048576,"max_output_tokens":393216,"input_modalities":["text"],"output_modalities":["tex
+… [189 caractères tronqués]
+  ```
+

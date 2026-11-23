@@ -46,21 +46,26 @@ banc, avec des écarts plus serrés.
 Le format est **sans perte mesurable** sur les deux (l'écart est dans le bruit du décodage) :
 c'est le **support** qui coûte, et il a été payé à l'entraînement.
 
-**Le Pareto à taille égale** (même modèle dense, quantifié) :
+**Le Pareto à taille égale** — les trois premiers formats sont **mesurés dans le conteneur**
+(`int4` ajouté ce jour), les deux derniers sont des quantifications en mémoire (taille estimée) :
 
 | format | bpb | Δ vs f32 | fichier |
 |---|---:|---:|---:|
 | f32 | 2,0906 | — | 45,20 Mo |
-| dense 4 bits | **2,0951** | +0,0045 | 12,68 Mo |
-| **`hubs` 10 % + `liste-h`** | **2,3186** | **+0,2272** | **9,40 Mo** |
-| dense 2 bits | 2,7294 | +0,6388 | 10,36 Mo |
-| dense ternaire (échelles) | 2,8282 | +0,7376 | 9,20 Mo |
+| dense int8 (formaté) | 2,0906 | +0,0001 | 17,55 Mo |
+| **dense int4 (formaté)** | **2,1049** | **+0,0143** | **12,90 Mo** |
+| **`hubs` 10 % + `liste-h` int8** | **2,3186** | **+0,2280** | **9,40 Mo** |
+| `hubs` 10 % + `liste-h` int4 | 2,3421 | +0,2515 | 8,93 Mo |
+| `hubs` 10 % + `liste-h` ternaire | 2,5246 | +0,4341 | 8,58 Mo |
+| dense 2 bits (en mémoire) | 2,7294 | +0,6388 | 10,36 Mo (est.) |
+| dense ternaire à échelles (en mémoire) | 2,8282 | +0,7376 | 9,20 Mo (est.) |
 
-**Lecture** : à **9,40 Mo**, le listé entraîné donne **2,3186**, là où le dense ternaire (9,20 Mo)
-donne **2,8282** (−0,51 bpb) et le dense 2 bits (10,36 Mo) **2,7294** (−0,41). Le listé **domine
-les deux quantifications denses basses** ; au-dessus de ~11 Mo, le **dense 4 bits** (2,0951 à
-12,68 Mo) reprend la main. La niche du format est donc **la compression forte**, pas la
-compression modérée.
+**Lecture** : à **9,40 Mo**, le listé entraîné (2,3186) bat le dense 2 bits (2,7294 à 10,36 Mo) de
+**0,41 bpb** et le dense ternaire (2,8282 à 9,20 Mo) de **0,51**. Mais le **dense 4 bits
+formaté** donne 2,1049 à 12,90 Mo : au-dessus de ~11-12 Mo, il reprend la main. La niche du
+format est donc **étroite et réelle** : la compression forte (≤ ~10 Mo pour un 11,3 M), pas la
+compression modérée. Pour le format lui-même, **int8 est le bon choix** (2,3186 à 9,40 Mo) :
+int4 gagne 5 % de taille et perd 0,023 bpb — le support domine déjà.
 
 ## 3. Le dispositif
 
@@ -99,8 +104,9 @@ compression modérée.
   pas une constante.
 - **Une seule densité (10 %), une seule taille (11,3 M), deux graines.** La courbe 5/25 % et le
   budget de pas sont la prochaine mesure (`tools/nuit-listes.sh`, `tools/nuit-natif-listes.sh`).
-- **Le dense 4 bits n'est pas formaté** : son bpb est mesuré par quantification en mémoire, pas
-  dans un DRVM ; sa taille est **estimée** (FFN quantifié + le reste f32).
+- **Il manque le point du dense 3 bits** (~11,5 Mo estimé) : c'est lui qui dirait si la niche du
+  format s'arrête à 10 ou à 12 Mo. Les points 2 bits et ternaire restent des quantifications
+  **en mémoire** (taille estimée), pas des formats du conteneur.
 - **Le reste du modèle est resté en f32** : 8,04 Mo des 9,40 Mo. Quantifié à 8 bits, le fichier
   tomberait à ~3,3 Mo et **déplacerait la niche** du format.
 - **La mesure de qualité est un bpb**, pas une génération : un modèle plus petit mais mieux

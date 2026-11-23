@@ -678,7 +678,7 @@ def _listes_de(w: np.ndarray, axe: int, densite: float) -> list[np.ndarray]:
     return [np.flatnonzero(w[:, j]) for j in range(w.shape[1])]
 
 
-MODES_VALEURS = {"int8": 0, "ternaire": 1}
+MODES_VALEURS = {"int8": 0, "ternaire": 1, "int4": 2}
 
 
 def encoder_matrice(w: np.ndarray, axe: int = 0, densite: float = 0.0,
@@ -694,7 +694,9 @@ def encoder_matrice(w: np.ndarray, axe: int = 0, densite: float = 0.0,
       - `int8`     : 1 octet par non-nul, échelle = max|v|/127 (quantification dense) ;
       - `ternaire` : 1 BIT par non-nul (le signe), échelle = max|v| — c'est le régime
         « support + signes » mesuré à 0,571 b/poids à 10 %, celui qu'un modèle
-        ENTRAÎNÉ avec le support peut tenir (le banc le dit : +0,0073 bpb à 10 %).
+        ENTRAÎNÉ avec le support peut tenir (le banc le dit : +0,0073 bpb à 10 %) ;
+      - `int4`     : 4 bits par non-nul (deux valeurs par octet), échelle = max|v|/7 —
+        à densité 1 c'est le **dense 4 bits**, l'arbitre du format.
     """
     if valeurs not in MODES_VALEURS:
         raise ValueError(valeurs)
@@ -745,37 +747,40 @@ def encoder_matrice(w: np.ndarray, axe: int = 0, densite: float = 0.0,
     else:
         flux, nbits, longueurs = b"", 0, np.zeros(0, dtype=np.uint8)
 
-    # 3. Les valeurs : int8 symétrique, une échelle par liste.
+    # 3. Les valeurs : une échelle par liste, trois précisions.
     vals = []
     echelles = np.ones(M, dtype=np.float32)
     for i, l in enumerate(listes):
         if l.size == 0:
             continue
-        if axe == 0:
-            v = w[i, l]
-        else:
-            v = w[l, i]
-        s = float(np.abs(v).max()) / 127.0 if v.size else 0.0
+        v = w[i, l] if axe == 0 else w[l, i]
+        if valeurs == "int8":
+            s = float(np.abs(v).max()) / 127.0
+        elif valeurs == "int4":
+            s = float(np.abs(v).max()) / 7.0
+        else:  # ternaire : alpha = moyenne de |v| (l'optimum L2, pas le max)
+            s = float(np.abs(v).mean())
         s = s if s > 0 else 1.0
         echelles[i] = np.float32(s)
-        if valeurs == "ternaire":
-            # Échelle optimale du ternaire : α = moyenne de |v| (elle minimise
-            # ||v − α·signe(v)||²), pas le max — le max est le pire choix.
-            s = float(np.abs(v).mean())
-            s = s if s > 0 else 1.0
-            echelles[i] = np.float32(s)
-            q = np.where(v < 0, -1, 1).astype(np.int8)
-        else:
+        if valeurs == "int8":
             q = np.clip(np.rint(v / s), -127, 127).astype(np.int8)
+        elif valeurs == "int4":
+            q = np.clip(np.rint(v / s), -7, 7).astype(np.int8)
+        else:
+            q = np.where(v < 0, -1, 1).astype(np.int8)
         # Une adresse de la liste est NON NULLE par contrat : un arrondi à zéro
         # contredirait le support transmis (et fausserait la densité mesurée).
-        # On garde le signe avec la magnitude minimale : ±1 LSB.
         q[q == 0] = np.where(v[q == 0] < 0, -1, 1).astype(np.int8)
         vals.append(q)
     vals = np.concatenate(vals) if vals else np.empty(0, dtype=np.int8)
     if valeurs == "ternaire" and vals.size:
         bits = (vals > 0).astype(np.uint8)          # 1 = +, 0 = -
         vals = np.packbits(bits, bitorder="big")
+    elif valeurs == "int4" and vals.size:
+        nib = (vals.astype(np.int16) + 7).astype(np.uint8)   # 0..14
+        if nib.size % 2:
+            nib = np.append(nib, np.uint8(7))               # bourrage neutre (0 après −7)
+        vals = (nib[0::2] << 4) | nib[1::2]
     nnz = int(sum(l.size for l in listes))
 
     # 4. Le conteneur.
@@ -803,7 +808,7 @@ def decoder_matrice(bloc: bytes) -> np.ndarray:
         raise ValueError(f"liste-h : version {version} non supportée (le décodeur lit la {VERSION_LISTE_H})")
     axe = bloc[p]; p += 1
     mode = bloc[p]; p += 1
-    if mode not in (0, 1):
+    if mode not in (0, 1, 2):
         raise ValueError(f"liste-h : mode de valeurs inconnu ({mode})")
     n_listes, largeur = struct.unpack_from("<II", bloc, p); p += 8
     h, = struct.unpack_from("<I", bloc, p); p += 4
@@ -818,11 +823,19 @@ def decoder_matrice(bloc: bytes) -> np.ndarray:
     if mode == 0:
         vals = np.frombuffer(bloc, dtype=np.int8, count=nnz, offset=p).astype(np.float32)
         p += nnz
-    else:
+    elif mode == 1:
         nb = (nnz + 7) // 8
         bits = np.unpackbits(np.frombuffer(bloc, dtype=np.uint8, count=nb, offset=p),
                              bitorder="big")[:nnz]
         vals = np.where(bits > 0, 1.0, -1.0).astype(np.float32)
+        p += nb
+    else:
+        nb = (nnz + 1) // 2
+        paires = np.frombuffer(bloc, dtype=np.uint8, count=nb, offset=p)
+        vals = np.empty(nb * 2, dtype=np.float32)
+        vals[0::2] = (paires >> 4).astype(np.float32) - 7.0
+        vals[1::2] = (paires & 0x0F).astype(np.float32) - 7.0
+        vals = vals[:nnz]
         p += nb
     echelles = np.frombuffer(bloc, dtype="<f4", count=M, offset=p).astype(np.float32)
 

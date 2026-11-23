@@ -7,14 +7,14 @@
 | Identifiant | `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-23 13:17 |
-| Durée | 4.7 h |
-| Tours | 3 |
-| Messages | 355 |
-| Appels d'outils | 372 |
+| Durée | 5.2 h |
+| Tours | 4 |
+| Messages | 367 |
+| Appels d'outils | 382 |
 | Fichiers touchés | 14 |
-| Commandes | 327 |
+| Commandes | 336 |
 | Sous-agents | 0 |
-| Commits | 13 |
+| Commits | 14 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -24,6 +24,8 @@
 **Tour 2** — on est sur le tarif économique, profites-en pour voir tout ce qui peut être fait pour le modèle natif et le moteur drave
 
 **Tour 3** — fait les améliorations au moteur, ensuite au natif
+
+**Tour 4** — continue en autonomie jusqu'à l'heure de fin du tarif réduit DeepSeek
 
 ## 2. Déroulé, étape par étape
 
@@ -139,7 +141,7 @@ Le coût ne dépend **que de la densité** (même chiffre au millième sur deux 
 
 ### Tour 3 — fait les améliorations au moteur, ensuite au natif
 
-*155 appels d'outils.* Actions notables :
+*156 appels d'outils.* Actions notables :
 
 - bash — Inspect Rust DRVM tensor reading
 - bash — Read Rust tensor accessor
@@ -155,11 +157,72 @@ Le coût ne dépend **que de la densité** (même chiffre au millième sur deux 
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/drvm_listes.py`
 - bash — Fix nnz and patch numpy reader
 - bash — End-to-end test: f32 DRVM vs liste-h DRVM
-- … et 134 autres
+- … et 135 autres
 
 **Synthèse produite :**
 
-⏵ Moteur livré ; je lance maintenant le natif (11,8 M, dense contre liste imposée)
+⏵ Clôture : moteur livré, natif entraîné et mesuré
+
+\## 1. Le moteur — `liste-h` entre dans DRVM
+
+**Ce qui est construit et vérifié :**
+
+| pièce | ce qu'elle fait |
+|---|---|
+| `codec_listes.py` | format v1 : **préfixe partagé** (hubs à 100 %), **écarts entropiques** (Huffman canonique, Kraft vérifié, codebook compté), valeurs **int8 ou ternaires**, une échelle f32 par liste, **version de payload** |
+| `drvm_listes.py` | convertit un point de contrôle en DRVM dont les **3 matrices FFN** sont `quant="liste-h"` (même manifeste que l'export de référence) |
+| `drvm_infere.py` | décode le payload ; refuse une `quant` inconnue |
+| `native.rs` / `drvm.rs` | **refus explicite** (code 3, format nommé) — et la `quant` du manifeste est enfin **lue**, `max_pos` **déclaré** |
+| `porte-drvm-listes` | support exact, parité de logits, refus Rust, manifeste |
+
+**Les chiffres qui décident** (mêmes poids, même validation) :
+
+| rangement | bpb | Δ | fichier |
+|---|---:|---:|---:|
+| f32 | 3,61833 | — | 2,302 Mo |
+| **structure entraînée 10 % + `liste-h`** | **3,62369** | **+0,0054** | **0,618 Mo** |
+| même format, **compressé après coup** | 4,29187 | **+0,6735** | 0,627 Mo |
+
+**×62 entre « imposer » et « compresser après coup »**, à taille identique.
+
+Et le décodeur est le goulot : 147 ms (f32) contre **1 287 ms** (liste-h) — le Huffman bit à bit en Python. Nommé, chiffré, à vectoriser.
+
+\## 2. Le natif — 11,3 M, 3 000 pas, 8 courses (67 min GPU)
+
+| variante | bpb | Δ vs dense | adresses |
+|---|---:|---:|---:|
+| dense | 2,1137 | — | 1 085,6 bits/liste |
+| **préfixe imposé** | **2,3409** | **+10,8 %** | **656,1 (−39,4 %)** |
+| prune → réentraînement | 2,3576 | +11,5 % | 1 085,5 |
+| masque aléatoire | 2,3963 | +13,4 % | 1 085,6 |
+
+- **Le préfixe gagne** (−0,017 contre le prune, −0,055 contre le hasard) et coûte **1,65× moins d'adresses**.
+- **Mais 10 % de FFN coûtent +10,8 %** : le « gratuit » du banc de 575 k ne tient pas à cette échelle.
+- Encodé, le modèle entraîné est **sans perte mesurable** : **45,20 → 9,40 Mo (×4,81)**.
+- **Pareto à taille égale** : à 9,4 Mo, il bat le dense 2 bits de **0,41 bpb** et le ternaire de **0,51** ; au-dessus de ~11 Mo, le **dense 4 bits** reprend la main. **La niche du format est la compression forte.**
+
+\## 3. Ce qui a changé dans le plan
+
+Le format n'est **pas** un gain universel : il gagne quand on descend très bas (≤ ~11 Mo pour un 11,3 M), et il perd face au 4 bits au-dessus. La prochaine mesure décisive est donc **la courbe de densité (5/25 
+… [991 caractères tronqués]
+
+### Tour 4 — continue en autonomie jusqu'à l'heure de fin du tarif réduit DeepSeek
+
+*9 appels d'outils.* Actions notables :
+
+- bash — Check clock and state
+- bash — Add int4 value mode
+- bash — Inspect the values section
+- bash — Clean int4 branch and test
+- bash — Exact Pareto with int4
+- bash — Replace the estimated Pareto with exact numbers
+- bash — Update JSON and state
+- bash — Trim state and commit exact Pareto
+- job_output
+
+**Synthèse produite :**
+
+⏵ Fenêtre économique restante : je continue par la quantification dense exacte (4 bits), puis le décodeur rapide
 
 ## 3. Travail accompli
 
@@ -224,7 +287,7 @@ Le coût ne dépend **que de la densité** (même chiffre au millième sur deux 
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 287 autres
+- … et 296 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -384,4 +447,5 @@ Le coût ne dépend **que de la densité** (même chiffre au millième sur deux 
 - PORTES — LA PASSE DU 23/11 EST CONSIGNÉE (93 PORTES, 87/5) : TABLEAUX ET RESSOURCES RÉPARÉES, REFLEXE NOMMÉE CONDITIONNELLE (LE GPU EST À L'AGENT DÉSIGNÉ), LES 
 - JOURNAL — LE 23/11 : LE FORMAT ENTRE DANS DRVM (÷3,72 QUASI SANS PERTE QUAND LA STRUCTURE EST ENTRAÎNÉE, +18,6 % QUAND ELLE EST COMPRESSÉE APRÈS COUP) ET LE NAT
 - PORTES — LA PASSE DU 23/11 RESPECTE LE BUDGET : LE TITRE RESTE EN TÊTE, LES VIEILLES PASSES SONT RESSERRÉES, LES DEUX PORTES DES LISTES ET LA CONDITION DE REFLE
+- NATIF — LE PARETO EST MESURÉ, PLUS ESTIMÉ : LE DENSE INT4 FORMATÉ DONNE 2,1049 À 12,90 MO, LE LISTÉ ENTRAÎNÉ 2,3186 À 9,40 MO ; INT8 EST LE BON CHOIX POUR LE FO
 

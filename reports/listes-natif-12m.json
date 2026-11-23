@@ -2196,5 +2196,42 @@
    "hubs@0.1": 0.22718,
    "taille@0.1": 0.24391
   }
+ },
+ "pareto_format": {
+  "methode": "DRVM complet, bpb relu par le decodeur du moteur (tools/bpb_natif.py)",
+  "f32": {
+   "bpb": 2.09058,
+   "octets": 45199008
+  },
+  "dense_int8": {
+   "bpb": 2.09064,
+   "octets": 17548380
+  },
+  "dense_int4": {
+   "bpb": 2.1049,
+   "octets": 12903452
+  },
+  "hubs_10_int8": {
+   "bpb": 2.31855,
+   "octets": 9396828
+  },
+  "hubs_10_int4": {
+   "bpb": 2.34209,
+   "octets": 8932572
+  },
+  "hubs_10_ternaire": {
+   "bpb": 2.52464,
+   "octets": 8584860
+  },
+  "dense_2bits_memoire": {
+   "bpb": 2.72938,
+   "octets_est": 10360000
+  },
+  "dense_ternaire_memoire": {
+   "bpb": 2.82824,
+   "octets_est": 9200000
+  },
+  "lecture": "a 9,40 Mo le liste entraine bat le dense 2 bits (10,36 Mo) de 0,41 bpb et le ternaire (9,20) de 0,51 ; le dense int4 formate (2,1049 a 12,90 Mo) reprend la main au-dessus de ~11-12 Mo ; pour le format, int8 est le bon choix (int4 gagne 5 % de taille et perd 0,023 bpb)",
+  "manque": "le point dense 3 bits (~11,5 Mo) : il dirait ou s'arrete la niche"
  }
 }
