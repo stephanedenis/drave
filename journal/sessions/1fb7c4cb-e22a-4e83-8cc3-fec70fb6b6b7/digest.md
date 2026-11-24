@@ -7273,3 +7273,105 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"; sortie **0,952** contre **0,971** ;\",\"; sortie **0,952**/**0,971** ;\")\np.write_text(s); print(\"ok\")\nEOF\ncd /ho … [619 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 3999 mots (budget 4 000)
+[still running after 60000ms; moved to background job bash-374]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-374", "timeout_ms": 120000, "wait": true}`
+
+  ```
+20 files changed, 1010 insertions(+), 32 deletions(-)
+ create mode 100644 reports/listes-natif-6000.json
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date && nohup env PAS=2500 GRAINES=\"1 2 3\" DENSITES=\"0.05 0.10 0.25\" SORTIE=reports/listes-huffman.json LOG=work/listes/nuit-listes-w2048.log bash tools/nuit-listes.sh > work/listes/nuit-listes-lancement.log 2>&1 < /dev/null &\ns … [238 caractères tronqués]`
+
+  ```
+lun 23 nov 2026 21:06:46 EST
+log : work/listes/nuit-listes-w2048.log · sortie : reports/listes-huffman.json
+lancé : pid 1854253 · suivre avec  tail -f work/listes/nuit-listes-w2048.log
+  libre d=0.05 graine=1
+    pas     1 · bpb 7.9466 · 0 s
+11458 MiB, 58 %
+10730 MiB, 0 %
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls docs/implantation/ | head -8 && head -30 docs/implantation/format-flux.md", "description": "Check implantation docs style"}`
+
+  ```
+banc-lecture.md
+bloc-code.md
+bloc-linguistique.md
+bloc-maths.md
+bloc-tableaux.md
+configuration-nvme-raid-amd.md
+contexte-long.md
+convertisseur.md
+# Le format de flux ([DRVF](../theorie/glossaire/entrees/drvf.md)) — spécification
+
+> **Ce que ce document est.** La **spécification** du format de flux : une [trace](../theorie/glossaire/entrees/trace.md), un [rejeu](../theorie/glossaire/entrees/rejeu.md), un
+> transport et une analyse dans les mêmes octets. **Chargement :** T1 — lire ce résumé, puis la
+> section utile ; le protocole réseau est détaillé plus bas.
+
+Ce format sert **quatre choses à la fois**, et c'est délibéré :
+
+1. la **trace** d'exécution (`--trace-flux`) : ce qui s'est passé, [couche](../theorie/glossaire/entrees/couche.md) par
+   couche ;
+2. le **rejeu** (`--flux-forcer`) : on réinjecte les activations enregistrées et
+   le calcul repart de là ;
+3. le **transport** (phase 3, `--flux-serveur` / `--ppl-reparti`) : ce qu'un nœud
+   distant reçoit pour continuer le calcul ;
+4. l'**analyse** : les mêmes octets, relus par `tools/profil_flux.py`,
+   `tools/analyse_flux.py` et `tools/diff_flux.py`, disent quels neurones
+   travaillent — c'est la donnée qui permet d'adapter l'a
+… [465 caractères tronqués]
+  ```
+
+- **write** `{"content": "# Le payload `liste-h` (v1) — spécification\n\n> **Ce que ce document est.** La **spécification** du payload `liste-h` : le format qui range un\n> tenseur en **listes d'adresses** (préfixe partagé + queue entropique) et en **valeurs quantifiées**.\n> Il vit dans un [DRVM](../theorie/glo … [5831 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/format-liste-h.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls docs/theorie/glossaire/entrees/ | grep -i \"drvm\\|format\" | head -5; echo \"=== campagne ===\"; grep -cE \"^    bpb [0-9]\" work/listes/nuit-listes-w2048.log; tail -3 work/listes/nuit-listes-w2048.log; date", "description": "Che … [40 caractères tronqués]`
+
+  ```
+drvm.md
+porte-de-format.md
+=== campagne ===
+2
+  libre d=0.05 graine=3
+    pas     1 · bpb 7.8865 · 0 s
+    pas   625 · bpb 3.6174 · 23 s
+lun 23 nov 2026 21:10:25 EST
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/implantation/format-liste-h.md\"); s=p.read_text()\ns=s.replace(\"(../theorie/glossaire/entrees/format-drvm.md)\",\"(../theorie/glossaire/entrees/drvm.md)\")\np.write_text( … [494 caractères tronqués]`
+
+  ```
+ok
+65:| documents de `docs/` | **133** (hors archive et README) | `docs/**/*.md` |
+     · navigation : docs/implantation/format-liste-h.md n'a aucun lien entrant
+  T0 max : 3999 mots (budget 4 000)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-drvm-listes.md\"); s=p.read_text()\ns=s.replace(\"| `encoder_matrice` / `decoder_matrice` ([`codec_listes.py`](../tools/codec_listes.py)) | le tenseur `liste-h` v1 : … [607 caractères tronqués]`
+
+  ```
+ok
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+2
+    pas  1250 · bpb 3.5819 · 46 s
+    pas  1875 · bpb 3.5753 · 69 s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/implantation/format-liste-h.md reports/rapport-drvm-listes.md docs/pilotage/en-cours.md && git commit -m \"DOCS — LA SPÉCIFICATION DU PAYLOAD LISTE-H ENTRE DANS docs/implantation : OCTET-À-OCTET, DÉCODAGE EN CINQ ÉTAPES, … [162 caractères tronqués]`

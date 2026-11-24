@@ -20,6 +20,7 @@
 
 | pièce | ce qu'elle fait |
 |---|---|
+| [`format-liste-h.md`](../docs/implantation/format-liste-h.md) | la **spécification** du payload (octet-à-octet, décodage, règles de l'encodeur) |
 | `encoder_matrice` / `decoder_matrice` ([`codec_listes.py`](../tools/codec_listes.py)) | le tenseur `liste-h` v1 : magie, **version**, axe, mode de valeurs ; hubs (présents dans ≥ 95 % des listes) transmis **une fois** ; queue en écarts triés, **Huffman canonique** (codebook de longueurs compté, Kraft vérifié) ; valeurs int8 (échelle = max/127) ou **ternaires** (1 bit de signe, échelle = moyenne de \|v\|, l'échelle qui minimise l'erreur) ; une échelle f32 par liste |
 | [`drvm_listes.py`](../tools/drvm_listes.py) | écrit un DRVM dont les **trois matrices FFN** sont `quant="liste-h"` (le reste en f32), avec le **même manifeste** que l'export de référence (`manifeste_drvm`) — deux exporteurs, un manifeste |
 | [`drvm_infere.py`](../tools/drvm_infere.py) | décode le payload **avant** de le donner au moteur numpy ; refuse une `quant` qu'il ne connaît pas |
