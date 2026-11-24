@@ -7,14 +7,14 @@
 | Identifiant | `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 07:39 |
-| Durée | 9.3 h |
+| Durée | 9.4 h |
 | Tours | 10 |
-| Messages | 706 |
-| Appels d'outils | 705 |
+| Messages | 710 |
+| Appels d'outils | 709 |
 | Fichiers touchés | 25 |
-| Commandes | 595 |
+| Commandes | 598 |
 | Sous-agents | 0 |
-| Commits | 60 |
+| Commits | 62 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -527,7 +527,7 @@ avec/sans cache sur une génération, et elle est bornée (~20 min sur le 30B).
 
 ### Tour 10 — continue en mode autonome jusqu'à demain 8h
 
-*50 appels d'outils.* Actions notables :
+*54 appels d'outils.* Actions notables :
 
 - create_goal
 - todo_write
@@ -543,7 +543,7 @@ avec/sans cache sur une génération, et elle est bornée (~20 min sur le 30B).
 - bash — Voir la série B (cache RAM)
 - bash — État du job A6.2
 - bash — Corriger le harnais et relancer la série B
-- … et 32 autres
+- … et 35 autres
 
 **Synthèse produite :**
 
@@ -623,7 +623,7 @@ avec/sans cache sur une génération, et elle est bornée (~20 min sur le 30B).
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 555 autres
+- … et 558 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -831,4 +831,6 @@ avec/sans cache sur une génération, et elle est bornée (~20 min sur le 30B).
 - A6.2 — LE CONTRÔLE D'UNE COUCHE : 1,96 Go LUS POUR 1 COUCHE CONTRE 17,3 POUR 48 (1/8,8, PAS 1/48) — LA LECTURE N'EST PAS PROPORTIONNELLE À LA PART, ELLE EST DU 
 - A6.2 — LE CONTRÔLE D'UNE COUCHE : 1,96 Go LUS POUR 1 COUCHE CONTRE 17,3 POUR 48 (1/8,8, PAS 1/48) — LA LECTURE EST DU CHARGEMENT ; L'ÉTAT DÉSIGNE LA NUIT ET LE 
 - NUIT — LE PROGRAMME EST PRÊT (LE PAS À 3 GRAINES AUX DEUX TAILLES, LES 6 000 ET 10 000 PAS), LA TABLE AUTOMATIQUE AUSSI ; A2.6 CLOS ET A6.2 CORRIGÉ AU JOURNAL" 
+- ROADMAP — A6.2 N'EST PLUS « LIBRE » MAIS « MESURÉ » : LES 17,3 GO SONT LE CHARGEMENT, LE FLUX EST LA PROCHAINE PIÈCE" 2>&1 | tail -1
+- ROADMAP — A6.2 N'EST PLUS « LIBRE » MAIS « MESURÉ » : LES 17,3 GO SONT LE CHARGEMENT, LE FLUX EST LA PROCHAINE PIÈCE ; L'EN-TÊTE PASSE À 17 H 05" 2>&1 | tail -1
 

@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-24, 8 h 55 HNE (Inkling 2 Mini : note de veille + 3 expériences ; DeepSeek V4.1 partout, le Pro retiré)**
+**Mis à jour : 2026-11-24, 17 h 05 HNE (A2.6 clos — clusters et décision ; A6.2 mesuré et corrigé — les 17,3 Go sont le chargement ; la nuit du 24-25 est programmée : le pas à 3 graines)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 

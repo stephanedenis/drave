@@ -5,14 +5,14 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**23 commits** · **4 session(s)** · **7 thème(s)**
+**24 commits** · **4 session(s)** · **7 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | distribue | 8 | [distribue.md](distribue.md) |
-| docs | 1 | [docs.md](docs.md) |
+| docs | 2 | [docs.md](docs.md) |
 | memoire | 2 | [memoire.md](memoire.md) |
 | mesures | 2 | [mesures.md](mesures.md) |
 | modele | 5 | [modele.md](modele.md) |
@@ -26,7 +26,7 @@
 | `2abacbb9-10cb-4862-923d-18bf7068bef9` | Optimisation Drave natif par adressage Huffman | 2026-11-24 07:38 | 0.0 h | [rapport](../sessions/2abacbb9-10cb-4862-923d-18bf7068bef9/rapport.md) · [digest](../sessions/2abacbb9-10cb-4862-923d-18bf7068bef9/digest.md) |
 | `a9775987-49a7-4c03-82b1-375e8f0c5e03` | Clôturer les sessions du workspace | 2026-11-22 09:31 | 47.5 h | [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md) |
 | `b241c85d-2496-429c-b70e-fb63308fca7c` | Tu es le sous-agent « | 2026-11-24 08:25 | 0.3 h | [rapport](../sessions/b241c85d-2496-429c-b70e-fb63308fca7c/rapport.md) · [digest](../sessions/b241c85d-2496-429c-b70e-fb63308fca7c/digest.md) |
-| `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` | Optimisation Drave natif par adressage Huffman | 2026-11-24 07:39 | 9.3 h | [rapport](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) · [digest](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md) |
+| `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` | Optimisation Drave natif par adressage Huffman | 2026-11-24 07:39 | 9.4 h | [rapport](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) · [digest](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -55,6 +55,7 @@
 | 16:10 | `622869fc` | ÉTAT — A6.2 ET A5 FUSIONNENT EN UNE PUCE (DIX PUÇES, BUDGET TENU) |
 | 16:42 | `94c4949a` | A6.2 — CORRECTION : LES 17,3 Go SONT LE CHARGEMENT, PAS LES LECTURES D'EXPERTS ; LE LOT (1/8/192), LA LONGUEUR (192/1 024 JETONS), LE CACHE RAM (0/4/16 GO) ET MÊME DRAVE_PRELIRE=0 NE CHANGENT RIEN — LA MESURE D'ACTIVITÉ DEMANDE UN CHARGEMENT EN FLUX, QUI EST LE VRAI BLOCAGE DE LA RÉSIDENCE |
 | 16:49 | `ab814c36` | A6.2 — LE CONTRÔLE D'UNE COUCHE : 1,96 Go LUS POUR 1 COUCHE CONTRE 17,3 POUR 48 (1/8,8, PAS 1/48) — LA LECTURE EST DU CHARGEMENT ; L'ÉTAT DÉSIGNE LA NUIT ET LE FLUX |
+| 16:54 | `f535e30b` | NUIT — LE PROGRAMME EST PRÊT (LE PAS À 3 GRAINES AUX DEUX TAILLES, LES 6 000 ET 10 000 PAS), LA TABLE AUTOMATIQUE AUSSI ; A2.6 CLOS ET A6.2 CORRIGÉ AU JOURNAL |
 
 ## Le récit de la journée (écrit à la main)
 

@@ -11393,3 +11393,39 @@ Created file
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/journal_auto.py >/dev/null 2>&1; python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"journal/2026-11-24/README.md\"); s=p.read_text()\nnote = \"\"\"### A2.6 clos, A6.2 mesuré — et corrigé (15 h → 17 h)\n\n**A2.6 est clo … [2609 caractères tronqués]`
+
+  ```
+ok
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+ok
+  T0 max : 3997 mots (budget 4 000)
+[still running after 60000ms; moved to background job bash-595]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-595", "timeout_ms": 120000, "wait": true}`
+
+  ```
+create mode 100644 tools/table_nuit.py
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c \"✅\" work/portes-1125-05h.log 2>/dev/null; grep \"❌\" work/portes-1125-05h.log 2>/dev/null | awk '{print $1}' | sort -u | tr '\\n' ' '; echo; git status --short | wc -l; pgrep -fa \"bash -c sleep\" | grep -v pgrep | wc … [71 caractères tronqués]`
+
+  ```
+mar 24 nov 2026 16:58:05 EST
+33
+
+2
+3
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/roadmap.md\"); s=p.read_text()\ns=s.replace(\"**A6.2 libre** (MoE 18 Go)\",\"**A6.2 mesuré** (MoE 18 Go : 17,3 Go lus = le **chargement**, pas les experts ; il manque  … [402 caractères tronqués]`
+
+  ```
+ok
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+     git add docs/pilotage/en-cours.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=re.sub(r\"\\*\\*Mis à jour : [^*]+\\*\\*\", \"**Mis à jour : 2026-11-24, 17 h 05 HNE (A2.6 clos — clusters et décision ; A6.2 me … [615 caractères tronqués]`
