@@ -7474,3 +7474,38 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"**Listes** : Huffman **×2,10**, **`liste-h`** (×4,81 ; non-FFN quantifié **3,61 Mo**) ; à **11,3 M** 10 % coûtent **+10, … [807 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 3999 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+[still running after 60000ms; moved to background job bash-385]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-385", "timeout_ms": 120000, "wait": true}`
+
+  ```
+16 files changed, 169 insertions(+), 25 deletions(-)
+ create mode 100644 tools/table_campagne.py
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "sleep 700; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date && bash tools/suivi_campagne.sh work/listes/nuit-listes-w2048.log 45", "description": "Periodic check 2", "timeoutMs": 760000}`
+
+  ```
+[still running after 600000ms; moved to background job bash-386]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-386", "timeout_ms": 180000, "wait": true}`
+
+  ```
+lun 23 nov 2026 21:44:45 EST
+courses : 24/45 · en cours : uniforme d=0.25 graine=1 · 625 pas (bpb 3.6177)
+dernière course : 22 s · reste ≈ 7 min (si les suivantes coûtent pareil)
+processus : vivant (1)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/suivi_campagne.sh\"); s=p.read_text()\ns=s.replace('''duree=$(grep -oE \"· [0-9]+ s$\" \"$LOG\" | tail -1 | tr -dc '0-9')''',\n'''# La durée moyenne se lit sur le PROCESSUS (e … [1069 caractères tronqués]`

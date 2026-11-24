@@ -7,14 +7,14 @@
 | Identifiant | `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-23 13:17 |
-| Durée | 8.2 h |
+| Durée | 8.5 h |
 | Tours | 5 |
-| Messages | 436 |
-| Appels d'outils | 446 |
+| Messages | 440 |
+| Appels d'outils | 450 |
 | Fichiers touchés | 18 |
-| Commandes | 385 |
+| Commandes | 387 |
 | Sous-agents | 0 |
-| Commits | 27 |
+| Commits | 28 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -271,7 +271,7 @@ Suivi : `tail -f work/listes/natif-6000.log`. Ensuite : `bash tools/nuit-listes.
 
 ### Tour 5 — c'est trop tranquille, fais un suivi périodique pour t'assurer que les tâches avancent
 
-*28 appels d'outils.* Actions notables :
+*32 appels d'outils.* Actions notables :
 
 - bash — Poll the 6000-step campaign
 - bash — Read the 6000-step results
@@ -287,7 +287,7 @@ Suivi : `tail -f work/listes/natif-6000.log`. Ensuite : `bash tools/nuit-listes.
 - bash — Launch the W=2048 bench curve
 - bash — Check implantation docs style
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/format-liste-h.md`
-- … et 11 autres
+- … et 13 autres
 
 **Synthèse produite :**
 
@@ -360,7 +360,7 @@ Suivi : `tail -f work/listes/natif-6000.log`. Ensuite : `bash tools/nuit-listes.
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 345 autres
+- … et 347 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -534,4 +534,5 @@ Suivi : `tail -f work/listes/natif-6000.log`. Ensuite : `bash tools/nuit-listes.
 - OUTILS — LE SUIVI DE CAMPAGNE EN UNE LIGNE : COURSES TERMINÉES SUR LE TOTAL, COURSE EN COURS ET SON PAS, ESTIMATION DE FIN, ET CODE 1 SUR OOM/TRACEBACK/PROCESSU
 - OUTILS — LA TABLE DE CAMPAGNE EN MARKDOWN (BPB, ÉCART-TYPE, COÛT DES ADRESSES, GAIN DU PRÉFIXE PAR DENSITÉ) ; LE GAIN D'ADRESSES EST −41,8 % À 5 %, −39,4 % À 10
 - OUTILS — LA TABLE DE CAMPAGNE EN MARKDOWN (BPB, ÉCART-TYPE, COÛT DES ADRESSES, GAIN DU PRÉFIXE PAR DENSITÉ) ; LE GAIN D'ADRESSES EST −41,8 % À 5 %, −39,4 % À 10
+- OUTILS — LE SUIVI DE CAMPAGNE ESTIME LA FIN SUR LA DURÉE MOYENNE DU PROCESSUS (ET NON SUR LE DERNIER PAS IMPRIMÉ, QUI VAUT 0 AU DÉBUT D'UNE COURSE)" 2>&1 | tail
 
