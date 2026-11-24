@@ -11467,3 +11467,45 @@ budget : inchangé (les 2 violations `docs/README` et `roadmap` sont préexistan
 précoce (N3.3) attend un modèle bouclé qui vaille la peine d'être écourté. Détail complet, coûts et
 falsifications dans `reports/rapport-inkling-2-mini.md`.
 
+### 🤖 Assistant
+
+⏵ Je vérifie les chiffres et les outils cités, puis je corrige la date de la note.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%Y-%m-%d %H:%M'; echo \"=== flags trainer\"; grep -nE \"recurrence-max|partage|enseignant|alpha-distill|elagage\" tools/entrainer_moteur.py | head -10; echo \"=== 82.9/88\"; grep -n \"82,9\\|88,0\\|88,4\" reports/rapport-model … [761 caractères tronqués]`
+
+  ```
+2026-11-24 08:51
+=== flags trainer
+16:intérêt, et c'est ce que la mesure doit départager.
+218:        partages = noms_par_tenseur.get(id(mod.weight), [])
+219:        if len(partages) > 1:
+247:    tête remplace ce tenseur par une valeur *calculée* et **casse le partage** : la table
+267:        partages = noms_par_tenseur.get(id(mod.weight), [])
+268:        if len(partages) > 1 and not sans_exclusion:
+269:            autres = [x for x in partages if not x.startswith(nom + ".") and x != nom + ".weight"]
+305:              f"(sinon le partage casse et le fichier sauvé n'est plus le modèle entraîné) :")
+361:    partage des poids), elle a coûté deux jours, et `--elagage` la reproduisait : élaguer un
+749:    p.add_argument("--recurrence-max", type=int, default=0,
+=== 82.9/88
+316:| 8 | lecture | 51,2 (87,8) | 77,9 (88,1) | 86,7 (88,2) | 88,0 (88,2) |
+317:| **16** | **COPIE** | 53,1 (87,5) | **70,0** (87,8) | 85,8 (87,9) | 88,0 (88,0) |
+318:| 16 | lecture | 53,7 (87,8) | 77,7 (88,0) | 86,9 (87,9) | 88,1 (88,0) |
+319:| **23** | **COPIE** | 60,4 (87,7) | **49,3** (88,1) | 85,9 (88,0) | 88,1 (88,2) |
+=== drvm
+1:# Moteur — le FFN natif entre dans DRVM en listes (fichier ÷ 4,05) ; le Rust refuse 
+… [2259 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 20 python3 tools/analyse_octets_par_jeton.py ~/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf --experts-par-jeton 8 --tous 2>&1 | tail -8", "description": "Rerun 1s weight-read accounting"}`
+
+  ```
+couche  40 :   0.340 ·   0.000
+    couche  41 :   0.392 ·   0.000
+    couche  42 :   0.392 ·   0.000
+    couche  43 :   0.392 ·   0.000
+    couche  44 :   0.392 ·   0.000
+    couche  45 :   0.392 ·   0.000
+    couche  46 :   0.392 ·   0.000
+    couche  47 :   0.392 ·   0.000
+  ```
+

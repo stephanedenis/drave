@@ -8761,3 +8761,21 @@ processus : AUCUN
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-campagne-w2048.md\"); s=p.read_text()\ns=s.replace(\"**Un confondant de recette** : les deux petits points suivent la recette du **banc** (`seq` 192,\\nlot 16, `lr`  … [2621 caractères tronqués]`
+
+  ```
+ok
+ok
+  T0 max : 4005 mots (budget 4 000)
+     · compteurs : en-cours.md dit 1181 JSON, le disque en a 1182
+[still running after 60000ms; moved to background job bash-450]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-450", "timeout_ms": 120000, "wait": true}`
+
+  ```
+create mode 100644 reports/listes-diag-recette.json
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"la parcimonie aide ou nuit **selon la recette** (−0,75 en 192/16/1e-3, +0,30 en 256/32/5e-4 au même modèle)\",\"la p … [689 caractères tronqués]`

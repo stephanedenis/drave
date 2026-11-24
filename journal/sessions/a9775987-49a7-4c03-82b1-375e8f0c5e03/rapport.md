@@ -7,12 +7,12 @@
 | Identifiant | `a9775987-49a7-4c03-82b1-375e8f0c5e03` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:31 |
-| Durée | 47.3 h |
+| Durée | 47.4 h |
 | Tours | 23 |
-| Messages | 395 |
-| Appels d'outils | 438 |
+| Messages | 397 |
+| Appels d'outils | 441 |
 | Fichiers touchés | 26 |
-| Commandes | 345 |
+| Commandes | 348 |
 | Sous-agents | 1 |
 | Commits | 9 |
 | Compactages de contexte | 1 |
@@ -1195,14 +1195,17 @@ Il est **19 h 08** : on est encore en **remisée** jusqu'à **19 h 30**. Le sous
 
 ### Tour 23 — Agent b241c85d-2496-429c-b70e-fb63308fca7c sent a message:  Résultat — note de veille Inkling 2 Mini → Drave.  FICHIER C … [3366 caractères tronqués]
 
-*2 appels d'outils.* Actions notables :
+*5 appels d'outils.* Actions notables :
 
 - read
 - bash — Verify Inkling note claims and status
+- bash — Verify note claims against tools and reports
+- bash — Rerun 1s weight-read accounting
+- bash — Verify flags and remaining numbers
 
 **Synthèse produite :**
 
-⏵ Le sous-agent a rendu sa note. Je la lis, je vérifie les chiffres/clés, puis je l'intègre à l'état.
+⏵ Vérification des flags et des chiffres restants (82.9, 354.88, 18/36, total Go).
 
 ## 3. Travail accompli
 
@@ -1283,7 +1286,7 @@ Il est **19 h 08** : on est encore en **remisée** jusqu'à **19 h 30**. Le sous
 - **T1** Inspect en-cours format without long session
 - **T1** Read results protocol
 - **T1** Read continuity intro and filing rules
-- … et 305 autres
+- … et 308 autres
 
 ## 4. Mesures et résultats marquants
 

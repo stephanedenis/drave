@@ -9,12 +9,12 @@
 | Début | 2026-11-24 07:39 |
 | Durée | 1.2 h |
 | Tours | 8 |
-| Messages | 521 |
-| Appels d'outils | 527 |
+| Messages | 523 |
+| Appels d'outils | 529 |
 | Fichiers touchés | 20 |
-| Commandes | 450 |
+| Commandes | 451 |
 | Sous-agents | 0 |
-| Commits | 38 |
+| Commits | 39 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -384,7 +384,7 @@ Mardi 24/11, **7 h 40**. La fenêtre GPU est encore ouverte (jusqu'à 11 h 30) :
 
 ### Tour 8 — continue "Ce qui tourne, et après", il reste un GPU des des coeurs de libres
 
-*40 appels d'outils.* Actions notables :
+*42 appels d'outils.* Actions notables :
 
 - bash — Lancer le diagnostic sur le GPU 1
 - bash — Corriger top_k et relancer le diagnostic
@@ -400,7 +400,7 @@ Mardi 24/11, **7 h 40**. La fenêtre GPU est encore ouverte (jusqu'à 11 h 30) :
 - bash — Voir le panic Rust
 - bash — Parité sur un texte UTF-8 propre
 - bash — Mettre la porte à jour (parité + refus d'une quant inconnue)
-- … et 23 autres
+- … et 24 autres
 
 **Synthèse produite :**
 
@@ -475,7 +475,7 @@ Mardi 24/11, **7 h 40**. La fenêtre GPU est encore ouverte (jusqu'à 11 h 30) :
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 410 autres
+- … et 411 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -661,4 +661,5 @@ Mardi 24/11, **7 h 40**. La fenêtre GPU est encore ouverte (jusqu'à 11 h 30) :
 - CAMPAGNE — LE 34 M TRANCHE (DENSE 2,0924, MASQUÉ 2,2207 : +0,128, LA PARCIMONIE PERD AU-DESSUS DE ~11 M) ; LA LOCALISATION MONTRE QUE L'ENTRÉE DU FFN PORTE L'EF
 - ÉTAT — L'EN-TÊTE PASSE AU 24/11 : DÉCODEUR RUST, LE 34 M TRANCHE À ~11 M, LA LOCALISATION DIT QUE L'ENTRÉE DU FFN PORTE L'EFFET" 2>&1 | tail -1
 - CORRECTION — LE BASCULEMENT N'EST PAS LA TAILLE, C'EST LA RECETTE : LE MÊME MODÈLE DE 2,76 M DONNE −0,754 (192/16/1e-3) ET +0,304 (256/32/5e-4), SOIT 1,06 BPB D
+- ÉTAT — LA PUCE RESPECTE LE BUDGET (3 999 MOTS) ET LE COMPTEUR DES JSON EST À JOUR" 2>&1 | tail -1
 
