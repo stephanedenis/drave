@@ -2285,5 +2285,24 @@
    }
   },
   "lecture": "controle negatif 0,345 (le banc discrimine) ; la perte de sortie (-1,9 a -3,0 points de mots valides) est plus petite que la perte d'entree (+10,8 % de bpb)"
+ },
+ "densites": {
+  "dense_reference": 2.1137,
+  "points": {
+   "0.05": {
+    "uniforme": 2.5172,
+    "hubs": 2.4245
+   },
+   "0.10": {
+    "uniforme": 2.3963,
+    "hubs": 2.3409
+   },
+   "0.25": {
+    "uniforme": 2.29,
+    "hubs": 2.2195
+   }
+  },
+  "lecture": "le prefixe gagne aux trois densites (-0,055 a -0,093) ; le cout de la parcimonie decroit : +14,7 % a 5 %, +10,8 % a 10 %, +5,0 % a 25 %",
+  "source": "reports/listes-natif-densites.json"
  }
 }

@@ -67,6 +67,21 @@ format est donc **étroite et réelle** : la compression forte (≤ ~10 Mo pour 
 compression modérée. Pour le format lui-même, **int8 est le bon choix** (2,3186 à 9,40 Mo) :
 int4 gagne 5 % de taille et perd 0,023 bpb — le support domine déjà.
 
+## 2 bis. La courbe de densité (5 %, 10 %, 25 %)
+
+Trois densités, une graine, mêmes fenêtres, 3 000 pas ; le dense (`libre`) vaut **2,1137** :
+
+| densité | masque aléatoire | **préfixe imposé** | hub − aléatoire | hub vs dense |
+|---|---:|---:|---:|---:|
+| **5 %** | 2,5172 | **2,4245** | **−0,0927** | +0,3108 (+14,7 %) |
+| **10 %** | 2,3963 | **2,3409** | **−0,0554** | +0,2272 (+10,8 %) |
+| **25 %** | 2,2900 | **2,2195** | **−0,0705** | +0,1058 (+5,0 %) |
+
+**Le préfixe gagne aux trois densités** (−0,055 à −0,093 bpb) et **son avance ne se referme pas**
+au quart de densité. Le coût de la parcimonie, lui, décroît régulièrement : +14,7 % à 5 %,
++10,8 % à 10 %, **+5,0 % à 25 %**. À 25 %, le listé entraîné (≈ 11,4 Mo) échange +0,115 bpb
+contre 12 % de taille face au dense int4 (12,90 Mo) — la niche se resserre mais ne disparaît pas.
+
 ## 2 ter. Le miroir : ce que la sortie dit (règle 6)
 
 Le bpb est une mesure d'**entrée**. Le banc de génération (20 prompts fixes, 64 octets, trois

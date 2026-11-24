@@ -6926,3 +6926,109 @@ lun 23 nov 2026 19:05:39 EST
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/en-cours.md reports/INDEX.md && git commit -m \"ÉTAT — COMPTEURS APRÈS LA FICHE D'ALERTE ET LES TROIS BANCS DE GÉNÉRATION (848 FICHES, 1168 JSON)\" 2>&1 | tail -2; grep -E \"^  (uniforme|hubs) d=\" work/listes/d … [75 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-357]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-357", "timeout_ms": 120000, "wait": true}`
+
+  ```
+[s/v7 c4c19748] ÉTAT — COMPTEURS APRÈS LA FICHE D'ALERTE ET LES TROIS BANCS DE GÉNÉRATION (848 FICHES, 1168 JSON)
+ 9 files changed, 88 insertions(+), 16 deletions(-)
+  uniforme d=0.05 graine=1
+  uniforme d=0.25 graine=1
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short | head -3; for g in etat tableaux codec-listes drvm-listes; do bash tools/porte-$g.sh >/tmp/g-$g 2>&1 && echo \"  $g ✅\" || echo \"  $g ❌\"; done; python3 tools/taille_documents.py 2>&1 | grep -E \"T0 max|violation … [88 caractères tronqués]`
+
+  ```
+etat ✅
+  tableaux ✅
+  codec-listes ✅
+  drvm-listes ✅
+  T0 max : 3999 mots (budget 4 000)
+
+  avertissements :
+     · 70 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+--
+lun 23 nov 2026 19:09:15 EST
+  ```
+
+- **bash** `{"command": "sleep 600; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E \"^  (uniforme|hubs) d=|^    bpb [0-9]\" work/listes/densites.log | tail -8; date", "description": "Wait for the density curve", "timeoutMs": 660000}`
+
+  ```
+[still running after 600000ms; moved to background job bash-359]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-359", "timeout_ms": 120000, "wait": true}`
+
+  ```
+uniforme d=0.05 graine=1
+    bpb 2.5172 · hubs 0 · hub_bitmap 2304.0 · huffman 1280.6 bits/liste
+  uniforme d=0.25 graine=1
+    bpb 2.2900 · hubs 0 · hub_bitmap 2304.0 · huffman 6444.4 bits/liste
+  hubs d=0.05 graine=1
+    bpb 2.4245 · hubs 696 · hub_bitmap 2248.1 · huffman 1084.7 bits/liste
+  hubs d=0.25 graine=1
+lun 23 nov 2026 19:19:37 EST
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-359 (bash: sleep 600; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E "^  (uniforme|hubs) d=|^    bpb [0-9]" work/listes/densites.log | tail -8; date) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "sleep 420; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E \"^  (uniforme|hubs) d=|^    bpb [0-9]\" work/listes/densites.log | tail -3; ls -la reports/listes-natif-densites.json 2>/dev/null; date", "description": "Wait for the last density point", "timeoutMs": 480000}`
+
+  ```
+bpb 2.4245 · hubs 696 · hub_bitmap 2248.1 · huffman 1084.7 bits/liste
+  hubs d=0.25 graine=1
+    bpb 2.2195 · hubs 3456 · hub_bitmap 2026.3 · huffman 6098.3 bits/liste
+-rw-r--r--. 1 stephane stephane 28700 23 nov 19:26 reports/listes-natif-densites.json
+lun 23 nov 2026 19:27:47 EST
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport json, pathlib\nd=json.load(open('reports/listes-natif-densites.json'))\nres={}\nfor r in d['runs']:\n    f=r['codecs']['ffn_total']; b=f['bits_par_liste']\n    res.setdefault(r['densite'],{})[r[ … [2809 caractères tronqués]`
+
+  ```
+{
+ "0.05": {
+  "uniforme": {
+   "bpb": 2.5172,
+   "hubs": 0,
+   "gapE": 660.76,
+   "hubE": 660.77
+  },
+  "hubs": {
+   "bpb": 2.42448,
+   "hubs": 696,
+   "gapE": 654.07,
+   "hubE": 384.66
+  }
+ },
+ "0.25": {
+  "uniforme": {
+   "bpb": 2.29001,
+   "hubs": 0,
+   "gapE": 1890.93,
+   "hubE": 1890.93
+  },
+  "hubs": {
+   "bpb": 2.21949,
+   "hubs": 3456,
+   "gapE": 1888.18,
+   "hubE": 1209.86
+  }
+ }
+}
+ok
+ok
+  T0 max : 4011 mots (budget 4 000)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\", et à 5 % comme à 25 %\",\"\")\ns=s.replace(\"en sortie **0,952** contre **0,971** (aléatoire **0,345**)\",\"en sortie  … [808 caractères tronqués]`
