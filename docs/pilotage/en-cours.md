@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-23, 18 h 55 HNE (DeepSeek : V4.1 `deepseek-flash` partout, le Pro retiré des configs ; 20 tests)**
+**Mis à jour : 2026-11-24, 8 h 40 HNE (moteur : décodeur Rust de `liste-h`, même PPL que numpy ; natif : le 34 M tranche, la parcimonie perd au-dessus de ~11 M ; localisation : l'entrée du FFN porte l'effet)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 
@@ -61,7 +61,7 @@
 |---|---|---|
 | portes | **93** (dont `porte-drvm-listes` le 23/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **849** / **1181** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **850** / **1181** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **133** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **240** / **15** (14 terminés, 1 ouvert) | `python3 tools/audit_sessions.py` |

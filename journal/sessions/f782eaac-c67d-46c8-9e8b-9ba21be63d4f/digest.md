@@ -8703,3 +8703,33 @@ greedy       mots_valides=0.994 distinct_2=0.600 repetition=4 echo=0.13 octets/s
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-campagne-w2048.md\"); s=p.read_text()\ns=s.replace(\"## 7. Prochaine action\",\n\"\"\"## 6 bis. La localisation : c'est l'ENTRÉE du FFN qui porte l'effet (et masquer … [1680 caractères tronqués]`
+
+  ```
+ok
+     · compteurs : en-cours.md dit 849 fichiers, le disque en a 850
+  T0 max : 3981 mots (budget 4 000)
+[still running after 60000ms; moved to background job bash-446]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-446", "timeout_ms": 120000, "wait": true}`
+
+  ```
+create mode 100644 reports/listes-capacite-34m.json
+ create mode 100644 reports/listes-diag-localisation.json
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls reports/*.md | wc -l; python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=re.sub(r\"\\| fichiers / JSON de résultats \\| \\*\\*[0-9]+\\*\\* / \\*\\*[0-9]+\\*\\* \\|\",\"| fichie … [335 caractères tronqués]`
+
+  ```
+850
+ok
+     · fraîcheur : en-cours.md dit 2026-11-23, le dernier commit date du 2026-11-24
+mar 24 nov 2026 08:40:38 EST
+courses : 1/2 · en cours : uniforme d=0.1 graine=1 · 625 pas (bpb 3.6694)
+durée moyenne : 229 s · reste ≈ 3 min
+processus : vivant (2)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\nimport re\ns=re.sub(r\"\\*\\*Mis à jour : [^*]+\\*\\*\", \"**Mis à jour : 2026-11-24, 8 h 40 HNE (moteur : décodeur Rust de `liste-h`, … [602 caractères tronqués]`

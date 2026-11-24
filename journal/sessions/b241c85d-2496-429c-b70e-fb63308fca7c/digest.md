@@ -1651,3 +1651,260 @@ Updated file
 ## 5. Sources: 29
   ```
 
+- **write** `{"content": "# Inkling 2 Mini (Thinking Machines, 20/11/2026) — la boucle, la précision native, et ce que Drave peut en tirer\n\n> **Note de veille, pas un résultat.** Aucun chiffre de qualité n'est nouveau ici ; la seule mesure\n> faite ce matin est une **comptabilité** de lectures de poids (§ 2.2) … [23576 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md</path>
+<type>file</type>
+<content>
+Updated file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && wc -l reports/rapport-inkling-2-mini.md && awk '/^## /{if(s)print s\": \"NR-a; s=$0; a=NR} END{print s\": \"NR-a}' reports/rapport-inkling-2-mini.md", "description": "Recompter les lignes"}`
+
+  ```
+302 reports/rapport-inkling-2-mini.md
+## 1. Ce que dit l'article: 60
+## 2. Ce qui résonne avec Drave: 123
+## 3. Ce qui ne s'applique pas / les risques: 36
+## 4. Recommandation — trois expériences, dans cet ordre: 43
+## 5. Sources: 28
+  ```
+
+- **write** `{"content": "# Inkling 2 Mini (Thinking Machines, 20/11/2026) — la boucle, la précision native, et ce que Drave peut en tirer\n\n> **Note de veille, pas un résultat.** Aucun chiffre de qualité n'est nouveau ici ; la seule mesure\n> faite ce matin est une **comptabilité** de lectures de poids (§ 2.2) … [22897 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md</path>
+<type>file</type>
+<content>
+Updated file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && wc -l reports/rapport-inkling-2-mini.md", "description": "Compter les lignes finales"}`
+
+  ```
+295 reports/rapport-inkling-2-mini.md
+  ```
+
+- **write** `{"content": "# Inkling 2 Mini (Thinking Machines, 20/11/2026) — la boucle, la précision native, et ce que Drave peut en tirer\n\n> **Note de veille, pas un résultat.** Aucun chiffre de qualité n'est nouveau ici ; la seule mesure\n> faite ce matin est une **comptabilité** de lectures de poids (§ 2.2) … [22526 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md</path>
+<type>file</type>
+<content>
+Updated file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && wc -l reports/rapport-inkling-2-mini.md && grep -n \"^#\\|^###\" reports/rapport-inkling-2-mini.md", "description": "Repérer les sections"}`
+
+  ```
+291 reports/rapport-inkling-2-mini.md
+1:# Inkling 2 Mini (Thinking Machines, 20/11/2026) — la boucle, la précision native, et ce que Drave peut en tirer
+12:## 1. Ce que dit l'article
+14:### 1.1 Le dispositif
+28:### 1.2 Les claims, et ce qu'ils valent
+67:## 2. Ce qui résonne avec Drave
+69:### 2.1 Boucler le milieu avec une porte à zéro — la réponse à notre falaise · **N, B13**
+93:### 2.2 Une boucle n'est pas de l'activité — il faut la compter et la tracer · **A2.6, A4**
+122:### 2.3 Entraîner dans le format déployé — NVFP4 chez eux, `liste-h` chez nous · **A5, N**
+142:### 2.4 Élaguer puis guérir par distillation — l'ingrédient manquant est le professeur · **A6, N2**
+162:### 2.5 La boucle achète du sériel, pas des faits — le banc transitif existe déjà · **B13, N**
+175:### 2.6 La variante à passes variables = notre sortie précoce · **N3.3, B13**
+185:## 3. Ce qui ne s'applique pas / les risques
+220:## 4. Recommandation — trois expériences, dans cet ordre
+222:### 4.1 Comptabilité et trace des passes — **A2.6, A4** (le moins cher, et il conditionne le reste)
+234:### 4.2 Boucle du milieu + porte à zéro — **N, B13** (le cœur du transfert)
+246:### 4.3 Transitif natif 1 vs 3 passes — **B13, N
+… [43 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "limit": 12}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md</path>
+<type>file</type>
+<content>
+1: # Inkling 2 Mini (Thinking Machines, 20/11/2026) — la boucle, la précision native, et ce que Drave peut en tirer
+2: 
+3: > **Note de veille, pas un résultat.** Aucun chiffre de qualité n'est nouveau ici ; la seule mesure
+4: > faite ce matin est une **comptabilité** de lectures de poids (§ 2.2), rejouable en une seconde.
+5: > **Lignes de roadmap** : **N** (le natif) et **B13** (le moteur de pensée) d'abord ; **A2.6/A4**,
+6: > **A5/A6** et **N2** ensuite. **Date** : 2026-11-24.
+7: > **Source** : [Introducing Inkling 2 Mini](https://thinkingmachines.ai/news/inkling-2-mini/).
+8: > **Ce qui pourrait rendre cette note fausse** : l'article est un **communiqué**, pas un rapport ;
+9: > ses chiffres sont auto-déclarés, ses harnais varient d'un modèle à l'autre (il le dit), et aucune
+10: > de ses expériences n'est reproduite ici. Les chiffres de Drave cités sont dans les fiches liées.
+11: 
+12: ## 1. Ce que dit l'article
+
+(Showing lines 1-12 of 291. Use offset=13 to continue.)
+</content>
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "old_string": "> **Note de veille, pas un résultat.** Aucun chiffre de qualité n'est nouveau ici ; la seule mesure\n> faite ce matin est une **comptabilité** de lectures de poids (§ 2.2), rejouable en  … [1229 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md has been updated successfully.
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "offset": 26, "limit": 42}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md</path>
+<type>file</type>
+<content>
+26: 
+27: ### 1.2 Les claims, et ce qu'ils valent
+28: 
+29: - **« Boucler le milieu achète du calcul sériel »** — gain équivalent-calcul **1,51–1,91×** pour le
+30:   milieu contre **1,24–1,36×** pour la fin, **27/28** évaluations ; le non-bouclé coûte **7,5 %**
+31:   d'entraînement en moins mais **140 %** d'inférence en plus pour la même perte sur 512 k. Le choix
+32:   du milieu recoupe Drave : *« le sens est au milieu, la langue à la fin »* (couche 18/36, dernière
+33:   effondrée à 0,09 ; [fiche](rapport-pensee-sans-verbaliser.md), mesure 80).
+34: - **« Une boucle n'ajoute pas de faits »** — l'article le dit : AA-Omniscience, SimpleQA, SimpleVQA,
+35:   WorldVQA sont **invariants** au nombre de passes ; seuls multi-hop, long contexte et agentique
+36:   simple progressent. C'est la limite la plus utile pour Drave (§ 3).
+37: - **« Le no-CoT progresse »** — horizon sans CoT **16 s → 37 s** à 3 passes ; au-delà, plateau
+38:   (5 passes : 42 s ; 10 : 40 s) ; N-Hop s'améliore jusqu'à **10** passes alors que le modèle n'a été
+39:   entraîné qu'à **5**. *Pas d'accuracy N
+… [2339 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "new_string": "- **« Plus rapide », « laptop », « meilleur que tous les modèles ouverts < 100 B »** — le graphe de\n  vitesse est un **plafond théorique** à **614 Go/s**, poids **BF16**, lot 1, boucles … [1066 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md has been updated successfully.
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "limit": 56, "offset": 66}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md</path>
+<type>file</type>
+<content>
+66: ### 2.1 Boucler le milieu avec une porte à zéro — la réponse à notre falaise · **N, B13**
+67: 
+68: Drave a déjà mesuré la boucle et le résultat est une **falaise** : un bloc partagé entraîné sans
+69: récurrence donne un contenu de **82,9 / 84,2 / 86,7** (t = 1/2/4, erreur relative, plus bas est
+70: mieux) ; avec `--recurrence-max 2` l'itération devient **plate** (88,0 / 87,9 / 88,3) mais **le t = 1
+71: perd ≈ 5–6 points** — « précis ou itérable », il n'y a pas de milieu ([§ 16–18](rapport-modele-drave.md)) ;
+72: le cycle entraîné par LoRA sur Qwen2.5-0.5B fait 18,40 → 52,24 en 4 pas contre 18,40 à une passe
+73: ([fiche](rapport-cycle-entraine.md)). Inkling change **quatre** choses : (a) on ne boucle que le
+74: **milieu**, (b) prélude et bloc final restent à une passe, (c) les poids sont partagés **dans le
+75: milieu seulement**, (d) une **porte** injecte le message du passage précédent et **bloque à zéro à
+76: l'init** — le message est nul au départ, donc le pas 2 ne voit rien du pas 1, et le gain monte
+77: pendant l'entraînement. Drave a testé (c) **seul**
+… [3626 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "new_string": "Drave a déjà mesuré la boucle et le résultat est une **falaise** : un bloc partagé entraîné sans\nrécurrence donne un contenu de **82,9 / 84,2 / 86,7** (t = 1/2/4, erreur relative, plus  … [1649 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "new_string": "Deux lectures : (i) la **position ne change presque pas le coût** (3,731 vs 3,759), donc une\ndifférence de qualité n'est pas un artefact de coût ; (ii) le 30B bouclé lirait **20,1 %** d … [587 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md has been updated successfully.
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "limit": 66, "offset": 114}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md</path>
+<type>file</type>
+<content>
+114: 
+115: ### 2.3 Entraîner dans le format déployé — NVFP4 chez eux, `liste-h` chez nous · **A5, N**
+116: 
+117: Les poids n'existent jamais dans une autre précision : pas de perte de conversion, et les 4 dernières
+118: couches en 8 bits (précision **par profondeur**). Drave a mesuré le même principe au niveau des
+119: listes : compresser **après coup** coûte **+0,6735 bpb (+18,6 %)** à 575 k, alors que la même
+120: parcimonie **imposée à l'entraînement** coûte **+0,0054 bpb (+0,15 %)** et le fichier tombe à
+121: **0,618 Mo (÷3,72)** ([fiche](rapport-drvm-listes.md)). À 11,3 M, `liste-h` est **sans perte
+122: mesurable** et le fichier passe de **45,20 à 9,40 Mo (×4,81)** ; mais **10 % de FFN coûtent +0,2272
+123: bpb (+10,8 %)** et le dense 4 bits reprend la main au-dessus de **~11 Mo**
+124: ([fiche](rapport-natif-listes-12m.md)). Le claim transférable est **la boucle d'entraînement, pas le
+125: nombre de bits** : « 4 bits natif » ≠ « 4 bits gratuits ».
+126: 
+127: **Expérience.** **Fausse quantification 4 bits par groupe** (QAT, STE) dans
+128: [`tools/entrainer_
+… [4286 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "new_string": "Les poids n'existent jamais dans une autre précision : pas de perte de conversion, et les 4 dernières\ncouches en 8 bits (précision **par profondeur**). Drave a mesuré le même principe a … [1401 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "new_string": "mesuré que prune → réentraînement est le **pire** des trois supports à 11,3 M (+0,2439 bpb contre\n+0,2272 pour le préfixe imposé, +0,2826 pour le masque aléatoire) — mais **sans profess … [688 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "new_string": "**Coût** : ≈ 3 min/bras à 575 k, ≈ 8 min à 11 M. **Falsification** : si le professeur ne change pas\nla pente, « guérir » est un mot pour « réentraîner ».", "old_string": "**Coût** : ≈ 3 … [249 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "new_string": "Le trou de l'article est aussi le nôtre : multi-hop et long contexte montent, les faits en livre fermé\nne bougent pas — et le goulot du natif Drave est **données/connaissances + composi … [1783 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "new_string": "Le gain sature après **3** passes et 10 passes ne s'effondrent pas (entraîné à ≤ 5). Drave a déjà la\ndécision au **jeton** : la sortie précoce gagne **24,05 %** de temps pour **−1,61**  … [1051 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && wc -l reports/rapport-inkling-2-mini.md && grep -n \"^## \" reports/rapport-inkling-2-mini.md", "description": "Compter après trims"}`
+
+  ```
+282 reports/rapport-inkling-2-mini.md
+11:## 1. Ce que dit l'article
+64:## 2. Ce qui résonne avec Drave
+176:## 3. Ce qui ne s'applique pas / les risques
+211:## 4. Recommandation — trois expériences, dans cet ordre
+254:## 5. Sources
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "offset": 254}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md</path>
+<type>file</type>
+<content>
+254: ## 5. Sources
+255: 
+256: - **L'article** : [Introducing Inkling 2 Mini](https://thinkingmachines.ai/news/inkling-2-mini/),
+257:   Thinking Machines Lab, 20/11/2026 ; poids
+258:   [Inkling-2-Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini) et
+259:   [TML-d24-varloop-research](https://huggingface.co/thinkingmachines/TML-d24-varloop-research) ;
+260:   [model card](https://thinkingmachines.ai/model-card/inkling-2-mini/).
+261: - **Docs lues** : [`AGENTS.md`](../AGENTS.md) · [`docs/theorie/vision.md`](../docs/theorie/vision.md) ·
+262:   [`docs/pilotage/roadmap.md`](../docs/pilotage/roadmap.md) ·
+263:   [`docs/methode/ressources.md`](../docs/methode/ressources.md) ·
+264:   [`docs/theorie/modele-natif.md`](../docs/theorie/modele-natif.md) ·
+265:   [`docs/pilotage/en-cours.md`](../docs/pilotage/en-cours.md) (lecture seule).
+266: - **Fiches** : [`rapport-modele-drave.md`](rapport-modele-drave.md) (§ 16–18) ·
+267:   [`rapport-cycle-entraine.md`](rapport-cycle-entraine.md) ·
+268:   [`rapport-c2-recurrence.md`](rapport-c2-recurrence.md) ·
+269:   [`rapport-
+… [1043 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "new_string": "## 5. Sources\n\n- **L'article** : [Introducing Inkling 2 Mini](https://thinkingmachines.ai/news/inkling-2-mini/), Thinking Machines Lab, 20/11/2026 ; poids [Inkling-2-Mini](https://hugg … [3683 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md has been updated successfully.
+  ```
+

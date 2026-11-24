@@ -7,12 +7,12 @@
 | Identifiant | `b241c85d-2496-429c-b70e-fb63308fca7c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 08:25 |
-| Durée | 0.2 h |
+| Durée | 0.3 h |
 | Tours | 1 |
-| Messages | 54 |
-| Appels d'outils | 66 |
+| Messages | 89 |
+| Appels d'outils | 102 |
 | Fichiers touchés | 1 |
-| Commandes | 49 |
+| Commandes | 56 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Tu es le sous-agent « Inkling 2 Mini → Drave ». Mission : étudier https://thinkingmachines.ai/news/inkling-2-mini/ (Thin … [3784 caractères tronqués]
 
-*66 appels d'outils.* Actions notables :
+*102 appels d'outils.* Actions notables :
 
 - bash — Vérifier article et branche
 - bash — Lister racine et reports
@@ -41,7 +41,7 @@
 - bash — Lire en-têtes cycle_entraine et iterer_bloc
 - bash — Lire fiches récurrence et cycle
 - bash — Lire pensées silencieuse et troisième passe
-- … et 41 autres
+- … et 66 autres
 
 **Synthèse produite :**
 
@@ -53,7 +53,7 @@
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md` | 4 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md` | 5 | 17 |
 
 ### Commandes exécutées (échantillon)
 
@@ -97,7 +97,7 @@
 - **T1** Chercher banc de raisonnement natif
 - **T1** Lister outils raisonnement
 - **T1** Lire corpus raisonnement
-- … et 9 autres
+- … et 16 autres
 
 ## 4. Mesures et résultats marquants
 
