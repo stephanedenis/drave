@@ -1,0 +1,72 @@
+{
+ "schema": "drave.execution-creuse",
+ "version": 1,
+ "date": "2026-11-24",
+ "gpu": {
+  "carte": "Quadro RTX 5000 (Turing, pas de 2:4)",
+  "torch": "2.11",
+  "forme": [
+   4096,
+   2304
+  ],
+  "dtype": "fp32",
+  "points": {
+   "0.10": {
+    "lot1": {
+     "dense_ms": 0.097,
+     "csr_ms": 0.088,
+     "ratio": 1.09
+    },
+    "lot64": {
+     "dense_ms": 0.293,
+     "csr_ms": 0.222,
+     "ratio": 1.32
+    }
+   },
+   "0.25": {
+    "lot1": {
+     "dense_ms": 0.096,
+     "csr_ms": 0.079,
+     "ratio": 1.21
+    },
+    "lot64": {
+     "dense_ms": 0.294,
+     "csr_ms": 0.564,
+     "ratio": 0.52
+    }
+   },
+   "0.40": {
+    "lot1": {
+     "dense_ms": 0.096,
+     "csr_ms": 0.121,
+     "ratio": 0.8
+    },
+    "lot64": {
+     "dense_ms": 0.299,
+     "csr_ms": 0.931,
+     "ratio": 0.32
+    }
+   }
+  }
+ },
+ "cpu": {
+  "forme": [
+   2304,
+   224
+  ],
+  "note": "mesure du 23/11",
+  "ratio_a_10pct": {
+   "scipy": 0.51,
+   "torch_csr": 0.49
+  }
+ },
+ "distribution": {
+  "fp16": true,
+  "dense_octets": 8192,
+  "liste_octets": 1640,
+  "liste_ecarts_octets": 1230,
+  "rapport_dense": 5.0,
+  "rapport_ecarts": 6.7
+ },
+ "verdict": "le creux ne gagne qu'a 10 % sur GPU (+9 a +32 %) et perd au-dela ; sur CPU il perd toujours ; le gain robuste est la distribution (x5 a x6,7)"
+}

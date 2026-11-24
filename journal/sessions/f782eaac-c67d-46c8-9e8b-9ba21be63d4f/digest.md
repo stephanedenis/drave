@@ -8878,3 +8878,54 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"la parcimonie dépend de la **recette** (−0,75 contre +0,30)\",\"le masque **amortit un pas trop grand** (−1,32 à 1e-3, + … [688 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 4000 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+[still running after 60000ms; moved to background job bash-459]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-459", "timeout_ms": 120000, "wait": true}`
+
+  ```
+create mode 100644 journal/2026-11-24/mesures.md
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport torch, time, statistics, json\ntorch.manual_seed(0)\ndev=\"cuda\"\ndef chrono(f, n):\n    for _ in range(3): f()\n    torch.cuda.synchronize()\n    ts=[]\n    for _ in range(5):\n        torch.c … [1258 caractères tronqués]`
+
+  ```
+4096x2304 d=10% lot= 1 : dense   0.097 ms · CSR   0.088 ms · × 1.09
+4096x2304 d=10% lot=64 : dense   0.293 ms · CSR   0.222 ms · × 1.32
+4096x2304 d=25% lot= 1 : dense   0.096 ms · CSR   0.079 ms · × 1.21
+4096x2304 d=25% lot=64 : dense   0.294 ms · CSR   0.564 ms · × 0.52
+4096x2304 d=40% lot= 1 : dense   0.096 ms · CSR   0.121 ms · × 0.80
+4096x2304 d=40% lot=64 : dense   0.299 ms · CSR   0.931 ms · × 0.32
+[stderr]
+<stdin>:20: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:49.)
+  ```
+
+- **write** `{"content": "# Exécution creuse — sur GPU le listé gagne 9 à 32 % à 10 %, sur CPU il perd 2× ; la distribution, elle, divise les octets par 5\n\n> **En une ligne** : la qualité ne justifie plus la parcimonie (le signe suit le `lr`,\n> [`campagne`](rapport-campagne-w2048.md)) — restent les deux autre … [3532 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-execution-creuse.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport json, pathlib\nres={\"schema\":\"drave.execution-creuse\",\"version\":1,\"date\":\"2026-11-24\",\n \"gpu\":{\"carte\":\"Quadro RTX 5000 (Turing, pas de 2:4)\",\"torch\":\"2.11\",\"forme\":[4096, … [2020 caractères tronqués]`
+
+  ```
+ok
+ok
+851
+1185
+  T0 max : 4001 mots (budget 4 000)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"le masque **amortit un pas trop grand** ; **GPU ×1,09-1,32 à 10 %**, bus **÷5**\",\"le masque **amortit un pas trop gran … [737 caractères tronqués]`
