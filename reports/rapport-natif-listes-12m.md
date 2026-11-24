@@ -67,6 +67,26 @@ format est donc **étroite et réelle** : la compression forte (≤ ~10 Mo pour 
 compression modérée. Pour le format lui-même, **int8 est le bon choix** (2,3186 à 9,40 Mo) :
 int4 gagne 5 % de taille et perd 0,023 bpb — le support domine déjà.
 
+## 2 ter. Le miroir : ce que la sortie dit (règle 6)
+
+Le bpb est une mesure d'**entrée**. Le banc de génération (20 prompts fixes, 64 octets, trois
+réglages, contrôle aléatoire) donne la **sortie** :
+
+| modèle | réglage | **mots valides** | distinct-2 | répétition | écho |
+|---|---|---:|---:|---:|---:|
+| dense | greedy | **0,971** | 0,674 | 3 | 0,14 |
+| | top-20 / 0,5 | 0,902 | 0,916 | 2 | 0,10 |
+| | top-40 / 0,8 | 0,787 | 0,993 | 1 | 0,05 |
+| `hubs` 10 % | greedy | **0,952** | 0,542 | 4 | 0,14 |
+| | top-20 / 0,5 | 0,872 | 0,936 | 1 | 0,10 |
+| | top-40 / 0,8 | 0,704 | 0,996 | 1 | 0,03 |
+| **aléatoire** | greedy | **0,345** | 1,000 | 1 | 0,00 |
+
+**Le contrôle négatif discrimine** (0,345 de mots valides pour des poids au hasard — le banc ne
+mesure pas le corpus). Et **la perte de sortie est plus petite que la perte d'entrée** : −1,9
+point de mots valides en greedy (−3,0 en top-20) pour +10,8 % de bpb. Le bpb est un juge plus
+sévère que la lecture ; la répétition, elle, monte d'un cran (3 → 4) en greedy.
+
 ## 3. Le dispositif
 
 - **Modèle** : `NativeConfig(d_model=224, n_blocks=6, n_experts=8, expert_hidden=288, top_k=2,

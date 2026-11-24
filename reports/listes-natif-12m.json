@@ -2233,5 +2233,57 @@
   },
   "lecture": "a 9,40 Mo le liste entraine bat le dense 2 bits (10,36 Mo) de 0,41 bpb et le ternaire (9,20) de 0,51 ; le dense int4 formate (2,1049 a 12,90 Mo) reprend la main au-dessus de ~11-12 Mo ; pour le format, int8 est le bon choix (int4 gagne 5 % de taille et perd 0,023 bpb)",
   "manque": "le point dense 3 bits (~11,5 Mo) : il dirait ou s'arrete la niche"
+ },
+ "miroir_generation": {
+  "banc": "tools/banc_generation.py, 20 prompts fixes, n=64, CPU",
+  "dense": {
+   "greedy": {
+    "mots_valides": 0.971,
+    "distinct_2": 0.674,
+    "repetition": 3,
+    "echo": 0.14
+   },
+   "top20_0.5": {
+    "mots_valides": 0.902,
+    "distinct_2": 0.916,
+    "repetition": 2,
+    "echo": 0.1
+   },
+   "top40_0.8": {
+    "mots_valides": 0.787,
+    "distinct_2": 0.993,
+    "repetition": 1,
+    "echo": 0.05
+   }
+  },
+  "hubs_10": {
+   "greedy": {
+    "mots_valides": 0.952,
+    "distinct_2": 0.542,
+    "repetition": 4,
+    "echo": 0.14
+   },
+   "top20_0.5": {
+    "mots_valides": 0.872,
+    "distinct_2": 0.936,
+    "repetition": 1,
+    "echo": 0.1
+   },
+   "top40_0.8": {
+    "mots_valides": 0.704,
+    "distinct_2": 0.996,
+    "repetition": 1,
+    "echo": 0.03
+   }
+  },
+  "aleatoire": {
+   "greedy": {
+    "mots_valides": 0.345,
+    "distinct_2": 1.0,
+    "repetition": 1,
+    "echo": 0.0
+   }
+  },
+  "lecture": "controle negatif 0,345 (le banc discrimine) ; la perte de sortie (-1,9 a -3,0 points de mots valides) est plus petite que la perte d'entree (+10,8 % de bpb)"
  }
 }

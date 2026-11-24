@@ -1,0 +1,759 @@
+{
+ "modele": "work/listes/pt-natif/hubs-d0.1-g1.pt",
+ "aleatoire": true,
+ "n": 64,
+ "vocabulaire": 50000,
+ "reglages": {
+  "greedy": {
+   "mots_valides": 0.3454,
+   "distinct_2": 1.0,
+   "repetition": 1,
+   "echo": 0.0,
+   "octets": 1161,
+   "secondes": 16.09,
+   "octets_s": 72.2,
+   "echantillons": [
+    {
+     "mots": 7,
+     "mots_valides": 0.4286,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays�\u0006 ��0�3��B�cb\"�^߬����\u000b\u001a���\u001a�\\Is&d��\u0004I��TiRiR�^���\u000f*�Y�\u0019D�#=q��",
+     "octets": 64
+    },
+    {
+     "mots": 7,
+     "mots_valides": 0.4286,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950ԩ�\t�C\u0011*�\u001eB�cb\"�^��EX9��I\u0005��i�� s&d��\u0004I��TiRiR���R�7��Y�\u00193��l�;�",
+     "octets": 64
+    },
+    {
+     "mots": 5,
+     "mots_valides": 0.8,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois \"\u001d�\u0018�ц��=R3�L���Y����:��I\u0005��i�9�s&d��\u0004I��TiRiR�^��ٗ�/�k�3��j",
+     "octets": 64
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 7,
+     "mots_valides": 0.4286,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays�\u0006 ��0�3��B�cb\"�^߬����\u000b\u001a���\u001a�\\Is&d��\u0004I��TiRiR�^���\u000f*�Y�\u0019D�#=q��",
+     "octets": 64
+    },
+    {
+     "mots": 7,
+     "mots_valides": 0.4286,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950ԩ�\t�C\u0011*�\u001eB�cb\"�^��EX9��I\u0005��i�� s&d��\u0004I��TiRiR���R�7��Y�\u00193��l�;�",
+     "octets": 64
+    },
+    {
+     "mots": 5,
+     "mots_valides": 0.8,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois \"\u001d�\u0018�ц��=R3�L���Y����:��I\u0005��i�9�s&d��\u0004I��TiRiR�^��ٗ�/�k�3��j",
+     "octets": 64
+    },
+    {
+     "mots": 5,
+     "mots_valides": 0.2,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le chat",
+     "texte": "Le chatT\u0001uh��\r:jyo��iԩ�\u00165j���fAќ�\u0012��\u0006 ��X�5j�f�i��J\t&d��\u0004I��TiRiR�^��",
+     "octets": 64
+    },
+    {
+     "mots": 5,
+     "mots_valides": 0.2,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La mer",
+     "texte": "La mer�x\u001a1�?�\r:jd\f�\u0019b��!w\u0011.nQ\roB�cb\"�^��EX9��I\u0005�/����s&d��\u0004I��TiRiR�^�",
+     "octets": 64
+    },
+    {
+     "mots": 5,
+     "mots_valides": 0.4,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent��nQ��ʫC\u000b\u001a�\u001eB�cb\"�^��EX9���b��\u001a�\\Is&d��\u0004I��TiRiR�^���\u000f*�Y�\u0019D�#=",
+     "octets": 64
+    },
+    {
+     "mots": 6,
+     "mots_valides": 0.5,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidéb�'Yʓ \u000f�\u0012��\u0006 �����7d���nۆs&d��\u0004I��TiRiR���R��,F��Ϩ�#=q��+\u001a\u0000~]",
+     "octets": 64
+    },
+    {
+     "mots": 5,
+     "mots_valides": 0.2,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Paris est",
+     "texte": "Paris est1�?�\r�E\u0017z�D\u001f\u001f��ʫC\u0011*�\u001eB�cb\"�^��EX9��I\u0001�/����s&d��\u0004I��TiRiR�^���\u000f",
+     "octets": 64
+    },
+    {
+     "mots": 3,
+     "mots_valides": 0.3333,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme���c!���ߕ�\u0019bF���ߧ2�ܬ��co�^��EX9��I\u0005�/����+�2Nq\u0004I�n\t��ߧ�*!i",
+     "octets": 64
+    },
+    {
+     "mots": 3,
+     "mots_valides": 0.3333,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La musique",
+     "texte": "La musiquekc�\r�E\u0017H�\u0016�ԩ�\u00165��0��B�cb\"%��d\u001a�9��7d���nۆs&d��\u0004I��TiRiR���R�7�",
+     "octets": 64
+    },
+    {
+     "mots": 4,
+     "mots_valides": 0.25,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le livre",
+     "texte": "Le livre��M\u000b\u000e��s�� \"\u001d�H���]2�\u0000SPcb\"�^��m���7d���nۆs&d��\u0004I�z�M:�R�^���",
+     "octets": 64
+    },
+    {
+     "mots": 4,
+     "mots_valides": 0.25,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La guerre",
+     "texte": "La guerre�h����s�� \"\u001d�\u0018�ц��=ܬ��b\"�^��EX9��I\u0005��i�� s&d��\u0004I�z�M:�R�^���\u000f",
+     "octets": 64
+    },
+    {
+     "mots": 4,
+     "mots_valides": 0.25,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie\t:�_��f�\u0016�ԩ�\u00165j���fAќ�\u0012��\u0006 ��X�5j�f�i��J\t&d��\u0004I�z�M:�R���R��,T",
+     "octets": 64
+    },
+    {
+     "mots": 3,
+     "mots_valides": 0.3333,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le sport",
+     "texte": "Le sportT�,\u0013\"���d\f�\u0019b֏��&�]2��d}\n",
+     "octets": 26
+    },
+    {
+     "mots": 4,
+     "mots_valides": 0.25,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La science",
+     "texte": "La sciencen\t:�_�SPc\t����à�]2��d}\n",
+     "octets": 24
+    },
+    {
+     "mots": 3,
+     "mots_valides": 0.3333,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La ville",
+     "texte": "La ville�#�6�}R��f�\u0016�ԩ�\u00165\u0000\t:[�M\u000e\u00166\"�^��m����7d��0Β\u000e\u0016B���\u0004I��TiRiR�^���",
+     "octets": 64
+    },
+    {
+     "mots": 4,
+     "mots_valides": 0.25,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le temps",
+     "texte": "Le temps�\u0007Pc!�Nq��O�\u001d�\u0018�ц�*�ܬ��b\"�^��m����I\u0005��i��J\t&d��\u0004I�z�M:�R�^���",
+     "octets": 64
+    },
+    {
+     "mots": 4,
+     "mots_valides": 0.25,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La vie",
+     "texte": "La vie+�\u001a���ɈHXd\f�\u0019b֏�ʫC\u0011*g�'Z\u001dr=}֤o̽9��7d���nۆs&d��\u0004I��TiRiR�^�",
+     "octets": 64
+    },
+    {
+     "mots": 4,
+     "mots_valides": 0.25,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le monde",
+     "texte": "Le monde��M\u0002E\u0017H�d\f�\u0019bF���i��*g�'Z\u001dr=}֤o̽9��7d���nۆs&d��\u0004I�z�iRiR�^���",
+     "octets": 64
+    },
+    {
+     "mots": 3,
+     "mots_valides": 0.6667,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La question",
+     "texte": "La question\t:�_��\u000f�\u0019b��-��]2��d}\n",
+     "octets": 23
+    }
+   ]
+  },
+  "top40_0.8": {
+   "mots_valides": 0.3189,
+   "distinct_2": 1.0,
+   "repetition": 1,
+   "echo": 0.0,
+   "octets": 1191,
+   "secondes": 16.16,
+   "octets_s": 73.7,
+   "echantillons": [
+    {
+     "mots": 8,
+     "mots_valides": 0.5,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays�`X\u000b�X]�Cp�P\u0011r�s�[X+���i��l�\u0016�`���}C�Ɇ�\ro���2�}�n�'���g�GBj\u0004\fv",
+     "octets": 64
+    },
+    {
+     "mots": 8,
+     "mots_valides": 0.375,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950u�J\r�\u001a\r*��'+��⥤���x�a\u000e�W'�$�M\u0007����Y���g�>N<\t��CZ\u001e ~�c�x*�\u0019���H",
+     "octets": 64
+    },
+    {
+     "mots": 8,
+     "mots_valides": 0.375,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois�1�GS_n\u000e t�\u0007�#Z\u0001�$\u0015R��(�%`�\u0013�>\rb��JF��\u0007\u0004r8\u0001篇)_+\u001eɫ��� �\u0013\u0002\u0003�q,",
+     "octets": 64
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 8,
+     "mots_valides": 0.5,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays�`X\u000b�X]�Cp�P\u0011r�s�[X+���i��l�\u0016�`���}C�Ɇ�\ro���2�}�n�'���g�GBj\u0004\fv",
+     "octets": 64
+    },
+    {
+     "mots": 8,
+     "mots_valides": 0.375,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950u�J\r�\u001a\r*��'+��⥤���x�a\u000e�W'�$�M\u0007����Y���g�>N<\t��CZ\u001e ~�c�x*�\u0019���H",
+     "octets": 64
+    },
+    {
+     "mots": 8,
+     "mots_valides": 0.375,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois�1�GS_n\u000e t�\u0007�#Z\u0001�$\u0015R��(�%`�\u0013�>\rb��JF��\u0007\u0004r8\u0001篇)_+\u001eɫ��� �\u0013\u0002\u0003�q,",
+     "octets": 64
+    },
+    {
+     "mots": 4,
+     "mots_valides": 0.25,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le chat",
+     "texte": "Le chat7��z\u0012J\u0015]\\jˑqb=��\u000b^���z�M�q�4\u001dir�\u00103\u001b�5�,\u0019��R%E\u0011�YY�^}��L\u0004_���O9",
+     "octets": 64
+    },
+    {
+     "mots": 3,
+     "mots_valides": 0.3333,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La mer",
+     "texte": "La mer]��\u0019b\u0013e�6]\b8\u0002(����+%�t1n\u0002�}G?®�i6G\\�\u0006 {��A\u00103\u000f�4����\"�\u0017Ҥ���\n",
+     "octets": 62
+    },
+    {
+     "mots": 6,
+     "mots_valides": 0.3333,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent��\r*��{�D�bզJdn�%y3N��Xδ~� �6[f<�M\u0018'Q\r���h�M\u0018�R�p.\u0010E��'�˭\u0000��W",
+     "octets": 64
+    },
+    {
+     "mots": 7,
+     "mots_valides": 0.4286,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé�\r\\�N\u0002]n�З�ќ��IR�i�����%qL�DM�u�(Xx�F`qT���A�\u0012���eӛ\u001f��;?��\fԈ",
+     "octets": 64
+    },
+    {
+     "mots": 4,
+     "mots_valides": 0.25,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Paris est",
+     "texte": "Paris est�Y\u000b\r��q���5�Դ\u0018�\u001e��\n",
+     "octets": 21
+    },
+    {
+     "mots": 3,
+     "mots_valides": 0.3333,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme�\u0007\fUJ�Z�ߧ��H��Ɔ�ς��q}w\u0019n\"���R$��3�d�s����/fbO+��\u0011\u0005�=���3ݙ��",
+     "octets": 64
+    },
+    {
+     "mots": 3,
+     "mots_valides": 0.3333,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La musique",
+     "texte": "La musiquen\u0002\u0005레�u�-��\r��n?Y�H}�F\u0001Bw���N`����\u0016s/\n",
+     "octets": 41
+    },
+    {
+     "mots": 5,
+     "mots_valides": 0.4,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le livre",
+     "texte": "Le livre=��T4a:��H��iN~�B��\u0011�%(X�\u000b�\t���\u001f�l��t��\u0018�X�su��{\u000f�(C��Y瞵��p\u001b",
+     "octets": 64
+    },
+    {
+     "mots": 3,
+     "mots_valides": 0.3333,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La guerre",
+     "texte": "La guerre��\\\u0005��3���{K\u0010\u0006\u001d:����2�R��ߥ����W�&i�aE#�_9|=A:|�奠��i�\u000f7�zo�\u0011v",
+     "octets": 64
+    },
+    {
+     "mots": 4,
+     "mots_valides": 0.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économieI?䤅ȗ'\"\u001d��vL5�SΥ\t\u00127́s��\u0007ܨj����\u0019zu���n`\u0016\tYdX\u0016ŗ\u0019$ʯ�tԇA���{",
+     "octets": 64
+    },
+    {
+     "mots": 6,
+     "mots_valides": 0.1667,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le sport",
+     "texte": "Le sport���?~iN�\u0002\"\u000f2o\u0000�8=�C\t�Ԧ�Fn�\u000bA��rE\u00111tn����\u001f�Ɉ\t1��Z�A�p�>Bf����Ac",
+     "octets": 64
+    },
+    {
+     "mots": 3,
+     "mots_valides": 0.6667,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La science",
+     "texte": "La science\t�����B�ҙ|�\u0014���b�\u0004���E�!J�Ź��Y�D�dbE,\u0003=9�<��O\u0007��8��*����Q�����",
+     "octets": 64
+    },
+    {
+     "mots": 5,
+     "mots_valides": 0.4,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La ville",
+     "texte": "La ville�\u0005�3�xB/�\u0005��\u0016���L>P�P\t�9��cb�^���8��i�\fW\u000b�6�\u0007V(\u0015\\\u0001^�&�)sYbY�,�ٖ",
+     "octets": 64
+    },
+    {
+     "mots": 4,
+     "mots_valides": 0.25,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le temps",
+     "texte": "Le tempsŸ\u001f\u001eB���׾\u0007�n��e~O�\fR2<M\u001a^�D��/��K\u0015��\u00115�6�\n",
+     "octets": 43
+    },
+    {
+     "mots": 4,
+     "mots_valides": 0.25,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La vie",
+     "texte": "La vie�S\b\u0005�\u0013��'��!�\u0013\u0013\u0013_\u0010lR��\u000e\r�\u0012����LB��Xq\u001d�Ql,\u0013q�H���Êb\"��5��&��\u0006�",
+     "octets": 64
+    },
+    {
+     "mots": 5,
+     "mots_valides": 0.2,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le monde",
+     "texte": "Le monde����kY�7A�\u001d�v۲��i_�\u000f�=���k������\u0003骊��\u0013 �O\u001e:\u0004N�P����\u0003_ۧ�0�",
+     "octets": 64
+    },
+    {
+     "mots": 5,
+     "mots_valides": 0.2,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La question",
+     "texte": "La question\u0004T|�Lq�^]\u001dh��ګz\u0002�7� \u0003\u0006H����\u0001\u0016:�\u0017OީI��O\"J�W��\u0019Ѝ\u0011~��*!J\rA�F��",
+     "octets": 64
+    }
+   ]
+  },
+  "top20_0.5": {
+   "mots_valides": 0.3465,
+   "distinct_2": 0.95,
+   "repetition": 1,
+   "echo": 0.0,
+   "octets": 1111,
+   "secondes": 15.28,
+   "octets_s": 72.7,
+   "echantillons": [
+    {
+     "mots": 6,
+     "mots_valides": 0.5,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays�\u0006��\u0011]\u000bY�oB��\u0005ù��B�EH~�\u0000�l��C~�\b�N7̡�z�W��kC���\u0006��`�WI/}�'�Ƌ",
+     "octets": 64
+    },
+    {
+     "mots": 6,
+     "mots_valides": 0.5,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950�� $�I\u00008=N3e�\u0016�/��o��#�i� ��\n",
+     "octets": 30
+    },
+    {
+     "mots": 6,
+     "mots_valides": 0.5,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois�D��nS�iok\u0014޻9S\u000b\u0001́���B͆���ɠ�����3�m�#Pg�\u001d�\u0017T�/�i\u0013\u001a��\u0001�QF\u000eX",
+     "octets": 64
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 6,
+     "mots_valides": 0.5,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays�\u0006��\u0011]\u000bY�oB��\u0005ù��B�EH~�\u0000�l��C~�\b�N7̡�z�W��kC���\u0006��`�WI/}�'�Ƌ",
+     "octets": 64
+    },
+    {
+     "mots": 6,
+     "mots_valides": 0.5,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950�� $�I\u00008=N3e�\u0016�/��o��#�i� ��\n",
+     "octets": 30
+    },
+    {
+     "mots": 6,
+     "mots_valides": 0.5,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois�D��nS�iok\u0014޻9S\u000b\u0001́���B͆���ɠ�����3�m�#Pg�\u001d�\u0017T�/�i\u0013\u001a��\u0001�QF\u000eX",
+     "octets": 64
+    },
+    {
+     "mots": 5,
+     "mots_valides": 0.4,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le chat",
+     "texte": "Le chatUP\u0007P�$at.M�}��*����/�\rc3�\u0018��/��z� \"� Y>�6E��bsBB֫�Iš���l�*j�9",
+     "octets": 64
+    },
+    {
+     "mots": 5,
+     "mots_valides": 0.2,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La mer",
+     "texte": "La merz��dm��\r�\u0004wf\u0016��iU�\u000b��\u0011<����\u000f2��\"�\u0006  \"��c\u0016O+��И\"\u0005pN[�I�g��\u0014�R�7",
+     "octets": 64
+    },
+    {
+     "mots": 4,
+     "mots_valides": 0.5,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouentPϨ*��\u000btQ�=�ғb�����N��r��h\u0013Q��3SL%�}x�\u0004j�g@�́q���Ɩ��q[�sO\u0015\u000ej",
+     "octets": 64
+    },
+    {
+     "mots": 7,
+     "mots_valides": 0.5714,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidéY�\u0004őq�f\u0005�C�C�B 隮i\u0001�N&����CTx��,�g\t�̒}�=>~�I�F��(�q���k\u0016Z\u000b�",
+     "octets": 64
+    },
+    {
+     "mots": 2,
+     "mots_valides": 0.5,
+     "distinct_2": 1.0,
+     "repetition": 0,
+     "echo": 0.0,
+     "prompt": "Paris est",
+     "texte": "Paris est�Dc$J\u0002��Oܙiu��_��to�ZB��.$J9X��j��N��q����+qf\\�\u0004ߧ��C.�3<�d�f��",
+     "octets": 64
+    },
+    {
+     "mots": 3,
+     "mots_valides": 0.3333,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme��P\ro�_M΋�z�\u0012�\u0018��]\n",
+     "octets": 21
+    },
+    {
+     "mots": 6,
+     "mots_valides": 0.1667,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La musique",
+     "texte": "La musiquez\t�C��\t����۲\u0011-���\u000b�!ߞ&�K�ʹ�wkbY��1�\u0018�1�M\u0011�\u0004\u0004� �[Դd�\u001b�Э���",
+     "octets": 64
+    },
+    {
+     "mots": 5,
+     "mots_valides": 0.2,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le livre",
+     "texte": "Le livreu�\foz�r7�\u0002kx\u0001z�\u0017zȖ\u000e*�){�ߧZ}R�\u0012����3c�fA��\u000e���劏�!j\t��΁�� �i",
+     "octets": 64
+    },
+    {
+     "mots": 3,
+     "mots_valides": 0.3333,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La guerre",
+     "texte": "La guerre��\u0004��`�dH^]I\u0000(W�0\u0001��yB���l�^�X+�\u0015�!J�\"ߗx\u000e���Nq�\u001d}njiB�q/\b}��V",
+     "octets": 64
+    },
+    {
+     "mots": 1,
+     "mots_valides": 0.0,
+     "distinct_2": 0.0,
+     "repetition": 0,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie���R�ߗ�iU�㾖A��׃v\u0012��\n",
+     "octets": 24
+    },
+    {
+     "mots": 2,
+     "mots_valides": 0.5,
+     "distinct_2": 1.0,
+     "repetition": 0,
+     "echo": 0.0,
+     "prompt": "Le sport",
+     "texte": "Le sportȹ=�vxm�ߎ��nb�ʒ���0���+�c|tk����U�p\u0001�$7�^�I<�Y�\u001aG}�T\u0016Ok�¬W9i",
+     "octets": 64
+    },
+    {
+     "mots": 3,
+     "mots_valides": 0.3333,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La science",
+     "texte": "La science�6��\u00168\u0002�\u0014����v�����\u0006Ld�cbY�Ҵ\u001f���~#zȗd%q7+�D�b\u000f��g���\u0019\u001b׶9�\"\u001d",
+     "octets": 64
+    },
+    {
+     "mots": 3,
+     "mots_valides": 0.3333,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La ville",
+     "texte": "La ville�\u0003��ɻ��jy\u000fz����\u0011xt_FL����TYL�D�q�?��s/��=+q�1~SV�� `�K\u0016\u0006�p�B�",
+     "octets": 64
+    },
+    {
+     "mots": 5,
+     "mots_valides": 0.2,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le temps",
+     "texte": "Le temps�?Z�C�\rĕ�}\t��u�~�P�q��'�f6����^�����\u000e\u0016���\u001ej~��d�\u0011V뷚\u0000��b�t1���",
+     "octets": 64
+    },
+    {
+     "mots": 8,
+     "mots_valides": 0.125,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La vie",
+     "texte": "La vie�\u0000�\u0016n?\r�=E)d\f(����\u000ep��_����]g|z\f��� \"�5�5:�d \"��42𼕴c�8 �뙩$ ",
+     "octets": 64
+    },
+    {
+     "mots": 3,
+     "mots_valides": 0.3333,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le monde",
+     "texte": "Le mondeo\u0007\u001ccŨHd))}\n",
+     "octets": 12
+    },
+    {
+     "mots": 5,
+     "mots_valides": 0.4,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La question",
+     "texte": "La question\t1��'�E��uj�5\t�/��n��\u0018c#yB�΂jҢ���1sp�;�Ύ�h�_\u0003U��\u000b\u0004\u000f��c�&Bf��",
+     "octets": 64
+    }
+   ]
+  }
+ },
+ "prompts": [
+  "La France est un pays",
+  "Dans les années 1950",
+  "Il était une fois",
+  "Le chat",
+  "La mer",
+  "Les enfants jouent",
+  "Le gouvernement a décidé",
+  "Paris est",
+  "Un homme",
+  "La musique",
+  "Le livre",
+  "La guerre",
+  "L'économie",
+  "Le sport",
+  "La science",
+  "La ville",
+  "Le temps",
+  "La vie",
+  "Le monde",
+  "La question"
+ ]
+}

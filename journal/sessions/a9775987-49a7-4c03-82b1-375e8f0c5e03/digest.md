@@ -11060,3 +11060,52 @@ started background job bash-339
 ⏵ Attente du commit (hook d'archivage)
 
 - **job_output** `{"job_id": "bash-339", "timeout_ms": 900000, "wait": true}`
+
+  ```
+fiche windows copilot ok
+[s/v7 e808a346] DEEPSEEK — TOUT PASSE À V4.1 (deepseek-flash) : LE PRO ET LES NOMS LEGACY SORTIS DES CONFIGS (VS CODE, EXTENSION, CONTINUE, PROFESSEUR, DSH), 20 TESTS VERTS ; LE PRO RESTE DANS L'API MAIS N'EST PLUS APPELÉ
+ 31 files changed, 983 insertions(+), 83 deletions(-)
+ create mode 100644 reports/rapport-deepseek-v41.md
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôles post-commit du passage à V4.1
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short | head -8; git log --oneline -2; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | grep -A3 violation | head -5; python3 tools/verifie_en_cours.py | tail -1", "descriptio … [37 caractères tronqués]`
+
+  ```
+M docs/pilotage/en-cours.md
+ M reports/listes-natif-12m.json
+ M reports/rapport-natif-listes-12m.md
+?? reports/banc-generation-aleatoire-12m.json
+?? reports/banc-generation-hubs-12m.json
+?? reports/banc-generation-libre-12m.json
+e808a346 DEEPSEEK — TOUT PASSE À V4.1 (deepseek-flash) : LE PRO ET LES NOMS LEGACY SORTIS DES CONFIGS (VS CODE, EXTENSION, CONTINUE, PROFESSEUR, DSH), 20 TESTS VERTS ; LE PRO RESTE DANS L'API MAIS N'EST PLUS APPELÉ
+dd106831 ALERTE — LE 73 M NE REPRODUIT PAS SON PPL_VAL : 2,9406 ANNONCÉ, 38,72 REMESURÉ PAR LA MÊME FONCTION, 45,25 PAR LE MOTEUR RUST ; FICHIER ET CORPUS VÉRIFIÉS, TÊTES PRÉCOCES AU HASARD COMME LE DIT LE JSON — TROIS CORRECTIONS AU TRAINER
+  ❌ 1 anomalie(s) :
+     · compteurs : en-cours.md dit 1166 JSON, le disque en a 1168
+  ❌ 3 violation(s) :
+     · docs/README.md : 1022 mots > budget 1000 (T1)
+     · docs/pilotage/roadmap.md : 9339 mots > budget 9000 (T1)
+     · T0 : 4004 mots (AGENTS + en-cours + une tâche) > budget 4 000
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/sessions.py --check --strict 2>&1 | head -3; python3 tools/audit_sessions.py --verifier | tail -1; python3 tools/verifie_journal.py 2>&1 | tail -1; python3 tools/verifie_etat_a_jour.py --head; echo \"=== greps configs\" … [459 caractères tronqués]`
+
+  ```
+❌ mandat périmé (222 min) : 1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7 — heartbeat à rafraîchir
+  ✅ chaque mandat ouvert est dans en-cours ; chaque session d'en-cours a un plan
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  état · dernier fait e808a346 · dernier état e808a346
+  ✅ aucun fait commité après le dernier état
+=== greps configs
+/home/stephane/.continue/config.yaml.bak-20260813-102509:10:    model: deepseek-chat
+=== API
+['deepseek-flash', 'deepseek-v4-pro']
+  ```
+

@@ -6868,3 +6868,30 @@ top20_0.5    mots_valides=0.902 distinct_2=0.916 repetition=2 echo=0.10 octets/s
   ```
 
 - **bash** `{"command": "sleep 180; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E \"greedy|top40|top20|écrit\" work/listes/banc-generation.log | tail -8; echo \"=== densités ===\"; tail -2 work/listes/densites.log; date", "description": "Wait for the generation bench", "timeoutMs": 240000}`
+
+  ```
+écrit : reports/banc-generation-hubs-12m.json
+greedy       mots_valides=0.952 distinct_2=0.542 repetition=4 echo=0.14 octets/s=75.5
+top40_0.8    mots_valides=0.704 distinct_2=0.996 repetition=1 echo=0.03 octets/s=75.5
+top20_0.5    mots_valides=0.872 distinct_2=0.936 repetition=1 echo=0.10 octets/s=75.1
+écrit : reports/banc-generation-aleatoire-12m.json
+greedy       mots_valides=0.345 distinct_2=1.000 repetition=1 echo=0.00 octets/s=72.2
+top40_0.8    mots_valides=0.319 distinct_2=1.000 repetition=1 echo=0.00 octets/s=73.7
+top20_0.5    mots_valides=0.346 distinct_2=0.950 repetition=1 echo=0.00 octets/s=72.7
+=== densités ===
+    pas  1500 · bpb 2.8355 · 242 s
+    pas  2250 · bpb 2.6409 · 363 s
+lun 23 nov 2026 19:00:29 EST
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-natif-listes-12m.md\"); s=p.read_text()\ns=s.replace(\"## 3. Le dispositif\",\n\"\"\"## 2 ter. Le miroir : ce que la sortie dit (règle 6)\n\nLe bpb est une mesure d' … [2794 caractères tronqués]`
+
+  ```
+ok
+ok
+1168
+  T0 max : 4004 mots (budget 4 000)
+     · compteurs : en-cours.md dit 1166 JSON, le disque en a 1168
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"en sortie **0,952** de mots valides contre **0,971** (aléatoire **0,345**)\",\"en sortie **0,952** contre **0,971**  … [1089 caractères tronqués]`
