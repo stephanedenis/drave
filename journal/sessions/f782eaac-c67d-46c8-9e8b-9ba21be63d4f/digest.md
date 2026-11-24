@@ -10226,3 +10226,109 @@ drave-core/src/model.rs:3920:    pub fn load_partiel_g(g: Gguf, ctx: usize, n_th
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-a2.6-branchement.md\"); s=p.read_text()\ns=s.replace(\"**Ce qui reste** : la **décision** — la règle *voit* et *nomme*, mais le cache VRAM/RAM reste\\nréglé par `DRA … [2191 caractères tronqués]`
+
+  ```
+ok
+ok
+  T0 max : 3999 mots (budget 4 000)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[still running after 60000ms; moved to background job bash-518]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-518", "timeout_ms": 120000, "wait": true}`
+
+  ```
+create mode 100644 journal/2026-11-24/docs.md
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core && timeout 600 cargo test --release 2>&1 | tail -3; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 300 bash tools/porte-a2.6-experts.sh 2>&1 | tail -3", "description": "Tests et porte A2.6", "timeoutMs": 920000 … [1 caractères tronqués]`
+
+  ```
+test result: FAILED. 148 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+
+error: test failed, to rerun pass `--bin drave`
+=== PORTE A2.6 — LA RÈGLE DES EXPERTS ===
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 134 filtered out; finished in 0.00s
+  ✅ bande 4,93/6,99 Go/s · coût 156,9 ms pour 1,097 Go/jeton · refus nommé · trace
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core && timeout 600 cargo test --release 2>&1 | grep -E \"FAILED|^test .* FAILED|panicked|assert\" | head -10", "description": "Identifier le test en échec", "timeoutMs": 620000}`
+
+  ```
+test tests_vars::les_vars_lues_sont_completes ... FAILED
+thread 'tests_vars::les_vars_lues_sont_completes' (2233065) panicked at src/main.rs:9074:13:
+test result: FAILED. 148 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 9040,9090p drave-core/src/main.rs", "description": "Lire le test des variables d'environnement"}`
+
+  ```
+use super::VARS_LUES;
+
+    /// Le source de `src/`, concaténé, pour y chercher les noms lus.
+    fn source() -> String {
+        let mut tout = String::new();
+        for e in std::fs::read_dir("src").expect("src/ lisible depuis drave-core") {
+            let c = e.unwrap().path();
+            if c.extension().map(|x| x == "rs").unwrap_or(false) {
+                tout.push_str(&std::fs::read_to_string(&c).unwrap());
+                tout.push('\n');
+            }
+        }
+        tout
+    }
+
+    /// Tout nom `DRAVE_*` cité dans le source doit être dans `VARS_LUES`, et
+    /// réciproquement. Sans ce test la liste pourrit en silence : c'est
+    /// exactement ce qui a produit le faux avertissement `QT_IM_MODULE`.
+    #[test]
+    fn les_vars_lues_sont_completes() {
+        let src = source();
+        let mut citees: Vec<String> = Vec::new();
+        let mut reste = src.as_str();
+        while let Some(p) = reste.find("DRAVE_") {
+            let apres = &reste[p + "DRAVE_".len()..];
+            let fin = apres.find(|c: char| !(c.is_ascii_uppercase() || c.is_ascii_digit() || c == '_'))
+                .unwrap_or(apres.len());
+            let nom = &apres[..fin];
+            if !nom.is_
+… [972 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"VARS_LUES\" drave-core/src/main.rs | head -2 && sed -n '/const VARS_LUES/,/];/p' drave-core/src/main.rs | head -40", "description": "Voir VARS_LUES"}`
+
+  ```
+17:const VARS_LUES: &[&str] = &[
+586:        k.strip_prefix("QT_").map(|s| VARS_LUES.contains(&s)).unwrap_or(false)
+const VARS_LUES: &[&str] = &[
+    "BANC_KV_DEBUG", "BANC_KV_GPU_SEUL", "BANC_KV_GRAD", "BANC_KV_K0",
+    "BANC_KV_KUNIT", "BANC_KV_UNIT", "BANC_KV_V1", "BANC_SANS_PUITS",
+    "CLUSTERS", "DEBUG_ETAT", "DEBUG_FLUX", "DEBUG_MLA", "DEBUG_FUSION", "DEBUG_YARN",
+    "DUMP_COUCHES",
+    "ETAT_ENTREE",
+    "FLUX_VERIF", "GPU", "GPU_EXPERTS",
+    "GPU_EXPERTS_GO", "GPU_KV", "GPU_TETE", "GPU_TOPK", "HARMONY_TRACE",
+    "KV_BITS", "KV_BITS_COUCHES", "KV_F16", "TOKEN", "KV_K_F16", "KV_K_F32", "KV_V_F32", "MMAP",
+    "BIAIS_VL", "EXPERTS_RAM", "PRELIRE", "PRELIRE_TOUT", "Q8_BLOCS", "SANS_ENGRAM",
+    "SANS_EMPRUNT",
+    // S4 (docs/strata-pour-drave.md) : la prélecture des experts. `PRELIRE` coupe tout
+    // (c'est le bras « à la demande » de `tools/porte-prechargement.sh`) ; `PRELIRE_FILS`
+    // choisit le nombre de fils qui entrent les pages (0 = l'ancien `madvise`) ;
+    // `PRELIRE_TRANCHE` garde l'ancienne granularité pour refaire la mesure qui a montré
+    // qu'elle ne changeait rien ; `PRELIRE_DENSE` rallume la prélecture de la couche
+    // suivante, mesurée sans gain 
+… [1951 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"drave-core/src/main.rs\"); s=p.read_text()\ns=s.replace('    \"PRELIRE_FILS\", \"PRELIRE_TRANCHE\", \"PRELIRE_DENSE\", \"PERTE_MAX\",',\n'''    \"PRELIRE_FILS\", \"PRELIRE_TRANCHE\" … [609 caractères tronqués]`
+
+  ```
+ok
+test result: ok. 149 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.37s
+
+    Finished `release` profile [optimized] target(s) in 49.67s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 300 bash tools/porte-a2.6-experts.sh 2>&1 | tail -2 && git add drave-core/src/main.rs drave-core/src/model.rs && git commit -m \"A2.6 — DRAVE_COUT_MAX_S ENTRE DANS VARS_LUES (LE TEST LE RÉCLAMAIT : TOUTE LECTURE DRAVE_* DOIT  … [123 caractères tronqués]`

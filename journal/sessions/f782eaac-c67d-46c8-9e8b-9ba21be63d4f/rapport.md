@@ -7,14 +7,14 @@
 | Identifiant | `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 07:39 |
-| Durée | 4.7 h |
+| Durée | 4.8 h |
 | Tours | 9 |
-| Messages | 605 |
-| Appels d'outils | 607 |
+| Messages | 611 |
+| Appels d'outils | 613 |
 | Fichiers touchés | 21 |
-| Commandes | 518 |
+| Commandes | 524 |
 | Sous-agents | 0 |
-| Commits | 50 |
+| Commits | 51 |
 | Compactages de contexte | 1 |
 
 ## 1. Ce qui a été demandé
@@ -450,7 +450,7 @@ cartes), T0 **4 000/4 000**, revue de documentation verte, 12 commits sur le blo
 
 ### Tour 9 — go
 
-*49 appels d'outils.* Actions notables :
+*55 appels d'outils.* Actions notables :
 
 - bash — Lire la fiche du branchement A2.6
 - bash — Voir la ligne A2.6 de la roadmap
@@ -466,7 +466,7 @@ cartes), T0 **4 000/4 000**, revue de documentation verte, 12 commits sur le blo
 - bash — Rendre le scan des experts cluster-aware
 - bash — Ajouter le test des clusters et le lancer
 - bash — Suite de tests Rust et rebuild
-- … et 33 autres
+- … et 39 autres
 
 **Synthèse produite :**
 
@@ -542,7 +542,7 @@ cartes), T0 **4 000/4 000**, revue de documentation verte, 12 commits sur le blo
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 478 autres
+- … et 484 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -670,7 +670,7 @@ cartes), T0 **4 000/4 000**, revue de documentation verte, 12 commits sur le blo
 
 ## 5. Erreurs rencontrées
 
-21 sorties en erreur ou divergentes. Les premières :
+22 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : [stderr] Traceback (most recent call last):   File "<string>", line 1, in <module>     import torch,numpy;print(torch.__version__, numpy.__version__, torch.cuda.is_available())     ^^^^^^^^^^^^^^^^^^ 
 - **T1** : [stderr] Traceback (most recent call last):   File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/codec_listes.py", line 540, in <module>     main()     ~~~~^^   File "/home/stephane/Data13TB/
@@ -740,4 +740,5 @@ cartes), T0 **4 000/4 000**, revue de documentation verte, 12 commits sur le blo
 - A2.6 — LES EXPERTS EN CLUSTERS SONT COMPTÉS : LE SCAN PAR SUFFIXE SOMME LES CLUSTERS (144 OCTETS POUR DEUX, 72 PAR JETON À 2/4 EXPERTS), 149 TESTS VERTS, LA POR
 - ÉTAT — LA PUCE A2.6 SE RESSUERRE, T0 REVIENT À 4 000" 2>&1 | tail -1
 - A2.6 — LA DÉCISION EST BRANCHÉE : LA RÈGLE DIT LE SUPPORT ET LE CACHE SUIT (VRAM 1,10 Go/JETON → CACHE 29 Go ; BUDGET 0,05 s → REFUS NOMMÉ), VÉRIFIÉ SUR LE VRAI
+- A2.6 — DRAVE_COUT_MAX_S ENTRE DANS VARS_LUES (LE TEST LE RÉCLAMAIT : TOUTE LECTURE DRAVE_* DOIT ÊTRE DÉCLARÉE), 149 TESTS VERTS" 2>&1 | tail -1
 

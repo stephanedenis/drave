@@ -32,6 +32,10 @@ const VARS_LUES: &[&str] = &[
     // qu'elle ne changeait rien ; `PRELIRE_DENSE` rallume la prélecture de la couche
     // suivante, mesurée sans gain (le témoin reste pour pouvoir la re-mesurer).
     "PRELIRE_FILS", "PRELIRE_TRANCHE", "PRELIRE_DENSE", "PERTE_MAX",
+    // 24/11 (A2.6) : le budget de coût par jeton de la règle de placement des experts.
+    // Il existe pour pouvoir exercer la branche « RAM » et le refus sans attendre
+    // qu'une machine soit lente — sans lui, la décision ne se testait qu'en VRAM.
+    "COUT_MAX_S",
     // 12/10 : la lecture SÉQUENTIELLE dans nos tampons (directive « granularité fine de MoE,
     // allocation intelligente au lieu de virtualiser »). `TAMPONS` l'allume, `TAMPONS_FILS`
     // choisit le nombre de fils de lecture.
