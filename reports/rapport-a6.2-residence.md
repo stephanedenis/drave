@@ -67,6 +67,12 @@ demande.
   conclusion « le lot ne divise pas les lectures d'experts » est **remplacée** par « le moteur ne
   lit pas les experts à la demande sur ce chemin ».
 
+**Le contrôle d'une seule couche** (`--couches 0:1`, 192 jetons, cache évincé) : **3 834 192
+blocs de 512 o = 1,96 Go** lus pour **1** couche, contre 17,3 Go pour 48. Ce n'est pas 1/48
+(0,36 Go) — la lecture d'une couche n'est pas proportionnelle à sa part : le chemin de chargement
+lit au-delà. Mais c'est **1/8,8** du modèle, ce qui confirme que les 17,3 Go sont bien du
+**chargement**, pas des experts par jeton.
+
 ## 3 bis. Ce que cette fiche ne mesure PAS
 
 **Les lectures d'experts par jeton.** Le moteur charge le modèle entier ; une fois chargé, les

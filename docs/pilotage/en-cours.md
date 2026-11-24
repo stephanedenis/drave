@@ -50,7 +50,7 @@
 - **N4 — grammaticalité et données** (18/11) : GV **6,90 → 1,45** ; **135,5 Go** ; corpus v2 **6,90 Go** ; [grammaticalité](../../reports/rapport-grammaticalite-100m.md), [données](../../reports/rapport-donnees-inventaire.md).
 - **N — l'entraînement et les corpus** (18-21/11) : 73 M **4,6792 → 3,0098** ; **150 M** v1 **2,844** / v2 **3,038** ; **nuit** : le palier 1 plafonne à **7,03-7,05** ; **rejeu des fenêtres** ; [nuit](../../reports/rapport-nuit-palier1-110k.md), [rejeu](../../reports/rapport-rejeu-des-fenetres.md), [sélection](../../reports/rapport-selection-contenu.md).
 - **A2.6 — les experts** (24/11) : bande **7,0 Go/s**, PPL **37,2** ; **branchée** sous opt-in (**1,10 Go/jeton · 157 ms → VRAM**), **15/15** tests ; clusters **comptés**, **décision branchée** ; **clos** ; [fiche](../../reports/rapport-a2.6-branchement.md).
-- **A6.2 / A5** (24/11) : **17,3 Go lus** = le **chargement**, pas les experts ; lot **+31 %** de calcul, cache RAM (0/4/16 Go) **sans effet**, manque le **chargement en flux** — [A6.2](../../reports/rapport-a6.2-residence.md) ; 27B : fenêtre **nulle**, **seul gain 0,75× : 1,55 contre 1,71 b/p** — [A5](../../reports/rapport-localite-poids-27b.md).
+- **A6.2 / A5** (24/11) : **17,3 Go lus** = le **chargement**, pas les experts ; lot **+31 %** de calcul, cache RAM (0/4/16 Go) **sans effet**, manque le **flux** — [A6.2](../../reports/rapport-a6.2-residence.md) ; 27B : fenêtre **nulle**, **seul gain 0,75× : 1,55 contre 1,71 b/p** — [A5](../../reports/rapport-localite-poids-27b.md).
 - **A5/A6** : ternaire **plancher** ; hubs, **aucun groupe partagé**. **Listes** : **`liste-h`** (×4,81) ; préfixe **−42/−39/−36 %** ; le masque **amortit** le pas ; **GPU ×1,3-2,1**, bus **÷2,67** — [natif](../../reports/rapport-natif-listes-12m.md), [moteur](../../reports/rapport-drvm-listes.md). **Inkling 2 Mini** : note de veille + 3 expériences (boucle du milieu + porte 0, comptabilité, transitif) — [fiche](../../reports/rapport-inkling-2-mini.md).
 
 ## Les chiffres de l'état
@@ -74,7 +74,7 @@ externes** et la **prochaine action**.
 
 | chantier | frontière (graphe) | bloquant (ressource) | prochaine action |
 |---|---|---|---|
-| **A — le moteur** | **A5 · les listes** | A3.4 Colab ; A5.4 rig+ring ; **A6.2 libre** (MoE 18,56 Go) | **la campagne de nuit des listes** (W = 2 048, 3 densités) ; **A2.6** (experts et tête) |
+| **A — le moteur** | **A5 · les listes** | A3.4 Colab ; A5.4 rig+ring ; **A6.2 libre** (MoE 18,56 Go) | **la nuit du 24-25** (le pas à 3 graines, deux tailles) ; **le flux A6.2** |
 | **B — l'intelligence** | **B13** | **B13 : 183/183, F1 0,7902, 238/239** ; le produit installable (roue, quickstart) ; le tagger 95,75 % ; D1–E2 ; le natif (le banc, la numpy) | **le palier 1** (le corpus épinglé) ; B10.3 bloqué |
 | **N — le natif** | **N2, N4** | N2 : **1 024 — 2,3911 / 2,3522** ; porte 2,7856 ; **[v2](../../reports/rapport-coordination-n2-v2.md)** ; **N4 tranché** — le banc (0,87, répétition 15), l'échelle (le vocabulaire seul), **la numpy (4/4)**, **le 2,40 non reproductible** ([alerte](../../reports/rapport-native-reproductibilite.md)) ; N5 gelé | **épingler le corpus** ([le plan](../../docs/pilotage/natif-plan.md)) ; **`liste-h` dans DRVM** (la structure imposée entre dans le format) |
 | **R — le lecteur** | **R0.7** | **R0.7 — tagger 612 0,9575 ; réel 452 0,9500 ; W2 402 0,9643, H50 0,8607 ; W3 défaut hors ligne ; Y1 `auto` | **J4 — l'or de rôles** ; Panini (les 26 signatures) |

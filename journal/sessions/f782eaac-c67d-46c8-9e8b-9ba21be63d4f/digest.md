@@ -11313,3 +11313,56 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"**A6.2 / A5** (24/11) : **17,3 Go lus** par passe de 192, le lot accélère (**+31 %**) mais **pas les lectures**, cache R … [891 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 4001 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+[still running after 60000ms; moved to background job bash-589]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-589", "timeout_ms": 120000, "wait": true}`
+
+  ```
+15 files changed, 271 insertions(+), 47 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"cache RAM (0/4/16 Go) **sans effet**, manque le **chargement en flux**\",\"cache RAM (0/4/16 Go) **sans effet**, manque  … [278 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 3999 mots (budget 4 000)
+1551:            "--couches-locales" => { o.couches_locales = suivant(i).parse().unwrap(); 2 }
+1552:            "--couches" => {
+1555:                    panic!("--couches attend `a:b` (reçu « {v} »)"));
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && setsid nohup bash -c '\nM=/home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf\necho \"=== 192 jetons, UNE SEULE COUCHE (0:1) ===\"\n/usr/bin/time -v timeout 900 ./drave-core/target/release/drave \"$M\" --ppl /tmp/ids30.txt --cou … [382 caractères tronqués]`
+
+  ```
+=== 192 jetons, UNE SEULE COUCHE (0:1) ===
+perplexité 146593.8794
+File system inputs: 0
+=== fini ===
+mar 24 nov 2026 16:46:54 EST
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && M=/home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf && ~/gpu-env/bin/python -c \"\nimport os,sys\nf=os.open('$M',os.O_RDONLY); t=os.fstat(f).st_size\nos.posix_fadvise(f,0,t,os.POSIX_FADV_DONTNEED); os.close(f); print('evince', … [349 caractères tronqués]`
+
+  ```
+evince 17.28226128220558
+File system inputs: 3834192
+perplexité 146593.8794
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-a6.2-residence.md\"); s=p.read_text()\ns=s.replace(\"\"\"## 3 bis. Ce que cette fiche ne mesure PAS\"\"\",\n\"\"\"**Le contrôle d'une seule couche** (`--couches 0:1` … [870 caractères tronqués]`
+
+  ```
+ok
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+     git add docs/pilotage/en-cours.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"**la campagne de nuit des listes** (W = 2 048, 3 densités) ; **A2.6** (experts et tête)\",\"**la nuit du 24-25** (le pas … [579 caractères tronqués]`
