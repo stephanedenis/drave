@@ -7,14 +7,14 @@
 | Identifiant | `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 07:39 |
-| Durée | 1.7 h |
+| Durée | 1.9 h |
 | Tours | 8 |
-| Messages | 540 |
-| Appels d'outils | 546 |
+| Messages | 544 |
+| Appels d'outils | 550 |
 | Fichiers touchés | 21 |
-| Commandes | 463 |
+| Commandes | 466 |
 | Sous-agents | 0 |
-| Commits | 44 |
+| Commits | 45 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -384,7 +384,7 @@ Mardi 24/11, **7 h 40**. La fenêtre GPU est encore ouverte (jusqu'à 11 h 30) :
 
 ### Tour 8 — continue "Ce qui tourne, et après", il reste un GPU des des coeurs de libres
 
-*59 appels d'outils.* Actions notables :
+*63 appels d'outils.* Actions notables :
 
 - bash — Lancer le diagnostic sur le GPU 1
 - bash — Corriger top_k et relancer le diagnostic
@@ -400,7 +400,7 @@ Mardi 24/11, **7 h 40**. La fenêtre GPU est encore ouverte (jusqu'à 11 h 30) :
 - bash — Voir le panic Rust
 - bash — Parité sur un texte UTF-8 propre
 - bash — Mettre la porte à jour (parité + refus d'une quant inconnue)
-- … et 37 autres
+- … et 40 autres
 
 **Synthèse produite :**
 
@@ -476,7 +476,7 @@ Mardi 24/11, **7 h 40**. La fenêtre GPU est encore ouverte (jusqu'à 11 h 30) :
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 423 autres
+- … et 426 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -604,7 +604,7 @@ Mardi 24/11, **7 h 40**. La fenêtre GPU est encore ouverte (jusqu'à 11 h 30) :
 
 ## 5. Erreurs rencontrées
 
-15 sorties en erreur ou divergentes. Les premières :
+16 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : [stderr] Traceback (most recent call last):   File "<string>", line 1, in <module>     import torch,numpy;print(torch.__version__, numpy.__version__, torch.cuda.is_available())     ^^^^^^^^^^^^^^^^^^ 
 - **T1** : [stderr] Traceback (most recent call last):   File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/codec_listes.py", line 540, in <module>     main()     ~~~~^^   File "/home/stephane/Data13TB/
@@ -668,4 +668,5 @@ Mardi 24/11, **7 h 40**. La fenêtre GPU est encore ouverte (jusqu'à 11 h 30) :
 - SYNTHÈSE — LE CHANTIER LISTES SE CLOS SUR LA QUALITÉ : LA PARCIMONIE N'APPREND RIEN (LE SIGNE SUIT LE lr), CE QUI SURVIT EST LE CODE D'ADRESSES (−1,35 À −1,41),
 - EXÉCUTION — LE CREUX NE GAGNE QUE 10 % SUR GPU (×1,09 AU LOT 1, ×1,32 AU LOT 64) ET PERD AU-DELÀ (×0,52 À 25 %, ×0,32 À 40 %), SUR CPU IL PERD ×2 ; LE GAIN ROBU
 - ÉTAT — LE BUDGET REPASSE SOUS 4 000 MOTS" 2>&1 | tail -1; date; git log --oneline -6 | cut -c1-100
+- EXÉCUTION — LA DISTRIBUTION EST MESURÉE SUR LES ACTIVATIONS : LE K-WTA GARDE 25 %, LA LISTE COÛTE ×2,67 MOINS D'OCTETS QUE LA RANGÉE DENSE, IDENTIQUE SUR LES SI
 

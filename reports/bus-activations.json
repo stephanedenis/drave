@@ -1,0 +1,53 @@
+{
+ "schema": "drave.bus-activations",
+ "version": 1,
+ "modele": "work/listes/pt-natif/hubs-d0.1-g1.pt",
+ "octets_texte": 242,
+ "blocs": [
+  {
+   "bloc": 0,
+   "densite": 0.25,
+   "dense_octets": 1115136,
+   "liste_octets": 418176,
+   "rapport": 2.67
+  },
+  {
+   "bloc": 1,
+   "densite": 0.25,
+   "dense_octets": 1115136,
+   "liste_octets": 418176,
+   "rapport": 2.67
+  },
+  {
+   "bloc": 2,
+   "densite": 0.25,
+   "dense_octets": 1115136,
+   "liste_octets": 418176,
+   "rapport": 2.67
+  },
+  {
+   "bloc": 3,
+   "densite": 0.25,
+   "dense_octets": 1115136,
+   "liste_octets": 418176,
+   "rapport": 2.67
+  },
+  {
+   "bloc": 4,
+   "densite": 0.25,
+   "dense_octets": 1115136,
+   "liste_octets": 418176,
+   "rapport": 2.67
+  },
+  {
+   "bloc": 5,
+   "densite": 0.25,
+   "dense_octets": 1115136,
+   "liste_octets": 418176,
+   "rapport": 2.67
+  }
+ ],
+ "rapport_moyen": 2.67,
+ "densite_moyenne": 0.25,
+ "methode": "activations FFN après k-WTA (25 %), fp16 ; liste = écarts 1 octet (3 si ≥255) + valeurs fp16"
+}

@@ -33,7 +33,21 @@ plus que les zéros économisés.
 **Sur CPU** (mesuré le 23/11, mêmes formes) : à 10 %, CSR = **×0,51** du dense (scipy) et **×0,49**
 (`torch.sparse_csr`) — BLAS est trop efficace pour qu'un noyau creux générique le batte.
 
-## 3. La distribution (les octets sur le bus)
+## 3. La distribution, **mesurée sur les activations d'un vrai modèle**
+
+Le k-WTA du FFN natif garde **25 %** des canaux (par construction). Sur le 11,3 M (`hubs`,
+6 000 pas), 240 octets de texte, activations après k-WTA, fp16 :
+
+| bloc | densité | rangée dense | liste (écarts 1 o + valeurs fp16) | rapport |
+|---|---:|---:|---:|---:|
+| 0 à 5 | **25,0 %** | 1 115 ko | 418 ko | **×2,67** |
+
+**Les six blocs donnent le même chiffre** (la densité est fixée par le k-WTA, pas par la donnée) :
+une activation poussée en liste coûte **2,67× moins d'octets** qu'une rangée dense. La projection
+des poids (§ ci-dessous) donnait ×5 à ×6,7 à 10 % ; ici la densité est de 25 %, et le gain suit :
+**le rapport suit la densité**, partout.
+
+## 3 bis. La projection sur le bus (pour mémoire)
 
 Pour une activation de 4 096 canaux à 10 % de densité, en fp16 :
 

@@ -68,5 +68,15 @@
   "rapport_dense": 5.0,
   "rapport_ecarts": 6.7
  },
- "verdict": "le creux ne gagne qu'a 10 % sur GPU (+9 a +32 %) et perd au-dela ; sur CPU il perd toujours ; le gain robuste est la distribution (x5 a x6,7)"
+ "verdict": "le creux ne gagne qu'a 10 % sur GPU (+9 a +32 %) et perd au-dela ; sur CPU il perd toujours ; le gain robuste est la distribution (x5 a x6,7)",
+ "distribution_mesuree": {
+  "modele": "work/listes/pt-natif/hubs-d0.1-g1.pt",
+  "octets_texte": 240,
+  "densite_kwta": 0.25,
+  "blocs": 6,
+  "dense_octets_par_bloc": 1115100,
+  "liste_octets_par_bloc": 418200,
+  "rapport": 2.67,
+  "note": "les 6 blocs donnent le meme chiffre ; le rapport suit la densite"
+ }
 }

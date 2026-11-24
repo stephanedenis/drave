@@ -8946,3 +8946,63 @@ create mode 100644 reports/rapport-execution-creuse.md
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"ternaire au **plancher**\",\"ternaire **plancher**\")\np.write_text(s); print(\"ok\")\nEOF\ncd /home/stephane/Data13TB/s … [342 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 4000 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+[still running after 60000ms; moved to background job bash-463]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-463", "timeout_ms": 120000, "wait": true}`
+
+  ```
+8 files changed, 37 insertions(+), 15 deletions(-)
+mar 24 nov 2026 09:25:19 EST
+d5e8c16f ÉTAT — LE BUDGET REPASSE SOUS 4 000 MOTS
+5b379db1 EXÉCUTION — LE CREUX NE GAGNE QUE 10 % SUR GPU (×1,09 AU LOT 1, ×1,32 AU LOT 64) ET PERD AU
+329fc727 SYNTHÈSE — LE CHANTIER LISTES SE CLOS SUR LA QUALITÉ : LA PARCIMONIE N'APPREND RIEN (LE SIG
+7b57626d SYNTHÈSE — L'AVANTAGE DU MASQUE EST UN ARTEFACT DE PAS : LE PLAN 2×2 (1,85 / 2,76 / 11,3 M 
+53fb1a29 VEILLE — INKLING 2 MINI : LA BOUCLE DU MILIEU AVEC PORTE NULLE (LE DEGRÉ DE LIBERTÉ QUI MAN
+f8c49c95 ÉTAT — LA PUCE RESPECTE LE BUDGET (3 999 MOTS) ET LE COMPTEUR DES JSON EST À JOUR
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport sys, torch, numpy as np, pathlib, json\nsys.path.insert(0,'.')\nimport torch.nn.functional as F\nfrom tools.native_model import NativeModel, NativeConfig\nck=torch.load(\"work/listes/pt-natif/hu … [2482 caractères tronqués]`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 17, in <module>
+  File "/home/stephane/gpu-env/lib64/python3.13/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/stephane/gpu-env/lib64/python3.13/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/native_model.py", line 121, in forward
+    x = self.embed(ids) + self.pos(torch.arange(s, device=ids.device) + pos_debut)[None]
+                          ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stephane/gpu-env/lib64/python3.13/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/stephane/gpu-env/lib64/python3.13/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/stephane/gpu-env/lib64/python3.13/site-packages/torch/nn/modules/sparse.py", line 189, in fo
+… [488 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport sys, torch, numpy as np, pathlib, json\nsys.path.insert(0,'.')\nimport torch.nn.functional as F\nfrom tools.native_model import NativeModel, NativeConfig\nck=torch.load(\"work/listes/pt-natif/hu … [2270 caractères tronqués]`
+
+  ```
+bloc 0 · densité 25.0% · dense  1115.1 ko · liste   418.2 ko · ×2.67
+bloc 1 · densité 25.0% · dense  1115.1 ko · liste   418.2 ko · ×2.67
+bloc 2 · densité 25.0% · dense  1115.1 ko · liste   418.2 ko · ×2.67
+bloc 3 · densité 25.0% · dense  1115.1 ko · liste   418.2 ko · ×2.67
+bloc 4 · densité 25.0% · dense  1115.1 ko · liste   418.2 ko · ×2.67
+bloc 5 · densité 25.0% · dense  1115.1 ko · liste   418.2 ko · ×2.67
+
+rapport moyen ×2.67 · densité moyenne 25.0%
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-execution-creuse.md\"); s=p.read_text()\ns=s.replace(\"## 3. La distribution (les octets sur le bus)\",\n\"\"\"## 3. La distribution, **mesurée sur les activations d … [2500 caractères tronqués]`
