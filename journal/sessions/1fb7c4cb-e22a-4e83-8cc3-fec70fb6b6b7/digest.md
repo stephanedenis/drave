@@ -7375,3 +7375,38 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/implantation/format-liste-h.md reports/rapport-drvm-listes.md docs/pilotage/en-cours.md && git commit -m \"DOCS — LA SPÉCIFICATION DU PAYLOAD LISTE-H ENTRE DANS docs/implantation : OCTET-À-OCTET, DÉCODAGE EN CINQ ÉTAPES, … [162 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-380]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-380", "timeout_ms": 120000, "wait": true}`
+
+  ```
+17 files changed, 240 insertions(+), 25 deletions(-)
+ create mode 100644 docs/implantation/format-liste-h.md
+[status: completed, exit code: 0]
+  ```
+
+- **write** `{"content": "#!/bin/bash\n# suivi_campagne.sh — l'état d'une campagne de nuit, lu dans son journal, sans le lire à la main.\n#\n# POURQUOI. Une campagne de 45 courses tourne 1 h 10 sans personne : ce qui compte pendant ce\n# temps n'est pas le résultat (il vient à la fin) mais **est-ce que ça avance … [2067 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/suivi_campagne.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && chmod +x tools/suivi_campagne.sh && bash -n tools/suivi_campagne.sh && date && bash tools/suivi_campagne.sh work/listes/nuit-listes-w2048.log 45; echo \"code=$?\"", "description": "Test the campaign monitor"}`
+
+  ```
+lun 23 nov 2026 21:15:49 EST
+courses : 5/45 · en cours : libre d=0.1 graine=3 · 1875 pas (bpb 3.5753)
+dernière course : 72 s · reste ≈ 48 min (si les suivantes coûtent pareil)
+processus : vivant (1)
+code=0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/suivi_campagne.sh && git commit -m \"OUTILS — LE SUIVI DE CAMPAGNE EN UNE LIGNE : COURSES TERMINÉES SUR LE TOTAL, COURSE EN COURS ET SON PAS, ESTIMATION DE FIN, ET CODE 1 SUR OOM/TRACEBACK/PROCESSUS MORT\" 2>&1 | tail - … [166 caractères tronqués]`

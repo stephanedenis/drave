@@ -7,14 +7,14 @@
 | Identifiant | `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-23 13:17 |
-| Durée | 7.9 h |
+| Durée | 8.0 h |
 | Tours | 5 |
-| Messages | 427 |
-| Appels d'outils | 437 |
-| Fichiers touchés | 16 |
-| Commandes | 380 |
+| Messages | 430 |
+| Appels d'outils | 440 |
+| Fichiers touchés | 17 |
+| Commandes | 382 |
 | Sous-agents | 0 |
-| Commits | 24 |
+| Commits | 25 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -271,7 +271,7 @@ Suivi : `tail -f work/listes/natif-6000.log`. Ensuite : `bash tools/nuit-listes.
 
 ### Tour 5 — c'est trop tranquille, fais un suivi périodique pour t'assurer que les tâches avancent
 
-*19 appels d'outils.* Actions notables :
+*22 appels d'outils.* Actions notables :
 
 - bash — Poll the 6000-step campaign
 - bash — Read the 6000-step results
@@ -287,7 +287,7 @@ Suivi : `tail -f work/listes/natif-6000.log`. Ensuite : `bash tools/nuit-listes.
 - bash — Launch the W=2048 bench curve
 - bash — Check implantation docs style
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/format-liste-h.md`
-- … et 4 autres
+- … et 7 autres
 
 **Synthèse produite :**
 
@@ -315,6 +315,7 @@ Suivi : `tail -f work/listes/natif-6000.log`. Ensuite : `bash tools/nuit-listes.
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-natif-listes-12m.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-alerte-ppl-73m.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/format-liste-h.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/suivi_campagne.sh` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -358,7 +359,7 @@ Suivi : `tail -f work/listes/natif-6000.log`. Ensuite : `bash tools/nuit-listes.
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 340 autres
+- … et 342 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -529,4 +530,5 @@ Suivi : `tail -f work/listes/natif-6000.log`. Ensuite : `bash tools/nuit-listes.
 - JOURNAL — LE 23/11 EN FIN DE REMISÉE : LE PARETO EXACT (LE LISTÉ BAT LE 2 BITS DE 0,41 BPB SOUS ~11 Mo, LE DENSE INT4 REPREND AU-DESSUS), LE DÉCODEUR À TABLE PL
 - NATIF — 6 000 PAS NE REFERMENT PAS L'ÉCART (2,1645 CONTRE 1,8948, +14,2 % AU LIEU DE +10,8 %) ; QUANTIFIER LE DENSE NON-FFN DONNE 3,61 Mo À BPB ÉGAL (×12,51) ET
 - DOCS — LA SPÉCIFICATION DU PAYLOAD LISTE-H ENTRE DANS docs/implantation : OCTET-À-OCTET, DÉCODAGE EN CINQ ÉTAPES, RÈGLES DE L'ENCODEUR (HUBS À 100 %, KRAFT, NON
+- OUTILS — LE SUIVI DE CAMPAGNE EN UNE LIGNE : COURSES TERMINÉES SUR LE TOTAL, COURSE EN COURS ET SON PAS, ESTIMATION DE FIN, ET CODE 1 SUR OOM/TRACEBACK/PROCESSU
 
