@@ -11679,3 +11679,87 @@ create mode 100644 tools/nuit-24-11.sh
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && pgrep -fa \"nuit-24-11\" | grep -v pgrep; echo \"---\"; python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=re.sub(r\"\\*\\*Mis à jour : [^*]+\\*\\*\", \"**Mis à jour : 2026-11-24, … [388 caractères tronqués]`
+
+  ```
+2979135 bash -c sleep 11652; bash tools/nuit-24-11.sh > work/listes/nuit-24-11.log 2>&1; echo FINI >> work/listes/nuit-24-11.log
+---
+ok
+  T0 max : 3989 mots (budget 4 000)
+[still running after 60000ms; moved to background job bash-610]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-610", "timeout_ms": 120000, "wait": true}`
+
+  ```
+13 files changed, 45 insertions(+), 21 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && setsid nohup bash -c '\nexport CUDA_VISIBLE_DEVICES=0\nPY=~/gpu-env/bin/python\nfor LR in 2e-4 3e-4 5e-4 1e-3 2e-3; do\n  for V in libre uniforme; do\n    echo \"=== $V lr=$LR ===\"\n    $PY tools/bench_listes.py --variantes $V --den … [527 caractères tronqués]`
+
+  ```
+=== libre lr=2e-4 ===
+mar 24 nov 2026 17:21:47 EST
+  ```
+
+- **bash** `{"command": "sleep 600; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -E \"^===|^    bpb\" work/listes/balayage-lr.log | tail -8; echo \"--- portes ---\"; grep -c \"✅\" work/portes-1125-05h.log; grep \"❌\" work/portes-1125-05h.log | awk '{print $1}' | sort -u | tr '\\n' ' '", "des … [66 caractères tronqués]`
+
+  ```
+[still running after 600000ms; moved to background job bash-612]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-612", "timeout_ms": 180000, "wait": true}`
+
+  ```
+mar 24 nov 2026 17:32:11 EST
+=== libre lr=2e-4 ===
+=== uniforme lr=2e-4 ===
+=== libre lr=3e-4 ===
+=== uniforme lr=3e-4 ===
+=== libre lr=5e-4 ===
+=== uniforme lr=5e-4 ===
+=== libre lr=1e-3 ===
+--- portes ---
+67
+porte-indice porte-melange 
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-612 (bash: sleep 600; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -E "^===|^    bpb" work/listes/balayage-lr.log | tail -8; echo "--- portes ---"; grep -c "✅" work/portes-1125-05h.log; grep "❌" work/portes-1125-05h.log | awk '{print $1}' | sort -u | tr '\n' ' ') finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "sleep 420; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; tail -2 work/listes/balayage-lr.log; ~/gpu-env/bin/python - <<'EOF'\nimport json, glob, statistics\npts={}\nfor f in sorted(glob.glob('reports/listes-balayage-lr-*.json')):\n    d=json.load(open(f)); v=f.split('-lr-' … [424 caractères tronqués]`
+
+  ```
+mar 24 nov 2026 17:39:46 EST
+}
+=== fini ===
+| lr | libre | uniforme | écart |
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport json, glob\npts={}\nfor f in glob.glob('reports/listes-balayage-lr-*.json'):\n    d=json.load(open(f)); lr=d['config']['lr']\n    for r in d['runs']: pts.setdefault(lr,{})[r['variante']]=r['bpb' … [310 caractères tronqués]`
+
+  ```
+| lr | libre | uniforme | écart |
+|---|---:|---:|---:|
+| 0.0002 | 3.5447 | 3.6191 | +0.0744 |
+| 0.0003 | 3.4902 | 3.5466 | +0.0564 |
+| 0.0005 | 3.1280 | 3.1630 | +0.0349 |
+| 0.001 | 3.5779 | 2.8605 | -0.7174 |
+| 0.002 | 3.8504 | 2.8214 | -1.0290 |
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, json\n# la fiche\np=pathlib.Path(\"reports/rapport-campagne-w2048.md\"); s=p.read_text()\ns=s.replace(\"## 6. Les hypothèses éliminées (diagnostic, 4 courses)\",\n\"\"\"## 5 bis. Le balayage du pas  … [2721 caractères tronqués]`
+
+  ```
+ok
+ok
+1199
+  T0 max : 3992 mots (budget 4 000)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-campagne-w2048.md reports/balayage-lr.json reports/listes-balayage-lr-*.json docs/pilotage/en-cours.md && git commit -m \"BALAYAGE — LA BASCULE DENSE/MASQUÉ EST UNE BIFURCATION À lr ≈ 7e-4 : LE DENSE SE DÉGRAD … [240 caractères tronqués]`

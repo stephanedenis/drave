@@ -1,0 +1,41 @@
+{
+ "schema": "drave.balayage-lr",
+ "version": 1,
+ "date": "2026-11-24",
+ "modele": "2,76 M (d_model 96, 4 blocs, 4 experts × 512, W=2048)",
+ "dispositif": "bench_listes, 2500 pas, seq 192, lot 16, 1 graine, GPU",
+ "points": [
+  {
+   "lr": 0.0002,
+   "libre": 3.5447,
+   "uniforme": 3.6191,
+   "ecart": 0.0744
+  },
+  {
+   "lr": 0.0003,
+   "libre": 3.4902,
+   "uniforme": 3.5466,
+   "ecart": 0.0564
+  },
+  {
+   "lr": 0.0005,
+   "libre": 3.128,
+   "uniforme": 3.163,
+   "ecart": 0.0349
+  },
+  {
+   "lr": 0.001,
+   "libre": 3.5779,
+   "uniforme": 2.8605,
+   "ecart": -0.7174
+  },
+  {
+   "lr": 0.002,
+   "libre": 3.8504,
+   "uniforme": 2.8214,
+   "ecart": -1.029
+  }
+ ],
+ "verdict": "bascule entre 5e-4 et 1e-3 : le dense se degrade au-dela (~7e-4) et le masque elargit la fenetre de stabilite ; au meilleur pas le dense gagne de 0,035 bpb",
+ "controle": "le dense a 5e-4 (3,1280) est meilleur que le masque a 5e-4 (3,1630) ET que le dense a tous les autres pas : le pas est bien la variable"
+}
