@@ -1,0 +1,81 @@
+# Campagne W = 2 048 — le code d'adresses tient, la qualité de la parcimonie dépend du régime (et un confondant reste ouvert)
+
+> **En une ligne** : 45 courses (5 variantes × 3 densités × 3 graines, `W = 2 048`, 1,85 M de
+> paramètres, 2 500 pas, 64 Mo) : le **préfixe partagé gagne toujours sur les adresses**
+> (**−40,9 %** à 5 %, **−38,6 %** à 10 %, **−34,9 %** à 25 %) et Huffman reste dominé (×1,7 à
+> ×3,3) — mais **la qualité s'inverse** : à cette taille, le masque aléatoire **bat le dense de
+> 0,37 à 0,54 bpb**, et le préfixe structuré **perd 0,2 à 0,3 bpb** contre lui. Le résultat de
+> 11,3 M (le dense gagne, le préfixe est le meilleur creux) **ne se transpose pas** : c'est le
+> rapport capacité/données qui décide — et l'échelle d'initialisation des masques est un
+> **confondant non levé**.
+>
+> **Lignes de roadmap** : **A5** (la représentation) et **N** · **Date** : 2026-11-23 · Données :
+> [`listes-huffman.json`](listes-huffman.json) · Dispositif :
+> [`tools/nuit-listes.sh`](../tools/nuit-listes.sh), [`tools/table_campagne.py`](../tools/table_campagne.py).
+
+## 1. Le dispositif
+
+`bench_listes.py`, 45 courses : `libre` (dense), `taille` (prune → réentraînement), `uniforme`
+(masque aléatoire imposé), `hubs` (préfixe partagé imposé), `hubs_zipf` (préfixe + queue de Zipf),
+× densités 5/10/25 %, × graines 1-3. `d_model = 64`, 4 blocs, 4 experts × 512 = **W = 2 048**,
+**1 849 984 paramètres**, 2 500 pas, `seq` 192, lot 16, 64 Mo de train épinglé, validation
+`val.txt` (2 Mo), GPU, **95 s par course**, 70 min au total.
+
+## 2. Les chiffres
+
+| variante | 5 % | 10 % | 25 % |
+|---|---:|---:|---:|
+| `libre` (dense) | **3,5759** ± 0,0136 | — | — |
+| `uniforme` (aléatoire) | **3,2092** ± 0,0443 | **3,1215** ± 0,0283 | **3,0343** ± 0,0464 |
+| `hubs` (préfixe) | 3,5630 ± 0,0144 | 3,3022 ± 0,1195 | 3,3465 ± 0,2057 |
+| `hubs_zipf` | 3,5817 ± 0,0059 | 3,4153 ± 0,1516 | 3,2573 ± 0,1021 |
+| `taille` (après coup) | 3,6245 ± 0,0096 | 3,6074 ± 0,0070 | 3,5982 ± 0,0098 |
+
+**Le code d'adresses, lui, est stable** (bits/liste, moyenne des 3 graines) :
+
+| densité | `hubs` (hub+queue) | `uniforme` (écarts) | gain du préfixe |
+|---|---:|---:|---:|
+| 5 % | **345,5** | 584,8 | **−40,9 %** |
+| 10 % | **593,4** | 965,7 | **−38,6 %** |
+| 25 % | **1 094,6** | 1 680,2 | **−34,9 %** |
+
+Huffman absolu : 931 / 1 999 / 5 317 bits/liste selon la densité, soit **×1,7 à ×3,3** le code
+d'ensemble — la domination déjà mesurée, à une autre échelle.
+
+## 3. Ce que la campagne dit — et ce qu'elle ne dit pas
+
+**Elle dit** que le **préfixe partagé est le meilleur code d'adresses** dans les trois densités,
+avec un gain qui **décroît** quand la densité monte (−41 % → −35 %) : à 25 %, un quart des
+adresses est déjà « toujours là », le préfixe en retire moins.
+
+**Elle dit aussi, et c'est une contradiction avec la fiche de 11,3 M**, que la **qualité ne suit
+pas le même ordre** : ici le masque aléatoire bat le dense de **0,37 à 0,54 bpb** et le préfixe
+structuré de **0,2 à 0,3**. À 11,3 M, c'était l'inverse : le dense gagnait et le préfixe était le
+meilleur des creux. **Le rapport capacité/données décide** : à 1,85 M de paramètres pour 64 Mo et
+7,7 M de jetons, la parcimonie **régularise** ; à 11,3 M, elle **ampute**.
+
+**Ce qu'elle ne dit pas, et qui doit être levé** : `uniforme` et `hubs` reçoivent une
+**initialisation à l'échelle corrigée** (`×√(W/k)` = ×3,16 par poids, pour la même variance de
+sortie), que `libre` **n'a pas**. AdamW est asymptotiquement insensible à l'échelle, mais pas à
+budget fini : l'avantage de +0,37-0,54 bpb du masqué **pourrait être un effet d'initialisation**,
+pas de parcimonie. **Le contrôle manque** : un `libre` initialisé à la même échelle par poids
+(`--echelle-libre`), à ajouter avant toute conclusion sur la qualité.
+
+## 4. Ce qui est solide, ce qui est conditionnel
+
+| résultat | statut |
+|---|---|
+| Huffman absolu dominé par le code d'ensemble (×1,7 à ×3,3) | **solide** (4 campagnes, 3 largeurs) |
+| le préfixe partagé divise le coût des adresses de 35 à 41 % | **solide** (idem) |
+| le gain du préfixe décroît avec la densité | **solide** (−41/−39/−35 %) |
+| la parcimonie aide ou nuit selon la taille du modèle | **conditionnel** (confondant d'init) |
+| `hubs` > `uniforme` en qualité | **contredit** à 1,85 M, confirmé à 11,3 M |
+
+## 5. Prochaine action
+
+1. **le contrôle d'échelle d'init** : `libre` à `×√(W/k)` par poids, 3 graines — il tranche la
+   colonne « qualité » de ce tableau ;
+2. **la même campagne à 34 M** : le point où la capacité bascule (11,3 M penche déjà vers le
+   dense) ;
+3. **le code d'adresses entre au format** (`liste-h`), indépendamment de ce débat : il ne coûte
+   rien et il divise le support.

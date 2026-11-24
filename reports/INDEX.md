@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **845 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **846 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -124,6 +124,7 @@
 | [rapport-cache-chunker.md](rapport-cache-chunker.md) | Cache du chunker — validation indépendante : ×11,0 à 160 tokens, égalité 612/612 |
 | [rapport-cache-experts-vram.md](rapport-cache-experts-vram.md) | Rapport — un cache d'experts en VRAM pour Kimi-K3 : mesuré, et pourquoi c'est non |
 | [rapport-campagne-parcimonie.md](rapport-campagne-parcimonie.md) | Campagne « parcimonie imposée » — synthèse |
+| [rapport-campagne-w2048.md](rapport-campagne-w2048.md) | Campagne W = 2 048 — le code d'adresses tient, la qualité de la parcimonie dépend du régime (et un confondant reste ouvert) |
 | [rapport-capteur-hebbien.md](rapport-capteur-hebbien.md) | Capteur hebbien — apprendre des logs d'activation |
 | [rapport-carte-raisonnement-naturel.md](rapport-carte-raisonnement-naturel.md) | La carte du raisonnement naturel : quatre mesures, trois courbes, deux axes |
 | [rapport-cerveau-corrections.md](rapport-cerveau-corrections.md) | Corrections B12 — ce que le stress des sous-agents a changé |

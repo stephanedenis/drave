@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**37 commits** · **4 session(s)** · **8 thème(s)**
+**38 commits** · **4 session(s)** · **8 thème(s)**
 
 ## Thèmes du jour
 
@@ -14,7 +14,7 @@
 | distribue | 5 | [distribue.md](distribue.md) |
 | docs | 2 | [docs.md](docs.md) |
 | memoire | 2 | [memoire.md](memoire.md) |
-| mesures | 8 | [mesures.md](mesures.md) |
+| mesures | 9 | [mesures.md](mesures.md) |
 | modele | 9 | [modele.md](modele.md) |
 | moteur | 7 | [moteur.md](moteur.md) |
 | outils | 2 | [outils.md](outils.md) |
@@ -25,7 +25,7 @@
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
 | `12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6` | Combien font 17 × 23 | 2026-11-23 11:35 | 0.0 h | [rapport](../sessions/12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6/rapport.md) · [digest](../sessions/12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6/digest.md) |
-| `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` | Optimisation Drave natif par adressage Huffman | 2026-11-23 13:17 | 8.5 h | [rapport](../sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/rapport.md) · [digest](../sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/digest.md) |
+| `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` | Optimisation Drave natif par adressage Huffman | 2026-11-23 13:17 | 9.2 h | [rapport](../sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/rapport.md) · [digest](../sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/digest.md) |
 | `a9775987-49a7-4c03-82b1-375e8f0c5e03` | Clôturer les sessions du workspace | 2026-11-22 09:31 | 33.5 h | [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md) |
 | `be8f61ed-3c24-4e20-9373-1cb30f8605f6` | Ternary-Bonsai-2-27B comme candidat pour Drave | 2026-11-22 09:43 | 27.6 h | [rapport](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md) · [digest](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md) |
 
@@ -70,6 +70,7 @@
 | 21:11 | `91ba4526` | DOCS — LA SPÉCIFICATION DU PAYLOAD LISTE-H ENTRE DANS docs/implantation : OCTET-À-OCTET, DÉCODAGE EN CINQ ÉTAPES, RÈGLES DE L'ENCODEUR (HUBS À 100 %, KRAFT, NON-NUL, ÉCHELLES) ET CE QUE LE FORMAT N'EST PAS |
 | 21:16 | `50114942` | OUTILS — LE SUIVI DE CAMPAGNE EN UNE LIGNE : COURSES TERMINÉES SUR LE TOTAL, COURSE EN COURS ET SON PAS, ESTIMATION DE FIN, ET CODE 1 SUR OOM/TRACEBACK/PROCESSUS MORT |
 | 21:30 | `5195f22d` | OUTILS — LA TABLE DE CAMPAGNE EN MARKDOWN (BPB, ÉCART-TYPE, COÛT DES ADRESSES, GAIN DU PRÉFIXE PAR DENSITÉ) ; LE GAIN D'ADRESSES EST −41,8 % À 5 %, −39,4 % À 10 %, −36,0 % À 25 % |
+| 21:45 | `faca6220` | OUTILS — LE SUIVI DE CAMPAGNE ESTIME LA FIN SUR LA DURÉE MOYENNE DU PROCESSUS (ET NON SUR LE DERNIER PAS IMPRIMÉ, QUI VAUT 0 AU DÉBUT D'UNE COURSE) |
 
 ## Le récit de la journée (écrit à la main)
 

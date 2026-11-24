@@ -44,14 +44,14 @@
 
 - **Coût, agent local, DeepSeek V4.1** : **149,03 $** DSH contre **0,148 $** professeur (**1 005×**) ; **Qwen3-30B-A3B local** : **5/5** outils, **0,42 s** contre **1,34 s** (**3,2×**), **0 $** ; **règle 11** : GPU0, allowlist ; **Windows** : `local-win` (TUI MIT, `pwsh`), LAN clé ; **DeepSeek** : tout sur `deepseek-flash` (V4.1), le Pro retiré des configs (VS Code, extension, Continue, professeur, DSH), **20 tests** ; [coût](../../reports/rapport-cout-deux-usages.md), [local](../../reports/rapport-agent-local-qwen3.md), [windows](../../reports/rapport-agent-local-windows.md), [v4.1](../../reports/rapport-deepseek-v41.md).
 - **N2 — 100 M mesuré** : greedy **0,882** vs **0,884** (34 M), répétition **6** vs **9** ([banc](../../reports/rapport-banc-generation-100m.md)) ; **val épinglé 4,6792** contre **4,0139** (**+16,57 %**) — [pin](../../reports/rapport-corpus-epingle.md), [val](../../reports/rapport-natif-val-deux-decoupages.md).
-- **L — le bloc langue** : contrat ; frontière script 1,0 / langue 0,137/0,9687 ; fusion réparée **0,9309/0,8226/0,8784/0,9954**.
+- **L** : contrat ; frontière script 1,0 / langue 0,137/0,9687 ; fusion **0,9309/0,8226/0,8784/0,9954**.
 - **R0.7 / W2–W3 — le tagger** : 402 **0,9198 → 0,9643**, H50 **0,6842 → 0,8607** ; défaut hors ligne **0 socket** ; **lot 612** : POS **0,9572** contre **0,8625** (**+9,47**), **0 refus**, **0,01869 $** — [W2](../../reports/rapport-tagger-h50.md), [lot](../../reports/rapport-tagger-612.md).
-- **Panini** : **14 atomes** ; UDHR **418/438** ; J3.2 **5/21** langues ; B2 **négatif** ; B1 **60 paires**, calibration **42/44** ; CIC et B3 **42/42** ; [atomes](../../reports/rapport-atomes-niveaux.md), [B1](../../reports/rapport-protocole-date.md), [CIC](../../reports/rapport-cic-v2.md).
+- **Panini** : **14 atomes** ; UDHR **418/438** ; J3.2 **5/21** langues ; B2 **négatif** ; B1 **60 paires**, calibration **42/44** ; [atomes](../../reports/rapport-atomes-niveaux.md), [B1](../../reports/rapport-protocole-date.md), [CIC](../../reports/rapport-cic-v2.md).
 - **N4 — grammaticalité et données** (18/11) : GV **6,90 → 1,45** (34 → 73 M) ; **135,5 Go**, **7,5 Go** exploitable ; corpus v2 **6,90 Go** épinglé (`9861fb39…`) ; [grammaticalité](../../reports/rapport-grammaticalite-100m.md), [données](../../reports/rapport-donnees-inventaire.md).
 - **N — l'entraînement et les corpus** (18-21/11) : 73 M **4,6792 → 3,0098** ; **150 M** v1 **2,844** / v2 **3,038** ; **nuit** : le palier 1 plafonne à **7,03-7,05** ; **rejeu des fenêtres** (`--compteur-suite` validé) ; [nuit](../../reports/rapport-nuit-palier1-110k.md), [rejeu](../../reports/rapport-rejeu-des-fenetres.md), [sélection](../../reports/rapport-selection-contenu.md).
 - **A2.6 — la règle des experts** (18-19/11) : bande **7,0 Go/s**, PPL **37,2013** ; **branchée** sous opt-in (**1,10 Go/jeton · 156,9 ms → VRAM**), **15/15** tests ; restent la **décision** et la lecture des clusters ; [branchement](../../reports/rapport-a2.6-branchement.md).
 - **A5 — localité des poids, 27B** : fenêtre **nulle** ; **seul gain, 0,75× : 1,55 b/p contre 1,71** (**−9 à −13 %**) — [fiche](../../reports/rapport-localite-poids-27b.md), [JSON](../../reports/localite-poids-27b.json).
-- **A5/A6 et les listes** (22-23/11) : ternaire au **plancher d'entropie** ; hubs, **aucun groupe partagé**. **Listes** : **`liste-h`** (×4,81 ; non-FFN quantifié **3,61 Mo**) ; à **11,3 M** 10 % coûtent **+10,8 %** (**+14,2 %** à 6 000 pas) ; préfixe **−42/−39/−36 %** d'adresses ; sortie **0,952**/**0,971** ; **alerte** : 73 M ne reproduit pas son PPL (2,94 → **38,72**) — [natif](../../reports/rapport-natif-listes-12m.md), [moteur](../../reports/rapport-drvm-listes.md), [alerte](../../reports/rapport-alerte-ppl-73m.md).
+- **A5/A6 et les listes** (22-23/11) : ternaire au **plancher d'entropie** ; hubs, **aucun groupe partagé**. **Listes** : **`liste-h`** (×4,81 ; non-FFN **3,61 Mo**) ; à **11,3 M** 10 % coûtent **+10,8 %**, à **1,85 M** la parcimonie **aide** (**−0,37 bpb**), init confondue ; préfixe **−42/−39/−36 %** d'adresses ; sortie **0,952**/**0,971** ; **alerte** : 73 M ne reproduit pas son PPL — [natif](../../reports/rapport-natif-listes-12m.md), [moteur](../../reports/rapport-drvm-listes.md), [alerte](../../reports/rapport-alerte-ppl-73m.md).
 
 ## Les chiffres de l'état
 
@@ -61,7 +61,7 @@
 |---|---|---|
 | portes | **93** (dont `porte-drvm-listes` le 23/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **848** / **1170** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **849** / **1171** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **133** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **240** / **15** (14 terminés, 1 ouvert) | `python3 tools/audit_sessions.py` |

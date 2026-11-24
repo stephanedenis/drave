@@ -7509,3 +7509,113 @@ processus : vivant (1)
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/suivi_campagne.sh\"); s=p.read_text()\ns=s.replace('''duree=$(grep -oE \"· [0-9]+ s$\" \"$LOG\" | tail -1 | tr -dc '0-9')''',\n'''# La durée moyenne se lit sur le PROCESSUS (e … [1069 caractères tronqués]`
+
+  ```
+ok
+courses : 25/45 · en cours : uniforme d=0.25 graine=2 · 1 pas (bpb 7.9822)
+durée moyenne : 93 s · reste ≈ 31 min
+processus : vivant (2)
+[still running after 60000ms; moved to background job bash-387]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-387", "timeout_ms": 120000, "wait": true}`
+
+  ```
+15 files changed, 69 insertions(+), 27 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "sleep 780; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date && bash tools/suivi_campagne.sh work/listes/nuit-listes-w2048.log 45; ls -la reports/listes-huffman.json 2>/dev/null", "description": "Periodic check 3", "timeoutMs": 840000}`
+
+  ```
+[still running after 600000ms; moved to background job bash-388]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-388", "timeout_ms": 240000, "wait": true}`
+
+  ```
+lun 23 nov 2026 22:01:35 EST
+courses : 35/45 · en cours : hubs d=0.25 graine=3 · 625 pas (bpb 3.6140)
+durée moyenne : 93 s · reste ≈ 15 min
+processus : vivant (1)
+[status: completed, exit code: 2]
+  ```
+
+- **bash** `{"command": "sleep 780; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date && bash tools/suivi_campagne.sh work/listes/nuit-listes-w2048.log 45; ls -la reports/listes-huffman.json 2>/dev/null", "description": "Periodic check 4 — should be done", "timeoutMs": 840000}`
+
+  ```
+[still running after 600000ms; moved to background job bash-389]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-389", "timeout_ms": 300000, "wait": true}`
+
+  ```
+lun 23 nov 2026 22:14:54 EST
+courses : 43/45 · en cours : hubs_zipf d=0.25 graine=2 · 1250 pas (bpb 3.5722)
+durée moyenne : 95 s · reste ≈ 3 min
+processus : vivant (1)
+[status: completed, exit code: 2]
+  ```
+
+- **bash** `{"command": "sleep 220; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date && bash tools/suivi_campagne.sh work/listes/nuit-listes-w2048.log 45; echo \"---\"; ls -la reports/listes-huffman.json && python3 tools/table_campagne.py reports/listes-huffman.json --variances 2>&1 | head -30", "desc … [69 caractères tronqués]`
+
+  ```
+lun 23 nov 2026 22:18:46 EST
+courses : 45/45 · en cours : hubs_zipf d=0.25 graine=3 · 2500 pas (bpb 3.2407)
+processus : AUCUN
+  ❌ processus mort alors que la campagne n'est pas finie
+---
+-rw-r--r--. 1 stephane stephane 262889 23 nov 22:17 reports/listes-huffman.json
+### reports/listes-huffman.json · 45 courses · config {'dim': 64, 'blocs': 4, 'experts': 4, 'expert_hidden': 512, 'largeur_listes': 2048, 'seq': 192, 'lot': 16, 'lr': 0.001, 'pas': 2500, 'hub_frac': 0.5, 'device': 'cuda'}
+
+| variante | densité | bpb (n) | Δ vs dense | adresses (bits/liste) | hub+queue | Huffman | hubs |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `hubs` | 5% | 3.5630 ± 0.0144 (3) | — | 579.2 | 345.4 | 931.2 | 408 |
+| `hubs_zipf` | 5% | 3.5817 ± 0.0059 (3) | — | 548.0 | 286.2 | 850.9 | 430 |
+| `libre` | 5% | 3.5759 ± 0.0136 (3) | — | 585.6 | 585.6 | 1061.8 | 0 |
+| `taille` | 5% | 3.6245 ± 0.0096 (3) | +0.0486 | 585.4 | 585.5 | 1063.1 | 0 |
+| `uniforme` | 5% | 3.2092 ± 0.0443 (3) | -0.3667 | 585.2 | 585.2 | 1101.4 | 0 |
+| `hubs` | 10% | 3.3022 ± 0.1195 (3) | — | 963.2 | 593.5 | 1998.5 | 816 |
+| `hubs_zipf` | 10% | 3.4153 ± 0.1516 (3) | — | 926.1 | 505.7 | 1871.5 | 866 |
+| `libre` | 10% | 3.5759 ± 0.0136 (3
+… [895 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Campagne W = 2 048 terminée (45/45) : un résultat qui contredit le précédent — je vérifie et je l'écris
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/suivi_campagne.sh\"); s=p.read_text()\ns=s.replace('''[ \"${fin:-0}\" -gt 0 ] && { echo \"  ✅ campagne terminée\"; exit 0; }\n[ \"$vivant\" -eq 0 ] && { echo \"  ❌ processus m … [853 caractères tronqués]`
+
+  ```
+ok
+courses : 45/45 · en cours : hubs_zipf d=0.25 graine=3 · 2500 pas (bpb 3.2407)
+processus : AUCUN
+  ✅ campagne terminée (45/45)
+code=0
+  ```
+
+- **write** `{"content": "# Campagne W = 2 048 — le code d'adresses tient, la qualité de la parcimonie dépend du régime (et un confondant reste ouvert)\n\n> **En une ligne** : 45 courses (5 variantes × 3 densités × 3 graines, `W = 2 048`, 1,85 M de\n> paramètres, 2 500 pas, 64 Mo) : le **préfixe partagé gagne to … [4569 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-campagne-w2048.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"à **11,3 M** 10 % coûtent **+10,8 %** (**+14,2 %** à 6 000 pas)\",\"à **11,3 M** 10 % coûtent **+10,8 %**, à **1,85  … [913 caractères tronqués]`
+
+  ```
+ok
+849
+1171
+  T0 max : 3989 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=re.sub(r\"\\| fichiers / JSON de résultats \\| \\*\\*[0-9]+\\*\\* / \\*\\*[0-9]+\\*\\* \\|\",\"| fichiers / JSON de résultats |  … [695 caractères tronqués]`

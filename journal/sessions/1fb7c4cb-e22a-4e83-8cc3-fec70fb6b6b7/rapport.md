@@ -7,14 +7,14 @@
 | Identifiant | `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-23 13:17 |
-| Durée | 8.5 h |
+| Durée | 9.2 h |
 | Tours | 5 |
-| Messages | 440 |
-| Appels d'outils | 450 |
-| Fichiers touchés | 18 |
-| Commandes | 387 |
+| Messages | 450 |
+| Appels d'outils | 460 |
+| Fichiers touchés | 19 |
+| Commandes | 393 |
 | Sous-agents | 0 |
-| Commits | 28 |
+| Commits | 29 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -271,7 +271,7 @@ Suivi : `tail -f work/listes/natif-6000.log`. Ensuite : `bash tools/nuit-listes.
 
 ### Tour 5 — c'est trop tranquille, fais un suivi périodique pour t'assurer que les tâches avancent
 
-*32 appels d'outils.* Actions notables :
+*42 appels d'outils.* Actions notables :
 
 - bash — Poll the 6000-step campaign
 - bash — Read the 6000-step results
@@ -287,11 +287,11 @@ Suivi : `tail -f work/listes/natif-6000.log`. Ensuite : `bash tools/nuit-listes.
 - bash — Launch the W=2048 bench curve
 - bash — Check implantation docs style
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/format-liste-h.md`
-- … et 13 autres
+- … et 20 autres
 
 **Synthèse produite :**
 
-⏵ Suivi actif : je surveille la campagne 6 000 pas et j'attaque la quantification du dense non-FFN en parallèle
+⏵ Campagne W = 2 048 terminée (45/45) : un résultat qui contredit le précédent — je vérifie et je l'écris
 
 ## 3. Travail accompli
 
@@ -317,6 +317,7 @@ Suivi : `tail -f work/listes/natif-6000.log`. Ensuite : `bash tools/nuit-listes.
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/format-liste-h.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/suivi_campagne.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/table_campagne.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-campagne-w2048.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -360,7 +361,7 @@ Suivi : `tail -f work/listes/natif-6000.log`. Ensuite : `bash tools/nuit-listes.
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 347 autres
+- … et 353 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -535,4 +536,5 @@ Suivi : `tail -f work/listes/natif-6000.log`. Ensuite : `bash tools/nuit-listes.
 - OUTILS — LA TABLE DE CAMPAGNE EN MARKDOWN (BPB, ÉCART-TYPE, COÛT DES ADRESSES, GAIN DU PRÉFIXE PAR DENSITÉ) ; LE GAIN D'ADRESSES EST −41,8 % À 5 %, −39,4 % À 10
 - OUTILS — LA TABLE DE CAMPAGNE EN MARKDOWN (BPB, ÉCART-TYPE, COÛT DES ADRESSES, GAIN DU PRÉFIXE PAR DENSITÉ) ; LE GAIN D'ADRESSES EST −41,8 % À 5 %, −39,4 % À 10
 - OUTILS — LE SUIVI DE CAMPAGNE ESTIME LA FIN SUR LA DURÉE MOYENNE DU PROCESSUS (ET NON SUR LE DERNIER PAS IMPRIMÉ, QUI VAUT 0 AU DÉBUT D'UNE COURSE)" 2>&1 | tail
+- CAMPAGNE W = 2 048 — LE CODE D'ADRESSES TIENT (PRÉFIXE −41/−39/−35 %, HUFFMAN ×1,7 À 3,3) MAIS LA QUALITÉ S'INVERSE : À 1,85 M LA PARCIMONIE BAT LE DENSE DE 0,3
 

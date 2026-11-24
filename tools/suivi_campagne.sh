@@ -39,6 +39,11 @@ if [ "$erreur" -gt 0 ]; then
     echo "  ❌ erreur(s) dans le journal :"; grep -nE "OutOfMemoryError|Traceback|❌" "$LOG" | tail -3
     exit 1
 fi
+# « terminée » se lit sur le COMPTEUR (courses faites = total), pas sur un marqueur que le
+# script de campagne n'écrit pas toujours : c'est ce qui a donné un faux « processus mort ».
+if [ "${TOTAL:-0}" -gt 0 ] && [ "$terminees" -ge "$TOTAL" ]; then
+    echo "  ✅ campagne terminée ($terminees/$TOTAL)"; exit 0
+fi
 [ "${fin:-0}" -gt 0 ] && { echo "  ✅ campagne terminée"; exit 0; }
-[ "$vivant" -eq 0 ] && { echo "  ❌ processus mort alors que la campagne n'est pas finie"; exit 1; }
+[ "$vivant" -eq 0 ] && { echo "  ❌ processus mort alors que la campagne n'est pas finie ($terminees/$TOTAL)"; exit 1; }
 exit 0
