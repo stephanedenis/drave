@@ -7,14 +7,14 @@
 | Identifiant | `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-23 13:17 |
-| Durée | 10.0 h |
+| Durée | 10.1 h |
 | Tours | 5 |
-| Messages | 465 |
-| Appels d'outils | 475 |
+| Messages | 471 |
+| Appels d'outils | 481 |
 | Fichiers touchés | 19 |
-| Commandes | 405 |
+| Commandes | 409 |
 | Sous-agents | 0 |
-| Commits | 32 |
+| Commits | 34 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -271,7 +271,7 @@ Suivi : `tail -f work/listes/natif-6000.log`. Ensuite : `bash tools/nuit-listes.
 
 ### Tour 5 — c'est trop tranquille, fais un suivi périodique pour t'assurer que les tâches avancent
 
-*57 appels d'outils.* Actions notables :
+*63 appels d'outils.* Actions notables :
 
 - bash — Poll the 6000-step campaign
 - bash — Read the 6000-step results
@@ -287,7 +287,7 @@ Suivi : `tail -f work/listes/natif-6000.log`. Ensuite : `bash tools/nuit-listes.
 - bash — Launch the W=2048 bench curve
 - bash — Check implantation docs style
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/format-liste-h.md`
-- … et 32 autres
+- … et 36 autres
 
 **Synthèse produite :**
 
@@ -361,7 +361,7 @@ Suivi : `tail -f work/listes/natif-6000.log`. Ensuite : `bash tools/nuit-listes.
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 365 autres
+- … et 369 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -540,4 +540,6 @@ Suivi : `tail -f work/listes/natif-6000.log`. Ensuite : `bash tools/nuit-listes.
 - CAMPAGNE W = 2 048 — LE CONFONDANT D'INIT EST LEVÉ : LE DENSE À L'ÉCHELLE DES MASQUES FAIT 3,6327 (PIRE DE 0,057), DONC L'AVANTAGE DE LA PARCIMONIE (−0,454 BPB 
 - CAMPAGNE — LE POINT 2,76 M AGGRAVE L'ÉNIGME : LE DENSE NE BOUGE PAS (3,5759 → 3,5899 QUAND LA CAPACITÉ +50 %) ALORS QUE LE MASQUÉ S'AMÉLIORE (−0,454 → −0,754) ;
 - CAMPAGNE — LE PLATEAU DU DENSE N'EXISTE PAS : À 5 000 PAS IL DESCEND À 3,4485 ET LE MASQUÉ À 2,5605, L'ÉCART S'ÉLARGIT (−0,754 → −0,888) ; NI CAPACITÉ NI PAS, L
+- ÉTAT — LA PUCE DES LISTES RESPECTE LE BUDGET (3 995 MOTS) APRÈS LE CONTRÔLE DU PLATEAU" 2>&1 | tail -2
+- ÉTAT — LA PUCE DES LISTES SE SÉPARE EN DEUX (A5/A6 D'UN CÔTÉ, LE FAIT DE SESSION DE L'AUTRE) : 1 576 MOTS, T0 3 976/4 000, AUCUNE PUCE AU-DESSUS DE 80 MOTS" 2>&
 

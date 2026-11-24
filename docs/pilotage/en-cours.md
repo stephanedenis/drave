@@ -34,7 +34,7 @@
 - **Rôle** : **Listes** — quel code d'adresses pour un poids, après A5/A6. **Plan** : A5 et N.
 - **Ambition** : un codec mesuré en bits exacts. **Stratégie** : le codec, puis le banc, puis la nuit.
 - **Objectif final** : la liste la moins chère à qualité égale, et le code qui la lit.
-- **Fait** : Huffman d'adresses **×2,10** le code d'ensemble (invariant par permutation) ; **préfixe partagé imposé** **−38 %** (`hubs`) à **−45 %** (`hubs_zipf`), pour **+0,0073/+0,0109 bpb** contre **+0,0125** (uniforme) et **+0,0274** (prune → réentraînement) ; [fiche](../../reports/rapport-listes-huffman.md), [JSON](../../reports/listes-huffman-rodage.json).
+- **Fait** : Huffman **×2,10** (invariant par permutation) ; préfixe **−38/−45 %** ; **`liste-h`** dans DRVM (parité **1,4·10⁻⁴**, le Rust refuse) ; non-FFN quantifié **3,61 Mo** ; sortie **0,952**/**0,971** ; **alerte** : 73 M ne reproduit pas son PPL — [fiches](../../reports/rapport-listes-huffman.md), [moteur](../../reports/rapport-drvm-listes.md), [alerte](../../reports/rapport-alerte-ppl-73m.md).
 - **Ce qu'elle fait** : le codec, le banc, la porte.
 - **Ce que font les autres** : N (le palier 1) ; A (A2.6) ; R0.7 (J4).
 - **Prochaine action** : **campagne de nuit** (`tools/nuit-listes.sh`), puis `quant: "liste-h"` dans DRVM + parité de logits.
@@ -51,7 +51,7 @@
 - **N — l'entraînement et les corpus** (18-21/11) : 73 M **4,6792 → 3,0098** ; **150 M** v1 **2,844** / v2 **3,038** ; **nuit** : le palier 1 plafonne à **7,03-7,05** ; **rejeu des fenêtres** (`--compteur-suite` validé) ; [nuit](../../reports/rapport-nuit-palier1-110k.md), [rejeu](../../reports/rapport-rejeu-des-fenetres.md), [sélection](../../reports/rapport-selection-contenu.md).
 - **A2.6 — la règle des experts** (18-19/11) : bande **7,0 Go/s**, PPL **37,2013** ; **branchée** sous opt-in (**1,10 Go/jeton · 156,9 ms → VRAM**), **15/15** tests ; restent la **décision** et la lecture des clusters ; [branchement](../../reports/rapport-a2.6-branchement.md).
 - **A5 — localité des poids, 27B** : fenêtre **nulle** ; **seul gain, 0,75× : 1,55 b/p contre 1,71** (**−9 à −13 %**) — [fiche](../../reports/rapport-localite-poids-27b.md), [JSON](../../reports/localite-poids-27b.json).
-- **A5/A6 et les listes** (22-23/11) : ternaire au **plancher d'entropie** ; hubs, **aucun groupe partagé**. **Listes** : **`liste-h`** (×4,81 ; non-FFN **3,61 Mo**) ; à **11,3 M** 10 % coûtent **+10,8 %**, à **1,85-2,76 M** la parcimonie **aide** (**−0,45 à −0,75 bpb**, init levée ; mécanisme non identifié ; ni plafond ni manque de pas : l'écart s'élargit à 5 000 pas) ; préfixe **−42/−39/−36 %** d'adresses ; sortie **0,952**/**0,971** ; **alerte** : 73 M ne reproduit pas son PPL — [natif](../../reports/rapport-natif-listes-12m.md), [moteur](../../reports/rapport-drvm-listes.md), [alerte](../../reports/rapport-alerte-ppl-73m.md).
+- **A5/A6** (22-23/11) : ternaire au **plancher d'entropie** ; hubs, **aucun groupe partagé**. **Listes** : **`liste-h`** (×4,81) ; préfixe **−42/−39/−36 %** d'adresses ; à **11,3 M** 10 % coûtent **+10,8 %**, à **1,85-2,76 M** la parcimonie **aide** (−0,45 à −0,75, mécanisme non identifié) — [natif](../../reports/rapport-natif-listes-12m.md), [moteur](../../reports/rapport-drvm-listes.md).
 
 ## Les chiffres de l'état
 

@@ -7793,3 +7793,60 @@ processus : AUCUN
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-campagne-w2048.md\"); s=p.read_text()\ns=s.replace(\"**Le mécanisme n'est pas identifié**\",\n\"\"\"**Le « plateau » n'en est pas un** (contrôle à 5 000 pas, `d_mode … [1970 caractères tronqués]`
+
+  ```
+ok
+ok
+  T0 max : 4009 mots (budget 4 000)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[still running after 60000ms; moved to background job bash-405]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-405", "timeout_ms": 120000, "wait": true}`
+
+  ```
+17 files changed, 595 insertions(+), 27 deletions(-)
+ create mode 100644 reports/listes-plateau-dense.json
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"(mécanisme non identifié ; ni plafond ni manque de pas : l'écart s'élargit à 5 000 pas)\",\"(mécanisme non identifié ; l … [439 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 4009 mots (budget 4 000)
+     · puce > 80 mots : **A5/A6 et les listes** (22-23/11) : ternaire au **plancher 
+[still running after 60000ms; moved to background job bash-406]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-406", "timeout_ms": 120000, "wait": true}`
+
+  ```
+nothing to commit, working tree clean
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"Listes\\|A5/A6\" docs/pilotage/en-cours.md | head -5 && sed -n 37,40p docs/pilotage/en-cours.md", "description": "Read current state bullets"}`
+
+  ```
+31:### Session `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` — Listes, l'adressage des poids *(actif)*
+34:- **Rôle** : **Listes** — quel code d'adresses pour un poids, après A5/A6. **Plan** : A5 et N.
+54:- **A5/A6 et les listes** (22-23/11) : ternaire au **plancher d'entropie** ; hubs, **aucun groupe partagé**. **Listes** : **`liste-h`** (×4,81 ; non-FFN **3,61 Mo**) ; à **11,3 M** 10 % coûtent **+10,8 %**, à **1,85-2,76 M** la parcimonie **aide** (**−0,45 à −0,75 bpb**, init levée ; mécanisme non identifié ; ni plafond ni manque de pas : l'écart s'élargit à 5 000 pas) ; préfixe **−42/−39/−36 %** d'adresses ; sortie **0,952**/**0,971** ; **alerte** : 73 M ne reproduit pas son PPL — [natif](../../reports/rapport-natif-listes-12m.md), [moteur](../../reports/rapport-drvm-listes.md), [alerte](../../reports/rapport-alerte-ppl-73m.md).
+87:**Listes** : la nuit et le **décodeur Rust**.
+100:- **N2** : **< 2,5** ? → **oui par la fenêtre** : 2,4759 / 2,4373 au grand corpus (1 024, 30 k pas) ; la porte **propre** reste à 2,7856. **Listes** : à quelle densité la qualité tient-elle ? → la nuit (5/10/25 %).
+- **Fait** : Huffman d'adresses **×2,10** le code d'ensemble (invariant par permutation) ; **préf
+… [517 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\nold_a5=[l for l in s.splitlines() if l.startswith(\"- **A5/A6 et les listes**\")][0]\nnew_a5=\"- **A5/A6** (22-23/11) : ternaire au ** … [1186 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 3976 mots (budget 4 000)
+  en-cours · 1576 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/revue_documentation.py 2>&1 | tail -1 && git add docs/pilotage/en-cours.md && git commit -m \"ÉTAT — LA PUCE DES LISTES SE SÉPARE EN DEUX (A5/A6 D'UN CÔTÉ, LE FAIT DE SESSION DE L'AUTRE) : 1 576 MOTS, T0 3 976/4 000, AU … [102 caractères tronqués]`
