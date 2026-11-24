@@ -2304,5 +2304,50 @@
   },
   "lecture": "le prefixe gagne aux trois densites (-0,055 a -0,093) ; le cout de la parcimonie decroit : +14,7 % a 5 %, +10,8 % a 10 %, +5,0 % a 25 %",
   "source": "reports/listes-natif-densites.json"
+ },
+ "plus_de_pas": {
+  "3000": {
+   "dense": 2.1137,
+   "hubs": 2.3409,
+   "ecart": 0.2272
+  },
+  "6000": {
+   "dense": 1.8948,
+   "hubs": 2.1645,
+   "ecart": 0.2697
+  },
+  "lecture": "les deux apprennent, le dense apprend plus vite : l'ecart s'elargit de 0,042 bpb ; la parcimonie n'est pas un retard de convergence"
+ },
+ "dense_non_ffn": {
+  "poids": 2010000,
+  "avant_mo": 9.4,
+  "apres_mo": 3.61,
+  "ratio": 12.51,
+  "bpb_avant": 2.13045,
+  "bpb_apres": 2.1304,
+  "sans_perte": true
+ },
+ "pareto_6000": {
+  "f32": {
+   "bpb": 1.86977,
+   "octets": 45199008
+  },
+  "dense_int8": {
+   "bpb": 1.87036,
+   "octets": 11765315
+  },
+  "dense_int4": {
+   "bpb": 1.89163,
+   "octets": 7120387
+  },
+  "hubs_10_liste": {
+   "bpb": 2.1304,
+   "octets": 3613763
+  },
+  "dense_2bits": {
+   "bpb": 2.82483,
+   "octets_est": 4330000
+  },
+  "lecture": "a 3,61 Mo le liste bat le dense 2 bits (4,33 Mo) de 0,69 bpb et il est plus petit ; le dense int4 (7,12 Mo) reprend au-dessus de ~6 Mo"
  }
 }

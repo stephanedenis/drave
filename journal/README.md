@@ -104,7 +104,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `1b0cf09a` | Tu travailles dans le dépôt | 2026-11-05 14:22 | 1.0 h | 1 | 100 | 4 | 0 | [rapport](sessions/1b0cf09a-a77a-443d-82e2-68a5d6cacdf0/rapport.md) |
 | `1e7ef596` | Session status update | 2026-11-04 07:25 | 29.8 h | 276 | 1512 | 15 | 296 | [rapport](sessions/1e7ef596-93e6-45f1-b7f2-2940044b6e3a/rapport.md) |
 | `1f9394fb` | — | 2026-10-29 14:10 | 0.0 h | 0 | 0 | 0 | 0 | [rapport](sessions/1f9394fb-6435-4928-9a03-2b258e5a28c5/rapport.md) |
-| `1fb7c4cb` | Optimisation Drave natif par adressage Huffman | 2026-11-23 13:17 | 6.3 h | 4 | 417 | 15 | 22 | [rapport](sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/rapport.md) |
+| `1fb7c4cb` | Optimisation Drave natif par adressage Huffman | 2026-11-23 13:17 | 7.8 h | 5 | 429 | 15 | 23 | [rapport](sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/rapport.md) |
 | `206a4022` | Tu travailles dans le dépôt | 2026-11-04 15:56 | 0.2 h | 1 | 46 | 0 | 0 | [rapport](sessions/206a4022-ab3c-497d-a5fa-0194931c7fa0/rapport.md) |
 | `22bcae27` | Étude de Qtrinet-bootstrap.md | 2026-09-25 11:56 | 74.8 h | 54 | 1227 | 69 | 60 | [rapport](sessions/22bcae27-254b-47b2-acda-87467dab060c/rapport.md) |
 | `22e518ee` | Compléter les autres sessions avant le backlog | 2026-10-31 11:13 | 0.2 h | 1 | 171 | 16 | 0 | [rapport](sessions/22e518ee-81b8-4081-ae1b-f0d7a777a1d7/rapport.md) |

@@ -7,14 +7,14 @@
 | Identifiant | `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-23 13:17 |
-| Durée | 6.3 h |
-| Tours | 4 |
-| Messages | 405 |
-| Appels d'outils | 417 |
+| Durée | 7.8 h |
+| Tours | 5 |
+| Messages | 419 |
+| Appels d'outils | 429 |
 | Fichiers touchés | 15 |
-| Commandes | 363 |
+| Commandes | 374 |
 | Sous-agents | 0 |
-| Commits | 22 |
+| Commits | 23 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -26,6 +26,8 @@
 **Tour 3** — fait les améliorations au moteur, ensuite au natif
 
 **Tour 4** — continue en autonomie jusqu'à l'heure de fin du tarif réduit DeepSeek
+
+**Tour 5** — c'est trop tranquille, fais un suivi périodique pour t'assurer que les tâches avancent
 
 ## 2. Déroulé, étape par étape
 
@@ -208,7 +210,7 @@ Le format n'est **pas** un gain universel : il gagne quand on descend très bas 
 
 ### Tour 4 — continue en autonomie jusqu'à l'heure de fin du tarif réduit DeepSeek
 
-*44 appels d'outils.* Actions notables :
+*45 appels d'outils.* Actions notables :
 
 - bash — Check clock and state
 - bash — Add int4 value mode
@@ -224,11 +226,68 @@ Le format n'est **pas** un gain universel : il gagne quand on descend très bas 
 - bash — Dense shortcut and re-measure load
 - bash — Record decoder improvement and commit
 - bash — Update state and commit decoder improvement
-- … et 23 autres
+- … et 24 autres
 
 **Synthèse produite :**
 
-⏵ Pendant la courbe de densité : la mesure de sortie (génération) sur les deux modèles, comme le veut le miroir
+⏵ Fin de la remisée : bilan du bloc autonome (18 h 20 → 19 h 30) et suite lancée
+
+\## Ce que le bloc autonome a ajouté
+
+**1. Le Pareto n'est plus estimé, il est mesuré** — ajout du mode **`int4`** au format (deux valeurs par octet) et du **dense formaté** :
+
+| format | bpb | Δ vs f32 | fichier |
+|---|---:|---:|---:|
+| f32 | 2,0906 | — | 45,20 Mo |
+| dense int8 (formaté) | 2,0906 | +0,0001 | 17,55 Mo |
+| **dense int4 (formaté)** | **2,1049** | **+0,0143** | **12,90 Mo** |
+| **`hubs` 10 % + `liste-h` int8** | **2,3186** | **+0,2280** | **9,40 Mo** |
+| `hubs` 10 % + int4 / ternaire | 2,3421 / 2,5246 | +0,25 / +0,43 | 8,93 / 8,58 Mo |
+| dense 2 bits (en mémoire) | 2,7294 | +0,6388 | 10,36 Mo |
+
+Le listé **bat le 2 bits de 0,41 bpb** et le ternaire de 0,51 ; le **dense int4 reprend la main au-dessus de ~11 Mo**. Niche étroite, réelle, chiffrée.
+
+**2. Le décodeur à table** (préfixe λ bits) + raccourci dense :
+- creux 10 % : **1 287 → 605 ms** ;
+- **dense int8 : 1 697 → 149 ms, plus rapide que le f32** (173 ms) avec 2,6× moins d'octets.
+
+**3. La courbe de densité** (4 courses, 34 min GPU) : le préfixe imposé **gagne aux trois points** — −0,093 (5 %), −0,055 (10 %), −0,071 (25 %) — et le coût de la parcimonie **décroît** : **+14,7 % → +10,8 % → +5,0 %**.
+
+**4. Le miroir (règle 6)** : la **sortie perd moins que l'entrée** — 0,952 de mots valides contre 0,971 pour +10,8 % de bpb ; le contrôle aléatoire tombe à **0,345**, le banc discrimine.
+
+**5. L'alerte de reproductibilité** : `mix1024-100m-30k.pt` ne reproduit pas son `ppl_val` (2,9406 annoncé, **38,72** par la même fonction, **45,25** par le moteur Rust), fichier et corpus vérifiés — trois corrections proposées au trainer.
+
+\## État
+
+- Commits : `c93baa9f` (Pareto), `85632970` (décodeur), `dd106831` (alerte), `3b39a472` (miroir), `d67d0810` (densités), `c4c19748`, `7d6cc3c7` (journal). Arbre propre.
+- **T0 3 997/4 000**, revue de documentation ✅, portes `etat`, `tableaux`, `codec-listes`, `drvm-listes` vertes ; `ressources` réparée (règle 11) ; `reflexe` conditionnelle (GPU occupé) ; `indice`/`melange` structurelles tolérées.
+- Deux dépassements **antérieurs** restent : `docs/README` (1 022/1 000) et `roadmap` (9 3xx/9 000).
+
+\## Lancé pour la nuit
+
+**`reports/listes-natif-6000.json`** — le modèle creux **rattrape-t-il** avec plus de pas ? (dense contre `hubs`, 6 000 pas, ~34 min GPU, lancé à 19 h 37).
+Suivi : `tail -f work/listes/natif-6000.log`. Ensuite : `bash tools/nuit-listes.sh` pour la courbe W = 2 048, puis
+… [109 caractères tronqués]
+
+### Tour 5 — c'est trop tranquille, fais un suivi périodique pour t'assurer que les tâches avancent
+
+*11 appels d'outils.* Actions notables :
+
+- bash — Poll the 6000-step campaign
+- bash — Read the 6000-step results
+- bash — Add non-FFN 8-bit quantization and measure
+- bash — Fix checkpoint collision and launch the 6000-step Pareto
+- bash — Poll the Pareto run
+- bash — Measure the 6000-step Pareto points
+- bash — Complete the 6000-step Pareto with dense 2-bit
+- bash — Write up the 6000-step result and the new Pareto
+- bash — Update the state with the 6000-step result
+- bash — Trim and commit the 6000-step findings
+- job_output
+
+**Synthèse produite :**
+
+⏵ Suivi actif : je surveille la campagne 6 000 pas et j'attaque la quantification du dense non-FFN en parallèle
 
 ## 3. Travail accompli
 
@@ -294,7 +353,7 @@ Le format n'est **pas** un gain universel : il gagne quand on descend très bas 
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 323 autres
+- … et 334 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -463,4 +522,5 @@ Le format n'est **pas** un gain universel : il gagne quand on descend très bas 
 - ÉTAT — COMPTEURS APRÈS LA FICHE D'ALERTE ET LES TROIS BANCS DE GÉNÉRATION (848 FICHES, 1168 JSON)" 2>&1 | tail -2; grep -E "^  (uniforme|hubs) d=" work/listes/d
 - NATIF — LA COURBE DE DENSITÉ : LE PRÉFIXE GAGNE AUX TROIS POINTS (5 % −0,093, 10 % −0,055, 25 % −0,071 BPB) ET LE COÛT DE LA PARCIMONIE DÉCROÎT (+14,7 %, +10,8 
 - JOURNAL — LE 23/11 EN FIN DE REMISÉE : LE PARETO EXACT (LE LISTÉ BAT LE 2 BITS DE 0,41 BPB SOUS ~11 Mo, LE DENSE INT4 REPREND AU-DESSUS), LE DÉCODEUR À TABLE PL
+- NATIF — 6 000 PAS NE REFERMENT PAS L'ÉCART (2,1645 CONTRE 1,8948, +14,2 % AU LIEU DE +10,8 %) ; QUANTIFIER LE DENSE NON-FFN DONNE 3,61 Mo À BPB ÉGAL (×12,51) ET
 

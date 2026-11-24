@@ -44,7 +44,8 @@ def _axe(nom: str) -> int:
 
 
 def ecrire(ckpt: str, sortie: str, densite: float, seuil_hub: float,
-           placement: str = "local", valeurs: str = "int8") -> dict:
+           placement: str = "local", valeurs: str = "int8",
+           dense_tout: bool = False) -> dict:
     ck = torch.load(ckpt, map_location="cpu", weights_only=False)
     cfg = NativeConfig(**ck["config"])
     modele = NativeModel(cfg)
@@ -56,6 +57,21 @@ def ecrire(ckpt: str, sortie: str, densite: float, seuil_hub: float,
     octets_f32 = 0
     for spec in specs_f32(modele):
         nom = spec.name
+        # Le DENSE non-FFN (attention, embeddings, têtes) : c'est 80 % du fichier restant.
+        # Quantifié à 8 bits par ligne, il ne coûte presque rien en bpb et divise le fichier.
+        if dense_tout and len(spec.shape) == 2 and int(np.prod(spec.shape)) >= 4096 and not any(
+                nom.endswith(f) for f in FFN):
+            w = np.frombuffer(spec.data, dtype=np.float32).reshape(spec.shape)
+            axe = 1 if w.shape[0] > w.shape[1] else 0   # listes le long de la petite dimension
+            bloc = encoder_matrice(w, axe=axe, densite=1.0, valeurs="int8")
+            specs.append(TensorSpec(nom, bloc, dtype="i8", shape=tuple(spec.shape),
+                                    bloc=spec.bloc, quant="liste-h",
+                                    sparsity=0.0))
+            detail[nom] = {"f32": len(spec.data), "liste-h": len(bloc), "valeurs": "int8",
+                           "rapport": round(len(spec.data) / max(1, len(bloc)), 2),
+                           "dense": True}
+            octets_f32 += len(spec.data)
+            continue
         if any(nom.endswith(f) for f in FFN):
             w = np.frombuffer(spec.data, dtype=np.float32).reshape(spec.shape)
             t0 = time.time()
@@ -108,9 +124,12 @@ def main() -> None:
                     help="0 = le support exact du point de contrôle ; >0 = top-k par liste")
     ap.add_argument("--seuil-hub", type=float, default=1.0)
     ap.add_argument("--placement", default="local")
-    ap.add_argument("--valeurs", choices=("int8", "ternaire"), default="int8")
+    ap.add_argument("--valeurs", choices=("int8", "ternaire", "int4"), default="int8")
+    ap.add_argument("--dense-tout", action="store_true",
+                    help="quantifie aussi les tenseurs 2-D non-FFN (8 bits, format liste-h dense)")
     a = ap.parse_args()
-    ecrire(a.checkpoint, a.sortie, a.densite, a.seuil_hub, a.placement, a.valeurs)
+    ecrire(a.checkpoint, a.sortie, a.densite, a.seuil_hub, a.placement, a.valeurs,
+           a.dense_tout)
 
 
 if __name__ == "__main__":

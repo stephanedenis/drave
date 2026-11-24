@@ -32,6 +32,8 @@ DENSITE=${DENSITE:-0.10}
 VARIANTES=${VARIANTES:-"libre uniforme hubs"}
 SORTIE=${SORTIE:-reports/listes-natif-12m.json}
 LOG=${LOG:-work/listes/natif-$(date +%m%d-%Hh%M).log}
+# --sauver inclut le nombre de pas : deux campagnes de budgets différents ne doivent
+# pas s'écraser (mesuré : la campagne 6 000 pas a écrasé les points de contrôle 3 000).
 DEVICE=${DEVICE:-cuda}
 
 if [ "${1:-}" = "--preempte" ]; then
@@ -49,7 +51,7 @@ nohup "$PY" tools/bench_listes.py \
   --dim 224 --blocs 6 --experts 8 --expert-hidden 288 \
   --hub-frac 0.5 --n-lots-eval 10 --device "$DEVICE" \
   --octets-train 64000000 --octets-val 2000000 \
-  --sortie "$SORTIE" --sauver work/listes/pt-natif \
+  --sortie "$SORTIE" --sauver "work/listes/pt-natif-$PAS" \
   --drvm work/listes/drave-n12-hubs.drvm \
   > "$LOG" 2>&1 &
 echo "lancé : pid $! · suivre avec  tail -f $LOG"

@@ -102,6 +102,46 @@ mesure pas le corpus). Et **la perte de sortie est plus petite que la perte d'en
 point de mots valides en greedy (−3,0 en top-20) pour +10,8 % de bpb. Le bpb est un juge plus
 sévère que la lecture ; la répétition, elle, monte d'un cran (3 → 4) en greedy.
 
+## 2 quater. 6 000 pas : l'écart ne se referme pas
+
+Question ouverte du § 2 : le modèle creux rattrape-t-il avec plus de pas ? **Non.**
+
+| budget | dense | `hubs` 10 % | écart |
+|---|---:|---:|---:|
+| 3 000 pas | 2,1137 | 2,3409 | **+0,2272 (+10,8 %)** |
+| 6 000 pas | **1,8948** | **2,1645** | **+0,2697 (+14,2 %)** |
+
+Les deux apprennent (dense −0,219, creux −0,176), mais **le dense apprend plus vite** : l'écart
+absolu s'élargit de 0,042 bpb. La parcimonie n'est pas un retard de convergence qu'on rattrape en
+entraînant plus longtemps — c'est un coût qui s'installe.
+
+## 2 quinquies. Quantifier le dense non-FFN change la niche
+
+Le reste du modèle (attention, embeddings, têtes : 2,01 M de paramètres) était resté en f32 et
+faisait 8,04 Mo des 9,40. **Quantifié à 8 bits par le même codec** (mode dense) :
+
+| modèle `hubs` 6 000 pas | bpb | fichier |
+|---|---:|---:|
+| f32 | 2,1307 | 45,20 Mo |
+| `liste-h` (FFN sparse, reste f32) | 2,1304 | 9,40 Mo |
+| **`liste-h` + dense non-FFN 8 bits** | **2,1304** | **3,61 Mo (×12,51)** |
+
+**Sans perte mesurable** (2,13040 contre 2,13073) et **le fichier passe à 3,61 Mo**. Le Pareto
+complet, tous les points **mesurés par le décodeur** (même modèle, 6 000 pas) :
+
+| format | bpb | fichier |
+|---|---:|---:|
+| f32 | **1,8698** | 45,20 Mo |
+| dense int8 + non-FFN int8 | **1,8704** | 11,77 Mo |
+| **dense int4 + non-FFN int8** | **1,8916** | **7,12 Mo** |
+| **`hubs` 10 % + `liste-h` + non-FFN int8** | **2,1304** | **3,61 Mo** |
+| dense 2 bits + non-FFN int8 | 2,8248 | 4,33 Mo |
+
+**La niche du format s'élargit et se précise** : à 3,61 Mo, le listé entraîné bat le dense 2 bits
+(4,33 Mo) de **0,69 bpb** — et il est plus petit ; le dense int4 (7,12 Mo) le bat de 0,24 au-dessus
+de ~6 Mo. Le dense 2 bits, lui, **s'effondre** avec l'entraînement (2,82 à 6 000 pas contre 2,73 à
+3 000) : la quantification basse est un très mauvais choix à cette échelle.
+
 ## 3. Le dispositif
 
 - **Modèle** : `NativeConfig(d_model=224, n_blocks=6, n_experts=8, expert_hidden=288, top_k=2,

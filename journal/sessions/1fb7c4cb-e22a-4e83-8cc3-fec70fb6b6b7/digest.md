@@ -7050,3 +7050,226 @@ The command keeps running in the background. You will be notified when it finish
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/journal_auto.py >/dev/null 2>&1; python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"journal/2026-11-23/README.md\"); s=p.read_text()\nnotes = \"\"\"### La fin de la remisée : le Pareto exact et le miroir (18 h 20 → 19  … [2134 caractères tronqués]`
+
+  ```
+ok
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+[still running after 60000ms; moved to background job bash-363]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-363", "timeout_ms": 120000, "wait": true}`
+
+  ```
+[s/v7 7d6cc3c7] JOURNAL — LE 23/11 EN FIN DE REMISÉE : LE PARETO EXACT (LE LISTÉ BAT LE 2 BITS DE 0,41 BPB SOUS ~11 Mo, LE DENSE INT4 REPREND AU-DESSUS), LE DÉCODEUR À TABLE PLUS RAPIDE QUE LE F32, LA COURBE DE DENSITÉ ET LE MIROIR DE GÉNÉRATION
+ 14 files changed, 71 insertions(+), 24 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date && setsid nohup env PAS=6000 GRAINES=1 VARIANTES=\"libre hubs\" DEVICE=cuda \\\n  SORTIE=reports/listes-natif-6000.json LOG=work/listes/natif-6000.log \\\n  bash tools/nuit-natif-listes.sh > work/listes/natif-6000-lancement.log  … [213 caractères tronqués]`
+
+  ```
+lun 23 nov 2026 19:37:30 EST
+natif en listes · pas 6000 · graines 1 · densité 0.10 · libre hubs · cuda
+log : work/listes/natif-6000.log · sortie : reports/listes-natif-6000.json
+lancé : pid 1823194 · suivre avec  tail -f work/listes/natif-6000.log
+7d6cc3c7 JOURNAL — LE 23/11 EN FIN DE REMISÉE : LE PARETO EXACT (LE LISTÉ BAT LE 2 BITS DE 0,41 BPB SOUS ~11 M
+d67d0810 NATIF — LA COURBE DE DENSITÉ : LE PRÉFIXE GAGNE AUX TROIS POINTS (5 % −0,093, 10 % −0,055, 25 % −0,07
+c4c19748 ÉTAT — COMPTEURS APRÈS LA FICHE D'ALERTE ET LES TROIS BANCS DE GÉNÉRATION (848 FICHES, 1168 JSON)
+3b39a472 NATIF — LE MIROIR : LA SORTIE PERD MOINS QUE L'ENTRÉE (0,952 CONTRE 0,971 DE MOTS VALIDES POUR +10,8 
+e808a346 DEEPSEEK — TOUT PASSE À V4.1 (deepseek-flash) : LE PRO ET LES NOMS LEGACY SORTIS DES CONFIGS (VS CODE
+dd106831 ALERTE — LE 73 M NE REPRODUIT PAS SON PPL_VAL : 2,9406 ANNONCÉ, 38,72 REMESURÉ PAR LA MÊME FONCTION, 
+85632970 MOTEUR — LE DÉCODEUR À TABLE REND LE FORMAT PLUS RAPIDE QUE LE F32 EN DENSE (149 MS CONTRE 173 POUR 2
+c93baa9f NATIF — LE PARETO EST MESURÉ, PLUS ESTIMÉ : LE DENSE INT4 FORMATÉ DONNE 2,1049 À 12,90 MO, LE LISTÉ E
+  ```
+
+### 🤖 Assistant
+
+⏵ Fin de la remisée : bilan du bloc autonome (18 h 20 → 19 h 30) et suite lancée
+
+## Ce que le bloc autonome a ajouté
+
+**1. Le Pareto n'est plus estimé, il est mesuré** — ajout du mode **`int4`** au format (deux valeurs par octet) et du **dense formaté** :
+
+| format | bpb | Δ vs f32 | fichier |
+|---|---:|---:|---:|
+| f32 | 2,0906 | — | 45,20 Mo |
+| dense int8 (formaté) | 2,0906 | +0,0001 | 17,55 Mo |
+| **dense int4 (formaté)** | **2,1049** | **+0,0143** | **12,90 Mo** |
+| **`hubs` 10 % + `liste-h` int8** | **2,3186** | **+0,2280** | **9,40 Mo** |
+| `hubs` 10 % + int4 / ternaire | 2,3421 / 2,5246 | +0,25 / +0,43 | 8,93 / 8,58 Mo |
+| dense 2 bits (en mémoire) | 2,7294 | +0,6388 | 10,36 Mo |
+
+Le listé **bat le 2 bits de 0,41 bpb** et le ternaire de 0,51 ; le **dense int4 reprend la main au-dessus de ~11 Mo**. Niche étroite, réelle, chiffrée.
+
+**2. Le décodeur à table** (préfixe λ bits) + raccourci dense :
+- creux 10 % : **1 287 → 605 ms** ;
+- **dense int8 : 1 697 → 149 ms, plus rapide que le f32** (173 ms) avec 2,6× moins d'octets.
+
+**3. La courbe de densité** (4 courses, 34 min GPU) : le préfixe imposé **gagne aux trois points** — −0,093 (5 %), −0,055 (10 %), −0,071 (25 %) — et le coût de la parcimonie **décroît** : **+14,7 % → +10,8 % → +5,0 %**.
+
+**4. Le miroir (règle 6)** : la **sortie perd moins que l'entrée** — 0,952 de mots valides contre 0,971 pour +10,8 % de bpb ; le contrôle aléatoire tombe à **0,345**, le banc discrimine.
+
+**5. L'alerte de reproductibilité** : `mix1024-100m-30k.pt` ne reproduit pas son `ppl_val` (2,9406 annoncé, **38,72** par la même fonction, **45,25** par le moteur Rust), fichier et corpus vérifiés — trois corrections proposées au trainer.
+
+## État
+
+- Commits : `c93baa9f` (Pareto), `85632970` (décodeur), `dd106831` (alerte), `3b39a472` (miroir), `d67d0810` (densités), `c4c19748`, `7d6cc3c7` (journal). Arbre propre.
+- **T0 3 997/4 000**, revue de documentation ✅, portes `etat`, `tableaux`, `codec-listes`, `drvm-listes` vertes ; `ressources` réparée (règle 11) ; `reflexe` conditionnelle (GPU occupé) ; `indice`/`melange` structurelles tolérées.
+- Deux dépassements **antérieurs** restent : `docs/README` (1 022/1 000) et `roadmap` (9 3xx/9 000).
+
+## Lancé pour la nuit
+
+**`reports/listes-natif-6000.json`** — le modèle creux **rattrape-t-il** avec plus de pas ? (dense contre `hubs`, 6 000 pas, ~34 min GPU, lancé à 19 h 37).
+Suivi : `tail -f work/listes/natif-6000.log`. Ensuite : `bash tools/nuit-listes.sh` pour la courbe W = 2 048, puis le **décodeur Rust** et la **quantification du dense non-FFN** (les deux leviers qui élargiraient la niche).
+
+
+## Tour 5
+
+### 👤 Utilisateur
+
+c'est trop tranquille, fais un suivi périodique pour t'assurer que les tâches avancent
+
+### 🤖 Assistant
+
+⏵ Suivi actif : je surveille la campagne 6 000 pas et j'attaque la quantification du dense non-FFN en parallèle
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date && tail -4 work/listes/natif-6000.log && ps -eo pid,etime,pcpu,args | grep \"[b]ench_listes\" | cut -c1-80 && nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv,noheader", "description": "Poll the 6000-step campaign … [2 caractères tronqués]`
+
+  ```
+lun 23 nov 2026 20:46:28 EST
+  "libre@0.1": 0.0,
+  "hubs@0.1": 0.26972
+ }
+}
+10730 MiB, 0 %
+10730 MiB, 0 %
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E \"^  (libre|hubs) d=|^    bpb [0-9]|pas  (6000|4500|3000)\" work/listes/natif-6000.log | tail -14 && ~/gpu-env/bin/python -c \"\nimport json;d=json.load(open('reports/listes-natif-6000.json'));print(json.dumps(d['conclusion'] … [60 caractères tronqués]`
+
+  ```
+libre d=0.1 graine=1
+    pas  3000 · bpb 2.1291 · 486 s
+    pas  4500 · bpb 1.9840 · 730 s
+    pas  6000 · bpb 1.9184 · 974 s
+    bpb 1.8948 · hubs 0 · hub_bitmap 2304.0 · huffman 2555.4 bits/liste
+  hubs d=0.1 graine=1
+    pas  3000 · bpb 2.3550 · 484 s
+    pas  4500 · bpb 2.2357 · 726 s
+    pas  6000 · bpb 2.1746 · 968 s
+    bpb 2.1645 · hubs 1380 · hub_bitmap 2193.1 · huffman 2291.7 bits/liste
+{
+ "bpb_par_variante": {
+  "libre@0.1": {
+   "bpb_moyen": 1.89479,
+   "bpb_ecart_type": 0.0,
+   "n": 1
+  },
+  "hubs@0.1": {
+   "bpb_moyen": 2.16451,
+   "bpb_ecart_type": 0.0,
+   "n": 1
+  }
+ },
+ "reference_libre": 1.89479,
+ "gain_bpb_libre": {
+  "libre@0.1": 0.0,
+  "hubs@0.1": 0.26972
+ }
+}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/drvm_listes.py\"); s=p.read_text()\ns=s.replace('''def ecrire(ckpt: str, sortie: str, densite: float, seuil_hub: float,\n           placement: str = \"local\", valeurs: str =  … [3232 caractères tronqués]`
+
+  ```
+ok
+ok
+f32 bpb 2.13073
+{
+ "octets": 9396828,
+ "octets_f32": 45199008,
+ "rapport_ffn": 27.8,
+ "densite": 0.0
+}
+liste-h int8                     bpb 2.13045 · 9.40 Mo (x4.81)
+{
+ "octets": 3613763,
+ "octets_f32": 45199008,
+ "rapport_ffn": 13.33,
+ "densite": 0.0
+}
+liste-h int8 + dense non-FFN     bpb 2.13040 · 3.61 Mo (x12.51)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/nuit-natif-listes.sh\"); s=p.read_text()\ns=s.replace('  --sortie \"$SORTIE\" --sauver work/listes/pt-natif \\\\',\n            '  --sortie \"$SORTIE\" --sauver \"work/listes/ … [1083 caractères tronqués]`
+
+  ```
+ok
+=== libre int4 ===
+{
+ "octets": 7120387,
+ "octets_f32": 45199008,
+ "rapport_ffn": 6.54,
+lun 23 nov 2026 20:52:14 EST
+  ```
+
+- **bash** `{"command": "sleep 200; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E \"^=== |bpb |\\\"octets\\\"\" work/listes/pareto6000.log | tail -12; date", "description": "Poll the Pareto run", "timeoutMs": 240000}`
+
+  ```
+=== libre int4 ===
+ "octets": 7120387,
+=== libre int8 ===
+ "octets": 11765315,
+=== hubs int8 ===
+ "octets": 11765315,
+=== mesures bpb ===
+=== fini ===
+lun 23 nov 2026 20:56:08 EST
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -la work/listes/p6000-* 2>/dev/null | awk '{print $5,$9}' && ~/gpu-env/bin/python - <<'EOF'\nimport sys, torch, numpy as np, pathlib\nsys.path.insert(0,'.')\nfrom tools.bpb_natif import charger_modele, bpb\nfrom tools.drvm_listes  … [825 caractères tronqués]`
+
+  ```
+11765315 work/listes/p6000-hubs-int8.drvm
+6084 work/listes/p6000-hubs-int8.drvm.json
+7120387 work/listes/p6000-libre-int4.drvm
+6086 work/listes/p6000-libre-int4.drvm.json
+11765315 work/listes/p6000-libre-int8.drvm
+6086 work/listes/p6000-libre-int8.drvm.json
+{
+ "octets": 3613763,
+ "octets_f32": 45199008,
+ "rapport_ffn": 13.33,
+ "densite": 0.0
+}
+hubs sparse + dense non-FFN : 3.61 Mo x 12.51
+p6000-libre-int4.drvm        bpb 1.89163 · 7.12 Mo
+p6000-libre-int8.drvm        bpb 1.87036 · 11.77 Mo
+p6000-hubs-lh.drvm           bpb 2.13040 · 3.61 Mo
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport sys, torch, numpy as np, pathlib\nsys.path.insert(0,'.')\nfrom tools.native_model import NativeModel, NativeConfig\nfrom tools.bpb_natif import bpb, charger_modele\ndata=torch.frombuffer(bytearr … [1161 caractères tronqués]`
+
+  ```
+f32 (harness)     bpb 1.86977 · 45.20 Mo
+dense 2 bits      bpb 2.82483 · FFN 2.32 Mo · total avec non-FFN int8 ~4.33 Mo
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-natif-listes-12m.md\"); s=p.read_text()\ns=s.replace(\"## 3. Le dispositif\",\n\"\"\"## 2 quater. 6 000 pas : l'écart ne se referme pas\n\nQuestion ouverte du § 2 :  … [3227 caractères tronqués]`
+
+  ```
+ok
+     · compteurs : en-cours.md dit 1169 JSON, le disque en a 1170
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\nold_start=s.index(\"**Listes** : Huffman\")\nold_end=s.index(\"[alerte](../../reports/rapport-alerte-ppl-73m.md).\")+len(\"[alerte … [990 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 4001 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"; sortie **0,952** contre **0,971** ;\",\"; sortie **0,952**/**0,971** ;\")\np.write_text(s); print(\"ok\")\nEOF\ncd /ho … [619 caractères tronqués]`
