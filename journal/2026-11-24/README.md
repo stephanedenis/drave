@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**19 commits** · **4 session(s)** · **7 thème(s)**
+**20 commits** · **4 session(s)** · **7 thème(s)**
 
 ## Thèmes du jour
 
@@ -15,7 +15,7 @@
 | docs | 1 | [docs.md](docs.md) |
 | memoire | 2 | [memoire.md](memoire.md) |
 | mesures | 2 | [mesures.md](mesures.md) |
-| modele | 4 | [modele.md](modele.md) |
+| modele | 5 | [modele.md](modele.md) |
 | moteur | 2 | [moteur.md](moteur.md) |
 | portes | 3 | [portes.md](portes.md) |
 
@@ -51,6 +51,7 @@
 | 12:24 | `0bca5c7a` | A2.6 — DRAVE_COUT_MAX_S ENTRE DANS VARS_LUES (LE TEST LE RÉCLAMAIT : TOUTE LECTURE DRAVE_* DOIT ÊTRE DÉCLARÉE), 149 TESTS VERTS |
 | 12:28 | `3ed968d1` | A2.6 — CLOS : LA RÈGLE VOIT, COMPTE LES CLUSTERS ET DÉCIDE ; LA ROADMAP DÉSIGNE A6.2 (LE MOE 18,56 Go) ET LE NOYAU STRUCTURÉ DES LISTES |
 | 14:38 | `11c5ac5d` | PORTES — PASSE DU 24/11 : 93 PORTES, 90/3 ; INDICE ET MELANGE STRUCTURELLES ; SESSIONS DE CIRCONSTANCE (UN MANDAT MORT PASSÉ EN PAUSE, LE COURANT RAFRAÎCHI) ET REPASSÉE VERTE ; DRVM-LISTES ET CODEC-LISTES VERTES |
+| 16:06 | `e415b479` | A6.2 — LE MOE LIT SON MODÈLE ENTIER PAR PASSE : 17,3 Go À LOT 1 COMME À LOT 192, LE LOT ACCÉLÈRE LE CALCUL (+31 %) MAIS NE DIVISE PAS LES LECTURES, ET UN CACHE RAM DE 4 Go NE CHANGE RIEN ; LA LOI D'ACTIVITÉ, TELLE QUELLE |
 
 ## Le récit de la journée (écrit à la main)
 

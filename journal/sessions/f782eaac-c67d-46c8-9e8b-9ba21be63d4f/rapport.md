@@ -9,12 +9,12 @@
 | Début | 2026-11-24 07:39 |
 | Durée | 8.5 h |
 | Tours | 10 |
-| Messages | 678 |
-| Appels d'outils | 677 |
+| Messages | 680 |
+| Appels d'outils | 679 |
 | Fichiers touchés | 23 |
-| Commandes | 574 |
+| Commandes | 575 |
 | Sous-agents | 0 |
-| Commits | 54 |
+| Commits | 55 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -527,7 +527,7 @@ avec/sans cache sur une génération, et elle est bornée (~20 min sur le 30B).
 
 ### Tour 10 — continue en mode autonome jusqu'à demain 8h
 
-*22 appels d'outils.* Actions notables :
+*24 appels d'outils.* Actions notables :
 
 - create_goal
 - todo_write
@@ -543,7 +543,7 @@ avec/sans cache sur une génération, et elle est bornée (~20 min sur le 30B).
 - bash — Voir la série B (cache RAM)
 - bash — État du job A6.2
 - bash — Corriger le harnais et relancer la série B
-- … et 8 autres
+- … et 9 autres
 
 **Synthèse produite :**
 
@@ -621,7 +621,7 @@ avec/sans cache sur une génération, et elle est bornée (~20 min sur le 30B).
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 534 autres
+- … et 535 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -823,4 +823,5 @@ avec/sans cache sur une génération, et elle est bornée (~20 min sur le 30B).
 - A2.6 — CLOS : LA RÈGLE VOIT, COMPTE LES CLUSTERS ET DÉCIDE ; LA ROADMAP DÉSIGNE A6.2 (LE MOE 18,56 Go) ET LE NOYAU STRUCTURÉ DES LISTES" 2>&1 | tail -1
 - PORTES — PASSE DU 24/11 : 93 PORTES, 90/3 ; INDICE ET MELANGE STRUCTURELLES ; SESSIONS DE CIRCONSTANCE (UN MANDAT MORT PASSÉ EN PAUSE, LE COURANT RAFRAÎCHI) ET 
 - A6.2 — LE MOE LIT SON MODÈLE ENTIER PAR PASSE : 17,3 Go À LOT 1 COMME À LOT 192, LE LOT ACCÉLÈRE LE CALCUL (+31 %) MAIS NE DIVISE PAS LES LECTURES, ET UN CACHE 
+- ÉTAT — A6.2 ET A5 FUSIONNENT EN UNE PUCE (DIX PUÇES, BUDGET TENU)" 2>&1 | tail -1
 

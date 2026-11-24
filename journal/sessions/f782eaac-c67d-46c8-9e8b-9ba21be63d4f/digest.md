@@ -11128,3 +11128,20 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"**A6.2** (24/11) : **17,3 Go lus** par passe de 192 jetons ; le lot accélère (**+31 %**), **ne divise pas** ; cache RAM  … [791 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 4002 mots (budget 4 000)
+     · 11 puces dans « Ce qui est en cours » > 10
+[still running after 60000ms; moved to background job bash-574]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-574", "timeout_ms": 120000, "wait": true}`
+
+  ```
+create mode 100644 reports/rapport-a6.2-residence.md
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"\"\"- **A6.2** (24/11) : **17,3 Go lus** par passe de 192 ; le lot accélère (**+31 %**) mais **pas les lectures** ; cach … [1058 caractères tronqués]`

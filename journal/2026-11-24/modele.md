@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (4)
+## Commits du jour (5)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -12,10 +12,11 @@
 | 08:49 | `dc6270eb` | CORRECTION — LE BASCULEMENT N'EST PAS LA TAILLE, C'EST LA RECETTE : LE MÊME MODÈLE DE 2,76 M DONNE −0,754 (192/16/1e-3) ET +0,304 (256/32/5e-4), SOIT 1,06 BPB DE BASCULE ; LA COURBE DE CAPACITÉ ÉTAIT CONFONDUE, LE CODE D'ADRESSES N'EST PAS AFFECTÉ | `en-cours.md`, `README.md`, `distribue.md` (+13) |
 | 09:11 | `329fc727` | SYNTHÈSE — LE CHANTIER LISTES SE CLOS SUR LA QUALITÉ : LA PARCIMONIE N'APPREND RIEN (LE SIGNE SUIT LE lr), CE QUI SURVIT EST LE CODE D'ADRESSES (−1,35 À −1,41), LE FORMAT (÷3,7 À ÷12,5, QUASI SANS PERTE) ET LES DEUX DÉCODEURS ; LA QUESTION PASSE À L'EXÉCUTION ET À LA DISTRIBUTION | `en-cours.md`, `README.md`, `distribue.md` (+10) |
 | 09:39 | `44ca0bb6` | EXÉCUTION — LA MESURE EST REFAITE AU REPOS : LE CREUX GAGNE ×2,12 AU LOT 1 (ET NON ×1,09, PRIS PENDANT DEUX ENTRAÎNEMENTS) ET ×1,29 AU LOT 64 À 10 % ; LE BSR TRITON EST PIRE QUE LE DENSE (×0,5) | `en-cours.md`, `README.md`, `distribue.md` (+13) |
+| 16:06 | `e415b479` | A6.2 — LE MOE LIT SON MODÈLE ENTIER PAR PASSE : 17,3 Go À LOT 1 COMME À LOT 192, LE LOT ACCÉLÈRE LE CALCUL (+31 %) MAIS NE DIVISE PAS LES LECTURES, ET UN CACHE RAM DE 4 Go NE CHANGE RIEN ; LA LOI D'ACTIVITÉ, TELLE QUELLE | `en-cours.md`, `README.md`, `distribue.md` (+13) |
 
 ## Chiffres du jour
 
-`10 %` · `×2,12` · `×1,09` · `×1,29` · `×0,5` · `÷3,7` · `÷12,5` · `0,754` · `0,304` · `2,0924` · `2,2207` · `0,128`
+`+31 %` · `17,3 Go` · `4 Go` · `10 %` · `×2,12` · `×1,09` · `×1,29` · `×0,5` · `÷3,7` · `÷12,5` · `0,754` · `0,304`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
@@ -28,6 +29,7 @@
 
 ## Mesures et rapports touchés
 
+- [reports/rapport-a6.2-residence.md](../../reports/rapport-a6.2-residence.md)
 - [reports/rapport-campagne-w2048.md](../../reports/rapport-campagne-w2048.md)
 - [reports/rapport-execution-creuse.md](../../reports/rapport-execution-creuse.md)
 - [reports/rapport-natif-listes-12m.md](../../reports/rapport-natif-listes-12m.md)
