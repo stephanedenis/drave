@@ -4,16 +4,17 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (2)
+## Commits du jour (3)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 08:06 | `87a86ead` | MOTEUR — LE DÉCODEUR RUST DE LISTE-H EST LÀ : MÊME PERPLEXITÉ QUE NUMPY (3,5843 SUR 180 OCTETS, 284,1022 SUR LE PETIT MODÈLE) ET REFUS D'UNE QUANT INCONNUE (CODE 3) ; DIAGNOSTIC — QUATRE HYPOTHÈSES TOMBENT (ROUTAGE, PAS, INIT, BUDGET), LE MASQUE CHANGE LA DYNAMIQUE ET PERSONNE NE LA REPRODUIT | `en-cours.md`, `liste_h.rs`, `main.rs` (+18) |
 | 08:52 | `f8c49c95` | ÉTAT — LA PUCE RESPECTE LE BUDGET (3 999 MOTS) ET LE COMPTEUR DES JSON EST À JOUR | `en-cours.md`, `README.md`, `distribue.md` (+9) |
+| 09:19 | `5b379db1` | EXÉCUTION — LE CREUX NE GAGNE QUE 10 % SUR GPU (×1,09 AU LOT 1, ×1,32 AU LOT 64) ET PERD AU-DELÀ (×0,52 À 25 %, ×0,32 À 40 %), SUR CPU IL PERD ×2 ; LE GAIN ROBUSTE EST LA DISTRIBUTION (BUS ÷5 À ÷6,7) — LE FORMAT SE JUSTIFIE PAR LE BUS, PAS PAR LA QUALITÉ | `en-cours.md`, `README.md`, `distribue.md` (+12) |
 
 ## Chiffres du jour
 
-`3,5843` · `284,1022`
+`10 %` · `25 %` · `40 %` · `×1,09` · `×1,32` · `×0,52` · `×0,32` · `×2` · `÷5` · `÷6,7` · `3,5843` · `284,1022`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
@@ -26,8 +27,10 @@
 
 ## Mesures et rapports touchés
 
+- [reports/INDEX.md](../../reports/INDEX.md)
 - [reports/rapport-campagne-w2048.md](../../reports/rapport-campagne-w2048.md)
 - [reports/rapport-drvm-listes.md](../../reports/rapport-drvm-listes.md)
+- [reports/rapport-execution-creuse.md](../../reports/rapport-execution-creuse.md)
 
 <!-- notes -->
 

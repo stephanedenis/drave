@@ -8929,3 +8929,20 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"le masque **amortit un pas trop grand** ; **GPU ×1,09-1,32 à 10 %**, bus **÷5**\",\"le masque **amortit un pas trop gran … [737 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 4001 mots (budget 4 000)
+  848 fiches → reports/INDEX.md
+[still running after 60000ms; moved to background job bash-462]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-462", "timeout_ms": 120000, "wait": true}`
+
+  ```
+create mode 100644 reports/rapport-execution-creuse.md
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"ternaire au **plancher**\",\"ternaire **plancher**\")\np.write_text(s); print(\"ok\")\nEOF\ncd /home/stephane/Data13TB/s … [342 caractères tronqués]`
