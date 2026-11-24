@@ -11831,3 +11831,56 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"(**bascule à ~7e-4**)\",\"(**bascule à ~5,5e-4**)\")\ns=re.sub(r\"\\| fichiers / JSON de résultats \\| \\*\\*[0-9]+\ … [700 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 3992 mots (budget 4 000)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[still running after 60000ms; moved to background job bash-621]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-621", "timeout_ms": 120000, "wait": true}`
+
+  ```
+create mode 100644 reports/listes-balayage-lr-uniforme-8e-4.json
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "sleep 600; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c \"✅\" work/portes-1125-05h.log; pgrep -fc \"toutes-les-portes\" || echo \"passe finie\"; tail -2 work/portes-1125-05h.log; ls -d work/portes-1124-* 2>/dev/null | tail -2", "description": "Fin de la passe préc … [26 caractères tronqués]`
+
+  ```
+[still running after 600000ms; moved to background job bash-622]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-622", "timeout_ms": 300000, "wait": true}`
+
+  ```
+mar 24 nov 2026 18:16:53 EST
+91
+3
+Journaux complets : work/portes-1124-16h15
+FINI
+work/portes-1124-12h45.log
+work/portes-1124-16h15
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-622 (bash: sleep 600; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c "✅" work/portes-1125-05h.log; pgrep -fc "toutes-les-portes" || echo "passe finie"; tail -2 work/portes-1125-05h.log; ls -d work/portes-1124-* 2>/dev/null | tail -2) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && wc -l work/portes-1124-16h15/registre.txt; awk '$2 != 0 {print $1, $2}' work/portes-1124-16h15/registre.txt; mv work/portes-1125-05h.log work/portes-1124-16h.log 2>/dev/null; ls -la work/portes-1124-16h.log 2>/dev/null | head -1; pgr … [102 caractères tronqués]`
+
+  ```
+94 work/portes-1124-16h15/registre.txt
+porte-indice 1
+porte-melange 1
+porte-sessions 1
+--- 90
+-rw-r--r--. 1 stephane stephane 14750 24 nov 18:13 work/portes-1124-16h.log
+2992927 bash -c sleep 45756; bash tools/toutes-les-portes.sh > work/portes-1125-05h.log 2>&1; echo FINI >> work/portes-1125-05h.log
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/references-non-regression.md\"); s=p.read_text()\ns=s.replace(\"\"\"> **Passe — 2026-11-24 :** **93 portes, 90/3** — `indice` (874 s) et `melange` (107 s)\"\"\",\n\"\" … [1481 caractères tronqués]`
