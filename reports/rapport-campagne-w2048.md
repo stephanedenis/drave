@@ -78,11 +78,37 @@ contradiction avec le 11,3 M est réelle, et elle tient au **rapport capacité/d
 | la parcimonie aide ou nuit selon la taille du modèle | **mesuré** : −0,454 à 1,85 M, +0,227 à 11,3 M ; le confondant d'init est levé |
 | `hubs` > `uniforme` en qualité | **contredit** à 1,85 M, confirmé à 11,3 M |
 
-## 5. Prochaine action
+## 5. Le point de capacité à 2,8 M : la parcimonie aide encore, et le dense ne bouge pas
+
+Troisième point de la courbe (même dispositif, `d_model = 96` → **2 760 392** paramètres, 9 courses) :
+
+| taille | `libre` | `uniforme` 10 % | `hubs` 10 % | uniforme − libre |
+|---|---:|---:|---:|---:|
+| 1,85 M | 3,5759 | 3,1215 | 3,3022 | **−0,454** |
+| **2,76 M** | **3,5899** | **2,8364** | 3,0028 | **−0,754** |
+| 11,30 M (W = 2 304) | 2,1137 | 2,3963 | 2,3409 | **+0,283** |
+
+**Ce n'est pas un effet de capacité au sens ordinaire** : le dense **ne bouge pas** de 1,85 à
+2,76 M (3,5759 → 3,5899, +0,014 quand la capacité augmente de 50 %), alors que le masqué
+**s'améliore** (3,1215 → 2,8364). Si la parcimonie n'était qu'une régularisation, elle
+s'affaiblirait avec la capacité ; ici elle se renforce.
+
+**Le mécanisme n'est pas identifié**, et il faut le dire : trois hypothèses restent ouvertes —
+(i) une **dynamique d'optimisation** du FFN dense dans ce régime (le modèle dense plafonne),
+(ii) l'**échelle d'activation** du FFN masqué (la correction `√(W/k)` change les entrées du
+`down`), (iii) un effet de **routage des experts** (top-2 sur 4) qui se dégrade avec `d_model`.
+Le contrôle d'init écarte déjà la seule version « naive » de (ii).
+
+**Ce qui n'est pas affecté** : le code d'adresses. À 2,76 M, le préfixe donne **589,8** bits/liste
+contre **966,0** pour les écarts, soit **−38,9 %**, et Huffman **2 005,6** (×3,4) — la même
+hiérarchie, au troisième point de mesure.
+
+## 6. Prochaine action
 
 1. ~~le contrôle d'échelle d'init~~ — **fait** : `libre_echelle` 3,6327 contre 3,5759, l'init
    n'explique rien ;
 2. **la même campagne à 34 M** : le point où la capacité bascule (11,3 M penche déjà vers le
-   dense) ;
+   dense) — et, avant elle, **un diagnostic du plateau du dense** (`d_model` 64 et 96 bloqués à
+   3,58 : est-ce le routeur, l'échelle d'activation, ou le budget de pas ?) ;
 3. **le code d'adresses entre au format** (`liste-h`), indépendamment de ce débat : il ne coûte
    rien et il divise le support.

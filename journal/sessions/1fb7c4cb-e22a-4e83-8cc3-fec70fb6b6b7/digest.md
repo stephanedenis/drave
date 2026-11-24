@@ -7674,3 +7674,78 @@ processus : AUCUN
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-campagne-w2048.md\"); s=p.read_text()\ns=s.replace(\"\"\"**Ce qu'elle ne dit pas, et qui doit être levé** : `uniforme` et `hubs` reçoivent une\n**initialisation à l' … [3025 caractères tronqués]`
+
+  ```
+ok
+ok
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  T0 max : 3989 mots (budget 4 000)
+[still running after 60000ms; moved to background job bash-397]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-397", "timeout_ms": 120000, "wait": true}`
+
+  ```
+18 files changed, 1517 insertions(+), 36 deletions(-)
+ create mode 100644 reports/listes-controle-init.json
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && setsid nohup ~/gpu-env/bin/python tools/bench_listes.py \\\n  --variantes libre uniforme hubs --densites 0.10 --graines 1 2 3 \\\n  --pas 2500 --seq 192 --lot 16 --lr 1e-3 --dim 96 --blocs 4 --experts 4 --expert-hidden 512 \\\n  --hu … [363 caractères tronqués]`
+
+  ```
+libre d=0.1 graine=1
+    pas     1 · bpb 7.8036 · 0 s
+lun 23 nov 2026 22:45:21 EST
+courses : 0/9 · en cours : libre d=0.1 graine=1 · 1 pas (bpb 7.8036)
+processus : vivant (2)
+  ```
+
+- **bash** `{"command": "sleep 420; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date && bash tools/suivi_campagne.sh work/listes/capacite-28m.log 9; grep -E \"^    bpb [0-9]\" work/listes/capacite-28m.log", "description": "Monitor the capacity run", "timeoutMs": 480000}`
+
+  ```
+lun 23 nov 2026 22:52:46 EST
+courses : 4/9 · en cours : uniforme d=0.1 graine=2 · 625 pas (bpb 3.5848)
+durée moyenne : 112 s · reste ≈ 9 min
+processus : vivant (2)
+    bpb 3.5779 · hubs 0 · hub_bitmap 2048.0 · huffman 2188.3 bits/liste
+    bpb 3.5920 · hubs 0 · hub_bitmap 2048.0 · huffman 2183.8 bits/liste
+    bpb 3.6000 · hubs 0 · hub_bitmap 2048.0 · huffman 2182.6 bits/liste
+    bpb 2.8605 · hubs 0 · hub_bitmap 2048.0 · huffman 2246.7 bits/liste
+  ```
+
+- **bash** `{"command": "sleep 500; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date && bash tools/suivi_campagne.sh work/listes/capacite-28m.log 9; grep -E \"^    bpb [0-9]\" work/listes/capacite-28m.log; ls -la reports/listes-capacite-28m.json 2>/dev/null", "description": "Collect the capacity bisec … [27 caractères tronqués]`
+
+  ```
+lun 23 nov 2026 23:02:16 EST
+courses : 9/9 · en cours : hubs d=0.1 graine=3 · 2500 pas (bpb 2.9229)
+processus : AUCUN
+  ✅ campagne terminée (9/9)
+    bpb 3.5779 · hubs 0 · hub_bitmap 2048.0 · huffman 2188.3 bits/liste
+    bpb 3.5920 · hubs 0 · hub_bitmap 2048.0 · huffman 2183.8 bits/liste
+    bpb 3.6000 · hubs 0 · hub_bitmap 2048.0 · huffman 2182.6 bits/liste
+    bpb 2.8605 · hubs 0 · hub_bitmap 2048.0 · huffman 2246.7 bits/liste
+    bpb 2.7911 · hubs 0 · hub_bitmap 2048.0 · huffman 2247.0 bits/liste
+    bpb 2.8577 · hubs 0 · hub_bitmap 2048.0 · huffman 2247.1 bits/liste
+    bpb 3.0353 · hubs 816 · hub_bitmap 1953.8 · huffman 2005.6 bits/liste
+    bpb 2.9658 · hubs 816 · hub_bitmap 1953.8 · huffman 2005.6 bits/liste
+    bpb 3.0074 · hubs 816 · hub_bitmap 1953.8 · huffman 2005.7 bits/liste
+-rw-r--r--. 1 stephane stephane 52989 23 nov 23:00 reports/listes-capacite-28m.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport json\nd=json.load(open('reports/listes-capacite-28m.json'))\nfor r in d['runs']:\n    f=r['codecs']['ffn_total']; b=f['bits_par_liste']\n    print(f\"{r['variante']:9s} bpb {r['bpb']:.4f} · para … [171 caractères tronqués]`
+
+  ```
+libre     bpb 3.5779 · params 2760392 · gapE 966.0 hubE 966.0 huff 2188.3
+libre     bpb 3.5920 · params 2760392 · gapE 966.0 hubE 966.0 huff 2183.8
+libre     bpb 3.6000 · params 2760392 · gapE 965.9 hubE 965.9 huff 2182.6
+uniforme  bpb 2.8605 · params 2760392 · gapE 965.8 hubE 965.8 huff 2246.7
+uniforme  bpb 2.7911 · params 2760392 · gapE 966.1 hubE 966.1 huff 2247.0
+uniforme  bpb 2.8577 · params 2760392 · gapE 966.0 hubE 966.1 huff 2247.1
+hubs      bpb 3.0353 · params 2760392 · gapE 963.4 hubE 589.8 huff 2005.6
+hubs      bpb 2.9658 · params 2760392 · gapE 962.7 hubE 590.0 huff 2005.6
+hubs      bpb 3.0074 · params 2760392 · gapE 962.6 hubE 590.1 huff 2005.7
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-campagne-w2048.md\"); s=p.read_text()\ns=s.replace(\"## 5. Prochaine action\",\n\"\"\"## 5. Le point de capacité à 2,8 M : la parcimonie aide encore, et le dense ne  … [3873 caractères tronqués]`
