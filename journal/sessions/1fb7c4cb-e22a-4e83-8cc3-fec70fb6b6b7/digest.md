@@ -7749,3 +7749,47 @@ hubs      bpb 3.0074 · params 2760392 · gapE 962.6 hubE 590.1 huff 2005.7
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-campagne-w2048.md\"); s=p.read_text()\ns=s.replace(\"## 5. Prochaine action\",\n\"\"\"## 5. Le point de capacité à 2,8 M : la parcimonie aide encore, et le dense ne  … [3873 caractères tronqués]`
+
+  ```
+ok
+ok
+  T0 max : 3995 mots (budget 4 000)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[still running after 60000ms; moved to background job bash-402]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-402", "timeout_ms": 120000, "wait": true}`
+
+  ```
+17 files changed, 2250 insertions(+), 28 deletions(-)
+ create mode 100644 reports/listes-capacite-28m.json
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && setsid nohup ~/gpu-env/bin/python tools/bench_listes.py \\\n  --variantes libre uniforme --densites 0.10 --graines 1 \\\n  --pas 5000 --seq 192 --lot 16 --lr 1e-3 --dim 96 --blocs 4 --experts 4 --expert-hidden 512 \\\n  --hub-frac 0. … [362 caractères tronqués]`
+
+  ```
+libre d=0.1 graine=1
+    pas     1 · bpb 7.8036 · 0 s
+courses : 0/2 · en cours : libre d=0.1 graine=1 · 1 pas (bpb 7.8036)
+processus : vivant (3)
+lun 23 nov 2026 23:07:55 EST
+  ```
+
+- **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date && bash tools/suivi_campagne.sh work/listes/plateau-dense.log 2; grep -E \"^    bpb [0-9]|pas  (2500|5000)\" work/listes/plateau-dense.log | tail -6", "description": "Collect the plateau diagnostic", "timeoutMs": 6000 … [3 caractères tronqués]`
+
+  ```
+lun 23 nov 2026 23:17:14 EST
+courses : 2/2 · en cours : uniforme d=0.1 graine=1 · 5000 pas (bpb 2.5014)
+processus : AUCUN
+  ✅ campagne terminée (2/2)
+    pas  2500 · bpb 3.5481 · 82 s
+    pas  5000 · bpb 3.4027 · 184 s
+    bpb 3.4485 · hubs 0 · hub_bitmap 2048.0 · huffman 2186.4 bits/liste
+    pas  2500 · bpb 2.7891 · 90 s
+    pas  5000 · bpb 2.5014 · 182 s
+    bpb 2.5605 · hubs 0 · hub_bitmap 2048.0 · huffman 2246.7 bits/liste
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-campagne-w2048.md\"); s=p.read_text()\ns=s.replace(\"**Le mécanisme n'est pas identifié**\",\n\"\"\"**Le « plateau » n'en est pas un** (contrôle à 5 000 pas, `d_mode … [1970 caractères tronqués]`

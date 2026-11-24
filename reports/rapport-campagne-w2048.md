@@ -93,6 +93,12 @@ Troisième point de la courbe (même dispositif, `d_model = 96` → **2 760 392*
 **s'améliore** (3,1215 → 2,8364). Si la parcimonie n'était qu'une régularisation, elle
 s'affaiblirait avec la capacité ; ici elle se renforce.
 
+**Le « plateau » n'en est pas un** (contrôle à 5 000 pas, `d_model` 96, 1 graine) : le dense
+passe de 3,5899 à **3,4485** (−0,14) et le masqué de 2,8364 à **2,5605** (−0,28) — les deux
+apprennent encore, et **l'écart s'élargit** (−0,754 → **−0,888**). Ce n'est donc ni un plafond de
+capacité, ni un manque de pas du dense : le masqué converge plus vite **et plus bas** dans ce
+régime.
+
 **Le mécanisme n'est pas identifié**, et il faut le dire : trois hypothèses restent ouvertes —
 (i) une **dynamique d'optimisation** du FFN dense dans ce régime (le modèle dense plafonne),
 (ii) l'**échelle d'activation** du FFN masqué (la correction `√(W/k)` change les entrées du

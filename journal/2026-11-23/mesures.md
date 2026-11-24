@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (9)
+## Commits du jour (10)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -17,23 +17,25 @@
 | 19:06 | `c4c19748` | ÉTAT — COMPTEURS APRÈS LA FICHE D'ALERTE ET LES TROIS BANCS DE GÉNÉRATION (848 FICHES, 1168 JSON) | `en-cours.md`, `README.md`, `mesures.md` (+6) |
 | 21:30 | `5195f22d` | OUTILS — LA TABLE DE CAMPAGNE EN MARKDOWN (BPB, ÉCART-TYPE, COÛT DES ADRESSES, GAIN DU PRÉFIXE PAR DENSITÉ) ; LE GAIN D'ADRESSES EST −41,8 % À 5 %, −39,4 % À 10 %, −36,0 % À 25 % | `en-cours.md`, `README.md`, `distribue.md` (+13) |
 | 21:45 | `faca6220` | OUTILS — LE SUIVI DE CAMPAGNE ESTIME LA FIN SUR LA DURÉE MOYENNE DU PROCESSUS (ET NON SUR LE DERNIER PAS IMPRIMÉ, QUI VAUT 0 AU DÉBUT D'UNE COURSE) | `README.md`, `distribue.md`, `docs.md` (+12) |
+| 23:04 | `1c64920e` | CAMPAGNE — LE POINT 2,76 M AGGRAVE L'ÉNIGME : LE DENSE NE BOUGE PAS (3,5759 → 3,5899 QUAND LA CAPACITÉ +50 %) ALORS QUE LE MASQUÉ S'AMÉLIORE (−0,454 → −0,754) ; CE N'EST DONC PAS UNE RÉGULARISATION, LE MÉCANISME RESTE À IDENTIFIER — LE CODE D'ADRESSES, LUI, DONNE −38,9 % AU TROISIÈME POINT | `en-cours.md`, `README.md`, `distribue.md` (+14) |
 
 ## Chiffres du jour
 
-`−41,8 %` · `5 %` · `−39,4 %` · `10 %` · `−36,0 %` · `25 %` · `+10,8 %` · `0,952` · `0,971` · `0,345` · `×4,81` · `9,40 Mo`
+`+50 %` · `−38,9 %` · `3,5759` · `3,5899` · `0,454` · `0,754` · `−41,8 %` · `5 %` · `−39,4 %` · `10 %` · `−36,0 %` · `25 %`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
 ## Sessions actives ce jour
 
 - `12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6` — Combien font 17 × 23 (début 2026-11-23 11:35, 0.0 h) → [rapport](../sessions/12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6/rapport.md) · [digest](../sessions/12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6/digest.md)
-- `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` — Optimisation Drave natif par adressage Huffman (début 2026-11-23 13:17, 9.8 h) → [rapport](../sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/rapport.md) · [digest](../sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/digest.md)
+- `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` — Optimisation Drave natif par adressage Huffman (début 2026-11-23 13:17, 10.0 h) → [rapport](../sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/rapport.md) · [digest](../sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/digest.md)
 - `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Clôturer les sessions du workspace (début 2026-11-22 09:31, 33.5 h) → [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md)
 - `be8f61ed-3c24-4e20-9373-1cb30f8605f6` — Ternary-Bonsai-2-27B comme candidat pour Drave (début 2026-11-22 09:43, 27.6 h) → [rapport](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md) · [digest](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md)
 
 ## Mesures et rapports touchés
 
 - [reports/INDEX.md](../../reports/INDEX.md)
+- [reports/rapport-campagne-w2048.md](../../reports/rapport-campagne-w2048.md)
 - [reports/rapport-final-bonsai-ternaire.md](../../reports/rapport-final-bonsai-ternaire.md)
 - [reports/rapport-natif-listes-12m.md](../../reports/rapport-natif-listes-12m.md)
 - [reports/rapport-topologie-64-couches.md](../../reports/rapport-topologie-64-couches.md)

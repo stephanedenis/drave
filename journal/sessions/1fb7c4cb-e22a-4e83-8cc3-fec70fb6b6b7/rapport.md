@@ -7,14 +7,14 @@
 | Identifiant | `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-23 13:17 |
-| Durée | 9.8 h |
+| Durée | 10.0 h |
 | Tours | 5 |
-| Messages | 461 |
-| Appels d'outils | 471 |
+| Messages | 465 |
+| Appels d'outils | 475 |
 | Fichiers touchés | 19 |
-| Commandes | 402 |
+| Commandes | 405 |
 | Sous-agents | 0 |
-| Commits | 31 |
+| Commits | 32 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -271,7 +271,7 @@ Suivi : `tail -f work/listes/natif-6000.log`. Ensuite : `bash tools/nuit-listes.
 
 ### Tour 5 — c'est trop tranquille, fais un suivi périodique pour t'assurer que les tâches avancent
 
-*53 appels d'outils.* Actions notables :
+*57 appels d'outils.* Actions notables :
 
 - bash — Poll the 6000-step campaign
 - bash — Read the 6000-step results
@@ -287,7 +287,7 @@ Suivi : `tail -f work/listes/natif-6000.log`. Ensuite : `bash tools/nuit-listes.
 - bash — Launch the W=2048 bench curve
 - bash — Check implantation docs style
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/format-liste-h.md`
-- … et 29 autres
+- … et 32 autres
 
 **Synthèse produite :**
 
@@ -361,7 +361,7 @@ Suivi : `tail -f work/listes/natif-6000.log`. Ensuite : `bash tools/nuit-listes.
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 362 autres
+- … et 365 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -539,4 +539,5 @@ Suivi : `tail -f work/listes/natif-6000.log`. Ensuite : `bash tools/nuit-listes.
 - CAMPAGNE W = 2 048 — LE CODE D'ADRESSES TIENT (PRÉFIXE −41/−39/−35 %, HUFFMAN ×1,7 À 3,3) MAIS LA QUALITÉ S'INVERSE : À 1,85 M LA PARCIMONIE BAT LE DENSE DE 0,3
 - CAMPAGNE W = 2 048 — LE CONFONDANT D'INIT EST LEVÉ : LE DENSE À L'ÉCHELLE DES MASQUES FAIT 3,6327 (PIRE DE 0,057), DONC L'AVANTAGE DE LA PARCIMONIE (−0,454 BPB 
 - CAMPAGNE — LE POINT 2,76 M AGGRAVE L'ÉNIGME : LE DENSE NE BOUGE PAS (3,5759 → 3,5899 QUAND LA CAPACITÉ +50 %) ALORS QUE LE MASQUÉ S'AMÉLIORE (−0,454 → −0,754) ;
+- CAMPAGNE — LE PLATEAU DU DENSE N'EXISTE PAS : À 5 000 PAS IL DESCEND À 3,4485 ET LE MASQUÉ À 2,5605, L'ÉCART S'ÉLARGIT (−0,754 → −0,888) ; NI CAPACITÉ NI PAS, L
 
