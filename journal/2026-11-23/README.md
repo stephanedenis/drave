@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**31 commits** · **4 session(s)** · **8 thème(s)**
+**32 commits** · **4 session(s)** · **8 thème(s)**
 
 ## Thèmes du jour
 
@@ -15,7 +15,7 @@
 | docs | 1 | [docs.md](docs.md) |
 | memoire | 2 | [memoire.md](memoire.md) |
 | mesures | 7 | [mesures.md](mesures.md) |
-| modele | 7 | [modele.md](modele.md) |
+| modele | 8 | [modele.md](modele.md) |
 | moteur | 6 | [moteur.md](moteur.md) |
 | outils | 2 | [outils.md](outils.md) |
 | portes | 2 | [portes.md](portes.md) |
@@ -25,7 +25,7 @@
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
 | `12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6` | Combien font 17 × 23 | 2026-11-23 11:35 | 0.0 h | [rapport](../sessions/12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6/rapport.md) · [digest](../sessions/12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6/digest.md) |
-| `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` | Optimisation Drave natif par adressage Huffman | 2026-11-23 13:17 | 6.2 h | [rapport](../sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/rapport.md) · [digest](../sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/digest.md) |
+| `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` | Optimisation Drave natif par adressage Huffman | 2026-11-23 13:17 | 6.3 h | [rapport](../sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/rapport.md) · [digest](../sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/digest.md) |
 | `a9775987-49a7-4c03-82b1-375e8f0c5e03` | Clôturer les sessions du workspace | 2026-11-22 09:31 | 33.5 h | [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md) |
 | `be8f61ed-3c24-4e20-9373-1cb30f8605f6` | Ternary-Bonsai-2-27B comme candidat pour Drave | 2026-11-22 09:43 | 27.6 h | [rapport](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/rapport.md) · [digest](../sessions/be8f61ed-3c24-4e20-9373-1cb30f8605f6/digest.md) |
 
@@ -64,10 +64,37 @@
 | 18:58 | `e808a346` | DEEPSEEK — TOUT PASSE À V4.1 (deepseek-flash) : LE PRO ET LES NOMS LEGACY SORTIS DES CONFIGS (VS CODE, EXTENSION, CONTINUE, PROFESSEUR, DSH), 20 TESTS VERTS ; LE PRO RESTE DANS L'API MAIS N'EST PLUS APPELÉ |
 | 19:02 | `3b39a472` | NATIF — LE MIROIR : LA SORTIE PERD MOINS QUE L'ENTRÉE (0,952 CONTRE 0,971 DE MOTS VALIDES POUR +10,8 % DE BPB, ALÉATOIRE 0,345) ; LE BANC DISCRIMINE, LA RÉPÉTITION MONTE DE 3 À 4 EN GREEDY |
 | 19:06 | `c4c19748` | ÉTAT — COMPTEURS APRÈS LA FICHE D'ALERTE ET LES TROIS BANCS DE GÉNÉRATION (848 FICHES, 1168 JSON) |
+| 19:29 | `d67d0810` | NATIF — LA COURBE DE DENSITÉ : LE PRÉFIXE GAGNE AUX TROIS POINTS (5 % −0,093, 10 % −0,055, 25 % −0,071 BPB) ET LE COÛT DE LA PARCIMONIE DÉCROÎT (+14,7 %, +10,8 %, +5,0 %) ; LE DENSE INT4 RESTE DEVANT AU-DESSUS DE ~11 Mo |
 
 ## Le récit de la journée (écrit à la main)
 
 <!-- notes -->
+### La fin de la remisée : le Pareto exact et le miroir (18 h 20 → 19 h 30)
+
+**Le format devient exact.** Ajout du mode `int4` (deux valeurs par octet) et du **dense
+formaté** : le Pareto n'est plus estimé. À taille égale sur le 11,3 M : `hubs` 10 % en `liste-h`
+donne **2,3186** à **9,40 Mo**, le dense int4 **2,1049** à **12,90 Mo**, le dense 2 bits (en
+mémoire) 2,7294 à 10,36 Mo. Le listé **bat le 2 bits de 0,41 bpb** mais le **dense int4 reprend
+la main au-dessus de ~11 Mo** : la niche est étroite et réelle.
+
+**Le décodeur n'est plus le goulot.** Décodeur **à table** (préfixe λ bits) et raccourci dense :
+le DRVM dense int8 se charge en **149 ms contre 173** pour le f32 — **plus vite, avec 2,6× moins
+d'octets** — et le creux à 10 % passe de 1 287 à **605 ms**.
+
+**La courbe de densité** (5/10/25 %, 4 courses, 34 min GPU) : le préfixe imposé **gagne aux trois
+points** (−0,093, −0,055, −0,071 bpb) et le coût de la parcimonie **décroît** (+14,7 %, +10,8 %,
++5,0 %).
+
+**Le miroir (règle 6)** : le banc de génération dit que la **sortie perd moins que l'entrée** —
+0,952 de mots valides contre 0,971 (greedy), pour +10,8 % de bpb ; le contrôle aléatoire tombe à
+**0,345**, donc le banc mesure bien le modèle.
+
+**L'alerte** : le point de contrôle 30 k du 73 M **ne reproduit pas** son `ppl_val` (2,9406
+annoncé, 38,72 remesuré par la même fonction, 45,25 par le moteur Rust) — fichier et corpus
+vérifiés, trois corrections proposées au trainer.
+
+Fiches : [moteur](../../reports/rapport-drvm-listes.md), [natif 11,3 M](../../reports/rapport-natif-listes-12m.md), [alerte](../../reports/rapport-alerte-ppl-73m.md).
+
 ### Le moteur, puis le natif (16 h 40 → 18 h 10)
 
 **Le moteur.** Le format `liste-h` entre dans DRVM : préfixe partagé transmis une fois, queue

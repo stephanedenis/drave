@@ -7,14 +7,14 @@
 | Identifiant | `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-23 13:17 |
-| Durée | 6.2 h |
+| Durée | 6.3 h |
 | Tours | 4 |
-| Messages | 403 |
-| Appels d'outils | 415 |
+| Messages | 405 |
+| Appels d'outils | 417 |
 | Fichiers touchés | 15 |
-| Commandes | 362 |
+| Commandes | 363 |
 | Sous-agents | 0 |
-| Commits | 21 |
+| Commits | 22 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -208,7 +208,7 @@ Le format n'est **pas** un gain universel : il gagne quand on descend très bas 
 
 ### Tour 4 — continue en autonomie jusqu'à l'heure de fin du tarif réduit DeepSeek
 
-*42 appels d'outils.* Actions notables :
+*44 appels d'outils.* Actions notables :
 
 - bash — Check clock and state
 - bash — Add int4 value mode
@@ -224,7 +224,7 @@ Le format n'est **pas** un gain universel : il gagne quand on descend très bas 
 - bash — Dense shortcut and re-measure load
 - bash — Record decoder improvement and commit
 - bash — Update state and commit decoder improvement
-- … et 22 autres
+- … et 23 autres
 
 **Synthèse produite :**
 
@@ -294,7 +294,7 @@ Le format n'est **pas** un gain universel : il gagne quand on descend très bas 
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 322 autres
+- … et 323 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -462,4 +462,5 @@ Le format n'est **pas** un gain universel : il gagne quand on descend très bas 
 - NATIF — LE MIROIR : LA SORTIE PERD MOINS QUE L'ENTRÉE (0,952 CONTRE 0,971 DE MOTS VALIDES POUR +10,8 % DE BPB, ALÉATOIRE 0,345) ; LE BANC DISCRIMINE, LA RÉPÉTIT
 - ÉTAT — COMPTEURS APRÈS LA FICHE D'ALERTE ET LES TROIS BANCS DE GÉNÉRATION (848 FICHES, 1168 JSON)" 2>&1 | tail -2; grep -E "^  (uniforme|hubs) d=" work/listes/d
 - NATIF — LA COURBE DE DENSITÉ : LE PRÉFIXE GAGNE AUX TROIS POINTS (5 % −0,093, 10 % −0,055, 25 % −0,071 BPB) ET LE COÛT DE LA PARCIMONIE DÉCROÎT (+14,7 %, +10,8 
+- JOURNAL — LE 23/11 EN FIN DE REMISÉE : LE PARETO EXACT (LE LISTÉ BAT LE 2 BITS DE 0,41 BPB SOUS ~11 Mo, LE DENSE INT4 REPREND AU-DESSUS), LE DÉCODEUR À TABLE PL
 
