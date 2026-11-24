@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **846 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **847 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -268,6 +268,7 @@
 | [rapport-ie-sous-familles.md](rapport-ie-sous-familles.md) | C3.2d — l'indo-européen à 14,7 % est un effet de composition |
 | [rapport-indices-semantiques-27b.md](rapport-indices-semantiques-27b.md) | Indices sémantiques — la liste afférente est une empreinte de sens, mais elle ne compacte rien |
 | [rapport-inference.md](rapport-inference.md) | Inférence complète en Rust — Qwen2.5-0.5B sans GPU, sans BLAS, sans dépendance |
+| [rapport-inkling-2-mini.md](rapport-inkling-2-mini.md) | Inkling 2 Mini (Thinking Machines, 20/11/2026) — la boucle, la précision native, et ce que Drave peut en tirer |
 | [rapport-inventaire-panini.md](rapport-inventaire-panini.md) | Inventaire Panini — état daté du 7 novembre 2026 |
 | [rapport-j4-seconds-cadres.md](rapport-j4-seconds-cadres.md) | J4 — les seconds cadres : un second annotateur ne confirme pas l'or de rôles (F1 0,71), et certains désaccords sont les erreurs de l'or |
 | [rapport-jeux-symboliques.md](rapport-jeux-symboliques.md) | B5/B6 — les jeux symboliques : 112 surfaces, 100 % au niveau 4, 33/33 paires invariantes |

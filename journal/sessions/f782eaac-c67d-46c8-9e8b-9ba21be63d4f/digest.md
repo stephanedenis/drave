@@ -8779,3 +8779,32 @@ create mode 100644 reports/listes-diag-recette.json
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"la parcimonie aide ou nuit **selon la recette** (−0,75 en 192/16/1e-3, +0,30 en 256/32/5e-4 au même modèle)\",\"la p … [689 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 4000 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[still running after 60000ms; moved to background job bash-451]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-451", "timeout_ms": 120000, "wait": true}`
+
+  ```
+12 files changed, 96 insertions(+), 30 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && setsid nohup env CUDA_VISIBLE_DEVICES=0 ~/gpu-env/bin/python tools/bench_listes.py \\\n  --variantes libre uniforme --densites 0.10 --graines 1 \\\n  --pas 2500 --seq 192 --lot 16 --lr 1e-3 --dim 224 --blocs 6 --experts 8 --expert-hi … [873 caractères tronqués]`
+
+  ```
+libre d=0.1 graine=1
+    pas     1 · bpb 7.3083 · 0 s
+  libre d=0.1 graine=1
+    pas     1 · bpb 8.0701 · 0 s
+0, 1318 MiB, 98 %
+1, 1610 MiB, 98 %
+  ```
+
+- **bash** `{"command": "sleep 420; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; echo \"--- 1,85 M natif ---\"; bash tools/suivi_campagne.sh work/listes/2x2-1m8-natif.log 2; grep -E \"^    bpb [0-9]\" work/listes/2x2-1m8-natif.log; echo \"--- 11,3 M banc ---\"; bash tools/suivi_campagne.sh work/l … [144 caractères tronqués]`

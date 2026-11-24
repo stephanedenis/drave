@@ -12,12 +12,15 @@
   `reports/cout-api.json`, `docs/pilotage/plans-tarif.md`, `AGENTS.md` (règle 12),
   `docs/methode/ressources.md`, `docs/pilotage/en-cours.md`.
 - **Fichiers réservés** : les mêmes ; aucun autre mandat n'écrit.
-- **Heartbeat** : 2026-11-23 18:55 EST
+- **Heartbeat** : 2026-11-24 08:55 EST
 - **Prochaine action** : **Windows** (test, ufw, BYOK 4.1 natif) ; **session longue**,
   **routeur**, **préemption**.
 - **État** : actif
 - **Fait — clôture** : les cinq mandats ouverts sont clos (`d916d591`) ; S, Pensée, D et les deux
   hubs ont leur preuve ; il ne reste que des décisions humaines (J4, `auto`, T132/T133).
+- **Fait — Inkling 2 Mini** : la note de veille (249 lignes) + 3 expériences (boucle du milieu
+  + porte 0, comptabilité des passes, transitif natif) ; vérifiée (flags/chiffres) ; pas committée
+  avant revue.
 - **Fait — DeepSeek V4.1** : `deepseek-flash` partout ; le Pro retiré des configs (VS Code,
   extension désinstallée, Continue, professeur, profils DSH) ; **20 tests** verts.
 - **Fait — Windows** : le TUI MIT (Node/Ink, `pwsh` natif) + le profil `local-win` +

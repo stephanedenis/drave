@@ -7,12 +7,12 @@
 | Identifiant | `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 07:39 |
-| Durée | 1.2 h |
+| Durée | 1.3 h |
 | Tours | 8 |
-| Messages | 523 |
-| Appels d'outils | 529 |
+| Messages | 525 |
+| Appels d'outils | 531 |
 | Fichiers touchés | 20 |
-| Commandes | 451 |
+| Commandes | 453 |
 | Sous-agents | 0 |
 | Commits | 39 |
 | Compactages de contexte | 0 |
@@ -384,7 +384,7 @@ Mardi 24/11, **7 h 40**. La fenêtre GPU est encore ouverte (jusqu'à 11 h 30) :
 
 ### Tour 8 — continue "Ce qui tourne, et après", il reste un GPU des des coeurs de libres
 
-*42 appels d'outils.* Actions notables :
+*44 appels d'outils.* Actions notables :
 
 - bash — Lancer le diagnostic sur le GPU 1
 - bash — Corriger top_k et relancer le diagnostic
@@ -400,7 +400,7 @@ Mardi 24/11, **7 h 40**. La fenêtre GPU est encore ouverte (jusqu'à 11 h 30) :
 - bash — Voir le panic Rust
 - bash — Parité sur un texte UTF-8 propre
 - bash — Mettre la porte à jour (parité + refus d'une quant inconnue)
-- … et 24 autres
+- … et 26 autres
 
 **Synthèse produite :**
 
@@ -475,7 +475,7 @@ Mardi 24/11, **7 h 40**. La fenêtre GPU est encore ouverte (jusqu'à 11 h 30) :
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 411 autres
+- … et 413 autres
 
 ## 4. Mesures et résultats marquants
 

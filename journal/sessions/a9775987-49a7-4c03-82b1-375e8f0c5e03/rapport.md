@@ -9,12 +9,12 @@
 | Début | 2026-11-22 09:31 |
 | Durée | 47.4 h |
 | Tours | 23 |
-| Messages | 397 |
-| Appels d'outils | 441 |
+| Messages | 403 |
+| Appels d'outils | 447 |
 | Fichiers touchés | 26 |
-| Commandes | 348 |
+| Commandes | 353 |
 | Sous-agents | 1 |
-| Commits | 9 |
+| Commits | 10 |
 | Compactages de contexte | 1 |
 
 ## 1. Ce qui a été demandé
@@ -1195,17 +1195,23 @@ Il est **19 h 08** : on est encore en **remisée** jusqu'à **19 h 30**. Le sous
 
 ### Tour 23 — Agent b241c85d-2496-429c-b70e-fb63308fca7c sent a message:  Résultat — note de veille Inkling 2 Mini → Drave.  FICHIER C … [3366 caractères tronqués]
 
-*5 appels d'outils.* Actions notables :
+*11 appels d'outils.* Actions notables :
 
 - read
 - bash — Verify Inkling note claims and status
 - bash — Verify note claims against tools and reports
 - bash — Rerun 1s weight-read accounting
 - bash — Verify flags and remaining numbers
+- bash — Fix note flags and source number
+- bash — Restore 354.88, regenerate index, read state
+- bash — Update state, journal, plan and validate
+- bash — Trim state and run gates
+- bash — Refresh heartbeat and commit Inkling note
+- job_output
 
 **Synthèse produite :**
 
-⏵ Vérification des flags et des chiffres restants (82.9, 354.88, 18/36, total Go).
+⏵ Attente du commit (hook d'archivage)
 
 ## 3. Travail accompli
 
@@ -1286,7 +1292,7 @@ Il est **19 h 08** : on est encore en **remisée** jusqu'à **19 h 30**. Le sous
 - **T1** Inspect en-cours format without long session
 - **T1** Read results protocol
 - **T1** Read continuity intro and filing rules
-- … et 308 autres
+- … et 313 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1431,4 +1437,5 @@ Il est **19 h 08** : on est encore en **remisée** jusqu'à **19 h 30**. Le sous
 - ÉTAT — HEARTBEAT À 13 H 20 ; LA POLITIQUE EST COMMITÉE (RÈGLE 11, GARDE-FOU ALLOWLISTÉ, PROFIL local), LA PRÉEMPTION EST serve.sh stop"
 - AGENT LOCAL — LE CLIENT WINDOWS EST PRÊT : TUI MIT (NODE/INK, PWSH NATIF), PROFIL local-win, INSTALLATEUR/LAUNCHER POWERSHELL, SERVEUR LAN 0.0.0.0 + CLÉ (CHAT 4
 - DEEPSEEK — TOUT PASSE À V4.1 (deepseek-flash) : LE PRO ET LES NOMS LEGACY SORTIS DES CONFIGS (VS CODE, EXTENSION, CONTINUE, PROFESSEUR, DSH), 20 TESTS VERTS ; L
+- VEILLE — INKLING 2 MINI : LA BOUCLE DU MILIEU AVEC PORTE NULLE (LE DEGRÉ DE LIBERTÉ QUI MANQUE À --recurrence-max), LA COMPTABILITÉ DES PASSES, LE NVFP4/ÉLAGAGE
 
