@@ -2,7 +2,7 @@
 
 > **En une ligne** : la qualité ne justifie plus la parcimonie (le signe suit le `lr`,
 > [`campagne`](rapport-campagne-w2048.md)) — restent les deux autres axes de la vision. Mesuré :
-> **sur GPU** (RTX 5000, Turing), un matmul CSR bat le dense de **×1,09** (lot 1) à **×1,32**
+> **sur GPU** (RTX 5000, Turing), un matmul CSR bat le dense de **×2,12** (lot 1) à **×1,29**
 > (lot 64) à **10 %** de densité, et **perd** au-delà (×0,52 à 25 %, ×0,32 à 40 %) ; **sur CPU**,
 > il perd ×2 même à 10 %. La **distribution** d'une liste (adresses + valeurs) coûte **5× moins
 > d'octets** qu'une rangée dense. Le levier réel n'est donc pas « les listes sont plus rapides »,
@@ -22,11 +22,18 @@ le bus). Les deux se mesurent.
 
 | densité | lot 1 : dense / CSR | lot 64 : dense / CSR |
 |---|---|---|
-| **10 %** | 0,097 ms / 0,088 ms → **×1,09** | 0,293 ms / 0,222 ms → **×1,32** |
-| 25 % | 0,096 / 0,079 → ×1,21 | 0,294 / 0,564 → **×0,52** |
-| 40 % | 0,096 / 0,121 → ×0,80 | 0,299 / 0,931 → **×0,32** |
+| **10 %** | 0,096 ms / 0,045 ms → **×2,12** | 0,296 ms / 0,230 ms → **×1,29** |
+| 25 % | 0,096 / 0,079 → ×1,21 | 0,292 / 0,581 → **×0,50** |
+| 40 % | 0,096 / 0,121 → ×0,79 | 0,299 / 0,945 → **×0,32** |
 
-**Sur GPU, le creux ne gagne qu'à 10 %** — et de 9 à 32 %, pas d'un ordre de grandeur. Au-delà de
+**Mesure refaite au repos.** La première série donnait ×1,09 au lot 1 — elle avait été prise
+**pendant deux entraînements** sur les deux GPU ; au repos, le creux gagne **×2,12** au lot 1 et
+**×1,29** au lot 64 à 10 %. Le noyau creux est irrégulier : il souffre plus de la contention que
+cuBLAS, et une mesure de temps sur une machine chargée le sous-estime.
+
+**Sur GPU, le creux ne gagne qu'à 10 %** — et de ×1,29 à ×2,12, pas d'un ordre de grandeur. Le
+**BSR par blocs de 32** (noyau Triton) est **pire que le dense** (×0,44 à ×0,51) : son propre
+avertissement dit que les paramètres ne sont pas optimaux pour fp32. Au-delà de
 ~15-20 %, le noyau dense (cuBLAS) reprend la main, parce que les indices et l'irrégularité coûtent
 plus que les zéros économisés.
 
@@ -64,8 +71,8 @@ modèle.
 
 ## 4. Ce qui est honnête de dire
 
-- **Ce n'est pas « les listes sont plus rapides »** : c'est **10 % de densité, sur GPU, +9 à
-  +32 %**, et **rien sur CPU**.
+- **Ce n'est pas « les listes sont plus rapides »** : c'est **10 % de densité, sur GPU, ×1,3 à
+  ×2,1**, et **rien sur CPU** (×0,5).
 - **Le vrai levier est un noyau structuré** (2:4, tuilage) : la carte testée (RTX 5000, Turing)
   n'a **pas** les tenseurs creux 2:4 d'Ampere ; le gain possible y est d'un autre ordre, et il
   n'est **pas mesuré**.

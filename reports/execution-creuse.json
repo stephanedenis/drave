@@ -13,14 +13,14 @@
   "points": {
    "0.10": {
     "lot1": {
-     "dense_ms": 0.097,
-     "csr_ms": 0.088,
-     "ratio": 1.09
+     "dense_ms": 0.096,
+     "csr_ms": 0.045,
+     "ratio": 2.12
     },
     "lot64": {
-     "dense_ms": 0.293,
-     "csr_ms": 0.222,
-     "ratio": 1.32
+     "dense_ms": 0.296,
+     "csr_ms": 0.23,
+     "ratio": 1.29
     }
    },
    "0.25": {
@@ -30,24 +30,25 @@
      "ratio": 1.21
     },
     "lot64": {
-     "dense_ms": 0.294,
-     "csr_ms": 0.564,
-     "ratio": 0.52
+     "dense_ms": 0.292,
+     "csr_ms": 0.581,
+     "ratio": 0.5
     }
    },
    "0.40": {
     "lot1": {
      "dense_ms": 0.096,
      "csr_ms": 0.121,
-     "ratio": 0.8
+     "ratio": 0.79
     },
     "lot64": {
      "dense_ms": 0.299,
-     "csr_ms": 0.931,
+     "csr_ms": 0.945,
      "ratio": 0.32
     }
    }
-  }
+  },
+  "note": "mesure refaite au repos (la premiere, x1,09, etait prise pendant deux entrainements) ; BSR 32 Triton : x0,44-0,51, pire que le dense"
  },
  "cpu": {
   "forme": [

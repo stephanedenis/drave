@@ -1,0 +1,47 @@
+{
+ "carte": "RTX 5000 (Turing)",
+ "forme": [
+  4096,
+  2304
+ ],
+ "dtype": "fp32",
+ "points": {
+  "0.1": {
+   "lot1": {
+    "dense_ms": 0.096,
+    "csr_ms": 0.045,
+    "ratio": 2.12
+   },
+   "lot64": {
+    "dense_ms": 0.296,
+    "csr_ms": 0.23,
+    "ratio": 1.29
+   }
+  },
+  "0.25": {
+   "lot1": {
+    "dense_ms": 0.096,
+    "csr_ms": 0.079,
+    "ratio": 1.21
+   },
+   "lot64": {
+    "dense_ms": 0.292,
+    "csr_ms": 0.581,
+    "ratio": 0.5
+   }
+  },
+  "0.4": {
+   "lot1": {
+    "dense_ms": 0.096,
+    "csr_ms": 0.121,
+    "ratio": 0.79
+   },
+   "lot64": {
+    "dense_ms": 0.299,
+    "csr_ms": 0.945,
+    "ratio": 0.32
+   }
+  }
+ },
+ "note": "GPU au repos ; la premiere serie (\u00d71,09) avait ete prise pendant deux entrainements"
+}

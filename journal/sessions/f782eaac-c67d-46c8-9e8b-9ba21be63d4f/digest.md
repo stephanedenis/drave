@@ -9034,3 +9034,54 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/en-cours.md journal/ && git commit -m \"JOURNAL — LE 24/11 : LE DÉCODEUR RUST DONNE LA MÊME PERPLEXITÉ, LE 34 M TRANCHE, LE PLAN 2×2 CORRIGE (LE SIGNE SUIT LE PAS, PAS LA TAILLE), ET LES DEUX AXES QUI RESTENT SO … [168 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-468]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-468", "timeout_ms": 120000, "wait": true}`
+
+  ```
+8 files changed, 71 insertions(+), 15 deletions(-)
+mar 24 nov 2026 09:36:11 EST
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport torch, time, statistics\ntorch.manual_seed(0); dev=\"cuda\"\ndef chrono(f,n):\n    for _ in range(3): f()\n    torch.cuda.synchronize(); ts=[]\n    for _ in range(5):\n        torch.cuda.synchro … [1231 caractères tronqués]`
+
+  ```
+d=10% | lot 1: dense  0.097 CSR  0.044 ×2.21 | lot 64: dense  0.293 CSR  0.226 ×1.30 | BSR32 lot64:  0.660 ×0.44
+d=25% | lot 1: dense  0.096 CSR  0.079 ×1.22 | lot 64: dense  0.297 CSR  0.579 ×0.51 | BSR32 lot64:  0.584 ×0.51
+[stderr]
+<stdin>:17: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:49.)
+/home/stephane/gpu-env/lib64/python3.13/site-packages/torch/sparse/_triton_ops.py:841: UserWarning: bsr_dense_addmm uses non-optimal triton kernel parameters for M=4096 K=2304 N=64 Ms=32, Ks=32 beta=0 alpha=1 dtype=torch.float32 out_dtype=torch.float32
+  warn_once(
+In file included from /usr/include/python3.13/Python.h:14,
+                 from /tmp/tmpgp1_2932/cuda_utils.c:7:
+/usr/include/python3.13/pyconfig.h:1993:9: warning: ‘_POSIX_C_SOURCE’ redefined
+ 1993 | #define _POSIX_C_SOURCE 200809L
+      |         ^~~~~~~~~~~~~~~
+In file included from /usr/include/bits/libc-header-start.h:33,
+                 from /usr/include/stdlib.h:26,
+                 from /home/stephane/Da
+… [1064 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ps -eo args | grep -c \"[b]ench_listes\"; nvidia-smi --query-gpu=index,utilization.gpu --format=csv,noheader; ~/gpu-env/bin/python - <<'EOF'\nimport torch, time, statistics, json\ntorch.manual_seed(0); dev=\"cuda\"\ndef chrono(f,n):\ … [1322 caractères tronqués]`
+
+  ```
+0
+0, 0 %
+1, 0 %
+d=10% lot= 1 : dense   0.096 ms · CSR   0.045 ms · × 2.12
+d=10% lot=64 : dense   0.296 ms · CSR   0.230 ms · × 1.29
+d=25% lot= 1 : dense   0.096 ms · CSR   0.079 ms · × 1.21
+d=25% lot=64 : dense   0.292 ms · CSR   0.581 ms · × 0.50
+d=40% lot= 1 : dense   0.096 ms · CSR   0.121 ms · × 0.79
+d=40% lot=64 : dense   0.299 ms · CSR   0.945 ms · × 0.32
+[stderr]
+<stdin>:15: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at /pytorch/aten/src/ATen/SparseCsrTensorImpl.cpp:49.)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-execution-creuse.md\"); s=p.read_text()\ns=s.replace(\"\"\"| densité | lot 1 : dense / CSR | lot 64 : dense / CSR |\n|---|---|---|\n| **10 %** | 0,097 ms / 0,088 ms  … [3662 caractères tronqués]`
