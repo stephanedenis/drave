@@ -78,7 +78,7 @@ Trois densités, une graine, mêmes fenêtres, 3 000 pas ; le dense (`libre`) va
 | **25 %** | 2,2900 | **2,2195** | **−0,0705** | +0,1058 (+5,0 %) |
 
 **Le préfixe gagne aux trois densités** (−0,055 à −0,093 bpb) et **son avance ne se referme pas**
-au quart de densité. Le coût de la parcimonie, lui, décroît régulièrement : +14,7 % à 5 %,
+au quart de densité : il coûte **−41,8 %** d'adresses à 5 %, **−39,4 %** à 10 % et **−36,0 %** à 25 %. Le coût de la parcimonie, lui, décroît régulièrement : +14,7 % à 5 %,
 +10,8 % à 10 %, **+5,0 % à 25 %**. À 25 %, le listé entraîné (≈ 11,4 Mo) échange +0,115 bpb
 contre 12 % de taille face au dense int4 (12,90 Mo) — la niche se resserre mais ne disparaît pas.
 

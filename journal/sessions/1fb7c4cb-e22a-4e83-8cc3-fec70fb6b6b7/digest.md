@@ -7410,3 +7410,67 @@ code=0
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/suivi_campagne.sh && git commit -m \"OUTILS — LE SUIVI DE CAMPAGNE EN UNE LIGNE : COURSES TERMINÉES SUR LE TOTAL, COURSE EN COURS ET SON PAS, ESTIMATION DE FIN, ET CODE 1 SUR OOM/TRACEBACK/PROCESSUS MORT\" 2>&1 | tail - … [166 caractères tronqués]`
+
+  ```
+15 files changed, 104 insertions(+), 25 deletions(-)
+ create mode 100755 tools/suivi_campagne.sh
+[still running after 600000ms; moved to background job bash-382]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-382", "timeout_ms": 180000, "wait": true}`
+
+  ```
+lun 23 nov 2026 21:26:59 EST
+courses : 12/45 · en cours : taille d=0.1 graine=1 · 2500 pas (bpb 3.5599)
+dernière course : 90 s · reste ≈ 49 min (si les suivantes coûtent pareil)
+processus : vivant (1)
+[status: completed, exit code: 0]
+  ```
+
+- **write** `{"content": "#!/usr/bin/env python3\n\"\"\"table_campagne.py — la table d'une campagne `bench_listes`, en markdown, prête pour la fiche.\n\nPOURQUOI. Une campagne de 45 courses produit un JSON de 45 entrées ; la fiche a besoin d'une\ntable par (variante, densité) avec le bpb moyen, l'écart-type, et  … [3281 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/table_campagne.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/table_campagne.py reports/listes-natif-densites.json 2>&1 | head -20; echo \"=== suivi ===\"; date; bash tools/suivi_campagne.sh work/listes/nuit-listes-w2048.log 45", "description": "Test the table tool and monitor"}`
+
+  ```
+### reports/listes-natif-densites.json · 4 courses · config {'dim': 224, 'blocs': 6, 'experts': 8, 'expert_hidden': 288, 'largeur_listes': 2304, 'seq': 256, 'lot': 32, 'lr': 0.0005, 'pas': 3000, 'hub_frac': 0.5, 'device': 'cuda'}
+
+| variante | densité | bpb (n) | Δ vs dense | adresses (bits/liste) | hub+queue | Huffman | hubs |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `hubs` | 5% | 2.4245 (1) | +0.0000 | 654.1 | 384.7 | 1084.7 | 696 |
+| `uniforme` | 5% | 2.5172 (1) | +0.0000 | 660.8 | 660.8 | 1280.6 | 0 |
+| `hubs` | 25% | 2.2195 (1) | +0.0000 | 1888.2 | 1209.9 | 6098.3 | 3456 |
+| `uniforme` | 25% | 2.2900 (1) | +0.0000 | 1890.9 | 1890.9 | 6444.4 | 0 |
+
+**Gain du préfixe** (hub+queue contre écarts, même densité) :
+- 5% : `hubs` **384.7** contre `uniforme` **660.8** bits/liste → **-41.8 %**
+- 25% : `hubs` **1209.9** contre `uniforme` **1890.9** bits/liste → **-36.0 %**
+=== suivi ===
+lun 23 nov 2026 21:28:32 EST
+courses : 13/45 · en cours : taille d=0.1 graine=2 · 2500 pas (bpb 3.5690)
+dernière course : 90 s · reste ≈ 48 min (si les suivantes coûtent pareil)
+processus : vivant (1)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/table_campagne.py\"); s=p.read_text()\ns=s.replace('''        if v == \"libre\":\n            ref[dens] = moy\n        delta = moy - ref.get(dens, moy) if v != \"libre\" else  … [1430 caractères tronqués]`
+
+  ```
+ok
+| variante | densité | bpb (n) | Δ vs dense | adresses (bits/liste) | hub+queue | Huffman | hubs |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `hubs` | 5% | 2.4245 (1) | — | 654.1 | 384.7 | 1084.7 | 696 |
+| `uniforme` | 5% | 2.5172 (1) | — | 660.8 | 660.8 | 1280.6 | 0 |
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+     mets docs/pilotage/en-cours.md à jour, puis :
+     git add docs/pilotage/en-cours.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"**Listes** : Huffman **×2,10**, **`liste-h`** (×4,81 ; non-FFN quantifié **3,61 Mo**) ; à **11,3 M** 10 % coûtent **+10, … [807 caractères tronqués]`
