@@ -9795,3 +9795,434 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"le masque **amortit un pas trop grand** ; **GPU ×1,3-2,1 à 10 %**, bus **÷2,67**\",\"le masque **amortit** le pas ; **GP … [543 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 4000 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[still running after 60000ms; moved to background job bash-493]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-493", "timeout_ms": 120000, "wait": true}`
+
+  ```
+12 files changed, 355 insertions(+), 24 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git show --stat HEAD | head -18", "description": "Vérifier le contenu du dernier commit"}`
+
+  ```
+commit 7587e54959ce597f9be38dd3929661eca583b92d
+Author: Stéphane <stephane@localhost>
+Date:   Tue Nov 24 12:01:18 2026 -0500
+
+    ÉTAT — LA PUCE A2.6 SE RESSUERRE, T0 REVIENT À 4 000
+
+ docs/pilotage/en-cours.md                          |   4 +-
+ journal/2026-11-24/README.md                       |   7 +-
+ journal/2026-11-24/distribue.md                    |   2 +-
+ journal/2026-11-24/memoire.md                      |   2 +-
+ journal/2026-11-24/mesures.md                      |   2 +-
+ journal/2026-11-24/modele.md                       |   2 +-
+ journal/2026-11-24/moteur.md                       |   2 +-
+ journal/2026-11-24/portes.md                       |   9 +-
+ journal/README.md                                  |   2 +-
+ journal/sessions/MANIFEST.md                       |   4 +-
+ .../f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md | 324 +++++++++++++++++++++
+ .../rapport.md                                     |  19 +-
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"pub enum Support\" -A 12 drave-core/src/placement.rs && grep -n \"pub fn choisir_experts\" -A 25 drave-core/src/placement.rs | head -30", "description": "Lire l'API de décision de placement"}`
+
+  ```
+33:pub enum Support {
+34-    Vram,
+35-    Ram,
+36-    Nvme,
+37-    Reseau,
+38-}
+39-
+40-impl Support {
+41-    /// La bande passante mesurée du support, en octets par seconde.
+42-    pub fn bande(self) -> f64 {
+43-        match self {
+44-            Support::Vram => BANDE_VRAM,
+45-            Support::Ram => BANDE_RAM,
+275:pub fn choisir_experts(
+276-    octets_par_jeton: u64,
+277-    libre_vram: u64,
+278-    libre_ram: u64,
+279-    lecteurs: usize,
+280-    cout_max_s: f64,
+281-) -> Result<Support, String> {
+282-    let cout = cout_experts(octets_par_jeton, lecteurs);
+283-    if octets_par_jeton <= libre_vram && cout <= cout_max_s {
+284-        return Ok(Support::Vram);
+285-    }
+286-    if octets_par_jeton <= libre_ram && cout <= cout_max_s {
+287-        return Ok(Support::Ram);
+288-    }
+289-    Err(format!(
+290-        "experts REFUSÉS : {:.2} Go/jeton, {} lecteurs → {:.1} ms/jeton (bande {:.2} Go/s), \
+291-budget {:.1} ms ; VRAM libre {:.2} Go, RAM libre {:.2} Go — le NVMe (3,5 Go/s) coûterait \
+292-{:.1} ms et n'est pas un placement choisi",
+293-        octets_par_jeton as f64 / 1e9,
+294-        lecteurs,
+295-        cout * 1e3,
+296-        bande_experts(lecteurs) / 1e9,
+297-   
+… [151 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,40p tools/porte-a2.6-experts.sh", "description": "Lire la porte A2.6"}`
+
+  ```
+#!/bin/bash
+# porte-a2.6-experts.sh — la règle de placement des experts : bande, coût, refus, trace.
+#
+# POURQUOI CETTE PORTE EXISTE. La reconnaissance A2.6 (18/11) a montré qu'**aucune
+# porte ne mesurait le placement des experts** : la règle pouvait être fausse sans
+# qu'une seule rougisse. Le 18/11, `placement.rs` a reçu la bande mesurée (7,0 Go/s
+# par lecteur, saturation à 8), le coût, le refus nommé et la trace, avec 5 tests.
+# Cette porte les nomme un par un : un test renommé ou supprimé rougit ici.
+#
+# Ce qu'elle ne vérifie pas : que la règle soit BRANCHÉE dans `model.rs` (elle ne
+# l'est pas encore — c'est la tâche A2.6 suivante) ; elle vérifie que la règle
+# existe, qu'elle reproduit la mesure et qu'elle refuse en le disant.
+set -u
+cd "$(dirname "$0")/.."
+echo "=== PORTE A2.6 — LA RÈGLE DES EXPERTS ==="
+SORTIE=$(cd drave-core && cargo test --release placement 2>&1)
+CODE=$?
+echo "$SORTIE" | grep -E "^test result" | tail -1
+if [ "$CODE" -ne 0 ]; then
+    echo "$SORTIE" | tail -5
+    echo "  ❌ cargo test placement en échec (code $CODE)"
+    exit 1
+fi
+for t in la_bande_des_experts_reproduit_les_mesures \
+         le_cout_des_experts_reproduit_la_mesure \
+         le_refus_des
+… [376 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"drave-core/src/model.rs\"); s=p.read_text()\nold='''            let decision = if std::env::var_os(\"DRAVE_PERTE_MAX\").is_some() {'''\nnew='''            // Le budget de coût par j … [2979 caractères tronqués]`
+
+  ```
+ok
+    Finished `release` profile [optimized] target(s) in 49.65s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && M=$HOME/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf && echo \"=== défaut (sans opt-in) ===\" && timeout 300 ./drave-core/target/release/drave --ppl \"$M\" --ctx 512 --limit 8 2>&1 | grep -E \"cache d'experts|experts :\" | head -3; echo … [500 caractères tronqués]`
+
+  ```
+=== défaut (sans opt-in) ===
+=== opt-in, budget 1 s ===
+=== opt-in, budget 0,05 s (doit dire RAM) ===
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && M=$HOME/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf && DRAVE_PERTE_MAX=1 timeout 300 ./drave-core/target/release/drave --ppl \"$M\" --ctx 512 --limit 8 2>&1 | head -20; echo \"code=$?\"", "description": "Voir la sortie réelle du moteur … [35 caractères tronqués]`
+
+  ```
+thread 'main' (2209076) panicked at src/main.rs:705:35:
+ouverture du GGUF: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+timeout: the monitored command dumped core
+code=0
+  ```
+
+- **bash** `{"command": "echo \"HOME=$HOME\"; ls -la \"$HOME/FastNVMe/models/\" | head -8; ls -la /home/stephane/FastNVMe/models/ 2>/dev/null | head -3; find / -maxdepth 4 -name \"qwen3-30b-a3b-Q4_K_M.gguf\" 2>/dev/null | head -2", "description": "Localiser le 30 B"}`
+
+  ```
+HOME=/home/stephane
+total 88299956
+drwxr-xr-x. 1 stephane stephane         272 23 nov 08:53 .
+drwxr-xr-x  1 stephane stephane         326 12 oct 18:04 ..
+drwxr-xr-x. 1 stephane stephane          54  1 oct 08:57 DeepSeek-V4.1-Flash
+-rw-r--r--. 1 stephane stephane   849103296 23 nov 08:54 eagle3-gpt-oss-120b-Q8_0.gguf
+-rw-r--r--. 1 stephane stephane 63387346208 23 nov 09:03 gpt-oss-120b-MXFP4.gguf
+drwxr-xr-x. 1 stephane stephane          52  7 oct 21:05 qwen3-0.6b
+-rw-r--r--. 1 stephane stephane 18556686752 23 nov 08:53 qwen3-30b-a3b-Q4_K_M.gguf
+total 88299956
+drwxr-xr-x. 1 stephane stephane         272 23 nov 08:53 .
+drwxr-xr-x  1 stephane stephane         326 12 oct 18:04 ..
+/home/stephane/FastNVMe/qwen3-30b-a3b-Q4_K_M.gguf
+  ```
+
+- **bash** `{"command": "ls -la /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf && cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && DRAVE_PERTE_MAX=1 timeout 300 ./drave-core/target/release/drave --ppl /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf --ctx 512 --limit 8 2>&1 | head -12", " … [68 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane 18556686752 23 nov 08:53 /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf
+
+thread 'main' (2209284) panicked at src/main.rs:705:35:
+ouverture du GGUF: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+timeout: the monitored command dumped core
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 695,712p drave-core/src/main.rs && ./drave-core/target/release/drave --help 2>&1 | head -25", "description": "Voir l'usage du mode ppl"}`
+
+  ```
+match args[i].as_str() {
+            "--matrix" if i + 1 < args.len() => { matrix = args[i + 1].clone(); i += 2; }
+            "--threads" if i + 1 < args.len() => {
+                n_threads = args[i + 1].parse().unwrap_or(n_threads); i += 2;
+            }
+            _ => i += 1,
+        }
+    }
+
+    let t0 = Instant::now();
+    let g = Gguf::open_auto(path).expect("ouverture du GGUF");
+    println!("GGUF ouvert en {:?} — {} tenseurs", t0.elapsed(), g.tensors.len());
+    let arch = g.meta.get("general.architecture").and_then(|m| m.as_str()).unwrap_or("?");
+    let n_layer = g.cfg("block_count").and_then(|m| m.as_u64()).unwrap_or(0);
+    let hidden = g.cfg("embedding_length").and_then(|m| m.as_u64()).unwrap_or(0);
+    let inter = g.cfg("feed_forward_length").and_then(|m| m.as_u64()).unwrap_or(0);
+    println!("architecture : {arch} · {n_layer} couches · hidden {hidden} · intermédiaire {inter}");
+    println!("threads : {n_threads}\n");
+
+thread 'main' (2209403) panicked at src/main.rs:705:35:
+ouverture du GGUF: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && M=/home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf && echo \"=== opt-in, budget 1 s ===\" && DRAVE_PERTE_MAX=1 timeout 600 ./drave-core/target/release/drave \"$M\" --ppl --ctx 512 --limit 8 2>&1 | grep -E \"cache d'experts|ex … [326 caractères tronqués]`
+
+  ```
+=== opt-in, budget 1 s ===
+=== opt-in, budget 0,05 s ===
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && M=/home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf && DRAVE_PERTE_MAX=1 timeout 900 ./drave-core/target/release/drave \"$M\" --ppl --ctx 512 --limit 8 > /tmp/ppl30.log 2>&1; echo \"code=$?\"; tail -20 /tmp/ppl30.log", "descri … [67 caractères tronqués]`
+
+  ```
+code=134
+
+thread 'main' (2209663) panicked at src/main.rs:8222:52:
+fichier d'identifiants illisible: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+timeout: the monitored command dumped core
+[stderr]
+bash: line 1: 2209662 Aborted                    DRAVE_PERTE_MAX=1 timeout 900 ./drave-core/target/release/drave "$M" --ppl --ctx 512 --limit 8 > /tmp/ppl30.log 2>&1
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 8210,8230p drave-core/src/main.rs && grep -n \"fichier d'identifiants\" drave-core/src/main.rs | head -3 && grep -rn \"identifiants\" docs/pilotage/roadmap.md docs/methode/*.md 2>/dev/null | head -3", "description": "Comprendr … [29 caractères tronqués]`
+
+  ```
+mdl_cfg_vocab(path)
+    };
+    // Défauts du mode PERPLEXITÉ : 256 jetons, trois quarts des cœurs, 16 bits
+    // d'activation (la référence de non-régression en dépend).
+    let cpu = engine::coeurs_physiques();
+    let ctx = if ctx_impose { ctx_opt } else { 256 };
+    let n_threads = if threads_impose { threads_opt } else { cpu.max(1) };
+    let abits = if abits_impose { abits_opt } else { 16 };
+    let idfile = idfile.unwrap_or_default();
+    let mut ids: Vec<u32> = if idfile.is_empty() {
+        Vec::new()
+    } else {
+        let raw = std::fs::read_to_string(&idfile).expect("fichier d'identifiants illisible");
+        raw.split(|c: char| c == ',' || c.is_whitespace())
+            .filter(|s| !s.is_empty())
+            .filter_map(|s| s.parse().ok())
+            // `--depuis N` : on charge N jetons de plus que la limite, pour que
+            // le premier jeton noté ait un contexte complet (voir plus bas).
+            .take(limit.saturating_add(depuis))
+            .collect()
+    };
+5381:        let raw = std::fs::read_to_string(f).expect("fichier d'identifiants illisible");
+7333:    let brut = std::fs::read_to_string(&idfile).expect("fichier d'identifiants illisible");
+7444: 
+… [322 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n '\"--ppl\"' -A 3 drave-core/src/main.rs | head -8; ls work/ids 2>/dev/null | head -3; grep -rln \"\\-\\-ppl \" tools/*.sh | head -3", "description": "Voir le parsing de --ppl et un fichier d'ids"}`
+
+  ```
+647:        (opt.ppl, "--ppl"), (opt.infer, "--infer"),
+648-    ].iter().filter(|(v, _)| *v).map(|(_, n)| *n).collect();
+649-    if modes.len() > 1 {
+650-        eprintln!("[modes] {} modes demandés ({}) : c'est {} qui s'exécute — les autres \
+--
+1460:            "--ppl" => { o.ppl = true; o.ids_file = Some(suivant(i).clone()); 2 }
+1461-            "--ppl-texte" => { o.ppl = true; o.ppl_texte = true;
+1462-                               o.texte_file = Some(suivant(i).clone()); 2 }
+tools/boucle-cerveau.sh
+tools/c4_retard.sh
+tools/c8_carte_profondeur.sh
+[stderr]
+grep: warning: stray \ before -
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"\\-\\-ppl\" tools/boucle-cerveau.sh | head -3; find work data -maxdepth 2 -name \"*ids*\" -o -maxdepth 2 -name \"*.ids\" 2>/dev/null | head -5; ls work/*.txt 2>/dev/null | head -5", "description": "Trouver un fichier d'iden … [19 caractères tronqués]`
+
+  ```
+96:AVANT=$("$D" "$M" --ppl "$T/jetons.txt" --depuis "$MESURE_DEPUIS" --limit 1024 --ctx 1024 \
+107:APRES=$("$D" "$T/consolide.gguf" --ppl "$T/jetons.txt" --depuis "$MESURE_DEPUIS" --limit 1024 \
+work/portes-1106-01h28/porte-poids-creux.log
+work/portes-j12-1107-12h58/porte-poids-creux.log
+work/portes-1107-15h11/porte-poids-creux.log
+work/portes-1107-16h48/porte-poids-creux.log
+work/portes-1115-05h08/porte-poids-creux.log
+work/entete-references.txt
+work/msg-1335.txt
+work/msg-80-2.txt
+work/msg-backlog-n2.txt
+work/msg-bilan.txt
+[stderr]
+grep: warning: stray \ before -
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 80,96p tools/boucle-cerveau.sh", "description": "Voir comment jetons.txt est produit"}`
+
+  ```
+echo "                 (moteur : R² 1,000 sur v[t−8], 0 paire de plus — porte-memoire)"
+echo
+
+# ---------------------------------------------------------------- 3. SE SOUVENIR
+EPI=$("$D" "$M" --episodique-essai 300 --episodique-k 64 --ids-file "$IDS" --ctx 512 --threads 8 2>&1 \
+      | grep -E "round-trip" | head -1 | sed 's/^ *//')
+echo "3. SE SOUVENIR : ${EPI:-essai illisible}"
+echo "                 (l'exemplaire bat la moyenne : 7 % du magasin → 87 % de rappel — porte-episodique)"
+echo
+
+# ---------------------------------------------------------------- 4. CONSOLIDER
+# LA MESURE SE FAIT AILLEURS QUE DANS LE REJEU, sinon c'est de la récitation : le rejeu porte sur
+# les premiers morceaux (jetons 0 à ~6 000), la mesure se fait à 20 000 jetons du début — un
+# morceau que le cerveau n'a PAS rejoué (la première version mesurait les 1 024 premiers jetons,
+# c'est-à-dire le premier morceau rejoué ; attrapé en relisant, pas par un chiffre).
+MESURE_DEPUIS=${MESURE_DEPUIS:-20000}
+AVANT=$("$D" "$M" --ppl "$T/jetons.txt" --depuis "$MESURE_DEPUIS" --limit 1024 --ctx 1024 \
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"jetons.txt\\|IDS=\" tools/boucle-cerveau.sh | head -6", "description": "Trouver la source des jetons"}`
+
+  ```
+32:IDS=${IDS:-/tmp/campagne24/ids_0.5B-Q8.txt}
+47:"$D" "$M" --tokenize --fichier "$TEXTE" --sortie "$T/jetons.txt" 2>&1 \
+96:AVANT=$("$D" "$M" --ppl "$T/jetons.txt" --depuis "$MESURE_DEPUIS" --limit 1024 --ctx 1024 \
+107:APRES=$("$D" "$T/consolide.gguf" --ppl "$T/jetons.txt" --depuis "$MESURE_DEPUIS" --limit 1024 \
+  ```
+
+- **bash** `{"command": "ls /tmp/campagne24/ 2>/dev/null | head -5; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && head -c 4000 data/wiki_mix/propre/val.txt > /tmp/txt30.txt && timeout 300 ./drave-core/target/release/drave /home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf --tokenize --fichier /tmp … [166 caractères tronqués]`
+
+  ```
+ids_0.5B-Q8.txt
+fichier illisible: Error { kind: InvalidData, message: "stream did not contain valid UTF-8" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+timeout: the monitored command dumped core
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nb=open('data/wiki_mix/propre/val.txt','rb').read(8000); t=b.decode('utf-8',errors='ignore')[:3000]\nopen('/tmp/txt30.txt','w').write(t); print(len(t))\" && timeout 300 ./drave-core/target/release/drave /home/stephane/F … [221 caractères tronqués]`
+
+  ```
+3000
+896 tokens écrits dans /tmp/ids30.txt (vocabulaire du modèle : 151936)
+réversibilité : texte reconstruit identique ✅ (3071 octets)
+1 /tmp/ids30.txt
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && M=/home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf && echo \"=== opt-in, budget 1 s (VRAM) ===\" && DRAVE_PERTE_MAX=1 timeout 600 ./drave-core/target/release/drave \"$M\" --ppl /tmp/ids30.txt --ctx 512 --limit 8 2>&1 | grep - … [382 caractères tronqués]`
+
+  ```
+=== opt-in, budget 1 s (VRAM) ===
+=== opt-in, budget 0,05 s (RAM) ===
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && M=/home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf && DRAVE_PERTE_MAX=1 timeout 900 ./drave-core/target/release/drave \"$M\" --ppl /tmp/ids30.txt --ctx 512 --limit 8 > /tmp/p1.log 2>&1; echo \"code=$?\"; wc -l /tmp/p1.log; ta … [85 caractères tronqués]`
+
+  ```
+code=0
+25 /tmp/p1.log
+       7 tokens notés — perplexité cumulée 204.080  (3.8 tok/s)
+
+=== perplexité 204.0795 sur 7 tokens (0 événements, 1.9 s) ===
+    3.8 tok/s effectifs (avant + tête)
+    attention : 0.01 M paires (requête, clé) par token
+    projections : 0.0 M événements par token
+    paires (poids × activation) par token : attention 1035.4 M · experts 2070.8 M · partagé 311.2 M · scores 8 K · total 3417.4 M
+    occupation des poids : 100.0 % de non-nuls (12582912 sur 12582912) — attention 0.0 % · experts 0.0 %
+    ⇒ si la représentation était CREUSE (non-nuls × activations vivantes, hypothèse) : 3417.3 M paires par token au lieu de 3417.3 M (÷1.00)
+    ⚠ 28991029248 poids d'experts NON comptés (format 4 bits sans décodeur d'occupation) : le chiffre est PARTIEL
+    dont en listes (une paire y est un événement) : 0.0 M — le reste est dense (déquantifié ou f32)
+    part de l'attention dans le flux total : 30.3 %
+    postes (ms/token) : projets-attn 51.98 | rope 3.88 | attention 58.22 | proj+mlp 193.79 | somme 307.88 | reste (tête + échantillonnage) -40.77
+    dont tête de sortie 11.67 | notation log-sum-exp 1.83 (le reste du « reste » n'est pas chronométré)
+    dont attention 
+… [65 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"load_partiel_g\" drave-core/src/*.rs | head -5; grep -n \"experts : 1.10 Go/jeton\\|trace_experts\" drave-core/src/model.rs | head -3", "description": "Trouver l'appelant du cache d'experts"}`
+
+  ```
+drave-core/src/main.rs:8245:        Some(g) => model::Model::load_partiel_g(g, ctx, n_threads, dense, keep, auto, q4, b6,
+drave-core/src/model.rs:3891:        Self::load_partiel_g(g, ctx, n_threads, dense, keep, auto, q4, b6, couches)
+drave-core/src/model.rs:3920:    pub fn load_partiel_g(g: Gguf, ctx: usize, n_threads: usize, dense: bool, keep: f32,
+460:fn trace_experts_ordre() -> bool {
+2900:    pub trace_experts: Option<std::io::BufWriter<std::fs::File>>,
+5017:                    Ok(_) => crate::placement::trace_experts(octets, vram, ram, 8, cout_max),
+  ```
+
+- **bash** `{"command": "grep -n \"expert\\|gpu\\|placement\" /tmp/p1.log | head -8; echo \"---\"; head -8 /tmp/p1.log", "description": "Chercher la trace des experts dans le log"}`
+
+  ```
+7:[config] mélanges d'experts chargés : 48/48 couches · mapping absent (experts en clair dans le fichier)
+8:[config] puits appris sur 0/48 couches · n_rot 128 · ffn 6144 · experts 128
+17:    paires (poids × activation) par token : attention 1035.4 M · experts 2070.8 M · partagé 311.2 M · scores 8 K · total 3417.4 M
+18:    occupation des poids : 100.0 % de non-nuls (12582912 sur 12582912) — attention 0.0 % · experts 0.0 %
+20:    ⚠ 28991029248 poids d'experts NON comptés (format 4 bits sans décodeur d'occupation) : le chiffre est PARTIEL
+---
+/tmp/ids30.txt : 8 tokens, fenêtres de 512
+[config] KV par la règle place+perte : budget 1.0 % → 24 couche(s) en int8 (l'int8 coûte +2,28 % sur les premières, +0,03 % sur les dernières)
+[config] KV par couche : 48 couches surchargées (0:32, 1:32, 2:32, 3:32, 4:32, 5:32, 6:32, 7:32…)
+[config] cache KV : 32 bits, 0.10 Go pour 512 jetons
+[modele] 48 couches chargées en 7.467976827s — listes 0.91 Go , 20 threads
+[config] 48 couches, hidden 2048 · softmaxmoe 
+[config] mélanges d'experts chargés : 48/48 couches · mapping absent (experts en clair dans le fichier)
+[config] puits appris sur 0/48 couches · n_rot 128 · ffn 6144 · experts 128
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 4950,4980p drave-core/src/model.rs", "description": "Voir la garde du cache d'experts"}`
+
+  ```
+// un `--attn-topk` hors limites) laissait croire qu'on
+                    // mesurait le GPU alors que tout restait au CPU.
+                    if std::env::var("DRAVE_GPU_TOPK").map(|v| v != "0" && !v.is_empty())
+                        .unwrap_or(false) {
+                        let bits = caches_kv.first().map(|c| c.bits).unwrap_or(32);
+                        if !(bits == 8 || bits == 32) {
+                            println!("[gpu] top-k déporté REFUSÉ : valeurs KV {bits} bits (le noyau 3 n'en gère que 8 ou 32)");
+                        } else {
+                            println!("[gpu] top-k déporté demandé (DRAVE_GPU_TOPK) : actif si --attn-topk vaut 1 à 1024, sans fenêtre, et si nkv × rep = nh");
+                        }
+                    }
+                    Some(v)
+                } else {
+                    println!("[gpu] KV déporté impossible sur {} périphérique(s) : contexte {} \
+                              trop long pour la VRAM — cache KV gardé en RAM",
+                             machines.len(), caches_kv.first().map(|c| c.ctx).unwrap_or(0));
+                    None
+                }
+            }
+        } else { None };
+        // ---- MLA : reconn
+… [603 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && M=/home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf && echo \"=== VRAM (budget 1 s) ===\" && DRAVE_GPU_EXPERTS=1 DRAVE_PERTE_MAX=1 timeout 600 ./drave-core/target/release/drave \"$M\" --ppl /tmp/ids30.txt --ctx 512 --limit 8 2 … [376 caractères tronqués]`
+
+  ```
+=== VRAM (budget 1 s) ===
+  experts : 1.10 Go/jeton · 8 lecteurs · bande 6.99 Go/s · 156.9 ms/jeton → VRAM (VRAM libre 30.98 Go, RAM libre 95.20 Go, budget 1000.0 ms)
+[gpu] cache d'experts : budget 29.0 Go de VRAM (LRU), éviction par (couche, expert)
+[gpu] experts : 0 demandes, 0 manques (succès 0.0 %), 0 évictions, 0.00 Go montés sur le bus, 0.00 Go résidents, 0.00 Go au pool
+=== RAM (budget 0,05 s) ===
+[gpu] cache d'experts REFUSÉ par la règle de placement (voir le message)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-a2.6-branchement.md\"); s=p.read_text()\ns=s.replace(\"**Ce qui reste** : la **décision** — la règle *voit* et *nomme*, mais le cache VRAM/RAM reste\\nréglé par `DRA … [2191 caractères tronqués]`

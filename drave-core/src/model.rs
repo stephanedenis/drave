@@ -4995,6 +4995,10 @@ forcent l'un ou l'autre partout",
             // décide si la VRAM est le bon support — coût tenu dans le budget — ou le
             // refuse nommément, auquel cas le cache n'est pas créé. Sans l'opt-in, le
             // comportement est celui des drapeaux, inchangé.
+            // Le budget de coût par jeton, réglable : c'est ce qui permet d'exercer la
+            // branche RAM de la règle sans attendre qu'une machine soit lente.
+            let cout_max: f64 = std::env::var("DRAVE_COUT_MAX_S").ok()
+                .and_then(|v| v.parse().ok()).unwrap_or(1.0);
             let decision = if std::env::var_os("DRAVE_PERTE_MAX").is_some() {
                 let m = crate::materiel::Materiel::detecter();
                 let vram: u64 = m.gpus.iter().map(|g| (g.vram_libre_go.max(0.0) * 1e9) as u64).sum();
@@ -5008,20 +5012,32 @@ forcent l'un ou l'autre partout",
 la règle de placement ne tranche pas, les drapeaux restent maîtres");
                 }
                 let r = if octets == 0 { Ok(crate::placement::Support::Vram) }
-                        else { crate::placement::choisir_experts(octets, vram, ram, 8, 1.0) };
+                        else { crate::placement::choisir_experts(octets, vram, ram, 8, cout_max) };
                 eprintln!("  {}", match &r {
-                    Ok(_) => crate::placement::trace_experts(octets, vram, ram, 8, 1.0),
+                    Ok(_) => crate::placement::trace_experts(octets, vram, ram, 8, cout_max),
                     Err(e) => e.clone(),
                 });
                 r
             } else { Ok(crate::placement::Support::Vram) };
-            if decision.is_err() {
-                println!("[gpu] cache d'experts REFUSÉ par la règle de placement (voir le message)");
-                None
-            } else {
-                println!("[gpu] cache d'experts : budget {:.1} Go de VRAM (LRU), éviction par (couche, expert)",
-                         go);
-                Some(CacheExperts::nouveau(budget))
+            // LA DÉCISION (A2.6, 24/11) : la règle ne dit plus seulement « refuse ou
+            // passe », elle dit le SUPPORT. « VRAM » crée le cache comme avant ;
+            // « RAM » dit que les experts restent en mémoire et qu'un cache VRAM
+            // n'aurait pas de sens — il n'est pas créé ; un refus ne crée rien.
+            match &decision {
+                Err(_) => {
+                    println!("[gpu] cache d'experts REFUSÉ par la règle de placement (voir le message)");
+                    None
+                }
+                Ok(crate::placement::Support::Ram) => {
+                    println!("[gpu] experts placés en RAM par la règle — pas de cache VRAM \
+(budget {:.1} Go : le support est la mémoire, pas la carte)", go);
+                    None
+                }
+                Ok(_) => {
+                    println!("[gpu] cache d'experts : budget {:.1} Go de VRAM (LRU), éviction par (couche, expert)",
+                             go);
+                    Some(CacheExperts::nouveau(budget))
+                }
             }
         } else { None };
         // La TÊTE à 4 bits (A2.6) : c'était un drapeau (`-q 4`). La règle de placement

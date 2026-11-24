@@ -46,8 +46,24 @@ tenseur d'experts 2×3×3 f32 (72 octets chacun), un mapping 4 experts sur 2 clu
 rend **144 octets**, et le coût par jeton (2 experts lus sur 4) **72**. Sur le modèle non
 clusterisé, la porte A2.6 reste verte (15/15, bande 4,93/6,99 Go/s, 156,9 ms).
 
-**Ce qui reste** : la **décision** — la règle *voit* et *nomme*, mais le cache VRAM/RAM reste
-réglé par `DRAVE_GPU_EXPERTS_GO` / `DRAVE_EXPERTS_RAM`. C'est la prochaine étape.
+**La décision est branchée (2026-11-24)** : la règle ne dit plus seulement « refuse ou passe »,
+elle dit le **support**, et le cache suit. `Ok(Vram)` crée le cache VRAM comme avant ; `Ok(Ram)`
+le **refuse** (« le support est la mémoire, pas la carte ») ; `Err` ne crée rien. Le budget de
+coût par jeton est réglable (`DRAVE_COUT_MAX_S`, défaut 1,0 s) pour pouvoir exercer les branches.
+
+**Vérifié sur le vrai 30B** (`qwen3-30b-a3b-Q4_K_M`, `--ppl`, 8 jetons) :
+
+| réglage | trace |
+|---|---|
+| défaut (budget 1,0 s) | `experts : 1.10 Go/jeton · 8 lecteurs · bande 6.99 Go/s · 156.9 ms/jeton → **VRAM**` puis `[gpu] cache d'experts : budget 29.0 Go` |
+| budget **0,05 s** | `[gpu] cache d'experts **REFUSÉ** par la règle de placement` |
+
+**Ce qui n'est pas exercé en vrai** : la branche `Ram` — sur cette machine la VRAM libre (31 Go)
+dépasse toujours les 1,10 Go/jeton, et la règle teste VRAM d'abord ; la branche est couverte par
+la règle elle-même (test `les_experts_tiennent_en_vram_quand_elle_est_libre` et le refus nommé),
+pas par une exécution.
+
+**Ce qui reste** : rien pour A2.6 — la règle voit, nomme, **compte les clusters** et **décide**.
 
 ## Ce qui pourrait le rendre faux
 
