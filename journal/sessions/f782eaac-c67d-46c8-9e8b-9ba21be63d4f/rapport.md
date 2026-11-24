@@ -7,14 +7,14 @@
 | Identifiant | `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 07:39 |
-| Durée | 2.0 h |
-| Tours | 8 |
-| Messages | 551 |
-| Appels d'outils | 557 |
+| Durée | 4.3 h |
+| Tours | 9 |
+| Messages | 568 |
+| Appels d'outils | 575 |
 | Fichiers touchés | 21 |
-| Commandes | 471 |
+| Commandes | 489 |
 | Sous-agents | 0 |
-| Commits | 47 |
+| Commits | 48 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -34,6 +34,8 @@
 **Tour 7** — où en est-on
 
 **Tour 8** — continue "Ce qui tourne, et après", il reste un GPU des des coeurs de libres
+
+**Tour 9** — go
 
 ## 2. Déroulé, étape par étape
 
@@ -384,7 +386,7 @@ Mardi 24/11, **7 h 40**. La fenêtre GPU est encore ouverte (jusqu'à 11 h 30) :
 
 ### Tour 8 — continue "Ce qui tourne, et après", il reste un GPU des des coeurs de libres
 
-*70 appels d'outils.* Actions notables :
+*71 appels d'outils.* Actions notables :
 
 - bash — Lancer le diagnostic sur le GPU 1
 - bash — Corriger top_k et relancer le diagnostic
@@ -400,11 +402,75 @@ Mardi 24/11, **7 h 40**. La fenêtre GPU est encore ouverte (jusqu'à 11 h 30) :
 - bash — Voir le panic Rust
 - bash — Parité sur un texte UTF-8 propre
 - bash — Mettre la porte à jour (parité + refus d'une quant inconnue)
-- … et 45 autres
+- … et 46 autres
 
 **Synthèse produite :**
 
-⏵ Le plan 2×2 est complet : il tranche la question — je réécris la conclusion
+⏵ Bilan du bloc « ce qui tourne, et après » — tout est terminé, écrit et committé
+
+\## Ce qui a tourné (et ce qu'il en reste)
+
+| chantier | dispositif | résultat |
+|---|---|---|
+| **34 M** (GPU 0) | dense / masqué, 2 500 pas | dense **2,0924** · masqué **2,2207** → la parcimonie perd |
+| **routage** (GPU 1) | 1 expert de 2 048, sans routeur | dense 3,6112 · masqué **2,7192** → **hypothèse écartée** |
+| **pas d'apprentissage** | dense à `lr` 3e-3 / 1e-2 | 3,8895 / 4,7856 → **écartée** (plus grand = pire) |
+| **localisation** | masquer une seule moitié du FFN | **entrée 2,7726** < sortie 2,8002 < les trois 2,8364 |
+| **plan 2×2** | 3 tailles × 2 recettes | **le signe suit le `lr`, pas la taille** |
+| **décodeur Rust** (CPU) | `liste_h.rs`, table + codes canoniques | **même perplexité que numpy** (3,5843 / 284,1022), refuse une `quant` inconnue |
+| **exécution creuse** | CSR vs cuBLAS, GPU au repos | **×2,12** (lot 1) et **×1,29** (lot 64) à 10 % ; ×0,5 au-delà ; CPU ×0,5 ; BSR ×0,5 |
+| **distribution** | activations réelles, k-WTA | **×2,67** d'octets en moins (25 % de densité, identique sur les 6 blocs) |
+
+**La conclusion du chantier** : l'avantage du masque est un **artefact de pas** — à `lr` 1e-3 il
+gagne jusqu'à −1,32 bpb, à 5e-4 le dense gagne partout (+0,13 à +0,38). Le masque **amortit un
+pas trop grand** ; il n'apprend rien de plus. Ce qui survit : le **code d'adresses** (préfixe
+−1,35 à −1,41), le **format** (÷3,7 à ÷12,5, quasi sans perte), et les **deux autres axes**, qui
+sont maintenant **mesurés** : exécution ×1,3 à ×2,1 sur GPU à 10 %, distribution ×2,67.
+
+\## Deux corrections assumées
+
+1. **La courbe de capacité était confondue** avec la recette : le plan 2×2 le prouve (même modèle
+   de 2,76 M, −0,754 ou +0,304 selon le `lr`).
+2. **La mesure d'exécution était prise pendant deux entraînements** : au repos, le lot 1 passe de
+   **×1,09 à ×2,12**. Un noyau irrégulier souffre plus de la contention que cuBLAS.
+
+\## État
+
+Arbre **propre**, **aucun job**, GPU **libres** (1 MiB — le serveur local n'occupe plus les
+cartes), T0 **4 000/4 000**, revue de documentation verte, 12 commits sur le bloc.
+
+\## Et après
+
+1. **A2.6 — les clusters et les bandes** (`materiel.rs`) : le GPU est libre, c'est la prochaine
+   ligne du chantier A.
+2. **Le noyau structuré** (CUDA, 2:4 ou tuilage) : le seul chemin qui peut donner un ordre de
+   grandeur sur l'exécution — le BSR de PyTorch n'y arrive pas (×0,5).
+3. **Le bus réel** entre deux processus (`--flux-serveur`) : fair
+… [58 caractères tronqués]
+
+### Tour 9 — go
+
+*17 appels d'outils.* Actions notables :
+
+- bash — Lire la fiche du branchement A2.6
+- bash — Voir la ligne A2.6 de la roadmap
+- bash — Voir les modèles et les clusters disponibles
+- bash — Lire le helper et le support des clusters
+- bash — Lire clusters.rs
+- bash — Chercher l'outillage des clusters
+- bash — Voir le chargement cluster dans main.rs
+- bash — Vérifier les API et le site de la trace
+- bash — Voir la structure Gguf et le listage des clusters
+- bash — Chercher un constructeur de GGUF de test
+- bash — Lire le constructeur de clusters de test
+- bash — Rendre le scan des experts cluster-aware
+- bash — Ajouter le test des clusters et le lancer
+- bash — Suite de tests Rust et rebuild
+- … et 3 autres
+
+**Synthèse produite :**
+
+⏵ Je reprends par A2.6 — lecture de l'état du chantier avant d'agir
 
 ## 3. Travail accompli
 
@@ -476,7 +542,7 @@ Mardi 24/11, **7 h 40**. La fenêtre GPU est encore ouverte (jusqu'à 11 h 30) :
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 431 autres
+- … et 449 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -671,4 +737,5 @@ Mardi 24/11, **7 h 40**. La fenêtre GPU est encore ouverte (jusqu'à 11 h 30) :
 - EXÉCUTION — LA DISTRIBUTION EST MESURÉE SUR LES ACTIVATIONS : LE K-WTA GARDE 25 %, LA LISTE COÛTE ×2,67 MOINS D'OCTETS QUE LA RANGÉE DENSE, IDENTIQUE SUR LES SI
 - JOURNAL — LE 24/11 : LE DÉCODEUR RUST DONNE LA MÊME PERPLEXITÉ, LE 34 M TRANCHE, LE PLAN 2×2 CORRIGE (LE SIGNE SUIT LE PAS, PAS LA TAILLE), ET LES DEUX AXES QUI
 - EXÉCUTION — LA MESURE EST REFAITE AU REPOS : LE CREUX GAGNE ×2,12 AU LOT 1 (ET NON ×1,09, PRIS PENDANT DEUX ENTRAÎNEMENTS) ET ×1,29 AU LOT 64 À 10 % ; LE BSR TR
+- A2.6 — LES EXPERTS EN CLUSTERS SONT COMPTÉS : LE SCAN PAR SUFFIXE SOMME LES CLUSTERS (144 OCTETS POUR DEUX, 72 PAR JETON À 2/4 EXPERTS), 149 TESTS VERTS, LA POR
 

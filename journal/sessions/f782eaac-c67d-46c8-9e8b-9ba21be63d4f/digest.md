@@ -9085,3 +9085,389 @@ d=40% lot=64 : dense   0.299 ms · CSR   0.945 ms · × 0.32
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-execution-creuse.md\"); s=p.read_text()\ns=s.replace(\"\"\"| densité | lot 1 : dense / CSR | lot 64 : dense / CSR |\n|---|---|---|\n| **10 %** | 0,097 ms / 0,088 ms  … [3662 caractères tronqués]`
+
+  ```
+ok
+ok
+  T0 max : 4000 mots (budget 4 000)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[still running after 60000ms; moved to background job bash-471]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-471", "timeout_ms": 120000, "wait": true}`
+
+  ```
+create mode 100644 reports/execution-creuse-gpu.json
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Clôture du cycle : état final, chiffres et prochaine action
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short | wc -l; git log --oneline | head -12 | cut -c1-100; echo \"---\"; ps -eo args | grep -c \"[b]ench_listes\"; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader; date", "description": "Ét … [10 caractères tronqués]`
+
+  ```
+0
+44ca0bb6 EXÉCUTION — LA MESURE EST REFAITE AU REPOS : LE CREUX GAGNE ×2,12 AU LOT 1 (ET NON ×1,09, P
+303eba5f JOURNAL — LE 24/11 : LE DÉCODEUR RUST DONNE LA MÊME PERPLEXITÉ, LE 34 M TRANCHE, LE PLAN 2×
+bf59865f EXÉCUTION — LA DISTRIBUTION EST MESURÉE SUR LES ACTIVATIONS : LE K-WTA GARDE 25 %, LA LISTE
+d5e8c16f ÉTAT — LE BUDGET REPASSE SOUS 4 000 MOTS
+5b379db1 EXÉCUTION — LE CREUX NE GAGNE QUE 10 % SUR GPU (×1,09 AU LOT 1, ×1,32 AU LOT 64) ET PERD AU
+329fc727 SYNTHÈSE — LE CHANTIER LISTES SE CLOS SUR LA QUALITÉ : LA PARCIMONIE N'APPREND RIEN (LE SIG
+7b57626d SYNTHÈSE — L'AVANTAGE DU MASQUE EST UN ARTEFACT DE PAS : LE PLAN 2×2 (1,85 / 2,76 / 11,3 M 
+53fb1a29 VEILLE — INKLING 2 MINI : LA BOUCLE DU MILIEU AVEC PORTE NULLE (LE DEGRÉ DE LIBERTÉ QUI MAN
+f8c49c95 ÉTAT — LA PUCE RESPECTE LE BUDGET (3 999 MOTS) ET LE COMPTEUR DES JSON EST À JOUR
+dc6270eb CORRECTION — LE BASCULEMENT N'EST PAS LA TAILLE, C'EST LA RECETTE : LE MÊME MODÈLE DE 2,76 
+ceabf8c3 ÉTAT — L'EN-TÊTE PASSE AU 24/11 : DÉCODEUR RUST, LE 34 M TRANCHE À ~11 M, LA LOCALISATION D
+355498e3 CAMPAGNE — LE 34 M TRANCHE (DENSE 2,0924, MASQUÉ 2,2207 : +0,128, LA PARCIMONIE PERD AU-DES
+---
+0
+0, 1 MiB, 0 %
+1, 1 MiB, 0 %
+mar 24 nov 20
+… [15 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan du bloc « ce qui tourne, et après » — tout est terminé, écrit et committé
+
+## Ce qui a tourné (et ce qu'il en reste)
+
+| chantier | dispositif | résultat |
+|---|---|---|
+| **34 M** (GPU 0) | dense / masqué, 2 500 pas | dense **2,0924** · masqué **2,2207** → la parcimonie perd |
+| **routage** (GPU 1) | 1 expert de 2 048, sans routeur | dense 3,6112 · masqué **2,7192** → **hypothèse écartée** |
+| **pas d'apprentissage** | dense à `lr` 3e-3 / 1e-2 | 3,8895 / 4,7856 → **écartée** (plus grand = pire) |
+| **localisation** | masquer une seule moitié du FFN | **entrée 2,7726** < sortie 2,8002 < les trois 2,8364 |
+| **plan 2×2** | 3 tailles × 2 recettes | **le signe suit le `lr`, pas la taille** |
+| **décodeur Rust** (CPU) | `liste_h.rs`, table + codes canoniques | **même perplexité que numpy** (3,5843 / 284,1022), refuse une `quant` inconnue |
+| **exécution creuse** | CSR vs cuBLAS, GPU au repos | **×2,12** (lot 1) et **×1,29** (lot 64) à 10 % ; ×0,5 au-delà ; CPU ×0,5 ; BSR ×0,5 |
+| **distribution** | activations réelles, k-WTA | **×2,67** d'octets en moins (25 % de densité, identique sur les 6 blocs) |
+
+**La conclusion du chantier** : l'avantage du masque est un **artefact de pas** — à `lr` 1e-3 il
+gagne jusqu'à −1,32 bpb, à 5e-4 le dense gagne partout (+0,13 à +0,38). Le masque **amortit un
+pas trop grand** ; il n'apprend rien de plus. Ce qui survit : le **code d'adresses** (préfixe
+−1,35 à −1,41), le **format** (÷3,7 à ÷12,5, quasi sans perte), et les **deux autres axes**, qui
+sont maintenant **mesurés** : exécution ×1,3 à ×2,1 sur GPU à 10 %, distribution ×2,67.
+
+## Deux corrections assumées
+
+1. **La courbe de capacité était confondue** avec la recette : le plan 2×2 le prouve (même modèle
+   de 2,76 M, −0,754 ou +0,304 selon le `lr`).
+2. **La mesure d'exécution était prise pendant deux entraînements** : au repos, le lot 1 passe de
+   **×1,09 à ×2,12**. Un noyau irrégulier souffre plus de la contention que cuBLAS.
+
+## État
+
+Arbre **propre**, **aucun job**, GPU **libres** (1 MiB — le serveur local n'occupe plus les
+cartes), T0 **4 000/4 000**, revue de documentation verte, 12 commits sur le bloc.
+
+## Et après
+
+1. **A2.6 — les clusters et les bandes** (`materiel.rs`) : le GPU est libre, c'est la prochaine
+   ligne du chantier A.
+2. **Le noyau structuré** (CUDA, 2:4 ou tuilage) : le seul chemin qui peut donner un ordre de
+   grandeur sur l'exécution — le BSR de PyTorch n'y arrive pas (×0,5).
+3. **Le bus réel** entre deux processus (`--flux-serveur`) : faire passer la projection ×2,67 en
+   mesure de bout en bout.
+
+
+## Tour 9
+
+### 👤 Utilisateur
+
+go
+
+### 🤖 Assistant
+
+⏵ Je reprends par A2.6 — lecture de l'état du chantier avant d'agir
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,40p reports/rapport-a2.6-branchement.md", "description": "Lire la fiche du branchement A2.6"}`
+
+  ```
+# A2.6 — la règle des experts est branchée (trace sous opt-in) : 1,10 Go/jeton, 6,99 Go/s, 156,9 ms → VRAM
+
+> **Ligne de roadmap** : A2.6 (les experts et la tête) · **Date** : 2026-11-19 · **Verdict** : ✅
+> **branchée** — sous `DRAVE_PERTE_MAX` (l'opt-in du KV), la construction du moteur appelle la règle
+> et imprime la trace sur le vrai 30B : `experts : 1.10 Go/jeton · 8 lecteurs · bande 6.99 Go/s ·
+> 156.9 ms/jeton → VRAM (VRAM libre 14.57 Go, RAM libre 68.72 Go, budget 1000.0 ms)`. **Sans
+> l'opt-in, aucune trace et le défaut ne bouge pas.** 146 tests, les cinq portes A2.6 vertes.
+>
+> **Dispositif** : `placement::octets_experts(total, n_expert, n_expert_used)` (arithmétique pure,
+> testée) · `model::octets_experts_par_jeton(g, couches, n, n_used)` (somme des trois tenseurs
+> `ffn_*_exps` par couche via `Gguf::octets_tensor`) · la trace au site de construction, après
+> `libre_vram` · `qwen3-30b-a3b-Q4_K_M.gguf`, `--ppl --ctx 512 --limit 8`.
+
+## Ce que le branchement fait, et ne fait pas
+
+**Fait** : la règle **voit** le vrai modèle (le helper scanne les tenseurs d'experts du fichier),
+**calcule** ce qu'un jeton lit (1,10 Go), **applique** la bande mesurée (6,99 Go/s à 8 lecteurs),
+… [1405 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"A2.6\" docs/pilotage/roadmap.md | head -5 && grep -n \"A2.6\\|clusters\" docs/pilotage/en-cours.md | head -5", "description": "Voir la ligne A2.6 de la roadmap"}`
+
+  ```
+29:| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4/A5.4 bloqués** ; **A6.2 libre** (MoE 18 Go) ; **A2.6 mesuré** (experts 7,0 Go/s, tête Q8_0/Q6_K dans la règle) ; A3.2/A3.3, A8.3c/d mesurés ; le [lot](../theorie/glossaire/entrees/lot.md) ne divise pas les lectures denses (+27 %) ; **les listes** (23/11) : Huffman **×2,10**, **préfixe imposé −38 %**, **`liste-h` dans DRVM** (fichier ÷4,05, refus Rust) ([fiche](../../reports/rapport-drvm-listes.md)) | **la nuit des listes** ; le **décodeur Rust** ; **A2.6** — les **clusters** et les **bandes** de `materiel.rs` ; le lot ≥ 2 assumé |
+35:| **D — les données** | inventaire, corpus 10 langues, texte intégral, PDF/[OCR](../theorie/glossaire/entrees/ocr.md), documents, genres | ✅ inventaire ; **10 corpus texte intégral** (20,53 M art., 81,2 Go, **8 Ko 0**) ; **PDF** (1 927 doc., 322 Mo) ; **documents** (3 384 doc., 8 Ko 2,07 %) ; **OCR** (20 livres, 8 Ko 0 ; [CEGEP](../theorie/glossaire/entrees/cegep.md) 91 scans, 60 doc.) ; **genres** | **l'OCR est clos** ; **R1.1/R1.2** (N2), **A2.6** (A) |
+237:[A2.6] lasts 2 days and is 30% complete and is colored in #b26a00
+255:[A2.6] starts at [A8.3b/c]'s end
+2
+… [659 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls -la $HOME/FastNVMe/models/ 2>/dev/null | head -15; echo \"---\"; ls $HOME/FastNVMe/models/*cluster* 2>/dev/null | head -5", "description": "Voir les modèles et les clusters disponibles"}`
+
+  ```
+total 88299956
+drwxr-xr-x. 1 stephane stephane         272 23 nov 08:53 .
+drwxr-xr-x  1 stephane stephane         326 12 oct 18:04 ..
+drwxr-xr-x. 1 stephane stephane          54  1 oct 08:57 DeepSeek-V4.1-Flash
+-rw-r--r--. 1 stephane stephane   849103296 23 nov 08:54 eagle3-gpt-oss-120b-Q8_0.gguf
+-rw-r--r--. 1 stephane stephane 63387346208 23 nov 09:03 gpt-oss-120b-MXFP4.gguf
+drwxr-xr-x. 1 stephane stephane          52  7 oct 21:05 qwen3-0.6b
+-rw-r--r--. 1 stephane stephane 18556686752 23 nov 08:53 qwen3-30b-a3b-Q4_K_M.gguf
+-rw-r--r--. 1 stephane stephane  7626008928 23 nov 08:53 Ternary-Bonsai-2-27B-Q2_0.gguf
+---
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"octets_experts_par_jeton\" -A 20 drave-core/src/model.rs | head -30 && grep -n \"open_multi\\|fn cluster\\|Cluster\" drave-core/src/gguf.rs drave-core/src/clusters.rs | head -15", "description": "Lire le helper et le suppor … [16 caractères tronqués]`
+
+  ```
+3900:fn octets_experts_par_jeton(g: &Gguf, couches: usize, n_expert: usize, n_expert_used: usize) -> u64 {
+3901-    let mut total = 0u64;
+3902-    for l in 0..couches {
+3903-        for nom in ["ffn_gate_exps.weight", "ffn_up_exps.weight", "ffn_down_exps.weight"] {
+3904-            if let Some(t) = g.tensor(&format!("blk.{l}.{nom}")) {
+3905-                total = total.saturating_add(Gguf::octets_tensor(t));
+3906-            }
+3907-        }
+3908-    }
+3909-    crate::placement::octets_experts(total, n_expert, n_expert_used)
+3910-}
+3911-
+3912-    pub fn load_partiel_g(g: Gguf, ctx: usize, n_threads: usize, dense: bool, keep: f32,
+3913-                           auto: bool, q4: u8, b6: u8, couches: Option<(usize, usize)>) -> Model {
+3914-        let t0 = Instant::now();
+3915-        let arch = g.meta.get("general.architecture").and_then(|m| m.as_str())
+3916-                       .unwrap_or("").to_string();
+3917-        let r = routage_du_gguf(&g);
+3918-        let (n_expert, n_expert_used, ffn_exp) = (r.n_expert, r.n_expert_used, r.ffn_exp);
+3919-        // Ce que le modèle déclare en YaRN : lu DANS le littéral (une seule fois),
+3920-        // ressorti ici pour les couches compre
+… [1775 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,60p drave-core/src/clusters.rs", "description": "Lire clusters.rs"}`
+
+  ```
+//! Format **clusters** : un fichier commun, N fichiers d'experts, un mapping.
+//!
+//! Le problème que ce format résout : un MoE range ses 128 experts dans trois
+//! tenseurs 3D par couche, et un nœud qui n'en sert que 16 en lit quand même
+//! 128 — soit 8 fois trop. Découpé, le nœud ne lit que son huitième.
+//!
+//! Trois pièces, et rien d'autre :
+//!
+//! * `commun.gguf` — tout ce qui n'est pas un expert : embeddings, attention,
+//!   normes, ET le routeur (`ffn_gate_inp`), qui doit rester global puisque
+//!   c'est lui qui désigne l'expert ;
+//! * `cluster-XX.gguf` — les seuls `ffn_{gate,up,down}_exps` d'un sous-ensemble
+//!   d'experts, aux mêmes décalages internes que dans le fichier d'origine ;
+//! * `mapping.tsv` — pour chaque couche, où est chaque expert global.
+//!
+//! Le mapping est un **texte**, délibérément : le moteur est en Rust sans
+//! dépendance, et un format binaire maison demanderait un lecteur de plus à
+//! éprouver. Trois colonnes se lisent à l'œil, ce qui n'est pas un luxe quand
+//! c'est la seule chose qui relie un expert global à sa ligne locale.
+
+use crate::gguf::Gguf;
+use std::path::{Path, PathBuf};
+
+/// Où trouver chaque expert global.
+#[derive(Clone)]
+pub 
+… [1695 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rn \"cluster\" tools/*.py tools/*.sh 2>/dev/null | grep -v \"\\.pyc\" | head -10", "description": "Chercher l'outillage des clusters"}`
+
+  ```
+tools/analyse_empreinte.py:4:    # 1. produire la trace (modèle en clusters ou GGUF ordinaire)
+tools/analyse_experts_statique.py:22:candidat direct à la fusion — et donc à un cluster « d'experts jumeaux » qu'on
+tools/analyse_experts_statique.py:240:    print("un cluster qu'on peut réduire.")
+tools/banc_complet.py:66:        "docs/implantation/format-clusters.md", "docs/methode/portes.md",
+tools/banc_durci.py:190:    ("docs/implantation/format-clusters.md", 3,
+tools/banc_durci.py:192:    ("docs/implantation/format-clusters.md", 6,
+tools/banc_durci.py:220:    ("docs/implantation/format-clusters.md", 4,
+tools/clusters_moe.py:2:"""Découpage des MoE en clusters — à partir d'une trace de routage réelle.
+tools/clusters_moe.py:15:  cluster (1,0 = un seul nœud suffit) ;
+tools/clusters_moe.py:16:* **ventilation** (fan-out) : nombre de clusters nécessaires pour couvrir 90 % des
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"clusters::\\|Mapping\\|cluster_dir\\|clusters?\" drave-core/src/main.rs | head -15 && sed -n '/pub fn open_multi/,/^    }/p' drave-core/src/gguf.rs | head -25", "description": "Voir le chargement cluster dans main.rs"}`
+
+  ```
+pub fn open_multi<P: AsRef<Path>>(chemins: &[P]) -> std::io::Result<Self> {
+        let vides: Vec<&str> = vec![""; chemins.len()];
+        Self::open_avec_prefixes(chemins, &vides)
+    }
+    pub fn open_multi_meta<P: AsRef<Path>>(chemins: &[P]) -> std::io::Result<Self> {
+        let vides: Vec<&str> = vec![""; chemins.len()];
+        Self::open_meta_avec_prefixes(chemins, &vides)
+    }
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"pub fn open_meta\\|pub fn octets_tensor\\|pub fn tensor\\b\\|pub fn tensor(\" drave-core/src/gguf.rs | head -5 && grep -n \"fn clusters_voisins\\|cluster-\" drave-core/src/*.rs | head -5 && sed -n 4975,5010p drave-core/src/ … [68 caractères tronqués]`
+
+  ```
+755:    pub fn open_meta<P: AsRef<Path>>(path: P) -> std::io::Result<Self> {
+971:    pub fn open_meta_auto<P: AsRef<Path>>(path: P) -> std::io::Result<Self> {
+992:    pub fn open_meta_avec_prefixes<P: AsRef<Path>>(chemins: &[P], prefixes: &[&str])
+1093:    pub fn octets_tensor(t: &TensorInfo) -> u64 {
+1111:    pub fn octets_tensor_opt(t: &TensorInfo) -> Option<u64> {
+drave-core/src/clusters.rs:12://! * `cluster-XX.gguf` — les seuls `ffn_{gate,up,down}_exps` d'un sous-ensemble
+drave-core/src/clusters.rs:193:    // range « cluster-100 » avant « cluster-20 », et le préfixe `cl{c}/` porte ce
+drave-core/src/clusters.rs:200:        let Some(num) = n.strip_prefix("cluster-")
+drave-core/src/clusters.rs:211:            format!("{} : aucun cluster-*.gguf", dossier.display())));
+drave-core/src/clusters.rs:370:            std::fs::write(d.join(format!("cluster-{c:02}.gguf")),
+            // Budget par défaut : ce que la VRAM peut donner sans étrangler le
+            // reste. Mesuré : la VRAM lit à 84,9 Go/s contre 22,5 pour la RAM,
+            // et un cache de 25 % de l'empreinte sert 80 % des appels.
+            let defaut = {
+                let m = crate::materiel::Materiel::detecter();
+ 
+… [2061 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"pub struct Gguf\" -A 15 drave-core/src/gguf.rs && sed -n 185,215p drave-core/src/clusters.rs", "description": "Voir la structure Gguf et le listage des clusters"}`
+
+  ```
+648:pub struct Gguf {
+649-    pub meta: HashMap<String, Meta>,
+650-    pub tensors: Vec<TensorInfo>,
+651-    /// Un tampon par fichier. Un GGUF ordinaire en a un seul ; un modèle
+652-    /// découpé en porte autant que de morceaux. Les données ne sont jamais
+653-    /// recopiées d'un fichier à l'autre : chaque tenseur reste chez lui.
+654-    bufs: Vec<Tampon>,
+655-    /// Début des données de chaque fichier (après l'en-tête, aligné).
+656-    starts: Vec<usize>,
+657-}
+658-
+659-struct Cur<'a> { b: &'a [u8], p: usize, deborde: bool }
+660-
+661-impl<'a> Cur<'a> {
+662-    // Toutes les lectures sont bornées : un en-tête lu dans une tranche trop
+663-    // courte doit être SIGNALÉ, pas provoquer une panique d'indexation. C'est
+fn ouvrir_interne(dossier: &Path, meta_seule: bool, gardes: Option<&[usize]>)
+    -> std::io::Result<Modele> {
+    let commun = dossier.join("commun.gguf");
+    if !commun.is_file() {
+        return Err(std::io::Error::new(std::io::ErrorKind::NotFound,
+            format!("{} : commun.gguf absent", dossier.display())));
+    }
+    // Le numéro de cluster est LU, jamais déduit du rang : un tri lexicographique
+    // range « cluster-100 » avant « cluster-20 », et le p
+… [1202 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"fn .*gguf.*test\\|fn petit_gguf\\|fn ecrire_gguf\\|fn gguf(\" drave-core/src/gguf.rs drave-core/src/model.rs | head -8 && grep -n \"octets_experts_par_jeton\" drave-core/src/model.rs", "description": "Chercher un constructe … [20 caractères tronqués]`
+
+  ```
+3900:fn octets_experts_par_jeton(g: &Gguf, couches: usize, n_expert: usize, n_expert_used: usize) -> u64 {
+4994:                let octets = Self::octets_experts_par_jeton(&g, n_layer_total, cfg.n_expert, cfg.n_expert_used);
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 330,395p drave-core/src/clusters.rs", "description": "Lire le constructeur de clusters de test"}`
+
+  ```
+assert_eq!(m.ou(1, 3), Some((1, 1)));
+        assert_eq!(m.presents(0), 4);
+        assert_eq!(m.ou(1, 9), None, "un expert hors bornes n'est pas une panique");
+        let _ = std::fs::remove_file(&p);
+    }
+
+    /// Un expert placé deux fois est une faute du convertisseur : la refuser est
+    /// le seul moyen de ne pas exécuter un modèle silencieusement amputé.
+    #[test]
+    fn mapping_refuse_les_doublons() {
+        let p = ecrire("drave_mapping_dup.tsv", "\
+# n_couches 1 · n_experts 2 · clusters 1 · experts_par_cluster 2
+0\t0\t1\t0
+0\t1\t1\t0
+");
+        let e = match Mapping::lire(&p) { Ok(_) => panic!("doublon accepté"), Err(e) => e };
+        assert!(e.to_string().contains("deux fois"), "{e}");
+        let _ = std::fs::remove_file(&p);
+    }
+
+    /// Le test qui manquait : un DOSSIER de clusters complet, ouvert de bout en
+    /// bout. Aucun test n'exerçait `ouvrir` — donc rien ne vérifiait que les
+    /// tenseurs préfixés arrivent bien, que le mapping est publié, ni que les
+    /// fichiers sont appariés au bon numéro. Un défaut y ferait lire les experts
+    /// d'un autre cluster, mêmes formes, sans la moindre erreur.
+    #[test]
+    fn dossier_de_clusters_ouvre_et_app
+… [2082 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"drave-core/src/model.rs\"); s=p.read_text()\nold='''fn octets_experts_par_jeton(g: &Gguf, couches: usize, n_expert: usize, n_expert_used: usize) -> u64 {\n    let mut total = 0u64;\ … [1855 caractères tronqués]`
+
+  ```
+ok
+650:    pub tensors: Vec<TensorInfo>,
+150:pub fn ouvrir(dossier: &Path) -> std::io::Result<Modele> {
+161:pub fn ouvrir_sous_ensemble(dossier: &Path, clusters: Option<&[usize]>)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"drave-core/src/clusters.rs\"); s=p.read_text()\ni=s.rindex(\"}\")\ntest='''\n    /// LE TEST QUI MANQUAIT POUR A2.6 : les experts d'un modèle en clusters\n    /// doivent être COMPT … [2442 caractères tronqués]`
+
+  ```
+ok
+     |
+     = note: `#[warn(non_shorthand_field_patterns)]` on by default
+
+warning: `drave-core` (bin "drave" test) generated 64 warnings (run `cargo fix --bin "drave" -p drave-core --tests` to apply 38 suggestions)
+    Finished `release` profile [optimized] target(s) in 31.66s
+     Running unittests src/main.rs (target/release/deps/drave-2883b962ccfc0848)
+
+running 1 test
+test clusters::tests::les_experts_en_clusters_sont_comptes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 148 filtered out; finished in 0.00s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core && timeout 900 cargo test --release 2>&1 | tail -4 && timeout 300 cargo build --release 2>&1 | tail -1", "description": "Suite de tests Rust et rebuild", "timeoutMs": 920000}`
+
+  ```
+test episodique::tests::l_expansion_fait_eluder_l_index ... ok
+
+test result: ok. 149 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s
+
+    Finished `release` profile [optimized] target(s) in 50.20s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 600 bash tools/porte-a2.6-experts.sh 2>&1 | tail -8; echo \"code=$?\"", "description": "Lancer la porte A2.6", "timeoutMs": 620000}`
+
+  ```
+=== PORTE A2.6 — LA RÈGLE DES EXPERTS ===
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 134 filtered out; finished in 0.00s
+  ✅ bande 4,93/6,99 Go/s · coût 156,9 ms pour 1,097 Go/jeton · refus nommé · trace
+code=0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"drave-core/src/model.rs\"); s=p.read_text()\ns=s.replace('''                    eprintln!(\"  experts : scan du fichier principal vide (clusters ?) — \\\\\nla règle de placement ne  … [2706 caractères tronqués]`
+
+  ```
+ok
+ok
+ok
+  T0 max : 4009 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"**les clusters sont comptés** (test synthétique 144→72 octets) ; reste la **décision**\",\"clusters **comptés** (144→72  … [830 caractères tronqués]`

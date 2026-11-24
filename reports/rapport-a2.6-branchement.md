@@ -32,6 +32,23 @@ ne passait pas (le message est testé).
   chargement n'a pas bougé, l'invariant du routage non plus.
 - **146 tests** (`cargo test`) : 145 + `les_octets_des_experts_sont_par_jeton`.
 
+## Les clusters : la règle les compte (2026-11-24)
+
+Le défaut nommé ci-dessous est **corrigé**. `octets_experts_par_jeton` cherchait les tenseurs
+d'experts **au nom exact** (`blk.7.ffn_gate_exps.weight`) ; dans un Gguf fusionné (commun +
+clusters) ils sont **préfixés** (`cl2/blk.7.ffn_gate_exps.weight`), donc le scan rendait **0** et
+la règle refusait de trancher. Elle cherche désormais par **suffixe** et **somme** les occurrences :
+chaque cluster porte une part des experts, et c'est bien le **total du modèle** que
+`placement::octets_experts` attend.
+
+**Le test** (`les_experts_en_clusters_sont_comptes`, 149 tests verts) : deux clusters d'un
+tenseur d'experts 2×3×3 f32 (72 octets chacun), un mapping 4 experts sur 2 clusters → le scan
+rend **144 octets**, et le coût par jeton (2 experts lus sur 4) **72**. Sur le modèle non
+clusterisé, la porte A2.6 reste verte (15/15, bande 4,93/6,99 Go/s, 156,9 ms).
+
+**Ce qui reste** : la **décision** — la règle *voit* et *nomme*, mais le cache VRAM/RAM reste
+réglé par `DRAVE_GPU_EXPERTS_GO` / `DRAVE_EXPERTS_RAM`. C'est la prochaine étape.
+
 ## Ce qui pourrait le rendre faux
 
 - **Les clusters** : quand les experts sont dans des fichiers séparés (`cluster-XX.gguf`), le scan

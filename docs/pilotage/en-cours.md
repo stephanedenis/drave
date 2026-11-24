@@ -49,7 +49,7 @@
 - **Panini** : **14 atomes** ; UDHR **418/438** ; J3.2 **5/21** langues ; B2 **négatif** ; B1 **60 paires**, **42/44** ; [atomes](../../reports/rapport-atomes-niveaux.md), [B1](../../reports/rapport-protocole-date.md), [CIC](../../reports/rapport-cic-v2.md).
 - **N4 — grammaticalité et données** (18/11) : GV **6,90 → 1,45** (34 → 73 M) ; **135,5 Go**, **7,5 Go** ; corpus v2 **6,90 Go** (`9861fb39…`) ; [grammaticalité](../../reports/rapport-grammaticalite-100m.md), [données](../../reports/rapport-donnees-inventaire.md).
 - **N — l'entraînement et les corpus** (18-21/11) : 73 M **4,6792 → 3,0098** ; **150 M** v1 **2,844** / v2 **3,038** ; **nuit** : le palier 1 plafonne à **7,03-7,05** ; **rejeu des fenêtres** ; [nuit](../../reports/rapport-nuit-palier1-110k.md), [rejeu](../../reports/rapport-rejeu-des-fenetres.md), [sélection](../../reports/rapport-selection-contenu.md).
-- **A2.6 — la règle des experts** (18-19/11) : bande **7,0 Go/s**, PPL **37,2013** ; **branchée** sous opt-in (**1,10 Go/jeton · 156,9 ms → VRAM**), **15/15** tests ; restent la **décision** ; [branchement](../../reports/rapport-a2.6-branchement.md).
+- **A2.6 — la règle des experts** (18-24/11) : bande **7,0 Go/s**, PPL **37,2013** ; **branchée** sous opt-in (**1,10 Go/jeton · 156,9 ms → VRAM**), **15/15** tests ; clusters **comptés** (144→72 o) ; reste la **décision** ; [branchement](../../reports/rapport-a2.6-branchement.md).
 - **A5 — localité des poids, 27B** : fenêtre **nulle** ; **seul gain, 0,75× : 1,55 b/p contre 1,71** (**−9 à −13 %**) — [fiche](../../reports/rapport-localite-poids-27b.md), [JSON](../../reports/localite-poids-27b.json).
 - **A5/A6** (22-23/11) : ternaire **plancher** ; hubs, **aucun groupe partagé**. **Listes** : **`liste-h`** (×4,81) ; préfixe **−42/−39/−36 %** ; à **11,3 M** 10 % coûtent **+10,8 %**, le masque **amortit un pas trop grand** ; **GPU ×1,3-2,1 à 10 %**, bus **÷2,67** — [natif](../../reports/rapport-natif-listes-12m.md), [moteur](../../reports/rapport-drvm-listes.md). **Inkling 2 Mini** : note de veille + 3 expériences (boucle du milieu + porte 0, comptabilité, transitif) — [fiche](../../reports/rapport-inkling-2-mini.md).
 
@@ -84,7 +84,7 @@ externes** et la **prochaine action**.
 
 ## Ce qui reste
 
-**Listes** : la nuit et le **décodeur Rust**.
+**Listes** : clos sur la qualité ; l'exécution et la distribution sont mesurées.
 **N** : un run à `--compteur-suite` (données neuves) ; la porte propre (0,29) ; N4.
 **A** : les clusters et les bandes d'A2.6 ; A3.4 (Colab), A5.4 (FPGA : P2 + RTL), A6.2.
 **R** : la décision de routage du tagger (option b) ; J4 — l'or de rôles mesuré (second annotateur **0,71**, adjudication à faire).

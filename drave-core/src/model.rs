@@ -3897,11 +3897,19 @@ impl Model {
 /// `ffn_*_exps` de chaque couche, ramenés au nombre d'experts allumés. C'est
 /// l'entrée de la règle de placement — 1,097 Go/jeton sur le 30B, la mesure de
 /// `reports/rapport-a2.6-bande-experts.md`.
-fn octets_experts_par_jeton(g: &Gguf, couches: usize, n_expert: usize, n_expert_used: usize) -> u64 {
+pub(crate) fn octets_experts_par_jeton(g: &Gguf, couches: usize, n_expert: usize,
+                                        n_expert_used: usize) -> u64 {
+    // Les experts peuvent être dans le fichier principal (`blk.7.ffn_gate_exps.weight`)
+    // ou dans des clusters, et le Gguf fusionné les préfixe (`cl2/blk.7.ffn_gate_exps.weight`).
+    // On cherche donc par SUFFIXE et on SOMME : dans le second cas chaque cluster porte
+    // une part des experts, et c'est le total du modèle que `octets_experts` attend.
+    // L'ancienne lecture par nom exact rendait 0 sur un modèle en clusters, et la règle
+    // refusait de trancher (A2.6, « les clusters »).
     let mut total = 0u64;
     for l in 0..couches {
         for nom in ["ffn_gate_exps.weight", "ffn_up_exps.weight", "ffn_down_exps.weight"] {
-            if let Some(t) = g.tensor(&format!("blk.{l}.{nom}")) {
+            let cible = format!("blk.{l}.{nom}");
+            for t in g.tensors.iter().filter(|t| t.name.ends_with(&cible)) {
                 total = total.saturating_add(Gguf::octets_tensor(t));
             }
         }
@@ -4996,7 +5004,7 @@ forcent l'un ou l'autre partout",
                     // Modèle en clusters : les experts sont dans d'autres fichiers, le
                     // scan du principal ne les voit pas. La règle ne tranche pas sur un
                     // chiffre faux — on le dit, et les drapeaux restent maîtres.
-                    eprintln!("  experts : scan du fichier principal vide (clusters ?) — \
+                    eprintln!("  experts : aucun tenseur d'experts dans le modèle (dense ?) — \
 la règle de placement ne tranche pas, les drapeaux restent maîtres");
                 }
                 let r = if octets == 0 { Ok(crate::placement::Support::Vram) }

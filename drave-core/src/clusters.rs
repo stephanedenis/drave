@@ -503,4 +503,44 @@ mod tests {
         assert_eq!(m.ou(0, 0), None);
         let _ = std::fs::remove_file(&p);
     }
+
+    /// LE TEST QUI MANQUAIT POUR A2.6 : les experts d'un modèle en clusters
+    /// doivent être COMPTÉS, pas rendus à zéro. Avant, `octets_experts_par_jeton`
+    /// cherchait `blk.7.ffn_gate_exps.weight` au nom exact ; dans un Gguf fusionné
+    /// les tenseurs sont préfixés (`cl0/…`), donc le scan rendait 0 et la règle de
+    /// placement refusait de trancher. Ici on vérifie que la somme couvre les deux
+    /// clusters et que le coût par jeton en découle.
+    #[test]
+    fn les_experts_en_clusters_sont_comptes() {
+        use crate::gguf::tests::{ecrire as ecrire_gguf, gguf_synth};
+        use crate::gguf::Gguf;
+        let d = std::env::temp_dir().join("drave_octets_experts_clusters");
+        let _ = std::fs::remove_dir_all(&d);
+        std::fs::create_dir_all(&d).unwrap();
+        let commun: Vec<(&str, Vec<u64>)> = vec![("blk.0.ffn_gate_inp.weight", vec![4, 3])];
+        std::fs::write(d.join("commun.gguf"), gguf_synth(&commun, 0, 1.0)).unwrap();
+        for c in 0..2usize {
+            let t: Vec<(&str, Vec<u64>)> = vec![("blk.0.ffn_gate_exps.weight", vec![2, 3, 3])];
+            std::fs::write(d.join(format!("cluster-{c:02}.gguf")),
+                           gguf_synth(&t, c * 10, 1.0)).unwrap();
+        }
+        std::fs::write(d.join("mapping.tsv"), "\
+# n_couches 1 · n_experts 4 · clusters 2 · experts_par_cluster 2
+0\t0\t3\t0
+0\t1\t1\t0
+0\t0\t0\t1
+0\t1\t2\t1
+").unwrap();
+        let m = ouvrir(&d).expect("dossier de clusters");
+        // Un tenseur d'experts (2×3×3) par cluster, en f32 : 72 octets chacun.
+        let par_tenseur = m.gguf.tensors.iter()
+            .filter(|t| t.name.ends_with("blk.0.ffn_gate_exps.weight"))
+            .map(crate::gguf::Gguf::octets_tensor).sum::<u64>();
+        assert_eq!(par_tenseur, 144, "deux clusters × 72 octets");
+        // 2 experts lus sur 4 : la règle divise par deux.
+        let c = crate::model::Model::octets_experts_par_jeton(&m.gguf, 1, 4, 2);
+        assert_eq!(c, 72, "coût par jeton = 144 × 2/4, il vaut {c}");
+        let _ = std::fs::remove_dir_all(&d);
+        let _ = ecrire_gguf;   // le helper d'écriture est réutilisé via gguf_synth
+    }
 }
