@@ -11763,3 +11763,71 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-campagne-w2048.md reports/balayage-lr.json reports/listes-balayage-lr-*.json docs/pilotage/en-cours.md && git commit -m \"BALAYAGE — LA BASCULE DENSE/MASQUÉ EST UNE BIFURCATION À lr ≈ 7e-4 : LE DENSE SE DÉGRAD … [240 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-616]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-616", "timeout_ms": 120000, "wait": true}`
+
+  ```
+create mode 100644 reports/listes-balayage-lr-uniforme-3e-4.json
+ create mode 100644 reports/listes-balayage-lr-uniforme-5e-4.json
+mar 24 nov 2026 17:44:47 EST
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && setsid nohup bash -c '\nexport CUDA_VISIBLE_DEVICES=0\nPY=~/gpu-env/bin/python\nfor LR in 6e-4 7e-4 8e-4; do\n  for V in libre uniforme; do\n    $PY tools/bench_listes.py --variantes $V --densites 0.10 --graines 1 \\\n      --pas 250 … [484 caractères tronqués]`
+
+  ```
+mar 24 nov 2026 17:46:02 EST
+74
+  porte-prechargement    ✅                         169 s    PORTE TENUE
+  ```
+
+- **bash** `{"command": "sleep 900; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; tail -1 work/listes/balayage-lr2.log; echo \"--- portes ---\"; grep -c \"✅\" work/portes-1125-05h.log; grep \"❌\" work/portes-1125-05h.log | awk '{print $1}' | sort -u | tr '\\n' ' '; echo; tail -1 work/portes-1125-0 … [73 caractères tronqués]`
+
+  ```
+[still running after 600000ms; moved to background job bash-618]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-618", "timeout_ms": 400000, "wait": true}`
+
+  ```
+mar 24 nov 2026 18:01:33 EST
+=== fini ===
+--- portes ---
+84
+porte-indice porte-melange porte-sessions 
+  porte-sessions         ❌ code 1                    0 s    ❌ mandat périmé (206 min) : 1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7 — heartbeat à rafraîchir
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python - <<'EOF'\nimport json, glob\npts={}\nfor f in glob.glob('reports/listes-balayage-lr-*.json'):\n    d=json.load(open(f)); lr=d['config']['lr']\n    for r in d['runs']: pts.setdefault(lr,{})[r['variante']]=r['bpb' … [692 caractères tronqués]`
+
+  ```
+2.0e-04  dense 3.5447  masque 3.6191  ecart +0.0744
+3.0e-04  dense 3.4902  masque 3.5466  ecart +0.0564
+5.0e-04  dense 3.1280  masque 3.1630  ecart +0.0349
+6.0e-04  dense 3.4062  masque 3.0793  ecart -0.3269
+7.0e-04  dense 3.3360  masque 3.0006  ecart -0.3354
+8.0e-04  dense 3.3329  masque 2.9364  ecart -0.3965
+1.0e-03  dense 3.5779  masque 2.8605  ecart -0.7174
+2.0e-03  dense 3.8504  masque 2.8214  ecart -1.0290
+heartbeat ok
+  ❌ /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/plan.md : heartbeat illisible
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/plan.md\"); t=p.read_text()\nt=re.sub(r\"- \\*\\*Heartbeat\\*\\* : [^\\n]*\", \"- **Heartbeat** : 2026-11-24 18:02 EST\", t … [1952 caractères tronqués]`
+
+  ```
+ok
+PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+ok
+     · compteurs : en-cours.md dit 1199 JSON, le disque en a 1205
+     git add docs/pilotage/en-cours.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"(**bascule à ~7e-4**)\",\"(**bascule à ~5,5e-4**)\")\ns=re.sub(r\"\\| fichiers / JSON de résultats \\| \\*\\*[0-9]+\ … [700 caractères tronqués]`

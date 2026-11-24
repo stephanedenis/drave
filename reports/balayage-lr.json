@@ -34,8 +34,26 @@
    "libre": 3.8504,
    "uniforme": 2.8214,
    "ecart": -1.029
+  },
+  {
+   "lr": 0.0006,
+   "libre": 3.4062,
+   "uniforme": 3.0793,
+   "ecart": -0.3269
+  },
+  {
+   "lr": 0.0007,
+   "libre": 3.336,
+   "uniforme": 3.0006,
+   "ecart": -0.3354
+  },
+  {
+   "lr": 0.0008,
+   "libre": 3.3329,
+   "uniforme": 2.9364,
+   "ecart": -0.3965
   }
  ],
- "verdict": "bascule entre 5e-4 et 1e-3 : le dense se degrade au-dela (~7e-4) et le masque elargit la fenetre de stabilite ; au meilleur pas le dense gagne de 0,035 bpb",
+ "verdict": "bascule entre 5e-4 et 6e-4 (5e-4 : +0,035 ; 6e-4 : -0,327) : le dense casse au-dela de ~5,5e-4 et le masque elargit la fenetre ; au meilleur pas (5e-4) le dense gagne de 0,035 bpb",
  "controle": "le dense a 5e-4 (3,1280) est meilleur que le masque a 5e-4 (3,1630) ET que le dense a tous les autres pas : le pas est bien la variable"
 }

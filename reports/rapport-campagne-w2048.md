@@ -143,12 +143,15 @@ hiérarchie, au troisième point de mesure.
 | 2e-4 | 3,5447 | 3,6191 | **+0,0744** |
 | 3e-4 | 3,4902 | 3,5466 | **+0,0564** |
 | **5e-4** | **3,1280** | 3,1630 | **+0,0349** |
+| **6e-4** | 3,4062 | 3,0793 | **−0,3269** |
+| 7e-4 | 3,3360 | 3,0006 | −0,3354 |
+| 8e-4 | 3,3329 | 2,9364 | −0,3965 |
 | **1e-3** | 3,5779 | **2,8605** | **−0,7174** |
 | 2e-3 | 3,8504 | **2,8214** | **−1,0290** |
 
-**Le signe bascule entre 5e-4 et 1e-3**, et le dense **se dégrade au-delà** (3,13 au meilleur pas,
+**Le signe bascule entre 5e-4 et 6e-4** (la bisection : 5e-4 → +0,035, 6e-4 → −0,327), et le dense **se dégrade au-delà** (3,13 au meilleur pas,
 puis 3,58 et 3,85) quand le masqué **reste stable** (3,16 → 2,86 → 2,82). Ce n'est donc pas la
-parcimonie qui améliore : c'est le **dense qui casse** quand le pas dépasse **~7e-4**, et le masque
+parcimonie qui améliore : c'est le **dense qui casse** quand le pas dépasse **~5,5e-4**, et le masque
 qui **élargit la fenêtre de stabilité**. Le « gain du masque » est un **gain de stabilité**, et il
 n'existe qu'au-dessus du seuil — au meilleur pas, le dense gagne de 0,035 bpb.
 

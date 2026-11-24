@@ -1,7 +1,7 @@
 # Plan — Session 1fb7c4cb — Listes, l'adressage des poids
 
 - **Session** : `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7`
-- **Heartbeat** : 2026-11-24 14:35 EST
+- **Heartbeat** : 2026-11-24 18:02 EST
 - **Mandat** : préparer un tout petit modèle Drave natif et valider l'adressage **Huffman** des
   listes ; profiter du tarif remisé pour le modèle natif et le moteur.
 - **Rôle** : **Listes** — quel code d'adresses pour un poids, après A5/A6. **Plan** : A5 et N.

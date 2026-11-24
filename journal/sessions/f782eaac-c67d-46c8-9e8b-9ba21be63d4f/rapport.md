@@ -7,14 +7,14 @@
 | Identifiant | `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 07:39 |
-| Durée | 10.1 h |
+| Durée | 10.4 h |
 | Tours | 11 |
-| Messages | 736 |
-| Appels d'outils | 732 |
+| Messages | 743 |
+| Appels d'outils | 739 |
 | Fichiers touchés | 25 |
-| Commandes | 616 |
+| Commandes | 621 |
 | Sous-agents | 0 |
-| Commits | 66 |
+| Commits | 68 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -575,7 +575,7 @@ Je reprendrai aux résultats : la fiche du pas à 3 graines, puis la passe du ma
 
 ### Tour 11 — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résiden … [1161 caractères tronqués]
 
-*20 appels d'outils.* Actions notables :
+*27 appels d'outils.* Actions notables :
 
 - bash — État réel du round 1
 - bash — Trouver la recette du 73 M
@@ -591,7 +591,7 @@ Je reprendrai aux résultats : la fiche du pas à 3 graines, puis la passe du ma
 - bash — Balayage du pas d'apprentissage à 2,76 M
 - bash — Suivi du balayage et des portes
 - bash — Résultats du balayage du pas
-- … et 3 autres
+- … et 8 autres
 
 **Synthèse produite :**
 
@@ -671,7 +671,7 @@ Je reprendrai aux résultats : la fiche du pas à 3 graines, puis la passe du ma
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 576 autres
+- … et 581 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -885,4 +885,6 @@ Je reprendrai aux résultats : la fiche du pas à 3 graines, puis la passe du ma
 - NUIT — LE PROGRAMME COMPLET (11 RUNS PAR CHAÎNE : LE PAS À 3 GRAINES AUX DEUX TAILLES, 6 000 ET 10 000 PAS, PUIS LE 34 M À 10 000) ET SON LANCEUR ; TEST DE FUMÉ
 - ÉTAT — EN-TÊTE RESSERRÉ (3 996 MOTS)" 2>&1 | tail -1
 - BALAYAGE — LA BASCULE DENSE/MASQUÉ EST UNE BIFURCATION À lr ≈ 7e-4 : LE DENSE SE DÉGRADE AU-DELÀ (3,13 → 3,58 → 3,85) QUAND LE MASQUÉ RESTE STABLE (3,16 → 2,86 
+- BISECTION — LA BASCULE EST ENTRE 5e-4 (+0,035) ET 6e-4 (−0,327), LE SEUIL EST ~5,5e-4 ET NON 7e-4 ; LE DENSE CASSE AU-DELÀ, LE MASQUÉ CONTINUE DE S'AMÉLIORER (2
+- BISECTION — LA BASCULE EST ENTRE 5e-4 (+0,035) ET 6e-4 (−0,327), LE SEUIL EST ~5,5e-4 ET NON 7e-4 ; LE DENSE CASSE AU-DELÀ, LE MASQUÉ CONTINUE DE S'AMÉLIORER (2
 
