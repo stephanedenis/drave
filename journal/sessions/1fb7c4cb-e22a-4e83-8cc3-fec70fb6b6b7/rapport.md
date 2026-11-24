@@ -7,14 +7,14 @@
 | Identifiant | `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-23 13:17 |
-| Durée | 9.2 h |
+| Durée | 9.4 h |
 | Tours | 5 |
-| Messages | 450 |
-| Appels d'outils | 460 |
+| Messages | 455 |
+| Appels d'outils | 465 |
 | Fichiers touchés | 19 |
-| Commandes | 393 |
+| Commandes | 397 |
 | Sous-agents | 0 |
-| Commits | 29 |
+| Commits | 30 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -271,7 +271,7 @@ Suivi : `tail -f work/listes/natif-6000.log`. Ensuite : `bash tools/nuit-listes.
 
 ### Tour 5 — c'est trop tranquille, fais un suivi périodique pour t'assurer que les tâches avancent
 
-*42 appels d'outils.* Actions notables :
+*47 appels d'outils.* Actions notables :
 
 - bash — Poll the 6000-step campaign
 - bash — Read the 6000-step results
@@ -287,7 +287,7 @@ Suivi : `tail -f work/listes/natif-6000.log`. Ensuite : `bash tools/nuit-listes.
 - bash — Launch the W=2048 bench curve
 - bash — Check implantation docs style
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/format-liste-h.md`
-- … et 20 autres
+- … et 24 autres
 
 **Synthèse produite :**
 
@@ -361,7 +361,7 @@ Suivi : `tail -f work/listes/natif-6000.log`. Ensuite : `bash tools/nuit-listes.
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 353 autres
+- … et 357 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -537,4 +537,5 @@ Suivi : `tail -f work/listes/natif-6000.log`. Ensuite : `bash tools/nuit-listes.
 - OUTILS — LA TABLE DE CAMPAGNE EN MARKDOWN (BPB, ÉCART-TYPE, COÛT DES ADRESSES, GAIN DU PRÉFIXE PAR DENSITÉ) ; LE GAIN D'ADRESSES EST −41,8 % À 5 %, −39,4 % À 10
 - OUTILS — LE SUIVI DE CAMPAGNE ESTIME LA FIN SUR LA DURÉE MOYENNE DU PROCESSUS (ET NON SUR LE DERNIER PAS IMPRIMÉ, QUI VAUT 0 AU DÉBUT D'UNE COURSE)" 2>&1 | tail
 - CAMPAGNE W = 2 048 — LE CODE D'ADRESSES TIENT (PRÉFIXE −41/−39/−35 %, HUFFMAN ×1,7 À 3,3) MAIS LA QUALITÉ S'INVERSE : À 1,85 M LA PARCIMONIE BAT LE DENSE DE 0,3
+- CAMPAGNE W = 2 048 — LE CONFONDANT D'INIT EST LEVÉ : LE DENSE À L'ÉCHELLE DES MASQUES FAIT 3,6327 (PIRE DE 0,057), DONC L'AVANTAGE DE LA PARCIMONIE (−0,454 BPB 
 

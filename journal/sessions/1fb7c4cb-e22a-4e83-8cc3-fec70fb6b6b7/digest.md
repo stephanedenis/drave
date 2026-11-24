@@ -7619,3 +7619,58 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=re.sub(r\"\\| fichiers / JSON de résultats \\| \\*\\*[0-9]+\\*\\* / \\*\\*[0-9]+\\*\\* \\|\",\"| fichiers / JSON de résultats |  … [695 caractères tronqués]`
+
+  ```
+ok
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  846 fiches → reports/INDEX.md
+[still running after 60000ms; moved to background job bash-393]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-393", "timeout_ms": 120000, "wait": true}`
+
+  ```
+create mode 100644 reports/listes-huffman.json
+ create mode 100644 reports/rapport-campagne-w2048.md
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/bench_listes.py\"); s=p.read_text()\ns=s.replace('''    elif variante == \"taille\":\n        pas_prune = max(2, a.pas // 2)''',\n'''    elif variante == \"libre_echelle\":\n  … [1392 caractères tronqués]`
+
+  ```
+ok
+ok
+  libre d=0.1 graine=1
+    pas     1 · bpb 7.9466 · 0 s
+lun 23 nov 2026 22:29:13 EST
+  ```
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date && bash tools/suivi_campagne.sh work/listes/controle-init.log 6; grep -E \"^    bpb [0-9]\" work/listes/controle-init.log", "description": "Periodic check on the init control", "timeoutMs": 360000}`
+
+  ```
+lun 23 nov 2026 22:34:35 EST
+courses : 3/6 · en cours : libre_echelle d=0.1 graine=1 · 625 pas (bpb 3.6569)
+durée moyenne : 109 s · reste ≈ 5 min
+processus : vivant (2)
+    bpb 3.5742 · hubs 0 · hub_bitmap 2048.0 · huffman 2193.7 bits/liste
+    bpb 3.5633 · hubs 0 · hub_bitmap 2048.0 · huffman 2192.6 bits/liste
+    bpb 3.5903 · hubs 0 · hub_bitmap 2048.0 · huffman 2189.6 bits/liste
+  ```
+
+- **bash** `{"command": "sleep 330; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date && bash tools/suivi_campagne.sh work/listes/controle-init.log 6; grep -E \"^    bpb [0-9]\" work/listes/controle-init.log", "description": "Collect the init control", "timeoutMs": 400000}`
+
+  ```
+lun 23 nov 2026 22:40:24 EST
+courses : 6/6 · en cours : libre_echelle d=0.1 graine=3 · 2500 pas (bpb 3.5873)
+processus : AUCUN
+  ✅ campagne terminée (6/6)
+    bpb 3.5742 · hubs 0 · hub_bitmap 2048.0 · huffman 2193.7 bits/liste
+    bpb 3.5633 · hubs 0 · hub_bitmap 2048.0 · huffman 2192.6 bits/liste
+    bpb 3.5903 · hubs 0 · hub_bitmap 2048.0 · huffman 2189.6 bits/liste
+    bpb 3.6336 · hubs 0 · hub_bitmap 2048.0 · huffman 2230.8 bits/liste
+    bpb 3.6313 · hubs 0 · hub_bitmap 2048.0 · huffman 2230.4 bits/liste
+    bpb 3.6333 · hubs 0 · hub_bitmap 2048.0 · huffman 2231.5 bits/liste
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-campagne-w2048.md\"); s=p.read_text()\ns=s.replace(\"\"\"**Ce qu'elle ne dit pas, et qui doit être levé** : `uniforme` et `hubs` reçoivent une\n**initialisation à l' … [3025 caractères tronqués]`

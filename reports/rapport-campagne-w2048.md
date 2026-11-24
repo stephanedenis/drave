@@ -54,12 +54,19 @@ structuré de **0,2 à 0,3**. À 11,3 M, c'était l'inverse : le dense gagnait e
 meilleur des creux. **Le rapport capacité/données décide** : à 1,85 M de paramètres pour 64 Mo et
 7,7 M de jetons, la parcimonie **régularise** ; à 11,3 M, elle **ampute**.
 
-**Ce qu'elle ne dit pas, et qui doit être levé** : `uniforme` et `hubs` reçoivent une
-**initialisation à l'échelle corrigée** (`×√(W/k)` = ×3,16 par poids, pour la même variance de
-sortie), que `libre` **n'a pas**. AdamW est asymptotiquement insensible à l'échelle, mais pas à
-budget fini : l'avantage de +0,37-0,54 bpb du masqué **pourrait être un effet d'initialisation**,
-pas de parcimonie. **Le contrôle manque** : un `libre` initialisé à la même échelle par poids
-(`--echelle-libre`), à ajouter avant toute conclusion sur la qualité.
+**Le confondant de l'initialisation est levé** (contrôle `libre_echelle`, 3 graines, même
+dispositif) : `uniforme` et `hubs` reçoivent une init à l'échelle corrigée (`×√(W/k)` = ×3,16 par
+poids) que `libre` n'a pas, et AdamW n'est insensible à l'échelle qu'asymptotiquement.
+
+| variante | bpb (3 graines) | Δ vs `libre` |
+|---|---:|---:|
+| `libre` | **3,5759** ± 0,0136 | — |
+| `libre_echelle` (dense, init ×3,16) | 3,6327 ± 0,0013 | **+0,0568** |
+| `uniforme` 10 % | 3,1215 ± 0,0283 | **−0,4544** |
+
+**L'init à grande échelle ne rapproche rien : elle dégrade** (+0,057). L'avantage du masque
+(−0,454 bpb) est donc bien un effet de **parcimonie**, pas d'échelle d'initialisation. La
+contradiction avec le 11,3 M est réelle, et elle tient au **rapport capacité/données**.
 
 ## 4. Ce qui est solide, ce qui est conditionnel
 
@@ -68,13 +75,13 @@ pas de parcimonie. **Le contrôle manque** : un `libre` initialisé à la même 
 | Huffman absolu dominé par le code d'ensemble (×1,7 à ×3,3) | **solide** (4 campagnes, 3 largeurs) |
 | le préfixe partagé divise le coût des adresses de 35 à 41 % | **solide** (idem) |
 | le gain du préfixe décroît avec la densité | **solide** (−41/−39/−35 %) |
-| la parcimonie aide ou nuit selon la taille du modèle | **conditionnel** (confondant d'init) |
+| la parcimonie aide ou nuit selon la taille du modèle | **mesuré** : −0,454 à 1,85 M, +0,227 à 11,3 M ; le confondant d'init est levé |
 | `hubs` > `uniforme` en qualité | **contredit** à 1,85 M, confirmé à 11,3 M |
 
 ## 5. Prochaine action
 
-1. **le contrôle d'échelle d'init** : `libre` à `×√(W/k)` par poids, 3 graines — il tranche la
-   colonne « qualité » de ce tableau ;
+1. ~~le contrôle d'échelle d'init~~ — **fait** : `libre_echelle` 3,6327 contre 3,5759, l'init
+   n'explique rien ;
 2. **la même campagne à 34 M** : le point où la capacité bascule (11,3 M penche déjà vers le
    dense) ;
 3. **le code d'adresses entre au format** (`liste-h`), indépendamment de ce débat : il ne coûte

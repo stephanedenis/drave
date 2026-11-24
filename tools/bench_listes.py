@@ -253,7 +253,7 @@ def listes_du_modele(modele: NativeModel, variante: str, densite: float,
             eff, aff = [], []
             for nom, axe in (("gate", "efferent"), ("up", "efferent"), ("down", "afferent")):
                 w = getattr(bloc.ffn, nom).weight
-                if variante == "libre":
+                if variante in ("libre", "libre_echelle"):
                     m = (top_k_par_liste(w, k, axe) > 0).cpu().numpy()
                 else:
                     m = (w.abs() > 0).cpu().numpy()
@@ -312,6 +312,11 @@ def une_course(variante: str, densite: float, graine: int, train: torch.Tensor,
         masques = construire_masques(modele, variante, densite, a.hub_frac, graine)
         masques = {k: v.to(a.device) for k, v in masques.items()}
         appliquer(modele, masques)
+        echelle_init(modele, densite)
+    elif variante == "libre_echelle":
+        # LE CONTRÔLE MANQUANT : dense (aucun masque), mais à la MÊME échelle par poids que
+        # les variantes masquées (×√(W/k)). Il sépare « l'effet du masque » de « l'effet de
+        # l'initialisation » — sans lui, la campagne W=2 048 ne peut pas conclure sur la qualité.
         echelle_init(modele, densite)
     elif variante == "taille":
         pas_prune = max(2, a.pas // 2)
