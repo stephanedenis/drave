@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-24, 17 h 05 HNE (A2.6 clos ; A6.2 mesuré et corrigé ; la nuit du 24-25 programmée)**
+**Mis à jour : 2026-11-24, 17 h 20 HNE (A2.6 clos ; A6.2 mesuré et corrigé ; la nuit du 24-25 programmée — 11 runs par chaîne, jusqu'à 1 h)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 

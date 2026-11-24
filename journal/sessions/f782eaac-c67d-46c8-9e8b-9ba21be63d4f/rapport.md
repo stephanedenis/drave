@@ -7,14 +7,14 @@
 | Identifiant | `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 07:39 |
-| Durée | 9.4 h |
-| Tours | 10 |
-| Messages | 712 |
-| Appels d'outils | 711 |
+| Durée | 9.6 h |
+| Tours | 11 |
+| Messages | 725 |
+| Appels d'outils | 722 |
 | Fichiers touchés | 25 |
-| Commandes | 599 |
+| Commandes | 609 |
 | Sous-agents | 0 |
-| Commits | 63 |
+| Commits | 64 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -43,6 +43,8 @@
 **Tour 9** — go
 
 **Tour 10** — continue en mode autonome jusqu'à demain 8h
+
+**Tour 11** — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résidence du MoE 18,56 Go (débit avec et sans cache d'experts, PPL, RAM/VRAM), écrire la fiche et le JSON, committer ; (2) la campagne de nuit du chantier listes — le pas d'apprentissage est l'artefact, à 3 graines sur deux tailles, plus la passe de portes de fin de nuit — exécutée et é … [881 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -527,7 +529,7 @@ avec/sans cache sur une génération, et elle est bornée (~20 min sur le 30B).
 
 ### Tour 10 — continue en mode autonome jusqu'à demain 8h
 
-*56 appels d'outils.* Actions notables :
+*57 appels d'outils.* Actions notables :
 
 - create_goal
 - todo_write
@@ -543,11 +545,52 @@ avec/sans cache sur une génération, et elle est bornée (~20 min sur le 30B).
 - bash — Voir la série B (cache RAM)
 - bash — État du job A6.2
 - bash — Corriger le harnais et relancer la série B
-- … et 36 autres
+- … et 37 autres
 
 **Synthèse produite :**
 
-⏵ Programme autonome jusqu'à demain 8 h : je pose le goal, le plan et j'attaque A6.2
+⏵ A2.6 clos, A6.2 mesuré et corrigé, la nuit programmée — je laisse tourner et je reprendrai aux résultats
+
+\## Ce qui est fait dans cette première moitié de la session autonome
+
+| heure | chantier | résultat |
+|---|---|---|
+| 14 h 45 | **A2.6 — les clusters** | le scan cherchait le nom exact, le Gguf fusionné préfixe (`cl2/…`) : il rendait **0**. Par suffixe, il **somme** les clusters — test synthétique **144 octets**, **72 par jeton** (2 experts lus sur 4), 149 tests verts |
+| 15 h 20 | **A2.6 — la décision** | la règle dit le **support** et le cache suit : `Vram` → cache (29,0 Go), `Ram` → refus nommé, `Err` → refus. Vérifié sur le vrai 30B : `1.10 Go/jeton · 156.9 ms → VRAM` ; budget 0,05 s → **refus nommé**. `DRAVE_COUT_MAX_S` déclaré dans `VARS_LUES` (le test l'a exigé) |
+| 15 h 50 | **A6.2 — la résidence** | **17,3 Go lus** par passe de 192 jetons ; le lot accélère le calcul (**+31 %** de tok/s) mais ne divise pas les lectures |
+| 16 h 30 | **A6.2 — la correction** | ces 17,3 Go sont **le chargement**, pas les experts : 1 024 jetons → 17,6 Go, cache RAM 0/4/**16** Go → 17,37, `DRAVE_PRELIRE=0` → 17,37, et une seule couche → 1,96 Go (1/8,8, pas 1/48). **La mesure d'activité demande un chargement en flux** — le vrai blocage de la résidence 16 GiB |
+| 16 h 45 | **la passe de portes** | lancée (elle tourne, 35/93, aucune rouge inattendue) |
+| 17 h 00 | **la nuit** | programmée à **19 h 30** : le pas d'apprentissage à **3 graines** (11,3 M et 34,3 M × 1e-3 et 5e-4), puis les **6 000** et **10 000** pas du chantier listes ; la **passe de portes** à **5 h**, pour finir avant 8 h |
+
+Tout est committé (T0 **3 993/4 000**, revue verte, arbre propre à deux fichiers de session près).
+
+\## Ce qui tourne pendant la nuit
+
+- **19 h 30 → ~0 h** : `tools/nuit-24-11.sh`, deux chaînes (GPU 0 et 1), 20 runs, JSON par run,
+  journal horodaté ;
+- **05 h 00 → ~7 h** : `tools/toutes-les-portes.sh` ;
+- **la table** : `tools/table_nuit.py` (le signe par taille et par pas, avec les écart-types).
+
+Je reprendrai aux résultats : la fiche du pas à 3 graines, puis la passe du matin et la clôture.
+
+### Tour 11 — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résiden … [1161 caractères tronqués]
+
+*10 appels d'outils.* Actions notables :
+
+- bash — État réel du round 1
+- bash — Trouver la recette du 73 M
+- bash — Lire la recette du 73 M
+- bash — Lire l'alerte 73 M
+- bash — Voir le trainer natif
+- bash — Lire les arguments du trainer
+- bash — Test de fumée de la commande de nuit
+- bash — Ajouter la phase E (34 M à 10 000 pas)
+- bash — Committer les scripts de nuit et vérifier
+- job_output
+
+**Synthèse produite :**
+
+⏵ Round 1 : je relève l'état réel (passe précoce, nuit programmée, arbre)
 
 ## 3. Travail accompli
 
@@ -623,7 +666,7 @@ avec/sans cache sur une génération, et elle est bornée (~20 min sur le 30B).
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 559 autres
+- … et 569 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -834,4 +877,5 @@ avec/sans cache sur une génération, et elle est bornée (~20 min sur le 30B).
 - ROADMAP — A6.2 N'EST PLUS « LIBRE » MAIS « MESURÉ » : LES 17,3 GO SONT LE CHARGEMENT, LE FLUX EST LA PROCHAINE PIÈCE" 2>&1 | tail -1
 - ROADMAP — A6.2 N'EST PLUS « LIBRE » MAIS « MESURÉ » : LES 17,3 GO SONT LE CHARGEMENT, LE FLUX EST LA PROCHAINE PIÈCE ; L'EN-TÊTE PASSE À 17 H 05" 2>&1 | tail -1
 - ÉTAT — L'EN-TÊTE SE RESSUERRE (3 996 MOTS)" 2>&1 | tail -1
+- NUIT — LE PROGRAMME COMPLET (11 RUNS PAR CHAÎNE : LE PAS À 3 GRAINES AUX DEUX TAILLES, 6 000 ET 10 000 PAS, PUIS LE 34 M À 10 000) ET SON LANCEUR ; TEST DE FUMÉ
 

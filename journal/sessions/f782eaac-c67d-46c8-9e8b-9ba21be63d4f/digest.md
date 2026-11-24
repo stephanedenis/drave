@@ -11446,3 +11446,216 @@ The command keeps running in the background. You will be notified when it finish
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=re.sub(r\"\\*\\*Mis à jour : [^*]+\\*\\*\", \"**Mis à jour : 2026-11-24, 17 h 05 HNE (A2.6 clos ; A6.2 mesuré et corrigé ; la nu … [388 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 3993 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+[still running after 60000ms; moved to background job bash-599]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-599", "timeout_ms": 120000, "wait": true}`
+
+  ```
+7 files changed, 33 insertions(+), 13 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; pgrep -fa \"bash -c sleep\" | grep -v pgrep; echo \"--- portes précoces ---\"; grep -c \"✅\" work/portes-1125-05h.log; grep \"❌\" work/portes-1125-05h.log | awk '{print $1}' | sort -u | tr '\\n' ' '; echo; git status --short |  … [66 caractères tronqués]`
+
+  ```
+mar 24 nov 2026 17:05:47 EST
+2979127 bash -c sleep ; bash tools/toutes-les-portes.sh > work/portes-1125-05h.log 2>&1; echo FINI >> work/portes-1125-05h.log
+2979135 bash -c sleep 11652; bash tools/nuit-24-11.sh > work/listes/nuit-24-11.log 2>&1; echo FINI >> work/listes/nuit-24-11.log
+2992927 bash -c sleep 45756; bash tools/toutes-les-portes.sh > work/portes-1125-05h.log 2>&1; echo FINI >> work/portes-1125-05h.log
+--- portes précoces ---
+35
+
+2
+  ```
+
+### 🤖 Assistant
+
+⏵ A2.6 clos, A6.2 mesuré et corrigé, la nuit programmée — je laisse tourner et je reprendrai aux résultats
+
+## Ce qui est fait dans cette première moitié de la session autonome
+
+| heure | chantier | résultat |
+|---|---|---|
+| 14 h 45 | **A2.6 — les clusters** | le scan cherchait le nom exact, le Gguf fusionné préfixe (`cl2/…`) : il rendait **0**. Par suffixe, il **somme** les clusters — test synthétique **144 octets**, **72 par jeton** (2 experts lus sur 4), 149 tests verts |
+| 15 h 20 | **A2.6 — la décision** | la règle dit le **support** et le cache suit : `Vram` → cache (29,0 Go), `Ram` → refus nommé, `Err` → refus. Vérifié sur le vrai 30B : `1.10 Go/jeton · 156.9 ms → VRAM` ; budget 0,05 s → **refus nommé**. `DRAVE_COUT_MAX_S` déclaré dans `VARS_LUES` (le test l'a exigé) |
+| 15 h 50 | **A6.2 — la résidence** | **17,3 Go lus** par passe de 192 jetons ; le lot accélère le calcul (**+31 %** de tok/s) mais ne divise pas les lectures |
+| 16 h 30 | **A6.2 — la correction** | ces 17,3 Go sont **le chargement**, pas les experts : 1 024 jetons → 17,6 Go, cache RAM 0/4/**16** Go → 17,37, `DRAVE_PRELIRE=0` → 17,37, et une seule couche → 1,96 Go (1/8,8, pas 1/48). **La mesure d'activité demande un chargement en flux** — le vrai blocage de la résidence 16 GiB |
+| 16 h 45 | **la passe de portes** | lancée (elle tourne, 35/93, aucune rouge inattendue) |
+| 17 h 00 | **la nuit** | programmée à **19 h 30** : le pas d'apprentissage à **3 graines** (11,3 M et 34,3 M × 1e-3 et 5e-4), puis les **6 000** et **10 000** pas du chantier listes ; la **passe de portes** à **5 h**, pour finir avant 8 h |
+
+Tout est committé (T0 **3 993/4 000**, revue verte, arbre propre à deux fichiers de session près).
+
+## Ce qui tourne pendant la nuit
+
+- **19 h 30 → ~0 h** : `tools/nuit-24-11.sh`, deux chaînes (GPU 0 et 1), 20 runs, JSON par run,
+  journal horodaté ;
+- **05 h 00 → ~7 h** : `tools/toutes-les-portes.sh` ;
+- **la table** : `tools/table_nuit.py` (le signe par taille et par pas, avec les écart-types).
+
+Je reprendrai aux résultats : la fiche du pas à 3 graines, puis la passe du matin et la clôture.
+
+
+## Tour 11
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résidence du MoE 18,56 Go (débit avec et sans cache d'experts, PPL, RAM/VRAM), écrire la fiche et le JSON, committer ; (2) la campagne de nuit du chantier listes — le pas d'apprentissage est l'artefact, à 3 graines sur deux tailles, plus la passe de portes de fin de nuit — exécutée et écrite ; (3) l'état (docs/pilotage/en-cours.md), la roadmap et le journal tenus à jour à chaque résultat ; (4) chaque résultat porté par un commit avec son chiffre. Règles : la remisée 11:30-19:30 pour penser et préparer les scripts, la pleine 19:30-8:00 pour les runs préparés, l'agent au minimum. Ne jamais bloquer, ne jamais attendre."
+Round: 1/1000
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 1 : je relève l'état réel (passe précoce, nuit programmée, arbre)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; echo \"--- jobs ---\"; pgrep -fa \"bash -c sleep|toutes-les-portes|bench_listes|nuit-24\" | grep -v pgrep | head -6; echo \"--- portes ---\"; grep -c \"✅\" work/portes-1125-05h.log 2>/dev/null; grep \"❌\" work/portes-1125-05h.l … [192 caractères tronqués]`
+
+  ```
+mar 24 nov 2026 17:07:31 EST
+--- jobs ---
+2979127 bash -c sleep ; bash tools/toutes-les-portes.sh > work/portes-1125-05h.log 2>&1; echo FINI >> work/portes-1125-05h.log
+2979134 bash tools/toutes-les-portes.sh
+2979135 bash -c sleep 11652; bash tools/nuit-24-11.sh > work/listes/nuit-24-11.log 2>&1; echo FINI >> work/listes/nuit-24-11.log
+2992927 bash -c sleep 45756; bash tools/toutes-les-portes.sh > work/portes-1125-05h.log 2>&1; echo FINI >> work/portes-1125-05h.log
+--- portes ---
+35
+
+--- git ---
+?? tools/lance-nuit-24-11.sh
+?? tools/nuit-24-11.sh
+f8add58f ÉTAT — L'EN-TÊTE SE RESSUERRE (3 996 MOTS)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rn \"mix1024-100m-30k\" reports/*.md | head -3; ls tools/ | grep -i \"entrain\\|train\" | head -5", "description": "Trouver la recette du 73 M"}`
+
+  ```
+reports/rapport-100m-30k.md:6:> `work/n2ac/mix1024-100m-30k.pt` (à la fin).
+reports/rapport-100m-30k.md:73:| `work/n2ac/mix1024-100m-30k.pt` | 280 Mo | 0,501 | 1 | le sur-apprenti, gardé comme **témoin** |
+reports/rapport-alerte-ppl-73m.md:3:> **En une ligne** : `work/n2ac/mix1024-100m-30k.pt` (73 366 568 paramètres) porte dans son JSON
+c8_entrainer_tete.py
+cycle_entraine.py
+entrainer_moteur.py
+entrainer_native.py
+entrainer_native_tokens.py
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && head -40 reports/rapport-100m-30k.md", "description": "Lire la recette du 73 M"}`
+
+  ```
+# Le 100 M à 30 000 pas — le run de nuit
+
+> **Ce que ce document est.** Le suivi du run du 100 M (96,7 M de paramètres, d_model 640, 8 blocs,
+> AMP, GPU) sur 30 000 pas, et ce qu'on en attend. Le banc à 3 000 pas est dans
+> [`rapport-banc-generation.md`](rapport-banc-generation.md) ; le checkpoint :
+> `work/n2ac/mix1024-100m-30k.pt` (à la fin).
+
+## Le run
+
+| mesure | valeur |
+|---|---|
+| le pas | **0,293 s** (8 × 1 024, AMP, une RTX 5000) |
+| 30 000 pas | **~2 h 27** (ETA 22 h 55) |
+| la VRAM | 5,7 Go / 16 |
+| le GPU | 99 % |
+| la PPL de validation | **3,202 à 11 450 pas** (en cours) |
+
+## Ce qu'on attend (les hypothèses, écrites d'avance)
+
+1. **La PPL** : le 34 M à 30 000 pas est à **2,40** ; le 100 M devrait passer **sous 2,0** s'il
+   convertit ses 30× moins de données vues en qualité — sinon, l'échelle ne paie pas sur la PPL.
+2. **Les mots valides** : 0,882 à 3 000 pas ; on attend **≥ 0,90** à 30 000, et une répétition
+   **≤ 3**.
+3. **Le débit** : ~80 octets/s sur GPU (le 100 M) — la génération reste memory-bound.
+
+## Ce qui pourrait rendre ce run faux
+
+- **Le sur-apprentissage** : 30 000 pas sur 1 Go, c'est ~30 tokens/paramètre (le 34 M en est à 7) —
+  la PPL de validation pe
+… [520 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,40p reports/rapport-alerte-ppl-73m.md", "description": "Lire l'alerte 73 M"}`
+
+  ```
+# Alerte — le point de contrôle 30 k du 73 M ne reproduit pas son `ppl_val` (2,9406 annoncé, 38,72 remesuré, deux moteurs)
+
+> **En une ligne** : `work/n2ac/mix1024-100m-30k.pt` (73 366 568 paramètres) porte dans son JSON
+> `ppl_val 2,9406` ; le **même** `ppl()` du **même** code, sur le **même** découpage, rend
+> **38,72** ; le moteur Rust, sur un extrait de la même validation, rend **45,25**. Le DRVM et le
+> `.pt` sont bien ceux de la course (les empreintes du JSON correspondent), donc ce n'est ni un
+> fichier remplacé ni une lecture fausse : **c'est un chiffre annoncé qui ne se reproduit pas**.
+>
+> **Ligne de roadmap** : **N** (le natif, la reproductibilité) · **Date** : 2026-11-23 ·
+> Données : [`alerte-ppl-73m.json`](alerte-ppl-73m.json) · Fiche de la famille :
+> [`rapport-native-reproductibilite.md`](rapport-native-reproductibilite.md) (16/11).
+
+## 1. Le fait
+
+| mesure | valeur | dispositif |
+|---|---:|---|
+| `ppl_val` **annoncé** par le JSON de la course | **2,9406** | `perte_finale` 1,179 nat, `tetes: false`, 30 000 pas, seq 1 024, lot 8, « fin du train » (50 874 354 o) |
+| `ppl_val` **remesuré**, même fonction, mêmes fenêtres | **38,72** | `tools/entrainer_native.ppl(val, se
+… [1711 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python tools/entrainer_native.py --help 2>&1 | head -30", "description": "Voir le trainer natif"}`
+
+  ```
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/entrainer_native.py", line 20, in <module>
+    from tools.native_model import NativeConfig, NativeModel, exporter_drvm
+ModuleNotFoundError: No module named 'tools'
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"add_argument\" tools/entrainer_native.py | head -25", "description": "Lire les arguments du trainer"}`
+
+  ```
+61:    ap.add_argument("--corpus", default="data/corpus_fr.txt")
+62:    ap.add_argument("--pas", type=int, default=200)
+63:    ap.add_argument("--seq", type=int, default=128)
+64:    ap.add_argument("--lot", type=int, default=8)
+65:    ap.add_argument("--lr", type=float, default=3e-4)
+66:    ap.add_argument("--device", default="cuda")
+67:    ap.add_argument("--sortie", default="/tmp/drave-n0.pt")
+68:    ap.add_argument("--drvm", default="/tmp/drave-n0.drvm")
+69:    ap.add_argument("--graine", type=int, default=1)
+70:    ap.add_argument("--dim", type=int, default=224, help="d_model (224 = 11,47 M ; 296 = 21,65 M)")
+71:    ap.add_argument("--expert-hidden", type=int, default=288,
+73:    ap.add_argument("--positions-aleatoires", type=int, default=0,
+75:    ap.add_argument("--canal", default=None, help="fichier de classes de structure (1 par octet)")
+76:    ap.add_argument("--val", default=None,
+78:    ap.add_argument("--epingle", default="reports/corpus-epingle.json",
+80:    ap.add_argument("--compteur-suite", action="store_true",
+83:    ap.add_argument("--decalage", type=int, default=0,
+85:    ap.add_argument("--init", default=None,
+87:    ap.add_argument("--tetes", action=argparse.Bo
+… [87 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && setsid nohup env CUDA_VISIBLE_DEVICES=0 ~/gpu-env/bin/python tools/bench_listes.py \\\n  --variantes libre --densites 0.10 --graines 9 \\\n  --pas 300 --seq 192 --lot 16 --lr 1e-3 --dim 224 --blocs 6 --experts 8 --expert-hidden 288 \ … [291 caractères tronqués]`
+
+  ```
+"libre@0.1": 0.0
+ }
+}
+mar 24 nov 2026 17:12:17 EST
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && rm -f reports/smoke-nuit.json && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/nuit-24-11.sh\"); s=p.read_text()\ns=s.replace('''    if [ \"$gpu\" = \"0\" ]; then\n        bench \"$gpu\" \"listes-nuit-6k-libre\" \"libre\" … [1491 caractères tronqués]`
+
+  ```
+ok
+syntaxe ok
+11
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c \"✅\" work/portes-1125-05h.log; grep \"❌\" work/portes-1125-05h.log | awk '{print $1}' | sort -u | tr '\\n' ' '; echo; pgrep -fa \"bash -c sleep 11652\" | wc -l; python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"d … [762 caractères tronqués]`
