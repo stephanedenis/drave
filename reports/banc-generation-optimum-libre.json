@@ -1,0 +1,759 @@
+{
+ "modele": "work/listes/pt-mirroir/libre-d0.1-g1.pt",
+ "aleatoire": false,
+ "n": 64,
+ "vocabulaire": 50000,
+ "reglages": {
+  "greedy": {
+   "mots_valides": 0.9508,
+   "distinct_2": 0.6506,
+   "repetition": 4,
+   "echo": 0.1296,
+   "octets": 1280,
+   "secondes": 10.46,
+   "octets_s": 122.3,
+   "echantillons": [
+    {
+     "mots": 22,
+     "mots_valides": 0.9091,
+     "distinct_2": 0.7143,
+     "repetition": 2,
+     "echo": 0.29411764705882354,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays de la le la conte de la conte de la partion de de la par de de ",
+     "octets": 64
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.9524,
+     "distinct_2": 0.55,
+     "repetition": 3,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950 en par de la conte de la conte de la par de la par de la partio",
+     "octets": 64
+    },
+    {
+     "mots": 20,
+     "mots_valides": 0.95,
+     "distinct_2": 0.5789,
+     "repetition": 3,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois de la partier de la conte de la conte de la par de la conte de ",
+     "octets": 64
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 22,
+     "mots_valides": 0.9091,
+     "distinct_2": 0.7143,
+     "repetition": 2,
+     "echo": 0.29411764705882354,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays de la le la conte de la conte de la partion de de la par de de ",
+     "octets": 64
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.9524,
+     "distinct_2": 0.55,
+     "repetition": 3,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950 en par de la conte de la conte de la par de la par de la partio",
+     "octets": 64
+    },
+    {
+     "mots": 20,
+     "mots_valides": 0.95,
+     "distinct_2": 0.5789,
+     "repetition": 3,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois de la partier de la conte de la conte de la par de la conte de ",
+     "octets": 64
+    },
+    {
+     "mots": 18,
+     "mots_valides": 0.8889,
+     "distinct_2": 0.5882,
+     "repetition": 3,
+     "echo": 0.058823529411764705,
+     "prompt": "Le chat",
+     "texte": "Le chation de la conte de la conte de la conte de la par le de l'au de ",
+     "octets": 64
+    },
+    {
+     "mots": 19,
+     "mots_valides": 1.0,
+     "distinct_2": 0.8889,
+     "repetition": 1,
+     "echo": 0.2222222222222222,
+     "prompt": "La mer",
+     "texte": "La mers de la par de le le la parte de la commente de de la conte de l",
+     "octets": 64
+    },
+    {
+     "mots": 21,
+     "mots_valides": 1.0,
+     "distinct_2": 0.4,
+     "repetition": 4,
+     "echo": 0.0,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent de la par de la conte de la conte de la par de la par de la par",
+     "octets": 64
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.9524,
+     "distinct_2": 0.75,
+     "repetition": 2,
+     "echo": 0.05555555555555555,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidére de la conte de la conte de la par de la cour de le la parte d",
+     "octets": 64
+    },
+    {
+     "mots": 19,
+     "mots_valides": 0.9474,
+     "distinct_2": 0.6111,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Paris est",
+     "texte": "Paris est de la par de la conte de la contie de la par de le la conte de ",
+     "octets": 64
+    },
+    {
+     "mots": 19,
+     "mots_valides": 0.8947,
+     "distinct_2": 0.7222,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homment de la parte de la conte de la conte de la par le de l'au de l",
+     "octets": 64
+    },
+    {
+     "mots": 19,
+     "mots_valides": 0.9474,
+     "distinct_2": 0.6667,
+     "repetition": 2,
+     "echo": 0.29411764705882354,
+     "prompt": "La musique",
+     "texte": "La musique de la parte de la conte de la conte de la par le de l'au de la ",
+     "octets": 64
+    },
+    {
+     "mots": 18,
+     "mots_valides": 1.0,
+     "distinct_2": 0.7059,
+     "repetition": 2,
+     "echo": 0.0625,
+     "prompt": "Le livre",
+     "texte": "Le livre de la conte de le la par de la conte de la contes de la partie ",
+     "octets": 64
+    },
+    {
+     "mots": 19,
+     "mots_valides": 0.9474,
+     "distinct_2": 0.5556,
+     "repetition": 3,
+     "echo": 0.35294117647058826,
+     "prompt": "La guerre",
+     "texte": "La guerre de la de la conte de la par de la par de la partiers de la par ",
+     "octets": 64
+    },
+    {
+     "mots": 18,
+     "mots_valides": 0.9444,
+     "distinct_2": 0.7059,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économient de la la cour de la parte de la par de de la conte de la par ",
+     "octets": 64
+    },
+    {
+     "mots": 19,
+     "mots_valides": 0.8421,
+     "distinct_2": 0.8333,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le sport",
+     "texte": "Le sporte de la par de de la conte de la partion de la cour de l'au de l",
+     "octets": 64
+    },
+    {
+     "mots": 19,
+     "mots_valides": 0.9474,
+     "distinct_2": 0.6667,
+     "repetition": 2,
+     "echo": 0.29411764705882354,
+     "prompt": "La science",
+     "texte": "La science de la parte de la conte de la conte de la par le de l'au de la ",
+     "octets": 64
+    },
+    {
+     "mots": 18,
+     "mots_valides": 1.0,
+     "distinct_2": 0.5882,
+     "repetition": 3,
+     "echo": 0.25,
+     "prompt": "La ville",
+     "texte": "La ville de la conte de le la conte de la commente de de la conte de le ",
+     "octets": 64
+    },
+    {
+     "mots": 18,
+     "mots_valides": 0.9444,
+     "distinct_2": 0.5882,
+     "repetition": 3,
+     "echo": 0.0625,
+     "prompt": "Le temps",
+     "texte": "Le temps de la conte de le la par de la conte de la conte de la partion ",
+     "octets": 64
+    },
+    {
+     "mots": 19,
+     "mots_valides": 0.9474,
+     "distinct_2": 0.6667,
+     "repetition": 2,
+     "echo": 0.2777777777777778,
+     "prompt": "La vie",
+     "texte": "La vient la par de le la conte de la par de la conte de lans de la con",
+     "octets": 64
+    },
+    {
+     "mots": 20,
+     "mots_valides": 1.0,
+     "distinct_2": 0.5263,
+     "repetition": 3,
+     "echo": 0.05555555555555555,
+     "prompt": "Le monde",
+     "texte": "Le monde de la conte de le la par de la conte de la par de la conte de l",
+     "octets": 64
+    },
+    {
+     "mots": 18,
+     "mots_valides": 1.0,
+     "distinct_2": 0.7059,
+     "repetition": 2,
+     "echo": 0.3125,
+     "prompt": "La question",
+     "texte": "La question de la parte de la conte de la commente de de la conte de le la ",
+     "octets": 64
+    }
+   ]
+  },
+  "top40_0.8": {
+   "mots_valides": 0.5503,
+   "distinct_2": 0.9969,
+   "repetition": 1,
+   "echo": 0.0244,
+   "octets": 1280,
+   "secondes": 10.52,
+   "octets_s": 121.6,
+   "echantillons": [
+    {
+     "mots": 16,
+     "mots_valides": 0.6875,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.16666666666666666,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysstéses, ton, onne la trains fit grandommes des les la condes de",
+     "octets": 64
+    },
+    {
+     "mots": 12,
+     "mots_valides": 0.5,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950|Nomangui aat de 197001. C'et page dis avertique fartellexisses ",
+     "octets": 64
+    },
+    {
+     "mots": 19,
+     "mots_valides": 0.8421,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois me est en le gayer dans et pre et la rentrance gomave Le 197 es",
+     "octets": 64
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 16,
+     "mots_valides": 0.6875,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.16666666666666666,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysstéses, ton, onne la trains fit grandommes des les la condes de",
+     "octets": 64
+    },
+    {
+     "mots": 12,
+     "mots_valides": 0.5,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950|Nomangui aat de 197001. C'et page dis avertique fartellexisses ",
+     "octets": 64
+    },
+    {
+     "mots": 19,
+     "mots_valides": 0.8421,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois me est en le gayer dans et pre et la rentrance gomave Le 197 es",
+     "octets": 64
+    },
+    {
+     "mots": 13,
+     "mots_valides": 0.4615,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.16666666666666666,
+     "prompt": "Le chat",
+     "texte": "Le chatiais més, common sonce étum acaoppé le le s'à la pasmenteu d",
+     "octets": 64
+    },
+    {
+     "mots": 10,
+     "mots_valides": 0.4,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La mer",
+     "texte": "La merver ptasté : un précevantreition. Jetératif de Cumis dèse Pa",
+     "octets": 64
+    },
+    {
+     "mots": 13,
+     "mots_valides": 0.5385,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent ati Rouschlatiete et le nomave es de Mristes, enférannique mam",
+     "octets": 64
+    },
+    {
+     "mots": 12,
+     "mots_valides": 0.4167,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidération perrosse de nond Ramplles d'à Tuagaux d'arrite Saymiommi",
+     "octets": 64
+    },
+    {
+     "mots": 13,
+     "mots_valides": 0.5385,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Paris est",
+     "texte": "Paris est aux s disituatis de Grans serroncen soles nutin Rallu ; Par, (o",
+     "octets": 64
+    },
+    {
+     "mots": 12,
+     "mots_valides": 0.5833,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme « e ». 15 C'abatibist ple cormaphit du pérembre de la montio",
+     "octets": 64
+    },
+    {
+     "mots": 12,
+     "mots_valides": 0.5833,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La musique",
+     "texte": "La musiques coud applatie partéfrone end Est ces) (surgrati Naverre des l",
+     "octets": 64
+    },
+    {
+     "mots": 13,
+     "mots_valides": 0.4615,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le livre",
+     "texte": "Le livreure par de l'hie, qui toursi alpar ple éfonte de gersété une ",
+     "octets": 64
+    },
+    {
+     "mots": 13,
+     "mots_valides": 0.6154,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.08333333333333333,
+     "prompt": "La guerre",
+     "texte": "La guerremettent un la plétes est le silus qui écuemantejar le le pliss",
+     "octets": 64
+    },
+    {
+     "mots": 13,
+     "mots_valides": 0.4615,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économience à le Paines, 18000 - selle, la poist mes, cestion ponde toe",
+     "octets": 64
+    },
+    {
+     "mots": 15,
+     "mots_valides": 0.6667,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le sport",
+     "texte": "Le sport en cours phup amer ces par endement une à Marchire, un pers ro",
+     "octets": 64
+    },
+    {
+     "mots": 17,
+     "mots_valides": 0.7647,
+     "distinct_2": 0.9375,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La science",
+     "texte": "La science de mans de le Berinete, en les d léle le est (de le DISAS : co",
+     "octets": 64
+    },
+    {
+     "mots": 11,
+     "mots_valides": 0.3636,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La ville",
+     "texte": "La villemas fis d'haurdes pous et : le Pauéobonsyme lectin parcistire j",
+     "octets": 64
+    },
+    {
+     "mots": 13,
+     "mots_valides": 0.5385,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le temps",
+     "texte": "Le tempsente de Dallanne rotage en laisent est du parkement des. Jous su",
+     "octets": 64
+    },
+    {
+     "mots": 15,
+     "mots_valides": 0.6667,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.07142857142857142,
+     "prompt": "La vie",
+     "texte": "La vien le vibat per char  ses décicée sur et à la de Siester éde ",
+     "octets": 64
+    },
+    {
+     "mots": 13,
+     "mots_valides": 0.4615,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le monde",
+     "texte": "Le monde les qui olles de fronge suvelle prèvur de Lieits ugnine uneste",
+     "octets": 64
+    },
+    {
+     "mots": 11,
+     "mots_valides": 0.4545,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La question",
+     "texte": "La questionis de Arbaisses unement lontére clatonnanve int nomitions. Il e",
+     "octets": 64
+    }
+   ]
+  },
+  "top20_0.5": {
+   "mots_valides": 0.7281,
+   "distinct_2": 0.9758,
+   "repetition": 1,
+   "echo": 0.0921,
+   "octets": 1280,
+   "secondes": 10.58,
+   "octets_s": 120.9,
+   "echantillons": [
+    {
+     "mots": 19,
+     "mots_valides": 0.6316,
+     "distinct_2": 0.8889,
+     "repetition": 1,
+     "echo": 0.2,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysou en de la cors ars échées des de la viliste pre de la portan",
+     "octets": 64
+    },
+    {
+     "mots": 19,
+     "mots_valides": 0.7368,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.13333333333333333,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950 -199 et prére de ponne de cortions de les les de la pare de l'",
+     "octets": 64
+    },
+    {
+     "mots": 17,
+     "mots_valides": 0.7647,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une foisi de l'anévente le prienter cortion par un inte de le le pre de",
+     "octets": 64
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 19,
+     "mots_valides": 0.6316,
+     "distinct_2": 0.8889,
+     "repetition": 1,
+     "echo": 0.2,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysou en de la cors ars échées des de la viliste pre de la portan",
+     "octets": 64
+    },
+    {
+     "mots": 19,
+     "mots_valides": 0.7368,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.13333333333333333,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950 -199 et prére de ponne de cortions de les les de la pare de l'",
+     "octets": 64
+    },
+    {
+     "mots": 17,
+     "mots_valides": 0.7647,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une foisi de l'anévente le prienter cortion par un inte de le le pre de",
+     "octets": 64
+    },
+    {
+     "mots": 15,
+     "mots_valides": 0.6,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.07142857142857142,
+     "prompt": "Le chat",
+     "texte": "Le chation au mangle de l'ail de pour par sorise copar de le la faintis",
+     "octets": 64
+    },
+    {
+     "mots": 17,
+     "mots_valides": 0.7647,
+     "distinct_2": 0.9375,
+     "repetition": 1,
+     "echo": 0.1875,
+     "prompt": "La mer",
+     "texte": "La mert de le la marisive est au de la porte aux de la parient étur p",
+     "octets": 64
+    },
+    {
+     "mots": 15,
+     "mots_valides": 0.7333,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent le rorition mompontes de la surtiost de le granstathe à le de ",
+     "octets": 64
+    },
+    {
+     "mots": 16,
+     "mots_valides": 0.625,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.07692307692307693,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidéré prais de licamint la de tindes le tronte de la partion port ",
+     "octets": 64
+    },
+    {
+     "mots": 16,
+     "mots_valides": 0.75,
+     "distinct_2": 0.9333,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Paris est",
+     "texte": "Paris est de la de gron de 184 la (195, este soures de la gralis-dande de",
+     "octets": 64
+    },
+    {
+     "mots": 13,
+     "mots_valides": 0.6154,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.08333333333333333,
+     "prompt": "Un homme",
+     "texte": "Un homment un constion d'en contiers de la poureption les autheur au de ",
+     "octets": 64
+    },
+    {
+     "mots": 15,
+     "mots_valides": 0.6667,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.07692307692307693,
+     "prompt": "La musique",
+     "texte": "La musique de contromment de foutratie de l'ention de du ron et la pries p",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 0.7143,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le livre",
+     "texte": "Le livres part de la farisserment des la bommant atharte de contion de l",
+     "octets": 64
+    },
+    {
+     "mots": 16,
+     "mots_valides": 0.75,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.13333333333333333,
+     "prompt": "La guerre",
+     "texte": "La guerres la l'Ais d'Assure de les de la coute ans cou des portale de le",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 0.7857,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie de l'apront de les pre contente et mau des pour priéral par de",
+     "octets": 64
+    },
+    {
+     "mots": 16,
+     "mots_valides": 0.8125,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.06666666666666667,
+     "prompt": "Le sport",
+     "texte": "Le sportain de l'érourst par en le la conte deux la cou de prifès de l",
+     "octets": 64
+    },
+    {
+     "mots": 18,
+     "mots_valides": 0.8889,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0625,
+     "prompt": "La science",
+     "texte": "La science de d'un prort, cour le es en de re de le la termes ent de compa",
+     "octets": 64
+    },
+    {
+     "mots": 18,
+     "mots_valides": 0.8333,
+     "distinct_2": 0.8824,
+     "repetition": 1,
+     "echo": 0.1875,
+     "prompt": "La ville",
+     "texte": "La ville de le de la contres de la cours par le moy de la ma porsion est",
+     "octets": 64
+    },
+    {
+     "mots": 16,
+     "mots_valides": 0.75,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.14285714285714285,
+     "prompt": "Le temps",
+     "texte": "Le temps bartions de la conse sitent artaise me, une un le par le de per",
+     "octets": 64
+    },
+    {
+     "mots": 15,
+     "mots_valides": 0.6667,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.21428571428571427,
+     "prompt": "La vie",
+     "texte": "La vient de Mangle de la Chil (etaù de fours la gomer les la boratisa",
+     "octets": 64
+    },
+    {
+     "mots": 18,
+     "mots_valides": 0.7222,
+     "distinct_2": 0.9412,
+     "repetition": 1,
+     "echo": 0.0625,
+     "prompt": "Le monde",
+     "texte": "Le monde fais sur de pront de la ceste en de le lont de leux de la porti",
+     "octets": 64
+    },
+    {
+     "mots": 16,
+     "mots_valides": 0.75,
+     "distinct_2": 0.9333,
+     "repetition": 1,
+     "echo": 0.14285714285714285,
+     "prompt": "La question",
+     "texte": "La question l'éde corse en partier en à en de la préfine des de la carie",
+     "octets": 64
+    }
+   ]
+  }
+ },
+ "prompts": [
+  "La France est un pays",
+  "Dans les années 1950",
+  "Il était une fois",
+  "Le chat",
+  "La mer",
+  "Les enfants jouent",
+  "Le gouvernement a décidé",
+  "Paris est",
+  "Un homme",
+  "La musique",
+  "Le livre",
+  "La guerre",
+  "L'économie",
+  "Le sport",
+  "La science",
+  "La ville",
+  "Le temps",
+  "La vie",
+  "Le monde",
+  "La question"
+ ]
+}

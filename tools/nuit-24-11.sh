@@ -24,6 +24,7 @@ bench() {  # bench <gpu> <sortie> <variante> <lr> <graines> <pas> <seq> <lot> <d
         --dim "$dim" --blocs "$blocs" --experts "$experts" --expert-hidden "$eh" \
         --hub-frac 0.5 --n-lots-eval 10 --device cuda \
         --octets-train 64000000 --octets-val 2000000 \
+        --sauver "work/listes/pt-nuit/$sortie" \
         --sortie "reports/$sortie.json" && horodate "FIN   $sortie" \
         || horodate "ECHEC $sortie (la chaîne continue)"
 }

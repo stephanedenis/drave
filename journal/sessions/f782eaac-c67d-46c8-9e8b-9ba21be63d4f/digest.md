@@ -11949,3 +11949,155 @@ The command keeps running in the background. You will be notified when it finish
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"prouvé par une couche : 1,96 Go et par une passe à chaud : 16,1 Go\",\"prouvé par une couche : 1,96 Go\")\ns=re.sub( … [510 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 3995 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+[still running after 60000ms; moved to background job bash-628]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-628", "timeout_ms": 120000, "wait": true}`
+
+  ```
+14 files changed, 46 insertions(+), 25 deletions(-)
+mar 24 nov 2026 18:32:56 EST
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; pgrep -f \"bash -c sleep 11652\" >/dev/null && echo \"nuit programmée ✓\" || echo \"nuit ABSENTE\"; pgrep -f \"bash -c sleep 45756\" >/dev/null && echo \"portes 5 h programmées ✓\" || echo \"portes ABSENTES\"; git status --shor … [104 caractères tronqués]`
+
+  ```
+mar 24 nov 2026 18:33:20 EST
+nuit programmée ✓
+portes 5 h programmées ✓
+0
+2d5dac1f ÉTAT — EN-TÊTE RESSERRÉ (3 999 MOTS)
+7c1e3567 A6.2 — LE CONTRÔLE À CHAUD : UNE SECONDE EXÉCUTION RELIT 16,1
+8e5dac7d ÉTAT — EN-TÊTE RESSERRÉ (3 998 MOTS)
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 1 bouclé : deux résultats de plus, la nuit et les portes programmées, l'arbre propre
+
+## Ce que ce round a produit
+
+**1. La bascule du pas est une bifurcation, et elle est nette.** Le balayage à 2,76 M (5 pas, puis
+une bisection) :
+
+| `lr` | dense | masqué | écart |
+|---|---:|---:|---:|
+| 2e-4 | 3,5447 | 3,6191 | +0,074 |
+| 3e-4 | 3,4902 | 3,5466 | +0,056 |
+| **5e-4** | **3,1280** | 3,1630 | **+0,035** |
+| **6e-4** | 3,4062 | 3,0793 | **−0,327** |
+| 8e-4 | 3,3329 | 2,9364 | −0,397 |
+| 2e-3 | 3,8504 | 2,8214 | −1,029 |
+
+**Le seuil est ~5,5e-4**, pas 7e-4 : au-delà, le **dense casse** (3,13 → 3,41 → 3,58 → 3,85) quand
+le **masqué continue de s'améliorer** (3,16 → 2,82). Le « gain du masque » est un **gain de
+stabilité** ; au meilleur pas, le dense gagne de 0,035 bpb.
+
+**2. A6.2, le contrôle à chaud.** Une **seconde** exécution relit **16,1 Go** (31 510 888 blocs) —
+presque la passe froide (17,3). Ce n'est donc pas le cache de pages : **chaque démarrage relit le
+modèle**. Le contrôle d'une couche (1,96 Go pour 1 couche) ferme le dossier : les 17,3 Go sont le
+**chargement**, pas les experts. La mesure d'activité demande un **chargement en flux**.
+
+**3. Les portes.** Deux passes le 24/11 : **93 portes, 90/3** chacune — `indice` (874 s) et
+`melange` (107 s) structurelles ; `sessions` circonstanciel (le heartbeat de la session courante,
+rafraîchi → vert après).
+
+## L'état, et la nuit
+
+Arbre **propre**, T0 **3 995/4 000**, revue verte, **la nuit est programmée** (19 h 30, 11 runs par
+chaîne : le pas à 3 graines aux deux tailles, 6 000 et 10 000 pas, puis le 34 M à 10 000) et **la
+passe de portes à 5 h**. Journal et fiches à jour ; chaque chiffre est committé.
+
+Prochain round : vérifier le démarrage de la campagne (19 h 35), puis relever les JSON au fur et à
+mesure et écrire la fiche du pas à 3 graines.
+
+
+## Tour 12
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résidence du MoE 18,56 Go (débit avec et sans cache d'experts, PPL, RAM/VRAM), écrire la fiche et le JSON, committer ; (2) la campagne de nuit du chantier listes — le pas d'apprentissage est l'artefact, à 3 graines sur deux tailles, plus la passe de portes de fin de nuit — exécutée et écrite ; (3) l'état (docs/pilotage/en-cours.md), la roadmap et le journal tenus à jour à chaque résultat ; (4) chaque résultat porté par un commit avec son chiffre. Règles : la remisée 11:30-19:30 pour penser et préparer les scripts, la pleine 19:30-8:00 pour les runs préparés, l'agent au minimum. Ne jamais bloquer, ne jamais attendre."
+Round: 2/1000
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 2 : la nuit doit avoir démarré — je vérifie et je relève
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; echo \"--- nuit ---\"; ls -la work/listes/nuit-24-11.log 2>/dev/null; tail -6 work/listes/nuit-24-11.log 2>/dev/null; echo \"--- gpu ---\"; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader; echo \" … [132 caractères tronqués]`
+
+  ```
+mar 24 nov 2026 18:34:21 EST
+--- nuit ---
+--- gpu ---
+0, 1 MiB, 0 %
+1, 1 MiB, 0 %
+--- jobs ---
+2979135 bash -c sleep 11652; bash tools/nuit-24-11.sh > work/listes/nuit-24-11.log 2>&1; echo FINI >> work/listes/nuit-24-11.log
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"sauver\" tools/bench_listes.py | head -5", "description": "Voir --sauver du banc"}`
+
+  ```
+343:    if a.sauver:
+344:        chemin = f"{a.sauver}/{variante}-d{densite}-g{graine}.pt"
+345:        pathlib.Path(a.sauver).mkdir(parents=True, exist_ok=True)
+377:    ap.add_argument("--sauver", default=None,
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/nuit-24-11.sh\"); s=p.read_text()\ns=s.replace('''        --octets-train 64000000 --octets-val 2000000 \\\\\n        --sortie \"reports/$sortie.json\" && horodate \"FIN   $sor … [1384 caractères tronqués]`
+
+  ```
+ok
+syntaxe ok
+mar 24 nov 2026 18:36:31 EST
+  ```
+
+- **bash** `{"command": "sleep 600; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -E \"greedy|fini|bpb\" work/listes/mirroir-optimum.log | tail -6", "description": "Résultats du miroir au pas optimal", "timeoutMs": 660000}`
+
+  ```
+[still running after 600000ms; moved to background job bash-633]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-633", "timeout_ms": 300000, "wait": true}`
+
+  ```
+mar 24 nov 2026 18:46:51 EST
+greedy       mots_valides=0.951 distinct_2=0.651 repetition=4 echo=0.13 octets/s=122.3
+greedy       mots_valides=0.868 distinct_2=0.607 repetition=3 echo=0.13 octets/s=121.0
+=== fini ===
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-633 (bash: sleep 600; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -E "greedy|fini|bpb" work/listes/mirroir-optimum.log | tail -6) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python -c \"\nimport json\nfor f in ('reports/banc-generation-optimum-libre.json','reports/banc-generation-optimum-uniforme.json'):\n    d=json.load(open(f)); r=d.get('greedy') or d['resultats']['greedy'] if 'resultats' … [295 caractères tronqués]`
+
+  ```
+reports/banc-generation-optimum-libre.json work/listes/pt-mirroir/libre-d0.1-g1.pt ['modele', 'aleatoire', 'n', 'vocabulaire', 'reglages']
+reports/banc-generation-optimum-uniforme.json work/listes/pt-mirroir/uniforme-d0.1-g1.pt ['modele', 'aleatoire', 'n', 'vocabulaire', 'reglages']
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, json\np=pathlib.Path(\"reports/rapport-campagne-w2048.md\"); s=p.read_text()\ns=s.replace(\"## 5 bis. Le balayage du pas\",\n\"\"\"## 5 ter. Le miroir au pas optimal : la sortie confirme l'entrée\n\ … [2106 caractères tronqués]`
+
+  ```
+ok
+ok
+  T0 max : 4006 mots (budget 4 000)
+     · compteurs : en-cours.md dit 1208 JSON, le disque en a 1210
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=re.sub(r\"\\*\\*Mis à jour : [^*]+\\*\\*\", \"**Mis à jour : 2026-11-24, 18 h 50 HNE (A6.2 mesuré ; bascule ~5,5e-4 ; la nuit)** … [988 caractères tronqués]`

@@ -1,0 +1,18 @@
+{
+ "schema": "drave.miroir-optimum",
+ "version": 1,
+ "date": "2026-11-24",
+ "modele": "2,76 M (d_model 96), 2500 pas, lr 5e-4, seq 192, lot 16",
+ "dense": {
+  "bpb": 3.128,
+  "mots_valides": 0.951,
+  "repetition": 4
+ },
+ "masque": {
+  "bpb": 3.163,
+  "mots_valides": 0.868,
+  "repetition": 3
+ },
+ "verdict": "au pas juste le dense gagne a l'entree (0,035 bpb) et a la sortie (8,3 points de mots valides) : le gain du masque a lr eleve etait un artefact de stabilite",
+ "dispositif": "bench_listes + banc_generation, 20 invites x 64 jetons, greedy"
+}

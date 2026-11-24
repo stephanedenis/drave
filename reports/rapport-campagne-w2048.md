@@ -136,6 +136,20 @@ Le contrôle d'init écarte déjà la seule version « naive » de (ii).
 contre **966,0** pour les écarts, soit **−38,9 %**, et Huffman **2 005,6** (×3,4) — la même
 hiérarchie, au troisième point de mesure.
 
+## 5 ter. Le miroir au pas optimal : la sortie confirme l'entrée
+
+Règle 6 : la mesure d'entrée (bpb) se double d'une mesure de **sortie**. Au meilleur pas (5e-4),
+deux modèles de 2,76 M entraînés côte à côte, puis 20 invites × 64 jetons en greedy :
+
+| modèle | bpb | mots valides | répétition |
+|---|---:|---:|---:|
+| **dense** (`libre`) | **3,1280** | **0,951** | 4 |
+| masqué 10 % (`uniforme`) | 3,1630 | 0,868 | 3 |
+
+**Les deux mesures vont dans le même sens** : au pas juste, le dense gagne de 0,035 bpb **et** de
+8,3 points de mots valides (0,951 contre 0,868). Le « gain du masque » du régime à `lr` élevé était
+donc bien un artefact de stabilité, **à l'entrée comme à la sortie** — le miroir ne le sauve pas.
+
 ## 5 bis. Le balayage du pas : la bascule est une BIFURCATION à `lr ≈ 7e-4` (2,76 M, 5 pas × 2 variantes)
 
 | `lr` | dense | masqué 10 % | écart (masqué − dense) |

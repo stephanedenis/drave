@@ -7,14 +7,14 @@
 | Identifiant | `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 07:39 |
-| Durée | 10.9 h |
-| Tours | 11 |
-| Messages | 756 |
-| Appels d'outils | 751 |
+| Durée | 11.2 h |
+| Tours | 12 |
+| Messages | 769 |
+| Appels d'outils | 761 |
 | Fichiers touchés | 25 |
-| Commandes | 628 |
+| Commandes | 636 |
 | Sous-agents | 0 |
-| Commits | 72 |
+| Commits | 73 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -45,6 +45,8 @@
 **Tour 10** — continue en mode autonome jusqu'à demain 8h
 
 **Tour 11** — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résidence du MoE 18,56 Go (débit avec et sans cache d'experts, PPL, RAM/VRAM), écrire la fiche et le JSON, committer ; (2) la campagne de nuit du chantier listes — le pas d'apprentissage est l'artefact, à 3 graines sur deux tailles, plus la passe de portes de fin de nuit — exécutée et é … [881 caractères tronqués]
+
+**Tour 12** — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résidence du MoE 18,56 Go (débit avec et sans cache d'experts, PPL, RAM/VRAM), écrire la fiche et le JSON, committer ; (2) la campagne de nuit du chantier listes — le pas d'apprentissage est l'artefact, à 3 graines sur deux tailles, plus la passe de portes de fin de nuit — exécutée et é … [881 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -575,7 +577,7 @@ Je reprendrai aux résultats : la fiche du pas à 3 graines, puis la passe du ma
 
 ### Tour 11 — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résiden … [1161 caractères tronqués]
 
-*39 appels d'outils.* Actions notables :
+*40 appels d'outils.* Actions notables :
 
 - bash — État réel du round 1
 - bash — Trouver la recette du 73 M
@@ -591,11 +593,64 @@ Je reprendrai aux résultats : la fiche du pas à 3 graines, puis la passe du ma
 - bash — Balayage du pas d'apprentissage à 2,76 M
 - bash — Suivi du balayage et des portes
 - bash — Résultats du balayage du pas
-- … et 15 autres
+- … et 16 autres
 
 **Synthèse produite :**
 
-⏵ Round 1 : je relève l'état réel (passe précoce, nuit programmée, arbre)
+⏵ Round 1 bouclé : deux résultats de plus, la nuit et les portes programmées, l'arbre propre
+
+\## Ce que ce round a produit
+
+**1. La bascule du pas est une bifurcation, et elle est nette.** Le balayage à 2,76 M (5 pas, puis
+une bisection) :
+
+| `lr` | dense | masqué | écart |
+|---|---:|---:|---:|
+| 2e-4 | 3,5447 | 3,6191 | +0,074 |
+| 3e-4 | 3,4902 | 3,5466 | +0,056 |
+| **5e-4** | **3,1280** | 3,1630 | **+0,035** |
+| **6e-4** | 3,4062 | 3,0793 | **−0,327** |
+| 8e-4 | 3,3329 | 2,9364 | −0,397 |
+| 2e-3 | 3,8504 | 2,8214 | −1,029 |
+
+**Le seuil est ~5,5e-4**, pas 7e-4 : au-delà, le **dense casse** (3,13 → 3,41 → 3,58 → 3,85) quand
+le **masqué continue de s'améliorer** (3,16 → 2,82). Le « gain du masque » est un **gain de
+stabilité** ; au meilleur pas, le dense gagne de 0,035 bpb.
+
+**2. A6.2, le contrôle à chaud.** Une **seconde** exécution relit **16,1 Go** (31 510 888 blocs) —
+presque la passe froide (17,3). Ce n'est donc pas le cache de pages : **chaque démarrage relit le
+modèle**. Le contrôle d'une couche (1,96 Go pour 1 couche) ferme le dossier : les 17,3 Go sont le
+**chargement**, pas les experts. La mesure d'activité demande un **chargement en flux**.
+
+**3. Les portes.** Deux passes le 24/11 : **93 portes, 90/3** chacune — `indice` (874 s) et
+`melange` (107 s) structurelles ; `sessions` circonstanciel (le heartbeat de la session courante,
+rafraîchi → vert après).
+
+\## L'état, et la nuit
+
+Arbre **propre**, T0 **3 995/4 000**, revue verte, **la nuit est programmée** (19 h 30, 11 runs par
+chaîne : le pas à 3 graines aux deux tailles, 6 000 et 10 000 pas, puis le 34 M à 10 000) et **la
+passe de portes à 5 h**. Journal et fiches à jour ; chaque chiffre est committé.
+
+Prochain round : vérifier le démarrage de la campagne (19 h 35), puis relever les JSON au fur et à
+mesure et écrire la fiche du pas à 3 graines.
+
+### Tour 12 — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résiden … [1161 caractères tronqués]
+
+*9 appels d'outils.* Actions notables :
+
+- bash — Vérifier le démarrage de la nuit
+- bash — Voir --sauver du banc
+- bash — Le miroir au pas optimal (dense et masqué)
+- bash — Résultats du miroir au pas optimal
+- job_output
+- bash — Confirmer l'ordre des deux modèles
+- bash — Écrire le miroir au pas optimal
+- bash — Committer le miroir
+
+**Synthèse produite :**
+
+⏵ Round 2 : la nuit doit avoir démarré — je vérifie et je relève
 
 ## 3. Travail accompli
 
@@ -671,7 +726,7 @@ Je reprendrai aux résultats : la fiche du pas à 3 graines, puis la passe du ma
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 588 autres
+- … et 596 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -891,4 +946,5 @@ Je reprendrai aux résultats : la fiche du pas à 3 graines, puis la passe du ma
 - ÉTAT — EN-TÊTE RESSERRÉ (3 998 MOTS)" 2>&1 | tail -1; date; pgrep -c "bash -c sleep 11652" 2>/dev/null; pgrep -fa "bash -c sleep" | grep -v pgrep | head -3
 - A6.2 — LE CONTRÔLE À CHAUD : UNE SECONDE EXÉCUTION RELIT 16,1 Go (31 510 888 BLOCS) — CHAQUE DÉMARRAGE RELIT LE MODÈLE, C'EST BIEN LE CHARGEMENT" 2>&1 | tail -1
 - ÉTAT — EN-TÊTE RESSERRÉ (3 999 MOTS)" 2>&1 | tail -1; date
+- MIROIR AU PAS JUSTE — LE DENSE GAGNE À L'ENTRÉE (3,1280 CONTRE 3,1630) ET À LA SORTIE (0,951 CONTRE 0,868 DE MOTS VALIDES) : LE GAIN DU MASQUE À lr ÉLEVÉ ÉTAIT 
 
