@@ -11931,3 +11931,21 @@ mar 24 nov 2026 18:26:22 EST
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, json\np=pathlib.Path(\"reports/rapport-a6.2-residence.md\"); s=p.read_text()\ns=s.replace(\"\"\"**Le contrôle d'une seule couche**\"\"\",\n\"\"\"**Le contrôle à chaud** : une **seconde** exécution,  … [1470 caractères tronqués]`
+
+  ```
+ok
+ok
+  T0 max : 4004 mots (budget 4 000)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[still running after 60000ms; moved to background job bash-627]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-627", "timeout_ms": 120000, "wait": true}`
+
+  ```
+15 files changed, 67 insertions(+), 22 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"prouvé par une couche : 1,96 Go et par une passe à chaud : 16,1 Go\",\"prouvé par une couche : 1,96 Go\")\ns=re.sub( … [510 caractères tronqués]`
