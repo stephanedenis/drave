@@ -10332,3 +10332,11 @@ test result: ok. 149 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fi
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 300 bash tools/porte-a2.6-experts.sh 2>&1 | tail -2 && git add drave-core/src/main.rs drave-core/src/model.rs && git commit -m \"A2.6 — DRAVE_COUT_MAX_S ENTRE DANS VARS_LUES (LE TEST LE RÉCLAMAIT : TOUTE LECTURE DRAVE_* DOIT  … [123 caractères tronqués]`
+
+  ```
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 134 filtered out; finished in 0.00s
+  ✅ bande 4,93/6,99 Go/s · coût 156,9 ms pour 1,097 Go/jeton · refus nommé · trace
+ 14 files changed, 140 insertions(+), 26 deletions(-)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/roadmap.md\"); s=p.read_text()\ns=s.replace(\"**A2.6 mesuré** (experts 7,0 Go/s, tête Q8_0/Q6_K dans la règle)\",\"**A2.6 clos** (experts 7,0 Go/s, **clusters comptés* … [2629 caractères tronqués]`

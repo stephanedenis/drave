@@ -4,12 +4,13 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (2)
+## Commits du jour (3)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 08:41 | `ceabf8c3` | ÉTAT — L'EN-TÊTE PASSE AU 24/11 : DÉCODEUR RUST, LE 34 M TRANCHE À ~11 M, LA LOCALISATION DIT QUE L'ENTRÉE DU FFN PORTE L'EFFET | `en-cours.md`, `README.md`, `distribue.md` (+8) |
 | 11:54 | `0a32c0be` | A2.6 — LES EXPERTS EN CLUSTERS SONT COMPTÉS : LE SCAN PAR SUFFIXE SOMME LES CLUSTERS (144 OCTETS POUR DEUX, 72 PAR JETON À 2/4 EXPERTS), 149 TESTS VERTS, LA PORTE A2.6 RESTE VERTE ; LE DÉFAUT « SCAN VIDE » EST FERMÉ, RESTE LA DÉCISION | `en-cours.md`, `clusters.rs`, `model.rs` (+13) |
+| 12:24 | `0bca5c7a` | A2.6 — DRAVE_COUT_MAX_S ENTRE DANS VARS_LUES (LE TEST LE RÉCLAMAIT : TOUTE LECTURE DRAVE_* DOIT ÊTRE DÉCLARÉE), 149 TESTS VERTS | `main.rs`, `README.md`, `distribue.md` (+11) |
 
 ## Sessions actives ce jour
 

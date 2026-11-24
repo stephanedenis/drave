@@ -9,12 +9,12 @@
 | Début | 2026-11-24 07:39 |
 | Durée | 4.8 h |
 | Tours | 9 |
-| Messages | 611 |
-| Appels d'outils | 613 |
+| Messages | 613 |
+| Appels d'outils | 615 |
 | Fichiers touchés | 21 |
-| Commandes | 524 |
+| Commandes | 525 |
 | Sous-agents | 0 |
-| Commits | 51 |
+| Commits | 52 |
 | Compactages de contexte | 1 |
 
 ## 1. Ce qui a été demandé
@@ -450,7 +450,7 @@ cartes), T0 **4 000/4 000**, revue de documentation verte, 12 commits sur le blo
 
 ### Tour 9 — go
 
-*55 appels d'outils.* Actions notables :
+*57 appels d'outils.* Actions notables :
 
 - bash — Lire la fiche du branchement A2.6
 - bash — Voir la ligne A2.6 de la roadmap
@@ -466,7 +466,7 @@ cartes), T0 **4 000/4 000**, revue de documentation verte, 12 commits sur le blo
 - bash — Rendre le scan des experts cluster-aware
 - bash — Ajouter le test des clusters et le lancer
 - bash — Suite de tests Rust et rebuild
-- … et 39 autres
+- … et 40 autres
 
 **Synthèse produite :**
 
@@ -542,7 +542,7 @@ cartes), T0 **4 000/4 000**, revue de documentation verte, 12 commits sur le blo
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 484 autres
+- … et 485 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -741,4 +741,5 @@ cartes), T0 **4 000/4 000**, revue de documentation verte, 12 commits sur le blo
 - ÉTAT — LA PUCE A2.6 SE RESSUERRE, T0 REVIENT À 4 000" 2>&1 | tail -1
 - A2.6 — LA DÉCISION EST BRANCHÉE : LA RÈGLE DIT LE SUPPORT ET LE CACHE SUIT (VRAM 1,10 Go/JETON → CACHE 29 Go ; BUDGET 0,05 s → REFUS NOMMÉ), VÉRIFIÉ SUR LE VRAI
 - A2.6 — DRAVE_COUT_MAX_S ENTRE DANS VARS_LUES (LE TEST LE RÉCLAMAIT : TOUTE LECTURE DRAVE_* DOIT ÊTRE DÉCLARÉE), 149 TESTS VERTS" 2>&1 | tail -1
+- A2.6 — CLOS : LA RÈGLE VOIT, COMPTE LES CLUSTERS ET DÉCIDE ; LA ROADMAP DÉSIGNE A6.2 (LE MOE 18,56 Go) ET LE NOYAU STRUCTURÉ DES LISTES" 2>&1 | tail -1
 

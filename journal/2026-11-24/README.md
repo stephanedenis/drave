@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**16 commits** · **4 session(s)** · **7 thème(s)**
+**17 commits** · **4 session(s)** · **7 thème(s)**
 
 ## Thèmes du jour
 
@@ -17,7 +17,7 @@
 | mesures | 2 | [mesures.md](mesures.md) |
 | modele | 4 | [modele.md](modele.md) |
 | moteur | 1 | [moteur.md](moteur.md) |
-| portes | 2 | [portes.md](portes.md) |
+| portes | 3 | [portes.md](portes.md) |
 
 ## Sessions DSH
 
@@ -48,10 +48,29 @@
 | 11:54 | `0a32c0be` | A2.6 — LES EXPERTS EN CLUSTERS SONT COMPTÉS : LE SCAN PAR SUFFIXE SOMME LES CLUSTERS (144 OCTETS POUR DEUX, 72 PAR JETON À 2/4 EXPERTS), 149 TESTS VERTS, LA PORTE A2.6 RESTE VERTE ; LE DÉFAUT « SCAN VIDE » EST FERMÉ, RESTE LA DÉCISION |
 | 12:01 | `7587e549` | ÉTAT — LA PUCE A2.6 SE RESSUERRE, T0 REVIENT À 4 000 |
 | 12:18 | `d3e9258d` | A2.6 — LA DÉCISION EST BRANCHÉE : LA RÈGLE DIT LE SUPPORT ET LE CACHE SUIT (VRAM 1,10 Go/JETON → CACHE 29 Go ; BUDGET 0,05 s → REFUS NOMMÉ), VÉRIFIÉ SUR LE VRAI 30 B ; A2.6 EST CLOS (VOIT, COMPTE LES CLUSTERS, NOMME, DÉCIDE) |
+| 12:24 | `0bca5c7a` | A2.6 — DRAVE_COUT_MAX_S ENTRE DANS VARS_LUES (LE TEST LE RÉCLAMAIT : TOUTE LECTURE DRAVE_* DOIT ÊTRE DÉCLARÉE), 149 TESTS VERTS |
 
 ## Le récit de la journée (écrit à la main)
 
 <!-- notes -->
+### A2.6 clos : la règle voit, compte les clusters et décide (12 h)
+
+**Les clusters.** `octets_experts_par_jeton` cherchait les tenseurs d'experts au nom exact ;
+dans un Gguf fusionné ils sont préfixés (`cl2/blk.7.ffn_gate_exps.weight`), donc le scan rendait
+**0** et la règle refusait de trancher. Elle cherche par **suffixe** et **somme** : le test
+synthétique (deux clusters, 144 octets, 72 par jeton à 2/4 experts) le prouve, 149 tests verts.
+
+**La décision.** La règle ne dit plus « refuse ou passe », elle dit le **support**, et le cache
+suit : `Vram` crée le cache, `Ram` le refuse (« le support est la mémoire, pas la carte »), `Err`
+ne crée rien. Vérifié sur le vrai 30B : budget 1,0 s → `1.10 Go/jeton · 156.9 ms → **VRAM**` et
+un cache de 29,0 Go ; budget 0,05 s → **refus nommé**. La branche `Ram` reste couverte par la
+règle, pas par une exécution (la VRAM libre dépasse toujours les 1,10 Go/jeton ici).
+
+**Le test qui a attrapé mon oubli** : `les_vars_lues_sont_completes` a refusé `DRAVE_COUT_MAX_S`
+tant qu'il n'était pas dans `VARS_LUES` — la liste des variables lues ne pourrit pas en silence.
+
+Fiche : [A2.6](../../reports/rapport-a2.6-branchement.md).
+
 ### Le moteur, puis la nuit, puis le matin (23 h 27 → 9 h 30)
 
 **Le décodeur Rust.** `liste-h` est maintenant décodé par les **deux** moteurs : même table de
