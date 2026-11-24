@@ -169,7 +169,28 @@ l'effet n'est pas additif, il y a un **optimum de parcimonie** (masquer l'entré
 meilleur point mesuré). Le mécanisme n'est donc pas « moins de paramètres = mieux » : c'est la
 **connectivité du FFN** qui change la dynamique, et la moitié d'entrée suffit.
 
-## 7. Prochaine action
+## 7. Verdict du chantier « listes »
+
+**Ce qui est clos** : l'idée que la parcimonie du FFN améliore la qualité. Sur **trois tailles et
+deux recettes**, le signe de l'écart suit le **pas d'apprentissage**, pas la taille : à `lr` 1e-3
+le masqué gagne (jusqu'à −1,32 bpb), à `lr` 5e-4 le dense gagne partout (+0,13 à +0,38). Le
+masque **amortit un pas trop grand** ; il n'apprend rien de plus.
+
+**Ce qui survit, et qui n'est pas rien** :
+1. **le code d'adresses** : le préfixe partagé divise le support par **1,35 à 1,41** sur trois
+   largeurs (1 024, 2 048, 2 304) et quatre campagnes — c'est un fait du **code**, indépendant de
+   la qualité ;
+2. **le format** : `liste-h` est **quasi sans perte** sur un modèle entraîné (2,1304 contre
+   2,1307) et divise le fichier par **3,7 à 12,5** selon que le dense non-FFN est quantifié ;
+3. **le décodeur Rust** rend la même perplexité que numpy (3,5843 sur 180 octets) et le format
+   est donc exécutable par les **deux** moteurs.
+
+**Ce qui change la question** : puisque la parcimonie ne paie pas en qualité **au bon pas**, le
+format ne se justifie que par les autres axes de la vision — **l'exécution proportionnelle à
+l'activité**, la **distribution**, la **décomposition**. C'est là qu'il faut le mesurer
+maintenant, pas en bpb.
+
+## 8. Prochaine action
 
 1. ~~le contrôle d'échelle d'init~~ — **fait** : `libre_echelle` 3,6327 contre 3,5759, l'init
    n'explique rien ;

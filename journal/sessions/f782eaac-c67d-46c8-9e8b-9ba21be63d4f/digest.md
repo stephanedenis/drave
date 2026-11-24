@@ -8839,3 +8839,42 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-campagne-w2048.md reports/listes-2x2-11m-banc.json reports/listes-2x2-1m8-natif.json docs/pilotage/en-cours.md && git commit -m \"SYNTHÈSE — L'AVANTAGE DU MASQUE EST UN ARTEFACT DE PAS : LE PLAN 2×2 (1,85 / 2, … [266 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-455]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-455", "timeout_ms": 120000, "wait": true}`
+
+  ```
+create mode 100644 reports/listes-2x2-11m-banc.json
+ create mode 100644 reports/listes-2x2-1m8-natif.json
+mar 24 nov 2026 09:08:37 EST
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-campagne-w2048.md\"); s=p.read_text()\ns=s.replace(\"## 7. Prochaine action\",\n\"\"\"## 7. Verdict du chantier « listes »\n\n**Ce qui est clos** : l'idée que la par … [2979 caractères tronqués]`
+
+  ```
+ok
+ok
+  T0 max : 3996 mots (budget 4 000)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+     mets docs/pilotage/en-cours.md à jour, puis :
+     git add docs/pilotage/en-cours.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"amortit\" docs/pilotage/en-cours.md | head -2", "description": "Voir la ligne exacte"}`
+
+  ```
+(no output)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"parcimonie\" docs/pilotage/en-cours.md | head -3", "description": "Trouver la formulation actuelle"}`
+
+  ```
+54:- **A5/A6** (22-23/11) : ternaire au **plancher d'entropie** ; hubs, **aucun groupe partagé**. **Listes** : **`liste-h`** (×4,81) ; préfixe **−42/−39/−36 %** ; à **11,3 M** 10 % coûtent **+10,8 %**, la parcimonie dépend de la **recette** (−0,75 contre +0,30) — [natif](../../reports/rapport-natif-listes-12m.md), [moteur](../../reports/rapport-drvm-listes.md). **Inkling 2 Mini** : note de veille + 3 expériences (boucle du milieu + porte 0, comptabilité, transitif) — [fiche](../../reports/rapport-inkling-2-mini.md).
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"la parcimonie dépend de la **recette** (−0,75 contre +0,30)\",\"le masque **amortit un pas trop grand** (−1,32 à 1e-3, + … [688 caractères tronqués]`

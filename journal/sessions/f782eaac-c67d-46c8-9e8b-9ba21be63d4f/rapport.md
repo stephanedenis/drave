@@ -7,14 +7,14 @@
 | Identifiant | `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 07:39 |
-| Durée | 1.5 h |
+| Durée | 1.6 h |
 | Tours | 8 |
-| Messages | 528 |
-| Appels d'outils | 534 |
+| Messages | 533 |
+| Appels d'outils | 539 |
 | Fichiers touchés | 20 |
-| Commandes | 455 |
+| Commandes | 459 |
 | Sous-agents | 0 |
-| Commits | 40 |
+| Commits | 42 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -384,7 +384,7 @@ Mardi 24/11, **7 h 40**. La fenêtre GPU est encore ouverte (jusqu'à 11 h 30) :
 
 ### Tour 8 — continue "Ce qui tourne, et après", il reste un GPU des des coeurs de libres
 
-*47 appels d'outils.* Actions notables :
+*52 appels d'outils.* Actions notables :
 
 - bash — Lancer le diagnostic sur le GPU 1
 - bash — Corriger top_k et relancer le diagnostic
@@ -400,7 +400,7 @@ Mardi 24/11, **7 h 40**. La fenêtre GPU est encore ouverte (jusqu'à 11 h 30) :
 - bash — Voir le panic Rust
 - bash — Parité sur un texte UTF-8 propre
 - bash — Mettre la porte à jour (parité + refus d'une quant inconnue)
-- … et 28 autres
+- … et 32 autres
 
 **Synthèse produite :**
 
@@ -475,7 +475,7 @@ Mardi 24/11, **7 h 40**. La fenêtre GPU est encore ouverte (jusqu'à 11 h 30) :
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 415 autres
+- … et 419 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -663,4 +663,6 @@ Mardi 24/11, **7 h 40**. La fenêtre GPU est encore ouverte (jusqu'à 11 h 30) :
 - CORRECTION — LE BASCULEMENT N'EST PAS LA TAILLE, C'EST LA RECETTE : LE MÊME MODÈLE DE 2,76 M DONNE −0,754 (192/16/1e-3) ET +0,304 (256/32/5e-4), SOIT 1,06 BPB D
 - ÉTAT — LA PUCE RESPECTE LE BUDGET (3 999 MOTS) ET LE COMPTEUR DES JSON EST À JOUR" 2>&1 | tail -1
 - SYNTHÈSE — L'AVANTAGE DU MASQUE EST UN ARTEFACT DE PAS : LE PLAN 2×2 (1,85 / 2,76 / 11,3 M × DEUX RECETTES) MONTRE QUE LE SIGNE SUIT LE lr (1e-3 : MASQUÉ −0,45 
+- SYNTHÈSE — LE CHANTIER LISTES SE CLOS SUR LA QUALITÉ : LA PARCIMONIE N'APPREND RIEN (LE SIGNE SUIT LE lr), CE QUI SURVIT EST LE CODE D'ADRESSES (−1,35 À −1,41),
+- SYNTHÈSE — LE CHANTIER LISTES SE CLOS SUR LA QUALITÉ : LA PARCIMONIE N'APPREND RIEN (LE SIGNE SUIT LE lr), CE QUI SURVIT EST LE CODE D'ADRESSES (−1,35 À −1,41),
 
