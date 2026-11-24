@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**29 commits** · **4 session(s)** · **8 thème(s)**
+**30 commits** · **4 session(s)** · **8 thème(s)**
 
 ## Thèmes du jour
 
@@ -14,7 +14,7 @@
 | distribue | 4 | [distribue.md](distribue.md) |
 | docs | 1 | [docs.md](docs.md) |
 | memoire | 2 | [memoire.md](memoire.md) |
-| mesures | 5 | [mesures.md](mesures.md) |
+| mesures | 6 | [mesures.md](mesures.md) |
 | modele | 7 | [modele.md](modele.md) |
 | moteur | 6 | [moteur.md](moteur.md) |
 | outils | 2 | [outils.md](outils.md) |
@@ -62,6 +62,7 @@
 | 18:39 | `85632970` | MOTEUR — LE DÉCODEUR À TABLE REND LE FORMAT PLUS RAPIDE QUE LE F32 EN DENSE (149 MS CONTRE 173 POUR 2,6× MOINS D'OCTETS) ET DEUX FOIS PLUS RAPIDE EN CREUX (605 MS CONTRE 1287) |
 | 18:48 | `dd106831` | ALERTE — LE 73 M NE REPRODUIT PAS SON PPL_VAL : 2,9406 ANNONCÉ, 38,72 REMESURÉ PAR LA MÊME FONCTION, 45,25 PAR LE MOTEUR RUST ; FICHIER ET CORPUS VÉRIFIÉS, TÊTES PRÉCOCES AU HASARD COMME LE DIT LE JSON — TROIS CORRECTIONS AU TRAINER |
 | 18:58 | `e808a346` | DEEPSEEK — TOUT PASSE À V4.1 (deepseek-flash) : LE PRO ET LES NOMS LEGACY SORTIS DES CONFIGS (VS CODE, EXTENSION, CONTINUE, PROFESSEUR, DSH), 20 TESTS VERTS ; LE PRO RESTE DANS L'API MAIS N'EST PLUS APPELÉ |
+| 19:02 | `3b39a472` | NATIF — LE MIROIR : LA SORTIE PERD MOINS QUE L'ENTRÉE (0,952 CONTRE 0,971 DE MOTS VALIDES POUR +10,8 % DE BPB, ALÉATOIRE 0,345) ; LE BANC DISCRIMINE, LA RÉPÉTITION MONTE DE 3 À 4 EN GREEDY |
 
 ## Le récit de la journée (écrit à la main)
 

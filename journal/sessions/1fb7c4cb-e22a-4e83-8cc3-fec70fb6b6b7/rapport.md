@@ -9,12 +9,12 @@
 | Début | 2026-11-23 13:17 |
 | Durée | 5.8 h |
 | Tours | 4 |
-| Messages | 392 |
-| Appels d'outils | 405 |
+| Messages | 395 |
+| Appels d'outils | 408 |
 | Fichiers touchés | 15 |
-| Commandes | 355 |
+| Commandes | 357 |
 | Sous-agents | 0 |
-| Commits | 19 |
+| Commits | 20 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -208,7 +208,7 @@ Le format n'est **pas** un gain universel : il gagne quand on descend très bas 
 
 ### Tour 4 — continue en autonomie jusqu'à l'heure de fin du tarif réduit DeepSeek
 
-*32 appels d'outils.* Actions notables :
+*35 appels d'outils.* Actions notables :
 
 - bash — Check clock and state
 - bash — Add int4 value mode
@@ -224,7 +224,7 @@ Le format n'est **pas** un gain universel : il gagne quand on descend très bas 
 - bash — Dense shortcut and re-measure load
 - bash — Record decoder improvement and commit
 - bash — Update state and commit decoder improvement
-- … et 15 autres
+- … et 17 autres
 
 **Synthèse produite :**
 
@@ -294,7 +294,7 @@ Le format n'est **pas** un gain universel : il gagne quand on descend très bas 
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 315 autres
+- … et 317 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -460,4 +460,5 @@ Le format n'est **pas** un gain universel : il gagne quand on descend très bas 
 - MOTEUR — LE DÉCODEUR À TABLE REND LE FORMAT PLUS RAPIDE QUE LE F32 EN DENSE (149 MS CONTRE 173 POUR 2,6× MOINS D'OCTETS) ET DEUX FOIS PLUS RAPIDE EN CREUX (605 
 - ALERTE — LE 73 M NE REPRODUIT PAS SON PPL_VAL : 2,9406 ANNONCÉ, 38,72 REMESURÉ PAR LA MÊME FONCTION, 45,25 PAR LE MOTEUR RUST ; FICHIER ET CORPUS VÉRIFIÉS, TÊTE
 - NATIF — LE MIROIR : LA SORTIE PERD MOINS QUE L'ENTRÉE (0,952 CONTRE 0,971 DE MOTS VALIDES POUR +10,8 % DE BPB, ALÉATOIRE 0,345) ; LE BANC DISCRIMINE, LA RÉPÉTIT
+- ÉTAT — COMPTEURS APRÈS LA FICHE D'ALERTE ET LES TROIS BANCS DE GÉNÉRATION (848 FICHES, 1168 JSON)" 2>&1 | tail -2; grep -E "^  (uniforme|hubs) d=" work/listes/d
 

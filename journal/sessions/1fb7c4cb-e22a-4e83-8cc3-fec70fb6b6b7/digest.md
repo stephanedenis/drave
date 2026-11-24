@@ -6895,3 +6895,34 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"en sortie **0,952** de mots valides contre **0,971** (aléatoire **0,345**)\",\"en sortie **0,952** contre **0,971**  … [1089 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 3999 mots (budget 4 000)
+     · compteurs : en-cours.md dit 847 fichiers, le disque en a 848
+[still running after 60000ms; moved to background job bash-355]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-355", "timeout_ms": 120000, "wait": true}`
+
+  ```
+create mode 100644 reports/banc-generation-hubs-12m.json
+ create mode 100644 reports/banc-generation-libre-12m.json
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls reports/*.md | wc -l && grep -n \"fichiers / JSON\" docs/pilotage/en-cours.md && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=re.sub(r\"\\| fichiers / JSON de résultats \ … [407 caractères tronqués]`
+
+  ```
+848
+64:| fichiers / JSON de résultats | **847** / **1168** | `reports/*.md` / `reports/*.json` |
+ok
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  845 fiches → reports/INDEX.md
+    pas   750 · bpb 3.1193 · 122 s
+    pas  1500 · bpb 2.6096 · 244 s
+lun 23 nov 2026 19:05:39 EST
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/en-cours.md reports/INDEX.md && git commit -m \"ÉTAT — COMPTEURS APRÈS LA FICHE D'ALERTE ET LES TROIS BANCS DE GÉNÉRATION (848 FICHES, 1168 JSON)\" 2>&1 | tail -2; grep -E \"^  (uniforme|hubs) d=\" work/listes/d … [75 caractères tronqués]`

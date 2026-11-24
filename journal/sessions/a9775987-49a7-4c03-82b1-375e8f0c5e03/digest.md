@@ -11109,3 +11109,41 @@ dd106831 ALERTE — LE 73 M NE REPRODUIT PAS SON PPL_VAL : 2,9406 ANNONCÉ, 38,7
 ['deepseek-flash', 'deepseek-v4-pro']
   ```
 
+### 🤖 Assistant
+
+⏵ C'est fait : tout est à `deepseek-flash` (V4.1), le Pro est sorti des configs
+
+**Commit `e808a346`** (31 fichiers). Toutes les **configs actives** qui menaient au Pro ou aux noms legacy sont retirées ; il ne reste que `deepseek-flash` (V4.1-Flash-1017).
+
+## Ce qui a été retiré
+
+| config | avant | après |
+|---|---|---|
+| VS Code `chat.utilityModel` | `deepseek/deepseek-v4-pro-thinking` | **supprimé** (`byokUtilityModelDefault: mainAgent`) |
+| VS Code `chat.utilitySmallModel` | `deepseek/deepseek-v4-flash-thinking` | **supprimé** |
+| extension `denizhandaklr…deepseek` 0.5.1 | exposait `deepseek-v4-flash`/`deepseek-v4-pro` | **désinstallée** |
+| Continue `config.yaml` | `model: deepseek-chat` | **`deepseek-flash`** |
+| Continue `config.json` (legacy 1.x) | Ollama `deepseek-r1:14b` | **déplacé en `.bak-legacy-20261123`** |
+| professeur `tools/llm/deepseek.py` | `MODELE_DEFAUT = "deepseek-chat"` | **`deepseek-flash`** |
+| tests du professeur | `deepseek-chat` | **`deepseek-flash`** — **20 tests verts** |
+| profils DSH `web`/`headless`/`dsh-tui`/`local` + `tools/windows` | « remplace V4 Pro/Flash » | **« V4.1-Flash-1017 ; le V4 Pro n'est pas utilisé »** |
+| `docs/produit` (exemples tagger) | `modèle=deepseek-chat` | **`modèle=deepseek-flash`** |
+
+Le `grep` des configs actives ne trouve plus `deepseek-chat`/`v4-pro`/`v4-flash` (hors archives et le `.bak` de sauvegarde). L'**API** liste encore `deepseek-v4-pro` — c'est le service qui le sert, mais **plus aucune config ne l'appelle**. Le Pro reste facturé 4,4×/3,3× le Flash ; c'est exactement le piège que tu décris.
+
+## Ce qui reste à faire côté Windows
+
+Les réglages `%APPDATA%\Code\User\settings.json` ne sont pas accessibles depuis Hauru : il faut y appliquer le même retrait (`chat.utilityModel`/`Small` supprimés, extension `denizhandaklr` désinstallée) et ajouter le **DeepSeek 4.1 en BYOK natif** : `Chat: Manage Language Models` → custom endpoint `https://api.deepseek.com`, modèle **`deepseek-flash`**, clé. Sinon, le **local** `qwen3-30b-a3b` reste le modèle d'utilité gratuit.
+
+## Note sur l'autre session
+
+Elle est très active : elle a ajouté **2 JSON/fiches** (compteurs 1 166 → **1 168**), modifié `reports/listes-natif-12m.*`, et poussé l'état à **T0 4 004** ; les deux budgets rouges **docs/README.md 1 022** et **roadmap 9 339** sont ses ajouts. Son heartbeat `1fb7c4cb` est à **222 min** — c'est son plan à rafraîchir, je ne l'ai pas écrasé. La revue signale ces compteurs (1 anomalie) et le `sessions --strict` son heartbeat : ce sont des états de l'autre session, pas de ce commit.
+
+## La suite
+
+1. **Windows** : appliquer le snippet + le BYOK 4.1 natif, tester.
+2. **`cout_api.py`** : la quatrième source (Copilot) n'est pas mesurée — à noter dans `plans-tarif` et, si possible, lire l'usage du platform.
+3. **La nuit** : le local gratuit reste le mode de la nuit ; le Flash (V4.1) pour les tâches dures.
+
+La fiche complète est dans [`reports/rapport-deepseek-v41.md`](reports/rapport-deepseek-v41.md).
+

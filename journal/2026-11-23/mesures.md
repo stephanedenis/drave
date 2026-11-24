@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (5)
+## Commits du jour (6)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -13,10 +13,11 @@
 | 14:19 | `d8f53e8e` | JOURNAL — LE 23/11 : L'ADRESSAGE HUFFMAN EST DOMINÉ (×2,10) ET LE PRÉFIXE PARTAGÉ IMPOSÉ EST GRATUIT EN QUALITÉ ; LES DEUX PIÈGES DE MESURE CONSIGNÉS (HUBS DILUÉS PAR L'UNION DES BLOCS, TOP-K UNION QUI DOUBLE LA DENSITÉ) | `README.md`, `distribue.md`, `docs.md` (+9) |
 | 15:07 | `dc50f6db` | JOURNAL — LE 23/11 RÉGÉNÉRÉ APRÈS LE RODAGE DU NATIF (11,8 M, −39,4 %, 51 MIN DE CAMPAGNE) | `README.md`, `distribue.md`, `docs.md` (+13) |
 | 17:39 | `1f01a871` | NATIF — À 11,3 M LE PRÉFIXE IMPOSÉ GAGNE (2,3409 CONTRE 2,3576 APRÈS COUP ET 2,3963 AU HASARD) MAIS 10 % DE FFN COÛTENT +10,8 % DE BPB ; ENCODÉ EN LISTE-H LE FICHIER PASSE À 9,40 Mo (×4,81) ET BAT LE DENSE 2 BITS DE 0,41 BPB SOUS ~11 Mo | `en-cours.md`, `natif-plan.md`, `roadmap.md` (+17) |
+| 19:02 | `3b39a472` | NATIF — LE MIROIR : LA SORTIE PERD MOINS QUE L'ENTRÉE (0,952 CONTRE 0,971 DE MOTS VALIDES POUR +10,8 % DE BPB, ALÉATOIRE 0,345) ; LE BANC DISCRIMINE, LA RÉPÉTITION MONTE DE 3 À 4 EN GREEDY | `en-cours.md`, `README.md`, `distribue.md` (+18) |
 
 ## Chiffres du jour
 
-`10 %` · `+10,8 %` · `×4,81` · `9,40 Mo` · `11 Mo` · `2,3409` · `2,3576` · `2,3963` · `−39,4 %` · `×2,10` · `0,0046` · `0,0387`
+`+10,8 %` · `0,952` · `0,971` · `0,345` · `10 %` · `×4,81` · `9,40 Mo` · `11 Mo` · `2,3409` · `2,3576` · `2,3963` · `−39,4 %`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
