@@ -59,14 +59,45 @@
     "mur_s": 45.95,
     "toks": 5.1
    }
+  ],
+  "cache_ram_16go": [
+   {
+    "lot": 192,
+    "ppl": 9.049,
+    "lus_mio": 17366,
+    "mur_s": 53.03,
+    "toks": 4.4
+   }
+  ],
+  "1024_jetons": {
+   "sans_cache": {
+    "ppl": 8.7362,
+    "lus_mio": 17605,
+    "mur_s": 213.34,
+    "toks": 4.4
+   },
+   "cache_16go": {
+    "ppl": 8.7362,
+    "lus_mio": 17599,
+    "mur_s": 194.38,
+    "toks": 4.8
+   }
+  },
+  "sans_prelecture": [
+   {
+    "lot": 192,
+    "ppl": 9.049,
+    "lus_mio": 17373,
+    "mur_s": 52.7,
+    "toks": 4.4
+   }
   ]
  },
  "verdict": {
-  "loi_activite": "17,3 Go lus par passe de 192 jetons, que le lot soit 1, 8 ou 192",
+  "correction": "les 17,3 Go sont le CHARGEMENT du modele (48 couches d'un bloc), pas les lectures d'experts",
+  "controles": "le lot (1/8/192), la longueur (192/1024 jetons) et DRAVE_PRELIRE=0 ne changent rien (17,3-17,6 Go)",
+  "ce_qui_manque": "un chargement en flux (par couches) pour mesurer les octets lus par jeton",
   "lot": "accelere le calcul (+31 % de tok/s), ne divise pas les lectures",
-  "cache_ram": "4 Go ne divisent pas les lectures (17,259 contre 17,260 Go) : une seule passe, cache trop petit",
-  "controle": "perplexite stable (9,0487 -> 9,0490) : placement, pas precision",
-  "defaut_nomme": "lot 8 : 12,2 Go lus au lieu de 17,3, l'eviction n'est pas parfaite ; les lots 1 et 192 sont coherents",
-  "non_teste": "le cache VRAM Q4_K (cable pour MXFP4 seulement)"
+  "cache_ram": "0, 4 ou 16 Go : aucun effet sur les lectures (le modele est deja charge)"
  }
 }

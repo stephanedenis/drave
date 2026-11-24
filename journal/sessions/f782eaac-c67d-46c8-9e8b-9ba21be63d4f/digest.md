@@ -11145,3 +11145,171 @@ create mode 100644 reports/rapport-a6.2-residence.md
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"\"\"- **A6.2** (24/11) : **17,3 Go lus** par passe de 192 ; le lot accélère (**+31 %**) mais **pas les lectures** ; cach … [1058 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 3995 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[still running after 60000ms; moved to background job bash-575]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-575", "timeout_ms": 120000, "wait": true}`
+
+  ```
+8 files changed, 36 insertions(+), 16 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **write** `{"content": "#!/bin/bash\n# nuit-24-11.sh — la nuit du 24 au 25/11 : le PAS d'apprentissage (l'artefact) et les listes longues.\n#\n# POURQUOI CETTE CAMPAGNE. Le plan 2×2 du 24/11 a montré que le signe de l'écart dense/masqué\n# suit le `lr`, pas la taille — mais sur **1 graine** à 11,3 M et 34,3 M. … [3072 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/nuit-24-11.sh</path>
+<type>file</type>
+<content>
+Updated file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && bash -n tools/nuit-24-11.sh && now=$(date +%s) && t1930=$(date -d \"today 19:30\" +%s) && t0500=$(date -d \"tomorrow 05:00\" +%s) && d1=$((t1930-now)) && d2=$((t0500-now)) && echo \"nuit dans $d1 s · portes dans $d2 s\" && setsid noh … [447 caractères tronqués]`
+
+  ```
+nuit dans 11652 s · portes dans 45852 s
+mar 24 nov 2026 16:15:51 EST
+[stderr]
+sleep: missing operand
+Try 'sleep --help' for more information.
+  ```
+
+- **write** `{"content": "#!/bin/bash\n# lance-nuit-24-11.sh — programme la campagne de nuit et la passe de portes du matin.\n#\n# POURQUOI UN SCRIPT. Le premier lancement en une ligne a échoué : les affectations et les deux\n# `setsid` étaient chaînés par `&&`, donc le `&` du premier a mis TOUTE la chaîne (affe … [1211 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/lance-nuit-24-11.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && bash tools/lance-nuit-24-11.sh", "description": "Programmer la nuit et les portes"}`
+
+  ```
+nuit dans 11556 s (24/11 19:30)
+portes dans 45756 s (25/11 05:00)
+lancements :
+2979127 bash -c sleep ; bash tools/toutes-les-portes.sh > work/portes-1125-05h.log 2>&1; echo FINI >> work/portes-1125-05h.log
+2979134 bash tools/toutes-les-portes.sh
+2979135 bash -c sleep 11652; bash tools/nuit-24-11.sh > work/listes/nuit-24-11.log 2>&1; echo FINI >> work/listes/nuit-24-11.log
+2992910 bash tools/lance-nuit-24-11.sh
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && pgrep -fa \"bash -c sleep\" | grep -v pgrep; echo \"---\"; ls -la work/portes-1125-05h.log 2>/dev/null; tail -2 work/portes-1125-05h.log 2>/dev/null", "description": "Vérifier les deux lancements"}`
+
+  ```
+2979127 bash -c sleep ; bash tools/toutes-les-portes.sh > work/portes-1125-05h.log 2>&1; echo FINI >> work/portes-1125-05h.log
+2979135 bash -c sleep 11652; bash tools/nuit-24-11.sh > work/listes/nuit-24-11.log 2>&1; echo FINI >> work/listes/nuit-24-11.log
+2992926 bash -c sleep 11556; bash tools/nuit-24-11.sh > work/listes/nuit-24-11.log 2>&1; echo FINI >> work/listes/nuit-24-11.log
+2992927 bash -c sleep 45756; bash tools/toutes-les-portes.sh > work/portes-1125-05h.log 2>&1; echo FINI >> work/portes-1125-05h.log
+---
+-rw-r--r--. 1 stephane stephane 379 24 nov 16:16 work/portes-1125-05h.log
+  porte-a2.6-experts     ✅                           0 s    ✅ bande 4,93/6,99 Go/s · coût 156,9 ms pour 1,097 Go/jeton · refus nommé · trace
+  porte-adaptateur-sortie ✅                          65 s    ✅ porte tenue (écriture fidèle · invariant · effet · refus)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && kill -TERM -2992926 2>/dev/null; kill -TERM 2992926 2>/dev/null; sleep 2; pgrep -fa \"bash -c sleep\" | grep -v pgrep; echo \"---\"; date", "description": "Tuer le lancement de nuit en double"}`
+
+  ```
+2979127 bash -c sleep ; bash tools/toutes-les-portes.sh > work/portes-1125-05h.log 2>&1; echo FINI >> work/portes-1125-05h.log
+2979135 bash -c sleep 11652; bash tools/nuit-24-11.sh > work/listes/nuit-24-11.log 2>&1; echo FINI >> work/listes/nuit-24-11.log
+2992927 bash -c sleep 45756; bash tools/toutes-les-portes.sh > work/portes-1125-05h.log 2>&1; echo FINI >> work/portes-1125-05h.log
+---
+mar 24 nov 2026 16:19:34 EST
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && setsid nohup bash -c '\nM=/home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf\necho \"=== cache RAM 16 Go, lot 192 ===\"\nDRAVE_EXPERTS_RAM=16384 bash tools/mesure_lot_disque.sh \"$M\" /tmp/ids30.txt --lots \"192\" --limit 192 - … [205 caractères tronqués]`
+
+  ```
+| lot | PPL | lus (Mio) | mur (s) | tok/s |
+|---:|---:|---:|---:|---:|
+  (cache du modèle évincé : 17.3 Go)
+mar 24 nov 2026 16:20:57 EST
+  ```
+
+- **bash** `{"command": "sleep 240; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -E \"^\\| [0-9]|fini\" work/listes/a62-lot-16go.log; echo \"--- portes ---\"; tail -1 work/portes-1125-05h.log", "description": "Résultat du cache 16 Go", "timeoutMs": 300000}`
+
+  ```
+mar 24 nov 2026 16:25:16 EST
+| 192 | 9.0490 | 17366 | 0:53.03 | 4.4 |
+=== fini ===
+--- portes ---
+  porte-codec-listes     ✅                           1 s    ✅ porte-codec-listes : verte
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && setsid nohup bash -c '\nM=/home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf\necho \"=== 1024 jetons, sans cache ===\"\nbash tools/mesure_lot_disque.sh \"$M\" /tmp/ids30.txt --lots \"192\" --limit 1024 --ctx 512 --threads 12 2> … [366 caractères tronqués]`
+
+  ```
+| lot | PPL | lus (Mio) | mur (s) | tok/s |
+|---:|---:|---:|---:|---:|
+  (cache du modèle évincé : 17.3 Go)
+mar 24 nov 2026 16:26:22 EST
+  ```
+
+- **bash** `{"command": "sleep 420; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -E \"^\\| [0-9]|fini|===\" work/listes/a62-1024.log; echo \"--- portes ---\"; tail -1 work/portes-1125-05h.log", "description": "Résultat 1024 jetons", "timeoutMs": 480000}`
+
+  ```
+mar 24 nov 2026 16:33:39 EST
+=== 1024 jetons, sans cache ===
+| 192 | 8.7362 | 17605 | 3:33.34 | 4.4 |
+=== 1024 jetons, cache RAM 16 Go ===
+| 192 | 8.7362 | 17599 | 3:14.38 | 4.8 |
+=== fini ===
+--- portes ---
+  porte-echange-experts  ✅                          55 s    PORTE TENUE
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && setsid nohup bash -c '\nM=/home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf\necho \"=== 192 jetons, SANS prélecture (DRAVE_PRELIRE=0) ===\"\nDRAVE_PRELIRE=0 bash tools/mesure_lot_disque.sh \"$M\" /tmp/ids30.txt --lots \"192\"  … [273 caractères tronqués]`
+
+  ```
+|---:|---:|---:|---:|---:|
+  (cache du modèle évincé : 17.3 Go)
+mar 24 nov 2026 16:35:17 EST
+7807:        // `DRAVE_PRELIRE_DENSE=0` ne garde que la prélecture des EXPERTS : sans ce
+  ```
+
+- **bash** `{"command": "sleep 200; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -E \"^\\| [0-9]|fini\" work/listes/a62-prelire0.log; echo \"--- portes ---\"; tail -1 work/portes-1125-05h.log", "description": "Résultat sans prélecture", "timeoutMs": 260000}`
+
+  ```
+mar 24 nov 2026 16:38:54 EST
+| 192 | 9.0490 | 17373 | 0:52.70 | 4.4 |
+=== fini ===
+--- portes ---
+  porte-fusion           ✅                           8 s    ✅ v1 refusée (code 2), trace seule refusée (code 2)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-a6.2-residence.md\"); s=p.read_text()\ns=s.replace(\"\"\"> **En une ligne** : le MoE local (17,3 Go) **lit 17,3 Go par passe de 192 jetons**, que le lot\n> soit 1, 8 … [6843 caractères tronqués]`
+
+  ```
+ok
+ok
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  T0 max : 3995 mots (budget 4 000)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"**A6.2** (24/11) : **17,3 Go lus** par passe de 192 ; le lot accélère (**+31 %**) mais **pas les lectures** ; cache RAM  … [1005 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 3995 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+     git add docs/pilotage/en-cours.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"A6.2\" docs/pilotage/en-cours.md | head -2", "description": "Voir la ligne A6.2 actuelle"}`
+
+  ```
+53:- **A6.2 / A5** (24/11) : **17,3 Go lus** par passe de 192, le lot accélère (**+31 %**) mais **pas les lectures**, cache RAM **sans effet** — [A6.2](../../reports/rapport-a6.2-residence.md) ; 27B : fenêtre **nulle**, **seul gain 0,75× : 1,55 contre 1,71 b/p** — [A5](../../reports/rapport-localite-poids-27b.md).
+77:| **A — le moteur** | **A5 · les listes** | A3.4 Colab ; A5.4 rig+ring ; **A6.2 libre** (MoE 18,56 Go) | **la campagne de nuit des listes** (W = 2 048, 3 densités) ; **A2.6** (experts et tête) |
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"**A6.2 / A5** (24/11) : **17,3 Go lus** par passe de 192, le lot accélère (**+31 %**) mais **pas les lectures**, cache R … [891 caractères tronqués]`
