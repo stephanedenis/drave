@@ -11366,3 +11366,30 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"**la campagne de nuit des listes** (W = 2 048, 3 densités) ; **A2.6** (experts et tête)\",\"**la nuit du 24-25** (le pas … [579 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 3997 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+[still running after 60000ms; moved to background job bash-594]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-594", "timeout_ms": 120000, "wait": true}`
+
+  ```
+15 files changed, 89 insertions(+), 25 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **write** `{"content": "#!/usr/bin/env python3\n\"\"\"table_nuit.py — la table de la nuit du 24 au 25/11, lue dans les JSON de `bench_listes`.\n\nPOURQUOI. La nuit produit un JSON par (taille, pas, variante), chacun avec 3 graines. La question\nest simple — **le signe de l'écart dense/masqué suit-il le `lr` ?* … [3120 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/table_nuit.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/journal_auto.py >/dev/null 2>&1; python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"journal/2026-11-24/README.md\"); s=p.read_text()\nnote = \"\"\"### A2.6 clos, A6.2 mesuré — et corrigé (15 h → 17 h)\n\n**A2.6 est clo … [2609 caractères tronqués]`
