@@ -67,6 +67,11 @@ demande.
   conclusion « le lot ne divise pas les lectures d'experts » est **remplacée** par « le moteur ne
   lit pas les experts à la demande sur ce chemin ».
 
+**Le contrôle à chaud** : une **seconde** exécution, sans éviction, relit **31 510 888 blocs =
+16,1 Go** — presque autant que la froide (17,3). Ce n'est donc pas le cache de pages qui porte la
+mesure : **chaque démarrage relit le modèle**, et c'est bien le **chargement**. Le contrôle
+d'une seule couche le confirme par le bas.
+
 **Le contrôle d'une seule couche** (`--couches 0:1`, 192 jetons, cache évincé) : **3 834 192
 blocs de 512 o = 1,96 Go** lus pour **1** couche, contre 17,3 Go pour 48. Ce n'est pas 1/48
 (0,36 Go) — la lecture d'une couche n'est pas proportionnelle à sa part : le chemin de chargement

@@ -11902,3 +11902,32 @@ The command keeps running in the background. You will be notified when it finish
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=re.sub(r\"\\*\\*Mis à jour : [^*]+\\*\\*\", \"**Mis à jour : 2026-11-24, 18 h 20 HNE (A2.6 clos ; A6.2 mesuré ; bascule ~5,5e-4  … [497 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 3995 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+[still running after 60000ms; moved to background job bash-625]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-625", "timeout_ms": 120000, "wait": true}`
+
+  ```
+7 files changed, 34 insertions(+), 13 deletions(-)
+mar 24 nov 2026 18:24:03 EST
+0
+2979135 bash -c sleep 11652; bash tools/nuit-24-11.sh > work/listes/nuit-24-11.log 2>&1; echo FINI >> work/listes/nuit-24-11.log
+2992927 bash -c sleep 45756; bash tools/toutes-les-portes.sh > work/portes-1125-05h.log 2>&1; echo FINI >> work/portes-1125-05h.log
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && M=/home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf && /usr/bin/time -v ./drave-core/target/release/drave \"$M\" --ppl /tmp/ids30.txt --limit 192 --ctx 512 --threads 12 > /tmp/chaud.log 2> /tmp/chaud.err; grep -oE \"File syste … [176 caractères tronqués]`
+
+  ```
+File system inputs: 31510888
+perplexité 9.0487
+mar 24 nov 2026 18:26:22 EST
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, json\np=pathlib.Path(\"reports/rapport-a6.2-residence.md\"); s=p.read_text()\ns=s.replace(\"\"\"**Le contrôle d'une seule couche**\"\"\",\n\"\"\"**Le contrôle à chaud** : une **seconde** exécution,  … [1470 caractères tronqués]`

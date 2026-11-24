@@ -91,6 +91,14 @@
     "mur_s": 52.7,
     "toks": 4.4
    }
+  ],
+  "chaud": [
+   {
+    "lot": 192,
+    "ppl": 9.0487,
+    "lus_mio": 16100,
+    "note": "seconde execution sans eviction : 31 510 888 blocs de 512 o = 16,1 Go"
+   }
   ]
  },
  "verdict": {

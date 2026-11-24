@@ -7,14 +7,14 @@
 | Identifiant | `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 07:39 |
-| Durée | 10.7 h |
+| Durée | 10.8 h |
 | Tours | 11 |
-| Messages | 751 |
-| Appels d'outils | 746 |
+| Messages | 754 |
+| Appels d'outils | 749 |
 | Fichiers touchés | 25 |
-| Commandes | 625 |
+| Commandes | 627 |
 | Sous-agents | 0 |
-| Commits | 70 |
+| Commits | 71 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -575,7 +575,7 @@ Je reprendrai aux résultats : la fiche du pas à 3 graines, puis la passe du ma
 
 ### Tour 11 — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résiden … [1161 caractères tronqués]
 
-*34 appels d'outils.* Actions notables :
+*37 appels d'outils.* Actions notables :
 
 - bash — État réel du round 1
 - bash — Trouver la recette du 73 M
@@ -591,7 +591,7 @@ Je reprendrai aux résultats : la fiche du pas à 3 graines, puis la passe du ma
 - bash — Balayage du pas d'apprentissage à 2,76 M
 - bash — Suivi du balayage et des portes
 - bash — Résultats du balayage du pas
-- … et 12 autres
+- … et 14 autres
 
 **Synthèse produite :**
 
@@ -671,7 +671,7 @@ Je reprendrai aux résultats : la fiche du pas à 3 graines, puis la passe du ma
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 585 autres
+- … et 587 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -889,4 +889,5 @@ Je reprendrai aux résultats : la fiche du pas à 3 graines, puis la passe du ma
 - BISECTION — LA BASCULE EST ENTRE 5e-4 (+0,035) ET 6e-4 (−0,327), LE SEUIL EST ~5,5e-4 ET NON 7e-4 ; LE DENSE CASSE AU-DELÀ, LE MASQUÉ CONTINUE DE S'AMÉLIORER (2
 - PORTES — DEUX PASSES LE 24/11, 93 PORTES 90/3 CHACUNE ; INDICE ET MELANGE STRUCTURELLES, SESSIONS CIRCONSTANCIEL (HEARTBEAT DE LA SESSION COURANTE, RAFRAÎCHI, V
 - ÉTAT — EN-TÊTE RESSERRÉ (3 998 MOTS)" 2>&1 | tail -1; date; pgrep -c "bash -c sleep 11652" 2>/dev/null; pgrep -fa "bash -c sleep" | grep -v pgrep | head -3
+- A6.2 — LE CONTRÔLE À CHAUD : UNE SECONDE EXÉCUTION RELIT 16,1 Go (31 510 888 BLOCS) — CHAQUE DÉMARRAGE RELIT LE MODÈLE, C'EST BIEN LE CHARGEMENT" 2>&1 | tail -1
 
