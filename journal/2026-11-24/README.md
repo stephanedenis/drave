@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**13 commits** · **4 session(s)** · **6 thème(s)**
+**14 commits** · **4 session(s)** · **6 thème(s)**
 
 ## Thèmes du jour
 
@@ -16,7 +16,7 @@
 | mesures | 2 | [mesures.md](mesures.md) |
 | modele | 4 | [modele.md](modele.md) |
 | moteur | 1 | [moteur.md](moteur.md) |
-| portes | 1 | [portes.md](portes.md) |
+| portes | 2 | [portes.md](portes.md) |
 
 ## Sessions DSH
 
@@ -25,7 +25,7 @@
 | `2abacbb9-10cb-4862-923d-18bf7068bef9` | Optimisation Drave natif par adressage Huffman | 2026-11-24 07:38 | 0.0 h | [rapport](../sessions/2abacbb9-10cb-4862-923d-18bf7068bef9/rapport.md) · [digest](../sessions/2abacbb9-10cb-4862-923d-18bf7068bef9/digest.md) |
 | `a9775987-49a7-4c03-82b1-375e8f0c5e03` | Clôturer les sessions du workspace | 2026-11-22 09:31 | 47.5 h | [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md) |
 | `b241c85d-2496-429c-b70e-fb63308fca7c` | Tu es le sous-agent « | 2026-11-24 08:25 | 0.3 h | [rapport](../sessions/b241c85d-2496-429c-b70e-fb63308fca7c/rapport.md) · [digest](../sessions/b241c85d-2496-429c-b70e-fb63308fca7c/digest.md) |
-| `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` | Optimisation Drave natif par adressage Huffman | 2026-11-24 07:39 | 4.3 h | [rapport](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) · [digest](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md) |
+| `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` | Optimisation Drave natif par adressage Huffman | 2026-11-24 07:39 | 4.4 h | [rapport](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) · [digest](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -44,6 +44,7 @@
 | 09:29 | `bf59865f` | EXÉCUTION — LA DISTRIBUTION EST MESURÉE SUR LES ACTIVATIONS : LE K-WTA GARDE 25 %, LA LISTE COÛTE ×2,67 MOINS D'OCTETS QUE LA RANGÉE DENSE, IDENTIQUE SUR LES SIX BLOCS ; LE RAPPORT SUIT LA DENSITÉ |
 | 09:33 | `303eba5f` | JOURNAL — LE 24/11 : LE DÉCODEUR RUST DONNE LA MÊME PERPLEXITÉ, LE 34 M TRANCHE, LE PLAN 2×2 CORRIGE (LE SIGNE SUIT LE PAS, PAS LA TAILLE), ET LES DEUX AXES QUI RESTENT SONT MESURÉS (EXÉCUTION ×1,3 SUR GPU, DISTRIBUTION ×2,67) |
 | 09:39 | `44ca0bb6` | EXÉCUTION — LA MESURE EST REFAITE AU REPOS : LE CREUX GAGNE ×2,12 AU LOT 1 (ET NON ×1,09, PRIS PENDANT DEUX ENTRAÎNEMENTS) ET ×1,29 AU LOT 64 À 10 % ; LE BSR TRITON EST PIRE QUE LE DENSE (×0,5) |
+| 11:54 | `0a32c0be` | A2.6 — LES EXPERTS EN CLUSTERS SONT COMPTÉS : LE SCAN PAR SUFFIXE SOMME LES CLUSTERS (144 OCTETS POUR DEUX, 72 PAR JETON À 2/4 EXPERTS), 149 TESTS VERTS, LA PORTE A2.6 RESTE VERTE ; LE DÉFAUT « SCAN VIDE » EST FERMÉ, RESTE LA DÉCISION |
 
 ## Le récit de la journée (écrit à la main)
 

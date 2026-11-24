@@ -9471,3 +9471,327 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"**les clusters sont comptés** (test synthétique 144→72 octets) ; reste la **décision**\",\"clusters **comptés** (144→72  … [830 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 4010 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+[still running after 60000ms; moved to background job bash-489]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+
+> **Compactage de contexte** — résumé conservé :
+
+```
+## Primary Request and Intent
+- Initial: "révise le roadmap et l'état actuel, puis à la lumière des derniers essais préparons un tout petit modèle en Drave natif (tu as le droit d'améliorer le moteur!) pour valider de nouveaux mécanismes d'optimisations des listes (adressage huffman)"
+- Then: "on est sur le tarif économique, profites-en pour voir tout ce qui peut être fait pour le modèle natif et le moteur drave"
+- Then: "fait les améliorations au moteur, ensuite au natif"
+- Finally: "continue en autonomie jusqu'à l'heure de fin du tarif réduit DeepSeek" (discount window: 11:30 → 19:30 local; it is now ~19:28, so the window is closing — wrap up).
+
+## Key Technical Concepts
+- Drave repo: French-language docs/reports/journal; rules in AGENTS.md (results need number + device + negative control + falsifiers + fiche + journal + en-cours line + commit; gates; doc review; T0 context budget 4000 words; GPU at night; discounted-token window).
+- "Deux entropies" theory: aligned entropy (support, blocks, addresses) is an artifact of permutation symmetry/init — structure must be **imposed at init**, not discovered.
+- A5/A6 prior results: weight support is at the entropy floor (~0.3%), order gains 0–2.5%, no locality, no modules, no shared groups.
+- Huffman addressing: static Huffman over absolute addresses depends only on the marginal ⇒ invariant under any permutation; dominated at low density by set/gap codes (measured ×1.5 at 2%, ×2.1–2.3 at 10%).
+- Winning mechanism: shared prefix (hubs present in 100% of lists) + entropy-coded tail; Huffman is a good *tail* code, not an address code.
+- DRVM container: 92-byte header, canonical JSON manifest, f32 payload; closed-key validation; `quant`/`dtype`/`sparsity` per tensor; Rust engine `Native::open` now reads `quant` and refuses unknown formats (fail-closed, exit 3).
+- Format `liste-h` v1: magic `LH0\0`, version byte, axe (0=rows/afferent, 1=columns/efferent), value mode (0=int8, 1=ternaire, 2=int4), hubs (u32 list, threshold **1.0**), per-list tail counts, canonical Huffman gap codebook (lengths), bitstream, values, per-list f32 scale.
+- Table-based Huffman decoder (prefix padded to λ≤16 bits) + dense-list shortcut; 1287→679 ms (sparse), 1697→149 ms (dense, faster than f32's 173 ms).
+
+## Files and Code
+- `tools/codec_listes.py`: pure-numpy codec. Canonical Huffman (`CodeHuffman`, `codes_canoniques`, `verifier_kraft`), `resume`/`resume_multi`, floors (`plancher_binomial`, `plancher_marginal`, `plancher_hubs`), encoders (`encoder_matrice(w, axe, densite, seuil_hub=1.0, valeurs="int8"|"ternaire"|"int4")`, `decoder_matrice`), autotest (`--autotest`) + `--synthetique`.
+- `tools/bench_listes.py`: tiny native bench (libre/taille/uniforme/hubs/hubs_zipf), `--pas/--seq/--lot/--dim/--blocs/--experts/--expert-hidden/--densites/--graines/--hub-frac/--sauver/--drvm`, per-block `resume_multi` measurement.
+- `tools/nuit-listes.sh` (W=2048, densities 0.05/0.10/0.25, 3 seeds) and `tools/nuit-natif-listes.sh` (11.3M config, PAS=3000, GRAINES, VARIANTES, DEVICE=cuda, `--preempte`).
+- `tools/drvm_listes.py`: checkpoint → DRVM with 3 FFN matrices as `liste-h` (`--densite 0` = exact support, `--valeurs int8|ternaire|int4`, `--seuil-hub 1.0`), reuses `manifeste_drvm`.
+- `tools/native_model.py`: refactored into `manifeste_drvm(modele, placement, impl, tolerance)`, `specs_f32(modele)`, `exporter_drvm`; architecture now declares `max_pos`.
+- `tools/drvm_infere.py`: `charger` branches on `quant` ("liste-h" → `decoder_matrice`, unknown → `NotImplementedError`); `logits(t,cfg,ids,...)` returns logits for **all positions** (last = `[-1]`).
+- `tools/bpb_natif.py`: bpb from `.pt` or DRVM (through the engine decoder), infers `max_pos` from `pos.weight` if absent.
+- `drave-core/src/drvm.rs`: `Tenseur` gains `pub quant: Option<String>` parsed from manifest. `drave-core/src/native.rs`: `Native::open` refuses any non-empty `quant` (message "quant non exécutée par le moteur natif : liste-h (tenseur …)").
+- `tools/porte-codec-lis
+… [6418 caractères tronqués]
+```
+
+### 👤 Utilisateur
+
+This is an automatically generated checkpoint condensing an earlier span of the conversation to free up context. Treat the captured context as established background and build on it without restating it. Continue the task directly from the messages that follow, without acknowledging this checkpoint.
+
+<compacted-summary>
+## Primary Request and Intent
+- Initial: "révise le roadmap et l'état actuel, puis à la lumière des derniers essais préparons un tout petit modèle en Drave natif (tu as le droit d'améliorer le moteur!) pour valider de nouveaux mécanismes d'optimisations des listes (adressage huffman)"
+- Then: "on est sur le tarif économique, profites-en pour voir tout ce qui peut être fait pour le modèle natif et le moteur drave"
+- Then: "fait les améliorations au moteur, ensuite au natif"
+- Finally: "continue en autonomie jusqu'à l'heure de fin du tarif réduit DeepSeek" (discount window: 11:30 → 19:30 local; it is now ~19:28, so the window is closing — wrap up).
+
+## Key Technical Concepts
+- Drave repo: French-language docs/reports/journal; rules in AGENTS.md (results need number + device + negative control + falsifiers + fiche + journal + en-cours line + commit; gates; doc review; T0 context budget 4000 words; GPU at night; discounted-token window).
+- "Deux entropies" theory: aligned entropy (support, blocks, addresses) is an artifact of permutation symmetry/init — structure must be **imposed at init**, not discovered.
+- A5/A6 prior results: weight support is at the entropy floor (~0.3%), order gains 0–2.5%, no locality, no modules, no shared groups.
+- Huffman addressing: static Huffman over absolute addresses depends only on the marginal ⇒ invariant under any permutation; dominated at low density by set/gap codes (measured ×1.5 at 2%, ×2.1–2.3 at 10%).
+- Winning mechanism: shared prefix (hubs present in 100% of lists) + entropy-coded tail; Huffman is a good *tail* code, not an address code.
+- DRVM container: 92-byte header, canonical JSON manifest, f32 payload; closed-key validation; `quant`/`dtype`/`sparsity` per tensor; Rust engine `Native::open` now reads `quant` and refuses unknown formats (fail-closed, exit 3).
+- Format `liste-h` v1: magic `LH0\0`, version byte, axe (0=rows/afferent, 1=columns/efferent), value mode (0=int8, 1=ternaire, 2=int4), hubs (u32 list, threshold **1.0**), per-list tail counts, canonical Huffman gap codebook (lengths), bitstream, values, per-list f32 scale.
+- Table-based Huffman decoder (prefix padded to λ≤16 bits) + dense-list shortcut; 1287→679 ms (sparse), 1697→149 ms (dense, faster than f32's 173 ms).
+
+## Files and Code
+- `tools/codec_listes.py`: pure-numpy codec. Canonical Huffman (`CodeHuffman`, `codes_canoniques`, `verifier_kraft`), `resume`/`resume_multi`, floors (`plancher_binomial`, `plancher_marginal`, `plancher_hubs`), encoders (`encoder_matrice(w, axe, densite, seuil_hub=1.0, valeurs="int8"|"ternaire"|"int4")`, `decoder_matrice`), autotest (`--autotest`) + `--synthetique`.
+- `tools/bench_listes.py`: tiny native bench (libre/taille/uniforme/hubs/hubs_zipf), `--pas/--seq/--lot/--dim/--blocs/--experts/--expert-hidden/--densites/--graines/--hub-frac/--sauver/--drvm`, per-block `resume_multi` measurement.
+- `tools/nuit-listes.sh` (W=2048, densities 0.05/0.10/0.25, 3 seeds) and `tools/nuit-natif-listes.sh` (11.3M config, PAS=3000, GRAINES, VARIANTES, DEVICE=cuda, `--preempte`).
+- `tools/drvm_listes.py`: checkpoint → DRVM with 3 FFN matrices as `liste-h` (`--densite 0` = exact support, `--valeurs int8|ternaire|int4`, `--seuil-hub 1.0`), reuses `manifeste_drvm`.
+- `tools/native_model.py`: refactored into `manifeste_drvm(modele, placement, impl, tolerance)`, `specs_f32(modele)`, `exporter_drvm`; architecture now declares `max_pos`.
+- `tools/drvm_infere.py`: `charger` branches on `quant` ("liste-h" → `decoder_matrice`, unknown → `NotImplementedError`); `logits(t,cfg,ids,...)` returns logits for **all positions** (last = `[-1]`).
+- `tools/bpb_natif.py`: bpb from `.pt` or DRVM (through the engine decoder), infers `max_pos` from `pos.weight` if absent.
+- `drave-core/src/drvm.rs`: `Tenseur` gains `pub quant: Option<String>` parsed from manifest. `drave-core/src/native.rs`: `Native::open` refuses any non-empty `quant` (message "quant non exécutée par le moteur natif : liste-h (tenseur …)").
+- `tools/porte-codec-listes.sh` (93rd-ish gate: invariants, Kraft, invariance, domination, no-hub null), `tools/porte-drvm-listes.sh` (codec round-trip, support==top-k, logits parity 1.41e-4, Rust refusal code 3, manifest).
+- `tools/porte-ressources.sh`: now reads `tools/agent-local/gpu-guard.allow` and tolerates the designated local agent server (rule 11).
+- `reports/rapport-listes-huffman.md` (+ `listes-huffman-rodage.json`), `reports/rapport-listes-modele-natif.md` (+ `listes-modele-12m.json`, `listes-modele-73m.json`), `reports/rapport-drvm-listes.md` (+ `drvm-listes.json`), `reports/rapport-natif-listes-12m.md` (+ `listes-natif-12m.json`, `listes-natif-densites.json`), `reports/rapport-alerte-ppl-73m.md` (+ `alerte-ppl-73m.json`), generation benches `reports/banc-generation-{libre,hubs,aleatoire}-12m.json`.
+- `docs/pilotage/en-cours.md` (T0 budget), `docs/pilotage/roadmap.md` (over budget pre-existing), `docs/pilotage/natif-plan.md` §6 work queue, `docs/pilotage/references-non-regression.md`, `journal/2026-11-23/README.md`.
+
+## Errors and Fixes
+- Mask rescale applied every step (×sqrt(W/k) compounding, divergence in 15 steps) → binary mask + `echelle_init` applied once.
+- `taille` variant used union of gate/up top-k, doubling density (floor 624 vs 474) → each matrix gets its own top-k.
+- Hubs detected on pooled blocks diluted presence to 1/3 → measure per block (`resume_multi`).
+- `decoder_matrice` failed with `shape mismatch (100,) vs (102,)`: hub threshold 0.95 reinserts absent addresses → format threshold must be 1.0.
+- Payload layout changed without a version byte → added `VERSION_LISTE_H = 1`; decoder refuses unknown version.
+- `max_pos` missing from manifest → `NativeModel` default 2048 vs pos.weight 193 → declared in architecture + inferred in `bpb_natif`.
+- `porte-reflexe` OOM (`torch.OutOfMemoryError`, GPU 0 occupied by designated agent server 10.5 GB) → named conditional red in references.
+- `porte-tableaux` red: orphan table row in `journal/2026-11-22/moteur.md` (line starting with `|union|/Σ`) → joined to previous line.
+- `porte-ressources` red: gate contradicted amended rule 11 → allowlist-aware.
+- Pre-commit hook refused reports/ commits without `en-cours` staged; also a concurrent session changed the en-cours header (15 h 15 "client Windows") causing a silent `replace` no-op → re-read and edit minimally.
+- Concurrency: earlier `pkill -f` matched its own shell (killed command); background chains after a pipe got killed → use `setsid nohup … < /dev/null &` directly.
+- 73M checkpoint `mix1024-100m-30k.pt` doesn't reproduce its JSON `ppl_val 2.9406` (measured 38.72 Python, 45.25 Rust; overfit: train CE 1.179 vs val 3.66; fresh model CE 5.5479) → alert fiche; excluded from quality Pareto.
+
+## Pending Jobs
+- Commit the density-curve update (fiche §2 bis + `listes-natif-12m.json` + en-cours) — edits written, **T0 is at 4011/4000**, needs ~11 words trimmed before commit.
+- Journal note for the 18:20–19:30 block (int4, table decoder, PPL alert, génération miroir, density curve).
+- Night queue not yet run: dense 3-bit point (~11.5 MB), quantize non-FFN at 8 bits, Rust `liste-h` decoder, generation bench at equal size.
+- `docs/README.md` (1022/1000) and `roadmap.md` (~9339/9000) budget overages are pre-existing.
+
+## Current Work
+- Just collected the density curve from `reports/listes-natif-densites.json` (11.3M, 3000 steps, 1 seed): dense 2.1137; **5%** uniforme 2.5172 / hubs **2.4245** (−0.0927); **10%** 2.3963 / **2.3409** (−0.0554); **25%** 2.2900 / **2.2195** (−0.0705). Hub address cost: 5% 654.07→384.66 bits/list, 25% 1888.18→1209.86. All 600 s/run.
+- Wrote the density section into `reports/rapport-natif-listes-12m.md` (§ 2 bis, with a table and "le préfixe gagne aux trois densités… +14,7 % / +10,8 % / +5,0 %") and into `reports/listes-natif-12m.json` (`densites` key).
+- Updated `docs/pilotage/en-cours.md` listes bullet ("… et à 5 % comme à 25 %", "25 % **+5,0 %**") and counter to **848 / 1169**.
+- `taille_documents.py` now reports **T0 max : 4011 mots** (over 4000); `revue_documentation.py` passes.
+
+## Next Step
+- Trim ~11 words from `docs/pilotage/en-cours.md` (T0 ≤ 4000), then `git add` the fiche + `reports/listes-natif-densites.json` + en-cours and commit with the density verdict; then regenerate the journal (`python3 tools/journal_auto.py`), add a short note, and commit the journal.
+
+## Critical Context
+- Key measured results to preserve:
+  - Bench 575k: libres/uniforme/hubs/hubs_zipf; post-hoc 10% +0.6735 bpb vs trained 10% +0.0054 (×62); trained+hubs int8 0.618 MB (÷3.72) near-lossless; dense int8 3.61830, int4 est. 3.61867, 2-bit 3.71420, ternaire 3.77081.
+  - 11.3M (3000 steps, 64 MB, seq 256, lot 32, lr 5e-4): libre 2.1137; taille 2.3576; uniforme 2.3963; hubs 2.3409; hubs int8 9.40 MB/2.31855; dense int8 17.55 MB/2.09064; **dense int4 12.90 MB/2.10490**; hubs int4 8.93 MB/2.34209; hubs ternaire 8.58 MB/2.52464; dense 2-bit 2.72938@10.36 MB; dense ternaire 2.82824@9.20 MB.
+  - Miroir génération (20 prompts, n=64): dense greedy 0.971 valid words / repetition 3; hubs 0.952 / 4; random control 0.345.
+  - Codec synthetic (N=2048, 64 lists): gap-entropy 1.002–1.010× binomial floor; Huffman ×2.10 at 10%; hub+tail −49% (hubs 10%) / −31% (2%).
+  - Load times: f32 147–173 ms; `liste-h` sparse 605–679 ms; dense int8 149 ms.
+- Structural findings: static Huffman on absolute addresses is permutation-invariant (0.0000 bits) and dominated; the gain is the shared prefix, and it must be trained in; the list format's niche is strong compression (≤~10 MB for an 11.3M), dense int4 wins above ~12 MB.
+- Two hats to keep: `libre` checkpoint files in `work/listes/pt/` and `work/listes/pt-natif/` (libre/hubs/uniforme/taille/hubs_zipf, graines 1–3).
+- Gate state: 93 gates; pass of 14:45–16:30 → 87/5; `indice` (861 s) and `melange` (107 s) structural/tolerated; `tableaux` and `ressources` repaired and green; `reflexe` conditional (needs ~6 GB free GPU). `etat`, `tableaux`, `codec-listes`, `drvm-listes` all green individually.
+- Commits this session include `865b866a`, `9f79913c`, `0011cf1b`, `1f01a871`, `a8dba2c1`, `5c625b73`, `6ece560c`, `c93baa9f`, `85632970`, `c4c19748` (and a PPL-alert commit).
+- Machine: 40 cores, 125 GB RAM, 2× RTX 5000 16 GB (GPU 0 ~13.6 GB used when training + agent server 10.5 GB), corpus pinned `fae5bb7389c6c0a93d3d4400886d7912fe4afdb1788fe2df34eb1b3d01acb52f`, val `data/wiki_mix/propre/val.txt`.
+</compacted-summary>
+
+### 👤 Utilisateur
+
+<system-reminder>
+The following workspace instructions may be relevant to your work. Use them as guidance when applicable. More specific instructions take precedence over broader ones. They do not override system, developer, or direct user instructions.
+
+Instructions from: AGENTS.md
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants.** Dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; ne pas les recopier ici.
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. Le détail n'est pas ici : il est dans [`docs/methode/`](docs/methode/)
+> (tableau § 3). L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+> [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+
+## 1. La vision (l'essentiel)
+
+**Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. Construire le moteur et modèle optimisé qui rend cette structure observable, décomposable, répartissable et rejouable permet d'atteindre de nouveaux sommets. L'approche par **bus d'événements** rend chaque bloc fonctionnel optimisable, comparable et substituable (neuronal là où l'intuition aide, computationnel là où la fiabilité prime).
+
+Né du besoin de faire tourner des modèles **de types différents** sur des machines **limitées**, de les
+**combiner**, de les **décomposer** en couches et grappes exécutables par du matériel divers, voire **distribué
+en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejouer** des événements.
+
+
+## 2. Les règles non négociables
+
+1. **Rangement** : `docs/` = état, vision, concepts ; `reports/` =
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat dans
+   `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+   rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R…). *Sans contrôle négatif, ce n'est pas un
+   résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; le registre est dans `$JOURNAUX/registre.txt` et le verdict se lit par `awk '$2 != 0'` — **jamais** par les marqueurs ni à travers un tube. Rouges
+   tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   [`docs/methode/portes.md`](docs/methode/portes.md)
+4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
+   `tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. La surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
+6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
+   la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
+7. **La roadmap** ([`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md)) : chaque chantier a une **prochaine action** ; l'ordre est la **valeur** et les **dépendances**, jamais une date. Un chantier est **fini** quand il est
+   mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
+8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
+   — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+9. **Les illustrations sont des SVG.** Aucun **ASCII art**. Un schéma est un **`.svg`**
+   (direct ou généré par **docwatch** depuis `.mmd`/`.puml`) avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+   `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
+   → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. Les tâches
+    indépendantes : **sous-agents** (2–4), sans toucher `en-cours`/`roadmap`/`AGENTS` ; ils
+    rendent un **diff**. **État** : une session écrit `en-cours` à la fois ; aucun fait
+    sans sa ligne (hook `verifie_etat_a_jour.py`). Git : `git add` explicite. La clôture met `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **GPU : Drave d'abord, l'agent local en priorité basse.** Un `llama.cpp` **désigné** peut
+    servir l'**agent** ; un run lourd de Drave le **préempte** (`serve.sh stop`). Les
+    **professeurs** restent à l'API ; **réseau local seulement** (clé + firewall).
+    Garde-fous : `hauru-gpu-guard` (allowlist), `porte-ressources`. → [`ressources.md`](docs/methode/ressources.md)
+
+12. **Trois usages de DeepSeek, trois coûts** : **DSH (l'agent)** est un client API, au plein
+    tarif ; le **professeur** (`tools/llm/`) et **Copilot** les autres. **Remisée 11:30 → 19:30** :
+    les **tokens** — penser, écrire les scripts, **préparer la nuit** ; **pleine
+    19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
+    **l'agent au minimum** (lancer, vérifier, noter). **Deux files** ; pas de tâche
+    coûteuse en pleine. `tools/cout_api.py`. →
+    [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
+
+## 3. Routage : lire le document de sa tâche, pas les autres
+
+| si la tâche est… | lire |
+|---|---|
+| comprendre la **vision** (les flots, les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
+| la **roadmap** (A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la lecture rapide** et son backlog | [`docs/theorie/lecture-rapide.md`](docs/theorie/lecture-rapide.md) · [`docs/pilotage/backlog/index.md`](docs/pilotage/backlog/index.md) |
+| comprendre la mission et les priorités | [`docs/methode/mission.md`](docs/methode/mission.md) |
+| écrire un résultat (fiche, JSON, commit, journal) | [`docs/methode/resultats.md`](docs/methode/resultats.md) |
+| ranger un fichier, revue de documentation, synthèse | [`docs/methode/rangement.md`](docs/methode/rangement.md) |
+| **charger le contexte** | [`docs/methode/contexte.md`](docs/methode/contexte.md) |
+| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+| **rapporter à l'humain, un round** | [`docs/methode/relations-humaines.md`](docs/methode/relations-humaines.md) |
+| **dessiner un schéma** | [`docs/methode/illustrations.md`](docs/methode/illustrations.md) |
+| lancer ou lire les portes | [`docs/methode/portes.md`](docs/methode/portes.md) |
+| étudier Panini/Nipada, la généalogie | [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md) |
+| concevoir un test d'entrée/sortie, corriger | [`docs/methode/miroir.md`](docs/methode/miroir.md) |
+| planifier une campagne, le matériel | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+| **le protocole sémantique** (rejouer, convergence, sens → texte, raisonnement gelé) | [`docs/theorie/protocole-semantique.md`](docs/theorie/protocole-semantique.md) |
+| **l'état courant** (synthèse + chantiers + questions) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
+| le **vocabulaire** (couche vs étage, termes du dépôt) | [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md) |
+| **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
+| la carte de la documentation | [`docs/README.md`](docs/README.md) |
+
+> **Chargement facultatif.** Les documents de cette table, `en-cours`, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le fichier de tâche suffit. Charger « pour être
+> complet » coûte et périme.
+
+> **Le contexte est un budget.** Par défaut : `AGENTS.md` + `en-cours` + **un** document de tâche
+> ([`docs/methode/contexte.md`](docs/methode/contexte.md) ; vérifier `tools/taille_documents.py`).
+
+## 4. Le minimum avant de conclure
+
+- l'état est à jour dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) (synthèse, chantiers, questions en attente) ;
+- la **roadmap** est à jour : le chantier fini y est marqué, le suivant est désigné ;
+- la fiche est dans `reports/`, le récit dans `journal/`, le commit porte le chiffre ;
+- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+- la revue de documentation passe, et les liens résolvent.
+- le budget de contexte est vérifié : `python3 tools/taille_documents.py`.
+- l'état est court et reprenable : `tools/verifie_en_cours.py` ; journal : `tools/verifie_journal.py`.
+- les schémas sont des SVG valides et référencés : `tools/verifier_schemas.py`.
+
+</system-reminder>
+
+### 👤 Utilisateur
+
+<system-reminder>
+The available skill catalog changed. This complete catalog replaces every earlier available-skills list in this session:
+
+<available_skills>
+- `microsoft-foundry`: Deploy, evaluate, fine-tune, and manage Foundry agents end-to-end with azd: hosted agent scaffold/run/deploy, prompt agent create, batch eval, continuous eval, prompt optimizer, Agent Optimizer scaffold, agent.yaml, dataset curation from traces, model fine-tuning (SFT/DPO/RFT). USE FOR: azd ai agent, azd provision/deploy, deploy agent, hosted agent, create agent, add tool to agent, invoke agent, evaluate agent, continuous eval, continuous monitoring, agent CI/CD, optimize prompt, improve prom...
+</available_skills>
+
+Use only names in this replacement catalog. If the user names a listed skill, or the task clearly matches its description, call the `skill` tool with the exact name before acting.
+A user may also invoke a skill directly; its <skill_content> block then appears in this conversation. Follow it, and do not call the `skill` tool again for that skill.
+</system-reminder>
+
+- **job_output** `{"job_id": "bash-489", "timeout_ms": 120000, "wait": true}`
+
+  ```
+16 files changed, 552 insertions(+), 31 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-489 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'
+import pathlib
+p=pathlib.Path("docs/pilotage/en-cours.md"); s=p.read_text()
+s=s.replace("**les clusters sont comptés** (test synthétique 144→72 octets) ; reste la **décision**","clusters **comptés** (144→72 o) ; reste la **décision**")
+s=s.replace("**Listes** : la nuit et le **décodeur Rust**.","**Listes** : clos sur la qualité ; l'exécution et la distribution sont mesurées.")
+p.write_text(s); print("ok")
+EOF
+cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/taille_documents.py 2>&1 | grep "T0 max" && python3 tools/verifie_en_cours.py 2>&1 | tail -1 && git add drave-core/src/model.rs drave-core/src/clusters.rs reports/rapport-a2.6-branchement.md docs/pilotage/en-cours.md && git commit -m "A2.6 — LES EXPERTS EN CLUSTERS SONT COMPTÉS : LE SCAN PAR SUFFIXE SOMME LES CLUSTERS (144 OCTETS POUR DEUX, 72 PAR JETON À 2/4 EXPERTS), 149 TESTS VERTS, LA PORTE A2.6 RESTE VERTE ; LE DÉFAUT « SCAN VIDE » EST FERMÉ, RESTE LA DÉCISION" 2>&1 | tail -1) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 👤 Utilisateur
+
+Current runtime context. This snapshot supersedes earlier runtime-context snapshots.
+
+Current DSH file policy: danger-full-access. The DSH file sandbox does not restrict file modifications by available operations.
+
+Approval prompts are disabled in this session: actions that require approval are rejected automatically — do not request sandbox escalation (do not set `sandbox_permissions`).
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/taille_documents.py 2>&1 | grep \"T0 max\"; sed -n 5010,5040p drave-core/src/model.rs", "description": "Budget et suite du site de décision"}`
+
+  ```
+T0 max : 4010 mots (budget 4 000)
+                let r = if octets == 0 { Ok(crate::placement::Support::Vram) }
+                        else { crate::placement::choisir_experts(octets, vram, ram, 8, 1.0) };
+                eprintln!("  {}", match &r {
+                    Ok(_) => crate::placement::trace_experts(octets, vram, ram, 8, 1.0),
+                    Err(e) => e.clone(),
+                });
+                r
+            } else { Ok(crate::placement::Support::Vram) };
+            if decision.is_err() {
+                println!("[gpu] cache d'experts REFUSÉ par la règle de placement (voir le message)");
+                None
+            } else {
+                println!("[gpu] cache d'experts : budget {:.1} Go de VRAM (LRU), éviction par (couche, expert)",
+                         go);
+                Some(CacheExperts::nouveau(budget))
+            }
+        } else { None };
+        // La TÊTE à 4 bits (A2.6) : c'était un drapeau (`-q 4`). La règle de placement
+        // dit ce qui décide vraiment : la tête quantifiée tient-elle en VRAM ? Oui sur
+        // cette machine (110 Mo pour le 0,5 B) — et la tête s'y place sans drapeau.
+        // Le drapeau reste pour forcer quand
+… [670 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 50,56p docs/pilotage/en-cours.md", "description": "Lire les puces actuelles"}`
+
+  ```
+- **N4 — grammaticalité et données** (18/11) : GV **6,90 → 1,45** (34 → 73 M) ; **135,5 Go**, **7,5 Go** ; corpus v2 **6,90 Go** (`9861fb39…`) ; [grammaticalité](../../reports/rapport-grammaticalite-100m.md), [données](../../reports/rapport-donnees-inventaire.md).
+- **N — l'entraînement et les corpus** (18-21/11) : 73 M **4,6792 → 3,0098** ; **150 M** v1 **2,844** / v2 **3,038** ; **nuit** : le palier 1 plafonne à **7,03-7,05** ; **rejeu des fenêtres** ; [nuit](../../reports/rapport-nuit-palier1-110k.md), [rejeu](../../reports/rapport-rejeu-des-fenetres.md), [sélection](../../reports/rapport-selection-contenu.md).
+- **A2.6 — la règle des experts** (18-24/11) : bande **7,0 Go/s**, PPL **37,2013** ; **branchée** sous opt-in (**1,10 Go/jeton · 156,9 ms → VRAM**), **15/15** tests ; clusters **comptés** (144→72 o) ; reste la **décision** ; [branchement](../../reports/rapport-a2.6-branchement.md).
+- **A5 — localité des poids, 27B** : fenêtre **nulle** ; **seul gain, 0,75× : 1,55 b/p contre 1,71** (**−9 à −13 %**) — [fiche](../../reports/rapport-localite-poids-27b.md), [JSON](../../reports/localite-poids-27b.json).
+- **A5/A6** (22-23/11) : ternaire **plancher** ; hubs, **aucun groupe part
+… [478 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\nold=\"- **A2.6 — la règle des experts** (18-24/11) : bande **7,0 Go/s**, PPL **37,2013** ; **branchée** sous opt-in (**1,10 Go/jeton · … [646 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 4006 mots (budget 4 000)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"le masque **amortit un pas trop grand** ; **GPU ×1,3-2,1 à 10 %**, bus **÷2,67**\",\"le masque **amortit** le pas ; **GP … [543 caractères tronqués]`

@@ -7,15 +7,15 @@
 | Identifiant | `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 07:39 |
-| Durée | 4.3 h |
+| Durée | 4.4 h |
 | Tours | 9 |
-| Messages | 568 |
-| Appels d'outils | 575 |
+| Messages | 579 |
+| Appels d'outils | 581 |
 | Fichiers touchés | 21 |
-| Commandes | 489 |
+| Commandes | 493 |
 | Sous-agents | 0 |
-| Commits | 48 |
-| Compactages de contexte | 0 |
+| Commits | 49 |
+| Compactages de contexte | 1 |
 
 ## 1. Ce qui a été demandé
 
@@ -450,7 +450,7 @@ cartes), T0 **4 000/4 000**, revue de documentation verte, 12 commits sur le blo
 
 ### Tour 9 — go
 
-*17 appels d'outils.* Actions notables :
+*23 appels d'outils.* Actions notables :
 
 - bash — Lire la fiche du branchement A2.6
 - bash — Voir la ligne A2.6 de la roadmap
@@ -466,7 +466,7 @@ cartes), T0 **4 000/4 000**, revue de documentation verte, 12 commits sur le blo
 - bash — Rendre le scan des experts cluster-aware
 - bash — Ajouter le test des clusters et le lancer
 - bash — Suite de tests Rust et rebuild
-- … et 3 autres
+- … et 8 autres
 
 **Synthèse produite :**
 
@@ -542,7 +542,7 @@ cartes), T0 **4 000/4 000**, revue de documentation verte, 12 commits sur le blo
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 449 autres
+- … et 453 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -738,4 +738,5 @@ cartes), T0 **4 000/4 000**, revue de documentation verte, 12 commits sur le blo
 - JOURNAL — LE 24/11 : LE DÉCODEUR RUST DONNE LA MÊME PERPLEXITÉ, LE 34 M TRANCHE, LE PLAN 2×2 CORRIGE (LE SIGNE SUIT LE PAS, PAS LA TAILLE), ET LES DEUX AXES QUI
 - EXÉCUTION — LA MESURE EST REFAITE AU REPOS : LE CREUX GAGNE ×2,12 AU LOT 1 (ET NON ×1,09, PRIS PENDANT DEUX ENTRAÎNEMENTS) ET ×1,29 AU LOT 64 À 10 % ; LE BSR TR
 - A2.6 — LES EXPERTS EN CLUSTERS SONT COMPTÉS : LE SCAN PAR SUFFIXE SOMME LES CLUSTERS (144 OCTETS POUR DEUX, 72 PAR JETON À 2/4 EXPERTS), 149 TESTS VERTS, LA POR
+- ÉTAT — LA PUCE A2.6 SE RESSUERRE, T0 REVIENT À 4 000" 2>&1 | tail -1
 
