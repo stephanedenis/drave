@@ -11429,3 +11429,20 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=re.sub(r\"\\*\\*Mis à jour : [^*]+\\*\\*\", \"**Mis à jour : 2026-11-24, 17 h 05 HNE (A2.6 clos — clusters et décision ; A6.2 me … [615 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 4011 mots (budget 4 000)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[still running after 60000ms; moved to background job bash-598]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-598", "timeout_ms": 120000, "wait": true}`
+
+  ```
+14 files changed, 63 insertions(+), 23 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=re.sub(r\"\\*\\*Mis à jour : [^*]+\\*\\*\", \"**Mis à jour : 2026-11-24, 17 h 05 HNE (A2.6 clos ; A6.2 mesuré et corrigé ; la nu … [388 caractères tronqués]`

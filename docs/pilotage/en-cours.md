@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-24, 17 h 05 HNE (A2.6 clos — clusters et décision ; A6.2 mesuré et corrigé — les 17,3 Go sont le chargement ; la nuit du 24-25 est programmée : le pas à 3 graines)**
+**Mis à jour : 2026-11-24, 17 h 05 HNE (A2.6 clos ; A6.2 mesuré et corrigé ; la nuit du 24-25 programmée)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 

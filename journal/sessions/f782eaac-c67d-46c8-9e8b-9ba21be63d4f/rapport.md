@@ -9,12 +9,12 @@
 | Début | 2026-11-24 07:39 |
 | Durée | 9.4 h |
 | Tours | 10 |
-| Messages | 710 |
-| Appels d'outils | 709 |
+| Messages | 712 |
+| Appels d'outils | 711 |
 | Fichiers touchés | 25 |
-| Commandes | 598 |
+| Commandes | 599 |
 | Sous-agents | 0 |
-| Commits | 62 |
+| Commits | 63 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -527,7 +527,7 @@ avec/sans cache sur une génération, et elle est bornée (~20 min sur le 30B).
 
 ### Tour 10 — continue en mode autonome jusqu'à demain 8h
 
-*54 appels d'outils.* Actions notables :
+*56 appels d'outils.* Actions notables :
 
 - create_goal
 - todo_write
@@ -543,7 +543,7 @@ avec/sans cache sur une génération, et elle est bornée (~20 min sur le 30B).
 - bash — Voir la série B (cache RAM)
 - bash — État du job A6.2
 - bash — Corriger le harnais et relancer la série B
-- … et 35 autres
+- … et 36 autres
 
 **Synthèse produite :**
 
@@ -623,7 +623,7 @@ avec/sans cache sur une génération, et elle est bornée (~20 min sur le 30B).
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 558 autres
+- … et 559 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -833,4 +833,5 @@ avec/sans cache sur une génération, et elle est bornée (~20 min sur le 30B).
 - NUIT — LE PROGRAMME EST PRÊT (LE PAS À 3 GRAINES AUX DEUX TAILLES, LES 6 000 ET 10 000 PAS), LA TABLE AUTOMATIQUE AUSSI ; A2.6 CLOS ET A6.2 CORRIGÉ AU JOURNAL" 
 - ROADMAP — A6.2 N'EST PLUS « LIBRE » MAIS « MESURÉ » : LES 17,3 GO SONT LE CHARGEMENT, LE FLUX EST LA PROCHAINE PIÈCE" 2>&1 | tail -1
 - ROADMAP — A6.2 N'EST PLUS « LIBRE » MAIS « MESURÉ » : LES 17,3 GO SONT LE CHARGEMENT, LE FLUX EST LA PROCHAINE PIÈCE ; L'EN-TÊTE PASSE À 17 H 05" 2>&1 | tail -1
+- ÉTAT — L'EN-TÊTE SE RESSUERRE (3 996 MOTS)" 2>&1 | tail -1
 

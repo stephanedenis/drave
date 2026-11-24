@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (8)
+## Commits du jour (9)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -16,6 +16,7 @@
 | 16:10 | `622869fc` | ÉTAT — A6.2 ET A5 FUSIONNENT EN UNE PUCE (DIX PUÇES, BUDGET TENU) | `en-cours.md`, `README.md`, `modele.md` (+5) |
 | 16:42 | `94c4949a` | A6.2 — CORRECTION : LES 17,3 Go SONT LE CHARGEMENT, PAS LES LECTURES D'EXPERTS ; LE LOT (1/8/192), LA LONGUEUR (192/1 024 JETONS), LE CACHE RAM (0/4/16 GO) ET MÊME DRAVE_PRELIRE=0 NE CHANGENT RIEN — LA MESURE D'ACTIVITÉ DEMANDE UN CHARGEMENT EN FLUX, QUI EST LE VRAI BLOCAGE DE LA RÉSIDENCE | `en-cours.md`, `README.md`, `distribue.md` (+12) |
 | 16:49 | `ab814c36` | A6.2 — LE CONTRÔLE D'UNE COUCHE : 1,96 Go LUS POUR 1 COUCHE CONTRE 17,3 POUR 48 (1/8,8, PAS 1/48) — LA LECTURE EST DU CHARGEMENT ; L'ÉTAT DÉSIGNE LA NUIT ET LE FLUX | `en-cours.md`, `README.md`, `distribue.md` (+12) |
+| 16:59 | `55ce8895` | ROADMAP — A6.2 N'EST PLUS « LIBRE » MAIS « MESURÉ » : LES 17,3 GO SONT LE CHARGEMENT, LE FLUX EST LA PROCHAINE PIÈCE ; L'EN-TÊTE PASSE À 17 H 05 | `en-cours.md`, `roadmap.md`, `README.md` (+11) |
 
 ## Chiffres du jour
 
