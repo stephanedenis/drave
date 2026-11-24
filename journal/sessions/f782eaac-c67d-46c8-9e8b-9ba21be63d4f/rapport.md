@@ -9,12 +9,12 @@
 | Début | 2026-11-24 07:39 |
 | Durée | 1.9 h |
 | Tours | 8 |
-| Messages | 544 |
-| Appels d'outils | 550 |
+| Messages | 547 |
+| Appels d'outils | 553 |
 | Fichiers touchés | 21 |
-| Commandes | 466 |
+| Commandes | 468 |
 | Sous-agents | 0 |
-| Commits | 45 |
+| Commits | 46 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -384,7 +384,7 @@ Mardi 24/11, **7 h 40**. La fenêtre GPU est encore ouverte (jusqu'à 11 h 30) :
 
 ### Tour 8 — continue "Ce qui tourne, et après", il reste un GPU des des coeurs de libres
 
-*63 appels d'outils.* Actions notables :
+*66 appels d'outils.* Actions notables :
 
 - bash — Lancer le diagnostic sur le GPU 1
 - bash — Corriger top_k et relancer le diagnostic
@@ -400,7 +400,7 @@ Mardi 24/11, **7 h 40**. La fenêtre GPU est encore ouverte (jusqu'à 11 h 30) :
 - bash — Voir le panic Rust
 - bash — Parité sur un texte UTF-8 propre
 - bash — Mettre la porte à jour (parité + refus d'une quant inconnue)
-- … et 40 autres
+- … et 42 autres
 
 **Synthèse produite :**
 
@@ -476,7 +476,7 @@ Mardi 24/11, **7 h 40**. La fenêtre GPU est encore ouverte (jusqu'à 11 h 30) :
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 426 autres
+- … et 428 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -669,4 +669,5 @@ Mardi 24/11, **7 h 40**. La fenêtre GPU est encore ouverte (jusqu'à 11 h 30) :
 - EXÉCUTION — LE CREUX NE GAGNE QUE 10 % SUR GPU (×1,09 AU LOT 1, ×1,32 AU LOT 64) ET PERD AU-DELÀ (×0,52 À 25 %, ×0,32 À 40 %), SUR CPU IL PERD ×2 ; LE GAIN ROBU
 - ÉTAT — LE BUDGET REPASSE SOUS 4 000 MOTS" 2>&1 | tail -1; date; git log --oneline -6 | cut -c1-100
 - EXÉCUTION — LA DISTRIBUTION EST MESURÉE SUR LES ACTIVATIONS : LE K-WTA GARDE 25 %, LA LISTE COÛTE ×2,67 MOINS D'OCTETS QUE LA RANGÉE DENSE, IDENTIQUE SUR LES SI
+- JOURNAL — LE 24/11 : LE DÉCODEUR RUST DONNE LA MÊME PERPLEXITÉ, LE 34 M TRANCHE, LE PLAN 2×2 CORRIGE (LE SIGNE SUIT LE PAS, PAS LA TAILLE), ET LES DEUX AXES QUI
 

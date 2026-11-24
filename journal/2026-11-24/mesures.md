@@ -4,15 +4,16 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (1)
+## Commits du jour (2)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 09:05 | `7b57626d` | SYNTHÈSE — L'AVANTAGE DU MASQUE EST UN ARTEFACT DE PAS : LE PLAN 2×2 (1,85 / 2,76 / 11,3 M × DEUX RECETTES) MONTRE QUE LE SIGNE SUIT LE lr (1e-3 : MASQUÉ −0,45 À −1,32 BPB ; 5e-4 : DENSE +0,28 À +0,38) ; LE MASQUE AMORTIT UN PAS TROP GRAND, AU PAS JUSTE LE DENSE GAGNE PARTOUT | `en-cours.md`, `README.md`, `distribue.md` (+13) |
+| 09:29 | `bf59865f` | EXÉCUTION — LA DISTRIBUTION EST MESURÉE SUR LES ACTIVATIONS : LE K-WTA GARDE 25 %, LA LISTE COÛTE ×2,67 MOINS D'OCTETS QUE LA RANGÉE DENSE, IDENTIQUE SUR LES SIX BLOCS ; LE RAPPORT SUIT LA DENSITÉ | `en-cours.md`, `README.md`, `distribue.md` (+11) |
 
 ## Chiffres du jour
 
-`×2`
+`25 %` · `×2,67` · `×2`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
@@ -26,6 +27,7 @@
 ## Mesures et rapports touchés
 
 - [reports/rapport-campagne-w2048.md](../../reports/rapport-campagne-w2048.md)
+- [reports/rapport-execution-creuse.md](../../reports/rapport-execution-creuse.md)
 
 <!-- notes -->
 

@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**10 commits** · **4 session(s)** · **5 thème(s)**
+**11 commits** · **4 session(s)** · **5 thème(s)**
 
 ## Thèmes du jour
 
@@ -13,7 +13,7 @@
 |---|---|---|
 | distribue | 4 | [distribue.md](distribue.md) |
 | memoire | 1 | [memoire.md](memoire.md) |
-| mesures | 1 | [mesures.md](mesures.md) |
+| mesures | 2 | [mesures.md](mesures.md) |
 | modele | 3 | [modele.md](modele.md) |
 | portes | 1 | [portes.md](portes.md) |
 
@@ -40,10 +40,35 @@
 | 09:11 | `329fc727` | SYNTHÈSE — LE CHANTIER LISTES SE CLOS SUR LA QUALITÉ : LA PARCIMONIE N'APPREND RIEN (LE SIGNE SUIT LE lr), CE QUI SURVIT EST LE CODE D'ADRESSES (−1,35 À −1,41), LE FORMAT (÷3,7 À ÷12,5, QUASI SANS PERTE) ET LES DEUX DÉCODEURS ; LA QUESTION PASSE À L'EXÉCUTION ET À LA DISTRIBUTION |
 | 09:19 | `5b379db1` | EXÉCUTION — LE CREUX NE GAGNE QUE 10 % SUR GPU (×1,09 AU LOT 1, ×1,32 AU LOT 64) ET PERD AU-DELÀ (×0,52 À 25 %, ×0,32 À 40 %), SUR CPU IL PERD ×2 ; LE GAIN ROBUSTE EST LA DISTRIBUTION (BUS ÷5 À ÷6,7) — LE FORMAT SE JUSTIFIE PAR LE BUS, PAS PAR LA QUALITÉ |
 | 09:22 | `d5e8c16f` | ÉTAT — LE BUDGET REPASSE SOUS 4 000 MOTS |
+| 09:29 | `bf59865f` | EXÉCUTION — LA DISTRIBUTION EST MESURÉE SUR LES ACTIVATIONS : LE K-WTA GARDE 25 %, LA LISTE COÛTE ×2,67 MOINS D'OCTETS QUE LA RANGÉE DENSE, IDENTIQUE SUR LES SIX BLOCS ; LE RAPPORT SUIT LA DENSITÉ |
 
 ## Le récit de la journée (écrit à la main)
 
 <!-- notes -->
+### Le moteur, puis la nuit, puis le matin (23 h 27 → 9 h 30)
+
+**Le décodeur Rust.** `liste-h` est maintenant décodé par les **deux** moteurs : même table de
+préfixes, mêmes codes canoniques, et la **même perplexité** (3,5843 sur 180 octets du val,
+284,1022 sur le petit modèle de la porte). Le moteur refuse toujours une `quant` inconnue (code 3,
+nommée). Le format est donc exécutable, pas seulement lisible.
+
+**La nuit.** Le 34 M est lancé à 7 h 40 : dense **2,0924**, masqué **2,2207** — la parcimonie
+perd. Et la localisation montre que c'est l'**entrée** du FFN qui portait l'effet au petit régime
+(gate+up seuls : 2,7726, mieux que les trois masqués).
+
+**Le matin, la correction.** Le plan **2×2** (trois tailles × deux recettes) tranche : le signe
+de l'écart **suit le pas d'apprentissage**, pas la taille. À `lr` 1e-3 le masqué gagne de 0,45 à
+1,32 bpb ; à `lr` 5e-4 le dense gagne de 0,28 à 0,38 **partout**. Le masque **amortit un pas trop
+grand** (à 11,3 M le dense à 1e-3 donne 3,84 contre 2,11 à 5e-4) : il n'apprend rien de plus.
+
+**Ce qui reste, et qui n'est pas rien** : le code d'adresses (préfixe −1,35 à −1,41), le format
+(÷3,7 à ÷12,5, quasi sans perte), et les deux autres axes — mesurés : **exécution creuse ×1,09 à
+×1,32 sur GPU à 10 %** (et ×0,5 sur CPU), **distribution ×2,67 sur les activations réelles**
+(k-WTA à 25 %), **×5 à ×6,7** sur les poids à 10 %.
+
+Fiches : [moteur](../../reports/rapport-drvm-listes.md), [campagne](../../reports/rapport-campagne-w2048.md),
+[exécution](../../reports/rapport-execution-creuse.md), [natif](../../reports/rapport-natif-listes-12m.md).
+
 ### Inkling 2 Mini → Drave (8 h 30 → 8 h 55)
 
 Le sous-agent a rendu [`reports/rapport-inkling-2-mini.md`](../../reports/rapport-inkling-2-mini.md)

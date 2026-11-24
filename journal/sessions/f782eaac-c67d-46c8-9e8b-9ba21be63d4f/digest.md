@@ -9006,3 +9006,31 @@ rapport moyen ×2.67 · densité moyenne 25.0%
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-execution-creuse.md\"); s=p.read_text()\ns=s.replace(\"## 3. La distribution (les octets sur le bus)\",\n\"\"\"## 3. La distribution, **mesurée sur les activations d … [2500 caractères tronqués]`
+
+  ```
+ok
+ok
+  T0 max : 4001 mots (budget 4 000)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[still running after 60000ms; moved to background job bash-466]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-466", "timeout_ms": 120000, "wait": true}`
+
+  ```
+create mode 100644 reports/bus-activations.json
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"bus **÷2,67 mesuré**\",\"bus **÷2,67**\")\np.write_text(s); print(\"ok\")\nEOF\ncd /home/stephane/Data13TB/stephane/GitH … [2277 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 4000 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+ok
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/en-cours.md journal/ && git commit -m \"JOURNAL — LE 24/11 : LE DÉCODEUR RUST DONNE LA MÊME PERPLEXITÉ, LE 34 M TRANCHE, LE PLAN 2×2 CORRIGE (LE SIGNE SUIT LE PAS, PAS LA TAILLE), ET LES DEUX AXES QUI RESTENT SO … [168 caractères tronqués]`
