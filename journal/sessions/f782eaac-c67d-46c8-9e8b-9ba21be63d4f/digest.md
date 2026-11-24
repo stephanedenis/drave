@@ -8808,3 +8808,34 @@ libre d=0.1 graine=1
   ```
 
 - **bash** `{"command": "sleep 420; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; echo \"--- 1,85 M natif ---\"; bash tools/suivi_campagne.sh work/listes/2x2-1m8-natif.log 2; grep -E \"^    bpb [0-9]\" work/listes/2x2-1m8-natif.log; echo \"--- 11,3 M banc ---\"; bash tools/suivi_campagne.sh work/l … [144 caractères tronqués]`
+
+  ```
+mar 24 nov 2026 09:03:24 EST
+--- 1,85 M natif ---
+courses : 2/2 · en cours : uniforme d=0.1 graine=1 · 2500 pas (bpb 3.3900)
+processus : AUCUN
+  ✅ campagne terminée (2/2)
+    bpb 3.0056 · hubs 0 · hub_bitmap 2048.0 · huffman 2221.3 bits/liste
+    bpb 3.3862 · hubs 0 · hub_bitmap 2048.0 · huffman 2239.4 bits/liste
+--- 11,3 M banc ---
+courses : 2/2 · en cours : uniforme d=0.1 graine=1 · 2500 pas (bpb 2.4628)
+processus : AUCUN
+  ✅ campagne terminée (2/2)
+    bpb 3.8396 · hubs 0 · hub_bitmap 2304.0 · huffman 2429.5 bits/liste
+    bpb 2.5241 · hubs 0 · hub_bitmap 2304.0 · huffman 2567.8 bits/liste
+  ```
+
+### 🤖 Assistant
+
+⏵ Le plan 2×2 est complet : il tranche la question — je réécris la conclusion
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-campagne-w2048.md\"); s=p.read_text()\ns=s.replace(\"\"\"**Le basculement n'est pas la taille : c'est la RECETTE.** Le contrôle propre a été fait — le\n**même modèle … [2986 caractères tronqués]`
+
+  ```
+ok
+ok
+  T0 max : 3996 mots (budget 4 000)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-campagne-w2048.md reports/listes-2x2-11m-banc.json reports/listes-2x2-1m8-natif.json docs/pilotage/en-cours.md && git commit -m \"SYNTHÈSE — L'AVANTAGE DU MASQUE EST UN ARTEFACT DE PAS : LE PLAN 2×2 (1,85 / 2, … [266 caractères tronqués]`

@@ -115,6 +115,7 @@ possible (`ls journal/*_<thème>.md`).
 | [2026-11-21](2026-11-21/memoire.md) | — |
 | [2026-11-22](2026-11-22/memoire.md) | `12 %` · `0 %` · `4,9 %` |
 | [2026-11-23](2026-11-23/memoire.md) | — |
+| [2026-11-24](2026-11-24/memoire.md) | — |
 
 ### `apprentissage` — Règles locales, hebbien, modulateurs, distillation
 

@@ -11632,3 +11632,78 @@ started background job bash-419
 ⏵ Attente du commit (hook d'archivage)
 
 - **job_output** `{"job_id": "bash-419", "timeout_ms": 900000, "wait": true}`
+
+  ```
+heartbeat 1fb7 rafraîchi
+  ✅ plans cohérents
+  ✅ chaque mandat ouvert est dans en-cours ; chaque session d'en-cours a un plan
+[s/v7 53fb1a29] VEILLE — INKLING 2 MINI : LA BOUCLE DU MILIEU AVEC PORTE NULLE (LE DEGRÉ DE LIBERTÉ QUI MANQUE À --recurrence-max), LA COMPTABILITÉ DES PASSES, LE NVFP4/ÉLAGAGE/TRANSITIF ; 3 EXPÉRIENCES POUR DRAVE
+ 15 files changed, 459 insertions(+), 39 deletions(-)
+ create mode 100644 reports/rapport-inkling-2-mini.md
+[stderr]
+  ✅ index : aucun fait stagé sans état
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôles post-commit et coût réel du sous-agent (nuit au plein tarif).
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short | head -6; git log --oneline -2; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | grep -A3 violation | head -5; python3 tools/sessions.py --check --strict 2>&1 | head -2 … [94 caractères tronqués]`
+
+  ```
+53fb1a29 VEILLE — INKLING 2 MINI : LA BOUCLE DU MILIEU AVEC PORTE NULLE (LE DEGRÉ DE LIBERTÉ QUI MANQUE À --recurrence-max), LA COMPTABILITÉ DES PASSES, LE NVFP4/ÉLAGAGE/TRANSITIF ; 3 EXPÉRIENCES POUR DRAVE
+f8c49c95 ÉTAT — LA PUCE RESPECTE LE BUDGET (3 999 MOTS) ET LE COMPTEUR DES JSON EST À JOUR
+  revue de documentation · 850 fiche(s) · 1182 JSON · 133 doc(s) · 93 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ❌ 2 violation(s) :
+     · docs/README.md : 1022 mots > budget 1000 (T1)
+     · docs/pilotage/roadmap.md : 9339 mots > budget 9000 (T1)
+  ✅ plans cohérents
+  état · dernier fait 53fb1a29 · dernier état 53fb1a29
+  ✅ aucun fait commité après le dernier état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 240 python3 tools/cout_api.py --source live --nuit 2>&1 | head -8", "description": "Measure subagent API cost"}`
+
+  ```
+coût API · les deux usages de DeepSeek (prix deepseek-flash du 2026-11-13)
+  DSH (l'agent)   :      0 messages ·            0 tokens ·   0.000 $
+    fenêtres      : remisé   0.000 $ · plein   0.000 $ · nuit   0.000 $ (dont plein   0.000 $)
+  professeur      :   1890 appels ·       403823 tokens ·   0.148 $ (remisé ; les journaux n'ont pas d'heure)
+  TOTAL           :   0.148 $ · 0 jour(s) · 0 trace(s)
+
+  par jour (les 12 plus coûteux) :
+  ```
+
+### 🤖 Assistant
+
+⏵ La note est commitée ; le coût du sous-agent reste à mesurer sur sa trace.
+
+**La note de veille est commitée : `53fb1a29`** (15 fichiers). Le sous-agent a livré `reports/rapport-inkling-2-mini.md` (249 lignes), et je l'ai vérifiée avant intégration.
+
+## Ce que la note a trouvé
+
+- **Le cœur mécanique** : Inkling boucle le **milieu** (prélude et bloc final à une passe), partage les poids du milieu, et met une **porte nulle à l'init** — chaque passe repart identique, donc \(t=1\) vaut le non-bouclé, puis le gain monte. C'est précisément le degré de liberté qui manque à `--recurrence-max` (la falaise **82,9 → 88,0/88,4** de `rapport-modele-drave` §16–18).
+- **La comptabilité** : 5,4 = 2 × 2,7 et 3,4 = 2,7 + 0,7, mais 5,4 est le **total lu par jeton**, pas les actifs — convention à nommer. Sur le 30B local : **1,097 Go d'experts/jeton** (2,095 Go au total), 3,731 Go si le milieu boucle ×3 (+78,1 %), 20,1 % des poids/jeton (Inkling : 20,5 %).
+- **NVFP4** = « entraîner dans le format » : +18,6 % en post-hoc contre +0,15 % en imposé (`liste-h`), mais pas de FP4 sur Turing SM 7.5.
+- **Élagage** 384 → 128 : à 8 actifs constants, il réduit l'**empreinte**, pas les lectures ; l'ingrédient manquant est le **professeur** (1 T jetons).
+- **Les 3 expériences** : (1) comptabilité + trace des passes (1 s), (2) boucle du milieu + porte 0 (~8 min GPU, contrôles dernier bloc/porte=1/bras existants), (3) transitif natif 1 vs 3 passes (~6 min, contrôle mémorisé).
+
+## Ce que j'ai corrigé dans la note
+
+- `--elagage-experts 3` n'existe pas : le trainer a **`--elagage`** (fraction) → **`--elagage 0.625`** (8→3).
+- Vérifié au passage : `--partage`, `--enseignant`, `--alpha-distill`, `--recurrence-max` (l. 749) ; 82,9 / 88,4 dans les fiches ; **354,88 M** dans `rapport-harnais` ; 1,097 Go d'experts confirmés par `analyse_octets_par_jeton.py`.
+- La note avait raison sur la date (2026-11-24) et le « ce matin ».
+
+## L'état et les portes
+
+- Revue : **850 fiches / 1 182 JSON**, tout passe.
+- Les **2 budgets rouges** restent `docs/README.md` (1 022 / 1 000) et `roadmap.md` (9 339 / 9 000) — les ajouts de l'autre session ; je ne les ai pas touchés.
+- Le heartbeat `1fb7c4cb` est rafraîchi ; l'état est à `53fb1a29`.
+- Le sous-agent a tourné sur l'**API pendant la nuit** (plein tarif) : `cout_api --source live` n'a pas vu sa trace (0 message) — il faut pointer explicitement `--source ~/.dsh/sessions/…` ou lire l'usage du platform pour chiffrer le coût réel. C'est le point à corriger : un sous-agent « penser/écrire » n'aurait pas dû traverser la nuit au plein.
+
+## La suite
+
+Le GPU1 est libre ; le GPU0 est occupé par l'autre session (bench `listes`, 99 %). Dis-moi **« go »** et je commence par l'expérience #1 (comptabilité + trace, 1 s), puis #2 (boucle du milieu, ~8 min) et #3 (transitif, ~6 min) sur le GPU1.
+

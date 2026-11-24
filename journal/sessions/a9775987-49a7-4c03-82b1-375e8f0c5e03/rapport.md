@@ -7,12 +7,12 @@
 | Identifiant | `a9775987-49a7-4c03-82b1-375e8f0c5e03` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:31 |
-| Durée | 47.4 h |
+| Durée | 47.5 h |
 | Tours | 23 |
-| Messages | 403 |
-| Appels d'outils | 447 |
+| Messages | 405 |
+| Appels d'outils | 449 |
 | Fichiers touchés | 26 |
-| Commandes | 353 |
+| Commandes | 355 |
 | Sous-agents | 1 |
 | Commits | 10 |
 | Compactages de contexte | 1 |
@@ -1195,7 +1195,7 @@ Il est **19 h 08** : on est encore en **remisée** jusqu'à **19 h 30**. Le sous
 
 ### Tour 23 — Agent b241c85d-2496-429c-b70e-fb63308fca7c sent a message:  Résultat — note de veille Inkling 2 Mini → Drave.  FICHIER C … [3366 caractères tronqués]
 
-*11 appels d'outils.* Actions notables :
+*13 appels d'outils.* Actions notables :
 
 - read
 - bash — Verify Inkling note claims and status
@@ -1208,10 +1208,36 @@ Il est **19 h 08** : on est encore en **remisée** jusqu'à **19 h 30**. Le sous
 - bash — Trim state and run gates
 - bash — Refresh heartbeat and commit Inkling note
 - job_output
+- bash — Post-commit review and gates
+- bash — Measure subagent API cost
 
 **Synthèse produite :**
 
-⏵ Attente du commit (hook d'archivage)
+⏵ La note est commitée ; le coût du sous-agent reste à mesurer sur sa trace.
+
+**La note de veille est commitée : `53fb1a29`** (15 fichiers). Le sous-agent a livré `reports/rapport-inkling-2-mini.md` (249 lignes), et je l'ai vérifiée avant intégration.
+
+\## Ce que la note a trouvé
+
+- **Le cœur mécanique** : Inkling boucle le **milieu** (prélude et bloc final à une passe), partage les poids du milieu, et met une **porte nulle à l'init** — chaque passe repart identique, donc \(t=1\) vaut le non-bouclé, puis le gain monte. C'est précisément le degré de liberté qui manque à `--recurrence-max` (la falaise **82,9 → 88,0/88,4** de `rapport-modele-drave` §16–18).
+- **La comptabilité** : 5,4 = 2 × 2,7 et 3,4 = 2,7 + 0,7, mais 5,4 est le **total lu par jeton**, pas les actifs — convention à nommer. Sur le 30B local : **1,097 Go d'experts/jeton** (2,095 Go au total), 3,731 Go si le milieu boucle ×3 (+78,1 %), 20,1 % des poids/jeton (Inkling : 20,5 %).
+- **NVFP4** = « entraîner dans le format » : +18,6 % en post-hoc contre +0,15 % en imposé (`liste-h`), mais pas de FP4 sur Turing SM 7.5.
+- **Élagage** 384 → 128 : à 8 actifs constants, il réduit l'**empreinte**, pas les lectures ; l'ingrédient manquant est le **professeur** (1 T jetons).
+- **Les 3 expériences** : (1) comptabilité + trace des passes (1 s), (2) boucle du milieu + porte 0 (~8 min GPU, contrôles dernier bloc/porte=1/bras existants), (3) transitif natif 1 vs 3 passes (~6 min, contrôle mémorisé).
+
+\## Ce que j'ai corrigé dans la note
+
+- `--elagage-experts 3` n'existe pas : le trainer a **`--elagage`** (fraction) → **`--elagage 0.625`** (8→3).
+- Vérifié au passage : `--partage`, `--enseignant`, `--alpha-distill`, `--recurrence-max` (l. 749) ; 82,9 / 88,4 dans les fiches ; **354,88 M** dans `rapport-harnais` ; 1,097 Go d'experts confirmés par `analyse_octets_par_jeton.py`.
+- La note avait raison sur la date (2026-11-24) et le « ce matin ».
+
+\## L'état et les portes
+
+- Revue : **850 fiches / 1 182 JSON**, tout passe.
+- Les **2 budgets rouges** restent `docs/README.md` (1 022 / 1 000) et `roadmap.md` (9 339 / 9 000) — les ajouts de l'autre session ; je ne les ai pas touchés.
+- Le heartbeat `1fb7c4cb` est rafraîchi ; l'état est à `53fb1a29`.
+- Le sous-agent a tourné sur l'**API pendant la nuit** (plein tarif) : `cout_api --source live` n'a pas vu sa trace (0 message) — il faut pointer explicitement `--source ~/.dsh/sessions/…` ou lire l'usage du platform pour chiffrer le coût réel. C'est le point à corriger : un sous
+… [322 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -1292,7 +1318,7 @@ Il est **19 h 08** : on est encore en **remisée** jusqu'à **19 h 30**. Le sous
 - **T1** Inspect en-cours format without long session
 - **T1** Read results protocol
 - **T1** Read continuity intro and filing rules
-- … et 313 autres
+- … et 315 autres
 
 ## 4. Mesures et résultats marquants
 

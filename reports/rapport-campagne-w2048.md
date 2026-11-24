@@ -75,7 +75,7 @@ contradiction avec le 11,3 M est réelle, et elle tient au **rapport capacité/d
 | Huffman absolu dominé par le code d'ensemble (×1,7 à ×3,3) | **solide** (4 campagnes, 3 largeurs) |
 | le préfixe partagé divise le coût des adresses de 35 à 41 % | **solide** (idem) |
 | le gain du préfixe décroît avec la densité | **solide** (−41/−39/−35 %) |
-| la parcimonie aide ou nuit **selon la recette** | **mesuré** : −0,754 (192/16/1e-3) contre +0,304 (256/32/5e-4) au MÊME modèle ; la taille est un confondant, pas une cause |
+| l'avantage du masque est un **artefact de pas** | **mesuré** sur 3 tailles : −0,45 à −1,32 à `lr` 1e-3, +0,28 à +0,38 à `lr` 5e-4 ; au pas juste, le dense gagne partout |
 | `hubs` > `uniforme` en qualité | **contredit** à 1,85 M, confirmé à 11,3 M |
 
 ## 5. Le point de capacité à 2,8 M : la parcimonie aide encore, et le dense ne bouge pas
@@ -89,14 +89,25 @@ Troisième point de la courbe (même dispositif, `d_model = 96` → **2 760 392*
 | 11,30 M (W = 2 304) | 2,1137 | 2,3963 | 2,3409 | **+0,283** |
 | **34,30 M** (W = 4 096) | **2,0924** | **2,2207** | 2,2304 | **+0,128** |
 
-**Le basculement n'est pas la taille : c'est la RECETTE.** Le contrôle propre a été fait — le
-**même modèle de 2,76 M** entraîné aux deux recettes :
+**Le basculement n'est pas la taille : c'est la RECETTE.** Le plan **2 × 2** (deux tailles ×
+deux recettes, 4 + 4 courses) le montre :
 
-| 2,76 M, même architecture | recette du banc (`seq` 192, lot 16, `lr` 1e-3) | recette du natif (`seq` 256, lot 32, `lr` 5e-4) |
+| taille | recette du banc (`seq` 192, lot 16, `lr` 1e-3) | recette du natif (`seq` 256, lot 32, `lr` 5e-4) |
 |---|---:|---:|
-| `libre` (dense) | 3,5899 | **2,7578** |
-| `uniforme` 10 % | **2,8364** | 3,0622 |
-| **écart (masqué − dense)** | **−0,754** | **+0,304** |
+| **1,85 M** | dense 3,5759 · masqué **3,1215** → **−0,454** | dense **3,0056** · masqué 3,3862 → **+0,381** |
+| **2,76 M** | dense 3,5899 · masqué **2,8364** → **−0,754** | dense **2,7578** · masqué 3,0622 → **+0,304** |
+| **11,30 M** | dense 3,8396 · masqué **2,5241** → **−1,316** | dense **2,1137** · masqué 2,3963 → **+0,283** |
+| **34,30 M** | — | dense **2,0924** · masqué 2,2207 → **+0,128** |
+
+**Le signe suit la recette, pas la taille** : à chaque taille où les deux recettes ont été
+essayées (1,85 M, 2,76 M, 11,3 M), la recette du banc fait gagner le masqué de 0,45 à 1,32 bpb
+et la recette du natif fait gagner le dense de 0,28 à 0,38.
+
+**Et le mécanisme est le PAS, pas la parcimonie** : la recette du banc utilise `lr` 1e-3, que le
+dense ne tient pas en grandissant (à 11,3 M il donne **3,8396** contre **2,1137** à 5e-4 — une
+catastrophe de 1,7 bpb), alors que le masqué, avec dix fois moins de poids de FFN, encaisse le
+même pas. Le masque n'améliore pas l'apprentissage : il **amortit un pas trop grand**. Au pas
+juste (5e-4), **le dense gagne à toutes les tailles mesurées**.
 
 **Le même modèle, la même densité, le même nombre de pas : l'ordre s'inverse** (1,06 bpb de
 bascule). La « courbe de capacité » du § 5 est donc **confondue avec la recette** et ne doit pas
