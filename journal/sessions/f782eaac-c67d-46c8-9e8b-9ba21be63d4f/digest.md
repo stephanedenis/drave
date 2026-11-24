@@ -11659,3 +11659,23 @@ syntaxe ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c \"✅\" work/portes-1125-05h.log; grep \"❌\" work/portes-1125-05h.log | awk '{print $1}' | sort -u | tr '\\n' ' '; echo; pgrep -fa \"bash -c sleep 11652\" | wc -l; python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"d … [762 caractères tronqués]`
+
+  ```
+mar 24 nov 2026 17:14:47 EST
+35
+
+2
+ok
+  T0 max : 4001 mots (budget 4 000)
+[still running after 60000ms; moved to background job bash-609]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-609", "timeout_ms": 120000, "wait": true}`
+
+  ```
+create mode 100644 tools/nuit-24-11.sh
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && pgrep -fa \"nuit-24-11\" | grep -v pgrep; echo \"---\"; python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=re.sub(r\"\\*\\*Mis à jour : [^*]+\\*\\*\", \"**Mis à jour : 2026-11-24, … [388 caractères tronqués]`

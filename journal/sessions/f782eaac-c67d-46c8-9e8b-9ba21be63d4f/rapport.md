@@ -7,14 +7,14 @@
 | Identifiant | `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 07:39 |
-| Durée | 9.6 h |
+| Durée | 9.7 h |
 | Tours | 11 |
-| Messages | 725 |
-| Appels d'outils | 722 |
+| Messages | 727 |
+| Appels d'outils | 724 |
 | Fichiers touchés | 25 |
-| Commandes | 609 |
+| Commandes | 610 |
 | Sous-agents | 0 |
-| Commits | 64 |
+| Commits | 65 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -575,7 +575,7 @@ Je reprendrai aux résultats : la fiche du pas à 3 graines, puis la passe du ma
 
 ### Tour 11 — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résiden … [1161 caractères tronqués]
 
-*10 appels d'outils.* Actions notables :
+*12 appels d'outils.* Actions notables :
 
 - bash — État réel du round 1
 - bash — Trouver la recette du 73 M
@@ -587,6 +587,7 @@ Je reprendrai aux résultats : la fiche du pas à 3 graines, puis la passe du ma
 - bash — Ajouter la phase E (34 M à 10 000 pas)
 - bash — Committer les scripts de nuit et vérifier
 - job_output
+- bash — Vérifier les lanceurs et resserrer l'état
 
 **Synthèse produite :**
 
@@ -666,7 +667,7 @@ Je reprendrai aux résultats : la fiche du pas à 3 graines, puis la passe du ma
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 569 autres
+- … et 570 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -878,4 +879,5 @@ Je reprendrai aux résultats : la fiche du pas à 3 graines, puis la passe du ma
 - ROADMAP — A6.2 N'EST PLUS « LIBRE » MAIS « MESURÉ » : LES 17,3 GO SONT LE CHARGEMENT, LE FLUX EST LA PROCHAINE PIÈCE ; L'EN-TÊTE PASSE À 17 H 05" 2>&1 | tail -1
 - ÉTAT — L'EN-TÊTE SE RESSUERRE (3 996 MOTS)" 2>&1 | tail -1
 - NUIT — LE PROGRAMME COMPLET (11 RUNS PAR CHAÎNE : LE PAS À 3 GRAINES AUX DEUX TAILLES, 6 000 ET 10 000 PAS, PUIS LE 34 M À 10 000) ET SON LANCEUR ; TEST DE FUMÉ
+- ÉTAT — EN-TÊTE RESSERRÉ (3 996 MOTS)" 2>&1 | tail -1
 
