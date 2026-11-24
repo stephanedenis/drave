@@ -9,12 +9,12 @@
 | Début | 2026-11-24 07:39 |
 | Durée | 10.7 h |
 | Tours | 11 |
-| Messages | 749 |
-| Appels d'outils | 744 |
+| Messages | 751 |
+| Appels d'outils | 746 |
 | Fichiers touchés | 25 |
-| Commandes | 624 |
+| Commandes | 625 |
 | Sous-agents | 0 |
-| Commits | 69 |
+| Commits | 70 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -575,7 +575,7 @@ Je reprendrai aux résultats : la fiche du pas à 3 graines, puis la passe du ma
 
 ### Tour 11 — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résiden … [1161 caractères tronqués]
 
-*32 appels d'outils.* Actions notables :
+*34 appels d'outils.* Actions notables :
 
 - bash — État réel du round 1
 - bash — Trouver la recette du 73 M
@@ -591,7 +591,7 @@ Je reprendrai aux résultats : la fiche du pas à 3 graines, puis la passe du ma
 - bash — Balayage du pas d'apprentissage à 2,76 M
 - bash — Suivi du balayage et des portes
 - bash — Résultats du balayage du pas
-- … et 11 autres
+- … et 12 autres
 
 **Synthèse produite :**
 
@@ -671,7 +671,7 @@ Je reprendrai aux résultats : la fiche du pas à 3 graines, puis la passe du ma
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 584 autres
+- … et 585 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -888,4 +888,5 @@ Je reprendrai aux résultats : la fiche du pas à 3 graines, puis la passe du ma
 - BISECTION — LA BASCULE EST ENTRE 5e-4 (+0,035) ET 6e-4 (−0,327), LE SEUIL EST ~5,5e-4 ET NON 7e-4 ; LE DENSE CASSE AU-DELÀ, LE MASQUÉ CONTINUE DE S'AMÉLIORER (2
 - BISECTION — LA BASCULE EST ENTRE 5e-4 (+0,035) ET 6e-4 (−0,327), LE SEUIL EST ~5,5e-4 ET NON 7e-4 ; LE DENSE CASSE AU-DELÀ, LE MASQUÉ CONTINUE DE S'AMÉLIORER (2
 - PORTES — DEUX PASSES LE 24/11, 93 PORTES 90/3 CHACUNE ; INDICE ET MELANGE STRUCTURELLES, SESSIONS CIRCONSTANCIEL (HEARTBEAT DE LA SESSION COURANTE, RAFRAÎCHI, V
+- ÉTAT — EN-TÊTE RESSERRÉ (3 998 MOTS)" 2>&1 | tail -1; date; pgrep -c "bash -c sleep 11652" 2>/dev/null; pgrep -fa "bash -c sleep" | grep -v pgrep | head -3
 

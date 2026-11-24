@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-24, 18 h 20 HNE (A2.6 clos ; A6.2 mesuré ; la bascule du pas à ~5,5e-4 ; la nuit du 24-25 programmée)**
+**Mis à jour : 2026-11-24, 18 h 20 HNE (A2.6 clos ; A6.2 mesuré ; bascule ~5,5e-4 ; la nuit programmée)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 

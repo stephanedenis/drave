@@ -11884,3 +11884,21 @@ porte-sessions 1
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/references-non-regression.md\"); s=p.read_text()\ns=s.replace(\"\"\"> **Passe — 2026-11-24 :** **93 portes, 90/3** — `indice` (874 s) et `melange` (107 s)\"\"\",\n\"\" … [1481 caractères tronqués]`
+
+  ```
+ok
+ok
+  T0 max : 4001 mots (budget 4 000)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[still running after 60000ms; moved to background job bash-624]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-624", "timeout_ms": 120000, "wait": true}`
+
+  ```
+15 files changed, 84 insertions(+), 27 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=re.sub(r\"\\*\\*Mis à jour : [^*]+\\*\\*\", \"**Mis à jour : 2026-11-24, 18 h 20 HNE (A2.6 clos ; A6.2 mesuré ; bascule ~5,5e-4  … [497 caractères tronqués]`

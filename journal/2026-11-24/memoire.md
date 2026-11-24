@@ -4,12 +4,13 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (2)
+## Commits du jour (3)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 08:57 | `53fb1a29` | VEILLE — INKLING 2 MINI : LA BOUCLE DU MILIEU AVEC PORTE NULLE (LE DEGRÉ DE LIBERTÉ QUI MANQUE À --recurrence-max), LA COMPTABILITÉ DES PASSES, LE NVFP4/ÉLAGAGE/TRANSITIF ; 3 EXPÉRIENCES POUR DRAVE | `en-cours.md`, `README.md`, `distribue.md` (+12) |
 | 14:38 | `11c5ac5d` | PORTES — PASSE DU 24/11 : 93 PORTES, 90/3 ; INDICE ET MELANGE STRUCTURELLES ; SESSIONS DE CIRCONSTANCE (UN MANDAT MORT PASSÉ EN PAUSE, LE COURANT RAFRAÎCHI) ET REPASSÉE VERTE ; DRVM-LISTES ET CODEC-LISTES VERTES | `references-non-regression.md`, `README.md`, `distribue.md` (+13) |
+| 18:18 | `2b66f38a` | PORTES — DEUX PASSES LE 24/11, 93 PORTES 90/3 CHACUNE ; INDICE ET MELANGE STRUCTURELLES, SESSIONS CIRCONSTANCIEL (HEARTBEAT DE LA SESSION COURANTE, RAFRAÎCHI, VERT APRÈS) | `en-cours.md`, `references-non-regression.md`, `README.md` (+12) |
 
 ## Sessions actives ce jour
 

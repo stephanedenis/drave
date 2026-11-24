@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**30 commits** · **4 session(s)** · **7 thème(s)**
+**31 commits** · **4 session(s)** · **7 thème(s)**
 
 ## Thèmes du jour
 
@@ -13,7 +13,7 @@
 |---|---|---|
 | distribue | 9 | [distribue.md](distribue.md) |
 | docs | 5 | [docs.md](docs.md) |
-| memoire | 2 | [memoire.md](memoire.md) |
+| memoire | 3 | [memoire.md](memoire.md) |
 | mesures | 4 | [mesures.md](mesures.md) |
 | modele | 5 | [modele.md](modele.md) |
 | moteur | 2 | [moteur.md](moteur.md) |
@@ -62,6 +62,7 @@
 | 17:17 | `6aaec594` | ÉTAT — EN-TÊTE RESSERRÉ (3 996 MOTS) |
 | 17:42 | `60b192c2` | BALAYAGE — LA BASCULE DENSE/MASQUÉ EST UNE BIFURCATION À lr ≈ 7e-4 : LE DENSE SE DÉGRADE AU-DELÀ (3,13 → 3,58 → 3,85) QUAND LE MASQUÉ RESTE STABLE (3,16 → 2,86 → 2,82) ; AU MEILLEUR PAS LE DENSE GAGNE DE 0,035 BPB — LE « GAIN DU MASQUE » EST UN GAIN DE STABILITÉ |
 | 18:03 | `26431ec7` | BISECTION — LA BASCULE EST ENTRE 5e-4 (+0,035) ET 6e-4 (−0,327), LE SEUIL EST ~5,5e-4 ET NON 7e-4 ; LE DENSE CASSE AU-DELÀ, LE MASQUÉ CONTINUE DE S'AMÉLIORER (2,82 À 2e-3) |
+| 18:18 | `2b66f38a` | PORTES — DEUX PASSES LE 24/11, 93 PORTES 90/3 CHACUNE ; INDICE ET MELANGE STRUCTURELLES, SESSIONS CIRCONSTANCIEL (HEARTBEAT DE LA SESSION COURANTE, RAFRAÎCHI, VERT APRÈS) |
 
 ## Le récit de la journée (écrit à la main)
 
