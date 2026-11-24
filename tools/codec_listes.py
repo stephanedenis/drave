@@ -333,7 +333,10 @@ def cout_codebook(longueurs, groupe: int) -> float:
 
 def cout_huffman_abs(listes, N: int, groupe: int | None = None) -> float:
     """Huffman statique sur les adresses absolues (la marginale seule) + le code."""
-    code = CodeHuffman.depuis_frequences(marginale(listes, N))
+    m = marginale(listes, N)
+    if not m.any():
+        return 0.0
+    code = CodeHuffman.depuis_frequences(m)
     g = len(listes) if groupe is None else groupe
     return sum(code.bits(l) for l in listes) + cout_codebook(code.longueurs, g)
 
@@ -424,6 +427,11 @@ def cout_hub(listes, N: int, code_queue: str = "bitmap", seuil: float = 0.95) ->
         queue = l[~setH[l]]
         tail.append(rang[queue])
     Nq = int(reste.sum())
+    if Nq == 0:
+        # Tout est hub (listes DENSES) : il n'y a pas de queue à coder, seulement
+        # l'en-tête du préfixe. Sans cette garde, `marginale` rend un vecteur vide
+        # et le codec lève — mesuré sur une variante qui ne masque qu'une matrice.
+        return float(H.size * math.ceil(math.log2(max(2, N))))
     if code_queue == "bitmap":
         total = float(sum(Nq for _ in tail))
     elif code_queue == "gamma":

@@ -113,6 +113,10 @@ def construire_masques(modele: NativeModel, variante: str, densite: float,
     W = cfg.n_experts * cfg.expert_hidden
     k = max(1, int(round(densite * W)))
     h = max(0, int(round(hub_frac * k))) if variante in ("hubs", "hubs_zipf") else 0
+    # LOCALISATION : le masque porte-t-il sur l'ENTRÉE du FFN (gate/up) ou sur sa SORTIE
+    # (down) ? Deux variantes, même densité, pour localiser l'effet du petit régime.
+    cibles = {"uniforme_entree": {"gate", "up"}, "uniforme_sortie": {"down"}}.get(
+        variante, {"gate", "up", "down"})
     rng = np.random.default_rng(graine * 1000 + 17)
     masques: dict[str, torch.Tensor] = {}
     for i in range(cfg.n_blocks):
@@ -135,13 +139,14 @@ def construire_masques(modele: NativeModel, variante: str, densite: float,
         # UNE fois à l'init (`echelle_init`), jamais à chaque pas — sinon il se
         # compose (×3,16 par pas, mesuré, et le modèle diverge en 15 pas).
         m = torch.from_numpy(masque)
-        masques[f"b{i}.gate"] = m
-        masques[f"b{i}.up"] = m
-        masques[f"b{i}.down"] = m.T.contiguous()
+        uns = torch.ones_like(m)
+        masques[f"b{i}.gate"] = m if "gate" in cibles else uns
+        masques[f"b{i}.up"] = m if "up" in cibles else uns
+        masques[f"b{i}.down"] = m.T.contiguous() if "down" in cibles else uns.T.contiguous()
     return masques
 
 
-def echelle_init(modele: NativeModel, densite: float) -> None:
+def echelle_init(modele: NativeModel, densite: float, cibles=("gate", "up", "down")) -> None:
     """Remonte les poids conservés de √(W/k) UNE fois : même variance de sortie
     qu'un layer dense à l'init (le masque a supprimé une fraction d des entrées)."""
     W = modele.cfg.n_experts * modele.cfg.expert_hidden
@@ -149,9 +154,12 @@ def echelle_init(modele: NativeModel, densite: float) -> None:
     f = math.sqrt(W / k)
     with torch.no_grad():
         for bloc in modele.blocks:
-            bloc.ffn.gate.weight.mul_(f)
-            bloc.ffn.up.weight.mul_(f)
-            bloc.ffn.down.weight.mul_(f)
+            if "gate" in cibles:
+                bloc.ffn.gate.weight.mul_(f)
+            if "up" in cibles:
+                bloc.ffn.up.weight.mul_(f)
+            if "down" in cibles:
+                bloc.ffn.down.weight.mul_(f)
 
 
 def appliquer(modele: NativeModel, masques: dict[str, torch.Tensor]) -> None:
@@ -308,11 +316,13 @@ def une_course(variante: str, densite: float, graine: int, train: torch.Tensor,
     modele = NativeModel(cfg).to(a.device)
     masques = None
     pas_prune = None
-    if variante in ("uniforme", "hubs", "hubs_zipf"):
+    if variante in ("uniforme", "hubs", "hubs_zipf", "uniforme_entree", "uniforme_sortie"):
         masques = construire_masques(modele, variante, densite, a.hub_frac, graine)
         masques = {k: v.to(a.device) for k, v in masques.items()}
         appliquer(modele, masques)
-        echelle_init(modele, densite)
+        cibles = {"uniforme_entree": ("gate", "up"), "uniforme_sortie": ("down",)}.get(
+            variante, ("gate", "up", "down"))
+        echelle_init(modele, densite, cibles)
     elif variante == "libre_echelle":
         # LE CONTRÔLE MANQUANT : dense (aucun masque), mais à la MÊME échelle par poids que
         # les variantes masquées (×√(W/k)). Il sépare « l'effet du masque » de « l'effet de

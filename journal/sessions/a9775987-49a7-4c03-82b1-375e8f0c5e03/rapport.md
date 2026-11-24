@@ -7,13 +7,13 @@
 | Identifiant | `a9775987-49a7-4c03-82b1-375e8f0c5e03` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:31 |
-| Durée | 46.6 h |
-| Tours | 21 |
-| Messages | 386 |
-| Appels d'outils | 433 |
+| Durée | 46.9 h |
+| Tours | 22 |
+| Messages | 392 |
+| Appels d'outils | 436 |
 | Fichiers touchés | 26 |
-| Commandes | 343 |
-| Sous-agents | 0 |
+| Commandes | 344 |
+| Sous-agents | 1 |
 | Commits | 9 |
 | Compactages de contexte | 1 |
 
@@ -60,6 +60,8 @@
 **Tour 20** — on doit toujours utiliser 4.1 enlève toute les configurations qui mènent à l'ancienne version. Elle est beaucoup plus chère et à l'interne est redirrigé vers 4.1 Flash sans changement de tarif!.
 
 **Tour 21** — arrête le service locale llama
+
+**Tour 22** — bien. Maintenant démarre un sous-agent pour étudier comment s'inspirer de https://thinkingmachines.ai/news/inkling-2-mini/ dans drave
 
 ## 2. Déroulé, étape par étape
 
@@ -1120,7 +1122,74 @@ Elle est très active : elle a ajouté **2 JSON/fiches** (compteurs 1 166 → **
 
 **Synthèse produite :**
 
-⏵ Serveur llama arrêté. Je vérifie quel processus occupe encore le GPU0.
+⏵ Le serveur llama est arrêté ; le GPU0 est occupé par un run Drave de l'autre session
+
+**Le serveur llama local est arrêté.**
+
+- `serve.sh stop` → **« serveur local arrêté (port 8000) »** ;
+- plus aucun processus `llama-server` ;
+- **port 8000 libre**, `/health` ne répond plus ;
+- le log se termine par `cleaning up before exit...`.
+
+\## Le GPU
+
+| GPU | mémoire | utilisation | processus |
+|---|---:|---:|---|
+| 0 | **5 168 MiB** | **99 %** | `tools/bench_listes.py` (PID 2091773, **run Drave de l'autre session**, 26 min) |
+| 1 | **4 MiB** | 0 % | libre |
+
+Le GPU0 n'est **pas** occupé par llama : c'est le banc `listes` de la session concurrente (Drave, prioritaire ; le garde-fou le laisse). Je ne l'ai pas touché — dis-moi si tu veux aussi l'arrêter.
+
+Le garde-fou `hauru-gpu-guard.timer` est **actif** ; plus aucun serveur d'inférence local.
+
+\## Ce qui en dépend
+
+Tombent avec le serveur : le **gateway Copilot local** (`qwen3-30b-a3b`), **Continue local**, `dsh local` et le profil Windows `local-win`. Le **DeepSeek 4.1** (`deepseek-flash`, API) reste disponible.
+
+Pour le relancer :
+
+```bash
+\# local seulement
+tools/agent-local/serve.sh qwen3
+
+\# LAN (Copilot Windows)
+HOST=0.0.0.0 HAURU_LOCAL_KEY=hauru-local tools/agent-local/serve.sh qwen3
+```
+
+`serve.sh stop` reste le geste de **préemption** avant un run lourd ; le garde-fou ne laisse que le serveur désigné.
+
+### Tour 22 — bien. Maintenant démarre un sous-agent pour étudier comment s'inspirer de https://thinkingmachines.ai/news/inkling-2-min … [13 caractères tronqués]
+
+*3 appels d'outils.* Actions notables :
+
+- web_fetch
+- bash — Fetch and extract Inkling article text
+- sous-agent — Étude Inkling 2 Mini → Drave
+
+**Synthèse produite :**
+
+⏵ Sous-agent lancé : `b241c85d-2496-429c-b70e-fb63308fca7c` (en arrière-plan)
+
+Le sous-agent étudie l'article et rendra **`reports/rapport-inkling-2-mini.md`** (≤ 250 lignes) + un diff + les 3 expériences proposées avec leur contrôle négatif. Il ne touche ni à `en-cours`, ni à `roadmap`, ni à `AGENTS` ; je relirai et committerai ensuite.
+
+\## Ce que dit l'article (pour cadrer la lecture)
+
+**Inkling 2 Mini** (Thinking Machines Lab, 20/11/2026) : un modèle **open-weights assez petit pour un laptop**, mais surtout un **transformer bouclé** — il exécute ses **couches médianes trois fois par jeton**. Résultat : plus de raisonnement par jeton, moins de jetons, et un modèle **MoE 26,4 B total / 3,4 B actifs** (5,4 B d'activations de poids par jeton, comptabilité des boucles). Il mène les open-weights < 100 B sur **DeepSWE v1.1 (48,2 %)** et **Vals Index v2.2 (46,5 %)**. Il est entraîné/déployé en **NVFP4**, avec **pruning and healing**.
+
+Le point le plus intéressant pour Drave est la **monitorabilité** : l'horizon sans chaîne de pensée passe de **16 s à 37 s** avec 3 boucles, le raisonnement sériel s'améliore jusqu'à **10 boucles** (2× l'entraînement), le CoT **raccourcit mais reste lisible**, et la sabotage agentique ne monte pas. Autrement dit : **le raisonnement se fait dans les boucles, pas dans les tokens** — donc là où on peut l'observer, le rejouer, le borner.
+
+\## Ce que le sous-agent va tester comme pistes
+
+- **A/N — boucle et compute adaptatif** : réutiliser les blocs médians dans le moteur natif, avec le **nombre de boucles comme budget** (qualité vs jetons vs latence vs VRAM) ; contrôle : le même modèle sans boucle.
+- **A5/A6 — quantification et élagage** : le NVFP4 (la RTX 5000 Turing n'a pas le NVFP4 natif — le MXFP4/Q4 et les listes/Huffman sont nos pistes), le pruning + healing, les hubs.
+- **B/R — monitorabilité et rejeu** : les états des boucles comme **faits/événements** observables (le bus, le RSN, le rejeu), l'interprétabilité mécaniste ; contrôle : la CoT et l'horizon sans CoT.
+- **N/B13 — le petit modèle agentique** : le 26,4 B/3,4 B face au 30B-A3B local ; le DeepSWE comme banc agentique du harnais DSH.
+- **Professeur** : le Tinker (fine-tuning API) comme inspiration pour la distillation/LoRA du local.
+
+\## Le temps et le coût
+
+Il est **19 h 08** : on est encore en **remisée** jusqu'à **19 h 30**. Le sous-agent tourne sur l'**API** (`deepseek-flash`) puisque le serveur llama local est **arrêté** ; c'est une tâche « penser/écrire », mais si el
+… [429 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -1154,6 +1223,10 @@ Elle est très active : elle a ajouté **2 JSON/fiches** (compteurs 1 166 → **
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-agent-local-windows.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/plan.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-deepseek-v41.md` | 1 | 0 |
+
+### Sous-agents lancés
+
+- tour 22 — Étude Inkling 2 Mini → Drave
 
 ### Commandes exécutées (échantillon)
 
@@ -1197,7 +1270,7 @@ Elle est très active : elle a ajouté **2 JSON/fiches** (compteurs 1 166 → **
 - **T1** Inspect en-cours format without long session
 - **T1** Read results protocol
 - **T1** Read continuity intro and filing rules
-- … et 303 autres
+- … et 304 autres
 
 ## 4. Mesures et résultats marquants
 

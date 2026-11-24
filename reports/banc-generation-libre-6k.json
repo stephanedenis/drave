@@ -1,0 +1,759 @@
+{
+ "modele": "work/listes/pt-natif/libre-d0.1-g1.pt",
+ "aleatoire": false,
+ "n": 64,
+ "vocabulaire": 50000,
+ "reglages": {
+  "greedy": {
+   "mots_valides": 0.9819,
+   "distinct_2": 0.6919,
+   "repetition": 4,
+   "echo": 0.1006,
+   "octets": 1280,
+   "secondes": 18.22,
+   "octets_s": 70.2,
+   "echantillons": [
+    {
+     "mots": 17,
+     "mots_valides": 0.9412,
+     "distinct_2": 0.875,
+     "repetition": 2,
+     "echo": 0.16666666666666666,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays de langue de la première fois par le contraint de la première",
+     "octets": 64
+    },
+    {
+     "mots": 16,
+     "mots_valides": 1.0,
+     "distinct_2": 0.9333,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, le premier a été découvert de la première commune de la pr",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 0.9286,
+     "distinct_2": 0.7692,
+     "repetition": 2,
+     "echo": 0.1,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois de construction de la première fois de la première constructi",
+     "octets": 64
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 17,
+     "mots_valides": 0.9412,
+     "distinct_2": 0.875,
+     "repetition": 2,
+     "echo": 0.16666666666666666,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays de langue de la première fois par le contraint de la première",
+     "octets": 64
+    },
+    {
+     "mots": 16,
+     "mots_valides": 1.0,
+     "distinct_2": 0.9333,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, le premier a été découvert de la première commune de la pr",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 0.9286,
+     "distinct_2": 0.7692,
+     "repetition": 2,
+     "echo": 0.1,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois de construction de la première fois de la première constructi",
+     "octets": 64
+    },
+    {
+     "mots": 13,
+     "mots_valides": 1.0,
+     "distinct_2": 0.8333,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Le chat",
+     "texte": "Le chat est une commune française de la première fois de la première",
+     "octets": 64
+    },
+    {
+     "mots": 13,
+     "mots_valides": 1.0,
+     "distinct_2": 0.75,
+     "repetition": 2,
+     "echo": 0.18181818181818182,
+     "prompt": "La mer",
+     "texte": "La mer de la première fois de la première fois le premier processus ",
+     "octets": 64
+    },
+    {
+     "mots": 11,
+     "mots_valides": 1.0,
+     "distinct_2": 0.7,
+     "repetition": 3,
+     "echo": 0.125,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent les premières premières premières premières premières de l",
+     "octets": 64
+    },
+    {
+     "mots": 16,
+     "mots_valides": 1.0,
+     "distinct_2": 0.6,
+     "repetition": 3,
+     "echo": 0.0,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de la première fois de la première fois de la première commu",
+     "octets": 64
+    },
+    {
+     "mots": 12,
+     "mots_valides": 1.0,
+     "distinct_2": 0.9091,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Paris est",
+     "texte": "Paris est une commune française française de la République de la Commu",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 0.9286,
+     "distinct_2": 0.6154,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme politique de la première fois de la première fois de la premi",
+     "octets": 64
+    },
+    {
+     "mots": 13,
+     "mots_valides": 0.9231,
+     "distinct_2": 0.75,
+     "repetition": 2,
+     "echo": 0.2727272727272727,
+     "prompt": "La musique",
+     "texte": "La musique de la première fois de la première constitution de la premiè",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 1.0,
+     "distinct_2": 0.4615,
+     "repetition": 3,
+     "echo": 0.0,
+     "prompt": "Le livre",
+     "texte": "Le livre de la première fois de la première fois de la première fois ",
+     "octets": 64
+    },
+    {
+     "mots": 17,
+     "mots_valides": 1.0,
+     "distinct_2": 0.375,
+     "repetition": 4,
+     "echo": 0.3333333333333333,
+     "prompt": "La guerre",
+     "texte": "La guerre de la commune de la commune de la commune de la commune de la c",
+     "octets": 64
+    },
+    {
+     "mots": 12,
+     "mots_valides": 0.9167,
+     "distinct_2": 0.7273,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie de la première constitution de la première fois de la premiè",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 1.0,
+     "distinct_2": 0.4615,
+     "repetition": 3,
+     "echo": 0.0,
+     "prompt": "Le sport",
+     "texte": "Le sport de la première fois de la première fois de la première fois ",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 1.0,
+     "distinct_2": 0.6923,
+     "repetition": 3,
+     "echo": 0.25,
+     "prompt": "La science",
+     "texte": "La science de la première commune de la première fois de la première co",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 1.0,
+     "distinct_2": 0.9231,
+     "repetition": 1,
+     "echo": 0.16666666666666666,
+     "prompt": "La ville",
+     "texte": "La ville de la première fois était proposée par le contraire de la pr",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 1.0,
+     "distinct_2": 0.4615,
+     "repetition": 3,
+     "echo": 0.0,
+     "prompt": "Le temps",
+     "texte": "Le temps de la première fois de la première fois de la première fois ",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 1.0,
+     "distinct_2": 0.6923,
+     "repetition": 3,
+     "echo": 0.25,
+     "prompt": "La vie",
+     "texte": "La vie de la première fois de la première commune de la première fo",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 1.0,
+     "distinct_2": 0.4615,
+     "repetition": 3,
+     "echo": 0.0,
+     "prompt": "Le monde",
+     "texte": "Le monde de la première fois de la première fois de la première fois ",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 1.0,
+     "distinct_2": 0.8462,
+     "repetition": 2,
+     "echo": 0.16666666666666666,
+     "prompt": "La question",
+     "texte": "La question de la première commune de la première fois le premier pour le",
+     "octets": 64
+    }
+   ]
+  },
+  "top40_0.8": {
+   "mots_valides": 0.8301,
+   "distinct_2": 0.9928,
+   "repetition": 1,
+   "echo": 0.0392,
+   "octets": 1280,
+   "secondes": 18.59,
+   "octets_s": 68.9,
+   "echantillons": [
+    {
+     "mots": 14,
+     "mots_valides": 0.7857,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.2,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysan à la configuration de Driagle est précisément le campagnem",
+     "octets": 64
+    },
+    {
+     "mots": 16,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, où il est revenu obtenu par le cinq ans, des mots construites",
+     "octets": 64
+    },
+    {
+     "mots": 12,
+     "mots_valides": 0.9167,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois nouvelle récompense différents et s'alliée ancienne par deux",
+     "octets": 64
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 14,
+     "mots_valides": 0.7857,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.2,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysan à la configuration de Driagle est précisément le campagnem",
+     "octets": 64
+    },
+    {
+     "mots": 16,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, où il est revenu obtenu par le cinq ans, des mots construites",
+     "octets": 64
+    },
+    {
+     "mots": 12,
+     "mots_valides": 0.9167,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois nouvelle récompense différents et s'alliée ancienne par deux",
+     "octets": 64
+    },
+    {
+     "mots": 11,
+     "mots_valides": 0.7273,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le chat",
+     "texte": "Le chatuanisme est la Perron, aux tlans ordres par les organisations : ",
+     "octets": 64
+    },
+    {
+     "mots": 9,
+     "mots_valides": 0.7778,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La mer",
+     "texte": "La mer d'État de Karlentre-Yveline est le  à Saragrir-en-Claude-For�",
+     "octets": 64
+    },
+    {
+     "mots": 13,
+     "mots_valides": 0.9231,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.1,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent les constructions représentes assez écrites en ligne qui a au",
+     "octets": 64
+    },
+    {
+     "mots": 16,
+     "mots_valides": 0.9375,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.08333333333333333,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé mais un programme nommé le  à la valeur finérale de la mort ",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 0.9286,
+     "distinct_2": 0.9231,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Paris est",
+     "texte": "Paris est arrondisé en 1935 par le département de la Commission de la R",
+     "octets": 64
+    },
+    {
+     "mots": 11,
+     "mots_valides": 0.7273,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme médicin au nord d'Orient Mezarefaun, au sud proche application",
+     "octets": 64
+    },
+    {
+     "mots": 13,
+     "mots_valides": 0.9231,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.09090909090909091,
+     "prompt": "La musique",
+     "texte": "La musique de l'ensemble de la fille des échisses en travaillant au sein ",
+     "octets": 64
+    },
+    {
+     "mots": 12,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le livre",
+     "texte": "Le livre après celle-ci en 1983. La diffusion de l'océan des entrepris",
+     "octets": 64
+    },
+    {
+     "mots": 16,
+     "mots_valides": 0.875,
+     "distinct_2": 0.9333,
+     "repetition": 1,
+     "echo": 0.14285714285714285,
+     "prompt": "La guerre",
+     "texte": "La guerre de la préesse du Vénage et de l'origine par des parcs de la L",
+     "octets": 64
+    },
+    {
+     "mots": 11,
+     "mots_valides": 0.7273,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie française, comme descrit satrallin envoyé par le défilm de l",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 0.9286,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le sport",
+     "texte": "Le sport et parc de mesure ou de la couronne Cavennida. Notes et référ",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 0.7143,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.08333333333333333,
+     "prompt": "La science",
+     "texte": "La science des Henri Val-là la mort de l’artiller de Québec, en mort l",
+     "octets": 64
+    },
+    {
+     "mots": 13,
+     "mots_valides": 0.8462,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La ville",
+     "texte": "La ville Guillaume prend un nom de Danemey, qui est imposé,  fait parti",
+     "octets": 64
+    },
+    {
+     "mots": 12,
+     "mots_valides": 0.8333,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le temps",
+     "texte": "Le temps de journal) du pape les fils de Hugues-la-Coffi législatura (l",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 0.7857,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.08333333333333333,
+     "prompt": "La vie",
+     "texte": "La vie de Louxum, a pourvut du réseau et de la Jeune aucune (1770-172",
+     "octets": 64
+    },
+    {
+     "mots": 9,
+     "mots_valides": 0.4444,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le monde",
+     "texte": "Le monde vignette|La commune successifique : Ardèle Maximus à l'entend",
+     "octets": 64
+    },
+    {
+     "mots": 10,
+     "mots_valides": 0.8,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La question",
+     "texte": "La question quanduite en 1800 de l'administration du département spéciali",
+     "octets": 64
+    }
+   ]
+  },
+  "top20_0.5": {
+   "mots_valides": 0.9331,
+   "distinct_2": 0.9121,
+   "repetition": 4,
+   "echo": 0.0993,
+   "octets": 1280,
+   "secondes": 17.3,
+   "octets_s": 74.0,
+   "echantillons": [
+    {
+     "mots": 17,
+     "mots_valides": 0.8824,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.08333333333333333,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays de capitaines de ses préfets de l'épage et de l'école de la ",
+     "octets": 64
+    },
+    {
+     "mots": 16,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.07692307692307693,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, le conflit de l'armée de l'année 2019 et les produits de la ",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 1.0,
+     "distinct_2": 0.9231,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois appelée de la première processeur du changement de la commune",
+     "octets": 64
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 17,
+     "mots_valides": 0.8824,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.08333333333333333,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays de capitaines de ses préfets de l'épage et de l'école de la ",
+     "octets": 64
+    },
+    {
+     "mots": 16,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.07692307692307693,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, le conflit de l'armée de l'année 2019 et les produits de la ",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 1.0,
+     "distinct_2": 0.9231,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois appelée de la première processeur du changement de la commune",
+     "octets": 64
+    },
+    {
+     "mots": 13,
+     "mots_valides": 0.9231,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.09090909090909091,
+     "prompt": "Le chat",
+     "texte": "Le chat au nord-est de Saint-Jaseph (1864), il s'est parfois en plus le",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 0.9286,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La mer",
+     "texte": "La mer de sa presse présente dans l'armée de l'air au nom de l'armé",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 0.9286,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent et personnages sont prises mais par l'Inde de la Première Anti",
+     "octets": 64
+    },
+    {
+     "mots": 15,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.09090909090909091,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé en 1973 par le terme de l'arrondissement des deux mécanismes d",
+     "octets": 64
+    },
+    {
+     "mots": 15,
+     "mots_valides": 1.0,
+     "distinct_2": 0.8571,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Paris est",
+     "texte": "Paris est religieux de la ville de la commune et de la région des plante",
+     "octets": 64
+    },
+    {
+     "mots": 13,
+     "mots_valides": 0.7692,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme polysique située à la fois la monophysiologie et pour la vill",
+     "octets": 64
+    },
+    {
+     "mots": 17,
+     "mots_valides": 1.0,
+     "distinct_2": 0.375,
+     "repetition": 4,
+     "echo": 0.5333333333333333,
+     "prompt": "La musique",
+     "texte": "La musique de la musique de la musique de la musique de la famille de la s",
+     "octets": 64
+    },
+    {
+     "mots": 13,
+     "mots_valides": 0.7692,
+     "distinct_2": 0.8333,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Le livre",
+     "texte": "Le livre de Conseiller ou encore de Tristoria de Tristoria de France de ",
+     "octets": 64
+    },
+    {
+     "mots": 16,
+     "mots_valides": 1.0,
+     "distinct_2": 0.9333,
+     "repetition": 1,
+     "echo": 0.21428571428571427,
+     "prompt": "La guerre",
+     "texte": "La guerre mondiale de la plus sur les années 1990, à la base de la comm",
+     "octets": 64
+    },
+    {
+     "mots": 12,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.09090909090909091,
+     "prompt": "L'économie",
+     "texte": "L'économie est respectivement de l'économie et du comité de la commune a",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 0.7857,
+     "distinct_2": 0.8462,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Le sport",
+     "texte": "Le sport de la famille de la famille des Châlanda en 1990. L'annale rel",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 0.9286,
+     "distinct_2": 0.9231,
+     "repetition": 1,
+     "echo": 0.16666666666666666,
+     "prompt": "La science",
+     "texte": "La science du rôle de la capitale du sciencerier (au nord de la commune),",
+     "octets": 64
+    },
+    {
+     "mots": 11,
+     "mots_valides": 0.9091,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.1111111111111111,
+     "prompt": "La ville",
+     "texte": "La ville de Saint-Paul-de-Val-de-Calaine, située dans le comte de La Be",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le temps",
+     "texte": "Le temps de son premier lieu à la fonction de la création de l'artiste",
+     "octets": 64
+    },
+    {
+     "mots": 11,
+     "mots_valides": 0.9091,
+     "distinct_2": 0.8,
+     "repetition": 2,
+     "echo": 0.1111111111111111,
+     "prompt": "La vie",
+     "texte": "La vie de la commune de l'élection de l'élection de l’Angleterre, ",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 0.9286,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.08333333333333333,
+     "prompt": "Le monde",
+     "texte": "Le monde est le capacité en analyse de l'analyse de Charles étant la c",
+     "octets": 64
+    },
+    {
+     "mots": 17,
+     "mots_valides": 1.0,
+     "distinct_2": 0.75,
+     "repetition": 1,
+     "echo": 0.3333333333333333,
+     "prompt": "La question",
+     "texte": "La question de la famille de la commune de la fibre de la tendance de la te",
+     "octets": 64
+    }
+   ]
+  }
+ },
+ "prompts": [
+  "La France est un pays",
+  "Dans les années 1950",
+  "Il était une fois",
+  "Le chat",
+  "La mer",
+  "Les enfants jouent",
+  "Le gouvernement a décidé",
+  "Paris est",
+  "Un homme",
+  "La musique",
+  "Le livre",
+  "La guerre",
+  "L'économie",
+  "Le sport",
+  "La science",
+  "La ville",
+  "Le temps",
+  "La vie",
+  "Le monde",
+  "La question"
+ ]
+}

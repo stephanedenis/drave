@@ -102,6 +102,12 @@ mesure pas le corpus). Et **la perte de sortie est plus petite que la perte d'en
 point de mots valides en greedy (−3,0 en top-20) pour +10,8 % de bpb. Le bpb est un juge plus
 sévère que la lecture ; la répétition, elle, monte d'un cran (3 → 4) en greedy.
 
+**À 6 000 pas, l'écart de sortie s'inverse même** : dense **0,982** de mots valides, `hubs`
+**0,994** (répétition 4 dans les deux cas), alors que le bpb reste à +0,27 pour le creux. Sur
+20 prompts et 64 octets, c'est du bruit d'échantillonnage autant qu'un effet — mais cela suffit
+à dire que **le bpb n'est pas un verdict de lecture**, et qu'il faut le banc de génération pour
+trancher.
+
 ## 2 quater. 6 000 pas : l'écart ne se referme pas
 
 Question ouverte du § 2 : le modèle creux rattrape-t-il avec plus de pas ? **Non.**

@@ -8530,3 +8530,176 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add drave-core/src/liste_h.rs drave-core/src/native.rs drave-core/src/main.rs tools/porte-drvm-listes.sh tools/bench_listes.py reports/rapport-drvm-listes.md reports/rapport-campagne-w2048.md reports/listes-diag-routage.json repo … [481 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-434]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-434", "timeout_ms": 120000, "wait": true}`
+
+  ```
+create mode 100644 reports/listes-diag-lr-3e-3.json
+ create mode 100644 reports/listes-diag-routage.json
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/bench_listes.py\"); s=p.read_text()\ns=s.replace('''    cfg = modele.cfg\n    W = cfg.n_experts * cfg.expert_hidden\n    k = max(1, int(round(densite * W)))\n    h = max(0, in … [3210 caractères tronqués]`
+
+  ```
+ok
+ok
+  train 64000000 o · val 2000000 o · pin fae5bb7389c6c0a93d3d4400886d7912fe4afdb1788fe2df34eb1b3d01acb52f · cuda
+  uniforme_entree d=0.1 graine=1
+    pas     1 · bpb 7.8036 · 0 s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && setsid nohup bash -c '\nset -e\nPY=~/gpu-env/bin/python\n$PY tools/banc_generation.py --modele work/listes/pt-natif/libre-d0.1-g1.pt --n 64 --device cpu --sortie reports/banc-generation-libre-6k.json\n$PY tools/banc_generation.py --m … [503 caractères tronqués]`
+
+  ```
+--- 34M ---
+courses : 1/3 · en cours : uniforme d=0.1 graine=1 · 2500 pas (bpb 2.2264)
+durée moyenne : 1779 s · reste ≈ 59 min
+processus : vivant (4)
+--- localisation ---
+courses : 0/2 · en cours : uniforme_entree d=0.1 graine=1 · 1250 pas (bpb 3.5728)
+processus : vivant (4)
+mar 24 nov 2026 08:11:13 EST
+  ```
+
+- **bash** `{"command": "sleep 420; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; echo \"--- localisation ---\"; bash tools/suivi_campagne.sh work/listes/diag-localisation.log 2; grep -E \"^    bpb [0-9]\" work/listes/diag-localisation.log; echo \"--- génération ---\"; grep -E \"greedy|écrit\" wor … [207 caractères tronqués]`
+
+  ```
+mar 24 nov 2026 08:18:46 EST
+--- localisation ---
+courses : 0/2 · en cours : uniforme_entree d=0.1 graine=1 · 2500 pas (bpb 3.5481)
+processus : vivant (2)
+  ❌ erreur(s) dans le journal :
+8:Traceback (most recent call last):
+--- génération ---
+écrit : reports/banc-generation-libre-6k.json
+greedy       mots_valides=0.982 distinct_2=0.692 repetition=4 echo=0.10 octets/s=70.2
+écrit : reports/banc-generation-hubs-6k.json
+greedy       mots_valides=0.994 distinct_2=0.600 repetition=4 echo=0.13 octets/s=79.9
+--- 34M ---
+courses : 2/3 · en cours : hubs d=0.1 graine=1 · 1250 pas (bpb 2.4740)
+durée moyenne : 1116 s · reste ≈ 18 min
+processus : vivant (2)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E \"^    bpb [0-9]\" work/listes/capacite-34m.log; echo \"--- traceback localisation ---\"; sed -n 1,20p work/listes/diag-localisation.log", "description": "Lire les résultats 34M et le traceback"}`
+
+  ```
+bpb 2.0924 · hubs 0 · hub_bitmap 4096.0 · huffman 4887.6 bits/liste
+    bpb 2.2207 · hubs 0 · hub_bitmap 4096.0 · huffman 4919.5 bits/liste
+--- traceback localisation ---
+  train 64000000 o · val 2000000 o · pin fae5bb7389c6c0a93d3d4400886d7912fe4afdb1788fe2df34eb1b3d01acb52f · cuda
+  uniforme_entree d=0.1 graine=1
+    pas     1 · bpb 7.8036 · 0 s
+    pas   625 · bpb 3.5971 · 21 s
+    pas  1250 · bpb 3.5728 · 42 s
+    pas  1875 · bpb 3.5471 · 62 s
+    pas  2500 · bpb 3.5481 · 83 s
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bench_listes.py", line 436, in <module>
+    main()
+    ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bench_listes.py", line 394, in main
+    r = une_course(variante, densite, graine, train, val, a)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bench_listes.py", line 335, in une_course
+    codecs = mesurer_codecs(modele, variante, densite)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bench_listes.py", line 285, in mesurer_codecs
+    "efferent": resume_multi(fam["efferent"], W, g_eff),
+                ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/st
+… [152 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 20,40p work/listes/diag-localisation.log", "description": "Voir la fin du traceback"}`
+
+  ```
+r = resume(g, N, seuil_hub=seuil_hub, bloc=bloc, groupe=G)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/codec_listes.py", line 490, in resume
+    "hub_huffman": cout_hub(L, N, "huffman", seuil_hub),
+                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/codec_listes.py", line 434, in cout_hub
+    total = cout_huffman_abs(tail, Nq, M)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/codec_listes.py", line 336, in cout_huffman_abs
+    code = CodeHuffman.depuis_frequences(marginale(listes, N))
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/codec_listes.py", line 125, in depuis_frequences
+    raise ValueError("fréquences : vecteur 1-D non vide attendu")
+ValueError: fréquences : vecteur 1-D non vide attendu
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/codec_listes.py\"); s=p.read_text()\ns=s.replace('''    Nq = int(reste.sum())\n    if code_queue == \"bitmap\":''',\n'''    Nq = int(reste.sum())\n    if Nq == 0:\n        # T … [1679 caractères tronqués]`
+
+  ```
+ok
+    plancher_10_3                              6.9069
+  ✅ porte-codec-listes : verte
+  uniforme_entree d=0.1 graine=1
+    pas     1 · bpb 7.8036 · 0 s
+  ```
+
+- **bash** `{"command": "sleep 400; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; echo \"--- localisation ---\"; bash tools/suivi_campagne.sh work/listes/diag-localisation.log 2; grep -E \"^    bpb [0-9]\" work/listes/diag-localisation.log; echo \"--- 34M ---\"; bash tools/suivi_campagne.sh work/l … [152 caractères tronqués]`
+
+  ```
+mar 24 nov 2026 08:28:12 EST
+--- localisation ---
+courses : 2/2 · en cours : uniforme_sortie d=0.1 graine=1 · 2500 pas (bpb 3.5481)
+processus : AUCUN
+  ✅ campagne terminée (2/2)
+    bpb 3.5779 · hubs 16384 · hub_bitmap 156.4 · huffman 22528.0 bits/liste
+    bpb 3.5779 · hubs 16384 · hub_bitmap 156.4 · huffman 22528.0 bits/liste
+--- 34M ---
+courses : 3/3 · en cours : hubs d=0.1 graine=1 · 2500 pas (bpb 2.2465)
+processus : AUCUN
+  ✅ campagne terminée (3/3)
+    bpb 2.0924 · hubs 0 · hub_bitmap 4096.0 · huffman 4887.6 bits/liste
+    bpb 2.2207 · hubs 0 · hub_bitmap 4096.0 · huffman 4919.5 bits/liste
+    bpb 2.2304 · hubs 2460 · hub_bitmap 3895.3 · huffman 4440.8 bits/liste
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n 'if variante in (\"uniforme\", \"hubs\", \"hubs_zipf\")' tools/bench_listes.py && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/bench_listes.py\"); s=p.read_text()\ns=s.replace('if variante in (\"uniforme\", \"hub … [865 caractères tronqués]`
+
+  ```
+319:    if variante in ("uniforme", "hubs", "hubs_zipf"):
+ok
+118:    cibles = {"uniforme_entree": {"gate", "up"}, "uniforme_sortie": {"down"}}.get(
+319:    if variante in ("uniforme", "hubs", "hubs_zipf", "uniforme_entree", "uniforme_sortie"):
+323:        cibles = {"uniforme_entree": ("gate", "up"), "uniforme_sortie": ("down",)}.get(
+  uniforme_entree d=0.1 graine=1
+    pas     1 · bpb 7.8128 · 0 s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-campagne-w2048.md\"); s=p.read_text()\ns=s.replace(\"| 11,30 M (W = 2 304) | 2,1137 | 2,3963 | 2,3409 | **+0,283** |\",\n\"\"\"| 11,30 M (W = 2 304) | 2,1137 | 2,396 … [2082 caractères tronqués]`
+
+  ```
+ok
+     · compteurs : en-cours.md dit 1177 JSON, le disque en a 1181
+courses : 0/2 · en cours : uniforme_entree d=0.1 graine=1 · 2500 pas (bpb 2.7071)
+processus : vivant (2)
+  ```
+
+- **bash** `{"command": "sleep 260; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; bash tools/suivi_campagne.sh work/listes/diag-localisation2.log 2; grep -E \"^    bpb [0-9]\" work/listes/diag-localisation2.log", "description": "Collecter la localisation", "timeoutMs": 320000}`
+
+  ```
+mar 24 nov 2026 08:35:58 EST
+courses : 2/2 · en cours : uniforme_sortie d=0.1 graine=1 · 2500 pas (bpb 2.7342)
+processus : AUCUN
+  ✅ campagne terminée (2/2)
+    bpb 2.7726 · hubs 8192 · hub_bitmap 1443.6 · huffman 9007.1 bits/liste
+    bpb 2.8002 · hubs 8192 · hub_bitmap 760.9 · huffman 15767.6 bits/liste
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && setsid nohup env CUDA_VISIBLE_DEVICES=1 ~/gpu-env/bin/python tools/bench_listes.py \\\n  --variantes libre uniforme --densites 0.10 --graines 1 \\\n  --pas 2500 --seq 256 --lot 32 --lr 5e-4 --dim 96 --blocs 4 --experts 4 --expert-hid … [739 caractères tronqués]`
+
+  ```
+libre d=0.1 graine=1
+    pas     1 · bpb 7.9335 · 0 s
+ok
+greedy       mots_valides=0.982 distinct_2=0.692 repetition=4 echo=0.10 octets/s=70.2
+greedy       mots_valides=0.994 distinct_2=0.600 repetition=4 echo=0.13 octets/s=79.9
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-campagne-w2048.md\"); s=p.read_text()\ns=s.replace(\"## 7. Prochaine action\",\n\"\"\"## 6 bis. La localisation : c'est l'ENTRÉE du FFN qui porte l'effet (et masquer … [1680 caractères tronqués]`

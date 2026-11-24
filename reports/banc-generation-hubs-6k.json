@@ -1,0 +1,759 @@
+{
+ "modele": "work/listes/pt-natif/hubs-d0.1-g1.pt",
+ "aleatoire": false,
+ "n": 64,
+ "vocabulaire": 50000,
+ "reglages": {
+  "greedy": {
+   "mots_valides": 0.9942,
+   "distinct_2": 0.5995,
+   "repetition": 4,
+   "echo": 0.1277,
+   "octets": 1280,
+   "secondes": 16.02,
+   "octets_s": 79.9,
+   "echantillons": [
+    {
+     "mots": 20,
+     "mots_valides": 0.95,
+     "distinct_2": 0.5789,
+     "repetition": 3,
+     "echo": 0.3333333333333333,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays de la commune de la commune de la commune de la propre de la pr",
+     "octets": 64
+    },
+    {
+     "mots": 18,
+     "mots_valides": 1.0,
+     "distinct_2": 0.8824,
+     "repetition": 1,
+     "echo": 0.07142857142857142,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950 et les premiers de la commune de la première de la propre de l",
+     "octets": 64
+    },
+    {
+     "mots": 19,
+     "mots_valides": 1.0,
+     "distinct_2": 0.4444,
+     "repetition": 4,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois de la commune de la commune de la commune de la commune de la p",
+     "octets": 64
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 20,
+     "mots_valides": 0.95,
+     "distinct_2": 0.5789,
+     "repetition": 3,
+     "echo": 0.3333333333333333,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays de la commune de la commune de la commune de la propre de la pr",
+     "octets": 64
+    },
+    {
+     "mots": 18,
+     "mots_valides": 1.0,
+     "distinct_2": 0.8824,
+     "repetition": 1,
+     "echo": 0.07142857142857142,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950 et les premiers de la commune de la première de la propre de l",
+     "octets": 64
+    },
+    {
+     "mots": 19,
+     "mots_valides": 1.0,
+     "distinct_2": 0.4444,
+     "repetition": 4,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois de la commune de la commune de la commune de la commune de la p",
+     "octets": 64
+    },
+    {
+     "mots": 16,
+     "mots_valides": 1.0,
+     "distinct_2": 0.3333,
+     "repetition": 4,
+     "echo": 0.0,
+     "prompt": "Le chat",
+     "texte": "Le chats de la commune de la commune de la commune de la commune de la ",
+     "octets": 64
+    },
+    {
+     "mots": 16,
+     "mots_valides": 1.0,
+     "distinct_2": 0.7333,
+     "repetition": 2,
+     "echo": 0.2857142857142857,
+     "prompt": "La mer",
+     "texte": "La mer de la propre de la commune de la première par le propre de la ",
+     "octets": 64
+    },
+    {
+     "mots": 16,
+     "mots_valides": 1.0,
+     "distinct_2": 0.8667,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent de la commune de la première propriété par le propre de la p",
+     "octets": 64
+    },
+    {
+     "mots": 17,
+     "mots_valides": 1.0,
+     "distinct_2": 0.75,
+     "repetition": 2,
+     "echo": 0.07692307692307693,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé par le propre de la première propose de la propre de la propre",
+     "octets": 64
+    },
+    {
+     "mots": 16,
+     "mots_valides": 1.0,
+     "distinct_2": 0.8,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Paris est",
+     "texte": "Paris est un propre de la commune de la première par le propre de la pro",
+     "octets": 64
+    },
+    {
+     "mots": 17,
+     "mots_valides": 1.0,
+     "distinct_2": 0.375,
+     "repetition": 4,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme de la commune de la commune de la commune de la commune de la p",
+     "octets": 64
+    },
+    {
+     "mots": 16,
+     "mots_valides": 1.0,
+     "distinct_2": 0.6,
+     "repetition": 2,
+     "echo": 0.35714285714285715,
+     "prompt": "La musique",
+     "texte": "La musique de la commune de la propre de la commune de la première de la ",
+     "octets": 64
+    },
+    {
+     "mots": 17,
+     "mots_valides": 1.0,
+     "distinct_2": 0.375,
+     "repetition": 4,
+     "echo": 0.0,
+     "prompt": "Le livre",
+     "texte": "Le livre de la commune de la commune de la commune de la commune de la p",
+     "octets": 64
+    },
+    {
+     "mots": 15,
+     "mots_valides": 0.9333,
+     "distinct_2": 0.8571,
+     "repetition": 1,
+     "echo": 0.23076923076923078,
+     "prompt": "La guerre",
+     "texte": "La guerre de la commune de la première par le premier propre de la propr",
+     "octets": 64
+    },
+    {
+     "mots": 15,
+     "mots_valides": 1.0,
+     "distinct_2": 0.5714,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie de la commune de la première de la commune de la propre de la ",
+     "octets": 64
+    },
+    {
+     "mots": 17,
+     "mots_valides": 1.0,
+     "distinct_2": 0.375,
+     "repetition": 4,
+     "echo": 0.0,
+     "prompt": "Le sport",
+     "texte": "Le sport de la commune de la commune de la commune de la commune de la p",
+     "octets": 64
+    },
+    {
+     "mots": 15,
+     "mots_valides": 1.0,
+     "distinct_2": 0.7143,
+     "repetition": 2,
+     "echo": 0.3076923076923077,
+     "prompt": "La science",
+     "texte": "La science de la première de la commune de la première propose de la pro",
+     "octets": 64
+    },
+    {
+     "mots": 17,
+     "mots_valides": 1.0,
+     "distinct_2": 0.375,
+     "repetition": 4,
+     "echo": 0.3333333333333333,
+     "prompt": "La ville",
+     "texte": "La ville de la commune de la commune de la commune de la commune de la p",
+     "octets": 64
+    },
+    {
+     "mots": 17,
+     "mots_valides": 1.0,
+     "distinct_2": 0.5,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Le temps",
+     "texte": "Le temps de la propre de la propre de la commune de la commune de la pro",
+     "octets": 64
+    },
+    {
+     "mots": 16,
+     "mots_valides": 1.0,
+     "distinct_2": 0.7333,
+     "repetition": 2,
+     "echo": 0.2857142857142857,
+     "prompt": "La vie",
+     "texte": "La vie de la propre de la commune de la première par le propre de la ",
+     "octets": 64
+    },
+    {
+     "mots": 17,
+     "mots_valides": 1.0,
+     "distinct_2": 0.375,
+     "repetition": 4,
+     "echo": 0.0,
+     "prompt": "Le monde",
+     "texte": "Le monde de la commune de la commune de la commune de la commune de la p",
+     "octets": 64
+    },
+    {
+     "mots": 13,
+     "mots_valides": 1.0,
+     "distinct_2": 0.75,
+     "repetition": 2,
+     "echo": 0.2727272727272727,
+     "prompt": "La question",
+     "texte": "La question de la première président de la première propose de la propre",
+     "octets": 64
+    }
+   ]
+  },
+  "top40_0.8": {
+   "mots_valides": 0.8213,
+   "distinct_2": 1.0,
+   "repetition": 1,
+   "echo": 0.0571,
+   "octets": 1280,
+   "secondes": 16.21,
+   "octets_s": 79.0,
+   "echantillons": [
+    {
+     "mots": 17,
+     "mots_valides": 0.7647,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.15384615384615385,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays chaussé en France ou le . Pour les deux frères de la périoda",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 0.7857,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950 d'une partie du manimum républien du président de cet prusque",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 0.8571,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.1,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois qui sur les apprendres espèces d'avec une boulorice Le rapport",
+     "octets": 64
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 17,
+     "mots_valides": 0.7647,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.15384615384615385,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays chaussé en France ou le . Pour les deux frères de la périoda",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 0.7857,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950 d'une partie du manimum républien du président de cet prusque",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 0.8571,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.1,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois qui sur les apprendres espèces d'avec une boulorice Le rapport",
+     "octets": 64
+    },
+    {
+     "mots": 12,
+     "mots_valides": 0.9167,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le chat",
+     "texte": "Le chats de fer interformé dans les images sont résident une internat",
+     "octets": 64
+    },
+    {
+     "mots": 16,
+     "mots_valides": 0.9375,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La mer",
+     "texte": "La mer vigne à l'arc du pays maladie en Escand le cadre de plus de co",
+     "octets": 64
+    },
+    {
+     "mots": 16,
+     "mots_valides": 0.8125,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouents cré en 1991 par le site international, le mais il est un prat",
+     "octets": 64
+    },
+    {
+     "mots": 15,
+     "mots_valides": 0.9333,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé nationale en 1969. Par l'architecture de rennes des femmes ou �",
+     "octets": 64
+    },
+    {
+     "mots": 10,
+     "mots_valides": 0.6,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Paris est",
+     "texte": "Paris est aussi un salir d'Aute-Hermann () cargagné et mesustreindonne �",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 0.8571,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme de la mot de Parti de Rouss d'Autre Seine-LOS (pour la science)",
+     "octets": 64
+    },
+    {
+     "mots": 12,
+     "mots_valides": 0.8333,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.08333333333333333,
+     "prompt": "La musique",
+     "texte": "La musique de la Chapsylpsie « l'Empire » au sein du roval Principal de ",
+     "octets": 64
+    },
+    {
+     "mots": 11,
+     "mots_valides": 0.5455,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le livre",
+     "texte": "Le livre-lui-même thumb|le guille de Martide de la prise des considéra",
+     "octets": 64
+    },
+    {
+     "mots": 15,
+     "mots_valides": 0.7333,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.15384615384615385,
+     "prompt": "La guerre",
+     "texte": "La guerre de  de Horle la Mosée, le Préversion de la même de France of",
+     "octets": 64
+    },
+    {
+     "mots": 10,
+     "mots_valides": 0.7,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie du guerre des seffictions de Saint-Ele-Géographie (Lobie) ou l",
+     "octets": 64
+    },
+    {
+     "mots": 16,
+     "mots_valides": 0.9375,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.14285714285714285,
+     "prompt": "Le sport",
+     "texte": "Le sport et sa troche du champs, dans dans le royal de la Paris. Le sus ",
+     "octets": 64
+    },
+    {
+     "mots": 9,
+     "mots_valides": 0.8889,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.25,
+     "prompt": "La science",
+     "texte": "La science, la commune grande, la fin de Louis-Royoume-Espagne-douz-septen",
+     "octets": 64
+    },
+    {
+     "mots": 12,
+     "mots_valides": 0.9167,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La ville",
+     "texte": "La ville de Winger (notamment métro qui signée et apparaissent plus gr",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 0.8571,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le temps",
+     "texte": "Le temps de Soure, et plus fondées sur les plus capitalisés, de son no",
+     "octets": 64
+    },
+    {
+     "mots": 13,
+     "mots_valides": 0.6923,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.18181818181818182,
+     "prompt": "La vie",
+     "texte": "La vie des autres tous la plection neutrace (au centra de la vinguette",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 0.8571,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.07692307692307693,
+     "prompt": "Le monde",
+     "texte": "Le monde, le déchoue de la biologie de Crassol est une fonction de son ",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La question",
+     "texte": "La question est bordée de Normand son mais une école faire de Voir propos",
+     "octets": 64
+    }
+   ]
+  },
+  "top20_0.5": {
+   "mots_valides": 0.912,
+   "distinct_2": 0.9291,
+   "repetition": 1,
+   "echo": 0.1025,
+   "octets": 1280,
+   "secondes": 16.65,
+   "octets_s": 76.9,
+   "echantillons": [
+    {
+     "mots": 18,
+     "mots_valides": 0.8889,
+     "distinct_2": 0.9412,
+     "repetition": 1,
+     "echo": 0.15384615384615385,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays de terre de la commune de la région du construction et de prod",
+     "octets": 64
+    },
+    {
+     "mots": 16,
+     "mots_valides": 0.9375,
+     "distinct_2": 0.8667,
+     "repetition": 1,
+     "echo": 0.16666666666666666,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950 et les années 1990 de la République de la commune du Solinia ",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 0.8571,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois qui en pour désigner le territoire de l'économique de l'étud",
+     "octets": 64
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 18,
+     "mots_valides": 0.8889,
+     "distinct_2": 0.9412,
+     "repetition": 1,
+     "echo": 0.15384615384615385,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays de terre de la commune de la région du construction et de prod",
+     "octets": 64
+    },
+    {
+     "mots": 16,
+     "mots_valides": 0.9375,
+     "distinct_2": 0.8667,
+     "repetition": 1,
+     "echo": 0.16666666666666666,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950 et les années 1990 de la République de la commune du Solinia ",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 0.8571,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois qui en pour désigner le territoire de l'économique de l'étud",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 0.8571,
+     "distinct_2": 0.9231,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le chat",
+     "texte": "Le chatement de l'Orien de la Manche et de la République pour la commu",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.08333333333333333,
+     "prompt": "La mer",
+     "texte": "La mer est le province de l'ancien de la bourg du programme. Elle est ",
+     "octets": 64
+    },
+    {
+     "mots": 12,
+     "mots_valides": 0.8333,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.1111111111111111,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent pour les noms de découvertes d’accepte de la Chappelle-Monte",
+     "octets": 64
+    },
+    {
+     "mots": 16,
+     "mots_valides": 0.875,
+     "distinct_2": 0.9333,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de la distriction de Thille et de l'année de la Première des ",
+     "octets": 64
+    },
+    {
+     "mots": 17,
+     "mots_valides": 0.9412,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Paris est",
+     "texte": "Paris est le titre de la fonde de l'explore de 1995 à 1998 en 1997 par l",
+     "octets": 64
+    },
+    {
+     "mots": 15,
+     "mots_valides": 1.0,
+     "distinct_2": 0.9286,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme de la commune de la Première de Paris, la découverte et le pr",
+     "octets": 64
+    },
+    {
+     "mots": 17,
+     "mots_valides": 1.0,
+     "distinct_2": 0.75,
+     "repetition": 1,
+     "echo": 0.3333333333333333,
+     "prompt": "La musique",
+     "texte": "La musique de la longueur de la période de la place de la commune de la c",
+     "octets": 64
+    },
+    {
+     "mots": 12,
+     "mots_valides": 0.9167,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.06666666666666667,
+     "prompt": "Le livre",
+     "texte": "Le livre de l'art d'Herron () « le mot » et « propre » de la commune",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 0.9286,
+     "distinct_2": 0.9231,
+     "repetition": 1,
+     "echo": 0.16666666666666666,
+     "prompt": "La guerre",
+     "texte": "La guerre de la dernière de la commune sont trois religieux par le batte",
+     "octets": 64
+    },
+    {
+     "mots": 12,
+     "mots_valides": 0.8333,
+     "distinct_2": 0.9091,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie de la proche de l'équilier s'agit de l'originaire de la série",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 0.8571,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.08333333333333333,
+     "prompt": "Le sport",
+     "texte": "Le sport de restessement de partie de l'origine de la Seine sur le sud-e",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 0.9286,
+     "distinct_2": 0.8462,
+     "repetition": 1,
+     "echo": 0.25,
+     "prompt": "La science",
+     "texte": "La science de l'architectes de Marie et de la commune de Marie, la science",
+     "octets": 64
+    },
+    {
+     "mots": 14,
+     "mots_valides": 0.7857,
+     "distinct_2": 0.8462,
+     "repetition": 1,
+     "echo": 0.25,
+     "prompt": "La ville",
+     "texte": "La ville arrière de la révolphe de la synthétie de la Révention du C",
+     "octets": 64
+    },
+    {
+     "mots": 15,
+     "mots_valides": 0.8667,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le temps",
+     "texte": "Le temps son archite de la nouveau de sa relie de l'origine et de constr",
+     "octets": 64
+    },
+    {
+     "mots": 15,
+     "mots_valides": 1.0,
+     "distinct_2": 0.9286,
+     "repetition": 1,
+     "echo": 0.15384615384615385,
+     "prompt": "La vie",
+     "texte": "La vie de la commune est en 1994 par dénomination et de la source de ",
+     "octets": 64
+    },
+    {
+     "mots": 15,
+     "mots_valides": 0.9333,
+     "distinct_2": 0.9286,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le monde",
+     "texte": "Le monde de l'État de la République de Paris et les débutes de la for",
+     "octets": 64
+    },
+    {
+     "mots": 15,
+     "mots_valides": 1.0,
+     "distinct_2": 0.8571,
+     "repetition": 1,
+     "echo": 0.23076923076923078,
+     "prompt": "La question",
+     "texte": "La question de programme de la musique des élections de la forme de la plu",
+     "octets": 64
+    }
+   ]
+  }
+ },
+ "prompts": [
+  "La France est un pays",
+  "Dans les années 1950",
+  "Il était une fois",
+  "Le chat",
+  "La mer",
+  "Les enfants jouent",
+  "Le gouvernement a décidé",
+  "Paris est",
+  "Un homme",
+  "La musique",
+  "Le livre",
+  "La guerre",
+  "L'économie",
+  "Le sport",
+  "La science",
+  "La ville",
+  "Le temps",
+  "La vie",
+  "Le monde",
+  "La question"
+ ]
+}

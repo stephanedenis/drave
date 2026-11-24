@@ -87,6 +87,13 @@ Troisième point de la courbe (même dispositif, `d_model = 96` → **2 760 392*
 | 1,85 M | 3,5759 | 3,1215 | 3,3022 | **−0,454** |
 | **2,76 M** | **3,5899** | **2,8364** | 3,0028 | **−0,754** |
 | 11,30 M (W = 2 304) | 2,1137 | 2,3963 | 2,3409 | **+0,283** |
+| **34,30 M** (W = 4 096) | **2,0924** | **2,2207** | 2,2304 | **+0,128** |
+
+**Un confondant de recette** : les deux petits points suivent la recette du **banc** (`seq` 192,
+lot 16, `lr` 1e-3), les deux grands celle du **natif** (`seq` 256, lot 32, `lr` 5e-4). Le
+basculement **corrèle** avec la taille mais il est **confondu avec la recette** : le contrôle
+propre est le même point à l'autre recette (2,76 M en recette native, 11,3 M en recette de banc),
+et il n'est pas encore fait.
 
 **Ce n'est pas un effet de capacité au sens ordinaire** : le dense **ne bouge pas** de 1,85 à
 2,76 M (3,5759 → 3,5899, +0,014 quand la capacité augmente de 50 %), alors que le masqué
@@ -125,6 +132,22 @@ Trois contrôles de plus, même dispositif (`d_model` 96, W = 2 048, 2 500 pas) 
 d'apprentissage** du FFN dans ce régime, et aucun des leviers ordinaires (routeur, pas,
 init, budget) ne la reproduit. À 11,3 M, l'effet **s'inverse** : c'est le signe d'un
 phénomène de **régime**, pas d'une loi — et il reste à nommer.
+
+## 6 bis. La localisation : c'est l'ENTRÉE du FFN qui porte l'effet (et masquer tout est trop)
+
+Deux variantes qui ne masquent qu'une moitié du FFN, à 2,76 M, même dispositif :
+
+| variante | ce qui est masqué | bpb | Δ vs dense |
+|---|---|---:|---:|
+| `libre` | rien | 3,5899 | — |
+| **`uniforme_entree`** | **gate + up** (l'entrée du FFN) | **2,7726** | **−0,817** |
+| `uniforme_sortie` | `down` (la sortie) | 2,8002 | −0,790 |
+| `uniforme` | les trois | 2,8364 | −0,754 |
+
+**Les deux moitiés portent l'effet**, et **masquer les trois est pire que d'en masquer une** :
+l'effet n'est pas additif, il y a un **optimum de parcimonie** (masquer l'entrée seule est le
+meilleur point mesuré). Le mécanisme n'est donc pas « moins de paramètres = mieux » : c'est la
+**connectivité du FFN** qui change la dynamique, et la moitié d'entrée suffit.
 
 ## 7. Prochaine action
 
