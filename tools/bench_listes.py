@@ -303,7 +303,7 @@ def une_course(variante: str, densite: float, graine: int, train: torch.Tensor,
                val: torch.Tensor, a) -> dict:
     torch.manual_seed(graine)
     cfg = NativeConfig(d_model=a.dim, n_blocks=a.blocs, n_experts=a.experts,
-                       expert_hidden=a.expert_hidden, top_k=2, max_pos=a.seq + 1,
+                       expert_hidden=a.expert_hidden, top_k=min(2, a.experts), max_pos=a.seq + 1,
                        thought_steps=1, early_blocks=(0,))
     modele = NativeModel(cfg).to(a.device)
     masques = None

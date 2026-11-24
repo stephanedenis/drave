@@ -7850,3 +7850,84 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/revue_documentation.py 2>&1 | tail -1 && git add docs/pilotage/en-cours.md && git commit -m \"ÉTAT — LA PUCE DES LISTES SE SÉPARE EN DEUX (A5/A6 D'UN CÔTÉ, LE FAIT DE SESSION DE L'AUTRE) : 1 576 MOTS, T0 3 976/4 000, AU … [102 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[still running after 60000ms; moved to background job bash-409]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-409", "timeout_ms": 120000, "wait": true}`
+
+  ```
+[s/v7 a1a29db4] ÉTAT — LA PUCE DES LISTES SE SÉPARE EN DEUX (A5/A6 D'UN CÔTÉ, LE FAIT DE SESSION DE L'AUTRE) : 1 576 MOTS, T0 3 976/4 000, AUCUNE PUCE AU-DESSUS DE 80 MOTS
+ 15 files changed, 87 insertions(+), 26 deletions(-)
+lun 23 nov 2026 23:27:31 EST
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short | head -3; git log --oneline -8 | cut -c1-95; echo \"---\"; wc -w docs/pilotage/en-cours.md; python3 tools/taille_documents.py 2>&1 | grep \"T0 max\"; pgrep -fc \"bench_listes.py\" || echo \"aucun run en cours\"",  … [45 caractères tronqués]`
+
+  ```
+a1a29db4 ÉTAT — LA PUCE DES LISTES SE SÉPARE EN DEUX (A5/A6 D'UN CÔTÉ, LE FAIT DE SESSION DE L'
+a3b1b4d2 CAMPAGNE — LE PLATEAU DU DENSE N'EXISTE PAS : À 5 000 PAS IL DESCEND À 3,4485 ET LE MA
+1c64920e CAMPAGNE — LE POINT 2,76 M AGGRAVE L'ÉNIGME : LE DENSE NE BOUGE PAS (3,5759 → 3,5899 Q
+6b4f44ea CAMPAGNE W = 2 048 — LE CONFONDANT D'INIT EST LEVÉ : LE DENSE À L'ÉCHELLE DES MASQUES 
+647b4aa8 CAMPAGNE W = 2 048 — LE CODE D'ADRESSES TIENT (PRÉFIXE −41/−39/−35 %, HUFFMAN ×1,7 À 3
+faca6220 OUTILS — LE SUIVI DE CAMPAGNE ESTIME LA FIN SUR LA DURÉE MOYENNE DU PROCESSUS (ET NON 
+5195f22d OUTILS — LA TABLE DE CAMPAGNE EN MARKDOWN (BPB, ÉCART-TYPE, COÛT DES ADRESSES, GAIN DU
+50114942 OUTILS — LE SUIVI DE CAMPAGNE EN UNE LIGNE : COURSES TERMINÉES SUR LE TOTAL, COURSE EN
+---
+1576 docs/pilotage/en-cours.md
+  T0 max : 3976 mots (budget 4 000)
+1
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ps -eo pid,etime,args | grep \"[b]ench_listes\" | cut -c1-100; echo \"---\"; nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv,noheader; git status --short | wc -l", "description": "Verify no run is left and tree clean" … [1 caractères tronqués]`
+
+  ```
+---
+10730 MiB, 0 %
+10730 MiB, 0 %
+0
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan du suivi périodique (19 h 37 → 23 h 27) : 4 campagnes, 62 courses, 3 contrôles, tout est écrit et committé
+
+## Le journal du suivi
+
+| heure | vérification | action prise | résultat |
+|---|---|---|---|
+| 19 h 37 | lancement 6 000 pas | — | dense contre `hubs`, 2 courses |
+| 20 h 46 | **terminé** (je l'avais perdu de vue) | collecte + fiche | dense **1,8948**, hubs **2,1645** : l'écart **s'élargit** (+0,2272 → +0,2697) |
+| 21 h 06 | GPU libre | lance la campagne **W = 2 048** | 45 courses, 70 min |
+| 21 h 15 → 22 h 15 | 5 polls (le moniteur donne 12/45, 24/45, 35/45, 43/45) | corrige 2 fois le moniteur (ETA faux, faux « processus mort ») | — |
+| 22 h 18 | **45/45** | `table_campagne.py` + fiche | préfixe **−41/−39/−35 %**, Huffman **×1,7-3,3** ; mais **la qualité s'inverse** : à 1,85 M le masque bat le dense de **0,37 à 0,54 bpb** |
+| 22 h 29 | fiche : « confondant d'init non levé » | lance le **contrôle d'init** (6 courses) | `libre_echelle` **3,6327** contre `libre` **3,5759** : **l'init n'explique rien** |
+| 22 h 45 | l'écart 1,85 M / 11,3 M intrigue | lance le **point 2,76 M** (9 courses) | parcimonie **−0,754** ; le dense **ne bouge pas** (+0,014 quand la capacité +50 %) |
+| 23 h 07 | « plateau du dense ? » | lance le **contrôle 5 000 pas** (2 courses) | dense 3,4485, masqué 2,5605 : **pas un plateau**, l'écart **s'élargit** (−0,888) |
+| 23 h 27 | `git status` vide, GPU au repos, aucun `bench_listes` | clôture | **arbre propre**, T0 **3 976/4 000** |
+
+**62 courses, 4 campagnes, 3 contrôles, 8 commits** — aucun run perdu, aucun OOM, aucune attente.
+
+## Ce que le suivi a produit
+
+**1. Deux outils** (le suivi lui-même) :
+- [`tools/suivi_campagne.sh`](tools/suivi_campagne.sh) — courses faites/total, course en cours et son pas, ETA sur la durée moyenne du processus, **code 1** sur OOM/traceback/processus mort ;
+- [`tools/table_campagne.py`](tools/table_campagne.py) — la table markdown d'une campagne (bpb ± écart-type, coût des adresses, gain du préfixe par densité).
+
+**2. Trois résultats qui changent la lecture** :
+- **le code d'adresses tient** : le préfixe partagé donne **−35 à −41 %** sur trois largeurs (1 024, 2 048, 2 304) et quatre campagnes ; Huffman reste dominé (×1,7 à ×3,3) ;
+- **la qualité, elle, n'est pas universelle** : à **1,85-2,76 M** la parcimonie **aide** (−0,45 à −0,75 bpb), à **11,3 M** elle **ampute** (+0,23) ; le dense ne profite pas de la capacité dans le petit régime, et le masqué converge plus vite et plus bas ;
+- **le contrôle d'init et le contrôle de plateau sont levés** : ni l'échelle d'initialisation, ni un manque de pas n'expliquent l'avantage du masque ; **le mécanisme reste à identifier** (dynamique du FFN dense, échelle d'activation, routage des experts).
+
+**3. Une fiche et une spec** : [`rapport-campagne-w2048.md`](reports/rapport-campagne-w2048.md) (avec le tableau des statuts « solide / conditionnel ») et [`docs/implantation/format-liste-h.md`](docs/implantation/format-liste-h.md).
+
+## État
+
+Arbre propre, GPU rendu à l'agent (10,7 Go, 0 %), `en-cours` **1 576 mots** (T0 3 976/4 000), revue de documentation verte.
+
+**Prochaine action désignée** : le **point 34 M** (où la qualité bascule) — et, avant lui, le diagnostic du petit régime, qui a maintenant trois hypothèses nommées et un dispositif prêt (`--variantes libre uniforme hubs`, `--dim` variable).
+

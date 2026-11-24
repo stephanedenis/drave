@@ -96,22 +96,25 @@ impl Native {
             window: u(arch, "window")?, thought_steps: u(arch, "thought_steps")?,
             max_pos: 0,
         };
-        // REFUS EXPLICITE d'un payload que ce moteur ne décode pas. Sans cette ligne,
-        // un tenseur `liste-h` serait lu par `chunks_exact(4)` et produirait des
-        // logits qui ne sont ceux d'aucune implémentation déclarée — le défaut du
-        // DRVM d'avant le 17/11, cette fois dans le payload.
-        if let Some(t) = d.tenseurs.iter().find(|t| t.quant.is_some()) {
-            return Err(ErreurDrvm(format!(
-                "quant non exécutée par le moteur natif : {} (tenseur {})",
-                t.quant.clone().unwrap_or_default(), t.name)));
-        }
+        // Un payload que ce moteur ne décode pas est REFUSÉ, jamais lu comme des f32
+        // (le défaut du DRVM d'avant le 17/11, appliqué au payload). `liste-h` est
+        // décodé ici, par `liste_h::decoder` — le troisième décodeur du format, qui doit
+        // rendre les mêmes poids que le numpy : sinon un DRVM aurait deux fonctions.
         let mut poids = HashMap::new();
         for t in &d.tenseurs {
             let b = d.tenseur(&t.name).ok_or_else(|| ErreurDrvm(format!("tenseur absent : {}", t.name)))?;
-            let mut v = Vec::with_capacity(b.len() / 4);
-            for c in b.chunks_exact(4) {
-                v.push(f32::from_le_bytes(c.try_into().unwrap()));
-            }
+            let v = match t.quant.as_deref() {
+                None | Some("") => {
+                    let mut v = Vec::with_capacity(b.len() / 4);
+                    for c in b.chunks_exact(4) {
+                        v.push(f32::from_le_bytes(c.try_into().unwrap()));
+                    }
+                    v
+                }
+                Some("liste-h") => crate::liste_h::decoder(b, &t.shape)?,
+                Some(q) => return Err(ErreurDrvm(format!(
+                    "quant non exécutée par le moteur natif : {q} (tenseur {})", t.name))),
+            };
             poids.insert(t.name.clone(), v);
         }
         cfg.max_pos = poids.get("pos.weight").map(|p| p.len() / cfg.d).unwrap_or(2048).max(1);

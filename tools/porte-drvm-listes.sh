@@ -92,18 +92,60 @@ d_f32 = float(np.abs(logits_np(t1, c1, ids)[-1] - rl1).max())
 assert d_lh < 1e-3, f"logits liste-h : {d_lh}"
 assert d_f32 < 1e-4, f"logits f32 : {d_f32}"
 assert r["octets"] < 0.8 * r["octets_f32"], (r["octets"], r["octets_f32"])
+
+# un DRVM avec une quant que personne ne décode : le refus doit rester explicite.
+from tools.drvm import write_drvm, TensorSpec
+from tools.native_model import NativeModel, NativeConfig, manifeste_drvm, specs_f32
+import torch
+torch.manual_seed(0)
+m = NativeModel(NativeConfig(d_model=32, n_blocks=1, n_experts=2, expert_hidden=64,
+                             max_pos=32, early_blocks=(0,), thought_steps=1))
+specs = specs_f32(m)
+specs[0] = TensorSpec(specs[0].name, specs[0].data, dtype="i8", shape=specs[0].shape,
+                      bloc=specs[0].bloc, quant="zzz")
+write_drvm(str(T / "zzz.drvm"), manifeste_drvm(m), specs)
 print(f"  numpy : OK (support top-k, logits {d_lh:.2e}, f32 {d_f32:.2e}, "
       f"{r['octets']} o contre {r['octets_f32']})")
 PY
 
-echo "=== 3. le moteur Rust REFUSE le payload qu'il ne décode pas ==="
+echo "=== 3. le moteur Rust DÉCODE le payload (parité de perplexité avec numpy) ==="
 if [ -x "$D" ]; then
-    "$D" --drvm-generate "$T/lh.drvm" >/dev/null 2>"$T/err.txt"; code=$?
-    [ "$code" = "3" ] || { echo "  ❌ code $code (attendu 3)"; cat "$T/err.txt"; exit 1; }
-    grep -q "liste-h" "$T/err.txt" || { echo "  ❌ le refus ne nomme pas le format"; exit 1; }
-    echo "  Rust : refus explicite (code 3, format nommé)"
+    # Texte UTF-8 propre et court (le max_pos du petit modèle est seq+1).
+    "$PY" - "$T" <<'PY'
+import sys, pathlib
+T = pathlib.Path(sys.argv[1])
+b = pathlib.Path("data/wiki_mix/propre/val.txt").read_bytes()[:600]
+(T / "texte.txt").write_text(b.decode("utf-8", errors="ignore")[:40])
+PY
+    ppl_np=$("$PY" - "$T" <<'PY'
+import sys, pathlib, numpy as np
+sys.path.insert(0, '.')
+from tools.drvm_infere import charger, logits
+T = pathlib.Path(sys.argv[1])
+txt = list((T / "texte.txt").read_bytes())
+t, c, _ = charger(str(T / "lh.drvm"))
+lg = logits(t, c, txt)
+mx = lg.max(-1, keepdims=True)
+logp = lg - (mx[:, 0] + np.log(np.exp(lg - mx).sum(-1)))[:, None]
+ce = -np.mean(logp[np.arange(len(txt) - 1), np.array(txt[1:])])
+print("%.6f" % np.exp(ce))
+PY
+)
+    ppl_rs=$("$D" --drvm-native-ppl "$T/lh.drvm" "@$T/texte.txt" 40 2>&1 | grep -oE '[0-9]+\.[0-9]+' | head -1)
+    "$PY" - "$ppl_np" "$ppl_rs" <<'PY' || exit 1
+import sys
+a, b = float(sys.argv[1]), float(sys.argv[2])
+if abs(a - b) / max(a, 1e-9) > 1e-3:
+    sys.exit(f"  ❌ perplexité Rust {b} != numpy {a}")
+print(f"  Rust : décode et donne la même perplexité que numpy ({a:.4f})")
+PY
+    echo "=== 3 bis. le moteur Rust REFUSE une quant inconnue ==="
+    "$D" --drvm-generate "$T/zzz.drvm" >/dev/null 2>"$T/err2.txt"; code=$?
+    [ "$code" = "3" ] || { echo "  ❌ code $code (attendu 3)"; cat "$T/err2.txt"; exit 1; }
+    grep -q "zzz" "$T/err2.txt" || { echo "  ❌ le refus ne nomme pas la quant"; exit 1; }
+    echo "  Rust : refuse une quant inconnue (code 3, quant nommée)"
 else
-    echo "  ⚠️ binaire Rust absent ($D) : refus NON vérifié"
+    echo "  ⚠️ binaire Rust absent ($D) : parité NON vérifiée"
 fi
 
 echo "=== 4. le manifeste déclare le format et la sparsité ==="

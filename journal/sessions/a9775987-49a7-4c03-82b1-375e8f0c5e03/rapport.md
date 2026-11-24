@@ -7,12 +7,12 @@
 | Identifiant | `a9775987-49a7-4c03-82b1-375e8f0c5e03` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:31 |
-| Durée | 33.5 h |
-| Tours | 20 |
-| Messages | 383 |
-| Appels d'outils | 431 |
+| Durée | 46.6 h |
+| Tours | 21 |
+| Messages | 386 |
+| Appels d'outils | 433 |
 | Fichiers touchés | 26 |
-| Commandes | 341 |
+| Commandes | 343 |
 | Sous-agents | 0 |
 | Commits | 9 |
 | Compactages de contexte | 1 |
@@ -58,6 +58,8 @@
 **Tour 19** — comment-ce fait-il que je sois tarifé DeepSeek Pro? je croyais qu'à partir de 4.1 le pro n'existait plus?
 
 **Tour 20** — on doit toujours utiliser 4.1 enlève toute les configurations qui mènent à l'ancienne version. Elle est beaucoup plus chère et à l'interne est redirrigé vers 4.1 Flash sans changement de tarif!.
+
+**Tour 21** — arrête le service locale llama
 
 ## 2. Déroulé, étape par étape
 
@@ -1109,6 +1111,17 @@ Les réglages `%APPDATA%\Code\User\settings.json` ne sont pas accessibles depuis
 Elle est très active : elle a ajouté **2 JSON/fiches** (compteurs 1 166 → **1 168**), modifié `reports/listes-natif-12m.*`, et poussé l'état à **T0 4 004** ; les deux budgets rouges **docs/README.md 1 022** et **roadmap 9 339** sont ses ajouts. Son heartbeat `1fb7c4cb` est à **222 min** — c'est son plan à rafraîchir, je ne l'ai pas écrasé. La revue signale ces compteurs (1 anomalie) et le `sessions --strict` 
 … [493 caractères tronqués]
 
+### Tour 21 — arrête le service locale llama
+
+*2 appels d'outils.* Actions notables :
+
+- bash — Stop local llama server and verify GPU freed
+- bash — Identify remaining GPU process
+
+**Synthèse produite :**
+
+⏵ Serveur llama arrêté. Je vérifie quel processus occupe encore le GPU0.
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
@@ -1184,7 +1197,7 @@ Elle est très active : elle a ajouté **2 JSON/fiches** (compteurs 1 166 → **
 - **T1** Inspect en-cours format without long session
 - **T1** Read results protocol
 - **T1** Read continuity intro and filing rules
-- … et 301 autres
+- … et 303 autres
 
 ## 4. Mesures et résultats marquants
 

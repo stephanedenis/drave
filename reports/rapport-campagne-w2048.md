@@ -109,7 +109,24 @@ Le contrôle d'init écarte déjà la seule version « naive » de (ii).
 contre **966,0** pour les écarts, soit **−38,9 %**, et Huffman **2 005,6** (×3,4) — la même
 hiérarchie, au troisième point de mesure.
 
-## 6. Prochaine action
+## 6. Les hypothèses éliminées (diagnostic, 4 courses)
+
+Trois contrôles de plus, même dispositif (`d_model` 96, W = 2 048, 2 500 pas) :
+
+| hypothèse | contrôle | résultat | verdict |
+|---|---|---|---|
+| **le routage des experts** | 1 expert de 2 048 (même W, **aucun routeur**) | dense **3,6112** · masque **2,7192** → **−0,892** | **écartée** (l'écart persiste, il s'élargit) |
+| **un pas d'apprentissage trop petit** | dense à `lr` **3e-3** | 3,8895 (contre 3,5899 à 1e-3) | **écartée** (plus grand = pire) |
+| | dense à `lr` **1e-2** | 4,7856 | **écartée** (divergence) |
+| **l'échelle d'initialisation** | dense à l'échelle des masques (§ 3) | 3,6327 | **écartée** (pire) |
+| **un manque de pas** | 5 000 pas (§ 5) | l'écart s'élargit | **écartée** |
+
+**Quatre hypothèses tombent, aucune ne tient.** Le masque change donc la **dynamique
+d'apprentissage** du FFN dans ce régime, et aucun des leviers ordinaires (routeur, pas,
+init, budget) ne la reproduit. À 11,3 M, l'effet **s'inverse** : c'est le signe d'un
+phénomène de **régime**, pas d'une loi — et il reste à nommer.
+
+## 7. Prochaine action
 
 1. ~~le contrôle d'échelle d'init~~ — **fait** : `libre_echelle` 3,6327 contre 3,5759, l'init
    n'explique rien ;

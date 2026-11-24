@@ -7,12 +7,12 @@
 | Identifiant | `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-23 13:17 |
-| Durée | 10.1 h |
+| Durée | 10.2 h |
 | Tours | 5 |
-| Messages | 471 |
-| Appels d'outils | 481 |
+| Messages | 474 |
+| Appels d'outils | 483 |
 | Fichiers touchés | 19 |
-| Commandes | 409 |
+| Commandes | 411 |
 | Sous-agents | 0 |
 | Commits | 34 |
 | Compactages de contexte | 0 |
@@ -271,7 +271,7 @@ Suivi : `tail -f work/listes/natif-6000.log`. Ensuite : `bash tools/nuit-listes.
 
 ### Tour 5 — c'est trop tranquille, fais un suivi périodique pour t'assurer que les tâches avancent
 
-*63 appels d'outils.* Actions notables :
+*65 appels d'outils.* Actions notables :
 
 - bash — Poll the 6000-step campaign
 - bash — Read the 6000-step results
@@ -287,11 +287,39 @@ Suivi : `tail -f work/listes/natif-6000.log`. Ensuite : `bash tools/nuit-listes.
 - bash — Launch the W=2048 bench curve
 - bash — Check implantation docs style
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/format-liste-h.md`
-- … et 36 autres
+- … et 38 autres
 
 **Synthèse produite :**
 
-⏵ Campagne W = 2 048 terminée (45/45) : un résultat qui contredit le précédent — je vérifie et je l'écris
+⏵ Bilan du suivi périodique (19 h 37 → 23 h 27) : 4 campagnes, 62 courses, 3 contrôles, tout est écrit et committé
+
+\## Le journal du suivi
+
+| heure | vérification | action prise | résultat |
+|---|---|---|---|
+| 19 h 37 | lancement 6 000 pas | — | dense contre `hubs`, 2 courses |
+| 20 h 46 | **terminé** (je l'avais perdu de vue) | collecte + fiche | dense **1,8948**, hubs **2,1645** : l'écart **s'élargit** (+0,2272 → +0,2697) |
+| 21 h 06 | GPU libre | lance la campagne **W = 2 048** | 45 courses, 70 min |
+| 21 h 15 → 22 h 15 | 5 polls (le moniteur donne 12/45, 24/45, 35/45, 43/45) | corrige 2 fois le moniteur (ETA faux, faux « processus mort ») | — |
+| 22 h 18 | **45/45** | `table_campagne.py` + fiche | préfixe **−41/−39/−35 %**, Huffman **×1,7-3,3** ; mais **la qualité s'inverse** : à 1,85 M le masque bat le dense de **0,37 à 0,54 bpb** |
+| 22 h 29 | fiche : « confondant d'init non levé » | lance le **contrôle d'init** (6 courses) | `libre_echelle` **3,6327** contre `libre` **3,5759** : **l'init n'explique rien** |
+| 22 h 45 | l'écart 1,85 M / 11,3 M intrigue | lance le **point 2,76 M** (9 courses) | parcimonie **−0,754** ; le dense **ne bouge pas** (+0,014 quand la capacité +50 %) |
+| 23 h 07 | « plateau du dense ? » | lance le **contrôle 5 000 pas** (2 courses) | dense 3,4485, masqué 2,5605 : **pas un plateau**, l'écart **s'élargit** (−0,888) |
+| 23 h 27 | `git status` vide, GPU au repos, aucun `bench_listes` | clôture | **arbre propre**, T0 **3 976/4 000** |
+
+**62 courses, 4 campagnes, 3 contrôles, 8 commits** — aucun run perdu, aucun OOM, aucune attente.
+
+\## Ce que le suivi a produit
+
+**1. Deux outils** (le suivi lui-même) :
+- [`tools/suivi_campagne.sh`](tools/suivi_campagne.sh) — courses faites/total, course en cours et son pas, ETA sur la durée moyenne du processus, **code 1** sur OOM/traceback/processus mort ;
+- [`tools/table_campagne.py`](tools/table_campagne.py) — la table markdown d'une campagne (bpb ± écart-type, coût des adresses, gain du préfixe par densité).
+
+**2. Trois résultats qui changent la lecture** :
+- **le code d'adresses tient** : le préfixe partagé donne **−35 à −41 %** sur trois largeurs (1 024, 2 048, 2 304) et quatre campagnes ; Huffman reste dominé (×1,7 à ×3,3) ;
+- **la qualité, elle, n'est pas universelle** : à **1,85-2,76 M** la parcimonie **aide** (−0,45 à −0,75 bpb), à **11,3 M** elle **ampute** (+0,23) ; le dense ne profite pas de la capacité dans le petit régime, et le masqué converge plus vite et plus bas ;
+- **le contrô
+… [852 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -361,7 +389,7 @@ Suivi : `tail -f work/listes/natif-6000.log`. Ensuite : `bash tools/nuit-listes.
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 369 autres
+- … et 371 autres
 
 ## 4. Mesures et résultats marquants
 
