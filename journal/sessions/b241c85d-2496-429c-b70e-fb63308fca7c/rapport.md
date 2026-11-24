@@ -9,10 +9,10 @@
 | Début | 2026-11-24 08:25 |
 | Durée | 0.3 h |
 | Tours | 1 |
-| Messages | 89 |
-| Appels d'outils | 102 |
+| Messages | 108 |
+| Appels d'outils | 121 |
 | Fichiers touchés | 1 |
-| Commandes | 56 |
+| Commandes | 66 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Tu es le sous-agent « Inkling 2 Mini → Drave ». Mission : étudier https://thinkingmachines.ai/news/inkling-2-mini/ (Thin … [3784 caractères tronqués]
 
-*102 appels d'outils.* Actions notables :
+*121 appels d'outils.* Actions notables :
 
 - bash — Vérifier article et branche
 - bash — Lister racine et reports
@@ -41,11 +41,50 @@
 - bash — Lire en-têtes cycle_entraine et iterer_bloc
 - bash — Lire fiches récurrence et cycle
 - bash — Lire pensées silencieuse et troisième passe
-- … et 66 autres
+- … et 83 autres
 
 **Synthèse produite :**
 
-⏵ Rédaction de la note de veille (≤250 lignes) dans `reports/`
+⏵ Note livrée, vérifiée, et transmise au parent
+
+\## Diff
+
+**Fichier neuf** : `reports/rapport-inkling-2-mini.md` — **249 lignes**, untracked (`??`), non committé.
+
+```
+$ git diff --no-index --stat /dev/null reports/rapport-inkling-2-mini.md
+ /dev/null => reports/rapport-inkling-2-mini.md | 249 +++++++++++++++++
+ 1 file changed, 249 insertions(+)
+```
+
+Structure : §1 ce que dit l'article (dispositif + 11 claims vérifiés/critiqués) · §2 six idées avec
+ligne A/B/N/R, mécanisme, plus petite expérience, mesure, contrôle, coût · §3 ce qui ne s'applique
+pas/risques · §4 trois expériences prioritaires · §5 sources. Je n'ai touché ni `en-cours`, ni
+`roadmap`, ni `AGENTS` ; aucun autre fichier modifié de mon fait, aucun commit, aucun gros
+entraînement (la seule mesure est une arithmétique d'en-tête GGUF, < 1 s). Liens : 5 376 OK ;
+budget : inchangé (les 2 violations `docs/README` et `roadmap` sont préexistantes).
+
+\## Résumé en 10 lignes
+
+1. **Inkling 2 Mini** : 24 couches bouclées, milieu ×3 (48 applications), MoE 26,4 B / 3,4 B actifs /
+   5,4 B lus par jeton, NVFP4 sur 20 couches + MXFP8 sur 4, ~20 Go, DeepSWE 48,2 %, Vals 46,5 %.
+2. Le mécanisme gagnant n'est pas « boucler » : boucler **le milieu**, garder prélude/final à une
+   passe, partager le milieu, et une **porte nulle à l'init** — chaque passe repart du prélude, donc
+   les trois passes sont identiques au départ et **t = 1 vaut le non-bouclé**.
+3. Drave a mesuré la **falaise** : 82,9 (sans récurrence) → 88,0/88,4 (`--recurrence-max 2/4`),
+   « précis ou itérable » ; Inkling donne précisément le degré de liberté manquant.
+4. La comptabilité de l'article est **cohérente** (5,4 = 2 × 2,7 ; 3,4 = 2,7 + 0,7), mais le tableau
+   étiquette 5,4 comme « actifs » alors que c'est le **total lu par jeton** : convention à nommer.
+5. Mesure du jour sur le 30B local : **2,095 Go/jeton** ; milieu ×3 = **3,731 Go (+78,1 %)**, dernière
+   moitié ×3 = **3,759** (même coût), tout ×3 = **5,423** ; **20,1 %** des poids/jeton comme Inkling.
+6. **NVFP4 natif = « entraîner dans le format »** : +18,6 % de bpb en post-hoc contre +0,15 % en
+   imposé (`liste-h`) ; mais 10 % de FFN coûtent +10,8 % à 11,3 M, et le dense 4 bits gagne au-delà
+   de ~11 Mo.
+7. L'élagage 384 → 128 ne réduit **pas** les lectures/jeton (8 actifs constants), seulement
+   l'empreinte : le « plus rapide » est un effet **mémoire/cache**, pas d'activité.
+8. Le vrai ingrédient manquant de « pruning and healing » est le **professeur** (1 T jetons
+   distillés) ; Dr
+… [2684 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -53,7 +92,7 @@
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md` | 5 | 17 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md` | 5 | 24 |
 
 ### Commandes exécutées (échantillon)
 
@@ -97,7 +136,7 @@
 - **T1** Chercher banc de raisonnement natif
 - **T1** Lister outils raisonnement
 - **T1** Lire corpus raisonnement
-- … et 16 autres
+- … et 26 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -189,6 +228,8 @@
 - **T1** `reports/rapport-pensee-sans-verbaliser.md:31:la composition **est là** — retrieval **0,61** (hasard 0,5 %), **ordre 0,84** (hasard 25 %) à la **couche 18** ; le`
 - **T1** `reports/rapport-pensee-sans-verbaliser.md:205:**0,83** (pont) ; au **32 B** (nf4), 0,410 à la couche 18 (précoce) et **0,600/0,772** à la couche 32 (50 %). Mais`
 - **T1** `reports/rapport-pensee-sans-verbaliser.md:208:corrigées le même jour (la couche 18, puis la profondeur 50 %) : c'étaient des effets du **point de mesure**.`
+- **T1** `30:  milieu contre **1,24–1,36×** pour la fin, **27/28** évaluations ; le non-bouclé coûte **7,5 %**`
+- **T1** `31:  d'entraînement en moins mais **140 %** d'inférence en plus pour la même perte sur 512 k. Le choix`
 
 ## 5. Erreurs rencontrées
 

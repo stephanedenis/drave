@@ -11315,3 +11315,155 @@ Il est **19 h 08** : on est encore en **remisée** jusqu'à **19 h 30**. Le sous
 2. Je relis, je corrige, je mets à jour `reports/INDEX`, `en-cours` et le journal, puis je commit.
 3. L'autre session est toujours active (compteurs 1 166 → 1 168, T0 4 004, heartbeat `1fb7c4cb` à rafraîchir) : je ne touche pas à son état.
 
+
+## Tour 23
+
+### 👤 Utilisateur
+
+Agent b241c85d-2496-429c-b70e-fb63308fca7c sent a message: 
+Résultat — note de veille Inkling 2 Mini → Drave.
+
+FICHIER CRÉÉ : `reports/rapport-inkling-2-mini.md` (249 lignes, sha256 9c571f02…ba143), non committé, non staged. `git diff --no-index --stat /dev/null reports/rapport-inkling-2-mini.md` → 1 file, 249 insertions. Je n'ai touché ni `en-cours`, ni `roadmap`, ni `AGENTS` ; aucun gros entraînement (seule mesure : arithmétique d'en-tête GGUF, < 1 s). Vérifications : `verifier_liens.py` 5376 liens OK ; `taille_documents.py` inchangé (2 violations préexistantes : docs/README 1022>1000, roadmap 9339>9000) ; `revue_documentation.py` a 1 anomalie « 1181 JSON vs 1182 » due à `reports/listes-diag-recette.json` (session sœur), pas à ma note.
+
+CE QUE LA NOTE TROUVE (pour ton arbitrage) :
+1. Le cœur : Inkling boucle le **milieu** avec **prélude/final à une passe**, partage les poids du milieu seulement, et une **porte nulle à l'init** fait que chaque passe repart du prélude → les 3 passes sont identiques, le modèle vaut le non-bouclé. C'est précisément ce que `--recurrence-max` de Drave ne fait pas (il enchaîne les passes, d'où la falaise 82,9 → 88,0/88,4 mesurée en §16-18 de rapport-modele-drave). Expérience #1 = ajouter `--boucle-milieu 2:4 --porte-message 0` (~40 lignes) et mesurer t=1/2/4 + bpb ; contrôles : dernier bloc bouclé, porte fixée à 1, bras existants.
+2. Comptabilité : 5,4 = 2×2,7 et 3,4 = 2,7+0,7, donc les chiffres de l'article sont cohérents si 0,7 B d'embeddings/tête ne bouclent pas ; mais le tableau écrit « activated/total 5,4/26,4 » alors que 5,4 est le total **lu par jeton**, pas les actifs. Mesuré sur le 30B local (en-tête GGUF, 8/128) : 2,095 Go/jeton au total, 3,731 Go avec les 24 couches médianes ×3 (+78,1 %), 3,759 avec les 24 dernières (même coût), 5,423 avec tout ×3 ; soit 20,1 % des poids lus/jeton, la classe d'Inkling (20,5 %). Expérience #2 = `--boucle` dans analyse_octets_par_jeton.py + `passe`/`boucles` dans la trace A2.6/DRVM ; contrôles : dernière moitié (même coût), zéro expert (plancher).
+3. NVFP4 natif = notre « entraîner dans le format » : +18,6 % bpb en post-hoc contre +0,15 % en imposé à l'init (liste-h), mais 10 % de FFN coûtent +10,8 % à 11,3 M et le dense 4 bits gagne au-dessus de ~11 Mo. Pas de FP4 sur Turing SM 7.5.
+4. Élagage 384→128 : à 8 experts actifs constants, ça ne réduit **pas** les lectures/jeton, seulement l'empreinte — le « plus rapide » est un effet mémoire/cache. L'ingrédient manquant chez Drave est le **professeur** (1 T jetons) : expérience #3 possible sur le petit MoE natif (8→3) avec `--enseignant`, contrôles prune+sans prof, prune aléatoire, pas de prune.
+5. Trois « ne gobe pas » : le tableau se contredit sur ComplexConstraints (texte « derrière Qwen » vs Qwen 30,1 < Inkling 33,4) ; la vitesse est un **plafond théorique BF16 614 Go/s**, pas une mesure ; la monitorabilité « pas de réduction » est une conjonction de nuls (plancher de contrôlabilité, n=184, sélection) — le vrai transfert est une exigence : `passe` dans l'événement et le rejeu.
+
+Les 3 expériences prioritaires (détail complet dans §4) : (1) comptabilité + trace des passes, A2.6/A4, 1 s + 20 lignes ; (2) boucle du milieu + porte 0, N/B13, ~8 min GPU, contrôles dernier bloc / porte=1 / bras 82,9-88,4 ; (3) transitif natif 1 vs 3 passes, B13/N, ~6 min, contrôles chaînes vues / cycles / paires indépendantes, avec le bras mémorisé comme contrôle décisif. Second rideau : prune+guérir (A6/N2), QAT 4 bits (A5/N).
+
+### 🤖 Assistant
+
+⏵ Le sous-agent a rendu sa note. Je la lis, je vérifie les chiffres/clés, puis je l'intègre à l'état.
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md</path>
+<type>file</type>
+<content>
+1: # Inkling 2 Mini (Thinking Machines, 20/11/2026) — la boucle, la précision native, et ce que Drave peut en tirer
+2: 
+3: > **Note de veille, pas un résultat.** La seule mesure faite ce matin est une **comptabilité** de
+4: > lectures de poids (§ 2.2), rejouable en une seconde ; les expériences sont **proposées**.
+5: > **Lignes de roadmap** : **N** et **B13** d'abord ; **A2.6/A4**, **A5/A6** et **N2** ensuite.
+6: > **Date** : 2026-11-24. **Source** : [Introducing Inkling 2 Mini](https://thinkingmachines.ai/news/inkling-2-mini/).
+7: > **Ce qui pourrait rendre cette note fausse** : l'article est un **communiqué**, ses chiffres sont
+8: > auto-déclarés, ses harnais varient (il le dit) et rien n'est reproduit ici ; les chiffres de Drave
+9: > cités sont dans les fiches liées.
+10: 
+11: ## 1. Ce que dit l'article
+12: 
+13: ### 1.1 Le dispositif
+14: 
+15: | élément | valeur |
+16: |---|---|
+17: | architecture | transformer **bouclé**, **24 couches**, 4 blocs de 6 ; les **deux blocs du milieu** tournent **3×**, le premier et le dernier **1×** |
+18: | applications | **48 app
+… [22070 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sha256sum reports/rapport-inkling-2-mini.md; wc -l reports/rapport-inkling-2-mini.md; echo \"=== clés\"; grep -n \"recurrence-max\\|82,9\\|88,0\\|88,4\\|porte-message\\|boucle-milieu\" reports/rapport-inkling-2-mini.md | head -8; ech … [346 caractères tronqués]`
+
+  ```
+9c571f02d439cd49dfc5f4d749e1738b568d6eca7b72dd71de8715cab47ba143  reports/rapport-inkling-2-mini.md
+249 reports/rapport-inkling-2-mini.md
+=== clés
+72:récurrence donne un contenu de **82,9 / 84,2 / 86,7** (t = 1/2/4, erreur relative, plus bas est
+73:mieux) ; avec `--recurrence-max 2` l'itération devient **plate** (88,0 / 87,9 / 88,3) mais **le t = 1
+79:partage et la répétition **sur toutes les couches** (`--partage --recurrence-max`), pas (a), (b) ni (d).
+81:**Expérience.** `--boucle-milieu 2:4 --porte-message 0` dans
+82:[`tools/entrainer_moteur.py`](../tools/entrainer_moteur.py) (à côté de `--recurrence-max`, l. 749) ;
+83:`--couches 6 --dim 192 --experts 8 --partage --recurrence-max 3 --pas 2000` (4 bras) ; contenu avec
+86:**Contrôle** : boucle sur le **dernier** bloc (`--boucle-milieu 4:6`), porte **fixée à 1**
+87:(`--porte-message 1`), et les deux bras existants (82,9 sans récurrence, 88,4 avec). **Coût** :
+=== rapport-modele
+316:| 8 | lecture | 51,2 (87,8) | 77,9 (88,1) | 86,7 (88,2) | 88,0 (88,2) |
+317:| **16** | **COPIE** | 53,1 (87,5) | **70,0** (87,8) | 85,8 (87,9) | 88,0 (88,0) |
+318:| 16 | lecture | 53,7 (87,8) | 77,7 (88,0) | 86,9 (87,9) | 88,1 (88,0) |
+319:| **23** | **C
+… [171 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Background subagent b241c85d-2496-429c-b70e-fb63308fca7c finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Note livrée, vérifiée, et transmise au parent
+
+## Diff
+
+**Fichier neuf** : `reports/rapport-inkling-2-mini.md` — **249 lignes**, untracked (`??`), non committé.
+
+```
+$ git diff --no-index --stat /dev/null reports/rapport-inkling-2-mini.md
+ /dev/null => reports/rapport-inkling-2-mini.md | 249 +++++++++++++++++
+ 1 file changed, 249 insertions(+)
+```
+
+Structure : §1 ce que dit l'article (dispositif + 11 claims vérifiés/critiqués) · §2 six idées avec
+ligne A/B/N/R, mécanisme, plus petite expérience, mesure, contrôle, coût · §3 ce qui ne s'applique
+pas/risques · §4 trois expériences prioritaires · §5 sources. Je n'ai touché ni `en-cours`, ni
+`roadmap`, ni `AGENTS` ; aucun autre fichier modifié de mon fait, aucun commit, aucun gros
+entraînement (la seule mesure est une arithmétique d'en-tête GGUF, < 1 s). Liens : 5 376 OK ;
+budget : inchangé (les 2 violations `docs/README` et `roadmap` sont préexistantes).
+
+## Résumé en 10 lignes
+
+1. **Inkling 2 Mini** : 24 couches bouclées, milieu ×3 (48 applications), MoE 26,4 B / 3,4 B actifs /
+   5,4 B lus par jeton, NVFP4 sur 20 couches + MXFP8 sur 4, ~20 Go, DeepSWE 48,2 %, Vals 46,5 %.
+2. Le mécanisme gagnant n'est pas « boucler » : boucler **le milieu**, garder prélude/final à une
+   passe, partager le milieu, et une **porte nulle à l'init** — chaque passe repart du prélude, donc
+   les trois passes sont identiques au départ et **t = 1 vaut le non-bouclé**.
+3. Drave a mesuré la **falaise** : 82,9 (sans récurrence) → 88,0/88,4 (`--recurrence-max 2/4`),
+   « précis ou itérable » ; Inkling donne précisément le degré de liberté manquant.
+4. La comptabilité de l'article est **cohérente** (5,4 = 2 × 2,7 ; 3,4 = 2,7 + 0,7), mais le tableau
+   étiquette 5,4 comme « actifs » alors que c'est le **total lu par jeton** : convention à nommer.
+5. Mesure du jour sur le 30B local : **2,095 Go/jeton** ; milieu ×3 = **3,731 Go (+78,1 %)**, dernière
+   moitié ×3 = **3,759** (même coût), tout ×3 = **5,423** ; **20,1 %** des poids/jeton comme Inkling.
+6. **NVFP4 natif = « entraîner dans le format »** : +18,6 % de bpb en post-hoc contre +0,15 % en
+   imposé (`liste-h`) ; mais 10 % de FFN coûtent +10,8 % à 11,3 M, et le dense 4 bits gagne au-delà
+   de ~11 Mo.
+7. L'élagage 384 → 128 ne réduit **pas** les lectures/jeton (8 actifs constants), seulement
+   l'empreinte : le « plus rapide » est un effet **mémoire/cache**, pas d'activité.
+8. Le vrai ingrédient manquant de « pruning and healing » est le **professeur** (1 T jetons
+   distillés) ; Drave a `--enseignant` et un petit MoE natif, donc le test est faisable sans le 30B.
+9. Claims fragiles : **ComplexConstraints** contredit par le tableau (Qwen 30,1 < Inkling 33,4), la
+   vitesse est un **plafond théorique BF16 614 Go/s**, et la monitorabilité « pas de réduction » est
+   une conjonction de nuls (plancher, n = 184, sélection).
+10. Ce qui ne s'applique pas : pas de **FP4 sur Turing SM 7.5**, 10³–10⁶ d'écart de jetons/calcul,
+    boucle ≠ remède au goulot données/composition, et la **CoT n'est pas la trace de Drave**.
+
+## Les 3 expériences et leurs contrôles négatifs
+
+**1. Comptabilité + trace des passes — A2.6/A4** (le moins cher, il conditionne le reste)
+- *Mesure* : Go de poids lus/jeton et ms/jeton, avec et sans boucle ; deux nombres seulement,
+  `actifs/passe` et `lus/jeton`.
+- *Contrôle négatif* : boucle sur la **dernière** moitié (même coût, autre position) et **zéro
+  expert** (plancher non-expert) — le milieu et la fin doivent **coûter pareil**.
+- *Commande* : `--boucle 12:36:3` dans `tools/analyse_octets_par_jeton.py`, puis `--boucle 24:48:3`
+  et `--experts-par-jeton 0` ; `passe`/`boucles` dans la trace A2.6 et le DRVM. *Coût* : 1 s + ~20 lignes.
+
+**2. Boucle du milieu + porte à zéro — N/B13** (le cœur du transfert)
+- *Mesure* : contenu à t = 1/2/4 (`iterer_bloc.py`) et bpb à t = 1/3 (`bpb_natif.py`) ; critère
+  **t = 1 ≈ 82,9** *et* **t = 4 ≤ 82,9**.
+- *Contrôle négatif* : boucle sur le **dernier** bloc (`--boucle-milieu 4:6`) et porte **fixée à 1**
+  (`--porte-message 1`), plus les deux bras existants (82,9 sans récurrence / 88,4 avec).
+- *Commande* : `--boucle-milieu 2:4 --porte-message 0` dans `tools/entrainer_moteur.py` (l. 749) ;
+  `--couches 6 --dim 192 --experts 8 --partage --recurrence-max 3 --pas 2000` (4 bras). *Coût* : ~8 min GPU.
+
+**3. Transitif natif 1 vs 3 passes — B13/N** (l'arbitre de qualité)
+- *Mesure* : exactitude par longueur de chaîne 2–6, à 1 et 3 passes médianes.
+- *Contrôle négatif* : chaînes **vues** (le banc marche-t-il ?), **cycles** (doit s'abstenir),
+  **paires indépendantes** (réponse arbitraire) ; le contrôle décisif est le bras **mémorisé** — s'il
+  est à 0, le banc est cassé, pas la boucle.
+- *Commande* : `python3 tools/corpus_raisonnement.py --exemples 300 --sortie /tmp/transitif.json`,
+  conversion en texte, `tools/entrainer_moteur.py --corpus …` ; `tools/evaluer_transitif.py`
+  (à ajouter, ~60 lignes). *Coût* : ~6 min GPU.
+
+**Second rideau** : prune + guérir par professeur (A6/N2) et QAT 4 bits dès l'init (A5/N) ; la sortie
+précoce (N3.3) attend un modèle bouclé qui vaille la peine d'être écourté. Détail complet, coûts et
+falsifications dans `reports/rapport-inkling-2-mini.md`.
+

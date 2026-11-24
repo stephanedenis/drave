@@ -1908,3 +1908,501 @@ The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling
 The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md has been updated successfully.
   ```
 
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && wc -l reports/rapport-inkling-2-mini.md", "description": "Compter après sources compactes"}`
+
+  ```
+259 reports/rapport-inkling-2-mini.md
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "limit": 45, "offset": 210}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md</path>
+<type>file</type>
+<content>
+210: 
+211: ## 4. Recommandation — trois expériences, dans cet ordre
+212: 
+213: ### 4.1 Comptabilité et trace des passes — **A2.6, A4** (le moins cher, et il conditionne le reste)
+214: 
+215: - **Mesure** : Go de poids lus par jeton et ms/jeton, **avec** et **sans** boucle ; deux nombres,
+216:   `actifs/passe` et `lus/jeton`. **Contrôle** : boucle sur la **dernière** moitié (même coût, autre
+217:   position) et **zéro expert** (plancher non-expert) ; le contrôle qui compte est que le milieu et la
+218:   fin **coûtent pareil**.
+219: - **Fichier/commande** : `--boucle` dans
+220:   [`tools/analyse_octets_par_jeton.py`](../tools/analyse_octets_par_jeton.py) ; `passe`/`boucles`
+221:   dans la trace A2.6 et le DRVM ; `python3 tools/analyse_octets_par_jeton.py <30B> --boucle 12:36:3`.
+222:   **Coût** : 1 s + ≈ 20 lignes. **Falsification** : si les deux nombres ne suffisent pas à décrire le
+223:   coût, la boucle n'est pas encore une notion du moteur.
+224: 
+225: ### 4.2 Boucle du milieu + porte à zéro — **N, B13** (le cœur du transfert)
+226: 
+227: - **Mesure** : contenu 
+… [2173 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "new_string": "- **Mesure** : Go de poids lus par jeton et ms/jeton, **avec** et **sans** boucle ; deux nombres,\n  `actifs/passe` et `lus/jeton`. **Contrôle** : boucle sur la **dernière** moitié (même … [5249 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && wc -l reports/rapport-inkling-2-mini.md", "description": "Compter"}`
+
+  ```
+245 reports/rapport-inkling-2-mini.md
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "limit": 70}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md</path>
+<type>file</type>
+<content>
+1: # Inkling 2 Mini (Thinking Machines, 20/11/2026) — la boucle, la précision native, et ce que Drave peut en tirer
+2: 
+3: > **Note de veille, pas un résultat.** La seule mesure faite ce matin est une **comptabilité** de
+4: > lectures de poids (§ 2.2), rejouable en une seconde ; les expériences sont **proposées**.
+5: > **Lignes de roadmap** : **N** et **B13** d'abord ; **A2.6/A4**, **A5/A6** et **N2** ensuite.
+6: > **Date** : 2026-11-24. **Source** : [Introducing Inkling 2 Mini](https://thinkingmachines.ai/news/inkling-2-mini/).
+7: > **Ce qui pourrait rendre cette note fausse** : l'article est un **communiqué**, ses chiffres sont
+8: > auto-déclarés, ses harnais varient (il le dit) et rien n'est reproduit ici ; les chiffres de Drave
+9: > cités sont dans les fiches liées.
+10: 
+11: ## 1. Ce que dit l'article
+12: 
+13: ### 1.1 Le dispositif
+14: 
+15: | élément | valeur |
+16: |---|---|
+17: | architecture | transformer **bouclé**, **24 couches**, 4 blocs de 6 ; les **deux blocs du milieu** tournent **3×**, le premier et le dernier **1×** |
+18: | applications | **48 app
+… [4939 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "limit": 80, "offset": 70}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md</path>
+<type>file</type>
+<content>
+70: mieux) ; avec `--recurrence-max 2` l'itération devient **plate** (88,0 / 87,9 / 88,3) mais **le t = 1
+71: perd ≈ 5–6 points** — « précis ou itérable », il n'y a pas de milieu ([§ 16–18](rapport-modele-drave.md)).
+72: Inkling change **quatre** choses : (a) on ne boucle que le **milieu**, (b) prélude et bloc final
+73: restent à une passe, (c) les poids sont partagés **dans le milieu seulement**, (d) une **porte**
+74: injecte le message du passage précédent et **bloque à zéro à l'init** — le pas 2 ne voit rien du pas
+75: 1, et le gain monte. Drave a testé (c) **seul** (`--partage`, toutes les couches), pas (a), (b) ni (d).
+76: 
+77: **Expérience.** `--boucle-milieu 2:4 --porte-message 0` dans
+78: [`tools/entrainer_moteur.py`](../tools/entrainer_moteur.py) (à côté de `--recurrence-max`, l. 749) ;
+79: `--couches 6 --dim 192 --experts 8 --partage --recurrence-max 3 --pas 2000` (4 bras) ; contenu avec
+80: [`tools/iterer_bloc.py`](../tools/iterer_bloc.py) (`--iterations 1,2,4`), bpb avec
+81: [`tools/bpb_natif.py`](../tools/bpb_natif.py). **Mesure** : contenu à t = 1
+… [5670 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "new_string": "Le bus paie le calcul au prorata de l'**activité** (des faits, des listes valuées) ; une boucle est un\n**calendrier déterministe de lectures répétées**, sans zéro à sauter. Le harnais l … [1181 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "new_string": "384 → 128 experts (**2/3**), les plus utilisés **par couche**, puis **1 T** de jetons distillés d'un\nplus gros modèle. Point que le post ne dit pas : à **8 experts actifs constants**, l … [981 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md has been updated successfully.
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "limit": 20, "offset": 134}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md</path>
+<type>file</type>
+<content>
+134: ### 2.4 Élaguer puis guérir par distillation — l'ingrédient manquant est le professeur · **A6, N2**
+135: 
+136: 384 → 128 experts (**2/3**), les plus utilisés **par couche**, puis **1 T** de jetons distillés d'un
+137: plus gros modèle. Point que le post ne dit pas : à **8 experts actifs constants**, l'élagage ne
+138: réduit **pas** les lectures par jeton (8 avant comme après) ; il réduit l'**empreinte**, donc le gain
+139: de débit est un effet de **mémoire/cache**, pas d'activité. Drave a
+140: mesuré que prune → réentraînement est le **pire** des trois supports à 11,3 M (+0,2439 bpb contre
+141: +0,2272 pour le préfixe imposé, +0,2826 pour le masque aléatoire) — mais **sans professeur**
+142: ([fiche](rapport-natif-listes-12m.md)). Or le trainer a déjà `--enseignant` et `--alpha-distill`, et
+143: le natif 34 M est un MoE **8 experts, top-2** : le test ne demande **pas** le 30B local (8 → 3 garde
+144: 2 actifs sur 3, 67 %, contre 8 sur 128 chez eux — échelle, pas mécanisme).
+145: 
+146: **Expérience.** `--elagage-experts 3` (sélection par usage) dans
+147: [`too
+… [650 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "new_string": "réduit **pas** les lectures par jeton (8 avant comme après) ; il réduit l'**empreinte**, donc le gain\nde débit est un effet de **mémoire/cache**, pas d'activité. Drave a mesuré que prun … [372 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "new_string": "mêmes jetons. **Coût** : ≈ 3 min/bras à 575 k, ≈ 8 min à 11 M. **Falsification** : si le professeur\nne change pas la pente, « guérir » est un mot pour « réentraîner ».", "old_string": " … [170 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md has been updated successfully.
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "limit": 70, "offset": 150}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md</path>
+<type>file</type>
+<content>
+150: **contrôle** : prune + continuation sans professeur, prune **aléatoire** + professeur, pas de prune +
+151: mêmes jetons. **Coût** : ≈ 3 min/bras à 575 k, ≈ 8 min à 11 M. **Falsification** : si le professeur
+152: ne change pas la pente, « guérir » est un mot pour « réentraîner ».
+153: 
+154: ### 2.5 La boucle achète du sériel, pas des faits — le banc transitif existe déjà · **B13, N**
+155: 
+156: Le trou de l'article est aussi le nôtre : multi-hop et long contexte montent, les faits en livre fermé
+157: ne bougent pas — et le goulot du natif Drave est **données/connaissances + composition**, pas la
+158: profondeur sérielle. Mais la **mesure** est propre et pas chère :
+159: [`tools/corpus_raisonnement.py`](../tools/corpus_raisonnement.py) génère des chaînes transitives
+160: **2–6 entités**, FR/EN, avec **cycle** et **paires indépendantes** comme contrôles et un split 70/30.
+161: Entraîner le natif avec **1** puis **3** passes médianes, mesurer l'exactitude par longueur de
+162: chaîne. **Contrôle** : chaînes **vues** (mémorisation : doit être > hasard, sinon le 
+… [5109 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "offset": 220}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md</path>
+<type>file</type>
+<content>
+220: ### 4.2 Boucle du milieu + porte à zéro — **N, B13** (le cœur du transfert)
+221: 
+222: - **Mesure** : contenu à t = 1/2/4 (`iterer_bloc.py`) et bpb à t = 1/3 (`bpb_natif.py`) ; critère
+223:   **t = 1 ≈ 82,9** *et* **t = 4 ≤ 82,9**. **Contrôle** : dernier bloc bouclé (même coût), porte
+224:   **fixée à 1**, et les deux bras existants (82,9 / 88,4).
+225: - **Fichier/commande** : `--boucle-milieu 2:4 --porte-message 0` dans [`tools/entrainer_moteur.py`](../tools/entrainer_moteur.py) (l. 749) ; `python3 tools/entrainer_moteur.py --couches 6 --dim 192 --experts 8 --partage --recurrence-max 3 --pas 2000 --sortie /tmp/e1.pt` puis `python3 tools/iterer_bloc.py --partage /tmp/e1.pt --iterations 1,2,4`. **Coût** : ≈ 8 min GPU pour 4 bras. **Falsification** : la pénalité de t = 1 reste → la falaise est le partage.
+226: 
+227: ### 4.3 Transitif natif 1 vs 3 passes — **B13, N** (l'arbitre de qualité)
+228: 
+229: - **Mesure** : exactitude par longueur de chaîne 2–6, à 1 et 3 passes médianes. **Contrôle** :
+230:   chaînes **vues** (le banc marche-t-il ?), **cycles** (s'abs
+… [2915 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && awk 'length($0)>200 {print NR\": \"length($0)}' reports/rapport-inkling-2-mini.md && echo --- && awk 'length($0)>0 {s+=length($0); n++} END {print \"lignes non vides\", n, \"chars\", s}' reports/rapport-inkling-2-mini.md", "descripti … [39 caractères tronqués]`
+
+  ```
+24: 220
+218: 362
+225: 459
+232: 377
+242: 380
+243: 372
+244: 794
+245: 321
+---
+lignes non vides 209 chars 21222
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/verifier_liens.py 2>&1 | tail -3 && python3 tools/taille_documents.py 2>&1 | tail -6", "description": "Liens et budget"}`
+
+  ```
+✅ 5376 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code)
+  avertissements :
+     · 70 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ❌ 2 violation(s) :
+     · docs/README.md : 1022 mots > budget 1000 (T1)
+     · docs/pilotage/roadmap.md : 9339 mots > budget 9000 (T1)
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "new_string": "- **« Une boucle n'ajoute pas de faits »** — l'article le dit : AA-Omniscience, SimpleQA, SimpleVQA,\n  WorldVQA sont **invariants** au nombre de passes ; seuls multi-hop, long contexte  … [665 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "new_string": "Deux lectures : (i) la **position ne change presque pas le coût** (3,731 vs 3,759), donc une\ndifférence de qualité n'est pas un artefact de coût ; (ii) le 30B bouclé lirait **20,1 %** d … [668 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && wc -l reports/rapport-inkling-2-mini.md && python3 tools/verifier_liens.py 2>&1 | tail -2", "description": "Compter et vérifier les liens"}`
+
+  ```
+250 reports/rapport-inkling-2-mini.md
+  ✅ 5376 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code)
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "new_string": "- **Interprétabilité et ouverture** : le post annonce un accès (NDIF, Goodfire), pas un résultat ;\n  l'axe mécaniste de Drave est le **bus et le diff par couche**. Poids ouverts ≠ entra … [321 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "new_string": "**En second rideau** : prune + guérir (2.4, **A6/N2**) et QAT 4 bits dès l'init (2.3, **A5/N**), qui\nréutilisent le trainer sans le 30B ; la sortie précoce (2.6) attend un modèle bouclé … [632 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && wc -l reports/rapport-inkling-2-mini.md", "description": "Compter"}`
+
+  ```
+248 reports/rapport-inkling-2-mini.md
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "new_string": "- **Limites déclarées** — pas le meilleur en chat multi-tours ni en instructions contraintes :\n  MultiChallenge **50,0 %**, ComplexConstraints **33,4 %**, « derrière Qwen3.8-27B » — mai … [427 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "new_string": "  local (18,55 Go, deux cartes), pas la même machine. Et 2,2 T jetons de RL + 1 T de guérison + le\n  préentraînement de la « mainline » contre **34 M / 1,017 Go** épinglé chez Drave : l … [390 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && wc -l reports/rapport-inkling-2-mini.md && python3 tools/verifier_liens.py 2>&1 | tail -2 && git status --short | head -20", "description": "Contrôles finaux et état git"}`
+
+  ```
+248 reports/rapport-inkling-2-mini.md
+  ✅ 5376 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code)
+M  docs/pilotage/en-cours.md
+ M journal/README.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/b241c85d-2496-429c-b70e-fb63308fca7c/digest.md
+ M journal/sessions/b241c85d-2496-429c-b70e-fb63308fca7c/rapport.md
+ M journal/sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md
+ M journal/sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md
+?? reports/listes-diag-recette.json
+?? reports/rapport-inkling-2-mini.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -nE '\\b(le|la|les|de|des|du|un|une|et|à|en|que|qui|pour|sur|dans)\\s+\\1\\b' reports/rapport-inkling-2-mini.md | head; echo \"---titres\"; grep -c '^#' reports/rapport-inkling-2-mini.md; echo \"---tableaux\"; grep -c '^|' repor … [166 caractères tronqués]`
+
+  ```
+---titres
+17
+---tableaux
+11
+---doubles espaces
+30:  milieu contre **1,24–1,36×** pour la fin, **27/28** évaluations ; le non-bouclé coûte **7,5 %**
+31:  d'entraînement en moins mais **140 %** d'inférence en plus pour la même perte sur 512 k. Le choix
+32:  du milieu recoupe Drave : *« le sens est au milieu, la langue à la fin »* (couche 18/36, dernière
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/revue_documentation.py 2>&1 | grep -iE \"inkling|alert|❌|✅\" | head -20", "description": "Revue doc ciblée"}`
+
+  ```
+❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/revue_documentation.py 2>&1 | tail -12", "description": "Voir l'anomalie de revue"}`
+
+  ```
+revue de documentation · 850 fiche(s) · 1182 JSON · 133 doc(s) · 93 porte(s) · 8 chapitre(s)
+  ❌ 1 anomalie(s) :
+     · compteurs : en-cours.md dit 1181 JSON, le disque en a 1182
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "new_string": "1, et le gain monte. Drave a testé le partage et la répétition **sur toutes les couches**\n(`--partage --recurrence-max`), pas (a), (b) ni (d).", "old_string": "1, et le gain monte. Drav … [80 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md has been updated successfully.
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "limit": 12, "offset": 68}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md</path>
+<type>file</type>
+<content>
+68: 
+69: ### 2.1 Boucler le milieu avec une porte à zéro — la réponse à notre falaise · **N, B13**
+70: 
+71: Drave a déjà mesuré la boucle et le résultat est une **falaise** : un bloc partagé entraîné sans
+72: récurrence donne un contenu de **82,9 / 84,2 / 86,7** (t = 1/2/4, erreur relative, plus bas est
+73: mieux) ; avec `--recurrence-max 2` l'itération devient **plate** (88,0 / 87,9 / 88,3) mais **le t = 1
+74: perd ≈ 5–6 points** — « précis ou itérable », il n'y a pas de milieu ([§ 16–18](rapport-modele-drave.md)).
+75: Inkling change **quatre** choses : (a) on ne boucle que le **milieu**, (b) prélude et bloc final
+76: restent à une passe, (c) les poids sont partagés **dans le milieu seulement**, (d) une **porte**
+77: injecte le message du passage précédent et **bloque à zéro à l'init** — le pas 2 ne voit rien du pas
+78: 1, et le gain monte. Drave a testé le partage et la répétition **sur toutes les couches**
+79: (`--partage --recurrence-max`), pas (a), (b) ni (d).
+
+(Showing lines 68-79 of 249. Use offset=80 to continue.)
+</content>
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "new_string": "Inkling change **quatre** choses : (a) on ne boucle que le **milieu**, (b) prélude et bloc final\nrestent à une passe, (c) les poids sont partagés **dans le milieu seulement**, (d) une * … [707 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && wc -l reports/rapport-inkling-2-mini.md && sed -n '69,82p' reports/rapport-inkling-2-mini.md", "description": "Vérifier la ligne 2.1"}`
+
+  ```
+249 reports/rapport-inkling-2-mini.md
+### 2.1 Boucler le milieu avec une porte à zéro — la réponse à notre falaise · **N, B13**
+
+Drave a déjà mesuré la boucle et le résultat est une **falaise** : un bloc partagé entraîné sans
+récurrence donne un contenu de **82,9 / 84,2 / 86,7** (t = 1/2/4, erreur relative, plus bas est
+mieux) ; avec `--recurrence-max 2` l'itération devient **plate** (88,0 / 87,9 / 88,3) mais **le t = 1
+perd ≈ 5–6 points** — « précis ou itérable », il n'y a pas de milieu ([§ 16–18](rapport-modele-drave.md)).
+Inkling change **quatre** choses : (a) on ne boucle que le **milieu**, (b) prélude et bloc final
+restent à une passe, (c) les poids sont partagés **dans le milieu seulement**, (d) une **porte**
+injecte le message du passage précédent, **nul à l'init** (le pas 2 ne voit rien du pas 1), puis son
+gain monte. Drave a testé le partage et la répétition **sur toutes les couches**
+(`--partage --recurrence-max`), pas (a), (b) ni (d).
+
+**Expérience.** `--boucle-milieu 2:4 --porte-message 0` dans
+[`tools/entrainer_moteur.py`](../tools/entrainer_moteur.py) (à côté de `--recurrence-max`, l. 749) ;
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md", "new_string": "injecte le message du passage précédent, **nul à l'init** : chaque passe repart du prélude, donc les\ntrois passes sont identiques et le modèle vaut le non-bouclé ; le gain monte ensuite … [380 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inkling-2-mini.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && wc -l reports/rapport-inkling-2-mini.md && sed -n '75,80p' reports/rapport-inkling-2-mini.md", "description": "Vérifier après edit mécanisme"}`
+
+  ```
+249 reports/rapport-inkling-2-mini.md
+Inkling change **quatre** choses : (a) on ne boucle que le **milieu**, (b) prélude et bloc final
+restent à une passe, (c) les poids sont partagés **dans le milieu seulement**, (d) une **porte**
+injecte le message du passage précédent, **nul à l'init** : chaque passe repart du prélude, donc les
+trois passes sont identiques et le modèle vaut le non-bouclé ; le gain monte ensuite. Drave a testé le
+partage et la répétition **sur toutes les couches** (`--partage --recurrence-max`), pas (a), (b) ni (d).
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sha256sum reports/rapport-inkling-2-mini.md && git diff --no-index --stat /dev/null reports/rapport-inkling-2-mini.md; echo \"[diff exit $? — 1 attendu]\"", "description": "Empreinte et stat du fichier"}`
+
+  ```
+9c571f02d439cd49dfc5f4d749e1738b568d6eca7b72dd71de8715cab47ba143  reports/rapport-inkling-2-mini.md
+ /dev/null => reports/rapport-inkling-2-mini.md | 249 +++++++++++++++++++++++++
+ 1 file changed, 249 insertions(+)
+[diff exit 1 — 1 attendu]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && awk 'BEGIN{FS=\"|\"} /^\\|/ {print NR\": \"NF-2\" cellules\"}' reports/rapport-inkling-2-mini.md | head -12 && echo --- && git status --short reports/rapport-inkling-2-mini.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md AGENTS … [54 caractères tronqués]`
+
+  ```
+15: 2 cellules
+16: 2 cellules
+17: 2 cellules
+18: 2 cellules
+19: 2 cellules
+20: 2 cellules
+21: 2 cellules
+22: 2 cellules
+23: 2 cellules
+24: 2 cellules
+25: 2 cellules
+---
+?? reports/rapport-inkling-2-mini.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short | head -15 && echo --- && git log --oneline -2", "description": "État git courant"}`
+
+  ```
+?? reports/listes-diag-recette.json
+?? reports/rapport-inkling-2-mini.md
+---
+ceabf8c3 ÉTAT — L'EN-TÊTE PASSE AU 24/11 : DÉCODEUR RUST, LE 34 M TRANCHE À ~11 M, LA LOCALISATION DIT QUE L'ENTRÉE DU FFN PORTE L'EFFET
+355498e3 CAMPAGNE — LE 34 M TRANCHE (DENSE 2,0924, MASQUÉ 2,2207 : +0,128, LA PARCIMONIE PERD AU-DESSUS DE ~11 M) ; LA LOCALISATION MONTRE QUE L'ENTRÉE DU FFN PORTE L'EFFET (GATE+UP SEULS : 2,7726, MIEUX QUE LES TROIS) ET LE MIROIR À 6 000 PAS S'INVERSE (0,994 CONTRE 0,982 DE MOTS VALIDES)
+  ```
+
+### 🤖 Assistant
+
+⏵ Envoi du résultat au parent et vérifications finales
+
+- **send_message** `{"agent_id": "a9775987-49a7-4c03-82b1-375e8f0c5e03", "message": "Résultat — note de veille Inkling 2 Mini → Drave.\n\nFICHIER CRÉÉ : `reports/rapport-inkling-2-mini.md` (249 lignes, sha256 9c571f02…ba143), non committé, non staged. `git diff --no-index --stat /dev/null reports/rapport-inkling-2-mini … [3204 caractères tronqués]`
+
+  ```
+message delivered to agent a9775987-49a7-4c03-82b1-375e8f0c5e03
+  ```
+
+### 🤖 Assistant
+
+⏵ Note livrée, vérifiée, et transmise au parent
+
+## Diff
+
+**Fichier neuf** : `reports/rapport-inkling-2-mini.md` — **249 lignes**, untracked (`??`), non committé.
+
+```
+$ git diff --no-index --stat /dev/null reports/rapport-inkling-2-mini.md
+ /dev/null => reports/rapport-inkling-2-mini.md | 249 +++++++++++++++++
+ 1 file changed, 249 insertions(+)
+```
+
+Structure : §1 ce que dit l'article (dispositif + 11 claims vérifiés/critiqués) · §2 six idées avec
+ligne A/B/N/R, mécanisme, plus petite expérience, mesure, contrôle, coût · §3 ce qui ne s'applique
+pas/risques · §4 trois expériences prioritaires · §5 sources. Je n'ai touché ni `en-cours`, ni
+`roadmap`, ni `AGENTS` ; aucun autre fichier modifié de mon fait, aucun commit, aucun gros
+entraînement (la seule mesure est une arithmétique d'en-tête GGUF, < 1 s). Liens : 5 376 OK ;
+budget : inchangé (les 2 violations `docs/README` et `roadmap` sont préexistantes).
+
+## Résumé en 10 lignes
+
+1. **Inkling 2 Mini** : 24 couches bouclées, milieu ×3 (48 applications), MoE 26,4 B / 3,4 B actifs /
+   5,4 B lus par jeton, NVFP4 sur 20 couches + MXFP8 sur 4, ~20 Go, DeepSWE 48,2 %, Vals 46,5 %.
+2. Le mécanisme gagnant n'est pas « boucler » : boucler **le milieu**, garder prélude/final à une
+   passe, partager le milieu, et une **porte nulle à l'init** — chaque passe repart du prélude, donc
+   les trois passes sont identiques au départ et **t = 1 vaut le non-bouclé**.
+3. Drave a mesuré la **falaise** : 82,9 (sans récurrence) → 88,0/88,4 (`--recurrence-max 2/4`),
+   « précis ou itérable » ; Inkling donne précisément le degré de liberté manquant.
+4. La comptabilité de l'article est **cohérente** (5,4 = 2 × 2,7 ; 3,4 = 2,7 + 0,7), mais le tableau
+   étiquette 5,4 comme « actifs » alors que c'est le **total lu par jeton** : convention à nommer.
+5. Mesure du jour sur le 30B local : **2,095 Go/jeton** ; milieu ×3 = **3,731 Go (+78,1 %)**, dernière
+   moitié ×3 = **3,759** (même coût), tout ×3 = **5,423** ; **20,1 %** des poids/jeton comme Inkling.
+6. **NVFP4 natif = « entraîner dans le format »** : +18,6 % de bpb en post-hoc contre +0,15 % en
+   imposé (`liste-h`) ; mais 10 % de FFN coûtent +10,8 % à 11,3 M, et le dense 4 bits gagne au-delà
+   de ~11 Mo.
+7. L'élagage 384 → 128 ne réduit **pas** les lectures/jeton (8 actifs constants), seulement
+   l'empreinte : le « plus rapide » est un effet **mémoire/cache**, pas d'activité.
+8. Le vrai ingrédient manquant de « pruning and healing » est le **professeur** (1 T jetons
+   distillés) ; Drave a `--enseignant` et un petit MoE natif, donc le test est faisable sans le 30B.
+9. Claims fragiles : **ComplexConstraints** contredit par le tableau (Qwen 30,1 < Inkling 33,4), la
+   vitesse est un **plafond théorique BF16 614 Go/s**, et la monitorabilité « pas de réduction » est
+   une conjonction de nuls (plancher, n = 184, sélection).
+10. Ce qui ne s'applique pas : pas de **FP4 sur Turing SM 7.5**, 10³–10⁶ d'écart de jetons/calcul,
+    boucle ≠ remède au goulot données/composition, et la **CoT n'est pas la trace de Drave**.
+
+## Les 3 expériences et leurs contrôles négatifs
+
+**1. Comptabilité + trace des passes — A2.6/A4** (le moins cher, il conditionne le reste)
+- *Mesure* : Go de poids lus/jeton et ms/jeton, avec et sans boucle ; deux nombres seulement,
+  `actifs/passe` et `lus/jeton`.
+- *Contrôle négatif* : boucle sur la **dernière** moitié (même coût, autre position) et **zéro
+  expert** (plancher non-expert) — le milieu et la fin doivent **coûter pareil**.
+- *Commande* : `--boucle 12:36:3` dans `tools/analyse_octets_par_jeton.py`, puis `--boucle 24:48:3`
+  et `--experts-par-jeton 0` ; `passe`/`boucles` dans la trace A2.6 et le DRVM. *Coût* : 1 s + ~20 lignes.
+
+**2. Boucle du milieu + porte à zéro — N/B13** (le cœur du transfert)
+- *Mesure* : contenu à t = 1/2/4 (`iterer_bloc.py`) et bpb à t = 1/3 (`bpb_natif.py`) ; critère
+  **t = 1 ≈ 82,9** *et* **t = 4 ≤ 82,9**.
+- *Contrôle négatif* : boucle sur le **dernier** bloc (`--boucle-milieu 4:6`) et porte **fixée à 1**
+  (`--porte-message 1`), plus les deux bras existants (82,9 sans récurrence / 88,4 avec).
+- *Commande* : `--boucle-milieu 2:4 --porte-message 0` dans `tools/entrainer_moteur.py` (l. 749) ;
+  `--couches 6 --dim 192 --experts 8 --partage --recurrence-max 3 --pas 2000` (4 bras). *Coût* : ~8 min GPU.
+
+**3. Transitif natif 1 vs 3 passes — B13/N** (l'arbitre de qualité)
+- *Mesure* : exactitude par longueur de chaîne 2–6, à 1 et 3 passes médianes.
+- *Contrôle négatif* : chaînes **vues** (le banc marche-t-il ?), **cycles** (doit s'abstenir),
+  **paires indépendantes** (réponse arbitraire) ; le contrôle décisif est le bras **mémorisé** — s'il
+  est à 0, le banc est cassé, pas la boucle.
+- *Commande* : `python3 tools/corpus_raisonnement.py --exemples 300 --sortie /tmp/transitif.json`,
+  conversion en texte, `tools/entrainer_moteur.py --corpus …` ; `tools/evaluer_transitif.py`
+  (à ajouter, ~60 lignes). *Coût* : ~6 min GPU.
+
+**Second rideau** : prune + guérir par professeur (A6/N2) et QAT 4 bits dès l'init (A5/N) ; la sortie
+précoce (N3.3) attend un modèle bouclé qui vaille la peine d'être écourté. Détail complet, coûts et
+falsifications dans `reports/rapport-inkling-2-mini.md`.
+

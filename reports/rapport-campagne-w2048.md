@@ -75,7 +75,7 @@ contradiction avec le 11,3 M est réelle, et elle tient au **rapport capacité/d
 | Huffman absolu dominé par le code d'ensemble (×1,7 à ×3,3) | **solide** (4 campagnes, 3 largeurs) |
 | le préfixe partagé divise le coût des adresses de 35 à 41 % | **solide** (idem) |
 | le gain du préfixe décroît avec la densité | **solide** (−41/−39/−35 %) |
-| la parcimonie aide ou nuit selon la taille du modèle | **mesuré** : −0,454 à 1,85 M, +0,227 à 11,3 M ; le confondant d'init est levé |
+| la parcimonie aide ou nuit **selon la recette** | **mesuré** : −0,754 (192/16/1e-3) contre +0,304 (256/32/5e-4) au MÊME modèle ; la taille est un confondant, pas une cause |
 | `hubs` > `uniforme` en qualité | **contredit** à 1,85 M, confirmé à 11,3 M |
 
 ## 5. Le point de capacité à 2,8 M : la parcimonie aide encore, et le dense ne bouge pas
@@ -89,11 +89,20 @@ Troisième point de la courbe (même dispositif, `d_model = 96` → **2 760 392*
 | 11,30 M (W = 2 304) | 2,1137 | 2,3963 | 2,3409 | **+0,283** |
 | **34,30 M** (W = 4 096) | **2,0924** | **2,2207** | 2,2304 | **+0,128** |
 
-**Un confondant de recette** : les deux petits points suivent la recette du **banc** (`seq` 192,
-lot 16, `lr` 1e-3), les deux grands celle du **natif** (`seq` 256, lot 32, `lr` 5e-4). Le
-basculement **corrèle** avec la taille mais il est **confondu avec la recette** : le contrôle
-propre est le même point à l'autre recette (2,76 M en recette native, 11,3 M en recette de banc),
-et il n'est pas encore fait.
+**Le basculement n'est pas la taille : c'est la RECETTE.** Le contrôle propre a été fait — le
+**même modèle de 2,76 M** entraîné aux deux recettes :
+
+| 2,76 M, même architecture | recette du banc (`seq` 192, lot 16, `lr` 1e-3) | recette du natif (`seq` 256, lot 32, `lr` 5e-4) |
+|---|---:|---:|
+| `libre` (dense) | 3,5899 | **2,7578** |
+| `uniforme` 10 % | **2,8364** | 3,0622 |
+| **écart (masqué − dense)** | **−0,754** | **+0,304** |
+
+**Le même modèle, la même densité, le même nombre de pas : l'ordre s'inverse** (1,06 bpb de
+bascule). La « courbe de capacité » du § 5 est donc **confondue avec la recette** et ne doit pas
+se lire comme un effet de taille : la recette native (contexte 256, lot 32, `lr` 5e-4) sert le
+**dense** et dessert le **masqué** ; la recette du banc fait l'inverse. Ce qui reste solide, c'est
+le **code d'adresses** (§ 2), qui ne dépend ni de l'une ni de l'autre.
 
 **Ce n'est pas un effet de capacité au sens ordinaire** : le dense **ne bouge pas** de 1,85 à
 2,76 M (3,5759 → 3,5899, +0,014 quand la capacité augmente de 50 %), alors que le masqué

@@ -7,12 +7,12 @@
 | Identifiant | `a9775987-49a7-4c03-82b1-375e8f0c5e03` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-22 09:31 |
-| Durée | 46.9 h |
-| Tours | 22 |
-| Messages | 392 |
-| Appels d'outils | 436 |
+| Durée | 47.3 h |
+| Tours | 23 |
+| Messages | 395 |
+| Appels d'outils | 438 |
 | Fichiers touchés | 26 |
-| Commandes | 344 |
+| Commandes | 345 |
 | Sous-agents | 1 |
 | Commits | 9 |
 | Compactages de contexte | 1 |
@@ -62,6 +62,8 @@
 **Tour 21** — arrête le service locale llama
 
 **Tour 22** — bien. Maintenant démarre un sous-agent pour étudier comment s'inspirer de https://thinkingmachines.ai/news/inkling-2-mini/ dans drave
+
+**Tour 23** — Agent b241c85d-2496-429c-b70e-fb63308fca7c sent a message:  Résultat — note de veille Inkling 2 Mini → Drave.  FICHIER CRÉÉ : `reports/rapport-inkling-2-mini.md` (249 lignes, sha256 9c571f02…ba143), non committé, non staged. `git diff --no-index --stat /dev/null reports/rapport-inkling-2-mini.md` → 1 file, 249 insertions. Je n'ai touché ni `en-cours`, ni `roadmap`, ni `AGENTS` ; aucun gros entraîn … [3086 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -1191,6 +1193,17 @@ Le point le plus intéressant pour Drave est la **monitorabilité** : l'horizon 
 Il est **19 h 08** : on est encore en **remisée** jusqu'à **19 h 30**. Le sous-agent tourne sur l'**API** (`deepseek-flash`) puisque le serveur llama local est **arrêté** ; c'est une tâche « penser/écrire », mais si el
 … [429 caractères tronqués]
 
+### Tour 23 — Agent b241c85d-2496-429c-b70e-fb63308fca7c sent a message:  Résultat — note de veille Inkling 2 Mini → Drave.  FICHIER C … [3366 caractères tronqués]
+
+*2 appels d'outils.* Actions notables :
+
+- read
+- bash — Verify Inkling note claims and status
+
+**Synthèse produite :**
+
+⏵ Le sous-agent a rendu sa note. Je la lis, je vérifie les chiffres/clés, puis je l'intègre à l'état.
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
@@ -1270,7 +1283,7 @@ Il est **19 h 08** : on est encore en **remisée** jusqu'à **19 h 30**. Le sous
 - **T1** Inspect en-cours format without long session
 - **T1** Read results protocol
 - **T1** Read continuity intro and filing rules
-- … et 304 autres
+- … et 305 autres
 
 ## 4. Mesures et résultats marquants
 

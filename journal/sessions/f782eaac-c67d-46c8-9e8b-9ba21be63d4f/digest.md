@@ -8733,3 +8733,31 @@ processus : vivant (2)
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\nimport re\ns=re.sub(r\"\\*\\*Mis à jour : [^*]+\\*\\*\", \"**Mis à jour : 2026-11-24, 8 h 40 HNE (moteur : décodeur Rust de `liste-h`, … [602 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 4000 mots (budget 4 000)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[still running after 60000ms; moved to background job bash-448]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-448", "timeout_ms": 120000, "wait": true}`
+
+  ```
+create mode 100644 journal/2026-11-24/modele.md
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "sleep 200; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; bash tools/suivi_campagne.sh work/listes/diag-recette.log 2; grep -E \"^    bpb [0-9]\" work/listes/diag-recette.log", "description": "Collecter le contrôle de recette", "timeoutMs": 260000}`
+
+  ```
+mar 24 nov 2026 08:47:21 EST
+courses : 2/2 · en cours : uniforme d=0.1 graine=1 · 2500 pas (bpb 3.0801)
+processus : AUCUN
+  ✅ campagne terminée (2/2)
+    bpb 2.7578 · hubs 0 · hub_bitmap 2048.0 · huffman 2229.0 bits/liste
+    bpb 3.0622 · hubs 0 · hub_bitmap 2048.0 · huffman 2246.7 bits/liste
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-campagne-w2048.md\"); s=p.read_text()\ns=s.replace(\"**Un confondant de recette** : les deux petits points suivent la recette du **banc** (`seq` 192,\\nlot 16, `lr`  … [2621 caractères tronqués]`
