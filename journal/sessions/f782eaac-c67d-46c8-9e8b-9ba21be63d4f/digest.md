@@ -10769,3 +10769,362 @@ porte-sessions 1
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/references-non-regression.md\"); s=p.read_text()\ns=s.replace(\"\"\"# Références de non-régression\n> **Passe — 2026-11-23 :**\"\"\",\n\"\"\"# Références de non-régres … [1025 caractères tronqués]`
+
+  ```
+ok
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  T0 max : 4000 mots (budget 4 000)
+[still running after 60000ms; moved to background job bash-556]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-556", "timeout_ms": 120000, "wait": true}`
+
+  ```
+16 files changed, 464 insertions(+), 26 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; git status --short | head -5; git log --oneline -6 | cut -c1-95; pgrep -fc \"toutes-les-portes\" || echo \"aucune passe\"; bash tools/porte-a2.6-experts.sh 2>&1 | tail -1; bash tools/porte-sessions.sh 2>&1 | tail -1", "descript … [34 caractères tronqués]`
+
+  ```
+mar 24 nov 2026 14:42:01 EST
+11c5ac5d PORTES — PASSE DU 24/11 : 93 PORTES, 90/3 ; INDICE ET MELANGE STRUCTURELLES ; SESSIONS
+3ed968d1 A2.6 — CLOS : LA RÈGLE VOIT, COMPTE LES CLUSTERS ET DÉCIDE ; LA ROADMAP DÉSIGNE A6.2 (
+0bca5c7a A2.6 — DRAVE_COUT_MAX_S ENTRE DANS VARS_LUES (LE TEST LE RÉCLAMAIT : TOUTE LECTURE DRA
+d3e9258d A2.6 — LA DÉCISION EST BRANCHÉE : LA RÈGLE DIT LE SUPPORT ET LE CACHE SUIT (VRAM 1,10 
+7587e549 ÉTAT — LA PUCE A2.6 SE RESSUERRE, T0 REVIENT À 4 000
+0a32c0be A2.6 — LES EXPERTS EN CLUSTERS SONT COMPTÉS : LE SCAN PAR SUFFIXE SOMME LES CLUSTERS (
+1
+  ✅ bande 4,93/6,99 Go/s · coût 156,9 ms pour 1,097 Go/jeton · refus nommé · trace
+PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+  ```
+
+### 🤖 Assistant
+
+⏵ A2.6 est clos et la passe de portes rend son verdict — je clôture
+
+## A2.6 — clos (les trois pièces qui manquaient)
+
+**1. Les clusters sont comptés.** `octets_experts_par_jeton` cherchait les tenseurs d'experts au
+nom exact ; dans un Gguf fusionné ils sont préfixés (`cl2/blk.7.ffn_gate_exps.weight`), donc le
+scan rendait **0** et la règle refusait de trancher. Elle cherche par **suffixe** et **somme**.
+Le test le prouve : deux clusters d'un tenseur 2×3×3 f32 → **144 octets**, et **72 par jeton**
+(2 experts lus sur 4). **149 tests verts.**
+
+**2. La décision est branchée.** La règle ne dit plus « refuse ou passe », elle dit le **support** :
+`Vram` crée le cache, `Ram` le refuse (« le support est la mémoire, pas la carte »), `Err` ne crée
+rien. Vérifié sur le vrai 30B :
+
+| réglage | trace |
+|---|---|
+| budget 1,0 s | `1.10 Go/jeton · 8 lecteurs · 6.99 Go/s · 156.9 ms/jeton → **VRAM**` · cache **29,0 Go** |
+| budget 0,05 s | `cache d'experts **REFUSÉ** par la règle de placement` |
+
+`DRAVE_COUT_MAX_S` rend le budget réglable — et le test `les_vars_lues_sont_completes` m'a
+attrapé : toute lecture `DRAVE_*` doit être déclarée dans `VARS_LUES`, la liste ne pourrit pas
+en silence.
+
+**3. La roadmap suit** : A2.6 clos, la prochaine action désignée est **A6.2** (le MoE 18,56 Go).
+
+## La passe de portes
+
+**93 portes, 90/3** (journal `work/portes-1124-12h33/`) :
+
+- `indice` (874 s) et `melange` (107 s) — **structurelles**, tolérées de référence ;
+- `sessions` — **de circonstance** : deux mandats au heartbeat périmé (un mandat mort depuis
+  5 h 30, passé `en pause` ; le mien, rafraîchi). **Repassée verte** après la passe.
+
+`codec-listes`, `drvm-listes`, `a2.6-experts`, `etat`, `tableaux` : vertes. La référence de
+non-régression porte la passe du 24/11.
+
+## État
+
+Arbre **propre**, T0 **4 000/4 000**, revue de documentation verte, journal à jour, aucun run.
+
+## La suite
+
+**A6.2 — le MoE local** (18,56 Go pour 16 Go de carte, PPL 37,2013, résidence 16 GiB) : la
+question est le **débit de résidence** — combien de jetons par seconde quand les experts sont
+streamés, et ce que le cache VRAM y change. Le dispositif est prêt (`DRAVE_GPU_EXPERTS`,
+`DRAVE_PREILIRE*`, la trace des experts à 1,10 Go/jeton) ; il manque la mesure comparative
+avec/sans cache sur une génération, et elle est bornée (~20 min sur le 30B).
+
+
+## Tour 10
+
+### 👤 Utilisateur
+
+continue en mode autonome jusqu'à demain 8h
+
+### 🤖 Assistant
+
+⏵ Programme autonome jusqu'à demain 8 h : je pose le goal, le plan et j'attaque A6.2
+
+- **create_goal** `{"objective": "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résidence du MoE 18,56 Go (débit avec et sans cache d'experts, PPL, RAM/VRAM), écrire la fiche et le JSON, committer ; (2) la campagne de nuit du chantier listes — le pas d'apprentissage est l'arte … [453 caractères tronqués]`
+
+> **Objectif** (create) : Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résidence du MoE 18,56 Go (débit avec et sans cache d'experts, PPL, RAM/VRAM), écrire la fiche et le JSON, committer ; (2) la campagne de nuit du chantier listes — le pas d'apprentissage est l'artefact, à 3 graines sur deux tailles, plus la passe de portes de fin de nuit — exécutée et écrite ; (3) l'état (docs/pilotage/en-cours.md), la roadmap et le journal tenus à jour à chaque résultat ; (4) chaque résultat porté par un commit avec son chiffre. Règles : la remisée 11:30-19:30 pour penser et préparer les scripts, la pleine 19:30-8:00 pour les runs préparés, l'agent au minimum. Ne jamais bloquer, ne jamais attendre.
+
+
+  ```
+{"goal":{"id":"goal-fa3da7eb-7f4d-4614-9d1c-7bb3ed190c0b","revision":1,"objective":"Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résidence du MoE 18,56 Go (débit avec et sans cache d'experts, PPL, RAM/VRAM), écrire la fiche et le JSON, committer ; (2) la campagne de nuit du chantier listes — le pas d'apprentissage est l'artefact, à 3 graines sur deux tailles, plus la passe de portes de fin de nuit — exécutée et écrite ; (3) l'état (docs/pilotage/en-cours.md), la roadmap et le journal tenus à jour à chaque résultat ; (4) chaque résultat porté par un commit avec son chiffre. Règles : la remisée 11:30-19:30 pour penser et préparer les scripts, la pleine 19:30-8:00 pour les runs préparés, l'agent au minimum. Ne jamais bloquer, ne jamais attendre.","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+- **todo_write** `{"todos": [{"content": "A6.2 — écrire et lancer la mesure de résidence du MoE 30B (avec/sans cache d'experts : tok/s, PPL, RAM/VRAM)", "status": "in_progress"}, {"content": "A6.2 — fiche + JSON + commit + état", "status": "pending"}, {"content": "Préparer la campagne de nuit « le pas d'apprentissage … [394 caractères tronqués]`
+
+  ```
+Updated todo list: 5 pending, 1 in progress, 0 completed.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rln \"A6.2\" reports/*.md | head -5; grep -rn \"A6.2\" docs/pilotage/roadmap.md | sed -n 3p", "description": "Trouver la fiche A6.2"}`
+
+  ```
+reports/INDEX.md
+reports/rapport-a26-bilan.md
+reports/rapport-a26-lot-disque.md
+reports/rapport-a2.6-reconnaissance.md
+reports/rapport-bilan-chantier.md
+238:[A3.4/A5.4/A6.2] lasts 1 day and is colored in #b03a2e
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rn \"A6.2\" reports/rapport-bilan-chantier.md | head -4; grep -rn \"A6.2\" docs/pilotage/roadmap.md | head -2", "description": "Voir ce que dit la roadmap sur A6.2"}`
+
+  ```
+169:| **A** | A6.2 « bloquée » | **A6.2 libre** (MoE 18,56 Go, PPL 37,2013, porte 54,5202) | D1–D8 ; A8.3b2 à nommer dans le graphe | [A](rapport-coordination-a.md) |
+243:| **D12** | **A6.2 libre** ; métrique M1 = octets lus au lot 192 ; mesurer en **offload CPU** ; **A8.3b2** à nommer ; A8.3 **opt-in** | 37,2013 ; 54,5202 ; ÷15,51 / ÷7,08 | ⏳ ; rapport A6.2, harnais |
+322:(p = 0,17), R15 baseline 0,8500, R16 « A6.2 bloquée faute de MoE », R17 A8.3b2 dans le graphe,
+343:| **A** | rapport A6.2 ; M1/M2/M3 ; harnais A8.3b2 ; 18/19 pins ; cache Q4_K si besoin | D1–D8 de la fiche | GPU 16 GiB ; code Q4_K | [A](rapport-coordination-a.md) |
+29:| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4/A5.4 bloqués** ; **A6.2 libre** (MoE 18 Go) ; **A2.6 clos** (experts 7,0 Go/s, **clusters comptés**, **décision branchée** : VRAM/RAM/refus) ; A3.2/A3.3, A8.3c/d mesurés ; le [lot](../theorie/glossaire/entrees/lot.md) ne divise pas les lectures denses (+27 %) ; **les listes** (23/11) : Huffman **×2,10**, **préfixe imposé −38 %**, **`liste-h` dans DRVM** (fichier ÷4,05, refus Rust) ([fiche](../../reports/rapport-drvm-listes.md)) | **A6.2** (le MoE 18,56 Go) ; **A
+… [330 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"A6.2\" -A 6 reports/rapport-coordination-a.md | head -30", "description": "Lire le protocole A6.2"}`
+
+  ```
+1:# A — coordination : A6.2 est libre, A8.3b2 est nommée mais hors du graphe
+2-
+3-> **Ligne de roadmap** : A (le moteur) · **Tâche** : J4.4 · **Date** : 2026-11-13, 22 h 45 HNE
+4-> · **Branche** : `s/v7` · **HEAD** : `dc78f223`
+5->
+6:> **Verdict** : **A6.2 n'est pas bloquée.** Le MoE local de 18 Go existe et tourne — la porte
+7-> de l'échange d'experts est **tenue** au HEAD, et `--ppl` redonne **37,2013**. Le seul blocage
+8-> est la **résidence mono-GPU 16 Go** (17,28 GiB > 16 GiB), avec une précision : le cache VRAM
+9-> d'experts n'est câblé que pour **MXFP4**, pas pour le **Q4_K** du modèle local. **A8.3b2 est
+10-> nommée** par A8.3b (« instrumenter `forward_lot` »), mais elle est **absente du backlog, de la
+11-> roadmap et du graphe** ; elle est libre. **Aucun fichier de A modifié** (ni `drave-core/`, ni
+12-> `data/`, ni `work/`) : deux fichiers neufs, celui-ci et son JSON.
+--
+19:**aucune** arête du graphe ne la porte. (3) Les décisions à prendre sont : requalifier A6.2 dans
+20-les docs, définir la métrique du « ÷10 », choisir l'environnement de mesure (offload maintenant,
+21-cache Q4_K plus tard), puis nommer A8.3b2, réparer son harnais (`LOT=1` est refusé par la porte
+22-actue
+… [449 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls tools/ | grep -i \"lot\\|a83\\|a6\" | head -8; grep -rln \"octets lus\\|lot 192\\|LOT=\" tools/*.sh 2>/dev/null | head -5", "description": "Chercher le harnais A6.2/A8.3b2"}`
+
+  ```
+mesure_lot_disque.sh
+mesure-prefill-lot.sh
+tools/campagne-benefices.sh
+tools/porte-prechargement.sh
+tools/sonde-passe-k3.sh
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && head -25 tools/mesure_lot_disque.sh; echo \"===\"; head -12 reports/rapport-a26-lot-disque.md 2>/dev/null", "description": "Lire le harnais de mesure du lot"}`
+
+  ```
+#!/bin/bash
+# mesure_lot_disque.sh — le préremplissage par LOTS, mesuré sur le DISQUE.
+#
+# POURQUOI CE SCRIPT EXISTE. Le batch 5 avait comparé `--lot 1` à `--lot 4..64`
+# sur le 30B : la première passe avait lu 10,9 Go et les suivantes ZÉRO octet. Le
+# protocole mesurait donc le cache de pages, pas le lot (§ 14 du rapport). Ce qui
+# manquait n'était pas le modèle : c'était **l'éviction**. On l'obtient sans être
+# root avec `posix_fadvise(POSIX_FADV_DONTNEED)` sur le fichier du modèle, qui
+# jette ses pages du cache — donc chaque réglage de lot repart à froid.
+#
+# CE QUI EST MESURÉ, PAR RÉGLAGE : les octets réellement lus (`File system
+# inputs`), le temps mur, le débit et la perplexité. Le lot doit diviser les
+# LECTURES ; s'il ne les divise pas, la mesure le dira.
+#
+# Usage :
+#   mesure_lot_disque.sh <modele.gguf> <ids> [--lots "1 2 4 8 16"] [--limit 192]
+#                        [--ctx 512] [--threads 20] [--journal F]
+set -u
+D=${D:-./drave-core/target/release/drave}
+MODELE=""; IDS=""; LOTS="1 2 4 8 16"; LIMIT=192; CTX=512; THREADS=20; JOURNAL=""
+while [ $# -gt 0 ]; do
+    case "$1" in
+        --lots) LOTS="$2"; shift 2 ;;
+        --limit) LIMIT="$2"; shift 2 ;;
+        --ctx) CT
+… [901 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 26,90p tools/mesure_lot_disque.sh", "description": "Lire le corps du harnais"}`
+
+  ```
+--threads) THREADS="$2"; shift 2 ;;
+        --journal) JOURNAL="$2"; shift 2 ;;
+        *) if [ -z "$MODELE" ]; then MODELE="$1"; else IDS="$1"; fi; shift ;;
+    esac
+done
+[ -f "$MODELE" ] && [ -s "$IDS" ] || { echo "usage : mesure_lot_disque.sh <modele.gguf> <ids> [...]"; exit 2; }
+
+dire() { echo "$*"; [ -n "$JOURNAL" ] && echo "[$(date '+%d/%m %H:%M:%S')] charge $(cut -d' ' -f1 /proc/loadavg) · $*" >> "$JOURNAL"; }
+
+evincer() {  # jette les pages du modèle hors du cache, SANS root
+    /home/stephane/gpu-env/bin/python - "$MODELE" <<'PY'
+import os, sys
+f = os.open(sys.argv[1], os.O_RDONLY)
+taille = os.fstat(f).st_size
+os.posix_fadvise(f, 0, taille, os.POSIX_FADV_DONTNEED)
+os.close(f)
+print(f"  (cache du modèle évincé : {taille/2**30:.1f} Go)")
+PY
+}
+
+dire "# préremplissage par lots sur DISQUE · $(basename "$MODELE") · $LIMIT jetons, ctx $CTX"
+dire "| lot | PPL | lus (Mio) | mur (s) | tok/s |"
+dire "|---:|---:|---:|---:|---:|"
+for lot in $LOTS; do
+    evincer
+    /usr/bin/time -v timeout 3600 $D "$MODELE" --ppl "$IDS" --limit "$LIMIT" --ctx "$CTX" \
+        --threads "$THREADS" --lot "$lot" > /tmp/lot_disque.log 2> /tmp/lot_disque_temps.log
+    ppl=$(grep -oE "perplexité [0-9.]+ sur
+… [446 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rn \"DRAVE_EXPERTS_RAM\" drave-core/src/*.rs | head -3", "description": "Voir l'offload des experts"}`
+
+  ```
+drave-core/src/model.rs:1583:/// **Cache RAM des experts** (`DRAVE_EXPERTS_RAM` en Mo).
+drave-core/src/model.rs:1669:    /// redevient le cache mesuré perdant (`DRAVE_EXPERTS_RAM`).
+drave-core/src/model.rs:3111:    /// Cache RAM des experts (`DRAVE_EXPERTS_RAM`), voir `CacheExpertsRam`.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && setsid nohup bash -c '\nset -e\nM=/home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf\necho \"########## A. sans cache RAM d experts ##########\"\nbash tools/mesure_lot_disque.sh \"$M\" /tmp/ids30.txt --lots \"1 8 192\" --limit  … [416 caractères tronqués]`
+
+  ```
+########## A. sans cache RAM d experts ##########
+# préremplissage par lots sur DISQUE · qwen3-30b-a3b-Q4_K_M.gguf · 192 jetons, ctx 512
+| lot | PPL | lus (Mio) | mur (s) | tok/s |
+|---:|---:|---:|---:|---:|
+  (cache du modèle évincé : 17.3 Go)
+mar 24 nov 2026 15:46:45 EST
+  ```
+
+- **bash** `{"command": "sleep 240; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; tail -8 work/listes/a62-lot.log", "description": "Suivre la mesure A6.2", "timeoutMs": 300000}`
+
+  ```
+mar 24 nov 2026 15:51:46 EST
+|---:|---:|---:|---:|---:|
+  (cache du modèle évincé : 17.3 Go)
+| 1 | 9.0487 | 17260 | 0:57.59 | 3.9 |
+  (cache du modèle évincé : 17.3 Go)
+| 8 | 9.0490 | 12225 | 0:52.99 | 4.3 |
+  (cache du modèle évincé : 17.3 Go)
+| 192 | 9.0490 | 17368 | 0:46.70 | 5.1 |
+# fin
+  ```
+
+- **bash** `{"command": "sleep 200; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; tail -7 work/listes/a62-lot.log", "description": "Voir la série B (cache RAM)", "timeoutMs": 260000}`
+
+  ```
+mar 24 nov 2026 15:56:56 EST
+  (cache du modèle évincé : 17.3 Go)
+| 1 | 9.0487 | 17260 | 0:57.59 | 3.9 |
+  (cache du modèle évincé : 17.3 Go)
+| 8 | 9.0490 | 12225 | 0:52.99 | 4.3 |
+  (cache du modèle évincé : 17.3 Go)
+| 192 | 9.0490 | 17368 | 0:46.70 | 5.1 |
+# fin
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && pgrep -fa \"a62-lot|mesure_lot\" | head -3; wc -l work/listes/a62-lot.log; tail -3 work/listes/a62-lot.log; ls -la work/listes/a62-lot.log", "description": "État du job A6.2"}`
+
+  ```
+2892095 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && pgrep -fa "a62-lot|mesure_lot" | head -3; wc -l work/listes/a62-lot.log; tail -3 work/listes/a62-lot.log; ls -la work/listes/a62-lot.log
+11 work/listes/a62-lot.log
+  (cache du modèle évincé : 17.3 Go)
+| 192 | 9.0490 | 17368 | 0:46.70 | 5.1 |
+# fin
+-rw-r--r--. 1 stephane stephane 456 24 nov 15:48 work/listes/a62-lot.log
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"tools/mesure_lot_disque.sh\"); s=p.read_text()\ns=s.replace('''dire() { echo \"$*\"; [ -n \"$JOURNAL\" ] && echo \"[$(date '+%d/%m %H:%M:%S')] charge $(cut -d' ' -f1 /proc/loadavg)  … [869 caractères tronqués]`
+
+  ```
+ok
+# préremplissage par lots sur DISQUE · qwen3-30b-a3b-Q4_K_M.gguf · 192 jetons, ctx 512
+| lot | PPL | lus (Mio) | mur (s) | tok/s |
+|---:|---:|---:|---:|---:|
+  (cache du modèle évincé : 17.3 Go)
+mar 24 nov 2026 15:58:35 EST
+  ```
+
+- **write** `{"content": "#!/bin/bash\n# nuit-24-11.sh — la nuit du 24 au 25/11 : le PAS d'apprentissage (l'artefact) et les portes.\n#\n# POURQUOI CETTE CAMPAGNE. Le plan 2×2 du 24/11 a montré que le signe de l'écart dense/masqué\n# suit le `lr`, pas la taille — mais sur **1 graine** à 11,3 M et 34,3 M. Cette n … [2610 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/nuit-24-11.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && bash -n tools/nuit-24-11.sh && echo \"syntaxe ok\"; tail -6 work/listes/a62-lot-B-sortie.log; date", "description": "Vérifier le script et la série B"}`
+
+  ```
+syntaxe ok
+  (cache du modèle évincé : 17.3 Go)
+| 8 | 9.0490 | 11770 | 0:51.97 | 4.4 |
+  (cache du modèle évincé : 17.3 Go)
+| 192 | 9.0490 | 17363 | 0:45.95 | 5.1 |
+# fin
+########## fini B ##########
+mar 24 nov 2026 16:01:31 EST
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E \"^\\| [0-9]\" work/listes/a62-lot.log; echo \"=== avec cache RAM ===\"; grep -E \"^\\| [0-9]\" work/listes/a62-lot-B-sortie.log", "description": "Les deux tableaux A6.2"}`
+
+  ```
+| 1 | 9.0487 | 17260 | 0:57.59 | 3.9 |
+| 8 | 9.0490 | 12225 | 0:52.99 | 4.3 |
+| 192 | 9.0490 | 17368 | 0:46.70 | 5.1 |
+=== avec cache RAM ===
+| 1 | 9.0487 | 17259 | 1:14.30 | 2.9 |
+| 8 | 9.0490 | 11770 | 0:51.97 | 4.4 |
+| 192 | 9.0490 | 17363 | 0:45.95 | 5.1 |
+  ```
+
+- **write** `{"content": "# A6.2 — le MoE lit son modèle entier par passe, et ni le lot ni un cache RAM de 4 Go ne divisent ces lectures\n\n> **En une ligne** : le MoE local (17,3 Go) **lit 17,3 Go par passe de 192 jetons**, que le lot\n> soit 1, 8 ou 192 — **le lot accélère le calcul (+31 % de tok/s), il ne div … [4266 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-a6.2-residence.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport json, pathlib\nres={\"schema\":\"drave.a6.2-residence\",\"version\":1,\"date\":\"2026-11-24\",\n \"modele\":\"/home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf\",\"octets_modele\":18556686752,\n \"dis … [1840 caractères tronqués]`
+
+  ```
+ok
+     · compteurs : en-cours.md dit 1187 JSON, le disque en a 1188
+  T0 max : 4000 mots (budget 4 000)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\n# 1) la ligne A6.2 (après la puce A2.6)\ns=s.replace(\"- **A5 — localité des poids, 27B**\",\n\"- **A6.2** (24/11) : **17,3 Go lus … [1250 caractères tronqués]`
+
+  ```
+ok
+852
+1188
+  T0 max : 4004 mots (budget 4 000)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"**A6.2** (24/11) : **17,3 Go lus** par passe de 192 jetons ; le lot accélère (**+31 %**), **ne divise pas** ; cache RAM  … [791 caractères tronqués]`

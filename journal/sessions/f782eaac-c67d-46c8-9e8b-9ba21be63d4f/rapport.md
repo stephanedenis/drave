@@ -7,15 +7,20 @@
 | Identifiant | `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 07:39 |
-| Durée | 7.0 h |
-| Tours | 9 |
-| Messages | 653 |
-| Appels d'outils | 654 |
-| Fichiers touchés | 21 |
-| Commandes | 556 |
+| Durée | 8.5 h |
+| Tours | 10 |
+| Messages | 678 |
+| Appels d'outils | 677 |
+| Fichiers touchés | 23 |
+| Commandes | 574 |
 | Sous-agents | 0 |
-| Commits | 53 |
+| Commits | 54 |
 | Compactages de contexte | 1 |
+
+## Objectifs déclarés
+
+- **create** — Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résidence du MoE 18,56 Go (débit avec et sans cache d'experts, PPL, RAM/VRAM), écrire la fiche et le JSON, committer ; (2) la campagne de nuit du chantier listes — le pas d'apprentissage est l'artefact, à 3 grain
+… [411 caractères tronqués]
 
 ## 1. Ce qui a été demandé
 
@@ -36,6 +41,8 @@
 **Tour 8** — continue "Ce qui tourne, et après", il reste un GPU des des coeurs de libres
 
 **Tour 9** — go
+
+**Tour 10** — continue en mode autonome jusqu'à demain 8h
 
 ## 2. Déroulé, étape par étape
 
@@ -450,7 +457,7 @@ cartes), T0 **4 000/4 000**, revue de documentation verte, 12 commits sur le blo
 
 ### Tour 9 — go
 
-*96 appels d'outils.* Actions notables :
+*97 appels d'outils.* Actions notables :
 
 - bash — Lire la fiche du branchement A2.6
 - bash — Voir la ligne A2.6 de la roadmap
@@ -466,11 +473,81 @@ cartes), T0 **4 000/4 000**, revue de documentation verte, 12 commits sur le blo
 - bash — Rendre le scan des experts cluster-aware
 - bash — Ajouter le test des clusters et le lancer
 - bash — Suite de tests Rust et rebuild
-- … et 71 autres
+- … et 72 autres
 
 **Synthèse produite :**
 
-⏵ Je reprends par A2.6 — lecture de l'état du chantier avant d'agir
+⏵ A2.6 est clos et la passe de portes rend son verdict — je clôture
+
+\## A2.6 — clos (les trois pièces qui manquaient)
+
+**1. Les clusters sont comptés.** `octets_experts_par_jeton` cherchait les tenseurs d'experts au
+nom exact ; dans un Gguf fusionné ils sont préfixés (`cl2/blk.7.ffn_gate_exps.weight`), donc le
+scan rendait **0** et la règle refusait de trancher. Elle cherche par **suffixe** et **somme**.
+Le test le prouve : deux clusters d'un tenseur 2×3×3 f32 → **144 octets**, et **72 par jeton**
+(2 experts lus sur 4). **149 tests verts.**
+
+**2. La décision est branchée.** La règle ne dit plus « refuse ou passe », elle dit le **support** :
+`Vram` crée le cache, `Ram` le refuse (« le support est la mémoire, pas la carte »), `Err` ne crée
+rien. Vérifié sur le vrai 30B :
+
+| réglage | trace |
+|---|---|
+| budget 1,0 s | `1.10 Go/jeton · 8 lecteurs · 6.99 Go/s · 156.9 ms/jeton → **VRAM**` · cache **29,0 Go** |
+| budget 0,05 s | `cache d'experts **REFUSÉ** par la règle de placement` |
+
+`DRAVE_COUT_MAX_S` rend le budget réglable — et le test `les_vars_lues_sont_completes` m'a
+attrapé : toute lecture `DRAVE_*` doit être déclarée dans `VARS_LUES`, la liste ne pourrit pas
+en silence.
+
+**3. La roadmap suit** : A2.6 clos, la prochaine action désignée est **A6.2** (le MoE 18,56 Go).
+
+\## La passe de portes
+
+**93 portes, 90/3** (journal `work/portes-1124-12h33/`) :
+
+- `indice` (874 s) et `melange` (107 s) — **structurelles**, tolérées de référence ;
+- `sessions` — **de circonstance** : deux mandats au heartbeat périmé (un mandat mort depuis
+  5 h 30, passé `en pause` ; le mien, rafraîchi). **Repassée verte** après la passe.
+
+`codec-listes`, `drvm-listes`, `a2.6-experts`, `etat`, `tableaux` : vertes. La référence de
+non-régression porte la passe du 24/11.
+
+\## État
+
+Arbre **propre**, T0 **4 000/4 000**, revue de documentation verte, journal à jour, aucun run.
+
+\## La suite
+
+**A6.2 — le MoE local** (18,56 Go pour 16 Go de carte, PPL 37,2013, résidence 16 GiB) : la
+question est le **débit de résidence** — combien de jetons par seconde quand les experts sont
+streamés, et ce que le cache VRAM y change. Le dispositif est prêt (`DRAVE_GPU_EXPERTS`,
+`DRAVE_PREILIRE*`, la trace des experts à 1,10 Go/jeton) ; il manque la mesure comparative
+avec/sans cache sur une génération, et elle est bornée (~20 min sur le 30B).
+
+### Tour 10 — continue en mode autonome jusqu'à demain 8h
+
+*22 appels d'outils.* Actions notables :
+
+- create_goal
+- todo_write
+- bash — Trouver la fiche A6.2
+- bash — Voir ce que dit la roadmap sur A6.2
+- bash — Lire le protocole A6.2
+- bash — Chercher le harnais A6.2/A8.3b2
+- bash — Lire le harnais de mesure du lot
+- bash — Lire le corps du harnais
+- bash — Voir l'offload des experts
+- bash — Lancer la mesure A6.2 (lot et offload)
+- bash — Suivre la mesure A6.2
+- bash — Voir la série B (cache RAM)
+- bash — État du job A6.2
+- bash — Corriger le harnais et relancer la série B
+- … et 8 autres
+
+**Synthèse produite :**
+
+⏵ Programme autonome jusqu'à demain 8 h : je pose le goal, le plan et j'attaque A6.2
 
 ## 3. Travail accompli
 
@@ -499,6 +576,8 @@ cartes), T0 **4 000/4 000**, revue de documentation verte, 12 commits sur le blo
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-campagne-w2048.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core/src/liste_h.rs` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-execution-creuse.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/nuit-24-11.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-a6.2-residence.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -542,7 +621,7 @@ cartes), T0 **4 000/4 000**, revue de documentation verte, 12 commits sur le blo
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 516 autres
+- … et 534 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -743,4 +822,5 @@ cartes), T0 **4 000/4 000**, revue de documentation verte, 12 commits sur le blo
 - A2.6 — DRAVE_COUT_MAX_S ENTRE DANS VARS_LUES (LE TEST LE RÉCLAMAIT : TOUTE LECTURE DRAVE_* DOIT ÊTRE DÉCLARÉE), 149 TESTS VERTS" 2>&1 | tail -1
 - A2.6 — CLOS : LA RÈGLE VOIT, COMPTE LES CLUSTERS ET DÉCIDE ; LA ROADMAP DÉSIGNE A6.2 (LE MOE 18,56 Go) ET LE NOYAU STRUCTURÉ DES LISTES" 2>&1 | tail -1
 - PORTES — PASSE DU 24/11 : 93 PORTES, 90/3 ; INDICE ET MELANGE STRUCTURELLES ; SESSIONS DE CIRCONSTANCE (UN MANDAT MORT PASSÉ EN PAUSE, LE COURANT RAFRAÎCHI) ET 
+- A6.2 — LE MOE LIT SON MODÈLE ENTIER PAR PASSE : 17,3 Go À LOT 1 COMME À LOT 192, LE LOT ACCÉLÈRE LE CALCUL (+31 %) MAIS NE DIVISE PAS LES LECTURES, ET UN CACHE 
 

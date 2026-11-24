@@ -30,7 +30,13 @@ while [ $# -gt 0 ]; do
 done
 [ -f "$MODELE" ] && [ -s "$IDS" ] || { echo "usage : mesure_lot_disque.sh <modele.gguf> <ids> [...]"; exit 2; }
 
-dire() { echo "$*"; [ -n "$JOURNAL" ] && echo "[$(date '+%d/%m %H:%M:%S')] charge $(cut -d' ' -f1 /proc/loadavg) · $*" >> "$JOURNAL"; }
+dire() {   # toujours 0 : un appelant en `set -e` ne doit pas mourir sur un affichage
+    echo "$*"
+    if [ -n "$JOURNAL" ]; then
+        echo "[$(date '+%d/%m %H:%M:%S')] charge $(cut -d' ' -f1 /proc/loadavg) · $*" >> "$JOURNAL"
+    fi
+    return 0
+}
 
 evincer() {  # jette les pages du modèle hors du cache, SANS root
     /home/stephane/gpu-env/bin/python - "$MODELE" <<'PY'

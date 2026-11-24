@@ -1,0 +1,72 @@
+{
+ "schema": "drave.a6.2-residence",
+ "version": 1,
+ "date": "2026-11-24",
+ "modele": "/home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf",
+ "octets_modele": 18556686752,
+ "dispositif": {
+  "harnais": "tools/mesure_lot_disque.sh",
+  "eviction": "posix_fadvise(DONTNEED) avant chaque lot",
+  "ids": "/tmp/ids30.txt (896 jetons, tokenizer du modele)",
+  "limit": 192,
+  "ctx": 512,
+  "threads": 20,
+  "lecture": "/proc/self/io File system inputs"
+ },
+ "series": {
+  "sans_cache": [
+   {
+    "lot": 1,
+    "ppl": 9.0487,
+    "lus_mio": 17260,
+    "mur_s": 57.59,
+    "toks": 3.9
+   },
+   {
+    "lot": 8,
+    "ppl": 9.049,
+    "lus_mio": 12225,
+    "mur_s": 52.99,
+    "toks": 4.3
+   },
+   {
+    "lot": 192,
+    "ppl": 9.049,
+    "lus_mio": 17368,
+    "mur_s": 46.7,
+    "toks": 5.1
+   }
+  ],
+  "cache_ram_4go": [
+   {
+    "lot": 1,
+    "ppl": 9.0487,
+    "lus_mio": 17259,
+    "mur_s": 74.3,
+    "toks": 2.9
+   },
+   {
+    "lot": 8,
+    "ppl": 9.049,
+    "lus_mio": 11770,
+    "mur_s": 51.97,
+    "toks": 4.4
+   },
+   {
+    "lot": 192,
+    "ppl": 9.049,
+    "lus_mio": 17363,
+    "mur_s": 45.95,
+    "toks": 5.1
+   }
+  ]
+ },
+ "verdict": {
+  "loi_activite": "17,3 Go lus par passe de 192 jetons, que le lot soit 1, 8 ou 192",
+  "lot": "accelere le calcul (+31 % de tok/s), ne divise pas les lectures",
+  "cache_ram": "4 Go ne divisent pas les lectures (17,259 contre 17,260 Go) : une seule passe, cache trop petit",
+  "controle": "perplexite stable (9,0487 -> 9,0490) : placement, pas precision",
+  "defaut_nomme": "lot 8 : 12,2 Go lus au lieu de 17,3, l'eviction n'est pas parfaite ; les lots 1 et 192 sont coherents",
+  "non_teste": "le cache VRAM Q4_K (cable pour MXFP4 seulement)"
+ }
+}
