@@ -10340,3 +10340,432 @@ test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 134 filtered out; f
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/roadmap.md\"); s=p.read_text()\ns=s.replace(\"**A2.6 mesuré** (experts 7,0 Go/s, tête Q8_0/Q6_K dans la règle)\",\"**A2.6 clos** (experts 7,0 Go/s, **clusters comptés* … [2629 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 4000 mots (budget 4 000)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+ok
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+[still running after 60000ms; moved to background job bash-525]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-525", "timeout_ms": 120000, "wait": true}`
+
+  ```
+8 files changed, 43 insertions(+), 14 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rn \"A6.2\" docs/pilotage/roadmap.md | head -3; ls reports/ | grep -i \"a6\" | head -5", "description": "Voir A6.2"}`
+
+  ```
+29:| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4/A5.4 bloqués** ; **A6.2 libre** (MoE 18 Go) ; **A2.6 clos** (experts 7,0 Go/s, **clusters comptés**, **décision branchée** : VRAM/RAM/refus) ; A3.2/A3.3, A8.3c/d mesurés ; le [lot](../theorie/glossaire/entrees/lot.md) ne divise pas les lectures denses (+27 %) ; **les listes** (23/11) : Huffman **×2,10**, **préfixe imposé −38 %**, **`liste-h` dans DRVM** (fichier ÷4,05, refus Rust) ([fiche](../../reports/rapport-drvm-listes.md)) | **A6.2** (le MoE 18,56 Go) ; **A5.4** (rig+ring) ; le lot ≥ 2 assumé ; les listes : le **noyau structuré** |
+220:8. **Les bloqués** : A3.4 ([Colab](../theorie/glossaire/entrees/colab-notebook-tunnel.md)), A5.4 ([FPGA](../theorie/glossaire/entrees/fpga.md)) ; A6.2 ([MoE](../theorie/glossaire/entrees/moe.md) local), B1.5 (corpus scientifique) — on prend la ligne
+238:[A3.4/A5.4/A6.2] lasts 1 day and is colored in #b03a2e
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n '\"--gen\\|\"--prompt\\|\"--chat\\|\"--infer' drave-core/src/main.rs | head -6", "description": "Chercher le mode de génération"}`
+
+  ```
+651:        (opt.ppl, "--ppl"), (opt.infer, "--infer"),
+1463:            "--infer" => { o.infer = true; 1 }
+1565:            "--prompt" => { o.prompt = Some(suivant(i).clone()); 2 }
+1671:            "--chat" => { o.chat = true; 1 }
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && setsid nohup bash tools/toutes-les-portes.sh > work/portes-1124-12h45.log 2>&1 < /dev/null & sleep 20; tail -3 work/portes-1124-12h45.log; date", "description": "Lancer la passe de portes complète"}`
+
+  ```
+=== PASSE COMPLÈTE DES PORTES (93 portes, borne 1800 s) ===
+    journaux : work/portes-1124-12h33
+  porte-a2.6-experts     ✅                           0 s    ✅ bande 4,93/6,99 Go/s · coût 156,9 ms pour 1,097 Go/jeton · refus nommé · trace
+mar 24 nov 2026 12:33:38 EST
+  ```
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c \"✅\" work/portes-1124-12h45.log; grep \"❌\" work/portes-1124-12h45.log | head -5; tail -2 work/portes-1124-12h45.log", "description": "Suivi de la passe de portes", "timeoutMs": 360000}`
+
+  ```
+mar 24 nov 2026 12:39:02 EST
+11
+  porte-bloc-tableaux    ✅                           2 s  ✅ porte bloc tableaux verte
+  porte-budget           ✅                          44 s    ✅ paires depassees : nommees (total, budget, pas, plafond), code 9, AUCUNE perplexite
+  ```
+
+- **bash** `{"command": "sleep 420; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c \"✅\" work/portes-1124-12h45.log; grep \"❌\" work/portes-1124-12h45.log | head -5; tail -2 work/portes-1124-12h45.log", "description": "Suivi de la passe de portes (2)", "timeoutMs": 480000}`
+
+  ```
+mar 24 nov 2026 12:46:21 EST
+19
+  porte-consolidation    ✅                          70 s    ✅ porte tenue (fusion exacte : nulle ⇒ identique, réelle ⇒ visible, lecteur ⇒ hors fichier)
+  porte-coupe            ✅                         130 s    ✅ le coût du pont va de +0.52 % (coupe 18/24) à +17.09 % (coupe 15/24) — il y a un bon endroit
+  ```
+
+- **bash** `{"command": "sleep 480; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c \"✅\" work/portes-1124-12h45.log; grep \"❌\" work/portes-1124-12h45.log | head -5; tail -2 work/portes-1124-12h45.log", "description": "Suivi de la passe de portes (3)", "timeoutMs": 540000}`
+
+  ```
+mar 24 nov 2026 12:54:37 EST
+30
+  porte-flux             ✅                          25 s    mode 4 — lot en listes           4.45e-3  ✅  (réf 60.8135 / deux nœuds 60.5427)
+  porte-fusion           ✅                           7 s    ✅ v1 refusée (code 2), trace seule refusée (code 2)
+  ```
+
+- **bash** `{"command": "sleep 600; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c \"✅\" work/portes-1124-12h45.log; grep \"❌\" work/portes-1124-12h45.log | head -5; tail -2 work/portes-1124-12h45.log", "description": "Suivi de la passe de portes (4)", "timeoutMs": 660000}`
+
+  ```
+[still running after 600000ms; moved to background job bash-532]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-532", "timeout_ms": 180000, "wait": true}`
+
+  ```
+mar 24 nov 2026 13:04:55 EST
+31
+  porte-fusion           ✅                           7 s    ✅ v1 refusée (code 2), trace seule refusée (code 2)
+  porte-gain             ✅                         213 s    ✅ drapeau VIVANT mais conditionnel : 0 casse (29.0206 → 1297.5437), 24 améliore (27.4439), san
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-532 (bash: sleep 600; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c "✅" work/portes-1124-12h45.log; grep "❌" work/portes-1124-12h45.log | head -5; tail -2 work/portes-1124-12h45.log) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "sleep 700; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c \"✅\" work/portes-1124-12h45.log; grep \"❌\" work/portes-1124-12h45.log | head -3; tail -1 work/portes-1124-12h45.log; pgrep -fc \"toutes-les-portes\" || echo \"passe finie\"", "description": "Suivi de la pas … [39 caractères tronqués]`
+
+  ```
+[still running after 600000ms; moved to background job bash-533]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-533", "timeout_ms": 240000, "wait": true}`
+
+  ```
+mar 24 nov 2026 13:17:17 EST
+33
+  porte-harnais-invariants ✅                         110 s  ✅ porte harnais : installer une reparamétrisation laisse le modèle intact, et l'élagage
+3
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "sleep 900; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c \"✅\" work/portes-1124-12h45.log; grep \"❌\" work/portes-1124-12h45.log | head -3; tail -1 work/portes-1124-12h45.log", "description": "Suivi de la passe de portes (6)", "timeoutMs": 960000}`
+
+  ```
+[still running after 600000ms; moved to background job bash-534]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-534", "timeout_ms": 300000, "wait": true}`
+
+  ```
+mar 24 nov 2026 13:33:02 EST
+35
+  porte-indice           ❌ code 1                  874 s    ❌ l'indice extérieur tombe à 482 jetons de l'aiguille et l'indice TÉMOIN (même invite, questio
+  porte-indice           ❌ code 1                  874 s    ❌ l'indice extérieur tombe à 482 jetons de l'aiguille et l'indice TÉMOIN (même invite, questio
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "sleep 900; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c \"✅\" work/portes-1124-12h45.log; grep \"❌\" work/portes-1124-12h45.log | grep -v \"indice\" | head -3; tail -1 work/portes-1124-12h45.log", "description": "Suivi de la passe de portes (7)", "timeoutMs": 9600 … [3 caractères tronqués]`
+
+  ```
+[still running after 600000ms; moved to background job bash-535]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-535", "timeout_ms": 300000, "wait": true}`
+
+  ```
+mar 24 nov 2026 13:48:31 EST
+68
+  porte-melange          ❌ code 1                  107 s    ❌ l'état de A ne rend pas le code de A dans une
+  porte-ocr-scans        ✅                         425 s  ✅ porte OCR-scans verte : familles, colonnes et tableaux tiennent leurs planchers
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"indice\\|melange\" docs/pilotage/references-non-regression.md | head -4; sleep 700; date; grep -c \"✅\" work/portes-1124-12h45.log; grep \"❌\" work/portes-1124-12h45.log | awk '{print $1}' | sort -u | tr '\\n' ' '; tail -1  … [109 caractères tronqués]`
+
+  ```
+2:> **Passe — 2026-11-23 :** **93 portes, 87/5** — `indice` (861 s) et `melange` (107 s)
+9:> (nuit, 19/11 13 h 12, 20/11 05 h 58, 21/11 04 h 10 — `sessions` corrigé) — `indice` (854/870/870/859/836 s), `melange` (106/109/108/106/105 s),
+13:> **Passe — 2026-11-17 :** **90 portes, 87/3** — `indice` (862 s) et `melange` (106 s)
+17:> **Passe — 2026-11-16 :** **86 portes, 82/4** — `indice`, `melange` structurelles ; `produit` et
+[still running after 600000ms; moved to background job bash-536]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-536", "timeout_ms": 300000, "wait": true}`
+
+  ```
+mar 24 nov 2026 14:00:31 EST
+74
+porte-indice porte-melange   porte-prechargement    ✅                         179 s    PORTE TENUE
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "sleep 800; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c \"✅\" work/portes-1124-12h45.log; grep \"❌\" work/portes-1124-12h45.log | awk '{print $1}' | sort -u | tr '\\n' ' '; tail -2 work/portes-1124-12h45.log; pgrep -fc \"toutes-les-portes\" || echo \"FIN\"", "desc … [65 caractères tronqués]`
+
+  ```
+[still running after 600000ms; moved to background job bash-537]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-537", "timeout_ms": 300000, "wait": true}`
+
+  ```
+mar 24 nov 2026 14:14:07 EST
+79
+porte-indice porte-melange   porte-r13-bpe          ✅                          50 s  PORTE TENUE : BPE natif réversible · budgets d'octets égaux · bits/octet meilleurs
+  porte-recurrence       ✅                          14 s  PORTE TENUE : la boucle existe, elle est déterministe, elle ne coûte aucune paire, son zéro
+3
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "sleep 800; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c \"✅\" work/portes-1124-12h45.log; grep \"❌\" work/portes-1124-12h45.log | awk '{print $1}' | sort -u | tr '\\n' ' '; tail -3 work/portes-1124-12h45.log; pgrep -fc \"toutes-les-portes\" || echo \"FIN\"", "desc … [66 caractères tronqués]`
+
+  ```
+[still running after 600000ms; moved to background job bash-538]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-538", "timeout_ms": 300000, "wait": true}`
+
+  ```
+mar 24 nov 2026 14:27:43 EST
+89
+porte-indice porte-melange porte-sessions   porte-tokenizer-kimi   ✅                           5 s    ✅ 10 textes identiques au tokenizer officiel (accents, emoji, CJK, arabe, code, nombres)
+  porte-topologie        ✅                          94 s    ✅ PPL épinglées : reference 17.4702 · historique 30.4363 · topologie 30.4363 · relais 2 42.547
+  porte-trace            ✅                          26 s    ✅ la trace fausse est détectée et nommée
+3
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -A 8 \"porte-sessions\" work/portes-1124-12h45.log | head -14", "description": "Voir l'échec de porte-sessions"}`
+
+  ```
+porte-sessions         ❌ code 1                    0 s    ❌ mandat périmé (321 min) : a9775987-49a7-4c03-82b1-375e8f0c5e03 — heartbeat à rafraîchir
+  porte-speculatif       ✅                          70 s    ✅ porte tenue (invariant exact · taux rendu · témoin à zéro · brouillon invalide refusé)
+  porte-tableaux         ✅                           1 s    ✅ la page vivante date du dernier commit (2026-11-24)
+  porte-tokenizer-kimi   ✅                           5 s    ✅ 10 textes identiques au tokenizer officiel (accents, emoji, CJK, arabe, code, nombres)
+  porte-topologie        ✅                          94 s    ✅ PPL épinglées : reference 17.4702 · historique 30.4363 · topologie 30.4363 · relais 2 42.547
+  porte-trace            ✅                          26 s    ✅ la trace fausse est détectée et nommée
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/ 2>/dev/null; grep -rn \"heartbeat\" tools/porte-sessions.sh tools/*.py 2>/dev/null | head -5", "description": "Voir la session et le heartbeat"}`
+
+  ```
+digest.md
+plan.md
+rapport.md
+session.v4.jsonl.zstd
+tools/audit_sessions.py:14:                       trace, début, tours, état du plan, heartbeat, reste) ;
+tools/audit_sessions.py:71:            "heartbeat": "",
+tools/audit_sessions.py:80:            entree["heartbeat"] = p["champs"].get("heartbeat", "")
+tools/audit_sessions.py:195:        print(f"  ⏵ {e['id'][:18]:18} · {e['etat']:8} · {e['heartbeat']}")
+tools/sessions.py:5:périmètre, fichiers réservés, heartbeat, prochaine action, état. Les autres
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"heartbeat\\|périmé\\|perime\" tools/porte-sessions.sh | head -8; grep -n \"def .*heartbeat\\|heartbeat\" tools/sessions.py | head -5", "description": "Comprendre le heartbeat des sessions"}`
+
+  ```
+5:périmètre, fichiers réservés, heartbeat, prochaine action, état. Les autres
+8:et les heartbeats périmés (le `--check` seul les signale). Les **fichiers
+16:l'état, son heartbeat n'est plus exigé, et la reprise la remet `actif`.
+18:`work/ressources.json` : le heartbeat n'est pas exigé ; le registre distingue le
+34:CHAMPS = ("session", "rôle", "périmètre", "fichiers réservés", "heartbeat",
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 30,80p tools/porte-sessions.sh", "description": "Lire la logique de la porte sessions"}`
+
+  ```
+(no output)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat tools/porte-sessions.sh | head -40; ls -la tools/porte-sessions.sh", "description": "Voir le script de la porte"}`
+
+  ```
+#!/bin/bash
+# porte-sessions.sh — les plans de session sont lisibles et le linter refuse un doublon.
+set -u
+cd "$(dirname "$0")/.."
+python3 tools/sessions.py --autotest || exit 1
+python3 tools/sessions.py --check --strict || exit 1
+echo "PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict"
+-rwxr-xr-x. 1 stephane stephane 327  2 nov 15:51 tools/porte-sessions.sh
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && head -15 journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md 2>/dev/null; grep -n \"a9775987\" journal/sessions/MANIFEST.md | head -3", "description": "Voir le plan de la session périmée"}`
+
+  ```
+# Plan de session — le coût des deux usages de DeepSeek
+
+> **Mandat du 2026-11-22 10 h 15 HNE**, après la clôture des cinq mandats (commit `d916d591`) :
+> l'humain demande d'optimiser la consommation de **nuit à plein tarif** et de séparer deux
+> usages confondus — **DeepSeek dans DSH** (l'agent) et **DeepSeek comme professeur** (les
+> scripts de `tools/llm/`).
+
+- **Session** : `a9775987-49a7-4c03-82b1-375e8f0c5e03`
+- **Rôle** : **Coût** — mesurer les deux usages de l'API, nommer la confusion, poser la règle
+  de la fenêtre pleine et les leviers chiffrés.
+- **Périmètre** : `tools/cout_api.py`, `reports/rapport-cout-deux-usages.md`,
+  `reports/cout-api.json`, `docs/pilotage/plans-tarif.md`, `AGENTS.md` (règle 12),
+  `docs/methode/ressources.md`, `docs/pilotage/en-cours.md`.
+- **Fichiers réservés** : les mêmes ; aucun autre mandat n'écrit.
+- **Heartbeat** : 2026-11-24 08:55 EST
+116:| `a9775987` | 2026-11-22 09:31 | 3.8 Mo | 659 Ko | 23 | 405 | 449 | 4 | 2 |
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/sessions.py --help 2>&1 | head -20", "description": "Voir les options de sessions.py"}`
+
+  ```
+usage: sessions.py [-h] [--racine RACINE] [--status] [--check] [--strict]
+                   [--modele] [--autotest] [--depuis-en-cours]
+
+sessions.py — plans de session : qui fait quoi, avant d'écrire `en-cours`.
+Chaque session active expose son mandat dans `journal/sessions/<id>/plan.md` :
+périmètre, fichiers réservés, heartbeat, prochaine action, état. Les autres
+sessions consultent `--status` avant de claim, et `--check --strict` refuse
+les mandats incomplets, les identifiants dupliqués, les périmètres qui se
+recouvrent et les heartbeats périmés (le `--check` seul les signale). Les
+**fichiers proches** (une réservation imbriquée dans une autre, `data/` ⊃
+`data/structures/`) restent des **avertissements**, même en strict :
+l'imbrication est le régime normal d'un territoire partagé, et une porte qui
+échoue sur toute imbrication est rouge dès qu'une session réserve un sous-
+dossier — mesuré le 02/11, le strict sortait en 1 avec **0 erreur et 4
+avertissements**. `en-cours` reste la seule source de l'état : ce plan est le
+**contrat de travail** qui le précède. Une session arrêtée (reboot, panne)
+passe à `État : en pause` : elle reste dans l'état, son heartbeat n'est plus
+exigé, et la
+… [209 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 15,30p journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md", "description": "Voir l'état de la session"}`
+
+  ```
+- **Heartbeat** : 2026-11-24 08:55 EST
+- **Prochaine action** : **Windows** (test, ufw, BYOK 4.1 natif) ; **session longue**,
+  **routeur**, **préemption**.
+- **État** : actif
+- **Fait — clôture** : les cinq mandats ouverts sont clos (`d916d591`) ; S, Pensée, D et les deux
+  hubs ont leur preuve ; il ne reste que des décisions humaines (J4, `auto`, T132/T133).
+- **Fait — Inkling 2 Mini** : la note de veille (249 lignes) + 3 expériences (boucle du milieu
+  + porte 0, comptabilité des passes, transitif natif) ; vérifiée (flags/chiffres) ; pas committée
+  avant revue.
+- **Fait — DeepSeek V4.1** : `deepseek-flash` partout ; le Pro retiré des configs (VS Code,
+  extension désinstallée, Continue, professeur, profils DSH) ; **20 tests** verts.
+- **Fait — Windows** : le TUI MIT (Node/Ink, `pwsh` natif) + le profil `local-win` +
+  l'installateur/launcher ; le serveur LAN `0.0.0.0` + clé (`/v1/chat` 401/200) ; le test
+  Windows reste.
+- **Fait — politique** : la **règle 11** autorise l'agent local (GPU0, priorité basse) ; le
+  garde-fou est **allowlisté** (principal laissé, second tué) ; le profil `local` est écrit ;
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md\"); s=p.read_text()\ns=s.replace(\"- **État** : actif\",\"- **État** : en pause — heartbeat du 2026-11-24 08 h 55, la s … [485 caractères tronqués]`
+
+  ```
+ok
+       ^^^^^^^^^^^^
+SyntaxError: invalid syntax
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && bash tools/porte-sessions.sh 2>&1 | tail -3", "description": "Relancer la porte sessions correctement"}`
+
+  ```
+autotest OK : plan valide, périmètre dupliqué refusé, champ manquant refusé, pause sans heartbeat exigé, mandat long avec claim accepté, reservation imbriquée avertie sans refus
+  ❌ /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md : état inconnu "en pause — heartbeat du 2026-11-24 08 h 55, la session n'a plus tourné depuis (5 h 30) ; la reprise repasse en `actif` (passage en pause par la session « listes », 24/11 14 h 30, pour que `porte-sessions --strict` ne lise pas un mandat mort comme un mandat en cours)."
+  ❌ mandat périmé (337 min) : 1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7 — heartbeat à rafraîchir
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, datetime\n# 1) le mandat mort : état EXACT « en pause » (le parseur refuse une phrase)\np=pathlib.Path(\"journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md\"); s=p.read_text()\nimport re\ … [1019 caractères tronqués]`
+
+  ```
+ok
+  ❌ /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md : état inconnu 'en pause (5 h 30) ; la reprise repasse en `actif` (passage en pause par la session « listes », 24/11 14 h 30, pour que `porte-sessions --strict` ne lise pas un mandat mort comme un mandat en cours).'
+  ❌ /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md : heartbeat illisible
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"État\\|Heartbeat\" journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md | head -6", "description": "Voir les lignes abîmées"}`
+
+  ```
+15:- **Heartbeat** : 2026-11-24 08:55 EST
+20:- **État** : en pause
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 13,24p journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md", "description": "Lire le contexte des lignes"}`
+
+  ```
+`docs/methode/ressources.md`, `docs/pilotage/en-cours.md`.
+- **Fichiers réservés** : les mêmes ; aucun autre mandat n'écrit.
+- **Heartbeat** : 2026-11-24 08:55 EST
+  (session arrêtée depuis 5 h 30 ; passée « en pause » le 24/11 14 h 35 par la session « listes »
+  pour que `porte-sessions --strict` ne lise pas un mandat mort comme un mandat en cours ; la reprise la remet `actif`)
+- **Prochaine action** : **Windows** (test, ufw, BYOK 4.1 natif) ; **session longue**,
+  **routeur**, **préemption**.
+- **État** : en pause
+  (5 h 30) ; la reprise repasse en `actif` (passage en pause par la session « listes », 24/11 14 h 30,
+  pour que `porte-sessions --strict` ne lise pas un mandat mort comme un mandat en cours).
+- **Fait — clôture** : les cinq mandats ouverts sont clos (`d916d591`) ; S, Pensée, D et les deux
+  hubs ont leur preuve ; il ne reste que des décisions humaines (J4, `auto`, T132/T133).
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md\"); s=p.read_text()\ns=s.replace(\"\"\"- **État** : en pause\n  (5 h 30) ; la reprise repasse en `actif` (passage en pa … [689 caractères tronqués]`
+
+  ```
+ok
+  ✅ plans cohérents
+PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; pgrep -fc \"toutes-les-portes\" || echo \"passe finie\"; tail -4 work/portes-1124-12h45.log; grep -c \"✅\" work/portes-1124-12h45.log; grep \"❌\" work/portes-1124-12h45.log | awk '{print $1}' | sort -u", "description": "Vérifie … [22 caractères tronqués]`
+
+  ```
+mar 24 nov 2026 14:33:38 EST
+1
+    autotest OK : plan valide, périmètre dupliqué refusé, champ manquant refusé, pause sans heartbeat exigé, mandat long avec claim accepté, reservation imbriquée avertie sans refus
+      ❌ mandat périmé (321 min) : 1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7 — heartbeat à rafraîchir
+      ❌ mandat périmé (321 min) : a9775987-49a7-4c03-82b1-375e8f0c5e03 — heartbeat à rafraîchir
+Journaux complets : work/portes-1124-12h33
+91
+❌
+porte-indice
+porte-melange
+porte-sessions
+  ```
+
+- **bash** `{"command": "sleep 240; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; pgrep -fc \"toutes-les-portes\" || echo \"FIN\"; tail -3 work/portes-1124-12h45.log; ls work/portes-1124-12h33/registre.txt 2>/dev/null && awk '$2 != 0 {print $1, $2}' work/portes-1124-12h33/registre.txt", "descripti … [76 caractères tronqués]`
+
+  ```
+mar 24 nov 2026 14:38:02 EST
+1
+      ❌ mandat périmé (321 min) : 1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7 — heartbeat à rafraîchir
+      ❌ mandat périmé (321 min) : a9775987-49a7-4c03-82b1-375e8f0c5e03 — heartbeat à rafraîchir
+Journaux complets : work/portes-1124-12h33
+work/portes-1124-12h33/registre.txt
+porte-indice 1
+porte-melange 1
+porte-sessions 1
+--- 90
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && wc -l work/portes-1124-12h33/registre.txt && sed -n 1,14p docs/pilotage/references-non-regression.md", "description": "Voir le registre et le format des références"}`
+
+  ```
+94 work/portes-1124-12h33/registre.txt
+# Références de non-régression
+> **Passe — 2026-11-23 :** **93 portes, 87/5** — `indice` (861 s) et `melange` (107 s)
+> structurelles ; **`tableaux`** et **`ressources`** **réparées** (vertes) ; **`reflexe`**
+> **conditionnelle** (le GPU est à l'agent désigné, règle 11) ; deux portes ajoutées,
+> `codec-listes` et `drvm-listes`, vertes.
+
+
+> **Passes — 2026-11-18 à 21 :** **90/88-2** (18/11 matin et soir), puis **91 portes, 89/2** quatre fois
+> (nuit, 19/11 13 h 12, 20/11 05 h 58, 21/11 04 h 10 — `sessions` corrigé) — `indice` (854/870/870/859/836 s), `melange` (106/109/108/106/105 s),
+> les deux **structurelles** ; `sessions` **verte** ; aucune autre. Journaux `roue-1118-1057/`, `-1712/`,
+> `roue-1119-0345/`, `roue-1119-1316/`, `roue-1120-0558/`.
+
+> **Passe — 2026-11-17 :** **90 portes, 87/3** — `indice` (862 s) et `melange` (106 s)
+> structurelles ; `sessions` de circonstance (heartbeat périmé), réparée. Les 22 portes N3 vertes ;
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/references-non-regression.md\"); s=p.read_text()\ns=s.replace(\"\"\"# Références de non-régression\n> **Passe — 2026-11-23 :**\"\"\",\n\"\"\"# Références de non-régres … [1025 caractères tronqués]`

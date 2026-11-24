@@ -15,7 +15,7 @@
 - **Heartbeat** : 2026-11-24 08:55 EST
 - **Prochaine action** : **Windows** (test, ufw, BYOK 4.1 natif) ; **session longue**,
   **routeur**, **préemption**.
-- **État** : actif
+- **État** : en pause
 - **Fait — clôture** : les cinq mandats ouverts sont clos (`d916d591`) ; S, Pensée, D et les deux
   hubs ont leur preuve ; il ne reste que des décisions humaines (J4, `auto`, T132/T133).
 - **Fait — Inkling 2 Mini** : la note de veille (249 lignes) + 3 expériences (boucle du milieu

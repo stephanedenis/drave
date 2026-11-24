@@ -7,14 +7,14 @@
 | Identifiant | `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 07:39 |
-| Durée | 4.8 h |
+| Durée | 7.0 h |
 | Tours | 9 |
-| Messages | 613 |
-| Appels d'outils | 615 |
+| Messages | 653 |
+| Appels d'outils | 654 |
 | Fichiers touchés | 21 |
-| Commandes | 525 |
+| Commandes | 556 |
 | Sous-agents | 0 |
-| Commits | 52 |
+| Commits | 53 |
 | Compactages de contexte | 1 |
 
 ## 1. Ce qui a été demandé
@@ -450,7 +450,7 @@ cartes), T0 **4 000/4 000**, revue de documentation verte, 12 commits sur le blo
 
 ### Tour 9 — go
 
-*57 appels d'outils.* Actions notables :
+*96 appels d'outils.* Actions notables :
 
 - bash — Lire la fiche du branchement A2.6
 - bash — Voir la ligne A2.6 de la roadmap
@@ -466,7 +466,7 @@ cartes), T0 **4 000/4 000**, revue de documentation verte, 12 commits sur le blo
 - bash — Rendre le scan des experts cluster-aware
 - bash — Ajouter le test des clusters et le lancer
 - bash — Suite de tests Rust et rebuild
-- … et 40 autres
+- … et 71 autres
 
 **Synthèse produite :**
 
@@ -542,7 +542,7 @@ cartes), T0 **4 000/4 000**, revue de documentation verte, 12 commits sur le blo
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 485 autres
+- … et 516 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -742,4 +742,5 @@ cartes), T0 **4 000/4 000**, revue de documentation verte, 12 commits sur le blo
 - A2.6 — LA DÉCISION EST BRANCHÉE : LA RÈGLE DIT LE SUPPORT ET LE CACHE SUIT (VRAM 1,10 Go/JETON → CACHE 29 Go ; BUDGET 0,05 s → REFUS NOMMÉ), VÉRIFIÉ SUR LE VRAI
 - A2.6 — DRAVE_COUT_MAX_S ENTRE DANS VARS_LUES (LE TEST LE RÉCLAMAIT : TOUTE LECTURE DRAVE_* DOIT ÊTRE DÉCLARÉE), 149 TESTS VERTS" 2>&1 | tail -1
 - A2.6 — CLOS : LA RÈGLE VOIT, COMPTE LES CLUSTERS ET DÉCIDE ; LA ROADMAP DÉSIGNE A6.2 (LE MOE 18,56 Go) ET LE NOYAU STRUCTURÉ DES LISTES" 2>&1 | tail -1
+- PORTES — PASSE DU 24/11 : 93 PORTES, 90/3 ; INDICE ET MELANGE STRUCTURELLES ; SESSIONS DE CIRCONSTANCE (UN MANDAT MORT PASSÉ EN PAUSE, LE COURANT RAFRAÎCHI) ET 
 

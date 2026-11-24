@@ -1,4 +1,10 @@
 # Références de non-régression
+> **Passe — 2026-11-24 :** **93 portes, 90/3** — `indice` (874 s) et `melange` (107 s)
+> structurelles ; **`sessions` de circonstance** (deux mandats au heartbeat périmé : `a9775987`,
+> arrêtée depuis 5 h 30, passée `en pause` ; `1fb7c4cb`, la session courante, rafraîchie —
+> **repassée verte** après la passe) ; `drvm-listes` et `codec-listes` vertes ; journal
+> `work/portes-1124-12h33/`.
+
 > **Passe — 2026-11-23 :** **93 portes, 87/5** — `indice` (861 s) et `melange` (107 s)
 > structurelles ; **`tableaux`** et **`ressources`** **réparées** (vertes) ; **`reflexe`**
 > **conditionnelle** (le GPU est à l'agent désigné, règle 11) ; deux portes ajoutées,
