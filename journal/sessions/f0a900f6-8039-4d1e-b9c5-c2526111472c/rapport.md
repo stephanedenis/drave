@@ -7,14 +7,14 @@
 | Identifiant | `f0a900f6-8039-4d1e-b9c5-c2526111472c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 20:10 |
-| Durée | 15.3 h |
+| Durée | 15.4 h |
 | Tours | 9 |
-| Messages | 287 |
-| Appels d'outils | 323 |
+| Messages | 294 |
+| Appels d'outils | 330 |
 | Fichiers touchés | 19 |
-| Commandes | 223 |
+| Commandes | 226 |
 | Sous-agents | 0 |
-| Commits | 11 |
+| Commits | 12 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -436,7 +436,7 @@ Le frame de spikes est **37× plus petit** que la trace d'activations du 0,5B (3
 
 ### Tour 9 — fais des essais sur les plus gros modèles orientés spikes
 
-*44 appels d'outils.* Actions notables :
+*51 appels d'outils.* Actions notables :
 
 - web_search
 - web_fetch
@@ -452,7 +452,7 @@ Le frame de spikes est **37× plus petit** que la trace d'activations du 0,5B (3
 - bash — Read Nord v4 chat/load code
 - bash — Read Nord v4 config and model structure
 - bash — Read Nord v4 generate and NordModel forward
-- … et 24 autres
+- … et 29 autres
 
 **Synthèse produite :**
 
@@ -478,7 +478,7 @@ Le frame de spikes est **37× plus petit** que la trace d'activations du 0,5B (3
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-map-fold-afferent.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/impulsions_activation.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-impulsions-activation.md` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/modele.md` | 0 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/modele.md` | 0 | 2 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/spikegpt_216m.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-spikegpt-216m.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/apprentissage.md` | 0 | 1 |
@@ -526,7 +526,7 @@ Le frame de spikes est **37× plus petit** que la trace d'activations du 0,5B (3
 - **T1** Check trace value range and activation levels
 - **T1** Read activation levels function
 - **T1** Trace PPL activation level defaults
-- … et 183 autres
+- … et 186 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -671,4 +671,5 @@ Le frame de spikes est **37× plus petit** que la trace d'activations du 0,5B (3
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/spikegpt_216m.py reports/rapport-spikegpt-216m.md reports/spikegpt-216m.json reports/INDEX.m
 - JOURNAL — SPIKEGPT-216M : 10,3 % DE SPIKES, 2 841 PAR JETON, 3 456 o DE FRAME, PPL 201 ; LE RÉFRACTAIRE EST DANS LE MODÈLE, LA QUALITÉ EST LE PRIX" 2>&1 | tail 
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-gros-modeles-spikes.md reports/nord-v5-1b.json reports/nord-v42-618m.json reports/
+- JOURNAL — GROS MODÈLES SPIKE : LE NORD 1,088B TOURNE (458), LE 618M 266, LE 140M 415 ; LE 216M RESTE LE MEILLEUR (201) ; LE 7B SANS POIDS" 2>&1 | tail -5
 

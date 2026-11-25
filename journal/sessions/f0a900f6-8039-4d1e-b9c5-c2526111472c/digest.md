@@ -6169,3 +6169,91 @@ started background job bash-223
   ```
 
 - **job_output** `{"job_id": "bash-223", "timeout_ms": 240000, "wait": true}`
+
+  ```
+23 files changed, 1270 insertions(+), 33 deletions(-)
+ create mode 100644 reports/nord-v4-140m.json
+ create mode 100644 reports/nord-v42-618m.json
+ create mode 100644 reports/nord-v5-1b.json
+ create mode 100644 reports/rapport-gros-modeles-spikes.md
+ create mode 100644 tools/nord_v42_618m.py
+ create mode 100644 tools/nord_v4_140m.py
+ create mode 100644 tools/nord_v5_1b.py
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -2; python3 tools/journal_auto.py --jour 2026-11-25 2>&1 | tail -2; grep -rln \"GROS MODÈLES SPIKE\" journal/2026-11-25/ | head -3", "description": "Check commit and regenerate journal"}`
+
+  ```
+61924ddc8 GROS MODÈLES SPIKE — LE NORD 1,088B TOURNE (PPL 458, ZONES 23,6 %, 33 Ko/JETON), LE 618M FAIT 266, LE 140M 415 ; LE SPIKEGPT 216M RESTE LE MEILLEUR (201) ET LE 7B N'A PAS DE POIDS
+a4af2a5ee JOURNAL — SPIKEGPT-216M : 10,3 % DE SPIKES, 2 841 PAR JETON, 3 456 o DE FRAME, PPL 201 ; LE RÉFRACTAIRE EST DANS LE MODÈLE, LA QUALITÉ EST LE PRIX
+  journal/THEMES.md
+9 fichiers écrits · 16 commits classés
+journal/2026-11-25/README.md
+journal/2026-11-25/modele.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -6 journal/2026-11-25/modele.md", "description": "Read journal modele notes block"}`
+
+  ```
+détruit l'adressage relatif ; le reset synchronisé est obligatoire. Le 8 bits exige donc la
+**LUT unaire** (compte exact, plusieurs impulsions/cycle), l'**échelle par vecteur** et le
+**reset**. Énergie : 13,87 impulsions/source (1,7× le binaire 8 bits), 256 créneaux de frame,
+3,6× le temps à 1 GHz contre 112,5 MHz, compensé par 896 voies spatiales.
+[Fiche](../reports/rapport-impulsions-activation.md).
+<!-- /notes -->
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/modele.md", "limit": 10, "offset": 28}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/modele.md</path>
+<type>file</type>
+<content>
+28: - [reports/INDEX.md](../../reports/INDEX.md)
+29: - [reports/rapport-campagne-w2048.md](../../reports/rapport-campagne-w2048.md)
+30: - [reports/rapport-gros-modeles-spikes.md](../../reports/rapport-gros-modeles-spikes.md)
+31: 
+32: <!-- notes -->
+33: **Impulsions (00 h 30 → 01 h).** Les deux listes d'activation par couche sont converties en
+34: trains, **poids locaux au récepteur** (aucun poids transmis). **8 bits par vecteur** : PPL
+35: **26,86** contre **27,52** exact — dans le bruit, l'encodage 8 bits ne dégrade pas. **Échelle
+36: globale** : **89,8** (×3,27, 3 224 saturations) — la calibration est le piège. **Une impulsion
+37: par cycle** (réfractaire) : N=64 **2 412**, N=1 **15 M** — la variance du taux est trop grande
+
+(Showing lines 28-37 of 44. Use offset=38 to continue.)
+</content>
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/modele.md", "limit": 10, "offset": 37}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/modele.md</path>
+<type>file</type>
+<content>
+37: par cycle** (réfractaire) : N=64 **2 412**, N=1 **15 M** — la variance du taux est trop grande
+38: pour un modèle analogique. **Sans synchronisation** : **13 M** — la permutation des sources
+39: détruit l'adressage relatif ; le reset synchronisé est obligatoire. Le 8 bits exige donc la
+40: **LUT unaire** (compte exact, plusieurs impulsions/cycle), l'**échelle par vecteur** et le
+41: **reset**. Énergie : 13,87 impulsions/source (1,7× le binaire 8 bits), 256 créneaux de frame,
+42: 3,6× le temps à 1 GHz contre 112,5 MHz, compensé par 896 voies spatiales.
+43: [Fiche](../reports/rapport-impulsions-activation.md).
+44: <!-- /notes -->
+
+(End of file - total 44 lines)
+</content>
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/modele.md", "new_string": "[Fiche](../reports/rapport-impulsions-activation.md).\n\n**Gros modèles spike (11 h 20 → 11 h 40).** Les plus gros publics : Nord **1,088B** (13 Go)\n**458**, **618M** **266**, **140M** **415 … [599 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/modele.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add journal/2026-11-25 && git commit -m \"JOURNAL — GROS MODÈLES SPIKE : LE NORD 1,088B TOURNE (458), LE 618M 266, LE 140M 415 ; LE 216M RESTE LE MEILLEUR (201) ; LE 7B SANS POIDS\" 2>&1 | tail -5", "description": "Commit big-mod … [45 caractères tronqués]`
+
+  ```
+started background job bash-226
+  ```
+
+- **job_output** `{"job_id": "bash-226", "timeout_ms": 240000, "wait": true}`

@@ -4,27 +4,30 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (2)
+## Commits du jour (3)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 07:46 | `39a9cb781` | NUIT — LE COÛT DE LA PARCIMONIE DÉCROÎT AVEC LA TAILLE ET LE RATTRAPAGE N'EXISTE QU'AU GRAND MODÈLE : +0,315 (2,76 M À 20 000), +0,210 (11,3 M), +0,118 (34,3 M À 10 000) ; LE PETIT ÉCART GRANDIT AU LIEU DE SE RÉSORBER | `en-cours.md`, `README.md`, `distribue.md` (+12) |
 | 10:24 | `a4af2a5ee` | JOURNAL — SPIKEGPT-216M : 10,3 % DE SPIKES, 2 841 PAR JETON, 3 456 o DE FRAME, PPL 201 ; LE RÉFRACTAIRE EST DANS LE MODÈLE, LA QUALITÉ EST LE PRIX | `README.md`, `apprentissage.md`, `README.md` (+4) |
+| 11:31 | `61924ddc8` | GROS MODÈLES SPIKE — LE NORD 1,088B TOURNE (PPL 458, ZONES 23,6 %, 33 Ko/JETON), LE 618M FAIT 266, LE 140M 415 ; LE SPIKEGPT 216M RESTE LE MEILLEUR (201) ET LE 7B N'A PAS DE POIDS | `en-cours.md`, `roadmap.md`, `README.md` (+20) |
 
 ## Chiffres du jour
 
-`10,3 %` · `0,315` · `0,210` · `0,118`
+`23,6 %` · `33 Ko` · `10,3 %` · `0,315` · `0,210` · `0,118`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
 ## Sessions actives ce jour
 
-- `f0a900f6-8039-4d1e-b9c5-c2526111472c` — Optimisation flux événements par coalescence (début 2026-11-24 20:10, 15.3 h) → [rapport](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/rapport.md) · [digest](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/digest.md)
+- `f0a900f6-8039-4d1e-b9c5-c2526111472c` — Optimisation flux événements par coalescence (début 2026-11-24 20:10, 15.4 h) → [rapport](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/rapport.md) · [digest](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/digest.md)
 - `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` — Optimisation Drave natif par adressage Huffman (début 2026-11-24 07:39, 24.2 h) → [rapport](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) · [digest](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md)
 
 ## Mesures et rapports touchés
 
+- [reports/INDEX.md](../../reports/INDEX.md)
 - [reports/rapport-campagne-w2048.md](../../reports/rapport-campagne-w2048.md)
+- [reports/rapport-gros-modeles-spikes.md](../../reports/rapport-gros-modeles-spikes.md)
 
 <!-- notes -->
 **Impulsions (00 h 30 → 01 h).** Les deux listes d'activation par couche sont converties en
@@ -38,4 +41,12 @@ détruit l'adressage relatif ; le reset synchronisé est obligatoire. Le 8 bits 
 **reset**. Énergie : 13,87 impulsions/source (1,7× le binaire 8 bits), 256 créneaux de frame,
 3,6× le temps à 1 GHz contre 112,5 MHz, compensé par 896 voies spatiales.
 [Fiche](../reports/rapport-impulsions-activation.md).
+
+**Gros modèles spike (11 h 20 → 11 h 40).** Les plus gros publics : Nord **1,088B** (13 Go)
+**458**, **618M** **266**, **140M** **415** ; le SpikeGPT 216M reste le meilleur (**201**,
+1 023 jetons). Le 1,088B : zones **23,6 %**, sortie **7,1 %**, **62 793** spikes,
+**33,3 Ko**/jeton ; le 618M : **11,3 %**, **19 062**, **21,1 Ko** ; le 140M : **13,4 %**,
+**4 661**, **4,3 Ko**. La « sparsité 93 % » du README est la **sortie** : les zones
+intermédiaires font le frame. Le 7B (SpikeLLM) n'a **pas de poids** ; SpikeLM non plus ;
+le Spikformer V2 (vision) est sur Drive. [Fiche](../reports/rapport-gros-modeles-spikes.md).
 <!-- /notes -->
