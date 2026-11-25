@@ -1,0 +1,85 @@
+{
+ "n": 64,
+ "statistiques": [
+  {
+   "seuil": 0.0,
+   "sep": {
+    "evenements": 2752030,
+    "octets": 8299098
+   },
+   "fused": {
+    "evenements": 1376068,
+    "octets": 4149708
+   },
+   "bucket": {
+    "evenements": 688128,
+    "octets": 2085888
+   },
+   "fused_sur_sep": 0.50001925851099
+  },
+  {
+   "seuil": 0.01,
+   "sep": {
+    "evenements": 2463315,
+    "octets": 7432953
+   },
+   "fused": {
+    "evenements": 1255285,
+    "octets": 3787359
+   },
+   "bucket": {
+    "evenements": 678529,
+    "octets": 2057091
+   },
+   "fused_sur_sep": 0.5095917493296634
+  },
+  {
+   "seuil": 0.02,
+   "sep": {
+    "evenements": 2205888,
+    "octets": 6660672
+   },
+   "fused": {
+    "evenements": 1143539,
+    "octets": 3452121
+   },
+   "bucket": {
+    "evenements": 657016,
+    "octets": 1992552
+   },
+   "fused_sur_sep": 0.5184030195549366
+  },
+  {
+   "seuil": 0.05,
+   "sep": {
+    "evenements": 1626248,
+    "octets": 4921772
+   },
+   "fused": {
+    "evenements": 866914,
+    "octets": 2622254
+   },
+   "bucket": {
+    "evenements": 562837,
+    "octets": 1710015
+   },
+   "fused_sur_sep": 0.5330761359890989
+  },
+  {
+   "seuil": 0.1,
+   "sep": {
+    "evenements": 1021873,
+    "octets": 3108939
+   },
+   "fused": {
+    "evenements": 563504,
+    "octets": 1712096
+   },
+   "bucket": {
+    "evenements": 411458,
+    "octets": 1255878
+   },
+   "fused_sur_sep": 0.5514423025170447
+  }
+ ]
+}

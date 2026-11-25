@@ -1,0 +1,41 @@
+{
+ "n": 64,
+ "seuil": 0.0,
+ "resultats": {
+  "exact": {
+   "ppl": 27.519384384155273,
+   "evenements": 0,
+   "octets": 0,
+   "listes": 0,
+   "erreur_l2_rel": 0.0
+  },
+  "sep": {
+   "ppl": 27.508651733398438,
+   "evenements": 2752046,
+   "octets": 8299146,
+   "listes": 1536,
+   "erreur_l2_rel": 0.00024950830197358406
+  },
+  "fused": {
+   "ppl": 27.50802993774414,
+   "evenements": 1376069,
+   "octets": 4149711,
+   "listes": 1536,
+   "erreur_l2_rel": 0.0002467381011755861
+  },
+  "drop": {
+   "ppl": 247156.265625,
+   "evenements": 1375980,
+   "octets": 4149444,
+   "listes": 1536,
+   "erreur_l2_rel": 0.9401889860091296
+  },
+  "bucket": {
+   "ppl": 12165.88671875,
+   "evenements": 688128,
+   "octets": 2085888,
+   "listes": 1536,
+   "erreur_l2_rel": 0.7561117697367065
+  }
+ }
+}

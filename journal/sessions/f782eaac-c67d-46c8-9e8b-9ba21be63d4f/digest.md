@@ -12263,3 +12263,33 @@ mar 24 nov 2026 20:21:30 EST
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"- **A2.6 — les experts** (24/11) : bande **7,0 Go/s**, PPL **37,2** ;\",\"- **A2.6** (24/11) : bande **7,0 Go/s** ;\")\n … [281 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 3999 mots (budget 4 000)
+[still running after 60000ms; moved to background job bash-644]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-644", "timeout_ms": 120000, "wait": true}`
+
+  ```
+9 files changed, 253 insertions(+), 22 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "sleep 2400; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; tail -2 work/listes/nuit-24-11.log; ls reports/listes-nuit-*.json 2>/dev/null | wc -l; python3 tools/table_nuit.py 2>&1 | head -12", "description": "Suivi de la phase B (34 M)", "timeoutMs": 2460000}`
+
+  ```
+[still running after 600000ms; moved to background job bash-645]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-645", "timeout_ms": 1800000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **job_output** `{"job_id": "bash-645", "timeout_ms": 900000, "wait": true}`

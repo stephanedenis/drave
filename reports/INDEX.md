@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **848 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **850 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -29,6 +29,7 @@
 | [rapport-a2.6-tete-q8.md](rapport-a2.6-tete-q8.md) | A2.6 — la tête Q8_0/Q6_K entre dans la règle, à perte nulle |
 | [rapport-a26-bilan.md](rapport-a26-bilan.md) | A2.6 — l'ordonnanceur est partiel : le générique et le KV sont faits, la tête est refusée, les experts bloqués |
 | [rapport-a26-lot-disque.md](rapport-a26-lot-disque.md) | A2.6 / A8.3 — le lot sur le disque : il accélère le calcul, il ne divise pas les lectures |
+| [rapport-a6.2-residence.md](rapport-a6.2-residence.md) | A6.2 — le MoE lit son modèle entier par passe, et ni le lot ni un cache RAM de 4 Go ne divisent ces lectures |
 | [rapport-a80-audit-final.md](rapport-a80-audit-final.md) | A8.0 — audit final : 19/33, les 14 restantes classées |
 | [rapport-a80-indice-qualifie.md](rapport-a80-indice-qualifie.md) | A8.0 — `porte-indice` : rouge structurelle qualifiée |
 | [rapport-a80-melange-qualifie.md](rapport-a80-melange-qualifie.md) | A8.0 — `porte-melange` : la rouge est qualifiée, pas maquillée |
@@ -137,6 +138,7 @@
 | [rapport-cli-robuste.md](rapport-cli-robuste.md) | T5 — la robustesse de la CLI : `--duree`, cinq codes de sortie, aide des quatre sous-commandes, `--fichier` sans trace |
 | [rapport-cloture-chantier.md](rapport-cloture-chantier.md) | J14.1 — la clôture : 84 portes, 81 vertes, 3 rouges nommées, le tag `chantier-2026-11-14` |
 | [rapport-cloture-sessions.md](rapport-cloture-sessions.md) | Les sessions — l'audit du 2026-11-22 : 5 mandats clos sur 5, 0 abandonné |
+| [rapport-coalescence-flux.md](rapport-coalescence-flux.md) | Coalescence des flux — l'addition avant sortie ne paie que si les adresses sont les mêmes : ÷2 sans perte sur le joint exact, ×5,7 de PPL sur les adresses voisines |
 | [rapport-coherence-docs-2.md](rapport-coherence-docs-2.md) | Cohérence des documents avec le code — second passage |
 | [rapport-coherence-docs-3.md](rapport-coherence-docs-3.md) | Rapport — cohérence de la documentation, troisième passage |
 | [rapport-coherence-docs.md](rapport-coherence-docs.md) | Cohérence des documents avec le code — audit |

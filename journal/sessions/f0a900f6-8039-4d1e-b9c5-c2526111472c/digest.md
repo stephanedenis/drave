@@ -1349,3 +1349,1417 @@ exemple 0 1 4.5375396439339966e-05 887 32767
 … [1655 caractères tronqués]
   ```
 
+- **write** `{"content": "#!/usr/bin/env python3\n\"\"\"Coalescence d'un flux d'événements AVANT SORTIE : regrouper des adresses\nvoisines et ADDITIONNER leurs valeurs, puis émettre un seul événement.\n\nLe problème\n-----------\nUn flux DRVF est une suite de listes valuées : `(adresse, valeur)`. Aujourd'hui\nch … [12552 caractères tronqués]`
+
+  ```
+Error: cannot write "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/coalescence_flux.py": file changed since it was read — re-read the file, then retry
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/coalescence_flux.py", "limit": 40}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/coalescence_flux.py</path>
+<type>file</type>
+<content>
+1: #!/usr/bin/env python3
+2: """Coalescence d'un flux d'événements AVANT SORTIE : regrouper des adresses
+3: voisines et ADDITIONNER leurs valeurs, puis émettre un seul événement.
+4: 
+5: Le problème
+6: -----------
+7: Un flux DRVF est une suite de listes valuées : `(adresse, valeur)`. Aujourd'hui
+8: chaque canal actif est un événement, même quand son voisin immédiat l'est
+9: aussi. Or le consommateur applique une matrice : `y = W x`. Si l'on remplace
+10: plusieurs événements d'un même voisinage par un seul, portant la SOMME de leurs
+11: valeurs, le flux rétrécit — et la masse totale (`Σ x`) est conservée au bit
+12: près. Ce n'est plus exact pour `W x`, parce que la ligne de poids lue change :
+13: c'est cette perte-là qu'il faut mesurer, pas la seule taille.
+14: 
+15: Les règles comparées (toutes à nombre d'événements comparable)
+16: -------------------------------------------------------------
+17:     base           somme dans l'adresse `w · ⌊i/w⌋` (quantifie l'adresse)
+18:     max            somme dans l'adresse du plus fort |v| du groupe (garde la
+19:                   
+… [1043 caractères tronqués]
+  ```
+
+- **write** `{"content": "#!/usr/bin/env python3\n\"\"\"Coalescence d'un flux d'événements AVANT SORTIE : regrouper des adresses\nvoisines et ADDITIONNER leurs valeurs, puis émettre un seul événement.\n\nLe problème\n-----------\nUn flux DRVF est une suite de listes valuées : `(adresse, valeur)`. Aujourd'hui\nch … [12715 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/coalescence_flux.py</path>
+<type>file</type>
+<content>
+Updated file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 tools/coalescence_flux.py work/coalescence/base0.drvf --etude --largeurs 1,2,4,8 --regles base,max,sans-addition,hasard 2>&1 | tail -20", "description": "Run corrected coalescence study on dense trace"}`
+
+  ```
+[still running after 60000ms; moved to background job bash-43]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **bash** `{"command": "free -g | head -2; nproc", "description": "Check available RAM and cores"}`
+
+  ```
+total        used        free      shared  buff/cache   available
+Mem:             125          35          18          20          93          89
+40
+  ```
+
+- **job_output** `{"job_id": "bash-43", "wait": true, "timeout_ms": 120000}`
+
+  ```
+work/coalescence/base0.drvf : 3072 listes · 24 couches · 896 cachés · 8295241 octets · 2750739 événements
+règle           w      évén. évén./réf     octets oct./réf  annulés  déplacés    L2 rel    L1 rel      masse
+base            1    2750739    1.0000    8295241   1.0000        0         0    0.0000    0.0000   1.000000
+base            2    1375916    0.5002    4170772   0.5028      672   1375455    0.8670    0.9663   1.000015
+base            4     688019    0.2501    2107081   0.2540      433   2063001    1.2704    1.2422   1.000008
+base            8     344041    0.1251    1075147   0.1296      184   2406860    1.3288    1.2603   0.999990
+max             2    1375916    0.5002    4170772   0.5028      672   1374487    0.4026    0.5021   1.000015
+max             4     688019    0.2501    2107081   0.2540      433   2062611    0.5887    0.7366   1.000008
+max             8     344041    0.1251    1075147   0.1296      184   2406675    0.7349    0.8772   0.999990
+sans-addition   2    1376252    0.5003    4171780   0.5029        0         0    0.2847    0.2511   2.423894
+sans-addition   4     688128    0.2502    2107408   0.2541        0         0    0.4159    0.4688   3.082550
+sans
+… [516 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-43 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 tools/coalescence_flux.py work/coalescence/base0.drvf --etude --largeurs 1,2,4,8 --regles base,max,sans-addition,hasard 2>&1 | tail -20) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,100p src/gguf_min.py", "description": "Read gguf_min loader API"}`
+
+  ```
+"""
+Drave — lecteur GGUF minimal (numpy pur, aucune dépendance).
+
+Ne lit que ce dont on a besoin pour l'analyse de structure :
+  - l'en-tête et les métadonnées (architecture, dimensions, nombre de têtes),
+  - les tenseurs en F32 / F16 / Q8_0 / Q4_0 (suffisant pour étudier la structure),
+  - les blocs de quantification (échelle + valeurs entières).
+
+Format GGUF : magic "GGUF", version u32, n_tensors u64, n_kv u64,
+puis les paires clé/valeur de métadonnées, puis les descripteurs de tenseurs,
+puis (après alignement) les données.
+"""
+
+from __future__ import annotations
+
+import struct
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+
+# types de métadonnées GGUF
+GGUF_UINT8, GGUF_INT8, GGUF_UINT16, GGUF_INT16 = 0, 1, 2, 3
+GGUF_UINT32, GGUF_INT32, GGUF_FLOAT32, GGUF_BOOL = 4, 5, 6, 7
+GGUF_STRING, GGUF_ARRAY, GGUF_UINT64, GGUF_INT64, GGUF_FLOAT64 = 8, 9, 10, 11, 12
+
+# types de tenseurs ggml
+GGML_F32, GGML_F16 = 0, 1
+GGML_Q4_0, GGML_Q4_1 = 2, 3
+GGML_Q8_0 = 8
+
+_BLOCK = {GGML_Q4_0: (32, 18), GGML_Q8_0: (32, 34)}   # (valeurs/bloc, octets/bloc)
+_ITEMSIZE = {GGML_F32: 4, GGML_F16: 2}
+
+
+@dataclass
+class TensorInfo:
+    name: str
+    shape: tuple[int, ...]
+    ttype: 
+… [2777 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > work/coalescence/essai_np.py <<'EOF'\nimport sys, time\nimport numpy as np\nsys.path.insert(0, 'src')\nfrom gguf_min import GGUF\nfrom transformer_np import Qwen2\nt0=time.time()\ng = GGUF('models/Qwen2.5-0.5B-Q8_0.gguf')\nm =  … [587 caractères tronqués]`
+
+  ```
+chargement 2.7 s 24 896
+forward 16 jetons 7.6 s (16, 151936) 28.915904998779297
+ppl 16 81.917 7.5 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Validation du banc : identité bit-à-bit, puis rejeu des variantes
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/coalescence_flux.py work/coalescence/base0.drvf --sortie work/coalescence/id.drvf --regle base --largeur 1 && cmp work/coalescence/base0.drvf work/coalescence/id.drvf && echo \"IDENTITÉ BIT-À-BIT ✅\"", "description": "V … [40 caractères tronqués]`
+
+  ```
+work/coalescence/base0.drvf → work/coalescence/id.drvf : 3072 listes · règle base · largeur 1 · 8295241 octets
+IDENTITÉ BIT-À-BIT ✅
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for v in \"max 2\" \"max 4\" \"sans-addition 2\" \"base 2\"; do set -- $v; python3 tools/coalescence_flux.py work/coalescence/base0.drvf --sortie work/coalescence/$1-$2.drvf --regle $1 --largeur $2; done", "description": "Generate co … [27 caractères tronqués]`
+
+  ```
+work/coalescence/base0.drvf → work/coalescence/max-2.drvf : 3072 listes · règle max · largeur 2 · 4170772 octets
+work/coalescence/base0.drvf → work/coalescence/max-4.drvf : 3072 listes · règle max · largeur 4 · 2107081 octets
+work/coalescence/base0.drvf → work/coalescence/sans-addition-2.drvf : 3072 listes · règle sans-addition · largeur 2 · 4171780 octets
+work/coalescence/base0.drvf → work/coalescence/base-2.drvf : 3072 listes · règle base · largeur 2 · 4170772 octets
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for f in id max-2 max-4 sans-addition-2 base-2; do echo \"=== $f ===\"; ./drave-core/target/release/drave models/Qwen2.5-0.5B-Q8_0.gguf --ppl work/coalescence/ids.txt --limit 64 --ctx 64 --lot 1 --threads 4 --act-thresh 0 --flux-forc … [178 caractères tronqués]`
+
+  ```
+=== id ===
+  rejeu             : 3072 listes servies, 0 manquantes
+=== perplexité 27.4964 sur 63 tokens (0 événements, 4.3 s) ===
+=== max-2 ===
+  rejeu             : 3072 listes servies, 0 manquantes
+=== perplexité 157.5589 sur 63 tokens (0 événements, 4.0 s) ===
+=== max-4 ===
+  rejeu             : 3072 listes servies, 0 manquantes
+=== perplexité 1050.7108 sur 63 tokens (0 événements, 4.0 s) ===
+=== sans-addition-2 ===
+  rejeu             : 3072 listes servies, 0 manquantes
+=== perplexité 72.4847 sur 63 tokens (0 événements, 4.0 s) ===
+=== base-2 ===
+  rejeu             : 3072 listes servies, 0 manquantes
+=== perplexité 10949.3738 sur 63 tokens (0 événements, 4.0 s) ===
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for th in 0.01 0.02; do echo \"=== th $th ===\"; ./drave-core/target/release/drave models/Qwen2.5-0.5B-Q8_0.gguf --ppl work/coalescence/ids.txt --limit 64 --ctx 64 --lot 1 --threads 4 --act-thresh $th --trace-flux work/coalescence/th … [133 caractères tronqués]`
+
+  ```
+=== th 0.01 ===
+[trace] flux enregistré dans work/coalescence/th0.01.drvf
+[trace] 3072 listes · 2281623 neurones actifs · 7 Mo
+=== perplexité 34.9180 sur 63 tokens (46507302 événements, 8.4 s) ===
+=== th 0.02 ===
+[trace] flux enregistré dans work/coalescence/th0.02.drvf
+[trace] 3072 listes · 1883644 neurones actifs · 6 Mo
+=== perplexité 52.4733 sur 63 tokens (126675857 événements, 9.6 s) ===
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for v in \"max 2\" \"sans-addition 2\"; do set -- $v; python3 tools/coalescence_flux.py work/coalescence/th0.01.drvf --sortie work/coalescence/th001-$1-$2.drvf --regle $1 --largeur $2; done", "description": "Coalesce the 1 percent tr … [5 caractères tronqués]`
+
+  ```
+work/coalescence/th0.01.drvf → work/coalescence/th001-max-2.drvf : 3072 listes · règle max · largeur 2 · 4000537 octets
+work/coalescence/th0.01.drvf → work/coalescence/th001-sans-addition-2.drvf : 3072 listes · règle sans-addition · largeur 2 · 4001014 octets
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for f in th001-max-2 th001-sans-addition-2; do echo \"=== $f ===\"; ./drave-core/target/release/drave models/Qwen2.5-0.5B-Q8_0.gguf --ppl work/coalescence/ids.txt --limit 64 --ctx 64 --lot 1 --threads 4 --act-thresh 0.01 --flux-force … [172 caractères tronqués]`
+
+  ```
+=== th001-max-2 ===
+  rejeu             : 3072 listes servies, 0 manquantes
+=== perplexité 199.7193 sur 63 tokens (29213595 événements, 8.0 s) ===
+=== th001-sans-addition-2 ===
+  rejeu             : 3072 listes servies, 0 manquantes
+=== perplexité 97.8658 sur 63 tokens (35020618 événements, 8.0 s) ===
+  ```
+
+### 🤖 Assistant
+
+⏵ Mesure du cas exact : addition des contributions que le consommateur somme
+
+- **write** `{"content": "#!/usr/bin/env python3\n\"\"\"Coalescence de CONTRIBUTIONS avant sortie : additionner les listes que le\nconsommateur additionne, et n'en pousser qu'une.\n\nLe problème, et ce qui le distingue de la coalescence d'adresses\n---------------------------------------------------------------- … [11114 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/coalescence_join.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"content": "#!/usr/bin/env python3\n\"\"\"Coalescence de CONTRIBUTIONS avant sortie : additionner les listes que le\nconsommateur additionne, et n'en pousser qu'une.\n\nCe qui distingue cette coalescence de celle d'adresses\n-----------------------------------------------------\n`tools/coalescence_ … [10165 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/coalescence_join.py</path>
+<type>file</type>
+<content>
+Updated file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 tools/coalescence_join.py --n 8 2>&1 | tail -10", "description": "Smoke test exact-join measurement"}`
+
+  ```
+exact   PPL 803.9902 ·        0 évén. ·         0 o · err L2 0.00e+00
+sep     PPL 803.6889 ·   343983 évén. ·   1037325 o · err L2 2.57e-04
+fused   PPL 801.3970 ·   172001 évén. ·    518691 o · err L2 2.56e-04
+drop    PPL 823002.9375 ·   171995 évén. ·    518673 o · err L2 9.48e-01
+bucket  PPL 415571.6250 ·    86016 évén. ·    260736 o · err L2 8.59e-01
+[stderr]
+
+real	0m22,045s
+user	0m21,093s
+sys	0m0,953s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 tools/coalescence_join.py --n 64 --json reports/coalescence-join.json 2>&1 | tail -10", "description": "Run exact-join measurement on 64 tokens", "run_in_background": true}`
+
+  ```
+started background job bash-54
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -l work/coalescence/*.drvf | awk '{printf \"%-45s %10d\\n\", $9, $5}'", "description": "List trace sizes"}`
+
+  ```
+work/coalescence/base0.drvf                      8295241
+work/coalescence/base-2.drvf                     4170772
+work/coalescence/id.drvf                         8295241
+work/coalescence/max-2.drvf                      4170772
+work/coalescence/max-4.drvf                      2107081
+work/coalescence/sans-addition-2.drvf            4171780
+work/coalescence/th0.01.drvf                     6887893
+work/coalescence/th001-max-2.drvf                4000537
+work/coalescence/th001-sans-addition-2.drvf      4001014
+work/coalescence/th0.02.drvf                     5693964
+  ```
+
+- **job_output** `{"job_id": "bash-54", "timeout_ms": 10000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > work/coalescence/par_couche.py <<'EOF'\nimport sys, collections\nsys.path.insert(0,'tools')\nimport coalescence_flux as cf\n\nn,h,l = cf.lire('work/coalescence/base0.drvf')\n# erreur par (famille, couche) pour max w=2, pondérée … [802 caractères tronqués]`
+
+  ```
+fam  couche   L2 rel  évén./réf
+attn     22   0.2919     0.5000
+attn     23   0.2966     0.5000
+ffn       3   0.3013     0.5002
+attn     21   0.3050     0.5001
+attn      9   0.3094     0.5001
+attn      0   0.3101     0.5038
+attn     11   0.3217     0.5000
+attn     19   0.3407     0.5001
+attn     13   0.3575     0.5000
+attn      8   0.3588     0.5001
+attn     20   0.3647     0.5002
+attn      7   0.3664     0.5002
+attn     16   0.3714     0.5000
+attn     15   0.3860     0.5001
+attn     10   0.3947     0.5002
+attn      3   0.3966     0.5001
+attn      4   0.3967     0.5000
+ffn      21   0.3969     0.5003
+attn     14   0.4010     0.5001
+attn     12   0.4066     0.5002
+attn      6   0.4099     0.5001
+attn     17   0.4100     0.5000
+attn     18   0.4177     0.5001
+attn      2   0.4246     0.5001
+ffn      14   0.4284     0.5000
+attn      5   0.4328     0.5001
+ffn      15   0.4331     0.5000
+ffn      20   0.4356     0.5001
+ffn      16   0.4357     0.5001
+ffn      19   0.4366     0.5002
+ffn      17   0.4379     0.5002
+ffn      13   0.4511     0.5001
+attn      1   0.4565     0.5001
+ffn      18   0.4620     0.5000
+ffn      12   0.4630     0.5000
+ffn       8   0.4655     0.5006
+ffn      10   0.
+… [367 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > work/coalescence/localite_poids.py <<'EOF'\nimport sys, numpy as np\nsys.path.insert(0,'src')\nfrom gguf_min import GGUF\ng = GGUF('models/Qwen2.5-0.5B-Q8_0.gguf')\nrng = np.random.default_rng(0)\nfor nom in ['blk.12.attn_q.wei … [700 caractères tronqués]`
+
+  ```
+blk.12.attn_q.weight             (896, 896) | adjacent 0.1283 · d=2 0.1172 · d=4 0.0874 · d=8 0.0622 | hasard 0.0421
+blk.12.ffn_gate.weight           (4864, 896) | adjacent 0.0310 · d=2 0.0312 · d=4 0.0313 · d=8 0.0308 | hasard 0.0310
+blk.12.attn_output.weight        (896, 896) | adjacent 0.0402 · d=2 0.0385 · d=4 0.0400 · d=8 0.0418 | hasard 0.0400
+  ```
+
+- **job_output** `{"job_id": "bash-54", "timeout_ms": 120000, "wait": true}`
+
+  ```
+exact   PPL  27.5194 ·        0 évén. ·         0 o · err L2 0.00e+00
+sep     PPL  27.5087 ·  2752046 évén. ·   8299146 o · err L2 2.50e-04
+fused   PPL  27.5080 ·  1376069 évén. ·   4149711 o · err L2 2.47e-04
+drop    PPL 247156.2656 ·  1375980 évén. ·   4149444 o · err L2 9.40e-01
+bucket  PPL 12165.8867 ·   688128 évén. ·   2085888 o · err L2 7.56e-01
+[stderr]
+
+real	2m34,673s
+user	2m33,296s
+sys	0m1,365s
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Résultat central acquis : addition exacte ÷2 sans perte, adresses voisines catastrophiques
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/coalescence_flux.py work/coalescence/base0.drvf --etude --largeurs 1,2,4,8 --regles base,max,sans-addition,hasard --json reports/coalescence-adresses.json 2>&1 | tail -14", "description": "Write address-coalescence JSON … [36 caractères tronqués]`
+
+  ```
+started background job bash-58
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/coalescence_join.py", "old_string": "    def __init__(self, modele, ids, seuil=0.0):\n        self.m, self.ids, self.seuil = modele, ids, seuil\n        self.stat = {\"evenements\": 0, \"octets\": 0, \"err2\": 0.0,\n                … [478 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/coalescence_join.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/coalescence_join.py", "new_string": "            if mode == \"exact\":\n                if self.collect is not None:\n                    self.collect.append((o.copy(), d_.copy()))\n                h = h + o + d_\n                c … [118 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/coalescence_join.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/coalescence_join.py", "new_string": "    def perplexite(self, mode=\"exact\"):\n        if len(self.ids) > 64:\n            raise SystemExit(\"une seule fenêtre : --n ≤ 64\")\n        logits = self.forward(mode)\n        lp = logit … [2001 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/coalescence_join.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/coalescence_join.py", "new_string": "    ap.add_argument(\"--seuil\", type=float, default=0.0)\n    ap.add_argument(\"--stats\", action=\"store_true\",\n                    help=\"taille seule, à plusieurs seuils (un forward exact) … [146 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/coalescence_join.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/coalescence_join.py", "new_string": "    m = Qwen2(GGUF(a.modele))\n    banc = Banc(m, ids, a.seuil)\n    res = {}\n    if a.stats:\n        banc.collect = []\n        tab = banc.statistiques([0.0, 0.01, 0.02, 0.05, 0.10])\n        … [858 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/coalescence_join.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 tools/coalescence_join.py --stats --json reports/coalescence-join-seuils.json 2>&1 | tail -10", "description": "Measure exact-join gain vs activation threshold", "run_in_background": true}`
+
+  ```
+started background job bash-59
+  ```
+
+- **job_output** `{"job_id": "bash-58", "timeout_ms": 60000, "wait": true}`
+
+  ```
+règle           w      évén. évén./réf     octets oct./réf  annulés  déplacés    L2 rel    L1 rel      masse
+base            1    2750739    1.0000    8295241   1.0000        0         0    0.0000    0.0000   1.000000
+base            2    1375916    0.5002    4170772   0.5028      672   1375455    0.8670    0.9663   1.000015
+base            4     688019    0.2501    2107081   0.2540      433   2063001    1.2704    1.2422   1.000008
+base            8     344041    0.1251    1075147   0.1296      184   2406860    1.3288    1.2603   0.999990
+max             2    1375916    0.5002    4170772   0.5028      672   1374487    0.4026    0.5021   1.000015
+max             4     688019    0.2501    2107081   0.2540      433   2062611    0.5887    0.7366   1.000008
+max             8     344041    0.1251    1075147   0.1296      184   2406675    0.7349    0.8772   0.999990
+sans-addition   2    1376252    0.5003    4171780   0.5029        0         0    0.2847    0.2511   2.423894
+sans-addition   4     688128    0.2502    2107408   0.2541        0         0    0.4159    0.4688   3.082550
+sans-addition   8     344064    0.1251    1075216   0.1296        0         0    0.5194    0.6355   3.579534
+h
+… [359 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\np='tools/coalescence_flux.py'\ns=open(p).read()\ns=s.replace('''def erreurs(ref, new):\n    \"\"\"Sommes brutes : (L2 diff², L1 diff, L2 réf², L1 réf, masse neuve, masse réf).\"\"\"\n    l2r = l1r = mr = l2n = l1n  … [2697 caractères tronqués]`
+
+  ```
+ok
+233:    l2r_tot = l1r_tot = mr_tot = 0.0
+238:            mr_tot += abs(x)
+264:                "masse_l1_rel": (mn / mr_tot) if mr_tot else 0.0,
+301:                  f"{r['masse_l1_rel']:>10.6f}")
+  ```
+
+### 👤 Utilisateur
+
+background job bash-59 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 tools/coalescence_join.py --stats --json reports/coalescence-join-seuils.json 2>&1 | tail -10) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **job_output** `{"job_id": "bash-59"}`
+
+  ```
+seuil     sep év   fused év  fused/sep      sep o    fused o  bucket év
+  0.00    8299098    4149708     0.5000    8299098    4149708     688128
+  0.01    7432953    3787359     0.5095    7432953    3787359     688128
+  0.02    6660672    3452121     0.5183    6660672    3452121     688128
+  0.05    4921772    2622254     0.5328    4921772    2622254     688128
+  0.10    3108939    1712096     0.5507    3108939    1712096     688128
+[stderr]
+
+real	0m48,400s
+user	0m47,159s
+sys	0m1,241s
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/coalescence_flux.py work/coalescence/base0.drvf --etude --largeurs 1,2,4,8 --regles base,max,sans-addition,hasard --json reports/coalescence-adresses.json 2>&1 | tail -4", "description": "Regenerate address-coalescence  … [46 caractères tronqués]`
+
+  ```
+started background job bash-61
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\np='tools/coalescence_join.py'\ns=open(p).read()\ns=s.replace('''def bucket(x, w=2):\n    \"\"\"Coalescence d'ADRESSES : somme dans l'adresse du plus fort |v| du groupe.\"\"\"\n    idx, val, ech, _ = liste(x)''',''' … [1327 caractères tronqués]`
+
+  ```
+started background job bash-62
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && wc -l docs/methode/resultats.md && sed -n 1,120p docs/methode/resultats.md", "description": "Read result-writing method"}`
+
+  ```
+54 docs/methode/resultats.md
+# Ce qu'un résultat doit porter
+
+> Document de tâche, chargé depuis [`AGENTS.md`](../../AGENTS.md). À lire **avant d'écrire une fiche**, un JSON de
+> résultats, ou un message de commit.
+
+## Les cinq pièces d'un résultat
+
+1. **Le chiffre** — la valeur, avec son [unité](../theorie/glossaire/entrees/unite.md) et son arrondi utile (jamais plus de chiffres que l'instrument n'en
+   [porte](../theorie/glossaire/entrees/porte.md)) ;
+2. **La mesure qui le produit** — le calcul exact, la métrique ([chrF](../theorie/glossaire/entrees/chrf.md), précision, rappel, [AUC](../theorie/glossaire/entrees/auc.md)…), et ce qu'elle ne
+   mesure pas ;
+3. **Le dispositif** — quel [corpus](../theorie/glossaire/entrees/corpus.md) (et sa provenance), quel modèle (taille, [quantification](../theorie/glossaire/entrees/quantification.md), date de coupure),
+   quelles **couches de neurones** sondées, quel découpage, **quelle unité de mesure** (unité de sens ou unité
+   grammaticale ; si c'est un [jeton](../theorie/glossaire/entrees/jeton.md), le dire comme **technique**), quels réglages (prompt, gabarit, longueur de
+   sortie, graine) ;
+4. **Le [contrôle négatif](../theorie/glossaire
+… [2529 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,60p reports/rapport-a80-porte-flux.md; echo \"=== README reports ===\"; grep -n \"rapport-granularite-flux\\|rapport-a80-porte-flux\\|## \" reports/README.md | head -20", "description": "Read report template and index struct … [5 caractères tronqués]`
+
+  ```
+# A8.0 — `porte-flux` épingle ses PPL : 61,9920 / 60,8135
+
+> **Ligne de roadmap** : A8.0 · **Date** : 2026-10-29 · **Verdict** : ✅ **première porte
+> épinglée** — `porte-flux` vérifie maintenant la **PPL absolue** de ses cinq modes, pas seulement
+> l'écart entre deux nœuds. A8.0 reste **partielle** : 1 porte sur 33.
+>
+> **Dispositif** : `tools/porte-flux.sh`, Qwen2.5-0.5B Q8_0, 24 identifiants, 12 couches, ctx 64 ;
+> références `61,9920` (modes 0/1/2) et `60,8135` (modes 3/4), tolérance **5e-4** ; données
+> [`a80-porte-flux.json`](a80-porte-flux.json).
+
+## La question
+
+La porte vérifiait l’**écart** entre la référence locale et les deux nœuds, mais pas la **valeur**
+de la référence : une régression globale de PPL passait. A8.0 demande d’épingler l’absolu.
+
+## Ce qui est mesuré
+
+| mode | PPL référence | PPL deux nœuds | écart | état |
+|---|---:|---:|---:|---|
+| 0 — f32 dense | **61,9920** | 61,9920 | 0,00e0 | ✅ |
+| 1 — listes quantifiées | **61,9920** | 61,9920 | 0,00e0 | ✅ |
+| 2 — listes par blocs | **61,9920** | 64,2535 | 3,65e-2 | ✅ |
+| 3 — lot dense f32 | **60,8135** | 60,8135 | 0,00e0 | ✅ |
+| 4 — lot en listes | **60,8135** | 60,5427 | 4,45e-3 | ✅ |
+
+La porte **exit 0** avec le
+… [1486 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date && ls journal | tail -12 && ls journal/2026-11-24 2>/dev/null | head", "description": "Check date and journal layout"}`
+
+  ```
+mar 24 nov 2026 20:36:36 EST
+2026-11-16
+2026-11-17
+2026-11-18
+2026-11-19
+2026-11-20
+2026-11-21
+2026-11-22
+2026-11-23
+2026-11-24
+README.md
+sessions
+THEMES.md
+attention.md
+distribue.md
+docs.md
+memoire.md
+mesures.md
+modele.md
+moteur.md
+portes.md
+README.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,40p reports/README.md; echo ...; sed -n 210,245p reports/README.md", "description": "Inspect reports index conventions"}`
+
+  ```
+# Les rapports — données intermédiaires et références
+
+> **Ce dossier porte les résultats et les données**, jamais la documentation de référence
+> (elle est dans [`docs/`](../docs/)). Les fiches sont citées depuis le tableau de bord
+> [`docs/pilotage/en-cours.md`](../docs/pilotage/en-cours.md).
+
+> **Navigation** : [la carte des sujets](../docs/theorie/carte.md) · [l'état du moment](../docs/pilotage/en-cours.md) ·
+> [l'inventaire des docs](../docs/README.md) · [le journal](../journal/README.md).
+>
+> **Contexte** : la fiche [`07-mesures-couche-commune.md`](07-mesures-couche-commune.md) est un **hub** de
+> **168 mesures** en **10 parties** (`07/p1.md` … `07/p10.md`), pas un fichier de 150 Ko. La lire **par
+> partie**, jamais en entier ; l'index exhaustif des fiches est [`INDEX.md`](INDEX.md).
+
+## Les fiches courantes
+
+| fichier | ce qu'il porte |
+|---|---|
+| [`rapport-gpu-tandem.md`](rapport-gpu-tandem.md) | **N** — les 2 GPU vs CPU |
+| [`rapport-native-reproductibilite.md`](rapport-native-reproductibilite.md) | **N4** — le 2,40 invérifiable |
+| [`rapport-natif-numpy.md`](rapport-natif-numpy.md) | **N4** — l'inférence numpy |
+| [`rapport-bilan-natif.md`](rapport-bilan-natif.md) | **Bi
+… [4694 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rln \"reports/INDEX.md\\|INDEX.md\" tools/*.py | head; echo \"---\"; ls tools | grep -iE \"index|revue|journal|taille|tableau|etat\"", "description": "Find index and doc review tooling"}`
+
+  ```
+tools/index_reports.py
+tools/surveille_sessions.py
+tools/taille_documents.py
+---
+bloc_tableaux.py
+compare_etats.py
+etat_de_plan.py
+etats_sans_langue.py
+extraire_tableaux.py
+greffe_etat.sh
+index_reports.py
+index_spans.py
+index_wiki_en.py
+journal_auto.py
+langue_dans_etat.py
+langue_dans_etat_v1_fautif.py
+lecture_etat.py
+porte-bloc-tableaux.sh
+porte-etat.sh
+porte-tableaux.sh
+predictibilite_etats.py
+revue_documentation.py
+taille_documents.py
+verifie_etat_a_jour.py
+verifie_journal.py
+verifier_chaine_etat.py
+  ```
+
+- **job_output** `{"job_id": "bash-62", "timeout_ms": 120000, "wait": true}`
+
+  ```
+ok
+ seuil     sep év   fused év  fused/sep      sep o    fused o  bucket év
+  0.00    2752030    1376068     0.5000    8299098    4149708     688128
+  0.01    2463315    1255285     0.5096    7432953    3787359     678529
+  0.02    2205888    1143539     0.5184    6660672    3452121     657016
+  0.05    1626248     866914     0.5331    4921772    2622254     562837
+  0.10    1021873     563504     0.5514    3108939    1712096     411458
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,40p tools/index_reports.py; echo \"=== journal_auto ===\"; sed -n 1,40p tools/journal_auto.py", "description": "Read report index and journal generators"}`
+
+  ```
+#!/usr/bin/env python3
+"""index_reports.py — génère reports/INDEX.md à partir des en-têtes de fiches.
+
+L'index est **exhaustif** et **déterministe** : une ligne par fiche, triée par nom,
+avec son titre (premier `# `). Les fichiers d'infrastructure (`README.md`, `INDEX.md`
+et `historique-*`) sont exclus du tableau ; les compteurs de `docs/pilotage/en-cours.md`
+comptent, eux, tous les `.md` de `reports/`.
+
+Usage :
+    python3 tools/index_reports.py              # réécrit reports/INDEX.md
+    python3 tools/index_reports.py --verifier   # ne réécrit rien, sort 1 si périmé
+    python3 tools/index_reports.py --aide       # affiche l'aide (ne touche à rien)
+"""
+from __future__ import annotations
+
+import argparse
+import pathlib
+
+RACINE = pathlib.Path(__file__).resolve().parent.parent
+
+
+def titre(p: pathlib.Path) -> str:
+    for ligne in p.read_text(encoding="utf-8", errors="ignore").splitlines():
+        if ligne.startswith("# "):
+            return ligne[2:].strip().replace("|", "—")
+    return p.stem.replace("-", " ")
+
+
+def fiches() -> list[pathlib.Path]:
+    return sorted(
+        p for p in (RACINE / "reports").glob("*.md")
+        if p.name not in ("README.md", "INDEX.md") and not p.n
+… [2064 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git diff --stat && git diff docs/pilotage/en-cours.md | head -60", "description": "Inspect pending state changes"}`
+
+  ```
+(no output)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,60p tools/toutes-les-portes.sh; echo \"=== revue ===\"; sed -n 1,50p tools/revue_documentation.py", "description": "Read gates runner and documentation review"}`
+
+  ```
+#!/bin/bash
+# toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait.
+#
+# POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS
+# (`--attn-window` en réparti) que le v7 avait **délibérément retiré** en faisant voyager les
+# trois réglages dans la trame (`main.rs:4432`). La porte ne pouvait donc plus passer — et
+# personne ne l'a vu, parce que les portes étaient lancées **une par une**, à la main, quand
+# on touchait la fonctionnalité du jour. Une porte qu'on croit verte et qui n'a pas tourné est
+# exactement le défaut que ce dépôt traque (un drapeau inerte, une mesure qui ne mesure rien) :
+# ici, appliqué aux instruments eux-mêmes.
+#
+# Ce que fait ce script, et ce qu'aucun autre ne faisait :
+#   1. il lance **TOUTES** les `tools/porte-*.sh`, séquentiellement ;
+#   2. il ne s'arrête PAS à la première rouge — il veut le tableau, pas la première tuile ;
+#   3. il borne chaque porte dans le temps (`DELAI`, 1800 s par défaut) : une porte qui pend
+#      est une porte ROUGE, pas une porte qu'on attend ;
+#   4. il garde le journal de chacune (`JOURNAUX`) et n'affiche qu'une ligne par porte ;
+#   5. il sort en 1 s'il y a la moindre rouge, en
+… [3734 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-61 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/coalescence_flux.py work/coalescence/base0.drvf --etude --largeurs 1,2,4,8 --regles base,max,sans-addition,hasard --json reports/coalescence-adresses.json 2>&1 | tail -4) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short | head -20; echo \"=== log ===\"; git log --oneline -3", "description": "Re-check working tree and latest commits"}`
+
+  ```
+?? reports/coalescence-adresses.json
+?? reports/coalescence-join-seuils.json
+?? reports/coalescence-join.json
+?? reports/listes-nuit-34m-libre-5e4.json
+?? reports/listes-nuit-34m-uniforme-5e4.json
+?? tools/coalescence_flux.py
+?? tools/coalescence_join.py
+=== log ===
+4bfc6bd8 ÉTAT — 3 997 MOTS
+46911415 ÉTAT — 3 999 MOTS
+50867348 NUIT PHASE A — LE SIGNE SUIT LE PAS À 11,3 M AUSSI, 3 GRAINES : −1,25 BPB À 1e-3 (25 ÉCARTS-TYPES), +0,008 À 5e-4 (ÉGALITÉ) ; LA BIFURCATION N'EST PAS UNE AFFAIRE DE PETIT MODÈLE
+  ```
+
+- **job_output** `{"job_id": "bash-61"}`
+
+  ```
+sans-addition   8     344064    0.1251    1075216   0.1296        0         0    0.5194    0.6355   0.364475
+hasard          2    1375418    0.5000    4169278   0.5026      660   1374991    0.3995    0.5009   0.748944
+hasard          4     687849    0.2501    2106571   0.2539      412   2062787    0.5879    0.7364   0.558805
+hasard          8     343975    0.1250    1074949   0.1296      214   2406737    0.7371    0.8777   0.416296
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport json\nd=json.load(open('reports/coalescence-adresses.json'))\nprint(d['trace'], d['octets_ref'], d['octets_v2_calcule'], d['n_listes'])\nfor r in d['resultats']:\n    print(f\"{r['regle']:<14} {r['largeur']: … [277 caractères tronqués]`
+
+  ```
+work/coalescence/base0.drvf 8295241 8295241 3072
+base            1 ev  2750739 (1.0000) oct  8295241 (1.0000) L2 0.0000 L1 0.0000 m1 1.0000
+base            2 ev  1375916 (0.5002) oct  4170772 (0.5028) L2 0.8670 L1 0.9663 m1 0.7488
+base            4 ev   688019 (0.2501) oct  2107081 (0.2540) L2 1.2704 L1 1.2422 m1 0.5623
+base            8 ev   344041 (0.1251) oct  1075147 (0.1296) L2 1.3288 L1 1.2603 m1 0.4152
+max             2 ev  1375916 (0.5002) oct  4170772 (0.5028) L2 0.4026 L1 0.5021 m1 0.7488
+max             4 ev   688019 (0.2501) oct  2107081 (0.2540) L2 0.5887 L1 0.7366 m1 0.5623
+max             8 ev   344041 (0.1251) oct  1075147 (0.1296) L2 0.7349 L1 0.8772 m1 0.4152
+sans-addition   2 ev  1376252 (0.5003) oct  4171780 (0.5029) L2 0.2847 L1 0.2511 m1 0.7489
+sans-addition   4 ev   688128 (0.2502) oct  2107408 (0.2541) L2 0.4159 L1 0.4688 m1 0.5312
+sans-addition   8 ev   344064 (0.1251) oct  1075216 (0.1296) L2 0.5194 L1 0.6355 m1 0.3645
+hasard          2 ev  1375418 (0.5000) oct  4169278 (0.5026) L2 0.3995 L1 0.5009 m1 0.7489
+hasard          4 ev   687849 (0.2501) oct  2106571 (0.2539) L2 0.5879 L1 0.7364 m1 0.5588
+hasard          8 ev   343975 (0.1250) oct  1074949 (0.1296
+… [31 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "limit": 60}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md</path>
+<type>file</type>
+<content>
+1: # En ce moment
+2: 
+3: **Mis à jour : 2026-11-24, 20 h 20 HNE (A6.2 ; bascule ~5,5e-4 ; la nuit, phase A)**
+4: 
+5: > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
+6: 
+7: ## Sessions en cours
+8: 
+9: > Contrat : [`continuite.md`](../methode/continuite.md) · sessions terminées :
+10: > [`journal/sessions/`](../../journal/sessions/). Chaque session expose son mandat dans son
+11: > `plan.md` (`python3 tools/sessions.py --status`). **Une session écrit l'état à la fois** :
+12: > le hook pre-commit refuse un fait sans ligne d'état ; une session arrêtée passe `État : en pause`.
+13: >
+14: > **Règle 11** : serveurs locaux arrêtés ; professeurs par l'**API DeepSeek** ; GPU à Drave.
+15: 
+16: ### Session `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Coût, les deux usages de DeepSeek *(actif)*
+17: 
+18: - **Id** : `a9775987-49a7-4c03-82b1-375e8f0c5e03` — [`plan.md`](../../journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md).
+19: - **Rôle** : **Coût** — mesurer l'agent (**DSH**) et le **professeur**, corriger la rè
+… [6190 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --name-only -4 | head -60", "description": "Check recent commit file patterns"}`
+
+  ```
+commit 4bfc6bd8bc5bccb975f12735f56c16b65f2ba958
+Author: Stéphane <stephane@localhost>
+Date:   Tue Nov 24 20:22:05 2026 -0500
+
+    ÉTAT — 3 997 MOTS
+
+docs/pilotage/en-cours.md
+journal/2026-11-24/README.md
+journal/2026-11-24/docs.md
+journal/README.md
+journal/sessions/MANIFEST.md
+journal/sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/digest.md
+journal/sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/rapport.md
+journal/sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md
+journal/sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md
+
+commit 4691141558113031db248edcae5bd335da2cb454
+Author: Stéphane <stephane@localhost>
+Date:   Tue Nov 24 20:18:44 2026 -0500
+
+    ÉTAT — 3 999 MOTS
+
+docs/pilotage/en-cours.md
+journal/2026-11-24/README.md
+journal/2026-11-24/attention.md
+journal/2026-11-24/distribue.md
+journal/2026-11-24/docs.md
+journal/2026-11-24/memoire.md
+journal/2026-11-24/mesures.md
+journal/2026-11-24/modele.md
+journal/2026-11-24/moteur.md
+journal/2026-11-24/portes.md
+journal/README.md
+journal/THEMES.md
+journal/sessions/MANIFEST.md
+journal/sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/digest.md
+journal/sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/rapport.md
+journal/sessions/f782eaac-c
+… [881 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,40p journal/2026-11-24/moteur.md; echo \"=== mesures ===\"; sed -n 1,25p journal/2026-11-24/mesures.md", "description": "Read today's journal files"}`
+
+  ```
+# 2026-11-24 — Moteur : chargement, calcul, listes, quantification
+
+> **Généré** par `tools/journal_auto.py` (sources : git + `journal/sessions/`).
+> Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
+> Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
+
+## Commits du jour (2)
+
+| heure | commit | fait | fichiers |
+|---|---|---|---|
+| 09:33 | `303eba5f` | JOURNAL — LE 24/11 : LE DÉCODEUR RUST DONNE LA MÊME PERPLEXITÉ, LE 34 M TRANCHE, LE PLAN 2×2 CORRIGE (LE SIGNE SUIT LE PAS, PAS LA TAILLE), ET LES DEUX AXES QUI RESTENT SONT MESURÉS (EXÉCUTION ×1,3 SUR GPU, DISTRIBUTION ×2,67) | `en-cours.md`, `README.md`, `mesures.md` (+5) |
+| 12:28 | `3ed968d1` | A2.6 — CLOS : LA RÈGLE VOIT, COMPTE LES CLUSTERS ET DÉCIDE ; LA ROADMAP DÉSIGNE A6.2 (LE MOE 18,56 Go) ET LE NOYAU STRUCTURÉ DES LISTES | `en-cours.md`, `roadmap.md`, `README.md` (+5) |
+
+## Chiffres du jour
+
+`18,56 Go` · `×2` · `×1,3` · `×2,67`
+
+*Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
+
+## Sessions actives ce jour
+
+- `2abacbb9-10cb-4862-923d-18
+… [4049 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche de résultat et mise à jour de l'état
+
+- **write** `{"content": "# Coalescence des flux — l'addition avant sortie ne paie que si les adresses sont les mêmes : ÷2 sans perte sur le joint exact, ×5,7 de PPL sur les adresses voisines\n\n> **Ligne de roadmap** : A6.2 (« il manque le flux ») · **Date** : 2026-11-24 ·\n> **Verdict** : ✅ **faisable et exact … [9778 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-coalescence-flux.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"A6.2\" docs/pilotage/roadmap.md | head -6; echo \"---\"; sed -n 27,31p docs/pilotage/roadmap.md | cut -c1-1200", "description": "Locate A6.2 roadmap rows"}`
+
+  ```
+29:| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** ; **A5.4 : étude faite, M0/M1 hors rig** ; **A6.2 mesuré** (MoE 18 Go : 17,3 Go lus = le **chargement**, pas les experts ; il manque le **flux**) ; **A2.6 clos** (experts 7,0 Go/s, **clusters comptés**, **décision branchée** : VRAM/RAM/refus) ; A3.2/A3.3, A8.3c/d mesurés ; le [lot](../theorie/glossaire/entrees/lot.md) ne divise pas les lectures denses (+27 %) ; **les listes** (23/11) : Huffman **×2,10**, **préfixe imposé −38 %**, **`liste-h` dans DRVM** (fichier ÷4,05, refus Rust) ([fiche](../../reports/rapport-drvm-listes.md)) | **A6.2** (le MoE 18,56 Go) ; **A5.4** (M0/M1, puis rig+ring) ; le lot ≥ 2 assumé ; les listes : le **noyau structuré** |
+220:8. **Les bloqués** : A3.4 ([Colab](../theorie/glossaire/entrees/colab-notebook-tunnel.md)), A5.4 ([FPGA](../theorie/glossaire/entrees/fpga.md)) ; A6.2 ([MoE](../theorie/glossaire/entrees/moe.md) local), B1.5 (corpus scientifique) — on prend la ligne
+238:[A3.4/A5.4/A6.2] lasts 1 day and is colored in #b03a2e
+256:[A3.4/A5.4/A6.2] starts at [A2.6]'s end
+284:| **A2** | placer sur une machine : [KV](../theorie/glossaire/entrees/kv.md) pagi
+… [3486 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md", "new_string": "**A6.2 mesuré** (MoE 18 Go : 17,3 Go lus = le **chargement**, pas les experts ; il manque le **flux**) ; **la coalescence** (24/11) : le joint exact **÷2 sans perte** (PPL 27,5080 contre 27,5087) … [220 caractères tronqués]`
+
+  ```
+Error: cannot modify "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md": file has not been read — read the file, then retry
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md", "offset": 27, "limit": 4}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md</path>
+<type>file</type>
+<content>
+27: | chantier | ce qu'il couvre | état | prochaine action |
+28: |---|---|---|---|
+29: | **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** ; **A5.4 : étude faite, M0/M1 hors rig** ; **A6.2 mesuré** (MoE 18 Go : 17,3 Go lus = le **chargement**, pas les experts ; il manque le **flux**) ; **A2.6 clos** (experts 7,0 Go/s, **clusters comptés**, **décision branchée** : VRAM/RAM/refus) ; A3.2/A3.3, A8.3c/d mesurés ; le [lot](../theorie/glossaire/entrees/lot.md) ne divise pas les lectures denses (+27 %) ; **les listes** (23/11) : Huffman **×2,10**, **préfixe imposé −38 %**, **`liste-h` dans DRVM** (fichier ÷4,05, refus Rust) ([fiche](../../reports/rapport-drvm-listes.md)) | **A6.2** (le MoE 18,56 Go) ; **A5.4** (M0/M1, puis rig+ring) ; le lot ≥ 2 assumé ; les listes : le **noyau structuré** |
+30: | **B — l'intelligence** | langue, pensée, jeux, maîtres, [banc externe](../theorie/glossaire/entrees/banc-externe.md), sémantique, modules | ✅ B1–B12 ; **B1.5 [corpus](../theorie/glossaire/entrees/corpus.md)**, **B12.10, B10.2bis et B11.10
+… [1863 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md", "new_string": "**A6.2 mesuré** (MoE 18 Go : 17,3 Go lus = le **chargement**, pas les experts ; il manque le **flux**) ; **la coalescence** (24/11) : le joint exact **÷2 sans perte** (PPL 27,5080 contre 27,5087) … [220 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md", "new_string": "| **A6.2** (le MoE 18,56 Go ; **le joint réel du graphe** : experts, hyper-connexions, frontières) ; **A5.4** (M0/M1, puis rig+ring) ; le lot ≥ 2 assumé ; les listes : le **noyau structuré** |",  … [139 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md has been updated successfully.
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "offset": 56, "limit": 55}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md</path>
+<type>file</type>
+<content>
+56: ## Les chiffres de l'état
+57: 
+58: > Vérifié par `tools/revue_documentation.py`.
+59: 
+60: | invariant | valeur | contrôle |
+61: |---|---|---|
+62: | portes | **93** (dont `porte-drvm-listes` le 23/11) | `tools/porte-*.sh` |
+63: | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
+64: | fichiers / JSON de résultats | **852** / **1215** | `reports/*.md` / `reports/*.json` |
+65: | documents de `docs/` | **134** (hors archive et README) | `docs/**/*.md` |
+66: | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
+67: | sessions / mandats | **240** / **15** (14 terminés, 1 ouvert) | `python3 tools/audit_sessions.py` |
+68: | dernière passe | **22/11 22 h 51 → 23/11 00 h 49** : **91** portes, **88/3** — `indice` (829 s) et `melange` (107 s) structurelles, `sessions` transiente (heartbeat périmé de 651 min) **rejouée verte** ; machine au repos | `work/portes/nuit-1122-2250/registre.txt` |
+69: 
+70: ## Les chantiers et leurs bloquants
+71: 
+72: **Dépendances** : [le graphe](backlog/dependances.md) ; cette tabl
+… [3603 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"md: $(ls reports/*.md | wc -l)  json: $(ls reports/*.json | wc -l)\"; grep -n \"fichiers / JSON\\|852\\|1215\" tools/revue_documentation.py | head -10", "description": "Count report files and check review rule"}`
+
+  ```
+md: 853  json: 1220
+176:    fiches = re.search(r"\|\s*fichiers / JSON de résultats\s*\|\s*\*\*(\d+)\*\*\s*/\s*\*\*(\d+)\*\*", t)
+187:        alertes.append("compteurs : la ligne « fichiers / JSON » manque dans en-cours.md")
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 160,200p tools/revue_documentation.py", "description": "Read counter verification logic"}`
+
+  ```
+# 1. classement : aucune donnée de résultat dans docs/
+    for f in (RACINE / "docs").rglob("*"):
+        if f.suffix in (".json", ".csv", ".npz", ".jsonl") and f.is_file():
+            if f.name == "index.json" and f.parent.name == "glossaire":
+                continue
+            alertes.append(f"classement : donnée de résultat dans docs/ → {f.relative_to(RACINE)}")
+    for nom in ("07-mesures-couche-commune.md", "fiche-nuit-17-10.md"):
+        if not (RACINE / "reports" / nom).exists():
+            alertes.append(f"classement : la fiche courante reports/{nom} manque")
+    if not (RACINE / "reports/README.md").exists():
+        alertes.append("classement : reports/ n'a pas d'index (reports/README.md)")
+
+    # 5. compteurs : la page d'état est la source unique, et elle dit le disque
+    portes = extrait_entier(t, r"\|\s*portes\s*\|\s*\*\*(\d+)\*\*")
+    chapitres = extrait_entier(t, r"\|\s*chapitres de la synthèse\s*\|\s*\*\*(\d+)\*\*")
+    documents = extrait_entier(t, r"\|\s*documents de[^|]*\|\s*\*\*(\d+)\*\*")
+    fiches = re.search(r"\|\s*fichiers / JSON de résultats\s*\|\s*\*\*(\d+)\*\*\s*/\s*\*\*(\d+)\*\*", t)
+    for nom, valeur, disque in (
+        ("portes", portes, comp
+… [962 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"def compte_fiches\\|def compte_json\\|def compte_portes\\|def compte_docs\" -A 6 tools/revue_documentation.py", "description": "Read counter functions"}`
+
+  ```
+100:def compte_portes() -> int:
+101-    return len(list((RACINE / "tools").glob("porte-*.sh")))
+102-
+103-
+104-def compte_chapitres() -> int:
+105-    return len(list((RACINE / "docs/theorie/synthese").glob("0*.md")))
+106-
+--
+108:def compte_fiches() -> int:
+109-    return len(rapports())
+110-
+111-
+112:def compte_json() -> int:
+113-    return len(list((RACINE / "reports").glob("*.json")))
+114-
+115-
+116:def compte_docs() -> int:
+117-    return len(docs_vivants())
+118-
+119-
+120-def extrait_entier(texte: str, motif: str):
+121-    m = re.search(motif, texte)
+122-    return int(m.group(1)) if m else None
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"def rapports\" -A 8 tools/revue_documentation.py", "description": "Check rapports() definition"}`
+
+  ```
+75:def rapports():
+76-    return list((RACINE / "reports").glob("*.md"))
+77-
+78-
+79-def sources_nav():
+80-    """Les fichiers vivants dont les liens comptent pour la navigation (orphelins)."""
+81-    return (docs_vivants() + rapports()
+82-            + [RACINE / "docs/README.md", RACINE / "README.md",
+83-               RACINE / "REPRISE.md", RACINE / "AGENTS.md"])
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "new_string": "**Mis à jour : 2026-11-24, 21 h 10 HNE (A6.2 : coalescence des flux — le joint ÷2, les adresses closes)**", "old_string": "**Mis à jour : 2026-11-24, 20 h 20 HNE (A6.2 ; bascule ~5,5e-4 ; la nui … [15 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "new_string": "- **A6.2 / A5** (24/11) : **17,3 Go lus** = le **chargement** (une couche : 1,96 Go) ; lot **+31 %**, cache RAM **sans effet**, manque le **flux** — [A6.2](../../reports/rapport-a6.2-residence.m … [863 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\np='docs/pilotage/en-cours.md'\ns=open(p).read()\ns=s.replace(\"| fichiers / JSON de résultats | **852** / **1215** |\",\"| fichiers / JSON de résultats | **853** / **1220** |\")\ns=s.replace(\"| **A — le moteur** | … [1252 caractères tronqués]`
+
+  ```
+ok
+54:- **A6.2 — coalescence** (24/11) : le joint exact `o+d` divise le flux par **2** (2 752 046 → 1 376 069 événements ; 8,30 → 4,15 Mo) à PPL **27,5080** contre **27,5087** ; les **adresses voisines** coûtent **×5,73** de PPL à ÷2 et **sans addition** fait mieux (**×2,64**) ; trace 16 bits, 64 jetons — [fiche](../../reports/rapport-coalescence-flux.md), [JSON](../../reports/coalescence-join.json).
+65:| fichiers / JSON de résultats | **853** / **1220** | `reports/*.md` / `reports/*.json` |
+78:| **A — le moteur** | **A5 · les listes** | A3.4 Colab ; A5.4 rig+ring ; **A6.2 libre** (MoE 18,56 Go) | **la nuit du 24-25** (le pas à 3 graines, deux tailles) ; **le flux A6.2** : le joint réel (experts, HC, frontières) |
+90:**A** : les clusters et les bandes d'A2.6 ; A3.4 (Colab), A5.4 (FPGA : M0/M1, P2, RTL), A6.2 (le joint réel ; la coalescence d'adresses est close).
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md", "limit": 10, "offset": 14}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md</path>
+<type>file</type>
+<content>
+14: ## Les fiches courantes
+15: 
+16: | fichier | ce qu'il porte |
+17: |---|---|
+18: | [`rapport-gpu-tandem.md`](rapport-gpu-tandem.md) | **N** — les 2 GPU vs CPU |
+19: | [`rapport-native-reproductibilite.md`](rapport-native-reproductibilite.md) | **N4** — le 2,40 invérifiable |
+20: | [`rapport-natif-numpy.md`](rapport-natif-numpy.md) | **N4** — l'inférence numpy |
+21: | [`rapport-bilan-natif.md`](rapport-bilan-natif.md) | **Bilan** — le natif |
+22: | [`fiche-modele-natif.md`](fiche-modele-natif.md) | **N4** — la carte du modèle : identité, données, mesures, limites, usage |
+23: | [`rapport-natif-exploitable.md`](rapport-natif-exploitable.md) | **N4** — le natif |
+
+(Showing lines 14-23 of 238. Use offset=24 to continue.)
+</content>
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md", "new_string": "| fichier | ce qu'il porte |\n|---|---|\n| [`rapport-coalescence-flux.md`](rapport-coalescence-flux.md) | **A6.2** — la coalescence des flux : joint exact **÷2 sans perte**, adresses voisines **×5,73**  … [229 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py && python3 tools/revue_documentation.py 2>&1 | tail -40", "description": "Regenerate report index and run documentation review"}`
+
+  ```
+850 fiches → reports/INDEX.md
+  revue de documentation · 853 fiche(s) · 1220 JSON · 134 doc(s) · 93 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/taille_documents.py 2>&1 | tail -12; echo \"=== tableaux ===\"; bash tools/porte-tableaux.sh 2>&1 | tail -12", "description": "Check context budget and table gate"}`
+
+  ```
+1833    210   T1   5000  docs/theorie/glossaire/06-repartition-materiel-et-energie.md
+  T0 max : 4104 mots (budget 4 000)
+
+  avertissements :
+     · 70 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ❌ 5 violation(s) :
+     · docs/README.md : 1022 mots > budget 1000 (T1)
+     · docs/pilotage/roadmap.md : 9428 mots > budget 9000 (T1)
+     · reports/README.md : 2820 mots > budget 2800 (T1)
+     · docs/pilotage/references-non-regression.md : 2555 mots > budget 2500 (T1)
+     · T0 : 4104 mots (AGENTS + en-cours + une tâche) > budget 4 000
+=== tableaux ===
+  ✅ 2012 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 5390 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code)
+  ✅ la page vivante date du dernier commit (2026-11-24)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,80p tools/taille_documents.py", "description": "Read word-count budget tool"}`
+
+  ```
+#!/usr/bin/env python3
+"""taille_documents.py — le budget de contexte et la cohésion des documents.
+
+Ce que l'outil vérifie :
+  1. la taille des documents **chargeables** (T0/T1) en mots, avec un budget par catégorie ;
+  2. la cohésion minimale : un titre, un résumé en tête, et pour les documents datés un
+     « Résumé » + « ne pas charger par défaut » ;
+  3. les fiches de résultats trop longues pour être lues d'un bloc (avertissement, pas échec) ;
+  4. le classement des plus gros documents, pour voir où le contexte part.
+
+Les fiches de `reports/` (sauf `reports/README.md`) et le `journal/` sont **hors budget** :
+ils ne sont pas chargés automatiquement. Le budget est en **mots** ; l'estimation de tokens
+est donnée à titre indicatif (≈ caractères / 4).
+
+Les **sources de diagrammes** (` ```plantuml `, ` ```mermaid `) sont **rendues, pas lues** :
+elles ne comptent pas dans le budget ; le document les porte, la page montre le SVG.
+"""
+from __future__ import annotations
+import pathlib
+import re
+import sys
+
+RACINE = pathlib.Path(__file__).resolve().parent.parent
+
+# (catégorie, budget en mots). Les globs sont résolus dans l'ordre ; le premier match gagne.
+BUDGETS: list[tuple[str, str, int
+… [2329 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport sys, re, pathlib\nsys.path.insert(0,'tools')\nimport taille_documents as t\nfor f in ['AGENTS.md','docs/pilotage/en-cours.md','docs/methode/contexte.md','docs/methode/resultats.md']:\n    print(f, t.mots(pat … [168 caractères tronqués]`
+
+  ```
+AGENTS.md 1200
+docs/pilotage/en-cours.md 1704
+docs/methode/contexte.md 1089
+docs/methode/resultats.md 524
+1599
+1704 docs/pilotage/en-cours.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\np='reports/README.md'\ns=open(p).read()\ns=s.replace(\"| [`rapport-coalescence-flux.md`](rapport-coalescence-flux.md) | **A6.2** — la coalescence des flux : joint exact **÷2 sans perte**, adresses voisines **×5,73* … [1480 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 4034 mots (budget 4 000)
+  ❌ 4 violation(s) :
+     · docs/README.md : 1022 mots > budget 1000 (T1)
+     · docs/pilotage/roadmap.md : 9428 mots > budget 9000 (T1)
+     · docs/pilotage/references-non-regression.md : 2555 mots > budget 2500 (T1)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\np='docs/pilotage/en-cours.md'\ns=open(p).read()\ns=s.replace(\"**Mis à jour : 2026-11-24, 21 h 10 HNE (A6.2 : coalescence — le joint ÷2)**\",\n            \"**Mis à jour : 2026-11-24, 21 h 10 HNE (A6.2 : coalescenc … [1034 caractères tronqués]`
+
+  ```
+T0 max : 4008 mots (budget 4 000)
+  ❌ 4 violation(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\np='docs/pilotage/en-cours.md'\ns=open(p).read()\ns=s.replace(\"**Mis à jour : 2026-11-24, 21 h 10 HNE (A6.2 : coalescence)**\",\n            \"**Mis à jour : 2026-11-24, 21 h 10 HNE (A6.2)**\")\ns=s.replace(\"- **A … [613 caractères tronqués]`
+
+  ```
+T0 max : 4000 mots (budget 4 000)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/revue_documentation.py 2>&1 | tail -3; python3 tools/verifie_en_cours.py 2>&1 | tail -3; python3 tools/verifie_journal.py 2>&1 | tail -3; python3 tools/verifier_schemas.py 2>&1 | tail -3", "description": "Run documentat … [22 caractères tronqués]`
+
+  ```
+revue de documentation · 853 fiche(s) · 1220 JSON · 134 doc(s) · 93 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  en-cours · 1600 mots · 7 sections · 2 session(s) · 11 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · 11 puces dans « Ce qui est en cours » > 10
+  journal · 56 jour(s) · 251 session(s) · 3128 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  schémas · 474 document(s) · 69 SVG · 2 source(s)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && PORTES=\"document etat tableaux flux trace\" DELAI=900 tools/toutes-les-portes.sh 2>&1 | tail -25", "description": "Run targeted gates", "run_in_background": true}`
+
+  ```
+started background job bash-89
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\np='docs/pilotage/en-cours.md'\ns=open(p).read()\nold1=\"- **A6.2 / A5** (24/11) : **17,3 Go lus** = le **chargement** (une couche : 1,96 Go) ; lot **+31 %**, cache RAM **sans effet**, manque le **flux** — [A6.2](.. … [1200 caractères tronqués]`
+
+  ```
+en-cours · 1596 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  T0 max : 3996 mots (budget 4 000)
+  ```
+
+- **job_output** `{"job_id": "bash-89", "timeout_ms": 180000, "wait": true}`
+
+  ```
+=== PASSE COMPLÈTE DES PORTES (6 portes, borne 900 s) ===
+    journaux : work/portes-1124-20h41
+  porte-bloc-tableaux    ✅                           1 s  ✅ porte bloc tableaux verte
+  porte-document         ✅                           6 s  ✅ porte document verte
+  porte-etat             ✅                           1 s  ✅ porte état verte : aucun fait commité après le dernier état
+  porte-flux             ✅                          25 s    mode 4 — lot en listes           4.45e-3  ✅  (réf 60.8135 / deux nœuds 60.5427)
+  porte-tableaux         ✅                           1 s    ✅ la page vivante date du dernier commit (2026-11-24)
+  porte-trace            ✅                          27 s    ✅ la trace fausse est détectée et nommée
+--- 6 vertes, 0 rouges ---
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : work/portes-1124-20h41
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout d'une porte de non-régression (auto-test synthétique, sans modèle)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\np='tools/coalescence_flux.py'\ns=open(p).read()\ns=s.replace('''def main():\n    ap = argparse.ArgumentParser(description=__doc__,''','''def autotest():\n    \"\"\"Vérifie les invariants sur une liste SYNTHÉTIQUE ( … [3966 caractères tronqués]`
+
+  ```
+ok
+✅ coalescence d'adresses : identité, somme, annulation, max, hasard, octets
+✅ joint exact : liste, octets, bucket, somme conservée
+  ```
+
+- **write** `{"content": "#!/bin/bash\n# Porte de la COALESCENCE : les invariants de l'addition avant sortie.\n#\n# Pourquoi elle existe : la fiche `rapports/rapport-coalescence-flux.md` tranche\n# deux choses qui se ressemblent et que le code pourrait confondre un jour —\n#   · l'IDENTITÉ (w = 1) est exacte : n … [999 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-coalescence.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && chmod +x tools/porte-coalescence.sh && bash tools/porte-coalescence.sh; echo \"rc=$?\"", "description": "Run new coalescence gate"}`
+
+  ```
+✅ coalescence d'adresses : identité, somme, annulation, max, hasard, octets
+✅ joint exact : liste, octets, bucket, somme conservée
+✅ porte coalescence verte : identité, somme, annulation, joint exact
+rc=0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\np='docs/pilotage/en-cours.md'\ns=open(p).read()\ns=s.replace(\"| portes | **93** (dont `porte-drvm-listes` le 23/11) | `tools/porte-*.sh` |\",\n            \"| portes | **94** (dont `porte-coalescence` le 24/11) |  … [696 caractères tronqués]`
+
+  ```
+revue de documentation · 853 fiche(s) · 1220 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  en-cours · 1596 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  T0 max : 3996 mots (budget 4 000)
+  ```
+
+- **job_output** `{"job_id": "bash-89"}`
+
+  ```
+(no new output)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && PORTES=\"coalescence document etat tableaux flux trace\" DELAI=900 tools/toutes-les-portes.sh 2>&1 | tail -22", "description": "Run gates including new coalescence gate", "run_in_background": true}`
+
+  ```
+started background job bash-94
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -30 journal/2026-11-24/moteur.md", "description": "Read journal notes block"}`
+
+  ```
+> **Généré** par `tools/journal_auto.py` (sources : git + `journal/sessions/`).
+> Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
+> Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
+
+## Commits du jour (2)
+
+| heure | commit | fait | fichiers |
+|---|---|---|---|
+| 09:33 | `303eba5f` | JOURNAL — LE 24/11 : LE DÉCODEUR RUST DONNE LA MÊME PERPLEXITÉ, LE 34 M TRANCHE, LE PLAN 2×2 CORRIGE (LE SIGNE SUIT LE PAS, PAS LA TAILLE), ET LES DEUX AXES QUI RESTENT SONT MESURÉS (EXÉCUTION ×1,3 SUR GPU, DISTRIBUTION ×2,67) | `en-cours.md`, `README.md`, `mesures.md` (+5) |
+| 12:28 | `3ed968d1` | A2.6 — CLOS : LA RÈGLE VOIT, COMPTE LES CLUSTERS ET DÉCIDE ; LA ROADMAP DÉSIGNE A6.2 (LE MOE 18,56 Go) ET LE NOYAU STRUCTURÉ DES LISTES | `en-cours.md`, `roadmap.md`, `README.md` (+5) |
+
+## Chiffres du jour
+
+`18,56 Go` · `×2` · `×1,3` · `×2,67`
+
+*Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
+
+## Sessions actives ce jour
+
+- `2abacbb9-10cb-4862-923d-18bf7068bef9` — Optimisation Drave natif par adressage Huffman (début 
+… [1479 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\np='reports/rapport-coalescence-flux.md'\ns=open(p).read()\ns=s.replace(\"\"\"## Fichiers\"\"\",\"\"\"## Pour refaire\n\n```bash\n./drave-core/target/release/drave models/Qwen2.5-0.5B-Q8_0.gguf --tokenize \\\\\n     … [832 caractères tronqués]`
+
+  ```
+M docs/pilotage/en-cours.md
+ M docs/pilotage/roadmap.md
+ M reports/INDEX.md
+?? reports/coalescence-adresses.json
+?? reports/coalescence-join-seuils.json
+?? reports/coalescence-join.json
+?? reports/listes-nuit-34m-libre-5e4.json
+?? reports/listes-nuit-34m-uniforme-5e4.json
+?? reports/rapport-coalescence-flux.md
+?? tools/coalescence_flux.py
+?? tools/coalescence_join.py
+?? tools/porte-coalescence.sh
+=== diff stat ===
+ docs/pilotage/en-cours.md | 10 +++++-----
+ docs/pilotage/roadmap.md  |  2 +-
+ reports/INDEX.md          |  4 +++-
+ 3 files changed, 9 insertions(+), 7 deletions(-)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git diff reports/INDEX.md; echo \"=== en-cours ===\"; git diff docs/pilotage/en-cours.md; echo \"=== roadmap ===\"; git diff docs/pilotage/roadmap.md | cut -c1-400", "description": "Review diffs before commit"}`
+
+  ```
+diff --git a/reports/INDEX.md b/reports/INDEX.md
+index 76859c87..3fe073da 100644
+--- a/reports/INDEX.md
++++ b/reports/INDEX.md
+@@ -1,6 +1,6 @@
+ # Index des fiches de reports/
+ 
+-> **Généré** par `tools/index_reports.py` — **848 fiches**. Les fichiers
++> **Généré** par `tools/index_reports.py` — **850 fiches**. Les fichiers
+ > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
+ > la page d'état, elle, compte tous les `.md` de `reports/`.
+ 
+@@ -29,6 +29,7 @@
+ | [rapport-a2.6-tete-q8.md](rapport-a2.6-tete-q8.md) | A2.6 — la tête Q8_0/Q6_K entre dans la règle, à perte nulle |
+ | [rapport-a26-bilan.md](rapport-a26-bilan.md) | A2.6 — l'ordonnanceur est partiel : le générique et le KV sont faits, la tête est refusée, les experts bloqués |
+ | [rapport-a26-lot-disque.md](rapport-a26-lot-disque.md) | A2.6 / A8.3 — le lot sur le disque : il accélère le calcul, il ne divise pas les lectures |
++| [rapport-a6.2-residence.md](rapport-a6.2-residence.md) | A6.2 — le MoE lit son modèle entier par passe, et ni le lot ni un cache RAM de 4 Go ne divisent ces lectures |
+ | [rapport-a80-audit-final.md](rapport-a80-audit-final.md) | A8.0 — audit final : 19/33, les 14 resta
+… [7652 caractères tronqués]
+  ```
+
+- **job_output** `{"job_id": "bash-94", "timeout_ms": 120000, "wait": true}`
+
+  ```
+=== PASSE COMPLÈTE DES PORTES (7 portes, borne 900 s) ===
+    journaux : work/portes-1124-20h44
+  porte-bloc-tableaux    ✅                           1 s  ✅ porte bloc tableaux verte
+  porte-coalescence      ✅                           1 s  ✅ porte coalescence verte : identité, somme, annulation, joint exact
+  porte-document         ✅                           6 s  ✅ porte document verte
+  porte-etat             ✅                           0 s  ✅ porte état verte : aucun fait commité après le dernier état
+  porte-flux             ✅                          26 s    mode 4 — lot en listes           4.45e-3  ✅  (réf 60.8135 / deux nœuds 60.5427)
+  porte-tableaux         ✅                           1 s    ✅ la page vivante date du dernier commit (2026-11-24)
+  porte-trace            ✅                          27 s    ✅ la trace fausse est détectée et nommée
+--- 7 vertes, 0 rouges ---
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : work/portes-1124-20h44
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json\nd=json.load(open('reports/coalescence-join.json'))\nprint(d['n'], d['seuil'], list(d['resultats']))\nfor k,v in d['resultats'].items(): print(k, v['ppl'], v['evenements'], v['octets'], v['erreur_l2_rel'])\ … [236 caractères tronqués]`
+
+  ```
+64 0.0 ['exact', 'sep', 'fused', 'drop', 'bucket']
+exact 27.519384384155273 0 0 0.0
+sep 27.508651733398438 2752046 8299146 0.00024950830197358406
+fused 27.50802993774414 1376069 4149711 0.0002467381011755861
+drop 247156.265625 1375980 4149444 0.9401889860091296
+bucket 12165.88671875 688128 2085888 0.7561117697367065
+{'seuil': 0.0, 'sep': {'evenements': 2752030, 'octets': 8299098}, 'fused': {'evenements': 1376068, 'octets': 4149708}, 'bucket': {'evenements': 688128, 'octets': 2085888}, 'fused_sur_sep': 0.50001925851099}
+compile ✅
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\np='reports/rapport-coalescence-flux.md'\ns=open(p).read()\ns=s.replace(\"le tableau des adresses (14 variantes)\",\"le tableau des adresses (13 variantes)\")\nopen(p,'w').write(s)\np='tools/coalescence_flux.py'\ns= … [627 caractères tronqués]`
+
+  ```
+heure: 20 h 45
+3:**Mis à jour : 2026-11-24, 20 h 45 HNE (A6.2)**
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,60p tools/verifie_etat_a_jour.py; echo \"=== hook ===\"; ls -l .git/hooks/pre-commit 2>/dev/null && head -30 .git/hooks/pre-commit", "description": "Read state freshness hook"}`
+
+  ```
+#!/usr/bin/env python3
+"""verifie_etat_a_jour.py — aucun fait commité sans sa ligne d'état.
+
+POURQUOI CET OUTIL EXISTE. `en-cours` est la seule source de l'état, et le contrat
+disait « seul le principal écrit ». Ce n'est pas une garantie : l'identité se déduit
+d'une variable d'environnement absente — un « pair » est autodéclaré — et si la
+principale s'arrête, l'état se fige. Surtout, rien ne comparait les commits : la
+revue ne regardait que la DATE, donc deux commits du même jour passaient. Le 29/10,
+A8.0 (15 h 51) a été commité après le dernier état (15 h 34) sans aucune alerte.
+
+La garantie est au commit, pas dans la discipline d'un écrivain :
+  --index  (hook pre-commit) : un commit qui prépare un fait (reports/, roadmap,
+           backlog) sans toucher `en-cours` est REFUSÉ ;
+  --head   : si un fait a été commité après le dernier commit d'`en-cours`, l'état
+           est en retard — la session qui le voit le corrige, sans attendre.
+
+Le journal est du récit dérivé (le hook l'archive) : il n'exige pas de ligne d'état.
+
+Usage :
+  python3 tools/verifie_etat_a_jour.py             # --head
+  python3 tools/verifie_etat_a_jour.py --index     # pour le hook
+  python3 tools/verifie_eta
+… [2846 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-24/moteur.md", "offset": 30, "limit": 20}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-24/moteur.md</path>
+<type>file</type>
+<content>
+30: 
+31: <!-- /notes -->
+
+(End of file - total 31 lines)
+</content>
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-24/moteur.md", "limit": 10, "offset": 24}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-24/moteur.md</path>
+<type>file</type>
+<content>
+24: - `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Clôturer les sessions du workspace (début 2026-11-22 09:31, 47.5 h) → [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md)
+25: - `b241c85d-2496-429c-b70e-fb63308fca7c` — Tu es le sous-agent « (début 2026-11-24 08:25, 0.3 h) → [rapport](../sessions/b241c85d-2496-429c-b70e-fb63308fca7c/rapport.md) · [digest](../sessions/b241c85d-2496-429c-b70e-fb63308fca7c/digest.md)
+26: - `f0a900f6-8039-4d1e-b9c5-c2526111472c` — Optimisation flux événements par coalescence (début 2026-11-24 20:10, 0.2 h) → [rapport](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/rapport.md) · [digest](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/digest.md)
+27: - `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` — Optimisation Drave natif par adressage Huffman (début 2026-11-24 07:39, 12.7 h) → [rapport](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) · [digest](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md)
+28: 
+29: <!-- notes -->
+30: 
+31: <!-- /
+… [52 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-24/moteur.md", "new_string": "<!-- notes -->\n\n**Coalescence des flux (20 h 10 → 20 h 45).** La question — « peut-on additionner les événements\navant de les écrire pour réduire le flux ? » — a deux réponses mesurées, et … [737 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-24/moteur.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/en-cours.md docs/pilotage/roadmap.md reports/INDEX.md reports/rapport-coalescence-flux.md reports/coalescence-adresses.json reports/coalescence-join.json reports/coalescence-join-seuils.json tools/coalescence_fl … [170 caractères tronqués]`
+
+  ```
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/roadmap.md
+M  journal/2026-11-24/moteur.md
+M  reports/INDEX.md
+A  reports/coalescence-adresses.json
+A  reports/coalescence-join-seuils.json
+A  reports/coalescence-join.json
+A  reports/rapport-coalescence-flux.md
+A  tools/coalescence_flux.py
+A  tools/coalescence_join.py
+A  tools/porte-coalescence.sh
+?? reports/listes-nuit-34m-libre-5e4.json
+?? reports/listes-nuit-34m-uniforme-5e4.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/msg-coalescence.txt <<'EOF'\nCOALESCENCE — L'ADDITION AVANT SORTIE NE PAIE QUE SI LES ADRESSES SONT LES MÊMES : LE JOINT EXACT DIVISE LE FLUX PAR 2 SANS PERTE (PPL 27,5080 CONTRE 27,5087), LES ADRESSES VOISINES COÛTENT ×5, … [1286 caractères tronqués]`

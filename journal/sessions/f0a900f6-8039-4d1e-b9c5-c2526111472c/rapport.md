@@ -7,14 +7,14 @@
 | Identifiant | `f0a900f6-8039-4d1e-b9c5-c2526111472c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 20:10 |
-| Durée | 0.2 h |
+| Durée | 0.6 h |
 | Tours | 1 |
-| Messages | 40 |
-| Appels d'outils | 53 |
-| Fichiers touchés | 1 |
-| Commandes | 43 |
+| Messages | 122 |
+| Appels d'outils | 145 |
+| Fichiers touchés | 8 |
+| Commandes | 102 |
 | Sous-agents | 0 |
-| Commits | 0 |
+| Commits | 1 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -25,7 +25,7 @@
 
 ### Tour 1 — étudie la faisabilité d'optimiser les flux d'événement en utilisant une approche une approche avec coalescence / additio … [45 caractères tronqués]
 
-*53 appels d'outils.* Actions notables :
+*145 appels d'outils.* Actions notables :
 
 - bash — List repository root and git state
 - read
@@ -41,11 +41,11 @@
 - bash — Read flux gate
 - bash — Read headers of flux tools
 - bash — Search architecture docs for coalescence/addition concepts
-- … et 33 autres
+- … et 109 autres
 
 **Synthèse produite :**
 
-⏵ Écriture de l'outil de coalescence (bucket + addition) et de son banc
+⏵ Ajout d'une porte de non-régression (auto-test synthétique, sans modèle)
 
 ## 3. Travail accompli
 
@@ -54,6 +54,13 @@
 | Fichier | Écritures | Éditions |
 |---|---|---|
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/coalescence_flux.py` | 3 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/coalescence_join.py` | 2 | 5 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-coalescence-flux.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md` | 0 | 3 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 0 | 2 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md` | 0 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-coalescence.sh` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-24/moteur.md` | 0 | 1 |
 
 ### Commandes exécutées (échantillon)
 
@@ -97,7 +104,7 @@
 - **T1** Check trace value range and activation levels
 - **T1** Read activation levels function
 - **T1** Trace PPL activation level defaults
-- … et 3 autres
+- … et 62 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -167,4 +174,42 @@
 - **T1** `=== perplexité 27.4964 sur 63 tokens (0 événements, 4.2 s) ===`
 - **T1** `63 tokens notés — perplexité cumulée 27.496  (15.6 tok/s)`
 - **T1** `=== perplexité 27.4964 sur 63 tokens (0 événements, 4.0 s) ===`
+- **T1** `[still running after 60000ms; moved to background job bash-43]`
+- **T1** `=== perplexité 157.5589 sur 63 tokens (0 événements, 4.0 s) ===`
+- **T1** `=== perplexité 1050.7108 sur 63 tokens (0 événements, 4.0 s) ===`
+- **T1** `=== perplexité 72.4847 sur 63 tokens (0 événements, 4.0 s) ===`
+- **T1** `=== perplexité 10949.3738 sur 63 tokens (0 événements, 4.0 s) ===`
+- **T1** `[trace] 3072 listes · 2281623 neurones actifs · 7 Mo`
+- **T1** `=== perplexité 34.9180 sur 63 tokens (46507302 événements, 8.4 s) ===`
+- **T1** `[trace] 3072 listes · 1883644 neurones actifs · 6 Mo`
+- **T1** `=== perplexité 52.4733 sur 63 tokens (126675857 événements, 9.6 s) ===`
+- **T1** `=== perplexité 199.7193 sur 63 tokens (29213595 événements, 8.0 s) ===`
+- **T1** `=== perplexité 97.8658 sur 63 tokens (35020618 événements, 8.0 s) ===`
+- **T1** `- un chiffre sans dispositif (« 73 % ») ;`
+- **T1** `une référence décalée de **10 %** (`61,9920` contre `68,1912`) est **refusée** — vérifié avant le`
+- **T1** `- **Tolérance 5e-4** : elle attrape une dérive de 0,05 %, pas une dérive de 0,01 %.`
+- **T1** `est `porte-pont` (références relatives **+2,81 % / +25,35 %** dans l’historique), puis les portes de`
+- **T1** `> **168 mesures** en **10 parties** (`07/p1.md` … `07/p10.md`), pas un fichier de 150 Ko. La lire **par`
+- **T1** `| [`rapport-base-reelle.md`](rapport-base-reelle.md) | **B13** — la base honnête : `--reel`, 452 phrases, POS 88,91 %, F1 79,06 % |`
+- **T1** `| 09:33 | `303eba5f` | JOURNAL — LE 24/11 : LE DÉCODEUR RUST DONNE LA MÊME PERPLEXITÉ, LE 34 M TRANCHE, LE PLAN 2×2 CORRIGE (LE SIGNE SUIT LE PAS, PAS LA TAILLE), ET LES DEUX AXES QUI RESTENT SONT MES`
+- **T1** ``18,56 Go` · `×2` · `×1,3` · `×2,67``
+- **T1** `| 09:05 | `7b57626d` | SYNTHÈSE — L'AVANTAGE DU MASQUE EST UN ARTEFACT DE PAS : LE PLAN 2×2 (1,85 / 2,76 / 11,3 M × DEUX RECETTES) MONTRE QUE LE SIGNE SUIT LE lr (1e-3 : MASQUÉ −0,45 À −1,32 BPB ; 5e-`
+- **T1** `| 09:29 | `bf59865f` | EXÉCUTION — LA DISTRIBUTION EST MESURÉE SUR LES ACTIVATIONS : LE K-WTA GARDE 25 %, LA LISTE COÛTE ×2,67 MOINS D'OCTETS QUE LA RANGÉE DENSE, IDENTIQUE SUR LES SIX BLOCS ; LE RAPP`
+- **T1** ``3,1280` · `3,1630` · `0,951` · `0,868` · `0,035` · `0,327` · `25 %` · `×2,67` · `×2``
+- **T1** `| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** ; **A5.4 : étude faite, M0/M1 hors rig** ; **A6.2 mesuré** (MoE 18 Go : 17,3 Go lus = le **chargement*`
+- **T1** `54:- **A6.2 — coalescence** (24/11) : le joint exact `o+d` divise le flux par **2** (2 752 046 → 1 376 069 événements ; 8,30 → 4,15 Mo) à PPL **27,5080** contre **27,5087** ; les **adresses voisines**`
+- **T1** `+| [rapport-coalescence-flux.md](rapport-coalescence-flux.md) | Coalescence des flux — l'addition avant sortie ne paie que si les adresses sont les mêmes : ÷2 sans perte sur le joint exact, ×5,7 de PP`
+- **T1** `- **A2.6** (24/11) : bande **7,0 Go/s** ; **branchée** sous opt-in (**1,10 Go/jeton · 157 ms → VRAM**), **15/15** tests ; clusters **comptés**, **décision branchée** ; **clos** ; [fiche](../../reports`
+- **T1** `-- **A6.2 / A5** (24/11) : **17,3 Go lus** = le **chargement** (une couche : 1,96 Go) ; lot **+31 %**, cache RAM **sans effet**, manque le **flux** — [A6.2](../../reports/rapport-a6.2-residence.md) ; `
+- **T1** `-- **A5/A6** : ternaire **plancher** ; hubs, **aucun groupe partagé**. **Listes** : **`liste-h`** (×4,81) ; préfixe **−42/−39/−36 %** ; le masque **amortit** le pas (**bascule ~5,5e-4**, à **11,3 M** `
+- **T1** `+- **A6.2 / A5** (24/11) : **17,3 Go lus** = le **chargement** (une couche : 1,96 Go) ; lot **+31 %**, cache RAM **sans effet**, manque le **flux** — [A6.2](../../reports/rapport-a6.2-residence.md) ; `
+- **T1** `+- **A5/A6** : ternaire **plancher** ; hubs, **aucun groupe partagé**. **Listes** : **`liste-h`** (×4,81) ; préfixe **−42/−39/−36 %** ; le masque **amortit** le pas (**bascule ~5,5e-4**, à **11,3 M** `
+- **T1** `-| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** ; **A5.4 : étude faite, M0/M1 hors rig** ; **A6.2 mesuré** (MoE 18 Go : 17,3 Go lus = le **chargement`
+- **T1** `+| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** ; **A5.4 : étude faite, M0/M1 hors rig** ; **A6.2 mesuré** (MoE 18 Go : 17,3 Go lus = le **chargement`
+- **T1** `| **R — le lecteur** | document, politique de [lecture](../theorie/glossaire/entrees/lecture.md), fenêtre, mémoire, restitution | ✅ R0.1–R0.3 **mesurés** ; **R0.4 et R0.5 closes (négatifs nommés)** ; `
+- **T1** `[still running after 60000ms; moved to background job bash-102]`
+
+## 6. Commits
+
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/msg-coalescence.txt <<'EOF' COALESCENCE — L'ADDITION AVANT SORTIE NE PAIE QUE SI LES ADRESSES S
 
