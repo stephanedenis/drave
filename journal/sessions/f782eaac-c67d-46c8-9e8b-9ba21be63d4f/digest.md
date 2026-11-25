@@ -12800,3 +12800,111 @@ background job bash-667 (bash: sleep 3600; cd /home/stephane/Data13TB/stephane/G
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=re.sub(r\"\\*\\*Mis à jour : [^*]+\\*\\*\", \"**Mis à jour : 2026-11-25, 0 h 00 HNE (la nuit a livré ; portes à 5 h)**\", s)\np. … [464 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 3996 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+[still running after 60000ms; moved to background job bash-674]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-674", "timeout_ms": 120000, "wait": true}`
+
+  ```
+14 files changed, 48 insertions(+), 23 deletions(-)
+mar 24 nov 2026 23:56:51 EST
+portes 5 h ✓
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 3 : la nuit est allée au bout — cinq phases, quatorze JSON, tout écrit et committé
+
+## Les résultats de la nuit (3 graines, deux tailles)
+
+| taille | `lr` | dense | masqué | écart |
+|---|---|---:|---:|---:|
+| 11,3 M | 1e-3 | 3,7872 | **2,5370** | **−1,2502** |
+| 11,3 M | 5e-4 | **2,5533** | 2,5619 | **+0,0085** |
+| 34,3 M | 1e-3 | **4,2149** | **2,3071** | **−1,9078** |
+| 34,3 M | 5e-4 | **2,1269** | 2,2201 | **+0,0933** |
+
+**À 34 M et `lr` 1e-3, le dense a divergé** (4,21 bpb, **+2,09** par rapport à son propre optimum)
+quand le masqué tenait (2,31). L'écart du masqué **grandit avec la taille au pas instable**
+(−1,25 → −1,91) et **reste petit au pas juste** : c'est un problème de **stabilité**, dont
+l'ampleur croît avec le modèle.
+
+**La longueur** (11,3 M) : 0,227 (3 k) → **0,280** (6 k, 3 graines) → 0,268 (10 k) — un coût
+stable, pas un retard. **Mais il dépend de la taille** : à 10 000 pas, le **34,3 M paie +0,118**
+quand le 11,3 M paie **+0,268** — le coût de la parcimonie **décroît avec la taille**, à l'inverse
+de l'instabilité du pas.
+
+**Le miroir** (règle 6) : au pas juste, le dense gagne aussi à la sortie — **0,951** contre
+**0,868** de mots valides.
+
+**La bisection** : la bascule est entre 5e-4 (+0,035) et 6e-4 (−0,327) à 2,76 M — le seuil est
+**~5,5e-4**.
+
+## L'état
+
+Arbre **propre**, T0 **3 996/4 000**, journal et fiches à jour, **la passe de portes est programmée
+à 5 h** (dernier événement avant la clôture de 8 h).
+
+Prochains rounds : relever la passe du matin, écrire la synthèse de clôture, et fermer le goal si
+tout est vert.
+
+
+## Tour 14
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résidence du MoE 18,56 Go (débit avec et sans cache d'experts, PPL, RAM/VRAM), écrire la fiche et le JSON, committer ; (2) la campagne de nuit du chantier listes — le pas d'apprentissage est l'artefact, à 3 graines sur deux tailles, plus la passe de portes de fin de nuit — exécutée et écrite ; (3) l'état (docs/pilotage/en-cours.md), la roadmap et le journal tenus à jour à chaque résultat ; (4) chaque résultat porté par un commit avec son chiffre. Règles : la remisée 11:30-19:30 pour penser et préparer les scripts, la pleine 19:30-8:00 pour les runs préparés, l'agent au minimum. Ne jamais bloquer, ne jamais attendre."
+Round: 4/1000
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 4 : les GPU sont libres jusqu'à 5 h — je donne des barres d'erreur au point des 10 000 pas
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date && setsid nohup bash -c '\nexport CUDA_VISIBLE_DEVICES=0\n~/gpu-env/bin/python tools/bench_listes.py --variantes libre --densites 0.10 --graines 1 2 3 \\\n  --pas 10000 --seq 256 --lot 32 --lr 5e-4 --dim 224 --blocs 6 --experts  … [917 caractères tronqués]`
+
+  ```
+mar 24 nov 2026 23:58:53 EST
+0, 99 %
+1, 99 %
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/couches.sh <<'EOF'\n#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet\nM=/home/stephane/FastNVMe/models/qwen3-30b-a3b-Q4_K_M.gguf\necho \"| couches | lus (Mio) | PPL |\"\necho \"|---:|---:|---:|\"\nfo … [824 caractères tronqués]`
+
+  ```
+| couches | lus (Mio) | PPL |
+|---:|---:|---:|
+| 1 | 1734 | 141107.8899 |
+| 2 | 2033 | 148146.5059 |
+| 4 | 2594 | 41513295.9565 |
+| 8 | 3614 | 39591346.9735 |
+| 16 | 5699 | 36518686.5518 |
+mer 25 nov 2026 00:01:22 EST
+  ```
+
+- **bash** `{"command": "sleep 180; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat work/listes/a62-couches.log; date", "description": "Fin du balayage des couches", "timeoutMs": 240000}`
+
+  ```
+| couches | lus (Mio) | PPL |
+|---:|---:|---:|
+| 1 | 1734 | 141107.8899 |
+| 2 | 2033 | 148146.5059 |
+| 4 | 2594 | 41513295.9565 |
+| 8 | 3614 | 39591346.9735 |
+| 16 | 5699 | 36518686.5518 |
+| 24 | 7709 | 55734825.2576 |
+| 48 | 13824 | 204.8210 |
+mer 25 nov 2026 00:04:52 EST
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, json\np=pathlib.Path(\"reports/rapport-a6.2-residence.md\"); s=p.read_text()\ns=s.replace(\"\"\"## 3 bis. Ce que cette fiche ne mesure PAS\"\"\",\n\"\"\"**Le balayage des couches** (`--couches 0:N`, … [1878 caractères tronqués]`

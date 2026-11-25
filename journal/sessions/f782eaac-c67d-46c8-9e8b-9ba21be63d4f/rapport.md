@@ -7,14 +7,14 @@
 | Identifiant | `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 07:39 |
-| Durée | 16.3 h |
-| Tours | 13 |
-| Messages | 841 |
-| Appels d'outils | 830 |
+| Durée | 16.5 h |
+| Tours | 14 |
+| Messages | 848 |
+| Appels d'outils | 835 |
 | Fichiers touchés | 25 |
-| Commandes | 674 |
+| Commandes | 678 |
 | Sous-agents | 0 |
-| Commits | 86 |
+| Commits | 87 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -49,6 +49,8 @@
 **Tour 12** — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résidence du MoE 18,56 Go (débit avec et sans cache d'experts, PPL, RAM/VRAM), écrire la fiche et le JSON, committer ; (2) la campagne de nuit du chantier listes — le pas d'apprentissage est l'artefact, à 3 graines sur deux tailles, plus la passe de portes de fin de nuit — exécutée et é … [881 caractères tronqués]
 
 **Tour 13** — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résidence du MoE 18,56 Go (débit avec et sans cache d'experts, PPL, RAM/VRAM), écrire la fiche et le JSON, committer ; (2) la campagne de nuit du chantier listes — le pas d'apprentissage est l'artefact, à 3 graines sur deux tailles, plus la passe de portes de fin de nuit — exécutée et é … [881 caractères tronqués]
+
+**Tour 14** — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résidence du MoE 18,56 Go (débit avec et sans cache d'experts, PPL, RAM/VRAM), écrire la fiche et le JSON, committer ; (2) la campagne de nuit du chantier listes — le pas d'apprentissage est l'artefact, à 3 graines sur deux tailles, plus la passe de portes de fin de nuit — exécutée et é … [881 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -717,7 +719,54 @@ la passe du matin et la clôture avant 8 h.
 
 **Synthèse produite :**
 
-⏵ Round 3 : je relève la nuit (phases C/D/E) et l'état
+⏵ Round 3 : la nuit est allée au bout — cinq phases, quatorze JSON, tout écrit et committé
+
+\## Les résultats de la nuit (3 graines, deux tailles)
+
+| taille | `lr` | dense | masqué | écart |
+|---|---|---:|---:|---:|
+| 11,3 M | 1e-3 | 3,7872 | **2,5370** | **−1,2502** |
+| 11,3 M | 5e-4 | **2,5533** | 2,5619 | **+0,0085** |
+| 34,3 M | 1e-3 | **4,2149** | **2,3071** | **−1,9078** |
+| 34,3 M | 5e-4 | **2,1269** | 2,2201 | **+0,0933** |
+
+**À 34 M et `lr` 1e-3, le dense a divergé** (4,21 bpb, **+2,09** par rapport à son propre optimum)
+quand le masqué tenait (2,31). L'écart du masqué **grandit avec la taille au pas instable**
+(−1,25 → −1,91) et **reste petit au pas juste** : c'est un problème de **stabilité**, dont
+l'ampleur croît avec le modèle.
+
+**La longueur** (11,3 M) : 0,227 (3 k) → **0,280** (6 k, 3 graines) → 0,268 (10 k) — un coût
+stable, pas un retard. **Mais il dépend de la taille** : à 10 000 pas, le **34,3 M paie +0,118**
+quand le 11,3 M paie **+0,268** — le coût de la parcimonie **décroît avec la taille**, à l'inverse
+de l'instabilité du pas.
+
+**Le miroir** (règle 6) : au pas juste, le dense gagne aussi à la sortie — **0,951** contre
+**0,868** de mots valides.
+
+**La bisection** : la bascule est entre 5e-4 (+0,035) et 6e-4 (−0,327) à 2,76 M — le seuil est
+**~5,5e-4**.
+
+\## L'état
+
+Arbre **propre**, T0 **3 996/4 000**, journal et fiches à jour, **la passe de portes est programmée
+à 5 h** (dernier événement avant la clôture de 8 h).
+
+Prochains rounds : relever la passe du matin, écrire la synthèse de clôture, et fermer le goal si
+tout est vert.
+
+### Tour 14 — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résiden … [1161 caractères tronqués]
+
+*5 appels d'outils.* Actions notables :
+
+- bash — 10 000 pas avec 3 graines, sur les deux GPU
+- bash — Balayage du nombre de couches chargées
+- bash — Fin du balayage des couches
+- bash — Ajouter le balayage des couches
+- job_output
+
+**Synthèse produite :**
+
+⏵ Round 4 : les GPU sont libres jusqu'à 5 h — je donne des barres d'erreur au point des 10 000 pas
 
 ## 3. Travail accompli
 
@@ -793,7 +842,7 @@ la passe du matin et la clôture avant 8 h.
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 634 autres
+- … et 638 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1027,4 +1076,5 @@ la passe du matin et la clôture avant 8 h.
 - ÉTAT — LA PUCE LISTES SE COMPACTE (3 995 MOTS)" 2>&1 | tail -1; date
 - JOURNAL — LA NUIT DU 24-25 : LE PAS TRANCHE À 3 GRAINES ET AUX DEUX TAILLES (À 1e-3 LE DENSE DIVERGE À 34 M, +2,09), LA LONGUEUR STABILISE (+0,27 À 11 M, +0,12 
 - ÉTAT — EN-TÊTE AU 25/11, 3 995 MOTS" 2>&1 | tail -1; date; pgrep -f "bash -c sleep 45756" >/dev/null && echo "portes 5 h ✓" || echo "portes absentes"
+- A6.2 — LE BALAYAGE DES COUCHES FERME LA DÉMONSTRATION : LES OCTETS LUS SONT LINÉAIRES EN N (257 MIO PAR COUCHE + 1 480 MIO DE BASE), DONC LE COÛT SUIT LES COUCH
 

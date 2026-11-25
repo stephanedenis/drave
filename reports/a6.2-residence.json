@@ -99,6 +99,36 @@
     "lus_mio": 16100,
     "note": "seconde execution sans eviction : 31 510 888 blocs de 512 o = 16,1 Go"
    }
+  ],
+  "couches": [
+   {
+    "n": 1,
+    "lus_mio": 1734
+   },
+   {
+    "n": 2,
+    "lus_mio": 2033
+   },
+   {
+    "n": 4,
+    "lus_mio": 2594
+   },
+   {
+    "n": 8,
+    "lus_mio": 3614
+   },
+   {
+    "n": 16,
+    "lus_mio": 5699
+   },
+   {
+    "n": 24,
+    "lus_mio": 7709
+   },
+   {
+    "n": 48,
+    "lus_mio": 13824
+   }
   ]
  },
  "verdict": {
@@ -106,6 +136,7 @@
   "controles": "le lot (1/8/192), la longueur (192/1024 jetons) et DRAVE_PRELIRE=0 ne changent rien (17,3-17,6 Go)",
   "ce_qui_manque": "un chargement en flux (par couches) pour mesurer les octets lus par jeton",
   "lot": "accelere le calcul (+31 % de tok/s), ne divise pas les lectures",
-  "cache_ram": "0, 4 ou 16 Go : aucun effet sur les lectures (le modele est deja charge)"
+  "cache_ram": "0, 4 ou 16 Go : aucun effet sur les lectures (le modele est deja charge)",
+  "couches": "les octets lus sont lineaires en N (257 Mio par couche + une base de ~1 480 Mio) : le cout suit les couches chargees, pas les jetons"
  }
 }

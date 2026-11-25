@@ -78,6 +78,15 @@ blocs de 512 o = 1,96 Go** lus pour **1** couche, contre 17,3 Go pour 48. Ce n'e
 lit au-delà. Mais c'est **1/8,8** du modèle, ce qui confirme que les 17,3 Go sont bien du
 **chargement**, pas des experts par jeton.
 
+**Le balayage des couches** (`--couches 0:N`, 8 jetons, cache évincé à chaque fois) : les octets
+lus sont **linéaires en N** — **257 Mio par couche** et une **base de ~1 480 Mio** (1 734 Mio pour
+1 couche, 13 824 Mio pour 48). C'est la signature du **chargement** : le coût suit les couches
+chargées, pas les jetons.
+
+| couches | 1 | 2 | 4 | 8 | 16 | 24 | 48 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| lus (Mio) | 1 734 | 2 033 | 2 594 | 3 614 | 5 699 | 7 709 | **13 824** |
+
 ## 3 bis. Ce que cette fiche ne mesure PAS
 
 **Les lectures d'experts par jeton.** Le moteur charge le modèle entier ; une fois chargé, les
