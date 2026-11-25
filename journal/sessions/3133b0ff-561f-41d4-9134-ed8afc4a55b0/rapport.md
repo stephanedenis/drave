@@ -7,25 +7,27 @@
 | Identifiant | `3133b0ff-561f-41d4-9134-ed8afc4a55b0` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-25 13:01 |
-| Durée | 0.6 h |
-| Tours | 1 |
-| Messages | 118 |
-| Appels d'outils | 146 |
+| Durée | 3.1 h |
+| Tours | 2 |
+| Messages | 173 |
+| Appels d'outils | 209 |
 | Fichiers touchés | 2 |
-| Commandes | 133 |
-| Sous-agents | 0 |
-| Commits | 2 |
+| Commandes | 191 |
+| Sous-agents | 1 |
+| Commits | 3 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
 
 **Tour 1** — assure-toi que tout est clair dans le dossier docs pour qu'on soit efficace
 
+**Tour 2** — la documentation est-elle facile à comprendre ? Un nouvel utilisateur s'y retrouve-t-il rapidement et est en mesure d'apprivoiser rapidement les notions nécessaires pour comprendre les chantiers actifs?
+
 ## 2. Déroulé, étape par étape
 
 ### Tour 1 — assure-toi que tout est clair dans le dossier docs pour qu'on soit efficace
 
-*146 appels d'outils.* Actions notables :
+*150 appels d'outils.* Actions notables :
 
 - bash — List repo root, docs, and tools
 - bash — Show git status and recent history
@@ -41,11 +43,65 @@
 - bash — Check glossary count and stale counters
 - bash — Count gate scripts and read gates doc
 - bash — Read passages with stale counters
-- … et 123 autres
+- … et 127 autres
 
 **Synthèse produite :**
 
-⏵ Amendement du commit pour inclure la date de l'index de synthèse
+⏵ Bilan de l'audit documentaire et du commit de clôture
+
+Audit terminé, corrections committées. Voici ce qui bloquait et ce qui est maintenant garanti.
+
+\## Ce que l'audit a trouvé
+
+Les vérificateurs de contenu passaient (`revue_documentation`, `porte-tableaux`, `verifier_schemas`, `verifie_en_cours`, `verifie_journal`), mais :
+
+- **3 budgets de contexte dépassés** : `docs/README.md` 1 022 mots (max 1 000), `roadmap.md` 9 559 (max 9 000), `references-non-regression.md` 2 605 (max 2 500).
+- **Des compteurs périmés un peu partout** : 49, 83, 82 portes ; 316 fiches de glossaire (il y en a 335) ; 583 fichiers ; « 1 h 34 » de passe ; SVG des portes et carte des chantiers.
+- **Une roadmap devenue une chronique** : 9 559 mots, un « ordre du jour » daté du 16/11, des cellules de 500 mots (B13, N2), et des contradictions (A2.6 « bloqué » alors que clos, A6.2 « bloqué » alors que mesuré, N2 sous 2,5 alors que la question était encore ouverte).
+- **Des références de non-régression fausses** : dernière passe annoncée 93/90/3 alors que le registre du 25/11 donne **94 portes, 91 vertes, 3 rouges**.
+- **35 documents vivants absents de la carte**, dont 10 pages d'implantation ; 3 ancres cassées ; `docs/produit/` absent de la taxonomie.
+- **Des documents datés non marqués** (`chantiers.md`, `plan-travail.md` au 02/11 ; `semaine-autonome.md` au 14/11) présentés comme courants.
+
+\## Ce qui a été corrigé
+
+| fichier | avant | après |
+|---|---:|---:|
+| `docs/README.md` | 1 022 mots, 316 fiches | **993 mots, 335 fiches**, docs manquants ajoutés, docs datés marqués |
+| `docs/pilotage/roadmap.md` | 9 559 mots | **5 410 mots** ; chronique 14–16/11 archivée, ordre du 25/11, contradictions levées, ancre `#programme-r` réparée |
+| `docs/pilotage/references-non-regression.md` | 2 605 mots | **604 mots** ; catalogue de 94 sorties remplacé par les invariants durables + rouges tolérées, passe 94/91/3 |
+
+Également : compteurs périmés supprimés ou ramenés à leur source unique (`en-cours` + registre), SVG corrigés à la source (`carte_chantiers.py`), trois docs datés ajoutés à `DATE_DOCS` pour que la règle soit contrôlée, `references` sorti de la liste « ne pas charger » du pilotage.
+
+\## Contrôles après correction
+
+- `taille_documents.py` : **0 violation** (README 993, roadmap 5 410, références 604).
+- `revue_documentation.py` : ✅ (classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation).
+- `porte-tableaux.sh` : ✅ 2 026 fichiers, 5 420 liens ; `verifier_schem
+… [975 caractères tronqués]
+
+### Tour 2 — la documentation est-elle facile à comprendre ? Un nouvel utilisateur s'y retrouve-t-il rapidement et est en mesure d'ap … [82 caractères tronqués]
+
+*59 appels d'outils.* Actions notables :
+
+- sous-agent — Test de lecture nouvel utilisateur
+- read
+- bash — Read README paths and parcours
+- bash — Check glossary coverage of chantier terms
+- bash — Read subject map chantier definitions
+- bash — Check glossary definitions of active identifiers
+- bash — Read backlog index intro
+- bash — Check where active identifiers are explained
+- list_agents
+- bash — Read frontier, A/B, gate definitions
+- bash — Read liste-h format and palier usage
+- bash — Check glossary family format and generator
+- bash — Read glossary insertion area and generator
+- bash — Add roadmap identifier legend
+- … et 43 autres
+
+**Synthèse produite :**
+
+⏵ Relevé final et commit des améliorations de compréhension
 
 ## 3. Travail accompli
 
@@ -55,6 +111,10 @@
 |---|---|---|
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/README.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/references-non-regression.md` | 1 | 0 |
+
+### Sous-agents lancés
+
+- tour 2 — Test de lecture nouvel utilisateur
 
 ### Commandes exécutées (échantillon)
 
@@ -98,7 +158,7 @@
 - **T1** Compare gate list to last pass register
 - **T1** Count actual gate verdicts in register
 - **T1** Look for a register-to-markdown generator
-- … et 93 autres
+- … et 151 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -159,17 +219,43 @@
 - **T1** `| **B11** | la base d'universaux typés : schéma, [parseur](../theorie/glossaire/entrees/parseur.md), codec, contexte | ✅ | **B11.10 close** (cartes, ambiguïtés refusées) ; le codec lit **100 %** |`
 - **T1** `| **C3.2** | les modules par famille de langues | ✅ | aucune — **7/9 > 30 %**, moyenne **69,5 %**, contrôle **≤ 0,5 %** |`
 - **T1** `**Ce qui compte pour R** : le **codec classique** lit **100 %** des surfaces ; c'est la preuve qu'un bloc`
+- **T2** `qui boucle) ; **A2.6** (bande des experts 7,0 Go/s, tête Q8_0 dans la règle) ; **P1** (la dispersion GPU`
+- **T2** `29,37 G év/s bat la projection FPGA de 19,3 G). Les **chiffres, les contrôles et les négatifs**`
+- **T2** `— y compris le seuil de distillation 9,23–9,96 M, le meilleur écart 4,40 % (31,63 M / 610 ex.), la fenêtre 610/20 à 500 pas et le négatif 910/30 — sont dans`
+- **T2** `reste **P2** (le ring tient-il 4,8 Go/s ?) et le programme RTL, quand le rig sera prêt.`
+- **T2** `- **La donnée du natif** : 7,5 Go de français disponible, mais ~98 % Wikipédia ; la déduplication par ligne`
+- **T2** `(≈ 600 Mo) et la **diversité** (des livres) restent à faire.`
+- **T2** `2 319 lignes de Rust sans dépendance, 5,3 G événements/s sur CPU, 16 jetons`
+- **T2** `| **A7** la [grappe](../theorie/glossaire/entrees/grappe.md) déportée | **[fait](../theorie/glossaire/entrees/fait-mesure-projete-deduit.md)** — relais 42,5477, grappe 21 %, transport 4,22× | [la road`
+- **T2** `| **B5/B6** les jeux symboliques | **faits** — 112 items, 100 % au niveau 4, pensée 5/5 | [le concept](jeux-symboliques.md) · [la fiche](../../reports/rapport-jeux-symboliques.md) |`
+- **T2** `| **B9** le [banc externe](../theorie/glossaire/entrees/banc-externe.md) | **mesuré** — seuil 9,23–9,96 M, 31,63 M/610 4,40 %, fenêtre, négatif 30 langues | [le concept](../implantation/llm-externe.md`
+- **T2** `> **TL;DR — Porte (de décision).** Un chiffre, mesuré sur cette machine, qui décide de continuer ou d'abandonner une branche ; « une porte non franchie arrête la branche — pas de poursuite par inertie`
+- **T2** `docs/pilotage/en-cours.md:78:| **B — l'intelligence** | **B13** | **B13 : 183/183, F1 0,7902, 238/239** ; le produit installable (roue, quickstart) ; le tagger 95,75 % ; D1–E2 ; le natif (le banc, la `
+- **T2** `qui imposait l'inférence ternaire sur FPGA, « 100 % logique, sans DSP »`
+- **T2** `langue=fr script=Latn source=heuristique · 20 étiquettes · unités sémantiques=2 (61.5% du texte)`
+- **T2** `- **A2.6** (24/11) : bande **7,0 Go/s** ; **branchée** sous opt-in (**1,10 Go/jeton · 157 ms → VRAM**), **15/15** tests ; clusters **comptés**, **décision branchée** ; **clos** ; [fiche](../../reports`
+- **T2** `(90 000). Le palier 1 reste **derrière de ~2-3 %** — dans la bande de variance (4,7 %), mais sans`
+- **T2** `zéro** : les onze tranches rejouent le **même échantillon de 80 000 fenêtres** (~82 Mo), pas 900 Mo`
+- **T2** `homjRDYPj8m00MMrpPZx48cBz1QLy4RFvXg1Mmv3nDN3Thl38tatjzlIkvVQhfH6OxVlfz77PPPnzQ8DugEdwcPiJpGWTcPIzMKMmdUUlPdQu69Lrh/4cyOGiFhIGJ0nHSaWSChoFass4fDGFtb0NPWN69YJzVBe0noA0aOGHgigAdABL5/RyQHxmXgCcAqndOrCCXK7`
+- **T2** `Y8YboV5STGgi6i7WCfZ7ENjynY+jQKd9oApqm4p5STdw3u5FKfarswblz5sMWkwWW0AnKqAEpbyBH7bHE7gtcRRFQMVC6TS00Eo6g6fNbPMiK9C3vMiVxC35bm9x2muyynI3d+gWisKF/WyezWZbyfklxg046I//POiC/V3NjXBKtaCC4AJAxRDPEBMWQyrFUDkSq+M6`
+- **T2** `≥ 85 %, perplexité à moins de 10 % — ce dernier critère **seulement au-delà de 64`
+- **T2** `prédictions**, parce que sur une fenêtre de 4 jetons le même moteur diverge de 25 %`
+- **T2** `et sur 63 prédictions de 6,4 % (mesuré sur V4-Flash,`
+- **T2** ``:210`). Exemples : *Porte A* (une variante bat le modèle de base de ≥1 % de`
 
 ## 5. Erreurs rencontrées
 
-3 sorties en erreur ou divergentes. Les premières :
+5 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : 134 vivants ; 75 absents de docs/README [stderr] Traceback (most recent call last):   File "<stdin>", line 17, in <module>   File "/usr/lib64/python3.13/pathlib/_local.py", line 385, in relative_to   
 - **T1** : journal/sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/: total 3120 drwxr-xr-x. 1 stephane stephane      80 24 nov 20:16 . drwxr-xr-x. 1 stephane stephane   19240 24 nov 20:16 .. -rw-r--r--. 1 stephane
 - **T1** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
+- **T2** : ok [exit code: 1]
+- **T2** : (no output) [exit code: 1]
 
 ## 6. Commits
 
 - DOCS — LA CARTE, LA ROADMAP ET LES RÉFÉRENCES SONT À JOUR : 3 BUDGETS TENUS (README, ROADMAP 9 559 → 5 404, RÉFÉRENCES), COMPTEURS 94 PORTES / 335 FICHES, CHRON
 - git add docs/theorie/synthese/index.md && git commit --amend --no-edit 2>&1 | tail -8; echo "=== log ==="; git log -1 --oneline
+- DOCS — UN NOUVEAU LECTEUR COMPREND LES CHANTIERS : LÉGENDE DES IDENTIFIANTS (A6.2, B13, J4, PALIER 1, LISTE-H, DSH, PORTE, FRONTIÈRE) DANS LA ROADMAP, PROFIL 6 
 

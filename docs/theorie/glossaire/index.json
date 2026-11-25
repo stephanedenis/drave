@@ -1,5 +1,5 @@
 {
-  "genere": "2026-11-20",
+  "genere": "2026-11-25",
   "entrees": [
     {
       "slug": "a-b",
@@ -32,6 +32,14 @@
       "fichier": "01-le-projet-ses-noms-sa-methode.md",
       "fiche": "entrees/cdc.md",
       "resume": "Dans le corpus, **deux sens** : 1. **cahier des charges** : le document d'origine du projet, `Qtrinet-bootstrap.md`, qui imposait l'inférence ternaire sur FPGA, « 100 % logique, sans DSP » (`docs/theorie/histoire.md:11`) ; 2."
+    },
+    {
+      "slug": "chantier",
+      "terme": "Chantier",
+      "famille": "1. Le projet, ses noms, sa méthode",
+      "fichier": "01-le-projet-ses-noms-sa-methode.md",
+      "fiche": "entrees/chantier.md",
+      "resume": "Une **ligne de travail** suivie par la roadmap. C'est un **programme** (**A** le moteur, **B** l'intelligence, **N** le natif, **R** le lecteur) ou une **ligne rattachée** (**S** les structures, **L** le bloc langue, **D** les données)."
     },
     {
       "slug": "couche-etage",

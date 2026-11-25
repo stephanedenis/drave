@@ -102,6 +102,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `1820cf6b` | Tu es un vérificateur ADVERSARIAL | 2026-10-02 19:29 | 0.1 h | 1 | 21 | 4 | 0 | [rapport](sessions/1820cf6b-c8a4-411c-894c-31195b9ff7a8/rapport.md) |
 | `18b8879c` | Tu travailles dans le dépôt | 2026-10-02 15:03 | 0.2 h | 1 | 55 | 0 | 0 | [rapport](sessions/18b8879c-f211-43b8-9908-cf65e509b21d/rapport.md) |
 | `18c3f6d0` | Relecture ADVERSARIALE ciblée (10 minut | 2026-10-01 05:20 | 0.1 h | 1 | 38 | 0 | 0 | [rapport](sessions/18c3f6d0-5bb1-45bb-9f94-ab0e7812218d/rapport.md) |
+| `18df3d65` | — | 2026-11-25 15:57 | 0.0 h | 0 | 0 | 0 | 0 | [rapport](sessions/18df3d65-841b-40d9-94c4-756334f516a9/rapport.md) |
 | `1966e052` | Tu travailles dans le dépôt | 2026-10-08 09:18 | 0.0 h | 1 | 33 | 0 | 0 | [rapport](sessions/1966e052-ebc6-4f4b-b7f9-6d1c6cb4b445/rapport.md) |
 | `1b0cf09a` | Tu travailles dans le dépôt | 2026-11-05 14:22 | 1.0 h | 1 | 100 | 4 | 0 | [rapport](sessions/1b0cf09a-a77a-443d-82e2-68a5d6cacdf0/rapport.md) |
 | `1e7ef596` | Session status update | 2026-11-04 07:25 | 29.8 h | 276 | 1512 | 15 | 296 | [rapport](sessions/1e7ef596-93e6-45f1-b7f2-2940044b6e3a/rapport.md) |
@@ -121,7 +122,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `2cc1ad4a` | Tu travailles dans le dépôt | 2026-11-05 19:25 | 1.1 h | 1 | 96 | 2 | 0 | [rapport](sessions/2cc1ad4a-373e-4362-a341-3c4a630c2e0c/rapport.md) |
 | `2f51f17f` | Tâche autonome de mesure, dans | 2026-10-22 08:14 | 0.2 h | 1 | 17 | 0 | 0 | [rapport](sessions/2f51f17f-f47c-49d5-958f-cafecd3fe01e/rapport.md) |
 | `2fd56aa5` | Dépôt /home/stephane/GitHub/Qtrinet, f | 2026-10-27 18:48 | 0.3 h | 1 | 37 | 0 | 0 | [rapport](sessions/2fd56aa5-7b9b-40b0-9470-05c74b032d55/rapport.md) |
-| `3133b0ff` | Clarifier le dossier docs pour efficacité | 2026-11-25 13:01 | 0.6 h | 1 | 146 | 2 | 2 | [rapport](sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/rapport.md) |
+| `3133b0ff` | Clarifier le dossier docs pour efficacité | 2026-11-25 13:01 | 3.1 h | 2 | 209 | 2 | 3 | [rapport](sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/rapport.md) |
 | `3144cf23` | Tu travailles dans le dépôt | 2026-11-05 14:47 | 1.3 h | 1 | 83 | 6 | 0 | [rapport](sessions/3144cf23-6004-46ef-bc3d-f05d81c0cff6/rapport.md) |
 | `31f26a6e` | Tu es un relecteur ADVERSARIAL | 2026-10-02 19:26 | 0.4 h | 1 | 111 | 1 | 0 | [rapport](sessions/31f26a6e-65f5-480d-be32-36b9f425b3dd/rapport.md) |
 | `338f8b55` | Tu travailles dans le dépôt | 2026-11-06 18:33 | 2.1 h | 1 | 101 | 0 | 0 | [rapport](sessions/338f8b55-bcd5-464a-a63e-b97381eff55d/rapport.md) |
@@ -129,6 +130,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `3ccd8d09` | Tu travailles dans le dépôt | 2026-11-06 18:33 | 1.8 h | 1 | 117 | 0 | 0 | [rapport](sessions/3ccd8d09-9820-4da4-963b-6d84a0ffb141/rapport.md) |
 | `3d5618a0` | Tu écris un **document de | 2026-10-02 15:02 | 0.3 h | 1 | 85 | 1 | 0 | [rapport](sessions/3d5618a0-4e3a-45bb-943d-a72c753fb7da/rapport.md) |
 | `3de141c0` | Tu travailles dans le dépôt | 2026-10-29 11:32 | 0.3 h | 1 | 75 | 4 | 0 | [rapport](sessions/3de141c0-089b-4ceb-8a2e-bd6d83044a5f/rapport.md) |
+| `3ed98d2f` | Tu es un NOUVEL UTILISATEUR | 2026-11-25 15:56 | 0.1 h | 1 | 23 | 0 | 0 | [rapport](sessions/3ed98d2f-d84a-4fd4-a28b-cba95482c1c9/rapport.md) |
 | `3f8f2bb8` | Tu travailles dans le dépôt | 2026-11-05 14:22 | 1.3 h | 1 | 108 | 1 | 0 | [rapport](sessions/3f8f2bb8-781b-44a6-9e14-58025004b6fc/rapport.md) |
 | `3fb87dc7` | Tu travailles dans le dépôt | 2026-11-05 23:24 | 1.7 h | 1 | 99 | 3 | 0 | [rapport](sessions/3fb87dc7-7d24-42e2-a68e-e37e2734b755/rapport.md) |
 | `42059fde` | Tu es vérificateur de documentation | 2026-09-30 12:20 | 0.2 h | 1 | 157 | 1 | 0 | [rapport](sessions/42059fde-f06f-4e2c-9a23-8292d887fb6e/rapport.md) |

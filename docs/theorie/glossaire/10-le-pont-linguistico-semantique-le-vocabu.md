@@ -499,6 +499,10 @@ pont. Ils manquaient au glossaire.
 > quantités qu'on ne peut pas maximiser ensemble. Ici : **fidélité contre rapport
 > contenu/langue**. Mesurée : à rapport 6,96 la fidélité tombe à 0,43 ; pour amener
 > `P_cont` à la magnitude du professeur elle tombe à **0,24** (§69.3).
+>
+> **Deux sens.** La **frontière d'un compromis** (ici) et la **frontière du graphe** :
+> les items disponibles du backlog, c'est-à-dire la première ligne non close
+> (`docs/pilotage/backlog/dependances.md`).
 
 > **Caractéristiques emboîtées** *(nested features)* — comparer des jeux de
 > caractéristiques dont l'un contient l'autre, pour attribuer un effet à la partie

@@ -27,14 +27,14 @@ python3 tools/drave.py rejouer "Le chat dort."   # vérifie le déterminisme (sh
 
 Sortie : une **annotation** — langue, classes de mots, syntagmes avec rôle et **cible
 d'attachement**, acte de parole — avec ses spans et sa confiance, de façon **déterministe**. Le
-**format est versionné** (`schema: "drave.annotation"`, `version: 1`, schéma publié dans
+**format est versionné** (`schema: "drave.annotation"`, `version: 2`, schéma publié dans
 [`tools/schemas/`](tools/schemas/), un refus est une réponse JSON avec le code 3). La notice
 complète est [`docs/produit/README.md`](docs/produit/README.md), les exemples vérifiés
 [`docs/produit/exemples.md`](docs/produit/exemples.md), et la porte produit
 `bash tools/porte-produit.sh` (10 contrôles, ~2 min).
 
 **Mesuré au 20/11** : POS **86,25 %** en français (**95,75 %** avec l'option `--tagger`),
-syntagmes F1 **0,7902**, attachement **238/239** (couverture **99,58 %**), 183/183 portes.
+syntagmes F1 **0,7902**, attachement **238/239** (couverture **99,58 %**), 183/183 portes B13.
 Sur les **452 phrases réelles** (hors synthétique) : POS 88,91 %, F1 79,06 %, attachement
 99,46 %. Les limites sont dites : **1 span inatteignable** (`g017`), la génération du modèle
 natif ne produit que des collages, et la traduction n'est pas là.
@@ -266,7 +266,7 @@ La méthode complète et ses sept leçons : [`docs/theorie/synthese/06-comment-s
 |---|---|
 | **l'état courant** (ce qui est vrai aujourd'hui) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
 | **la vision complète** (les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
-| **la roadmap** (les quatre chantiers A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la roadmap** (A/B/N/R · S/L/D, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
 | **les résultats**, mesure par mesure, avec les contrôles | [`reports/README.md`](reports/README.md) · [`reports/`](reports/) |
 | **la théorie** (8 chapitres) et la carte du raisonnement | [`docs/theorie/synthese/index.md`](docs/theorie/synthese/index.md) · [chap. 5](docs/theorie/synthese/05-la-pensee-sans-verbaliser.md) |
 | **la méthode** et ses pièges | [`docs/theorie/synthese/06-comment-savoir.md`](docs/theorie/synthese/06-comment-savoir.md) |
@@ -287,7 +287,7 @@ niveau d'architecture ; une **unité de sens** est un élément de la RSN, jamai
 
 ## Par où commencer
 
-0. [`docs/theorie/parcours.md`](docs/theorie/parcours.md) — **les cinq parcours de lecture** (curieux 20 min, utilisateur 15, ingénieur 2 h, chercheur 1 h, agent 10) : chaque profil a **son** chemin ;
+0. [`docs/theorie/parcours.md`](docs/theorie/parcours.md) — **les six parcours** (curieux 20 min, utilisateur 15, ingénieur 2 h, chercheur 1 h, agent 10, nouveau lecteur 15) : chaque profil a **son** chemin ;
 1. [`docs/theorie/carte.md`](docs/theorie/carte.md) — **la carte** : trouver un sujet (un concept, un chantier, une phase)
    directement, fichier par fichier ;
 1. [`docs/theorie/vision.md`](docs/theorie/vision.md) — la vision complète (le cœur et les cinq axes) ;

@@ -13,7 +13,7 @@
 | [l'interface de la RSN](rsn-interface.md) — cinq verbes, six paradigmes, la substitution | [les comparables](../../reports/rapport-rsn-comparables.md) |
 | [la mission](../methode/mission.md) — les deux programmes, l'ordre des priorités | |
 | [l'état](../pilotage/en-cours.md) — ce qui est en cours, les chiffres qui comptent, les questions | |
-| [la roadmap](../pilotage/roadmap.md) — les chantiers A, B, N, R et la file « jamais en attente » | |
+| [la roadmap](../pilotage/roadmap.md) — programmes A, B, N, R, lignes S, L, D, file « jamais en attente » | |
 | [la lecture rapide](lecture-rapide.md) · [le backlog](../pilotage/backlog/index.md) — 14 techniques, 5 couches, une fiche par fonctionnalité | |
 | [les portes](../pilotage/references-non-regression.md) — les passes complètes, les repères | |
 | [le glossaire](glossaire.md) — le vocabulaire non négociable | |

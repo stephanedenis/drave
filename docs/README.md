@@ -4,8 +4,9 @@
 > [`reports/`](../reports/) ; le **récit daté** dans [`journal/`](../journal/). Une page de `docs/` qui se remplit de
 > tableaux de mesures **déménage** dans `reports/`.
 
-> **Chargement facultatif.** Lire [`AGENTS.md`](../AGENTS.md), puis le document de la tâche. L'**état courant** est
-> [`pilotage/en-cours.md`](pilotage/en-cours.md) ; la **roadmap** est [`pilotage/roadmap.md`](pilotage/roadmap.md).
+> **Nouveau ?** [`AGENTS.md`](../AGENTS.md), [la vision](theorie/vision.md), puis la
+> [roadmap](pilotage/roadmap.md) § « Lire les identifiants ». L'**état courant** est
+> [`pilotage/en-cours.md`](pilotage/en-cours.md). **Chargement facultatif** : un document par tâche.
 
 ## Méthode — comment on travaille
 
@@ -33,7 +34,7 @@
 |---|---|
 | [`pilotage/README.md`](pilotage/README.md) | la **carte du pilotage** : ordre de [lecture](theorie/glossaire/entrees/lecture.md), qui écrit quoi, outils |
 | [`pilotage/en-cours.md`](pilotage/en-cours.md) | l'**état courant** : synthèse, chantiers, sessions actives |
-| [`pilotage/roadmap.md`](pilotage/roadmap.md) | l'**ordre** : [A/B](theorie/glossaire/entrees/a-b.md)/N/R · S/L/D, état et prochaine action |
+| [`pilotage/roadmap.md`](pilotage/roadmap.md) | l'**ordre** : A/B/N/R · S/L/D, état et prochaine action |
 | [`pilotage/chantiers.md`](pilotage/chantiers.md) | relations, tensions, capacité *(daté 02/11)* |
 | [`pilotage/plan-travail.md`](pilotage/plan-travail.md) | territoires, cadence *(daté 02/11)* |
 | [`pilotage/programme-r.md`](pilotage/programme-r.md) | la **charte du programme R** : six phases, lois, dépendances |
@@ -50,7 +51,7 @@
 | document | pour quoi |
 |---|---|
 | [`theorie/vision.md`](theorie/vision.md) | les flots, les cinq axes, ce qu'elle n'est pas |
-| [`theorie/parcours.md`](theorie/parcours.md) | les **cinq parcours** |
+| [`theorie/parcours.md`](theorie/parcours.md) | les **six parcours** |
 | [`theorie/carte.md`](theorie/carte.md) | la carte des sujets, bloc par bloc |
 | [`theorie/deux-entropies.md`](theorie/deux-entropies.md) | l'ordre n'est pas apprenable, la géométrie l'est |
 | [`theorie/histoire.md`](theorie/histoire.md) | [Qtrinet](theorie/glossaire/entrees/qtrinet.md) → Drave, les trois âges |
@@ -62,7 +63,7 @@
 | [`theorie/rsn-3-niveaux.md`](theorie/rsn-3-niveaux.md) · [`theorie/rsn-interface.md`](theorie/rsn-interface.md) · [`theorie/contrat-bloc-langue.md`](theorie/contrat-bloc-langue.md) | le RSN à trois niveaux · son interface · le contrat du bloc langue |
 | [`theorie/synthese/index.md`](theorie/synthese/index.md) | la synthèse en 8 chapitres |
 | [`theorie/glossaire.md`](theorie/glossaire.md) | le vocabulaire : [couche](theorie/glossaire/entrees/couche.md) vs étage, [unité](theorie/glossaire/entrees/unite.md) de sens, RSN |
-| [`theorie/glossaire/README.md`](theorie/glossaire/README.md) | les **335 fiches** du glossaire |
+| [`theorie/glossaire/README.md`](theorie/glossaire/README.md) | les **336 fiches** du glossaire |
 | [`theorie/architecture-native.md`](theorie/architecture-native.md) · [`theorie/modele-natif.md`](theorie/modele-natif.md) | le format natif · le modèle natif, le bus, les blocs |
 | [`theorie/pensee-iterative.md`](theorie/pensee-iterative.md) | la RSN plurielle et les stratégies |
 | [`theorie/lecture-rapide.md`](theorie/lecture-rapide.md) | la [lecture rapide](theorie/glossaire/entrees/lecture-rapide.md) humaine, les 14 techniques |

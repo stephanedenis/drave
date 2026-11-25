@@ -12,6 +12,9 @@ chiffre absolu n'est pas reproductible : « seul l'écart A/B fait foi »
 (`docs/plan-gpu-topk.md:99`). **Où** : `--attn-topk` contre sans top-k,
 `docs/implantation/contexte-long.md:557-567`.
 
+**Ne pas confondre** : dans la `docs/pilotage/roadmap.md`, **A** et **B** désignent les
+**programmes** (moteur, intelligence) ; l'**écart A/B** est la méthode de comparaison définie ici.
+
 **Banc (bench)** — Dispositif de mesure isolé qui fait tourner une seule partie du
 moteur sur des données choisies, pour que la bonne réponse soit connue d'avance.
 Le dépôt en a plusieurs : `--banc-kv`, `--banc-mla`, `--banc-topk`, `--banc-vision`,
@@ -30,6 +33,14 @@ pleine même si c'est presque fini, et ce qui reste va au planning suivant.
    contrainte tenue sans perte de fréquence (`reports/bilan-multi-materiel.md:68`).
 Lire le contexte avant de traduire. **Réf.** : pour le second sens, voir la
 documentation Intel « Stratix V Device Handbook », section Clocking.
+
+**Chantier** — Une **ligne de travail** suivie par la roadmap. C'est un **programme** (**A** le
+moteur, **B** l'intelligence, **N** le natif, **R** le lecteur) ou une **ligne rattachée** (**S** les
+structures, **L** le bloc langue, **D** les données).
+
+Un chantier porte un identifiant (`A6.2`, `B13`), un **état** (✅ mesuré, 🔬 en cours, ⏳ à faire,
+🧱 bloqué) et une **prochaine action** ; s'il est bloqué, la ressource qui manque est nommée.
+**Où** : `docs/pilotage/roadmap.md` ; une fiche par fonctionnalité dans `docs/pilotage/backlog/`.
 
 **Couche / Étage** *(polysémie volontairement levée)* — Dans Drave, **deux mots pour deux choses** :
 1. **couche** = **couche de neurones** d'un réseau (couche 1, 2, …) : une unité de calcul traversée par l'état.
@@ -120,6 +131,10 @@ continuer ou d'abandonner une branche ; « une porte non franchie arrête la
 branche — pas de poursuite par inertie » (`docs/programme-recherche.md:134-135`,
 `:210`). Exemples : *Porte A* (une variante bat le modèle de base de ≥1 % de
 perplexité), *Porte C* (apprendre un fait à l'inférence sans oubli catastrophique).
+
+**Deux sens.** La **porte de décision** (ce chiffre) et la **porte du dépôt** : un
+**script** `tools/porte-*.sh` qui vérifie une affirmation et sort en erreur
+(`docs/methode/portes.md`). Dans l'état et la méthode, « porte » seul désigne la seconde.
 
 **Porte Drave** — Épreuve propre au projet, opposée à la porte de correction :
 nombre d'événements par jeton non nul, trace écrite puis **rejouée à l'identique**,

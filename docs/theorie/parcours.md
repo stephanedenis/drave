@@ -1,8 +1,8 @@
-# Les parcours de lecture — cinq profils, cinq chemins, un seul corpus
+# Les parcours de lecture — six profils, six chemins, un seul corpus
 
-> **Ce que ce document est.** Le **guidon** de la documentation : cinq **profils de lecteurs**, et
+> **Ce que ce document est.** Le **guidon** de la documentation : six **profils de lecteurs**, et
 > pour chacun un **chemin court** qui couvre la théorie dont il a besoin — sans lire les 38 documents
-> de théorie ni les 335 fiches du glossaire. Un document de théorie n'appartient qu'à **un** parcours
+> de théorie ni les 336 fiches du glossaire. Un document de théorie n'appartient qu'à **un** parcours
 > principal ; les autres le citent, ils ne le réécrivent pas.
 
 ## Le principe : trois couches, pas trente documents
@@ -62,6 +62,18 @@ routage par tâche.
 
 **Ce qu'il ne lit pas** : la théorie entière — il ne charge que le document de sa tâche.
 
+## Profil 6 — Le nouveau lecteur des chantiers : « que fait-on en ce moment ? » (15 min)
+
+**Le chemin** : [le README](../../README.md) → [la roadmap](../pilotage/roadmap.md) § « Lire les identifiants »
+→ [l'état](../pilotage/en-cours.md) § « Ce qui est en cours » → la fiche du [backlog](../pilotage/backlog/index.md)
+de la ligne qui vous intéresse.
+
+**Ce qu'il couvre** : ce que sont A/B/N/R et S/L/D, comment lire `A6.2`, `B13`, `J4`, `R0.7`, `palier 1`,
+`liste-h`, `frontière` et `porte` ; puis les lignes qui comptent aujourd'hui et leur prochaine action.
+
+**Ce qu'il ne lit pas** : la théorie, les mesures détaillées, les sessions. Il vient pour savoir **où en est le
+projet** et **par quoi il avance**, pas pour le refaire.
+
 ## La carte des documents (ce qui reste)
 
 **Assez de théorie pour tout couvrir, en 9 documents** :
@@ -78,7 +90,7 @@ routage par tâche.
 | 6 | [`jeux-symboliques.md`](jeux-symboliques.md) — le raisonnement symbolique | 3, 4 | 900 |
 | 7 | [`pensee-iterative.md`](pensee-iterative.md) — l'itération | 3, 4 | 500 |
 | 8 | [`genealogie-des-langues.md`](genealogie-des-langues.md) — les 71 langues | 4 | 700 |
-| 9 | [`glossaire.md`](glossaire.md) — les définitions (335 fiches) | tous, en consultation | 28 000 |
+| 9 | [`glossaire.md`](glossaire.md) — les définitions (336 fiches) | tous, en consultation | 28 000 |
 
 **Les documents transversaux** (pas de la théorie, mais utiles au chemin) :
 [`carte.md`](carte.md) (l'index), [`histoire.md`](histoire.md) (le nom), [`glossaire.md`](glossaire.md)

@@ -124,6 +124,6 @@ directement. Les liens vers ce fichier continuent de fonctionner.
 | **13.** Le corpus et la mesure documentaire | [13-le-corpus-et-la-mesure-documentaire.md](glossaire/13-le-corpus-et-la-mesure-documentaire.md) | 41 |
 
 > **Les fiches par entrée.** L'index complet est [`glossaire/README.md`](glossaire/README.md) :
-> **335 entrées**, une **fiche courte** par entrée dans [`glossaire/entrees/`](glossaire/entrees/), et
+> **336 entrées**, une **fiche courte** par entrée dans [`glossaire/entrees/`](glossaire/entrees/), et
 > un manifeste [`glossaire/index.json`](glossaire/index.json) pour docwatch. Les définitions complètes
 > restent dans les 12 familles ci-dessus ; une fiche est une **carte**, pas une copie.

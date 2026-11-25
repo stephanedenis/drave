@@ -23,6 +23,26 @@
   native ; R est la **nouvelle ligne lecteur**, qui donne une cible mesurable aux deux autres. On [charge](../theorie/glossaire/entrees/charge-flux-chargeflux.md) **un**
   chantier, pas le document entier.
 
+### Lire les identifiants (nouveau lecteur)
+
+| ce que vous lisez | ce que ça veut dire |
+|---|---|
+| **A, B, N, R** | les quatre **programmes** : A le moteur, B l'intelligence, N le natif, R le lecteur |
+| **S, L, D** | les trois **lignes rattachées** : S les structures, L le bloc langue, D les données |
+| **A6.2, B13, R0.7** | `programme + chantier` : A6.2 = le sous-item 2 du chantier A6 ; B13 = le moteur de pensée ; R0.7 = la couche linguistique (phase 0, item 7) |
+| **J4** | l'**or de rôles** (semaine 2) : la référence annotée des rôles, second annotateur 0,71, adjudication à faire ; les identifiants `J…` sont des **tâches de session**, propres à une semaine |
+| **W2, T132** | des **tâches de session** (tagger, pensée) ; une fiche dans le backlog ou le journal, pas un chantier |
+| **palier 1** | le premier barreau d'échelle du natif : un modèle de **100–150 M**, **3–6 Go** de données ; le critère est le **banc** (« 50 octets cohérents sur 3 prompts », répétition ≤ 3), pas la PPL ([le plan natif](natif-plan.md)) |
+| **liste-h** | le format d'un **tenseur** rangé en listes d'adresses (hubs + queue Huffman) et valeurs quantifiées ([la spécification](../implantation/format-liste-h.md)) |
+| **frontière (graphe)** | les **items disponibles** du [graphe de dépendances](backlog/dependances.md) (la première ligne non close) ; à ne pas confondre avec la frontière d'un compromis (fidélité / contenu) |
+| **porte** | un script qui vérifie une affirmation et sort en erreur. Sauf « 183/183 » ou « porte B13 » : les **tâches internes du moteur de pensée**, pas les **portes du dépôt** |
+| **DSH** | l'**agent** (DeepSeek Harness) ; le **professeur** et **Copilot** sont les deux autres usages de DeepSeek |
+| **PPL, bpb** | perplexité (qualité du modèle, plus bas est mieux) ; bits par octet (qualité d'un codec, plus bas est mieux) |
+
+**Le chemin court** : ce tableau (5 min) → [`en-cours.md`](en-cours.md) § « Ce qui est en cours » (3 min) →
+la fiche de [`backlog/index.md`](backlog/index.md) de la ligne qui vous intéresse (5 min). Les résultats sont
+dans [`reports/README.md`](../../reports/README.md).
+
 ## En un coup d'œil
 
 | chantier | ce qu'il couvre | état | prochaine action |
