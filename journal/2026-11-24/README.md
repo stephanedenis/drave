@@ -5,12 +5,13 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**35 commits** · **5 session(s)** · **7 thème(s)**
+**36 commits** · **5 session(s)** · **8 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
+| attention | 1 | [attention.md](attention.md) |
 | distribue | 9 | [distribue.md](distribue.md) |
 | docs | 7 | [docs.md](docs.md) |
 | memoire | 3 | [memoire.md](memoire.md) |
@@ -68,6 +69,7 @@
 | 18:27 | `7c1e3567` | A6.2 — LE CONTRÔLE À CHAUD : UNE SECONDE EXÉCUTION RELIT 16,1 Go (31 510 888 BLOCS) — CHAQUE DÉMARRAGE RELIT LE MODÈLE, C'EST BIEN LE CHARGEMENT |
 | 18:30 | `2d5dac1f` | ÉTAT — EN-TÊTE RESSERRÉ (3 999 MOTS) |
 | 18:49 | `3daef52c` | MIROIR AU PAS JUSTE — LE DENSE GAGNE À L'ENTRÉE (3,1280 CONTRE 3,1630) ET À LA SORTIE (0,951 CONTRE 0,868 DE MOTS VALIDES) : LE GAIN DU MASQUE À lr ÉLEVÉ ÉTAIT UN ARTEFACT DE STABILITÉ, LE MIROIR NE LE SAUVE PAS ; LA NUIT SAUVE SES POINTS DE CONTRÔLE |
+| 19:47 | `ed902a66` | ÉTUDE FPGA — LE NATIF 11 M EST UNE MACHINE D'ATTENTION (84 % DE L'ARITHMÉTIQUE, 42 % DES OCTETS), PAS UN FFN CREUX (6 %, 15 %) : SIX STRATÉGIES, LE FIT À 4,09 MO AVEC LA FENÊTRE 256, ET M0/M1 AVANT LE RTL |
 
 ## Le récit de la journée (écrit à la main)
 

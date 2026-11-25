@@ -64,6 +64,7 @@ possible (`ls journal/*_<thème>.md`).
 | [2026-11-20](2026-11-20/attention.md) | — |
 | [2026-11-21](2026-11-21/attention.md) | `900 Mo` |
 | [2026-11-22](2026-11-22/attention.md) | `77 %` · `-89 %` |
+| [2026-11-24](2026-11-24/attention.md) | `84 %` · `42 %` · `6 %` · `15 %` |
 
 ### `memoire` — Mémoire épisodique, consolidation, greffe
 

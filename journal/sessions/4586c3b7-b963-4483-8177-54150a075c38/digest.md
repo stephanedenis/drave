@@ -2795,3 +2795,56 @@ revue de documentation · 852 fiche(s) · 1213 JSON · 134 doc(s) · 93 porte(s)
 ⏵ Commit de l'étude, des schémas et de la mise à jour d'état
 
 - **bash** `{"command": "git add docs/implantation/strategies-fpga.md docs/schemas/fpga-strategies.svg docs/schemas/fpga-couts.svg docs/pilotage/backlog/A5.4-fpga.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md\ngit status --short | head -20\ngit commit -m \"ÉTUDE FPGA — LE NATIF 11 M EST UNE MACHINE D'AT … [226 caractères tronqués]`
+
+  ```
+A  docs/implantation/strategies-fpga.md
+M  docs/pilotage/backlog/A5.4-fpga.md
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/roadmap.md
+A  docs/schemas/fpga-couts.svg
+A  docs/schemas/fpga-strategies.svg
+ M journal/README.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md
+ M journal/sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md
+?? journal/sessions/4586c3b7-b963-4483-8177-54150a075c38/
+?? reports/listes-nuit-11m-libre-1e3.json
+?? reports/listes-nuit-11m-uniforme-1e3.json
+?? reports/listes-nuit-11m-uniforme-5e4.json
+[still running after 60000ms; moved to background job bash-104]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-104", "timeout_ms": 180000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 ed902a66] ÉTUDE FPGA — LE NATIF 11 M EST UNE MACHINE D'ATTENTION (84 % DE L'ARITHMÉTIQUE, 42 % DES OCTETS), PAS UN FFN CREUX (6 %, 15 %) : SIX STRATÉGIES, LE FIT À 4,09 MO AVEC LA FENÊTRE 256, ET M0/M1 AVANT LE RTL
+ 21 files changed, 3967 insertions(+), 31 deletions(-)
+ create mode 100644 docs/implantation/strategies-fpga.md
+ create mode 100644 docs/schemas/fpga-couts.svg
+ create mode 100644 docs/schemas/fpga-strategies.svg
+ create mode 100644 journal/sessions/4586c3b7-b963-4483-8177-54150a075c38/digest.md
+ create mode 100644 journal/sessions/4586c3b7-b963-4483-8177-54150a075c38/rapport.md
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "git log -1 --format='%h %ad %s' --date=iso; echo '---'; git status --short | head -20; echo '---'; ls reports/*.json | wc -l; date", "description": "Verify commit and remaining working tree"}`
+
+  ```
+ed902a66 2026-11-24 19:47:09 -0500 ÉTUDE FPGA — LE NATIF 11 M EST UNE MACHINE D'ATTENTION (84 % DE L'ARITHMÉTIQUE, 42 % DES OCTETS), PAS UN FFN CREUX (6 %, 15 %) : SIX STRATÉGIES, LE FIT À 4,09 MO AVEC LA FENÊTRE 256, ET M0/M1 AVANT LE RTL
+---
+?? reports/listes-nuit-11m-libre-1e3.json
+?? reports/listes-nuit-11m-libre-5e4.json
+?? reports/listes-nuit-11m-uniforme-1e3.json
+?? reports/listes-nuit-11m-uniforme-5e4.json
+---
+1214
+mar 24 nov 2026 19:50:01 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour du compteur JSON (run de nuit concurrent) pour laisser l'état cohérent
+
+- **bash** `{"command": "python3 - <<'PY'\nimport pathlib, subprocess\nn=len(list(pathlib.Path('reports').glob('*.json')))\np=pathlib.Path('docs/pilotage/en-cours.md')\ns=p.read_text()\nimport re\ns=re.sub(r\"\\| fichiers / JSON de résultats \\| \\*\\*852\\*\\* / \\*\\*\\d+\\*\\* \\|\", f\"| fichiers / JSON de  … [328 caractères tronqués]`
