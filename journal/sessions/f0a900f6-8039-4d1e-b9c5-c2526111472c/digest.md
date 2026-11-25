@@ -3920,3 +3920,79 @@ started background job bash-150
   ```
 
 - **job_output** `{"job_id": "bash-150", "timeout_ms": 240000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 51693212] JOURNAL — MAP-FOLD : LA CONSOLIDATION EST DIRECTION-AGNOSTIQUE (MÊME FRAME, MÊMES PRÉ-ACTIVATIONS 30/30) ; LE MODE EST UN WORKING SET (PULL SI S<D, PUSH SI D<S), LE FPGA RESTE BORNÉ PAR LES ÉVÉNEMENTS
+ 15 files changed, 196 insertions(+), 34 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/verifie_etat_a_jour.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | grep \"T0 max\"; bash tools/porte-coalescence.sh 2>&1 | tail -1; echo \"=== status === … [129 caractères tronqués]`
+
+  ```
+revue de documentation · 855 fiche(s) · 1228 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  état · dernier fait e972f793 · dernier état e972f793
+  ✅ aucun fait commité après le dernier état
+  T0 max : 4000 mots (budget 4 000)
+✅ porte coalescence verte : identité, somme, annulation, joint exact, consolidation
+=== status ===
+?? reports/listes-nuit-10k-hubs.json
+=== log ===
+51693212 JOURNAL — MAP-FOLD : LA CONSOLIDATION EST DIRECTION-AGNOSTIQUE (MÊME FRAME, MÊMES PRÉ-ACTIVATIONS 30/30) ; LE MODE EST UN WORKING SET (PULL SI S<D, PUSH SI D<S), LE FPGA RESTE BORNÉ PAR LES ÉVÉNEMENTS
+e972f793 ÉTAT — COMPTEURS (854 FICHES, 1 227 JSON)
+feecaa12 NUIT — LA LONGUEUR, 3 GRAINES : LE CREUX NE RATTRAPE PAS, L'ÉCART PASSE DE 0,2272 (3 000 PAS) À 0,2797 (6 000 PAS), SOIT +0,052 BPB À 7,8 σ ; LE DENSE EST À 1,8912 ± 0,0063, LE HUBS À 2,1709 ± 0,0176
+  ```
+
+### 🤖 Assistant
+
+⏵ Synthèse afférente : même consolidation, mode map-fold choisi par le working set
+
+**Oui — et l'exercice afférent le tranche : la consolidation ne dépend pas du sens ; ce qui dépend du sens, c'est le *mode d'exécution*.** Les deux frames portent les mêmes `NZ` événements, le fold afférent donne exactement les mêmes pré-activations, et seule la table de lignes change.
+
+## 1. Le frame afférent est le même
+
+| projection | S | D | frame efférent | frame afférent | écart | consolidé |
+|---|---:|---:|---:|---:|---:|---:|
+| `attn_q` | 888–896 | 896 | 1 571 852–1 591 504 o | 1 571 884–1 591 504 o | **0,0000 %** | 3 588–4 484 o |
+| `ffn_gate` | 895–896 | 4 864 | 8 619 240–8 638 744 o | 8 635 116–8 654 616 o | **+0,18 %** | 24 324 o |
+
+L'écart de `ffn_gate` est uniquement la table de lignes : `D − S = 3 968` en-têtes de 4 o. Le **fold** afférent `v_d = Σ_s a_s · q_sd` redonne les mêmes `v_d` et le même frame consolidé, **30/30 exactes**. La consolidation est un **group-by-sum** : commutative, direction-agnostique.
+
+## 2. Le mode, lui, est un choix de working set
+
+| | S | D | chaud côté pull | chaud côté push |
+|---|---:|---:|---:|---:|
+| `attn_q` | 896 | 896 | `S×2` = 1,79 Ko | `D×4` = 3,58 Ko |
+| `ffn_gate` | 896 | 4 864 | **1,79 Ko** | 19,46 Ko |
+| `ffn_down` (analyse) | 4 864 | 896 | 9,73 Ko | **3,58 Ko** |
+
+- **pull/afférent** : le vecteur d'activation `S` reste chaud, les lignes de poids streament ;
+- **push/efférent** : l'accumulateur `D` reste chaud, les listes d'activation streament.
+
+Règle : **pull si `S < D`, push si `D < S`**. Sur ce Xeon (L1 32 Ko, L2 256 Ko, L3 25 Mo), les deux ensembles tiennent en L1 pour le 0,5 B : le critère de cache ne tranche pas encore, et c'est le **croisement de densité ~22 %** qui décide (déjà mesuré : à 100 %, pull 0,171 ms contre push 0,801 ms sur `ffn_gate` ; à 10 %, push 0,078 contre pull 0,163). À 4k/14k, le critère de dimension mord : `ffn_gate` (accumulateur 57 Ko > L1) → pull, `ffn_down` → push.
+
+## 3. FPGA : plus régulier, pas plus rapide
+
+Le PE événementiel du projet fait **1 évt/cycle** à 112,5 MHz. Pour `ffn_gate` : 4,32 M événements = **38,4 ms**, contre **0,89 ms** pour streamer 8,63 Mo à 9,66 Go/s. Le goulot est le **nombre d'événements**, pas les octets — et le sens du map-fold ne change pas ce nombre.
+
+Ce qu'il change, c'est la **régularité** :
+
+- **afférent (CSR)** : lignes contiguës, `a_s` en BRAM (1,8–9,7 Ko), sortie séquentielle, **pas de scatter** → le bon contrat pour un flux continu de poids creux ;
+- **efférent (CSC)** : accumulateur `D×4` en BRAM, écritures dispersées, contrôle plus lourd.
+
+Le « poids creux en continu » ne paie que si les poids sont réellement creux : ici 99,2 % sont non nuls, et l'élagage qui créerait la sparsité est **avec perte**, hors de l'opération sans perte. Le gain FPGA viendra des **événements en moins** (élagage, sortie précoce), pas du sens de lecture.
+
+## Livrables
+
+- Fiche : [`reports/rapport-map-fold-afferent.md`](reports/rapport-map-fold-afferent.md)
+- Données : [`reports/consolidation-efferente.json`](reports/consolidation-efferente.json) (champs `afferent`, `ws_a`, `ws_acc`, `ws_poids`) ; outil [`tools/consolidation_efferente.py`](tools/consolidation_efferente.py) étendu.
+- La fiche est dans l'arbre de `e972f793` (un `git add` concurrent l'a emportée sous le titre « ÉTAT — compteurs 854/1227 » ; le contenu est juste, le titre est en retard d'un fichier) ; le journal `51693212` la raconte.
+
+## Limites
+
+Pas de noyau re-timé : les chiffres CPU sont des **tailles d'ensembles chauds**, pas des temps ; le cas `ffn_down` est analytique (l'activation 4 864 n'est pas dans la trace) ; le FPGA est un **modèle de coût** (Stratix V, 1 évt/cycle), pas une synthèse. Le 0,5 B tient en L1 : le critère de cache est une projection pour les modèles plus larges, pas une mesure sur celui-ci.
+
+**En une phrase** : la consolidation est un transform de **transport** (÷886 adresses, ÷355 octets, direction-agnostique) ; le **map-fold** est le mode d'exécution, et il se choisit par projection — `pull` quand `S < D`, `push` quand `D < S`, le FPGA préférant le CSR afférent pour sa régularité, tout en restant borné par les événements.
+

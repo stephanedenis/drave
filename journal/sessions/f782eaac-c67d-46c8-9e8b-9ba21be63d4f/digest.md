@@ -12585,3 +12585,61 @@ mar 24 nov 2026 22:25:44 EST
   ```
 
 - **bash** `{"command": "sleep 900; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -E \"DEBUT|FIN\" work/listes/nuit-24-11.log | tail -2; ls reports/listes-nuit-*.json | wc -l", "description": "Relever les 10 000 pas", "timeoutMs": 960000}`
+
+  ```
+[still running after 600000ms; moved to background job bash-659]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-659", "timeout_ms": 400000, "wait": true}`
+
+  ```
+mar 24 nov 2026 22:40:58 EST
+[24/11 22:36:09] FIN   listes-nuit-10k-libre
+[24/11 22:36:09] DEBUT listes-nuit-10k-34m-libre (libre lr=5e-4 384×6×8×512 pas=10000 gr=1) GPU 0
+12
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python -c \"\nimport json\nfor f in ('reports/listes-nuit-10k-libre.json','reports/listes-nuit-10k-hubs.json'):\n    try:\n        d=json.load(open(f)); print(f.split('/')[-1], [(r['graine'], round(r['bpb'],4)) for r in … [171 caractères tronqués]`
+
+  ```
+listes-nuit-10k-libre.json [(1, 1.7931)]
+listes-nuit-10k-hubs.json [(1, 2.0609)]
+[24/11 22:22:32] FIN   listes-nuit-10k-hubs
+[24/11 22:36:09] FIN   listes-nuit-10k-libre
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, json\np=pathlib.Path(\"reports/rapport-campagne-w2048.md\"); s=p.read_text()\ns=s.replace(\"\"\"**Le creux ne rattrape pas : l'écart s'élargit de 0,052 bpb** (7,8 σ), et les deux barres\nd'erreur so … [2670 caractères tronqués]`
+
+  ```
+ok
+ok
+  T0 max : 4000 mots (budget 4 000)
+     git add docs/pilotage/en-cours.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"10 % coûtent\" docs/pilotage/en-cours.md | head -2", "description": "Voir la ligne exacte"}`
+
+  ```
+(no output)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"hubs\\|Listes\" docs/pilotage/en-cours.md | head -4", "description": "Voir la puce listes actuelle"}`
+
+  ```
+31:### Session `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` — Listes, l'adressage des poids *(actif)*
+34:- **Rôle** : **Listes** — quel code d'adresses pour un poids, après A5/A6. **Plan** : A5 et N.
+54:- **A5/A6** : ternaire **plancher** ; hubs, **aucun groupe partagé**. **Listes** : **`liste-h`** (×4,81) ; préfixe **−42/−39/−36 %** ; le masque **amortit** le pas (**bascule ~5,5e-4** ; à 1e-3 le masqué gagne **−1,25** (11 M) et **−1,91** (34 M, dense **divergent**) ; à 5e-4 **+0,01/+0,09**) ; **GPU ×1,3-2,1**, bus ÷2,67 — [natif](../../reports/rapport-natif-listes-12m.md), [moteur](../../reports/rapport-drvm-listes.md). **Inkling 2 Mini** : veille, 3 expériences — [fiche](../../reports/rapport-inkling-2-mini.md).
+87:**Listes** : clos sur la qualité.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"à 5e-4 **+0,01/+0,09**) ; **GPU ×1,3-2,1**, bus ÷2,67\",\"à 5e-4 **+0,01/+0,09**) ; écart de longueur **+0,27** (3k→10k) … [283 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 4006 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"écart de longueur **+0,27** (3k→10k)\",\"longueur **+0,27**\")\ns=s.replace(\"**Inkling 2 Mini** : veille, 3 expériences … [727 caractères tronqués]`

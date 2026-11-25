@@ -9,10 +9,10 @@
 | Début | 2026-11-24 20:10 |
 | Durée | 2.3 h |
 | Tours | 4 |
-| Messages | 186 |
-| Appels d'outils | 210 |
+| Messages | 188 |
+| Appels d'outils | 211 |
 | Fichiers touchés | 12 |
-| Commandes | 150 |
+| Commandes | 151 |
 | Sous-agents | 0 |
 | Commits | 6 |
 | Compactages de contexte | 0 |
@@ -193,7 +193,7 @@ Si le **destinataire possède les poids**, le frame d'activation (2,7 ko) reste 
 
 ### Tour 4 — en effet. Drave est basé sur les listes d'activations. ici, on ajoute des listes intermédiaires qui sont des produits de … [288 caractères tronqués]
 
-*27 appels d'outils.* Actions notables :
+*28 appels d'outils.* Actions notables :
 
 - bash — Read existing push/pull crossover report
 - bash — Read CPU cache sizes
@@ -209,11 +209,45 @@ Si le **destinataire possède les poids**, le frame d'activation (2,7 ko) reste 
 - bash — Sync JSON counter and recheck
 - bash — Run fast gates before map-fold commit
 - bash — Stage map-fold result files
-- … et 11 autres
+- … et 12 autres
 
 **Synthèse produite :**
 
-⏵ Le résultat map-fold est dans l'arbre ; je le consigne au journal (le commit concurrent a balayé la fiche)
+⏵ Synthèse afférente : même consolidation, mode map-fold choisi par le working set
+
+**Oui — et l'exercice afférent le tranche : la consolidation ne dépend pas du sens ; ce qui dépend du sens, c'est le *mode d'exécution*.** Les deux frames portent les mêmes `NZ` événements, le fold afférent donne exactement les mêmes pré-activations, et seule la table de lignes change.
+
+\## 1. Le frame afférent est le même
+
+| projection | S | D | frame efférent | frame afférent | écart | consolidé |
+|---|---:|---:|---:|---:|---:|---:|
+| `attn_q` | 888–896 | 896 | 1 571 852–1 591 504 o | 1 571 884–1 591 504 o | **0,0000 %** | 3 588–4 484 o |
+| `ffn_gate` | 895–896 | 4 864 | 8 619 240–8 638 744 o | 8 635 116–8 654 616 o | **+0,18 %** | 24 324 o |
+
+L'écart de `ffn_gate` est uniquement la table de lignes : `D − S = 3 968` en-têtes de 4 o. Le **fold** afférent `v_d = Σ_s a_s · q_sd` redonne les mêmes `v_d` et le même frame consolidé, **30/30 exactes**. La consolidation est un **group-by-sum** : commutative, direction-agnostique.
+
+\## 2. Le mode, lui, est un choix de working set
+
+| | S | D | chaud côté pull | chaud côté push |
+|---|---:|---:|---:|---:|
+| `attn_q` | 896 | 896 | `S×2` = 1,79 Ko | `D×4` = 3,58 Ko |
+| `ffn_gate` | 896 | 4 864 | **1,79 Ko** | 19,46 Ko |
+| `ffn_down` (analyse) | 4 864 | 896 | 9,73 Ko | **3,58 Ko** |
+
+- **pull/afférent** : le vecteur d'activation `S` reste chaud, les lignes de poids streament ;
+- **push/efférent** : l'accumulateur `D` reste chaud, les listes d'activation streament.
+
+Règle : **pull si `S < D`, push si `D < S`**. Sur ce Xeon (L1 32 Ko, L2 256 Ko, L3 25 Mo), les deux ensembles tiennent en L1 pour le 0,5 B : le critère de cache ne tranche pas encore, et c'est le **croisement de densité ~22 %** qui décide (déjà mesuré : à 100 %, pull 0,171 ms contre push 0,801 ms sur `ffn_gate` ; à 10 %, push 0,078 contre pull 0,163). À 4k/14k, le critère de dimension mord : `ffn_gate` (accumulateur 57 Ko > L1) → pull, `ffn_down` → push.
+
+\## 3. FPGA : plus régulier, pas plus rapide
+
+Le PE événementiel du projet fait **1 évt/cycle** à 112,5 MHz. Pour `ffn_gate` : 4,32 M événements = **38,4 ms**, contre **0,89 ms** pour streamer 8,63 Mo à 9,66 Go/s. Le goulot est le **nombre d'événements**, pas les octets — et le sens du map-fold ne change pas ce nombre.
+
+Ce qu'il change, c'est la **régularité** :
+
+- **afférent (CSR)** : lignes contiguës, `a_s` en BRAM (1,8–9,7 Ko), sortie séquentielle, **pas de scatter** → le bon contrat pour un flux continu de poids creux ;
+- 
+… [1669 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -276,7 +310,7 @@ Si le **destinataire possède les poids**, le frame d'activation (2,7 ko) reste 
 - **T1** Check trace value range and activation levels
 - **T1** Read activation levels function
 - **T1** Trace PPL activation level defaults
-- … et 110 autres
+- … et 111 autres
 
 ## 4. Mesures et résultats marquants
 

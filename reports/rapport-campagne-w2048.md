@@ -188,6 +188,17 @@ La nuit a refait le point « plus de pas » à **6 000 pas**, 3 graines, même d
 d'erreur sont petites (0,006 et 0,018). C'est la réponse, avec barres, à la question du § 2 quater :
 la parcimonie n'est pas un retard de convergence qu'on rattrape en entraînant plus longtemps.
 
+**Et à 10 000 pas, l'écart se stabilise** (1 graine) :
+
+| pas | dense | `hubs` 10 % | écart |
+|---|---:|---:|---:|
+| 3 000 | 2,1137 | 2,3409 | +0,2272 |
+| 6 000 (3 graines) | 1,8912 | 2,1709 | +0,2797 |
+| **10 000** | **1,7931** | **2,0609** | **+0,2678** |
+
+Les deux continuent de descendre, **avec un décalage constant d'environ +0,27 bpb** : ce n'est ni
+un retard qu'on rattrape, ni une divergence — c'est un **coût fixe** de la parcimonie.
+
 ## 5 ter. Le miroir au pas optimal : la sortie confirme l'entrée
 
 Règle 6 : la mesure d'entrée (bpb) se double d'une mesure de **sortie**. Au meilleur pas (5e-4),
