@@ -12760,3 +12760,21 @@ create mode 100644 reports/listes-nuit-10k-34m-libre.json
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\nold=[l for l in s.splitlines() if l.startswith(\"- **A5/A6**\")][0]\nnew=\"- **A5/A6** : ternaire **plancher** ; hubs, **aucun gro … [773 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 3988 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+[still running after 60000ms; moved to background job bash-672]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-672", "timeout_ms": 120000, "wait": true}`
+
+  ```
+15 files changed, 45 insertions(+), 25 deletions(-)
+mar 24 nov 2026 23:50:04 EST
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"journal/2026-11-24/README.md\"); s=p.read_text()\nnote = \"\"\"### La nuit du 24 au 25 : le pas tranche, à 3 graines et aux deux tailles (19 h 30 → 23 h 35)\n\n**Phase A — 11,3 M, 3 … [2148 caractères tronqués]`

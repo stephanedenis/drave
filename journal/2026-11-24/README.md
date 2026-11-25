@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**51 commits** · **6 session(s)** · **8 thème(s)**
+**52 commits** · **6 session(s)** · **8 thème(s)**
 
 ## Thèmes du jour
 
@@ -17,7 +17,7 @@
 | memoire | 6 | [memoire.md](memoire.md) |
 | mesures | 8 | [mesures.md](mesures.md) |
 | modele | 8 | [modele.md](modele.md) |
-| moteur | 3 | [moteur.md](moteur.md) |
+| moteur | 4 | [moteur.md](moteur.md) |
 | portes | 3 | [portes.md](portes.md) |
 
 ## Sessions DSH
@@ -86,10 +86,32 @@
 | 22:43 | `9e28126e` | NUIT — LA LONGUEUR SE STABILISE : L'ÉCART DENSE/CREUX PASSE DE 0,227 (3 000) À 0,280 (6 000, 3 GRAINES) PUIS 0,268 (10 000) — UN COÛT FIXE D'ENVIRON +0,27 BPB, NI RETARD NI DIVERGENCE |
 | 22:47 | `cc923a68` | ROADMAP — LES LISTES : LE SIGNE SUIT LE PAS, L'ÉCART EST UN COÛT FIXE (+0,27), LE FORMAT VIT PAR LE BUS ; LA LIGNE A PASSE AU 24-25/11 |
 | 23:43 | `9cf0f7ff` | NUIT PHASE E — LE COÛT DE LA PARCIMONIE DÉCROÎT AVEC LA TAILLE : À 10 000 PAS, LE 34,3 M PAIE +0,118 BPB QUAND LE 11,3 M PAIE +0,268 ; LE « COÛT FIXE » EST FIXE À 11,3 M, PAS EN GÉNÉRAL — À L'INVERSE DE L'INSTABILITÉ DU PAS |
+| 23:47 | `3cc8238a` | ÉTAT — LA PUCE LISTES SE COMPACTE (3 995 MOTS) |
 
 ## Le récit de la journée (écrit à la main)
 
 <!-- notes -->
+### La nuit du 24 au 25 : le pas tranche, à 3 graines et aux deux tailles (19 h 30 → 23 h 35)
+
+**Phase A — 11,3 M, 3 graines** : à `lr` 1e-3 le masqué gagne **−1,25 bpb** (25 écarts-types),
+à 5e-4 le dense reprend **+0,008** (égalité). **Phase B — 34,3 M, 3 graines** : à 1e-3 le dense
+**diverge** (4,21 bpb, +2,09 par rapport à son propre optimum) quand le masqué tient (2,31) ; à
+5e-4 le dense gagne **+0,093**. L'écart du masqué **grandit avec la taille au pas instable**
+(−1,25 → −1,91) et **reste petit au pas juste** : c'est la signature d'un **problème de
+stabilité**, dont l'ampleur croît avec le modèle.
+
+**La longueur** : à 11,3 M, l'écart passe de 0,227 (3 000 pas) à 0,280 (6 000, 3 graines) puis
+0,268 (10 000) — un **coût stable**, pas un retard qu'on rattrape. **Mais il dépend de la taille** :
+à 10 000 pas, le **34,3 M paie +0,118** quand le 11,3 M paie +0,268 — le coût de la parcimonie
+**décroît avec la taille**, à l'inverse de l'instabilité du pas.
+
+**Le miroir au pas juste** : le dense gagne aussi à la sortie (0,951 contre 0,868 de mots valides).
+
+**La bascule, à la bisection** : entre 5e-4 (+0,035) et 6e-4 (−0,327) à 2,76 M — le seuil est
+**~5,5e-4**, pas 7e-4.
+
+Fiche : [campagne](../../reports/rapport-campagne-w2048.md).
+
 ### A2.6 clos, A6.2 mesuré — et corrigé (15 h → 17 h)
 
 **A2.6 est clos.** Les experts en **clusters** sont comptés (le scan cherchait le nom exact, le

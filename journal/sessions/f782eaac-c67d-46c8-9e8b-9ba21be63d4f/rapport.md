@@ -9,12 +9,12 @@
 | Début | 2026-11-24 07:39 |
 | Durée | 16.2 h |
 | Tours | 13 |
-| Messages | 836 |
-| Appels d'outils | 826 |
+| Messages | 839 |
+| Appels d'outils | 828 |
 | Fichiers touchés | 25 |
-| Commandes | 672 |
+| Commandes | 673 |
 | Sous-agents | 0 |
-| Commits | 84 |
+| Commits | 85 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -697,7 +697,7 @@ la passe du matin et la clôture avant 8 h.
 
 ### Tour 13 — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résiden … [1161 caractères tronqués]
 
-*34 appels d'outils.* Actions notables :
+*36 appels d'outils.* Actions notables :
 
 - bash — État de la nuit au round 3
 - bash — Fichiers de nuit et table
@@ -713,7 +713,7 @@ la passe du matin et la clôture avant 8 h.
 - bash — Écrire et committer la longueur 10k
 - bash — Voir la ligne exacte
 - bash — Voir la puce listes actuelle
-- … et 9 autres
+- … et 10 autres
 
 **Synthèse produite :**
 
@@ -793,7 +793,7 @@ la passe du matin et la clôture avant 8 h.
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 632 autres
+- … et 633 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1025,4 +1025,5 @@ la passe du matin et la clôture avant 8 h.
 - ROADMAP — LES LISTES : LE SIGNE SUIT LE PAS, L'ÉCART EST UN COÛT FIXE (+0,27), LE FORMAT VIT PAR LE BUS ; LA LIGNE A PASSE AU 24-25/11" 2>&1 | tail -1
 - NUIT PHASE E — LE COÛT DE LA PARCIMONIE DÉCROÎT AVEC LA TAILLE : À 10 000 PAS, LE 34,3 M PAIE +0,118 BPB QUAND LE 11,3 M PAIE +0,268 ; LE « COÛT FIXE » EST FIXE
 - ÉTAT — LA PUCE LISTES SE COMPACTE (3 995 MOTS)" 2>&1 | tail -1; date
+- JOURNAL — LA NUIT DU 24-25 : LE PAS TRANCHE À 3 GRAINES ET AUX DEUX TAILLES (À 1e-3 LE DENSE DIVERGE À 34 M, +2,09), LA LONGUEUR STABILISE (+0,27 À 11 M, +0,12 
 
