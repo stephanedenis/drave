@@ -4,19 +4,27 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (1)
+## Commits du jour (2)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 00:05 | `292d26dd` | A6.2 — LE BALAYAGE DES COUCHES FERME LA DÉMONSTRATION : LES OCTETS LUS SONT LINÉAIRES EN N (257 MIO PAR COUCHE + 1 480 MIO DE BASE), DONC LE COÛT SUIT LES COUCHES CHARGÉES, PAS LES JETONS | `en-cours.md`, `README.md`, `README.md` (+5) |
+| 01:32 | `dd66d25f` | NUIT — LES 10 000 PAS À 3 GRAINES : DENSE 1,7901 ± 0,0062 CONTRE HUBS 2,0682 ± 0,0114, ÉCART +0,2781 (21 σ) — STABLE DEPUIS 6 000 PAS ; ET LE COÛT DÉCROÎT AVEC LA TAILLE (0,278 → 0,118, −58 %) | `en-cours.md`, `README.md`, `mesures.md` (+9) |
+
+## Chiffres du jour
+
+`−58 %` · `1,7901` · `0,0062` · `2,0682` · `0,0114` · `0,2781` · `0,278` · `0,118`
+
+*Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
 ## Sessions actives ce jour
 
-- `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` — Optimisation Drave natif par adressage Huffman (début 2026-11-24 07:39, 17.9 h) → [rapport](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) · [digest](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md)
+- `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` — Optimisation Drave natif par adressage Huffman (début 2026-11-24 07:39, 19.1 h) → [rapport](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) · [digest](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md)
 
 ## Mesures et rapports touchés
 
 - [reports/rapport-a6.2-residence.md](../../reports/rapport-a6.2-residence.md)
+- [reports/rapport-campagne-w2048.md](../../reports/rapport-campagne-w2048.md)
 
 <!-- notes -->
 

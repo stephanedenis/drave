@@ -195,9 +195,13 @@ la parcimonie n'est pas un retard de convergence qu'on rattrape en entraînant p
 | 3 000 | 2,1137 | 2,3409 | +0,2272 |
 | 6 000 (3 graines) | 1,8912 | 2,1709 | +0,2797 |
 | **10 000 (3 graines)** | **1,7901 ± 0,0062** | **2,0682 ± 0,0114** | **+0,2781** |
+| **20 000** | **1,7053** | **1,9152** | **+0,2099** |
 
-Les deux continuent de descendre, **avec un décalage de +0,278 bpb à 11,3 M** (21 σ) : ce n'est ni
-un retard qu'on rattrape, ni une divergence — c'est un **coût stable** de la parcimonie.
+Les deux continuent de descendre, **avec un décalage de +0,278 bpb à 11,3 M** (21 σ) **de 6 000 à
+10 000 pas**. **Mais à 20 000 pas, l'écart se referme à +0,210** (1 graine) : le creux **rattrape
+lentement** — la courbe de l'écart monte (0,227 → 0,280), plafonne (0,278) puis **redescend**
+(0,210). Ce n'est donc ni un coût fixe, ni un retard permanent : un **retard long**, qui se paie
+d'abord (×1,2 au pic) puis se résorbe.
 
 **Mais le coût dépend de la TAILLE, et il décroît** (34,3 M, 10 000 pas, 1 graine) :
 

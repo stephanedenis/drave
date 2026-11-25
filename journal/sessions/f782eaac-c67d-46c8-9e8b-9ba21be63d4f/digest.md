@@ -13043,3 +13043,117 @@ mer 25 nov 2026 01:31:23 EST
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, json\np=pathlib.Path(\"reports/rapport-campagne-w2048.md\"); s=p.read_text()\ns=s.replace(\"| **10 000** | **1,7931** | **2,0609** | **+0,2678** |\",\n            \"| **10 000 (3 graines)** | **1,79 … [2148 caractères tronqués]`
+
+  ```
+ok
+ok
+     · compteurs : en-cours.md dit 854 fichiers, le disque en a 855
+[still running after 60000ms; moved to background job bash-686]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-686", "timeout_ms": 120000, "wait": true}`
+
+  ```
+create mode 100644 reports/listes-10k-libre-g123.json
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && setsid nohup bash -c '\nexport CUDA_VISIBLE_DEVICES=0\n~/gpu-env/bin/python tools/bench_listes.py --variantes libre --densites 0.10 --graines 1 \\\n  --pas 20000 --seq 256 --lot 32 --lr 5e-4 --dim 224 --blocs 6 --experts 8 --expert-h … [797 caractères tronqués]`
+
+  ```
+0, 100 %
+1, 98 %
+mer 25 nov 2026 01:36:13 EST
+  ```
+
+- **bash** `{"command": "sleep 3300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; ls reports/listes-20k-*.json 2>/dev/null; ~/gpu-env/bin/python -c \"\nimport json\nfor f in ('reports/listes-20k-libre.json','reports/listes-20k-hubs.json'):\n    try: print(f.split('/')[-1], [(r['graine'],round(r[' … [163 caractères tronqués]`
+
+  ```
+[still running after 600000ms; moved to background job bash-688]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-688", "timeout_ms": 1800000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **job_output** `{"job_id": "bash-688", "timeout_ms": 1200000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; ls reports/listes-20k-*.json 2>/dev/null; pgrep -fc bench_listes", "description": "État des 20k"}`
+
+  ```
+mer 25 nov 2026 02:07:05 EST
+5
+  ```
+
+- **bash** `{"command": "sleep 1500; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; ls reports/listes-20k-*.json 2>/dev/null; ~/gpu-env/bin/python -c \"\nimport json\nfor f in ('reports/listes-20k-libre.json','reports/listes-20k-hubs.json'):\n    try: print(f.split('/')[-1], [(r['graine'],round(r[' … [160 caractères tronqués]`
+
+  ```
+[still running after 600000ms; moved to background job bash-690]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-690", "timeout_ms": 900000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; ls reports/listes-20k-*.json 2>/dev/null; pgrep -fc bench_listes || echo \"aucun\"", "description": "État des 20k (3)"}`
+
+  ```
+mer 25 nov 2026 02:27:47 EST
+reports/listes-20k-hubs.json
+4
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python -c \"\nimport json; d=json.load(open('reports/listes-20k-hubs.json')); print('hubs 20k:', [(r['graine'],round(r['bpb'],4)) for r in d['runs']])\"; sleep 700; date; ls reports/listes-20k-libre.json 2>/dev/null", " … [66 caractères tronqués]`
+
+  ```
+hubs 20k: [(1, 1.9152)]
+[still running after 600000ms; moved to background job bash-692]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 👤 Utilisateur
+
+background job bash-688 (bash: sleep 3300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; ls reports/listes-20k-*.json 2>/dev/null; ~/gpu-env/bin/python -c "
+import json
+for f in ('reports/listes-20k-libre.json','reports/listes-20k-hubs.json'):
+    try: print(f.split('/')[-1], [(r['graine'],round(r['bpb'],4)) for r in json.load(open(f))['runs']])
+    except FileNotFoundError: print(f,'absent')") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 👤 Utilisateur
+
+background job bash-690 (bash: sleep 1500; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; ls reports/listes-20k-*.json 2>/dev/null; ~/gpu-env/bin/python -c "
+import json
+for f in ('reports/listes-20k-libre.json','reports/listes-20k-hubs.json'):
+    try: print(f.split('/')[-1], [(r['graine'],round(r['bpb'],4)) for r in json.load(open(f))['runs']])
+    except FileNotFoundError: print(f,'absent')") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **job_output** `{"job_id": "bash-692", "timeout_ms": 700000, "wait": true}`
+
+  ```
+mer 25 nov 2026 02:39:44 EST
+reports/listes-20k-libre.json
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python -c \"\nimport json\nd=json.load(open('reports/listes-20k-libre.json')); print('dense 20k:', [(r['graine'],round(r['bpb'],4)) for r in d['runs']])\"; date", "description": "Dense 20k"}`
+
+  ```
+dense 20k: [(1, 1.7053)]
+mer 25 nov 2026 02:39:56 EST
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, json\np=pathlib.Path(\"reports/rapport-campagne-w2048.md\"); s=p.read_text()\ns=s.replace(\"| **10 000 (3 graines)** | **1,7901 ± 0,0062** | **2,0682 ± 0,0114** | **+0,2781** |\",\n\"\"\"| **10 000  … [2117 caractères tronqués]`
