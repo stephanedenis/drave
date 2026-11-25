@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (7)
+## Commits du jour (8)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -15,10 +15,11 @@
 | 18:49 | `3daef52c` | MIROIR AU PAS JUSTE — LE DENSE GAGNE À L'ENTRÉE (3,1280 CONTRE 3,1630) ET À LA SORTIE (0,951 CONTRE 0,868 DE MOTS VALIDES) : LE GAIN DU MASQUE À lr ÉLEVÉ ÉTAIT UN ARTEFACT DE STABILITÉ, LE MIROIR NE LE SAUVE PAS ; LA NUIT SAUVE SES POINTS DE CONTRÔLE | `en-cours.md`, `README.md`, `distribue.md` (+17) |
 | 21:52 | `36844f0c` | NUIT PHASE B — À 34,3 M, lr 1e-3 FAIT DIVERGER LE DENSE (4,21 CONTRE 2,13 À SON OPTIMUM, +2,09) QUAND LE MASQUÉ TIENT (2,31) : L'ÉCART DU MASQUE GRANDIT AVEC LA TAILLE AU PAS INSTABLE (−1,25 → −1,91) ET RESTE PETIT AU PAS JUSTE — SIGNATURE D'UN PROBLÈME DE STABILITÉ | `en-cours.md`, `README.md`, `attention.md` (+20) |
 | 22:19 | `feecaa12` | NUIT — LA LONGUEUR, 3 GRAINES : LE CREUX NE RATTRAPE PAS, L'ÉCART PASSE DE 0,2272 (3 000 PAS) À 0,2797 (6 000 PAS), SOIT +0,052 BPB À 7,8 σ ; LE DENSE EST À 1,8912 ± 0,0063, LE HUBS À 2,1709 ± 0,0176 | `en-cours.md`, `README.md`, `attention.md` (+17) |
+| 22:43 | `9e28126e` | NUIT — LA LONGUEUR SE STABILISE : L'ÉCART DENSE/CREUX PASSE DE 0,227 (3 000) À 0,280 (6 000, 3 GRAINES) PUIS 0,268 (10 000) — UN COÛT FIXE D'ENVIRON +0,27 BPB, NI RETARD NI DIVERGENCE | `en-cours.md`, `README.md`, `attention.md` (+17) |
 
 ## Chiffres du jour
 
-`0,2272` · `0,2797` · `0,052` · `1,8912` · `0,0063` · `2,1709` · `0,0176` · `3,1280` · `3,1630` · `0,951` · `0,868` · `0,035`
+`0,227` · `0,280` · `0,268` · `0,2272` · `0,2797` · `0,052` · `1,8912` · `0,0063` · `2,1709` · `0,0176` · `3,1280` · `3,1630`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
@@ -29,7 +30,7 @@
 - `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Clôturer les sessions du workspace (début 2026-11-22 09:31, 47.5 h) → [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md)
 - `b241c85d-2496-429c-b70e-fb63308fca7c` — Tu es le sous-agent « (début 2026-11-24 08:25, 0.3 h) → [rapport](../sessions/b241c85d-2496-429c-b70e-fb63308fca7c/rapport.md) · [digest](../sessions/b241c85d-2496-429c-b70e-fb63308fca7c/digest.md)
 - `f0a900f6-8039-4d1e-b9c5-c2526111472c` — Optimisation flux événements par coalescence (début 2026-11-24 20:10, 2.3 h) → [rapport](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/rapport.md) · [digest](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/digest.md)
-- `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` — Optimisation Drave natif par adressage Huffman (début 2026-11-24 07:39, 15.1 h) → [rapport](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) · [digest](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md)
+- `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` — Optimisation Drave natif par adressage Huffman (début 2026-11-24 07:39, 15.2 h) → [rapport](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) · [digest](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md)
 
 ## Mesures et rapports touchés
 

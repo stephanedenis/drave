@@ -7,14 +7,14 @@
 | Identifiant | `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 07:39 |
-| Durée | 15.1 h |
+| Durée | 15.2 h |
 | Tours | 13 |
-| Messages | 822 |
-| Appels d'outils | 812 |
+| Messages | 824 |
+| Appels d'outils | 814 |
 | Fichiers touchés | 25 |
-| Commandes | 665 |
+| Commandes | 666 |
 | Sous-agents | 0 |
-| Commits | 81 |
+| Commits | 82 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -697,7 +697,7 @@ la passe du matin et la clôture avant 8 h.
 
 ### Tour 13 — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résiden … [1161 caractères tronqués]
 
-*20 appels d'outils.* Actions notables :
+*22 appels d'outils.* Actions notables :
 
 - bash — État de la nuit au round 3
 - bash — Fichiers de nuit et table
@@ -713,7 +713,7 @@ la passe du matin et la clôture avant 8 h.
 - bash — Écrire et committer la longueur 10k
 - bash — Voir la ligne exacte
 - bash — Voir la puce listes actuelle
-- … et 2 autres
+- … et 3 autres
 
 **Synthèse produite :**
 
@@ -793,7 +793,7 @@ la passe du matin et la clôture avant 8 h.
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 625 autres
+- … et 626 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1022,4 +1022,5 @@ la passe du matin et la clôture avant 8 h.
 - ÉTAT — COMPTEURS (854 FICHES, 1 227 JSON)" 2>&1 | tail -1; date; tail -1 work/listes/nuit-24-11.log
 - NUIT — LA LONGUEUR SE STABILISE : L'ÉCART DENSE/CREUX PASSE DE 0,227 (3 000) À 0,280 (6 000, 3 GRAINES) PUIS 0,268 (10 000) — UN COÛT FIXE D'ENVIRON +0,27 BPB, 
 - NUIT — LA LONGUEUR SE STABILISE : L'ÉCART DENSE/CREUX PASSE DE 0,227 (3 000) À 0,280 (6 000, 3 GRAINES) PUIS 0,268 (10 000) — UN COÛT FIXE D'ENVIRON +0,27 BPB, 
+- ROADMAP — LES LISTES : LE SIGNE SUIT LE PAS, L'ÉCART EST UN COÛT FIXE (+0,27), LE FORMAT VIT PAR LE BUS ; LA LIGNE A PASSE AU 24-25/11" 2>&1 | tail -1
 
