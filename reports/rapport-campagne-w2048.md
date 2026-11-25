@@ -150,6 +150,30 @@ La campagne de nuit refait la comparaison à **11,3 M** (d_model 224, 6 blocs, 8
 l'écart-type du dense), à 5e-4 le dense reprend de 0,0085 (moins d'un écart-type — statistiquement
 à égalité). La bifurcation du § 5 bis se retrouve donc **à 11,3 M**, pas seulement à 2,76 M.
 
+## 5 quinquies. La nuit, phase B : 34,3 M — à `lr` 1e-3 le dense DIVERGE (4,21), le masqué tient (2,31)
+
+Même dispositif, **34,3 M** (d_model 384, 6 blocs, 8 experts × 512), 3 graines :
+
+| pas | dense | masqué 10 % | écart |
+|---|---:|---:|---:|
+| **1e-3** | **4,2149 ± 0,0325** | **2,3071 ± 0,0086** | **−1,9078** |
+| **5e-4** | **2,1269 ± 0,0327** | 2,2201 ± 0,0270 | **+0,0933** |
+
+**Le dense à 1e-3 n'est pas « moins bon » : il a divergé** — 4,21 bpb, soit **+2,09** par rapport à
+son propre optimum (2,13 à 5e-4), avec un écart-type minuscule (0,03) : ce n'est pas du bruit, c'est
+un effondrement reproductible. Le masqué, lui, reste à **2,31** au même pas.
+
+**Les deux tailles, trois graines, deux pas** :
+
+| taille | 1e-3 | 5e-4 |
+|---|---:|---:|
+| 11,3 M | −1,250 | +0,009 |
+| **34,3 M** | **−1,908** | **+0,093** |
+
+L'écart du masqué **grandit avec la taille** au pas instable (−1,25 → −1,91) et **reste petit** au
+pas juste (+0,009 → +0,093) : c'est exactement la signature d'un **problème de stabilité**, dont
+l'ampleur croît avec le modèle — pas d'un avantage de représentation.
+
 ## 5 ter. Le miroir au pas optimal : la sortie confirme l'entrée
 
 Règle 6 : la mesure d'entrée (bpb) se double d'une mesure de **sortie**. Au meilleur pas (5e-4),

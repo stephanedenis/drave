@@ -2846,3 +2846,231 @@ journal/2026-11-24/distribue.md:20:| 20:46 | `ca135a6e` | COALESCENCE — L'ADDI
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add journal/2026-11-24/README.md journal/2026-11-24/distribue.md journal/THEMES.md && git commit -m \"JOURNAL — LE 24/11 : LA COALESCENCE TRANCHE (JOINT ÷2 SANS PERTE, ADRESSES ×5,73), ET LA NOTE HUMAINE RESTE DANS MOTEUR\" 2>&1  … [56 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-106]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-106", "timeout_ms": 240000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 5583fbe0] JOURNAL — LE 24/11 : LA COALESCENCE TRANCHE (JOINT ÷2 SANS PERTE, ADRESSES ×5,73), ET LA NOTE HUMAINE RESTE DANS MOTEUR
+ 14 files changed, 116 insertions(+), 24 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale : revues, porte, état et arbre de travail
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/verifie_en_cours.py 2>&1 | tail -2; python3 tools/verifie_journal.py 2>&1 | tail -2; python3 tools/verifie_etat_a_jour.py 2>&1 | tail -2; bash tools/porte-coalescence … [85 caractères tronqués]`
+
+  ```
+revue de documentation · 853 fiche(s) · 1220 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  en-cours · 1596 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  journal · 56 jour(s) · 251 session(s) · 3128 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  état · dernier fait ca135a6e · dernier état ca135a6e
+  ✅ aucun fait commité après le dernier état
+✅ porte coalescence verte : identité, somme, annulation, joint exact
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short; echo \"=== log ===\"; git log --oneline -3; echo \"=== fiche ===\"; ls -l reports/rapport-coalescence-flux.md reports/coalescence-*.json tools/coalescence_*.py tools/porte-coalescence.sh", "description": "Check wo … [29 caractères tronqués]`
+
+  ```
+?? reports/listes-nuit-34m-libre-5e4.json
+?? reports/listes-nuit-34m-uniforme-5e4.json
+=== log ===
+5583fbe0 JOURNAL — LE 24/11 : LA COALESCENCE TRANCHE (JOINT ÷2 SANS PERTE, ADRESSES ×5,73), ET LA NOTE HUMAINE RESTE DANS MOTEUR
+ca135a6e COALESCENCE — L'ADDITION AVANT SORTIE NE PAIE QUE SI LES ADRESSES SONT LES MÊMES : LE JOINT EXACT DIVISE LE FLUX PAR 2 SANS PERTE (PPL 27,5080 CONTRE 27,5087), LES ADRESSES VOISINES COÛTENT ×5,73 À ÷2 (ET SANS ADDITION FAIT MIEUX : ×2,64)
+4bfc6bd8 ÉTAT — 3 997 MOTS
+=== fiche ===
+-rw-r--r--. 1 stephane stephane  4416 24 nov 20:37 reports/coalescence-adresses.json
+-rw-r--r--. 1 stephane stephane   780 24 nov 20:34 reports/coalescence-join.json
+-rw-r--r--. 1 stephane stephane  1383 24 nov 20:37 reports/coalescence-join-seuils.json
+-rw-------. 1 stephane stephane 10988 24 nov 20:45 reports/rapport-coalescence-flux.md
+-rw-------. 1 stephane stephane 14856 24 nov 20:45 tools/coalescence_flux.py
+-rw-------. 1 stephane stephane 13935 24 nov 20:43 tools/coalescence_join.py
+-rwx--x--x. 1 stephane stephane  1176 24 nov 20:43 tools/porte-coalescence.sh
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-coalescence-flux.md", "limit": 80}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-coalescence-flux.md</path>
+<type>file</type>
+<content>
+1: # Coalescence des flux — l'addition avant sortie ne paie que si les adresses sont les mêmes : ÷2 sans perte sur le joint exact, ×5,7 de PPL sur les adresses voisines
+2: 
+3: > **Ligne de roadmap** : A6.2 (« il manque le flux ») · **Date** : 2026-11-24 ·
+4: > **Verdict** : ✅ **faisable et exact** quand le consommateur **additionne** les listes
+5: > (deux contributions au même canal : ÷2 d'octets, PPL inchangée) ; ❌ **non faisable** quand
+6: > la coalescence rapproche des adresses **voisines** (÷2 d'octets, PPL ×5,73, et le contrôle
+7: > « sans addition » fait mieux que l'addition).
+8: >
+9: > **Dispositif** : Qwen2.5-0.5B Q8_0 (24 couches, 896 cachés), `data/wikitext2_test.txt`
+10: > tokenisé par le tokenizer du modèle, **64 jetons**, `ctx 64`, `--lot 1`, 4 threads ;
+11: > trace DRVF v2 (`--act-thresh 0`, 16 bits, 3 072 listes, 2 750 739 événements, 8 295 241 o),
+12: > rejeu par `--flux-forcer` ; contributions `o` (attention) et `d` (FFN) prises dans le
+13: > forward numpy (`src/gguf_min.py` + `src/transformer_np.py`), quantifiées 16 bits.
+14: > **Données** :
+… [4359 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Synthèse du verdict de faisabilité et des livrables
+
+**Verdict : la coalescence avant sortie n'est faisable que dans un cas précis — additionner des contributions qui visent le *même* canal. Dès qu'on rapproche des adresses *voisines*, le flux rétrécit mais la qualité s'effondre.**
+
+## Les deux mesures
+
+**1. Adresses voisines (avec perte)** — trace DRVF réelle de Qwen2.5-0.5B Q8_0, 64 jetons, 16 bits, 2 750 739 événements / 8 295 241 o, PPL de rejeu 27,4964 :
+
+| règle (w = 2, ÷2 d'octets) | L2 rel. | PPL | × PPL |
+|---|---:|---:|---:|
+| `base` (somme à `w·⌊i/w⌋`) | 0,867 | 10 949,37 | ×398 |
+| `max` (somme à l'adresse du plus fort) | 0,403 | 157,5589 | **×5,73** |
+| `sans-addition` (jette le reste) | 0,285 | 72,4847 | **×2,64** |
+| `hasard` (groupes aléatoires) | 0,400 | — | — |
+
+Le contrôle négatif est décisif : **additionner au mauvais canal est pire que jeter** (×5,73 contre ×2,64), et `hasard` vaut `max` — la localité ne compte pas. Mécanisme mesuré : les lignes de poids adjacentes sont quasi indépendantes (`ffn_gate` : cos 0,031 adjacent contre 0,031 au hasard), donc l'axe des adresses n'a pas de métrique. Aucune couche n'est épargnée (L2 par liste : 0,292 à 0,530).
+
+**2. Mêmes adresses (exact)** — le résidu `h ← h + o + d`, `o` et `d` quantifiés 16 bits, 64 jetons :
+
+| stratégie | événements | octets | PPL |
+|---|---:|---:|---:|
+| `q(o) + q(d)` — 2 listes | 2 752 046 | 8 299 146 | 27,5087 |
+| `q(o + d)` — 1 liste | **1 376 069** | **4 149 711** | **27,5080** |
+| `drop` — `q(o)` seul, même taille | 1 375 980 | 4 149 444 | 247 156 (×8 982) |
+| `bucket` — adresses voisines, moitié des événements | 688 128 | 2 085 888 | 12 166 (×442) |
+
+**÷2,00 en événements et en octets, PPL inchangée.** Le banc numpy reproduit le moteur à 0,05 % près (27,5087 contre 27,4964 ; 8 299 146 contre 8 295 241 o). Le gain tient quand le flux s'éclaircit : encore **45 % d'événements en moins** au seuil 0,10 (37 % de densité), parce que les supports de `o` et `d` se recouvrent.
+
+## Conditions de faisabilité
+
+1. les listes visent le **même espace d'adresses** et le consommateur les **somme** (opérateur linéaire) ;
+2. le producteur possède les termes, ou le combinateur les possède avant son émission suivante ;
+3. la somme est **requantifiée une fois** (sinon saturation i16 et perte de masse) ;
+4. le gain en événements est borné par le **recouvrement des supports** — ÷k au plus.
+
+## Livrables
+
+- Fiche : [`reports/rapport-coalescence-flux.md`](reports/rapport-coalescence-flux.md)
+- Outils : [`tools/coalescence_flux.py`](tools/coalescence_flux.py) (adresses, 4 règles, contrôles) et [`tools/coalescence_join.py`](tools/coalescence_join.py) (joint exact, PPL numpy, seuils)
+- Porte sans modèle (1 s) : [`tools/porte-coalescence.sh`](tools/porte-coalescence.sh) — identité bit-à-bit, somme, annulation, joint exact
+- JSON : [`coalescence-adresses.json`](reports/coalescence-adresses.json), [`coalescence-join.json`](reports/coalescence-join.json), [`coalescence-join-seuils.json`](reports/coalescence-join-seuils.json)
+- Commits : `ca135a6e` (résultat), `5583fbe0` (journal) ; état et roadmap A6.2 à jour.
+
+## Vérifications et limites
+
+- 7 portes ciblées vertes (`coalescence`, `document`, `etat`, `tableaux`, `flux`, `trace`, `bloc-tableaux`) ; revue de documentation, `verifie_en_cours`, `verifie_journal` vertes ; budget T0 tenu (**3 996 / 4 000 mots**). La passe complète des 94 portes n'a pas été relancée (≈2 h) ; trois dépassements T1 **préexistants** subsistent (`docs/README.md`, `roadmap.md`, `references-non-regression.md`).
+- Un seul modèle, une seule fenêtre de 64 jetons : les PPL absolues ne sont pas un banc, mais les écarts (×5,73, ×8 982) sont hors de portée du bruit.
+- Le joint mesuré est `o + d` d'un transformer dense ; les joints MoE / hyper-connexions / frontières de blocs restent à instrumenter — c'est la prochaine action A6.2.
+
+
+## Tour 2
+
+### 👤 Utilisateur
+
+on ne doit jamais avoir de pertes de données dans cette opération. l'optimisation vient de la consolidation des listes de poids efferents en une seule liste par couche. on additionne les poids dont la destination est identique (ou supprime de la liste s'il y a annulation). On a forcément moins d'adresses et l'adressage relatif à longueur variable peut être appliqué à la fin de la consolidation du frame de poids à transmettre à l'étage suivant.
+
+### 🤖 Assistant
+
+⏵ Correction du cadre : consolidation efférente sans perte, par destination
+
+Vous avez raison de corriger : l'opération visée n'est pas le rapprochement d'adresses voisines (qui était avec perte), c'est la **consolidation des listes efférentes d'une couche en une seule liste par destination**, par addition des contributions de même destination, annulation des sommes nulles, puis adressage relatif variable-length sur le frame consolidé. Je vérifie d'abord le format réel des listes par source dans le moteur, puis je mesure cette opération telle quelle.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 250,330p drave-core/src/list.rs", "description": "Read PushMat source-list format"}`
+
+  ```
+v
+        };
+    }
+}
+
+// --------------------------------------------------------------------------- //
+// 4. Listes par SOURCE, valeur incluse (mode « push » du moteur d'inférence)
+// --------------------------------------------------------------------------- //
+
+/// Matrice quantifiée int8, transposée en **listes par source** : pour chaque
+/// entrée `i`, la liste triée des sorties `o` qu'elle alimente, avec la valeur du
+/// poids. Chaque événement est `varint(écart de sortie) + i8(valeur)` — soit
+/// exactement ce que consommera le PE matériel : une adresse et une valeur.
+///
+/// L'échelle est **par sortie** (`scale[o]`) : la contribution d'un événement est
+/// `q_poids × q_activation × scale[o] × scale_activation`.
+pub struct PushMat {
+    pub n_in: usize,
+    pub n_out: usize,
+    pub row_start: Vec<u32>,    // n_in + 1
+    pub row_ev: Vec<u32>,       // événements par source
+    pub data: Vec<u8>,
+    pub scale: Vec<f32>,        // une par destination
+    pub n_events: usize,
+}
+
+impl PushMat {
+    /// Quantifie en int8 une matrice f32 `[n_out × n_in]` (row-major) et la
+    /// transpose en listes par source. Les zéros ne produisent aucun événement.
+    pub fn build(w: &[f32],
+… [2202 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"impl PushMat\" -A 80 drave-core/src/list.rs | head -100", "description": "Read PushMat builder and encoder"}`
+
+  ```
+276:impl PushMat {
+277-    /// Quantifie en int8 une matrice f32 `[n_out × n_in]` (row-major) et la
+278-    /// transpose en listes par source. Les zéros ne produisent aucun événement.
+279-    pub fn build(w: &[f32], n_out: usize, n_in: usize) -> Self {
+280-        assert_eq!(w.len(), n_out * n_in);
+281-        let mut scale = vec![0f32; n_out];
+282-        let cap = (n_out as f32 * 1.02) as usize + 4;
+283-        let mut lists: Vec<Vec<u8>> = (0..n_in).map(|_| Vec::with_capacity(cap)).collect();
+284-        let mut last_o = vec![0usize; n_in];
+285-        let mut row_ev = vec![0u32; n_in];
+286-        let mut n_events = 0usize;
+287-        for o in 0..n_out {
+288-            let row = &w[o * n_in..(o + 1) * n_in];
+289-            let mut mx = 0f32;
+290-            for &v in row { let a = v.abs(); if a > mx { mx = a; } }
+291-            // échelle de la ligne de sortie : 127 niveaux signés
+292-            let s = if mx > 0.0 { mx / 127.0 } else { 1.0 };
+293-            scale[o] = s;
+294-            let inv = 1.0 / s;
+295-            for (i, &v) in row.iter().enumerate() {
+296-                let q = (v * inv).round();
+297-                if q == 0.0 { continue; }
+298-              
+… [2792 caractères tronqués]
+  ```
+
+- **write** `{"content": "#!/usr/bin/env python3\n\"\"\"Consolidation EFFÉRENTE d'une couche : plusieurs listes de contributions\n(source → destination) deviennent UNE liste par destination, par addition, sans\nperte, puis l'adressage relatif variable est appliqué au frame consolidé.\n\nCe que c'est, et ce que c … [9273 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/consolidation_efferente.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\np='tools/consolidation_efferente.py'\ns=open(p).read()\ns=s.replace('''    octets_adr = 0\n    for s in range(qa.shape[1]):\n        d = np.nonzero(qa[:, s])[0]\n        if len(d) == 0:\n            continue\n      … [1506 caractères tronqués]`
+
+  ```
+ok
+couche proj    S     D    paires   adr→ annul  adr/co   o(poids) o(contrib)  o(cons)   o(act) poids/c contrib/c
+    12    q  896   896    793958    896     0   886.1    1591504    3179420     4484     2706   354.9     709.1
+[stderr]
+
+real	0m2,428s
+user	0m2,180s
+sys	0m0,248s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 tools/consolidation_efferente.py --couches 0,6,12,18,23 --projections q,g --positions 0,16,32,48 --json reports/consolidation-efferente.json 2>&1 | tail -30", "description": "Measure efferent consolidation across layers  … [17 caractères tronqués]`

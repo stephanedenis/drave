@@ -12293,3 +12293,100 @@ The command keeps running in the background. You will be notified when it finish
   ```
 
 - **job_output** `{"job_id": "bash-645", "timeout_ms": 900000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **job_output** `{"job_id": "bash-645", "timeout_ms": 900000, "wait": true}`
+
+  ```
+mar 24 nov 2026 21:04:58 EST
+  libre d=0.1 graine=3
+    pas     1 · bpb 6.5757 · 1 s
+6
+
+### 11m
+| pas | dense (n) | masqué (n) | écart masqué − dense |
+|---|---:|---:|---:|
+| 1e3 | 3.7872 ± 0.0457 (3) | 2.5370 ± 0.0136 (3) | -1.2502 |
+| 5e4 | 2.5533 ± 0.0647 (3) | 2.5619 ± 0.0177 (3) | +0.0085 |
+
+### 34m
+| pas | dense (n) | masqué (n) | écart masqué − dense |
+|---|---:|---:|---:|
+| 5e4 | 2.1269 ± 0.0327 (3) | 2.2201 ± 0.0270 (3) | +0.0933 |
+
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "sleep 2700; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; ls reports/listes-nuit-*.json | wc -l; python3 tools/table_nuit.py 2>&1 | sed -n 12,20p; tail -1 work/listes/nuit-24-11.log", "description": "Suivi de la phase B (1e-3)", "timeoutMs": 2760000}`
+
+  ```
+[still running after 600000ms; moved to background job bash-646]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-646", "timeout_ms": 1800000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **job_output** `{"job_id": "bash-646", "timeout_ms": 900000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **job_output** `{"job_id": "bash-646", "timeout_ms": 1200000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **job_output** `{"job_id": "bash-646", "timeout_ms": 600000, "wait": true}`
+
+  ```
+mar 24 nov 2026 21:50:33 EST
+8
+| 5e4 | 2.1269 ± 0.0327 (3) | 2.2201 ± 0.0270 (3) | +0.0933 |
+
+**Le signe suit-il le pas ?**
+- `1e3` : 11m -1.250, 34m -1.908
+- `5e4` : 11m +0.009, 34m +0.093
+    pas  3000 · bpb 2.3941 · 455 s
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/table_nuit.py 2>&1 | sed -n 6,14p; date; tail -1 work/listes/nuit-24-11.log", "description": "Table complète 34 M"}`
+
+  ```
+| 5e4 | 2.5533 ± 0.0647 (3) | 2.5619 ± 0.0177 (3) | +0.0085 |
+
+### 34m
+| pas | dense (n) | masqué (n) | écart masqué − dense |
+|---|---:|---:|---:|
+| 1e3 | 4.2149 ± 0.0325 (3) | 2.3071 ± 0.0086 (3) | -1.9078 |
+| 5e4 | 2.1269 ± 0.0327 (3) | 2.2201 ± 0.0270 (3) | +0.0933 |
+
+**Le signe suit-il le pas ?**
+mar 24 nov 2026 21:51:02 EST
+    pas  3000 · bpb 2.3941 · 455 s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, json\np=pathlib.Path(\"reports/rapport-campagne-w2048.md\"); s=p.read_text()\ns=s.replace(\"## 5 ter. Le miroir au pas optimal\",\n\"\"\"## 5 quinquies. La nuit, phase B : 34,3 M — à `lr` 1e-3 le de … [2905 caractères tronqués]`
+
+  ```
+ok
+ok
+1223
+  T0 max : 4002 mots (budget 4 000)
+     · compteurs : en-cours.md dit 1219 JSON, le disque en a 1223
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"; à 5e-4 l'écart est **+0,01/+0,09**)\",\"; à 5e-4 **+0,01/+0,09**)\")\ns=re.sub(r\"\\| fichiers / JSON de résultats … [784 caractères tronqués]`

@@ -7,12 +7,12 @@
 | Identifiant | `f0a900f6-8039-4d1e-b9c5-c2526111472c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 20:10 |
-| Durée | 0.7 h |
-| Tours | 1 |
-| Messages | 127 |
-| Appels d'outils | 150 |
-| Fichiers touchés | 8 |
-| Commandes | 106 |
+| Durée | 1.7 h |
+| Tours | 2 |
+| Messages | 137 |
+| Appels d'outils | 160 |
+| Fichiers touchés | 9 |
+| Commandes | 113 |
 | Sous-agents | 0 |
 | Commits | 2 |
 | Compactages de contexte | 0 |
@@ -21,11 +21,13 @@
 
 **Tour 1** — étudie la faisabilité d'optimiser les flux d'événement en utilisant une approche une approche avec coalescence / addition avant sortie pour réduire la taille du flux
 
+**Tour 2** — on ne doit jamais avoir de pertes de données dans cette opération. l'optimisation vient de la consolidation des listes de poids efferents en une seule liste par couche. on additionne les poids dont la destination est identique (ou supprime de la liste s'il y a annulation). On a forcément moins d'adresses et l'adressage relatif à longueur variable peut être appliqué à la fin de la consolidation du  … [47 caractères tronqués]
+
 ## 2. Déroulé, étape par étape
 
 ### Tour 1 — étudie la faisabilité d'optimiser les flux d'événement en utilisant une approche une approche avec coalescence / additio … [45 caractères tronqués]
 
-*150 appels d'outils.* Actions notables :
+*153 appels d'outils.* Actions notables :
 
 - bash — List repository root and git state
 - read
@@ -41,11 +43,68 @@
 - bash — Read flux gate
 - bash — Read headers of flux tools
 - bash — Search architecture docs for coalescence/addition concepts
-- … et 113 autres
+- … et 115 autres
 
 **Synthèse produite :**
 
-⏵ Ajout d'une porte de non-régression (auto-test synthétique, sans modèle)
+⏵ Synthèse du verdict de faisabilité et des livrables
+
+**Verdict : la coalescence avant sortie n'est faisable que dans un cas précis — additionner des contributions qui visent le *même* canal. Dès qu'on rapproche des adresses *voisines*, le flux rétrécit mais la qualité s'effondre.**
+
+\## Les deux mesures
+
+**1. Adresses voisines (avec perte)** — trace DRVF réelle de Qwen2.5-0.5B Q8_0, 64 jetons, 16 bits, 2 750 739 événements / 8 295 241 o, PPL de rejeu 27,4964 :
+
+| règle (w = 2, ÷2 d'octets) | L2 rel. | PPL | × PPL |
+|---|---:|---:|---:|
+| `base` (somme à `w·⌊i/w⌋`) | 0,867 | 10 949,37 | ×398 |
+| `max` (somme à l'adresse du plus fort) | 0,403 | 157,5589 | **×5,73** |
+| `sans-addition` (jette le reste) | 0,285 | 72,4847 | **×2,64** |
+| `hasard` (groupes aléatoires) | 0,400 | — | — |
+
+Le contrôle négatif est décisif : **additionner au mauvais canal est pire que jeter** (×5,73 contre ×2,64), et `hasard` vaut `max` — la localité ne compte pas. Mécanisme mesuré : les lignes de poids adjacentes sont quasi indépendantes (`ffn_gate` : cos 0,031 adjacent contre 0,031 au hasard), donc l'axe des adresses n'a pas de métrique. Aucune couche n'est épargnée (L2 par liste : 0,292 à 0,530).
+
+**2. Mêmes adresses (exact)** — le résidu `h ← h + o + d`, `o` et `d` quantifiés 16 bits, 64 jetons :
+
+| stratégie | événements | octets | PPL |
+|---|---:|---:|---:|
+| `q(o) + q(d)` — 2 listes | 2 752 046 | 8 299 146 | 27,5087 |
+| `q(o + d)` — 1 liste | **1 376 069** | **4 149 711** | **27,5080** |
+| `drop` — `q(o)` seul, même taille | 1 375 980 | 4 149 444 | 247 156 (×8 982) |
+| `bucket` — adresses voisines, moitié des événements | 688 128 | 2 085 888 | 12 166 (×442) |
+
+**÷2,00 en événements et en octets, PPL inchangée.** Le banc numpy reproduit le moteur à 0,05 % près (27,5087 contre 27,4964 ; 8 299 146 contre 8 295 241 o). Le gain tient quand le flux s'éclaircit : encore **45 % d'événements en moins** au seuil 0,10 (37 % de densité), parce que les supports de `o` et `d` se recouvrent.
+
+\## Conditions de faisabilité
+
+1. les listes visent le **même espace d'adresses** et le consommateur les **somme** (opérateur linéaire) ;
+2. le producteur possède les termes, ou le combinateur les possède avant son émission suivante ;
+3. la somme est **requantifiée une fois** (sinon saturation i16 et perte de masse) ;
+4. le gain en événements est borné par le **recouvrement des supports** — ÷k au plus.
+
+\## Livrables
+
+- Fiche : [`reports/rapport-coalescence-flux.md`](reports/rapport-coalescence-flux.md)
+
+… [1372 caractères tronqués]
+
+### Tour 2 — on ne doit jamais avoir de pertes de données dans cette opération. l'optimisation vient de la consolidation des listes d … [327 caractères tronqués]
+
+*7 appels d'outils.* Actions notables :
+
+- bash — Read PushMat source-list format
+- bash — Read PushMat builder and encoder
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/consolidation_efferente.py`
+- bash — Vectorize address counting and smoke-test
+- bash — Measure efferent consolidation across layers and projections
+- job_output
+- bash — Aggregate consolidation measurements
+
+**Synthèse produite :**
+
+⏵ Correction du cadre : consolidation efférente sans perte, par destination
+
+Vous avez raison de corriger : l'opération visée n'est pas le rapprochement d'adresses voisines (qui était avec perte), c'est la **consolidation des listes efférentes d'une couche en une seule liste par destination**, par addition des contributions de même destination, annulation des sommes nulles, puis adressage relatif variable-length sur le frame consolidé. Je vérifie d'abord le format réel des listes par source dans le moteur, puis je mesure cette opération telle quelle.
 
 ## 3. Travail accompli
 
@@ -61,6 +120,7 @@
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md` | 0 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-coalescence.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-24/moteur.md` | 0 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/consolidation_efferente.py` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -104,7 +164,7 @@
 - **T1** Check trace value range and activation levels
 - **T1** Read activation levels function
 - **T1** Trace PPL activation level defaults
-- … et 66 autres
+- … et 73 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -213,6 +273,8 @@
 - **T1** `journal/2026-11-24/distribue.md:20:| 20:46 | `ca135a6e` | COALESCENCE — L'ADDITION AVANT SORTIE NE PAIE QUE SI LES ADRESSES SONT LES MÊMES : LE JOINT EXACT DIVISE LE FLUX PAR 2 SANS PERTE (PPL 27,5080`
 - **T1** `| 09:19 | `5b379db1` | EXÉCUTION — LE CREUX NE GAGNE QUE 10 % SUR GPU (×1,09 AU LOT 1, ×1,32 AU LOT 64) ET PERD AU-DELÀ (×0,52 À 25 %, ×0,32 À 40 %), SUR CPU IL PERD ×2 ; LE GAIN ROBUSTE EST LA DISTRI`
 - **T1** `[still running after 60000ms; moved to background job bash-106]`
+- **T1** `5583fbe0 JOURNAL — LE 24/11 : LA COALESCENCE TRANCHE (JOINT ÷2 SANS PERTE, ADRESSES ×5,73), ET LA NOTE HUMAINE RESTE DANS MOTEUR`
+- **T2** `[still running after 60000ms; moved to background job bash-112]`
 
 ## 6. Commits
 
