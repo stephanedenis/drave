@@ -7,14 +7,14 @@
 | Identifiant | `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 07:39 |
-| Durée | 19.9 h |
+| Durée | 20.0 h |
 | Tours | 15 |
-| Messages | 896 |
-| Appels d'outils | 875 |
+| Messages | 898 |
+| Appels d'outils | 877 |
 | Fichiers touchés | 25 |
-| Commandes | 700 |
+| Commandes | 701 |
 | Sous-agents | 0 |
-| Commits | 93 |
+| Commits | 94 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -812,12 +812,13 @@ la passe, écrire la synthèse, et fermer le goal si tout est vert.
 
 ### Tour 15 — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résiden … [1161 caractères tronqués]
 
-*5 appels d'outils.* Actions notables :
+*7 appels d'outils.* Actions notables :
 
 - bash — Heure et état de la passe
 - bash — Écrire la synthèse finale du chantier
 - job_output
 - bash — Trim et compteurs
+- bash — Journal du 25 et état
 
 **Synthèse produite :**
 
@@ -897,7 +898,7 @@ la passe, écrire la synthèse, et fermer le goal si tout est vert.
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 660 autres
+- … et 661 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1138,4 +1139,5 @@ la passe, écrire la synthèse, et fermer le goal si tout est vert.
 - ÉTAT — 4 000 MOTS" 2>&1 | tail -1; sleep 7200; date; tail -2 work/portes-1125-05h.log 2>/dev/null; pgrep -fc "toutes-les-portes"
 - SYNTHÈSE — LE VERDICT DU CHANTIER LISTES APRÈS LA NUIT : LE PAS DÉCIDE (BIFURCATION ~5,5e-4, LE DENSE DIVERGE À 1e-3), LE RETARD EST LONG MAIS SE RÉSORBE (0,28 
 - ÉTAT — LA PUCE LISTES SE CLOS, COMPTEURS À JOUR (3 999 MOTS)" 2>&1 | tail -1
+- JOURNAL — LE 25/11 AVANT L'AUBE : LA NUIT A TOUT TRANCHÉ (LE PAS DÉCIDE, LA LONGUEUR SE RÉSORBE, A6.2 EST LE CHARGEMENT)" 2>&1 | tail -1
 

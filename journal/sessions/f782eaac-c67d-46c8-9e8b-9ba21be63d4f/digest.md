@@ -13314,3 +13314,21 @@ The command keeps running in the background. You will be notified when it finish
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"**Listes** : clos — la qualité suit le **pas** (bifurcation ~5,5e-4, retard long qui se résorbe) ; le format vit par … [781 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 4000 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[still running after 60000ms; moved to background job bash-700]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-700", "timeout_ms": 120000, "wait": true}`
+
+  ```
+create mode 100644 journal/2026-11-25/distribue.md
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"journal/2026-11-25/README.md\")\ns=p.read_text() if p.exists() else \"# Le 25 novembre 2026\\n\\n<!-- notes -->\\n\"\nnote = \"\"\"### La nuit aura tout tranché (0 h → 4 h)\n\n**Le  … [2065 caractères tronqués]`

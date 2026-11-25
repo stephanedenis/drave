@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**6 commits** · **1 session(s)** · **3 thème(s)**
+**7 commits** · **1 session(s)** · **4 thème(s)**
 
 ## Thèmes du jour
 
@@ -14,12 +14,13 @@
 | distribue | 1 | [distribue.md](distribue.md) |
 | docs | 2 | [docs.md](docs.md) |
 | mesures | 3 | [mesures.md](mesures.md) |
+| moteur | 1 | [moteur.md](moteur.md) |
 
 ## Sessions DSH
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` | Optimisation Drave natif par adressage Huffman | 2026-11-24 07:39 | 19.9 h | [rapport](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) · [digest](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md) |
+| `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` | Optimisation Drave natif par adressage Huffman | 2026-11-24 07:39 | 20.0 h | [rapport](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) · [digest](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -31,9 +32,28 @@
 | 02:44 | `01f124d7` | ÉTAT — 3 999 MOTS |
 | 02:47 | `23d0cab5` | ÉTAT — 4 000 MOTS |
 | 03:31 | `bcbf81cc` | SYNTHÈSE — LE VERDICT DU CHANTIER LISTES APRÈS LA NUIT : LE PAS DÉCIDE (BIFURCATION ~5,5e-4, LE DENSE DIVERGE À 1e-3), LE RETARD EST LONG MAIS SE RÉSORBE (0,28 → 0,21 À 20 000 PAS), CE QUI SURVIT EST LE CODE D'ADRESSES, LE FORMAT, L'EXÉCUTION ET LE BUS |
+| 03:34 | `7ca10d6f` | ÉTAT — LA PUCE LISTES SE CLOS, COMPTEURS À JOUR (3 999 MOTS) |
 
 ## Le récit de la journée (écrit à la main)
 
 <!-- notes -->
+### La nuit aura tout tranché (0 h → 4 h)
 
+**Le pas décide, pas la parcimonie.** À 3 graines et deux tailles : à `lr` 1e-3 le masqué
+« gagne » de −1,25 (11,3 M) et −1,91 (34,3 M) bpb ; à 5e-4 le dense gagne de +0,01 et +0,09. Et à
+34,3 M / 1e-3, le dense ne perd pas : **il diverge** (4,21 bpb, +2,09 sur son optimum). La bascule
+est une **bifurcation à ~5,5e-4**. Le miroir le confirme : au pas juste, 0,951 contre 0,868 de mots
+valides.
+
+**La longueur : un retard long qui se résorbe.** À 11,3 M l'écart passe de +0,227 (3 k) à +0,280
+(6 k, 3 graines), +0,278 (10 k, 3 graines) puis **+0,210 (20 k)** — il monte, plafonne, redescend.
+Et il **dépend de la taille** : à 10 k, le 34,3 M paie **+0,118**, le 11,3 M **+0,278** (−58 %).
+
+**A6.2** : les 17,3 Go lus sont le **chargement** (linéaire en couches : 257 Mio par couche, 1 480
+Mio de base), pas les experts — il faut un **chargement en flux** pour mesurer l'activité.
+
+**Ce qui survit** : le code d'adresses (préfixe −1,35 à −1,41), le format (÷3,7 à ÷12,5, deux
+décodeurs), l'exécution (×1,3 à ×2,1 sur GPU à 10 %), la distribution (÷2,67 sur les activations).
+
+Fiche : [campagne](../../reports/rapport-campagne-w2048.md) · [A6.2](../../reports/rapport-a6.2-residence.md).
 <!-- /notes -->
