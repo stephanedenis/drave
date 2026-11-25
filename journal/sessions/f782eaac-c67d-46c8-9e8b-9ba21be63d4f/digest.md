@@ -12659,3 +12659,87 @@ create mode 100644 reports/listes-nuit-10k-libre.json
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/roadmap.md\"); s=p.read_text()\ns=s.replace(\"**les listes** (23/11) : Huffman **×2,10**, **préfixe imposé −38 %**, **`liste-h` dans DRVM** (fichier ÷4,05, refus Rust) … [1133 caractères tronqués]`
+
+  ```
+ok
+     · compteurs : en-cours.md dit 1228 JSON, le disque en a 1229
+ok
+  T0 max : 4004 mots (budget 4 000)
+[still running after 60000ms; moved to background job bash-666]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-666", "timeout_ms": 120000, "wait": true}`
+
+  ```
+16 files changed, 45 insertions(+), 26 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "sleep 3600; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -E \"DEBUT|FIN\" work/listes/nuit-24-11.log | tail -3; ls reports/listes-nuit-*.json | wc -l", "description": "Attendre la phase E", "timeoutMs": 3660000}`
+
+  ```
+[still running after 600000ms; moved to background job bash-667]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-667", "timeout_ms": 1800000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **job_output** `{"job_id": "bash-667", "timeout_ms": 1800000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **job_output** `{"job_id": "bash-667", "timeout_ms": 900000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **job_output** `{"job_id": "bash-667", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -E \"DEBUT|FIN\" work/listes/nuit-24-11.log | tail -2; ls reports/listes-nuit-34m-10k* 2>/dev/null", "description": "Voir l'avancement de la phase E"}`
+
+  ```
+mar 24 nov 2026 23:41:22 EST
+[24/11 23:34:20] === CAMPAGNE FINIE ===
+FINI
+[exit code: 2]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E \"DEBUT|FIN |ECHEC\" work/listes/nuit-24-11.log | tail -6; echo \"---\"; ls reports/listes-nuit-*.json | wc -l; ls reports/ | grep \"10k-34\"", "description": "Voir la fin de la campagne"}`
+
+  ```
+[24/11 22:22:32] FIN   listes-nuit-10k-hubs
+[24/11 22:22:32] DEBUT listes-nuit-10k-34m-hubs (hubs lr=5e-4 384×6×8×512 pas=10000 gr=1) GPU 1
+[24/11 22:36:09] FIN   listes-nuit-10k-libre
+[24/11 22:36:09] DEBUT listes-nuit-10k-34m-libre (libre lr=5e-4 384×6×8×512 pas=10000 gr=1) GPU 0
+[24/11 23:15:57] FIN   listes-nuit-10k-34m-hubs
+[24/11 23:34:20] FIN   listes-nuit-10k-34m-libre
+---
+14
+listes-nuit-10k-34m-hubs.json
+listes-nuit-10k-34m-libre.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python -c \"\nimport json\nfor f in ('reports/listes-nuit-10k-34m-libre.json','reports/listes-nuit-10k-34m-hubs.json'):\n    d=json.load(open(f)); print(f.split('/')[-1], [(r['graine'], round(r['bpb'],4)) for r in d['ru … [66 caractères tronqués]`
+
+  ```
+listes-nuit-10k-34m-libre.json [(1, 1.7965)]
+listes-nuit-10k-34m-hubs.json [(1, 1.9145)]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, json\np=pathlib.Path(\"reports/rapport-campagne-w2048.md\"); s=p.read_text()\ns=s.replace(\"\"\"Les deux continuent de descendre, **avec un décalage constant d'environ +0,27 bpb** : ce n'est ni\nun  … [2264 caractères tronqués]`

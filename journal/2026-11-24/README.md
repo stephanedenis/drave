@@ -5,14 +5,14 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**49 commits** · **6 session(s)** · **8 thème(s)**
+**50 commits** · **6 session(s)** · **8 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | attention | 1 | [attention.md](attention.md) |
-| distribue | 10 | [distribue.md](distribue.md) |
+| distribue | 11 | [distribue.md](distribue.md) |
 | docs | 11 | [docs.md](docs.md) |
 | memoire | 6 | [memoire.md](memoire.md) |
 | mesures | 8 | [mesures.md](mesures.md) |
@@ -29,7 +29,7 @@
 | `a9775987-49a7-4c03-82b1-375e8f0c5e03` | Clôturer les sessions du workspace | 2026-11-22 09:31 | 47.5 h | [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md) |
 | `b241c85d-2496-429c-b70e-fb63308fca7c` | Tu es le sous-agent « | 2026-11-24 08:25 | 0.3 h | [rapport](../sessions/b241c85d-2496-429c-b70e-fb63308fca7c/rapport.md) · [digest](../sessions/b241c85d-2496-429c-b70e-fb63308fca7c/digest.md) |
 | `f0a900f6-8039-4d1e-b9c5-c2526111472c` | Optimisation flux événements par coalescence | 2026-11-24 20:10 | 2.3 h | [rapport](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/rapport.md) · [digest](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/digest.md) |
-| `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` | Optimisation Drave natif par adressage Huffman | 2026-11-24 07:39 | 15.2 h | [rapport](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) · [digest](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md) |
+| `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` | Optimisation Drave natif par adressage Huffman | 2026-11-24 07:39 | 16.1 h | [rapport](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) · [digest](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -84,6 +84,7 @@
 | 22:23 | `e972f793` | ÉTAT — COMPTEURS (854 FICHES, 1 227 JSON) |
 | 22:27 | `51693212` | JOURNAL — MAP-FOLD : LA CONSOLIDATION EST DIRECTION-AGNOSTIQUE (MÊME FRAME, MÊMES PRÉ-ACTIVATIONS 30/30) ; LE MODE EST UN WORKING SET (PULL SI S<D, PUSH SI D<S), LE FPGA RESTE BORNÉ PAR LES ÉVÉNEMENTS |
 | 22:43 | `9e28126e` | NUIT — LA LONGUEUR SE STABILISE : L'ÉCART DENSE/CREUX PASSE DE 0,227 (3 000) À 0,280 (6 000, 3 GRAINES) PUIS 0,268 (10 000) — UN COÛT FIXE D'ENVIRON +0,27 BPB, NI RETARD NI DIVERGENCE |
+| 22:47 | `cc923a68` | ROADMAP — LES LISTES : LE SIGNE SUIT LE PAS, L'ÉCART EST UN COÛT FIXE (+0,27), LE FORMAT VIT PAR LE BUS ; LA LIGNE A PASSE AU 24-25/11 |
 
 ## Le récit de la journée (écrit à la main)
 

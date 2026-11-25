@@ -31,5 +31,11 @@
   "ecart": 0.2272,
   "n": 1
  },
- "verdict": "le creux ne rattrape pas : l'ecart passe de 0,2272 (3000) a 0,2797 (6000, 3 graines) puis se stabilise a 0,2678 (10000) — un cout fixe d'environ +0,27 bpb, pas un retard de convergence"
+ "verdict": "le creux ne rattrape pas (ecart stable a 11,3 M : 0,227 -> 0,280 -> 0,268) MAIS le cout depend de la taille : a 10 000 pas le 34,3 M paie 0,118 contre 0,268 pour le 11,3 M — le cout decroit avec la taille",
+ "a_10000_34m": {
+  "dense": 1.7965,
+  "hubs": 1.9145,
+  "ecart": 0.118,
+  "n": 1
+ }
 }

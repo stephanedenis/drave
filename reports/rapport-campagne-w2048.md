@@ -196,8 +196,20 @@ la parcimonie n'est pas un retard de convergence qu'on rattrape en entraînant p
 | 6 000 (3 graines) | 1,8912 | 2,1709 | +0,2797 |
 | **10 000** | **1,7931** | **2,0609** | **+0,2678** |
 
-Les deux continuent de descendre, **avec un décalage constant d'environ +0,27 bpb** : ce n'est ni
-un retard qu'on rattrape, ni une divergence — c'est un **coût fixe** de la parcimonie.
+Les deux continuent de descendre, **avec un décalage d'environ +0,27 bpb à 11,3 M** : ce n'est ni
+un retard qu'on rattrape, ni une divergence — c'est un **coût stable** de la parcimonie.
+
+**Mais le coût dépend de la TAILLE, et il décroît** (34,3 M, 10 000 pas, 1 graine) :
+
+| taille | pas | dense | `hubs` 10 % | écart |
+|---|---:|---:|---:|---:|
+| 11,3 M | 10 000 | 1,7931 | 2,0609 | **+0,2678** |
+| **34,3 M** | **10 000** | **1,7965** | **1,9145** | **+0,1180** |
+
+À budget de pas égal, le **34,3 M paie deux fois moins** la parcimonie que le 11,3 M (0,118 contre
+0,268). Le « coût fixe » du paragraphe précédent est donc **fixe à 11,3 M**, pas en général : il
+**décroît avec la taille** — ce qui va dans le sens du format à plus grande échelle, à l'inverse de
+l'instabilité du pas (qui, elle, empire avec la taille).
 
 ## 5 ter. Le miroir au pas optimal : la sortie confirme l'entrée
 

@@ -1,0 +1,308 @@
+{
+ "schema": "drave.bench-listes",
+ "version": 1,
+ "date": "2026-11-24T23:34:19",
+ "corpus": {
+  "train": "data/wiki_mix/propre/train.txt",
+  "octets_train": 64000000,
+  "sha256_train_tranche": "8ff2f162ad2f9b93de4afcca91f3e19f6fe7117f33f6e941882b9706a72dc5d1",
+  "val": "data/wiki_mix/propre/val.txt",
+  "octets_val": 2000000,
+  "sha256_val_tranche": "8cc40a2d6112369a18a0e67616df7504ad007fc673b191391e9fe0f7d41db385",
+  "epingle": "fae5bb7389c6c0a93d3d4400886d7912fe4afdb1788fe2df34eb1b3d01acb52f"
+ },
+ "config": {
+  "dim": 384,
+  "blocs": 6,
+  "experts": 8,
+  "expert_hidden": 512,
+  "largeur_listes": 4096,
+  "seq": 256,
+  "lot": 32,
+  "lr": 0.0005,
+  "pas": 10000,
+  "hub_frac": 0.5,
+  "device": "cuda"
+ },
+ "runs": [
+  {
+   "variante": "libre",
+   "densite": 0.1,
+   "graine": 1,
+   "pas": 10000,
+   "parametres": 33416360,
+   "bpb": 1.79653,
+   "duree_s": 3487.9,
+   "hist": [
+    {
+     "pas": 1,
+     "bpb": 7.255813549468922,
+     "s": 0.9
+    },
+    {
+     "pas": 2500,
+     "bpb": 2.1061099474163316,
+     "s": 862.3
+    },
+    {
+     "pas": 5000,
+     "bpb": 1.9341739898432324,
+     "s": 1724.2
+    },
+    {
+     "pas": 7500,
+     "bpb": 1.8705403230326678,
+     "s": 2584.8
+    },
+    {
+     "pas": 10000,
+     "bpb": 1.8323717833700575,
+     "s": 3440.9
+    }
+   ],
+   "codecs": {
+    "efferent": {
+     "n_listes": 4608,
+     "largeur": 4096,
+     "nnz": 1889280,
+     "densite": 0.1001,
+     "hubs_detectes": 0,
+     "bits_par_liste": {
+      "bitmap": 4096.0,
+      "ecarts_gamma": 2330.17,
+      "ecarts_entropie": 1935.15,
+      "huffman_abs": 4902.8,
+      "huffman_blocs": 4806.2,
+      "huffman_blocs_comb": 3165.14,
+      "bitmap_blocs": 4071.55,
+      "hub_bitmap": 4096.0,
+      "hub_entropie": 1935.15,
+      "hub_huffman": 4902.83,
+      "plancher_binomial": 1916.68,
+      "plancher_marginal": 4892.0,
+      "plancher_hubs": 1916.68
+     },
+     "bits_total": {
+      "bitmap": 18874368.0,
+      "ecarts_gamma": 10737446.0,
+      "ecarts_entropie": 8917148.7,
+      "huffman_abs": 22592116.1,
+      "huffman_blocs": 22146969.0,
+      "huffman_blocs_comb": 14584957.0,
+      "bitmap_blocs": 18761696.0,
+      "hub_bitmap": 18874368.0,
+      "hub_entropie": 8917152.3,
+      "hub_huffman": 22592231.7,
+      "plancher_binomial": 8832079.4,
+      "plancher_marginal": 22542345.3,
+      "plancher_hubs": 8832079.4
+     }
+    },
+    "afferent": {
+     "n_listes": 2304,
+     "largeur": 4096,
+     "nnz": 944640,
+     "densite": 0.1001,
+     "hubs_detectes": 0,
+     "bits_par_liste": {
+      "bitmap": 4096.0,
+      "ecarts_gamma": 2333.3,
+      "ecarts_entropie": 1935.4,
+      "huffman_abs": 4899.72,
+      "huffman_blocs": 4815.01,
+      "huffman_blocs_comb": 3169.9,
+      "bitmap_blocs": 4078.78,
+      "hub_bitmap": 4096.0,
+      "hub_entropie": 1935.41,
+      "hub_huffman": 4899.82,
+      "plancher_binomial": 1916.68,
+      "plancher_marginal": 4888.68,
+      "plancher_hubs": 1916.68
+     },
+     "bits_total": {
+      "bitmap": 9437184.0,
+      "ecarts_gamma": 5375926.0,
+      "ecarts_entropie": 4459169.3,
+      "huffman_abs": 11288963.2,
+      "huffman_blocs": 11093784.0,
+      "huffman_blocs_comb": 7303459.5,
+      "bitmap_blocs": 9397504.0,
+      "hub_bitmap": 9437184.0,
+      "hub_entropie": 4459175.7,
+      "hub_huffman": 11289194.3,
+      "plancher_binomial": 4416039.7,
+      "plancher_marginal": 11263511.6,
+      "plancher_hubs": 4416039.7
+     }
+    },
+    "ffn_total": {
+     "n_listes": 6912,
+     "largeur": 4096,
+     "nnz": 2833920,
+     "densite": 0.1001,
+     "hubs_detectes": 0,
+     "bits_par_liste": {
+      "bitmap": 4096.0,
+      "ecarts_gamma": 2331.22,
+      "ecarts_entropie": 1935.23,
+      "huffman_abs": 4901.77,
+      "huffman_blocs": 4809.14,
+      "huffman_blocs_comb": 3166.73,
+      "bitmap_blocs": 4073.96,
+      "hub_bitmap": 4096.0,
+      "hub_entropie": 1935.23,
+      "hub_huffman": 4901.83,
+      "plancher_binomial": 1916.68,
+      "plancher_marginal": 4890.89,
+      "plancher_hubs": 1916.68
+     },
+     "bits_total": {
+      "bitmap": 28311552.0,
+      "ecarts_gamma": 16113372.0,
+      "ecarts_entropie": 13376316.9,
+      "huffman_abs": 33881040.8,
+      "huffman_blocs": 33240753.0,
+      "huffman_blocs_comb": 21888416.5,
+      "bitmap_blocs": 28159200.0,
+      "hub_bitmap": 28311552.0,
+      "hub_entropie": 13376328.0,
+      "hub_huffman": 33881426.0,
+      "plancher_binomial": 13248119.1,
+      "plancher_marginal": 33805857.0,
+      "plancher_hubs": 13248119.1
+     }
+    },
+    "par_bloc": [
+     {
+      "bloc": 0,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 4096.0,
+       "ecarts_gamma": 2334.94,
+       "ecarts_entropie": 1935.37,
+       "huffman_abs": 4862.29,
+       "huffman_blocs": 4815.65,
+       "huffman_blocs_comb": 3170.59,
+       "bitmap_blocs": 4079.31,
+       "hub_bitmap": 4096.0,
+       "hub_entropie": 1935.37,
+       "hub_huffman": 4862.29,
+       "plancher_binomial": 1916.68,
+       "plancher_marginal": 4850.81,
+       "plancher_hubs": 1916.68
+      }
+     },
+     {
+      "bloc": 1,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 4096.0,
+       "ecarts_gamma": 2326.38,
+       "ecarts_entropie": 1935.23,
+       "huffman_abs": 4904.61,
+       "huffman_blocs": 4803.16,
+       "huffman_blocs_comb": 3162.3,
+       "bitmap_blocs": 4069.06,
+       "hub_bitmap": 4096.0,
+       "hub_entropie": 1935.23,
+       "hub_huffman": 4904.61,
+       "plancher_binomial": 1916.68,
+       "plancher_marginal": 4892.95,
+       "plancher_hubs": 1916.68
+      }
+     },
+     {
+      "bloc": 2,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 4096.0,
+       "ecarts_gamma": 2332.13,
+       "ecarts_entropie": 1935.55,
+       "huffman_abs": 4914.35,
+       "huffman_blocs": 4809.39,
+       "huffman_blocs_comb": 3167.11,
+       "bitmap_blocs": 4074.17,
+       "hub_bitmap": 4096.0,
+       "hub_entropie": 1935.55,
+       "hub_huffman": 4914.35,
+       "plancher_binomial": 1916.68,
+       "plancher_marginal": 4904.38,
+       "plancher_hubs": 1916.68
+      }
+     },
+     {
+      "bloc": 3,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 4096.0,
+       "ecarts_gamma": 2330.47,
+       "ecarts_entropie": 1935.1,
+       "huffman_abs": 4913.66,
+       "huffman_blocs": 4809.73,
+       "huffman_blocs_comb": 3166.76,
+       "bitmap_blocs": 4074.44,
+       "hub_bitmap": 4096.0,
+       "hub_entropie": 1935.1,
+       "hub_huffman": 4913.66,
+       "plancher_binomial": 1916.68,
+       "plancher_marginal": 4903.62,
+       "plancher_hubs": 1916.68
+      }
+     },
+     {
+      "bloc": 4,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 4096.0,
+       "ecarts_gamma": 2332.12,
+       "ecarts_entropie": 1935.47,
+       "huffman_abs": 4913.73,
+       "huffman_blocs": 4809.05,
+       "huffman_blocs_comb": 3166.73,
+       "bitmap_blocs": 4073.89,
+       "hub_bitmap": 4096.0,
+       "hub_entropie": 1935.47,
+       "hub_huffman": 4913.73,
+       "plancher_binomial": 1916.68,
+       "plancher_marginal": 4903.53,
+       "plancher_hubs": 1916.68
+      }
+     },
+     {
+      "bloc": 5,
+      "hubs_detectes": 0,
+      "bits_par_liste": {
+       "bitmap": 4096.0,
+       "ecarts_gamma": 2331.27,
+       "ecarts_entropie": 1935.46,
+       "huffman_abs": 4911.89,
+       "huffman_blocs": 4807.83,
+       "huffman_blocs_comb": 3166.88,
+       "bitmap_blocs": 4072.89,
+       "hub_bitmap": 4096.0,
+       "hub_entropie": 1935.46,
+       "hub_huffman": 4911.89,
+       "plancher_binomial": 1916.68,
+       "plancher_marginal": 4901.54,
+       "plancher_hubs": 1916.68
+      }
+     }
+    ]
+   },
+   "checkpoint": "work/listes/pt-nuit/listes-nuit-10k-34m-libre/libre-d0.1-g1.pt"
+  }
+ ],
+ "conclusion": {
+  "bpb_par_variante": {
+   "libre@0.1": {
+    "bpb_moyen": 1.79653,
+    "bpb_ecart_type": 0.0,
+    "n": 1
+   }
+  },
+  "reference_libre": 1.79653,
+  "gain_bpb_libre": {
+   "libre@0.1": 0.0
+  }
+ }
+}
