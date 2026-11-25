@@ -12237,3 +12237,10 @@ The command keeps running in the background. You will be notified when it finish
   ```
 
 - **job_output** `{"job_id": "bash-642", "timeout_ms": 120000, "wait": true}`
+
+  ```
+create mode 100644 reports/nuit-phase-a.json
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"**17,3 Go lus** = le **chargement** (prouvé par une couche : 1,96 Go) ; lot **+31 %**, cache RAM **sans effet**, manque  … [517 caractères tronqués]`

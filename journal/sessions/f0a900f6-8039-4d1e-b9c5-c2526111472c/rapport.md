@@ -7,12 +7,12 @@
 | Identifiant | `f0a900f6-8039-4d1e-b9c5-c2526111472c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 20:10 |
-| Durée | 0.1 h |
+| Durée | 0.2 h |
 | Tours | 1 |
-| Messages | 20 |
-| Appels d'outils | 31 |
-| Fichiers touchés | 0 |
-| Commandes | 25 |
+| Messages | 31 |
+| Appels d'outils | 44 |
+| Fichiers touchés | 1 |
+| Commandes | 37 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — étudie la faisabilité d'optimiser les flux d'événement en utilisant une approche une approche avec coalescence / additio … [45 caractères tronqués]
 
-*31 appels d'outils.* Actions notables :
+*44 appels d'outils.* Actions notables :
 
 - bash — List repository root and git state
 - read
@@ -41,11 +41,11 @@
 - bash — Read flux gate
 - bash — Read headers of flux tools
 - bash — Search architecture docs for coalescence/addition concepts
-- … et 12 autres
+- … et 25 autres
 
 **Synthèse produite :**
 
-⏵ Localisation du bus d'événements dans `drave-core`
+⏵ Écriture de l'outil de coalescence (bucket + addition) et de son banc
 
 ## 3. Travail accompli
 
@@ -53,6 +53,7 @@
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/coalescence_flux.py` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -81,6 +82,18 @@
 - **T1** Read act_thresh docs and quantizer location
 - **T1** Search Rust for list addition/coalescence
 - **T1** Check model doc and roadmap for list fusion
+- **T1** Check engine CLI flags for traces and PPL
+- **T1** Check Q8 dequant support and numpy
+- **T1** Run engine without args for usage
+- **T1** Find flag parsing definitions
+- **T1** Inspect flux-forcer loading and constraints
+- **T1** Tokenize wikitext test with engine tokenizer
+- **T1** Baseline perplexity with 64 tokens
+- **T1** Baseline PPL for two activation thresholds
+- **T1** Write baseline DRVF trace
+- **T1** Replay baseline trace and check PPL identity
+- **T1** Read DRVF v2 encoder reference
+- **T1** Fix scale accounting and run coalescence study
 
 ## 4. Mesures et résultats marquants
 
@@ -139,4 +152,15 @@
 - **T1** `drave-core/src/episodique.rs:160:/// CE QU'ELLE COÛTE : `d × c` additions par état (32 768 pour 4 096 × 8), payées une`
 - **T1** `29:| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** ; **A5.4 : étude faite, M0/M1 hors rig** ; **A6.2 mesuré** (MoE 18 Go : 17,3 Go lus = le **chargeme`
 - **T1** `284:| **A2** | placer sur une machine : [KV](../theorie/glossaire/entrees/kv.md) paginé, [GPU](../theorie/glossaire/entrees/gpu-quadro-rtx-5000-miroir-vram-deport.md), [top-k](../theorie/glossaire/ent`
+- **T1** `occupation des poids : 99.2 % de non-nuls (489995762 sur 493961216) — attention 99.1 % · experts 0.0 %`
+- **T1** `part de l'attention dans le flux total : 9.0 %`
+- **T1** `63 tokens notés — perplexité cumulée 27.496  (14.7 tok/s)`
+- **T1** `=== perplexité 27.4964 sur 63 tokens (0 événements, 4.3 s) ===`
+- **T1** `63 tokens notés — perplexité cumulée 4532.741  (7.7 tok/s)`
+- **T1** `=== perplexité 4532.7413 sur 63 tokens (439003095 événements, 8.2 s) ===`
+- **T1** `63 tokens notés — perplexité cumulée 27.496  (15.1 tok/s)`
+- **T1** `[trace] 3072 listes · 2750739 neurones actifs · 8 Mo`
+- **T1** `=== perplexité 27.4964 sur 63 tokens (0 événements, 4.2 s) ===`
+- **T1** `63 tokens notés — perplexité cumulée 27.496  (15.6 tok/s)`
+- **T1** `=== perplexité 27.4964 sur 63 tokens (0 événements, 4.0 s) ===`
 

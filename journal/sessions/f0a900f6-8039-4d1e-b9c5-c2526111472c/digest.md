@@ -994,3 +994,153 @@ drave-core/src/clusters.rs:480:        std::fs::write(d.join("commun.ggu
 … [295 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Vérification des outils : trace DRVF, rejeu forcé et perplexité
+
+- **bash** `{"command": "./drave-core/target/release/drave --help 2>&1 | grep -nE \"trace|flux|ppl|lot|act-|ctx\" | head -40", "description": "Check engine CLI flags for traces and PPL"}`
+
+  ```
+4:note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+  ```
+
+- **bash** `{"command": "grep -n \"Q8_0\\|q8_0\\|dequant\" src/gguf_min.py | head -20; echo \"=== python ===\"; python3 -c \"import numpy; print(numpy.__version__)\"", "description": "Check Q8 dequant support and numpy"}`
+
+  ```
+6:  - les tenseurs en F32 / F16 / Q8_0 / Q4_0 (suffisant pour étudier la structure),
+30:GGML_Q8_0 = 8
+32:_BLOCK = {GGML_Q4_0: (32, 18), GGML_Q8_0: (32, 34)}   # (valeurs/bloc, octets/bloc)
+100:    def dequant(self, name: str) -> np.ndarray:
+101:        """Retourne le tenseur en float32 (Q8_0/Q4_0 déquantifiés simplement)."""
+113:            if t.ttype == GGML_Q8_0:
+128:        """Niveaux entiers quantifiés AVANT mise à l'échelle (Q4_0 / Q8_0).
+135:            raise NotImplementedError("niveaux bruts : Q4_0/Q8_0 seulement")
+140:        if t.ttype == GGML_Q8_0:
+=== python ===
+2.5.3
+  ```
+
+- **bash** `{"command": "./drave-core/target/release/drave 2>&1 | head -30; echo \"=== rc=$? ===\"", "description": "Run engine without args for usage"}`
+
+  ```
+usage: drave <modele.gguf|dossier-de-clusters> [--matrix NOM] [--threads N]
+       drave --drvm-inspect MODELE.drvm  en-tête, graphe et tenseurs DRVM
+       drave <modele> --infer (--ids 1,2,3 | --prompt TEXTE | --ids-file F)
+             [--n 32] [--temp 0] [--ctx 512] [--threads N]
+       drave <modele> --ppl FICHIER-IDS [--ctx N] [--limit N] [--dense]
+       drave --fusionner-trace T1 T2 [...] [--fusion-sortie F]
+                                     fusionne des traces de plusieurs processus,
+                                     ordonnées par le TEMPS MURAL, mesure la
+                                     dérive des horloges et confronte les deux
+                                     bouts de chaque lien. Ne charge aucun
+                                     modèle.
+       drave <modele> --reflexe-essai N [--ids-file F]
+                                     RÉFLEXE (C8) : un modèle TRONQUÉ à L
+                                     couches, tête appliquée à la fin de la
+                                     plage. Mesure l'accord de sa décision avec
+                                     celle du modèle entier, par profondeur :
+                                     combien de couches pour
+… [919 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n '\"--trace-flux\"\\|\"--flux-forcer\"\\|\"--ppl\"\\|\"--lo\\b\\|--lot\\|\"--act-thresh\"\\|\"--ctx\"' drave-core/src/main.rs | head -20", "description": "Find flag parsing definitions"}`
+
+  ```
+651:        (opt.ppl, "--ppl"), (opt.infer, "--infer"),
+1108:    // `--lot N > 1` n'est PAS une simple affaire de vitesse : le chemin par lots
+1464:            "--ppl" => { o.ppl = true; o.ids_file = Some(suivant(i).clone()); 2 }
+1543:            "--trace-flux" => { o.trace_flux = Some(suivant(i).clone()); 2 }
+1544:            "--flux-forcer" => { o.flux_forcer = Some(suivant(i).clone()); 2 }
+1611:            "--ctx" => { o.ctx = suivant(i).parse().unwrap(); o.ctx_impose = true; 2 }
+1617:            "--lot" => { o.lot = suivant(i).parse().unwrap(); 2 }
+1631:            "--act-thresh" => { o.act_thresh = suivant(i).parse().unwrap(); 2 }
+5306:    // `--lot T` : préremplissage par LOTS sur le fil. La référence locale est
+5472:mode de lot, le 4) : le lot part en f32 dense. À --lot 1, le mode choisi s'applique.");
+8344:effective est W+D : ce modèle N'EST PLUS celui du fichier. Exige --lot 1.");
+8952:        // mode 4 : `--flux-blocs --act-thresh 1.0 --lot 1` mourait).
+  ```
+
+- **bash** `{"command": "grep -n \"flux_forcer\" drave-core/src/main.rs | head -20; echo \"---\"; sed -n 8260,8300p drave-core/src/main.rs", "description": "Inspect flux-forcer loading and constraints"}`
+
+  ```
+1305:    flux_forcer: Option<String>,
+1544:            "--flux-forcer" => { o.flux_forcer = Some(suivant(i).clone()); 2 }
+1777:        trace_flux, trace_couches, flux_forcer, ..
+1844:    if let Some(chemin) = flux_forcer.as_deref() {
+6367:    if opt.trace_flux.is_some() || opt.flux_forcer.is_some() {
+8206:        ppl_profil, lot, profil_neurones, neurones_sortie, trace_flux, trace_couches, flux_forcer,
+8256:    if let Some(chemin) = flux_forcer.as_deref() {
+---
+                         r.listes.len() + r.listes_blocs.len());
+                mdl.flux_force = Some(r);
+            }
+            Err(e) => eprintln!("[flux] lecture impossible de {chemin} : {e}"),
+        }
+    }
+    if let Some(chemin) = trace_flux.as_deref() {
+        match model::TraceFlux::nouveau(chemin, trace_couches.clone(), mdl.cfg.hidden,
+                                        mdl.cfg.n_layer) {
+            Ok(t) => { println!("[trace] flux enregistré dans {chemin}"); mdl.trace = Some(t); }
+            Err(e) => eprintln!("[trace] impossible d'écrire {chemin} : {e}"),
+        }
+    }
+    // Texte brut : les identifiants viennent du tokenizer du modèle, donc du
+    // même découpage que celui qui a servi à l'ent
+… [1346 caractères tronqués]
+  ```
+
+- **bash** `{"command": "mkdir -p work/coalescence && ./drave-core/target/release/drave models/Qwen2.5-0.5B-Q8_0.gguf --tokenize --fichier data/wikitext2_test.txt --sortie work/coalescence/ids.txt 2>&1 | tail -3; wc -l work/coalescence/ids.txt 2>/dev/null; head -c 200 work/coalescence/ids.txt", "description": " … [46 caractères tronqués]`
+
+  ```
+85626 tokens écrits dans work/coalescence/ids.txt (vocabulaire du modèle : 151936)
+réversibilité : texte reconstruit identique ✅ (359041 octets)
+0 work/coalescence/ids.txt
+198,284,8397,425,10965,465,284,14731,8397,425,10965,465,374,458,6364,4531,1154,12425,323,33496,12089,659,1260,1030,264,8640,569,12,31,39400,3476,389,279,12425,4013,576,8596,304,220,17,15,15,15,659,109
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time ./drave-core/target/release/drave models/Qwen2.5-0.5B-Q8_0.gguf --ppl work/coalescence/ids.txt --limit 64 --ctx 64 --lot 1 --threads 4 2>&1 | tail -8", "description": "Baseline perplexity with 64 tokens"}`
+
+  ```
+paires (poids × activation) par token : attention 44.7 M · experts 0.0 M · partagé 454.9 M · scores 11 K · total 499.7 M
+    occupation des poids : 99.2 % de non-nuls (489995762 sur 493961216) — attention 99.1 % · experts 0.0 %
+    ⇒ si la représentation était CREUSE (non-nuls × activations vivantes, hypothèse) : 495.6 M paires par token au lieu de 499.6 M (÷1.01)
+    dont en listes (une paire y est un événement) : 0.0 M — le reste est dense (déquantifié ou f32)
+    part de l'attention dans le flux total : 9.0 %
+    postes (ms/token) : projets-attn 4.16 | rope 0.66 | attention 5.36 | proj+mlp 45.83 | somme 56.01 | reste (tête + échantillonnage) 10.93
+    dont tête de sortie 12.45 | notation log-sum-exp 1.31 (le reste du « reste » n'est pas chronométré)
+    dont attention : scores 0.16 | softmax 0.10 | somme pondérée + écriture KV 5.10
+[stderr]
+
+real	0m5,605s
+user	0m24,166s
+sys	0m0,570s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for th in 0 0.05; do echo \"=== thresh $th ===\"; ./drave-core/target/release/drave models/Qwen2.5-0.5B-Q8_0.gguf --ppl work/coalescence/ids.txt --limit 64 --ctx 64 --lot 1 --threads 4 --act-thresh $th 2>&1 | grep -iE \"perplexité|pa … [84 caractères tronqués]`
+
+  ```
+=== thresh 0 ===
+      63 tokens notés — perplexité cumulée 27.496  (14.7 tok/s)
+=== perplexité 27.4964 sur 63 tokens (0 événements, 4.3 s) ===
+    paires (poids × activation) par token : attention 44.7 M · experts 0.0 M · partagé 454.9 M · scores 11 K · total 499.7 M
+=== thresh 0.05 ===
+      63 tokens notés — perplexité cumulée 4532.741  (7.7 tok/s)
+=== perplexité 4532.7413 sur 63 tokens (439003095 événements, 8.2 s) ===
+    paires (poids × activation) par token : attention 39.9 M · experts 0.0 M · partagé 398.6 M · scores 11 K · total 438.5 M
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time ./drave-core/target/release/drave models/Qwen2.5-0.5B-Q8_0.gguf --ppl work/coalescence/ids.txt --limit 64 --ctx 64 --lot 1 --threads 4 --act-thresh 0 --trace-flux work/coalescence/base0.drvf 2>&1 | grep -iE \"perplexité|trace\"; … [80 caractères tronqués]`
+
+  ```
+[trace] flux enregistré dans work/coalescence/base0.drvf
+      63 tokens notés — perplexité cumulée 27.496  (15.1 tok/s)
+[trace] 3072 listes · 2750739 neurones actifs · 8 Mo
+=== perplexité 27.4964 sur 63 tokens (0 événements, 4.2 s) ===
+-rw-r--r--. 1 stephane stephane 8295241 24 nov 20:18 work/coalescence/base0.drvf
+[stderr]
+
+real	0m5,591s
+user	0m24,418s
+sys	0m0,564s
+  ```
+
