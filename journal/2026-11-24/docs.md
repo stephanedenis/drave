@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (11)
+## Commits du jour (12)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -19,6 +19,7 @@
 | 20:18 | `46911415` | ÉTAT — 3 999 MOTS | `en-cours.md`, `README.md`, `attention.md` (+14) |
 | 20:22 | `4bfc6bd8` | ÉTAT — 3 997 MOTS | `en-cours.md`, `README.md`, `docs.md` (+6) |
 | 22:23 | `e972f793` | ÉTAT — COMPTEURS (854 FICHES, 1 227 JSON) | `en-cours.md`, `roadmap.md`, `README.md` (+19) |
+| 23:51 | `a6286564` | JOURNAL — LA NUIT DU 24-25 : LE PAS TRANCHE À 3 GRAINES ET AUX DEUX TAILLES (À 1e-3 LE DENSE DIVERGE À 34 M, +2,09), LA LONGUEUR STABILISE (+0,27 À 11 M, +0,12 À 34 M), LE MIROIR CONFIRME | `en-cours.md`, `README.md`, `moteur.md` (+4) |
 
 ## Sessions actives ce jour
 
@@ -27,7 +28,7 @@
 - `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Clôturer les sessions du workspace (début 2026-11-22 09:31, 47.5 h) → [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md)
 - `b241c85d-2496-429c-b70e-fb63308fca7c` — Tu es le sous-agent « (début 2026-11-24 08:25, 0.3 h) → [rapport](../sessions/b241c85d-2496-429c-b70e-fb63308fca7c/rapport.md) · [digest](../sessions/b241c85d-2496-429c-b70e-fb63308fca7c/digest.md)
 - `f0a900f6-8039-4d1e-b9c5-c2526111472c` — Optimisation flux événements par coalescence (début 2026-11-24 20:10, 2.3 h) → [rapport](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/rapport.md) · [digest](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/digest.md)
-- `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` — Optimisation Drave natif par adressage Huffman (début 2026-11-24 07:39, 16.2 h) → [rapport](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) · [digest](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md)
+- `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` — Optimisation Drave natif par adressage Huffman (début 2026-11-24 07:39, 16.3 h) → [rapport](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) · [digest](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md)
 
 ## Mesures et rapports touchés
 

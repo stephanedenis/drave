@@ -12778,3 +12778,25 @@ mar 24 nov 2026 23:50:04 EST
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"journal/2026-11-24/README.md\"); s=p.read_text()\nnote = \"\"\"### La nuit du 24 au 25 : le pas tranche, à 3 graines et aux deux tailles (19 h 30 → 23 h 35)\n\n**Phase A — 11,3 M, 3 … [2148 caractères tronqués]`
+
+  ```
+ok
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+ok
+  T0 max : 4012 mots (budget 4 000)
+[still running after 60000ms; moved to background job bash-673]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 👤 Utilisateur
+
+background job bash-667 (bash: sleep 3600; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -E "DEBUT|FIN" work/listes/nuit-24-11.log | tail -3; ls reports/listes-nuit-*.json | wc -l) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **job_output** `{"job_id": "bash-673", "timeout_ms": 120000, "wait": true}`
+
+  ```
+7 files changed, 55 insertions(+), 13 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=re.sub(r\"\\*\\*Mis à jour : [^*]+\\*\\*\", \"**Mis à jour : 2026-11-25, 0 h 00 HNE (la nuit a livré ; portes à 5 h)**\", s)\np. … [464 caractères tronqués]`

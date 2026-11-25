@@ -7,14 +7,14 @@
 | Identifiant | `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 07:39 |
-| Durée | 16.2 h |
+| Durée | 16.3 h |
 | Tours | 13 |
-| Messages | 839 |
-| Appels d'outils | 828 |
+| Messages | 841 |
+| Appels d'outils | 830 |
 | Fichiers touchés | 25 |
-| Commandes | 673 |
+| Commandes | 674 |
 | Sous-agents | 0 |
-| Commits | 85 |
+| Commits | 86 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -697,7 +697,7 @@ la passe du matin et la clôture avant 8 h.
 
 ### Tour 13 — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résiden … [1161 caractères tronqués]
 
-*36 appels d'outils.* Actions notables :
+*38 appels d'outils.* Actions notables :
 
 - bash — État de la nuit au round 3
 - bash — Fichiers de nuit et table
@@ -713,7 +713,7 @@ la passe du matin et la clôture avant 8 h.
 - bash — Écrire et committer la longueur 10k
 - bash — Voir la ligne exacte
 - bash — Voir la puce listes actuelle
-- … et 10 autres
+- … et 11 autres
 
 **Synthèse produite :**
 
@@ -793,7 +793,7 @@ la passe du matin et la clôture avant 8 h.
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 633 autres
+- … et 634 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1026,4 +1026,5 @@ la passe du matin et la clôture avant 8 h.
 - NUIT PHASE E — LE COÛT DE LA PARCIMONIE DÉCROÎT AVEC LA TAILLE : À 10 000 PAS, LE 34,3 M PAIE +0,118 BPB QUAND LE 11,3 M PAIE +0,268 ; LE « COÛT FIXE » EST FIXE
 - ÉTAT — LA PUCE LISTES SE COMPACTE (3 995 MOTS)" 2>&1 | tail -1; date
 - JOURNAL — LA NUIT DU 24-25 : LE PAS TRANCHE À 3 GRAINES ET AUX DEUX TAILLES (À 1e-3 LE DENSE DIVERGE À 34 M, +2,09), LA LONGUEUR STABILISE (+0,27 À 11 M, +0,12 
+- ÉTAT — EN-TÊTE AU 25/11, 3 995 MOTS" 2>&1 | tail -1; date; pgrep -f "bash -c sleep 45756" >/dev/null && echo "portes 5 h ✓" || echo "portes absentes"
 

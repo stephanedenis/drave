@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-25, 0 h 00 HNE (la nuit a livré : le pas tranche à 3 graines et deux tailles, la longueur stabilise, le miroir confirme ; portes à 5 h)**
+**Mis à jour : 2026-11-25, 0 h 00 HNE (la nuit a livré ; portes à 5 h)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 
