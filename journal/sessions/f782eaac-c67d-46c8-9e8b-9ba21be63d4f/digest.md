@@ -13296,3 +13296,21 @@ pas encore démarrée
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-campagne-w2048.md\"); s=p.read_text()\ni=s.find(\"## 7. Verdict du chantier\")\nif i<0: print(\"section absente\"); raise SystemExit\nnew = \"\"\"## 7. Verdict du ch … [3047 caractères tronqués]`
+
+  ```
+ok
+     · compteurs : en-cours.md dit 1233 JSON, le disque en a 1235
+ok
+  T0 max : 4009 mots (budget 4 000)
+[still running after 60000ms; moved to background job bash-699]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-699", "timeout_ms": 120000, "wait": true}`
+
+  ```
+9 files changed, 201 insertions(+), 50 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"**Listes** : clos — la qualité suit le **pas** (bifurcation ~5,5e-4, retard long qui se résorbe) ; le format vit par … [781 caractères tronqués]`
