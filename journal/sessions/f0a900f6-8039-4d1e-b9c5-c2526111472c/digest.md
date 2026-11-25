@@ -3790,3 +3790,133 @@ M  tools/consolidation_efferente.py
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/msg-mapfold.txt <<'EOF'\nMAP-FOLD AFFÉRENT — LA CONSOLIDATION EST DIRECTION-AGNOSTIQUE (MÊME FRAME À 0,18 % PRÈS, MÊME PRÉ-ACTIVATION 30/30) ; LE MODE EST UN CHOIX DE WORKING SET : PULL SI S<D, PUSH SI D<S, ET LE FPGA REST … [1965 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-145]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-145", "timeout_ms": 240000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+fatal: cannot lock ref 'HEAD': is at e972f7935000482abcfd132d99bb12e2adb6be63 but expected feecaa1243cfcd3e86b2db4fe1d8c621e48b9605
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -3; echo \"=== HEAD stat ===\"; git show --stat --oneline HEAD | head -15; echo \"=== status ===\"; git status --short | head -12", "description": "Inspect concurrent commit and staged state"}`
+
+  ```
+e972f793 ÉTAT — COMPTEURS (854 FICHES, 1 227 JSON)
+feecaa12 NUIT — LA LONGUEUR, 3 GRAINES : LE CREUX NE RATTRAPE PAS, L'ÉCART PASSE DE 0,2272 (3 000 PAS) À 0,2797 (6 000 PAS), SOIT +0,052 BPB À 7,8 σ ; LE DENSE EST À 1,8912 ± 0,0063, LE HUBS À 2,1709 ± 0,0176
+98700a7c JOURNAL — LE 24/11 : LA CONSOLIDATION EFFÉRENTE EST MESURÉE (÷886 ADRESSES, ÷355 OCTETS, 30/30 EXACTE) ; LE FRAME CONSOLIDÉ RESTE 1,7×/9× L'ACTIVATION SI LE DESTINATAIRE A LES POIDS
+=== HEAD stat ===
+e972f793 ÉTAT — COMPTEURS (854 FICHES, 1 227 JSON)
+ docs/pilotage/en-cours.md                          |   8 +-
+ docs/pilotage/roadmap.md                           |   2 +-
+ journal/2026-11-24/README.md                       |   7 +-
+ journal/2026-11-24/attention.md                    |   2 +-
+ journal/2026-11-24/distribue.md                    |   2 +-
+ journal/2026-11-24/docs.md                         |   2 +-
+ journal/2026-11-24/memoire.md                      |   2 +-
+ journal/2026-11-24/mesures.md                      |   7 +-
+ journal/2026-11-24/modele.md                       |   2 +-
+ journal/2026-11-24/moteur.md                       |   2 +-
+ journal/2026-11-24/portes.md                       |   2 +-
+ journal/
+… [376 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git show --stat --oneline e972f793 | tail -12; echo \"=== tracked? ===\"; git ls-tree -r --name-only HEAD | grep -E \"map-fold|coalescence|consolidation\" ; echo \"=== files ===\"; ls -l reports/rapport-map-fold-afferent.md reports/c … [228 caractères tronqués]`
+
+  ```
+journal/README.md                                  |   4 +-
+ journal/THEMES.md                                  |   2 +-
+ journal/sessions/MANIFEST.md                       |   6 +-
+ .../f0a900f6-8039-4d1e-b9c5-c2526111472c/digest.md | 153 +++++++++++++++++
+ .../rapport.md                                     |  18 +-
+ .../f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md |  24 +++
+ .../rapport.md                                     |  16 +-
+ reports/INDEX.md                                   |   3 +-
+ reports/consolidation-efferente.json               | 181 +++++++++++++++++----
+ reports/rapport-map-fold-afferent.md               | 153 +++++++++++++++++
+ tools/consolidation_efferente.py                   |   7 +
+ 22 files changed, 536 insertions(+), 69 deletions(-)
+=== tracked? ===
+reports/a80-porte-consolidation.json
+reports/coalescence-adresses.json
+reports/coalescence-join-seuils.json
+reports/coalescence-join.json
+reports/consolidation-efferente.json
+reports/rapport-a80-porte-consolidation.md
+reports/rapport-coalescence-flux.md
+reports/rapport-consolidation-balayage.md
+reports/rapport-consolidation-c7.md
+reports/rapport-consolidation-efferente.md
+reports/rapport-consolidation-struc
+… [1200 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"=== HEAD en-cours ===\"; git show HEAD:docs/pilotage/en-cours.md | grep -E \"fichiers / JSON|map-fold\" | head -3; echo \"=== HEAD roadmap ===\"; git show HEAD:docs/pilotage/roadmap.md | grep -o \"map-fold[^|]*\" | head -2; ec … [230 caractères tronqués]`
+
+  ```
+=== HEAD en-cours ===
+- **A6.2 / A5** (24/11) : **17,3 Go lus** = le **chargement** (une couche : 1,96 Go) ; lot **+31 %**, cache RAM **sans effet**, manque le **flux** — [A6.2](../../reports/rapport-a6.2-residence.md) ; 27B : fenêtre **nulle**, **seul gain 0,75× : 1,55 contre 1,71 b/p** — [A5](../../reports/rapport-localite-poids-27b.md) ; **coalescence** : joint `o+d` **÷2** ; **consolidation** **÷886**/**÷355**, exacte ; **map-fold** : pull si S<D, push si D<S ([joint](../../reports/rapport-coalescence-flux.md), [consolidation](../../reports/rapport-consolidation-efferente.md), [map-fold](../../reports/rapport-map-fold-afferent.md)).
+| fichiers / JSON de résultats | **855** / **1228** | `reports/*.md` / `reports/*.json` |
+=== HEAD roadmap ===
+map-fold** (24/11) : pull si S<D, push si D<S, le FPGA est borné par les événements ([fiche](../../reports/rapport-map-fold-afferent.md)) ; **A2.6 clos** (experts 7,0 Go/s, **clusters comptés**, **décision branchée** : VRAM/RAM/refus) ; A3.2/A3.3, A8.3c/d mesurés ; le [lot](../theorie/glossaire/entrees/lot.md) ne divise pas les lectures denses (+27 %) ; **les listes** (23/11) : Huffman **×2,10**, **préfixe imposé −38 %**, **`liste-h` dans D
+… [736 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Le résultat map-fold est dans l'arbre ; je le consigne au journal (le commit concurrent a balayé la fiche)
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-24/moteur.md", "limit": 14, "offset": 28}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-24/moteur.md</path>
+<type>file</type>
+<content>
+28: - `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` — Optimisation Drave natif par adressage Huffman (début 2026-11-24 07:39, 14.8 h) → [rapport](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) · [digest](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md)
+29: 
+30: <!-- notes -->
+31: **Coalescence des flux (20 h 10 → 20 h 45).** La question — « peut-on additionner les événements
+32: avant de les écrire pour réduire le flux ? » — a deux réponses mesurées, et elles n'ont pas le
+33: même signe. **Adresses voisines** : ÷2 d'octets, mais la PPL de rejeu passe de 27,4964 à
+34: **157,5589** (×5,73) ; le contrôle **sans addition** fait **mieux** (72,4847, ×2,64) —
+35: additionner au mauvais canal est pire que jeter. **Mêmes adresses** (le résidu `o + d`) :
+36: 2 752 046 → **1 376 069** événements, 8,30 → **4,15 Mo**, PPL **27,5080** contre **27,5087** —
+37: ÷2 sans perte. La leçon : la coalescence n'est pas une propriété de la taille, c'est une
+38: propriété de l'**algèbre** du consommateur ; l'axe des adresses n'a pas de métrique
+39: (cos adjacent de `ffn_gat
+… [142 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-24/moteur.md", "new_string": "(cos adjacent de `ffn_gate` = 0,031, comme au hasard) — [fiche](../reports/rapport-coalescence-flux.md).\n\n**Map-fold afférent (22 h 20).** Le même exercice avec les listes **afférentes** (u … [1255 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-24/moteur.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/journal_auto.py --jour 2026-11-24 2>&1 | tail -2; grep -n \"Map-fold afférent\" journal/2026-11-24/moteur.md | head -2; git status --short | head -8", "description": "Regenerate journal and check note preserved"}`
+
+  ```
+journal/THEMES.md
+10 fichiers écrits · 47 commits classés
+41:**Map-fold afférent (22 h 20).** Le même exercice avec les listes **afférentes** (une par
+M  journal/2026-11-24/README.md
+M  journal/2026-11-24/docs.md
+ M journal/2026-11-24/moteur.md
+M  journal/README.md
+M  journal/sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md
+?? reports/listes-nuit-10k-hubs.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add journal && git commit -m \"JOURNAL — MAP-FOLD : LA CONSOLIDATION EST DIRECTION-AGNOSTIQUE (MÊME FRAME, MÊMES PRÉ-ACTIVATIONS 30/30) ; LE MODE EST UN WORKING SET (PULL SI S<D, PUSH SI D<S), LE FPGA RESTE BORNÉ PAR LES ÉVÉNEMEN … [95 caractères tronqués]`
+
+  ```
+started background job bash-150
+  ```
+
+- **job_output** `{"job_id": "bash-150", "timeout_ms": 240000, "wait": true}`

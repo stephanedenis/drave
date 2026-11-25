@@ -24,7 +24,7 @@
 - `4586c3b7-b963-4483-8177-54150a075c38` — Stratégies DRave natif sur FPGA (début 2026-11-24 19:12, 0.7 h) → [rapport](../sessions/4586c3b7-b963-4483-8177-54150a075c38/rapport.md) · [digest](../sessions/4586c3b7-b963-4483-8177-54150a075c38/digest.md)
 - `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Clôturer les sessions du workspace (début 2026-11-22 09:31, 47.5 h) → [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md)
 - `b241c85d-2496-429c-b70e-fb63308fca7c` — Tu es le sous-agent « (début 2026-11-24 08:25, 0.3 h) → [rapport](../sessions/b241c85d-2496-429c-b70e-fb63308fca7c/rapport.md) · [digest](../sessions/b241c85d-2496-429c-b70e-fb63308fca7c/digest.md)
-- `f0a900f6-8039-4d1e-b9c5-c2526111472c` — Optimisation flux événements par coalescence (début 2026-11-24 20:10, 2.2 h) → [rapport](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/rapport.md) · [digest](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/digest.md)
+- `f0a900f6-8039-4d1e-b9c5-c2526111472c` — Optimisation flux événements par coalescence (début 2026-11-24 20:10, 2.3 h) → [rapport](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/rapport.md) · [digest](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/digest.md)
 - `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` — Optimisation Drave natif par adressage Huffman (début 2026-11-24 07:39, 14.8 h) → [rapport](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) · [digest](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md)
 
 <!-- notes -->
@@ -37,4 +37,19 @@ additionner au mauvais canal est pire que jeter. **Mêmes adresses** (le résidu
 ÷2 sans perte. La leçon : la coalescence n'est pas une propriété de la taille, c'est une
 propriété de l'**algèbre** du consommateur ; l'axe des adresses n'a pas de métrique
 (cos adjacent de `ffn_gate` = 0,031, comme au hasard) — [fiche](../reports/rapport-coalescence-flux.md).
+
+**Map-fold afférent (22 h 20).** Le même exercice avec les listes **afférentes** (une par
+destination) : le frame est le **même** — écart 0,0000 % sur `attn_q`, +0,18 % sur `ffn_gate`
+(les en-têtes `D` contre `S`) — et le fold donne les **mêmes pré-activations** (30/30).
+La consolidation est donc **direction-agnostique** : le choix efférent/afférent n'est pas un
+codec, c'est un **mode**. Le critère est le **working set** : le pull (afférent) garde `S×2`
+(1,8 Ko) chaud et streame les poids ; le push (efférent) garde `D×4` (3,6–19,5 Ko) chaud.
+Sur le 0,5 B les deux tiennent en L1, donc c'est la **densité** (22 %) qui décide ; à 4k/14k,
+`ffn_gate` (accumulateur 57 Ko > L1) passe en pull et `ffn_down` en push. FPGA : 4,32 M
+événements = **38,4 ms** contre **0,89 ms** de DDR3 — borné par les **événements**, pas par les
+octets ; le CSR afférent est plus régulier (pas de scatter). [Fiche](../reports/rapport-map-fold-afferent.md).
+
+*Le commit `e972f793` s'intitule « compteurs 854/1227 » alors que son arbre porte **855/1228** :
+la fiche map-fold y a été emportée par le `git add` de l'autre session ; le contenu est juste,
+le titre est en retard d'un fichier.*
 <!-- /notes -->

@@ -7,14 +7,14 @@
 | Identifiant | `f0a900f6-8039-4d1e-b9c5-c2526111472c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 20:10 |
-| Durée | 2.2 h |
+| Durée | 2.3 h |
 | Tours | 4 |
-| Messages | 178 |
-| Appels d'outils | 202 |
+| Messages | 186 |
+| Appels d'outils | 210 |
 | Fichiers touchés | 12 |
-| Commandes | 145 |
+| Commandes | 150 |
 | Sous-agents | 0 |
-| Commits | 5 |
+| Commits | 6 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -193,7 +193,7 @@ Si le **destinataire possède les poids**, le frame d'activation (2,7 ko) reste 
 
 ### Tour 4 — en effet. Drave est basé sur les listes d'activations. ici, on ajoute des listes intermédiaires qui sont des produits de … [288 caractères tronqués]
 
-*19 appels d'outils.* Actions notables :
+*27 appels d'outils.* Actions notables :
 
 - bash — Read existing push/pull crossover report
 - bash — Read CPU cache sizes
@@ -209,13 +209,11 @@ Si le **destinataire possède les poids**, le frame d'activation (2,7 ko) reste 
 - bash — Sync JSON counter and recheck
 - bash — Run fast gates before map-fold commit
 - bash — Stage map-fold result files
-- … et 4 autres
+- … et 11 autres
 
 **Synthèse produite :**
 
-⏵ Exercice afférent : le consolidation est direction-agnostique, le mode map-fold est le vrai levier
-
-Je vérifie d'abord ce que le dépôt a déjà mesuré sur le croisement push/pull (pour ne pas le refaire), puis je mesure le frame **afférent** et les working sets qui décident du sens du map-fold.
+⏵ Le résultat map-fold est dans l'arbre ; je le consigne au journal (le commit concurrent a balayé la fiche)
 
 ## 3. Travail accompli
 
@@ -230,7 +228,7 @@ Je vérifie d'abord ce que le dépôt a déjà mesuré sur le croisement push/pu
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 0 | 2 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md` | 0 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-coalescence.sh` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-24/moteur.md` | 0 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-24/moteur.md` | 0 | 2 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/consolidation_efferente.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-consolidation-efferente.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-24/memoire.md` | 0 | 1 |
@@ -278,7 +276,7 @@ Je vérifie d'abord ce que le dépôt a déjà mesuré sur le croisement push/pu
 - **T1** Check trace value range and activation levels
 - **T1** Read activation levels function
 - **T1** Trace PPL activation level defaults
-- … et 105 autres
+- … et 110 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -417,4 +415,5 @@ Je vérifie d'abord ce que le dépôt a déjà mesuré sur le croisement push/pu
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/msg-consolidation.txt <<'EOF' CONSOLIDATION EFFÉRENTE — UNE LISTE PAR DESTINATION, SANS PERTE :
 - JOURNAL — LE 24/11 : LA CONSOLIDATION EFFÉRENTE EST MESURÉE (÷886 ADRESSES, ÷355 OCTETS, 30/30 EXACTE) ; LE FRAME CONSOLIDÉ RESTE 1,7×/9× L'ACTIVATION SI LE DES
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/msg-mapfold.txt <<'EOF' MAP-FOLD AFFÉRENT — LA CONSOLIDATION EST DIRECTION-AGNOSTIQUE (MÊME FRA
+- JOURNAL — MAP-FOLD : LA CONSOLIDATION EST DIRECTION-AGNOSTIQUE (MÊME FRAME, MÊMES PRÉ-ACTIVATIONS 30/30) ; LE MODE EST UN WORKING SET (PULL SI S<D, PUSH SI D<S)
 

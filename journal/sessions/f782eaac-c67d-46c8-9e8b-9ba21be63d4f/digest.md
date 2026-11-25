@@ -12575,3 +12575,13 @@ ok
 The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
   ```
 
+- **job_output** `{"job_id": "bash-658", "timeout_ms": 120000, "wait": true}`
+
+  ```
+create mode 100644 reports/rapport-map-fold-afferent.md
+mar 24 nov 2026 22:25:44 EST
+    pas     1 · bpb 7.3941 · 1 s
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "sleep 900; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -E \"DEBUT|FIN\" work/listes/nuit-24-11.log | tail -2; ls reports/listes-nuit-*.json | wc -l", "description": "Relever les 10 000 pas", "timeoutMs": 960000}`

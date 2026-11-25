@@ -9,10 +9,10 @@
 | Début | 2026-11-24 07:39 |
 | Durée | 14.8 h |
 | Tours | 13 |
-| Messages | 813 |
-| Appels d'outils | 803 |
+| Messages | 814 |
+| Appels d'outils | 804 |
 | Fichiers touchés | 25 |
-| Commandes | 658 |
+| Commandes | 659 |
 | Sous-agents | 0 |
 | Commits | 79 |
 | Compactages de contexte | 1 |
@@ -697,7 +697,7 @@ la passe du matin et la clôture avant 8 h.
 
 ### Tour 13 — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résiden … [1161 caractères tronqués]
 
-*11 appels d'outils.* Actions notables :
+*12 appels d'outils.* Actions notables :
 
 - bash — État de la nuit au round 3
 - bash — Fichiers de nuit et table
@@ -708,6 +708,7 @@ la passe du matin et la clôture avant 8 h.
 - bash — Écrire la longueur (6 000 pas, 3 graines)
 - bash — Committer la longueur
 - bash — Compteurs et état de la nuit
+- bash — Relever les 10 000 pas
 
 **Synthèse produite :**
 
@@ -787,7 +788,7 @@ la passe du matin et la clôture avant 8 h.
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 618 autres
+- … et 619 autres
 
 ## 4. Mesures et résultats marquants
 
