@@ -5,14 +5,14 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**7 commits** · **1 session(s)** · **4 thème(s)**
+**8 commits** · **1 session(s)** · **4 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | distribue | 1 | [distribue.md](distribue.md) |
-| docs | 2 | [docs.md](docs.md) |
+| docs | 3 | [docs.md](docs.md) |
 | mesures | 3 | [mesures.md](mesures.md) |
 | moteur | 1 | [moteur.md](moteur.md) |
 
@@ -33,6 +33,7 @@
 | 02:47 | `23d0cab5` | ÉTAT — 4 000 MOTS |
 | 03:31 | `bcbf81cc` | SYNTHÈSE — LE VERDICT DU CHANTIER LISTES APRÈS LA NUIT : LE PAS DÉCIDE (BIFURCATION ~5,5e-4, LE DENSE DIVERGE À 1e-3), LE RETARD EST LONG MAIS SE RÉSORBE (0,28 → 0,21 À 20 000 PAS), CE QUI SURVIT EST LE CODE D'ADRESSES, LE FORMAT, L'EXÉCUTION ET LE BUS |
 | 03:34 | `7ca10d6f` | ÉTAT — LA PUCE LISTES SE CLOS, COMPTEURS À JOUR (3 999 MOTS) |
+| 03:37 | `a9d1f0d6` | JOURNAL — LE 25/11 AVANT L'AUBE : LA NUIT A TOUT TRANCHÉ (LE PAS DÉCIDE, LA LONGUEUR SE RÉSORBE, A6.2 EST LE CHARGEMENT) |
 
 ## Le récit de la journée (écrit à la main)
 

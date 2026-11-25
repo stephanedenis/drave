@@ -13332,3 +13332,21 @@ create mode 100644 journal/2026-11-25/distribue.md
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"journal/2026-11-25/README.md\")\ns=p.read_text() if p.exists() else \"# Le 25 novembre 2026\\n\\n<!-- notes -->\\n\"\nnote = \"\"\"### La nuit aura tout tranché (0 h → 4 h)\n\n**Le  … [2065 caractères tronqués]`
+
+  ```
+ok
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+ok
+  T0 max : 4005 mots (budget 4 000)
+[still running after 60000ms; moved to background job bash-701]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-701", "timeout_ms": 120000, "wait": true}`
+
+  ```
+create mode 100644 journal/2026-11-25/moteur.md
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=re.sub(r\"\\*\\*Mis à jour : [^*]+\\*\\*\", \"**Mis à jour : 2026-11-25, 3 h 45 HNE (portes à 5 h)**\", s)\np.write_text(s); pri … [394 caractères tronqués]`

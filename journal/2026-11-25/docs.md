@@ -4,12 +4,13 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (2)
+## Commits du jour (3)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 02:44 | `01f124d7` | ÉTAT — 3 999 MOTS | `en-cours.md`, `README.md`, `mesures.md` (+5) |
 | 02:47 | `23d0cab5` | ÉTAT — 4 000 MOTS | `en-cours.md`, `README.md`, `docs.md` (+5) |
+| 03:37 | `a9d1f0d6` | JOURNAL — LE 25/11 AVANT L'AUBE : LA NUIT A TOUT TRANCHÉ (LE PAS DÉCIDE, LA LONGUEUR SE RÉSORBE, A6.2 EST LE CHARGEMENT) | `en-cours.md`, `README.md`, `distribue.md` (+8) |
 
 ## Sessions actives ce jour
 

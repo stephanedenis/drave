@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-25, 3 h 45 HNE (la nuit a tout tranché ; la passe de portes est à 5 h)**
+**Mis à jour : 2026-11-25, 3 h 45 HNE (portes à 5 h)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 
