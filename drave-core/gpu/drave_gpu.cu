@@ -601,6 +601,69 @@ __global__ void attn_kv_recombine(const float* __restrict__ part,
     }
 }
 
+// Lot : plusieurs jetons par bloc, les poids de la tuile en memoire partagee.
+__global__ void tete_q8_lot(const unsigned char* __restrict__ w,
+                            const int* __restrict__ x,
+                            float* __restrict__ out,
+                            int n_out, int nb, int B, int R) {
+    extern __shared__ unsigned char ws[];
+    const int n_in = nb * 32;
+    const int r0 = blockIdx.x * R;
+    const int nw = R * nb * 34;
+    for (int i = threadIdx.x; i < nw; i += blockDim.x)
+        ws[i] = w[(size_t)r0 * nb * 34u + i];
+    __syncthreads();
+    for (int idx = threadIdx.x; idx < B * R; idx += blockDim.x) {
+        const int b = idx / R, r = idx % R;
+        const int o = r0 + r;
+        if (o >= n_out) continue;
+        const unsigned char* p = ws + r * nb * 34;
+        const int* xb = x + (size_t)b * n_in;
+        float acc = 0.0f;
+        for (int bl = 0; bl < nb; ++bl) {
+            const float d = f16_en_f32(*reinterpret_cast<const unsigned short*>(p + bl * 34));
+            const signed char* q = reinterpret_cast<const signed char*>(p + bl * 34 + 2);
+            const int* xr = xb + bl * 32;
+            int s = 0;
+            #pragma unroll 8
+            for (int j = 0; j < 32; ++j) s += (int)q[j] * xr[j];
+            acc += d * (float)s;
+        }
+        out[(size_t)b * n_out + o] = acc;
+    }
+}
+__global__ void proj_q8_lot(const unsigned char* __restrict__ w,
+                            const int* __restrict__ x,
+                            float* __restrict__ out,
+                            int n_out, int nb, int B, int R, float sx) {
+    extern __shared__ unsigned char ws[];
+    const int n_in = nb * 32;
+    const int r0 = blockIdx.x * R;
+    const int nw = R * nb * 34;
+    for (int i = threadIdx.x; i < nw; i += blockDim.x)
+        ws[i] = w[(size_t)r0 * nb * 34u + i];
+    __syncthreads();
+    for (int idx = threadIdx.x; idx < B * R; idx += blockDim.x) {
+        const int b = idx / R, r = idx % R;
+        const int o = r0 + r;
+        if (o >= n_out) continue;
+        const unsigned char* p = ws + r * nb * 34;
+        const int* xb = x + (size_t)b * n_in;
+        float acc = 0.0f;
+        for (int bl = 0; bl < nb; ++bl) {
+            const float d = f16_en_f32(*reinterpret_cast<const unsigned short*>(p + bl * 34));
+            const signed char* q = reinterpret_cast<const signed char*>(p + bl * 34 + 2);
+            const int* xr = xb + bl * 32;
+            int s = 0;
+            #pragma unroll 8
+            for (int j = 0; j < 32; ++j) s += (int)q[j] * xr[j];
+            acc += d * (float)s;
+        }
+        out[(size_t)b * n_out + o] = acc * sx;
+    }
+}
+
+
 }  // extern "C"
 
 // ---------------------------------------------------------------------------

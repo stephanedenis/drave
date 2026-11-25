@@ -7,15 +7,15 @@
 | Identifiant | `f0a900f6-8039-4d1e-b9c5-c2526111472c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 20:10 |
-| Durée | 15.4 h |
-| Tours | 9 |
-| Messages | 294 |
-| Appels d'outils | 330 |
-| Fichiers touchés | 19 |
-| Commandes | 226 |
+| Durée | 16.0 h |
+| Tours | 10 |
+| Messages | 320 |
+| Appels d'outils | 353 |
+| Fichiers touchés | 21 |
+| Commandes | 246 |
 | Sous-agents | 0 |
-| Commits | 12 |
-| Compactages de contexte | 0 |
+| Commits | 13 |
+| Compactages de contexte | 1 |
 
 ## 1. Ce qui a été demandé
 
@@ -36,6 +36,8 @@
 **Tour 8** — go
 
 **Tour 9** — fais des essais sur les plus gros modèles orientés spikes
+
+**Tour 10** — optimise le moteur rust+cuda pour une performance maximale sur ces modèles
 
 ## 2. Déroulé, étape par étape
 
@@ -436,7 +438,7 @@ Le frame de spikes est **37× plus petit** que la trace d'activations du 0,5B (3
 
 ### Tour 9 — fais des essais sur les plus gros modèles orientés spikes
 
-*51 appels d'outils.* Actions notables :
+*52 appels d'outils.* Actions notables :
 
 - web_search
 - web_fetch
@@ -452,11 +454,66 @@ Le frame de spikes est **37× plus petit** que la trace d'activations du 0,5B (3
 - bash — Read Nord v4 chat/load code
 - bash — Read Nord v4 config and model structure
 - bash — Read Nord v4 generate and NordModel forward
-- … et 29 autres
+- … et 30 autres
 
 **Synthèse produite :**
 
-⏵ Trois Nord mesurés (1,088B, 618M, 140M) : rédaction de la fiche « les plus gros »
+⏵ Synthèse : le plus gros tourne, mais le 216M reste le meilleur
+
+**Les trois Nord sont passés au banc — le 1,088B tourne sur CPU — et le résultat est net : le plus gros n'est pas le meilleur, et le 7–70B annoncé n'a pas de poids public.**
+
+\## Ce qui est mesuré
+
+| modèle | params | PPL (jetons) | zones actives | sortie | spikes/jeton | frame/jeton | forward |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Nord v5 1,088B** | 1 088,6 M | **457,9** (64) | **23,6 %** | 7,1 % | **62 793** | **33 280 o** | 2,3 s / 64 |
+| **Nord v4.2 618M** | 618,8 M | **265,7** (64) | **11,3 %** | 20,0 % | **19 062** | **21 120 o** | 1,2 s / 64 |
+| **Nord v4 140M** | 139,9 M | **415,1** (64) | **13,4 %** | 10,0 % | **4 661** | **4 340 o** | 0,4 s / 64 |
+| **SpikeGPT 216M** | 216 M | **201,1** (1 023) | **10,3 %** | — | **2 841** | **3 456 o** | 34 ms/jeton |
+| Qwen 0.5B 8 bits | 500 M | **26,86** (64) | 8 bits | — | 666 | 129 613 o | — |
+
+Le **1,088B** (13,07 Go, checkpoint HF Apache-2.0) est le plus gros **exécutable**, mais le **moins bon** des Nord (457,9) : il est sous-entraîné (27 000 pas, perte 4,4) et son README est un texte de promotion. Le **618M** (perte 3,65) est le meilleur de la famille (265,7). Le **SpikeGPT 216M** reste le meilleur **langage spike public** mesuré (201,1 sur 1 023 jetons — les PPL ne sont pas contrôlées entre tailles, données et longueurs).
+
+\## La sparsité du README n'est pas celle du frame
+
+Le « 93 % » du Nord v5 est le taux de **sortie** (le readout : 7,1 % actif). Les **zones intermédiaires** sont à **23,6 %**, et c'est elles qui font le trafic : **62 793 spikes** et **33,3 Ko** de bitmap par jeton (13 canaux × 10 pas × 2 048). Le 618M : 19 062 spikes, 21,1 Ko ; le 140M : 4 661, 4,3 Ko ; le SpikeGPT 216M : 2 841, 3,5 Ko.
+
+Autrement dit, **le plus gros a 22× plus de spikes et 9,6× plus de frame que le 216M**, pour une qualité inférieure sur l'échantillon. La sparsité d'un SNN se lit **par zone et par pas**, jamais au seul taux de sortie.
+
+\## Ce qui existe vraiment
+
+- **Le plus gros téléchargeable** : Nord 1,088B (13 Go), 618M (7,4 Go), 140M (1,7 Go) — HF `zerdovzad/Nord-AI`, Apache-2.0.
+- **Le plus gros crédible** : SpikeGPT 216M (Apache-2.0, 1 023 jetons).
+- **Le plus gros annoncé** : SpikeLLM 7–70B (ICLR 2025) — **pas de poids public**, le dépôt GitHub est un stub ; SpikeLM (BERT-base) non plus ; le Spikformer V2 (vision, ~173M) est sur Google Drive, non exécuté ; l'URCHIN (4,23M) est un papier BabyLM.
+
+\## Livrables
+
+- Fiche : [`reports/rapport-g
+… [1032 caractères tronqués]
+
+### Tour 10 — optimise le moteur rust+cuda pour une performance maximale sur ces modèles
+
+*22 appels d'outils.* Actions notables :
+
+- bash — Inspect GPU code size, flags and integration
+- bash — List CUDA kernels and compile command
+- bash — Read Q8 projection kernel and GPU API
+- bash — Read GPU proj/tete kernel selection
+- bash — Find GPU model flags and A5.4 report
+- bash — Read GPU init gate and gpu-banc benchmark
+- bash — Run GPU head benchmark baseline
+- bash — Read MatriceGpu, Gpu and charger_tete
+- bash — Locate kernel loading and gpu-banc dispatch
+- bash — Read gpu-banc head loading code
+- bash — Read Gpu field init and construction
+- bash — Add batch kernels, Rust API and benchmark, build
+- bash — Show full CUDA and Rust build errors
+- bash — Inspect CUDA file structure around insertion
+- … et 8 autres
+
+**Synthèse produite :**
+
+⏵ Écriture de la fiche et du JSON du lot GPU
 
 ## 3. Travail accompli
 
@@ -483,6 +540,8 @@ Le frame de spikes est **37× plus petit** que la trace d'activations du 0,5B (3
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-spikegpt-216m.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/apprentissage.md` | 0 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-gros-modeles-spikes.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-gpu-lot.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/gpu-lot.json` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -526,7 +585,7 @@ Le frame de spikes est **37× plus petit** que la trace d'activations du 0,5B (3
 - **T1** Check trace value range and activation levels
 - **T1** Read activation levels function
 - **T1** Trace PPL activation level defaults
-- … et 186 autres
+- … et 206 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -672,4 +731,5 @@ Le frame de spikes est **37× plus petit** que la trace d'activations du 0,5B (3
 - JOURNAL — SPIKEGPT-216M : 10,3 % DE SPIKES, 2 841 PAR JETON, 3 456 o DE FRAME, PPL 201 ; LE RÉFRACTAIRE EST DANS LE MODÈLE, LA QUALITÉ EST LE PRIX" 2>&1 | tail 
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-gros-modeles-spikes.md reports/nord-v5-1b.json reports/nord-v42-618m.json reports/
 - JOURNAL — GROS MODÈLES SPIKE : LE NORD 1,088B TOURNE (458), LE 618M 266, LE 140M 415 ; LE 216M RESTE LE MEILLEUR (201) ; LE 7B SANS POIDS" 2>&1 | tail -5
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add drave-core/gpu/drave_gpu.cu drave-core/gpu/drave_gpu.ptx drave-core/src/gpu.rs drave-core/src/main
 

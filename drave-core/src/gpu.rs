@@ -156,6 +156,8 @@ pub struct Gpu {
     f_proj: *mut c_void,
     f_tete_warp: *mut c_void,
     f_proj_warp: *mut c_void,
+    f_tete_lot: *mut c_void,
+    f_proj_lot: *mut c_void,
     f_mxfp4_warp: *mut c_void,
     f_q4k_warp: *mut c_void,
     f_q6k_warp: *mut c_void,
@@ -263,6 +265,14 @@ impl Gpu {
                 eprintln!("{}", erreur(rc, "fonction proj_q8_warp"));
                 return None;
             }
+            let nom_tl = std::ffi::CString::new("tete_q8_lot").unwrap();
+            let mut f_tete_lot: *mut c_void = std::ptr::null_mut();
+            let rc = cuModuleGetFunction(&mut f_tete_lot, module, nom_tl.as_ptr());
+            if rc != 0 { eprintln!("{}", erreur(rc, "fonction tete_q8_lot")); return None; }
+            let nom_pl = std::ffi::CString::new("proj_q8_lot").unwrap();
+            let mut f_proj_lot: *mut c_void = std::ptr::null_mut();
+            let rc = cuModuleGetFunction(&mut f_proj_lot, module, nom_pl.as_ptr());
+            if rc != 0 { eprintln!("{}", erreur(rc, "fonction proj_q8_lot")); return None; }
             let nom_mx = std::ffi::CString::new("proj_mxfp4_warp").unwrap();
             let mut f_mxfp4_warp: *mut c_void = std::ptr::null_mut();
             let rc = cuModuleGetFunction(&mut f_mxfp4_warp, module, nom_mx.as_ptr());
@@ -346,7 +356,7 @@ impl Gpu {
                 fn cuMemGetInfo_v2(libre: *mut usize, total: *mut usize) -> c_int;
             }
             cuMemGetInfo_v2(&mut libre, &mut total);
-            Some(Gpu { ctx, module, f_tete, f_proj, f_tete_warp, f_proj_warp,
+            Some(Gpu { ctx, module, f_tete, f_proj, f_tete_warp, f_proj_warp, f_tete_lot, f_proj_lot,
                        f_mxfp4_warp, f_q4k_warp, f_q6k_warp, f_attn_scores,
                        f_attn_topk_histo, f_attn_topk_compte, f_attn_topk_ecrit,
                        f_attn_topk_somme, f_attn_topk_tout,
@@ -378,6 +388,28 @@ impl Gpu {
             cuMemAlloc_v2(&mut x_dev, nb * 32 * 4);
             let mut out_dev: u64 = 0;
             cuMemAlloc_v2(&mut out_dev, n_out * 4);
+            Some(MatriceGpu { poids, x_dev, out_dev, n_out, nb, octets_poids })
+        }
+    }
+
+    /// Comme `charger_tete`, mais réserve `b` jetons d'activations et `b`
+    /// sorties : le lot fait relire les poids une seule fois pour `b` jetons.
+    pub fn charger_lot(&self, blocs: &[u8], n_out: usize, nb: usize, b: usize) -> Option<MatriceGpu> {
+        cu_ctx(self.ctx);
+        let octets_poids = n_out.checked_mul(nb)?.checked_mul(34)?;
+        if blocs.len() < octets_poids { return None; }
+        unsafe {
+            let mut poids: u64 = 0;
+            let rc = cuMemAlloc_v2(&mut poids, octets_poids);
+            if rc != 0 { eprintln!("{}", erreur(rc, "allocation des poids")); return None; }
+            let rc = cuMemcpyHtoD_v2(poids, blocs.as_ptr() as *const c_void, octets_poids);
+            if rc != 0 { return None; }
+            let mut x_dev: u64 = 0;
+            let rc = cuMemAlloc_v2(&mut x_dev, b * nb * 32 * 4);
+            if rc != 0 { return None; }
+            let mut out_dev: u64 = 0;
+            let rc = cuMemAlloc_v2(&mut out_dev, b * n_out * 4);
+            if rc != 0 { return None; }
             Some(MatriceGpu { poids, x_dev, out_dev, n_out, nb, octets_poids })
         }
     }
@@ -1462,6 +1494,81 @@ repli CPU");
             if rc != 0 { return None; }
             let mut out = vec![0f32; m.n_out];
             let rc = cuMemcpyDtoH_v2(out.as_mut_ptr() as *mut c_void, m.out_dev, m.n_out * 4);
+            if rc != 0 { return None; }
+            Some(out)
+        }
+    }
+
+    /// Tête en **lot** : `b` jetons, les poids de la tuile lus une fois.
+    pub fn tete_lot(&self, m: &MatriceGpu, x: &[i32], b: usize) -> Option<Vec<f32>> {
+        cu_ctx(self.ctx);
+        let n_in = m.nb * 32;
+        if x.len() < b * n_in { return None; }
+        let r = ((65536 / (m.nb * 34)).min(32)).max(1);
+        unsafe {
+            let rc = cuMemcpyHtoD_v2(m.x_dev, x.as_ptr() as *const c_void, b * n_in * 4);
+            if rc != 0 { return None; }
+            let mut p_poids = m.poids; let mut p_x = m.x_dev; let mut p_out = m.out_dev;
+            let n_out = m.n_out as c_int; let nb = m.nb as c_int;
+            let bb = b as c_int; let rr = r as c_int;
+            let mut params: [*mut c_void; 7] = [
+                &mut p_poids as *mut u64 as *mut c_void,
+                &mut p_x as *mut u64 as *mut c_void,
+                &mut p_out as *mut u64 as *mut c_void,
+                &n_out as *const c_int as *mut c_void,
+                &nb as *const c_int as *mut c_void,
+                &bb as *const c_int as *mut c_void,
+                &rr as *const c_int as *mut c_void,
+            ];
+            let fils: c_uint = 256;
+            let blocs = ((m.n_out + r - 1) / r) as c_uint;
+            let partage = (r * m.nb * 34) as c_uint;
+            let rc = cuLaunchKernel(self.f_tete_lot, blocs.min(65535), 1, 1, fils, 1, 1,
+                                    partage, std::ptr::null_mut(), params.as_mut_ptr(),
+                                    std::ptr::null_mut());
+            if rc != 0 { eprintln!("{}", erreur(rc, "lancement tete_q8_lot")); return None; }
+            let rc = cuCtxSynchronize();
+            if rc != 0 { return None; }
+            let mut out = vec![0f32; b * m.n_out];
+            let rc = cuMemcpyDtoH_v2(out.as_mut_ptr() as *mut c_void, m.out_dev, b * m.n_out * 4);
+            if rc != 0 { return None; }
+            Some(out)
+        }
+    }
+
+    /// Projection en **lot** : `b` jetons, mêmes tuiles que la tête.
+    pub fn proj_lot(&self, m: &MatriceGpu, x: &[i32], b: usize, sx: f32) -> Option<Vec<f32>> {
+        cu_ctx(self.ctx);
+        let n_in = m.nb * 32;
+        if x.len() < b * n_in { return None; }
+        let r = ((65536 / (m.nb * 34)).min(32)).max(1);
+        unsafe {
+            let rc = cuMemcpyHtoD_v2(m.x_dev, x.as_ptr() as *const c_void, b * n_in * 4);
+            if rc != 0 { return None; }
+            let mut p_poids = m.poids; let mut p_x = m.x_dev; let mut p_out = m.out_dev;
+            let n_out = m.n_out as c_int; let nb = m.nb as c_int;
+            let bb = b as c_int; let rr = r as c_int;
+            let mut params: [*mut c_void; 8] = [
+                &mut p_poids as *mut u64 as *mut c_void,
+                &mut p_x as *mut u64 as *mut c_void,
+                &mut p_out as *mut u64 as *mut c_void,
+                &n_out as *const c_int as *mut c_void,
+                &nb as *const c_int as *mut c_void,
+                &bb as *const c_int as *mut c_void,
+                &rr as *const c_int as *mut c_void,
+                &sx as *const f32 as *mut c_void,
+            ];
+            let fils: c_uint = 256;
+            let blocs = ((m.n_out + r - 1) / r) as c_uint;
+            let partage = (r * m.nb * 34) as c_uint;
+            let rc = cuLaunchKernel(self.f_proj_lot, blocs.min(65535), 1, 1, fils, 1, 1,
+                                    partage, std::ptr::null_mut(), params.as_mut_ptr(),
+                                    std::ptr::null_mut());
+            if rc != 0 { eprintln!("{}", erreur(rc, "lancement proj_q8_lot")); return None; }
+            let rc = cuCtxSynchronize();
+            if rc != 0 { return None; }
+            let mut out = vec![0f32; b * m.n_out];
+            let rc = cuMemcpyDtoH_v2(out.as_mut_ptr() as *mut c_void, m.out_dev, b * m.n_out * 4);
             if rc != 0 { return None; }
             Some(out)
         }

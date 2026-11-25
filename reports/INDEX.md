@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **855 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **856 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -250,6 +250,7 @@
 | [rapport-gold-reel-50.md](rapport-gold-reel-50.md) | R0.7 / B13 — le gold réel étendu : 50 phrases que l'heuristique rate, et ce qu'elles disent |
 | [rapport-gold-split.md](rapport-gold-split.md) | B13 — le gold coupé en dev/test : les gains généralisent (test 0,9815, dev 0,9811) |
 | [rapport-gpt-oss-perplexite.md](rapport-gpt-oss-perplexite.md) | Perplexité de gpt-oss : deux bugs réels, une prémisse fausse |
+| [rapport-gpu-lot.md](rapport-gpu-lot.md) | Le lot Q8 sur GPU — la tête 2–3× le noyau warp et 14× le CPU ; le noyau reste borné par le calcul |
 | [rapport-gpu-scatter-grille.md](rapport-gpu-scatter-grille.md) | P1b — la grille : la banque est un remède à la contention, pas un accélérateur |
 | [rapport-gpu-scatter.md](rapport-gpu-scatter.md) | P1 — la dispersion GPU optimisée bat la projection FPGA |
 | [rapport-gpu-scores.md](rapport-gpu-scores.md) | Noyau GPU de scores d'attention — le premier des trois du top-k |

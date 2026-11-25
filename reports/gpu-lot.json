@@ -1,0 +1,25 @@
+{
+ "modele": "Qwen2.5-0.5B-Q8_0",
+ "tete": [151936, 896],
+ "blocs": 28,
+ "gpu": "Quadro RTX 5000 (sm_75)",
+ "noyau_serie": "tete_q8_warp",
+ "noyau_lot": "tete_q8_lot",
+ "tuile_lignes": 32,
+ "fils": 256,
+ "limite_8192": [
+  {"B": 8, "serie_ms": 1.1, "lot_ms": 0.5, "x": 2.38, "ecart": 2.2e-7},
+  {"B": 16, "serie_ms": 2.0, "lot_ms": 0.7, "x": 2.84, "ecart": 2.1e-7},
+  {"B": 32, "serie_ms": 4.1, "lot_ms": 1.3, "x": 3.12, "ecart": 1.9e-7},
+  {"B": 64, "serie_ms": 8.3, "lot_ms": 2.8, "x": 2.91, "ecart": 2.3e-7}
+ ],
+ "complet": [
+  {"B": 8, "serie_ms": 15.6, "lot_ms": 5.6, "x": 2.77, "ecart": 2.1e-7},
+  {"B": 16, "serie_ms": 28.7, "lot_ms": 10.0, "x": 2.88, "ecart": 2.3e-7},
+  {"B": 32, "serie_ms": 55.5, "lot_ms": 23.8, "x": 2.33, "ecart": 2.3e-7},
+  {"B": 64, "serie_ms": 104.3, "lot_ms": 51.3, "x": 2.03, "ecart": 3.1e-7}
+ ],
+ "cpu_ms_64": 704.0,
+ "lot_ms_64": 51.3,
+ "x_cpu": 13.7
+}

@@ -674,6 +674,7 @@ sont ignorés", modes.len(), modes.join(", "), modes[0]);
     if opt.banc_kv > 0 { run_banc_kv(opt); return; }
     if opt.banc_topk > 0 { run_banc_topk(opt); return; }
     if opt.gpu_banc { run_gpu_banc(opt); return; }
+    if opt.gpu_banc_lot { run_gpu_banc_lot(opt); return; }
     if opt.k3_essai { run_k3_essai(opt.couches); return; }
     if opt.plan { run_plan(opt); return; }
     if opt.tokenize { run_tokenize(opt); return; }
@@ -1179,7 +1180,7 @@ fn fils(opt: &Options) -> usize {
 #[derive(Default)]
 struct Options {
     // --- sélection du mode
-    infer: bool, ppl: bool, plan: bool, tokenize: bool, gpu_banc: bool, k3_essai: bool,
+    infer: bool, ppl: bool, plan: bool, tokenize: bool, gpu_banc: bool, gpu_banc_lot: bool, k3_essai: bool,
     /// C1 — descripteur de topologie de régions (docs/plan-cerveau-complet.md).
     topologie: Option<String>,
     /// C1b — identifiant de MA région, sur un nœud relais.
@@ -1529,6 +1530,7 @@ fn analyser(args: &[String]) -> Options {
             "--pas-max" => { o.pas_max = suivant(i).parse().ok(); 2 }
             "--tokenize" => { o.tokenize = true; 1 }
             "--gpu-banc" => { o.gpu_banc = true; 1 }
+            "--gpu-banc-lot" => { o.gpu_banc_lot = true; 1 }
             // Test de fumée de la couche 0 de Kimi-K3, **sur un modèle même
             // incomplet** (les tenseurs de la couche 0 arrivent tôt) : c'est ce
             // qui permet de déboguer la structure avant la fin d'un transfert de
@@ -6695,6 +6697,50 @@ fn run_gpu_banc(opt: Options) {
 /// fine) et publie le débit et le temps par expert, séparément du noyau — sans quoi on ne
 /// saurait pas s'il faut streamer (double tampon, transferts recouverts) ou cesser de
 /// transférer.
+/// Banc du **lot** : la tête Q8_0 sur B jetons, série (une passe par jeton)
+/// contre lot (les poids lus une fois). Le contrôle est l'écart aux sorties
+/// série, et le coût de transfert est inclus dans les deux temps.
+fn run_gpu_banc_lot(opt: Options) {
+    use std::time::Instant;
+    let path = &modele_chemin();
+    let g = Gguf::open_auto(path).expect("ouverture du GGUF");
+    let nom = if g.tensor("output.weight").is_some() { "output.weight" } else { "token_embd.weight" };
+    let t = g.tensor(nom).unwrap();
+    let (blocs, nb) = g.q8_blocks(nom).expect("tête Q8_0 requise");
+    let (n_out, n_in) = (t.dims[0] as usize, t.dims[1] as usize);
+    let n_out = if opt.limit < n_out { opt.limit } else { n_out };
+    println!("tête {nom} : {n_out} × {n_in} · lot Q8_0");
+    let Some(machine) = gpu::instance() else { println!("  GPU absent"); return };
+    let bmax = 64usize;
+    let Some(m) = machine.charger_lot(&blocs[..n_out * nb * 34], n_out, nb, bmax) else {
+        println!("  allocation GPU impossible"); return;
+    };
+    let x: Vec<i32> = (0..bmax * n_in)
+        .map(|i| ((i * 2654435761usize) % 255) as i32 - 127).collect();
+    for &b in &[8usize, 16, 32, 64] {
+        let t1 = Instant::now();
+        let mut serie = vec![0f32; b * n_out];
+        for tt in 0..b {
+            let Some(r) = machine.tete_warp(&m, &x[tt * n_in..(tt + 1) * n_in]) else {
+                println!("  série : échec"); return;
+            };
+            serie[tt * n_out..(tt + 1) * n_out].copy_from_slice(&r);
+        }
+        let ts = t1.elapsed().as_secs_f64();
+        let t2 = Instant::now();
+        let Some(lot) = machine.tete_lot(&m, &x[..b * n_in], b) else {
+            println!("  lot : échec"); return;
+        };
+        let tl = t2.elapsed().as_secs_f64();
+        let mut e = 0f32;
+        let mut ech = 1e-9f32;
+        for v in &serie { ech = ech.max(v.abs()); }
+        for k in 0..b * n_out { e = e.max((lot[k] - serie[k]).abs() / ech); }
+        println!("  B={b:<3} série {:>8.1} ms · lot {:>8.1} ms · ×{:.2} · écart {:.1e}",
+                 ts * 1e3, tl * 1e3, ts / tl, e);
+    }
+}
+
 fn banc_transfert(machine: &crate::gpu::Gpu, blocs: &[u8], n_experts: usize, lignes: usize,
                   nb: usize, octets_expert: usize, mxfp4: bool, etiquette: &str) {
     use std::time::Instant;
