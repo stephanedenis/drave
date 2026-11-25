@@ -9,12 +9,12 @@
 | Début | 2026-11-24 20:10 |
 | Durée | 16.0 h |
 | Tours | 10 |
-| Messages | 320 |
-| Appels d'outils | 353 |
-| Fichiers touchés | 21 |
-| Commandes | 246 |
+| Messages | 326 |
+| Appels d'outils | 359 |
+| Fichiers touchés | 22 |
+| Commandes | 248 |
 | Sous-agents | 0 |
-| Commits | 13 |
+| Commits | 14 |
 | Compactages de contexte | 1 |
 
 ## 1. Ce qui a été demandé
@@ -493,7 +493,7 @@ Autrement dit, **le plus gros a 22× plus de spikes et 9,6× plus de frame que l
 
 ### Tour 10 — optimise le moteur rust+cuda pour une performance maximale sur ces modèles
 
-*22 appels d'outils.* Actions notables :
+*28 appels d'outils.* Actions notables :
 
 - bash — Inspect GPU code size, flags and integration
 - bash — List CUDA kernels and compile command
@@ -509,7 +509,7 @@ Autrement dit, **le plus gros a 22× plus de spikes et 9,6× plus de frame que l
 - bash — Add batch kernels, Rust API and benchmark, build
 - bash — Show full CUDA and Rust build errors
 - bash — Inspect CUDA file structure around insertion
-- … et 8 autres
+- … et 12 autres
 
 **Synthèse produite :**
 
@@ -542,6 +542,7 @@ Autrement dit, **le plus gros a 22× plus de spikes et 9,6× plus de frame que l
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-gros-modeles-spikes.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-gpu-lot.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/gpu-lot.json` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/moteur.md` | 0 | 1 |
 
 ### Commandes exécutées (échantillon)
 
@@ -585,7 +586,7 @@ Autrement dit, **le plus gros a 22× plus de spikes et 9,6× plus de frame que l
 - **T1** Check trace value range and activation levels
 - **T1** Read activation levels function
 - **T1** Trace PPL activation level defaults
-- … et 206 autres
+- … et 208 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -732,4 +733,5 @@ Autrement dit, **le plus gros a 22× plus de spikes et 9,6× plus de frame que l
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-gros-modeles-spikes.md reports/nord-v5-1b.json reports/nord-v42-618m.json reports/
 - JOURNAL — GROS MODÈLES SPIKE : LE NORD 1,088B TOURNE (458), LE 618M 266, LE 140M 415 ; LE 216M RESTE LE MEILLEUR (201) ; LE 7B SANS POIDS" 2>&1 | tail -5
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add drave-core/gpu/drave_gpu.cu drave-core/gpu/drave_gpu.ptx drave-core/src/gpu.rs drave-core/src/main
+- JOURNAL — LE LOT Q8 : LA TÊTE 2–3× LA SÉRIE, 14× LE CPU ; LE NOYAU RESTE BORNÉ PAR LE CALCUL (170 GMAC/s)" 2>&1 | tail -4; git log --oneline -2; git status --sh
 

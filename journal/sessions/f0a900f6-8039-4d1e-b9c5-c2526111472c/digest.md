@@ -7332,3 +7332,67 @@ started background job bash-246
   ```
 
 - **job_output** `{"job_id": "bash-246", "timeout_ms": 240000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 5adfbeb29] GPU — LE LOT Q8 : LA TÊTE 2–3× LE NOYAU WARP ET 14× LE CPU ; LE NOYAU RESTE BORNÉ PAR LE CALCUL (170 GMAC/s)
+ 21 files changed, 2252 insertions(+), 397 deletions(-)
+ create mode 100644 reports/gpu-lot.json
+ create mode 100644 reports/rapport-gpu-lot.md
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/journal_auto.py --jour 2026-11-25 2>&1 | tail -1; grep -rln \"LE LOT Q8\\|lot Q8\" journal/2026-11-25/ | head -3; tail -4 journal/2026-11-25/modele.md", "description": "Regenerate journal and locate notes block"}`
+
+  ```
+9 fichiers écrits · 18 commits classés
+journal/2026-11-25/README.md
+journal/2026-11-25/moteur.md
+**4 661**, **4,3 Ko**. La « sparsité 93 % » du README est la **sortie** : les zones
+intermédiaires font le frame. Le 7B (SpikeLLM) n'a **pas de poids** ; SpikeLM non plus ;
+le Spikformer V2 (vision) est sur Drive. [Fiche](../reports/rapport-gros-modeles-spikes.md).
+<!-- /notes -->
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/moteur.md", "limit": 14, "offset": 28}`
+
+  ```
+Error: offset 28 is out of range for "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/moteur.md" (26 lines)
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/moteur.md", "limit": 16, "offset": 11}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/moteur.md</path>
+<type>file</type>
+<content>
+11: | 03:34 | `7ca10d6fa` | ÉTAT — LA PUCE LISTES SE CLOS, COMPTEURS À JOUR (3 999 MOTS) | `en-cours.md`, `README.md`, `distribue.md` (+5) |
+12: | 12:07 | `5adfbeb29` | GPU — LE LOT Q8 : LA TÊTE 2–3× LE NOYAU WARP ET 14× LE CPU ; LE NOYAU RESTE BORNÉ PAR LE CALCUL (170 GMAC/s) | `en-cours.md`, `roadmap.md`, `drave_gpu.cu` (+18) |
+13: 
+14: ## Sessions actives ce jour
+15: 
+16: - `f0a900f6-8039-4d1e-b9c5-c2526111472c` — Optimisation flux événements par coalescence (début 2026-11-24 20:10, 16.0 h) → [rapport](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/rapport.md) · [digest](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/digest.md)
+17: - `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` — Optimisation Drave natif par adressage Huffman (début 2026-11-24 07:39, 24.2 h) → [rapport](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) · [digest](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md)
+18: 
+19: ## Mesures et rapports touchés
+20: 
+21: - [reports/INDEX.md](../../reports/INDEX.md)
+22: - [reports/rapport-gpu-lot.md](../../reports/rapport-gpu-lot.md)
+23: 
+
+… [86 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/moteur.md", "new_string": "<!-- notes -->\n**Lot GPU (12 h).** La tête Q8 en **lot** (`tete_q8_lot`, 32 lignes en mémoire partagée, B\njetons) : **2,0–3,1×** le noyau warp série, **14×** le CPU (51,3 ms pour 64 jetons  … [385 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/moteur.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add journal/2026-11-25 && git commit -m \"JOURNAL — LE LOT Q8 : LA TÊTE 2–3× LA SÉRIE, 14× LE CPU ; LE NOYAU RESTE BORNÉ PAR LE CALCUL (170 GMAC/s)\" 2>&1 | tail -4; git log --oneline -2; git status --short | head -3", "descripti … [66 caractères tronqués]`
+
+  ```
+started background job bash-248
+  ```
+
+- **job_output** `{"job_id": "bash-248", "timeout_ms": 240000, "wait": true}`

@@ -4,17 +4,28 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (1)
+## Commits du jour (2)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 03:34 | `7ca10d6fa` | ÉTAT — LA PUCE LISTES SE CLOS, COMPTEURS À JOUR (3 999 MOTS) | `en-cours.md`, `README.md`, `distribue.md` (+5) |
+| 12:07 | `5adfbeb29` | GPU — LE LOT Q8 : LA TÊTE 2–3× LE NOYAU WARP ET 14× LE CPU ; LE NOYAU RESTE BORNÉ PAR LE CALCUL (170 GMAC/s) | `en-cours.md`, `roadmap.md`, `drave_gpu.cu` (+18) |
 
 ## Sessions actives ce jour
 
 - `f0a900f6-8039-4d1e-b9c5-c2526111472c` — Optimisation flux événements par coalescence (début 2026-11-24 20:10, 16.0 h) → [rapport](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/rapport.md) · [digest](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/digest.md)
 - `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` — Optimisation Drave natif par adressage Huffman (début 2026-11-24 07:39, 24.2 h) → [rapport](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) · [digest](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md)
 
-<!-- notes -->
+## Mesures et rapports touchés
 
+- [reports/INDEX.md](../../reports/INDEX.md)
+- [reports/rapport-gpu-lot.md](../../reports/rapport-gpu-lot.md)
+
+<!-- notes -->
+**Lot GPU (12 h).** La tête Q8 en **lot** (`tete_q8_lot`, 32 lignes en mémoire partagée, B
+jetons) : **2,0–3,1×** le noyau warp série, **14×** le CPU (51,3 ms pour 64 jetons contre 704) ;
+écart **2–3·10⁻⁷** (l'ordre de la somme). Le gain reste **30×** sous le plafond mémoire : le
+noyau est **borné par le calcul** (170 GMAC/s, sans `__dp4a`) ; la suite le `__dp4a`/les
+tenseurs INT8 (exacts pour les binaires spike) et le lot du modèle complet.
+[Fiche](../reports/rapport-gpu-lot.md).
 <!-- /notes -->
