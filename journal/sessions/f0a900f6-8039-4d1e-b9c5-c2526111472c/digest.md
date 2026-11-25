@@ -1144,3 +1144,208 @@ user	0m24,418s
 sys	0m0,564s
   ```
 
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time ./drave-core/target/release/drave models/Qwen2.5-0.5B-Q8_0.gguf --ppl work/coalescence/ids.txt --limit 64 --ctx 64 --lot 1 --threads 4 --act-thresh 0 --flux-forcer work/coalescence/base0.drvf 2>&1 | grep -iE \"perplexité|flux|ma … [93 caractères tronqués]`
+
+  ```
+[flux] rejeu depuis work/coalescence/base0.drvf : 3072 listes enregistrées
+      63 tokens notés — perplexité cumulée 27.496  (15.6 tok/s)
+  rejeu             : 3072 listes servies, 0 manquantes
+=== perplexité 27.4964 sur 63 tokens (0 événements, 4.0 s) ===
+    part de l'attention dans le flux total : 9.0 %
+[stderr]
+
+real	0m8,984s
+user	0m39,010s
+sys	0m2,154s
+  ```
+
+- **bash** `{"command": "sed -n 45,120p tools/flux_codec.py", "description": "Read DRVF v2 encoder reference"}`
+
+  ```
+for i, v in actifs:
+            if version == 1:
+                out += PAIRE_V1.pack(i, v)
+            else:
+                ecart = i - prev
+                if ecart < 255:
+                    out += PAIRE_V2.pack(ecart, v)
+                else:
+                    out += bytes([255]) + struct.pack("<H", i) + struct.pack("<h", v)
+                prev = i
+    out += FIN.pack(0xFFFF)
+    return bytes(out)
+
+
+def decoder(blob):
+    magie, version, n_layer, hidden = ENTETE.unpack_from(blob, 0)
+    assert magie == MAGIE, "magie absente"
+    assert version in (1, 2, 3), f"version {version} inconnue (ce lecteur lit la 1, la 2 et la 3)"
+    off = ENTETE.size
+    listes = []
+    while True:
+        if off + FIN.size > len(blob):
+            break                      # fin de fichier : la sentinelle est optionnelle
+        couche, = FIN.unpack_from(blob, off)
+        if couche == 0xFFFF:
+            break
+        couche, pos, n, echelle = LISTE.unpack_from(blob, off)
+        off += LISTE.size
+        actifs = []
+        prev = 0
+        echelles = None
+        if version == 3:
+            # v3 : nombre de blocs u32 · échelles f16 · paires (écart u8, valeur i8)
+            n_blocs, = struct
+… [1490 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture de l'outil de coalescence (bucket + addition) et de son banc
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/coalescence_flux.py", "content": "#!/usr/bin/env python3\n\"\"\"Coalescence d'un flux d'événements AVANT SORTIE : regrouper des adresses\nvoisines et ADDITIONNER leurs valeurs, puis émettre un seul événement.\n\nLe problème\n------ … [10693 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/coalescence_flux.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport re\np='tools/coalescence_flux.py'\ns=open(p).read()\n\ns=s.replace('''def erreur(liste):\n    \"\"\"(L2, L1, masse) de la liste reconstruite, en unités de l'activation.\"\"\"\n    l2 = l1 = masse = 0.0\n     … [5400 caractères tronqués]`
+
+  ```
+ok
+work/coalescence/base0.drvf : 3072 listes · 24 couches · 896 cachés · 8295241 octets
+règle           w      évén. évén./réf     octets oct./réf  annulés  déplacés    L2 rel    masse
+base            1    2750739    1.0000    8295241   1.0000        0         0    1.0000 1.000000
+base            2    1375916    0.5002    4170772   0.5028      672   1375119    0.9960 0.953323
+base            4     688019    0.2501    2107081   0.2540      433   2062675    0.9965 0.837461
+base            8     344041    0.1251    1075147   0.1296      184   2406699    0.9876 0.762779
+max             2    1375916    0.5002    4170772   0.5028      672   1374151    0.9960 0.953323
+max             4     688019    0.2501    2107081   0.2540      433   2062287    0.9965 0.837461
+max             8     344041    0.1251    1075147   0.1296      184   2406514    0.9876 0.762779
+sans-addition   2    1376252    0.5003    4171780   0.5029        0         0    0.9586 2.423894
+sans-addition   4     688128    0.2502    2107408   0.2541        0         0    0.9094 3.082550
+sans-addition   8     344064    0.1251    1075216   0.1296        0         0    0.8546 3.579534
+hasard          2    1375418    0.5000    416
+… [245 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport sys\nsys.path.insert(0,'tools')\nimport coalescence_flux as cf\nn,h,v,l = cf.lire('work/coalescence/base0.drvf')\nmx = max(abs(x) for _,_,_,a in l for _,x in a)\nprint(\"max |v| =\", mx, \"n listes\", len(l) … [312 caractères tronqués]`
+
+  ```
+max |v| = 32767 n listes 3072
+echelles distinctes 2959 exemples [4.5e-05, 0.000311, 0.000251, 0.000279, 0.000498]
+3734:fn poser_niveaux(mdl: &mut model::Model, abits: u32, source: &str) {
+3735-    if abits > 16 {
+3736-        eprintln!("[activation] --abits {abits} demandé ({source}) : borné à 16 (32 767 \
+3737-niveaux), la borne du stockage i16 des activations quantifiées. Au-delà, les valeurs \
+3738-étaient silencieusement saturées et le calcul faux d'un facteur 2^(abits-16).");
+3739-    }
+3740-    mdl.act_levels = niveaux_activation(abits);
+3741-}
+3742-
+3743-fn appliquer_quantification(mdl: &mut model::Model, opt: &Options) {
+3744-    let abits = if opt.abits_impose { opt.abits } else { 8 };
+3745-    poser_niveaux(mdl, abits, "modes flux");
+3746-    mdl.act_thresh = opt.act_thresh;
+1346:    ctx: usize, threads: usize, abits: u32, dense: bool, auto: bool,
+1347:    /// Vrai si `--ctx`, `--threads` ou `--abits` ont été donnés : leurs défauts
+1350:    ctx_impose: bool, threads_impose: bool, abits_impose: bool,
+1433:        hebb_out: String::from("hebb.bin"), keep: 1.0, abits: 8,
+1613:            "--abits" => { o.abits = suivant(i).parse().unwrap(); o.abits_impose = true; 2 }
+1772:  
+… [381 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n 3715,3735p drave-core/src/main.rs; grep -n \"fn niveaux_activation\" -A 8 drave-core/src/*.rs", "description": "Read activation levels function"}`
+
+  ```
+/// Applique les réglages de quantification de la ligne de commande à un modèle
+/// des chemins FLUX. Ils étaient ignorés dans `--flux-serveur` et
+/// `--ppl-reparti` : un `--act-thresh 0,05` n'y changeait rien, et le mode
+/// « listes » transportait donc une liste PLEINE au lieu d'une liste creuse —
+/// le défaut « le drapeau est analysé mais jamais appliqué », déjà vu cinq fois.
+/// Niveaux d'activation pour `--abits N`, **bornés à ce que le stockage accepte**.
+///
+/// Les activations quantifiées circulent en `i16` (les noyaux d'experts prennent
+/// `&[i16]`) et les conversions saturent à ±32 767. Au-delà de 16 bits, les
+/// valeurs quantifiées dépassent cette borne : elles étaient SILENCIEUSEMENT
+/// ramenées à 32 767, ce qui revient à diviser l'activation par 2^(abits−16) —
+/// mesuré sur V4.1 : `--abits 16` donne 12 889 de perplexité, `--abits 24` en
+/// donne 127 496 (10× pire), sans un mot. On borne donc, et on le DIT.
+fn niveaux_activation(abits: u32) -> f32 {
+    let abits = abits.clamp(1, 16);
+    ((1u32 << (abits - 1)) - 1) as f32
+}
+
+/// Applique `--abits` en le bornant, en ANNONÇANT la borne.
+fn poser_niveaux(mdl: &mut model::Model, abits: u32, source: &str) {
+    if ab
+… [623 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"poser_niveaux\" drave-core/src/main.rs; echo \"---\"; sed -n 8230,8260p drave-core/src/main.rs", "description": "Trace PPL activation level defaults"}`
+
+  ```
+1818:    poser_niveaux(&mut mdl, abits, "inférence");
+3734:fn poser_niveaux(mdl: &mut model::Model, abits: u32, source: &str) {
+3745:    poser_niveaux(mdl, abits, "modes flux");
+8289:    poser_niveaux(&mut mdl, abits, "perplexité");
+8693:        // au-delà de 16 bits, on borne (et `poser_niveaux` le DIT)
+---
+            // `--depuis N` : on charge N jetons de plus que la limite, pour que
+            // le premier jeton noté ait un contexte complet (voir plus bas).
+            .take(limit.saturating_add(depuis))
+            .collect()
+    };
+    // Garde-fou : des identifiants hors vocabulaire signifient qu'on nourrit le
+    // modèle avec le découpage d'un AUTRE modèle. La perplexité ne mesurerait
+    // alors que l'absurdité de l'entrée — vérifié : 42 127 au lieu de 11.
+    if let Some(v) = vocab {
+        if let Some(&mauvais) = ids.iter().find(|&&i| i as usize >= v) {
+            panic!("identifiant {mauvais} ≥ vocabulaire du modèle ({v}) : \
+                    ce fichier de jetons vient d'un autre tokenizer");
+        }
+    }
+    if !idfile.is_empty() {
+        println!("{idfile} : {} tokens, fenêtres de {ctx}", ids.len());
+    }
+
+    let mut mdl = match g_drvm {
+        Some(
+… [717 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport sys, collections\nsys.path.insert(0,'tools')\nimport coalescence_flux as cf\nn,h,v,l = cf.lire('work/coalescence/base0.drvf')\nc=collections.Counter()\nfor couche,pos,ech,a in l:\n    m=max((abs(x) for _,x i … [309 caractères tronqués]`
+
+  ```
+max par liste : [(32767, 3072)]
+exemple 0 1 4.5375396439339966e-05 887 32767
+  ```
+
+- **bash** `{"command": "grep -n \"abits\" drave-core/src/main.rs | sed -n 1,30p; echo \"---\"; sed -n 8278,8292p drave-core/src/main.rs", "description": "Find PPL abits default assignment"}`
+
+  ```
+1346:    ctx: usize, threads: usize, abits: u32, dense: bool, auto: bool,
+1347:    /// Vrai si `--ctx`, `--threads` ou `--abits` ont été donnés : leurs défauts
+1350:    ctx_impose: bool, threads_impose: bool, abits_impose: bool,
+1433:        hebb_out: String::from("hebb.bin"), keep: 1.0, abits: 8,
+1613:            "--abits" => { o.abits = suivant(i).parse().unwrap(); o.abits_impose = true; 2 }
+1772:        flux, session, chat, ctx: ctx_opt, threads: threads_opt, abits: abits_opt,
+1773:        ctx_impose, threads_impose, abits_impose, dense, auto, q4, b6, attn_sinks_impose,
+1787:    let abits = if abits_impose { abits_opt } else { 8 };
+1818:    poser_niveaux(&mut mdl, abits, "inférence");
+3720:/// Niveaux d'activation pour `--abits N`, **bornés à ce que le stockage accepte**.
+3725:/// ramenées à 32 767, ce qui revient à diviser l'activation par 2^(abits−16) —
+3726:/// mesuré sur V4.1 : `--abits 16` donne 12 889 de perplexité, `--abits 24` en
+3728:fn niveaux_activation(abits: u32) -> f32 {
+3729:    let abits = abits.clamp(1, 16);
+3730:    ((1u32 << (abits - 1)) - 1) as f32
+3733:/// Applique `--abits` en le bornant, en ANNONÇANT la borne.
+3734:fn poser_niveaux(mdl: &mut model::Model, 
+… [1655 caractères tronqués]
+  ```
+

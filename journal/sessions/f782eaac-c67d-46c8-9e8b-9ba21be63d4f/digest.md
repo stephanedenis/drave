@@ -12244,3 +12244,22 @@ create mode 100644 reports/nuit-phase-a.json
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"**17,3 Go lus** = le **chargement** (prouvé par une couche : 1,96 Go) ; lot **+31 %**, cache RAM **sans effet**, manque  … [517 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 4004 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+[still running after 60000ms; moved to background job bash-643]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-643", "timeout_ms": 120000, "wait": true}`
+
+  ```
+17 files changed, 228 insertions(+), 43 deletions(-)
+mar 24 nov 2026 20:21:30 EST
+    pas   625 · bpb 3.1957 · 215 s
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"- **A2.6 — les experts** (24/11) : bande **7,0 Go/s**, PPL **37,2** ;\",\"- **A2.6** (24/11) : bande **7,0 Go/s** ;\")\n … [281 caractères tronqués]`

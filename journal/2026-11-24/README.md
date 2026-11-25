@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**38 commits** · **6 session(s)** · **8 thème(s)**
+**39 commits** · **6 session(s)** · **8 thème(s)**
 
 ## Thèmes du jour
 
@@ -13,7 +13,7 @@
 |---|---|---|
 | attention | 1 | [attention.md](attention.md) |
 | distribue | 9 | [distribue.md](distribue.md) |
-| docs | 8 | [docs.md](docs.md) |
+| docs | 9 | [docs.md](docs.md) |
 | memoire | 3 | [memoire.md](memoire.md) |
 | mesures | 5 | [mesures.md](mesures.md) |
 | modele | 7 | [modele.md](modele.md) |
@@ -73,6 +73,7 @@
 | 19:47 | `ed902a66` | ÉTUDE FPGA — LE NATIF 11 M EST UNE MACHINE D'ATTENTION (84 % DE L'ARITHMÉTIQUE, 42 % DES OCTETS), PAS UN FFN CREUX (6 %, 15 %) : SIX STRATÉGIES, LE FIT À 4,09 MO AVEC LA FENÊTRE 256, ET M0/M1 AVANT LE RTL |
 | 19:50 | `9537f909` | ÉTAT — LE RUN DE NUIT A ÉCRIT UN JSON DE PLUS ; LE COMPTEUR SUIT LE DISQUE |
 | 20:15 | `50867348` | NUIT PHASE A — LE SIGNE SUIT LE PAS À 11,3 M AUSSI, 3 GRAINES : −1,25 BPB À 1e-3 (25 ÉCARTS-TYPES), +0,008 À 5e-4 (ÉGALITÉ) ; LA BIFURCATION N'EST PAS UNE AFFAIRE DE PETIT MODÈLE |
+| 20:18 | `46911415` | ÉTAT — 3 999 MOTS |
 
 ## Le récit de la journée (écrit à la main)
 

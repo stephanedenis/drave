@@ -9,12 +9,12 @@
 | Début | 2026-11-24 07:39 |
 | Durée | 12.7 h |
 | Tours | 12 |
-| Messages | 784 |
-| Appels d'outils | 776 |
+| Messages | 786 |
+| Appels d'outils | 778 |
 | Fichiers touchés | 25 |
-| Commandes | 643 |
+| Commandes | 644 |
 | Sous-agents | 0 |
-| Commits | 75 |
+| Commits | 76 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -637,7 +637,7 @@ mesure et écrire la fiche du pas à 3 graines.
 
 ### Tour 12 — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résiden … [1161 caractères tronqués]
 
-*24 appels d'outils.* Actions notables :
+*26 appels d'outils.* Actions notables :
 
 - bash — Vérifier le démarrage de la nuit
 - bash — Voir --sauver du banc
@@ -653,7 +653,7 @@ mesure et écrire la fiche du pas à 3 graines.
 - bash — Table de la phase A (11,3 M, 3 graines)
 - bash — Écrire la phase A de la nuit
 - bash — Committer la phase A
-- … et 1 autres
+- … et 2 autres
 
 **Synthèse produite :**
 
@@ -733,7 +733,7 @@ mesure et écrire la fiche du pas à 3 graines.
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 603 autres
+- … et 604 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -956,4 +956,5 @@ mesure et écrire la fiche du pas à 3 graines.
 - MIROIR AU PAS JUSTE — LE DENSE GAGNE À L'ENTRÉE (3,1280 CONTRE 3,1630) ET À LA SORTIE (0,951 CONTRE 0,868 DE MOTS VALIDES) : LE GAIN DU MASQUE À lr ÉLEVÉ ÉTAIT 
 - NUIT PHASE A — LE SIGNE SUIT LE PAS À 11,3 M AUSSI, 3 GRAINES : −1,25 BPB À 1e-3 (25 ÉCARTS-TYPES), +0,008 À 5e-4 (ÉGALITÉ) ; LA BIFURCATION N'EST PAS UNE AFFAI
 - ÉTAT — 3 999 MOTS" 2>&1 | tail -1; date; tail -1 work/listes/nuit-24-11.log
+- ÉTAT — 3 997 MOTS" 2>&1 | tail -1
 

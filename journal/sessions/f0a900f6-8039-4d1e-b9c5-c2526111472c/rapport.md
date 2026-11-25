@@ -9,10 +9,10 @@
 | Début | 2026-11-24 20:10 |
 | Durée | 0.2 h |
 | Tours | 1 |
-| Messages | 31 |
-| Appels d'outils | 44 |
+| Messages | 40 |
+| Appels d'outils | 53 |
 | Fichiers touchés | 1 |
-| Commandes | 37 |
+| Commandes | 43 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — étudie la faisabilité d'optimiser les flux d'événement en utilisant une approche une approche avec coalescence / additio … [45 caractères tronqués]
 
-*44 appels d'outils.* Actions notables :
+*53 appels d'outils.* Actions notables :
 
 - bash — List repository root and git state
 - read
@@ -41,7 +41,7 @@
 - bash — Read flux gate
 - bash — Read headers of flux tools
 - bash — Search architecture docs for coalescence/addition concepts
-- … et 25 autres
+- … et 33 autres
 
 **Synthèse produite :**
 
@@ -53,7 +53,7 @@
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/coalescence_flux.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/coalescence_flux.py` | 3 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -94,6 +94,10 @@
 - **T1** Replay baseline trace and check PPL identity
 - **T1** Read DRVF v2 encoder reference
 - **T1** Fix scale accounting and run coalescence study
+- **T1** Check trace value range and activation levels
+- **T1** Read activation levels function
+- **T1** Trace PPL activation level defaults
+- … et 3 autres
 
 ## 4. Mesures et résultats marquants
 

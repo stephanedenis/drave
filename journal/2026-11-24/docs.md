@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (8)
+## Commits du jour (9)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -16,6 +16,7 @@
 | 18:21 | `8e5dac7d` | ÉTAT — EN-TÊTE RESSERRÉ (3 998 MOTS) | `en-cours.md`, `README.md`, `memoire.md` (+4) |
 | 18:30 | `2d5dac1f` | ÉTAT — EN-TÊTE RESSERRÉ (3 999 MOTS) | `en-cours.md`, `README.md`, `distribue.md` (+11) |
 | 19:50 | `9537f909` | ÉTAT — LE RUN DE NUIT A ÉCRIT UN JSON DE PLUS ; LE COMPTEUR SUIT LE DISQUE | `en-cours.md`, `README.md`, `attention.md` (+5) |
+| 20:18 | `46911415` | ÉTAT — 3 999 MOTS | `en-cours.md`, `README.md`, `attention.md` (+14) |
 
 ## Sessions actives ce jour
 
