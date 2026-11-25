@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **853 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **854 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -824,6 +824,7 @@
 | [rapport-spans-chunker.md](rapport-spans-chunker.md) | Chunker seul et les 94 spans REL/SUB/GP — 0 exact, deux règles en récupèrent 84 sans perdre un span déjà bon |
 | [rapport-spans-v7.md](rapport-spans-v7.md) | Rapport — les 43 spans non prédits de l'attachement v7 |
 | [rapport-speculatif-reflexe.md](rapport-speculatif-reflexe.md) | Le réflexe propose, le cerveau vérifie — acceptation 2 à 30 % (le cerveau non entraîné : 0 %) |
+| [rapport-spikegpt-216m.md](rapport-spikegpt-216m.md) | SpikeGPT-216M au banc — 10,3 % de spikes, 2 841 impulsions et 3,5 Ko par jeton, PPL 201 sur wikitext2 : le préentraîné spike tourne, le réfractaire est dans le modèle |
 | [rapport-sprint-24h.md](rapport-sprint-24h.md) | Sprint 24 h — bilan B12 → B18 |
 | [rapport-tableau-mesures.md](rapport-tableau-mesures.md) | J13.1 — la table des mesures : F1 0,7533 → 0,7902, attachement 236/237 → 238/238, base 612/602 |
 | [rapport-tableaux-casses.md](rapport-tableaux-casses.md) | Un tableau qui ne rend pas est un tableau qui n'existe pas — 17 lignes, 9 fichiers, et une porte |

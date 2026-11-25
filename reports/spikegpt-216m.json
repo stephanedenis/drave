@@ -1,0 +1,275 @@
+{
+ "modele": "SpikeGPT-216M (L18-D768, OpenWebText, checkpoint HF)",
+ "n_jetons": 1024,
+ "ppl": 201.1068866771541,
+ "temps_forward_ms_par_jeton": 34.17176235456271,
+ "echelle": {
+  "n_layer": 18,
+  "n_embd": 768,
+  "vocab": 50277,
+  "parametres": 216000000.0,
+  "lif": 36
+ },
+ "taux_global": 0.10274860900633866,
+ "spikes_par_jeton": 2840.793542074364,
+ "canaux_par_jeton": 27648,
+ "frame_bitmap_octets": 3456.0,
+ "frame_indices_octets": 3550.9919275929547,
+ "ops_spikes_fanout": 2181729.4403131115,
+ "ops_denses": 216000000.0,
+ "ratio_ops": 99.00402680957575,
+ "couches": [
+  {
+   "couche": 0,
+   "type": "att",
+   "taux": 0.10814553784541858,
+   "spikes_par_pas": 83.05577299412916,
+   "canaux": 768
+  },
+  {
+   "couche": 0,
+   "type": "ffn",
+   "taux": 0.14155251143405437,
+   "spikes_par_pas": 108.71232876712328,
+   "canaux": 768
+  },
+  {
+   "couche": 1,
+   "type": "att",
+   "taux": 0.08179809805655072,
+   "spikes_par_pas": 62.82093933463796,
+   "canaux": 768
+  },
+  {
+   "couche": 1,
+   "type": "ffn",
+   "taux": 0.15718388166679562,
+   "spikes_par_pas": 120.71722113502935,
+   "canaux": 768
+  },
+  {
+   "couche": 2,
+   "type": "att",
+   "taux": 0.05441230433581146,
+   "spikes_par_pas": 41.788649706457925,
+   "canaux": 768
+  },
+  {
+   "couche": 2,
+   "type": "ffn",
+   "taux": 0.04361087331182001,
+   "spikes_par_pas": 33.49315068493151,
+   "canaux": 768
+  },
+  {
+   "couche": 3,
+   "type": "att",
+   "taux": 0.055537294103548025,
+   "spikes_par_pas": 42.65264187866928,
+   "canaux": 768
+  },
+  {
+   "couche": 3,
+   "type": "ffn",
+   "taux": 0.03851847895904063,
+   "spikes_par_pas": 29.58219178082192,
+   "canaux": 768
+  },
+  {
+   "couche": 4,
+   "type": "att",
+   "taux": 0.05548378380326237,
+   "spikes_par_pas": 42.611545988258314,
+   "canaux": 768
+  },
+  {
+   "couche": 4,
+   "type": "ffn",
+   "taux": 0.01892225213342942,
+   "spikes_par_pas": 14.53228962818004,
+   "canaux": 768
+  },
+  {
+   "couche": 5,
+   "type": "att",
+   "taux": 0.051692198749418404,
+   "spikes_par_pas": 39.699608610567516,
+   "canaux": 768
+  },
+  {
+   "couche": 5,
+   "type": "ffn",
+   "taux": 0.030937856728932775,
+   "spikes_par_pas": 23.76027397260274,
+   "canaux": 768
+  },
+  {
+   "couche": 6,
+   "type": "att",
+   "taux": 0.04741010274245985,
+   "spikes_par_pas": 36.41095890410959,
+   "canaux": 768
+  },
+  {
+   "couche": 6,
+   "type": "ffn",
+   "taux": 0.0425279272586716,
+   "spikes_par_pas": 32.6614481409002,
+   "canaux": 768
+  },
+  {
+   "couche": 7,
+   "type": "att",
+   "taux": 0.03848790158592839,
+   "spikes_par_pas": 29.558708414872797,
+   "canaux": 768
+  },
+  {
+   "couche": 7,
+   "type": "ffn",
+   "taux": 0.0343370331886886,
+   "spikes_par_pas": 26.370841487279844,
+   "canaux": 768
+  },
+  {
+   "couche": 8,
+   "type": "att",
+   "taux": 0.03656407984483025,
+   "spikes_par_pas": 28.081213307240706,
+   "canaux": 768
+  },
+  {
+   "couche": 8,
+   "type": "ffn",
+   "taux": 0.055565323281501024,
+   "spikes_par_pas": 42.67416829745597,
+   "canaux": 768
+  },
+  {
+   "couche": 9,
+   "type": "att",
+   "taux": 0.04951866231576235,
+   "spikes_par_pas": 38.03033268101761,
+   "canaux": 768
+  },
+  {
+   "couche": 9,
+   "type": "ffn",
+   "taux": 0.0640186725837933,
+   "spikes_par_pas": 49.166340508806265,
+   "canaux": 768
+  },
+  {
+   "couche": 10,
+   "type": "att",
+   "taux": 0.06383903083378274,
+   "spikes_par_pas": 49.028375733855185,
+   "canaux": 768
+  },
+  {
+   "couche": 10,
+   "type": "ffn",
+   "taux": 0.09741417955517871,
+   "spikes_par_pas": 74.81409001956948,
+   "canaux": 768
+  },
+  {
+   "couche": 11,
+   "type": "att",
+   "taux": 0.08190002234084459,
+   "spikes_par_pas": 62.89921722113503,
+   "canaux": 768
+  },
+  {
+   "couche": 11,
+   "type": "ffn",
+   "taux": 0.10762444972479807,
+   "spikes_par_pas": 82.65557729941291,
+   "canaux": 768
+  },
+  {
+   "couche": 12,
+   "type": "att",
+   "taux": 0.05242350584667435,
+   "spikes_par_pas": 40.26125244618395,
+   "canaux": 768
+  },
+  {
+   "couche": 12,
+   "type": "ffn",
+   "taux": 0.10505977852865525,
+   "spikes_par_pas": 80.68590998043052,
+   "canaux": 768
+  },
+  {
+   "couche": 13,
+   "type": "att",
+   "taux": 0.060030883072634864,
+   "spikes_par_pas": 46.10371819960861,
+   "canaux": 768
+  },
+  {
+   "couche": 13,
+   "type": "ffn",
+   "taux": 0.13646776152163226,
+   "spikes_par_pas": 104.80724070450098,
+   "canaux": 768
+  },
+  {
+   "couche": 14,
+   "type": "att",
+   "taux": 0.0705201707780589,
+   "spikes_par_pas": 54.15949119373777,
+   "canaux": 768
+  },
+  {
+   "couche": 14,
+   "type": "ffn",
+   "taux": 0.16793817301588806,
+   "spikes_par_pas": 128.97651663405088,
+   "canaux": 768
+  },
+  {
+   "couche": 15,
+   "type": "att",
+   "taux": 0.10558596299095499,
+   "spikes_par_pas": 81.09001956947162,
+   "canaux": 768
+  },
+  {
+   "couche": 15,
+   "type": "ffn",
+   "taux": 0.2705097232640898,
+   "spikes_par_pas": 207.75146771037183,
+   "canaux": 768
+  },
+  {
+   "couche": 16,
+   "type": "att",
+   "taux": 0.15566011296618007,
+   "spikes_par_pas": 119.54696673189824,
+   "canaux": 768
+  },
+  {
+   "couche": 16,
+   "type": "ffn",
+   "taux": 0.3628531677571878,
+   "spikes_par_pas": 278.67123287671234,
+   "canaux": 768
+  },
+  {
+   "couche": 17,
+   "type": "att",
+   "taux": 0.19229808786916755,
+   "spikes_par_pas": 147.68493150684932,
+   "canaux": 768
+  },
+  {
+   "couche": 17,
+   "type": "ffn",
+   "taux": 0.4626001402327459,
+   "spikes_par_pas": 355.2769080234834,
+   "canaux": 768
+  }
+ ]
+}

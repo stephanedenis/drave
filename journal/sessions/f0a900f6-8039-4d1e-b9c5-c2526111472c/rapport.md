@@ -7,14 +7,14 @@
 | Identifiant | `f0a900f6-8039-4d1e-b9c5-c2526111472c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 20:10 |
-| Durée | 12.6 h |
-| Tours | 6 |
-| Messages | 211 |
-| Appels d'outils | 231 |
-| Fichiers touchés | 15 |
-| Commandes | 161 |
+| Durée | 14.2 h |
+| Tours | 8 |
+| Messages | 241 |
+| Appels d'outils | 271 |
+| Fichiers touchés | 17 |
+| Commandes | 184 |
 | Sous-agents | 0 |
-| Commits | 8 |
+| Commits | 9 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -30,6 +30,10 @@
 **Tour 5** — pourrait-on convertir les listes d'activations avec poids efferents en trains d'impulsions voir https://raw.githubusercontent.com/stephanedenis/neuronspikes/refs/heads/main/src/neuronspikes/lut.py et ainsi travailler en fréquence très élevé de trains d'activations sans poids.
 
 **Tour 6** — fais des essais que un petit modèle quantifié. note que les poids ne sont pas transmis et que l'effet d'activation précoce implique probablement une période réfractaire simple synchronisée (reset) sur le cycle de conversion analigue-impulsion pour ne pas fausser les calibrations de poids*seuil. autrement-dit, si on utilise un modèle entrainé analogique, le noeud récepteur ne devrait pas s'activer  … [484 caractères tronqués]
+
+**Tour 7** — existe-t-il des modèles préentrainés en spikes?
+
+**Tour 8** — go
 
 ## 2. Déroulé, étape par étape
 
@@ -290,7 +294,7 @@ Ce qu'il change, c'est la **régularité** :
 
 ### Tour 6 — fais des essais que un petit modèle quantifié. note que les poids ne sont pas transmis et que l'effet d'activation préco … [764 caractères tronqués]
 
-*19 appels d'outils.* Actions notables :
+*20 appels d'outils.* Actions notables :
 
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/impulsions_activation.py`
 - bash — Fix phase model and smoke-test spike simulation
@@ -306,11 +310,95 @@ Ce qu'il change, c'est la **régularité** :
 - bash — Check state bullet and new journal file
 - read
 - edit `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/modele.md`
-- … et 1 autres
+- … et 2 autres
 
 **Synthèse produite :**
 
-⏵ Résultats complets : 8 bits viable, impulsion unique et désync non — rédaction de la fiche
+⏵ Synthèse des essais : 8 bits viable, réfractaire et désync non
+
+**Les essais sont faits sur Qwen2.5-0.5B Q8_0, 64 jetons, aux deux listes d'activation par couche (entrée attention, entrée FFN), poids locaux au récepteur — aucun poids transmis.** Résultats :
+
+| régime | PPL | impulsions/source | verdict |
+|---|---:|---:|---|
+| exact | **27,519** | — | référence |
+| 16 bits / vecteur | **27,522** | — | contrôle : la précision n'est pas le problème |
+| **8 bits / vecteur** (LUT unaire, compte exact) | **26,862** | **13,87** | ✅ **le 8 bits tient** (dans le bruit) |
+| 8 bits / **échelle globale** | **89,838** | 14,31 | ❌ ×3,27 — 3 224 saturations |
+| **une impulsion/cycle**, N=1 | **15 172 253** | 0,082/cycle | ❌ |
+| **une impulsion/cycle**, N=64 | **2 412** | 0,062/cycle (3,99/vecteur) | ❌ la variance |
+| **sans synchronisation** (phase) | **13 101 170** | 0,083/cycle | ❌ l'adresse |
+
+\## Ce que ça dit, point par point
+
+**1. Le 8 bits par vecteur passe.** 26,862 contre 27,519 exact : la différence est dans le bruit des 63 jetons (pas un gain), donc l'encodage 8 bits **ne dégrade pas** le modèle. Le LUT unaire avec la même échelle par vecteur donne le même `x̂` au compte près : c'est le **compte exact** qui compte, pas le réfractaire.
+
+**2. L'échelle globale est le piège de calibration — votre point « poids·seuil ».** Le 99,9e centile vaut 12,58, le maximum 336, et la moyenne |x| ~0,7 : une échelle unique gaspille les niveaux sur les petites valeurs et **sature 3 224 valeurs** (les activations précoces/larges) → **89,84** (×3,27). L'**échelle par vecteur** (AGC) est indispensable ; c'est un canal auxiliaire (1 f32/vecteur, 48 par jeton), pas un poids.
+
+**3. Une impulsion par cycle est trop bruitée pour un modèle analogique.** Le taux est une Bernoulli ; l'erreur en `√(p(1−p)/N)` sur les petites activations (p ~ 0,06) vaut encore ~25 % à N=64 → **2 412** (×87,7) ; N=1 → **15,2 M**. Pour la précision 8 bits, il faudrait **N ~ 2^16** cycles. Le réfractaire n'est pas le problème : la **précision du taux** l'est. Un modèle entraîné analogique ne supporte pas cette conversion ; il faudrait un modèle entraîné en spikes.
+
+**4. Sans synchronisation, l'adressage relatif est détruit.** La phase fixe par source envoie l'impulsion au créneau `(source + phase)` ; le récepteur l'attribue à **une autre source**. Même avec la fenêtre complète (`capture = 1,00`), la permutation coûte **13,1 M**. Votre attente est confirmée : la diffusion temporelle est réelle, et elle est **fa
+… [2146 caractères tronqués]
+
+### Tour 7 — existe-t-il des modèles préentrainés en spikes?
+
+*14 appels d'outils.* Actions notables :
+
+- web_search
+- web_fetch
+
+**Synthèse produite :**
+
+⏵ Réponse : oui, mais un seul checkpoint langage public — SpikeGPT-216M
+
+**Oui, il en existe — et il y en a même un directement utilisable pour Drave : SpikeGPT-216M, poids publics sur Hugging Face.** La distinction importante est entre trois familles, parce que « préentraîné en spikes » y recouvre trois choses différentes.
+
+\## 1. Entraînés directement en spikes (les vrais)
+
+| modèle | domaine | taille | poids publics |
+|---|---|---|---|
+| **SpikeGPT** | langage génératif, spikes binaires événementiels, RWKV | **45M et 216M** | ✅ **`ridger/SpikeGPT-OpenWebText-216M`** (Apache-2.0 : L18-D768, ctx 1024) |
+| **SpikeLM** (ICML 2024) | langage, bi-spiking élastique, BERT-base, GLUE | ~110M | code oui, checkpoint non listé |
+| **SpikeLLM** (2024-2025) | LLM 7–70B, LLAMA-7B W4A4, neurones GIF | 7–70B | papier seulement, pas de checkpoint identifié |
+| **SpikingBERT** (AAAI 2024) | distillation BERT → spikes | BERT-base | code/poids à vérifier |
+| **Spikformer** (ICLR 2023) | vision (ImageNet, CIFAR, DVS) | ViT-like | code oui, checkpoint non listé |
+| **LaBraM** (Meta) | EEG, préentraînement à grande échelle | ViT | ✅ via NeuroAI |
+
+Le papier SpikeGPT annonce « compétitif avec les modèles non-spikes sur ses benchmarks » et **20× moins d'opérations** sur matériel neuromorphique ([arXiv](https://arxiv.org/abs/2302.13939), [GitHub](https://github.com/ridgerchu/SpikeGPT), [checkpoint HF](https://huggingface.co/ridger/SpikeGPT-OpenWebText-216M)). SpikeLLM va plus loin (7–70B, −11 % de PPL WikiText2 contre OmniQuant W4A4), mais c'est un résultat de papier, pas un modèle téléchargeable ([arXiv](https://arxiv.org/abs/2407.04752)).
+
+\## 2. Convertis ANN → SNN (pas « entraînés en spikes »)
+
+**SpikingJelly `ann2snn`** (ResNet/VGG ImageNet), **BrainChip CNN2SNN**, **snnTorch** : on part de poids analogiques et on convertit. C'est exactement le cas que nos essais simulent — et le réfractaire une-impulsion y a échoué, alors que la LUT unaire 8 bits + AGC + reset tient. Ces modèles sont utiles pour le **déploiement**, pas pour prouver qu'un modèle spike est meilleur.
+
+\## 3. Zoo matériel prêt à l'emploi
+
+**BrainChip Akida** : AkidaNet, MobileNet, DS-CNN, YOLOv2, CenterNet, TENNs, PointNet++ — **poids .h5 téléchargeables**, quantification 8/4/4, **énergie par inférence mesurée** (0,07 mJ à 26 mJ), vision/audio/geste ([model zoo](https://doc.brainchipinc.com/beta/model_zoo_performance.html)). C'est le plus « production-ready », mais c'est du CNN/QAT converti, pas un transformer spi
+… [1488 caractères tronqués]
+
+### Tour 8 — go
+
+*25 appels d'outils.* Actions notables :
+
+- bash — Check Python, torch, HF hub, disk, GPU
+- bash — List SpikeGPT checkpoint files on Hugging Face
+- bash — Clone SpikeGPT code and list files
+- bash — Create venv and install CPU torch
+- bash — Check checkpoint size
+- bash — Read SpikeGPT readme, requirements, run script
+- bash — Download 862 MB SpikeGPT checkpoint
+- bash — Read SpikeGPT inference model and tokenizer utils
+- bash — Read inference loop and sampling
+- bash — Read SpikeGPT FF/attention and spike code
+- bash — Read tokenizer class and spike usage
+- bash — Install tokenizers and verify torch
+- bash — Check LIFNode defaults in vendored spikingjelly
+- bash — Smoke-test SpikeGPT load, forward and spike hooks
+- … et 11 autres
+
+**Synthèse produite :**
+
+⏵ Téléchargement et exécution de SpikeGPT-216M, puis mesure des spikes par couche
+
+Je vérifie l'environnement (torch, CPU/GPU, espace), la liste exacte des fichiers du checkpoint, puis je clone le code et je prépare l'inférence CPU.
 
 ## 3. Travail accompli
 
@@ -333,6 +421,8 @@ Ce qu'il change, c'est la **régularité** :
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/impulsions_activation.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-impulsions-activation.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/modele.md` | 0 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/spikegpt_216m.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-spikegpt-216m.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -376,7 +466,7 @@ Ce qu'il change, c'est la **régularité** :
 - **T1** Check trace value range and activation levels
 - **T1** Read activation levels function
 - **T1** Trace PPL activation level defaults
-- … et 121 autres
+- … et 144 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -518,4 +608,5 @@ Ce qu'il change, c'est la **régularité** :
 - JOURNAL — MAP-FOLD : LA CONSOLIDATION EST DIRECTION-AGNOSTIQUE (MÊME FRAME, MÊMES PRÉ-ACTIVATIONS 30/30) ; LE MODE EST UN WORKING SET (PULL SI S<D, PUSH SI D<S)
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/impulsions_activation.py reports/rapport-impulsions-activation.md reports/impulsions-activat
 - JOURNAL — IMPULSIONS : LE TAUX 8 BITS PAR VECTEUR PASSE (26,86 CONTRE 27,52) ; L'IMPULSION UNIQUE PAR CYCLE (2 412) ET LA DÉSYNCHRONISATION (13 M) NE PASSENT PA
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/spikegpt_216m.py reports/rapport-spikegpt-216m.md reports/spikegpt-216m.json reports/INDEX.m
 
