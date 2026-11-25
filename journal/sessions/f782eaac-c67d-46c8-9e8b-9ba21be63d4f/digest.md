@@ -12515,3 +12515,39 @@ listes-nuit-6k-hubs.json
   ```
 
 - **bash** `{"command": "sleep 1200; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; ls reports/listes-nuit-*.json | sed 's|.*/||' | tail -3; grep -E \"DEBUT|FIN\" work/listes/nuit-24-11.log | tail -2; python3 tools/table_nuit.py 2>&1 | sed -n 18,30p", "description": "Relever le 6k dense", "timeoutM … [12 caractères tronqués]`
+
+  ```
+[still running after 600000ms; moved to background job bash-654]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-654", "timeout_ms": 700000, "wait": true}`
+
+  ```
+mar 24 nov 2026 22:18:25 EST
+listes-nuit-34m-uniforme-5e4.json
+listes-nuit-6k-hubs.json
+listes-nuit-6k-libre.json
+[24/11 22:08:26] FIN   listes-nuit-6k-libre
+[24/11 22:08:26] DEBUT listes-nuit-10k-libre (libre lr=5e-4 224×6×8×288 pas=10000 gr=1) GPU 0
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python -c \"\nimport json, statistics as st\nfor f in ('reports/listes-nuit-6k-libre.json','reports/listes-nuit-6k-hubs.json'):\n    d=json.load(open(f)); b=[r['bpb'] for r in d['runs']]\n    print(f.split('/')[-1], [ro … [113 caractères tronqués]`
+
+  ```
+listes-nuit-6k-libre.json [1.8948, 1.884, 1.8949] moy 1.8912 +- 0.0063
+listes-nuit-6k-hubs.json [2.1645, 2.1574, 2.1907] moy 2.1709 +- 0.0176
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, json\np=pathlib.Path(\"reports/rapport-campagne-w2048.md\"); s=p.read_text()\ns=s.replace(\"## 5 ter. Le miroir au pas optimal\",\n\"\"\"## 5 sexies. La longueur, 3 graines : l'écart s'élargit avec  … [2259 caractères tronqués]`
+
+  ```
+ok
+ok
+1227
+  T0 max : 4000 mots (budget 4 000)
+     · compteurs : en-cours.md dit 1225 JSON, le disque en a 1227
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=re.sub(r\"\\| fichiers / JSON de résultats \\| \\*\\*[0-9]+\\*\\* / \\*\\*[0-9]+\\*\\* \\|\",\"| fichiers / JSON de résultats |  … [575 caractères tronqués]`

@@ -174,6 +174,20 @@ L'écart du masqué **grandit avec la taille** au pas instable (−1,25 → −1
 pas juste (+0,009 → +0,093) : c'est exactement la signature d'un **problème de stabilité**, dont
 l'ampleur croît avec le modèle — pas d'un avantage de représentation.
 
+## 5 sexies. La longueur, 3 graines : l'écart s'élargit avec les pas (1,89 contre 2,17 à 6 000)
+
+La nuit a refait le point « plus de pas » à **6 000 pas**, 3 graines, même dispositif (11,3 M,
+`seq` 256, lot 32, `lr` 5e-4) :
+
+| budget | dense | `hubs` 10 % | écart |
+|---|---:|---:|---:|
+| 3 000 pas (1 graine) | 2,1137 | 2,3409 | +0,2272 |
+| **6 000 pas (3 graines)** | **1,8912 ± 0,0063** | **2,1709 ± 0,0176** | **+0,2797** |
+
+**Le creux ne rattrape pas : l'écart s'élargit de 0,052 bpb** (7,8 σ), et les deux barres
+d'erreur sont petites (0,006 et 0,018). C'est la réponse, avec barres, à la question du § 2 quater :
+la parcimonie n'est pas un retard de convergence qu'on rattrape en entraînant plus longtemps.
+
 ## 5 ter. Le miroir au pas optimal : la sortie confirme l'entrée
 
 Règle 6 : la mesure d'entrée (bpb) se double d'une mesure de **sortie**. Au meilleur pas (5e-4),

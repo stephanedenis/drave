@@ -7,12 +7,12 @@
 | Identifiant | `f0a900f6-8039-4d1e-b9c5-c2526111472c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 20:10 |
-| Durée | 1.9 h |
-| Tours | 2 |
-| Messages | 156 |
-| Appels d'outils | 181 |
-| Fichiers touchés | 11 |
-| Commandes | 127 |
+| Durée | 2.2 h |
+| Tours | 4 |
+| Messages | 169 |
+| Appels d'outils | 193 |
+| Fichiers touchés | 12 |
+| Commandes | 137 |
 | Sous-agents | 0 |
 | Commits | 4 |
 | Compactages de contexte | 0 |
@@ -22,6 +22,10 @@
 **Tour 1** — étudie la faisabilité d'optimiser les flux d'événement en utilisant une approche une approche avec coalescence / addition avant sortie pour réduire la taille du flux
 
 **Tour 2** — on ne doit jamais avoir de pertes de données dans cette opération. l'optimisation vient de la consolidation des listes de poids efferents en une seule liste par couche. on additionne les poids dont la destination est identique (ou supprime de la liste s'il y a annulation). On a forcément moins d'adresses et l'adressage relatif à longueur variable peut être appliqué à la fin de la consolidation du  … [47 caractères tronqués]
+
+**Tour 3** — On aurait donc des journaux d'événements plus compacts ou simplement un mode d'opération plus efficace en architecture distribuée?
+
+**Tour 4** — en effet. Drave est basé sur les listes d'activations. ici, on ajoute des listes intermédiaires qui sont des produits de la liste d'activation sur les poids efferents. On pourrait refaire l'exercice avec des listes afférentes. Lidée est de passer en mode map-fold là où il y aurait un avantage architectural e.g préserver les caches sur un cpu ou traiter des matrices creuses de poids en continu sur  … [8 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -90,7 +94,7 @@ Le contrôle négatif est décisif : **additionner au mauvais canal est pire que
 
 ### Tour 2 — on ne doit jamais avoir de pertes de données dans cette opération. l'optimisation vient de la consolidation des listes d … [327 caractères tronqués]
 
-*28 appels d'outils.* Actions notables :
+*30 appels d'outils.* Actions notables :
 
 - bash — Read PushMat source-list format
 - bash — Read PushMat builder and encoder
@@ -106,11 +110,107 @@ Le contrôle négatif est décisif : **additionner au mauvais canal est pire que
 - bash — Update state, roadmap and counts for consolidation
 - bash — Inspect current counters and race with other session
 - bash — Fix counters and trim state to budget
-- … et 10 autres
+- … et 12 autres
 
 **Synthèse produite :**
 
-⏵ Mesure faite : 30 frames, 30/30 exactes, ÷886 adresses — rédaction de la fiche
+⏵ Consolidation efférente mesurée sans perte, 30/30 frames exactes
+
+C'est bien cette opération-là que j'ai mesurée maintenant — pas la coalescence d'adresses voisines (avec perte) de la première fiche. Le résultat est net : **la consolidation est exacte et divise massivement le frame efférent, mais elle ne bat pas le frame d'activation quand le destinataire possède les poids.**
+
+\## Ce qui a été mesuré
+
+Qwen2.5-0.5B Q8_0, trace DRVF v2 16 bits, 5 couches (0/6/12/18/23), 2 projections (`attn_q` : D=896 ; `ffn_gate` : D=4 864), 3 positions (16/32/48) → **30 frames**. Poids quantifiés par ligne comme `PushMat::build`, contributions `a_s · q_sd` en int64.
+
+| | `attn_q` | `ffn_gate` |
+|---|---:|---:|
+| adresses avant → après | 793 958 → **896** | 4 317 578 → **4 864** |
+| **÷ adresses** | **÷886** | **÷888** |
+| frame de poids → consolidé | 1,59 Mo → **4 484 o** | 8,63 Mo → **24 324 o** |
+| **÷ octets (poids)** | **÷355** | **÷355** |
+| contributions non consolidées | 3,14–3,18 Mo (÷700–884) | 17,25 Mo (÷709) |
+| frame d'activation | 2 706 o | 2 706 o |
+| consolidé / activation | **1,25–1,66×** | **9,0×** |
+| exactitude | **15/15** | **15/15** |
+| annulations exactes | **0** | **0** |
+
+**Pourquoi le gain d'adresses (÷886) est plus grand que le gain d'octets (÷355)** : la valeur consolidée n'est plus un i8 mais une somme **i24/i32** (3–4 octets). L'adressage relatif, lui, est déjà à **1 octet par adresse** sur ces listes denses (écarts = 1) : le gain vient du **nombre** d'adresses, pas de leur largeur.
+
+\## La condition de non-perte, à verrouiller dans votre design
+
+La quantité additionnée doit être la **contribution** `a_s · q_sd`, pas le poids brut `q_sd` :
+
+- `v_d = Σ_s a_s · q_sd` est exactement ce que le consommateur aurait accumulé — **30/30 frames vérifiées** (`v_d = q_d · a`, somme totale conservée, int64) ;
+- `Σ_s q_sd` ne serait exact que si toutes les sources d'une destination partageaient la même activation — ce n'est pas le cas d'une couche. C'est la seule façon de perdre des données dans cette opération, et elle est évitée en multipliant l'activation **avant** d'émettre.
+
+Les **annulations** sont bien supprimées sans perte (somme nulle = contribution totale nulle), mais elles valent **0/30** sur cet échantillon : le gain vient de la déduplication, pas des annulations.
+
+\## Le point d'architecture qui décide de la faisabilité
+
+Le frame consolidé a **D** entrées (les destinations), le frame d'activation **S** (les sources). Donc :
+
+- si le **destinatair
+… [1457 caractères tronqués]
+
+### Tour 3 — On aurait donc des journaux d'événements plus compacts ou simplement un mode d'opération plus efficace en architecture d … [10 caractères tronqués]
+
+**Synthèse produite :**
+
+⏵ Distinguer journal (stockage) et frame (transport) — réponse
+
+**Les deux, mais pas sur le même objet : c'est un mode d'opération distribué, pas un codec de journal.** La consolidation compacte le **frame efférent** ; elle ne compacte pas le journal d'événements existant, et elle change la nature de ce qu'on écrit.
+
+| objet | avant | après | ce que ça vaut |
+|---|---:|---:|---|
+| journal DRVF d'activations (64 jetons) | 8,30 Mo | **inchangé** | la consolidation ne le touche pas |
+| frame efférent `attn_q` (par frame) | 1,59 Mo | **4 484 o** | **÷355** |
+| adresses `attn_q` | 793 958 | **896** | **÷886** |
+| listes par projection | 896 (une par source) | **1** | **÷896 messages** |
+| frame d'activation (référence) | 2 706 o | 4 484–24 324 o | **1,7×/9× plus gros** |
+
+\## Journal : non
+
+Le journal DRVF enregistre les **activations par source** : S événements par liste, 2,7 ko. La consolidation produit des **pré-activations par destination** : D événements, 4,5 à 24,3 ko selon la projection. Par liste, c'est donc **plus gros**, pas plus compact.
+
+Et surtout, elle **perd la provenance** : le frame consolidé ne dit plus quelle source a contribué à quelle destination. Numériquement, rien n'est perdu (30/30 exactes) ; mais si le journal sert au diagnostic, à l'apprentissage ou au crédit d'activation, l'information « qui a envoyé quoi » n'est pas récupérable. C'est la seule perte de données de l'opération — elle n'est pas numérique, elle est sémantique.
+
+Pour un journal, le levier de compacité reste ce qui existe déjà : `liste-h`, varints, Huffman, et ne pas journaliser les poids efférents.
+
+\## Mode distribué : oui
+
+Si le frame efférent est ce qui **voyage** (architecture *push*, le destinataire n'a pas la matrice), la consolidation est un vrai levier de transport :
+
+- **÷355 d'octets** et **÷886 d'adresses** sur le frame ;
+- **896 listes → 1** par projection : moins d'en-têtes, moins de messages, un buffer contigu, un seul adressage relatif à la fin ;
+- le **fan-in se déplace** : le producteur fait le group-by (coût CPU non mesuré), le récepteur ne fait plus l'accumulation.
+
+C'est bien un « mode d'opération plus efficace », pas une compression de log.
+
+\## La condition qui décide
+
+Si le **destinataire possède les poids**, le frame d'activation (2,7 ko) reste **moins cher** que le consolidé (4,5–24,3 ko) : dans ce cas, on n'envoie pas les poids, on envoie les activations, et la consolidation n'a pas lieu d'être sur le fil. Le gain n'existe que si le frame efférent 
+… [788 caractères tronqués]
+
+### Tour 4 — en effet. Drave est basé sur les listes d'activations. ici, on ajoute des listes intermédiaires qui sont des produits de … [288 caractères tronqués]
+
+*10 appels d'outils.* Actions notables :
+
+- bash — Read existing push/pull crossover report
+- bash — Read CPU cache sizes
+- bash — Add afferent frame and working sets, rerun
+- bash — Locate FPGA study reports
+- bash — Find FPGA study files from commit
+- bash — Read FPGA target resources
+- job_output
+- bash — Summarize afferent frame and working sets
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-map-fold-afferent.md`
+- bash — Update state and index for map-fold fiche
+
+**Synthèse produite :**
+
+⏵ Exercice afférent : le consolidation est direction-agnostique, le mode map-fold est le vrai levier
+
+Je vérifie d'abord ce que le dépôt a déjà mesuré sur le croisement push/pull (pour ne pas le refaire), puis je mesure le frame **afférent** et les working sets qui décident du sens du map-fold.
 
 ## 3. Travail accompli
 
@@ -129,6 +229,7 @@ Le contrôle négatif est décisif : **additionner au mauvais canal est pire que
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/consolidation_efferente.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-consolidation-efferente.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-24/memoire.md` | 0 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-map-fold-afferent.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -172,7 +273,7 @@ Le contrôle négatif est décisif : **additionner au mauvais canal est pire que
 - **T1** Check trace value range and activation levels
 - **T1** Read activation levels function
 - **T1** Trace PPL activation level defaults
-- … et 87 autres
+- … et 97 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -289,6 +390,14 @@ Le contrôle négatif est décisif : **additionner au mauvais canal est pire que
 - **T2** `+**D** : **11 livres** Wikisource (8,76 Mo), Gutenberg 503 ; étendre.`
 - **T2** `[still running after 60000ms; moved to background job bash-124]`
 - **T2** `[still running after 60000ms; moved to background job bash-127]`
+- **T4** `Elles donnent **exactement le même résultat** — vérifié : perplexité 19,2647 au`
+- **T4** `Mesure refaite sur `blk.0.ffn_gate.weight` (4 864 × 896, 4,36 M poids), 16 threads,`
+- **T4** `| 0 % | 0,004 | 0,167 | 0,03 |`
+- **T4** `| 1 % | 0,019 | 0,162 | 0,12 |`
+- **T4** `| 5 % | 0,047 | 0,168 | 0,28 |`
+- **T4** `| **10 %** | 0,078 | 0,163 | **0,48** |`
+- **T4** `| **25 %** | 0,180 | 0,163 | **1,11** |`
+- … (tronqué)
 
 ## 5. Erreurs rencontrées
 

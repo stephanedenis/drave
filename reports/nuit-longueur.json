@@ -1,0 +1,34 @@
+{
+ "schema": "drave.nuit-longueur",
+ "version": 1,
+ "date": "2026-11-24",
+ "modele": "11,3 M (d_model 224, 6 blocs, 8 experts x 288)",
+ "dispositif": "bench_listes, 6000 pas, seq 256, lot 32, lr 5e-4, 3 graines",
+ "points": {
+  "dense": {
+   "bpb": 1.8912,
+   "sd": 0.0063,
+   "graines": [
+    1.8948,
+    1.884,
+    1.8949
+   ]
+  },
+  "hubs": {
+   "bpb": 2.1709,
+   "sd": 0.0176,
+   "graines": [
+    2.1645,
+    2.1574,
+    2.1907
+   ]
+  },
+  "ecart": 0.2797
+ },
+ "comparaison_3000": {
+  "dense": 2.1137,
+  "hubs": 2.3409,
+  "ecart": 0.2272
+ },
+ "verdict": "le creux ne rattrape pas : l'ecart passe de 0,2272 (3000 pas, 1 graine) a 0,2797 (6000 pas, 3 graines), soit +0,052 bpb (7,8 sigma)"
+}

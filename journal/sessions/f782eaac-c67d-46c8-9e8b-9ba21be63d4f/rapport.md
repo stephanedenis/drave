@@ -7,14 +7,14 @@
 | Identifiant | `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 07:39 |
-| Durée | 14.3 h |
+| Durée | 14.7 h |
 | Tours | 13 |
-| Messages | 806 |
-| Appels d'outils | 796 |
+| Messages | 811 |
+| Appels d'outils | 801 |
 | Fichiers touchés | 25 |
-| Commandes | 654 |
+| Commandes | 657 |
 | Sous-agents | 0 |
-| Commits | 77 |
+| Commits | 78 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -697,12 +697,16 @@ la passe du matin et la clôture avant 8 h.
 
 ### Tour 13 — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résiden … [1161 caractères tronqués]
 
-*4 appels d'outils.* Actions notables :
+*9 appels d'outils.* Actions notables :
 
 - bash — État de la nuit au round 3
 - bash — Fichiers de nuit et table
 - bash — Voir le JSON 6k-hubs
 - bash — Relever le 6k dense
+- job_output
+- bash — Résultats 6 000 pas
+- bash — Écrire la longueur (6 000 pas, 3 graines)
+- bash — Committer la longueur
 
 **Synthèse produite :**
 
@@ -782,7 +786,7 @@ la passe du matin et la clôture avant 8 h.
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 614 autres
+- … et 617 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1007,4 +1011,5 @@ la passe du matin et la clôture avant 8 h.
 - ÉTAT — 3 999 MOTS" 2>&1 | tail -1; date; tail -1 work/listes/nuit-24-11.log
 - ÉTAT — 3 997 MOTS" 2>&1 | tail -1
 - NUIT PHASE B — À 34,3 M, lr 1e-3 FAIT DIVERGER LE DENSE (4,21 CONTRE 2,13 À SON OPTIMUM, +2,09) QUAND LE MASQUÉ TIENT (2,31) : L'ÉCART DU MASQUE GRANDIT AVEC LA
+- NUIT — LA LONGUEUR, 3 GRAINES : LE CREUX NE RATTRAPE PAS, L'ÉCART PASSE DE 0,2272 (3 000 PAS) À 0,2797 (6 000 PAS), SOIT +0,052 BPB À 7,8 σ ; LE DENSE EST À 1,8
 

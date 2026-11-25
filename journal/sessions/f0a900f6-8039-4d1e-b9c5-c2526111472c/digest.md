@@ -3376,3 +3376,264 @@ The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-24/memo
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add journal/2026-11-24/README.md journal/2026-11-24/memoire.md journal/THEMES.md && git commit -m \"JOURNAL — LE 24/11 : LA CONSOLIDATION EFFÉRENTE EST MESURÉE (÷886 ADRESSES, ÷355 OCTETS, 30/30 EXACTE) ; LE FRAME CONSOLIDÉ RESTE … [123 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-127]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-127", "timeout_ms": 240000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 98700a7c] JOURNAL — LE 24/11 : LA CONSOLIDATION EFFÉRENTE EST MESURÉE (÷886 ADRESSES, ÷355 OCTETS, 30/30 EXACTE) ; LE FRAME CONSOLIDÉ RESTE 1,7×/9× L'ACTIVATION SI LE DESTINATAIRE A LES POIDS
+ 14 files changed, 137 insertions(+), 25 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/verifie_etat_a_jour.py 2>&1 | tail -2; python3 tools/verifie_en_cours.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | grep \"T0 max\"; bash tools/porte-co … [99 caractères tronqués]`
+
+  ```
+revue de documentation · 854 fiche(s) · 1225 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  état · dernier fait c18d9ed2 · dernier état c18d9ed2
+  ✅ aucun fait commité après le dernier état
+  en-cours · 1600 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  T0 max : 4000 mots (budget 4 000)
+✅ porte coalescence verte : identité, somme, annulation, joint exact, consolidation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short; echo \"=== log ===\"; git log --oneline -4; echo \"=== consolidation json ===\"; python3 -c \"\nimport json; d=json.load(open('reports/consolidation-efferente.json')); m=d['mesures']\nprint(len(m),'frames, exactes … [615 caractères tronqués]`
+
+  ```
+?? reports/listes-nuit-6k-hubs.json
+=== log ===
+98700a7c JOURNAL — LE 24/11 : LA CONSOLIDATION EFFÉRENTE EST MESURÉE (÷886 ADRESSES, ÷355 OCTETS, 30/30 EXACTE) ; LE FRAME CONSOLIDÉ RESTE 1,7×/9× L'ACTIVATION SI LE DESTINATAIRE A LES POIDS
+c18d9ed2 CONSOLIDATION EFFÉRENTE — UNE LISTE PAR DESTINATION, SANS PERTE : ÷886 D'ADRESSES (793 958 → 896) ET ÷355 D'OCTETS SUR LE FRAME DE POIDS, 30/30 FRAMES EXACTES ; MAIS 1,7×/9× LE FRAME D'ACTIVATION QUAND LE DESTINATAIRE A LES POIDS
+36844f0c NUIT PHASE B — À 34,3 M, lr 1e-3 FAIT DIVERGER LE DENSE (4,21 CONTRE 2,13 À SON OPTIMUM, +2,09) QUAND LE MASQUÉ TIENT (2,31) : L'ÉCART DU MASQUE GRANDIT AVEC LA TAILLE AU PAS INSTABLE (−1,25 → −1,91) ET RESTE PETIT AU PAS JUSTE — SIGNATURE D'UN PROBLÈME DE STABILITÉ
+5583fbe0 JOURNAL — LE 24/11 : LA COALESCENCE TRANCHE (JOINT ÷2 SANS PERTE, ADRESSES ×5,73), ET LA NOTE HUMAINE RESTE DANS MOTEUR
+=== consolidation json ===
+30 frames, exactes 30 , annulations 0
+q adresses 896 896 ÷ 875.2 886.1
+g adresses 4864 4864 ÷ 885.7 887.7
+  ```
+
+### 🤖 Assistant
+
+⏵ Consolidation efférente mesurée sans perte, 30/30 frames exactes
+
+C'est bien cette opération-là que j'ai mesurée maintenant — pas la coalescence d'adresses voisines (avec perte) de la première fiche. Le résultat est net : **la consolidation est exacte et divise massivement le frame efférent, mais elle ne bat pas le frame d'activation quand le destinataire possède les poids.**
+
+## Ce qui a été mesuré
+
+Qwen2.5-0.5B Q8_0, trace DRVF v2 16 bits, 5 couches (0/6/12/18/23), 2 projections (`attn_q` : D=896 ; `ffn_gate` : D=4 864), 3 positions (16/32/48) → **30 frames**. Poids quantifiés par ligne comme `PushMat::build`, contributions `a_s · q_sd` en int64.
+
+| | `attn_q` | `ffn_gate` |
+|---|---:|---:|
+| adresses avant → après | 793 958 → **896** | 4 317 578 → **4 864** |
+| **÷ adresses** | **÷886** | **÷888** |
+| frame de poids → consolidé | 1,59 Mo → **4 484 o** | 8,63 Mo → **24 324 o** |
+| **÷ octets (poids)** | **÷355** | **÷355** |
+| contributions non consolidées | 3,14–3,18 Mo (÷700–884) | 17,25 Mo (÷709) |
+| frame d'activation | 2 706 o | 2 706 o |
+| consolidé / activation | **1,25–1,66×** | **9,0×** |
+| exactitude | **15/15** | **15/15** |
+| annulations exactes | **0** | **0** |
+
+**Pourquoi le gain d'adresses (÷886) est plus grand que le gain d'octets (÷355)** : la valeur consolidée n'est plus un i8 mais une somme **i24/i32** (3–4 octets). L'adressage relatif, lui, est déjà à **1 octet par adresse** sur ces listes denses (écarts = 1) : le gain vient du **nombre** d'adresses, pas de leur largeur.
+
+## La condition de non-perte, à verrouiller dans votre design
+
+La quantité additionnée doit être la **contribution** `a_s · q_sd`, pas le poids brut `q_sd` :
+
+- `v_d = Σ_s a_s · q_sd` est exactement ce que le consommateur aurait accumulé — **30/30 frames vérifiées** (`v_d = q_d · a`, somme totale conservée, int64) ;
+- `Σ_s q_sd` ne serait exact que si toutes les sources d'une destination partageaient la même activation — ce n'est pas le cas d'une couche. C'est la seule façon de perdre des données dans cette opération, et elle est évitée en multipliant l'activation **avant** d'émettre.
+
+Les **annulations** sont bien supprimées sans perte (somme nulle = contribution totale nulle), mais elles valent **0/30** sur cet échantillon : le gain vient de la déduplication, pas des annulations.
+
+## Le point d'architecture qui décide de la faisabilité
+
+Le frame consolidé a **D** entrées (les destinations), le frame d'activation **S** (les sources). Donc :
+
+- si le **destinataire possède les poids**, envoyer les activations (2 706 o) reste **moins cher** que le consolidé (4 484 o à 24 324 o) ;
+- si le **frame efférent est ce qui voyage** (architecture *push*, les poids avec l'événement), la consolidation est le bon levier : **÷355**.
+
+Deux coûts à ajouter si besoin : les **échelles par destination** sont statiques (3 584 o pour 896, 19 456 o pour 4 864 — à cacher, sinon le frame monte à 8 068 / 43 780 o), et le **group-by** au producteur (~800 k à 4,3 M de contributions par frame) n'est pas mesuré ici.
+
+## Livrables
+
+- Fiche : [`reports/rapport-consolidation-efferente.md`](reports/rapport-consolidation-efferente.md)
+- Outil : [`tools/consolidation_efferente.py`](tools/consolidation_efferente.py) (exactitude, trois baselines, auto-test synthétique)
+- JSON : [`reports/consolidation-efferente.json`](reports/consolidation-efferente.json) (30 frames)
+- La porte [`tools/porte-coalescence.sh`](tools/porte-coalescence.sh) vérifie aussi la consolidation (sommes, union, annulation, exactitude)
+- Commits : `c18d9ed2` (résultat), `98700a7c` (journal) ; la fiche de la première passe ([`rapport-coalescence-flux.md`](reports/rapport-coalescence-flux.md)) distingue désormais le joint `o+d` (cas S=2) et la coalescence d'adresses **avec perte**, qui n'est pas cette opération.
+
+Vérifications : revue de documentation verte, 7 portes ciblées vertes (dont `porte-coalescence`), `T0` à **4 000/4 000** mots, état et roadmap à jour.
+
+
+## Tour 3
+
+### 👤 Utilisateur
+
+On aurait donc des journaux d'événements plus compacts ou simplement un mode d'opération plus efficace en architecture distribuée?
+
+### 🤖 Assistant
+
+⏵ Distinguer journal (stockage) et frame (transport) — réponse
+
+**Les deux, mais pas sur le même objet : c'est un mode d'opération distribué, pas un codec de journal.** La consolidation compacte le **frame efférent** ; elle ne compacte pas le journal d'événements existant, et elle change la nature de ce qu'on écrit.
+
+| objet | avant | après | ce que ça vaut |
+|---|---:|---:|---|
+| journal DRVF d'activations (64 jetons) | 8,30 Mo | **inchangé** | la consolidation ne le touche pas |
+| frame efférent `attn_q` (par frame) | 1,59 Mo | **4 484 o** | **÷355** |
+| adresses `attn_q` | 793 958 | **896** | **÷886** |
+| listes par projection | 896 (une par source) | **1** | **÷896 messages** |
+| frame d'activation (référence) | 2 706 o | 4 484–24 324 o | **1,7×/9× plus gros** |
+
+## Journal : non
+
+Le journal DRVF enregistre les **activations par source** : S événements par liste, 2,7 ko. La consolidation produit des **pré-activations par destination** : D événements, 4,5 à 24,3 ko selon la projection. Par liste, c'est donc **plus gros**, pas plus compact.
+
+Et surtout, elle **perd la provenance** : le frame consolidé ne dit plus quelle source a contribué à quelle destination. Numériquement, rien n'est perdu (30/30 exactes) ; mais si le journal sert au diagnostic, à l'apprentissage ou au crédit d'activation, l'information « qui a envoyé quoi » n'est pas récupérable. C'est la seule perte de données de l'opération — elle n'est pas numérique, elle est sémantique.
+
+Pour un journal, le levier de compacité reste ce qui existe déjà : `liste-h`, varints, Huffman, et ne pas journaliser les poids efférents.
+
+## Mode distribué : oui
+
+Si le frame efférent est ce qui **voyage** (architecture *push*, le destinataire n'a pas la matrice), la consolidation est un vrai levier de transport :
+
+- **÷355 d'octets** et **÷886 d'adresses** sur le frame ;
+- **896 listes → 1** par projection : moins d'en-têtes, moins de messages, un buffer contigu, un seul adressage relatif à la fin ;
+- le **fan-in se déplace** : le producteur fait le group-by (coût CPU non mesuré), le récepteur ne fait plus l'accumulation.
+
+C'est bien un « mode d'opération plus efficace », pas une compression de log.
+
+## La condition qui décide
+
+Si le **destinataire possède les poids**, le frame d'activation (2,7 ko) reste **moins cher** que le consolidé (4,5–24,3 ko) : dans ce cas, on n'envoie pas les poids, on envoie les activations, et la consolidation n'a pas lieu d'être sur le fil. Le gain n'existe que si le frame efférent est le bon objet transmis, ou si le fan-in doit de toute façon être fait à un combinateur.
+
+## Recommandation
+
+**Deux niveaux, pas un compromis** : garder le journal d'événements par source (fidèle, rejouable, diagnosticable) et appliquer la consolidation **sur le fil**, au producteur ou au combinateur. Si un seul journal doit tenir, journaliser le frame consolidé est valide pour rejouer le forward (les pré-activations suffisent), mais ce n'est plus un journal d'événements : c'est un journal de résultats, et il faut l'assumer.
+
+La fiche [`rapport-consolidation-efferente.md`](reports/rapport-consolidation-efferente.md) porte déjà les deux côtés du compte (÷355 vs 1,7×/9×) ; la question « journal ou transport » est tranchée par l'usage : **journal = sources, fil = destinations**.
+
+
+## Tour 4
+
+### 👤 Utilisateur
+
+en effet. Drave est basé sur les listes d'activations. ici, on ajoute des listes intermédiaires qui sont des produits de la liste d'activation sur les poids efferents. On pourrait refaire l'exercice avec des listes afférentes. Lidée est de passer en mode map-fold là où il y aurait un avantage architectural e.g préserver les caches sur un cpu ou traiter des matrices creuses de poids en continu sur un fpga.
+
+### 🤖 Assistant
+
+⏵ Exercice afférent : le consolidation est direction-agnostique, le mode map-fold est le vrai levier
+
+Je vérifie d'abord ce que le dépôt a déjà mesuré sur le croisement push/pull (pour ne pas le refaire), puis je mesure le frame **afférent** et les working sets qui décident du sens du map-fold.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,55p reports/rapport-croisement-push-pull.md", "description": "Read existing push/pull crossover report"}`
+
+  ```
+# Croisement push / pull — quand l'architecture événementielle est-elle justifiée ?
+
+Deux façons d'exécuter le même modèle quantifié :
+
+- **push** (notre architecture) : pour chaque source active, on *disperse* ses
+  poids dans un accumulateur (`acc[dest] += x·w`). Le flux est indexé par
+  source, un événement = écart + valeur, 2 octets.
+- **pull** (le noyau dense ordinaire) : pour chaque sortie, on *lit* sa ligne de
+  poids et on fait un produit scalaire. 1 octet par poids, aucune dispersion.
+
+Elles donnent **exactement le même résultat** — vérifié : perplexité 19,2647 au
+chiffre près sur 510 jetons, tokens identiques, en écrivant les deux chemins avec
+le même ordre d'opérations (les sommes entières sont exactes des deux côtés).
+
+> ⚠️ **Corrigé le 27/09** : le tableau de croisement de la section 1 mesurait
+> « push » contre « dense » alors que le drapeau `--dense`, placé en dernier
+> argument, n'était jamais lu (`while i + 1 < args.len()`), et le mode dense
+> sommait des tranches périmées. Les chiffres ci-dessous sont ceux du banc
+> instrumenté, à arithmétique identique. Voir
+> `rapport-mur-memoire-4bits.md`.
+
+---
+
+## 1. Le croisement
+
+Temps CPU pour 24 tokens, meilleur de 2, mesu
+… [1269 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && lscpu -C 2>/dev/null | head; echo \"---\"; for i in 0 1 2 3; do f=/sys/devices/system/cpu/cpu0/cache/index$i; [ -d \"$f\" ] && echo \"$(cat $f/level) $(cat $f/type) $(cat $f/size) $(cat $f/ways_of_associativity) ways\"; done; echo \" … [85 caractères tronqués]`
+
+  ```
+NAME ONE-SIZE ALL-SIZE WAYS TYPE        LEVEL  SETS PHY-LINE COHERENCY-SIZE
+L1d       32K     640K    8 Data            1    64        1             64
+L1i       32K     640K    8 Instruction     1    64        1             64
+L2       256K       5M    8 Unified         2   512        1             64
+L3        25M      50M   20 Unified         3 20480        1             64
+---
+1 Data 32K 8 ways
+1 Instruction 32K 8 ways
+2 Unified 256K 8 ways
+3 Unified 25600K 20 ways
+---
+model name	: Intel(R) Xeon(R) CPU E5-2687W v3 @ 3.10GHz
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\np='tools/consolidation_efferente.py'\ns=open(p).read()\ns=s.replace('''    octets_adr = 0\n    for s in range(qa.shape[1]):\n        octets_adr += octets_ecarts(np.nonzero(qa[:, s])[0])\n    octets_adr_cons = octet … [1362 caractères tronqués]`
+
+  ```
+started background job bash-132
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls reports | grep -iE \"fpga|a5.4\" | head; grep -l \"A5.4\" reports/*.md | head -5", "description": "Locate FPGA study reports"}`
+
+  ```
+reports/rapport-etat-a.md
+reports/rapport-file-taches.md
+reports/rapport-gpu-scatter-grille.md
+reports/rapport-gpu-scatter.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git show --stat ed902a66 | head -12; echo \"---\"; ls reports | grep -iE \"fpga|m0|m1|rtl\" | head", "description": "Find FPGA study files from commit"}`
+
+  ```
+commit ed902a6688d3b451755a7f57fb5f343f0fed44d8
+Author: Stéphane <stephane@localhost>
+Date:   Tue Nov 24 19:47:09 2026 -0500
+
+    ÉTUDE FPGA — LE NATIF 11 M EST UNE MACHINE D'ATTENTION (84 % DE L'ARITHMÉTIQUE, 42 % DES OCTETS), PAS UN FFN CREUX (6 %, 15 %) : SIX STRATÉGIES, LE FIT À 4,09 MO AVEC LA FENÊTRE 256, ET M0/M1 AVANT LE RTL
+
+ docs/implantation/strategies-fpga.md               |  635 +++++
+ docs/pilotage/backlog/A5.4-fpga.md                 |   24 +-
+ docs/pilotage/en-cours.md                          |    8 +-
+ docs/pilotage/roadmap.md                           |    4 +-
+ docs/schemas/fpga-couts.svg                        |   70 +
+ docs/schemas/fpga-strategies.svg                   |   87 +
+---
+rapport-routeur-m1-m2.md
+routeur-m1-m2.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n -iE \"BRAM|URAM|DSP|ZCU|Alveo|board|carte|4,09|4.09\" docs/implantation/strategies-fpga.md | head -20", "description": "Read FPGA target resources"}`
+
+  ```
+14:> une **pipeline hétérogène par bloc** — DSP pour l'attention, LUT/événements pour le FFN,
+23:| # | stratégie | poids | datapath | cartes | 11,8 M (projeté) | quand elle gagne |
+27:| **S3** | **hétérogène par bloc** | M20K + DDR3 (positions, trace) | DSP dense + événements FFN + ALU | 1 | **10–40 k tok/s** | **le natif 11 M ; le meilleur fit** |
+28:| **S4** | pipeline 4 cartes | M20K par étage | hétérogène par étage | 2–4 | **4×** (débit), latence + hops | 34 M+, ou capacité |
+29:| **S5** | répliques | M20K par carte | S2/S3 par carte | 4 | **4×** | service, 11 M quantifié |
+36:   projette 13,7 tok/s sur une carte ; le natif coûte 1,68 M d'événements (210× moins) et tient
+42:3. **La bonne stratégie est donc hétérogène et conditionnelle.** DSP pour les projections et
+44:   les sorties précoces. Une carte si le conteneur d'inférence passe sous **3,7 Mo** de poids ;
+45:   sinon deux cartes en pipeline, ou le flux DDR3. **Aucune ligne de RTL avant M1.**
+81:| `event_pe.sv` | vérifié sur 309 020 événements, synthétisé | `acc += x × w` 1 évt/cycle, 0 DSP | QK/AV, non-linéaire, contrôle |
+88:| multi-cartes | **absent** | — | ring QSFP+, protocole, synchronisation |
+96:### 2.1 La carte
+1
+… [793 caractères tronqués]
+  ```
+
+- **job_output** `{"job_id": "bash-132", "timeout_ms": 180000, "wait": true}`
