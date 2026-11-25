@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**10 commits** · **1 session(s)** · **5 thème(s)**
+**11 commits** · **2 session(s)** · **6 thème(s)**
 
 ## Thèmes du jour
 
@@ -15,28 +15,31 @@
 | docs | 4 | [docs.md](docs.md) |
 | memoire | 1 | [memoire.md](memoire.md) |
 | mesures | 3 | [mesures.md](mesures.md) |
+| modele | 1 | [modele.md](modele.md) |
 | moteur | 1 | [moteur.md](moteur.md) |
 
 ## Sessions DSH
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` | Optimisation Drave natif par adressage Huffman | 2026-11-24 07:39 | 24.1 h | [rapport](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) · [digest](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md) |
+| `f0a900f6-8039-4d1e-b9c5-c2526111472c` | Optimisation flux événements par coalescence | 2026-11-24 20:10 | 12.6 h | [rapport](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/rapport.md) · [digest](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/digest.md) |
+| `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` | Optimisation Drave natif par adressage Huffman | 2026-11-24 07:39 | 24.2 h | [rapport](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) · [digest](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md) |
 
 ## Tous les commits (heure réelle)
 
 | heure | commit | fait |
 |---|---|---|
-| 00:05 | `292d26dd` | A6.2 — LE BALAYAGE DES COUCHES FERME LA DÉMONSTRATION : LES OCTETS LUS SONT LINÉAIRES EN N (257 MIO PAR COUCHE + 1 480 MIO DE BASE), DONC LE COÛT SUIT LES COUCHES CHARGÉES, PAS LES JETONS |
-| 01:32 | `dd66d25f` | NUIT — LES 10 000 PAS À 3 GRAINES : DENSE 1,7901 ± 0,0062 CONTRE HUBS 2,0682 ± 0,0114, ÉCART +0,2781 (21 σ) — STABLE DEPUIS 6 000 PAS ; ET LE COÛT DÉCROÎT AVEC LA TAILLE (0,278 → 0,118, −58 %) |
-| 02:41 | `89b89127` | NUIT — À 20 000 PAS L'ÉCART SE REFERME À +0,210 (CONTRE +0,278 À 6-10 000) : LE CREUX RATTRAPE LENTEMENT, LA COURBE MONTE, PLAFONNE PUIS REDESCEND — UN RETARD LONG QUI SE RÉSORBE, PAS UN COÛT FIXE |
-| 02:44 | `01f124d7` | ÉTAT — 3 999 MOTS |
-| 02:47 | `23d0cab5` | ÉTAT — 4 000 MOTS |
-| 03:31 | `bcbf81cc` | SYNTHÈSE — LE VERDICT DU CHANTIER LISTES APRÈS LA NUIT : LE PAS DÉCIDE (BIFURCATION ~5,5e-4, LE DENSE DIVERGE À 1e-3), LE RETARD EST LONG MAIS SE RÉSORBE (0,28 → 0,21 À 20 000 PAS), CE QUI SURVIT EST LE CODE D'ADRESSES, LE FORMAT, L'EXÉCUTION ET LE BUS |
-| 03:34 | `7ca10d6f` | ÉTAT — LA PUCE LISTES SE CLOS, COMPTEURS À JOUR (3 999 MOTS) |
-| 03:37 | `a9d1f0d6` | JOURNAL — LE 25/11 AVANT L'AUBE : LA NUIT A TOUT TRANCHÉ (LE PAS DÉCIDE, LA LONGUEUR SE RÉSORBE, A6.2 EST LE CHARGEMENT) |
-| 03:40 | `e5447a23` | ÉTAT — 3 998 MOTS |
-| 07:07 | `f820e8b4` | PORTES — LA PASSE DE FIN DE NUIT (5 H) : 93 PORTES, 90/3 ; INDICE ET MELANGE STRUCTURELLES, SESSIONS DE CIRCONSTANCE (HEARTBEAT RAFRAÎCHI, VERT APRÈS) ; LES PORTES DU CHANTIER LISTES SONT VERTES |
+| 00:05 | `292d26ddf` | A6.2 — LE BALAYAGE DES COUCHES FERME LA DÉMONSTRATION : LES OCTETS LUS SONT LINÉAIRES EN N (257 MIO PAR COUCHE + 1 480 MIO DE BASE), DONC LE COÛT SUIT LES COUCHES CHARGÉES, PAS LES JETONS |
+| 01:32 | `dd66d25fc` | NUIT — LES 10 000 PAS À 3 GRAINES : DENSE 1,7901 ± 0,0062 CONTRE HUBS 2,0682 ± 0,0114, ÉCART +0,2781 (21 σ) — STABLE DEPUIS 6 000 PAS ; ET LE COÛT DÉCROÎT AVEC LA TAILLE (0,278 → 0,118, −58 %) |
+| 02:41 | `89b891272` | NUIT — À 20 000 PAS L'ÉCART SE REFERME À +0,210 (CONTRE +0,278 À 6-10 000) : LE CREUX RATTRAPE LENTEMENT, LA COURBE MONTE, PLAFONNE PUIS REDESCEND — UN RETARD LONG QUI SE RÉSORBE, PAS UN COÛT FIXE |
+| 02:44 | `01f124d7d` | ÉTAT — 3 999 MOTS |
+| 02:47 | `23d0cab59` | ÉTAT — 4 000 MOTS |
+| 03:31 | `bcbf81cc9` | SYNTHÈSE — LE VERDICT DU CHANTIER LISTES APRÈS LA NUIT : LE PAS DÉCIDE (BIFURCATION ~5,5e-4, LE DENSE DIVERGE À 1e-3), LE RETARD EST LONG MAIS SE RÉSORBE (0,28 → 0,21 À 20 000 PAS), CE QUI SURVIT EST LE CODE D'ADRESSES, LE FORMAT, L'EXÉCUTION ET LE BUS |
+| 03:34 | `7ca10d6fa` | ÉTAT — LA PUCE LISTES SE CLOS, COMPTEURS À JOUR (3 999 MOTS) |
+| 03:37 | `a9d1f0d6f` | JOURNAL — LE 25/11 AVANT L'AUBE : LA NUIT A TOUT TRANCHÉ (LE PAS DÉCIDE, LA LONGUEUR SE RÉSORBE, A6.2 EST LE CHARGEMENT) |
+| 03:40 | `e5447a23f` | ÉTAT — 3 998 MOTS |
+| 07:07 | `f820e8b47` | PORTES — LA PASSE DE FIN DE NUIT (5 H) : 93 PORTES, 90/3 ; INDICE ET MELANGE STRUCTURELLES, SESSIONS DE CIRCONSTANCE (HEARTBEAT RAFRAÎCHI, VERT APRÈS) ; LES PORTES DU CHANTIER LISTES SONT VERTES |
+| 07:46 | `39a9cb781` | NUIT — LE COÛT DE LA PARCIMONIE DÉCROÎT AVEC LA TAILLE ET LE RATTRAPAGE N'EXISTE QU'AU GRAND MODÈLE : +0,315 (2,76 M À 20 000), +0,210 (11,3 M), +0,118 (34,3 M À 10 000) ; LE PETIT ÉCART GRANDIT AU LIEU DE SE RÉSORBER |
 
 ## Le récit de la journée (écrit à la main)
 

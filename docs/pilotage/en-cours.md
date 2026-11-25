@@ -50,7 +50,7 @@
 - **N4 — grammaticalité et données** (18/11) : GV **6,90 → 1,45** ; **135,5 Go** ; corpus v2 **6,90 Go** ; [grammaticalité](../../reports/rapport-grammaticalite-100m.md), [données](../../reports/rapport-donnees-inventaire.md).
 - **N — l'entraînement et les corpus** (18-21/11) : 73 M **4,6792 → 3,0098** ; **150 M** v1 **2,844** / v2 **3,038** ; **nuit** : le palier 1 plafonne à **7,03-7,05** ; **rejeu des fenêtres** ; [nuit](../../reports/rapport-nuit-palier1-110k.md), [rejeu](../../reports/rapport-rejeu-des-fenetres.md), [sélection](../../reports/rapport-selection-contenu.md).
 - **A2.6** (24/11) : bande **7,0 Go/s** ; **branchée** sous opt-in (**1,10 Go/jeton · 157 ms → VRAM**), **15/15** tests ; clusters **comptés**, **décision branchée** ; **clos** ; [fiche](../../reports/rapport-a2.6-branchement.md).
-- **A6.2 / A5** (24/11) : **17,3 Go lus** = le **chargement** (257 Mio par couche, 1,5 Go de base) ; lot **+31 %**, cache RAM **sans effet**, manque le **flux** — [A6.2](../../reports/rapport-a6.2-residence.md) ; 27B : fenêtre **nulle**, **seul gain 0,75× : 1,55 contre 1,71 b/p** — [A5](../../reports/rapport-localite-poids-27b.md) ; **coalescence** : joint `o+d` **÷2** ; **consolidation** **÷886**/**÷355**, exacte ; **map-fold** : pull si S<D, push si D<S ([joint](../../reports/rapport-coalescence-flux.md), [consolidation](../../reports/rapport-consolidation-efferente.md), [map-fold](../../reports/rapport-map-fold-afferent.md)).
+- **A6.2 / A5** (24/11) : **17,3 Go lus** = le **chargement** (1,96 Go/couche) ; lot **+31 %**, cache RAM **sans effet**, manque le **flux** — [A6.2](../../reports/rapport-a6.2-residence.md) ; 27B : fenêtre **nulle**, **0,75× : 1,55 contre 1,71 b/p** — [A5](../../reports/rapport-localite-poids-27b.md) ; **coalescence** : consolidation **÷886**/**÷355**, exacte ; **map-fold** : pull si S<D ; **impulsions** : 8 bits **26,86**, 1/cycle **2 412**, sans sync **13 M** ([consolidation](../../reports/rapport-consolidation-efferente.md), [map-fold](../../reports/rapport-map-fold-afferent.md), [impulsions](../../reports/rapport-impulsions-activation.md)).
 - **A5/A6** : ternaire **plancher** ; hubs, **aucun groupe partagé**. **Listes** : **`liste-h`** (×4,81) ; préfixe **−42/−39/−36 %** ; **bascule ~5,5e-4** (à 1e-3 **−1,25/−1,91**) ; longueur **+0,32/+0,21/+0,12** (2,8/11/34 M) ; GPU ×1,3, bus ÷2,7 — [natif](../../reports/rapport-natif-listes-12m.md), [moteur](../../reports/rapport-drvm-listes.md).
 
 ## Les chiffres de l'état
@@ -61,7 +61,7 @@
 |---|---|---|
 | portes | **94** (dont `porte-coalescence` le 24/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **855** / **1236** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **856** / **1237** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **134** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **240** / **15** (14 terminés, 1 ouvert) | `python3 tools/audit_sessions.py` |

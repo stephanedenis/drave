@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **852 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **853 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -270,6 +270,7 @@
 | [rapport-hebbien-produits.md](rapport-hebbien-produits.md) | A6.1 — les produits hebbiens n'ajoutent presque rien : +0,0045 de R² |
 | [rapport-hybride.md](rapport-hybride.md) | Rapport — hybride codec + mémoire, et le contexte |
 | [rapport-ie-sous-familles.md](rapport-ie-sous-familles.md) | C3.2d — l'indo-européen à 14,7 % est un effet de composition |
+| [rapport-impulsions-activation.md](rapport-impulsions-activation.md) | Impulsions d'activation — le taux 8 bits par vecteur passe (26,86 contre 27,52), l'impulsion unique par cycle ne passe pas (N=64 : 2 412), et la désynchronisation est fatale (13 M) |
 | [rapport-indices-semantiques-27b.md](rapport-indices-semantiques-27b.md) | Indices sémantiques — la liste afférente est une empreinte de sens, mais elle ne compacte rien |
 | [rapport-inference.md](rapport-inference.md) | Inférence complète en Rust — Qwen2.5-0.5B sans GPU, sans BLAS, sans dépendance |
 | [rapport-inkling-2-mini.md](rapport-inkling-2-mini.md) | Inkling 2 Mini (Thinking Machines, 20/11/2026) — la boucle, la précision native, et ce que Drave peut en tirer |

@@ -8,9 +8,9 @@
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
-| 00:05 | `292d26dd` | A6.2 — LE BALAYAGE DES COUCHES FERME LA DÉMONSTRATION : LES OCTETS LUS SONT LINÉAIRES EN N (257 MIO PAR COUCHE + 1 480 MIO DE BASE), DONC LE COÛT SUIT LES COUCHES CHARGÉES, PAS LES JETONS | `en-cours.md`, `README.md`, `README.md` (+5) |
-| 01:32 | `dd66d25f` | NUIT — LES 10 000 PAS À 3 GRAINES : DENSE 1,7901 ± 0,0062 CONTRE HUBS 2,0682 ± 0,0114, ÉCART +0,2781 (21 σ) — STABLE DEPUIS 6 000 PAS ; ET LE COÛT DÉCROÎT AVEC LA TAILLE (0,278 → 0,118, −58 %) | `en-cours.md`, `README.md`, `mesures.md` (+9) |
-| 02:41 | `89b89127` | NUIT — À 20 000 PAS L'ÉCART SE REFERME À +0,210 (CONTRE +0,278 À 6-10 000) : LE CREUX RATTRAPE LENTEMENT, LA COURBE MONTE, PLAFONNE PUIS REDESCEND — UN RETARD LONG QUI SE RÉSORBE, PAS UN COÛT FIXE | `en-cours.md`, `README.md`, `mesures.md` (+9) |
+| 00:05 | `292d26ddf` | A6.2 — LE BALAYAGE DES COUCHES FERME LA DÉMONSTRATION : LES OCTETS LUS SONT LINÉAIRES EN N (257 MIO PAR COUCHE + 1 480 MIO DE BASE), DONC LE COÛT SUIT LES COUCHES CHARGÉES, PAS LES JETONS | `en-cours.md`, `README.md`, `README.md` (+5) |
+| 01:32 | `dd66d25fc` | NUIT — LES 10 000 PAS À 3 GRAINES : DENSE 1,7901 ± 0,0062 CONTRE HUBS 2,0682 ± 0,0114, ÉCART +0,2781 (21 σ) — STABLE DEPUIS 6 000 PAS ; ET LE COÛT DÉCROÎT AVEC LA TAILLE (0,278 → 0,118, −58 %) | `en-cours.md`, `README.md`, `mesures.md` (+9) |
+| 02:41 | `89b891272` | NUIT — À 20 000 PAS L'ÉCART SE REFERME À +0,210 (CONTRE +0,278 À 6-10 000) : LE CREUX RATTRAPE LENTEMENT, LA COURBE MONTE, PLAFONNE PUIS REDESCEND — UN RETARD LONG QUI SE RÉSORBE, PAS UN COÛT FIXE | `en-cours.md`, `README.md`, `mesures.md` (+9) |
 
 ## Chiffres du jour
 
@@ -20,7 +20,8 @@
 
 ## Sessions actives ce jour
 
-- `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` — Optimisation Drave natif par adressage Huffman (début 2026-11-24 07:39, 24.1 h) → [rapport](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) · [digest](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md)
+- `f0a900f6-8039-4d1e-b9c5-c2526111472c` — Optimisation flux événements par coalescence (début 2026-11-24 20:10, 12.6 h) → [rapport](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/rapport.md) · [digest](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/digest.md)
+- `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` — Optimisation Drave natif par adressage Huffman (début 2026-11-24 07:39, 24.2 h) → [rapport](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) · [digest](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md)
 
 ## Mesures et rapports touchés
 

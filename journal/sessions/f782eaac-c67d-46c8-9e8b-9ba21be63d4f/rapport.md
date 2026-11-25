@@ -7,12 +7,12 @@
 | Identifiant | `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 07:39 |
-| Durée | 24.1 h |
+| Durée | 24.2 h |
 | Tours | 15 |
-| Messages | 950 |
-| Appels d'outils | 920 |
+| Messages | 955 |
+| Appels d'outils | 923 |
 | Fichiers touchés | 25 |
-| Commandes | 728 |
+| Commandes | 729 |
 | Sous-agents | 0 |
 | Commits | 98 |
 | Compactages de contexte | 1 |
@@ -20,6 +20,8 @@
 ## Objectifs déclarés
 
 - **create** — Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résidence du MoE 18,56 Go (débit avec et sans cache d'experts, PPL, RAM/VRAM), écrire la fiche et le JSON, committer ; (2) la campagne de nuit du chantier listes — le pas d'apprentissage est l'artefact, à 3 grain
+… [411 caractères tronqués]
+- **complete** — Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résidence du MoE 18,56 Go (débit avec et sans cache d'experts, PPL, RAM/VRAM), écrire la fiche et le JSON, committer ; (2) la campagne de nuit du chantier listes — le pas d'apprentissage est l'artefact, à 3 grain
 … [411 caractères tronqués]
 
 ## 1. Ce qui a été demandé
@@ -812,7 +814,7 @@ la passe, écrire la synthèse, et fermer le goal si tout est vert.
 
 ### Tour 15 — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résiden … [1161 caractères tronqués]
 
-*50 appels d'outils.* Actions notables :
+*53 appels d'outils.* Actions notables :
 
 - bash — Heure et état de la passe
 - bash — Écrire la synthèse finale du chantier
@@ -828,11 +830,55 @@ la passe, écrire la synthèse, et fermer le goal si tout est vert.
 - bash — Point à 5 h 38
 - bash — État de la passe
 - bash — Point à 6 h 15
-- … et 18 autres
+- … et 21 autres
 
 **Synthèse produite :**
 
-⏵ Round 5 : je relève l'heure et l'état de la passe de 5 h
+⏵ Clôture du programme autonome (24/11 18 h 33 → 25/11 7 h 50) — objectif atteint, tout est vérifié
+
+\## Le résultat en une phrase
+
+Les deux questions posées ont des réponses nettes : **l'avantage du masque est un artefact de pas**
+(le dense *diverge* au-delà de ~5,5e-4, le masqué suit le pas — la parcimonie n'apprend rien), et
+**A6.2 mesurait le chargement, pas l'activité** (17,3 Go relus à chaque démarrage, linéaires en
+couches : 257 Mio par couche + 1,5 Go de base).
+
+\## A6.2 — la résidence du MoE 18,56 Go
+
+- Le MoE lit **17,3 Go par passe de 192 jetons**, que le lot soit 1, 8 ou 192 ; le lot accélère le
+  calcul (**+31 %** de tok/s) sans diviser les lectures.
+- Un cache RAM de **4 puis 16 Go** ne change rien (17,36 Go), et **`DRAVE_PRELIRE=0` non plus**.
+- **La correction** : ces 17,3 Go sont le **chargement** (une seule couche : 1,96 Go ; une passe à
+  chaud : 16,1 Go ; le balayage : 257 Mio/couche). Il faut un **chargement en flux** pour mesurer
+  les lectures d'experts par jeton — c'est le vrai blocage de la résidence 16 GiB.
+- Fiche : [`reports/rapport-a6.2-residence.md`](reports/rapport-a6.2-residence.md) · JSON :
+  [`reports/a6.2-residence.json`](reports/a6.2-residence.json).
+
+\## La campagne de nuit — le pas est la variable
+
+Cinq phases, 3 graines, deux tailles :
+
+| taille | `lr` 1e-3 | `lr` 5e-4 |
+|---|---:|---:|
+| 11,3 M | **−1,2502** | **+0,0085** |
+| 34,3 M | **−1,9078** (dense **divergent** : 4,21) | **+0,0933** |
+
+- La bascule est une **bifurcation à ~5,5e-4** (bisection : 5e-4 → +0,035, 6e-4 → −0,327).
+- Le miroir (règle 6) confirme à la sortie : au pas juste, **0,951** contre **0,868** de mots valides.
+- La longueur : l'écart monte (+0,227 à 3 k → +0,280 à 6 k), plafonne (+0,278 à 10 k), puis
+  **se résorbe** (+0,210 à 20 k) — mais **seulement au grand modèle** : à 2,76 M il **grandit**
+  (+0,315 à 20 k). Le coût **décroît avec la taille** : +0,315 (2,76 M) → +0,210 (11,3 M) → +0,118
+  (34,3 M à 10 k).
+- Fiche : [`reports/rapport-campagne-w2048.md`](reports/rapport-campagne-w2048.md) (§ 5 bis à § 8) ·
+  JSON : `reports/nuit-phase-a.json`, `nuit-phase-b.json`, `nuit-longueur.json`, `balayage-lr.json`,
+  `mirroir-optimum.json`, plus 18 JSON de campagne.
+
+\## A2.6 — clos dans la même session
+
+Les experts en **clusters** sont comptés (le scan par suffixe somme les clusters ; test synthétique
+144 → 72 octets), et la **décision** est branchée (la règle dit le support, le cache suit ; vérifié
+sur le vrai 30B : `1.10 Go/jeton · 156.9 ms → VRAM`, bud
+… [1516 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -908,7 +954,7 @@ la passe, écrire la synthèse, et fermer le goal si tout est vert.
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 688 autres
+- … et 689 autres
 
 ## 4. Mesures et résultats marquants
 

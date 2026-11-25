@@ -7,14 +7,14 @@
 | Identifiant | `f0a900f6-8039-4d1e-b9c5-c2526111472c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 20:10 |
-| Durée | 2.3 h |
-| Tours | 4 |
-| Messages | 188 |
-| Appels d'outils | 211 |
-| Fichiers touchés | 12 |
-| Commandes | 151 |
+| Durée | 12.6 h |
+| Tours | 6 |
+| Messages | 204 |
+| Appels d'outils | 224 |
+| Fichiers touchés | 14 |
+| Commandes | 158 |
 | Sous-agents | 0 |
-| Commits | 6 |
+| Commits | 7 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -26,6 +26,10 @@
 **Tour 3** — On aurait donc des journaux d'événements plus compacts ou simplement un mode d'opération plus efficace en architecture distribuée?
 
 **Tour 4** — en effet. Drave est basé sur les listes d'activations. ici, on ajoute des listes intermédiaires qui sont des produits de la liste d'activation sur les poids efferents. On pourrait refaire l'exercice avec des listes afférentes. Lidée est de passer en mode map-fold là où il y aurait un avantage architectural e.g préserver les caches sur un cpu ou traiter des matrices creuses de poids en continu sur  … [8 caractères tronqués]
+
+**Tour 5** — pourrait-on convertir les listes d'activations avec poids efferents en trains d'impulsions voir https://raw.githubusercontent.com/stephanedenis/neuronspikes/refs/heads/main/src/neuronspikes/lut.py et ainsi travailler en fréquence très élevé de trains d'activations sans poids.
+
+**Tour 6** — fais des essais que un petit modèle quantifié. note que les poids ne sont pas transmis et que l'effet d'activation précoce implique probablement une période réfractaire simple synchronisée (reset) sur le cycle de conversion analigue-impulsion pour ne pas fausser les calibrations de poids*seuil. autrement-dit, si on utilise un modèle entrainé analogique, le noeud récepteur ne devrait pas s'activer  … [484 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -249,6 +253,60 @@ Ce qu'il change, c'est la **régularité** :
 - 
 … [1669 caractères tronqués]
 
+### Tour 5 — pourrait-on convertir les listes d'activations avec poids efferents en trains d'impulsions voir https://raw.githubuserco … [156 caractères tronqués]
+
+*1 appels d'outils.* Actions notables :
+
+- web_fetch
+
+**Synthèse produite :**
+
+⏵ Faisabilité des trains d'impulsions : la LUT est un codeur unaire exact, mais 2^B créneaux par valeur
+
+**Oui pour des valeurs 8 bits, non pour le flux exact 16/24 bits.** La LUT de [neuronspikes/lut.py](https://raw.githubusercontent.com/stephanedenis/neuronspikes/refs/heads/main/src/neuronspikes/lut.py) est un **codeur unaire** : une intensité `I` (0–255) devient `I` impulsions réparties sur **256 créneaux** par inversion de bits. Le compte est exact, la répartition est homogène, et l'addition des intensités se fait en **comptant** les impulsions. C'est propre — mais c'est un codeur, pas une synapse : il ne fait ni multiplication ni adressage.
+
+\## Les trois opérations, séparément
+
+- **Addition** : exacte. Deux trains superposés sur le même compteur donnent la somme des intensités, sans perte (si le compteur est assez large). C'est le vrai gain : le fold devient un compteur.
+- **Multiplication `a_s · q_sd`** : pas gratuite. La LUT prend une intensité **déjà multipliée** ; il faut donc soit calculer le produit avant le codeur (le poids reste dans le pipeline), soit sélectionner une LUT **par poids** (i8 → 256 LUT × 8 Ko = **2 Mo** de ROM, une lecture par événement), soit multiplier deux trains par coïncidence — et là c'est **stochastique**, donc approché (variance en 1/√N), pas sans perte.
+- **Adresse** : le train remplace la **valeur**, pas la destination. Il faut une voie par destination ou une adresse par train ; le coût d'adresse reste celui du frame actuel.
+
+\## Le budget, sur les mesures existantes
+
+`ffn_gate` : **4,32 M contributions**, PE événementiel à **1 évt/cycle, 112,5 MHz** = **38,4 ms**. Trains à **1 GHz**, longueur `2^B` créneaux par valeur :
+
+| précision | créneaux/valeur | temps pour 4,32 M | vs PE 38,4 ms | LUT (matrice `2^B×2^B`) |
+|---|---:|---:|---:|---:|
+| 2 bits | 4 | 17 ms | **0,44×** | 16 o |
+| 4 bits | 16 | 69 ms | 1,8× | 256 o |
+| 8 bits | 256 | **1,11 s** | **29×** | **8 Ko** |
+| 16 bits | 65 536 | 283 s | 7 370× | **512 Mo** |
+| 24 bits | 16,7 M | 20 h | 1,9 M× | **35 To** |
+
+À 8 bits — le régime de la LUT — le train est **29× plus lent** que le PE événementiel actuel, et **17× plus gros** en bits (32 o/valeur contre 1–2 o). Le « très haute fréquence » (1 GHz contre 112,5 MHz, ×8,9) ne compense pas l'expansion unaire (×32 à 8 bits, ×4 096 à 16 bits). Pour le **frame consolidé** (`D = 4 864` valeurs), le train à 8 bits fait 1,24 ms — mais les 4,32 M contributions qui le produisent restent le vrai coût.
+
+\## Le mur de la précision
+… [2331 caractères tronqués]
+
+### Tour 6 — fais des essais que un petit modèle quantifié. note que les poids ne sont pas transmis et que l'effet d'activation préco … [764 caractères tronqués]
+
+*12 appels d'outils.* Actions notables :
+
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/impulsions_activation.py`
+- bash — Fix phase model and smoke-test spike simulation
+- bash — Vectorize transmission over tokens and retest
+- job_output
+- bash — Add 16-bit control and fix capture normalization
+- bash — Run spike-train experiment on 64 tokens
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-impulsions-activation.md`
+- bash — Update state, roadmap and index for spike results
+- bash — Sync counters and check tree
+- bash — Commit spike-train experiment results
+
+**Synthèse produite :**
+
+⏵ Résultats complets : 8 bits viable, impulsion unique et désync non — rédaction de la fiche
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
@@ -267,6 +325,8 @@ Ce qu'il change, c'est la **régularité** :
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-consolidation-efferente.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-24/memoire.md` | 0 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-map-fold-afferent.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/impulsions_activation.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-impulsions-activation.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -310,7 +370,7 @@ Ce qu'il change, c'est la **régularité** :
 - **T1** Check trace value range and activation levels
 - **T1** Read activation levels function
 - **T1** Trace PPL activation level defaults
-- … et 111 autres
+- … et 118 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -450,4 +510,5 @@ Ce qu'il change, c'est la **régularité** :
 - JOURNAL — LE 24/11 : LA CONSOLIDATION EFFÉRENTE EST MESURÉE (÷886 ADRESSES, ÷355 OCTETS, 30/30 EXACTE) ; LE FRAME CONSOLIDÉ RESTE 1,7×/9× L'ACTIVATION SI LE DES
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/msg-mapfold.txt <<'EOF' MAP-FOLD AFFÉRENT — LA CONSOLIDATION EST DIRECTION-AGNOSTIQUE (MÊME FRA
 - JOURNAL — MAP-FOLD : LA CONSOLIDATION EST DIRECTION-AGNOSTIQUE (MÊME FRAME, MÊMES PRÉ-ACTIVATIONS 30/30) ; LE MODE EST UN WORKING SET (PULL SI S<D, PUSH SI D<S)
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/impulsions_activation.py reports/rapport-impulsions-activation.md reports/impulsions-activat
 

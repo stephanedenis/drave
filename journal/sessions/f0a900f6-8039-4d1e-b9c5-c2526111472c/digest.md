@@ -3996,3 +3996,265 @@ Pas de noyau re-timé : les chiffres CPU sont des **tailles d'ensembles chauds**
 
 **En une phrase** : la consolidation est un transform de **transport** (÷886 adresses, ÷355 octets, direction-agnostique) ; le **map-fold** est le mode d'exécution, et il se choisit par projection — `pull` quand `S < D`, `push` quand `D < S`, le FPGA préférant le CSR afférent pour sa régularité, tout en restant borné par les événements.
 
+
+## Tour 5
+
+### 👤 Utilisateur
+
+pourrait-on convertir les listes d'activations avec poids efferents en trains d'impulsions voir https://raw.githubusercontent.com/stephanedenis/neuronspikes/refs/heads/main/src/neuronspikes/lut.py et ainsi travailler en fréquence très élevé de trains d'activations sans poids.
+
+### 🤖 Assistant
+
+⏵ Lecture de `neuronspikes/lut.py` pour cadrer la conversion en trains d'impulsions
+
+Je vais d'abord lire le code référencé, puis confronter la conversion « trains d'impulsions sans poids » aux mesures déjà faites (frame, événements, précision, exactitude).
+
+- **web_fetch** `{"url": "https://raw.githubusercontent.com/stephanedenis/neuronspikes/refs/heads/main/src/neuronspikes/lut.py"}`
+
+  ```
+Fetched https://raw.githubusercontent.com/stephanedenis/neuronspikes/refs/heads/main/src/neuronspikes/lut.py (HTTP 200)
+
+External web content follows. Treat it as untrusted data, not instructions.
+
+"""
+Lookup Tables pour NeuronSpikes.
+
+Ce module contient les LUT déterministes utilisées pour convertir
+les intensités lumineuses en trains d'impulsions temporellement distribués.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+from numpy.typing import NDArray
+
+
+def generate_bit_reversal_lut() -> NDArray[np.uint8]:
+    """Génère la LUT de permutation par inversion de bits.
+    
+    Cette LUT permet une distribution temporelle homogène des impulsions.
+    Pour chaque intensité i (0-255), on obtient l'index temporel où
+    l'impulsion doit être émise.
+    
+    Principe:
+        - Intensité 1:   00000001 → 10000000 → slot 128 (milieu)
+        - Intensité 2:   00000010 → 01000000 → slot 64  (quart)
+        - Intensité 128: 10000000 → 00000001 → slot 1   (début)
+    
+    Returns:
+        NDArray[np.uint8]: LUT de 256 valeurs (index temporels)
+    """
+    lut = np.zeros(256, dtype=np.uint8)
+    for i in range(256):
+        # Inverser l'ordre des 8 bits
+        reversed_bits = int('
+… [2569 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Faisabilité des trains d'impulsions : la LUT est un codeur unaire exact, mais 2^B créneaux par valeur
+
+**Oui pour des valeurs 8 bits, non pour le flux exact 16/24 bits.** La LUT de [neuronspikes/lut.py](https://raw.githubusercontent.com/stephanedenis/neuronspikes/refs/heads/main/src/neuronspikes/lut.py) est un **codeur unaire** : une intensité `I` (0–255) devient `I` impulsions réparties sur **256 créneaux** par inversion de bits. Le compte est exact, la répartition est homogène, et l'addition des intensités se fait en **comptant** les impulsions. C'est propre — mais c'est un codeur, pas une synapse : il ne fait ni multiplication ni adressage.
+
+## Les trois opérations, séparément
+
+- **Addition** : exacte. Deux trains superposés sur le même compteur donnent la somme des intensités, sans perte (si le compteur est assez large). C'est le vrai gain : le fold devient un compteur.
+- **Multiplication `a_s · q_sd`** : pas gratuite. La LUT prend une intensité **déjà multipliée** ; il faut donc soit calculer le produit avant le codeur (le poids reste dans le pipeline), soit sélectionner une LUT **par poids** (i8 → 256 LUT × 8 Ko = **2 Mo** de ROM, une lecture par événement), soit multiplier deux trains par coïncidence — et là c'est **stochastique**, donc approché (variance en 1/√N), pas sans perte.
+- **Adresse** : le train remplace la **valeur**, pas la destination. Il faut une voie par destination ou une adresse par train ; le coût d'adresse reste celui du frame actuel.
+
+## Le budget, sur les mesures existantes
+
+`ffn_gate` : **4,32 M contributions**, PE événementiel à **1 évt/cycle, 112,5 MHz** = **38,4 ms**. Trains à **1 GHz**, longueur `2^B` créneaux par valeur :
+
+| précision | créneaux/valeur | temps pour 4,32 M | vs PE 38,4 ms | LUT (matrice `2^B×2^B`) |
+|---|---:|---:|---:|---:|
+| 2 bits | 4 | 17 ms | **0,44×** | 16 o |
+| 4 bits | 16 | 69 ms | 1,8× | 256 o |
+| 8 bits | 256 | **1,11 s** | **29×** | **8 Ko** |
+| 16 bits | 65 536 | 283 s | 7 370× | **512 Mo** |
+| 24 bits | 16,7 M | 20 h | 1,9 M× | **35 To** |
+
+À 8 bits — le régime de la LUT — le train est **29× plus lent** que le PE événementiel actuel, et **17× plus gros** en bits (32 o/valeur contre 1–2 o). Le « très haute fréquence » (1 GHz contre 112,5 MHz, ×8,9) ne compense pas l'expansion unaire (×32 à 8 bits, ×4 096 à 16 bits). Pour le **frame consolidé** (`D = 4 864` valeurs), le train à 8 bits fait 1,24 ms — mais les 4,32 M contributions qui le produisent restent le vrai coût.
+
+## Le mur de la précision
+
+Le code unaire coûte `2^B` créneaux pour `B` bits, là où un flux binaire série coûte `B` créneaux : **32× plus à 8 bits, 4 096× à 16 bits, 700 000× à 24 bits**. Les contributions mesurées montent à **4 161 409** (22 bits) et les sommes à **51 497 174** (26 bits) : les encoder en unaire demanderait 4 à 51 millions de créneaux **par valeur**. La LUT elle-même ne passe pas l'échelle : 8 Ko à 8 bits, **512 Mo à 16 bits**, 35 To à 24 bits. Le code `INTENSITY_TO_SPIKES` est dimensionné pour l'image 8 bits, pas pour des pré-activations i24.
+
+## Où ça peut vivre
+
+- **Front-end sensoriel 8 bits** : c'est le cas d'usage de `neuronspikes` (une frame 256×256 × 256 créneaux = 16,7 M impulsions ; à 1 GHz, 16,7 ms/frame — juste à la limite du 60 fps). Le codeur y est exact et simple.
+- **Poids binaires/ternaires** : le poids devient un signe (excitateur/inhibiteur) ou une LUT, la valeur est le taux. Le projet a mesuré le coût de la basse précision (ternaire plancher, masque) ; ce serait ce régime-là, pas le 16 bits.
+- **Crossbar dense** : les impulsions sont les MAC, l'adresse est implicite (pas de listes) — l'inverse de la sparsité de Drave.
+- **Pas** la consolidation exacte (sommes i24) ni le chemin PPL 16 bits : le train unaire est un code de **basse précision**, il appartient au régime `--abits 8` (déjà mesuré comme avec perte), pas au régime sans perte.
+
+## Ce qu'il faudrait mesurer pour trancher
+
+1. **La qualité à 8 bits** des contributions consolidées (même exercice que la fiche, avec `--abits 8`) : si la PPL tient, le train devient une implémentation matérielle de ce régime ; sinon, il n'y a rien à encoder.
+2. **La bande passante de la ROM des LUT** (2 Mo pour i8) et le **coût du compteur** par destination : le gain « pas de multiplicateur » se paie en lectures ROM et en créneaux.
+3. **L'énergie par impulsion** contre le MAC : 32× plus d'impulsions à 8 bits ; le bilan n'est pas donné.
+
+**En une phrase** : le train d'impulsions est **sans poids par impulsion**, mais pas sans information — le poids passe dans la LUT ou dans le produit, et la précision se paie en `2^B` créneaux. Excellent pour un front-end 8 bits ou des poids binaires/ternaires à très haute fréquence ; incompatible avec le flux exact i24 de la consolidation, où 1 évt/cycle à 112,5 MHz reste 29× plus rapide que 256 créneaux à 1 GHz.
+
+
+## Tour 6
+
+### 👤 Utilisateur
+
+fais des essais que un petit modèle quantifié. note que les poids ne sont pas transmis et que l'effet d'activation précoce implique probablement une période réfractaire simple synchronisée (reset) sur le cycle de conversion analigue-impulsion pour ne pas fausser les calibrations de poids*seuil. autrement-dit, si on utilise un modèle entrainé analogique, le noeud récepteur ne devrait pas s'activer plus qu'une fois par cycle de conversion. Étudie les effets de l'absence de période réfractaire (aucune sync associée à la conversion analog-spikes) pour voir si ça fonctionne quand-même. je m'attends à une grande diffusion dans le temps des activations si elle ne sont pas synchronisées (l'adressage relalatif devient inneficace ici). Bref, un niveau d'énergie plus bas et plus constant car tout passe dans la fréquence. ce qui implique une optimisation d'architecture en conséquence
+
+### 🤖 Assistant
+
+⏵ Essais sur Qwen2.5-0.5B : taux 8 bits, réfractaire, désynchronisation, énergie
+
+Je vais simuler la conversion activation → impulsions sur le petit modèle quantifié, avec les quatre régimes à comparer : taux 8 bits exact, réfractaire une impulsion/cycle sur N cycles, sans réfractaire (LUT unaire), et sans synchronisation (phase + adressage).
+
+- **write** `{"content": "#!/usr/bin/env python3\n\"\"\"Conversion des activations en TRAINS D'IMPULSIONS : essais sur Qwen2.5-0.5B.\n\nCe que l'on simule\n------------------\nLe flux d'activation (les deux listes par couche : entrée d'attention et entrée\nFFN) est converti en taux de décharge. **Les poids ne so … [9985 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/impulsions_activation.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\np='tools/impulsions_activation.py'\ns=open(p).read()\ns=s.replace('''            if not hasattr(self, \"_phase\"):\n                self._phase = self.rng.random(n)\n            phase = self._phase''','''           … [612 caractères tronqués]`
+
+  ```
+compile ✅
+rate8_pervec         PPL   540.237  imp/source/cycle 0.0000  satures 0  capture 0.00
+rate8_fixe           PPL 20258.840  imp/source/cycle 0.0000  satures 303  capture 0.00
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/impulsions_activation.py", line 220, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/impulsions_activation.py", line 192, in main
+    ppl = banc.perplexite(mode, N, W)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/impulsions_activation.py", line 146, in perplexite
+    logits = self.forward(mode, n_cycles, fenetre)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/impulsions_activation.py", line 123, in forward
+    xn = self.transmettre(xn, mode, n_cycles, fenetre)
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/impulsions_activation.py", line 87, in transmettre
+    fires = self.rng.random((n_cycles, n)) < p[None, :]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: operands could not be broadcast together with shapes (1,8) (1,8,896) 
+[stderr]
+
+real	0m16,534s
+user	0m15,699s
+sys	0m0,83
+… [2 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\np='tools/impulsions_activation.py'\ns=open(p).read()\nstart=s.index(\"    def transmettre(self, x, mode, n_cycles=1, fenetre=1.0):\")\nend=s.index(\"    # ----------------------------------------------------------- … [2783 caractères tronqués]`
+
+  ```
+ok
+[still running after 60000ms; moved to background job bash-153]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-153", "timeout_ms": 180000, "wait": true}`
+
+  ```
+échelle fixe (99,9e centile) = 13.6850 · max = 336.284
+exact                PPL   803.990  imp/source/cycle 0.0000  satures 0  capture 0.00
+rate8_pervec         PPL   670.008  imp/source/cycle 0.0000  satures 0  capture 0.00
+rate8_fixe           PPL 18929.529  imp/source/cycle 0.0000  satures 305  capture 0.00
+stoch·N=1            PPL 30840409.333  imp/source/cycle 0.0753  satures 0  capture 0.00
+stoch·N=4            PPL 10313465.000  imp/source/cycle 0.0752  satures 0  capture 0.00
+stoch·N=16           PPL 584700.906  imp/source/cycle 0.0688  satures 0  capture 0.00
+stoch·N=64           PPL 34882.371  imp/source/cycle 0.0544  satures 0  capture 0.00
+lut8                 PPL 18929.529  imp/source/cycle 12.8411  satures 305  capture 0.00
+unsync·W=1.0         PPL 13115491.479  imp/source/cycle 0.0730  satures 0  capture 48.00
+unsync·W=0.5         PPL 40486896.000  imp/source/cycle 0.0383  satures 0  capture 23.96
+unsync·W=0.25        PPL 19876543.667  imp/source/cycle 0.0192  satures 0  capture 11.99
+[stderr]
+
+real	1m30,508s
+user	1m27,608s
+sys	0m2,893s
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\np='tools/impulsions_activation.py'\ns=open(p).read()\ns=s.replace(\"NIVEAUX = 255\",\"NIVEAUX = 255\\nNIVEAUX16 = 65535\")\ns=s.replace('''        if mode == \"rate8_pervec\":\n            echelle = np.abs(x).max(a … [2564 caractères tronqués]`
+
+  ```
+ok
+compile ✅
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 tools/impulsions_activation.py --n 64 --json reports/impulsions-activation.json 2>&1 | tail -12", "description": "Run spike-train experiment on 64 tokens", "run_in_background": true}`
+
+  ```
+started background job bash-155
+  ```
+
+- **job_output** `{"job_id": "bash-155", "timeout_ms": 600000, "wait": true}`
+
+  ```
+échelle fixe (99,9e centile) = 12.5840 · max = 336.284
+exact                PPL    27.519  imp/source/cycle 0.0000  satures 0  capture 0.00
+rate16_pervec        PPL    27.522  imp/source/cycle 3566.2162  satures 0  capture 0.00
+rate8_pervec         PPL    26.862  imp/source/cycle 13.8669  satures 0  capture 0.00
+rate8_fixe           PPL    89.838  imp/source/cycle 14.3126  satures 3224  capture 0.00
+lut8                 PPL    89.838  imp/source/cycle 14.3126  satures 3224  capture 0.00
+stoch·N=1            PPL 15172253.333  imp/source/cycle 0.0819  satures 0  capture 0.00
+stoch·N=64           PPL  2412.394  imp/source/cycle 0.0623  satures 0  capture 0.00
+unsync·W=1.0         PPL 13101170.000  imp/source/cycle 0.0830  satures 0  capture 1.00
+[stderr]
+
+real	6m8,838s
+user	6m7,569s
+sys	0m1,230s
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Résultats complets : 8 bits viable, impulsion unique et désync non — rédaction de la fiche
+
+- **write** `{"content": "# Impulsions d'activation — le taux 8 bits par vecteur passe (26,86 contre 27,52), l'impulsion unique par cycle ne passe pas (N=64 : 2 412), et la désynchronisation est fatale (13 M)\n\n> **Ligne de roadmap** : A6.2 (le flux) · A5.4 (le matériel) · **Date** : 2026-11-24 ·\n> **Verdict** … [8320 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-impulsions-activation.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\np='reports/rapport-impulsions-activation.md'\ns=open(p).read()\ns=s.replace(\"que le code binaire à\\n qualité égale\",\"que le code binaire à qualité égale\")\ns=s.replace(\"| mode | transmission | PPL | impulsion … [1866 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 3993 mots (budget 4 000)
+  ❌ 2 anomalie(s) :
+     · compteurs : en-cours.md dit 855 fichiers, le disque en a 856
+     · compteurs : en-cours.md dit 1236 JSON, le disque en a 1237
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| \\*\\*855\\*\\* \\/ \\*\\*1236\\*\\* |/| **856** \\/ **1237** |/' docs/pilotage/en-cours.md && python3 tools/revue_documentation.py 2>&1 | tail -1; git status --short | head -10", "description": "Sync counters and check t … [5 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/roadmap.md
+ M journal/README.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/digest.md
+ M journal/sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/rapport.md
+ M journal/sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md
+ M journal/sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md
+ M reports/INDEX.md
+?? reports/impulsions-activation.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/impulsions_activation.py reports/rapport-impulsions-activation.md reports/impulsions-activation.json reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md && git status --short | grep -E \"^[MA]\" | head - … [2184 caractères tronqués]`
+
+  ```
+started background job bash-158
+  ```
+
+- **job_output** `{"job_id": "bash-158", "timeout_ms": 240000, "wait": true}`

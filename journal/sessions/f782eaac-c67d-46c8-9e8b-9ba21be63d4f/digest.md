@@ -13754,3 +13754,126 @@ mer 25 nov 2026 07:44:54 EST
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, json\np=pathlib.Path(\"reports/rapport-campagne-w2048.md\"); s=p.read_text()\ns=s.replace(\"\"\"| taille | pas | dense | `hubs` 10 % | écart |\n|---|---:|---:|---:|---:|\n| 11,3 M | 10 000 (3 graine … [2865 caractères tronqués]`
+
+  ```
+ok
+ok
+  T0 max : 3995 mots (budget 4 000)
+[still running after 60000ms; moved to background job bash-728]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-728", "timeout_ms": 120000, "wait": true}`
+
+  ```
+create mode 100644 reports/listes-20k-2m8.json
+[status: completed, exit code: 0]
+  ```
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-fa3da7eb-7f4d-4614-9d1c-7bb3ed190c0b","revision":1,"objective":"Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résidence du MoE 18,56 Go (débit avec et sans cache d'experts, PPL, RAM/VRAM), écrire la fiche et le JSON, committer ; (2) la campagne de nuit du chantier listes — le pas d'apprentissage est l'artefact, à 3 graines sur deux tailles, plus la passe de portes de fin de nuit — exécutée et écrite ; (3) l'état (docs/pilotage/en-cours.md), la roadmap et le journal tenus à jour à chaque résultat ; (4) chaque résultat porté par un commit avec son chiffre. Règles : la remisée 11:30-19:30 pour penser et préparer les scripts, la pleine 19:30-8:00 pour les runs préparés, l'agent au minimum. Ne jamais bloquer, ne jamais attendre.","phase":"active","roundsStarted":5,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; echo \"=== preuves ===\"; ls -la reports/rapport-campagne-w2048.md reports/rapport-a6.2-residence.md | awk '{print $5, $9}'; ls reports/nuit-*.json reports/balayage-lr.json reports/mirroir-optimum.json reports/a6.2-residence.js … [301 caractères tronqués]`
+
+  ```
+mer 25 nov 2026 07:49:34 EST
+=== preuves ===
+7149 reports/rapport-a6.2-residence.md
+18779 reports/rapport-campagne-w2048.md
+6
+porte-indice porte-melange porte-sessions --- 
+  T0 max : 3995 mots (budget 4 000)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+0
+  ```
+
+- **update_goal** `{"goal_id": "goal-fa3da7eb-7f4d-4614-9d1c-7bb3ed190c0b", "revision": 1, "action": "complete"}`
+
+> **Objectif** (complete) : Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résidence du MoE 18,56 Go (débit avec et sans cache d'experts, PPL, RAM/VRAM), écrire la fiche et le JSON, committer ; (2) la campagne de nuit du chantier listes — le pas d'apprentissage est l'artefact, à 3 graines sur deux tailles, plus la passe de portes de fin de nuit — exécutée et écrite ; (3) l'état (docs/pilotage/en-cours.md), la roadmap et le journal tenus à jour à chaque résultat ; (4) chaque résultat porté par un commit avec son chiffre. Règles : la remisée 11:30-19:30 pour penser et préparer les scripts, la pleine 19:30-8:00 pour les runs préparés, l'agent au minimum. Ne jamais bloquer, ne jamais attendre.
+
+
+  ```
+{"goal":{"id":"goal-fa3da7eb-7f4d-4614-9d1c-7bb3ed190c0b","revision":2,"objective":"Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résidence du MoE 18,56 Go (débit avec et sans cache d'experts, PPL, RAM/VRAM), écrire la fiche et le JSON, committer ; (2) la campagne de nuit du chantier listes — le pas d'apprentissage est l'artefact, à 3 graines sur deux tailles, plus la passe de portes de fin de nuit — exécutée et écrite ; (3) l'état (docs/pilotage/en-cours.md), la roadmap et le journal tenus à jour à chaque résultat ; (4) chaque résultat porté par un commit avec son chiffre. Règles : la remisée 11:30-19:30 pour penser et préparer les scripts, la pleine 19:30-8:00 pour les runs préparés, l'agent au minimum. Ne jamais bloquer, ne jamais attendre.","phase":"complete","roundsStarted":5,"maxGoalRounds":1000},"activation":"disarmed"}
+  ```
+
+### 👤 Utilisateur
+
+<goal_complete>
+Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résidence du MoE 18,56 Go (débit avec et sans cache d'experts, PPL, RAM/VRAM), écrire la fiche et le JSON, committer ; (2) la campagne de nuit du chantier listes — le pas d'apprentissage est l'artefact, à 3 graines sur deux tailles, plus la passe de portes de fin de nuit — exécutée et écrite ; (3) l'état (docs/pilotage/en-cours.md), la roadmap et le journal tenus à jour à chaque résultat ; (4) chaque résultat porté par un commit avec son chiffre. Règles : la remisée 11:30-19:30 pour penser et préparer les scripts, la pleine 19:30-8:00 pour les runs préparés, l'agent au minimum. Ne jamais bloquer, ne jamais attendre."
+The goal is marked complete and this autonomous run is ending. Write the closing message to the user now: state the outcome, summarize what was done and how it was verified, and point to the concrete results (files, commits, or other artifacts). Report only what earlier rounds and tool results in this session actually establish; when a detail is not in the session, say so instead of inventing it. Note anything the user should review or do next. Address the user directly. Do not call any more tools in this run; further work waits for the user's next instruction.
+</goal_complete>
+
+### 🤖 Assistant
+
+⏵ Clôture du programme autonome (24/11 18 h 33 → 25/11 7 h 50) — objectif atteint, tout est vérifié
+
+## Le résultat en une phrase
+
+Les deux questions posées ont des réponses nettes : **l'avantage du masque est un artefact de pas**
+(le dense *diverge* au-delà de ~5,5e-4, le masqué suit le pas — la parcimonie n'apprend rien), et
+**A6.2 mesurait le chargement, pas l'activité** (17,3 Go relus à chaque démarrage, linéaires en
+couches : 257 Mio par couche + 1,5 Go de base).
+
+## A6.2 — la résidence du MoE 18,56 Go
+
+- Le MoE lit **17,3 Go par passe de 192 jetons**, que le lot soit 1, 8 ou 192 ; le lot accélère le
+  calcul (**+31 %** de tok/s) sans diviser les lectures.
+- Un cache RAM de **4 puis 16 Go** ne change rien (17,36 Go), et **`DRAVE_PRELIRE=0` non plus**.
+- **La correction** : ces 17,3 Go sont le **chargement** (une seule couche : 1,96 Go ; une passe à
+  chaud : 16,1 Go ; le balayage : 257 Mio/couche). Il faut un **chargement en flux** pour mesurer
+  les lectures d'experts par jeton — c'est le vrai blocage de la résidence 16 GiB.
+- Fiche : [`reports/rapport-a6.2-residence.md`](reports/rapport-a6.2-residence.md) · JSON :
+  [`reports/a6.2-residence.json`](reports/a6.2-residence.json).
+
+## La campagne de nuit — le pas est la variable
+
+Cinq phases, 3 graines, deux tailles :
+
+| taille | `lr` 1e-3 | `lr` 5e-4 |
+|---|---:|---:|
+| 11,3 M | **−1,2502** | **+0,0085** |
+| 34,3 M | **−1,9078** (dense **divergent** : 4,21) | **+0,0933** |
+
+- La bascule est une **bifurcation à ~5,5e-4** (bisection : 5e-4 → +0,035, 6e-4 → −0,327).
+- Le miroir (règle 6) confirme à la sortie : au pas juste, **0,951** contre **0,868** de mots valides.
+- La longueur : l'écart monte (+0,227 à 3 k → +0,280 à 6 k), plafonne (+0,278 à 10 k), puis
+  **se résorbe** (+0,210 à 20 k) — mais **seulement au grand modèle** : à 2,76 M il **grandit**
+  (+0,315 à 20 k). Le coût **décroît avec la taille** : +0,315 (2,76 M) → +0,210 (11,3 M) → +0,118
+  (34,3 M à 10 k).
+- Fiche : [`reports/rapport-campagne-w2048.md`](reports/rapport-campagne-w2048.md) (§ 5 bis à § 8) ·
+  JSON : `reports/nuit-phase-a.json`, `nuit-phase-b.json`, `nuit-longueur.json`, `balayage-lr.json`,
+  `mirroir-optimum.json`, plus 18 JSON de campagne.
+
+## A2.6 — clos dans la même session
+
+Les experts en **clusters** sont comptés (le scan par suffixe somme les clusters ; test synthétique
+144 → 72 octets), et la **décision** est branchée (la règle dit le support, le cache suit ; vérifié
+sur le vrai 30B : `1.10 Go/jeton · 156.9 ms → VRAM`, budget 0,05 s → refus nommé).
+Fiche : [`reports/rapport-a2.6-branchement.md`](reports/rapport-a2.6-branchement.md).
+
+## La vérification
+
+- **Passe de portes de fin de nuit** : **93 portes, 90/3** — `indice` (874 s) et `melange` (107 s)
+  structurelles, tolérées de référence ; `sessions` de circonstance (le heartbeat de la session
+  courante, rafraîchi, **repassée verte**). Journal : `work/portes-1125-05h00/`.
+- `verifie_en_cours.py` ✅, **T0 3 995/4 000**, `revue_documentation.py` ✅, `verifie_journal.py` ✅,
+  `verifier_schemas.py` ✅, **arbre propre**.
+- **29 commits** depuis 19 h 30, chacun avec son chiffre ; l'état, la roadmap et le journal (24 et
+  25/11) sont à jour.
+
+## Ce qu'il te reste à regarder
+
+1. **Les trois fiches** ci-dessus — en particulier la correction d'A6.2 (le chargement) et la
+   synthèse du chantier listes (§ 7), qui **infirme** l'idée que la parcimonie améliore la qualité.
+2. **La prochaine pièce** : le **chargement en flux** pour A6.2 (mesurer les octets par jeton), et
+   le **noyau structuré** pour les listes (le seul chemin vers un ordre de grandeur sur l'exécution).
+3. **Deux points de méthode** : la passe de portes flagge `sessions` dès qu'un heartbeat dépasse
+   ~200 min (je l'ai rafraîchi deux fois à la main — un rafraîchissement automatique serait plus
+   sûr), et l'autre session a travaillé en parallèle (coalescence, map-fold) : ses fichiers non
+   suivis sont restés hors de mes commits, à vérifier de son côté.
+
+Le GPU est rendu (aucun run), les cartes sont à 1 MiB.
+
