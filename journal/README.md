@@ -121,6 +121,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `2cc1ad4a` | Tu travailles dans le dépôt | 2026-11-05 19:25 | 1.1 h | 1 | 96 | 2 | 0 | [rapport](sessions/2cc1ad4a-373e-4362-a341-3c4a630c2e0c/rapport.md) |
 | `2f51f17f` | Tâche autonome de mesure, dans | 2026-10-22 08:14 | 0.2 h | 1 | 17 | 0 | 0 | [rapport](sessions/2f51f17f-f47c-49d5-958f-cafecd3fe01e/rapport.md) |
 | `2fd56aa5` | Dépôt /home/stephane/GitHub/Qtrinet, f | 2026-10-27 18:48 | 0.3 h | 1 | 37 | 0 | 0 | [rapport](sessions/2fd56aa5-7b9b-40b0-9470-05c74b032d55/rapport.md) |
+| `3133b0ff` | Clarifier le dossier docs pour efficacité | 2026-11-25 13:01 | 0.6 h | 1 | 146 | 2 | 2 | [rapport](sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/rapport.md) |
 | `3144cf23` | Tu travailles dans le dépôt | 2026-11-05 14:47 | 1.3 h | 1 | 83 | 6 | 0 | [rapport](sessions/3144cf23-6004-46ef-bc3d-f05d81c0cff6/rapport.md) |
 | `31f26a6e` | Tu es un relecteur ADVERSARIAL | 2026-10-02 19:26 | 0.4 h | 1 | 111 | 1 | 0 | [rapport](sessions/31f26a6e-65f5-480d-be32-36b9f425b3dd/rapport.md) |
 | `338f8b55` | Tu travailles dans le dépôt | 2026-11-06 18:33 | 2.1 h | 1 | 101 | 0 | 0 | [rapport](sessions/338f8b55-bcd5-464a-a63e-b97381eff55d/rapport.md) |
@@ -245,7 +246,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `ee19a880` | Tu travailles dans le dépôt | 2026-10-08 09:18 | 0.1 h | 1 | 43 | 0 | 0 | [rapport](sessions/ee19a880-cc76-4c5c-9fe0-5972bd73b533/rapport.md) |
 | `eedb7a58` | Tu travailles dans le dépôt | 2026-11-06 18:33 | 2.3 h | 1 | 161 | 7 | 0 | [rapport](sessions/eedb7a58-2a33-4caa-8509-f46d9e328080/rapport.md) |
 | `f0969e87` | Optimiser couches linguistiques jeux symboliques | 2026-10-25 21:28 | 89.0 h | 172 | 3209 | 53 | 211 | [rapport](sessions/f0969e87-af0c-43b1-93cf-f278d9c90846/rapport.md) |
-| `f0a900f6` | Optimisation flux événements par coalescence | 2026-11-24 20:10 | 16.0 h | 10 | 359 | 22 | 14 | [rapport](sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/rapport.md) |
+| `f0a900f6` | Optimisation flux événements par coalescence | 2026-11-24 20:10 | 16.9 h | 11 | 365 | 22 | 14 | [rapport](sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/rapport.md) |
 | `f2de810a` | Tu travailles dans le dépôt | 2026-10-02 15:03 | 0.2 h | 1 | 63 | 0 | 0 | [rapport](sessions/f2de810a-b765-444d-b3cc-d8fce1ba2105/rapport.md) |
 | `f2f82297` | Dépôt /home/stephane/GitHub/Qtrinet, s | 2026-10-27 12:03 | 0.6 h | 1 | 106 | 2 | 0 | [rapport](sessions/f2f82297-793b-4538-952f-cb8da809229c/rapport.md) |
 | `f3ca67c4` | MISSION STRICTEMENT EN LECTURE SEULE. | 2026-10-08 09:19 | 0.0 h | 1 | 46 | 0 | 0 | [rapport](sessions/f3ca67c4-b171-4eee-9e14-29f9dd1c8c23/rapport.md) |

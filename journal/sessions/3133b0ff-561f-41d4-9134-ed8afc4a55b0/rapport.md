@@ -1,0 +1,175 @@
+# Session 3133b0ff — Clarifier le dossier docs pour efficacité
+
+> **Journaux :** [le jour](../../2026-11-25/README.md) · [l'état](../../../docs/pilotage/en-cours.md) · [l'index des sessions](../../README.md#sessions).
+
+| | |
+|---|---|
+| Identifiant | `3133b0ff-561f-41d4-9134-ed8afc4a55b0` |
+| Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
+| Début | 2026-11-25 13:01 |
+| Durée | 0.6 h |
+| Tours | 1 |
+| Messages | 118 |
+| Appels d'outils | 146 |
+| Fichiers touchés | 2 |
+| Commandes | 133 |
+| Sous-agents | 0 |
+| Commits | 2 |
+| Compactages de contexte | 0 |
+
+## 1. Ce qui a été demandé
+
+**Tour 1** — assure-toi que tout est clair dans le dossier docs pour qu'on soit efficace
+
+## 2. Déroulé, étape par étape
+
+### Tour 1 — assure-toi que tout est clair dans le dossier docs pour qu'on soit efficace
+
+*146 appels d'outils.* Actions notables :
+
+- bash — List repo root, docs, and tools
+- bash — Show git status and recent history
+- read
+- bash — Find documentation review tools
+- bash — Run documentation review
+- bash — Check document sizes
+- bash — Verify schemas and tables
+- bash — Verify en-cours and journal format
+- bash — Inventory docs markdown files by folder and size
+- bash — Read the filing method doc
+- bash — Grep for fixed counter claims
+- bash — Check glossary count and stale counters
+- bash — Count gate scripts and read gates doc
+- bash — Read passages with stale counters
+- … et 123 autres
+
+**Synthèse produite :**
+
+⏵ Amendement du commit pour inclure la date de l'index de synthèse
+
+## 3. Travail accompli
+
+### Fichiers créés ou modifiés
+
+| Fichier | Écritures | Éditions |
+|---|---|---|
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/README.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/references-non-regression.md` | 1 | 0 |
+
+### Commandes exécutées (échantillon)
+
+- **T1** List repo root, docs, and tools
+- **T1** Show git status and recent history
+- **T1** Find documentation review tools
+- **T1** Run documentation review
+- **T1** Check document sizes
+- **T1** Verify schemas and tables
+- **T1** Verify en-cours and journal format
+- **T1** Inventory docs markdown files by folder and size
+- **T1** Read the filing method doc
+- **T1** Grep for fixed counter claims
+- **T1** Check glossary count and stale counters
+- **T1** Count gate scripts and read gates doc
+- **T1** Read passages with stale counters
+- **T1** Inspect review tool structure
+- **T1** Check last commit date and exact word counts
+- **T1** Check if roadmap history is duplicated in journal
+- **T1** Find roadmap anchors and chantier-count claims
+- **T1** Find heaviest roadmap lines
+- **T1** List roadmap section headings
+- **T1** Read pilotage README
+- **T1** Check headers of pilotage docs
+- **T1** List dated documents and dates
+- **T1** Find living docs not listed in docs/README
+- **T1** List living docs by family
+- **T1** List non-backlog living docs missing from map
+- **T1** Inspect word budget tool
+- **T1** Read budget/cohesion checks
+- **T1** Read latest journal entry
+- **T1** Inspect journal layout
+- **T1** Read latest docs and measures journal
+- **T1** Check session status
+- **T1** Compare session plans and states
+- **T1** Inspect active session directories
+- **T1** Measure words per roadmap section
+- **T1** Print full giant roadmap rows
+- **T1** Check gate count discrepancy
+- **T1** Check current date and working tree
+- **T1** Compare gate list to last pass register
+- **T1** Count actual gate verdicts in register
+- **T1** Look for a register-to-markdown generator
+- … et 93 autres
+
+## 4. Mesures et résultats marquants
+
+- **T1** `61924ddc8 GROS MODÈLES SPIKE — LE NORD 1,088B TOURNE (PPL 458, ZONES 23,6 %, 33 Ko/JETON), LE 618M FAIT 266, LE 140M 415 ; LE SPIKEGPT 216M RESTE LE MEILLEUR (201) ET LE 7B N'A PAS DE POIDS`
+- **T1** `a4af2a5ee JOURNAL — SPIKEGPT-216M : 10,3 % DE SPIKES, 2 841 PAR JETON, 3 456 o DE FRAME, PPL 201 ; LE RÉFRACTAIRE EST DANS LE MODÈLE, LA QUALITÉ EST LE PRIX`
+- **T1** `278c1b804 SPIKEGPT-216M — LE PRÉENTRAÎNÉ SPIKE TOURNE SUR CPU : 10,3 % DE SPIKES, 2 841 IMPULSIONS ET 3,5 Ko PAR JETON, PPL 201 SUR WIKITEXT2 ; LE RÉFRACTAIRE EST DANS LE MODÈLE, LA QUALITÉ EST LE PRI`
+- **T1** `[ALM (Adaptive Logic Module)](entrees/alm.md) · [AVX2 · AVX-512 · SIMD](entrees/avx2-avx-512-simd.md) · [Bande passante (bandwidth)](entrees/bande-passante.md) · [CUDA · noyau (kernel) · sm75 · PTX · `
+- **T1** `[Amplification chaotique](entrees/amplification-chaotique.md) · [Banc dégénéré · « un banc qui passe ne prouve pas qu'il mesure »](entrees/banc-degenere-un-banc-qui-passe-ne-prouve-pas-qu-il-mesure.md`
+- **T1** `| **B17** mémoire LFU | **filtre** — LFU 9,28 % suffixe vs FIFO 5,03 % ; M8 couverture 70,75 %, lookup 100 %, généralisation 0 | [la fiche](../../reports/rapport-pipeline-memoire.md) |`
+- **T1** `| **B14** M2 dans la chaîne | **rameau** — M1 100 %, M2 93,4/93,6 %, aucun étage ne consomme M2 ; M5 plateau 18,70 % vs 12,60 % | [la fiche](../../reports/rapport-pipeline-m2.md) |`
+- **T1** `| **B15** M1 multilingue | **66 langues** — 528/528 ; 26/26 variantes et 15/15 interlangues invariantes ; contrôle permuté 0/90 % | [la fiche](../../reports/rapport-multilingue.md) |`
+- **T1** `| **B12** les modules cerveau-langage | **premier passage** — M2 **98,6 / 93,2** (double dissociation) ; M8 **96,48 %** hors stock ; M5/M6/M7 négatifs ; M9 lésions | [les modules](modules-cerveau-lang`
+- **T1** `carte, avec `OMP_NUM_THREADS=4` chacun : **18–25 %** d'utilisation GPU, **560–680 Mo** par`
+- **T1** `deux bases), 65–78 % de GPU, seq 256, lot 8/rang, un fil CPU par rang.`
+- **T1** `| 01:32 | `dd66d25fc` | NUIT — LES 10 000 PAS À 3 GRAINES : DENSE 1,7901 ± 0,0062 CONTRE HUBS 2,0682 ± 0,0114, ÉCART +0,2781 (21 σ) — STABLE DEPUIS 6 000 PAS ; ET LE COÛT DÉCROÎT AVEC LA TAILLE (0,278`
+- **T1** ``0,210` · `0,278` · `−58 %` · `1,7901` · `0,0062` · `2,0682` · `0,0114` · `0,2781` · `0,118``
+- **T1** `| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** ; **A5.4 : étude faite, M0/M1 hors rig** ; **A6.2 mesuré** (MoE 18 Go : 17,3 Go lus = le **chargement*`
+- **T1** `| **R — le lecteur** | document, politique de [lecture](../theorie/glossaire/entrees/lecture.md), fenêtre, mémoire, restitution | ✅ R0.1–R0.3 **mesurés** ; **R0.4 et R0.5 closes (négatifs nommés)** ; `
+- **T1** `| **L — le bloc langue** | surface, heuristique CPU + neuronal, [contrat](../theorie/glossaire/entrees/contrat.md), cascade, pragmatique | 🔬 **R0.7** : 9 niveaux, **398 langues à 0,9687**, script 1,00`
+- **T1** `| **D — les données** | inventaire, corpus 10 langues, texte intégral, PDF/[OCR](../theorie/glossaire/entrees/ocr.md), documents, genres | ✅ inventaire ; **10 corpus texte intégral** (20,53 M art., 81`
+- **T1** `| **B13** | le **moteur de pensée** : RSN plurielle, arbre d'états, anytime | ✅ **state store v0** + moteur + **AC-3/alpha-bêta** + **DRVF `thought`** + **banc anytime** + **opérateurs hétérogènes** +`
+- **T1** `| **N2** | la distillation : corpus, professeur, [curriculum](../theorie/glossaire/entrees/curriculum.md) | 🔬 | **N2.h** — corpus dédupliqué (**0 %** de fuite) : la chaîne propre vaut **3,0904**, pas `
+- **T1** `| **R0.7** | **la couche linguistique** : neuf niveaux (graphème → pragmatique), heuristique CPU + neuronal de contrat, substitution/parallèle/cascade, activation sémantique 51–76 % | ✅ **398 langues*`
+- **T1** `ca135a6e2 COALESCENCE — L'ADDITION AVANT SORTIE NE PAIE QUE SI LES ADRESSES SONT LES MÊMES : LE JOINT EXACT DIVISE LE FLUX PAR 2 SANS PERTE (PPL 27,5080 CONTRE 27,5087), LES ADRESSES VOISINES COÛTENT `
+- **T1** `30 % sur 5 types et **249 questions**) ; **R0.4** ([tête](../theorie/glossaire/entrees/tete.md) de survol) et **R0.5** ([routeur](../theorie/glossaire/entrees/routeur.md)) sont`
+- **T1** `**100 scans simulés** : la photo passe de **55,9 %** à **6,7 %** de [WER](../theorie/glossaire/entrees/wer.md) (test **5,7 %**) et la`
+- **T1** `**préservation** du lecteur atteint **90–97 %** sur **4 familles sur 5** (propre **96,7 %** ;`
+- **T1** `fax **56,7 %**, la limite d'information) ; les **colonnes** tombent de **89,4 %** à **0,5 %**,`
+- **T1** `les **tableaux** donnent **92,6 %** de cellules exactes, et **trois vrais scans** s'accordent à`
+- **T1** `**7,10 %** et **88,4 %** de mots, l'**ordre des colonnes** prouvé (**15,3 %** contre **98,0 %**`
+- **T1** `29:| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** (Colab) ; **A5.4** : étude faite, M0/M1 hors rig, P1 tranché ; **A2.6 clos** ; **A6.2** : 17,3 Go l`
+- **T1** `32:| **R — le lecteur** | document, politique de [lecture](../theorie/glossaire/entrees/lecture.md), fenêtre, mémoire, restitution | ✅ R0.1–R0.3 mesurés ; **R0.4/R0.5 closes (négatifs)** ; **R1.2-1024`
+- **T1** `333:| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** (Colab) ; **A5.4** : étude faite, M0/M1 hors rig, P1 tranché ; **A2.6 clos** ; **A6.2** : 17,3 Go `
+- **T1** `336:| **R — le lecteur** | document, politique de [lecture](../theorie/glossaire/entrees/lecture.md), fenêtre, mémoire, restitution | ✅ R0.1–R0.3 mesurés ; **R0.4/R0.5 closes (négatifs)** ; **R1.2-102`
+- **T1** `| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** (Colab) ; **A5.4** : étude faite, M0/M1 hors rig, P1 tranché ; **A2.6 clos** ; **A6.2** : 17,3 Go lus `
+- **T1** `| **R — le lecteur** | document, politique de [lecture](../theorie/glossaire/entrees/lecture.md), fenêtre, mémoire, restitution | ✅ R0.1–R0.3 mesurés ; **R0.4/R0.5 closes (négatifs)** ; **R1.2-1024** `
+- **T1** `| **N — le natif** | **la structure s'impose dès l'init** : pénalité de localité ou quantification structurée entraînée, distillation vers un élève **structuré** (groupes, spans, listes tronquables) —`
+- **T1** `611 ms. La restitution depuis un document lu est **R31**.`
+- **T1** `suivante, jamais l'attente. **N5 est gelé** jusqu'au verdict de R11 sur le contexte ; B10.3 attend un **z qui porte** : l'objectif mot a levé le décodeur (32,5 ; **26,7 sur JW, au-dessus du plancher 1`
+- **T1** `84:| **B — l'intelligence** | le sens, la logique, les jeux, les maîtres : que sait faire le système ? | ✅ B1–B12 ; B10.3 bloqué (encodeur) ; **B13** state store v0 + DRVF + **bloc linguistique** (POS`
+- **T1** `88:| **L — le bloc langue** (nouveau) | le CPU peut-il étiqueter la surface et le réseau ne traiter que le résidu ? | ✅ **contrat + bloc v0** : 9 niveaux, **398 langues à 0,9687**, **gold 432 réels + `
+- **T1** `90:| **B13 — le moteur de pensée** | penser est-il une recherche tracée sur des états pluriels ? | ✅ state store v0 + AC-3/alpha-bêta + **DRVF `thought`** + **banc anytime** + **opérateurs hétérogènes`
+- **T1** `38:| **N2 — le natif (session `0733c5bb`)** | entraîner et évaluer le modèle natif sur les corpus D, mesurer longueur, capacité, diversité | N2, N4, le mètre honnête | **GPU** (1 des 2), 8–16 cœurs | `
+- **T1** `39:| **L/B13 — Pensée (session `e181ce02`)** | le bloc langue (contrat heuristique + neuronal), la cascade, la pragmatique ; B13 | L, B13, la couche heuristique | **CPU**, 2–8 cœurs | **166/166** (6 S`
+- **T1** `docs/pilotage/chantiers.md:93:| **B13 — le moteur de pensée** | penser est-il une recherche tracée sur des états pluriels ? | ✅ state store v0 + AC-3/alpha-bêta + **DRVF `thought`** + **banc anytime**`
+- **T1** `[still running after 600000ms; moved to background job bash-85]`
+- **T1** `| **A2** | placer sur une machine : [KV](../theorie/glossaire/entrees/kv.md) paginé, [GPU](../theorie/glossaire/entrees/gpu-quadro-rtx-5000-miroir-vram-deport.md), [top-k](../theorie/glossaire/entrees`
+- **T1** `| **A5** | formats, matériels, énergie : SIMD, PTX, FPGA, KV | ✅ / 🧱 | **A5.4 bloqué** (FPGA) ; le 8 bits tardif est gratuit (+0,03 %) ; **le ternaire 27B est clos** ([rapport final](../../reports/rap`
+- **T1** `| **A8** | l'ordonnanceur place **et** perte : `choisir_avec_perte` | ✅ **opt-in** ; 6 portes épinglées, A8.3 **échoue** (−5,9 % … +19,5 %) | **A8.3c/d** : le lot change la PPL, pas les threads ; rédu`
+- **T1** `| A5.4 FPGA | l'accès au rig (4 cartes + ring 40G + Ethernet, à bringup) et le programme RTL | **P1 tranché** (GPU 29,37 G > 19,3 G projetés : le débit ne justifie pas le ring) ; **l'étude des stratég`
+- **T1** `| S — la banque validée | **`/paragraphes` fini** : 9/9 paragraphes, 19/19 candidats, 11 acceptés, 8 exclus, **11 verdicts committés (`389b99f`)** ; **banque 150 verdicts / 74 des 207 phrases** (35,7 `
+- **T1** `| **L — le bloc langue** | surface, heuristique CPU + neuronal, contrat, cascade, pragmatique | 🔬 **R0.7** : 9 niveaux, **398 langues à 0,9687**, script 1,0 ; **contrat écrit** ; quatre modes **0,9309`
+- **T1** `**État au 15/11 (nuit).** Semaine 2 close ; tag `semaine-2-2026-11-20` sur `73edb3dd` ; [rapport](../../reports/rapport-semaine-2.md). **État au 14/11 07 h 10.** B13 : **POS 86,25 %**, **F1 0,7902**, `
+- **T1** `**J7.1** sépare la **sœur** de la **famille lointaine** : sur 532 textes Panini (445 langues, 1948), le top-1 est de la même famille **66,1 %** (hasard 10,3 %) et de la même branche **26,1 %** (hasard`
+- **T1** `| **B5** | la sémantique des jeux : contrat [RSN-jeu](../theorie/glossaire/entrees/rsn-jeu.md), cinq niveaux, bruit | ✅ | aucune — 112 items, **100 %** au niveau 4 |`
+- **T1** `| **B6** | la logique dans la pensée : règles, recherche, cartes, invariance | ✅ | aucune — perft, **3/3** mats, dames **20/20**, cartes **79,7 %** |`
+- **T1** `| **B8** | les maîtres : 17 principes, 9 sources, livre, parties | ✅ | aucune — livre **10/10**, go 9×9 **10/10** contre 3/10, cartes **44,7 %** |`
+- **T1** `| **B11** | la base d'universaux typés : schéma, [parseur](../theorie/glossaire/entrees/parseur.md), codec, contexte | ✅ | **B11.10 close** (cartes, ambiguïtés refusées) ; le codec lit **100 %** |`
+- **T1** `| **C3.2** | les modules par famille de langues | ✅ | aucune — **7/9 > 30 %**, moyenne **69,5 %**, contrôle **≤ 0,5 %** |`
+- **T1** `**Ce qui compte pour R** : le **codec classique** lit **100 %** des surfaces ; c'est la preuve qu'un bloc`
+
+## 5. Erreurs rencontrées
+
+3 sorties en erreur ou divergentes. Les premières :
+
+- **T1** : 134 vivants ; 75 absents de docs/README [stderr] Traceback (most recent call last):   File "<stdin>", line 17, in <module>   File "/usr/lib64/python3.13/pathlib/_local.py", line 385, in relative_to   
+- **T1** : journal/sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/: total 3120 drwxr-xr-x. 1 stephane stephane      80 24 nov 20:16 . drwxr-xr-x. 1 stephane stephane   19240 24 nov 20:16 .. -rw-r--r--. 1 stephane
+- **T1** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
+
+## 6. Commits
+
+- DOCS — LA CARTE, LA ROADMAP ET LES RÉFÉRENCES SONT À JOUR : 3 BUDGETS TENUS (README, ROADMAP 9 559 → 5 404, RÉFÉRENCES), COMPTEURS 94 PORTES / 335 FICHES, CHRON
+- git add docs/theorie/synthese/index.md && git commit --amend --no-edit 2>&1 | tail -8; echo "=== log ==="; git log -1 --oneline
+

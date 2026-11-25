@@ -27,7 +27,7 @@
 709 et 1 828 lignes ont été allégés le 2026-10-10 pour cette raison (versions longues conservées
 dans `journal/`, voir `journal/2026-10-10/reprise-historique.md`).
 
-## 1. `docs/` — quatre familles
+## 1. `docs/` — quatre familles et trois transversaux
 
 **Ce qui y va** : quatre types de documents, chacun dans son dossier. Ne pas mélanger un plan avec une théorie,
 ni une méthode avec un résultat.
@@ -38,6 +38,7 @@ ni une méthode avec un résultat.
 | **`docs/pilotage/`** | **où l'on en est** : état courant, roadmap, backlog, manques, repères de non-régression, utilisation | `en-cours.md`, `roadmap.md`, `backlog/`, `manques.md` |
 | **`docs/theorie/`** | **ce qui reste vrai** : vision, carte, histoire, protocole, universaux, modules, jeux, généalogie, synthèse, glossaire | `vision.md`, `glossaire.md`, `synthese/` |
 | **`docs/implantation/`** | **comment c'est construit** : formats, convertisseur, contexte long, banc externe, NUMA, NVMe/AMD | `format-flux.md`, `format-clusters.md` |
+| **`docs/produit/`** | ce qui **s'utilise** : quickstart, premier produit, exemples, CI | `demarrage.md`, `README.md`, `ci.md` |
 | **`docs/schemas/`** | les **schémas partagés** (SVG, sources `.mmd`/`.puml`) | `format-flux.svg` |
 | **`docs/archive/`** | les **plans, notes et études datés**, hors chargement | `plan-*.md`, `note-*.md` |
 
@@ -50,7 +51,7 @@ Nommage :
 | préfixe | contenu | où |
 |---|---|---|
 | `plan-*.md`, `roadmap-*.md` (daté), `etat-*.md`, `note-*.md`, `*-pour-drave.md` | un **plan, une note ou un état daté** : ce qui n'est plus vrai quand les chiffres changent | `docs/archive/` — **hors du chargement par défaut** |
-| (sans préfixe) | un **domaine vivant** : méthode, pilotage, théorie, implantation | `docs/<famille>/` |
+| (sans préfixe) | un **domaine vivant** : méthode, pilotage, théorie, implantation, produit | `docs/<famille>/` |
 
 > **Exception unique** : `docs/pilotage/roadmap.md` est le **plan vivant** (A/B/N/R) ; il ne va pas dans
 > `docs/archive/`. Dès qu'un plan est remplacé, il est archivé sous `roadmap-<sujet>-AAAA-MM-JJ.md`.
@@ -59,7 +60,7 @@ Nommage :
 
 Une **seule** ligne au mauvais nombre de cellules fait rendre **tout** le tableau comme du texte —
 et comme le texte reste visible, personne ne le voit. Trois règles, vérifiées par
-`tools/porte-tableaux.sh` (une des **49 portes**, **583 fichiers**, ~1 s) :
+`tools/porte-tableaux.sh` (une des **portes**, tous les fichiers, ~1 s) :
 
 1. l'en-tête, le séparateur et **chaque** ligne ont le **même nombre de cellules** ;
 2. une barre de valeur absolue **dans un espace de code** s'écrit `∣` (U+2223) : `\` + `|` s'y affiche

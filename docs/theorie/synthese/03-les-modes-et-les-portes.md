@@ -4,8 +4,8 @@
 
 > **Fiche concept — le mode et la porte.**
 > Un **mode** est une façon de faire tourner le même modèle (dense, listes, réparti, rejoué) ; une **porte**
-> est un script qui vérifie une affirmation et **sort en erreur** si elle est fausse. Il y a **49 portes**,
-> **47 vertes** et **2 structurelles** (27/10, 1 h 48).
+> est un script qui vérifie une affirmation et **sort en erreur** si elle est fausse. Le compte et le verdict du
+> jour sont dans [l'état](../../pilotage/en-cours.md), les rouges tolérées dans [les références](../../pilotage/references-non-regression.md).
 > **Glossaire :** [mode](../glossaire/04-le-moteur-drave-execution-structures-out.md) · [porte](../glossaire/07-mesure-qualite-et-methode-experimentale.md) · [registre](../glossaire/07-mesure-qualite-et-methode-experimentale.md)
 > **Illustration :** ![Les portes](schemas/portes.svg)
 
@@ -45,8 +45,8 @@ Le dépôt a mesuré trois choses, et elles se contredisent utilement :
 
 ![Les portes](schemas/portes.svg)
 
-Une **porte** est un script qui vérifie une affirmation et **sort en erreur** si elle est fausse. Il y en a
-**49**, et une passe complète dure **~1 h 34**.
+Une **porte** est un script qui vérifie une affirmation et **sort en erreur** si elle est fausse. Leur nombre et
+le verdict du jour sont dans [l'état](../../pilotage/en-cours.md) ; une passe complète dure **plusieurs heures**.
 
 Les trois règles apprises à la dure :
 

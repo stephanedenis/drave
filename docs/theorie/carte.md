@@ -65,7 +65,8 @@
 ## Les preuves
 
 - [les résultats](../../reports/README.md) — une fiche par expérience, les négatifs nommés ;
-- [les portes](../pilotage/references-non-regression.md) — **49 portes, 47 vertes, 2 structurelles** (26/10 14 h 30) ;
+- [les portes](../pilotage/references-non-regression.md) — les rouges tolérées et le verdict ; le compte du jour est
+  dans [l'état](../pilotage/en-cours.md) ;
 - [le journal](../../journal/README.md) — le récit daté ;
 - [les schémas](synthese/schemas/vue-ensemble.svg) — la vue d'ensemble, l'anatomie, les facultés, les modes, la
   pensée, les portes, la [couche](../theorie/glossaire/entrees/couche.md) commune.

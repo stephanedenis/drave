@@ -8,6 +8,10 @@
 > Panini/Nipada dans [`../methode/panini-nipada.md`](../methode/panini-nipada.md).
 > *À relire chaque matin du chantier.*
 >
+> **Document daté — dernière vérification : 2026-11-14. Résumé —** le plan et le bilan du chantier autonome
+> du 7 au 14/11 ; il est **clos** (tag `chantier-2026-11-14`). **Ne pas charger par défaut** — l'état courant
+> est [`en-cours.md`](en-cours.md).
+>
 > **Bilan J10.1 (14/11).** Le chantier est **mesuré et écrit** ; la **clôture formelle** (tag,
 > release) reste à faire (J5.2, reprise par J14.1). Les chiffres avant/après, les décisions, les
 > rejets et les échecs sont dans

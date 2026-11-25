@@ -7396,3 +7396,143 @@ started background job bash-248
   ```
 
 - **job_output** `{"job_id": "bash-248", "timeout_ms": 240000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 da63abd08] JOURNAL — LE LOT Q8 : LA TÊTE 2–3× LA SÉRIE, 14× LE CPU ; LE NOYAU RESTE BORNÉ PAR LE CALCUL (170 GMAC/s)
+ 6 files changed, 92 insertions(+), 14 deletions(-)
+da63abd08 JOURNAL — LE LOT Q8 : LA TÊTE 2–3× LA SÉRIE, 14× LE CPU ; LE NOYAU RESTE BORNÉ PAR LE CALCUL (170 GMAC/s)
+5adfbeb29 GPU — LE LOT Q8 : LA TÊTE 2–3× LE NOYAU WARP ET 14× LE CPU ; LE NOYAU RESTE BORNÉ PAR LE CALCUL (170 GMAC/s)
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Le moteur a gagné le noyau lot : tête 2–3× la série et 14× le CPU, borné par le calcul
+
+**J'ai ajouté au moteur un noyau CUDA « lot » pour la tête Q8, l'ai mesuré contre la série et le CPU, et la mesure dit où est le vrai plafond : le lot gagne bien 2–3× et 14×, mais le noyau est borné par le calcul, pas par la mémoire — le prochain levier est le `__dp4a`/les tenseurs INT8.**
+
+## Ce qui a changé dans le moteur
+
+- `drave-core/gpu/drave_gpu.cu` : `tete_q8_lot` et `proj_q8_lot` — une tuile de **32 lignes de poids en mémoire partagée**, 256 fils, **B jetons** réutilisent les poids au lieu de les relire à chaque jeton (144,6 Mo par jeton sur la tête Qwen).
+- `drave-core/src/gpu.rs` : `charger_lot`, `tete_lot`, `proj_lot` (les tampons x/out dimensionnés au lot).
+- `drave-core/src/main.rs` : `--gpu-banc-lot` (série vs lot, écart inclus).
+
+## Ce qui est mesuré (tête 151 936 × 896, RTX 5000, sm_75)
+
+| B | série (ms) | lot (ms) | × | écart |
+|---:|---:|---:|---:|---:|
+| 8 | 15,6 | 5,6 | **2,77** | 2,1·10⁻⁷ |
+| 16 | 28,7 | 10,0 | **2,88** | 2,3·10⁻⁷ |
+| 32 | 55,5 | 23,8 | **2,33** | 2,3·10⁻⁷ |
+| 64 | 104,3 | 51,3 | **2,03** | 3,1·10⁻⁷ |
+
+Tête limitée à 8 192 lignes (dans le L2) : jusqu'à **×3,12**. CPU 20 fils : **11,0 ms** par tête complète, soit **704 ms** pour 64 jetons — le lot GPU fait **51,3 ms** (0,8 ms/jeton), **13,7×** le CPU ; la série GPU fait 6,7×.
+
+## Pourquoi 2–3× et pas 64×
+
+Le lot supprime bien le trafic (144,6 Mo une fois au lieu de B×), mais **8,7 G de MAC entiers** à 51,3 ms = **170 GMAC/s**, très loin du ~1 TMAC/s int32 du GPU : le noyau fait un `int` par fil et par produit, sans `__dp4a` ni tenseurs. Le plafond mémoire (0,32 ms) est 30× sous le mesuré. La prochaine action est donc le **`__dp4a`** (×4) puis le **`mma.sync` s8** (×10–30) — et pour les modèles spike, c'est **exact** : les activations binaires (0/1) × les poids Q8 donnent le même produit entier que le CPU.
+
+## Ce que ça vaut pour les modèles spike
+
+Les têtes sont du même genre : SpikeGPT 216M = **50 277 × 768**, Nord 618M = **128 256 × 1 536**, Nord 1,088B = **128 256 × 2 048**. Le noyau lot s'y applique tel quel ; les prochaines briques sont le lot du **modèle complet** (projections + attention + tête), la **tuile LIF** des 10 pas et le chemin **sparse** (10–23 % d'activité) — c'est là que le moteur peut dépasser le dense.
+
+## Limites et livrables
+
+Une seule tête (Qwen 0,5B), les têtes spike non exécutées, une machine (RTX 5000, PTX sm_75), le B=64 paie le rapatriement des 39 Mo ; le contrôle est la série GPU (produit entier identique, seul l'ordre de la somme change).
+
+- Fiche : [`reports/rapport-gpu-lot.md`](reports/rapport-gpu-lot.md) · JSON : [`reports/gpu-lot.json`](reports/gpu-lot.json)
+- Commit : `5adfbeb29` (noyau + mesure), `da63abd08` (journal) ; revue verte, portes vertes, `T0` à 3 980/4 000, compteurs **859 / 1 242**.
+
+**La suite immédiate** : `__dp4a` dans `tete_q8_lot` (le même lot, ×4 attendu), puis le **lot du forward complet** — c'est lui qui donnera le facteur 10–50 sur le PPL, la tête n'en étant qu'un poste.
+
+
+## Tour 11
+
+### 👤 Utilisateur
+
+continue en autonomie jusqu'à 16h00
+
+### 🤖 Assistant
+
+⏵ Plan autonome jusqu'à 16h : dp4a, lot du forward complet, LIF/sparse
+
+- **create_goal** `{"objective": "Optimiser le moteur Rust+CUDA de Drave en autonomie jusqu'à 16h00 : (1) `__dp4a` dans le noyau lot Q8, (2) lot du forward complet du Qwen 0,5B sur GPU (projections + attention + tête) avec PPL et tok/s, (3) LIF/sparse pour les modèles spike ; chaque étape mesurée, fiche, JSON, commit, … [84 caractères tronqués]`
+
+> **Objectif** (create) : Optimiser le moteur Rust+CUDA de Drave en autonomie jusqu'à 16h00 : (1) `__dp4a` dans le noyau lot Q8, (2) lot du forward complet du Qwen 0,5B sur GPU (projections + attention + tête) avec PPL et tok/s, (3) LIF/sparse pour les modèles spike ; chaque étape mesurée, fiche, JSON, commit, journal, état/roadmap/compteurs à jour et portes vertes.
+
+
+  ```
+{"goal":{"id":"goal-e4d69d80-d67d-41d2-b76f-33e1e4aed8f8","revision":1,"objective":"Optimiser le moteur Rust+CUDA de Drave en autonomie jusqu'à 16h00 : (1) `__dp4a` dans le noyau lot Q8, (2) lot du forward complet du Qwen 0,5B sur GPU (projections + attention + tête) avec PPL et tok/s, (3) LIF/sparse pour les modèles spike ; chaque étape mesurée, fiche, JSON, commit, journal, état/roadmap/compteurs à jour et portes vertes.","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+- **bash** `{"command": "date '+%H:%M %d/%m/%Y'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -1", "description": "Check current time and last commit"}`
+
+  ```
+13:01 25/11/2026
+da63abd08 JOURNAL — LE LOT Q8 : LA TÊTE 2–3× LA SÉRIE, 14× LE CPU ; LE NOYAU RESTE BORNÉ PAR LE CALCUL (170 GMAC/s)
+  ```
+
+- **todo_write** `{"todos": [{"content": "Noyau lot `__dp4a` (int8) : kernel, Rust, banc, mesure ×, fiche, commit", "status": "in_progress"}, {"content": "Lot du forward complet Qwen 0,5B sur GPU : projections + tête, PPL/tok/s, fiche, commit", "status": "pending"}, {"content": "LIF + chemin sparse (binaire) sur GPU  … [170 caractères tronqués]`
+
+  ```
+Updated todo list: 3 pending, 1 in progress, 0 completed.
+  ```
+
+### 🤖 Assistant
+
+⏵ Implémentation du `__dp4a` dans le noyau lot
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/edit_dp4a.py <<'PYEOF'\nimport pathlib\nR = pathlib.Path('.')\n# 1. kernels inside extern \"C\"\np = R/'drave-core/gpu/drave_gpu.cu'; s = p.read_text()\nk = r'''\n// Lot dp4a : activations int8, produit 4x8 bits par instru … [13751 caractères tronqués]`
+
+  ```
+edits ok
+drave_gpu.ptx régénéré (9634 lignes)
+noyaux exportés : 19
+warning: `drave-core` (bin "drave") generated 70 warnings (run `cargo fix --bin "drave" -p drave-core` to apply 30 suggestions)
+    Finished `release` profile [optimized] target(s) in 53.07s
+  ```
+
+### 🤖 Assistant
+
+⏵ Mesure dp4a contre lot int32 (8192 lignes puis tête complète)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core && echo \"=== dp4a 8192 ===\" && DRAVE_GPU=1 timeout 300 ./target/release/drave ../models/Qwen2.5-0.5B-Q8_0.gguf --gpu-banc-lot-dp4a --limit 8192 2>&1 | tail -6 && echo \"=== dp4a complet ===\" && DRAVE_GPU=1 timeout 300 ./ta … [167 caractères tronqués]`
+
+  ```
+=== dp4a 8192 ===
+tête token_embd.weight : 8192 × 896 · lot dp4a (int8)
+CUDA chargement du PTX : CUDA_ERROR_INVALID_PTX (218)
+[gpu] périphérique 1 indisponible, essai du suivant
+CUDA chargement du PTX : CUDA_ERROR_INVALID_PTX (218)
+[gpu] périphérique 0 indisponible, essai du suivant
+  GPU absent
+=== dp4a complet ===
+tête token_embd.weight : 151936 × 896 · lot dp4a (int8)
+CUDA chargement du PTX : CUDA_ERROR_INVALID_PTX (218)
+[gpu] périphérique 1 indisponible, essai du suivant
+CUDA chargement du PTX : CUDA_ERROR_INVALID_PTX (218)
+[gpu] périphérique 0 indisponible, essai du suivant
+  GPU absent
+  ```
+
+### 🤖 Assistant
+
+⏵ PTX invalide : correction du `dp4a` (opérande c distincte) et relance
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\np='drave-core/gpu/drave_gpu.cu'; s=open(p).read()\nold='asm(\"dp4a.s32.s32.s32 %0, %1, %2, %0;\" : \"+r\"(s) : \"r\"(a), \"r\"(b4));'\nnew='int sd; asm(\"dp4a.s32.s32.s32 %0, %1, %2, %3;\" : \"=r\"(sd) : \"r\"(a),  … [424 caractères tronqués]`
+
+  ```
+fixed 2
+drave_gpu.ptx régénéré (9634 lignes)
+noyaux exportés : 19
+warning: `drave-core` (bin "drave") generated 70 warnings (run `cargo fix --bin "drave" -p drave-core` to apply 30 suggestions)
+    Finished `release` profile [optimized] target(s) in 50.96s
+tête token_embd.weight : 8192 × 896 · lot dp4a (int8)
+CUDA chargement du PTX : CUDA_ERROR_INVALID_PTX (218)
+[gpu] périphérique 1 indisponible, essai du suivant
+CUDA chargement du PTX : CUDA_ERROR_INVALID_PTX (218)
+[gpu] périphérique 0 indisponible, essai du suivant
+  GPU absent
+  ```
+

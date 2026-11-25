@@ -1,4 +1,4 @@
-# Archives de la documentation — 2026-09 / 2026-10
+# Archives de la documentation — 2026-09 → 2026-11
 
 > **Facultatif.** Ces documents sont **conservés pour l'histoire** : décisions, plans, notes et études datés. Ils ne
 > sont **pas** l'état courant, ni la feuille de route, ni les résultats. Le chargement par défaut ne les lit pas ;
@@ -71,3 +71,4 @@
 |---|---|
 | [roadmap-detail-2026-10-29.md](roadmap-detail-2026-10-29.md) | l'ancien plan A/B (473 lignes), fusionné dans [`../pilotage/roadmap.md`](../pilotage/roadmap.md) |
 | [roadmap-native-2026-10-29.md](roadmap-native-2026-10-29.md) | l'ancien programme N (176 lignes), fusionné dans [`../pilotage/roadmap.md`](../pilotage/roadmap.md) |
+| [roadmap-chronique-2026-11-16.md](roadmap-chronique-2026-11-16.md) | la chronique 14–16/11 (J1.1–J14.2, T/U/V), extraite de la roadmap |

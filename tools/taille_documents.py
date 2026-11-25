@@ -57,6 +57,9 @@ BUDGETS: list[tuple[str, str, int]] = [
     ("DATÉ", "docs/implantation/numa-segregation.md", 0),
     ("DATÉ", "docs/implantation/convertisseur.md", 0),
     ("DATÉ", "docs/implantation/configuration-nvme-raid-amd.md", 0),
+    ("DATÉ", "docs/pilotage/chantiers.md", 0),
+    ("DATÉ", "docs/pilotage/plan-travail.md", 0),
+    ("DATÉ", "docs/pilotage/semaine-autonome.md", 0),
 ]
 
 DATE_DOCS = {
@@ -66,6 +69,9 @@ DATE_DOCS = {
     "docs/implantation/configuration-nvme-raid-amd.md",
     "docs/methode/modularisation.md",
     "docs/pilotage/manques.md",
+    "docs/pilotage/chantiers.md",
+    "docs/pilotage/plan-travail.md",
+    "docs/pilotage/semaine-autonome.md",
 }
 
 

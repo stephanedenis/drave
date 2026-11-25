@@ -7,15 +7,20 @@
 | Identifiant | `f0a900f6-8039-4d1e-b9c5-c2526111472c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 20:10 |
-| Durée | 16.0 h |
-| Tours | 10 |
-| Messages | 326 |
-| Appels d'outils | 359 |
+| Durée | 16.9 h |
+| Tours | 11 |
+| Messages | 332 |
+| Appels d'outils | 365 |
 | Fichiers touchés | 22 |
-| Commandes | 248 |
+| Commandes | 252 |
 | Sous-agents | 0 |
 | Commits | 14 |
 | Compactages de contexte | 1 |
+
+## Objectifs déclarés
+
+- **create** — Optimiser le moteur Rust+CUDA de Drave en autonomie jusqu'à 16h00 : (1) `__dp4a` dans le noyau lot Q8, (2) lot du forward complet du Qwen 0,5B sur GPU (projections + attention + tête) avec PPL et tok/s, (3) LIF/sparse pour les modèles spike ; chaque étape mesurée, fiche, JSON, commit, journal, état/
+… [42 caractères tronqués]
 
 ## 1. Ce qui a été demandé
 
@@ -38,6 +43,8 @@
 **Tour 9** — fais des essais sur les plus gros modèles orientés spikes
 
 **Tour 10** — optimise le moteur rust+cuda pour une performance maximale sur ces modèles
+
+**Tour 11** — continue en autonomie jusqu'à 16h00
 
 ## 2. Déroulé, étape par étape
 
@@ -513,7 +520,54 @@ Autrement dit, **le plus gros a 22× plus de spikes et 9,6× plus de frame que l
 
 **Synthèse produite :**
 
-⏵ Écriture de la fiche et du JSON du lot GPU
+⏵ Le moteur a gagné le noyau lot : tête 2–3× la série et 14× le CPU, borné par le calcul
+
+**J'ai ajouté au moteur un noyau CUDA « lot » pour la tête Q8, l'ai mesuré contre la série et le CPU, et la mesure dit où est le vrai plafond : le lot gagne bien 2–3× et 14×, mais le noyau est borné par le calcul, pas par la mémoire — le prochain levier est le `__dp4a`/les tenseurs INT8.**
+
+\## Ce qui a changé dans le moteur
+
+- `drave-core/gpu/drave_gpu.cu` : `tete_q8_lot` et `proj_q8_lot` — une tuile de **32 lignes de poids en mémoire partagée**, 256 fils, **B jetons** réutilisent les poids au lieu de les relire à chaque jeton (144,6 Mo par jeton sur la tête Qwen).
+- `drave-core/src/gpu.rs` : `charger_lot`, `tete_lot`, `proj_lot` (les tampons x/out dimensionnés au lot).
+- `drave-core/src/main.rs` : `--gpu-banc-lot` (série vs lot, écart inclus).
+
+\## Ce qui est mesuré (tête 151 936 × 896, RTX 5000, sm_75)
+
+| B | série (ms) | lot (ms) | × | écart |
+|---:|---:|---:|---:|---:|
+| 8 | 15,6 | 5,6 | **2,77** | 2,1·10⁻⁷ |
+| 16 | 28,7 | 10,0 | **2,88** | 2,3·10⁻⁷ |
+| 32 | 55,5 | 23,8 | **2,33** | 2,3·10⁻⁷ |
+| 64 | 104,3 | 51,3 | **2,03** | 3,1·10⁻⁷ |
+
+Tête limitée à 8 192 lignes (dans le L2) : jusqu'à **×3,12**. CPU 20 fils : **11,0 ms** par tête complète, soit **704 ms** pour 64 jetons — le lot GPU fait **51,3 ms** (0,8 ms/jeton), **13,7×** le CPU ; la série GPU fait 6,7×.
+
+\## Pourquoi 2–3× et pas 64×
+
+Le lot supprime bien le trafic (144,6 Mo une fois au lieu de B×), mais **8,7 G de MAC entiers** à 51,3 ms = **170 GMAC/s**, très loin du ~1 TMAC/s int32 du GPU : le noyau fait un `int` par fil et par produit, sans `__dp4a` ni tenseurs. Le plafond mémoire (0,32 ms) est 30× sous le mesuré. La prochaine action est donc le **`__dp4a`** (×4) puis le **`mma.sync` s8** (×10–30) — et pour les modèles spike, c'est **exact** : les activations binaires (0/1) × les poids Q8 donnent le même produit entier que le CPU.
+
+\## Ce que ça vaut pour les modèles spike
+
+Les têtes sont du même genre : SpikeGPT 216M = **50 277 × 768**, Nord 618M = **128 256 × 1 536**, Nord 1,088B = **128 256 × 2 048**. Le noyau lot s'y applique tel quel ; les prochaines briques sont le lot du **modèle complet** (projections + attention + tête), la **tuile LIF** des 10 pas et le chemin **sparse** (10–23 % d'activité) — c'est là que le moteur peut dépasser le dense.
+
+\## Limites et livrables
+
+Une seule tête (Qwen 0,5B), les têtes spike non exécutées, une machine (RTX 5000, PTX sm_75), le B=64 paie le rapatriement des 39 Mo ;
+… [557 caractères tronqués]
+
+### Tour 11 — continue en autonomie jusqu'à 16h00
+
+*6 appels d'outils.* Actions notables :
+
+- create_goal
+- bash — Check current time and last commit
+- todo_write
+- bash — Add dp4a lot kernels, Rust API, benchmark and build
+- bash — Run dp4a lot benchmark limited and full
+- bash — Fix dp4a operand and rerun limited benchmark
+
+**Synthèse produite :**
+
+⏵ PTX invalide : correction du `dp4a` (opérande c distincte) et relance
 
 ## 3. Travail accompli
 
@@ -586,7 +640,7 @@ Autrement dit, **le plus gros a 22× plus de spikes et 9,6× plus de frame que l
 - **T1** Check trace value range and activation levels
 - **T1** Read activation levels function
 - **T1** Trace PPL activation level defaults
-- … et 208 autres
+- … et 212 autres
 
 ## 4. Mesures et résultats marquants
 

@@ -67,7 +67,7 @@ Une image `<source>.svg` peut être **absente** si la source `.mmd`/`.puml` exis
 
 ## Améliorer un schéma existant
 
-1. corriger les **chiffres périmés** (par exemple 46 → 49 portes) ;
+1. corriger les **chiffres périmés** (un compte de portes, un nombre de fichiers) ;
 2. ajuster le **`viewBox`** au contenu (pas de grande zone vide) ;
 3. ajouter **`title`** et **`desc`** s'ils manquent ;
 4. vérifier que le texte ne **déborde** pas de sa boîte (rendu à 900 px de large) ;

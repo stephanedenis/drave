@@ -1,0 +1,2931 @@
+# Session DSH — relecture
+
+- identifiant : `3133b0ff-561f-41d4-9134-ed8afc4a55b0`
+- dossier : `/home/stephane/Data13TB/stephane/GitHub/Qtrinet`
+- créée : 2026-11-25 13:01:29
+- agent : standard
+
+
+## Tour 1
+
+### 👤 Utilisateur
+
+assure-toi que tout est clair dans le dossier docs pour qu'on soit efficace
+
+### 👤 Utilisateur
+
+<system-reminder>
+The following workspace instructions may be relevant to your work. Use them as guidance when applicable. More specific instructions take precedence over broader ones. They do not override system, developer, or direct user instructions.
+
+Instructions from: AGENTS.md
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants.** Dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; ne pas les recopier ici.
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. Le détail n'est pas ici : il est dans [`docs/methode/`](docs/methode/)
+> (tableau § 3). L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+> [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+
+## 1. La vision (l'essentiel)
+
+**Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. Construire le moteur et modèle optimisé qui rend cette structure observable, décomposable, répartissable et rejouable permet d'atteindre de nouveaux sommets. L'approche par **bus d'événements** rend chaque bloc fonctionnel optimisable, comparable et substituable (neuronal là où l'intuition aide, computationnel là où la fiabilité prime).
+
+Né du besoin de faire tourner des modèles **de types différents** sur des machines **limitées**, de les
+**combiner**, de les **décomposer** en couches et grappes exécutables par du matériel divers, voire **distribué
+en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejouer** des événements.
+
+
+## 2. Les règles non négociables
+
+1. **Rangement** : `docs/` = état, vision, concepts ; `reports/` =
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat dans
+   `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+   rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R…). *Sans contrôle négatif, ce n'est pas un
+   résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; le registre est dans `$JOURNAUX/registre.txt` et le verdict se lit par `awk '$2 != 0'` — **jamais** par les marqueurs ni à travers un tube. Rouges
+   tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   [`docs/methode/portes.md`](docs/methode/portes.md)
+4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
+   `tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. La surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
+6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
+   la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
+7. **La roadmap** ([`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md)) : chaque chantier a une **prochaine action** ; l'ordre est la **valeur** et les **dépendances**, jamais une date. Un chantier est **fini** quand il est
+   mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
+8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
+   — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+9. **Les illustrations sont des SVG.** Aucun **ASCII art**. Un schéma est un **`.svg`**
+   (direct ou généré par **docwatch** depuis `.mmd`/`.puml`) avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+   `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
+   → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. Les tâches
+    indépendantes : **sous-agents** (2–4), sans toucher `en-cours`/`roadmap`/`AGENTS` ; ils
+    rendent un **diff**. **État** : une session écrit `en-cours` à la fois ; aucun fait
+    sans sa ligne (hook `verifie_etat_a_jour.py`). Git : `git add` explicite. La clôture met `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **GPU : Drave d'abord, l'agent local en priorité basse.** Un `llama.cpp` **désigné** peut
+    servir l'**agent** ; un run lourd de Drave le **préempte** (`serve.sh stop`). Les
+    **professeurs** restent à l'API ; **réseau local seulement** (clé + firewall).
+    Garde-fous : `hauru-gpu-guard` (allowlist), `porte-ressources`. → [`ressources.md`](docs/methode/ressources.md)
+
+12. **Trois usages de DeepSeek, trois coûts** : **DSH (l'agent)** est un client API, au plein
+    tarif ; le **professeur** (`tools/llm/`) et **Copilot** les autres. **Remisée 11:30 → 19:30** :
+    les **tokens** — penser, écrire les scripts, **préparer la nuit** ; **pleine
+    19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
+    **l'agent au minimum** (lancer, vérifier, noter). **Deux files** ; pas de tâche
+    coûteuse en pleine. `tools/cout_api.py`. →
+    [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
+
+## 3. Routage : lire le document de sa tâche, pas les autres
+
+| si la tâche est… | lire |
+|---|---|
+| comprendre la **vision** (les flots, les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
+| la **roadmap** (A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la lecture rapide** et son backlog | [`docs/theorie/lecture-rapide.md`](docs/theorie/lecture-rapide.md) · [`docs/pilotage/backlog/index.md`](docs/pilotage/backlog/index.md) |
+| comprendre la mission et les priorités | [`docs/methode/mission.md`](docs/methode/mission.md) |
+| écrire un résultat (fiche, JSON, commit, journal) | [`docs/methode/resultats.md`](docs/methode/resultats.md) |
+| ranger un fichier, revue de documentation, synthèse | [`docs/methode/rangement.md`](docs/methode/rangement.md) |
+| **charger le contexte** | [`docs/methode/contexte.md`](docs/methode/contexte.md) |
+| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+| **rapporter à l'humain, un round** | [`docs/methode/relations-humaines.md`](docs/methode/relations-humaines.md) |
+| **dessiner un schéma** | [`docs/methode/illustrations.md`](docs/methode/illustrations.md) |
+| lancer ou lire les portes | [`docs/methode/portes.md`](docs/methode/portes.md) |
+| étudier Panini/Nipada, la généalogie | [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md) |
+| concevoir un test d'entrée/sortie, corriger | [`docs/methode/miroir.md`](docs/methode/miroir.md) |
+| planifier une campagne, le matériel | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+| **le protocole sémantique** (rejouer, convergence, sens → texte, raisonnement gelé) | [`docs/theorie/protocole-semantique.md`](docs/theorie/protocole-semantique.md) |
+| **l'état courant** (synthèse + chantiers + questions) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
+| le **vocabulaire** (couche vs étage, termes du dépôt) | [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md) |
+| **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
+| la carte de la documentation | [`docs/README.md`](docs/README.md) |
+
+> **Chargement facultatif.** Les documents de cette table, `en-cours`, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le fichier de tâche suffit. Charger « pour être
+> complet » coûte et périme.
+
+> **Le contexte est un budget.** Par défaut : `AGENTS.md` + `en-cours` + **un** document de tâche
+> ([`docs/methode/contexte.md`](docs/methode/contexte.md) ; vérifier `tools/taille_documents.py`).
+
+## 4. Le minimum avant de conclure
+
+- l'état est à jour dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) (synthèse, chantiers, questions en attente) ;
+- la **roadmap** est à jour : le chantier fini y est marqué, le suivant est désigné ;
+- la fiche est dans `reports/`, le récit dans `journal/`, le commit porte le chiffre ;
+- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+- la revue de documentation passe, et les liens résolvent.
+- le budget de contexte est vérifié : `python3 tools/taille_documents.py`.
+- l'état est court et reprenable : `tools/verifie_en_cours.py` ; journal : `tools/verifie_journal.py`.
+- les schémas sont des SVG valides et référencés : `tools/verifier_schemas.py`.
+
+</system-reminder>
+
+### 👤 Utilisateur
+
+Current runtime context. This snapshot supersedes earlier runtime-context snapshots.
+
+Current DSH file policy: danger-full-access. The DSH file sandbox does not restrict file modifications by available operations.
+
+Approval prompts are disabled in this session: actions that require approval are rejected automatically — do not request sandbox escalation (do not set `sandbox_permissions`).
+
+### 👤 Utilisateur
+
+<system-reminder>
+A skill is a reusable set of task-specific instructions. The following skills are available in this session:
+
+<available_skills>
+- `microsoft-foundry`: Deploy, evaluate, fine-tune, and manage Foundry agents end-to-end with azd: hosted agent scaffold/run/deploy, prompt agent create, batch eval, continuous eval, prompt optimizer, Agent Optimizer scaffold, agent.yaml, dataset curation from traces, model fine-tuning (SFT/DPO/RFT). USE FOR: azd ai agent, azd provision/deploy, deploy agent, hosted agent, create agent, add tool to agent, invoke agent, evaluate agent, continuous eval, continuous monitoring, agent CI/CD, optimize prompt, improve prom...
+</available_skills>
+
+If the user names a skill, or the task clearly matches a skill's description, call the `skill` tool with the exact skill name before taking task actions. Load all applicable skills, then follow their full instructions. This catalog contains summaries only; do not infer or follow a skill's instructions until it has been loaded.
+A user may also invoke a skill directly; its <skill_content> block then appears in this conversation. Follow it, and do not call the `skill` tool again for that skill.
+</system-reminder>
+
+### 🤖 Assistant
+
+⏵ Audit de la documentation : inventaire du dossier docs et outils de revue
+
+Je commence par inventorier `docs/` et lancer les outils de revue déjà présents.
+
+- **bash** `{"command": "ls -la && echo \"---\" && ls -la docs/ && echo \"--- tools ---\" && ls tools/ | head -50", "description": "List repo root, docs, and tools"}`
+
+  ```
+total 212
+drwxr-xr-x. 1 stephane stephane    774 16 nov 03:32 .
+drwxr-xr-x. 1 stephane stephane   2574 16 nov 10:32 ..
+-rw-r--r--. 1 stephane stephane  10029 23 nov 18:53 AGENTS.md
+drwxr-xr-x. 1 stephane stephane    226 19 nov 16:43 bench
+drwxr-xr-x. 1 stephane stephane     42 16 nov 02:01 build
+drwxr-xr-x. 1 stephane stephane     56 30 sep 12:20 colab
+drwxr-xr-x. 1 stephane stephane   2750 20 nov 23:16 data
+drwxr-xr-x. 1 stephane stephane     56 16 nov 00:38 dist
+drwxr-xr-x. 1 stephane stephane    138 16 nov 04:02 docs
+drwxr-xr-x. 1 stephane stephane     92 28 oct 16:25 drave-core
+drwxr-xr-x. 1 stephane stephane    136 16 nov 04:07 drave.egg-info
+drwxr-xr-x. 1 stephane stephane    220 25 nov 12:13 .git
+drwxr-xr-x. 1 stephane stephane     22 16 nov 03:51 .github
+-rw-r--r--. 1 stephane stephane    653 15 nov 22:25 .gitignore
+-rw-r--r--. 1 stephane stephane    225  1 nov 10:50 .gitmodules
+drwxr-xr-x. 1 stephane stephane   1192 25 nov 00:08 journal
+drwxr-xr-x. 1 stephane stephane    100  3 nov 09:12 models
+drwxr-xr-x. 1 stephane stephane    114 25 sep 15:24 __pycache__
+-rw-------. 1 stephane stephane   1272 16 nov 01:44 pyproject.toml
+drwxr-xr-x. 1 stephane stephane     64  6 nov 09:5
+… [2937 caractères tronqués]
+  ```
+
+- **bash** `{"command": "git status --short | head -40 && echo \"--- branch ---\" && git branch --show-current && echo \"--- last commits ---\" && git log --oneline -10", "description": "Show git status and recent history"}`
+
+  ```
+M drave-core/gpu/drave_gpu.cu
+ M drave-core/gpu/drave_gpu.ptx
+ M drave-core/src/gpu.rs
+ M drave-core/src/main.rs
+ M journal/README.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/digest.md
+ M journal/sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/rapport.md
+--- branch ---
+s/v7
+--- last commits ---
+da63abd08 JOURNAL — LE LOT Q8 : LA TÊTE 2–3× LA SÉRIE, 14× LE CPU ; LE NOYAU RESTE BORNÉ PAR LE CALCUL (170 GMAC/s)
+5adfbeb29 GPU — LE LOT Q8 : LA TÊTE 2–3× LE NOYAU WARP ET 14× LE CPU ; LE NOYAU RESTE BORNÉ PAR LE CALCUL (170 GMAC/s)
+37758e57c JOURNAL — GROS MODÈLES SPIKE : LE NORD 1,088B TOURNE (458), LE 618M 266, LE 140M 415 ; LE 216M RESTE LE MEILLEUR (201) ; LE 7B SANS POIDS
+61924ddc8 GROS MODÈLES SPIKE — LE NORD 1,088B TOURNE (PPL 458, ZONES 23,6 %, 33 Ko/JETON), LE 618M FAIT 266, LE 140M 415 ; LE SPIKEGPT 216M RESTE LE MEILLEUR (201) ET LE 7B N'A PAS DE POIDS
+a4af2a5ee JOURNAL — SPIKEGPT-216M : 10,3 % DE SPIKES, 2 841 PAR JETON, 3 456 o DE FRAME, PPL 201 ; LE RÉFRACTAIRE EST DANS LE MODÈLE, LA QUALITÉ EST LE PRIX
+278c1b804 SPIKEGPT-216M — LE PRÉENTRAÎNÉ SPIKE TOURNE SUR CPU : 10,3 % DE SPIKES, 2 841 IMPULSIONS ET 3,5 Ko PAR JETON, PPL 201 
+… [918 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture de la carte `docs/README.md` et des outils de revue
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/README.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/README.md</path>
+<type>file</type>
+<content>
+1: # La documentation de [Drave](theorie/glossaire/entrees/drave.md) — quatre familles
+2: 
+3: > **`docs/` dit ce qui reste vrai** : la méthode, l'[état](theorie/glossaire/entrees/etat.md), la théorie, l'implantation. Les **chiffres** vivent dans [`reports/`](../reports/) ; le **récit daté** dans [`journal/`](../journal/). Une page de
+4: > `docs/` qui se remplit de tableaux de mesures **déménage** dans `reports/`.
+5: 
+6: > **Chargement facultatif.** Aucun document n'est nécessaire pour commencer une tâche : lire
+7: > [`AGENTS.md`](../AGENTS.md), puis le document de la tâche.
+8: 
+9: ## En trois portes
+10: 
+11: | si vous voulez… | lisez |
+12: |---|---|
+13: | **comprendre le projet** | [la vision](theorie/vision.md) · [la mission](methode/mission.md) |
+14: | **faire** (résultat, [porte](theorie/glossaire/entrees/porte.md), rangement, Panini, miroir, ressources) | [`methode/`](methode/) · [l'organisation](methode/organisation-du-depot.md) · [l'utilisation](pilotage/utilisation.md) |
+15: | **savoir où l'on en est** | [l'état](pilotage/en-cours.md) · [la roadmap](pilotage/roadmap.md) · 
+… [9512 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls -la tools/ | grep -iE \"revue|document|tableau|schema|taille|en_cours|journal\" ", "description": "Find documentation review tools"}`
+
+  ```
+-rw-------. 1 stephane stephane  46215 29 oct 16:05 bloc_tableaux.py
+-rw-------. 1 stephane stephane  12415  1 nov 01:22 extraire_tableaux.py
+-rwxr-xr-x. 1 stephane stephane   9963 29 oct 11:46 graphe_document_html.py
+-rwx--x--x. 1 stephane stephane  22297  1 nov 02:39 graphe_document_ocr.py
+-rwxr-xr-x. 1 stephane stephane  11258 29 oct 11:48 graphe_document_pdf.py
+-rwxr-xr-x. 1 stephane stephane  35691 31 oct 17:43 graphe_document.py
+-rwx--x--x. 1 stephane stephane  25921 31 oct 11:20 journal_auto.py
+-rw-------. 1 stephane stephane   9630 15 nov 22:02 mesurer_schema_v2_doc.py
+-rwx--x--x. 1 stephane stephane   1225 29 oct 14:47 porte-bloc-tableaux.sh
+-rwxr-xr-x. 1 stephane stephane    787 29 oct 11:38 porte-document.sh
+-rwxr-xr-x. 1 stephane stephane   8140 31 oct 12:55 porte-tableaux.sh
+-rw-r--r--. 1 stephane stephane  16286 29 oct 15:59 revue_documentation.py
+drwxr-xr-x. 1 stephane stephane     96  7 nov 14:14 schemas
+-rw-r--r--. 1 stephane stephane   7816 31 oct 18:04 taille_documents.py
+-rw-------. 1 stephane stephane   6099 31 oct 22:46 verifie_en_cours.py
+-rw-------. 1 stephane stephane   4555 28 oct 14:15 verifie_journal.py
+-rw-r--r--. 1 stephane stephane  11347 15 nov 22:09
+… [99 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement des cinq contrôles documentaires pour objectiver l'état de `docs/`
+
+- **bash** `{"command": "python3 tools/revue_documentation.py; echo \"[exit: $?]\"", "description": "Run documentation review", "timeoutMs": 180000}`
+
+  ```
+revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[exit: 0]
+  ```
+
+- **bash** `{"command": "python3 tools/taille_documents.py; echo \"[exit: $?]\"", "description": "Check document sizes", "timeoutMs": 120000}`
+
+  ```
+budget de contexte · documents chargeables
+    mots lignes  cat budget  document
+    9559    539   T1   9000  docs/pilotage/roadmap.md
+    5999    597 DATÉ      0  docs/implantation/contexte-long.md
+    4858    515   T1   5000  docs/theorie/glossaire/10-le-pont-linguistico-semantique-le-vocabu.md
+    4085    431 DATÉ      0  docs/implantation/numa-segregation.md
+    3498    335   T1   3500  README.md
+    3072    341 DATÉ      0  docs/implantation/convertisseur.md
+    2962    364   T1   5000  docs/theorie/glossaire/02-modeles-et-architectures.md
+    2896    352 DATÉ      0  docs/implantation/configuration-nvme-raid-amd.md
+    2799    239   T1   2800  reports/README.md
+    2605    180   T1   2500  docs/pilotage/references-non-regression.md
+    2111    218   T1   2500  docs/pilotage/utilisation.md
+    2013    183   T1   2500  docs/theorie/jeux-symboliques.md
+    2010    219   T1   5000  docs/theorie/glossaire/01-le-projet-ses-noms-sa-methode.md
+    1942    218   T1   5000  docs/theorie/glossaire/04-le-moteur-drave-execution-structures-out.md
+    1942    172   T1   2000  REPRISE.md
+    1932    108   T1   2500  docs/pilotage/manques.md
+    1931    185   T1   2500  docs/implantation/form
+… [657 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Trois dépassements de budget détectés ; je lance les contrôles restants avant de corriger
+
+- **bash** `{"command": "python3 tools/verifier_schemas.py; echo \"[exit: $?]\"; echo \"=== tableaux ===\"; bash tools/porte-tableaux.sh 2>&1 | tail -20; echo \"[exit: $?]\"", "description": "Verify schemas and tables", "timeoutMs": 180000}`
+
+  ```
+schémas · 474 document(s) · 69 SVG · 2 source(s)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+[exit: 0]
+=== tableaux ===
+  ✅ 2026 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 5414 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code)
+  ✅ la page vivante date du dernier commit (2026-11-25)
+[exit: 0]
+  ```
+
+- **bash** `{"command": "python3 tools/verifie_en_cours.py; echo \"[exit: $?]\"; echo \"=== journal ===\"; python3 tools/verifie_journal.py; echo \"[exit: $?]\"", "description": "Verify en-cours and journal format", "timeoutMs": 120000}`
+
+  ```
+en-cours · 1580 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+[exit: 0]
+=== journal ===
+  journal · 57 jour(s) · 251 session(s) · 3160 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+[exit: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Cartographie de `docs/` : fichiers, liens entrants, orphelins, fraîcheur
+
+- **bash** `{"command": "find docs -name \"*.md\" | wc -l; echo \"--- par dossier ---\"; find docs -name \"*.md\" | sed 's|/[^/]*$||' | sort | uniq -c | sort -rn; echo \"--- tailles extrêmes ---\"; find docs -name \"*.md\" -printf \"%s %p\\n\" | sort -rn | head -20", "description": "Inventory docs markdown file … [22 caractères tronqués]`
+
+  ```
+515
+--- par dossier ---
+    335 docs/theorie/glossaire/entrees
+     41 docs/archive
+     40 docs/pilotage/backlog
+     23 docs/implantation
+     19 docs/theorie
+     15 docs/methode
+     14 docs/theorie/glossaire
+     13 docs/pilotage
+      9 docs/theorie/synthese
+      4 docs/produit
+      1 docs/schemas
+      1 docs
+--- tailles extrêmes ---
+72271 docs/produit/README.md
+68398 docs/pilotage/roadmap.md
+66172 docs/archive/plan-deepseek41-complet.md
+60312 docs/archive/etat-cerveau.md
+54583 docs/implantation/diehl-cook.md
+52961 docs/archive/roadmap-detail-2026-10-29.md
+45936 docs/produit/exemples.md
+44975 docs/theorie/modele-natif.md
+40145 docs/implantation/strategies-fpga.md
+39694 docs/archive/plan-mla-vision.md
+37851 docs/archive/etat-emulation-professeur.md
+37213 docs/archive/verification-kimi-k3.md
+35342 docs/implantation/moteur-de-pensee.md
+34763 docs/pilotage/plan-travail.md
+33825 docs/implantation/contexte-long.md
+33345 docs/archive/biologie-pour-drave.md
+30379 docs/archive/plan-mode4-lot-listes.md
+30281 docs/theorie/glossaire/10-le-pont-linguistico-semantique-le-vocabu.md
+27647 docs/archive/cerveau-facultes.md
+26858 docs/archive/modele-pour-drave.md
+[stderr]
+sort: write failed:
+… [49 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cat docs/methode/rangement.md | head -120", "description": "Read the filing method doc"}`
+
+  ```
+# Le rangement, et la revue de documentation
+
+> Document de tâche, chargé depuis [`AGENTS.md`](../../AGENTS.md). La règle la plus souvent violée du dépôt : à lire
+> **avant de classer un fichier** ou de clore un sous-chantier.
+
+## Les quatre dossiers (règle stricte)
+
+| dossier | ce qu'il contient | ce qu'il ne contient **jamais** |
+|---|---|---|
+| **`docs/`** | quatre familles : **méthode**, **pilotage**, **théorie**, **implantation** — ce qui reste vrai quand les chiffres changent | des **résultats** de mesure, des tableaux de chiffres, des comptes rendus de round |
+| **`reports/`** | les **résultats mesurés** : fiches, séries de mesures, tableaux, erratums, récits de round, JSON de résultats | la documentation de référence |
+| **`journal/`** | le **récit daté** : ce qui a été fait, quand, et ce qu'on en a appris | les chiffres seuls (ils vont dans `reports/`) |
+| **`data/`** | les corpus et leur généalogie (`data/udhr/`, `data/corpus_*.txt`, `data/eurlex/`) | du code |
+
+Dans `docs/`, les quatre familles sont **séparées** : `methode/` (comment on travaille), `pilotage/` (où l'on en
+est), `theorie/` (ce qui reste vrai), `implantation/` (comment c'est construit). Une page de `docs/`
+… [4004 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche des compteurs périmés et des promesses de chiffres fixes
+
+- **bash** `{"command": "grep -rn \"49 portes\\|215 fichiers\\|282 JSON\\|55 documents\\|316 fiches\\|94 portes\\|134 doc\" docs/ AGENTS.md README.md 2>/dev/null | head -30", "description": "Grep for fixed counter claims"}`
+
+  ```
+docs/archive/etat-modules-2026-10-10.md:4:> unifiés (**49 portes, 8 chapitres, 170 fiches / 241 JSON, 52 documents**), chemins archivés
+docs/methode/rangement.md:35:5. **compteurs** : la page d'état est la **source unique** — **49 portes, 8 chapitres, 215 fichiers / 282 JSON,
+docs/methode/rangement.md:36:   55 documents** — et la revue les compare au disque (fichiers de `reports/`, `docs/`, `tools/porte-*.sh`) ;
+docs/methode/illustrations.md:70:1. corriger les **chiffres périmés** (par exemple 46 → 49 portes) ;
+docs/methode/organisation-du-depot.md:62:`tools/porte-tableaux.sh` (une des **49 portes**, **583 fichiers**, ~1 s) :
+docs/methode/ressources.md:42:- **Portes** : une porte `drave` consomme ~**8,8 cœurs** ; la passe complète 49 portes dure **1 h 34**.
+docs/pilotage/manques.md:95:  `tools/toutes-les-portes.sh`, **49 portes (47 vertes, 2 structurelles), 1 h 34** (passe du
+docs/theorie/synthese/03-les-modes-et-les-portes.md:7:> est un script qui vérifie une affirmation et **sort en erreur** si elle est fausse. Il y a **49 portes**,
+docs/theorie/synthese/schemas/portes.svg:3:  <desc>Une porte, les codes 0 et 1-9, le registre ; 49 portes, 47 vertes, 2 structurelles.</desc>
+docs/th
+… [454 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "limit": 80}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md</path>
+<type>file</type>
+<content>
+1: # En ce moment
+2: 
+3: **Mis à jour : 2026-11-25, 7 h 10 HNE (nuit close ; passe 93 portes, 90/3)**
+4: 
+5: > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
+6: 
+7: ## Sessions en cours
+8: 
+9: > Contrat : [`continuite.md`](../methode/continuite.md) · sessions terminées :
+10: > [`journal/sessions/`](../../journal/sessions/). Chaque session expose son mandat dans son
+11: > `plan.md` (`python3 tools/sessions.py --status`). **Une session écrit l'état à la fois** :
+12: > le hook pre-commit refuse un fait sans ligne d'état ; une session arrêtée passe `État : en pause`.
+13: >
+14: > **Règle 11** : serveurs locaux arrêtés ; professeurs par l'**API DeepSeek** ; GPU à Drave.
+15: 
+16: ### Session `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Coût, les deux usages de DeepSeek *(actif)*
+17: 
+18: - **Id** : `a9775987-49a7-4c03-82b1-375e8f0c5e03` — [`plan.md`](../../journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md).
+19: - **Rôle** : **Coût** — mesurer l'agent (**DSH**) et le **professeur**, corriger la règle de l
+… [8617 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Chiffres fixes contradictoires repérés ; je vérifie les pages concernées
+
+- **bash** `{"command": "find docs/theorie/glossaire/entrees -name \"*.md\" | wc -l; echo \"--- glossaire README ---\"; head -40 docs/theorie/glossaire/README.md; echo \"--- grep counters ---\"; grep -rnoE \"[0-9]{2,4} (fiches|portes|documents|fichiers|JSON|schémas)\" docs/theorie/glossaire/README.md docs/theor … [166 caractères tronqués]`
+
+  ```
+335
+--- glossaire README ---
+# L'index des entrées du glossaire
+
+> **Ce que ce fichier est.** L'index **généré** des entrées du glossaire : une ligne par
+> entrée, groupée par famille, avec un lien direct vers sa **fiche** courte. Les définitions
+> complètes restent dans les 10 familles ; le manifeste [`index.json`](index.json) sert à
+> docwatch pour afficher une fiche en contexte.
+> **Chargement :** T1 — ouvrir la fiche du terme, pas les 10 familles.
+> **Pour docwatch.** Charger `index.json`, résoudre un terme par `slug`, puis rendre la fiche
+> **Vérifier.** `python3 tools/glossaire_cartes.py --verifier` compare les fiches,
+> l'index et le manifeste ; après une modification d'une famille, relancer le générateur.
+> `entrees/<slug>.md` en carte ; `resume` permet le survol sans lire le fichier.
+
+**335 entrées.** Index général : [le glossaire](../glossaire.md).
+
+### 1. Le projet, ses noms, sa méthode · [la famille](01-le-projet-ses-noms-sa-methode.md)
+[A/B (écart A/B)](entrees/a-b.md) · [Banc (bench)](entrees/banc.md) · [Banc externe](entrees/banc-externe.md) · [Boxing](entrees/boxing.md) · [CDC](entrees/cdc.md) · [Couche / Étage](entrees/couche-etage.md) · [Créneau long](entrees/cren
+… [18532 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/synthese/03-les-modes-et-les-portes.md", "limit": 40}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/synthese/03-les-modes-et-les-portes.md</path>
+<type>file</type>
+<content>
+1: # 3. Les modes et les portes — ce que le moteur fait vraiment
+2: 
+3: > **Périmètre** : ce chapitre relève du programme **moteur** ; la vision est dans [`docs/theorie/vision.md`](../vision.md), la roadmap dans [`docs/pilotage/roadmap.md`](../../pilotage/roadmap.md) ; l'introduction dans [`index.md`](index.md).
+4: 
+5: > **Fiche concept — le mode et la porte.**
+6: > Un **mode** est une façon de faire tourner le même modèle (dense, listes, réparti, rejoué) ; une **porte**
+7: > est un script qui vérifie une affirmation et **sort en erreur** si elle est fausse. Il y a **49 portes**,
+8: > **47 vertes** et **2 structurelles** (27/10, 1 h 48).
+9: > **Glossaire :** [mode](../glossaire/04-le-moteur-drave-execution-structures-out.md) · [porte](../glossaire/07-mesure-qualite-et-methode-experimentale.md) · [registre](../glossaire/07-mesure-qualite-et-methode-experimentale.md)
+10: > **Illustration :** ![Les portes](schemas/portes.svg)
+11: 
+12: ## Six façons de faire tourner le même modèle
+13: 
+14: ![Les modes d'exécution](schemas/modes.svg)
+15: 
+16: | mod
+… [1892 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du décompte réel des portes et lecture de `methode/portes.md`
+
+- **bash** `{"command": "ls tools/porte-*.sh | wc -l; ls tools/porte-*.sh | tail -5; echo \"--- portes.md ---\"; sed -n '1,80p' docs/methode/portes.md", "description": "Count gate scripts and read gates doc"}`
+
+  ```
+94
+tools/porte-tableaux.sh
+tools/porte-tokenizer-kimi.sh
+tools/porte-topologie.sh
+tools/porte-trace.sh
+tools/porte-vision.sh
+--- portes.md ---
+# Les portes : lancer, lire le verdict, ne pas se tromper de rouge
+
+> Document de tâche, chargé depuis [`AGENTS.md`](../../AGENTS.md). À lire **avant de lancer ou de lire les portes**.
+
+## La commande
+
+```bash
+bash tools/toutes-les-portes.sh
+```
+
+Elle lance **toutes** les `tools/porte-*.sh`, séquentiellement, **sans s'arrêter à la première rouge** (on veut le
+[tableau](../theorie/glossaire/entrees/tableau.md), pas la première tuile), et borne **chaque** [porte](../theorie/glossaire/entrees/porte.md) à `DELAI=1800` s. Durée observée d'une passe complète :
+**1 h 30 – 2 h** sur Hauru (**83 portes** ; certaines entraînent de petits modèles, d'autres utilisent les [GPU](../theorie/glossaire/entrees/gpu-quadro-rtx-5000-miroir-vram-deport.md) ;
+`porte-deepseek` est **hors réseau** et rapide). La dernière passe complète à **82 portes** (03/11 11 h 30, **machine au repos**, **1 h 48**) a donné
+**80 vertes, 2 rouges** (les 2 connues : `indice`, `melange`) ;
+`porte-reparti-moteur` (ré-étalonnée à 8,7434) et `porte-homeostasie` (auto-générée) sont **ver
+… [3907 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '55,80p' docs/theorie/carte.md; echo \"=== organisation ===\"; sed -n '50,75p' docs/methode/organisation-du-depot.md; echo \"=== ressources ===\"; sed -n '35,50p' docs/methode/ressources.md; echo \"=== illustrations ===\"; sed -n '60,78p' docs/methode/illustrations.md", "descript … [42 caractères tronqués]`
+
+  ```
+| **B19** M2 secours | **typos** — M2 71,2/76,7 sur typo contre M1 36,6 ; phrase M1 86,6 vs M2 0 ; niche, pas secours général | [la fiche](../../reports/rapport-m2-secours.md) |
+| **B18** restitution canonique | **involution** — 528/528 rendus et relus, 0 échec ; codec, pas décodeur | [la fiche](../../reports/rapport-restitution.md) |
+| **B17** mémoire LFU | **filtre** — LFU 9,28 % suffixe vs FIFO 5,03 % ; M8 couverture 70,75 %, lookup 100 %, généralisation 0 | [la fiche](../../reports/rapport-pipeline-memoire.md) |
+| **B16** M7-bis LFU | **fréquence** — LFU +23,1 pts répétés, +4,25 suffixe, +8,7 nouveaux ; LFU+récence = LFU ; contexte négatif | [la fiche](../../reports/rapport-m7-frequence.md) |
+| **B14** M2 dans la chaîne | **rameau** — M1 100 %, M2 93,4/93,6 %, aucun étage ne consomme M2 ; M5 plateau 18,70 % vs 12,60 % | [la fiche](../../reports/rapport-pipeline-m2.md) |
+| **B15** M1 multilingue | **66 langues** — 528/528 ; 26/26 variantes et 15/15 interlangues invariantes ; contrôle permuté 0/90 % | [la fiche](../../reports/rapport-multilingue.md) |
+| **B13** la chaîne sémantique | **intégration** — M1 528/528 ; M5–M8 mesurés | [la fiche](../../reports/rapport-pipeline-semantiq
+… [5336 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection de la revue automatique pour connaître ses invariants avant correction
+
+- **bash** `{"command": "grep -n \"def \\|compteur\\|counter\\|orphelin\\|navigation\\|budget\" tools/revue_documentation.py | head -60", "description": "Inspect review tool structure"}`
+
+  ```
+12:     les compteurs de la page d'état sont ceux du disque (portes, chapitres, fiches, docs) ;
+14:  7. navigation : aucun document vivant n'est orphelin, et aucun chemin en code inline
+35:def liens(texte: str):
+39:def cible_generee(f: pathlib.Path, cible: str) -> bool:
+43:def date_dernier_commit() -> str:
+52:def date_dernier_changement(chemin: str) -> str:
+62:def est_carte(p: pathlib.Path) -> bool:
+66:def docs_vivants():
+71:def docs_tous():
+75:def rapports():
+79:def sources_nav():
+80:    """Les fichiers vivants dont les liens comptent pour la navigation (orphelins)."""
+86:def sources_propres():
+92:def sources_liens():
+100:def compte_portes() -> int:
+104:def compte_chapitres() -> int:
+108:def compte_fiches() -> int:
+112:def compte_json() -> int:
+116:def compte_docs() -> int:
+120:def extrait_entier(texte: str, motif: str):
+125:def main() -> int:
+172:    # 5. compteurs : la page d'état est la source unique, et elle dit le disque
+183:            alertes.append(f"compteurs : la ligne « {nom} » manque dans en-cours.md")
+185:            alertes.append(f"compteurs : en-cours.md dit {valeur} {nom}, le disque en a {disque}")
+187:        alertes.append("compteurs : la ligne « fichiers / JSON
+… [453 caractères tronqués]
+  ```
+
+- **bash** `{"command": "git log -1 --format=%CI; echo \"--- roadmap budget violation context ---\"; python3 - <<'EOF'\nimport re\nfor p in [\"docs/README.md\",\"docs/pilotage/roadmap.md\",\"docs/pilotage/references-non-regression.md\"]:\n    t=open(p).read()\n    print(p, len(t.split()), \"mots\", len(t.splitl … [90 caractères tronqués]`
+
+  ```
+%CI
+--- roadmap budget violation context ---
+docs/README.md 1022 mots 117 lignes
+docs/pilotage/roadmap.md 9885 mots 538 lignes
+docs/pilotage/references-non-regression.md 2605 mots 179 lignes
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/revue_documentation.py", "offset": 60, "limit": 140}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/revue_documentation.py</path>
+<type>file</type>
+<content>
+60: 
+61: 
+62: def est_carte(p: pathlib.Path) -> bool:
+63:     return p.parent.name == "entrees" and p.parent.parent.name == "glossaire"
+64: 
+65: 
+66: def docs_vivants():
+67:     return [p for p in (RACINE / "docs").rglob("*.md")
+68:             if "archive" not in p.parts and p.name != "README.md" and not est_carte(p)]
+69: 
+70: 
+71: def docs_tous():
+72:     return list((RACINE / "docs").rglob("*.md"))
+73: 
+74: 
+75: def rapports():
+76:     return list((RACINE / "reports").glob("*.md"))
+77: 
+78: 
+79: def sources_nav():
+80:     """Les fichiers vivants dont les liens comptent pour la navigation (orphelins)."""
+81:     return (docs_vivants() + rapports()
+82:             + [RACINE / "docs/README.md", RACINE / "README.md",
+83:                RACINE / "REPRISE.md", RACINE / "AGENTS.md"])
+84: 
+85: 
+86: def sources_propres():
+87:     """Les documents vivants dont on vérifie les libellés et les chemins en code inline."""
+88:     return (docs_vivants()
+89:             + [RACINE / "README.md", RACINE / "REPRISE.md", RACINE / "AGENTS.md"])
+90: 
+91: 
+92: def sources_liens():
+93:  
+… [4989 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture des trois documents hors budget pour préparer des coupes utiles, pas cosmétiques
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/references-non-regression.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/references-non-regression.md</path>
+<type>file</type>
+<content>
+1: # Références de non-régression
+2: > **Passe — 2026-11-25 (5 h, fin de nuit) :** **93 portes, 90/3** — `indice` (874 s) et
+3: > `melange` (107 s) structurelles ; `sessions` de circonstance (le heartbeat de la session
+4: > courante, rafraîchi à 6 h 57, **repassée verte**) ; `drvm-listes`, `codec-listes`, `a2.6-experts`
+5: > vertes ; journal `work/portes-1125-05h00/`.
+6: 
+7: > **Passes — 2026-11-24 (deux) :** **93 portes, 90/3** à chaque fois — `indice` (874 s) et `melange` (107 s)
+8: > structurelles ; **`sessions` de circonstance** (deux mandats au heartbeat périmé : `a9775987`,
+9: > arrêtée depuis 5 h 30, passée `en pause` ; `1fb7c4cb`, la session courante, rafraîchie —
+10: > **repassée verte** après la passe) ; `drvm-listes` et `codec-listes` vertes ; journaux
+11: > `work/portes-1124-12h33/` et `work/portes-1124-16h15/` (2<sup>e</sup> passe, 90/3, `sessions`
+12: > de nouveau circonstanciel — le heartbeat de la session courante, rafraîchi, repasse vert).
+13: 
+14: > **Passe — 2026-11-23 :** **93 portes, 87/5** — `indice` (861 s) et `melange` (107 s)
+1
+… [14857 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture de la roadmap (538 lignes) pour identifier le bruit et les doublons
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md", "limit": 140}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md</path>
+<type>file</type>
+<content>
+1: # La roadmap de [Drave](../theorie/glossaire/entrees/drave.md) — un seul plan, quatre chantiers
+2: 
+3: > **Un seul document de plan.** Le **moteur** (A), l'**intelligence** (B), le **natif** (N) et le **lecteur** (R).
+4: > L'ordre se décide par la **valeur** et les **dépendances**, jamais par une date. Les chiffres, les séries et les
+5: > contrôles vivent dans [`reports/`](../../reports/) ; ici : l'[état](../theorie/glossaire/entrees/etat.md), la prochaine action, et ce qui bloque.
+6: >
+7: > **Détail et histoire** : l'ancien plan [A/B](../theorie/glossaire/entrees/a-b.md) est archivé dans
+8: > [`roadmap-detail-2026-10-29.md`](../archive/roadmap-detail-2026-10-29.md), le détail N dans
+9: > [`roadmap-native-2026-10-29.md`](../archive/roadmap-native-2026-10-29.md). Les **fiches de fonctionnalité** sont
+10: > dans [`backlog/index.md`](backlog/index.md) ; le **graphe des dépendances** est dans
+11: > [`backlog/dependances.md`](backlog/dependances.md). La **page vivante** est [`en-cours.md`](en-cours.md).
+12: 
+13: ## Comment lire cette roadmap
+14: 
+15: - **Les états** : ✅ m
+… [20947 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md", "offset": 140, "limit": 160}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md</path>
+<type>file</type>
+<content>
+140: récupérés**. Chaque ligne porte sa **base** (612/602), son **avant**, son **après**, son **Δ**, un
+141: **contrôle négatif**, son **commit** et sa **fiche** : produit (**F1 0,7533 → 0,7902**,
+142: attachement **236/237 → 238/238 labels**, couverture **0,9916 → 0,9958**, spans **2 → 1**,
+143: schéma v2, restitution v1, 50 textes, 5 exemples, fr/en), tagger (**0,9475, +8,49**), Panini
+144: (table **14/14**, corpus **418/438**, retrieval, généalogie **154/154**, familles **0,619 vs
+145: 0,0445**, §334, CIC **42/42**), portes (**183/183**, passe **81/84**). La **base 612/602** est
+146: re-mesurée au HEAD `b20a4c31` : **0,7902 / 0,7882** (F1), **238/239 / 234/239** (attachement).
+147: [`tableau`](../../reports/rapport-tableau-mesures.md) + [`JSON`](../../reports/tableau-mesures.json).
+148: 
+149: **J14.1 — la clôture : 84 portes, 81 vertes, 3 rouges nommées, le tag `chantier-2026-11-14`.** La
+150: passe du **14/11 00 h 30** (`work/portes/passe-1311-23h15.log`) n'est **pas refaite** : les trois
+151: rouges sont **revérifiées**. `porte-sessions` passe **verte** après la mi
+… [11684 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md", "limit": 240, "offset": 300}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md</path>
+<type>file</type>
+<content>
+300: La ligne ouverte est **B10.3** (décodeur) ; **B12.10** et **B10.2bis** sont **closes** (négatif) ; **B1.5** est bloquée par le corpus.
+301: 
+302: | # | chantier | état | prochaine action |
+303: |---|---|---|---|
+304: | **B1** | l'entrée-sortie linguistique : juge, [chrF](../theorie/glossaire/entrees/chrf.md), registres, 24 langues, dialogue | ✅ | **B1.5 bloquée** (aucun corpus parallèle humain d'articles) |
+305: | **B2** | représentation et raisonnement : RSN, composition, XNLI, 32 B | ✅ | aucune — l'échelle et la profondeur sont tracées |
+306: | **B3** | le plan et la dynamique | ✅ **close** | aucune — le plan résiste (0,43), la ligne est close |
+307: | **B4** | les opérateurs abstraits : négation, composition, [LoRA](../theorie/glossaire/entrees/lora.md) | ✅ **close** | aucune — six mesures, le LoRA **inverse** la lecture |
+308: | **B5** | la sémantique des jeux : contrat [RSN-jeu](../theorie/glossaire/entrees/rsn-jeu.md), cinq niveaux, bruit | ✅ | aucune — 112 items, **100 %** au niveau 4 |
+309: | **B6** | la logique dans la pensée : règles, recherche, cartes, i
+… [29453 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification si l'historique de la roadmap est déjà couvert par le journal et les fiches
+
+- **bash** `{"command": "grep -rl \"J11.4\\|le schéma v2 documenté\" journal reports 2>/dev/null | head -10; echo \"--- J14 ---\"; grep -rl \"J14.1\\|chantier-2026-11-14\" journal reports 2>/dev/null | head -10; echo \"--- U1 ---\"; grep -rl \"U1 — les O(k²)\\|O(k²) bornés\" journal reports 2>/dev/null | head - … [72 caractères tronqués]`
+
+  ```
+journal/sessions/e181ce02-cd50-488a-a6be-e84b79d40dcc/digest.md
+journal/sessions/session-e1ad947b-50b1-4758-a921-5267225bf642/digest.md
+journal/sessions/session-ce875934-0cf6-4434-a91d-cbca647b11b3/digest.md
+journal/sessions/session-b0a87524-43a4-4935-a248-72c1d42c8471/digest.md
+journal/sessions/session-9d3b2074-c5f0-4f11-be10-31d317bac657/digest.md
+journal/sessions/session-9d3b2074-c5f0-4f11-be10-31d317bac657/rapport.md
+journal/sessions/session-6b997dd9-9a2e-4d72-b31a-5a6d40609d56/digest.md
+journal/sessions/session-631f4ba2-5c36-4fdc-b751-fa0a2cce9d21/digest.md
+journal/sessions/session-631f4ba2-5c36-4fdc-b751-fa0a2cce9d21/rapport.md
+journal/sessions/session-6a9e96a0-20f8-4721-8b73-82eba29bd2b6/digest.md
+--- J14 ---
+journal/sessions/e181ce02-cd50-488a-a6be-e84b79d40dcc/digest.md
+journal/sessions/e181ce02-cd50-488a-a6be-e84b79d40dcc/rapport.md
+journal/sessions/session-ce875934-0cf6-4434-a91d-cbca647b11b3/digest.md
+journal/sessions/session-ce875934-0cf6-4434-a91d-cbca647b11b3/rapport.md
+journal/sessions/session-b0a87524-43a4-4935-a248-72c1d42c8471/digest.md
+journal/sessions/session-9d3b2074-c5f0-4f11-be10-31d317bac657/digest.md
+journal/sessions/session-6b997dd9-9a2e-4d72-b31a-5a6d406
+… [956 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -rn \"roadmap.md#\" docs tools 2>/dev/null | head -20; echo \"--- gantt refs ---\"; grep -rn \"Gantt\\|startgantt\" docs tools | grep -v roadmap.md | head -20; echo \"--- programme A/B/N/R/S counters ---\"; grep -rn \"quatre chantiers\\|sept chantiers\\|cinq chantiers\" docs/pilota … [110 caractères tronqués]`
+
+  ```
+docs/schemas/README.md:90:indicatif** inline dans la [`roadmap.md`](../pilotage/roadmap.md#le-gantt-indicatif) ; docwatch les
+docs/methode/illustrations.md:43:> [roadmap](../pilotage/roadmap.md#le-gantt-indicatif) ; [en-cours](../pilotage/en-cours.md) se pilote à
+docs/pilotage/backlog/R03-banc-lecture-rapide.md:59:- [Programme R](../roadmap.md#programme-r--le-lecteur-la-nouvelle-cible)
+docs/pilotage/backlog/R41-bloc-tableaux.md:72:- [Programme R](../roadmap.md#r4--les-blocs-structurels)
+docs/pilotage/backlog/R42-bloc-code.md:69:- [Programme R](../roadmap.md#r4--les-blocs-structurels)
+docs/pilotage/backlog/R43-bloc-maths.md:70:- [Programme R](../roadmap.md#r4--les-blocs-structurels)
+docs/pilotage/backlog/R44-encodeur-visuel.md:82:- [Programme R](../roadmap.md#r4--les-blocs-structurels)
+docs/pilotage/backlog/B12.10-pipeline-m1-m4-m8.md:31:- [Programme B](../roadmap.md#programme-b--lintelligence-les-deux-étages)
+docs/pilotage/backlog/_modele.md:61:- [Le programme R](../roadmap.md#programme-r--le-lecteur-la-nouvelle-cible)
+docs/pilotage/backlog/R02-controleur-lecture.md:59:- [Programme R](../roadmap.md#programme-r--le-lecteur-la-nouvelle-cible)
+docs/pilotage/backlog/R04-tete-survol.md:
+… [1872 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mesure du poids des blocs de la roadmap pour cibler les coupes
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\nt=Path(\"docs/pilotage/roadmap.md\").read_text().splitlines()\nrows=[(len(l.split()),i+1,l[:90]) for i,l in enumerate(t)]\nfor w,i,s in sorted(rows, reverse=True)[:20]:\n    print(f\"{w:5d}  l.{i:3d}  {s}\")\nprint(\"total\", sum(w for w,_,_  … [195 caractères tronqués]`
+
+  ```
+554  l.335  | **N2** | la distillation : corpus, professeur, [curriculum](../theorie/glossaire/entrees
+  506  l.316  | **B13** | le **moteur de pensée** : RSN plurielle, arbre d'états, anytime | ✅ **state st
+  439  l. 30  | **B — l'intelligence** | langue, pensée, jeux, maîtres, [banc externe](../theorie/glossa
+  312  l. 34  | **L — le bloc langue** | surface, heuristique CPU + neuronal, [contrat](../theorie/gloss
+  282  l. 29  | **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 b
+  264  l.391  | **R0.7** | **la couche linguistique** : neuf niveaux (graphème → pragmatique), heuristiq
+  153  l. 31  | **N — le natif** | DRVM, `drave-n0`, [distillation](../theorie/glossaire/entrees/distill
+  142  l. 32  | **R — le lecteur** | document, politique de [lecture](../theorie/glossaire/entrees/lectu
+  126  l. 47  **J7.1** sépare la **sœur** de la **famille lointaine** : sur 532 textes Panini (445 langu
+   94  l.442  | **R4.4** | **vision/OCR** : scans, figures, layout | 🔬 **mesuré sur scans simulés ; ouve
+   92  l. 33  | **S — les structures** | coloration, rôles, validation, banque | ✅ **v7** : 61/61 types,
+   91  l.508  | A5.4 FPGA | l'accès au rig (4 c
+… [1051 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"^## \\|^### \" docs/pilotage/roadmap.md", "description": "List roadmap section headings"}`
+
+  ```
+13:## Comment lire cette roadmap
+25:## En un coup d'œil
+192:## L'ordre du jour (carpe diem)
+223:## Le Gantt indicatif
+276:## Programme A — Le moteur (la drave, les flux)
+297:## Programme B — L'intelligence (les deux étages)
+325:## Programme N — Le natif (DRVM, `drave-n0`, distillation)
+357:## Programme R
+369:### Les six phases
+380:### R0 — le lecteur v0 (système, sans entraînement)
+401:### R1 — la fenêtre native
+415:### R2 — la mémoire
+425:### R3 — la restitution
+435:### R4 — les blocs structurels
+447:### R5 — la lecture croisée et le multilingue
+454:### Ce que R ne fait pas
+471:## Ce que les deux entropies changent (22-23/11)
+489:## La file « jamais en attente »
+502:## Ce qui est bloqué, et par quoi
+514:## Les questions ouvertes
+526:## Le détail et l'histoire
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "offset": 70, "limit": 50}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md</path>
+<type>file</type>
+<content>
+70: ## Les chantiers et leurs bloquants
+71: 
+72: **Dépendances** : [le graphe](backlog/dependances.md) ; cette table ne garde que les **bloquants
+73: externes** et la **prochaine action**.
+74: 
+75: | chantier | frontière (graphe) | bloquant (ressource) | prochaine action |
+76: |---|---|---|---|
+77: | **A — le moteur** | **A5 · les listes** | A3.4 Colab ; A5.4 rig+ring ; **A6.2 libre** (MoE 18,56 Go) | **la nuit du 24-25** (le pas à 3 graines, deux tailles) ; **le flux A6.2** |
+78: | **B — l'intelligence** | **B13** | **B13 : 183/183, F1 0,7902, 238/239** ; le produit installable (roue, quickstart) ; le tagger 95,75 % ; D1–E2 ; le natif (le banc, la numpy) | **le palier 1** (le corpus épinglé) ; B10.3 bloqué |
+79: | **N — le natif** | **N2, N4** | N2 : **1 024 — 2,3911 / 2,3522** ; porte 2,7856 ; **[v2](../../reports/rapport-coordination-n2-v2.md)** ; **N4 tranché** — le banc (0,87, répétition 15), l'échelle (le vocabulaire seul), **la numpy (4/4)**, **le 2,40 non reproductible** ([alerte](../../reports/rapport-native-reproductibilite.md)) ; N5 gelé | **épingler le corp
+… [2644 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,120p' docs/pilotage/README.md", "description": "Read pilotage README"}`
+
+  ```
+# Le dossier pilotage — carte et ordre de lecture
+
+> **Ce que ce dossier est.** Le **pilotage** du projet : l'état courant, l'ordre des chantiers,
+> le plan de travail multi-sessions, les relations entre chantiers, les contrats du backlog, les
+> manques et les références de non-régression. **Ce n'est pas** la documentation de conception
+> (celle-ci est dans `docs/theorie/`, `docs/implantation/`, `docs/methode/`) ni les résultats
+> (`reports/`) ni le récit (`journal/`).
+>
+> **Machine** : une seule ; plusieurs sessions travaillent en parallèle sur le même arbre de
+> travail. Les territoires et la surveillance sont dans [`plan-travail.md`](plan-travail.md) ; le
+> registre des ressources machine (GPU, CPU, RAM, IO) et son protocole sont au **§ 10** du même
+> plan, outillé par `tools/ressources.py`.
+
+## L'ordre de lecture
+
+| ordre | document | ce qu'il répond | quand le lire |
+|---|---|---|---|
+| 1 | [`en-cours.md`](en-cours.md) | que se passe-t-il **maintenant** ? | au début de chaque session |
+| 2 | [`plan-travail.md`](plan-travail.md) | **qui** fait quoi, où, à quelle cadence ? | avant d'ouvrir une session |
+| 3 | [`roadmap.md`](roadmap.md) | dans quel **ordre** et avec quel état ? |
+… [3100 caractères tronqués]
+  ```
+
+- **bash** `{"command": "for f in docs/pilotage/manques.md docs/pilotage/utilisation.md docs/pilotage/references-non-regression.md docs/pilotage/plan-travail.md docs/pilotage/chantiers.md; do echo \"=== $f ===\"; head -12 \"$f\"; done", "description": "Check headers of pilotage docs"}`
+
+  ```
+=== docs/pilotage/manques.md ===
+# Registre des manques
+
+> **Dernière vérification : 2026-10-27.**
+
+> **Résumé —** Le registre des manques mesurés (M1–M9, N1–N5, architecture) ; chaque ligne porte la
+> mesure qui l'établit et ce qu'elle bloque. **Chargement :** document daté ; **ne pas charger par
+> défaut**. Lire ce résumé, puis la section utile.
+
+> **Document daté.** Plan, note ou étude d'un chantier : il porte sa date et son état en tête. La
+> **feuille de route courante** est [`roadmap.md`](roadmap.md) ; l'**état** est
+> [`en-cours.md`](en-cours.md).
+
+=== docs/pilotage/utilisation.md ===
+# UTILISER DRAVE — ce qui marche aujourd'hui, et ce qui manque
+
+> Écrit le **16/10**, **revu le 2026-10-27**. en réponse à une question simple : « que manque-t-il pour que je puisse utiliser
+> tout ça ? ». Ce document dit **ce qui s'utilise tout de suite** ✓, **la commande exacte** ✓, et
+> **ce qui n'existe pas encore** ✗ — avec ce que chaque manque coûterait ✓.
+> Règle de lecture : tout ce qui est ✅ a été **exécuté** le jour de l'écriture ✓ ; tout ce qui est ❌
+> est un **manque constaté**, pas une supposition ✓.
+
+## 1. ✅ Ce qui s'utilise tout de suite
+
+### Parler au modèle — le chat
+
+=== docs/
+… [2654 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -rn \"Document daté\" docs --include=*.md | head -30; echo \"--- dates >90j ---\"; python3 - <<'EOF'\nimport re, pathlib, datetime\nroot=pathlib.Path('docs')\nfor p in root.rglob('*.md'):\n    if 'archive' in p.parts: continue\n    t=p.read_text(errors='ignore')\n    m=re.search(r' … [144 caractères tronqués]`
+
+  ```
+docs/archive/architecture-cerveau-et-drave.md:3:> **Document daté.** Plan, note ou étude d'un chantier : il porte sa date et son état en tête. La
+docs/archive/architecture-kimi-k3.md:3:> **Document daté.** Plan, note ou étude d'un chantier : il porte sa date et son état en tête. La
+docs/archive/biologie-pour-drave.md:3:> **Document daté.** Plan, note ou étude d'un chantier : il porte sa date et son état en tête. La
+docs/archive/campagne-benefices.md:3:> **Document daté.** Plan, note ou étude d'un chantier : il porte sa date et son état en tête. La
+docs/archive/cerveau-facultes.md:3:> **Document daté.** Plan, note ou étude d'un chantier : il porte sa date et son état en tête. La
+docs/archive/colab-reparti.md:3:> **Document daté.** Plan, note ou étude d'un chantier : il porte sa date et son état en tête. La
+docs/archive/comparaison-spiking.md:3:> **Document daté.** Plan, note ou étude d'un chantier : il porte sa date et son état en tête. La
+docs/archive/etat-emulation-professeur.md:2:> **Document daté.** Plan, note ou étude d'un chantier : il porte sa date et son état en tête. La
+docs/archive/hebbien-differentiel-et-biologie.md:3:> **Document daté.** Plan, note ou étude d'un chantier
+… [3229 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Calcul des documents vivants absents de la carte `docs/README.md`
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport re, pathlib\nroot=pathlib.Path('.')\nreadme=(root/'docs/README.md').read_text()\n# collect relative link targets from docs/README\ndef liens(t):\n    return re.findall(r'\\]\\(([^)#]+)(?:#[^)]*)?\\)', t)\ncibles=set()\nfor l in liens(readme):\n    if l.startswi … [533 caractères tronqués]`
+
+  ```
+134 vivants ; 75 absents de docs/README
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 17, in <module>
+  File "/usr/lib64/python3.13/pathlib/_local.py", line 385, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: '/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/banc-lecture.md' is not in the subpath of '.'
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "ls docs/theorie/*.md docs/implantation/*.md docs/methode/*.md docs/pilotage/*.md | sed 's|docs/||'", "description": "List living docs by family"}`
+
+  ```
+implantation/banc-lecture.md
+implantation/bloc-code.md
+implantation/bloc-linguistique.md
+implantation/bloc-maths.md
+implantation/bloc-tableaux.md
+implantation/configuration-nvme-raid-amd.md
+implantation/contexte-long.md
+implantation/convertisseur.md
+implantation/corpus-gele.md
+implantation/diehl-cook.md
+implantation/document-graph.md
+implantation/encodeur-visuel.md
+implantation/format-clusters.md
+implantation/format-flux.md
+implantation/format-liste-h.md
+implantation/lecteur-controleur.md
+implantation/llm-externe.md
+implantation/moteur-de-pensee.md
+implantation/numa-segregation.md
+implantation/pipeline-lecture.md
+implantation/strategies-fpga.md
+implantation/tete-balayage.md
+implantation/tokenisation.md
+methode/chantier-autonome.md
+methode/contexte.md
+methode/continuite.md
+methode/echantillonnage-vdc.md
+methode/illustrations.md
+methode/miroir.md
+methode/mission.md
+methode/modularisation.md
+methode/organisation-du-depot.md
+methode/panini-nipada.md
+methode/portes.md
+methode/rangement.md
+methode/relations-humaines.md
+methode/ressources.md
+methode/resultats.md
+pilotage/chantiers.md
+pilotage/en-cours.md
+pilotage/manques.md
+pilotage/natif-plan.md
+pilotage/plans-tarif.md
+pilotage/plan-trav
+… [695 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport re, pathlib\nroot=pathlib.Path('.').resolve()\nreadme=(root/'docs/README.md').read_text()\ndef liens(t):\n    return re.findall(r'\\]\\(([^)#]+)(?:#[^)]*)?\\)', t)\ncibles=set()\nfor l in liens(readme):\n    if l.startswith('http'): continue\n    p=(root/'docs' … [540 caractères tronqués]`
+
+  ```
+134 vivants ; 75 absents de docs/README
+  docs/implantation/banc-lecture.md
+  docs/implantation/bloc-code.md
+  docs/implantation/bloc-maths.md
+  docs/implantation/bloc-tableaux.md
+  docs/implantation/corpus-gele.md
+  docs/implantation/document-graph.md
+  docs/implantation/format-liste-h.md
+  docs/implantation/lecteur-controleur.md
+  docs/implantation/pipeline-lecture.md
+  docs/implantation/strategies-fpga.md
+  docs/implantation/tete-balayage.md
+  docs/pilotage/semaine-2.md
+  docs/theorie/contrat-bloc-langue.md
+  docs/theorie/glossaire/01-le-projet-ses-noms-sa-methode.md
+  docs/theorie/glossaire/02-modeles-et-architectures.md
+  docs/theorie/glossaire/03-formats-quantification-encodage.md
+  docs/theorie/glossaire/04-le-moteur-drave-execution-structures-out.md
+  docs/theorie/glossaire/05-flux-protocole-et-transport.md
+  docs/theorie/glossaire/06-repartition-materiel-et-energie.md
+  docs/theorie/glossaire/07-mesure-qualite-et-methode-experimentale.md
+  docs/theorie/glossaire/08-points-releves-non-corriges.md
+  docs/theorie/glossaire/09-sources-externes-citees.md
+  docs/theorie/glossaire/10-le-pont-linguistico-semantique-le-vocabu.md
+  docs/theorie/glossaire/11-sources-externes-ajoutees
+… [629 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"def compter\\|budget\\|T1\\|mots\" tools/taille_documents.py | head -40; sed -n '1,90p' tools/taille_documents.py", "description": "Inspect word budget tool"}`
+
+  ```
+2:"""taille_documents.py — le budget de contexte et la cohésion des documents.
+5:  1. la taille des documents **chargeables** (T0/T1) en mots, avec un budget par catégorie ;
+11:Les fiches de `reports/` (sauf `reports/README.md`) et le `journal/` sont **hors budget** :
+12:ils ne sont pas chargés automatiquement. Le budget est en **mots** ; l'estimation de tokens
+16:elles ne comptent pas dans le budget ; le document les porte, la page montre le SVG.
+25:# (catégorie, budget en mots). Les globs sont résolus dans l'ordre ; le premier match gagne.
+29:    ("T1", "docs/methode/organisation-du-depot.md", 1800),
+30:    ("T1", "docs/methode/modularisation.md", 1600),
+31:    ("T1", "docs/methode/relations-humaines.md", 1400),
+33:    ("T1", "docs/README.md", 1000),
+34:    ("T1", "docs/theorie/carte.md", 1100),
+35:    ("T1", "docs/theorie/synthese/index.md", 2000),
+36:    ("T1", "docs/theorie/synthese/0*.md", 2000),
+37:    ("T1", "docs/pilotage/roadmap.md", 9000),
+38:    ("T1", "docs/theorie/glossaire.md", 1500),
+39:    ("T1", "docs/theorie/glossaire/0*.md", 5000),
+40:    ("T1", "docs/theorie/glossaire/1*.md", 5000),
+41:    ("T1", "docs/theorie/glossaire/README.md", 2000),
+42:    ("T1", "docs/sc
+… [4820 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '90,220p' tools/taille_documents.py", "description": "Read budget/cohesion checks"}`
+
+  ```
+for cat, motif, budget in BUDGETS:
+        if pathlib.Path(rel).match(motif):
+            return cat, budget
+    return "", 0
+
+
+def main() -> int:
+    lignes: list[tuple[int, int, str, str, int]] = []
+    violations: list[str] = []
+    avertissements: list[str] = []
+    specifiques = {"organisation-du-depot.md", "modularisation.md", "relations-humaines.md"}
+    for cat, motif, budget in BUDGETS:
+        for p in sorted(RACINE.glob(motif)):
+            if not p.is_file():
+                continue
+            if motif == "docs/methode/*.md" and p.name in specifiques:
+                continue
+            rel = str(p.relative_to(RACINE))
+            t = p.read_text(encoding="utf-8", errors="ignore")
+            n = mots_hors_diagrammes(t)
+            lignes.append((n, t.count("\n") + 1, rel, cat, budget))
+            tete = "\n".join(t.splitlines()[:20])
+            if cat in ("T0", "T1"):
+                if not t.lstrip().startswith("#"):
+                    violations.append(f"{rel} : pas de titre (#) en tête")
+                if "> " not in tete:
+                    violations.append(f"{rel} : pas de résumé (blockquote) dans les 20 premières lignes")
+            if rel in DATE_DOCS:
+… [2844 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du journal du 25/11 pour caler la roadmap sur l'état réel
+
+- **bash** `{"command": "ls journal/2026-11-2*.md; echo \"---\"; sed -n '1,120p' journal/2026-11-25.md 2>/dev/null || true", "description": "Read latest journal entry"}`
+
+  ```
+---
+[stderr]
+ls: cannot access 'journal/2026-11-2*.md': No such file or directory
+  ```
+
+- **bash** `{"command": "ls journal | tail -12; echo \"---\"; find journal -maxdepth 2 -name \"*.md\" | grep \"11-25\\|11-24\" | head -20", "description": "Inspect journal layout"}`
+
+  ```
+2026-11-17
+2026-11-18
+2026-11-19
+2026-11-20
+2026-11-21
+2026-11-22
+2026-11-23
+2026-11-24
+2026-11-25
+README.md
+sessions
+THEMES.md
+---
+journal/2026-11-24/README.md
+journal/2026-11-24/distribue.md
+journal/2026-11-24/modele.md
+journal/2026-11-24/portes.md
+journal/2026-11-24/mesures.md
+journal/2026-11-24/docs.md
+journal/2026-11-24/attention.md
+journal/2026-11-24/memoire.md
+journal/2026-11-24/moteur.md
+journal/2026-11-25/README.md
+journal/2026-11-25/mesures.md
+journal/2026-11-25/docs.md
+journal/2026-11-25/distribue.md
+journal/2026-11-25/memoire.md
+journal/2026-11-25/apprentissage.md
+journal/2026-11-25/modele.md
+journal/2026-11-25/moteur.md
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/README.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/README.md</path>
+<type>file</type>
+<content>
+1: # 2026-11-25
+2: 
+3: > **Généré** par `tools/journal_auto.py` — index de la journée, dans le dossier
+4: > [`journal/2026-11-25/`](README.md). Le récit écrit à la main est conservé plus bas, dans
+5: > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
+6: > [l'index des sessions](../README.md#sessions).
+7: 
+8: **18 commits** · **2 session(s)** · **7 thème(s)**
+9: 
+10: ## Thèmes du jour
+11: 
+12: | thème | commits | fichier |
+13: |---|---|---|
+14: | apprentissage | 1 | [apprentissage.md](apprentissage.md) |
+15: | distribue | 1 | [distribue.md](distribue.md) |
+16: | docs | 4 | [docs.md](docs.md) |
+17: | memoire | 3 | [memoire.md](memoire.md) |
+18: | mesures | 3 | [mesures.md](mesures.md) |
+19: | modele | 4 | [modele.md](modele.md) |
+20: | moteur | 2 | [moteur.md](moteur.md) |
+21: 
+22: ## Sessions DSH
+23: 
+24: | session | titre | début | durée | liens |
+25: |---|---|---|---|---|
+26: | `f0a900f6-8039-4d1e-b9c5-c2526111472c` | Optimisation flux événements par coalescence | 2026-11-24 20:10 | 16.0 h | [rapport](../sessions/f0a900f6-8039-4d1e-
+… [5293 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,100p' journal/2026-11-25/docs.md; echo \"=== mesures ===\"; sed -n '1,60p' journal/2026-11-25/mesures.md", "description": "Read latest docs and measures journal"}`
+
+  ```
+# 2026-11-25 — Documentation, état, conventions
+
+> **Généré** par `tools/journal_auto.py` (sources : git + `journal/sessions/`).
+> Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
+> Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
+
+## Commits du jour (4)
+
+| heure | commit | fait | fichiers |
+|---|---|---|---|
+| 02:44 | `01f124d7d` | ÉTAT — 3 999 MOTS | `en-cours.md`, `README.md`, `mesures.md` (+5) |
+| 02:47 | `23d0cab59` | ÉTAT — 4 000 MOTS | `en-cours.md`, `README.md`, `docs.md` (+5) |
+| 03:37 | `a9d1f0d6f` | JOURNAL — LE 25/11 AVANT L'AUBE : LA NUIT A TOUT TRANCHÉ (LE PAS DÉCIDE, LA LONGUEUR SE RÉSORBE, A6.2 EST LE CHARGEMENT) | `en-cours.md`, `README.md`, `distribue.md` (+8) |
+| 03:40 | `e5447a23f` | ÉTAT — 3 998 MOTS | `en-cours.md`, `README.md`, `docs.md` (+4) |
+
+## Sessions actives ce jour
+
+- `f0a900f6-8039-4d1e-b9c5-c2526111472c` — Optimisation flux événements par coalescence (début 2026-11-24 20:10, 16.0 h) → [rapport](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/rapport.md) · [digest](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/digest.md)
+- `f782eaa
+… [2547 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des sessions actives : `en-cours` semble en retard sur le journal
+
+- **bash** `{"command": "python3 tools/sessions.py --status 2>&1 | head -60", "description": "Check session status"}`
+
+  ```
+sessions · plans de mandat
+    0733c5bb-f90b-4f58 · terminé  · 28972 min · N2 (200 000 pas sur le mélange, PPL domaine/littérature/anglais/wikitext2, courbe de longueur), R1.1/R1.2 mesurés depuis N2
+      → **surveiller les runs relancés à 09 h 30** — `kd2` (gpu0, chargement du corpus) et `rope2048` (gpu1, en cours) ; puis mesurer et committer ; ensuite la **porte propre (0,29)**.
+    0b0a6a0d-05f5-4308 · terminé  · 34839 min · N2.h — corpus propre, porte honnête, généralité, verrou de longueur
+      → close — N2.i (3,13 / 12,93 / 33,83) et Pensée v0 (6/6 portes) sont committés.
+    0b69f616-5c75-4c34 · terminé  · 36913 min · R0.4, R0.5, R13, R4.1–R4.3, en-cours, roadmap, backlog
+      → clôture reprise par la session `22e518ee` — commit, archives, état.
+    1e7ef596-93e6-45f1 · terminé  · 29479 min · docs/pilotage/` (en-cours, roadmap, chantiers, plan-travail, références), journal/` (hors `sessions/<id>/`), reports/README.md, reports/INDEX.md, tools/sessions.py, tools/ressources.py, tools/index_reports.py, tools/surveille_sessions.py, l'index git.
+      → aucune — session close ; la passe du 04/11 est livrée et les runs N2 sont portés par `0733c5bb` et `N2-GPU`.
+  ⏰ 1fb7c4cb-e22a-
+… [3188 caractères tronqués]
+  ```
+
+- **bash** `{"command": "for s in f0a900f6-8039-4d1e-b9c5-c2526111472c f782eaac-c67d-46c8-9e8b-9ba21be63d4f a9775987-49a7-4c03-82b1-375e8f0c5e03 1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7; do echo \"=== $s ===\"; head -20 journal/sessions/$s/plan.md 2>/dev/null | grep -E \"État|Rôle|Mandat|Titre|Objectif|Prochaine|he … [77 caractères tronqués]`
+
+  ```
+=== f0a900f6-8039-4d1e-b9c5-c2526111472c ===
+=== f782eaac-c67d-46c8-9e8b-9ba21be63d4f ===
+=== a9775987-49a7-4c03-82b1-375e8f0c5e03 ===
+> **Mandat du 2026-11-22 10 h 15 HNE**, après la clôture des cinq mandats (commit `d916d591`) :
+- **Rôle** : **Coût** — mesurer les deux usages de l'API, nommer la confusion, poser la règle
+- **Prochaine action** : **Windows** (test, ufw, BYOK 4.1 natif) ; **session longue**,
+- **État** : en pause
+=== 1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7 ===
+- **Mandat** : préparer un tout petit modèle Drave natif et valider l'adressage **Huffman** des
+- **Rôle** : **Listes** — quel code d'adresses pour un poids, après A5/A6. **Plan** : A5 et N.
+- **Objectif final** : la liste la moins chère à qualité égale, et le code qui la lit.
+  ```
+
+- **bash** `{"command": "ls -la journal/sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/ journal/sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/ 2>&1; echo \"--- plan f0 ---\"; head -30 journal/sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/plan.md 2>&1", "description": "Inspect active session directories"}`
+
+  ```
+journal/sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/:
+total 3120
+drwxr-xr-x. 1 stephane stephane      80 24 nov 20:16 .
+drwxr-xr-x. 1 stephane stephane   19240 24 nov 20:16 ..
+-rw-r--r--. 1 stephane stephane  435888 25 nov 12:17 digest.md
+-rw-r--r--. 1 stephane stephane   57361 25 nov 12:18 rapport.md
+-rw-------. 1 stephane stephane 2693513 25 nov 12:14 session.v4.jsonl.zstd
+
+journal/sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/:
+total 4188
+drwxr-xr-x. 1 stephane stephane      80 24 nov 08:07 .
+drwxr-xr-x. 1 stephane stephane   19240 24 nov 20:16 ..
+-rw-r--r--. 1 stephane stephane  773499 25 nov 12:17 digest.md
+-rw-r--r--. 1 stephane stephane   84278 25 nov 12:18 rapport.md
+-rw-------. 1 stephane stephane 3426937 25 nov 07:51 session.v4.jsonl.zstd
+--- plan f0 ---
+head: cannot open 'journal/sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/plan.md' for reading: No such file or directory
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mesure du poids par section de la roadmap avant découpe
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\nimport re\nt=Path('docs/pilotage/roadmap.md').read_text().splitlines()\n# section boundaries\nbounds=[]\nfor i,l in enumerate(t):\n    if l.startswith('## '): bounds.append((i,l))\nbounds.append((len(t),''))\nfor (i,h),(j,_) in zip(bounds,bou … [201 caractères tronqués]`
+
+  ```
+159  ## Comment lire cette roadmap
+ 3352  ## En un coup d'œil
+  483  ## L'ordre du jour (carpe diem)
+  415  ## Le Gantt indicatif
+  353  ## Programme A — Le moteur (la drave, les flux)
+  973  ## Programme B — L'intelligence (les deux étages)
+ 1017  ## Programme N — Le natif (DRVM, `drave-n0`, distillation)
+ 2022  ## Programme R
+  327  ## Ce que les deux entropies changent (22-23/11)
+  143  ## La file « jamais en attente »
+  314  ## Ce qui est bloqué, et par quoi
+  141  ## Les questions ouvertes
+   79  ## Le détail et l'histoire
+total 9885
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\nt=Path('docs/pilotage/roadmap.md').read_text().splitlines()\nfor n in (29,30,31,32,33,34,35,316,335,391):\n    print(f\"\\n===== LINE {n} =====\\n\")\n    print(t[n-1])\nEOF", "description": "Print full giant roadmap rows"}`
+
+  ```
+===== LINE 29 =====
+
+| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** ; **A5.4 : étude faite, M0/M1 hors rig** ; **A6.2 mesuré** (MoE 18 Go : 17,3 Go lus = le **chargement**, pas les experts ; il manque le **flux**) ; **la coalescence** (24/11) : la **consolidation efférente** **÷886** adresses et **÷355** octets, exacte ([fiche](../../reports/rapport-consolidation-efferente.md)) ; le joint exact **÷2 sans perte**, les **adresses voisines ×5,73** à ÷2 ([fiche](../../reports/rapport-coalescence-flux.md)) ; **map-fold** (24/11) : pull si S<D, push si D<S, le FPGA est borné par les événements ([fiche](../../reports/rapport-map-fold-afferent.md)) ; **impulsions** (24/11) : 8 bits **26,86** contre **27,52**, une impulsion/cycle **2 412**, sans sync **13 M** — la LUT + AGC + reset ([fiche](../../reports/rapport-impulsions-activation.md)) ; **SpikeGPT-216M** (25/11) : 10,3 % de spikes, 2 841/jeton, 3,5 Ko, PPL 201 — le préentraîné spike tourne ([fiche](../../reports/rapport-spikegpt-216m.md)) ; **Nord** (25/11) : 1,088B **458**, 618M **266**, 140M **415** ; zones **23,6/11,3/13,4 %**, frames **33/21/4,3 Ko** ; le 7B **sans poids** ([fiche](
+… [18224 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls -l tools/porte-coalescence.sh 2>&1; ls tools/porte-*.sh | wc -l; git log --oneline -3 -- tools/porte-coalescence.sh; echo \"--- registre 25/11 ---\"; wc -l work/portes-1125-05h00/registre.txt 2>/dev/null; tail -3 work/portes-1125-05h00/registre.txt 2>/dev/null", "description": "Check … [25 caractères tronqués]`
+
+  ```
+-rwx--x--x. 1 stephane stephane 1254 24 nov 21:57 tools/porte-coalescence.sh
+94
+c18d9ed21 CONSOLIDATION EFFÉRENTE — UNE LISTE PAR DESTINATION, SANS PERTE : ÷886 D'ADRESSES (793 958 → 896) ET ÷355 D'OCTETS SUR LE FRAME DE POIDS, 30/30 FRAMES EXACTES ; MAIS 1,7×/9× LE FRAME D'ACTIVATION QUAND LE DESTINATAIRE A LES POIDS
+ca135a6e2 COALESCENCE — L'ADDITION AVANT SORTIE NE PAIE QUE SI LES ADRESSES SONT LES MÊMES : LE JOINT EXACT DIVISE LE FLUX PAR 2 SANS PERTE (PPL 27,5080 CONTRE 27,5087), LES ADRESSES VOISINES COÛTENT ×5,73 À ÷2 (ET SANS ADDITION FAIT MIEUX : ×2,64)
+--- registre 25/11 ---
+95 work/portes-1125-05h00/registre.txt
+porte-trace 0 27
+porte-vision 0 585
+--- 91 vertes, 3 rouges ---
+  ```
+
+- **bash** `{"command": "date; echo \"--- current branch status ---\"; git status --short | head -20", "description": "Check current date and working tree"}`
+
+  ```
+mer 25 nov 2026 13:15:19 EST
+--- current branch status ---
+ M drave-core/gpu/drave_gpu.cu
+ M drave-core/gpu/drave_gpu.ptx
+ M drave-core/src/gpu.rs
+ M drave-core/src/main.rs
+ M journal/README.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/digest.md
+ M journal/sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/rapport.md
+  ```
+
+- **bash** `{"command": "head -5 work/portes-1125-05h00/registre.txt; echo \"...\"; grep -c \" \" work/portes-1125-05h00/registre.txt; grep \"coalescence\" work/portes-1125-05h00/registre.txt; echo \"--- missing from registre ---\"; comm -23 <(ls tools/porte-*.sh | sed 's|tools/porte-||;s|\\.sh||' | sort) <(awk … [137 caractères tronqués]`
+
+  ```
+porte-a2.6-experts 0 0
+porte-adaptateur-sortie 0 66
+porte-audit-drapeaux 0 173
+porte-b1110-hybride 0 1
+porte-balayage 0 0
+...
+95
+porte-coalescence 0 1
+--- missing from registre ---
+  ```
+
+- **bash** `{"command": "awk 'NF==3 && $2 ~ /^[0-9]+$/ {n++} END{print n}' work/portes-1125-05h00/registre.txt; grep -vE \"^[a-z0-9._-]+ [0-9]+ [0-9]+$\" work/portes-1125-05h00/registre.txt; echo \"--- counts ---\"; awk '$2==0{v++} $2!=0{r++} END{print \"vertes\",v,\"rouges\",r}' work/portes-1125-05h00/registre … [63 caractères tronqués]`
+
+  ```
+94
+--- 91 vertes, 3 rouges ---
+--- counts ---
+vertes 91 rouges 4
+  ```
+
+- **bash** `{"command": "grep -rln \"Les repères imprimés\\|references-non-regression\" tools | head -20; echo \"--- generators ---\"; ls tools | grep -iE \"registre|portes\"", "description": "Look for a register-to-markdown generator"}`
+
+  ```
+tools/__pycache__/serveur-doc.cpython-313.pyc
+tools/__pycache__/taille_documents.cpython-313.pyc
+tools/tests/documents/bench-complet.json
+tools/tests/documents/bench-durci.json
+tools/tests/documents/corpus/code/portes.md
+tools/tests/documents/corpus/tableau/en-cours.md
+tools/tests/documents/corpus/tableau/manques.md
+tools/tests/documents/corpus/tableau/references-non-regression.md
+tools/tests/documents/corpus/manifeste.json
+tools/banc_complet.py
+tools/banc_durci.py
+tools/taille_documents.py
+tools/chantier/plan.json
+--- generators ---
+porte-registre.sh
+portes_formats.sh
+portes.sh
+registre_parle.py
+toutes-les-portes.sh
+  ```
+
+- **bash** `{"command": "sed -n '1,80p' tools/toutes-les-portes.sh", "description": "Read gate runner to understand counts"}`
+
+  ```
+#!/bin/bash
+# toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait.
+#
+# POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS
+# (`--attn-window` en réparti) que le v7 avait **délibérément retiré** en faisant voyager les
+# trois réglages dans la trame (`main.rs:4432`). La porte ne pouvait donc plus passer — et
+# personne ne l'a vu, parce que les portes étaient lancées **une par une**, à la main, quand
+# on touchait la fonctionnalité du jour. Une porte qu'on croit verte et qui n'a pas tourné est
+# exactement le défaut que ce dépôt traque (un drapeau inerte, une mesure qui ne mesure rien) :
+# ici, appliqué aux instruments eux-mêmes.
+#
+# Ce que fait ce script, et ce qu'aucun autre ne faisait :
+#   1. il lance **TOUTES** les `tools/porte-*.sh`, séquentiellement ;
+#   2. il ne s'arrête PAS à la première rouge — il veut le tableau, pas la première tuile ;
+#   3. il borne chaque porte dans le temps (`DELAI`, 1800 s par défaut) : une porte qui pend
+#      est une porte ROUGE, pas une porte qu'on attend ;
+#   4. il garde le journal de chacune (`JOURNAUX`) et n'affiche qu'une ligne par porte ;
+#   5. il sort en 1 s'il y a la moindre rouge, en
+… [2800 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Réécriture de la carte `docs/README.md` : budget, compte du glossaire, docs manquants
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/README.md", "content": "# La documentation de Drave — la carte\n\n> **`docs/` dit ce qui reste vrai** : la méthode, l'état, la théorie, l'implantation. Les **chiffres** vivent dans\n> [`reports/`](../reports/) ; le **récit daté** da … [10493 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/README.md</path>
+<type>file</type>
+<content>
+Updated file
+</content>
+  ```
+
+- **bash** `{"command": "python3 tools/taille_documents.py 2>&1 | tail -15; echo \"[exit: $?]\"", "description": "Check docs/README budget"}`
+
+  ```
+2010    219   T1   5000  docs/theorie/glossaire/01-le-projet-ses-noms-sa-methode.md
+    1942    218   T1   5000  docs/theorie/glossaire/04-le-moteur-drave-execution-structures-out.md
+    1942    172   T1   2000  REPRISE.md
+    1932    108   T1   2500  docs/pilotage/manques.md
+    1931    185   T1   2500  docs/implantation/format-flux.md
+    1833    210   T1   5000  docs/theorie/glossaire/06-repartition-materiel-et-energie.md
+  T0 max : 3980 mots (budget 4 000)
+
+  avertissements :
+     · 71 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ❌ 3 violation(s) :
+     · docs/README.md : 1016 mots > budget 1000 (T1)
+     · docs/pilotage/roadmap.md : 9559 mots > budget 9000 (T1)
+     · docs/pilotage/references-non-regression.md : 2605 mots > budget 2500 (T1)
+[exit: 0]
+  ```
+
+- **bash** `{"command": "python3 tools/revue_documentation.py 2>&1 | tail -8; echo \"[exit: $?]\"", "description": "Run documentation review after map rewrite"}`
+
+  ```
+revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[exit: 0]
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/README.md')\nt=p.read_text()\nsubs=[\n(\"l'**ordre** : chantiers [A/B](theorie/glossaire/entrees/a-b.md)/N/R/S, état et prochaine action par ligne\",\"l'**ordre** : [A/B](theorie/glossaire/entrees/a-b.md)/N/R/S, état et prochaine … [923 caractères tronqués]`
+
+  ```
+ok
+    3498    335   T1   3500  README.md
+    2799    239   T1   2800  reports/README.md
+  ❌ 2 violation(s) :
+  ```
+
+- **bash** `{"command": "awk 'NF==3 && $2 ~ /^[0-9]+$/ && $2!=0 {print}' work/portes-1125-05h00/registre.txt; echo \"--- all reds ---\"; grep -E \" (1|2|124|3)$\" work/portes-1125-05h00/registre.txt | head", "description": "List red gates in last pass"}`
+
+  ```
+porte-indice 1 876
+porte-melange 1 110
+porte-sessions 1 0
+--- all reds ---
+porte-b1110-hybride 0 1
+porte-bloc-tableaux 0 2
+porte-coalescence 0 1
+porte-codec-listes 0 1
+porte-deepseek 0 1
+porte-lecture 0 2
+porte-reparti-moteur 0 3
+porte-ressources 0 1
+porte-tableaux 0 1
+  ```
+
+### 🤖 Assistant
+
+⏵ Réécriture des références de non-régression : rouges tolérées, pas un catalogue de 94 sorties
+
+- **write** `{"content": "# Références de non-régression\n\n> **Ce que ce fichier porte.** Les **rouges tolérées** d'une passe complète, les **repères stables** qui ne\n> changent pas d'une machine à l'autre, et où lire les chiffres. Les mesures de campagne sont dans `reports/`\n> (une fiche par expérience) ; l' … [3829 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/references-non-regression.md</path>
+<type>file</type>
+<content>
+Updated file
+</content>
+  ```
+
+- **bash** `{"command": "python3 tools/taille_documents.py 2>&1 | grep -E \"references|violation\"; python3 tools/revue_documentation.py 2>&1 | tail -3", "description": "Check references budget and review"}`
+
+  ```
+❌ 1 violation(s) :
+  revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "bash tools/porte-tableaux.sh 2>&1 | tail -6", "description": "Check links after references rewrite"}`
+
+  ```
+✅ 2026 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 5420 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code)
+  ✅ la page vivante date du dernier commit (2026-11-25)
+  ```
+
+### 🤖 Assistant
+
+⏵ Extraction de la chronique datée de la roadmap vers `docs/archive/` (liens vérifiés)
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/pilotage/roadmap.md')\nlines=p.read_text().splitlines(keepends=True)\nstart=next(i for i,l in enumerate(lines) if l.startswith('**État au 15/11 (nuit).**'))\nend=next(i for i,l in enumerate(lines) if l.startswith('**La vue d\\'en … [514 caractères tronqués]`
+
+  ```
+lines 37 187 words 1830
+--- links in block ---
+../produit/exemples.md
+../produit/README.md
+../../reports/atomes-prediction.json
+../../reports/cic-verificateur.json
+../../reports/cic-verificateur-v2.json
+../../reports/evaluer-strict.json
+../../reports/panini-334.json
+../../reports/performance-fix.json
+../../reports/performance.json
+../../reports/rapport-atomes-prediction.md
+../../reports/rapport-bilan-chantier.md
+../../reports/rapport-bilan-exploitable-2.md
+../../reports/rapport-bilan-exploitable.json
+../../reports/rapport-bilan-exploitable.md
+../../reports/rapport-cic-v2.md
+../../reports/rapport-cic-verificateur.md
+../../reports/rapport-ci.md
+../../reports/rapport-cloture-chantier.json
+../../reports/rapport-cloture-chantier.md
+../../reports/rapport-evaluer-langue.md
+../../reports/rapport-evaluer-strict.md
+../../reports/rapport-exemples-rejoues.md
+../../reports/rapport-exemples-tagger.md
+../../reports/rapport-exemples-v2.json
+../../reports/rapport-exemples-v2.md
+../../reports/rapport-genealogie-deux-faces.md
+../../reports/rapport-panini-334.md
+../../reports/rapport-performance-fix.md
+../../reports/rapport-performance.md
+../../reports/rapport-profils.md
+../../reports/rapport-retrieva
+… [340 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,80p' docs/archive/README.md", "description": "Read archive index"}`
+
+  ```
+# Archives de la documentation — 2026-09 / 2026-10
+
+> **Facultatif.** Ces documents sont **conservés pour l'histoire** : décisions, plans, notes et études datés. Ils ne
+> sont **pas** l'état courant, ni la feuille de route, ni les résultats. Le chargement par défaut ne les lit pas ;
+> on y va pour retrouver une décision ou une mesure ancienne.
+>
+> L'état : [`docs/pilotage/en-cours.md`](../pilotage/en-cours.md) · le plan : [`docs/pilotage/roadmap.md`](../pilotage/roadmap.md) · les résultats :
+> [`reports/README.md`](../../reports/README.md) · la carte : [`docs/theorie/carte.md`](../theorie/carte.md).
+
+## Les plans de chantier
+
+| document | le chantier |
+|---|---|
+| [plan-cerveau-complet.md](plan-cerveau-complet.md) | le plan d'origine des capacités d'un « cerveau » |
+| [plan-gpu-topk.md](plan-gpu-topk.md) | le top-k de l'attention dans le noyau GPU |
+| [plan-mode4-lot-listes.md](plan-mode4-lot-listes.md) | le lot en listes (protocole v5) |
+| [plan-prefill-reparti.md](plan-prefill-reparti.md) | le préremplissage par lots sur le fil |
+| [plan-mla-vision.md](plan-mla-vision.md) | MLA et vision |
+| [plan-kimi-k3.md](plan-kimi-k3.md) | exécuter Kimi-K3 en local |
+| [plan-modeles-lourds.m
+… [3368 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\nblock=Path('/tmp/roadmap_block.md').read_text()\nhead = \"\"\"# Chronique de la roadmap — 2026-11-14 au 2026-11-16\n\n> **Document daté — dernière vérification : 2026-11-25.** Chronique extraite de\n> [`roadmap.md`](../pilotage/roadmap.md) le … [1399 caractères tronqués]`
+
+  ```
+written 1925 words
+roadmap now 8085 words
+  ```
+
+- **bash** `{"command": "sed -n '20,60p' docs/pilotage/roadmap.md", "description": "Inspect roadmap after extraction"}`
+
+  ```
+- **Un seul plan, quatre chantiers** : les **deux programmes de la vision** (moteur, intelligence) se découpent en
+  **A** (moteur), **B** (intelligence), **N** (natif) et **R** (lecteur). A et B sont l'existant ; N est la ligne
+  native ; R est la **nouvelle ligne lecteur**, qui donne une cible mesurable aux deux autres. On [charge](../theorie/glossaire/entrees/charge-flux-chargeflux.md) **un**
+  chantier, pas le document entier.
+
+## En un coup d'œil
+
+| chantier | ce qu'il couvre | état | prochaine action |
+|---|---|---|---|
+| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** ; **A5.4 : étude faite, M0/M1 hors rig** ; **A6.2 mesuré** (MoE 18 Go : 17,3 Go lus = le **chargement**, pas les experts ; il manque le **flux**) ; **la coalescence** (24/11) : la **consolidation efférente** **÷886** adresses et **÷355** octets, exacte ([fiche](../../reports/rapport-consolidation-efferente.md)) ; le joint exact **÷2 sans perte**, les **adresses voisines ×5,73** à ÷2 ([fiche](../../reports/rapport-coalescence-flux.md)) ; **map-fold** (24/11) : pull si S<D, push si D<S, le FPGA est borné par les événements ([fiche](../../reports/rapport-map-fold-aff
+… [11946 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Compression des cellules géantes de la roadmap (A, B, N, R, S, L, B13, N2, R0.7)
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/pilotage/roadmap.md')\nlines=p.read_text().splitlines(keepends=True)\nrepl={\n\"| **A — le moteur** |\": \"| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** (Colab) ; **A5.4** : étu … [5792 caractères tronqués]`
+
+  ```
+replaced 13
+words now 6262
+  ```
+
+- **bash** `{"command": "grep -n \"Ce que les deux entropies\\|^| \\*\\*A — le moteur\\*\\*\\|^| \\*\\*B — l'intelligence\\*\\*\\|^| \\*\\*N — le natif\\*\\*\\|^| \\*\\*R — le lecteur\\*\\*\" docs/pilotage/roadmap.md", "description": "Check where row replacements landed"}`
+
+  ```
+29:| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** (Colab) ; **A5.4** : étude faite, M0/M1 hors rig, P1 tranché ; **A2.6 clos** ; **A6.2** : 17,3 Go lus = le **chargement**, pas les experts — il manque le **flux** ([A6.2](../../reports/rapport-a6.2-residence.md)) ; **coalescence, map-fold, impulsions** mesurés ([fiche](../../reports/rapport-consolidation-efferente.md)) ; **SpikeGPT-216M** (PPL 201), **Nord** 1,088B (458), **lot GPU** tête 2–3× la série et 14× le CPU ([fiche](../../reports/rapport-gpu-lot.md)) ; **listes** : le signe suit le **pas** (bascule ~5,5e-4), le format vit par le **bus** (÷2,67) et le **code d'adresses** (−38 %) ([fiche](../../reports/rapport-campagne-w2048.md)) | **A6.2** : le **flux** (joint réel du graphe) ; **A5.4** : M0/M1 puis rig+ring ; le lot ≥ 2 assumé |
+30:| **B — l'intelligence** | langue, pensée, jeux, maîtres, [banc externe](../theorie/glossaire/entrees/banc-externe.md), sémantique, modules | ✅ B1–B12 ; **B1.5** bloquée (corpus) ; **B12.10, B10.2bis, B11.10 closes** ; le **décodeur** est levé (32,5 ; JW 26,7) mais le `z` ne porte que 1,5–2,6 points ; **B13** : **183/183 portes** (T0–T178 ; T132/
+… [3928 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '324,342p' docs/pilotage/roadmap.md", "description": "Inspect damaged entropies table"}`
+
+  ```
+## Ce que les deux entropies changent (22-23/11)
+
+> Théorie : [`docs/theorie/deux-entropies.md`](../theorie/deux-entropies.md). L'entropie **alignée** (support, blocs,
+> adresses) est un artefact de la symétrie de permutation, de l'init et de la base ; l'entropie **spectrale** est la
+> fonction, forcée par la donnée. Trois régimes : **exploiter** la géométrie existante (coût nul), **imposer** une
+> structure alignée (coût de qualité à mesurer), **chercher** dans un modèle entraîné (mesuré : nul, clos).
+
+| programme | ce qui change |
+|---|---|
+| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** (Colab) ; **A5.4** : étude faite, M0/M1 hors rig, P1 tranché ; **A2.6 clos** ; **A6.2** : 17,3 Go lus = le **chargement**, pas les experts — il manque le **flux** ([A6.2](../../reports/rapport-a6.2-residence.md)) ; **coalescence, map-fold, impulsions** mesurés ([fiche](../../reports/rapport-consolidation-efferente.md)) ; **SpikeGPT-216M** (PPL 201), **Nord** 1,088B (458), **lot GPU** tête 2–3× la série et 14× le CPU ([fiche](../../reports/rapport-gpu-lot.md)) ; **listes** : le signe suit le **pas** (bascule ~5,5e-4), le format vit par le **bus** (
+… [2202 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/pilotage/roadmap.md')\nlines=p.read_text().splitlines(keepends=True)\nstart=next(i for i,l in enumerate(lines) if l.startswith('## Ce que les deux entropies'))\nend=next(i for i,l in enumerate(lines) if l.startswith('**Les erreur … [1781 caractères tronqués]`
+
+  ```
+HEAD:
+'## Ce que les deux entropies changent (22-23/11)\n'
+'\n'
+'> Théorie : [`docs/theorie/deux-entropies.md`](../theorie/de'
+'> adresses) est un artefact de la symétrie de permutation, d'
+'> fonction, forcée par la donnée. Trois régimes : **exploite'
+'> structure alignée (coût de qualité à mesurer), **chercher*'
+'\n'
+'| programme | ce qui change |\n'
+## Ce que les deux entropies changent (22-23/11)
+
+> Théorie : [`docs/theorie/deux-entropies.md`](../theorie/deux-entropies.md). L'entropie **alignée** (support, blocs,
+> adresses) est un artefact de la symétrie de permutation, de l'init et de la base ; l'entropie **spectrale** est la
+> fonction, forcée par la donnée. Trois régimes : **exploiter** la géométrie existante (coût nul), **imposer** une
+> structure alignée (coût de qualité à mesurer), **chercher** dans un modèle entraîné (mesuré : nul, clos).
+
+| programme | ce qui change |
+| **A — le moteur** | plus de recherche de structure alignée dans les poids ; le levier est le **choix de représentation** et la **géométrie réelle** : préfixe de hubs, profil de colonnes préservé, plans de bits comme précision progressive, ordonnancement group-aware seulement, parcimonie d'**activation**
+… [1274 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/pilotage/roadmap.md')\nt=p.read_text()\nold=\"| programme | ce qui change |\\n| **A — le moteur** | plus de recherche\"\nnew=\"| programme | ce qui change |\\n|---|---|\\n| **A — le moteur** | plus de recherche\"\nassert old in t … [162 caractères tronqués]`
+
+  ```
+ok
+  ✅ 2026 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 5420 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code)
+  ✅ la page vivante date du dernier commit (2026-11-25)
+  ```
+
+- **bash** `{"command": "sed -n '1,25p' docs/pilotage/roadmap.md; echo \"=== ordre ===\"; grep -n \"## L'ordre du jour\" docs/pilotage/roadmap.md", "description": "Inspect roadmap intro and order section"}`
+
+  ```
+# La roadmap de [Drave](../theorie/glossaire/entrees/drave.md) — un seul plan, quatre chantiers
+
+> **Un seul document de plan.** Le **moteur** (A), l'**intelligence** (B), le **natif** (N) et le **lecteur** (R).
+> L'ordre se décide par la **valeur** et les **dépendances**, jamais par une date. Les chiffres, les séries et les
+> contrôles vivent dans [`reports/`](../../reports/) ; ici : l'[état](../theorie/glossaire/entrees/etat.md), la prochaine action, et ce qui bloque.
+>
+> **Détail et histoire** : l'ancien plan [A/B](../theorie/glossaire/entrees/a-b.md) est archivé dans
+> [`roadmap-detail-2026-10-29.md`](../archive/roadmap-detail-2026-10-29.md), le détail N dans
+> [`roadmap-native-2026-10-29.md`](../archive/roadmap-native-2026-10-29.md). Les **fiches de fonctionnalité** sont
+> dans [`backlog/index.md`](backlog/index.md) ; le **graphe des dépendances** est dans
+> [`backlog/dependances.md`](backlog/dependances.md). La **page vivante** est [`en-cours.md`](en-cours.md).
+
+## Comment lire cette roadmap
+
+- **Les états** : ✅ mesuré et écrit · 🔬 en cours · ⏳ à faire · 🧱 bloqué par une infra absente.
+- **Le carpe diem** : un chantier est **[fait](../theorie/glossaire/entrees/fait-mesure-pro
+… [856 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '45,80p' docs/pilotage/roadmap.md", "description": "Read current order section"}`
+
+  ```
+## L'ordre du jour (carpe diem)
+
+L'ordre est **la valeur / le coût**, pas la date. La dernière mise à jour est le **2026-11-16**.
+
+1. **R0 — le lecteur v0** : **R0.1, R0.2 et R0.3 sont mesurés** (51 pages ; récupération **1,000** à
+   30 % sur 5 types et **249 questions**) ; **R0.4** ([tête](../theorie/glossaire/entrees/tete.md) de survol) et **R0.5** ([routeur](../theorie/glossaire/entrees/routeur.md)) sont
+   **closes en négatif** — 0,540 contre BM25 0,720 sur le corpus gelé, et un signal qui prédit
+   ([AUC](../theorie/glossaire/entrees/auc.md) 0,839) sans règle qui transfère.
+   **R4.1 — le bloc tableaux** est **mesurée** (996 cellules, **802** exactes, texte plat **0/3**),
+   **R4.2 — le bloc code** aussi (294 fichiers, 24/24 extraits, texte seul **0/3**) et **R4.3 —
+   le bloc maths** (32 formules, 10/10 dérivées, surface **0/3**) ; **R4.4 est mesurée** sur
+   **100 scans simulés** : la photo passe de **55,9 %** à **6,7 %** de [WER](../theorie/glossaire/entrees/wer.md) (test **5,7 %**) et la
+   **préservation** du lecteur atteint **90–97 %** sur **4 familles sur 5** (propre **96,7 %** ;
+   fax **56,7 %**, la limite d'information) ; les **colonnes** tombent de **89,4 %** à **0
+… [2377 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/pilotage/roadmap.md')\nt=p.read_text()\nstart=t.index('## L\\'ordre du jour (carpe diem)')\nend=t.index('## Le Gantt indicatif')\nnew = \"\"\"## L'ordre du jour (25/11)\n\nL'ordre est **la valeur / le coût**, pas la date. L'**éta … [1160 caractères tronqués]`
+
+  ```
+words now 5802
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/pilotage/roadmap.md')\nt=p.read_text()\nsubs=[\n(\"# La roadmap de [Drave](../theorie/glossaire/entrees/drave.md) — un seul plan, quatre chantiers\",\n \"# La roadmap de [Drave](../theorie/glossaire/entrees/drave.md) — un seul pl … [1504 caractères tronqués]`
+
+  ```
+ok
+    5493    380   T1   9000  docs/pilotage/roadmap.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction des compteurs périmés dans la méthode et la théorie
+
+- **bash** `{"command": "ls docs/theorie/synthese/schemas/*.svg | wc -l; echo \"--- chantiers/plan-travail stale? ---\"; grep -n \"portes\\|84\\|86\\|session\" docs/pilotage/chantiers.md | head -15; echo \"---\"; grep -n \"portes\\|84\\|86\\|session\" docs/pilotage/plan-travail.md | head -15", "description": "C … [54 caractères tronqués]`
+
+  ```
+14
+--- chantiers/plan-travail stale? ---
+10:> **Date** : 2026-11-02. **Méthode** : relecture des messages humains des sessions des 48 h
+11:> (`0b69f616`, `22e518ee`, `0b0a6a0d`, `fe3c05f0`, `e181ce02`, les sessions de QA visuelle),
+12:> des plans et rapports de session, et des documents de vision, roadmap, programme R et backlog.
+24:| 30/10 21 h 47 | « tu es la seule session active. termine les chantiers en cours » | clôture de R0.4, R0.5, R13 ; consolidation de l'état |
+25:| 31/10 11 h 14 | « commence par compléter proprement les autres sessions avant d'entreprendre quelque chose du backlog » | archives, plans, journal, état ; la session unique devient la règle de départ |
+31:| 31/10 22 h 38 | « en-cours.md doit contenir pour chaque session tout ton plan, ambition et stratégie et objectif final » | le **contrat de synergie** entre sessions |
+47:le carburant ; la mesure (fiches, portes) est la règle.
+78:**B13** ont une fiche de session et des rapports ; **L** et **D** sont les deux chantiers que les
+84:| **B — l'intelligence** | le sens, la logique, les jeux, les maîtres : que sait faire le système ? | ✅ B1–B12 ; B10.3 bloqué (encodeur) ; **B13** state store v0 + DRVF + **bloc ling
+… [8350 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,60p' docs/theorie/synthese/schemas/portes.svg", "description": "Inspect portes SVG"}`
+
+  ```
+<svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" font-family="DejaVu Sans, Arial, sans-serif">
+  <title>Les portes</title>
+  <desc>Une porte, les codes 0 et 1-9, le registre ; 49 portes, 47 vertes, 2 structurelles.</desc>
+  <defs>
+    <marker id="f" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#334155"/></marker>
+    <marker id="fr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#b91c1c"/></marker>
+    <marker id="fv" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#15803d"/></marker>
+  </defs>
+  <rect width="900" height="460" fill="#f8fafc"/>
+  <text x="450" y="34" text-anchor="middle" font-size="21" font-weight="bold" fill="#0f172a">Les portes : la seule façon de croire un chiffre</text>
+  <text x="450" y="58" text-anchor="middle" font-size="13" fill="#475569">49 vérifications, chacune capable d&#8217;échouer — et un registre qui garde les codes de sortie.</text>
+  <rect x="50" y="110" width="190" height="110" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+  <text x="145.0" y="136" text-
+… [2252 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\nedits = {\n'docs/methode/rangement.md': [\n(\"5. **compteurs** : la page d'état est la **source unique** — **49 portes, 8 chapitres, 215 fichiers / 282 JSON,\\n   55 documents** — et la revue les compare au disque (fichiers de `reports/`, `do … [2109 caractères tronqués]`
+
+  ```
+ok docs/methode/rangement.md
+ok docs/methode/organisation-du-depot.md
+ok docs/methode/ressources.md
+ok docs/methode/illustrations.md
+ok docs/theorie/carte.md
+ok docs/theorie/synthese/03-les-modes-et-les-portes.md
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/methode/portes.md'); t=p.read_text()\nold=\"\"\"Elle lance **toutes** les `tools/porte-*.sh`, séquentiellement, **sans s'arrêter à la première rouge** (on veut le\n[tableau](../theorie/glossaire/entrees/tableau.md), pas la premiè … [2260 caractères tronqués]`
+
+  ```
+ok
+  ❌ 1 violation(s) :
+  ```
+
+- **bash** `{"command": "python3 tools/taille_documents.py 2>&1 | tail -8", "description": "Show remaining budget violation"}`
+
+  ```
+1818    147   T1   2000  docs/theorie/synthese/07-modeles-alternatifs-entree-sortie.md
+  T0 max : 3993 mots (budget 4 000)
+
+  avertissements :
+     · 71 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ❌ 1 violation(s) :
+     · docs/methode/ressources.md : 1213 mots > budget 1200 (T0)
+  ```
+
+- **bash** `{"command": "sed -n '38,48p' docs/methode/ressources.md", "description": "Read resources passage to trim"}`
+
+  ```
+- **NVLink** : `nvidia-smi topo -m` donne **NV1**, `nvidia-smi nvlink --status` **25,781 GB/s** ; NCCL
+  **2.28.9**. Le protocole sémantique utilise deux rangs explicites (torchrun/elastic n'a pas démarré ici),
+  `all_gather` des `z` et `all_reduce` des gradients par NVLink ; 31,97 M (étage A) / 64,39 M (étage B,
+  deux bases), 65–78 % de GPU, seq 256, lot 8/rang, un fil CPU par rang.
+- **Portes** : une porte `drave` consomme ~**8,8 cœurs** ; la passe complète (**94 portes**) dure **plusieurs
+  heures** — **≈5 h** à 93 portes le 25/11 ; les portes de temps se lancent seules.
+  Pendant une porte CPU, les deux GPU sont **libres** : on peut y lancer **deux entraînements**, pas
+  plus, et garder le reste des cœurs pour la porte.
+- **Règle** : les portes d'abord ; ensuite deux entraînements GPU en parallèle, données et docs sur
+  les cœurs physiques restants. Ne pas lancer quatre gros travaux CPU « pour aller plus vite » : le
+  SMT et les verrous de `/tmp` se disputent.
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/methode/ressources.md'); t=p.read_text()\nold=\"\"\"- **Portes** : une porte `drave` consomme ~**8,8 cœurs** ; la passe complète (**94 portes**) dure **plusieurs\n  heures** — **≈5 h** à 93 portes le 25/11 ; les portes de temps s … [661 caractères tronqués]`
+
+  ```
+· 71 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ❌ 1 violation(s) :
+     · docs/methode/ressources.md : 1204 mots > budget 1200 (T0)
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/methode/ressources.md'); t=p.read_text()\nsubs=[\n(\"la passe complète (**94 portes**) dure **plusieurs\\n  heures** (≈5 h le 25/11) ;\",\"la passe complète (**94 portes**) dure **plusieurs\\n  heures** (≈5 h) ;\"),\n(\"Ne pas la … [400 caractères tronqués]`
+
+  ```
+avertissements :
+     · 71 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour du schéma des portes et de l'index d'archive
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/theorie/synthese/schemas/portes.svg'); t=p.read_text()\nsubs=[\n(\"<desc>Une porte, les codes 0 et 1-9, le registre ; 49 portes, 47 vertes, 2 structurelles.</desc>\",\n \"<desc>Une porte, les codes 0 et 1-9, le registre ; chaque  … [1647 caractères tronqués]`
+
+  ```
+svg ok
+archive ok
+  schémas · 474 document(s) · 69 SVG · 2 source(s)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  ```
+
+### 🤖 Assistant
+
+⏵ Marquage « daté » des deux documents de pilotage périmés (02/11) et mise à jour de leur route
+
+- **bash** `{"command": "sed -n '1,22p' docs/pilotage/chantiers.md; echo \"==== plan-travail ====\"; sed -n '1,22p' docs/pilotage/plan-travail.md", "description": "Read headers of dated pilotage docs"}`
+
+  ```
+# Les chantiers — la vision à jour et leurs relations
+
+> **Ce que ce document est.** La **vue d'ensemble des chantiers** : ce que les demandes des
+> 48 dernières heures ont déplacé, l'inventaire élargi (A, B, N, R, **S**, **L**, **D**, B13),
+> leurs **relations** (ce que chacun attend et ce qu'il fournit) et les **tensions** à trancher.
+> Il ne remplace ni la [roadmap](roadmap.md) (l'ordre et les états), ni l'[en-cours](en-cours.md)
+> (l'état courant), ni le [backlog](backlog/index.md) (les contrats par fonctionnalité) : il dit
+> **comment les morceaux tiennent ensemble**.
+>
+> **Date** : 2026-11-02. **Méthode** : relecture des messages humains des sessions des 48 h
+> (`0b69f616`, `22e518ee`, `0b0a6a0d`, `fe3c05f0`, `e181ce02`, les sessions de QA visuelle),
+> des plans et rapports de session, et des documents de vision, roadmap, programme R et backlog.
+>
+> **Chargement** : ce document (une fois), puis la roadmap pour l'ordre. Ne pas charger le
+> backlog entier.
+
+## 1. Ce que les 48 heures ont demandé
+
+Les demandes humaines, dans l'ordre, et ce qu'elles ont déplacé. Les citations sont les mots du
+mandat, pas une reformulation.
+
+| quand | demande | ce qu'elle a déplacé |
+==== plan-tra
+… [1224 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/pilotage/chantiers.md'); t=p.read_text()\nold=\"\"\"> **Date** : 2026-11-02. **Méthode** : relecture des messages humains des sessions des 48 h\n> (`0b69f616`, `22e518ee`, `0b0a6a0d`, `fe3c05f0`, `e181ce02`, les sessions de QA vi … [2910 caractères tronqués]`
+
+  ```
+headers ok
+tool ok
+
+  avertissements :
+     · 71 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/README.md'); t=p.read_text()\nsubs=[\n(\"| [`pilotage/chantiers.md`](pilotage/chantiers.md) | les relations entre chantiers, la capacité |\",\n \"| [`pilotage/chantiers.md`](pilotage/chantiers.md) | relations, tensions, capacité  … [3143 caractères tronqués]`
+
+  ```
+ok
+    3498    335   T1   3500  README.md
+    2799    239   T1   2800  reports/README.md
+  revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Balayage final des chiffres périmés dans tout `docs/`
+
+- **bash** `{"command": "grep -rnE \"\\b(49|81|82|83|84|85|86|90|91|93) portes\\b|\\b(215|583|1 992|5 321) (fichiers|liens)|282 JSON|316 fiches|1 h 34|1 h 48\" docs --include=*.md --include=*.svg | grep -v \"docs/archive/\" | head -40", "description": "Find remaining stale counters"}`
+
+  ```
+docs/methode/portes.md:13:**plusieurs heures** sur Hauru (**94 portes** ; ≈5 h à 93 portes le 25/11 ; certaines entraînent de petits modèles,
+docs/pilotage/manques.md:95:  `tools/toutes-les-portes.sh`, **49 portes (47 vertes, 2 structurelles), 1 h 34** (passe du
+docs/pilotage/utilisation.md:129:bash tools/toutes-les-portes.sh     # la passe complète, ~1 h 34, écrit son REGISTRE
+docs/pilotage/chantiers.md:139:| **les portes** | 81 portes, dont la porte OCR-scans et la porte état | tous les commits |
+docs/pilotage/plan-travail.md:328:  elle ferait passer le compte de 81 à 82 portes, et les compteurs de l'état suivraient.
+docs/pilotage/semaine-autonome.md:240:| portes / tag | 84 portes | **84, 81 vertes, 3 rouges tolérées** ; **tag absent** | [références](references-non-regression.md) |
+docs/pilotage/en-cours.md:3:**Mis à jour : 2026-11-25, 7 h 10 HNE (nuit close ; passe 93 portes, 90/3)**
+docs/pilotage/references-non-regression.md:60:Les passes du **24/11** (93 portes, 90/3, avant `coalescence`), du **23/11** (93, 87/5 après réparation de
+docs/pilotage/references-non-regression.md:61:`tableaux` et `ressources`) et celles du **18 au 21/11** (90–91 portes, deux structurelles) sont décr
+… [112 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -rn \"49 portes\\|83 portes\\|82 portes\\|81 portes\\|316 fiches\\|1 h 34\" docs --include=*.md --include=*.svg | grep -v archive | wc -l", "description": "Count remaining stale mentions"}`
+
+  ```
+8
+  ```
+
+- **bash** `{"command": "grep -rnE \"[0-9]{2,3} portes\" docs --include=*.md --include=*.svg | grep -v archive | grep -v \"docs/methode/portes.md\\|references-non-regression\\|en-cours\" | head -30; echo \"--- semaine-autonome header ---\"; sed -n '1,15p' docs/pilotage/semaine-autonome.md; echo \"--- synthese 0 … [140 caractères tronqués]`
+
+  ```
+docs/schemas/chantiers-vision.svg:36:<text x="80" y="640" font-size="11" fill="#37474f">• les portes — 80 portes, dont la porte OCR-scans et la porte état.</text>
+docs/methode/ressources.md:42:- **Portes** : une porte `drave` consomme ~**8,8 cœurs** ; la passe complète (**94 portes**) dure **plusieurs
+docs/pilotage/manques.md:95:  `tools/toutes-les-portes.sh`, **49 portes (47 vertes, 2 structurelles), 1 h 34** (passe du
+docs/pilotage/manques.md:99:  était ici affirmait « les 23 portes sont vertes » alors que la suite n'avait **jamais tourné
+docs/pilotage/backlog/N3-operations-natives.md:58:N3.4c (condition placement) et N3.6 (service : pont/placement/seuil) sont **faits**. **Vérifié le 04/11** : 17 portes de brique vertes (92 s, 0 rouge), chaîne
+docs/pilotage/backlog/N3-operations-natives.md:93:3. ✅ une porte par brique (temps, perte, rejeu) — **17 portes vertes** le 04/11 11 h 32 ;
+docs/pilotage/backlog/N3-operations-natives.md:97:   Rust ↔ numpy **2,980e-07** sur trois profils, `court` **0,694×** le temps — **22 portes**
+docs/pilotage/chantiers.md:93:| **B13 — le moteur de pensée** | penser est-il une recherche tracée sur des états pluriels ? | ✅ state store v0 + AC-3/alpha-bêta 
+… [6134 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"80 portes\\|portes\" tools/carte_chantiers.py | head -20; echo \"--- schemas README ---\"; grep -n \"chantiers-vision\" docs/schemas/README.md | head", "description": "Find gate count in schema generator"}`
+
+  ```
+118:            'les portes — 80 portes, dont la porte OCR-scans et la porte état.']):
+--- schemas README ---
+  ```
+
+- **bash** `{"command": "grep -rn \"80 portes\\|81 portes\\|49 portes\\|84 portes\\|93 portes\\|90/3\" docs/schemas docs/theorie docs/methode docs/implantation --include=*.md --include=*.svg | head -20", "description": "Find other gate count mentions in theory/schemas"}`
+
+  ```
+docs/schemas/chantiers-vision.svg:36:<text x="80" y="640" font-size="11" fill="#37474f">• les portes — 80 portes, dont la porte OCR-scans et la porte état.</text>
+docs/methode/portes.md:13:**plusieurs heures** sur Hauru (**94 portes** ; ≈5 h à 93 portes le 25/11 ; certaines entraînent de petits modèles,
+  ```
+
+- **bash** `{"command": "sed -n '100,135p' tools/carte_chantiers.py; echo \"--- usage ---\"; grep -n \"def main\\|write_text\\|__main__\\|chantiers-vision\" tools/carte_chantiers.py | head", "description": "Inspect schema generator context"}`
+
+  ```
+f'<text x="30" y="40" font-size="20" font-weight="bold" fill="#263238">'
+              f'Les huit chantiers et leurs relations</text>',
+              f'<text x="30" y="64" font-size="12" fill="#546e7a">'
+              f'vue d\u2019ensemble au 2026-11-01 \u00b7 le d\u00e9tail des ar\u00eates '
+              f'A/B/N/R est dans docs/pilotage/backlog/dependances.md</text>']
+    for c in CHANTIERS.values():
+        pieces.append(boite(c))
+    for src, dst, chemin, lib, lx, ly, point in CHEMINS:
+        pieces.append(fleche(src, dst, chemin, lib, lx, ly, point))
+    # légende et ressources
+    pieces.append('<rect x="60" y="520" width="520" height="150" rx="8" fill="#fafafa" '
+                  'stroke="#cfd8dc"/>')
+    pieces.append('<text x="80" y="548" font-size="14" font-weight="bold" fill="#263238">'
+                  'Ressources partagées</text>')
+    for j, ligne in enumerate([
+            'R03 — le banc de lecture : tout le programme R se mesure par lui.',
+            'les corpus D — 10 langues, 21,6 M articles, splits, 0 fuite exacte.',
+            'le state store — State, Proposal, Score, Decision, Trace (B13, S, L).',
+            'les portes — 80 portes, dont la porte OCR-scan
+… [1352 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,40p' tools/carte_chantiers.py", "description": "Read schema generator header"}`
+
+  ```
+#!/usr/bin/env python3
+"""carte_chantiers.py — la carte des chantiers et de leurs relations (SVG).
+
+POURQUOI CETTE CARTE. La carte de décision (`carte_decisions.py`) lit le backlog A/B/N/R et
+répond à « par quoi commencer ». Elle ne montre pas les deux chantiers que les demandes des
+48 h ont fait sortir de l'implicite — **L** (le bloc langue, heuristique + neuronal) et **D**
+(les données, 10 corpus) — ni **S** (les structures/interprétations) et **B13** (la pensée).
+Cette carte-là montre les **huit chantiers et leurs relations** : ce que chacun alimente, ce
+qu'il attend, et où sont les ressources partagées.
+
+Usage : python3 tools/carte_chantiers.py --svg docs/schemas/chantiers-vision.svg
+"""
+from __future__ import annotations
+
+import argparse
+import pathlib
+import sys
+
+POLICE = "Verdana, DejaVu Sans, sans-serif"
+LARGEUR, HAUTEUR = 1260, 720
+# (x, y, largeur, hauteur, couleur, fond)
+CHANTIERS = {
+    "D": dict(case=(60, 96), taille=(200, 86), couleur="#37474f", fond="#eceff1",
+              titre="D — les données", sous="10 corpus · 38,8 Go"),
+    "L": dict(case=(340, 96), taille=(200, 86), couleur="#6d4c41", fond="#efebe9",
+              titre="L — le bloc langue", sous="surface · 
+… [1008 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('tools/carte_chantiers.py'); t=p.read_text()\nsubs=[\n('titre=\"D — les données\", sous=\"10 corpus · 38,8 Go\"','titre=\"D — les données\", sous=\"10 corpus · texte intégral\"'),\n(\"f'vue d\\\\u2019ensemble au 2026-11-01 \\\\u00b7 le … [586 caractères tronqués]`
+
+  ```
+generator ok
+→ docs/schemas/chantiers-vision.svg
+  schémas · 474 document(s) · 69 SVG · 2 source(s)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  ```
+
+### 🤖 Assistant
+
+⏵ Alignement de l'état courant et de la synthèse sur la passe réelle 94/91/3
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\n# synthese\np=Path('docs/theorie/synthese/03-les-modes-et-les-portes.md'); t=p.read_text()\nold=\"Une **porte** est un script qui vérifie une affirmation et **sort en erreur** si elle est fausse. Il y en a\\n**49**, et une passe complète dure … [1260 caractères tronqués]`
+
+  ```
+ok
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/pilotage/semaine-autonome.md'); t=p.read_text()\nold=\"> *À relire chaque matin du chantier.*\"\nnew=\"\"\"> *À relire chaque matin du chantier.*\n>\n> **Document daté — dernière vérification : 2026-11-14. Résumé —** le plan et l … [1192 caractères tronqués]`
+
+  ```
+ok
+  avertissements :
+     · 71 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des ancres de la roadmap utilisées par le backlog
+
+- **bash** `{"command": "grep -n \"^## \\|^### \" docs/pilotage/roadmap.md; echo \"--- anchors used ---\"; grep -rhoE \"roadmap\\.md#[a-z0-9-]+\" docs | sort -u", "description": "Compare roadmap headings and anchors"}`
+
+  ```
+14:## Comment lire cette roadmap
+26:## En un coup d'œil
+46:## L'ordre du jour (25/11)
+64:## Le Gantt indicatif
+117:## Programme A — Le moteur (la drave, les flux)
+138:## Programme B — L'intelligence (les deux étages)
+166:## Programme N — Le natif (DRVM, `drave-n0`, distillation)
+198:## Programme R
+210:### Les six phases
+221:### R0 — le lecteur v0 (système, sans entraînement)
+242:### R1 — la fenêtre native
+256:### R2 — la mémoire
+266:### R3 — la restitution
+276:### R4 — les blocs structurels
+288:### R5 — la lecture croisée et le multilingue
+295:### Ce que R ne fait pas
+312:## Ce que les deux entropies changent (22-23/11)
+330:## La file « jamais en attente »
+343:## Ce qui est bloqué, et par quoi
+355:## Les questions ouvertes
+367:## Le détail et l'histoire
+--- anchors used ---
+roadmap.md#le-gantt-indicatif
+roadmap.md#programme-a--le-moteur-la-drave-les-flux
+roadmap.md#programme-b--lintelligence-les-deux-étages
+roadmap.md#programme-n--le-natif-drvm-drave-n0-distillation
+roadmap.md#programme-r--le-lecteur-la-nouvelle-cible
+roadmap.md#r0--le-lecteur-v0-système-sans-entraînement
+roadmap.md#r1--la-fenêtre-native
+roadmap.md#r2--la-mémoire
+roadmap.md#r3--la-restitution
+roadmap.md#r4--les-blo
+… [66 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls tools/porte-*.sh | grep -E \"tableau|registre|vision|document|etat|sessions|ressources|schemas|indice|melange\"", "description": "List doc-related gates"}`
+
+  ```
+tools/porte-bloc-tableaux.sh
+tools/porte-document.sh
+tools/porte-etat.sh
+tools/porte-indice.sh
+tools/porte-melange.sh
+tools/porte-registre.sh
+tools/porte-ressources.sh
+tools/porte-sessions.sh
+tools/porte-tableaux.sh
+tools/porte-vision.sh
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de l'ancre `#programme-r` et lancement des portes documentaires
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/pilotage/roadmap.md'); t=p.read_text()\nold=\"\"\"## Programme R\n\n**Charte : [le programme R](programme-r.md)** — les six phases, ce qui tient, ce qui ne tient pas, les trois lois. — Le lecteur (la nouvelle cible)\"\"\"\nnew=\" … [461 caractères tronqués]`
+
+  ```
+ok
+[still running after 600000ms; moved to background job bash-85]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle de toutes les ancres internes du dépôt (liens `fichier.md#ancre`)
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport re, pathlib, unicodedata\nroot=pathlib.Path('.').resolve()\nfiles=[p for p in root.rglob('*.md') if '.git' not in p.parts]\ndef slug(h):\n    h=re.sub(r'<[^>]+>','',h)\n    h=h.strip().lower()\n    out=[]\n    for ch in h:\n        if ch.isalnum() or ch in '-_' … [921 caractères tronqués]`
+
+  ```
+539 broken anchor(s)
+  ('reports/rapport-a2.6-branchement.md', 'rapport-a2.6-bande-experts.md#la-règle-sait-chiffrer-les-experts-18-11-après-la-mesure', 'la-règle-sait-chiffrer-les-experts-18-11-après-la-mesure')
+  ('reports/rapport-a2.6-branchement.md', '../docs/pilotage/backlog/A2.6-ordonnanceur.md#le-branchement-mode-demploi-relevé-le-19-11', 'le-branchement-mode-demploi-relevé-le-19-11')
+  ('reports/rapport-r0.7-decision.md', '../docs/pilotage/roadmap.md#programme-r--le-lecteur', 'programme-r--le-lecteur')
+  ('docs/theorie/parcours.md', '../README.md#la-carte-de-la-documentation', 'la-carte-de-la-documentation')
+  ('docs/pilotage/backlog/R32-citations-provenance.md', '../../theorie/lecture-rapide.md#55-la-restitution-et-le-banc-l5-l6', '55-la-restitution-et-le-banc-l5-l6')
+  ('docs/pilotage/backlog/R31-restitution-sft.md', '../../theorie/lecture-rapide.md#55-la-restitution-et-le-banc-l5-l6', '55-la-restitution-et-le-banc-l5-l6')
+  ('journal/2026-10-09/README.md', '../README.md#sessions', 'sessions')
+  ('journal/2026-10-10/README.md', '../README.md#sessions', 'sessions')
+  ('journal/2026-10-11/README.md', '../README.md#sessions', 'sessions')
+  ('journal/2026-10-12/README.md', '.
+… [2194 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-85 (bash: python3 - <<'EOF'
+from pathlib import Path
+p=Path('docs/pilotage/roadmap.md'); t=p.read_text()
+old="""## Programme R
+
+**Charte : [le programme R](programme-r.md)** — les six phases, ce qui tient, ce qui ne tient pas, les trois lois. — Le lecteur (la nouvelle cible)"""
+new="""## Programme R — Le lecteur (la nouvelle cible)
+
+**Charte : [le programme R](programme-r.md)** — les six phases, ce qui tient, ce qui ne tient pas, les trois lois."""
+assert old in t
+p.write_text(t.replace(old,new,1))
+print("ok")
+EOF
+PORTES="tableaux registre vision document" DELAI=900 JOURNAUX=work/portes/docs-audit-1125 bash tools/toutes-les-portes.sh 2>&1 | tail -20) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Lecture du résultat des portes documentaires lancées en arrière-plan
+
+- **job_output** `{"job_id": "bash-85"}`
+
+  ```
+=== PASSE COMPLÈTE DES PORTES (5 portes, borne 900 s) ===
+    journaux : work/portes/docs-audit-1125
+  porte-bloc-tableaux    ✅                           1 s  ✅ porte bloc tableaux verte
+  porte-document         ✅                           6 s  ✅ porte document verte
+  porte-registre         ✅                          16 s    ✅ région absente : refusée en la nommant (code 2), rien n'est calculé
+  porte-tableaux         ✅                           1 s    ✅ la page vivante date du dernier commit (2026-11-25)
+  porte-vision           ✅                         580 s    ✅ porte tenue (refus dit · embedding NON comparé · formes · couches isolées NON vérifiées · pr
+--- 5 vertes, 0 rouges ---
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : work/portes/docs-audit-1125
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Raffinement du contrôle d'ancres et focus sur `docs/`
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport re, pathlib\nroot=pathlib.Path('.').resolve()\nfiles=[p for p in root.rglob('*.md') if '.git' not in p.parts]\ndef slug(h):\n    h=re.sub(r'<[^>]+>','',h)\n    h=re.sub(r'\\[([^\\]]*)\\]\\([^)]*\\)',r'\\1',h)\n    h=h.replace('`','')\n    h=h.strip().lower()\n  … [1003 caractères tronqués]`
+
+  ```
+538 broken
+6 journal/sessions/bc3c0b97-cae0-4773-921d-ef27c8285461/digest.md -> ../README.md#sessions
+6 journal/sessions/e181ce02-cd50-488a-a6be-e84b79d40dcc/digest.md -> ../README.md#sessions
+6 journal/sessions/1e7ef596-93e6-45f1-b7f2-2940044b6e3a/digest.md -> ../README.md#sessions
+5 journal/sessions/0b69f616-5c75-4c34-b97a-ae05564812af/digest.md -> ../README.md#sessions
+5 journal/sessions/22e518ee-81b8-4081-ae1b-f0d7a777a1d7/digest.md -> ../README.md#sessions
+4 journal/sessions/71d57f53-8b41-4220-84dd-7bb9eedc88d9/digest.md -> ../README.md#sessions
+4 journal/sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/digest.md -> #content
+3 journal/2026-11-03/README.md -> ../README.md#sessions
+3 journal/sessions/bc3c0b97-cae0-4773-921d-ef27c8285461/digest.md -> ../../README.md#sessions
+3 journal/sessions/fe3c05f0-834b-44f2-8739-501865d652c1/digest.md -> ../README.md#sessions
+2 journal/2026-10-13/README.md -> ../README.md#sessions
+2 journal/2026-10-14/README.md -> ../README.md#sessions
+2 journal/2026-10-15/README.md -> ../README.md#sessions
+2 journal/2026-10-16/README.md -> ../README.md#sessions
+2 journal/2026-10-17/README.md -> ../README.md#sessions
+2 journal/2026-10-18/README.md -> ../README.
+… [894 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport re, pathlib\nroot=pathlib.Path('.').resolve()\nfiles=[p for p in root.rglob('*.md') if '.git' not in p.parts]\ndef slug(h):\n    h=re.sub(r'<[^>]+>','',h)\n    h=re.sub(r'\\[([^\\]]*)\\]\\([^)]*\\)',r'\\1',h)\n    h=h.replace('`','').strip().lower()\n    out=[] … [1057 caractères tronqués]`
+
+  ```
+3 broken docs anchors
+docs/theorie/parcours.md -> ../README.md#la-carte-de-la-documentation
+docs/pilotage/backlog/R32-citations-provenance.md -> ../../theorie/lecture-rapide.md#55-la-restitution-et-le-banc-l5-l6
+docs/pilotage/backlog/R31-restitution-sft.md -> ../../theorie/lecture-rapide.md#55-la-restitution-et-le-banc-l5-l6
+  ```
+
+- **bash** `{"command": "grep -n \"^#.*carte\\|^#.*Carte\" README.md; echo \"---\"; grep -n \"restitution\\|banc\" docs/theorie/lecture-rapide.md | head -20; echo \"--- links ---\"; grep -n \"la-carte-de-la-documentation\\|55-la-restitution\" docs/theorie/parcours.md docs/pilotage/backlog/R3*.md", "description" … [35 caractères tronqués]`
+
+  ```
+---
+17:   hiérarchique, une mémoire de travail, une restitution — et un [banc](../theorie/glossaire/entrees/banc.md) qui mesure la compréhension **par [unité](../theorie/glossaire/entrees/unite.md) de
+34:- **la restitution** : répondre, résumer, extraire, citer — sinon « lire » n'est pas prouvé.
+49:| **L5 — restitution** | réponse, résumé, extraction, citation | ❌ absent |
+50:| **L6 — banc** | courbe vitesse-compréhension par type | ❌ absent |
+52:**Drave est à L1. La lecture rapide humaine est un pilotage L2–L4, prouvé par un banc L5–L6.** C'est pourquoi
+90:| 10 | **Lecture active** (SQ3R, annoter, résumer) | question, restitution, auto-test | ❌ pas de SFT | boucle de restitution |
+150:### 5.5 La restitution et le banc (L5–L6)
+156:- **Bloc minimal** : un banc par type de document (prose, technique, tableau, code, juridique, presse), 20–50
+180:## 7. Le banc qui manque (et qui peut démarrer sans entraîner)
+201:attendre N5. Sinon, le blocage est bien dans le modèle (contexte, mémoire), et le banc le dit.
+227:- **confondre PPL et lecture** : la PPL mesure la fluidité ; le miroir exige la restitution.
+233:- **R0 — le lecteur v0** : graphe de document, contrôleur classique, banc. **Sans 
+… [788 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"^#\" README.md | head -30", "description": "List root README headings"}`
+
+  ```
+1:# Drave
+17:## Essayez — le premier produit
+43:## Ce que c'est, en clair
+65:## L'origine
+79:## Le cœur : des listes, pas des matrices
+100:## Les cinq axes de la vision
+102:### Axe 1 — Observer et régler le modèle, neurone par neurone
+110:### Axe 2 — Répartir sur les composants d'une machine
+124:### Axe 3 — Répartir sur plusieurs machines
+135:### Axe 4 — Rejouer, comparer, ne pas régresser
+143:### Axe 5 — Formats, matériels, énergie
+154:## L'intelligence : deux étages, par-dessus les flux
+169:## L'architecture — une image, trois niveaux
+200:## Ce qu'on a trouvé récemment (20/11)
+216:## Ce qu'on a trouvé (expliqué sans jargon)
+247:## Comment on le sait (et pourquoi on peut nous croire)
+263:## Ce que contient le dépôt
+288:## Par où commencer
+308:## Ce qui est fait, et ce qui reste ouvert
+  ```
+
+- **bash** `{"command": "git show HEAD:docs/README.md | grep -n \"^#\\|carte de la documentation\"; echo \"--- current ---\"; grep -n \"^#\" docs/README.md", "description": "Check original docs README headings"}`
+
+  ```
+1:# La documentation de [Drave](theorie/glossaire/entrees/drave.md) — quatre familles
+9:## En trois portes
+17:## Méthode — comment on travaille
+39:## Pilotage — planification, état, suivi
+55:## Théorie — ce qui reste vrai
+78:## Implantation — comment c'est construit
+95:## Produit — ce qui s'utilise aujourd'hui
+105:## Transversal et archive
+112:## La règle de rangement
+--- current ---
+1:# La documentation de Drave — la carte
+10:## Méthode — comment on travaille
+31:## Pilotage — planification, état, suivi
+48:## Théorie — ce qui reste vrai
+71:## Implantation — comment c'est construit
+90:## Produit — ce qui s'utilise aujourd'hui
+100:## Transversal et archive
+107:## La règle de rangement
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/theorie/parcours.md'); t=p.read_text()\nold=\"[le document de sa tâche](../README.md#la-carte-de-la-documentation)\"\nnew=\"[le document de sa tâche](../README.md)\"\nassert old in t\np.write_text(t.replace(old,new,1))\nfor f in  … [355 caractères tronqués]`
+
+  ```
+ok
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture des tables Programme A et « ce qui est bloqué » pour lever les contradictions restantes
+
+- **bash** `{"command": "sed -n '117,138p' docs/pilotage/roadmap.md; echo \"=== blocked ===\"; sed -n '343,356p' docs/pilotage/roadmap.md; echo \"=== file ===\"; sed -n '330,342p' docs/pilotage/roadmap.md", "description": "Read programme A, blocked, and queue sections"}`
+
+  ```
+## Programme A — Le moteur (la drave, les flux)
+
+Le moteur est **mature** : les six axes de la vision ont leurs mesures. Les lignes restantes sont des **lignes
+ouvertes**, des **bloqués nommés** ou des **opt-in** à passer par défaut. Le détail chiffré et les fiches sont dans l'archive A/B.
+
+| # | chantier | état | prochaine action |
+|---|---|---|---|
+| **A1** | observer et régler : [trace](../theorie/glossaire/entrees/trace.md) v3, [diff par couche](../theorie/glossaire/entrees/diff-par-couche.md), profilage, décision par [couche](../theorie/glossaire/entrees/couche.md) | ✅ | aucune — la table est faite, la [quantification](../theorie/glossaire/entrees/quantification.md) testée |
+| **A2** | placer sur une machine : [KV](../theorie/glossaire/entrees/kv.md) paginé, [GPU](../theorie/glossaire/entrees/gpu-quadro-rtx-5000-miroir-vram-deport.md), [top-k](../theorie/glossaire/entrees/top-k.md), ordonnanceur | ✅ / ⚠️ | **partielle** — tête 4 bits refusée (+10 % PPL), experts bloqués par **A6.2** ; [`bilan`](../../reports/rapport-a26-bilan.md) |
+| **A3** | répartir : [protocole v5](../theorie/glossaire/entrees/protocole-v5.md), granularité, seuil, Colab | ✅ / 🧱 | **A3.2/A3.3 mesurées** ; **
+… [3873 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/pilotage/roadmap.md'); t=p.read_text()\nsubs=[\n(\"| **A2** | placer sur une machine : [KV](../theorie/glossaire/entrees/kv.md) paginé, [GPU](../theorie/glossaire/entrees/gpu-quadro-rtx-5000-miroir-vram-deport.md), [top-k](../the … [3897 caractères tronqués]`
+
+  ```
+ok
+    5405    377   T1   9000  docs/pilotage/roadmap.md
+  ```
+
+- **bash** `{"command": "sed -n '355,377p' docs/pilotage/roadmap.md", "description": "Read roadmap open questions"}`
+
+  ```
+coût sur trois types de documents ?
+- **R1** : quel schéma lit **1 000 octets** sans refaire les négatifs 130–256 ? **R1.1** (état de section)
+  puis **R1.2** (curriculum) tranchent ; la hiérarchie portée par N2 est écartée deux fois.
+- **R2** : un **gist** explicite bat-il le **closed-book** sur une question dont l'indice est loin ?
+- **N2** : le student peut-il descendre sous **2,5** de PPL — et **sur quel jeu** ? Sur le mélange
+  **N2.ac** il est à **3,49** en domaine et **6,03** en littérature : le levier est **200 k pas** sur
+  le 1 Go, pas le budget.
+- **B10.3** : un décodeur à attention croisée dépasse-t-il le plancher **39,6** de chrF ?
+
+## Le détail et l'histoire
+
+- **A/B — détail mesuré** : [`roadmap-detail-2026-10-29.md`](../archive/roadmap-detail-2026-10-29.md) (473 lignes,
+  archive).
+- **N — détail mesuré** : [`roadmap-native-2026-10-29.md`](../archive/roadmap-native-2026-10-29.md) (176 lignes,
+  archive).
+- **Les fiches** : [`reports/README.md`](../../reports/README.md) et [`reports/INDEX.md`](../../reports/INDEX.md).
+- **Le graphe des dépendances** : [`backlog/dependances.md`](backlog/dependances.md) — 43 arêtes dures,
+  3 plafonds, la [frontière](../theorie/glossai
+… [390 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/pilotage/roadmap.md'); t=p.read_text()\nold=\"\"\"- **N2** : le student peut-il descendre sous **2,5** de PPL — et **sur quel jeu** ? Sur le mélange\n  **N2.ac** il est à **3,49** en domaine et **6,03** en littérature : le levier … [429 caractères tronqués]`
+
+  ```
+ok
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe de contrôle documentaire complète après les corrections
+
+- **bash** `{"command": "python3 tools/taille_documents.py 2>&1 | tail -6; echo \"=== revue ===\"; python3 tools/revue_documentation.py 2>&1 | tail -3; echo \"=== tableaux ===\"; bash tools/porte-tableaux.sh 2>&1 | tail -3", "description": "Run budget, review, tables checks", "timeoutMs": 180000}`
+
+  ```
+T0 max : 3972 mots (budget 4 000)
+
+  avertissements :
+     · 71 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+=== revue ===
+  revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+=== tableaux ===
+  ✅ 2026 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 5420 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code)
+  ✅ la page vivante date du dernier commit (2026-11-25)
+  ```
+
+- **bash** `{"command": "python3 tools/verifier_schemas.py 2>&1 | tail -3; echo \"=== en-cours ===\"; python3 tools/verifie_en_cours.py 2>&1 | tail -3; echo \"=== journal ===\"; python3 tools/verifie_journal.py 2>&1 | tail -3", "description": "Run schema, state, journal checks", "timeoutMs": 120000}`
+
+  ```
+schémas · 474 document(s) · 69 SVG · 2 source(s)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+=== en-cours ===
+  en-cours · 1572 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+=== journal ===
+  journal · 57 jour(s) · 252 session(s) · 3164 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+### 🤖 Assistant
+
+⏵ Revue du diff complet avant la passe finale des portes
+
+- **bash** `{"command": "git status --short | grep -E \"docs/|tools/|README|AGENTS\" ; echo \"=== stat ===\"; git diff --stat -- docs tools | tail -20", "description": "Show changed docs and tools"}`
+
+  ```
+M docs/README.md
+ M docs/archive/README.md
+ M docs/methode/illustrations.md
+ M docs/methode/organisation-du-depot.md
+ M docs/methode/portes.md
+ M docs/methode/rangement.md
+ M docs/methode/ressources.md
+ M docs/pilotage/README.md
+ M docs/pilotage/backlog/R31-restitution-sft.md
+ M docs/pilotage/backlog/R32-citations-provenance.md
+ M docs/pilotage/chantiers.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/plan-travail.md
+ M docs/pilotage/references-non-regression.md
+ M docs/pilotage/roadmap.md
+ M docs/pilotage/semaine-autonome.md
+ M docs/schemas/chantiers-vision.svg
+ M docs/theorie/carte.md
+ M docs/theorie/parcours.md
+ M docs/theorie/synthese/03-les-modes-et-les-portes.md
+ M docs/theorie/synthese/schemas/portes.svg
+ M journal/README.md
+ M tools/carte_chantiers.py
+ M tools/taille_documents.py
+?? docs/archive/roadmap-chronique-2026-11-16.md
+=== stat ===
+ docs/methode/portes.md                             |  15 +-
+ docs/methode/rangement.md                          |   4 +-
+ docs/methode/ressources.md                         |  11 +-
+ docs/pilotage/README.md                            |  23 +-
+ docs/pilotage/backlog/R31-restitution-sft.md       |   2 +-
+ docs/pilotage/backlog/R32-citatio
+… [905 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,70p' docs/pilotage/roadmap.md", "description": "Read roadmap top after edits"}`
+
+  ```
+# La roadmap de [Drave](../theorie/glossaire/entrees/drave.md) — un seul plan, quatre programmes et trois lignes
+
+> **Un seul document de plan.** Le **moteur** (A), l'**intelligence** (B), le **natif** (N), le **lecteur** (R) — et les
+> lignes **S** (structures), **L** (bloc langue), **D** (données).
+> L'ordre se décide par la **valeur** et les **dépendances**, jamais par une date. Les chiffres, les séries et les
+> contrôles vivent dans [`reports/`](../../reports/) ; ici : l'[état](../theorie/glossaire/entrees/etat.md), la prochaine action, et ce qui bloque.
+>
+> **Détail et histoire** : l'ancien plan [A/B](../theorie/glossaire/entrees/a-b.md) est archivé dans
+> [`roadmap-detail-2026-10-29.md`](../archive/roadmap-detail-2026-10-29.md), le détail N dans
+> [`roadmap-native-2026-10-29.md`](../archive/roadmap-native-2026-10-29.md). Les **fiches de fonctionnalité** sont
+> dans [`backlog/index.md`](backlog/index.md) ; le **graphe des dépendances** est dans
+> [`backlog/dependances.md`](backlog/dependances.md). La **page vivante** est [`en-cours.md`](en-cours.md).
+
+## Comment lire cette roadmap
+
+- **Les états** : ✅ mesuré et écrit · 🔬 en cours · ⏳ à faire · 🧱 bloqué par une infra absente.
+-
+… [6595 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,30p' docs/archive/roadmap-chronique-2026-11-16.md; echo \"...\"; tail -8 docs/archive/roadmap-chronique-2026-11-16.md", "description": "Read archive chronicle head and tail"}`
+
+  ```
+# Chronique de la roadmap — 2026-11-14 au 2026-11-16
+
+> **Document daté — dernière vérification : 2026-11-25.** Chronique extraite de
+> [`roadmap.md`](../pilotage/roadmap.md) le 2026-11-25 : les résultats datés des journées J1.1–J14.2,
+> T4–T6, U1–U3 et V1–V3 (produit, Panini, portes, clôture du chantier). Elle reste **vraie comme
+> récit daté**, pas comme état courant — l'état est dans [`en-cours.md`](../pilotage/en-cours.md).
+
+> **Résumé —** les mesures et les décisions du 14 au 16/11, avec leurs fiches et leurs commits ; à lire
+> pour retrouver une décision, jamais pour connaître l'état du jour. **Ne pas charger par défaut.**
+
+**État au 15/11 (nuit).** Semaine 2 close ; tag `semaine-2-2026-11-20` sur `73edb3dd` ; [rapport](../../reports/rapport-semaine-2.md). **État au 14/11 07 h 10.** B13 : **POS 86,25 %**, **F1 0,7902**, attachement **238/239** (0,9958), **1 span (`g017`)** ; **183/183** ; contrat **v2** (v1 lue) ; restitution **v3** (gold S **144/144**) ; **84 portes, 81/3** (`indice`, `melange`, `sessions`) ; [fiche `s065`](../../reports/rapport-s065.md).
+**N2** : la **loi de la fenêtre** à octets constants donne **3,2545 → 3,0107
+→ 2,9950** (256/512/1 024 à 1 000 octets), *
+… [3100 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Derniers ajustements de cohérence dans la roadmap et `portes.md`
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/methode/portes.md'); t=p.read_text()\nold=\"**plusieurs heures** sur Hauru (**94 portes** ; ≈5 h à 93 portes le 25/11 ; certaines entraînent de petits modèles,\"\nnew=\"**plusieurs heures** sur Hauru (**94 portes** ; ≈5 h le 25/1 … [1312 caractères tronqués]`
+
+  ```
+ok
+    5404    378   T1   9000  docs/pilotage/roadmap.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe finale des portes documentaires et des vérificateurs
+
+- **bash** `{"command": "PORTES=\"tableaux registre document\" DELAI=600 JOURNAUX=work/portes/docs-audit-1125b bash tools/toutes-les-portes.sh 2>&1 | tail -12", "description": "Rerun doc gates after final edits", "timeoutMs": 600000}`
+
+  ```
+=== PASSE COMPLÈTE DES PORTES (4 portes, borne 600 s) ===
+    journaux : work/portes/docs-audit-1125b
+  porte-bloc-tableaux    ✅                           2 s  ✅ porte bloc tableaux verte
+  porte-document         ✅                           6 s  ✅ porte document verte
+  porte-registre         ✅                          16 s    ✅ région absente : refusée en la nommant (code 2), rien n'est calculé
+  porte-tableaux         ✅                           1 s    ✅ la page vivante date du dernier commit (2026-11-25)
+--- 4 vertes, 0 rouges ---
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : work/portes/docs-audit-1125b
+  ```
+
+- **bash** `{"command": "python3 tools/taille_documents.py 2>&1 | tail -3; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/verifier_schemas.py 2>&1 | tail -2; python3 tools/verifie_en_cours.py 2>&1 | tail -2; python3 tools/verifie_journal.py 2>&1 | tail -2", "description": "Run all documentat … [36 caractères tronqués]`
+
+  ```
+· 71 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  en-cours · 1572 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  journal · 57 jour(s) · 252 session(s) · 3164 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+### 🤖 Assistant
+
+⏵ Relecture du diff des pages de pilotage et de la carte
+
+- **bash** `{"command": "git diff -- docs/pilotage/README.md docs/README.md | sed -n '1,220p'", "description": "Review diff of pilotage README and docs map"}`
+
+  ```
+diff --git a/docs/README.md b/docs/README.md
+index 18640dae2..00f8e64f2 100644
+--- a/docs/README.md
++++ b/docs/README.md
+@@ -1,18 +1,11 @@
+-# La documentation de [Drave](theorie/glossaire/entrees/drave.md) — quatre familles
++# La documentation de Drave — la carte
+ 
+-> **`docs/` dit ce qui reste vrai** : la méthode, l'[état](theorie/glossaire/entrees/etat.md), la théorie, l'implantation. Les **chiffres** vivent dans [`reports/`](../reports/) ; le **récit daté** dans [`journal/`](../journal/). Une page de
+-> `docs/` qui se remplit de tableaux de mesures **déménage** dans `reports/`.
++> **`docs/` dit ce qui reste vrai** : la méthode, l'état, la théorie, l'implantation. Les **chiffres** vivent dans
++> [`reports/`](../reports/) ; le **récit daté** dans [`journal/`](../journal/). Une page de `docs/` qui se remplit de
++> tableaux de mesures **déménage** dans `reports/`.
+ 
+-> **Chargement facultatif.** Aucun document n'est nécessaire pour commencer une tâche : lire
+-> [`AGENTS.md`](../AGENTS.md), puis le document de la tâche.
+-
+-## En trois portes
+-
+-| si vous voulez… | lisez |
+-|---|---|
+-| **comprendre le projet** | [la vision](theorie/vision.md) · [la mission](methode/mission.md) |
+-| *
+… [14883 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\n# move the plan natif/tarif row from Méthode to Pilotage (same words)\np=Path('docs/README.md'); t=p.read_text()\nrow=\"| [`pilotage/natif-plan.md`](pilotage/natif-plan.md) · [`pilotage/plans-tarif.md`](pilotage/plans-tarif.md) | le plan nati … [1593 caractères tronqués]`
+
+  ```
+moved
+0 broken docs anchors
+  ```
+
+- **bash** `{"command": "grep -rn \"huit chantiers\\|8 chantiers\\|sept chantiers\\|quatre chantiers\" docs tools/carte_chantiers.py --include=*.md --include=*.svg --include=*.py | grep -v archive | head -20", "description": "Find inconsistent chantier counts"}`
+
+  ```
+docs/schemas/chantiers-vision.svg:2:<title>Les huit chantiers de Drave et leurs relations</title>
+docs/schemas/chantiers-vision.svg:6:<text x="30" y="40" font-size="20" font-weight="bold" fill="#263238">Les huit chantiers et leurs relations</text>
+docs/methode/rangement.md:76:**sept chantiers** et dire la même chose que `en-cours.md`. Les chiffres y sont cités comme état, jamais comme
+docs/methode/mission.md:28:> La **roadmap** découpe ces deux programmes en **quatre chantiers** : **A** (moteur), **B** (intelligence),
+docs/pilotage/backlog/dependances.md:4:> quatre chantiers (A, B, N, R), ce qu'il attend, ce qu'il débloque, et de **quel type** est
+docs/pilotage/backlog/dependances.md:38:![Le graphe des dépendances du backlog : quatre chantiers, arêtes dures et plafonds](../../schemas/backlog-dependances.svg)
+docs/pilotage/semaine-2.md:1:# La semaine 2 — cinq jours, deux vagues, quatre chantiers et une décision
+docs/theorie/carte.md:63:| **C1–C7** les sept chantiers | **mesurés** — [corpus](../theorie/glossaire/entrees/corpus.md), traduction, restitution, styles, domaines, documentation, pensée | [l'état](../pilotage/en-cours.md) |
+tools/carte_chantiers.py:8:Cette carte-là montre le
+… [267 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 tools/taille_documents.py 2>&1 | tail -3", "description": "Check budgets after map move"}`
+
+  ```
+· 71 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('tools/carte_chantiers.py'); t=p.read_text()\nsubs=[\n(\"Cette carte-là montre les **huit chantiers et leurs relations**\",\"Cette carte-là montre les **chantiers et leurs relations**\"),\n(\"'<title>Les huit chantiers de Drave et leur … [781 caractères tronqués]`
+
+  ```
+ok
+→ docs/schemas/chantiers-vision.svg
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  ```
+
+### 🤖 Assistant
+
+⏵ Dernier balayage des chiffres et promesses contradictoires
+
+- **bash** `{"command": "grep -rnE \"\\b(46|49|80|81|82|83|84|90|91|93) portes\\b|316 fiches|583 fichiers|215 fichiers|282 JSON|1 h 34|1 h 48\" docs --include=*.md --include=*.svg | grep -v \"docs/archive/\" | grep -v \"docs/pilotage/manques.md\\|docs/pilotage/utilisation.md\\|docs/pilotage/chantiers.md\\|docs/ … [129 caractères tronqués]`
+
+  ```
+docs/pilotage/references-non-regression.md:60:Les passes du **24/11** (93 portes, 90/3, avant `coalescence`), du **23/11** (93, 87/5 après réparation de
+docs/pilotage/references-non-regression.md:61:`tableaux` et `ressources`) et celles du **18 au 21/11** (90–91 portes, deux structurelles) sont décrites dans
+  ```
+
+- **bash** `{"command": "grep -rn \"quatre familles\\|quatre chantiers\\|8 chapitres\\|huit chapitres\" docs/README.md docs/pilotage/*.md docs/methode/*.md | head -20", "description": "Check structural count vocabulary"}`
+
+  ```
+docs/README.md:17:| [`methode/rangement.md`](methode/rangement.md) | les quatre familles de `docs/`, `reports/`, `journal/`, `data/`, la revue |
+docs/README.md:63:| [`theorie/synthese/index.md`](theorie/synthese/index.md) | la synthèse en 8 chapitres |
+docs/pilotage/semaine-2.md:1:# La semaine 2 — cinq jours, deux vagues, quatre chantiers et une décision
+docs/pilotage/utilisation.md:145:**`docs/theorie/synthese/`** ✓ — **huit chapitres** **vulgarisés** et **quatorze schémas SVG** : l'idée fondatrice, l'anatomie
+docs/methode/mission.md:28:> La **roadmap** découpe ces deux programmes en **quatre chantiers** : **A** (moteur), **B** (intelligence),
+docs/methode/organisation-du-depot.md:30:## 1. `docs/` — quatre familles
+docs/methode/rangement.md:10:| **`docs/`** | quatre familles : **méthode**, **pilotage**, **théorie**, **implantation** — ce qui reste vrai quand les chiffres changent | des **résultats** de mesure, des tableaux de chiffres, des comptes rendus de round |
+docs/methode/rangement.md:15:Dans `docs/`, les quatre familles sont **séparées** : `methode/` (comment on travaille), `pilotage/` (où l'on en
+docs/methode/rangement.md:75:[`docs/theorie/synthese/`](../theorie/synthese/)
+… [84 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '25,55p' docs/methode/organisation-du-depot.md", "description": "Read docs families section"}`
+
+  ```
+**Règle** : ces fichiers **renvoient**, ils ne recopient pas. Un détail mesuré va dans
+`reports/`, un principe dans `docs/`, un fait daté dans `journal/`. Deux fichiers d'entrée de
+709 et 1 828 lignes ont été allégés le 2026-10-10 pour cette raison (versions longues conservées
+dans `journal/`, voir `journal/2026-10-10/reprise-historique.md`).
+
+## 1. `docs/` — quatre familles
+
+**Ce qui y va** : quatre types de documents, chacun dans son dossier. Ne pas mélanger un plan avec une théorie,
+ni une méthode avec un résultat.
+
+| famille | contenu | exemples |
+|---|---|---|
+| **`docs/methode/`** | **comment on travaille** : mission, résultats, rangement, portes, contexte, miroir, Panini, ressources, illustrations, organisation | `mission.md`, `resultats.md`, `portes.md` |
+| **`docs/pilotage/`** | **où l'on en est** : état courant, roadmap, backlog, manques, repères de non-régression, utilisation | `en-cours.md`, `roadmap.md`, `backlog/`, `manques.md` |
+| **`docs/theorie/`** | **ce qui reste vrai** : vision, carte, histoire, protocole, universaux, modules, jeux, généalogie, synthèse, glossaire | `vision.md`, `glossaire.md`, `synthese/` |
+| **`docs/implantation/`** | **comment c'est construit
+… [1080 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/methode/organisation-du-depot.md'); t=p.read_text()\nsubs=[\n(\"## 1. `docs/` — quatre familles\",\"## 1. `docs/` — quatre familles et trois transversaux\"),\n(\"| **`docs/schemas/`** | les **schémas partagés** (SVG, sources `.mm … [1138 caractères tronqués]`
+
+  ```
+ok
+    3498    335   T1   3500  README.md
+    2799    239   T1   2800  reports/README.md
+  ```
+
+- **bash** `{"command": "sed -n '138,170p' docs/pilotage/roadmap.md", "description": "Read programme B intro"}`
+
+  ```
+---
+
+## Programme B — L'intelligence (les deux étages)
+
+L'étage 1 (langue) est mesuré ; l'étage 2 (pensée) est mesuré dans ses opérations, avec des négatifs nommés.
+La ligne ouverte est **B10.3** (décodeur) ; **B12.10** et **B10.2bis** sont **closes** (négatif) ; **B1.5** est bloquée par le corpus.
+
+| # | chantier | état | prochaine action |
+|---|---|---|---|
+| **B1** | l'entrée-sortie linguistique : juge, [chrF](../theorie/glossaire/entrees/chrf.md), registres, 24 langues, dialogue | ✅ | **B1.5 bloquée** (aucun corpus parallèle humain d'articles) |
+| **B2** | représentation et raisonnement : RSN, composition, XNLI, 32 B | ✅ | aucune — l'échelle et la profondeur sont tracées |
+| **B3** | le plan et la dynamique | ✅ **close** | aucune — le plan résiste (0,43), la ligne est close |
+| **B4** | les opérateurs abstraits : négation, composition, [LoRA](../theorie/glossaire/entrees/lora.md) | ✅ **close** | aucune — six mesures, le LoRA **inverse** la lecture |
+| **B5** | la sémantique des jeux : contrat [RSN-jeu](../theorie/glossaire/entrees/rsn-jeu.md), cinq niveaux, bruit | ✅ | aucune — 112 items, **100 %** au niveau 4 |
+| **B6** | la logique dans la pensée : règles, recherche, cartes, 
+… [2390 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/pilotage/roadmap.md'); t=p.read_text()\nold=\"\"\"L'étage 1 (langue) est mesuré ; l'étage 2 (pensée) est mesuré dans ses opérations, avec des négatifs nommés.\nLa ligne ouverte est **B10.3** (décodeur) ; **B12.10** et **B10.2bis* … [507 caractères tronqués]`
+
+  ```
+ok
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle final des diffs d'outils et de l'intégrité du dépôt
+
+- **bash** `{"command": "git diff -- tools/taille_documents.py tools/carte_chantiers.py", "description": "Review tool diffs"}`
+
+  ```
+diff --git a/tools/carte_chantiers.py b/tools/carte_chantiers.py
+index a3aa09fd7..fbfcb5ccd 100644
+--- a/tools/carte_chantiers.py
++++ b/tools/carte_chantiers.py
+@@ -5,7 +5,7 @@ POURQUOI CETTE CARTE. La carte de décision (`carte_decisions.py`) lit le backlo
+ répond à « par quoi commencer ». Elle ne montre pas les deux chantiers que les demandes des
+ 48 h ont fait sortir de l'implicite — **L** (le bloc langue, heuristique + neuronal) et **D**
+ (les données, 10 corpus) — ni **S** (les structures/interprétations) et **B13** (la pensée).
+-Cette carte-là montre les **huit chantiers et leurs relations** : ce que chacun alimente, ce
++Cette carte-là montre les **chantiers et leurs relations** : ce que chacun alimente, ce
+ qu'il attend, et où sont les ressources partagées.
+ 
+ Usage : python3 tools/carte_chantiers.py --svg docs/schemas/chantiers-vision.svg
+@@ -21,7 +21,7 @@ LARGEUR, HAUTEUR = 1260, 720
+ # (x, y, largeur, hauteur, couleur, fond)
+ CHANTIERS = {
+     "D": dict(case=(60, 96), taille=(200, 86), couleur="#37474f", fond="#eceff1",
+-              titre="D — les données", sous="10 corpus · 38,8 Go"),
++              titre="D — les données", sous="10 corpus · texte intégral"),
+     "L":
+… [3319 caractères tronqués]
+  ```
+
+- **bash** `{"command": "git diff --check; echo \"[exit: $?]\"; python3 tools/taille_documents.py 2>&1 | tail -3", "description": "Check whitespace and budgets"}`
+
+  ```
+journal/sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/digest.md:7538: new blank line at EOF.
+[exit: 2]
+     · 71 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du hook d'état avant le commit de clôture
+
+- **bash** `{"command": "python3 tools/verifie_etat_a_jour.py 2>&1 | tail -10; echo \"[exit: $?]\"; echo \"=== porte-etat ===\"; bash tools/porte-etat.sh 2>&1 | tail -6; echo \"[exit: $?]\"", "description": "Check state hook and gate before commit", "timeoutMs": 120000}`
+
+  ```
+état · dernier fait 5adfbeb29 · dernier état 5adfbeb29
+  ✅ aucun fait commité après le dernier état
+[exit: 0]
+=== porte-etat ===
+  en-cours · 1572 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  état · dernier fait 5adfbeb29 · dernier état 5adfbeb29
+  ✅ aucun fait commité après le dernier état
+  ✅ autotest : 6 cas, dont 3 refus attendus et 3 passes
+✅ porte état verte : aucun fait commité après le dernier état
+[exit: 0]
+  ```
+
+- **bash** `{"command": "git diff --check -- docs tools; echo \"[exit: $?]\"", "description": "Whitespace check on our files"}`
+
+  ```
+[exit: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Notation du chantier documentaire dans l'état courant
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); t=p.read_text()\nsubs=[\n(\"**Mis à jour : 2026-11-25, 7 h 10 HNE (nuit close ; passe 94 portes, 91/3)**\",\n \"**Mis à jour : 2026-11-25, 13 h 15 HNE (nuit close ; passe 94 portes, 91/3)**\"),\n(\"- **A5/ … [1135 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe finale complète, puis commit de clôture
+
+- **bash** `{"command": "python3 tools/verifie_en_cours.py 2>&1 | tail -2; bash tools/porte-tableaux.sh 2>&1 | tail -3; python3 tools/verifier_schemas.py 2>&1 | tail -2; python3 tools/verifie_journal.py 2>&1 | tail -2", "description": "Final doc verification suite", "timeoutMs": 120000}`
+
+  ```
+❌ 1 anomalie(s) :
+     · 11 puces dans « Ce qui est en cours » > 10
+  ✅ 2026 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 5420 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code)
+  ✅ la page vivante date du dernier commit (2026-11-25)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  journal · 57 jour(s) · 252 session(s) · 3164 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+- **bash** `{"command": "python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | tail -2", "description": "Final review and budget check", "timeoutMs": 120000}`
+
+  ```
+revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+- **bash** `{"command": "grep -n \"10\\|puces\\|Ce qui est en cours\\|Ce qui reste\" tools/verifie_en_cours.py | head -20; sed -n '1,40p' tools/verifie_en_cours.py", "description": "Inspect state verifier constraints"}`
+
+  ```
+11:  4. **10 puces au plus** dans « Ce qui est en cours », sans doublon et sans puce de plus de 80 mots ;
+15:  7. une **prochaine action nommée** dans « Ce qui reste » (A/B/C/N/R) ;
+28:    "Ce qui est en cours",
+31:    "Ce qui reste",
+64:def puces(section: str) -> list[str]:
+104:    en_cours = corps_section(texte, "Ce qui est en cours")
+105:    liste = puces(en_cours)
+106:    if len(liste) > 10:
+107:        alertes.append(f"{len(liste)} puces dans « Ce qui est en cours » > 10")
+129:    questions = puces(corps_section(texte, "Les questions ouvertes"))
+136:    reste = corps_section(texte, "Ce qui reste")
+138:        alertes.append("« Ce qui reste » ne nomme aucune prochaine action (A/B/C/N/R)")
+144:          f"{len(liste)} puces · {len(questions)} questions")
+#!/usr/bin/env python3
+"""verifie_en_cours.py — l'état doit rester court, structuré, reprenable et multi-session.
+
+Le fichier `docs/pilotage/en-cours.md` est la seule source de l'état. Ce contrôle vérifie :
+  1. un budget de **2 000 mots** ;
+  2. les **sept sections** du template ;
+  3. « Sessions en cours » : une sous-section `### Session ...` par session active, avec
+     **Id**, **Rôle**, **Plan**, **Ambition**, **Stratégie**
+… [1213 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); t=p.read_text()\nline=\"\\n- **Docs** (25/11) : la carte, la roadmap et les références sont **à jour** ; budgets tenus ; chronique 14–16/11 archivée ; docs datés marqués.\"\nassert line in t\np.write_text( … [159 caractères tronqués]`
+
+  ```
+removed
+  en-cours · 1572 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit des corrections documentaires (fichiers explicites uniquement)
+
+- **bash** `{"command": "git add docs/README.md docs/archive/README.md docs/archive/roadmap-chronique-2026-11-16.md docs/methode/illustrations.md docs/methode/organisation-du-depot.md docs/methode/portes.md docs/methode/rangement.md docs/methode/ressources.md docs/pilotage/README.md docs/pilotage/backlog/R31-re … [557 caractères tronqués]`
+
+  ```
+M  docs/README.md
+M  docs/archive/README.md
+A  docs/archive/roadmap-chronique-2026-11-16.md
+M  docs/methode/illustrations.md
+M  docs/methode/organisation-du-depot.md
+M  docs/methode/portes.md
+M  docs/methode/rangement.md
+M  docs/methode/ressources.md
+M  docs/pilotage/README.md
+M  docs/pilotage/backlog/R31-restitution-sft.md
+M  docs/pilotage/backlog/R32-citations-provenance.md
+M  docs/pilotage/chantiers.md
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/plan-travail.md
+M  docs/pilotage/references-non-regression.md
+M  docs/pilotage/roadmap.md
+M  docs/pilotage/semaine-autonome.md
+M  docs/schemas/chantiers-vision.svg
+M  docs/theorie/carte.md
+M  docs/theorie/parcours.md
+M  docs/theorie/synthese/03-les-modes-et-les-portes.md
+M  docs/theorie/synthese/schemas/portes.svg
+ M drave-core/gpu/drave_gpu.cu
+ M drave-core/gpu/drave_gpu.ptx
+ M drave-core/src/gpu.rs
+ M drave-core/src/main.rs
+ M journal/README.md
+ M journal/sessions/MANIFEST.md
+ M journal/sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/digest.md
+ M journal/sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/rapport.md
+M  tools/carte_chantiers.py
+M  tools/taille_documents.py
+?? journal/sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/
+  ```
+
+- **bash** `{"command": "git commit -m \"DOCS — LA CARTE, LA ROADMAP ET LES RÉFÉRENCES SONT À JOUR : 3 BUDGETS TENUS (README, ROADMAP 9 559 → 5 404, RÉFÉRENCES), COMPTEURS 94 PORTES / 335 FICHES, CHRONIQUE 14–16/11 ARCHIVÉE, TROIS DOCS DATÉS MARQUÉS ; PORTES DOCUMENTAIRES VERTES\" 2>&1 | tail -30", "description … [53 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 6dab31151] DOCS — LA CARTE, LA ROADMAP ET LES RÉFÉRENCES SONT À JOUR : 3 BUDGETS TENUS (README, ROADMAP 9 559 → 5 404, RÉFÉRENCES), COMPTEURS 94 PORTES / 335 FICHES, CHRONIQUE 14–16/11 ARCHIVÉE, TROIS DOCS DATÉS MARQUÉS ; PORTES DOCUMENTAIRES VERTES
+ 38 files changed, 3581 insertions(+), 509 deletions(-)
+ create mode 100644 docs/archive/roadmap-chronique-2026-11-16.md
+ create mode 100644 journal/sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/digest.md
+ create mode 100644 journal/sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/rapport.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Le commit a inclus des fichiers de session non demandés ; je vérifie et corrige
+
+- **bash** `{"command": "git show --stat --oneline HEAD | head -50; echo \"=== status ===\"; git status --short | head -20", "description": "Inspect commit contents"}`
+
+  ```
+6dab31151 DOCS — LA CARTE, LA ROADMAP ET LES RÉFÉRENCES SONT À JOUR : 3 BUDGETS TENUS (README, ROADMAP 9 559 → 5 404, RÉFÉRENCES), COMPTEURS 94 PORTES / 335 FICHES, CHRONIQUE 14–16/11 ARCHIVÉE, TROIS DOCS DATÉS MARQUÉS ; PORTES DOCUMENTAIRES VERTES
+ docs/README.md                                     |   77 +-
+ docs/archive/README.md                             |    3 +-
+ docs/archive/roadmap-chronique-2026-11-16.md       |  161 ++
+ docs/methode/illustrations.md                      |    2 +-
+ docs/methode/organisation-du-depot.md              |    7 +-
+ docs/methode/portes.md                             |   15 +-
+ docs/methode/rangement.md                          |    4 +-
+ docs/methode/ressources.md                         |   11 +-
+ docs/pilotage/README.md                            |   23 +-
+ docs/pilotage/backlog/R31-restitution-sft.md       |    2 +-
+ docs/pilotage/backlog/R32-citations-provenance.md  |    2 +-
+ docs/pilotage/chantiers.md                         |   13 +-
+ docs/pilotage/en-cours.md                          |    4 +-
+ docs/pilotage/plan-travail.md                      |   11 +-
+ docs/pilotage/references-non-regression.md         |  208 +-
+ docs/pilotage/roadma
+… [1604 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,120p' .git/hooks/pre-commit 2>/dev/null | head -80", "description": "Inspect pre-commit hook behavior"}`
+
+  ```
+#!/bin/sh
+# pre-commit — l'état accompagne le fait, le journal accompagne le code.
+#
+# Versionné dans tools/hooks/ et installé par tools/installe_hooks.sh : un hook qui
+# ne vit que dans .git/hooks ne survit ni au clone ni au nettoyage.
+set -u
+cd "$(git rev-parse --show-toplevel)" || exit 0
+
+# 1. Aucun fait (reports/, roadmap, backlog) ne se commite sans sa ligne d'état.
+#    C'est la garantie de fraîcheur de docs/pilotage/en-cours.md : elle ne dépend
+#    pas de la survie d'une session « principale », elle est vérifiée au commit.
+if ! python3 tools/verifie_etat_a_jour.py --index; then
+    echo "  ⛔ commit refusé : un fait sans ligne d'état."
+    echo "     mets docs/pilotage/en-cours.md à jour, puis :"
+    echo "     git add docs/pilotage/en-cours.md"
+    exit 1
+fi
+
+# 2. Archive les traces de session DSH avant chaque commit : le journal doit
+#    accompagner le code, pas le suivre.
+python3 tools/archive_sessions.py --quiet >/dev/null || { echo "  ⛔ archivage des sessions en échec"; exit 1; }
+python3 tools/session_report.py --quiet >/dev/null || { echo "  ⛔ rapport de session en échec"; exit 1; }
+# Le journal du jour, par thème (sources : git + journal/sessions). L'index README est
+… [234 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification post-commit de l'état et des portes documentaires
+
+- **bash** `{"command": "git log -1 --oneline; echo \"=== status ===\"; git status --short | head -10; echo \"=== etat ===\"; bash tools/porte-etat.sh 2>&1 | tail -3", "description": "Check post-commit state", "timeoutMs": 120000}`
+
+  ```
+6dab31151 DOCS — LA CARTE, LA ROADMAP ET LES RÉFÉRENCES SONT À JOUR : 3 BUDGETS TENUS (README, ROADMAP 9 559 → 5 404, RÉFÉRENCES), COMPTEURS 94 PORTES / 335 FICHES, CHRONIQUE 14–16/11 ARCHIVÉE, TROIS DOCS DATÉS MARQUÉS ; PORTES DOCUMENTAIRES VERTES
+=== status ===
+ M drave-core/gpu/drave_gpu.cu
+ M drave-core/gpu/drave_gpu.ptx
+ M drave-core/src/gpu.rs
+ M drave-core/src/main.rs
+=== etat ===
+  ✅ aucun fait commité après le dernier état
+  ✅ autotest : 6 cas, dont 3 refus attendus et 3 passes
+✅ porte état verte : aucun fait commité après le dernier état
+  ```
+
+- **bash** `{"command": "python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | tail -2; bash tools/porte-tableaux.sh 2>&1 | tail -3; python3 tools/verifier_schemas.py 2>&1 | tail -2", "description": "Post-commit documentation checks", "timeoutMs": 180000}`
+
+  ```
+❌ 1 anomalie(s) :
+     · synthèse : index daté 2026-11-02, dernier changement 2026-11-25
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ 2026 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 5420 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code)
+  ✅ la page vivante date du dernier commit (2026-11-25)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  ```
+
+### 🤖 Assistant
+
+⏵ La revue signale l'index de synthèse : je mets à jour sa date et son état
+
+- **bash** `{"command": "grep -n \"synthèse\\|synthese\" tools/revue_documentation.py | head -20; echo \"--- index ---\"; sed -n '1,40p' docs/theorie/synthese/index.md", "description": "Inspect synthesis index freshness rule"}`
+
+  ```
+11:  5. cohérence  : la synthèse (index.md) liste les huit chapitres, le chapitre 7 et B10–B12 ;
+105:    return len(list((RACINE / "docs/theorie/synthese").glob("0*.md")))
+174:    chapitres = extrait_entier(t, r"\|\s*chapitres de la synthèse\s*\|\s*\*\*(\d+)\*\*")
+307:    # 5bis. cohérence de la synthèse : huit chapitres, chapitres 7-8, B10–B12
+308:    idx = RACINE / "docs/theorie/synthese/index.md"
+321:        # 5ter. la synthèse est une introduction tenue à jour
+322:        syn = RACINE / "docs/theorie/synthese"
+326:                alertes.append(f"synthèse : {p.name} n'est pas listé dans l'index")
+329:                alertes.append(f"synthèse : {p.name} n'a pas de fiche concept en tête")
+331:                alertes.append(f"synthèse : {p.name} n'a pas de lien glossaire dans sa fiche")
+333:                alertes.append(f"synthèse : {p.name} n'a pas d'illustration dans sa fiche")
+336:            alertes.append("synthèse : l'index n'a pas de « Dernière mise à jour »")
+338:            dernier = date_dernier_changement("docs/theorie/synthese")
+340:                alertes.append(f"synthèse : index daté {m.group(1)}, dernier changement {dernier}")
+349:            alertes.append(f"synt
+… [3462 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/theorie/synthese/index.md'); t=p.read_text()\nold=\"> **Dernière mise à jour : 2026-11-02.** **Huit chapitres**, **quatorze schémas** sont à jour ;\"\nnew=\"> **Dernière mise à jour : 2026-11-25.** **Huit chapitres**, **quatorze  … [249 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+### 🤖 Assistant
+
+⏵ Amendement du commit pour inclure la date de l'index de synthèse
+
+- **bash** `{"command": "git add docs/theorie/synthese/index.md && git commit --amend --no-edit 2>&1 | tail -8; echo \"=== log ===\"; git log -1 --oneline", "description": "Amend commit with synthesis index date", "timeoutMs": 180000}`

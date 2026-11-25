@@ -14,7 +14,8 @@
 
 ## Sessions actives ce jour
 
-- `f0a900f6-8039-4d1e-b9c5-c2526111472c` — Optimisation flux événements par coalescence (début 2026-11-24 20:10, 16.0 h) → [rapport](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/rapport.md) · [digest](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/digest.md)
+- `3133b0ff-561f-41d4-9134-ed8afc4a55b0` — Clarifier le dossier docs pour efficacité (début 2026-11-25 13:01, 0.6 h) → [rapport](../sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/rapport.md) · [digest](../sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/digest.md)
+- `f0a900f6-8039-4d1e-b9c5-c2526111472c` — Optimisation flux événements par coalescence (début 2026-11-24 20:10, 16.9 h) → [rapport](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/rapport.md) · [digest](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/digest.md)
 - `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` — Optimisation Drave natif par adressage Huffman (début 2026-11-24 07:39, 24.2 h) → [rapport](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) · [digest](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md)
 
 ## Mesures et rapports touchés

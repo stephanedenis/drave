@@ -6,11 +6,14 @@
 > fichiers qui bougent**. Il ne remplace ni l'un ni l'autre : l'état reste la source du présent,
 > la roadmap la source de l'ordre.
 >
-> **Date** : 2026-11-02. **Machine** : une seule — 40 cœurs, 125 Go de RAM, 2 GPU de 16 Go,
-> 2,0 To libres sur `Data13TB`, 34 Go sur `IA`. **Capacité** : voir
-> [`chantiers.md`](chantiers.md) § 8 (4 sessions, 4 à 6 chantiers, 2 à 4 sous-agents par session).
+> **Document daté — dernière vérification : 2026-11-02. Résumé —** le plan multi-sessions au 02/11 :
+> territoires, cadence, surveillance ; les mandats ont changé depuis. **Ne pas charger par défaut** — les
+> sessions actives sont dans [`en-cours.md`](en-cours.md).
 >
-> **Chargement** : ce document avant d'ouvrir une session ; puis la fiche du chantier.
+> **Machine** : une seule — 40 cœurs, 125 Go de RAM, 2 GPU de 16 Go, 2,0 To libres sur `Data13TB`, 34 Go sur
+> `IA`. **Capacité** : voir [`chantiers.md`](chantiers.md) § 8 (4 sessions, 4 à 6 chantiers, 2 à 4 sous-agents).
+>
+> **Chargement** : pour l'histoire des mandats et des territoires, pas pour l'état du jour.
 
 ## 1. Où ce plan se situe
 

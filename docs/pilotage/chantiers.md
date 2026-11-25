@@ -7,12 +7,15 @@
 > (l'état courant), ni le [backlog](backlog/index.md) (les contrats par fonctionnalité) : il dit
 > **comment les morceaux tiennent ensemble**.
 >
-> **Date** : 2026-11-02. **Méthode** : relecture des messages humains des sessions des 48 h
-> (`0b69f616`, `22e518ee`, `0b0a6a0d`, `fe3c05f0`, `e181ce02`, les sessions de QA visuelle),
-> des plans et rapports de session, et des documents de vision, roadmap, programme R et backlog.
+> **Document daté — dernière vérification : 2026-11-02. Résumé —** la vue d'ensemble des chantiers au
+> 02/11 : relations, tensions, capacité ; les chiffres et les sessions ont bougé depuis. **Ne pas charger par
+> défaut** — l'état courant est [`en-cours.md`](en-cours.md) et l'ordre [`roadmap.md`](roadmap.md).
 >
-> **Chargement** : ce document (une fois), puis la roadmap pour l'ordre. Ne pas charger le
-> backlog entier.
+> **Méthode** : relecture des messages humains des sessions des 48 h (`0b69f616`, `22e518ee`, `0b0a6a0d`,
+> `fe3c05f0`, `e181ce02`, les sessions de QA visuelle), des plans et rapports de session, et des documents
+> de vision, roadmap, programme R et backlog.
+>
+> **Chargement** : pour l'histoire des mandats et les relations entre chantiers, pas pour l'état.
 
 ## 1. Ce que les 48 heures ont demandé
 

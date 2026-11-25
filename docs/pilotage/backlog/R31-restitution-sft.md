@@ -57,4 +57,4 @@ La PPL ne prouve pas la lecture. Le SFT actuel mémorise (24/24 vus, 0/4 tenus).
 ## Voir aussi
 
 - [Programme R](../roadmap.md#r3--la-restitution)
-- [Analyse, § 5.5](../../theorie/lecture-rapide.md#55-la-restitution-et-le-banc-l5-l6)
+- [Analyse, § 5.5](../../theorie/lecture-rapide.md#55-la-restitution-et-le-banc-l5l6)

@@ -5,7 +5,7 @@ POURQUOI CETTE CARTE. La carte de décision (`carte_decisions.py`) lit le backlo
 répond à « par quoi commencer ». Elle ne montre pas les deux chantiers que les demandes des
 48 h ont fait sortir de l'implicite — **L** (le bloc langue, heuristique + neuronal) et **D**
 (les données, 10 corpus) — ni **S** (les structures/interprétations) et **B13** (la pensée).
-Cette carte-là montre les **huit chantiers et leurs relations** : ce que chacun alimente, ce
+Cette carte-là montre les **chantiers et leurs relations** : ce que chacun alimente, ce
 qu'il attend, et où sont les ressources partagées.
 
 Usage : python3 tools/carte_chantiers.py --svg docs/schemas/chantiers-vision.svg
@@ -21,7 +21,7 @@ LARGEUR, HAUTEUR = 1260, 720
 # (x, y, largeur, hauteur, couleur, fond)
 CHANTIERS = {
     "D": dict(case=(60, 96), taille=(200, 86), couleur="#37474f", fond="#eceff1",
-              titre="D — les données", sous="10 corpus · 38,8 Go"),
+              titre="D — les données", sous="10 corpus · texte intégral"),
     "L": dict(case=(340, 96), taille=(200, 86), couleur="#6d4c41", fond="#efebe9",
               titre="L — le bloc langue", sous="surface · heuristique + neuronal"),
     "S": dict(case=(620, 96), taille=(200, 86), couleur="#00695c", fond="#e0f2f1",
@@ -88,7 +88,7 @@ def fleche(src: str, dst: str, chemin: str, libelle: str, lx: float, ly: float,
 def svg() -> str:
     pieces = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {LARGEUR} {HAUTEUR}" '
               f'width="{LARGEUR}" height="{HAUTEUR}" role="img">',
-              '<title>Les huit chantiers de Drave et leurs relations</title>',
+              '<title>Les chantiers de Drave et leurs relations</title>',
               '<desc>D (données) alimente L (bloc langue), N (natif), S (structures) et R '
               '(lecteur) ; L alimente S, B et N ; S alimente B et renvoie ses validations à L ; '
               'A (moteur) exécute N et B ; N porte R1–R3 ; B10.3 attend R5 ; B13 (pensée) '
@@ -98,9 +98,9 @@ def svg() -> str:
               'orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#546e7a"/></marker></defs>',
               f'<rect width="{LARGEUR}" height="{HAUTEUR}" fill="#ffffff"/>',
               f'<text x="30" y="40" font-size="20" font-weight="bold" fill="#263238">'
-              f'Les huit chantiers et leurs relations</text>',
+              f'Les chantiers et leurs relations</text>',
               f'<text x="30" y="64" font-size="12" fill="#546e7a">'
-              f'vue d\u2019ensemble au 2026-11-01 \u00b7 le d\u00e9tail des ar\u00eates '
+              f'vue d\u2019ensemble indicative \u00b7 le d\u00e9tail des ar\u00eates '
               f'A/B/N/R est dans docs/pilotage/backlog/dependances.md</text>']
     for c in CHANTIERS.values():
         pieces.append(boite(c))
@@ -115,7 +115,7 @@ def svg() -> str:
             'R03 — le banc de lecture : tout le programme R se mesure par lui.',
             'les corpus D — 10 langues, 21,6 M articles, splits, 0 fuite exacte.',
             'le state store — State, Proposal, Score, Decision, Trace (B13, S, L).',
-            'les portes — 80 portes, dont la porte OCR-scans et la porte état.']):
+            'les portes — chaque porte rend un code, le registre garde le verdict.']):
         pieces.append(f'<text x="80" y="{574 + j*22}" font-size="11" fill="#37474f">'
                       f'• {ligne}</text>')
     pieces.append('<rect x="620" y="520" width="580" height="150" rx="8" fill="#fafafa" '

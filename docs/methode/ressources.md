@@ -39,12 +39,13 @@ complet — ressources, NUMA, allocation type, stockage — est le § 10 de
   **2.28.9**. Le protocole sémantique utilise deux rangs explicites (torchrun/elastic n'a pas démarré ici),
   `all_gather` des `z` et `all_reduce` des gradients par NVLink ; 31,97 M (étage A) / 64,39 M (étage B,
   deux bases), 65–78 % de GPU, seq 256, lot 8/rang, un fil CPU par rang.
-- **Portes** : une porte `drave` consomme ~**8,8 cœurs** ; la passe complète 49 portes dure **1 h 34**.
-  Pendant une porte CPU, les deux GPU sont **libres** : on peut y lancer **deux entraînements**, pas
-  plus, et garder le reste des cœurs pour la porte.
+- **Portes** : une porte `drave` consomme ~**8,8 cœurs** ; la passe complète (**94 portes**) dure **plusieurs
+  heures** (≈5 h) ; les portes de temps se lancent seules.
+  Pendant une porte CPU, les deux GPU sont **libres** : deux entraînements, pas plus, et le reste des
+  cœurs pour la porte.
 - **Règle** : les portes d'abord ; ensuite deux entraînements GPU en parallèle, données et docs sur
-  les cœurs physiques restants. Ne pas lancer quatre gros travaux CPU « pour aller plus vite » : le
-  SMT et les verrous de `/tmp` se disputent.
+  les cœurs physiques restants. Quatre gros travaux CPU ne vont pas plus vite : SMT et
+  verrous de `/tmp` se disputent.
 
 ## La répartition du 26/10 — le langage hors GPU
 

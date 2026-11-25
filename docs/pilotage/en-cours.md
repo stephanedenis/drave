@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-25, 7 h 10 HNE (nuit close ; passe 93 portes, 90/3)**
+**Mis à jour : 2026-11-25, 13 h 15 HNE (nuit close ; passe 94 portes, 91/3)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 
@@ -65,7 +65,7 @@
 | documents de `docs/` | **134** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **240** / **15** (14 terminés, 1 ouvert) | `python3 tools/audit_sessions.py` |
-| dernière passe | **22/11 22 h 51 → 23/11 00 h 49** : **91** portes, **88/3** — `indice` (829 s) et `melange` (107 s) structurelles, `sessions` transiente (heartbeat périmé de 651 min) **rejouée verte** ; machine au repos | `work/portes/nuit-1122-2250/registre.txt` |
+| dernière passe | **25/11 05 h 00** : **94** portes, **91/3** — `indice` (876 s) et `melange` (110 s) structurelles, `sessions` de circonstance (heartbeat rafraîchi, **repassée verte**) ; `coalescence` verte | `work/portes-1125-05h00/registre.txt` |
 
 ## Les chantiers et leurs bloquants
 

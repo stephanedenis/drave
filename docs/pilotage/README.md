@@ -16,16 +16,21 @@
 | ordre | document | ce qu'il répond | quand le lire |
 |---|---|---|---|
 | 1 | [`en-cours.md`](en-cours.md) | que se passe-t-il **maintenant** ? | au début de chaque session |
-| 2 | [`plan-travail.md`](plan-travail.md) | **qui** fait quoi, où, à quelle cadence ? | avant d'ouvrir une session |
-| 3 | [`roadmap.md`](roadmap.md) | dans quel **ordre** et avec quel état ? | pour choisir la tâche |
-| 4 | [`chantiers.md`](chantiers.md) | **pourquoi** les chantiers tiennent ensemble (relations, tensions, capacité) | une fois, pour la vue d'ensemble |
-| 5 | [`programme-r.md`](programme-r.md) | le **lecteur** (R0–R5), ses phases et ses lois | pour une tâche du programme R |
-| 6 | [`backlog/index.md`](backlog/index.md) | les **contrats** par fonctionnalité | pour coder une fonctionnalité |
-| 7 | [`backlog/dependances.md`](backlog/dependances.md) | le **graphe** des dépendances du backlog | avant de déclarer une dépendance |
+| 2 | [`roadmap.md`](roadmap.md) | dans quel **ordre** et avec quel état ? | pour choisir la tâche |
+| 3 | [`programme-r.md`](programme-r.md) | le **lecteur** (R0–R5), ses phases et ses lois | pour une tâche du programme R |
+| 4 | [`backlog/index.md`](backlog/index.md) | les **contrats** par fonctionnalité | pour coder une fonctionnalité |
+| 5 | [`backlog/dependances.md`](backlog/dependances.md) | le **graphe** des dépendances du backlog | avant de déclarer une dépendance |
 
-**Documents datés — ne pas charger par défaut** : [`manques.md`](manques.md) (registre des
-manques, revu le 27/10), [`utilisation.md`](utilisation.md) (ce qui s'utilise, revu le 27/10),
-[`references-non-regression.md`](references-non-regression.md) (les rouges tolérées).
+**Vue d'ensemble (datée 02/11)** : [`chantiers.md`](chantiers.md) (relations, tensions, capacité) et
+[`plan-travail.md`](plan-travail.md) (territoires, cadence) — utiles pour l'histoire des mandats, pas pour
+l'état du jour.
+
+**Documents datés — ne pas charger par défaut** : [`manques.md`](manques.md) (27/10),
+[`utilisation.md`](utilisation.md) (27/10), [`chantiers.md`](chantiers.md) (02/11),
+[`plan-travail.md`](plan-travail.md) (02/11).
+
+**Hors liste** : [`references-non-regression.md`](references-non-regression.md) — court, et **à lire dès
+qu'une porte est rouge** (les rouges tolérées).
 
 ## Les fichiers, et qui les écrit
 

@@ -32,8 +32,8 @@ Le **cycle**, les **sous-agents** et le **diff d'état** sont réglés dans [`co
    (Glottolog, Gutenberg, Unicode UDHR, Cellar/EUR-Lex, Panini/Nipada) sont citées avec leur URL ou leur chemin ;
 4. **fraîcheur** : la date de `en-cours.md` est celle du **dernier commit** (comparaison réelle ; l'heure est
    informative) ;
-5. **compteurs** : la page d'état est la **source unique** — **49 portes, 8 chapitres, 215 fichiers / 282 JSON,
-   55 documents** — et la revue les compare au disque (fichiers de `reports/`, `docs/`, `tools/porte-*.sh`) ;
+5. **compteurs** : la page d'état est la **source unique** (portes, chapitres, fiches, JSON, documents) ; la revue
+   les compare au disque (fichiers de `reports/`, `docs/`, `tools/porte-*.sh`) ;
 6. **cohérence** : la synthèse ([`docs/theorie/synthese/index.md`](../theorie/synthese/index.md)) et le tableau de bord disent la
    même chose, et l'index liste **B10–B12** ;
 7. **navigation** : aucun document vivant n'est **orphelin**, et aucun **chemin en code inline** ne pointe vers un

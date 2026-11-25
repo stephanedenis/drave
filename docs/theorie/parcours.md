@@ -55,7 +55,7 @@ d'une histoire, XNLI), les contrôles négatifs, les portes, ce qui pourrait ren
 
 ## Profil 5 — L'agent : « je dois agir sur le dépôt » (10 min)
 
-**Le chemin** : [`AGENTS.md`](../../AGENTS.md) → [l'état courant](../pilotage/en-cours.md) → [la roadmap](../pilotage/roadmap.md) → [le document de sa tâche](../README.md#la-carte-de-la-documentation).
+**Le chemin** : [`AGENTS.md`](../../AGENTS.md) → [l'état courant](../pilotage/en-cours.md) → [la roadmap](../pilotage/roadmap.md) → [le document de sa tâche](../README.md).
 
 **Ce qu'il couvre** : les 12 règles, l'état daté, les chantiers, la file « jamais en attente », le
 routage par tâche.
