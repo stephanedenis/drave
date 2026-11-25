@@ -12743,3 +12743,20 @@ listes-nuit-10k-34m-hubs.json [(1, 1.9145)]
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, json\np=pathlib.Path(\"reports/rapport-campagne-w2048.md\"); s=p.read_text()\ns=s.replace(\"\"\"Les deux continuent de descendre, **avec un décalage constant d'environ +0,27 bpb** : ce n'est ni\nun  … [2264 caractères tronqués]`
+
+  ```
+ok
+ok
+  T0 max : 4010 mots (budget 4 000)
+[still running after 60000ms; moved to background job bash-671]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-671", "timeout_ms": 120000, "wait": true}`
+
+  ```
+create mode 100644 reports/listes-nuit-10k-34m-libre.json
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\nold=[l for l in s.splitlines() if l.startswith(\"- **A5/A6**\")][0]\nnew=\"- **A5/A6** : ternaire **plancher** ; hubs, **aucun gro … [773 caractères tronqués]`
