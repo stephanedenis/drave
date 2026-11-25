@@ -13192,3 +13192,107 @@ mer 25 nov 2026 02:47:26 EST
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"**Inkling** : veille — [fiche]\",\"**Inkling** : [fiche]\")\np.write_text(s); print(\"ok\")\nEOF\ncd /home/stephane/Data … [353 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 3999 mots (budget 4 000)
+ create mode 100644 journal/2026-11-25/docs.md
+[still running after 600000ms; moved to background job bash-696]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-696", "timeout_ms": 1800000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **job_output** `{"job_id": "bash-696", "timeout_ms": 1800000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **job_output** `{"job_id": "bash-696", "timeout_ms": 1800000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 👤 Utilisateur
+
+You are repeating the exact same tool call with identical arguments. Carefully analyze the previous result before calling again: if the task is not complete, try a different approach or different arguments instead of repeating the call.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date && git log --oneline -3 | cut -c1-70 && git status --short | wc -l && ls work/portes-1125-05h.log 2>/dev/null || echo \"passe pas encore démarrée\"", "description": "Point d'étape avant la passe de 5 h"}`
+
+  ```
+mer 25 nov 2026 03:28:42 EST
+23d0cab5 ÉTAT — 4 000 MOTS
+01f124d7 ÉTAT — 3 999 MOTS
+89b89127 NUIT — À 20 000 PAS L'ÉCART SE REFERME À +0,210 (CONTRE +0,27
+4
+passe pas encore démarrée
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 4 : la courbe de longueur est complète, avec une auto-correction au point 20 000
+
+## Ce que ce round a ajouté
+
+**Les 10 000 pas, 3 graines** : dense **1,7901 ± 0,0062**, `hubs` **2,0682 ± 0,0114** → **+0,2781**
+(21 σ). Le coût est stable de 6 000 à 10 000.
+
+**Les 20 000 pas — et la correction** : dense **1,7053**, `hubs` **1,9152** → **+0,2099**. L'écart
+ne monte plus, il **redescend** :
+
+| pas | 3 000 | 6 000 | 10 000 | 20 000 |
+|---|---:|---:|---:|---:|
+| écart | +0,227 | +0,280 | +0,278 | **+0,210** |
+
+**Le creux rattrape lentement** : la courbe de l'écart monte, plafonne, puis se referme. Ce n'est
+donc ni un coût fixe (« ni retard qu'on rattrape », écrit plus tôt) ni une divergence — **un retard
+long qui se résorbe**. Le fiche porte la correction.
+
+**Le coût dépend aussi de la taille** : à 10 000 pas, le 34,3 M paie **+0,118** quand le 11,3 M
+paie **+0,278** (−58 %) — le coût décroît avec la taille, à l'inverse de l'instabilité du pas.
+
+**A6.2 — le balayage des couches** ferme la démonstration : les octets lus sont **linéaires en N**
+(257 Mio par couche, 1 480 Mio de base), donc le coût suit les **couches chargées**, pas les jetons.
+
+## L'état
+
+Arbre : 4 fichiers non suivis (l'autre session), mes commits sont passés. T0 **3 999/4 000**,
+revue verte.
+
+**La passe de portes démarre à 5 h** (1 h 30) ; la clôture est prévue à 8 h. Prochain round : relever
+la passe, écrire la synthèse, et fermer le goal si tout est vert.
+
+
+## Tour 15
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résidence du MoE 18,56 Go (débit avec et sans cache d'experts, PPL, RAM/VRAM), écrire la fiche et le JSON, committer ; (2) la campagne de nuit du chantier listes — le pas d'apprentissage est l'artefact, à 3 graines sur deux tailles, plus la passe de portes de fin de nuit — exécutée et écrite ; (3) l'état (docs/pilotage/en-cours.md), la roadmap et le journal tenus à jour à chaque résultat ; (4) chaque résultat porté par un commit avec son chiffre. Règles : la remisée 11:30-19:30 pour penser et préparer les scripts, la pleine 19:30-8:00 pour les runs préparés, l'agent au minimum. Ne jamais bloquer, ne jamais attendre."
+Round: 5/1000
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 5 : je relève l'heure et l'état de la passe de 5 h
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; ls -la --time-style=+%H:%M work/portes-1125-05h.log 2>/dev/null || echo \"pas encore démarrée\"; pgrep -fa \"toutes-les-portes\" | grep -v pgrep | head -2", "description": "Heure et état de la passe"}`
+
+  ```
+mer 25 nov 2026 03:29:38 EST
+pas encore démarrée
+2992927 bash -c sleep 45756; bash tools/toutes-les-portes.sh > work/portes-1125-05h.log 2>&1; echo FINI >> work/portes-1125-05h.log
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"reports/rapport-campagne-w2048.md\"); s=p.read_text()\ni=s.find(\"## 7. Verdict du chantier\")\nif i<0: print(\"section absente\"); raise SystemExit\nnew = \"\"\"## 7. Verdict du ch … [3047 caractères tronqués]`

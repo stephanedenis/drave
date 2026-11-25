@@ -281,33 +281,33 @@ l'effet n'est pas additif, il y a un **optimum de parcimonie** (masquer l'entré
 meilleur point mesuré). Le mécanisme n'est donc pas « moins de paramètres = mieux » : c'est la
 **connectivité du FFN** qui change la dynamique, et la moitié d'entrée suffit.
 
-## 7. Verdict du chantier « listes »
+## 7. Verdict du chantier « listes » (25/11, après la nuit)
 
-**Ce qui est clos** : l'idée que la parcimonie du FFN améliore la qualité. Sur **trois tailles et
-deux recettes**, le signe de l'écart suit le **pas d'apprentissage**, pas la taille : à `lr` 1e-3
-le masqué gagne (jusqu'à −1,32 bpb), à `lr` 5e-4 le dense gagne partout (+0,13 à +0,38). Le
-masque **amortit un pas trop grand** ; il n'apprend rien de plus.
+**1. La qualité : c'est le PAS qui décide, pas la parcimonie.** Trois tailles (1,85 / 2,76 / 11,3 /
+34,3 M), deux pas, trois graines : à `lr` **1e-3** le masqué « gagne » de −0,45 à −1,91 bpb ; à
+`lr` **5e-4** le dense gagne de +0,01 à +0,09. **Le dense à 1e-3 ne perd pas : il diverge** (4,21
+bpb à 34,3 M, +2,09 sur son optimum), et l'ampleur **croît avec la taille**. La bascule est une
+**bifurcation à ~5,5e-4** (bisection : 5e-4 → +0,035, 6e-4 → −0,327). Le miroir (règle 6) le
+confirme à la sortie : au pas juste, 0,951 contre 0,868 de mots valides.
 
-**Ce qui survit, et qui n'est pas rien** :
-1. **le code d'adresses** : le préfixe partagé divise le support par **1,35 à 1,41** sur trois
-   largeurs (1 024, 2 048, 2 304) et quatre campagnes — c'est un fait du **code**, indépendant de
-   la qualité ;
-2. **le format** : `liste-h` est **quasi sans perte** sur un modèle entraîné (2,1304 contre
-   2,1307) et divise le fichier par **3,7 à 12,5** selon que le dense non-FFN est quantifié ;
-3. **le décodeur Rust** rend la même perplexité que numpy (3,5843 sur 180 octets) et le format
-   est donc exécutable par les **deux** moteurs.
+**2. La longueur : un retard long qui se résorbe.** L'écart dense/creux à 11,3 M : +0,227 (3 k),
++0,280 (6 k, 3 graines), +0,278 (10 k, 3 graines), **+0,210 (20 k)** — il monte, plafonne, puis
+redescend. Et il **dépend de la taille** : à 10 k, le 34,3 M paie +0,118, le 11,3 M +0,278 (−58 %).
 
-**Ce qui change la question** : puisque la parcimonie ne paie pas en qualité **au bon pas**, le
-format ne se justifie que par les autres axes de la vision — **l'exécution proportionnelle à
-l'activité**, la **distribution**, la **décomposition**. C'est là qu'il faut le mesurer
-maintenant, pas en bpb.
+**3. Ce qui survit, et qui n'est pas rien** :
+- **le code d'adresses** : le préfixe partagé divise le support par **1,35 à 1,41** sur trois
+  largeurs et cinq campagnes ; Huffman absolu est **dominé** (×1,7 à ×3,3) ;
+- **le format** : `liste-h` est **quasi sans perte** (2,1304 contre 2,1307) et divise le fichier
+  par **3,7 à 12,5** ; deux décodeurs (numpy et **Rust**, même perplexité 3,5843) ;
+- **l'exécution** : ×1,3 à ×2,1 sur GPU à 10 % (et ×0,5 au-delà, ×0,5 sur CPU) ;
+- **la distribution** : **÷2,67** sur les activations à 25 % (k-WTA), ×5 à ×6,7 sur les poids à 10 %.
+
+**4. Ce qui meurt** : l'idée que la parcimonie améliore la qualité. Elle **élargit la fenêtre de
+stabilité** du pas — c'est un effet réel, mais ce n'est pas un gain de représentation, et au pas
+juste elle coûte.
+
+**5. Ce qui reste à faire** : le **chargement en flux** (la mesure d'activité d'A6.2), le **noyau
+structuré** (le seul chemin vers un ordre de grandeur sur l'exécution), et le **bus réel** entre
+deux processus (faire passer le ÷2,67 de projection à mesure).
 
 ## 8. Prochaine action
-
-1. ~~le contrôle d'échelle d'init~~ — **fait** : `libre_echelle` 3,6327 contre 3,5759, l'init
-   n'explique rien ;
-2. **la même campagne à 34 M** : le point où la capacité bascule (11,3 M penche déjà vers le
-   dense) — et, avant elle, **un diagnostic du plateau du dense** (`d_model` 64 et 96 bloqués à
-   3,58 : est-ce le routeur, l'échelle d'activation, ou le budget de pas ?) ;
-3. **le code d'adresses entre au format** (`liste-h`), indépendamment de ce débat : il ne coûte
-   rien et il divise le support.

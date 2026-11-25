@@ -7,14 +7,14 @@
 | Identifiant | `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 07:39 |
-| Durée | 19.1 h |
-| Tours | 14 |
-| Messages | 884 |
-| Appels d'outils | 866 |
+| Durée | 19.9 h |
+| Tours | 15 |
+| Messages | 894 |
+| Appels d'outils | 873 |
 | Fichiers touchés | 25 |
-| Commandes | 696 |
+| Commandes | 699 |
 | Sous-agents | 0 |
-| Commits | 91 |
+| Commits | 92 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -51,6 +51,8 @@
 **Tour 13** — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résidence du MoE 18,56 Go (débit avec et sans cache d'experts, PPL, RAM/VRAM), écrire la fiche et le JSON, committer ; (2) la campagne de nuit du chantier listes — le pas d'apprentissage est l'artefact, à 3 graines sur deux tailles, plus la passe de portes de fin de nuit — exécutée et é … [881 caractères tronqués]
 
 **Tour 14** — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résidence du MoE 18,56 Go (débit avec et sans cache d'experts, PPL, RAM/VRAM), écrire la fiche et le JSON, committer ; (2) la campagne de nuit du chantier listes — le pas d'apprentissage est l'artefact, à 3 graines sur deux tailles, plus la passe de portes de fin de nuit — exécutée et é … [881 caractères tronqués]
+
+**Tour 15** — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résidence du MoE 18,56 Go (débit avec et sans cache d'experts, PPL, RAM/VRAM), écrire la fiche et le JSON, committer ; (2) la campagne de nuit du chantier listes — le pas d'apprentissage est l'artefact, à 3 graines sur deux tailles, plus la passe de portes de fin de nuit — exécutée et é … [881 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -756,7 +758,7 @@ tout est vert.
 
 ### Tour 14 — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résiden … [1161 caractères tronqués]
 
-*36 appels d'outils.* Actions notables :
+*40 appels d'outils.* Actions notables :
 
 - bash — 10 000 pas avec 3 graines, sur les deux GPU
 - bash — Balayage du nombre de couches chargées
@@ -772,11 +774,53 @@ tout est vert.
 - bash — Résultats dense 10k
 - bash — Écrire les 10k à 3 graines
 - bash — Prolonger la courbe à 20 000 pas
-- … et 9 autres
+- … et 10 autres
 
 **Synthèse produite :**
 
-⏵ Round 4 : les GPU sont libres jusqu'à 5 h — je donne des barres d'erreur au point des 10 000 pas
+⏵ Round 4 : la courbe de longueur est complète, avec une auto-correction au point 20 000
+
+\## Ce que ce round a ajouté
+
+**Les 10 000 pas, 3 graines** : dense **1,7901 ± 0,0062**, `hubs` **2,0682 ± 0,0114** → **+0,2781**
+(21 σ). Le coût est stable de 6 000 à 10 000.
+
+**Les 20 000 pas — et la correction** : dense **1,7053**, `hubs` **1,9152** → **+0,2099**. L'écart
+ne monte plus, il **redescend** :
+
+| pas | 3 000 | 6 000 | 10 000 | 20 000 |
+|---|---:|---:|---:|---:|
+| écart | +0,227 | +0,280 | +0,278 | **+0,210** |
+
+**Le creux rattrape lentement** : la courbe de l'écart monte, plafonne, puis se referme. Ce n'est
+donc ni un coût fixe (« ni retard qu'on rattrape », écrit plus tôt) ni une divergence — **un retard
+long qui se résorbe**. Le fiche porte la correction.
+
+**Le coût dépend aussi de la taille** : à 10 000 pas, le 34,3 M paie **+0,118** quand le 11,3 M
+paie **+0,278** (−58 %) — le coût décroît avec la taille, à l'inverse de l'instabilité du pas.
+
+**A6.2 — le balayage des couches** ferme la démonstration : les octets lus sont **linéaires en N**
+(257 Mio par couche, 1 480 Mio de base), donc le coût suit les **couches chargées**, pas les jetons.
+
+\## L'état
+
+Arbre : 4 fichiers non suivis (l'autre session), mes commits sont passés. T0 **3 999/4 000**,
+revue verte.
+
+**La passe de portes démarre à 5 h** (1 h 30) ; la clôture est prévue à 8 h. Prochain round : relever
+la passe, écrire la synthèse, et fermer le goal si tout est vert.
+
+### Tour 15 — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résiden … [1161 caractères tronqués]
+
+*3 appels d'outils.* Actions notables :
+
+- bash — Heure et état de la passe
+- bash — Écrire la synthèse finale du chantier
+- job_output
+
+**Synthèse produite :**
+
+⏵ Round 5 : je relève l'heure et l'état de la passe de 5 h
 
 ## 3. Travail accompli
 
@@ -852,7 +896,7 @@ tout est vert.
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 656 autres
+- … et 659 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1091,4 +1135,5 @@ tout est vert.
 - NUIT — À 20 000 PAS L'ÉCART SE REFERME À +0,210 (CONTRE +0,278 À 6-10 000) : LE CREUX RATTRAPE LENTEMENT, LA COURBE MONTE, PLAFONNE PUIS REDESCEND — UN RETARD L
 - ÉTAT — 3 999 MOTS" 2>&1 | tail -1; date
 - ÉTAT — 4 000 MOTS" 2>&1 | tail -1; sleep 7200; date; tail -2 work/portes-1125-05h.log 2>/dev/null; pgrep -fc "toutes-les-portes"
+- SYNTHÈSE — LE VERDICT DU CHANTIER LISTES APRÈS LA NUIT : LE PAS DÉCIDE (BIFURCATION ~5,5e-4, LE DENSE DIVERGE À 1e-3), LE RETARD EST LONG MAIS SE RÉSORBE (0,28 
 

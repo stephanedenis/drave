@@ -84,7 +84,7 @@ externes** et la **prochaine action**.
 
 ## Ce qui reste
 
-**Listes** : clos sur la qualité ; le format vit par le **bus**.
+**Listes** : clos — la qualité suit le **pas** (bifurcation ~5,5e-4, retard long qui se résorbe) ; le format vit par le **bus**.
 **N** : un run à `--compteur-suite` (données neuves) ; la porte propre (0,29) ; N4.
 **A** : les clusters et les bandes d'A2.6 ; A3.4 (Colab), A5.4 (FPGA : M0/M1, P2, RTL), A6.2.
 **R** : la décision de routage du tagger (option b) ; J4 — l'or de rôles mesuré (second annotateur **0,71**, adjudication à faire).
