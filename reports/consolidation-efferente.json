@@ -13,7 +13,6 @@
   "g"
  ],
  "positions": [
-  0,
   16,
   32,
   48
@@ -33,7 +32,8 @@
     "poids": 1573686,
     "contrib": 3143812,
     "consolide": 4484,
-    "activation": 2685
+    "activation": 2685,
+    "afferent": 1573714
    },
    "ratio_contrib": 701.1177520071365,
    "ratio_poids": 350.9558429973238,
@@ -41,6 +41,9 @@
    "vb_poids": 1,
    "vb_contrib": 3,
    "vb_somme": 4,
+   "ws_a": 1778,
+   "ws_acc": 3584,
+   "ws_poids": 1570126,
    "max_contrib": 4161409,
    "max_somme": 15700377,
    "somme_totale": -22011552,
@@ -65,7 +68,8 @@
     "poids": 1571852,
     "contrib": 3140148,
     "consolide": 4484,
-    "activation": 2682
+    "activation": 2682,
+    "afferent": 1571884
    },
    "ratio_contrib": 700.3006244424621,
    "ratio_poids": 350.5468331846566,
@@ -73,6 +77,9 @@
    "vb_poids": 1,
    "vb_contrib": 3,
    "vb_somme": 4,
+   "ws_a": 1776,
+   "ws_acc": 3584,
+   "ws_poids": 1568296,
    "max_contrib": 4161409,
    "max_somme": 49917749,
    "somme_totale": -84906607,
@@ -97,7 +104,8 @@
     "poids": 1571910,
     "contrib": 3140264,
     "consolide": 4484,
-    "activation": 2682
+    "activation": 2682,
+    "afferent": 1571942
    },
    "ratio_contrib": 700.3264942016057,
    "ratio_poids": 350.55976806422836,
@@ -105,6 +113,9 @@
    "vb_poids": 1,
    "vb_contrib": 3,
    "vb_somme": 4,
+   "ws_a": 1776,
+   "ws_acc": 3584,
+   "ws_poids": 1568354,
    "max_contrib": 4161409,
    "max_somme": 26649225,
    "somme_totale": -83217736,
@@ -129,7 +140,8 @@
     "poids": 8638744,
     "contrib": 17273900,
     "consolide": 24324,
-    "activation": 2706
+    "activation": 2706,
+    "afferent": 8654616
    },
    "ratio_contrib": 710.1586910047689,
    "ratio_poids": 355.1530998191087,
@@ -137,6 +149,9 @@
    "vb_poids": 1,
    "vb_contrib": 3,
    "vb_somme": 4,
+   "ws_a": 1792,
+   "ws_acc": 19456,
+   "ws_poids": 8635156,
    "max_contrib": 4161409,
    "max_somme": 16015089,
    "somme_totale": -694938379,
@@ -161,7 +176,8 @@
     "poids": 8638744,
     "contrib": 17273900,
     "consolide": 24324,
-    "activation": 2706
+    "activation": 2706,
+    "afferent": 8654616
    },
    "ratio_contrib": 710.1586910047689,
    "ratio_poids": 355.1530998191087,
@@ -169,6 +185,9 @@
    "vb_poids": 1,
    "vb_contrib": 3,
    "vb_somme": 4,
+   "ws_a": 1792,
+   "ws_acc": 19456,
+   "ws_poids": 8635156,
    "max_contrib": 4161409,
    "max_somme": 16699339,
    "somme_totale": -4311989885,
@@ -193,7 +212,8 @@
     "poids": 8638744,
     "contrib": 17273900,
     "consolide": 24324,
-    "activation": 2706
+    "activation": 2706,
+    "afferent": 8654616
    },
    "ratio_contrib": 710.1586910047689,
    "ratio_poids": 355.1530998191087,
@@ -201,6 +221,9 @@
    "vb_poids": 1,
    "vb_contrib": 3,
    "vb_somme": 4,
+   "ws_a": 1792,
+   "ws_acc": 19456,
+   "ws_poids": 8635156,
    "max_contrib": 4161409,
    "max_somme": 20271783,
    "somme_totale": -4726656393,
@@ -225,7 +248,8 @@
     "poids": 1590110,
     "contrib": 3176632,
     "consolide": 4484,
-    "activation": 2706
+    "activation": 2706,
+    "afferent": 1590110
    },
    "ratio_contrib": 708.4371097234612,
    "ratio_poids": 354.6186440677966,
@@ -233,6 +257,9 @@
    "vb_poids": 1,
    "vb_contrib": 3,
    "vb_somme": 4,
+   "ws_a": 1792,
+   "ws_acc": 3584,
+   "ws_poids": 1586522,
    "max_contrib": 3702671,
    "max_somme": 13160028,
    "somme_totale": 48066497,
@@ -257,7 +284,8 @@
     "poids": 1590110,
     "contrib": 3176632,
     "consolide": 4484,
-    "activation": 2706
+    "activation": 2706,
+    "afferent": 1590110
    },
    "ratio_contrib": 708.4371097234612,
    "ratio_poids": 354.6186440677966,
@@ -265,6 +293,9 @@
    "vb_poids": 1,
    "vb_contrib": 3,
    "vb_somme": 4,
+   "ws_a": 1792,
+   "ws_acc": 3584,
+   "ws_poids": 1586522,
    "max_contrib": 3702671,
    "max_somme": 12261317,
    "somme_totale": -35289613,
@@ -289,7 +320,8 @@
     "poids": 1590110,
     "contrib": 3176632,
     "consolide": 4484,
-    "activation": 2706
+    "activation": 2706,
+    "afferent": 1590110
    },
    "ratio_contrib": 708.4371097234612,
    "ratio_poids": 354.6186440677966,
@@ -297,6 +329,9 @@
    "vb_poids": 1,
    "vb_contrib": 3,
    "vb_somme": 4,
+   "ws_a": 1792,
+   "ws_acc": 3584,
+   "ws_poids": 1586522,
    "max_contrib": 3942969,
    "max_somme": 12930912,
    "somme_totale": 206094355,
@@ -321,7 +356,8 @@
     "poids": 8628856,
     "contrib": 17254124,
     "consolide": 24324,
-    "activation": 2706
+    "activation": 2706,
+    "afferent": 8644728
    },
    "ratio_contrib": 709.3456668311132,
    "ratio_poids": 354.7465877322809,
@@ -329,6 +365,9 @@
    "vb_poids": 1,
    "vb_contrib": 3,
    "vb_somme": 4,
+   "ws_a": 1792,
+   "ws_acc": 19456,
+   "ws_poids": 8625268,
    "max_contrib": 4161409,
    "max_somme": 11130449,
    "somme_totale": -10609757090,
@@ -353,7 +392,8 @@
     "poids": 8628856,
     "contrib": 17254124,
     "consolide": 24324,
-    "activation": 2706
+    "activation": 2706,
+    "afferent": 8644728
    },
    "ratio_contrib": 709.3456668311132,
    "ratio_poids": 354.7465877322809,
@@ -361,6 +401,9 @@
    "vb_poids": 1,
    "vb_contrib": 3,
    "vb_somme": 4,
+   "ws_a": 1792,
+   "ws_acc": 19456,
+   "ws_poids": 8625268,
    "max_contrib": 4161409,
    "max_somme": 13842751,
    "somme_totale": -14271093003,
@@ -385,7 +428,8 @@
     "poids": 8619240,
     "contrib": 17234896,
     "consolide": 24324,
-    "activation": 2703
+    "activation": 2703,
+    "afferent": 8635116
    },
    "ratio_contrib": 708.5551718467358,
    "ratio_poids": 354.35125801677356,
@@ -393,6 +437,9 @@
    "vb_poids": 1,
    "vb_contrib": 3,
    "vb_somme": 4,
+   "ws_a": 1790,
+   "ws_acc": 19456,
+   "ws_poids": 8615656,
    "max_contrib": 4161409,
    "max_somme": 10304875,
    "somme_totale": -12807406882,
@@ -417,7 +464,8 @@
     "poids": 1591504,
     "contrib": 3179420,
     "consolide": 4484,
-    "activation": 2706
+    "activation": 2706,
+    "afferent": 1591504
    },
    "ratio_contrib": 709.0588760035682,
    "ratio_poids": 354.92952720785013,
@@ -425,6 +473,9 @@
    "vb_poids": 1,
    "vb_contrib": 3,
    "vb_somme": 4,
+   "ws_a": 1792,
+   "ws_acc": 3584,
+   "ws_poids": 1587916,
    "max_contrib": 4161409,
    "max_somme": 15359800,
    "somme_totale": -67800941,
@@ -449,7 +500,8 @@
     "poids": 1591504,
     "contrib": 3179420,
     "consolide": 4484,
-    "activation": 2706
+    "activation": 2706,
+    "afferent": 1591504
    },
    "ratio_contrib": 709.0588760035682,
    "ratio_poids": 354.92952720785013,
@@ -457,6 +509,9 @@
    "vb_poids": 1,
    "vb_contrib": 3,
    "vb_somme": 4,
+   "ws_a": 1792,
+   "ws_acc": 3584,
+   "ws_poids": 1587916,
    "max_contrib": 4161409,
    "max_somme": 18072763,
    "somme_totale": 11356219,
@@ -481,7 +536,8 @@
     "poids": 1586176,
     "contrib": 3168776,
     "consolide": 4484,
-    "activation": 2697
+    "activation": 2697,
+    "afferent": 1586188
    },
    "ratio_contrib": 706.6851025869759,
    "ratio_poids": 353.7413024085638,
@@ -489,6 +545,9 @@
    "vb_poids": 1,
    "vb_contrib": 3,
    "vb_somme": 4,
+   "ws_a": 1786,
+   "ws_acc": 3584,
+   "ws_poids": 1582600,
    "max_contrib": 4161409,
    "max_somme": 16125071,
    "somme_totale": 67288062,
@@ -513,7 +572,8 @@
     "poids": 8622664,
     "contrib": 17241740,
     "consolide": 24324,
-    "activation": 2706
+    "activation": 2706,
+    "afferent": 8638536
    },
    "ratio_contrib": 708.8365400427562,
    "ratio_poids": 354.4920243381023,
@@ -521,6 +581,9 @@
    "vb_poids": 1,
    "vb_contrib": 3,
    "vb_somme": 4,
+   "ws_a": 1792,
+   "ws_acc": 19456,
+   "ws_poids": 8619076,
    "max_contrib": 4161409,
    "max_somme": 13178307,
    "somme_totale": -10823812172,
@@ -545,7 +608,8 @@
     "poids": 8622664,
     "contrib": 17241740,
     "consolide": 24324,
-    "activation": 2706
+    "activation": 2706,
+    "afferent": 8638536
    },
    "ratio_contrib": 708.8365400427562,
    "ratio_poids": 354.4920243381023,
@@ -553,6 +617,9 @@
    "vb_poids": 1,
    "vb_contrib": 3,
    "vb_somme": 4,
+   "ws_a": 1792,
+   "ws_acc": 19456,
+   "ws_poids": 8619076,
    "max_contrib": 4161409,
    "max_somme": 15772952,
    "somme_totale": -9979292608,
@@ -577,7 +644,8 @@
     "poids": 8622664,
     "contrib": 17241740,
     "consolide": 24324,
-    "activation": 2706
+    "activation": 2706,
+    "afferent": 8638536
    },
    "ratio_contrib": 708.8365400427562,
    "ratio_poids": 354.4920243381023,
@@ -585,6 +653,9 @@
    "vb_poids": 1,
    "vb_contrib": 3,
    "vb_somme": 4,
+   "ws_a": 1792,
+   "ws_acc": 19456,
+   "ws_poids": 8619076,
    "max_contrib": 4161409,
    "max_somme": 11779978,
    "somme_totale": -9982685475,
@@ -609,7 +680,8 @@
     "poids": 1587646,
     "contrib": 3171704,
     "consolide": 4484,
-    "activation": 2706
+    "activation": 2706,
+    "afferent": 1587646
    },
    "ratio_contrib": 707.3380909901873,
    "ratio_poids": 354.06913470115967,
@@ -617,6 +689,9 @@
    "vb_poids": 1,
    "vb_contrib": 3,
    "vb_somme": 4,
+   "ws_a": 1792,
+   "ws_acc": 3584,
+   "ws_poids": 1584058,
    "max_contrib": 3321360,
    "max_somme": 10594670,
    "somme_totale": -197119189,
@@ -641,7 +716,8 @@
     "poids": 1585876,
     "contrib": 3168168,
     "consolide": 4484,
-    "activation": 2703
+    "activation": 2703,
+    "afferent": 1585880
    },
    "ratio_contrib": 706.5495093666369,
    "ratio_poids": 353.6743978590544,
@@ -649,6 +725,9 @@
    "vb_poids": 1,
    "vb_contrib": 3,
    "vb_somme": 4,
+   "ws_a": 1790,
+   "ws_acc": 3584,
+   "ws_poids": 1582292,
    "max_contrib": 2916263,
    "max_somme": 10844343,
    "somme_totale": -334415231,
@@ -673,7 +752,8 @@
     "poids": 1587646,
     "contrib": 3171704,
     "consolide": 3588,
-    "activation": 2706
+    "activation": 2706,
+    "afferent": 1587646
    },
    "ratio_contrib": 883.9754738015607,
    "ratio_poids": 442.48773690078036,
@@ -681,6 +761,9 @@
    "vb_poids": 1,
    "vb_contrib": 3,
    "vb_somme": 3,
+   "ws_a": 1792,
+   "ws_acc": 3584,
+   "ws_poids": 1584058,
    "max_contrib": 2916263,
    "max_somme": 7477560,
    "somme_totale": -221008107,
@@ -705,7 +788,8 @@
     "poids": 8636178,
     "contrib": 17268768,
     "consolide": 24324,
-    "activation": 2706
+    "activation": 2706,
+    "afferent": 8652050
    },
    "ratio_contrib": 709.9477059694129,
    "ratio_poids": 355.0476073014307,
@@ -713,6 +797,9 @@
    "vb_poids": 1,
    "vb_contrib": 3,
    "vb_somme": 4,
+   "ws_a": 1792,
+   "ws_acc": 19456,
+   "ws_poids": 8632590,
    "max_contrib": 4161409,
    "max_somme": 8396460,
    "somme_totale": -9326998017,
@@ -737,7 +824,8 @@
     "poids": 8636178,
     "contrib": 17268768,
     "consolide": 24324,
-    "activation": 2706
+    "activation": 2706,
+    "afferent": 8652050
    },
    "ratio_contrib": 709.9477059694129,
    "ratio_poids": 355.0476073014307,
@@ -745,6 +833,9 @@
    "vb_poids": 1,
    "vb_contrib": 3,
    "vb_somme": 4,
+   "ws_a": 1792,
+   "ws_acc": 19456,
+   "ws_poids": 8632590,
    "max_contrib": 4161409,
    "max_somme": 11439218,
    "somme_totale": -11369483276,
@@ -769,7 +860,8 @@
     "poids": 8636178,
     "contrib": 17268768,
     "consolide": 24324,
-    "activation": 2706
+    "activation": 2706,
+    "afferent": 8652050
    },
    "ratio_contrib": 709.9477059694129,
    "ratio_poids": 355.0476073014307,
@@ -777,6 +869,9 @@
    "vb_poids": 1,
    "vb_contrib": 3,
    "vb_somme": 4,
+   "ws_a": 1792,
+   "ws_acc": 19456,
+   "ws_poids": 8632590,
    "max_contrib": 4161409,
    "max_somme": 9780241,
    "somme_totale": -10139895714,
@@ -801,7 +896,8 @@
     "poids": 1586184,
     "contrib": 3168780,
     "consolide": 4484,
-    "activation": 2706
+    "activation": 2706,
+    "afferent": 1586184
    },
    "ratio_contrib": 706.685994647636,
    "ratio_poids": 353.743086529884,
@@ -809,6 +905,9 @@
    "vb_poids": 1,
    "vb_contrib": 3,
    "vb_somme": 4,
+   "ws_a": 1792,
+   "ws_acc": 3584,
+   "ws_poids": 1582596,
    "max_contrib": 4032377,
    "max_somme": 12147217,
    "somme_totale": -353997410,
@@ -833,7 +932,8 @@
     "poids": 1586184,
     "contrib": 3168780,
     "consolide": 4484,
-    "activation": 2706
+    "activation": 2706,
+    "afferent": 1586184
    },
    "ratio_contrib": 706.685994647636,
    "ratio_poids": 353.743086529884,
@@ -841,6 +941,9 @@
    "vb_poids": 1,
    "vb_contrib": 3,
    "vb_somme": 4,
+   "ws_a": 1792,
+   "ws_acc": 3584,
+   "ws_poids": 1582596,
    "max_contrib": 4161409,
    "max_somme": 18866161,
    "somme_totale": -177651825,
@@ -865,7 +968,8 @@
     "poids": 1586184,
     "contrib": 3168780,
     "consolide": 4484,
-    "activation": 2706
+    "activation": 2706,
+    "afferent": 1586184
    },
    "ratio_contrib": 706.685994647636,
    "ratio_poids": 353.743086529884,
@@ -873,6 +977,9 @@
    "vb_poids": 1,
    "vb_contrib": 3,
    "vb_somme": 4,
+   "ws_a": 1792,
+   "ws_acc": 3584,
+   "ws_poids": 1582596,
    "max_contrib": 4095875,
    "max_somme": 11229267,
    "somme_totale": 65199993,
@@ -897,7 +1004,8 @@
     "poids": 8637242,
     "contrib": 17270896,
     "consolide": 24324,
-    "activation": 2706
+    "activation": 2706,
+    "afferent": 8653114
    },
    "ratio_contrib": 710.0351915803321,
    "ratio_poids": 355.09135010689033,
@@ -905,6 +1013,9 @@
    "vb_poids": 1,
    "vb_contrib": 3,
    "vb_somme": 4,
+   "ws_a": 1792,
+   "ws_acc": 19456,
+   "ws_poids": 8633654,
    "max_contrib": 4161409,
    "max_somme": 51497174,
    "somme_totale": -18227677115,
@@ -929,7 +1040,8 @@
     "poids": 8637242,
     "contrib": 17270896,
     "consolide": 24324,
-    "activation": 2706
+    "activation": 2706,
+    "afferent": 8653114
    },
    "ratio_contrib": 710.0351915803321,
    "ratio_poids": 355.09135010689033,
@@ -937,6 +1049,9 @@
    "vb_poids": 1,
    "vb_contrib": 3,
    "vb_somme": 4,
+   "ws_a": 1792,
+   "ws_acc": 19456,
+   "ws_poids": 8633654,
    "max_contrib": 4161409,
    "max_somme": 31503778,
    "somme_totale": -10631400507,
@@ -961,7 +1076,8 @@
     "poids": 8637242,
     "contrib": 17270896,
     "consolide": 24324,
-    "activation": 2706
+    "activation": 2706,
+    "afferent": 8653114
    },
    "ratio_contrib": 710.0351915803321,
    "ratio_poids": 355.09135010689033,
@@ -969,6 +1085,9 @@
    "vb_poids": 1,
    "vb_contrib": 3,
    "vb_somme": 4,
+   "ws_a": 1792,
+   "ws_acc": 19456,
+   "ws_poids": 8633654,
    "max_contrib": 4161409,
    "max_somme": 28829053,
    "somme_totale": -11561904305,

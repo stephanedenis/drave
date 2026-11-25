@@ -9,12 +9,12 @@
 | Début | 2026-11-24 20:10 |
 | Durée | 2.2 h |
 | Tours | 4 |
-| Messages | 169 |
-| Appels d'outils | 193 |
+| Messages | 178 |
+| Appels d'outils | 202 |
 | Fichiers touchés | 12 |
-| Commandes | 137 |
+| Commandes | 145 |
 | Sous-agents | 0 |
-| Commits | 4 |
+| Commits | 5 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -193,7 +193,7 @@ Si le **destinataire possède les poids**, le frame d'activation (2,7 ko) reste 
 
 ### Tour 4 — en effet. Drave est basé sur les listes d'activations. ici, on ajoute des listes intermédiaires qui sont des produits de … [288 caractères tronqués]
 
-*10 appels d'outils.* Actions notables :
+*19 appels d'outils.* Actions notables :
 
 - bash — Read existing push/pull crossover report
 - bash — Read CPU cache sizes
@@ -205,6 +205,11 @@ Si le **destinataire possède les poids**, le frame d'activation (2,7 ko) reste 
 - bash — Summarize afferent frame and working sets
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-map-fold-afferent.md`
 - bash — Update state and index for map-fold fiche
+- bash — Fix counters and trim state budget
+- bash — Sync JSON counter and recheck
+- bash — Run fast gates before map-fold commit
+- bash — Stage map-fold result files
+- … et 4 autres
 
 **Synthèse produite :**
 
@@ -273,7 +278,7 @@ Je vérifie d'abord ce que le dépôt a déjà mesuré sur le croisement push/pu
 - **T1** Check trace value range and activation levels
 - **T1** Read activation levels function
 - **T1** Trace PPL activation level defaults
-- … et 97 autres
+- … et 105 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -411,4 +416,5 @@ Je vérifie d'abord ce que le dépôt a déjà mesuré sur le croisement push/pu
 - JOURNAL — LE 24/11 : LA COALESCENCE TRANCHE (JOINT ÷2 SANS PERTE, ADRESSES ×5,73), ET LA NOTE HUMAINE RESTE DANS MOTEUR" 2>&1 | tail -8
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/msg-consolidation.txt <<'EOF' CONSOLIDATION EFFÉRENTE — UNE LISTE PAR DESTINATION, SANS PERTE :
 - JOURNAL — LE 24/11 : LA CONSOLIDATION EFFÉRENTE EST MESURÉE (÷886 ADRESSES, ÷355 OCTETS, 30/30 EXACTE) ; LE FRAME CONSOLIDÉ RESTE 1,7×/9× L'ACTIVATION SI LE DES
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/msg-mapfold.txt <<'EOF' MAP-FOLD AFFÉRENT — LA CONSOLIDATION EST DIRECTION-AGNOSTIQUE (MÊME FRA
 

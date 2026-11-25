@@ -12551,3 +12551,27 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=re.sub(r\"\\| fichiers / JSON de résultats \\| \\*\\*[0-9]+\\*\\* / \\*\\*[0-9]+\\*\\* \\|\",\"| fichiers / JSON de résultats |  … [575 caractères tronqués]`
+
+  ```
+ok
+     · compteurs : en-cours.md dit 852 fichiers, le disque en a 854
+[still running after 60000ms; moved to background job bash-657]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-657", "timeout_ms": 120000, "wait": true}`
+
+  ```
+create mode 100644 reports/nuit-longueur.json
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=re.sub(r\"\\| fichiers / JSON de résultats \\| \\*\\*[0-9]+\\*\\* / \\*\\*[0-9]+\\*\\* \\|\",\"| fichiers / JSON de résultats |  … [375 caractères tronqués]`
+
+  ```
+ok
+     · compteurs : en-cours.md dit 1227 JSON, le disque en a 1228
+[still running after 60000ms; moved to background job bash-658]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+

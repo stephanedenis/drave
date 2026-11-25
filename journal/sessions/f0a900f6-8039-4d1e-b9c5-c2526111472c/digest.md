@@ -3637,3 +3637,156 @@ routeur-m1-m2.json
   ```
 
 - **job_output** `{"job_id": "bash-132", "timeout_ms": 180000, "wait": true}`
+
+  ```
+ok
+    23    g  896  4864   4316827   4864     0   887.5    8637242   17270896    24324     2706   355.1     710.0
+    23    g  896  4864   4316827   4864     0   887.5    8637242   17270896    24324     2706   355.1     710.0
+    23    g  896  4864   4316827   4864     0   887.5    8637242   17270896    24324     2706   355.1     710.0
+[stderr]
+
+real	1m21,027s
+user	1m16,388s
+sys	0m4,632s
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport json, statistics as st\nd=json.load(open('reports/consolidation-efferente.json'))\nm=d['mesures']\nfor proj in ('q','g'):\n    r=[x for x in m if x['projection']==proj]\n    print(f\"--- {proj}: {len(r)} fra … [622 caractères tronqués]`
+
+  ```
+--- q: 15 frames
+  S: 888..896
+  D: 896..896
+  paires: 784148..793958
+  poids: 1571852..1591504
+  afferent: 1571884..1591504
+  consolide: 3588..4484
+  activation: 2682..2706
+  ws_a: 1776..1792
+  ws_acc: 3584..3584
+  ws_poids: 1568296..1587916
+  afferent/efferent: 1.000000..1.000020
+--- g: 15 frames
+  S: 895..896
+  D: 4864..4864
+  paires: 4307828..4317578
+  poids: 8619240..8638744
+  afferent: 8635116..8654616
+  consolide: 24324..24324
+  activation: 2703..2706
+  ws_a: 1790..1792
+  ws_acc: 19456..19456
+  ws_poids: 8615656..8635156
+  afferent/efferent: 1.001837..1.001842
+  ```
+
+- **write** `{"content": "# Map-fold afférent — la consolidation est direction-agnostique (même frame à 0,18 % près) ; le mode est un choix de working set : pull quand S < D, push quand D < S\n\n> **Ligne de roadmap** : A6.2 (le flux) · A5.4 (le matériel) · **Date** : 2026-11-24 ·\n> **Verdict** : ✅ **la consoli … [9490 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-map-fold-afferent.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\np='docs/pilotage/en-cours.md'\ns=open(p).read()\ns=s.replace(\"; **coalescence** : joint `o+d` **÷2** ; **consolidation** **÷886** adresses / **÷355** octets, exacte ; voisines **×5,73** ([joint](../../reports/rapp … [1707 caractères tronqués]`
+
+  ```
+ok
+  ❌ 1 anomalie(s) :
+     · compteurs : en-cours.md dit 852 fichiers, le disque en a 855
+  en-cours · 1602 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  T0 max : 4002 mots (budget 4 000)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport re\np='docs/pilotage/en-cours.md'\ns=open(p).read()\ns=re.sub(r\"\\| fichiers / JSON de résultats \\| \\*\\*\\d+\\*\\* / \\*\\*\\d+\\*\\* \\|\", \"| fichiers / JSON de résultats | **855** / **1225** |\", s)\ … [328 caractères tronqués]`
+
+  ```
+53:- **A6.2 / A5** (24/11) : **17,3 Go lus** = le **chargement** (une couche : 1,96 Go) ; lot **+31 %**, cache RAM **sans effet**, manque le **flux** — [A6.2](../../reports/rapport-a6.2-residence.md) ; 27B : fenêtre **nulle**, **seul gain 0,75× : 1,55 contre 1,71 b/p** — [A5](../../reports/rapport-localite-poids-27b.md) ; **coalescence** : joint `o+d` **÷2** ; **consolidation** **÷886**/**÷355**, exacte ; **map-fold** : pull si S<D, push si D<S ([joint](../../reports/rapport-coalescence-flux.md), [consolidation](../../reports/rapport-consolidation-efferente.md), [map-fold](../../reports/rapport-map-fold-afferent.md)).
+64:| fichiers / JSON de résultats | **855** / **1225** | `reports/*.md` / `reports/*.json` |
+  T0 max : 4000 mots (budget 4 000)
+  ❌ 1 anomalie(s) :
+     · compteurs : en-cours.md dit 1225 JSON, le disque en a 1228
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| \\*\\*855\\*\\* \\/ \\*\\*1225\\*\\* |/| **855** \\/ **1228** |/' docs/pilotage/en-cours.md && python3 tools/revue_documentation.py 2>&1 | tail -2; echo \"disk: $(ls reports/*.md | wc -l) / $(ls reports/*.json | wc -l)\"" … [49 caractères tronqués]`
+
+  ```
+revue de documentation · 855 fiche(s) · 1228 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+disk: 855 / 1228
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && PORTES=\"coalescence document etat tableaux\" DELAI=600 tools/toutes-les-portes.sh 2>&1 | tail -10", "description": "Run fast gates before map-fold commit"}`
+
+  ```
+=== PASSE COMPLÈTE DES PORTES (5 portes, borne 600 s) ===
+    journaux : work/portes-1124-22h22
+  porte-bloc-tableaux    ✅                           1 s  ✅ porte bloc tableaux verte
+  porte-coalescence      ✅                           1 s  ✅ porte coalescence verte : identité, somme, annulation, joint exact, consolidation
+  porte-document         ✅                           6 s  ✅ porte document verte
+  porte-etat             ✅                           0 s  ✅ porte état verte : aucun fait commité après le dernier état
+  porte-tableaux         ✅                           1 s    ✅ la page vivante date du dernier commit (2026-11-24)
+--- 5 vertes, 0 rouges ---
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : work/portes-1124-22h22
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short | head -12; echo \"---\"; git add tools/consolidation_efferente.py reports/rapport-map-fold-afferent.md reports/consolidation-efferente.json reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md && gi … [75 caractères tronqués]`
+
+  ```
+M  docs/pilotage/en-cours.md
+ M docs/pilotage/roadmap.md
+ M reports/INDEX.md
+ M reports/consolidation-efferente.json
+ M tools/consolidation_efferente.py
+?? reports/listes-nuit-10k-hubs.json
+?? reports/rapport-map-fold-afferent.md
+---
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/roadmap.md
+M  reports/INDEX.md
+M  reports/consolidation-efferente.json
+A  reports/rapport-map-fold-afferent.md
+M  tools/consolidation_efferente.py
+?? reports/listes-nuit-10k-hubs.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git diff --cached docs/pilotage/en-cours.md | head -40; echo \"=== unstaged ===\"; git diff docs/pilotage/en-cours.md | head -20", "description": "Inspect staged state diff for concurrent edits"}`
+
+  ```
+diff --git a/docs/pilotage/en-cours.md b/docs/pilotage/en-cours.md
+index 4e515030..cacb5ac2 100644
+--- a/docs/pilotage/en-cours.md
++++ b/docs/pilotage/en-cours.md
+@@ -50,8 +50,8 @@
+ - **N4 — grammaticalité et données** (18/11) : GV **6,90 → 1,45** ; **135,5 Go** ; corpus v2 **6,90 Go** ; [grammaticalité](../../reports/rapport-grammaticalite-100m.md), [données](../../reports/rapport-donnees-inventaire.md).
+ - **N — l'entraînement et les corpus** (18-21/11) : 73 M **4,6792 → 3,0098** ; **150 M** v1 **2,844** / v2 **3,038** ; **nuit** : le palier 1 plafonne à **7,03-7,05** ; **rejeu des fenêtres** ; [nuit](../../reports/rapport-nuit-palier1-110k.md), [rejeu](../../reports/rapport-rejeu-des-fenetres.md), [sélection](../../reports/rapport-selection-contenu.md).
+ - **A2.6** (24/11) : bande **7,0 Go/s** ; **branchée** sous opt-in (**1,10 Go/jeton · 157 ms → VRAM**), **15/15** tests ; clusters **comptés**, **décision branchée** ; **clos** ; [fiche](../../reports/rapport-a2.6-branchement.md).
+-- **A6.2 / A5** (24/11) : **17,3 Go lus** = le **chargement** (une couche : 1,96 Go) ; lot **+31 %**, cache RAM **sans effet**, manque le **flux** — [A6.2](../../reports/rapport-a6.2-residence.md) ; 2
+… [3575 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"disk md/json: $(ls reports/*.md | wc -l) / $(ls reports/*.json | wc -l)\"; grep -n \"fichiers / JSON\" docs/pilotage/en-cours.md; git status --short | head -6", "description": "Check current disk counts before commit"}`
+
+  ```
+disk md/json: 855 / 1228
+64:| fichiers / JSON de résultats | **854** / **1227** | `reports/*.md` / `reports/*.json` |
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/roadmap.md
+M  reports/INDEX.md
+M  reports/consolidation-efferente.json
+A  reports/rapport-map-fold-afferent.md
+M  tools/consolidation_efferente.py
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| \\*\\*854\\*\\* \\/ \\*\\*1227\\*\\* |/| **855** \\/ **1228** |/' docs/pilotage/en-cours.md && git add docs/pilotage/en-cours.md docs/pilotage/roadmap.md reports/INDEX.md reports/consolidation-efferente.json reports/rappo … [227 caractères tronqués]`
+
+  ```
+| fichiers / JSON de résultats | **855** / **1228** | `reports/*.md` / `reports/*.json` |
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/msg-mapfold.txt <<'EOF'\nMAP-FOLD AFFÉRENT — LA CONSOLIDATION EST DIRECTION-AGNOSTIQUE (MÊME FRAME À 0,18 % PRÈS, MÊME PRÉ-ACTIVATION 30/30) ; LE MODE EST UN CHOIX DE WORKING SET : PULL SI S<D, PUSH SI D<S, ET LE FPGA REST … [1965 caractères tronqués]`

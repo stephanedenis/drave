@@ -127,6 +127,10 @@ def mesurer(q: np.ndarray, a: np.ndarray, actifs, ech: float):
     for s in range(qa.shape[1]):
         octets_adr += octets_ecarts(np.nonzero(qa[:, s])[0])
     octets_adr_cons = octets_ecarts(cons)
+    # Frame AFFÉRENT : D lignes (une par destination), écarts de SOURCE.
+    octets_adr_aff = 0
+    for d in range(q.shape[0]):
+        octets_adr_aff += octets_ecarts(actives[np.nonzero(q[d, actives])[0]])
     vb_p = octets_valeurs(qa[qa != 0])        # poids bruts : 1 o
     vb_c = octets_valeurs(C[C != 0])          # contributions
     vb_s = octets_valeurs(somme[cons])        # sommes consolidées
@@ -137,6 +141,7 @@ def mesurer(q: np.ndarray, a: np.ndarray, actifs, ech: float):
         "consolide": octets_adr_cons + len(cons) * vb_s + 4,
         "activation": taille_liste([i for i, _ in actifs],
                                    [v for _, v in actifs], 2) + 4,
+        "afferent": octets_adr_aff + paires * vb_p + 4 * (D + 1),
     }
     return {
         "S": int(len(actives)), "D": int(D), "paires": paires,
@@ -152,6 +157,8 @@ def mesurer(q: np.ndarray, a: np.ndarray, actifs, ech: float):
         "ratio_activation": (octets["activation"] / octets["consolide"])
                              if octets["consolide"] else 0.0,
         "vb_poids": int(vb_p), "vb_contrib": int(vb_c), "vb_somme": int(vb_s),
+        "ws_a": int(len(actives) * 2), "ws_acc": int(D * 4),
+        "ws_poids": int(paires * 2),
         "max_contrib": int(np.abs(C).max()), "max_somme": int(np.abs(somme).max()),
         "somme_totale": int(somme.sum()), "somme_contrib": int(C.sum()),
         "ech": float(ech),
