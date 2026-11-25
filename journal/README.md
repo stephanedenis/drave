@@ -130,6 +130,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `3f8f2bb8` | Tu travailles dans le dépôt | 2026-11-05 14:22 | 1.3 h | 1 | 108 | 1 | 0 | [rapport](sessions/3f8f2bb8-781b-44a6-9e14-58025004b6fc/rapport.md) |
 | `3fb87dc7` | Tu travailles dans le dépôt | 2026-11-05 23:24 | 1.7 h | 1 | 99 | 3 | 0 | [rapport](sessions/3fb87dc7-7d24-42e2-a68e-e37e2734b755/rapport.md) |
 | `42059fde` | Tu es vérificateur de documentation | 2026-09-30 12:20 | 0.2 h | 1 | 157 | 1 | 0 | [rapport](sessions/42059fde-f06f-4e2c-9a23-8292d887fb6e/rapport.md) |
+| `4586c3b7` | Stratégies DRave natif sur FPGA | 2026-11-24 19:12 | 0.6 h | 1 | 133 | 1 | 1 | [rapport](sessions/4586c3b7-b963-4483-8177-54150a075c38/rapport.md) |
 | `482522d1` | Tu travailles dans le dépôt | 2026-10-08 09:18 | 0.1 h | 1 | 58 | 0 | 0 | [rapport](sessions/482522d1-31f1-43eb-ae9c-a681336404f7/rapport.md) |
 | `48ec07ab` | Tu travailles dans le dépôt | 2026-10-08 09:18 | 0.1 h | 1 | 62 | 0 | 0 | [rapport](sessions/48ec07ab-ec9d-4297-a7bf-d84974667e61/rapport.md) |
 | `49721012` | Dépôt /home/stephane/GitHub/Qtrinet, s | 2026-10-27 12:11 | 0.6 h | 1 | 67 | 2 | 0 | [rapport](sessions/49721012-99c1-4d9c-967a-eee41f25ff2e/rapport.md) |
@@ -247,7 +248,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `f2f82297` | Dépôt /home/stephane/GitHub/Qtrinet, s | 2026-10-27 12:03 | 0.6 h | 1 | 106 | 2 | 0 | [rapport](sessions/f2f82297-793b-4538-952f-cb8da809229c/rapport.md) |
 | `f3ca67c4` | MISSION STRICTEMENT EN LECTURE SEULE. | 2026-10-08 09:19 | 0.0 h | 1 | 46 | 0 | 0 | [rapport](sessions/f3ca67c4-b171-4eee-9e14-29f9dd1c8c23/rapport.md) |
 | `f55ccb7b` | Tu travailles dans le dépôt | 2026-11-05 13:11 | 1.0 h | 1 | 111 | 2 | 0 | [rapport](sessions/f55ccb7b-481e-4ab6-b5b4-331dc6ff2238/rapport.md) |
-| `f782eaac` | Optimisation Drave natif par adressage Huffman | 2026-11-24 07:39 | 11.2 h | 12 | 761 | 25 | 73 | [rapport](sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) |
+| `f782eaac` | Optimisation Drave natif par adressage Huffman | 2026-11-24 07:39 | 12.1 h | 12 | 768 | 25 | 73 | [rapport](sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) |
 | `fba448b3` | Tu travailles dans le dépôt | 2026-10-02 15:03 | 0.1 h | 1 | 26 | 0 | 0 | [rapport](sessions/fba448b3-e237-4eb3-b77d-fcbf7da1c93d/rapport.md) |
 | `fbdbd6fb` | — | 2026-11-05 10:11 | 0.0 h | 0 | 0 | 0 | 0 | [rapport](sessions/fbdbd6fb-1ebc-4348-a6cc-f10faf76520b/rapport.md) |
 | `fc167f70` | Projet Drave continuer | 2026-10-14 13:07 | 118.4 h | 187 | 2339 | 80 | 279 | [rapport](sessions/fc167f70-be8b-4c63-be5e-3c0d3c0ba1c3/rapport.md) |

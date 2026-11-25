@@ -12101,3 +12101,78 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=re.sub(r\"\\*\\*Mis à jour : [^*]+\\*\\*\", \"**Mis à jour : 2026-11-24, 18 h 50 HNE (A6.2 mesuré ; bascule ~5,5e-4 ; la nuit)** … [988 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 3999 mots (budget 4 000)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[still running after 60000ms; moved to background job bash-636]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-636", "timeout_ms": 120000, "wait": true}`
+
+  ```
+create mode 100644 reports/mirroir-optimum.json
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "sleep 2100; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; echo \"--- nuit ---\"; head -4 work/listes/nuit-24-11.log 2>/dev/null; tail -4 work/listes/nuit-24-11.log 2>/dev/null; echo \"--- gpu ---\"; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,nohe … [88 caractères tronqués]`
+
+  ```
+[still running after 600000ms; moved to background job bash-637]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-637", "timeout_ms": 1500000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **job_output** `{"job_id": "bash-637", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **job_output** `{"job_id": "bash-637", "timeout_ms": 900000, "wait": true}`
+
+  ```
+mar 24 nov 2026 19:27:12 EST
+--- nuit ---
+--- gpu ---
+0, 1 MiB, 0 %
+1, 1 MiB, 0 %
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; echo \"--- nuit ---\"; head -3 work/listes/nuit-24-11.log 2>/dev/null; tail -3 work/listes/nuit-24-11.log 2>/dev/null; echo \"--- gpu ---\"; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,nohea … [129 caractères tronqués]`
+
+  ```
+mar 24 nov 2026 19:32:28 EST
+--- nuit ---
+[24/11 19:30:00] === NUIT 24 → 25/11 ===
+[24/11 19:30:00] DEBUT listes-nuit-11m-uniforme-1e3 (uniforme lr=1e-3 224×6×8×288 pas=2500 gr=1 2 3) GPU 1
+[24/11 19:30:00] DEBUT listes-nuit-11m-libre-1e3 (libre lr=1e-3 224×6×8×288 pas=2500 gr=1 2 3) GPU 0
+    pas  1250 · bpb 3.7329 · 78 s
+    pas  1875 · bpb 2.5580 · 111 s
+    pas  1875 · bpb 3.7435 · 117 s
+--- gpu ---
+0, 1318 MiB, 99 %
+1, 1372 MiB, 98 %
+3677178 /home/stephane/gpu-env/bin/python tools/bench_listes.py --variantes uniforme --densites 0.10 --graines 1 2 3 --pas 2500 --seq 192 --lot 16 --lr 1e-3 --dim 224 --blocs 6 --experts 8 --expert-hidden 288 --hub-frac 0.5 --n-lots-eval 10 --device cuda --octets-train 64000000 --octets-val 2000000 --sauver work/listes/pt-nuit/listes-nuit-11m-uniforme-1e3 --sortie reports/listes-nuit-11m-uniforme-1e3.json
+3677179 /home/stephane/gpu-env/bin/python tools/bench_listes.py --variantes libre --densites 0.10 --graines 1 2 3 --pas 2500 --seq 192 --lot 16 --lr 1e-3 --dim 224 --blocs 6 --experts 8 --expert-hidden 288 --hub-frac 0.5 --n-lots-eval 10 --device cuda --octets-train 64000000 --octets-val 2000000 --sauver work/listes/pt-nuit/listes-nuit-11m-libre-
+… [51 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sleep 2400; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; tail -3 work/listes/nuit-24-11.log; ls reports/listes-nuit-*.json 2>/dev/null | head", "description": "Relever la fin de la phase A", "timeoutMs": 2460000}`
+
+  ```
+[still running after 600000ms; moved to background job bash-639]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-639", "timeout_ms": 1800000, "wait": true}`

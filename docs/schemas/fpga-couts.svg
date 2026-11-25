@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 690" role="img">
+<title>Ce que coûte le natif 11,8 M : octets et arithmétique</title>
+<desc>Deux diagrammes : à gauche les octets du DRVM 11,8 M par catégorie, dominés par l’attention (41,5 %), les têtes (20,7 %) et les positions (15,7 %) ; à droite l’arithmétique par token, dominée par l’attention (84,4 %) contre 5,7 % pour le FFN creux.</desc>
+<rect x="0" y="0" width="1000" height="690" rx="0" fill="#fbfaf7" stroke="#fbfaf7" stroke-width="0"/>
+<text x="40" y="46" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="26" font-weight="bold" text-anchor="start" fill="#1f2933">Ce que coûte le natif 11,8 M</text>
+<text x="40" y="72" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#5b6673">Octets du DRVM (mesuré) et arithmétique par token (calculée) : l’attention domine les deux.</text>
+<rect x="40" y="110" width="430" height="480" rx="12" fill="#ffffff" stroke="#d9d2c3" stroke-width="1.3"/>
+<text x="60" y="144" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#1f2933">Octets — 11,65 Mo (mesuré)</text>
+<rect x="60.00" y="170" width="161.89" height="40" fill="#2b6cb0" stroke="#ffffff" stroke-width="1"/>
+<rect x="221.89" y="170" width="80.71" height="40" fill="#6b46c1" stroke="#ffffff" stroke-width="1"/>
+<rect x="302.60" y="170" width="61.40" height="40" fill="#b7791f" stroke="#ffffff" stroke-width="1"/>
+<rect x="364.00" y="170" width="57.15" height="40" fill="#2f855a" stroke="#ffffff" stroke-width="1"/>
+<rect x="421.16" y="170" width="20.24" height="40" fill="#c05621" stroke="#ffffff" stroke-width="1"/>
+<rect x="441.40" y="170" width="8.60" height="40" fill="#718096" stroke="#ffffff" stroke-width="1"/>
+<text x="60" y="232" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="10" font-weight="normal" text-anchor="start" fill="#5b6673">0</text>
+<text x="450" y="232" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="10" font-weight="normal" text-anchor="end" fill="#5b6673">11,65 Mo</text>
+<rect x="60" y="250" width="14" height="14" rx="3" fill="#2b6cb0"/>
+<text x="82" y="262" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#1f2933">attention</text>
+<text x="380" y="262" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="12.5" font-weight="bold" text-anchor="end" fill="#1f2933">4.84 Mo</text>
+<text x="450" y="262" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="12" font-weight="normal" text-anchor="end" fill="#5b6673">41.5 %</text>
+<rect x="60" y="280" width="14" height="14" rx="3" fill="#6b46c1"/>
+<text x="82" y="292" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#1f2933">têtes</text>
+<text x="380" y="292" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="12.5" font-weight="bold" text-anchor="end" fill="#1f2933">2.41 Mo</text>
+<text x="450" y="292" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="12" font-weight="normal" text-anchor="end" fill="#5b6673">20.7 %</text>
+<rect x="60" y="310" width="14" height="14" rx="3" fill="#b7791f"/>
+<text x="82" y="322" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#1f2933">positions</text>
+<text x="380" y="322" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="12.5" font-weight="bold" text-anchor="end" fill="#1f2933">1.83 Mo</text>
+<text x="450" y="322" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="12" font-weight="normal" text-anchor="end" fill="#5b6673">15.7 %</text>
+<rect x="60" y="340" width="14" height="14" rx="3" fill="#2f855a"/>
+<text x="82" y="352" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#1f2933">FFN</text>
+<text x="380" y="352" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="12.5" font-weight="bold" text-anchor="end" fill="#1f2933">1.71 Mo</text>
+<text x="450" y="352" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="12" font-weight="normal" text-anchor="end" fill="#5b6673">14.7 %</text>
+<rect x="60" y="370" width="14" height="14" rx="3" fill="#c05621"/>
+<text x="82" y="382" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#1f2933">pensée + pont</text>
+<text x="380" y="382" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="12.5" font-weight="bold" text-anchor="end" fill="#1f2933">0.60 Mo</text>
+<text x="450" y="382" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="12" font-weight="normal" text-anchor="end" fill="#5b6673">5.2 %</text>
+<rect x="60" y="400" width="14" height="14" rx="3" fill="#718096"/>
+<text x="82" y="412" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="12.5" font-weight="normal" text-anchor="start" fill="#1f2933">embed + normes</text>
+<text x="380" y="412" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="12.5" font-weight="bold" text-anchor="end" fill="#1f2933">0.26 Mo</text>
+<text x="450" y="412" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="12" font-weight="normal" text-anchor="end" fill="#5b6673">2.2 %</text>
+<text x="60" y="532" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#5b6673">Les positions : 15,7 % du fichier,</text>
+<text x="60" y="550" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#5b6673">0,01 % des événements → elles vont en DDR3.</text>
+<rect x="520" y="110" width="440" height="480" rx="12" fill="#ffffff" stroke="#d9d2c3" stroke-width="1.3"/>
+<text x="540" y="144" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="16" font-weight="bold" text-anchor="start" fill="#1f2933">Arithmétique — 3,06 M op./token (calculé)</text>
+<text x="540" y="193" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#1f2933">projections attention</text>
+<rect x="690" y="180" width="175.00" height="22" rx="4" fill="#2b6cb0"/>
+<text x="871.0" y="196" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#1f2933">1.204 M</text>
+<text x="540" y="231" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#1f2933">QK/AV (fenêtre 512)</text>
+<rect x="690" y="218" width="200.00" height="22" rx="4" fill="#4299e1"/>
+<text x="896.0" y="234" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#1f2933">1.376 M</text>
+<text x="540" y="269" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#1f2933">FFN creux (top-2, 10 %)</text>
+<rect x="690" y="256" width="25.31" height="22" rx="4" fill="#2f855a"/>
+<text x="721.3122965494791" y="272" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#1f2933">0.174 M</text>
+<text x="540" y="307" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#1f2933">pensée + pont</text>
+<rect x="690" y="294" width="29.17" height="22" rx="4" fill="#c05621"/>
+<text x="725.1666666666666" y="310" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#1f2933">0.201 M</text>
+<text x="540" y="345" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#1f2933">têtes octet + RSN</text>
+<rect x="690" y="332" width="12.24" height="22" rx="4" fill="#6b46c1"/>
+<text x="708.2395833333334" y="348" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#1f2933">0.084 M</text>
+<text x="540" y="383" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="11.5" font-weight="normal" text-anchor="start" fill="#1f2933">autres</text>
+<rect x="690" y="370" width="2.00" height="22" rx="4" fill="#718096"/>
+<text x="698.0" y="386" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#1f2933">0.007 M</text>
+<text x="540" y="498" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#b03a2e">Attention : 2,58 M (84,4 %).</text>
+<text x="540" y="520" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#2f855a">FFN creux : 0,17 M (5,7 %).</text>
+<text x="540" y="546" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#5b6673">QK/AV n’a pas de poids statique :</text>
+<text x="540" y="564" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#5b6673">il se calcule sur le KV, pas sur des listes.</text>
+<rect x="40" y="612" width="920" height="46" rx="8" fill="#f1ece0" stroke="#e2dac8" stroke-width="1"/>
+<text x="56" y="641" font-family="DejaVu Sans, Segoe UI, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#1f2933">Le FPGA natif doit d’abord être une machine d’attention ; le FFN creux est un bloc, pas le sujet.</text>
+</svg>

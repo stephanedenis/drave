@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-24, 18 h 50 HNE (A6.2 mesuré ; bascule ~5,5e-4 ; la nuit)**
+**Mis à jour : 2026-11-24, 19 h 40 HNE (A5.4 : six stratégies FPGA)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 
@@ -61,8 +61,8 @@
 |---|---|---|
 | portes | **93** (dont `porte-drvm-listes` le 23/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **852** / **1210** | `reports/*.md` / `reports/*.json` |
-| documents de `docs/` | **133** (hors archive et README) | `docs/**/*.md` |
+| fichiers / JSON de résultats | **852** / **1213** | `reports/*.md` / `reports/*.json` |
+| documents de `docs/` | **134** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **240** / **15** (14 terminés, 1 ouvert) | `python3 tools/audit_sessions.py` |
 | dernière passe | **22/11 22 h 51 → 23/11 00 h 49** : **91** portes, **88/3** — `indice` (829 s) et `melange` (107 s) structurelles, `sessions` transiente (heartbeat périmé de 651 min) **rejouée verte** ; machine au repos | `work/portes/nuit-1122-2250/registre.txt` |
@@ -86,7 +86,7 @@ externes** et la **prochaine action**.
 
 **Listes** : clos sur la qualité.
 **N** : un run à `--compteur-suite` (données neuves) ; la porte propre (0,29) ; N4.
-**A** : les clusters et les bandes d'A2.6 ; A3.4 (Colab), A5.4 (FPGA : P2 + RTL), A6.2.
+**A** : les clusters et les bandes d'A2.6 ; A3.4 (Colab), A5.4 (FPGA : M0/M1, P2, RTL), A6.2.
 **R** : la décision de routage du tagger (option b) ; J4 — l'or de rôles mesuré (second annotateur **0,71**, adjudication à faire).
 **B** : B13 (gold neuronal) ; B10.3. **Panini** : 26 signatures V14, calibration 42/44. **L** : la pragmatique, r353.
 **D** : la diversité — **11 livres** Wikisource (8,76 Mo) ; Gutenberg 503 ; étendre.

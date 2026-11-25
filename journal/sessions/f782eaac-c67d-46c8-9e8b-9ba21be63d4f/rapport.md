@@ -7,12 +7,12 @@
 | Identifiant | `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 07:39 |
-| Durée | 11.2 h |
+| Durée | 12.1 h |
 | Tours | 12 |
-| Messages | 769 |
-| Appels d'outils | 761 |
+| Messages | 776 |
+| Appels d'outils | 768 |
 | Fichiers touchés | 25 |
-| Commandes | 636 |
+| Commandes | 639 |
 | Sous-agents | 0 |
 | Commits | 73 |
 | Compactages de contexte | 1 |
@@ -637,7 +637,7 @@ mesure et écrire la fiche du pas à 3 graines.
 
 ### Tour 12 — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résiden … [1161 caractères tronqués]
 
-*9 appels d'outils.* Actions notables :
+*16 appels d'outils.* Actions notables :
 
 - bash — Vérifier le démarrage de la nuit
 - bash — Voir --sauver du banc
@@ -647,6 +647,9 @@ mesure et écrire la fiche du pas à 3 graines.
 - bash — Confirmer l'ordre des deux modèles
 - bash — Écrire le miroir au pas optimal
 - bash — Committer le miroir
+- bash — Attendre 19 h 30 et vérifier le démarrage
+- bash — Vérifier le démarrage effectif
+- bash — Relever la fin de la phase A
 
 **Synthèse produite :**
 
@@ -726,7 +729,7 @@ mesure et écrire la fiche du pas à 3 graines.
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 596 autres
+- … et 599 autres
 
 ## 4. Mesures et résultats marquants
 
