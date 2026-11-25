@@ -5275,3 +5275,70 @@ started background job bash-184
   ```
 
 - **job_output** `{"job_id": "bash-184", "timeout_ms": 240000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 278c1b804] SPIKEGPT-216M — LE PRÉENTRAÎNÉ SPIKE TOURNE SUR CPU : 10,3 % DE SPIKES, 2 841 IMPULSIONS ET 3,5 Ko PAR JETON, PPL 201 SUR WIKITEXT2 ; LE RÉFRACTAIRE EST DANS LE MODÈLE, LA QUALITÉ EST LE PRIX
+ 17 files changed, 1559 insertions(+), 28 deletions(-)
+ create mode 100644 reports/rapport-spikegpt-216m.md
+ create mode 100644 reports/spikegpt-216m.json
+ create mode 100644 tools/spikegpt_216m.py
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rln \"278c1b804\" journal/2026-11-25/; echo \"---\"; for f in journal/2026-11-25/*.md; do if grep -q \"278c1b804\" \"$f\"; then tail -4 \"$f\"; fi; done", "description": "Locate SpikeGPT commit in journal"}`
+
+  ```
+---
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/journal_auto.py --jour 2026-11-25 2>&1 | tail -2; grep -rln \"278c1b804\" journal/2026-11-25/", "description": "Regenerate journal to include SpikeGPT commit"}`
+
+  ```
+journal/THEMES.md
+9 fichiers écrits · 14 commits classés
+journal/2026-11-25/README.md
+journal/2026-11-25/apprentissage.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -8 journal/2026-11-25/apprentissage.md", "description": "Read SpikeGPT journal theme notes block"}`
+
+  ```
+## Mesures et rapports touchés
+
+- [reports/INDEX.md](../../reports/INDEX.md)
+- [reports/rapport-spikegpt-216m.md](../../reports/rapport-spikegpt-216m.md)
+
+<!-- notes -->
+
+<!-- /notes -->
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/apprentissage.md", "limit": 6, "offset": 28}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/apprentissage.md</path>
+<type>file</type>
+<content>
+28: 
+29: <!-- notes -->
+30: 
+31: <!-- /notes -->
+
+(End of file - total 31 lines)
+</content>
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/apprentissage.md", "new_string": "<!-- notes -->\n\n**SpikeGPT-216M (10 h 15 → 10 h 45).** Le premier préentraîné spike au banc : checkpoint public\n(Apache-2.0), code de l'auteur, CPU, 1 024 jetons de wikitext2. **PPL … [882 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/apprentissage.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add journal/2026-11-25 && git commit -m \"JOURNAL — SPIKEGPT-216M : 10,3 % DE SPIKES, 2 841 PAR JETON, 3 456 o DE FRAME, PPL 201 ; LE RÉFRACTAIRE EST DANS LE MODÈLE, LA QUALITÉ EST LE PRIX\" 2>&1 | tail -6", "description": "Commi … [52 caractères tronqués]`
+
+  ```
+started background job bash-188
+  ```
+
+- **job_output** `{"job_id": "bash-188", "timeout_ms": 240000, "wait": true}`

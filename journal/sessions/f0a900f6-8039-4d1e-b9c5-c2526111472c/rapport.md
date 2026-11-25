@@ -9,12 +9,12 @@
 | Début | 2026-11-24 20:10 |
 | Durée | 14.2 h |
 | Tours | 8 |
-| Messages | 241 |
-| Appels d'outils | 271 |
-| Fichiers touchés | 17 |
-| Commandes | 184 |
+| Messages | 248 |
+| Appels d'outils | 278 |
+| Fichiers touchés | 18 |
+| Commandes | 188 |
 | Sous-agents | 0 |
-| Commits | 9 |
+| Commits | 10 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -376,7 +376,7 @@ Le papier SpikeGPT annonce « compétitif avec les modèles non-spikes sur ses b
 
 ### Tour 8 — go
 
-*25 appels d'outils.* Actions notables :
+*32 appels d'outils.* Actions notables :
 
 - bash — Check Python, torch, HF hub, disk, GPU
 - bash — List SpikeGPT checkpoint files on Hugging Face
@@ -392,7 +392,7 @@ Le papier SpikeGPT annonce « compétitif avec les modèles non-spikes sur ses b
 - bash — Install tokenizers and verify torch
 - bash — Check LIFNode defaults in vendored spikingjelly
 - bash — Smoke-test SpikeGPT load, forward and spike hooks
-- … et 11 autres
+- … et 17 autres
 
 **Synthèse produite :**
 
@@ -423,6 +423,7 @@ Je vérifie l'environnement (torch, CPU/GPU, espace), la liste exacte des fichie
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/modele.md` | 0 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/spikegpt_216m.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-spikegpt-216m.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/apprentissage.md` | 0 | 1 |
 
 ### Commandes exécutées (échantillon)
 
@@ -466,7 +467,7 @@ Je vérifie l'environnement (torch, CPU/GPU, espace), la liste exacte des fichie
 - **T1** Check trace value range and activation levels
 - **T1** Read activation levels function
 - **T1** Trace PPL activation level defaults
-- … et 144 autres
+- … et 148 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -609,4 +610,5 @@ Je vérifie l'environnement (torch, CPU/GPU, espace), la liste exacte des fichie
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/impulsions_activation.py reports/rapport-impulsions-activation.md reports/impulsions-activat
 - JOURNAL — IMPULSIONS : LE TAUX 8 BITS PAR VECTEUR PASSE (26,86 CONTRE 27,52) ; L'IMPULSION UNIQUE PAR CYCLE (2 412) ET LA DÉSYNCHRONISATION (13 M) NE PASSENT PA
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/spikegpt_216m.py reports/rapport-spikegpt-216m.md reports/spikegpt-216m.json reports/INDEX.m
+- JOURNAL — SPIKEGPT-216M : 10,3 % DE SPIKES, 2 841 PAR JETON, 3 456 o DE FRAME, PPL 201 ; LE RÉFRACTAIRE EST DANS LE MODÈLE, LA QUALITÉ EST LE PRIX" 2>&1 | tail 
 

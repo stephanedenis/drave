@@ -5,12 +5,13 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**13 commits** · **2 session(s)** · **6 thème(s)**
+**14 commits** · **2 session(s)** · **7 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
+| apprentissage | 1 | [apprentissage.md](apprentissage.md) |
 | distribue | 1 | [distribue.md](distribue.md) |
 | docs | 4 | [docs.md](docs.md) |
 | memoire | 3 | [memoire.md](memoire.md) |
@@ -42,6 +43,7 @@
 | 07:46 | `39a9cb781` | NUIT — LE COÛT DE LA PARCIMONIE DÉCROÎT AVEC LA TAILLE ET LE RATTRAPAGE N'EXISTE QU'AU GRAND MODÈLE : +0,315 (2,76 M À 20 000), +0,210 (11,3 M), +0,118 (34,3 M À 10 000) ; LE PETIT ÉCART GRANDIT AU LIEU DE SE RÉSORBER |
 | 08:45 | `0680682a6` | IMPULSIONS — LE TAUX 8 BITS PAR VECTEUR PASSE (26,86 CONTRE 27,52), L'IMPULSION UNIQUE PAR CYCLE NON (N=64 : 2 412) ET LA DÉSYNCHRONISATION NON (13 M) ; LE 8 BITS EXIGE LA LUT UNAIRE, L'ÉCHELLE PAR VECTEUR ET LE RESET SYNCHRONISÉ |
 | 08:49 | `54f1ed2a6` | JOURNAL — IMPULSIONS : LE TAUX 8 BITS PAR VECTEUR PASSE (26,86 CONTRE 27,52) ; L'IMPULSION UNIQUE PAR CYCLE (2 412) ET LA DÉSYNCHRONISATION (13 M) NE PASSENT PAS |
+| 10:21 | `278c1b804` | SPIKEGPT-216M — LE PRÉENTRAÎNÉ SPIKE TOURNE SUR CPU : 10,3 % DE SPIKES, 2 841 IMPULSIONS ET 3,5 Ko PAR JETON, PPL 201 SUR WIKITEXT2 ; LE RÉFRACTAIRE EST DANS LE MODÈLE, LA QUALITÉ EST LE PRIX |
 
 ## Le récit de la journée (écrit à la main)
 
