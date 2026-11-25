@@ -26,5 +26,15 @@
 - [reports/rapport-campagne-w2048.md](../../reports/rapport-campagne-w2048.md)
 
 <!-- notes -->
-
+**Impulsions (00 h 30 → 01 h).** Les deux listes d'activation par couche sont converties en
+trains, **poids locaux au récepteur** (aucun poids transmis). **8 bits par vecteur** : PPL
+**26,86** contre **27,52** exact — dans le bruit, l'encodage 8 bits ne dégrade pas. **Échelle
+globale** : **89,8** (×3,27, 3 224 saturations) — la calibration est le piège. **Une impulsion
+par cycle** (réfractaire) : N=64 **2 412**, N=1 **15 M** — la variance du taux est trop grande
+pour un modèle analogique. **Sans synchronisation** : **13 M** — la permutation des sources
+détruit l'adressage relatif ; le reset synchronisé est obligatoire. Le 8 bits exige donc la
+**LUT unaire** (compte exact, plusieurs impulsions/cycle), l'**échelle par vecteur** et le
+**reset**. Énergie : 13,87 impulsions/source (1,7× le binaire 8 bits), 256 créneaux de frame,
+3,6× le temps à 1 GHz contre 112,5 MHz, compensé par 896 voies spatiales.
+[Fiche](../reports/rapport-impulsions-activation.md).
 <!-- /notes -->

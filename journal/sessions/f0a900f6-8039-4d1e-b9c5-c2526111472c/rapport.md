@@ -9,12 +9,12 @@
 | Début | 2026-11-24 20:10 |
 | Durée | 12.6 h |
 | Tours | 6 |
-| Messages | 204 |
-| Appels d'outils | 224 |
-| Fichiers touchés | 14 |
-| Commandes | 158 |
+| Messages | 211 |
+| Appels d'outils | 231 |
+| Fichiers touchés | 15 |
+| Commandes | 161 |
 | Sous-agents | 0 |
-| Commits | 7 |
+| Commits | 8 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -290,7 +290,7 @@ Ce qu'il change, c'est la **régularité** :
 
 ### Tour 6 — fais des essais que un petit modèle quantifié. note que les poids ne sont pas transmis et que l'effet d'activation préco … [764 caractères tronqués]
 
-*12 appels d'outils.* Actions notables :
+*19 appels d'outils.* Actions notables :
 
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/impulsions_activation.py`
 - bash — Fix phase model and smoke-test spike simulation
@@ -302,6 +302,11 @@ Ce qu'il change, c'est la **régularité** :
 - bash — Update state, roadmap and index for spike results
 - bash — Sync counters and check tree
 - bash — Commit spike-train experiment results
+- bash — Check date, review and counters after commit
+- bash — Check state bullet and new journal file
+- read
+- edit `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/modele.md`
+- … et 1 autres
 
 **Synthèse produite :**
 
@@ -327,6 +332,7 @@ Ce qu'il change, c'est la **régularité** :
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-map-fold-afferent.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/impulsions_activation.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-impulsions-activation.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/modele.md` | 0 | 1 |
 
 ### Commandes exécutées (échantillon)
 
@@ -370,7 +376,7 @@ Ce qu'il change, c'est la **régularité** :
 - **T1** Check trace value range and activation levels
 - **T1** Read activation levels function
 - **T1** Trace PPL activation level defaults
-- … et 118 autres
+- … et 121 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -511,4 +517,5 @@ Ce qu'il change, c'est la **régularité** :
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/msg-mapfold.txt <<'EOF' MAP-FOLD AFFÉRENT — LA CONSOLIDATION EST DIRECTION-AGNOSTIQUE (MÊME FRA
 - JOURNAL — MAP-FOLD : LA CONSOLIDATION EST DIRECTION-AGNOSTIQUE (MÊME FRAME, MÊMES PRÉ-ACTIVATIONS 30/30) ; LE MODE EST UN WORKING SET (PULL SI S<D, PUSH SI D<S)
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/impulsions_activation.py reports/rapport-impulsions-activation.md reports/impulsions-activat
+- JOURNAL — IMPULSIONS : LE TAUX 8 BITS PAR VECTEUR PASSE (26,86 CONTRE 27,52) ; L'IMPULSION UNIQUE PAR CYCLE (2 412) ET LA DÉSYNCHRONISATION (13 M) NE PASSENT PA
 

@@ -13,7 +13,7 @@ chaque rapport renvoie à son jour et à `en-cours`.
 
 | jour | index | thèmes |
 |---|---|---|
-| **2026-11-25** | [2026-11-25/README.md](2026-11-25/README.md) | [distribue](2026-11-25/distribue.md) · [docs](2026-11-25/docs.md) · [memoire](2026-11-25/memoire.md) · [mesures](2026-11-25/mesures.md) · [moteur](2026-11-25/moteur.md) |
+| **2026-11-25** | [2026-11-25/README.md](2026-11-25/README.md) | [distribue](2026-11-25/distribue.md) · [docs](2026-11-25/docs.md) · [memoire](2026-11-25/memoire.md) · [mesures](2026-11-25/mesures.md) · [modele](2026-11-25/modele.md) · [moteur](2026-11-25/moteur.md) |
 | **2026-11-24** | [2026-11-24/README.md](2026-11-24/README.md) | [attention](2026-11-24/attention.md) · [distribue](2026-11-24/distribue.md) · [docs](2026-11-24/docs.md) · [memoire](2026-11-24/memoire.md) · [mesures](2026-11-24/mesures.md) · [modele](2026-11-24/modele.md) · [moteur](2026-11-24/moteur.md) · [portes](2026-11-24/portes.md) |
 | **2026-11-23** | [2026-11-23/README.md](2026-11-23/README.md) | [distribue](2026-11-23/distribue.md) · [docs](2026-11-23/docs.md) · [memoire](2026-11-23/memoire.md) · [mesures](2026-11-23/mesures.md) · [modele](2026-11-23/modele.md) · [moteur](2026-11-23/moteur.md) · [outils](2026-11-23/outils.md) · [portes](2026-11-23/portes.md) |
 | **2026-11-22** | [2026-11-22/README.md](2026-11-22/README.md) | [attention](2026-11-22/attention.md) · [distribue](2026-11-22/distribue.md) · [docs](2026-11-22/docs.md) · [memoire](2026-11-22/memoire.md) · [mesures](2026-11-22/mesures.md) · [modele](2026-11-22/modele.md) · [moteur](2026-11-22/moteur.md) |
@@ -245,7 +245,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `ee19a880` | Tu travailles dans le dépôt | 2026-10-08 09:18 | 0.1 h | 1 | 43 | 0 | 0 | [rapport](sessions/ee19a880-cc76-4c5c-9fe0-5972bd73b533/rapport.md) |
 | `eedb7a58` | Tu travailles dans le dépôt | 2026-11-06 18:33 | 2.3 h | 1 | 161 | 7 | 0 | [rapport](sessions/eedb7a58-2a33-4caa-8509-f46d9e328080/rapport.md) |
 | `f0969e87` | Optimiser couches linguistiques jeux symboliques | 2026-10-25 21:28 | 89.0 h | 172 | 3209 | 53 | 211 | [rapport](sessions/f0969e87-af0c-43b1-93cf-f278d9c90846/rapport.md) |
-| `f0a900f6` | Optimisation flux événements par coalescence | 2026-11-24 20:10 | 12.6 h | 6 | 224 | 14 | 7 | [rapport](sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/rapport.md) |
+| `f0a900f6` | Optimisation flux événements par coalescence | 2026-11-24 20:10 | 12.6 h | 6 | 231 | 15 | 8 | [rapport](sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/rapport.md) |
 | `f2de810a` | Tu travailles dans le dépôt | 2026-10-02 15:03 | 0.2 h | 1 | 63 | 0 | 0 | [rapport](sessions/f2de810a-b765-444d-b3cc-d8fce1ba2105/rapport.md) |
 | `f2f82297` | Dépôt /home/stephane/GitHub/Qtrinet, s | 2026-10-27 12:03 | 0.6 h | 1 | 106 | 2 | 0 | [rapport](sessions/f2f82297-793b-4538-952f-cb8da809229c/rapport.md) |
 | `f3ca67c4` | MISSION STRICTEMENT EN LECTURE SEULE. | 2026-10-08 09:19 | 0.0 h | 1 | 46 | 0 | 0 | [rapport](sessions/f3ca67c4-b171-4eee-9e14-29f9dd1c8c23/rapport.md) |

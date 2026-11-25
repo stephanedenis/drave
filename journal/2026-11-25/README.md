@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**11 commits** · **2 session(s)** · **6 thème(s)**
+**12 commits** · **2 session(s)** · **6 thème(s)**
 
 ## Thèmes du jour
 
@@ -13,7 +13,7 @@
 |---|---|---|
 | distribue | 1 | [distribue.md](distribue.md) |
 | docs | 4 | [docs.md](docs.md) |
-| memoire | 1 | [memoire.md](memoire.md) |
+| memoire | 2 | [memoire.md](memoire.md) |
 | mesures | 3 | [mesures.md](mesures.md) |
 | modele | 1 | [modele.md](modele.md) |
 | moteur | 1 | [moteur.md](moteur.md) |
@@ -40,6 +40,7 @@
 | 03:40 | `e5447a23f` | ÉTAT — 3 998 MOTS |
 | 07:07 | `f820e8b47` | PORTES — LA PASSE DE FIN DE NUIT (5 H) : 93 PORTES, 90/3 ; INDICE ET MELANGE STRUCTURELLES, SESSIONS DE CIRCONSTANCE (HEARTBEAT RAFRAÎCHI, VERT APRÈS) ; LES PORTES DU CHANTIER LISTES SONT VERTES |
 | 07:46 | `39a9cb781` | NUIT — LE COÛT DE LA PARCIMONIE DÉCROÎT AVEC LA TAILLE ET LE RATTRAPAGE N'EXISTE QU'AU GRAND MODÈLE : +0,315 (2,76 M À 20 000), +0,210 (11,3 M), +0,118 (34,3 M À 10 000) ; LE PETIT ÉCART GRANDIT AU LIEU DE SE RÉSORBER |
+| 08:45 | `0680682a6` | IMPULSIONS — LE TAUX 8 BITS PAR VECTEUR PASSE (26,86 CONTRE 27,52), L'IMPULSION UNIQUE PAR CYCLE NON (N=64 : 2 412) ET LA DÉSYNCHRONISATION NON (13 M) ; LE 8 BITS EXIGE LA LUT UNAIRE, L'ÉCHELLE PAR VECTEUR ET LE RESET SYNCHRONISÉ |
 
 ## Le récit de la journée (écrit à la main)
 

@@ -4258,3 +4258,100 @@ started background job bash-158
   ```
 
 - **job_output** `{"job_id": "bash-158", "timeout_ms": 240000, "wait": true}`
+
+  ```
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/roadmap.md
+M  reports/INDEX.md
+A  reports/impulsions-activation.json
+A  reports/rapport-impulsions-activation.md
+A  tools/impulsions_activation.py
+  ✅ index : aucun fait stagé sans état
+[s/v7 0680682a6] IMPULSIONS — LE TAUX 8 BITS PAR VECTEUR PASSE (26,86 CONTRE 27,52), L'IMPULSION UNIQUE PAR CYCLE NON (N=64 : 2 412) ET LA DÉSYNCHRONISATION NON (13 M) ; LE 8 BITS EXIGE LA LUT UNAIRE, L'ÉCHELLE PAR VECTEUR ET LE RESET SYNCHRONISÉ
+ 20 files changed, 1052 insertions(+), 52 deletions(-)
+ create mode 100644 journal/2026-11-25/modele.md
+ create mode 100644 reports/impulsions-activation.json
+ create mode 100644 reports/rapport-impulsions-activation.md
+ create mode 100644 tools/impulsions_activation.py
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; python3 tools/revue_documentation.py 2>&1 | tail -3; python3 tools/taille_documents.py 2>&1 | grep \"T0 max\"; echo \"disk: $(ls reports/*.md | wc -l) / $(ls reports/*.json | wc -l)\"; grep -n \"Mis à jour\\|fichiers / JSON\" d … [99 caractères tronqués]`
+
+  ```
+mer 25 nov 2026 08:48:33 EST
+  revue de documentation · 856 fiche(s) · 1237 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  T0 max : 3993 mots (budget 4 000)
+disk: 856 / 1237
+3:**Mis à jour : 2026-11-25, 7 h 10 HNE (nuit close ; passe 93 portes, 90/3)**
+64:| fichiers / JSON de résultats | **856** / **1237** | `reports/*.md` / `reports/*.json` |
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -o \"impulsions[^.;]*\" docs/pilotage/en-cours.md | head -2; echo \"---\"; ls journal/2026-11-25/ 2>/dev/null; tail -4 journal/2026-11-25/modele.md 2>/dev/null; git status --short | head", "description": "Check state bullet and  … [18 caractères tronqués]`
+
+  ```
+impulsions** : 8 bits **26,86**, 1/cycle **2 412**, sans sync **13 M** ([consolidation](
+impulsions](
+---
+distribue.md
+docs.md
+memoire.md
+mesures.md
+modele.md
+moteur.md
+README.md
+
+<!-- notes -->
+
+<!-- /notes -->
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/modele.md", "limit": 8, "offset": 20}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/modele.md</path>
+<type>file</type>
+<content>
+20: 
+21: - `f0a900f6-8039-4d1e-b9c5-c2526111472c` — Optimisation flux événements par coalescence (début 2026-11-24 20:10, 12.6 h) → [rapport](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/rapport.md) · [digest](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/digest.md)
+22: - `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` — Optimisation Drave natif par adressage Huffman (début 2026-11-24 07:39, 24.2 h) → [rapport](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) · [digest](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md)
+23: 
+24: ## Mesures et rapports touchés
+25: 
+26: - [reports/rapport-campagne-w2048.md](../../reports/rapport-campagne-w2048.md)
+27: 
+
+(Showing lines 20-27 of 30. Use offset=28 to continue.)
+</content>
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/modele.md", "limit": 5, "offset": 26}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/modele.md</path>
+<type>file</type>
+<content>
+26: - [reports/rapport-campagne-w2048.md](../../reports/rapport-campagne-w2048.md)
+27: 
+28: <!-- notes -->
+29: 
+30: <!-- /notes -->
+
+(End of file - total 30 lines)
+</content>
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/modele.md", "new_string": "<!-- notes -->\n\n**Impulsions (00 h 30 → 01 h).** Les deux listes d'activation par couche sont converties en\ntrains, **poids locaux au récepteur** (aucun poids transmis). **8 bits par vecte … [872 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/modele.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add journal/2026-11-25/modele.md && git commit -m \"JOURNAL — IMPULSIONS : LE TAUX 8 BITS PAR VECTEUR PASSE (26,86 CONTRE 27,52) ; L'IMPULSION UNIQUE PAR CYCLE (2 412) ET LA DÉSYNCHRONISATION (13 M) NE PASSENT PAS\" 2>&1 | tail - … [80 caractères tronqués]`
+
+  ```
+started background job bash-161
+  ```
+
+- **job_output** `{"job_id": "bash-161", "timeout_ms": 240000, "wait": true}`

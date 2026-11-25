@@ -4,16 +4,22 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (1)
+## Commits du jour (2)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 07:07 | `f820e8b47` | PORTES — LA PASSE DE FIN DE NUIT (5 H) : 93 PORTES, 90/3 ; INDICE ET MELANGE STRUCTURELLES, SESSIONS DE CIRCONSTANCE (HEARTBEAT RAFRAÎCHI, VERT APRÈS) ; LES PORTES DU CHANTIER LISTES SONT VERTES | `en-cours.md`, `references-non-regression.md`, `README.md` (+9) |
+| 08:45 | `0680682a6` | IMPULSIONS — LE TAUX 8 BITS PAR VECTEUR PASSE (26,86 CONTRE 27,52), L'IMPULSION UNIQUE PAR CYCLE NON (N=64 : 2 412) ET LA DÉSYNCHRONISATION NON (13 M) ; LE 8 BITS EXIGE LA LUT UNAIRE, L'ÉCHELLE PAR VECTEUR ET LE RESET SYNCHRONISÉ | `en-cours.md`, `roadmap.md`, `README.md` (+17) |
 
 ## Sessions actives ce jour
 
 - `f0a900f6-8039-4d1e-b9c5-c2526111472c` — Optimisation flux événements par coalescence (début 2026-11-24 20:10, 12.6 h) → [rapport](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/rapport.md) · [digest](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/digest.md)
 - `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` — Optimisation Drave natif par adressage Huffman (début 2026-11-24 07:39, 24.2 h) → [rapport](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) · [digest](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md)
+
+## Mesures et rapports touchés
+
+- [reports/INDEX.md](../../reports/INDEX.md)
+- [reports/rapport-impulsions-activation.md](../../reports/rapport-impulsions-activation.md)
 
 <!-- notes -->
 
