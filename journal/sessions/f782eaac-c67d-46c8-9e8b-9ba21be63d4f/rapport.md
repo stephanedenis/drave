@@ -7,14 +7,14 @@
 | Identifiant | `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 07:39 |
-| Durée | 12.1 h |
+| Durée | 12.6 h |
 | Tours | 12 |
-| Messages | 776 |
-| Appels d'outils | 768 |
+| Messages | 782 |
+| Appels d'outils | 774 |
 | Fichiers touchés | 25 |
-| Commandes | 639 |
+| Commandes | 642 |
 | Sous-agents | 0 |
-| Commits | 73 |
+| Commits | 74 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -637,7 +637,7 @@ mesure et écrire la fiche du pas à 3 graines.
 
 ### Tour 12 — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résiden … [1161 caractères tronqués]
 
-*16 appels d'outils.* Actions notables :
+*22 appels d'outils.* Actions notables :
 
 - bash — Vérifier le démarrage de la nuit
 - bash — Voir --sauver du banc
@@ -650,6 +650,9 @@ mesure et écrire la fiche du pas à 3 graines.
 - bash — Attendre 19 h 30 et vérifier le démarrage
 - bash — Vérifier le démarrage effectif
 - bash — Relever la fin de la phase A
+- bash — Table de la phase A (11,3 M, 3 graines)
+- bash — Écrire la phase A de la nuit
+- bash — Committer la phase A
 
 **Synthèse produite :**
 
@@ -729,7 +732,7 @@ mesure et écrire la fiche du pas à 3 graines.
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 599 autres
+- … et 602 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -950,4 +953,5 @@ mesure et écrire la fiche du pas à 3 graines.
 - A6.2 — LE CONTRÔLE À CHAUD : UNE SECONDE EXÉCUTION RELIT 16,1 Go (31 510 888 BLOCS) — CHAQUE DÉMARRAGE RELIT LE MODÈLE, C'EST BIEN LE CHARGEMENT" 2>&1 | tail -1
 - ÉTAT — EN-TÊTE RESSERRÉ (3 999 MOTS)" 2>&1 | tail -1; date
 - MIROIR AU PAS JUSTE — LE DENSE GAGNE À L'ENTRÉE (3,1280 CONTRE 3,1630) ET À LA SORTIE (0,951 CONTRE 0,868 DE MOTS VALIDES) : LE GAIN DU MASQUE À lr ÉLEVÉ ÉTAIT 
+- NUIT PHASE A — LE SIGNE SUIT LE PAS À 11,3 M AUSSI, 3 GRAINES : −1,25 BPB À 1e-3 (25 ÉCARTS-TYPES), +0,008 À 5e-4 (ÉGALITÉ) ; LA BIFURCATION N'EST PAS UNE AFFAI
 

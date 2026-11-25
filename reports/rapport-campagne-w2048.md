@@ -136,6 +136,20 @@ Le contrôle d'init écarte déjà la seule version « naive » de (ii).
 contre **966,0** pour les écarts, soit **−38,9 %**, et Huffman **2 005,6** (×3,4) — la même
 hiérarchie, au troisième point de mesure.
 
+## 5 quater. La nuit, phase A : 11,3 M à 3 graines, le signe suit le pas (erreurs comprises)
+
+La campagne de nuit refait la comparaison à **11,3 M** (d_model 224, 6 blocs, 8 experts × 288),
+**3 graines**, `seq` 192, lot 16 :
+
+| pas | dense | masqué 10 % | écart |
+|---|---:|---:|---:|
+| **1e-3** | 3,7872 ± 0,0457 | **2,5370 ± 0,0136** | **−1,2502** |
+| **5e-4** | **2,5533 ± 0,0647** | 2,5619 ± 0,0177 | **+0,0085** |
+
+**Le signe bascule, et l'écart-type ne le sauve pas** : à 1e-3 le masqué gagne de 1,25 bpb (25 fois
+l'écart-type du dense), à 5e-4 le dense reprend de 0,0085 (moins d'un écart-type — statistiquement
+à égalité). La bifurcation du § 5 bis se retrouve donc **à 11,3 M**, pas seulement à 2,76 M.
+
 ## 5 ter. Le miroir au pas optimal : la sortie confirme l'entrée
 
 Règle 6 : la mesure d'entrée (bpb) se double d'une mesure de **sortie**. Au meilleur pas (5e-4),

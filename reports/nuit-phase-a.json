@@ -1,0 +1,26 @@
+{
+ "schema": "drave.nuit-phase-a",
+ "version": 1,
+ "date": "2026-11-24",
+ "modele": "11,3 M (d_model 224, 6 blocs, 8 experts x 288, W=2304)",
+ "dispositif": "bench_listes, 2500 pas, seq 192, lot 16, 3 graines, GPU 0 et 1",
+ "points": [
+  {
+   "lr": "1e-3",
+   "dense": 3.7872,
+   "dense_sd": 0.0457,
+   "masque": 2.537,
+   "masque_sd": 0.0136,
+   "ecart": -1.2502
+  },
+  {
+   "lr": "5e-4",
+   "dense": 2.5533,
+   "dense_sd": 0.0647,
+   "masque": 2.5619,
+   "masque_sd": 0.0177,
+   "ecart": 0.0085
+  }
+ ],
+ "verdict": "le signe bascule entre 5e-4 et 1e-3 a 11,3 M aussi : -1,25 bpb a 1e-3 (25 ecarts-types), +0,008 (moins d'un ecart-type, egalite) a 5e-4"
+}

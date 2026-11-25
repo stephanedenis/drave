@@ -7,12 +7,12 @@
 | Identifiant | `4586c3b7-b963-4483-8177-54150a075c38` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 19:12 |
-| Durée | 0.6 h |
+| Durée | 0.7 h |
 | Tours | 1 |
-| Messages | 110 |
-| Appels d'outils | 136 |
+| Messages | 113 |
+| Appels d'outils | 138 |
 | Fichiers touchés | 1 |
-| Commandes | 106 |
+| Commandes | 108 |
 | Sous-agents | 0 |
 | Commits | 2 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — étudie différe3ntes stratégies d'implémentation d'architecture drave natif sur fpga
 
-*136 appels d'outils.* Actions notables :
+*138 appels d'outils.* Actions notables :
 
 - bash — List repository root and docs
 - bash — Find existing FPGA mentions
@@ -41,11 +41,51 @@
 - bash — Inspect FPGA repo structure and README
 - bash — Read board hardware reference
 - bash — Read event PE and DDR3 reader reports
-- … et 108 autres
+- … et 110 autres
 
 **Synthèse produite :**
 
-⏵ Mise à jour du compteur JSON (run de nuit concurrent) pour laisser l'état cohérent
+⏵ Étude FPGA terminée, commitée et vérifiée
+
+L'étude est dans **[`docs/implantation/strategies-fpga.md`](../docs/implantation/strategies-fpga.md)**, avec deux schémas : [`fpga-strategies.svg`](../docs/schemas/fpga-strategies.svg) et [`fpga-couts.svg`](../docs/schemas/fpga-couts.svg). Commit : `ed902a66` (état synchronisé par `9537f909`).
+
+\## Le résultat qui change la question
+
+Le natif 11,8 M n'est **pas** le 0,5 B :
+
+| | 0,5 B Q8 | natif 11,8 M |
+|---|---:|---:|
+| événements/token | **352,8 M** (mesuré) | **1,68 M** (calculé) |
+| octets de listes/token | ~0,7 Go | **3,36 Mo** |
+| tok/s, une carte, limite DDR3 | 13,7 (projeté) | **2,0 k** (calculé) |
+| poids quantifiés | ~0,5 Go | **3,61 Mo** (mesuré, variante 11,3 M) |
+
+Mais le point contre-intuitif : **le natif 11 M est dominé par l'attention**, pas par le FFN creux.
+
+- **84,4 %** de l'arithmétique : projections d'attention 1,20 M + QK/AV 1,38 M ;
+- **5,7 %** seulement pour le FFN creux (0,17 M), malgré ses 9,3 M de paramètres ;
+- **42 %** des octets du DRVM sont l'attention, **15 %** le FFN ; les positions pèsent **16 %** du fichier mais **0,01 %** des événements.
+
+Un moteur d'événements homogène optimise donc la mauvaise moitié du problème. La bonne implantation est **hétérogène par bloc** : DSP pour l'attention, LUT/événements pour le FFN, ALU et séquenceur pour les normes, le k-WTA, les routes et les sorties précoces.
+
+\## Les six stratégies
+
+| stratégie | 11,8 M (projeté) | verdict |
+|---|---:|---|
+| **S1 — flux DDR3** | 1,5–2,5 k tok/s | bring-up, secours, modèles > 12 M ; briques déjà vérifiées |
+| **S2 — résident M20K homogène** | 6–20 k tok/s | bon si le FFN domine ; plafonné par QK/AV dynamique |
+| **S3 — hétérogène par bloc** | **10–40 k tok/s** | **le meilleur fit pour `drave-n0`** ; DSP + événements + ALU |
+| **S4 — pipeline 4 cartes** | 30–80 k tok/s (4×) | capacité et démonstration du réparti ; ring à apprivoiser |
+| **S5 — répliques 4 cartes** | 40–80 k tok/s (4×) | service ; le modèle doit tenir sur une carte |
+| **S6 — bit-sériel / ternaire** | 2–4× densité | seulement avec un modèle **entraîné** ternaire |
+| **S0 — GPU (contrôle)** | 30–100 k tok/s | reste devant en débit dense ; le FPGA ne gagne pas là |
+
+La recommandation : **S3** si le fit passe, sinon **S4-2/S4-4** (capacité, 34 M+) ou **S1** (une carte, DDR3). **S5** pour le service. Le GPU reste le contrôle négatif : si la seule métrique est le tok/s dense, il gagne.
+
+\## Le fit est conditionnel — et c'est la première mesure
+
+Le pr
+… [1691 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -97,7 +137,7 @@
 - **T1** Break down DRVM tensor bytes by category
 - **T1** Break down DRVM tensor bytes by category
 - **T1** Inspect DRVM tensor entry structure
-- … et 66 autres
+- … et 68 autres
 
 ## 4. Mesures et résultats marquants
 

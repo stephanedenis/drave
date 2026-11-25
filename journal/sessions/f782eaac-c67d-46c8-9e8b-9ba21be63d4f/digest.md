@@ -12176,3 +12176,64 @@ The command keeps running in the background. You will be notified when it finish
   ```
 
 - **job_output** `{"job_id": "bash-639", "timeout_ms": 1800000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **job_output** `{"job_id": "bash-639", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **job_output** `{"job_id": "bash-639", "timeout_ms": 900000, "wait": true}`
+
+  ```
+mar 24 nov 2026 20:13:01 EST
+    pas  1250 · bpb 2.4907 · 396 s
+    pas  1250 · bpb 2.5578 · 430 s
+    pas  1875 · bpb 2.3391 · 594 s
+reports/listes-nuit-11m-libre-1e3.json
+reports/listes-nuit-11m-libre-5e4.json
+reports/listes-nuit-11m-uniforme-1e3.json
+reports/listes-nuit-11m-uniforme-5e4.json
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/table_nuit.py 2>&1 | head -20", "description": "Table de la phase A (11,3 M, 3 graines)"}`
+
+  ```
+### 11m
+| pas | dense (n) | masqué (n) | écart masqué − dense |
+|---|---:|---:|---:|
+| 1e3 | 3.7872 ± 0.0457 (3) | 2.5370 ± 0.0136 (3) | -1.2502 |
+| 5e4 | 2.5533 ± 0.0647 (3) | 2.5619 ± 0.0177 (3) | +0.0085 |
+
+**Le signe suit-il le pas ?**
+- `1e3` : 11m -1.250
+- `5e4` : 11m +0.009
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, json\np=pathlib.Path(\"reports/rapport-campagne-w2048.md\"); s=p.read_text()\ns=s.replace(\"## 5 ter. Le miroir au pas optimal\",\n\"\"\"## 5 quater. La nuit, phase A : 11,3 M à 3 graines, le signe  … [2289 caractères tronqués]`
+
+  ```
+ok
+ok
+  T0 max : 4008 mots (budget 4 000)
+     · compteurs : en-cours.md dit 1211 JSON, le disque en a 1215
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"(**bascule à ~5,5e-4**, confirmée à **11,3 M** : **−1,25** bpb à 1e-3, **+0,008** à 5e-4 ; au pas juste, dense **0,9 … [1024 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 4006 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+[still running after 60000ms; moved to background job bash-642]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-642", "timeout_ms": 120000, "wait": true}`

@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-24, 19 h 40 HNE (A5.4 : six stratégies FPGA)**
+**Mis à jour : 2026-11-24, 20 h 20 HNE (A6.2 ; bascule ~5,5e-4 ; la nuit, phase A)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 
@@ -51,7 +51,7 @@
 - **N — l'entraînement et les corpus** (18-21/11) : 73 M **4,6792 → 3,0098** ; **150 M** v1 **2,844** / v2 **3,038** ; **nuit** : le palier 1 plafonne à **7,03-7,05** ; **rejeu des fenêtres** ; [nuit](../../reports/rapport-nuit-palier1-110k.md), [rejeu](../../reports/rapport-rejeu-des-fenetres.md), [sélection](../../reports/rapport-selection-contenu.md).
 - **A2.6 — les experts** (24/11) : bande **7,0 Go/s**, PPL **37,2** ; **branchée** sous opt-in (**1,10 Go/jeton · 157 ms → VRAM**), **15/15** tests ; clusters **comptés**, **décision branchée** ; **clos** ; [fiche](../../reports/rapport-a2.6-branchement.md).
 - **A6.2 / A5** (24/11) : **17,3 Go lus** = le **chargement** (prouvé par une couche : 1,96 Go) ; lot **+31 %**, cache RAM **sans effet**, manque le **flux** — [A6.2](../../reports/rapport-a6.2-residence.md) ; 27B : fenêtre **nulle**, **seul gain 0,75× : 1,55 contre 1,71 b/p** — [A5](../../reports/rapport-localite-poids-27b.md).
-- **A5/A6** : ternaire **plancher** ; hubs, **aucun groupe partagé**. **Listes** : **`liste-h`** (×4,81) ; préfixe **−42/−39/−36 %** ; le masque **amortit** le pas (**bascule à ~5,5e-4** ; au pas juste, dense **0,951** contre **0,868**) ; **GPU ×1,3-2,1**, bus **÷2,67** — [natif](../../reports/rapport-natif-listes-12m.md), [moteur](../../reports/rapport-drvm-listes.md). **Inkling 2 Mini** : note de veille + 3 expériences (boucle du milieu + porte 0, comptabilité, transitif) — [fiche](../../reports/rapport-inkling-2-mini.md).
+- **A5/A6** : ternaire **plancher** ; hubs, **aucun groupe partagé**. **Listes** : **`liste-h`** (×4,81) ; préfixe **−42/−39/−36 %** ; le masque **amortit** le pas (**bascule ~5,5e-4**, à **11,3 M** aussi : **−1,25** bpb à 1e-3, **+0,008** à 5e-4 ; miroir **0,951**/**0,868**) ; **GPU ×1,3-2,1**, bus **÷2,67** — [natif](../../reports/rapport-natif-listes-12m.md), [moteur](../../reports/rapport-drvm-listes.md). **Inkling 2 Mini** : note de veille + 3 expériences (boucle du milieu + porte 0, comptabilité, transitif) — [fiche](../../reports/rapport-inkling-2-mini.md).
 
 ## Les chiffres de l'état
 
@@ -61,7 +61,7 @@
 |---|---|---|
 | portes | **93** (dont `porte-drvm-listes` le 23/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **852** / **1214** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **852** / **1215** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **134** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **240** / **15** (14 terminés, 1 ouvert) | `python3 tools/audit_sessions.py` |
