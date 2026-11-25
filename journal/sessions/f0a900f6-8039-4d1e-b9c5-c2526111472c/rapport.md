@@ -7,14 +7,14 @@
 | Identifiant | `f0a900f6-8039-4d1e-b9c5-c2526111472c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 20:10 |
-| Durée | 1.8 h |
+| Durée | 1.9 h |
 | Tours | 2 |
-| Messages | 149 |
-| Appels d'outils | 174 |
-| Fichiers touchés | 10 |
-| Commandes | 124 |
+| Messages | 156 |
+| Appels d'outils | 181 |
+| Fichiers touchés | 11 |
+| Commandes | 127 |
 | Sous-agents | 0 |
-| Commits | 3 |
+| Commits | 4 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -90,7 +90,7 @@ Le contrôle négatif est décisif : **additionner au mauvais canal est pire que
 
 ### Tour 2 — on ne doit jamais avoir de pertes de données dans cette opération. l'optimisation vient de la consolidation des listes d … [327 caractères tronqués]
 
-*21 appels d'outils.* Actions notables :
+*28 appels d'outils.* Actions notables :
 
 - bash — Read PushMat source-list format
 - bash — Read PushMat builder and encoder
@@ -106,7 +106,7 @@ Le contrôle négatif est décisif : **additionner au mauvais canal est pire que
 - bash — Update state, roadmap and counts for consolidation
 - bash — Inspect current counters and race with other session
 - bash — Fix counters and trim state to budget
-- … et 5 autres
+- … et 10 autres
 
 **Synthèse produite :**
 
@@ -128,6 +128,7 @@ Le contrôle négatif est décisif : **additionner au mauvais canal est pire que
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-24/moteur.md` | 0 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/consolidation_efferente.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-consolidation-efferente.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-24/memoire.md` | 0 | 1 |
 
 ### Commandes exécutées (échantillon)
 
@@ -171,7 +172,7 @@ Le contrôle négatif est décisif : **additionner au mauvais canal est pire que
 - **T1** Check trace value range and activation levels
 - **T1** Read activation levels function
 - **T1** Trace PPL activation level defaults
-- … et 84 autres
+- … et 87 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -287,6 +288,7 @@ Le contrôle négatif est décisif : **additionner au mauvais canal est pire que
 - **T2** `-**D** : la diversité — **11 livres** Wikisource (8,76 Mo) ; Gutenberg 503 ; étendre.`
 - **T2** `+**D** : **11 livres** Wikisource (8,76 Mo), Gutenberg 503 ; étendre.`
 - **T2** `[still running after 60000ms; moved to background job bash-124]`
+- **T2** `[still running after 60000ms; moved to background job bash-127]`
 
 ## 5. Erreurs rencontrées
 
@@ -299,4 +301,5 @@ Le contrôle négatif est décisif : **additionner au mauvais canal est pire que
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/msg-coalescence.txt <<'EOF' COALESCENCE — L'ADDITION AVANT SORTIE NE PAIE QUE SI LES ADRESSES S
 - JOURNAL — LE 24/11 : LA COALESCENCE TRANCHE (JOINT ÷2 SANS PERTE, ADRESSES ×5,73), ET LA NOTE HUMAINE RESTE DANS MOTEUR" 2>&1 | tail -8
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/msg-consolidation.txt <<'EOF' CONSOLIDATION EFFÉRENTE — UNE LISTE PAR DESTINATION, SANS PERTE :
+- JOURNAL — LE 24/11 : LA CONSOLIDATION EFFÉRENTE EST MESURÉE (÷886 ADRESSES, ÷355 OCTETS, 30/30 EXACTE) ; LE FRAME CONSOLIDÉ RESTE 1,7×/9× L'ACTIVATION SI LE DES
 

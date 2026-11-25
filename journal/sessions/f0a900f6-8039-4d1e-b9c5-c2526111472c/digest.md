@@ -3285,3 +3285,94 @@ M  tools/porte-coalescence.sh
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/msg-consolidation.txt <<'EOF'\nCONSOLIDATION EFFÉRENTE — UNE LISTE PAR DESTINATION, SANS PERTE : ÷886 D'ADRESSES (793 958 → 896) ET ÷355 D'OCTETS SUR LE FRAME DE POIDS, 30/30 FRAMES EXACTES ; MAIS 1,7×/9× LE FRAME D'ACTIVA … [1863 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-124]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-124", "timeout_ms": 240000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 c18d9ed2] CONSOLIDATION EFFÉRENTE — UNE LISTE PAR DESTINATION, SANS PERTE : ÷886 D'ADRESSES (793 958 → 896) ET ÷355 D'OCTETS SUR LE FRAME DE POIDS, 30/30 FRAMES EXACTES ; MAIS 1,7×/9× LE FRAME D'ACTIVATION QUAND LE DESTINATAIRE A LES POIDS
+ 22 files changed, 1848 insertions(+), 52 deletions(-)
+ create mode 100644 reports/consolidation-efferente.json
+ create mode 100644 reports/rapport-consolidation-efferente.md
+ create mode 100644 tools/consolidation_efferente.py
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/journal_auto.py --jour 2026-11-24 2>&1 | tail -3; grep -rln \"c18d9ed2\" journal/2026-11-24/ | head; echo \"=== status ===\"; git status --short | head", "description": "Regenerate journal and locate consolidation commi … [3 caractères tronqués]`
+
+  ```
+journal/2026-11-24/README.md
+  journal/THEMES.md
+10 fichiers écrits · 44 commits classés
+journal/2026-11-24/README.md
+journal/2026-11-24/memoire.md
+=== status ===
+ M journal/2026-11-24/README.md
+ M journal/2026-11-24/memoire.md
+ M journal/THEMES.md
+?? reports/listes-nuit-6k-hubs.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -8 journal/2026-11-24/memoire.md; echo \"=== diff stat ===\"; git diff --stat journal", "description": "Read journal memoire notes block"}`
+
+  ```
+- [reports/INDEX.md](../../reports/INDEX.md)
+- [reports/rapport-consolidation-efferente.md](../../reports/rapport-consolidation-efferente.md)
+- [reports/rapport-inkling-2-mini.md](../../reports/rapport-inkling-2-mini.md)
+
+<!-- notes -->
+
+<!-- /notes -->
+=== diff stat ===
+ journal/2026-11-24/README.md  |  5 +++--
+ journal/2026-11-24/memoire.md | 10 +++++++++-
+ journal/THEMES.md             |  2 +-
+ 3 files changed, 13 insertions(+), 4 deletions(-)
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-24/memoire.md", "limit": 8, "offset": 24}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-24/memoire.md</path>
+<type>file</type>
+<content>
+24: - `2abacbb9-10cb-4862-923d-18bf7068bef9` — Optimisation Drave natif par adressage Huffman (début 2026-11-24 07:38, 0.0 h) → [rapport](../sessions/2abacbb9-10cb-4862-923d-18bf7068bef9/rapport.md) · [digest](../sessions/2abacbb9-10cb-4862-923d-18bf7068bef9/digest.md)
+25: - `4586c3b7-b963-4483-8177-54150a075c38` — Stratégies DRave natif sur FPGA (début 2026-11-24 19:12, 0.7 h) → [rapport](../sessions/4586c3b7-b963-4483-8177-54150a075c38/rapport.md) · [digest](../sessions/4586c3b7-b963-4483-8177-54150a075c38/digest.md)
+26: - `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Clôturer les sessions du workspace (début 2026-11-22 09:31, 47.5 h) → [rapport](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/rapport.md) · [digest](../sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/digest.md)
+27: - `b241c85d-2496-429c-b70e-fb63308fca7c` — Tu es le sous-agent « (début 2026-11-24 08:25, 0.3 h) → [rapport](../sessions/b241c85d-2496-429c-b70e-fb63308fca7c/rapport.md) · [digest](../sessions/b241c85d-2496-429c-b70e-fb63308fca7c/digest.md)
+28: - `f0a900f6-8039-4d1e-b9c5-c2526111472c` — Optim
+… [594 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-24/memoire.md", "limit": 10, "offset": 31}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-24/memoire.md</path>
+<type>file</type>
+<content>
+31: ## Mesures et rapports touchés
+32: 
+33: - [reports/INDEX.md](../../reports/INDEX.md)
+34: - [reports/rapport-consolidation-efferente.md](../../reports/rapport-consolidation-efferente.md)
+35: - [reports/rapport-inkling-2-mini.md](../../reports/rapport-inkling-2-mini.md)
+36: 
+37: <!-- notes -->
+38: 
+39: <!-- /notes -->
+
+(End of file - total 39 lines)
+</content>
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-24/memoire.md", "new_string": "<!-- notes -->\n\n**Correction du cadre (21 h 10 → 22 h 10).** La demande n'était pas la coalescence d'adresses\nvoisines — qui est avec perte et que la première fiche avait mesurée — mais l … [836 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-24/memoire.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add journal/2026-11-24/README.md journal/2026-11-24/memoire.md journal/THEMES.md && git commit -m \"JOURNAL — LE 24/11 : LA CONSOLIDATION EFFÉRENTE EST MESURÉE (÷886 ADRESSES, ÷355 OCTETS, 30/30 EXACTE) ; LE FRAME CONSOLIDÉ RESTE … [123 caractères tronqués]`
