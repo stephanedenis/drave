@@ -7,14 +7,14 @@
 | Identifiant | `f0a900f6-8039-4d1e-b9c5-c2526111472c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 20:10 |
-| Durée | 14.2 h |
-| Tours | 8 |
-| Messages | 248 |
-| Appels d'outils | 278 |
-| Fichiers touchés | 18 |
-| Commandes | 188 |
+| Durée | 15.3 h |
+| Tours | 9 |
+| Messages | 287 |
+| Appels d'outils | 323 |
+| Fichiers touchés | 19 |
+| Commandes | 223 |
 | Sous-agents | 0 |
-| Commits | 10 |
+| Commits | 11 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -34,6 +34,8 @@
 **Tour 7** — existe-t-il des modèles préentrainés en spikes?
 
 **Tour 8** — go
+
+**Tour 9** — fais des essais sur les plus gros modèles orientés spikes
 
 ## 2. Déroulé, étape par étape
 
@@ -376,7 +378,7 @@ Le papier SpikeGPT annonce « compétitif avec les modèles non-spikes sur ses b
 
 ### Tour 8 — go
 
-*32 appels d'outils.* Actions notables :
+*33 appels d'outils.* Actions notables :
 
 - bash — Check Python, torch, HF hub, disk, GPU
 - bash — List SpikeGPT checkpoint files on Hugging Face
@@ -392,13 +394,69 @@ Le papier SpikeGPT annonce « compétitif avec les modèles non-spikes sur ses b
 - bash — Install tokenizers and verify torch
 - bash — Check LIFNode defaults in vendored spikingjelly
 - bash — Smoke-test SpikeGPT load, forward and spike hooks
-- … et 17 autres
+- … et 18 autres
 
 **Synthèse produite :**
 
-⏵ Téléchargement et exécution de SpikeGPT-216M, puis mesure des spikes par couche
+⏵ SpikeGPT-216M exécuté : 10,3 % de spikes, 3,5 Ko/jeton — qualité en retrait
 
-Je vérifie l'environnement (torch, CPU/GPU, espace), la liste exacte des fichiers du checkpoint, puis je clone le code et je prépare l'inférence CPU.
+**Le checkpoint est réel, il tourne, et il donne exactement le régime que la conversion analogique ne pouvait pas tenir : une impulsion par canal et par pas, avec le réfractaire dans le modèle.** Voici ce que le banc a mesuré.
+
+\## Dispositif
+
+`ridger/SpikeGPT-OpenWebText-216M` (L18-D768, ctx 1 024, OpenWebText, 5B jetons, Apache-2.0), code `ridgerchu/SpikeGPT`, tokenizer NeoX 20B, **CPU seulement** (torch 2.15 CPU, 4 threads), **1 024 jetons** de `wikitext2_test`, hooks sur les **36 LIF** (`tau=2`, `v_threshold=1`, `v_reset=0`). Chargement **0,5 s**, forward **34 ms/jeton**.
+
+\## Résultats
+
+| grandeur | valeur |
+|---|---:|
+| PPL (1 023 jetons, wikitext2) | **201,1** |
+| taux de spikes global | **10,27 %** (2 841 / 27 648 canaux) |
+| attention / FFN | **7,6 %** (3,7–19,2) / **13,0 %** (1,9–46,3) |
+| spikes par jeton | **2 841** |
+| frame bitmap (36 × 768 bits) | **3 456 o** |
+| frame par indices actifs (10 bits) | **3 551 o** |
+| ops « spikes × fan-out » / MAC denses 216 M | **×99** (projection naïve) |
+
+Le **FFN est presque deux fois plus actif que l'attention**, et varie d'un facteur **24** entre la couche la plus creuse et la plus active : la sparsité se lit couche par couche, exactement ce que le bus doit exposer. Le LIF tire **au plus une fois par canal et par pas** : le réfractaire est dans le modèle, pas à ajouter.
+
+\## Ce que ça vaut face aux mesures précédentes
+
+| | SpikeGPT-216M | Qwen2.5-0.5B (8 bits) |
+|---|---:|---:|
+| PPL | **201,1** (1 023 j.) | **26,86** (64 j.) |
+| impulsions / jeton | **2 841** | **666** (13,87 × 48) |
+| frame / jeton | **3,5 Ko** | **129,6 Ko** (trace DRVF) |
+| réfractaire | **dans le modèle** | à ajouter → ×87,7 à N=64 |
+
+Le frame de spikes est **37× plus petit** que la trace d'activations du 0,5B (3,5 Ko contre 129,6 Ko par jeton), mais les modèles, largeurs et architectures diffèrent : c'est un ordre de grandeur, pas une comparaison contrôlée. Le SpikeGPT émet **4,3× plus d'impulsions** que la LUT 8 bits (2 841 contre 666) pour un modèle **2,3× plus petit** : l'activité par paramètre est ~10× plus élevée.
+
+**La qualité est le prix.** 201,1 contre 26,86 : le 216M/5B jetons OpenWebText n'est pas le 0,5B analogique ; le wikitext2 est hors domaine et les 1 023 jetons ne sont pas un banc. Mais l'ordre de grandeur est là — les modèles de langage spike publics sont encore petits et en retrait ; leur intérêt est l'événementiel et l'énergie, pas la PPL
+… [1452 caractères tronqués]
+
+### Tour 9 — fais des essais sur les plus gros modèles orientés spikes
+
+*44 appels d'outils.* Actions notables :
+
+- web_search
+- web_fetch
+- bash — Inspect SpikeLLM readme and Nord HF files
+- bash — Download Nord code and check checkpoint size
+- bash — Inspect Nord tokenizer, checkpoint load and config
+- bash — List Nord checkpoint sizes on HF
+- bash — Read Nord load function, presets and HF token
+- bash — Check Nord v4 files and public LLaMA-3 tokenizer
+- bash — Download Nord v4 code and public LLaMA-3 tokenizer
+- bash — Download Nord v4 1.68 GB checkpoint
+- bash — Install transformers for LLaMA tokenizer
+- bash — Read Nord v4 chat/load code
+- bash — Read Nord v4 config and model structure
+- bash — Read Nord v4 generate and NordModel forward
+- … et 24 autres
+
+**Synthèse produite :**
+
+⏵ Trois Nord mesurés (1,088B, 618M, 140M) : rédaction de la fiche « les plus gros »
 
 ## 3. Travail accompli
 
@@ -424,6 +482,7 @@ Je vérifie l'environnement (torch, CPU/GPU, espace), la liste exacte des fichie
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/spikegpt_216m.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-spikegpt-216m.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-25/apprentissage.md` | 0 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-gros-modeles-spikes.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -467,7 +526,7 @@ Je vérifie l'environnement (torch, CPU/GPU, espace), la liste exacte des fichie
 - **T1** Check trace value range and activation levels
 - **T1** Read activation levels function
 - **T1** Trace PPL activation level defaults
-- … et 148 autres
+- … et 183 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -611,4 +670,5 @@ Je vérifie l'environnement (torch, CPU/GPU, espace), la liste exacte des fichie
 - JOURNAL — IMPULSIONS : LE TAUX 8 BITS PAR VECTEUR PASSE (26,86 CONTRE 27,52) ; L'IMPULSION UNIQUE PAR CYCLE (2 412) ET LA DÉSYNCHRONISATION (13 M) NE PASSENT PA
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/spikegpt_216m.py reports/rapport-spikegpt-216m.md reports/spikegpt-216m.json reports/INDEX.m
 - JOURNAL — SPIKEGPT-216M : 10,3 % DE SPIKES, 2 841 PAR JETON, 3 456 o DE FRAME, PPL 201 ; LE RÉFRACTAIRE EST DANS LE MODÈLE, LA QUALITÉ EST LE PRIX" 2>&1 | tail 
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-gros-modeles-spikes.md reports/nord-v5-1b.json reports/nord-v42-618m.json reports/
 

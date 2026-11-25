@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **854 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **855 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -264,6 +264,7 @@
 | [rapport-grappe-reseau.md](rapport-grappe-reseau.md) | A7.5 — la grappe sur le réseau : fidélité exacte, 4,44× moins d'octets |
 | [rapport-grappes.md](rapport-grappes.md) | Drave — grappes afférentes/efférentes et découpage en sous-modèles |
 | [rapport-greffon.md](rapport-greffon.md) | Greffon : plomberie d'apprentissage |
+| [rapport-gros-modeles-spikes.md](rapport-gros-modeles-spikes.md) | Les plus gros modèles spike publics — le Nord 1,088B tourne (PPL 458), le 618M fait 266, le 140M 415 ; le SpikeGPT 216M reste le meilleur (201) et le 7B n'a pas de poids |
 | [rapport-habituation.md](rapport-habituation.md) | L'habituation (soustraire le passé) n'apporte RIEN — le réseau calcule déjà la différence |
 | [rapport-harnais.md](rapport-harnais.md) | Drave — harnais de test : qualité et débit variable |
 | [rapport-hc-permutation.md](rapport-hc-permutation.md) | Hyper-connexions de V4-Flash : les 16 connexions sont une PERMUTATION |

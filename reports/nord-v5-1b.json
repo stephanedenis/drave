@@ -1,0 +1,14 @@
+{
+ "modele": "Nord v5.0 1.088B (checkpoint HF zerdovzad/Nord-AI)",
+ "n_jetons": 64,
+ "temps_forward_s": 2.3122212886810303,
+ "ppl": 457.85545573083834,
+ "sparsity": 0.9290024042129517,
+ "avg_spike_rate": 0.23584958910942078,
+ "canaux": 13,
+ "T_total": 10,
+ "d_model": 2048,
+ "spikes_approx": 4018726,
+ "frame_bitmap_octets": 33280.0,
+ "params": 1088600000
+}

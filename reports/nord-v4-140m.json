@@ -1,0 +1,15 @@
+{
+ "modele": "Nord v4 140M (checkpoint HF zerdovzad/Nord-AI, nord_v4_latest.pt)",
+ "n_jetons": 64,
+ "temps_forward_s": 0.4,
+ "ppl": 415.08,
+ "sparsity": 0.8995,
+ "avg_spike_rate": 0.1342,
+ "canaux": 7,
+ "T_total": 10,
+ "d_model": 496,
+ "spikes_approx": 298301,
+ "frame_bitmap_octets": 4340.0,
+ "params": 139900000,
+ "spike_rates": [0.117, 0.1049, 0.1184, 0.1262, 0.1054, 0.1195, 0.2484]
+}
