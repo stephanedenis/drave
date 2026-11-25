@@ -7,14 +7,14 @@
 | Identifiant | `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 07:39 |
-| Durée | 16.5 h |
+| Durée | 17.9 h |
 | Tours | 14 |
-| Messages | 848 |
-| Appels d'outils | 835 |
+| Messages | 866 |
+| Appels d'outils | 850 |
 | Fichiers touchés | 25 |
-| Commandes | 678 |
+| Commandes | 686 |
 | Sous-agents | 0 |
-| Commits | 87 |
+| Commits | 88 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -756,13 +756,21 @@ tout est vert.
 
 ### Tour 14 — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résiden … [1161 caractères tronqués]
 
-*5 appels d'outils.* Actions notables :
+*20 appels d'outils.* Actions notables :
 
 - bash — 10 000 pas avec 3 graines, sur les deux GPU
 - bash — Balayage du nombre de couches chargées
 - bash — Fin du balayage des couches
 - bash — Ajouter le balayage des couches
 - job_output
+- bash — Attendre les 10k à 3 graines
+- bash — Voir l'avancement des 10k
+- bash — Vérifier que les runs tournent
+- bash — Relever les 10k à 3 graines
+- bash — État des runs 10k
+- bash — Résultats hubs 10k et attente du dense
+- bash — Résultats dense 10k
+- bash — Écrire les 10k à 3 graines
 
 **Synthèse produite :**
 
@@ -842,7 +850,7 @@ tout est vert.
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 638 autres
+- … et 646 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -970,7 +978,7 @@ tout est vert.
 
 ## 5. Erreurs rencontrées
 
-23 sorties en erreur ou divergentes. Les premières :
+24 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : [stderr] Traceback (most recent call last):   File "<string>", line 1, in <module>     import torch,numpy;print(torch.__version__, numpy.__version__, torch.cuda.is_available())     ^^^^^^^^^^^^^^^^^^ 
 - **T1** : [stderr] Traceback (most recent call last):   File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/codec_listes.py", line 540, in <module>     main()     ~~~~^^   File "/home/stephane/Data13TB/
@@ -1077,4 +1085,5 @@ tout est vert.
 - JOURNAL — LA NUIT DU 24-25 : LE PAS TRANCHE À 3 GRAINES ET AUX DEUX TAILLES (À 1e-3 LE DENSE DIVERGE À 34 M, +2,09), LA LONGUEUR STABILISE (+0,27 À 11 M, +0,12 
 - ÉTAT — EN-TÊTE AU 25/11, 3 995 MOTS" 2>&1 | tail -1; date; pgrep -f "bash -c sleep 45756" >/dev/null && echo "portes 5 h ✓" || echo "portes absentes"
 - A6.2 — LE BALAYAGE DES COUCHES FERME LA DÉMONSTRATION : LES OCTETS LUS SONT LINÉAIRES EN N (257 MIO PAR COUCHE + 1 480 MIO DE BASE), DONC LE COÛT SUIT LES COUCH
+- NUIT — LES 10 000 PAS À 3 GRAINES : DENSE 1,7901 ± 0,0062 CONTRE HUBS 2,0682 ± 0,0114, ÉCART +0,2781 (21 σ) — STABLE DEPUIS 6 000 PAS ; ET LE COÛT DÉCROÎT AVEC 
 

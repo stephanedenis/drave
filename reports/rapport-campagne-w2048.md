@@ -194,16 +194,16 @@ la parcimonie n'est pas un retard de convergence qu'on rattrape en entraînant p
 |---|---:|---:|---:|
 | 3 000 | 2,1137 | 2,3409 | +0,2272 |
 | 6 000 (3 graines) | 1,8912 | 2,1709 | +0,2797 |
-| **10 000** | **1,7931** | **2,0609** | **+0,2678** |
+| **10 000 (3 graines)** | **1,7901 ± 0,0062** | **2,0682 ± 0,0114** | **+0,2781** |
 
-Les deux continuent de descendre, **avec un décalage d'environ +0,27 bpb à 11,3 M** : ce n'est ni
+Les deux continuent de descendre, **avec un décalage de +0,278 bpb à 11,3 M** (21 σ) : ce n'est ni
 un retard qu'on rattrape, ni une divergence — c'est un **coût stable** de la parcimonie.
 
 **Mais le coût dépend de la TAILLE, et il décroît** (34,3 M, 10 000 pas, 1 graine) :
 
 | taille | pas | dense | `hubs` 10 % | écart |
 |---|---:|---:|---:|---:|
-| 11,3 M | 10 000 | 1,7931 | 2,0609 | **+0,2678** |
+| 11,3 M | 10 000 (3 graines) | 1,7901 | 2,0682 | **+0,2781** |
 | **34,3 M** | **10 000** | **1,7965** | **1,9145** | **+0,1180** |
 
 À budget de pas égal, le **34,3 M paie deux fois moins** la parcimonie que le 11,3 M (0,118 contre

@@ -12908,3 +12908,138 @@ mer 25 nov 2026 00:04:52 EST
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, json\np=pathlib.Path(\"reports/rapport-a6.2-residence.md\"); s=p.read_text()\ns=s.replace(\"\"\"## 3 bis. Ce que cette fiche ne mesure PAS\"\"\",\n\"\"\"**Le balayage des couches** (`--couches 0:N`, … [1878 caractères tronqués]`
+
+  ```
+ok
+ok
+  T0 max : 3999 mots (budget 4 000)
+     · compteurs : en-cours.md dit 1228 JSON, le disque en a 1231
+[still running after 60000ms; moved to background job bash-678]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-678", "timeout_ms": 120000, "wait": true}`
+
+  ```
+create mode 100644 journal/2026-11-25/README.md
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "sleep 3600; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; tail -1 work/listes/10k-libre-g123.log; tail -1 work/listes/10k-hubs-g123.log; ls reports/listes-10k-*-g123.json 2>/dev/null", "description": "Attendre les 10k à 3 graines", "timeoutMs": 3660000}`
+
+  ```
+[still running after 600000ms; moved to background job bash-679]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-679", "timeout_ms": 1800000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **job_output** `{"job_id": "bash-679", "timeout_ms": 1800000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; tail -2 work/listes/10k-libre-g123.log; tail -2 work/listes/10k-hubs-g123.log; ls reports/listes-10k-*-g123.json 2>/dev/null", "description": "Voir l'avancement des 10k"}`
+
+  ```
+mer 25 nov 2026 00:39:23 EST
+[exit code: 2]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && pgrep -fc \"bench_listes\" ; nvidia-smi --query-gpu=index,utilization.gpu --format=csv,noheader; date", "description": "Vérifier que les runs tournent"}`
+
+  ```
+6
+0, 99 %
+1, 100 %
+mer 25 nov 2026 00:39:40 EST
+  ```
+
+- **bash** `{"command": "sleep 3000; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; ls reports/listes-10k-*-g123.json 2>/dev/null; ~/gpu-env/bin/python -c \"\nimport json,statistics as st\nfor f in ('reports/listes-10k-libre-g123.json','reports/listes-10k-hubs-g123.json'):\n    try:\n        d=json … [293 caractères tronqués]`
+
+  ```
+[still running after 600000ms; moved to background job bash-682]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-682", "timeout_ms": 1800000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **job_output** `{"job_id": "bash-682", "timeout_ms": 1200000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-679 (bash: sleep 3600; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; tail -1 work/listes/10k-libre-g123.log; tail -1 work/listes/10k-hubs-g123.log; ls reports/listes-10k-*-g123.json 2>/dev/null) finished [status: completed, exit code: 2]. Read its output with job_output.
+
+- **job_output** `{"job_id": "bash-682", "timeout_ms": 900000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; ls -la --time-style=+%H:%M reports/listes-10k-*-g123.json 2>/dev/null; pgrep -fc \"bench_listes\" || echo \"aucun run\"", "description": "État des runs 10k"}`
+
+  ```
+mer 25 nov 2026 01:20:37 EST
+-rw-r--r--. 1 stephane stephane 21472 01:15 reports/listes-10k-hubs-g123.json
+4
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python -c \"\nimport json,statistics as st\nd=json.load(open('reports/listes-10k-hubs-g123.json')); b=[r['bpb'] for r in d['runs']]\nprint('hubs 10k:', [round(x,4) for x in b], 'moy %.4f +- %.4f' % (st.mean(b), st.stdev … [155 caractères tronqués]`
+
+  ```
+hubs 10k: [2.0609, 2.0623, 2.0813] moy 2.0682 +- 0.0114
+[still running after 600000ms; moved to background job bash-684]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 👤 Utilisateur
+
+background job bash-682 (bash: sleep 3000; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; ls reports/listes-10k-*-g123.json 2>/dev/null; ~/gpu-env/bin/python -c "
+import json,statistics as st
+for f in ('reports/listes-10k-libre-g123.json','reports/listes-10k-hubs-g123.json'):
+    try:
+        d=json.load(open(f)); b=[r['bpb'] for r in d['runs']]
+        print(f.split('/')[-1], [round(x,4) for x in b], 'moy %.4f +- %.4f' % (st.mean(b), st.stdev(b) if len(b)>1 else 0))
+    except FileNotFoundError: print(f,'absent')") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **job_output** `{"job_id": "bash-684", "timeout_ms": 400000, "wait": true}`
+
+  ```
+reports/listes-10k-libre-g123.json
+mer 25 nov 2026 01:30:55 EST
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-684 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python -c "
+import json,statistics as st
+d=json.load(open('reports/listes-10k-hubs-g123.json')); b=[r['bpb'] for r in d['runs']]
+print('hubs 10k:', [round(x,4) for x in b], 'moy %.4f +- %.4f' % (st.mean(b), st.stdev(b)))"; sleep 600; ls reports/listes-10k-libre-g123.json 2>/dev/null; date) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ~/gpu-env/bin/python -c \"\nimport json,statistics as st\nd=json.load(open('reports/listes-10k-libre-g123.json')); b=[r['bpb'] for r in d['runs']]\nprint('libre 10k:', [round(x,4) for x in b], 'moy %.4f +- %.4f' % (st.mean(b), st.std … [55 caractères tronqués]`
+
+  ```
+libre 10k: [1.7931, 1.7829, 1.7943] moy 1.7901 +- 0.0062
+mer 25 nov 2026 01:31:23 EST
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, json\np=pathlib.Path(\"reports/rapport-campagne-w2048.md\"); s=p.read_text()\ns=s.replace(\"| **10 000** | **1,7931** | **2,0609** | **+0,2678** |\",\n            \"| **10 000 (3 graines)** | **1,79 … [2148 caractères tronqués]`
