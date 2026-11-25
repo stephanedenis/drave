@@ -1,4 +1,9 @@
 # Références de non-régression
+> **Passe — 2026-11-25 (5 h, fin de nuit) :** **93 portes, 90/3** — `indice` (874 s) et
+> `melange` (107 s) structurelles ; `sessions` de circonstance (le heartbeat de la session
+> courante, rafraîchi à 6 h 57, **repassée verte**) ; `drvm-listes`, `codec-listes`, `a2.6-experts`
+> vertes ; journal `work/portes-1125-05h00/`.
+
 > **Passes — 2026-11-24 (deux) :** **93 portes, 90/3** à chaque fois — `indice` (874 s) et `melange` (107 s)
 > structurelles ; **`sessions` de circonstance** (deux mandats au heartbeat périmé : `a9775987`,
 > arrêtée depuis 5 h 30, passée `en pause` ; `1fb7c4cb`, la session courante, rafraîchie —

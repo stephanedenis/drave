@@ -5,14 +5,14 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**8 commits** · **1 session(s)** · **4 thème(s)**
+**9 commits** · **1 session(s)** · **4 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | distribue | 1 | [distribue.md](distribue.md) |
-| docs | 3 | [docs.md](docs.md) |
+| docs | 4 | [docs.md](docs.md) |
 | mesures | 3 | [mesures.md](mesures.md) |
 | moteur | 1 | [moteur.md](moteur.md) |
 
@@ -20,7 +20,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` | Optimisation Drave natif par adressage Huffman | 2026-11-24 07:39 | 20.0 h | [rapport](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) · [digest](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md) |
+| `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` | Optimisation Drave natif par adressage Huffman | 2026-11-24 07:39 | 23.5 h | [rapport](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) · [digest](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -34,6 +34,7 @@
 | 03:31 | `bcbf81cc` | SYNTHÈSE — LE VERDICT DU CHANTIER LISTES APRÈS LA NUIT : LE PAS DÉCIDE (BIFURCATION ~5,5e-4, LE DENSE DIVERGE À 1e-3), LE RETARD EST LONG MAIS SE RÉSORBE (0,28 → 0,21 À 20 000 PAS), CE QUI SURVIT EST LE CODE D'ADRESSES, LE FORMAT, L'EXÉCUTION ET LE BUS |
 | 03:34 | `7ca10d6f` | ÉTAT — LA PUCE LISTES SE CLOS, COMPTEURS À JOUR (3 999 MOTS) |
 | 03:37 | `a9d1f0d6` | JOURNAL — LE 25/11 AVANT L'AUBE : LA NUIT A TOUT TRANCHÉ (LE PAS DÉCIDE, LA LONGUEUR SE RÉSORBE, A6.2 EST LE CHARGEMENT) |
+| 03:40 | `e5447a23` | ÉTAT — 3 998 MOTS |
 
 ## Le récit de la journée (écrit à la main)
 
@@ -55,6 +56,9 @@ Mio de base), pas les experts — il faut un **chargement en flux** pour mesurer
 
 **Ce qui survit** : le code d'adresses (préfixe −1,35 à −1,41), le format (÷3,7 à ÷12,5, deux
 décodeurs), l'exécution (×1,3 à ×2,1 sur GPU à 10 %), la distribution (÷2,67 sur les activations).
+
+**La passe de 5 h** : **93 portes, 90/3** — `indice` (874 s) et `melange` (107 s) structurelles,
+`sessions` de circonstance (heartbeat rafraîchi, repassée verte). Rien de neuf n'est rouge.
 
 Fiche : [campagne](../../reports/rapport-campagne-w2048.md) · [A6.2](../../reports/rapport-a6.2-residence.md).
 <!-- /notes -->

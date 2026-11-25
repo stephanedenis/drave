@@ -13350,3 +13350,292 @@ create mode 100644 journal/2026-11-25/moteur.md
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=re.sub(r\"\\*\\*Mis à jour : [^*]+\\*\\*\", \"**Mis à jour : 2026-11-25, 3 h 45 HNE (portes à 5 h)**\", s)\np.write_text(s); pri … [394 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 3995 mots (budget 4 000)
+ 7 files changed, 35 insertions(+), 13 deletions(-)
+[still running after 600000ms; moved to background job bash-702]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **bash** `{"command": "sleep 900; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date && ls -la --time-style=+%H:%M work/portes-1125-05h.log 2>/dev/null; grep -c \"✅\" work/portes-1125-05h.log 2>/dev/null || echo \"pas démarrée\"", "description": "Point à 4 h 05", "timeoutMs": 960000}`
+
+  ```
+[still running after 600000ms; moved to background job bash-703]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-703", "timeout_ms": 400000, "wait": true}`
+
+  ```
+mer 25 nov 2026 04:06:14 EST
+pas démarrée
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "sleep 3500; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c \"✅\" work/portes-1125-05h.log 2>/dev/null; grep \"❌\" work/portes-1125-05h.log 2>/dev/null | awk '{print $1}' | sort -u | tr '\\n' ' '; echo; tail -1 work/portes-1125-05h.log 2>/dev/null", "description": "D … [47 caractères tronqués]`
+
+  ```
+[still running after 600000ms; moved to background job bash-704]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-704", "timeout_ms": 1800000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **job_output** `{"job_id": "bash-704", "timeout_ms": 1500000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **job_output** `{"job_id": "bash-704", "timeout_ms": 900000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c \"✅\" work/portes-1125-05h.log 2>/dev/null || echo \"pas démarrée\"", "description": "Heure courante"}`
+
+  ```
+mer 25 nov 2026 04:47:13 EST
+pas démarrée
+  ```
+
+- **bash** `{"command": "sleep 1200; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c \"✅\" work/portes-1125-05h.log 2>/dev/null; tail -2 work/portes-1125-05h.log 2>/dev/null", "description": "La passe de 5 h doit avoir démarré", "timeoutMs": 1260000}`
+
+  ```
+[still running after 600000ms; moved to background job bash-706]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 👤 Utilisateur
+
+background job bash-696 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'
+import pathlib
+p=pathlib.Path("docs/pilotage/en-cours.md"); s=p.read_text()
+s=s.replace("**Inkling** : veille — [fiche]","**Inkling** : [fiche]")
+p.write_text(s); print("ok")
+EOF
+cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/taille_documents.py 2>&1 | grep "T0 max" && git add docs/pilotage/en-cours.md && git commit -m "ÉTAT — 4 000 MOTS" 2>&1 | tail -1; sleep 7200; date; tail -2 work/portes-1125-05h.log 2>/dev/null; pgrep -fc "toutes-les-portes") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 👤 Utilisateur
+
+background job bash-702 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'
+import pathlib, re
+p=pathlib.Path("docs/pilotage/en-cours.md"); s=p.read_text()
+s=re.sub(r"\*\*Mis à jour : [^*]+\*\*", "**Mis à jour : 2026-11-25, 3 h 45 HNE (portes à 5 h)**", s)
+p.write_text(s); print("ok")
+EOF
+cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/taille_documents.py 2>&1 | grep "T0 max" && git add docs/pilotage/en-cours.md && git commit -m "ÉTAT — 3 998 MOTS" 2>&1 | tail -1; sleep 4200; date; tail -2 work/portes-1125-05h.log 2>/dev/null; pgrep -fc "toutes-les-portes") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **job_output** `{"job_id": "bash-706", "timeout_ms": 300000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c \"✅\" work/portes-1125-05h.log 2>/dev/null; tail -1 work/portes-1125-05h.log 2>/dev/null", "description": "Vérifier la passe"}`
+
+  ```
+mer 25 nov 2026 05:02:47 EST
+2
+  porte-adaptateur-sortie ✅                          66 s    ✅ porte tenue (écriture fidèle · invariant · effet · refus)
+  ```
+
+- **bash** `{"command": "sleep 2100; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c \"✅\" work/portes-1125-05h.log; grep \"❌\" work/portes-1125-05h.log | awk '{print $1}' | sort -u | tr '\\n' ' '; echo; tail -1 work/portes-1125-05h.log", "description": "Point à 5 h 38", "timeoutMs": 2160000 … [1 caractères tronqués]`
+
+  ```
+[still running after 600000ms; moved to background job bash-708]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 👤 Utilisateur
+
+background job bash-704 (bash: sleep 3500; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c "✅" work/portes-1125-05h.log 2>/dev/null; grep "❌" work/portes-1125-05h.log 2>/dev/null | awk '{print $1}' | sort -u | tr '\n' ' '; echo; tail -1 work/portes-1125-05h.log 2>/dev/null) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 👤 Utilisateur
+
+background job bash-706 (bash: sleep 1200; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c "✅" work/portes-1125-05h.log 2>/dev/null; tail -2 work/portes-1125-05h.log 2>/dev/null) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **job_output** `{"job_id": "bash-708", "timeout_ms": 1500000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c \"✅\" work/portes-1125-05h.log; grep \"❌\" work/portes-1125-05h.log | awk '{print $1}' | sort -u | tr '\\n' ' '; echo; tail -1 work/portes-1125-05h.log", "description": "État de la passe"}`
+
+  ```
+mer 25 nov 2026 05:23:26 EST
+31
+
+  porte-fusion           ✅                           7 s    ✅ v1 refusée (code 2), trace seule refusée (code 2)
+  ```
+
+- **bash** `{"command": "sleep 3000; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c \"✅\" work/portes-1125-05h.log; grep \"❌\" work/portes-1125-05h.log | awk '{print $1}' | sort -u | tr '\\n' ' '; echo; tail -1 work/portes-1125-05h.log", "description": "Point à 6 h 15", "timeoutMs": 3060000 … [1 caractères tronqués]`
+
+  ```
+[still running after 600000ms; moved to background job bash-710]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-710", "timeout_ms": 1800000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-708 (bash: sleep 2100; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c "✅" work/portes-1125-05h.log; grep "❌" work/portes-1125-05h.log | awk '{print $1}' | sort -u | tr '\n' ' '; echo; tail -1 work/portes-1125-05h.log) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c \"✅\" work/portes-1125-05h.log; grep \"❌\" work/portes-1125-05h.log | awk '{print $1}' | sort -u | tr '\\n' ' '; echo; tail -1 work/portes-1125-05h.log", "description": "État de la passe à 6 h 15"}`
+
+  ```
+mer 25 nov 2026 05:44:04 EST
+34
+
+  porte-harnais-invariants ✅                         113 s  ✅ porte harnais : installer une reparamétrisation laisse le modèle intact, et l'élagage
+  ```
+
+- **bash** `{"command": "sleep 3300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c \"✅\" work/portes-1125-05h.log; grep \"❌\" work/portes-1125-05h.log | awk '{print $1}' | sort -u | tr '\\n' ' '; echo; pgrep -fc \"toutes-les-portes\"", "description": "Point à 6 h 40", "timeoutMs": 3360000}`
+
+  ```
+[still running after 600000ms; moved to background job bash-712]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-712", "timeout_ms": 1800000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **job_output** `{"job_id": "bash-712", "timeout_ms": 1500000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-710 (bash: sleep 3000; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c "✅" work/portes-1125-05h.log; grep "❌" work/portes-1125-05h.log | awk '{print $1}' | sort -u | tr '\n' ' '; echo; tail -1 work/portes-1125-05h.log) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c \"✅\" work/portes-1125-05h.log; grep \"❌\" work/portes-1125-05h.log | awk '{print $1}' | sort -u | tr '\\n' ' '; echo; tail -1 work/portes-1125-05h.log; ls -d work/portes-1125-* 2>/dev/null", "description": "État réel d … [12 caractères tronqués]`
+
+  ```
+mer 25 nov 2026 06:14:58 EST
+68
+porte-indice porte-melange 
+  porte-occupation-moteur ✅                          55 s  ✅ porte occupation du moteur : la ligne « occupation des poids » est annoncée, elle COLLE à
+work/portes-1125-05h00
+work/portes-1125-05h.log
+  ```
+
+- **bash** `{"command": "sleep 2700; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c \"✅\" work/portes-1125-05h.log; grep \"❌\" work/portes-1125-05h.log | awk '{print $1}' | sort -u | tr '\\n' ' '; echo; tail -2 work/portes-1125-05h.log; pgrep -fc \"toutes-les-portes\"", "description": "Fin  … [42 caractères tronqués]`
+
+  ```
+[still running after 600000ms; moved to background job bash-714]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-714", "timeout_ms": 1800000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c \"✅\" work/portes-1125-05h.log; grep \"❌\" work/portes-1125-05h.log | awk '{print $1}' | sort -u | tr '\\n' ' '; echo; tail -1 work/portes-1125-05h.log; pgrep -fc \"toutes-les-portes\" || echo FIN", "description": "Verd … [17 caractères tronqués]`
+
+  ```
+mer 25 nov 2026 06:35:40 EST
+76
+porte-indice porte-melange 
+  porte-produit          ✅                         166 s  ✅ porte produit verte
+5
+  ```
+
+- **bash** `{"command": "sleep 2400; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c \"✅\" work/portes-1125-05h.log; grep \"❌\" work/portes-1125-05h.log | awk '{print $1}' | sort -u | tr '\\n' ' '; echo; tail -2 work/portes-1125-05h.log; pgrep -fc \"toutes-les-portes\" || echo FIN", "descrip … [51 caractères tronqués]`
+
+  ```
+[still running after 600000ms; moved to background job bash-716]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 👤 Utilisateur
+
+background job bash-712 (bash: sleep 3300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c "✅" work/portes-1125-05h.log; grep "❌" work/portes-1125-05h.log | awk '{print $1}' | sort -u | tr '\n' ' '; echo; pgrep -fc "toutes-les-portes") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **job_output** `{"job_id": "bash-716", "timeout_ms": 1500000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c \"✅\" work/portes-1125-05h.log; grep \"❌\" work/portes-1125-05h.log | awk '{print $1}' | sort -u | tr '\\n' ' '; echo; tail -2 work/portes-1125-05h.log; pgrep -fc \"toutes-les-portes\" || echo FIN", "description": "Verd … [23 caractères tronqués]`
+
+  ```
+mer 25 nov 2026 06:56:20 EST
+90
+porte-indice porte-melange porte-sessions 
+  porte-topologie        ✅                          97 s    ✅ PPL épinglées : reference 17.4702 · historique 30.4363 · topologie 30.4363 · relais 2 42.547
+  porte-trace            ✅                          27 s    ✅ la trace fausse est détectée et nommée
+5
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/plan.md\"); t=p.read_text()\nt=re.sub(r\"- \\*\\*Heartbeat\\*\\* : [^\\n]*\", \"- **Heartbeat** : 2026-11-25 06:57  … [370 caractères tronqués]`
+
+  ```
+mer 25 nov 2026 06:56:47 EST
+heartbeat ok
+PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+mer 25 nov 2026 07:01:47 EST
+92
+porte-indice 1
+porte-melange 1
+porte-sessions 1
+--- 91
+  ```
+
+### 👤 Utilisateur
+
+background job bash-714 (bash: sleep 2700; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c "✅" work/portes-1125-05h.log; grep "❌" work/portes-1125-05h.log | awk '{print $1}' | sort -u | tr '\n' ' '; echo; tail -2 work/portes-1125-05h.log; pgrep -fc "toutes-les-portes") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "sleep 240; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c \"✅\" work/portes-1125-05h.log; tail -2 work/portes-1125-05h.log; wc -l work/portes-1125-05h00/registre.txt 2>/dev/null; awk '$2 != 0 {print $1}' work/portes-1125-05h00/registre.txt 2>/dev/null", "description … [53 caractères tronqués]`
+
+  ```
+mer 25 nov 2026 07:06:09 EST
+92
+Journaux complets : work/portes-1125-05h00
+FINI
+95 work/portes-1125-05h00/registre.txt
+porte-indice
+porte-melange
+porte-sessions
+---
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\n# 1) la référence de non-régression : la passe de 5 h\np=pathlib.Path(\"docs/pilotage/references-non-regression.md\"); s=p.read_text()\ns=s.replace(\"\"\"> **Passes — 2026-11-24 (deux) :** **93 port … [1653 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 4011 mots (budget 4 000)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=re.sub(r\"\\*\\*Mis à jour : [^*]+\\*\\*\", \"**Mis à jour : 2026-11-25, 7 h 10 HNE (nuit close ; passe 93 portes, 90/3)**\", s) … [570 caractères tronqués]`
