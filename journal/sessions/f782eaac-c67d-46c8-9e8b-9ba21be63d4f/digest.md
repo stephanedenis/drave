@@ -13174,3 +13174,21 @@ create mode 100644 reports/listes-20k-libre.json
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"longueur **+0,28** (pic) → **+0,21** (20k), **+0,12** (34 M)\",\"longueur **+0,28 → +0,21**, **+0,12** (34 M)\")\ns=s.re … [419 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 4001 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+[still running after 60000ms; moved to background job bash-695]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-695", "timeout_ms": 120000, "wait": true}`
+
+  ```
+8 files changed, 36 insertions(+), 16 deletions(-)
+mer 25 nov 2026 02:47:26 EST
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"**Inkling** : veille — [fiche]\",\"**Inkling** : [fiche]\")\np.write_text(s); print(\"ok\")\nEOF\ncd /home/stephane/Data … [353 caractères tronqués]`

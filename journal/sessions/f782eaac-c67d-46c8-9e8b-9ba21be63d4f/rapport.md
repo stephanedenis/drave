@@ -9,12 +9,12 @@
 | Début | 2026-11-24 07:39 |
 | Durée | 19.1 h |
 | Tours | 14 |
-| Messages | 883 |
-| Appels d'outils | 865 |
+| Messages | 884 |
+| Appels d'outils | 866 |
 | Fichiers touchés | 25 |
-| Commandes | 695 |
+| Commandes | 696 |
 | Sous-agents | 0 |
-| Commits | 90 |
+| Commits | 91 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -756,7 +756,7 @@ tout est vert.
 
 ### Tour 14 — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résiden … [1161 caractères tronqués]
 
-*35 appels d'outils.* Actions notables :
+*36 appels d'outils.* Actions notables :
 
 - bash — 10 000 pas avec 3 graines, sur les deux GPU
 - bash — Balayage du nombre de couches chargées
@@ -772,7 +772,7 @@ tout est vert.
 - bash — Résultats dense 10k
 - bash — Écrire les 10k à 3 graines
 - bash — Prolonger la courbe à 20 000 pas
-- … et 8 autres
+- … et 9 autres
 
 **Synthèse produite :**
 
@@ -852,7 +852,7 @@ tout est vert.
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 655 autres
+- … et 656 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1090,4 +1090,5 @@ tout est vert.
 - NUIT — LES 10 000 PAS À 3 GRAINES : DENSE 1,7901 ± 0,0062 CONTRE HUBS 2,0682 ± 0,0114, ÉCART +0,2781 (21 σ) — STABLE DEPUIS 6 000 PAS ; ET LE COÛT DÉCROÎT AVEC 
 - NUIT — À 20 000 PAS L'ÉCART SE REFERME À +0,210 (CONTRE +0,278 À 6-10 000) : LE CREUX RATTRAPE LENTEMENT, LA COURBE MONTE, PLAFONNE PUIS REDESCEND — UN RETARD L
 - ÉTAT — 3 999 MOTS" 2>&1 | tail -1; date
+- ÉTAT — 4 000 MOTS" 2>&1 | tail -1; sleep 7200; date; tail -2 work/portes-1125-05h.log 2>/dev/null; pgrep -fc "toutes-les-portes"
 
