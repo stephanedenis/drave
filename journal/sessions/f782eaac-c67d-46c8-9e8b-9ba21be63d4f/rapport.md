@@ -9,12 +9,12 @@
 | Début | 2026-11-24 07:39 |
 | Durée | 19.1 h |
 | Tours | 14 |
-| Messages | 881 |
-| Appels d'outils | 863 |
+| Messages | 883 |
+| Appels d'outils | 865 |
 | Fichiers touchés | 25 |
-| Commandes | 694 |
+| Commandes | 695 |
 | Sous-agents | 0 |
-| Commits | 89 |
+| Commits | 90 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -756,7 +756,7 @@ tout est vert.
 
 ### Tour 14 — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résiden … [1161 caractères tronqués]
 
-*33 appels d'outils.* Actions notables :
+*35 appels d'outils.* Actions notables :
 
 - bash — 10 000 pas avec 3 graines, sur les deux GPU
 - bash — Balayage du nombre de couches chargées
@@ -772,7 +772,7 @@ tout est vert.
 - bash — Résultats dense 10k
 - bash — Écrire les 10k à 3 graines
 - bash — Prolonger la courbe à 20 000 pas
-- … et 7 autres
+- … et 8 autres
 
 **Synthèse produite :**
 
@@ -852,7 +852,7 @@ tout est vert.
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 654 autres
+- … et 655 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1089,4 +1089,5 @@ tout est vert.
 - A6.2 — LE BALAYAGE DES COUCHES FERME LA DÉMONSTRATION : LES OCTETS LUS SONT LINÉAIRES EN N (257 MIO PAR COUCHE + 1 480 MIO DE BASE), DONC LE COÛT SUIT LES COUCH
 - NUIT — LES 10 000 PAS À 3 GRAINES : DENSE 1,7901 ± 0,0062 CONTRE HUBS 2,0682 ± 0,0114, ÉCART +0,2781 (21 σ) — STABLE DEPUIS 6 000 PAS ; ET LE COÛT DÉCROÎT AVEC 
 - NUIT — À 20 000 PAS L'ÉCART SE REFERME À +0,210 (CONTRE +0,278 À 6-10 000) : LE CREUX RATTRAPE LENTEMENT, LA COURBE MONTE, PLAFONNE PUIS REDESCEND — UN RETARD L
+- ÉTAT — 3 999 MOTS" 2>&1 | tail -1; date
 

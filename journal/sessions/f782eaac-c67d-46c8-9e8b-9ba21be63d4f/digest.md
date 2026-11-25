@@ -13157,3 +13157,20 @@ mer 25 nov 2026 02:39:56 EST
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, json\np=pathlib.Path(\"reports/rapport-campagne-w2048.md\"); s=p.read_text()\ns=s.replace(\"| **10 000 (3 graines)** | **1,7901 ± 0,0062** | **2,0682 ± 0,0114** | **+0,2781** |\",\n\"\"\"| **10 000  … [2117 caractères tronqués]`
+
+  ```
+ok
+ok
+  T0 max : 4006 mots (budget 4 000)
+[still running after 60000ms; moved to background job bash-694]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-694", "timeout_ms": 120000, "wait": true}`
+
+  ```
+create mode 100644 reports/listes-20k-libre.json
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"longueur **+0,28** (pic) → **+0,21** (20k), **+0,12** (34 M)\",\"longueur **+0,28 → +0,21**, **+0,12** (34 M)\")\ns=s.re … [419 caractères tronqués]`
