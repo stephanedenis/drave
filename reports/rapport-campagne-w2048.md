@@ -205,9 +205,11 @@ d'abord (×1,2 au pic) puis se résorbe.
 
 **Mais le coût dépend de la TAILLE, et il décroît** (34,3 M, 10 000 pas, 1 graine) :
 
-| taille | pas | dense | `hubs` 10 % | écart |
+| taille | pas | dense | masqué 10 % | écart |
 |---|---:|---:|---:|---:|
+| **2,76 M** | **20 000** | **1,9764** | **2,2914** | **+0,3150** |
 | 11,3 M | 10 000 (3 graines) | 1,7901 | 2,0682 | **+0,2781** |
+| 11,3 M | 20 000 | 1,7053 | 1,9152 | **+0,2099** |
 | **34,3 M** | **10 000** | **1,7965** | **1,9145** | **+0,1180** |
 
 À budget de pas égal, le **34,3 M paie deux fois moins** la parcimonie que le 11,3 M (0,118 contre

@@ -43,7 +43,7 @@
   "ecart": 0.2272,
   "n": 1
  },
- "verdict": "l'ecart monte (0,227 a 3000), culmine (0,280 a 6000, 0,278 a 10000 a 3 graines) puis redescend (0,210 a 20000) : un retard long qui se resorbe, pas un cout fixe ; et le cout depend de la taille (34 M : 0,118 a 10000)",
+ "verdict": "le cout decroit avec la taille (2,76 M +0,315 a 20 000 ; 11,3 M +0,210 a 20 000 et +0,278 a 10 000 ; 34,3 M +0,118 a 10 000) et le rattrapage n'existe qu'au grand modele : le petit ecart GRANDIT (+0,035 a 2500 -> +0,315 a 20 000)",
  "a_10000_34m": {
   "dense": 1.7965,
   "hubs": 1.9145,
@@ -54,6 +54,12 @@
   "dense": 1.7053,
   "hubs": 1.9152,
   "ecart": 0.2099,
+  "n": 1
+ },
+ "a_20000_2m8": {
+  "dense": 1.9764,
+  "hubs": 2.2914,
+  "ecart": 0.315,
   "n": 1
  }
 }

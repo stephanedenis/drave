@@ -13639,3 +13639,118 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=re.sub(r\"\\*\\*Mis à jour : [^*]+\\*\\*\", \"**Mis à jour : 2026-11-25, 7 h 10 HNE (nuit close ; passe 93 portes, 90/3)**\", s) … [570 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 3998 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+[still running after 60000ms; moved to background job bash-721]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-721", "timeout_ms": 120000, "wait": true}`
+
+  ```
+12 files changed, 329 insertions(+), 20 deletions(-)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; echo \"=== vérificateurs ===\"; python3 tools/verifie_en_cours.py 2>&1 | tail -1; python3 tools/taille_documents.py 2>&1 | grep \"T0 max\"; python3 tools/revue_documentation.py 2>&1 | tail -1; python3 tools/verifie_journal.py 2 … [222 caractères tronqués]`
+
+  ```
+mer 25 nov 2026 07:10:45 EST
+=== vérificateurs ===
+  ✅ état court, structuré, multi-session et reprenable
+  T0 max : 3998 mots (budget 4 000)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+     sources et images relatives.
+=== git ===
+50
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py 2>&1 | tail -1; git status --short | head -3; git add reports/INDEX.md 2>/dev/null; git commit -m \"INDEX — LES FICHES DE LA NUIT (CAMPAGNE, A6.2, LONGUEUR) ENTRENT DANS L'INDEX\" 2>&1 | tail -1", "desc … [39 caractères tronqués]`
+
+  ```
+852 fiches → reports/INDEX.md
+[still running after 60000ms; moved to background job bash-723]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-723", "timeout_ms": 120000, "wait": true}`
+
+  ```
+nothing added to commit but untracked files present (use "git add" to track)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"=== fiches de la nuit ===\"; ls reports/rapport-{campagne-w2048,a6.2-residence}.md reports/{nuit-phase-a,nuit-phase-b,nuit-longueur,balayage-lr,mirroir-optimum,a6.2-residence}.json 2>/dev/null; echo \"=== JSON de campagne ===\ … [322 caractères tronqués]`
+
+  ```
+=== fiches de la nuit ===
+reports/a6.2-residence.json
+reports/balayage-lr.json
+reports/mirroir-optimum.json
+reports/nuit-longueur.json
+reports/nuit-phase-a.json
+reports/nuit-phase-b.json
+reports/rapport-a6.2-residence.md
+reports/rapport-campagne-w2048.md
+=== JSON de campagne ===
+18
+=== commits depuis 19 h 30 ===
+29
+f820e8b4 PORTES — LA PASSE DE FIN DE NUIT (5 H) : 93 PORTES, 90/3 ; INDICE ET MELANGE
+e5447a23 ÉTAT — 3 998 MOTS
+a9d1f0d6 JOURNAL — LE 25/11 AVANT L'AUBE : LA NUIT A TOUT TRANCHÉ (LE PAS DÉCIDE, LA 
+7ca10d6f ÉTAT — LA PUCE LISTES SE CLOS, COMPTEURS À JOUR (3 999 MOTS)
+bcbf81cc SYNTHÈSE — LE VERDICT DU CHANTIER LISTES APRÈS LA NUIT : LE PAS DÉCIDE (BIFU
+23d0cab5 ÉTAT — 4 000 MOTS
+01f124d7 ÉTAT — 3 999 MOTS
+89b89127 NUIT — À 20 000 PAS L'ÉCART SE REFERME À +0,210 (CONTRE +0,278 À 6-10 000) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date && setsid nohup bash -c '\nexport CUDA_VISIBLE_DEVICES=0\n~/gpu-env/bin/python tools/bench_listes.py --variantes libre uniforme --densites 0.10 --graines 1 \\\n  --pas 20000 --seq 192 --lot 16 --lr 5e-4 --dim 96 --blocs 4 --expe … [360 caractères tronqués]`
+
+  ```
+mer 25 nov 2026 07:15:43 EST
+0, 90 %
+1, 0 %
+  ```
+
+### 👤 Utilisateur
+
+background job bash-716 (bash: sleep 2400; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; grep -c "✅" work/portes-1125-05h.log; grep "❌" work/portes-1125-05h.log | awk '{print $1}' | sort -u | tr '\n' ' '; echo; tail -2 work/portes-1125-05h.log; pgrep -fc "toutes-les-portes" || echo FIN) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "sleep 1000; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; ~/gpu-env/bin/python -c \"\nimport json\ntry:\n    d=json.load(open('reports/listes-20k-2m8.json')); print([(r['variante'],round(r['bpb'],4)) for r in d['runs']])\nexcept FileNotFoundError: print('en cours')\"", "de … [68 caractères tronqués]`
+
+  ```
+[still running after 600000ms; moved to background job bash-726]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-726", "timeout_ms": 500000, "wait": true}`
+
+  ```
+mer 25 nov 2026 07:32:55 EST
+en cours
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "sleep 700; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; ~/gpu-env/bin/python -c \"\nimport json\ntry:\n    d=json.load(open('reports/listes-20k-2m8.json')); print([(r['variante'],round(r['bpb'],4)) for r in d['runs']])\nexcept FileNotFoundError: print('en cours')\"; pgrep … [84 caractères tronqués]`
+
+  ```
+[still running after 600000ms; moved to background job bash-727]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-727", "timeout_ms": 300000, "wait": true}`
+
+  ```
+mer 25 nov 2026 07:44:54 EST
+[('libre', 1.9764), ('uniforme', 2.2914)]
+0
+[status: completed, exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, json\np=pathlib.Path(\"reports/rapport-campagne-w2048.md\"); s=p.read_text()\ns=s.replace(\"\"\"| taille | pas | dense | `hubs` 10 % | écart |\n|---|---:|---:|---:|---:|\n| 11,3 M | 10 000 (3 graine … [2865 caractères tronqués]`

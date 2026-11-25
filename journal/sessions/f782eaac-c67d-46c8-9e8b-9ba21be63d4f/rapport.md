@@ -7,14 +7,14 @@
 | Identifiant | `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 07:39 |
-| Durée | 23.5 h |
+| Durée | 24.1 h |
 | Tours | 15 |
-| Messages | 938 |
-| Appels d'outils | 909 |
+| Messages | 950 |
+| Appels d'outils | 920 |
 | Fichiers touchés | 25 |
-| Commandes | 721 |
+| Commandes | 728 |
 | Sous-agents | 0 |
-| Commits | 96 |
+| Commits | 98 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -812,7 +812,7 @@ la passe, écrire la synthèse, et fermer le goal si tout est vert.
 
 ### Tour 15 — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résiden … [1161 caractères tronqués]
 
-*39 appels d'outils.* Actions notables :
+*50 appels d'outils.* Actions notables :
 
 - bash — Heure et état de la passe
 - bash — Écrire la synthèse finale du chantier
@@ -828,7 +828,7 @@ la passe, écrire la synthèse, et fermer le goal si tout est vert.
 - bash — Point à 5 h 38
 - bash — État de la passe
 - bash — Point à 6 h 15
-- … et 11 autres
+- … et 18 autres
 
 **Synthèse produite :**
 
@@ -908,7 +908,7 @@ la passe, écrire la synthèse, et fermer le goal si tout est vert.
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 681 autres
+- … et 688 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1152,4 +1152,6 @@ la passe, écrire la synthèse, et fermer le goal si tout est vert.
 - JOURNAL — LE 25/11 AVANT L'AUBE : LA NUIT A TOUT TRANCHÉ (LE PAS DÉCIDE, LA LONGUEUR SE RÉSORBE, A6.2 EST LE CHARGEMENT)" 2>&1 | tail -1
 - ÉTAT — 3 998 MOTS" 2>&1 | tail -1; sleep 4200; date; tail -2 work/portes-1125-05h.log 2>/dev/null; pgrep -fc "toutes-les-portes"
 - PORTES — LA PASSE DE FIN DE NUIT (5 H) : 93 PORTES, 90/3 ; INDICE ET MELANGE STRUCTURELLES, SESSIONS DE CIRCONSTANCE (HEARTBEAT RAFRAÎCHI, VERT APRÈS) ; LES POR
+- INDEX — LES FICHES DE LA NUIT (CAMPAGNE, A6.2, LONGUEUR) ENTRENT DANS L'INDEX" 2>&1 | tail -1
+- NUIT — LE COÛT DE LA PARCIMONIE DÉCROÎT AVEC LA TAILLE ET LE RATTRAPAGE N'EXISTE QU'AU GRAND MODÈLE : +0,315 (2,76 M À 20 000), +0,210 (11,3 M), +0,118 (34,3 M 
 
