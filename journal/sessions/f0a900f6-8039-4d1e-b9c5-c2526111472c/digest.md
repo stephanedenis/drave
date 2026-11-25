@@ -2763,3 +2763,86 @@ A  tools/porte-coalescence.sh
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/msg-coalescence.txt <<'EOF'\nCOALESCENCE — L'ADDITION AVANT SORTIE NE PAIE QUE SI LES ADRESSES SONT LES MÊMES : LE JOINT EXACT DIVISE LE FLUX PAR 2 SANS PERTE (PPL 27,5080 CONTRE 27,5087), LES ADRESSES VOISINES COÛTENT ×5, … [1286 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-102]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-102", "timeout_ms": 240000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 ca135a6e] COALESCENCE — L'ADDITION AVANT SORTIE NE PAIE QUE SI LES ADRESSES SONT LES MÊMES : LE JOINT EXACT DIVISE LE FLUX PAR 2 SANS PERTE (PPL 27,5080 CONTRE 27,5087), LES ADRESSES VOISINES COÛTENT ×5,73 À ÷2 (ET SANS ADDITION FAIT MIEUX : ×2,64)
+ 25 files changed, 2734 insertions(+), 51 deletions(-)
+ create mode 100644 reports/coalescence-adresses.json
+ create mode 100644 reports/coalescence-join-seuils.json
+ create mode 100644 reports/coalescence-join.json
+ create mode 100644 reports/rapport-coalescence-flux.md
+ create mode 100644 tools/coalescence_flux.py
+ create mode 100644 tools/coalescence_join.py
+ create mode 100755 tools/porte-coalescence.sh
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git show --stat --oneline HEAD | head -40; echo \"=== status ===\"; git status --short | head", "description": "Inspect commit contents and working tree"}`
+
+  ```
+ca135a6e COALESCENCE — L'ADDITION AVANT SORTIE NE PAIE QUE SI LES ADRESSES SONT LES MÊMES : LE JOINT EXACT DIVISE LE FLUX PAR 2 SANS PERTE (PPL 27,5080 CONTRE 27,5087), LES ADRESSES VOISINES COÛTENT ×5,73 À ÷2 (ET SANS ADDITION FAIT MIEUX : ×2,64)
+ docs/pilotage/en-cours.md                          |   10 +-
+ docs/pilotage/roadmap.md                           |    2 +-
+ journal/2026-11-24/README.md                       |    9 +-
+ journal/2026-11-24/attention.md                    |    4 +-
+ journal/2026-11-24/distribue.md                    |    4 +-
+ journal/2026-11-24/docs.md                         |    7 +-
+ journal/2026-11-24/memoire.md                      |    4 +-
+ journal/2026-11-24/mesures.md                      |    4 +-
+ journal/2026-11-24/modele.md                       |    4 +-
+ journal/2026-11-24/moteur.md                       |   14 +-
+ journal/2026-11-24/portes.md                       |    4 +-
+ journal/README.md                                  |    4 +-
+ journal/sessions/MANIFEST.md                       |    6 +-
+ .../f0a900f6-8039-4d1e-b9c5-c2526111472c/digest.md | 1414 ++++++++++++++++++++
+ .../rapport.md                                     |   65 +-
+ ...
+… [777 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/journal_auto.py --jour 2026-11-24 2>&1 | tail -8; echo \"=== diff journal ===\"; git diff --stat journal | tail -12; echo \"=== note ===\"; grep -n \"Coalescence des flux\" journal/2026-11-24/moteur.md", "description":  … [41 caractères tronqués]`
+
+  ```
+journal/2026-11-24/memoire.md
+  journal/2026-11-24/mesures.md
+  journal/2026-11-24/modele.md
+  journal/2026-11-24/moteur.md
+  journal/2026-11-24/portes.md
+  journal/2026-11-24/README.md
+  journal/THEMES.md
+10 fichiers écrits · 41 commits classés
+=== diff journal ===
+ journal/2026-11-24/README.md    | 5 +++--
+ journal/2026-11-24/distribue.md | 6 ++++--
+ journal/THEMES.md               | 2 +-
+ 3 files changed, 8 insertions(+), 5 deletions(-)
+=== note ===
+30:**Coalescence des flux (20 h 10 → 20 h 45).** La question — « peut-on additionner les événements
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rn \"ca135a6e\" journal/2026-11-24/ | head; echo \"=== moteur table ===\"; sed -n 5,18p journal/2026-11-24/moteur.md; echo \"=== distribue ===\"; sed -n 5,16p journal/2026-11-24/distribue.md", "description": "Locate the new com … [22 caractères tronqués]`
+
+  ```
+journal/2026-11-24/README.md:78:| 20:46 | `ca135a6e` | COALESCENCE — L'ADDITION AVANT SORTIE NE PAIE QUE SI LES ADRESSES SONT LES MÊMES : LE JOINT EXACT DIVISE LE FLUX PAR 2 SANS PERTE (PPL 27,5080 CONTRE 27,5087), LES ADRESSES VOISINES COÛTENT ×5,73 À ÷2 (ET SANS ADDITION FAIT MIEUX : ×2,64) |
+journal/2026-11-24/distribue.md:20:| 20:46 | `ca135a6e` | COALESCENCE — L'ADDITION AVANT SORTIE NE PAIE QUE SI LES ADRESSES SONT LES MÊMES : LE JOINT EXACT DIVISE LE FLUX PAR 2 SANS PERTE (PPL 27,5080 CONTRE 27,5087), LES ADRESSES VOISINES COÛTENT ×5,73 À ÷2 (ET SANS ADDITION FAIT MIEUX : ×2,64) | `en-cours.md`, `roadmap.md`, `README.md` (+22) |
+=== moteur table ===
+> Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
+
+## Commits du jour (2)
+
+| heure | commit | fait | fichiers |
+|---|---|---|---|
+| 09:33 | `303eba5f` | JOURNAL — LE 24/11 : LE DÉCODEUR RUST DONNE LA MÊME PERPLEXITÉ, LE 34 M TRANCHE, LE PLAN 2×2 CORRIGE (LE SIGNE SUIT LE PAS, PAS LA TAILLE), ET LES DEUX AXES QUI RESTENT SONT MESURÉS (EXÉCUTION ×1,3 SUR GPU, DISTRIBUTION ×2,67) | `en-cours.md`, `README.md`, `mesures.md` (+5) |
+| 12:28 | `3
+… [2028 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add journal/2026-11-24/README.md journal/2026-11-24/distribue.md journal/THEMES.md && git commit -m \"JOURNAL — LE 24/11 : LA COALESCENCE TRANCHE (JOINT ÷2 SANS PERTE, ADRESSES ×5,73), ET LA NOTE HUMAINE RESTE DANS MOTEUR\" 2>&1  … [56 caractères tronqués]`
