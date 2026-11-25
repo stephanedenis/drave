@@ -19,8 +19,9 @@ cd "$(dirname "$0")/.."
 echec=0
 python3 tools/coalescence_flux.py --autotest || echec=1
 python3 tools/coalescence_join.py --autotest || echec=1
+python3 tools/consolidation_efferente.py --autotest || echec=1
 if [ "$echec" = 0 ]; then
-    echo "✅ porte coalescence verte : identité, somme, annulation, joint exact"
+    echo "✅ porte coalescence verte : identité, somme, annulation, joint exact, consolidation"
 else
     echo "❌ porte coalescence rouge"
 fi

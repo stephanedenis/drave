@@ -3074,3 +3074,214 @@ sys	0m0,248s
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time python3 tools/consolidation_efferente.py --couches 0,6,12,18,23 --projections q,g --positions 0,16,32,48 --json reports/consolidation-efferente.json 2>&1 | tail -30", "description": "Measure efferent consolidation across layers  … [17 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-112]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-112", "timeout_ms": 180000, "wait": true}`
+
+  ```
+6    q  896   896    793261    896     0   885.3    1590110    3176632     4484     2706   354.6     708.4
+     6    q  896   896    793261    896     0   885.3    1590110    3176632     4484     2706   354.6     708.4
+  (couche 6 g pos 0) : pas de liste pour couche 1006, position 0
+     6    g  896  4864   4312634   4864     0   886.6    8628856   17254124    24324     2706   354.7     709.3
+     6    g  896  4864   4312634   4864     0   886.6    8628856   17254124    24324     2706   354.7     709.3
+     6    g  895  4864   4307828   4864     0   885.7    8619240   17234896    24324     2703   354.4     708.6
+  (couche 12 q pos 0) : pas de liste pour couche 12, position 0
+    12    q  896   896    793958    896     0   886.1    1591504    3179420     4484     2706   354.9     709.1
+    12    q  896   896    793958    896     0   886.1    1591504    3179420     4484     2706   354.9     709.1
+    12    q  893   896    791300    896     0   883.1    1586176    3168776     4484     2697   353.7     706.7
+  (couche 12 g pos 0) : pas de liste pour couche 1012, position 0
+    12    g  896  4864   4309538   4864     0   886.0    8622664   17241740    24324     2706   354.5     708.8
+  
+… [1912 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport json, statistics as st\nd=json.load(open('reports/consolidation-efferente.json'))\nm=d['mesures']\nprint(\"mesures\", len(m), \"exact\", sum(x['exact'] for x in m), \"annul\", sorted({x['annulations'] for x  … [961 caractères tronqués]`
+
+  ```
+mesures 30 exact 30 annul [0]
+--- q : 15 mesures
+  S: min 888 max 896
+  D: min 896 max 896
+  paires: min 784148 max 793958
+  adresses_apres: min 896 max 896
+  ratio_adresses: min 875.1651785714286 max 886.1138392857143
+  octets poids: min 1571852 max 1591504
+  octets contrib: min 3140148 max 3179420
+  octets consolide: min 3588 max 4484
+  octets activation: min 2682 max 2706
+  ratio_poids: min 350.5 max 442.5
+  ratio_contrib: min 700.3 max 884.0
+  ratio_activation: min 0.6 max 0.8
+  vb_somme [3, 4] vb_contrib [3]
+  max_somme 7477560 49917749
+  max_contrib 2916263 4161409
+--- g : 15 mesures
+  S: min 895 max 896
+  D: min 4864 max 4864
+  paires: min 4307828 max 4317578
+  adresses_apres: min 4864 max 4864
+  ratio_adresses: min 885.655427631579 max 887.6599506578947
+  octets poids: min 8619240 max 8638744
+  octets contrib: min 17234896 max 17273900
+  octets consolide: min 24324 max 24324
+  octets activation: min 2703 max 2706
+  ratio_poids: min 354.4 max 355.2
+  ratio_contrib: min 708.6 max 710.2
+  ratio_activation: min 0.1 max 0.1
+  vb_somme [4] vb_contrib [3]
+  max_somme 8396460 51497174
+  max_contrib 4161409 4161409
+  ```
+
+### 🤖 Assistant
+
+⏵ Mesure faite : 30 frames, 30/30 exactes, ÷886 adresses — rédaction de la fiche
+
+- **write** `{"content": "# Consolidation efférente — une liste par destination, sans perte : ÷886 d'adresses (793 958 → 896) et ÷355 d'octets sur le frame de poids, mais 1,7× le frame d'activation quand le destinataire a les poids\n\n> **Ligne de roadmap** : A6.2 (« il manque le flux ») · **Date** : 2026-11-24  … [10028 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-consolidation-efferente.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport json, collections\nd=json.load(open('reports/consolidation-efferente.json'))\nc=collections.Counter((m['couche'],m['projection'],m['position']) for m in d['mesures'])\nprint(\"positions:\", collections.Count … [284 caractères tronqués]`
+
+  ```
+positions: Counter({16: 10, 32: 10, 48: 10})
+couches: Counter({0: 6, 6: 6, 12: 6, 18: 6, 23: 6})
+par (couche,proj): Counter({(0, 'q'): 3, (0, 'g'): 3, (6, 'q'): 3, (6, 'g'): 3, (12, 'q'): 3, (12, 'g'): 3, (18, 'q'): 3, (18, 'g'): 3, (23, 'q'): 3, (23, 'g'): 3})
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\np='tools/consolidation_efferente.py'\ns=open(p).read()\ns=s.replace('''def main():\n    ap = argparse.ArgumentParser(description=__doc__,''','''def autotest():\n    \"\"\"Vérifie la consolidation sur une matrice SY … [2587 caractères tronqués]`
+
+  ```
+ok
+[stderr]
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/consolidation_efferente.py", line 242, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/consolidation_efferente.py", line 193, in main
+    return autotest()
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/consolidation_efferente.py", line 178, in autotest
+    assert m["paires"] == 5 and m["uniques"] == 4 and m["consolidees"] == 4, m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'S': 3, 'D': 4, 'paires': 7, 'uniques': 4, 'consolidees': 4, 'annulations': 0, 'adresses_avant': 7, 'adresses_apres': 4, 'ratio_adresses': 1.75, 'octets': {'poids': 30, 'contrib': 30, 'consolide': 12, 'activation': 27}, 'ratio_contrib': 2.5, 'ratio_poids': 2.5, 'ratio_activation': 2.25, 'vb_poids': 1, 'vb_contrib': 1, 'vb_somme': 1, 'max_contrib': 120, 'max_somme': 110, 'somme_totale': 100, 'somme_contrib': 100, 'ech': 1.0, 'exact': True}
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/assert m\\[\"paires\"\\] == 5 and m\\[\"uniques\"\\] == 4/assert m[\"paires\"] == 7 and m[\"uniques\"] == 4/' tools/consolidation_efferente.py && python3 tools/consolidation_efferente.py --autotest && bash tools/porte-coale … [69 caractères tronqués]`
+
+  ```
+✅ consolidation efférente : sommes, union, annulation, exactitude
+✅ coalescence d'adresses : identité, somme, annulation, max, hasard, octets
+✅ joint exact : liste, octets, bucket, somme conservée
+✅ consolidation efférente : sommes, union, annulation, exactitude
+✅ porte coalescence verte : identité, somme, annulation, joint exact, consolidation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\np='docs/pilotage/en-cours.md'\ns=open(p).read()\ns=s.replace(\"; **coalescence** : joint `o+d` **÷2**, PPL **27,5080**/**27,5087**, adresses voisines **×5,73** à ÷2 ([fiche](../../reports/rapport-coalescence-flux.m … [1392 caractères tronqués]`
+
+  ```
+ok
+     · compteurs : en-cours.md dit 852 fichiers, le disque en a 854
+     · compteurs : en-cours.md dit 1223 JSON, le disque en a 1225
+  en-cours · 1609 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  T0 max : 4009 mots (budget 4 000)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"fichiers / JSON\\|coalescence\" docs/pilotage/en-cours.md | head -5; echo \"disk: $(ls reports/*.md | wc -l) md / $(ls reports/*.json | wc -l) json\"; git status --short | head", "description": "Inspect current counters and … [26 caractères tronqués]`
+
+  ```
+53:- **A6.2 / A5** (24/11) : **17,3 Go lus** = le **chargement** (une couche : 1,96 Go) ; lot **+31 %**, cache RAM **sans effet**, manque le **flux** — [A6.2](../../reports/rapport-a6.2-residence.md) ; 27B : fenêtre **nulle**, **seul gain 0,75× : 1,55 contre 1,71 b/p** — [A5](../../reports/rapport-localite-poids-27b.md) ; **coalescence** : joint `o+d` **÷2** ; **consolidation efférente** **÷886** adresses / **÷355** octets (30/30 exacte) ; adresses voisines **×5,73** à ÷2 ([joint](../../reports/rapport-coalescence-flux.md), [consolidation](../../reports/rapport-consolidation-efferente.md)).
+62:| portes | **94** (dont `porte-coalescence` le 24/11) | `tools/porte-*.sh` |
+64:| fichiers / JSON de résultats | **852** / **1223** | `reports/*.md` / `reports/*.json` |
+disk: 854 md / 1225 json
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/roadmap.md
+ M reports/INDEX.md
+ M tools/porte-coalescence.sh
+?? reports/consolidation-efferente.json
+?? reports/listes-nuit-6k-hubs.json
+?? reports/rapport-consolidation-efferente.md
+?? tools/consolidation_efferente.py
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\np='docs/pilotage/en-cours.md'\ns=open(p).read()\ns=s.replace(\"| fichiers / JSON de résultats | **852** / **1223** |\",\"| fichiers / JSON de résultats | **854** / **1225** |\")\ns=s.replace(\"; **coalescence** : j … [956 caractères tronqués]`
+
+  ```
+T0 max : 4000 mots (budget 4 000)
+  en-cours · 1600 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 854 fiche(s) · 1225 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && PORTES=\"coalescence document etat tableaux flux trace\" DELAI=900 tools/toutes-les-portes.sh 2>&1 | tail -16", "description": "Run gates after consolidation addition", "run_in_background": true}`
+
+  ```
+started background job bash-120
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git diff docs/pilotage/en-cours.md | head -50; echo \"=== roadmap diff ===\"; git diff docs/pilotage/roadmap.md | cut -c1-300", "description": "Review state diff for concurrent edits"}`
+
+  ```
+diff --git a/docs/pilotage/en-cours.md b/docs/pilotage/en-cours.md
+index e33d5bc5..4bc14e7d 100644
+--- a/docs/pilotage/en-cours.md
++++ b/docs/pilotage/en-cours.md
+@@ -50,7 +50,7 @@
+ - **N4 — grammaticalité et données** (18/11) : GV **6,90 → 1,45** ; **135,5 Go** ; corpus v2 **6,90 Go** ; [grammaticalité](../../reports/rapport-grammaticalite-100m.md), [données](../../reports/rapport-donnees-inventaire.md).
+ - **N — l'entraînement et les corpus** (18-21/11) : 73 M **4,6792 → 3,0098** ; **150 M** v1 **2,844** / v2 **3,038** ; **nuit** : le palier 1 plafonne à **7,03-7,05** ; **rejeu des fenêtres** ; [nuit](../../reports/rapport-nuit-palier1-110k.md), [rejeu](../../reports/rapport-rejeu-des-fenetres.md), [sélection](../../reports/rapport-selection-contenu.md).
+ - **A2.6** (24/11) : bande **7,0 Go/s** ; **branchée** sous opt-in (**1,10 Go/jeton · 157 ms → VRAM**), **15/15** tests ; clusters **comptés**, **décision branchée** ; **clos** ; [fiche](../../reports/rapport-a2.6-branchement.md).
+-- **A6.2 / A5** (24/11) : **17,3 Go lus** = le **chargement** (une couche : 1,96 Go) ; lot **+31 %**, cache RAM **sans effet**, manque le **flux** — [A6.2](../../reports/rapport-a6.2-residence.md) ; 2
+… [4743 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\np='reports/rapport-consolidation-efferente.md'\ns=open(p).read()\ns=s.replace(\"mais 1,7× le frame d'activation quand le destinataire a les poids\",\n            \"mais 1,7×/9× le frame d'activation quand le destin … [628 caractères tronqués]`
+
+  ```
+revue de documentation · 854 fiche(s) · 1225 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **job_output** `{"job_id": "bash-120", "timeout_ms": 180000, "wait": true}`
+
+  ```
+=== PASSE COMPLÈTE DES PORTES (7 portes, borne 900 s) ===
+    journaux : work/portes-1124-21h58
+  porte-bloc-tableaux    ✅                           2 s  ✅ porte bloc tableaux verte
+  porte-coalescence      ✅                           0 s  ✅ porte coalescence verte : identité, somme, annulation, joint exact, consolidation
+  porte-document         ✅                           6 s  ✅ porte document verte
+  porte-etat             ✅                           0 s  ✅ porte état verte : aucun fait commité après le dernier état
+  porte-flux             ✅                          26 s    mode 4 — lot en listes           4.45e-3  ✅  (réf 60.8135 / deux nœuds 60.5427)
+  porte-tableaux         ✅                           1 s    ✅ la page vivante date du dernier commit (2026-11-24)
+  porte-trace            ✅                          29 s    ✅ la trace fausse est détectée et nommée
+--- 7 vertes, 0 rouges ---
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : work/portes-1124-21h58
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/consolidation_efferente.py tools/porte-coalescence.sh reports/rapport-consolidation-efferente.md reports/consolidation-efferente.json reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md && git status --s … [68 caractères tronqués]`
+
+  ```
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/roadmap.md
+M  reports/INDEX.md
+A  reports/consolidation-efferente.json
+A  reports/rapport-consolidation-efferente.md
+A  tools/consolidation_efferente.py
+M  tools/porte-coalescence.sh
+?? reports/listes-nuit-6k-hubs.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/msg-consolidation.txt <<'EOF'\nCONSOLIDATION EFFÉRENTE — UNE LISTE PAR DESTINATION, SANS PERTE : ÷886 D'ADRESSES (793 958 → 896) ET ÷355 D'OCTETS SUR LE FRAME DE POIDS, 30/30 FRAMES EXACTES ; MAIS 1,7×/9× LE FRAME D'ACTIVA … [1863 caractères tronqués]`

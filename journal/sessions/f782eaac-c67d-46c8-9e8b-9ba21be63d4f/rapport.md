@@ -7,12 +7,12 @@
 | Identifiant | `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 07:39 |
-| Durée | 14.2 h |
-| Tours | 12 |
-| Messages | 799 |
-| Appels d'outils | 791 |
+| Durée | 14.3 h |
+| Tours | 13 |
+| Messages | 806 |
+| Appels d'outils | 796 |
 | Fichiers touchés | 25 |
-| Commandes | 649 |
+| Commandes | 654 |
 | Sous-agents | 0 |
 | Commits | 77 |
 | Compactages de contexte | 1 |
@@ -47,6 +47,8 @@
 **Tour 11** — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résidence du MoE 18,56 Go (débit avec et sans cache d'experts, PPL, RAM/VRAM), écrire la fiche et le JSON, committer ; (2) la campagne de nuit du chantier listes — le pas d'apprentissage est l'artefact, à 3 graines sur deux tailles, plus la passe de portes de fin de nuit — exécutée et é … [881 caractères tronqués]
 
 **Tour 12** — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résidence du MoE 18,56 Go (débit avec et sans cache d'experts, PPL, RAM/VRAM), écrire la fiche et le JSON, committer ; (2) la campagne de nuit du chantier listes — le pas d'apprentissage est l'artefact, à 3 graines sur deux tailles, plus la passe de portes de fin de nuit — exécutée et é … [881 caractères tronqués]
+
+**Tour 13** — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résidence du MoE 18,56 Go (débit avec et sans cache d'experts, PPL, RAM/VRAM), écrire la fiche et le JSON, committer ; (2) la campagne de nuit du chantier listes — le pas d'apprentissage est l'artefact, à 3 graines sur deux tailles, plus la passe de portes de fin de nuit — exécutée et é … [881 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -637,7 +639,7 @@ mesure et écrire la fiche du pas à 3 graines.
 
 ### Tour 12 — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résiden … [1161 caractères tronqués]
 
-*39 appels d'outils.* Actions notables :
+*40 appels d'outils.* Actions notables :
 
 - bash — Vérifier le démarrage de la nuit
 - bash — Voir --sauver du banc
@@ -653,11 +655,58 @@ mesure et écrire la fiche du pas à 3 graines.
 - bash — Table de la phase A (11,3 M, 3 graines)
 - bash — Écrire la phase A de la nuit
 - bash — Committer la phase A
-- … et 7 autres
+- … et 8 autres
 
 **Synthèse produite :**
 
-⏵ Round 2 : la nuit doit avoir démarré — je vérifie et je relève
+⏵ Round 2 : la nuit a livré ses deux premières phases — le pas tranche, à 3 graines et aux deux tailles
+
+\## Les résultats du round (tous committés)
+
+**Phase A — 11,3 M, 3 graines** :
+
+| pas | dense | masqué | écart |
+|---|---:|---:|---:|
+| 1e-3 | 3,7872 ± 0,0457 | **2,5370 ± 0,0136** | **−1,2502** (25 σ) |
+| 5e-4 | **2,5533 ± 0,0647** | 2,5619 ± 0,0177 | **+0,0085** (égalité) |
+
+**Phase B — 34,3 M, 3 graines** :
+
+| pas | dense | masqué | écart |
+|---|---:|---:|---:|
+| 1e-3 | **4,2149 ± 0,0325** | **2,3071 ± 0,0086** | **−1,9078** |
+| 5e-4 | **2,1269 ± 0,0327** | 2,2201 ± 0,0270 | **+0,0933** |
+
+**Le dense à 1e-3 n'est pas « moins bon » : il a divergé** — 4,21 bpb, soit **+2,09** par rapport à
+son propre optimum (2,13 à 5e-4), avec σ = 0,03 : un effondrement reproductible, pas du bruit.
+
+**La signature est celle d'un problème de stabilité** : l'écart du masqué **grandit avec la taille**
+au pas instable (−1,25 → −1,91) et **reste petit** au pas juste (+0,009 → +0,093).
+
+**Le miroir au pas juste** (règle 6) : au meilleur pas, le dense gagne aussi **à la sortie** —
+0,951 de mots valides contre 0,868. Le gain du masque ne survit pas au miroir.
+
+\## L'état
+
+Arbre : 2 fichiers de session non committés (une **autre session** travaille en parallèle sur la
+coalescence — ses commits `ca135a6e` et `5583fbe0` sont passés). T0 **4 000/4 000**, revue verte.
+
+**La nuit continue** : phases C (6 000 pas), D (10 000 pas) et E (34 M à 10 000) jusqu'à ~1 h 15 ;
+la **passe de portes** à 5 h. Prochains rounds : relever C/D/E, écrire la fiche de longueur, puis
+la passe du matin et la clôture avant 8 h.
+
+### Tour 13 — <goal_round> Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résiden … [1161 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — État de la nuit au round 3
+- bash — Fichiers de nuit et table
+- bash — Voir le JSON 6k-hubs
+- bash — Relever le 6k dense
+
+**Synthèse produite :**
+
+⏵ Round 3 : je relève la nuit (phases C/D/E) et l'état
 
 ## 3. Travail accompli
 
@@ -733,7 +782,7 @@ mesure et écrire la fiche du pas à 3 graines.
 - **T1** Print full codec table for three regimes
 - **T1** Debug plancher_marginal
 - **T1** Rewrite autotest with measured thresholds
-- … et 609 autres
+- … et 614 autres
 
 ## 4. Mesures et résultats marquants
 

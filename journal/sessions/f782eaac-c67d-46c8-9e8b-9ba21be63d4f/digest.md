@@ -12390,3 +12390,128 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib, re\np=pathlib.Path(\"docs/pilotage/en-cours.md\"); s=p.read_text()\ns=s.replace(\"; à 5e-4 l'écart est **+0,01/+0,09**)\",\"; à 5e-4 **+0,01/+0,09**)\")\ns=re.sub(r\"\\| fichiers / JSON de résultats … [784 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 4000 mots (budget 4 000)
+  ✅ état court, structuré, multi-session et reprenable
+[still running after 60000ms; moved to background job bash-649]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-649", "timeout_ms": 120000, "wait": true}`
+
+  ```
+create mode 100644 reports/nuit-phase-b.json
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; tail -2 work/listes/nuit-24-11.log; git log --oneline -4 | cut -c1-75; git status --short | wc -l; nvidia-smi --query-gpu=index,utilization.gpu --format=csv,noheader", "description": "État de fin de round 2"}`
+
+  ```
+mar 24 nov 2026 21:56:01 EST
+    pas  4500 · bpb 2.2683 · 683 s
+    pas  1500 · bpb 2.5659 · 247 s
+36844f0c NUIT PHASE B — À 34,3 M, lr 1e-3 FAIT DIVERGER LE DENSE (4,21 CONT
+5583fbe0 JOURNAL — LE 24/11 : LA COALESCENCE TRANCHE (JOINT ÷2 SANS PERTE, 
+ca135a6e COALESCENCE — L'ADDITION AVANT SORTIE NE PAIE QUE SI LES ADRESSES 
+4bfc6bd8 ÉTAT — 3 997 MOTS
+2
+0, 99 %
+1, 99 %
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 2 : la nuit a livré ses deux premières phases — le pas tranche, à 3 graines et aux deux tailles
+
+## Les résultats du round (tous committés)
+
+**Phase A — 11,3 M, 3 graines** :
+
+| pas | dense | masqué | écart |
+|---|---:|---:|---:|
+| 1e-3 | 3,7872 ± 0,0457 | **2,5370 ± 0,0136** | **−1,2502** (25 σ) |
+| 5e-4 | **2,5533 ± 0,0647** | 2,5619 ± 0,0177 | **+0,0085** (égalité) |
+
+**Phase B — 34,3 M, 3 graines** :
+
+| pas | dense | masqué | écart |
+|---|---:|---:|---:|
+| 1e-3 | **4,2149 ± 0,0325** | **2,3071 ± 0,0086** | **−1,9078** |
+| 5e-4 | **2,1269 ± 0,0327** | 2,2201 ± 0,0270 | **+0,0933** |
+
+**Le dense à 1e-3 n'est pas « moins bon » : il a divergé** — 4,21 bpb, soit **+2,09** par rapport à
+son propre optimum (2,13 à 5e-4), avec σ = 0,03 : un effondrement reproductible, pas du bruit.
+
+**La signature est celle d'un problème de stabilité** : l'écart du masqué **grandit avec la taille**
+au pas instable (−1,25 → −1,91) et **reste petit** au pas juste (+0,009 → +0,093).
+
+**Le miroir au pas juste** (règle 6) : au meilleur pas, le dense gagne aussi **à la sortie** —
+0,951 de mots valides contre 0,868. Le gain du masque ne survit pas au miroir.
+
+## L'état
+
+Arbre : 2 fichiers de session non committés (une **autre session** travaille en parallèle sur la
+coalescence — ses commits `ca135a6e` et `5583fbe0` sont passés). T0 **4 000/4 000**, revue verte.
+
+**La nuit continue** : phases C (6 000 pas), D (10 000 pas) et E (34 M à 10 000) jusqu'à ~1 h 15 ;
+la **passe de portes** à 5 h. Prochains rounds : relever C/D/E, écrire la fiche de longueur, puis
+la passe du matin et la clôture avant 8 h.
+
+
+## Tour 13
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Mener le programme Drave en autonomie jusqu'au 25/11 2026 à 8 h : (1) A6.2 — mesurer la résidence du MoE 18,56 Go (débit avec et sans cache d'experts, PPL, RAM/VRAM), écrire la fiche et le JSON, committer ; (2) la campagne de nuit du chantier listes — le pas d'apprentissage est l'artefact, à 3 graines sur deux tailles, plus la passe de portes de fin de nuit — exécutée et écrite ; (3) l'état (docs/pilotage/en-cours.md), la roadmap et le journal tenus à jour à chaque résultat ; (4) chaque résultat porté par un commit avec son chiffre. Règles : la remisée 11:30-19:30 pour penser et préparer les scripts, la pleine 19:30-8:00 pour les runs préparés, l'agent au minimum. Ne jamais bloquer, ne jamais attendre."
+Round: 3/1000
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 3 : je relève la nuit (phases C/D/E) et l'état
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; tail -3 work/listes/nuit-24-11.log; ls reports/listes-nuit-*.json | wc -l; git status --short | head -3", "description": "État de la nuit au round 3"}`
+
+  ```
+mar 24 nov 2026 21:57:05 EST
+  train 64000000 o · val 2000000 o · pin fae5bb7389c6c0a93d3d4400886d7912fe4afdb1788fe2df34eb1b3d01acb52f · cuda
+  hubs d=0.1 graine=1
+    pas     1 · bpb 7.7375 · 1 s
+9
+?? reports/consolidation-efferente.json
+?? reports/listes-nuit-6k-hubs.json
+?? reports/rapport-consolidation-efferente.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls reports/listes-nuit-*.json | sed 's|.*/||'; echo \"---\"; python3 tools/table_nuit.py 2>&1 | sed -n 20,30p", "description": "Fichiers de nuit et table"}`
+
+  ```
+listes-nuit-11m-libre-1e3.json
+listes-nuit-11m-libre-5e4.json
+listes-nuit-11m-uniforme-1e3.json
+listes-nuit-11m-uniforme-5e4.json
+listes-nuit-34m-libre-1e3.json
+listes-nuit-34m-libre-5e4.json
+listes-nuit-34m-uniforme-1e3.json
+listes-nuit-34m-uniforme-5e4.json
+listes-nuit-6k-hubs.json
+---
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -la --time-style=+%H:%M reports/listes-nuit-6k-hubs.json && ~/gpu-env/bin/python -c \"\nimport json; d=json.load(open('reports/listes-nuit-6k-hubs.json')); print([(r['variante'],r['graine'],round(r['bpb'],4)) for r in d['runs']])\ … [102 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane 21686 21:56 reports/listes-nuit-6k-hubs.json
+[('hubs', 1, 2.1645), ('hubs', 2, 2.1574), ('hubs', 3, 2.1907)]
+[24/11 21:18:24] FIN   listes-nuit-34m-libre-1e3
+[24/11 21:18:24] DEBUT listes-nuit-6k-libre (libre lr=5e-4 224×6×8×288 pas=6000 gr=1 2 3) GPU 0
+[24/11 21:56:48] FIN   listes-nuit-6k-hubs
+[24/11 21:56:48] DEBUT listes-nuit-10k-hubs (hubs lr=5e-4 224×6×8×288 pas=10000 gr=1) GPU 1
+  ```
+
+- **bash** `{"command": "sleep 1200; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; ls reports/listes-nuit-*.json | sed 's|.*/||' | tail -3; grep -E \"DEBUT|FIN\" work/listes/nuit-24-11.log | tail -2; python3 tools/table_nuit.py 2>&1 | sed -n 18,30p", "description": "Relever le 6k dense", "timeoutM … [12 caractères tronqués]`

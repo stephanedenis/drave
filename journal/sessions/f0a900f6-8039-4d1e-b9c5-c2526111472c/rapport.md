@@ -7,14 +7,14 @@
 | Identifiant | `f0a900f6-8039-4d1e-b9c5-c2526111472c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 20:10 |
-| Durée | 1.7 h |
+| Durée | 1.8 h |
 | Tours | 2 |
-| Messages | 137 |
-| Appels d'outils | 160 |
-| Fichiers touchés | 9 |
-| Commandes | 113 |
+| Messages | 149 |
+| Appels d'outils | 174 |
+| Fichiers touchés | 10 |
+| Commandes | 124 |
 | Sous-agents | 0 |
-| Commits | 2 |
+| Commits | 3 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -90,7 +90,7 @@ Le contrôle négatif est décisif : **additionner au mauvais canal est pire que
 
 ### Tour 2 — on ne doit jamais avoir de pertes de données dans cette opération. l'optimisation vient de la consolidation des listes d … [327 caractères tronqués]
 
-*7 appels d'outils.* Actions notables :
+*21 appels d'outils.* Actions notables :
 
 - bash — Read PushMat source-list format
 - bash — Read PushMat builder and encoder
@@ -99,12 +99,18 @@ Le contrôle négatif est décisif : **additionner au mauvais canal est pire que
 - bash — Measure efferent consolidation across layers and projections
 - job_output
 - bash — Aggregate consolidation measurements
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-consolidation-efferente.md`
+- bash — Check measured position distribution
+- bash — Add consolidation self-test and gate hook
+- bash — Fix synthetic pair count and rerun gate
+- bash — Update state, roadmap and counts for consolidation
+- bash — Inspect current counters and race with other session
+- bash — Fix counters and trim state to budget
+- … et 5 autres
 
 **Synthèse produite :**
 
-⏵ Correction du cadre : consolidation efférente sans perte, par destination
-
-Vous avez raison de corriger : l'opération visée n'est pas le rapprochement d'adresses voisines (qui était avec perte), c'est la **consolidation des listes efférentes d'une couche en une seule liste par destination**, par addition des contributions de même destination, annulation des sommes nulles, puis adressage relatif variable-length sur le frame consolidé. Je vérifie d'abord le format réel des listes par source dans le moteur, puis je mesure cette opération telle quelle.
+⏵ Mesure faite : 30 frames, 30/30 exactes, ÷886 adresses — rédaction de la fiche
 
 ## 3. Travail accompli
 
@@ -121,6 +127,7 @@ Vous avez raison de corriger : l'opération visée n'est pas le rapprochement d'
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/porte-coalescence.sh` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/2026-11-24/moteur.md` | 0 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/consolidation_efferente.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-consolidation-efferente.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -164,7 +171,7 @@ Vous avez raison de corriger : l'opération visée n'est pas le rapprochement d'
 - **T1** Check trace value range and activation levels
 - **T1** Read activation levels function
 - **T1** Trace PPL activation level defaults
-- … et 73 autres
+- … et 84 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -275,9 +282,21 @@ Vous avez raison de corriger : l'opération visée n'est pas le rapprochement d'
 - **T1** `[still running after 60000ms; moved to background job bash-106]`
 - **T1** `5583fbe0 JOURNAL — LE 24/11 : LA COALESCENCE TRANCHE (JOINT ÷2 SANS PERTE, ADRESSES ×5,73), ET LA NOTE HUMAINE RESTE DANS MOTEUR`
 - **T2** `[still running after 60000ms; moved to background job bash-112]`
+- **T2** `53:- **A6.2 / A5** (24/11) : **17,3 Go lus** = le **chargement** (une couche : 1,96 Go) ; lot **+31 %**, cache RAM **sans effet**, manque le **flux** — [A6.2](../../reports/rapport-a6.2-residence.md) `
+- **T2** `- **A5/A6** : ternaire **plancher** ; hubs, **aucun groupe partagé**. **Listes** : **`liste-h`** (×4,81) ; préfixe **−42/−39/−36 %** ; le masque **amortit** le pas (**bascule ~5,5e-4** ; à 1e-3 le mas`
+- **T2** `-**D** : la diversité — **11 livres** Wikisource (8,76 Mo) ; Gutenberg 503 ; étendre.`
+- **T2** `+**D** : **11 livres** Wikisource (8,76 Mo), Gutenberg 503 ; étendre.`
+- **T2** `[still running after 60000ms; moved to background job bash-124]`
+
+## 5. Erreurs rencontrées
+
+1 sorties en erreur ou divergentes. Les premières :
+
+- **T2** : ok [stderr] Traceback (most recent call last):   File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/consolidation_efferente.py", line 242, in <module>     sys.exit(main())              ~~~~^^
 
 ## 6. Commits
 
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/msg-coalescence.txt <<'EOF' COALESCENCE — L'ADDITION AVANT SORTIE NE PAIE QUE SI LES ADRESSES S
 - JOURNAL — LE 24/11 : LA COALESCENCE TRANCHE (JOINT ÷2 SANS PERTE, ADRESSES ×5,73), ET LA NOTE HUMAINE RESTE DANS MOTEUR" 2>&1 | tail -8
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/msg-consolidation.txt <<'EOF' CONSOLIDATION EFFÉRENTE — UNE LISTE PAR DESTINATION, SANS PERTE :
 
