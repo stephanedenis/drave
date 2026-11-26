@@ -109,7 +109,7 @@ Project starts 2026-10-29
 [R0.5] lasts 2 days and is 100% complete and is colored in #6a1b9a
 [R4.4] lasts 1 day and is 60% complete and is colored in #b26a00
 [N0/N1] lasts 1 day and is 100% complete and is colored in #2e7d32
-[N2] lasts 4 days and is 100% complete and is colored in #2e7d32
+[N2] lasts 4 days and is 80% complete and is colored in #b26a00
 [N4] lasts 2 days and is 50% complete and is colored in #b26a00
 [N5] lasts 1 day and is colored in #9e9e9e
 [A8.0/A8.3a] starts at [A1–A8]'s end

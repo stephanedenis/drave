@@ -7,14 +7,14 @@
 | Identifiant | `3133b0ff-561f-41d4-9134-ed8afc4a55b0` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-25 13:01 |
-| Durée | 9.0 h |
+| Durée | 9.1 h |
 | Tours | 4 |
-| Messages | 274 |
-| Appels d'outils | 307 |
+| Messages | 297 |
+| Appels d'outils | 332 |
 | Fichiers touchés | 2 |
-| Commandes | 265 |
-| Sous-agents | 4 |
-| Commits | 5 |
+| Commandes | 285 |
+| Sous-agents | 6 |
+| Commits | 7 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -170,7 +170,7 @@ Un lecteur sans connaissance préalable a repris les 8 frictions du premier test
 
 ### Tour 4 — continue d'améliorer la documentation. prends le temps qu'il faut pour que ce soit parfait. Oui, continue tant que c'est … [164 caractères tronqués]
 
-*76 appels d'outils.* Actions notables :
+*101 appels d'outils.* Actions notables :
 
 - create_goal
 - sous-agent — Test collaborateur humain
@@ -186,11 +186,11 @@ Un lecteur sans connaissance préalable a repris les 8 frictions du premier test
 - bash — Word counts of B10/B11/B13 rows
 - bash — Fix B10/B11/B13 in subject map
 - bash — Check internal references in contexte
-- … et 51 autres
+- … et 73 autres
 
 **Synthèse produite :**
 
-⏵ Commit des corrections d'embarquement (test humain 7/10, test agent 6/10)
+⏵ Le hook exige une ligne d'état : j'ajoute la commande de verdict à la ligne « dernière passe »
 
 ## 3. Travail accompli
 
@@ -207,6 +207,8 @@ Un lecteur sans connaissance préalable a repris les 8 frictions du premier test
 - tour 3 — Re-contrôle ciblé des 8 frictions
 - tour 4 — Test collaborateur humain
 - tour 4 — Test agent IA nouveau
+- tour 4 — Re-test humain ciblé
+- tour 4 — Re-test agent ciblé
 
 ### Commandes exécutées (échantillon)
 
@@ -250,7 +252,7 @@ Un lecteur sans connaissance préalable a repris les 8 frictions du premier test
 - **T1** Compare gate list to last pass register
 - **T1** Count actual gate verdicts in register
 - **T1** Look for a register-to-markdown generator
-- … et 225 autres
+- … et 245 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -378,13 +380,17 @@ Un lecteur sans connaissance préalable a repris les 8 frictions du premier test
 
 ## 5. Erreurs rencontrées
 
-7 sorties en erreur ou divergentes. Les premières :
+11 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : 134 vivants ; 75 absents de docs/README [stderr] Traceback (most recent call last):   File "<stdin>", line 17, in <module>   File "/usr/lib64/python3.13/pathlib/_local.py", line 385, in relative_to   
 - **T1** : journal/sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/: total 3120 drwxr-xr-x. 1 stephane stephane      80 24 nov 20:16 . drwxr-xr-x. 1 stephane stephane   19240 24 nov 20:16 .. -rw-r--r--. 1 stephane
 - **T1** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
 - **T2** : ok [exit code: 1]
 - **T2** : (no output) [exit code: 1]
+- **T4** : ok [exit code: 1]
+- **T4** : ok [exit code: 1]
+- **T4** : [stderr] Traceback (most recent call last):   File "<stdin>", line 5, in <module> AssertionError [exit code: 1]
+- **T4** : [stderr] Traceback (most recent call last):   File "<stdin>", line 5, in <module> AssertionError [exit code: 1]
 - **T4** : ok [exit code: 1]
 - **T4** : ok [exit code: 1]
 
@@ -395,4 +401,6 @@ Un lecteur sans connaissance préalable a repris les 8 frictions du premier test
 - DOCS — UN NOUVEAU LECTEUR COMPREND LES CHANTIERS : LÉGENDE DES IDENTIFIANTS (A6.2, B13, J4, PALIER 1, LISTE-H, DSH, PORTE, FRONTIÈRE) DANS LA ROADMAP, PROFIL 6 
 - DOCS — RE-CONTRÔLE À FROID 8/10 : PALIER 1 « BUTTE » (PPL DE SUIVI, CRITÈRE = BANC), B13 SOUS-PROJET « CHAÎNE SÉMANTIQUE », J4 EN F1 ; T0 3 999/4 000" 2>&1 | ta
 - DOCS — EMBARQUEMENT HUMAIN ET AGENT : A6.2 PRENABLE (FRONTIÈRE A6.2, N2, N4), A2.6/N3 MESURÉS, T0 SANS « EN-COURS FACULTATIF », DÉTENTEUR DE L'ÉTAT, HOOKS ET PR
+- DOCS — VERDICT DES PORTES LISIBLE (awk '\$1 ~ /^porte-/ && \$2', LE RÉSUMÉ N'EST PLUS UNE FAUSSE PORTE), GANTT N2 À 80 %, COMPTEURS DE FAMILLES ET DE DOCUMENTS 
+- DOCS — VERDICT DES PORTES LISIBLE (awk '\$1 ~ /^porte-/ && \$2', LE RÉSUMÉ N'EST PLUS UNE FAUSSE PORTE), GANTT N2 À 80 %, COMPTEURS DE FAMILLES ET DE DOCUMENTS 
 

@@ -6260,3 +6260,396 @@ frontière (3) : A6.2, N2, N4
 ⏵ Commit des corrections d'embarquement (test humain 7/10, test agent 6/10)
 
 - **bash** `{"command": "git add AGENTS.md README.md REPRISE.md docs/README.md docs/methode/contexte.md docs/pilotage/backlog/A2.6-ordonnanceur.md docs/pilotage/backlog/A6.2-moe-local.md docs/pilotage/backlog/dependances.md docs/pilotage/backlog/index.md docs/pilotage/en-cours.md docs/pilotage/references-non-re … [684 caractères tronqués]`
+
+  ```
+21
+[s/v7 e01af2b0b] DOCS — EMBARQUEMENT HUMAIN ET AGENT : A6.2 PRENABLE (FRONTIÈRE A6.2, N2, N4), A2.6/N3 MESURÉS, T0 SANS « EN-COURS FACULTATIF », DÉTENTEUR DE L'ÉTAT, HOOKS ET PREMIÈRE CONTRIBUTION, QUICKSTART LABELLISÉ, 10 FAMILLES DE GLOSSAIRE
+ 39 files changed, 5124 insertions(+), 139 deletions(-)
+ create mode 100644 journal/sessions/21961e36-5f63-404d-ad2b-b3a08f3fa7c1/digest.md
+ create mode 100644 journal/sessions/21961e36-5f63-404d-ad2b-b3a08f3fa7c1/rapport.md
+ create mode 100644 journal/sessions/fbce4013-0ca6-4a82-ab48-91ccd75dd454/digest.md
+ create mode 100644 journal/sessions/fbce4013-0ca6-4a82-ab48-91ccd75dd454/rapport.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Post-commit, puis deux re-tests ciblés (humain et agent) sur les corrections
+
+- **bash** `{"command": "python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | tail -2; python3 tools/verifie_en_cours.py 2>&1 | tail -2; python3 tools/verifie_backlog.py 2>&1 | tail -2; bash tools/porte-etat.sh 2>&1 | tail -2", "description": "Post-commit verification",  … [20 caractères tronqués]`
+
+  ```
+revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  en-cours · 1540 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ✅ autotest : 6 cas, dont 3 refus attendus et 3 passes
+✅ porte état verte : aucun fait commité après le dernier état
+  ```
+
+- **bash** `{"command": "bash tools/porte-tableaux.sh 2>&1 | tail -2; python3 tools/verifier_schemas.py 2>&1 | tail -2; git status --short | head -8; git log -1 --oneline | cut -c1-120", "description": "Post-commit links, schemas, status", "timeoutMs": 120000}`
+
+  ```
+✅ 5420 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code)
+  ✅ la page vivante date du dernier commit (2026-11-25)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+ M drave-core/gpu/drave_gpu.cu
+ M drave-core/gpu/drave_gpu.ptx
+ M drave-core/src/gpu.rs
+ M drave-core/src/main.rs
+e01af2b0b DOCS — EMBARQUEMENT HUMAIN ET AGENT : A6.2 PRENABLE (FRONTIÈRE A6.2, N2, N4), A2.6/N3 MESURÉS, T0 SANS « EN-CO
+  ```
+
+### 🤖 Assistant
+
+⏵ Re-tests ciblés : humain (5 points) et agent (6 points) sur les docs corrigés
+
+- **subagent** `{"description": "Re-test humain ciblé", "prompt": "Tu es un DÉVELOPPEUR qui rejoint Drave (répertoire : /home/stephane/Data13TB/stephane/GitHub/Qtrinet). Un premier audit avait relevé 5 frictions ; les docs ont été corrigés. Vérifie UNIQUEMENT ces 5 points, en 5 à 8 minutes, sans modifier aucun fich … [1353 caractères tronqués]`
+- **subagent** `{"description": "Re-test agent ciblé", "prompt": "Tu es un NOUVEL AGENT IA qui démarre sur Drave (répertoire : /home/stephane/Data13TB/stephane/GitHub/Qtrinet). Un premier audit avait relevé 6 frictions ; les docs ont été corrigés. Vérifie UNIQUEMENT ces 6 points, en 5 à 8 minutes, sans modifier auc … [1432 caractères tronqués]`
+
+  ```
+started subagent b9797bf8-0bc2-4c99-95d5-5d407c52838b
+  ```
+
+
+  ```
+started subagent 9e8d85fb-99f4-4b6a-98f5-bb4a0cb74636
+  ```
+
+### 🤖 Assistant
+
+⏵ Dernier détail : le Gantt dit N2 à 100 % alors que la porte propre reste ouverte
+
+- **bash** `{"command": "grep -n \"N2.*100%\\|N2.*clôtur\\|N2.*close\" docs/pilotage/roadmap.md | head; grep -n \"\\[N2\\]\" docs/pilotage/roadmap.md", "description": "Find N2 Gantt and closure claims"}`
+
+  ```
+112:[N2] lasts 4 days and is 100% complete and is colored in #2e7d32
+199:| **N2** | la distillation : corpus, professeur, [curriculum](../theorie/glossaire/entrees/curriculum.md) | 🔬 **campagne close** : la **fenêtre 1 024** est la recette (**2,4759 / 2,4373**, sous 2,5 ; porte propre **2,7856**) ; **production N2.ac** (mélange 1 Go, 200 k pas) **3,49 / 6,03 / 8,34 / 9,05** ; l'**anglais seul** et la **capacité** paient, le **multilingue dilue** ; le **canal** revit à 34,3 M (**3,53** sur deux graines) ; l'**erratum 04/11** : la distillation ne gagne rien à parité stricte | la **porte propre (0,29)** ; la **fenêtre (R1.1/R1.2)** et la **restitution R31** ; le **palier 1** (corpus à époques égales) |
+112:[N2] lasts 4 days and is 100% complete and is colored in #2e7d32
+128:[N2] starts at [N0/N1]'s end
+129:[N4] starts at [N2]'s end
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/pilotage/roadmap.md'); t=p.read_text()\nold=\"[N2] lasts 4 days and is 100% complete and is colored in #2e7d32\"\nnew=\"[N2] lasts 4 days and is 80% complete and is colored in #b26a00\"\nassert old in t\np.write_text(t.replace(ol … [77 caractères tronqués]`
+
+  ```
+ok
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur les deux re-tests ciblés
+
+- **list_agents** `{}`
+
+  ```
+3ed98d2f-d84a-4fd4-a28b-cba95482c1c9 [inactive] — Test de lecture nouvel utilisateur
+21961e36-5f63-404d-ad2b-b3a08f3fa7c1 [inactive] — Test collaborateur humain
+fbce4013-0ca6-4a82-ab48-91ccd75dd454 [inactive] — Test agent IA nouveau
+9e8d85fb-99f4-4b6a-98f5-bb4a0cb74636 [running] — Re-test agent ciblé
+b9797bf8-0bc2-4c99-95d5-5d407c52838b [running] — Re-test humain ciblé
+  ```
+
+- **bash** `{"command": "grep -rn \"cinq profils\\|six profils\\|cinq parcours\\|six parcours\" docs README.md AGENTS.md | head -10; echo \"=== 335/336 ===\"; grep -rn \"335 fiches\\|335 entrées\\|336 fiches\\|336 entrées\" docs | head -10", "description": "Check profile and glossary counts"}`
+
+  ```
+docs/theorie/parcours.md:1:# Les parcours de lecture — six profils, six chemins, un seul corpus
+docs/README.md:53:| [`theorie/parcours.md`](theorie/parcours.md) | les **six parcours** |
+README.md:290:0. [`docs/theorie/parcours.md`](docs/theorie/parcours.md) — **les six parcours** (curieux 20 min, utilisateur 15, ingénieur 2 h, chercheur 1 h, agent 10, nouveau lecteur 15) : chaque profil a **son** chemin ;
+=== 335/336 ===
+docs/theorie/glossaire/README.md:13:**336 entrées.** Index général : [le glossaire](../glossaire.md).
+docs/theorie/glossaire.md:127:> **336 entrées**, une **fiche courte** par entrée dans [`glossaire/entrees/`](glossaire/entrees/), et
+docs/theorie/parcours.md:5:> de théorie ni les 336 fiches du glossaire. Un document de théorie n'appartient qu'à **un** parcours
+docs/theorie/parcours.md:93:| 9 | [`glossaire.md`](glossaire.md) — les définitions (336 fiches) | tous, en consultation | 28 000 |
+docs/README.md:65:| [`theorie/glossaire/README.md`](theorie/glossaire/README.md) | les **336 fiches** du glossaire |
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/theorie/parcours.md'); t=p.read_text()\nold=\"pour chacun un **chemin court** qui couvre la théorie dont il a besoin — sans lire les 38 documents\\nde théorie ni les 336 fiches du glossaire.\"\nnew=\"pour chacun un **chemin court … [234 caractères tronqués]`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+AssertionError
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "sed -n '1,8p' docs/theorie/parcours.md", "description": "Read exact parcours intro"}`
+
+  ```
+# Les parcours de lecture — six profils, six chemins, un seul corpus
+
+> **Ce que ce document est.** Le **guidon** de la documentation : six **profils de lecteurs**, et
+> pour chacun un **chemin court** qui couvre la théorie dont il a besoin — sans lire les 38 documents
+> de théorie ni les 336 fiches du glossaire. Un document de théorie n'appartient qu'à **un** parcours
+> principal ; les autres le citent, ils ne le réécrivent pas.
+
+## Le principe : trois couches, pas trente documents
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/theorie/parcours.md'); t=p.read_text()\nold=\"sans lire les 38 documents\\nde théorie ni les 336 fiches du glossaire.\"\nnew=\"sans lire toute la théorie\\nni les 336 fiches du glossaire.\"\nassert old in t\np.write_text(t.replac … [78 caractères tronqués]`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+AssertionError
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\nt=Path('docs/theorie/parcours.md').read_text()\ni=t.find('38 documents')\nprint(repr(t[i-40:i+60]))\nEOF", "description": "Inspect exact bytes around 38 documents"}`
+
+  ```
+'héorie dont il a besoin — sans lire les 38 documents\n> de théorie ni les 336 fiches du glossaire. Un'
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/theorie/parcours.md'); t=p.read_text()\nold=\"sans lire les 38 documents\\n> de théorie ni les 336 fiches du glossaire.\"\nnew=\"sans lire toute la théorie\\n> ni les 336 fiches du glossaire.\"\nassert old in t\np.write_text(t.re … [105 caractères tronqués]`
+
+  ```
+ok
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nimport sys,pathlib; sys.path.insert(0,'tools'); import taille_documents as t\nfor f in ['docs/methode/portes.md','docs/methode/ressources.md']:\n    print(f, t.mots_hors_diagrammes(pathlib.Path(f).read_text()))\nEOF", "description": "Check gate docs budgets"}`
+
+  ```
+docs/methode/portes.md 633
+docs/methode/ressources.md 1196
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/methode/portes.md'); t=p.read_text()\nold=\"**plusieurs heures** sur Hauru (**94 portes** ; ≈5 h le 25/11 ;\"\nnew=\"**plusieurs heures** sur Hauru (le compte est dans [l'état](../pilotage/en-cours.md) ; ≈5 h le 25/11 ;\"\nassert … [191 caractères tronqués]`
+
+  ```
+ok
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur les deux re-tests ciblés
+
+- **list_agents** `{}`
+
+  ```
+3ed98d2f-d84a-4fd4-a28b-cba95482c1c9 [inactive] — Test de lecture nouvel utilisateur
+21961e36-5f63-404d-ad2b-b3a08f3fa7c1 [inactive] — Test collaborateur humain
+fbce4013-0ca6-4a82-ab48-91ccd75dd454 [inactive] — Test agent IA nouveau
+9e8d85fb-99f4-4b6a-98f5-bb4a0cb74636 [running] — Re-test agent ciblé
+b9797bf8-0bc2-4c99-95d5-5d407c52838b [running] — Re-test humain ciblé
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/theorie/glossaire.md'); t=p.read_text()\nold=\"Le glossaire fait **2 276 lignes** : il est découpé en **10 familles de définitions** (plus 3 familles de points et sources), chacune atteignable\"\nnew=\"Le glossaire est découpé en … [296 caractères tronqués]`
+
+  ```
+ok
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ La commande `awk '$2 != 0'` documentée imprime le résumé comme une fausse porte : je la corrige partout
+
+- **bash** `{"command": "grep -rn \"awk '\\$2 != 0'\\|awk \\\"\\$2 != 0\\\"\\|awk.*\\$2 != 0\" AGENTS.md REPRISE.md docs | grep -v archive | head -10", "description": "Find documented verdict command"}`
+
+  ```
+AGENTS.md:29:3. **Les portes** : `bash tools/toutes-les-portes.sh` ; le registre est dans `$JOURNAUX/registre.txt` et le verdict se lit par `awk '$2 != 0'` — **jamais** par les marqueurs ni à travers un tube. Rouges
+docs/methode/portes.md:34:awk '$2 != 0' "$JOURNAUX/registre.txt"
+docs/pilotage/semaine-2.md:57:| | après-midi | **La clôture** : revue, rapport de semaine 2, état, roadmap, journal, tag. **Pas de passe complète relancée** : le relevé lit `work/portes/` et cible les portes du diff. **21–22 = réserve** pour les décalages. | pilote | rapport semaine 2 + JSON ; portes lues par `awk '$2 != 0'` ; rouges tolérées nommées ; tag `semaine-2-2026-11-20` posé sur le dernier commit de code vert. | toutes |
+docs/pilotage/semaine-2.md:120:| **la clôture** | rapport semaine 2 + JSON ; tag `semaine-2-2026-11-20` sur le dernier commit de code vert ; semaine 21–22 en réserve | `awk '$2 != 0'` sur `work/portes-1115-09h53/registre.txt` ; ciblage `work/portes/w6-ciblage*` ; tag annoté |
+docs/pilotage/references-non-regression.md:20:**Ne jamais lire un verdict à travers un tube** : le registre est la source (`awk '$2 != 0'`), pas les marqueurs
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('AGENTS.md'); t=p.read_text()\nold=\"3. **Les portes** : `bash tools/toutes-les-portes.sh` ; le registre est dans `$JOURNAUX/registre.txt` et le verdict se lit par `awk '$2 != 0'` — **jamais** par les marqueurs ni à travers un tube. Ro … [1077 caractères tronqués]`
+
+  ```
+ok
+AGENTS 1192
+  ```
+
+### 👤 Utilisateur
+
+<system-reminder>
+Updated instructions from: AGENTS.md
+
+This file changed after it was loaded. Use the following content instead of the previously loaded instructions from this file.
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants.** Dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; ne pas les recopier ici.
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. Le détail n'est pas ici : il est dans [`docs/methode/`](docs/methode/)
+> (tableau § 3). L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+> [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+
+## 1. La vision (l'essentiel)
+
+**Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. Construire le moteur et modèle optimisé qui rend cette structure observable, décomposable, répartissable et rejouable permet d'atteindre de nouveaux sommets. L'approche par **bus d'événements** rend chaque bloc fonctionnel optimisable, comparable et substituable (neuronal là où l'intuition aide, computationnel là où la fiabilité prime).
+
+Né du besoin de faire tourner des modèles **de types différents** sur des machines **limitées**, de les
+**combiner**, de les **décomposer** en couches et grappes exécutables par du matériel divers, voire **distribué
+en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejouer** des événements.
+
+
+## 2. Les règles non négociables
+
+1. **Rangement** : `docs/` = état, vision, concepts ; `reports/` =
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat dans
+   `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+   rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R…). *Sans contrôle négatif, ce n'est pas un
+   résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; registre `$JOURNAUX/registre.txt`, verdict : `awk '$1 ~ /^porte-/ && $2'` — **jamais** les marqueurs ni un tube. Rouges
+   tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   [`docs/methode/portes.md`](docs/methode/portes.md)
+4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
+   `tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. La surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
+6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
+   la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
+7. **La roadmap** ([`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md)) : chaque chantier a une **prochaine action** ; l'ordre est la **valeur** et les **dépendances**, jamais une date. Un chantier est **fini** quand il est
+   mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
+8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
+   — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+9. **Les illustrations sont des SVG.** Aucun **ASCII art**. Un schéma est un **`.svg`**
+   (direct ou généré par **docwatch** depuis `.mmd`/`.puml`) avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+   `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
+   → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. Les tâches
+    indépendantes : **sous-agents** (2–4), sans toucher `en-cours`/`roadmap`/`AGENTS` ; ils
+    rendent un **diff**. **État** : une session écrit `en-cours` à la fois ; aucun fait
+    sans sa ligne (hook `verifie_etat_a_jour.py`). Git : `git add` explicite. La clôture met `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **GPU : Drave d'abord, l'agent local en priorité basse.** Un `llama.cpp` **désigné** peut
+    servir l'**agent** ; un run lourd de Drave le **préempte** (`serve.sh stop`). Les
+    **professeurs** restent à l'API ; **réseau local** (clé + firewall).
+    Garde-fous : `hauru-gpu-guard` (allowlist), `porte-ressources`. → [`ressources.md`](docs/methode/ressources.md)
+
+12. **Trois usages de DeepSeek, trois coûts** : **DSH** (DeepSeek Harness, l'agent) est un client API, plein
+    tarif ; le **professeur** (`tools/llm/`) et **Copilot** les autres. **Remisée 11:30 → 19:30** :
+    les **tokens** — penser, écrire les scripts, **préparer la nuit** ; **pleine
+    19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
+    **l'agent au minimum** (lancer, vérifier, noter). **Deux files** ; pas de tâche
+    coûteuse en pleine. `tools/cout_api.py`. →
+    [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
+
+## 3. Routage : lire le document de sa tâche, pas les autres
+
+| si la tâche est… | lire |
+|---|---|
+| comprendre la **vision** (les flots, les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
+| la **roadmap** (A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la lecture rapide** et son backlog | [`docs/theorie/lecture-rapide.md`](docs/theorie/lecture-rapide.md) · [`docs/pilotage/backlog/index.md`](docs/pilotage/backlog/index.md) |
+| comprendre la mission et les priorités | [`docs/methode/mission.md`](docs/methode/mission.md) |
+| écrire un résultat (fiche, JSON, commit, journal) | [`docs/methode/resultats.md`](docs/methode/resultats.md) |
+| ranger un fichier, revue de documentation, synthèse | [`docs/methode/rangement.md`](docs/methode/rangement.md) |
+| **charger le contexte** | [`docs/methode/contexte.md`](docs/methode/contexte.md) |
+| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+| **rapporter à l'humain, un round** | [`docs/methode/relations-humaines.md`](docs/methode/relations-humaines.md) |
+| **dessiner un schéma** | [`docs/methode/illustrations.md`](docs/methode/illustrations.md) |
+| lancer ou lire les portes | [`docs/methode/portes.md`](docs/methode/portes.md) |
+| étudier Panini/Nipada, la généalogie | [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md) |
+| concevoir un test d'entrée/sortie, corriger | [`docs/methode/miroir.md`](docs/methode/miroir.md) |
+| planifier une campagne, le matériel | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+| **le protocole sémantique** (rejouer, convergence, sens → texte, raisonnement gelé) | [`docs/theorie/protocole-semantique.md`](docs/theorie/protocole-semantique.md) |
+| **l'état courant** (synthèse + chantiers + questions) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
+| le **vocabulaire** (couche vs étage, termes du dépôt) | [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md) |
+| **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
+| la carte de la documentation | [`docs/README.md`](docs/README.md) |
+
+> **Chargement facultatif.** Sauf `en-cours` (toujours lu), les documents de cette table, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le document de tâche suffit. Charger « pour être complet » coûte.
+
+> **Le contexte est un budget.** Par défaut : `AGENTS.md` + `en-cours` + **un** document de tâche
+> ([`docs/methode/contexte.md`](docs/methode/contexte.md) ; vérifier `tools/taille_documents.py`).
+
+## 4. Le minimum avant de conclure
+
+- l'état est à jour dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) (synthèse, chantiers, questions en attente) ;
+- la **roadmap** est à jour : le chantier fini y est marqué, le suivant est désigné ;
+- la fiche est dans `reports/`, le récit dans `journal/`, le commit porte le chiffre ;
+- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+- la revue de documentation passe, et les liens résolvent.
+- le budget de contexte est vérifié : `python3 tools/taille_documents.py`.
+- l'état est court et reprenable : `tools/verifie_en_cours.py` ; journal : `tools/verifie_journal.py`.
+- les schémas sont des SVG valides et référencés : `tools/verifier_schemas.py`.
+
+</system-reminder>
+
+### 🤖 Assistant
+
+⏵ Point sur les re-tests (les corrections `awk` et Gantt sont prêtes)
+
+- **list_agents** `{}`
+
+  ```
+3ed98d2f-d84a-4fd4-a28b-cba95482c1c9 [inactive] — Test de lecture nouvel utilisateur
+21961e36-5f63-404d-ad2b-b3a08f3fa7c1 [inactive] — Test collaborateur humain
+fbce4013-0ca6-4a82-ab48-91ccd75dd454 [inactive] — Test agent IA nouveau
+9e8d85fb-99f4-4b6a-98f5-bb4a0cb74636 [running] — Re-test agent ciblé
+b9797bf8-0bc2-4c99-95d5-5d407c52838b [running] — Re-test humain ciblé
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit intermédiaire des corrections `awk`, Gantt N2 et compteurs de familles
+
+- **bash** `{"command": "python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | tail -2; python3 tools/verifie_en_cours.py 2>&1 | tail -2; python3 tools/verifie_backlog.py 2>&1 | tail -2", "description": "Verify before interim commit", "timeoutMs": 180000}`
+
+  ```
+revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  en-cours · 1540 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ```
+
+- **bash** `{"command": "git status --short | grep -E \"^ M|^\\?\\?\" | grep -v drave-core | head -20", "description": "List changed docs"}`
+
+  ```
+M AGENTS.md
+ M docs/methode/portes.md
+ M docs/pilotage/references-non-regression.md
+ M docs/pilotage/roadmap.md
+ M docs/theorie/glossaire.md
+ M docs/theorie/parcours.md
+  ```
+
+- **bash** `{"command": "git add AGENTS.md docs/methode/portes.md docs/pilotage/references-non-regression.md docs/pilotage/roadmap.md docs/theorie/glossaire.md docs/theorie/parcours.md && git commit -m \"DOCS — VERDICT DES PORTES LISIBLE (awk '\\$1 ~ /^porte-/ && \\$2', LE RÉSUMÉ N'EST PLUS UNE FAUSSE PORTE), G … [156 caractères tronqués]`
+
+  ```
+· docs/pilotage/roadmap.md
+     → mettre l'état à jour, puis `git add docs/pilotage/en-cours.md`
+  ⛔ commit refusé : un fait sans ligne d'état.
+     mets docs/pilotage/en-cours.md à jour, puis :
+     git add docs/pilotage/en-cours.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Le hook exige une ligne d'état : j'ajoute la commande de verdict à la ligne « dernière passe »
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); t=p.read_text()\nold=\"| `work/portes-1125-05h00/registre.txt` |\"\nnew=\"| `work/portes-1125-05h00/registre.txt` — lire `awk '$1 ~ /^porte-/ && $2'` |\"\nassert old in t\np.write_text(t.replace(old,new,1) … [181 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1548 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+- **bash** `{"command": "git add AGENTS.md docs/methode/portes.md docs/pilotage/references-non-regression.md docs/pilotage/roadmap.md docs/theorie/glossaire.md docs/theorie/parcours.md docs/pilotage/en-cours.md && git commit -m \"DOCS — VERDICT DES PORTES LISIBLE (awk '\\$1 ~ /^porte-/ && \\$2', LE RÉSUMÉ N'EST … [194 caractères tronqués]`

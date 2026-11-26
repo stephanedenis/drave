@@ -10,7 +10,7 @@ bash tools/toutes-les-portes.sh
 
 Elle lance **toutes** les `tools/porte-*.sh`, séquentiellement, **sans s'arrêter à la première rouge** (on veut le
 [tableau](../theorie/glossaire/entrees/tableau.md), pas la première tuile), et borne **chaque** [porte](../theorie/glossaire/entrees/porte.md) à `DELAI=1800` s. Durée observée d'une passe complète :
-**plusieurs heures** sur Hauru (**94 portes** ; ≈5 h le 25/11 ; certaines entraînent de petits modèles,
+**plusieurs heures** sur Hauru (le compte est dans [l'état](../pilotage/en-cours.md) ; ≈5 h le 25/11 ; certaines entraînent de petits modèles,
 d'autres utilisent les [GPU](../theorie/glossaire/entrees/gpu-quadro-rtx-5000-miroir-vram-deport.md) ; `porte-deepseek` est **hors réseau** et rapide).
 La dernière passe (25/11, 5 h) a donné **91 vertes, 3 rouges** : `indice` et `melange` **structurelles**, `sessions`
 **de circonstance** (heartbeat rafraîchi, **repassée verte**). La liste et le diagnostic sont dans
@@ -31,7 +31,7 @@ On lit le verdict **par le code**, jamais par les marqueurs `✅`/`❌` du sourc
 
 ```bash
 JOURNAUX=work/portes/passe-1102-19h32   # le dossier affiché au lancement
-awk '$2 != 0' "$JOURNAUX/registre.txt"
+awk '$1 ~ /^porte-/ && $2' "$JOURNAUX/registre.txt"
 ```
 
 Une porte **verte** a le code `0`. Une porte **rouge** a un code non nul (`1` échec, `124` borne dépassée).

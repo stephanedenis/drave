@@ -105,7 +105,7 @@ check-list de reprise ; ils emploient le même vocabulaire que ce glossaire.
 
 ## Les treize familles
 
-Le glossaire fait **2 276 lignes** : il est découpé en **10 familles de définitions** (plus 3 familles de points et sources), chacune atteignable
+Le glossaire est découpé en **10 familles de définitions** (plus 3 familles de points et sources), chacune atteignable
 directement. Les liens vers ce fichier continuent de fonctionner.
 
 | famille | fichier | lignes |

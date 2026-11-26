@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**22 commits** · **8 session(s)** · **7 thème(s)**
+**23 commits** · **10 session(s)** · **7 thème(s)**
 
 ## Thèmes du jour
 
@@ -13,7 +13,7 @@
 |---|---|---|
 | apprentissage | 1 | [apprentissage.md](apprentissage.md) |
 | distribue | 2 | [distribue.md](distribue.md) |
-| docs | 4 | [docs.md](docs.md) |
+| docs | 5 | [docs.md](docs.md) |
 | memoire | 3 | [memoire.md](memoire.md) |
 | mesures | 4 | [mesures.md](mesures.md) |
 | modele | 4 | [modele.md](modele.md) |
@@ -25,8 +25,10 @@
 |---|---|---|---|---|
 | `18df3d65-841b-40d9-94c4-756334f516a9` | — | 2026-11-25 15:57 | 0.0 h | [rapport](../sessions/18df3d65-841b-40d9-94c4-756334f516a9/rapport.md) · [digest](../sessions/18df3d65-841b-40d9-94c4-756334f516a9/digest.md) |
 | `21961e36-5f63-404d-ad2b-b3a08f3fa7c1` | Tu es un DÉVELOPPEUR QUI | 2026-11-25 21:43 | 0.2 h | [rapport](../sessions/21961e36-5f63-404d-ad2b-b3a08f3fa7c1/rapport.md) · [digest](../sessions/21961e36-5f63-404d-ad2b-b3a08f3fa7c1/digest.md) |
-| `3133b0ff-561f-41d4-9134-ed8afc4a55b0` | Clarifier le dossier docs pour efficacité | 2026-11-25 13:01 | 9.0 h | [rapport](../sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/rapport.md) · [digest](../sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/digest.md) |
+| `3133b0ff-561f-41d4-9134-ed8afc4a55b0` | Clarifier le dossier docs pour efficacité | 2026-11-25 13:01 | 9.1 h | [rapport](../sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/rapport.md) · [digest](../sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/digest.md) |
 | `3ed98d2f-d84a-4fd4-a28b-cba95482c1c9` | Tu es un NOUVEL UTILISATEUR | 2026-11-25 15:56 | 0.3 h | [rapport](../sessions/3ed98d2f-d84a-4fd4-a28b-cba95482c1c9/rapport.md) · [digest](../sessions/3ed98d2f-d84a-4fd4-a28b-cba95482c1c9/digest.md) |
+| `9e8d85fb-99f4-4b6a-98f5-bb4a0cb74636` | Tu es un NOUVEL AGENT | 2026-11-25 22:04 | 0.1 h | [rapport](../sessions/9e8d85fb-99f4-4b6a-98f5-bb4a0cb74636/rapport.md) · [digest](../sessions/9e8d85fb-99f4-4b6a-98f5-bb4a0cb74636/digest.md) |
+| `b9797bf8-0bc2-4c99-95d5-5d407c52838b` | Tu es un DÉVELOPPEUR qui | 2026-11-25 22:04 | 0.1 h | [rapport](../sessions/b9797bf8-0bc2-4c99-95d5-5d407c52838b/rapport.md) · [digest](../sessions/b9797bf8-0bc2-4c99-95d5-5d407c52838b/digest.md) |
 | `dd47f605-b2bc-4ea9-aa8c-c2ce44989180` | Tu es un NOUVEL UTILISATEUR | 2026-11-25 21:32 | 0.0 h | [rapport](../sessions/dd47f605-b2bc-4ea9-aa8c-c2ce44989180/rapport.md) · [digest](../sessions/dd47f605-b2bc-4ea9-aa8c-c2ce44989180/digest.md) |
 | `f0a900f6-8039-4d1e-b9c5-c2526111472c` | Optimisation flux événements par coalescence | 2026-11-24 20:10 | 25.8 h | [rapport](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/rapport.md) · [digest](../sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/digest.md) |
 | `f782eaac-c67d-46c8-9e8b-9ba21be63d4f` | Optimisation Drave natif par adressage Huffman | 2026-11-24 07:39 | 24.2 h | [rapport](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) · [digest](../sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/digest.md) |
@@ -58,6 +60,7 @@
 | 13:36 | `ec0281a1a` | DOCS — LA CARTE, LA ROADMAP ET LES RÉFÉRENCES SONT À JOUR : 3 BUDGETS TENUS (README, ROADMAP 9 559 → 5 404, RÉFÉRENCES), COMPTEURS 94 PORTES / 335 FICHES, CHRONIQUE 14–16/11 ARCHIVÉE, TROIS DOCS DATÉS MARQUÉS ; PORTES DOCUMENTAIRES VERTES |
 | 16:07 | `6754fe20b` | DOCS — UN NOUVEAU LECTEUR COMPREND LES CHANTIERS : LÉGENDE DES IDENTIFIANTS (A6.2, B13, J4, PALIER 1, LISTE-H, DSH, PORTE, FRONTIÈRE) DANS LA ROADMAP, PROFIL 6 « NOUVEAU LECTEUR », ENTRÉE « CHANTIER » (336 FICHES), SCHÉMA v2 DANS LE README ; T0 3 999/4 000 |
 | 21:36 | `7e705d64f` | DOCS — RE-CONTRÔLE À FROID 8/10 : PALIER 1 « BUTTE » (PPL DE SUIVI, CRITÈRE = BANC), B13 SOUS-PROJET « CHAÎNE SÉMANTIQUE », J4 EN F1 ; T0 3 999/4 000 |
+| 22:01 | `e01af2b0b` | DOCS — EMBARQUEMENT HUMAIN ET AGENT : A6.2 PRENABLE (FRONTIÈRE A6.2, N2, N4), A2.6/N3 MESURÉS, T0 SANS « EN-COURS FACULTATIF », DÉTENTEUR DE L'ÉTAT, HOOKS ET PREMIÈRE CONTRIBUTION, QUICKSTART LABELLISÉ, 10 FAMILLES DE GLOSSAIRE |
 
 ## Le récit de la journée (écrit à la main)
 

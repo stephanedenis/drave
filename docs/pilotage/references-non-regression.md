@@ -17,7 +17,7 @@
 | toutes les portes | `bash tools/toutes-les-portes.sh` | le nombre de portes est celui du disque (`ls tools/porte-*.sh`) ; voir la dernière passe ci-dessus |
 | une porte | `bash tools/porte-<nom>.sh` | sa dernière ligne dit ce qu'elle verrouille |
 
-**Ne jamais lire un verdict à travers un tube** : le registre est la source (`awk '$2 != 0'`), pas les marqueurs
+**Ne jamais lire un verdict à travers un tube** : le registre est la source (`awk '$1 ~ /^porte-/ && $2'`), pas les marqueurs
 `✅`/`❌` du source.
 
 ## 2. Les rouges tolérées

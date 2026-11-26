@@ -1,8 +1,8 @@
 # Les parcours de lecture — six profils, six chemins, un seul corpus
 
 > **Ce que ce document est.** Le **guidon** de la documentation : six **profils de lecteurs**, et
-> pour chacun un **chemin court** qui couvre la théorie dont il a besoin — sans lire les 38 documents
-> de théorie ni les 336 fiches du glossaire. Un document de théorie n'appartient qu'à **un** parcours
+> pour chacun un **chemin court** qui couvre la théorie dont il a besoin — sans lire toute la théorie
+> ni les 336 fiches du glossaire. Un document de théorie n'appartient qu'à **un** parcours
 > principal ; les autres le citent, ils ne le réécrivent pas.
 
 ## Le principe : trois couches, pas trente documents
