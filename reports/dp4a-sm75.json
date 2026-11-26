@@ -1,0 +1,125 @@
+{
+ "date": "2026-11-26",
+ "ligne": "A5 / A6.2",
+ "question": "Le dp4a existe-t-il sur sm_75 avec CUDA 13 / PTX 9.0, et que rapporte-t-il sur la tête Q8 du Qwen2.5-0.5B ?",
+ "dispositif": {
+  "ptxas": "13.0.88",
+  "cuda": "13.0.88",
+  "driver": "580.196.07",
+  "gpu": "Quadro RTX 5000",
+  "arch": "sm_75",
+  "modele": "Qwen2.5-0.5B-Q8_0",
+  "tete": [151936, 896],
+  "limite_lignes": 8192,
+  "blocs": 28,
+  "bloc_taille": 32,
+  "noyaux": ["tete_q8_lot_dp4a", "proj_q8_lot_dp4a"],
+  "tuile_lignes": 32,
+  "fils": 256,
+  "reference": "tete_q8_lot (int32)",
+  "banc": "--gpu-banc-lot-dp4a"
+ },
+ "matrice_ptxas": {
+  "architectures": ["sm_75", "sm_80"],
+  "versions_ptx": ["9.0", "8.5"],
+  "declarations_registres": [".b32", ".s32"],
+  "formes_refusees": ["dp4a.s8.s8", "dp4a.u8.u8", "dp4a.s8.u8", "dp4a.s32.s32.s32"],
+  "formes_acceptees": ["dp4a.s32.s32", "dp4a.u32.u32", "dp4a.s32.u32", "dp4a.u32.s32"],
+  "refusees": 32,
+  "acceptees": 32,
+  "rc_refus": 255,
+  "rc_accepte": 0,
+  "erreur": "Unexpected instruction types specified for 'dp4a'"
+ },
+ "jit": {
+  "rc_module": 0,
+  "rc_lancement": 0,
+  "rc_synchronisation": 0,
+  "variantes": 4,
+  "resultats": [768, 33536, -31744, 512],
+  "resultats_exacts": true,
+  "rc_ancienne_syntaxe": 218,
+  "erreur_ancienne_syntaxe": "CUDA_ERROR_INVALID_PTX"
+ },
+ "sass": {
+  "sm_75": ["IDP.4A.S8.S8", "IDP.4A.U8.U8", "IDP.4A.S8.U8", "IDP.4A.U8.S8"],
+  "instructions_ptx_moteur": 16,
+  "dp4a_par_noyau": 8,
+  "ptxas_arch_sm_75_rc": 0
+ },
+ "documentation": {
+  "ptx_isa": "9.0",
+  "section": "9.7.1.23",
+  "atype_btype": "{ .u32, .s32 }",
+  "requires": "sm_61+",
+  "entetes_cuda": ["sm_61_intrinsics.hpp", "dp4a.s32.s32", "dp4a.u32.u32"]
+ },
+ "mesures": {
+  "passes": 5,
+  "complet": [
+   {"B": 8, "mediane_dp4a_sur_int32": 1.31, "ecart": 0.0},
+   {"B": 16, "mediane_dp4a_sur_int32": 1.14, "ecart": 0.0},
+   {"B": 32, "mediane_dp4a_sur_int32": 1.2, "ecart": 0.0},
+   {"B": 64, "mediane_dp4a_sur_int32": 1.26, "ecart": 0.0}
+  ],
+  "limite_8192": [
+   {"B": 8, "mediane_dp4a_sur_int32": 1.18, "ecart": 0.0},
+   {"B": 16, "mediane_dp4a_sur_int32": 0.97, "ecart": 0.0},
+   {"B": 32, "mediane_dp4a_sur_int32": 0.78, "ecart": 0.0},
+   {"B": 64, "mediane_dp4a_sur_int32": 0.81, "ecart": 0.0}
+  ]
+ },
+ "reference_int32": {
+  "complet": [
+   {"B": 8, "mediane_sur_serie": 2.39, "ecart": 2.1e-7},
+   {"B": 16, "mediane_sur_serie": 2.92, "ecart": 2.3e-7},
+   {"B": 32, "mediane_sur_serie": 3.05, "ecart": 2.3e-7},
+   {"B": 64, "mediane_sur_serie": 3.24, "ecart": 3.1e-7}
+  ],
+  "limite_8192": [
+   {"B": 8, "mediane_sur_serie": 2.29, "ecart": 2.2e-7},
+   {"B": 16, "mediane_sur_serie": 2.31, "ecart": 2.1e-7},
+   {"B": 32, "mediane_sur_serie": 2.32, "ecart": 1.9e-7},
+   {"B": 64, "mediane_sur_serie": 2.54, "ecart": 2.3e-7}
+  ],
+  "oscillation_5_passes": {"complet": [2.07, 3.38], "limite_8192": [2.19, 2.54]}
+ },
+ "ecart_dp4a_int32": 0.0,
+ "outlier_passe1": {
+  "complet": [
+   {"B": 8, "x": 1.27},
+   {"B": 16, "x": 1.19},
+   {"B": 32, "x": 1.23},
+   {"B": 64, "x": 1.26}
+  ],
+  "limite_8192": [
+   {"B": 8, "x": 1.26},
+   {"B": 16, "x": 1.31},
+   {"B": 32, "x": 1.35},
+   {"B": 64, "x": 1.18}
+  ]
+ },
+ "dp4a_sur_serie_approximatif": {
+  "complet": [3.1, 3.3, 3.8, 4.0],
+  "limite_8192": [2.7, 2.2, 1.7, 1.8],
+  "note": "dérivé de runs différents"
+ },
+ "debit": {
+  "gmac_tete_B64": 8.7,
+  "gmac_s": 320,
+  "ancien_gmac_s": 170,
+  "gain_theorique_dp4a": 4,
+  "imad_par_idp4a": 4,
+  "octets_par_dp4a": 4,
+  "loads_par_groupe": 4,
+  "calcul_ms": 27,
+  "lot_ms": 33.9
+ },
+ "date_faux_negatif": "2026-11-25",
+ "verdict": "dp4a fonctionne sur sm_75 avec CUDA 13 / PTX 9.0 si l'on écrit dp4a.s32.s32 ; il est exact (écart 0,0e0 contre l'int32) ; gain ×1,14 à ×1,31 sur la tête complète, mais ×0,97, ×0,78, ×0,81 (plus lent) sur la tête réduite à 8192 lignes ; la mort annoncée le 25/11 était une erreur de mesure (rc de head, syntaxe invalide).",
+ "reserve": "activations du banc binaires (0/1) : les signes des activations et les octets non signés ne sont pas exercés ; .u32.s32 serait requis pour des activations non signées.",
+ "conditions": {
+  "horloge_consignee": false,
+  "occupancy_consignee": false
+ }
+}

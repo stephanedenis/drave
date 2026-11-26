@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **856 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **858 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -107,6 +107,7 @@
 | [rapport-bilan-nuit.md](rapport-bilan-nuit.md) | Le bilan de la nuit du 14 au 15/11 — le tagger, la base honnête, la phase C/B |
 | [rapport-bilan-semaine.md](rapport-bilan-semaine.md) | Le bilan de la semaine (07 → 15/11) — le produit gagne 3,7 points, Panini est borné, le harnais tient |
 | [rapport-bloc-linguistique.md](rapport-bloc-linguistique.md) | Le bloc linguistique — 398 langues au niveau langue, un contrat pour l'heuristique et le neuronal |
+| [rapport-boucle-raisonnement.md](rapport-boucle-raisonnement.md) | 27 h dans deux pas de raisonnement — la boucle se paie en délai, pas en jetons |
 | [rapport-budget-attention-allocation.md](rapport-budget-attention-allocation.md) | Où dépenser le budget d'attention — uniforme ou sur la moitié des couches ? (second ordre) |
 | [rapport-budget-decision.md](rapport-budget-decision.md) | Le budget d'une DÉCISION — deux monnaies, et la métrique du plan n'en voit qu'une |
 | [rapport-budget-kimi-k3.md](rapport-budget-kimi-k3.md) | Kimi-K3 Q4 : ce qu'un jeton lit vraiment, et ce que ça impose |
@@ -200,6 +201,7 @@
 | [rapport-diversite-sources.md](rapport-diversite-sources.md) | La diversité du corpus : les sources ne se laissent pas moissonner (503 Gutenberg, Wikisource à transclusions) |
 | [rapport-diversite-wikisource.md](rapport-diversite-wikisource.md) | D — La diversité n'est plus bloquée : Wikisource par les Pages, 4 livres, 3,48 Mo |
 | [rapport-donnees-inventaire.md](rapport-donnees-inventaire.md) | L'inventaire des données pour le palier 1 : 1,02 Go épinglés sur 3–6 Go demandés |
+| [rapport-dp4a-sm75.md](rapport-dp4a-sm75.md) | dp4a sur sm_75 : la « mort » était une erreur de mesure, le gain est réel mais petit |
 | [rapport-drapeaux-ignores.md](rapport-drapeaux-ignores.md) | Drapeaux et variables « analysés mais jamais appliqués » — audit systématique |
 | [rapport-drvm-listes.md](rapport-drvm-listes.md) | Moteur — le FFN natif entre dans DRVM en listes (fichier ÷ 4,05) ; le Rust refuse plutôt que de lire, et la compression après coup coûte +18,6 % de bpb là où la contrainte entraînée coûte +0,30 % |
 | [rapport-drvm-n01.md](rapport-drvm-n01.md) | N0.1 — DRVM se lit-il ? Oui, et le payload est enfin vérifié |

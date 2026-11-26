@@ -8350,3 +8350,113 @@ AssertionError
   ```
 
 - **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/produit/demarrage.md'); t=p.read_text()\nold=\"Un clone public\\n> distant ne peut pas les récupérer : seules les pages de S et docwatch en ont besoin.\"\nnew=\"Un clone public\\n> distant ne peut pas récupérer `tools/structures` … [648 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ index : aucun fait stagé sans état
+[s/v7 a4882b240] DOCS — SOUS-MODULES : SEUL tools/structures EST LOCAL ; tools/docwatch EST PUBLIC ET SE RÉCUPÈRE
+ 15 files changed, 184 insertions(+), 25 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ Re-clone final à HEAD, vérification complète, puis clôture de l'objectif
+
+- **bash** `{"command": "rm -rf /tmp/drave-clone-close && git clone --no-hardlinks . /tmp/drave-clone-close >/dev/null 2>&1 && cd /tmp/drave-clone-close && echo \"HEAD $(git log -1 --format='%h')\" && echo \"=== deux corrections résiduelles ===\" && grep -n \"tools/docwatch.*public\\|docwatch.*public\" docs/pro … [709 caractères tronqués]`
+
+  ```
+HEAD a4882b240
+=== deux corrections résiduelles ===
+27:> distant ne peut pas récupérer `tools/structures` (URL locale) ; `tools/docwatch` est public
+111:- **« Sessions en cours »** : une sous-section par session, avec les **champs** (Id, rôle,
+39:| `en-cours.md` | le **hub** (une session à la fois) | l'état court : synthèse, chantiers, sessions actives (douze champs), questions |
+=== checks ===
+  revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 5372 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 48 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-11-25)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  en-cours · 1596 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  journal · 57 jour(
+… [122 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Objectif atteint : deux tests à froid à 9/10 sur un clone neuf, points résiduels corrigés ; je clôture le goal
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-c619ffd8-203f-4ec8-912a-3fdbe051c973","revision":1,"objective":"Rendre la documentation de Drave immédiatement utilisable, sans confusion, par un nouveau collaborateur humain et par un nouvel agent IA : chemins d'entrée explicites, vocabulaire et identifiants définis, état et chantiers lisibles, workflow de contribution et de commit vérifié, routing des tâches complet, cohérence des chiffres et des dates. Chaque amélioration est vérifiée par les portes documentaires et committée ; on s'arrête quand deux tests à froid indépendants (humain et agent) ne relèvent plus de confusion majeure.","phase":"active","roundsStarted":1,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+- **update_goal** `{"action": "complete", "goal_id": "goal-c619ffd8-203f-4ec8-912a-3fdbe051c973", "revision": 1}`
+
+> **Objectif** (complete) : Rendre la documentation de Drave immédiatement utilisable, sans confusion, par un nouveau collaborateur humain et par un nouvel agent IA : chemins d'entrée explicites, vocabulaire et identifiants définis, état et chantiers lisibles, workflow de contribution et de commit vérifié, routing des tâches complet, cohérence des chiffres et des dates. Chaque amélioration est vérifiée par les portes documentaires et committée ; on s'arrête quand deux tests à froid indépendants (humain et agent) ne relèvent plus de confusion majeure.
+
+
+  ```
+{"goal":{"id":"goal-c619ffd8-203f-4ec8-912a-3fdbe051c973","revision":2,"objective":"Rendre la documentation de Drave immédiatement utilisable, sans confusion, par un nouveau collaborateur humain et par un nouvel agent IA : chemins d'entrée explicites, vocabulaire et identifiants définis, état et chantiers lisibles, workflow de contribution et de commit vérifié, routing des tâches complet, cohérence des chiffres et des dates. Chaque amélioration est vérifiée par les portes documentaires et committée ; on s'arrête quand deux tests à froid indépendants (humain et agent) ne relèvent plus de confusion majeure.","phase":"complete","roundsStarted":1,"maxGoalRounds":1000},"activation":"disarmed"}
+  ```
+
+### 👤 Utilisateur
+
+<goal_complete>
+Objective: "Rendre la documentation de Drave immédiatement utilisable, sans confusion, par un nouveau collaborateur humain et par un nouvel agent IA : chemins d'entrée explicites, vocabulaire et identifiants définis, état et chantiers lisibles, workflow de contribution et de commit vérifié, routing des tâches complet, cohérence des chiffres et des dates. Chaque amélioration est vérifiée par les portes documentaires et committée ; on s'arrête quand deux tests à froid indépendants (humain et agent) ne relèvent plus de confusion majeure."
+The goal is marked complete and this autonomous run is ending. Write the closing message to the user now: state the outcome, summarize what was done and how it was verified, and point to the concrete results (files, commits, or other artifacts). Report only what earlier rounds and tool results in this session actually establish; when a detail is not in the session, say so instead of inventing it. Note anything the user should review or do next. Address the user directly. Do not call any more tools in this run; further work waits for the user's next instruction.
+</goal_complete>
+
+### 🤖 Assistant
+
+⏵ Objectif atteint et clôturé : documentation validée sur un clone neuf par un humain et un agent
+
+## Objectif atteint
+
+La documentation est maintenant **utilisable de bout en bout par un nouveau collaborateur humain et par un nouvel agent IA**, depuis un clone neuf. Les deux tests à froid finaux, indépendants, ont rendu **9/10 chacun** ; leurs deux seuls points résiduels — le compte des champs de session et l'URL publique de `docwatch` — ont été corrigés ensuite.
+
+## Preuve finale
+
+Un clone neuf au HEAD `a4882b240`, sans sous-module ni `data/`, passe :
+
+- `revue_documentation.py` : ✅ tout passe ;
+- `porte-tableaux.sh` : ✅ 5 372 liens internes, 48 ressources externes ignorées ;
+- `taille_documents.py` : ✅ T0 3 987 / 4 000 ;
+- `verifier_schemas.py` : ✅ 69 SVG ;
+- `verifie_en_cours.py` : ✅ 1 596 mots ; `verifie_backlog.py` : ✅ frontière **A6.2, N2, N4** ; `verifie_journal.py` : ✅ ;
+- `python3 tools/drave.py analyser` : ✅.
+
+Les deux tests finaux ont trouvé la première tâche (**A6.2 — le flux**), le workflow de contribution et le sens des identifiants, sans confusion majeure.
+
+## Ce qui a été fait
+
+- **Entrées** : chemin « Nouveau ? » dans `docs/README`, profil 6 « nouveau lecteur des chantiers » dans `parcours.md`, `REPRISE` relié, `AGENTS` qui ne dit plus `en-cours` facultatif.
+- **Vocabulaire** : légende « Lire les identifiants » (A/B/N/R, S/L/D, A6.2/B13/R0.7, J4, palier 1, `liste-h`, frontière, porte, DSH) ; entrée **Chantier** au glossaire (336 fiches) ; J4 en F1 ; `palier 1` avec son critère de banc.
+- **État et chantiers** : A6.2 **partiel, P0, prenable** ; A2.6/N3 mesurés ; frontière recalculée par `verifie_backlog.py` ; N2 « campagne mesurée, porte propre ouverte » ; Liste-h **fait**, session Listes en clôture ; R0.7 livré, ligne ouverte **J4** ; R4.4 une seule formule ; Gantt N4 libre.
+- **Workflow** : `demarrage.md` § 2 bis — clone public, hooks, frontière, première tâche nommée, vérifications, commit ; `porte-produit.sh` 18 contrôles/4 min et **6 rouges attendues sans le sous-module S** ; verdict des portes corrigé en `awk '$1 ~ /^porte-/ && $2'`.
+- **Cohérence** : compteurs périmés supprimés ou ramenés à leur source, budgets renvoyés à `taille_documents.py`, docs datés marqués, publication signalée.
+- **Clone public** : les vérificateurs ignorent désormais `data/`, `work/`, `models/`, sous-modules et dépôts externes ; les liens cliquables vers ces ressources ont été retirés. C'est ce qui fait passer la revue sur un clone neuf.
+
+## Points à ta main
+
+- **Publication** : `s/v7` est **en avance** sur `origin/s/v7`. Le clone **local** passe tout ; le clone **distant** ne porte pas encore ces docs. Je ne l'ai pas poussé sans ton accord — c'est noté dans `en-cours` § « Publication ». C'est la seule action qui reste pour qu'un collaborateur extérieur clone la version corrigée.
+- **Sous-modules** : `tools/structures` a une URL locale (`/home/stephane/...`), `tools/docwatch` est public. Le quickstart le dit ; un clone public ne récupère que `docwatch`.
+- **`drave-core/`** : quatre fichiers modifiés avant cette passe n'ont pas été touchés ni committés ; ils ne viennent pas de ce travail.
+- **Portes** : les vérificateurs documentaires et `porte-tableaux` sont verts ; je n'ai **pas** relancé la passe complète des 94 portes (~5 h).
+
+## Commits
+
+Derniers commits de la passe : `e01af2b0b`, `de7b8b11c`, `74b00982a`, `8d7934a12`, `4cd052217`, `1628118ff`, `85c30035e`, `105cd4205`, `efca0a383`, `a4882b240` (HEAD). Les fichiers concernés sont dans `docs/`, `README.md`, `REPRISE.md`, `AGENTS.md` et `tools/` (`revue_documentation.py`, `verifier_liens.py`, `verifie_backlog.py`).
+
+**À relire en priorité** : `docs/produit/demarrage.md` § 2 bis, `docs/pilotage/roadmap.md` § « Lire les identifiants », `docs/pilotage/en-cours.md` (sessions et publication), et `docs/methode/contexte.md` (budgets).
+

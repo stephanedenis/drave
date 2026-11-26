@@ -1,28 +1,33 @@
 # Continuité — cycles longs, sous-agents, état unique
 
-> **Objet.** Comment un travail continue : cycles DSH, sous-agents, discipline de
-> [`en-cours`](../pilotage/en-cours.md). Ni planning ni résultats : **qui écrit l'état, quand, et avec quoi on reprend**.
+> **Objet.** Cycles DSH, sous-agents, discipline de [`en-cours`](../pilotage/en-cours.md). Ni planning ni
+> résultats : **qui écrit l'état, quand, et avec quoi on reprend**.
 >
-> **Règle d'or.** Un cycle est fini quand le résultat est **mesuré, écrit, committé**, qu'`en-cours` porte sa
-> **prochaine action**, et que la roadmap est à jour.
+> **Règle d'or.** Un cycle est fini quand le résultat est **mesuré, écrit** (fiche), **committé**, qu'`en-cours`
+> porte sa **prochaine action**, et que la roadmap est à jour — jamais « le temps est écoulé ».
 
 ## 1. Les cycles DSH
 
 | réglage | valeur | pourquoi |
 |---|---|---|
-| `max_goal_rounds` | **1 000** (ou le maximum du harnais) | la limite est un **filet**, pas un objectif : on ne s'arrête pas à 20 ou 50 rounds |
+| `max_goal_rounds` | **1 000** (ou le maximum du harnais) | la limite est un **filet**, pas un objectif |
 | goal | **un par programme** (N, B, docs) | recréer un goal à chaque tâche casse la continuité et l'historique |
 | reprise | `update_goal resume` | on reprend le **même** goal, on n'en ouvre pas un nouveau |
-| fin de cycle | résultat + fiche + commit + `en-cours` + roadmap | jamais « le temps est écoulé » |
 
-- **Un cycle = un sous-chantier**, pas un round : plusieurs heures et délégations possibles.
+- **Un cycle = un sous-chantier**, pas un round.
 - **Le cycle de nuit** : préparer en remisée (plan, scripts, contrôles), exécuter en local ;
-  l'agent lance, vérifie, note, il n'explore pas. [`plans-tarif`](../pilotage/plans-tarif.md) § 3.
-- **On ne s'arrête pas sur un compteur** : si la limite tombe avant un résultat, écrire `en-cours` +
-  [`REPRISE`](../../REPRISE.md), committer, puis `update_goal resume`.
+  l'agent lance, vérifie, note. [`plans-tarif`](../pilotage/plans-tarif.md) § 3.
+- **On ne s'arrête pas sur un compteur** : écrire `en-cours` + [`REPRISE`](../../REPRISE.md), committer,
+  puis `update_goal resume`.
 - **Un cycle bloqué** se **nomme** et l'on prend la **ligne suivante**.
 
-## 2. Les sous-agents
+## 2. L'agent principal coordonne, les sous-agents exécutent
+
+Ce qui prend plus de ~10 min ou se parallélise part en **sous-agent**, **2 à 4
+par vague**, avec un **brief autoporteur** (chemin du dépôt, conventions, livrable, preuves). Les
+sous-agents ne touchent ni `en-cours`, ni `roadmap`, ni `AGENTS`, ni `journal/`, ne commitent pas, et
+rendent un **diff** et les **preuves** (commandes, chiffres). L'agent principal garde l'**état**,
+l'**intégration**, les **portes** et le **commit** ; un seul écrivain par fichier.
 
 ### Quand déléguer
 
@@ -51,9 +56,6 @@ la décision humaine, ou deux agents sur le **même fichier**.
 6. **format de rapport** : les **10 lignes** ci-dessous ;
 7. **interdits** : `en-cours`, `roadmap`, `AGENTS`, les fichiers d'un autre agent.
 
-**Un seul écrivain par fichier** : la session qui clôt garde l'état, la roadmap et les directives ; le sous-agent
-possède son périmètre.
-
 ### Le rapport d'un sous-agent (10 lignes)
 
 1. **fait** — ce qui est terminé, avec le chiffre ;
@@ -67,75 +69,79 @@ possède son périmètre.
 9. **commit** — le hash, ou « aucun » ;
 10. **blocage** — nommé, ou « aucun ».
 
-Pas de logs bruts, pas de récit de tâtonnements, pas de tableau de mesures.
+Pas de logs, pas de récit de tâtonnements.
 
 ### L'intégration
 
-La session **vérifie** (porte, lien, contrôle), **met à jour `en-cours`**, **commite** et
-**marque la roadmap**. Un résultat de sous-agent n'est **pas fini** tant qu'il n'est pas intégré :
-le sous-agent ne clôt pas la tâche, il la rend intégrale.
+La session **vérifie** (porte, lien, contrôle), **met à jour `en-cours`**, **commite** et **marque la
+roadmap** ; sans cela, le résultat n'est **pas fini**.
 
-## 3. La discipline de `en-cours`
+## 3. Surveiller le débit d'un pas
 
-`docs/pilotage/en-cours.md` est **la seule source de l'état**. Le journal est de l'histoire, les
-fiches sont des résultats, la roadmap est le plan : aucun ne remplace l'état.
+**Un pas de plus de 30 min sans résultat est suspect** (hors job de fond). Symptômes : le même
+fragment répété (`**the` : **90 %** puis **98 %** des mots), un **délai inter-token** qui monte
+(11 ms → 81 s).
+
+**Geste** : **Échap**, relire la trace avec `tools/garde_boucle.py`, relancer **plus étroit**.
+
+**L'incident** : session f0a900f6, deux pas de **8 h 47** et **18 h 17** (27 h perdues), `maxTokens`
+256 000 et `reasoningEffort` max, **sans échéance** ; ni outil ni réseau, l'agent principal était inerte.
+
+**Règle** : ne jamais attendre des heures ; le brief porte **échéance** et **critère d'arrêt**.
+
+## 4. La discipline de `en-cours`
+
+`docs/pilotage/en-cours.md` est **la seule source de l'état**. Le journal est de l'histoire, les fiches
+des résultats : aucun ne remplace l'état.
 
 | règle | détail |
 |---|---|
-| **budget** | **≤ 2 000 mots** ; au-delà, on **coupe** (résumé + lien) et on ne relève pas |
-| **cadence** | mise à jour **à chaque cycle**, et **avant chaque commit de clôture** |
+| **budget** | **≤ 2 000 mots** ; au-delà, on **coupe** (résumé + lien), on ne relève pas |
+| **cadence** | mise à jour **à chaque cycle** et **avant chaque commit de clôture** |
 | **une ligne par résultat** | le chiffre + le lien vers la fiche ; jamais le protocole |
 | **prochaine action** | toujours nommée, avec son identifiant (N0.3b, N2.4…) |
-| **écriture** | toute session écrit `en-cours`, **une à la fois** ; aucun fait (`reports/`, roadmap, backlog) ne se commite sans sa ligne (hook `pre-commit`) |
-| **sessions actives** | une sous-section par session : Id, rôle, **plan, ambition, stratégie, objectif final**, action, autres sessions, prochaine action, bloquants, journal ; le rôle nomme le chantier |
+| **écriture** | une session écrit `en-cours` **à la fois** ; aucun fait sans sa ligne (hook `verifie_etat_a_jour.py`) |
+| **sessions actives** | une sous-section par session : les **champs** ci-dessous ; le rôle nomme le chantier |
 | **plan** | `journal/sessions/<id>/plan.md` |
 | **bloquants** | un bloquant par chantier A/B/N/R, même « aucun » |
 | **questions ouvertes** | **5 au plus**, chacune avec ce qui la débloque |
 | **pas de logs** | pas de tableaux de mesures, pas de séries, pas de récit de round |
 | **pas de doublon** | un résultat n'apparaît qu'une fois ; on supprime la ligne périmée |
 
-Le **plan**, l'**ambition**, la **stratégie** et l'**objectif final** sont le **contrat de synergie** :
-ils disent ce que la session réserve, ce qu'elle attend des autres, et quand elle s'arrête.
+**Contrat de synergie** : le **plan**, l'**ambition**, la **stratégie** et l'**objectif final** disent ce
+que la session réserve, attend des autres, et quand elle s'arrête.
 
 **Lecture** : `AGENTS.md` + `en-cours` (« Sessions en cours », « Les chantiers et leurs bloquants »,
-« Ce qui reste ») + **un** document de tâche. On ne lit ni journal ni rapports « pour suivre ».
+« Ce qui reste ») + **un** document de tâche, puis [`REPRISE`](../../REPRISE.md) ; ni journal ni rapports
+« pour suivre » — le journal ne se lit que pour le **récit** d'une journée (`verifie_journal.py`).
 
-**Écriture** : toute session écrit `en-cours`, **une à la fois** ; aucun fait (`reports/`, roadmap,
-backlog) ne se commite sans sa ligne — `tools/verifie_etat_a_jour.py` le refuse (hook) et
-`porte-etat.sh` compare les commits. Git : `git status`, `git add` explicite, jamais `-A`/`commit -a`,
+**Écriture** : `porte-etat.sh` compare les commits ; Git : `git add` explicite, jamais `-A`/`commit -a`,
 jamais `--amend` sur le commit d'un autre.
 
-À la fin d'un cycle, `en-cours` doit permettre de reprendre sans contexte :
+Pour reprendre sans contexte :
 
 - la **date** est celle du dernier commit ;
-- **« Sessions en cours »** : une sous-section par session, avec les **champs** (Id, rôle,
-  plan, ambition, stratégie, objectif final, action, autres sessions, prochaine action, bloquants,
-  journal, **Fait**) ;
-- **« Les chantiers et leurs bloquants »** : A/B/N/R, bloquant non vide ;
-- **« Ce qui reste »** nomme la **prochaine action** ;
-- les **questions ouvertes** sont celles qui bloquent, pas celles qui sont déjà tranchées ;
-- le **commit** et la **fiche** sont liés.
+- **« Sessions en cours »** : les **champs** (Id, rôle, plan, ambition, stratégie, objectif final, action,
+  autres sessions, prochaine action, bloquants, journal, **Fait**) ;
+- les **questions ouvertes** bloquent encore ; **commit** et **fiche** liés.
 
 **Sessions terminées** : archivées dans `journal/sessions/<id>/rapport.md`, elles **sortent** d'`en-cours` ;
-les éléments finis du jour vont dans `journal/AAAA-MM-JJ/etat-transfere.md`.
+les éléments finis du jour vont dans `journal/AAAA-MM-JJ/etat-transfere.md`. Chaque rapport renvoie à son
+jour, à l'index et à `en-cours` (`verifie_journal.py`).
 
-Un nouvel agent lit `AGENTS` + `en-cours` + **un** document de tâche, puis [`REPRISE`](../../REPRISE.md).
-Le journal ne se lit que pour le **récit** d'une journée ; chaque rapport de session renvoie à son jour,
-à l'index des sessions et à `en-cours` (`python3 tools/verifie_journal.py`).
+## 5. Arrimer l'écran à la session
 
-## 4. Arrimer l'écran à la session
+`en-cours`, le plan et le premier item du TUI portent la même identité (`Session <id> — rôle`) ; le premier
+item suit le plan, sinon la session est non déclarée ou le plan périmé (`sessions.py --check`). Le TUI
+reste une convention.
 
-`en-cours`, `journal/sessions/<id>/plan.md` et le premier item du TUI portent la même identité
-(`Session <id> — rôle`). Le premier item suit le plan ; sinon la session est non déclarée ou le
-plan périmé. `tools/sessions.py --check` compare plans et `en-cours` ; le TUI reste une convention.
-
-## 5. Reprendre un goal en pause
+## 6. Reprendre un goal en pause
 
 `get_goal`, puis `update_goal action="resume"` ; si `max_goal_rounds` est atteint, `edit` d'abord.
 
-## 6. Vérifier
+## 7. Vérifier
 
 `verifie_en_cours.py`, `verifie_etat_a_jour.py`, `sessions.py --check`, `taille_documents.py`,
-`revue_documentation.py` ; le hook refuse un fait sans `en-cours`.
+`revue_documentation.py` ; un fait sans `en-cours` est refusé.
 
 > *Un état qu'on ne peut pas reprendre en deux minutes n'est pas un état : c'est un journal.*

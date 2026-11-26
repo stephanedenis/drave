@@ -9,10 +9,10 @@
 | Début | 2026-11-25 13:01 |
 | Durée | 10.0 h |
 | Tours | 5 |
-| Messages | 385 |
-| Appels d'outils | 411 |
+| Messages | 390 |
+| Appels d'outils | 414 |
 | Fichiers touchés | 2 |
-| Commandes | 350 |
+| Commandes | 351 |
 | Sous-agents | 12 |
 | Commits | 19 |
 | Compactages de contexte | 0 |
@@ -20,6 +20,8 @@
 ## Objectifs déclarés
 
 - **create** — Rendre la documentation de Drave immédiatement utilisable, sans confusion, par un nouveau collaborateur humain et par un nouvel agent IA : chemins d'entrée explicites, vocabulaire et identifiants définis, état et chantiers lisibles, workflow de contribution et de commit vérifié, routing des tâches c
+… [228 caractères tronqués]
+- **complete** — Rendre la documentation de Drave immédiatement utilisable, sans confusion, par un nouveau collaborateur humain et par un nouvel agent IA : chemins d'entrée explicites, vocabulaire et identifiants définis, état et chantiers lisibles, workflow de contribution et de commit vérifié, routing des tâches c
 … [228 caractères tronqués]
 
 ## 1. Ce qui a été demandé
@@ -224,7 +226,7 @@ Les deux audits finaux ne trouvent plus de **contradiction documentaire locale**
 
 ### Tour 5 — <goal_round> Objective: "Rendre la documentation de Drave immédiatement utilisable, sans confusion, par un nouveau colla … [978 caractères tronqués]
 
-*45 appels d'outils.* Actions notables :
+*48 appels d'outils.* Actions notables :
 
 - bash — Clone repo locally and verify committed docs
 - bash — Inspect all clone review failures
@@ -240,11 +242,40 @@ Les deux audits finaux ne trouvent plus de **contradiction documentaire locale**
 - bash — Test product commands on fresh clone
 - sous-agent — Test clone neuf humain
 - sous-agent — Test clone neuf agent
-- … et 28 autres
+- … et 30 autres
 
 **Synthèse produite :**
 
-⏵ Dernier point (9/10) : le quickstart doit distinguer `structures` (local) et `docwatch` (public, récupérable)
+⏵ Objectif atteint et clôturé : documentation validée sur un clone neuf par un humain et un agent
+
+\## Objectif atteint
+
+La documentation est maintenant **utilisable de bout en bout par un nouveau collaborateur humain et par un nouvel agent IA**, depuis un clone neuf. Les deux tests à froid finaux, indépendants, ont rendu **9/10 chacun** ; leurs deux seuls points résiduels — le compte des champs de session et l'URL publique de `docwatch` — ont été corrigés ensuite.
+
+\## Preuve finale
+
+Un clone neuf au HEAD `a4882b240`, sans sous-module ni `data/`, passe :
+
+- `revue_documentation.py` : ✅ tout passe ;
+- `porte-tableaux.sh` : ✅ 5 372 liens internes, 48 ressources externes ignorées ;
+- `taille_documents.py` : ✅ T0 3 987 / 4 000 ;
+- `verifier_schemas.py` : ✅ 69 SVG ;
+- `verifie_en_cours.py` : ✅ 1 596 mots ; `verifie_backlog.py` : ✅ frontière **A6.2, N2, N4** ; `verifie_journal.py` : ✅ ;
+- `python3 tools/drave.py analyser` : ✅.
+
+Les deux tests finaux ont trouvé la première tâche (**A6.2 — le flux**), le workflow de contribution et le sens des identifiants, sans confusion majeure.
+
+\## Ce qui a été fait
+
+- **Entrées** : chemin « Nouveau ? » dans `docs/README`, profil 6 « nouveau lecteur des chantiers » dans `parcours.md`, `REPRISE` relié, `AGENTS` qui ne dit plus `en-cours` facultatif.
+- **Vocabulaire** : légende « Lire les identifiants » (A/B/N/R, S/L/D, A6.2/B13/R0.7, J4, palier 1, `liste-h`, frontière, porte, DSH) ; entrée **Chantier** au glossaire (336 fiches) ; J4 en F1 ; `palier 1` avec son critère de banc.
+- **État et chantiers** : A6.2 **partiel, P0, prenable** ; A2.6/N3 mesurés ; frontière recalculée par `verifie_backlog.py` ; N2 « campagne mesurée, porte propre ouverte » ; Liste-h **fait**, session Listes en clôture ; R0.7 livré, ligne ouverte **J4** ; R4.4 une seule formule ; Gantt N4 libre.
+- **Workflow** : `demarrage.md` § 2 bis — clone public, hooks, frontière, première tâche nommée, vérifications, commit ; `porte-produit.sh` 18 contrôles/4 min et **6 rouges attendues sans le sous-module S** ; verdict des portes corrigé en `awk '$1 ~ /^porte-/ && $2'`.
+- **Cohérence** : compteurs périmés supprimés ou ramenés à leur source, budgets renvoyés à `taille_documents.py`, docs datés marqués, publication signalée.
+- **Clone public** : les vérificateurs ignorent désormais `data/`, `work/`, `models/`, sous-modules et dépôts externes ; les liens cliquables vers ces ressources ont été retirés. C'est ce qui fait passer la revue sur un clone neuf.
+
+\## Points à ta mai
+… [1349 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -312,7 +343,7 @@ Les deux audits finaux ne trouvent plus de **contradiction documentaire locale**
 - **T1** Compare gate list to last pass register
 - **T1** Count actual gate verdicts in register
 - **T1** Look for a register-to-markdown generator
-- … et 310 autres
+- … et 311 autres
 
 ## 4. Mesures et résultats marquants
 

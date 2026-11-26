@@ -82,3 +82,10 @@ DRAVE_GPU=1 ./target/release/drave ../models/Qwen2.5-0.5B-Q8_0.gguf --gpu-banc-l
 - `drave-core/src/gpu.rs` — `charger_lot`, `tete_lot`, `proj_lot`.
 - `drave-core/src/main.rs` — `run_gpu_banc_lot`, `--gpu-banc-lot`.
 - `reports/gpu-lot.json` — les mesures.
+
+## Erratum (2026-11-26)
+
+Les × de cette fiche ne se reproduisent pas à l'identique : l'horloge du GPU et l'occupancy n'étaient
+pas consignées, et la référence int32 oscille ×2,07–3,38 sur 5 passes. Le « 170 GMAC/s, borné par
+le calcul » est périmé : aujourd'hui ≈320 GMAC/s en ~27 ms pour le lot dp4a (33,9 ms pour l'int32), donc le goulot
+est ailleurs — emballage des octets, accès, occupation. Voir [`rapport-dp4a-sm75.md`](rapport-dp4a-sm75.md).

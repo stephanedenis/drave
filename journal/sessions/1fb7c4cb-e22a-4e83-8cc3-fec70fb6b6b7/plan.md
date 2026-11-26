@@ -21,5 +21,5 @@
 - **Prochaine action** : **campagne de nuit** (`tools/nuit-listes.sh`), puis `quant: "liste-h"`
   dans DRVM + parité de logits.
 - **Bloquants** : aucun.
-- **État** : actif
+- **État** : en pause
 - **Journal** : [la session](.)

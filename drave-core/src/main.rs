@@ -675,6 +675,7 @@ sont ignorés", modes.len(), modes.join(", "), modes[0]);
     if opt.banc_topk > 0 { run_banc_topk(opt); return; }
     if opt.gpu_banc { run_gpu_banc(opt); return; }
     if opt.gpu_banc_lot { run_gpu_banc_lot(opt); return; }
+    if opt.gpu_banc_lot_dp4a { run_gpu_banc_lot_dp4a(opt); return; }
     if opt.k3_essai { run_k3_essai(opt.couches); return; }
     if opt.plan { run_plan(opt); return; }
     if opt.tokenize { run_tokenize(opt); return; }
@@ -1180,7 +1181,7 @@ fn fils(opt: &Options) -> usize {
 #[derive(Default)]
 struct Options {
     // --- sélection du mode
-    infer: bool, ppl: bool, plan: bool, tokenize: bool, gpu_banc: bool, gpu_banc_lot: bool, k3_essai: bool,
+    infer: bool, ppl: bool, plan: bool, tokenize: bool, gpu_banc: bool, gpu_banc_lot: bool, gpu_banc_lot_dp4a: bool, k3_essai: bool,
     /// C1 — descripteur de topologie de régions (docs/plan-cerveau-complet.md).
     topologie: Option<String>,
     /// C1b — identifiant de MA région, sur un nœud relais.
@@ -1531,6 +1532,7 @@ fn analyser(args: &[String]) -> Options {
             "--tokenize" => { o.tokenize = true; 1 }
             "--gpu-banc" => { o.gpu_banc = true; 1 }
             "--gpu-banc-lot" => { o.gpu_banc_lot = true; 1 }
+            "--gpu-banc-lot-dp4a" => { o.gpu_banc_lot_dp4a = true; 1 }
             // Test de fumée de la couche 0 de Kimi-K3, **sur un modèle même
             // incomplet** (les tenseurs de la couche 0 arrivent tôt) : c'est ce
             // qui permet de déboguer la structure avant la fin d'un transfert de
@@ -6738,6 +6740,50 @@ fn run_gpu_banc_lot(opt: Options) {
         for k in 0..b * n_out { e = e.max((lot[k] - serie[k]).abs() / ech); }
         println!("  B={b:<3} série {:>8.1} ms · lot {:>8.1} ms · ×{:.2} · écart {:.1e}",
                  ts * 1e3, tl * 1e3, ts / tl, e);
+    }
+}
+
+/// Banc du lot **dp4a** : la même tête, activations int8 (0/1 pour le contrôle
+/// d'exactitude), comparée au lot int32 et au CPU.
+fn run_gpu_banc_lot_dp4a(opt: Options) {
+    use std::time::Instant;
+    let path = &modele_chemin();
+    let g = Gguf::open_auto(path).expect("ouverture du GGUF");
+    let nom = if g.tensor("output.weight").is_some() { "output.weight" } else { "token_embd.weight" };
+    let t = g.tensor(nom).unwrap();
+    let (blocs, nb) = g.q8_blocks(nom).expect("tête Q8_0 requise");
+    let (n_out, n_in) = (t.dims[0] as usize, t.dims[1] as usize);
+    let n_out = if opt.limit < n_out { opt.limit } else { n_out };
+    println!("tête {nom} : {n_out} × {n_in} · lot dp4a (int8)");
+    let Some(machine) = gpu::instance() else { println!("  GPU absent"); return };
+    let bmax = 64usize;
+    let Some(m32) = machine.charger_lot(&blocs[..n_out * nb * 34], n_out, nb, bmax) else {
+        println!("  allocation GPU impossible"); return;
+    };
+    let Some(m8) = machine.charger_lot_dp4a(&blocs[..n_out * nb * 34], n_out, nb, bmax) else {
+        println!("  allocation GPU int8 impossible"); return;
+    };
+    // Activations binaires 0/1 : le dp4a est EXACT vs le lot int32.
+    let x0: Vec<i32> = (0..bmax * n_in)
+        .map(|i| (((i * 2654435761usize) >> 7) & 1) as i32).collect();
+    let x8: Vec<i8> = x0.iter().map(|&v| v as i8).collect();
+    for &b in &[8usize, 16, 32, 64] {
+        let t1 = Instant::now();
+        let Some(r32) = machine.tete_lot(&m32, &x0[..b * n_in], b) else {
+            println!("  lot int32 : échec"); return;
+        };
+        let t32 = t1.elapsed().as_secs_f64();
+        let t2 = Instant::now();
+        let Some(r8) = machine.tete_lot_dp4a(&m8, &x8[..b * n_in], b) else {
+            println!("  lot dp4a : échec"); return;
+        };
+        let t8 = t2.elapsed().as_secs_f64();
+        let mut e = 0f32;
+        let mut ech = 1e-9f32;
+        for v in &r32 { ech = ech.max(v.abs()); }
+        for k in 0..b * n_out { e = e.max((r8[k] - r32[k]).abs() / ech); }
+        println!("  B={b:<3} lot int32 {:>8.1} ms · lot dp4a {:>8.1} ms · ×{:.2} · écart {:.1e}",
+                 t32 * 1e3, t8 * 1e3, t32 / t8, e);
     }
 }
 

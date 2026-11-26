@@ -664,6 +664,81 @@ __global__ void proj_q8_lot(const unsigned char* __restrict__ w,
 }
 
 
+// Lot dp4a : activations int8, produit 4x8 bits par instruction (sm_75).
+// Exact pour les activations binaires (0/1) : le produit entier est le meme.
+__global__ void tete_q8_lot_dp4a(const unsigned char* __restrict__ w,
+                                 const signed char* __restrict__ x,
+                                 float* __restrict__ out,
+                                 int n_out, int nb, int B, int R) {
+    extern __shared__ unsigned char ws[];
+    const int n_in = nb * 32;
+    const int r0 = blockIdx.x * R;
+    const int nw = R * nb * 34;
+    for (int i = threadIdx.x; i < nw; i += blockDim.x)
+        ws[i] = w[(size_t)r0 * nb * 34u + i];
+    __syncthreads();
+    for (int idx = threadIdx.x; idx < B * R; idx += blockDim.x) {
+        const int b = idx / R, r = idx % R;
+        const int o = r0 + r;
+        if (o >= n_out) continue;
+        const unsigned char* p = ws + r * nb * 34;
+        const signed char* xb = x + (size_t)b * n_in;
+        float acc = 0.0f;
+        for (int bl = 0; bl < nb; ++bl) {
+            const float d = f16_en_f32(*reinterpret_cast<const unsigned short*>(p + bl * 34));
+            const signed char* q = reinterpret_cast<const signed char*>(p + bl * 34 + 2);
+            const signed char* xr = xb + bl * 32;
+            int s = 0;
+            #pragma unroll
+            for (int j = 0; j < 32; j += 4) {
+                int a = (int)(unsigned char)q[j] | ((int)(unsigned char)q[j+1] << 8)
+                      | ((int)(unsigned char)q[j+2] << 16) | ((int)(unsigned char)q[j+3] << 24);
+                int b4 = (int)(unsigned char)xr[j] | ((int)(unsigned char)xr[j+1] << 8)
+                       | ((int)(unsigned char)xr[j+2] << 16) | ((int)(unsigned char)xr[j+3] << 24);
+                int sd; asm("dp4a.s32.s32 %0, %1, %2, %3;" : "=r"(sd) : "r"(a), "r"(b4), "r"(s)); s = sd;
+            }
+            acc += d * (float)s;
+        }
+        out[(size_t)b * n_out + o] = acc;
+    }
+}
+__global__ void proj_q8_lot_dp4a(const unsigned char* __restrict__ w,
+                                 const signed char* __restrict__ x,
+                                 float* __restrict__ out,
+                                 int n_out, int nb, int B, int R, float sx) {
+    extern __shared__ unsigned char ws[];
+    const int n_in = nb * 32;
+    const int r0 = blockIdx.x * R;
+    const int nw = R * nb * 34;
+    for (int i = threadIdx.x; i < nw; i += blockDim.x)
+        ws[i] = w[(size_t)r0 * nb * 34u + i];
+    __syncthreads();
+    for (int idx = threadIdx.x; idx < B * R; idx += blockDim.x) {
+        const int b = idx / R, r = idx % R;
+        const int o = r0 + r;
+        if (o >= n_out) continue;
+        const unsigned char* p = ws + r * nb * 34;
+        const signed char* xb = x + (size_t)b * n_in;
+        float acc = 0.0f;
+        for (int bl = 0; bl < nb; ++bl) {
+            const float d = f16_en_f32(*reinterpret_cast<const unsigned short*>(p + bl * 34));
+            const signed char* q = reinterpret_cast<const signed char*>(p + bl * 34 + 2);
+            const signed char* xr = xb + bl * 32;
+            int s = 0;
+            #pragma unroll
+            for (int j = 0; j < 32; j += 4) {
+                int a = (int)(unsigned char)q[j] | ((int)(unsigned char)q[j+1] << 8)
+                      | ((int)(unsigned char)q[j+2] << 16) | ((int)(unsigned char)q[j+3] << 24);
+                int b4 = (int)(unsigned char)xr[j] | ((int)(unsigned char)xr[j+1] << 8)
+                       | ((int)(unsigned char)xr[j+2] << 16) | ((int)(unsigned char)xr[j+3] << 24);
+                int sd; asm("dp4a.s32.s32 %0, %1, %2, %3;" : "=r"(sd) : "r"(a), "r"(b4), "r"(s)); s = sd;
+            }
+            acc += d * (float)s;
+        }
+        out[(size_t)b * n_out + o] = acc * sx;
+    }
+}
+
 }  // extern "C"
 
 // ---------------------------------------------------------------------------
