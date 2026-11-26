@@ -34,7 +34,7 @@ R est donc un **programme**, pas un modèle :
 | **R1 — la fenêtre native** | le natif peut-il lire 1 000 octets sans refaire 130–256 ? | 🟡 **R13 close (octets)** ; R1.1/R1.2 attendent le contexte natif |
 | **R2 — la mémoire** | le lecteur peut-il garder un gist, des entités, et relire ? | ⛔ attend R1 et le verdict de N5 |
 | **R3 — la restitution** | le lecteur peut-il répondre, résumer, extraire et citer ? | ⛔ attend N4 |
-| **R4 — les blocs structurels** | tables, code, maths, scans : peut-on les lire sans modèle ? | ✅ R4.1–R4.3 ; **R4.4 close avec limites** |
+| **R4 — les blocs structurels** | tables, code, maths, scans : peut-on les lire sans modèle ? | ✅ R4.1–R4.3 ; **R4.4 mesurée sur scans simulés, ouverte sur les scans réels** (vérité humaine) |
 | **R5 — la lecture croisée** | comparer, recouper, traduire plusieurs documents | ⛔ attend R3 et B10.3 |
 
 La carte des phases et de leurs dépendances :

@@ -49,7 +49,7 @@ dans [`reports/README.md`](../../reports/README.md).
 |---|---|---|---|
 | **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** (Colab) ; **A5.4** : étude faite, M0/M1 hors rig, P1 tranché ; **A2.6 clos** ; **A6.2** : 17,3 Go lus = le **chargement**, pas les experts — il manque le **flux** ([A6.2](../../reports/rapport-a6.2-residence.md)) ; **coalescence, map-fold, impulsions** mesurés ([fiche](../../reports/rapport-consolidation-efferente.md)) ; **SpikeGPT-216M** (PPL 201), **Nord** 1,088B (458), **lot GPU** tête 2–3× la série et 14× le CPU ([fiche](../../reports/rapport-gpu-lot.md)) ; **listes** : le signe suit le **pas** (bascule ~5,5e-4), le format vit par le **bus** (÷2,67) et le **code d'adresses** (−38 %) ([fiche](../../reports/rapport-campagne-w2048.md)) | **A6.2** : le **flux** (joint réel du graphe) ; **A5.4** : M0/M1 puis rig+ring ; le lot ≥ 2 assumé |
 | **B — l'intelligence** | langue, pensée, jeux, maîtres, [banc externe](../theorie/glossaire/entrees/banc-externe.md), sémantique, modules | ✅ B1–B12 ; **B1.5** bloquée (corpus) ; **B12.10, B10.2bis, B11.10 closes** ; le **décodeur** est levé (32,5 ; JW 26,7) mais le `z` ne porte que 1,5–2,6 points ; **B13** : **183/183 portes** (T0–T178 ; T132/T133 2/5), gold neuronal POS **0,9415**, cascade **0,6130/0,7574/1,0**, gold réel 432 **0,9065/0,4598/0,5633/0,9954** ([en-cours](en-cours.md)) | **B13** : le **gold B13** et la politique DRVM/native ; **B10.3 bloqué** par l'encodeur ; **J4** (l'or de rôles) |
-| **N — le natif** | DRVM, `drave-n0`, distillation, usage, échelle | 🔬 N0/N1 mesurés, **N0.3b close**, **N3 couvert** (22 portes) ; **N2** : fenêtre **1 024** à **2,4759 / 2,4373** (sous 2,5), porte propre **2,7856**, production **N2.ac 3,49 / 6,03 / 8,34** ; **N4** partiel (consigne courte **24/24 vus, 0/4 tenus**) ; **N5 gelé** | **le palier 1** (corpus épinglé, run à époques égales) ; **`liste-h` dans DRVM** ; la **porte propre (0,29)** |
+| **N — le natif** | DRVM, `drave-n0`, distillation, usage, échelle | 🔬 N0/N1 mesurés, **N0.3b close**, **N3 couvert** (22 portes) ; **N2** : fenêtre **1 024** à **2,4759 / 2,4373** (sous 2,5), porte propre **2,7856**, production **N2.ac 3,49 / 6,03 / 8,34** ; **N4** partiel (consigne courte **24/24 vus, 0/4 tenus**) ; **N5 gelé** | **le palier 1** (corpus épinglé, run à époques égales) ; la **porte propre (0,29)** |
 | **R — le lecteur** | document, politique de [lecture](../theorie/glossaire/entrees/lecture.md), fenêtre, mémoire, restitution | ✅ R0.1–R0.3 mesurés ; **R0.4/R0.5 closes (négatifs)** ; **R1.2-1024** (2,6256 à 1 000 o) ; **R4.1–R4.4** (4/5 familles ≥ 90 %) ; **R0.7** : 398 langues, 0,9687 ; **W2** tagger 402 **0,9643**, H50 **0,8607** ; **W5** restitution v3 : gold S 144/144, rôles 18/18 ([fiche](../../reports/rapport-restitution-v3.md)) ; **T1–T6** produit exploitable ([bilan](../../reports/rapport-bilan-exploitable.md)) | **J4 — l'or de rôles** ; **Panini** (26 signatures) ; R2/R3 attendent N5/N4 |
 | **S — les structures** | coloration, rôles, validation, banque | ✅ **v7** : 61/61 types, 56 tests ; **19/19 verdicts `/paragraphes`** (11 acceptés, 8 exclus) ; **migration `/` faite** (324/369 à profondeur) ; **rétro-traduction** 9/9 | les **référents** ; l'alignement de la rétro-traduction |
 | **L — le bloc langue** | surface, heuristique CPU + neuronal, contrat, cascade, pragmatique | 🔬 **R0.7** : 9 niveaux, **398 langues à 0,9687**, script 1,0 ; **contrat écrit** ; quatre modes **0,9309/0,8226/0,8784**, fusion réparée **0,9954** ; **UDHR 418/438** ; **J3.2** Panini 5/21 langues, Glottolog 21/21 ; **J7.1** famille 66,1 %, sœurs 0,619 vs 0,0445 ([fiche](../../reports/rapport-retrieval-familles.md)) | la **pragmatique neuronale** ; le **refus r353** ; la **signature V14** des 21 langues |
@@ -70,8 +70,7 @@ la file « jamais en attente » est plus bas.
 
 1. **A — A6.2** : le **flux** (le joint réel du graphe : experts, hyper-connexions, frontières) ; **A5.4** :
    M0/M1, puis rig+ring. **Listes** : clos — le pas décide, le format vit par le bus.
-2. **N — le palier 1** : le **corpus épinglé**, le run à époques égales ; **`liste-h` dans DRVM** ; la **porte
-   propre (0,29)**.
+2. **N — le palier 1** : le **corpus épinglé**, le run à époques égales ; la **porte propre (0,29)**.
 3. **B — B13** : le **gold B13** et la **politique DRVM/native** ; **B10.3 bloqué** par l'encodeur ; **J4** (l'or
    de rôles).
 4. **R — J4** : l'**or de rôles** (second annotateur 0,71, adjudication) ; **Panini** si les 26 signatures arrivent ;
@@ -354,11 +353,12 @@ poids ; confondre coût d'exécution et coût de stockage.
 
 Quand une ligne est bloquée (corpus, compte, matériel), on prend la suivante — et le travail ne s'arrête pas :
 
-- **non bloqué, à faire** : **A6.2** (le flux) ; **N** (le palier 1, `liste-h` dans DRVM, la porte propre) ;
+- **non bloqué, à faire** : **A6.2** (le flux) ; **N** (le palier 1, la porte propre) ;
   **N4** (consigne courte) ; **A8.3b** (mode de lot) ; **S** (les référents, la rétro-traduction) ;
   **L** (la pragmatique, r353) ;
 - **gelé** : **N5** (50–100 M) — après le verdict de R11 sur le schéma ;
-- **bloqué, nommé** : B1.5 (corpus d'articles), A3.4 (compte Colab), A5.4 (rig/ring), B10.3 (encodeur) ;
+- **bloqué, nommé** : B1.5 (corpus d'articles), A3.4 (compte Colab), A5.4 (rig/ring), B10.3 (encodeur),
+  R4.4 (vérité humaine des scans) ;
 - **clos** : N2 (la fenêtre), B2.6 (le plan multi-tâches), B3 (le plan résiste), B4 (les opérateurs), B5/B6
   (les jeux), B7/B8 (langues et maîtres), C3.2 (familles), N0.3b (parité DRVM ↔ GGUF), B12.10 (négatif).
 

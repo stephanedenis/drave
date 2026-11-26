@@ -55,14 +55,22 @@ historique `python3 tools/drave.py …` reste disponible.
 
 ## 2 bis. Contribuer (dépôt de développement)
 
-Le clone public suffit pour le produit ; pour **contribuer**, il faut le dépôt de développement
-(sous-modules `tools/structures` et `tools/docwatch`) et trois réflexes :
+Le clone public suffit pour le produit ; pour **contribuer**, il faut le dépôt de développement :
 
-1. `bash tools/installe_hooks.sh` — installe le `pre-commit` versionné (état + journal) ;
+```bash
+git -c protocol.file.allow=always clone --recurse-submodules https://github.com/stephanedenis/drave.git
+cd drave
+bash tools/installe_hooks.sh      # le pre-commit versionné (état + journal)
+```
+
+Puis trois réflexes :
+
+1. les hooks sont installés par la commande ci-dessus ;
 2. lire `AGENTS.md`, `docs/pilotage/en-cours.md`, puis **un** document de tâche
    ([`docs/methode/resultats.md`](../methode/resultats.md) pour écrire, [`docs/methode/portes.md`](../methode/portes.md) pour vérifier) ;
 3. choisir une ligne **non bloquée** : `python3 tools/verifie_backlog.py` imprime la **frontière** ;
-   la roadmap donne l'ordre et la prochaine action.
+   la roadmap donne l'ordre et la prochaine action. **Première tâche possible aujourd'hui** :
+   **A6.2 — le flux** (partiel, non réclamée ; fiche `A6.2-moe-local.md`).
 
 Avant de conclure : `python3 tools/revue_documentation.py`, `bash tools/porte-tableaux.sh`,
 `python3 tools/taille_documents.py`, `python3 tools/verifie_en_cours.py` ; puis commit explicite

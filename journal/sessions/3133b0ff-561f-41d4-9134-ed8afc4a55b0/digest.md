@@ -6653,3 +6653,213 @@ ok
   ```
 
 - **bash** `{"command": "git add AGENTS.md docs/methode/portes.md docs/pilotage/references-non-regression.md docs/pilotage/roadmap.md docs/theorie/glossaire.md docs/theorie/parcours.md docs/pilotage/en-cours.md && git commit -m \"DOCS — VERDICT DES PORTES LISIBLE (awk '\\$1 ~ /^porte-/ && \\$2', LE RÉSUMÉ N'EST … [194 caractères tronqués]`
+
+  ```
+23 files changed, 2464 insertions(+), 34 deletions(-)
+ create mode 100644 journal/sessions/9e8d85fb-99f4-4b6a-98f5-bb4a0cb74636/digest.md
+ create mode 100644 journal/sessions/9e8d85fb-99f4-4b6a-98f5-bb4a0cb74636/rapport.md
+ create mode 100644 journal/sessions/b9797bf8-0bc2-4c99-95d5-5d407c52838b/digest.md
+ create mode 100644 journal/sessions/b9797bf8-0bc2-4c99-95d5-5d407c52838b/rapport.md
+  ```
+
+### 👤 Utilisateur
+
+Agent b9797bf8-0bc2-4c99-95d5-5d407c52838b sent a message: 
+RE-VÉRIFICATION CIBLÉE DES 5 POINTS (lecture seule ; aucun fichier modifié)
+
+**1. A6.2 prenable — CORRIGÉ.** Statut unique « partiel », sans blocage : `A6.2-moe-local.md:3` « Statut : partiel … Bloqué par : aucun » ; `backlog/index.md:86` « A6.2 | … | partiel | P0 | — » ; `en-cours.md:82` « ligne ouverte A6.2 … prochaine action le flux » ; `roadmap.md:71` « 1. A — A6.2 : le flux » (ordre du jour). Oui, A6.2 se lit comme libre. Réserve : la ligne A d'`en-cours` cite A3.4/A5.4 dans « bloquant » (autres lignes), et `dependances.md:68` garde « le blocage est la résidence mono-GPU 16 Go, relevé le 06/11 ».
+
+**2. Frontière — CORRIGÉ (frontière) ; réserve §2.** `python3 tools/verifie_backlog.py` : « fiches 37 · lignes sans fiche 1 · arêtes dures 43 · plafonds 3 » ; « frontière (3) : A6.2, N2, N4 ». Même compte que `dependances.md:48` « La frontière fait 3 items », §5 (A6.2/N2/N4) et `en-cours.md:87` « 37 fiches, 43 arêtes, 3 à la frontière ». A2.6 et N3 exclus : §5 « A2.6 et N3 sont mesurés ». MAIS §2 est périmée : A2.6 y est « partiel » (fiche/index : « mesurée ») et A6.2 « libre » avec la phrase 16 Go ; `--tables` imprime A2.6 « mesurée », A6.2 « partiel / — ».
+
+**3. Quickstart — CORRIGÉ.** `demarrage.md:72` « ## 3. Les commandes (sorties d'un clone sans sous-module) » ; note :74-78 « clone public » vs « dépôt de développement » ; :118 « Clone sans tools/structures : F1 81,88 %, attachement 88,70 % ; le dépôt de développement rend F1 79,02 %, attachement 99,58 % ». Les deux jeux sont explicites (aussi :94 pour rôle=agent).
+
+**4. Hooks — CORRIGÉ.** `bash tools/installe_hooks.sh` est à `demarrage.md:61`, § 2 bis « Contribuer (dépôt de développement) », étape 1 ; `README.md:294` y renvoie. Absent de REPRISE §1, mais le point d'entrée existe.
+
+**5. Première contribution — PARTIEL.** Le chemin est `demarrage.md:56-70` § 2 bis : hooks → lire AGENTS/en-cours/un doc → `verifie_backlog.py` → 4 vérifications + commit (≈5 lignes). Mais README n'a qu'un lien d'une ligne (:294), pas l'encadré de 6 lignes prévu ; le chemin ne donne pas la commande du dépôt de développement (sous-modules) et ne nomme aucune première tâche (« choisir une ligne non bloquée »). Ni tout à fait unique, ni exécutable de bout en bout.
+
+**Note : 8/10 « prêt à contribuer ».** 4/5 corrigés. Les 2 plus fragiles : (1) le chemin première contribution (partiel, hors README, sans clone dev ni tâche nommée) ; (2) `dependances.md` §2, table manuelle périmée qui réintroduit les contradictions A2.6/A6.2 que §5 et les fiches ont corrigées.
+
+### 👤 Utilisateur
+
+Agent 9e8d85fb-99f4-4b6a-98f5-bb4a0cb74636 sent a message: 
+Audit des 6 frictions — état du 25/11 22:10, aucun fichier écrit. (Docs modifiés en direct par une autre passe sur la règle 3 `awk` ; mes citations restent valides.)
+
+1. T0 — CORRIGÉ. `AGENTS.md` §3 : « Sauf `en-cours` (toujours lu)… » et « Par défaut : `AGENTS.md` + `en-cours` + un document de tâche » ; identique à la « Règle d'or » de `docs/methode/contexte.md`. Commit e01af2b0b.
+
+2. Détenteur / sessions — CORRIGÉ. `docs/pilotage/en-cours.md` l.9 : « Qui écrit ici : une session à la fois ; `python3 tools/sessions.py --status` avant d'écrire. Les autres rendent un diff » (+ l.16-17). `a9775987` est « (en pause) » (l.21), confirmé par son `plan.md` (« État : en pause »). Le compte « (14 terminés, 1 ouvert) » a disparu de la ligne « sessions / mandats | 240 / 15 » ; il ne subsiste que dans un rapport daté (`reports/rapport-cloture-sessions.md`). `--status` : 1fb7c4cb actif, a977 en pause.
+
+3. liste-h — PARTIEL. Fait (l.42) : « codec `liste-h` (parité 1,4·10⁻⁴ ; décodeur Rust : même PPL que numpy) ». Prochaine action (l.45) : « campagne de nuit (tools/nuit-listes.sh), puis `quant: "liste-h"` dans DRVM + parité de logits ». La contradiction littérale a disparu (Fait ne dit plus « dans DRVM »), mais `reports/rapport-drvm-listes.md` documente déjà un DRVM `quant="liste-h"` et une « Parité de logits … 1,41·10⁻⁴ », et `natif-plan.md` #5 dit « `liste-h` dans DRVM ✅ fait ». Le nouveau périmètre (modèle de la nuit ? Rust vs numpy ?) n'est pas nommé.
+
+4. R0.7 — CORRIGÉ. Table des chantiers (l.85) : « R — le lecteur | **J4** » ; R0.7 n'est plus la ligne ouverte. Roadmap l.255 : R0.7 « — (livré ; la prochaine mesure est la signature V14 multilingue) ». Ligne ouverte = **J4**. Résidu : l.31 « B13 et R0.7 attendent J4 ».
+
+5. Passe 91/3 — CORRIGÉ. en-cours l.3 « passe 94 portes, 91/3 » ; l.73 « `sessions` rouge de circonstance (heartbeat rafraîchi, rejouée verte après la passe) ». `references-non-regression.md` l.7 : « 94 portes, 91 vertes, 3 rouges — `indice` … `melange` structurelles ; `sessions` … rejouée verte après la passe ». Aucun « 91/2 ». Registre `work/portes-1125-05h00/registre.txt` : 94 lignes, 91 à 0, 3 non nulles (`indice`, `melange`, `sessions`).
+
+6. R4.4 — CORRIGÉ pour la double liste. « non bloqué, à faire » (roadmap l.357) = A6.2, N, N4, A8.3b, S, L : R4.4 absent. Il ne reste que dans « Ce qui est bloqué » (l.373, « pas de vérité humaine sur les scans réels »). Résidu de statut : `programme-r.md` l.37 « R4.4 close avec limites » vs roadmap l.306 « ouvert sur les scans réels » ; R4.4 absent de la liste « bloqué, nommé » (l.361).
+
+Note : **7,5/10** prêt à agir sans supervision. Les 2 plus fragiles : #3 (prochaine action liste-h indistinguable d'un travail déjà consigné) et #6 (R4.4 « close » vs « ouvert » selon le document).
+
+### 👤 Utilisateur
+
+Background subagent b9797bf8-0bc2-4c99-95d5-5d407c52838b finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Rédaction du verdict final, lecture seule respectée
+
+**1. A6.2 prenable — corrigé.** Statut unique « partiel », sans blocage : `A6.2-moe-local.md:3` « Statut : partiel … Bloqué par : aucun » ; `backlog/index.md:86` « partiel | P0 | — » ; `en-cours.md:82` ligne ouverte A6.2, prochaine action « le flux » ; `roadmap.md:71` « 1. A — A6.2 : le flux ». Oui, A6.2 se lit comme libre. Réserve : la ligne A d'`en-cours` cite A3.4/A5.4 dans « bloquant » (autres lignes) et `dependances.md:68` garde « le blocage est la résidence mono-GPU 16 Go, relevé le 06/11 ».
+
+**2. Frontière — corrigé (frontière) ; §2 périmée.** `verifie_backlog.py` : « fiches 37 · lignes sans fiche 1 · arêtes dures 43 · plafonds 3 » ; « frontière (3) : A6.2, N2, N4 ». Même compte que `dependances.md:48` « La frontière fait 3 items », §5 (A6.2/N2/N4) et `en-cours.md:87` « 37 fiches, 43 arêtes, 3 à la frontière ». A2.6 et N3 exclus : §5 « A2.6 et N3 sont mesurés ». Mais §2 diverge : A2.6 y est « partiel » (fiche/index : « mesurée ») et A6.2 « libre » avec la phrase 16 Go ; `--tables` imprime A2.6 « mesurée », A6.2 « partiel / — ».
+
+**3. Quickstart — corrigé.** `demarrage.md:72` « ## 3. Les commandes (sorties d'un clone sans sous-module) » ; note :74-78 « clone public » vs « dépôt de développement » ; :118 « Clone sans tools/structures : F1 81,88 %, attachement 88,70 % ; le dépôt de développement rend F1 79,02 %, attachement 99,58 % ». Les deux jeux sont explicites (aussi :94 pour `rôle=agent`).
+
+**4. Hooks — corrigé.** `bash tools/installe_hooks.sh` figure à `demarrage.md:61`, § 2 bis « Contribuer (dépôt de développement) », étape 1 ; `README.md:294` y renvoie. Absent de REPRISE §1, mais le point d'entrée existe.
+
+**5. Première contribution — partiel.** Le chemin est `demarrage.md:56-70` § 2 bis : hooks → lire AGENTS/en-cours/un doc → `verifie_backlog.py` → 4 vérifications + commit (≈5 lignes). Mais README n'a qu'un lien d'une ligne (:294), pas l'encadré de 6 lignes prévu ; le chemin ne donne pas la commande du dépôt de développement (sous-modules) et ne nomme aucune première tâche (« choisir une ligne non bloquée »). Ni tout à fait unique, ni exécutable de bout en bout.
+
+**Note : 8/10 « prêt à contribuer ».** 4/5 corrigés. Les 2 plus fragiles : **(1)** le chemin première contribution (partiel, hors README, sans clone dev ni tâche nommée) ; **(2)** `dependances.md` §2, table manuelle périmée qui réintroduit les contradictions A2.6/A6.2 que §5 et les fiches ont corrigées.
+
+### 👤 Utilisateur
+
+Background subagent 9e8d85fb-99f4-4b6a-98f5-bb4a0cb74636 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Audit terminé, 6 points vérifiés sans écrire
+
+**1. T0 — CORRIGÉ.** `AGENTS.md` §3 : « **Chargement facultatif.** Sauf `en-cours` (toujours lu)… » et « Par défaut : `AGENTS.md` + `en-cours` + un document de tâche ». Identique à la « Règle d'or » de `docs/methode/contexte.md` : « `AGENTS.md` + `docs/pilotage/en-cours.md` + **un** document de tâche ». (Corrigé au commit e01af2b0b.)
+
+**2. Détenteur / sessions — CORRIGÉ.** `docs/pilotage/en-cours.md` l.9 : « **Qui écrit ici** : **une** session à la fois ; `python3 tools/sessions.py --status` avant d'écrire. Les autres rendent un **diff** » (+ l.16-17). `a9775987` est « *(en pause)* » (l.21), confirmé par son `plan.md` (« État : en pause »). Le compte « (14 terminés, 1 ouvert) » a disparu de « sessions / mandats | **240** / **15** » ; il ne subsiste que dans un rapport daté (`reports/rapport-cloture-sessions.md`). Vérifié : `--status` donne 1fb7c4cb actif, a977 en pause.
+
+**3. `liste-h` — PARTIEL.** Fait (l.42) : « codec `liste-h` (parité **1,4·10⁻⁴** ; décodeur **Rust** : même PPL que numpy) ». Prochaine action (l.45) : « **campagne de nuit** (`tools/nuit-listes.sh`), puis `quant: "liste-h"` dans DRVM + parité de logits ». La contradiction littérale a disparu (Fait ne dit plus « dans DRVM »), mais `reports/rapport-drvm-listes.md` documente déjà un DRVM `quant="liste-h"` et une « Parité de logits … 1,41·10⁻⁴ », et `natif-plan.md` #5 dit « `liste-h` dans DRVM ✅ fait ». Le nouveau périmètre (modèle de la nuit ? Rust vs numpy ?) n'est pas nommé.
+
+**4. R0.7 — CORRIGÉ.** Table des chantiers (l.85) : « R — le lecteur | **J4** » ; R0.7 n'est plus la ligne ouverte. `roadmap.md` l.255 : R0.7 « — (livré ; la prochaine mesure est la **signature V14 multilingue**) ». Ligne ouverte = **J4**. Résidu : l.31 « B13 et R0.7 attendent J4 ».
+
+**5. Passe 91/3 — CORRIGÉ.** en-cours l.3 « passe 94 portes, **91/3** » ; l.73 : `sessions` « **rouge de circonstance** (heartbeat rafraîchi, **rejouée verte après la passe**) ». `references-non-regression.md` l.7 : « **94 portes, 91 vertes, 3 rouges** — `indice` … `melange` structurelles ; `sessions` … rejouée verte après la passe ». Aucun « 91/2 ». Registre `work/portes-1125-05h00/registre.txt` : 94 lignes, 91 à 0, 3 non nulles (`indice`, `melange`, `sessions`).
+
+**6. R4.4 — CORRIGÉ pour la double liste.** « non bloqué, à faire » (roadmap l.357) = A6.2, N, N4, A8.3b, S, L : R4.4 absent. Il ne reste que dans « Ce qui est bloqué » (l.373 : « pas de **vérité humaine** sur les scans réels »). Résidu de statut : `programme-r.md` l.37 « **R4.4 close avec limites** » vs roadmap l.306 « **ouvert sur les scans réels** » ; R4.4 absent de la liste « bloqué, nommé » (l.361).
+
+**Note : 7,5/10** « prêt à agir sans supervision ». Les 2 plus fragiles : **#3** (prochaine action `liste-h` indistinguable d'un travail déjà consigné) et **#6** (R4.4 « close » vs « ouvert » selon le document).
+
+*Réserve : docs édités en direct pendant l'audit (passe concurrente sur `awk` règle 3, 22:07) ; constat figé à 22:10. Aucune écriture de ma part.*
+
+### 🤖 Assistant
+
+⏵ Les deux re-tests donnent 8/10 et 7,5/10 ; je corrige les 4 résidus nommés
+
+- **bash** `{"command": "sed -n '58,72p' docs/pilotage/backlog/dependances.md; echo \"=== programme-r R4.4 ===\"; sed -n '33,40p' docs/pilotage/programme-r.md; echo \"=== programme-r head ===\"; sed -n '1,12p' docs/pilotage/programme-r.md; echo \"=== liste-h reports ===\"; grep -n \"quant\\|Parité de logits\" r … [223 caractères tronqués]`
+
+  ```
+### A — le moteur
+
+| item | état | dépend de (dure) | plafond / contrainte | débloque | fiche |
+|---|---|---|---|---|---|
+| **A2.6** | partiel | A2 (acquis) | — | — | [A2.6-ordonnanceur.md](A2.6-ordonnanceur.md) |
+| **A3.2** | mesurée | A3 (acquis) | — | A3.3 | [A3.2-granularite.md](A3.2-granularite.md) |
+| **A3.3** | mesurée | A3.2 (dure) | — | — | [A3.3-seuil.md](A3.3-seuil.md) |
+| **A3.4** | bloquée | A3 (acquis) | bloqué : le compte et le runtime Colab | — | [A3.4-colab.md](A3.4-colab.md) |
+| **A5.4** | bloquée | A5 (acquis) | bloqué : la carte Stratix V | — | [A5.4-fpga.md](A5.4-fpga.md) |
+| **A6.2** | libre | A6 (acquis) | **pas** « aucun MoE local » : le MoE existe (Qwen3-30B-A3B Q4, 18 Go) ; le blocage est la **résidence mono-GPU 16 Go**, relevé le 06/11 | — | [A6.2-moe-local.md](A6.2-moe-local.md) |
+| **A8.0** | mesurée | A8 (acquis) | — | A8.3 | [A8.0-portes-ppl.md](A8.0-portes-ppl.md) |
+| **A8.3** | mesurée | A8.0 (dure) | — | — | [A8.3-defaut.md](A8.3-defaut.md) |
+
+### B — l'intelligence
+=== programme-r R4.4 ===
+| **R0 — le lecteur v0** | un système peut-il lire un document, choisir un passage, citer sa source et refuser ? | ✅ **close** : R0.1–R0.3, R0.6 mesurés ; R0.4/
+… [2865 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Corrections finales des re-tests : `dependances` §2, R4.4, clôture `liste-h`, chemin de contribution
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\n# 1. dependances §2\np=Path('docs/pilotage/backlog/dependances.md'); t=p.read_text()\nsubs=[\n(\"| **A2.6** | partiel | A2 (acquis) | — | — | [A2.6-ordonnanceur.md](A2.6-ordonnanceur.md) |\",\n \"| **A2.6** | mesurée | A2 (acquis) | — | — | [ … [4486 caractères tronqués]`
+
+  ```
+ok
+docs/pilotage/en-cours.md:42:- **Fait** : Huffman **×2,10** (invariant par permutation) ; préfixe **−38/−45 %** ; **`liste-h` dans DRVM** (codec, décodeur **Rust** ; parité **1,4·10⁻⁴**) ; non-FFN quantifié **3,61 Mo** ; sortie **0,952**/**0,971** ; **alerte** : 73 M ne reproduit pas son PPL — [fiches](../../reports/rapport-listes-huffman.md), [moteur](../../reports/rapport-drvm-listes.md), [alerte](../../reports/rapport-alerte-ppl-73m.md).
+docs/pilotage/en-cours.md:84:| **N — le natif** | **N2, N4** | aucun (N5 gelé par choix) | **le palier 1** (corpus épinglé) ; **`liste-h` dans DRVM** ; la porte propre (0,29) |
+  ```
+
+- **bash** `{"command": "grep -rn \"liste-h\" docs/pilotage/roadmap.md docs/pilotage/en-cours.md | head -10", "description": "Find remaining liste-h next-action claims"}`
+
+  ```
+docs/pilotage/roadmap.md:36:| **liste-h** | le format d'un **tenseur** rangé en listes d'adresses (hubs + queue Huffman) et valeurs quantifiées ([la spécification](../implantation/format-liste-h.md)) |
+docs/pilotage/en-cours.md:42:- **Fait** : Huffman **×2,10** (invariant par permutation) ; préfixe **−38/−45 %** ; **`liste-h` dans DRVM** (codec, décodeur **Rust** ; parité **1,4·10⁻⁴**) ; non-FFN quantifié **3,61 Mo** ; sortie **0,952**/**0,971** ; **alerte** : 73 M ne reproduit pas son PPL — [fiches](../../reports/rapport-listes-huffman.md), [moteur](../../reports/rapport-drvm-listes.md), [alerte](../../reports/rapport-alerte-ppl-73m.md).
+docs/pilotage/en-cours.md:59:- **A5/A6** : ternaire **plancher** ; hubs, **aucun groupe partagé**. **Listes** : **`liste-h`** (×4,81) ; préfixe **−42/−39/−36 %** ; **bascule ~5,5e-4** (à 1e-3 **−1,25/−1,91**) ; longueur **+0,32/+0,21/+0,12** (2,8/11/34 M) ; GPU ×1,3, bus ÷2,7 — [natif](../../reports/rapport-natif-listes-12m.md), [moteur](../../reports/rapport-drvm-listes.md).
+docs/pilotage/en-cours.md:84:| **N — le natif** | **N2, N4** | aucun (N5 gelé par choix) | **le palier 1** (corpus épinglé) ; **`liste-h` dans DRVM** ; la porte propre (0,29)
+… [2 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); t=p.read_text()\nold=\"| **N — le natif** | **N2, N4** | aucun (N5 gelé par choix) | **le palier 1** (corpus épinglé) ; **`liste-h` dans DRVM** ; la porte propre (0,29) |\"\nnew=\"| **N — le natif** | **N2 … [296 caractères tronqués]`
+
+  ```
+ok
+## 2 bis. Contribuer (dépôt de développement)
+
+Le clone public suffit pour le produit ; pour **contribuer**, il faut le dépôt de développement :
+
+```bash
+git clone --recurse-submodules git@github.com:stephanedenis/drave.git
+cd drave
+bash tools/installe_hooks.sh      # le pre-commit versionné (état + journal)
+```
+
+Puis trois réflexes :
+
+1. les hooks sont installés par la commande ci-dessus ;
+2. lire `AGENTS.md`, `docs/pilotage/en-cours.md`, puis **un** document de tâche
+   ([`docs/methode/resultats.md`](../methode/resultats.md) pour écrire, [`docs/methode/portes.md`](../methode/portes.md) pour vérifier) ;
+3. choisir une ligne **non bloquée** : `python3 tools/verifie_backlog.py` imprime la **frontière** ;
+   la roadmap donne l'ordre et la prochaine action. **Première tâche possible aujourd'hui** :
+   **A6.2 — le flux** (partiel, non réclamée ; fiche `A6.2-moe-local.md`).
+
+Avant de conclure : `python3 tools/revue_documentation.py`, `bash tools/porte-tableaux.sh`,
+`python3 tools/taille_documents.py`, `python3 tools/verifie_en_cours.py` ; puis commit explicite
+(`git add` fichier par fichier). Le parcours complet est dans [`REPRISE.md`](../../REPRISE.md) et
+[`docs/methode/continuite.m
+… [607 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/produit/demarrage.md'); t=p.read_text()\nold=\"git clone --recurse-submodules git@github.com:stephanedenis/drave.git\"\nnew=\"git -c protocol.file.allow=always clone --recurse-submodules https://github.com/stephanedenis/drave.git … [307 caractères tronqués]`
+
+  ```
+ok
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  frontière (3) : A6.2, N2, N4
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe finale des vérificateurs puis commit des résidus des deux re-tests
+
+- **bash** `{"command": "python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | tail -2; python3 tools/verifie_en_cours.py 2>&1 | tail -2; python3 tools/verifie_journal.py 2>&1 | tail -2; python3 tools/glossaire_cartes.py --verifier 2>&1 | tail -2", "description": "Run all … [54 caractères tronqués]`
+
+  ```
+revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  en-cours · 1554 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  journal · 57 jour(s) · 259 session(s) · 3208 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ✅ 336 entrées · fiches, index et manifeste à jour
+  ```
+
+- **bash** `{"command": "bash tools/porte-tableaux.sh 2>&1 | tail -3; python3 tools/verifier_schemas.py 2>&1 | tail -2; git status --short | grep -E \"^ M|^\\?\\?\" | grep -v drave-core | head -20", "description": "Run tables, schemas and show status", "timeoutMs": 120000}`
+
+  ```
+✅ 2027 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 5420 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code)
+  ✅ la page vivante date du dernier commit (2026-11-25)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+ M docs/pilotage/backlog/dependances.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/programme-r.md
+ M docs/pilotage/roadmap.md
+ M docs/produit/demarrage.md
+  ```
+
+- **bash** `{"command": "git add docs/pilotage/backlog/dependances.md docs/pilotage/en-cours.md docs/pilotage/programme-r.md docs/pilotage/roadmap.md docs/produit/demarrage.md && git commit -m \"DOCS — RE-TESTS 8/10 ET 7,5/10 : DÉPENDANCES §2 ALIGNÉES (A2.6 MESURÉE, A6.2 PARTIEL), R4.4 OUVERTE SUR LES SCANS RÉE … [177 caractères tronqués]`

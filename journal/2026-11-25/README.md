@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**23 commits** · **10 session(s)** · **7 thème(s)**
+**24 commits** · **10 session(s)** · **8 thème(s)**
 
 ## Thèmes du jour
 
@@ -18,6 +18,7 @@
 | mesures | 4 | [mesures.md](mesures.md) |
 | modele | 4 | [modele.md](modele.md) |
 | moteur | 4 | [moteur.md](moteur.md) |
+| portes | 1 | [portes.md](portes.md) |
 
 ## Sessions DSH
 
@@ -25,7 +26,7 @@
 |---|---|---|---|---|
 | `18df3d65-841b-40d9-94c4-756334f516a9` | — | 2026-11-25 15:57 | 0.0 h | [rapport](../sessions/18df3d65-841b-40d9-94c4-756334f516a9/rapport.md) · [digest](../sessions/18df3d65-841b-40d9-94c4-756334f516a9/digest.md) |
 | `21961e36-5f63-404d-ad2b-b3a08f3fa7c1` | Tu es un DÉVELOPPEUR QUI | 2026-11-25 21:43 | 0.2 h | [rapport](../sessions/21961e36-5f63-404d-ad2b-b3a08f3fa7c1/rapport.md) · [digest](../sessions/21961e36-5f63-404d-ad2b-b3a08f3fa7c1/digest.md) |
-| `3133b0ff-561f-41d4-9134-ed8afc4a55b0` | Clarifier le dossier docs pour efficacité | 2026-11-25 13:01 | 9.1 h | [rapport](../sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/rapport.md) · [digest](../sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/digest.md) |
+| `3133b0ff-561f-41d4-9134-ed8afc4a55b0` | Clarifier le dossier docs pour efficacité | 2026-11-25 13:01 | 9.2 h | [rapport](../sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/rapport.md) · [digest](../sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/digest.md) |
 | `3ed98d2f-d84a-4fd4-a28b-cba95482c1c9` | Tu es un NOUVEL UTILISATEUR | 2026-11-25 15:56 | 0.3 h | [rapport](../sessions/3ed98d2f-d84a-4fd4-a28b-cba95482c1c9/rapport.md) · [digest](../sessions/3ed98d2f-d84a-4fd4-a28b-cba95482c1c9/digest.md) |
 | `9e8d85fb-99f4-4b6a-98f5-bb4a0cb74636` | Tu es un NOUVEL AGENT | 2026-11-25 22:04 | 0.1 h | [rapport](../sessions/9e8d85fb-99f4-4b6a-98f5-bb4a0cb74636/rapport.md) · [digest](../sessions/9e8d85fb-99f4-4b6a-98f5-bb4a0cb74636/digest.md) |
 | `b9797bf8-0bc2-4c99-95d5-5d407c52838b` | Tu es un DÉVELOPPEUR qui | 2026-11-25 22:04 | 0.1 h | [rapport](../sessions/b9797bf8-0bc2-4c99-95d5-5d407c52838b/rapport.md) · [digest](../sessions/b9797bf8-0bc2-4c99-95d5-5d407c52838b/digest.md) |
@@ -61,6 +62,7 @@
 | 16:07 | `6754fe20b` | DOCS — UN NOUVEAU LECTEUR COMPREND LES CHANTIERS : LÉGENDE DES IDENTIFIANTS (A6.2, B13, J4, PALIER 1, LISTE-H, DSH, PORTE, FRONTIÈRE) DANS LA ROADMAP, PROFIL 6 « NOUVEAU LECTEUR », ENTRÉE « CHANTIER » (336 FICHES), SCHÉMA v2 DANS LE README ; T0 3 999/4 000 |
 | 21:36 | `7e705d64f` | DOCS — RE-CONTRÔLE À FROID 8/10 : PALIER 1 « BUTTE » (PPL DE SUIVI, CRITÈRE = BANC), B13 SOUS-PROJET « CHAÎNE SÉMANTIQUE », J4 EN F1 ; T0 3 999/4 000 |
 | 22:01 | `e01af2b0b` | DOCS — EMBARQUEMENT HUMAIN ET AGENT : A6.2 PRENABLE (FRONTIÈRE A6.2, N2, N4), A2.6/N3 MESURÉS, T0 SANS « EN-COURS FACULTATIF », DÉTENTEUR DE L'ÉTAT, HOOKS ET PREMIÈRE CONTRIBUTION, QUICKSTART LABELLISÉ, 10 FAMILLES DE GLOSSAIRE |
+| 22:08 | `bb9e36dbd` | DOCS — VERDICT DES PORTES LISIBLE (awk '$1 ~ /^porte-/ && $2', LE RÉSUMÉ N'EST PLUS UNE FAUSSE PORTE), GANTT N2 À 80 %, COMPTEURS DE FAMILLES ET DE DOCUMENTS SANS CHIFFRE PÉRIMÉ |
 
 ## Le récit de la journée (écrit à la main)
 

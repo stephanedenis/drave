@@ -934,3 +934,62 @@ index 96b5878ec..ad0f94dd5 100644
 … [563 caractères tronqués]
   ```
 
+- **bash** `{"command": "sed -n '5706,5790p' journal/sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/digest.md", "description": "Read parent verification of corrections"}`
+
+  ```
+⏵ Vérification des corrections F1–F5 et de la frontière recalculée
+
+- **bash** `{"command": "python3 tools/verifie_backlog.py 2>&1 | tail -4; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | tail -2; python3 tools/verifie_en_cours.py 2>&1 | tail -2", "description": "Verify backlog, review, budgets, state", "timeoutMs": 180000}`
+
+  ```
+profondeur 5 : R01 → R02 → R03 → R31 → R32 → R51
+  frontière (3) : A6.2, N2, N4
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  en-cours · 1599 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "bash tools/porte-tableaux.sh 2>&1 | tail -3; python3 tools/verifier_schemas.py 2>&1 | tail -2", "description": "Verify tables and schemas", "timeoutMs": 120000}`
+
+  ```
+✅ 2027 fichier(s) : chaque tableau a le
+… [3300 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"contribu\\|hook\\|6 lignes\\|six lignes\" docs/theorie/parcours.md README.md REPRISE.md | head -20", "description": "Final check for contribution path elsewhere"}`
+
+  ```
+README.md:294:2. [`AGENTS.md`](AGENTS.md) — les règles non négociables ; **contribuer** : [`docs/produit/demarrage.md`](docs/produit/demarrage.md) § 2 bis ;
+  ```
+
+### 🤖 Assistant
+
+⏵ Envoi du verdict des 5 points au parent
+
+- **send_message** `{"agent_id": "3133b0ff-561f-41d4-9134-ed8afc4a55b0", "message": "RE-VÉRIFICATION CIBLÉE DES 5 POINTS (lecture seule ; aucun fichier modifié)\n\n**1. A6.2 prenable — CORRIGÉ.** Statut unique « partiel », sans blocage : `A6.2-moe-local.md:3` « Statut : partiel … Bloqué par : aucun » ; `backlog/index.m … [2307 caractères tronqués]`
+
+  ```
+message delivered to agent 3133b0ff-561f-41d4-9134-ed8afc4a55b0
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction du verdict final, lecture seule respectée
+
+**1. A6.2 prenable — corrigé.** Statut unique « partiel », sans blocage : `A6.2-moe-local.md:3` « Statut : partiel … Bloqué par : aucun » ; `backlog/index.md:86` « partiel | P0 | — » ; `en-cours.md:82` ligne ouverte A6.2, prochaine action « le flux » ; `roadmap.md:71` « 1. A — A6.2 : le flux ». Oui, A6.2 se lit comme libre. Réserve : la ligne A d'`en-cours` cite A3.4/A5.4 dans « bloquant » (autres lignes) et `dependances.md:68` garde « le blocage est la résidence mono-GPU 16 Go, relevé le 06/11 ».
+
+**2. Frontière — corrigé (frontière) ; §2 périmée.** `verifie_backlog.py` : « fiches 37 · lignes sans fiche 1 · arêtes dures 43 · plafonds 3 » ; « frontière (3) : A6.2, N2, N4 ». Même compte que `dependances.md:48` « La frontière fait 3 items », §5 (A6.2/N2/N4) et `en-cours.md:87` « 37 fiches, 43 arêtes, 3 à la frontière ». A2.6 et N3 exclus : §5 « A2.6 et N3 sont mesurés ». Mais §2 diverge : A2.6 y est « partiel » (fiche/index : « mesurée ») et A6.2 « libre » avec la phrase 16 Go ; `--tables` imprime A2.6 « mesurée », A6.2 « partiel / — ».
+
+**3. Quickstart — corrigé.** `demarrage.md:72` « ## 3. Les commandes (sorties d'un clone sans sous-module) » ; note :74-78 « clone public » vs « dépôt de développement » ; :118 « Clone sans tools/structures : F1 81,88 %, attachement 88,70 % ; le dépôt de développement rend F1 79,02 %, attachement 99,58 % ». Les deux jeux sont explicites (aussi :94 pour `rôle=agent`).
+
+**4. Hooks — corrigé.** `bash tools/installe_hooks.sh` figure à `demarrage.md:61`, § 2 bis « Contribuer (dépôt de développement) », étape 1 ; `README.md:294` y renvoie. Absent de REPRISE §1, mais le point d'entrée existe.
+
+**5. Première contribution — partiel.** Le chemin est `demarrage.md:56-70` § 2 bis : hooks → lire AGENTS/en-cours/un doc → `verifie_backlog.py` → 4 vérifications + commit (≈5 lignes). Mais README n'a qu'un lien d'une ligne (:294), pas l'encadré de 6 lignes prévu ; le chemin ne donne pas la commande du dépôt de développement (sous-modules) et ne nomme aucune première tâche (« choisir une ligne non bloquée »). Ni tout à fait unique, ni exécutable de bout en bout.
+
+**Note : 8/10 « prêt à contribuer ».** 4/5 corrigés. Les 2 plus fragiles : **(1)** le chemin première contribution (partiel, hors README, sans clone dev ni tâche nommée) ; **(2)** `dependances.md` §2, table manuelle périmée qui réintroduit les contradictions A2.6/A6.2 que §5 et les fiches ont corrigées.
+

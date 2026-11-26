@@ -765,3 +765,45 @@ porte-sessions 1 0
 porte-sessions 1 0
   ```
 
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"Chargement facultatif\\|Par défaut\" AGENTS.md; grep -n \"Règle d'or\\|AGENTS.md.*en-cours\" docs/methode/contexte.md | head -3; echo \"=== en-cours key lines ===\"; sed -n '9,10p;21p;42p;45p;72,73p;80,85p' docs/pilotage/en … [65 caractères tronqués]`
+
+  ```
+92:> **Chargement facultatif.** Sauf `en-cours` (toujours lu), les documents de cette table, `roadmap`, `reports/` et
+95:> **Le contexte est un budget.** Par défaut : `AGENTS.md` + `en-cours` + **un** document de tâche
+7:> **Règle d'or.** `AGENTS.md` + `docs/pilotage/en-cours.md` + **un** document de tâche. Tout le reste est
+14:| **T0 — toujours** | les règles, l'[état](../theorie/glossaire/entrees/etat.md), **un** document de tâche | **≤ 4 000 mots** | `AGENTS.md` · `docs/pilotage/en-cours.md` · `docs/methode/<tâche>.md` |
+36:- **Début** : `AGENTS.md` + `en-cours` (« Sessions en cours » + « Les chantiers et leurs bloquants » +
+=== en-cours key lines ===
+> **Qui écrit ici** : **une** session à la fois ; `python3 tools/sessions.py --status` avant d'écrire. Les autres
+> rendent un **diff** (voir [continuité](../methode/continuite.md)).
+### Session `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Coût, les deux usages de DeepSeek *(en pause)*
+- **Fait** : Huffman **×2,10** (invariant par permutation) ; préfixe **−38/−45 %** ; **codec `liste-h`** (parité **1,4·10⁻⁴** ; décodeur **Rust** : même PPL que numpy) ; non-FFN quantifié **3,61 Mo** ; sortie **0,952**/**0,971** ; **alerte** : 73 M ne re
+… [1311 caractères tronqués]
+  ```
+
+- **send_message** `{"agent_id": "3133b0ff-561f-41d4-9134-ed8afc4a55b0", "message": "Audit des 6 frictions — état du 25/11 22:10, aucun fichier écrit. (Docs modifiés en direct par une autre passe sur la règle 3 `awk` ; mes citations restent valides.)\n\n1. T0 — CORRIGÉ. `AGENTS.md` §3 : « Sauf `en-cours` (toujours lu)… … [2559 caractères tronqués]`
+
+  ```
+message delivered to agent 3133b0ff-561f-41d4-9134-ed8afc4a55b0
+  ```
+
+### 🤖 Assistant
+
+⏵ Audit terminé, 6 points vérifiés sans écrire
+
+**1. T0 — CORRIGÉ.** `AGENTS.md` §3 : « **Chargement facultatif.** Sauf `en-cours` (toujours lu)… » et « Par défaut : `AGENTS.md` + `en-cours` + un document de tâche ». Identique à la « Règle d'or » de `docs/methode/contexte.md` : « `AGENTS.md` + `docs/pilotage/en-cours.md` + **un** document de tâche ». (Corrigé au commit e01af2b0b.)
+
+**2. Détenteur / sessions — CORRIGÉ.** `docs/pilotage/en-cours.md` l.9 : « **Qui écrit ici** : **une** session à la fois ; `python3 tools/sessions.py --status` avant d'écrire. Les autres rendent un **diff** » (+ l.16-17). `a9775987` est « *(en pause)* » (l.21), confirmé par son `plan.md` (« État : en pause »). Le compte « (14 terminés, 1 ouvert) » a disparu de « sessions / mandats | **240** / **15** » ; il ne subsiste que dans un rapport daté (`reports/rapport-cloture-sessions.md`). Vérifié : `--status` donne 1fb7c4cb actif, a977 en pause.
+
+**3. `liste-h` — PARTIEL.** Fait (l.42) : « codec `liste-h` (parité **1,4·10⁻⁴** ; décodeur **Rust** : même PPL que numpy) ». Prochaine action (l.45) : « **campagne de nuit** (`tools/nuit-listes.sh`), puis `quant: "liste-h"` dans DRVM + parité de logits ». La contradiction littérale a disparu (Fait ne dit plus « dans DRVM »), mais `reports/rapport-drvm-listes.md` documente déjà un DRVM `quant="liste-h"` et une « Parité de logits … 1,41·10⁻⁴ », et `natif-plan.md` #5 dit « `liste-h` dans DRVM ✅ fait ». Le nouveau périmètre (modèle de la nuit ? Rust vs numpy ?) n'est pas nommé.
+
+**4. R0.7 — CORRIGÉ.** Table des chantiers (l.85) : « R — le lecteur | **J4** » ; R0.7 n'est plus la ligne ouverte. `roadmap.md` l.255 : R0.7 « — (livré ; la prochaine mesure est la **signature V14 multilingue**) ». Ligne ouverte = **J4**. Résidu : l.31 « B13 et R0.7 attendent J4 ».
+
+**5. Passe 91/3 — CORRIGÉ.** en-cours l.3 « passe 94 portes, **91/3** » ; l.73 : `sessions` « **rouge de circonstance** (heartbeat rafraîchi, **rejouée verte après la passe**) ». `references-non-regression.md` l.7 : « **94 portes, 91 vertes, 3 rouges** — `indice` … `melange` structurelles ; `sessions` … rejouée verte après la passe ». Aucun « 91/2 ». Registre `work/portes-1125-05h00/registre.txt` : 94 lignes, 91 à 0, 3 non nulles (`indice`, `melange`, `sessions`).
+
+**6. R4.4 — CORRIGÉ pour la double liste.** « non bloqué, à faire » (roadmap l.357) = A6.2, N, N4, A8.3b, S, L : R4.4 absent. Il ne reste que dans « Ce qui est bloqué » (l.373 : « pas de **vérité humaine** sur les scans réels »). Résidu de statut : `programme-r.md` l.37 « **R4.4 close avec limites** » vs roadmap l.306 « **ouvert sur les scans réels** » ; R4.4 absent de la liste « bloqué, nommé » (l.361).
+
+**Note : 7,5/10** « prêt à agir sans supervision ». Les 2 plus fragiles : **#3** (prochaine action `liste-h` indistinguable d'un travail déjà consigné) et **#6** (R4.4 « close » vs « ouvert » selon le document).
+
+*Réserve : docs édités en direct pendant l'audit (passe concurrente sur `awk` règle 3, 22:07) ; constat figé à 22:10. Aucune écriture de ma part.*
+

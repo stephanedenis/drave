@@ -7,14 +7,14 @@
 | Identifiant | `3133b0ff-561f-41d4-9134-ed8afc4a55b0` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-25 13:01 |
-| Durée | 9.1 h |
+| Durée | 9.2 h |
 | Tours | 4 |
-| Messages | 297 |
-| Appels d'outils | 332 |
+| Messages | 308 |
+| Appels d'outils | 340 |
 | Fichiers touchés | 2 |
-| Commandes | 285 |
+| Commandes | 293 |
 | Sous-agents | 6 |
-| Commits | 7 |
+| Commits | 8 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -170,7 +170,7 @@ Un lecteur sans connaissance préalable a repris les 8 frictions du premier test
 
 ### Tour 4 — continue d'améliorer la documentation. prends le temps qu'il faut pour que ce soit parfait. Oui, continue tant que c'est … [164 caractères tronqués]
 
-*101 appels d'outils.* Actions notables :
+*109 appels d'outils.* Actions notables :
 
 - create_goal
 - sous-agent — Test collaborateur humain
@@ -186,11 +186,11 @@ Un lecteur sans connaissance préalable a repris les 8 frictions du premier test
 - bash — Word counts of B10/B11/B13 rows
 - bash — Fix B10/B11/B13 in subject map
 - bash — Check internal references in contexte
-- … et 73 autres
+- … et 81 autres
 
 **Synthèse produite :**
 
-⏵ Le hook exige une ligne d'état : j'ajoute la commande de verdict à la ligne « dernière passe »
+⏵ Passe finale des vérificateurs puis commit des résidus des deux re-tests
 
 ## 3. Travail accompli
 
@@ -252,7 +252,7 @@ Un lecteur sans connaissance préalable a repris les 8 frictions du premier test
 - **T1** Compare gate list to last pass register
 - **T1** Count actual gate verdicts in register
 - **T1** Look for a register-to-markdown generator
-- … et 245 autres
+- … et 253 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -403,4 +403,5 @@ Un lecteur sans connaissance préalable a repris les 8 frictions du premier test
 - DOCS — EMBARQUEMENT HUMAIN ET AGENT : A6.2 PRENABLE (FRONTIÈRE A6.2, N2, N4), A2.6/N3 MESURÉS, T0 SANS « EN-COURS FACULTATIF », DÉTENTEUR DE L'ÉTAT, HOOKS ET PR
 - DOCS — VERDICT DES PORTES LISIBLE (awk '\$1 ~ /^porte-/ && \$2', LE RÉSUMÉ N'EST PLUS UNE FAUSSE PORTE), GANTT N2 À 80 %, COMPTEURS DE FAMILLES ET DE DOCUMENTS 
 - DOCS — VERDICT DES PORTES LISIBLE (awk '\$1 ~ /^porte-/ && \$2', LE RÉSUMÉ N'EST PLUS UNE FAUSSE PORTE), GANTT N2 À 80 %, COMPTEURS DE FAMILLES ET DE DOCUMENTS 
+- DOCS — RE-TESTS 8/10 ET 7,5/10 : DÉPENDANCES §2 ALIGNÉES (A2.6 MESURÉE, A6.2 PARTIEL), R4.4 OUVERTE SUR LES SCANS RÉELS, LISTES EN CLÔTURE (LISTE-H FAIT), PREMI
 
