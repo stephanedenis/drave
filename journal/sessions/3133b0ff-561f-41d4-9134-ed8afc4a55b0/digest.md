@@ -7213,3 +7213,55 @@ M docs/pilotage/en-cours.md
   ```
 
 - **bash** `{"command": "git add docs/pilotage/en-cours.md docs/pilotage/roadmap.md && git commit -m \"DOCS — R4.4 ALIGNÉE DANS EN-COURS ET LA FILE BLOQUÉE, GANTT N4 LIBRE (N2 = PLAFOND), PUBLICATION SIGNALÉE (s/v7 EN AVANCE DE 135 COMMITS)\" 2>&1 | tail -5; echo \"=== log ===\"; git log -3 --oneline | cut -c1- … [94 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 8d7934a12] DOCS — R4.4 ALIGNÉE DANS EN-COURS ET LA FILE BLOQUÉE, GANTT N4 LIBRE (N2 = PLAFOND), PUBLICATION SIGNALÉE (s/v7 EN AVANCE DE 135 COMMITS)
+ 11 files changed, 408 insertions(+), 22 deletions(-)
+=== log ===
+8d7934a12 DOCS — R4.4 ALIGNÉE DANS EN-COURS ET LA FILE BLOQUÉE, GANTT N4 LIBRE (N2 = PLAFOND), PUBLICATION SIG
+74b00982a DOCS — N2 « CAMPAGNE MESURÉE, PORTE PROPRE OUVERTE », LISTES « ACTIF ; EN CLÔTURE », R4.4 ALIGNÉE (M
+de7b8b11c DOCS — RE-TESTS 8/10 ET 7,5/10 : DÉPENDANCES §2 ALIGNÉES (A2.6 MESURÉE, A6.2 PARTIEL), R4.4 OUVERTE
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle post-commit et bilan de la passe « embarquement »
+
+- **bash** `{"command": "python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | tail -2; python3 tools/verifie_en_cours.py 2>&1 | tail -2; python3 tools/verifie_journal.py 2>&1 | tail -2; python3 tools/glossaire_cartes.py --verifier 2>&1 | tail -2", "description": "Post-co … [37 caractères tronqués]`
+
+  ```
+revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  en-cours · 1587 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  journal · 57 jour(s) · 261 session(s) · 3223 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ✅ 336 entrées · fiches, index et manifeste à jour
+  ```
+
+- **bash** `{"command": "python3 tools/verifie_backlog.py 2>&1 | tail -2; bash tools/porte-tableaux.sh 2>&1 | tail -2; python3 tools/verifier_schemas.py 2>&1 | tail -2; bash tools/porte-etat.sh 2>&1 | tail -2; echo \"=== git ===\"; git status --short | head -6; git status -sb | head -1", "description": "Post-co … [44 caractères tronqués]`
+
+  ```
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ✅ 5420 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code)
+  ✅ la page vivante date du dernier commit (2026-11-25)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  ✅ autotest : 6 cas, dont 3 refus attendus et 3 passes
+✅ porte état verte : aucun fait commité après le dernier état
+=== git ===
+ M drave-core/gpu/drave_gpu.cu
+ M drave-core/gpu/drave_gpu.ptx
+ M drave-core/src/gpu.rs
+ M drave-core/src/main.rs
+## s/v7...origin/s/v7 [ahead 136]
+  ```
+
+### 🤖 Assistant
+
+⏵ Dernier détail : la note de publication ne doit pas compter les commits (136 et ça bouge)
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); t=p.read_text()\nold=\"**Publication** : `s/v7` est **en avance de 135 commits** sur `origin/s/v7` ; le clone public ne porte pas les docs du 25/11 — **pousser** (décision humaine).\"\nnew=\"**Publication* … [523 caractères tronqués]`

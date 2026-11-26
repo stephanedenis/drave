@@ -7,14 +7,14 @@
 | Identifiant | `3133b0ff-561f-41d4-9134-ed8afc4a55b0` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-25 13:01 |
-| Durée | 9.3 h |
+| Durée | 9.4 h |
 | Tours | 4 |
-| Messages | 329 |
-| Appels d'outils | 360 |
+| Messages | 331 |
+| Appels d'outils | 363 |
 | Fichiers touchés | 2 |
-| Commandes | 308 |
+| Commandes | 311 |
 | Sous-agents | 8 |
-| Commits | 10 |
+| Commits | 11 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -170,7 +170,7 @@ Un lecteur sans connaissance préalable a repris les 8 frictions du premier test
 
 ### Tour 4 — continue d'améliorer la documentation. prends le temps qu'il faut pour que ce soit parfait. Oui, continue tant que c'est … [164 caractères tronqués]
 
-*129 appels d'outils.* Actions notables :
+*132 appels d'outils.* Actions notables :
 
 - create_goal
 - sous-agent — Test collaborateur humain
@@ -186,11 +186,11 @@ Un lecteur sans connaissance préalable a repris les 8 frictions du premier test
 - bash — Word counts of B10/B11/B13 rows
 - bash — Fix B10/B11/B13 in subject map
 - bash — Check internal references in contexte
-- … et 96 autres
+- … et 99 autres
 
 **Synthèse produite :**
 
-⏵ Commit final des cohérences R4.4 / N4 / publication signalée
+⏵ Dernier détail : la note de publication ne doit pas compter les commits (136 et ça bouge)
 
 ## 3. Travail accompli
 
@@ -254,7 +254,7 @@ Un lecteur sans connaissance préalable a repris les 8 frictions du premier test
 - **T1** Compare gate list to last pass register
 - **T1** Count actual gate verdicts in register
 - **T1** Look for a register-to-markdown generator
-- … et 268 autres
+- … et 271 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -408,4 +408,5 @@ Un lecteur sans connaissance préalable a repris les 8 frictions du premier test
 - DOCS — RE-TESTS 8/10 ET 7,5/10 : DÉPENDANCES §2 ALIGNÉES (A2.6 MESURÉE, A6.2 PARTIEL), R4.4 OUVERTE SUR LES SCANS RÉELS, LISTES EN CLÔTURE (LISTE-H FAIT), PREMI
 - DOCS — N2 « CAMPAGNE MESURÉE, PORTE PROPRE OUVERTE », LISTES « ACTIF ; EN CLÔTURE », R4.4 ALIGNÉE (MESURÉE SUR SCANS SIMULÉS, OUVERTE SUR LES RÉELS)" 2>&1 | tai
 - DOCS — R4.4 ALIGNÉE DANS EN-COURS ET LA FILE BLOQUÉE, GANTT N4 LIBRE (N2 = PLAFOND), PUBLICATION SIGNALÉE (s/v7 EN AVANCE DE 135 COMMITS)" 2>&1 | tail -5; echo 
+- DOCS — PUBLICATION SANS COMPTEUR MOUVANT (s/v7 EN AVANCE SUR origin)" 2>&1 | tail -4
 

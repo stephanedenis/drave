@@ -95,7 +95,7 @@ externes** et la **prochaine action**.
 **R** : la décision de routage du tagger (option b) ; J4 — l'or de rôles mesuré (second annotateur **0,71**, adjudication à faire).
 **B** : B13 (gold neuronal) ; B10.3. **Panini** : 26 signatures V14, calibration 42/44. **L** : la pragmatique, r353.
 **D** : 11 livres Wikisource, Gutenberg.
-**Publication** : `s/v7` est **en avance de 135 commits** sur `origin/s/v7` ; le clone public ne porte pas les docs du 25/11 — **pousser** (décision humaine).
+**Publication** : `s/v7` est **en avance** sur `origin/s/v7` ; le clone public ne porte pas les docs du 25/11 — **pousser** (décision humaine).
 **Sessions** : **5/5** clos le 22/11 ([fiche](../../reports/rapport-cloture-sessions.md)).
 **Coût** : le **plein** de l'agent (**89,35 $**) — travail lourd en remisée ; remise du week-end (**169,41 $**).
 **Agent local** : Windows (test, ufw, BYOK 4.1), Inkling 2 Mini, session longue, routeur, préemption.
