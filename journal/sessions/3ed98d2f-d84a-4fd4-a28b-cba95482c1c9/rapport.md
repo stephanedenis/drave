@@ -7,12 +7,12 @@
 | Identifiant | `3ed98d2f-d84a-4fd4-a28b-cba95482c1c9` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-25 15:56 |
-| Durée | 0.1 h |
-| Tours | 1 |
-| Messages | 17 |
-| Appels d'outils | 23 |
+| Durée | 0.3 h |
+| Tours | 2 |
+| Messages | 25 |
+| Appels d'outils | 33 |
 | Fichiers touchés | 0 |
-| Commandes | 5 |
+| Commandes | 15 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -20,6 +20,8 @@
 ## 1. Ce qui a été demandé
 
 **Tour 1** — Tu es un NOUVEL UTILISATEUR qui découvre le dépôt Drave (répertoire de travail : /home/stephane/Data13TB/stephane/GitHub/Qtrinet). Tu n'as AUCUNE connaissance préalable du projet, de son jargon, de ses chantiers. Tu ne dois PAS utiliser tes connaissances générales sur les LLM pour combler les trous : si un terme n'est pas défini dans la documentation, tu le signales comme un bloquant.  Protocole s … [2311 caractères tronqués]
+
+**Tour 2** — Agent 3133b0ff-561f-41d4-9134-ed8afc4a55b0 sent a message:  Merci, ton rapport a servi de contrôle négatif : les documents ont été corrigés depuis. Peux-tu faire une **re-vérification ciblée des 8 points de friction** (5 à 10 min, sans relire tout le dépôt, sans modifier aucun fichier) ? Pour chacun, réponds « corrigé / partiel / non » avec le fichier et la citation courte qui le prouve. Les chang … [668 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -59,6 +61,25 @@
 - **Frontière** = deux sens : items disponibles du graphe (`ro
 … [3318 caractères tronqués]
 
+### Tour 2 — Agent 3133b0ff-561f-41d4-9134-ed8afc4a55b0 sent a message:  Merci, ton rapport a servi de contrôle négatif : les documen … [948 caractères tronqués]
+
+*10 appels d'outils.* Actions notables :
+
+- bash — Lire l'en-tête et la légende de la roadmap
+- bash — Lire l'encadré Nouveau et le profil 6
+- bash — Vérifier README racine et en-cours
+- bash — Vérifier fiches chantier et notes deux sens
+- bash — Chercher notes deux sens et compte des fiches
+- bash — Lire le profil 6
+- bash — Vérifier les notes A/B, porte et frontière
+- bash — Relire les passages denses d'en-cours
+- bash — Lire la note A/B et les corrections du README
+- bash — Obtenir les lignes exactes des ajouts
+
+**Synthèse produite :**
+
+⏵ Relevé des numéros de ligne exacts des corrections
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
@@ -73,4 +94,36 @@
 - **T1** Vérifier version du schéma produit
 - **T1** Chercher définitions gold/or
 - **T1** Chercher une définition de DSH
+- **T2** Lire l'en-tête et la légende de la roadmap
+- **T2** Lire l'encadré Nouveau et le profil 6
+- **T2** Vérifier README racine et en-cours
+- **T2** Vérifier fiches chantier et notes deux sens
+- **T2** Chercher notes deux sens et compte des fiches
+- **T2** Lire le profil 6
+- **T2** Vérifier les notes A/B, porte et frontière
+- **T2** Relire les passages denses d'en-cours
+- **T2** Lire la note A/B et les corrections du README
+- **T2** Obtenir les lignes exactes des ajouts
+
+## 4. Mesures et résultats marquants
+
+- **T2** `| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** (Colab) ; **A5.4** : étude faite, M0/M1 hors rig, P1 tranché ; **A2.6 clos** ; **A6.2** : 17,3 Go lus `
+- **T2** `| **R — le lecteur** | document, politique de [lecture](../theorie/glossaire/entrees/lecture.md), fenêtre, mémoire, restitution | ✅ R0.1–R0.3 mesurés ; **R0.4/R0.5 closes (négatifs)** ; **R1.2-1024** `
+- **T2** `| **L — le bloc langue** | surface, heuristique CPU + neuronal, contrat, cascade, pragmatique | 🔬 **R0.7** : 9 niveaux, **398 langues à 0,9687**, script 1,0 ; **contrat écrit** ; quatre modes **0,9309`
+- **T2** `| **D — les données** | inventaire, corpus 10 langues, texte intégral, PDF/[OCR](../theorie/glossaire/entrees/ocr.md), documents, genres | ✅ inventaire ; **10 corpus texte intégral** (20,53 M art., 81`
+- **T2** `37:syntagmes F1 **0,7902**, attachement **238/239** (couverture **99,58 %**), 183/183 portes B13.`
+- **T2** `39:- **Fait** : Huffman **×2,10** (invariant par permutation) ; préfixe **−38/−45 %** ; **`liste-h`** dans DRVM (parité **1,4·10⁻⁴** ; décodeur **Rust** : même PPL que numpy) ; non-FFN quantifié **3,6`
+- **T2** `> **TL;DR — Porte (de décision).** Un chiffre, mesuré sur cette machine, qui décide de continuer ou d'abandonner une branche ; « une porte non franchie arrête la branche — pas de poursuite par inertie`
+- **T2** `docs/theorie/glossaire/entrees/cdc.md:4:> **TL;DR — CDC.** Dans le corpus, **deux sens** : 1. **cahier des charges** : le document d'origine du projet, `Qtrinet-bootstrap.md`, qui imposait l'inférence`
+- **T2** `docs/theorie/glossaire/index.json:34:      "resume": "Dans le corpus, **deux sens** : 1. **cahier des charges** : le document d'origine du projet, `Qtrinet-bootstrap.md`, qui imposait l'inférence tern`
+- **T2** ``:210`). Exemples : *Porte A* (une variante bat le modèle de base de ≥1 % de`
+- **T2** `- **Fait** : **1 005×** — **149,03 $** DSH contre **0,148 $** professeur ; **60 %** au plein tarif ; **56 %** en lecture de cache ; borne haute **169,41 $** ; **règle 12** et **cycle de préparation** `
+- **T2** `- **Fait** : Huffman **×2,10** (invariant par permutation) ; préfixe **−38/−45 %** ; **`liste-h`** dans DRVM (parité **1,4·10⁻⁴** ; décodeur **Rust** : même PPL que numpy) ; non-FFN quantifié **3,61 M`
+- **T2** `- **N2 — 100 M mesuré** : greedy **0,882** vs **0,884** (34 M), répétition **6** vs **9** ([banc](../../reports/rapport-banc-generation-100m.md)) ; **val épinglé 4,6792** contre **4,0139** (**+16,57 %`
+- **T2** `- **A2.6** (24/11) : bande **7,0 Go/s** ; **branchée** sous opt-in (**1,10 Go/jeton · 157 ms → VRAM**), **15/15** tests ; clusters **comptés**, **décision branchée** ; **clos** ; [fiche](../../reports`
+- **T2** `- **A5/A6** : ternaire **plancher** ; hubs, **aucun groupe partagé**. **Listes** : **`liste-h`** (×4,81) ; préfixe **−42/−39/−36 %** ; **bascule ~5,5e-4** (à 1e-3 **−1,25/−1,91**) ; longueur **+0,32/+`
+- **T2** `**Mesuré au 20/11** : POS **86,25 %** en français (**95,75 %** avec l'option `--tagger`),`
+- **T2** `syntagmes F1 **0,7902**, attachement **238/239** (couverture **99,58 %**), 183/183 portes B13.`
+- **T2** `Sur les **452 phrases réelles** (hors synthétique) : POS 88,91 %, F1 79,06 %, attachement`
+- **T2** `99,46 %. Les limites sont dites : **1 span inatteignable** (`g017`), la génération du modèle`
 

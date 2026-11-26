@@ -29,8 +29,8 @@
 |---|---|
 | **A, B, N, R** | les quatre **programmes** : A le moteur, B l'intelligence, N le natif, R le lecteur |
 | **S, L, D** | les trois **lignes rattachées** : S les structures, L le bloc langue, D les données |
-| **A6.2, B13, R0.7** | `programme + chantier` : A6.2 = le sous-item 2 du chantier A6 ; B13 = le moteur de pensée ; R0.7 = la couche linguistique (phase 0, item 7) |
-| **J4** | l'**or de rôles** (semaine 2) : la référence annotée des rôles, second annotateur 0,71, adjudication à faire ; les identifiants `J…` sont des **tâches de session**, propres à une semaine |
+| **A6.2, B13, R0.7** | `x.y` = sous-item y du chantier x : A6.2 = le sous-item 2 de A6 ; B13 = le **moteur de pensée** (la **chaîne sémantique** M1→M8 en est un sous-projet) ; R0.7 = l'item 7 de la phase R0 |
+| **J4** | l'**or de rôles** (semaine 2) : la référence annotée des rôles, second annotateur **0,71 (F1)**, **arbitrage des désaccords** à faire ; les identifiants `J…` sont des **tâches de session**, propres à une semaine |
 | **W2, T132** | des **tâches de session** (tagger, pensée) ; une fiche dans le backlog ou le journal, pas un chantier |
 | **palier 1** | le premier barreau d'échelle du natif : un modèle de **100–150 M**, **3–6 Go** de données ; le critère est le **banc** (« 50 octets cohérents sur 3 prompts », répétition ≤ 3), pas la PPL ([le plan natif](natif-plan.md)) |
 | **liste-h** | le format d'un **tenseur** rangé en listes d'adresses (hubs + queue Huffman) et valeurs quantifiées ([la spécification](../implantation/format-liste-h.md)) |

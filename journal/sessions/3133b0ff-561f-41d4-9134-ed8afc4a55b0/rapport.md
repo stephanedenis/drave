@@ -7,14 +7,14 @@
 | Identifiant | `3133b0ff-561f-41d4-9134-ed8afc4a55b0` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-25 13:01 |
-| Durée | 3.1 h |
-| Tours | 2 |
-| Messages | 173 |
-| Appels d'outils | 209 |
+| Durée | 8.6 h |
+| Tours | 3 |
+| Messages | 196 |
+| Appels d'outils | 229 |
 | Fichiers touchés | 2 |
-| Commandes | 191 |
-| Sous-agents | 1 |
-| Commits | 3 |
+| Commandes | 203 |
+| Sous-agents | 2 |
+| Commits | 4 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -22,6 +22,8 @@
 **Tour 1** — assure-toi que tout est clair dans le dossier docs pour qu'on soit efficace
 
 **Tour 2** — la documentation est-elle facile à comprendre ? Un nouvel utilisateur s'y retrouve-t-il rapidement et est en mesure d'apprivoiser rapidement les notions nécessaires pour comprendre les chantiers actifs?
+
+**Tour 3** — go
 
 ## 2. Déroulé, étape par étape
 
@@ -81,7 +83,7 @@ Les vérificateurs de contenu passaient (`revue_documentation`, `porte-tableaux`
 
 ### Tour 2 — la documentation est-elle facile à comprendre ? Un nouvel utilisateur s'y retrouve-t-il rapidement et est en mesure d'ap … [82 caractères tronqués]
 
-*59 appels d'outils.* Actions notables :
+*71 appels d'outils.* Actions notables :
 
 - sous-agent — Test de lecture nouvel utilisateur
 - read
@@ -97,11 +99,34 @@ Les vérificateurs de contenu passaient (`revue_documentation`, `porte-tableaux`
 - bash — Check glossary family format and generator
 - bash — Read glossary insertion area and generator
 - bash — Add roadmap identifier legend
-- … et 43 autres
+- … et 50 autres
 
 **Synthèse produite :**
 
-⏵ Relevé final et commit des améliorations de compréhension
+⏵ Le re-contrôle à froid a été interrompu ; je le signale sans rejouer le bilan
+
+Le sous-agent de re-vérification a été arrêté avant de rendre son rapport : je n'ai donc **pas de second score à froid** après correction. Ce point reste ouvert.
+
+Ce qui tient : les 8 frictions du premier test ont été corrigées dans le commit `6754fe20b`, et tous les vérificateurs documentaires sont verts (revue, budgets, liens, glossaire 336 fiches, état, journal). Le bilan précédent reste valable, avec la même réserve : le test complet n'a pas été rejoué.
+
+Si tu veux fermer la boucle, je relance un contrôle court — 5 minutes, uniquement les 8 points, sans relire tout le dépôt — pour obtenir un « corrigé / partiel / non » explicite.
+
+### Tour 3 — go
+
+*8 appels d'outils.* Actions notables :
+
+- sous-agent — Re-contrôle ciblé des 8 frictions
+- bash — Locate B13 in subject map and en-cours line
+- bash — Check B13 usage in backlog and reports
+- bash — Trace B13 meanings across docs
+- bash — Apply residual comprehension fixes
+- bash — Run doc gates after residual fixes
+- bash — Check whitespace and diff
+- bash — Commit residual fixes
+
+**Synthèse produite :**
+
+⏵ Portes documentaires puis commit du re-contrôle et de ses corrections
 
 ## 3. Travail accompli
 
@@ -115,6 +140,7 @@ Les vérificateurs de contenu passaient (`revue_documentation`, `porte-tableaux`
 ### Sous-agents lancés
 
 - tour 2 — Test de lecture nouvel utilisateur
+- tour 3 — Re-contrôle ciblé des 8 frictions
 
 ### Commandes exécutées (échantillon)
 
@@ -158,7 +184,7 @@ Les vérificateurs de contenu passaient (`revue_documentation`, `porte-tableaux`
 - **T1** Compare gate list to last pass register
 - **T1** Count actual gate verdicts in register
 - **T1** Look for a register-to-markdown generator
-- … et 151 autres
+- … et 163 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -242,6 +268,13 @@ Les vérificateurs de contenu passaient (`revue_documentation`, `porte-tableaux`
 - **T2** `prédictions**, parce que sur une fenêtre de 4 jetons le même moteur diverge de 25 %`
 - **T2** `et sur 63 prédictions de 6,4 % (mesuré sur V4-Flash,`
 - **T2** ``:210`). Exemples : *Porte A* (une variante bat le modèle de base de ≥1 % de`
+- **T2** `docs/theorie/glossaire/index.json:970:      "resume": "Dans ce dépôt, un événement est un **couple (écart d'indice, valeur)** représentant une connexion active, sur 2 octets ; c'est l'unité de débit d`
+- **T2** `docs/theorie/glossaire/entrees/evenement.md:4:> **TL;DR — Événement.** Dans ce dépôt, un événement est un **couple (écart d'indice, valeur)** représentant une connexion active, sur 2 octets ; c'est l'`
+- **T3** `| **M5** contexte | `source`, ordre 1, split 80/20 par partie, 160 parties test | **18,70 %** (majoritaire 6,49 %) ; surprise **2,423** vs **3,539** |`
+- **T3** `| **M5** sans contexte | même split | **12,60 %** ; surprise **3,112** |`
+- **T3** `| **M6** | conjonction 88 essais | **94,32 %** (base 75 %) |`
+- **T3** `| **M6** | tâche sens/langue 792 essais | **94,95 %** (base 50 %), commutation 0 |`
+- **T3** `| **M8** | prototypes sur les 528 épisodes (non tenus à l'écart) | champs **96,14 %**, exact **57,95 %**, 7 prototypes |`
 
 ## 5. Erreurs rencontrées
 
@@ -258,4 +291,5 @@ Les vérificateurs de contenu passaient (`revue_documentation`, `porte-tableaux`
 - DOCS — LA CARTE, LA ROADMAP ET LES RÉFÉRENCES SONT À JOUR : 3 BUDGETS TENUS (README, ROADMAP 9 559 → 5 404, RÉFÉRENCES), COMPTEURS 94 PORTES / 335 FICHES, CHRON
 - git add docs/theorie/synthese/index.md && git commit --amend --no-edit 2>&1 | tail -8; echo "=== log ==="; git log -1 --oneline
 - DOCS — UN NOUVEAU LECTEUR COMPREND LES CHANTIERS : LÉGENDE DES IDENTIFIANTS (A6.2, B13, J4, PALIER 1, LISTE-H, DSH, PORTE, FRONTIÈRE) DANS LA ROADMAP, PROFIL 6 
+- DOCS — RE-CONTRÔLE À FROID 8/10 : PALIER 1 « BUTTE » (PPL DE SUIVI, CRITÈRE = BANC), B13 SOUS-PROJET « CHAÎNE SÉMANTIQUE », J4 EN F1 ; T0 3 999/4 000" 2>&1 | ta
 

@@ -792,3 +792,245 @@ message delivered to agent 3133b0ff-561f-41d4-9134-ed8afc4a55b0
 7. **`en-cours.md:24-54`** — mur de chiffres et sigles (PPL, bpb, Go/s, T132/T133, « le pas ») sans légende ; `en-cours.md:87` (« la qualité suit le pas ~5,5e-4 ») est opaque. → Cinq lignes de légende + un lien par sigle.
 8. **A/B, porte, frontière** — homonymes : `a-b.md:4` définit « écart A/B » (comparaison), alors que `roadmap.md:3` fait de A et B des programmes ; `porte.md:4` et `frontiere.md:4` ne donnent qu'un sens sur deux, alors que `en-cours.md:62` compte « 94 portes » (tests) et `roadmap.md:75` dit « frontière (graphe) ». → Renvoi « programmes A/B : voir roadmap » + second sens en tête des fiches.
 
+
+## Tour 2
+
+### 👤 Utilisateur
+
+Agent 3133b0ff-561f-41d4-9134-ed8afc4a55b0 sent a message: 
+Merci, ton rapport a servi de contrôle négatif : les documents ont été corrigés depuis. Peux-tu faire une **re-vérification ciblée des 8 points de friction** (5 à 10 min, sans relire tout le dépôt, sans modifier aucun fichier) ? Pour chacun, réponds « corrigé / partiel / non » avec le fichier et la citation courte qui le prouve. Les changements sont notamment : une légende « Lire les identifiants » dans `docs/pilotage/roadmap.md` (A/B/N/R, S/L/D, A6.2/B13/R0.7, J4, W2/T132, palier 1, liste-h, frontière, porte, DSH, PPL/bpb) ; un encadré « Nouveau ? » dans `docs/README.md` ; un profil 6 « nouveau lecteur des chantiers » dans `docs/theorie/parcours.md` ; une entrée « Chantier » au glossaire (336 fiches) et des notes « deux sens » pour A/B, porte, frontière ; `PPL wikitext2` et `pas d'apprentissage` précisés dans `en-cours.md` ; le README racine corrigé (`version: 2`, `183/183 portes B13`, A/B/N/R · S/L/D). Termine par une note globale sur 10 de la compréhension d'un nouveau lecteur, avant/après.
+
+### 🤖 Assistant
+
+⏵ Re-vérification ciblée des huit points de friction
+
+- **bash** `{"command": "sed -n '1,90p' docs/pilotage/roadmap.md", "description": "Lire l'en-tête et la légende de la roadmap"}`
+
+  ```
+# La roadmap de [Drave](../theorie/glossaire/entrees/drave.md) — un seul plan, quatre programmes et trois lignes
+
+> **Un seul document de plan.** Le **moteur** (A), l'**intelligence** (B), le **natif** (N), le **lecteur** (R) — et les
+> lignes **S** (structures), **L** (bloc langue), **D** (données).
+> L'ordre se décide par la **valeur** et les **dépendances**, jamais par une date. Les chiffres, les séries et les
+> contrôles vivent dans [`reports/`](../../reports/) ; ici : l'[état](../theorie/glossaire/entrees/etat.md), la prochaine action, et ce qui bloque.
+>
+> **Détail et histoire** : l'ancien plan [A/B](../theorie/glossaire/entrees/a-b.md) est archivé dans
+> [`roadmap-detail-2026-10-29.md`](../archive/roadmap-detail-2026-10-29.md), le détail N dans
+> [`roadmap-native-2026-10-29.md`](../archive/roadmap-native-2026-10-29.md). Les **fiches de fonctionnalité** sont
+> dans [`backlog/index.md`](backlog/index.md) ; le **graphe des dépendances** est dans
+> [`backlog/dependances.md`](backlog/dependances.md). La **page vivante** est [`en-cours.md`](en-cours.md).
+
+## Comment lire cette roadmap
+
+- **Les états** : ✅ mesuré et écrit · 🔬 en cours · ⏳ à faire · 🧱 bloqué par une infra absente.
+-
+… [8730 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,40p' docs/README.md; echo '=== PARCOURS ==='; grep -n \"Profil 6\\|nouveau lecteur\\|Nouveau\" docs/theorie/parcours.md docs/README.md", "description": "Lire l'encadré Nouveau et le profil 6"}`
+
+  ```
+# La documentation de Drave — la carte
+
+> **`docs/` dit ce qui reste vrai** : la méthode, l'état, la théorie, l'implantation. Les **chiffres** vivent dans
+> [`reports/`](../reports/) ; le **récit daté** dans [`journal/`](../journal/). Une page de `docs/` qui se remplit de
+> tableaux de mesures **déménage** dans `reports/`.
+
+> **Nouveau ?** [`AGENTS.md`](../AGENTS.md), [la vision](theorie/vision.md), puis la
+> [roadmap](pilotage/roadmap.md) § « Lire les identifiants ». L'**état courant** est
+> [`pilotage/en-cours.md`](pilotage/en-cours.md). **Chargement facultatif** : un document par tâche.
+
+## Méthode — comment on travaille
+
+| document | pour quoi |
+|---|---|
+| [`methode/mission.md`](methode/mission.md) | la vision, les deux programmes, l'ordre des priorités |
+| [`methode/echantillonnage-vdc.md`](methode/echantillonnage-vdc.md) | échantillonnage déterministe des fenêtres (van der Corput) |
+| [`methode/resultats.md`](methode/resultats.md) | ce qu'un résultat doit porter : chiffre, contrôle, commit, fiche |
+| [`methode/rangement.md`](methode/rangement.md) | les quatre dossiers (`docs/`, `reports/`, `journal/`, `data/`) et la revue |
+| [`methode/organisation-du-depot.md`](methode/orga
+… [2207 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des corrections du glossaire, du README et d'en-cours
+
+- **bash** `{"command": "grep -n \"version: 2\\|version: 1\\|183/183\\|A/B/N/R\\|S/L/D\" README.md | head -20; echo '=== EN-COURS ==='; grep -n \"wikitext2\\|pas d'apprentissage\\|PPL\\|bpb\" docs/pilotage/en-cours.md | head -20", "description": "Vérifier README racine et en-cours"}`
+
+  ```
+30:**format est versionné** (`schema: "drave.annotation"`, `version: 2`, schéma publié dans
+37:syntagmes F1 **0,7902**, attachement **238/239** (couverture **99,58 %**), 183/183 portes B13.
+269:| **la roadmap** (A/B/N/R · S/L/D, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+=== EN-COURS ===
+39:- **Fait** : Huffman **×2,10** (invariant par permutation) ; préfixe **−38/−45 %** ; **`liste-h`** dans DRVM (parité **1,4·10⁻⁴** ; décodeur **Rust** : même PPL que numpy) ; non-FFN quantifié **3,61 Mo** ; sortie **0,952**/**0,971** ; **alerte** : 73 M ne reproduit pas son PPL — [fiches](../../reports/rapport-listes-huffman.md), [moteur](../../reports/rapport-drvm-listes.md), [alerte](../../reports/rapport-alerte-ppl-73m.md).
+53:- **N — l'entraînement et les corpus** (18-21/11) : 73 M **4,6792 → 3,0098** ; **150 M** v1 **2,844** / v2 **3,038** ; **nuit** : le palier 1 plafonne à **7,03-7,05 de PPL wikitext2** ; **rejeu des fenêtres** ; [nuit](../../reports/rapport-nuit-palier1-110k.md), [rejeu](../../reports/rapport-rejeu-des-fenetres.md), [sélection](../../reports/rapport-selection-contenu.md).
+89:**Listes** : clos — la qualité suit le **p
+… [92 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls docs/theorie/glossaire/entrees/ | grep -i chantier; echo '=== CHANTIER ==='; sed -n '1,25p' docs/theorie/glossaire/entrees/chantier.md 2>/dev/null; echo '=== A-B ==='; sed -n '1,20p' docs/theorie/glossaire/entrees/a-b.md; echo '=== PORTE ==='; sed -n '1,20p' docs/theorie/glossaire/en … [164 caractères tronqués]`
+
+  ```
+chantier.md
+=== CHANTIER ===
+<!-- généré par tools/glossaire_cartes.py — ne pas éditer à la main -->
+# Chantier
+
+> **TL;DR — Chantier.** Une **ligne de travail** suivie par la roadmap. C'est un **programme** (**A** le moteur, **B** l'intelligence, **N** le natif, **R** le lecteur) ou une **ligne rattachée** (**S** les structures, **L** le bloc langue, **D** les données).
+>
+> **Ce que c'est, en clair.** Définition complète dans la famille.
+>
+> **Famille :** [1. Le projet, ses noms, sa méthode](../01-le-projet-ses-noms-sa-methode.md) · **Index :** [toutes les entrées](../README.md)
+> · **Définition complète :** [la famille](../01-le-projet-ses-noms-sa-methode.md)
+>
+> **Références externes :** voir [les sources citées](../09-sources-externes-citees.md)
+=== A-B ===
+<!-- généré par tools/glossaire_cartes.py — ne pas éditer à la main -->
+# A/B (écart A/B)
+
+> **TL;DR — A/B (écart A/B).** Comparaison de deux exécutions ne différant que par un réglage, sur le même texte et les mêmes jetons. Le dépôt en fait la règle quand un chiffre absolu n'est pas reproductible : « seul l'écart A/B fait foi » (`docs/plan-gpu-topk.md:99`).
+>
+> **Ce que c'est, en clair.** Définition complète dans la famille
+… [1932 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche des notes « deux sens » dans les familles du glossaire
+
+- **bash** `{"command": "grep -rn \"deux sens\\|Deux sens\\|autre sens\\|homonym\" docs/theorie/glossaire/ | head -20; echo '=== COUNT ==='; grep -n \"336\\|335\" docs/theorie/glossaire.md docs/theorie/glossaire/README.md | head -10", "description": "Chercher notes deux sens et compte des fiches"}`
+
+  ```
+docs/theorie/glossaire/01-le-projet-ses-noms-sa-methode.md:28:**CDC** *(polysémie)* — Dans le corpus, **deux sens** :
+docs/theorie/glossaire/01-le-projet-ses-noms-sa-methode.md:135:**Deux sens.** La **porte de décision** (ce chiffre) et la **porte du dépôt** : un
+docs/theorie/glossaire/10-le-pont-linguistico-semantique-le-vocabu.md:503:> **Deux sens.** La **frontière d'un compromis** (ici) et la **frontière du graphe** :
+docs/theorie/glossaire/entrees/cdc.md:4:> **TL;DR — CDC.** Dans le corpus, **deux sens** : 1. **cahier des charges** : le document d'origine du projet, `Qtrinet-bootstrap.md`, qui imposait l'inférence ternaire sur FPGA, « 100 % logique, sans DSP » (`docs/theorie/histoire.md:11`) ; 2.
+docs/theorie/glossaire/index.json:34:      "resume": "Dans le corpus, **deux sens** : 1. **cahier des charges** : le document d'origine du projet, `Qtrinet-bootstrap.md`, qui imposait l'inférence ternaire sur FPGA, « 100 % logique, sans DSP » (`docs/theorie/histoire.md:11`) ; 2."
+=== COUNT ===
+docs/theorie/glossaire.md:127:> **336 entrées**, une **fiche courte** par entrée dans [`glossaire/entrees/`](glossaire/entrees/), et
+docs/theorie/glossaire/README.md:13:**336 entrées.** Index gén
+… [39 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '65,95p' docs/theorie/parcours.md", "description": "Lire le profil 6"}`
+
+  ```
+## Profil 6 — Le nouveau lecteur des chantiers : « que fait-on en ce moment ? » (15 min)
+
+**Le chemin** : [le README](../../README.md) → [la roadmap](../pilotage/roadmap.md) § « Lire les identifiants »
+→ [l'état](../pilotage/en-cours.md) § « Ce qui est en cours » → la fiche du [backlog](../pilotage/backlog/index.md)
+de la ligne qui vous intéresse.
+
+**Ce qu'il couvre** : ce que sont A/B/N/R et S/L/D, comment lire `A6.2`, `B13`, `J4`, `R0.7`, `palier 1`,
+`liste-h`, `frontière` et `porte` ; puis les lignes qui comptent aujourd'hui et leur prochaine action.
+
+**Ce qu'il ne lit pas** : la théorie, les mesures détaillées, les sessions. Il vient pour savoir **où en est le
+projet** et **par quoi il avance**, pas pour le refaire.
+
+## La carte des documents (ce qui reste)
+
+**Assez de théorie pour tout couvrir, en 9 documents** :
+
+| # | document | pour qui | mots |
+|---|---|---|---:|
+| 1 | [`vision.md`](vision.md) — le cœur, les cinq axes | 1, 2, 3, 4, 5 | 1 400 |
+| 2 | [`architecture-native.md`](architecture-native.md) — le format et le modèle | 3 | 1 200 |
+| 3 | [`modele-natif.md`](modele-natif.md) — le traité (trois niveaux, bus, graphe, DRVM) | 3 | 7 300 |
+| 3 bis | [`rsn-3-niveaux.md`](rs
+… [805 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des notes A/B et du détail d'en-cours
+
+- **bash** `{"command": "grep -n \"A/B\\|écart A/B\\|programmes A\\|programme A\" docs/theorie/glossaire/01-le-projet-ses-noms-sa-methode.md | head -20; echo '=== PORTE 130-145 ==='; sed -n '128,145p' docs/theorie/glossaire/01-le-projet-ses-noms-sa-methode.md; echo '=== FRONTIERE 498-510 ==='; sed -n '498,510p' … [133 caractères tronqués]`
+
+  ```
+9:**A/B (écart A/B)** — Comparaison de deux exécutions ne différant que par un
+11:chiffre absolu n'est pas reproductible : « seul l'écart A/B fait foi »
+16:**programmes** (moteur, intelligence) ; l'**écart A/B** est la méthode de comparaison définie ici.
+=== PORTE 130-145 ===
+
+**Porte (de décision)** — Un chiffre, mesuré sur cette machine, qui décide de
+continuer ou d'abandonner une branche ; « une porte non franchie arrête la
+branche — pas de poursuite par inertie » (`docs/programme-recherche.md:134-135`,
+`:210`). Exemples : *Porte A* (une variante bat le modèle de base de ≥1 % de
+perplexité), *Porte C* (apprendre un fait à l'inférence sans oubli catastrophique).
+
+**Deux sens.** La **porte de décision** (ce chiffre) et la **porte du dépôt** : un
+**script** `tools/porte-*.sh` qui vérifie une affirmation et sort en erreur
+(`docs/methode/portes.md`). Dans l'état et la méthode, « porte » seul désigne la seconde.
+
+**Porte Drave** — Épreuve propre au projet, opposée à la porte de correction :
+nombre d'événements par jeton non nul, trace écrite puis **rejouée à l'identique**,
+découpage en grappes qui donne la même perplexité, flux nouveau lisible par un
+outil d'analyse (`docs/plan-deepse
+… [1189 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '18,56p' docs/pilotage/en-cours.md; echo '=== 84-95 ==='; sed -n '84,95p' docs/pilotage/en-cours.md", "description": "Relire les passages denses d'en-cours"}`
+
+  ```
+### Session `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Coût, les deux usages de DeepSeek *(actif)*
+
+- **Id** : `a9775987-49a7-4c03-82b1-375e8f0c5e03` — [`plan.md`](../../journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md).
+- **Rôle** : **Coût** — mesurer l'agent (**DSH**) et le **professeur**, corriger la règle de la fenêtre pleine.
+- **Plan** : coût.
+- **Ambition** : le prix d'une tâche en deux lignes, et la nuit plus jamais « gratuite » par convention.
+- **Stratégie** : les traces d'abord, le prix par fenêtre, puis la règle.
+- **Objectif final** : deux compteurs, une règle de nuit, des leviers chiffrés.
+- **Fait** : **1 005×** — **149,03 $** DSH contre **0,148 $** professeur ; **60 %** au plein tarif ; **56 %** en lecture de cache ; borne haute **169,41 $** ; **règle 12** et **cycle de préparation** ; **5/5** mandats clos (`d916d591`) ; [fiche](../../reports/rapport-cout-deux-usages.md), [JSON](../../reports/cout-api.json).
+- **Ce qu'elle fait** : les **deux usages** et les leviers : **−44,67 $** en déplaçant le plein, **−41,9 $** (projection) par un contexte court, la nuit à scripts.
+- **Ce que font les autres** : N (le palier 1) ; B13 et R0.7 attendent **J4** et la déc
+… [6008 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture de la note A/B et vérification finale des compteurs
+
+- **bash** `{"command": "sed -n '5,18p' docs/theorie/glossaire/01-le-projet-ses-noms-sa-methode.md; echo '=== GLOSSAIRE HEAD ==='; sed -n '120,130p' docs/theorie/glossaire.md; echo '=== README 26-40 ==='; sed -n '26,40p' README.md", "description": "Lire la note A/B et les corrections du README"}`
+
+  ```
+---
+
+## 1. Le projet, ses noms, sa méthode
+
+**A/B (écart A/B)** — Comparaison de deux exécutions ne différant que par un
+réglage, sur le même texte et les mêmes jetons. Le dépôt en fait la règle quand un
+chiffre absolu n'est pas reproductible : « seul l'écart A/B fait foi »
+(`docs/plan-gpu-topk.md:99`). **Où** : `--attn-topk` contre sans top-k,
+`docs/implantation/contexte-long.md:557-567`.
+
+**Ne pas confondre** : dans la `docs/pilotage/roadmap.md`, **A** et **B** désignent les
+**programmes** (moteur, intelligence) ; l'**écart A/B** est la méthode de comparaison définie ici.
+
+**Banc (bench)** — Dispositif de mesure isolé qui fait tourner une seule partie du
+=== GLOSSAIRE HEAD ===
+| **8.** Points relevés, non corrigés | [08-points-releves-non-corriges.md](glossaire/08-points-releves-non-corriges.md) | 153 |
+| **9.** Sources externes citées | [09-sources-externes-citees.md](glossaire/09-sources-externes-citees.md) | 79 |
+| **10.** Le pont linguistico-sémantique — le vocabulaire de l'émulation | [10-le-pont-linguistico-semantique-le-vocabu.md](glossaire/10-le-pont-linguistico-semantique-le-vocabu.md) | 514 |
+| **11.** Sources externes ajoutées par le §10 | [11-sources-externes-ajoutees
+… [1658 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Relevé des numéros de ligne exacts des corrections
+
+- **bash** `{"command": "grep -n \"Lire les identifiants\\|^| \\*\\*A, B, N, R\\|^| \\*\\*S, L, D\\|^| \\*\\*A6.2\\|^| \\*\\*J4\\|^| \\*\\*palier 1\\|^| \\*\\*liste-h\\|^| \\*\\*frontière\\|^| \\*\\*porte\\|^| \\*\\*DSH\\|^| \\*\\*PPL\" docs/pilotage/roadmap.md; echo '==='; grep -n \"Ne pas confondre\\|Deux sen … [285 caractères tronqués]`
+
+  ```
+26:### Lire les identifiants (nouveau lecteur)
+30:| **A, B, N, R** | les quatre **programmes** : A le moteur, B l'intelligence, N le natif, R le lecteur |
+31:| **S, L, D** | les trois **lignes rattachées** : S les structures, L le bloc langue, D les données |
+32:| **A6.2, B13, R0.7** | `programme + chantier` : A6.2 = le sous-item 2 du chantier A6 ; B13 = le moteur de pensée ; R0.7 = la couche linguistique (phase 0, item 7) |
+33:| **J4** | l'**or de rôles** (semaine 2) : la référence annotée des rôles, second annotateur 0,71, adjudication à faire ; les identifiants `J…` sont des **tâches de session**, propres à une semaine |
+35:| **palier 1** | le premier barreau d'échelle du natif : un modèle de **100–150 M**, **3–6 Go** de données ; le critère est le **banc** (« 50 octets cohérents sur 3 prompts », répétition ≤ 3), pas la PPL ([le plan natif](natif-plan.md)) |
+36:| **liste-h** | le format d'un **tenseur** rangé en listes d'adresses (hubs + queue Huffman) et valeurs quantifiées ([la spécification](../implantation/format-liste-h.md)) |
+37:| **frontière (graphe)** | les **items disponibles** du [graphe de dépendances](backlog/dependances.md) (la première ligne non close) ; à ne pas c
+… [1147 caractères tronqués]
+  ```
+
