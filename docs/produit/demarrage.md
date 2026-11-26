@@ -14,24 +14,23 @@ le chemin par défaut : le produit est **CPU, hors ligne et déterministe**.
 ## 1. Cloner
 
 ```bash
-git clone --recurse-submodules https://github.com/stephanedenis/drave.git
+git clone https://github.com/stephanedenis/drave.git
 cd drave
 ```
 
-> **Les sous-modules.** `tools/structures` (les données de S) et `tools/docwatch` sont des
-> sous-modules ; sur cette machine leurs URLs sont **locales** (`/home/stephane/...`) et Git
-> refuse le transport `file` par défaut : ajoutez `-c protocol.file.allow=always` à la commande
-> (`git -c protocol.file.allow=always clone --recurse-submodules …`), ou lancez
-> `git -c protocol.file.allow=always submodule update --init` après le clone. Le produit
-> (`analyser`, `evaluer`, `restituer`) fonctionne **sans** eux ; seules les pages de S en ont
-> besoin.
+> **Les sous-modules (optionnels).** `tools/structures` (les données de S) et `tools/docwatch`
+> sont des sous-modules. Le clone ci-dessus ne les prend pas : le produit (`analyser`, `evaluer`,
+> `restituer`) fonctionne **sans** eux. Pour les initialiser — si leurs URLs sont accessibles —
+> `git submodule update --init --recursive` ; sur cette machine, les URLs sont **locales**
+> (`/home/stephane/...`) et Git refuse le transport `file` par défaut :
+> `git -c protocol.file.allow=always submodule update --init --recursive`. Un clone public
+> distant ne peut pas les récupérer : seules les pages de S et docwatch en ont besoin.
 
 ```text
 Cloning into 'drave'...
 ```
 
-Le clone ne télécharge **pas** les sous-modules : `tools/docwatch` et `tools/structures`
-restent absents. Le CLI fonctionne sans eux ; l'écart que cela produit est dit au § 3.
+Le CLI fonctionne sans sous-modules ; l'écart que cela produit est dit au § 3.
 
 > **Branche de développement.** Le clone public peut être en retard sur la branche `s/v7` ;
 > demander l'accès à cette branche pour la documentation et le code les plus récents.
@@ -58,10 +57,11 @@ historique `python3 tools/drave.py …` reste disponible.
 
 ## 2 bis. Contribuer (dépôt de développement)
 
-Le clone public suffit pour le produit ; pour **contribuer**, il faut le dépôt de développement :
+Le clone public suffit pour le produit ; pour **contribuer**, il faut le dépôt de développement
+(les sous-modules restent optionnels, voir § 1) :
 
 ```bash
-git -c protocol.file.allow=always clone --recurse-submodules https://github.com/stephanedenis/drave.git
+git clone https://github.com/stephanedenis/drave.git
 cd drave
 bash tools/installe_hooks.sh      # le pre-commit versionné (état + journal)
 ```

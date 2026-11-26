@@ -7,14 +7,14 @@
 | Identifiant | `3133b0ff-561f-41d4-9134-ed8afc4a55b0` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-25 13:01 |
-| Durée | 9.6 h |
+| Durée | 9.7 h |
 | Tours | 5 |
-| Messages | 351 |
-| Appels d'outils | 383 |
+| Messages | 360 |
+| Appels d'outils | 393 |
 | Fichiers touchés | 2 |
-| Commandes | 328 |
+| Commandes | 334 |
 | Sous-agents | 10 |
-| Commits | 13 |
+| Commits | 14 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -224,7 +224,7 @@ Les deux audits finaux ne trouvent plus de **contradiction documentaire locale**
 
 ### Tour 5 — <goal_round> Objective: "Rendre la documentation de Drave immédiatement utilisable, sans confusion, par un nouveau colla … [978 caractères tronqués]
 
-*17 appels d'outils.* Actions notables :
+*27 appels d'outils.* Actions notables :
 
 - bash — Clone repo locally and verify committed docs
 - bash — Inspect all clone review failures
@@ -240,11 +240,11 @@ Les deux audits finaux ne trouvent plus de **contradiction documentaire locale**
 - bash — Test product commands on fresh clone
 - sous-agent — Test clone neuf humain
 - sous-agent — Test clone neuf agent
-- … et 3 autres
+- … et 10 autres
 
 **Synthèse produite :**
 
-⏵ Note de branche de développement dans le quickstart (le clone public peut être en retard)
+⏵ Le quickstart demandait `--recurse-submodules` avec des URLs locales : un clone public échouerait ; je sépare clone public et sous-modules optionnels
 
 ## 3. Travail accompli
 
@@ -310,7 +310,7 @@ Les deux audits finaux ne trouvent plus de **contradiction documentaire locale**
 - **T1** Compare gate list to last pass register
 - **T1** Count actual gate verdicts in register
 - **T1** Look for a register-to-markdown generator
-- … et 288 autres
+- … et 294 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -467,4 +467,5 @@ Les deux audits finaux ne trouvent plus de **contradiction documentaire locale**
 - DOCS — PUBLICATION SANS COMPTEUR MOUVANT (s/v7 EN AVANCE SUR origin)" 2>&1 | tail -4
 - DOCS — UN CLONE PUBLIC PASSE LA REVUE : RESSOURCES NON VERSIONNÉES (data/, work/, models/, SOUS-MODULES, PANINI) IGNORÉES PAR LES VÉRIFICATEURS ; LIENS CLIQUABL
 - DOCS — QUICKSTART : LE CLONE PUBLIC PEUT ÊTRE EN RETARD SUR s/v7, DEMANDER LA BRANCHE DE DÉVELOPPEMENT" 2>&1 | tail -4
+- DOCS — QUICKSTART : CLONE PUBLIC SANS SOUS-MODULES (ILS SONT OPTIONNELS ET LEURS URLS SONT LOCALES) ; LA CONTRIBUTION UTILISE LE MÊME CLONE" 2>&1 | tail -4
 

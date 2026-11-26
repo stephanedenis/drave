@@ -391,3 +391,322 @@ revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s)
 [exit:0]
   ```
 
+### 🤖 Assistant
+
+⏵ Vérification des budgets, liens et compteurs, puis recherche de contradictions
+
+- **bash** `{"command": "cd /tmp/drave-clone-check2 && git status --short | head -20; echo \"--- branch/log\"; git branch --show-current; git log --oneline -3; echo \"--- remote\"; git remote -v; echo \"--- count plans\"; ls -d journal/sessions/*/ | wc -l; ls journal/sessions/*/plan.md 2>/dev/null | wc -l; echo … [97 caractères tronqués]`
+
+  ```
+--- branch/log
+s/v7
+1628118ff DOCS — UN CLONE PUBLIC PASSE LA REVUE : RESSOURCES NON VERSIONNÉES (data/, work/, models/, SOUS-MODULES, PANINI) IGNORÉES PAR LES VÉRIFICATEURS ; LIENS CLIQUABLES VERS ELLES SUPPRIMÉS
+4cd052217 DOCS — PUBLICATION SANS COMPTEUR MOUVANT (s/v7 EN AVANCE SUR origin)
+8d7934a12 DOCS — R4.4 ALIGNÉE DANS EN-COURS ET LA FILE BLOQUÉE, GANTT N4 LIBRE (N2 = PLAFOND), PUBLICATION SIGNALÉE (s/v7 EN AVANCE DE 135 COMMITS)
+--- remote
+origin	/home/stephane/Data13TB/stephane/GitHub/Qtrinet/. (fetch)
+origin	/home/stephane/Data13TB/stephane/GitHub/Qtrinet/. (push)
+--- count plans
+262
+17
+--- REPRISE
+# Reprise — démarrer une session de travail
+
+> **Check-list, pas un état.** L'état vit dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; le plan
+> dans [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; l'ancien index par module est archivé
+> ([`docs/archive/etat-modules-2026-10-10.md`](docs/archive/etat-modules-2026-10-10.md)). Ce fichier ne dit que : quoi lire, quoi vérifier,
+> quels pièges éviter, et où écrire. Le détail mesuré est dans [`reports/`](reports/) — **une fiche
+> par expérience**. Version longue d'avant le 2026-10-10 :
+> [`journal/2026-10-10/r
+… [1943 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /tmp/drave-clone-check2 && python3 - <<'EOF'\nimport re\nfor f in [\"AGENTS.md\",\"docs/pilotage/en-cours.md\",\"docs/pilotage/roadmap.md\",\"docs/methode/contexte.md\",\"docs/methode/resultats.md\",\"docs/methode/continuite.md\"]:\n    t=open(f).read()\n    print(f, len(t.split()),  … [209 caractères tronqués]`
+
+  ```
+AGENTS.md 1192 mots
+docs/pilotage/en-cours.md 1584 mots
+docs/pilotage/roadmap.md 6135 mots
+docs/methode/contexte.md 1019 mots
+docs/methode/resultats.md 524 mots
+docs/methode/continuite.md 1200 mots
+--- budgets dans taille_documents.py
+2:"""taille_documents.py — le budget de contexte et la cohésion des documents.
+5:  1. la taille des documents **chargeables** (T0/T1) en mots, avec un budget par catégorie ;
+11:Les fiches de `reports/` (sauf `reports/README.md`) et le `journal/` sont **hors budget** :
+12:ils ne sont pas chargés automatiquement. Le budget est en **mots** ; l'estimation de tokens
+16:elles ne comptent pas dans le budget ; le document les porte, la page montre le SVG.
+25:# (catégorie, budget en mots). Les globs sont résolus dans l'ordre ; le premier match gagne.
+26:BUDGETS: list[tuple[str, str, int]] = [
+27:    ("T0", "AGENTS.md", 1200),
+28:    ("T0", "docs/pilotage/en-cours.md", 2000),
+83:#: pas dans le budget de contexte. Le rendu (docwatch) est ce que voit le lecteur ;
+96:    for cat, motif, budget in BUDGETS:
+98:            return cat, budget
+107:    for cat, motif, budget in BUDGETS:
+116:            lignes.append((n, t.count("\n") + 1, rel, cat, budget))
+128:        
+… [1162 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /tmp/drave-clone-check2 && grep -rn \"JOURNAUX\" AGENTS.md docs/methode/portes.md tools/*.sh 2>/dev/null | head -15; echo \"--- refs non regression\"; cat docs/pilotage/references-non-regression.md 2>/dev/null | head -50", "description": "Check JOURNAUX var and tolerated red doors"}`
+
+  ```
+AGENTS.md:29:3. **Les portes** : `bash tools/toutes-les-portes.sh` ; registre `$JOURNAUX/registre.txt`, verdict : `awk '$1 ~ /^porte-/ && $2'` — **jamais** les marqueurs ni un tube. Rouges
+docs/methode/portes.md:22:`work/portes-<MMJJ>-<HHhMM>/registre.txt` (variable `JOURNAUX`). **`/tmp` est effacé au reboot** :
+docs/methode/portes.md:24:`JOURNAUX=work/portes/<nom>`. Chaque ligne vaut :
+docs/methode/portes.md:33:JOURNAUX=work/portes/passe-1102-19h32   # le dossier affiché au lancement
+docs/methode/portes.md:34:awk '$1 ~ /^porte-/ && $2' "$JOURNAUX/registre.txt"
+docs/methode/portes.md:72:- Le journal de chaque porte est conservé dans `$JOURNAUX/<porte>.log` : en [cas](../theorie/glossaire/entrees/cas.md) de rouge, `tail -15` sur ce fichier
+tools/porte-deepseek.sh:17:T="${JOURNAUX:-/tmp}/deepseek-porte"
+tools/porte-jeux.sh:24:SORTIE="${JOURNAUX:-/tmp}/jeux-mesures.json"
+tools/porte-jeux.sh:25:SORTIE_L="${JOURNAUX:-/tmp}/langues-mesures.json"
+tools/porte-jeux.sh:26:SORTIE_M="${JOURNAUX:-/tmp}/maitres-mesures.json"
+tools/toutes-les-portes.sh:17:#   4. il garde le journal de chacune (`JOURNAUX`) et n'affiche qu'une ligne par porte ;
+tools/toutes-les-portes.sh:32:JOURNAUX=${JOURNAUX:-wor
+… [3214 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /tmp/drave-clone-check2 && grep -n \"jamais en attente\" -A 25 docs/pilotage/roadmap.md | head -60", "description": "Read never-waiting queue section"}`
+
+  ```
+19:- **DSH ne reste jamais en attente** : chaque ligne a une **prochaine action** ; si elle est bloquée, on prend la
+20-  suivante. La file d'attente n'existe pas : il y a toujours un chantier non bloqué à faire avancer.
+21-- **Un seul plan, quatre programmes** : les **deux programmes de la vision** (moteur, intelligence) se découpent en
+22-  **A** (moteur), **B** (intelligence), **N** (natif) et **R** (lecteur). A et B sont l'existant ; N est la ligne
+23-  native ; R est la **nouvelle ligne lecteur**, qui donne une cible mesurable aux deux autres. On [charge](../theorie/glossaire/entrees/charge-flux-chargeflux.md) **un**
+24-  chantier, pas le document entier.
+25-
+26-### Lire les identifiants (nouveau lecteur)
+27-
+28-| ce que vous lisez | ce que ça veut dire |
+29-|---|---|
+30-| **A, B, N, R** | les quatre **programmes** : A le moteur, B l'intelligence, N le natif, R le lecteur |
+31-| **S, L, D** | les trois **lignes rattachées** : S les structures, L le bloc langue, D les données |
+32-| **A6.2, B13, R0.7** | `x.y` = sous-item y du chantier x : A6.2 = le sous-item 2 de A6 ; B13 = le **moteur de pensée** (la **chaîne sémantique** M1→M8 en est un sous-projet) ; R0.7 = l'item 7 de la p
+… [3621 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle des compteurs, budgets et de la file non bloquée
+
+- **bash** `{"command": "cd /tmp/drave-clone-check2 && timeout 120 python3 tools/taille_documents.py 2>&1 | tail -25; echo \"[exit:$?]\"", "description": "Run context budget checker"}`
+
+  ```
+mots lignes  cat budget  document
+    5999    597 DATÉ      0  docs/implantation/contexte-long.md
+    5792    398   T1   9000  docs/pilotage/roadmap.md
+    5418    460 DATÉ      0  docs/pilotage/plan-travail.md
+    4887    519   T1   5000  docs/theorie/glossaire/10-le-pont-linguistico-semantique-le-vocabu.md
+    4372    250 DATÉ      0  docs/pilotage/chantiers.md
+    4085    431 DATÉ      0  docs/implantation/numa-segregation.md
+    3635    293 DATÉ      0  docs/pilotage/semaine-autonome.md
+    3498    335   T1   3500  README.md
+    3072    341 DATÉ      0  docs/implantation/convertisseur.md
+    2962    364   T1   5000  docs/theorie/glossaire/02-modeles-et-architectures.md
+    2896    352 DATÉ      0  docs/implantation/configuration-nvme-raid-amd.md
+    2799    239   T1   2800  reports/README.md
+    2154    234   T1   5000  docs/theorie/glossaire/01-le-projet-ses-noms-sa-methode.md
+    2111    218   T1   2500  docs/pilotage/utilisation.md
+    2013    183   T1   2500  docs/theorie/jeux-symboliques.md
+    2000    179   T1   2000  REPRISE.md
+    1942    218   T1   5000  docs/theorie/glossaire/04-le-moteur-drave-execution-structures-out.md
+    1932    108   T1   2500  docs/pilotage/man
+… [420 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /tmp/drave-clone-check2 && timeout 120 python3 tools/audit_sessions.py 2>&1 | tail -15; echo \"[exit:$?]\"; echo \"--- verifie_en_cours\"; timeout 120 python3 tools/verifie_en_cours.py 2>&1 | tail -12; echo \"[exit:$?]\"", "description": "Run session audit and state checker"}`
+
+  ```
+sessions · inventaire
+  261 dossier(s) · 245 archive(s) · 16 mandat(s)
+  mandat terminé : 14
+  mandat ouvert : 2
+  sans trace DSH : 261 — 00221850-90de-4287-90ee-324a35e504cd, 04ed1834-b0f8-42a1-aa21-75a75c19647e, 0733c5bb-f90b-4f58-9241-3364fa32e46c, 082fe8ca-3e1e-4454-b91b-12586843e880, 0b0a6a0d-05f5-4308-800c-4792ddb9cbf2, 0b2c86eb-7a8d-4eed-a3dd-fb165f1a8630, 0b69f616-5c75-4c34-b97a-ae05564812af, 0c631fa9-58cb-4d77-a7e0-fc77e5b3f93f, 0f3b6070-57ce-4642-b9ec-3b3956f75978, 11b2d312-9a7e-4a4e-814f-ed0384ed9d4d, 12a9cd5a-0c8f-40ac-bf03-7ff35ab38cf6, 13446299-79d8-497c-ba83-673c176a4637, 14114f3d-ae0d-416e-ad8e-4d4eaa04c36c, 1555bdd3-27e9-4779-b1e7-716e32399c11, 15d4e6f4-b2ba-44c7-8c0e-03c141280f9b, 15fd322f-7e9e-48c0-a970-f36335eb622a, 163d631a-6528-4324-b7b3-6487d24feeb5, 174fd5ef-1163-4983-85b5-9101752ad711, 1820cf6b-c8a4-411c-894c-31195b9ff7a8, 18b8879c-f211-43b8-9908-cf65e509b21d, 18c3f6d0-5bb1-45bb-9f94-ab0e7812218d, 18df3d65-841b-40d9-94c4-756334f516a9, 1966e052-ebc6-4f4b-b7f9-6d1c6cb4b445, 1b0cf09a-a77a-443d-82e2-68a5d6cacdf0, 1e7ef596-93e6-45f1-b7f2-2940044b6e3a, 1f9394fb-6435-4928-9a03-2b258e5a28c5, 1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7, 206a4022-ab3c-497d-a5fa-0194931c7fa0
+… [9973 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /tmp/drave-clone-check2 && sed -n '345,397p' docs/pilotage/roadmap.md", "description": "Read never-waiting queue tail"}`
+
+  ```
+| **R — le lecteur** | la troncature et la sortie précoce se pilotent par l'**amplitude d'activation**, pas par la longueur des listes de poids ; le miroir entrée/sortie reste la règle |
+
+**Les erreurs interdites** : croire qu'un réordonnancement révélera des groupes ; croire que le support porte le sens ;
+lire la platitude d'un fichier quantifié comme celle du modèle ; attendre une géométrie variable par événement sur les
+poids ; confondre coût d'exécution et coût de stockage.
+
+## La file « jamais en attente »
+
+Quand une ligne est bloquée (corpus, compte, matériel), on prend la suivante — et le travail ne s'arrête pas :
+
+- **non bloqué, à faire** : **A6.2** (le flux) ; **N** (le palier 1, la porte propre) ;
+  **N4** (consigne courte) ; **A8.3b** (mode de lot) ; **S** (les référents, la rétro-traduction) ;
+  **L** (la pragmatique, r353) ;
+- **gelé** : **N5** (50–100 M) — après le verdict de R11 sur le schéma ;
+- **bloqué, nommé** : B1.5 (corpus d'articles), A3.4 (compte Colab), A5.4 (rig/ring), B10.3 (encodeur),
+  R4.4 (vérité humaine des scans) ;
+- **clos** : N2 (la fenêtre), B2.6 (le plan multi-tâches), B3 (le plan résiste), B4 (les opérateurs), B5/B6
+  (les jeux), B7/B8 (langues
+… [2938 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /tmp/drave-clone-check2 && sed -n '20,60p' tools/taille_documents.py; echo ---; grep -n \"Document daté\" docs/pilotage/roadmap.md docs/pilotage/en-cours.md | head", "description": "Read budget categories and dated markers"}`
+
+  ```
+import re
+import sys
+
+RACINE = pathlib.Path(__file__).resolve().parent.parent
+
+# (catégorie, budget en mots). Les globs sont résolus dans l'ordre ; le premier match gagne.
+BUDGETS: list[tuple[str, str, int]] = [
+    ("T0", "AGENTS.md", 1200),
+    ("T0", "docs/pilotage/en-cours.md", 2000),
+    ("T1", "docs/methode/organisation-du-depot.md", 1800),
+    ("T1", "docs/methode/modularisation.md", 1600),
+    ("T1", "docs/methode/relations-humaines.md", 1400),
+    ("T0", "docs/methode/*.md", 1200),
+    ("T1", "docs/README.md", 1000),
+    ("T1", "docs/theorie/carte.md", 1100),
+    ("T1", "docs/theorie/synthese/index.md", 2000),
+    ("T1", "docs/theorie/synthese/0*.md", 2000),
+    ("T1", "docs/pilotage/roadmap.md", 9000),
+    ("T1", "docs/theorie/glossaire.md", 1500),
+    ("T1", "docs/theorie/glossaire/0*.md", 5000),
+    ("T1", "docs/theorie/glossaire/1*.md", 5000),
+    ("T1", "docs/theorie/glossaire/README.md", 2000),
+    ("T1", "docs/schemas/README.md", 1500),
+    ("CARTE", "docs/theorie/glossaire/entrees/*.md", 150),
+    ("T1", "reports/README.md", 2800),
+    ("T1", "README.md", 3500),
+    ("T1", "REPRISE.md", 2000),
+    ("T1", "docs/pilotage/utilisation.md", 2500),
+    ("T1", "docs/pilot
+… [693 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Derniers recoupements : champs d'état, compteurs et chemins du clone public
+
+- **bash** `{"command": "cd /tmp/drave-clone-check2 && echo \"--- portes\"; ls tools/porte-*.sh | wc -l; echo \"--- work?\"; ls -d work 2>&1; echo \"--- fichiers cités\"; for f in docs/implantation/format-liste-h.md docs/pilotage/natif-plan.md docs/pilotage/backlog/dependances.md docs/theorie/parcours.md docs/p … [188 caractères tronqués]`
+
+  ```
+--- portes
+94
+--- work?
+ls: cannot access 'work': No such file or directory
+--- fichiers cités
+OK docs/implantation/format-liste-h.md
+OK docs/pilotage/natif-plan.md
+OK docs/pilotage/backlog/dependances.md
+OK docs/theorie/parcours.md
+OK docs/produit/demarrage.md
+--- git status
+  ```
+
+- **bash** `{"command": "cd /tmp/drave-clone-check2 && grep -n \"champs\\|CHAMPS\\|onze\" docs/methode/continuite.md tools/verifie_en_cours.py | head -20; echo \"---\"; grep -n \"sessions\\|mandats\" tools/revue_documentation.py | head -20", "description": "Check state field contract and counter check"}`
+
+  ```
+docs/methode/continuite.md:111:- **« Sessions en cours »** : une sous-section par session active, avec ses **onze champs** (Id, rôle,
+tools/verifie_en_cours.py:35:CHAMPS_SESSION = (
+tools/verifie_en_cours.py:100:        for champ in CHAMPS_SESSION:
+---
+  ```
+
+- **bash** `{"command": "cd /tmp/drave-clone-check2 && sed -n '1,25p' docs/pilotage/roadmap.md; echo \"=== 0,29 / palier 1\"; grep -rn \"0,29\\|palier 1\" docs/pilotage/roadmap.md docs/pilotage/natif-plan.md 2>/dev/null | head -12", "description": "Read roadmap intro and palier-1 references"}`
+
+  ```
+# La roadmap de [Drave](../theorie/glossaire/entrees/drave.md) — un seul plan, quatre programmes et trois lignes
+
+> **Un seul document de plan.** Le **moteur** (A), l'**intelligence** (B), le **natif** (N), le **lecteur** (R) — et les
+> lignes **S** (structures), **L** (bloc langue), **D** (données).
+> L'ordre se décide par la **valeur** et les **dépendances**, jamais par une date. Les chiffres, les séries et les
+> contrôles vivent dans [`reports/`](../../reports/) ; ici : l'[état](../theorie/glossaire/entrees/etat.md), la prochaine action, et ce qui bloque.
+>
+> **Détail et histoire** : l'ancien plan [A/B](../theorie/glossaire/entrees/a-b.md) est archivé dans
+> [`roadmap-detail-2026-10-29.md`](../archive/roadmap-detail-2026-10-29.md), le détail N dans
+> [`roadmap-native-2026-10-29.md`](../archive/roadmap-native-2026-10-29.md). Les **fiches de fonctionnalité** sont
+> dans [`backlog/index.md`](backlog/index.md) ; le **graphe des dépendances** est dans
+> [`backlog/dependances.md`](backlog/dependances.md). La **page vivante** est [`en-cours.md`](en-cours.md).
+
+## Comment lire cette roadmap
+
+- **Les états** : ✅ mesuré et écrit · 🔬 en cours · ⏳ à faire · 🧱 bloqué par une infra absente.
+-
+… [3514 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Ultime vérification du contrat d'état et du blocage du palier 1
+
+- **bash** `{"command": "cd /tmp/drave-clone-check2 && sed -n '30,60p' tools/verifie_en_cours.py; echo \"=== natif-plan 50-66\"; sed -n '50,66p' docs/pilotage/natif-plan.md", "description": "Read state fields and native plan blockers"}`
+
+  ```
+"Les chantiers et leurs bloquants",
+    "Ce qui reste",
+    "Les questions ouvertes",
+    "La carte",
+]
+CHAMPS_SESSION = (
+    "**Id**",
+    "**Rôle**",
+    "**Plan**",
+    "**Ambition**",
+    "**Stratégie**",
+    "**Objectif final**",
+    "**Ce qu'elle fait**",
+    "**Ce que font les autres**",
+    "**Prochaine action**",
+    "**Bloquants**",
+    "**Journal**",
+)
+CHANTIERS = ("**A — le moteur**", "**B — l'intelligence**", "**N — le natif**", "**R — le lecteur**")
+
+
+def mots(texte: str) -> int:
+    return len(re.findall(r"\S+", texte))
+
+
+def corps_section(texte: str, titre: str) -> str:
+    m = re.search(rf"^## {re.escape(titre)}\s*$", texte, re.M)
+    if not m:
+        return ""
+    debut = m.end()
+    suivant = re.search(r"^## ", texte[debut:], re.M)
+=== natif-plan 50-66
+- **Le DRVM** : l'inspection sans torch (fait) ; l'extraction des tenseurs (à faire).
+- **Le juge** : notre analyseur comme évaluateur de la grammaticalité (fait).
+
+## 5. Les risques
+
+| risque | effet | parade |
+|---|---|---|
+| **le GPU est réservé** (règle 11) | le palier 2 en CPU = des semaines | le palier 1 d'abord (CPU) ; le GPU seulement pour le palier 2 |
+| **la donnée** (3–6 Go propres) | le palier 1 bloqu
+… [607 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /tmp/drave-clone-check2 && git log -1 --format='%ci %H'; date; echo \"--- en-cours line 72\"; sed -n '61,73p' docs/pilotage/en-cours.md", "description": "Check commit date and counters block"}`
+
+  ```
+2026-11-25 22:32:34 -0500 1628118ff0307d1bedfde233b50d28f27aff6fa8
+mer 25 nov 2026 22:40:26 EST
+--- en-cours line 72
+## Les chiffres de l'état
+
+> Vérifié par `tools/revue_documentation.py`.
+
+| invariant | valeur | contrôle |
+|---|---|---|
+| portes | **94** (dont `porte-coalescence` le 24/11) | `tools/porte-*.sh` |
+| chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
+| fichiers / JSON de résultats | **859** / **1242** | `reports/*.md` / `reports/*.json` |
+| documents de `docs/` | **134** (hors archive et README) | `docs/**/*.md` |
+| coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
+| sessions / mandats | **240** / **15** | `python3 tools/audit_sessions.py` |
+| dernière passe | **25/11 05 h 00** : **94** portes, **91/3** — `indice` (876 s) et `melange` (110 s) structurelles, `sessions` **rouge de circonstance** (heartbeat rafraîchi, **rejouée verte après la passe**) ; `coalescence` verte | `work/portes-1125-05h00/registre.txt` — lire `awk '$1 ~ /^porte-/ && $2'` |
+  ```
+

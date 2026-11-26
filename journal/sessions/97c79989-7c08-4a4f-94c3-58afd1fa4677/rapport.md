@@ -7,12 +7,12 @@
 | Identifiant | `97c79989-7c08-4a4f-94c3-58afd1fa4677` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-25 22:36 |
-| Durée | 0.0 h |
+| Durée | 0.1 h |
 | Tours | 1 |
-| Messages | 9 |
-| Appels d'outils | 18 |
+| Messages | 13 |
+| Appels d'outils | 24 |
 | Fichiers touchés | 0 |
-| Commandes | 13 |
+| Commandes | 18 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Tu es un NOUVEL AGENT IA qui démarre sur Drave. Tu travailles UNIQUEMENT dans le clone neuf `/tmp/drave-clone-check2` (n … [1418 caractères tronqués]
 
-*18 appels d'outils.* Actions notables :
+*24 appels d'outils.* Actions notables :
 
 - bash — List clone and count doc lines
 - read
@@ -41,10 +41,34 @@
 - bash — Run session audit and state checker
 - bash — Read never-waiting queue tail
 - bash — Read budget categories and dated markers
+- … et 6 autres
 
 **Synthèse produite :**
 
-⏵ Contrôle des compteurs, budgets et de la file non bloquée
+⏵ Terminé : rapport rendu, aucun fichier modifié
+
+Parcours fait en lecture seule (`git status` propre) ; les trois outils sortent 0.
+
+**Chargement.** `AGENTS.md` + `en-cours.md` + **un** document de tâche (T0 ≤ 4 000 ; réel 3 976). La roadmap § identifiants est un extra T1 ; `continuite.md` y ajoute `REPRISE.md` (2 000 mots), au-delà du plafond.
+
+**Qui écrit `en-cours`** : le principal seul, une session à la fois, après `sessions.py --status` ; sous-agents = diff ; hook anti-fait-sans-ligne.
+
+**Non bloquées** : A6.2 (flux), N (palier 1, porte propre 0,29), N4, A8.3b (lot), S (référents, rétro-traduction), L (pragmatique/r353). Bloquées : A3.4, A5.4 rig/ring, B1.5, B10.3, R4.4 ; J4 = humain ; N5 gelé.
+
+**Résultat/commit** : cinq pièces (chiffre, mesure, dispositif, contrôle négatif, fragilités) → fiche + JSON `reports/`, récit `journal/`, ligne `en-cours` + prochaine action, ligne roadmap ; commit-titre en MAJUSCULES avec chiffre + verdict, corps = dispositif + contrôles ; `git add` explicite ; revue doc + portes.
+
+**Sigles** : A6.2 = sous-item 2 de A6 (résidence/flux) ; B13 = moteur de pensée (183 tâches internes, pas les 94 portes) ; J4 = or de rôles (2e annotateur 0,71, adjudication) ; palier 1 = natif 100–150 M, 3–6 Go, jugé au banc (50 octets, répétition ≤ 3) ; liste-h = tenseur en listes d'adresses (hubs + Huffman, valeurs quantifiées) ; DSH = DeepSeek Harness, l'agent.
+
+**Contradictions**
+1. `en-cours` « sessions/mandats **240/15** » vs audit « **261** dossiers, **16** mandats » ; la revue dit pourtant « compteurs » OK.
+2. `references` : « porte-sessions n'est pas tolérée » ; `en-cours` : « 91/3 … sessions rouge de circonstance … rejouée verte » ; or sessions.py : « ⚠ mandat périmé (940 min) ».
+3. roadmap, file : « non bloqué : N (le palier 1) » vs `natif-plan.md` : « la donnée (3–6 Go propres) | le palier 1 bloqué ».
+4. `contexte.md` recopie « AGENTS 1 200, en-cours 2 000, tâche 1 200 » puis « Ne pas recopier les budgets ici ».
+5. `en-cours` renvoie à `work/portes-1125-05h00/registre.txt`, absent du clone (`work/` inexistant) : passe invérifiable.
+6. Mineur : « onze champs » annoncés, douze dans `en-cours` (« Fait » en plus).
+
+**Note : 7/10.** Routage et règles clairs, mais compteurs faux, heartbeat périmé et registre absent empêchent de vérifier l'état seul.
+**Point restant :** réconcilier `en-cours` avec l'outillage (compteurs, heartbeat, registre) avant d'ouvrir un cycle.
 
 ## 3. Travail accompli
 
@@ -68,6 +92,11 @@
 - **T1** Run session audit and state checker
 - **T1** Read never-waiting queue tail
 - **T1** Read budget categories and dated markers
+- **T1** Check cited paths and door count
+- **T1** Check state field contract and counter check
+- **T1** Read roadmap intro and palier-1 references
+- **T1** Read state fields and native plan blockers
+- **T1** Check commit date and counters block
 
 ## 4. Mesures et résultats marquants
 

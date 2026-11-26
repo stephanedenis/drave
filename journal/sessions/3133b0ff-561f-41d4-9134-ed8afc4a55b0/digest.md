@@ -7732,3 +7732,169 @@ b9797bf8-0bc2-4c99-95d5-5d407c52838b [inactive] — Re-test humain ciblé
 ⏵ Note de branche de développement dans le quickstart (le clone public peut être en retard)
 
 - **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/produit/demarrage.md'); t=p.read_text()\nanchor=\"\"\"Le clone ne télécharge **pas** les sous-modules : `tools/docwatch` et `tools/structures`\nrestent absents. Le CLI fonctionne sans eux ; l'écart que cela produit est dit au § 3 … [822 caractères tronqués]`
+
+  ```
+ok
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+ create mode 100644 journal/sessions/74947af5-ce2e-400f-9db0-8f14e210946f/digest.md
+ create mode 100644 journal/sessions/74947af5-ce2e-400f-9db0-8f14e210946f/rapport.md
+ create mode 100644 journal/sessions/97c79989-7c08-4a4f-94c3-58afd1fa4677/digest.md
+ create mode 100644 journal/sessions/97c79989-7c08-4a4f-94c3-58afd1fa4677/rapport.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur les tests finaux du clone
+
+- **list_agents** `{}`
+
+  ```
+3ed98d2f-d84a-4fd4-a28b-cba95482c1c9 [inactive] — Test de lecture nouvel utilisateur
+21961e36-5f63-404d-ad2b-b3a08f3fa7c1 [inactive] — Test collaborateur humain
+fbce4013-0ca6-4a82-ab48-91ccd75dd454 [inactive] — Test agent IA nouveau
+9e8d85fb-99f4-4b6a-98f5-bb4a0cb74636 [inactive] — Re-test agent ciblé
+b9797bf8-0bc2-4c99-95d5-5d407c52838b [inactive] — Re-test humain ciblé
+4236535e-fe2f-43ad-be59-54958e93c96e [inactive] — Re-test humain final
+5871d785-ac05-4607-8085-914358f29f9b [inactive] — Re-test agent final
+74947af5-ce2e-400f-9db0-8f14e210946f [running] — Test clone neuf humain
+97c79989-7c08-4a4f-94c3-58afd1fa4677 [running] — Test clone neuf agent
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle final de l'arbre principal pendant les tests du clone
+
+- **bash** `{"command": "python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | tail -2; python3 tools/verifie_en_cours.py 2>&1 | tail -2; python3 tools/verifie_journal.py 2>&1 | tail -2; python3 tools/verifie_backlog.py 2>&1 | tail -2", "description": "Final main verifier … [24 caractères tronqués]`
+
+  ```
+revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  en-cours · 1584 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  journal · 57 jour(s) · 263 session(s) · 3235 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ```
+
+- **bash** `{"command": "bash tools/porte-tableaux.sh 2>&1 | tail -3; python3 tools/verifier_schemas.py 2>&1 | tail -2; bash tools/porte-etat.sh 2>&1 | tail -2; git status --short | head -6; git status -sb | head -1", "description": "Final main gates and status", "timeoutMs": 180000}`
+
+  ```
+✅ 2028 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 5372 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 48 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-11-25)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+  ✅ autotest : 6 cas, dont 3 refus attendus et 3 passes
+✅ porte état verte : aucun fait commité après le dernier état
+ M drave-core/gpu/drave_gpu.cu
+ M drave-core/gpu/drave_gpu.ptx
+ M drave-core/src/gpu.rs
+ M drave-core/src/main.rs
+## s/v7...origin/s/v7 [ahead 139]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture de l'objectif courant avant de conclure
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-c619ffd8-203f-4ec8-912a-3fdbe051c973","revision":1,"objective":"Rendre la documentation de Drave immédiatement utilisable, sans confusion, par un nouveau collaborateur humain et par un nouvel agent IA : chemins d'entrée explicites, vocabulaire et identifiants définis, état et chantiers lisibles, workflow de contribution et de commit vérifié, routing des tâches complet, cohérence des chiffres et des dates. Chaque amélioration est vérifiée par les portes documentaires et committée ; on s'arrête quand deux tests à froid indépendants (humain et agent) ne relèvent plus de confusion majeure.","phase":"active","roundsStarted":1,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur les deux tests finaux du clone neuf
+
+- **list_agents** `{}`
+
+  ```
+3ed98d2f-d84a-4fd4-a28b-cba95482c1c9 [inactive] — Test de lecture nouvel utilisateur
+21961e36-5f63-404d-ad2b-b3a08f3fa7c1 [inactive] — Test collaborateur humain
+fbce4013-0ca6-4a82-ab48-91ccd75dd454 [inactive] — Test agent IA nouveau
+9e8d85fb-99f4-4b6a-98f5-bb4a0cb74636 [inactive] — Re-test agent ciblé
+b9797bf8-0bc2-4c99-95d5-5d407c52838b [inactive] — Re-test humain ciblé
+4236535e-fe2f-43ad-be59-54958e93c96e [inactive] — Re-test humain final
+5871d785-ac05-4607-8085-914358f29f9b [inactive] — Re-test agent final
+74947af5-ce2e-400f-9db0-8f14e210946f [running] — Test clone neuf humain
+97c79989-7c08-4a4f-94c3-58afd1fa4677 [running] — Test clone neuf agent
+  ```
+
+### 🤖 Assistant
+
+⏵ Balayage final des chiffres et statuts périmés dans les docs d'entrée
+
+- **bash** `{"command": "grep -rnE \"\\b(46|49|80|81|82|83|84|85|86|90|91|93) portes\\b|\\b138 tests\\b|1 h 34|1 h 40|316 fiches|335 fiches|11 familles|onze familles|38 documents|2 276 lignes|close avec|1 ouvert\" README.md REPRISE.md AGENTS.md docs --include=*.md | grep -v archive | grep -v \"semaine-2\\|semai … [144 caractères tronqués]`
+
+  ```
+docs/pilotage/references-non-regression.md:60:Les passes du **24/11** (93 portes, 90/3, avant `coalescence`), du **23/11** (93, 87/5 après réparation de
+docs/pilotage/references-non-regression.md:61:`tableaux` et `ressources`) et celles du **18 au 21/11** (90–91 portes, deux structurelles) sont décrites dans
+  ```
+
+- **bash** `{"command": "grep -rn \"A6.2.*bloqu\\|bloqu.*A6.2\\|aucun MoE local\" docs README.md REPRISE.md AGENTS.md --include=*.md | grep -v archive | head -10; echo \"=== a977 ===\"; sed -n '18,22p' docs/pilotage/en-cours.md; echo \"=== liste-h next ===\"; grep -rn \"liste-h.*prochaine\\|prochaine.*liste-h\" … [113 caractères tronqués]`
+
+  ```
+docs/pilotage/backlog/dependances.md:208:| **bloqués** | `A3.4`, `A5.4`, `B1.5` | ressource externe nommée : on prend la ligne suivante (`A6.2` est **libre** — voir l'état A du 06/11) |
+docs/pilotage/chantiers.md:86:| **A — le moteur** | un flux de blocs typés peut-il tourner, se placer, se répartir, se rejouer ? | ✅ A1–A8 ; A3.4, A5.4, A6.2 bloqués ; A2.6 partiel ; A8.3 expliqué | **A2.6** (experts, A6.2 bloqué) ; réduire le lot | — | N, B (exécution) |
+docs/pilotage/plan-travail.md:153:- **La file** : si un chantier est bloqué (B10.3, A3.4, A5.4, A6.2, R2/R3/R5), on prend la
+docs/pilotage/semaine-2.md:129:- **Pas de N2, pas d'A6.2, pas de B10.3** : ce sont des lignes d'autres sessions ou des bloqués
+docs/pilotage/roadmap.md:50:| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** (Colab) ; **A5.4** : étude faite, M0/M1 hors rig, P1 tranché ; **A2.6 clos** ; **A6.2** : 17,3 Go lus = le **chargement**, pas les experts — il manque le **flux** ([A6.2](../../reports/rapport-a6.2-residence.md)) ; **coalescence, map-fold, impulsions** mesurés ([fiche](../../reports/rapport-consolidation-efferente.md)) ; **SpikeGPT-216M** (PPL 201), **Nord** 1,
+… [732 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur les deux tests finaux du clone
+
+- **list_agents** `{}`
+
+  ```
+3ed98d2f-d84a-4fd4-a28b-cba95482c1c9 [inactive] — Test de lecture nouvel utilisateur
+21961e36-5f63-404d-ad2b-b3a08f3fa7c1 [inactive] — Test collaborateur humain
+fbce4013-0ca6-4a82-ab48-91ccd75dd454 [inactive] — Test agent IA nouveau
+9e8d85fb-99f4-4b6a-98f5-bb4a0cb74636 [inactive] — Re-test agent ciblé
+b9797bf8-0bc2-4c99-95d5-5d407c52838b [inactive] — Re-test humain ciblé
+4236535e-fe2f-43ad-be59-54958e93c96e [inactive] — Re-test humain final
+5871d785-ac05-4607-8085-914358f29f9b [inactive] — Re-test agent final
+74947af5-ce2e-400f-9db0-8f14e210946f [running] — Test clone neuf humain
+97c79989-7c08-4a4f-94c3-58afd1fa4677 [running] — Test clone neuf agent
+  ```
+
+### 🤖 Assistant
+
+⏵ Le quickstart demandait `--recurse-submodules` avec des URLs locales : un clone public échouerait ; je sépare clone public et sous-modules optionnels
+
+- **bash** `{"command": "sed -n '14,35p' docs/produit/demarrage.md", "description": "Read clone section"}`
+
+  ```
+## 1. Cloner
+
+```bash
+git clone --recurse-submodules https://github.com/stephanedenis/drave.git
+cd drave
+```
+
+> **Les sous-modules.** `tools/structures` (les données de S) et `tools/docwatch` sont des
+> sous-modules ; sur cette machine leurs URLs sont **locales** (`/home/stephane/...`) et Git
+> refuse le transport `file` par défaut : ajoutez `-c protocol.file.allow=always` à la commande
+> (`git -c protocol.file.allow=always clone --recurse-submodules …`), ou lancez
+> `git -c protocol.file.allow=always submodule update --init` après le clone. Le produit
+> (`analyser`, `evaluer`, `restituer`) fonctionne **sans** eux ; seules les pages de S en ont
+> besoin.
+
+```text
+Cloning into 'drave'...
+```
+
+Le clone ne télécharge **pas** les sous-modules : `tools/docwatch` et `tools/structures`
+restent absents. Le CLI fonctionne sans eux ; l'écart que cela produit est dit au § 3.
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/produit/demarrage.md'); t=p.read_text()\nold=\"\"\"```bash\ngit clone --recurse-submodules https://github.com/stephanedenis/drave.git\ncd drave\n```\n\n> **Les sous-modules.** `tools/structures` (les données de S) et `tools/docwa … [2730 caractères tronqués]`
