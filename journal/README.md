@@ -123,12 +123,12 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `2cc1ad4a` | Tu travailles dans le dépôt | 2026-11-05 19:25 | 1.1 h | 1 | 96 | 2 | 0 | [rapport](sessions/2cc1ad4a-373e-4362-a341-3c4a630c2e0c/rapport.md) |
 | `2f51f17f` | Tâche autonome de mesure, dans | 2026-10-22 08:14 | 0.2 h | 1 | 17 | 0 | 0 | [rapport](sessions/2f51f17f-f47c-49d5-958f-cafecd3fe01e/rapport.md) |
 | `2fd56aa5` | Dépôt /home/stephane/GitHub/Qtrinet, f | 2026-10-27 18:48 | 0.3 h | 1 | 37 | 0 | 0 | [rapport](sessions/2fd56aa5-7b9b-40b0-9470-05c74b032d55/rapport.md) |
-| `3133b0ff` | Clarifier le dossier docs pour efficacité | 2026-11-25 13:01 | 9.8 h | 5 | 404 | 2 | 16 | [rapport](sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/rapport.md) |
+| `3133b0ff` | Clarifier le dossier docs pour efficacité | 2026-11-25 13:01 | 9.9 h | 5 | 408 | 2 | 17 | [rapport](sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/rapport.md) |
 | `3144cf23` | Tu travailles dans le dépôt | 2026-11-05 14:47 | 1.3 h | 1 | 83 | 6 | 0 | [rapport](sessions/3144cf23-6004-46ef-bc3d-f05d81c0cff6/rapport.md) |
 | `31f26a6e` | Tu es un relecteur ADVERSARIAL | 2026-10-02 19:26 | 0.4 h | 1 | 111 | 1 | 0 | [rapport](sessions/31f26a6e-65f5-480d-be32-36b9f425b3dd/rapport.md) |
 | `338f8b55` | Tu travailles dans le dépôt | 2026-11-06 18:33 | 2.1 h | 1 | 101 | 0 | 0 | [rapport](sessions/338f8b55-bcd5-464a-a63e-b97381eff55d/rapport.md) |
 | `34e1d4be` | Tu es relecteur ADVERSE. Tu | 2026-10-02 09:52 | 0.1 h | 1 | 53 | 0 | 0 | [rapport](sessions/34e1d4be-3708-4065-ae77-eca21f86e857/rapport.md) |
-| `3b84c6f5` | Tu es un DÉVELOPPEUR qui | 2026-11-25 22:49 | 0.0 h | 1 | 28 | 0 | 0 | [rapport](sessions/3b84c6f5-5ac2-4bc4-864a-0da6d0da6237/rapport.md) |
+| `3b84c6f5` | Tu es un DÉVELOPPEUR qui | 2026-11-25 22:49 | 0.1 h | 1 | 35 | 0 | 0 | [rapport](sessions/3b84c6f5-5ac2-4bc4-864a-0da6d0da6237/rapport.md) |
 | `3ccd8d09` | Tu travailles dans le dépôt | 2026-11-06 18:33 | 1.8 h | 1 | 117 | 0 | 0 | [rapport](sessions/3ccd8d09-9820-4da4-963b-6d84a0ffb141/rapport.md) |
 | `3d5618a0` | Tu écris un **document de | 2026-10-02 15:02 | 0.3 h | 1 | 85 | 1 | 0 | [rapport](sessions/3d5618a0-4e3a-45bb-943d-a72c753fb7da/rapport.md) |
 | `3de141c0` | Tu travailles dans le dépôt | 2026-10-29 11:32 | 0.3 h | 1 | 75 | 4 | 0 | [rapport](sessions/3de141c0-089b-4ceb-8a2e-bd6d83044a5f/rapport.md) |

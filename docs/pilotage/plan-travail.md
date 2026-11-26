@@ -157,7 +157,7 @@ supprimer).
 
 ## 8. La mise en route
 
-1. **Ouvrir les sessions** : N2 (GPU, à ouvrir), L/B13 (reprise de `e181ce02`), S (structures, à ouvrir), D/R/A (reprise de `fe3c05f0`) ; chacune crée ou reprend son `journal/sessions/<id>/plan.md` (les onze champs), réserve son territoire (§ 3) et met à jour sa section dans `en-cours` **via le hub**.
+1. **Ouvrir les sessions** : N2 (GPU, à ouvrir), L/B13 (reprise de `e181ce02`), S (structures, à ouvrir), D/R/A (reprise de `fe3c05f0`) ; chacune crée ou reprend son `journal/sessions/<id>/plan.md` (les douze champs), réserve son territoire (§ 3) et met à jour sa section dans `en-cours` **via le hub**.
 2. **Vérifier** : `sessions.py --check --strict` (aucun recouvrement), `surveille_sessions.py` (les
    orphelins), `revue_documentation.py` (compteurs).
 3. **Premier checkpoint** : le hub intègre les quatre sections, met à jour la roadmap et note le
@@ -204,7 +204,7 @@ depuis la racine du dépôt.
 **Le premier prompt (à coller dans chaque terminal).**
 
 > Tu es la session `<rôle>`. Lis `AGENTS.md`, `docs/pilotage/en-cours.md` et **seulement** le
-> document de ta tâche. Crée (ou reprends) `journal/sessions/<id>/plan.md` avec les onze champs,
+> document de ta tâche. Crée (ou reprends) `journal/sessions/<id>/plan.md` avec les douze champs,
 > réserve ton territoire, puis exécute la prochaine action nommée ci-dessus. Un fait = mesure +
 > contrôle négatif + fiche + `en-cours` + commit (`git add` explicite). Ne touche pas à
 > `en-cours`, `roadmap`, `chantiers`, `AGENTS` sans le hub. À la fin du cycle, rends ta ligne

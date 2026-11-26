@@ -484,3 +484,67 @@ Date:   Wed Nov 25 22:46:22 2026 -0500
 … [129 caractères tronqués]
   ```
 
+- **bash** `{"command": "cd /tmp/drave-clone-final && git show HEAD -- docs/pilotage/roadmap.md docs/pilotage/en-cours.md docs/methode/contexte.md | grep -E \"^[-+][^-+]\" | head -30", "description": "Voir les corrections du commit final"}`
+
+  ```
+-Le **T0** est un **plafond global de 4 000 mots** : les budgets individuels (AGENTS 1 200, en-cours 2 000,
+-tâche 1 200) sont des **maxima**, pas une somme. Un état à 2 000 mots ne laisse pas 1 200 mots de tâche ;
++Le **T0** est un **plafond global de 4 000 mots** : les budgets individuels sont des **maxima**, pas une somme. Un état à 2 000 mots ne laisse pas 1 200 mots de tâche ;
+-**Mis à jour : 2026-11-25, 13 h 15 HNE (nuit close ; passe 94 portes, 91/3)**
++**Mis à jour : 2026-11-25, 22 h 45 HNE (nuit close ; passe 94 portes, 91/3)**
+-| sessions / mandats | **240** / **15** | `python3 tools/audit_sessions.py` |
+-| dernière passe | **25/11 05 h 00** : **94** portes, **91/3** — `indice` (876 s) et `melange` (110 s) structurelles, `sessions` **rouge de circonstance** (heartbeat rafraîchi, **rejouée verte après la passe**) ; `coalescence` verte | `work/portes-1125-05h00/registre.txt` — lire `awk '$1 ~ /^porte-/ && $2'` |
++| sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
++| dernière passe | **25/11 05 h 00** : **94** portes, **91/3** — `indice` (876 s) et `melange` (110 s) structurelles, `sessions` **rouge de circonstance** (heartbeat rafraîchi, **rejouée
+… [536 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /tmp/drave-clone-final && grep -rn -i \"N2\" docs/pilotage/backlog/dependances.md | sed -n '1,12p'; echo \"===CLOS===\"; grep -rn \"N2[^.]*clos\\|clos[^.]*N2\" docs/ | head", "description": "Confirmer absence de N2 clos"}`
+
+  ```
+24:où il est bloqué : `R11` dépendait de `N2`, qui plafonne à **2,708** — alors que la hiérarchie est
+25:justement le levier que `N2` n'a pas encore essayé.
+87:| **N2** | en cours | N1 (acquis) | — | N5, R11 | [N2-distillation.md](N2-distillation.md) |
+89:| **N4** | partiel | — | N2 (plafond) | N5 | [N4-usage-sft.md](N4-usage-sft.md) |
+90:| **N5** | sans fiche | N2 (dure), N4 (dure) | — | — | — |
+103:| **R11** | spécifiée | R01 (dure), N1 (acquis), N2 (dure) | — | R12, R21 | [R11-contexte-hierarchique.md](R11-contexte-hierarchique.md) |
+105:| **R13** | mesurée | — | N2 (plafond) | — | [R13-tokenisation-bpe.md](R13-tokenisation-bpe.md) |
+164:| **N2** | en cours | `N1` acquis ; la **fenêtre 1 024** est la recette | la **porte propre (0,29)** ; R1.1/R1.2 |
+165:| **N4** | partiel | aucune arête dure ; `N2` est un plafond | la **consigne courte**, tenue à l'écart |
+169:porte** ; `N5` attend `N2` et `N4` ; R1/R2/R3 attendent **N2** et le banc ; **A2.6** et **N3**
+185:1. **La hiérarchie est portée par N2.** `R11` en mesure la fenêtre et **attend N2** : sa
+187:   hiérarchie de N2, qui porte donc deux choses — sa porte `< 2,5` et le changement d'architecture.
+===CLOS===
+docs/pilotage/roadma
+… [1027 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /tmp/drave-clone-final && git status --porcelain | head -3; echo \"(vide = intact)\"", "description": "Vérifier que le clone est intact"}`
+
+  ```
+(vide = intact)
+  ```
+
+- **send_message** `{"agent_id": "3133b0ff-561f-41d4-9134-ed8afc4a55b0", "message": "VALIDATION FINALE /tmp/drave-clone-final @105cd4205 — lecture seule, clone intact (git status vide). 6 points :\n1. Compteurs — CORRIGÉ. en-cours.md : « sessions / mandats | **voir l'outil** | python3 tools/audit_sessions.py ». L'outil … [1950 caractères tronqués]`
+
+  ```
+message delivered to agent 3133b0ff-561f-41d4-9134-ed8afc4a55b0
+  ```
+
+### 🤖 Assistant
+
+⏵ Validation terminée, clone intact
+
+**Validation finale** — `/tmp/drave-clone-final` @ `105cd4205`, lecture seule, `git status` vide.
+
+1. **Compteurs — corrigé.** `en-cours.md` : « sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` ». L'outil rend « 263 dossier(s) · 247 archive(s) · 16 mandat(s) » (14 terminés, 2 ouverts = les 2 sessions listées). Le « 240 / 15 » a disparu (vérifié dans le diff de HEAD).
+2. **Heartbeat — corrigé.** `en-cours.md:46` : « heartbeat à rafraîchir (mandat actif) » ; `references-non-regression.md:41` : « Un **heartbeat** peut redevenir périmé après une passe » + `sessions.py --status` et rejeu de `porte-sessions`. Cohérent, pas contradictoire.
+3. **N2 — corrigé.** `roadmap.md:52` ne dit plus « clos » : « N2 : fenêtre 1 024 à 2,4759 / 2,4373 (sous 2,5), porte propre 2,7856 » ; `backlog/index.md:79` et `dependances.md:164` disent « en cours ». Contradiction éteinte.
+4. **Budgets — corrigé.** `contexte.md:49` : « **Ne pas recopier les budgets ici** » ; l'énumération « AGENTS 1 200, en-cours 2 000, tâche 1 200 » a été supprimée dans ce commit. Source unique `tools/taille_documents.py`, qui passe (✅).
+5. **Registre — corrigé.** `en-cours.md:73` : « (local, non versionné ; un clone public ne le porte pas) » ; `references-non-regression.md:12` : « `work/` n'est pas versionné : un clone public ne porte pas le registre ; la passe se rejoue ».
+6. **Onze / douze — partiel.** `continuite.md:111` annonce « ses **onze champs** » ; `en-cours.md` porte ces onze-là **plus** « **Fait** » = douze. L'outil (`verifie_en_cours.py`, `CHAMPS_SESSION`) exige les onze et tolère `Fait` : **simple tolérance**, pas une contradiction gênante — `Fait` apporte le chiffre et ne nuit pas à la reprise. Seul défaut : le mot « onze » est littéralement inexact (même formulation dans `docs/pilotage/README.md:39` et `plan-travail.md:160/207`).
+
+**Note : 9/10** — prêt à agir sans supervision. Aucun défaut bloquant. La publication remote (`s/v7` en avance) est une décision humaine, non comptée.
+
+**Seul point restant** : harmoniser « onze champs » → « douze » (ou « onze requis + Fait ») dans `continuite.md`, `README.md` de pilotage et `plan-travail.md`.
+

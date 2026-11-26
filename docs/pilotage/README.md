@@ -36,7 +36,7 @@ qu'une porte est rouge** (les rouges tolérées).
 
 | fichier | écrit par | contenu |
 |---|---|---|
-| `en-cours.md` | le **hub** (une session à la fois) | l'état court : synthèse, chantiers, sessions actives (onze champs), questions |
+| `en-cours.md` | le **hub** (une session à la fois) | l'état court : synthèse, chantiers, sessions actives (douze champs), questions |
 | `plan-travail.md` | le **hub** | les quatre sessions, les territoires, la cadence, la surveillance |
 | `roadmap.md` | le **hub** | l'ordre des chantiers, les états, la prochaine action |
 | `chantiers.md` | le **hub** | les relations, la vision à jour, la capacité |

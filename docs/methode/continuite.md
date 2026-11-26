@@ -108,9 +108,9 @@ jamais `--amend` sur le commit d'un autre.
 À la fin d'un cycle, `en-cours` doit permettre de reprendre sans contexte :
 
 - la **date** est celle du dernier commit ;
-- **« Sessions en cours »** : une sous-section par session active, avec ses **onze champs** (Id, rôle,
+- **« Sessions en cours »** : une sous-section par session, avec les **champs** (Id, rôle,
   plan, ambition, stratégie, objectif final, action, autres sessions, prochaine action, bloquants,
-  journal) ;
+  journal, **Fait**) ;
 - **« Les chantiers et leurs bloquants »** : A/B/N/R, bloquant non vide ;
 - **« Ce qui reste »** nomme la **prochaine action** ;
 - les **questions ouvertes** sont celles qui bloquent, pas celles qui sont déjà tranchées ;

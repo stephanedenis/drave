@@ -489,3 +489,421 @@ docs/pilotage/chantiers.md:91:| **L — le bloc langue** (nouveau) | le CPU peut
 README.md:34:`bash tools/porte-produit.sh` (18 contrôles, ~4 min).
   ```
 
+### 🤖 Assistant
+
+⏵ Lecture de REPRISE.md (clone, portes, 6 rouges attendues)
+
+- **bash** `{"command": "cd /tmp/drave-clone-final && wc -l REPRISE.md && sed -n '1,140p' REPRISE.md", "description": "Read REPRISE.md first half"}`
+
+  ```
+178 REPRISE.md
+# Reprise — démarrer une session de travail
+
+> **Check-list, pas un état.** L'état vit dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; le plan
+> dans [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; l'ancien index par module est archivé
+> ([`docs/archive/etat-modules-2026-10-10.md`](docs/archive/etat-modules-2026-10-10.md)). Ce fichier ne dit que : quoi lire, quoi vérifier,
+> quels pièges éviter, et où écrire. Le détail mesuré est dans [`reports/`](reports/) — **une fiche
+> par expérience**. Version longue d'avant le 2026-10-10 :
+> [`journal/2026-10-10/reprise-historique.md`](journal/2026-10-10/reprise-historique.md).
+
+**Vous arrivez ?** Ce fichier est la **check-list d'une session**, pas une introduction. Le parcours
+est [`docs/theorie/parcours.md`](docs/theorie/parcours.md) (profil 6) ; le produit
+[`docs/produit/demarrage.md`](docs/produit/demarrage.md) ; le vocabulaire
+[`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) § « Lire les identifiants ».
+
+## 1. Les cinq premières minutes
+
+```bash
+date                                   # le fuseau réel (HNE en hiver, HAE en été) : on LIT l'horloge
+git log --oneline -5                   # ce qui
+… [9616 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du quickstart produit `docs/produit/demarrage.md` (clone, 6 rouges)
+
+- **bash** `{"command": "cd /tmp/drave-clone-final && ls docs/produit/ && wc -l docs/produit/demarrage.md && sed -n '1,150p' docs/produit/demarrage.md", "description": "Read docs/produit/demarrage.md"}`
+
+  ```
+ci.md
+demarrage.md
+exemples.md
+README.md
+329 docs/produit/demarrage.md
+# Démarrage en 5 minutes
+
+> **Ce que ce document est.** Le parcours le plus court pour installer **drave** et lancer
+> les commandes. Il part d'un **clone public** et ne suppose aucun fichier du dépôt de
+> développement. Chaque commande et chaque sortie ont été **rejouées le 2026-11-15** sur un
+> clone neuf (commit **7f1519f**, Python **3.13.16**, pip **26.2.1**), sans clé DeepSeek.
+> Le relevé complet, les temps et le contrôle négatif sont dans
+> [`reports/rapport-quickstart.md`](../../reports/rapport-quickstart.md) et
+> [`reports/quickstart.json`](../../reports/quickstart.json).
+
+**Prérequis** : Python **3.10+**, `git`, un terminal. Aucun GPU, aucun modèle, aucune clé pour
+le chemin par défaut : le produit est **CPU, hors ligne et déterministe**.
+
+## 1. Cloner
+
+```bash
+git clone https://github.com/stephanedenis/drave.git
+cd drave
+```
+
+> **Les sous-modules (optionnels).** `tools/structures` (les données de S) et `tools/docwatch`
+> sont des sous-modules. Le clone ci-dessus ne les prend pas : le produit (`analyser`, `evaluer`,
+> `restituer`) fonctionne **sans** eux. Pour les initialiser — si leurs URLs sont acces
+… [5268 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification croisée : nombre réel de contrôles, sous-modules, durées, en-cours
+
+- **bash** `{"command": "cd /tmp/drave-clone-final && echo '--- compte des contrôles ---' && grep -cE '^dit (✅|❌)' tools/porte-produit.sh; grep -nE '^dit (✅|❌)|^ko=|^if ' tools/porte-produit.sh | head -40; echo '--- .gitmodules ---' && cat .gitmodules", "description": "Count checks in porte-produit and read git … [9 caractères tronqués]`
+
+  ```
+--- compte des contrôles ---
+0
+8:ko=0
+34:if sortie=$(python3 tools/drave.py profils --texte "Le chat dort." --json 2>&1) \
+51:if [ -n "$a" ] && [ "$a" = "$b" ]; then dit ✅ "rejeu : $a deux fois"; else dit ❌ "rejeu instable : '$a' vs '$b'"; ko=1; fi
+53:if python3 tools/tests/test_produit.py >/tmp/porte-produit-tests.log 2>&1; then
+59:if python3 tools/tests/test_evaluer_strict.py >/tmp/porte-produit-strict.log 2>&1; then
+65:if python3 tools/verifier_schema_produit.py --gold 20 >/tmp/porte-produit-valide.log 2>&1; then
+71:if python3 tools/tests/test_produit_libre.py >/tmp/porte-produit-libre.log 2>&1; then
+77:if sortie=$(python3 tools/drave.py restituer "Le chat dort." 2>&1) \
+84:if sortie=$(python3 tools/drave.py restituer "Le chat dort." --canonique --json 2>&1) \
+98:if sortie=$(python3 tools/drave.py restituer "Le chat dort." --roles --json 2>&1) \
+113:if python3 tools/tests/test_restitution.py >/tmp/porte-produit-restitution.log 2>&1; then
+119:if python3 tools/tests/test_restitution_v2.py >/tmp/porte-produit-restitution-v2.log 2>&1; then
+125:if python3 tools/tests/test_schema_produit.py >/tmp/porte-produit-schema.log 2>&1; then
+132:if [ "$code" -eq 3 ] && printf '%s' "$refus" | py
+… [545 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /tmp/drave-clone-final && echo '=== README durées/portes ===' && grep -n -i \"toutes-les-portes\\|5 h\\|heures\\|4 min\\|durée\\|passe\" README.md; echo '=== README dépôt dev/S ===' && grep -n -i \"dépôt de développement\\|sous-module\\|structures\" README.md", "description": "Grep R … [39 caractères tronqués]`
+
+  ```
+=== README durées/portes ===
+34:`bash tools/porte-produit.sh` (18 contrôles, ~4 min).
+48:sait pas ce qui se passe dedans, et on ne peut ni le découper ni le répartir.
+126:**Le transport existe** : deux processus se passent des flux (protocole **v5**, modes dense / listes / blocs / lot
+160:   **qualité de traducteur** : la traduction est-elle fidèle, et le sens passe-t-il ?
+304:bash tools/toutes-les-portes.sh        # toutes les portes (~5 h)
+313:à 0,694×) ; le **tagger API à 0,9572** contre 0,8625 hors ligne (+9,47, pour deux centimes les 612 phrases) ;
+=== README dépôt dev/S ===
+36:**Mesuré au 20/11 (dépôt de développement)** : POS **86,25 %** en français (**95,75 %** avec l'option `--tagger`),
+275:| le **serveur de documentation** (sous-module) | `tools/docwatch/` · [dépôt public](https://github.com/stephanedenis/docwatch) |
+281:**Sous-module.** `tools/docwatch/` est un dépôt Git indépendant. Après un clone :
+  ```
+
+### 🤖 Assistant
+
+⏵ Comptage exact des contrôles de `porte-produit.sh` et lecture complète
+
+- **read** `{"file_path": "/tmp/drave-clone-final/tools/porte-produit.sh"}`
+
+  ```
+<path>/tmp/drave-clone-final/tools/porte-produit.sh</path>
+<type>file</type>
+<content>
+1: #!/usr/bin/env bash
+2: # porte-produit — le premier produit : la CLI répond, le JSON est valide, le rejeu est identique.
+3: #
+4: # Ce qu'elle vérifie : `drave --version`, `analyser` (fr et en) rend un JSON parsable avec des
+5: # étiquettes, `rejouer` rend le même sha256 deux fois, et le smoke test passe.
+6: set -uo pipefail
+7: cd "$(dirname "$0")/.." || exit 1
+8: ko=0
+9: dit() { printf '  %s %s\n' "$1" "$2"; }
+10: 
+11: ver=$(python3 tools/drave.py --version 2>&1)
+12: case "$ver" in drave*) dit ✅ "version : $ver" ;; *) dit ❌ "version : $ver"; ko=1 ;; esac
+13: 
+14: for langue in fr en; do
+15:   case "$langue" in
+16:     fr) texte="Le chat dort sur le toit." ;;
+17:     en) texte="The cat sleeps on the roof." ;;
+18:   esac
+19:   sortie=$(python3 tools/drave.py analyser "$texte" --langue "$langue" --json 2>&1)
+20:   if printf '%s' "$sortie" | python3 -c "
+21: import json, sys
+22: d = json.load(sys.stdin)
+23: assert d['langue'] == '$langue', d.get('langue')
+24: assert len(d['etiquettes']) > 5, len(d['etiquettes'])
+25: assert any(e['niveau'] == 'syntagme' for e in d['etiquettes'])
+26: assert any(e['n
+… [6103 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture de `en-cours.md` (heure, compteurs, registre, publication)
+
+- **bash** `{"command": "cd /tmp/drave-clone-final && wc -w docs/pilotage/en-cours.md && sed -n '1,90p' docs/pilotage/en-cours.md", "description": "Read start of en-cours.md"}`
+
+  ```
+1608 docs/pilotage/en-cours.md
+# En ce moment
+
+**Mis à jour : 2026-11-25, 22 h 45 HNE (nuit close ; passe 94 portes, 91/3)**
+
+> **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
+>
+> **Comment lire.** Identifiants (`A6.2`, `B13`, `J4`) et sigles : [roadmap](roadmap.md) § « Lire les identifiants ».
+>
+> **Qui écrit ici** : **une** session à la fois ; `python3 tools/sessions.py --status` avant d'écrire. Les autres
+> rendent un **diff** (voir [continuité](../methode/continuite.md)).
+
+## Sessions en cours
+
+> Contrat : [`continuite.md`](../methode/continuite.md) · sessions terminées :
+> [`journal/sessions/`](../../journal/sessions/). Chaque session expose son mandat dans son
+> `plan.md` (`python3 tools/sessions.py --status`). **Une session écrit l'état à la fois** :
+> le hook pre-commit refuse un fait sans ligne d'état ; une session arrêtée passe `État : en pause`.
+>
+> **Règle 11** : serveurs locaux arrêtés ; professeurs par l'**API DeepSeek** ; GPU à Drave.
+
+### Session `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Coût, les deux usages de DeepSeek *(en pause)*
+
+- **Id** : `a9775987-49a7-4c03-82b1-375e8f0c5e03` — [`plan.md`](../../
+… [8289 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /tmp/drave-clone-final && grep -n -i \"rouge\\|18\\|sous-module\\|structures\" docs/produit/demarrage.md | head -30; echo '=== README 270-310 ===' && sed -n '265,315p' README.md", "description": "Grep demarrage rouges and read README tail"}`
+
+  ```
+21:> **Les sous-modules (optionnels).** `tools/structures` (les données de S) et `tools/docwatch`
+22:> sont des sous-modules. Le clone ci-dessus ne les prend pas : le produit (`analyser`, `evaluer`,
+24:> `git submodule update --init --recursive` ; sur cette machine, l'URL de `tools/structures` est
+33:Le CLI fonctionne sans sous-modules ; l'écart que cela produit est dit au § 3.
+61:(les sous-modules restent optionnels, voir § 1) :
+78:**Sans le sous-module S**, `bash tools/porte-produit.sh` a **6 contrôles rouges attendues sur 18**
+86:## 3. Les commandes (sorties d'un clone sans sous-module)
+89:> `tools/structures` (son URL dans `.gitmodules` est un chemin local). C'est ce qu'un débutant
+90:> obtient. Le dépôt de développement, avec ce sous-module, rend `rôle=agent`, `GV → chat`, et
+108:**Clone sans `tools/structures`** : `rôle=objet` ; le dépôt de développement rend `rôle=agent` et `→ chat`.
+132:**Clone sans `tools/structures`** : F1 **81,88 %**, attachement **88,70 %** ; le dépôt de développement rend F1 **79,02 %**, attachement **99,58 %**.
+142:POS         exactitude 86.25 %  (fermé 93.73 %, ouvert 79.18 %)
+=== README 270-310 ===
+| vous cherchez… | allez à |
+|---|---|
+| **l'état c
+… [3931 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle de l'heure, des compteurs et de la note de publication dans `en-cours`
+
+- **bash** `{"command": "cd /tmp/drave-clone-final && grep -n -i \"clone\\|registre\\|sessions / mandats\\|heartbeat\\|publication\\|publi\" docs/pilotage/en-cours.md | head -30", "description": "Grep en-cours for clone/registre/heartbeat"}`
+
+  ```
+46:- **Bloquants** : heartbeat à rafraîchir (mandat actif). **Journal** : [la session](../../journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/).
+72:| sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
+73:| dernière passe | **25/11 05 h 00** : **94** portes, **91/3** — `indice` (876 s) et `melange` (110 s) structurelles, `sessions` **rouge de circonstance** (heartbeat rafraîchi, **rejouée verte après la passe**) ; `coalescence` verte | `work/portes-1125-05h00/registre.txt` (local, non versionné ; un clone public ne le porte pas) — lire `awk '$1 ~ /^porte-/ && $2'` |
+98:**Publication** : `s/v7` est **en avance** sur `origin/s/v7` ; le clone public **distant** ne porte pas les docs du 25/11, alors qu'un clone **local** du dépôt passe la revue — **pousser** (décision humaine).
+  ```
+
+- **bash** `{"command": "cd /tmp/drave-clone-final && date && git log -1 --format='%H%n%ad%n%cd' --date=iso && echo '--- mtimes ---' && stat -c '%y %n' docs/pilotage/en-cours.md docs/produit/demarrage.md README.md REPRISE.md", "description": "Check system time, commit date and file mtimes"}`
+
+  ```
+mer 25 nov 2026 22:51:50 EST
+105cd420597d55e56d2a99563c743ce632bfa648
+2026-11-25 22:46:22 -0500
+2026-11-25 22:46:22 -0500
+--- mtimes ---
+2026-11-25 22:49:17.421017647 -0500 docs/pilotage/en-cours.md
+2026-11-25 22:49:17.423691909 -0500 docs/produit/demarrage.md
+2026-11-25 22:49:17.408456367 -0500 README.md
+2026-11-25 22:49:17.409017620 -0500 REPRISE.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture de la fin de `en-cours.md` (reste, publication, heartbeat)
+
+- **bash** `{"command": "cd /tmp/drave-clone-final && sed -n '85,135p' docs/pilotage/en-cours.md", "description": "Read en-cours tail and publication note"}`
+
+  ```
+| **R — le lecteur** | **J4** | J4 (décision humaine) ; Panini (26 signatures) ; R4.4 (vérité humaine des scans) | **J4** ; Panini ; R2/R3 attendent N5/N4 |
+| **C1** **C2** **C3** **C4** **C5** **C6** **C7** | hors graphe (transférés au journal) | aucun (hors plan) | — |
+| **Backlog — graphe** | **37 fiches, 43 arêtes, 3 à la frontière** | — (1 ligne sans fiche) | `verifie_backlog.py` |
+
+
+## Ce qui reste
+
+**Listes** : clos — la qualité suit le **pas d'apprentissage** (~5,5e-4 ; au-dessus, le dense diverge) ; le format vit par le **bus**.
+**N** : un run à `--compteur-suite` (données neuves) ; la porte propre (0,29) ; N4.
+**A** : les clusters et les bandes d'A2.6 ; A3.4 (Colab), A5.4 (FPGA : M0/M1, P2, RTL), A6.2.
+**R** : la décision de routage du tagger (option b) ; J4 — l'or de rôles mesuré (second annotateur **0,71**, adjudication à faire).
+**B** : B13 (gold neuronal) ; B10.3. **Panini** : 26 signatures V14, calibration 42/44. **L** : la pragmatique, r353.
+**D** : 11 livres Wikisource, Gutenberg.
+**Publication** : `s/v7` est **en avance** sur `origin/s/v7` ; le clone public **distant** ne porte pas les docs du 25/11, alors qu'un clone **local** du dépôt passe la revue — **pousser*
+… [1359 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /tmp/drave-clone-final && grep -n -i \"porte-produit\\|4 min\\|durée\\|minutes\" reports/rapport-quickstart.md | head -20; echo '--- quickstart json ---'; python3 - <<'EOF'\nimport json\ntry:\n    d=json.load(open('reports/quickstart.json'))\n    print(type(d), list(d)[:20] if isinst … [146 caractères tronqués]`
+
+  ```
+1:# T3 — le démarrage en 5 minutes : clone public, installation, trois commandes, JSON, tagger, erreurs
+68:Le « 5 minutes » est humain : lecture, activation, vérification. La machine fait le reste en
+69:**13,64 s** ; le document est écrit pour tenir en cinq minutes de lecture et d'exécution.
+194:clone public. C'est le compromis honnête : le parcours de 5 minutes **tient**, la qualité
+--- quickstart json ---
+<class 'dict'> ['schema', 'version', 'date', 'tache', 'document', 'verdict', 'environnement', 'temps_s', 'commandes', 'tagger', 'erreurs', 'controle_negatif', 'fichiers']
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection du diff du commit de validation pour repérer ce qui a été corrigé
+
+- **bash** `{"command": "cd /tmp/drave-clone-final && git show --stat --oneline HEAD | head -20 && echo '=== DIFF ===' && git show HEAD -- README.md REPRISE.md docs/produit/demarrage.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md | head -300", "description": "Show HEAD commit diff for key docs"}`
+
+  ```
+105cd4205 DOCS — CLONE NEUF SANS SOUS-MODULE : 6 ROUGES DE PORTE-PRODUIT DOCUMENTÉES, N2 RETIRÉ DES CLOS, COMPTEURS ET REGISTRE NON VERSIONNÉS, HEARTBEAT SIGNALÉ, BUDGETS SANS RECOPIE
+ README.md                                          |  11 +-
+ docs/methode/contexte.md                           |   3 +-
+ docs/pilotage/en-cours.md                          |  10 +-
+ docs/pilotage/references-non-regression.md         |   5 +
+ docs/pilotage/roadmap.md                           |   2 +-
+ docs/produit/demarrage.md                          |   7 +-
+ journal/2026-11-25/README.md                       |   5 +-
+ journal/2026-11-25/docs.md                         |   3 +-
+ journal/README.md                                  |   4 +-
+ .../3133b0ff-561f-41d4-9134-ed8afc4a55b0/digest.md | 191 ++++++++++++++++++++
+ .../rapport.md                                     |  17 +-
+ .../74947af5-ce2e-400f-9db0-8f14e210946f/digest.md | 197 +++++++++++++++++++++
+ .../rapport.md                                     |  31 +++-
+ .../97c79989-7c08-4a4f-94c3-58afd1fa4677/digest.md |  37 ++++
+ journal/sessions/MANIFEST.md                       |   8 +-
+ 15 files changed, 492 insertions(+), 39 deletions(-)
+=== DIF
+… [8525 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche des 6 rouges réellement observées dans la session de validation
+
+- **bash** `{"command": "cd /tmp/drave-clone-final && grep -n -i \"6 rouges\\|six rouges\\|rouges attendues\\|porte-produit\" journal/sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/digest.md | head -20", "description": "Grep parent session digest for 6 reds"}`
+
+  ```
+7979:Sans sous-module : les 5 commandes passent (code 0), mais le produit se dégrade (rôle=objet au lieu de rôle=agent ; F1 81,88 %/attachement 88,70 % au lieu de 79,02 %/99,58 %). Surtout, porte-produit.sh échoue : 6 contrôles rouges sur 18 (tests rôle=agent, alternative, exemples de doc).
+7983:2. README : « porte-produit.sh (10 contrôles, ~2 min) » ; le script en exécute 18, prend ~4-5 min et sort rouge ici.
+7989:Note : 7/10. Point restant : documenter le mode sans sous-module de porte-produit.sh (6 rouges attendues, 18 contrôles, ~4 min) — sinon le premier contributeur croit le dépôt cassé.
+8003:**Sans sous-module** : les 5 commandes passent (code 0), mais le produit se dégrade (`rôle=objet` au lieu de `rôle=agent` ; F1 81,88 %/attachement 88,70 % au lieu de 79,02 %/99,58 %). Surtout, `porte-produit.sh` échoue : **6 contrôles rouges sur 18** (tests `rôle=agent`, `alternative`, exemples de doc).
+8007:2. README : « porte-produit.sh (10 contrôles, ~2 min) » ; le script en exécute **18**, prend ~4-5 min et sort rouge ici.
+8013:**Note : 7/10.** Point restant : documenter le mode sans sous-module de `porte-produit.sh` (6 rouges attendues, 18 contrôles, ~4 min) — sinon le premier contr
+… [1037 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /tmp/drave-clone-final && grep -rn -i \"alternative\" reports/rapport-quickstart.md docs/produit/*.md reports/quickstart.json 2>/dev/null | head -15", "description": "Grep alternative in quickstart docs"}`
+
+  ```
+docs/produit/demarrage.md:79:(rôle=agent, alternative, exemples) : ce n'est pas un dépôt cassé, le produit de base reste mesurable.
+docs/produit/exemples.md:11:> `meta.partition`/`meta.alternative` ; v1 reste lue
+docs/produit/exemples.md:76:- `meta.alternative` : la liste des autres segments du groupe (`type`, `debut`, `fin`, `source`,
+docs/produit/exemples.md:96:           partition:.meta.partition, alternative:.meta.alternative, candidats,
+docs/produit/exemples.md:494:  (`membres: 3` ; rang 1 = REL longue, rang 2 = GV, rang 3 = REL courte) et `meta.alternative`
+docs/produit/exemples.md:496:  `partition:.meta.partition, alternative:.meta.alternative` (voir le `FILTRE` du § 0).
+docs/produit/README.md:17:> `version: 2`) : le schéma v2 ajoute `meta.partition` et `meta.alternative`, et la **version 1
+docs/produit/README.md:65:(`"drave.annotation"`) et `version` (`2`) ; en v2, `meta.partition` et `meta.alternative`
+docs/produit/README.md:282:Quatre vues (`--partition`) : `alternative` (défaut : les deux segments restent, `meta.alternative`
+docs/produit/README.md:285:(l'ancienne sortie). Le défaut est `alternative`.
+docs/produit/README.md:289:`meta.alternative` ; les autres n'en portent
+… [673 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du rapport de validation antérieur pour comparer les 6 constats
+
+- **bash** `{"command": "cd /tmp/drave-clone-final && sed -n '7960,8015p' journal/sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/digest.md", "description": "Read prior validation result in digest"}`
+
+  ```
+3. roadmap, file : « non bloqué : N (le palier 1) » vs `natif-plan.md` : « la donnée (3–6 Go propres) | le palier 1 bloqué ».
+4. `contexte.md` recopie « AGENTS 1 200, en-cours 2 000, tâche 1 200 » puis « Ne pas recopier les budgets ici ».
+5. `en-cours` renvoie à `work/portes-1125-05h00/registre.txt`, absent du clone (`work/` inexistant) : passe invérifiable.
+6. Mineur : « onze champs » annoncés, douze dans `en-cours` (« Fait » en plus).
+
+**Note : 7/10.** Routage et règles clairs, mais compteurs faux, heartbeat périmé et registre absent empêchent de vérifier l'état seul.
+**Point restant :** réconcilier `en-cours` avec l'outillage (compteurs, heartbeat, registre) avant d'ouvrir un cycle.
+
+### 👤 Utilisateur
+
+Agent 74947af5-ce2e-400f-9db0-8f14e210946f sent a message: 
+Parcours réel effectué dans /tmp/drave-clone-check2 (lecture seule, arbre resté propre, commit 1628118ff).
+
+Où en est le projet (25/11, nuit close) : moteur mature (A1–A8, quelques lignes bloquées), produit exploitable (POS 86,25 %, F1 79,02 %, attachement 99,58 % avec tools/structures), natif en cours (N2), 94 portes, 91 vertes (2 rouges tolérées, sessions de circonstance). Sur ce clone : revue_documentation.py, porte-ta
+… [4660 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /tmp/drave-clone-final && sed -n '1,20p' docs/produit/demarrage.md && echo '--- git show demarrage full ---' && git show HEAD -- docs/produit/demarrage.md | sed -n '1,80p'", "description": "Re-read quickstart note and its diff"}`
+
+  ```
+# Démarrage en 5 minutes
+
+> **Ce que ce document est.** Le parcours le plus court pour installer **drave** et lancer
+> les commandes. Il part d'un **clone public** et ne suppose aucun fichier du dépôt de
+> développement. Chaque commande et chaque sortie ont été **rejouées le 2026-11-15** sur un
+> clone neuf (commit **7f1519f**, Python **3.13.16**, pip **26.2.1**), sans clé DeepSeek.
+> Le relevé complet, les temps et le contrôle négatif sont dans
+> [`reports/rapport-quickstart.md`](../../reports/rapport-quickstart.md) et
+> [`reports/quickstart.json`](../../reports/quickstart.json).
+
+**Prérequis** : Python **3.10+**, `git`, un terminal. Aucun GPU, aucun modèle, aucune clé pour
+le chemin par défaut : le produit est **CPU, hors ligne et déterministe**.
+
+## 1. Cloner
+
+```bash
+git clone https://github.com/stephanedenis/drave.git
+cd drave
+```
+
+--- git show demarrage full ---
+commit 105cd420597d55e56d2a99563c743ce632bfa648
+Author: Stéphane <stephane@localhost>
+Date:   Wed Nov 25 22:46:22 2026 -0500
+
+    DOCS — CLONE NEUF SANS SOUS-MODULE : 6 ROUGES DE PORTE-PRODUIT DOCUMENTÉES, N2 RETIRÉ DES CLOS, COMPTEURS ET REGISTRE NON VERSIONNÉS, HEARTBEAT SIGNALÉ, BUDGETS SANS RECOPIE
+
+diff --git a/d
+… [1707 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de toutes les mentions docwatch/structures dans le quickstart
+
+- **bash** `{"command": "cd /tmp/drave-clone-final && grep -n -i \"docwatch\\|structures\\|github\" docs/produit/demarrage.md", "description": "Grep docwatch/structures in quickstart"}`
+
+  ```
+17:git clone https://github.com/stephanedenis/drave.git
+21:> **Les sous-modules (optionnels).** `tools/structures` (les données de S) et `tools/docwatch`
+24:> `git submodule update --init --recursive` ; sur cette machine, l'URL de `tools/structures` est
+27:> distant ne peut pas les récupérer : seules les pages de S et docwatch en ont besoin.
+64:git clone https://github.com/stephanedenis/drave.git
+89:> `tools/structures` (son URL dans `.gitmodules` est un chemin local). C'est ce qu'un débutant
+108:**Clone sans `tools/structures`** : `rôle=objet` ; le dépôt de développement rend `rôle=agent` et `→ chat`.
+132:**Clone sans `tools/structures`** : F1 **81,88 %**, attachement **88,70 %** ; le dépôt de développement rend F1 **79,02 %**, attachement **99,58 %**.
+  ```
+
+- **bash** `{"command": "cd /tmp/drave-clone-final && git log --oneline -5 && echo '--- les 3 derniers commits sur demarrage ---' && git log --oneline -5 -- docs/produit/demarrage.md", "description": "Check recent commits history for quickstart"}`
+
+  ```
+105cd4205 DOCS — CLONE NEUF SANS SOUS-MODULE : 6 ROUGES DE PORTE-PRODUIT DOCUMENTÉES, N2 RETIRÉ DES CLOS, COMPTEURS ET REGISTRE NON VERSIONNÉS, HEARTBEAT SIGNALÉ, BUDGETS SANS RECOPIE
+85c30035e DOCS — QUICKSTART : CLONE PUBLIC SANS SOUS-MODULES (ILS SONT OPTIONNELS ET LEURS URLS SONT LOCALES) ; LA CONTRIBUTION UTILISE LE MÊME CLONE
+ff9e442dd DOCS — QUICKSTART : LE CLONE PUBLIC PEUT ÊTRE EN RETARD SUR s/v7, DEMANDER LA BRANCHE DE DÉVELOPPEMENT
+1628118ff DOCS — UN CLONE PUBLIC PASSE LA REVUE : RESSOURCES NON VERSIONNÉES (data/, work/, models/, SOUS-MODULES, PANINI) IGNORÉES PAR LES VÉRIFICATEURS ; LIENS CLIQUABLES VERS ELLES SUPPRIMÉS
+4cd052217 DOCS — PUBLICATION SANS COMPTEUR MOUVANT (s/v7 EN AVANCE SUR origin)
+--- les 3 derniers commits sur demarrage ---
+105cd4205 DOCS — CLONE NEUF SANS SOUS-MODULE : 6 ROUGES DE PORTE-PRODUIT DOCUMENTÉES, N2 RETIRÉ DES CLOS, COMPTEURS ET REGISTRE NON VERSIONNÉS, HEARTBEAT SIGNALÉ, BUDGETS SANS RECOPIE
+85c30035e DOCS — QUICKSTART : CLONE PUBLIC SANS SOUS-MODULES (ILS SONT OPTIONNELS ET LEURS URLS SONT LOCALES) ; LA CONTRIBUTION UTILISE LE MÊME CLONE
+ff9e442dd DOCS — QUICKSTART : LE CLONE PUBLIC PEUT ÊTRE EN RETARD SUR s/v7, DEMANDER LA BRANCHE DE DÉ
+… [466 caractères tronqués]
+  ```
+

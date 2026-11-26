@@ -7,12 +7,12 @@
 | Identifiant | `3b84c6f5-5ac2-4bc4-864a-0da6d0da6237` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-25 22:49 |
-| Durée | 0.0 h |
+| Durée | 0.1 h |
 | Tours | 1 |
-| Messages | 20 |
-| Appels d'outils | 28 |
+| Messages | 25 |
+| Appels d'outils | 35 |
 | Fichiers touchés | 0 |
-| Commandes | 25 |
+| Commandes | 31 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Tu es un DÉVELOPPEUR qui rejoint Drave. Tu travailles UNIQUEMENT dans le clone `/tmp/drave-clone-final` (HEAD `105cd4205 … [1858 caractères tronqués]
 
-*28 appels d'outils.* Actions notables :
+*35 appels d'outils.* Actions notables :
 
 - bash — Check clone HEAD and top-level layout
 - bash — List pilotage/methode docs and grep N2 in roadmap
@@ -41,11 +41,27 @@
 - bash — Find quickstart file and git clone docs
 - bash — Grep 6 rouges and 18 contrôles in key docs
 - bash — Read REPRISE.md first half
-- … et 12 autres
+- … et 19 autres
 
 **Synthèse produite :**
 
-⏵ Recherche des 6 rouges réellement observées dans la session de validation
+⏵ Résultat final de la validation
+
+**1. N2 — corrigé.** `docs/pilotage/roadmap.md` : « **clos** : B2.6… N0.3b (parité DRVM ↔ GGUF) » — N2 n'y figure plus ; `backlog/index.md` le dit « en cours » et `backlog/dependances.md` le place à la frontière.
+
+**2. `porte-produit.sh` — corrigé.** `README.md` : « (18 contrôles, ~4 min) » ; le script compte bien 18 contrôles. `docs/produit/demarrage.md` : « **Sans le sous-module S**… **6 contrôles rouges attendues sur 18** (rôle=agent, alternative, exemples) ».
+
+**3. Durées — corrigé.** `README.md` : « toutes les portes (~5 h) » ; `REPRISE.md` : « la passe dure **des heures** (≈5 h) ».
+
+**4. Clone — partiel.** La commande est `git clone https://github.com/stephanedenis/drave.git`, sans `--recurse-submodules` (l. 17). La note dit « l'URL de `tools/structures` est **locale** », mais conclut « Un clone public distant ne peut pas les récupérer » et ne donne pas l'URL publique de docwatch (pourtant `https` dans `.gitmodules`).
+
+**5. État — corrigé.** `en-cours.md` : « 2026-11-25, 22 h 45 HNE » (commit à 22 h 46) ; « sessions / mandats | **voir l'outil** » ; registre « local, non versionné ; un clone public ne le porte pas » ; « clone public **distant** » vs « clone **local** ». L'avance de `origin/s/v7` relève de la décision humaine, pas d'un défaut documentaire.
+
+**6. Mesures — corrigé.** `README.md` : « **Mesuré au 20/11 (dépôt de développement)** : POS 86,25 %… F1 0,7902, attachement 238/239 ».
+
+**Note : 9/10 « prêt à contribuer ».**
+
+**Point restant unique** : dans le quickstart §1, préciser que seul `tools/structures` est local/inaccessible et que `tools/docwatch` est public (URL `https`), donc récupérable par un clone distant. La phrase « Un clone public distant ne peut pas les récupérer » est fausse pour docwatch et laisse un contributeur croire qu'aucun sous-module n'est récupérable.
 
 ## 3. Travail accompli
 
@@ -81,6 +97,12 @@
 - **T1** Show HEAD commit diff for key docs
 - **T1** Grep parent session digest for 6 reds
 - **T1** Grep alternative in quickstart docs
+- **T1** Read prior validation result in digest
+- **T1** Re-read quickstart note and its diff
+- **T1** Grep docwatch/structures in quickstart
+- **T1** Check recent commits history for quickstart
+- **T1** Confirm no recurse flag and find red details
+- **T1** Numbered view of quickstart clone note
 
 ## 4. Mesures et résultats marquants
 
@@ -141,4 +163,11 @@
 - **T1** `7979:Sans sous-module : les 5 commandes passent (code 0), mais le produit se dégrade (rôle=objet au lieu de rôle=agent ; F1 81,88 %/attachement 88,70 % au lieu de 79,02 %/99,58 %). Surtout, porte-prod`
 - **T1** `8003:**Sans sous-module** : les 5 commandes passent (code 0), mais le produit se dégrade (`rôle=objet` au lieu de `rôle=agent` ; F1 81,88 %/attachement 88,70 % au lieu de 79,02 %/99,58 %). Surtout, `p`
 - **T1** `docs/produit/exemples.md:494:  (`membres: 3` ; rang 1 = REL longue, rang 2 = GV, rang 3 = REL courte) et `meta.alternative``
+- **T1** `Où en est le projet (25/11, nuit close) : moteur mature (A1–A8, quelques lignes bloquées), produit exploitable (POS 86,25 %, F1 79,02 %, attachement 99,58 % avec tools/structures), natif en cours (N2)`
+- **T1** `Sans sous-module : les 5 commandes passent (code 0), mais le produit se dégrade (rôle=objet au lieu de rôle=agent ; F1 81,88 %/attachement 88,70 % au lieu de 79,02 %/99,58 %). Surtout, porte-produit.s`
+- **T1** `6. README « attachement 238/239 (couverture 99,58 %) » vs exécution sans structures « exact 88.70 % · couverture 93.72 % » (écart expliqué seulement au §3 du quickstart).`
+- **T1** `**Où en est le projet (25/11, nuit close)** : moteur mature (A1–A8, quelques lignes bloquées), produit exploitable (POS 86,25 %, F1 79,02 %, attachement 99,58 % avec `tools/structures`), natif en cour`
+- **T1** `**Sans sous-module** : les 5 commandes passent (code 0), mais le produit se dégrade (`rôle=objet` au lieu de `rôle=agent` ; F1 81,88 %/attachement 88,70 % au lieu de 79,02 %/99,58 %). Surtout, `porte-`
+- **T1** `7973:Où en est le projet (25/11, nuit close) : moteur mature (A1–A8, quelques lignes bloquées), produit exploitable (POS 86,25 %, F1 79,02 %, attachement 99,58 % avec tools/structures), natif en cours`
+- **T1** `7997:**Où en est le projet (25/11, nuit close)** : moteur mature (A1–A8, quelques lignes bloquées), produit exploitable (POS 86,25 %, F1 79,02 %, attachement 99,58 % avec `tools/structures`), natif en`
 

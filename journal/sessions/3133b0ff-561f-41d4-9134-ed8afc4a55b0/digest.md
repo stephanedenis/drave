@@ -8184,3 +8184,82 @@ ok
 ⏵ Commit de la marge T0, puis point sur les validations
 
 - **bash** `{"command": "git add docs/pilotage/en-cours.md && git commit -m \"DOCS — MARGE T0 : EN-COURS 1 596 MOTS (T0 3 988 / 4 000), PUBLICATION ET REGISTRE CONCIS\" 2>&1 | tail -4; echo \"=== tests ===\"; ", "description": "Commit T0 margin", "timeoutMs": 180000}`
+
+  ```
+create mode 100644 journal/sessions/3b84c6f5-5ac2-4bc4-864a-0da6d0da6237/digest.md
+ create mode 100644 journal/sessions/3b84c6f5-5ac2-4bc4-864a-0da6d0da6237/rapport.md
+ create mode 100644 journal/sessions/cf9a1afa-2ad9-4e33-b9da-c5d8f64260ac/digest.md
+ create mode 100644 journal/sessions/cf9a1afa-2ad9-4e33-b9da-c5d8f64260ac/rapport.md
+=== tests ===
+  ```
+
+### 👤 Utilisateur
+
+Agent cf9a1afa-2ad9-4e33-b9da-c5d8f64260ac sent a message: 
+VALIDATION FINALE /tmp/drave-clone-final @105cd4205 — lecture seule, clone intact (git status vide). 6 points :
+1. Compteurs — CORRIGÉ. en-cours.md : « sessions / mandats | **voir l'outil** | python3 tools/audit_sessions.py ». L'outil rend « 263 dossier(s) · 247 archive(s) · 16 mandat(s) » (14 terminés, 2 ouverts = les 2 sessions listées). Le « 240 / 15 » a disparu (diff HEAD).
+2. Heartbeat — CORRIGÉ. en-cours.md:46 « heartbeat à rafraîchir (mandat actif) » ; references-non-regression.md:41 « Un **heartbeat** peut redevenir périmé après une passe » + commande sessions.py --status et rejeu. Cohérent avec la rouge de circonstance de la passe.
+3. N2 — CORRIGÉ. roadmap.md:52 ne dit plus « clos » : « N2 : fenêtre 1 024 à 2,4759 / 2,4373 (sous 2,5), porte propre 2,7856 » ; backlog/index.md:79 et dependances.md:164 disent « en cours ». Contradiction éteinte.
+4. Budgets — CORRIGÉ. contexte.md:49 « **Ne pas recopier les budgets ici** » ; l'énumération « AGENTS 1 200, en-cours 2 000, tâche 1 200 » a été supprimée (diff HEAD), source unique tools/taille_documents.py, qui passe (✅).
+5. Registre — CORRIGÉ. en-cours.md:73 « (local, non versionné ; un clone public ne le porte pas) » ; references-non-regression.md:12 « work/ n'est pas versionné : un clone public ne porte pas le registre ; la passe se rejoue ».
+6. Onze/douze — PARTIEL. continuite.md:111 « ses **onze champs** » (Id, rôle, plan, ambition, stratégie, objectif final, action, autres sessions, prochaine action, bloquants, journal) ; en-cours porte ces 11 + « **Fait** » = 12. L'outil (tools/verifie_en_cours.py, CHAMPS_SESSION) exige les 11 et tolère Fait : ce n'est PAS une contradiction gênante — Fait ajoute le chiffre et ne casse pas la reprise — mais le mot « onze » est littéralement inexact (même formulation dans docs/pilotage/README.md:39 et plan-travail.md:160/207).
+Note : 9/10 prêt à agir sans supervision. Aucun défaut bloquant ; la seule correction restante est éditoriale. La publication remote (s/v7 en avance) est une décision humaine, non comptée.
+SEUL POINT RESTANT : harmoniser « onze champs » → « douze » (ou « onze requis + Fait ») dans continuite.md, README pilotage et plan-travail.
+
+### 👤 Utilisateur
+
+Background subagent cf9a1afa-2ad9-4e33-b9da-c5d8f64260ac finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Validation terminée, clone intact
+
+**Validation finale** — `/tmp/drave-clone-final` @ `105cd4205`, lecture seule, `git status` vide.
+
+1. **Compteurs — corrigé.** `en-cours.md` : « sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` ». L'outil rend « 263 dossier(s) · 247 archive(s) · 16 mandat(s) » (14 terminés, 2 ouverts = les 2 sessions listées). Le « 240 / 15 » a disparu (vérifié dans le diff de HEAD).
+2. **Heartbeat — corrigé.** `en-cours.md:46` : « heartbeat à rafraîchir (mandat actif) » ; `references-non-regression.md:41` : « Un **heartbeat** peut redevenir périmé après une passe » + `sessions.py --status` et rejeu de `porte-sessions`. Cohérent, pas contradictoire.
+3. **N2 — corrigé.** `roadmap.md:52` ne dit plus « clos » : « N2 : fenêtre 1 024 à 2,4759 / 2,4373 (sous 2,5), porte propre 2,7856 » ; `backlog/index.md:79` et `dependances.md:164` disent « en cours ». Contradiction éteinte.
+4. **Budgets — corrigé.** `contexte.md:49` : « **Ne pas recopier les budgets ici** » ; l'énumération « AGENTS 1 200, en-cours 2 000, tâche 1 200 » a été supprimée dans ce commit. Source unique `tools/taille_documents.py`, qui passe (✅).
+5. **Registre — corrigé.** `en-cours.md:73` : « (local, non versionné ; un clone public ne le porte pas) » ; `references-non-regression.md:12` : « `work/` n'est pas versionné : un clone public ne porte pas le registre ; la passe se rejoue ».
+6. **Onze / douze — partiel.** `continuite.md:111` annonce « ses **onze champs** » ; `en-cours.md` porte ces onze-là **plus** « **Fait** » = douze. L'outil (`verifie_en_cours.py`, `CHAMPS_SESSION`) exige les onze et tolère `Fait` : **simple tolérance**, pas une contradiction gênante — `Fait` apporte le chiffre et ne nuit pas à la reprise. Seul défaut : le mot « onze » est littéralement inexact (même formulation dans `docs/pilotage/README.md:39` et `plan-travail.md:160/207`).
+
+**Note : 9/10** — prêt à agir sans supervision. Aucun défaut bloquant. La publication remote (`s/v7` en avance) est une décision humaine, non comptée.
+
+**Seul point restant** : harmoniser « onze champs » → « douze » (ou « onze requis + Fait ») dans `continuite.md`, `README.md` de pilotage et `plan-travail.md`.
+
+### 🤖 Assistant
+
+⏵ Dernier point (9/10) : harmoniser « onze champs » avec le champ « Fait » dans les trois docs
+
+- **bash** `{"command": "grep -rn \"onze champs\" docs | head -10; echo \"=== continuite budget ===\"; python3 - <<'EOF'\nimport sys,pathlib; sys.path.insert(0,'tools'); import taille_documents as t\nfor f in ['docs/methode/continuite.md','docs/pilotage/README.md']:\n    print(f, t.mots_hors_diagrammes(pathlib. … [83 caractères tronqués]`
+
+  ```
+docs/methode/continuite.md:111:- **« Sessions en cours »** : une sous-section par session active, avec ses **onze champs** (Id, rôle,
+docs/pilotage/README.md:39:| `en-cours.md` | le **hub** (une session à la fois) | l'état court : synthèse, chantiers, sessions actives (onze champs), questions |
+docs/pilotage/plan-travail.md:160:1. **Ouvrir les sessions** : N2 (GPU, à ouvrir), L/B13 (reprise de `e181ce02`), S (structures, à ouvrir), D/R/A (reprise de `fe3c05f0`) ; chacune crée ou reprend son `journal/sessions/<id>/plan.md` (les onze champs), réserve son territoire (§ 3) et met à jour sa section dans `en-cours` **via le hub**.
+docs/pilotage/plan-travail.md:207:> document de ta tâche. Crée (ou reprends) `journal/sessions/<id>/plan.md` avec les onze champs,
+=== continuite budget ===
+docs/methode/continuite.md 1200
+docs/pilotage/README.md 642
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/methode/continuite.md'); t=p.read_text()\nold=\"- **« Sessions en cours »** : une sous-section par session active, avec ses **onze champs** (Id, rôle,\\n  plan, ambition, stratégie, objectif final, action, autres sessions, procha … [1029 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 3989 mots (budget 4 000)
+  ❌ 1 violation(s) :
+     · docs/methode/continuite.md : 1201 mots > budget 1200 (T0)
+  revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/methode/continuite.md'); t=p.read_text()\nold=\"une sous-section par session, avec les **champs de session** (Id, rôle,\"\nnew=\"une sous-section par session, avec les **champs** (Id, rôle,\"\nassert old in t\np.write_text(t.repl … [151 caractères tronqués]`
+
+  ```
+T0 max : 3987 mots (budget 4 000)
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit de l'harmonisation « douze champs » (onze + Fait)
+
+- **bash** `{"command": "python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/verifie_en_cours.py 2>&1 | tail -2; git add docs/methode/continuite.md docs/pilotage/README.md docs/pilotage/plan-travail.md && git commit -m \"DOCS — CHAMPS DE SESSION : DOUZE (ONZE + FAIT) DANS CONTINUITE, PILOTAGE ET  … [105 caractères tronqués]`

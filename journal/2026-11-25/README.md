@@ -5,14 +5,14 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**32 commits** · **16 session(s)** · **8 thème(s)**
+**33 commits** · **16 session(s)** · **8 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | apprentissage | 1 | [apprentissage.md](apprentissage.md) |
-| distribue | 7 | [distribue.md](distribue.md) |
+| distribue | 8 | [distribue.md](distribue.md) |
 | docs | 6 | [docs.md](docs.md) |
 | memoire | 3 | [memoire.md](memoire.md) |
 | mesures | 4 | [mesures.md](mesures.md) |
@@ -26,8 +26,8 @@
 |---|---|---|---|---|
 | `18df3d65-841b-40d9-94c4-756334f516a9` | — | 2026-11-25 15:57 | 0.0 h | [rapport](../sessions/18df3d65-841b-40d9-94c4-756334f516a9/rapport.md) · [digest](../sessions/18df3d65-841b-40d9-94c4-756334f516a9/digest.md) |
 | `21961e36-5f63-404d-ad2b-b3a08f3fa7c1` | Tu es un DÉVELOPPEUR QUI | 2026-11-25 21:43 | 0.2 h | [rapport](../sessions/21961e36-5f63-404d-ad2b-b3a08f3fa7c1/rapport.md) · [digest](../sessions/21961e36-5f63-404d-ad2b-b3a08f3fa7c1/digest.md) |
-| `3133b0ff-561f-41d4-9134-ed8afc4a55b0` | Clarifier le dossier docs pour efficacité | 2026-11-25 13:01 | 9.8 h | [rapport](../sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/rapport.md) · [digest](../sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/digest.md) |
-| `3b84c6f5-5ac2-4bc4-864a-0da6d0da6237` | Tu es un DÉVELOPPEUR qui | 2026-11-25 22:49 | 0.0 h | [rapport](../sessions/3b84c6f5-5ac2-4bc4-864a-0da6d0da6237/rapport.md) · [digest](../sessions/3b84c6f5-5ac2-4bc4-864a-0da6d0da6237/digest.md) |
+| `3133b0ff-561f-41d4-9134-ed8afc4a55b0` | Clarifier le dossier docs pour efficacité | 2026-11-25 13:01 | 9.9 h | [rapport](../sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/rapport.md) · [digest](../sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/digest.md) |
+| `3b84c6f5-5ac2-4bc4-864a-0da6d0da6237` | Tu es un DÉVELOPPEUR qui | 2026-11-25 22:49 | 0.1 h | [rapport](../sessions/3b84c6f5-5ac2-4bc4-864a-0da6d0da6237/rapport.md) · [digest](../sessions/3b84c6f5-5ac2-4bc4-864a-0da6d0da6237/digest.md) |
 | `3ed98d2f-d84a-4fd4-a28b-cba95482c1c9` | Tu es un NOUVEL UTILISATEUR | 2026-11-25 15:56 | 0.3 h | [rapport](../sessions/3ed98d2f-d84a-4fd4-a28b-cba95482c1c9/rapport.md) · [digest](../sessions/3ed98d2f-d84a-4fd4-a28b-cba95482c1c9/digest.md) |
 | `4236535e-fe2f-43ad-be59-54958e93c96e` | Tu es un DÉVELOPPEUR qui | 2026-11-25 22:16 | 0.1 h | [rapport](../sessions/4236535e-fe2f-43ad-be59-54958e93c96e/rapport.md) · [digest](../sessions/4236535e-fe2f-43ad-be59-54958e93c96e/digest.md) |
 | `5871d785-ac05-4607-8085-914358f29f9b` | Tu es un NOUVEL AGENT | 2026-11-25 22:16 | 0.0 h | [rapport](../sessions/5871d785-ac05-4607-8085-914358f29f9b/rapport.md) · [digest](../sessions/5871d785-ac05-4607-8085-914358f29f9b/digest.md) |
@@ -77,6 +77,7 @@
 | 22:36 | `ff9e442dd` | DOCS — QUICKSTART : LE CLONE PUBLIC PEUT ÊTRE EN RETARD SUR s/v7, DEMANDER LA BRANCHE DE DÉVELOPPEMENT |
 | 22:41 | `85c30035e` | DOCS — QUICKSTART : CLONE PUBLIC SANS SOUS-MODULES (ILS SONT OPTIONNELS ET LEURS URLS SONT LOCALES) ; LA CONTRIBUTION UTILISE LE MÊME CLONE |
 | 22:46 | `105cd4205` | DOCS — CLONE NEUF SANS SOUS-MODULE : 6 ROUGES DE PORTE-PRODUIT DOCUMENTÉES, N2 RETIRÉ DES CLOS, COMPTEURS ET REGISTRE NON VERSIONNÉS, HEARTBEAT SIGNALÉ, BUDGETS SANS RECOPIE |
+| 22:50 | `56e3d6a6e` | DOCS — MARGE T0 : EN-COURS 1 596 MOTS (T0 3 988 / 4 000), PUBLICATION ET REGISTRE CONCIS |
 
 ## Le récit de la journée (écrit à la main)
 
