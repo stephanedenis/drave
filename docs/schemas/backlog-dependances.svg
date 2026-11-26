@@ -12,7 +12,7 @@
   </defs>
   <rect x="0" y="0" width="1274" height="836" fill="#ffffff"/>
   <text x="16" y="24" font-family="Verdana, DejaVu Sans, sans-serif" font-size="14" font-weight="bold" fill="#1a1a1a">Le graphe des dépendances du backlog</text>
-  <text x="16" y="42" font-family="Verdana, DejaVu Sans, sans-serif" font-size="9" fill="#555555">lecture de haut en bas · plein = dépendance dure · pointillé = plafond · bord interrompu = bloquée ou sans fiche · 2026-10-31</text>
+  <text x="16" y="42" font-family="Verdana, DejaVu Sans, sans-serif" font-size="9" fill="#555555">lecture de haut en bas · plein = dépendance dure · pointillé = plafond · bord interrompu = bloquée ou sans fiche · 2026-11-25</text>
   <rect x="54" y="74" width="174" height="52" rx="7" fill="#eaf1fb" stroke="#24558f" stroke-width="1.3"/>
   <text x="63" y="90" font-family="Verdana, DejaVu Sans, sans-serif" font-size="10.5" font-weight="bold" fill="#24558f">A2.6</text>
   <text x="63" y="104" font-family="Verdana, DejaVu Sans, sans-serif" font-size="8.2" fill="#333333">Ordonnanceur : experts</text>
@@ -28,7 +28,7 @@
   <rect x="666" y="74" width="174" height="52" rx="7" fill="#eaf1fb" stroke="#24558f" stroke-width="1.3" stroke-dasharray="5 3"/>
   <text x="675" y="90" font-family="Verdana, DejaVu Sans, sans-serif" font-size="10.5" font-weight="bold" fill="#24558f">A5.4</text>
   <text x="675" y="104" font-family="Verdana, DejaVu Sans, sans-serif" font-size="8.2" fill="#333333">Opérateur FPGA complet</text>
-  <rect x="870" y="74" width="174" height="52" rx="7" fill="#eaf1fb" stroke="#24558f" stroke-width="1.3" stroke-dasharray="5 3"/>
+  <rect x="870" y="74" width="174" height="52" rx="7" fill="#eaf1fb" stroke="#24558f" stroke-width="1.3"/>
   <text x="879" y="90" font-family="Verdana, DejaVu Sans, sans-serif" font-size="10.5" font-weight="bold" fill="#24558f">A6.2</text>
   <text x="879" y="104" font-family="Verdana, DejaVu Sans, sans-serif" font-size="8.2" fill="#333333">Routage MoE appris (MoE</text>
   <text x="879" y="115" font-family="Verdana, DejaVu Sans, sans-serif" font-size="8.2" fill="#333333">local)</text>
@@ -122,7 +122,7 @@
   <text x="777" y="470" font-family="Verdana, DejaVu Sans, sans-serif" font-size="10.5" font-weight="bold" fill="#96550a">R21</text>
   <text x="777" y="484" font-family="Verdana, DejaVu Sans, sans-serif" font-size="8.2" fill="#333333">Mémoire de travail et</text>
   <text x="777" y="495" font-family="Verdana, DejaVu Sans, sans-serif" font-size="8.2" fill="#333333">gist</text>
-  <rect x="972" y="454" width="174" height="52" rx="7" fill="#fff3e2" stroke="#96550a" stroke-width="1.3" stroke-dasharray="5 3"/>
+  <rect x="972" y="454" width="174" height="52" rx="7" fill="#fff3e2" stroke="#96550a" stroke-width="1.3"/>
   <text x="981" y="470" font-family="Verdana, DejaVu Sans, sans-serif" font-size="10.5" font-weight="bold" fill="#96550a">R44</text>
   <text x="981" y="484" font-family="Verdana, DejaVu Sans, sans-serif" font-size="8.2" fill="#333333">Encodeur visuel / OCR</text>
   <text x="981" y="495" font-family="Verdana, DejaVu Sans, sans-serif" font-size="8.2" fill="#333333">(scans, figures,</text>

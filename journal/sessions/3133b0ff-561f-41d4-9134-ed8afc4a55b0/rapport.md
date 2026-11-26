@@ -7,15 +7,20 @@
 | Identifiant | `3133b0ff-561f-41d4-9134-ed8afc4a55b0` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-25 13:01 |
-| Durée | 8.6 h |
-| Tours | 3 |
-| Messages | 196 |
-| Appels d'outils | 229 |
+| Durée | 9.0 h |
+| Tours | 4 |
+| Messages | 274 |
+| Appels d'outils | 307 |
 | Fichiers touchés | 2 |
-| Commandes | 203 |
-| Sous-agents | 2 |
-| Commits | 4 |
+| Commandes | 265 |
+| Sous-agents | 4 |
+| Commits | 5 |
 | Compactages de contexte | 0 |
+
+## Objectifs déclarés
+
+- **create** — Rendre la documentation de Drave immédiatement utilisable, sans confusion, par un nouveau collaborateur humain et par un nouvel agent IA : chemins d'entrée explicites, vocabulaire et identifiants définis, état et chantiers lisibles, workflow de contribution et de commit vérifié, routing des tâches c
+… [228 caractères tronqués]
 
 ## 1. Ce qui a été demandé
 
@@ -24,6 +29,8 @@
 **Tour 2** — la documentation est-elle facile à comprendre ? Un nouvel utilisateur s'y retrouve-t-il rapidement et est en mesure d'apprivoiser rapidement les notions nécessaires pour comprendre les chantiers actifs?
 
 **Tour 3** — go
+
+**Tour 4** — continue d'améliorer la documentation. prends le temps qu'il faut pour que ce soit parfait. Oui, continue tant que c'est perfectible. Il faut être capable d'intégrer un nouveau collaborateur rapidement et qu'un nouvel agent ia s'y retrouve efficacement sans aucune confusion possible.
 
 ## 2. Déroulé, étape par étape
 
@@ -113,7 +120,7 @@ Si tu veux fermer la boucle, je relance un contrôle court — 5 minutes, unique
 
 ### Tour 3 — go
 
-*8 appels d'outils.* Actions notables :
+*10 appels d'outils.* Actions notables :
 
 - sous-agent — Re-contrôle ciblé des 8 frictions
 - bash — Locate B13 in subject map and en-cours line
@@ -123,10 +130,67 @@ Si tu veux fermer la boucle, je relance un contrôle court — 5 minutes, unique
 - bash — Run doc gates after residual fixes
 - bash — Check whitespace and diff
 - bash — Commit residual fixes
+- bash — Post-commit review and budgets
+- bash — Post-commit gates and log
 
 **Synthèse produite :**
 
-⏵ Portes documentaires puis commit du re-contrôle et de ses corrections
+⏵ Re-contrôle rendu : 8/10, deux points fragiles corrigés dans la foulée
+
+\## Résultat du re-contrôle à froid
+
+Un lecteur sans connaissance préalable a repris les 8 frictions du premier test. Verdict :
+
+| # | point | verdict |
+|---|---|---|
+| 1 | J4 / « or de rôles » | corrigé (défini dans la légende de la roadmap) |
+| 2 | DSH | corrigé (« DeepSeek Harness, l'agent ») |
+| 3 | « palier 1 » | **partiel** — définition et critère OK, mais `en-cours` disait encore « plafonne » et mêlait PPL et critère |
+| 4 | `liste-h` | corrigé (tenseur, hubs + Huffman) |
+| 5 | A6.2 / B13 / R0.7 | **partiel** — règle `x.y` implicite, et B13 appelé « moteur de pensée » ici, « chaîne sémantique » dans la carte |
+| 6 | version du schéma | corrigé : README `version: 2`, CLI vérifiée `"version": 2` |
+| 7 | densité d'`en-cours` | **partiel** — un renvoi vers la légende, pas une aide locale |
+| 8 | homonymes A/B, porte, frontière | corrigé (légende + notes dans les définitions) |
+
+**Note globale : 4/10 avant, 8/10 après.** Les deux points fragiles (3 et 5) ont été corrigés depuis :
+- `en-cours` : « le palier 1 **butte** à **7,03-7,05 PPL wikitext2** (suivi) » — le critère reste le banc, c'est dit dans la légende ;
+- roadmap : la règle **`x.y` = sous-item y du chantier x** est énoncée, et **B13 = le moteur de pensée**, dont la **chaîne sémantique M1→M8** est un sous-projet ;
+- J4 précisé : second annotateur **0,71 (F1)**, **arbitrage des désaccords**.
+
+\## Ce qui reste partiel — et pourquoi
+
+**La densité d'`en-cours.md`** (point 7). C'est un tableau de bord de 1 599 mots, avec 10 puces de chiffres ; il renvoie à la légende, mais n'explique pas localement `GV`, `F1`, `T0–T178`, `DRVM`, `auto`. La contrainte est le budget T0 : **3 999 / 4 000 mots** (AGENTS + en-cours + un doc de tâche). Ajouter 6 lignes de sigles demanderait de déplacer du contenu, pas seulement d'ajouter. C'est un choix assumé : `en-cours` est un instrument de suivi, pas un tutoriel ; le profil 6 dit de le lire en 3 minutes, pas en entier.
+
+\## Réponse à la question
+
+- **S'orienter** : oui, sans difficulté. Le test à froid a trouvé la vision, les quatre programmes, le produit, la distinction `docs/` / `reports/` / `journal/` et le chemin de contribution.
+- **Comprendre les chantiers actifs** : **8/10** après correction, avec un chemin explicite de **15 minutes** (`docs/README.md` → `parcours.md` Profil 6 → roadmap § « Lire les identifiants » → `en-cours`).
+- **Ce qui a changé** : le vocabulaire de pilotage n'est plus un 
+… [688 caractères tronqués]
+
+### Tour 4 — continue d'améliorer la documentation. prends le temps qu'il faut pour que ce soit parfait. Oui, continue tant que c'est … [164 caractères tronqués]
+
+*76 appels d'outils.* Actions notables :
+
+- create_goal
+- sous-agent — Test collaborateur humain
+- sous-agent — Test agent IA nouveau
+- read
+- bash — Replace stale context budget table with source pointer
+- bash — Update REPRISE checklist and journal paths
+- bash — Read exact journal path text
+- bash — Reapply REPRISE checklist updates
+- bash — Trim REPRISE to budget
+- list_agents
+- bash — Read carte chantier verdicts and budget
+- bash — Word counts of B10/B11/B13 rows
+- bash — Fix B10/B11/B13 in subject map
+- bash — Check internal references in contexte
+- … et 51 autres
+
+**Synthèse produite :**
+
+⏵ Commit des corrections d'embarquement (test humain 7/10, test agent 6/10)
 
 ## 3. Travail accompli
 
@@ -141,6 +205,8 @@ Si tu veux fermer la boucle, je relance un contrôle court — 5 minutes, unique
 
 - tour 2 — Test de lecture nouvel utilisateur
 - tour 3 — Re-contrôle ciblé des 8 frictions
+- tour 4 — Test collaborateur humain
+- tour 4 — Test agent IA nouveau
 
 ### Commandes exécutées (échantillon)
 
@@ -184,7 +250,7 @@ Si tu veux fermer la boucle, je relance un contrôle court — 5 minutes, unique
 - **T1** Compare gate list to last pass register
 - **T1** Count actual gate verdicts in register
 - **T1** Look for a register-to-markdown generator
-- … et 163 autres
+- … et 225 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -275,16 +341,52 @@ Si tu veux fermer la boucle, je relance un contrôle court — 5 minutes, unique
 - **T3** `| **M6** | conjonction 88 essais | **94,32 %** (base 75 %) |`
 - **T3** `| **M6** | tâche sens/langue 792 essais | **94,95 %** (base 50 %), commutation 0 |`
 - **T3** `| **M8** | prototypes sur les 528 épisodes (non tenus à l'écart) | champs **96,14 %**, exact **57,95 %**, 7 prototypes |`
+- **T4** `| **B11** la base typée | **premier passage** — codec 100 % (79/79, 449/449) ; natif synthétique normalisé 55,7 % (invariance 37,0 %) ; codec + [contexte](../theorie/glossaire/entrees/contexte.md) 528`
+- **T4** `| **C3.2e** sous-familles autres | **mesuré** — uralic 46,7→100 %, benue 88 %, austro 60,3 %, afro ouest 53,5 % | [la fiche](../../reports/rapport-sous-familles-autres.md) |`
+- **T4** `| **C3.2d** sous-familles IE | **mesuré** — 54,6–100 % ; l'IE à 14,7 % est un effet de composition | [la fiche](../../reports/rapport-ie-sous-familles.md) |`
+- **T4** `| **C3.2c** 9 familles | **mesuré** — 7/9 > 30 %, moyenne 69,5 %, contrôle 0 ; indo-européen 14,7 %, uralic 46,7 % | [la fiche](../../reports/rapport-familles-9.md) |`
+- **T4** `| **B23** routeur M1→M2 | **partiel** — espaces 41,8 % vs 11,6 % ; typo 56,2 % < M2 68,3 % ; collision de lexique | [la fiche](../../reports/rapport-routeur-m1-m2.md) |`
+- **T4** `| **B22** M2 typos | **niche robuste** — M2 62–80 % contre M1 24–45 % sur 4 types de typos | [la fiche](../../reports/rapport-m2-typo.md) |`
+- **T4** `46 50 | **B11** la base typée | **premier passage** — codec 100 % (79/79, 449/449) ; n`
+- **T4** `> **Vérifié le 2026-11-16** sur `s/v7` : YAML chargé par PyYAML **6.0.3**, **2 × 5 étapes`
+- **T4** `tête      F1 90.29 %  (P 92.61 % / R 88.08 %)`
+- **T4** `vue linéaire (partition filtrer) F1 81.44 %  · attachement 93.72 % de couverture`
+- **T4** `BASE RÉELLE (hand + reel, 452 phrases)  POS 88.91 % · F1 79.06 % · attachement 99.46 %`
+- **T4** `ATTACHEMENT exact 99.58 % · couverture 99.58 % · exact sur span 100.00 % · top-k 98.74 %`
+- **T4** `tête      couverture 100.00 % · top-k 99.16 %`
+- **T4** `PRAGMATIQUE acte 99.67 % · négation 97.71 % · modalité 98.86 % · double sens 94.44 %`
+- **T4** `FRACTION SÉMANTIQUE 54.76 %`
+- **T4** `CONTRÔLE NÉGATIF cible exacte tirée au hasard 1.67 % (graine 0, 239 cibles)`
+- **T4** `docs/theorie/glossaire/07-mesure-qualite-et-methode-experimentale.md:83:donnée. Mesure clé du projet : les 10 % de neurones les plus forts portent **33,1 %**`
+- **T4** `docs/theorie/glossaire/entrees/magnitude-quantile-top-10.md:4:> **TL;DR — Magnitude · quantile · « top 10 % ».** La *magnitude* est la valeur absolue d'une activation ; le *quantile* Q d'une trace est`
+- **T4** `docs/theorie/glossaire/index.json:1570:      "resume": "La *magnitude* est la valeur absolue d'une activation ; le *quantile* Q d'une trace est le seuil qui retient une fraction donnée. Mesure clé du `
+- **T4** `Le **KV l'applique** : à 8 k, **×1,93 / ×5,8** ([fiche](../../../reports/rapport-placement-kv-8k.md)).`
+- **T4** `La **tête** a été essayée par la règle puis **revertée** : le 4 bits y coûte **+10 % de PPL** — la`
+- **T4** `(bande **7,0 Go/s par lecteur**, saturation à 8 ; coût, **refus nommé**, **trace** —`
+- **T4** `- forcer la tête en 4 bits : la PPL doit **dégrader** (+10 %) — c'est le refus ;`
+- **T4** `2. ✅ la tête essayée (refusée : +10 % de PPL) ;`
+- **T4** `3. ✅ experts : bande mesurée (7,0 Go/s), coût, refus nommé, trace, 5 tests, porte dédiée ;`
+- **T4** `5. ✅ **la trace branchée** (19/11) : sous `DRAVE_PERTE_MAX`, la construction appelle la règle des experts et imprime `1.10 Go/jeton · 6.99 Go/s · 156.9 ms → VRAM` sur le 30B ;`
+- **T4** `Le budget est mesuré (N2.d) : 2,9355 → 2,8527, mais **sur un jeu contaminé à 32,8 %**. N2.h a`
+- **T4** `refait le mètre : corpus dédupliqué (−22,2 % de texte), split par chunks, **0 % de fuite** ; la`
+- **T4** `POS         exactitude 86.25 %  (fermé 93.73 %, ouvert 79.18 %)`
+- **T4** `SYNTAGMES   F1 81.88 %  (P 86.64 % / R 77.62 %)`
+- **T4** `tête      F1 90.83 %  (P 96.11 % / R 86.10 %)`
+- **T4** `vue linéaire (partition filtrer) F1 81.88 %  · attachement 93.72 % de couverture`
+- **T4** `BASE RÉELLE (hand + reel, 452 phrases)  POS 88.91 % · F1 80.14 % · attachement 91.85 %`
+- … (tronqué)
 
 ## 5. Erreurs rencontrées
 
-5 sorties en erreur ou divergentes. Les premières :
+7 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : 134 vivants ; 75 absents de docs/README [stderr] Traceback (most recent call last):   File "<stdin>", line 17, in <module>   File "/usr/lib64/python3.13/pathlib/_local.py", line 385, in relative_to   
 - **T1** : journal/sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/: total 3120 drwxr-xr-x. 1 stephane stephane      80 24 nov 20:16 . drwxr-xr-x. 1 stephane stephane   19240 24 nov 20:16 .. -rw-r--r--. 1 stephane
 - **T1** : #!/bin/bash # toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait. # # POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS # (`--attn-window` en r
 - **T2** : ok [exit code: 1]
 - **T2** : (no output) [exit code: 1]
+- **T4** : ok [exit code: 1]
+- **T4** : ok [exit code: 1]
 
 ## 6. Commits
 
@@ -292,4 +394,5 @@ Si tu veux fermer la boucle, je relance un contrôle court — 5 minutes, unique
 - git add docs/theorie/synthese/index.md && git commit --amend --no-edit 2>&1 | tail -8; echo "=== log ==="; git log -1 --oneline
 - DOCS — UN NOUVEAU LECTEUR COMPREND LES CHANTIERS : LÉGENDE DES IDENTIFIANTS (A6.2, B13, J4, PALIER 1, LISTE-H, DSH, PORTE, FRONTIÈRE) DANS LA ROADMAP, PROFIL 6 
 - DOCS — RE-CONTRÔLE À FROID 8/10 : PALIER 1 « BUTTE » (PPL DE SUIVI, CRITÈRE = BANC), B13 SOUS-PROJET « CHAÎNE SÉMANTIQUE », J4 EN F1 ; T0 3 999/4 000" 2>&1 | ta
+- DOCS — EMBARQUEMENT HUMAIN ET AGENT : A6.2 PRENABLE (FRONTIÈRE A6.2, N2, N4), A2.6/N3 MESURÉS, T0 SANS « EN-COURS FACULTATIF », DÉTENTEUR DE L'ÉTAT, HOOKS ET PR
 

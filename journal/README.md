@@ -109,6 +109,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `1f9394fb` | — | 2026-10-29 14:10 | 0.0 h | 0 | 0 | 0 | 0 | [rapport](sessions/1f9394fb-6435-4928-9a03-2b258e5a28c5/rapport.md) |
 | `1fb7c4cb` | Optimisation Drave natif par adressage Huffman | 2026-11-23 13:17 | 10.2 h | 5 | 483 | 19 | 34 | [rapport](sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/rapport.md) |
 | `206a4022` | Tu travailles dans le dépôt | 2026-11-04 15:56 | 0.2 h | 1 | 46 | 0 | 0 | [rapport](sessions/206a4022-ab3c-497d-a5fa-0194931c7fa0/rapport.md) |
+| `21961e36` | Tu es un DÉVELOPPEUR QUI | 2026-11-25 21:43 | 0.2 h | 1 | 45 | 0 | 0 | [rapport](sessions/21961e36-5f63-404d-ad2b-b3a08f3fa7c1/rapport.md) |
 | `22bcae27` | Étude de Qtrinet-bootstrap.md | 2026-09-25 11:56 | 74.8 h | 54 | 1227 | 69 | 60 | [rapport](sessions/22bcae27-254b-47b2-acda-87467dab060c/rapport.md) |
 | `22e518ee` | Compléter les autres sessions avant le backlog | 2026-10-31 11:13 | 0.2 h | 1 | 171 | 16 | 0 | [rapport](sessions/22e518ee-81b8-4081-ae1b-f0d7a777a1d7/rapport.md) |
 | `235066f5` | Dépôt /home/stephane/GitHub/Qtrinet, s | 2026-10-27 11:38 | 0.3 h | 1 | 39 | 0 | 0 | [rapport](sessions/235066f5-307a-4285-a882-14bc2d06cb7b/rapport.md) |
@@ -122,7 +123,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `2cc1ad4a` | Tu travailles dans le dépôt | 2026-11-05 19:25 | 1.1 h | 1 | 96 | 2 | 0 | [rapport](sessions/2cc1ad4a-373e-4362-a341-3c4a630c2e0c/rapport.md) |
 | `2f51f17f` | Tâche autonome de mesure, dans | 2026-10-22 08:14 | 0.2 h | 1 | 17 | 0 | 0 | [rapport](sessions/2f51f17f-f47c-49d5-958f-cafecd3fe01e/rapport.md) |
 | `2fd56aa5` | Dépôt /home/stephane/GitHub/Qtrinet, f | 2026-10-27 18:48 | 0.3 h | 1 | 37 | 0 | 0 | [rapport](sessions/2fd56aa5-7b9b-40b0-9470-05c74b032d55/rapport.md) |
-| `3133b0ff` | Clarifier le dossier docs pour efficacité | 2026-11-25 13:01 | 8.6 h | 3 | 229 | 2 | 4 | [rapport](sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/rapport.md) |
+| `3133b0ff` | Clarifier le dossier docs pour efficacité | 2026-11-25 13:01 | 9.0 h | 4 | 307 | 2 | 5 | [rapport](sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/rapport.md) |
 | `3144cf23` | Tu travailles dans le dépôt | 2026-11-05 14:47 | 1.3 h | 1 | 83 | 6 | 0 | [rapport](sessions/3144cf23-6004-46ef-bc3d-f05d81c0cff6/rapport.md) |
 | `31f26a6e` | Tu es un relecteur ADVERSARIAL | 2026-10-02 19:26 | 0.4 h | 1 | 111 | 1 | 0 | [rapport](sessions/31f26a6e-65f5-480d-be32-36b9f425b3dd/rapport.md) |
 | `338f8b55` | Tu travailles dans le dépôt | 2026-11-06 18:33 | 2.1 h | 1 | 101 | 0 | 0 | [rapport](sessions/338f8b55-bcd5-464a-a63e-b97381eff55d/rapport.md) |
@@ -249,13 +250,14 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `ee19a880` | Tu travailles dans le dépôt | 2026-10-08 09:18 | 0.1 h | 1 | 43 | 0 | 0 | [rapport](sessions/ee19a880-cc76-4c5c-9fe0-5972bd73b533/rapport.md) |
 | `eedb7a58` | Tu travailles dans le dépôt | 2026-11-06 18:33 | 2.3 h | 1 | 161 | 7 | 0 | [rapport](sessions/eedb7a58-2a33-4caa-8509-f46d9e328080/rapport.md) |
 | `f0969e87` | Optimiser couches linguistiques jeux symboliques | 2026-10-25 21:28 | 89.0 h | 172 | 3209 | 53 | 211 | [rapport](sessions/f0969e87-af0c-43b1-93cf-f278d9c90846/rapport.md) |
-| `f0a900f6` | Optimisation flux événements par coalescence | 2026-11-24 20:10 | 16.9 h | 11 | 365 | 22 | 14 | [rapport](sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/rapport.md) |
+| `f0a900f6` | Optimisation flux événements par coalescence | 2026-11-24 20:10 | 25.8 h | 12 | 367 | 22 | 14 | [rapport](sessions/f0a900f6-8039-4d1e-b9c5-c2526111472c/rapport.md) |
 | `f2de810a` | Tu travailles dans le dépôt | 2026-10-02 15:03 | 0.2 h | 1 | 63 | 0 | 0 | [rapport](sessions/f2de810a-b765-444d-b3cc-d8fce1ba2105/rapport.md) |
 | `f2f82297` | Dépôt /home/stephane/GitHub/Qtrinet, s | 2026-10-27 12:03 | 0.6 h | 1 | 106 | 2 | 0 | [rapport](sessions/f2f82297-793b-4538-952f-cb8da809229c/rapport.md) |
 | `f3ca67c4` | MISSION STRICTEMENT EN LECTURE SEULE. | 2026-10-08 09:19 | 0.0 h | 1 | 46 | 0 | 0 | [rapport](sessions/f3ca67c4-b171-4eee-9e14-29f9dd1c8c23/rapport.md) |
 | `f55ccb7b` | Tu travailles dans le dépôt | 2026-11-05 13:11 | 1.0 h | 1 | 111 | 2 | 0 | [rapport](sessions/f55ccb7b-481e-4ab6-b5b4-331dc6ff2238/rapport.md) |
 | `f782eaac` | Optimisation Drave natif par adressage Huffman | 2026-11-24 07:39 | 24.2 h | 15 | 923 | 25 | 98 | [rapport](sessions/f782eaac-c67d-46c8-9e8b-9ba21be63d4f/rapport.md) |
 | `fba448b3` | Tu travailles dans le dépôt | 2026-10-02 15:03 | 0.1 h | 1 | 26 | 0 | 0 | [rapport](sessions/fba448b3-e237-4eb3-b77d-fcbf7da1c93d/rapport.md) |
+| `fbce4013` | Tu es un NOUVEL AGENT | 2026-11-25 21:43 | 0.3 h | 1 | 44 | 0 | 0 | [rapport](sessions/fbce4013-0ca6-4a82-ab48-91ccd75dd454/rapport.md) |
 | `fbdbd6fb` | — | 2026-11-05 10:11 | 0.0 h | 0 | 0 | 0 | 0 | [rapport](sessions/fbdbd6fb-1ebc-4348-a6cc-f10faf76520b/rapport.md) |
 | `fc167f70` | Projet Drave continuer | 2026-10-14 13:07 | 118.4 h | 187 | 2339 | 80 | 279 | [rapport](sessions/fc167f70-be8b-4c63-be5e-3c0d3c0ba1c3/rapport.md) |
 | `fd4b8df1` | Nous sommes dans /home/stephane/GitHub/Q | 2026-10-27 09:41 | 0.6 h | 1 | 90 | 6 | 0 | [rapport](sessions/fd4b8df1-abc9-4dd6-94df-fcf484cc9017/rapport.md) |

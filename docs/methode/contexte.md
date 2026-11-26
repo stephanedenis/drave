@@ -12,8 +12,12 @@
 | niveau | ce qu'on charge | budget | exemples |
 |---|---|---:|---|
 | **T0 — toujours** | les règles, l'[état](../theorie/glossaire/entrees/etat.md), **un** document de tâche | **≤ 4 000 mots** | `AGENTS.md` · `docs/pilotage/en-cours.md` · `docs/methode/<tâche>.md` |
-| **T1 — à la demande** | **un** concept, **une** section de roadmap, **un** verdict de fiche, **une** fiche de glossaire | **budget par document** ([tableau](../theorie/glossaire/entrees/tableau.md) ci-dessous) | `docs/theorie/vision.md` · `docs/theorie/synthese/0*.md` · `reports/<fiche>.md` (verdict + section) · `docs/theorie/glossaire/0*.md` |
+| **T1 — à la demande** | **un** concept, **une** section de roadmap, **un** verdict de fiche, **une** fiche de glossaire | **budget par document** (dans `tools/taille_documents.py`) | `docs/theorie/vision.md` · `docs/theorie/synthese/0*.md` · `reports/<fiche>.md` (verdict + section) · `docs/theorie/glossaire/0*.md` |
 | **T2 — jamais en entier** | l'histoire, les mesures brutes, les archives, les journaux | **0 mot par défaut** | `journal/` · `docs/archive/` · `reports/` (sauf verdict) · les documents datés |
+
+Le **T0** est un **plafond global de 4 000 mots** : les budgets individuels (AGENTS 1 200, en-cours 2 000,
+tâche 1 200) sont des **maxima**, pas une somme. Un état à 2 000 mots ne laisse pas 1 200 mots de tâche ;
+`taille_documents.py` calcule le T0 réel (AGENTS + en-cours + le plus gros document de tâche).
 
 ## Le protocole de chargement
 
@@ -24,7 +28,7 @@
    ou la page de `docs/` qui le [porte](../theorie/glossaire/entrees/porte.md) — **pas les deux**, et **pas** le glossaire entier.
 5. Si la tâche a besoin d'un **résultat**, lire le **verdict** de la fiche (les 10 premières lignes)
    puis **une** section ; jamais la fiche entière si elle dépasse 300 lignes.
-6. Si la tâche a besoin d'un **mot**, lire sa **fiche** (`docs/theorie/glossaire/entrees/<slug>.md`, 2-3 lignes) ; si elle n'existe pas, `grep` la famille — jamais les 11.
+6. Si la tâche a besoin d'un **mot**, lire sa **fiche** (`docs/theorie/glossaire/entrees/<slug>.md`, 2-3 lignes) ; si elle n'existe pas, `grep` la famille — jamais toutes.
 7. Si la tâche a besoin d'une **ligne de roadmap**, lire le **résumé exécutif** puis la section A, B, N ou R.
 
 ## Le cycle : lire, déléguer, écrire
@@ -38,32 +42,20 @@
 
 ## Les budgets
 
-| document | budget (mots) | usage |
-|---|---:|---|
-| `AGENTS.md` | 1 200 | **T0** — toujours |
-| `docs/pilotage/en-cours.md` | 2 000 | **T0** — toujours |
-| `docs/methode/*.md` | 1 200 | **T0** — un seul |
-| `docs/README.md` · `docs/theorie/carte.md` | 1 100 | **T1** — si l'on cherche un fichier |
-| `docs/theorie/synthese/index.md` | 2 000 | **T1** — l'introduction |
-| `docs/theorie/synthese/0*.md` | 2 000 | **T1** — un chapitre |
-| `docs/pilotage/roadmap.md` | 8 500 | **T1** — résumé + un programme |
-| `docs/pilotage/backlog/index.md` | 1 500 | **T1** — une fiche, pas le dossier |
-| `docs/theorie/glossaire.md` | 1 500 | **T1** — l'index des familles |
-| `docs/theorie/glossaire/0*.md` | 5 000 | **T1** — `grep` le terme, jamais les 11 |
-| `docs/theorie/glossaire/README.md` | 2 000 | **T1** — l'index des entrées |
-| `docs/schemas/README.md` | 1 500 | **T1** — l'index des schémas |
-| `docs/theorie/glossaire/entrees/*.md` | 150 | **T1** — une fiche, une carte |
-| `reports/README.md` | 2 800 | **T1** — les fiches courantes seulement |
-| `README.md` | 3 500 | **T1** — la vitrine publique |
-| `REPRISE.md` | 2 000 | **T1** — la check-list de démarrage |
-| `docs/pilotage/utilisation.md` | 2 500 | **T1** — les commandes qui marchent |
+Les budgets par document sont dans **`tools/taille_documents.py`** — c'est la **source unique**. Le test
+`python3 tools/taille_documents.py` les vérifie et échoue si un document **T0/T1** les dépasse. Les
+niveaux sont ceux du tableau ci-dessus ; les **documents datés** et les **fiches de résultats** sont
+hors budget automatique.
+
+> **Ne pas recopier les budgets ici** : ce tableau avait déjà dérivé (roadmap 8 500 au lieu de 9 000,
+> README 1 100 au lieu de 1 000). La source est le code, pas la prose.
 
 > **Les sources de diagrammes** (` ```plantuml `, ` ```mermaid `) sont **rendues, pas lues** : elles
 > ne comptent pas dans le budget. Le document les porte, la page montre le SVG.
 
-Les documents **datés** (`contexte-long`, `numa-segregation`, `configuration-nvme-raid-amd`,
-`convertisseur`, `manques`, `modularisation`) ont un **résumé** en [tête](../theorie/glossaire/entrees/tete.md) et ne se chargent **jamais**
-par défaut : on lit le résumé, puis la section utile.
+Les documents **datés** (ils portent « Document daté » en [tête](../theorie/glossaire/entrees/tete.md)) ne se chargent
+**jamais** par défaut : on lit le résumé, puis la section utile. Leur liste est dans `docs/README` et
+dans `DATE_DOCS` de `tools/taille_documents.py`.
 
 Les **fiches de résultats** ne sont pas dans ce tableau : elles ne s'intègrent pas au contexte
 automatique. On lit le **verdict** (les 10 premières lignes) et **une** section ; le reste est du

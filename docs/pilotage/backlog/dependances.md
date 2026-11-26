@@ -6,7 +6,7 @@
 > inversées, frontière) et **dessiné** dans
 > [`backlog-dependances.svg`](../../schemas/backlog-dependances.svg).
 >
-> **Relevé du 2026-10-31.** 37 fiches, 1 ligne ouverte **sans fiche**, 43 arêtes dures,
+> **Relevé du 2026-11-25.** 37 fiches, 1 ligne ouverte **sans fiche**, 43 arêtes dures,
 > 3 plafonds. La roadmap donne l'ordre, l'index donne le statut, ce document donne le graphe ;
 > les trois se contredisent s'ils sont écrits trois fois — d'où l'outil.
 
@@ -45,7 +45,7 @@ Trois chiffres se lisent sur le graphe.
 
 - **La profondeur est 5** : `R01 → R02 → R03 → R31 → R32 → R51`. C'est le chemin le plus long du
   backlog ; tout le reste est plus court.
-- **La frontière fait 4 items** : le « jamais en attente » n'est pas une file d'un seul élément.
+- **La frontière fait 3 items** : le « jamais en attente » n'est pas une file d'un seul élément.
 - **Le chemin critique passe par le banc** (`R03`) : `R04`, `R05`, `R06`, `R31`, `R51` en dépendent.
   Le banc n'est pas un instrument parmi d'autres, c'est le nœud par lequel tout le reste se mesure.
 
@@ -153,21 +153,21 @@ l'avancement de la fiche (`spécifiée`, `prête`, `en cours`) et l'état de la 
 
 ## 5. La frontière : ce qui est réellement non bloqué
 
-**Quatre items** — c'est la file « jamais en attente » réelle. Une ligne **mesurée**, **bloquée**
+**Trois items** — c'est la file « jamais en attente » réelle. Une ligne **mesurée**, **bloquée**
 ou dont une dépendance dure n'est pas levée n'y figure pas ; les lignes `bloquée` (B10.3 par le
-négatif de B10.2bis, R44 par l'OCR) en sont exclues par leur statut.
+négatif de B10.2bis, R44 par l'OCR) en sont exclues par leur statut. La sortie de
+`python3 tools/verifie_backlog.py` est la **source** de cette liste.
 
 | item | état | pourquoi c'est libre | la prochaine action |
 |---|---|---|---|
-| **A2.6** | partiel | `A2` mesuré ; `A6.2` est un plafond, pas une arête ; tête **refusée par décision**, `placement.rs` a **8 tests** | experts et placement dans la règle `choisir` |
-| **N2** | en cours | `N1` acquis | la **hiérarchie** (état de section, 3 graines) ; porte **< 2,5** |
-| **N3** | partiel | `N1` mesuré ; le service composé existe (N3.6) | ce qui reste des opérations natives, brique par brique |
+| **A6.2** | partiel | `A6` est le programme, pas une arête ; le MoE 18,56 Go **tourne** (17,3 Go lus = le chargement) ; aucun blocage | le **flux** (le joint réel du graphe) |
+| **N2** | en cours | `N1` acquis ; la **fenêtre 1 024** est la recette | la **porte propre (0,29)** ; R1.1/R1.2 |
 | **N4** | partiel | aucune arête dure ; `N2` est un plafond | la **consigne courte**, tenue à l'écart |
 
-**Ce qui n'y est pas, et pourquoi** : `A3.4`, `A5.4`, `A6.2`, `B1.5` sont bloqués par une
-ressource externe nommée ; **R44** est bloqué par l'absence d'OCR ; `B10.3` attend un **encodeur
-qui porte** ; `N5` attend `N2` et `N4` ; R1/R2/R3 attendent **N2** et le banc ; les lignes
-mesurées (R0.4, R0.5, R13, B11.10, B12.10, N0.3b, R41–R43) sont closes.
+**Ce qui n'y est pas, et pourquoi** : `A3.4`, `A5.4`, `B1.5` sont bloqués par une ressource
+externe nommée ; **R44** est bloqué par l'absence d'OCR ; `B10.3` attend un **encodeur qui
+porte** ; `N5` attend `N2` et `N4` ; R1/R2/R3 attendent **N2** et le banc ; **A2.6** et **N3**
+sont **mesurés** ; les lignes mesurées (R0.4, R0.5, R13, B11.10, B12.10, N0.3b, R41–R43) sont closes.
 
 ## 6. Les priorités (instantané du 2026-10-29 ; la frontière vivante est § 5)
 

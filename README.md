@@ -279,8 +279,8 @@ La méthode complète et ses sept leçons : [`docs/theorie/synthese/06-comment-s
 | les **règles de travail** du dépôt | [`AGENTS.md`](AGENTS.md) |
 
 **Sous-module.** `tools/docwatch/` est un dépôt Git indépendant, épinglé comme sous-module. Après un clone :
-`git submodule update --init --recursive`. Les évolutions de l'outil se font dans ce dépôt, puis le pointeur est
-commité dans Drave.
+`git submodule update --init --recursive`. Ses évolutions se font là, puis le pointeur est
+commité ici.
 
 **Le vocabulaire, en trois lignes** : une **couche** est une couche de neurones ; un **étage** est un
 niveau d'architecture ; une **unité de sens** est un élément de la RSN, jamais un « jeton ». Le glossaire : [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md).
@@ -291,7 +291,7 @@ niveau d'architecture ; une **unité de sens** est un élément de la RSN, jamai
 1. [`docs/theorie/carte.md`](docs/theorie/carte.md) — **la carte** : trouver un sujet (un concept, un chantier, une phase)
    directement, fichier par fichier ;
 1. [`docs/theorie/vision.md`](docs/theorie/vision.md) — la vision complète (le cœur et les cinq axes) ;
-2. [`AGENTS.md`](AGENTS.md) — la mission et les règles non négociables ;
+2. [`AGENTS.md`](AGENTS.md) — les règles non négociables ; **contribuer** : [`docs/produit/demarrage.md`](docs/produit/demarrage.md) § 2 bis ;
 3. [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) — l'état courant, daté ;
 4. [`docs/theorie/synthese/05-la-pensee-sans-verbaliser.md`](docs/theorie/synthese/05-la-pensee-sans-verbaliser.md) — la carte du
    raisonnement, si c'est l'étage 2 qui vous intéresse.

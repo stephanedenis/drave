@@ -15,7 +15,7 @@
 | [`methode/mission.md`](methode/mission.md) | la vision, les deux programmes, l'ordre des priorités |
 | [`methode/echantillonnage-vdc.md`](methode/echantillonnage-vdc.md) | échantillonnage déterministe des fenêtres (van der Corput) |
 | [`methode/resultats.md`](methode/resultats.md) | ce qu'un résultat doit porter : chiffre, contrôle, commit, fiche |
-| [`methode/rangement.md`](methode/rangement.md) | les quatre dossiers (`docs/`, `reports/`, `journal/`, `data/`) et la revue |
+| [`methode/rangement.md`](methode/rangement.md) | les quatre dossiers et la revue |
 | [`methode/organisation-du-depot.md`](methode/organisation-du-depot.md) | où écrire quoi, comment nommer et horodater |
 | [`methode/portes.md`](methode/portes.md) | lancer les portes, lire le registre, les rouges connues |
 | [`methode/illustrations.md`](methode/illustrations.md) | les illustrations : SVG obligatoire, conversion, vérification |
@@ -44,7 +44,6 @@
 | [`pilotage/utilisation.md`](pilotage/utilisation.md) | ce qui marche aujourd'hui *(daté 27/10)* |
 | [`pilotage/manques.md`](pilotage/manques.md) | les manques mesurés *(daté 27/10)* |
 | [`pilotage/semaine-autonome.md`](pilotage/semaine-autonome.md) | le chantier 7–14/11, Panini *(clos, daté)* |
-| [`pilotage/semaine-2.md`](pilotage/semaine-2.md) | la semaine 2, clos *(daté)* |
 
 ## Théorie — ce qui reste vrai
 
@@ -104,6 +103,7 @@
 |---|---|
 | [`schemas/README.md`](schemas/README.md) | l'index des schémas et la convention SVG |
 | [`archive/README.md`](archive/README.md) | les plans, notes et études de 2026-09/10, hors chargement |
+| [`REPRISE.md`](../REPRISE.md) | la **check-list de début de session** |
 
 ## La règle de rangement
 

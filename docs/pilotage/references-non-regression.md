@@ -5,8 +5,8 @@
 > (une fiche par expérience) ; l'état courant est dans [`en-cours.md`](en-cours.md).
 
 > **Dernière passe — 2026-11-25 (5 h, fin de nuit) :** **94 portes, 91 vertes, 3 rouges** —
-> `indice` (876 s) et `melange` (110 s) **structurelles** ; `sessions` **de circonstance** (le heartbeat de la
-> session courante, rafraîchi, **repassée verte**) ; `coalescence` incluse et verte. Journal
+> `indice` (876 s) et `melange` (110 s) **structurelles** ; `sessions` **rouge de circonstance** (heartbeat de la
+> session courante rafraîchi, **rejouée verte après la passe**) ; `coalescence` incluse et verte. Journal
 > `work/portes-1125-05h00/registre.txt`.
 
 ## 1. Ce qui se vérifie en une commande

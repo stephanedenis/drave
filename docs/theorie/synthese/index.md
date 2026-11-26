@@ -91,7 +91,7 @@ Le [glossaire](../glossaire.md) est le vocabulaire **non négociable** du dépô
 *unité de sens* vs *[jeton](../../theorie/glossaire/entrees/jeton.md)*, *RSN* vs *[tokeniseur](../../theorie/glossaire/entrees/tokeniseur.md)*. Chaque fiche ci-dessus pointe vers une famille ; la
 famille pointe vers le fichier qui définit le terme.
 
-![Les onze familles du glossaire](schemas/glossaire.svg)
+![Les familles du glossaire](schemas/glossaire.svg)
 
 | famille | ce qu'on y trouve | lien |
 |---|---|---|

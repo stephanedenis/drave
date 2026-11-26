@@ -119,7 +119,7 @@ demande. L'image Markdown pointe vers ce SVG généré, **même s'il n'est pas v
 | [etages.svg](../theorie/synthese/schemas/etages.svg) | les deux étages et le miroir | [chapitre 5](../theorie/synthese/05-la-pensee-sans-verbaliser.md) · [index](../theorie/synthese/index.md) |
 | [parcours.svg](../theorie/synthese/schemas/parcours.svg) | trois parcours de lecture | [l'index](../theorie/synthese/index.md) |
 | [fiche-concept.svg](../theorie/synthese/schemas/fiche-concept.svg) | l'anatomie d'une fiche concept | [l'index](../theorie/synthese/index.md) |
-| [glossaire.svg](../theorie/synthese/schemas/glossaire.svg) | les onze familles du glossaire | [l'index](../theorie/synthese/index.md) |
+| [glossaire.svg](../theorie/synthese/schemas/glossaire.svg) | les familles du glossaire | [l'index](../theorie/synthese/index.md) |
 | [portes.svg](../theorie/synthese/schemas/portes.svg) | la passe des portes et le registre | [chapitre 3](../theorie/synthese/03-les-modes-et-les-portes.md) · [l'index](../theorie/synthese/index.md) |
 
 ## Ajouter un schéma

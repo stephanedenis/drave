@@ -128,6 +128,10 @@ def construire():
             "bloque": c.get("Bloqué par", ""),
             "sans_fiche": False,
         }
+        # « Bloqué par : aucun » n'est pas un blocage : sans cette normalisation, une fiche
+        # explicitement libre était exclue de la frontière (A6.2, 25/11).
+        if noeuds[nid]["bloque"].strip().lower().rstrip(".") in {"aucun", "aucune", "non", "—", "-"}:
+            noeuds[nid]["bloque"] = ""
     for nid, (titre, deps, note) in SANS_FICHE.items():
         noeuds[nid] = {
             "titre": titre, "fiche": "", "statut": "sans fiche", "prio": "—",

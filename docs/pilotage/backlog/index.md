@@ -83,10 +83,10 @@ prochaine action. Les mesures sont dans `reports/` et dans l'archive de la roadm
 | B12.10 | [Pipeline M1 → M4 → M8](B12.10-pipeline-m1-m4-m8.md) | mesurée | P2 | B12 | B12.10 |
 | A3.4 | [Démonstration Colab](A3.4-colab.md) | bloquée | P3 | A3 | A3.4 |
 | A5.4 | [Opérateur FPGA complet](A5.4-fpga.md) | bloquée | P3 | A5 | A5.4 |
-| A6.2 | [Routage MoE appris](A6.2-moe-local.md) | bloquée | P3 | A6 | A6.2 |
+| A6.2 | [Routage MoE appris](A6.2-moe-local.md) | partiel | P0 | — | A6.2 |
 | B1.5 | [Prose scientifique (corpus humain)](B1.5-prose-scientifique.md) | bloquée | P3 | B1 | B1.5 |
 | B11.10 | [Cartes et ambiguïtés de la RSN](B11.10-cartes-ambiguites.md) | mesurée | P2 | B11 | B11.10 |
-| A2.6 | [Ordonnanceur : experts et tête](A2.6-ordonnanceur.md) | partiel | P2 | A2 | A2.6 |
+| A2.6 | [Ordonnanceur : experts et tête](A2.6-ordonnanceur.md) | mesurée | P2 | A2 | A2.6 |
 | N3 | [Opérations natives en production](N3-operations-natives.md) | mesurée | P2 | N1 | N3 |
 | A3.2 | [Granularité du flux](A3.2-granularite.md) | mesurée | P2 | A3 | A3.2 |
 | A3.3 | [Seuil de rentabilité](A3.3-seuil.md) | mesurée | P2 | A3.2 | A3.3 |

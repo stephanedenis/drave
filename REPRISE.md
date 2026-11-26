@@ -7,10 +7,15 @@
 > par expérience**. Version longue d'avant le 2026-10-10 :
 > [`journal/2026-10-10/reprise-historique.md`](journal/2026-10-10/reprise-historique.md).
 
+**Vous arrivez ?** Ce fichier est la **check-list d'une session**, pas une introduction. Le parcours
+est [`docs/theorie/parcours.md`](docs/theorie/parcours.md) (profil 6) ; le produit
+[`docs/produit/demarrage.md`](docs/produit/demarrage.md) ; le vocabulaire
+[`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) § « Lire les identifiants ».
+
 ## 1. Les cinq premières minutes
 
 ```bash
-date                                   # HAE (EDT, UTC−4) : on LIT l'horloge, on ne la suppose pas
+date                                   # le fuseau réel (HNE en hiver, HAE en été) : on LIT l'horloge
 git log --oneline -5                   # ce qui vient d'être fait
 ls journal/ | tail -5                  # la journée en cours, par thème
 ```
@@ -34,12 +39,14 @@ Un sous-agent ne touche **jamais** `en-cours`, `roadmap` ou `AGENTS` ; il rend u
 
 | quoi | commande | attendu |
 |---|---|---|
-| tests | `cd drave-core && cargo test --release` | **138 tests** (le compte est dans la sortie) |
+| tests | `cd drave-core && cargo test --release` | zéro échec ; le compte est dans la sortie |
 | le calcul (non-régression) | `tools/porte-flux.sh` | cinq modes verts, ~2 min |
-| toutes les portes | `tools/toutes-les-portes.sh` | **49 portes** (46 vertes, 3 rouges), **1 h 40**, aucune sautée — le compte et les repères sont dans `docs/pilotage/references-non-regression.md` (dernière passe : 28/10 00 h 12) |
+| toutes les portes | `tools/toutes-les-portes.sh` | toutes tournent ; les rouges sont **celles de `docs/pilotage/references-non-regression.md`** ; la passe dure **des heures** (≈5 h) |
 | l'état | `python3 tools/verifie_en_cours.py` | ✅ état court, structuré et reprenable |
 | le journal | `python3 tools/verifie_journal.py` | ✅ un dossier par jour, sessions ancrées |
-| les repères chiffrés | [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md) | les valeurs de la passe du 28/10 |
+| les repères chiffrés | [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md) | la dernière passe et les rouges tolérées |
+| la revue | `python3 tools/revue_documentation.py` | ✅ tout passe |
+| les budgets | `python3 tools/taille_documents.py` | ✅ tous les documents dans leur budget |
 
 **APRÈS UN REDÉMARRAGE, `/tmp` EST VIDE — et c'est prévu.** Les portes **régénèrent elles-mêmes**
 leurs prérequis (`tools/_corpus.sh` : le corpus d'identifiants, qui est `data/wikitext2_test.txt`
@@ -146,9 +153,9 @@ minutes) — sans quoi trois modes étaient restés cassés en silence.
 
 [`docs/methode/organisation-du-depot.md`](docs/methode/organisation-du-depot.md) — en résumé : **`docs/`** = fond,
 principes, plans, **état** ; **`reports/`** = **une fiche par expérience** (question, protocole,
-mesures, verdict, date réelle) ; **`journal/AAAA-MM-JJ_<thème>.md`** = les **événements datés**,
-avec liens (générés par `tools/journal_auto.py`, l'index du jour est `journal/AAAA-MM-JJ.md`).
-**Tout horodatage est en HAE**, et la source de vérité d'une date est **git**.
+mesures, verdict, date réelle) ; **`journal/AAAA-MM-JJ/<thème>.md`** = les **événements datés**,
+avec liens (générés par `tools/journal_auto.py`, l'index du jour est `journal/AAAA-MM-JJ/README.md`).
+**Tout horodatage suit le fuseau réel** (HNE en hiver, HAE en été), et la source de vérité d'une date est **git**.
 
 ## 6. La carte du dépôt
 

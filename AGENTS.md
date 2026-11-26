@@ -53,10 +53,10 @@ en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejo
 
 11. **GPU : Drave d'abord, l'agent local en priorité basse.** Un `llama.cpp` **désigné** peut
     servir l'**agent** ; un run lourd de Drave le **préempte** (`serve.sh stop`). Les
-    **professeurs** restent à l'API ; **réseau local seulement** (clé + firewall).
+    **professeurs** restent à l'API ; **réseau local** (clé + firewall).
     Garde-fous : `hauru-gpu-guard` (allowlist), `porte-ressources`. → [`ressources.md`](docs/methode/ressources.md)
 
-12. **Trois usages de DeepSeek, trois coûts** : **DSH (l'agent)** est un client API, au plein
+12. **Trois usages de DeepSeek, trois coûts** : **DSH** (DeepSeek Harness, l'agent) est un client API, plein
     tarif ; le **professeur** (`tools/llm/`) et **Copilot** les autres. **Remisée 11:30 → 19:30** :
     les **tokens** — penser, écrire les scripts, **préparer la nuit** ; **pleine
     19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
@@ -89,9 +89,8 @@ en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejo
 | **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
 | la carte de la documentation | [`docs/README.md`](docs/README.md) |
 
-> **Chargement facultatif.** Les documents de cette table, `en-cours`, `roadmap`, `reports/` et
-> `journal/` ne se lisent **que pour la tâche** : le fichier de tâche suffit. Charger « pour être
-> complet » coûte et périme.
+> **Chargement facultatif.** Sauf `en-cours` (toujours lu), les documents de cette table, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le document de tâche suffit. Charger « pour être complet » coûte.
 
 > **Le contexte est un budget.** Par défaut : `AGENTS.md` + `en-cours` + **un** document de tâche
 > ([`docs/methode/contexte.md`](docs/methode/contexte.md) ; vérifier `tools/taille_documents.py`).

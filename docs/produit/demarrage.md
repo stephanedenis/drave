@@ -53,7 +53,23 @@ L'installation est **éditable** (le paquet pointe vers le dépôt), sans dépen
 `pip` a besoin du réseau ou d'un cache pour `setuptools` dans son isolation de build. Le chemin
 historique `python3 tools/drave.py …` reste disponible.
 
-## 3. Les commandes
+## 2 bis. Contribuer (dépôt de développement)
+
+Le clone public suffit pour le produit ; pour **contribuer**, il faut le dépôt de développement
+(sous-modules `tools/structures` et `tools/docwatch`) et trois réflexes :
+
+1. `bash tools/installe_hooks.sh` — installe le `pre-commit` versionné (état + journal) ;
+2. lire `AGENTS.md`, `docs/pilotage/en-cours.md`, puis **un** document de tâche
+   ([`docs/methode/resultats.md`](../methode/resultats.md) pour écrire, [`docs/methode/portes.md`](../methode/portes.md) pour vérifier) ;
+3. choisir une ligne **non bloquée** : `python3 tools/verifie_backlog.py` imprime la **frontière** ;
+   la roadmap donne l'ordre et la prochaine action.
+
+Avant de conclure : `python3 tools/revue_documentation.py`, `bash tools/porte-tableaux.sh`,
+`python3 tools/taille_documents.py`, `python3 tools/verifie_en_cours.py` ; puis commit explicite
+(`git add` fichier par fichier). Le parcours complet est dans [`REPRISE.md`](../../REPRISE.md) et
+[`docs/methode/continuite.md`](../methode/continuite.md).
+
+## 3. Les commandes (sorties d'un clone sans sous-module)
 
 > **Note de mesure — clone public.** Les sorties ci-dessous sont celles d'un clone **sans**
 > `tools/structures` (son URL dans `.gitmodules` est un chemin local). C'est ce qu'un débutant
@@ -74,6 +90,8 @@ drave 0.1.0
 Si la commande n'existe pas, le venv n'est pas activé ou l'installation a échoué (code **127**).
 
 ### 3.2 `drave analyser "Le chat dort."`
+
+**Clone sans `tools/structures`** : `rôle=objet` ; le dépôt de développement rend `rôle=agent` et `→ chat`.
 
 ```bash
 drave analyser "Le chat dort."
@@ -96,6 +114,8 @@ Langue, POS, deux syntagmes avec rôle et cible, acte de parole. Les spans sont 
 code Unicode, 0-based, fin exclue. `COUVERTURE` est la confiance **déclarée**, pas une précision.
 
 ### 3.3 `drave evaluer`
+
+**Clone sans `tools/structures`** : F1 **81,88 %**, attachement **88,70 %** ; le dépôt de développement rend F1 **79,02 %**, attachement **99,58 %**.
 
 ```bash
 drave evaluer
