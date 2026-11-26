@@ -4457,3 +4457,117 @@ porte-coupe 0 136
 ⏵ Commit du résultat (code dp4a, fiches, outil, méthode, état)
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/msg-dp4a-boucles.txt <<'EOF'\nMOTEUR — `dp4a` VIVANT (`.s32.s32`, ×1,2–1,3, EXACT) APRÈS UN FAUX NÉGATIF DE MESURE ; 27 H DANS DEUX PAS, `garde_boucle.py` LES SIGNALE\n\nLe `dp4a` avait été abandonné le 25/11 sur un faux n … [2935 caractères tronqués]`
+
+  ```
+M  AGENTS.md
+M  docs/methode/continuite.md
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/roadmap.md
+M  drave-core/gpu/drave_gpu.cu
+M  drave-core/gpu/drave_gpu.ptx
+M  drave-core/src/gpu.rs
+M  drave-core/src/main.rs
+=== commit ===
+[still running after 60000ms; moved to background job bash-378]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+### 🤖 Assistant
+
+⏵ Le hook pre-commit archive les sessions ; j'attends le retour du commit
+
+- **job_output** `{"job_id": "bash-378", "timeout_ms": 240000, "wait": true}`
+
+  ```
+create mode 100644 journal/sessions/7b1200d5-7519-42c9-a1a5-e5280534055f/rapport.md
+ create mode 100644 journal/sessions/7d0c7158-6468-4100-9f31-f93490837464/digest.md
+ create mode 100644 journal/sessions/7d0c7158-6468-4100-9f31-f93490837464/rapport.md
+ create mode 100644 journal/sessions/8408de2b-0a9e-494e-b2d8-00fe535fb2f1/digest.md
+ create mode 100644 journal/sessions/8408de2b-0a9e-494e-b2d8-00fe535fb2f1/rapport.md
+ create mode 100644 journal/sessions/ac3f3c09-2ed3-44b7-a0ea-c3549d496796/digest.md
+ create mode 100644 journal/sessions/ac3f3c09-2ed3-44b7-a0ea-c3549d496796/rapport.md
+ create mode 100644 reports/boucle-raisonnement.json
+ create mode 100644 reports/dp4a-sm75.json
+ create mode 100644 reports/rapport-boucle-raisonnement.md
+ create mode 100644 reports/rapport-dp4a-sm75.md
+ create mode 100755 tools/garde_boucle.py
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log -1 --format='%h %ci%n%s' ; echo \"=== fichiers du commit ===\"; git show --stat --format=\"\" HEAD | tail -8; echo \"=== status ===\"; git status --short | head -8; echo \"=== portes ===\"; J=$(ls -dt work/portes-1126-* | hea … [146 caractères tronqués]`
+
+  ```
+9c7d6f999 2026-11-26 18:44:51 -0500
+MOTEUR — `dp4a` VIVANT (`.s32.s32`, ×1,2–1,3, EXACT) APRÈS UN FAUX NÉGATIF DE MESURE ; 27 H DANS DEUX PAS, `garde_boucle.py` LES SIGNALE
+=== fichiers du commit ===
+ reports/INDEX.md                                   |    4 +-
+ reports/boucle-raisonnement.json                   |  185 +
+ reports/dp4a-sm75.json                             |  125 +
+ reports/rapport-boucle-raisonnement.md             |   98 +
+ reports/rapport-dp4a-sm75.md                       |  120 +
+ reports/rapport-gpu-lot.md                         |    7 +
+ tools/garde_boucle.py                              |  298 ++
+ 36 files changed, 18187 insertions(+), 454 deletions(-)
+=== status ===
+=== portes ===
+27/94
+porte-drvm-listes 0 5
+porte-echange-experts 0 58
+18:47:45
+  ```
+
+### 🤖 Assistant
+
+⏵ Génération du journal du jour et rédaction de la note
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/journal_auto.py --jour 2026-11-26 2>&1 | tail -3; echo \"=== fichiers ===\"; ls journal/2026-11-26/ 2>/dev/null; echo \"=== README ===\"; sed -n '1,40p' journal/2026-11-26/README.md 2>/dev/null", "description": "Generat … [32 caractères tronqués]`
+
+  ```
+journal/2026-11-26/README.md
+  journal/THEMES.md
+3 fichiers écrits · 1 commits classés
+=== fichiers ===
+memoire.md
+README.md
+=== README ===
+# 2026-11-26
+
+> **Généré** par `tools/journal_auto.py` — index de la journée, dans le dossier
+> [`journal/2026-11-26/`](README.md). Le récit écrit à la main est conservé plus bas, dans
+> le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
+> [l'index des sessions](../README.md#sessions).
+
+**1 commits** · **8 session(s)** · **1 thème(s)**
+
+## Thèmes du jour
+
+| thème | commits | fichier |
+|---|---|---|
+| memoire | 1 | [memoire.md](memoire.md) |
+
+## Sessions DSH
+
+| session | titre | début | durée | liens |
+|---|---|---|---|---|
+| `466fc2ad-b8da-4c43-9f38-97f2602b1f72` | Dépôt /home/stephane/Data13TB/stephane | 2026-11-26 18:07 | 0.3 h | [rapport](../sessions/466fc2ad-b8da-4c43-9f38-97f2602b1f72/rapport.md) · [digest](../sessions/466fc2ad-b8da-4c43-9f38-97f2602b1f72/digest.md) |
+| `6ee5cc59-fc7f-48ed-b6d9-96d1d0e5fb6f` | Machine de l'utilisateur, dépôt /home/ | 2026-11-26 17:47 | 0.2 h | [rapport](../sessions/6ee5cc59-fc7f-48ed-b6d9-96d1d0e5fb6f/rapport.md) · [digest](../sessions/6ee5cc59-fc7f-48ed-b6d9-96d1d0e5fb6f/dig
+… [1858 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Note de journal, vérification et commit du récit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('journal/2026-11-26/README.md'); s=p.read_text()\nnote = \"\"\"**Le diagnostic.** Une session restée « coincée » des heures : deux pas de raisonnement de **8 h 47**\net **18 h 17** — 2 … [1460 caractères tronqués]`
+
+  ```
+note insérée
+  journal · 58 jour(s) · 272 session(s) · 3297 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit du journal (récit dérivé + jour)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short | head -12; git add journal/ && git commit -m \"JOURNAL — 27 H DANS DEUX PAS ET LE \\`dp4a\\` RETROUVÉ (ERREUR DE MESURE) ; LA RÈGLE DES 30 MIN ET LE PLAFOND À 32 768 ENTRENT DANS LES GARDES\" 2>&1 | tail -6", "des … [59 caractères tronqués]`

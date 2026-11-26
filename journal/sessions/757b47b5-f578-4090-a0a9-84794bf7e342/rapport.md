@@ -7,14 +7,14 @@
 | Identifiant | `757b47b5-f578-4090-a0a9-84794bf7e342` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-26 17:08 |
-| Durée | 1.6 h |
+| Durée | 1.7 h |
 | Tours | 2 |
-| Messages | 152 |
-| Appels d'outils | 151 |
+| Messages | 156 |
+| Appels d'outils | 155 |
 | Fichiers touchés | 4 |
-| Commandes | 107 |
+| Commandes | 111 |
 | Sous-agents | 6 |
-| Commits | 1 |
+| Commits | 2 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -76,7 +76,7 @@ Le texte des deux messages interrompus est littéralement `**the **the **the **t
 
 ### Tour 2 — applique ça. assure-toi aussi qu'on utilise beaucoup les subagents pour toutes les tâches agin que l'agent principal soi … [26 caractères tronqués]
 
-*121 appels d'outils.* Actions notables :
+*125 appels d'outils.* Actions notables :
 
 - bash — Size key docs and inspect uncommitted code diff
 - bash — Inspect gates, GPU state and DSH profile config
@@ -92,11 +92,11 @@ Le texte des deux messages interrompus est littéralement `**the **the **the **t
 - bash — Locate rule 10 text exactly
 - read
 - bash — Inspect commit hook and session dir
-- … et 86 autres
+- … et 90 autres
 
 **Synthèse produite :**
 
-⏵ Le hook pre-commit archive les sessions ; j'attends le retour du commit
+⏵ Commit du journal (récit dérivé + jour)
 
 ## 3. Travail accompli
 
@@ -160,7 +160,7 @@ Le texte des deux messages interrompus est littéralement `**the **the **the **t
 - **T2** Inspect commit hook and session dir
 - **T2** Check session status, timers, archiver CLI
 - **T2** Inspect sessions gate and plan template
-- … et 67 autres
+- … et 71 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -296,4 +296,5 @@ Le texte des deux messages interrompus est littéralement `**the **the **the **t
 ## 6. Commits
 
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/msg-dp4a-boucles.txt <<'EOF' MOTEUR — `dp4a` VIVANT (`.s32.s32`, ×1,2–1,3, EXACT) APRÈS UN FAUX
+- JOURNAL — 27 H DANS DEUX PAS ET LE \`dp4a\` RETROUVÉ (ERREUR DE MESURE) ; LA RÈGLE DES 30 MIN ET LE PLAFOND À 32 768 ENTRENT DANS LES GARDES" 2>&1 | tail -6
 
