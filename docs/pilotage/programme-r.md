@@ -166,7 +166,7 @@ courte. R3 dépend de R0 et R2, et bute sur N4 : un lecteur qui ne tient pas une
 pas restituer. La règle du miroir s'applique : **la fluidité n'est pas la fidélité** ; une
 restitution sans provenance n'est pas une lecture.
 
-### 4.5 R4 — les blocs structurels : ✅ trois blocs, R4.4 close avec limites
+### 4.5 R4 — les blocs structurels : ✅ trois blocs, R4.4 mesurée sur les scans simulés
 
 R4 est la partie de R qui **enlève au modèle** ce que le classique lit mieux :
 
@@ -181,7 +181,7 @@ R4 est la partie de R qui **enlève au modèle** ce que le classique lit mieux :
   (limite 1 bit) ; colonnes **89,4 % → 0,5 %** ; tableaux **92,6 %** (propre) / **69,1 %**
   (photocopie) ; **vrai scan** Verne : **7,10 %** de WER, ordre des colonnes prouvé.
 
-R4.4 est **close avec ses limites nommées** : le fax 1 bit (l'information n'est plus là),
+R4.4 est **mesurée sur les scans simulés** ; les **scans réels** restent ouverts (vérité humaine manquante). Le fax 1 bit (l'information n'est plus là),
 l'exposant fusionné (boîte de confiance 0), et la parité réelle sans questions humaines. Ce qui
 la rouvrirait : un scanner, une vérité humaine, ou un OCR qui retrouve le 1 bit. La leçon de R4
 est la même que celle de la couche heuristique : **le CPU lit la structure, le réseau lit le
@@ -247,7 +247,7 @@ R dépend de N et B, et le dit :
 | R1 | N1/N2 (contexte natif) | 129 octets ; la hiérarchie N2 est écartée |
 | R2 | R1, N5 | N5 gelé ; le gist manque |
 | R3 | R0, R2, N4 | N4 0/4 sur la consigne |
-| R4 | R0 | ✅ trois blocs ; R4.4 close avec limites |
+| R4 | R0 | ✅ trois blocs ; R4.4 mesurée sur scans simulés, ouverte sur les réels |
 | R5 | R3, B10.3 | le `z` lit ~7 % du sens |
 
 Le **verrou** n'est pas un bloc de R : c'est un **encodeur qui porte**. R0.4 (survol) reste sous
@@ -285,7 +285,7 @@ R0.6 plus dur. Mais on ne **rouvre** pas un négatif (R0.4, R0.5) sans une hypot
 
 ## 9. La prochaine action
 
-**R0 est close ; R4.4 est close avec ses limites ; R13 est close.** La prochaine action du
+**R0 est close ; R4.4 est mesurée sur les scans simulés, ouverte sur les réels ; R13 est close.** La prochaine action du
 programme n'est pas un nouveau bloc R0 : c'est **R1.1/R1.2** si le contexte natif le permet, ou
 un **bloc de surface** (document/politique) si R1 est bloqué. La règle est celle de la roadmap :
 **une action, un état, un commit** ; on ne rouvre pas R0.4/R0.5 sans hypothèse.

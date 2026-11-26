@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (4)
+## Commits du jour (5)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -12,13 +12,16 @@
 | 12:07 | `5adfbeb29` | GPU — LE LOT Q8 : LA TÊTE 2–3× LE NOYAU WARP ET 14× LE CPU ; LE NOYAU RESTE BORNÉ PAR LE CALCUL (170 GMAC/s) | `en-cours.md`, `roadmap.md`, `drave_gpu.cu` (+18) |
 | 12:10 | `da63abd08` | JOURNAL — LE LOT Q8 : LA TÊTE 2–3× LA SÉRIE, 14× LE CPU ; LE NOYAU RESTE BORNÉ PAR LE CALCUL (170 GMAC/s) | `README.md`, `moteur.md`, `README.md` (+3) |
 | 16:07 | `6754fe20b` | DOCS — UN NOUVEAU LECTEUR COMPREND LES CHANTIERS : LÉGENDE DES IDENTIFIANTS (A6.2, B13, J4, PALIER 1, LISTE-H, DSH, PORTE, FRONTIÈRE) DANS LA ROADMAP, PROFIL 6 « NOUVEAU LECTEUR », ENTRÉE « CHANTIER » (336 FICHES), SCHÉMA v2 DANS LE README ; T0 3 999/4 000 | `README.md`, `README.md`, `en-cours.md` (+25) |
+| 22:13 | `de7b8b11c` | DOCS — RE-TESTS 8/10 ET 7,5/10 : DÉPENDANCES §2 ALIGNÉES (A2.6 MESURÉE, A6.2 PARTIEL), R4.4 OUVERTE SUR LES SCANS RÉELS, LISTES EN CLÔTURE (LISTE-H FAIT), PREMIÈRE CONTRIBUTION EXÉCUTABLE (CLONE DEV + A6.2) | `dependances.md`, `en-cours.md`, `programme-r.md` (+18) |
 
 ## Sessions actives ce jour
 
 - `18df3d65-841b-40d9-94c4-756334f516a9` — — (début 2026-11-25 15:57, 0.0 h) → [rapport](../sessions/18df3d65-841b-40d9-94c4-756334f516a9/rapport.md) · [digest](../sessions/18df3d65-841b-40d9-94c4-756334f516a9/digest.md)
 - `21961e36-5f63-404d-ad2b-b3a08f3fa7c1` — Tu es un DÉVELOPPEUR QUI (début 2026-11-25 21:43, 0.2 h) → [rapport](../sessions/21961e36-5f63-404d-ad2b-b3a08f3fa7c1/rapport.md) · [digest](../sessions/21961e36-5f63-404d-ad2b-b3a08f3fa7c1/digest.md)
-- `3133b0ff-561f-41d4-9134-ed8afc4a55b0` — Clarifier le dossier docs pour efficacité (début 2026-11-25 13:01, 9.2 h) → [rapport](../sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/rapport.md) · [digest](../sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/digest.md)
+- `3133b0ff-561f-41d4-9134-ed8afc4a55b0` — Clarifier le dossier docs pour efficacité (début 2026-11-25 13:01, 9.3 h) → [rapport](../sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/rapport.md) · [digest](../sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/digest.md)
 - `3ed98d2f-d84a-4fd4-a28b-cba95482c1c9` — Tu es un NOUVEL UTILISATEUR (début 2026-11-25 15:56, 0.3 h) → [rapport](../sessions/3ed98d2f-d84a-4fd4-a28b-cba95482c1c9/rapport.md) · [digest](../sessions/3ed98d2f-d84a-4fd4-a28b-cba95482c1c9/digest.md)
+- `4236535e-fe2f-43ad-be59-54958e93c96e` — Tu es un DÉVELOPPEUR qui (début 2026-11-25 22:16, 0.1 h) → [rapport](../sessions/4236535e-fe2f-43ad-be59-54958e93c96e/rapport.md) · [digest](../sessions/4236535e-fe2f-43ad-be59-54958e93c96e/digest.md)
+- `5871d785-ac05-4607-8085-914358f29f9b` — Tu es un NOUVEL AGENT (début 2026-11-25 22:16, 0.0 h) → [rapport](../sessions/5871d785-ac05-4607-8085-914358f29f9b/rapport.md) · [digest](../sessions/5871d785-ac05-4607-8085-914358f29f9b/digest.md)
 - `9e8d85fb-99f4-4b6a-98f5-bb4a0cb74636` — Tu es un NOUVEL AGENT (début 2026-11-25 22:04, 0.1 h) → [rapport](../sessions/9e8d85fb-99f4-4b6a-98f5-bb4a0cb74636/rapport.md) · [digest](../sessions/9e8d85fb-99f4-4b6a-98f5-bb4a0cb74636/digest.md)
 - `b9797bf8-0bc2-4c99-95d5-5d407c52838b` — Tu es un DÉVELOPPEUR qui (début 2026-11-25 22:04, 0.1 h) → [rapport](../sessions/b9797bf8-0bc2-4c99-95d5-5d407c52838b/rapport.md) · [digest](../sessions/b9797bf8-0bc2-4c99-95d5-5d407c52838b/digest.md)
 - `dd47f605-b2bc-4ea9-aa8c-c2ce44989180` — Tu es un NOUVEL UTILISATEUR (début 2026-11-25 21:32, 0.0 h) → [rapport](../sessions/dd47f605-b2bc-4ea9-aa8c-c2ce44989180/rapport.md) · [digest](../sessions/dd47f605-b2bc-4ea9-aa8c-c2ce44989180/digest.md)

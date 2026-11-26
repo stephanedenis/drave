@@ -6863,3 +6863,184 @@ revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s)
   ```
 
 - **bash** `{"command": "git add docs/pilotage/backlog/dependances.md docs/pilotage/en-cours.md docs/pilotage/programme-r.md docs/pilotage/roadmap.md docs/produit/demarrage.md && git commit -m \"DOCS — RE-TESTS 8/10 ET 7,5/10 : DÉPENDANCES §2 ALIGNÉES (A2.6 MESURÉE, A6.2 PARTIEL), R4.4 OUVERTE SUR LES SCANS RÉE … [177 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 de7b8b11c] DOCS — RE-TESTS 8/10 ET 7,5/10 : DÉPENDANCES §2 ALIGNÉES (A2.6 MESURÉE, A6.2 PARTIEL), R4.4 OUVERTE SUR LES SCANS RÉELS, LISTES EN CLÔTURE (LISTE-H FAIT), PREMIÈRE CONTRIBUTION EXÉCUTABLE (CLONE DEV + A6.2)
+ 21 files changed, 396 insertions(+), 39 deletions(-)
+ create mode 100644 journal/2026-11-25/portes.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Post-commit, puis dernier re-test court des points résiduels
+
+- **bash** `{"command": "python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | tail -2; python3 tools/verifie_backlog.py 2>&1 | tail -2; bash tools/porte-etat.sh 2>&1 | tail -2", "description": "Post-commit verification", "timeoutMs": 180000}`
+
+  ```
+revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ✅ autotest : 6 cas, dont 3 refus attendus et 3 passes
+✅ porte état verte : aucun fait commité après le dernier état
+  ```
+
+- **bash** `{"command": "bash tools/porte-tableaux.sh 2>&1 | tail -2; python3 tools/verifier_schemas.py 2>&1 | tail -2; git status --short | head -6; git log -1 --oneline | cut -c1-100", "description": "Post-commit links and status", "timeoutMs": 120000}`
+
+  ```
+✅ 5420 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code)
+  ✅ la page vivante date du dernier commit (2026-11-25)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+ M drave-core/gpu/drave_gpu.cu
+ M drave-core/gpu/drave_gpu.ptx
+ M drave-core/src/gpu.rs
+ M drave-core/src/main.rs
+de7b8b11c DOCS — RE-TESTS 8/10 ET 7,5/10 : DÉPENDANCES §2 ALIGNÉES (A2.6 MESURÉE, A6.2 PARTIEL), R4.
+  ```
+
+### 🤖 Assistant
+
+⏵ Dernier re-test court (4 points) : humain et agent
+
+- **subagent** `{"description": "Re-test humain final", "prompt": "Tu es un DÉVELOPPEUR qui rejoint Drave (répertoire : /home/stephane/Data13TB/stephane/GitHub/Qtrinet). Dernier contrôle, 3 à 5 minutes, lecture seule, aucun fichier modifié. Vérifie 4 points et réponds **corrigé / partiel / non** avec fichier + cita … [1055 caractères tronqués]`
+- **subagent** `{"description": "Re-test agent final", "prompt": "Tu es un NOUVEL AGENT IA qui démarre sur Drave (répertoire : /home/stephane/Data13TB/stephane/GitHub/Qtrinet). Dernier contrôle, 3 à 5 minutes, lecture seule, aucun fichier modifié. Vérifie 4 points et réponds **corrigé / partiel / non** avec fichier … [1174 caractères tronqués]`
+
+  ```
+started subagent 4236535e-fe2f-43ad-be59-54958e93c96e
+  ```
+
+
+  ```
+started subagent 5871d785-ac05-4607-8085-914358f29f9b
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur les deux re-tests finaux
+
+- **list_agents** `{}`
+
+  ```
+3ed98d2f-d84a-4fd4-a28b-cba95482c1c9 [inactive] — Test de lecture nouvel utilisateur
+21961e36-5f63-404d-ad2b-b3a08f3fa7c1 [inactive] — Test collaborateur humain
+fbce4013-0ca6-4a82-ab48-91ccd75dd454 [inactive] — Test agent IA nouveau
+9e8d85fb-99f4-4b6a-98f5-bb4a0cb74636 [inactive] — Re-test agent ciblé
+b9797bf8-0bc2-4c99-95d5-5d407c52838b [inactive] — Re-test humain ciblé
+4236535e-fe2f-43ad-be59-54958e93c96e [running] — Re-test humain final
+5871d785-ac05-4607-8085-914358f29f9b [running] — Re-test agent final
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); t=p.read_text()\nold=\"### Session `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` — Listes, l'adressage des poids *(en clôture)*\"\nnew=\"### Session `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` — Listes, l'adressage de … [212 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1556 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 🤖 Assistant
+
+⏵ Clarification N2 : « campagne mesurée ; porte propre ouverte » plutôt que « close »
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/pilotage/roadmap.md'); t=p.read_text()\nold=\"🔬 **campagne close** : la **fenêtre 1 024** est la recette\"\nnew=\"🔬 **campagne mesurée ; porte propre ouverte** : la **fenêtre 1 024** est la recette\"\nassert old in t\np.write_tex … [89 caractères tronqués]`
+
+  ```
+ok
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur les re-tests finaux
+
+- **list_agents** `{}`
+
+  ```
+3ed98d2f-d84a-4fd4-a28b-cba95482c1c9 [inactive] — Test de lecture nouvel utilisateur
+21961e36-5f63-404d-ad2b-b3a08f3fa7c1 [inactive] — Test collaborateur humain
+fbce4013-0ca6-4a82-ab48-91ccd75dd454 [inactive] — Test agent IA nouveau
+9e8d85fb-99f4-4b6a-98f5-bb4a0cb74636 [inactive] — Re-test agent ciblé
+b9797bf8-0bc2-4c99-95d5-5d407c52838b [inactive] — Re-test humain ciblé
+4236535e-fe2f-43ad-be59-54958e93c96e [running] — Re-test humain final
+5871d785-ac05-4607-8085-914358f29f9b [running] — Re-test agent final
+  ```
+
+- **bash** `{"command": "grep -rn \"16 Go\\|aucun MoE local\\|aucun MoE\" docs/pilotage/backlog docs/pilotage/roadmap.md docs/pilotage/en-cours.md | head -10; echo \"=== R4.4 ===\"; grep -rn \"R4.4\" docs/pilotage/programme-r.md docs/pilotage/roadmap.md docs/pilotage/en-cours.md | head -12", "description": "Che … [37 caractères tronqués]`
+
+  ```
+docs/pilotage/backlog/A5.4-fpga.md:22:| mémoire | **16 Go** (4 × 4 Go DDR3) | = 1 GPU ; 32 Go de VRAM en tout |
+=== R4.4 ===
+docs/pilotage/programme-r.md:37:| **R4 — les blocs structurels** | tables, code, maths, scans : peut-on les lire sans modèle ? | ✅ R4.1–R4.3 ; **R4.4 mesurée sur scans simulés, ouverte sur les scans réels** (vérité humaine) |
+docs/pilotage/programme-r.md:169:### 4.5 R4 — les blocs structurels : ✅ trois blocs, R4.4 close avec limites
+docs/pilotage/programme-r.md:179:- **R4.4 — scans** : 100 scans simulés, 5 familles ; **4/5** familles ≥ **90 %** de parité
+docs/pilotage/programme-r.md:184:R4.4 est **close avec ses limites nommées** : le fax 1 bit (l'information n'est plus là),
+docs/pilotage/programme-r.md:208:| **les scans** (R4.4) | 4/5 ≥ 90 %, réel **7,10 %** | [`r44`](../../reports/rapport-r44-scans.md) |
+docs/pilotage/programme-r.md:216:| **le fax** (R4.4) | parité **56,7 %** | 120 dpi, 1 bit : l'information n'est plus là |
+docs/pilotage/programme-r.md:236:  (R4.4).
+docs/pilotage/programme-r.md:250:| R4 | R0 | ✅ trois blocs ; R4.4 close avec limites |
+docs/pilotage/programme-r.md:278:- **R4.4** : la parité réelle sans questions humaines ? Le fax 1 bit ? L'e
+… [875 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ R4.4 : le programme R dit encore « close avec limites » à quatre endroits ; j'aligne tout
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/pilotage/programme-r.md'); t=p.read_text()\nsubs=[\n(\"### 4.5 R4 — les blocs structurels : ✅ trois blocs, R4.4 close avec limites\",\n \"### 4.5 R4 — les blocs structurels : ✅ trois blocs, R4.4 mesurée sur les scans simulés\"),\ … [860 caractères tronqués]`
+
+  ```
+ok
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur les re-tests finaux (R4.4 est maintenant aligné partout)
+
+- **list_agents** `{}`
+
+  ```
+3ed98d2f-d84a-4fd4-a28b-cba95482c1c9 [inactive] — Test de lecture nouvel utilisateur
+21961e36-5f63-404d-ad2b-b3a08f3fa7c1 [inactive] — Test collaborateur humain
+fbce4013-0ca6-4a82-ab48-91ccd75dd454 [inactive] — Test agent IA nouveau
+9e8d85fb-99f4-4b6a-98f5-bb4a0cb74636 [inactive] — Re-test agent ciblé
+b9797bf8-0bc2-4c99-95d5-5d407c52838b [inactive] — Re-test humain ciblé
+4236535e-fe2f-43ad-be59-54958e93c96e [running] — Re-test humain final
+5871d785-ac05-4607-8085-914358f29f9b [running] — Re-test agent final
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit des dernières cohérences N2 / Listes / R4.4
+
+- **bash** `{"command": "python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | tail -2; python3 tools/verifie_en_cours.py 2>&1 | tail -2; python3 tools/verifie_backlog.py 2>&1 | tail -2; bash tools/porte-tableaux.sh 2>&1 | tail -2", "description": "Verify before final con … [38 caractères tronqués]`
+
+  ```
+revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  en-cours · 1556 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ✅ 5420 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code)
+  ✅ la page vivante date du dernier commit (2026-11-25)
+  ```
+
+- **bash** `{"command": "git status --short | grep -E \"^ M|^\\?\\?\" | grep -v drave-core | head -10", "description": "List changed docs"}`
+
+  ```
+M docs/pilotage/en-cours.md
+ M docs/pilotage/programme-r.md
+ M docs/pilotage/roadmap.md
+ M journal/sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/digest.md
+ M journal/sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/rapport.md
+ M journal/sessions/MANIFEST.md
+?? journal/sessions/4236535e-fe2f-43ad-be59-54958e93c96e/
+?? journal/sessions/5871d785-ac05-4607-8085-914358f29f9b/
+  ```
+
+- **bash** `{"command": "git add docs/pilotage/en-cours.md docs/pilotage/programme-r.md docs/pilotage/roadmap.md && git commit -m \"DOCS — N2 « CAMPAGNE MESURÉE, PORTE PROPRE OUVERTE », LISTES « ACTIF ; EN CLÔTURE », R4.4 ALIGNÉE (MESURÉE SUR SCANS SIMULÉS, OUVERTE SUR LES RÉELS)\" 2>&1 | tail -5", "description … [57 caractères tronqués]`
