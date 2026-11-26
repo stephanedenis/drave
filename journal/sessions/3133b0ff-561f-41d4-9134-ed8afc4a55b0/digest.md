@@ -7044,3 +7044,172 @@ M docs/pilotage/en-cours.md
   ```
 
 - **bash** `{"command": "git add docs/pilotage/en-cours.md docs/pilotage/programme-r.md docs/pilotage/roadmap.md && git commit -m \"DOCS — N2 « CAMPAGNE MESURÉE, PORTE PROPRE OUVERTE », LISTES « ACTIF ; EN CLÔTURE », R4.4 ALIGNÉE (MESURÉE SUR SCANS SIMULÉS, OUVERTE SUR LES RÉELS)\" 2>&1 | tail -5", "description … [57 caractères tronqués]`
+
+  ```
+20 files changed, 1357 insertions(+), 32 deletions(-)
+ create mode 100644 journal/sessions/4236535e-fe2f-43ad-be59-54958e93c96e/digest.md
+ create mode 100644 journal/sessions/4236535e-fe2f-43ad-be59-54958e93c96e/rapport.md
+ create mode 100644 journal/sessions/5871d785-ac05-4607-8085-914358f29f9b/digest.md
+ create mode 100644 journal/sessions/5871d785-ac05-4607-8085-914358f29f9b/rapport.md
+  ```
+
+### 👤 Utilisateur
+
+Agent 5871d785-ac05-4607-8085-914358f29f9b sent a message: 
+Contrôle lecture seule terminé (aucune écriture). Verdicts :
+
+1. liste-h — CORRIGÉ. en-cours.md:42 (session 1fb, Fait) « liste-h dans DRVM (codec, décodeur Rust ; parité 1,4·10⁻⁴) » ; :45 « Prochaine action : clore la session » ; :92 « Listes : clos ». roadmap.md:72 « Listes : clos — le pas décide, le format vit par le bus ». Aucune occurrence de liste-h comme prochaine action ; 1fb « (en clôture) » (:36).
+
+2. R4.4 — NON (statuts divergents). programme-r.md:37 « R4.4 mesurée sur scans simulés, ouverte sur les scans réels » MAIS :184 et :288 « R4.4 est close avec ses limites ». roadmap.md:305 « mesuré sur scans simulés ; ouvert sur les scans réels […] non atteinte » ; :361 « bloqué, nommé […] R4.4 » ; :373 tableau. en-cours.md : AUCUNE mention de R4.4. Bilan : ouverte / close / absente.
+
+3. Sessions — CORRIGÉ. en-cours.md:9 « une session à la fois ; python3 tools/sessions.py --status avant d'écrire » ; a977 « (en pause) » :21 ; 1fb « (en clôture) » :36 ; « 1 ouvert » : 0 occurrence dans docs/ et AGENTS.md.
+
+4. Contradiction restante — OUI. roadmap.md:80 « Bloqués, nommés : A3.4 (Colab), A5.4, B1.5, B10.3 ; N5 gelé » omet R4.4, alors que :361 le liste comme bloqué ; Gantt :109 le dit « 60% complete » orange, alors que :305 le dit « ouvert […] non atteinte ». Commande de verdict conforme et identique : AGENTS.md:29, portes.md:34, references-non-regression.md:20 → awk '$1 ~ /^porte-/ && $2'.
+
+Note : 7/10. Point restant unique : trancher R4.4 en une seule formule (« mesurée sur scans simulés, ouverte sur les scans réels »), l'inscrire à l'identique dans programme-r, roadmap et en-cours, et retirer « close avec limites » / « 60 % ».
+
+### 👤 Utilisateur
+
+Background subagent 5871d785-ac05-4607-8085-914358f29f9b finished and will do no further work unless you send it more.
+Its closing message:
+**1. `liste-h` — corrigé.** `en-cours.md:42` (session 1fb, « Fait ») : « **`liste-h` dans DRVM** (codec, décodeur **Rust** ; parité **1,4·10⁻⁴**) » ; `:45` « Prochaine action : **clore la session** » ; `:92` « Listes : clos ». `roadmap.md:72` : « **Listes** : clos — le pas décide, le format vit par le bus ». Aucune occurrence de `liste-h` en prochaine action ; la session porte « *(en clôture)* » (`:36`).
+
+**2. R4.4 — non.** `programme-r.md:37` : « R4.4 **mesurée sur scans simulés, ouverte sur les scans réels** » — mais `:184` et `:288` : « R4.4 est **close avec ses limites** ». `roadmap.md:305` : « mesuré sur scans simulés ; **ouvert sur les scans réels** […] **non atteinte** » ; `:361` « **bloqué, nommé** […] R4.4 (vérité humaine des scans) » ; `:373` tableau idem. `en-cours.md` : **aucune mention de R4.4**. Trois statuts coexistent : ouverte, close, absente.
+
+**3. Sessions — corrigé.** `en-cours.md:9` : « **une** session à la fois ; `python3 tools/sessions.py --status` avant d'écrire » ; `:21` a977 « *(en pause)* » ; `:36` 1fb « *(en clôture)* ». « 1 ouvert » : **0 occurrence** dans `docs/` et `AGENTS.md`.
+
+**4. Contradiction restante — oui.** Dans `roadmap.md:80`, la liste « **Bloqués, nommés** : A3.4 (Colab), A5.4 (rig/ring), B1.5 (corpus), B10.3 (encodeur) ; N5 gelé » **omet R4.4**, alors que `:361` le liste comme bloqué ; et le Gantt `:109` le dit « **60% complete** » (orange) quand `:305` le dit « ouvert […] non atteinte ». La commande de verdict est, elle, **conforme et identique** : `AGENTS.md:29`, `portes.md:34` et `references-non-regression.md:20` donnent tous `awk '$1 ~ /^porte-/ && $2'`.
+
+**Note : 7/10** — état, sessions et clôture de `liste-h` sont propres ; le statut de R4.4 se contredit encore et manque dans `en-cours`.
+
+**Point restant (un seul)** : trancher R4.4 en une seule formule (« mesurée sur scans simulés, ouverte sur les scans réels »), l’inscrire à l’identique dans `programme-r.md`, `roadmap.md` et `en-cours.md`, puis retirer « close avec limites » et « 60 % ».
+
+*Contrôle en lecture seule : aucune écriture effectuée.*
+
+### 👤 Utilisateur
+
+Agent 4236535e-fe2f-43ad-be59-54958e93c96e sent a message: 
+**1. A6.2 — corrigé.** Localement cohérent : fiche `A6.2-moe-local.md` « Statut : partiel · … · Bloqué par : aucun » ; `dependances.md` §2 « A6.2 | partiel | — | — (le MoE 18,56 Go tourne ; le flux manque) » ; `index.md` « partiel | P0 | — » ; `roadmap.md` « il manque le flux » ; `en-cours.md` « A6.2 | A3.4 (Colab) ; A5.4 | A6.2 : le flux ». Aucune occurrence locale de « bloqué par aucun MoE ».
+
+**2. Frontière — corrigé.** `verifie_backlog.py` sort « frontière (3) : A6.2, N2, N4 ». §2 : « La frontière fait 3 items » ; §5 : « Trois items » + les trois mêmes ; `en-cours.md` : « 3 à la frontière ». `backlog/index.md` ne chiffre pas la frontière, mais ses lignes concordent (A6.2 P0 ; N2/N4 P1). 37 fiches / 43 arêtes concordent aussi.
+
+**3. Première contribution — partiel.** Les pièces existent dans l'arbre local : `demarrage.md` §2 bis, `tools/installe_hooks.sh` exécutable, « Première tâche possible aujourd'hui : A6.2 — le flux ». Mais le clone documenté ne les rend pas : HEAD public `06c912f` (22/11), branche locale `s/v7` « ahead 134 », et `git show 06c912f:docs/produit/demarrage.md` ne contient aucun « 2 bis » ; la fiche publique dit « bloquée · P3 … aucun MoE local dans 16 Go de VRAM ». De plus `--recurse-submodules` bute sur `.gitmodules` : `url = /home/stephane/.../drave-structures`, chemin non portable.
+
+**4. Contradiction restante — oui.** `roadmap.md` Gantt : `[N4] starts at [N2]'s end`, alors que la fiche N4 dit « Dépend de : — · Plafonné par : N2 », `dependances.md` §5 « aucune arête dure ; N2 est un plafond » et `en-cours.md` « N2, N4 | aucun ». N4 est à la fois libre et posté après N2.
+
+**Note : 7/10 prêt à contribuer.** Le contenu local est cohérent et la frontière exacte ; ce qui bloque, c'est la publication et le sous-module local.
+
+**Seul point restant :** pousser `s/v7` (134 commits) pour que le clone public porte réellement le §2 bis et l'A6.2 « partiel » ; corriger le Gantt N4 au passage.
+
+### 👤 Utilisateur
+
+Background subagent 4236535e-fe2f-43ad-be59-54958e93c96e finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Verdict final, lecture seule, aucun fichier modifié
+
+**1. A6.2 — corrigé.** Localement cohérent : fiche `A6.2-moe-local.md` « Statut : partiel · … · Bloqué par : aucun » ; `dependances.md` §2 « A6.2 | partiel | — | — (le MoE 18,56 Go tourne ; le flux manque) » ; `index.md` « partiel | P0 | — » ; `roadmap.md` « il manque le flux » ; `en-cours.md` « A6.2 | A3.4 (Colab) ; A5.4 | A6.2 : le flux ». Aucune occurrence locale de « bloqué par aucun MoE ».
+
+**2. Frontière — corrigé.** `verifie_backlog.py` sort « frontière (3) : A6.2, N2, N4 ». `dependances.md` §2 : « La frontière fait 3 items » ; §5 : « Trois items » et les trois mêmes ; `en-cours.md` : « 3 à la frontière ». `backlog/index.md` ne chiffre pas la frontière, mais ses lignes concordent (A6.2 P0 ; N2/N4 P1). 37 fiches / 43 arêtes concordent aussi.
+
+**3. Première contribution — partiel.** Les pièces existent dans l'arbre local : `demarrage.md` §2 bis, `tools/installe_hooks.sh` exécutable, « Première tâche possible aujourd'hui : A6.2 — le flux ». Mais le clone documenté ne les rend pas : HEAD public `06c912f` (22/11), branche locale `s/v7` « ahead 134 », et `git show 06c912f:docs/produit/demarrage.md` ne contient aucun « 2 bis » ; la fiche publique dit « bloquée · P3 … aucun MoE local dans 16 Go de VRAM ». De plus, `--recurse-submodules` bute sur `.gitmodules` : `url = /home/stephane/.../drave-structures`, chemin non portable.
+
+**4. Contradiction restante — oui.** Dans `roadmap.md`, le Gantt déclare `[N4] starts at [N2]'s end`, alors que la fiche N4 dit « Dépend de : — · Plafonné par : N2 », `dependances.md` §5 « aucune arête dure ; N2 est un plafond » et `en-cours.md` « N2, N4 | aucun ». N4 est donc à la fois libre et posté après N2.
+
+**Note : 7/10 prêt à contribuer.** Le contenu local est cohérent et la frontière exacte ; ce qui bloque, c'est la publication et le sous-module en chemin absolu.
+
+**Seul point restant :** pousser `s/v7` (134 commits) pour que le clone public porte réellement le §2 bis et l'A6.2 « partiel » ; corriger le Gantt N4 au passage.
+
+### 🤖 Assistant
+
+⏵ Derniers résidus : R4.4 partout, Gantt N4, publication `s/v7` (à signaler, pas à pousser sans accord)
+
+- **bash** `{"command": "grep -n \"R4.4.*close\\|close.*R4.4\" docs/pilotage/programme-r.md docs/pilotage/roadmap.md docs/pilotage/en-cours.md; echo \"=== roadmap 78-82 ===\"; sed -n '78,82p' docs/pilotage/roadmap.md; echo \"=== gantt N4 ===\"; grep -n \"N4.*starts\\|\\[N4\\]\" docs/pilotage/roadmap.md; echo \" … [250 caractères tronqués]`
+
+  ```
+docs/pilotage/programme-r.md:288:**R0 est close ; R4.4 est mesurée sur les scans simulés, ouverte sur les réels ; R13 est close.** La prochaine action du
+docs/pilotage/roadmap.md:53:| **R — le lecteur** | document, politique de [lecture](../theorie/glossaire/entrees/lecture.md), fenêtre, mémoire, restitution | ✅ R0.1–R0.3 mesurés ; **R0.4/R0.5 closes (négatifs)** ; **R1.2-1024** (2,6256 à 1 000 o) ; **R4.1–R4.4** (4/5 familles ≥ 90 %) ; **R0.7** : 398 langues, 0,9687 ; **W2** tagger 402 **0,9643**, H50 **0,8607** ; **W5** restitution v3 : gold S 144/144, rôles 18/18 ([fiche](../../reports/rapport-restitution-v3.md)) ; **T1–T6** produit exploitable ([bilan](../../reports/rapport-bilan-exploitable.md)) | **J4 — l'or de rôles** ; **Panini** (26 signatures) ; R2/R3 attendent N5/N4 |
+=== roadmap 78-82 ===
+5. **S / L / D** : les **référents** et l'alignement de la rétro-traduction ; la **pragmatique neuronale** et
+   r353 ; les **11 livres** Wikisource/Gutenberg.
+6. **Bloqués, nommés** : A3.4 (Colab), A5.4 (rig/ring), B1.5 (corpus), **B10.3** (encodeur) ; **N5 gelé**
+   jusqu'au verdict de R11.
+
+=== gantt N4 ===
+112:[N4] lasts 2 days and is 50% complete and is colored in #b26a00
+128:[N4]
+… [292 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '180,188p' docs/pilotage/programme-r.md; echo \"---\"; sed -n '286,290p' docs/pilotage/programme-r.md; echo \"=== any 'close avec' ===\"; grep -rn \"close avec\" docs/pilotage/programme-r.md docs/pilotage/roadmap.md | head", "description": "Check R4.4 lines after fixes"}`
+
+  ```
+(propre **96,7 %**, photocopie **93,3 %**, photo **90,0 %**, papier **90,0 %**), **fax 56,7 %**
+  (limite 1 bit) ; colonnes **89,4 % → 0,5 %** ; tableaux **92,6 %** (propre) / **69,1 %**
+  (photocopie) ; **vrai scan** Verne : **7,10 %** de WER, ordre des colonnes prouvé.
+
+R4.4 est **mesurée sur les scans simulés** ; les **scans réels** restent ouverts (vérité humaine manquante). Le fax 1 bit (l'information n'est plus là),
+l'exposant fusionné (boîte de confiance 0), et la parité réelle sans questions humaines. Ce qui
+la rouvrirait : un scanner, une vérité humaine, ou un OCR qui retrouve le 1 bit. La leçon de R4
+est la même que celle de la couche heuristique : **le CPU lit la structure, le réseau lit le
+sens** — voir [`pre-traitement-linguistique.md`](../theorie/pre-traitement-linguistique.md).
+---
+## 9. La prochaine action
+
+**R0 est close ; R4.4 est mesurée sur les scans simulés, ouverte sur les réels ; R13 est close.** La prochaine action du
+programme n'est pas un nouveau bloc R0 : c'est **R1.1/R1.2** si le contexte natif le permet, ou
+un **bloc de surface** (document/politique) si R1 est bloqué. La règle est celle de la roadmap :
+=== any 'close avec' ===
+  ```
+
+### 🤖 Assistant
+
+⏵ Derniers résidus : R4.4 dans les listes, Gantt N4, et publication `s/v7` signalée (pas poussée sans accord)
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\n# roadmap: add R4.4 to blocked-named bullet, remove N4 hard start\np=Path('docs/pilotage/roadmap.md'); t=p.read_text()\nold=\"6. **Bloqués, nommés** : A3.4 (Colab), A5.4 (rig/ring), B1.5 (corpus), **B10.3** (encodeur) ; **N5 gelé**\\n   jusqu … [1576 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1587 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "grep -rn \"R4.4\" docs/pilotage/programme-r.md docs/pilotage/roadmap.md docs/pilotage/en-cours.md | sed -n '1,20p'; echo \"=== N4 gantt ===\"; grep -n \"N4.*starts\\|\\[N4\\]\" docs/pilotage/roadmap.md", "description": "Final R4.4 and N4 consistency check"}`
+
+  ```
+docs/pilotage/programme-r.md:37:| **R4 — les blocs structurels** | tables, code, maths, scans : peut-on les lire sans modèle ? | ✅ R4.1–R4.3 ; **R4.4 mesurée sur scans simulés, ouverte sur les scans réels** (vérité humaine) |
+docs/pilotage/programme-r.md:169:### 4.5 R4 — les blocs structurels : ✅ trois blocs, R4.4 mesurée sur les scans simulés
+docs/pilotage/programme-r.md:179:- **R4.4 — scans** : 100 scans simulés, 5 familles ; **4/5** familles ≥ **90 %** de parité
+docs/pilotage/programme-r.md:184:R4.4 est **mesurée sur les scans simulés** ; les **scans réels** restent ouverts (vérité humaine manquante). Le fax 1 bit (l'information n'est plus là),
+docs/pilotage/programme-r.md:208:| **les scans** (R4.4) | 4/5 ≥ 90 %, réel **7,10 %** | [`r44`](../../reports/rapport-r44-scans.md) |
+docs/pilotage/programme-r.md:216:| **le fax** (R4.4) | parité **56,7 %** | 120 dpi, 1 bit : l'information n'est plus là |
+docs/pilotage/programme-r.md:236:  (R4.4).
+docs/pilotage/programme-r.md:250:| R4 | R0 | ✅ trois blocs ; R4.4 mesurée sur scans simulés, ouverte sur les réels |
+docs/pilotage/programme-r.md:278:- **R4.4** : la parité réelle sans questions humaines ? Le fax 1 bit ? L'exposant fusionné ? Ce
+… [2353 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit final des cohérences R4.4 / N4 / publication signalée
+
+- **bash** `{"command": "git status --short | grep -E \"^ M|^\\?\\?\" | grep -v drave-core | head -10; echo \"=== checks ===\"; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | tail -2; python3 tools/verifie_en_cours.py 2>&1 | tail -2; python3 tools/verifie_backlog.p … [95 caractères tronqués]`
+
+  ```
+M docs/pilotage/en-cours.md
+ M docs/pilotage/roadmap.md
+=== checks ===
+  revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  en-cours · 1587 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ```
+
+- **bash** `{"command": "git add docs/pilotage/en-cours.md docs/pilotage/roadmap.md && git commit -m \"DOCS — R4.4 ALIGNÉE DANS EN-COURS ET LA FILE BLOQUÉE, GANTT N4 LIBRE (N2 = PLAFOND), PUBLICATION SIGNALÉE (s/v7 EN AVANCE DE 135 COMMITS)\" 2>&1 | tail -5; echo \"=== log ===\"; git log -3 --oneline | cut -c1- … [94 caractères tronqués]`

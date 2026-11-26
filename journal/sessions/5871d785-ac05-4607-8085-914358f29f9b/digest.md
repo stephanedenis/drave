@@ -392,3 +392,19 @@ la file « jamais en attente » est plus bas.
 message delivered to agent 3133b0ff-561f-41d4-9134-ed8afc4a55b0
   ```
 
+### 🤖 Assistant
+
+**1. `liste-h` — corrigé.** `en-cours.md:42` (session 1fb, « Fait ») : « **`liste-h` dans DRVM** (codec, décodeur **Rust** ; parité **1,4·10⁻⁴**) » ; `:45` « Prochaine action : **clore la session** » ; `:92` « Listes : clos ». `roadmap.md:72` : « **Listes** : clos — le pas décide, le format vit par le bus ». Aucune occurrence de `liste-h` en prochaine action ; la session porte « *(en clôture)* » (`:36`).
+
+**2. R4.4 — non.** `programme-r.md:37` : « R4.4 **mesurée sur scans simulés, ouverte sur les scans réels** » — mais `:184` et `:288` : « R4.4 est **close avec ses limites** ». `roadmap.md:305` : « mesuré sur scans simulés ; **ouvert sur les scans réels** […] **non atteinte** » ; `:361` « **bloqué, nommé** […] R4.4 (vérité humaine des scans) » ; `:373` tableau idem. `en-cours.md` : **aucune mention de R4.4**. Trois statuts coexistent : ouverte, close, absente.
+
+**3. Sessions — corrigé.** `en-cours.md:9` : « **une** session à la fois ; `python3 tools/sessions.py --status` avant d'écrire » ; `:21` a977 « *(en pause)* » ; `:36` 1fb « *(en clôture)* ». « 1 ouvert » : **0 occurrence** dans `docs/` et `AGENTS.md`.
+
+**4. Contradiction restante — oui.** Dans `roadmap.md:80`, la liste « **Bloqués, nommés** : A3.4 (Colab), A5.4 (rig/ring), B1.5 (corpus), B10.3 (encodeur) ; N5 gelé » **omet R4.4**, alors que `:361` le liste comme bloqué ; et le Gantt `:109` le dit « **60% complete** » (orange) quand `:305` le dit « ouvert […] non atteinte ». La commande de verdict est, elle, **conforme et identique** : `AGENTS.md:29`, `portes.md:34` et `references-non-regression.md:20` donnent tous `awk '$1 ~ /^porte-/ && $2'`.
+
+**Note : 7/10** — état, sessions et clôture de `liste-h` sont propres ; le statut de R4.4 se contredit encore et manque dans `en-cours`.
+
+**Point restant (un seul)** : trancher R4.4 en une seule formule (« mesurée sur scans simulés, ouverte sur les scans réels »), l’inscrire à l’identique dans `programme-r.md`, `roadmap.md` et `en-cours.md`, puis retirer « close avec limites » et « 60 % ».
+
+*Contrôle en lecture seule : aucune écriture effectuée.*
+

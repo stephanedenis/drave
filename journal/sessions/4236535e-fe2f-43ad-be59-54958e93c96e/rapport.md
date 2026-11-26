@@ -9,7 +9,7 @@
 | Début | 2026-11-25 22:16 |
 | Durée | 0.1 h |
 | Tours | 1 |
-| Messages | 16 |
+| Messages | 17 |
 | Appels d'outils | 25 |
 | Fichiers touchés | 0 |
 | Commandes | 24 |
@@ -45,7 +45,19 @@
 
 **Synthèse produite :**
 
-⏵ Envoi du verdict au parent puis réponse finale
+⏵ Verdict final, lecture seule, aucun fichier modifié
+
+**1. A6.2 — corrigé.** Localement cohérent : fiche `A6.2-moe-local.md` « Statut : partiel · … · Bloqué par : aucun » ; `dependances.md` §2 « A6.2 | partiel | — | — (le MoE 18,56 Go tourne ; le flux manque) » ; `index.md` « partiel | P0 | — » ; `roadmap.md` « il manque le flux » ; `en-cours.md` « A6.2 | A3.4 (Colab) ; A5.4 | A6.2 : le flux ». Aucune occurrence locale de « bloqué par aucun MoE ».
+
+**2. Frontière — corrigé.** `verifie_backlog.py` sort « frontière (3) : A6.2, N2, N4 ». `dependances.md` §2 : « La frontière fait 3 items » ; §5 : « Trois items » et les trois mêmes ; `en-cours.md` : « 3 à la frontière ». `backlog/index.md` ne chiffre pas la frontière, mais ses lignes concordent (A6.2 P0 ; N2/N4 P1). 37 fiches / 43 arêtes concordent aussi.
+
+**3. Première contribution — partiel.** Les pièces existent dans l'arbre local : `demarrage.md` §2 bis, `tools/installe_hooks.sh` exécutable, « Première tâche possible aujourd'hui : A6.2 — le flux ». Mais le clone documenté ne les rend pas : HEAD public `06c912f` (22/11), branche locale `s/v7` « ahead 134 », et `git show 06c912f:docs/produit/demarrage.md` ne contient aucun « 2 bis » ; la fiche publique dit « bloquée · P3 … aucun MoE local dans 16 Go de VRAM ». De plus, `--recurse-submodules` bute sur `.gitmodules` : `url = /home/stephane/.../drave-structures`, chemin non portable.
+
+**4. Contradiction restante — oui.** Dans `roadmap.md`, le Gantt déclare `[N4] starts at [N2]'s end`, alors que la fiche N4 dit « Dépend de : — · Plafonné par : N2 », `dependances.md` §5 « aucune arête dure ; N2 est un plafond » et `en-cours.md` « N2, N4 | aucun ». N4 est donc à la fois libre et posté après N2.
+
+**Note : 7/10 prêt à contribuer.** Le contenu local est cohérent et la frontière exacte ; ce qui bloque, c'est la publication et le sous-module en chemin absolu.
+
+**Seul point restant :** pousser `s/v7` (134 commits) pour que le clone public porte réellement le §2 bis et l'A6.2 « partiel » ; corriger le Gantt N4 au passage.
 
 ## 3. Travail accompli
 

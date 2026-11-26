@@ -77,8 +77,8 @@ la file « jamais en attente » est plus bas.
    R2/R3 attendent N5/N4.
 5. **S / L / D** : les **référents** et l'alignement de la rétro-traduction ; la **pragmatique neuronale** et
    r353 ; les **11 livres** Wikisource/Gutenberg.
-6. **Bloqués, nommés** : A3.4 (Colab), A5.4 (rig/ring), B1.5 (corpus), **B10.3** (encodeur) ; **N5 gelé**
-   jusqu'au verdict de R11.
+6. **Bloqués, nommés** : A3.4 (Colab), A5.4 (rig/ring), B1.5 (corpus), **B10.3** (encodeur),
+   **R4.4** (vérité humaine des scans) ; **N5 gelé** jusqu'au verdict de R11.
 
 ## Le Gantt indicatif
 
@@ -125,7 +125,6 @@ Project starts 2026-10-29
 [R0.5] starts at [R0.1–R0.3]'s end
 [R4.4] starts at [R4.1–R4.3]'s end
 [N2] starts at [N0/N1]'s end
-[N4] starts at [N2]'s end
 [N5] starts at [N4]'s end
 @endgantt
 ```

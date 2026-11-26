@@ -502,3 +502,189 @@ EXIT=0
 … [2275 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Vérification de la publication du commit et de la validité du hook
+
+- **bash** `{"command": "git status -sb | head -3; git rev-parse HEAD origin/main 2>&1; echo '--- non poussés ---'; git log --oneline origin/main..HEAD 2>&1 | head -5; echo '--- fichiers suivis ---'; git ls-files tools/installe_hooks.sh tools/hooks/pre-commit docs/produit/demarrage.md", "description": "Check br … [29 caractères tronqués]`
+
+  ```
+## s/v7...origin/s/v7 [ahead 134]
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/programme-r.md
+fatal: ambiguous argument 'origin/main': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+de7b8b11c2fa3cda8107c42610e25d239471ea19
+origin/main
+--- non poussés ---
+fatal: ambiguous argument 'origin/main..HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+--- fichiers suivis ---
+docs/produit/demarrage.md
+tools/hooks/pre-commit
+tools/installe_hooks.sh
+  ```
+
+- **bash** `{"command": "bash -n tools/installe_hooks.sh && echo SYNTAX_OK; bash -n tools/hooks/pre-commit && echo HOOK_SYNTAX_OK; head -30 tools/hooks/pre-commit; echo '--- ls-remote submodule ---'; timeout 10 git -c protocol.file.allow=always ls-remote /home/stephane/Data13TB/stephane/GitHub/drave-structures  … [80 caractères tronqués]`
+
+  ```
+SYNTAX_OK
+HOOK_SYNTAX_OK
+#!/bin/sh
+# pre-commit — l'état accompagne le fait, le journal accompagne le code.
+#
+# Versionné dans tools/hooks/ et installé par tools/installe_hooks.sh : un hook qui
+# ne vit que dans .git/hooks ne survit ni au clone ni au nettoyage.
+set -u
+cd "$(git rev-parse --show-toplevel)" || exit 0
+
+# 1. Aucun fait (reports/, roadmap, backlog) ne se commite sans sa ligne d'état.
+#    C'est la garantie de fraîcheur de docs/pilotage/en-cours.md : elle ne dépend
+#    pas de la survie d'une session « principale », elle est vérifiée au commit.
+if ! python3 tools/verifie_etat_a_jour.py --index; then
+    echo "  ⛔ commit refusé : un fait sans ligne d'état."
+    echo "     mets docs/pilotage/en-cours.md à jour, puis :"
+    echo "     git add docs/pilotage/en-cours.md"
+    exit 1
+fi
+
+# 2. Archive les traces de session DSH avant chaque commit : le journal doit
+#    accompagner le code, pas le suivre.
+python3 tools/archive_sessions.py --quiet >/dev/null || { echo "  ⛔ archivage des sessions en échec"; exit 1; }
+python3 tools/session_report.py --quiet >/dev/null || { echo "  ⛔ rapport de session en échec"; exit 1; }
+# Le journal du jour, par thème (sources : git + journal/sess
+… [333 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n -i \"moE\" docs/pilotage/roadmap.md docs/pilotage/en-cours.md docs/pilotage/backlog/index.md docs/pilotage/backlog/A6.2-moe-local.md docs/pilotage/backlog/dependances.md", "description": "Grep all MoE mentions"}`
+
+  ```
+docs/pilotage/roadmap.md:150:| **A6** | apprendre des flux : capteur hebbien, routage MoE, [élagage](../theorie/glossaire/entrees/elagage.md) | ✅ / ⏳ | **A6.2** : 17,3 Go lus = le chargement, pas les experts — il manque le **flux** ; A6.1/A6.3 ont rendu leurs négatifs ; l'élagage topologique démarre sur un modèle non quantifié |
+docs/pilotage/roadmap.md:191:(GGUF, Qwen3-MoE, le modèle monolithique) par un **format** (DRVM) et un **modèle** (`drave-n0`) conçus pour les
+docs/pilotage/backlog/index.md:86:| A6.2 | [Routage MoE appris](A6.2-moe-local.md) | partiel | P0 | — | A6.2 |
+docs/pilotage/backlog/A6.2-moe-local.md:1:# A6.2 — Routage MoE appris (MoE local)
+docs/pilotage/backlog/A6.2-moe-local.md:6:> **Glossaire** : [MoE](../../theorie/glossaire/entrees/moe.md) · [expert](../../theorie/glossaire/entrees/expert.md) · [routeur](../../theorie/glossaire/entrees/routeur.md) · [k-WTA](../../theorie/glossaire/entrees/k-wta.md).
+docs/pilotage/backlog/A6.2-moe-local.md:10:Le **MoE 18,56 Go tient** (17,3 Go lus) ; le routage appris reste à mesurer **avec le flux**, pas avec le chargement.
+docs/pilotage/backlog/dependances.md:68:| **A6.2** | partiel | — | — (le MoE 18,56 Go **tourne** ; le **
+… [279 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle de la présence du commit documentaire sur le dépôt public
+
+- **bash** `{"command": "git branch -a | head -10; echo '--- refs publiques ---'; timeout 25 git ls-remote --heads --tags https://github.com/stephanedenis/drave.git 2>&1 | head -20; echo '--- local présent ? ---'; timeout 25 git ls-remote https://github.com/stephanedenis/drave.git 2>&1 | grep -c de7b8b11c", "de … [44 caractères tronqués]`
+
+  ```
+backup/pre-scrub-20261101-133055
+  master
+  s/close
+* s/v7
+  remotes/origin/HEAD -> origin/master
+  remotes/origin/master
+  remotes/origin/s/close
+  remotes/origin/s/v7
+--- refs publiques ---
+06c912f67571d872bdd30e0896ddb6aeb6d2f610	refs/heads/master
+f7195ce06a9967839a0f0803b51ed952c5d04980	refs/heads/s/close
+06c912f67571d872bdd30e0896ddb6aeb6d2f610	refs/heads/s/v7
+efb4a4562ce8297b273a94d81f8115ac9e8c674d	refs/tags/chantier-2026-11-14
+0e75f101734145489cc45389feb6489591d324fd	refs/tags/chantier-2026-11-14^{}
+fba7b1d93b46b06ea6661beaaf284ac961926c94	refs/tags/exploitable-2026-11-16
+ae3c24f2d8bb36311bc1d05e349b032c429a732c	refs/tags/exploitable-2026-11-16^{}
+9960b37f7d28fd77d85f0868fefa53d0ab7aa67b	refs/tags/semaine-2-2026-11-20
+b2ac298a62214c2364f022a449695e87fdd7b1df	refs/tags/semaine-2026-11-14
+0e75f101734145489cc45389feb6489591d324fd	refs/tags/semaine-2026-11-14^{}
+--- local présent ? ---
+0
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de ce que contient réellement le clone public
+
+- **bash** `{"command": "for f in tools/installe_hooks.sh docs/produit/demarrage.md docs/pilotage/backlog/A6.2-moe-local.md; do printf '%s : ' \"$f\"; git cat-file -e \"06c912f:$f\" 2>/dev/null && echo present || echo ABSENT; done; echo '--- §2 bis dans le clone public ---'; git show 06c912f:docs/produit/demarr … [210 caractères tronqués]`
+
+  ```
+tools/installe_hooks.sh : present
+docs/produit/demarrage.md : present
+docs/pilotage/backlog/A6.2-moe-local.md : present
+--- §2 bis dans le clone public ---
+0
+--- A6.2 statut public ---
+# A6.2 — Routage MoE appris (MoE local)
+
+> **Statut** : bloquée · **Priorité** : P3 · **Programme** : A · **Dépend de** : A6 · **Bloqué par** : aucun MoE local dans 16 Go de VRAM
+> **Ligne de roadmap** : A6.2 · **Fiche de résultat attendue** : rapport-a62-moe.md (à créer dans `reports/`)
+> **Résumé** : Faire choisir les experts par les logs, avec une qualité égale et un coût de routage divisé.
+> **Glossaire** : [MoE](../../theorie/glossaire/entrees/moe.md) · [expert](../../theorie/glossaire/entrees/expert.md) · [routeur](../../theorie/glossaire/entrees/routeur.md) · [k-WTA](../../theorie/glossaire/entrees/k-wta.md).
+  ```
+
+- **bash** `{"command": "git log -1 --format='%ci %s' 06c912f; echo '--- en-cours public ---'; git show 06c912f:docs/pilotage/en-cours.md | grep -n \"A6.2\\|frontière\\|3 à\" | head -10; echo '--- roadmap public ---'; git show 06c912f:docs/pilotage/roadmap.md | grep -n \"A6.2\" | head -10; echo '--- index publi … [140 caractères tronqués]`
+
+  ```
+2026-11-22 05:25:32 -0500 SYNTHÈSE — LE CLASSEMENT FINAL DES CINQ CHECKPOINTS EST COMPLET : 34 M 0,666 · 100 M 1 Go 0,755/0,763 · 100 M 3,44 Go 0,842 (15 MIN) / 0,854 (2 H 25) ; LE MEILLEUR RAPPORT TEMPS/QUALITÉ EST 15 MINUTES POUR 0,842
+--- en-cours public ---
+48:- **L — le bloc langue** : contrat ; frontière script 1,0 / langue 0,137/0,9687 ; fusion réparée **0,9309/0,8226/0,8784/0,9954**.
+73:| chantier | frontière (graphe) | bloquant (ressource) | prochaine action |
+75:| **A — le moteur** | **A2.6** | A3.4 Colab ; A5.4 rig+ring ; **A6.2 libre** (MoE 18,56 Go, PPL 37,2013 ; résidence 16 GiB) | **A2.6** (experts et tête) ; **A6.2** rapport + A8.3b2 |
+80:| **Backlog — graphe** | **37 fiches, 43 arêtes, 3 à la frontière** | 1 ligne sans fiche | `verifie_backlog.py` |
+86:**A** : les clusters et les bandes d'A2.6 ; A3.4 (Colab), A5.4 (FPGA : P2 + RTL), A6.2. **R** : la
+--- roadmap public ---
+30:| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4/A5.4 bloqués** ; **A6.2 libre** (MoE 18 Go) ; **A2.6 mesuré** (experts 7,0 Go/s, tête Q8_0/Q6_K dans la règle) ; A3.2/A3.3, A8.3c/d mesurés ; le [lot](../theorie/glossaire/entrees/lot.md) ne divise pas les 
+… [1420 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -rn \"dépôt de développement\" README.md REPRISE.md docs/README.md docs/produit/demarrage.md | head; echo '--- statut local A6.2 ---'; sed -n '1,4p' docs/pilotage/backlog/A6.2-moe-local.md; echo '--- gantt N4 ---'; sed -n '126,130p' docs/pilotage/roadmap.md; echo '--- N4 fiche ---' … [105 caractères tronqués]`
+
+  ```
+docs/produit/demarrage.md:56:## 2 bis. Contribuer (dépôt de développement)
+docs/produit/demarrage.md:58:Le clone public suffit pour le produit ; pour **contribuer**, il faut le dépôt de développement :
+docs/produit/demarrage.md:84:> obtient. Le dépôt de développement, avec ce sous-module, rend `rôle=agent`, `GV → chat`, et
+docs/produit/demarrage.md:102:**Clone sans `tools/structures`** : `rôle=objet` ; le dépôt de développement rend `rôle=agent` et `→ chat`.
+docs/produit/demarrage.md:126:**Clone sans `tools/structures`** : F1 **81,88 %**, attachement **88,70 %** ; le dépôt de développement rend F1 **79,02 %**, attachement **99,58 %**.
+--- statut local A6.2 ---
+# A6.2 — Routage MoE appris (MoE local)
+
+> **Statut** : partiel · **Priorité** : P0 · **Programme** : A · **Dépend de** : — (A6 est le programme, pas une arête) · **Bloqué par** : aucun
+> **Ligne de roadmap** : A6.2 · **Fiche de résultat** : [`rapport-a6.2-residence`](../../../reports/rapport-a6.2-residence.md) (mesuré) ; il reste le **flux**
+--- gantt N4 ---
+[R4.4] starts at [R4.1–R4.3]'s end
+[N2] starts at [N0/N1]'s end
+[N4] starts at [N2]'s end
+[N5] starts at [N4]'s end
+@endgantt
+--- N4 fiche ---
+# N4 — Usage : SFT, servic
+… [250 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Envoi du verdict au parent puis réponse finale
+
+- **send_message** `{"agent_id": "3133b0ff-561f-41d4-9134-ed8afc4a55b0", "message": "**1. A6.2 — corrigé.** Localement cohérent : fiche `A6.2-moe-local.md` « Statut : partiel · … · Bloqué par : aucun » ; `dependances.md` §2 « A6.2 | partiel | — | — (le MoE 18,56 Go tourne ; le flux manque) » ; `index.md` « partiel | P0 … [1714 caractères tronqués]`
+
+  ```
+message delivered to agent 3133b0ff-561f-41d4-9134-ed8afc4a55b0
+  ```
+
+### 🤖 Assistant
+
+⏵ Verdict final, lecture seule, aucun fichier modifié
+
+**1. A6.2 — corrigé.** Localement cohérent : fiche `A6.2-moe-local.md` « Statut : partiel · … · Bloqué par : aucun » ; `dependances.md` §2 « A6.2 | partiel | — | — (le MoE 18,56 Go tourne ; le flux manque) » ; `index.md` « partiel | P0 | — » ; `roadmap.md` « il manque le flux » ; `en-cours.md` « A6.2 | A3.4 (Colab) ; A5.4 | A6.2 : le flux ». Aucune occurrence locale de « bloqué par aucun MoE ».
+
+**2. Frontière — corrigé.** `verifie_backlog.py` sort « frontière (3) : A6.2, N2, N4 ». `dependances.md` §2 : « La frontière fait 3 items » ; §5 : « Trois items » et les trois mêmes ; `en-cours.md` : « 3 à la frontière ». `backlog/index.md` ne chiffre pas la frontière, mais ses lignes concordent (A6.2 P0 ; N2/N4 P1). 37 fiches / 43 arêtes concordent aussi.
+
+**3. Première contribution — partiel.** Les pièces existent dans l'arbre local : `demarrage.md` §2 bis, `tools/installe_hooks.sh` exécutable, « Première tâche possible aujourd'hui : A6.2 — le flux ». Mais le clone documenté ne les rend pas : HEAD public `06c912f` (22/11), branche locale `s/v7` « ahead 134 », et `git show 06c912f:docs/produit/demarrage.md` ne contient aucun « 2 bis » ; la fiche publique dit « bloquée · P3 … aucun MoE local dans 16 Go de VRAM ». De plus, `--recurse-submodules` bute sur `.gitmodules` : `url = /home/stephane/.../drave-structures`, chemin non portable.
+
+**4. Contradiction restante — oui.** Dans `roadmap.md`, le Gantt déclare `[N4] starts at [N2]'s end`, alors que la fiche N4 dit « Dépend de : — · Plafonné par : N2 », `dependances.md` §5 « aucune arête dure ; N2 est un plafond » et `en-cours.md` « N2, N4 | aucun ». N4 est donc à la fois libre et posté après N2.
+
+**Note : 7/10 prêt à contribuer.** Le contenu local est cohérent et la frontière exacte ; ce qui bloque, c'est la publication et le sous-module en chemin absolu.
+
+**Seul point restant :** pousser `s/v7` (134 commits) pour que le clone public porte réellement le §2 bis et l'A6.2 « partiel » ; corriger le Gantt N4 au passage.
+

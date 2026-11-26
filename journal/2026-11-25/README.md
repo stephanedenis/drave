@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**25 commits** · **12 session(s)** · **8 thème(s)**
+**26 commits** · **12 session(s)** · **8 thème(s)**
 
 ## Thèmes du jour
 
@@ -17,7 +17,7 @@
 | memoire | 3 | [memoire.md](memoire.md) |
 | mesures | 4 | [mesures.md](mesures.md) |
 | modele | 4 | [modele.md](modele.md) |
-| moteur | 5 | [moteur.md](moteur.md) |
+| moteur | 6 | [moteur.md](moteur.md) |
 | portes | 1 | [portes.md](portes.md) |
 
 ## Sessions DSH
@@ -66,6 +66,7 @@
 | 22:01 | `e01af2b0b` | DOCS — EMBARQUEMENT HUMAIN ET AGENT : A6.2 PRENABLE (FRONTIÈRE A6.2, N2, N4), A2.6/N3 MESURÉS, T0 SANS « EN-COURS FACULTATIF », DÉTENTEUR DE L'ÉTAT, HOOKS ET PREMIÈRE CONTRIBUTION, QUICKSTART LABELLISÉ, 10 FAMILLES DE GLOSSAIRE |
 | 22:08 | `bb9e36dbd` | DOCS — VERDICT DES PORTES LISIBLE (awk '$1 ~ /^porte-/ && $2', LE RÉSUMÉ N'EST PLUS UNE FAUSSE PORTE), GANTT N2 À 80 %, COMPTEURS DE FAMILLES ET DE DOCUMENTS SANS CHIFFRE PÉRIMÉ |
 | 22:13 | `de7b8b11c` | DOCS — RE-TESTS 8/10 ET 7,5/10 : DÉPENDANCES §2 ALIGNÉES (A2.6 MESURÉE, A6.2 PARTIEL), R4.4 OUVERTE SUR LES SCANS RÉELS, LISTES EN CLÔTURE (LISTE-H FAIT), PREMIÈRE CONTRIBUTION EXÉCUTABLE (CLONE DEV + A6.2) |
+| 22:18 | `74b00982a` | DOCS — N2 « CAMPAGNE MESURÉE, PORTE PROPRE OUVERTE », LISTES « ACTIF ; EN CLÔTURE », R4.4 ALIGNÉE (MESURÉE SUR SCANS SIMULÉS, OUVERTE SUR LES RÉELS) |
 
 ## Le récit de la journée (écrit à la main)
 
