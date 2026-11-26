@@ -7265,3 +7265,355 @@ revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s)
 ⏵ Dernier détail : la note de publication ne doit pas compter les commits (136 et ça bouge)
 
 - **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); t=p.read_text()\nold=\"**Publication** : `s/v7` est **en avance de 135 commits** sur `origin/s/v7` ; le clone public ne porte pas les docs du 25/11 — **pousser** (décision humaine).\"\nnew=\"**Publication* … [523 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1584 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ✅ index : aucun fait stagé sans état
+[s/v7 4cd052217] DOCS — PUBLICATION SANS COMPTEUR MOUVANT (s/v7 EN AVANCE SUR origin)
+ 14 files changed, 79 insertions(+), 24 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle final après le dernier commit
+
+- **bash** `{"command": "python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | tail -2; python3 tools/verifie_en_cours.py 2>&1 | tail -2; python3 tools/verifie_backlog.py 2>&1 | tail -2; bash tools/porte-etat.sh 2>&1 | tail -2", "description": "Final post-commit checks",  … [20 caractères tronqués]`
+
+  ```
+revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  en-cours · 1584 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ✅ autotest : 6 cas, dont 3 refus attendus et 3 passes
+✅ porte état verte : aucun fait commité après le dernier état
+  ```
+
+- **bash** `{"command": "bash tools/porte-tableaux.sh 2>&1 | tail -2; python3 tools/verifier_schemas.py 2>&1 | tail -2; git status --short | head -6; git log -5 --oneline | cut -c1-100", "description": "Final links, schemas, log", "timeoutMs": 120000}`
+
+  ```
+✅ 5420 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code)
+  ✅ la page vivante date du dernier commit (2026-11-25)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+ M drave-core/gpu/drave_gpu.cu
+ M drave-core/gpu/drave_gpu.ptx
+ M drave-core/src/gpu.rs
+ M drave-core/src/main.rs
+4cd052217 DOCS — PUBLICATION SANS COMPTEUR MOUVANT (s/v7 EN AVANCE SUR origin)
+8d7934a12 DOCS — R4.4 ALIGNÉE DANS EN-COURS ET LA FILE BLOQUÉE, GANTT N4 LIBRE (N2 = PLAFOND), PUBLI
+74b00982a DOCS — N2 « CAMPAGNE MESURÉE, PORTE PROPRE OUVERTE », LISTES « ACTIF ; EN CLÔTURE », R4.4 
+de7b8b11c DOCS — RE-TESTS 8/10 ET 7,5/10 : DÉPENDANCES §2 ALIGNÉES (A2.6 MESURÉE, A6.2 PARTIEL), R4.
+bb9e36dbd DOCS — VERDICT DES PORTES LISIBLE (awk '$1 ~ /^porte-/ && $2', LE RÉSUMÉ N'EST PLUS UNE FA
+  ```
+
+### 🤖 Assistant
+
+⏵ Relevé final (T0, compteurs) pour le bilan
+
+- **bash** `{"command": "python3 tools/taille_documents.py 2>&1 | grep -E \"T0 max|docs/pilotage/roadmap|README.md|en-cours\"; python3 - <<'EOF'\nimport sys,pathlib; sys.path.insert(0,'tools'); import taille_documents as t\nfor f in ['AGENTS.md','docs/pilotage/en-cours.md']:\n    print(f, t.mots_hors_diagrammes … [111 caractères tronqués]`
+
+  ```
+5792    398   T1   9000  docs/pilotage/roadmap.md
+    3498    335   T1   3500  README.md
+    2799    239   T1   2800  reports/README.md
+  T0 max : 3976 mots (budget 4 000)
+AGENTS.md 1192
+docs/pilotage/en-cours.md 1584
+## s/v7...origin/s/v7 [ahead 137]
+  ```
+
+### 🤖 Assistant
+
+⏵ Documentation locale prête ; le seul point restant est la publication, qui demande ton accord
+
+## Résultat de la passe « embarquement »
+
+J'ai fait **trois cycles de tests à froid indépendants** (humain + agent), corrigé chaque friction, et commité au fur et à mesure.
+
+**Scores** :
+- audit humain : **7/10** → re-test **8/10** → dernier test **7/10**, mais son point restant est la **publication**, pas la documentation locale ;
+- audit agent : **6/10** → re-test **7,5/10** → dernier test **7/10**, dont le point R4.4 — **corrigé depuis**.
+
+Les deux audits finaux ne trouvent plus de **contradiction documentaire locale** ; ils trouvent un clone public en retard et un statut R4.4 qui se contredisait (réglé).
+
+## Ce qui a été corrigé dans cette passe
+
+| problème | correction |
+|---|---|
+| **A6.2 contradictoire** (roadmap « libre », backlog « bloquée ») | statut unique **partiel, P0, sans blocage** ; fiche, index, `dependances` §2, roadmap et `en-cours` alignés |
+| **Frontière incohérente** (4 / 3 / A2.6 clos) | `verifie_backlog` fait foi : **A6.2, N2, N4** ; A2.6 et N3 passés « mesurés » ; §2, §5, `en-cours` et index disent **3** |
+| **`en-cours` « facultatif »** dans AGENTS | « **Sauf `en-cours` (toujours lu)** » ; cap T0 de 4 000 expliqué, budgets renvoyés à `taille_documents.py` |
+| **Qui écrit l'état ?** | ligne « **une session à la fois ; `sessions.py --status` avant d'écrire ; les autres rendent un diff** » ; `a977` en pause, `1fb` actif/en clôture |
+| **`liste-h` fait ET prochaine action** | la session Listes est **en clôture** ; `liste-h` est **fait**, plus aucune prochaine action ne le reprend |
+| **R0.7 livré mais ligne ouverte** | la ligne ouverte du lecteur est **J4** |
+| **R4.4 close / ouverte / absente** | une seule formule partout : **mesurée sur scans simulés, ouverte sur les scans réels** (programme R, roadmap, `en-cours`, file bloquée) |
+| **Verdict des portes faux** | `awk '$2 != 0'` imprimait le résumé ; remplacé partout par `awk '$1 ~ /^porte-/ && $2'` |
+| **Première contribution éclatée** | `demarrage.md` §2 bis : clone dev, `installe_hooks.sh`, frontière, **première tâche nommée (A6.2)**, vérifications, commit ; lien depuis le README |
+| **Quickstart ambigu** | sorties explicitement étiquetées **clone public** vs **dépôt de développement** (rôle, F1, attachement) |
+| **Gantt** | N2 à 80 % (porte propre ouverte), N4 **libre** (N2 = plafond, plus de dépendance dure) |
+| **Compteurs périmés** | 49/83 portes, 138 tests, 2 276 lignes, 38 documents, 11 familles : supprimés ou ramenés à leur source |
+| **DSH / J4 / palier 1 / liste-h** | définis dans la légende de la roadmap ; J4 en F1, palier 1 avec son critère de banc |
+
+## Vérifications
+
+Tout est vert : `revue_documentation`, `taille_documents` (**T0 3 976 / 4 000**), `verifie_en_cours` (1 584 mots), `verifie_journal`, `verifie_backlog` (frontière 3), `porte-tableaux` (5 420 liens), `verifier_schemas`, `porte-etat`, glossaire (**336 fiches**). Les 4 portes documentaires passent. Les 4 fichiers `drave-core/` modifiés avant cette passe n'ont pas été touchés.
+
+**Commits** : `e01af2b0b` · `bb9e36dbd` · `de7b8b11c` · `74b00982a` · `8d7934a12` · `4cd052217`.
+
+## Le seul point restant — et il demande ta décision
+
+Le clone public est en retard : **`s/v7` est en avance sur `origin/s/v7`**. Un nouveau collaborateur qui clone `github.com/stephanedenis/drave` ne voit donc **pas** le §2 bis, ni A6.2 « partiel ». C'est ce qui fait perdre les 2-3 points aux derniers tests.
+
+Je **ne pousse pas 137 commits sans ton accord** : cela publie aussi le code et l'historique, pas seulement la documentation.
+
+**Veux-tu que je pousse `s/v7` sur `origin` ?** Si oui, je le fais et je relance un dernier contrôle du clone public. Si non, la documentation locale reste prête, et je peux à la place préparer un commit de documentation isolé (mais l'historique est entrelacé, ce serait un travail séparé).
+
+Second point, indépendant : `.gitmodules` pointe `tools/structures` vers un chemin absolu `/home/stephane/...`, donc `--recurse-submodules` ne fonctionne pas hors de cette machine. Le produit marche sans ce sous-module ; la CI a une copie de secours. C'est une correction de configuration à décider, pas un problème de documentation.
+
+
+## Tour 5
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Rendre la documentation de Drave immédiatement utilisable, sans confusion, par un nouveau collaborateur humain et par un nouvel agent IA : chemins d'entrée explicites, vocabulaire et identifiants définis, état et chantiers lisibles, workflow de contribution et de commit vérifié, routing des tâches complet, cohérence des chiffres et des dates. Chaque amélioration est vérifiée par les portes documentaires et committée ; on s'arrête quand deux tests à froid indépendants (humain et agent) ne relèvent plus de confusion majeure."
+Round: 1/1000
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Vérification sur un clone neuf du dépôt (pas l'arbre de travail) : les docs commités sont-ils utilisables ?
+
+- **bash** `{"command": "rm -rf /tmp/drave-clone-check && git clone --no-hardlinks . /tmp/drave-clone-check 2>&1 | tail -3 && cd /tmp/drave-clone-check && echo \"=== HEAD ===\" && git log -1 --format='%h %s' | cut -c1-100 && echo \"=== docs présents ===\" && grep -c \"2 bis. Contribuer\" docs/produit/demarrage. … [425 caractères tronqués]`
+
+  ```
+Cloning into '/tmp/drave-clone-check'...
+done.
+=== HEAD ===
+4cd052217 DOCS — PUBLICATION SANS COMPTEUR MOUVANT (s/v7 EN AVANCE SUR origin)
+=== docs présents ===
+1
+3:> **Statut** : partiel · **Priorité** : P0 · **Programme** : A · **Dépend de** : — (A6 est le programme, pas une arête) · **Bloqué par** : aucun
+=== produit ===
+PRAGMATIQUE
+  phrase [0:13] déclarative · acte=assertion · négation=non · modalité=non · double sens=non
+COUVERTURE  (confiance max par niveau)  graphème=0.99 · mot=0.98 · pos=0.95 · syntagme=0.35 ·
+            phrase=0.85 · discours=0.50 · pragmatique=0.45 · document=0.70
+=== revue ===
+     · chemin mort : docs/implantation/bloc-linguistique.md:24 → tools/structures/generateur.py
+     · chemin mort : REPRISE.md:52 → data/wikitext2_test.txt
+=== taille ===
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+### 🤖 Assistant
+
+⏵ Découverte majeure : sur un clone neuf, la revue échoue sur des ressources non versionnées (sous-module, `data/`)
+
+- **bash** `{"command": "cd /tmp/drave-clone-check && python3 tools/revue_documentation.py 2>&1 | tail -20; echo \"=== paths ===\"; sed -n '20,28p' docs/implantation/bloc-linguistique.md; sed -n '48,55p' REPRISE.md", "description": "Inspect all clone review failures", "timeoutMs": 120000}`
+
+  ```
+revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ❌ 11 anomalie(s) :
+     · annotation : docs/theorie/rsn-3-niveaux.md → ../../../Panini/research/philosophy-theory/DOCUMENT_DE_CONTEXTE_v3.0.md (cassé)
+     · annotation : docs/theorie/pre-traitement-linguistique.md → ../../tools/structures/README.md (cassé)
+     · annotation : docs/theorie/pre-traitement-linguistique.md → ../../tools/structures/generateur.py (cassé)
+     · annotation : docs/implantation/bloc-linguistique.md → ../../tools/structures/README.md (cassé)
+     · annotation : README.md → data/ (cassé)
+     · chemin mort : docs/theorie/pre-traitement-linguistique.md:78 → tools/structures/generateur.py
+     · chemin mort : docs/produit/ci.md:42 → tools/structures/generateur.py
+     · chemin mort : docs/produit/ci.md:66 → tools/structures/generateur.py
+     · chemin mort : docs/implantation/tokenisation.md:43 → data/corpus_fr_train.txt
+     · chemin mort : docs/implantation/bloc-linguistique.md:24 → tools/structures/generateur.py
+     · chemin mort : REPRISE.md:52 → data/wikitext2_test.txt
+=== paths ===
+- **R0.1** découpe un document en **régions** (titre, section, paragraphe, tabl
+… [1238 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Le clone neuf révèle 11 anomalies de revue (sous-module, `data/`, Panini) ; j'inspecte l'ampleur
+
+- **bash** `{"command": "cd /tmp/drave-clone-check && echo \"=== tableaux ===\"; bash tools/porte-tableaux.sh 2>&1 | tail -12; echo \"=== schemas ===\"; python3 tools/verifier_schemas.py 2>&1 | tail -6; echo \"=== en-cours ===\"; python3 tools/verifie_en_cours.py 2>&1 | tail -4; echo \"=== journal ===\"; python … [116 caractères tronqués]`
+
+  ```
+=== tableaux ===
+     reports/rapport-dedup-lignes.md → ../work/dedup/autotest-lignes/autotest.json
+     reports/rapport-dedup-lignes.md → ../work/dedup/prouve-200Mo-lignes.json
+     reports/rapport-dedup-lignes.md → ../work/dedup/budget-impossible-8.json
+     reports/rapport-dedup-lignes.md → ../work/dedup/train-lignes.txt
+     reports/rapport-dedup-lignes.md → ../work/dedup/prouve-200Mo-lignes.json
+     reports/rapport-dedup-lignes.md → ../work/dedup/autotest-lignes/autotest.json
+     reports/rapport-dedup-lignes.md → ../work/dedup/idempotence-train-lignes.json
+     reports/rapport-dedup-lignes.md → ../work/dedup/normalise-train-lignes.json
+     reports/rapport-dedup-lignes.md → ../work/dedup/budget-impossible-8.json
+     reports/rapport-dedup-lignes.md → ../work/dedup/diagnostic_lignes_exact.py
+     reports/rapport-n2-corpus-reel.md → ../tools/structures/generateur.py
+     … et 26 autre(s)
+=== schemas ===
+  schémas · 475 document(s) · 67 SVG · 2 source(s)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+=== en-cours ===
+  en-cours · 1584 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, struc
+… [170 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Les vérificateurs de liens échouent sur un clone public à cause des ressources non versionnées (`work/`, `data/`, sous-modules, Panini)
+
+- **bash** `{"command": "grep -n \"python3\\|liens\\|lien\\|dead\\|mort\" tools/porte-tableaux.sh | head -20; sed -n '1,40p' tools/porte-tableaux.sh", "description": "Inspect table/link checker implementation"}`
+
+  ```
+6:# **4 cellules pour 5 colonnes** — un lien qui avait glissé d'une colonne. Le rendu (mistune,
+28:python3 - $CIBLES <<'PY'
+126:# ---- ET LES LIENS : un document de ce dépôt EST fait de renvois, et un renvoi mort ne casse rien au
+128:python3 tools/verifier_liens.py || exit 1
+#!/bin/bash
+# porte-tableaux.sh — un tableau Markdown qui ne rend pas est un tableau qui n'existe PAS.
+#
+# POURQUOI CETTE PORTE EXISTE. Le 13/10, le premier tableau de `docs/etat-cerveau.md` s'affichait
+# comme du TEXTE dans docwatch : une seule ligne (`| **C2 (cycle 2 régions)** | … |`) avait
+# **4 cellules pour 5 colonnes** — un lien qui avait glissé d'une colonne. Le rendu (mistune,
+# puis markdown_it, puis markdown) refuse alors le tableau ENTIER, sans rien dire : les 13 lignes
+# disparaissent de la page et personne ne le voit, parce que le texte est toujours là, en gris.
+#
+# CE QU'ELLE VÉRIFIE (trois conditions, toutes nécessaires au rendu) :
+#   1. l'en-tête et le séparateur d'un tableau ont le MÊME nombre de cellules ;
+#   2. chaque ligne du corps a ce nombre de cellules ;
+#   3. aucun `\|` ne subsiste : mistune ne le déséchappe NI dans un espace de code NI dans la
+#      prose (il s'affiche alors littér
+… [1131 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sed -n '1,140p' tools/verifier_liens.py", "description": "Read link verifier"}`
+
+  ```
+#!/usr/bin/env python3
+"""verifier_liens.py — LES LIENS RELATIFS DES DOCUMENTS RÉSOLVENT-ILS ?
+
+POURQUOI. Un document qui renvoie à une fiche **renommée** ou **supprimée** ne casse rien au moment
+où on l'écrit ✗ : il casse **six semaines plus tard**, quand quelqu'un suit le lien et tombe sur un
+fichier absent ✓. Et un document de ce dépôt **est** fait de renvois ✗ (chaque affirmation porte sa
+fiche ✓, chaque fiche porte sa porte ✗) : les liens **sont** la documentation ✓. Les vérifier coûte
+deux secondes ✓ et se fait à chaque passe ✓ (appelé par `porte-tableaux.sh`, la porte des documents ✓).
+
+CE QUI EST EXAMINÉ : les liens relatifs de `docs/*.md` et `reports/*.md` — les documents **écrits à la
+main** ✓. Les **journaux** sont exclus ✗ : ils sont auto-générés et renvoient à des sessions
+(`sessions/<id>/rapport.md`) qui ne sont pas versionnées ✓ ; les signaler serait du bruit ✗✓. Les
+**exemples de code** sont exclus aussi ✗ (un `[chemin](chemin)` dans un bloc ``` n'est pas un lien ✓),
+**et les cibles sans barre ni point** ✓ (le même motif écrit **en prose**, pour décrire la vérification
+elle-même, dans `rapport-coherence-docs-2.md` ✓ — les deux familles de faux positifs que le premie
+… [2285 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de fond : les vérificateurs doivent ignorer les ressources non versionnées, et les docs ne doivent pas lier vers elles
+
+- **bash** `{"command": "sed -n '198,265p' tools/revue_documentation.py; echo \"=== README data ===\"; grep -n \"data/\" README.md | head -5; echo \"=== Panini link ===\"; grep -n \"Panini/research\\|DOCUMENT_DE_CONTEXTE\" docs/theorie/rsn-3-niveaux.md; echo \"=== pre-traitement links ===\"; grep -n \"tools/str … [188 caractères tronqués]`
+
+  ```
+# 3. annotation : les liens résolvent, et leur libellé ne ment pas sur la cible
+    for f in sources_liens():
+        try:
+            texte = f.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        for cible in liens(texte):
+            if cible.startswith(("http://", "https://", "mailto:")):
+                continue
+            p = (f.parent / cible).resolve()
+            if not p.exists() and not cible_generee(f, cible):
+                alertes.append(f"annotation : {f.relative_to(RACINE)} → {cible} (cassé)")
+    for f in sources_propres():
+        try:
+            texte = f.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        for label, cible in re.findall(r"\[([^\]]+)\]\(([^)#]+?)\)", texte):
+            if cible.startswith(("http://", "https://", "mailto:")):
+                continue
+            lab = label.strip("`")
+            if not (re.match(r"^(docs|reports|tools|journal)/", lab)
+                    and lab.endswith((".md", ".json", ".sh"))):
+                continue
+            p = (f.parent / cible).resolve()
+            lp = (RACINE / lab).resolve()
+            if p.exists() and 
+… [3157 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Les outils de liens vont désormais ignorer `data/`, `work/`, `models/`, sous-modules et dépôts externes
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\n# revue_documentation.py helper + skips\np=Path('tools/revue_documentation.py'); t=p.read_text()\nanchor=\"def est_carte(p: pathlib.Path) -> bool:\"\nhelper='''EXTERNES = {\"data\", \"work\", \"models\"}\nSOUS_MODULES = {(\"tools\", \"structu … [4196 caractères tronqués]`
+
+  ```
+tools ok
+  revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 5372 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 48 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-11-25)
+  ```
+
+### 🤖 Assistant
+
+⏵ Suppression des liens cliquables vers le sous-module, `data/` et Panini (ressources absentes d'un clone)
+
+- **bash** `{"command": "sed -n '345,352p' docs/theorie/pre-traitement-linguistique.md; echo \"---\"; sed -n '346,351p' docs/implantation/bloc-linguistique.md; echo \"---\"; sed -n '1,8p' docs/theorie/rsn-3-niveaux.md; echo \"---\"; sed -n '274,277p' README.md", "description": "Read exact external link contexts … [2 caractères tronqués]`
+
+  ```
+- [les scans R4.4 : photo 55,9 → 6,7 %, colonnes 89,4 → 0,5 %](../../reports/rapport-r44-scans.md) ;
+- [la lecture rapide : 129 octets, L2 manquant](lecture-rapide.md) ;
+- [les jeux symboliques : surface → RSN](jeux-symboliques.md) ;
+- [le protocole sémantique](protocole-semantique.md) et [le modèle natif](modele-natif.md) ;
+- [le banc de structures : générateur, coloration, 11 tests](../../tools/structures/README.md) et
+  [`generateur.py`](../../tools/structures/generateur.py).
+---
+- Fiche : [`reports/rapport-bloc-linguistique.md`](../../reports/rapport-bloc-linguistique.md) ;
+  JSON : [`reports/bloc-linguistique.json`](../../reports/bloc-linguistique.json).
+- Théorie : [`pre-traitement-linguistique.md`](../theorie/pre-traitement-linguistique.md) ;
+  coloration : [`tools/structures/README.md`](../../tools/structures/README.md).
+- Schémas : [`bloc-linguistique-niveaux.svg`](../schemas/bloc-linguistique-niveaux.svg),
+  [`bloc-linguistique-substitution.svg`](../schemas/bloc-linguistique-substitution.svg).
+---
+# La RSN à trois niveaux — le noyau, les faits, les affirmations
+
+> **Ce que ce document est.** La **structure de la RSN** que la base doit adopter, alignée sur
+> l'architecture
+… [789 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('README.md'); t=p.read_text()\nsubs=[\n(\"| le **serveur de documentation** (sous-module) | [`tools/docwatch/`](tools/docwatch/) · [dépôt public](https://github.com/stephanedenis/docwatch) |\",\n \"| le **serveur de documentation** (so … [1678 caractères tronqués]`
+
+  ```
+docs ok
+  revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 5372 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 48 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-11-25)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit du correctif « clone public » puis nouveau clone de contrôle
+
+- **bash** `{"command": "git add README.md docs/theorie/rsn-3-niveaux.md docs/theorie/pre-traitement-linguistique.md docs/implantation/bloc-linguistique.md tools/revue_documentation.py tools/verifier_liens.py && git commit -m \"DOCS — UN CLONE PUBLIC PASSE LA REVUE : RESSOURCES NON VERSIONNÉES (data/, work/, mo … [185 caractères tronqués]`

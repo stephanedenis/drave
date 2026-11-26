@@ -346,6 +346,6 @@ une seule ; top-k **1,000**), hasard 0,015 ; les GP au verbe sont lus comme le G
 - Fiche : [`reports/rapport-bloc-linguistique.md`](../../reports/rapport-bloc-linguistique.md) ;
   JSON : [`reports/bloc-linguistique.json`](../../reports/bloc-linguistique.json).
 - Théorie : [`pre-traitement-linguistique.md`](../theorie/pre-traitement-linguistique.md) ;
-  coloration : [`tools/structures/README.md`](../../tools/structures/README.md).
+  coloration : `tools/structures/README.md` (sous-module).
 - Schémas : [`bloc-linguistique-niveaux.svg`](../schemas/bloc-linguistique-niveaux.svg),
   [`bloc-linguistique-substitution.svg`](../schemas/bloc-linguistique-substitution.svg).

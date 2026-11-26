@@ -26,6 +26,20 @@ import sys
 
 MOTIF = re.compile(r"\]\(([^)#]+?)(?:#[^)]*)?\)")
 
+EXTERNES = {"data", "work", "models"}
+SOUS_MODULES = {("tools", "structures"), ("tools", "docwatch")}
+
+
+def est_externe(p: pathlib.Path, racine: pathlib.Path) -> bool:
+    """Ressource non versionnée (corpus, runs, modèles, sous-module) ou hors dépôt."""
+    try:
+        rel = p.resolve().relative_to(racine.resolve())
+    except ValueError:
+        return True
+    if rel.parts and rel.parts[0] in EXTERNES:
+        return True
+    return len(rel.parts) >= 2 and rel.parts[:2] in SOUS_MODULES
+
 
 def sans_blocs_de_code(texte: str) -> str:
     return re.sub(r"```.*?```", "", texte, flags=re.S)
@@ -36,7 +50,7 @@ def main() -> int:
     ap.add_argument("--racine", default=".")
     a = ap.parse_args()
     r = pathlib.Path(a.racine)
-    manquants, total = [], 0
+    manquants, total, ignores = [], 0, 0
     for motif in ("docs/*.md", "reports/*.md"):
         for doc in sorted(r.glob(motif)):
             texte = sans_blocs_de_code(doc.read_text(errors="replace"))
@@ -52,8 +66,12 @@ def main() -> int:
                     # trois fois ✓. Aucun vrai renvoi de ce dépôt n'a cette forme (une fiche a un `.md`,
                     # un dossier a un `/`) ✓.
                     continue
+                cible = (doc.parent / lien).resolve()
+                if est_externe(cible, r):
+                    ignores += 1
+                    continue
                 total += 1
-                if not (doc.parent / lien).resolve().exists():
+                if not cible.exists():
                     manquants.append(f"{doc.relative_to(r)} → {lien}")
     if manquants:
         print(f"  ❌ {len(manquants)} lien(s) relatif(s) ne résolvent pas (sur {total} examinés) :")
@@ -62,7 +80,8 @@ def main() -> int:
         if len(manquants) > 20:
             print(f"     … et {len(manquants) - 20} autre(s)")
         return 1
-    print(f"  ✅ {total} lien(s) relatif(s) résolvent (docs + reports, hors blocs de code)")
+    print(f"  ✅ {total} lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; "
+          f"{ignores} ressource(s) externe(s) ignorée(s))")
     return 0
 
 

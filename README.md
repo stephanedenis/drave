@@ -272,8 +272,8 @@ La méthode complète et ses sept leçons : [`docs/theorie/synthese/06-comment-s
 | **la méthode** et ses pièges | [`docs/theorie/synthese/06-comment-savoir.md`](docs/theorie/synthese/06-comment-savoir.md) |
 | le **récit daté** de la recherche | [`journal/`](journal/) |
 | les **instruments** (les expériences sont rejouables) | [`tools/`](tools/) |
-| le **serveur de documentation** (sous-module) | [`tools/docwatch/`](tools/docwatch/) · [dépôt public](https://github.com/stephanedenis/docwatch) |
-| les **corpus** | [`data/`](data/) (non versionné) |
+| le **serveur de documentation** (sous-module) | `tools/docwatch/` · [dépôt public](https://github.com/stephanedenis/docwatch) |
+| les **corpus** | `data/` (non versionné) |
 | le **moteur d'inférence** (Rust) | [`drave-core/`](drave-core/) |
 | l'**état des capacités du moteur** (archive) | [`docs/archive/etat-cerveau.md`](docs/archive/etat-cerveau.md) |
 | les **règles de travail** du dépôt | [`AGENTS.md`](AGENTS.md) |

@@ -1,7 +1,7 @@
 # La RSN à trois niveaux — le noyau, les faits, les affirmations
 
 > **Ce que ce document est.** La **structure de la RSN** que la base doit adopter, alignée sur
-> l'architecture de **Nipada** (le projet parent : [`../Panini/research/philosophy-theory/`](../../../Panini/research/philosophy-theory/DOCUMENT_DE_CONTEXTE_v3.0.md))
+> l'architecture de **Nipada** (le projet parent **Panini-Research**, document de contexte v3.0, hors dépôt)
 > — un **noyau formel** qui ne décrit jamais, une **couche descriptive** qui porte le contingent, et
 > des **instantiations candidates** qui gardent leur contexte source. Le code :
 > [`tools/rsn.py`](../../tools/rsn.py) ; la mesure : [`rapport-rsn.md`](../../reports/rapport-rsn.md).

@@ -7,14 +7,14 @@
 | Identifiant | `3133b0ff-561f-41d4-9134-ed8afc4a55b0` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-25 13:01 |
-| Durée | 9.4 h |
-| Tours | 4 |
-| Messages | 331 |
-| Appels d'outils | 363 |
+| Durée | 9.5 h |
+| Tours | 5 |
+| Messages | 345 |
+| Appels d'outils | 376 |
 | Fichiers touchés | 2 |
-| Commandes | 311 |
+| Commandes | 324 |
 | Sous-agents | 8 |
-| Commits | 11 |
+| Commits | 12 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -31,6 +31,8 @@
 **Tour 3** — go
 
 **Tour 4** — continue d'améliorer la documentation. prends le temps qu'il faut pour que ce soit parfait. Oui, continue tant que c'est perfectible. Il faut être capable d'intégrer un nouveau collaborateur rapidement et qu'un nouvel agent ia s'y retrouve efficacement sans aucune confusion possible.
+
+**Tour 5** — <goal_round> Objective: "Rendre la documentation de Drave immédiatement utilisable, sans confusion, par un nouveau collaborateur humain et par un nouvel agent IA : chemins d'entrée explicites, vocabulaire et identifiants définis, état et chantiers lisibles, workflow de contribution et de commit vérifié, routing des tâches complet, cohérence des chiffres et des dates. Chaque amélioration est vérifi … [698 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -170,7 +172,7 @@ Un lecteur sans connaissance préalable a repris les 8 frictions du premier test
 
 ### Tour 4 — continue d'améliorer la documentation. prends le temps qu'il faut pour que ce soit parfait. Oui, continue tant que c'est … [164 caractères tronqués]
 
-*132 appels d'outils.* Actions notables :
+*135 appels d'outils.* Actions notables :
 
 - create_goal
 - sous-agent — Test collaborateur humain
@@ -186,11 +188,58 @@ Un lecteur sans connaissance préalable a repris les 8 frictions du premier test
 - bash — Word counts of B10/B11/B13 rows
 - bash — Fix B10/B11/B13 in subject map
 - bash — Check internal references in contexte
-- … et 99 autres
+- … et 102 autres
 
 **Synthèse produite :**
 
-⏵ Dernier détail : la note de publication ne doit pas compter les commits (136 et ça bouge)
+⏵ Documentation locale prête ; le seul point restant est la publication, qui demande ton accord
+
+\## Résultat de la passe « embarquement »
+
+J'ai fait **trois cycles de tests à froid indépendants** (humain + agent), corrigé chaque friction, et commité au fur et à mesure.
+
+**Scores** :
+- audit humain : **7/10** → re-test **8/10** → dernier test **7/10**, mais son point restant est la **publication**, pas la documentation locale ;
+- audit agent : **6/10** → re-test **7,5/10** → dernier test **7/10**, dont le point R4.4 — **corrigé depuis**.
+
+Les deux audits finaux ne trouvent plus de **contradiction documentaire locale** ; ils trouvent un clone public en retard et un statut R4.4 qui se contredisait (réglé).
+
+\## Ce qui a été corrigé dans cette passe
+
+| problème | correction |
+|---|---|
+| **A6.2 contradictoire** (roadmap « libre », backlog « bloquée ») | statut unique **partiel, P0, sans blocage** ; fiche, index, `dependances` §2, roadmap et `en-cours` alignés |
+| **Frontière incohérente** (4 / 3 / A2.6 clos) | `verifie_backlog` fait foi : **A6.2, N2, N4** ; A2.6 et N3 passés « mesurés » ; §2, §5, `en-cours` et index disent **3** |
+| **`en-cours` « facultatif »** dans AGENTS | « **Sauf `en-cours` (toujours lu)** » ; cap T0 de 4 000 expliqué, budgets renvoyés à `taille_documents.py` |
+| **Qui écrit l'état ?** | ligne « **une session à la fois ; `sessions.py --status` avant d'écrire ; les autres rendent un diff** » ; `a977` en pause, `1fb` actif/en clôture |
+| **`liste-h` fait ET prochaine action** | la session Listes est **en clôture** ; `liste-h` est **fait**, plus aucune prochaine action ne le reprend |
+| **R0.7 livré mais ligne ouverte** | la ligne ouverte du lecteur est **J4** |
+| **R4.4 close / ouverte / absente** | une seule formule partout : **mesurée sur scans simulés, ouverte sur les scans réels** (programme R, roadmap, `en-cours`, file bloquée) |
+| **Verdict des portes faux** | `awk '$2 != 0'` imprimait le résumé ; remplacé partout par `awk '$1 ~ /^porte-/ && $2'` |
+| **Première contribution éclatée** | `demarrage.md` §2 bis : clone dev, `installe_hooks.sh`, frontière, **première tâche nommée (A6.2)**, vérifications, commit ; lien depuis le README |
+| **Quickstart ambigu** | sorties explicitement étiquetées **clone public** vs **dépôt de développement** (rôle, F1, attachement) |
+| **Gantt** | N2 à 80 % (porte propre ouverte), N4 **libre** (N2 = plafond, plus de dépendance dure) |
+| **Compteurs périmés** | 49/83 portes, 138 tests, 2 276 lignes, 38 docume
+… [1738 caractères tronqués]
+
+### Tour 5 — <goal_round> Objective: "Rendre la documentation de Drave immédiatement utilisable, sans confusion, par un nouveau colla … [978 caractères tronqués]
+
+*10 appels d'outils.* Actions notables :
+
+- bash — Clone repo locally and verify committed docs
+- bash — Inspect all clone review failures
+- bash — Run all doc checks on fresh clone
+- bash — Inspect table/link checker implementation
+- bash — Read link verifier
+- bash — Inspect review path checks and external links
+- bash — Exempt external resources in link checkers
+- bash — Read exact external link contexts
+- bash — Remove dead clickable links to external resources
+- bash — Commit fresh-clone link fix
+
+**Synthèse produite :**
+
+⏵ Commit du correctif « clone public » puis nouveau clone de contrôle
 
 ## 3. Travail accompli
 
@@ -254,7 +303,7 @@ Un lecteur sans connaissance préalable a repris les 8 frictions du premier test
 - **T1** Compare gate list to last pass register
 - **T1** Count actual gate verdicts in register
 - **T1** Look for a register-to-markdown generator
-- … et 271 autres
+- … et 284 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -409,4 +458,5 @@ Un lecteur sans connaissance préalable a repris les 8 frictions du premier test
 - DOCS — N2 « CAMPAGNE MESURÉE, PORTE PROPRE OUVERTE », LISTES « ACTIF ; EN CLÔTURE », R4.4 ALIGNÉE (MESURÉE SUR SCANS SIMULÉS, OUVERTE SUR LES RÉELS)" 2>&1 | tai
 - DOCS — R4.4 ALIGNÉE DANS EN-COURS ET LA FILE BLOQUÉE, GANTT N4 LIBRE (N2 = PLAFOND), PUBLICATION SIGNALÉE (s/v7 EN AVANCE DE 135 COMMITS)" 2>&1 | tail -5; echo 
 - DOCS — PUBLICATION SANS COMPTEUR MOUVANT (s/v7 EN AVANCE SUR origin)" 2>&1 | tail -4
+- DOCS — UN CLONE PUBLIC PASSE LA REVUE : RESSOURCES NON VERSIONNÉES (data/, work/, models/, SOUS-MODULES, PANINI) IGNORÉES PAR LES VÉRIFICATEURS ; LIENS CLIQUABL
 

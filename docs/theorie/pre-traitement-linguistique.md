@@ -346,5 +346,5 @@ le réseau seul ?** Tant qu'on ne l'a pas mesuré, la réponse est « peut-être
 - [la lecture rapide : 129 octets, L2 manquant](lecture-rapide.md) ;
 - [les jeux symboliques : surface → RSN](jeux-symboliques.md) ;
 - [le protocole sémantique](protocole-semantique.md) et [le modèle natif](modele-natif.md) ;
-- [le banc de structures : générateur, coloration, 11 tests](../../tools/structures/README.md) et
-  [`generateur.py`](../../tools/structures/generateur.py).
+- le banc de structures : générateur, coloration, 11 tests — `tools/structures/README.md`
+  (sous-module) et `generateur.py`.

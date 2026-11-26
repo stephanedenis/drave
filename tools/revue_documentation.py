@@ -59,6 +59,22 @@ def date_dernier_changement(chemin: str) -> str:
         return ""
 
 
+EXTERNES = {"data", "work", "models"}
+SOUS_MODULES = {("tools", "structures"), ("tools", "docwatch")}
+
+
+def est_externe(p: pathlib.Path) -> bool:
+    """Une ressource non versionnée (corpus, runs, modèles, sous-module) ou hors dépôt.
+    Un clone public ne la porte pas : un lien vers elle n'est pas un lien mort."""
+    try:
+        rel = p.resolve().relative_to(RACINE.resolve())
+    except ValueError:
+        return True
+    if rel.parts and rel.parts[0] in EXTERNES:
+        return True
+    return len(rel.parts) >= 2 and rel.parts[:2] in SOUS_MODULES
+
+
 def est_carte(p: pathlib.Path) -> bool:
     return p.parent.name == "entrees" and p.parent.parent.name == "glossaire"
 
@@ -205,6 +221,8 @@ def main() -> int:
             if cible.startswith(("http://", "https://", "mailto:")):
                 continue
             p = (f.parent / cible).resolve()
+            if est_externe(p):
+                continue
             if not p.exists() and not cible_generee(f, cible):
                 alertes.append(f"annotation : {f.relative_to(RACINE)} → {cible} (cassé)")
     for f in sources_propres():
@@ -221,6 +239,8 @@ def main() -> int:
                 continue
             p = (f.parent / cible).resolve()
             lp = (RACINE / lab).resolve()
+            if est_externe(p) or est_externe(lp):
+                continue
             if p.exists() and lp != p:
                 alertes.append(
                     f"libellé : {f.relative_to(RACINE)} annonce « {lab} » mais pointe {cible}"
@@ -237,7 +257,10 @@ def main() -> int:
             p = m.group(1).rstrip(".,;:)")
             if any(g in p for g in GABARIT):
                 continue
-            if not (RACINE / p).exists():
+            pf = RACINE / p
+            if est_externe(pf):
+                continue
+            if not pf.exists():
                 ligne = texte[: m.start()].count("\n") + 1
                 alertes.append(f"chemin mort : {f.relative_to(RACINE)}:{ligne} → {p}")
 

@@ -4,19 +4,20 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (3)
+## Commits du jour (4)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 03:31 | `bcbf81cc9` | SYNTHÈSE — LE VERDICT DU CHANTIER LISTES APRÈS LA NUIT : LE PAS DÉCIDE (BIFURCATION ~5,5e-4, LE DENSE DIVERGE À 1e-3), LE RETARD EST LONG MAIS SE RÉSORBE (0,28 → 0,21 À 20 000 PAS), CE QUI SURVIT EST LE CODE D'ADRESSES, LE FORMAT, L'EXÉCUTION ET LE BUS | `en-cours.md`, `README.md`, `docs.md` (+6) |
 | 13:36 | `ec0281a1a` | DOCS — LA CARTE, LA ROADMAP ET LES RÉFÉRENCES SONT À JOUR : 3 BUDGETS TENUS (README, ROADMAP 9 559 → 5 404, RÉFÉRENCES), COMPTEURS 94 PORTES / 335 FICHES, CHRONIQUE 14–16/11 ARCHIVÉE, TROIS DOCS DATÉS MARQUÉS ; PORTES DOCUMENTAIRES VERTES | `README.md`, `README.md`, `roadmap-chronique-2026-11-16.md` (+36) |
 | 22:22 | `8d7934a12` | DOCS — R4.4 ALIGNÉE DANS EN-COURS ET LA FILE BLOQUÉE, GANTT N4 LIBRE (N2 = PLAFOND), PUBLICATION SIGNALÉE (s/v7 EN AVANCE DE 135 COMMITS) | `en-cours.md`, `roadmap.md`, `README.md` (+8) |
+| 22:25 | `4cd052217` | DOCS — PUBLICATION SANS COMPTEUR MOUVANT (s/v7 EN AVANCE SUR origin) | `en-cours.md`, `README.md`, `apprentissage.md` (+11) |
 
 ## Sessions actives ce jour
 
 - `18df3d65-841b-40d9-94c4-756334f516a9` — — (début 2026-11-25 15:57, 0.0 h) → [rapport](../sessions/18df3d65-841b-40d9-94c4-756334f516a9/rapport.md) · [digest](../sessions/18df3d65-841b-40d9-94c4-756334f516a9/digest.md)
 - `21961e36-5f63-404d-ad2b-b3a08f3fa7c1` — Tu es un DÉVELOPPEUR QUI (début 2026-11-25 21:43, 0.2 h) → [rapport](../sessions/21961e36-5f63-404d-ad2b-b3a08f3fa7c1/rapport.md) · [digest](../sessions/21961e36-5f63-404d-ad2b-b3a08f3fa7c1/digest.md)
-- `3133b0ff-561f-41d4-9134-ed8afc4a55b0` — Clarifier le dossier docs pour efficacité (début 2026-11-25 13:01, 9.4 h) → [rapport](../sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/rapport.md) · [digest](../sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/digest.md)
+- `3133b0ff-561f-41d4-9134-ed8afc4a55b0` — Clarifier le dossier docs pour efficacité (début 2026-11-25 13:01, 9.5 h) → [rapport](../sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/rapport.md) · [digest](../sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/digest.md)
 - `3ed98d2f-d84a-4fd4-a28b-cba95482c1c9` — Tu es un NOUVEL UTILISATEUR (début 2026-11-25 15:56, 0.3 h) → [rapport](../sessions/3ed98d2f-d84a-4fd4-a28b-cba95482c1c9/rapport.md) · [digest](../sessions/3ed98d2f-d84a-4fd4-a28b-cba95482c1c9/digest.md)
 - `4236535e-fe2f-43ad-be59-54958e93c96e` — Tu es un DÉVELOPPEUR qui (début 2026-11-25 22:16, 0.1 h) → [rapport](../sessions/4236535e-fe2f-43ad-be59-54958e93c96e/rapport.md) · [digest](../sessions/4236535e-fe2f-43ad-be59-54958e93c96e/digest.md)
 - `5871d785-ac05-4607-8085-914358f29f9b` — Tu es un NOUVEL AGENT (début 2026-11-25 22:16, 0.0 h) → [rapport](../sessions/5871d785-ac05-4607-8085-914358f29f9b/rapport.md) · [digest](../sessions/5871d785-ac05-4607-8085-914358f29f9b/digest.md)
