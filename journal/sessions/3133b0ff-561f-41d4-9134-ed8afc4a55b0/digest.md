@@ -7617,3 +7617,118 @@ docs ok
 ⏵ Commit du correctif « clone public » puis nouveau clone de contrôle
 
 - **bash** `{"command": "git add README.md docs/theorie/rsn-3-niveaux.md docs/theorie/pre-traitement-linguistique.md docs/implantation/bloc-linguistique.md tools/revue_documentation.py tools/verifier_liens.py && git commit -m \"DOCS — UN CLONE PUBLIC PASSE LA REVUE : RESSOURCES NON VERSIONNÉES (data/, work/, mo … [185 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 1628118ff] DOCS — UN CLONE PUBLIC PASSE LA REVUE : RESSOURCES NON VERSIONNÉES (data/, work/, models/, SOUS-MODULES, PANINI) IGNORÉES PAR LES VÉRIFICATEURS ; LIENS CLIQUABLES VERS ELLES SUPPRIMÉS
+ 19 files changed, 481 insertions(+), 35 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ Nouveau clone du HEAD : toutes les vérifications et le produit, sans sous-module
+
+- **bash** `{"command": "rm -rf /tmp/drave-clone-check2 && git clone --no-hardlinks . /tmp/drave-clone-check2 >/dev/null 2>&1 && cd /tmp/drave-clone-check2 && echo \"HEAD $(git log -1 --format='%h')\" && echo \"=== revue ===\" && python3 tools/revue_documentation.py 2>&1 | tail -3 && echo \"=== liens ===\" && b … [434 caractères tronqués]`
+
+  ```
+HEAD 1628118ff
+=== revue ===
+  revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+=== liens ===
+  ✅ 2028 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 5372 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 48 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-11-25)
+=== taille ===
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+=== schemas ===
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+=== en-cours ===
+  en-cours · 1584 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+=== backlog ===
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+  ```
+
+### 🤖 Assistant
+
+⏵ Test produit sur le clone neuf : `analyser`, `evaluer`, `rejouer` sans sous-module
+
+- **bash** `{"command": "cd /tmp/drave-clone-check2 && echo \"=== analyser ===\" && python3 tools/drave.py analyser \"Le chat dort.\" 2>&1 | head -8; echo \"=== evaluer ===\" && python3 tools/drave.py evaluer 2>&1 | tail -6; echo \"=== rejouer ===\" && python3 tools/drave.py rejouer \"Le chat dort.\" 2>&1 | tai … [82 caractères tronqués]`
+
+  ```
+=== analyser ===
+drave 0.1.0 — analyse heuristique (CPU, hors ligne)
+langue=fr script=Latn source=heuristique · 20 étiquettes · unités sémantiques=2 (61.5% du texte)
+POS  Le/DET chat/NOUN dort/VERB ./PONCT
+SYNTAGMES
+  GN   [0:7]   Le chat  rôle=objet     → dort
+  GV   [8:12]  dort     rôle=predicat  → —
+PRAGMATIQUE
+  phrase [0:13] déclarative · acte=assertion · négation=non · modalité=non · double sens=non
+=== evaluer ===
+BASE RÉELLE (hand + reel, 452 phrases)  POS 88.91 % · F1 80.14 % · attachement 91.85 %
+ATTACHEMENT exact 88.70 % · couverture 93.72 % · exact sur span 94.64 % · top-k 89.54 %
+  tête      couverture 100.00 % · top-k 95.54 %
+PRAGMATIQUE acte 99.67 % · négation 97.71 % · modalité 98.86 % · double sens 94.44 %
+FRACTION SÉMANTIQUE 54.76 %
+CONTRÔLE NÉGATIF cible exacte tirée au hasard 1.67 % (graine 0, 239 cibles)
+=== rejouer ===
+  langue     : fr
+  étiquettes : 20
+  JSON       : 4217 octets · sha256 2577786670e5752c…
+  ```
+
+### 🤖 Assistant
+
+⏵ Test final sur le clone neuf (le vrai parcours d'un nouveau collaborateur) : humain + agent
+
+- **subagent** `{"description": "Test clone neuf humain", "prompt": "Tu es un DÉVELOPPEUR qui rejoint Drave. Tu travailles UNIQUEMENT dans le clone neuf `/tmp/drave-clone-check2` (ne lis pas /home/stephane/... ni l'arbre de travail principal). Aucune connaissance préalable. 5 à 7 minutes, lecture seule (tu peux exé … [947 caractères tronqués]`
+- **subagent** `{"description": "Test clone neuf agent", "prompt": "Tu es un NOUVEL AGENT IA qui démarre sur Drave. Tu travailles UNIQUEMENT dans le clone neuf `/tmp/drave-clone-check2` (ne lis pas /home/stephane/... ni l'arbre de travail principal). Aucune connaissance préalable. 5 à 7 minutes, lecture seule, ne m … [865 caractères tronqués]`
+
+  ```
+started subagent 74947af5-ce2e-400f-9db0-8f14e210946f
+  ```
+
+
+  ```
+started subagent 97c79989-7c08-4a4f-94c3-58afd1fa4677
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur les deux tests finaux du clone neuf
+
+- **bash** `{"command": "cd /tmp/drave-clone-check2 && git log -1 --oneline | cut -c1-90; git status --short | head -3; echo \"=== main status ===\"; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short | grep -v drave-core | head -8", "description": "Check clone and main status"}`
+
+  ```
+1628118ff DOCS — UN CLONE PUBLIC PASSE LA REVUE : RESSOURCES NON VERSIONNÉES (data/, work/
+=== main status ===
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur les deux tests finaux du clone
+
+- **list_agents** `{}`
+
+  ```
+3ed98d2f-d84a-4fd4-a28b-cba95482c1c9 [inactive] — Test de lecture nouvel utilisateur
+21961e36-5f63-404d-ad2b-b3a08f3fa7c1 [inactive] — Test collaborateur humain
+fbce4013-0ca6-4a82-ab48-91ccd75dd454 [inactive] — Test agent IA nouveau
+9e8d85fb-99f4-4b6a-98f5-bb4a0cb74636 [inactive] — Re-test agent ciblé
+b9797bf8-0bc2-4c99-95d5-5d407c52838b [inactive] — Re-test humain ciblé
+4236535e-fe2f-43ad-be59-54958e93c96e [inactive] — Re-test humain final
+5871d785-ac05-4607-8085-914358f29f9b [inactive] — Re-test agent final
+74947af5-ce2e-400f-9db0-8f14e210946f [running] — Test clone neuf humain
+97c79989-7c08-4a4f-94c3-58afd1fa4677 [running] — Test clone neuf agent
+  ```
+
+### 🤖 Assistant
+
+⏵ Note de branche de développement dans le quickstart (le clone public peut être en retard)
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/produit/demarrage.md'); t=p.read_text()\nanchor=\"\"\"Le clone ne télécharge **pas** les sous-modules : `tools/docwatch` et `tools/structures`\nrestent absents. Le CLI fonctionne sans eux ; l'écart que cela produit est dit au § 3 … [822 caractères tronqués]`

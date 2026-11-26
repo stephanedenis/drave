@@ -7,14 +7,14 @@
 | Identifiant | `3133b0ff-561f-41d4-9134-ed8afc4a55b0` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-25 13:01 |
-| Durée | 9.5 h |
+| Durée | 9.6 h |
 | Tours | 5 |
-| Messages | 345 |
-| Appels d'outils | 376 |
+| Messages | 351 |
+| Appels d'outils | 383 |
 | Fichiers touchés | 2 |
-| Commandes | 324 |
-| Sous-agents | 8 |
-| Commits | 12 |
+| Commandes | 328 |
+| Sous-agents | 10 |
+| Commits | 13 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -224,7 +224,7 @@ Les deux audits finaux ne trouvent plus de **contradiction documentaire locale**
 
 ### Tour 5 — <goal_round> Objective: "Rendre la documentation de Drave immédiatement utilisable, sans confusion, par un nouveau colla … [978 caractères tronqués]
 
-*10 appels d'outils.* Actions notables :
+*17 appels d'outils.* Actions notables :
 
 - bash — Clone repo locally and verify committed docs
 - bash — Inspect all clone review failures
@@ -236,10 +236,15 @@ Les deux audits finaux ne trouvent plus de **contradiction documentaire locale**
 - bash — Read exact external link contexts
 - bash — Remove dead clickable links to external resources
 - bash — Commit fresh-clone link fix
+- bash — Run all doc checks on new clone
+- bash — Test product commands on fresh clone
+- sous-agent — Test clone neuf humain
+- sous-agent — Test clone neuf agent
+- … et 3 autres
 
 **Synthèse produite :**
 
-⏵ Commit du correctif « clone public » puis nouveau clone de contrôle
+⏵ Note de branche de développement dans le quickstart (le clone public peut être en retard)
 
 ## 3. Travail accompli
 
@@ -260,6 +265,8 @@ Les deux audits finaux ne trouvent plus de **contradiction documentaire locale**
 - tour 4 — Re-test agent ciblé
 - tour 4 — Re-test humain final
 - tour 4 — Re-test agent final
+- tour 5 — Test clone neuf humain
+- tour 5 — Test clone neuf agent
 
 ### Commandes exécutées (échantillon)
 
@@ -303,7 +310,7 @@ Les deux audits finaux ne trouvent plus de **contradiction documentaire locale**
 - **T1** Compare gate list to last pass register
 - **T1** Count actual gate verdicts in register
 - **T1** Look for a register-to-markdown generator
-- … et 284 autres
+- … et 288 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -459,4 +466,5 @@ Les deux audits finaux ne trouvent plus de **contradiction documentaire locale**
 - DOCS — R4.4 ALIGNÉE DANS EN-COURS ET LA FILE BLOQUÉE, GANTT N4 LIBRE (N2 = PLAFOND), PUBLICATION SIGNALÉE (s/v7 EN AVANCE DE 135 COMMITS)" 2>&1 | tail -5; echo 
 - DOCS — PUBLICATION SANS COMPTEUR MOUVANT (s/v7 EN AVANCE SUR origin)" 2>&1 | tail -4
 - DOCS — UN CLONE PUBLIC PASSE LA REVUE : RESSOURCES NON VERSIONNÉES (data/, work/, models/, SOUS-MODULES, PANINI) IGNORÉES PAR LES VÉRIFICATEURS ; LIENS CLIQUABL
+- DOCS — QUICKSTART : LE CLONE PUBLIC PEUT ÊTRE EN RETARD SUR s/v7, DEMANDER LA BRANCHE DE DÉVELOPPEMENT" 2>&1 | tail -4
 

@@ -5,14 +5,14 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**28 commits** · **12 session(s)** · **8 thème(s)**
+**29 commits** · **14 session(s)** · **8 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | apprentissage | 1 | [apprentissage.md](apprentissage.md) |
-| distribue | 4 | [distribue.md](distribue.md) |
+| distribue | 5 | [distribue.md](distribue.md) |
 | docs | 5 | [docs.md](docs.md) |
 | memoire | 3 | [memoire.md](memoire.md) |
 | mesures | 4 | [mesures.md](mesures.md) |
@@ -26,10 +26,12 @@
 |---|---|---|---|---|
 | `18df3d65-841b-40d9-94c4-756334f516a9` | — | 2026-11-25 15:57 | 0.0 h | [rapport](../sessions/18df3d65-841b-40d9-94c4-756334f516a9/rapport.md) · [digest](../sessions/18df3d65-841b-40d9-94c4-756334f516a9/digest.md) |
 | `21961e36-5f63-404d-ad2b-b3a08f3fa7c1` | Tu es un DÉVELOPPEUR QUI | 2026-11-25 21:43 | 0.2 h | [rapport](../sessions/21961e36-5f63-404d-ad2b-b3a08f3fa7c1/rapport.md) · [digest](../sessions/21961e36-5f63-404d-ad2b-b3a08f3fa7c1/digest.md) |
-| `3133b0ff-561f-41d4-9134-ed8afc4a55b0` | Clarifier le dossier docs pour efficacité | 2026-11-25 13:01 | 9.5 h | [rapport](../sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/rapport.md) · [digest](../sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/digest.md) |
+| `3133b0ff-561f-41d4-9134-ed8afc4a55b0` | Clarifier le dossier docs pour efficacité | 2026-11-25 13:01 | 9.6 h | [rapport](../sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/rapport.md) · [digest](../sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/digest.md) |
 | `3ed98d2f-d84a-4fd4-a28b-cba95482c1c9` | Tu es un NOUVEL UTILISATEUR | 2026-11-25 15:56 | 0.3 h | [rapport](../sessions/3ed98d2f-d84a-4fd4-a28b-cba95482c1c9/rapport.md) · [digest](../sessions/3ed98d2f-d84a-4fd4-a28b-cba95482c1c9/digest.md) |
 | `4236535e-fe2f-43ad-be59-54958e93c96e` | Tu es un DÉVELOPPEUR qui | 2026-11-25 22:16 | 0.1 h | [rapport](../sessions/4236535e-fe2f-43ad-be59-54958e93c96e/rapport.md) · [digest](../sessions/4236535e-fe2f-43ad-be59-54958e93c96e/digest.md) |
 | `5871d785-ac05-4607-8085-914358f29f9b` | Tu es un NOUVEL AGENT | 2026-11-25 22:16 | 0.0 h | [rapport](../sessions/5871d785-ac05-4607-8085-914358f29f9b/rapport.md) · [digest](../sessions/5871d785-ac05-4607-8085-914358f29f9b/digest.md) |
+| `74947af5-ce2e-400f-9db0-8f14e210946f` | Tu es un DÉVELOPPEUR qui | 2026-11-25 22:36 | 0.0 h | [rapport](../sessions/74947af5-ce2e-400f-9db0-8f14e210946f/rapport.md) · [digest](../sessions/74947af5-ce2e-400f-9db0-8f14e210946f/digest.md) |
+| `97c79989-7c08-4a4f-94c3-58afd1fa4677` | Tu es un NOUVEL AGENT | 2026-11-25 22:36 | 0.0 h | [rapport](../sessions/97c79989-7c08-4a4f-94c3-58afd1fa4677/rapport.md) · [digest](../sessions/97c79989-7c08-4a4f-94c3-58afd1fa4677/digest.md) |
 | `9e8d85fb-99f4-4b6a-98f5-bb4a0cb74636` | Tu es un NOUVEL AGENT | 2026-11-25 22:04 | 0.1 h | [rapport](../sessions/9e8d85fb-99f4-4b6a-98f5-bb4a0cb74636/rapport.md) · [digest](../sessions/9e8d85fb-99f4-4b6a-98f5-bb4a0cb74636/digest.md) |
 | `b9797bf8-0bc2-4c99-95d5-5d407c52838b` | Tu es un DÉVELOPPEUR qui | 2026-11-25 22:04 | 0.1 h | [rapport](../sessions/b9797bf8-0bc2-4c99-95d5-5d407c52838b/rapport.md) · [digest](../sessions/b9797bf8-0bc2-4c99-95d5-5d407c52838b/digest.md) |
 | `dd47f605-b2bc-4ea9-aa8c-c2ce44989180` | Tu es un NOUVEL UTILISATEUR | 2026-11-25 21:32 | 0.0 h | [rapport](../sessions/dd47f605-b2bc-4ea9-aa8c-c2ce44989180/rapport.md) · [digest](../sessions/dd47f605-b2bc-4ea9-aa8c-c2ce44989180/digest.md) |
@@ -69,6 +71,7 @@
 | 22:18 | `74b00982a` | DOCS — N2 « CAMPAGNE MESURÉE, PORTE PROPRE OUVERTE », LISTES « ACTIF ; EN CLÔTURE », R4.4 ALIGNÉE (MESURÉE SUR SCANS SIMULÉS, OUVERTE SUR LES RÉELS) |
 | 22:22 | `8d7934a12` | DOCS — R4.4 ALIGNÉE DANS EN-COURS ET LA FILE BLOQUÉE, GANTT N4 LIBRE (N2 = PLAFOND), PUBLICATION SIGNALÉE (s/v7 EN AVANCE DE 135 COMMITS) |
 | 22:25 | `4cd052217` | DOCS — PUBLICATION SANS COMPTEUR MOUVANT (s/v7 EN AVANCE SUR origin) |
+| 22:32 | `1628118ff` | DOCS — UN CLONE PUBLIC PASSE LA REVUE : RESSOURCES NON VERSIONNÉES (data/, work/, models/, SOUS-MODULES, PANINI) IGNORÉES PAR LES VÉRIFICATEURS ; LIENS CLIQUABLES VERS ELLES SUPPRIMÉS |
 
 ## Le récit de la journée (écrit à la main)
 

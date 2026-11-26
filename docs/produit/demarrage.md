@@ -33,6 +33,9 @@ Cloning into 'drave'...
 Le clone ne télécharge **pas** les sous-modules : `tools/docwatch` et `tools/structures`
 restent absents. Le CLI fonctionne sans eux ; l'écart que cela produit est dit au § 3.
 
+> **Branche de développement.** Le clone public peut être en retard sur la branche `s/v7` ;
+> demander l'accès à cette branche pour la documentation et le code les plus récents.
+
 ## 2. Installer
 
 ```bash
