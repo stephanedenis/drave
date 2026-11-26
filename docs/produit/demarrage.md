@@ -21,8 +21,8 @@ cd drave
 > **Les sous-modules (optionnels).** `tools/structures` (les données de S) et `tools/docwatch`
 > sont des sous-modules. Le clone ci-dessus ne les prend pas : le produit (`analyser`, `evaluer`,
 > `restituer`) fonctionne **sans** eux. Pour les initialiser — si leurs URLs sont accessibles —
-> `git submodule update --init --recursive` ; sur cette machine, les URLs sont **locales**
-> (`/home/stephane/...`) et Git refuse le transport `file` par défaut :
+> `git submodule update --init --recursive` ; sur cette machine, l'URL de `tools/structures` est
+> **locale** (`/home/stephane/...`) et Git refuse le transport `file` par défaut :
 > `git -c protocol.file.allow=always submodule update --init --recursive`. Un clone public
 > distant ne peut pas les récupérer : seules les pages de S et docwatch en ont besoin.
 
@@ -74,6 +74,9 @@ Puis trois réflexes :
 3. choisir une ligne **non bloquée** : `python3 tools/verifie_backlog.py` imprime la **frontière** ;
    la roadmap donne l'ordre et la prochaine action. **Première tâche possible aujourd'hui** :
    **A6.2 — le flux** (partiel, non réclamée ; fiche `A6.2-moe-local.md`).
+
+**Sans le sous-module S**, `bash tools/porte-produit.sh` a **6 contrôles rouges attendues sur 18**
+(rôle=agent, alternative, exemples) : ce n'est pas un dépôt cassé, le produit de base reste mesurable.
 
 Avant de conclure : `python3 tools/revue_documentation.py`, `bash tools/porte-tableaux.sh`,
 `python3 tools/taille_documents.py`, `python3 tools/verifie_en_cours.py` ; puis commit explicite

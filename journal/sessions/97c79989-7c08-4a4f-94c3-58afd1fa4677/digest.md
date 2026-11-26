@@ -710,3 +710,40 @@ mer 25 nov 2026 22:40:26 EST
 | dernière passe | **25/11 05 h 00** : **94** portes, **91/3** — `indice` (876 s) et `melange` (110 s) structurelles, `sessions` **rouge de circonstance** (heartbeat rafraîchi, **rejouée verte après la passe**) ; `coalescence` verte | `work/portes-1125-05h00/registre.txt` — lire `awk '$1 ~ /^porte-/ && $2'` |
   ```
 
+### 🤖 Assistant
+
+⏵ Envoi du rapport au parent puis réponse finale
+
+- **send_message** `{"agent_id": "3133b0ff-561f-41d4-9134-ed8afc4a55b0", "message": "RAPPORT (lecture seule, /tmp/drave-clone-check2, aucun fichier modifié ; les 3 outils sortent 0).\n\nDÉMARRAGE : AGENTS.md + docs/pilotage/en-cours.md + UN document de tâche (T0 ≤ 4 000 mots ; réel 3 976 = AGENTS 1 192 + en-cours 1 584 … [2877 caractères tronqués]`
+
+  ```
+message delivered to agent 3133b0ff-561f-41d4-9134-ed8afc4a55b0
+  ```
+
+### 🤖 Assistant
+
+⏵ Terminé : rapport rendu, aucun fichier modifié
+
+Parcours fait en lecture seule (`git status` propre) ; les trois outils sortent 0.
+
+**Chargement.** `AGENTS.md` + `en-cours.md` + **un** document de tâche (T0 ≤ 4 000 ; réel 3 976). La roadmap § identifiants est un extra T1 ; `continuite.md` y ajoute `REPRISE.md` (2 000 mots), au-delà du plafond.
+
+**Qui écrit `en-cours`** : le principal seul, une session à la fois, après `sessions.py --status` ; sous-agents = diff ; hook anti-fait-sans-ligne.
+
+**Non bloquées** : A6.2 (flux), N (palier 1, porte propre 0,29), N4, A8.3b (lot), S (référents, rétro-traduction), L (pragmatique/r353). Bloquées : A3.4, A5.4 rig/ring, B1.5, B10.3, R4.4 ; J4 = humain ; N5 gelé.
+
+**Résultat/commit** : cinq pièces (chiffre, mesure, dispositif, contrôle négatif, fragilités) → fiche + JSON `reports/`, récit `journal/`, ligne `en-cours` + prochaine action, ligne roadmap ; commit-titre en MAJUSCULES avec chiffre + verdict, corps = dispositif + contrôles ; `git add` explicite ; revue doc + portes.
+
+**Sigles** : A6.2 = sous-item 2 de A6 (résidence/flux) ; B13 = moteur de pensée (183 tâches internes, pas les 94 portes) ; J4 = or de rôles (2e annotateur 0,71, adjudication) ; palier 1 = natif 100–150 M, 3–6 Go, jugé au banc (50 octets, répétition ≤ 3) ; liste-h = tenseur en listes d'adresses (hubs + Huffman, valeurs quantifiées) ; DSH = DeepSeek Harness, l'agent.
+
+**Contradictions**
+1. `en-cours` « sessions/mandats **240/15** » vs audit « **261** dossiers, **16** mandats » ; la revue dit pourtant « compteurs » OK.
+2. `references` : « porte-sessions n'est pas tolérée » ; `en-cours` : « 91/3 … sessions rouge de circonstance … rejouée verte » ; or sessions.py : « ⚠ mandat périmé (940 min) ».
+3. roadmap, file : « non bloqué : N (le palier 1) » vs `natif-plan.md` : « la donnée (3–6 Go propres) | le palier 1 bloqué ».
+4. `contexte.md` recopie « AGENTS 1 200, en-cours 2 000, tâche 1 200 » puis « Ne pas recopier les budgets ici ».
+5. `en-cours` renvoie à `work/portes-1125-05h00/registre.txt`, absent du clone (`work/` inexistant) : passe invérifiable.
+6. Mineur : « onze champs » annoncés, douze dans `en-cours` (« Fait » en plus).
+
+**Note : 7/10.** Routage et règles clairs, mais compteurs faux, heartbeat périmé et registre absent empêchent de vérifier l'état seul.
+**Point restant :** réconcilier `en-cours` avec l'outillage (compteurs, heartbeat, registre) avant d'ouvrir un cycle.
+

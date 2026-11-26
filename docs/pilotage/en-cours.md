@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-25, 13 h 15 HNE (nuit close ; passe 94 portes, 91/3)**
+**Mis à jour : 2026-11-25, 22 h 45 HNE (nuit close ; passe 94 portes, 91/3)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -43,7 +43,7 @@
 - **Ce qu'elle fait** : le codec, le banc, la porte.
 - **Ce que font les autres** : N (le palier 1) ; A (A2.6) ; R0.7 (J4).
 - **Prochaine action** : **clore la session** — la ligne est close (le pas décide, le format vit par le bus) ; le codec et la parité sont faits.
-- **Bloquants** : aucun. **Journal** : [la session](../../journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/).
+- **Bloquants** : heartbeat à rafraîchir (mandat actif). **Journal** : [la session](../../journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/).
 
 ## Ce qui est en cours
 
@@ -69,8 +69,8 @@
 | fichiers / JSON de résultats | **859** / **1242** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **134** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
-| sessions / mandats | **240** / **15** | `python3 tools/audit_sessions.py` |
-| dernière passe | **25/11 05 h 00** : **94** portes, **91/3** — `indice` (876 s) et `melange` (110 s) structurelles, `sessions` **rouge de circonstance** (heartbeat rafraîchi, **rejouée verte après la passe**) ; `coalescence` verte | `work/portes-1125-05h00/registre.txt` — lire `awk '$1 ~ /^porte-/ && $2'` |
+| sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
+| dernière passe | **25/11 05 h 00** : **94** portes, **91/3** — `indice` (876 s) et `melange` (110 s) structurelles, `sessions` **rouge de circonstance** (heartbeat rafraîchi, **rejouée verte après la passe**) ; `coalescence` verte | `work/portes-1125-05h00/registre.txt` (local, non versionné ; un clone public ne le porte pas) — lire `awk '$1 ~ /^porte-/ && $2'` |
 
 ## Les chantiers et leurs bloquants
 
@@ -95,7 +95,7 @@ externes** et la **prochaine action**.
 **R** : la décision de routage du tagger (option b) ; J4 — l'or de rôles mesuré (second annotateur **0,71**, adjudication à faire).
 **B** : B13 (gold neuronal) ; B10.3. **Panini** : 26 signatures V14, calibration 42/44. **L** : la pragmatique, r353.
 **D** : 11 livres Wikisource, Gutenberg.
-**Publication** : `s/v7` est **en avance** sur `origin/s/v7` ; le clone public ne porte pas les docs du 25/11 — **pousser** (décision humaine).
+**Publication** : `s/v7` est **en avance** sur `origin/s/v7` ; le clone public **distant** ne porte pas les docs du 25/11, alors qu'un clone **local** du dépôt passe la revue — **pousser** (décision humaine).
 **Sessions** : **5/5** clos le 22/11 ([fiche](../../reports/rapport-cloture-sessions.md)).
 **Coût** : le **plein** de l'agent (**89,35 $**) — travail lourd en remisée ; remise du week-end (**169,41 $**).
 **Agent local** : Windows (test, ufw, BYOK 4.1), Inkling 2 Mini, session longue, routeur, préemption.

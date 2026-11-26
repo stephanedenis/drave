@@ -967,3 +967,200 @@ Date:   Wed Nov 25 22:32:34 2026 -0500
 [status: running]
   ```
 
+### 🤖 Assistant
+
+⏵ Inspection de l'avancement de la porte produit et du journal
+
+- **bash** `{"command": "ls -la /tmp/porte-produit-*.log 2>/dev/null; echo \"---\"; tail -5 /tmp/porte-produit-tests.log 2>/dev/null; echo \"--- strict ---\"; tail -5 /tmp/porte-produit-strict.log 2>/dev/null; echo \"--- ps ---\"; ps aux | grep -E \"drave|porte-produit|unittest\" | grep -v grep | head -8", "des … [41 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane 14450 25 nov 22:41 /tmp/porte-produit-autotest.log
+-rw-r--r--. 1 stephane stephane  3679 25 nov 22:39 /tmp/porte-produit-exemples.log
+-rw-r--r--. 1 stephane stephane   974 25 nov 22:39 /tmp/porte-produit-libre.log
+-rw-r--r--. 1 stephane stephane  6157 25 nov 22:39 /tmp/porte-produit-restitution.log
+-rw-r--r--. 1 stephane stephane  5768 25 nov 22:39 /tmp/porte-produit-restitution-v2.log
+-rw-r--r--. 1 stephane stephane  1470 25 nov 22:39 /tmp/porte-produit-schema.log
+-rw-r--r--. 1 stephane stephane   103 25 nov 22:39 /tmp/porte-produit-strict.log
+-rw-r--r--. 1 stephane stephane  2617 25 nov 22:39 /tmp/porte-produit-tests.log
+-rw-r--r--. 1 stephane stephane   830 25 nov 22:39 /tmp/porte-produit-valide.log
+---
+
+----------------------------------------------------------------------
+Ran 30 tests in 14.515s
+
+FAILED (failures=3)
+--- strict ---
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 8.760s
+
+OK
+--- ps ---
+stephane  616402  0.5  0.0   7836  4256 ?        Ss   22:41   0:00 bash -c python3 - <<'EOF' from pathlib import Path p=Path('docs/produit/demarrage.md'); t=p.read_text() old="""```bash git clone --recurse-
+… [2861 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /tmp/drave-clone-check2 && grep -n \"clone public\\|public\" journal/2026-11-25/docs.md 2>&1 | head -6; echo \"=== commit msg ===\"; git log -1 --pretty=%B | head -8", "description": "Read journal note on public clone"}`
+
+  ```
+=== commit msg ===
+DOCS — UN CLONE PUBLIC PASSE LA REVUE : RESSOURCES NON VERSIONNÉES (data/, work/, models/, SOUS-MODULES, PANINI) IGNORÉES PAR LES VÉRIFICATEURS ; LIENS CLIQUABLES VERS ELLES SUPPRIMÉS
+  ```
+
+### 👤 Utilisateur
+
+background job bash-526 (bash: cd /tmp/drave-clone-check2 && timeout 200 bash tools/porte-produit.sh 2>&1 | tail -20; echo "[code=${PIPESTATUS[0]}]") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Lecture du verdict de la porte produit et de l'état du fichier corrigé en parallèle
+
+- **job_output** `{"job_id": "bash-526"}`
+
+  ```
+✅ version : drave 0.1.0
+  ✅ analyser fr : JSON valide, étiquettes et syntagmes
+  ✅ analyser en : JSON valide, étiquettes et syntagmes
+  ✅ profils : langue, script, confiance, 398 profils
+  ✅ rejeu : sha256 2577786670e5752c deux fois
+  ❌ smoke test en échec (voir /tmp/porte-produit-tests.log)
+  ✅ evaluer --strict : Ran 5 tests
+  ✅ schéma v2 validé (5 cas v2 + 1 cas v1 + 20 phrases du gold)
+  ❌ 50 textes libres en échec (voir /tmp/porte-produit-libre.log)
+  ✅ restitution v0 : surface exacte (miroir affiché)
+  ✅ restitution v1 : forme canonique exacte, miroir strict distinct
+  ✅ restitution v2 : rôles lisibles, rendu relu, contrôle détecté
+  ❌ restitution v0/v1 en échec (voir /tmp/porte-produit-restitution.log)
+  ❌ restitution v2 en échec (voir /tmp/porte-produit-restitution-v2.log)
+  ✅ schéma v2 : Ran 9 tests
+  ✅ refus : JSON avec refus, code 3
+  ❌ exemples de la doc en écart (voir /tmp/porte-produit-exemples.log)
+  ❌ autotest en échec (voir /tmp/porte-produit-autotest.log)
+❌ porte produit rouge
+[code=1]
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /tmp/drave-clone-check2 && git log --oneline -2; echo \"--- demarrage §1 actuel ---\"; sed -n '14,36p' docs/produit/demarrage.md; echo \"--- status ---\"; git status --porcelain | head", "description": "Check if quickstart was modified and committed"}`
+
+  ```
+1628118ff DOCS — UN CLONE PUBLIC PASSE LA REVUE : RESSOURCES NON VERSIONNÉES (data/, work/, models/, SOUS-MODULES, PANINI) IGNORÉES PAR LES VÉRIFICATEURS ; LIENS CLIQUABLES VERS ELLES SUPPRIMÉS
+4cd052217 DOCS — PUBLICATION SANS COMPTEUR MOUVANT (s/v7 EN AVANCE SUR origin)
+--- demarrage §1 actuel ---
+## 1. Cloner
+
+```bash
+git clone --recurse-submodules https://github.com/stephanedenis/drave.git
+cd drave
+```
+
+> **Les sous-modules.** `tools/structures` (les données de S) et `tools/docwatch` sont des
+> sous-modules ; sur cette machine leurs URLs sont **locales** (`/home/stephane/...`) et Git
+> refuse le transport `file` par défaut : ajoutez `-c protocol.file.allow=always` à la commande
+> (`git -c protocol.file.allow=always clone --recurse-submodules …`), ou lancez
+> `git -c protocol.file.allow=always submodule update --init` après le clone. Le produit
+> (`analyser`, `evaluer`, `restituer`) fonctionne **sans** eux ; seules les pages de S en ont
+> besoin.
+
+```text
+Cloning into 'drave'...
+```
+
+Le clone ne télécharge **pas** les sous-modules : `tools/docwatch` et `tools/structures`
+restent absents. Le CLI fonctionne sans eux ; l'écart que cela produit est dit au § 3.
+
+## 2. Installer
+--- s
+… [9 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Analyse des échecs de la porte produit
+
+- **bash** `{"command": "cd /tmp/drave-clone-check2 && echo \"=== tests (3 failures) ===\"; grep -A12 \"FAIL:\" /tmp/porte-produit-tests.log | head -40; echo \"=== libre ===\"; tail -15 /tmp/porte-produit-libre.log; echo \"=== exemples ===\"; tail -20 /tmp/porte-produit-exemples.log", "description": "Inspect fa … [20 caractères tronqués]`
+
+  ```
+=== tests (3 failures) ===
+FAIL: test_roles_normalises_et_filtre_predicat (__main__.TestContratJSON.test_roles_normalises_et_filtre_predicat)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/drave-clone-check2/tools/tests/test_produit.py", line 249, in test_roles_normalises_et_filtre_predicat
+    self.assertTrue(predicats)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_alternative_etiquette_les_chevauchements (__main__.TestPartition.test_alternative_etiquette_les_chevauchements)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/drave-clone-check2/tools/tests/test_produit.py", line 311, in test_alternative_etiquette_les_chevauchements
+    self.assertTrue(any("alternative" in (e.get("meta") or {}) for e in segs))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_analyser_francais (__main__.TestProduit.test_a
+… [2259 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction et calibrage du rapport final (≤ 400 mots)
+
+- **bash** `{"command": "cd /tmp && python3 - <<'EOF'\nt = \"\"\"Où en est le projet : moteur mature (A1–A8), produit exploitable (POS 86,25 %, F1 79,02 %, attachement 238/239 avec tools/structures), natif en cours (N2), 94 portes dont 91 vertes (2 rouges tolérées + sessions de circonstance). Sur ce clone, revu … [2184 caractères tronqués]`
+
+  ```
+390 mots
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale des compteurs et envoi au parent
+
+- **bash** `{"command": "cd /tmp/drave-clone-check2 && echo \"❌ sortie porte-produit: $(grep -c '❌' /tmp/porte-produit-autotest.log 2>/dev/null) (autotest)\"; echo \"lignes de contrôle lues: 18\"; git status --porcelain | wc -l", "description": "Confirm failure count and clean tree"}`
+
+  ```
+❌ sortie porte-produit: 26 (autotest)
+lignes de contrôle lues: 18
+0
+  ```
+
+### 🤖 Assistant
+
+⏵ Envoi du rapport au parent et réponse finale
+
+- **bash** `{"command": "cd /tmp && python3 - <<'EOF'\nt = \"\"\"Où en est le projet (25/11, nuit close) : moteur mature (A1–A8, quelques lignes bloquées), produit exploitable (POS 86,25 %, F1 79,02 %, attachement 99,58 % avec tools/structures), natif en cours (N2), 94 portes, 91 vertes (2 rouges tolérées, sess … [2184 caractères tronqués]`
+
+  ```
+393 mots
+  ```
+
+- **send_message** `{"agent_id": "3133b0ff-561f-41d4-9134-ed8afc4a55b0", "message": "Parcours réel effectué dans /tmp/drave-clone-check2 (lecture seule, arbre resté propre, commit 1628118ff).\n\nOù en est le projet (25/11, nuit close) : moteur mature (A1–A8, quelques lignes bloquées), produit exploitable (POS 86,25 %,  … [2219 caractères tronqués]`
+
+  ```
+message delivered to agent 3133b0ff-561f-41d4-9134-ed8afc4a55b0
+  ```
+
+### 🤖 Assistant
+
+⏵ Rapport final du parcours dans le clone
+
+**Où en est le projet (25/11, nuit close)** : moteur mature (A1–A8, quelques lignes bloquées), produit exploitable (POS 86,25 %, F1 79,02 %, attachement 99,58 % avec `tools/structures`), natif en cours (N2), 94 portes, 91 vertes (2 rouges tolérées, `sessions` de circonstance). Sur ce clone : `revue_documentation.py`, `porte-tableaux.sh` (2028 fichiers, 5372 liens), `verifie_backlog.py`, `analyser` et `evaluer` sortent 0.
+
+**Première tâche non bloquée** : **A6.2 — le flux** (P0, partiel, non réclamée, fiche `A6.2-moe-local.md`, « Bloqué par : aucun »). `verifie_backlog.py` : « frontière (3) : A6.2, N2, N4 » ; la roadmap la met en tête.
+
+**Contribuer** : `bash tools/installe_hooks.sh` (pre-commit versionné : un fait sans ligne d'état est refusé, journal archivé), lire `AGENTS.md` + `en-cours` + un doc de tâche, vérifier avec `revue_documentation.py`, `porte-tableaux.sh`, `taille_documents.py`, `verifie_en_cours.py`, puis `git add` explicite fichier par fichier ; `en-cours` ≤ 2 000 mots, roadmap à jour.
+
+**Sans sous-module** : les 5 commandes passent (code 0), mais le produit se dégrade (`rôle=objet` au lieu de `rôle=agent` ; F1 81,88 %/attachement 88,70 % au lieu de 79,02 %/99,58 %). Surtout, `porte-produit.sh` échoue : **6 contrôles rouges sur 18** (tests `rôle=agent`, `alternative`, exemples de doc).
+
+**Contradictions** :
+1. N2 : roadmap « **clos** : N2 (la fenêtre) » vs `backlog/index.md` « N2 … en cours » et frontière N2.
+2. README : « porte-produit.sh (10 contrôles, ~2 min) » ; le script en exécute **18**, prend ~4-5 min et sort rouge ici.
+3. README : « toutes les portes (~1 h) » vs `REPRISE.md` « la passe dure des heures (≈5 h) ».
+4. `demarrage.md` §1 : commande `git clone --recurse-submodules` puis « Le clone ne télécharge **pas** les sous-modules » ; et « leurs URLs sont locales » alors que `.gitmodules` donne docwatch en https GitHub.
+5. `en-cours.md` « Mis à jour : 2026-11-25, 13 h 15 » vs dernier commit 22 h 32 ; « le clone public ne porte pas les docs du 25/11 » contredit le commit de tête « UN CLONE PUBLIC PASSE LA REVUE ».
+6. README « attachement 238/239 (couverture 99,58 %) » vs exécution sans structures « exact 88.70 % · couverture 93.72 % » (écart expliqué seulement au §3 du quickstart).
+
+**Note : 7/10.** Point restant : documenter le mode sans sous-module de `porte-produit.sh` (6 rouges attendues, 18 contrôles, ~4 min) — sinon le premier contributeur croit le dépôt cassé.
+

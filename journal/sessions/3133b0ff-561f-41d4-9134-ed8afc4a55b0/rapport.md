@@ -9,12 +9,12 @@
 | Début | 2026-11-25 13:01 |
 | Durée | 9.7 h |
 | Tours | 5 |
-| Messages | 360 |
-| Appels d'outils | 393 |
+| Messages | 369 |
+| Appels d'outils | 398 |
 | Fichiers touchés | 2 |
-| Commandes | 334 |
+| Commandes | 339 |
 | Sous-agents | 10 |
-| Commits | 14 |
+| Commits | 15 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -224,7 +224,7 @@ Les deux audits finaux ne trouvent plus de **contradiction documentaire locale**
 
 ### Tour 5 — <goal_round> Objective: "Rendre la documentation de Drave immédiatement utilisable, sans confusion, par un nouveau colla … [978 caractères tronqués]
 
-*27 appels d'outils.* Actions notables :
+*32 appels d'outils.* Actions notables :
 
 - bash — Clone repo locally and verify committed docs
 - bash — Inspect all clone review failures
@@ -240,11 +240,11 @@ Les deux audits finaux ne trouvent plus de **contradiction documentaire locale**
 - bash — Test product commands on fresh clone
 - sous-agent — Test clone neuf humain
 - sous-agent — Test clone neuf agent
-- … et 10 autres
+- … et 15 autres
 
 **Synthèse produite :**
 
-⏵ Le quickstart demandait `--recurse-submodules` avec des URLs locales : un clone public échouerait ; je sépare clone public et sous-modules optionnels
+⏵ Commit des corrections issues des tests du clone, puis re-clone et re-contrôle
 
 ## 3. Travail accompli
 
@@ -310,7 +310,7 @@ Les deux audits finaux ne trouvent plus de **contradiction documentaire locale**
 - **T1** Compare gate list to last pass register
 - **T1** Count actual gate verdicts in register
 - **T1** Look for a register-to-markdown generator
-- … et 294 autres
+- … et 299 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -468,4 +468,5 @@ Les deux audits finaux ne trouvent plus de **contradiction documentaire locale**
 - DOCS — UN CLONE PUBLIC PASSE LA REVUE : RESSOURCES NON VERSIONNÉES (data/, work/, models/, SOUS-MODULES, PANINI) IGNORÉES PAR LES VÉRIFICATEURS ; LIENS CLIQUABL
 - DOCS — QUICKSTART : LE CLONE PUBLIC PEUT ÊTRE EN RETARD SUR s/v7, DEMANDER LA BRANCHE DE DÉVELOPPEMENT" 2>&1 | tail -4
 - DOCS — QUICKSTART : CLONE PUBLIC SANS SOUS-MODULES (ILS SONT OPTIONNELS ET LEURS URLS SONT LOCALES) ; LA CONTRIBUTION UTILISE LE MÊME CLONE" 2>&1 | tail -4
+- DOCS — CLONE NEUF SANS SOUS-MODULE : 6 ROUGES DE PORTE-PRODUIT DOCUMENTÉES, N2 RETIRÉ DES CLOS, COMPTEURS ET REGISTRE NON VERSIONNÉS, HEARTBEAT SIGNALÉ, BUDGETS
 

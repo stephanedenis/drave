@@ -358,7 +358,7 @@ Quand une ligne est bloquée (corpus, compte, matériel), on prend la suivante �
 - **gelé** : **N5** (50–100 M) — après le verdict de R11 sur le schéma ;
 - **bloqué, nommé** : B1.5 (corpus d'articles), A3.4 (compte Colab), A5.4 (rig/ring), B10.3 (encodeur),
   R4.4 (vérité humaine des scans) ;
-- **clos** : N2 (la fenêtre), B2.6 (le plan multi-tâches), B3 (le plan résiste), B4 (les opérateurs), B5/B6
+- **clos** : B2.6 (le plan multi-tâches), B3 (le plan résiste), B4 (les opérateurs), B5/B6
   (les jeux), B7/B8 (langues et maîtres), C3.2 (familles), N0.3b (parité DRVM ↔ GGUF), B12.10 (négatif).
 
 ## Ce qui est bloqué, et par quoi

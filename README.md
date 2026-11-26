@@ -31,9 +31,9 @@ d'attachement**, acte de parole — avec ses spans et sa confiance, de façon **
 [`tools/schemas/`](tools/schemas/), un refus est une réponse JSON avec le code 3). La notice
 complète est [`docs/produit/README.md`](docs/produit/README.md), les exemples vérifiés
 [`docs/produit/exemples.md`](docs/produit/exemples.md), et la porte produit
-`bash tools/porte-produit.sh` (10 contrôles, ~2 min).
+`bash tools/porte-produit.sh` (18 contrôles, ~4 min).
 
-**Mesuré au 20/11** : POS **86,25 %** en français (**95,75 %** avec l'option `--tagger`),
+**Mesuré au 20/11 (dépôt de développement)** : POS **86,25 %** en français (**95,75 %** avec l'option `--tagger`),
 syntagmes F1 **0,7902**, attachement **238/239** (couverture **99,58 %**), 183/183 portes B13.
 Sur les **452 phrases réelles** (hors synthétique) : POS 88,91 %, F1 79,06 %, attachement
 99,46 %. Les limites sont dites : **1 span inatteignable** (`g017`), la génération du modèle
@@ -278,9 +278,8 @@ La méthode complète et ses sept leçons : [`docs/theorie/synthese/06-comment-s
 | l'**état des capacités du moteur** (archive) | [`docs/archive/etat-cerveau.md`](docs/archive/etat-cerveau.md) |
 | les **règles de travail** du dépôt | [`AGENTS.md`](AGENTS.md) |
 
-**Sous-module.** `tools/docwatch/` est un dépôt Git indépendant, épinglé comme sous-module. Après un clone :
-`git submodule update --init --recursive`. Ses évolutions se font là, puis le pointeur est
-commité ici.
+**Sous-module.** `tools/docwatch/` est un dépôt Git indépendant. Après un clone :
+`git submodule update --init --recursive` ; ses évolutions se font là, le pointeur est commité ici.
 
 **Le vocabulaire, en trois lignes** : une **couche** est une couche de neurones ; un **étage** est un
 niveau d'architecture ; une **unité de sens** est un élément de la RSN, jamais un « jeton ». Le glossaire : [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md).
@@ -302,7 +301,7 @@ qualité du dépôt :
 ```bash
 python3 tools/revue_documentation.py   # classement, structure, fraîcheur, cohérence, vocabulaire
 bash tools/porte-tableaux.sh           # liens, tableaux, date de la page vivante
-bash tools/toutes-les-portes.sh        # toutes les portes (~1 h)
+bash tools/toutes-les-portes.sh        # toutes les portes (~5 h)
 ```
 
 ## Ce qui est fait, et ce qui reste ouvert

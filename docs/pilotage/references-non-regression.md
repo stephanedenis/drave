@@ -8,6 +8,8 @@
 > `indice` (876 s) et `melange` (110 s) **structurelles** ; `sessions` **rouge de circonstance** (heartbeat de la
 > session courante rafraîchi, **rejouée verte après la passe**) ; `coalescence` incluse et verte. Journal
 > `work/portes-1125-05h00/registre.txt`.
+>
+> `work/` n'est pas versionné : un clone public ne porte pas le registre ; la passe se rejoue.
 
 ## 1. Ce qui se vérifie en une commande
 
@@ -35,6 +37,9 @@ doit être **verte**. `porte-reflexe` est **conditionnelle** : elle échoue par 
 GPU (règle 11) ; GPU libre, elle est verte.
 
 Toute rouge **hors de ce tableau** est une **régression** : on la corrige avant de continuer.
+
+Un **heartbeat** peut redevenir périmé après une passe : `python3 tools/sessions.py --status` le dit ;
+on le rafraîchit et on rejoue `porte-sessions`.
 
 ## 3. Les repères stables
 

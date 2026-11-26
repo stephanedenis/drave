@@ -15,8 +15,7 @@
 | **T1 — à la demande** | **un** concept, **une** section de roadmap, **un** verdict de fiche, **une** fiche de glossaire | **budget par document** (dans `tools/taille_documents.py`) | `docs/theorie/vision.md` · `docs/theorie/synthese/0*.md` · `reports/<fiche>.md` (verdict + section) · `docs/theorie/glossaire/0*.md` |
 | **T2 — jamais en entier** | l'histoire, les mesures brutes, les archives, les journaux | **0 mot par défaut** | `journal/` · `docs/archive/` · `reports/` (sauf verdict) · les documents datés |
 
-Le **T0** est un **plafond global de 4 000 mots** : les budgets individuels (AGENTS 1 200, en-cours 2 000,
-tâche 1 200) sont des **maxima**, pas une somme. Un état à 2 000 mots ne laisse pas 1 200 mots de tâche ;
+Le **T0** est un **plafond global de 4 000 mots** : les budgets individuels sont des **maxima**, pas une somme. Un état à 2 000 mots ne laisse pas 1 200 mots de tâche ;
 `taille_documents.py` calcule le T0 réel (AGENTS + en-cours + le plus gros document de tâche).
 
 ## Le protocole de chargement

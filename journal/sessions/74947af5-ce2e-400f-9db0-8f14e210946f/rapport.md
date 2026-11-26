@@ -9,10 +9,10 @@
 | Début | 2026-11-25 22:36 |
 | Durée | 0.1 h |
 | Tours | 1 |
-| Messages | 28 |
-| Appels d'outils | 40 |
+| Messages | 31 |
+| Appels d'outils | 42 |
 | Fichiers touchés | 0 |
-| Commandes | 31 |
+| Commandes | 32 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Tu es un DÉVELOPPEUR qui rejoint Drave. Tu travailles UNIQUEMENT dans le clone neuf `/tmp/drave-clone-check2` (ne lis pa … [1497 caractères tronqués]
 
-*40 appels d'outils.* Actions notables :
+*42 appels d'outils.* Actions notables :
 
 - bash — Check clone directory structure
 - bash — Count lines of target docs
@@ -41,11 +41,29 @@
 - bash — Count gates, read hook and backlog dir
 - bash — Search backlog for N2 and A6.2
 - bash — Read N2 and A6.2 fiches headers
-- … et 19 autres
+- … et 21 autres
 
 **Synthèse produite :**
 
-⏵ Vérification finale des compteurs et envoi au parent
+⏵ Rapport final du parcours dans le clone
+
+**Où en est le projet (25/11, nuit close)** : moteur mature (A1–A8, quelques lignes bloquées), produit exploitable (POS 86,25 %, F1 79,02 %, attachement 99,58 % avec `tools/structures`), natif en cours (N2), 94 portes, 91 vertes (2 rouges tolérées, `sessions` de circonstance). Sur ce clone : `revue_documentation.py`, `porte-tableaux.sh` (2028 fichiers, 5372 liens), `verifie_backlog.py`, `analyser` et `evaluer` sortent 0.
+
+**Première tâche non bloquée** : **A6.2 — le flux** (P0, partiel, non réclamée, fiche `A6.2-moe-local.md`, « Bloqué par : aucun »). `verifie_backlog.py` : « frontière (3) : A6.2, N2, N4 » ; la roadmap la met en tête.
+
+**Contribuer** : `bash tools/installe_hooks.sh` (pre-commit versionné : un fait sans ligne d'état est refusé, journal archivé), lire `AGENTS.md` + `en-cours` + un doc de tâche, vérifier avec `revue_documentation.py`, `porte-tableaux.sh`, `taille_documents.py`, `verifie_en_cours.py`, puis `git add` explicite fichier par fichier ; `en-cours` ≤ 2 000 mots, roadmap à jour.
+
+**Sans sous-module** : les 5 commandes passent (code 0), mais le produit se dégrade (`rôle=objet` au lieu de `rôle=agent` ; F1 81,88 %/attachement 88,70 % au lieu de 79,02 %/99,58 %). Surtout, `porte-produit.sh` échoue : **6 contrôles rouges sur 18** (tests `rôle=agent`, `alternative`, exemples de doc).
+
+**Contradictions** :
+1. N2 : roadmap « **clos** : N2 (la fenêtre) » vs `backlog/index.md` « N2 … en cours » et frontière N2.
+2. README : « porte-produit.sh (10 contrôles, ~2 min) » ; le script en exécute **18**, prend ~4-5 min et sort rouge ici.
+3. README : « toutes les portes (~1 h) » vs `REPRISE.md` « la passe dure des heures (≈5 h) ».
+4. `demarrage.md` §1 : commande `git clone --recurse-submodules` puis « Le clone ne télécharge **pas** les sous-modules » ; et « leurs URLs sont locales » alors que `.gitmodules` donne docwatch en https GitHub.
+5. `en-cours.md` « Mis à jour : 2026-11-25, 13 h 15 » vs dernier commit 22 h 32 ; « le clone public ne porte pas les docs du 25/11 » contredit le commit de tête « UN CLONE PUBLIC PASSE LA REVUE ».
+6. README « attachement 238/239 (couverture 99,58 %) » vs exécution sans structures « exact 88.70 % · couverture 93.72 % » (écart expliqué seulement au §3 du quickstart).
+
+**Note : 7/10.** Point restant : documenter le mode sans sous-module de `porte-produit.sh` (6 rouges attendues, 18 contrôles, ~4 min) — sinon le premier contributeur croit le dépôt cassé.
 
 ## 3. Travail accompli
 
@@ -87,6 +105,7 @@
 - **T1** Inspect failing product logs
 - **T1** Count words in draft report
 - **T1** Confirm failure count and clean tree
+- **T1** Count final report words
 
 ## 4. Mesures et résultats marquants
 

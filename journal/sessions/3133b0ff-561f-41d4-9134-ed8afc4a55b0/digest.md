@@ -7898,3 +7898,194 @@ restent absents. Le CLI fonctionne sans eux ; l'écart que cela produit est dit 
   ```
 
 - **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/produit/demarrage.md'); t=p.read_text()\nold=\"\"\"```bash\ngit clone --recurse-submodules https://github.com/stephanedenis/drave.git\ncd drave\n```\n\n> **Les sous-modules.** `tools/structures` (les données de S) et `tools/docwa … [2730 caractères tronqués]`
+
+  ```
+ok
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ index : aucun fait stagé sans état
+[s/v7 85c30035e] DOCS — QUICKSTART : CLONE PUBLIC SANS SOUS-MODULES (ILS SONT OPTIONNELS ET LEURS URLS SONT LOCALES) ; LA CONTRIBUTION UTILISE LE MÊME CLONE
+ 18 files changed, 1174 insertions(+), 71 deletions(-)
+  ```
+
+### 👤 Utilisateur
+
+Agent 97c79989-7c08-4a4f-94c3-58afd1fa4677 sent a message: 
+RAPPORT (lecture seule, /tmp/drave-clone-check2, aucun fichier modifié ; les 3 outils sortent 0).
+
+DÉMARRAGE : AGENTS.md + docs/pilotage/en-cours.md + UN document de tâche (T0 ≤ 4 000 mots ; réel 3 976 = AGENTS 1 192 + en-cours 1 584 + plus gros doc de tâche 1 200). La roadmap § « Lire les identifiants » est une lecture T1 ciblée ; continuité.md y ajoute REPRISE.md (2 000 mots), ce qui dépasserait le plafond T0.
+
+QUI ÉCRIT en-cours : le principal seul, une session à la fois, après `python3 tools/sessions.py --status` ; les sous-agents rendent un diff ; le hook `verifie_etat_a_jour.py` refuse un fait sans ligne d'état.
+
+NON BLOQUÉES (roadmap, file « jamais en attente ») : A6.2 (le flux), N (palier 1, porte propre 0,29), N4 (consigne courte), A8.3b (mode de lot), S (référents, rétro-traduction), L (pragmatique, r353). Bloquées : A3.4 (Colab), A5.4 (rig/ring), B1.5 (corpus), B10.3 (encodeur), R4.4 (vérité humaine) ; J4 = décision humaine ; N5 gelé.
+
+ÉCRIRE/COMMITTER : cinq pièces (chiffre, mesure, dispositif, contrôle négatif, ce qui rendrait faux) → fiche + JSON dans reports/, récit journal/ (journal_auto.py), une ligne dans en-cours + prochaine action, ligne de roadmap ; commit au titre en MAJUSCULES portant chiffre et verdict, corps = dispositif + contrôles ; `git add` explicite (jamais -A/commit -a) ; revue de doc + portes avant clôture.
+
+SENS : A6.2 = sous-item 2 de A6 (résidence/flux) ; B13 = moteur de pensée (183 tâches internes, distinct des 94 portes du dépôt) ; J4 = or de rôles (2e annotateur 0,71, adjudication) ; palier 1 = natif 100–150 M, 3–6 Go, jugé au banc (50 octets cohérents, répétition ≤ 3) ; liste-h = tenseur en listes d'adresses (hubs + queue Huffman, valeurs quantifiées), spéc. docs/implantation/format-liste-h.md ; DSH = DeepSeek Harness, l'agent, plein tarif.
+
+CONTRADICTIONS VISIBLES :
+1. en-cours : « sessions / mandats | 240 / 15 | python3 tools/audit_sessions.py » vs sortie réelle : « 261 dossier(s) · 245 archive(s) · 16 mandat(s) » ; revue_documentation annonce pourtant « compteurs » OK.
+2. references-non-regression : « porte-sessions n'est pas tolérée » ; en-cours : « 91/3 — ... sessions rouge de circonstance (heartbeat rafraîchi, rejouée verte après la passe) » ; or sessions.py affiche « ⚠ mandat périmé (940 min) : 1fb7c4cb... — heartbeat à rafraîchir ».
+3. roadmap, file : « non bloqué, à faire : N (le palier 1, la porte propre) » vs natif-plan.md : « la donnée (3–6 Go propres) | le palier 1 bloqué ».
+4. contexte.md recopie « AGENTS 1 200, en-cours 2 000, tâche 1 200 » puis « Ne pas recopier les budgets ici ».
+5. en-cours renvoie à « work/portes-1125-05h00/registre.txt », absent du clone public (`work/` inexistant) : la passe 91/3 est invérifiable.
+6. Mineur : continuité dit « onze champs », en-cours en porte douze (champ « Fait » en plus).
+
+NOTE : 7/10 prêt à agir sans supervision — routage et règles clairs, mais compteurs faux, heartbeat périmé et registre absent empêchent de vérifier l'état.
+SEUL POINT RESTANT : réconcilier en-cours avec l'outillage (compteurs, heartbeat, registre) avant d'ouvrir un cycle.
+
+### 👤 Utilisateur
+
+Background subagent 97c79989-7c08-4a4f-94c3-58afd1fa4677 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Terminé : rapport rendu, aucun fichier modifié
+
+Parcours fait en lecture seule (`git status` propre) ; les trois outils sortent 0.
+
+**Chargement.** `AGENTS.md` + `en-cours.md` + **un** document de tâche (T0 ≤ 4 000 ; réel 3 976). La roadmap § identifiants est un extra T1 ; `continuite.md` y ajoute `REPRISE.md` (2 000 mots), au-delà du plafond.
+
+**Qui écrit `en-cours`** : le principal seul, une session à la fois, après `sessions.py --status` ; sous-agents = diff ; hook anti-fait-sans-ligne.
+
+**Non bloquées** : A6.2 (flux), N (palier 1, porte propre 0,29), N4, A8.3b (lot), S (référents, rétro-traduction), L (pragmatique/r353). Bloquées : A3.4, A5.4 rig/ring, B1.5, B10.3, R4.4 ; J4 = humain ; N5 gelé.
+
+**Résultat/commit** : cinq pièces (chiffre, mesure, dispositif, contrôle négatif, fragilités) → fiche + JSON `reports/`, récit `journal/`, ligne `en-cours` + prochaine action, ligne roadmap ; commit-titre en MAJUSCULES avec chiffre + verdict, corps = dispositif + contrôles ; `git add` explicite ; revue doc + portes.
+
+**Sigles** : A6.2 = sous-item 2 de A6 (résidence/flux) ; B13 = moteur de pensée (183 tâches internes, pas les 94 portes) ; J4 = or de rôles (2e annotateur 0,71, adjudication) ; palier 1 = natif 100–150 M, 3–6 Go, jugé au banc (50 octets, répétition ≤ 3) ; liste-h = tenseur en listes d'adresses (hubs + Huffman, valeurs quantifiées) ; DSH = DeepSeek Harness, l'agent.
+
+**Contradictions**
+1. `en-cours` « sessions/mandats **240/15** » vs audit « **261** dossiers, **16** mandats » ; la revue dit pourtant « compteurs » OK.
+2. `references` : « porte-sessions n'est pas tolérée » ; `en-cours` : « 91/3 … sessions rouge de circonstance … rejouée verte » ; or sessions.py : « ⚠ mandat périmé (940 min) ».
+3. roadmap, file : « non bloqué : N (le palier 1) » vs `natif-plan.md` : « la donnée (3–6 Go propres) | le palier 1 bloqué ».
+4. `contexte.md` recopie « AGENTS 1 200, en-cours 2 000, tâche 1 200 » puis « Ne pas recopier les budgets ici ».
+5. `en-cours` renvoie à `work/portes-1125-05h00/registre.txt`, absent du clone (`work/` inexistant) : passe invérifiable.
+6. Mineur : « onze champs » annoncés, douze dans `en-cours` (« Fait » en plus).
+
+**Note : 7/10.** Routage et règles clairs, mais compteurs faux, heartbeat périmé et registre absent empêchent de vérifier l'état seul.
+**Point restant :** réconcilier `en-cours` avec l'outillage (compteurs, heartbeat, registre) avant d'ouvrir un cycle.
+
+### 👤 Utilisateur
+
+Agent 74947af5-ce2e-400f-9db0-8f14e210946f sent a message: 
+Parcours réel effectué dans /tmp/drave-clone-check2 (lecture seule, arbre resté propre, commit 1628118ff).
+
+Où en est le projet (25/11, nuit close) : moteur mature (A1–A8, quelques lignes bloquées), produit exploitable (POS 86,25 %, F1 79,02 %, attachement 99,58 % avec tools/structures), natif en cours (N2), 94 portes, 91 vertes (2 rouges tolérées, sessions de circonstance). Sur ce clone : revue_documentation.py, porte-tableaux.sh (2028 fichiers, 5372 liens), verifie_backlog.py, analyser et evaluer sortent 0.
+
+Première tâche non bloquée : A6.2 — le flux (P0, partiel, non réclamée, fiche A6.2-moe-local.md, « Bloqué par : aucun »). verifie_backlog.py : « frontière (3) : A6.2, N2, N4 » ; la roadmap la met en tête.
+
+Contribuer : bash tools/installe_hooks.sh (pre-commit versionné : un fait sans ligne d'état est refusé, journal archivé), lire AGENTS.md + en-cours + un doc de tâche, vérifier avec revue_documentation.py, porte-tableaux.sh, taille_documents.py, verifie_en_cours.py, puis git add explicite fichier par fichier ; en-cours ≤ 2 000 mots, roadmap à jour.
+
+Sans sous-module : les 5 commandes passent (code 0), mais le produit se dégrade (rôle=objet au lieu de rôle=agent ; F1 81,88 %/attachement 88,70 % au lieu de 79,02 %/99,58 %). Surtout, porte-produit.sh échoue : 6 contrôles rouges sur 18 (tests rôle=agent, alternative, exemples de doc).
+
+Contradictions :
+1. N2 : roadmap « clos : N2 (la fenêtre) » vs backlog/index.md « N2 … en cours » et frontière N2.
+2. README : « porte-produit.sh (10 contrôles, ~2 min) » ; le script en exécute 18, prend ~4-5 min et sort rouge ici.
+3. README : « toutes les portes (~1 h) » vs REPRISE.md « la passe dure des heures (≈5 h) ».
+4. demarrage.md §1 : commande git clone --recurse-submodules puis « Le clone ne télécharge pas les sous-modules » ; et « leurs URLs sont locales » alors que .gitmodules donne docwatch en https GitHub.
+5. en-cours.md « Mis à jour : 2026-11-25, 13 h 15 » vs dernier commit 22 h 32 ; « le clone public ne porte pas les docs du 25/11 » contredit le commit de tête « UN CLONE PUBLIC PASSE LA REVUE ».
+6. README « attachement 238/239 (couverture 99,58 %) » vs exécution sans structures « exact 88.70 % · couverture 93.72 % » (écart expliqué seulement au §3 du quickstart).
+
+Note : 7/10. Point restant : documenter le mode sans sous-module de porte-produit.sh (6 rouges attendues, 18 contrôles, ~4 min) — sinon le premier contributeur croit le dépôt cassé.
+
+### 👤 Utilisateur
+
+Background subagent 74947af5-ce2e-400f-9db0-8f14e210946f finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Rapport final du parcours dans le clone
+
+**Où en est le projet (25/11, nuit close)** : moteur mature (A1–A8, quelques lignes bloquées), produit exploitable (POS 86,25 %, F1 79,02 %, attachement 99,58 % avec `tools/structures`), natif en cours (N2), 94 portes, 91 vertes (2 rouges tolérées, `sessions` de circonstance). Sur ce clone : `revue_documentation.py`, `porte-tableaux.sh` (2028 fichiers, 5372 liens), `verifie_backlog.py`, `analyser` et `evaluer` sortent 0.
+
+**Première tâche non bloquée** : **A6.2 — le flux** (P0, partiel, non réclamée, fiche `A6.2-moe-local.md`, « Bloqué par : aucun »). `verifie_backlog.py` : « frontière (3) : A6.2, N2, N4 » ; la roadmap la met en tête.
+
+**Contribuer** : `bash tools/installe_hooks.sh` (pre-commit versionné : un fait sans ligne d'état est refusé, journal archivé), lire `AGENTS.md` + `en-cours` + un doc de tâche, vérifier avec `revue_documentation.py`, `porte-tableaux.sh`, `taille_documents.py`, `verifie_en_cours.py`, puis `git add` explicite fichier par fichier ; `en-cours` ≤ 2 000 mots, roadmap à jour.
+
+**Sans sous-module** : les 5 commandes passent (code 0), mais le produit se dégrade (`rôle=objet` au lieu de `rôle=agent` ; F1 81,88 %/attachement 88,70 % au lieu de 79,02 %/99,58 %). Surtout, `porte-produit.sh` échoue : **6 contrôles rouges sur 18** (tests `rôle=agent`, `alternative`, exemples de doc).
+
+**Contradictions** :
+1. N2 : roadmap « **clos** : N2 (la fenêtre) » vs `backlog/index.md` « N2 … en cours » et frontière N2.
+2. README : « porte-produit.sh (10 contrôles, ~2 min) » ; le script en exécute **18**, prend ~4-5 min et sort rouge ici.
+3. README : « toutes les portes (~1 h) » vs `REPRISE.md` « la passe dure des heures (≈5 h) ».
+4. `demarrage.md` §1 : commande `git clone --recurse-submodules` puis « Le clone ne télécharge **pas** les sous-modules » ; et « leurs URLs sont locales » alors que `.gitmodules` donne docwatch en https GitHub.
+5. `en-cours.md` « Mis à jour : 2026-11-25, 13 h 15 » vs dernier commit 22 h 32 ; « le clone public ne porte pas les docs du 25/11 » contredit le commit de tête « UN CLONE PUBLIC PASSE LA REVUE ».
+6. README « attachement 238/239 (couverture 99,58 %) » vs exécution sans structures « exact 88.70 % · couverture 93.72 % » (écart expliqué seulement au §3 du quickstart).
+
+**Note : 7/10.** Point restant : documenter le mode sans sous-module de `porte-produit.sh` (6 rouges attendues, 18 contrôles, ~4 min) — sinon le premier contributeur croit le dépôt cassé.
+
+### 🤖 Assistant
+
+⏵ Les tests du clone ont trouvé 6 contradictions réelles ; je les corrige (N2, porte-produit, compteurs, registre, budget, heartbeat)
+
+- **bash** `{"command": "grep -n \"clos\\|N2\" docs/pilotage/roadmap.md | grep -i \"clos\" | head; echo \"=== README porte-produit/portes ===\"; grep -n \"porte-produit\\|toutes les portes\\|~1 h\\|183/183\" README.md | head; echo \"=== en-cours sessions/passe ===\"; sed -n '3p;66,74p' docs/pilotage/en-cours.md … [371 caractères tronqués]`
+
+  ```
+37:| **frontière (graphe)** | les **items disponibles** du [graphe de dépendances](backlog/dependances.md) (la première ligne non close) ; à ne pas confondre avec la frontière d'un compromis (fidélité / contenu) |
+50:| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** (Colab) ; **A5.4** : étude faite, M0/M1 hors rig, P1 tranché ; **A2.6 clos** ; **A6.2** : 17,3 Go lus = le **chargement**, pas les experts — il manque le **flux** ([A6.2](../../reports/rapport-a6.2-residence.md)) ; **coalescence, map-fold, impulsions** mesurés ([fiche](../../reports/rapport-consolidation-efferente.md)) ; **SpikeGPT-216M** (PPL 201), **Nord** 1,088B (458), **lot GPU** tête 2–3× la série et 14× le CPU ([fiche](../../reports/rapport-gpu-lot.md)) ; **listes** : le signe suit le **pas** (bascule ~5,5e-4), le format vit par le **bus** (÷2,67) et le **code d'adresses** (−38 %) ([fiche](../../reports/rapport-campagne-w2048.md)) | **A6.2** : le **flux** (joint réel du graphe) ; **A5.4** : M0/M1 puis rig+ring ; le lot ≥ 2 assumé |
+51:| **B — l'intelligence** | langue, pensée, jeux, maîtres, [banc externe](../theorie/glossaire/entrees/banc-externe.md), sémantique, mo
+… [5123 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n \"clos\" docs/pilotage/roadmap.md | tail -5; sed -n '360,368p' docs/pilotage/roadmap.md", "description": "Find N2 in closed list"}`
+
+  ```
+269:| **R1.3** | **tokenisation** : octets ou BPE ; la décision est **mesurée**, pas doctrinale | ✅ **décidée : octets** (R13 close) | à octets égaux, français 2 graines BPE512 **+0,39 %** (bruit), BPE1024 **+4,09 %** ; anglais **+4,22 / +6,59 %** ; réouverture conditionnée à un modèle 50–100 M ou à un contexte égal |
+281:| **R2.1** | **mémoire de travail / gist** : état de résumé par section, table d'entités et de faits, tampon en entrée | ⏳ | réponse dont l'indice est en section 2 après lecture de la section 5, **avec citation** ; closed-book échoue |
+338:> structure alignée (coût de qualité à mesurer), **chercher** dans un modèle entraîné (mesuré : nul, clos).
+361:- **clos** : N2 (la fenêtre), B2.6 (le plan multi-tâches), B3 (le plan résiste), B4 (les opérateurs), B5/B6
+380:- **R2** : un **gist** explicite bat-il le **closed-book** sur une question dont l'indice est loin ?
+  R4.4 (vérité humaine des scans) ;
+- **clos** : N2 (la fenêtre), B2.6 (le plan multi-tâches), B3 (le plan résiste), B4 (les opérateurs), B5/B6
+  (les jeux), B7/B8 (langues et maîtres), C3.2 (familles), N0.3b (parité DRVM ↔ GGUF), B12.10 (négatif).
+
+## Ce qui est bloqué, et par quoi
+
+| ligne | bloqué par | ce 
+… [166 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction des 6 contradictions du clone : N2, porte-produit, compteurs, registre, heartbeat, budgets, URLs
+
+- **bash** `{"command": "date +\"%H h %M\"; echo \"=== README excerpt ===\"; sed -n '28,40p' README.md; sed -n '279,284p' README.md", "description": "Get time and README excerpts"}`
+
+  ```
+22 h 45
+=== README excerpt ===
+Sortie : une **annotation** — langue, classes de mots, syntagmes avec rôle et **cible
+d'attachement**, acte de parole — avec ses spans et sa confiance, de façon **déterministe**. Le
+**format est versionné** (`schema: "drave.annotation"`, `version: 2`, schéma publié dans
+[`tools/schemas/`](tools/schemas/), un refus est une réponse JSON avec le code 3). La notice
+complète est [`docs/produit/README.md`](docs/produit/README.md), les exemples vérifiés
+[`docs/produit/exemples.md`](docs/produit/exemples.md), et la porte produit
+`bash tools/porte-produit.sh` (10 contrôles, ~2 min).
+
+**Mesuré au 20/11** : POS **86,25 %** en français (**95,75 %** avec l'option `--tagger`),
+syntagmes F1 **0,7902**, attachement **238/239** (couverture **99,58 %**), 183/183 portes B13.
+Sur les **452 phrases réelles** (hors synthétique) : POS 88,91 %, F1 79,06 %, attachement
+99,46 %. Les limites sont dites : **1 span inatteignable** (`g017`), la génération du modèle
+natif ne produit que des collages, et la traduction n'est pas là.
+| les **règles de travail** du dépôt | [`AGENTS.md`](AGENTS.md) |
+
+**Sous-module.** `tools/docwatch/` est un dépôt Git indépendant, épinglé comme sous-mo
+… [126 caractères tronqués]
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\n# README\np=Path('README.md'); t=p.read_text()\nsubs=[\n(\"`bash tools/porte-produit.sh` (10 contrôles, ~2 min).\",\"`bash tools/porte-produit.sh` (18 contrôles, ~4 min).\"),\n(\"**Mesuré au 20/11** : POS\",\"**Mesuré au 20/11 (dépôt de dével … [4891 caractères tronqués]`
+
+  ```
+ok
+     · 71 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  en-cours · 1608 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit des corrections issues des tests du clone, puis re-clone et re-contrôle
+
+- **bash** `{"command": "git status --short | grep -E \"^ M|^\\?\\?\" | grep -v drave-core | head -10; git add README.md docs/pilotage/en-cours.md docs/pilotage/references-non-regression.md docs/methode/contexte.md docs/produit/demarrage.md docs/pilotage/roadmap.md && git commit -m \"DOCS — CLONE NEUF SANS SOUS … [228 caractères tronqués]`
