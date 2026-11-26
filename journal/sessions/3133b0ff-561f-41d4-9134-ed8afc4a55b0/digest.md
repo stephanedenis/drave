@@ -8263,3 +8263,90 @@ T0 max : 3987 mots (budget 4 000)
 ⏵ Commit de l'harmonisation « douze champs » (onze + Fait)
 
 - **bash** `{"command": "python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/verifie_en_cours.py 2>&1 | tail -2; git add docs/methode/continuite.md docs/pilotage/README.md docs/pilotage/plan-travail.md && git commit -m \"DOCS — CHAMPS DE SESSION : DOUZE (ONZE + FAIT) DANS CONTINUITE, PILOTAGE ET  … [105 caractères tronqués]`
+
+  ```
+revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  en-cours · 1596 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ index : aucun fait stagé sans état
+[s/v7 efca0a383] DOCS — CHAMPS DE SESSION : DOUZE (ONZE + FAIT) DANS CONTINUITE, PILOTAGE ET PLAN-TRAVAIL
+ 19 files changed, 641 insertions(+), 48 deletions(-)
+  ```
+
+### 👤 Utilisateur
+
+Agent 3b84c6f5-5ac2-4bc4-864a-0da6d0da6237 sent a message: 
+Validation finale du clone /tmp/drave-clone-final (HEAD 105cd4205, lecture seule). Résultat en 6 points :
+
+1. **N2 — corrigé.** `docs/pilotage/roadmap.md` : « **clos** : B2.6… N0.3b (parité DRVM ↔ GGUF), B12.10 » — N2 n'y figure plus ; `backlog/index.md` le dit « en cours » et `backlog/dependances.md` le met à la frontière.
+2. **porte-produit — corrigé.** `README.md` : « (18 contrôles, ~4 min) » ; le script compte bien 18 contrôles. `docs/produit/demarrage.md` : « **Sans le sous-module S**… **6 contrôles rouges attendues sur 18** (rôle=agent, alternative, exemples) ».
+3. **Durées — corrigé.** README : « toutes les portes (~5 h) » ; `REPRISE.md` : « la passe dure **des heures** (≈5 h) ».
+4. **Clone — partiel.** La commande est bien `git clone https://github.com/stephanedenis/drave.git`, sans `--recurse-submodules`. La note dit « l'URL de `tools/structures` est **locale** », mais conclut « Un clone public distant ne peut pas les récupérer » et ne donne pas l'URL publique de docwatch (pourtant `https://github.com/stephanedenis/docwatch.git` dans `.gitmodules`).
+5. **État — corrigé.** `en-cours.md` : « 2026-11-25, 22 h 45 HNE » (commit à 22 h 46) ; « sessions / mandats | **voir l'outil** » ; registre « local, non versionné ; un clone public ne le porte pas » ; « clone public **distant** » vs « clone **local** ». L'avance de `origin/s/v7` est une décision humaine, hors défaut documentaire.
+6. **Mesures — corrigé.** `README.md` : « **Mesuré au 20/11 (dépôt de développement)** : POS 86,25 %… F1 0,7902, attachement 238/239 ».
+
+**Note : 9/10 « prêt à contribuer ».** Point restant unique : dans le quickstart §1, préciser que seul `tools/structures` est local/inaccessible et que `tools/docwatch` est public (URL https), donc récupérable par un clone distant — la phrase « ne peut pas les récupérer » est fausse pour docwatch.
+
+### 👤 Utilisateur
+
+Background subagent 3b84c6f5-5ac2-4bc4-864a-0da6d0da6237 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Résultat final de la validation
+
+**1. N2 — corrigé.** `docs/pilotage/roadmap.md` : « **clos** : B2.6… N0.3b (parité DRVM ↔ GGUF) » — N2 n'y figure plus ; `backlog/index.md` le dit « en cours » et `backlog/dependances.md` le place à la frontière.
+
+**2. `porte-produit.sh` — corrigé.** `README.md` : « (18 contrôles, ~4 min) » ; le script compte bien 18 contrôles. `docs/produit/demarrage.md` : « **Sans le sous-module S**… **6 contrôles rouges attendues sur 18** (rôle=agent, alternative, exemples) ».
+
+**3. Durées — corrigé.** `README.md` : « toutes les portes (~5 h) » ; `REPRISE.md` : « la passe dure **des heures** (≈5 h) ».
+
+**4. Clone — partiel.** La commande est `git clone https://github.com/stephanedenis/drave.git`, sans `--recurse-submodules` (l. 17). La note dit « l'URL de `tools/structures` est **locale** », mais conclut « Un clone public distant ne peut pas les récupérer » et ne donne pas l'URL publique de docwatch (pourtant `https` dans `.gitmodules`).
+
+**5. État — corrigé.** `en-cours.md` : « 2026-11-25, 22 h 45 HNE » (commit à 22 h 46) ; « sessions / mandats | **voir l'outil** » ; registre « local, non versionné ; un clone public ne le porte pas » ; « clone public **distant** » vs « clone **local** ». L'avance de `origin/s/v7` relève de la décision humaine, pas d'un défaut documentaire.
+
+**6. Mesures — corrigé.** `README.md` : « **Mesuré au 20/11 (dépôt de développement)** : POS 86,25 %… F1 0,7902, attachement 238/239 ».
+
+**Note : 9/10 « prêt à contribuer ».**
+
+**Point restant unique** : dans le quickstart §1, préciser que seul `tools/structures` est local/inaccessible et que `tools/docwatch` est public (URL `https`), donc récupérable par un clone distant. La phrase « Un clone public distant ne peut pas les récupérer » est fausse pour docwatch et laisse un contributeur croire qu'aucun sous-module n'est récupérable.
+
+### 🤖 Assistant
+
+⏵ Dernier point (9/10) : le quickstart doit distinguer `structures` (local) et `docwatch` (public, récupérable)
+
+- **bash** `{"command": "sed -n '18,30p' docs/produit/demarrage.md", "description": "Read current submodule note"}`
+
+  ```
+cd drave
+```
+
+> **Les sous-modules (optionnels).** `tools/structures` (les données de S) et `tools/docwatch`
+> sont des sous-modules. Le clone ci-dessus ne les prend pas : le produit (`analyser`, `evaluer`,
+> `restituer`) fonctionne **sans** eux. Pour les initialiser — si leurs URLs sont accessibles —
+> `git submodule update --init --recursive` ; sur cette machine, l'URL de `tools/structures` est
+> **locale** (`/home/stephane/...`) et Git refuse le transport `file` par défaut :
+> `git -c protocol.file.allow=always submodule update --init --recursive`. Un clone public
+> distant ne peut pas les récupérer : seules les pages de S et docwatch en ont besoin.
+
+```text
+Cloning into 'drave'...
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/produit/demarrage.md'); t=p.read_text()\nold=\"\"\"`git -c protocol.file.allow=always submodule update --init --recursive`. Un clone public\ndistant ne peut pas les récupérer : seules les pages de S et docwatch en ont besoin.\"\" … [792 caractères tronqués]`
+
+  ```
+revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+	modified:   drave-core/src/gpu.rs
+	modified:   drave-core/src/main.rs
+
+no changes added to commit (use "git add" and/or "git commit -a")
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+AssertionError
+  ```
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/produit/demarrage.md'); t=p.read_text()\nold=\"Un clone public\\n> distant ne peut pas les récupérer : seules les pages de S et docwatch en ont besoin.\"\nnew=\"Un clone public\\n> distant ne peut pas récupérer `tools/structures` … [648 caractères tronqués]`

@@ -24,7 +24,9 @@ cd drave
 > `git submodule update --init --recursive` ; sur cette machine, l'URL de `tools/structures` est
 > **locale** (`/home/stephane/...`) et Git refuse le transport `file` par défaut :
 > `git -c protocol.file.allow=always submodule update --init --recursive`. Un clone public
-> distant ne peut pas les récupérer : seules les pages de S et docwatch en ont besoin.
+> distant ne peut pas récupérer `tools/structures` (URL locale) ; `tools/docwatch` est public
+> (`https://github.com/stephanedenis/docwatch.git`) et se récupère par
+> `git submodule update --init tools/docwatch`. Seules les pages de S et docwatch en ont besoin.
 
 ```text
 Cloning into 'drave'...

@@ -7,14 +7,14 @@
 | Identifiant | `3133b0ff-561f-41d4-9134-ed8afc4a55b0` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-25 13:01 |
-| Durée | 9.9 h |
+| Durée | 10.0 h |
 | Tours | 5 |
-| Messages | 380 |
-| Appels d'outils | 408 |
+| Messages | 385 |
+| Appels d'outils | 411 |
 | Fichiers touchés | 2 |
-| Commandes | 347 |
+| Commandes | 350 |
 | Sous-agents | 12 |
-| Commits | 17 |
+| Commits | 19 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -224,7 +224,7 @@ Les deux audits finaux ne trouvent plus de **contradiction documentaire locale**
 
 ### Tour 5 — <goal_round> Objective: "Rendre la documentation de Drave immédiatement utilisable, sans confusion, par un nouveau colla … [978 caractères tronqués]
 
-*42 appels d'outils.* Actions notables :
+*45 appels d'outils.* Actions notables :
 
 - bash — Clone repo locally and verify committed docs
 - bash — Inspect all clone review failures
@@ -240,11 +240,11 @@ Les deux audits finaux ne trouvent plus de **contradiction documentaire locale**
 - bash — Test product commands on fresh clone
 - sous-agent — Test clone neuf humain
 - sous-agent — Test clone neuf agent
-- … et 25 autres
+- … et 28 autres
 
 **Synthèse produite :**
 
-⏵ Commit de l'harmonisation « douze champs » (onze + Fait)
+⏵ Dernier point (9/10) : le quickstart doit distinguer `structures` (local) et `docwatch` (public, récupérable)
 
 ## 3. Travail accompli
 
@@ -312,7 +312,7 @@ Les deux audits finaux ne trouvent plus de **contradiction documentaire locale**
 - **T1** Compare gate list to last pass register
 - **T1** Count actual gate verdicts in register
 - **T1** Look for a register-to-markdown generator
-- … et 307 autres
+- … et 310 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -473,4 +473,6 @@ Les deux audits finaux ne trouvent plus de **contradiction documentaire locale**
 - DOCS — CLONE NEUF SANS SOUS-MODULE : 6 ROUGES DE PORTE-PRODUIT DOCUMENTÉES, N2 RETIRÉ DES CLOS, COMPTEURS ET REGISTRE NON VERSIONNÉS, HEARTBEAT SIGNALÉ, BUDGETS
 - DOCS — MARGE T0 : EN-COURS 1 596 MOTS (T0 3 988 / 4 000), PUBLICATION ET REGISTRE CONCIS" 2>&1 | tail -4; echo "=== tests ===";
 - DOCS — CHAMPS DE SESSION : DOUZE (ONZE + FAIT) DANS CONTINUITE, PILOTAGE ET PLAN-TRAVAIL" 2>&1 | tail -4
+- DOCS — SOUS-MODULES : SEUL tools/structures EST LOCAL ; tools/docwatch EST PUBLIC ET SE RÉCUPÈRE" 2>&1 | tail -4
+- DOCS — SOUS-MODULES : SEUL tools/structures EST LOCAL ; tools/docwatch EST PUBLIC ET SE RÉCUPÈRE" 2>&1 | tail -4
 

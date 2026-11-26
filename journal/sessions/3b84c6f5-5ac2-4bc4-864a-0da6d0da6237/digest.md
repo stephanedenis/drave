@@ -907,3 +907,69 @@ ff9e442dd DOCS — QUICKSTART : LE CLONE PUBLIC PEUT ÊTRE EN RETARD SUR s/v7, D
 … [466 caractères tronqués]
   ```
 
+### 🤖 Assistant
+
+⏵ Vérification finale des deux affirmations du quickstart et du décompte des rouges
+
+- **bash** `{"command": "cd /tmp/drave-clone-final && grep -rn \"recurse-submodules\" docs/produit/demarrage.md README.md REPRISE.md; echo \"exit=$?\"; grep -n \"6 contrôles\\|rouges\" journal/sessions/3133b0ff-561f-41d4-9134-ed8afc4a55b0/digest.md | tail -10", "description": "Confirm no recurse flag and find r … [12 caractères tronqués]`
+
+  ```
+exit=1
+6460:docs/pilotage/semaine-2.md:57:| | après-midi | **La clôture** : revue, rapport de semaine 2, état, roadmap, journal, tag. **Pas de passe complète relancée** : le relevé lit `work/portes/` et cible les portes du diff. **21–22 = réserve** pour les décalages. | pilote | rapport semaine 2 + JSON ; portes lues par `awk '$2 != 0'` ; rouges tolérées nommées ; tag `semaine-2-2026-11-20` posé sur le dernier commit de code vert. | toutes |
+6581:- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+6695:5. Passe 91/3 — CORRIGÉ. en-cours l.3 « passe 94 portes, 91/3 » ; l.73 « `sessions` rouge de circonstance (heartbeat rafraîchi, rejouée verte après la passe) ». `references-non-regression.md` l.7 : « 94 portes, 91 vertes, 3 rouges — `indice` … `melange` structurelles ; `sessions` … rejouée verte après la passe ». Aucun « 91/2 ». Registre `work/portes-1125-05h00/registre.txt` : 94 lignes, 91 à 0, 3 non nulles (`indice`, `melange`, `sessions`).
+6733:**5. Passe 91/3 — CORRIGÉ.** en-cours l.3 « passe 94 portes, **91/3** » ; l.73 : `sessions` « **rouge de circonstance** (heartbeat rafraîchi, **rejouée verte après la passe**) »
+… [2115 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /tmp/drave-clone-final && sed -n '1,30p' docs/produit/demarrage.md | cat -n | sed -n '14,29p'", "description": "Numbered view of quickstart clone note"}`
+
+  ```
+14	## 1. Cloner
+    15	
+    16	```bash
+    17	git clone https://github.com/stephanedenis/drave.git
+    18	cd drave
+    19	```
+    20	
+    21	> **Les sous-modules (optionnels).** `tools/structures` (les données de S) et `tools/docwatch`
+    22	> sont des sous-modules. Le clone ci-dessus ne les prend pas : le produit (`analyser`, `evaluer`,
+    23	> `restituer`) fonctionne **sans** eux. Pour les initialiser — si leurs URLs sont accessibles —
+    24	> `git submodule update --init --recursive` ; sur cette machine, l'URL de `tools/structures` est
+    25	> **locale** (`/home/stephane/...`) et Git refuse le transport `file` par défaut :
+    26	> `git -c protocol.file.allow=always submodule update --init --recursive`. Un clone public
+    27	> distant ne peut pas les récupérer : seules les pages de S et docwatch en ont besoin.
+    28	
+    29	```text
+  ```
+
+### 🤖 Assistant
+
+⏵ Envoi du résultat au parent puis réponse finale
+
+- **send_message** `{"agent_id": "3133b0ff-561f-41d4-9134-ed8afc4a55b0", "message": "Validation finale du clone /tmp/drave-clone-final (HEAD 105cd4205, lecture seule). Résultat en 6 points :\n\n1. **N2 — corrigé.** `docs/pilotage/roadmap.md` : « **clos** : B2.6… N0.3b (parité DRVM ↔ GGUF), B12.10 » — N2 n'y figure plus … [1619 caractères tronqués]`
+
+  ```
+message delivered to agent 3133b0ff-561f-41d4-9134-ed8afc4a55b0
+  ```
+
+### 🤖 Assistant
+
+⏵ Résultat final de la validation
+
+**1. N2 — corrigé.** `docs/pilotage/roadmap.md` : « **clos** : B2.6… N0.3b (parité DRVM ↔ GGUF) » — N2 n'y figure plus ; `backlog/index.md` le dit « en cours » et `backlog/dependances.md` le place à la frontière.
+
+**2. `porte-produit.sh` — corrigé.** `README.md` : « (18 contrôles, ~4 min) » ; le script compte bien 18 contrôles. `docs/produit/demarrage.md` : « **Sans le sous-module S**… **6 contrôles rouges attendues sur 18** (rôle=agent, alternative, exemples) ».
+
+**3. Durées — corrigé.** `README.md` : « toutes les portes (~5 h) » ; `REPRISE.md` : « la passe dure **des heures** (≈5 h) ».
+
+**4. Clone — partiel.** La commande est `git clone https://github.com/stephanedenis/drave.git`, sans `--recurse-submodules` (l. 17). La note dit « l'URL de `tools/structures` est **locale** », mais conclut « Un clone public distant ne peut pas les récupérer » et ne donne pas l'URL publique de docwatch (pourtant `https` dans `.gitmodules`).
+
+**5. État — corrigé.** `en-cours.md` : « 2026-11-25, 22 h 45 HNE » (commit à 22 h 46) ; « sessions / mandats | **voir l'outil** » ; registre « local, non versionné ; un clone public ne le porte pas » ; « clone public **distant** » vs « clone **local** ». L'avance de `origin/s/v7` relève de la décision humaine, pas d'un défaut documentaire.
+
+**6. Mesures — corrigé.** `README.md` : « **Mesuré au 20/11 (dépôt de développement)** : POS 86,25 %… F1 0,7902, attachement 238/239 ».
+
+**Note : 9/10 « prêt à contribuer ».**
+
+**Point restant unique** : dans le quickstart §1, préciser que seul `tools/structures` est local/inaccessible et que `tools/docwatch` est public (URL `https`), donc récupérable par un clone distant. La phrase « Un clone public distant ne peut pas les récupérer » est fausse pour docwatch et laisse un contributeur croire qu'aucun sous-module n'est récupérable.
+
