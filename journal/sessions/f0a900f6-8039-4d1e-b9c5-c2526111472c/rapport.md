@@ -7,12 +7,12 @@
 | Identifiant | `f0a900f6-8039-4d1e-b9c5-c2526111472c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-24 20:10 |
-| Durée | 25.8 h |
+| Durée | 26.6 h |
 | Tours | 12 |
-| Messages | 337 |
-| Appels d'outils | 367 |
+| Messages | 339 |
+| Appels d'outils | 368 |
 | Fichiers touchés | 22 |
-| Commandes | 254 |
+| Commandes | 255 |
 | Sous-agents | 0 |
 | Commits | 14 |
 | Compactages de contexte | 1 |
@@ -573,14 +573,15 @@ Une seule tête (Qwen 0,5B), les têtes spike non exécutées, une machine (RTX 
 
 ### Tour 12 — continue
 
-*2 appels d'outils.* Actions notables :
+*3 appels d'outils.* Actions notables :
 
 - bash — Fix dp4a PTX type, rebuild and benchmark
 - bash — Inspect PTX dp4a line and validate with ptxas
+- bash — Test dp4a type variants with ptxas
 
 **Synthèse produite :**
 
-⏵ `dp4a` toujours invalide : validation ptxas et inspection du PTX généré
+⏵ `dp4a` : test des variantes de type au ptxas pour trouver la syntaxe acceptée
 
 ## 3. Travail accompli
 
@@ -653,7 +654,7 @@ Une seule tête (Qwen 0,5B), les têtes spike non exécutées, une machine (RTX 
 - **T1** Check trace value range and activation levels
 - **T1** Read activation levels function
 - **T1** Trace PPL activation level defaults
-- … et 214 autres
+- … et 215 autres
 
 ## 4. Mesures et résultats marquants
 

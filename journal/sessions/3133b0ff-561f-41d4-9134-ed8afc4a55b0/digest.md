@@ -8089,3 +8089,98 @@ ok
 ⏵ Commit des corrections issues des tests du clone, puis re-clone et re-contrôle
 
 - **bash** `{"command": "git status --short | grep -E \"^ M|^\\?\\?\" | grep -v drave-core | head -10; git add README.md docs/pilotage/en-cours.md docs/pilotage/references-non-regression.md docs/methode/contexte.md docs/produit/demarrage.md docs/pilotage/roadmap.md && git commit -m \"DOCS — CLONE NEUF SANS SOUS … [228 caractères tronqués]`
+
+  ```
+M README.md
+ M docs/methode/contexte.md
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/references-non-regression.md
+ M docs/pilotage/roadmap.md
+ M docs/produit/demarrage.md
+  ✅ index : aucun fait stagé sans état
+[s/v7 105cd4205] DOCS — CLONE NEUF SANS SOUS-MODULE : 6 ROUGES DE PORTE-PRODUIT DOCUMENTÉES, N2 RETIRÉ DES CLOS, COMPTEURS ET REGISTRE NON VERSIONNÉS, HEARTBEAT SIGNALÉ, BUDGETS SANS RECOPIE
+ 15 files changed, 492 insertions(+), 39 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ Re-clone du HEAD et passe complète des vérificateurs sur le clone
+
+- **bash** `{"command": "rm -rf /tmp/drave-clone-final && git clone --no-hardlinks . /tmp/drave-clone-final >/dev/null 2>&1 && cd /tmp/drave-clone-final && echo \"HEAD $(git log -1 --format='%h')\" && echo \"=== revue ===\" && python3 tools/revue_documentation.py 2>&1 | tail -2 && echo \"=== liens ===\" && bash … [607 caractères tronqués]`
+
+  ```
+HEAD 105cd4205
+=== revue ===
+  revue de documentation · 859 fiche(s) · 1242 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+=== liens ===
+  ✅ 5372 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 48 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-11-25)
+=== taille ===
+
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+=== schemas ===
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+=== en-cours ===
+  en-cours · 1608 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+=== backlog ===
+
+✅ le graphe est cohérent : aucune arête morte, aucun cycle, aucune priorité inversée.
+=== journal ===
+  journal · 57 jour(s) · 263 session(s) · 3235 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+=== produit ===
+COUVERTURE  (confiance max par niveau)  graphème=0.99 · mot=0.98 · pos=0.95 · syntagme=0.35 ·
+            phrase=0.85 · discours=0.50 · pragmatique=0.45 · doc
+… [10 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Deux tests finaux sur le clone `105cd4205` : les 6 points du rapport humain, les 6 points du rapport agent
+
+- **subagent** `{"description": "Validation finale clone humain", "prompt": "Tu es un DÉVELOPPEUR qui rejoint Drave. Tu travailles UNIQUEMENT dans le clone `/tmp/drave-clone-final` (HEAD `105cd4205`), lecture seule, 4 à 5 minutes, ne modifie rien. C'est la validation finale : le clone local représente l'état du dép … [1316 caractères tronqués]`
+- **subagent** `{"description": "Validation finale clone agent", "prompt": "Tu es un NOUVEL AGENT IA qui démarre sur Drave. Tu travailles UNIQUEMENT dans le clone `/tmp/drave-clone-final` (HEAD `105cd4205`), lecture seule, 4 à 5 minutes, ne modifie rien. C'est la validation finale : le clone local représente l'état … [1346 caractères tronqués]`
+
+  ```
+started subagent 3b84c6f5-5ac2-4bc4-864a-0da6d0da6237
+  ```
+
+
+  ```
+started subagent cf9a1afa-2ad9-4e33-b9da-c5d8f64260ac
+  ```
+
+### 🤖 Assistant
+
+⏵ Point sur les deux validations finales du clone
+
+- **bash** `{"command": "git status --short | grep -v drave-core | head -5; git status -sb | head -1; python3 tools/taille_documents.py 2>&1 | grep -E \"T0 max|README.md|en-cours|violation\"", "description": "Check clean tree and budgets"}`
+
+  ```
+## s/v7...origin/s/v7 [ahead 141]
+    3498    334   T1   3500  README.md
+    2799    239   T1   2800  reports/README.md
+  T0 max : 4000 mots (budget 4 000)
+  ```
+
+### 🤖 Assistant
+
+⏵ Marge de budget T0 : je raccourcis `en-cours` de 11 mots (4000/4000 est trop juste)
+
+- **bash** `{"command": "python3 - <<'EOF'\nfrom pathlib import Path\np=Path('docs/pilotage/en-cours.md'); t=p.read_text()\nsubs=[\n(\"**Publication** : `s/v7` est **en avance** sur `origin/s/v7` ; le clone public **distant** ne porte pas les docs du 25/11, alors qu'un clone **local** du dépôt passe la revue —  … [1005 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1596 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  T0 max : 3988 mots (budget 4 000)
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit de la marge T0, puis point sur les validations
+
+- **bash** `{"command": "git add docs/pilotage/en-cours.md && git commit -m \"DOCS — MARGE T0 : EN-COURS 1 596 MOTS (T0 3 988 / 4 000), PUBLICATION ET REGISTRE CONCIS\" 2>&1 | tail -4; echo \"=== tests ===\"; ", "description": "Commit T0 margin", "timeoutMs": 180000}`

@@ -7,14 +7,14 @@
 | Identifiant | `3133b0ff-561f-41d4-9134-ed8afc4a55b0` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-25 13:01 |
-| Durée | 9.7 h |
+| Durée | 9.8 h |
 | Tours | 5 |
-| Messages | 369 |
-| Appels d'outils | 398 |
+| Messages | 374 |
+| Appels d'outils | 404 |
 | Fichiers touchés | 2 |
-| Commandes | 339 |
-| Sous-agents | 10 |
-| Commits | 15 |
+| Commandes | 343 |
+| Sous-agents | 12 |
+| Commits | 16 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -224,7 +224,7 @@ Les deux audits finaux ne trouvent plus de **contradiction documentaire locale**
 
 ### Tour 5 — <goal_round> Objective: "Rendre la documentation de Drave immédiatement utilisable, sans confusion, par un nouveau colla … [978 caractères tronqués]
 
-*32 appels d'outils.* Actions notables :
+*38 appels d'outils.* Actions notables :
 
 - bash — Clone repo locally and verify committed docs
 - bash — Inspect all clone review failures
@@ -240,11 +240,11 @@ Les deux audits finaux ne trouvent plus de **contradiction documentaire locale**
 - bash — Test product commands on fresh clone
 - sous-agent — Test clone neuf humain
 - sous-agent — Test clone neuf agent
-- … et 15 autres
+- … et 21 autres
 
 **Synthèse produite :**
 
-⏵ Commit des corrections issues des tests du clone, puis re-clone et re-contrôle
+⏵ Commit de la marge T0, puis point sur les validations
 
 ## 3. Travail accompli
 
@@ -267,6 +267,8 @@ Les deux audits finaux ne trouvent plus de **contradiction documentaire locale**
 - tour 4 — Re-test agent final
 - tour 5 — Test clone neuf humain
 - tour 5 — Test clone neuf agent
+- tour 5 — Validation finale clone humain
+- tour 5 — Validation finale clone agent
 
 ### Commandes exécutées (échantillon)
 
@@ -310,7 +312,7 @@ Les deux audits finaux ne trouvent plus de **contradiction documentaire locale**
 - **T1** Compare gate list to last pass register
 - **T1** Count actual gate verdicts in register
 - **T1** Look for a register-to-markdown generator
-- … et 299 autres
+- … et 303 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -469,4 +471,5 @@ Les deux audits finaux ne trouvent plus de **contradiction documentaire locale**
 - DOCS — QUICKSTART : LE CLONE PUBLIC PEUT ÊTRE EN RETARD SUR s/v7, DEMANDER LA BRANCHE DE DÉVELOPPEMENT" 2>&1 | tail -4
 - DOCS — QUICKSTART : CLONE PUBLIC SANS SOUS-MODULES (ILS SONT OPTIONNELS ET LEURS URLS SONT LOCALES) ; LA CONTRIBUTION UTILISE LE MÊME CLONE" 2>&1 | tail -4
 - DOCS — CLONE NEUF SANS SOUS-MODULE : 6 ROUGES DE PORTE-PRODUIT DOCUMENTÉES, N2 RETIRÉ DES CLOS, COMPTEURS ET REGISTRE NON VERSIONNÉS, HEARTBEAT SIGNALÉ, BUDGETS
+- DOCS — MARGE T0 : EN-COURS 1 596 MOTS (T0 3 988 / 4 000), PUBLICATION ET REGISTRE CONCIS" 2>&1 | tail -4; echo "=== tests ===";
 
