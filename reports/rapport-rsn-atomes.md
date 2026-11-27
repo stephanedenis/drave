@@ -53,7 +53,7 @@ rôles ; il ne couvre pas les degrés ni la langue.
 ## 3. Les mesures
 
 | article | jetons | atomes | produit (chiffres) | hash | sac = | ordre ≠ | annotation = | inconnu | non-sens inconnu |
-|---:|---:|---:|---:|---|---|:---:|:---:|:---:|---:|---:|
+|---:|---:|---:|---:|---|---|:---:|:---:|:---:|---:|
 | 1 | 30 | 7 | 11 | `f22fc9c6cd4dfce3` | oui | oui | oui | 0.000 | 0.963 |
 | 2 | 77 | 8 | 32 | `17263a6a60f1c3fd` | oui | oui | oui | 0.214 | 0.983 |
 | 3 | 12 | 3 | 4 | `67005f695e7dbee1` | oui | oui | oui | 0.500 | 1.000 |

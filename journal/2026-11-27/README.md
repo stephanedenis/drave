@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**4 commits** · **2 session(s)** · **3 thème(s)**
+**5 commits** · **2 session(s)** · **3 thème(s)**
 
 ## Thèmes du jour
 
@@ -13,14 +13,14 @@
 |---|---|---|
 | distribue | 1 | [distribue.md](distribue.md) |
 | memoire | 1 | [memoire.md](memoire.md) |
-| mesures | 2 | [mesures.md](mesures.md) |
+| mesures | 3 | [mesures.md](mesures.md) |
 
 ## Sessions DSH
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
 | `757b47b5-f578-4090-a0a9-84794bf7e342` | Session bloquée plusieurs heures | 2026-11-26 17:08 | 17.1 h | [rapport](../sessions/757b47b5-f578-4090-a0a9-84794bf7e342/rapport.md) · [digest](../sessions/757b47b5-f578-4090-a0a9-84794bf7e342/digest.md) |
-| `868aa6c8-7570-437a-a51a-c50d37c2e49c` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 3.4 h | [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md) |
+| `868aa6c8-7570-437a-a51a-c50d37c2e49c` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 3.6 h | [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -30,6 +30,7 @@
 | 09:17 | `29725bdcb` | ÉTAT — PASSE CIBLÉE 10/10 VERTE (REGISTRE 09 h 20) ; L'ÉCART NATIF × NIPADA ET SON RÉCIT DANS L'ÉTAT |
 | 09:20 | `39c035976` | FICHE — L'ÉCART NATIF × NIPADA : LE VERDICT PRÉCISÉ (z RÉAGIT À L'ORDRE SANS LE DISTINGUER DU CONTENU) |
 | 10:11 | `85d8bd25a` | ÉTAT — PASSE COMPLÈTE DU 27/11 : 94 PORTES, 91 VERTES ; INDICE ET MELANGE STRUCTURELLES ; LECTEUR (RÉGRESSION DU 25/11, ANCRE « N5 EST GELÉ ») CORRIGÉE ET REJOUÉE VERTE |
+| 11:37 | `9d98c11cc` | N6 — LES TROIS MONDES : LE CORPS À DEUX IDENTITÉS (SAC 8/8, ORDRE 8/8) ; LA SONDE DES ATOMES EST NÉGATIVE (p 0,067/0,334) — IL FAUT UNE CIBLE V14 FRANÇAISE |
 
 ## Le récit de la journée (écrit à la main)
 

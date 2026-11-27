@@ -4,29 +4,32 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (2)
+## Commits du jour (3)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 09:07 | `620af0fea` | NATIF × NIPADA — L'ÉCART MESURÉ : LE SAC V14 (0,000 SUR L'ORDRE) CONTRE z (0,94–1,05) ; LA DTP EST UN CODEC DE POSITIONS (WER IDENTIQUE, 5/5) | `en-cours.md`, `genealogie-des-langues.md`, `modele-natif.md` (+12) |
 | 09:20 | `39c035976` | FICHE — L'ÉCART NATIF × NIPADA : LE VERDICT PRÉCISÉ (z RÉAGIT À L'ORDRE SANS LE DISTINGUER DU CONTENU) | `en-cours.md`, `README.md`, `distribue.md` (+9) |
+| 11:37 | `9d98c11cc` | N6 — LES TROIS MONDES : LE CORPS À DEUX IDENTITÉS (SAC 8/8, ORDRE 8/8) ; LA SONDE DES ATOMES EST NÉGATIVE (p 0,067/0,334) — IL FAUT UNE CIBLE V14 FRANÇAISE | `README.md`, `en-cours.md`, `roadmap.md` (+20) |
 
 ## Chiffres du jour
 
-`0,000`
+`0,067` · `0,334` · `0,000`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
 ## Sessions actives ce jour
 
 - `757b47b5-f578-4090-a0a9-84794bf7e342` — Session bloquée plusieurs heures (début 2026-11-26 17:08, 17.1 h) → [rapport](../sessions/757b47b5-f578-4090-a0a9-84794bf7e342/rapport.md) · [digest](../sessions/757b47b5-f578-4090-a0a9-84794bf7e342/digest.md)
-- `868aa6c8-7570-437a-a51a-c50d37c2e49c` — Comparaison Drave natif et Panini-nipada (début 2026-11-27 08:10, 3.4 h) → [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md)
+- `868aa6c8-7570-437a-a51a-c50d37c2e49c` — Comparaison Drave natif et Panini-nipada (début 2026-11-27 08:10, 3.6 h) → [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md)
 
 ## Mesures et rapports touchés
 
 - [reports/INDEX.md](../../reports/INDEX.md)
 - [reports/README.md](../../reports/README.md)
 - [reports/rapport-ecart-natif-nipada.md](../../reports/rapport-ecart-natif-nipada.md)
+- [reports/rapport-rsn-atomes.md](../../reports/rapport-rsn-atomes.md)
+- [reports/rapport-sonde-atomes.md](../../reports/rapport-sonde-atomes.md)
 
 <!-- notes -->
 La question du jour : **l'écart entre le modèle natif Drave et Panini-Nipada**. Le piège était de le
@@ -49,4 +52,26 @@ Trois résultats, dont un qui a corrigé l'intuition de départ :
 La conséquence est pour nous : **`z` n'est pas un canoniseur**, et la sonde de neutralité du protocole
 sémantique doit inclure une **sonde d'ordre**. L'identité **exacte et ordonnée** manque aux deux bords :
 c'est la prochaine mesure, pas un score.
+
+**N6 — les trois mondes (11 h 50).** La demande : Drave doit pouvoir être le meilleur du neuronal, du
+flou et du mathématique, et le natif doit intégrer Nipada et Panini. La réponse n'est pas une fusion
+d'algorithmes : c'est un **contrat** où chaque monde a son port et sa garantie.
+
+Deux mesures, dont une négative :
+
+1. **Le corps RSN à deux identités** ([fiche](../../reports/rapport-rsn-atomes.md)). Le sac
+   (`∏ p_a^{compte_a}`) est exact et **invariant** au mélange (8/8) ; le hash du corps (atomes + ordre
+   + niveaux) **change** (8/8) ; les degrés restent dans l'annotation, où ils sont **invariants** au
+   mélange (8/8, preuve qu'ils sont un sac). Et l'`inconnu` déclaré par la **couverture** — pas par
+   l'instrument, qui a un repli morphologique et répond toujours — prédit le WER de la DTP :
+   **ρ = 1,0** sur 5 articles. Le monde flou **informe**.
+2. **La sonde des atomes est négative** ([fiche](../../reports/rapport-sonde-atomes.md)). `z` ne
+   décode pas linéairement les 14 atomes V14 : p = 0,067 sur le texte vu, 0,334 à travers la
+   traduction. Le banc, lui, retrouve un signal synthétique (R² 0,907, p 0,005) : le nul est dans la
+   cible. Conséquence : le chef `v14` doit être **entraîné**, et pour l'entraîner il faut une
+   **signature V14 française** — la mesure qui manque depuis J3.2.
+
+La division du travail est écrite : le neuronal propose, le flou annote, le mathématique identifie.
+Le natif n'a pas à apprendre l'identité — elle se calcule ; il apprend les **degrés** et les
+**niveaux**. La prochaine action est **N6.3a** : une cible V14 dans la langue du modèle.
 <!-- /notes -->

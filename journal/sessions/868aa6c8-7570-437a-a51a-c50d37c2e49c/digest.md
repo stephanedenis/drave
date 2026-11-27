@@ -3709,3 +3709,168 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\ns=s.replace(\"| fichiers / JSON de résultats | **862** / **1293** |\", \"| fichiers / JSON de résultats | **864** / **1295** |\")\ns=s.re … [726 caractères tronqués]`
+
+  ```
+ok
+ create mode 100644 reports/rapport-rsn-atomes.md
+ create mode 100644 reports/rapport-sonde-atomes.md
+ create mode 100644 reports/rsn-atomes.json
+ create mode 100644 reports/sonde-atomes.json
+ create mode 100644 tools/rsn_atomes.py
+ create mode 100644 tools/sonde_atomes.py
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -2; echo \"=== journal ===\"; ls journal/2026-11-27/; grep -n \"thème\\|mesures\\|panini\" journal/2026-11-27/README.md | head -8", "description": "Check commit and journal themes"}`
+
+  ```
+9d98c11cc N6 — LES TROIS MONDES : LE CORPS À DEUX IDENTITÉS (SAC 8/8, ORDRE 8/8) ; LA SONDE DES ATOMES EST NÉGATIVE (p 0,067/0,334) — IL FAUT UNE CIBLE V14 FRANÇAISE
+85d8bd25a ÉTAT — PASSE COMPLÈTE DU 27/11 : 94 PORTES, 91 VERTES ; INDICE ET MELANGE STRUCTURELLES ; LECTEUR (RÉGRESSION DU 25/11, ANCRE « N5 EST GELÉ ») CORRIGÉE ET REJOUÉE VERTE
+=== journal ===
+distribue.md
+memoire.md
+mesures.md
+README.md
+8:**4 commits** · **2 session(s)** · **3 thème(s)**
+12:| thème | commits | fichier |
+16:| mesures | 2 | [mesures.md](mesures.md) |
+  ```
+
+### 🤖 Assistant
+
+⏵ Détection d'une collision d'état avec une autre session — vérification du diff
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git show 85d8bd25a --stat | head -12; echo \"=== diff en-cours (leur commit -> le mien) ===\"; git diff 85d8bd25a 9d98c11cc -- docs/pilotage/en-cours.md | head -60", "description": "Inspect concurrent state commit and diff"}`
+
+  ```
+commit 85d8bd25a6521b89ce018f22f57f2dba556b7991
+Author: Stéphane <stephane@localhost>
+Date:   Fri Nov 27 10:11:36 2026 -0500
+
+    ÉTAT — PASSE COMPLÈTE DU 27/11 : 94 PORTES, 91 VERTES ; INDICE ET MELANGE STRUCTURELLES ; LECTEUR (RÉGRESSION DU 25/11, ANCRE « N5 EST GELÉ ») CORRIGÉE ET REJOUÉE VERTE
+
+ docs/pilotage/en-cours.md                          |   6 +-
+ docs/pilotage/roadmap.md                           |   2 +-
+ journal/2026-11-27/README.md                       |   7 +-
+ journal/2026-11-27/distribue.md                    |   2 +-
+ journal/2026-11-27/mesures.md                      |   5 +-
+ journal/README.md                                  |   6 +-
+=== diff en-cours (leur commit -> le mien) ===
+diff --git a/docs/pilotage/en-cours.md b/docs/pilotage/en-cours.md
+index 990f493de..df815e841 100644
+--- a/docs/pilotage/en-cours.md
++++ b/docs/pilotage/en-cours.md
+@@ -55,7 +55,7 @@
+ - **A2.6** (24/11) : bande **7,0 Go/s** ; **branchée** sous opt-in (**1,10 Go/jeton · 157 ms → VRAM**), **15/15** tests ; clusters **comptés**, **décision branchée** ; **clos** ; [fiche](../../reports/rapport-a2.6-branchement.md).
+ - **A6.2 / A5** (24/11) : **17,3 Go lus** = le **chargement** (1,96 Go/
+… [4305 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe ciblée sur les changements et revue finale
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && DELAI=600 JOURNAUX=work/portes-1127-12h00 PORTES=\"document budget etat sessions tableaux registre produit ressources memoire bloc-tableaux\" nohup bash tools/toutes-les-portes.sh > /tmp/portes3.log 2>&1 & echo \"pid $!\"", "descript … [70 caractères tronqués]`
+
+  ```
+started background job bash-168
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 300 python3 tools/revue_documentation.py 2>&1 | tail -5; echo \"=== état ===\"; python3 tools/verifie_etat_a_jour.py --head 2>&1 | tail -2", "description": "Run documentation review and state check", "timeoutMs": 350000}`
+
+  ```
+revue de documentation · 864 fiche(s) · 1295 JSON · 135 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+=== état ===
+  état · dernier fait 9d98c11cc · dernier état 9d98c11cc
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 👤 Utilisateur
+
+background job bash-168 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && DELAI=600 JOURNAUX=work/portes-1127-12h00 PORTES="document budget etat sessions tableaux registre produit ressources memoire bloc-tableaux" nohup bash tools/toutes-les-portes.sh > /tmp/portes3.log 2>&1 & echo "pid $!") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"N6 —\" journal/2026-11-27/mesures.md | head -3; tail -6 journal/2026-11-27/mesures.md; echo \"=== portes ===\"; tail -8 /tmp/portes3.log", "description": "Check journal theme and gate progress"}`
+
+  ```
+elle le copie. Ce n'est pas un défaut — c'est une **unité** différente de celle du générateur natif.
+
+La conséquence est pour nous : **`z` n'est pas un canoniseur**, et la sonde de neutralité du protocole
+sémantique doit inclure une **sonde d'ordre**. L'identité **exacte et ordonnée** manque aux deux bords :
+c'est la prochaine mesure, pas un score.
+<!-- /notes -->
+=== portes ===
+=== PASSE COMPLÈTE DES PORTES (10 portes, borne 600 s) ===
+    journaux : work/portes-1127-12h00
+  porte-bloc-tableaux    ✅                           1 s  ✅ porte bloc tableaux verte
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('journal/2026-11-27/mesures.md'); s=p.read_text()\nnote = \"\"\"\n**N6 — les trois mondes (11 h 50).** La demande : Drave doit pouvoir être le meilleur du neuronal, du\nflou et du math … [1715 caractères tronqués]`
+
+  ```
+ok
+1
+  ```
+
+- **bash** `{"command": "sleep 170; tail -14 /tmp/portes3.log; echo \"=== registre ===\"; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && awk '$1 ~ /^porte-/ {print $1, $2}' work/portes-1127-12h00/registre.txt 2>/dev/null", "description": "Wait for targeted gates", "timeoutMs": 200000}`
+
+  ```
+=== PASSE COMPLÈTE DES PORTES (10 portes, borne 600 s) ===
+    journaux : work/portes-1127-12h00
+  porte-bloc-tableaux    ✅                           1 s  ✅ porte bloc tableaux verte
+  porte-budget           ✅                          45 s    ✅ paires depassees : nommees (total, budget, pas, plafond), code 9, AUCUNE perplexite
+  porte-document         ✅                           6 s  ✅ porte document verte
+  porte-etat             ✅                           0 s  ✅ porte état verte : aucun fait commité après le dernier état
+  porte-memoire          ✅                          11 s  PORTE TENUE : la mémoire retient les K derniers signaux HORS du réseau, exactement, sans
+=== registre ===
+porte-bloc-tableaux 0
+porte-budget 0
+porte-document 0
+porte-etat 0
+porte-memoire 0
+  ```
+
+- **bash** `{"command": "sleep 200; tail -14 /tmp/portes3.log; echo \"=== registre ===\"; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && awk '$1 ~ /^porte-/ {print $1, $2}' work/portes-1127-12h00/registre.txt 2>/dev/null", "description": "Wait for the remaining gates", "timeoutMs": 230000}`
+
+  ```
+porte-registre         ✅                          15 s    ✅ région absente : refusée en la nommant (code 2), rien n'est calculé
+  porte-ressources       ✅                           1 s  ✅ porte ressources verte : autotest 9 cas, registre cohérent, GPU réservés à Drave
+  porte-sessions         ✅                           0 s  PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+  porte-tableaux         ❌ code 1                    1 s    ❌ 9 tableau(x) ne rendront pas (mistune refuse le tableau ENTIER) :
+--- 9 vertes, 1 rouges ---
+À RELIRE (les six dernières lignes de chaque rouge) :
+  --- porte-tableaux ---
+         reports/rapport-rsn-atomes.md:60 — 10 cellules ≠ 11 attendues
+         reports/rapport-rsn-atomes.md:61 — 10 cellules ≠ 11 attendues
+         reports/rapport-rsn-atomes.md:62 — 10 cellules ≠ 11 attendues
+         reports/rapport-rsn-atomes.md:63 — 10 cellules ≠ 11 attendues
+         reports/rapport-rsn-atomes.md:64 — 10 cellules ≠ 11 attendues
+      2043 fichier(s) examiné(s)
+Journaux complets : work/portes-1127-12h00
+=== registre ===
+porte-bloc-tableaux 0
+porte-budget 0
+porte-document 0
+porte-etat 0
+porte-memoire 0
+porte-produit 0
+porte-re
+… [61 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du tableau (cellules de séparation) et re-passe de la porte
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/rapport-rsn-atomes.md'); s=p.read_text()\nmauvais=\"|---:|---:|---:|---:|---|---|:---:|:---:|:---:|---:|---:|\"\nbon=\"|---:|---:|---:|---:|---|---|:---:|:---:|:---:|---:|\"\n … [292 caractères tronqués]`
+
+  ```
+occurrences 1
+    journaux : work/portes-1127-12h10
+  porte-bloc-tableaux    ✅                           2 s  ✅ porte bloc tableaux verte
+  porte-tableaux         ✅                           1 s    ✅ la page vivante date du dernier commit (2026-11-27)
+--- 2 vertes, 0 rouges ---
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : work/portes-1127-12h10
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib, re\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\ns=s.replace(\"**Mis à jour : 2026-11-27, 11 h 50 HNE (N6 : le contrat des trois mondes ; la sonde des atomes est négative)**\",\n     … [1068 caractères tronqués]`

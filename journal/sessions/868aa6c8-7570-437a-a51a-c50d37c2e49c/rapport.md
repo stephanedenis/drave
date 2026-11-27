@@ -7,14 +7,14 @@
 | Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
-| Durée | 3.4 h |
+| Durée | 3.6 h |
 | Tours | 2 |
-| Messages | 188 |
-| Appels d'outils | 196 |
+| Messages | 199 |
+| Appels d'outils | 206 |
 | Fichiers touchés | 9 |
-| Commandes | 165 |
+| Commandes | 175 |
 | Sous-agents | 0 |
-| Commits | 7 |
+| Commits | 8 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -87,7 +87,7 @@ Le premier passage, sur **un** texte, donnait `z` à **0,60** (« plutôt sac »
 
 ### Tour 2 — Drave doit pouvoir devenir le meilleur des trois mondes (neuronal, logique floue, logique mathématique) et le modèle nat … [95 caractères tronqués]
 
-*39 appels d'outils.* Actions notables :
+*49 appels d'outils.* Actions notables :
 
 - bash — Inspect decomposer per-token output and primes
 - bash — Check sklearn and scipy availability
@@ -103,11 +103,11 @@ Le premier passage, sur **un** texte, donnait `z` à **0,60** (« plutôt sac »
 - bash — Smoke-test the atom probe
 - bash — Add PCA to probe and smoke-test
 - bash — Debug ridge R² and print header
-- … et 25 autres
+- … et 35 autres
 
 **Synthèse produite :**
 
-⏵ Mise à jour de la roadmap, de la théorie et de l'état avec N6
+⏵ Correction du tableau (cellules de séparation) et re-passe de la porte
 
 ## 3. Travail accompli
 
@@ -167,7 +167,7 @@ Le premier passage, sur **un** texte, donnait `z` à **0,60** (« plutôt sac »
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 125 autres
+- … et 135 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -210,6 +210,7 @@ Le premier passage, sur **un** texte, donnait `z` à **0,60** (« plutôt sac »
 - **T2** `171:| **B6** | la logique dans la pensée : règles, recherche, cartes, invariance | ✅ | aucune — perft, **3/3** mats, dames **20/20**, cartes **79,7 %** |`
 - **T2** `autotest · signal : R² -0.086, p 0.189 | bruit : R² -0.107, p 0.343 → ❌`
 - **T2** `autotest · signal : R² +0.907, p 0.005 | bruit : R² -0.107, p 0.373 → ✅`
+- **T2** `- **A5/A6** : ternaire **plancher** ; hubs, **aucun groupe partagé**. **Listes** : **`liste-h`** (×4,81) ; préfixe **−42/−39/−36 %** ; **bascule ~5,5e-4** (à 1e-3 **−1,25/−1,91**) ; longueur **+0,32/+`
 
 ## 5. Erreurs rencontrées
 
@@ -228,4 +229,5 @@ Le premier passage, sur **un** texte, donnait `z` à **0,60** (« plutôt sac »
 - FICHE — L'ÉCART NATIF × NIPADA : LE VERDICT PRÉCISÉ (z RÉAGIT À L'ORDRE SANS LE DISTINGUER DU CONTENU)" 2>&1 | tail -5
 - FICHE — L'ÉCART NATIF × NIPADA : LE VERDICT PRÉCISÉ (z RÉAGIT À L'ORDRE SANS LE DISTINGUER DU CONTENU)" 2>&1 | tail -6
 - N6 — LES TROIS MONDES : LE CORPS À DEUX IDENTITÉS (SAC 8/8, ORDRE 8/8) ; LA SONDE DES ATOMES EST NÉGATIVE (p 0,067/0,334) — IL FAUT UNE CIBLE V14 FRANÇAISE" 2>&
+- ÉTAT — PASSE CIBLÉE 10/10 (12 h 10) ; N6 ET SA SONDE NÉGATIVE DANS L'ÉTAT ET LE RÉCIT ; TABLEAU N6 CORRIGÉ" 2>&1 | tail -4
 
