@@ -7,14 +7,14 @@
 | Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
-| Durée | 8.4 h |
+| Durée | 8.5 h |
 | Tours | 4 |
-| Messages | 280 |
-| Appels d'outils | 282 |
+| Messages | 294 |
+| Appels d'outils | 293 |
 | Fichiers touchés | 20 |
-| Commandes | 238 |
+| Commandes | 249 |
 | Sous-agents | 0 |
-| Commits | 13 |
+| Commits | 14 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -213,7 +213,7 @@ Calibration sur 30 articles de la DUDH, 10 perturbations de mots par article ([f
 
 ### Tour 4 — continue en mode autonome jusqu'à demain 9h00.
 
-*35 appels d'outils.* Actions notables :
+*46 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Search for parallel corpora
@@ -229,11 +229,11 @@ Calibration sur 30 articles de la DUDH, 10 perturbations de mots par article ([f
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-v14-francais.md`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/chef_v14.py`
 - bash — Clean head ridge and smoke-test
-- … et 21 autres
+- … et 32 autres
 
 **Synthèse produite :**
 
-⏵ Correction des horodatages (le vrai temps machine est 16 h 35) et clôture de la préparation
+⏵ La boucle de permutations est en O(n²) : je l'optimise (vectorisée) et relance la campagne
 
 ## 3. Travail accompli
 
@@ -304,7 +304,7 @@ Calibration sur 30 articles de la DUDH, 10 perturbations de mots par article ([f
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 198 autres
+- … et 209 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -381,4 +381,5 @@ Calibration sur 30 articles de la DUDH, 10 perturbations de mots par article ([f
 - N6 — LA CIBLE V14 FRANÇAISE (2 265 MOTS, p 0,013) ET LE BLOC PREUVE (42/42, 36/36, REJEU 42/42, 4,27 ms) ; NUIT 30 K + CHEF PROGRAMMÉE" 2>&1 | tail -4
 - ÉTAT — PASSE CIBLÉE 10/10 (18 h 10) ; N6.3a ET N6.4 DANS L'ÉTAT ; NUIT 30 K + CHEF ARMÉE" 2>&1 | tail -3; echo "=== nuit ==="; pgrep -fa "sleep 11215|sleep 4541
 - ÉTAT — HORODATAGES CORRIGÉS (16 h 30) ; LA NUIT RESTE ARMÉE POUR 19 h 30" 2>&1 | tail -3
+- OUTILS — MRR VECTORISÉ (la boucle O(n²) rendait la campagne 30 k infaisable) ; LE CHEF ÉCHANTILLONNE 2 000 PAIRES AU HASARD, PAS LES 2 000 PREMIÈRES" 2>&1 | tai
 

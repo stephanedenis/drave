@@ -56,14 +56,17 @@ def corr_centree(P, Y):
     return float(np.nanmean(c))
 
 
-def mrr(P, Y):
-    def dist(a, b):
-        return float(np.abs(a - b).sum() / 2)
-    r = []
-    for i in range(len(P)):
-        ds = sorted((dist(P[i], Y[j]), j) for j in range(len(Y)))
-        r.append(1 / ([j for _, j in ds].index(i) + 1))
-    return float(np.mean(r))
+def mrr(P, Y, bloc: int = 256) -> float:
+    """MRR vectorisé par blocs : la version O(n²) avec 2 000 tests × 100 permutations
+    était infaisable (400 M appels de distance)."""
+    n = len(P)
+    rangs = np.empty(n, dtype=np.int64)
+    for d in range(0, n, bloc):
+        f = min(d + bloc, n)
+        D = np.abs(P[d:f, None, :] - Y[None, :, :]).sum(2) / 2
+        idx = np.arange(d, f)
+        rangs[d:f] = (D < D[np.arange(f - d), idx][:, None]).sum(1) + 1
+    return float(np.mean(1.0 / rangs))
 
 
 def chef_ridge(Z_train, Y_train, Z_test, k: int, lam: float):
@@ -103,7 +106,9 @@ def main():
     charger_decomposeur, signature_v14, _, _, mots_fr, construire_lexique, predire = charger_outils()
     from tools.ecart_natif_nipada import Natif
     natif = Natif(pathlib.Path(a.drvm))
-    d = json.load(open(a.source, encoding="utf-8"))[:a.paires]
+    d = json.load(open(a.source, encoding="utf-8"))
+    random.Random(a.graine).shuffle(d)   # diversité : ne pas prendre les 2 000 premiers d'un seul film
+    d = d[:a.paires]
     decomp = charger_decomposeur()
 
     docs, Y, Z = [], [], []

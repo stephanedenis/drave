@@ -5347,3 +5347,214 @@ ven 27 nov 2026 16:34:54 EST
 ⏵ Correction des horodatages (le vrai temps machine est 16 h 35) et clôture de la préparation
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%F %T %Z'; mv work/portes-1127-18h10 work/portes-1127-16h30 && python3 - <<'PY'\nimport pathlib\n# état : temps réels\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\ns=s.replace(\"**Mis à jour : 2026-11-27, 18 h … [1012 caractères tronqués]`
+
+  ```
+2026-11-27 16:35:06 EST
+ok
+  en-cours · 1664 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ index : aucun fait stagé sans état
+[s/v7 513519dcc] ÉTAT — HORODATAGES CORRIGÉS (16 h 30) ; LA NUIT RESTE ARMÉE POUR 19 h 30
+ 8 files changed, 38 insertions(+), 15 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ La machine est peu chargée : je lance la campagne maintenant plutôt que d'attendre 19 h 30 (et j'annule le doublon)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && kill 2147601 2147604 2>/dev/null; sleep 1; pgrep -fa \"sleep 11215|nuit-27-11.sh\" | grep -v pgrep | head -3; echo \"--- lancement immédiat ---\"; setsid nohup bash tools/nuit-27-11.sh > work/nuit-27-11/nuit.log 2>&1 < /dev/null & ec … [151 caractères tronqués]`
+
+  ```
+started background job bash-239
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && pgrep -fa \"nuit-27-11|sleep 11215|sleep 45415\" | grep -v pgrep | head -5; echo \"--- log ---\"; tail -6 work/nuit-27-11/nuit.log 2>/dev/null; ls -la work/nuit-27-11/ 2>/dev/null | head", "description": "Check campaign running and l … [4 caractères tronqués]`
+
+  ```
+2147602 bash -c sleep 45415; bash tools/toutes-les-portes.sh > work/nuit-27-11/portes-05h.log 2>&1; echo FINI >> work/nuit-27-11/portes-05h.log
+2147605 sleep 45415
+2167683 bash tools/nuit-27-11.sh
+2167688 python3 tools/extraire_tmx.py --paires 30000 --sortie work/nuit-27-11/paires-30k.json
+--- log ---
+=== NUIT 27-11 — début 2026-11-27 16:38:15 ===
+total 324
+drwxr-xr-x. 1 stephane stephane     44 27 nov 16:38 .
+drwxr-xr-x. 1 stephane stephane   4084 27 nov 16:35 ..
+-rw-r--r--. 1 stephane stephane     50 27 nov 16:38 nuit.log
+-rw-r--r--. 1 stephane stephane 326800 27 nov 16:22 paires-2k.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Campagne lancée (extraction 30 k → lexique → chef), état et nuit en place
+
+La session autonome est engagée jusqu'à demain 9 h. Voici le point de passage.
+
+## Goal actif
+
+`goal-bc266244` — « faire avancer N6 jusqu'au 28/11 9 h, un résultat mesuré, écrit, committé par étape, ou un blocage nommé ». Les rounds automatiques continuent.
+
+## Fait depuis l'instruction
+
+| étape | résultat | commit |
+|---|---|---|
+| **N6.3a — la cible V14 française** | lexique de **2 265** mots par projection parallèle (1 000 paires OpenSubtitles) ; corr. centrée **0,21**, MRR **0,044** contre 0,029, **p 0,013** ; ⧖ a appris le temps (`demain`, `hier`, `semaine`) | dans `3563e919e`…`513519dcc` |
+| **N6.4 — le bloc `preuve`** | contrat typé `preuve → verdict` : **42/42** accords, **36/36** preuves altérées rejetées, rejeu **42/42**, refus nommés, **4,27 ms** par preuve | idem |
+| **N6.6a — la porte du format** | préparée : le format RSN est un sidecar ; le moteur doit refuser un `rsn` invalide (reste à coder/tester) | — |
+| **La campagne de nuit** | lancée **maintenant** (la machine était peu chargée ; le doublon de 19 h 30 est annulé) : 30 000 paires TMX filtrées → lexique élargi → chef `v14` sur 2 000 paires | en cours |
+| **Les portes** | passe ciblée **10/10 verte** (16 h 30) ; la **passe complète** des 94 portes est programmée à **5 h** | — |
+
+## Ce qui tourne à cette heure
+
+`tools/nuit-27-11.sh` (PID 2167683) : extraction TMX filtrée (43,9 % de paires gardées au test), lexique 30 k, chef `v14` 2 k, lexique de référence 1 k. Journal : `work/nuit-27-11/nuit.log`. Le job de 5 h (`toutes-les-portes.sh`) est armé.
+
+## Les prochains pas (dans l'ordre)
+
+1. **N6.3b** : lire le chef `v14` — bat-il le lexique sur les mêmes paires ? (c'est la question de la nuit)
+2. **N6.3c** : le lexique 30 k — la couverture passe-t-elle de 57 % à ~80 % ?
+3. **N6.6a** : la porte du format dans le moteur (refus d'un `rsn` invalide) — pendant que la campagne tourne.
+4. **5 h** : la passe complète des 94 portes ; **8 h–9 h** : l'état, le journal, la clôture du goal.
+
+**Limites assumées** : le corpus est parlé (sous-titres), le lexique est un centroïde (co-occurrence, pas sens), et la campagne tourne hors de la fenêtre 19 h 30–9 h — un choix assumé pour éviter des rounds vides, la machine n'étant qu'à ~25 % de charge. Le résultat de la nuit sera jugé sur ses chiffres, pas sur l'heure.
+
+### 👤 Utilisateur
+
+background job bash-239 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && kill 2147601 2147604 2>/dev/null; sleep 1; pgrep -fa "sleep 11215|nuit-27-11.sh" | grep -v pgrep | head -3; echo "--- lancement immédiat ---"; setsid nohup bash tools/nuit-27-11.sh > work/nuit-27-11/nuit.log 2>&1 < /dev/null & echo "pid $!"; sleep 15; tail -5 work/nuit-27-11/nuit.log) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Point sur la campagne et avance sur la porte du format (N6.6a)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M:%S'; tail -6 work/nuit-27-11/nuit.log; echo \"---\"; pgrep -fa \"nuit-27-11|v14_francais|chef_v14|extraire_tmx\" | grep -v pgrep | head -3; ls -la work/nuit-27-11/ | head", "description": "Check campaign progress"}`
+
+  ```
+16:38:33
+[v14fr] 4000 paires signées
+[v14fr] 4100 paires signées
+[v14fr] 4200 paires signées
+[v14fr] 4300 paires signées
+[v14fr] 4400 paires signées
+[v14fr] 4500 paires signées
+---
+2147602 bash -c sleep 45415; bash tools/toutes-les-portes.sh > work/nuit-27-11/portes-05h.log 2>&1; echo FINI >> work/nuit-27-11/portes-05h.log
+2167683 bash tools/nuit-27-11.sh
+2167714 python3 tools/v14_francais.py --source work/nuit-27-11/paires-30k.json --paires 30000 --test 2000 --permutations 100 --json work/nuit-27-11/v14-francais-30k.json --lexique work/nuit-27-11/v14-lexique-fr-30k.json
+total 4376
+drwxr-xr-x. 1 stephane stephane      74 27 nov 16:38 .
+drwxr-xr-x. 1 stephane stephane    4084 27 nov 16:35 ..
+-rw-r--r--. 1 stephane stephane    1495 27 nov 16:38 nuit.log
+-rw-r--r--. 1 stephane stephane  326800 27 nov 16:22 paires-2k.json
+-rw-r--r--. 1 stephane stephane 4146202 27 nov 16:38 paires-30k.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"def read_drvm\\|class Refus\\|RefusDRVM\\|def verifier\\|manifest\\[\" tools/drvm.py | head -20; echo \"=== refus ===\"; grep -n \"REFUS\\|refus\" tools/porte-n3-refus.sh | head -15; grep -n \"Refus\\|raise\" tools/drvm.py  … [68 caractères tronqués]`
+
+  ```
+157:    modele = _objet("model", manifest["model"])
+160:    graphe = _objet("graph", manifest["graph"])
+269:    execution = _objet("execution", manifest["execution"])
+277:    if not isinstance(manifest["tensors"], list):
+279:    for t in manifest["tensors"]:
+312:    manifest["tensors"] = specs
+334:def read_drvm(path: str | os.PathLike, verifier: bool = True) -> DrvmFile:
+369:                    tensors={t["name"]: t for t in manifest["tensors"]})
+377:            "modele": d.manifest["model"],
+378:            "blocs": [b["id"] for b in d.manifest["graph"]["blocks"]],
+379:            "tenseurs": len(d.manifest["tensors"]),
+380:            "octets_payload": sum(int(t["nbytes"]) for t in d.manifest["tensors"]),
+381:            "version": d.manifest["version"],
+=== refus ===
+2:# porte-n3-refus.sh — N3.5d : le protocole REFUSE un aval qui n'a pas le même modèle.
+4:# 2ᵉ partie (17/11) — le LECTEUR DRVM refuse ce qu'il n'exécute pas. Le format
+8:# bloc, `alors` absent) sont maintenant refusés, nommés, par les DEUX lecteurs
+16:T=$(mktemp -d "${TMPDIR:-/tmp}/porte-n3-refus-XXXXXX")
+40:echo "=== 2. client A contre aval B : REFUS ==="
+45:printf '%s\n' "$OUT" | grep -q "REFUS" || { echo "  ❌ pa
+… [1952 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M:%S'; tail -3 work/nuit-27-11/nuit.log; pgrep -fa \"v14_francais|chef_v14\" | grep -v pgrep | head -2; ls -la work/nuit-27-11/*.json 2>/dev/null", "description": "Check campaign phase"}`
+
+  ```
+16:38:54
+[v14fr] 11800 paires signées
+[v14fr] 11900 paires signées
+[v14fr] 12000 paires signées
+2167714 python3 tools/v14_francais.py --source work/nuit-27-11/paires-30k.json --paires 30000 --test 2000 --permutations 100 --json work/nuit-27-11/v14-francais-30k.json --lexique work/nuit-27-11/v14-lexique-fr-30k.json
+-rw-r--r--. 1 stephane stephane  326800 27 nov 16:22 work/nuit-27-11/paires-2k.json
+-rw-r--r--. 1 stephane stephane 4146202 27 nov 16:38 work/nuit-27-11/paires-30k.json
+  ```
+
+- **bash** `{"command": "sleep 180; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M:%S'; tail -6 work/nuit-27-11/nuit.log; pgrep -fa \"v14_francais|chef_v14\" | grep -v pgrep | head -2", "description": "Wait and check lexicon phase", "timeoutMs": 220000}`
+
+  ```
+16:42:03
+[v14fr] 29500 paires signées
+[v14fr] 29600 paires signées
+[v14fr] 29700 paires signées
+[v14fr] 29800 paires signées
+[v14fr] 29900 paires signées
+[v14fr] 30000 paires signées
+2167714 python3 tools/v14_francais.py --source work/nuit-27-11/paires-30k.json --paires 30000 --test 2000 --permutations 100 --json work/nuit-27-11/v14-francais-30k.json --lexique work/nuit-27-11/v14-lexique-fr-30k.json
+  ```
+
+### 🤖 Assistant
+
+⏵ La boucle de permutations est en O(n²) : je l'optimise (vectorisée) et relance la campagne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && kill 2167683 2167714 2>/dev/null; sleep 2; pgrep -fa \"nuit-27-11.sh|v14_francais.py\" | grep -v pgrep | head -3; echo \"--- patch mrr ---\"; python3 - <<'PY'\nimport pathlib\nnouveau = '''def mrr(P, Y, bloc: int = 256) -> float:\n   … [868 caractères tronqués]`
+
+  ```
+--- patch mrr ---
+patché tools/v14_francais.py
+patché tools/chef_v14.py
+tools/v14_francais.py:104:def mrr(P, Y, bloc: int = 256) -> float:
+tools/chef_v14.py:59:def mrr(P, Y, bloc: int = 256) -> float:
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport numpy as np, sys\nsys.path.insert(0,'.')\nfrom tools.v14_francais import mrr as mrr_new\ndef mrr_old(P,Y):\n    def dist(a,b): return float(np.abs(a-b).sum()/2)\n    r=[]\n    for i in range(len(P)):\n        … [540 caractères tronqués]`
+
+  ```
+ancien 0.129502 nouveau 0.129502 égaux True
+| MRR (test 200) | 0.0440 (hasard 0.0294) |
+| couverture | 0.574 |
+| p permutation | 0.013 (nul 0.0301 ± 0.0052) |
+| lexique | 2265 mots |
+
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/v14-francais.json · lexique : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/v14-lexique-fr.json
+[stderr]
+
+real	0m13,125s
+user	0m12,924s
+sys	0m0,193s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/chef_v14.py'); s=p.read_text()\ns=s.replace('    d = json.load(open(a.source, encoding=\"utf-8\"))[:a.paires]',\n            '    d = json.load(open(a.source, encoding=\"utf-8\" … [922 caractères tronqués]`
+
+  ```
+started background job bash-247
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 30; pgrep -fa \"v14_francais.py|chef_v14.py\" | grep -v pgrep | head -2; tail -3 work/nuit-27-11/lexique-30k.log 2>/dev/null; date '+%H:%M:%S'", "description": "Check relaunched campaign", "timeoutMs": 60000}`
+
+  ```
+2169432 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 tools/v14_francais.py --source work/nuit-27-11/paires-30k.json --paires 30000 --test 2000 --permutations 100 --json work/nuit-27-11/v14-francais-30k.json --lexique work/nuit-27-11/v14-lexique-fr-30k.json > work/nuit-27-11/lexique-30k.log 2>&1; python3 tools/chef_v14.py --source work/nuit-27-11/paires-30k.json --paires 2000 --test 400 --permutations 100 --json work/nuit-27-11/chef-v14-2k.json > work/nuit-27-11/chef-2k.log 2>&1; echo FINI > work/nuit-27-11/campagne.done
+2169434 python3 tools/v14_francais.py --source work/nuit-27-11/paires-30k.json --paires 30000 --test 2000 --permutations 100 --json work/nuit-27-11/v14-francais-30k.json --lexique work/nuit-27-11/v14-lexique-fr-30k.json
+[v14fr] 11000 paires signées
+[v14fr] 11100 paires signées
+[v14fr] 11200 paires signées
+16:43:24
+  ```
+
+### 👤 Utilisateur
+
+background job bash-247 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'
+import pathlib
+p=pathlib.Path('tools/chef_v14.py'); s=p.read_text()
+s=s.replace('    d = json.load(open(a.source, encoding="utf-8"))[:a.paires]',
+            '    d = json.load(open(a.source, encoding="utf-8"))\n    random.Random(a.graine).shuffle(d)   # diversité : ne pas prendre les 2 000 premiers d\'un seul film\n    d = d[:a.paires]')
+p.write_text(s); print('ok')
+PY
+setsid nohup bash -c "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 tools/v14_francais.py --source work/nuit-27-11/paires-30k.json --paires 30000 --test 2000 --permutations 100 --json work/nuit-27-11/v14-francais-30k.json --lexique work/nuit-27-11/v14-lexique-fr-30k.json > work/nuit-27-11/lexique-30k.log 2>&1; python3 tools/chef_v14.py --source work/nuit-27-11/paires-30k.json --paires 2000 --test 400 --permutations 100 --json work/nuit-27-11/chef-v14-2k.json > work/nuit-27-11/chef-2k.log 2>&1; echo FINI > work/nuit-27-11/campagne.done" < /dev/null & echo "campagne pid $!"; sleep 10; tail -3 work/nuit-27-11/lexique-30k.log 2>/dev/null) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/v14_francais.py tools/chef_v14.py && git commit -m \"OUTILS — MRR VECTORISÉ (la boucle O(n²) rendait la campagne 30 k infaisable) ; LE CHEF ÉCHANTILLONNE 2 000 PAIRES AU HASARD, PAS LES 2 000 PREMIÈRES\" 2>&1 | tail -3; … [85 caractères tronqués]`

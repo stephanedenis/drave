@@ -101,15 +101,17 @@ def correlation_centree(P, Y):
     return float(np.nanmean(c)), c
 
 
-def mrr(P, Y):
-    def dist(a, b):
-        return float(np.abs(a - b).sum() / 2)
-    rangs = []
-    for i in range(len(P)):
-        ds = sorted((dist(P[i], Y[j]), j) for j in range(len(Y)))
-        rang = [j for _, j in ds].index(i) + 1
-        rangs.append(1 / rang)
-    return float(np.mean(rangs))
+def mrr(P, Y, bloc: int = 256) -> float:
+    """MRR vectorisé par blocs : la version O(n²) avec 2 000 tests × 100 permutations
+    était infaisable (400 M appels de distance)."""
+    n = len(P)
+    rangs = np.empty(n, dtype=np.int64)
+    for d in range(0, n, bloc):
+        f = min(d + bloc, n)
+        D = np.abs(P[d:f, None, :] - Y[None, :, :]).sum(2) / 2
+        idx = np.arange(d, f)
+        rangs[d:f] = (D < D[np.arange(f - d), idx][:, None]).sum(1) + 1
+    return float(np.mean(1.0 / rangs))
 
 
 def main():
