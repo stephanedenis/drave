@@ -98,7 +98,7 @@ Le natif n'a pas à apprendre l'identité — elle se calcule ; il apprend les *
    pas `i` quand elle trouve une expression ; elle boucle à l'infini sur la DUDH article 26. Les
    outils désactivent les 57 MWE, et le défaut est écrit dans la fiche.
 
-**N6 — la cible française et le bloc preuve (17 h 50).**
+**N6 — la cible française et le bloc preuve (16 h 20).**
 
 1. **N6.3a — une cible V14 française** ([fiche](../../reports/rapport-v14-francais.md)). Sur 1 000
    paires FR/EN d'OpenSubtitles, un lexique de **2 265** mots appris par projection parallèle :

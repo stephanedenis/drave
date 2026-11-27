@@ -5,14 +5,14 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**9 commits** · **2 session(s)** · **4 thème(s)**
+**10 commits** · **2 session(s)** · **4 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | distribue | 1 | [distribue.md](distribue.md) |
-| docs | 3 | [docs.md](docs.md) |
+| docs | 4 | [docs.md](docs.md) |
 | memoire | 1 | [memoire.md](memoire.md) |
 | mesures | 4 | [mesures.md](mesures.md) |
 
@@ -36,6 +36,7 @@
 | 16:00 | `3563e919e` | N6 — LE FORMAT RSN (12/12 REFUS, 8/8 DOCUMENTS, 0,036 ms) ET LE DEGRÉ CALIBRÉ (τ_haut 0,01 ; L'ABSENCE NE SE CERTIFIE PAS ; L'INCONNU ≠ STABILITÉ) |
 | 16:09 | `26ea5ffab` | ÉTAT — PASSE CIBLÉE 10/10 (14 h 20) ; LE FORMAT RSN ET LA CALIBRATION FLOUE DANS L'ÉTAT |
 | 16:24 | `7e4073c50` | N6 — LA CIBLE V14 FRANÇAISE (2 265 MOTS, p 0,013) ET LE BLOC PREUVE (42/42, 36/36, REJEU 42/42, 4,27 ms) ; NUIT 30 K + CHEF PROGRAMMÉE |
+| 16:32 | `e278b8be8` | ÉTAT — PASSE CIBLÉE 10/10 (18 h 10) ; N6.3a ET N6.4 DANS L'ÉTAT ; NUIT 30 K + CHEF ARMÉE |
 
 ## Le récit de la journée (écrit à la main)
 

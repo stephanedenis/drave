@@ -4,13 +4,14 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (3)
+## Commits du jour (4)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 11:47 | `364a3244b` | ÉTAT — PASSE CIBLÉE 10/10 (12 h 10) ; N6 ET SA SONDE NÉGATIVE DANS L'ÉTAT ET LE RÉCIT ; TABLEAU N6 CORRIGÉ | `en-cours.md`, `README.md`, `distribue.md` (+8) |
 | 16:00 | `3563e919e` | N6 — LE FORMAT RSN (12/12 REFUS, 8/8 DOCUMENTS, 0,036 ms) ET LE DEGRÉ CALIBRÉ (τ_haut 0,01 ; L'ABSENCE NE SE CERTIFIE PAS ; L'INCONNU ≠ STABILITÉ) | `README.md`, `format-rsn.md`, `en-cours.md` (+22) |
 | 16:09 | `26ea5ffab` | ÉTAT — PASSE CIBLÉE 10/10 (14 h 20) ; LE FORMAT RSN ET LA CALIBRATION FLOUE DANS L'ÉTAT | `en-cours.md`, `README.md`, `distribue.md` (+8) |
+| 16:32 | `e278b8be8` | ÉTAT — PASSE CIBLÉE 10/10 (18 h 10) ; N6.3a ET N6.4 DANS L'ÉTAT ; NUIT 30 K + CHEF ARMÉE | `en-cours.md`, `README.md`, `distribue.md` (+8) |
 
 ## Chiffres du jour
 

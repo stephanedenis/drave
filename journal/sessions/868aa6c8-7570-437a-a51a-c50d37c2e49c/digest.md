@@ -5327,3 +5327,23 @@ background job bash-234 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrine
 ⏵ État final avant la nuit : passe 10/10, nuit armée
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib, re\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\ns=s.replace(\"**Mis à jour : 2026-11-27, 17 h 50 HNE (N6 : cible V14 française et bloc preuve ; nuit 30 k + chef ; passe ciblée à rej … [1052 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1664 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ index : aucun fait stagé sans état
+[s/v7 e278b8be8] ÉTAT — PASSE CIBLÉE 10/10 (18 h 10) ; N6.3a ET N6.4 DANS L'ÉTAT ; NUIT 30 K + CHEF ARMÉE
+ 11 files changed, 78 insertions(+), 22 deletions(-)
+=== nuit ===
+2147601 bash -c sleep 11215; bash tools/nuit-27-11.sh > work/nuit-27-11/nuit.log 2>&1; echo FINI >> work/nuit-27-11/nuit.log
+2147602 bash -c sleep 45415; bash tools/toutes-les-portes.sh > work/nuit-27-11/portes-05h.log 2>&1; echo FINI >> work/nuit-27-11/portes-05h.log
+2147604 sleep 11215
+ven 27 nov 2026 16:34:54 EST
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction des horodatages (le vrai temps machine est 16 h 35) et clôture de la préparation
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%F %T %Z'; mv work/portes-1127-18h10 work/portes-1127-16h30 && python3 - <<'PY'\nimport pathlib\n# état : temps réels\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\ns=s.replace(\"**Mis à jour : 2026-11-27, 18 h … [1012 caractères tronqués]`
