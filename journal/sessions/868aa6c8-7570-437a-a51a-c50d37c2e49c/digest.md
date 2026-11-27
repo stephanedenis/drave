@@ -3007,3 +3007,65 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/en-cours.md journal/2026-11-27/mesures.md journal/2026-11-27/README.md journal/README.md && git commit -m \"ÉTAT — PASSE CIBLÉE 10/10 VERTE (REGISTRE 09 h 20) ; L'ÉCART NATIF × NIPADA ET SON RÉCIT DANS L'ÉTAT\"  … [92 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 29725bdcb] ÉTAT — PASSE CIBLÉE 10/10 VERTE (REGISTRE 09 h 20) ; L'ÉCART NATIF × NIPADA ET SON RÉCIT DANS L'ÉTAT
+ 10 files changed, 412 insertions(+), 27 deletions(-)
+ create mode 100644 journal/2026-11-27/mesures.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôles finaux de documentation, d'état et de journal
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 300 python3 tools/revue_documentation.py 2>&1 | tail -4; echo \"=== état ===\"; python3 tools/verifie_etat_a_jour.py --head 2>&1 | tail -2; echo \"=== journal ===\"; timeout 120 python3 tools/verifie_journal.py 2>&1 | tail -4 … [87 caractères tronqués]`
+
+  ```
+revue de documentation · 862 fiche(s) · 1293 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+=== état ===
+  état · dernier fait 620af0fea · dernier état 29725bdcb
+  ✅ aucun fait commité après le dernier état
+=== journal ===
+  journal · 59 jour(s) · 273 session(s) · 3323 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-ecart-natif-nipada.md", "limit": 110}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-ecart-natif-nipada.md</path>
+<type>file</type>
+<content>
+1: # L'écart entre le modèle natif Drave et Panini-Nipada — mesuré
+2: 
+3: > **Ligne de roadmap** : **N2** (le natif) / **R0.7** (le bloc langue) · **Date** : 2026-11-27
+4: > **Verdict** : ✅ **l'écart est mesuré, et ce n'est pas un classement.** Les deux bords n'ont pas le
+5: > même objet sous le mot « sens » : Nipada tient une **identité** (14 atomes, un lexique fermé de
+6: > **7 542** mots, **0** paramètre entraîné) dont la signature est **exactement aveugle à l'ordre**
+7: > (ratio **0,000**, sans variance) ; Drave tient une **ouverture** (256 octets, **34,3 M** paramètres)
+8: > dont la lecture déclarée `z` **réagit à l'ordre** (ratio **0,94–1,05**) — mais ne sépare pas le
+9: > **non-sens** d'un autre texte (**0,86–0,95**). Aucun des deux ne tient l'**identité ordonnée** :
+10: > Panini a l'identité sans l'ordre dans sa lecture ; Drave a l'ordre dans son architecture, pas
+11: > encore dans sa lecture. Et la **restitution** de Nipada est un **codec de positions** : le WER de
+12: > la DTP est **identique** sur un texte mélangé (**5/5**) — elle ne modélise pas
+… [7827 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Précision du verdict de la fiche, puis commit de correction
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/rapport-ecart-natif-nipada.md')\ns=p.read_text()\ns=s.replace(\"Aucun des deux ne tient l'**identité ordonnée** :\\n> Panini a l'identité sans l'ordre dans sa lecture ; Drave  … [998 caractères tronqués]`
+
+  ```
+ok
+     · reports/rapport-ecart-natif-nipada.md
+     → mettre l'état à jour, puis `git add docs/pilotage/en-cours.md`
+  ⛔ commit refusé : un fait sans ligne d'état.
+     mets docs/pilotage/en-cours.md à jour, puis :
+     git add docs/pilotage/en-cours.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i \"s/2026-11-27, 9 h 32 HNE (fiche de l'écart natif × Nipada ; passe ciblée 10\\/10)/2026-11-27, 9 h 40 HNE (fiche de l'écart natif × Nipada ; passe ciblée 10\\/10 ; verdict précisé)/\" docs/pilotage/en-cours.md && git add docs … [272 caractères tronqués]`

@@ -9,10 +9,10 @@
 | Début | 2026-11-26 17:08 |
 | Durée | 16.2 h |
 | Tours | 4 |
-| Messages | 225 |
-| Appels d'outils | 221 |
+| Messages | 232 |
+| Appels d'outils | 228 |
 | Fichiers touchés | 5 |
-| Commandes | 174 |
+| Commandes | 180 |
 | Sous-agents | 6 |
 | Commits | 6 |
 | Compactages de contexte | 0 |
@@ -188,7 +188,7 @@ J'ai donc préparé la **suite contrôlée du palier 1**, qui est l'action nomm�
 
 ### Tour 4 — fais La passe complète des 94 portes
 
-*29 appels d'outils.* Actions notables :
+*36 appels d'outils.* Actions notables :
 
 - bash — Pause training processes with SIGSTOP
 - job_kill
@@ -204,11 +204,11 @@ J'ai donc préparé la **suite contrôlée du palier 1**, qui est l'action nomm�
 - bash — Poll gate pass
 - bash — Verify step counters and night artifacts
 - bash — Scan night logs for errors (read-only)
-- … et 12 autres
+- … et 18 autres
 
 **Synthèse produite :**
 
-⏵ Trois rouges : je les identifie avant de juger
+⏵ 70/94, trois rouges dont deux tolérées ; la seconde session vient de committer et est probablement en fin de cycle
 
 ## 3. Travail accompli
 
@@ -273,7 +273,7 @@ J'ai donc préparé la **suite contrôlée du palier 1**, qui est l'action nomm�
 - **T2** Inspect commit hook and session dir
 - **T2** Check session status, timers, archiver CLI
 - **T2** Inspect sessions gate and plan template
-- … et 134 autres
+- … et 140 autres
 
 ## 4. Mesures et résultats marquants
 

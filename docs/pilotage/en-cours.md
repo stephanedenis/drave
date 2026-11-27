@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-27, 9 h 32 HNE (fiche de l'écart natif × Nipada ; passe ciblée 10/10)**
+**Mis à jour : 2026-11-27, 9 h 40 HNE (fiche de l'écart natif × Nipada ; passe ciblée 10/10 ; verdict précisé)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >

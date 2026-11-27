@@ -7,16 +7,16 @@
 > (ratio **0,000**, sans variance) ; Drave tient une **ouverture** (256 octets, **34,3 M** paramètres)
 > dont la lecture déclarée `z` **réagit à l'ordre** (ratio **0,94–1,05**) — mais ne sépare pas le
 > **non-sens** d'un autre texte (**0,86–0,95**). Aucun des deux ne tient l'**identité ordonnée** :
-> Panini a l'identité sans l'ordre dans sa lecture ; Drave a l'ordre dans son architecture, pas
-> encore dans sa lecture. Et la **restitution** de Nipada est un **codec de positions** : le WER de
+> Panini a l'identité sans l'ordre dans sa lecture ; Drave a l'ordre dans son architecture et dans sa
+> prédiction, mais sa lecture `z` ne le distingue pas du contenu. Et la **restitution** de Nipada est un **codec de positions** : le WER de
 > la DTP est **identique** sur un texte mélangé (**5/5**) — elle ne modélise pas l'ordre, elle le copie.
 > **Dispositif** : 5 articles de la DUDH × 2 langues (eng, fra), fenêtre **192 octets** ; lecture
 > Panini = projecteur V14 v360 (EN/FR) ; lecture Drave = `drave-n0-rope` (34,3 M) en numpy sans torch,
 > `z` = moyenne des états cachés (la lecture du protocole sémantique) et dernière position ; voie
 > produit Nipada = `MultiLevelDecomposer.reconstruct_dtp` (graphe 33,2 Mo, lexique **7 542** mots EN).
 > **Contrôles négatifs** : non-sens (caractères mélangés), dénominateur apparié en longueur (un autre
-> article concaténé à la même taille), WER du texte mélangé, et les trois transformations qui doivent
-> laisser une **identité** inchangée (casse, ponctuation, ordre).
+> article concaténé à la même taille), WER du texte mélangé, et les transformations qui devraient
+> laisser une **identité** inchangée (casse, ponctuation, ordre) — elles ne la laissent qu'à V14.
 > **Ce qui pourrait le rendre faux** : le projecteur V14 v360 n'est pas l'instrument des signatures
 > publiées (WordNet, anglais seul) ; le lexique français du projecteur fait **113 mots** et rend une
 > signature **vide sur 3/5 articles** ; l'échantillon est de 5 articles par langue ; la fenêtre de

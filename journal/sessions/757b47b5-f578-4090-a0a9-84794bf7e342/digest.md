@@ -5857,3 +5857,122 @@ porte-horloge 0 26
   ```
 
 - **bash** `{"command": "sleep 330; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && J=work/portes-1127-08h12; N=$(wc -l < \"$J/registre.txt\"); echo \"[$(date +%H:%M:%S)] $N/94 · rouges: $(awk '$1 ~ /^porte-/ && $2 != 0' \"$J/registre.txt\" | wc -l)\"; tail -2 \"$J/registre.txt\"; git log --oneline -1", " … [64 caractères tronqués]`
+
+  ```
+[09:18:22] 53/94 · rouges: 3
+porte-n3-generation 0 8
+porte-n3-inventaire 0 1
+620af0fea NATIF × NIPADA — L'ÉCART MESURÉ : LE SAC V14 (0,000 SUR L'ORDRE) CONTRE z (0,94–1,05) ; LA DTP EST UN CODEC DE POSITIONS (WER IDENTIQUE, 5/5)
+  ```
+
+### 🤖 Assistant
+
+⏵ Trois rouges : je les identifie avant de juger
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && J=work/portes-1127-08h12; awk '$1 ~ /^porte-/ && $2 != 0 {print $1, \"code\", $2, \"(\" $3 \"s)\"}' \"$J/registre.txt\"; echo \"=== git ===\"; git log --oneline -2; git status --short | grep -vE \"journal/sessions\" | head -5; echo \ … [103 caractères tronqués]`
+
+  ```
+porte-indice code 1 (899s)
+porte-lecteur code 1 (0s)
+porte-melange code 1 (108s)
+=== git ===
+620af0fea NATIF × NIPADA — L'ÉCART MESURÉ : LE SAC V14 (0,000 SUR L'ORDRE) CONTRE z (0,94–1,05) ; LA DTP EST UN CODEC DE POSITIONS (WER IDENTIQUE, 5/5)
+afd808e84 ÉTAT — NUIT DU 26-27/11 : LE PALIER 1 CONTINUÉ (2 GRAINES, 80 K PAS) ; WIKITEXT2 ET PORTE PROPRE À CHAQUE TRANCHE
+M  docs/pilotage/en-cours.md
+M  journal/2026-11-27/README.md
+A  journal/2026-11-27/mesures.md
+ M journal/THEMES.md
+?? reports/banc-generation-q11.json
+=== suite ===
+porte-n3-placement 0 5
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat work/portes-1127-08h12/porte-lecteur.log 2>/dev/null | head -20; echo \"=== la porte ===\"; head -20 tools/porte-lecteur.sh", "description": "Inspect the unexpected porte-lecteur red"}`
+
+  ```
+=== PORTE R0.2 — LE CONTRÔLEUR DE LECTURE ===
+gold introuvable : docs/pilotage/roadmap.md · N5 est gelé
+❌ porte lecteur ROUGE (code 1)
+=== la porte ===
+#!/bin/bash
+# porte-lecteur.sh — R0.2 : à 30 % du budget, le contrôleur retrouve la réponse.
+#
+# POURQUOI CETTE PORTE EXISTE. Un contrôleur de lecture peut sembler bon et ne rien
+# sélectionner : sans comparaison à la lecture intégrale, sans contrôle aléatoire et sans
+# contrôle « sans but », on mesure une impression. Cette porte exige les quatre à la fois :
+# récupération ≥ 90 % à 30 % du budget, réponse préservée, hasard nettement plus bas, et
+# closed-book silencieux.
+set -u
+cd "$(dirname "$0")/.."
+echo "=== PORTE R0.2 — LE CONTRÔLEUR DE LECTURE ==="
+python3 tools/banc_lecture.py --porte
+CODE=$?
+[ "$CODE" = 0 ] && echo "✅ porte lecteur verte" || echo "❌ porte lecteur ROUGE (code $CODE)"
+exit "$CODE"
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"gold\" tools/banc_lecture.py | head -8; echo \"=== test ===\"; timeout 120 python3 tools/banc_lecture.py --porte 2>&1 | head -8; echo \"rc=$?\"; echo \"=== git log du fichier ===\"; git log --oneline -3 -- tools/banc_lectur … [57 caractères tronqués]`
+
+  ```
+73:    """Chaque question reçoit son passage gold, résolu par l'indice. Un indice absent est une
+74:    ERREUR du banc, pas un cas à ignorer : un gold introuvable ferait mesurer du vide."""
+85:                raise SystemExit(f"gold introuvable : {document['chemin']} · {question['indice']}")
+=== test ===
+gold introuvable : docs/pilotage/roadmap.md · N5 est gelé
+rc=0
+=== git log du fichier ===
+de9afbc9b R0.3 DURCI — 19 PARAPHRASES : LE LEXIQUE TOMBE À 0,30, LE MODÈLE PREND LA TÊTE À 0,717
+72a4ff5f7 R0.3 — 249 QUESTIONS, 30 DOCUMENTS SUR GPU : SÉLECTION 1,000 À 30 %, LE CONTRÔLEUR BAT LA TRONCATURE 5,5×
+acdfa9878 R0.3 — LE LECTEUR PASSE SUR GPU (1,9 S/APPEL) : CONTRÔLEUR 0,500, DÉBUT 0,400, HASARD 0,000
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log -S \"N5 est gelé\" --oneline -- docs/pilotage/roadmap.md | head -5; echo \"=== occurrences actuelles ===\"; grep -c \"N5 est gelé\" docs/pilotage/roadmap.md; grep -n \"N5\" docs/pilotage/roadmap.md | head -5; echo \"=== derni … [229 caractères tronqués]`
+
+  ```
+ec0281a1a DOCS — LA CARTE, LA ROADMAP ET LES RÉFÉRENCES SONT À JOUR : 3 BUDGETS TENUS (README, ROADMAP 9 559 → 5 404, RÉFÉRENCES), COMPTEURS 94 PORTES / 335 FICHES, CHRONIQUE 14–16/11 ARCHIVÉE, TROIS DOCS DATÉS MARQUÉS ; PORTES DOCUMENTAIRES VERTES
+e59f7c092 PILOTAGE — QUATRE ARBITRAGES RENDUS : N2 PORTE LA HIÉRARCHIE, SFT PARTAGÉ N4/R31, N5 GELÉ, R0 EN ORDRE STRICT
+=== occurrences actuelles ===
+0
+52:| **N — le natif** | DRVM, `drave-n0`, distillation, usage, échelle | 🔬 N0/N1 mesurés, **N0.3b close**, **N3 couvert** (22 portes) ; **N2** : fenêtre **1 024** à **2,4759 / 2,4373** (sous 2,5), porte propre **2,7856**, production **N2.ac 3,49 / 6,03 / 8,34** ; **N4** partiel (consigne courte **24/24 vus, 0/4 tenus**) ; **N5 gelé** | **le palier 1** (corpus épinglé, run à époques égales) ; la **porte propre (0,29)** |
+53:| **R — le lecteur** | document, politique de [lecture](../theorie/glossaire/entrees/lecture.md), fenêtre, mémoire, restitution | ✅ R0.1–R0.3 mesurés ; **R0.4/R0.5 closes (négatifs)** ; **R1.2-1024** (2,6256 à 1 000 o) ; **R4.1–R4.4** (4/5 familles ≥ 90 %) ; **R0.7** : 398 langues, 0,9687 ; **W2** tagger 402 **0,9643**, H50 **0,8607** ; **W5** restitution v3 : gold S 14
+… [742 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rln \"N5 est gelé\" --include=\"*.json\" --include=\"*.txt\" --include=\"*.md\" . 2>/dev/null | head -5; echo \"=== gold du banc ===\"; grep -n \"GOLD\\|gold\\|questions\" tools/banc_lecture.py | head -8", "description": "Locat … [35 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-446]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_kill** `{"job_id": "bash-446", "reason": "grep récursif trop large (data/), remplacé par une recherche ciblée"}`
+
+  ```
+requested cancellation of job bash-446
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"QUESTIONS\\|questions =\\|json\\|def charger\\|Path(\" tools/banc_lecture.py | head -12; echo \"=== fichiers candidats ===\"; ls -l --time-style=+%d/%m tools/*lecture* data/*lecture* 2>/dev/null | head -8", "description": " … [46 caractères tronqués]`
+
+  ```
+26:  python3 tools/banc_lecture.py --json rapports/r02-banc-lecture.json
+32:import json
+39:sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+47:RACINE = pathlib.Path(__file__).resolve().parent.parent
+48:BANC = RACINE / "tools/tests/documents/bench-pilote.json"
+288:    ap.add_argument("--json", type=pathlib.Path)
+300:        raise SystemExit("la porte est extractive : le modèle se mesure avec --json, pas en porte")
+305:        return affiche(json.loads(args.depuis.read_text(encoding="utf-8")), conclure=False)
+306:    documents = charge(json.loads(args.banc.read_text(encoding="utf-8"))["documents"])
+311:    if args.json:
+312:        args.json.write_text(json.dumps(resultat, ensure_ascii=False, indent=1), encoding="utf-8")
+313:        print(f"résultats : {args.json}")
+=== fichiers candidats ===
+-rwxr-xr-x. 1 stephane stephane 16541 29/10 tools/banc_lecture.py
+-rw-r--r--. 1 stephane stephane  4592 17/10 tools/lecture_croisee.py
+-rw-------. 1 stephane stephane  7908 10/10 tools/lecture_etat.py
+-rw-------. 1 stephane stephane  4356 06/10 tools/lecture_invariante.py
+-rw-------. 1 stephane stephane  8788 06/10 tools/lecture_locale.py
+-rwxr-xr-x. 1 stephane stephane  5257 05/
+… [165 caractères tronqués]
+  ```
+
