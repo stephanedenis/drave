@@ -4,32 +4,35 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (3)
+## Commits du jour (4)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 09:07 | `620af0fea` | NATIF × NIPADA — L'ÉCART MESURÉ : LE SAC V14 (0,000 SUR L'ORDRE) CONTRE z (0,94–1,05) ; LA DTP EST UN CODEC DE POSITIONS (WER IDENTIQUE, 5/5) | `en-cours.md`, `genealogie-des-langues.md`, `modele-natif.md` (+12) |
 | 09:20 | `39c035976` | FICHE — L'ÉCART NATIF × NIPADA : LE VERDICT PRÉCISÉ (z RÉAGIT À L'ORDRE SANS LE DISTINGUER DU CONTENU) | `en-cours.md`, `README.md`, `distribue.md` (+9) |
 | 11:37 | `9d98c11cc` | N6 — LES TROIS MONDES : LE CORPS À DEUX IDENTITÉS (SAC 8/8, ORDRE 8/8) ; LA SONDE DES ATOMES EST NÉGATIVE (p 0,067/0,334) — IL FAUT UNE CIBLE V14 FRANÇAISE | `README.md`, `en-cours.md`, `roadmap.md` (+20) |
+| 16:24 | `7e4073c50` | N6 — LA CIBLE V14 FRANÇAISE (2 265 MOTS, p 0,013) ET LE BLOC PREUVE (42/42, 36/36, REJEU 42/42, 4,27 ms) ; NUIT 30 K + CHEF PROGRAMMÉE | `en-cours.md`, `roadmap.md`, `trois-mondes.md` (+22) |
 
 ## Chiffres du jour
 
-`0,067` · `0,334` · `0,000`
+`4,27 ms` · `0,013` · `0,067` · `0,334` · `0,000`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
 ## Sessions actives ce jour
 
 - `757b47b5-f578-4090-a0a9-84794bf7e342` — Session bloquée plusieurs heures (début 2026-11-26 17:08, 17.1 h) → [rapport](../sessions/757b47b5-f578-4090-a0a9-84794bf7e342/rapport.md) · [digest](../sessions/757b47b5-f578-4090-a0a9-84794bf7e342/digest.md)
-- `868aa6c8-7570-437a-a51a-c50d37c2e49c` — Comparaison Drave natif et Panini-nipada (début 2026-11-27 08:10, 8.2 h) → [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md)
+- `868aa6c8-7570-437a-a51a-c50d37c2e49c` — Comparaison Drave natif et Panini-nipada (début 2026-11-27 08:10, 8.4 h) → [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md)
 
 ## Mesures et rapports touchés
 
 - [reports/INDEX.md](../../reports/INDEX.md)
 - [reports/README.md](../../reports/README.md)
+- [reports/rapport-bloc-preuve.md](../../reports/rapport-bloc-preuve.md)
 - [reports/rapport-ecart-natif-nipada.md](../../reports/rapport-ecart-natif-nipada.md)
 - [reports/rapport-rsn-atomes.md](../../reports/rapport-rsn-atomes.md)
 - [reports/rapport-sonde-atomes.md](../../reports/rapport-sonde-atomes.md)
+- [reports/rapport-v14-francais.md](../../reports/rapport-v14-francais.md)
 
 <!-- notes -->
 La question du jour : **l'écart entre le modèle natif Drave et Panini-Nipada**. Le piège était de le

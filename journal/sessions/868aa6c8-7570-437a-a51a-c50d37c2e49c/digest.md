@@ -5276,3 +5276,54 @@ ok
 ⏵ Commit des résultats N6.3a/N6.4 et des scripts de la nuit
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/v14_francais.py tools/chef_v14.py tools/extraire_tmx.py tools/bloc_preuve.py tools/nuit-27-11.sh tools/lance-nuit-27-11.sh reports/rapport-v14-francais.md reports/v14-francais.json reports/v14-lexique-fr.json reports/ra … [439 caractères tronqués]`
+
+  ```
+create mode 100644 tools/extraire_tmx.py
+ create mode 100755 tools/lance-nuit-27-11.sh
+ create mode 100755 tools/nuit-27-11.sh
+ create mode 100644 tools/v14_francais.py
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && DELAI=600 JOURNAUX=work/portes-1127-18h10 PORTES=\"document budget etat sessions tableaux registre produit ressources memoire bloc-tableaux\" nohup bash tools/toutes-les-portes.sh > /tmp/portes5.log 2>&1 & echo lancé; sleep 30; pgrep … [156 caractères tronqués]`
+
+  ```
+started background job bash-234
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && pgrep -fa \"nuit-27-11|toutes-les-portes\" | grep -v pgrep | head -6; echo \"---\"; tail -4 /tmp/portes5.log", "description": "Check scheduler and gate progress"}`
+
+  ```
+2147601 bash -c sleep 11215; bash tools/nuit-27-11.sh > work/nuit-27-11/nuit.log 2>&1; echo FINI >> work/nuit-27-11/nuit.log
+2147602 bash -c sleep 45415; bash tools/toutes-les-portes.sh > work/nuit-27-11/portes-05h.log 2>&1; echo FINI >> work/nuit-27-11/portes-05h.log
+2152098 bash tools/toutes-les-portes.sh
+---
+=== PASSE COMPLÈTE DES PORTES (10 portes, borne 600 s) ===
+    journaux : work/portes-1127-18h10
+  ```
+
+- **bash** `{"command": "sleep 240; tail -14 /tmp/portes5.log; echo \"=== registre ===\"; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && awk '$1 ~ /^porte-/ {print $1, $2}' work/portes-1127-18h10/registre.txt 2>/dev/null", "description": "Wait for targeted gates", "timeoutMs": 300000}`
+
+  ```
+journaux : work/portes-1127-18h10
+  porte-bloc-tableaux    ✅                           1 s  ✅ porte bloc tableaux verte
+  porte-budget           ✅                          44 s    ✅ paires depassees : nommees (total, budget, pas, plafond), code 9, AUCUNE perplexite
+  porte-document         ✅                           6 s  ✅ porte document verte
+  porte-etat             ✅                           0 s  ✅ porte état verte : aucun fait commité après le dernier état
+  porte-memoire          ✅                          11 s  PORTE TENUE : la mémoire retient les K derniers signaux HORS du réseau, exactement, sans
+  porte-produit          ✅                         165 s  ✅ porte produit verte
+  porte-registre         ✅                          14 s    ✅ région absente : refusée en la nommant (code 2), rien n'est calculé
+  porte-ressources       ✅                           1 s  ✅ porte ressources verte : autotest 9 cas, registre cohérent, GPU réservés à Drave
+  porte-sessions         ✅                           0 s  PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+  porte-tableaux         ✅                           2 s    ✅ la page vivante date du dernier
+… [363 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-234 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && DELAI=600 JOURNAUX=work/portes-1127-18h10 PORTES="document budget etat sessions tableaux registre produit ressources memoire bloc-tableaux" nohup bash tools/toutes-les-portes.sh > /tmp/portes5.log 2>&1 & echo lancé; sleep 30; pgrep -fa "nuit-27-11|toutes-les-portes" | grep -v pgrep | head -5) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ État final avant la nuit : passe 10/10, nuit armée
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib, re\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\ns=s.replace(\"**Mis à jour : 2026-11-27, 17 h 50 HNE (N6 : cible V14 française et bloc preuve ; nuit 30 k + chef ; passe ciblée à rej … [1052 caractères tronqués]`
