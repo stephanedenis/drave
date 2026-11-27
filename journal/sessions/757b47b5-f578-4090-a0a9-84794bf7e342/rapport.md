@@ -7,14 +7,14 @@
 | Identifiant | `757b47b5-f578-4090-a0a9-84794bf7e342` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-26 17:08 |
-| Durée | 2.2 h |
-| Tours | 2 |
-| Messages | 173 |
-| Appels d'outils | 171 |
-| Fichiers touchés | 4 |
-| Commandes | 126 |
+| Durée | 4.4 h |
+| Tours | 3 |
+| Messages | 192 |
+| Appels d'outils | 191 |
+| Fichiers touchés | 5 |
+| Commandes | 145 |
 | Sous-agents | 6 |
-| Commits | 5 |
+| Commits | 6 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -22,6 +22,8 @@
 **Tour 1** — la session f0a900f6-8039-4d1e-b9c5-c2526111472c est restée coincée pendant de nombreuses heures. que s'est-il passé
 
 **Tour 2** — applique ça. assure-toi aussi qu'on utilise beaucoup les subagents pour toutes les tâches agin que l'agent principal soit toujours en coordination
+
+**Tour 3** — as-tu des travaux de nuit de planifié? Si oui, go!
 
 ## 2. Déroulé, étape par étape
 
@@ -76,7 +78,7 @@ Le texte des deux messages interrompus est littéralement `**the **the **the **t
 
 ### Tour 2 — applique ça. assure-toi aussi qu'on utilise beaucoup les subagents pour toutes les tâches agin que l'agent principal soi … [26 caractères tronqués]
 
-*141 appels d'outils.* Actions notables :
+*142 appels d'outils.* Actions notables :
 
 - bash — Size key docs and inspect uncommitted code diff
 - bash — Inspect gates, GPU state and DSH profile config
@@ -92,11 +94,64 @@ Le texte des deux messages interrompus est littéralement `**the **the **the **t
 - bash — Locate rule 10 text exactly
 - read
 - bash — Inspect commit hook and session dir
-- … et 106 autres
+- … et 107 autres
 
 **Synthèse produite :**
 
-⏵ Re-passe ciblée pour un registre unique 9/9
+⏵ Bilan final et livraison
+
+\## Ce qui est appliqué
+
+**Les garde-fous (le « ça »).**
+
+| garde | où | état |
+|---|---|---|
+| Détecteur de boucle | [`tools/garde_boucle.py`](tools/garde_boucle.py) (298 lignes) | livré, testé : rc=1 sur la trace f0a900f6, signale **3 pas**, **263/266** propres |
+| Règle des 30 min | `AGENTS.md` §10 + [`continuite.md`](docs/methode/continuite.md) §3 | en vigueur : Échap → trace → relance étroite |
+| Coordination | `AGENTS.md` §10 + `continuite.md` §2 | l'agent principal garde l'état, l'intégration, les portes, le commit |
+| Plafond de sortie | `~/.dsh/profiles/dsh-tui/cordis.patch.yml` | `maxTokens` **256 000 → 32 768** (÷8), effectif au **prochain démarrage** de DSH |
+| Effort de raisonnement | profil | déjà `high` par défaut ; la session coincée était en `max` |
+
+**Le retournement `dp4a`.** La conclusion du 25/11 était fausse : le test finissait par `ptxas … | head -1; echo rc=$?` — le code retour lu était celui de `head` — et la syntaxe essayée (`.s8.s8`) n'existe pas. Avec **`.s32.s32`**, `ptxas` accepte (32/32), le driver charge (JIT rc=0), le SASS émet `IDP.4A.S8.S8` et le résultat est **exact** (écart **0,0e0**). Mesures sur 5 passes : **×1,14–1,31** sur la tête complète, mais **×0,78–0,97** sur la tête réduite à 8 192 lignes — le contrôle négatif qui interdit d'y voir un artefact. La tête n'est pas bornée par le calcul entier (~**320 GMAC/s**), le goulot est le chemin de données. Chemin **opt-in** (`--gpu-banc-lot-dp4a`), erratum ajouté à l'ancienne fiche.
+
+**Les 27 h.** 2 pas longs (8,79 h + 18,30 h) + un pas intermédiaire (50 min 53 s), **43 434 fragments**, répétition `**the` **89,0 %** puis **97,4 %**, délai moyen 1 739 → 2 610 ms (max **81 570 ms**), délai qui monte de 11 ms à 5,1 s par décile. Ni outil bloqué (368/368) ni réseau : la porte `maxTokens` 256 k + `reasoningEffort: max`, sans échéance.
+
+\## La coordination par sous-agents (ta consigne)
+
+Six sous-agents en deux vagues, briefs autoporteurs, aucun ne touchant `en-cours`/`roadmap`/`AGENTS`/`journal` ni committant :
+
+| sous-agent | mission | résultat |
+|---|---|---|
+| `6ee5cc59` | matrice ptxas | **a cassé le faux négatif** : `.s32.s32` passe |
+| `7d0c7158` | nettoyage puis relance `dp4a` | GPU réparé, noyau corrigé, **5 passes** mesurées |
+| `8408de2b` | outil | `garde_boucle.py` + auto-test et robustesse (trace tronquée, `--json`, `--toutes`) |
+| `ac3f3c09` | méthode | `continuite.md` §2 et §3, **1 158 mots** (budget T0 tenu) |
+| `7b1200d5` | fiche dp4a | 
+… [1658 caractères tronqués]
+
+### Tour 3 — as-tu des travaux de nuit de planifié? Si oui, go!
+
+*19 appels d'outils.* Actions notables :
+
+- bash — Inventory prepared night scripts and plans
+- bash — Read the never-waiting queue and remaining work
+- bash — Find N-run tooling and porte propre scripts
+- bash — Read last night script and check GPU/disk
+- bash — Read prepared native night chains
+- bash — Inspect last N4 run artifacts and corpus
+- bash — Read palier-1 report and latest PPL results
+- bash — Look for fresh corpora and the clean-gate tool
+- bash — Inspect fresh corpora and the clean-gate definition
+- bash — Check clean-gate inputs and options
+- bash — Check script versioning and smoke-test the clean gate
+- bash — Check GPU guard allowlist rules
+- bash — Read GPU guard implementation
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-26-11/nuit-suite.sh`
+- … et 5 autres
+
+**Synthèse produite :**
+
+⏵ Versionnage du script de nuit et mise à jour de l'état
 
 ## 3. Travail accompli
 
@@ -108,6 +163,7 @@ Le texte des deux messages interrompus est littéralement `**the **the **the **t
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/AGENTS.md` | 0 | 6 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md` | 0 | 2 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 0 | 3 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-26-11/nuit-suite.sh` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -160,7 +216,7 @@ Le texte des deux messages interrompus est littéralement `**the **the **the **t
 - **T2** Inspect commit hook and session dir
 - **T2** Check session status, timers, archiver CLI
 - **T2** Inspect sessions gate and plan template
-- … et 86 autres
+- … et 105 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -288,10 +344,11 @@ Le texte des deux messages interrompus est littéralement `**the **the **the **t
 
 ## 5. Erreurs rencontrées
 
-2 sorties en erreur ou divergentes. Les premières :
+3 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : seq    4 11-24 20:15:25 agent/inbox/spliced        SPLICED: étudie la faisabilité d'optimiser les flux d'événement en utilisant une approche une appro target=next-turn seq    5 11-24 20:15:25 turn/sta
 - **T2** : diff drave-core vs HEAD : (vide = identique) === noyaux lot dans le PTX committé === 17 0 === .cu === 0 [exit code: 1]
+- **T3** : #!/bin/bash # nuit-24-11.sh — la nuit du 24 au 25/11 : le PAS d'apprentissage (l'artefact) et les listes longues. # # POURQUOI CETTE CAMPAGNE. Le plan 2×2 du 24/11 a montré que le signe de l'écart den
 
 ## 6. Commits
 
@@ -300,4 +357,5 @@ Le texte des deux messages interrompus est littéralement `**the **the **the **t
 - ÉTAT — 26/11 : DP4A VIVANT ET 27 H EN DEUX PAS DANS L'ÉTAT ; PASSE CIBLÉE 9/9, PASSE COMPLÈTE ARRÊTÉE À 33/94 (À REJOUER)" 2>&1 | tail -4
 - JOURNAL — L'ÉTAT DU 26/11 RATTACHÉ (PASSE CIBLÉE 9/9, COMPLÈTE À REJOUER)" 2>&1 | tail -4
 - ÉTAT — PASSE CIBLÉE 10/10 VERTE (REGISTRE 19 h 19) ; COMPLÈTE ARRÊTÉE À 33/94, À REJOUER" 2>&1 | tail -4
+- ÉTAT — NUIT DU 26-27/11 : LE PALIER 1 CONTINUÉ (2 GRAINES, 80 K PAS) ; WIKITEXT2 ET PORTE PROPRE À CHAQUE TRANCHE" 2>&1 | tail -4
 

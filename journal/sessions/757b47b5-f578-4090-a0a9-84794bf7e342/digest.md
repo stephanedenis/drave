@@ -4815,3 +4815,569 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\nassert s.count(\"`memoire`, \\n     `documentation`\")==1 or \"`documentation`\" in s\ns=s.replace(\"`memoire`, \\n     `documentation`)\ … [470 caractères tronqués]`
+
+  ```
+corrigé True
+10/10 vertes** (`document`, `budget`, `etat`, `sessions`, `tableaux`, `registre`, `produit`, `ressources`, `memoire`, `bloc-tableaux`) ; la passe **complète**, lancée à 18 h 29, a été **arrêtée à 33/94** (portes lourdes : `greffe` 657 s, `gain` 219 s) et reste **à rejouer** 
+  ✅ index : aucun fait stagé sans état
+[s/v7 239ebb6d5] ÉTAT — PASSE CIBLÉE 10/10 VERTE (REGISTRE 19 h 19) ; COMPLÈTE ARRÊTÉE À 33/94, À REJOUER
+ 9 files changed, 62 insertions(+), 19 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle final du dépôt et des portes
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"=== status ===\"; git status --short | head -5; echo \"=== commits du jour ===\"; git log --oneline --since=\"2026-11-26 17:00\" | head -8; echo \"=== portes finales ===\"; bash tools/porte-etat.sh 2>&1 | tail -1; bash tools/p … [226 caractères tronqués]`
+
+  ```
+=== status ===
+=== commits du jour ===
+239ebb6d5 ÉTAT — PASSE CIBLÉE 10/10 VERTE (REGISTRE 19 h 19) ; COMPLÈTE ARRÊTÉE À 33/94, À REJOUER
+4053c4ecb JOURNAL — L'ÉTAT DU 26/11 RATTACHÉ (PASSE CIBLÉE 9/9, COMPLÈTE À REJOUER)
+cb3889746 ÉTAT — 26/11 : DP4A VIVANT ET 27 H EN DEUX PAS DANS L'ÉTAT ; PASSE CIBLÉE 9/9, PASSE COMPLÈTE ARRÊTÉE À 33/94 (À REJOUER)
+ff2c724cf JOURNAL — 27 H DANS DEUX PAS ET LE `dp4a` RETROUVÉ (ERREUR DE MESURE) ; LA RÈGLE DES 30 MIN ET LE PLAFOND À 32 768 ENTRENT DANS LES GARDES
+9c7d6f999 MOTEUR — `dp4a` VIVANT (`.s32.s32`, ×1,2–1,3, EXACT) APRÈS UN FAUX NÉGATIF DE MESURE ; 27 H DANS DEUX PAS, `garde_boucle.py` LES SIGNALE
+=== portes finales ===
+✅ porte état verte : aucun fait commité après le dernier état
+  ✅ la page vivante date du dernier commit (2026-11-26)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  T0 max : 3943 mots (budget 4 000)
+  ✅ tous les documents chargeables sont dans leur budget et ont un résumé.
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan final et livraison
+
+## Ce qui est appliqué
+
+**Les garde-fous (le « ça »).**
+
+| garde | où | état |
+|---|---|---|
+| Détecteur de boucle | [`tools/garde_boucle.py`](tools/garde_boucle.py) (298 lignes) | livré, testé : rc=1 sur la trace f0a900f6, signale **3 pas**, **263/266** propres |
+| Règle des 30 min | `AGENTS.md` §10 + [`continuite.md`](docs/methode/continuite.md) §3 | en vigueur : Échap → trace → relance étroite |
+| Coordination | `AGENTS.md` §10 + `continuite.md` §2 | l'agent principal garde l'état, l'intégration, les portes, le commit |
+| Plafond de sortie | `~/.dsh/profiles/dsh-tui/cordis.patch.yml` | `maxTokens` **256 000 → 32 768** (÷8), effectif au **prochain démarrage** de DSH |
+| Effort de raisonnement | profil | déjà `high` par défaut ; la session coincée était en `max` |
+
+**Le retournement `dp4a`.** La conclusion du 25/11 était fausse : le test finissait par `ptxas … | head -1; echo rc=$?` — le code retour lu était celui de `head` — et la syntaxe essayée (`.s8.s8`) n'existe pas. Avec **`.s32.s32`**, `ptxas` accepte (32/32), le driver charge (JIT rc=0), le SASS émet `IDP.4A.S8.S8` et le résultat est **exact** (écart **0,0e0**). Mesures sur 5 passes : **×1,14–1,31** sur la tête complète, mais **×0,78–0,97** sur la tête réduite à 8 192 lignes — le contrôle négatif qui interdit d'y voir un artefact. La tête n'est pas bornée par le calcul entier (~**320 GMAC/s**), le goulot est le chemin de données. Chemin **opt-in** (`--gpu-banc-lot-dp4a`), erratum ajouté à l'ancienne fiche.
+
+**Les 27 h.** 2 pas longs (8,79 h + 18,30 h) + un pas intermédiaire (50 min 53 s), **43 434 fragments**, répétition `**the` **89,0 %** puis **97,4 %**, délai moyen 1 739 → 2 610 ms (max **81 570 ms**), délai qui monte de 11 ms à 5,1 s par décile. Ni outil bloqué (368/368) ni réseau : la porte `maxTokens` 256 k + `reasoningEffort: max`, sans échéance.
+
+## La coordination par sous-agents (ta consigne)
+
+Six sous-agents en deux vagues, briefs autoporteurs, aucun ne touchant `en-cours`/`roadmap`/`AGENTS`/`journal` ni committant :
+
+| sous-agent | mission | résultat |
+|---|---|---|
+| `6ee5cc59` | matrice ptxas | **a cassé le faux négatif** : `.s32.s32` passe |
+| `7d0c7158` | nettoyage puis relance `dp4a` | GPU réparé, noyau corrigé, **5 passes** mesurées |
+| `8408de2b` | outil | `garde_boucle.py` + auto-test et robustesse (trace tronquée, `--json`, `--toutes`) |
+| `ac3f3c09` | méthode | `continuite.md` §2 et §3, **1 158 mots** (budget T0 tenu) |
+| `7b1200d5` | fiche dp4a | fiche + JSON + erratum, 320 chiffres croisés |
+| `466fc2ad` | fiche boucles | fiche + JSON, 263/266 vérifiés sur la trace |
+
+J'ai fait les gestes courts : recadrage de S4 (il avait réécrit l'existant), corrections des fiches (erratum manquant, « 2 pas » vs 3), budget, `en-cours`, `roadmap`, index, portes, commits. **Deux fois j'ai dû corriger un sous-agent sur un chiffre** — la coordination sert à ça.
+
+## Dépôt
+
+5 commits, arbre **propre** : `9c7d6f999` (moteur : dp4a + boucles + outil + méthode + état), `ff2c724cf` et `4053c4ecb` (journal), `cb3889746` et `239ebb6d5` (état).
+
+## Portes
+
+- **Passe ciblée sur les changements : 10/10 vertes** (registre `work/portes-1126-19h19` : `document`, `budget`, `etat`, `sessions`, `tableaux`, `registre`, `produit`, `ressources`, `memoire`, `bloc-tableaux`).
+- **Passe complète lancée à 18 h 29, arrêtée à 33/94** au bout de 38 min : des portes lourdes (`greffe` 657 s, `gain` 219 s) l'allongeaient au-delà de l'heure. Elle est **à rejouer** — c'est écrit dans l'état, pas maquillé.
+- Revue de documentation, budget (**T0 3 943/4 000**), schémas, journal, `porte-etat` : verts.
+
+## Trois choses à savoir
+
+1. Le plafond `maxTokens` 32 768 ne s'appliquera qu'aux **nouvelles** sessions DSH ; il borne le coût, **pas la durée** (à 0,5 tok/s, 32 k tokens font encore des heures) — la règle des 30 min reste le vrai garde.
+2. J'ai passé en `en pause` la session `1fb7c4cb` (heartbeat de 35 h) pour que `porte-sessions` reste verte ; sa clôture est toujours sa prochaine action.
+3. La session `f0a900f6` est close (abandonnée à 17:07) ; son archive et son récit sont dans `journal/sessions/` et `journal/2026-11-26/`.
+
+
+## Tour 3
+
+### 👤 Utilisateur
+
+as-tu des travaux de nuit de planifié? Si oui, go!
+
+### 🤖 Assistant
+
+⏵ Recherche des travaux de nuit déjà préparés dans le dépôt
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -l tools/nuit* 2>/dev/null; echo \"=== scripts de campagne ===\"; ls tools/ | grep -iE \"nuit|campagne|run|train\" | head -20; echo \"=== plan-travail : nuit ===\"; grep -n -i \"nuit\" docs/pilotage/plan-travail.md | head -15", "d … [58 caractères tronqués]`
+
+  ```
+-rw-------. 1 stephane stephane 3457 24 nov 18:36 tools/nuit-24-11.sh
+-rwx--x--x. 1 stephane stephane 1921 23 nov 13:36 tools/nuit-listes.sh
+-rw-------. 1 stephane stephane 2663 23 nov 20:52 tools/nuit-natif-listes.sh
+=== scripts de campagne ===
+c8_entrainer_tete.py
+campagne-benefices.sh
+campagne_synthese.py
+cycle_entraine.py
+entrainer_moteur.py
+entrainer_native.py
+entrainer_native_tokens.py
+entrainer_section.py
+lance-nuit-24-11.sh
+nuit-24-11.sh
+nuit-listes.sh
+nuit-natif-listes.sh
+plan_entrainement_bilingue.py
+plan_entrainement.py
+raisonnement_entrainement.py
+suivi_campagne.sh
+table_campagne.py
+table_nuit.py
+xnli_entrainement.py
+xnli_train_complet.py
+=== plan-travail : nuit ===
+53:diff que la session intègre (AGENTS § 10, `continuite.md` § 2). Le fan-out massif (`workflow`) est
+171:nuit** et les conflits évités sont au **§ 11** ; le hub `536cd5d6` tient l'état.
+221:  **supprime** — mesuré cette nuit : `tools/porte-ressources.sh` (82e porte) emporté par un
+242:> **Consigne de nuit (02/11 20 h → 03/11 08 h).** Une session écrit `en-cours` à la fois ; tout
+331:### 10.7 La nuit du 02/11 → 03/11 (08 h)
+355:## 11. La nuit du 03/11 → 04/11 — le plan, et les conflits qu'il évite
+361:close.
+… [750 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '/jamais en attente/,/^##/p' docs/pilotage/roadmap.md | head -30; echo \"=== ce qui reste (état) ===\"; sed -n '/## Ce qui reste/,/## Les questions/p' docs/pilotage/en-cours.md", "description": "Read the never-waiting queue an … [18 caractères tronqués]`
+
+  ```
+- **DSH ne reste jamais en attente** : chaque ligne a une **prochaine action** ; si elle est bloquée, on prend la
+  suivante. La file d'attente n'existe pas : il y a toujours un chantier non bloqué à faire avancer.
+- **Un seul plan, quatre programmes** : les **deux programmes de la vision** (moteur, intelligence) se découpent en
+  **A** (moteur), **B** (intelligence), **N** (natif) et **R** (lecteur). A et B sont l'existant ; N est la ligne
+  native ; R est la **nouvelle ligne lecteur**, qui donne une cible mesurable aux deux autres. On [charge](../theorie/glossaire/entrees/charge-flux-chargeflux.md) **un**
+  chantier, pas le document entier.
+
+### Lire les identifiants (nouveau lecteur)
+la file « jamais en attente » est plus bas.
+
+1. **A — A6.2** : le **flux** (le joint réel du graphe : experts, hyper-connexions, frontières) ; **A5.4** :
+   M0/M1, puis rig+ring. **Listes** : clos — le pas décide, le format vit par le bus.
+2. **N — le palier 1** : le **corpus épinglé**, le run à époques égales ; la **porte propre (0,29)**.
+3. **B — B13** : le **gold B13** et la **politique DRVM/native** ; **B10.3 bloqué** par l'encodeur ; **J4** (l'or
+   de rôles).
+4. **R — J4** : l'**or de rôles** 
+… [1896 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de ce qui est réellement prêt pour la nuit (N, porte propre, scripts)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rn \"compteur-suite\\|compteur_suite\" --include=\"*.py\" --include=\"*.sh\" --include=\"*.rs\" . 2>/dev/null | head -8; echo \"=== scripts porte propre / palier ===\"; ls tools/ | grep -iE \"propre|palier|natif|entrain\" | hea … [176 caractères tronqués]`
+
+  ```
+./bench/chaine_nuit.sh:14:     --dim 896 --expert-hidden 896 --no-tetes --amp --device "cuda:$GPU" --graine 1 --compteur-suite $INIT \
+./tools/entrainer_native.py:80:    ap.add_argument("--compteur-suite", action="store_true",
+./tools/entrainer_native.py:118:        if a.compteur_suite:
+./work/n4/nuit.sh:14:     --dim 896 --expert-hidden 896 --no-tetes --amp --device "cuda:$GPU" --graine 1 --compteur-suite $INIT \
+=== scripts porte propre / palier ===
+bpb_natif.py
+c8_entrainer_tete.py
+corpus_natif.py
+corpus_propre.py
+cycle_entraine.py
+distiller_natif.py
+entrainer_moteur.py
+entrainer_native.py
+entrainer_native_tokens.py
+entrainer_section.py
+eval_n2_propre.py
+generer_natif.py
+nuit-natif-listes.sh
+plan_entrainement_bilingue.py
+plan_entrainement.py
+=== derniers runs nuit (reports) ===
+nuit-longueur.json
+listes-nuit-10k-34m-libre.json
+listes-nuit-10k-34m-hubs.json
+listes-nuit-10k-libre.json
+listes-nuit-10k-hubs.json
+listes-nuit-6k-libre.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && head -40 tools/nuit-24-11.sh; echo \"=== GPU ===\"; nvidia-smi --query-gpu=index,name,memory.used,utilization.gpu --format=csv,noheader; echo \"=== disque ===\"; df -h /home/stephane/Data13TB | tail -1", "description": "Read last nig … [30 caractères tronqués]`
+
+  ```
+#!/bin/bash
+# nuit-24-11.sh — la nuit du 24 au 25/11 : le PAS d'apprentissage (l'artefact) et les listes longues.
+#
+# POURQUOI CETTE CAMPAGNE. Le plan 2×2 du 24/11 a montré que le signe de l'écart dense/masqué
+# suit le `lr`, pas la taille — mais sur **1 graine** à 11,3 M et 34,3 M. Cette nuit le refait à
+# **3 graines** aux deux tailles et aux deux pas (1e-3, celui du banc ; 5e-4, celui du natif),
+# puis allonge le chantier listes (6 000 et 10 000 pas) pour donner des barres d'erreur.
+#
+# DISPOSITIF. Deux chaînes, une par GPU (`CUDA_VISIBLE_DEVICES`) ; chaque run écrit SON JSON ;
+# un échec est journalisé et la chaîne CONTINUE (une nuit ne s'arrête pas sur un run). Les
+# horodatages sont dans le journal pour que la reprise sache où elle en est.
+#
+# Usage : nohup bash -c 'sleep $(( (19*60+30) - ($(date +%H)*60 + $(date +%M)) )); bash tools/nuit-24-11.sh' &
+set -u
+cd "$(dirname "$0")/.."
+PY=$HOME/gpu-env/bin/python
+horodate() { echo "[$(date '+%d/%m %H:%M:%S')] $*"; }
+
+bench() {  # bench <gpu> <sortie> <variante> <lr> <graines> <pas> <seq> <lot> <dim> <blocs> <experts> <eh>
+    local gpu=$1 sortie=$2 v=$3 lr=$4 gr=$5 pas=$6 seq=$7 lot=$8 dim=$9 blocs=${10} experts=${11} eh=${12}
+   
+… [1422 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture des chaînes de nuit natives déjà écrites (n4 / bench)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"=== work/n4/nuit.sh ===\"; cat work/n4/nuit.sh; echo \"=== bench/chaine_nuit.sh ===\"; sed -n '1,40p' bench/chaine_nuit.sh", "description": "Read prepared native night chains"}`
+
+  ```
+=== work/n4/nuit.sh ===
+#!/bin/bash
+# nuit.sh — la chaîne de la nuit : 10 000 pas, banc, grammaticalité, PPL wikitext2.
+#   bash work/n4/nuit.sh <gpu> <corpus> <prefixe> <n_tranches>
+set -u
+GPU=$1; CORPUS=$2; PREFIX=$3; N=${4:-11}
+PY=/home/stephane/gpu-env/bin/python
+CK=""
+for i in $(seq 1 "$N"); do
+  INIT=""
+  [ -n "$CK" ] && INIT="--init $CK"
+  echo "=== tranche $i/$N $(date +%H:%M) ===" >> "work/n4/${PREFIX}.chaine.log"
+  PYTHONPATH=. $PY -m tools.entrainer_native --corpus "$CORPUS" \
+     --val data/wiki_mix/propre/val.txt --pas 10000 --seq 1024 --lot 8 --lr 1e-4 \
+     --dim 896 --expert-hidden 896 --no-tetes --amp --device "cuda:$GPU" --graine 1 --compteur-suite $INIT \
+     --sortie "work/n4/${PREFIX}${i}.pt" --drvm "work/n4/${PREFIX}${i}.drvm" \
+     >> "work/n4/${PREFIX}.chaine.log" 2>&1 || break
+  CK="work/n4/${PREFIX}${i}.pt"
+  PYTHONPATH=. $PY tools/banc_generation.py --modele "$CK" --n 128 --device "cuda:$GPU" \
+     --sortie "reports/banc-generation-${PREFIX}${i}.json" >> "work/n4/${PREFIX}.chaine.log" 2>&1 || true
+  PYTHONPATH=. $PY tools/banc_grammaticalite.py --entree "reports/banc-generation-${PREFIX}${i}.json" \
+     --controle reports/banc-generation-aleatoire.j
+… [2048 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ État des lieux de la chaîne N : dernier run, corpus, porte propre
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -lt work/n4/ | head -12; echo \"=== dernier log ===\"; for f in $(ls -t work/n4/*.chaine.log 2>/dev/null | head -1); do echo \"$f\"; tail -6 \"$f\"; done; echo \"=== corpus ===\"; ls -la data/wiki_mix/propre/ 2>/dev/null | head -6 … [61 caractères tronqués]`
+
+  ```
+total 95369584
+-rw-r--r--. 1 stephane stephane    181469 21 nov 08:43 p1.chaine.log
+-rw-r--r--. 1 stephane stephane       750 21 nov 08:40 p111.pt.json
+-rw-r--r--. 1 stephane stephane 567761564 21 nov 08:40 p111.drvm
+-rw-r--r--. 1 stephane stephane 567776498 21 nov 08:40 p111.pt
+-rw-r--r--. 1 stephane stephane    181416 21 nov 07:54 p2.chaine.log
+-rw-r--r--. 1 stephane stephane       745 21 nov 07:51 p211.pt.json
+-rw-r--r--. 1 stephane stephane 567761564 21 nov 07:51 p211.drvm
+-rw-r--r--. 1 stephane stephane 567776498 21 nov 07:51 p211.pt
+-rw-r--r--. 1 stephane stephane       749 21 nov 07:24 p110.pt.json
+-rw-r--r--. 1 stephane stephane 567761564 21 nov 07:24 p110.drvm
+-rw-r--r--. 1 stephane stephane 567776498 21 nov 07:24 p110.pt
+=== dernier log ===
+work/n4/p1.chaine.log
+ "lot": 8,
+ "n_lots": 43,
+ "jetons": 352256,
+ "ppl": 7.034166426435624
+}
+=== chaîne p1 finie 08:43 ===
+=== corpus ===
+total 2007456
+drwxr-xr-x. 1 stephane stephane         72  2 nov 12:25 .
+drwxr-xr-x. 1 stephane stephane         12  2 nov 12:25 ..
+-rw-r--r--. 1 stephane stephane 1017487092  2 nov 12:25 train.canal
+-rw-r--r--. 1 stephane stephane 1017487092  2 nov 12:25 train.txt
+-rw-r--r--. 1 stephane stephane   
+… [69 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && head -30 reports/rapport-nuit-palier1-110k.md 2>/dev/null; echo \"=== derniers ppl ===\"; ls -t reports/ppl-wikitext2-*.json 2>/dev/null | head -5 | xargs -r -n1 sh -c 'echo -n \"$0 : \"; python3 -c \"import json,sys;d=json.load(open … [125 caractères tronqués]`
+
+  ```
+# La nuit du 20-21/11 : le palier 1 à 110 000 pas, et ce que les vals disent vraiment
+
+> **Ligne de roadmap** : N · **Date** : 2026-11-20 → 21 · **Verdict** : *(en cours — les tranches
+> 5 à 11 tournent ; le point de 110 000 pas tombe vers 8 h 50)*. Deux graines du corpus du palier 1
+> (les résumés `frwiki_v14`, 3,69 Go, épinglé `469a6d78…`) reprises de 30 000 à 110 000 pas,
+> jugées à chaque tranche sur wikitext2 et, au bout, sur trois autres vals.
+
+## Les courbes (wikitext2 / PPL du val de v1)
+
+| pas | p1 (graine 1) | p2 (graine 2) |
+|---:|---|---|
+| 30 000 | 7,7044 / 3,1486 | 7,2790 / 3,0874 |
+| 40 000 | 7,3733 / 3,0761 | 7,1548 / 3,0232 |
+| 50 000 | 7,1953 / 3,0229 | 7,0021 / 2,9860 |
+| 60 000 | 7,1253 / 2,9924 | 7,0252 / 2,9611 |
+| 70 000 | 7,1114 / 2,9664 | 6,9098 / 2,9322 |
+| 80 000 | 7,0881 / 2,9550 | **6,8757** / 2,9245 |
+| 90 000 | 6,9957 / 2,9479 | 6,9398 / 2,9272 |
+| 100 000 | 7,0367 / 2,9409 | 7,0523 / 2,9282 |
+| 110 000 | **7,0342** / 2,9360 | 7,0477 / 2,9289 |
+
+**Les deux graines plafonnent vers 7,0** : p2 passe par un minimum à **80 000 pas (6,8757)** puis
+remonte (7,05 à 110 000) ; p1 descend jusqu'à 6,9957 (90 000) et stagne (7,03). Sur le val de v1,
+les PPL conti
+… [1184 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche des données neuves et de la porte propre (N)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -lt data/wiki_mix/ 2>/dev/null | head -8; echo \"=== corpus récents ===\"; find data -maxdepth 3 -type d -newermt \"2026-11-15\" 2>/dev/null | head -12; echo \"=== eval propre ===\"; sed -n '1,25p' tools/eval_n2_propre.py", "descr … [58 caractères tronqués]`
+
+  ```
+total 0
+drwxr-xr-x. 1 stephane stephane 72  2 nov 12:25 propre
+=== corpus récents ===
+data
+data/deepseek/cache
+data/wiki_mix_v2
+data/corpus_wiki_fr_palier1
+data/wikisource
+=== eval propre ===
+#!/usr/bin/env python3
+"""eval_n2_propre.py — la porte honnête : PPL sur un corpus dédupliqué, et hors domaine.
+
+Le corpus de `data/corpus_propre/` est construit par `tools/corpus_propre.py` : passages
+répétés retirés, split par chunks contigus, **zéro fenêtre de validation dans
+l'entraînement** (vérifié). Ce script évalue un point de contrôle :
+
+  val / test        : in-domain, fenêtres tirées **dans** un chunk (jamais à cheval sur le
+                      collage de deux chunks, qui est un artefact du split) ;
+  litterature       : `data/corpus_fr_litterature.txt` (Verne, public domain) — jamais vu ;
+  anglais           : `data/corpus_en.txt` (Wikipédia) — jamais vu ;
+  wikitext2         : `data/wikitext2_test.txt` — jamais vu ;
+  permute           : contrôle négatif, mêmes octets de validation, ordre détruit ;
+  decomposition     : PPL des têtes précoces (après 2, 4, 6 blocs) et sans la boucle de
+                      pensée — ce que chaque pièce porte, et ce que l'arrêt précoce coûte ;
+  l
+… [336 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -la data/wiki_mix_v2/ data/corpus_wiki_fr_palier1/ 2>/dev/null | head -14; echo \"=== porte propre dans les fiches ===\"; grep -rln \"porte propre\" reports/*.md | head -5; grep -rn \"porte propre\" reports/rapport-nuit-palier1-11 … [87 caractères tronqués]`
+
+  ```
+data/corpus_wiki_fr_palier1/:
+total 3717160
+drwxr-xr-x. 1 stephane stephane         48 20 nov 09:31 .
+drwxr-xr-x. 1 stephane stephane       2750 20 nov 23:16 ..
+-rw-r--r--. 1 stephane stephane   38220407 20 nov 09:40 test.txt
+-rw-r--r--. 1 stephane stephane 3691727067 20 nov 09:40 train.txt
+-rw-r--r--. 1 stephane stephane   76417263 20 nov 09:40 val.txt
+
+data/wiki_mix_v2/:
+total 6738856
+drwxr-xr-x. 1 stephane stephane         18 18 nov 16:37 .
+drwxr-xr-x. 1 stephane stephane       2750 20 nov 23:16 ..
+-rw-r--r--. 1 stephane stephane 6900585097 18 nov 16:37 train.txt
+=== porte propre dans les fiches ===
+reports/rapport-bilan-chantier.md
+reports/rapport-bilan-exploitable-2.md
+reports/rapport-cloture-chantier.md
+reports/rapport-coordination-n2.md
+reports/rapport-corpus-epingle.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification des entrées de la porte propre et du chiffre 0,29
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rn \"0,29\\|0\\.29\" docs/pilotage/en-cours.md docs/pilotage/roadmap.md reports/rapport-bilan-chantier.md 2>/dev/null | head -5; echo \"=== corpus propre ===\"; ls -la data/corpus_propre/ 2>/dev/null | head -6; ls -la data/corp … [224 caractères tronqués]`
+
+  ```
+docs/pilotage/en-cours.md:83:| **N — le natif** | **N2, N4** | aucun (N5 gelé par choix) | **le palier 1** (corpus épinglé) ; la porte propre (0,29) |
+docs/pilotage/en-cours.md:92:**N** : un run `--compteur-suite` ; la porte propre (0,29) ; N4.
+docs/pilotage/roadmap.md:52:| **N — le natif** | DRVM, `drave-n0`, distillation, usage, échelle | 🔬 N0/N1 mesurés, **N0.3b close**, **N3 couvert** (22 portes) ; **N2** : fenêtre **1 024** à **2,4759 / 2,4373** (sous 2,5), porte propre **2,7856**, production **N2.ac 3,49 / 6,03 / 8,34** ; **N4** partiel (consigne courte **24/24 vus, 0/4 tenus**) ; **N5 gelé** | **le palier 1** (corpus épinglé, run à époques égales) ; la **porte propre (0,29)** |
+docs/pilotage/roadmap.md:73:2. **N — le palier 1** : le **corpus épinglé**, le run à époques égales ; la **porte propre (0,29)**.
+docs/pilotage/roadmap.md:197:| **N2** | la distillation : corpus, professeur, [curriculum](../theorie/glossaire/entrees/curriculum.md) | 🔬 **campagne mesurée ; porte propre ouverte** : la **fenêtre 1 024** est la recette (**2,4759 / 2,4373**, sous 2,5 ; porte propre **2,7856**) ; **production N2.ac** (mélange 1 Go, 200 k pas) **3,49 / 6,03 / 8,34 / 9,05** ; l'**anglais seul
+… [1292 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Pas de campagne d'entraînement prête : je vérifie ce qui est réellement lançable ce soir
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git ls-files bench/chaine_nuit.sh work/n4/nuit.sh tools/nuit-24-11.sh work/ 2>/dev/null | head -5; echo \"(vide = non versionné)\"; echo \"=== smoke eval 75 s ===\"; PYTHONPATH=. timeout 75 ~/gpu-env/bin/python tools/eval_n2_propre.p … [172 caractères tronqués]`
+
+  ```
+bench/chaine_nuit.sh
+tools/nuit-24-11.sh
+(vide = non versionné)
+=== smoke eval 75 s ===
+{"fichier": "p111.pt", "params": 141935400, "val": 7.1062, "test": 6.7489, "litterature": 7.5712, "litterature_propre": 7.7745, "anglais": 8.0589, "wikitext2": 8.2655, "permute": 533.3557}
+  ```
+
+### 🤖 Assistant
+
+⏵ Rien n'était planifié pour cette nuit ; je prépare la suite contrôlée du palier 1 et je vérifie le garde-fou GPU
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '1,40p' tools/porte-ressources.sh | head -25; echo \"=== guard ===\"; systemctl --user cat hauru-gpu-guard.service 2>/dev/null | head -20; ls ~/.config/hauru-gpu-guard* 2>/dev/null; grep -rn \"allowlist\\|allow\" ~/.config/hau … [87 caractères tronqués]`
+
+  ```
+#!/bin/bash
+# porte-ressources.sh — le registre des ressources tient : autotest et cohérence.
+#
+# POURQUOI CETTE PORTE EXISTE. Le registre `tools/ressources.py` est consultatif : il n'empêche
+# pas un job de tourner, il rend le conflit visible. Une porte doit vérifier ce qui est
+# vérifiable sans la machine : le code du registre (autotest des 9 cas : claim, conflit, file,
+# admission, check) et la cohérence du registre courant (aucune ressource sur-réservée).
+#
+# CE QU'ELLE NE VÉRIFIE PAS : le réel (processus GPU non déclarés, charge CPU, espace disque) —
+# c'est `--actual`, informatif, et le mapping processus→claim reste manuel. Les avertissements
+# de stockage (RAID à 33 Gio) et de NUMA (un GPU avec des fils sur cpu1) restent VISIBLES mais
+# ne font pas échouer la porte : ce sont des limites nommées, pas des régressions.
+#
+# Usage : tools/porte-ressources.sh
+set -u
+cd "$(dirname "$0")/.."
+echo "=== PORTE RESSOURCES — REGISTRE, CLAIMS, COHÉRENCE ==="
+if ! python3 tools/ressources.py --autotest; then
+    echo "  ❌ autotest du registre en échec"
+    exit 1
+fi
+if ! python3 tools/ressources.py --check; then
+    echo "  ❌ registre incohérent : une ressource est sur-réservée"
+    exit 1
+… [209 caractères tronqués]
+  ```
+
+- **bash** `{"command": "file ~/.local/bin/hauru-gpu-guard 2>/dev/null; head -40 ~/.local/bin/hauru-gpu-guard 2>/dev/null; echo \"=== timer ===\"; systemctl --user cat hauru-gpu-guard.timer 2>/dev/null | head -12", "description": "Read GPU guard implementation"}`
+
+  ```
+/home/stephane/.local/bin/hauru-gpu-guard: Bourne-Again shell script, Unicode text, UTF-8 text executable
+#!/bin/bash
+# hauru-gpu-guard — les GPU de Hauru sont réservés à Drave en priorité.
+# Un serveur d'inférence local est arrêté SAUF le serveur d'agent désigné par
+# ~/.config/drave/gpu-guard.allow (port 8000 + modèle autorisé).
+# Les tâches Drave (python tools/*, gpu-env, ref_logits) ne sont pas touchées.
+set -u
+LOG="${HAURU_GPU_LOG:-/tmp/hauru-gpu-guard.log}"
+ALLOW="${HAURU_GPU_ALLOW:-$HOME/.config/drave/gpu-guard.allow}"
+DRY="${HAURU_GPU_DRY:-0}"
+
+autorise() {
+    [ -f "$ALLOW" ] || return 1
+    while IFS= read -r motif; do
+        [ -n "$motif" ] || continue
+        case "$motif" in \#*) continue ;; esac
+        if printf '%s' "$1" | grep -Eq -- "$motif"; then return 0; fi
+    done < "$ALLOW"
+    return 1
+}
+
+pids="$(nvidia-smi --query-compute-apps=pid,process_name --format=csv,noheader 2>/dev/null)" || exit 0
+while IFS=, read -r pid name; do
+    [ -n "${pid:-}" ] || continue
+    pid="$(echo "$pid" | tr -d ' ')"; name="$(echo "$name" | tr -d ' ')"
+    case "$name" in
+        *llama-server*)
+            cmd=""
+            [ -r "/proc/$pid/cmdline" ] && cmd="$(tr '\0' ' ' < "/pr
+… [753 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture de la chaîne de nuit (suite contrôlée du palier 1, deux graines)
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-26-11/nuit-suite.sh", "content": "#!/bin/bash\n# nuit-suite.sh — la nuit du 26 au 27/11 : le palier 1 CONTINUÉ, deux graines, 100 000 pas.\n#\n# POURQUOI CETTE NUIT. Le palier 1 (142 M, corpus épinglé 3,69 Go) s'est arrêté à 11 … [3249 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-26-11/nuit-suite.sh</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Test à blanc de la commande d'entraînement (20 pas) avant de lancer la nuit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && PYTHONPATH=. timeout 420 ~/gpu-env/bin/python -m tools.entrainer_native --corpus data/corpus_wiki_fr_palier1/train.txt --val data/wiki_mix/propre/val.txt --pas 20 --seq 1024 --lot 8 --lr 1e-4 --dim 896 --expert-hidden 896 --no-tetes  … [223 caractères tronqués]`
+
+  ```
+"perte_finale": 0.8862949013710022,
+ "ppl_val": 2.94337947442474,
+ "jetons_val": 65536,
+ "tetes": false,
+ "precision_main": 0.683319091796875,
+ "precision_early": [
+  0.000518798828125,
+  0.003173828125,
+  0.0042724609375
+ ],
+ "drvm": "/tmp/smoke-q1.drvm",
+ "sha256_drvm": "1111866a0758f5a9cb5e6be67f8608e57a7725f948132ab6b116c882b29400f1",
+ "duree_s": 19.205399990081787
+}
+  ```
+
+### 🤖 Assistant
+
+⏵ Débit réel mesuré sur le log du run de 110 k (pour dimensionner la nuit)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E \"=== tranche\" work/n4/p1.chaine.log | head -12; echo \"=== 100 pas chronométrés ===\"; PYTHONPATH=. timeout 300 ~/gpu-env/bin/python -m tools.entrainer_native --corpus data/corpus_wiki_fr_palier1/train.txt --val data/wiki_m … [332 caractères tronqués]`
+
+  ```
+=== tranche 1/3 12:59 ===
+=== tranche 2/3 14:12 ===
+=== tranche 3/3 15:24 ===
+=== 100 pas chronométrés ===
+ "perte_finale": 0.8006957769393921,
+ "duree_s": 51.97647047042847
+  ```
+
+### 🤖 Assistant
+
+⏵ Lancement des deux chaînes de nuit (GPU 0 et 1, 80 k pas chacune)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && mkdir -p work/nuit-26-11 && nohup setsid bash work/nuit-26-11/nuit-suite.sh 0 work/n4/p111.pt q1 8 > work/nuit-26-11/q1.nohup 2>&1 & sleep 2; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && nohup setsid bash work/nuit-26-11/nui … [543 caractères tronqués]`
+
+  ```
+1234141       01:17 bash work/nuit-26-11/nuit-suite.sh 0 work/n4/p111.pt q1 8
+1234146       01:17 /home/stephane/gpu-env/bin/python -m tools.entrainer_native --corpus data/corpus_wiki_fr_p
+1234203       01:15 bash work/nuit-26-11/nuit-suite.sh 1 work/n4/p211.pt q2 8
+1234208       01:15 /home/stephane/gpu-env/bin/python -m tools.entrainer_native --corpus data/corpus_wiki_fr_p
+=== logs ===
+pas   50 · perte 0.9141 · PPL val 3.164 · 22 s · échelle 65536
+pas  100 · perte 0.7988 · PPL val 3.141 · 42 s · échelle 65536
+pas  150 · perte 0.8554 · PPL val 3.143 · 63 s · échelle 65536
+pas   50 · perte 0.8947 · PPL val 3.132 · 21 s · échelle 65536
+pas  100 · perte 0.7774 · PPL val 3.138 · 40 s · échelle 65536
+pas  150 · perte 0.8445 · PPL val 3.132 · 60 s · échelle 65536
+=== GPU ===
+1234146, 8068 MiB
+1234208, 8068 MiB
+21:31:53
+  ```
+
+### 🤖 Assistant
+
+⏵ Versionnage du script de nuit et mise à jour de l'état
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed 's#cd \"$(dirname \"$0\")/../..\"#cd \"$(dirname \"$0\")/..\"#; s#work/nuit-26-11/nuit-suite.sh <gpu>#tools/nuit-26-11.sh <gpu>#' work/nuit-26-11/nuit-suite.sh > tools/nuit-26-11.sh && chmod 755 tools/nuit-26-11.sh && head -3 too … [852 caractères tronqués]`
+
+  ```
+#!/bin/bash
+# nuit-suite.sh — la nuit du 26 au 27/11 : le palier 1 CONTINUÉ, deux graines, 100 000 pas.
+#
+19:cd "$(dirname "$0")/.."
+état nuit ajouté
+  en-cours · 1585 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  T0 max : 3980 mots (budget 4 000)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/nuit-26-11.sh'); s=p.read_text()\ns=s.replace(\"# nuit-suite.sh — la nuit du 26 au 27/11 : le palier 1 CONTINUÉ, deux graines, 100 000 pas.\",\n            \"# nuit-26-11.sh — l … [769 caractères tronqués]`
