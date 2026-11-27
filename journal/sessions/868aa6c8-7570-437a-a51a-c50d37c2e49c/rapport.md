@@ -7,15 +7,20 @@
 | Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
-| Durée | 8.0 h |
-| Tours | 3 |
-| Messages | 243 |
-| Appels d'outils | 246 |
-| Fichiers touchés | 14 |
-| Commandes | 209 |
+| Durée | 8.2 h |
+| Tours | 4 |
+| Messages | 274 |
+| Appels d'outils | 277 |
+| Fichiers touchés | 20 |
+| Commandes | 233 |
 | Sous-agents | 0 |
-| Commits | 10 |
+| Commits | 11 |
 | Compactages de contexte | 0 |
+
+## Objectifs déclarés
+
+- **create** — Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à chaque étape, un résultat mesuré, écrit, committé (fiche + JSON + état + journal), ou un blocage nommé. Cible prioritaire : N6.3a (une cible V14 française), puis N6.3b (le chef v14), N6.4 (le bloc preuve 
+… [290 caractères tronqués]
 
 ## 1. Ce qui a été demandé
 
@@ -24,6 +29,8 @@
 **Tour 2** — Drave doit pouvoir devenir le meilleur des trois mondes (neuronal, logique floue, logique mathématique) et le modèle natif doit intégrer les notions de nipada et les aspects linguistiques et généalogiques de Panini.
 
 **Tour 3** — continue à faire évoluer l'architecture pour un usage optimisable puis avance sur le modèle darve natif mathématique et heuristiques floues
+
+**Tour 4** — continue en mode autonome jusqu'à demain 9h00.
 
 ## 2. Déroulé, étape par étape
 
@@ -147,7 +154,7 @@ Le banc retrouve un signal synthétique (R² 0,907, p 0,005) : le nul est dans l
 
 ### Tour 3 — continue à faire évoluer l'architecture pour un usage optimisable puis avance sur le modèle darve natif mathématique et  … [19 caractères tronqués]
 
-*39 appels d'outils.* Actions notables :
+*40 appels d'outils.* Actions notables :
 
 - bash — Pilot French V14 projection from parallel UDHR
 - bash — Diagnose decomposer speed on full articles
@@ -163,11 +170,70 @@ Le banc retrouve un signal synthétique (R² 0,907, p 0,005) : le nul est dans l
 - bash — Check for generated French lexicon in /tmp
 - bash — Read multilingual lexicon builder
 - bash — Test Panini French signing pipeline
-- … et 25 autres
+- … et 26 autres
 
 **Synthèse produite :**
 
-⏵ Mise à jour de l'état avec la passe 10/10 et clôture
+⏵ Bilan : le format du sens, la calibration floue, et ce qui bloque encore le chef du natif
+
+Deux avancées livrées, mesurées et committées — et un blocage nommé, qui est la prochaine action.
+
+\## 1. L'architecture pour un usage optimisable : le format RSN v0
+
+Le corps à deux identités n'était qu'en mémoire ; il est maintenant un **format** ([spec](docs/implantation/format-rsn.md), [codec](tools/rsn_codec.py), [fiche](reports/rapport-format-rsn.md)).
+
+| propriété | mesure |
+|---|---|
+| **refus explicite** | **12/12** refus nommés (format, version, clé, atome, compte, flottant, ordre, niveaux, hash, produit, fuite d'annotation, clé en trop) + aller-retour canonique |
+| **identité** | produit de premiers (3–32 chiffres) et hash SHA-256 du corps ; l'annotation n'entre pas dans le hash |
+| **coût** | corps **416 o** (2,1–3,0× le texte), document **1 106 o**, encodeur **0,036 ms**, vérificateur **0,056 ms** |
+| **le vrai coût** | la construction du corps (le décomposeur) : **7,82 ms** — le format est gratuit, l'instrument ne l'est pas |
+
+**Ce que ça change** : le sens devient un **état incrémental** (Merkle par bloc, produit par compte) — c'est le levier d'optimisation. **Ce qui manque** : le moteur DRVM ne refuse pas encore un `rsn` invalide ; le format est un **sidecar**, pas une **porte**. C'est N6.6.
+
+\## 2. Le mathématique : deux identités, désormais sérialisées
+
+Un texte et son mélange de mots ont le **même produit** (le sac, exact) et **deux hash** (l'ordre, exact). C'est la réconciliation de Nipada et de Drave, et elle passe maintenant par un fichier qu'on peut rejouer et refuser. Le `résn` refuse l'annotation dans le corps — l'anti-patron « la langue dans l'identité » est bloqué par le codec, pas par la discipline.
+
+\## 3. Les heuristiques floues : le degré est une confiance de présence
+
+Calibration sur 30 articles de la DUDH, 10 perturbations de mots par article ([fiche](reports/rapport-flou-calibration.md)) :
+
+| degré | basculements de présence |
+|---|---:|
+| [0 ; 0,005) | **5,76 %** (51/886) |
+| [0,005 ; 0,01) | 0,92 % (1/109) |
+| [0,01 ; 0,02) | 1,49 % (4/269) |
+| **≥ 0,02** | **0 / 2 922** |
+
+- **τ_haut = 0,01**, mesuré — c'est le seuil Ł3 `vrai`.
+- **L'absence ne se certifie pas** : aucune tranche n'atteint 50 % de basculements. Un degré nul ne prouve pas `faux` ; il faut la **couverture**. La règle `inconnu` du corps est justifiée par la mesure.
+- ❌ **L'`inconnu` n'est pas un prédicteur de stabilité** (ρ = +0,19, p = 0,29, n = 30) : la corrélation `
+… [2827 caractères tronqués]
+
+### Tour 4 — continue en mode autonome jusqu'à demain 9h00.
+
+*30 appels d'outils.* Actions notables :
+
+- create_goal
+- bash — Search for parallel corpora
+- bash — Find CIC checker and training scripts
+- bash — Inspect Verne parallel corpus structure
+- bash — Inspect head trainer and night script patterns
+- bash — Inspect OpenSubtitles parallel corpus
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/v14_francais.py`
+- bash — Smoke-test French V14 lexicon on 200 pairs
+- bash — Fix return and rerun smoke test
+- bash — Run full French V14 lexicon on 1000 pairs
+- bash — Extract French lexicon result details
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-v14-francais.md`
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/chef_v14.py`
+- bash — Clean head ridge and smoke-test
+- … et 16 autres
+
+**Synthèse produite :**
+
+⏵ Commit des résultats N6.3a/N6.4 et des scripts de la nuit
 
 ## 3. Travail accompli
 
@@ -189,6 +255,12 @@ Le banc retrouve un signal synthétique (R² 0,907, p 0,005) : le nul est dans l
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/flou_calibration.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-format-rsn.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-flou-calibration.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/v14_francais.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-v14-francais.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/chef_v14.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/extraire_tmx.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_preuve.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-bloc-preuve.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -232,7 +304,7 @@ Le banc retrouve un signal synthétique (R² 0,907, p 0,005) : le nul est dans l
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 169 autres
+- … et 193 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -279,6 +351,11 @@ Le banc retrouve un signal synthétique (R² 0,907, p 0,005) : le nul est dans l
 - **T3** `[still running after 600000ms; moved to background job bash-177]`
 - **T3** `τ_bas (bascule ≥ 50 %) : None · τ_haut (bascule ≤ 5 %) : 0.01`
 - **T3** `3563e919e N6 — LE FORMAT RSN (12/12 REFUS, 8/8 DOCUMENTS, 0,036 ms) ET LE DEGRÉ CALIBRÉ (τ_haut 0,01 ; L'ABSENCE NE SE CERTIFIE PAS ; L'INCONNU ≠ STABILITÉ)`
+- **T4** `16 **contient** le prochain jeton (40,8 % parmi les 256 plus fréquents, contre 4,0 % pour la`
+- **T4** `(151 936 × 896 = 136 M poids, pour 8 000 exemples : ce serait de l'apprentissage par cœur). On`
+- **T4** `entraîne un **adaptateur** `A` (896 × 896) qui place l'état intermédiaire dans l'espace que la`
+- **T4** `2000 paires gardées sur 4560 vues (43.9 %) → work/nuit-27-11/paires-2k.json`
+- **T4** `accords 42/42 : True (42) · preuves altérées rejetées : 36/36 · rejeux identiques : 42/42 · refus malformé : True · coût 4.272 ms`
 
 ## 5. Erreurs rencontrées
 
@@ -301,4 +378,5 @@ Le banc retrouve un signal synthétique (R² 0,907, p 0,005) : le nul est dans l
 - ÉTAT — PASSE CIBLÉE 10/10 (12 h 10) ; N6 ET SA SONDE NÉGATIVE DANS L'ÉTAT ET LE RÉCIT ; TABLEAU N6 CORRIGÉ" 2>&1 | tail -4
 - N6 — LE FORMAT RSN (12/12 REFUS, 8/8 DOCUMENTS, 0,036 ms) ET LE DEGRÉ CALIBRÉ (τ_haut 0,01 ; L'ABSENCE NE SE CERTIFIE PAS ; L'INCONNU ≠ STABILITÉ)" 2>&1 | tail 
 - ÉTAT — PASSE CIBLÉE 10/10 (14 h 20) ; LE FORMAT RSN ET LA CALIBRATION FLOUE DANS L'ÉTAT" 2>&1 | tail -3
+- N6 — LA CIBLE V14 FRANÇAISE (2 265 MOTS, p 0,013) ET LE BLOC PREUVE (42/42, 36/36, REJEU 42/42, 4,27 ms) ; NUIT 30 K + CHEF PROGRAMMÉE" 2>&1 | tail -4
 

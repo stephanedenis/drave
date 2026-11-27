@@ -1,0 +1,380 @@
+{
+ "schema": "drave.bloc-preuve",
+ "version": 1,
+ "date": "2026-11-27",
+ "corpus": {
+  "chemin": "tools/tests/cic/corpus_dor_cic_v1.json",
+  "sha256": "3018f6f4349641534be3a73309a1b25ff4bc71a3975e7105f2c15b61da18aaec",
+  "entrees": 42,
+  "defs": 3,
+  "consts": 21
+ },
+ "contrat": {
+  "entree": [
+   "preuve_hex",
+   "type_hex",
+   "empreinte"
+  ],
+  "sortie": [
+   "verdict",
+   "code",
+   "ms"
+  ],
+  "refus": [
+   "PREUVE_ENTREE",
+   "PREUVE_DECODE",
+   "PREUVE_OUVERTE",
+   "PREUVE_TYPE_OUVERT",
+   "PREUVE_TYPE_MAL_FORME",
+   "PREUVE_EMPREINTE"
+  ]
+ },
+ "mesures": {
+  "accords": 42,
+  "preuves_alterees_rejetees": 36,
+  "rejeux_identiques": 42,
+  "refus_malforme": true,
+  "cout_moyen_ms": 4.272
+ },
+ "controles": {
+  "tous_les_controles": true
+ },
+ "entrees": [
+  {
+   "nom": "eq(2,2)",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 0.1,
+   "rejeu": true
+  },
+  {
+   "nom": "eq(4,4)",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 0.094,
+   "rejeu": true
+  },
+  {
+   "nom": "eq(11,11)",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 0.205,
+   "rejeu": true
+  },
+  {
+   "nom": "eq(a,c)",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 0.459,
+   "rejeu": true
+  },
+  {
+   "nom": "sum(5,5,10)",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 0.288,
+   "rejeu": true
+  },
+  {
+   "nom": "sum(2,1,3)",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 0.131,
+   "rejeu": true
+  },
+  {
+   "nom": "prod(2,3,6)",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 0.333,
+   "rejeu": true
+  },
+  {
+   "nom": "prod(2,2,4)",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 0.244,
+   "rejeu": true
+  },
+  {
+   "nom": "divides(2,4)",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 0.587,
+   "rejeu": true
+  },
+  {
+   "nom": "divides(3,9)",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 0.71,
+   "rejeu": true
+  },
+  {
+   "nom": "divides(6,12)",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 3.616,
+   "rejeu": true
+  },
+  {
+   "nom": "divides(7,7)",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 1.103,
+   "rejeu": true
+  },
+  {
+   "nom": "less(2,5)",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 0.251,
+   "rejeu": true
+  },
+  {
+   "nom": "less(4,9)",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 0.404,
+   "rejeu": true
+  },
+  {
+   "nom": "less(1,3)",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 0.213,
+   "rejeu": true
+  },
+  {
+   "nom": "less(1,4)",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 0.348,
+   "rejeu": true
+  },
+  {
+   "nom": "is(socrate,mortel)",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 0.066,
+   "rejeu": true
+  },
+  {
+   "nom": "is(socrate,périssable)",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 0.207,
+   "rejeu": true
+  },
+  {
+   "nom": "implies(homme,périssable)",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 0.131,
+   "rejeu": true
+  },
+  {
+   "nom": "teaches(socrate,aristote)",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 0.157,
+   "rejeu": true
+  },
+  {
+   "nom": "not(eq(4,5))",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 4.51,
+   "rejeu": true
+  },
+  {
+   "nom": "not(prod(2,2,5))",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 4.537,
+   "rejeu": true
+  },
+  {
+   "nom": "not(less(2,1))",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 0.185,
+   "rejeu": true
+  },
+  {
+   "nom": "transport",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 0.735,
+   "rejeu": true
+  },
+  {
+   "nom": "ap",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 0.357,
+   "rejeu": true
+  },
+  {
+   "nom": "symm",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 0.242,
+   "rejeu": true
+  },
+  {
+   "nom": "trans",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 0.387,
+   "rejeu": true
+  },
+  {
+   "nom": "zero_not_succ",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 0.496,
+   "rejeu": true
+  },
+  {
+   "nom": "succ_inj",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 0.659,
+   "rejeu": true
+  },
+  {
+   "nom": "add_zero",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 1.662,
+   "rejeu": true
+  },
+  {
+   "nom": "add_succ",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 2.901,
+   "rejeu": true
+  },
+  {
+   "nom": "add_comm",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 9.787,
+   "rejeu": true
+  },
+  {
+   "nom": "add_assoc",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 5.177,
+   "rejeu": true
+  },
+  {
+   "nom": "mul_zero",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 4.392,
+   "rejeu": true
+  },
+  {
+   "nom": "mul_succ",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 51.242,
+   "rejeu": true
+  },
+  {
+   "nom": "mul_comm",
+   "attendu": "accepte",
+   "obtenu": "accepte",
+   "code": "OK",
+   "ms": 81.767,
+   "rejeu": true
+  },
+  {
+   "nom": "refl2:Id2_3",
+   "attendu": "rejette",
+   "obtenu": "rejette",
+   "code": "OK",
+   "ms": 0.067,
+   "rejeu": true
+  },
+  {
+   "nom": "mauvais_temoin",
+   "attendu": "rejette",
+   "obtenu": "rejette",
+   "code": "OK",
+   "ms": 0.423,
+   "rejeu": true
+  },
+  {
+   "nom": "refl0:Id1_2",
+   "attendu": "rejette",
+   "obtenu": "rejette",
+   "code": "OK",
+   "ms": 0.041,
+   "rejeu": true
+  },
+  {
+   "nom": "add2_3=6",
+   "attendu": "rejette",
+   "obtenu": "rejette",
+   "code": "OK",
+   "ms": 0.125,
+   "rejeu": true
+  },
+  {
+   "nom": "preuve_pas_un_nat",
+   "attendu": "rejette",
+   "obtenu": "rejette",
+   "code": "OK",
+   "ms": 0.015,
+   "rejeu": true
+  },
+  {
+   "nom": "refl4:Id4_5",
+   "attendu": "rejette",
+   "obtenu": "rejette",
+   "code": "OK",
+   "ms": 0.076,
+   "rejeu": true
+  }
+ ]
+}

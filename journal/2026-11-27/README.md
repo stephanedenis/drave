@@ -5,14 +5,14 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**7 commits** · **2 session(s)** · **4 thème(s)**
+**8 commits** · **2 session(s)** · **4 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | distribue | 1 | [distribue.md](distribue.md) |
-| docs | 2 | [docs.md](docs.md) |
+| docs | 3 | [docs.md](docs.md) |
 | memoire | 1 | [memoire.md](memoire.md) |
 | mesures | 3 | [mesures.md](mesures.md) |
 
@@ -21,7 +21,7 @@
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
 | `757b47b5-f578-4090-a0a9-84794bf7e342` | Session bloquée plusieurs heures | 2026-11-26 17:08 | 17.1 h | [rapport](../sessions/757b47b5-f578-4090-a0a9-84794bf7e342/rapport.md) · [digest](../sessions/757b47b5-f578-4090-a0a9-84794bf7e342/digest.md) |
-| `868aa6c8-7570-437a-a51a-c50d37c2e49c` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 8.0 h | [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md) |
+| `868aa6c8-7570-437a-a51a-c50d37c2e49c` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 8.2 h | [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -34,6 +34,7 @@
 | 11:37 | `9d98c11cc` | N6 — LES TROIS MONDES : LE CORPS À DEUX IDENTITÉS (SAC 8/8, ORDRE 8/8) ; LA SONDE DES ATOMES EST NÉGATIVE (p 0,067/0,334) — IL FAUT UNE CIBLE V14 FRANÇAISE |
 | 11:47 | `364a3244b` | ÉTAT — PASSE CIBLÉE 10/10 (12 h 10) ; N6 ET SA SONDE NÉGATIVE DANS L'ÉTAT ET LE RÉCIT ; TABLEAU N6 CORRIGÉ |
 | 16:00 | `3563e919e` | N6 — LE FORMAT RSN (12/12 REFUS, 8/8 DOCUMENTS, 0,036 ms) ET LE DEGRÉ CALIBRÉ (τ_haut 0,01 ; L'ABSENCE NE SE CERTIFIE PAS ; L'INCONNU ≠ STABILITÉ) |
+| 16:09 | `26ea5ffab` | ÉTAT — PASSE CIBLÉE 10/10 (14 h 20) ; LE FORMAT RSN ET LA CALIBRATION FLOUE DANS L'ÉTAT |
 
 ## Le récit de la journée (écrit à la main)
 

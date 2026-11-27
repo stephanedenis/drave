@@ -4624,3 +4624,655 @@ journaux : work/portes-1127-14h20
 ⏵ Mise à jour de l'état avec la passe 10/10 et clôture
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib, re\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\ns=s.replace(\"**Mis à jour : 2026-11-27, 14 h 05 HNE (N6 : le format RSN et la calibration floue ; la sonde est négative)**\",\n      … [957 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1667 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ index : aucun fait stagé sans état
+[s/v7 26ea5ffab] ÉTAT — PASSE CIBLÉE 10/10 (14 h 20) ; LE FORMAT RSN ET LA CALIBRATION FLOUE DANS L'ÉTAT
+ 11 files changed, 94 insertions(+), 22 deletions(-)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 300 python3 tools/revue_documentation.py 2>&1 | tail -3; DELAI=300 JOURNAUX=work/portes-1127-14h30 PORTES=\"etat tableaux\" bash tools/toutes-les-portes.sh 2>&1 | tail -4; git log --oneline -3", "description": "Final review,  … [43 caractères tronqués]`
+
+  ```
+revue de documentation · 866 fiche(s) · 1297 JSON · 136 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  porte-tableaux         ✅                           1 s    ✅ la page vivante date du dernier commit (2026-11-27)
+--- 3 vertes, 0 rouges ---
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : work/portes-1127-14h30
+26ea5ffab ÉTAT — PASSE CIBLÉE 10/10 (14 h 20) ; LE FORMAT RSN ET LA CALIBRATION FLOUE DANS L'ÉTAT
+3563e919e N6 — LE FORMAT RSN (12/12 REFUS, 8/8 DOCUMENTS, 0,036 ms) ET LE DEGRÉ CALIBRÉ (τ_haut 0,01 ; L'ABSENCE NE SE CERTIFIE PAS ; L'INCONNU ≠ STABILITÉ)
+364a3244b ÉTAT — PASSE CIBLÉE 10/10 (12 h 10) ; N6 ET SA SONDE NÉGATIVE DANS L'ÉTAT ET LE RÉCIT ; TABLEAU N6 CORRIGÉ
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan : le format du sens, la calibration floue, et ce qui bloque encore le chef du natif
+
+Deux avancées livrées, mesurées et committées — et un blocage nommé, qui est la prochaine action.
+
+## 1. L'architecture pour un usage optimisable : le format RSN v0
+
+Le corps à deux identités n'était qu'en mémoire ; il est maintenant un **format** ([spec](docs/implantation/format-rsn.md), [codec](tools/rsn_codec.py), [fiche](reports/rapport-format-rsn.md)).
+
+| propriété | mesure |
+|---|---|
+| **refus explicite** | **12/12** refus nommés (format, version, clé, atome, compte, flottant, ordre, niveaux, hash, produit, fuite d'annotation, clé en trop) + aller-retour canonique |
+| **identité** | produit de premiers (3–32 chiffres) et hash SHA-256 du corps ; l'annotation n'entre pas dans le hash |
+| **coût** | corps **416 o** (2,1–3,0× le texte), document **1 106 o**, encodeur **0,036 ms**, vérificateur **0,056 ms** |
+| **le vrai coût** | la construction du corps (le décomposeur) : **7,82 ms** — le format est gratuit, l'instrument ne l'est pas |
+
+**Ce que ça change** : le sens devient un **état incrémental** (Merkle par bloc, produit par compte) — c'est le levier d'optimisation. **Ce qui manque** : le moteur DRVM ne refuse pas encore un `rsn` invalide ; le format est un **sidecar**, pas une **porte**. C'est N6.6.
+
+## 2. Le mathématique : deux identités, désormais sérialisées
+
+Un texte et son mélange de mots ont le **même produit** (le sac, exact) et **deux hash** (l'ordre, exact). C'est la réconciliation de Nipada et de Drave, et elle passe maintenant par un fichier qu'on peut rejouer et refuser. Le `résn` refuse l'annotation dans le corps — l'anti-patron « la langue dans l'identité » est bloqué par le codec, pas par la discipline.
+
+## 3. Les heuristiques floues : le degré est une confiance de présence
+
+Calibration sur 30 articles de la DUDH, 10 perturbations de mots par article ([fiche](reports/rapport-flou-calibration.md)) :
+
+| degré | basculements de présence |
+|---|---:|
+| [0 ; 0,005) | **5,76 %** (51/886) |
+| [0,005 ; 0,01) | 0,92 % (1/109) |
+| [0,01 ; 0,02) | 1,49 % (4/269) |
+| **≥ 0,02** | **0 / 2 922** |
+
+- **τ_haut = 0,01**, mesuré — c'est le seuil Ł3 `vrai`.
+- **L'absence ne se certifie pas** : aucune tranche n'atteint 50 % de basculements. Un degré nul ne prouve pas `faux` ; il faut la **couverture**. La règle `inconnu` du corps est justifiée par la mesure.
+- ❌ **L'`inconnu` n'est pas un prédicteur de stabilité** (ρ = +0,19, p = 0,29, n = 30) : la corrélation `inconnu` → WER à 5 articles ne se généralise pas. Le flou est une garantie **locale** (la présence), pas générale.
+
+## 4. Le modèle natif : ce qu'il doit rendre, et ce qui le bloque
+
+Le contrat est prêt ; le modèle, non. Pour intégrer Nipada, `drave-n0` doit rendre :
+
+| port | ce qu'il rend | état |
+|---|---|---|
+| `v14` | les **degrés** (annotation) | ❌ pas de chef ; la sonde linéaire est négative (p 0,067 / 0,334) |
+| **ordre** | la séquence des tokens (corps) | ✅ déjà dans le flux |
+| `niveaux` | les rôles (corps) | ⚠️ heuristique seulement (`l2_syntax`), pas de gold |
+| `langue` | la langue et Glottolog (annotation) | ❌ à entraîner |
+
+**Le blocage est net et je le nomme** : il n'existe pas de **cible V14 française**. J'ai testé les trois voies :
+
+1. **le pipeline de signature français de Panini** : `sign_text_encyclopaedic` est **dominé par le template** — « liberté », « dignité », « droits » et « esclavage » rendent la **même** signature. Inutilisable comme lexicographe.
+2. **le lexique français de base** : **391 mots** binaires (atome(s) par mot), trop petit pour la DUDH.
+3. **la projection parallèle** sur les 30 articles anglais/français : la corrélation **brute** est 0,97 (le profil moyen), mais la corrélation **centrée** et le retrieval sont **au hasard** (MRR 0,126 = 1/30) : un mot qui n'apparaît que dans l'article tenu à l'écart n'a pas de centroïde.
+
+**La conséquence** : N6.3a n'est pas un problème de modèle, c'est un problème **d'instrument et de données**. Les options, par ordre de coût :
+
+- **un corpus parallèle plus grand** (Bible verset-à-verset) pour apprendre un vrai lexique français ;
+- **une projection par dictionnaire ou embeddings alignés** (le remède que Panini propose lui-même) ;
+- **un natif anglais** (le modèle est français ; un petit run anglais donnerait la cible forte, mais c'est un run, pas une session de tokens).
+
+## 5. Un défaut trouvé dans l'instrument Panini
+
+La boucle MWE de `V14Projector.project` **n'incrémente pas `i`** quand elle trouve une expression multi-mots : elle **boucle à l'infini** sur la DUDH article 26 (et tout texte contenant une des 57 MWE). Les outils la contournent en désactivant les MWE, et le défaut est écrit dans la fiche du format. C'est un vrai bug à signaler côté Panini.
+
+## 6. Vérifications
+
+- Commits : `3563e919e` (format + calibration), `26ea5ffab` (état)
+- Passe ciblée **10/10 verte**, portes état/tableaux **3/3**, revue de documentation **✅**, journal **✅**
+- État : [en-cours](docs/pilotage/en-cours.md) · Roadmap : **N6** (N6.1a ✅, N6.2c ✅, N6.3a →)
+
+**La prochaine action est N6.3a** — une cible V14 française (corpus parallèle large, dictionnaire ou embeddings) — puis **N6.3b** le chef `v14`, **N6.4** le bloc `preuve` (CIC 42/42) et **N6.6** le banc à trois colonnes, qui transformera le format en porte du moteur.
+
+
+## Tour 4
+
+### 👤 Utilisateur
+
+continue en mode autonome jusqu'à demain 9h00.
+
+### 🤖 Assistant
+
+⏵ Ouverture du goal autonome jusqu'à demain 9 h, puis reconnaissance de la nuit
+
+- **create_goal** `{"objective": "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à chaque étape, un résultat mesuré, écrit, committé (fiche + JSON + état + journal), ou un blocage nommé. Cible prioritaire : N6.3a (une cible V14 française), puis N6.3b (le chef v14), N6.4 ( … [332 caractères tronqués]`
+
+> **Objectif** (create) : Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à chaque étape, un résultat mesuré, écrit, committé (fiche + JSON + état + journal), ou un blocage nommé. Cible prioritaire : N6.3a (une cible V14 française), puis N6.3b (le chef v14), N6.4 (le bloc preuve CIC 42/42), N6.6 (la porte du format RSN dans le moteur et le banc à trois colonnes). Respecter la règle 12 : remisée 11 h 30–19 h 30 = scripts et préparation ; pleine 19 h 30–9 h = CPU/GPU par scripts préparés, agent au minimum. S'arrêter à 9 h 00 le 28/11 ou sur un blocage durable nommé.
+
+
+  ```
+{"goal":{"id":"goal-bc266244-b9e3-47bc-9a52-4cd80cea8814","revision":1,"objective":"Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à chaque étape, un résultat mesuré, écrit, committé (fiche + JSON + état + journal), ou un blocage nommé. Cible prioritaire : N6.3a (une cible V14 française), puis N6.3b (le chef v14), N6.4 (le bloc preuve CIC 42/42), N6.6 (la porte du format RSN dans le moteur et le banc à trois colonnes). Respecter la règle 12 : remisée 11 h 30–19 h 30 = scripts et préparation ; pleine 19 h 30–9 h = CPU/GPU par scripts préparés, agent au minimum. S'arrêter à 9 h 00 le 28/11 ou sur un blocage durable nommé.","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Reconnaissance : corpus parallèles, dictionnaires, CIC, scripts d'entraînement
+
+- **bash** `{"command": "date; echo \"=== corpus parallèles ===\"; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls data/ | grep -iE \"bible|parall|align|verse|sub|tatoeba|europarl\" | head -20; echo \"--- alignement ---\"; ls -la data/alignement 2>/dev/null | head -5; echo \"--- tailles ---\"; du -sh d … [106 caractères tronqués]`
+
+  ```
+ven 27 nov 2026 16:17:17 EST
+=== corpus parallèles ===
+alignement
+opensubtitles
+--- alignement ---
+total 1328
+drwxr-xr-x. 1 stephane stephane      32 19 oct 14:30 .
+drwxr-xr-x. 1 stephane stephane    2750 20 nov 23:16 ..
+-rw-r--r--. 1 stephane stephane 1356554 19 oct 14:34 verne_fr_en.json
+--- tailles ---
+1,3M	data/alignement
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls tools/ | grep -iE \"cic|preuve|checker|verif\" | head -10; echo \"--- rapports CIC ---\"; grep -n \"42/42\\|corpus d'or\\|corpus_dor\" reports/rapport-cic-v2.md 2>/dev/null | head -5; echo \"--- scripts entraînement ---\"; ls tool … [115 caractères tronqués]`
+
+  ```
+porte-cic.sh
+verificateur_cic.py
+verifie_backlog.py
+verifie_contamination.py
+verifie_en_cours.py
+verifie_etat_a_jour.py
+verifie_exemples.py
+verifie_journal.py
+verifier_bilan.py
+verifier_chaine_etat.py
+--- rapports CIC ---
+5:> **Verdict** : ✅ **le corpus d'or CIC reste 42/42, et le vérificateur voit maintenant deux choses
+7:> (`[] ⊢ type : sort n`), chaque preuve est close : **42/42** ; (2) le **sha256** est rejoué par une
+10:> négatifs sont étendus : **36/36** preuves altérées rejetées, **42/42** types altérés rejetés,
+21:> **Fiche précédente** : [`rapport-cic-verificateur.md`](rapport-cic-verificateur.md) (J12.2, 42/42).
+32:| 1 | le **type** était décodé et utilisé, mais jamais vérifié comme type | **portée de de Bruijn** + **`[] ⊢ type : sort n`** + preuve close | **42/42** types bien formés, **42/42** preuves closes |
+--- scripts entraînement ---
+c8_entrainer_tete.py
+cycle_entraine.py
+distiller_budget.py
+distiller_natif.py
+distiller_section.py
+entrainer_moteur.py
+entrainer_native.py
+entrainer_native_tokens.py
+entrainer_section.py
+lance-nuit-24-11.sh
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json\nd=json.load(open('data/alignement/verne_fr_en.json'))\nprint(type(d).__name__, len(d) if hasattr(d,'__len__') else '')\nif isinstance(d,dict): print('clés', list(d)[:5]); k=list(d)[0]; print(str(d[k])[:300 … [269 caractères tronqués]`
+
+  ```
+dict 6
+clés ['meta', 'structure', 'chapitres', 'paires', 'non_appariees']
+{'titre': 'Le Tour du monde en quatre-vingts jours — alignement FR → EN', 'date': '2026-10-19 18:34 UTC', 'outil': 'tools/aligneur_litteraire.py', 'version': '1.0', 'fichiers': {'fr': '/home/stephane/Data13TB/stephane/GitHub/Panini/data/gutenberg_multilingual_verified/around_world_80_days/around_wor
+=== opensubtitles ===
+1,2G	data/opensubtitles
+en-fr.tmx.gz
+opensubtitles_fr_en.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && head -30 tools/c8_entrainer_tete.py; echo \"=== entrainer_native ===\"; head -20 tools/entrainer_native.py; echo \"=== nuit 24/11 ===\"; head -25 tools/lance-nuit-24-11.sh", "description": "Inspect head trainer and night script patte … [5 caractères tronqués]`
+
+  ```
+#!/usr/bin/env python3
+"""c8_entrainer_tete.py — C8 : une TÊTE ENTRAÎNÉE pour une profondeur donnée.
+
+LA QUESTION, ET ELLE EST MAINTENANT PRÉCISE. La sonde linéaire a montré que l'état de la couche
+16 **contient** le prochain jeton (40,8 % parmi les 256 plus fréquents, contre 4,0 % pour la
+classe majoritaire — `reports/rapport-c8-sonde-profondeur.md`). Mais le chemin tronqué, lui,
+avec la **tête du modèle**, rend **1 127 368** de perplexité contre **9,43** au modèle complet.
+Alors : une tête **entraînée** pour cette profondeur peut-elle combler l'écart ?
+
+CE QUI EST ENTRAÎNÉ, ET CE QUI NE L'EST PAS. On n'entraîne **pas** de tête de sortie complète
+(151 936 × 896 = 136 M poids, pour 8 000 exemples : ce serait de l'apprentissage par cœur). On
+entraîne un **adaptateur** `A` (896 × 896) qui place l'état intermédiaire dans l'espace que la
+**tête liée du modèle** (`token_embd.weight`, gelée) sait déjà lire, la norme finale du modèle
+étant appliquée entre les deux — exactement la chaîne du moteur :
+
+    logits = W_tête · rmsnorm(A · x_16)
+
+La perplexité obtenue est donc **plein vocabulaire**, directement comparable à 1 127 368 (chemin
+tronqué avec la tête empruntée) et à 9,43 (modèle comp
+… [2540 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -la data/opensubtitles/; python3 -c \"\nimport json\nd=json.load(open('data/opensubtitles/opensubtitles_fr_en.json'))\nprint(type(d).__name__, len(d) if hasattr(d,'__len__') else '')\nif isinstance(d,dict): print('clés', list(d)[: … [243 caractères tronqués]`
+
+  ```
+total 1234796
+drwxr-xr-x. 1 stephane stephane         72 22 oct 17:08 .
+drwxr-xr-x. 1 stephane stephane       2750 20 nov 23:16 ..
+-rw-r--r--. 1 stephane stephane 1264276955 22 oct 17:08 en-fr.tmx.gz
+-rw-r--r--. 1 stephane stephane     148815 22 oct 17:08 opensubtitles_fr_en.json
+list 1000
+exemple {"en": "What did they teach you at police academy?", "fr": "- Que c'est que tu as appris à l'école de police, toi?"}
+  ```
+
+### 🤖 Assistant
+
+⏵ N6.3a : le lexique V14 français par projection parallèle sur OpenSubtitles
+
+- **write** `{"content": "#!/usr/bin/env python3\n\"\"\"v14_francais.py — une signature V14 française par projection parallèle.\n\nPOURQUOI. Le chef `v14` du natif a besoin d'une cible **dans la langue du modèle**. Les trois\nvoies essayées jusqu'ici sont mortes : le pipeline de signature français de Panini est  … [9286 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/v14_francais.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 900 python3 -u tools/v14_francais.py --paires 200 --test 50 --permutations 100 2>&1 | tail -14", "description": "Smoke-test French V14 lexicon on 200 pairs", "timeoutMs": 920000}`
+
+  ```
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/v14_francais.py", line 207, in <module>
+    main()
+    ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/v14_francais.py", line 128, in main
+    decomp, signature = charger()
+                        ~~~~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/v14_francais.py", line 61, in charger
+    return charger_decomposeur()[0], signature_v14
+           ~~~~~~~~~~~~~~~~~~~~~^^^
+TypeError: 'MultiLevelDecomposer' object is not subscriptable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/    return charger_decomposeur()\\[0\\], signature_v14/    return charger_decomposeur(), signature_v14/' tools/v14_francais.py && timeout 900 python3 -u tools/v14_francais.py --paires 200 --test 50 --permutations 100 2>&1 | … [82 caractères tronqués]`
+
+  ```
+[v14fr] 100 paires signées
+[v14fr] 200 paires signées
+
+| mesure | valeur |
+|---|---:|
+| corrélation centrée | +0.0576 |
+| MRR (test 50) | 0.1306 (hasard 0.0900) |
+| couverture | 0.274 |
+| p permutation | 0.069 (nul 0.1032 ± 0.0145) |
+| lexique | 640 mots |
+
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/v14-francais.json · lexique : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/v14-lexique-fr.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time timeout 1200 python3 -u tools/v14_francais.py --paires 1000 --test 200 --permutations 300 2>&1 | tail -14", "description": "Run full French V14 lexicon on 1000 pairs", "timeoutMs": 1250000}`
+
+  ```
+[v14fr] 700 paires signées
+[v14fr] 800 paires signées
+[v14fr] 900 paires signées
+[v14fr] 1000 paires signées
+
+| mesure | valeur |
+|---|---:|
+| corrélation centrée | +0.2091 |
+| MRR (test 200) | 0.0439 (hasard 0.0294) |
+| couverture | 0.574 |
+| p permutation | 0.013 (nul 0.0300 ± 0.0052) |
+| lexique | 2265 mots |
+
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/v14-francais.json · lexique : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/v14-lexique-fr.json
+[stderr]
+
+real	0m48,629s
+user	0m48,297s
+sys	0m0,303s
+  ```
+
+### 🤖 Assistant
+
+⏵ N6.3a est positive (p=0,013) — fiche, puis préparation du chef v14 pour la nuit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json\nd=json.load(open('reports/v14-francais.json'))\nprint(json.dumps(d['resultat'], indent=1))\nfor a,t in d['lexique']['top'].items():\n    print(a, t[:5])\nprint('lexique mots', d['lexique']['mots'])\n\" 2>& … [70 caractères tronqués]`
+
+  ```
+{
+ "corr_centree": 0.2091,
+ "mrr": 0.0439,
+ "mrr_hasard": 0.0294,
+ "couverture_moyenne": 0.5741,
+ "p_permutation": 0.0133,
+ "nul_moyen": 0.03,
+ "nul_ecart": 0.0052
+}
+∃ ['dites', 'fiche', 'peur', 'parce', 'pourrais']
+∆ ['regrette', 'présenter', 'reste', 'pourrai', 'es-tu']
+∼ ['coupable', 'essayer', 'chambre', 'plein', 'trouvé']
+↗ ['donne', 'vraiment', 'es-tu', "n'avez", 'tôt']
+⊙ ['étiez', 'avis', 'certain', 'grande', 'père']
+⧖ ["aujourd'hui", 'semaine', 'demain', 'hier', 'moment']
+◇ ['regrette', "m'en", 'main', 'avis', 'dieu']
+№ ['assez', "n'êtes", 'chambre', 'es-tu', 'tellement']
+⊕ ['es-tu', 'hein', 'dites', 'bateau', 'voudrais']
+⊗ ['plein', 'demandé', 'cru', 'vient', 'est-ce']
+λ ['heures', 'grande', 'tailleur', 'dieu', 'terminé']
+⊞ ['présente', 'retour', 'malade', 'plein', 'famille']
+≍ ['voyez', 'mettre', 'tête', 'rend', 'sera']
+≡ ["n'êtes", 'assez', 'tellement', 'pensez', 'pouvez']
+lexique mots 2265
+  ```
+
+- **write** `{"content": "# Une cible V14 française — le lexique par projection parallèle\n\n> **Ligne de roadmap** : **N6.3a** (les trois mondes) · **Date** : 2026-11-27\n> **Verdict** : ✅ **la cible française existe, et elle porte un signal.** Sur **1 000** paires\n> FR/EN d'OpenSubtitles, le lexique français  … [9594 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-v14-francais.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Le chef `v14` : un ridge `z(FR) → v14(EN)` sur le corpus parallèle, préparé pour la nuit
+
+- **write** `{"content": "#!/usr/bin/env python3\n\"\"\"chef_v14.py — le chef `v14` du natif : un ridge `z(FR) → v14(EN)` sur le corpus parallèle.\n\nPOURQUOI. La cible française existe (N6.3a, [`rapport-v14-francais.md`]) ; la sonde linéaire sur\n30 articles de la DUDH était négative. La question de N6.3b est p … [8058 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/chef_v14.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/chef_v14.py'); s=p.read_text()\ndebut = s.index('def chef_ridge(')\nfin = s.index('def main():')\nnouveau = '''def chef_ridge(Z_train, Y_train, Z_test, k: int, lam: float):\n    … [1060 caractères tronqués]`
+
+  ```
+ok
+
+| lecture | corr. centrée | MRR | p |
+|---|---:|---:|---:|
+| chef `z(FR) → v14(EN)` | -0.1031 | 0.2164 | 0.714 |
+| lexique (instrument) | +0.0977 | 0.2678 | — |
+| hasard | 0 | 0.2212 | — |
+
+chef > lexique : False · chef > hasard : False
+
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/chef-v14.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 60 bash -c \"zcat data/opensubtitles/en-fr.tmx.gz | head -c 1200\"; echo; echo \"=== taille décompressée estimée ===\"; timeout 20 bash -c \"zcat data/opensubtitles/en-fr.tmx.gz | wc -c\" 2>/dev/null || echo \"trop long\"", " … [64 caractères tronqués]`
+
+  ```
+<?xml version="1.0" encoding="UTF-8" ?>
+<tmx version="1.4">
+<header creationdate="Thu Oct 12 19:01:10 2017"
+          srclang="en"
+          adminlang="en"
+          o-tmf="unknown"
+          segtype="sentence"
+          creationtool="Uplug"
+          creationtoolversion="unknown"
+          datatype="PlainText" />
+  <body>
+    <tu>
+      <tuv xml:lang="en"><seg>I never dreamed before</seg></tuv>
+      <tuv xml:lang="fr"><seg>I've never dreamed before I'm gonna knock the door</seg></tuv>
+    </tu>
+    <tu>
+      <tuv xml:lang="en"><seg>I'm gonna knock the door into the world of perfect free (You ain't no lonely!</seg></tuv>
+      <tuv xml:lang="fr"><seg>Into the world of perfect free You ain't no lonely !</seg></tuv>
+    </tu>
+    <tu>
+      <tuv xml:lang="en"><seg>You're gonna say I'm lying I'm gonna get the chance</seg></tuv>
+      <tuv xml:lang="fr"><seg>You're gonna say I'm lying I'm gonna get the chance</seg></tuv>
+    </tu>
+    <tu>
+      <tuv xml:lang="en"><seg>I thought a chance is far from me (You ain't no lonely! )</seg></tuv>
+      <tuv xml:lang="fr"><seg>I thought a chance is far from me You ain't no lonely !</seg></tuv>
+    </tu>
+    <tu>
+      <tuv xml:lang="en"><seg>Y
+… [83 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Préparation de la nuit : extraction TMX filtrée, lexique élargi, chef v14, portes à 5 h
+
+- **write** `{"content": "#!/usr/bin/env python3\n\"\"\"extraire_tmx.py — un corpus parallèle FR/EN propre, extrait du TMX OpenSubtitles.\n\nPOURQUOI. Le lexique V14 français appris sur 1 000 paires (N6.3a) plafonne à 57 % de couverture.\nLe TMX complet fait 6,2 Go décompressés, mais il est **bruité** : les prem … [4039 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/extraire_tmx.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time timeout 300 python3 -u tools/extraire_tmx.py --paires 2000 --sortie work/nuit-27-11/paires-2k.json 2>&1 | tail -4; python3 -c \"\nimport json\nd=json.load(open('work/nuit-27-11/paires-2k.json'))\nprint('paires', len(d))\nfor p i … [152 caractères tronqués]`
+
+  ```
+2000 paires gardées sur 4560 vues (43.9 %) → work/nuit-27-11/paires-2k.json
+paires 2000
+EN: But it's better to learn the scale early.
+FR: Mais pourtant, il faudrait que tu retiennes les gammes au plus vite.
+EN: It's only been two months since you started playing the guitar.
+FR: Ça ne fait que deux mois que tu pratiques la guitare.
+EN: It's the truth. I was called to the faculty office.
+FR: C'est vrai, on vient de m'appeler en salle des profs.
+EN: Please go to the faculty office immediately.
+FR: Vous êtes attendu en salle des professeurs.
+[stderr]
+
+real	0m0,296s
+user	0m0,278s
+sys	0m0,020s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\n# --source pour v14_francais.py\np=pathlib.Path('tools/v14_francais.py'); s=p.read_text()\ns=s.replace('    ap.add_argument(\"--paires\", type=int, default=1000)',\n            '    ap.add_argument(\ … [1058 caractères tronqués]`
+
+  ```
+ok
+tools/v14_francais.py:127:    d = json.load(open(a.source, encoding="utf-8"))
+tools/chef_v14.py:106:    d = json.load(open(a.source, encoding="utf-8"))[:a.paires]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > tools/nuit-27-11.sh <<'SH'\n#!/bin/bash\n# nuit-27-11.sh — N6.3a/b : le lexique V14 français élargi, puis le chef `v14`.\n#\n# POURQUOI. Le lexique de 1 000 paires plafonne à 57 % de couverture et un MRR de 0,044\n# (p = 0,013) … [3013 caractères tronqués]`
+
+  ```
+nuit dans 11215 s (27/11 19:30)
+portes dans 45415 s (28/11 05:00)
+2147583 bash tools/lance-nuit-27-11.sh
+2147601 bash -c sleep 11215; bash tools/nuit-27-11.sh > work/nuit-27-11/nuit.log 2>&1; echo FINI >> work/nuit-27-11/nuit.log
+2147602 bash -c sleep 45415; bash tools/toutes-les-portes.sh > work/nuit-27-11/portes-05h.log 2>&1; echo FINI >> work/nuit-27-11/portes-05h.log
+  ```
+
+### 🤖 Assistant
+
+⏵ Pendant que la nuit est programmée : le bloc `preuve` (N6.4) — inspection du vérificateur CIC
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && head -60 tools/verificateur_cic.py; echo \"=== porte-cic ===\"; head -30 tools/porte-cic.sh", "description": "Inspect CIC verifier interface"}`
+
+  ```
+#!/usr/bin/env python3
+"""verificateur_cic.py — vérificateur INDÉPENDANT du corpus d'or CIC-lite.
+
+Le corpus d'or CIC (`nipada/falsification/corpus_dor_cic_v1.json`, Panini/Research)
+est un artefact portable : 3 définitions, 21 constantes et 42 entrées (36 attendues
+« accepte », 6 attendues « rejette »). Chaque entrée porte une preuve et un type
+sérialisés en **de Bruijn** (octets canoniques) et une empreinte
+`sha256(preuve || type)`.
+
+La doctrine du corpus est explicite : *toute implémentation doit reproduire
+exactement ces verdicts à partir de cet artefact seul*. Ce module est cette
+implémentation côté Drave. Il n'importe rien de Panini : il relit le JSON, décode
+le format, recalcule les empreintes et rejoue les 42 jugements avec un noyau
+CIC-lite réécrit ici.
+
+Ce que le vérificateur contrôle
+-------------------------------
+1. **Intégrité du fichier** : sha256 du corpus (la copie de Drave est
+   byte-identique à l'original Panini).
+2. **Sérialisation canonique** : chaque terme (défs, constantes, preuves, types)
+   se décode puis se ré-encode exactement sur les mêmes octets.
+3. **Type de de Bruijn** (B3) : chaque type est **clos** (aucun indice hors
+   portée) et bien formé (`[] ⊢
+… [3198 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"^def \\|^class \" tools/verificateur_cic.py | head -25; echo \"=== json ===\"; timeout 120 python3 tools/verificateur_cic.py --json 2>/dev/null | head -40", "description": "Inspect CIC verifier functions and JSON output"}`
+
+  ```
+99:class DecodeError(ValueError):
+103:def _varint(n: int) -> bytes:
+117:def _read_varint(buf: bytes, i: int) -> tuple[int, int]:
+137:def serialize(t: tuple) -> bytes:
+172:def deserialize(buf: bytes, i: int = 0) -> tuple[tuple, int]:
+217:def decode_exact(hexa: str) -> tuple:
+229:def empreinte(preuve_hex: str, type_hex: str) -> str:
+275:def _rotr32(x: int, n: int) -> int:
+279:def sha256_pur(message: bytes) -> str:
+318:def empreinte_pure(preuve_hex: str, type_hex: str) -> str:
+323:def autotest_sha256_pur() -> dict:
+346:def indices_hors_portee(t: tuple, profondeur: int = 0) -> list[int]:
+368:def est_clos(t: tuple) -> bool:
+377:def shift(t: tuple, d: int, c: int = 0) -> tuple:
+396:def subst(t: tuple, s: tuple, x: int = 0) -> tuple:
+418:def subst_many(t: tuple, args: list[tuple], x: int = 0) -> tuple:
+452:def apply_multi(s: tuple, args: list[tuple]) -> tuple:
+467:class Kernel:
+966:def charger_corpus(chemin: pathlib.Path) -> tuple[dict, dict, bytes, str]:
+983:def construire_environnement(defs_hex: dict, consts_hex: dict) -> tuple[dict, dict, dict]:
+1002:def rejouer(corpus: dict, defs: dict, consts: dict) -> dict:
+1097:def _muter_octet(hexa: str, indice: int = -1, delta: int = 1) -> str:
+1
+… [1730 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '1002,1060p' tools/verificateur_cic.py; echo \"=== kernel methods ===\"; sed -n '467,500p' tools/verificateur_cic.py", "description": "Read CIC rejouer and kernel API"}`
+
+  ```
+def rejouer(corpus: dict, defs: dict, consts: dict) -> dict:
+    """Rejoue toutes les entrées ; rend le bilan détaillé."""
+    noyau = Kernel(defs, consts)
+    resultats = []
+    for e in corpus["entrees"]:
+        nom = e.get("nom", "?")
+        attendu = e.get("verdict")
+        if attendu not in ("accepte", "rejette"):
+            raise DecodeError(f"verdict inconnu pour {nom!r} : {attendu!r}")
+        preuve_hex, type_hex = e.get("preuve_hex"), e.get("type_hex")
+        if not isinstance(preuve_hex, str) or not isinstance(type_hex, str):
+            raise DecodeError(f"preuve/type absents pour {nom!r}")
+        t0 = time.perf_counter()
+        try:
+            preuve = decode_exact(preuve_hex)
+            typ = decode_exact(type_hex)
+            decode_ok = True
+        except DecodeError as exc:
+            preuve = typ = None
+            decode_ok = False
+            detail_decode = str(exc)
+
+        # Vérification du TYPE de de Bruijn : le type doit être clos, puis
+        # `[] ⊢ type : sort n`. Ce n'est pas la même chose que vérifier la
+        # preuve contre ce type : un type ouvert ou mal typé ne doit jamais
+        # servir de contrat.
+        preuve_close = type_clos 
+… [2771 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '966,1002p' tools/verificateur_cic.py; echo \"=== entrée ===\"; python3 -c \"\nimport json\nd=json.load(open('tools/tests/cic/corpus_dor_cic_v1.json'))\nprint(list(d))\ne=d['entrees'][0]; print({k:(v[:30] if isinstance(v,str)  … [228 caractères tronqués]`
+
+  ```
+def charger_corpus(chemin: pathlib.Path) -> tuple[dict, dict, bytes, str]:
+    brut = chemin.read_bytes()
+    sha = hashlib.sha256(brut).hexdigest()
+    try:
+        d = json.loads(brut)
+    except json.JSONDecodeError as exc:
+        raise DecodeError(f"JSON illisible : {exc}") from exc
+    for cle in ("doctrine", "defs", "consts", "entrees"):
+        if cle not in d:
+            raise DecodeError(f"clé absente : {cle}")
+    if not isinstance(d["defs"], dict) or not isinstance(d["consts"], dict):
+        raise DecodeError("defs/consts doivent être des objets")
+    if not isinstance(d["entrees"], list):
+        raise DecodeError("entrees doit être une liste")
+    return d["defs"], d["consts"], brut, sha
+
+
+def construire_environnement(defs_hex: dict, consts_hex: dict) -> tuple[dict, dict, dict]:
+    """Décode défs et constantes ; rend aussi un bilan de sérialisation canonique."""
+    defs, consts = {}, {}
+    bilan = {"defs": 0, "consts": 0, "echecs": []}
+    for nom, hexa in defs_hex.items():
+        t = decode_exact(hexa)
+        if serialize(t).hex() != hexa:
+            bilan["echecs"].append(f"def:{nom}")
+        defs[nom] = t
+        bilan["defs"] += 1
+    for nom, hexa in con
+… [539 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ N6.4 : le bloc `preuve` typé, avec refus, rejeu et rejeu altéré
+
+- **write** `{"content": "#!/usr/bin/env python3\n\"\"\"bloc_preuve.py — le monde mathématique comme BLOC : un contrat typé, un refus, un rejeu.\n\nPOURQUOI. Le vocabulaire des trois mondes (`docs/theorie/trois-mondes.md`) dit qu'un bloc est\ndéfini par sa **signature typée**, son **contrat**, sa **trace** et so … [6270 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/bloc_preuve.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time timeout 300 python3 -u tools/bloc_preuve.py --autotest 2>&1 | tail -6", "description": "Run proof block autotest", "timeoutMs": 320000}`
+
+  ```
+accords 42/42 : True (42) · preuves altérées rejetées : 36/36 · rejeux identiques : 42/42 · refus malformé : True · coût 4.272 ms
+  ✅ bloc preuve · JSON : reports/bloc-preuve.json
+[stderr]
+
+real	0m0,442s
+user	0m0,416s
+sys	0m0,029s
+  ```
+
+- **write** `{"content": "# Le bloc `preuve` — le monde mathématique a son contrat\n\n> **Ligne de roadmap** : **N6.4** (les trois mondes) · **Date** : 2026-11-27\n> **Verdict** : ✅ **le monde mathématique est un bloc, pas un script.** Le contrat typé\n> (`preuve → verdict`) rejoue les **42/42** entrées du corpu … [6529 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-bloc-preuve.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration : roadmap, théorie, index, état — avant la nuit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\n# roadmap\np=pathlib.Path('docs/pilotage/roadmap.md'); s=p.read_text()\nancien = \"l'`inconnu` n'est pas la stabilité (ρ 0,19, p 0,29) ([fiche](../../reports/rapport-flou-calibration.md)) | **N6.3a** … [2065 caractères tronqués]`
+
+  ```
+ok
+docs/pilotage/roadmap.md:2
+docs/theorie/trois-mondes.md:3
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\n# README des fiches\np=pathlib.Path('reports/README.md'); s=p.read_text()\nancre=\"| [`rapport-flou-calibration.md`](rapport-flou-calibration.md) | **N6.2c** — le degré est une confiance de **présenc … [2665 caractères tronqués]`
+
+  ```
+ok
+  865 fiches → reports/INDEX.md
+  revue de documentation · 868 fiche(s) · 1301 JSON · 136 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ❌ 2 anomalie(s) :
+     · compteurs : en-cours.md dit 866 fichiers, le disque en a 868
+     · compteurs : en-cours.md dit 1297 JSON, le disque en a 1301
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && rm -f reports/chef-v14.json && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\ns=s.replace(\"| fichiers / JSON de résultats | **866** / **1297** |\", \"| fichiers / JSON de résultats |  … [1292 caractères tronqués]`
+
+  ```
+ok
+  865 fiches → reports/INDEX.md
+  revue de documentation · 868 fiche(s) · 1300 JSON · 136 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit des résultats N6.3a/N6.4 et des scripts de la nuit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/v14_francais.py tools/chef_v14.py tools/extraire_tmx.py tools/bloc_preuve.py tools/nuit-27-11.sh tools/lance-nuit-27-11.sh reports/rapport-v14-francais.md reports/v14-francais.json reports/v14-lexique-fr.json reports/ra … [439 caractères tronqués]`

@@ -1,0 +1,139 @@
+{
+ "schema": "drave.v14-francais",
+ "version": 1,
+ "date": "2026-11-27",
+ "dispositif": {
+  "paires": 1000,
+  "test": 200,
+  "train": 800,
+  "source": "data/opensubtitles/opensubtitles_fr_en.json",
+  "cible": "signature V14 anglaise (décomposeur à graphe)",
+  "lexique": "centroïde centré, découpage par paire"
+ },
+ "resultat": {
+  "corr_centree": 0.2091,
+  "mrr": 0.0439,
+  "mrr_hasard": 0.0294,
+  "couverture_moyenne": 0.5741,
+  "p_permutation": 0.0133,
+  "nul_moyen": 0.03,
+  "nul_ecart": 0.0052
+ },
+ "lexique": {
+  "mots": 2265,
+  "top": {
+   "∃": [
+    "dites",
+    "fiche",
+    "peur",
+    "parce",
+    "pourrais",
+    "semble"
+   ],
+   "∆": [
+    "regrette",
+    "présenter",
+    "reste",
+    "pourrai",
+    "es-tu",
+    "vrai"
+   ],
+   "∼": [
+    "coupable",
+    "essayer",
+    "chambre",
+    "plein",
+    "trouvé",
+    "malade"
+   ],
+   "↗": [
+    "donne",
+    "vraiment",
+    "es-tu",
+    "n'avez",
+    "tôt",
+    "moment"
+   ],
+   "⊙": [
+    "étiez",
+    "avis",
+    "certain",
+    "grande",
+    "père",
+    "nuit"
+   ],
+   "⧖": [
+    "aujourd'hui",
+    "semaine",
+    "demain",
+    "hier",
+    "moment",
+    "ans"
+   ],
+   "◇": [
+    "regrette",
+    "m'en",
+    "main",
+    "avis",
+    "dieu",
+    "l'a"
+   ],
+   "№": [
+    "assez",
+    "n'êtes",
+    "chambre",
+    "es-tu",
+    "tellement",
+    "pensez"
+   ],
+   "⊕": [
+    "es-tu",
+    "hein",
+    "dites",
+    "bateau",
+    "voudrais",
+    "trouve"
+   ],
+   "⊗": [
+    "plein",
+    "demandé",
+    "cru",
+    "vient",
+    "est-ce",
+    "demande"
+   ],
+   "λ": [
+    "heures",
+    "grande",
+    "tailleur",
+    "dieu",
+    "terminé",
+    "n'ai"
+   ],
+   "⊞": [
+    "présente",
+    "retour",
+    "malade",
+    "plein",
+    "famille",
+    "rend"
+   ],
+   "≍": [
+    "voyez",
+    "mettre",
+    "tête",
+    "rend",
+    "sera",
+    "homme"
+   ],
+   "≡": [
+    "n'êtes",
+    "assez",
+    "tellement",
+    "pensez",
+    "pouvez",
+    "trop"
+   ]
+  }
+ }
+}

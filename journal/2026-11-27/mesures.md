@@ -21,7 +21,7 @@
 ## Sessions actives ce jour
 
 - `757b47b5-f578-4090-a0a9-84794bf7e342` — Session bloquée plusieurs heures (début 2026-11-26 17:08, 17.1 h) → [rapport](../sessions/757b47b5-f578-4090-a0a9-84794bf7e342/rapport.md) · [digest](../sessions/757b47b5-f578-4090-a0a9-84794bf7e342/digest.md)
-- `868aa6c8-7570-437a-a51a-c50d37c2e49c` — Comparaison Drave natif et Panini-nipada (début 2026-11-27 08:10, 8.0 h) → [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md)
+- `868aa6c8-7570-437a-a51a-c50d37c2e49c` — Comparaison Drave natif et Panini-nipada (début 2026-11-27 08:10, 8.2 h) → [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -94,4 +94,16 @@ Le natif n'a pas à apprendre l'identité — elle se calcule ; il apprend les *
 3. **Un défaut de l'instrument, trouvé et contourné** : la boucle MWE du projecteur V14 n'incrémente
    pas `i` quand elle trouve une expression ; elle boucle à l'infini sur la DUDH article 26. Les
    outils désactivent les 57 MWE, et le défaut est écrit dans la fiche.
+
+**N6 — la cible française et le bloc preuve (17 h 50).**
+
+1. **N6.3a — une cible V14 française** ([fiche](../../reports/rapport-v14-francais.md)). Sur 1 000
+   paires FR/EN d'OpenSubtitles, un lexique de **2 265** mots appris par projection parallèle :
+   corrélation centrée **0,21**, MRR **0,044** contre 0,029, **p 0,013**. Le signal est faible mais
+   réel ; la couverture est 57 %. ⧖ a appris le temps (`demain`, `hier`, `semaine`).
+2. **N6.4 — le bloc preuve** ([fiche](../../reports/rapport-bloc-preuve.md)). Le monde mathématique a
+   un contrat : **42/42** accords, **36/36** preuves altérées rejetées, rejeu **42/42**, refus nommés,
+   **4,27 ms** par preuve.
+3. **La nuit est programmée** (`tools/lance-nuit-27-11.sh`) : à 19 h 30, le TMX filtré (30 000
+   paires), le lexique élargi, le chef `v14` sur 2 000 paires ; à 5 h, la passe complète des 94 portes.
 <!-- /notes -->

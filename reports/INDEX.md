@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **863 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **865 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -107,6 +107,7 @@
 | [rapport-bilan-nuit.md](rapport-bilan-nuit.md) | Le bilan de la nuit du 14 au 15/11 — le tagger, la base honnête, la phase C/B |
 | [rapport-bilan-semaine.md](rapport-bilan-semaine.md) | Le bilan de la semaine (07 → 15/11) — le produit gagne 3,7 points, Panini est borné, le harnais tient |
 | [rapport-bloc-linguistique.md](rapport-bloc-linguistique.md) | Le bloc linguistique — 398 langues au niveau langue, un contrat pour l'heuristique et le neuronal |
+| [rapport-bloc-preuve.md](rapport-bloc-preuve.md) | Le bloc `preuve` — le monde mathématique a son contrat |
 | [rapport-boucle-raisonnement.md](rapport-boucle-raisonnement.md) | 27 h dans deux pas de raisonnement — la boucle se paie en délai, pas en jetons |
 | [rapport-budget-attention-allocation.md](rapport-budget-attention-allocation.md) | Où dépenser le budget d'attention — uniforme ou sur la moitié des couches ? (second ordre) |
 | [rapport-budget-decision.md](rapport-budget-decision.md) | Le budget d'une DÉCISION — deux monnaies, et la métrique du plan n'en voit qu'une |
@@ -854,6 +855,7 @@
 | [rapport-travail-reel.md](rapport-travail-reel.md) | Le moteur est-il prêt pour du vrai travail ? |
 | [rapport-typoglycemie.md](rapport-typoglycemie.md) | La typoglycémie du modèle : il lit les lettres, pas les formes |
 | [rapport-universaux.md](rapport-universaux.md) | Rapport — base d'universaux typés |
+| [rapport-v14-francais.md](rapport-v14-francais.md) | Une cible V14 française — le lexique par projection parallèle |
 | [rapport-v2-slice.md](rapport-v2-slice.md) | Le corpus dédupliqué en entraînement : +2,1 % de PPL à pas égal — mais le test est confondu |
 | [rapport-v4-couches-0-1.md](rapport-v4-couches-0-1.md) | V4-Flash, couches 0 et 1 — la première comparaison étage par étage |
 | [rapport-v4-hca.md](rapport-v4-hca.md) | Les compresseurs de DeepSeek-V4 (HCA et CSA), validés contre llama.cpp |
