@@ -4566,3 +4566,61 @@ ok
 ⏵ Commit des deux résultats (format RSN et calibration floue)
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/implantation/format-rsn.md docs/README.md docs/theorie/trois-mondes.md docs/pilotage/roadmap.md docs/pilotage/en-cours.md reports/rapport-format-rsn.md reports/format-rsn.json reports/rapport-flou-calibration.md reports/ … [435 caractères tronqués]`
+
+  ```
+create mode 100644 reports/flou-calibration.json
+ create mode 100644 reports/format-rsn.json
+ create mode 100644 reports/rapport-flou-calibration.md
+ create mode 100644 reports/rapport-format-rsn.md
+ create mode 100644 tools/flou_calibration.py
+ create mode 100644 tools/rsn_codec.py
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -2; echo \"=== état ===\"; python3 tools/verifie_etat_a_jour.py --head 2>&1 | tail -2; echo \"=== portes ===\"; DELAI=600 JOURNAUX=work/portes-1127-14h20 PORTES=\"document budget etat sessions tableaux registre prod … [204 caractères tronqués]`
+
+  ```
+started background job bash-206
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -2; python3 tools/verifie_etat_a_jour.py --head 2>&1 | tail -2; sleep 120; tail -10 /tmp/portes4.log", "description": "Check commit, state and gate progress", "timeoutMs": 180000}`
+
+  ```
+3563e919e N6 — LE FORMAT RSN (12/12 REFUS, 8/8 DOCUMENTS, 0,036 ms) ET LE DEGRÉ CALIBRÉ (τ_haut 0,01 ; L'ABSENCE NE SE CERTIFIE PAS ; L'INCONNU ≠ STABILITÉ)
+364a3244b ÉTAT — PASSE CIBLÉE 10/10 (12 h 10) ; N6 ET SA SONDE NÉGATIVE DANS L'ÉTAT ET LE RÉCIT ; TABLEAU N6 CORRIGÉ
+  état · dernier fait 3563e919e · dernier état 3563e919e
+  ✅ aucun fait commité après le dernier état
+=== PASSE COMPLÈTE DES PORTES (10 portes, borne 600 s) ===
+    journaux : work/portes-1127-14h20
+  porte-bloc-tableaux    ✅                           2 s  ✅ porte bloc tableaux verte
+  porte-budget           ✅                          45 s    ✅ paires depassees : nommees (total, budget, pas, plafond), code 9, AUCUNE perplexite
+  porte-document         ✅                           5 s  ✅ porte document verte
+  porte-etat             ✅                           0 s  ✅ porte état verte : aucun fait commité après le dernier état
+  porte-memoire          ✅                          10 s  PORTE TENUE : la mémoire retient les K derniers signaux HORS du réseau, exactement, sans
+  ```
+
+### 👤 Utilisateur
+
+background job bash-206 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -2; echo "=== état ==="; python3 tools/verifie_etat_a_jour.py --head 2>&1 | tail -2; echo "=== portes ==="; DELAI=600 JOURNAUX=work/portes-1127-14h20 PORTES="document budget etat sessions tableaux registre produit ressources memoire bloc-tableaux" nohup bash tools/toutes-les-portes.sh > /tmp/portes4.log 2>&1 & echo "lancé") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "sleep 210; tail -14 /tmp/portes4.log; echo \"=== registre ===\"; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && awk '$1 ~ /^porte-/ {print $1, $2}' work/portes-1127-14h20/registre.txt 2>/dev/null", "description": "Wait for targeted gates to finish", "timeoutMs": 240000}`
+
+  ```
+journaux : work/portes-1127-14h20
+  porte-bloc-tableaux    ✅                           2 s  ✅ porte bloc tableaux verte
+  porte-budget           ✅                          45 s    ✅ paires depassees : nommees (total, budget, pas, plafond), code 9, AUCUNE perplexite
+  porte-document         ✅                           5 s  ✅ porte document verte
+  porte-etat             ✅                           0 s  ✅ porte état verte : aucun fait commité après le dernier état
+  porte-memoire          ✅                          10 s  PORTE TENUE : la mémoire retient les K derniers signaux HORS du réseau, exactement, sans
+  porte-produit          ✅                         161 s  ✅ porte produit verte
+  porte-registre         ✅                          15 s    ✅ région absente : refusée en la nommant (code 2), rien n'est calculé
+  porte-ressources       ✅                           1 s  ✅ porte ressources verte : autotest 9 cas, registre cohérent, GPU réservés à Drave
+  porte-sessions         ✅                           0 s  PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+  porte-tableaux         ✅                           2 s    ✅ la page vivante date du dernier
+… [363 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour de l'état avec la passe 10/10 et clôture
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib, re\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\ns=s.replace(\"**Mis à jour : 2026-11-27, 14 h 05 HNE (N6 : le format RSN et la calibration floue ; la sonde est négative)**\",\n      … [957 caractères tronqués]`

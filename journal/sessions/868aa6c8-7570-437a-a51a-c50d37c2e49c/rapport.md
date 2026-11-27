@@ -7,14 +7,14 @@
 | Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
-| Durée | 7.8 h |
+| Durée | 8.0 h |
 | Tours | 3 |
-| Messages | 238 |
-| Appels d'outils | 242 |
+| Messages | 243 |
+| Appels d'outils | 246 |
 | Fichiers touchés | 14 |
-| Commandes | 205 |
+| Commandes | 209 |
 | Sous-agents | 0 |
-| Commits | 9 |
+| Commits | 10 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -147,7 +147,7 @@ Le banc retrouve un signal synthétique (R² 0,907, p 0,005) : le nul est dans l
 
 ### Tour 3 — continue à faire évoluer l'architecture pour un usage optimisable puis avance sur le modèle darve natif mathématique et  … [19 caractères tronqués]
 
-*35 appels d'outils.* Actions notables :
+*39 appels d'outils.* Actions notables :
 
 - bash — Pilot French V14 projection from parallel UDHR
 - bash — Diagnose decomposer speed on full articles
@@ -163,11 +163,11 @@ Le banc retrouve un signal synthétique (R² 0,907, p 0,005) : le nul est dans l
 - bash — Check for generated French lexicon in /tmp
 - bash — Read multilingual lexicon builder
 - bash — Test Panini French signing pipeline
-- … et 21 autres
+- … et 25 autres
 
 **Synthèse produite :**
 
-⏵ Commit des deux résultats (format RSN et calibration floue)
+⏵ Mise à jour de l'état avec la passe 10/10 et clôture
 
 ## 3. Travail accompli
 
@@ -232,7 +232,7 @@ Le banc retrouve un signal synthétique (R² 0,907, p 0,005) : le nul est dans l
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 165 autres
+- … et 169 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -278,6 +278,7 @@ Le banc retrouve un signal synthétique (R² 0,907, p 0,005) : le nul est dans l
 - **T2** `- **A5/A6** : ternaire **plancher** ; hubs, **aucun groupe partagé**. **Listes** : **`liste-h`** (×4,81) ; préfixe **−42/−39/−36 %** ; **bascule ~5,5e-4** (à 1e-3 **−1,25/−1,91**) ; longueur **+0,32/+`
 - **T3** `[still running after 600000ms; moved to background job bash-177]`
 - **T3** `τ_bas (bascule ≥ 50 %) : None · τ_haut (bascule ≤ 5 %) : 0.01`
+- **T3** `3563e919e N6 — LE FORMAT RSN (12/12 REFUS, 8/8 DOCUMENTS, 0,036 ms) ET LE DEGRÉ CALIBRÉ (τ_haut 0,01 ; L'ABSENCE NE SE CERTIFIE PAS ; L'INCONNU ≠ STABILITÉ)`
 
 ## 5. Erreurs rencontrées
 
@@ -299,4 +300,5 @@ Le banc retrouve un signal synthétique (R² 0,907, p 0,005) : le nul est dans l
 - N6 — LES TROIS MONDES : LE CORPS À DEUX IDENTITÉS (SAC 8/8, ORDRE 8/8) ; LA SONDE DES ATOMES EST NÉGATIVE (p 0,067/0,334) — IL FAUT UNE CIBLE V14 FRANÇAISE" 2>&
 - ÉTAT — PASSE CIBLÉE 10/10 (12 h 10) ; N6 ET SA SONDE NÉGATIVE DANS L'ÉTAT ET LE RÉCIT ; TABLEAU N6 CORRIGÉ" 2>&1 | tail -4
 - N6 — LE FORMAT RSN (12/12 REFUS, 8/8 DOCUMENTS, 0,036 ms) ET LE DEGRÉ CALIBRÉ (τ_haut 0,01 ; L'ABSENCE NE SE CERTIFIE PAS ; L'INCONNU ≠ STABILITÉ)" 2>&1 | tail 
+- ÉTAT — PASSE CIBLÉE 10/10 (14 h 20) ; LE FORMAT RSN ET LA CALIBRATION FLOUE DANS L'ÉTAT" 2>&1 | tail -3
 
