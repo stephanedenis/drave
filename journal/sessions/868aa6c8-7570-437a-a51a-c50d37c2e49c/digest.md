@@ -5745,3 +5745,113 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-v14-francais-30k.md reports/v14-francais-30k.json reports/README.md reports/INDEX.md docs/pilotage/en-cours.md journal/2026-11-27/mesures.md tools/extraire_tmx.py tools/v14_francais.py && git commit -m \"N6.3c … [201 caractères tronqués]`
+
+  ```
+15 files changed, 498 insertions(+), 27 deletions(-)
+ create mode 100644 reports/rapport-v14-francais-30k.md
+ create mode 100644 reports/v14-francais-30k.json
+17:32:03
+  ```
+
+- **bash** `{"command": "sleep 560; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M:%S'; tail -3 work/nuit-27-11/chef-2k.log; ls -la work/nuit-27-11/chef-v14-2k.json work/nuit-27-11/campagne.done 2>/dev/null", "description": "Wait for the head to finish", "timeoutMs": 600000}`
+
+  ```
+17:41:26
+[chef] 1300 paires
+[chef] 1400 paires
+[chef] 1500 paires
+[exit code: 2]
+  ```
+
+- **bash** `{"command": "sleep 600; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M:%S'; tail -14 work/nuit-27-11/chef-2k.log; ls -la work/nuit-27-11/chef-v14-2k.json work/nuit-27-11/campagne.done 2>/dev/null", "description": "Wait for head completion", "timeoutMs": 640000}`
+
+  ```
+[still running after 600000ms; moved to background job bash-265]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M:%S'; tail -14 work/nuit-27-11/chef-2k.log; ls -la work/nuit-27-11/chef-v14-2k.json work/nuit-27-11/campagne.done 2>/dev/null", "description": "Check head completion directly"}`
+
+  ```
+17:51:31
+[chef] 600 paires
+[chef] 700 paires
+[chef] 800 paires
+[chef] 900 paires
+[chef] 1000 paires
+[chef] 1100 paires
+[chef] 1200 paires
+[chef] 1300 paires
+[chef] 1400 paires
+[chef] 1500 paires
+[chef] 1600 paires
+[chef] 1700 paires
+[chef] 1800 paires
+[chef] 1900 paires
+[exit code: 2]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-265 (bash: sleep 600; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M:%S'; tail -14 work/nuit-27-11/chef-2k.log; ls -la work/nuit-27-11/chef-v14-2k.json work/nuit-27-11/campagne.done 2>/dev/null) finished [status: completed, exit code: 2]. Read its output with job_output.
+
+- **bash** `{"command": "sleep 200; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M:%S'; tail -10 work/nuit-27-11/chef-2k.log; ls -la work/nuit-27-11/chef-v14-2k.json work/nuit-27-11/campagne.done 2>/dev/null; pgrep -fa chef_v14 | grep -v pgrep | head -1", "description": "Wait for head result … [23 caractères tronqués]`
+
+  ```
+17:54:54
+
+| lecture | corr. centrée | MRR | p |
+|---|---:|---:|---:|
+| chef `z(FR) → v14(EN)` | +0.1077 | 0.0169 | 0.317 |
+| lexique (instrument) | +0.1521 | 0.0219 | — |
+| hasard | 0 | 0.0164 | — |
+
+chef > lexique : False · chef > hasard : True
+
+JSON : work/nuit-27-11/chef-v14-2k.json
+-rw-r--r--. 1 stephane stephane   5 27 nov 17:53 work/nuit-27-11/campagne.done
+-rw-r--r--. 1 stephane stephane 742 27 nov 17:53 work/nuit-27-11/chef-v14-2k.json
+  ```
+
+### 🤖 Assistant
+
+⏵ N6.3b : le chef ne bat pas le lexique (p=0,317) — fiche du résultat négatif
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cp work/nuit-27-11/chef-v14-2k.json reports/chef-v14-2k.json && python3 -c \"\nimport json\nd=json.load(open('reports/chef-v14-2k.json'))\nprint(json.dumps(d['resultat'], indent=1)); print(d['controles'])\n\"", "description": "Copy h … [24 caractères tronqués]`
+
+  ```
+{
+ "chef": {
+  "corr_centree": 0.1077,
+  "mrr": 0.0169,
+  "p_permutation": 0.3168,
+  "nul_moyen": 0.0164,
+  "nul_ecart": 0.0012
+ },
+ "lexique": {
+  "corr_centree": 0.1521,
+  "mrr": 0.0219
+ },
+ "mrr_hasard": 0.0164,
+ "variance_acp": 0.6172
+}
+{'chef_bat_le_lexique': False, 'chef_bat_le_hasard': True, 'significatif': False}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/rapport-chef-v14.md <<'MD'\n# Le chef `v14` — l'état du natif ne bat pas le lexique\n\n> **Ligne de roadmap** : **N6.3b** (les trois mondes) · **Date** : 2026-11-27\n> **Verdict** : ⚠️ **négatif, et propre.** Sur **2 00 … [7310 caractères tronqués]`
+
+  ```
+écrit
+17:55:16
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\n# README fiches\np=pathlib.Path('reports/README.md'); s=p.read_text()\nancre=\"| [`rapport-v14-francais-30k.md`](rapport-v14-francais-30k.md) | **N6.3c** — le lexique élargi : **22 999** mots, couver … [2480 caractères tronqués]`
+
+  ```
+ok
+  867 fiches → reports/INDEX.md
+  revue de documentation · 870 fiche(s) · 1302 JSON · 136 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-chef-v14.md reports/chef-v14-2k.json reports/README.md reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md journal/2026-11-27/mesures.md && git commit -m \"N6.3b — LE CHEF v14 EST NÉGATIF : MRR … [200 caractères tronqués]`

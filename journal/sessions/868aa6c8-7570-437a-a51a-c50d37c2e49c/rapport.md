@@ -7,14 +7,14 @@
 | Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
-| Durée | 9.3 h |
+| Durée | 9.7 h |
 | Tours | 4 |
-| Messages | 309 |
-| Appels d'outils | 307 |
+| Messages | 318 |
+| Appels d'outils | 315 |
 | Fichiers touchés | 20 |
-| Commandes | 263 |
+| Commandes | 271 |
 | Sous-agents | 0 |
-| Commits | 15 |
+| Commits | 16 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -213,7 +213,7 @@ Calibration sur 30 articles de la DUDH, 10 perturbations de mots par article ([f
 
 ### Tour 4 — continue en mode autonome jusqu'à demain 9h00.
 
-*60 appels d'outils.* Actions notables :
+*68 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Search for parallel corpora
@@ -229,11 +229,11 @@ Calibration sur 30 articles de la DUDH, 10 perturbations de mots par article ([f
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-v14-francais.md`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/chef_v14.py`
 - bash — Clean head ridge and smoke-test
-- … et 45 autres
+- … et 53 autres
 
 **Synthèse produite :**
 
-⏵ Commit du lexique 30 k (N6.3c) pendant que le chef tourne
+⏵ N6.3b : le chef ne bat pas le lexique (p=0,317) — fiche du résultat négatif
 
 ## 3. Travail accompli
 
@@ -304,7 +304,7 @@ Calibration sur 30 articles de la DUDH, 10 perturbations de mots par article ([f
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 223 autres
+- … et 231 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -356,10 +356,11 @@ Calibration sur 30 articles de la DUDH, 10 perturbations de mots par article ([f
 - **T4** `entraîne un **adaptateur** `A` (896 × 896) qui place l'état intermédiaire dans l'espace que la`
 - **T4** `2000 paires gardées sur 4560 vues (43.9 %) → work/nuit-27-11/paires-2k.json`
 - **T4** `accords 42/42 : True (42) · preuves altérées rejetées : 36/36 · rejeux identiques : 42/42 · refus malformé : True · coût 4.272 ms`
+- **T4** `[still running after 600000ms; moved to background job bash-265]`
 
 ## 5. Erreurs rencontrées
 
-7 sorties en erreur ou divergentes. Les premières :
+9 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : total 10612268 drwxr-xr-x. 1 stephane stephane     11002 22 nov 05:17 . drwxr-xr-x. 1 stephane stephane      3758 27 nov 08:12 .. -rw-r--r--. 1 stephane stephane 137224476  2 nov 17:31 absolu-pos1152.
 - **T1** : 1491968       10:07  0.0 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time timeout 1200 python3 tools/ecart_natif_nipada.py 2>&1 | tail -40 1492009       10:07  0.0 timeout 1200 pytho
@@ -368,6 +369,8 @@ Calibration sur 30 articles de la DUDH, 10 perturbations de mots par article ([f
 - **T4** : 17:10:07 [chef] 100 paires [chef] 200 paires [chef] 300 paires [chef] 400 paires [exit code: 2]
 - **T4** : 17:19:45 [chef] 600 paires [chef] 700 paires [exit code: 2]
 - **T4** : 17:29:09 [chef] 1000 paires [chef] 1100 paires [exit code: 2]
+- **T4** : 17:41:26 [chef] 1300 paires [chef] 1400 paires [chef] 1500 paires [exit code: 2]
+- **T4** : 17:51:31 [chef] 600 paires [chef] 700 paires [chef] 800 paires [chef] 900 paires [chef] 1000 paires [chef] 1100 paires [chef] 1200 paires [chef] 1300 paires [chef] 1400 paires [chef] 1500 paires [chef
 
 ## 6. Commits
 
@@ -386,4 +389,5 @@ Calibration sur 30 articles de la DUDH, 10 perturbations de mots par article ([f
 - ÉTAT — HORODATAGES CORRIGÉS (16 h 30) ; LA NUIT RESTE ARMÉE POUR 19 h 30" 2>&1 | tail -3
 - OUTILS — MRR VECTORISÉ (la boucle O(n²) rendait la campagne 30 k infaisable) ; LE CHEF ÉCHANTILLONNE 2 000 PAIRES AU HASARD, PAS LES 2 000 PREMIÈRES" 2>&1 | tai
 - N6.3c — LE LEXIQUE 30 K : COUVERTURE 90,4 %, CORR 0,346, p 0,010 ; LES NOMS DOMINENT, L'IDF EST LA SUITE" 2>&1 | tail -3; date '+%H:%M:%S'
+- N6.3b — LE CHEF v14 EST NÉGATIF : MRR 0,0169 CONTRE 0,0219 AU LEXIQUE (p 0,317) ; z DILUE LE TOKEN, LA LECTURE PAR TOKEN EST LA SUITE" 2>&1 | tail -3; date '+%H
 
