@@ -69,7 +69,7 @@
 | documents de `docs/` | **134** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
-| dernière passe | **26/11 19 h 08** : passe **ciblée** sur les changements — **9/9 vertes** (document, budget, etat, sessions, tableaux, registre, produit, ressources, memoire) ; la passe complète, lancée à 18 h 29, a été **arrêtée à 33/94** (portes lourdes : `greffe` 657 s, `gain` 219 s) et reste **à rejouer** | `work/portes-1126-19h08/registre.txt` (local, non versionné) — lire `awk '$1 ~ /^porte-/ && $2'` |
+| dernière passe | **26/11 19 h 19** : passe **ciblée** sur les changements — **10/10 vertes** (`document`, `budget`, `etat`, `sessions`, `tableaux`, `registre`, `produit`, `ressources`, `memoire`, `bloc-tableaux`) ; la passe **complète**, lancée à 18 h 29, a été **arrêtée à 33/94** (portes lourdes : `greffe` 657 s, `gain` 219 s) et reste **à rejouer** | `work/portes-1126-19h19/registre.txt` (local, non versionné) — lire `awk '$1 ~ /^porte-/ && $2'` |
 
 ## Les chantiers et leurs bloquants
 

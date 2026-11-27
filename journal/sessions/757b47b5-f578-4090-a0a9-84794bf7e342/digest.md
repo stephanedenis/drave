@@ -4775,3 +4775,43 @@ AVANT: | dernière passe | **25/11 05 h 00** : **94** portes, **91/3** — `indi
 ⏵ Journal rattaché à l'état final
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/journal_auto.py --jour 2026-11-26 2>&1 | tail -2; git diff --stat journal/ | tail -3; git add journal/ && git commit -m \"JOURNAL — L'ÉTAT DU 26/11 RATTACHÉ (PASSE CIBLÉE 9/9, COMPLÈTE À REJOUER)\" 2>&1 | tail -4", "des … [75 caractères tronqués]`
+
+  ```
+journal/THEMES.md
+5 fichiers écrits · 3 commits classés
+ journal/2026-11-26/README.md | 4 +++-
+ journal/THEMES.md            | 1 +
+ 2 files changed, 4 insertions(+), 1 deletion(-)
+  ✅ index : aucun fait stagé sans état
+[s/v7 4053c4ecb] JOURNAL — L'ÉTAT DU 26/11 RATTACHÉ (PASSE CIBLÉE 9/9, COMPLÈTE À REJOUER)
+ 7 files changed, 72 insertions(+), 12 deletions(-)
+ create mode 100644 journal/2026-11-26/docs.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Re-passe ciblée pour un registre unique 9/9
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && PORTES=\"document budget etat sessions tableaux registre produit ressources memoire\" DELAI=600 bash tools/toutes-les-portes.sh 2>&1 | tail -5; J=$(ls -dt work/portes-1126-* | head -1); echo \"REGISTRE=$J\"; awk '$1 ~ /^porte-/ && $2 … [109 caractères tronqués]`
+
+  ```
+porte-sessions         ✅                           0 s  PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+  porte-tableaux         ✅                           2 s    ✅ la page vivante date du dernier commit (2026-11-26)
+--- 10 vertes, 0 rouges ---
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : work/portes-1126-19h19
+REGISTRE=work/portes-1126-19h19
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && awk '$1 ~ /^porte-/ {print $1}' work/portes-1126-19h19/registre.txt | tr '\\n' ' '; echo; python3 - <<'PY'\nimport pathlib,re\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\nm=re.search(r\"\\| dernière passe \\|[^\\n]* … [823 caractères tronqués]`
+
+  ```
+porte-bloc-tableaux porte-budget porte-document porte-etat porte-memoire porte-produit porte-registre porte-ressources porte-sessions porte-tableaux 
+AVANT: | dernière passe | **26/11 19 h 08** : passe **ciblée** sur les changements — **9/9 vertes** (document, budget, etat, sessions, tableaux, registre, pr
+ok
+  T0 max : 3943 mots (budget 4 000)
+  en-cours · 1548 mots · 7 sections · 2 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\nassert s.count(\"`memoire`, \\n     `documentation`\")==1 or \"`documentation`\" in s\ns=s.replace(\"`memoire`, \\n     `documentation`)\ … [470 caractères tronqués]`

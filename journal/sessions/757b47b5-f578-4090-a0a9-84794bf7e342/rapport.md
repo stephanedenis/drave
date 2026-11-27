@@ -7,14 +7,14 @@
 | Identifiant | `757b47b5-f578-4090-a0a9-84794bf7e342` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-26 17:08 |
-| Durée | 2.1 h |
+| Durée | 2.2 h |
 | Tours | 2 |
-| Messages | 170 |
-| Appels d'outils | 168 |
+| Messages | 173 |
+| Appels d'outils | 171 |
 | Fichiers touchés | 4 |
-| Commandes | 123 |
+| Commandes | 126 |
 | Sous-agents | 6 |
-| Commits | 4 |
+| Commits | 5 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -76,7 +76,7 @@ Le texte des deux messages interrompus est littéralement `**the **the **the **t
 
 ### Tour 2 — applique ça. assure-toi aussi qu'on utilise beaucoup les subagents pour toutes les tâches agin que l'agent principal soi … [26 caractères tronqués]
 
-*138 appels d'outils.* Actions notables :
+*141 appels d'outils.* Actions notables :
 
 - bash — Size key docs and inspect uncommitted code diff
 - bash — Inspect gates, GPU state and DSH profile config
@@ -92,11 +92,11 @@ Le texte des deux messages interrompus est littéralement `**the **the **the **t
 - bash — Locate rule 10 text exactly
 - read
 - bash — Inspect commit hook and session dir
-- … et 103 autres
+- … et 106 autres
 
 **Synthèse produite :**
 
-⏵ Journal rattaché à l'état final
+⏵ Re-passe ciblée pour un registre unique 9/9
 
 ## 3. Travail accompli
 
@@ -160,7 +160,7 @@ Le texte des deux messages interrompus est littéralement `**the **the **the **t
 - **T2** Inspect commit hook and session dir
 - **T2** Check session status, timers, archiver CLI
 - **T2** Inspect sessions gate and plan template
-- … et 83 autres
+- … et 86 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -299,4 +299,5 @@ Le texte des deux messages interrompus est littéralement `**the **the **the **t
 - JOURNAL — 27 H DANS DEUX PAS ET LE \`dp4a\` RETROUVÉ (ERREUR DE MESURE) ; LA RÈGLE DES 30 MIN ET LE PLAFOND À 32 768 ENTRENT DANS LES GARDES" 2>&1 | tail -6
 - ÉTAT — 26/11 : DP4A VIVANT ET 27 H EN DEUX PAS DANS L'ÉTAT ; PASSE CIBLÉE 9/9, PASSE COMPLÈTE ARRÊTÉE À 33/94 (À REJOUER)" 2>&1 | tail -4
 - JOURNAL — L'ÉTAT DU 26/11 RATTACHÉ (PASSE CIBLÉE 9/9, COMPLÈTE À REJOUER)" 2>&1 | tail -4
+- ÉTAT — PASSE CIBLÉE 10/10 VERTE (REGISTRE 19 h 19) ; COMPLÈTE ARRÊTÉE À 33/94, À REJOUER" 2>&1 | tail -4
 
