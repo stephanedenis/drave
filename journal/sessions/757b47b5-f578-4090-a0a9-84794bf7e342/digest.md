@@ -4571,3 +4571,177 @@ note insérée
 ⏵ Commit du journal (récit dérivé + jour)
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short | head -12; git add journal/ && git commit -m \"JOURNAL — 27 H DANS DEUX PAS ET LE \\`dp4a\\` RETROUVÉ (ERREUR DE MESURE) ; LA RÈGLE DES 30 MIN ET LE PLAFOND À 32 768 ENTRENT DANS LES GARDES\" 2>&1 | tail -6", "des … [59 caractères tronqués]`
+
+  ```
+M journal/2026-11-26/README.md
+ M journal/THEMES.md
+?? journal/2026-11-26/memoire.md
+  ✅ index : aucun fait stagé sans état
+[s/v7 ff2c724cf] JOURNAL — 27 H DANS DEUX PAS ET LE `dp4a` RETROUVÉ (ERREUR DE MESURE) ; LA RÈGLE DES 30 MIN ET LE PLAFOND À 32 768 ENTRENT DANS LES GARDES
+ 7 files changed, 193 insertions(+), 15 deletions(-)
+ create mode 100644 journal/2026-11-26/memoire.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && J=$(ls -dt work/portes-1126-* | head -1); echo \"$(wc -l < \"$J/registre.txt\")/94\"; awk '$1 ~ /^porte-/ && $3 !~ /^0$/' \"$J/registre.txt\" | head; tail -2 \"$J/registre.txt\"; date +%H:%M:%S", "description": "Check gate registry f … [22 caractères tronqués]`
+
+  ```
+31/94
+porte-a2.6-experts 0 33
+porte-adaptateur-sortie 0 70
+porte-audit-drapeaux 0 182
+porte-balayage 0 1
+porte-banc-performance 0 14
+porte-bloc-code 0 16
+porte-bloc-linguistique 0 21
+porte-bloc-maths 0 1
+porte-bloc-tableaux 0 2
+porte-budget 0 46
+porte-flux 0 26
+porte-fusion 0 8
+18:51:12
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"=== status ===\"; git status --short | head; echo \"=== help flag ===\"; ./drave-core/target/release/drave --help 2>&1 | grep -E \"gpu-banc-lot(-dp4a)?\" ; echo \"=== PTX ===\"; grep -c \"dp4a.s32.s32\" drave-core/gpu/drave_gp … [158 caractères tronqués]`
+
+  ```
+=== status ===
+=== help flag ===
+=== PTX ===
+16
+0
+=== log ===
+ff2c724cf JOURNAL — 27 H DANS DEUX PAS ET LE `dp4a` RETROUVÉ (ERREUR DE MESURE) ; LA RÈGLE DES 30 MIN ET LE PLAFOND À 32 768 ENTRENT DANS LES GARDES
+9c7d6f999 MOTEUR — `dp4a` VIVANT (`.s32.s32`, ×1,2–1,3, EXACT) APRÈS UN FAUX NÉGATIF DE MESURE ; 27 H DANS DEUX PAS, `garde_boucle.py` LES SIGNALE
+a4882b240 DOCS — SOUS-MODULES : SEUL tools/structures EST LOCAL ; tools/docwatch EST PUBLIC ET SE RÉCUPÈRE
+  ```
+
+### 🤖 Assistant
+
+⏵ Relecture finale des deux sections de méthode
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '/## 2\\./,/## 4\\./p' docs/methode/continuite.md", "description": "Review coordination and monitoring sections"}`
+
+  ```
+## 2. L'agent principal coordonne, les sous-agents exécutent
+
+Ce qui prend plus de ~10 min ou se parallélise part en **sous-agent**, **2 à 4
+par vague**, avec un **brief autoporteur** (chemin du dépôt, conventions, livrable, preuves). Les
+sous-agents ne touchent ni `en-cours`, ni `roadmap`, ni `AGENTS`, ni `journal/`, ne commitent pas, et
+rendent un **diff** et les **preuves** (commandes, chiffres). L'agent principal garde l'**état**,
+l'**intégration**, les **portes** et le **commit** ; un seul écrivain par fichier.
+
+### Quand déléguer
+
+- **deux tâches indépendantes** : **2 à 4** en parallèle ;
+- une tâche **longue et isolée** ;
+- une **revue adverse** ou une **continuation** : `subagent_fork`.
+
+**On ne délègue pas** : une édition triviale d'une ligne, l'écriture de `en-cours`/`roadmap`/`AGENTS`,
+la décision humaine, ou deux agents sur le **même fichier**.
+
+### Comment
+
+| outil | usage |
+|---|---|
+| `subagent` | tâche autonome, sans contexte de la conversation |
+| `subagent_fork` | revue, continuation, analyse qui s'appuie sur la conversation |
+| `workflow` | **fan-out** sur beaucoup d'items indépendants (audit, migration) |
+
+**Contrat de prompt** (obligatoire) :
+
+1. **objectif** e
+… [1769 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente de la fin de la passe des portes
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && J=$(ls -dt work/portes-1126-* | head -1); echo \"$(wc -l < \"$J/registre.txt\")/94\"; tail -2 \"$J/registre.txt\"; date +%H:%M:%S", "description": "Monitor gates after five minutes", "timeoutMs": 330000}`
+
+  ```
+32/94
+porte-fusion 0 8
+porte-gain 0 219
+18:56:52
+  ```
+
+- **bash** `{"command": "sleep 600; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && J=$(ls -dt work/portes-1126-* | head -1); echo \"$(wc -l < \"$J/registre.txt\")/94\"; tail -1 \"$J/registre.txt\"; awk '$1 ~ /^porte-/ && $2 != 0' \"$J/registre.txt\" | head -5; date +%H:%M:%S", "description": "Check gates … [46 caractères tronqués]`
+
+  ```
+[still running after 600000ms; moved to background job bash-387]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && J=$(ls -dt work/portes-1126-* | head -1); echo \"$(wc -l < \"$J/registre.txt\")/94\"; tail -1 \"$J/registre.txt\"; echo \"=== rouges ===\"; awk '$1 ~ /^porte-/ && $2 != 0' \"$J/registre.txt\"; date +%H:%M:%S", "description": "Check r … [27 caractères tronqués]`
+
+  ```
+33/94
+porte-greffe 0 657
+=== rouges ===
+19:07:21
+  ```
+
+### 👤 Utilisateur
+
+background job bash-387 (bash: sleep 600; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && J=$(ls -dt work/portes-1126-* | head -1); echo "$(wc -l < "$J/registre.txt")/94"; tail -1 "$J/registre.txt"; awk '$1 ~ /^porte-/ && $2 != 0' "$J/registre.txt" | head -5; date +%H:%M:%S) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Passe complète trop lente (11 min sur `greffe`) : je la borne et je rejoue les portes touchées
+
+- **job_kill** `{"job_id": "bash-368", "reason": "Portes lourdes (greffe 657 s, gain 219 s) : bascule vers une passe ciblée sur les changements"}`
+
+  ```
+requested cancellation of job bash-368
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && pkill -f \"toutes-les-portes.sh\" 2>/dev/null; sleep 2; PORTES=\"document budget etat sessions tableaux registre produit ressources memoire\" DELAI=600 bash tools/toutes-les-portes.sh 2>&1 | tail -14", "description": "Run targeted ga … [47 caractères tronqués]`
+
+  ```
+(no output)
+[killed by signal: SIGTERM]
+  ```
+
+- **bash** `{"command": "ps -eo pid,etime,args | grep -E \"porte-|toutes-les-portes\" | grep -v grep | cut -c1-120 | head -5; echo \"---\"; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && PORTES=\"document budget etat sessions tableaux registre produit ressources memoire\" DELAI=600 bash tools/toutes-les- … [100 caractères tronqués]`
+
+  ```
+---
+  porte-registre         ✅                          15 s    ✅ région absente : refusée en la nommant (code 2), rien n'est calculé
+  porte-ressources       ✅                           1 s  ✅ porte ressources verte : autotest 9 cas, registre cohérent, GPU réservés à Drave
+  porte-sessions         ✅                           0 s  PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+  porte-tableaux         ❌ code 1                    1 s    ❌ LA PAGE VIVANTE EST EN RETARD : docs/pilotage/en-cours.md dit « Mis à jour : 2026-11-25 »,
+--- 9 vertes, 1 rouges ---
+À RELIRE (les six dernières lignes de chaque rouge) :
+  --- porte-tableaux ---
+      ✅ 5381 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 48 ressource(s) externe(s) ignorée(s))
+      ❌ LA PAGE VIVANTE EST EN RETARD : docs/pilotage/en-cours.md dit « Mis à jour : 2026-11-25 »,
+         et le dernier commit date du 2026-11-26.
+         → mettre à jour docs/pilotage/en-cours.md (l'état du travail, les questions ouvertes, ce qui est
+           nouveau), puis relancer cette porte. Un petit cycle sans page à jour est un cycle
+           que personne ne peut lire.
+Journaux complets :
+… [23 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ La porte exige la date de l'état : mise à jour et re-passe
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\nold_date=\"**Mis à jour : 2026-11-25, 22 h 45 HNE (nuit close ; passe 94 portes, 91/3)**\"\nnew_date=\"**Mis à jour : 2026-11-26, 19 h 12 … [979 caractères tronqués]`
+
+  ```
+AVANT: | dernière passe | **25/11 05 h 00** : **94** portes, **91/3** — `indice` (876 s) et `melange` (110 s) structurelles, `s
+état mis à jour
+  en-cours · 1547 mots · 7 sections · 2 session(s) · 9 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ 2032 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 5381 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 48 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-11-26)
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit de l'état (date + passe), puis régénération du journal
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/en-cours.md && git commit -m \"ÉTAT — 26/11 : DP4A VIVANT ET 27 H EN DEUX PAS DANS L'ÉTAT ; PASSE CIBLÉE 9/9, PASSE COMPLÈTE ARRÊTÉE À 33/94 (À REJOUER)\" 2>&1 | tail -4", "description": "Commit state update", " … [19 caractères tronqués]`

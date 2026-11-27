@@ -7,14 +7,14 @@
 | Identifiant | `757b47b5-f578-4090-a0a9-84794bf7e342` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-26 17:08 |
-| Durée | 1.7 h |
+| Durée | 2.1 h |
 | Tours | 2 |
-| Messages | 156 |
-| Appels d'outils | 155 |
+| Messages | 168 |
+| Appels d'outils | 166 |
 | Fichiers touchés | 4 |
-| Commandes | 111 |
+| Commandes | 121 |
 | Sous-agents | 6 |
-| Commits | 2 |
+| Commits | 3 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -76,7 +76,7 @@ Le texte des deux messages interrompus est littéralement `**the **the **the **t
 
 ### Tour 2 — applique ça. assure-toi aussi qu'on utilise beaucoup les subagents pour toutes les tâches agin que l'agent principal soi … [26 caractères tronqués]
 
-*125 appels d'outils.* Actions notables :
+*136 appels d'outils.* Actions notables :
 
 - bash — Size key docs and inspect uncommitted code diff
 - bash — Inspect gates, GPU state and DSH profile config
@@ -92,11 +92,11 @@ Le texte des deux messages interrompus est littéralement `**the **the **the **t
 - bash — Locate rule 10 text exactly
 - read
 - bash — Inspect commit hook and session dir
-- … et 90 autres
+- … et 101 autres
 
 **Synthèse produite :**
 
-⏵ Commit du journal (récit dérivé + jour)
+⏵ Commit de l'état (date + passe), puis régénération du journal
 
 ## 3. Travail accompli
 
@@ -160,7 +160,7 @@ Le texte des deux messages interrompus est littéralement `**the **the **the **t
 - **T2** Inspect commit hook and session dir
 - **T2** Check session status, timers, archiver CLI
 - **T2** Inspect sessions gate and plan template
-- … et 71 autres
+- … et 81 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -297,4 +297,5 @@ Le texte des deux messages interrompus est littéralement `**the **the **the **t
 
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/msg-dp4a-boucles.txt <<'EOF' MOTEUR — `dp4a` VIVANT (`.s32.s32`, ×1,2–1,3, EXACT) APRÈS UN FAUX
 - JOURNAL — 27 H DANS DEUX PAS ET LE \`dp4a\` RETROUVÉ (ERREUR DE MESURE) ; LA RÈGLE DES 30 MIN ET LE PLAFOND À 32 768 ENTRENT DANS LES GARDES" 2>&1 | tail -6
+- ÉTAT — 26/11 : DP4A VIVANT ET 27 H EN DEUX PAS DANS L'ÉTAT ; PASSE CIBLÉE 9/9, PASSE COMPLÈTE ARRÊTÉE À 33/94 (À REJOUER)" 2>&1 | tail -4
 

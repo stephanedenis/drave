@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-25, 22 h 45 HNE (nuit close ; passe 94 portes, 91/3)**
+**Mis à jour : 2026-11-26, 19 h 12 HNE (passe ciblée 9/9 ; passe complète arrêtée à 33/94, à rejouer)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -69,7 +69,7 @@
 | documents de `docs/` | **134** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
-| dernière passe | **25/11 05 h 00** : **94** portes, **91/3** — `indice` (876 s) et `melange` (110 s) structurelles, `sessions` **rouge de circonstance** (heartbeat rafraîchi, **rejouée verte depuis**) ; `coalescence` verte | `work/portes-1125-05h00/registre.txt` (local, non versionné ; absent d'un clone) — lire `awk '$1 ~ /^porte-/ && $2'` |
+| dernière passe | **26/11 19 h 08** : passe **ciblée** sur les changements — **9/9 vertes** (document, budget, etat, sessions, tableaux, registre, produit, ressources, memoire) ; la passe complète, lancée à 18 h 29, a été **arrêtée à 33/94** (portes lourdes : `greffe` 657 s, `gain` 219 s) et reste **à rejouer** | `work/portes-1126-19h08/registre.txt` (local, non versionné) — lire `awk '$1 ~ /^porte-/ && $2'` |
 
 ## Les chantiers et leurs bloquants
 
