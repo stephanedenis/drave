@@ -22,7 +22,7 @@
 ## Sessions actives ce jour
 
 - `757b47b5-f578-4090-a0a9-84794bf7e342` — Session bloquée plusieurs heures (début 2026-11-26 17:08, 17.1 h) → [rapport](../sessions/757b47b5-f578-4090-a0a9-84794bf7e342/rapport.md) · [digest](../sessions/757b47b5-f578-4090-a0a9-84794bf7e342/digest.md)
-- `868aa6c8-7570-437a-a51a-c50d37c2e49c` — Comparaison Drave natif et Panini-nipada (début 2026-11-27 08:10, 8.5 h) → [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md)
+- `868aa6c8-7570-437a-a51a-c50d37c2e49c` — Comparaison Drave natif et Panini-nipada (début 2026-11-27 08:10, 9.3 h) → [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -109,4 +109,10 @@ Le natif n'a pas à apprendre l'identité — elle se calcule ; il apprend les *
    **4,27 ms** par preuve.
 3. **La nuit est programmée** (`tools/lance-nuit-27-11.sh`) : à 19 h 30, le TMX filtré (30 000
    paires), le lexique élargi, le chef `v14` sur 2 000 paires ; à 5 h, la passe complète des 94 portes.
+
+**N6.3c — le lexique 30 k (17 h 30).** Le corpus parallèle élargi (TMX filtré, 30 000 paires) porte la
+couverture de **57,4 %** à **90,4 %**, la corrélation centrée de **0,21** à **0,346**, et le MRR à
+**2,3×** le hasard (**p = 0,010**, 100 permutations) ; le lexique passe à **22 999** mots. Mais les
+top mots sont des **noms** (`osborne`, `mado`) : le grand corpus achète la statistique, pas le sens.
+La pondération IDF est la prochaine mesure ; le chef `v14` (2 000 paires) tourne.
 <!-- /notes -->

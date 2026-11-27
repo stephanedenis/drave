@@ -7,14 +7,14 @@
 | Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
-| Durée | 8.5 h |
+| Durée | 9.3 h |
 | Tours | 4 |
-| Messages | 294 |
-| Appels d'outils | 293 |
+| Messages | 309 |
+| Appels d'outils | 307 |
 | Fichiers touchés | 20 |
-| Commandes | 249 |
+| Commandes | 263 |
 | Sous-agents | 0 |
-| Commits | 14 |
+| Commits | 15 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -213,7 +213,7 @@ Calibration sur 30 articles de la DUDH, 10 perturbations de mots par article ([f
 
 ### Tour 4 — continue en mode autonome jusqu'à demain 9h00.
 
-*46 appels d'outils.* Actions notables :
+*60 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Search for parallel corpora
@@ -229,11 +229,11 @@ Calibration sur 30 articles de la DUDH, 10 perturbations de mots par article ([f
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-v14-francais.md`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/chef_v14.py`
 - bash — Clean head ridge and smoke-test
-- … et 32 autres
+- … et 45 autres
 
 **Synthèse produite :**
 
-⏵ La boucle de permutations est en O(n²) : je l'optimise (vectorisée) et relance la campagne
+⏵ Commit du lexique 30 k (N6.3c) pendant que le chef tourne
 
 ## 3. Travail accompli
 
@@ -304,7 +304,7 @@ Calibration sur 30 articles de la DUDH, 10 perturbations de mots par article ([f
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 209 autres
+- … et 223 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -359,12 +359,15 @@ Calibration sur 30 articles de la DUDH, 10 perturbations de mots par article ([f
 
 ## 5. Erreurs rencontrées
 
-4 sorties en erreur ou divergentes. Les premières :
+7 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : total 10612268 drwxr-xr-x. 1 stephane stephane     11002 22 nov 05:17 . drwxr-xr-x. 1 stephane stephane      3758 27 nov 08:12 .. -rw-r--r--. 1 stephane stephane 137224476  2 nov 17:31 absolu-pos1152.
 - **T1** : 1491968       10:07  0.0 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time timeout 1200 python3 tools/ecart_natif_nipada.py 2>&1 | tail -40 1492009       10:07  0.0 timeout 1200 pytho
 - **T1** : [V14Projector] Loaded 7542 EN words, 57 MWEs [m1] article 1 [m1] article 2 [m1] article 3 [m1] article 4 [m1] article 5 [m1] article 1 [m1] article 2 [m1] article 3 [m1] article 4 [m1] article 5 [exit
 - **T3** : (no output) [exit code: 1]
+- **T4** : 17:10:07 [chef] 100 paires [chef] 200 paires [chef] 300 paires [chef] 400 paires [exit code: 2]
+- **T4** : 17:19:45 [chef] 600 paires [chef] 700 paires [exit code: 2]
+- **T4** : 17:29:09 [chef] 1000 paires [chef] 1100 paires [exit code: 2]
 
 ## 6. Commits
 
@@ -382,4 +385,5 @@ Calibration sur 30 articles de la DUDH, 10 perturbations de mots par article ([f
 - ÉTAT — PASSE CIBLÉE 10/10 (18 h 10) ; N6.3a ET N6.4 DANS L'ÉTAT ; NUIT 30 K + CHEF ARMÉE" 2>&1 | tail -3; echo "=== nuit ==="; pgrep -fa "sleep 11215|sleep 4541
 - ÉTAT — HORODATAGES CORRIGÉS (16 h 30) ; LA NUIT RESTE ARMÉE POUR 19 h 30" 2>&1 | tail -3
 - OUTILS — MRR VECTORISÉ (la boucle O(n²) rendait la campagne 30 k infaisable) ; LE CHEF ÉCHANTILLONNE 2 000 PAIRES AU HASARD, PAS LES 2 000 PREMIÈRES" 2>&1 | tai
+- N6.3c — LE LEXIQUE 30 K : COUVERTURE 90,4 %, CORR 0,346, p 0,010 ; LES NOMS DOMINENT, L'IDF EST LA SUITE" 2>&1 | tail -3; date '+%H:%M:%S'
 

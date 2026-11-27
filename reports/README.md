@@ -39,6 +39,7 @@
 | [`rapport-format-rsn.md`](rapport-format-rsn.md) | **N6.1a** — le format RSN v0 : **12/12** refus, 8/8 documents, corps **2,5×** le texte, encodeur **0,036 ms** ; le sidecar, pas encore la porte |
 | [`rapport-flou-calibration.md`](rapport-flou-calibration.md) | **N6.2c** — le degré est une confiance de **présence** (τ_haut **0,01**, 0/2 922 au-dessus de 0,02) ; l'absence ne se certifie pas ; l'`inconnu` n'est pas la stabilité (ρ **0,19**) |
 | [`rapport-v14-francais.md`](rapport-v14-francais.md) | **N6.3a** — la cible V14 **française** : **2 265** mots par projection parallèle, corr. **0,21**, MRR **0,044** contre 0,029, **p 0,013** ; ⧖ a appris le temps |
+| [`rapport-v14-francais-30k.md`](rapport-v14-francais-30k.md) | **N6.3c** — le lexique élargi : **22 999** mots, couverture **90,4 %** (contre 57,4 %), corr. **0,346** (contre 0,209), MRR **2,3×** le hasard, **p 0,010** ; les noms dominent |
 | [`rapport-bloc-preuve.md`](rapport-bloc-preuve.md) | **N6.4** — le bloc `preuve` : **42/42**, **36/36** altérées, rejeu **42/42**, refus nommés, **4,27 ms** par preuve |
 | [`rapport-base-reelle.md`](rapport-base-reelle.md) | **B13** — la base honnête : `--reel`, 452 phrases, POS 88,91 %, F1 79,06 % |
 | [`note-panini-334.md`](note-panini-334.md) | **Panini** — la note à envoyer : H0 reproduite, β époque non, la collinéarité |

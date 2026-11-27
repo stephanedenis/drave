@@ -173,11 +173,15 @@ def main():
         Pp = np.array([predire(docs[i], Yb, Lp, vi) for i in test])
         nul.append(mrr(Pp, Y[test]))
     p = (1 + sum(1 for v in nul if v >= m)) / (1 + len(nul))
-    # top mots
+    # top mots — les fréquences sont précalculées : un `w in docs[i]` par mot et par paire
+    # était O(vocab × train), soit des centaines de millions de tests sur 30 000 paires.
+    freq = {}
+    for i in train:
+        for w in set(docs[i]):
+            freq[w] = freq.get(w, 0) + 1
     top = {}
     for k, atome in enumerate(ATOMES):
-        top[atome] = [w for _, w in sorted(((L[vi[w], k], w) for w in vocab
-                                            if vi[w] < len(L) and sum(1 for i in train if w in docs[i]) >= 3),
+        top[atome] = [w for _, w in sorted(((L[vi[w], k], w) for w in vocab if freq.get(w, 0) >= 3),
                                            reverse=True)[:6]]
     res = {"schema": "drave.v14-francais", "version": 1,
            "date": __import__("datetime").date.today().isoformat(),

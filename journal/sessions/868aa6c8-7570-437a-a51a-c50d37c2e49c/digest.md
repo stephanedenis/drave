@@ -5558,3 +5558,190 @@ PY
 setsid nohup bash -c "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 tools/v14_francais.py --source work/nuit-27-11/paires-30k.json --paires 30000 --test 2000 --permutations 100 --json work/nuit-27-11/v14-francais-30k.json --lexique work/nuit-27-11/v14-lexique-fr-30k.json > work/nuit-27-11/lexique-30k.log 2>&1; python3 tools/chef_v14.py --source work/nuit-27-11/paires-30k.json --paires 2000 --test 400 --permutations 100 --json work/nuit-27-11/chef-v14-2k.json > work/nuit-27-11/chef-2k.log 2>&1; echo FINI > work/nuit-27-11/campagne.done" < /dev/null & echo "campagne pid $!"; sleep 10; tail -3 work/nuit-27-11/lexique-30k.log 2>/dev/null) finished [status: completed, exit code: 0]. Read its output with job_output.
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/v14_francais.py tools/chef_v14.py && git commit -m \"OUTILS — MRR VECTORISÉ (la boucle O(n²) rendait la campagne 30 k infaisable) ; LE CHEF ÉCHANTILLONNE 2 000 PAIRES AU HASARD, PAS LES 2 000 PREMIÈRES\" 2>&1 | tail -3; … [85 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 2b4d83ff6] OUTILS — MRR VECTORISÉ (la boucle O(n²) rendait la campagne 30 k infaisable) ; LE CHEF ÉCHANTILLONNE 2 000 PAIRES AU HASARD, PAS LES 2 000 PREMIÈRES
+ 11 files changed, 258 insertions(+), 37 deletions(-)
+16:46:15
+  ```
+
+- **bash** `{"command": "sleep 240; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M:%S'; tail -8 work/nuit-27-11/lexique-30k.log 2>/dev/null; echo \"--- chef ---\"; tail -3 work/nuit-27-11/chef-2k.log 2>/dev/null; ls -la work/nuit-27-11/*.json 2>/dev/null | tail -4", "description": "Check lex … [53 caractères tronqués]`
+
+  ```
+16:50:18
+[v14fr] 29300 paires signées
+[v14fr] 29400 paires signées
+[v14fr] 29500 paires signées
+[v14fr] 29600 paires signées
+[v14fr] 29700 paires signées
+[v14fr] 29800 paires signées
+[v14fr] 29900 paires signées
+[v14fr] 30000 paires signées
+--- chef ---
+-rw-r--r--. 1 stephane stephane  326800 27 nov 16:22 work/nuit-27-11/paires-2k.json
+-rw-r--r--. 1 stephane stephane 4146202 27 nov 16:38 work/nuit-27-11/paires-30k.json
+  ```
+
+- **bash** `{"command": "sleep 240; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M:%S'; tail -10 work/nuit-27-11/lexique-30k.log 2>/dev/null | tail -8; echo \"--- chef ---\"; tail -2 work/nuit-27-11/chef-2k.log 2>/dev/null; ls -la work/nuit-27-11/*.json 2>/dev/null | tail -3; pgrep -fa \"che … [126 caractères tronqués]`
+
+  ```
+16:54:23
+[v14fr] 29300 paires signées
+[v14fr] 29400 paires signées
+[v14fr] 29500 paires signées
+[v14fr] 29600 paires signées
+[v14fr] 29700 paires signées
+[v14fr] 29800 paires signées
+[v14fr] 29900 paires signées
+[v14fr] 30000 paires signées
+--- chef ---
+-rw-r--r--. 1 stephane stephane  326800 27 nov 16:22 work/nuit-27-11/paires-2k.json
+-rw-r--r--. 1 stephane stephane 4146202 27 nov 16:38 work/nuit-27-11/paires-30k.json
+2169432 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 tools/v14_francais.py --source work/nuit-27-11/paires-30k.json --paires 30000 --test 2000 --permutations 100 --json work/nuit-27-11/v14-francais-30k.json --lexique work/nuit-27-11/v14-lexique-fr-30k.json > work/nuit-27-11/lexique-30k.log 2>&1; python3 tools/chef_v14.py --source work/nuit-27-11/paires-30k.json --paires 2000 --test 400 --permutations 100 --json work/nuit-27-11/chef-v14-2k.json > work/nuit-27-11/chef-2k.log 2>&1; echo FINI > work/nuit-27-11/campagne.done
+  ```
+
+### 🤖 Assistant
+
+⏵ Goulot dans le calcul des « top mots » (O(vocab × train)) : correction et relance
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && kill 2169432 2169434 2>/dev/null; sleep 2; pgrep -fa \"v14_francais|chef_v14\" | grep -v pgrep | head -2; python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/v14_francais.py'); s=p.read_text()\nancien = '''    # top mots\n    top … [1065 caractères tronqués]`
+
+  ```
+patché
+181:            freq[w] = freq.get(w, 0) + 1
+184:        top[atome] = [w for _, w in sorted(((L[vi[w], k], w) for w in vocab if freq.get(w, 0) >= 3),
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && setsid nohup bash -c \"cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 tools/v14_francais.py --source work/nuit-27-11/paires-30k.json --paires 30000 --test 2000 --permutations 100 --json work/nuit-27-11/v14-francais-30k.j … [508 caractères tronqués]`
+
+  ```
+started background job bash-253
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 20; pgrep -fa \"v14_francais|chef_v14\" | grep -v pgrep | head -2; tail -2 work/nuit-27-11/lexique-30k.log 2>/dev/null; date '+%H:%M:%S'", "description": "Verify relaunch", "timeoutMs": 40000}`
+
+  ```
+2176526 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && setsid nohup bash -c "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 tools/v14_francais.py --source work/nuit-27-11/paires-30k.json --paires 30000 --test 2000 --permutations 100 --json work/nuit-27-11/v14-francais-30k.json --lexique work/nuit-27-11/v14-lexique-fr-30k.json > work/nuit-27-11/lexique-30k.log 2>&1; python3 tools/chef_v14.py --source work/nuit-27-11/paires-30k.json --paires 2000 --test 400 --permutations 100 --json work/nuit-27-11/chef-v14-2k.json > work/nuit-27-11/chef-2k.log 2>&1; echo FINI > work/nuit-27-11/campagne.done" < /dev/null & echo "pid $!"; sleep 8; date '+%H:%M:%S'; tail -2 work/nuit-27-11/lexique-30k.log
+2176528 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 tools/v14_francais.py --source work/nuit-27-11/paires-30k.json --paires 30000 --test 2000 --permutations 100 --json work/nuit-27-11/v14-francais-30k.json --lexique work/nuit-27-11/v14-lexique-fr-30k.json > work/nuit-27-11/lexique-30k.log 2>&1; python3 tools/chef_v14.py --source work/nuit-27-11/paires-30k.json --paires 2000 --test 400 --permutations 100 --json work/nuit-27-11/chef-v14-2k.json > work/
+… [135 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-253 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && setsid nohup bash -c "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet; python3 tools/v14_francais.py --source work/nuit-27-11/paires-30k.json --paires 30000 --test 2000 --permutations 100 --json work/nuit-27-11/v14-francais-30k.json --lexique work/nuit-27-11/v14-lexique-fr-30k.json > work/nuit-27-11/lexique-30k.log 2>&1; python3 tools/chef_v14.py --source work/nuit-27-11/paires-30k.json --paires 2000 --test 400 --permutations 100 --json work/nuit-27-11/chef-v14-2k.json > work/nuit-27-11/chef-2k.log 2>&1; echo FINI > work/nuit-27-11/campagne.done" < /dev/null & echo "pid $!"; sleep 8; date '+%H:%M:%S'; tail -2 work/nuit-27-11/lexique-30k.log) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "sleep 480; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M:%S'; tail -8 work/nuit-27-11/lexique-30k.log 2>/dev/null; echo \"--- chef ---\"; tail -2 work/nuit-27-11/chef-2k.log 2>/dev/null; ls -la work/nuit-27-11/v14-francais-30k.json 2>/dev/null", "description": "Wait … [50 caractères tronqués]`
+
+  ```
+17:03:02
+|---|---:|
+| corrélation centrée | +0.3464 |
+| MRR (test 2000) | 0.0094 (hasard 0.0041) |
+| couverture | 0.904 |
+| p permutation | 0.010 (nul 0.0042 ± 0.0004) |
+| lexique | 22999 mots |
+
+JSON : work/nuit-27-11/v14-francais-30k.json · lexique : work/nuit-27-11/v14-lexique-fr-30k.json
+--- chef ---
+[chef] 100 paires
+[chef] 200 paires
+-rw-r--r--. 1 stephane stephane 2142 27 nov 16:57 work/nuit-27-11/v14-francais-30k.json
+  ```
+
+- **bash** `{"command": "sleep 420; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M:%S'; tail -8 work/nuit-27-11/chef-2k.log 2>/dev/null; ls -la work/nuit-27-11/chef-v14-2k.json work/nuit-27-11/campagne.done 2>/dev/null", "description": "Wait for the v14 head result", "timeoutMs": 460000}`
+
+  ```
+17:10:07
+[chef] 100 paires
+[chef] 200 paires
+[chef] 300 paires
+[chef] 400 paires
+[exit code: 2]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json\nd=json.load(open('work/nuit-27-11/v14-francais-30k.json'))\nprint(json.dumps(d['resultat'], indent=1))\nfor a,t in d['lexique']['top'].items(): print(a, t[:6])\nprint('mots', d['lexique']['mots'])\n\"; dat … [75 caractères tronqués]`
+
+  ```
+{
+ "corr_centree": 0.3464,
+ "mrr": 0.0094,
+ "mrr_hasard": 0.0041,
+ "couverture_moyenne": 0.9045,
+ "p_permutation": 0.0099,
+ "nul_moyen": 0.0042,
+ "nul_ecart": 0.0004
+}
+∃ ['osborne', 'fuiront-ils', 'torche', 'faîtes-vous', 'niki', 'flush']
+∆ ['mado', 'diverses', "n'aimez", 'excité', 'regrettes', 'anastomose']
+∼ ['option', 'comptant', 'entretien', 'cultures', 'ensemble', 'différence']
+↗ ['physique', 'saisit', 'affection', 'déserts', 'descendus', 'tournons']
+⊙ ['répondez-vous', 'toubib', 'boucher', "l'infirmière", 'johnson', 'sensation']
+⧖ ['partirons', 'times', 'foutu', 'vieillard', 'musiciens', 'obscurité']
+◇ ['excuse', 'capables', 'valable', 'adorno', 'regrettes', "n'aimez"]
+№ ['biologie', 'craindre', 'nicolas', 'réel', 'suffit', 'populaires']
+⊕ ['lions', 'soho', 'lion', 'traîtres', 'guider', 'taudis']
+⊗ ['suspecté', "l'oubliez", 'privilèges', 'ajustement', 'batailles', 'sabots']
+λ ['paille', 'gant', 'dorée', 'répondez-vous', 'shampoing', 'exact']
+⊞ ['anastomose', 'écrits', 'exceptionnel', 'grotexes', "d'indépendance", 'suggéré']
+≍ ['bénéfice', 'appareil', 'observé', 'victoria', 'soupçons', 'sanatorium']
+≡ ['craindre', 'biologie', 'réel', 'idéale', 'perruque', 'troisiéme']
+mots 229
+… [11 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -la work/nuit-27-11/v14-lexique-fr-30k.json work/nuit-27-11/v14-francais-30k.json 2>/dev/null; date '+%H:%M:%S'; tail -2 work/nuit-27-11/chef-2k.log", "description": "Check artifact sizes and head progress"}`
+
+  ```
+-rw-r--r--. 1 stephane stephane    2142 27 nov 16:57 work/nuit-27-11/v14-francais-30k.json
+-rw-r--r--. 1 stephane stephane 5989250 27 nov 16:57 work/nuit-27-11/v14-lexique-fr-30k.json
+17:10:27
+[chef] 300 paires
+[chef] 400 paires
+  ```
+
+### 🤖 Assistant
+
+⏵ Fiche N6.3c : le lexique 30 k (couverture 90 %, corr 0,35)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cp work/nuit-27-11/v14-francais-30k.json reports/v14-francais-30k.json && cat > reports/rapport-v14-francais-30k.md <<'MD'\n# Le lexique V14 français élargi — 30 000 paires, la couverture passe à 90 %\n\n> **Ligne de roadmap** : **N6 … [7619 caractères tronqués]`
+
+  ```
+fiche écrite
+17:10:42
+[chef] 300 paires
+[chef] 400 paires
+  ```
+
+- **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M:%S'; tail -2 work/nuit-27-11/chef-2k.log; ls -la work/nuit-27-11/chef-v14-2k.json work/nuit-27-11/campagne.done 2>/dev/null", "description": "Wait for head progress", "timeoutMs": 580000}`
+
+  ```
+17:19:45
+[chef] 600 paires
+[chef] 700 paires
+[exit code: 2]
+  ```
+
+- **bash** `{"command": "sleep 560; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M:%S'; tail -2 work/nuit-27-11/chef-2k.log; ls -la work/nuit-27-11/chef-v14-2k.json work/nuit-27-11/campagne.done 2>/dev/null", "description": "Wait for head progress", "timeoutMs": 600000}`
+
+  ```
+17:29:09
+[chef] 1000 paires
+[chef] 1100 paires
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit du lexique 30 k (N6.3c) pendant que le chef tourne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); s=p.read_text()\nancre=\"| [`rapport-v14-francais.md`](rapport-v14-francais.md) | **N6.3a** — la cible V14 **française** : **2 265** mots par projection parallèle … [2036 caractères tronqués]`
+
+  ```
+ok
+  866 fiches → reports/INDEX.md
+  revue de documentation · 869 fiche(s) · 1301 JSON · 136 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-v14-francais-30k.md reports/v14-francais-30k.json reports/README.md reports/INDEX.md docs/pilotage/en-cours.md journal/2026-11-27/mesures.md tools/extraire_tmx.py tools/v14_francais.py && git commit -m \"N6.3c … [201 caractères tronqués]`

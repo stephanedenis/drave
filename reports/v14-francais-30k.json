@@ -1,0 +1,139 @@
+{
+ "schema": "drave.v14-francais",
+ "version": 1,
+ "date": "2026-11-27",
+ "dispositif": {
+  "paires": 30000,
+  "test": 2000,
+  "train": 28000,
+  "source": "data/opensubtitles/opensubtitles_fr_en.json",
+  "cible": "signature V14 anglaise (décomposeur à graphe)",
+  "lexique": "centroïde centré, découpage par paire"
+ },
+ "resultat": {
+  "corr_centree": 0.3464,
+  "mrr": 0.0094,
+  "mrr_hasard": 0.0041,
+  "couverture_moyenne": 0.9045,
+  "p_permutation": 0.0099,
+  "nul_moyen": 0.0042,
+  "nul_ecart": 0.0004
+ },
+ "lexique": {
+  "mots": 22999,
+  "top": {
+   "∃": [
+    "osborne",
+    "fuiront-ils",
+    "torche",
+    "faîtes-vous",
+    "niki",
+    "flush"
+   ],
+   "∆": [
+    "mado",
+    "diverses",
+    "n'aimez",
+    "excité",
+    "regrettes",
+    "anastomose"
+   ],
+   "∼": [
+    "option",
+    "comptant",
+    "entretien",
+    "cultures",
+    "ensemble",
+    "différence"
+   ],
+   "↗": [
+    "physique",
+    "saisit",
+    "affection",
+    "déserts",
+    "descendus",
+    "tournons"
+   ],
+   "⊙": [
+    "répondez-vous",
+    "toubib",
+    "boucher",
+    "l'infirmière",
+    "johnson",
+    "sensation"
+   ],
+   "⧖": [
+    "partirons",
+    "times",
+    "foutu",
+    "vieillard",
+    "musiciens",
+    "obscurité"
+   ],
+   "◇": [
+    "excuse",
+    "capables",
+    "valable",
+    "adorno",
+    "regrettes",
+    "n'aimez"
+   ],
+   "№": [
+    "biologie",
+    "craindre",
+    "nicolas",
+    "réel",
+    "suffit",
+    "populaires"
+   ],
+   "⊕": [
+    "lions",
+    "soho",
+    "lion",
+    "traîtres",
+    "guider",
+    "taudis"
+   ],
+   "⊗": [
+    "suspecté",
+    "l'oubliez",
+    "privilèges",
+    "ajustement",
+    "batailles",
+    "sabots"
+   ],
+   "λ": [
+    "paille",
+    "gant",
+    "dorée",
+    "répondez-vous",
+    "shampoing",
+    "exact"
+   ],
+   "⊞": [
+    "anastomose",
+    "écrits",
+    "exceptionnel",
+    "grotexes",
+    "d'indépendance",
+    "suggéré"
+   ],
+   "≍": [
+    "bénéfice",
+    "appareil",
+    "observé",
+    "victoria",
+    "soupçons",
+    "sanatorium"
+   ],
+   "≡": [
+    "craindre",
+    "biologie",
+    "réel",
+    "idéale",
+    "perruque",
+    "troisiéme"
+   ]
+  }
+ }
+}
