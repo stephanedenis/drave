@@ -7,14 +7,14 @@
 | Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
-| Durée | 3.6 h |
-| Tours | 2 |
-| Messages | 199 |
-| Appels d'outils | 206 |
-| Fichiers touchés | 9 |
-| Commandes | 175 |
+| Durée | 7.8 h |
+| Tours | 3 |
+| Messages | 238 |
+| Appels d'outils | 242 |
+| Fichiers touchés | 14 |
+| Commandes | 205 |
 | Sous-agents | 0 |
-| Commits | 8 |
+| Commits | 9 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -22,6 +22,8 @@
 **Tour 1** — Étudie l'écart entre le modèle natif Drave et Panini-nipada
 
 **Tour 2** — Drave doit pouvoir devenir le meilleur des trois mondes (neuronal, logique floue, logique mathématique) et le modèle natif doit intégrer les notions de nipada et les aspects linguistiques et généalogiques de Panini.
+
+**Tour 3** — continue à faire évoluer l'architecture pour un usage optimisable puis avance sur le modèle darve natif mathématique et heuristiques floues
 
 ## 2. Déroulé, étape par étape
 
@@ -87,7 +89,7 @@ Le premier passage, sur **un** texte, donnait `z` à **0,60** (« plutôt sac »
 
 ### Tour 2 — Drave doit pouvoir devenir le meilleur des trois mondes (neuronal, logique floue, logique mathématique) et le modèle nat … [95 caractères tronqués]
 
-*49 appels d'outils.* Actions notables :
+*50 appels d'outils.* Actions notables :
 
 - bash — Inspect decomposer per-token output and primes
 - bash — Check sklearn and scipy availability
@@ -103,11 +105,69 @@ Le premier passage, sur **un** texte, donnait `z` à **0,60** (« plutôt sac »
 - bash — Smoke-test the atom probe
 - bash — Add PCA to probe and smoke-test
 - bash — Debug ridge R² and print header
-- … et 35 autres
+- … et 36 autres
 
 **Synthèse produite :**
 
-⏵ Correction du tableau (cellules de séparation) et re-passe de la porte
+⏵ Bilan : le contrat des trois mondes, ses deux mesures et la prochaine action
+
+J'ai traduit la direction en **contrat** et je l'ai mesurée. L'idée centrale : « le meilleur des trois mondes » ne peut pas être une fusion d'algorithmes — c'est un **Pareto de garanties**, où chaque monde garde son port et son échec.
+
+> **Le neuronal propose, le flou annote, le mathématique identifie.** Le natif n'a pas à apprendre l'identité : elle se calcule. Il apprend les **degrés** (le flou) et les **niveaux** (le linguistique).
+
+\## Ce qui est fait et mesuré
+
+**1. Le corps RSN à deux identités** ([fiche](reports/rapport-rsn-atomes.md), [théorie](docs/theorie/trois-mondes.md)) — c'est la réconciliation de Nipada et de Drave :
+
+| | ce qui est mesuré | résultat |
+|---|---|---|
+| **le sac** | `∏ p_a^{compte_a}` sur les comptes d'atomes | exact, **invariant** au mélange de mots — **8/8** |
+| **l'ordre** | le hash du corps (atomes + ordre + niveaux) | **change** au mélange — **8/8** |
+| **l'annotation** | degrés (14 flottants), confiance, `inconnu`, langue | **hors du hash**, invariante au mélange — **8/8** |
+| **le flou informe** | l'`inconnu` déclaré par la **couverture** prédit le WER de la DTP | **ρ = 1,0** sur 5 articles |
+
+Le point clé : le décomposeur de Nipada **répond toujours** (repli morphologique, confiance 0,4) ; l'`inconnu` doit donc se déclarer par la **couverture du lexique**, pas par la sortie de l'instrument. Déclaré ainsi, il **annonce l'erreur** — le monde flou n'est pas décoratif.
+
+**2. La sonde des atomes** ([fiche](reports/rapport-sonde-atomes.md)) — négative, et c'est utile :
+
+| sonde | R² | p |
+|---|---:|---:|
+| A — `z(EN) → v14(EN)` | −0,045 | 0,067 |
+| B — `z(FR) → v14(EN)` | −0,099 | 0,334 |
+
+Le banc retrouve un signal synthétique (R² 0,907, p 0,005) : le nul est dans la cible, pas dans l'instrument. **Conséquence : le chef `v14` ne peut pas être un simple probe linéaire — il faut l'entraîner. Et pour l'entraîner, il faut une signature V14 dans la langue du modèle, le français, qui n'existe pas.** C'est exactement la mesure manquante de J3.2, et elle bloque maintenant deux chantiers.
+
+\## Ce que cela donne pour « les trois mondes »
+
+| monde | ce qu'il devient dans Drave | sa garantie | son test |
+|---|---|---|---|
+| **neuronal** | le natif, ses blocs, ses chefs `v14`/`niveaux`/`langue` | prédire, couvrir l'ouvert | PPL, sonde |
+| **flou** | le bloc `flou` : degrés, Ł3 (`vrai`/`faux`/`inconnu`), couverture | douter, annoncer l'inconnu | l'`inconnu` pré
+… [1638 caractères tronqués]
+
+### Tour 3 — continue à faire évoluer l'architecture pour un usage optimisable puis avance sur le modèle darve natif mathématique et  … [19 caractères tronqués]
+
+*35 appels d'outils.* Actions notables :
+
+- bash — Pilot French V14 projection from parallel UDHR
+- bash — Diagnose decomposer speed on full articles
+- job_output
+- bash — Rerun French V14 pilot to a log
+- bash — Time full-article signatures per article
+- bash — Identify hanging article
+- bash — Test MWE workaround on hanging article
+- bash — Patch both tools to disable MWE loop
+- bash — Rerun French V14 pilot with workaround
+- bash — Look for parallel Bible corpus
+- bash — Search for existing French V14 lexicon
+- bash — Check for generated French lexicon in /tmp
+- bash — Read multilingual lexicon builder
+- bash — Test Panini French signing pipeline
+- … et 21 autres
+
+**Synthèse produite :**
+
+⏵ Commit des deux résultats (format RSN et calibration floue)
 
 ## 3. Travail accompli
 
@@ -124,6 +184,11 @@ Le premier passage, sur **un** texte, donnait `z` à **0,60** (« plutôt sac »
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/sonde_atomes.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-rsn-atomes.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-sonde-atomes.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/format-rsn.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_codec.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/flou_calibration.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-format-rsn.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-flou-calibration.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -167,7 +232,7 @@ Le premier passage, sur **un** texte, donnait `z` à **0,60** (« plutôt sac »
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 135 autres
+- … et 165 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -211,14 +276,17 @@ Le premier passage, sur **un** texte, donnait `z` à **0,60** (« plutôt sac »
 - **T2** `autotest · signal : R² -0.086, p 0.189 | bruit : R² -0.107, p 0.343 → ❌`
 - **T2** `autotest · signal : R² +0.907, p 0.005 | bruit : R² -0.107, p 0.373 → ✅`
 - **T2** `- **A5/A6** : ternaire **plancher** ; hubs, **aucun groupe partagé**. **Listes** : **`liste-h`** (×4,81) ; préfixe **−42/−39/−36 %** ; **bascule ~5,5e-4** (à 1e-3 **−1,25/−1,91**) ; longueur **+0,32/+`
+- **T3** `[still running after 600000ms; moved to background job bash-177]`
+- **T3** `τ_bas (bascule ≥ 50 %) : None · τ_haut (bascule ≤ 5 %) : 0.01`
 
 ## 5. Erreurs rencontrées
 
-3 sorties en erreur ou divergentes. Les premières :
+4 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : total 10612268 drwxr-xr-x. 1 stephane stephane     11002 22 nov 05:17 . drwxr-xr-x. 1 stephane stephane      3758 27 nov 08:12 .. -rw-r--r--. 1 stephane stephane 137224476  2 nov 17:31 absolu-pos1152.
 - **T1** : 1491968       10:07  0.0 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time timeout 1200 python3 tools/ecart_natif_nipada.py 2>&1 | tail -40 1492009       10:07  0.0 timeout 1200 pytho
 - **T1** : [V14Projector] Loaded 7542 EN words, 57 MWEs [m1] article 1 [m1] article 2 [m1] article 3 [m1] article 4 [m1] article 5 [m1] article 1 [m1] article 2 [m1] article 3 [m1] article 4 [m1] article 5 [exit
+- **T3** : (no output) [exit code: 1]
 
 ## 6. Commits
 
@@ -230,4 +298,5 @@ Le premier passage, sur **un** texte, donnait `z` à **0,60** (« plutôt sac »
 - FICHE — L'ÉCART NATIF × NIPADA : LE VERDICT PRÉCISÉ (z RÉAGIT À L'ORDRE SANS LE DISTINGUER DU CONTENU)" 2>&1 | tail -6
 - N6 — LES TROIS MONDES : LE CORPS À DEUX IDENTITÉS (SAC 8/8, ORDRE 8/8) ; LA SONDE DES ATOMES EST NÉGATIVE (p 0,067/0,334) — IL FAUT UNE CIBLE V14 FRANÇAISE" 2>&
 - ÉTAT — PASSE CIBLÉE 10/10 (12 h 10) ; N6 ET SA SONDE NÉGATIVE DANS L'ÉTAT ET LE RÉCIT ; TABLEAU N6 CORRIGÉ" 2>&1 | tail -4
+- N6 — LE FORMAT RSN (12/12 REFUS, 8/8 DOCUMENTS, 0,036 ms) ET LE DEGRÉ CALIBRÉ (τ_haut 0,01 ; L'ABSENCE NE SE CERTIFIE PAS ; L'INCONNU ≠ STABILITÉ)" 2>&1 | tail 
 

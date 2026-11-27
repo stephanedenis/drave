@@ -54,7 +54,13 @@ def charger_decomposeur():
     sys.path.insert(0, str(PANINI / "src"))
     from nipada.compute.multilevel_decomposer import MultiLevelDecomposer
     graphe = PANINI / "nipada/encyclopedia/v2/ontowave_graph_sprint1_v13.json"
-    return MultiLevelDecomposer(str(graphe))
+    d = MultiLevelDecomposer(str(graphe))
+    # DÉFAUT DE L'INSTRUMENT, CONTOURNÉ ET DÉCLARÉ : la boucle MWE de `V14Projector.project`
+    # n'incrémente pas `i` quand elle trouve une expression multi-mots (`if not found: i += 1`),
+    # donc elle boucle à l'infini sur un texte qui en contient une (DUDH article 26). On
+    # désactive les 57 MWE : l'instrument perd les expressions, pas les mots simples.
+    d.v14_projector.mwe_lexicon = {}
+    return d
 
 
 def signature_v14(decomp, texte: str) -> np.ndarray:

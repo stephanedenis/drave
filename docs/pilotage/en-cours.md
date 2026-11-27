@@ -55,7 +55,7 @@
 - **A2.6** (24/11) : bande **7,0 Go/s** ; **branchée** sous opt-in (**1,10 Go/jeton · 157 ms → VRAM**), **15/15** tests ; clusters **comptés**, **décision branchée** ; **clos** ; [fiche](../../reports/rapport-a2.6-branchement.md).
 - **A6.2 / A5** (24/11) : **17,3 Go lus** = le **chargement** (1,96 Go/couche) ; **consolidation** **÷886**/**÷355**, exacte ; **impulsions** 8 bits **26,86**, 1/cycle **2 412**, désync **13 M** ; **préentraînés** : SpikeGPT **201**, Nord **1,088B 458**, **618M 266**, **140M 415**, 7B **sans poids** ; **lot tête** **2-3×**, **14×** le CPU ([gpu-lot](../../reports/rapport-gpu-lot.md), [A6.2](../../reports/rapport-a6.2-residence.md), [A5](../../reports/rapport-localite-poids-27b.md), [consolidation](../../reports/rapport-consolidation-efferente.md), [impulsions](../../reports/rapport-impulsions-activation.md), [SpikeGPT](../../reports/rapport-spikegpt-216m.md), [gros](../../reports/rapport-gros-modeles-spikes.md)) ; **`dp4a` vivant** (`.s32.s32`, ×1,2–1,3, exact ; ×0,8 la petite) après un faux négatif de mesure ([fiche](../../reports/rapport-dp4a-sm75.md)).
 - **Boucles** : 27 h en deux pas ; `tools/garde_boucle.py` ([fiche](../../reports/rapport-boucle-raisonnement.md)).
-- **N6 — les trois mondes (27/11)** : corps RSN à deux identités — sac **8/8** (produit de premiers), ordre **8/8** (hash), annotation sac **8/8** ; `inconnu` déclaré par la couverture → WER **ρ 1,0** (5) ; **sonde** des atomes **négative** (p **0,067 / 0,334**) → **N6.3a** : une signature V14 **française** ; [N6.1](../../reports/rapport-rsn-atomes.md), [sonde](../../reports/rapport-sonde-atomes.md), [théorie](../theorie/trois-mondes.md).
+- **N6 — les trois mondes (27/11)** : corps RSN à deux identités — sac **8/8**, ordre **8/8**, annotation sac **8/8** ; `inconnu` → WER **ρ 1,0** (5) ; **format RSN** **12/12** refus, 8/8 docs, encodeur **0,036 ms** ; **degré calibré** τ_haut **0,01** (0/2 922 au-dessus de 0,02), l'absence ne se certifie pas ; `inconnu` ≠ stabilité (ρ **0,19**) ; **sonde** des atomes **négative** (p **0,067 / 0,334**) → **N6.3a** : une signature V14 **française** ; [N6.1](../../reports/rapport-rsn-atomes.md), [format](../../reports/rapport-format-rsn.md), [flou](../../reports/rapport-flou-calibration.md), [sonde](../../reports/rapport-sonde-atomes.md), [théorie](../theorie/trois-mondes.md).
 - **A5/A6** : ternaire **plancher** ; hubs, **aucun groupe partagé**. **Listes** : **`liste-h`** (×4,81) ; préfixe **−42/−39/−36 %** ; **bascule ~5,5e-4** (à 1e-3 **−1,25/−1,91**) ; longueur **+0,32/+0,21/+0,12** (2,8/11/34 M) ; GPU ×1,3, bus ÷2,7 — [natif](../../reports/rapport-natif-listes-12m.md), [moteur](../../reports/rapport-drvm-listes.md).
 
 ## Les chiffres de l'état
@@ -66,8 +66,8 @@
 |---|---|---|
 | portes | **94** (dont `porte-coalescence` le 24/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **864** / **1295** | `reports/*.md` / `reports/*.json` |
-| documents de `docs/` | **135** (hors archive et README) | `docs/**/*.md` |
+| fichiers / JSON de résultats | **866** / **1297** | `reports/*.md` / `reports/*.json` |
+| documents de `docs/` | **136** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
 | dernière passe | **27/11 12 h 10** : passe **ciblée** sur les changements — **10/10 vertes** (document, budget, etat, sessions, tableaux, registre, produit, ressources, memoire, bloc-tableaux) ; la **complète** du 27/11 10 h 05 : **94** portes, **91/3** — `indice` et `melange` **structurelles**, `lecteur` (régression du 25/11) **corrigée** | `work/portes-1127-12h10/registre.txt` (local, non versionné) |

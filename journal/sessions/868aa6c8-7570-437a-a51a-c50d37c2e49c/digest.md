@@ -3874,3 +3874,695 @@ Journaux : work/portes-1127-12h10
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib, re\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\ns=s.replace(\"**Mis à jour : 2026-11-27, 11 h 50 HNE (N6 : le contrat des trois mondes ; la sonde des atomes est négative)**\",\n     … [1068 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1642 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ index : aucun fait stagé sans état
+[s/v7 364a3244b] ÉTAT — PASSE CIBLÉE 10/10 (12 h 10) ; N6 ET SA SONDE NÉGATIVE DANS L'ÉTAT ET LE RÉCIT ; TABLEAU N6 CORRIGÉ
+ 11 files changed, 216 insertions(+), 23 deletions(-)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 300 python3 tools/revue_documentation.py 2>&1 | tail -3; echo \"=== état ===\"; python3 tools/verifie_etat_a_jour.py --head 2>&1 | tail -2; echo \"=== portes ===\"; DELAI=300 JOURNAUX=work/portes-1127-12h20 PORTES=\"etat tabl … [137 caractères tronqués]`
+
+  ```
+revue de documentation · 864 fiche(s) · 1295 JSON · 135 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+=== état ===
+  état · dernier fait 364a3244b · dernier état 364a3244b
+  ✅ aucun fait commité après le dernier état
+=== portes ===
+  porte-tableaux         ✅                           1 s    ✅ la page vivante date du dernier commit (2026-11-27)
+--- 3 vertes, 0 rouges ---
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : work/portes-1127-12h20
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan : le contrat des trois mondes, ses deux mesures et la prochaine action
+
+J'ai traduit la direction en **contrat** et je l'ai mesurée. L'idée centrale : « le meilleur des trois mondes » ne peut pas être une fusion d'algorithmes — c'est un **Pareto de garanties**, où chaque monde garde son port et son échec.
+
+> **Le neuronal propose, le flou annote, le mathématique identifie.** Le natif n'a pas à apprendre l'identité : elle se calcule. Il apprend les **degrés** (le flou) et les **niveaux** (le linguistique).
+
+## Ce qui est fait et mesuré
+
+**1. Le corps RSN à deux identités** ([fiche](reports/rapport-rsn-atomes.md), [théorie](docs/theorie/trois-mondes.md)) — c'est la réconciliation de Nipada et de Drave :
+
+| | ce qui est mesuré | résultat |
+|---|---|---|
+| **le sac** | `∏ p_a^{compte_a}` sur les comptes d'atomes | exact, **invariant** au mélange de mots — **8/8** |
+| **l'ordre** | le hash du corps (atomes + ordre + niveaux) | **change** au mélange — **8/8** |
+| **l'annotation** | degrés (14 flottants), confiance, `inconnu`, langue | **hors du hash**, invariante au mélange — **8/8** |
+| **le flou informe** | l'`inconnu` déclaré par la **couverture** prédit le WER de la DTP | **ρ = 1,0** sur 5 articles |
+
+Le point clé : le décomposeur de Nipada **répond toujours** (repli morphologique, confiance 0,4) ; l'`inconnu` doit donc se déclarer par la **couverture du lexique**, pas par la sortie de l'instrument. Déclaré ainsi, il **annonce l'erreur** — le monde flou n'est pas décoratif.
+
+**2. La sonde des atomes** ([fiche](reports/rapport-sonde-atomes.md)) — négative, et c'est utile :
+
+| sonde | R² | p |
+|---|---:|---:|
+| A — `z(EN) → v14(EN)` | −0,045 | 0,067 |
+| B — `z(FR) → v14(EN)` | −0,099 | 0,334 |
+
+Le banc retrouve un signal synthétique (R² 0,907, p 0,005) : le nul est dans la cible, pas dans l'instrument. **Conséquence : le chef `v14` ne peut pas être un simple probe linéaire — il faut l'entraîner. Et pour l'entraîner, il faut une signature V14 dans la langue du modèle, le français, qui n'existe pas.** C'est exactement la mesure manquante de J3.2, et elle bloque maintenant deux chantiers.
+
+## Ce que cela donne pour « les trois mondes »
+
+| monde | ce qu'il devient dans Drave | sa garantie | son test |
+|---|---|---|---|
+| **neuronal** | le natif, ses blocs, ses chefs `v14`/`niveaux`/`langue` | prédire, couvrir l'ouvert | PPL, sonde |
+| **flou** | le bloc `flou` : degrés, Ł3 (`vrai`/`faux`/`inconnu`), couverture | douter, annoncer l'inconnu | l'`inconnu` prédit l'erreur (**fait**) |
+| **mathématique** | le corps exact (produit, hash) + le bloc `preuve` | identifier, prouver | sac **8/8**, ordre **8/8** ; CIC 42/42 (à faire) |
+
+Le critère de victoire est écrit : **aucune régression sur les trois colonnes, et un gain là où la composition apporte** ([théorie §9](docs/theorie/trois-mondes.md)). Si le flou n'informe pas, ou si la preuve ne tire jamais, le programme est un vocabulaire — la théorie le dit et le test le tranchera.
+
+## La prochaine action
+
+**N6.3a — une signature V14 française** (ou multilingue) : c'est la cible qui manque au chef `v14`. Puis **N6.3b** le chef entraîné, **N6.4** le bloc `preuve` (corpus d'or CIC, 42/42), **N6.5** le port `langue` + généalogie, **N6.6** le banc à trois colonnes. La ligne est inscrite dans la [roadmap](docs/pilotage/roadmap.md) (N6), avec sa fiche et son JSON.
+
+## État des vérifications
+
+- Commits : `9d98c11cc` (N6 : contrat + sonde), `364a3244b` (état, récit, correction du tableau)
+- Passe ciblée **10/10 verte** (document, budget, état, sessions, tableaux, registre, produit, ressources, mémoire, bloc-tableaux), revue de documentation **✅**, journal **✅**
+- Théorie : [trois-mondes.md](docs/theorie/trois-mondes.md) · fiches : [RSN](reports/rapport-rsn-atomes.md), [sonde](reports/rapport-sonde-atomes.md) · état : [en-cours](docs/pilotage/en-cours.md)
+
+**Ce qui reste honnêtement ouvert** : le contrat est mesuré en anglais seulement ; la sonde est linéaire, sur 6 composantes et 30 articles ; ρ = 1,0 est descriptif sur 5 points ; le bloc `preuve` n'est pas encore branché. Ce sont les prochaines mesures, pas des réserves de style.
+
+
+## Tour 3
+
+### 👤 Utilisateur
+
+continue à faire évoluer l'architecture pour un usage optimisable puis avance sur le modèle darve natif mathématique et heuristiques floues
+
+### 🤖 Assistant
+
+⏵ Faisabilité : une signature V14 française par projection parallèle (la cible qui manque)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/pilote_v14fr.py <<'PY'\nimport sys, json, re, numpy as np\nsys.path.insert(0,'.')\nfrom tools.sonde_atomes import charger_decomposeur, signature_v14\nD=charger_decomposeur()\nEN={}; FR={}\nfor l in open('data/udhr/articles … [3094 caractères tronqués]`
+
+  ```
+[still running after 600000ms; moved to background job bash-177]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **bash** `{"command": "ps -eo pid,etime,pcpu,cmd | grep pilote_v14fr | grep -v grep | tail -1; echo \"---\"; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 120 python3 -u - <<'PY'\nimport sys, json, time\nsys.path.insert(0,'.')\nfrom tools.sonde_atomes import charger_decomposeur, signature_v14\ … [499 caractères tronqués]`
+
+  ```
+---
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+chargé 0.8
+1 170 0.01 s
+2 520 0.02 s
+3 67 0.0 s
+  ```
+
+### 👤 Utilisateur
+
+background job bash-177 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/pilote_v14fr.py <<'PY'
+import sys, json, re, numpy as np
+sys.path.insert(0,'.')
+from tools.sonde_atomes import charger_decomposeur, signature_v14
+D=charger_decomposeur()
+EN={}; FR={}
+for l in open('data/udhr/articles.jsonl',encoding='utf-8'):
+    d=json.loads(l)
+    if isinstance(d.get('art'),int) and 1<=d['art']<=30:
+        if d.get('iso3')=='eng': EN[d['art']]=d['texte']
+        if d.get('iso3')=='fra': FR[d['art']]=d['texte']
+arts=sorted(set(EN)&set(FR))
+Y=np.array([signature_v14(D,EN[a]) for a in arts])
+print('cibles', Y.shape, 'articles', len(arts))
+STOP=set('le la les un une des du de d l et ou mais donc or ni car que qui quoi dont ou à a au aux en dans par pour sur sous avec sans chez vers entre est sont était étaient être avoir ont a ai as avons avez soit ce cet cette ces son sa ses leur leurs il elle ils elles on nous vous je tu se s ne n pas plus moins très tout tous toute toutes autre autres même aussi comme y'.split())
+def mots(t):
+    return [w for w in re.findall(r"[a-zàâäéèêëîïôöùûüç'-]+", t.lower()) if len(w)>2 and w not in STOP]
+docs=[mots(FR[a]) for a in arts]
+vocab=sorted({w for d in docs for w in d})
+print('vocab', len(vocab), 'mots/doc moy', round(np.mean([len(d) for d in docs]),1))
+idx={w:i for i,w in enumerate(vocab)}
+X=np.zeros((len(arts),len(vocab)))
+for i,d in enumerate(docs):
+    for w in d: X[i,idx[w]]+=1
+# centroide centré, LOO
+Ybar=Y.mean(0)
+def predire(i):
+    # lexique construit sur les autres articles : moyenne des déviations pondérée par les comptes
+    L=np.zeros((len(vocab),14)); tot=np.zeros(len(vocab))
+    for j in range(len(arts)):
+        if j==i: continue
+        for w in docs[j]:
+            L[idx[w]] += (Y[j]-Ybar); tot[idx[w]] += 1
+    tot[tot==0]=1
+    L=L/tot[:,None]
+    # prédiction : Ybar + moyenne des lexiques des mots de l'article
+    p=np.zeros(14); n=0
+    for w in docs[i]:
+        p+=L[idx[w]]; n+=1
+    p=Ybar + (p/n if n else 0)
+    p=np.clip(p,0,None); s=p.sum()
+    return p/s if s>0 else p
+P=np.array([predire(i) for i in range(len(arts))])
+def corr(a,b):
+    if a.std()==0 or b.std()==0: return np.nan
+    return float(np.corrcoef(a,b)[0,1])
+c=[corr(P[i],Y[i]) for i in range(len(arts))]
+print('corrélation prédite/vraie (LOO) moyenne', round(np.nanmean(c),3), 'médiane', round(np.nanmedian(c),3))
+# retrieval : rang de la vraie signature parmi les 30
+def dist(a,b): return float(np.abs(a-b).sum()/2)
+mrrs=[]
+for i in range(len(arts)):
+    ds=sorted((dist(P[i],Y[j]),j) for j in range(len(arts)))
+    rang=[j for _,j in ds].index(i)+1
+    mrrs.append(1/rang)
+print('MRR', round(np.mean(mrrs),3), 'top1', round(np.mean([1 if m==1 else 0 for m in mrrs]),3))
+# top mots par atome (lexique complet)
+L=np.zeros((len(vocab),14)); tot=np.zeros(len(vocab))
+for j in range(len(arts)):
+    for w in docs[j]:
+        L[idx[w]] += (Y[j]-Ybar); tot[idx[w]] += 1
+tot[tot==0]=1; L=L/tot[:,None]
+AT=['∃','∆','∼','↗','⊙','⧖','◇','№','⊕','⊗','λ','⊞','≍','≡']
+for k,a in enumerate(AT):
+    top=sorted(((L[i,k],vocab[i]) for i in range(len(vocab)) if tot[i]>=2), reverse=True)[:5]
+    print(a, [f'{w}({v:+.2f})' for v,w in top])
+PY
+timeout 600 python3 /tmp/pilote_v14fr.py 2>&1 | tail -22) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **job_output** `{"job_id": "bash-177"}`
+
+  ```
+(no new output)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 180 python3 -u /tmp/pilote_v14fr.py > /tmp/v14fr.log 2>&1; echo \"exit $?\"; tail -24 /tmp/v14fr.log", "description": "Rerun French V14 pilot to a log", "timeoutMs": 200000}`
+
+  ```
+exit 124
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 90 python3 -u - <<'PY' 2>&1 | tail -12\nimport sys, json, time\nsys.path.insert(0,'.')\nfrom tools.sonde_atomes import charger_decomposeur, signature_v14\nD=charger_decomposeur()\nEN={}\nfor l in open('data/udhr/articles.json … [376 caractères tronqués]`
+
+  ```
+14 267 0.01 s
+15 144 0.01 s
+16 437 0.02 s
+17 137 0.01 s
+18 294 0.01 s
+19 227 0.01 s
+20 124 0.01 s
+21 451 0.02 s
+22 343 0.01 s
+23 529 0.02 s
+24 124 0.0 s
+25 520 0.02 s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 60 python3 -u - <<'PY' 2>&1 | tail -8\nimport sys, json, time\nsys.path.insert(0,'.')\nfrom tools.sonde_atomes import charger_decomposeur, signature_v14\nD=charger_decomposeur()\nEN={}\nfor l in open('data/udhr/articles.jsonl … [389 caractères tronqués]`
+
+  ```
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+debut 26 747
+  ```
+
+### 🤖 Assistant
+
+⏵ Boucle infinie dans le décomposeur (MWE) — identification et contournement déclaré
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 60 python3 -u - <<'PY' 2>&1 | tail -8\nimport sys, json, time\nsys.path.insert(0,'.')\nfrom tools.sonde_atomes import charger_decomposeur, signature_v14\nD=charger_decomposeur()\nprint('MWE avant', len(D.v14_projector.mwe_lex … [691 caractères tronqués]`
+
+  ```
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+MWE avant 57
+art26 0.03 s {'∃': np.float64(0.273), '∼': np.float64(0.085), '⊙': np.float64(0.164), '⧖': np.float64(0.057), '◇': np.float64(0.078), '⊗': np.float64(0.124), '⊞': np.float64(0.074)}
+30 articles 0.36 s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\nfor nom in ('tools/sonde_atomes.py','tools/rsn_atomes.py'):\n    p=pathlib.Path(nom); s=p.read_text()\n    if 'mwe_lexicon = {}' in s:\n        continue\n    if nom.endswith('sonde_atomes.py'):\n     … [1730 caractères tronqués]`
+
+  ```
+patché tools/sonde_atomes.py
+patché tools/rsn_atomes.py
+tools/sonde_atomes.py:62:    d.v14_projector.mwe_lexicon = {}
+tools/rsn_atomes.py:68:    d.v14_projector.mwe_lexicon = {}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/^D=charger_decomposeur()/D=charger_decomposeur()/' /tmp/pilote_v14fr.py && timeout 300 python3 -u /tmp/pilote_v14fr.py > /tmp/v14fr.log 2>&1; echo \"exit $?\"; tail -26 /tmp/v14fr.log", "description": "Rerun French V14 pilo … [40 caractères tronqués]`
+
+  ```
+exit 0
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+cibles (30, 14) articles 30
+vocab 444 mots/doc moy 25.3
+corrélation prédite/vraie (LOO) moyenne 0.972 médiane 0.982
+MRR 0.126 top1 0.0
+∃ ['nationalité(+0.10)', 'scientifique(+0.07)', 'vie(+0.07)', 'librement(+0.06)', 'prendre(+0.05)']
+∆ ['territoire(+0.04)', 'politique(+0.04)', 'fondée(+0.03)', 'indépendant(+0.03)', 'envers(+0.03)']
+∼ ['telles(+0.02)', 'immixtions(+0.02)', 'atteintes(+0.02)', 'société(+0.02)', 'race(+0.02)']
+↗ ['doivent(+0.04)', 'conscience(+0.04)', 'envers(+0.04)', 'égaux(+0.02)', 'dignité(+0.02)']
+⊙ ['esclavage(+0.05)', 'conviction(+0.04)', 'égale(+0.04)', 'juridique(+0.03)', 'distinction(+0.03)']
+⧖ ['conviction(+0.02)', 'implique(+0.02)', 'expression(+0.02)', 'religion(+0.02)', 'commun(+0.02)']
+◇ ['association(+0.05)', 'territoire(+0.04)', 'politique(+0.04)', 'conscience(+0.04)', 'envers(+0.03)']
+№ ['société(+0.04)', 'fondée(+0.04)', 'plan(+0.04)', 'association(+0.04)', 'race(+0.03)']
+⊕ ['juridique(+0.02)', 'état(+0.01)', 'énoncés(+0.01)', 'librement(+0.01)', 'vie(+0.01)']
+⊗ ['asile(+0.06)', 'chercher(+0.04)', 'principes(+0.04)', 'buts(+0.04)', 'commun(+0.04)']
+λ ['égale(+0.02)', 'discrimination(+0.02)', 'syndi
+… [361 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls data/ | head -30; echo \"=== bible ===\"; find data -maxdepth 2 -iname \"*bible*\" -o -maxdepth 2 -iname \"*verse*\" 2>/dev/null | head -10; du -sh data/* 2>/dev/null | sort -h | tail -8", "description": "Look for parallel Bible c … [7 caractères tronqués]`
+
+  ```
+adaptateurs
+alignement
+composition-etats.npz
+composition-verne-14b-etats.npz
+composition-verne-7b-etats.npz
+composition-verne-etats.npz
+composition-verne-large-etats.npz
+composition-verne-plan-etats.npz
+consignes_train.jsonl
+consignes_val.jsonl
+corpus_en.txt
+corpus_en_val.txt
+corpus_fr_litterature.txt
+corpus_fr_train.txt
+corpus_fr.txt
+corpus_fr_val.txt
+corpus_litt_propre
+corpus_mixte_dev.txt
+corpus_mixte_litt2.txt
+corpus_mixte_litt.txt
+corpus_mixte_propre.txt
+corpus_mixte.txt
+corpus_multi_train.txt
+corpus_multi.txt
+corpus_multi_val.txt
+corpus_nonambigu
+corpus_ocr
+corpus_ocr_cegep
+corpus_ocr_cegep_avant_micro
+corpus_ocr_cegep_micro
+=== bible ===
+data/pidgin.old/bible.json
+data/pidgin.old/bible_web.json
+data/pidgin.old/bible_narratif.json
+6,4G	data/corpus_wiki_es_texte
+6,5G	data/wiki_mix_v2
+6,9G	data/corpus_wiki_ja_texte
+7,8G	data/corpus_wiki_fr_texte
+9,3G	data/corpus_wiki_en
+10G	data/corpus_wiki_de_texte
+11G	data/corpus_wiki_ru_texte
+21G	data/corpus_wiki_en_texte
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche d'un lexique V14 français existant chez Panini avant de conclure
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Panini-Research && grep -n \"def \\|fr\\|output\\|write\" scripts/build_multilingual_lexicons.py | head -20; echo \"=== fichiers fr ===\"; find . -maxdepth 4 \\( -iname \"*lexicon*fr*\" -o -iname \"*lexique*fr*\" -o -iname \"*v14*fr*\" \\) 2>/d … [211 caractères tronqués]`
+
+  ```
+10:from pathlib import Path
+14:from src.nipada.signing.pipeline import SigningPipeline
+15:from src.nipada.signing.multilingual_lexicon import MultilingualLexicon
+18:    "fra": [
+36:    "fra": {"code": "fr", "name": "French", "output": "/tmp/nipada_massive_lexicon_fr.json"},
+37:    "deu": {"code": "de", "name": "German", "output": "/tmp/nipada_massive_lexicon_de.json"},
+38:    "lat": {"code": "la", "name": "Latin", "output": "/tmp/nipada_massive_lexicon_la.json"},
+42:def sign_word(word: str, pipeline, templates: list[str]) -> dict[str, float] | None:
+70:def build(lang_key: str, config: dict):
+105:    with open(config["output"], "w") as f:
+107:    print(f"  Saved → {config['output']}")
+108:    return {"path": config["output"], "count": len(lexicon), "continuous_pct": pct}
+111:def main():
+113:    for lang_key in ["fra", "deu", "lat"]:
+=== fichiers fr ===
+=== demo §5 fra ===
+16:  ∃:  {iso: [eng:BEING,         fra:ÊTRE]}
+17:  ∆:  {iso: [eng:DIFFERENCE,    fra:DIFFÉRENCE]}
+18:  ∼:  {iso: [eng:RELATION,      fra:RAPPORT]}
+# §5 — ☰ (lexique : mot → Σ  —  signatures V14 par langue)
+# ═══════════════════════════════════════════════════════════════════════════
+§5:
+  eng:
+    all:          {№:
+… [622 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls -la /tmp/nipada_massive_lexicon_*.json 2>/dev/null; for f in /tmp/nipada_massive_lexicon_fr.json; do [ -f \"$f\" ] && python3 -c \"\nimport json\nd=json.load(open('$f'))\nprint(type(d).__name__, len(d))\nk=list(d)[:5]; print(k)\nprint(json.dumps({x:d[x] for x in k}, ensure_ascii=Fals … [82 caractères tronqués]`
+
+  ```
+(no output)
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Panini-Research && sed -n '1,110p' scripts/build_multilingual_lexicons.py", "description": "Read multilingual lexicon builder"}`
+
+  ```
+#!/usr/bin/env python3
+"""§772 — Build continuous multilingual V14 lexicons (FR, DE, LA).
+
+Strategy: each word is signed in 3 minimal phrase contexts,
+then averaged for continuous (non-binary) signatures.
+"""
+import json
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from src.nipada.signing.pipeline import SigningPipeline
+from src.nipada.signing.multilingual_lexicon import MultilingualLexicon
+
+PHRASE_TEMPLATES = {
+    "fra": [
+        "{WORD} est un concept.",
+        "Le concept de {WORD} est fondamental.",
+        "{WORD} et être sont liés.",
+    ],
+    "deu": [
+        "{WORD} ist ein Konzept.",
+        "Das Konzept von {WORD} ist fundamental.",
+        "{WORD} und Sein sind verbunden.",
+    ],
+    "lat": [
+        "{WORD} est conceptus.",
+        "Conceptus {WORD} est fundamentalis.",
+        "{WORD} et esse sunt coniuncta.",
+    ],
+}
+
+LANG_MAP = {
+    "fra": {"code": "fr", "name": "French", "output": "/tmp/nipada_massive_lexicon_fr.json"},
+    "deu": {"code": "de", "name": "German", "output": "/tmp/nipada_massive_lexicon_de.json"},
+    "lat": {"code": "la", "name": "Latin", "output": "/tmp/nipada_massive_lexico
+… [2561 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Panini-Research && timeout 180 python3 -u - <<'PY' 2>&1 | tail -10\nimport sys, time\nsys.path.insert(0,'.')\nfrom src.nipada.signing.multilingual_lexicon import MultilingualLexicon\nfrom src.nipada.signing.pipeline import SigningPipeline\nm=Mu … [655 caractères tronqués]`
+
+  ```
+mots de base 391
+exemples ['accidentel', 'accomplir'] {'accidentel': ['MODALITÉ'], 'accomplir': ['FONCTION']}
+pipeline 0.0 s
+signe en 0.02 s {'ÊTRE': 0.045, 'MODALITÉ': 0.045, 'FONCTION': 0.255, 'STRUCTURE': 0.485, 'SYMÉTRIE': 0.17}
+  ```
+
+### 🤖 Assistant
+
+⏵ Piste solide : signer le vocabulaire français de la DUDH avec le pipeline de Panini
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/pilote_fr2.py <<'PY'\nimport sys, json, re, time, numpy as np\nsys.path.insert(0,'.')\nsys.path.insert(0,'../Panini-Research')\nfrom tools.sonde_atomes import charger_decomposeur, signature_v14\nfrom src.nipada.signing.pip … [3682 caractères tronqués]`
+
+  ```
+exit 0
+vocab UDHR 444
+   100 mots 0.0 s
+   200 mots 0.0 s
+   300 mots 0.0 s
+   400 mots 0.0 s
+lexique 0 / 444 en 0.0 s
+couverture moyenne 0.0 min 0.0 max 0.0
+/tmp/pilote_fr2.py:57: RuntimeWarning: Mean of empty slice
+  print('corr centrée moyenne', round(float(np.nanmean(c)),3), 'médiane', round(float(np.nanmedian(c)),3))
+/tmp/pilote_fr2.py:57: RuntimeWarning: All-NaN slice encountered
+  print('corr centrée moyenne', round(float(np.nanmean(c)),3), 'médiane', round(float(np.nanmedian(c)),3))
+corr centrée moyenne nan médiane nan
+MRR 0.133 hasard 0.133
+∃ []
+∆ []
+∼ []
+⊙ []
+⊗ []
+λ []
+⊞ []
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 120 python3 -u - <<'PY' 2>&1 | tail -12\nimport sys, traceback\nsys.path.insert(0,'.'); sys.path.insert(0,'../Panini-Research')\nfrom src.nipada.signing.pipeline import SigningPipeline\np=SigningPipeline.for_lang('fr')\nfor w … [605 caractères tronqués]`
+
+  ```
+liberté ERREUR AttributeError 'SigningPipeline' object has no attribute 'sign_text_encyclopaedique'
+liberté ERREUR AttributeError 'SigningPipeline' object has no attribute 'sign_text_encyclopaedique'
+liberté ERREUR AttributeError 'SigningPipeline' object has no attribute 'sign_text_encyclopaedique'
+dignité ERREUR AttributeError 'SigningPipeline' object has no attribute 'sign_text_encyclopaedique'
+dignité ERREUR AttributeError 'SigningPipeline' object has no attribute 'sign_text_encyclopaedique'
+dignité ERREUR AttributeError 'SigningPipeline' object has no attribute 'sign_text_encyclopaedique'
+droits ERREUR AttributeError 'SigningPipeline' object has no attribute 'sign_text_encyclopaedique'
+droits ERREUR AttributeError 'SigningPipeline' object has no attribute 'sign_text_encyclopaedique'
+droits ERREUR AttributeError 'SigningPipeline' object has no attribute 'sign_text_encyclopaedique'
+vie ERREUR AttributeError 'SigningPipeline' object has no attribute 'sign_text_encyclopaedique'
+vie ERREUR AttributeError 'SigningPipeline' object has no attribute 'sign_text_encyclopaedique'
+vie ERREUR AttributeError 'SigningPipeline' object has no attribute 'sign_text_encyclopaedique'
+  ```
+
+- **bash** `{"command": "ls /home/stephane/Data13TB/stephane/GitHub/Qtrinet/src 2>/dev/null | head -3; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 120 python3 -u - <<'PY' 2>&1 | tail -6\nimport sys\nsys.path = [p for p in sys.path if 'Qtrinet' not in p]\nsys.path.insert(0,'/home/stephane/Data1 … [526 caractères tronqués]`
+
+  ```
+bpe_np.py
+encoding.py
+gguf_min.py
+méthode False
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+AttributeError: 'SigningPipeline' object has no attribute 'sign_text_encyclopaedique'. Did you mean: 'sign_text_encyclopaedic'?
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 120 python3 -u - <<'PY' 2>&1 | tail -6\nimport sys\nsys.path = [p for p in sys.path if 'Qtrinet' not in p]\nsys.path.insert(0,'/home/stephane/Data13TB/stephane/GitHub/Panini-Research')\nfrom src.nipada.signing.pipeline import … [500 caractères tronqués]`
+
+  ```
+méthode True
+liberté {'ÊTRE': 0.045, 'MODALITÉ': 0.045, 'FONCTION': 0.255, 'STRUCTURE': 0.485, 'SYMÉTRIE': 0.17}
+dignité {'ÊTRE': 0.045, 'MODALITÉ': 0.045, 'FONCTION': 0.255, 'STRUCTURE': 0.485, 'SYMÉTRIE': 0.17}
+droits {'ÊTRE': 0.045, 'MODALITÉ': 0.045, 'FONCTION': 0.255, 'STRUCTURE': 0.485, 'SYMÉTRIE': 0.17}
+esclavage {'ÊTRE': 0.045, 'MODALITÉ': 0.045, 'FONCTION': 0.255, 'STRUCTURE': 0.485, 'SYMÉTRIE': 0.17}
+  ```
+
+### 🤖 Assistant
+
+⏵ Architecture : le format RSN (codec versionné, refus, coût) et sa spécification
+
+- **write** `{"content": "# Le format RSN v0 — le corps exact, l'annotation floue, deux identités\n\n> **Ce que ce document est.** La **spécification** du format qui fait voyager le « sens » entre les\n> blocs de Drave : un **corps exact** (comptes d'atomes, ordre, niveaux), une **annotation floue**\n> (degrés,  … [8879 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/format-rsn.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"content": "#!/usr/bin/env python3\n\"\"\"rsn_codec.py — le format RSN v0 : encoder, refuser, rejouer.\n\nPOURQUOI. Le corps à deux identités existait en mémoire (`tools/rsn_atomes.py`) ; un format\nexiste quand il se **sérialise**, se **vérifie** et se **refuse**. Ce codec est la référence\nde [`d … [9673 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_codec.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/rsn_codec.py'); s=p.read_text()\ns=s.replace('''(\"ordre inconnu\", {**doc, \"corps\": {**doc[\"corps\"], \"ordre\": \"·Z\"}}, [\"RSN_ORDRE\"]),''',\n            '''(\"ordre inc … [511 caractères tronqués]`
+
+  ```
+ok
+  ✅ valide             attendu [] · obtenu []
+  ✅ format             attendu ['RSN_FORMAT'] · obtenu ['RSN_FORMAT']
+  ✅ version            attendu ['RSN_VERSION'] · obtenu ['RSN_VERSION']
+  ✅ clé en trop        attendu ['RSN_CLE'] · obtenu ['RSN_CLE']
+  ✅ atome inconnu      attendu ['RSN_ATOME'] · obtenu ['RSN_ATOME']
+  ✅ compte négatif     attendu ['RSN_COMPTE'] · obtenu ['RSN_COMPTE']
+  ✅ flottant           attendu ['RSN_FLOTTANT'] · obtenu ['RSN_FLOTTANT']
+  ✅ ordre inconnu      attendu ['RSN_ORDRE'] · obtenu ['RSN_ORDRE']
+  ✅ niveaux            attendu ['RSN_NIVEAUX'] · obtenu ['RSN_NIVEAUX']
+  ✅ hash               attendu ['RSN_HASH'] · obtenu ['RSN_HASH']
+  ✅ produit            attendu ['RSN_PRODUIT'] · obtenu ['RSN_PRODUIT']
+  ✅ fuite              attendu ['RSN_CLE', 'RSN_FUITE'] · obtenu ['RSN_CLE', 'RSN_FUITE']
+  ✅ aller-retour canonique
+
+autotest · 12/12 refus conformes · aller-retour ok
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 600 python3 tools/rsn_codec.py --articles 8 2>&1 | tail -16", "description": "Build RSN documents on 8 articles", "timeoutMs": 620000}`
+
+  ```
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_codec.py", line 202, in <module>
+    main()
+    ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_codec.py", line 156, in main
+    from tools.rsn_atomes import charger_decomposeur, corps as construire
+ModuleNotFoundError: No module named 'tools'
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/rsn_codec.py'); s=p.read_text()\ns=s.replace('    from tools.rsn_atomes import charger_decomposeur, corps as construire',\n            '    sys.path.insert(0, str(RACINE))\\n    … [254 caractères tronqués]`
+
+  ```
+ok
+[codec] art 7 : 39 jetons, 522 o de corps, refus aucun
+[codec] art 8 : 27 jetons, 399 o de corps, refus aucun
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+
+| article | jetons | corps (o) | doc (o) | produit (ch.) | hash | refus |
+|---:|---:|---:|---:|---:|---|---|
+| 1 | 30 | 449 | 1122 | 11 | `4cfe5c1924e9406d` | aucun |
+| 2 | 77 | 1008 | 1723 | 32 | `47651c6ee79ca626` | aucun |
+| 3 | 12 | 199 | 878 | 4 | `c3b414545fb15a22` | aucun |
+| 4 | 20 | 294 | 980 | 4 | `b26c33001ee142ce` | aucun |
+| 5 | 16 | 254 | 946 | 5 | `57c810a24208dc10` | aucun |
+| 6 | 13 | 199 | 887 | 3 | `0cbd60a7439a0811` | aucun |
+| 7 | 39 | 522 | 1225 | 10 | `8e085f2d4980ae74` | aucun |
+| 8 | 27 | 399 | 1087 | 9 | `4047b03b79fb1d0a` | aucun |
+
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/format-rsn.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Heuristique floue : la calibration du degré et de l'`inconnu` sous perturbation
+
+- **write** `{"content": "#!/usr/bin/env python3\n\"\"\"flou_calibration.py — le degré est-il une confiance ? l'`inconnu` annonce-t-il l'instabilité ?\n\nPOURQUOI. Le contrat des trois mondes fait du degré une **annotation** et de l'`inconnu` un\n**statut** (Ł3). Une annotation n'est utile que si elle est **cali … [8359 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/flou_calibration.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/flou_calibration.py'); s=p.read_text()\ns=s.replace('''        print(f\"| [{x['tranche'][0]}, {x['tranche'][1]}) | {x['bascule']} | {x['total']} | \"\n              f\"{'—' if x … [482 caractères tronqués]`
+
+  ```
+ok
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+
+| tranche de degré | basculements | total | taux |
+|---|---:|---:|---:|
+| [0.0, 0.005) | 51 | 886 | 0.058 |
+| [0.005, 0.01) | 1 | 109 | 0.009 |
+| [0.01, 0.02) | 4 | 269 | 0.015 |
+| [0.02, 0.05) | 0 | 889 | 0.000 |
+| [0.05, 0.1) | 0 | 1277 | 0.000 |
+| [0.1, 0.2) | 0 | 467 | 0.000 |
+| [0.2, 1.01) | 0 | 289 | 0.000 |
+
+τ_bas (bascule ≥ 50 %) : None · τ_haut (bascule ≤ 5 %) : 0.01
+inconnu → instabilité : ρ = +0.189 (n = 30, p = 0.292, nul +0.003)
+
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/flou-calibration.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/flou_calibration.py'); s=p.read_text()\ns=s.replace('''    # ── B. l'inconnu prédit-il l'instabilité ?''',\n'''    # ── contrôle : remplacer un mot par lui-même ne doit rien cha … [1501 caractères tronqués]`
+
+  ```
+ok
+
+τ_bas (bascule ≥ 50 %) : None · τ_haut (bascule ≤ 5 %) : 0.01
+inconnu → instabilité : ρ = +0.189 (n = 30, p = 0.292, nul +0.003)
+contrôle auto-remplacement : Δmax = 0.0
+
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/flou-calibration.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json\nd=json.load(open('reports/format-rsn.json'))\nt=d['textes']\nprint('corps moyen', round(sum(x['octets_corps'] for x in t)/len(t)), 'doc moyen', round(sum(x['octets_doc'] for x in t)/len(t)))\nprint('corps  … [962 caractères tronqués]`
+
+  ```
+corps moyen 416 doc moyen 1106
+corps ms moyen 7.82 encoder 0.036 verifier 0.0563
+produit chiffres [11, 32, 4, 4, 5, 3, 10, 9]
+controles {'aucun_refus': True, 'coût_moyen_verifier_ms': 0.056, 'coût_moyen_corps_ms': 7.819}
+courbe [([0.0, 0.005], 51, 886, 0.0576), ([0.005, 0.01], 1, 109, 0.0092), ([0.01, 0.02], 4, 269, 0.0149), ([0.02, 0.05], 0, 889, 0.0), ([0.05, 0.1], 0, 1277, 0.0), ([0.1, 0.2], 0, 467, 0.0), ([0.2, 1.01], 0, 289, 0.0)]
+tau 0.01 None
+inconnu 0.1892 0.2917 30
+controles {'variation_moyenne': 0.005403, 'auto_remplacement_max': 0.0, 'articles_sans_contenu': 0}
+instab min/max 0.0014 0.015
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction des deux fiches : format RSN et calibration floue
+
+- **write** `{"content": "# Le format RSN v0 — le sens devient un fichier qu'on refuse\n\n> **Ligne de roadmap** : **N6.1a** (les trois mondes) · **Date** : 2026-11-27\n> **Verdict** : ✅ **le contrat est devenu un format.** Le codec encode le corps exact (comptes,\n> ordre, niveaux), les deux identités (produit  … [9561 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-format-rsn.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"content": "# La calibration floue — le degré est une confiance pour la présence, pas pour l'absence\n\n> **Ligne de roadmap** : **N6.2c** (les trois mondes) · **Date** : 2026-11-27\n> **Verdict** : ✅ **le degré est calibré pour la présence** : au-dessus de **0,02**, une perturbation\n> d'un mot de … [8785 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-flou-calibration.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Intégration des deux résultats dans la théorie, la roadmap et les index
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"format-flux\\|format-clusters\" docs/README.md | head -3; sed -n '/## Implantation/,+8p' docs/README.md", "description": "Locate implantation table in docs README"}`
+
+  ```
+76:| [`implantation/format-flux.md`](implantation/format-flux.md) | la spécification [DRVF](theorie/glossaire/entrees/drvf.md) : [trace](theorie/glossaire/entrees/trace.md), [rejeu](theorie/glossaire/entrees/rejeu.md), transport |
+77:| [`implantation/format-clusters.md`](implantation/format-clusters.md) · [`implantation/format-liste-h.md`](implantation/format-liste-h.md) | le modèle éclaté en clusters · le format des listes Huffman |
+## Implantation — comment c'est construit
+
+| document | pour quoi |
+|---|---|
+| [`implantation/format-flux.md`](implantation/format-flux.md) | la spécification [DRVF](theorie/glossaire/entrees/drvf.md) : [trace](theorie/glossaire/entrees/trace.md), [rejeu](theorie/glossaire/entrees/rejeu.md), transport |
+| [`implantation/format-clusters.md`](implantation/format-clusters.md) · [`implantation/format-liste-h.md`](implantation/format-liste-h.md) | le modèle éclaté en clusters · le format des listes Huffman |
+| [`implantation/convertisseur.md`](implantation/convertisseur.md) · [`implantation/tokenisation.md`](implantation/tokenisation.md) | le convertisseur et le chargement · la tokenisation native |
+| [`implantation/contexte-long.md`](implantation/contexte
+… [240 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\n# 1) docs/README : la spec du format RSN\np=pathlib.Path('docs/README.md'); s=p.read_text()\nancre=\"| [`implantation/format-clusters.md`](implantation/format-clusters.md) · [`implantation/format-lis … [2241 caractères tronqués]`
+
+  ```
+ok
+docs/README.md:78:| [`implantation/format-rsn.md`](implantation/format-rsn.md) | **N6** — le format du sens : corps exact, annotation floue, deux identités, refus |
+docs/theorie/trois-mondes.md:170:| **N6.2c** | **la calibration floue** : le degré est-il une confiance ? | le seuil `vrai` est mesuré ; la présence est stable | l'absence ne se certifie pas ; l'`inconnu` n'est pas la stabilité |
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/roadmap.md'); s=p.read_text()\nancien = \"**N6.2** : la sonde des atomes est **négative** (p **0,067 / 0,334**) ([fiche](../../reports/rapport-sonde-atomes.md)) | **N6.3 … [1136 caractères tronqués]`
+
+  ```
+ok
+1
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\n# reports/README\np=pathlib.Path('reports/README.md'); s=p.read_text()\nancre=\"| [`rapport-sonde-atomes.md`](rapport-sonde-atomes.md) | **N6.2** — la sonde des atomes est **négative** (p **0,067 / 0 … [2621 caractères tronqués]`
+
+  ```
+ok
+  863 fiches → reports/INDEX.md
+  en-cours · 1667 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('journal/2026-11-27/mesures.md'); s=p.read_text()\nnote = \"\"\"\n**N6 — le format et le flou (14 h).** Deux pièces de plus, et deux résultats.\n\n1. **Le format RSN** ([fiche](../../r … [1594 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 866 fiche(s) · 1297 JSON · 136 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit des deux résultats (format RSN et calibration floue)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/implantation/format-rsn.md docs/README.md docs/theorie/trois-mondes.md docs/pilotage/roadmap.md docs/pilotage/en-cours.md reports/rapport-format-rsn.md reports/format-rsn.json reports/rapport-flou-calibration.md reports/ … [435 caractères tronqués]`

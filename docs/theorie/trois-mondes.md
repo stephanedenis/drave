@@ -166,6 +166,8 @@ mondes sont un vocabulaire, pas une architecture.
 | # | étape | mesure | contrôle |
 |---|---|---|---|
 | **N6.1** | **le corps exact à deux identités** : comptes + ordre + niveaux, produit premier, hash | même sac → même produit ; mélange → hash différent | texte différent → produit différent ; non-sens → `inconnu` |
+| **N6.1a** | **le format** : le corps sérialisable, versionné, refusé | 12 refus nommés, aller-retour, coût | une clé d'annotation dans le corps → refus |
+| **N6.2c** | **la calibration floue** : le degré est-il une confiance ? | le seuil `vrai` est mesuré ; la présence est stable | l'absence ne se certifie pas ; l'`inconnu` n'est pas la stabilité |
 | **N6.2** | **la sonde des atomes** : l'état du natif contient-il les atomes de la traduction ? | R² hors échantillon > null | permutations des cibles |
 | **N6.3** | **le chef `v14`** : degrés prédits par le natif | R² > sonde, ou `inconnu` calibré | ablation du chef |
 | **N6.4** | **le bloc `preuve`** : le corpus d'or CIC rejoué dans un bloc Drave | 42/42 | un octet altéré → rejet |

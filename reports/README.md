@@ -36,6 +36,8 @@
 | [`rapport-ecart-natif-nipada.md`](rapport-ecart-natif-nipada.md) | **Natif × Panini-Nipada** — l'écart mesuré : le sac V14 (**0,000**) contre `z` (**0,94–1,05**) ; la DTP est un codec de positions (WER mélangé **identique**) ; **0** contre **34,3 M** paramètres |
 | [`rapport-rsn-atomes.md`](rapport-rsn-atomes.md) | **N6.1** — le corps RSN à deux identités : sac **8/8** (produit de premiers), ordre **8/8** (hash), annotation sac **8/8** ; l'`inconnu` prédit le WER (**ρ 1,0**) |
 | [`rapport-sonde-atomes.md`](rapport-sonde-atomes.md) | **N6.2** — la sonde des atomes est **négative** (p **0,067 / 0,334**) : `z` ne décode pas les atomes ; il faut une cible V14 **française** |
+| [`rapport-format-rsn.md`](rapport-format-rsn.md) | **N6.1a** — le format RSN v0 : **12/12** refus, 8/8 documents, corps **2,5×** le texte, encodeur **0,036 ms** ; le sidecar, pas encore la porte |
+| [`rapport-flou-calibration.md`](rapport-flou-calibration.md) | **N6.2c** — le degré est une confiance de **présence** (τ_haut **0,01**, 0/2 922 au-dessus de 0,02) ; l'absence ne se certifie pas ; l'`inconnu` n'est pas la stabilité (ρ **0,19**) |
 | [`rapport-base-reelle.md`](rapport-base-reelle.md) | **B13** — la base honnête : `--reel`, 452 phrases, POS 88,91 %, F1 79,06 % |
 | [`note-panini-334.md`](note-panini-334.md) | **Panini** — la note à envoyer : H0 reproduite, β époque non, la collinéarité |
 | [`rapport-panini-334.md`](rapport-panini-334.md) | **Panini** — le §334 : H0 0,909/0,906, la |

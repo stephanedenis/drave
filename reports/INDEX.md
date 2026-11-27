@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **861 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **863 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -240,6 +240,8 @@
 | [rapport-fiabilite-produit.md](rapport-fiabilite-produit.md) | Fiabilité du produit hors gold — 0 plantage sur 50 phrases, 4 refus sans JSON, 23/46 textes à chevauchement de syntagmes |
 | [rapport-file-taches.md](rapport-file-taches.md) | La file des tâches — inventaire, trois files et ordre pour 09 h 30 → 12 h |
 | [rapport-final-bonsai-ternaire.md](rapport-final-bonsai-ternaire.md) | Bonsai ternaire — rapport final : l'entropie est au plancher, le gain est ailleurs |
+| [rapport-flou-calibration.md](rapport-flou-calibration.md) | La calibration floue — le degré est une confiance pour la présence, pas pour l'absence |
+| [rapport-format-rsn.md](rapport-format-rsn.md) | Le format RSN v0 — le sens devient un fichier qu'on refuse |
 | [rapport-frontieres-integrees.md](rapport-frontieres-integrees.md) | B13 — les frontières de phrase : 32/40 textes faux → 0, et le gold ne bouge pas |
 | [rapport-frontieres-phrase.md](rapport-frontieres-phrase.md) | Frontières de phrase — P0-4 du bloc linguistique |
 | [rapport-g017.md](rapport-g017.md) | B13 — g017 : l'adverbe final hors de la SUB est rejeté (g017 gagné, r264 et r288 perdus) |

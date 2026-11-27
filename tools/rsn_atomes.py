@@ -62,7 +62,11 @@ def charger_decomposeur():
     sys.path.insert(0, str(PANINI / "src"))
     from nipada.compute.multilevel_decomposer import MultiLevelDecomposer
     graphe = PANINI / "nipada/encyclopedia/v2/ontowave_graph_sprint1_v13.json"
-    return MultiLevelDecomposer(str(graphe)), graphe
+    d = MultiLevelDecomposer(str(graphe))
+    # Même contournement que dans `sonde_atomes.py` : la boucle MWE n'avance pas quand elle
+    # trouve une expression (DUDH art. 26) — on désactive les 57 MWE, et on le déclare.
+    d.v14_projector.mwe_lexicon = {}
+    return d, graphe
 
 
 def corps(decomp, texte: str) -> dict:

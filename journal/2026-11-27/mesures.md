@@ -21,7 +21,7 @@
 ## Sessions actives ce jour
 
 - `757b47b5-f578-4090-a0a9-84794bf7e342` — Session bloquée plusieurs heures (début 2026-11-26 17:08, 17.1 h) → [rapport](../sessions/757b47b5-f578-4090-a0a9-84794bf7e342/rapport.md) · [digest](../sessions/757b47b5-f578-4090-a0a9-84794bf7e342/digest.md)
-- `868aa6c8-7570-437a-a51a-c50d37c2e49c` — Comparaison Drave natif et Panini-nipada (début 2026-11-27 08:10, 3.6 h) → [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md)
+- `868aa6c8-7570-437a-a51a-c50d37c2e49c` — Comparaison Drave natif et Panini-nipada (début 2026-11-27 08:10, 7.8 h) → [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -74,4 +74,24 @@ Deux mesures, dont une négative :
 La division du travail est écrite : le neuronal propose, le flou annote, le mathématique identifie.
 Le natif n'a pas à apprendre l'identité — elle se calcule ; il apprend les **degrés** et les
 **niveaux**. La prochaine action est **N6.3a** : une cible V14 dans la langue du modèle.
+
+**N6 — le format et le flou (14 h).** Deux pièces de plus, et deux résultats.
+
+1. **Le format RSN** ([fiche](../../reports/rapport-format-rsn.md), [spec](../../docs/implantation/format-rsn.md)).
+   Le corps à deux identités devient un fichier : six clés, une canonicalisation, un produit de
+   premiers, un hash. Le codec **refuse** : 12/12 refus nommés, aller-retour, 8/8 documents de la
+   DUDH valides. Coût : corps 416 o (2,1–3,0× le texte), document 1 106 o, encodeur 0,036 ms,
+   vérificateur 0,056 ms — **le format est gratuit, l'instrument coûte 7,8 ms**. La porte manque
+   encore : le moteur ne refuse pas un `rsn` invalide (N6.6).
+
+2. **La calibration floue** ([fiche](../../reports/rapport-flou-calibration.md)). Le degré est une
+   **confiance de présence** : 0/2 922 basculements au-dessus de 0,02, 5,8 % en dessous de 0,005 →
+   **τ_haut = 0,01**, mesuré. Mais l'**absence ne se certifie pas** (aucune tranche n'atteint 50 % de
+   basculements) : `faux` exige la couverture. Et l'`inconnu` **ne prédit pas** l'instabilité
+   (ρ = 0,19, p = 0,29) : la corrélation à 5 articles ne se généralise pas. Le flou est une garantie
+   **locale**, pas générale.
+
+3. **Un défaut de l'instrument, trouvé et contourné** : la boucle MWE du projecteur V14 n'incrémente
+   pas `i` quand elle trouve une expression ; elle boucle à l'infini sur la DUDH article 26. Les
+   outils désactivent les 57 MWE, et le défaut est écrit dans la fiche.
 <!-- /notes -->

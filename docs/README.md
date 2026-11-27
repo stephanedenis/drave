@@ -75,6 +75,7 @@
 |---|---|
 | [`implantation/format-flux.md`](implantation/format-flux.md) | la spécification [DRVF](theorie/glossaire/entrees/drvf.md) : [trace](theorie/glossaire/entrees/trace.md), [rejeu](theorie/glossaire/entrees/rejeu.md), transport |
 | [`implantation/format-clusters.md`](implantation/format-clusters.md) · [`implantation/format-liste-h.md`](implantation/format-liste-h.md) | le modèle éclaté en clusters · le format des listes Huffman |
+| [`implantation/format-rsn.md`](implantation/format-rsn.md) | **N6** — le format du sens : corps exact, annotation floue, deux identités, refus |
 | [`implantation/convertisseur.md`](implantation/convertisseur.md) · [`implantation/tokenisation.md`](implantation/tokenisation.md) | le convertisseur et le chargement · la tokenisation native |
 | [`implantation/contexte-long.md`](implantation/contexte-long.md) | ce que 1 M de contexte veut dire, et par où ça casse |
 | [`implantation/encodeur-visuel.md`](implantation/encodeur-visuel.md) | l'[OCR](theorie/glossaire/entrees/ocr.md) comme bloc classique : contrat, confiance, parité, porte |
