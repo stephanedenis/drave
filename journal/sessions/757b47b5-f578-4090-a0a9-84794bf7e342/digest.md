@@ -5976,3 +5976,339 @@ requested cancellation of job bash-446
 … [165 caractères tronqués]
   ```
 
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -c \"N5 est gelé\" tools/tests/documents/bench-pilote.json; git log -S \"N5 est gelé\" --oneline -- tools/tests/documents/bench-pilote.json | head -3; git log -1 --format=\"%h %ci %s\" -- tools/tests/documents/bench-pilote.json; … [328 caractères tronqués]`
+
+  ```
+1
+081496170 R0.2 — À 30 % DU BUDGET, LE CONTRÔLEUR RÉCUPÈRE 100 % DES PASSAGES ; LE LECTEUR PLAFONNE À 25–75 %
+011073661 2026-11-05 01:10:27 -0500 BANC DE LECTURE — L'ANCRE « < 2,5 » DEVIENT « SOUS 2,5 » ; PORTE-LECTEUR REJOUÉE VERTE
+=== la question ===
+docs/pilotage/roadmap.md | {'question': "Quelle ligne d'échelle est suspendue ?", 'indice': 'N5 est gelé', 'valeur': 'N5'}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && C=$(git log --before=\"2026-11-25 05:00\" -1 --format=%H); echo \"commit du 25/11 05h : $C\"; git show $C:docs/pilotage/roadmap.md | grep -c \"N5 est gelé\"; echo \"=== mon diff touche-t-il N5 ? ===\"; git show 9c7d6f999 -- docs/pilo … [231 caractères tronqués]`
+
+  ```
+commit du 25/11 05h : e5447a23f88a8d3f99a6bd3b64a614b0c0b0ba20
+1
+=== mon diff touche-t-il N5 ? ===
+ | **N — le natif** | DRVM, `drave-n0`, distillation, usage, échelle | 🔬 N0/N1 mesurés, **N0.3b close**, **N3 couvert** (22 portes) ; **N2** : fenêtre **1 024** à **2,4759 / 2,4373** (sous 2,5), porte propre **2,7856**, production **N2.ac 3,49 / 6,03 / 8,34** ; **N4** partiel (consigne courte **24/24 vus, 0/4 tenus**) ; **N5 gelé** | **le palier 1** (corpus épinglé, run à époques égales) ; la **porte propre (0,29)** |
+ | **R — le lecteur** | document, politique de [lecture](../theorie/glossaire/entrees/lecture.md), fenêtre, mémoire, restitution | ✅ R0.1–R0.3 mesurés ; **R0.4/R0.5 closes (négatifs)** ; **R1.2-1024** (2,6256 à 1 000 o) ; **R4.1–R4.4** (4/5 familles ≥ 90 %) ; **R0.7** : 398 langues, 0,9687 ; **W2** tagger 402 **0,9643**, H50 **0,8607** ; **W5** restitution v3 : gold S 144/144, rôles 18/18 ([fiche](../../reports/rapport-restitution-v3.md)) ; **T1–T6** produit exploitable ([bilan](../../reports/rapport-bilan-exploitable.md)) | **J4 — l'or de rôles** ; **Panini** (26 signatures) ; R2/R3 attendent N5/N4 |
+=== commits qui l'ont retiré ===
+ec0281a1a 2026-11-25 13:42:30 -0500 D
+… [383 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ `porte-lecteur` est une régression préexistante (commit docs du 25/11 13 h 42), pas de ce cycle
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && J=work/portes-1127-08h12; N=$(wc -l < \"$J/registre.txt\"); echo \"[$(date +%H:%M:%S)] $N/94 · rouges: $(awk '$1 ~ /^porte-/ && $2 != 0' \"$J/registre.txt\" | wc -l)\"; awk '$1 ~ /^porte-/ && $2 != 0 {print \"  \", $1, \"(\" $3 \"s)\ … [182 caractères tronqués]`
+
+  ```
+[09:21:43] 70/94 · rouges: 3
+   porte-indice (899s)
+   porte-lecteur (0s)
+   porte-melange (108s)
+porte-occupation-moteur 0 55
+29725bdcb ÉTAT — PASSE CIBLÉE 10/10 VERTE (REGISTRE 09 h 20) ; L'ÉCART NATIF × NIPADA ET SON RÉCIT DANS L'ÉTAT
+7
+  ```
+
+### 🤖 Assistant
+
+⏵ 70/94, trois rouges dont deux tolérées ; la seconde session vient de committer et est probablement en fin de cycle
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && J=work/portes-1127-08h12; N=$(wc -l < \"$J/registre.txt\"); echo \"[$(date +%H:%M:%S)] $N/94 · rouges: $(awk '$1 ~ /^porte-/ && $2 != 0' \"$J/registre.txt\" | wc -l)\"; awk '$1 ~ /^porte-/ && $2 != 0 {print \"  \", $1, \"( … [319 caractères tronqués]`
+
+  ```
+[09:26:57] 70/94 · rouges: 3
+   porte-indice (899s)
+   porte-lecteur (0s)
+   porte-melange (108s)
+=== autre session ===
+-rw-------. 1 stephane stephane 892242 09:23:29 /home/stephane/.dsh/sessions/--home-stephane-Data13TB-stephane-GitHub-Qtrinet--/868aa6c8-7570-437a-a51a-c50d37c2e49c/session.v4.jsonl.zstd
+09:26:57
+  ```
+
+- **bash** `{"command": "ps -eo pid,etime,args | grep -E \"porte-[a-z0-9.-]+\\.sh\" | grep -v grep | cut -c1-100; echo \"---\"; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -t work/portes-1127-08h12/*.log | head -2; tail -2 \"$(ls -t work/portes-1127-08h12/*.log | head -1)\"", "description": "Identi … [26 caractères tronqués]`
+
+  ```
+1799218       05:30 timeout 1800 bash tools/porte-ocr-scans.sh
+1799219       05:30 bash tools/porte-ocr-scans.sh
+---
+work/portes-1127-08h12/porte-ocr-scans.log
+work/portes-1127-08h12/porte-occupation-moteur.log
+  → /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/r44/colonnes.json
+--- 3. les tableaux (10 pages × 3 familles)
+  ```
+
+### 🤖 Assistant
+
+⏵ `porte-ocr-scans` est longue (5 min 30) ; j'attends la fin de la passe
+
+- **bash** `{"command": "sleep 360; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && J=work/portes-1127-08h12; N=$(wc -l < \"$J/registre.txt\"); echo \"[$(date +%H:%M:%S)] $N/94 · rouges: $(awk '$1 ~ /^porte-/ && $2 != 0' \"$J/registre.txt\" | wc -l)\"; tail -1 \"$J/registre.txt\"; ps -eo etime,args | grep … [103 caractères tronqués]`
+
+  ```
+[09:33:14] 74/94 · rouges: 3
+porte-peripherie 0 14
+      06:00 bash -c sleep 360; cd /home/stephane/Data13TB/stephane/Git
+      02:37 timeout 1800 bash tools/porte-poids-creux.sh
+      02:37 bash tools/porte-poids-creux.sh
+      00:09 bash tools/porte-poids-creux.sh
+      00:09 bash tools/porte-poids-creux.sh
+  ```
+
+- **bash** `{"command": "sleep 400; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && J=work/portes-1127-08h12; N=$(wc -l < \"$J/registre.txt\"); echo \"[$(date +%H:%M:%S)] $N/94 · rouges: $(awk '$1 ~ /^porte-/ && $2 != 0' \"$J/registre.txt\" | wc -l)\"; tail -1 \"$J/registre.txt\"; ps -eo etime,args | grep … [104 caractères tronqués]`
+
+  ```
+[09:40:05] 76/94 · rouges: 3
+porte-pont 0 79
+      06:40 bash -c sleep 400; cd /home/stephane/Data13TB/st
+      02:30 timeout 1800 bash tools/porte-prechargement.sh
+  ```
+
+- **bash** `{"command": "sleep 420; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && J=work/portes-1127-08h12; N=$(wc -l < \"$J/registre.txt\"); echo \"[$(date +%H:%M:%S)] $N/94 · rouges: $(awk '$1 ~ /^porte-/ && $2 != 0' \"$J/registre.txt\" | wc -l)\"; tail -1 \"$J/registre.txt\"; ps -eo etime,args | grep … [105 caractères tronqués]`
+
+  ```
+[09:47:11] 78/94 · rouges: 3
+porte-produit 0 159
+      07:00 bash -c sleep 420; cd /home/stephane/Data13TB/st
+      04:12 timeout 1800 bash tools/porte-profondeur-routee.
+  ```
+
+- **bash** `{"command": "sleep 420; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && J=work/portes-1127-08h12; N=$(wc -l < \"$J/registre.txt\"); echo \"[$(date +%H:%M:%S)] $N/94 · rouges: $(awk '$1 ~ /^porte-/ && $2 != 0' \"$J/registre.txt\" | wc -l)\"; tail -1 \"$J/registre.txt\"; ps -eo etime,args | grep … [101 caractères tronqués]`
+
+  ```
+[09:54:17] 82/94 · rouges: 3
+porte-recurrence 0 14
+      07:00 bash -c sleep 420; cd /home/stephane/Data13TB/st
+      00:59 timeout 1800 bash tools/porte-reflexe.sh
+  ```
+
+- **bash** `{"command": "sleep 360; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && J=work/portes-1127-08h12; N=$(wc -l < \"$J/registre.txt\"); echo \"[$(date +%H:%M:%S)] $N/94 · rouges: $(awk '$1 ~ /^porte-/ && $2 != 0' \"$J/registre.txt\" | wc -l)\"; tail -2 \"$J/registre.txt\"; ps -eo etime,args | grep … [106 caractères tronqués]`
+
+  ```
+[10:00:22] 93/94 · rouges: 3
+porte-topologie 0 95
+porte-trace 0 27
+      06:00 bash -c sleep 360; cd /home/stephane/Data13TB/st
+      00:06 timeout 1800 bash tools/porte-vision.sh
+  ```
+
+### 🤖 Assistant
+
+⏵ Fin de la passe : je lis le verdict et le registre complet
+
+- **bash** `{"command": "sleep 45; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && J=work/portes-1127-08h12; echo \"=== résumé ===\"; tail -3 \"$J/registre.txt\"; echo \"=== total ===\"; wc -l < \"$J/registre.txt\"; echo \"=== rouges ===\"; awk '$1 ~ /^porte-/ && $2 != 0 {print $1, \"(\" $3 \"s)\"}' \"$J/ … [169 caractères tronqués]`
+
+  ```
+=== résumé ===
+porte-tokenizer-kimi 0 8
+porte-topologie 0 95
+porte-trace 0 27
+=== total ===
+93
+=== rouges ===
+porte-indice (899s)
+porte-lecteur (0s)
+porte-melange (108s)
+=== vertes ===
+90
+  ```
+
+- **bash** `{"command": "sleep 60; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && J=work/portes-1127-08h12; wc -l < \"$J/registre.txt\"; tail -3 \"$J/registre.txt\"; echo \"=== rouges ===\"; awk '$1 ~ /^porte-/ && $2 != 0 {print $1}' \"$J/registre.txt\"; echo \"=== sortie du job ===\"; ps -eo pid,args |  … [113 caractères tronqués]`
+
+  ```
+93
+porte-tokenizer-kimi 0 8
+porte-topologie 0 95
+porte-trace 0 27
+=== rouges ===
+porte-indice
+porte-lecteur
+porte-melange
+=== sortie du job ===
+1438320 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && pgrep -x dsh | wc -l; nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader; ls work/nuit-26-11/*.pt 2>/dev/null | wc -l; bash tools/toutes-les-portes.sh 2>&1 | tail -6
+1438333 bash tools/toutes-les-portes.sh
+  ```
+
+- **bash** `{"command": "sleep 90; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && J=work/portes-1127-08h12; wc -l < \"$J/registre.txt\"; tail -2 \"$J/registre.txt\"; ps -eo etime,args | grep \"[p]orte-vision\" | cut -c1-60", "description": "Check the last gate status", "timeoutMs": 120000}`
+
+  ```
+93
+porte-topologie 0 95
+porte-trace 0 27
+      03:44 timeout 1800 bash tools/porte-vision.sh
+      03:44 bash tools/porte-vision.sh
+      03:44 timeout 2400 env DRAVE_VISION_POIDS=all DRAVE_VI
+      03:44 ./drave-core/target/release/drave models/vision/
+  ```
+
+### 🤖 Assistant
+
+⏵ `porte-vision` tourne (3 min 44) ; j'applique la correction de l'ancre pendant ce temps
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short docs/pilotage/roadmap.md; python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/roadmap.md'); s=p.read_text()\nassert s.count(\"**N5 gelé**\")==1, s.count(\"**N5 gelé**\")\ns=s.replace(\"**N5 gelé**\",\"* … [266 caractères tronqués]`
+
+  ```
+0
+gold introuvable : docs/pilotage/roadmap.md · N5 est gelé
+rc=0
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+AssertionError: 2
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/roadmap.md'); s=p.read_text()\nold=\"**N5 gelé** |\"\nassert s.count(old)==1, s.count(old)\np.write_text(s.replace(old,\"**N5 est gelé** |\")); print(\"ancre restaurée d … [246 caractères tronqués]`
+
+  ```
+ancre restaurée dans la ligne N
+1
+rc=0
+
+✅ à 30 % du budget, la lecture contrôlée récupère ≥ 90 % des passages de la
+   lecture intégrale, garde son F1, et les quatre contrôles négatifs échouent.
+  ```
+
+### 🤖 Assistant
+
+⏵ Ancre restaurée, porte-lecteur rejouée verte ; j'attends `porte-vision` pour le verdict 94/94
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && bash tools/porte-lecteur.sh 2>&1 | tail -3; echo \"=== vision ===\"; J=work/portes-1127-08h12; wc -l < \"$J/registre.txt\"; ps -eo etime,args | grep \"[p]orte-vision\" | cut -c1-50", "description": "Replay reader gate and check visio … [33 caractères tronqués]`
+
+  ```
+✅ à 30 % du budget, la lecture contrôlée récupère ≥ 90 % des passages de la
+   lecture intégrale, garde son F1, et les quatre contrôles négatifs échouent.
+✅ porte lecteur verte
+=== vision ===
+93
+      04:13 timeout 1800 bash tools/porte-vision.s
+      04:13 bash tools/porte-vision.sh
+      04:13 timeout 2400 env DRAVE_VISION_POIDS=al
+      04:13 ./drave-core/target/release/drave mode
+  ```
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && J=work/portes-1127-08h12; echo \"$(wc -l < \"$J/registre.txt\")/94\"; tail -1 \"$J/registre.txt\"; ps -eo etime,args | grep \"[p]orte-vision\" | cut -c1-50; git log --oneline -1; git status --short | grep -vE \"journal/\"  … [96 caractères tronqués]`
+
+  ```
+95/94
+--- 91 vertes, 3 rouges ---
+39c035976 FICHE — L'ÉCART NATIF × NIPADA : LE VERDICT PRÉCISÉ (z RÉAGIT À L'ORDRE SANS LE DISTINGUER DU CONTENU)
+ M docs/pilotage/roadmap.md
+?? reports/banc-generation-q11.json
+?? reports/banc-generation-q12.json
+?? reports/banc-generation-q13.json
+  ```
+
+### 👤 Utilisateur
+
+background job bash-421 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && pgrep -x dsh | wc -l; nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader; ls work/nuit-26-11/*.pt 2>/dev/null | wc -l; bash tools/toutes-les-portes.sh 2>&1 | tail -6) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Passe terminée : 91 vertes, 3 rouges. Je vérifie l'activité de la seconde session avant de toucher l'état
+
+- **job_output** `{"job_id": "bash-421"}`
+
+  ```
+0
+0 %, 1 MiB
+0 %, 1 MiB
+16
+        capture d'état    : position(s) [1470] (depuis la fin d'une invite de 1471 jetons) écrite(s) dans /tmp/tmp.SMjE3Y5FED/etatA
+        capture d'état    : position(s) [1470] (depuis la fin d'une invite de 1471 jetons) écrite(s) dans /tmp/tmp.SMjE3Y5FED/etatB
+    === 2. CALIBRATION : quelle position porte vraiment le contenu ? ===
+      ❌ l'état de A ne rend pas le code de A dans une
+         invite qui n'en contient aucun : le mélange ne pourrait rien dire
+Journaux complets : work/portes-1127-08h12
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -lt --time-style=+%H:%M:%S /home/stephane/.dsh/sessions/--home-stephane-Data13TB-stephane-GitHub-Qtrinet--/*/session.v4.jsonl.zstd 2>/dev/null | head -3; ps -eo pid,etime,args | grep \"[d]sh --profile\" | cut -c1-70; date +%H:%M:% … [152 caractères tronqués]`
+
+  ```
+-rw-------. 1 stephane stephane  1521169 10:09:54 /home/stephane/.dsh/sessions/--home-stephane-Data13TB-stephane-GitHub-Qtrinet--/757b47b5-f578-4090-a0a9-84794bf7e342/session.v4.jsonl.zstd
+-rw-------. 1 stephane stephane   892242 09:23:29 /home/stephane/.dsh/sessions/--home-stephane-Data13TB-stephane-GitHub-Qtrinet--/868aa6c8-7570-437a-a51a-c50d37c2e49c/session.v4.jsonl.zstd
+-rw-------. 1 stephane stephane   410295 18:31:20 /home/stephane/.dsh/sessions/--home-stephane-Data13TB-stephane-GitHub-Qtrinet--/7b1200d5-7519-42c9-a1a5-e5280534055f/session.v4.jsonl.zstd
+ 912604    17:01:05 node /home/stephane/.local/share/../bin/dsh --prof
+1437699    01:59:12 node /home/stephane/.local/share/../bin/dsh --prof
+10:09:54
+ M docs/pilotage/roadmap.md
+  ```
+
+### 🤖 Assistant
+
+⏵ La seconde session est inactive depuis 46 min ; je peux clore la passe dans l'état
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log -1 --format=\"%h %ci %s\" 39c035976; echo \"=== en-cours 1-3 ===\"; sed -n '1,3p' docs/pilotage/en-cours.md; echo \"=== chiffres ===\"; grep -n \"dernière passe\\|fichiers / JSON\" docs/pilotage/en-cours.md; echo \"=== disque … [140 caractères tronqués]`
+
+  ```
+39c035976 2026-11-27 09:20:20 -0500 FICHE — L'ÉCART NATIF × NIPADA : LE VERDICT PRÉCISÉ (z RÉAGIT À L'ORDRE SANS LE DISTINGUER DU CONTENU)
+=== en-cours 1-3 ===
+# En ce moment
+
+**Mis à jour : 2026-11-27, 9 h 40 HNE (fiche de l'écart natif × Nipada ; passe ciblée 10/10 ; verdict précisé)**
+=== chiffres ===
+69:| fichiers / JSON de résultats | **862** / **1293** | `reports/*.md` / `reports/*.json` |
+73:| dernière passe | **27/11 9 h 20** : passe **ciblée** sur les changements — **10/10 vertes** (`document`, `budget`, `etat`, `sessions`, `tableaux`, `registre`, `produit`, `ressources`, `memoire`, `bloc-tableaux`) ; la passe **complète** du 26/11 reste **arrêtée à 33/94**, à rejouer | `work/portes-1127-09h20/registre.txt` (local, non versionné) — lire `awk '$1 ~ /^porte-/ && $2'` |
+=== disque ===
+md: 862  json: 1293
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\nold_date=\"**Mis à jour : 2026-11-27, 9 h 40 HNE (fiche de l'écart natif × Nipada ; passe ciblée 10/10 ; verdict précisé)**\"\nnew_date=\ … [990 caractères tronqués]`
+
+  ```
+état mis à jour
+  en-cours · 1643 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  T0 max : 4038 mots (budget 4 000)
+  ❌ 2 violation(s) :
+  ```
+
+### 🤖 Assistant
+
+⏵ T0 à 4 038 : je resserre la ligne de passe et une ligne devenue verbeuse
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib, re\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\nm=re.search(r\"\\| dernière passe \\|[^\\n]*\\n\", s); assert m\nnew=(\"| dernière passe | **27/11 10 h 05** : **94** portes, **91/3* … [856 caractères tronqués]`
+
+  ```
+resserré
+  en-cours · 1609 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  budget de contexte · documents chargeables
+  T0 max : 4004 mots (budget 4 000)
+     · 71 fiche(s) > 300 lignes : lire le verdict + une section, jamais tout (plus longues : 888 l. rapport-modele-drave.md, 759 l. rapport-vision-qwen2vl.md, 754 l. rapport-frontieres-phrase.md, 730 l. rapport-partition-syntagmes.md, 662 l. rapport-fiabilite-produit.md)
+  ❌ 2 violation(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/taille_documents.py 2>&1 | grep -A3 \"violation\" | head -6", "description": "Read the exact budget violations"}`
+
+  ```
+❌ 2 violation(s) :
+     · reports/README.md : 2834 mots > budget 2800 (T1)
+     · T0 : 4004 mots (AGENTS + en-cours + une tâche) > budget 4 000
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short reports/README.md; git diff --stat reports/README.md; git log -1 --format=\"%h %ci\" -- reports/README.md; git diff reports/README.md | head -20", "description": "Inspect the reports README budget overrun"}`
+
+  ```
+620af0fea 2026-11-27 09:07:42 -0500
+  ```
+
+### 🤖 Assistant
+
+⏵ Dernier resserrage (T0), puis commit de l'état et de la correction
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib, re\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\nm=re.search(r\"\\| dernière passe \\|[^\\n]*\\n\", s); assert m\nnew=(\"| dernière passe | **27/11 10 h 05** : **94** portes, **91/3* … [500 caractères tronqués]`
+
+  ```
+ok
+  T0 max : 3996 mots (budget 4 000)
+  ✅ 5392 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 48 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-11-27)
+✅ porte état verte : aucun fait commité après le dernier état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/roadmap.md docs/pilotage/en-cours.md && git commit -m \"ÉTAT — PASSE COMPLÈTE DU 27/11 : 94 PORTES, 91 VERTES ; INDICE ET MELANGE STRUCTURELLES ; LECTEUR (RÉGRESSION DU 25/11, ANCRE « N5 EST GELÉ ») CORRIGÉE ET  … [114 caractères tronqués]`

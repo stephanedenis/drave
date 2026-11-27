@@ -3069,3 +3069,87 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i \"s/2026-11-27, 9 h 32 HNE (fiche de l'écart natif × Nipada ; passe ciblée 10\\/10)/2026-11-27, 9 h 40 HNE (fiche de l'écart natif × Nipada ; passe ciblée 10\\/10 ; verdict précisé)/\" docs/pilotage/en-cours.md && git add docs … [272 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 39c035976] FICHE — L'ÉCART NATIF × NIPADA : LE VERDICT PRÉCISÉ (z RÉAGIT À L'ORDRE SANS LE DISTINGUER DU CONTENU)
+ 12 files changed, 234 insertions(+), 28 deletions(-)
+ create mode 100644 journal/2026-11-27/distribue.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Derniers contrôles : portes état/tableaux, revue, statut git
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && DELAI=300 JOURNAUX=work/portes-1127-09h42 PORTES=\"etat tableaux\" bash tools/toutes-les-portes.sh 2>&1 | tail -8", "description": "Re-run state and tables gates", "timeoutMs": 400000}`
+
+  ```
+=== PASSE COMPLÈTE DES PORTES (3 portes, borne 300 s) ===
+    journaux : work/portes-1127-09h42
+  porte-bloc-tableaux    ✅                           2 s  ✅ porte bloc tableaux verte
+  porte-etat             ✅                           0 s  ✅ porte état verte : aucun fait commité après le dernier état
+  porte-tableaux         ✅                           2 s    ✅ la page vivante date du dernier commit (2026-11-27)
+--- 3 vertes, 0 rouges ---
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : work/portes-1127-09h42
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 300 python3 tools/revue_documentation.py 2>&1 | tail -3; echo \"=== git ===\"; git log --oneline -3; echo \"---\"; git status --short | grep -vE \"^\\?\\? reports/(banc|.*q[0-9])\" | head -8", "description": "Final review and … [34 caractères tronqués]`
+
+  ```
+revue de documentation · 862 fiche(s) · 1293 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+=== git ===
+39c035976 FICHE — L'ÉCART NATIF × NIPADA : LE VERDICT PRÉCISÉ (z RÉAGIT À L'ORDRE SANS LE DISTINGUER DU CONTENU)
+29725bdcb ÉTAT — PASSE CIBLÉE 10/10 VERTE (REGISTRE 09 h 20) ; L'ÉCART NATIF × NIPADA ET SON RÉCIT DANS L'ÉTAT
+620af0fea NATIF × NIPADA — L'ÉCART MESURÉ : LE SAC V14 (0,000 SUR L'ORDRE) CONTRE z (0,94–1,05) ; LA DTP EST UN CODEC DE POSITIONS (WER IDENTIQUE, 5/5)
+---
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan de l'étude de l'écart natif Drave × Panini-Nipada
+
+L'étude est faite, mesurée, contrôlée et committée. Voici l'essentiel.
+
+## Ce que j'ai mesuré
+
+Un banc reproductible ([`tools/ecart_natif_nipada.py`](tools/ecart_natif_nipada.py)) qui met les **deux lectures déclarées du sens** sur le même corpus (5 articles de la DUDH × anglais/français, fenêtre 192 octets) :
+- **Panini** : la signature V14 du projecteur v360 (EN/FR) ;
+- **Drave** : `drave-n0-rope` (34,3 M) en numpy sans torch, avec `z` (moyenne des états cachés, la lecture du protocole sémantique) et la dernière position ;
+- **Nipada produit** : la voie `decompose → DTP → execute` sur son graphe de 7 542 mots.
+
+## Les trois résultats
+
+| | résultat |
+|---|---|
+| **V14** | **exactement un sac** : ordre, ponctuation, casse, diacritiques → **0,000** de distance relative, sans variance |
+| **`z`** | l'ordre le déplace autant qu'un autre texte (**0,94–1,05**) ; le non-sens aussi (**0,86–0,95**) → statistique de bas niveau, pas un canoniseur |
+| **DTP** | **codec de positions** : WER **identique** sur un texte mélangé (**5/5**), 0,183 sur la DUDH, 0,943 sur un non-sens → elle copie l'ordre, elle ne le modélise pas |
+
+Le coût résume le choix : **4 548 paramètres par mot de lexique** d'un côté, **0** de l'autre.
+
+## L'écart, en une phrase
+
+> **Panini-Nipada a une identité sans l'ordre ; Drave a l'ordre sans l'identité — et sa lecture `z` ne distingue pas encore l'ordre du contenu.**
+
+Ce n'est pas un classement : chacun tient une promesse que l'autre ne tient pas. Ce qui manque aux deux est la même chose — une lecture **exacte et ordonnée** — et c'est la prochaine mesure, pas un score.
+
+## Ce qui a corrigé l'intuition
+
+Le premier passage, sur **un** texte, donnait `z` à **0,60** (« plutôt sac »). Les cinq articles ont tranché contre lui (**1,05**) : c'est le genre de faux positif qu'un échantillon unique fabrique, et la fiche le dit. Autre limite nommée : le projecteur V14 **français** (113 mots-clés) rend une signature **vide sur 3/5 articles**, et l'instrument anglais (7 542 mots, WordNet pour les signatures publiées) n'est pas le même que celui du français — **les deux bords ne sont jamais à force égale sur le même texte**.
+
+## Conséquence pour Drave
+
+1. **`z` n'est pas un canoniseur** : le protocole sémantique doit ajouter une **sonde d'ordre** à sa sonde de langue.
+2. **Le contrat RSN doit déclarer son invariance** (ordre, lexique, langue), pas seulement son type.
+3. **Ne pas confondre codec et modèle** : « 0 % de WER » est une propriété de codec fermé ; « 0,87 mot valide » une propriété de générateur ouvert.
+
+## Livrables
+
+- Fiche : [`reports/rapport-ecart-natif-nipada.md`](reports/rapport-ecart-natif-nipada.md) · JSON : [`reports/ecart-natif-nipada.json`](reports/ecart-natif-nipada.json)
+- Théorie (sans chiffres) : [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md) § 8 et [`docs/theorie/modele-natif.md`](docs/theorie/modele-natif.md) (la quatrième leçon)
+- État : [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) · Journal : `journal/2026-11-27/`
+- Commits : `620af0fea` (résultat), `29725bdcb` (état 10/10), `39c035976` (verdict précisé)
+- Vérifications : passe ciblée **10/10 verte**, portes état/tableaux **3/3**, revue de documentation **✅**, journal **✅**.
+

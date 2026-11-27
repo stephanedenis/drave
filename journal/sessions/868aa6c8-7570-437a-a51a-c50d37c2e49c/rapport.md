@@ -9,10 +9,10 @@
 | Début | 2026-11-27 08:10 |
 | Durée | 1.2 h |
 | Tours | 1 |
-| Messages | 145 |
-| Appels d'outils | 155 |
+| Messages | 148 |
+| Appels d'outils | 157 |
 | Fichiers touchés | 4 |
-| Commandes | 129 |
+| Commandes | 131 |
 | Sous-agents | 0 |
 | Commits | 6 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Étudie l'écart entre le modèle natif Drave et Panini-nipada
 
-*155 appels d'outils.* Actions notables :
+*157 appels d'outils.* Actions notables :
 
 - read
 - bash — List sibling repos in GitHub folder
@@ -41,11 +41,47 @@
 - bash — Inspect .nipada format and UDHR v14 artifacts
 - bash — Inspect analytic signatures JSON structure
 - bash — Read .nipada demo body
-- … et 125 autres
+- … et 127 autres
 
 **Synthèse produite :**
 
-⏵ Précision du verdict de la fiche, puis commit de correction
+⏵ Bilan de l'étude de l'écart natif Drave × Panini-Nipada
+
+L'étude est faite, mesurée, contrôlée et committée. Voici l'essentiel.
+
+\## Ce que j'ai mesuré
+
+Un banc reproductible ([`tools/ecart_natif_nipada.py`](tools/ecart_natif_nipada.py)) qui met les **deux lectures déclarées du sens** sur le même corpus (5 articles de la DUDH × anglais/français, fenêtre 192 octets) :
+- **Panini** : la signature V14 du projecteur v360 (EN/FR) ;
+- **Drave** : `drave-n0-rope` (34,3 M) en numpy sans torch, avec `z` (moyenne des états cachés, la lecture du protocole sémantique) et la dernière position ;
+- **Nipada produit** : la voie `decompose → DTP → execute` sur son graphe de 7 542 mots.
+
+\## Les trois résultats
+
+| | résultat |
+|---|---|
+| **V14** | **exactement un sac** : ordre, ponctuation, casse, diacritiques → **0,000** de distance relative, sans variance |
+| **`z`** | l'ordre le déplace autant qu'un autre texte (**0,94–1,05**) ; le non-sens aussi (**0,86–0,95**) → statistique de bas niveau, pas un canoniseur |
+| **DTP** | **codec de positions** : WER **identique** sur un texte mélangé (**5/5**), 0,183 sur la DUDH, 0,943 sur un non-sens → elle copie l'ordre, elle ne le modélise pas |
+
+Le coût résume le choix : **4 548 paramètres par mot de lexique** d'un côté, **0** de l'autre.
+
+\## L'écart, en une phrase
+
+> **Panini-Nipada a une identité sans l'ordre ; Drave a l'ordre sans l'identité — et sa lecture `z` ne distingue pas encore l'ordre du contenu.**
+
+Ce n'est pas un classement : chacun tient une promesse que l'autre ne tient pas. Ce qui manque aux deux est la même chose — une lecture **exacte et ordonnée** — et c'est la prochaine mesure, pas un score.
+
+\## Ce qui a corrigé l'intuition
+
+Le premier passage, sur **un** texte, donnait `z` à **0,60** (« plutôt sac »). Les cinq articles ont tranché contre lui (**1,05**) : c'est le genre de faux positif qu'un échantillon unique fabrique, et la fiche le dit. Autre limite nommée : le projecteur V14 **français** (113 mots-clés) rend une signature **vide sur 3/5 articles**, et l'instrument anglais (7 542 mots, WordNet pour les signatures publiées) n'est pas le même que celui du français — **les deux bords ne sont jamais à force égale sur le même texte**.
+
+\## Conséquence pour Drave
+
+1. **`z` n'est pas un canoniseur** : le protocole sémantique doit ajouter une **sonde d'ordre** à sa sonde de langue.
+2. **Le contrat RSN doit déclarer son invariance** (ordre, lexique, langue), pas seulement son type.
+3. **Ne pas confondre codec et modèle
+… [811 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -100,7 +136,7 @@
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 89 autres
+- … et 91 autres
 
 ## 4. Mesures et résultats marquants
 

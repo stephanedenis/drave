@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-27, 9 h 40 HNE (fiche de l'écart natif × Nipada ; passe ciblée 10/10 ; verdict précisé)**
+**Mis à jour : 2026-11-27, 10 h 12 HNE (passe complète 94 portes, 91/3 ; `lecteur` corrigée et rejouée verte)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -70,7 +70,7 @@
 | documents de `docs/` | **134** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
-| dernière passe | **27/11 9 h 20** : passe **ciblée** sur les changements — **10/10 vertes** (`document`, `budget`, `etat`, `sessions`, `tableaux`, `registre`, `produit`, `ressources`, `memoire`, `bloc-tableaux`) ; la passe **complète** du 26/11 reste **arrêtée à 33/94**, à rejouer | `work/portes-1127-09h20/registre.txt` (local, non versionné) — lire `awk '$1 ~ /^porte-/ && $2'` |
+| dernière passe | **27/11 10 h 05** : **94** portes, **91/3** — `indice` (899 s) et `melange` (108 s) **structurelles** ; `lecteur` (régression du 25/11, ancre « N5 est gelé » perdue) **corrigée et rejouée verte** | `work/portes-1127-08h12/registre.txt` |
 
 ## Les chantiers et leurs bloquants
 
@@ -95,7 +95,7 @@ externes** et la **prochaine action**.
 **R** : la décision de routage du tagger (option b) ; J4 — l'or de rôles mesuré (second annotateur **0,71**, adjudication à faire).
 **B** : B13 (gold neuronal) ; B10.3. **Panini** : 26 signatures V14. **L** : la pragmatique, r353.
 **D** : 11 livres Wikisource, Gutenberg.
-**Publication** : `s/v7` est **en avance** sur `origin/s/v7` ; le clone **distant** ne porte pas les docs du 25/11, le clone **local** passe la revue — **pousser** (décision humaine).
+**Publication** : `s/v7` est **en avance** sur `origin/s/v7` ; **pousser** (décision humaine).
 **Sessions** : **5/5** clos le 22/11 ([fiche](../../reports/rapport-cloture-sessions.md)).
 **Coût** : le **plein** de l'agent (**89,35 $**) — travail lourd en remisée ; remise du week-end (**169,41 $**).
 **Agent local** : Windows (test, ufw, BYOK 4.1), Inkling 2 Mini, session longue, routeur, préemption.

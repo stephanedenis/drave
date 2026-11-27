@@ -7,14 +7,14 @@
 | Identifiant | `757b47b5-f578-4090-a0a9-84794bf7e342` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-26 17:08 |
-| Durée | 16.2 h |
+| Durée | 17.0 h |
 | Tours | 4 |
-| Messages | 232 |
-| Appels d'outils | 228 |
+| Messages | 254 |
+| Appels d'outils | 250 |
 | Fichiers touchés | 5 |
-| Commandes | 180 |
+| Commandes | 201 |
 | Sous-agents | 6 |
-| Commits | 6 |
+| Commits | 7 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -188,7 +188,7 @@ J'ai donc préparé la **suite contrôlée du palier 1**, qui est l'action nomm�
 
 ### Tour 4 — fais La passe complète des 94 portes
 
-*36 appels d'outils.* Actions notables :
+*58 appels d'outils.* Actions notables :
 
 - bash — Pause training processes with SIGSTOP
 - job_kill
@@ -204,11 +204,11 @@ J'ai donc préparé la **suite contrôlée du palier 1**, qui est l'action nomm�
 - bash — Poll gate pass
 - bash — Verify step counters and night artifacts
 - bash — Scan night logs for errors (read-only)
-- … et 18 autres
+- … et 40 autres
 
 **Synthèse produite :**
 
-⏵ 70/94, trois rouges dont deux tolérées ; la seconde session vient de committer et est probablement en fin de cycle
+⏵ Dernier resserrage (T0), puis commit de l'état et de la correction
 
 ## 3. Travail accompli
 
@@ -273,7 +273,7 @@ J'ai donc préparé la **suite contrôlée du palier 1**, qui est l'action nomm�
 - **T2** Inspect commit hook and session dir
 - **T2** Check session status, timers, archiver CLI
 - **T2** Inspect sessions gate and plan template
-- … et 140 autres
+- … et 161 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -416,4 +416,5 @@ J'ai donc préparé la **suite contrôlée du palier 1**, qui est l'action nomm�
 - JOURNAL — L'ÉTAT DU 26/11 RATTACHÉ (PASSE CIBLÉE 9/9, COMPLÈTE À REJOUER)" 2>&1 | tail -4
 - ÉTAT — PASSE CIBLÉE 10/10 VERTE (REGISTRE 19 h 19) ; COMPLÈTE ARRÊTÉE À 33/94, À REJOUER" 2>&1 | tail -4
 - ÉTAT — NUIT DU 26-27/11 : LE PALIER 1 CONTINUÉ (2 GRAINES, 80 K PAS) ; WIKITEXT2 ET PORTE PROPRE À CHAQUE TRANCHE" 2>&1 | tail -4
+- ÉTAT — PASSE COMPLÈTE DU 27/11 : 94 PORTES, 91 VERTES ; INDICE ET MELANGE STRUCTURELLES ; LECTEUR (RÉGRESSION DU 25/11, ANCRE « N5 EST GELÉ ») CORRIGÉE ET REJOU
 
