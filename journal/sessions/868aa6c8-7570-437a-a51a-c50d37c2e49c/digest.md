@@ -1,0 +1,2695 @@
+# Session DSH — relecture
+
+- identifiant : `868aa6c8-7570-437a-a51a-c50d37c2e49c`
+- dossier : `/home/stephane/Data13TB/stephane/GitHub/Qtrinet`
+- créée : 2026-11-27 08:10:47
+- agent : standard
+
+
+## Tour 1
+
+### 👤 Utilisateur
+
+Étudie l'écart entre le modèle natif Drave et Panini-nipada
+
+### 👤 Utilisateur
+
+<system-reminder>
+The following workspace instructions may be relevant to your work. Use them as guidance when applicable. More specific instructions take precedence over broader ones. They do not override system, developer, or direct user instructions.
+
+Instructions from: AGENTS.md
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants** : [`en-cours`](docs/pilotage/en-cours.md).
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. Le détail n'est pas ici : il est dans [`docs/methode/`](docs/methode/)
+> (tableau § 3). L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+> [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+
+## 1. La vision (l'essentiel)
+
+**Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. Construire le moteur et modèle optimisé qui rend cette structure observable, décomposable, répartissable et rejouable permet d'atteindre de nouveaux sommets. L'approche par **bus d'événements** rend chaque bloc fonctionnel optimisable, comparable et substituable (neuronal là où l'intuition aide, computationnel là où la fiabilité prime).
+
+Né du besoin de faire tourner des modèles **de types différents** sur des machines **limitées**, de les
+**combiner**, de les **décomposer** en couches et grappes exécutables par du matériel divers, voire **distribué
+en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejouer** des événements.
+
+
+## 2. Les règles non négociables
+
+1. **Rangement** : `docs/` = état, vision, concepts ; `reports/` =
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat dans
+   `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+   rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R…). *Sans contrôle négatif, ce n'est pas un
+   résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; registre `$JOURNAUX/registre.txt`, verdict : `awk '$1 ~ /^porte-/ && $2'` — **jamais** les marqueurs ni un tube. Rouges
+   tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   [`docs/methode/portes.md`](docs/methode/portes.md)
+4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
+   `tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. La surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
+6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
+   la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
+7. **La roadmap** ([`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md)) : chaque chantier a une **prochaine action** ; l'ordre est la **valeur** et les **dépendances**, jamais une date. Un chantier est **fini** quand il est
+   mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
+8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
+   — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+9. **Les illustrations sont des SVG.** Aucun **ASCII art**. Un schéma est un **`.svg`**
+   (direct ou généré par **docwatch** depuis `.mmd`/`.puml`) avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+   `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
+   → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. **L'agent principal
+    coordonne, les sous-agents exécutent** : 2–4 par vague, brief autoporteur, diff et preuves, sans
+    toucher `en-cours`/`roadmap`/`AGENTS`/`journal` ni committer. **Un pas de plus de 30 min sans
+    résultat : Échap, `tools/garde_boucle.py`, relance étroite.** **État** : une session
+    écrit `en-cours` à la fois ; aucun fait sans sa ligne (`verifie_etat_a_jour.py`). Git : `git add`
+    explicite. Clôture : `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **GPU : Drave d'abord, l'agent local en priorité basse.** Un `llama.cpp` **désigné** peut
+    servir l'**agent** ; un run lourd de Drave le **préempte** (`serve.sh stop`). Les
+    **professeurs** restent à l'API ; **réseau local** (clé + firewall).
+    Garde-fous : `hauru-gpu-guard` (allowlist), `porte-ressources`. → [`ressources.md`](docs/methode/ressources.md)
+
+12. **Trois usages de DeepSeek, trois coûts** : **DSH** (DeepSeek Harness, l'agent) est un client API, plein
+    tarif ; le **professeur** (`tools/llm/`) et **Copilot** les autres. **Remisée 11:30 → 19:30** :
+    les **tokens** — penser, écrire les scripts, **préparer la nuit** ; **pleine
+    19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
+    **l'agent au minimum** (lancer, vérifier, noter). **Deux files** ; pas de tâche
+    coûteuse en pleine. `tools/cout_api.py`. →
+    [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
+
+## 3. Routage : lire le document de sa tâche, pas les autres
+
+| si la tâche est… | lire |
+|---|---|
+| comprendre la **vision** (les flots, les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
+| la **roadmap** (A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la lecture rapide** et son backlog | [`docs/theorie/lecture-rapide.md`](docs/theorie/lecture-rapide.md) · [`docs/pilotage/backlog/index.md`](docs/pilotage/backlog/index.md) |
+| comprendre la mission et les priorités | [`docs/methode/mission.md`](docs/methode/mission.md) |
+| écrire un résultat (fiche, JSON, commit, journal) | [`docs/methode/resultats.md`](docs/methode/resultats.md) |
+| ranger un fichier, revue de documentation, synthèse | [`docs/methode/rangement.md`](docs/methode/rangement.md) |
+| **charger le contexte** | [`docs/methode/contexte.md`](docs/methode/contexte.md) |
+| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+| **rapporter à l'humain, un round** | [`docs/methode/relations-humaines.md`](docs/methode/relations-humaines.md) |
+| **dessiner un schéma** | [`docs/methode/illustrations.md`](docs/methode/illustrations.md) |
+| lancer ou lire les portes | [`docs/methode/portes.md`](docs/methode/portes.md) |
+| étudier Panini/Nipada, la généalogie | [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md) |
+| concevoir un test d'entrée/sortie, corriger | [`docs/methode/miroir.md`](docs/methode/miroir.md) |
+| planifier une campagne, le matériel | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+| **le protocole sémantique** (rejouer, convergence, sens → texte, raisonnement gelé) | [`docs/theorie/protocole-semantique.md`](docs/theorie/protocole-semantique.md) |
+| **l'état courant** (synthèse + chantiers + questions) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
+| le **vocabulaire** (couche vs étage, termes du dépôt) | [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md) |
+| **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
+| la carte de la documentation | [`docs/README.md`](docs/README.md) |
+
+> **Chargement facultatif.** Sauf `en-cours` (toujours lu), les documents de cette table, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le document de tâche suffit. Charger « pour être complet » coûte.
+
+> **Le contexte est un budget** : `AGENTS.md` + `en-cours` + **un** document de tâche ; `tools/taille_documents.py`.
+
+## 4. Le minimum avant de conclure
+
+- l'état est à jour dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) (synthèse, chantiers, questions en attente) ;
+- la **roadmap** est à jour : le chantier fini y est marqué, le suivant est désigné ;
+- la fiche est dans `reports/`, le récit dans `journal/`, le commit porte le chiffre ;
+- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+- la revue de documentation passe, et les liens résolvent.
+- le budget de contexte est vérifié : `python3 tools/taille_documents.py`.
+- l'état est court et reprenable : `tools/verifie_en_cours.py` ; journal : `tools/verifie_journal.py`.
+- les schémas sont des SVG valides et référencés : `tools/verifier_schemas.py`.
+
+</system-reminder>
+
+### 👤 Utilisateur
+
+Current runtime context. This snapshot supersedes earlier runtime-context snapshots.
+
+Current DSH file policy: danger-full-access. The DSH file sandbox does not restrict file modifications by available operations.
+
+Approval prompts are disabled in this session: actions that require approval are rejected automatically — do not request sandbox escalation (do not set `sandbox_permissions`).
+
+### 👤 Utilisateur
+
+<system-reminder>
+A skill is a reusable set of task-specific instructions. The following skills are available in this session:
+
+<available_skills>
+- `microsoft-foundry`: Deploy, evaluate, fine-tune, and manage Foundry agents end-to-end with azd: hosted agent scaffold/run/deploy, prompt agent create, batch eval, continuous eval, prompt optimizer, Agent Optimizer scaffold, agent.yaml, dataset curation from traces, model fine-tuning (SFT/DPO/RFT). USE FOR: azd ai agent, azd provision/deploy, deploy agent, hosted agent, create agent, add tool to agent, invoke agent, evaluate agent, continuous eval, continuous monitoring, agent CI/CD, optimize prompt, improve prom...
+</available_skills>
+
+If the user names a skill, or the task clearly matches a skill's description, call the `skill` tool with the exact skill name before taking task actions. Load all applicable skills, then follow their full instructions. This catalog contains summaries only; do not infer or follow a skill's instructions until it has been loaded.
+A user may also invoke a skill directly; its <skill_content> block then appears in this conversation. Follow it, and do not call the `skill` tool again for that skill.
+</system-reminder>
+
+### 🤖 Assistant
+
+⏵ Lecture de l'état courant et du document Panini/Nipada pour cadrer l'étude
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md"}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/methode/panini-nipada.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md</path>
+<type>file</type>
+<content>
+1: # En ce moment
+2: 
+3: **Mis à jour : 2026-11-26, 19 h 12 HNE (passe ciblée 9/9 ; passe complète arrêtée à 33/94, à rejouer)**
+4: 
+5: > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
+6: >
+7: > **Comment lire.** Identifiants (`A6.2`, `B13`, `J4`) et sigles : [roadmap](roadmap.md) § « Lire les identifiants ».
+8: >
+9: > **Qui écrit ici** : **une** session à la fois ; `python3 tools/sessions.py --status` avant d'écrire. Les autres
+10: > rendent un **diff** (voir [continuité](../methode/continuite.md)).
+11: 
+12: ## Sessions en cours
+13: 
+14: > Contrat : [`continuite.md`](../methode/continuite.md) · sessions terminées :
+15: > [`journal/sessions/`](../../journal/sessions/). Chaque session expose son mandat dans son
+16: > `plan.md` (`python3 tools/sessions.py --status`). **Une session écrit l'état à la fois** :
+17: > le hook pre-commit refuse un fait sans ligne d'état ; une session arrêtée passe `État : en pause`.
+18: >
+19: > **Règle 11** : serveurs locaux arrêtés ; professeurs par l'**API DeepSeek** ; GPU à Dr
+… [10754 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/methode/panini-nipada.md</path>
+<type>file</type>
+<content>
+1: # Étudier Panini et Nipada, régulièrement
+2: 
+3: > Document de tâche, chargé depuis [`AGENTS.md`](../../AGENTS.md). À lire **à chaque cycle**, avant de conclure sur
+4: > la généalogie, les styles ou les familles de langues.
+5: 
+6: ## Pourquoi
+7: 
+8: Les projets **`../Panini/`** et **`../Panini-Research/`** poursuivent le **même objectif par une approche
+9: complémentaire** : Panini décompose le texte en **14 atomes sémantiques**, Nipada le fait tourner comme un tissu
+10: computationnel — *algébrique, là où Drave est statistique*. Ils tiennent le **système linguistique** et généralisent
+11: une **généalogie des langues, dialectes et styles**.
+12: 
+13: ## La règle
+14: 
+15: À chaque cycle, **lire ce qui a bougé chez eux** (docs, publications, journaux de bord, `git log`) et **confronter
+16: leurs résultats aux nôtres**. Ce qui en sort va dans [`docs/theorie/genealogie-des-langues.md`](../theorie/genealogie-des-langues.md)
+17: (la théorie) — **jamais les chiffres** (ils vont dans `reports/`).
+18: 
+19: ## Leur avertissement, à ne pas oublier ✗✓
+20: 
+21: Leur signatur
+… [916 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Repérage des dépôts Panini/Nipada voisins et des rapports comparatifs existants
+
+- **bash** `{"command": "ls -la /home/stephane/Data13TB/stephane/GitHub/ | head -50", "description": "List sibling repos in GitHub folder"}`
+
+  ```
+total 28
+drwxr-xr-x. 1 stephane stephane  2574 16 nov 10:32 .
+drwxr-xr-x. 1 stephane stephane  2454 31 oct 16:57 ..
+drwxr-xr-x. 1 stephane stephane    80 31 jui 13:15 915-SPO (1).com
+drwxr-xr-x. 1 stephane stephane   228 22 fév  2026 915-SPO.com
+drwxr-xr-x. 1 stephane stephane   260  7 jun  2024 915-SPO.com-2
+drwxr-xr-x. 1 stephane stephane    62  6 jun  2024 Ai_Docs
+drwxr-xr-x. 1 stephane stephane    80  6 jun  2024 arduino-i2c-scanner
+drwxr-xr-x. 1 stephane stephane   994  6 jun  2024 Arduino-IRremote
+drwxr-xr-x. 1 stephane stephane    74  6 jun  2024 ArduinoNunchuk
+drwxr-xr-x. 1 stephane stephane   732 31 jui 13:16 Biblio
+drwxr-xr-x. 1 stephane stephane   404  6 jun  2024 Biblio-2
+drwxr-xr-x. 1 stephane stephane   262  6 jun  2024 blue-pill-quickstart
+drwxr-xr-x. 1 stephane stephane   248 11 mar  2026 bohemian-lab
+-rwx--x--x. 1 stephane stephane  2421 18 oct 17:06 consolider_panini_research.sh
+drwxr-xr-x. 1 stephane stephane   186  1 nov 16:42 contcal
+drwxr-xr-x. 1 stephane stephane  1200 27 jan  2026 copilotage
+drwxr-xr-x. 1 stephane stephane   248 27 jan  2026 copilotage-shared
+drwxr-xr-x. 1 stephane stephane   408 16 mar  2026 DeDRM_tools
+drwxr-xr-x. 1 stephane stephane   566
+… [2051 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -5 && git status --short | head -30", "description": "Check git state of Qtrinet"}`
+
+  ```
+afd808e84 ÉTAT — NUIT DU 26-27/11 : LE PALIER 1 CONTINUÉ (2 GRAINES, 80 K PAS) ; WIKITEXT2 ET PORTE PROPRE À CHAQUE TRANCHE
+239ebb6d5 ÉTAT — PASSE CIBLÉE 10/10 VERTE (REGISTRE 19 h 19) ; COMPLÈTE ARRÊTÉE À 33/94, À REJOUER
+4053c4ecb JOURNAL — L'ÉTAT DU 26/11 RATTACHÉ (PASSE CIBLÉE 9/9, COMPLÈTE À REJOUER)
+cb3889746 ÉTAT — 26/11 : DP4A VIVANT ET 27 H EN DEUX PAS DANS L'ÉTAT ; PASSE CIBLÉE 9/9, PASSE COMPLÈTE ARRÊTÉE À 33/94 (À REJOUER)
+ff2c724cf JOURNAL — 27 H DANS DEUX PAS ET LE `dp4a` RETROUVÉ (ERREUR DE MESURE) ; LA RÈGLE DES 30 MIN ET LE PLAFOND À 32 768 ENTRENT DANS LES GARDES
+ M journal/README.md
+ M journal/sessions/757b47b5-f578-4090-a0a9-84794bf7e342/digest.md
+ M journal/sessions/757b47b5-f578-4090-a0a9-84794bf7e342/rapport.md
+ M journal/sessions/MANIFEST.md
+?? reports/banc-generation-q11.json
+?? reports/banc-generation-q12.json
+?? reports/banc-generation-q13.json
+?? reports/banc-generation-q14.json
+?? reports/banc-generation-q15.json
+?? reports/banc-generation-q16.json
+?? reports/banc-generation-q17.json
+?? reports/banc-generation-q18.json
+?? reports/banc-generation-q21.json
+?? reports/banc-generation-q22.json
+?? reports/banc-generation-q23.json
+?? reports/banc-generation-q
+… [551 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inventaire des dépôts Panini/Nipada et du natif Drave (ligne N)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub && ls -la Panini nipada-public 2>/dev/null; echo \"---PANINI RESEARCH---\"; ls -d Panini* 2>/dev/null", "description": "List Panini and nipada-public contents"}`
+
+  ```
+nipada-public:
+total 28
+drwxr-xr-x. 1 stephane stephane  170 13 mai  2026 .
+drwxr-xr-x. 1 stephane stephane 2574 16 nov 10:32 ..
+-rw-r--r--. 1 stephane stephane 1058 13 mai  2026 CHANGELOG.md
+-rw-r--r--. 1 stephane stephane 2141 13 mai  2026 CONTRIBUTING.md
+drwxr-xr-x. 1 stephane stephane  264 13 mai  2026 data
+drwxr-xr-x. 1 stephane stephane   10 13 mai  2026 examples
+drwxr-xr-x. 1 stephane stephane  128 13 mai  2026 .git
+-rw-r--r--. 1 stephane stephane  220 13 mai  2026 .gitignore
+-rw-r--r--. 1 stephane stephane 5606 13 mai  2026 LICENSE
+-rw-r--r--. 1 stephane stephane 5312 13 mai  2026 README.md
+drwxr-xr-x. 1 stephane stephane   74 13 mai  2026 schema
+drwxr-xr-x. 1 stephane stephane  146 13 mai  2026 scripts
+drwxr-xr-x. 1 stephane stephane   66 13 mai  2026 src
+
+Panini:
+total 312
+drwxr-xr-x. 1 stephane stephane    814 22 oct 22:15 .
+drwxr-xr-x. 1 stephane stephane   2574 16 nov 10:32 ..
+drwxr-xr-x. 1 stephane stephane    126 27 jan  2026 config
+-rw-------. 1 stephane stephane  19733 14 sep 13:19 CONTEXTE-IA.md
+drwxr-xr-x. 1 stephane stephane    324 19 mai  2026 copilotage
+drwxr-xr-x. 1 stephane stephane     62  2 mai  2026 corpus
+drwxr-xr-x. 1 stephane stephane   6202  8 sep 07:
+… [2498 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls reports/ | grep -iE \"natif|panini|nipada|natif-listes|n[0-9]\" | head -40", "description": "Find Panini/native reports in Qtrinet"}`
+
+  ```
+deepseek-natif-300.json
+fiche-modele-natif.md
+listes-2x2-1m8-natif.json
+listes-natif-12m.json
+listes-natif-6000.json
+listes-natif-densites.json
+n2-200k.json
+n2-budget.json
+n2-capacite-fenetre.json
+n2-distillation.json
+n2-distillation-native.json
+n2-fenetre.json
+n2-hierarchie.json
+n2-porte-propre.json
+n2-production-fenetre.json
+n2-propre.json
+n2-r11.json
+n2-r12-2048.json
+n3.1-etat.json
+n3.2a-service.json
+n3.2b0-profondeur.json
+n3.2b1-seuil.json
+n3.2b2-cache.json
+n3.3a-routes.json
+n3.3b-sparsite.json
+n3.3c-sparsite-compte.json
+n3.4a-composition.json
+n3.4b-pont.json
+n3.4c-placement.json
+n3.4d-couverture.json
+n3.5a-deux-regions.json
+n3.5b-deux-processus.json
+n3.5c-reseau.json
+n3.5d-refus.json
+n3.5e-generation.json
+n3.5f-positions.json
+n3.6-service-briques.json
+n3-inventaire.json
+natif-val-deux-decoupages.json
+native-n0.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture croisée : le fiche du natif, la généalogie, et le README de Nipada
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/fiche-modele-natif.md"}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/nipada-public/README.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/fiche-modele-natif.md</path>
+<type>file</type>
+<content>
+1: # Fiche du modèle natif — `drave-n0-rope` (34,3 M)
+2: 
+3: > **Ce que cette fiche est.** La **carte d'identité** du modèle natif : ce qu'il est, sur quoi il a
+4: > été entraîné, ce qu'il sait faire, ses limites, sa licence et son usage prévu. Elle ne remplace
+5: > pas les mesures : elle les **situe**. Les chiffres renvoient à leurs fiches.
+6: 
+7: ## 1. Identité
+8: 
+9: | champ | valeur |
+10: |---|---|
+11: | nom | **`drave-n0-rope`** (le checkpoint `mix1024-60k`) |
+12: | paramètres | **34 301 224** |
+13: | architecture | `drave-n0` : **d_model 384**, **6 blocs**, **4 têtes**, la **MoE** (8 experts, `expert_hidden` 512, top-2, k-WTA 0,25), la **pensée** (2 pas `tanh`), les têtes précoces (blocs 1, 3, 5), le pont de région |
+14: | positions | **RoPE** |
+15: | tokenizer | **octets** (vocab 256) — pas de BPE |
+16: | contexte | **1 024** octets |
+17: | fichier | le `.pt` (`work/n2ac/mix1024-60k.pt`) et le **DRVM** (`work/n2ac/mix1024-60k.drvm`, **130,9 Mo**, `inspect` **sans torch**) |
+18: 
+19: ## 2. L'entraînement
+20: 
+21: | champ | valeur |
+22: |---|---|
+23: | corpus 
+… [3350 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/nipada-public/README.md</path>
+<type>file</type>
+<content>
+1: # NIPADA — Universal Encyclopedic Knowledge Graph
+2: 
+3: **An open encyclopedia where every concept has a mathematically grounded semantic identity.**
+4: 
+5: Part of the [Panini research project](https://github.com/stephanedenis/Panini-Research) — fundamental research on the universal structure of meaning.
+6: 
+7: ---
+8: 
+9: ## What is NIPADA?
+10: 
+11: NIPADA encodes human knowledge — texts, persons, places, events, concepts, traditions — as a **typed graph** where every node carries a **semantic signature** derived from a small set of prime-number-based universal atoms.
+12: 
+13: The foundational idea: the Fundamental Theorem of Arithmetic guarantees that every product of distinct primes is unique and irreducible. Assign a prime to each irreducible semantic atom, and every concept gets an integer identity that is:
+14: 
+15: - **Unique** — no two different meanings share the same integer
+16: - **Decomposable** — factor the integer to recover the constituent atoms
+17: - **Composable** — multiply atoms to build new molecules
+18: 
+19: ### The 4 primordial atoms (compact system)
+20:
+… [4473 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture de la ligne N (le natif) et du protocole sémantique côté Drave
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"N0\\|N1\\|N2\\|N3\\|N4\\|N5\\|le natif\" docs/pilotage/roadmap.md | head -60", "description": "Scan roadmap for native model line N"}`
+
+  ```
+30:| **A, B, N, R** | les quatre **programmes** : A le moteur, B l'intelligence, N le natif, R le lecteur |
+52:| **N — le natif** | DRVM, `drave-n0`, distillation, usage, échelle | 🔬 N0/N1 mesurés, **N0.3b close**, **N3 couvert** (22 portes) ; **N2** : fenêtre **1 024** à **2,4759 / 2,4373** (sous 2,5), porte propre **2,7856**, production **N2.ac 3,49 / 6,03 / 8,34** ; **N4** partiel (consigne courte **24/24 vus, 0/4 tenus**) ; **N5 gelé** | **le palier 1** (corpus épinglé, run à époques égales) ; la **porte propre (0,29)** |
+53:| **R — le lecteur** | document, politique de [lecture](../theorie/glossaire/entrees/lecture.md), fenêtre, mémoire, restitution | ✅ R0.1–R0.3 mesurés ; **R0.4/R0.5 closes (négatifs)** ; **R1.2-1024** (2,6256 à 1 000 o) ; **R4.1–R4.4** (4/5 familles ≥ 90 %) ; **R0.7** : 398 langues, 0,9687 ; **W2** tagger 402 **0,9643**, H50 **0,8607** ; **W5** restitution v3 : gold S 144/144, rôles 18/18 ([fiche](../../reports/rapport-restitution-v3.md)) ; **T1–T6** produit exploitable ([bilan](../../reports/rapport-bilan-exploitable.md)) | **J4 — l'or de rôles** ; **Panini** (26 signatures) ; R2/R3 attendent N5/N4 |
+77:   R2/R3 attendent N5/N4.
+81:   **R4.4** (vérité humai
+… [4697 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && wc -l docs/theorie/protocole-semantique.md docs/theorie/jeux-symboliques.md docs/theorie/genealogie-des-langues.md 2>/dev/null; ls docs/theorie/", "description": "Check theory docs sizes and list"}`
+
+  ```
+161 docs/theorie/protocole-semantique.md
+  182 docs/theorie/jeux-symboliques.md
+  172 docs/theorie/genealogie-des-langues.md
+  515 total
+architecture-native.md
+carte.md
+contrat-bloc-langue.md
+deux-entropies.md
+genealogie-des-langues.md
+glossaire
+glossaire.md
+histoire.md
+jeux-symboliques.md
+lecture-rapide.md
+modele-natif.md
+modules-cerveau-langage.md
+parcours.md
+pensee-iterative.md
+pre-traitement-linguistique.md
+protocole-semantique.md
+rsn-3-niveaux.md
+rsn-interface.md
+semantique-universaux.md
+synthese
+vision.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du modèle natif Drave et du protocole sémantique (les deux faces à comparer)
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/modele-natif.md"}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/protocole-semantique.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/modele-natif.md</path>
+<type>file</type>
+<content>
+1: # Le modèle Drave natif — un graphe, un flux, trois niveaux
+2: 
+3: > **Ce que ce document est.** La **théorie** du modèle natif : ce qu'il est (un **graphe de blocs** exécuté sur un
+4: > **bus de faits**), ce qui le distingue d'un transformeur monolithique, et le **principe de séparation à trois
+5: > niveaux** — surface, RSN, pensée — qui rend la neutralité **mesurable** au lieu de la promettre. Les **chiffres**
+6: > de `drave-n0` et des campagnes N sont dans [`reports/`](../../reports/) ; le **format** dans
+7: > [`architecture-native.md`](architecture-native.md) et [`format-flux.md`](../implantation/format-flux.md) ;
+8: > l'**implémentation d'un bloc impulsionnel** dans [`diehl-cook.md`](../implantation/diehl-cook.md).
+9: 
+10: > **Fiche concept — le modèle natif.**
+11: > Un modèle Drave n'est pas un fichier de tenseurs : c'est un **graphe de blocs** dont les arêtes portent des
+12: > **contrats typés**, exécuté par un **bus de listes valuées**, et **rejouable** à l'octet. `drave-n0` en est la
+13: > première instance : 6 blocs, des octets, une attention locale, un
+… [46115 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/protocole-semantique.md</path>
+<type>file</type>
+<content>
+1: # Le protocole sémantique natif — rejouer, converger, puis parler
+2: 
+3: > **Ce que ce document est.** Le protocole qui remplace l'enchaînement « surface → professeur → distillation »
+4: > par un entraînement **auto-supervisé** du modèle natif : on **rejoue** le même sens dans plusieurs langues
+5: > jusqu'à ce que l'embedding sémantique **converge**, on entraîne **simultanément** la sortie **sens → texte**,
+6: > et on ne branche le **raisonnement** qu'après, sur un embedding **gelé**. Les résultats sont dans
+7: > [`reports/rapport-semantique.md`](../../reports/rapport-semantique.md) ; le code dans [`tools/semantique`](../../tools/semantique/).
+8: 
+9: ## Pourquoi ce protocole
+10: 
+11: Les étapes B5–B9 ont appris une chose : un modèle natif peut apprendre une **distribution de réponses** sans
+12: apprendre le **sens**. La distillation par séquences, même avec 610 exemples et 31,63 M paramètres, donne un
+13: écart relatif réel (4,40 %) mais **transitoire** : à 1 000 pas, le contrôle repasse, et à 30 langues l'effet se
+14: dilue. Ce n'est pas un problème de d
+… [9965 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Côté Panini : état courant du dépôt de recherche et signatures
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Panini-Research && ls | head -40 && echo \"--- README head ---\" && head -80 README.md 2>/dev/null", "description": "Inspect Panini-Research repo"}`
+
+  ```
+AGENTS.md
+archives
+archives_scripts_v1
+autonomous-agents
+colab_results
+config
+conftest.py
+copilotage
+data
+deployments
+diagrams_dhatu_cycles
+docs
+E1_REPORT_20251224.md
+FONDAMENTAL_RESEARCH_ROADMAP_Q1_2026.md
+GATES_G1_G3_REPORT_2026-09-07.md
+INTEGRITE_REPO_2026-10-18.md
+json
+misc
+nipada
+NIPADA_BACKLOG.md
+notebooks
+orchestrate_workflows.py
+panini
+panini-fs
+PANINIFS_ARCHITECTURE_REFERENCE.md
+Panini-Research.code-workspace
+philosophy-theory
+PLAN_CORPUS_SCALING_478b_479.md
+PLAN_REORGANISATION_RESEARCH.md
+prepare_e1_corpus.py
+projects
+publications
+__pycache__
+pyproject.toml
+qualite_framework
+README.md
+README_SESSION_476_478c.md
+RECHERCHE_PISTES_INDEX_v1.0.md
+references
+reports
+--- README head ---
+# NIPADA — Sémantique computationnelle : noyau iso + couche descriptive
+
+**Panini-Research** est le laboratoire de recherche fondamentale de l'écosystème Panini sur les
+primitives sémantiques universelles. C'est ici que vivent et sont testés le **noyau** (moteur
+rigide/mathématique) et sa **NIPADA** (couche descriptive en logique floue), ainsi que le produit
+qui les assemble.
+
+## Architecture sémantique — deux niveaux (référence unique)
+
+**Noyau** : système formel (termes, unification, inférence 
+… [3762 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rln \"Panini\" docs/ reports/ --include=*.md | head -40", "description": "Find Qtrinet docs mentioning Panini"}`
+
+  ```
+docs/archive/README.md
+docs/archive/note-corpus-panini.md
+docs/archive/note-ingestion-corpus.md
+docs/archive/note-un-pont-par-professeur.md
+docs/archive/roadmap-chronique-2026-11-16.md
+docs/methode/panini-nipada.md
+docs/methode/rangement.md
+docs/methode/organisation-du-depot.md
+docs/pilotage/semaine-autonome.md
+docs/pilotage/semaine-2.md
+docs/pilotage/roadmap.md
+docs/pilotage/en-cours.md
+docs/theorie/genealogie-des-langues.md
+docs/theorie/rsn-3-niveaux.md
+docs/README.md
+reports/rapport-pont-generatif.md
+reports/archive/rapport-toutes-langues.md
+reports/toutes-langues/046-46-deuxieme-uvre-parallele-et-deuxieme-coup.md
+reports/alignement-verne.md
+reports/07/p1.md
+reports/07/p2.md
+reports/07/p7.md
+reports/rapport-inventaire-panini.md
+reports/rapport-atomes-niveaux.md
+reports/rapport-corpus-commun.md
+reports/rapport-retrieval-epoque.md
+reports/rapport-genealogie-deux-faces.md
+reports/rapport-semaine.md
+reports/rapport-retrieval-familles.md
+reports/rapport-bilan-chantier.md
+reports/rapport-panini-334.md
+reports/rapport-cic-verificateur.md
+reports/rapport-tableau-mesures.md
+reports/rapport-cloture-chantier.md
+reports/note-panini-334.md
+reports/rapport-protocole-date.md
+reports/rapport-at
+… [107 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inventaire des comparaisons déjà mesurées pour ne pas refaire l'existant
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inventaire-panini.md"}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-atomes-niveaux.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inventaire-panini.md</path>
+<type>file</type>
+<content>
+1: # Inventaire Panini — état daté du 7 novembre 2026
+2: 
+3: > **Mission.** Inventaire complet et daté des 14 dépôts de l'écosystème Panini pour préparer le
+4: > chantier autonome d'une semaine d'intégration avec Drave (`../Qtrinet/`, 7 → 14/11/2026).
+5: > **Lecture seule** : aucun commit, aucun fichier de code, de doc ou de configuration modifié,
+6: > `git status` lancé avec `--no-optional-locks`. Un seul effet de bord, documenté au §5.7 : un
+7: > `sqlite3` de lecture a checkpointé le WAL d'une base de corpus. Les deux seuls fichiers écrits sont ce rapport et son JSON.
+8: >
+9: > **Méthode.** `git log` / `status` / `submodule status`, lecture des README, docs et journaux de
+10: > bord, comptages (`find`, `du`, `wc`), lecture directe des artefacts JSON. **Aucune suite de tests
+11: > n'a été exécutée** : les leurs coûtent de 45 min à 3 h 30. Les chiffres cités sont ceux que
+12: > Panini **publie**, avec leur date et leur chemin — ils sont repris, pas re-mesurés.
+13: 
+14: ---
+15: 
+16: ## 0. Ce qu'il faut retenir
+17: 
+18: 1. **Un seul dépôt est vivant au sens fo
+… [38965 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-atomes-niveaux.md</path>
+<type>file</type>
+<content>
+1: # Table de correspondance — 14 atomes de Panini et 8 niveaux de Drave
+2: 
+3: > **Ligne de roadmap** : R0.7 (le bloc langue) · **Chantier** : semaine Panini, J2.1 · **Date** : 2026-11-07
+4: > **Verdict** : ✅ **la table est complète** — 14 atomes, 8 niveaux, 14 lignes, un ancrage et un porteur par
+5: > atome, une mesure possible et son contrôle négatif. ⚠️ **aucune correspondance atome ↔ niveau n'est mesurée à
+6: > ce stade** : c'est une **hypothèse de lecture** et un **protocole**, pas une corrélation. La calibration des
+7: > 44 œuvres de Panini montre **33 paires d'atomes à |r| ≥ 0,5** (brut), **4 composantes > 1** et **80,7 %** de
+8: > la variance sur les trois premières (ACP sur CLR) : la colinéarité est le premier confondant, avant même
+9: > l'époque.
+10: > **Dispositif** : lecture seule de `../../Panini/research` (HEAD `e10d695`, 2026-10-25) ; signatures
+11: > `../../Panini/research/nipada/falsification/analytic_sigs_v1.json` (44 œuvres, 2026-10-18) ; contrat des
+12: > niveaux `../docs/theorie/contrat-bloc-langue.md` ; JSON [`atomes-niveaux.json`](atomes
+… [21951 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérifier la fraîcheur de Panini/Nipada et la disponibilité des artefacts du natif
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Panini-Research && git --no-optional-locks log -3 --format='%h %ad %s' --date=short 2>/dev/null; echo \"--- research link ---\"; ls -la /home/stephane/Data13TB/stephane/GitHub/Panini/research 2>/dev/null | head -3; echo \"--- nipada commits --- … [130 caractères tronqués]`
+
+  ```
+e10d695e6 2026-10-25 docs(incident): la classe vue depuis les KITS — un False rapide est un kit incomplet, pas une preuve cassee ; diagnostic en une commande
+610a75d3b 2026-10-25 docs(catalogue): §3septiesdecies — localisation du produit : 2 pieces prouvees, le mur = DISTRIBUTIVITE Q absente (mesuree 936 s + >39 min)
+e89594b79 2026-10-25 docs(chantiers): incident — la DISTRIBUTIVITE Q manque (936 s de construction, >39 min de verification) ; bloquera mul_cut_located et toutes les lois d'anneau futures
+--- research link ---
+total 1452
+drwxr-xr-x. 1 stephane stephane    2112 21 oct 08:37 .
+drwxr-xr-x. 1 stephane stephane     814 22 oct 22:15 ..
+--- nipada commits ---
+e10d695e6 2026-10-25 docs(incident): la classe vue depuis les KITS — un False rapide est un kit incomplet, pas une preuve cassee ; diagnostic en une commande
+610a75d3b 2026-10-25 docs(catalogue): §3septiesdecies — localisation du produit : 2 pieces prouvees, le mur = DISTRIBUTIVITE Q absente (mesuree 936 s + >39 min)
+e89594b79 2026-10-25 docs(chantiers): incident — la DISTRIBUTIVITE Q manque (936 s de construction, >39 min de verification) ; bloquera mul_cut_located et toutes les lois d'anneau futures
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -la work/n2ac/ 2>/dev/null | head -20; echo \"--- torch ---\"; python3 -c \"import torch; print(torch.__version__)\" 2>&1 | head -2; ls /tmp/venv-natif/bin/python 2>/dev/null", "description": "Check native checkpoint and torch ava … [11 caractères tronqués]`
+
+  ```
+total 10612268
+drwxr-xr-x. 1 stephane stephane     11002 22 nov 05:17 .
+drwxr-xr-x. 1 stephane stephane      3758 27 nov 08:12 ..
+-rw-r--r--. 1 stephane stephane 137224476  2 nov 17:31 absolu-pos1152.drvm
+-rw-r--r--. 1 stephane stephane     21807  2 nov 17:31 absolu-pos1152.log
+-rw-r--r--. 1 stephane stephane 137248740  2 nov 17:30 absolu-pos1152.pt
+-rw-r--r--. 1 stephane stephane       561  2 nov 17:31 absolu-pos1152.pt.json
+-rw-------. 1 stephane stephane      2763  2 nov 21:05 agrege_fenetre.py
+-rw-r--r--. 1 stephane stephane      1680  2 nov 23:31 agrege_production.py
+-rw-------. 1 stephane stephane      3151  2 nov 18:50 agrege_r11.py
+-rw-r--r--. 1 stephane stephane  47283932  3 nov 04:04 cap-1147m-128.drvm
+-rw-r--r--. 1 stephane stephane     35105  3 nov 04:04 cap-1147m-128.log
+-rw-r--r--. 1 stephane stephane  47308063  3 nov 04:04 cap-1147m-128.pt
+-rw-r--r--. 1 stephane stephane       505  3 nov 04:04 cap-1147m-128.pt.json
+-rw-r--r--. 1 stephane stephane  47283932  3 nov 03:33 cap-1147m-512.drvm
+-rw-r--r--. 1 stephane stephane      9444  3 nov 03:33 cap-1147m-512.log
+-rw-r--r--. 1 stephane stephane  47308063  3 nov 03:33 cap-1147m-512.pt
+-rw-r--r--. 1 stephane stephane      
+… [283 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Inspection du format `.nipada` et des signatures pour tester le canal d'information
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Panini-Research && head -c 1200 data/udhr_demo.nipada 2>/dev/null; echo; echo \"--- sizes ---\"; ls -la data/udhr_demo.nipada data/udhr_corpus.json data/udhr_decomposed_v14.json data/udhr_convergence_v14.json 2>/dev/null", "description": "Inspe … [42 caractères tronqués]`
+
+  ```
+# ═══════════════════════════════════════════════════════════════════════════
+# FORMAT .NIPADA v0.3.0 — UDHR Article 1 Demo Data
+# ═══════════════════════════════════════════════════════════════════════════
+# Auto-portant : toutes les données de la démo sont dans ce fichier.
+# Aucun dictionnaire Python, aucune donnée externe.
+# Le code ne fait que lire ce fichier et appliquer les règles.
+# ═══════════════════════════════════════════════════════════════════════════
+
+nipada: 0.3.0
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# §1 — 14 ∃ (atomes)  · 
+--- sizes ---
+-rw-r--r--. 1 stephane stephane   6045  5 aoû 14:03 data/udhr_convergence_v14.json
+-rw-r--r--. 1 stephane stephane 235085  4 aoû 10:26 data/udhr_corpus.json
+-rw-r--r--. 1 stephane stephane   2409  5 aoû 14:03 data/udhr_decomposed_v14.json
+-rw-r--r--. 1 stephane stephane  12632  3 aoû 14:52 data/udhr_demo.nipada
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Panini-Research && python3 -c \"\nimport json\nd=json.load(open('nipada/falsification/analytic_sigs_v1.json'))\nk=list(d)[:3]\nfor x in k: print(x, len(d[x]), list(d[x].items())[:3])\nprint('n=',len(d))\n\" 2>&1 | head -20", "description": "Ins … [41 caractères tronqués]`
+
+  ```
+2_esdras 14 [('ÊTRE', 0.07446500282604852), ('DIFFÉRENCE', 0.013816044014481109), ('RAPPORT', 0.10099345547363615)]
+aristotle_categories 14 [('ÊTRE', 0.14598002759025833), ('DIFFÉRENCE', 0.03854854561582201), ('RAPPORT', 0.0765354958116522)]
+aristotle_de_caelo 14 [('ÊTRE', 0.1403058077327118), ('DIFFÉRENCE', 0.028694654081925678), ('RAPPORT', 0.06535243912604145)]
+n= 44
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Panini-Research && sed -n '12,120p' data/udhr_demo.nipada", "description": "Read .nipada demo body"}`
+
+  ```
+# ═══════════════════════════════════════════════════════════════════════════
+# §1 — 14 ∃ (atomes)  ·  1 codepoint Unicode  ·  catégorie Sm
+# ═══════════════════════════════════════════════════════════════════════════
+§1:
+  ∃:  {iso: [eng:BEING,         fra:ÊTRE]}
+  ∆:  {iso: [eng:DIFFERENCE,    fra:DIFFÉRENCE]}
+  ∼:  {iso: [eng:RELATION,      fra:RAPPORT]}
+  ↗:  {iso: [eng:ORIENTATION,   fra:ORIENTATION]}
+  ⊙:  {iso: [eng:SUBJECT,       fra:SUJET]}
+  ⧖:  {iso: [eng:TIME,          fra:TEMPS]}
+  ◇:  {iso: [eng:MODALITY,      fra:MODALITÉ]}
+  №:  {iso: [eng:NUMBER,        fra:NOMBRE]}
+  ⊕:  {iso: [eng:SPACE,         fra:ESPACE]}
+  ⊗:  {iso: [eng:OPERATION,     fra:OPÉRATION]}
+  λ:  {iso: [eng:FUNCTION,      fra:FONCTION]}
+  ⊞:  {iso: [eng:STRUCTURE,     fra:STRUCTURE]}
+  ≍:  {iso: [eng:SYMMETRY,      fra:SYMÉTRIE]}
+  ≡:  {iso: [eng:EQUATION,      fra:ÉQUATION]}
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# §2 — 9 Δ (dhātus)  ·  Devanagari
+# ═══════════════════════════════════════════════════════════════════════════
+§2:
+  भू:  {iso: [eng:EXIST]}
+  कृ:  {iso: [eng:ACT]}
+  स्था: {iso: [eng:STAND]}
+  दा:   {iso: [eng:GIVE]}
+  ज्ञा: {iso: [eng:KNOW]}
+  
+… [2716 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Panini-Research && cat data/udhr_decomposed_v14.json | head -60", "description": "Read decomposed V14 UDHR"}`
+
+  ```
+{
+  "total_languages_processed": 11,
+  "results": {
+    "bul": {
+      "name": "Bulgarian",
+      "family": "Indo-European",
+      "branch": "Slavic",
+      "tradition": "western_modern",
+      "tokens": 29,
+      "found": 1,
+      "coverage": 0.034482758620689655
+    },
+    "cat": {
+      "name": "Catalan",
+      "family": "Indo-European",
+      "branch": "Romance",
+      "tradition": "western_modern",
+      "tokens": 30,
+      "found": 16,
+      "coverage": 0.5333333333333333
+    },
+    "dan": {
+      "name": "Danish",
+      "family": "Indo-European",
+      "branch": "Germanic",
+      "tradition": "western_modern",
+      "tokens": 28,
+      "found": 11,
+      "coverage": 0.39285714285714285
+    },
+    "eng": {
+      "name": "English",
+      "family": "Indo-European",
+      "branch": "Germanic",
+      "tradition": "western_modern",
+      "tokens": 30,
+      "found": 21,
+      "coverage": 0.7
+    },
+    "fra": {
+      "name": "French",
+      "family": "Indo-European",
+      "branch": "Romance",
+      "tradition": "western_modern",
+      "tokens": 34,
+      "found": 10,
+      "coverage": 0.29411764705882354
+    },
+    "ind": {
+      "name": "Indonesian",
+      "family": "Austronesia
+… [232 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture des mesures d'invariance des deux bords (convergence V14 vs rappel parallèle)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Panini-Research && cat data/udhr_convergence_v14.json", "description": "Read V14 convergence measurements"}`
+
+  ```
+{
+  "cat": {
+    "name": "Catalan",
+    "family": "Indo-European",
+    "sigs": {
+      "tots": {
+        "№": 0.3333,
+        "⊙": 0.2381,
+        "∃": 0.1429,
+        "∼": 0.1429,
+        "≡": 0.1429
+      },
+      "els": {
+        "⊞": 0.3,
+        "λ": 0.25,
+        "∼": 0.2,
+        "≡": 0.15,
+        "⊗": 0.1
+      },
+      "humans": {
+        "∃": 0.4,
+        "⊙": 0.3,
+        "⊕": 0.3
+      },
+      "i": {
+        "№": 0.3182,
+        "⊞": 0.2273,
+        "∃": 0.1818,
+        "∼": 0.1364,
+        "⊙": 0.1364
+      },
+      "en": {
+        "№": 0.7,
+        "≡": 0.3
+      },
+      "de": {
+        "∼": 0.125,
+        "№": 0.1667,
+        "⊕": 0.25,
+        "λ": 0.2083,
+        "⊞": 0.25
+      },
+      "han": {
+        "№": 0.4,
+        "∼": 0.3,
+        "⊞": 0.3
+      },
+      "uns": {
+        "№": 0.4,
+        "∼": 0.3,
+        "⊞": 0.3
+      }
+    }
+  },
+  "dan": {
+    "name": "Danish",
+    "family": "Indo-European",
+    "sigs": {
+      "alle": {
+        "∃": 0.3,
+        "⊙": 0.5,
+        "λ": 0.2
+      },
+      "er": {
+        "∃": 0.2,
+        "⊕": 0.15,
+        "⊗": 0.1,
+        "λ": 0.25,
+        "⊞": 0.3
+      },
+      "i": {
+        "№": 0.3182,
+        "⊞": 0.2273,
+
+… [4438 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-genealogie-deux-faces.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-genealogie-deux-faces.md</path>
+<type>file</type>
+<content>
+1: # J3.2 — La généalogie à deux faces : Panini et Glottolog sur le corpus commun
+2: 
+3: > **Ligne de roadmap** : R0.7 (le bloc langue) / L · **Chantier** : semaine Panini, J3.2 · **Date** : 2026-11-07
+4: > **Verdict** : ✅ **la confrontation est faite, et elle déplace la question.** Les deux faces ne mesurent
+5: > **pas le même objet** : la « filiation » de Panini est une distance de **tradition** (3 paires seulement,
+6: > sur 655, ont deux langues connues différentes), tandis que la nôtre est une distance de **famille de
+7: > langues** (5 familles, 210 paires). Ce qui converge est réel mais **conditionnel** : la surface passe
+8: > avant la filiation des deux côtés, et le rapport filiation/surface est du même ordre (≈ un tiers). Ce qui
+9: > diverge est décisif : **la théorie couvre 5/21 langues** avec sa fonction `lang_distance` (200/210 paires
+10: > codées « inconnu »), **15/21** avec ses métadonnées UDHR, **21/21** avec Glottolog ; et sur nos 21 langues,
+11: > **les 154 paires hors script sont exactement au hasard** (MRR 0,1332 = H₃₀/30 ; top-1 0,0333 
+… [27651 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Test de faisabilité : lexique V14 multilingue et corpus commun des 21 langues
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Panini-Research && python3 -c \"\nimport json\nd=json.load(open('data/v14_lexicon_enriched.json'))\nprint('langues:', len(d), sorted(d)[:40])\nfor l in ['eng','fra','ell','hin','heb']:\n    if l in d:\n        tot=sum(len(v) for v in d[l].value … [138 caractères tronqués]`
+
+  ```
+langues: 1 ['en']
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json\nd=json.load(open('reports/corpus-commun.json'))\nprint(type(d), list(d)[:10] if isinstance(d,dict) else len(d))\nprint(json.dumps(d, ensure_ascii=False)[:1200])\n\" 2>&1 | head -20", "description": "Inspec … [32 caractères tronqués]`
+
+  ```
+<class 'dict'> ['controle_negatif', 'controles', 'date', 'fiche', 'fichiers', 'intersection', 'ligne_roadmap', 'limites', 'normalisation', 'prochaine_etape']
+{"controle_negatif": {"date": "2026-11-07", "n_ok": 8, "n_rejets_attendus": 6, "n_temoins_attendus": 2, "n_tests": 8, "tests": [{"attendu": "acceptation", "detail": "udhr_eng : Panini == Drave après normalisation", "nom": "temoin_paire_correcte", "obtenu": "acceptation", "ok": true}, {"attendu": "rejet", "detail": "un caractère changé dans le texte Panini doit casser l'égalité", "nom": "panini_altere", "obtenu": "rejet", "ok": true}, {"attendu": "rejet", "detail": "un caractère changé dans le texte Drave doit casser l'égalité", "nom": "drave_altere", "obtenu": "rejet", "ok": true}, {"attendu": "rejet", "detail": "deux langues différentes ne doivent pas être appariables", "nom": "appariement_croise", "obtenu": "rejet", "ok": true}, {"attendu": "rejet", "detail": "nb_phrases 1 != 2; caractères perdus ou ajoutés (hors espaces)", "nom": "phrase_supprimee", "obtenu": "rejet", "ok": true}, {"attendu": "rejet", "detail": "nb_phrases 3 != 2; ligne vide", "nom": "ligne_vide", "obtenu": "rejet", "ok": true}, {"attendu": "rejet", "detail
+… [158 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche d'un moteur d'inférence natif sans torch et du canal de restitution Nipada
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls tools/ | grep -iE \"drvm|natif|flux|moteur\" | head -20; echo \"--- venvs ---\"; ls -d /tmp/venv* work/*venv* 2>/dev/null; find / -maxdepth 5 -name \"torch\" -type d 2>/dev/null | head -5", "description": "Look for native inferenc … [30 caractères tronqués]`
+
+  ```
+analyse_flux.py
+bpb_natif.py
+coalescence_flux.py
+corpus_natif.py
+diff_flux.py
+distiller_natif.py
+drvm_infere.py
+drvm_listes.py
+drvm.py
+drvm_trace.py
+entrainer_moteur.py
+flux_codec.py
+generer_natif.py
+gguf_drvm.py
+granularite_flux.py
+moteur_pensee.py
+nuit-natif-listes.sh
+porte-drvm-listes.sh
+porte-flux.sh
+porte_moteur.py
+--- venvs ---
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Panini-Research && grep -rn \"def reconstruct\" src/nipada/reconstruction/*.py | head -10; echo \"---\"; grep -rn \"class .*Reconstruct\\|def reconstruct\" src/nipada/ --include=*.py | head -15", "description": "Locate Nipada reconstruction ent … [11 caractères tronqués]`
+
+  ```
+src/nipada/reconstruction/faithful_reconstructor.py:367:    def reconstruct(self, text: Optional[str] = None,
+src/nipada/reconstruction/qc_reconstructor.py:455:    def reconstruct_and_analyze(self, text: str, 
+src/nipada/reconstruction/sat_reconstructor.py:129:    def reconstruct(self, tokens: list[TokenInfo]) -> str:
+src/nipada/reconstruction/sat_reconstructor.py:149:    def reconstruct_with_sat(self, tokens: list[TokenInfo], max_backtracks: int = 1000) -> str:
+---
+src/nipada/api/api.py:55:class ReconstructRequest(BaseModel):
+src/nipada/api/api.py:61:class ReconstructResponse(BaseModel):
+src/nipada/api/api.py:197:async def reconstruct(req: ReconstructRequest):
+src/nipada/api/server.py:254:    def reconstruct(self, text: str, beam: int = 50) -> dict:
+src/nipada/api/server.py:434:class ReconstructRequest(BaseModel):
+src/nipada/api/server.py:501:async def reconstruct(req: ReconstructRequest):
+src/nipada/compute/dpl3_solver.py:184:    def reconstruct_words(self, lexicon: dict[str, dict]) -> list[str]:
+src/nipada/compute/gpu_accelerator.py:481:class GPUReconstructionEngine:
+src/nipada/compute/gpu_accelerator.py:505:    def reconstruct(self, text: str, author_id: Optional[str] = None,
+s
+… [613 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du canal DTP (ce qui est réellement fourni au reconstructeur)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Panini-Research && sed -n '700,830p' src/nipada/compute/multilevel_decomposer.py", "description": "Read DTP reconstruction code"}`
+
+  ```
+l4 = lf_layer(l3, l1)
+        
+        # L5: Pragmatics (speech acts)
+        l5 = pragmatics_layer(tokens, l2, text)
+        
+        # L6: Context (tradition/epoch)
+        l6 = context_layer(tokens, text)
+        
+        total_atoms = sum(r['atoms'] for r in l3)
+        
+        # Dominant speech act
+        act_counts = Counter(r['speech_act'] for r in l5)
+        dominant_act = act_counts.most_common(1)[0][0] if act_counts else 'declarative'
+        
+        return DecompositionResult(
+            text=text,
+            tokens=tokens,
+            l1_morphology=l1,
+            l2_syntax=l2,
+            l3_v14=l3,
+            l3b_qualia=l3b,
+            l4_lf=l4,
+            l5_pragmatics=l5,
+            l6_context=l6,
+            total_atoms=total_atoms,
+            atoms_per_token=round(total_atoms / len(tokens), 1) if tokens else 0,
+            global_tradition=l6[0]['global_tradition'] if l6 else {},
+            dominant_speech_act=dominant_act,
+        )
+    
+    def reconstruct(self, text: str, beam: int = 50) -> dict:
+        """Reconstruct text: decompose → beam search with function word mapping."""
+        decomp = self.decompose(text)
+        n = len(decomp.tokens)
+  
+… [4047 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && head -40 tools/drvm_infere.py; echo \"---\"; grep -n \"numpy\\|torch\" tools/drvm_infere.py | head -10", "description": "Check native inference tool dependencies"}`
+
+  ```
+#!/usr/bin/env python3
+"""drvm_infere.py — l'inférence numpy du modèle natif, sans torch.
+
+POURQUOI. Le modèle natif vit dans un DRVM (un conteneur lisible sans torch), mais
+son **calcul** était torch. Ce module fait la passe avant en **numpy seul** : le
+DRVM fournit les tenseurs, numpy les multiplie — le produit reste « 0 dépendance
+lourde ». La parité se juge sur le **greedy** : les mêmes octets que torch.
+
+LE CONTRAT. `charger(drvm)` rend un dict de tenseurs numpy (`f32`) ; `logits(t,
+ids)` rend les logits de la **dernière** position ; `greedy(t, prompt, n)` rend le
+texte généré (et les ids). `--parite` compare à torch (si torch est là).
+
+Usage :
+  python3 tools/drvm_infere.py --drvm work/n2ac/mix1024-60k.drvm \
+      --prompt "La France est un pays" --n 16
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+import sys
+
+import numpy as np
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from tools.drvm import IMPLS_MOTEUR_NUMPY, read_drvm  # noqa: E402
+
+F32 = np.float32
+
+
+def charger(chemin: str) -> tuple[dict[str, np.ndarray], dict]:
+    """Les tenseurs du DRVM en numpy (f32, les formes du manifeste) + la config.
+
+    REFUS
+… [1057 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Test du moteur numpy sur le DRVM natif et recherche d'un lexique V14 français
+
+- **bash** `{"command": "date; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -la work/n2ac/mix1024-60k.drvm work/n2ac/mix1024-60k.pt 2>/dev/null; echo \"--- run ---\"; timeout 120 python3 tools/drvm_infere.py --drvm work/n2ac/mix1024-60k.drvm --prompt \"La France est un pays\" --n 8 2>&1 | tail -15", … [54 caractères tronqués]`
+
+  ```
+ven 27 nov 2026 08:15:28 EST
+-rw-r--r--. 1 stephane stephane 137224476  3 nov 17:22 work/n2ac/mix1024-60k.drvm
+-rw-r--r--. 1 stephane stephane 137248341  3 nov 17:22 work/n2ac/mix1024-60k.pt
+--- run ---
+La France est un pays don d d
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Panini-Research && ls data/ | grep -i lex | head; echo \"---\"; for f in data/v14_lexicon*.json; do python3 -c \"\nimport json,sys\nd=json.load(open('$f'))\nprint('$f', type(d).__name__, len(d), list(d)[:6])\n\" 2>/dev/null; done", "description … [40 caractères tronqués]`
+
+  ```
+ANALYSE_FONCTIONS_LEXICALES_DHATU_20250922.json
+v14_lexicon_enriched.json
+v14_lexicon_enriched.json.lock
+wordgraph_lexicon_en.json
+---
+data/v14_lexicon_enriched.json dict 1 ['en']
+  ```
+
+### 🤖 Assistant
+
+⏵ Recherche d'un lexique français réellement utilisé par la décomposition
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Panini-Research && grep -rln \"udhr_decomposed_v14\\|total_languages_processed\" --include=*.py . | head -5", "description": "Find script that produced UDHR decomposition"}`
+
+  ```
+(no output)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Panini-Research && find . -maxdepth 3 -iname \"*lexic*\" -o -maxdepth 3 -iname \"*lexique*\" 2>/dev/null | head -20; echo \"--- big jsons in data ---\"; ls -S data/*.json | head -12", "description": "List lexicon files and large data JSONs"}`
+
+  ```
+./data/wordgraph_lexicon_en.json
+./data/ANALYSE_FONCTIONS_LEXICALES_DHATU_20250922.json
+./data/v14_lexicon_enriched.json
+./data/v14_lexicon_enriched.json.lock
+./nipada/scripts/nipada_s484_lexical_ingestion.py
+./nipada/scripts/nipada_s485_merge_lexicon_graph.py
+./philosophy-theory/LEXIQUE_TRANSMISSION_V15_MULTILINGUE_v0.1.md
+./scripts/build_multilingual_lexicons.py
+./scripts/expand_udhr_lexicon.py
+./scripts/nipada_expand_lexicon.py
+./scripts/nipada_inject_lexicons.py
+./src/analysis/analyseur_fonctions_lexicales_dhatu.py
+./spec/lexicon_enriched.json
+./spec/lexicon_enriched.json.lock
+--- big jsons in data ---
+data/wordgraph_top100_matrix.json
+data/wordgraph_lexicon_en.json
+data/panini_high_performance_report_20250920_154356.json
+data/panini_high_performance_report_20250920_173923.json
+data/panini_high_performance_report_20250921_005325.json
+data/panini_high_performance_report_20250921_004756.json
+data/collocation_index_literary.json
+data/v14_lexicon_enriched.json
+data/collocation_index_trigrams.json
+data/monitoring_data_realtime.json
+data/collocation_index_scientific.json
+data/udhr_article1_fr.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Repérage du projecteur V14 exact pour l'utiliser comme instrument
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Panini-Research && ls src/nipada/core/ | head -20; echo \"--- projector ---\"; grep -n \"class V14Projector\\|def project\\|def cosine\\|def __init__\" src/nipada/core/v14_projector_v360.py | head -20", "description": "Inspect V14 projector API … [2 caractères tronqués]`
+
+  ```
+graph_unifier.py
+hardware_mapping.py
+__init__.py
+provenance_framework.py
+__pycache__
+v14_projector_v360.py
+--- projector ---
+217:class V14ProjectorV360:
+301:    def project(self, text: str, lang: str = "en") -> dict[str, float]:
+366:    def project_batch(self, texts: list[str], lang: str = "en") -> list[dict[str, float]]:
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Panini-Research && grep -n \"l3_v14\\|def l3_\\|v14_projector\" src/nipada/compute/multilevel_decomposer.py | head -25", "description": "Find L3 V14 layer implementation"}`
+
+  ```
+662:    l3_v14: list[dict]
+680:        self.v14_projector = V14Projector(graph_path)
+681:        self.lexicon_en = self.v14_projector.lexicon_en
+694:        l3 = self.v14_projector.project(tokens, l1)
+719:            l3_v14=l3,
+737:        for i, (tok, l3) in enumerate(zip(decomp.tokens, decomp.l3_v14)):
+745:                        sc.append((self.v14_projector.cosine(target_sig, wv) * 0.3, w))
+749:                sc = [(self.v14_projector.cosine(target_sig, wv), w)
+794:        for tok, l3 in zip(decomp.tokens, decomp.l3_v14):
+813:        for i, (tok, l3, l1) in enumerate(zip(decomp.tokens, decomp.l3_v14, decomp.l1_morphology)):
+829:                        cos = self.v14_projector.cosine(sig, candidate_v14)
+885:                result.l1_morphology, result.l2_syntax, result.l3_v14,
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Panini-Research && sed -n '217,330p' src/nipada/core/v14_projector_v360.py", "description": "Read V14ProjectorV360 init and project"}`
+
+  ```
+class V14ProjectorV360:
+    """Keyword-counting V14 projector with cross-lingual calibration.
+
+    Properties:
+      - SPARSE: typically 4-10 active atoms per text (vs 14 for LaBSE)
+      - DISTINCTIVE: atom values vary significantly between texts
+      - CROSS-LINGUAL: per-language keyword lexicons + calibration stats
+      - DETERMINISTIC: same text always produces same signature
+    """
+
+    # Per-language keyword lexicons
+    lexicons: dict[str, dict[str, list[str]]] = field(default_factory=lambda: {
+        "en": V14_KEYWORDS_EN,
+        "fr": V14_KEYWORDS_FR,
+        "de": V14_KEYWORDS_DE,
+    })
+
+    # Cross-lingual calibration stats (from Wikipedia 24.6M signatures)
+    calibration: dict[str, dict[str, float]] = field(default_factory=dict)
+    # Format: {lang: {atom: {mean, std}}}
+
+    # Config
+    normalize_l1: bool = True       # L1 normalization (sum=1)
+    normalize_zscore: bool = False  # Z-score per language (use after calibration)
+    use_tfidf: bool = True          # TF-IDF reweighting (anti-RAPPORT dominance)
+    min_word_len: int = 2
+    case_sensitive: bool = False
+
+    # Precomputed IDF weights per language (built lazily)
+    _idf_cache: dict[str, dict[str, floa
+… [3344 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise au point de l'instrument : projecteur V14 (fr) et NLL par octet du natif
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '40,200p' tools/drvm_infere.py", "description": "Read numpy forward implementation"}`
+
+  ```
+with read_drvm(chemin) as d:
+        impls = [b.get("impl", "defaut")
+                 for b in d.manifest["graph"]["blocks"] if b["kind"] == "local_mixer"]
+        routes = d.manifest["graph"].get("routes", [])
+        if routes:
+            raise NotImplementedError(
+                f"routes non exécutées par le moteur numpy : {len(routes)} route(s) "
+                "(le moteur Rust les exécute ; celui-ci refuse au lieu de les ignorer)")
+        refusees = sorted({v for v in impls if v not in IMPLS_MOTEUR_NUMPY})
+        if refusees:
+            raise NotImplementedError(
+                "impl non exécutée par le moteur numpy : " + ", ".join(refusees)
+                + " (le moteur numpy exécute « defaut » et « bloque »)")
+        tenseurs = {}
+        from tools.codec_listes import decoder_matrice  # format des listes (numpy seul)
+        quant_vus = set()
+        for t in d.manifest["tensors"]:
+            brut = bytes(d.tensor(t["name"]))  # la copie libère la vue (le mmap doit se fermer)
+            q = t.get("quant")
+            quant_vus.add(q)
+            if q == "liste-h":
+                # Le tenseur n'est PAS des f32 : le lire quand même donnerait des logits
+          
+… [5943 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Essai des deux instruments sur le même texte français (DUDH art. 1)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Panini-Research && python3 -c \"\nimport json\nd=json.load(open('data/udhr_corpus.json'))\nprint(list(d)[:8])\nprint('keys sample:', {k:d[k] if not isinstance(d[k],(list,dict)) else type(d[k]).__name__ for k in list(d)[:8]})\n\" 2>&1 | head -10 … [163 caractères tronqués]`
+
+  ```
+['format', 'source', 'article', 'total_languages', 'families', 'languages']
+keys sample: {'format': 'udhr-v2.0-xml', 'source': 'eric-muller/udhr (GitHub) — Unicode UDHR XML Project', 'article': 'Article 1', 'total_languages': 532, 'families': 'dict', 'languages': 'dict'}
+--- drave udhr ---
+articles.jsonl
+articles_propres.jsonl
+_eng.txt
+familles
+_fra.txt
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Panini-Research && PYTHONPATH=src timeout 120 python3 -c \"\nfrom nipada.core.v14_projector_v360 import V14ProjectorV360\np=V14ProjectorV360()\nt='Tous les êtres humains naissent libres et égaux en dignité et en droits. Ils sont doués de raison … [218 caractères tronqués]`
+
+  ```
+{'ÊTRE': 0.0, 'DIFFÉRENCE': 0.0, 'RAPPORT': 0.11764705882352942, 'SUJET': 0.29411764705882354, 'TEMPS': 0.0, 'MODALITÉ': 0.0, 'NOMBRE': 0.29411764705882354, 'ESPACE': 0.0, 'OPÉRATION': 0.29411764705882354}
+sum 1.0
+  ```
+
+### 🤖 Assistant
+
+⏵ Calcul rapide de la NLL du natif sur le même texte
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 300 python3 -c \"\nimport numpy as np, sys\nsys.path.insert(0,'.')\nfrom tools.drvm_infere import charger, logits\nt,cfg,impls=charger('work/n2ac/mix1024-60k.drvm')\nprint('cfg', {k:cfg[k] for k in ('n_blocks','d_model','n_he … [678 caractères tronqués]`
+
+  ```
+cfg {'n_blocks': 6, 'd_model': 384, 'n_heads': 4, 'window': 1024}
+logits (191, 256)
+nll/octet 2.7958 ppl 16.375 octets 191
+  ```
+
+### 🤖 Assistant
+
+⏵ Test de sensibilité : NLL et signature sous transformations
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Panini-Research && PYTHONPATH=src python3 -c \"\nimport json\nd=json.load(open('data/udhr_corpus.json'))\nL=d['languages']\nprint(type(L), len(L))\nfr=L.get('fra') or L.get('fr')\nprint(json.dumps(fr, ensure_ascii=False)[:400])\n\" 2>&1 | tail  … [52 caractères tronqués]`
+
+  ```
+<class 'dict'> 532
+{"name": "French", "iso": "fra", "script": "Latn", "dir": "ltr", "text": "Tous les êtres humains naissent libres et égaux en dignité et en droits. Ils sont doués de raison et de conscience et doivent agir les uns envers les autres dans un esprit de fraternité.", "family": "Indo-European", "branch": "Romance", "tradition": "western_modern"}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json\nn=0\nfor line in open('data/udhr/articles.jsonl'):\n    d=json.loads(line)\n    if d.get('iso')=='fra' and d.get('article') in (1,2):\n        print(d['article'], d['text'][:300]); n+=1\n    if n>=2: break … [144 caractères tronqués]`
+
+  ```
+--- head ---
+{"fichier": "udhr_007.xml", "iso3": "cri", "nom": "Sãotomense", "script": "Latn", "art": 0, "titre": "Préambule", "texte": "Punda dignidade di tudo nguê di mundu e dirêtu d'inem igual e andeji cu a na pô bêndê fa sá stê di liberdade, di justiça e di paz ni mundu; Punda fata di conheximentu e displêzu di dirêtu di hómé plovocá atu di malvadez cu ca revoltá cunxença di tudu hómé d
+  ```
+
+### 🤖 Assistant
+
+⏵ Mesure pilote : tableau des distances sous quatre transformations
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/pilote_ecart.py <<'PY'\nimport json, sys, random, unicodedata\nsys.path.insert(0,'/home/stephane/Data13TB/stephane/GitHub/Qtrinet')\nsys.path.insert(0,'/home/stephane/Data13TB/stephane/GitHub/Panini-Research/src')\nimport  … [2320 caractères tronqués]`
+
+  ```
+articles fra trouvés: [1, 2, 3] [191, 636, 81]
+
+Sig orig: {'RAPPORT': 0.118, 'SUJET': 0.294, 'NOMBRE': 0.294, 'OPÉRATION': 0.294}
+
+NLL orig 2.7958
+transformation         L1(panini)     cos      NLL    dNLL
+melange_graine0            0.0000  1.0000   2.8090 +0.0133
+melange_graine1            0.0000  1.0000   2.7184 -0.0774
+sans_diacritiques          0.0000  1.0000   2.8515 +0.0557
+sans_ponctuation           0.0000  1.0000   2.8400 +0.0442
+autre_article_2            0.6867  0.3110   2.9315 +0.1357
+autre_article_3            0.4376  0.6976   2.6989 -0.0969
+  ```
+
+### 🤖 Assistant
+
+⏵ Test des états cachés du natif (dernière position vs moyenne) sous transformations
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/pilote_etats.py <<'PY'\nimport sys, json, random, unicodedata\nsys.path.insert(0,'/home/stephane/Data13TB/stephane/GitHub/Qtrinet')\nsys.path.insert(0,'/home/stephane/Data13TB/stephane/GitHub/Panini-Research/src')\nimport  … [1855 caractères tronqués]`
+
+  ```
+articles [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] [191, 636, 81, 128, 99, 83, 261, 199, 61, 283]
+Traceback (most recent call last):
+  File "/tmp/pilote_etats.py", line 35, in <module>
+    T={'melange':melange(orig,0),'diac':sans_diac(orig),'ponct':sans_ponct(orig),'autre':arts[2][:len(orig.encode())].decode('utf-8','ignore')}
+                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'decode'. Did you mean: 'encode'?
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i \"s|'autre':arts\\[2\\]\\[:len(orig.encode())\\].decode('utf-8','ignore')|'autre':arts[2][:len(orig)]|\" /tmp/pilote_etats.py && timeout 600 python3 /tmp/pilote_etats.py 2>&1 | tail -8", "description": "Rerun hidden-state sens … [14 caractères tronqués]`
+
+  ```
+articles [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] [191, 636, 81, 128, 99, 83, 261, 199, 61, 283]
+melange {'derniere': 0.47708, 'moyenne': 0.01129, 'max': 0.00386}
+diac {'derniere': 0.22056, 'moyenne': 0.00621, 'max': 0.03365}
+ponct {'derniere': 0.47008, 'moyenne': 0.00159, 'max': 0.00139}
+autre {'derniere': 0.40896, 'moyenne': 0.01881, 'max': 0.00279}
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification de la discriminabilité du projecteur V14 sur 10 articles
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/check_sigs.py <<'PY'\nimport sys, json\nsys.path.insert(0,'/home/stephane/Data13TB/stephane/GitHub/Panini-Research/src')\nimport numpy as np\nfrom nipada.core.v14_projector_v360 import V14ProjectorV360\nA=['ÊTRE','DIFFÉREN … [1012 caractères tronqués]`
+
+  ```
+1 191 {'RAPPORT': 0.118, 'SUJET': 0.294, 'NOMBRE': 0.294, 'OPÉRATION': 0.294}
+2 636 {'DIFFÉRENCE': 0.596, 'RAPPORT': 0.019, 'SUJET': 0.385}
+3 81 {'ÊTRE': 0.244, 'RAPPORT': 0.024, 'SUJET': 0.488, 'NOMBRE': 0.244}
+4 128 {'DIFFÉRENCE': 0.952, 'RAPPORT': 0.048}
+5 99 {'DIFFÉRENCE': 1.0}
+6 83 {}
+7 261 {'RAPPORT': 1.0}
+8 199 {'SUJET': 0.5, 'NOMBRE': 0.5}
+9 61 {'ÊTRE': 0.333, 'DIFFÉRENCE': 0.667}
+10 283 {'RAPPORT': 0.091, 'SUJET': 0.606, 'NOMBRE': 0.303}
+--- paires identiques ---
+paires zéro: 0 non nulles: 45
+  ```
+
+### 🤖 Assistant
+
+⏵ Traçage du pipeline réel des signatures V14 et de son support multilingue
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Panini-Research && grep -rln \"analytic_sigs_v1\" --include=*.py . | head; echo \"--- V14Projector class ---\"; grep -rn \"class V14Projector\\b\" --include=*.py src/ | head; echo \"--- keywords fr size ---\"; python3 -c \"\nimport sys; sys.pat … [408 caractères tronqués]`
+
+  ```
+./scripts/loi_analytique.py
+--- V14Projector class ---
+src/nipada/compute/multilevel_decomposer.py:500:class V14Projector:
+--- keywords fr size ---
+fr atomes 9 mots 113
+en atomes 14 mots 467
+[('ÊTRE', ['être', 'été', 'étant', 'exister', 'existence', 'présence', 'présent', 'essence', 'substance', 'réalité', 'vie', 'vivre', 'vivant']), ('DIFFÉRENCE', ['ne', 'pas', 'ni', 'non', 'différent', 'différence', 'distinct', 'autre', 'contraire', 'opposé', 'mais', 'cependant', 'pourtant'])]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du script qui produit les signatures publiées (l'instrument réel)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/Data13TB 2>/dev/null; cd /home/stephane/Data13TB/stephane/GitHub/Panini-Research && grep -n \"def \\|lexicon\\|V14\\|analytic_sigs\" scripts/loi_analytique.py | head -40", "description": "Scan the signature-producing script"}`
+
+  ```
+6:dynamiques (WordNet→supersense→E-V14→V14), au lieu du signeur lexical saturant.
+19:V14 = ["ÊTRE","DIFFÉRENCE","RAPPORT","ORIENTATION","SUJET","TEMPS","MODALITÉ",
+21:CACHE = OUT / "analytic_sigs_v1.json"
+24:def sign_one(nid):
+36:def main():
+53:    v = lambda s: np.array([s.get(a, 0.0) for a in V14], float)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Panini-Research && sed -n '1,70p' scripts/loi_analytique.py", "description": "Read signature computation details"}`
+
+  ```
+#!/usr/bin/env python3
+"""Loi H₀′ avec la projection ANALYTIQUE (sign_analytic) — round 18.
+
+Même protocole que la re-fondation (paires §334 officielles couvertes par les textes
+ré-acquis, split hors hold-out v1), mais d_lex calculé sur les signatures analytiques
+dynamiques (WordNet→supersense→E-V14→V14), au lieu du signeur lexical saturant.
+Usage : PYTHONPATH=src python3 scripts/loi_analytique.py
+"""
+from __future__ import annotations
+import json
+from multiprocessing import Pool
+from pathlib import Path
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "nipada" / "corpus" / "_cache" / "sources"
+OUT = ROOT / "nipada" / "falsification"
+W = 10000
+V14 = ["ÊTRE","DIFFÉRENCE","RAPPORT","ORIENTATION","SUJET","TEMPS","MODALITÉ",
+       "NOMBRE","ESPACE","OPÉRATION","FONCTION","STRUCTURE","SYMÉTRIE","ÉQUATION"]
+CACHE = OUT / "analytic_sigs_v1.json"
+
+
+def sign_one(nid):
+    p = SRC / f"{nid}.txt"
+    if not p.exists(): return (nid, None)
+    words = p.read_text(encoding="utf-8").split()
+    if len(words) < 300: return (nid, None)
+    try:
+        from nipada.signing.analytical_projection import sign_analytic
+        return (nid, sign_analytic(" ".join(words[:W])
+… [1705 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Essai en anglais : projecteur V14 complet et états du natif hors distribution
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/pilote_en.py <<'PY'\nimport sys, json, random\nsys.path.insert(0,'/home/stephane/Data13TB/stephane/GitHub/Qtrinet')\nsys.path.insert(0,'/home/stephane/Data13TB/stephane/GitHub/Panini-Research/src')\nimport numpy as np\nfro … [1967 caractères tronqués]`
+
+  ```
+EN articles [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] [170, 520, 67, 113, 95, 76, 252, 166, 66, 199]
+1 170 {'ÊTRE': 0.04, 'RAPPORT': 0.09, 'ORIENTATION': 0.18, 'SUJET': 0.18, 'MODALITÉ': 0.05, 'NOMBRE': 0.11, 'OPÉRATION': 0.18, 'SYMÉTRIE': 0.18}
+2 520 {'ÊTRE': 0.03, 'DIFFÉRENCE': 0.34, 'RAPPORT': 0.01, 'SUJET': 0.22, 'MODALITÉ': 0.03, 'NOMBRE': 0.1, 'ESPACE': 0.22, 'OPÉRATION': 0.03}
+3 67 {'ÊTRE': 0.32, 'RAPPORT': 0.03, 'ORIENTATION': 0.32, 'SUJET': 0.32}
+4 113 {'ÊTRE': 0.08, 'DIFFÉRENCE': 0.04, 'RAPPORT': 0.04, 'SUJET': 0.38, 'MODALITÉ': 0.23, 'NOMBRE': 0.23}
+5 95 {'ÊTRE': 0.12, 'DIFFÉRENCE': 0.12, 'MODALITÉ': 0.37, 'NOMBRE': 0.37}
+6 76 {'ORIENTATION': 0.23, 'SUJET': 0.23, 'TEMPS': 0.07, 'ESPACE': 0.23, 'ÉQUATION': 0.23}
+7 252 {'ÊTRE': 0.03, 'DIFFÉRENCE': 0.19, 'RAPPORT': 0.02, 'TEMPS': 0.03, 'NOMBRE': 0.15, 'ESPACE': 0.1, 'SYMÉTRIE': 0.29, 'ÉQUATION': 0.19}
+8 166 {'ORIENTATION': 0.24, 'SUJET': 0.24, 'FONCTION': 0.02, 'STRUCTURE': 0.24, 'ÉQUATION': 0.24}
+9 66 {'ÊTRE': 0.12, 'DIFFÉRENCE': 0.12, 'MODALITÉ': 0.37, 'NOMBRE': 0.37}
+10 199 {'ÊTRE': 0.02, 'DIFFÉRENCE': 0.17, 'RAPPORT': 0.07, 'SUJET': 0.34, 'NOMBRE': 0.05, 'SYMÉTRIE': 0.17, 'ÉQUATION': 0.17}
+melange {'der': 0.3978, 'moy': 0.01489}
+
+… [77 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du canal DTP et du banc 48/48 avant d'écrire la mesure
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Panini-Research && sed -n '830,880p' src/nipada/compute/multilevel_decomposer.py; echo \"=== benchmark ===\"; grep -n \"reconstruct\\|wer\\|def main\\|texts\" src/nipada/benchmark.py 2>/dev/null | head -20; ls src/nipada/benchmark* 2>/dev/null" … [57 caractères tronqués]`
+
+  ```
+if cos > best_cos:
+                            best_cos = cos
+                            best_word = candidate_word
+                    
+                    words.append(best_word if best_cos > 0.5 else tok)
+                else:
+                    words.append(tok)
+        
+        corr = sum(1 for o, r in zip(decomp.tokens, words) if o == r)
+        wer = 1 - corr / max(n, len(words))
+        
+        return {
+            'original': text,
+            'reconstructed': ' '.join(words),
+            'tokens': n,
+            'correct': corr,
+            'wer': round(wer, 4),
+            'total_atoms': decomp.total_atoms,
+            'atoms_per_token': decomp.atoms_per_token,
+            'method': 'dtp',
+        }
+
+
+# ═══════════════════════════════════════════════════════════════════
+# TEST
+# ═══════════════════════════════════════════════════════════════════
+
+if __name__ == "__main__":
+    import time
+    
+    GRAPH = "/home/stephane/Data13TB/stephane/GitHub/Panini/research/nipada/encyclopedia/v2/ontowave_graph_sprint1_v13.json"
+    
+    print("═══ Multi-Level Decomposer (self-contained, no WordNet) ═══\n")
+    
+    t0 = time.perf_counter()
+    decomp = MultiLevelDecomposer(GRAPH)
+… [1958 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Test d'instanciation du décomposeur complet pour l'ablation du canal d'identité
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Panini-Research && sed -n '500,560p' src/nipada/compute/multilevel_decomposer.py; echo \"=== graph ===\"; ls -la /home/stephane/Data13TB/stephane/GitHub/Panini/research/nipada/encyclopedia/v2/ontowave_graph_sprint1_v13.json 2>/dev/null || ls -l … [123 caractères tronqués]`
+
+  ```
+class V14Projector:
+    """Projects tokens to V14 atoms using self-contained graph + morphological rules.
+    No WordNet dependency at runtime."""
+    
+    def __init__(self, graph_path: str):
+        self.graph = None
+        self.lexicon_en = {}    # word → V14 dict
+        self.mwe_lexicon = {}   # MWE text → V14
+        self._load(graph_path)
+    
+    def _load(self, path: str):
+        with open(path) as f:
+            self.graph = json.load(f)
+        
+        for n in self.graph.get('nodes', []):
+            if n.get('type') != 'lexicon_entry': continue
+            w = n.get('label', '').strip().lower()
+            lang = n.get('lang', 'eng')
+            v14 = n.get('v14', {})
+            if not w or not v14: continue
+            
+            sig = {ATOM_TO_SYMBOL.get(k, k): round(v, 4) for k, v in v14.items() if v > 0.001}
+            if not sig: continue
+            t = sum(sig.values()) or 1.0
+            sig = {s: round(v/t, 4) for s, v in sig.items()}
+            
+            if ' ' in w:
+                if lang == 'eng':
+                    self.mwe_lexicon[w] = sig
+            elif lang == 'eng':
+                self.lexicon_en[w] = sig
+        
+        print(f"[V14Pr
+… [1178 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mesure de l'ablation du canal d'identité sur la DUDH anglaise
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Panini-Research && cat > /tmp/ablation_dtp.py <<'PY'\nimport sys, json, time\nsys.path.insert(0,'src')\nfrom nipada.compute.multilevel_decomposer import MultiLevelDecomposer, FUNCTION_WORDS\nGRAPH='/home/stephane/Data13TB/stephane/GitHub/Panini … [1566 caractères tronqués]`
+
+  ```
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+load 1.6 s lex 7542
+art1: dtp wer=0.0333 tokens=30 (1.4s) | ablation wer=0.0333 tokens=30 (1.3s) | all human beings are born free and equal in dignity and rights
+art2: dtp wer=0.1169 tokens=77 (2.2s) | ablation wer=0.1169 tokens=77 (2.0s) | existent is entitled to all the rights and freedoms existent forth in
+art3: dtp wer=0.2500 tokens=12 (0.3s) | ablation wer=0.2500 tokens=12 (0.3s) | existent has the existent to life liberty and the existent of person
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle décisif : la DTP rend-elle le même WER sur un texte mélangé ?
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Panini-Research && cat > /tmp/dtp_melange.py <<'PY'\nimport sys, json, random\nsys.path.insert(0,'src')\nfrom nipada.compute.multilevel_decomposer import MultiLevelDecomposer\nG='/home/stephane/Data13TB/stephane/GitHub/Panini/research/nipada/en … [744 caractères tronqués]`
+
+  ```
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+art1: orig wer=0.0333 | melange wer=0.0333 | identiques=True | recon_melange=are and conscience and free all equal a brotherhood endowed should in 
+art2: orig wer=0.1169 | melange wer=0.1169 | identiques=True | recon_melange=or no other in sovereignty person shall is kind freedoms country it st
+art3: orig wer=0.2500 | melange wer=0.2500 | identiques=True | recon_melange=has existent the life of the existent and to existent person liberty
+art4: orig wer=0.2000 | melange wer=0.2000 | identiques=True | recon_melange=and their in shall no all the shall be slavery in or existent form sla
+art5: orig wer=0.3125 | melange wer=0.3125 | identiques=True | recon_melange=existent or to one existent shall be or treatment or to sell no tortur
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du protocole d'écriture (session, état, journal) avant de produire
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/sessions.py --status 2>&1 | head -20; echo \"=== etat ===\"; python3 tools/verifie_etat_a_jour.py --help 2>&1 | head -12", "description": "Check session status and state verification tool"}`
+
+  ```
+sessions · plans de mandat
+    0733c5bb-f90b-4f58 · terminé  · 31560 min · N2 (200 000 pas sur le mélange, PPL domaine/littérature/anglais/wikitext2, courbe de longueur), R1.1/R1.2 mesurés depuis N2
+      → **surveiller les runs relancés à 09 h 30** — `kd2` (gpu0, chargement du corpus) et `rope2048` (gpu1, en cours) ; puis mesurer et committer ; ensuite la **porte propre (0,29)**.
+    0b0a6a0d-05f5-4308 · terminé  · 37427 min · N2.h — corpus propre, porte honnête, généralité, verrou de longueur
+      → close — N2.i (3,13 / 12,93 / 33,83) et Pensée v0 (6/6 portes) sont committés.
+    0b69f616-5c75-4c34 · terminé  · 39501 min · R0.4, R0.5, R13, R4.1–R4.3, en-cours, roadmap, backlog
+      → clôture reprise par la session `22e518ee` — commit, archives, état.
+    1e7ef596-93e6-45f1 · terminé  · 32067 min · docs/pilotage/` (en-cours, roadmap, chantiers, plan-travail, références), journal/` (hors `sessions/<id>/`), reports/README.md, reports/INDEX.md, tools/sessions.py, tools/ressources.py, tools/index_reports.py, tools/surveille_sessions.py, l'index git.
+      → aucune — session close ; la passe du 04/11 est livrée et les runs N2 sont portés par `0733c5bb` et `N2-GPU`.
+    1fb7c4cb-e22a-
+… [2328 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls journal/ | tail -6; echo \"=== dernier ===\"; ls -t journal/*.md | head -3; echo \"=== head du dernier ===\"; head -30 \"$(ls -t journal/*.md | head -1)\"", "description": "Inspect journal conventions"}`
+
+  ```
+2026-11-24
+2026-11-25
+2026-11-26
+README.md
+sessions
+THEMES.md
+=== dernier ===
+journal/README.md
+journal/THEMES.md
+=== head du dernier ===
+# Journal
+
+Le journal consigne les **événements datés**, avec des liens vers le reste : les
+**mesures** sont dans `reports/` (une fiche par expérience) et l'**état** dans
+`docs/pilotage/en-cours.md` — convention : `docs/methode/organisation-du-depot.md`.
+Tout horodatage est en heure locale de la machine (**HAE = EDT, UTC−4**).
+
+**Une journée = un dossier** `journal/AAAA-MM-JJ/` : `README.md` (index), les thèmes
+et les autres pièces datées. Les sessions DSH sont dans `journal/sessions/<id>/` ;
+chaque rapport renvoie à son jour et à `en-cours`.
+
+## Journées
+
+| jour | index | thèmes |
+|---|---|---|
+| **2026-11-26** | [2026-11-26/README.md](2026-11-26/README.md) | [distribue](2026-11-26/distribue.md) · [docs](2026-11-26/docs.md) · [memoire](2026-11-26/memoire.md) · [mesures](2026-11-26/mesures.md) |
+| **2026-11-25** | [2026-11-25/README.md](2026-11-25/README.md) | [apprentissage](2026-11-25/apprentissage.md) · [distribue](2026-11-25/distribue.md) · [docs](2026-11-25/docs.md) · [memoire](2026-11-25/memoire.md) · [mesures](2026-11-25/mesures.md) · [mod
+… [3900 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture des contraintes du hook d'état et du format d'une journée de journal
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '1,80p' tools/verifie_etat_a_jour.py | head -60; echo \"=== jour exemple ===\"; ls journal/2026-11-26/; head -40 journal/2026-11-26/README.md", "description": "Read state hook contract and day journal format"}`
+
+  ```
+#!/usr/bin/env python3
+"""verifie_etat_a_jour.py — aucun fait commité sans sa ligne d'état.
+
+POURQUOI CET OUTIL EXISTE. `en-cours` est la seule source de l'état, et le contrat
+disait « seul le principal écrit ». Ce n'est pas une garantie : l'identité se déduit
+d'une variable d'environnement absente — un « pair » est autodéclaré — et si la
+principale s'arrête, l'état se fige. Surtout, rien ne comparait les commits : la
+revue ne regardait que la DATE, donc deux commits du même jour passaient. Le 29/10,
+A8.0 (15 h 51) a été commité après le dernier état (15 h 34) sans aucune alerte.
+
+La garantie est au commit, pas dans la discipline d'un écrivain :
+  --index  (hook pre-commit) : un commit qui prépare un fait (reports/, roadmap,
+           backlog) sans toucher `en-cours` est REFUSÉ ;
+  --head   : si un fait a été commité après le dernier commit d'`en-cours`, l'état
+           est en retard — la session qui le voit le corrige, sans attendre.
+
+Le journal est du récit dérivé (le hook l'archive) : il n'exige pas de ligne d'état.
+
+Usage :
+  python3 tools/verifie_etat_a_jour.py             # --head
+  python3 tools/verifie_etat_a_jour.py --index     # pour le hook
+  python3 tools/verifie_eta
+… [4895 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && head -40 journal/2026-11-26/mesures.md; echo \"=== portes ===\"; ls tools/ | grep -i \"porte\" | head -15; ls tools/*cible* tools/toutes* 2>/dev/null", "description": "Read journal theme style and gate scripts"}`
+
+  ```
+# 2026-11-26 — Campagnes et mesures
+
+> **Généré** par `tools/journal_auto.py` (sources : git + `journal/sessions/`).
+> Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
+> Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
+
+## Commits du jour (1)
+
+| heure | commit | fait | fichiers |
+|---|---|---|---|
+| 18:48 | `ff2c724cf` | JOURNAL — 27 H DANS DEUX PAS ET LE `dp4a` RETROUVÉ (ERREUR DE MESURE) ; LA RÈGLE DES 30 MIN ET LE PLAFOND À 32 768 ENTRENT DANS LES GARDES | `README.md`, `memoire.md`, `README.md` (+4) |
+
+## Sessions actives ce jour
+
+- `466fc2ad-b8da-4c43-9f38-97f2602b1f72` — Dépôt /home/stephane/Data13TB/stephane (début 2026-11-26 18:07, 0.3 h) → [rapport](../sessions/466fc2ad-b8da-4c43-9f38-97f2602b1f72/rapport.md) · [digest](../sessions/466fc2ad-b8da-4c43-9f38-97f2602b1f72/digest.md)
+- `6ee5cc59-fc7f-48ed-b6d9-96d1d0e5fb6f` — Machine de l'utilisateur, dépôt /home/ (début 2026-11-26 17:47, 0.2 h) → [rapport](../sessions/6ee5cc59-fc7f-48ed-b6d9-96d1d0e5fb6f/rapport.md) · [digest](../sessions/6ee5cc59-fc7f-48ed-b6d9-96d1d0e5fb6f/digest.md)
+- `757b47b5-f578-4090-a0a9-
+… [1937 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture de l'outil de mesure reproductible
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat work/n2ac/mix1024-60k.pt.json; echo; python3 -c \"\nimport sys; sys.path.insert(0,'.')\nfrom tools.drvm import read_drvm\nwith read_drvm('work/n2ac/mix1024-60k.drvm') as d:\n    m=d.manifest\n    print('clés', list(m))\n    print … [366 caractères tronqués]`
+
+  ```
+{
+ "modele": "drave-n0-rope",
+ "parametres": 34301224,
+ "corpus": "data/wiki_mix/propre/train.txt",
+ "octets": 1017487092,
+ "pas": 30000,
+ "seq": 1024,
+ "lot": 8,
+ "lr": 0.0003,
+ "graine": 1,
+ "window": 1024,
+ "positions": "rope",
+ "init": "work/n2ac/mix1024-30k.pt",
+ "perte_finale": 1.0251544713974,
+ "ppl_val": 2.4038261088297856,
+ "jetons_val": 65536,
+ "tetes": true,
+ "drvm": "work/n2ac/mix1024-60k.drvm",
+ "sha256_drvm": "72e740e06d93e7d43ac09b324ff209620b48d9abd19914064e45ca7644068af5",
+ "duree_s": 13331.16178894043
+}
+
+clés ['execution', 'format', 'graph', 'model', 'tensors', 'version']
+model drave-n0 {'kind': 'bytes', 'vocab': 256}
+arch {'d_model': 384, 'early_blocks': [1, 3, 5], 'expert_hidden': 512, 'kind': 'drave-n0', 'kwta': 0.25, 'n_blocks': 6, 'n_experts': 8, 'n_heads': 4, 'thought_steps': 2, 'top_k': 2, 'vocab': 256, 'window': 1024}
+n tenseurs 127
+paramètres bruts (somme des formes) 34301224
+  ```
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/ecart_natif_nipada.py", "content": "#!/usr/bin/env python3\n\"\"\"ecart_natif_nipada.py — l'écart entre le modèle natif Drave et Panini-Nipada, mesuré.\n\nPOURQUOI. Les deux projets emploient le même mot (« sens », « RSN », « atome … [17155 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/ecart_natif_nipada.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"content": "#!/usr/bin/env python3\n\"\"\"ecart_natif_nipada.py — l'écart entre le modèle natif Drave et Panini-Nipada, mesuré.\n\nPOURQUOI. Les deux projets emploient le même mot (« sens », « RSN », « atomes ») pour des\nobjets différents. Ce banc mesure ce qui est commensurable et nomme ce qui ne … [15324 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/ecart_natif_nipada.py</path>
+<type>file</type>
+<content>
+Updated file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du dénominateur apparié en longueur, puis lancement complet
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/ecart_natif_nipada.py", "old_string": "def extrait(texte, n_octets):\n    \"\"\"Un extrait d'un autre texte, apparié au même nombre d'octets (contrôle de longueur).\"\"\"\n    complet = texte.encode(\"utf-8\")\n    if len(complet)  … [1033 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/ecart_natif_nipada.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/ecart_natif_nipada.py", "new_string": "        base = {lec.nom: lec.vecteur(texte) for lec in lecteurs}\n        autres = [t for a, t in textes.items() if a != art]\n        den = {}\n        for lec in lecteurs:\n            varia … [559 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/ecart_natif_nipada.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time timeout 1200 python3 tools/ecart_natif_nipada.py 2>&1 | tail -40", "description": "Run the full gap measurement", "timeoutMs": 1300000}`
+
+  ```
+[still running after 600000ms; moved to background job bash-52]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-52"}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "ps -eo pid,etime,pcpu,cmd | grep -E \"ecart_natif|python3 tools/ecart\" | grep -v grep | head -5; ls -la /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/ecart-natif-nipada.json 2>/dev/null", "description": "Check running job status and output file"}`
+
+  ```
+1491968       10:07  0.0 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time timeout 1200 python3 tools/ecart_natif_nipada.py 2>&1 | tail -40
+1492009       10:07  0.0 timeout 1200 python3 tools/ecart_natif_nipada.py
+1492011       10:07 99.9 python3 tools/ecart_natif_nipada.py
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Optimisation : fenêtre de 192 octets, puis relance
+
+- **job_kill** `{"job_id": "bash-52", "reason": "Trop lent : on borne la fenêtre à 192 octets et on relance."}`
+
+  ```
+requested cancellation of job bash-52
+  ```
+
+- **bash** `{"command": "pkill -f \"tools/ecart_natif_nipada.py\" 2>/dev/null; sleep 1; ps -eo pid,cmd | grep ecart_natif | grep -v grep | head -3; echo ok", "description": "Ensure the slow run is stopped"}`
+
+  ```
+(no output)
+[killed by signal: SIGTERM]
+  ```
+
+- **bash** `{"command": "ps -eo pid,pcpu,cmd | grep \"ecart_natif\" | grep -v grep | head -3; echo \"---\"; ls -la /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/ecart-natif-nipada.json 2>/dev/null || echo \"pas de JSON\"", "description": "Verify no process remains"}`
+
+  ```
+---
+pas de JSON
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/ecart_natif_nipada.py", "new_string": "def texte_de_meme_longueur(autres, n_octets):\n    \"\"\"Un texte d'un AUTRE contenu, de MÊME longueur : concatène les autres articles.\n\n    Le contrôle de longueur est indispensable : sans  … [1678 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/ecart_natif_nipada.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/ecart_natif_nipada.py", "new_string": "def m1_profil(textes, lecteurs, graines, taille_fenetre=192):\n    \"\"\"Profil d'invariance : distance(transformé, original) / distance(autre article).\"\"\"\n    lignes = []\n    for art, br … [1187 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/ecart_natif_nipada.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"def extrait\\|def fenetre\\|def texte_de_meme\\|m1_profil(\\|--fenetre\\|--graines\" tools/ecart_natif_nipada.py", "description": "Check function definitions and CLI options"}`
+
+  ```
+29:  python3 tools/ecart_natif_nipada.py --langues eng,fra --articles 10 --graines 8
+94:def texte_de_meme_longueur(autres, n_octets):
+113:def fenetre(texte, n_octets):
+199:def m1_profil(textes, lecteurs, graines, taille_fenetre=192):
+298:    ap.add_argument("--graines", type=int, default=8)
+320:        profils[langue] = m1_profil(articles[langue], lecteurs, a.graines)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport re, pathlib\np=pathlib.Path('tools/ecart_natif_nipada.py')\ns=p.read_text()\ns=s.replace('    ap.add_argument(\"--graines\", type=int, default=8)',\n            '    ap.add_argument(\"--graines\", type=int, d … [1019 caractères tronqués]`
+
+  ```
+ok
+29:  python3 tools/ecart_natif_nipada.py --langues eng,fra --articles 10 --graines 6 --fenetre 192
+113:def fenetre(texte, n_octets):
+199:def m1_profil(textes, lecteurs, graines, taille_fenetre=192):
+203:        texte = fenetre(brut, taille_fenetre)
+206:        autres = [fenetre(t, taille_fenetre) for a, t in textes.items() if a != art]
+212:            "ordre": [melange_mots(texte, g) for g in range(graines)],
+264:                  "ppl_val": round(d["ppl_val"], 4), "vocab": 256, "fenetre": d["window"]},
+298:    ap.add_argument("--graines", type=int, default=6)
+299:    ap.add_argument("--fenetre", type=int, default=192)
+321:        profils[langue] = m1_profil(articles[langue], lecteurs, a.graines, a.fenetre)
+328:                   "fenetre_octets": a.fenetre},
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 120 python3 -c \"\nimport time,sys\nsys.path.insert(0,'.')\nfrom tools.ecart_natif_nipada import Natif, PaniniV14, fenetre\nn=Natif(__import__('pathlib').Path('work/n2ac/mix1024-60k.drvm'))\nt='Tous les êtres humains naissent … [485 caractères tronqués]`
+
+  ```
+3 passes 17.65 s len 191
+3 sigs 0.001 s
+  ```
+
+### 🤖 Assistant
+
+⏵ Profilage : threads BLAS et charge machine avant de dimensionner
+
+- **bash** `{"command": "nproc; uptime; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for T in 1 8; do echo \"OMP=$T\"; OMP_NUM_THREADS=$T OPENBLAS_NUM_THREADS=$T timeout 120 python3 -c \"\nimport time,sys,pathlib\nsys.path.insert(0,'.')\nfrom tools.ecart_natif_nipada import Natif, fenetre\nn=Natif(path … [419 caractères tronqués]`
+
+  ```
+40
+ 08:34:40  up 4 days 23:33,  2 users,  load average: 10,87, 10,83, 8,99
+OMP=1
+5.88 s/passe
+OMP=8
+5.96 s/passe
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/ecart_natif_nipada.py')\ns=p.read_text()\ns=s.replace(\"import unicodedata\\n\\nimport numpy as np\", \"import unicodedata\\nfrom functools import lru_cache\\n\\nimport numpy as … [969 caractères tronqués]`
+
+  ```
+ok
+40:from functools import lru_cache
+173:    @lru_cache(maxsize=256)
+212:            variantes = [texte_de_meme_longueur(autres[i:] + autres[:i], n) for i in range(min(2, len(autres)))]
+300:    ap.add_argument("--articles", type=int, default=8)
+301:    ap.add_argument("--graines", type=int, default=4)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && PYTHONUNBUFFERED=1 nohup python3 tools/ecart_natif_nipada.py --articles 8 --graines 4 > /tmp/ecart.log 2>&1 &\necho \"pid $!\"; sleep 20; tail -5 /tmp/ecart.log", "description": "Launch the measurement in background", "run_in_backgro … [11 caractères tronqués]`
+
+  ```
+started background job bash-61
+  ```
+
+- **bash** `{"command": "sleep 45; tail -8 /tmp/ecart.log; echo \"---\"; ps -eo pid,etime,pcpu,cmd | grep \"ecart_natif\" | grep -v grep | head -2", "description": "Check measurement progress"}`
+
+  ```
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+---
+1590075       00:46  0.0 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && PYTHONUNBUFFERED=1 nohup python3 tools/ecart_natif_nipada.py --articles 8 --graines 4 > /tmp/ecart.log 2>&1 & echo "pid $!"; sleep 20; tail -5 /tmp/ecart.log
+1590077       00:46  100 python3 tools/ecart_natif_nipada.py --articles 8 --graines 4
+  ```
+
+### 👤 Utilisateur
+
+background job bash-61 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && PYTHONUNBUFFERED=1 nohup python3 tools/ecart_natif_nipada.py --articles 8 --graines 4 > /tmp/ecart.log 2>&1 &
+echo "pid $!"; sleep 20; tail -5 /tmp/ecart.log) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Vérification des chiffres sources pendant que la mesure tourne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"0,335\\|0.335\\|0/4\\|24/24\\|15 fois\\|trigramme\" reports/rapport-natif-exploitable.md reports/rapport-banc-generation.md 2>/dev/null | head -12", "description": "Verify native model generated numbers"}`
+
+  ```
+reports/rapport-natif-exploitable.md:19:| la génération | greedy : **0,87** de mots valides mais un trigramme répété **15×** ; sampling : 0,49–0,74 | [`rapport-banc-generation.md`](rapport-banc-generation.md) |
+reports/rapport-natif-exploitable.md:21:| la syntaxe (notre analyseur) | **GV 6,9** contre 2,3 au hasard, mais **ciment 0,335** contre 0,791 | [`banc-grammaticalite.json`](banc-grammaticalite.json) |
+reports/rapport-natif-exploitable.md:56:Le SFT de N4.6 **mémorisait** (24/24 vus, **0/4 tenus**) : ce n'est pas un alignement, c'est un
+reports/rapport-banc-generation.md:6:> appris le **vocabulaire** (87 % de mots réels), pas la **composition** (un trigramme répété
+reports/rapport-banc-generation.md:7:> **15 fois** en greedy, des pseudo-mots en échantillonnage).
+reports/rapport-banc-generation.md:22:d'un trigramme), l'**écho** (la fraction des mots générés recopiés du prompt), le **débit**.
+reports/rapport-banc-generation.md:36:**ne compose pas** : en greedy, il tombe dans une boucle (un trigramme 15 fois) ; en
+reports/rapport-banc-generation.md:59:| **natif** (greedy) | **6,90** | 2,85 | 0,335 | 0,737 |
+reports/rapport-banc-generation.md:65:quelque chose de la **position des v
+… [329 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"0,426\\|0.426\\|0,167\\|0,100\\|12,7\\|39,6\" reports/rapport-semantique.md | head -10", "description": "Verify semantic protocol numbers"}`
+
+  ```
+6:> à **0,426** contre **0,167** de hasard et la sonde de langue tombe à **0,100** ; mais le chrF de
+7:> traduction reste à **12,7** contre un plancher de **39,6**, et le diagnostic multilingue est
+52:| **250** | **0,426** | **0,172** | **0,100** | **0,878** |
+55:**Lecture** : le rappel parallèle passe de **0,167** (hasard, 1/6) à **0,426** ; le contrôle mélangé reste
+56:à **0,172** ; la sonde de langue tombe à **0,100** (hasard 1/10). Le `z` est donc **discriminant** et
+68:| 50 | 12,39 | 12,2 | 5,6 | 39,6 |
+69:| 100 | 7,45 | 12,2 | 7,8 | 39,6 |
+70:| 150 | 3,03 | 12,5 | 7,5 | 39,6 |
+71:| 200 | 1,56 | **12,7** | **5,3** | **39,6** |
+78:La perte **s'effondre** (12,4 → 1,6) mais le chrF **ne bouge pas** (12,7) et reste **très en dessous du
+  ```
+
+- **bash** `{"command": "tail -3 /tmp/ecart.log; ps -eo pid,etime,pcpu,cmd | grep \"ecart_natif\" | grep -v grep | head -2", "description": "Check measurement progress and runtime"}`
+
+  ```
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+1590075       01:02  0.0 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && PYTHONUNBUFFERED=1 nohup python3 tools/ecart_natif_nipada.py --articles 8 --graines 4 > /tmp/ecart.log 2>&1 & echo "pid $!"; sleep 20; tail -5 /tmp/ecart.log
+1590077       01:02  100 python3 tools/ecart_natif_nipada.py --articles 8 --graines 4
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls tools/ | grep -iE \"cible|passe|toutes|registre\" | head; echo \"---\"; head -40 tools/toutes-les-portes.sh", "description": "Find targeted gate runner"}`
+
+  ```
+covariance_cible.py
+porte-registre.sh
+registre_parle.py
+sonde-passe-k3.sh
+toutes-les-portes.sh
+---
+#!/bin/bash
+# toutes-les-portes.sh — LA PASSE COMPLÈTE, et l'instrument qui manquait.
+#
+# POURQUOI CETTE PORTE EXISTE. Le 12 octobre, `tools/porte-gain.sh` §9 exigeait un REFUS
+# (`--attn-window` en réparti) que le v7 avait **délibérément retiré** en faisant voyager les
+# trois réglages dans la trame (`main.rs:4432`). La porte ne pouvait donc plus passer — et
+# personne ne l'a vu, parce que les portes étaient lancées **une par une**, à la main, quand
+# on touchait la fonctionnalité du jour. Une porte qu'on croit verte et qui n'a pas tourné est
+# exactement le défaut que ce dépôt traque (un drapeau inerte, une mesure qui ne mesure rien) :
+# ici, appliqué aux instruments eux-mêmes.
+#
+# Ce que fait ce script, et ce qu'aucun autre ne faisait :
+#   1. il lance **TOUTES** les `tools/porte-*.sh`, séquentiellement ;
+#   2. il ne s'arrête PAS à la première rouge — il veut le tableau, pas la première tuile ;
+#   3. il borne chaque porte dans le temps (`DELAI`, 1800 s par défaut) : une porte qui pend
+#      est une porte ROUGE, pas une porte qu'on attend ;
+#   4. il garde le journal de chacune (
+… [985 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sleep 120; tail -3 /tmp/ecart.log; ps -eo pid,etime,pcpu,cmd | grep \"ecart_natif\" | grep -v grep | head -1", "description": "Wait and check progress"}`
+
+  ```
+[still running after 60000ms; moved to background job bash-67]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-67"}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "tail -3 /tmp/ecart.log; ps -eo pid,etime,pcpu,cmd | grep \"ecart_natif\" | grep -v grep | head -2", "description": "Check measurement progress again"}`
+
+  ```
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+1590075       02:12  0.0 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && PYTHONUNBUFFERED=1 nohup python3 tools/ecart_natif_nipada.py --articles 8 --graines 4 > /tmp/ecart.log 2>&1 & echo "pid $!"; sleep 20; tail -5 /tmp/ecart.log
+1590077       02:12  100 python3 tools/ecart_natif_nipada.py --articles 8 --graines 4
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/genealogie-des-langues.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/genealogie-des-langues.md</path>
+<type>file</type>
+<content>
+1: # La généalogie des langues, des dialectes et des styles
+2: 
+3: > **Ce que cette page est.** La **théorie** de la structure généalogique qui doit organiser l'**étage
+4: > entrée-sortie** (nom historique : « couche commune ») de Drave, et ce que les projets complémentaires
+5: > **Panini** et **Nipada** ont établi sur elle. Les **mesures** sont dans
+6: > [`reports/07-mesures-couche-commune.md`](../../reports/07-mesures-couche-commune.md), dans
+7: > [`reports/rapport-corpus-commun.md`](../../reports/rapport-corpus-commun.md),
+8: > [`reports/rapport-retrieval-epoque.md`](../../reports/rapport-retrieval-epoque.md) et, pour la
+9: > confrontation des deux faces, dans
+10: > [`reports/rapport-genealogie-deux-faces.md`](../../reports/rapport-genealogie-deux-faces.md).
+11: > *À relire et à mettre à jour à chaque cycle : Panini et Nipada sont des sources vivantes.*
+12: 
+13: ## 1. Pourquoi une généalogie
+14: 
+15: Une couche entrée-sortie ne peut pas être « riche en langues » au sens d'une **liste**. Les langues forment
+16: une **structure** : des familles, des branc
+… [12229 caractères tronqués]
+  ```
+
+- **bash** `{"command": "tail -3 /tmp/ecart.log; ps -eo pid,etime,pcpu,cmd | grep \"ecart_natif\" | grep -v grep | head -1", "description": "Check measurement progress"}`
+
+  ```
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+1590075       02:20  0.0 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && PYTHONUNBUFFERED=1 nohup python3 tools/ecart_natif_nipada.py --articles 8 --graines 4 > /tmp/ecart.log 2>&1 & echo "pid $!"; sleep 20; tail -5 /tmp/ecart.log
+  ```
+
+- **bash** `{"command": "cat /tmp/ecart.log; echo \"=== JSON ===\"; ls -la /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/ecart-natif-nipada.json 2>/dev/null || echo absent; echo \"=== python procs ===\"; ps -eo pid,etime,pcpu,cmd | grep \"python3 tools\" | grep -v grep | head -5", "description": "Insp … [32 caractères tronqués]`
+
+  ```
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+=== JSON ===
+absent
+=== python procs ===
+1590075       02:34  0.0 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && PYTHONUNBUFFERED=1 nohup python3 tools/ecart_natif_nipada.py --articles 8 --graines 4 > /tmp/ecart.log 2>&1 & echo "pid $!"; sleep 20; tail -5 /tmp/ecart.log
+1590077       02:34  100 python3 tools/ecart_natif_nipada.py --articles 8 --graines 4
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Panini-Research && python3 -c \"\nimport json\nd=json.load(open('data/udhr_decomposed_v14.json'))\nr=d['results']\nfor k,v in sorted(r.items(), key=lambda x:-x[1]['coverage']):\n    print(k, v['name'], round(v['coverage'],3), v['tokens'], v['fo … [163 caractères tronqués]`
+
+  ```
+eng English 0.7 30 21
+cat Catalan 0.533 30 16
+dan Danish 0.393 28 11
+nld Dutch 0.3 30 9
+fra French 0.294 34 10
+pol Polish 0.25 28 7
+swe Swedish 0.214 28 6
+ita Italian 0.125 32 4
+ind Indonesian 0.115 26 3
+spa Spanish 0.107 28 3
+bul Bulgarian 0.034 29 1
+n langues 11 moyenne 0.279
+  ```
+
+- **bash** `{"command": "sleep 240; tail -4 /tmp/ecart.log; ps -eo pid,etime,pcpu,cmd | grep \"ecart_natif\" | grep -v grep | tail -1", "description": "Wait four minutes and check progress", "timeoutMs": 300000}`
+
+  ```
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+1590077       06:48 99.9 python3 tools/ecart_natif_nipada.py --articles 8 --graines 4
+  ```
+
+### 👤 Utilisateur
+
+background job bash-67 (bash: sleep 120; tail -3 /tmp/ecart.log; ps -eo pid,etime,pcpu,cmd | grep "ecart_natif" | grep -v grep | head -1) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "sleep 200; tail -4 /tmp/ecart.log; ls -la /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/ecart-natif-nipada.json 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep \"ecart_natif\" | grep -v grep | tail -1", "description": "Wait and check completion", "timeoutMs": 260000}`
+
+  ```
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+1590077       10:23 99.9 python3 tools/ecart_natif_nipada.py --articles 8 --graines 4
+  ```
+
+- **bash** `{"command": "sleep 280; tail -6 /tmp/ecart.log; ls -la /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/ecart-natif-nipada.json 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep \"ecart_natif\" | grep -v grep | tail -1", "description": "Wait five minutes for completion", "timeoutMs": 330000}`
+
+  ```
+profils[langue] = m1_profil(articles[langue], lecteurs, a.graines, a.fenetre)
+                      ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/ecart_natif_nipada.py", line 238, in m1_profil
+    vals = [l["ratios"][lec.nom][t] for l in lignes if not math.isnan(l["ratios"][lec.nom][t])]
+                                                                      ~~~~~~~~~~~~~~~~~~~~^^^
+KeyError: 'diacritiques'
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du bug d'agrégation, écriture partielle et relance bornée
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/ecart_natif_nipada.py')\ns=p.read_text()\n# 1) agrégation robuste aux transformations absentes d'un texte\ns=s.replace('            vals = [l[\"ratios\"][lec.nom][t] for l in li … [1229 caractères tronqués]`
+
+  ```
+ok
+206:        print(f"[m1] article {art}", file=sys.stderr, flush=True)
+240:                    if l["ratios"][lec.nom].get(t) is not None
+328:        partiel = pathlib.Path(a.json + ".partiel")
+329:        partiel.write_text(json.dumps({"m1_invariance": profils}, ensure_ascii=False), encoding="utf-8")
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && PYTHONUNBUFFERED=1 nohup python3 tools/ecart_natif_nipada.py --articles 5 --graines 3 > /tmp/ecart2.log 2>&1 & echo \"pid $!\"; sleep 25; tail -6 /tmp/ecart2.log", "description": "Relaunch bounded measurement", "run_in_background": t … [4 caractères tronqués]`
+
+  ```
+started background job bash-76
+  ```
+
+- **bash** `{"command": "sleep 40; tail -8 /tmp/ecart2.log", "description": "Check relaunch progress"}`
+
+  ```
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+[m1] article 1
+  ```
+
+### 👤 Utilisateur
+
+background job bash-76 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && PYTHONUNBUFFERED=1 nohup python3 tools/ecart_natif_nipada.py --articles 5 --graines 3 > /tmp/ecart2.log 2>&1 & echo "pid $!"; sleep 25; tail -6 /tmp/ecart2.log) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && head -40 reports/README.md; echo \"=== revue ===\"; grep -n \"def \\|reports\" tools/revue_documentation.py | head -25", "description": "Check report index conventions"}`
+
+  ```
+# Les rapports — données intermédiaires et références
+
+> **Ce dossier porte les résultats et les données**, jamais la documentation de référence
+> (elle est dans [`docs/`](../docs/)). Les fiches sont citées depuis le tableau de bord
+> [`docs/pilotage/en-cours.md`](../docs/pilotage/en-cours.md).
+
+> **Navigation** : [la carte des sujets](../docs/theorie/carte.md) · [l'état du moment](../docs/pilotage/en-cours.md) ·
+> [l'inventaire des docs](../docs/README.md) · [le journal](../journal/README.md).
+>
+> **Contexte** : la fiche [`07-mesures-couche-commune.md`](07-mesures-couche-commune.md) est un **hub** de
+> **168 mesures** en **10 parties** (`07/p1.md` … `07/p10.md`), pas un fichier de 150 Ko. La lire **par
+> partie**, jamais en entier ; l'index exhaustif des fiches est [`INDEX.md`](INDEX.md).
+
+## Les fiches courantes
+
+| fichier | ce qu'il porte |
+|---|---|
+| [`rapport-gpu-tandem.md`](rapport-gpu-tandem.md) | **N** — les 2 GPU vs CPU |
+| [`rapport-native-reproductibilite.md`](rapport-native-reproductibilite.md) | **N4** — le 2,40 invérifiable |
+| [`rapport-natif-numpy.md`](rapport-natif-numpy.md) | **N4** — l'inférence numpy |
+| [`rapport-bilan-natif.md`](rapport-bilan-natif.md) | **Bi
+… [3872 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -c \"\\[m1\\]\" /tmp/ecart2.log; tail -4 /tmp/ecart2.log; ps -eo pid,etime,pcpu,cmd | grep \"ecart_natif\" | grep -v grep | tail -1", "description": "Count completed articles"}`
+
+  ```
+2
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+[m1] article 1
+[m1] article 2
+1617502       00:48  100 python3 tools/ecart_natif_nipada.py --articles 5 --graines 3
+  ```
+
+- **bash** `{"command": "sleep 180; grep -c \"\\[m1\\]\" /tmp/ecart2.log; tail -3 /tmp/ecart2.log; ls -la /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/ecart-natif-nipada.json.partiel 2>/dev/null", "description": "Wait and check progress", "timeoutMs": 200000}`
+
+  ```
+6
+[m1] article 4
+[m1] article 5
+[m1] article 1
+-rw-r--r--. 1 stephane stephane 5654 27 nov 08:53 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/ecart-natif-nipada.json.partiel
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json\nd=json.load(open('reports/ecart-natif-nipada.json.partiel'))['m1_invariance']['eng']\nfor nom,ag in d['agregat'].items():\n    print(nom, {k:(round(v['moyenne'],3) if v['n'] else None, v['n']) for k,v in a … [268 caractères tronqués]`
+
+  ```
+v14 {'casse': (0.0, 5), 'non_sens': (0.714, 5), 'ordre': (0.0, 5), 'ponctuation': (0.0, 5)}
+z_moyenne {'casse': (0.213, 5), 'non_sens': (0.856, 5), 'ordre': (1.048, 5), 'ponctuation': (0.124, 5)}
+derniere {'casse': (0.041, 5), 'non_sens': (1.155, 5), 'ordre': (0.97, 5), 'ponctuation': (0.914, 5)}
+denominateur nul 0
+exemple art1 den {'v14': 0.6127, 'z_moyenne': 0.0212, 'derniere': 0.3521}
+exemple art1 ratios {'v14': {'ordre': 0.0, 'ponctuation': 0.0, 'casse': 0.0, 'non_sens': 0.8161240310077519}, 'z_moyenne': {'ordre': 0.5440476308764071, 'ponctuation': 0.08557662506984674, 'casse': 0.17211225189021223, 'non_sens': 0.7429422589663975}, 'derniere': {'ordre': 1.075393419796501, 'ponctuation': 0.997864773800117, 'casse': 0.09796064984064046, 'non_sens': 1.4786726320027024}}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json\nd=json.load(open('reports/ecart-natif-nipada.json.partiel'))['m1_invariance']['eng']\nfor l in d['textes']:\n    print('art',l['article'],'octets',l['octets'],'den',{k:round(v,4) for k,v in l['denominateur … [160 caractères tronqués]`
+
+  ```
+art 1 octets 170 den {'v14': 0.6127, 'z_moyenne': 0.0212, 'derniere': 0.3521}
+   dist {'ordre': {'v14': 0.0, 'z_moyenne': 0.0115, 'derniere': 0.3786}, 'ponctuation': {'v14': 0.0, 'z_moyenne': 0.0018, 'derniere': 0.3513}, 'casse': {'v14': 0.0, 'z_moyenne': 0.0036, 'derniere': 0.0345}, 'non_sens': {'v14': 0.5, 'z_moyenne': 0.0157, 'derniere': 0.5206}}
+art 2 octets 190 den {'v14': 0.7917, 'z_moyenne': 0.0153, 'derniere': 0.607}
+   dist {'ordre': {'v14': 0.0, 'z_moyenne': 0.0402, 'derniere': 0.5946}, 'ponctuation': {'v14': 0.0, 'z_moyenne': 0.0028, 'derniere': 0.4988}, 'casse': {'v14': 0.0, 'z_moyenne': 0.0052, 'derniere': 0.013}, 'non_sens': {'v14': 0.5, 'z_moyenne': 0.0238, 'derniere': 0.6196}}
+art 3 octets 67 den {'v14': 0.8365, 'z_moyenne': 0.0232, 'derniere': 0.3638}
+   dist {'ordre': {'v14': 0.0, 'z_moyenne': 0.0347, 'derniere': 0.3952}, 'ponctuation': {'v14': 0.0, 'z_moyenne': 0.0049, 'derniere': 0.3635}, 'casse': {'v14': 0.0, 'z_moyenne': 0.0101, 'derniere': 0.0105}, 'non_sens': {'v14': 0.5, 'z_moyenne': 0.029, 'derniere': 0.4406}}
+art 4 octets 113 den {'v14': 0.5687, 'z_moyenne': 0.0305, 'derniere': 0.431}
+   dist {'ordre': {'v14': 0.0, 'z_moyenne': 0.0097, 'derniere': 0.3935}
+… [552 caractères tronqués]
+  ```
+
+- **bash** `{"command": "sleep 90; tail -12 /tmp/ecart2.log; ls -la /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/ecart-natif-nipada.json 2>/dev/null", "description": "Check completion of the run", "timeoutMs": 120000}`
+
+  ```
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+[m1] article 1
+[m1] article 2
+[m1] article 3
+[m1] article 4
+[m1] article 5
+[m1] article 1
+[m1] article 2
+[m1] article 3
+[m1] article 4
+[m1] article 5
+[exit code: 2]
+  ```
+
+- **bash** `{"command": "cat /tmp/ecart2.log | tail -30; echo \"=== partiel ===\"; ls -la /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/ecart-natif-nipada.json.partiel", "description": "Read full log for the error"}`
+
+  ```
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+[m1] article 1
+[m1] article 2
+[m1] article 3
+[m1] article 4
+[m1] article 5
+[m1] article 1
+[m1] article 2
+[m1] article 3
+[m1] article 4
+[m1] article 5
+=== partiel ===
+-rw-r--r--. 1 stephane stephane 5654 27 nov 08:53 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/ecart-natif-nipada.json.partiel
+  ```
+
+- **bash** `{"command": "ps -eo pid,etime,pcpu,cmd | grep \"python3 tools/ecart\" | grep -v grep | head -3; echo \"---\"; date; ls -la /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/*.partiel 2>/dev/null; dmesg 2>/dev/null | tail -3", "description": "Check whether the process survived or was killed"}`
+
+  ```
+1617500       06:07  0.0 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && PYTHONUNBUFFERED=1 nohup python3 tools/ecart_natif_nipada.py --articles 5 --graines 3 > /tmp/ecart2.log 2>&1 & echo "pid $!"; sleep 25; tail -6 /tmp/ecart2.log
+1617502       06:07  100 python3 tools/ecart_natif_nipada.py --articles 5 --graines 3
+---
+ven 27 nov 2026 08:56:50 EST
+-rw-r--r--. 1 stephane stephane 5654 27 nov 08:53 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/ecart-natif-nipada.json.partiel
+  ```
+
+- **bash** `{"command": "sleep 150; tail -6 /tmp/ecart2.log; ls -la /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/ecart-natif-nipada.json* 2>/dev/null; ps -eo pid,etime,pcpu,cmd | grep \"python3 tools/ecart\" | grep -v grep | tail -1", "description": "Wait for the DTP phase", "timeoutMs": 180000}`
+
+  ```
+| 2 | 77 | 0.1169 | 0.1169 | oui | 0.584 |
+| 3 | 12 | 0.2500 | 0.2500 | oui | 0.250 |
+| 4 | 20 | 0.2000 | 0.2000 | oui | 0.400 |
+| 5 | 16 | 0.3125 | 0.3125 | oui | 0.375 |
+
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/ecart-natif-nipada.json
+-rw-r--r--. 1 stephane stephane 19702 27 nov 08:57 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/ecart-natif-nipada.json
+-rw-r--r--. 1 stephane stephane 12096 27 nov 08:57 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/ecart-natif-nipada.json.partiel
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture des résultats complets et vérification des contrôles
+
+- **bash** `{"command": "cat /tmp/ecart2.log | sed -n '10,40p'; echo \"=== JSON résumé ===\"; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json\nd=json.load(open('reports/ecart-natif-nipada.json'))\nfor l in ('eng','fra'):\n    print(l, {n:{t:(round(v['moyenne'],3), round(v['ecart … [246 caractères tronqués]`
+
+  ```
+[m1] article 4
+[m1] article 5
+## Profil d'invariance (ratio = distance au transformé / distance à un autre texte)
+
+| lecture | langue | ordre | ponctuation | casse | diacritiques | non-sens |
+|---|---|---:|---:|---:|---:|---:|
+| `v14` | eng | 0.000 | 0.000 | 0.000 | — | 0.714 |
+| `z_moyenne` | eng | 1.048 | 0.124 | 0.213 | — | 0.856 |
+| `derniere` | eng | 0.970 | 0.914 | 0.041 | — | 1.155 |
+| `v14` | fra | 0.000 | 0.000 | 0.000 | 0.000 | 0.500 |
+| `z_moyenne` | fra | 0.941 | 0.115 | 0.187 | 0.357 | 0.946 |
+| `derniere` | fra | 0.871 | 1.032 | 0.041 | 0.517 | 1.119 |
+
+## Restitution DTP
+
+| article | tokens | WER | WER mélangé | identique | couverture |
+|---:|---:|---:|---:|:---:|---:|
+| 1 | 30 | 0.0333 | 0.0333 | oui | 0.567 |
+| 2 | 77 | 0.1169 | 0.1169 | oui | 0.584 |
+| 3 | 12 | 0.2500 | 0.2500 | oui | 0.250 |
+| 4 | 20 | 0.2000 | 0.2000 | oui | 0.400 |
+| 5 | 16 | 0.3125 | 0.3125 | oui | 0.375 |
+
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/ecart-natif-nipada.json
+=== JSON résumé ===
+eng {'v14': {'casse': (0.0, 0.0, 5), 'non_sens': (0.714, 0.112, 5), 'ordre': (0.0, 0.0, 5), 'ponctuation': (0.0, 0.0, 5)}, 'z_moyenne': {'casse': (0.213, 0.15, 5), 'non_sens': (0.856, 
+… [1217 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json\nd=json.load(open('reports/ecart-natif-nipada.json'))\nfor l in ('eng','fra'):\n    m=d['m1_invariance'][l]\n    print(l,'denominateur nul:',m['n_denominateur_nul'],'/',len(m['textes']))\n    for t in m['te … [272 caractères tronqués]`
+
+  ```
+eng denominateur nul: 0 / 5
+  art 1 octets 170 den {'v14': 0.6127, 'z_moyenne': 0.0212, 'derniere': 0.3521} ratio_ordre {'v14': 0.0, 'z_moyenne': 0.544, 'derniere': 1.075}
+  art 2 octets 190 den {'v14': 0.7917, 'z_moyenne': 0.0153, 'derniere': 0.607} ratio_ordre {'v14': 0.0, 'z_moyenne': 2.621, 'derniere': 0.98}
+  art 3 octets 67 den {'v14': 0.8365, 'z_moyenne': 0.0232, 'derniere': 0.3638} ratio_ordre {'v14': 0.0, 'z_moyenne': 1.493, 'derniere': 1.086}
+  art 4 octets 113 den {'v14': 0.5687, 'z_moyenne': 0.0305, 'derniere': 0.431} ratio_ordre {'v14': 0.0, 'z_moyenne': 0.319, 'derniere': 0.913}
+  art 5 octets 95 den {'v14': 0.7774, 'z_moyenne': 0.0384, 'derniere': 0.3655} ratio_ordre {'v14': 0.0, 'z_moyenne': 0.263, 'derniere': 0.795}
+fra denominateur nul: 3 / 5
+  art 1 octets 191 den {'v14': 0.25, 'z_moyenne': 0.0154, 'derniere': 0.4157} ratio_ordre {'v14': 0.0, 'z_moyenne': 0.932, 'derniere': 0.996}
+  art 2 octets 190 den {'v14': 0.5, 'z_moyenne': 0.0194, 'derniere': 0.6685} ratio_ordre {'v14': 0.0, 'z_moyenne': 1.051, 'derniere': 0.36}
+  art 3 octets 81 den {'v14': 0.0, 'z_moyenne': 0.0303, 'derniere': 0.353} ratio_ordre {'v14': nan, 'z_moyenne': 1.042, 'derniere': 1.19}
+  art 4 o
+… [271 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche de résultat
+
+- **write** `{"content": "# L'écart entre le modèle natif Drave et Panini-Nipada — mesuré\n\n> **Ligne de roadmap** : **N2** (le natif) / **R0.7** (le bloc langue) · **Date** : 2026-11-27\n> **Verdict** : ✅ **l'écart est mesuré, et ce n'est pas un classement.** Les deux bords n'ont pas le\n> même objet sous le m … [17801 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-ecart-natif-nipada.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Corrections de précision dans la fiche
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/rapport-ecart-natif-nipada.md')\ns=p.read_text()\ns=s.replace(\"| **le langage** | lexique anglais (WordNet / 7 542 mots) | octets, entraîné sur la Wikipédia **française** |\" … [1132 caractères tronqués]`
+
+  ```
+ok
+39:| **le langage** | lexique anglais (WordNet pour les signatures publiées ; **7 542** mots dans le graphe DTP) | octets, entraîné sur la Wikipédia **française** | **non** : les deux instruments ne sont jamais à force égale |
+68:articles concaténés puis coupés à la taille de `x`). Un ratio **0** dit « invariance » ; un ratio **1**
+125:contradiction, c'est la **couverture** — leur banc de 48 textes est **curaté** pour rendre l'identité,
+184:4. **L'observatoire commun manque toujours.** La signature V14 mesurée est anglaise (WordNet pour les
+  ```
+
+### 🤖 Assistant
+
+⏵ Ajout de la théorie (sans chiffres) dans les deux documents de théorie
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/genealogie-des-langues.md", "old_string": "7. **Des poids d'arêtes Glottolog** : la distance de chemin traite toutes les arêtes comme égales.\n\n*La théorie est là ; les mesures sont dans `reports/`. Ce qui manque n'est pas  … [2885 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/genealogie-des-langues.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/modele-natif.md", "new_string": "Les trois leçons sont écrites dans [`roadmap.md`](../pilotage/roadmap.md) § N, avec leurs fiches. Elles ne\ncondamnent pas le natif : elles disent **où** il faut changer de schéma, ce qui est … [997 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/modele-natif.md has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Revue de documentation avant de toucher à l'état
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 300 python3 tools/revue_documentation.py 2>&1 | tail -30", "description": "Run documentation review", "timeoutMs": 320000}`
+
+  ```
+revue de documentation · 862 fiche(s) · 1293 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ❌ 2 anomalie(s) :
+     · compteurs : en-cours.md dit 861 fichiers, le disque en a 862
+     · compteurs : en-cours.md dit 1244 JSON, le disque en a 1293
+  ```
+
+- **bash** `{"command": "date \"+%Y-%m-%d %H h %M %Z\"", "description": "Get current local time"}`
+
+  ```
+2026-11-27 09 h 01 EST
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md')\ns=p.read_text()\ns=s.replace(\"**Mis à jour : 2026-11-26, 19 h 12 HNE (passe ciblée 9/9 ; passe complète arrêtée à 33/94, à rejouer)**\",\n            \"* … [1468 caractères tronqués]`
+
+  ```
+ok
+52:- **R0.7 / W2–W3 — le tagger** : 402 **0,9198 → 0,9643**, H50 **0,6842 → 0,8607** ; défaut hors ligne **0 socket** ; **lot 612** : POS **0,9572** contre **0,8625** (**+9,47**), **0 refus**, **0,01869 $** — [W2](../../reports/rapport-tagger-h50.md), [lot](../../reports/rapport-tagger-612.md).
+58:- **N — nuit du 26-27/11** : palier 1 poursuivi depuis p111/p211 (**80 k pas**, deux GPU, tranches `q1`/`q2`) ; wikitext2 + **porte propre** à chaque tranche ; log `work/nuit-26-11/`, script `tools/nuit-26-11.sh` ; **à lire au matin**.
+59:- **Natif × Nipada — l'écart (27/11)** : identité contre ouverture ; la signature V14 est **exactement** aveugle à l'ordre (**0,000**), `z` **réagit** (**0,94–1,05**) sans séparer le non-sens d'un texte (**0,86–0,95**) ; la DTP est un **codec de positions** (WER **identique** sur un texte mélangé, **5/5** ; **0,183** sur la DUDH) ; **4 548** paramètres par mot de lexique contre **0** — [fiche](../../reports/rapport-ecart-natif-nipada.md), [JSON](../../reports/ecart-natif-nipada.json).
+70:| fichiers / JSON de résultats | **862** / **1293** | `reports/*.md` / `reports/*.json` |
+110:- **Natif × Nipada** : quelle lecture est **exacte** ET **ordonnée** ? →
+… [168 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls tools/porte-*.sh | grep -E \"document|budget|etat|sessions|tableaux|registre|produit|ressources|memoire\" | head -15; echo \"=== index ===\"; head -20 tools/index_reports.py; echo; head -15 reports/INDEX.md", "description": "List  … [31 caractères tronqués]`
+
+  ```
+tools/porte-bloc-tableaux.sh
+tools/porte-budget.sh
+tools/porte-document.sh
+tools/porte-etat.sh
+tools/porte-memoire.sh
+tools/porte-produit.sh
+tools/porte-registre.sh
+tools/porte-ressources.sh
+tools/porte-sessions.sh
+tools/porte-tableaux.sh
+=== index ===
+#!/usr/bin/env python3
+"""index_reports.py — génère reports/INDEX.md à partir des en-têtes de fiches.
+
+L'index est **exhaustif** et **déterministe** : une ligne par fiche, triée par nom,
+avec son titre (premier `# `). Les fichiers d'infrastructure (`README.md`, `INDEX.md`
+et `historique-*`) sont exclus du tableau ; les compteurs de `docs/pilotage/en-cours.md`
+comptent, eux, tous les `.md` de `reports/`.
+
+Usage :
+    python3 tools/index_reports.py              # réécrit reports/INDEX.md
+    python3 tools/index_reports.py --verifier   # ne réécrit rien, sort 1 si périmé
+    python3 tools/index_reports.py --aide       # affiche l'aide (ne touche à rien)
+"""
+from __future__ import annotations
+
+import argparse
+import pathlib
+
+RACINE = pathlib.Path(__file__).resolve().parent.parent
+
+
+# Index des fiches de reports/
+
+> **Généré** par `tools/index_reports.py` — **858 fiches**. Les fichiers
+> d'infrastructure (`README.md`, `INDEX.md`, `histori
+… [974 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md')\ns=p.read_text()\nligne=\"| [`rapport-cic-v2.md`](rapport-cic-v2.md) | **Panini** — le CIC v2 : 42/42, les types clos, le sha256 sans hashlib |\"\nif 'rapport-ecar … [519 caractères tronqués]`
+
+  ```
+ok
+  859 fiches → reports/INDEX.md
+217:| [rapport-ecart-natif-nipada.md](rapport-ecart-natif-nipada.md) | L'écart entre le modèle natif Drave et Panini-Nipada — mesuré |
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/ecart_natif_nipada.py')\ns=p.read_text()\ns=s.replace('        partiel = pathlib.Path(a.json + \".partiel\")\\n        partiel.write_text(json.dumps({\"m1_invariance\": profils} … [540 caractères tronqués]`
+
+  ```
+ok
+ M docs/pilotage/en-cours.md
+ M docs/theorie/genealogie-des-langues.md
+ M docs/theorie/modele-natif.md
+ M journal/README.md
+ M journal/sessions/757b47b5-f578-4090-a0a9-84794bf7e342/digest.md
+ M journal/sessions/757b47b5-f578-4090-a0a9-84794bf7e342/rapport.md
+ M journal/sessions/MANIFEST.md
+ M reports/INDEX.md
+ M reports/README.md
+?? journal/sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/
+?? reports/ecart-natif-nipada.json
+?? reports/rapport-ecart-natif-nipada.md
+?? tools/ecart_natif_nipada.py
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe ciblée des portes (10 portes) en arrière-plan
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && DELAI=600 JOURNAUX=work/portes-1127-09h05 PORTES=\"document budget etat sessions tableaux registre produit ressources memoire bloc-tableaux\" nohup bash tools/toutes-les-portes.sh > /tmp/portes.log 2>&1 & echo \"pid $!\"", "descripti … [67 caractères tronqués]`
+
+  ```
+started background job bash-96
+  ```
+
+- **bash** `{"command": "sleep 45; cat /tmp/portes.log | tail -15", "description": "Check gate pass progress"}`
+
+  ```
+=== PASSE COMPLÈTE DES PORTES (10 portes, borne 600 s) ===
+    journaux : work/portes-1127-09h05
+  porte-bloc-tableaux    ✅                           2 s  ✅ porte bloc tableaux verte
+  ```
+
+### 👤 Utilisateur
+
+background job bash-96 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && DELAI=600 JOURNAUX=work/portes-1127-09h05 PORTES="document budget etat sessions tableaux registre produit ressources memoire bloc-tableaux" nohup bash tools/toutes-les-portes.sh > /tmp/portes.log 2>&1 & echo "pid $!") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "sleep 60; tail -14 /tmp/portes.log; ps -eo pid,etime,cmd | grep \"toutes-les-portes\" | grep -v grep | head -2", "description": "Check gates progress"}`
+
+  ```
+[still running after 60000ms; moved to background job bash-98]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **bash** `{"command": "tail -14 /tmp/portes.log; echo \"---\"; ps -eo pid,etime,cmd | grep \"porte-\" | grep -v grep | head -3", "description": "Check gates output and running gate"}`
+
+  ```
+=== PASSE COMPLÈTE DES PORTES (10 portes, borne 600 s) ===
+    journaux : work/portes-1127-09h05
+  porte-bloc-tableaux    ✅                           2 s  ✅ porte bloc tableaux verte
+  porte-budget           ✅                          53 s    ✅ paires depassees : nommees (total, budget, pas, plafond), code 9, AUCUNE perplexite
+  porte-document         ✅                           5 s  ✅ porte document verte
+  porte-etat             ❌ code 1                    0 s  ❌ porte état ROUGE : forme
+  porte-memoire          ✅                          10 s  PORTE TENUE : la mémoire retient les K derniers signaux HORS du réseau, exactement, sans
+---
+1692529       05:24 timeout 1800 bash tools/porte-indice.sh
+1692530       05:24 bash tools/porte-indice.sh
+1692645       05:15 bash -c sleep 480; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && J=$(ls -dt work/portes-1127-* | head -1); N=$(wc -l < "$J/registre.txt"); echo "[$(date +%H:%M:%S)] $N/94"; tail -2 "$J/registre.txt"; echo "rouges : $(awk '$1 ~ /^porte-/ && $2 != 0' "$J/registre.txt" | wc -l)"
+  ```
+
+### 👤 Utilisateur
+
+background job bash-98 (bash: sleep 60; tail -14 /tmp/portes.log; ps -eo pid,etime,cmd | grep "toutes-les-portes" | grep -v grep | head -2) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Lecture de l'échec de la porte état
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls work/portes-1127-09h05/ | head; echo \"=== porte-etat ===\"; cat work/portes-1127-09h05/porte-etat.txt 2>/dev/null | tail -30; echo \"=== script ===\"; sed -n '1,60p' tools/porte-etat.sh", "description": "Read state gate failure d … [8 caractères tronqués]`
+
+  ```
+porte-bloc-tableaux.log
+porte-budget.log
+porte-document.log
+porte-etat.log
+porte-memoire.log
+porte-produit.log
+registre.txt
+=== porte-etat ===
+=== script ===
+#!/bin/bash
+# porte-etat.sh — l'état est COURT, STRUCTURÉ, et À JOUR (le fait et sa ligne).
+#
+# POURQUOI CETTE PORTE EXISTE. `verifie_en_cours.py` vérifie la forme ; il ne peut pas
+# savoir qu'un fait a été commité sans sa ligne. Le 29/10, A8.0 (15 h 51) est passé
+# après le dernier état (15 h 34) : la revue comparait des DATES, donc deux commits du
+# même jour passaient. Cette porte compare des COMMITS, et vérifie son propre contrôle
+# négatif dans un dépôt temporaire (fait seul → refus ; état ensuite → passe).
+#
+# Ce qu'elle verrouille :
+#   1. la forme et le budget de l'état (délégué à verifie_en_cours.py) ;
+#   2. aucun fait commité après le dernier commit d'`en-cours` ;
+#   3. le contrôle négatif des deux modes (--head, --index) reste valide.
+set -u
+cd "$(dirname "$0")/.."
+echo "=== PORTE ÉTAT — LE FAIT ET SA LIGNE ==="
+python3 tools/verifie_en_cours.py || { echo "❌ porte état ROUGE : forme"; exit 1; }
+python3 tools/verifie_etat_a_jour.py --head || { echo "❌ porte état ROUGE : fraîcheur"; exit 1; }
+python3 tools/verifie_e
+… [154 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/verifie_en_cours.py 2>&1 | tail -20", "description": "Run state form checker"}`
+
+  ```
+en-cours · 1691 mots · 7 sections · 2 session(s) · 11 puces · 6 questions
+  ❌ 2 anomalie(s) :
+     · 11 puces dans « Ce qui est en cours » > 10
+     · 6 questions ouvertes > 5
+  ```
+
+### 🤖 Assistant
+
+⏵ Consolidation dans l'état pour respecter la forme (10 puces, 5 questions)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md')\ns=p.read_text()\n# 1) retire la puce autonome et l'accroche à la puce Panini\npuce = \"- **Natif × Nipada — l'écart (27/11)** : identité contre ouverture  … [2116 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1646 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+53:- **Panini** : UDHR **418/438** ; J3.2 **5/21** langues ; B2 **négatif** ; B1 **60 paires**, **42/44** ; **écart avec le natif (27/11)** : V14 **aveugle à l'ordre** (**0,000**), `z` **0,94–1,05** et ne sépare pas le non-sens (**0,86–0,95**), DTP **codec de positions** (WER mélangé **identique**, **5/5**) — [écart](../../reports/rapport-ecart-natif-nipada.md), [JSON](../../reports/ecart-natif-nipada.json) ; [atomes](../../reports/rapport-atomes-niveaux.md), [B1](../../reports/rapport-protocole-date.md), [CIC](../../reports/rapport-cic-v2.md).
+106:- **N2** : **< 2,5** ? → **oui par la fenêtre** : 2,4759 / 2,4373 au grand corpus (1 024, 30 k pas) ; la porte **propre** reste à 2,7856. **Listes** : à quelle densité la qualité tient-elle ? → la nuit (5/10/25 %). **Natif × Nipada** : quelle lecture est **exacte** ET **ordonnée** ? → la fiche nomme le manque (signature V14 multilingue ou natif anglais) ; `z` n'est pas un canoniseur.
+  ```
+
+- **bash** `{"command": "tail -14 /tmp/portes.log; echo \"---\"; ps -eo pid,etime,cmd | grep \"toutes-les-portes\" | grep -v grep | head -2", "description": "Check targeted gate pass status"}`
+
+  ```
+=== PASSE COMPLÈTE DES PORTES (10 portes, borne 600 s) ===
+    journaux : work/portes-1127-09h05
+  porte-bloc-tableaux    ✅                           2 s  ✅ porte bloc tableaux verte
+  porte-budget           ✅                          53 s    ✅ paires depassees : nommees (total, budget, pas, plafond), code 9, AUCUNE perplexite
+  porte-document         ✅                           5 s  ✅ porte document verte
+  porte-etat             ❌ code 1                    0 s  ❌ porte état ROUGE : forme
+  porte-memoire          ✅                          10 s  PORTE TENUE : la mémoire retient les K derniers signaux HORS du réseau, exactement, sans
+---
+1438333       51:08 bash tools/toutes-les-portes.sh
+1720019       02:08 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && DELAI=600 JOURNAUX=work/portes-1127-09h05 PORTES="document budget etat sessions tableaux registre produit ressources memoire bloc-tableaux" nohup bash tools/toutes-les-portes.sh > /tmp/portes.log 2>&1 & echo "pid $!"
+  ```
+
+- **bash** `{"command": "sleep 90; tail -12 /tmp/portes.log; echo \"---\"; ps -eo pid,etime,cmd | grep \"PORTES=\" | grep -v grep | head -1", "description": "Check remaining gates", "timeoutMs": 120000}`
+
+  ```
+=== PASSE COMPLÈTE DES PORTES (10 portes, borne 600 s) ===
+    journaux : work/portes-1127-09h05
+  porte-bloc-tableaux    ✅                           2 s  ✅ porte bloc tableaux verte
+  porte-budget           ✅                          53 s    ✅ paires depassees : nommees (total, budget, pas, plafond), code 9, AUCUNE perplexite
+  porte-document         ✅                           5 s  ✅ porte document verte
+  porte-etat             ❌ code 1                    0 s  ❌ porte état ROUGE : forme
+  porte-memoire          ✅                          10 s  PORTE TENUE : la mémoire retient les K derniers signaux HORS du réseau, exactement, sans
+---
+1720019       03:43 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && DELAI=600 JOURNAUX=work/portes-1127-09h05 PORTES="document budget etat sessions tableaux registre produit ressources memoire bloc-tableaux" nohup bash tools/toutes-les-portes.sh > /tmp/portes.log 2>&1 & echo "pid $!"
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/journal_auto.py --aide 2>&1 | head -30", "description": "Read journal auto tool usage"}`
+
+  ```
+usage: journal_auto.py [-h] [--jour JOUR] [--depuis DEPUIS] [--lister]
+                       [--dry-run] [--quiet]
+journal_auto.py: error: unrecognized arguments: --aide
+  ```
+
+- **bash** `{"command": "sleep 120; tail -14 /tmp/portes.log; echo \"---\"; ps -eo pid,etime,cmd | grep \"PORTES=\" | grep -v grep | head -1", "description": "Wait for heavy gates", "timeoutMs": 150000}`
+
+  ```
+=== PORTE ÉTAT — LE FAIT ET SA LIGNE ===
+      en-cours · 1691 mots · 7 sections · 2 session(s) · 11 puces · 6 questions
+      ❌ 2 anomalie(s) :
+         · 11 puces dans « Ce qui est en cours » > 10
+         · 6 questions ouvertes > 5
+    ❌ porte état ROUGE : forme
+  --- porte-tableaux ---
+      ✅ 5392 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 48 ressource(s) externe(s) ignorée(s))
+      ❌ LA PAGE VIVANTE EST EN RETARD : docs/pilotage/en-cours.md dit « Mis à jour : 2026-11-27 »,
+         et le dernier commit date du 2026-11-26.
+         → mettre à jour docs/pilotage/en-cours.md (l'état du travail, les questions ouvertes, ce qui est
+           nouveau), puis relancer cette porte. Un petit cycle sans page à jour est un cycle
+           que personne ne peut lire.
+Journaux complets : work/portes-1127-09h05
+---
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && awk '$1 ~ /^porte-/ {print $1, $2}' work/portes-1127-09h05/registre.txt; echo \"---\"; tail -5 /tmp/portes.log", "description": "Read gate registry verdicts"}`
+
+  ```
+porte-bloc-tableaux 0
+porte-budget 0
+porte-document 0
+porte-etat 1
+porte-memoire 0
+porte-produit 0
+porte-registre 0
+porte-ressources 0
+porte-sessions 0
+porte-tableaux 1
+---
+         et le dernier commit date du 2026-11-26.
+         → mettre à jour docs/pilotage/en-cours.md (l'état du travail, les questions ouvertes, ce qui est
+           nouveau), puis relancer cette porte. Un petit cycle sans page à jour est un cycle
+           que personne ne peut lire.
+Journaux complets : work/portes-1127-09h05
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôles avant commit : revue, index, diff
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 300 python3 tools/revue_documentation.py 2>&1 | tail -6; echo \"=== index ===\"; python3 tools/index_reports.py --verifier && echo \"index à jour\"", "description": "Run documentation review and index check", "timeoutMs": 320 … [4 caractères tronqués]`
+
+  ```
+revue de documentation · 862 fiche(s) · 1293 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ❌ 1 anomalie(s) :
+     · fraîcheur : en-cours.md dit 2026-11-27, le dernier commit date du 2026-11-26
+=== index ===
+index à jour
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git diff --stat docs/ reports/ tools/ | head -15; echo \"=== diff en-cours ===\"; git diff docs/pilotage/en-cours.md | head -40", "description": "Review diff summary and state changes"}`
+
+  ```
+docs/pilotage/en-cours.md              |  8 ++++----
+ docs/theorie/genealogie-des-langues.md | 33 +++++++++++++++++++++++++++++++++
+ docs/theorie/modele-natif.md           |  8 ++++++++
+ reports/INDEX.md                       |  3 ++-
+ reports/README.md                      |  1 +
+ 5 files changed, 48 insertions(+), 5 deletions(-)
+=== diff en-cours ===
+diff --git a/docs/pilotage/en-cours.md b/docs/pilotage/en-cours.md
+index 74ed196f8..23439519b 100644
+--- a/docs/pilotage/en-cours.md
++++ b/docs/pilotage/en-cours.md
+@@ -1,6 +1,6 @@
+ # En ce moment
+ 
+-**Mis à jour : 2026-11-26, 19 h 12 HNE (passe ciblée 9/9 ; passe complète arrêtée à 33/94, à rejouer)**
++**Mis à jour : 2026-11-27, 9 h 01 HNE (fiche de l'écart natif × Nipada ; passe ciblée à rejouer)**
+ 
+ > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
+ >
+@@ -50,7 +50,7 @@
+ - **Coût, agent local, DeepSeek V4.1** : **149,03 $** DSH contre **0,148 $** professeur (**1 005×**) ; **Qwen3-30B-A3B local** : **5/5** outils, **0,42 s** contre **1,34 s** (**3,2×**), **0 $** ; **règle 11** : GPU0, allowlist ; **Windows** : `local-win` (TUI MIT, `pwsh`), LAN clé ; **DeepSeek** : tou
+… [4562 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit du résultat (fichiers explicites)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/ecart_natif_nipada.py reports/rapport-ecart-natif-nipada.md reports/ecart-natif-nipada.json reports/INDEX.md reports/README.md docs/theorie/genealogie-des-langues.md docs/theorie/modele-natif.md docs/pilotage/en-cours.m … [327 caractères tronqués]`

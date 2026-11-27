@@ -33,6 +33,7 @@
 | [`rapport-protocole-date.md`](rapport-protocole-date.md) | **Panini** — le protocole à date contrôlée : 60 paires, trois strates |
 | [`rapport-panini-manifeste.md`](rapport-panini-manifeste.md) | **W4/Panini** — le manifeste des 26 signatures V14 : 27/60 paires, calibration 42/44, 3 sources courtes, contrôle N5 vide |
 | [`rapport-cic-v2.md`](rapport-cic-v2.md) | **Panini** — le CIC v2 : 42/42, les types clos, le sha256 sans hashlib |
+| [`rapport-ecart-natif-nipada.md`](rapport-ecart-natif-nipada.md) | **Natif × Panini-Nipada** — l'écart mesuré : le sac V14 (**0,000**) contre `z` (**0,94–1,05**) ; la DTP est un codec de positions (WER mélangé **identique**) ; **0** contre **34,3 M** paramètres |
 | [`rapport-base-reelle.md`](rapport-base-reelle.md) | **B13** — la base honnête : `--reel`, 452 phrases, POS 88,91 %, F1 79,06 % |
 | [`note-panini-334.md`](note-panini-334.md) | **Panini** — la note à envoyer : H0 reproduite, β époque non, la collinéarité |
 | [`rapport-panini-334.md`](rapport-panini-334.md) | **Panini** — le §334 : H0 0,909/0,906, la |

@@ -5381,3 +5381,469 @@ pas  150 · perte 0.8445 · PPL val 3.132 · 60 s · échelle 65536
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/nuit-26-11.sh'); s=p.read_text()\ns=s.replace(\"# nuit-suite.sh — la nuit du 26 au 27/11 : le palier 1 CONTINUÉ, deux graines, 100 000 pas.\",\n            \"# nuit-26-11.sh — l … [769 caractères tronqués]`
+
+  ```
+entête corrigée
+#!/bin/bash
+# nuit-26-11.sh — la nuit du 26 au 27/11 : le palier 1 CONTINUÉ, deux graines, 8 tranches de 10 000 pas.
+#
+# POURQUOI CETTE NUIT. Le palier 1 (142 M, corpus épinglé 3,69 Go) s'est arrêté à 110 000 pas
+[s/v7 afd808e84] ÉTAT — NUIT DU 26-27/11 : LE PALIER 1 CONTINUÉ (2 GRAINES, 80 K PAS) ; WIKITEXT2 ET PORTE PROPRE À CHAQUE TRANCHE
+ 12 files changed, 738 insertions(+), 20 deletions(-)
+ create mode 100644 journal/2026-11-26/distribue.md
+ create mode 100755 tools/nuit-26-11.sh
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôle de la nuit lancée (processus, pas, GPU, disque)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"=== chaines ===\"; ps -eo pid,etime,args | grep -E \"nuit-suite|entrainer_native\" | grep -v grep | wc -l; for p in q1 q2; do echo \"--- $p ---\"; tail -1 work/nuit-26-11/$p.chaine.log 2>/dev/null; done; echo \"=== GPU ===\";  … [268 caractères tronqués]`
+
+  ```
+=== chaines ===
+4
+--- q1 ---
+pas  650 · perte 0.8478 · PPL val 3.165 · 271 s · échelle 65536
+--- q2 ---
+pas  700 · perte 0.7751 · PPL val 3.132 · 276 s · échelle 65536
+=== GPU ===
+1234146, 8292 MiB
+1234208, 8292 MiB
+=== disque ===
+/dev/mapper/system-root   11T  9,1T  1,8T  84% /home/stephane/Data13TB
+=== git ===
+21:35:29
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan de la nuit lancée
+
+## Réponse courte : non, rien n'était planifié — je l'ai donc préparé et lancé
+
+Le dépôt n'avait aucune campagne de nuit prête pour les prochaines actions : les trois `tools/nuit-*.sh` sont pour **Listes** (chantier clos), et la chaîne du **palier 1** s'est arrêtée le 21/11 à 110 000 pas sur un plateau. Un entraînement « données neuves » n'était pas préparé non plus (`data/wiki_mix_v2` = 6,9 Go bruts, sans cache `.canal` ni val propre) — l'improviser à 21 h aurait été une expérience sans contrôle, je ne l'ai pas fait.
+
+J'ai donc préparé la **suite contrôlée du palier 1**, qui est l'action nommée dans l'état (« un run `--compteur-suite` »), et je l'ai lancée.
+
+## Ce qui tourne depuis 21 h 30
+
+| | graine 1 (`q1`) | graine 2 (`q2`) |
+|---|---|---|
+| GPU | 0 (8,3 Go) | 1 (8,3 Go) |
+| départ | `p111.pt` (110 k pas) | `p211.pt` (110 k pas) |
+| à faire | 8 tranches × 10 000 pas → **190 k** | idem |
+| débit | 2,5 pas/s → **~67 min/tranche** | idem |
+| fin estimée | **~07 h 00** | ~07 h 00 |
+
+**La question de la nuit** : le plateau de 7,03 (wikitext2) est-il **la capacité** du 142 M, ou une **spécialisation** qui s'aggrave ? Le run de 30 k → 110 k a montré wikitext2 qui plafonne pendant que le val du corpus continue de baisser. On poursuit 80 k pas de plus, **même recette**, et on mesure à chaque tranche :
+
+- `reports/ppl-wikitext2-q1*.json` — le hors-domaine ;
+- `work/nuit-26-11/eval-q1*.json` — **la porte propre** (val/test du corpus dédupliqué, littérature, anglais, `permute`) ;
+- `reports/banc-generation-q1*.json` + `banc-grammaticalite-q1*.json` — la génération et sa grammaticalité ;
+- `work/nuit-26-11/q1.chaine.log` / `q2.chaine.log` — le journal horodaté, une ligne par tranche.
+
+**Contrôles** : la courbe 30 k→110 k est le témoin (même corpus, même recette) ; `permute` (mêmes octets de val, ordre détruit) doit rester ~500 et le signalerait si la mesure déraille ; chaque tranche repart du checkpoint précédent (`--init` + `--compteur-suite`), donc une panne ne perd qu'une tranche ; une erreur d'entraînement **arrête la chaîne** et le dit dans le log (pas de mort silencieuse). Le `hauru-gpu-guard` ne touche que les `llama-server`, pas les tâches Drave.
+
+## Ce que je n'ai pas lancé, et pourquoi
+
+- **La passe complète des 94 portes** (la dette d'aujourd'hui) : elle contient des portes GPU et durerait ~1 h 30 ; elle **concurrencerait l'entraînement**. Elle est notée « à rejouer » dans l'état — à faire au matin, ou demain nuit.
+- **Un run sur `wiki_mix_v2`** : il faudrait d'abord construire son cache, lui donner **son propre val** et un contrôle ; sans ça, on compare deux distributions et on ne mesure rien.
+
+## État
+
+Commit `afd808e84` : le script est versionné ([`tools/nuit-26-11.sh`](tools/nuit-26-11.sh)), l'état porte la ligne de la nuit (`en-cours`, 10 puces, T0 3 980/4 000), arbre propre.
+
+Au matin, la question se lit en trois chiffres par graine : **wikitext2** (plateau ou dérive), **val propre** (baisse ou baisse plus), et le **`permute`** (contrôle). Si wikitext2 monte pendant que le val propre baisse, c'est la spécialisation ; s'ils stagnent ensemble, c'est la capacité — et le palier 2 devient un changement d'échelle, pas de données.
+
+
+## Tour 4
+
+### 👤 Utilisateur
+
+fais La passe complète des 94 portes
+
+### 🤖 Assistant
+
+⏵ Je mets l'entraînement en pause (SIGSTOP, sans perte) pour ne pas fausser les portes de temps
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for pid in $(pgrep -f \"tools.entrainer_native\"); do kill -STOP \"$pid\" && echo \"STOP $pid\"; done; sleep 3; ps -o pid,stat,etime,args -p $(pgrep -f \"tools.entrainer_native\" | tr '\\n' ',' | sed 's/,$//') | cut -c1-100; nvidia-s … [122 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-418]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_kill** `{"job_id": "bash-418", "reason": "pgrep -f s'est auto-matché et a stoppé son propre shell"}`
+
+  ```
+requested cancellation of job bash-418
+  ```
+
+- **bash** `{"command": "ps -eo pid,ppid,stat,etime,comm --sort=pid | awk '$5==\"python\" || $5==\"bash\"' | grep -E \"python|bash\" | tail -12; echo \"=== detail ===\"; ps -eo pid,stat,args | grep \"entrainer_native\" | grep -v grep | cut -c1-100", "description": "Inspect process states after the self-stop inc … [7 caractères tronqués]`
+
+  ```
+6944    2934 Ss    4-22:50:50 bash
+   7131    7021 Ss+   4-22:50:49 bash
+   7179    7020 Ss    4-22:50:49 bash
+   7283    7018 Ss+   4-22:50:49 bash
+  10975    7020 Ss    4-22:42:16 bash
+  11548    6981 Ss    4-22:40:36 bash
+ 580794    6981 Ss    1-10:17:57 bash
+1438089  912604 Ss         00:00 bash
+=== detail ===
+  ```
+
+- **bash** `{"command": "ls -d /proc/1234146 /proc/1234208 2>/dev/null; echo \"---\"; ps -eo pid,stat,etime,args | grep \"[e]ntrainer_native\" | cut -c1-90; echo \"--- gpu ---\"; nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader; echo \"--- logs ---\"; cd /home/stephane/Data13TB/stephane/Git … [232 caractères tronqués]`
+
+  ```
+---
+--- gpu ---
+--- logs ---
+-rw-r--r--. 1 stephane stephane 135895 07:10:20 work/nuit-26-11/q1.chaine.log
+-rw-r--r--. 1 stephane stephane      0 21:30:36 work/nuit-26-11/q1.nohup
+-rw-r--r--. 1 stephane stephane 136004 06:41:55 work/nuit-26-11/q2.chaine.log
+-rw-r--r--. 1 stephane stephane      0 21:30:38 work/nuit-26-11/q2.nohup
+[27/11 07:10:20] tranche 8/8 FINIE
+[27/11 07:10:20] FIN chaine q1
+08:12:20
+  ```
+
+### 🤖 Assistant
+
+⏵ Il est 08 h 12 le 27/11 : la nuit est terminée (q1 07:10, q2 06:41). Je lance la passe complète sur machine libre
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && pgrep -x dsh | wc -l; nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader; ls work/nuit-26-11/*.pt 2>/dev/null | wc -l; bash tools/toutes-les-portes.sh 2>&1 | tail -6", "description": "Launch the full 94-gate pas … [50 caractères tronqués]`
+
+  ```
+started background job bash-421
+  ```
+
+### 🤖 Assistant
+
+⏵ Pendant la passe, lecture des résultats de la nuit (lecture seule)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json, pathlib\ndef get(p):\n    try: return json.load(open(p))\n    except Exception: return None\nfor pre in (\"q1\",\"q2\"):\n    print(f\"\\n=== {pre} ===\")\n    print(f\"{'tranche':>7} {'pas':>6} {'wl2': … [733 caractères tronqués]`
+
+  ```
+=== q1 ===
+tranche    pas     wl2 propre_val propre_test  litter anglais  permute
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 13, in <module>
+TypeError: list indices must be integers or slices, not str
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for f in reports/ppl-wikitext2-q11.json work/nuit-26-11/eval-q11.json; do echo \"=== $f ===\"; head -c 400 \"$f\"; echo; done", "description": "Inspect night result JSON structure"}`
+
+  ```
+=== reports/ppl-wikitext2-q11.json ===
+{
+ "modele": "work/nuit-26-11/q11.pt",
+ "parametres": 141935400,
+ "val": "data/wikitext2_test.txt",
+ "octets_val": 359041,
+ "seq": 1024,
+ "lot": 8,
+ "n_lots": 43,
+ "jetons": 352256,
+ "ppl": 6.880621639405495
+}
+
+=== work/nuit-26-11/eval-q11.json ===
+[
+ {
+  "fichier": "q11.pt",
+  "params": 141935400,
+  "val": 6.727,
+  "test": 6.4468,
+  "litterature": 7.1927,
+  "litterature_propre": 7.4158,
+  "anglais": 7.7974,
+  "wikitext2": 7.9658,
+  "permute": 477.1721
+ }
+]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json\ndef get(p):\n    try:\n        d=json.load(open(p))\n        return d[0] if isinstance(d,list) else d\n    except Exception: return None\nfor pre in (\"q1\",\"q2\"):\n    print(f\"\\n=== {pre} ===\")\n  … [603 caractères tronqués]`
+
+  ```
+=== q1 ===
+ tr  ppl_ckpt propre_val propre_test  litter anglais wl2_propre  permute
+  1    6.8806     6.7270      6.4468   7.193   7.797     7.9658    477.2
+  2    6.8914     6.6863      6.4783   7.258   7.766     8.0615    452.5
+  3    6.6938     6.7541      6.4817   7.040   7.515     7.7688    424.3
+  4    6.5937     6.6534      6.2629   6.899   7.332     7.5791    398.3
+  5    6.6707     6.8181      6.4645   7.096   7.421     7.6675    428.2
+  6    6.4689     6.6197      6.2953   6.894   7.206     7.5178    375.8
+  7    6.5471     6.6772      6.4282   7.126   7.345     7.6518    424.5
+  8    6.5035     6.6647      6.3961   6.995   7.265     7.5259    410.4
+
+=== q2 ===
+ tr  ppl_ckpt propre_val propre_test  litter anglais wl2_propre  permute
+  1    6.7678     6.7454      6.5627   7.204   7.562     7.7626    469.7
+  2    6.7784     6.7892      6.5787   7.210   7.626     7.8707    497.3
+  3    6.5894     6.8683      6.6384   7.146   7.496     7.6142    439.0
+  4    6.5461     6.6536      6.4346   7.001   7.313     7.4940    432.7
+  5    6.5830     6.7878      6.5890   7.177   7.264     7.5111    464.6
+  6    6.4363     6.6116      6.4727   7.064   7.208     7.4544    448.5
+  7    6.
+… [136 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi de la passe des 94 portes
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && J=$(ls -dt work/portes-1127-* 2>/dev/null | head -1); echo \"$J · $(wc -l < \"$J/registre.txt\" 2>/dev/null)/94\"; tail -2 \"$J/registre.txt\" 2>/dev/null; awk '$1 ~ /^porte-/ && $2 != 0' \"$J/registre.txt\" 2>/dev/null; date +%H:%M: … [52 caractères tronqués]`
+
+  ```
+work/portes-1127-08h12 · 1/94
+porte-a2.6-experts 0 1
+08:13:17
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente et suivi (la passe est partie à 08 h 12)
+
+- **bash** `{"command": "sleep 420; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && J=$(ls -dt work/portes-1127-* | head -1); echo \"$(wc -l < \"$J/registre.txt\")/94\"; tail -2 \"$J/registre.txt\"; awk '$1 ~ /^porte-/ && $2 != 0' \"$J/registre.txt\"; date +%H:%M:%S", "description": "Poll gate pass after  … [36 caractères tronqués]`
+
+  ```
+12/94
+porte-budget 0 48
+porte-bus 0 83
+08:20:28
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && J=$(ls -dt work/portes-1127-* | head -1); grep -E \"porte-document |porte-budget |porte-etat \" \"$J/registre.txt\"; echo \"=== porte-document.sh (vérifs) ===\"; grep -n \"revue\\|compteur\\|json\" tools/porte-document.sh | head -8;  … [167 caractères tronqués]`
+
+  ```
+porte-budget 0 48
+=== porte-document.sh (vérifs) ===
+=== nouveaux JSON reports ===
+48
+1292
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (12/94 à 08 h 20)
+
+- **bash** `{"command": "sleep 420; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && J=$(ls -dt work/portes-1127-* | head -1); echo \"$(wc -l < \"$J/registre.txt\")/94\"; tail -2 \"$J/registre.txt\"; awk '$1 ~ /^porte-/ && $2 != 0' \"$J/registre.txt\"; date +%H:%M:%S", "description": "Poll gate pass", "tim … [16 caractères tronqués]`
+
+  ```
+22/94
+porte-cycle-c2 0 127
+porte-deepseek 0 1
+08:28:05
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E \"^\\[27/11|tranche [0-9]/8 :\" work/nuit-26-11/q1.chaine.log | tail -12; echo \"=== pas max q1 ===\"; grep -oE \"pas +[0-9]+\" work/nuit-26-11/q1.chaine.log | awk '{print $2}' | sort -n | tail -1; echo \"=== q2 ===\"; grep - … [217 caractères tronqués]`
+
+  ```
+[27/11 05:55:09] tranche 7/8 : banc de generation
+[27/11 05:57:09] tranche 7/8 : grammaticalite
+[27/11 05:57:10] tranche 7/8 : PPL wikitext2
+[27/11 05:57:34] tranche 7/8 : porte propre
+[27/11 05:57:56] tranche 7/8 FINIE
+[27/11 05:57:56] tranche 8/8 : entrainement 10 000 pas depuis work/nuit-26-11/q17.pt
+[27/11 07:07:34] tranche 8/8 : banc de generation
+[27/11 07:09:33] tranche 8/8 : grammaticalite
+[27/11 07:09:33] tranche 8/8 : PPL wikitext2
+[27/11 07:09:57] tranche 8/8 : porte propre
+[27/11 07:10:20] tranche 8/8 FINIE
+[27/11 07:10:20] FIN chaine q1
+=== pas max q1 ===
+10000
+=== q2 ===
+10000
+16
+17G	work/nuit-26-11
+  ```
+
+### 🤖 Assistant
+
+⏵ Attente (22/94)
+
+- **bash** `{"command": "sleep 420; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && J=$(ls -dt work/portes-1127-* | head -1); echo \"$(wc -l < \"$J/registre.txt\")/94\"; tail -1 \"$J/registre.txt\"; awk '$1 ~ /^porte-/ && $2 != 0' \"$J/registre.txt\"; date +%H:%M:%S", "description": "Poll gate pass", "tim … [16 caractères tronqués]`
+
+  ```
+31/94
+porte-fusion 0 7
+08:35:30
+  ```
+
+- **bash** `{"command": "sleep 420; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && J=$(ls -dt work/portes-1127-* | head -1); echo \"$(wc -l < \"$J/registre.txt\")/94\"; tail -1 \"$J/registre.txt\"; awk '$1 ~ /^porte-/ && $2 != 0' \"$J/registre.txt\"; date +%H:%M:%S", "description": "Poll gate pass", "tim … [16 caractères tronqués]`
+
+  ```
+32/94
+porte-gain 0 213
+08:42:39
+  ```
+
+- **bash** `{"command": "sleep 420; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && J=$(ls -dt work/portes-1127-* | head -1); echo \"$(wc -l < \"$J/registre.txt\")/94\"; tail -1 \"$J/registre.txt\"; awk '$1 ~ /^porte-/ && $2 != 0' \"$J/registre.txt\"; date +%H:%M:%S", "description": "Poll gate pass", "tim … [16 caractères tronqués]`
+
+  ```
+34/94
+porte-harnais-invariants 0 112
+08:49:52
+  ```
+
+### 👤 Utilisateur
+
+You are repeating the exact same tool call with identical arguments. Carefully analyze the previous result before calling again: if the task is not complete, try a different approach or different arguments instead of repeating the call.
+
+### 🤖 Assistant
+
+⏵ Contrôle (lecture seule) : aucune erreur dans les journaux de la nuit ?
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for f in work/nuit-26-11/q1.chaine.log work/nuit-26-11/q2.chaine.log; do echo \"=== $f ===\"; grep -ciE \"error|erreur|echec|traceback|nan|inf\" \"$f\"; grep -iE \"error|erreur|echec|traceback\" \"$f\" | head -3; done; echo \"=== GPU … [140 caractères tronqués]`
+
+  ```
+=== work/nuit-26-11/q1.chaine.log ===
+0
+=== work/nuit-26-11/q2.chaine.log ===
+0
+=== GPU pendant la nuit (fin) ===
+work/nuit-26-11/q1.chaine.log:[27/11 07:10:20] FIN chaine q1
+work/nuit-26-11/q2.chaine.log:[27/11 06:41:55] FIN chaine q2
+  ```
+
+### 🤖 Assistant
+
+⏵ Suivi (34/94) avec un point d'étape élargi
+
+- **bash** `{"command": "sleep 470; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && J=$(ls -dt work/portes-1127-* | head -1); N=$(wc -l < \"$J/registre.txt\"); echo \"[$(date +%H:%M:%S)] $N/94 portes ($((N*100/94)) %)\"; echo \"dernière : $(tail -1 \"$J/registre.txt\")\"; echo \"rouges : $(awk '$1 ~ /^por … [130 caractères tronqués]`
+
+  ```
+[08:58:06] 36/94 portes (38 %)
+dernière : porte-horloge 0 26
+rouges : 0
+  ```
+
+- **bash** `{"command": "sleep 480; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && J=$(ls -dt work/portes-1127-* | head -1); N=$(wc -l < \"$J/registre.txt\"); echo \"[$(date +%H:%M:%S)] $N/94\"; tail -2 \"$J/registre.txt\"; echo \"rouges : $(awk '$1 ~ /^porte-/ && $2 != 0' \"$J/registre.txt\" | wc -l)\"" … [72 caractères tronqués]`
+
+  ```
+[09:06:15] 11/94
+porte-tableaux 1 1
+--- 8 vertes, 2 rouges ---
+rouges : 2
+  ```
+
+### 🤖 Assistant
+
+⏵ Anomalie : un second registre est apparu. J'inspecte avant de conclure
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -dlt --time-style=+%H:%M work/portes-1127-* | head -4; for d in $(ls -dt work/portes-1127-* | head -2); do echo \"=== $d ===\"; wc -l < \"$d/registre.txt\"; head -3 \"$d/registre.txt\"; tail -3 \"$d/registre.txt\"; done; echo \"== … [145 caractères tronqués]`
+
+  ```
+drwxr-xr-x. 1 stephane stephane  382 09:05 work/portes-1127-09h05
+drwxr-xr-x. 1 stephane stephane 1466 08:58 work/portes-1127-08h12
+=== work/portes-1127-09h05 ===
+11
+porte-bloc-tableaux 0 2
+porte-budget 0 53
+porte-document 0 5
+porte-sessions 0 0
+porte-tableaux 1 1
+--- 8 vertes, 2 rouges ---
+=== work/portes-1127-08h12 ===
+36
+porte-a2.6-experts 0 1
+porte-adaptateur-sortie 0 67
+porte-audit-drapeaux 0 175
+porte-harnais-invariants 0 112
+porte-homeostasie 0 518
+porte-horloge 0 26
+=== jobs ===
+1438320       53:53 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && pgrep -x
+1438333       53:53 bash tools/toutes-les-portes.sh
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && D=work/portes-1127-09h05; awk '$1 ~ /^porte-/ {print $1, $2, $3}' $D/registre.txt; echo \"=== fichiers ===\"; ls -l --time-style=+%H:%M:%S $D | head -8; echo \"=== log rouge ===\"; for f in $D/*.log; do tail -2 \"$f\" | grep -q \"❌\" … [127 caractères tronqués]`
+
+  ```
+porte-bloc-tableaux 0 2
+porte-budget 0 53
+porte-document 0 5
+porte-etat 1 0
+porte-memoire 0 10
+porte-produit 0 170
+porte-registre 0 16
+porte-ressources 0 1
+porte-sessions 0 0
+porte-tableaux 1 1
+=== fichiers ===
+total 44
+-rw-r--r--. 1 stephane stephane 1035 09:01:39 porte-bloc-tableaux.log
+-rw-r--r--. 1 stephane stephane 2083 09:02:32 porte-budget.log
+-rw-r--r--. 1 stephane stephane 1175 09:02:37 porte-document.log
+-rw-r--r--. 1 stephane stephane  263 09:02:37 porte-etat.log
+-rw-r--r--. 1 stephane stephane  894 09:02:47 porte-memoire.log
+-rw-r--r--. 1 stephane stephane  905 09:05:37 porte-produit.log
+-rw-r--r--. 1 stephane stephane  453 09:05:53 porte-registre.log
+=== log rouge ===
+--- work/portes-1127-09h05/porte-etat.log
+=== PORTE ÉTAT — LE FAIT ET SA LIGNE ===
+  en-cours · 1691 mots · 7 sections · 2 session(s) · 11 puces · 6 questions
+  ❌ 2 anomalie(s) :
+     · 11 puces dans « Ce qui est en cours » > 10
+     · 6 questions ouvertes > 5
+❌ porte état ROUGE : forme
+  ```
+
+### 🤖 Assistant
+
+⏵ Un autre écrivain a modifié l'état à 09 h 01. Je vérifie qui et quoi avant de continuer
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"=== sessions actives ===\"; pgrep -x dsh | wc -l; ps -eo pid,etime,args | grep \"[d]sh --profile\" | cut -c1-80; echo \"=== traces récentes ===\"; ls -lt --time-style=+%H:%M:%S /home/stephane/.dsh/sessions/--home-stephane-Data … [294 caractères tronqués]`
+
+  ```
+=== sessions actives ===
+0
+ 912604    15:58:10 node /home/stephane/.local/share/../bin/dsh --profile dsh-tu
+1437699       56:17 node /home/stephane/.local/share/../bin/dsh --profile dsh-tu
+=== traces récentes ===
+-rw-------. 1 stephane stephane  1390779 09:06:59 /home/stephane/.dsh/sessions/--home-stephane-Data13TB-stephane-GitHub-Qtrinet--/757b47b5-f578-4090-a0a9-84794bf7e342/session.v4.jsonl.zstd
+-rw-------. 1 stephane stephane   785095 09:05:25 /home/stephane/.dsh/sessions/--home-stephane-Data13TB-stephane-GitHub-Qtrinet--/868aa6c8-7570-437a-a51a-c50d37c2e49c/session.v4.jsonl.zstd
+-rw-------. 1 stephane stephane   410295 18:31:20 /home/stephane/.dsh/sessions/--home-stephane-Data13TB-stephane-GitHub-Qtrinet--/7b1200d5-7519-42c9-a1a5-e5280534055f/session.v4.jsonl.zstd
+-rw-------. 1 stephane stephane   434096 18:26:35 /home/stephane/.dsh/sessions/--home-stephane-Data13TB-stephane-GitHub-Qtrinet--/466fc2ad-b8da-4c43-9f38-97f2602b1f72/session.v4.jsonl.zstd
+=== git ===
+afd808e84 ÉTAT — NUIT DU 26-27/11 : LE PALIER 1 CONTINUÉ (2 GRAINES, 80 K PAS) ; WIKITEXT2 ET PORTE PROPRE À CHAQUE TRANCHE
+239ebb6d5 ÉTAT — PASSE CIBLÉE 10/10 VERTE (REGISTRE 19 h 19) ; COMPLÈTE ARRÊTÉE À 33/94, À REJO
+… [382 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Une seconde session DSH travaille dans le même dépôt ; je regarde son édition de l'état sans y toucher
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git diff docs/pilotage/en-cours.md | head -30; echo \"=== ses fichiers ===\"; git status --short | grep -vE \"journal/sessions\" | head -8", "description": "Read the other session's state edits"}`
+
+  ```
+diff --git a/docs/pilotage/en-cours.md b/docs/pilotage/en-cours.md
+index 74ed196f8..23439519b 100644
+--- a/docs/pilotage/en-cours.md
++++ b/docs/pilotage/en-cours.md
+@@ -1,6 +1,6 @@
+ # En ce moment
+ 
+-**Mis à jour : 2026-11-26, 19 h 12 HNE (passe ciblée 9/9 ; passe complète arrêtée à 33/94, à rejouer)**
++**Mis à jour : 2026-11-27, 9 h 01 HNE (fiche de l'écart natif × Nipada ; passe ciblée à rejouer)**
+ 
+ > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
+ >
+@@ -50,7 +50,7 @@
+ - **Coût, agent local, DeepSeek V4.1** : **149,03 $** DSH contre **0,148 $** professeur (**1 005×**) ; **Qwen3-30B-A3B local** : **5/5** outils, **0,42 s** contre **1,34 s** (**3,2×**), **0 $** ; **règle 11** : GPU0, allowlist ; **Windows** : `local-win` (TUI MIT, `pwsh`), LAN clé ; **DeepSeek** : tout sur `deepseek-flash` (V4.1), le Pro retiré des configs, **20 tests** ; [coût](../../reports/rapport-cout-deux-usages.md), [local](../../reports/rapport-agent-local-qwen3.md), [windows](../../reports/rapport-agent-local-windows.md), [v4.1](../../reports/rapport-deepseek-v41.md).
+ - **L** : contrat ; frontière 1,0 / langue 0,137/0,9687 ; fusion **0,9309
+… [3318 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ La seconde session rédige un autre résultat (Nipada) ; ma passe continue sur un arbre mouvant
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && J=work/portes-1127-08h12; N=$(wc -l < \"$J/registre.txt\"); echo \"[$(date +%H:%M:%S)] $N/94 · rouges: $(awk '$1 ~ /^porte-/ && $2 != 0' \"$J/registre.txt\" | wc -l)\"; tail -1 \"$J/registre.txt\"; echo \"=== autres écritu … [308 caractères tronqués]`

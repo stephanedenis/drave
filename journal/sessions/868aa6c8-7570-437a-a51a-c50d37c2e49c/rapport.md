@@ -1,0 +1,149 @@
+# Session 868aa6c8 — Comparaison Drave natif et Panini-nipada
+
+> **Journaux :** [le jour](../../2026-11-27/README.md) · [l'état](../../../docs/pilotage/en-cours.md) · [l'index des sessions](../../README.md#sessions).
+
+| | |
+|---|---|
+| Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
+| Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
+| Début | 2026-11-27 08:10 |
+| Durée | 1.0 h |
+| Tours | 1 |
+| Messages | 128 |
+| Appels d'outils | 140 |
+| Fichiers touchés | 4 |
+| Commandes | 115 |
+| Sous-agents | 0 |
+| Commits | 3 |
+| Compactages de contexte | 0 |
+
+## 1. Ce qui a été demandé
+
+**Tour 1** — Étudie l'écart entre le modèle natif Drave et Panini-nipada
+
+## 2. Déroulé, étape par étape
+
+### Tour 1 — Étudie l'écart entre le modèle natif Drave et Panini-nipada
+
+*140 appels d'outils.* Actions notables :
+
+- read
+- bash — List sibling repos in GitHub folder
+- bash — Check git state of Qtrinet
+- bash — List Panini and nipada-public contents
+- bash — Find Panini/native reports in Qtrinet
+- bash — Scan roadmap for native model line N
+- bash — Check theory docs sizes and list
+- bash — Inspect Panini-Research repo
+- bash — Find Qtrinet docs mentioning Panini
+- bash — Check Panini-Research recency
+- bash — Check native checkpoint and torch availability
+- bash — Inspect .nipada format and UDHR v14 artifacts
+- bash — Inspect analytic signatures JSON structure
+- bash — Read .nipada demo body
+- … et 111 autres
+
+**Synthèse produite :**
+
+⏵ Commit du résultat (fichiers explicites)
+
+## 3. Travail accompli
+
+### Fichiers créés ou modifiés
+
+| Fichier | Écritures | Éditions |
+|---|---|---|
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/ecart_natif_nipada.py` | 2 | 4 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-ecart-natif-nipada.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/genealogie-des-langues.md` | 0 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/modele-natif.md` | 0 | 1 |
+
+### Commandes exécutées (échantillon)
+
+- **T1** List sibling repos in GitHub folder
+- **T1** Check git state of Qtrinet
+- **T1** List Panini and nipada-public contents
+- **T1** Find Panini/native reports in Qtrinet
+- **T1** Scan roadmap for native model line N
+- **T1** Check theory docs sizes and list
+- **T1** Inspect Panini-Research repo
+- **T1** Find Qtrinet docs mentioning Panini
+- **T1** Check Panini-Research recency
+- **T1** Check native checkpoint and torch availability
+- **T1** Inspect .nipada format and UDHR v14 artifacts
+- **T1** Inspect analytic signatures JSON structure
+- **T1** Read .nipada demo body
+- **T1** Read decomposed V14 UDHR
+- **T1** Read V14 convergence measurements
+- **T1** Check multilingual V14 lexicon coverage
+- **T1** Inspect common corpus JSON structure
+- **T1** Look for native inference engines and torch installs
+- **T1** Locate Nipada reconstruction entry points
+- **T1** Read DTP reconstruction code
+- **T1** Check native inference tool dependencies
+- **T1** Test numpy native inference on DRVM
+- **T1** Look for multilingual V14 lexicons
+- **T1** Find script that produced UDHR decomposition
+- **T1** List lexicon files and large data JSONs
+- **T1** Inspect V14 projector API
+- **T1** Find L3 V14 layer implementation
+- **T1** Read V14ProjectorV360 init and project
+- **T1** Read numpy forward implementation
+- **T1** Inspect UDHR corpus structure both sides
+- **T1** Test V14 French projection
+- **T1** Compute native NLL on French UDHR text
+- **T1** Get French UDHR articles text
+- **T1** Extract French UDHR articles 1-2 from Drave
+- **T1** Run pilot comparison measurements
+- **T1** Test hidden-state distance sensitivity
+- **T1** Rerun hidden-state sensitivity test
+- **T1** Check V14 signature discriminability on 10 articles
+- **T1** Trace analytic signature pipeline and FR lexicon size
+- **T1** Scan the signature-producing script
+- … et 75 autres
+
+## 4. Mesures et résultats marquants
+
+- **T1** `53:| **R — le lecteur** | document, politique de [lecture](../theorie/glossaire/entrees/lecture.md), fenêtre, mémoire, restitution | ✅ R0.1–R0.3 mesurés ; **R0.4/R0.5 closes (négatifs)** ; **R1.2-1024`
+- **T1** `110:[N0/N1] lasts 1 day and is 100% complete and is colored in #2e7d32`
+- **T1** `111:[N2] lasts 4 days and is 80% complete and is colored in #b26a00`
+- **T1** `112:[N4] lasts 2 days and is 50% complete and is colored in #b26a00`
+- **T1** `196:| **N1** | `drave-n0` : 11,47 M, 6 blocs, octets, attention locale, FFN creux | ✅ | aucune — PPL **3,465** avec [pont](../theorie/glossaire/entrees/pont.md) (**4,080** sans) ; têtes **57,6 / 61,6 `
+- **T1** `205:   jeu **contaminé à 32,8 %** — voir [N2.d](../../reports/rapport-n2-budget.md)) ; **N2.h3** montre que le`
+- **T1** `343:| **N — le natif** | **la structure s'impose dès l'init** : pénalité de localité ou quantification structurée entraînée, distillation vers un élève **structuré** (groupes, spans, listes tronquable`
+- **T1** `370:| A5.4 FPGA | l'accès au rig (4 cartes + ring 40G + Ethernet, à bringup) et le programme RTL | **P1 tranché** (GPU 29,37 G > 19,3 G projetés : le débit ne justifie pas le ring) ; **l'étude des str`
+- **T1** `d_lex ∝ d_topo^α, α = 2/3 — R² = 0.909139 (§334, graphe v35, 655 paires, 114 textes), reproduit`
+- **T1** `- **Porte d'entrée G1-G4 VERTE** : pytest 722 · benchmark DTP 48/48 = 0 % WER · calibrage §334`
+- **T1** `R² = 0.909139 reproduit · hold-out v1 gelé (`nipada/falsification/nipada_holdout_v1.json`, 23/114`
+- **T1** `5:    1. DTP identity (reconstruction → 0% WER)`
+- **T1** `277:        print(f"  Identity: {result.dtp_identity_rate:.1%} ({result.dtp_identical_count}/{result.total_texts})")`
+- **T1** `281:        print(f"  Accuracy: {result.genre_accuracy:.1%} ({result.genre_correct_count}/{result.total_texts})")`
+- **T1** `| 18:44 | `9c7d6f999` | MOTEUR — `dp4a` VIVANT (`.s32.s32`, ×1,2–1,3, EXACT) APRÈS UN FAUX NÉGATIF DE MESURE ; 27 H DANS DEUX PAS, `garde_boucle.py` LES SIGNALE |`
+- **T1** `[still running after 600000ms; moved to background job bash-52]`
+- **T1** `reports/rapport-banc-generation.md:6:> appris le **vocabulaire** (87 % de mots réels), pas la **composition** (un trigramme répété`
+- **T1** `[still running after 60000ms; moved to background job bash-67]`
+- **T1** `> **168 mesures** en **10 parties** (`07/p1.md` … `07/p10.md`), pas un fichier de 150 Ko. La lire **par`
+- **T1** `| [`rapport-base-reelle.md`](rapport-base-reelle.md) | **B13** — la base honnête : `--reel`, 452 phrases, POS 88,91 %, F1 79,06 % |`
+- **T1** `[still running after 60000ms; moved to background job bash-98]`
+- **T1** `106:- **N2** : **< 2,5** ? → **oui par la fenêtre** : 2,4759 / 2,4373 au grand corpus (1 024, 30 k pas) ; la porte **propre** reste à 2,7856. **Listes** : à quelle densité la qualité tient-elle ? → la`
+- **T1** `- **A2.6** (24/11) : bande **7,0 Go/s** ; **branchée** sous opt-in (**1,10 Go/jeton · 157 ms → VRAM**), **15/15** tests ; clusters **comptés**, **décision branchée** ; **clos** ; [fiche](../../reports`
+- **T1** `- **A6.2 / A5** (24/11) : **17,3 Go lus** = le **chargement** (1,96 Go/couche) ; **consolidation** **÷886**/**÷355**, exacte ; **impulsions** 8 bits **26,86**, 1/cycle **2 412**, désync **13 M** ; **p`
+- **T1** `-- **N2** : **< 2,5** ? → **oui par la fenêtre** : 2,4759 / 2,4373 au grand corpus (1 024, 30 k pas) ; la porte **propre** reste à 2,7856. **Listes** : à quelle densité la qualité tient-elle ? → la nu`
+- **T1** `+- **N2** : **< 2,5** ? → **oui par la fenêtre** : 2,4759 / 2,4373 au grand corpus (1 024, 30 k pas) ; la porte **propre** reste à 2,7856. **Listes** : à quelle densité la qualité tient-elle ? → la nu`
+- **T1** `- **A5.4** : **P1 tranché** — GPU **29,37 G év/s** contre FPGA projeté (19,3) → le kernel GPU.`
+- **T1** `[still running after 60000ms; moved to background job bash-110]`
+
+## 5. Erreurs rencontrées
+
+3 sorties en erreur ou divergentes. Les premières :
+
+- **T1** : total 10612268 drwxr-xr-x. 1 stephane stephane     11002 22 nov 05:17 . drwxr-xr-x. 1 stephane stephane      3758 27 nov 08:12 .. -rw-r--r--. 1 stephane stephane 137224476  2 nov 17:31 absolu-pos1152.
+- **T1** : 1491968       10:07  0.0 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time timeout 1200 python3 tools/ecart_natif_nipada.py 2>&1 | tail -40 1492009       10:07  0.0 timeout 1200 pytho
+- **T1** : [V14Projector] Loaded 7542 EN words, 57 MWEs [m1] article 1 [m1] article 2 [m1] article 3 [m1] article 4 [m1] article 5 [m1] article 1 [m1] article 2 [m1] article 3 [m1] article 4 [m1] article 5 [exit
+
+## 6. Commits
+
+- NATIF × NIPADA — L'ÉCART MESURÉ : LE SAC V14 (0,000 SUR L'ORDRE) CONTRE z (0,94–1,05) ; LA DTP EST UN CODEC DE POSITIONS (WER IDENTIQUE, 5/5)" 2>&1 | tail -20
+- ps -eo pid,etime,cmd | grep -E "git commit|pre-commit|revue_documentation" | grep -v grep | head -5; echo "---"; ls -la /home/stephane/Data13TB/stephane/GitHub/
+- ps -eo pid,etime,pcpu,cmd | grep -E "journal_auto|git commit|pre-commit" | grep -v grep | head -5; echo "---"; cd /home/stephane/Data13TB/stephane/GitHub/Qtrine
+

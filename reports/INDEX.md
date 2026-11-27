@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **858 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **859 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -214,6 +214,7 @@
 | [rapport-e5-distillation.md](rapport-e5-distillation.md) | E5 — distiller le cerveau dans le réflexe : l'accord double (28 % → 51 %), et le texte ne suit toujours pas |
 | [rapport-e6-poids-lognormaux.md](rapport-e6-poids-lognormaux.md) | E6 — poids log-normaux : les chiffres corrigés, et les trois chiffres RÉTRACTÉS |
 | [rapport-e9-homeostasie.md](rapport-e9-homeostasie.md) | E9 — L'HOMÉOSTASIE SYNAPTIQUE : amortir le changement plastique rend la consolidation MEILLEURE des deux côtés |
+| [rapport-ecart-natif-nipada.md](rapport-ecart-natif-nipada.md) | L'écart entre le modèle natif Drave et Panini-Nipada — mesuré |
 | [rapport-echecs-v2.md](rapport-echecs-v2.md) | B13 — les 8 échecs restants de l'attachement v2 : qualifiés, chiffrés, 5 règles pour 145/145 |
 | [rapport-elagage-logs.md](rapport-elagage-logs.md) | A6.3 — l'élagage guidé par les logs : aucun neurone ne s'allume jamais, mais 63 % s'allument à peine |
 | [rapport-empaquetage.md](rapport-empaquetage.md) | T1 — l'empaquetage : `pip install -e .`, `drave` hors du dépôt, chemin historique intact |

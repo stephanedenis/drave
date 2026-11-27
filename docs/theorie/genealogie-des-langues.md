@@ -168,5 +168,38 @@ large.
    confondues.
 7. **Des poids d'arêtes Glottolog** : la distance de chemin traite toutes les arêtes comme égales.
 
+## 8. Le natif et Nipada : deux sens, deux contrats (27/11)
+
+La confrontation du **modèle natif** avec Panini-Nipada déplace la question : avant de comparer deux
+représentations du sens, il faut savoir **ce que chacune promet**. Les deux bords emploient le même
+mot, et ce ne sont pas les mêmes objets.
+
+| bord | ce qu'il appelle « sens » | ce qu'il garantit | ce qu'il ne garantit pas |
+|---|---|---|---|
+| **Panini-Nipada** | une signature d'atomes, un code de positions | l'identité exacte (produit de premiers), la restitution d'un vocabulaire fermé | l'ordre dans la signature, la couverture hors lexique |
+| **Drave natif** | un état continu, `z` | la prédiction, l'ouverture des octets | l'identité discrète, la restitution exacte |
+
+**Ce que la mesure apprend, et qui vaut pour la théorie.** Les deux **lectures déclarées** du sens sont
+plus faibles que leurs architectures : la signature d'atomes est **exactement** invariante à l'ordre
+(elle est un sac par construction) ; la lecture `z` du natif **réagit** à l'ordre mais ne le sépare pas
+du contenu, ni d'un non-sens. L'ordre n'est porté, de part et d'autre, que **hors** de la lecture
+déclarée : chez Nipada, par les positions que le codec transporte ; chez Drave, par l'état de séquence
+et par la prédiction. Un contrat de sens qui ne dit pas **quelle invariance** il garantit (ordre,
+lexique, langue) ne dit rien : il promet un mot, pas une propriété.
+
+**La conséquence pour le contrat RSN.** Un code peut restituer sans modéliser ; un modèle peut modéliser
+sans identité. Le contrat doit donc **déclarer les deux** : ce qui est canonique (et à quelle
+tolérance), et ce qui est ordonné (et à quel niveau). Un bloc qui rend un sac ne peut pas se déclarer
+N2 sans le dire ; un bloc qui rend une séquence ne peut pas se déclarer RSN sans fournir son
+canoniseur. C'est la version « deux bords » de la règle déjà écrite : *le niveau est un contrat de
+port, pas un algorithme*.
+
+**Ce que cela ne dit pas.** Ni que Panini a tort, ni que le natif a tort : chacun tient sa promesse, et
+les promesses sont différentes. La confrontation ne classe pas les deux projets ; elle nomme ce qu'il
+faudrait construire pour qu'ils se comparent — une lecture du sens qui soit à la fois **exacte** et
+**ordonnée**, et un corpus où les deux instruments sont à force égale. C'est la mesure qui manque, pas
+la théorie. Les chiffres, le dispositif et les contrôles sont dans
+[`reports/rapport-ecart-natif-nipada.md`](../../reports/rapport-ecart-natif-nipada.md).
+
 *La théorie est là ; les mesures sont dans `reports/`. Ce qui manque n'est pas une opinion, c'est une
 signature V14 multilingue et un corpus équilibré.*

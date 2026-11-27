@@ -1,0 +1,823 @@
+{
+ "schema": "drave.ecart-natif-nipada",
+ "version": 1,
+ "date": "2026-11-27",
+ "corpus": {
+  "source": "data/udhr/articles.jsonl",
+  "langues": [
+   "eng",
+   "fra"
+  ],
+  "articles": {
+   "eng": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "fra": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "fenetre_octets": 192
+ },
+ "m1_invariance": {
+  "eng": {
+   "textes": [
+    {
+     "article": 1,
+     "octets": 170,
+     "denominateur": {
+      "v14": 0.6126519756838906,
+      "z_moyenne": 0.021171357571075133,
+      "derniere": 0.3520659503691317
+     },
+     "distances": {
+      "ordre": {
+       "v14": 0.0,
+       "z_moyenne": 0.01151822692898071,
+       "derniere": 0.3786094063613657
+      },
+      "ponctuation": {
+       "v14": 0.0,
+       "z_moyenne": 0.001811773329079558,
+       "derniere": 0.3513142099278168
+      },
+      "casse": {
+       "v14": 0.0,
+       "z_moyenne": 0.003643850027130635,
+       "derniere": 0.03448860928492281
+      },
+      "non_sens": {
+       "v14": 0.5,
+       "z_moyenne": 0.015729096219239902,
+       "derniere": 0.5205902854708567
+      }
+     },
+     "ratios": {
+      "v14": {
+       "ordre": 0.0,
+       "ponctuation": 0.0,
+       "casse": 0.0,
+       "non_sens": 0.8161240310077519
+      },
+      "z_moyenne": {
+       "ordre": 0.5440476308764071,
+       "ponctuation": 0.08557662506984674,
+       "casse": 0.17211225189021223,
+       "non_sens": 0.7429422589663975
+      },
+      "derniere": {
+       "ordre": 1.075393419796501,
+       "ponctuation": 0.997864773800117,
+       "casse": 0.09796064984064046,
+       "non_sens": 1.4786726320027024
+      }
+     }
+    },
+    {
+     "article": 2,
+     "octets": 190,
+     "denominateur": {
+      "v14": 0.7917485079700839,
+      "z_moyenne": 0.015319145503117193,
+      "derniere": 0.6069771510304522
+     },
+     "distances": {
+      "ordre": {
+       "v14": 0.0,
+       "z_moyenne": 0.04015006337291179,
+       "derniere": 0.5945537289952708
+      },
+      "ponctuation": {
+       "v14": 0.0,
+       "z_moyenne": 0.002833836289176883,
+       "derniere": 0.4987926378062467
+      },
+      "casse": {
+       "v14": 0.0,
+       "z_moyenne": 0.005164549607141855,
+       "derniere": 0.012980208251799463
+      },
+      "non_sens": {
+       "v14": 0.5,
+       "z_moyenne": 0.023758233950947782,
+       "derniere": 0.6195774176434119
+      }
+     },
+     "ratios": {
+      "v14": {
+       "ordre": 0.0,
+       "ponctuation": 0.0,
+       "casse": 0.0,
+       "non_sens": 0.6315136624405138
+      },
+      "z_moyenne": {
+       "ordre": 2.6209075019714327,
+       "ponctuation": 0.18498657699936621,
+       "casse": 0.3371303971289361,
+       "non_sens": 1.550885063798981
+      },
+      "derniere": {
+       "ordre": 0.9795323069178297,
+       "ponctuation": 0.8217650976802949,
+       "casse": 0.021385003092395223,
+       "non_sens": 1.0207590460226854
+      }
+     }
+    },
+    {
+     "article": 3,
+     "octets": 67,
+     "denominateur": {
+      "v14": 0.8364919354838709,
+      "z_moyenne": 0.02320846022580514,
+      "derniere": 0.3638043032930079
+     },
+     "distances": {
+      "ordre": {
+       "v14": 0.0,
+       "z_moyenne": 0.03466036183986047,
+       "derniere": 0.3951772439404076
+      },
+      "ponctuation": {
+       "v14": 0.0,
+       "z_moyenne": 0.004871321112944416,
+       "derniere": 0.36345651267466195
+      },
+      "casse": {
+       "v14": 0.0,
+       "z_moyenne": 0.010056677464896246,
+       "derniere": 0.010507194031514122
+      },
+      "non_sens": {
+       "v14": 0.5,
+       "z_moyenne": 0.028968315421766255,
+       "derniere": 0.4406201541695901
+      }
+     },
+     "ratios": {
+      "v14": {
+       "ordre": 0.0,
+       "ponctuation": 0.0,
+       "casse": 0.0,
+       "non_sens": 0.5977343938298385
+      },
+      "z_moyenne": {
+       "ordre": 1.4934365099034934,
+       "ponctuation": 0.20989419657957603,
+       "casse": 0.4333194605351017,
+       "non_sens": 1.2481791183008695
+      },
+      "derniere": {
+       "ordre": 1.0862357601694776,
+       "ponctuation": 0.999044017304914,
+       "casse": 0.028881445151712874,
+       "non_sens": 1.21114607546221
+      }
+     }
+    },
+    {
+     "article": 4,
+     "octets": 113,
+     "denominateur": {
+      "v14": 0.5686813186813187,
+      "z_moyenne": 0.030514462533819786,
+      "derniere": 0.4310474935562652
+     },
+     "distances": {
+      "ordre": {
+       "v14": 0.0,
+       "z_moyenne": 0.009725785990317445,
+       "derniere": 0.3934865021681484
+      },
+      "ponctuation": {
+       "v14": 0.0,
+       "z_moyenne": 0.0025229505332455826,
+       "derniere": 0.41074734058445383
+      },
+      "casse": {
+       "v14": 0.0,
+       "z_moyenne": 0.0017795049609686808,
+       "derniere": 0.021589119264314727
+      },
+      "non_sens": {
+       "v14": 0.49999999999999994,
+       "z_moyenne": 0.01343701653257845,
+       "derniere": 0.5240473249604081
+      }
+     },
+     "ratios": {
+      "v14": {
+       "ordre": 0.0,
+       "ponctuation": 0.0,
+       "casse": 0.0,
+       "non_sens": 0.8792270531400965
+      },
+      "z_moyenne": {
+       "ordre": 0.31872709471904226,
+       "ponctuation": 0.08268048406388762,
+       "casse": 0.05831677221895749,
+       "non_sens": 0.44034911372553054
+      },
+      "derniere": {
+       "ordre": 0.9128611302707553,
+       "ponctuation": 0.9529050666683402,
+       "casse": 0.050085244867562766,
+       "non_sens": 1.2157530963394954
+      }
+     }
+    },
+    {
+     "article": 5,
+     "octets": 95,
+     "denominateur": {
+      "v14": 0.7773809523809523,
+      "z_moyenne": 0.03840580156483331,
+      "derniere": 0.36545251070835993
+     },
+     "distances": {
+      "ordre": {
+       "v14": 0.0,
+       "z_moyenne": 0.01008241710295484,
+       "derniere": 0.290625453150383
+      },
+      "ponctuation": {
+       "v14": 0.0,
+       "z_moyenne": 0.002209153448353929,
+       "derniere": 0.29087702019422934
+      },
+      "casse": {
+       "v14": 0.0,
+       "z_moyenne": 0.0024050759519372855,
+       "derniere": 0.002289365015866629
+      },
+      "non_sens": {
+       "v14": 0.49999999999999994,
+       "z_moyenne": 0.01147397011572504,
+       "derniere": 0.31030133887666134
+      }
+     },
+     "ratios": {
+      "v14": {
+       "ordre": 0.0,
+       "ponctuation": 0.0,
+       "casse": 0.0,
+       "non_sens": 0.6431852986217458
+      },
+      "z_moyenne": {
+       "ordre": 0.2625232827372341,
+       "ponctuation": 0.05752134725334738,
+       "casse": 0.06262272505567283,
+       "non_sens": 0.29875616829284735
+      },
+      "derniere": {
+       "ordre": 0.7952482049912889,
+       "ponctuation": 0.7959365763568562,
+       "casse": 0.006264466514210375,
+       "non_sens": 0.8490879930615374
+      }
+     }
+    }
+   ],
+   "agregat": {
+    "v14": {
+     "casse": {
+      "moyenne": 0.0,
+      "ecart_type": 0.0,
+      "n": 5
+     },
+     "non_sens": {
+      "moyenne": 0.7135568878079893,
+      "ecart_type": 0.1123073675677094,
+      "n": 5
+     },
+     "ordre": {
+      "moyenne": 0.0,
+      "ecart_type": 0.0,
+      "n": 5
+     },
+     "ponctuation": {
+      "moyenne": 0.0,
+      "ecart_type": 0.0,
+      "n": 5
+     }
+    },
+    "z_moyenne": {
+     "casse": {
+      "moyenne": 0.21270032136577605,
+      "ecart_type": 0.14977356566990027,
+      "n": 5
+     },
+     "non_sens": {
+      "moyenne": 0.8562223446169253,
+      "ecart_type": 0.4759701388912041,
+      "n": 5
+     },
+     "ordre": {
+      "moyenne": 1.047928404041522,
+      "ecart_type": 0.9027992359951589,
+      "n": 5
+     },
+     "ponctuation": {
+      "moyenne": 0.12413184599320479,
+      "ecart_type": 0.06115579788139249,
+      "n": 5
+     }
+    },
+    "derniere": {
+     "casse": {
+      "moyenne": 0.04091536189330434,
+      "ecart_type": 0.031828246097970296,
+      "n": 5
+     },
+     "non_sens": {
+      "moyenne": 1.155083768577726,
+      "ecart_type": 0.211286557944506,
+      "n": 5
+     },
+     "ordre": {
+      "moyenne": 0.9698541644291705,
+      "ecart_type": 0.10817793093453683,
+      "n": 5
+     },
+     "ponctuation": {
+      "moyenne": 0.9135031063621044,
+      "ecart_type": 0.08743500908469143,
+      "n": 5
+     }
+    }
+   },
+   "n_denominateur_nul": 0
+  },
+  "fra": {
+   "textes": [
+    {
+     "article": 1,
+     "octets": 191,
+     "denominateur": {
+      "v14": 0.25,
+      "z_moyenne": 0.015370674288719521,
+      "derniere": 0.41571567787578584
+     },
+     "distances": {
+      "ordre": {
+       "v14": 0.0,
+       "z_moyenne": 0.014328034188094066,
+       "derniere": 0.4141862646066417
+      },
+      "ponctuation": {
+       "v14": 0.0,
+       "z_moyenne": 0.001589566417576127,
+       "derniere": 0.47007766399289075
+      },
+      "casse": {
+       "v14": 0.0,
+       "z_moyenne": 0.0034025352610577153,
+       "derniere": 0.00558257278765828
+      },
+      "non_sens": {
+       "v14": 0.0,
+       "z_moyenne": 0.014381358128525923,
+       "derniere": 0.41631027917338703
+      },
+      "diacritiques": {
+       "v14": 0.0,
+       "z_moyenne": 0.006210427633520643,
+       "derniere": 0.22055888743046514
+      }
+     },
+     "ratios": {
+      "v14": {
+       "ordre": 0.0,
+       "ponctuation": 0.0,
+       "casse": 0.0,
+       "non_sens": 0.0,
+       "diacritiques": 0.0
+      },
+      "z_moyenne": {
+       "ordre": 0.9321669250781897,
+       "ponctuation": 0.10341552932018758,
+       "casse": 0.2213653869144064,
+       "non_sens": 0.935636124895337,
+       "diacritiques": 0.4040439291644123
+      },
+      "derniere": {
+       "ordre": 0.9963210113292837,
+       "ponctuation": 1.1307672262804291,
+       "casse": 0.013428824277650481,
+       "non_sens": 1.0014303076098536,
+       "diacritiques": 0.5305522480111208
+      }
+     }
+    },
+    {
+     "article": 2,
+     "octets": 190,
+     "denominateur": {
+      "v14": 0.5,
+      "z_moyenne": 0.019428629022349986,
+      "derniere": 0.6685393953736842
+     },
+     "distances": {
+      "ordre": {
+       "v14": 0.0,
+       "z_moyenne": 0.02042447942470667,
+       "derniere": 0.24083129147801938
+      },
+      "ponctuation": {
+       "v14": 0.0,
+       "z_moyenne": 0.0016609490029613205,
+       "derniere": 0.6339865982581898
+      },
+      "casse": {
+       "v14": 0.0,
+       "z_moyenne": 0.0037683056585789965,
+       "derniere": 0.013639968779085798
+      },
+      "non_sens": {
+       "v14": 0.5,
+       "z_moyenne": 0.01685757953181577,
+       "derniere": 0.5910761398100928
+      },
+      "diacritiques": {
+       "v14": 0.0,
+       "z_moyenne": 0.007574128382085044,
+       "derniere": 0.28717930593560004
+      }
+     },
+     "ratios": {
+      "v14": {
+       "ordre": 0.0,
+       "ponctuation": 0.0,
+       "casse": 0.0,
+       "non_sens": 1.0,
+       "diacritiques": 0.0
+      },
+      "z_moyenne": {
+       "ordre": 1.0512568540585698,
+       "ponctuation": 0.08548976878659968,
+       "casse": 0.19395633393607317,
+       "non_sens": 0.8676669626263092,
+       "diacritiques": 0.3898436875485163
+      },
+      "derniere": {
+       "ordre": 0.36023500356834653,
+       "ponctuation": 0.9483159895219325,
+       "casse": 0.020402640253476243,
+       "non_sens": 0.8841306045692447,
+       "diacritiques": 0.429562278487836
+      }
+     }
+    },
+    {
+     "article": 3,
+     "octets": 81,
+     "denominateur": {
+      "v14": 0.0,
+      "z_moyenne": 0.03031762519568698,
+      "derniere": 0.35300031284870786
+     },
+     "distances": {
+      "ordre": {
+       "v14": 0.0,
+       "z_moyenne": 0.03160243832707924,
+       "derniere": 0.4200217336781638
+      },
+      "ponctuation": {
+       "v14": 0.0,
+       "z_moyenne": 0.0043685480520720965,
+       "derniere": 0.3989453056834512
+      },
+      "casse": {
+       "v14": 0.0,
+       "z_moyenne": 0.006171334718066412,
+       "derniere": 0.007301601959900483
+      },
+      "non_sens": {
+       "v14": 0.5,
+       "z_moyenne": 0.02416114967783467,
+       "derniere": 0.34921488261101297
+      },
+      "diacritiques": {
+       "v14": 0.0,
+       "z_moyenne": 0.011765208787788861,
+       "derniere": 0.21735316215320333
+      }
+     },
+     "ratios": {
+      "v14": {
+       "ordre": NaN,
+       "ponctuation": NaN,
+       "casse": NaN,
+       "non_sens": NaN,
+       "diacritiques": NaN
+      },
+      "z_moyenne": {
+       "ordre": 1.0423784225545158,
+       "ponctuation": 0.14409268614791013,
+       "casse": 0.20355600671995752,
+       "non_sens": 0.7969341108310773,
+       "diacritiques": 0.3880649856923026
+      },
+      "derniere": {
+       "ordre": 1.189862213686424,
+       "ponctuation": 1.1301556717158914,
+       "casse": 0.02068440648388284,
+       "non_sens": 0.9892764110967877,
+       "diacritiques": 0.6157307918487839
+      }
+     }
+    },
+    {
+     "article": 4,
+     "octets": 128,
+     "denominateur": {
+      "v14": 0.0,
+      "z_moyenne": 0.02661517027458149,
+      "derniere": 0.40194908492476594
+     },
+     "distances": {
+      "ordre": {
+       "v14": 0.0,
+       "z_moyenne": 0.021647827194985998,
+       "derniere": 0.33724643076337085
+      },
+      "ponctuation": {
+       "v14": 0.0,
+       "z_moyenne": 0.0023300075414773858,
+       "derniere": 0.3711974956268853
+      },
+      "casse": {
+       "v14": 0.0,
+       "z_moyenne": 0.0036276815504802107,
+       "derniere": 0.0043922004428369466
+      },
+      "non_sens": {
+       "v14": 0.0,
+       "z_moyenne": 0.019185183493278357,
+       "derniere": 0.4874935422042258
+      }
+     },
+     "ratios": {
+      "v14": {
+       "ordre": NaN,
+       "ponctuation": NaN,
+       "casse": NaN,
+       "non_sens": NaN
+      },
+      "z_moyenne": {
+       "ordre": 0.8133642194151395,
+       "ponctuation": 0.08754434096942947,
+       "casse": 0.1363012715325284,
+       "non_sens": 0.7208363987661933
+      },
+      "derniere": {
+       "ordre": 0.8390277361285555,
+       "ponctuation": 0.9234938193636228,
+       "casse": 0.010927255733544083,
+       "non_sens": 1.2128241125252754
+      }
+     }
+    },
+    {
+     "article": 5,
+     "octets": 99,
+     "denominateur": {
+      "v14": 0.0,
+      "z_moyenne": 0.021285666488416843,
+      "derniere": 0.40656444198949343
+     },
+     "distances": {
+      "ordre": {
+       "v14": 0.0,
+       "z_moyenne": 0.018475141121818212,
+       "derniere": 0.39490767402454025
+      },
+      "ponctuation": {
+       "v14": 0.0,
+       "z_moyenne": 0.003275899681220329,
+       "derniere": 0.41714522288554357
+      },
+      "casse": {
+       "v14": 0.0,
+       "z_moyenne": 0.003804750175134153,
+       "derniere": 0.05609029080182337
+      },
+      "non_sens": {
+       "v14": 0.0,
+       "z_moyenne": 0.029938219814490186,
+       "derniere": 0.6132468630702874
+      },
+      "diacritiques": {
+       "v14": 0.0,
+       "z_moyenne": 0.0051985513738143085,
+       "derniere": 0.200787361879741
+      }
+     },
+     "ratios": {
+      "v14": {
+       "ordre": NaN,
+       "ponctuation": NaN,
+       "casse": NaN,
+       "non_sens": NaN,
+       "diacritiques": NaN
+      },
+      "z_moyenne": {
+       "ordre": 0.867961599035292,
+       "ponctuation": 0.15390167289349366,
+       "casse": 0.17874705390148848,
+       "non_sens": 1.4064967066350427,
+       "diacritiques": 0.24422779416577053
+      },
+      "derniere": {
+       "ordre": 0.9713286092902969,
+       "ponctuation": 1.0260248556029,
+       "casse": 0.1379616243057303,
+       "non_sens": 1.5083632500407773,
+       "diacritiques": 0.493863558006211
+      }
+     }
+    }
+   ],
+   "agregat": {
+    "v14": {
+     "casse": {
+      "moyenne": 0.0,
+      "ecart_type": 0.0,
+      "n": 2
+     },
+     "diacritiques": {
+      "moyenne": 0.0,
+      "ecart_type": 0.0,
+      "n": 2
+     },
+     "non_sens": {
+      "moyenne": 0.5,
+      "ecart_type": 0.5,
+      "n": 2
+     },
+     "ordre": {
+      "moyenne": 0.0,
+      "ecart_type": 0.0,
+      "n": 2
+     },
+     "ponctuation": {
+      "moyenne": 0.0,
+      "ecart_type": 0.0,
+      "n": 2
+     }
+    },
+    "z_moyenne": {
+     "casse": {
+      "moyenne": 0.18678521060089082,
+      "ecart_type": 0.028780942560005917,
+      "n": 5
+     },
+     "diacritiques": {
+      "moyenne": 0.3565450991427504,
+      "ecart_type": 0.0651414136487532,
+      "n": 4
+     },
+     "non_sens": {
+      "moyenne": 0.9455140607507918,
+      "ecart_type": 0.24133743904443103,
+      "n": 5
+     },
+     "ordre": {
+      "moyenne": 0.9414256040283414,
+      "ecart_type": 0.09395400624364292,
+      "n": 5
+     },
+     "ponctuation": {
+      "moyenne": 0.11488879962352412,
+      "ecart_type": 0.02870027746763877,
+      "n": 5
+     }
+    },
+    "derniere": {
+     "casse": {
+      "moyenne": 0.04068095021085679,
+      "ecart_type": 0.048790494711642304,
+      "n": 5
+     },
+     "diacritiques": {
+      "moyenne": 0.517427219088488,
+      "ecart_type": 0.06728921293939923,
+      "n": 4
+     },
+     "non_sens": {
+      "moyenne": 1.1192049371683876,
+      "ecart_type": 0.2219103285446215,
+      "n": 5
+     },
+     "ordre": {
+      "moyenne": 0.8713549148005815,
+      "ecart_type": 0.2790508105897706,
+      "n": 5
+     },
+     "ponctuation": {
+      "moyenne": 1.0317515124969552,
+      "ecart_type": 0.08740880887357418,
+      "n": 5
+     }
+    }
+   },
+   "n_denominateur_nul": 3
+  }
+ },
+ "m2_restitution": [
+  {
+   "article": 1,
+   "tokens": 30,
+   "wer": 0.0333,
+   "wer_melange": 0.0333,
+   "identique": true,
+   "couverts": 17,
+   "couverture": 0.5666666666666667,
+   "reconstruit": "all human beings are born free and equal in dignity and rights they are endowed with reason and conscience and should ac",
+   "reconstruit_melange": "are and conscience and free all equal a brotherhood endowed should in act beings and born one and rights toward dignity ",
+   "wer_non_sens": 0.963
+  },
+  {
+   "article": 2,
+   "tokens": 77,
+   "wer": 0.1169,
+   "wer_melange": 0.1169,
+   "identique": true,
+   "couverts": 45,
+   "couverture": 0.5844155844155844,
+   "reconstruit": "existent is entitled to all the rights and freedoms existent forth in this mortal existent distinction of any kind such ",
+   "reconstruit_melange": "or no other in sovereignty person shall is kind freedoms country it status of existent made entitled language and forth ",
+   "wer_non_sens": 0.9077
+  },
+  {
+   "article": 3,
+   "tokens": 12,
+   "wer": 0.25,
+   "wer_melange": 0.25,
+   "identique": true,
+   "couverts": 3,
+   "couverture": 0.25,
+   "reconstruit": "existent has the existent to life liberty and the existent of person",
+   "reconstruit_melange": "has existent the life of the existent and to existent person liberty",
+   "wer_non_sens": 1.0
+  },
+  {
+   "article": 4,
+   "tokens": 20,
+   "wer": 0.2,
+   "wer_melange": 0.2,
+   "identique": true,
+   "couverts": 8,
+   "couverture": 0.4,
+   "reconstruit": "no one shall be existent in slavery or slavery and the slave existent shall be blister in all their form",
+   "reconstruit_melange": "and their in shall no all the shall be slavery in or existent form slavery be blister one existent slave",
+   "wer_non_sens": 1.0
+  },
+  {
+   "article": 5,
+   "tokens": 16,
+   "wer": 0.3125,
+   "wer_melange": 0.3125,
+   "identique": true,
+   "couverts": 6,
+   "couverture": 0.375,
+   "reconstruit": "no one shall be sell to torture or to existent existent or blister treatment or mortal",
+   "reconstruit_melange": "existent or to one existent shall be or treatment or to sell no torture mortal blister",
+   "wer_non_sens": 0.8462
+  }
+ ],
+ "m3_cout": {
+  "natif": {
+   "parametres": 34301224,
+   "drvm_octets": 137224476,
+   "corpus_octets": 1017487092,
+   "pas": 30000,
+   "duree_s": 13331.2,
+   "ppl_val": 2.4038,
+   "vocab": 256,
+   "fenetre": 1024
+  },
+  "nipada": {
+   "atomes": 14,
+   "lexique_en": 7542,
+   "graphe_octets": 33200274,
+   "parametres_entraines": 0
+  },
+  "rapports": {
+   "parametres_par_mot_de_lexique": 4548.0,
+   "octets_modele_par_octet_corpus": 0.134866
+  }
+ },
+ "controles": {
+  "m2_tous_identiques": true,
+  "m2_wer_moyen": 0.18254,
+  "m2_wer_non_sens_moyen": 0.94338
+ }
+}

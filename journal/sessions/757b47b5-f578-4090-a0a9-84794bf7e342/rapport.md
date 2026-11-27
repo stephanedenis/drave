@@ -7,12 +7,12 @@
 | Identifiant | `757b47b5-f578-4090-a0a9-84794bf7e342` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-26 17:08 |
-| Durée | 4.4 h |
-| Tours | 3 |
-| Messages | 192 |
-| Appels d'outils | 191 |
+| Durée | 16.0 h |
+| Tours | 4 |
+| Messages | 220 |
+| Appels d'outils | 216 |
 | Fichiers touchés | 5 |
-| Commandes | 145 |
+| Commandes | 169 |
 | Sous-agents | 6 |
 | Commits | 6 |
 | Compactages de contexte | 0 |
@@ -24,6 +24,8 @@
 **Tour 2** — applique ça. assure-toi aussi qu'on utilise beaucoup les subagents pour toutes les tâches agin que l'agent principal soit toujours en coordination
 
 **Tour 3** — as-tu des travaux de nuit de planifié? Si oui, go!
+
+**Tour 4** — fais La passe complète des 94 portes
 
 ## 2. Déroulé, étape par étape
 
@@ -131,7 +133,7 @@ Six sous-agents en deux vagues, briefs autoporteurs, aucun ne touchant `en-cours
 
 ### Tour 3 — as-tu des travaux de nuit de planifié? Si oui, go!
 
-*19 appels d'outils.* Actions notables :
+*20 appels d'outils.* Actions notables :
 
 - bash — Inventory prepared night scripts and plans
 - bash — Read the never-waiting queue and remaining work
@@ -147,11 +149,66 @@ Six sous-agents en deux vagues, briefs autoporteurs, aucun ne touchant `en-cours
 - bash — Check GPU guard allowlist rules
 - bash — Read GPU guard implementation
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-26-11/nuit-suite.sh`
-- … et 5 autres
+- … et 6 autres
 
 **Synthèse produite :**
 
-⏵ Versionnage du script de nuit et mise à jour de l'état
+⏵ Bilan de la nuit lancée
+
+\## Réponse courte : non, rien n'était planifié — je l'ai donc préparé et lancé
+
+Le dépôt n'avait aucune campagne de nuit prête pour les prochaines actions : les trois `tools/nuit-*.sh` sont pour **Listes** (chantier clos), et la chaîne du **palier 1** s'est arrêtée le 21/11 à 110 000 pas sur un plateau. Un entraînement « données neuves » n'était pas préparé non plus (`data/wiki_mix_v2` = 6,9 Go bruts, sans cache `.canal` ni val propre) — l'improviser à 21 h aurait été une expérience sans contrôle, je ne l'ai pas fait.
+
+J'ai donc préparé la **suite contrôlée du palier 1**, qui est l'action nommée dans l'état (« un run `--compteur-suite` »), et je l'ai lancée.
+
+\## Ce qui tourne depuis 21 h 30
+
+| | graine 1 (`q1`) | graine 2 (`q2`) |
+|---|---|---|
+| GPU | 0 (8,3 Go) | 1 (8,3 Go) |
+| départ | `p111.pt` (110 k pas) | `p211.pt` (110 k pas) |
+| à faire | 8 tranches × 10 000 pas → **190 k** | idem |
+| débit | 2,5 pas/s → **~67 min/tranche** | idem |
+| fin estimée | **~07 h 00** | ~07 h 00 |
+
+**La question de la nuit** : le plateau de 7,03 (wikitext2) est-il **la capacité** du 142 M, ou une **spécialisation** qui s'aggrave ? Le run de 30 k → 110 k a montré wikitext2 qui plafonne pendant que le val du corpus continue de baisser. On poursuit 80 k pas de plus, **même recette**, et on mesure à chaque tranche :
+
+- `reports/ppl-wikitext2-q1*.json` — le hors-domaine ;
+- `work/nuit-26-11/eval-q1*.json` — **la porte propre** (val/test du corpus dédupliqué, littérature, anglais, `permute`) ;
+- `reports/banc-generation-q1*.json` + `banc-grammaticalite-q1*.json` — la génération et sa grammaticalité ;
+- `work/nuit-26-11/q1.chaine.log` / `q2.chaine.log` — le journal horodaté, une ligne par tranche.
+
+**Contrôles** : la courbe 30 k→110 k est le témoin (même corpus, même recette) ; `permute` (mêmes octets de val, ordre détruit) doit rester ~500 et le signalerait si la mesure déraille ; chaque tranche repart du checkpoint précédent (`--init` + `--compteur-suite`), donc une panne ne perd qu'une tranche ; une erreur d'entraînement **arrête la chaîne** et le dit dans le log (pas de mort silencieuse). Le `hauru-gpu-guard` ne touche que les `llama-server`, pas les tâches Drave.
+
+\## Ce que je n'ai pas lancé, et pourquoi
+
+- **La passe complète des 94 portes** (la dette d'aujourd'hui) : elle contient des portes GPU et durerait ~1 h 30 ; elle **concurrencerait l'entraînement**. Elle est notée « à rejouer » dans l'état — à faire au matin, ou demain nuit.
+- **Un run 
+… [717 caractères tronqués]
+
+### Tour 4 — fais La passe complète des 94 portes
+
+*24 appels d'outils.* Actions notables :
+
+- bash — Pause training processes with SIGSTOP
+- job_kill
+- bash — Inspect process states after the self-stop incident
+- bash — Locate the training processes and check GPU/logs
+- bash — Launch the full 94-gate pass on the idle machine
+- bash — Read night results per tranche
+- bash — Inspect night result JSON structure
+- bash — Print the night curve for both seeds
+- bash — Check full gate pass progress
+- bash — Poll gate pass after seven minutes
+- bash — Check whether the doc gate verifies counters
+- bash — Poll gate pass
+- bash — Verify step counters and night artifacts
+- bash — Scan night logs for errors (read-only)
+- … et 7 autres
+
+**Synthèse produite :**
+
+⏵ La seconde session rédige un autre résultat (Nipada) ; ma passe continue sur un arbre mouvant
 
 ## 3. Travail accompli
 
@@ -216,7 +273,7 @@ Six sous-agents en deux vagues, briefs autoporteurs, aucun ne touchant `en-cours
 - **T2** Inspect commit hook and session dir
 - **T2** Check session status, timers, archiver CLI
 - **T2** Inspect sessions gate and plan template
-- … et 105 autres
+- … et 129 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -344,11 +401,12 @@ Six sous-agents en deux vagues, briefs autoporteurs, aucun ne touchant `en-cours
 
 ## 5. Erreurs rencontrées
 
-3 sorties en erreur ou divergentes. Les premières :
+4 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : seq    4 11-24 20:15:25 agent/inbox/spliced        SPLICED: étudie la faisabilité d'optimiser les flux d'événement en utilisant une approche une appro target=next-turn seq    5 11-24 20:15:25 turn/sta
 - **T2** : diff drave-core vs HEAD : (vide = identique) === noyaux lot dans le PTX committé === 17 0 === .cu === 0 [exit code: 1]
 - **T3** : #!/bin/bash # nuit-24-11.sh — la nuit du 24 au 25/11 : le PAS d'apprentissage (l'artefact) et les listes longues. # # POURQUOI CETTE CAMPAGNE. Le plan 2×2 du 24/11 a montré que le signe de l'écart den
+- **T4** : === q1 === tranche    pas     wl2 propre_val propre_test  litter anglais  permute [stderr] Traceback (most recent call last):   File "<stdin>", line 13, in <module> TypeError: list indices must be int
 
 ## 6. Commits
 

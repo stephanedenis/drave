@@ -491,6 +491,14 @@ c'est ce qui transforme « ça a l'air de marcher » en « voici le premier pas 
 Les trois leçons sont écrites dans [`roadmap.md`](../pilotage/roadmap.md) § N, avec leurs fiches. Elles ne
 condamnent pas le natif : elles disent **où** il faut changer de schéma, ce qui est plus utile qu'un score.
 
+**La quatrième leçon (27/11) : `z` n'est pas un canoniseur.** Le protocole sémantique définit `z` comme la
+**moyenne des états cachés** et arrête l'étage 1 sur sa convergence. Mesuré sur la DUDH, `z` **réagit** à
+l'ordre des mots, mais ne le sépare pas du contenu, et il ne sépare pas non plus un texte d'un non-sens :
+c'est une **statistique de bas niveau**, pas un **quotient**. La sonde de neutralité doit donc inclure une
+**sonde d'ordre**, et le contrat RSN doit exiger un **canoniseur explicite** — pas un état moyenné. C'est la
+même leçon que la RSN comme quotient, appliquée au modèle : le corps est un contrat, pas un pooling. Voir
+[`reports/rapport-ecart-natif-nipada.md`](../../reports/rapport-ecart-natif-nipada.md).
+
 ## 7. L'objectif d'entraînement
 
 **Le prochain octet ne suffit pas** : il n'apprend ni à sortir tôt, ni à penser, ni à se décomposer. Le natif a
