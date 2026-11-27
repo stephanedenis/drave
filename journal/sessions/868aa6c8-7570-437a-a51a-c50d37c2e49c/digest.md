@@ -2693,3 +2693,317 @@ index 74ed196f8..23439519b 100644
 ⏵ Commit du résultat (fichiers explicites)
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/ecart_natif_nipada.py reports/rapport-ecart-natif-nipada.md reports/ecart-natif-nipada.json reports/INDEX.md reports/README.md docs/theorie/genealogie-des-langues.md docs/theorie/modele-natif.md docs/pilotage/en-cours.m … [327 caractères tronqués]`
+
+  ```
+M  docs/pilotage/en-cours.md
+M  docs/theorie/genealogie-des-langues.md
+M  docs/theorie/modele-natif.md
+ M journal/README.md
+M  reports/INDEX.md
+M  reports/README.md
+A  reports/ecart-natif-nipada.json
+A  reports/rapport-ecart-natif-nipada.md
+A  tools/ecart_natif_nipada.py
+[still running after 60000ms; moved to background job bash-110]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_output** `{"job_id": "bash-110", "timeout_ms": 120000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "ps -eo pid,etime,cmd | grep -E \"git commit|pre-commit|revue_documentation\" | grep -v grep | head -5; echo \"---\"; ls -la /home/stephane/Data13TB/stephane/GitHub/Qtrinet/.git/hooks/pre-commit 2>/dev/null; tail -5 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/.git/hooks/pre-commit 2> … [58 caractères tronqués]`
+
+  ```
+1738540       01:03 git commit -m NATIF × NIPADA — L'ÉCART MESURÉ : LE SAC V14 (0,000 SUR L'ORDRE) CONTRE z (0,94–1,05) ; LA DTP EST UN CODEC DE POSITIONS (WER IDENTIQUE, 5/5)
+1738560       01:03 /bin/sh .git/hooks/pre-commit
+---
+-rwxr-xr-x. 1 stephane stephane 1470 31 oct 12:55 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/.git/hooks/pre-commit
+# Le journal du jour, par thème (sources : git + journal/sessions). L'index README est
+# régénéré ensuite pour lister les fichiers produits.
+python3 tools/journal_auto.py --quiet >/dev/null || { echo "  ⛔ journal du jour en échec"; exit 1; }
+git add journal || { echo "  ⛔ journal non ajouté à l'index"; exit 1; }
+exit 0
+  ```
+
+- **job_output** `{"job_id": "bash-110", "timeout_ms": 180000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "ps -eo pid,etime,pcpu,cmd | grep -E \"journal_auto|git commit|pre-commit\" | grep -v grep | head -5; echo \"---\"; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -1; git status --short | grep \"^M  journal\" | head -3", "description": "Check hook progress and gi … [9 caractères tronqués]`
+
+  ```
+1738540       01:08  0.0 git commit -m NATIF × NIPADA — L'ÉCART MESURÉ : LE SAC V14 (0,000 SUR L'ORDRE) CONTRE z (0,94–1,05) ; LA DTP EST UN CODEC DE POSITIONS (WER IDENTIQUE, 5/5)
+1738560       01:08  0.0 /bin/sh .git/hooks/pre-commit
+---
+afd808e84 ÉTAT — NUIT DU 26-27/11 : LE PALIER 1 CONTINUÉ (2 GRAINES, 80 K PAS) ; WIKITEXT2 ET PORTE PROPRE À CHAQUE TRANCHE
+  ```
+
+- **bash** `{"command": "cat /home/stephane/Data13TB/stephane/GitHub/Qtrinet/.git/hooks/pre-commit; echo \"--- enfants ---\"; ps --ppid 1738560 -o pid,etime,pcpu,cmd 2>/dev/null | head -5", "description": "Read the full pre-commit hook and children"}`
+
+  ```
+#!/bin/sh
+# pre-commit — l'état accompagne le fait, le journal accompagne le code.
+#
+# Versionné dans tools/hooks/ et installé par tools/installe_hooks.sh : un hook qui
+# ne vit que dans .git/hooks ne survit ni au clone ni au nettoyage.
+set -u
+cd "$(git rev-parse --show-toplevel)" || exit 0
+
+# 1. Aucun fait (reports/, roadmap, backlog) ne se commite sans sa ligne d'état.
+#    C'est la garantie de fraîcheur de docs/pilotage/en-cours.md : elle ne dépend
+#    pas de la survie d'une session « principale », elle est vérifiée au commit.
+if ! python3 tools/verifie_etat_a_jour.py --index; then
+    echo "  ⛔ commit refusé : un fait sans ligne d'état."
+    echo "     mets docs/pilotage/en-cours.md à jour, puis :"
+    echo "     git add docs/pilotage/en-cours.md"
+    exit 1
+fi
+
+# 2. Archive les traces de session DSH avant chaque commit : le journal doit
+#    accompagner le code, pas le suivre.
+python3 tools/archive_sessions.py --quiet >/dev/null || { echo "  ⛔ archivage des sessions en échec"; exit 1; }
+python3 tools/session_report.py --quiet >/dev/null || { echo "  ⛔ rapport de session en échec"; exit 1; }
+# Le journal du jour, par thème (sources : git + journal/sessions). L'index README est
+… [346 caractères tronqués]
+  ```
+
+- **job_output** `{"job_id": "bash-110", "timeout_ms": 240000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "ps --ppid 1738560 -o pid,etime,pcpu,cmd 2>/dev/null | head -5; echo \"---\"; ps -eo pid,etime,cmd | grep \"archive_sessions\\|session_report\\|journal_auto\" | grep -v grep | head -3", "description": "Check hook child progress"}`
+
+  ```
+PID     ELAPSED %CPU CMD
+1738564       01:16 40.6 python3 tools/archive_sessions.py --quiet
+---
+1738564       01:16 python3 tools/archive_sessions.py --quiet
+1739641       00:35 /usr/bin/python3 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/session_report.py --repo /home/stephane/Data13TB/stephane/GitHub/Qtrinet --quiet
+  ```
+
+- **bash** `{"command": "sleep 120; ps --ppid 1738560 -o pid,etime,pcpu,cmd 2>/dev/null | head -4; echo \"--- git ---\"; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -1", "description": "Wait for commit hook", "timeoutMs": 150000}`
+
+  ```
+PID     ELAPSED %CPU CMD
+--- git ---
+620af0fea NATIF × NIPADA — L'ÉCART MESURÉ : LE SAC V14 (0,000 SUR L'ORDRE) CONTRE z (0,94–1,05) ; LA DTP EST UN CODEC DE POSITIONS (WER IDENTIQUE, 5/5)
+  ```
+
+### 👤 Utilisateur
+
+background job bash-110 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/ecart_natif_nipada.py reports/rapport-ecart-natif-nipada.md reports/ecart-natif-nipada.json reports/INDEX.md reports/README.md docs/theorie/genealogie-des-langues.md docs/theorie/modele-natif.md docs/pilotage/en-cours.md && git status --short | grep -E "ecart|genealogie|modele-natif|en-cours|INDEX|README" | head -10 && git commit -m "NATIF × NIPADA — L'ÉCART MESURÉ : LE SAC V14 (0,000 SUR L'ORDRE) CONTRE z (0,94–1,05) ; LA DTP EST UN CODEC DE POSITIONS (WER IDENTIQUE, 5/5)" 2>&1 | tail -20) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Vérification du contenu du commit et de la fraîcheur de l'état
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git show --stat --oneline HEAD | head -25; echo \"=== etat a jour ===\"; python3 tools/verifie_etat_a_jour.py --head 2>&1 | tail -4", "description": "Inspect commit contents and state freshness"}`
+
+  ```
+620af0fea NATIF × NIPADA — L'ÉCART MESURÉ : LE SAC V14 (0,000 SUR L'ORDRE) CONTRE z (0,94–1,05) ; LA DTP EST UN CODEC DE POSITIONS (WER IDENTIQUE, 5/5)
+ docs/pilotage/en-cours.md                          |    8 +-
+ docs/theorie/genealogie-des-langues.md             |   33 +
+ docs/theorie/modele-natif.md                       |    8 +
+ journal/2026-11-27/README.md                       |   26 +
+ journal/README.md                                  |    5 +-
+ .../757b47b5-f578-4090-a0a9-84794bf7e342/digest.md |  466 ++++
+ .../rapport.md                                     |   78 +-
+ .../868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md | 2695 ++++++++++++++++++++
+ .../rapport.md                                     |  149 ++
+ journal/sessions/MANIFEST.md                       |    5 +-
+ reports/INDEX.md                                   |    3 +-
+ reports/README.md                                  |    1 +
+ reports/ecart-natif-nipada.json                    |  823 ++++++
+ reports/rapport-ecart-natif-nipada.md              |  247 ++
+ tools/ecart_natif_nipada.py                        |  354 +++
+ 15 files changed, 4882 insertions(+), 19 deletions(-)
+=== etat a jour ===
+  état · dernier fait 
+… [79 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ps -eo pid,etime,cmd | grep -E \"toutes-les-portes|porte-\" | grep -v grep | head -3; echo \"---\"; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls journal/2026-11-27/ && head -30 journal/2026-11-27/README.md", "description": "Check gate pass contention and journal day"}`
+
+  ```
+1438333       58:32 bash tools/toutes-les-portes.sh
+1692529       13:03 timeout 1800 bash tools/porte-indice.sh
+1692530       13:03 bash tools/porte-indice.sh
+---
+README.md
+# 2026-11-27
+
+> **Généré** par `tools/journal_auto.py` — index de la journée, dans le dossier
+> [`journal/2026-11-27/`](README.md). Le récit écrit à la main est conservé plus bas, dans
+> le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
+> [l'index des sessions](../README.md#sessions).
+
+**0 commits** · **2 session(s)** · **0 thème(s)**
+
+## Thèmes du jour
+
+| thème | commits | fichier |
+|---|---|---|
+
+## Sessions DSH
+
+| session | titre | début | durée | liens |
+|---|---|---|---|---|
+| `757b47b5-f578-4090-a0a9-84794bf7e342` | Session bloquée plusieurs heures | 2026-11-26 17:08 | 16.0 h | [rapport](../sessions/757b47b5-f578-4090-a0a9-84794bf7e342/rapport.md) · [digest](../sessions/757b47b5-f578-4090-a0a9-84794bf7e342/digest.md) |
+| `868aa6c8-7570-437a-a51a-c50d37c2e49c` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 1.0 h | [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md) |
+
+##
+… [74 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Relance de la passe ciblée après commit, et journal du jour
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && DELAI=600 JOURNAUX=work/portes-1127-09h20 PORTES=\"document budget etat sessions tableaux registre produit ressources memoire bloc-tableaux\" nohup bash tools/toutes-les-portes.sh > /tmp/portes2.log 2>&1 & echo \"pid $!\"", "descript … [69 caractères tronqués]`
+
+  ```
+started background job bash-118
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/journal_auto.py --jour 2026-11-27 --quiet && sed -n '1,25p' journal/2026-11-27/README.md", "description": "Regenerate journal index after commit"}`
+
+  ```
+# 2026-11-27
+
+> **Généré** par `tools/journal_auto.py` — index de la journée, dans le dossier
+> [`journal/2026-11-27/`](README.md). Le récit écrit à la main est conservé plus bas, dans
+> le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
+> [l'index des sessions](../README.md#sessions).
+
+**1 commits** · **2 session(s)** · **1 thème(s)**
+
+## Thèmes du jour
+
+| thème | commits | fichier |
+|---|---|---|
+| mesures | 1 | [mesures.md](mesures.md) |
+
+## Sessions DSH
+
+| session | titre | début | durée | liens |
+|---|---|---|---|---|
+| `757b47b5-f578-4090-a0a9-84794bf7e342` | Session bloquée plusieurs heures | 2026-11-26 17:08 | 16.0 h | [rapport](../sessions/757b47b5-f578-4090-a0a9-84794bf7e342/rapport.md) · [digest](../sessions/757b47b5-f578-4090-a0a9-84794bf7e342/digest.md) |
+| `868aa6c8-7570-437a-a51a-c50d37c2e49c` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 1.0 h | [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md) |
+
+## Tous les commits (heure réelle)
+
+| heure | commit | fait |
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -20 journal/2026-11-27/mesures.md", "description": "Read journal theme notes block"}`
+
+  ```
+## Chiffres du jour
+
+`0,000`
+
+*Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
+
+## Sessions actives ce jour
+
+- `757b47b5-f578-4090-a0a9-84794bf7e342` — Session bloquée plusieurs heures (début 2026-11-26 17:08, 16.0 h) → [rapport](../sessions/757b47b5-f578-4090-a0a9-84794bf7e342/rapport.md) · [digest](../sessions/757b47b5-f578-4090-a0a9-84794bf7e342/digest.md)
+- `868aa6c8-7570-437a-a51a-c50d37c2e49c` — Comparaison Drave natif et Panini-nipada (début 2026-11-27 08:10, 1.0 h) → [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md)
+
+## Mesures et rapports touchés
+
+- [reports/INDEX.md](../../reports/INDEX.md)
+- [reports/README.md](../../reports/README.md)
+- [reports/rapport-ecart-natif-nipada.md](../../reports/rapport-ecart-natif-nipada.md)
+
+<!-- notes -->
+
+<!-- /notes -->
+  ```
+
+### 👤 Utilisateur
+
+background job bash-118 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && DELAI=600 JOURNAUX=work/portes-1127-09h20 PORTES="document budget etat sessions tableaux registre produit ressources memoire bloc-tableaux" nohup bash tools/toutes-les-portes.sh > /tmp/portes2.log 2>&1 & echo "pid $!") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('journal/2026-11-27/mesures.md')\ns=p.read_text()\nnote = \"\"\"La question du jour : **l'écart entre le modèle natif Drave et Panini-Nipada**. Le piège était de le\ntraiter comme un c … [1713 caractères tronqués]`
+
+  ```
+ok
+   (**0,94–1,05**), et le non-sens aussi (**0,86–0,95**). Le premier passage, sur un seul texte,
+   donnait **0,60** ; les cinq articles ont tranché contre lui. À 34,3 M, sur 192 octets, `z` est une
+   statistique de bas niveau, pas un canoniseur.
+3. **La DTP est un codec de positions** : le WER est **identique** sur un texte mélangé (**5/5**),
+   **0,183** sur la DUDH, **0,943** sur un non-sens. La restitution de Nipada ne modélise pas l'ordre :
+   elle le copie. Ce n'est pas un défaut — c'est une **unité** différente de celle du générateur natif.
+
+La conséquence est pour nous : **`z` n'est pas un canoniseur**, et la sonde de neutralité du protocole
+sémantique doit inclure une **sonde d'ordre**. L'identité **exacte et ordonnée** manque aux deux bords :
+c'est la prochaine mesure, pas un score.
+
+<!-- /notes -->
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat /tmp/portes2.log | tail -16; echo \"=== registre ===\"; awk '$1 ~ /^porte-/ {print $1, $2}' work/portes-1127-09h20/registre.txt 2>/dev/null", "description": "Read rerun gate results"}`
+
+  ```
+=== PASSE COMPLÈTE DES PORTES (10 portes, borne 600 s) ===
+    journaux : work/portes-1127-09h20
+  porte-bloc-tableaux    ✅                           2 s  ✅ porte bloc tableaux verte
+=== registre ===
+porte-bloc-tableaux 0
+  ```
+
+- **bash** `{"command": "sleep 150; tail -14 /tmp/portes2.log; ps -eo pid,etime,cmd | grep \"portes-1127-09h20\\|PORTES=\" | grep -v grep | head -2", "description": "Wait for targeted gate rerun", "timeoutMs": 180000}`
+
+  ```
+=== PASSE COMPLÈTE DES PORTES (10 portes, borne 600 s) ===
+    journaux : work/portes-1127-09h20
+  porte-bloc-tableaux    ✅                           2 s  ✅ porte bloc tableaux verte
+  porte-budget           ✅                          49 s    ✅ paires depassees : nommees (total, budget, pas, plafond), code 9, AUCUNE perplexite
+  porte-document         ✅                           6 s  ✅ porte document verte
+  porte-etat             ✅                           0 s  ✅ porte état verte : aucun fait commité après le dernier état
+  porte-memoire          ✅                           8 s  PORTE TENUE : la mémoire retient les K derniers signaux HORS du réseau, exactement, sans
+1759448       02:51 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && DELAI=600 JOURNAUX=work/portes-1127-09h20 PORTES="document budget etat sessions tableaux registre produit ressources memoire bloc-tableaux" nohup bash tools/toutes-les-portes.sh > /tmp/portes2.log 2>&1 & echo "pid $!"
+  ```
+
+- **bash** `{"command": "sleep 180; tail -16 /tmp/portes2.log; echo \"=== registre ===\"; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && awk '$1 ~ /^porte-/ {print $1, $2}' work/portes-1127-09h20/registre.txt 2>/dev/null", "description": "Wait for the rest of the gates", "timeoutMs": 200000}`
+
+  ```
+=== PASSE COMPLÈTE DES PORTES (10 portes, borne 600 s) ===
+    journaux : work/portes-1127-09h20
+  porte-bloc-tableaux    ✅                           2 s  ✅ porte bloc tableaux verte
+  porte-budget           ✅                          49 s    ✅ paires depassees : nommees (total, budget, pas, plafond), code 9, AUCUNE perplexite
+  porte-document         ✅                           6 s  ✅ porte document verte
+  porte-etat             ✅                           0 s  ✅ porte état verte : aucun fait commité après le dernier état
+  porte-memoire          ✅                           8 s  PORTE TENUE : la mémoire retient les K derniers signaux HORS du réseau, exactement, sans
+  porte-produit          ✅                         163 s  ✅ porte produit verte
+  porte-registre         ✅                          17 s    ✅ région absente : refusée en la nommant (code 2), rien n'est calculé
+  porte-ressources       ✅                           1 s  ✅ porte ressources verte : autotest 9 cas, registre cohérent, GPU réservés à Drave
+  porte-sessions         ✅                           0 s  PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+  porte-tableaux         ✅    
+… [426 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour de l'état (passe 10/10) et commit de clôture
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib, re\np=pathlib.Path('docs/pilotage/en-cours.md')\ns=p.read_text()\ns=s.replace(\"**Mis à jour : 2026-11-27, 9 h 01 HNE (fiche de l'écart natif × Nipada ; passe ciblée à rejouer)**\",\n            \"** … [819 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1630 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+73:| dernière passe | **27/11 9 h 20** : passe **ciblée** sur les changements — **10/10 vertes** (`document`, `budget`, `etat`, `sessions`, `tableaux`, `registre`, `produit`, `ressources`, `memoire`, `bloc-tableaux`) ; la passe **complète** du 26/11 reste **arrêtée à 33/94**, à rejouer | `work/portes-1127-09h20/registre.txt` (local, non versionné) — lire `awk '$1 ~ /^porte-/ && $2'` |
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/en-cours.md journal/2026-11-27/mesures.md journal/2026-11-27/README.md journal/README.md && git commit -m \"ÉTAT — PASSE CIBLÉE 10/10 VERTE (REGISTRE 09 h 20) ; L'ÉCART NATIF × NIPADA ET SON RÉCIT DANS L'ÉTAT\"  … [92 caractères tronqués]`

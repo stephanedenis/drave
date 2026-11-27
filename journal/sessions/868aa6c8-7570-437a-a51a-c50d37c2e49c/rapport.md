@@ -7,14 +7,14 @@
 | Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
-| Durée | 1.0 h |
+| Durée | 1.1 h |
 | Tours | 1 |
-| Messages | 128 |
-| Appels d'outils | 140 |
+| Messages | 141 |
+| Appels d'outils | 151 |
 | Fichiers touchés | 4 |
-| Commandes | 115 |
+| Commandes | 126 |
 | Sous-agents | 0 |
-| Commits | 3 |
+| Commits | 4 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Étudie l'écart entre le modèle natif Drave et Panini-nipada
 
-*140 appels d'outils.* Actions notables :
+*151 appels d'outils.* Actions notables :
 
 - read
 - bash — List sibling repos in GitHub folder
@@ -41,11 +41,11 @@
 - bash — Inspect .nipada format and UDHR v14 artifacts
 - bash — Inspect analytic signatures JSON structure
 - bash — Read .nipada demo body
-- … et 111 autres
+- … et 122 autres
 
 **Synthèse produite :**
 
-⏵ Commit du résultat (fichiers explicites)
+⏵ Mise à jour de l'état (passe 10/10) et commit de clôture
 
 ## 3. Travail accompli
 
@@ -100,7 +100,7 @@
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 75 autres
+- … et 86 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -146,4 +146,5 @@
 - NATIF × NIPADA — L'ÉCART MESURÉ : LE SAC V14 (0,000 SUR L'ORDRE) CONTRE z (0,94–1,05) ; LA DTP EST UN CODEC DE POSITIONS (WER IDENTIQUE, 5/5)" 2>&1 | tail -20
 - ps -eo pid,etime,cmd | grep -E "git commit|pre-commit|revue_documentation" | grep -v grep | head -5; echo "---"; ls -la /home/stephane/Data13TB/stephane/GitHub/
 - ps -eo pid,etime,pcpu,cmd | grep -E "journal_auto|git commit|pre-commit" | grep -v grep | head -5; echo "---"; cd /home/stephane/Data13TB/stephane/GitHub/Qtrine
+- ÉTAT — PASSE CIBLÉE 10/10 VERTE (REGISTRE 09 h 20) ; L'ÉCART NATIF × NIPADA ET SON RÉCIT DANS L'ÉTAT" 2>&1 | tail -8
 

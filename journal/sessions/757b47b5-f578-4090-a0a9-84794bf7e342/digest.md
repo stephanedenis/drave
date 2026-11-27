@@ -5847,3 +5847,13 @@ index 74ed196f8..23439519b 100644
 ⏵ La seconde session rédige un autre résultat (Nipada) ; ma passe continue sur un arbre mouvant
 
 - **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && J=work/portes-1127-08h12; N=$(wc -l < \"$J/registre.txt\"); echo \"[$(date +%H:%M:%S)] $N/94 · rouges: $(awk '$1 ~ /^porte-/ && $2 != 0' \"$J/registre.txt\" | wc -l)\"; tail -1 \"$J/registre.txt\"; echo \"=== autres écritu … [308 caractères tronqués]`
+
+  ```
+[09:12:46] 36/94 · rouges: 0
+porte-horloge 0 26
+=== autres écritures ===
+51
+-rw-------. 1 stephane stephane 844804 09:11:35 /home/stephane/.dsh/sessions/--home-stephane-Data13TB-stephane-GitHub-Qtrinet--/868aa6c8-7570-437a-a51a-c50d37c2e49c/session.v4.jsonl.zstd
+  ```
+
+- **bash** `{"command": "sleep 330; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && J=work/portes-1127-08h12; N=$(wc -l < \"$J/registre.txt\"); echo \"[$(date +%H:%M:%S)] $N/94 · rouges: $(awk '$1 ~ /^porte-/ && $2 != 0' \"$J/registre.txt\" | wc -l)\"; tail -2 \"$J/registre.txt\"; git log --oneline -1", " … [64 caractères tronqués]`

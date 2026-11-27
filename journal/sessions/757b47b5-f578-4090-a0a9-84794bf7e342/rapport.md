@@ -7,12 +7,12 @@
 | Identifiant | `757b47b5-f578-4090-a0a9-84794bf7e342` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-26 17:08 |
-| Durée | 16.0 h |
+| Durée | 16.2 h |
 | Tours | 4 |
-| Messages | 220 |
-| Appels d'outils | 216 |
+| Messages | 225 |
+| Appels d'outils | 221 |
 | Fichiers touchés | 5 |
-| Commandes | 169 |
+| Commandes | 174 |
 | Sous-agents | 6 |
 | Commits | 6 |
 | Compactages de contexte | 0 |
@@ -188,7 +188,7 @@ J'ai donc préparé la **suite contrôlée du palier 1**, qui est l'action nomm�
 
 ### Tour 4 — fais La passe complète des 94 portes
 
-*24 appels d'outils.* Actions notables :
+*29 appels d'outils.* Actions notables :
 
 - bash — Pause training processes with SIGSTOP
 - job_kill
@@ -204,11 +204,11 @@ J'ai donc préparé la **suite contrôlée du palier 1**, qui est l'action nomm�
 - bash — Poll gate pass
 - bash — Verify step counters and night artifacts
 - bash — Scan night logs for errors (read-only)
-- … et 7 autres
+- … et 12 autres
 
 **Synthèse produite :**
 
-⏵ La seconde session rédige un autre résultat (Nipada) ; ma passe continue sur un arbre mouvant
+⏵ Trois rouges : je les identifie avant de juger
 
 ## 3. Travail accompli
 
@@ -273,7 +273,7 @@ J'ai donc préparé la **suite contrôlée du palier 1**, qui est l'action nomm�
 - **T2** Inspect commit hook and session dir
 - **T2** Check session status, timers, archiver CLI
 - **T2** Inspect sessions gate and plan template
-- … et 129 autres
+- … et 134 autres
 
 ## 4. Mesures et résultats marquants
 
