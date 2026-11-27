@@ -13,7 +13,7 @@ chaque rapport renvoie à son jour et à `en-cours`.
 
 | jour | index | thèmes |
 |---|---|---|
-| **2026-11-26** | [2026-11-26/README.md](2026-11-26/README.md) | [memoire](2026-11-26/memoire.md) |
+| **2026-11-26** | [2026-11-26/README.md](2026-11-26/README.md) | [docs](2026-11-26/docs.md) · [memoire](2026-11-26/memoire.md) · [mesures](2026-11-26/mesures.md) |
 | **2026-11-25** | [2026-11-25/README.md](2026-11-25/README.md) | [apprentissage](2026-11-25/apprentissage.md) · [distribue](2026-11-25/distribue.md) · [docs](2026-11-25/docs.md) · [memoire](2026-11-25/memoire.md) · [mesures](2026-11-25/mesures.md) · [modele](2026-11-25/modele.md) · [moteur](2026-11-25/moteur.md) · [portes](2026-11-25/portes.md) |
 | **2026-11-24** | [2026-11-24/README.md](2026-11-24/README.md) | [attention](2026-11-24/attention.md) · [distribue](2026-11-24/distribue.md) · [docs](2026-11-24/docs.md) · [memoire](2026-11-24/memoire.md) · [mesures](2026-11-24/mesures.md) · [modele](2026-11-24/modele.md) · [moteur](2026-11-24/moteur.md) · [portes](2026-11-24/portes.md) |
 | **2026-11-23** | [2026-11-23/README.md](2026-11-23/README.md) | [distribue](2026-11-23/distribue.md) · [docs](2026-11-23/docs.md) · [memoire](2026-11-23/memoire.md) · [mesures](2026-11-23/mesures.md) · [modele](2026-11-23/modele.md) · [moteur](2026-11-23/moteur.md) · [outils](2026-11-23/outils.md) · [portes](2026-11-23/portes.md) |
@@ -175,7 +175,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `7263ca42` | Tu travailles dans le dépôt | 2026-11-05 14:22 | 0.7 h | 1 | 58 | 1 | 0 | [rapport](sessions/7263ca42-cd56-4c36-a6dd-8ff2d1024a43/rapport.md) |
 | `74947af5` | Tu es un DÉVELOPPEUR qui | 2026-11-25 22:36 | 0.1 h | 1 | 42 | 0 | 0 | [rapport](sessions/74947af5-ce2e-400f-9db0-8f14e210946f/rapport.md) |
 | `7557cea8` | — | 2026-10-28 15:21 | 0.0 h | 0 | 0 | 0 | 0 | [rapport](sessions/7557cea8-bca5-4702-811a-5c2374adebbb/rapport.md) |
-| `757b47b5` | Session bloquée plusieurs heures | 2026-11-26 17:08 | 2.1 h | 2 | 166 | 4 | 3 | [rapport](sessions/757b47b5-f578-4090-a0a9-84794bf7e342/rapport.md) |
+| `757b47b5` | Session bloquée plusieurs heures | 2026-11-26 17:08 | 2.1 h | 2 | 168 | 4 | 4 | [rapport](sessions/757b47b5-f578-4090-a0a9-84794bf7e342/rapport.md) |
 | `7635f5f5` | Tu travailles dans /home/stephane/Data13 | 2026-11-06 21:13 | 1.7 h | 1 | 159 | 2 | 0 | [rapport](sessions/7635f5f5-11b8-4d10-bea5-50a90e536e31/rapport.md) |
 | `77d26bc7` | Tu travailles dans /home/stephane/Data13 | 2026-11-07 00:49 | 1.4 h | 1 | 94 | 6 | 0 | [rapport](sessions/77d26bc7-1657-4c96-83c9-bba7c25dd828/rapport.md) |
 | `7a63b441` | Dépôt /home/stephane/GitHub/Qtrinet, s | 2026-10-27 12:03 | 0.6 h | 1 | 81 | 3 | 0 | [rapport](sessions/7a63b441-9131-42c8-9f21-da97ea1dbaaa/rapport.md) |

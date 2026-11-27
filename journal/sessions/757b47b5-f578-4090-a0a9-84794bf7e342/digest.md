@@ -4745,3 +4745,33 @@ AVANT: | dernière passe | **25/11 05 h 00** : **94** portes, **91/3** — `indi
 ⏵ Commit de l'état (date + passe), puis régénération du journal
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/en-cours.md && git commit -m \"ÉTAT — 26/11 : DP4A VIVANT ET 27 H EN DEUX PAS DANS L'ÉTAT ; PASSE CIBLÉE 9/9, PASSE COMPLÈTE ARRÊTÉE À 33/94 (À REJOUER)\" 2>&1 | tail -4", "description": "Commit state update", " … [19 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 cb3889746] ÉTAT — 26/11 : DP4A VIVANT ET 27 H EN DEUX PAS DANS L'ÉTAT ; PASSE CIBLÉE 9/9, PASSE COMPLÈTE ARRÊTÉE À 33/94 (À REJOUER)
+ 9 files changed, 220 insertions(+), 16 deletions(-)
+ create mode 100644 journal/2026-11-26/mesures.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short | head -5; echo \"=== journal commits table ===\"; grep -A5 \"Tous les commits\" journal/2026-11-26/README.md | head -7; echo \"=== portes etat/tableaux ===\"; bash tools/porte-etat.sh 2>&1 | tail -2; bash tools/po … [92 caractères tronqués]`
+
+  ```
+=== journal commits table ===
+## Tous les commits (heure réelle)
+
+| heure | commit | fait |
+|---|---|---|
+| 18:44 | `9c7d6f999` | MOTEUR — `dp4a` VIVANT (`.s32.s32`, ×1,2–1,3, EXACT) APRÈS UN FAUX NÉGATIF DE MESURE ; 27 H DANS DEUX PAS, `garde_boucle.py` LES SIGNALE |
+| 18:48 | `ff2c724cf` | JOURNAL — 27 H DANS DEUX PAS ET LE `dp4a` RETROUVÉ (ERREUR DE MESURE) ; LA RÈGLE DES 30 MIN ET LE PLAFOND À 32 768 ENTRENT DANS LES GARDES |
+=== portes etat/tableaux ===
+  ✅ autotest : 6 cas, dont 3 refus attendus et 3 passes
+✅ porte état verte : aucun fait commité après le dernier état
+  ✅ 5381 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 48 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-11-26)
+  ```
+
+### 🤖 Assistant
+
+⏵ Journal rattaché à l'état final
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/journal_auto.py --jour 2026-11-26 2>&1 | tail -2; git diff --stat journal/ | tail -3; git add journal/ && git commit -m \"JOURNAL — L'ÉTAT DU 26/11 RATTACHÉ (PASSE CIBLÉE 9/9, COMPLÈTE À REJOUER)\" 2>&1 | tail -4", "des … [75 caractères tronqués]`

@@ -9,12 +9,12 @@
 | Début | 2026-11-26 17:08 |
 | Durée | 2.1 h |
 | Tours | 2 |
-| Messages | 168 |
-| Appels d'outils | 166 |
+| Messages | 170 |
+| Appels d'outils | 168 |
 | Fichiers touchés | 4 |
-| Commandes | 121 |
+| Commandes | 123 |
 | Sous-agents | 6 |
-| Commits | 3 |
+| Commits | 4 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -76,7 +76,7 @@ Le texte des deux messages interrompus est littéralement `**the **the **the **t
 
 ### Tour 2 — applique ça. assure-toi aussi qu'on utilise beaucoup les subagents pour toutes les tâches agin que l'agent principal soi … [26 caractères tronqués]
 
-*136 appels d'outils.* Actions notables :
+*138 appels d'outils.* Actions notables :
 
 - bash — Size key docs and inspect uncommitted code diff
 - bash — Inspect gates, GPU state and DSH profile config
@@ -92,11 +92,11 @@ Le texte des deux messages interrompus est littéralement `**the **the **the **t
 - bash — Locate rule 10 text exactly
 - read
 - bash — Inspect commit hook and session dir
-- … et 101 autres
+- … et 103 autres
 
 **Synthèse produite :**
 
-⏵ Commit de l'état (date + passe), puis régénération du journal
+⏵ Journal rattaché à l'état final
 
 ## 3. Travail accompli
 
@@ -160,7 +160,7 @@ Le texte des deux messages interrompus est littéralement `**the **the **the **t
 - **T2** Inspect commit hook and session dir
 - **T2** Check session status, timers, archiver CLI
 - **T2** Inspect sessions gate and plan template
-- … et 81 autres
+- … et 83 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -298,4 +298,5 @@ Le texte des deux messages interrompus est littéralement `**the **the **the **t
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/msg-dp4a-boucles.txt <<'EOF' MOTEUR — `dp4a` VIVANT (`.s32.s32`, ×1,2–1,3, EXACT) APRÈS UN FAUX
 - JOURNAL — 27 H DANS DEUX PAS ET LE \`dp4a\` RETROUVÉ (ERREUR DE MESURE) ; LA RÈGLE DES 30 MIN ET LE PLAFOND À 32 768 ENTRENT DANS LES GARDES" 2>&1 | tail -6
 - ÉTAT — 26/11 : DP4A VIVANT ET 27 H EN DEUX PAS DANS L'ÉTAT ; PASSE CIBLÉE 9/9, PASSE COMPLÈTE ARRÊTÉE À 33/94 (À REJOUER)" 2>&1 | tail -4
+- JOURNAL — L'ÉTAT DU 26/11 RATTACHÉ (PASSE CIBLÉE 9/9, COMPLÈTE À REJOUER)" 2>&1 | tail -4
 
