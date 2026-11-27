@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **859 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **861 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -796,6 +796,7 @@
 | [rapport-routage-experts.md](rapport-routage-experts.md) | Rapport — le routage des experts était faux pour quatre gros modèles sur cinq |
 | [rapport-routeur-confiance.md](rapport-routeur-confiance.md) | B24 — le round-trip M1 améliore la typo, mais coûte les espaces |
 | [rapport-routeur-m1-m2.md](rapport-routeur-m1-m2.md) | B23 — routeur M1→M2 : gagne sur les espaces, perd sur les typos |
+| [rapport-rsn-atomes.md](rapport-rsn-atomes.md) | Le corps RSN à deux identités — le sac exact et l'ordre exact |
 | [rapport-rsn-comparables.md](rapport-rsn-comparables.md) | La RSN à trois niveaux — les travaux comparables |
 | [rapport-rsn.md](rapport-rsn.md) | La RSN — la fondation est posée et mesurée |
 | [rapport-s-analyseur-roles.md](rapport-s-analyseur-roles.md) | S — Le contexte tranche les homographes : 54/55 types, 131/131 rôles, 55 structures au corpus |
@@ -825,6 +826,7 @@
 | [rapport-sommeil-budget.md](rapport-sommeil-budget.md) | Le budget du sommeil — ce que le rejeu rapporte (÷ croissant en domaine) et ce qu'il coûte (bruité) |
 | [rapport-sommeil-deux-nuits.md](rapport-sommeil-deux-nuits.md) | Deux nuits, deux expériences — la première garde son gain, la seconde n'ajoute presque rien |
 | [rapport-sommeil-selection.md](rapport-sommeil-selection.md) | La sélection du rejeu — à volume égal, *ce qu'on rejoue* compte moins que *rejouer* |
+| [rapport-sonde-atomes.md](rapport-sonde-atomes.md) | La sonde des atomes — l'état du natif ne les contient pas (encore) |
 | [rapport-sous-familles-autres.md](rapport-sous-familles-autres.md) | C3.2e — les sous-familles des autres familles |
 | [rapport-spans-chunker.md](rapport-spans-chunker.md) | Chunker seul et les 94 spans REL/SUB/GP — 0 exact, deux règles en récupèrent 84 sans perdre un span déjà bon |
 | [rapport-spans-v7.md](rapport-spans-v7.md) | Rapport — les 43 spans non prédits de l'attachement v7 |

@@ -7,12 +7,12 @@
 | Identifiant | `757b47b5-f578-4090-a0a9-84794bf7e342` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-26 17:08 |
-| Durée | 17.0 h |
+| Durée | 17.1 h |
 | Tours | 4 |
-| Messages | 254 |
-| Appels d'outils | 250 |
+| Messages | 256 |
+| Appels d'outils | 251 |
 | Fichiers touchés | 5 |
-| Commandes | 201 |
+| Commandes | 202 |
 | Sous-agents | 6 |
 | Commits | 7 |
 | Compactages de contexte | 0 |
@@ -188,7 +188,7 @@ J'ai donc préparé la **suite contrôlée du palier 1**, qui est l'action nomm�
 
 ### Tour 4 — fais La passe complète des 94 portes
 
-*58 appels d'outils.* Actions notables :
+*59 appels d'outils.* Actions notables :
 
 - bash — Pause training processes with SIGSTOP
 - job_kill
@@ -204,11 +204,38 @@ J'ai donc préparé la **suite contrôlée du palier 1**, qui est l'action nomm�
 - bash — Poll gate pass
 - bash — Verify step counters and night artifacts
 - bash — Scan night logs for errors (read-only)
-- … et 40 autres
+- … et 41 autres
 
 **Synthèse produite :**
 
-⏵ Dernier resserrage (T0), puis commit de l'état et de la correction
+\## Verdict : 94 portes, **91 vertes, 3 rouges** — dont une vraie régression, trouvée et corrigée
+
+Passe lancée à **08 h 12**, dernière porte (`vision`) à **10 h 05** (1 h 53), registre `work/portes-1127-08h12/registre.txt`.
+
+| porte | durée | verdict | lecture |
+|---|---|---|---|
+| `indice` | 899 s | ❌ | **tolérée** (structurelle, § 2 des références) |
+| `melange` | 108 s | ❌ | **tolérée** (structurelle : l'état de A ne rend pas le code de A) |
+| `lecteur` | 0 s | ❌ → ✅ | **régression préexistante**, pas de ce cycle |
+
+Les 91 autres sont vertes, y compris les lourdes (`greffe` 11 min, `ocr-scans` ~7 min, `produit` 159 s, `reflexe`, `vision`) et les documentaires (`document`, `tableaux`, `etat`, `sessions`, `budget`).
+
+\## La régression `porte-lecteur` : ce que c'était
+
+`banc_lecture.py --porte` échoue sur **« gold introuvable : docs/pilotage/roadmap.md · N5 est gelé »**. La question du banc (un gold du 05/11) exige l'ancre **verbatim** « N5 est gelé » dans la roadmap. Le commit **`ec0281a1a` du 25/11 à 13 h 42** (compression de la roadmap 9 559 → 5 404 mots) l'a perdue : la ligne N dit « **N5 gelé** ». La passe du 25/11 à 5 h était encore verte — la régression est née **huit heures plus tôt**, pas dans ce cycle.
+
+**Correction** (un mot) : la ligne N porte de nouveau « **N5 est gelé** ». Vérifié : `banc_lecture.py --porte` → rc=0 (« ≥ 90 % des passages, les quatre contrôles négatifs échouent »), `porte-lecteur` **rejouée verte**. C'est exactement le geste que le dépôt documente pour une rouge de circonstance — documentée dans l'état, pas effacée.
+
+\## État et commits
+
+- Commit **`85d8bd25a`** : la correction (roadmap) + l'état — « **94** portes, **91/3** ; `indice` et `melange` structurelles ; `lecteur` corrigée et rejouée verte ».
+- Revue de documentation : **verte** (862 fiches · 1 293 JSON · 134 docs · 94 portes). `porte-etat` et `porte-tableaux` : vertes. **T0 3 996/4 000**.
+- Une violation reste, **hors de ce cycle** : `reports/README.md` à **2 834 mots** (budget 2 800), commitée à 09 h 07 par l'autre session DSH — à resserrer d'une quarantaine de mots par son auteur.
+
+\## Deux choses à savoir
+
+1. **Le dépôt a reçu deux écrivains ce matin.** Une seconde session DSH (`868aa6c8`) a commité `620af0fea`, `29725bdcb`, `39c035976` (l'écart natif × Nipada) **pendant** ma passe. J'ai vérifié après coup que les portes d'état et de tableaux sont vertes sur l'état final ; la règle « une session écrit l'état à la fois » a été respectée de fait (elle était inactive de
+… [492 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -273,7 +300,7 @@ J'ai donc préparé la **suite contrôlée du palier 1**, qui est l'action nomm�
 - **T2** Inspect commit hook and session dir
 - **T2** Check session status, timers, archiver CLI
 - **T2** Inspect sessions gate and plan template
-- … et 161 autres
+- … et 162 autres
 
 ## 4. Mesures et résultats marquants
 

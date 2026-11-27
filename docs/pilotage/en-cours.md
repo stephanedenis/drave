@@ -55,7 +55,7 @@
 - **A2.6** (24/11) : bande **7,0 Go/s** ; **branchée** sous opt-in (**1,10 Go/jeton · 157 ms → VRAM**), **15/15** tests ; clusters **comptés**, **décision branchée** ; **clos** ; [fiche](../../reports/rapport-a2.6-branchement.md).
 - **A6.2 / A5** (24/11) : **17,3 Go lus** = le **chargement** (1,96 Go/couche) ; **consolidation** **÷886**/**÷355**, exacte ; **impulsions** 8 bits **26,86**, 1/cycle **2 412**, désync **13 M** ; **préentraînés** : SpikeGPT **201**, Nord **1,088B 458**, **618M 266**, **140M 415**, 7B **sans poids** ; **lot tête** **2-3×**, **14×** le CPU ([gpu-lot](../../reports/rapport-gpu-lot.md), [A6.2](../../reports/rapport-a6.2-residence.md), [A5](../../reports/rapport-localite-poids-27b.md), [consolidation](../../reports/rapport-consolidation-efferente.md), [impulsions](../../reports/rapport-impulsions-activation.md), [SpikeGPT](../../reports/rapport-spikegpt-216m.md), [gros](../../reports/rapport-gros-modeles-spikes.md)) ; **`dp4a` vivant** (`.s32.s32`, ×1,2–1,3, exact ; ×0,8 la petite) après un faux négatif de mesure ([fiche](../../reports/rapport-dp4a-sm75.md)).
 - **Boucles** : 27 h en deux pas ; `tools/garde_boucle.py` ([fiche](../../reports/rapport-boucle-raisonnement.md)).
-- **N — nuit du 26-27/11** : palier 1 poursuivi depuis p111/p211 (**80 k pas**, deux GPU, tranches `q1`/`q2`) ; wikitext2 + **porte propre** à chaque tranche ; log `work/nuit-26-11/`, script `tools/nuit-26-11.sh` ; **à lire au matin**.
+- **N6 — les trois mondes (27/11)** : corps RSN à deux identités — sac **8/8** (produit de premiers), ordre **8/8** (hash), annotation sac **8/8** ; `inconnu` déclaré par la couverture → WER **ρ 1,0** (5) ; **sonde** des atomes **négative** (p **0,067 / 0,334**) → **N6.3a** : une signature V14 **française** ; [N6.1](../../reports/rapport-rsn-atomes.md), [sonde](../../reports/rapport-sonde-atomes.md), [théorie](../theorie/trois-mondes.md).
 - **A5/A6** : ternaire **plancher** ; hubs, **aucun groupe partagé**. **Listes** : **`liste-h`** (×4,81) ; préfixe **−42/−39/−36 %** ; **bascule ~5,5e-4** (à 1e-3 **−1,25/−1,91**) ; longueur **+0,32/+0,21/+0,12** (2,8/11/34 M) ; GPU ×1,3, bus ÷2,7 — [natif](../../reports/rapport-natif-listes-12m.md), [moteur](../../reports/rapport-drvm-listes.md).
 
 ## Les chiffres de l'état
@@ -66,8 +66,8 @@
 |---|---|---|
 | portes | **94** (dont `porte-coalescence` le 24/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **862** / **1293** | `reports/*.md` / `reports/*.json` |
-| documents de `docs/` | **134** (hors archive et README) | `docs/**/*.md` |
+| fichiers / JSON de résultats | **864** / **1295** | `reports/*.md` / `reports/*.json` |
+| documents de `docs/` | **135** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
 | dernière passe | **27/11 10 h 05** : **94** portes, **91/3** — `indice` (899 s) et `melange` (108 s) **structurelles** ; `lecteur` (régression du 25/11, ancre « N5 est gelé » perdue) **corrigée et rejouée verte** | `work/portes-1127-08h12/registre.txt` |
@@ -103,7 +103,7 @@ externes** et la **prochaine action**.
 ## Les questions ouvertes
 
 - **R1** : **1 024 octets** ? → **R1.2** (3,0107 à octets constants).
-- **N2** : **< 2,5** ? → **oui par la fenêtre** : 2,4759 / 2,4373 au grand corpus (1 024, 30 k pas) ; la porte **propre** reste à 2,7856. **Listes** : à quelle densité la qualité tient-elle ? → la nuit (5/10/25 %). **Natif × Nipada** : quelle lecture est **exacte** ET **ordonnée** ? → la fiche nomme le manque (signature V14 multilingue ou natif anglais) ; `z` n'est pas un canoniseur.
+- **N2** : **< 2,5** ? → **oui par la fenêtre** : 2,4759 / 2,4373 au grand corpus (1 024, 30 k pas) ; la porte **propre** reste à 2,7856. **Listes** : à quelle densité la qualité tient-elle ? → la nuit (5/10/25 %). **Natif × Nipada** : quelle lecture est **exacte** ET **ordonnée** ? → **N6** la réunit (sac + ordre, exacts) ; la sonde des atomes est **négative**, donc la prochaine mesure est **une signature V14 française** (N6.3a).
 - **A5.4** : **P1 tranché** — GPU **29,37 G év/s** contre FPGA projeté (19,3) → le kernel GPU.
 - **Coût** : la **remise du week-end** est-elle réelle ? → sans elle, la borne est **169,41 $** au lieu de **149,03 $**.
 - **Pensée** : l'**absence** est-elle annotable ? → le **v0 suivant** tranche ; la v3 sépare les cinq rôles (**18/18**) mais le gold v2 reste à **20/46** ; J4 suit.

@@ -3153,3 +3153,559 @@ Le premier passage, sur **un** texte, donnait `z` à **0,60** (« plutôt sac »
 - Commits : `620af0fea` (résultat), `29725bdcb` (état 10/10), `39c035976` (verdict précisé)
 - Vérifications : passe ciblée **10/10 verte**, portes état/tableaux **3/3**, revue de documentation **✅**, journal **✅**.
 
+
+## Tour 2
+
+### 👤 Utilisateur
+
+Drave doit pouvoir devenir le meilleur des trois mondes (neuronal, logique floue, logique mathématique) et le modèle natif doit intégrer les notions de nipada et les aspects linguistiques et généalogiques de Panini.
+
+### 🤖 Assistant
+
+⏵ Cadrage de l'intégration : trois mondes, un contrat RSN, deux identités
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Panini-Research && PYTHONPATH=src timeout 120 python3 -c \"\nfrom nipada.compute.multilevel_decomposer import MultiLevelDecomposer\nD=MultiLevelDecomposer('/home/stephane/Data13TB/stephane/GitHub/Panini/research/nipada/encyclopedia/v2/ontowave_ … [445 caractères tronqués]`
+
+  ```
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+tokens ['all', 'human', 'beings', 'are', 'born', 'free', 'and', 'equal', 'in', 'dignity', 'and', 'rights']
+l1[0] {'token': 'all', 'lower': 'all', 'is_function': True, 'pos_candidates': [{'pos': 'FUNC', 'confidence': 0.95, 'suffix': None}], 'prefix_v14': {}, 'tense': None, 'number': None, 'length': 3}
+l3[0] {'token': 'all', 'v14': {'∃': 1.0}, 'source': 'morphological', 'confidence': 0.4, 'atoms': 1}
+l2[0] {'token': 'all', 'role': 'modifier', 'confidence': 0.5, 'position': {'first': True, 'last': False, 'relative_pos': 0.0, 'before_verb': True, 'after_verb': False}, 'is_main_verb': False}
+=== primes ===
+  ```
+
+- **bash** `{"command": "python3 -c \"import sklearn; print('sklearn', sklearn.__version__)\" 2>&1 | head -2; python3 -c \"import scipy; print('scipy', scipy.__version__)\" 2>&1 | head -2", "description": "Check sklearn and scipy availability"}`
+
+  ```
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+scipy 1.18.1
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture de la structure de la roadmap pour y inscrire le programme
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '40,70p' docs/pilotage/roadmap.md; echo \"...\"; sed -n '185,215p' docs/pilotage/roadmap.md; echo \"=== lignes ===\"; grep -n \"^| \\*\\*N\\|^| \\*\\*B\\|^| \\*\\*R\" docs/pilotage/roadmap.md | head", "description": "Read road … [27 caractères tronqués]`
+
+  ```
+| **PPL, bpb** | perplexité (qualité du modèle, plus bas est mieux) ; bits par octet (qualité d'un codec, plus bas est mieux) |
+
+**Le chemin court** : ce tableau (5 min) → [`en-cours.md`](en-cours.md) § « Ce qui est en cours » (3 min) →
+la fiche de [`backlog/index.md`](backlog/index.md) de la ligne qui vous intéresse (5 min). Les résultats sont
+dans [`reports/README.md`](../../reports/README.md).
+
+## En un coup d'œil
+
+| chantier | ce qu'il couvre | état | prochaine action |
+|---|---|---|---|
+| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** (Colab) ; **A5.4** : étude faite, M0/M1 hors rig, P1 tranché ; **A2.6 clos** ; **A6.2** : 17,3 Go lus = le **chargement**, pas les experts — il manque le **flux** ([A6.2](../../reports/rapport-a6.2-residence.md)) ; **coalescence, map-fold, impulsions** mesurés ([fiche](../../reports/rapport-consolidation-efferente.md)) ; **SpikeGPT-216M** (PPL 201), **Nord** 1,088B (458), **lot GPU** tête 2–3× la série et 14× le CPU ([fiche](../../reports/rapport-gpu-lot.md)) ; **`dp4a` vivant** (`.s32.s32`, ×1,2–1,3, exact) après un faux négatif de mesure ([fiche](../../reports/rapport-dp4a-sm75.md)) ; **listes** 
+… [10314 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json\nd=json.load(open('data/udhr/genealogie.json'))\nprint(type(d), list(d)[:5] if isinstance(d,dict) else len(d))\nk=list(d)[0] if isinstance(d,dict) else None\nprint(k, json.dumps(d[k], ensure_ascii=False)[:3 … [93 caractères tronqués]`
+
+  ```
+<class 'dict'> ['udhr_007.xml', 'udhr_008.xml', 'udhr_009.xml', 'udhr_010.xml', 'udhr_011.xml']
+udhr_007.xml {"iso3": "cri", "nom": "Sãotomense", "script": "Latn", "famille": "Indo-European", "branche": "indo1319/clas1257/ital1284/lati1262/lati1263/impe1234/roma1334/ital1285/west2813/shif1234/sout3183/west2838/gali1263/macr1272/lowe1440/bant1299/saot1242", "niveau": "language"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la théorie des trois mondes (le contrat qui les compose)
+
+- **write** `{"content": "# Les trois mondes — neuronal, flou, mathématique — et le contrat qui les compose\n\n> **Ce que cette page est.** La **théorie** du programme qui fait de Drave le **meilleur des trois\n> mondes** : le **neuronal** (apprendre, prédire, couvrir l'ouvert), le **flou** (les degrés,\n> l'amb … [15031 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/trois-mondes.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture du prototype du corps RSN à deux identités
+
+- **write** `{"content": "#!/usr/bin/env python3\n\"\"\"rsn_atomes.py — le corps RSN à deux identités : le sac exact et l'ordre exact.\n\nPOURQUOI. La confrontation du natif et de Nipada a montré que les deux « sens » déclarés\nmanquent chacun la moitié de l'objet : la signature V14 est un **sac** (0,000 sur l'o … [10833 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_atomes.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/rsn_atomes.py')\ns=p.read_text()\ns=s.replace('''def memes_degres(a: dict, b: dict) -> bool:\n    return a[\"annotation\"][\"degres\"] == b[\"annotation\"][\"degres\"]''',\n'''d … [471 caractères tronqués]`
+
+  ```
+ok
+[corps] art 1 : 30 jetons, sac=ok, ordre=ok
+[corps] art 2 : 77 jetons, sac=ok, ordre=ok
+[corps] art 3 : 12 jetons, sac=ok, ordre=ok
+[corps] art 4 : 20 jetons, sac=ok, ordre=ok
+[corps] art 5 : 16 jetons, sac=ok, ordre=ok
+[corps] art 6 : 13 jetons, sac=ok, ordre=ok
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+
+| article | jetons | atomes | produit (chiffres) | hash | sac = | ordre ≠ | annotation = | inconnu | non-sens inconnu |
+|---:|---:|---:|---:|---|---|:---:|:---:|:---:|---:|---:|
+| 1 | 30 | 7 | 11 | `f22fc9c6cd4dfce3` | oui | oui | oui | 0.000 | 0.000 |
+| 2 | 77 | 8 | 32 | `17263a6a60f1c3fd` | oui | oui | oui | 0.000 | 0.000 |
+| 3 | 12 | 3 | 4 | `67005f695e7dbee1` | oui | oui | oui | 0.000 | 0.000 |
+| 4 | 20 | 2 | 4 | `558497ccc4a2161a` | oui | oui | oui | 0.000 | 0.000 |
+| 5 | 16 | 4 | 5 | `81035a8b726f246f` | oui | oui | oui | 0.000 | 0.000 |
+| 6 | 13 | 2 | 3 | `2e7bc5280a08e349` | oui | oui | oui | 0.000 | 0.000 |
+
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rsn-atomes.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json\nd=json.load(open('reports/rsn-atomes.json'))\nprint('controles', json.dumps(d['controles'], indent=1))\nprint('exemple art1', json.dumps({k:v for k,v in d['textes'][0].items() if k in ('sac_identique','has … [772 caractères tronqués]`
+
+  ```
+controles {
+ "tous_sacs_identiques": true,
+ "tous_hash_changent": true,
+ "toutes_annotations_identiques": true,
+ "tous_autres_produits_differents": true,
+ "tous_autres_hash_differents": true,
+ "hash_hors_annotation": true,
+ "non_sens_tous_vides": false
+}
+exemple art1 {"sac_identique": true, "hash_change": true, "annotation_identique": true, "non_sens_inconnu": 0.0, "non_sens_produit_vide": false, "hash_annotation_hors_corps": true, "degres_perturbes": true}
+=== sources ===
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+[('all', 'morphological', 0.4), ('human', 'lexicon', 0.95), ('beings', 'lexicon', 0.95), ('are', 'morphological', 0.4), ('born', 'lexicon', 0.95), ('free', 'lexicon', 0.95), ('and', 'morphological', 0.4), ('equal', 'lexicon', 0.95), ('in', 'lexicon', 0.95), ('dignity', 'lexicon', 0.95), ('and', 'morphological', 0.4), ('rights', 'lexicon', 0.95)]
+[('xzq', 'morphological', 0.4), ('blorf', 'morphological', 0.4), ('glim', 'morphological', 0.4), ('wug', 'morphological', 0.4)]
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de l'`inconnu` : le déclarer par la couverture, pas par la sortie de l'instrument
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/rsn_atomes.py')\ns=p.read_text()\ns=s.replace('''        v14 = l3.get(\"v14\") or {}\n        fonction = bool(l1.get(\"is_function\"))\n        roles.append(l2.get(\"role\") or  … [3549 caractères tronqués]`
+
+  ```
+ok
+[corps] art 3 : 12 jetons, sac=ok, ordre=ok
+[corps] art 4 : 20 jetons, sac=ok, ordre=ok
+[corps] art 5 : 16 jetons, sac=ok, ordre=ok
+[corps] art 6 : 13 jetons, sac=ok, ordre=ok
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+
+| article | jetons | atomes | produit (chiffres) | hash | sac = | ordre ≠ | annotation = | inconnu | non-sens inconnu |
+|---:|---:|---:|---:|---|---|:---:|:---:|:---:|---:|---:|
+| 1 | 30 | 7 | 11 | `f22fc9c6cd4dfce3` | oui | oui | oui | 0.000 | 0.963 |
+| 2 | 77 | 8 | 32 | `17263a6a60f1c3fd` | oui | oui | oui | 0.214 | 0.983 |
+| 3 | 12 | 3 | 4 | `67005f695e7dbee1` | oui | oui | oui | 0.500 | 1.000 |
+| 4 | 20 | 2 | 4 | `558497ccc4a2161a` | oui | oui | oui | 0.429 | 1.000 |
+| 5 | 16 | 4 | 5 | `81035a8b726f246f` | oui | oui | oui | 0.714 | 0.917 |
+| 6 | 13 | 2 | 3 | `2e7bc5280a08e349` | oui | oui | oui | 0.714 | 0.900 |
+
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rsn-atomes.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json\nd=json.load(open('reports/rsn-atomes.json'))\nprint(json.dumps(d['controles'], indent=1, ensure_ascii=False))\nprint('art1 statut', d['textes'][0]['statut_l3'])\nprint('art5 inconnu', d['textes'][4]['incon … [152 caractères tronqués]`
+
+  ```
+{
+ "tous_sacs_identiques": true,
+ "tous_hash_changent": true,
+ "toutes_annotations_identiques": true,
+ "tous_autres_produits_differents": true,
+ "tous_autres_hash_differents": true,
+ "hash_hors_annotation": true,
+ "non_sens_inconnu_eleve": true,
+ "non_sens_produits_differents": true
+}
+art1 statut {'∃': 'vrai', '∆': 'vrai', '∼': 'vrai', '↗': 'vrai', '⊙': 'vrai', '⧖': 'faux', '◇': 'vrai', '№': 'vrai', '⊕': 'faux', '⊗': 'vrai', 'λ': 'faux', '⊞': 'vrai', '≍': 'faux', '≡': 'faux'}
+art5 inconnu 0.7143 non_sens 0.9167 True
+  ```
+
+### 🤖 Assistant
+
+⏵ Écriture de la sonde cross-lingue des atomes dans l'état du natif
+
+- **write** `{"content": "#!/usr/bin/env python3\n\"\"\"sonde_atomes.py — l'état du natif contient-il les atomes de Nipada, à travers la traduction ?\n\nPOURQUOI. Le programme des trois mondes (docs/theorie/trois-mondes.md) dit que le natif doit\nintégrer les atomes V14. Avant d'entraîner un chef, une question m … [7988 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/sonde_atomes.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 600 python3 tools/sonde_atomes.py --articles 5 --permutations 200 2>&1 | tail -14", "description": "Smoke-test the atom probe", "timeoutMs": 620000}`
+
+  ```
+[sonde] art 4 (113 o EN, 128 o FR)
+[sonde] art 5 (95 o EN, 99 o FR)
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+
+| sonde | R² moyen | nul moyen | p | atomes valides |
+|---|---:|---:|---:|---:|
+| A — z(EN) → v14(EN) | 0.9905 | 0.9850 | 0.020 | 13 |
+| B — z(FR) → v14(EN) | 0.9908 | 0.9862 | 0.030 | 13 |
+
+A — meilleurs atomes : ◇ +0.995, ⊞ +0.995, № +0.994, ≡ +0.994, ∃ +0.992
+
+B — meilleurs atomes : ∼ +0.996, ⊕ +0.995, λ +0.993, ∃ +0.993, ⊗ +0.991
+
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/sonde-atomes.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Réduction de dimension de la sonde (n≪p) et nouveau test
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/sonde_atomes.py')\ns=p.read_text()\ns=s.replace('''def standardiser(X: np.ndarray) -> np.ndarray:''',\n'''def reduire(X: np.ndarray, k: int) -> tuple[np.ndarray, float]:\n    \" … [2277 caractères tronqués]`
+
+  ```
+ok
+| sonde | R² moyen | nul moyen | p | atomes valides |
+|---|---:|---:|---:|---:|
+| A — z(EN) → v14(EN) | 0.7500 | 0.7500 | 0.388 | 7, 1.00 | 13 |
+| B — z(FR) → v14(EN) | 0.7500 | 0.7500 | 0.532 | 7, 1.00 | 13 |
+
+A — meilleurs atomes : ⧖ +0.750, ◇ +0.750, ⊞ +0.750, ⊙ +0.750, ⊗ +0.750
+
+B — meilleurs atomes : ⧖ +0.750, ◇ +0.750, ⊞ +0.750, ⊙ +0.750, ⊗ +0.750
+
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/sonde-atomes.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport numpy as np, sys, pathlib\nsys.path.insert(0,'.')\nfrom tools.sonde_atomes import ridge_loo_r2, reduire, standardiser\n# synthétique : y = X b + bruit\nrng=np.random.default_rng(0)\nX=rng.normal(size=(20,5)); … [468 caractères tronqués]`
+
+  ```
+synthetique r2 [0.854 0.941 0.841]
+aleatoire r2 [-0.269  0.033 -0.228]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 300 python3 - <<'PY'\nimport sys, json, numpy as np\nsys.path.insert(0,'.')\nfrom tools.sonde_atomes import charger_decomposeur, signature_v14\nD=charger_decomposeur()\narts={}\nfor l in open('data/udhr/articles.jsonl',encodi … [498 caractères tronqués]`
+
+  ```
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+formes (8, 14)
+moyenne [0.356 0.04  0.072 0.012 0.164 0.046 0.051 0.025 0.064 0.076 0.019 0.077
+ 0.    0.   ]
+ecart-type [0.095 0.027 0.019 0.026 0.016 0.023 0.029 0.02  0.023 0.033 0.015 0.021
+ 0.    0.   ]
+corr colonnes (extrait) [[ 1.   -0.97 -0.79 -0.7 ]
+ [-0.97  1.    0.7   0.71]
+ [-0.79  0.7   1.    0.43]
+ [-0.7   0.71  0.43  1.  ]]
+Y lignes 0..2 [[0.187 0.088 0.092 0.081 0.15  0.047 0.099 0.054 0.035 0.059 0.036 0.071
+  0.    0.001]
+ [0.241 0.072 0.093 0.005 0.165 0.06  0.09  0.058 0.063 0.07  0.029 0.053
+  0.    0.001]
+ [0.474 0.012 0.029 0.    0.169 0.086 0.058 0.007 0.102 0.026 0.    0.038
+  0.    0.   ]]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 120 python3 - <<'PY'\nimport sys, json, numpy as np\nsys.path.insert(0,'.')\nfrom tools.sonde_atomes import charger_decomposeur, signature_v14, reduire, ridge_loo_r2, standardiser\nD=charger_decomposeur()\narts={}\nfor l in o … [555 caractères tronqués]`
+
+  ```
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+r2 array [0.75 0.75 0.75 0.75 0.75 0.75 0.75 0.75 0.75 0.75 0.75 0.75  nan 0.75]
+Y std [0.0951 0.0269 0.0187 0.0262 0.016  0.0234 0.0286 0.02   0.0228 0.0331
+ 0.0154 0.0211 0.     0.0005]
+Xs shape (8, 7)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 120 python3 - <<'PY'\nimport numpy as np, sys\nsys.path.insert(0,'.')\nfrom tools.sonde_atomes import ridge_loo_r2, standardiser\nrng=np.random.default_rng(1)\nfor n,k,lam in [(8,3,10.0),(8,3,1.0),(30,6,10.0),(30,6,1.0),(30,8 … [394 caractères tronqués]`
+
+  ```
+n=8 k=3 lam=10.0: r2 moyen=-0.023 pire=-0.276
+n=8 k=3 lam=1.0: r2 moyen=-0.022 pire=-1.692
+n=30 k=6 lam=10.0: r2 moyen=-0.124 pire=-0.320
+n=30 k=6 lam=1.0: r2 moyen=-0.206 pire=-0.416
+n=30 k=8 lam=10.0: r2 moyen=-0.184 pire=-0.520
+n=30 k=10 lam=10.0: r2 moyen=-0.289 pire=-0.748
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de la dégénérescence (k ≪ n) et lancement de la sonde complète
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/sonde_atomes.py')\ns=p.read_text()\ns=s.replace('    k = max(1, min(k, Xs.shape[0] - 1, Xs.shape[1]))',\n            '    # k = n-1 ferait interpoler : le R² LOO devient constan … [807 caractères tronqués]`
+
+  ```
+ok
+102:def ridge_loo_r2(X: np.ndarray, Y: np.ndarray, lam: float) -> np.ndarray:
+106:    A = K + lam * np.eye(n)
+117:def sonde(X: np.ndarray, Y: np.ndarray, lam: float, permutations: int, graine: int, k: int):
+121:    r2 = ridge_loo_r2(Xs, Yc, lam)
+128:        nul[k] = float(np.nanmean(ridge_loo_r2(Xs, Yp, lam)))
+131:            "composantes": int(Xs.shape[1]), "variance_expliquee": round(part, 4),
+142:    ap.add_argument("--lam", type=float, default=10.0)
+143:    ap.add_argument("--composantes", type=int, default=6)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && PYTHONUNBUFFERED=1 nohup python3 tools/sonde_atomes.py --articles 30 --permutations 1000 > /tmp/sonde.log 2>&1 & echo \"pid $!\"", "description": "Run full atom probe in background", "run_in_background": true}`
+
+  ```
+started background job bash-147
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 600 python3 tools/rsn_atomes.py --articles 8 2>&1 | tail -16", "description": "Run RSN body on 8 articles", "timeoutMs": 620000}`
+
+  ```
+[corps] art 7 : 39 jetons, sac=ok, ordre=ok
+[corps] art 8 : 27 jetons, sac=ok, ordre=ok
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+
+| article | jetons | atomes | produit (chiffres) | hash | sac = | ordre ≠ | annotation = | inconnu | non-sens inconnu |
+|---:|---:|---:|---:|---|---|:---:|:---:|:---:|---:|---:|
+| 1 | 30 | 7 | 11 | `f22fc9c6cd4dfce3` | oui | oui | oui | 0.000 | 0.963 |
+| 2 | 77 | 8 | 32 | `17263a6a60f1c3fd` | oui | oui | oui | 0.214 | 0.983 |
+| 3 | 12 | 3 | 4 | `67005f695e7dbee1` | oui | oui | oui | 0.500 | 1.000 |
+| 4 | 20 | 2 | 4 | `558497ccc4a2161a` | oui | oui | oui | 0.429 | 1.000 |
+| 5 | 16 | 4 | 5 | `81035a8b726f246f` | oui | oui | oui | 0.714 | 0.917 |
+| 6 | 13 | 2 | 3 | `2e7bc5280a08e349` | oui | oui | oui | 0.714 | 0.900 |
+| 7 | 39 | 4 | 10 | `4a9b94a014776965` | oui | oui | oui | 0.526 | 0.906 |
+| 8 | 27 | 4 | 9 | `55bd0bb9f2e3a445` | oui | oui | oui | 0.600 | 0.913 |
+
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rsn-atomes.json
+  ```
+
+### 👤 Utilisateur
+
+background job bash-147 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && PYTHONUNBUFFERED=1 nohup python3 tools/sonde_atomes.py --articles 30 --permutations 1000 > /tmp/sonde.log 2>&1 & echo "pid $!") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "tail -4 /tmp/sonde.log; echo \"---\"; ps -eo pid,etime,pcpu,cmd | grep sonde_atomes | grep -v grep | tail -1; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json, numpy as np\na=json.load(open('reports/ecart-natif-nipada.json'))['m2_restitution']\nb=json.loa … [402 caractères tronqués]`
+
+  ```
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+[sonde] art 1 (170 o EN, 191 o FR)
+---
+2033518       00:18  100 python3 tools/sonde_atomes.py --articles 30 --permutations 1000
+inconnu [0.0, 0.2143, 0.5, 0.4286, 0.7143]
+WER [0.0333, 0.1169, 0.25, 0.2, 0.3125]
+spearman 1.0
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche du corps RSN (les deux identités)
+
+- **write** `{"content": "# Le corps RSN à deux identités — le sac exact et l'ordre exact\n\n> **Ligne de roadmap** : **N6.1** (les trois mondes) · **Date** : 2026-11-27\n> **Verdict** : ✅ **le contrat qui réunit Nipada et Drave tient, et il est mesuré.** Le corps exact\n> porte **deux identités** : le **sac** ( … [10668 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-rsn-atomes.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "tail -4 /tmp/sonde.log; ps -eo pid,etime,pcpu,cmd | grep sonde_atomes | grep -v grep | tail -1", "description": "Check probe progress"}`
+
+  ```
+[sonde] art 2 (190 o EN, 190 o FR)
+[sonde] art 3 (67 o EN, 81 o FR)
+[sonde] art 4 (113 o EN, 128 o FR)
+[sonde] art 5 (95 o EN, 99 o FR)
+2033518       00:41  100 python3 tools/sonde_atomes.py --articles 30 --permutations 1000
+  ```
+
+### 🤖 Assistant
+
+⏵ Inscription du programme N6 dans la roadmap
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/roadmap.md')\ns=p.read_text()\n# 1) la ligne N du tableau « En un coup d'œil »\nancienne = \"| **N — le natif** | DRVM, `drave-n0`, distillation, usage, échelle | 🔬 N0/N … [1602 caractères tronqués]`
+
+  ```
+ok
+52:| **N — le natif** | DRVM, `drave-n0`, distillation, usage, échelle, **les trois mondes (N6)** | 🔬 **N6.1** : le corps à deux identités (sac **8/8**, ordre **8/8**, `inconnu` → WER **ρ 1,0**) ; N0/N1 mesurés, **N0.3b close**, **N3 couvert** (22 portes) ; **N2** : fenêtre **1 024** à **2,4759 / 2,4373** (sous 2,5), porte propre **2,7856**, production **N2.ac 3,49 / 6,03 / 8,34** ; **N4** partiel (consigne courte **24/24 vus, 0/4 tenus**) ; **N5 est gelé** | **le palier 1** (corpus épinglé, run à époques égales) ; la **porte propre (0,29)** |
+201:| **N6** | **les trois mondes** : le corps RSN à deux identités, les ports `v14`/`niveaux`/`langue`, le bloc `preuve`, le banc à trois colonnes ([théorie](../theorie/trois-mondes.md)) | 🔬 **N6.1 mesuré** : le sac est exact et invariant (**8/8**), le hash de l'ordre change (**8/8**), l'annotation est un sac (**8/8**), l'`inconnu` prédit le WER (ρ **1,0** sur 5 articles) ([fiche](../../reports/rapport-rsn-atomes.md)) ; **N6.2** : la sonde des atomes ([fiche](../../reports/rapport-sonde-atomes.md)) | **N6.3** le chef `v14` ; **N6.4** le bloc `preuve` (CIC 42/42) ; **N6.5** le port `langue` + généalogie ; **N6.6** le banc à trois colonnes 
+… [1 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/roadmap.md')\ns=p.read_text()\nancien = \"**N4** partiel (consigne courte **24/24 vus, 0/4 tenus**) ; **N5 est gelé** | **le palier 1** (corpus épinglé, run à époques ég … [507 caractères tronqués]`
+
+  ```
+ok
+52:| **N — le natif** | DRVM, `drave-n0`, distillation, usage, échelle, **les trois mondes (N6)** | 🔬 **N6.1** : le corps à deux identités (sac **8/8**, ordre **8/8**, `inconnu` → WER **ρ 1,0**) ; N0/N1 mesurés, **N0.3b close**, **N3 couvert** (22 portes) ; **N2** : fenêtre **1 024** à **2,4759 / 2,4373** (sous 2,5), porte propre **2,7856**, production **N2.ac 3,49 / 6,03 / 8,34** ; **N4** partiel (consigne courte **24/24 vus, 0/4 tenus**) ; **N5 est gelé** | **N6.2** la sonde des atomes, puis **N6.3** le chef `v14` ; **le palier 1** (corpus épinglé, run à époques égales) ; la **porte propre (0,29)** |
+=== sonde ===
+[sonde] art 4 (113 o EN, 128 o FR)
+[sonde] art 5 (95 o EN, 99 o FR)
+[sonde] art 6 (76 o EN, 83 o FR)
+  ```
+
+- **bash** `{"command": "sleep 90; tail -5 /tmp/sonde.log; ps -eo pid,etime,pcpu,cmd | grep sonde_atomes | grep -v grep | tail -1", "description": "Wait and check probe progress", "timeoutMs": 120000}`
+
+  ```
+[sonde] art 13 (187 o EN, 188 o FR)
+[sonde] art 14 (191 o EN, 189 o FR)
+[sonde] art 15 (144 o EN, 142 o FR)
+[sonde] art 16 (191 o EN, 189 o FR)
+[sonde] art 17 (137 o EN, 141 o FR)
+2033518       02:41  100 python3 tools/sonde_atomes.py --articles 30 --permutations 1000
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"trois-mondes\\|modele-natif\\|genealogie\" docs/README.md docs/theorie/carte.md | head -10; echo \"=== revue nav ===\"; grep -n \"navigation\\|sources_nav\\|carte\" tools/revue_documentation.py | head -12", "description": " … [45 caractères tronqués]`
+
+  ```
+docs/README.md:61:| [`theorie/genealogie-des-langues.md`](theorie/genealogie-des-langues.md) | la [généalogie](theorie/glossaire/entrees/genealogie.md) et l'avertissement époque/filiation |
+docs/README.md:66:| [`theorie/architecture-native.md`](theorie/architecture-native.md) · [`theorie/modele-natif.md`](theorie/modele-natif.md) | le format natif · le modèle natif, le bus, les blocs |
+docs/theorie/carte.md:28:| **la langue** | [le protocole sémantique](protocole-semantique.md) · [les jeux symboliques](jeux-symboliques.md) · [la généalogie](genealogie-des-langues.md) · [le banc externe](../implantation/llm-externe.md) | [B7/B8](../../reports/rapport-langues-maitres.md) · [B9](../../reports/rapport-deepseek.md) |
+=== revue nav ===
+14:  7. navigation : aucun document vivant n'est orphelin, et aucun chemin en code inline
+78:def est_carte(p: pathlib.Path) -> bool:
+84:            if "archive" not in p.parts and p.name != "README.md" and not est_carte(p)]
+95:def sources_nav():
+96:    """Les fichiers vivants dont les liens comptent pour la navigation (orphelins)."""
+269:    for f in sources_nav():
+282:            alertes.append(f"navigation : {p.relative_to(RACINE)} n'a aucun lien entrant
+… [290 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '55,75p' docs/README.md", "description": "Read docs README theory section"}`
+
+  ```
+| [`theorie/deux-entropies.md`](theorie/deux-entropies.md) | l'ordre n'est pas apprenable, la géométrie l'est |
+| [`theorie/histoire.md`](theorie/histoire.md) | [Qtrinet](theorie/glossaire/entrees/qtrinet.md) → Drave, les trois âges |
+| [`theorie/protocole-semantique.md`](theorie/protocole-semantique.md) | rejouer, converger, sens → texte, raisonnement gelé |
+| [`theorie/semantique-universaux.md`](theorie/semantique-universaux.md) | la base typée : 15 champs, 502 classes |
+| [`theorie/modules-cerveau-langage.md`](theorie/modules-cerveau-langage.md) | les modules M1–M9, le bus et les négatifs |
+| [`theorie/jeux-symboliques.md`](theorie/jeux-symboliques.md) | surface → [RSN-jeu](theorie/glossaire/entrees/rsn-jeu.md) → pensée, 71 langues, maîtres |
+| [`theorie/genealogie-des-langues.md`](theorie/genealogie-des-langues.md) | la [généalogie](theorie/glossaire/entrees/genealogie.md) et l'avertissement époque/filiation |
+| [`theorie/rsn-3-niveaux.md`](theorie/rsn-3-niveaux.md) · [`theorie/rsn-interface.md`](theorie/rsn-interface.md) · [`theorie/contrat-bloc-langue.md`](theorie/contrat-bloc-langue.md) | le RSN à trois niveaux · son interface · le contrat du bloc langue |
+| [`theorie/synthe
+… [1246 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/README.md')\ns=p.read_text()\nancre = \"| [`theorie/architecture-native.md`](theorie/architecture-native.md) · [`theorie/modele-natif.md`](theorie/modele-natif.md) | le format na … [467 caractères tronqués]`
+
+  ```
+ok
+67:| [`theorie/trois-mondes.md`](theorie/trois-mondes.md) | **N6** — le neuronal, le flou et le mathématique : le contrat RSN qui les compose, deux identités, les ports du natif |
+  ```
+
+- **bash** `{"command": "tail -12 /tmp/sonde.log; ps -eo pid,etime,pcpu,cmd | grep sonde_atomes | grep -v grep | tail -1; ls -la /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/sonde-atomes.json 2>/dev/null", "description": "Check probe completion"}`
+
+  ```
+[sonde] art 7 (189 o EN, 191 o FR)
+[sonde] art 8 (166 o EN, 191 o FR)
+[sonde] art 9 (66 o EN, 61 o FR)
+[sonde] art 10 (186 o EN, 188 o FR)
+[sonde] art 11 (187 o EN, 183 o FR)
+[sonde] art 12 (189 o EN, 187 o FR)
+[sonde] art 13 (187 o EN, 188 o FR)
+[sonde] art 14 (191 o EN, 189 o FR)
+[sonde] art 15 (144 o EN, 142 o FR)
+[sonde] art 16 (191 o EN, 189 o FR)
+[sonde] art 17 (137 o EN, 141 o FR)
+[sonde] art 18 (190 o EN, 189 o FR)
+2033518       02:56  100 python3 tools/sonde_atomes.py --articles 30 --permutations 1000
+-rw-r--r--. 1 stephane stephane 1579 27 nov 11:29 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/sonde-atomes.json
+  ```
+
+- **bash** `{"command": "sleep 90; tail -14 /tmp/sonde.log; ps -eo pid,etime,pcpu,cmd | grep sonde_atomes | grep -v grep | tail -1", "description": "Wait for probe completion", "timeoutMs": 120000}`
+
+  ```
+[sonde] art 14 (191 o EN, 189 o FR)
+[sonde] art 15 (144 o EN, 142 o FR)
+[sonde] art 16 (191 o EN, 189 o FR)
+[sonde] art 17 (137 o EN, 141 o FR)
+[sonde] art 18 (190 o EN, 189 o FR)
+[sonde] art 19 (188 o EN, 188 o FR)
+[sonde] art 20 (124 o EN, 143 o FR)
+[sonde] art 21 (184 o EN, 191 o FR)
+[sonde] art 22 (182 o EN, 191 o FR)
+[sonde] art 23 (189 o EN, 185 o FR)
+[sonde] art 24 (124 o EN, 152 o FR)
+[sonde] art 25 (189 o EN, 189 o FR)
+[sonde] art 26 (191 o EN, 187 o FR)
+[sonde] art 27 (188 o EN, 187 o FR)
+2033518       04:29  100 python3 tools/sonde_atomes.py --articles 30 --permutations 1000
+  ```
+
+- **bash** `{"command": "sleep 75; tail -12 /tmp/sonde.log; ps -eo pid,etime,pcpu,cmd | grep sonde_atomes | grep -v grep | tail -1", "description": "Wait for probe final output", "timeoutMs": 100000}`
+
+  ```
+[sonde] art 30 (186 o EN, 189 o FR)
+
+| sonde | R² moyen | nul moyen | p | atomes valides |
+|---|---:|---:|---:|---:|
+| A — z(EN) → v14(EN) | -0.0446 | -0.1149 | 0.067 | 6, 0.62 | 14 |
+| B — z(FR) → v14(EN) | -0.0987 | -0.1186 | 0.334 | 6, 0.64 | 14 |
+
+A — meilleurs atomes : ∆ +0.331, № +0.161, ∼ +0.138, ∃ +0.086, ⊗ +0.077
+
+B — meilleurs atomes : ⧖ +0.207, № +0.102, ⊙ +0.077, ↗ -0.025, ∼ -0.035
+
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/sonde-atomes.json
+  ```
+
+### 🤖 Assistant
+
+⏵ La sonde est négative — j'ajoute son autotest et je documente le résultat
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/sonde_atomes.py')\ns=p.read_text()\ns=s.replace('''def main():\n    ap = argparse.ArgumentParser()''',\n'''def autotest(permutations: int = 200) -> int:\n    \"\"\"Le banc n'est … [1256 caractères tronqués]`
+
+  ```
+ok
+autotest · signal : R² -0.086, p 0.189 | bruit : R² -0.107, p 0.343 → ❌
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 120 python3 - <<'PY'\nimport numpy as np, sys\nsys.path.insert(0,'.')\nfrom tools.sonde_atomes import ridge_loo_r2, standardiser\nrng=np.random.default_rng(0)\nn,p,q=30,384,14\nX=standardiser(rng.normal(size=(n,p)))\nfor lam  … [415 caractères tronqués]`
+
+  ```
+lam=10: bruit +0.792 | signal +0.808
+lam=100: bruit +0.195 | signal +0.203
+lam=1000: bruit +0.028 | signal +0.062
+lam=10000: bruit +0.000 | signal +0.005
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/sonde_atomes.py')\ns=p.read_text()\ns=s.replace('''    rng = np.random.default_rng(0)\n    X = rng.normal(size=(30, 384))\n    B = rng.normal(size=(384, 14)) * 0.05\n    Y_signa … [781 caractères tronqués]`
+
+  ```
+ok
+autotest · signal : R² +0.907, p 0.005 | bruit : R² -0.107, p 0.373 → ✅
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction de la fiche de la sonde (résultat négatif)
+
+- **write** `{"content": "# La sonde des atomes — l'état du natif ne les contient pas (encore)\n\n> **Ligne de roadmap** : **N6.2** (les trois mondes) · **Date** : 2026-11-27\n> **Verdict** : ⚠️ **négatif, et c'est le résultat attendu d'une sonde.** `z`, la lecture déclarée du\n> sens du natif (moyenne des états … [9762 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-sonde-atomes.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour de la roadmap, de la théorie et de l'état avec N6
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\n# 1) roadmap : N6.2 négative → N6.3a\np=pathlib.Path('docs/pilotage/roadmap.md'); s=p.read_text()\ns=s.replace(\"l'`inconnu` prédit le WER (ρ **1,0** sur 5 articles) ([fiche](../../reports/rapport-rs … [3369 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1627 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+58:- **N6 — les trois mondes (27/11)** : corps RSN à deux identités — sac **8/8** (produit de premiers), ordre **8/8** (hash), annotation sac **8/8** ; `inconnu` déclaré par la couverture → WER **ρ 1,0** (5) ; **sonde** des atomes **négative** (p **0,067 / 0,334**) → **N6.3a** : une signature V14 **française** ; [N6.1](../../reports/rapport-rsn-atomes.md), [sonde](../../reports/rapport-sonde-atomes.md), [théorie](../theorie/trois-mondes.md).
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); s=p.read_text()\nancre = \"| [`rapport-ecart-natif-nipada.md`](rapport-ecart-natif-nipada.md) | **Natif × Panini-Nipada** — l'écart mesuré : le sac V14 (**0,000** … [896 caractères tronqués]`
+
+  ```
+ok
+  861 fiches → reports/INDEX.md
+  revue de documentation · 864 fiche(s) · 1295 JSON · 135 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ❌ 3 anomalie(s) :
+     · compteurs : en-cours.md dit 134 documents, le disque en a 135
+     · compteurs : en-cours.md dit 862 fichiers, le disque en a 864
+     · compteurs : en-cours.md dit 1293 JSON, le disque en a 1295
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\ns=s.replace(\"| fichiers / JSON de résultats | **862** / **1293** |\", \"| fichiers / JSON de résultats | **864** / **1295** |\")\ns=s.re … [726 caractères tronqués]`

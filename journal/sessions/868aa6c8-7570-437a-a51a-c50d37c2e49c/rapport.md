@@ -7,19 +7,21 @@
 | Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
-| Durée | 1.2 h |
-| Tours | 1 |
-| Messages | 148 |
-| Appels d'outils | 157 |
-| Fichiers touchés | 4 |
-| Commandes | 131 |
+| Durée | 3.4 h |
+| Tours | 2 |
+| Messages | 188 |
+| Appels d'outils | 196 |
+| Fichiers touchés | 9 |
+| Commandes | 165 |
 | Sous-agents | 0 |
-| Commits | 6 |
+| Commits | 7 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
 
 **Tour 1** — Étudie l'écart entre le modèle natif Drave et Panini-nipada
+
+**Tour 2** — Drave doit pouvoir devenir le meilleur des trois mondes (neuronal, logique floue, logique mathématique) et le modèle natif doit intégrer les notions de nipada et les aspects linguistiques et généalogiques de Panini.
 
 ## 2. Déroulé, étape par étape
 
@@ -83,6 +85,30 @@ Le premier passage, sur **un** texte, donnait `z` à **0,60** (« plutôt sac »
 3. **Ne pas confondre codec et modèle
 … [811 caractères tronqués]
 
+### Tour 2 — Drave doit pouvoir devenir le meilleur des trois mondes (neuronal, logique floue, logique mathématique) et le modèle nat … [95 caractères tronqués]
+
+*39 appels d'outils.* Actions notables :
+
+- bash — Inspect decomposer per-token output and primes
+- bash — Check sklearn and scipy availability
+- bash — Read roadmap structure and N lines
+- bash — Inspect genealogy metadata structure
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/trois-mondes.md`
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_atomes.py`
+- bash — Run RSN body prototype
+- bash — Inspect controls and decomposer sources
+- bash — Fix unknown rate and rerun
+- bash — Check all controls after fix
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/sonde_atomes.py`
+- bash — Smoke-test the atom probe
+- bash — Add PCA to probe and smoke-test
+- bash — Debug ridge R² and print header
+- … et 25 autres
+
+**Synthèse produite :**
+
+⏵ Mise à jour de la roadmap, de la théorie et de l'état avec N6
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
@@ -93,6 +119,11 @@ Le premier passage, sur **un** texte, donnait `z` à **0,60** (« plutôt sac »
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-ecart-natif-nipada.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/genealogie-des-langues.md` | 0 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/modele-natif.md` | 0 | 1 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/trois-mondes.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/rsn_atomes.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/sonde_atomes.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-rsn-atomes.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-sonde-atomes.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -136,7 +167,7 @@ Le premier passage, sur **un** texte, donnait `z` à **0,60** (« plutôt sac »
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 91 autres
+- … et 125 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -168,6 +199,17 @@ Le premier passage, sur **un** texte, donnait `z` à **0,60** (« plutôt sac »
 - **T1** `+- **N2** : **< 2,5** ? → **oui par la fenêtre** : 2,4759 / 2,4373 au grand corpus (1 024, 30 k pas) ; la porte **propre** reste à 2,7856. **Listes** : à quelle densité la qualité tient-elle ? → la nu`
 - **T1** `- **A5.4** : **P1 tranché** — GPU **29,37 G év/s** contre FPGA projeté (19,3) → le kernel GPU.`
 - **T1** `[still running after 60000ms; moved to background job bash-110]`
+- **T2** `| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** (Colab) ; **A5.4** : étude faite, M0/M1 hors rig, P1 tranché ; **A2.6 clos** ; **A6.2** : 17,3 Go lus `
+- **T2** `| **R — le lecteur** | document, politique de [lecture](../theorie/glossaire/entrees/lecture.md), fenêtre, mémoire, restitution | ✅ R0.1–R0.3 mesurés ; **R0.4/R0.5 closes (négatifs)** ; **R1.2-1024** `
+- **T2** `| **L — le bloc langue** | surface, heuristique CPU + neuronal, contrat, cascade, pragmatique | 🔬 **R0.7** : 9 niveaux, **398 langues à 0,9687**, script 1,0 ; **contrat écrit** ; quatre modes **0,9309`
+- **T2** `| **D — les données** | inventaire, corpus 10 langues, texte intégral, PDF/[OCR](../theorie/glossaire/entrees/ocr.md), documents, genres | ✅ inventaire ; **10 corpus texte intégral** (20,53 M art., 81`
+- **T2** `| **N1** | `drave-n0` : 11,47 M, 6 blocs, octets, attention locale, FFN creux | ✅ | aucune — PPL **3,465** avec [pont](../theorie/glossaire/entrees/pont.md) (**4,080** sans) ; têtes **57,6 / 61,6 / 62`
+- **T2** `jeu **contaminé à 32,8 %** — voir [N2.d](../../reports/rapport-n2-budget.md)) ; **N2.h3** montre que le`
+- **T2** `2. **Le saut de calcul existe, le saut de contenu n'existe pas.** La sortie précoce gagne **24,05 %** de temps en`
+- **T2** `170:| **B5** | la sémantique des jeux : contrat [RSN-jeu](../theorie/glossaire/entrees/rsn-jeu.md), cinq niveaux, bruit | ✅ | aucune — 112 items, **100 %** au niveau 4 |`
+- **T2** `171:| **B6** | la logique dans la pensée : règles, recherche, cartes, invariance | ✅ | aucune — perft, **3/3** mats, dames **20/20**, cartes **79,7 %** |`
+- **T2** `autotest · signal : R² -0.086, p 0.189 | bruit : R² -0.107, p 0.343 → ❌`
+- **T2** `autotest · signal : R² +0.907, p 0.005 | bruit : R² -0.107, p 0.373 → ✅`
 
 ## 5. Erreurs rencontrées
 
@@ -185,4 +227,5 @@ Le premier passage, sur **un** texte, donnait `z` à **0,60** (« plutôt sac »
 - ÉTAT — PASSE CIBLÉE 10/10 VERTE (REGISTRE 09 h 20) ; L'ÉCART NATIF × NIPADA ET SON RÉCIT DANS L'ÉTAT" 2>&1 | tail -8
 - FICHE — L'ÉCART NATIF × NIPADA : LE VERDICT PRÉCISÉ (z RÉAGIT À L'ORDRE SANS LE DISTINGUER DU CONTENU)" 2>&1 | tail -5
 - FICHE — L'ÉCART NATIF × NIPADA : LE VERDICT PRÉCISÉ (z RÉAGIT À L'ORDRE SANS LE DISTINGUER DU CONTENU)" 2>&1 | tail -6
+- N6 — LES TROIS MONDES : LE CORPS À DEUX IDENTITÉS (SAC 8/8, ORDRE 8/8) ; LA SONDE DES ATOMES EST NÉGATIVE (p 0,067/0,334) — IL FAUT UNE CIBLE V14 FRANÇAISE" 2>&
 

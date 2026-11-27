@@ -64,6 +64,7 @@
 | [`theorie/glossaire.md`](theorie/glossaire.md) | le vocabulaire : [couche](theorie/glossaire/entrees/couche.md) vs étage, [unité](theorie/glossaire/entrees/unite.md) de sens, RSN |
 | [`theorie/glossaire/README.md`](theorie/glossaire/README.md) | les **336 fiches** du glossaire |
 | [`theorie/architecture-native.md`](theorie/architecture-native.md) · [`theorie/modele-natif.md`](theorie/modele-natif.md) | le format natif · le modèle natif, le bus, les blocs |
+| [`theorie/trois-mondes.md`](theorie/trois-mondes.md) | **N6** — le neuronal, le flou et le mathématique : le contrat RSN qui les compose, deux identités, les ports du natif |
 | [`theorie/pensee-iterative.md`](theorie/pensee-iterative.md) | la RSN plurielle et les stratégies |
 | [`theorie/lecture-rapide.md`](theorie/lecture-rapide.md) | la [lecture rapide](theorie/glossaire/entrees/lecture-rapide.md) humaine, les 14 techniques |
 | [`theorie/pre-traitement-linguistique.md`](theorie/pre-traitement-linguistique.md) | la couche heuristique : niveaux, cascade, coloration, coût |

@@ -6312,3 +6312,60 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/roadmap.md docs/pilotage/en-cours.md && git commit -m \"ÉTAT — PASSE COMPLÈTE DU 27/11 : 94 PORTES, 91 VERTES ; INDICE ET MELANGE STRUCTURELLES ; LECTEUR (RÉGRESSION DU 25/11, ANCRE « N5 EST GELÉ ») CORRIGÉE ET  … [114 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 85d8bd25a] ÉTAT — PASSE COMPLÈTE DU 27/11 : 94 PORTES, 91 VERTES ; INDICE ET MELANGE STRUCTURELLES ; LECTEUR (RÉGRESSION DU 25/11, ANCRE « N5 EST GELÉ ») CORRIGÉE ET REJOUÉE VERTE
+ 11 files changed, 491 insertions(+), 32 deletions(-)
+  ```
+
+### 🤖 Assistant
+
+⏵ Contrôles finaux après commit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short | grep -vE \"reports/(banc|ppl)\" | head -4; echo \"=== revue ===\"; timeout 300 python3 tools/revue_documentation.py 2>&1 | tail -3; echo \"=== budget ===\"; python3 tools/taille_documents.py 2>&1 | grep -A2 \"vio … [400 caractères tronqués]`
+
+  ```
+=== revue ===
+  revue de documentation · 862 fiche(s) · 1293 JSON · 134 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+=== budget ===
+  ❌ 1 violation(s) :
+     · reports/README.md : 2834 mots > budget 2800 (T1)
+=== dernière passe ===
+| dernière passe | **27/11 10 h 05** : **94** portes, **91/3** — `indice` (899 s) et `melange` (108 s) **structurelles** ; `lecteur` (régression du 25/11, ancre
+=== autre session ===
+-rw-------. 1 stephane stephan
+  ```
+
+### 🤖 Assistant
+
+## Verdict : 94 portes, **91 vertes, 3 rouges** — dont une vraie régression, trouvée et corrigée
+
+Passe lancée à **08 h 12**, dernière porte (`vision`) à **10 h 05** (1 h 53), registre `work/portes-1127-08h12/registre.txt`.
+
+| porte | durée | verdict | lecture |
+|---|---|---|---|
+| `indice` | 899 s | ❌ | **tolérée** (structurelle, § 2 des références) |
+| `melange` | 108 s | ❌ | **tolérée** (structurelle : l'état de A ne rend pas le code de A) |
+| `lecteur` | 0 s | ❌ → ✅ | **régression préexistante**, pas de ce cycle |
+
+Les 91 autres sont vertes, y compris les lourdes (`greffe` 11 min, `ocr-scans` ~7 min, `produit` 159 s, `reflexe`, `vision`) et les documentaires (`document`, `tableaux`, `etat`, `sessions`, `budget`).
+
+## La régression `porte-lecteur` : ce que c'était
+
+`banc_lecture.py --porte` échoue sur **« gold introuvable : docs/pilotage/roadmap.md · N5 est gelé »**. La question du banc (un gold du 05/11) exige l'ancre **verbatim** « N5 est gelé » dans la roadmap. Le commit **`ec0281a1a` du 25/11 à 13 h 42** (compression de la roadmap 9 559 → 5 404 mots) l'a perdue : la ligne N dit « **N5 gelé** ». La passe du 25/11 à 5 h était encore verte — la régression est née **huit heures plus tôt**, pas dans ce cycle.
+
+**Correction** (un mot) : la ligne N porte de nouveau « **N5 est gelé** ». Vérifié : `banc_lecture.py --porte` → rc=0 (« ≥ 90 % des passages, les quatre contrôles négatifs échouent »), `porte-lecteur` **rejouée verte**. C'est exactement le geste que le dépôt documente pour une rouge de circonstance — documentée dans l'état, pas effacée.
+
+## État et commits
+
+- Commit **`85d8bd25a`** : la correction (roadmap) + l'état — « **94** portes, **91/3** ; `indice` et `melange` structurelles ; `lecteur` corrigée et rejouée verte ».
+- Revue de documentation : **verte** (862 fiches · 1 293 JSON · 134 docs · 94 portes). `porte-etat` et `porte-tableaux` : vertes. **T0 3 996/4 000**.
+- Une violation reste, **hors de ce cycle** : `reports/README.md` à **2 834 mots** (budget 2 800), commitée à 09 h 07 par l'autre session DSH — à resserrer d'une quarantaine de mots par son auteur.
+
+## Deux choses à savoir
+
+1. **Le dépôt a reçu deux écrivains ce matin.** Une seconde session DSH (`868aa6c8`) a commité `620af0fea`, `29725bdcb`, `39c035976` (l'écart natif × Nipada) **pendant** ma passe. J'ai vérifié après coup que les portes d'état et de tableaux sont vertes sur l'état final ; la règle « une session écrit l'état à la fois » a été respectée de fait (elle était inactive depuis 09 h 23 quand j'ai écrit).
+2. **La nuit a rendu son verdict** (les 16 checkpoints sont là, zéro erreur dans les journaux) : le palier 1 **n'a pas buté** — de 110 k à 190 k pas, wikitext2 **7,03 → 6,50** (graine 1) et **7,05 → 6,46** (graine 2), val propre **6,67 / 6,59**, `permute` 376–497. Le plateau de 7,03 était un **rejou des fenêtres**, pas la capacité. Les 48 JSON bruts sont dans `reports/` mais **non commités** : la fiche est la prochaine action (je peux l'écrire si tu veux).
+
