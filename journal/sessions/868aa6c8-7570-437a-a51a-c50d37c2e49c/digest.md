@@ -6525,3 +6525,424 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-v14-francais-30k.md reports/v14-francais-30k.json reports/README.md reports/INDEX.md docs/pilotage/en-cours.md tools/v14_francais.py && git commit -m \"N6.3e — LE RIDGE TRIPLE LE RETRIEVAL DU LEXIQUE (MRR 0,02 … [199 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 a556e63c5] N6.3e — LE RIDGE TRIPLE LE RETRIEVAL DU LEXIQUE (MRR 0,0288 CONTRE 0,0094) ; LA CORRÉLATION TIENT (0,342), LE PROFIL EST LE MÊME, LE CLASSEMENT EST MEILLEUR
+ 15 files changed, 339 insertions(+), 24 deletions(-)
+19:30:22
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && pgrep -fa \"sleep 45415|veille-portes\" | grep -v pgrep | head -2; date '+%H:%M:%S'; git log --oneline -1", "description": "Verify 5h job and last commit"}`
+
+  ```
+2147602 bash -c sleep 45415; bash tools/toutes-les-portes.sh > work/nuit-27-11/portes-05h.log 2>&1; echo FINI >> work/nuit-27-11/portes-05h.log
+2147605 sleep 45415
+19:30:27
+a556e63c5 N6.3e — LE RIDGE TRIPLE LE RETRIEVAL DU LEXIQUE (MRR 0,0288 CONTRE 0,0094) ; LA CORRÉLATION TIENT (0,342), LE PROFIL EST LE MÊME, LE CLASSEMENT EST MEILLEUR
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 4 : le ridge triple le retrieval du lexique ; la nuit attend 5 h
+
+Dernier résultat de la nuit, committé.
+
+## N6.3e — le ridge : le retrieval triple
+
+| méthode | corr. centrée | MRR |
+|---|---:|---:|
+| centroïde | +0,346 | 0,0094 |
+| **ridge** (λ=1, sparse) | **+0,342** | **0,0288** |
+
+La corrélation du profil est la même, mais le **retrieval triple** (0,0094 → 0,0288, **7×** le hasard) : la régression exploite les mots corrélés que la moyenne du centroïde efface. C'est le nouveau plafond de l'instrument — et le chef du natif (`mots`, 0,0190) en est désormais plus loin. Limites : pas encore de contrôle par permutation pour le ridge, λ non réglé, moins interprétable.
+
+## État
+
+- **Fait cette nuit** : N6.3a, N6.3c, N6.3b, N6.3b2, **N6.3e**, N6.4, N6.6, N6.6c — tous mesurés, écrits, committés.
+- **Armé** : la passe **complète des 95 portes à 5 h** (PID 2147602), la veille au verdict (PID 2200248).
+- **Reste** : lire les portes, l'état, la clôture à **9 h**.
+- **État** : valide (1 648 mots, 10 puces, 5 questions), revue ✅, dernier commit `a556e63c5`.
+
+Le goal reste actif ; j'attends le verdict de 5 h.
+
+
+## Tour 9
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à chaque étape, un résultat mesuré, écrit, committé (fiche + JSON + état + journal), ou un blocage nommé. Cible prioritaire : N6.3a (une cible V14 française), puis N6.3b (le chef v14), N6.4 (le bloc preuve CIC 42/42), N6.6 (la porte du format RSN dans le moteur et le banc à trois colonnes). Respecter la règle 12 : remisée 11 h 30–19 h 30 = scripts et préparation ; pleine 19 h 30–9 h = CPU/GPU par scripts préparés, agent au minimum. S'arrêter à 9 h 00 le 28/11 ou sur un blocage durable nommé."
+Round: 5/1000
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+- **bash** `{"command": "sleep 560; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; pgrep -c \"sleep\"; pgrep -fa \"veille-portes\" | grep -v pgrep | head -1; ls work/nuit-27-11/portes-05h.log 2>/dev/null || echo \"portes pas encore\"", "description": "Wait 9 min and verify night job is ali … [25 caractères tronqués]`
+
+  ```
+19:40
+3
+2200248 /bin/bash /tmp/veille-portes.sh
+portes pas encore
+  ```
+
+### 🤖 Assistant
+
+⏵ 19:40 — veille et job de 5 h vivants, rien à forcer avant le verdict
+
+Attente monitorée : job des 95 portes armé (5 h), veille active, état valide, dernier commit `a556e63c5`. Prochain point au réveil de la veille.
+
+
+## Tour 10
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à chaque étape, un résultat mesuré, écrit, committé (fiche + JSON + état + journal), ou un blocage nommé. Cible prioritaire : N6.3a (une cible V14 française), puis N6.3b (le chef v14), N6.4 (le bloc preuve CIC 42/42), N6.6 (la porte du format RSN dans le moteur et le banc à trois colonnes). Respecter la règle 12 : remisée 11 h 30–19 h 30 = scripts et préparation ; pleine 19 h 30–9 h = CPU/GPU par scripts préparés, agent au minimum. S'arrêter à 9 h 00 le 28/11 ou sur un blocage durable nommé."
+Round: 6/1000
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+- **bash** `{"command": "sleep 570; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; pgrep -f \"veille-portes\" >/dev/null && echo \"veille ok\"; pgrep -f \"sleep 45415\" >/dev/null && echo \"job 5h ok\"; git log --oneline -1 | cut -c1-40", "description": "Wait and verify night arming", "tim … [16 caractères tronqués]`
+
+  ```
+19:49
+veille ok
+job 5h ok
+a556e63c5 N6.3e — LE RIDGE TRIPLE LE RET
+  ```
+
+- **bash** `{"command": "sleep 580; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; pgrep -f \"veille-portes\" >/dev/null && pgrep -f \"sleep 45415\" >/dev/null && echo \"nuit armée\"", "description": "Wait and verify night arming", "timeoutMs": 620000}`
+
+  ```
+19:59
+nuit armée
+  ```
+
+- **bash** `{"command": "sleep 585; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; pgrep -f \"veille-portes\" >/dev/null && pgrep -f \"sleep 45415\" >/dev/null && echo \"nuit armée\"; uptime | sed 's/.*load/load/'", "description": "Wait and verify night arming and load", "timeoutMs": 62000 … [2 caractères tronqués]`
+
+  ```
+20:09
+nuit armée
+load average: 1,69, 1,32, 1,19
+  ```
+
+- **bash** `{"command": "sleep 585; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; pgrep -f \"veille-portes\" >/dev/null && pgrep -f \"sleep 45415\" >/dev/null && echo \"nuit armée\"", "description": "Wait and verify night arming", "timeoutMs": 620000}`
+
+  ```
+20:19
+nuit armée
+  ```
+
+- **bash** `{"command": "sleep 590; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; pgrep -f \"veille-portes\" >/dev/null && pgrep -f \"sleep 45415\" >/dev/null && echo \"nuit armée\"", "description": "Wait and verify night arming", "timeoutMs": 620000}`
+
+  ```
+20:29
+nuit armée
+  ```
+
+- **bash** `{"command": "sleep 592; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; pgrep -f \"veille-portes\" >/dev/null && pgrep -f \"sleep 45415\" >/dev/null && echo \"nuit armée\"", "description": "Wait and verify night arming", "timeoutMs": 620000}`
+
+  ```
+20:39
+nuit armée
+  ```
+
+- **bash** `{"command": "sleep 1200; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M' && pgrep -f \"veille-portes\" >/dev/null && pgrep -f \"sleep 45415\" >/dev/null && echo \"nuit armée\"", "description": "Long wait (20 min) for night pacing test", "run_in_background": true}`
+
+  ```
+started background job bash-323
+  ```
+
+- **job_output** `{"job_id": "bash-323", "wait": true, "timeout_ms": 1200000}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ 20:41 — veille et job armés, attente du verdict de 5 h
+
+Rien à forcer : les 95 portes tournent à 5 h, la veille me réveillera, l'état est valide. Prochain point au verdict.
+
+
+## Tour 11
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à chaque étape, un résultat mesuré, écrit, committé (fiche + JSON + état + journal), ou un blocage nommé. Cible prioritaire : N6.3a (une cible V14 française), puis N6.3b (le chef v14), N6.4 (le bloc preuve CIC 42/42), N6.6 (la porte du format RSN dans le moteur et le banc à trois colonnes). Respecter la règle 12 : remisée 11 h 30–19 h 30 = scripts et préparation ; pleine 19 h 30–9 h = CPU/GPU par scripts préparés, agent au minimum. S'arrêter à 9 h 00 le 28/11 ou sur un blocage durable nommé."
+Round: 7/1000
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+- **bash** `{"command": "sleep 595; date '+%H:%M'", "description": "Wait 10 min", "timeoutMs": 620000}`
+
+  ```
+20:59
+  ```
+
+### 👤 Utilisateur
+
+background job bash-323 (bash: sleep 1200; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M' && pgrep -f "veille-portes" >/dev/null && pgrep -f "sleep 45415" >/dev/null && echo "nuit armée") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "sleep 595; date '+%H:%M'", "description": "Wait 10 min", "timeoutMs": 620000}`
+
+  ```
+21:09
+  ```
+
+- **bash** `{"command": "sleep 595; date '+%H:%M'", "description": "Wait 10 min", "timeoutMs": 620000}`
+
+  ```
+21:19
+  ```
+
+### 👤 Utilisateur
+
+You are repeating the exact same tool call with identical arguments. Carefully analyze the previous result before calling again: if the task is not complete, try a different approach or different arguments instead of repeating the call.
+
+### 🤖 Assistant
+
+⏵ Autre approche : la validation 5 folds du résultat `mots` (le limite nommée de N6.3b2)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > tools/chef_v14_folds.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"chef_v14_folds.py — N6.3b2 (validation) : le résultat `mots` tient-il sur 5 folds ?\n\nPOURQUOI. N6.3b2 a montré, sur UN découpage (1 600/400), que la lecture `mots` … [7190 caractères tronqués]`
+
+  ```
+started background job bash-327
+  ```
+
+- **bash** `{"command": "sleep 595; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; tail -2 work/nuit-27-11/folds.log; pgrep -f chef_v14_folds >/dev/null && echo \"folds en cours\"", "description": "Wait and check the 5-fold run progress", "timeoutMs": 620000}`
+
+  ```
+21:30
+[folds] 200 paires
+folds en cours
+  ```
+
+### 👤 Utilisateur
+
+background job bash-327 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > tools/chef_v14_folds.py <<'PY'
+#!/usr/bin/env python3
+"""chef_v14_folds.py — N6.3b2 (validation) : le résultat `mots` tient-il sur 5 folds ?
+
+POURQUOI. N6.3b2 a montré, sur UN découpage (1 600/400), que la lecture `mots` est la seule
+significative (MRR 0,0190, p 0,040) et que `z` est la pire (0,0169, p 0,317). La fiche nomme sa
+limite : « 400 tests, un seul split ». Ce banc refait l'évaluation en **5 folds** (validation
+croisée), sur les mêmes 2 000 paires et les mêmes quatre lectures, et **sauve les états** pour que
+la vérification soit rejouable sans recalculer les passes avant.
+
+CE QUI EST MESURÉ. Par fold : le MRR et la corrélation centrée des quatre lectures et du lexique ;
+l'agrégat (moyenne ± écart-type) ; et la comparaison appariée `mots` contre le lexique.
+
+SORTIE. `reports/chef-v14-folds.json` + `work/nuit-27-11/etats-2k.npz` (les états, réutilisables).
+
+USAGE.
+  python3 tools/chef_v14_folds.py --paires 2000 --folds 5
+"""
+from __future__ import annotations
+
+import argparse, json, pathlib, random, sys
+import numpy as np
+
+RACINE = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RACINE))
+from tools.chef_v14 import chef_ridge, corr_centree, mrr
+from tools.chef_v14_lectures import lectures
+from tools.v14_francais import construire_lexique, mots_fr, predire
+
+NOMS = ("moyenne", "derniere", "mots", "max")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--source", default=str(RACINE / "work/nuit-27-11/paires-30k.json"))
+    ap.add_argument("--paires", type=int, default=2000)
+    ap.add_argument("--folds", type=int, default=5)
+    ap.add_argument("--composantes", type=int, default=20)
+    ap.add_argument("--lam", type=float, default=10.0)
+    ap.add_argument("--graine", type=int, default=0)
+    ap.add_argument("--drvm", default=str(RACINE / "work/n2ac/mix1024-60k.drvm"))
+    ap.add_argument("--etats", default=str(RACINE / "work/nuit-27-11/etats-2k.npz"))
+    ap.add_argument("--json", default=str(RACINE / "reports/chef-v14-folds.json"))
+    a = ap.parse_args()
+
+    p_etats = pathlib.Path(a.etats)
+    p_docs = p_etats.with_suffix(".docs.json")
+    if p_etats.exists() and p_docs.exists():
+        d = np.load(p_etats)
+        Z = {n: d[f"Z_{n}"] for n in NOMS}
+        Y = d["Y"]
+        docs = json.load(open(p_docs, encoding="utf-8"))
+        print(f"[folds] états chargés : {p_etats}", file=sys.stderr, flush=True)
+    else:
+        from tools.ecart_natif_nipada import Natif
+        from tools.sonde_atomes import charger_decomposeur, signature_v14
+        natif = Natif(pathlib.Path(a.drvm))
+        decomp = charger_decomposeur()
+        raw = json.load(open(a.source, encoding="utf-8"))
+        random.Random(a.graine).shuffle(raw)
+        raw = raw[:a.paires]
+        docs, Y, Z = [], [], {n: [] for n in NOMS}
+        for k, p in enumerate(raw):
+            fr, en = p.get("fr", ""), p.get("en", "")
+            if not fr or not en:
+                continue
+            ids = list(fr[:192].encode("utf-8"))
+            lec = lectures(natif.etats(ids), ids)
+            for n in NOMS:
+                Z[n].append(lec[n])
+            docs.append(mots_fr(fr))
+            Y.append(signature_v14(decomp, en))
+            if len(docs) % 200 == 0:
+                print(f"[folds] {len(docs)} paires", file=sys.stderr, flush=True)
+        Y = np.array(Y)
+        p_etats.parent.mkdir(parents=True, exist_ok=True)
+        np.savez(p_etats, Y=Y, **{f"Z_{n}": np.array(Z[n]) for n in NOMS})
+        json.dump(docs, open(p_docs, "w", encoding="utf-8"), ensure_ascii=False)
+        print(f"[folds] états sauvés : {p_etats}", file=sys.stderr, flush=True)
+
+    idx = list(range(len(docs)))
+    random.Random(a.graine).shuffle(idx)
+    taille = len(idx) // a.folds
+    splits = [(idx[:f * taille] + idx[(f + 1) * taille:], idx[f * taille:(f + 1) * taille])
+              for f in range(a.folds)]
+    par_fold = []
+    for f, (train, test) in enumerate(splits):
+        vocab = sorted({w for i in train for w in docs[i]})
+        vi = {w: j for j, w in enumerate(vocab)}
+        Ybar, L = construire_lexique(docs, Y, vi, train)
+        P_lex = np.array([predire(docs[i], Ybar, L, vi) for i in test])
+        ligne = {"fold": f, "n_test": len(test),
+                 "lexique": {"corr": round(corr_centree(P_lex, Y[test]), 4), "mrr": round(mrr(P_lex, Y[test]), 4)},
+                 "lectures": {}}
+        for n in NOMS:
+            P, _ = chef_ridge(Z[n][train], Y[train], Z[n][test], a.composantes, a.lam)
+            ligne["lectures"][n] = {"corr": round(corr_centree(P, Y[test]), 4), "mrr": round(mrr(P, Y[test]), 4)}
+        par_fold.append(ligne)
+        print(f"[folds] fold {f} : " + " · ".join(f"{n} {ligne['lectures'][n]['mrr']:.4f}" for n in NOMS)
+              + f" · lexique {ligne['lexique']['mrr']:.4f}", file=sys.stderr, flush=True)
+
+    agregat = {}
+    for n in NOMS:
+        m = [l["lectures"][n]["mrr"] for l in par_fold]
+        c = [l["lectures"][n]["corr"] for l in par_fold]
+        agregat[n] = {"mrr_moyen": round(float(np.mean(m)), 4), "mrr_ecart": round(float(np.std(m)), 4),
+                       "corr_moyenne": round(float(np.mean(c)), 4), "mrr_par_fold": m}
+    lex = [l["lexique"]["mrr"] for l in par_fold]
+    agregat["lexique"] = {"mrr_moyen": round(float(np.mean(lex)), 4), "mrr_ecart": round(float(np.std(lex)), 4),
+                           "mrr_par_fold": lex}
+    diff = [par_fold[i]["lexique"]["mrr"] - par_fold[i]["lectures"]["mots"]["mrr"] for i in range(len(par_fold))]
+    res = {"schema": "drave.chef-v14-folds", "version": 1,
+           "date": __import__("datetime").date.today().isoformat(),
+           "dispositif": {"paires": len(docs), "folds": a.folds, "chef": f"ACP {a.composantes} + ridge {a.lam}",
+                           "etats": str(p_etats)}, "par_fold": par_fold, "agregat": agregat,
+           "comparaison": {"lexique_moins_mots_moyen": round(float(np.mean(diff)), 4),
+                            "ecart": round(float(np.std(diff)), 4), "par_fold": diff}}
+    pathlib.Path(a.json).parent.mkdir(parents=True, exist_ok=True)
+    pathlib.Path(a.json).write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("\n| lecture | MRR moyen | écart | corr. moyenne |")
+    print("|---|---:|---:|---:|")
+    for n in NOMS:
+        a_ = agregat[n]
+        print(f"| `{n}` | {a_['mrr_moyen']:.4f} | {a_['mrr_ecart']:.4f} | {a_['corr_moyenne']:+.4f} |")
+    a_ = agregat["lexique"]
+    print(f"| **lexique** | {a_['mrr_moyen']:.4f} | {a_['mrr_ecart']:.4f} | — |")
+    print(f"\nlexique − mots : {res['comparaison']['lexique_moins_mots_moyen']:+.4f} "
+          f"± {res['comparaison']['ecart']:.4f} (5 folds)")
+    print(f"\nJSON : {a.json}")
+
+
+if __name__ == "__main__":
+    main()
+PY
+python3 -c "import ast; ast.parse(open('tools/chef_v14_folds.py').read()); print('syntaxe ok')"; setsid nohup python3 tools/chef_v14_folds.py --paires 2000 --folds 5 > work/nuit-27-11/folds.log 2>&1 < /dev/null & echo "pid $!"; sleep 10; date '+%H:%M') finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "sleep 590; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; tail -1 work/nuit-27-11/folds.log", "description": "Check 5-fold run progress", "timeoutMs": 620000}`
+
+  ```
+21:39
+[folds] 600 paires
+  ```
+
+- **bash** `{"command": "sleep 590; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; tail -1 work/nuit-27-11/folds.log", "description": "Check 5-fold run progress", "timeoutMs": 620000}`
+
+  ```
+21:49
+[folds] 1000 paires
+  ```
+
+- **bash** `{"command": "sleep 590; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; tail -1 work/nuit-27-11/folds.log", "description": "Check 5-fold run progress", "timeoutMs": 620000}`
+
+  ```
+21:59
+[folds] 1400 paires
+  ```
+
+### 👤 Utilisateur
+
+You are repeating the exact same tool call with identical arguments. Carefully analyze the previous result before calling again: if the task is not complete, try a different approach or different arguments instead of repeating the call.
+
+- **bash** `{"command": "sleep 570; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; tail -2 work/nuit-27-11/folds.log; ps -eo etime,pcpu,cmd | grep chef_v14_folds | grep -v grep | head -1", "description": "Check folds run with process details", "timeoutMs": 620000}`
+
+  ```
+22:09
+[folds] 1400 paires
+[folds] 1600 paires
+      49:13 99.9 python3 tools/chef_v14_folds.py --paires 2000 --folds 5
+  ```
+
+- **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; tail -1 work/nuit-27-11/folds.log; ls -la work/nuit-27-11/etats-2k.npz 2>/dev/null", "description": "Check folds progress and states file", "timeoutMs": 600000}`
+
+  ```
+22:18
+TypeError: list indices must be integers or slices, not list
+-rw-r--r--. 1 stephane stephane 24801244 27 nov 22:15 work/nuit-27-11/etats-2k.npz
+  ```
+
+### 🤖 Assistant
+
+⏵ Bug trouvé (états restés en listes) — les états sont sauvés, la relance sera rapide
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/chef_v14_folds.py'); s=p.read_text()\ns=s.replace(\"        Y = np.array(Y)\\n        p_etats.parent.mkdir(parents=True, exist_ok=True)\",\n            \"        Y = np.array(Y) … [370 caractères tronqués]`
+
+  ```
+ok
+[folds] fold 3 : moyenne 0.0178 · derniere 0.0162 · mots 0.0195 · max 0.0169 · lexique 0.0262
+[folds] fold 4 : moyenne 0.0200 · derniere 0.0198 · mots 0.0181 · max 0.0166 · lexique 0.0251
+
+| lecture | MRR moyen | écart | corr. moyenne |
+|---|---:|---:|---:|
+| `moyenne` | 0.0177 | 0.0016 | +0.0962 |
+| `derniere` | 0.0168 | 0.0022 | +0.0283 |
+| `mots` | 0.0183 | 0.0009 | +0.1046 |
+| `max` | 0.0173 | 0.0005 | +0.0857 |
+| **lexique** | 0.0262 | 0.0027 | — |
+
+lexique − mots : +0.0079 ± 0.0034 (5 folds)
+
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/chef-v14-folds.json
+  ```
+
+### 🤖 Assistant
+
+⏵ La validation 5 folds tempère le résultat : `mots` reste la meilleure lecture mais dans le bruit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib, json\nd=json.load(open('reports/chef-v14-folds.json'))\na=d['agregat']; c=d['comparaison']\nprint('lexique-mots', c['lexique_moins_mots_moyen'], '±', c['ecart'], 'par fold', [round(x,4) for x in c['p … [3699 caractères tronqués]`
+
+  ```
+lexique-mots 0.0079 ± 0.0034 par fold [0.0029, 0.0097, 0.0132, 0.0067, 0.007]
+mots folds [0.019, 0.0178, 0.0169, 0.0195, 0.0181]
+moyenne folds [0.0169, 0.0154, 0.0186, 0.0178, 0.02]
+ok
+  ❌ 1 anomalie(s) :
+     · compteurs : en-cours.md dit 1304 JSON, le disque en a 1305
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| fichiers \\/ JSON de résultats | \\*\\*873\\*\\* \\/ \\*\\*1304\\*\\* |/| fichiers \\/ JSON de résultats | **873** \\/ **1305** |/' docs/pilotage/en-cours.md && git add reports/rapport-chef-v14-lectures.md reports/chef-v1 … [391 caractères tronqués]`

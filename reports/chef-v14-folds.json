@@ -1,0 +1,215 @@
+{
+ "schema": "drave.chef-v14-folds",
+ "version": 1,
+ "date": "2026-11-27",
+ "dispositif": {
+  "paires": 2000,
+  "folds": 5,
+  "chef": "ACP 20 + ridge 10.0",
+  "etats": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-27-11/etats-2k.npz"
+ },
+ "par_fold": [
+  {
+   "fold": 0,
+   "n_test": 400,
+   "lexique": {
+    "corr": 0.1521,
+    "mrr": 0.0219
+   },
+   "lectures": {
+    "moyenne": {
+     "corr": 0.1077,
+     "mrr": 0.0169
+    },
+    "derniere": {
+     "corr": -0.0026,
+     "mrr": 0.0189
+    },
+    "mots": {
+     "corr": 0.1219,
+     "mrr": 0.019
+    },
+    "max": {
+     "corr": 0.0507,
+     "mrr": 0.0176
+    }
+   }
+  },
+  {
+   "fold": 1,
+   "n_test": 400,
+   "lexique": {
+    "corr": 0.175,
+    "mrr": 0.0275
+   },
+   "lectures": {
+    "moyenne": {
+     "corr": 0.1304,
+     "mrr": 0.0154
+    },
+    "derniere": {
+     "corr": 0.0208,
+     "mrr": 0.0148
+    },
+    "mots": {
+     "corr": 0.1262,
+     "mrr": 0.0178
+    },
+    "max": {
+     "corr": 0.0922,
+     "mrr": 0.0174
+    }
+   }
+  },
+  {
+   "fold": 2,
+   "n_test": 400,
+   "lexique": {
+    "corr": 0.1729,
+    "mrr": 0.0301
+   },
+   "lectures": {
+    "moyenne": {
+     "corr": 0.1008,
+     "mrr": 0.0186
+    },
+    "derniere": {
+     "corr": 0.0428,
+     "mrr": 0.0143
+    },
+    "mots": {
+     "corr": 0.109,
+     "mrr": 0.0169
+    },
+    "max": {
+     "corr": 0.0432,
+     "mrr": 0.0179
+    }
+   }
+  },
+  {
+   "fold": 3,
+   "n_test": 400,
+   "lexique": {
+    "corr": 0.1572,
+    "mrr": 0.0262
+   },
+   "lectures": {
+    "moyenne": {
+     "corr": 0.0783,
+     "mrr": 0.0178
+    },
+    "derniere": {
+     "corr": 0.051,
+     "mrr": 0.0162
+    },
+    "mots": {
+     "corr": 0.0906,
+     "mrr": 0.0195
+    },
+    "max": {
+     "corr": 0.1162,
+     "mrr": 0.0169
+    }
+   }
+  },
+  {
+   "fold": 4,
+   "n_test": 400,
+   "lexique": {
+    "corr": 0.1514,
+    "mrr": 0.0251
+   },
+   "lectures": {
+    "moyenne": {
+     "corr": 0.0637,
+     "mrr": 0.02
+    },
+    "derniere": {
+     "corr": 0.0295,
+     "mrr": 0.0198
+    },
+    "mots": {
+     "corr": 0.0752,
+     "mrr": 0.0181
+    },
+    "max": {
+     "corr": 0.1263,
+     "mrr": 0.0166
+    }
+   }
+  }
+ ],
+ "agregat": {
+  "moyenne": {
+   "mrr_moyen": 0.0177,
+   "mrr_ecart": 0.0016,
+   "corr_moyenne": 0.0962,
+   "mrr_par_fold": [
+    0.0169,
+    0.0154,
+    0.0186,
+    0.0178,
+    0.02
+   ]
+  },
+  "derniere": {
+   "mrr_moyen": 0.0168,
+   "mrr_ecart": 0.0022,
+   "corr_moyenne": 0.0283,
+   "mrr_par_fold": [
+    0.0189,
+    0.0148,
+    0.0143,
+    0.0162,
+    0.0198
+   ]
+  },
+  "mots": {
+   "mrr_moyen": 0.0183,
+   "mrr_ecart": 0.0009,
+   "corr_moyenne": 0.1046,
+   "mrr_par_fold": [
+    0.019,
+    0.0178,
+    0.0169,
+    0.0195,
+    0.0181
+   ]
+  },
+  "max": {
+   "mrr_moyen": 0.0173,
+   "mrr_ecart": 0.0005,
+   "corr_moyenne": 0.0857,
+   "mrr_par_fold": [
+    0.0176,
+    0.0174,
+    0.0179,
+    0.0169,
+    0.0166
+   ]
+  },
+  "lexique": {
+   "mrr_moyen": 0.0262,
+   "mrr_ecart": 0.0027,
+   "mrr_par_fold": [
+    0.0219,
+    0.0275,
+    0.0301,
+    0.0262,
+    0.0251
+   ]
+  }
+ },
+ "comparaison": {
+  "lexique_moins_mots_moyen": 0.0079,
+  "ecart": 0.0034,
+  "par_fold": [
+   0.0029,
+   0.0097,
+   0.0132,
+   0.006700000000000001,
+   0.006999999999999999
+  ]
+ }
+}

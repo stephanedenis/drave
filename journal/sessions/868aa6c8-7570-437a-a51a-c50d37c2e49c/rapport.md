@@ -7,14 +7,14 @@
 | Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
-| Durée | 11.3 h |
-| Tours | 8 |
-| Messages | 374 |
-| Appels d'outils | 358 |
+| Durée | 14.1 h |
+| Tours | 11 |
+| Messages | 407 |
+| Appels d'outils | 381 |
 | Fichiers touchés | 20 |
-| Commandes | 314 |
+| Commandes | 336 |
 | Sous-agents | 0 |
-| Commits | 21 |
+| Commits | 22 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -39,6 +39,12 @@
 **Tour 7** — <goal_round> Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à chaque étape, un résultat mesuré, écrit, committé (fiche + JSON + état + journal), ou un blocage nommé. Cible prioritaire : N6.3a (une cible V14 française), puis N6.3b (le chef v14), N6.4 (le bloc preuve CIC 42/42), N6.6 (la porte du format RSN dans le moteur et le banc à trois  … [760 caractères tronqués]
 
 **Tour 8** — <goal_round> Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à chaque étape, un résultat mesuré, écrit, committé (fiche + JSON + état + journal), ou un blocage nommé. Cible prioritaire : N6.3a (une cible V14 française), puis N6.3b (le chef v14), N6.4 (le bloc preuve CIC 42/42), N6.6 (la porte du format RSN dans le moteur et le banc à trois  … [760 caractères tronqués]
+
+**Tour 9** — <goal_round> Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à chaque étape, un résultat mesuré, écrit, committé (fiche + JSON + état + journal), ou un blocage nommé. Cible prioritaire : N6.3a (une cible V14 française), puis N6.3b (le chef v14), N6.4 (le bloc preuve CIC 42/42), N6.6 (la porte du format RSN dans le moteur et le banc à trois  … [760 caractères tronqués]
+
+**Tour 10** — <goal_round> Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à chaque étape, un résultat mesuré, écrit, committé (fiche + JSON + état + journal), ou un blocage nommé. Cible prioritaire : N6.3a (une cible V14 française), puis N6.3b (le chef v14), N6.4 (le bloc preuve CIC 42/42), N6.6 (la porte du format RSN dans le moteur et le banc à trois  … [760 caractères tronqués]
+
+**Tour 11** — <goal_round> Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à chaque étape, un résultat mesuré, écrit, committé (fiche + JSON + état + journal), ou un blocage nommé. Cible prioritaire : N6.3a (une cible V14 française), puis N6.3b (le chef v14), N6.4 (le bloc preuve CIC 42/42), N6.6 (la porte du format RSN dans le moteur et le banc à trois  … [760 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -390,7 +396,7 @@ Je passe en attente ; le goal reste actif et la veille me réveillera au verdict
 
 ### Tour 8 — <goal_round> Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à … [1040 caractères tronqués]
 
-*8 appels d'outils.* Actions notables :
+*9 appels d'outils.* Actions notables :
 
 - bash — Add sparse ridge method to the lexicon tool
 - bash — Run the 30k ridge lexicon
@@ -400,10 +406,76 @@ Je passe en attente ; le goal reste actif et la veille me réveillera au verdict
 - bash — Wait for the ridge rerun result
 - bash — Add ridge section and update docs
 - bash — Commit the ridge result
+- bash — Verify 5h job and last commit
 
 **Synthèse produite :**
 
-⏵ N6.3e : le ridge triple le retrieval (MRR 0,0288) — mise à jour de la fiche et commit
+⏵ Round 4 : le ridge triple le retrieval du lexique ; la nuit attend 5 h
+
+Dernier résultat de la nuit, committé.
+
+\## N6.3e — le ridge : le retrieval triple
+
+| méthode | corr. centrée | MRR |
+|---|---:|---:|
+| centroïde | +0,346 | 0,0094 |
+| **ridge** (λ=1, sparse) | **+0,342** | **0,0288** |
+
+La corrélation du profil est la même, mais le **retrieval triple** (0,0094 → 0,0288, **7×** le hasard) : la régression exploite les mots corrélés que la moyenne du centroïde efface. C'est le nouveau plafond de l'instrument — et le chef du natif (`mots`, 0,0190) en est désormais plus loin. Limites : pas encore de contrôle par permutation pour le ridge, λ non réglé, moins interprétable.
+
+\## État
+
+- **Fait cette nuit** : N6.3a, N6.3c, N6.3b, N6.3b2, **N6.3e**, N6.4, N6.6, N6.6c — tous mesurés, écrits, committés.
+- **Armé** : la passe **complète des 95 portes à 5 h** (PID 2147602), la veille au verdict (PID 2200248).
+- **Reste** : lire les portes, l'état, la clôture à **9 h**.
+- **État** : valide (1 648 mots, 10 puces, 5 questions), revue ✅, dernier commit `a556e63c5`.
+
+Le goal reste actif ; j'attends le verdict de 5 h.
+
+### Tour 9 — <goal_round> Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à … [1040 caractères tronqués]
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Wait 9 min and verify night job is alive
+
+**Synthèse produite :**
+
+⏵ 19:40 — veille et job de 5 h vivants, rien à forcer avant le verdict
+
+Attente monitorée : job des 95 portes armé (5 h), veille active, état valide, dernier commit `a556e63c5`. Prochain point au réveil de la veille.
+
+### Tour 10 — <goal_round> Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à … [1040 caractères tronqués]
+
+*8 appels d'outils.* Actions notables :
+
+- bash — Wait and verify night arming
+- bash — Wait and verify night arming and load
+- bash — Long wait (20 min) for night pacing test
+- job_output
+
+**Synthèse produite :**
+
+⏵ 20:41 — veille et job armés, attente du verdict de 5 h
+
+Rien à forcer : les 95 portes tournent à 5 h, la veille me réveillera, l'état est valide. Prochain point au verdict.
+
+### Tour 11 — <goal_round> Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à … [1040 caractères tronqués]
+
+*13 appels d'outils.* Actions notables :
+
+- bash — Wait 10 min
+- bash — Write and launch 5-fold validation, saving states
+- bash — Wait and check the 5-fold run progress
+- bash — Check 5-fold run progress
+- bash — Check folds run with process details
+- bash — Check folds progress and states file
+- bash — Fix list-to-array and rerun folds from saved states
+- bash — Add 5-fold validation section and update docs
+- bash — Commit the 5-fold validation
+
+**Synthèse produite :**
+
+⏵ La validation 5 folds tempère le résultat : `mots` reste la meilleure lecture mais dans le bruit
 
 ## 3. Travail accompli
 
@@ -474,7 +546,7 @@ Je passe en attente ; le goal reste actif et la veille me réveillera au verdict
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 274 autres
+- … et 296 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -569,4 +641,5 @@ Je passe en attente ; le goal reste actif et la veille me réveillera au verdict
 - N6.6c — LA PORTE RSN EST TENUE : LE MOTEUR REFUSE UN SENS INVALIDE (RSN_HASH, RSN_LISIBLE, CODE 3) ET REND L'IDENTITÉ D'UN VALIDE ; 95 PORTES" 2>&1 | tail -3; d
 - ÉTAT — LA PUCE N6 RACCOURCIE (LE VÉRIFICATEUR LA SIGNALAIT À PLUS DE 80 MOTS)" 2>&1 | tail -2
 - N6.3e — LE RIDGE TRIPLE LE RETRIEVAL DU LEXIQUE (MRR 0,0288 CONTRE 0,0094) ; LA CORRÉLATION TIENT (0,342), LE PROFIL EST LE MÊME, LE CLASSEMENT EST MEILLEUR" 2>
+- N6.3b2bis — LA VALIDATION 5 FOLDS TEMPÈRE : mots RESTE LA MEILLEURE LECTURE (0,0183 ± 0,0009) MAIS SON AVANTAGE SUR z EST DANS LE BRUIT ; LE LEXIQUE GAGNE (0,02
 

@@ -1,7 +1,7 @@
 # La lecture par mots — `z` est la pire des quatre, la fin de mot est la seule significative
 
 > **Ligne de roadmap** : **N6.3b2** (les trois mondes) · **Date** : 2026-11-27
-> **Verdict** : ⚠️ **la lecture compte plus que le chef.** Sur le **même** état, le **même** passage
+> **Verdict** : ⚠️ **la lecture compte plus que le chef — mais la validation 5 folds tempère.** Sur le **même** état, le **même** passage
 > avant, les **mêmes** 2 000 paires (1 600/400) et le **même** ridge (ACP 20 + λ 10), quatre lectures
 > donnent quatre résultats : `moyenne` (`z`) MRR **0,0169**, **p 0,317** ; `derniere` **0,0189**,
 > p 0,050 ; **`mots`** (la moyenne aux **fins de mots**) **0,0190**, **p 0,040** ; `max` 0,0176,
@@ -71,6 +71,35 @@ les octets de glue.
 4. **`max` est faible** : 0,0176, p = 0,089. Le pooling par maximum garde les activations fortes, pas
    la distribution.
 
+
+## 3 bis. La validation 5 folds (N6.3b2bis) — le résultat tempéré
+
+Le résultat du § 3 vient d'**un** découpage (1 600/400). La validation croisée à **5 folds**, sur les
+mêmes 2 000 paires et les mêmes quatre lectures, donne :
+
+| lecture | MRR moyen (5 folds) | écart-type | corr. moyenne |
+|---|---:|---:|---:|
+| `moyenne` (`z`) | 0,0177 | 0,0016 | +0,096 |
+| `derniere` | 0,0168 | 0,0022 | +0,028 |
+| **`mots`** | **0,0183** | **0,0009** | **+0,105** |
+| `max` | 0,0173 | 0,0005 | +0,086 |
+| **lexique** | **0,0262** | 0,0027 | — |
+
+**Trois lectures, et elles changent la conclusion du § 3.**
+
+1. **`mots` reste la meilleure et la plus stable** : 0,0183, écart-type 0,0009 (le plus petit des
+   quatre). La hiérarchie (`mots` > `moyenne` > `max` > `derniere`) **tient en moyenne**.
+2. **Mais l'avantage sur `moyenne` est dans le bruit** : +0,0006 pour un écart-type de 0,0009 entre
+   folds. Le **p = 0,040** du découpage unique était donc **surestimé** ; le p = 0,050 de `derniere`
+   était un hasard. La seule conclusion robuste est : `mots` est **la moins mauvaise** des quatre.
+3. **Le lexique gagne nettement** : 0,0262 contre 0,0183, soit **+0,0079 ± 0,0034** par fold — l'écart
+   est positif sur les **5** folds. Le modèle ne comble pas le retard ; il est dans la même classe que
+   les autres lectures faibles.
+
+**La conséquence de conception est maintenue, avec sa réserve** : le port `v14` se lit **aux fins de
+mots** (la meilleure lecture, la plus stable), mais ce choix ne fait pas du modèle un instrument — il
+choisit le moins mauvais endroit où lire un état qui reste en dessous du lexique.
+
 ## 4. La conséquence de conception
 
 **Le port `v14` du natif doit lire l'état aux fins de mots**, pas la moyenne. C'est une décision
@@ -127,8 +156,9 @@ python3 tools/chef_v14_lectures.py --paires 2000 --test 400 --permutations 100
 
 - **La lecture compte** : `z` 0,0169 (p 0,317), `mots` **0,0190** (**p 0,040**), `derniere` 0,0189
   (p 0,050), `max` 0,0176. La moyenne est la **pire**.
-- **La fin de mot est la première lecture significative** de l'état pour les atomes ; elle ferme 87 %
-  de l'écart au lexique.
+- **La fin de mot est la meilleure lecture** (0,0183 sur 5 folds, la plus stable) ; elle ferme
+  **87 %** de l'écart au lexique — mais l'avantage sur `moyenne` est **dans le bruit** (le p = 0,040
+  du découpage unique était surestimé).
 - **Le lexique reste devant** (0,0219) : le modèle n'ajoute pas encore aux mots, mais il n'est plus
   muet.
 - **La conséquence est un port** : le `v14` du natif se lit aux fins de mots, pas sur `z`.
