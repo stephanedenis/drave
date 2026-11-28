@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**10 commits** · **1 session(s)** · **5 thème(s)**
+**11 commits** · **1 session(s)** · **5 thème(s)**
 
 ## Thèmes du jour
 
@@ -14,7 +14,7 @@
 | docs | 2 | [docs.md](docs.md) |
 | memoire | 1 | [memoire.md](memoire.md) |
 | modele | 2 | [modele.md](modele.md) |
-| moteur | 2 | [moteur.md](moteur.md) |
+| moteur | 3 | [moteur.md](moteur.md) |
 | portes | 3 | [portes.md](portes.md) |
 
 ## Sessions DSH
@@ -37,6 +37,7 @@
 | 08:49 | `9f6f7f8ce` | N6.6d — LA BRIQUE SHA-256 DU RUST EST BIT-EXACTE (4/4 NIST, HASH D'UN VRAI CORPS RSN IDENTIQUE AU CODEC PYTHON) ; RESTENT LE GRAND ENTIER, LE JSON CANONIQUE ET LES 12 REFUS |
 | 08:57 | `fa07db67c` | N6.6d — LES TROIS BRIQUES DE LA PARITÉ RUST SONT BIT-EXACTES : SHA-256 (4/4 NIST), JSON CANONIQUE, GRAND ENTIER (11 ET 32 CHIFFRES) ; RESTENT LES REFUS ET LE PARSEUR JSON |
 | 09:02 | `996080232` | N6.6d — LES 5 REFUS DE CORPS DE LA PORTE RUST SONT OPÉRATIONNELS (RSN_ATOME, ORDRE, NIVEAUX, HASH, PRODUIT ; CODE 3) ; 7/7 TESTS ; RESTENT LE PARSEUR JSON ET LES REFUS DE DOCUMENT |
+| 09:08 | `60794f0ba` | N6.6d — LE CODEC RUST EST À PARITÉ 12/12 AVEC LE CODEC PYTHON : PARSEUR JSON PUR STD, 11 CODES, HASH ET PRODUIT IDENTIQUES ; RESTENT L'INTÉGRATION AU MOTEUR ET LA PORTE |
 
 ## Le récit de la journée (écrit à la main)
 
@@ -103,4 +104,9 @@ de document (le parseur JSON) et la porte complète.
 version, la fuite, le hash et le produit : `drave --rsn-doc` rend **les mêmes codes que le codec
 Python sur les 12 cas** (code 3 pour les refus), et `cargo test --release rsn` passe **9/9**.
 Restent l'intégration de l'option `--rsn` au chemin du moteur et la porte `porte-rsn` côté Rust.
+
+**N6.6d — la porte couvre les deux codecs (9 h 15).** `porte-rsn` passe à **5 cas** : le document
+valide (le moteur tourne), le hash faux (code 3), le fichier absent, le fichier illisible, et le
+**codec Rust** (`--rsn-doc`) qui refuse le même document (code 3, `RSN_HASH`) et accepte le valide.
+La parité des deux codecs est vérifiée à la porte ; reste l'option `--rsn` sur l'inférence Rust.
 <!-- /notes -->

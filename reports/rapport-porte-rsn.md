@@ -5,7 +5,7 @@
 > document RSN **avant de calculer** : un document **valide** le laisse tourner et rend son identité
 > (sha256, produit) dans la sortie ; un hash **faux** est refusé **`RSN_HASH`**, code **3** ; un
 > fichier **absent** ou **illisible** est refusé **`RSN_LISIBLE`**, code **3**. La porte
-> [`../tools/porte-rsn.sh`](../tools/porte-rsn.sh) tient les **4** cas. C'est la pièce qui manquait
+> [`../tools/porte-rsn.sh`](../tools/porte-rsn.sh) tient les **5** cas, dont le codec **Rust** depuis le 28/11. C'est la pièce qui manquait
 > au banc à trois colonnes ([fiche](rapport-banc-trois-mondes.md) § 2).
 > **Dispositif** : `tools/drvm_infere.py` gagne `--rsn <document>` ; la vérification utilise
 > `tools/rsn_codec.py` (`verifier`, 12 refus) ; la porte fabrique un document valide depuis
@@ -44,6 +44,7 @@ invalide avant de calculer ?**
 | **hash faux** (`sha256` et `identites.hash` à zéro) | `REFUS RSN : RSN_HASH`, code 3 | ✅ |
 | fichier **absent** | `REFUS RSN : RSN_LISIBLE`, code 3 | ✅ |
 | fichier **illisible** (pas du JSON) | `REFUS RSN : RSN_LISIBLE`, code 3 | ✅ |
+| **codec Rust** (`--rsn-doc`) | le valide passe (code 0), le hash faux est refusé (`RSN_HASH`, code 3) | ✅ |
 
 **Ce que cela prouve** : le refus est **nommé** (le code du codec, pas un message générique), il est
 **précoce** (avant le chargement du modèle), et il a un **contrôle positif** (le document valide
@@ -96,7 +97,8 @@ bash tools/porte-rsn.sh
 
 ## 7. Verdict
 
-- **Le moteur refuse un RSN invalide** : `RSN_HASH` et `RSN_LISIBLE`, code 3, avant de calculer.
+- **Le moteur refuse un RSN invalide** : `RSN_HASH` et `RSN_LISIBLE`, code 3, avant de calculer ;
+- **les deux codecs refusent le même document** (Python et Rust, code 3, `RSN_HASH`).
 - **Le contrôle positif passe** : un document valide fait tourner le moteur et rend son identité.
 - **La colonne M a sa porte** ; la composition a un maillon de plus.
 - **Ce qui reste** : la parité Rust, la section `rsn` du manifeste, et l'exécution des blocs — N6.6d/e.

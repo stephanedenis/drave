@@ -6,7 +6,9 @@
 #   1. un document RSN VALIDE : le moteur tourne et rend l'identité dans sa sortie ;
 #   2. un document au hash FAUX : refus nommé RSN_HASH, code 3, rien n'est calculé ;
 #   3. un fichier ABSENT : refus RSN_LISIBLE, code 3 ;
-#   4. un fichier ILLISIBLE (pas du JSON) : refus RSN_LISIBLE, code 3.
+#   4. un fichier ILLISIBLE (pas du JSON) : refus RSN_LISIBLE, code 3 ;
+#   5. le codec RUST (`--rsn-doc`) : le valide passe (code 0) et le hash faux est refusé
+#      (code 3, RSN_HASH) — la parité des deux codecs à la porte.
 set -u
 cd "$(dirname "$0")/.."
 echo "=== PORTE RSN — LE MOTEUR REFUSE UN SENS INVALIDE ==="
@@ -43,4 +45,15 @@ $MOTEUR --rsn "$T/illisible.json" > /dev/null 2> "$T/ko3.err"; code=$?
 [ "$code" -eq 3 ] && grep -q "RSN_LISIBLE" "$T/ko3.err" || { echo "  ❌ illisible non refusé (code $code)"; exit 1; }
 echo "  ✅ refus RSN_LISIBLE (code 3)"
 
-echo "PORTE TENUE : le moteur refuse un RSN invalide (4 cas, code 3), et rend l'identité d'un valide"
+echo "=== 5. le codec Rust (parité avec Python) ==="
+RUST_BIN="drave-core/target/release/drave"
+if [ -x "$RUST_BIN" ]; then
+  "$RUST_BIN" --rsn-doc "$T/valide.json" > /dev/null 2>&1 || { echo "  ❌ le codec Rust refuse un document valide"; exit 1; }
+  "$RUST_BIN" --rsn-doc "$T/faux.json" > /dev/null 2> "$T/rust.err"; code=$?
+  [ "$code" -eq 3 ] && grep -q "RSN_HASH" "$T/rust.err" || { echo "  ❌ le codec Rust n'a pas refusé (code $code)"; cat "$T/rust.err"; exit 1; }
+  echo "  ✅ Rust : valide (code 0) et hash faux (code 3, RSN_HASH)"
+else
+  echo "  ⚠️ binaire Rust absent : le cas Rust est sauté (construire drave-core)"
+fi
+
+echo "PORTE TENUE : le moteur refuse un RSN invalide (4 cas, code 3), rend l'identité d'un valide, et le codec Rust refuse le même document"

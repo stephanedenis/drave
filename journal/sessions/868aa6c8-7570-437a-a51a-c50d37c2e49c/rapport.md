@@ -8,13 +8,13 @@
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
 | Durée | 25.0 h |
-| Tours | 18 |
-| Messages | 541 |
-| Appels d'outils | 498 |
+| Tours | 19 |
+| Messages | 545 |
+| Appels d'outils | 500 |
 | Fichiers touchés | 20 |
-| Commandes | 449 |
+| Commandes | 451 |
 | Sous-agents | 0 |
-| Commits | 35 |
+| Commits | 36 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -63,6 +63,8 @@
 **Tour 17** — <goal_round> Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journal ; (2) fermer les limites nommées : le filtre IDF/noms du lexique françai … [725 caractères tronqués]
 
 **Tour 18** — <goal_round> Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journal ; (2) fermer les limites nommées : le filtre IDF/noms du lexique françai … [725 caractères tronqués]
+
+**Tour 19** — <goal_round> Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journal ; (2) fermer les limites nommées : le filtre IDF/noms du lexique françai … [725 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -800,7 +802,49 @@ Après les trois briques bit-exactes (SHA-256 4/4 NIST, JSON canonique, grand en
 
 **Synthèse produite :**
 
-⏵ 12/12 : le codec Rust reproduit exactement les refus du codec Python — fiche et commit
+⏵ Le codec Rust est à parité 12/12 avec le codec Python ; restent l'intégration au moteur et la porte
+
+\## N6.6d — le codec Rust est à parité
+
+Le parseur JSON **pur std**, les six clés, le format, la version, la fuite d'annotation, le hash et le produit recalculés : `drave --rsn-doc` rend **les mêmes codes que le codec Python sur les 12 cas** de son autotest, code **3** pour les refus.
+
+| cas | codec Python | `drave --rsn-doc` |
+|---|---|---|
+| valide | `[]` | **identique** (code 0) |
+| format · version · clé en trop | `RSN_FORMAT` · `RSN_VERSION` · `RSN_CLE` | **identiques** |
+| atome · compte · flottant · ordre · niveaux | 5 codes | **identiques** |
+| hash · produit · fuite | `RSN_HASH` · `RSN_PRODUIT` · `RSN_CLE+RSN_FUITE` | **identiques** |
+
+`cargo test --release rsn` : **9/9**. Et les briques restent bit-exactes : SHA-256 (4/4 NIST), JSON canonique, grand entier (11 et 32 chiffres).
+
+\## Ce qui reste pour la porte complète
+
+| brique | difficulté |
+|---|---|
+| l'**intégration au chemin du moteur** (l'option `--rsn` sur l'inférence, comme `drvm_infere.py`) | faible : le codec est là |
+| la **porte `porte-rsn` côté Rust** (les 4 cas, code 3) | l'assemblage |
+
+\## Où en est le goal
+
+| item | état |
+|---|---|
+| (1) composition exécutée (M→F→N, 8/8) | ✅ |
+| (2) filtre de noms | ✅ (négatif) |
+| (2) contrôle du ridge | ✅ (p 0,032) |
+| (2) parité Rust | 🔬 **codec 12/12** ; l'intégration au moteur et la porte restent |
+
+**Vérifications** : revue **✅** (877 fiches / 1309 JSON / 95 portes), état **✅**, portes état/tableaux **3/3**, commit `60794f0ba`. **Le goal reste actif** ; le prochain round branche `--rsn` sur le chemin d'inférence du moteur Rust et fait tourner `porte-rsn` contre lui.
+
+### Tour 19 — <goal_round> Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un  … [1005 caractères tronqués]
+
+*2 appels d'outils.* Actions notables :
+
+- bash — Extend porte-rsn with the Rust codec case and run it
+- bash — Update fiches, state and commit the gate extension
+
+**Synthèse produite :**
+
+⏵ La porte couvre les deux codecs (5/5) — mise à jour des fiches et commit
 
 ## 3. Travail accompli
 
@@ -871,7 +915,7 @@ Après les trois briques bit-exactes (SHA-256 4/4 NIST, JSON canonique, grand en
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 409 autres
+- … et 411 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -984,4 +1028,5 @@ Après les trois briques bit-exactes (SHA-256 4/4 NIST, JSON canonique, grand en
 - N6.6d — LES TROIS BRIQUES DE LA PARITÉ RUST SONT BIT-EXACTES : SHA-256 (4/4 NIST), JSON CANONIQUE, GRAND ENTIER (11 ET 32 CHIFFRES) ; RESTENT LES REFUS ET LE PA
 - N6.6d — LES 5 REFUS DE CORPS DE LA PORTE RUST SONT OPÉRATIONNELS (RSN_ATOME, ORDRE, NIVEAUX, HASH, PRODUIT ; CODE 3) ; 7/7 TESTS ; RESTENT LE PARSEUR JSON ET LE
 - N6.6d — LE CODEC RUST EST À PARITÉ 12/12 AVEC LE CODEC PYTHON : PARSEUR JSON PUR STD, 11 CODES, HASH ET PRODUIT IDENTIQUES ; RESTENT L'INTÉGRATION AU MOTEUR ET 
+- N6.6d — LA PORTE porte-rsn COUVRE LES DEUX CODECS (5/5) : LE MOTEUR PYTHON ET LE CODEC RUST REFUSENT LE MÊME DOCUMENT (CODE 3)" 2>&1 | tail -2; date '+%H:%M'
 

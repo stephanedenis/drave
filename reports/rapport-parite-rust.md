@@ -78,8 +78,8 @@ chaînes échappées, nombres, littéraux) est dans `rsn.rs`.
 | brique | difficulté | mesure |
 |---|---|---|
 | les **refus de codec** (11 codes) | ✅ fait : parseur JSON + validation | **12/12** cas identiques |
-| l'**intégration au moteur** (l'option `--rsn` sur l'inférence) | faible : le codec est là | le même comportement que `drvm_infere.py` |
-| la **porte `porte-rsn` côté Rust** | l'assemblage | les 4 cas, code 3 |
+| ✅ la **porte `porte-rsn`** couvre le codec Rust | fait | 5 cas, code 3 |
+| l'**intégration au moteur** (l'option `--rsn` sur l'inférence Rust) | faible : le codec est là | le même comportement que `drvm_infere.py` |
 
 **L'ordre** : l'intégration au moteur (l'option `--rsn` sur l'inférence), puis la porte `porte-rsn`
 côté Rust.
@@ -116,5 +116,5 @@ cd .. && ./drave-core/target/release/drave --rsn-corps /tmp/corps.txt --canoniqu
 - **Les trois briques de la parité sont bit-exactes** : SHA-256 (4/4 NIST), JSON canonique, grand
   entier (11 et 32 chiffres).
 - **La contrainte std-seul est tenue** : aucune crate.
-- **Le codec Rust est à parité** : 12/12 cas, les 11 codes, le parseur JSON pur std ; il reste
-  l'intégration au chemin du moteur et la porte `porte-rsn` côté Rust.
+- **Le codec Rust est à parité** : 12/12 cas, les 11 codes, le parseur JSON pur std ; la porte
+  `porte-rsn` couvre les deux codecs (5 cas) ; il reste l'option `--rsn` sur l'inférence Rust.

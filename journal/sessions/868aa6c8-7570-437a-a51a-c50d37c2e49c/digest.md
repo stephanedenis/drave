@@ -8711,3 +8711,87 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add drave-core/src/rsn.rs drave-core/src/main.rs reports/rapport-parite-rust.md reports/parite-rust.json reports/README.md reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md journal/2026-11-28/README.md && git co … [407 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 60794f0ba] N6.6d — LE CODEC RUST EST À PARITÉ 12/12 AVEC LE CODEC PYTHON : PARSEUR JSON PUR STD, 11 CODES, HASH ET PRODUIT IDENTIQUES ; RESTENT L'INTÉGRATION AU MOTEUR ET LA PORTE
+ 17 files changed, 555 insertions(+), 37 deletions(-)
+--- 3 vertes, 0 rouges ---
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : work/portes-1128-09h13
+09:11
+  ```
+
+### 🤖 Assistant
+
+⏵ Le codec Rust est à parité 12/12 avec le codec Python ; restent l'intégration au moteur et la porte
+
+## N6.6d — le codec Rust est à parité
+
+Le parseur JSON **pur std**, les six clés, le format, la version, la fuite d'annotation, le hash et le produit recalculés : `drave --rsn-doc` rend **les mêmes codes que le codec Python sur les 12 cas** de son autotest, code **3** pour les refus.
+
+| cas | codec Python | `drave --rsn-doc` |
+|---|---|---|
+| valide | `[]` | **identique** (code 0) |
+| format · version · clé en trop | `RSN_FORMAT` · `RSN_VERSION` · `RSN_CLE` | **identiques** |
+| atome · compte · flottant · ordre · niveaux | 5 codes | **identiques** |
+| hash · produit · fuite | `RSN_HASH` · `RSN_PRODUIT` · `RSN_CLE+RSN_FUITE` | **identiques** |
+
+`cargo test --release rsn` : **9/9**. Et les briques restent bit-exactes : SHA-256 (4/4 NIST), JSON canonique, grand entier (11 et 32 chiffres).
+
+## Ce qui reste pour la porte complète
+
+| brique | difficulté |
+|---|---|
+| l'**intégration au chemin du moteur** (l'option `--rsn` sur l'inférence, comme `drvm_infere.py`) | faible : le codec est là |
+| la **porte `porte-rsn` côté Rust** (les 4 cas, code 3) | l'assemblage |
+
+## Où en est le goal
+
+| item | état |
+|---|---|
+| (1) composition exécutée (M→F→N, 8/8) | ✅ |
+| (2) filtre de noms | ✅ (négatif) |
+| (2) contrôle du ridge | ✅ (p 0,032) |
+| (2) parité Rust | 🔬 **codec 12/12** ; l'intégration au moteur et la porte restent |
+
+**Vérifications** : revue **✅** (877 fiches / 1309 JSON / 95 portes), état **✅**, portes état/tableaux **3/3**, commit `60794f0ba`. **Le goal reste actif** ; le prochain round branche `--rsn` sur le chemin d'inférence du moteur Rust et fait tourner `porte-rsn` contre lui.
+
+
+## Tour 19
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journal ; (2) fermer les limites nommées : le filtre IDF/noms du lexique français, le contrôle par permutation du ridge, et la parité Rust de la porte RSN. Chaque étape doit être mesurée, écrite, committée ; s'arrêter sur l'objectif atteint ou un blocage nommé."
+Round: 7/200
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 7 : la porte `porte-rsn` couvre le codec Rust (parité à la porte)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/porte-rsn.sh'); s=p.read_text()\nancien = '''echo \"PORTE TENUE : le moteur refuse un RSN invalide (4 cas, code 3), et rend l'identité d'un valide\"'''\nnouveau = '''echo \"===  … [1369 caractères tronqués]`
+
+  ```
+ok
+  ✅ valide : le moteur tourne et rend l'identité
+=== 2. hash faux ===
+  ✅ refus RSN_HASH (code 3), rien n'est calculé
+=== 3. fichier absent ===
+  ✅ refus RSN_LISIBLE (code 3)
+=== 4. fichier illisible ===
+  ✅ refus RSN_LISIBLE (code 3)
+=== 5. le codec Rust (parité avec Python) ===
+  ✅ Rust : valide (code 0) et hash faux (code 3, RSN_HASH)
+PORTE TENUE : le moteur refuse un RSN invalide (4 cas, code 3), rend l'identité d'un valide, et le codec Rust refuse le même document
+09:11
+  ```
+
+### 🤖 Assistant
+
+⏵ La porte couvre les deux codecs (5/5) — mise à jour des fiches et commit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib, json\n# porte-rsn fiche\np=pathlib.Path('reports/rapport-porte-rsn.md'); s=p.read_text()\ns=s.replace(\"| fichier **illisible** (pas du JSON) | `REFUS RSN : RSN_LISIBLE`, code 3 | ✅ |\",\n            … [3563 caractères tronqués]`
