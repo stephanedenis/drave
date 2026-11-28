@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**16 commits** · **1 session(s)** · **7 thème(s)**
+**17 commits** · **1 session(s)** · **7 thème(s)**
 
 ## Thèmes du jour
 
@@ -13,7 +13,7 @@
 |---|---|---|
 | attention | 1 | [attention.md](attention.md) |
 | docs | 2 | [docs.md](docs.md) |
-| memoire | 1 | [memoire.md](memoire.md) |
+| memoire | 2 | [memoire.md](memoire.md) |
 | mesures | 2 | [mesures.md](mesures.md) |
 | modele | 2 | [modele.md](modele.md) |
 | moteur | 5 | [moteur.md](moteur.md) |
@@ -23,7 +23,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `868aa6c8-7570-437a-a51a-c50d37c2e49c` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 29.1 h | [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md) |
+| `868aa6c8-7570-437a-a51a-c50d37c2e49c` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 29.3 h | [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -45,6 +45,7 @@
 | 11:08 | `ada3be213` | N6.3b3 — LE CHEF NON LINÉAIRE NE PAIE PAS : MLP 0,0193 ± 0,0037 CONTRE RIDGE 0,0183 ± 0,0009 (+0,0011, 2/5 FOLDS) ET CORRÉLATION −0,006 ; LE NUL RECOUVRE L'OBSERVÉ |
 | 11:25 | `4e8762571` | N6.3b3bis — LE MLP TORCH (ARRÊT PRÉCOCE + DROPOUT) FAIT 0,0209, CORR +0,088 : AU-DESSUS DU RIDGE (0,0183) ET DU NUL (0,0168) ; LE NÉGATIF NUMPY ÉTAIT EN PARTIE UN ARTEFACT |
 | 12:12 | `09e1f1c77` | N6.3b4 — LA LECTURE PAR TOKEN N'AJOUTE PAS : SOMME 0,0384 (CORR +0,078), ATTENTION 0,0375 (+0,068), SOUS LE RIDGE (+0,111) ; LE NUL 0,0285 INVALIDE LE MRR |
+| 13:14 | `460ac2d32` | N6.3a — LE LEXIQUE CONSOLIDÉ : ARTEFACT 0,86 Mo (FLOAT16, SHA256, Ȳ, 4 REFUS), JEU 30 K CACHÉ, 5 FOLDS (CORR 0,342 ; RIDGE λ=1 MRR 0,0141 = 84× LE HASARD), TRANSFERT VERNE 0,220 CONTRE 0,067 ; FUITE DU JSON CORRIGÉE |
 
 ## Le récit de la journée (écrit à la main)
 
@@ -147,4 +148,9 @@ l'information, pas la lecture ; la suite est un modèle plus grand ou une autre 
 couverture), et le Verne en domaine (700 paires) fait **moins bien** (0,157) — la **taille bat le
 domaine**. Une **fuite** a été trouvée : le JSON sauvegardé est le centroïde plein (le bloc « top
 mots » écrase le vocabulaire) ; l'éval honnête est le 5 folds (procédé) + Verne (artefact).
+
+**Le contrôle du ridge sur le 30 k (13 h 28).** Observé **0,01486** (corr +0,342), nul (30
+permutations) **0,00136 ± 0,00016**, **p = 0,032** : le signal de l'appariement est 8,7× le maximum
+du nul, 87× le hasard. La consolidation du lexique a son contrôle complet : artefact, cache, 5 folds,
+λ=1, transfert Verne, permutation.
 <!-- /notes -->

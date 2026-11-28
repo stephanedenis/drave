@@ -61,6 +61,11 @@ des trois fichiers et la provenance. La reproduction du lexique ne recalcule plu
 profil égal (corr 0,340 contre 0,342) ; λ = 1 est le meilleur ; λ = 10 écrase le retrieval. Le hasard
 (1/6 000) vaut 0,00017 : le ridge est **84×** le hasard, le centroïde **25×**.
 
+**Le contrôle par permutation sur le 30 k** ([fiche dédiée](rapport-ridge-permutation-30k.md)) : le
+ridge λ=1 observé fait **0,01486** ; le nul (30 permutations de l'appariement d'entraînement) vaut
+**0,00136 ± 0,00016** (max 0,00171) ; l'observé est **8,7× le maximum du nul**, **p = 0,032**. Le
+signal vient de l'appariement, pas de la structure des comptes.
+
 ## 4. Le transfert hors domaine (Verne)
 
 | lecture | corr. centrée | MRR |
@@ -111,7 +116,7 @@ propre test.
 | [`../tools/lexique_folds.py`](../tools/lexique_folds.py) | les 5 folds et λ |
 | [`../tools/lexique_transfert.py`](../tools/lexique_transfert.py) | le transfert Verne |
 | [`lexique-v14-30k.npz`](lexique-v14-30k.npz) · [`.meta.json`](lexique-v14-30k.meta.json) | l'artefact et ses métadonnées |
-| [`lexique-folds.json`](lexique-folds.json) · [`lexique-transfert.json`](lexique-transfert.json) | les mesures |
+| [`lexique-folds.json`](lexique-folds.json) · [`lexique-transfert.json`](lexique-transfert.json) · [`ridge-permutation-30k.json`](ridge-permutation-30k.json) | les mesures |
 
 Reproduction :
 
@@ -127,7 +132,8 @@ python3 tools/lexique_transfert.py --test 1000
 - **L'artefact est compact, empreinté, refusable** (0,86 Mo, float16 lossless pour les métriques).
 - **Le jeu 30 k est caché** : la reproduction ne recalcule plus les cibles.
 - **Le 5 folds donne le chiffre honnête** : corr 0,342 (centroïde), 0,340 (ridge λ=1, MRR 84× le
-  hasard).
+  hasard) ; et son **contrôle par permutation sur le 30 k** est significatif (0,0149 contre 0,00136,
+  p 0,032).
 - **Le transfert Verne est réel** (0,220 contre 0,067) et **la taille bat le domaine** (700 paires
   en domaine font moins bien que 30 000 hors domaine).
 - **La fuite du JSON est corrigée** : l'éval du procédé (5 folds) et celle de l'artefact (Verne) sont

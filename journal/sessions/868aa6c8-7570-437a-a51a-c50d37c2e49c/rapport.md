@@ -7,14 +7,14 @@
 | Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
-| Durée | 29.1 h |
+| Durée | 29.3 h |
 | Tours | 23 |
-| Messages | 621 |
-| Appels d'outils | 559 |
+| Messages | 627 |
+| Appels d'outils | 564 |
 | Fichiers touchés | 20 |
-| Commandes | 507 |
+| Commandes | 512 |
 | Sous-agents | 0 |
-| Commits | 41 |
+| Commits | 42 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -1049,7 +1049,7 @@ Torch n'étant pas installé, le MLP est en **numpy** (384→64→14, ReLU, Adam
 
 ### Tour 23 — consolide le lexique et continue en autonomie jusqu'à 16h
 
-*17 appels d'outils.* Actions notables :
+*22 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Write and launch the cached lexicon dataset
@@ -1065,11 +1065,11 @@ Torch n'étant pas installé, le MLP est en **numpy** (384→64→14, ReLU, Adam
 - bash — Read transfer result and wait for folds
 - bash — Measure the float16 quantization effect
 - bash — Debug the artifact vs reference predictions
-- … et 3 autres
+- … et 8 autres
 
 **Synthèse produite :**
 
-⏵ La quantification est sans perte (0,356 → 0,356) ; la fuite est identifiée. Fiche de consolidation et commit
+⏵ Le contrôle du ridge sur le 30 k est significatif (0,0149 contre un nul de 0,00136, p=0,032) — ajout à la fiche et commit
 
 ## 3. Travail accompli
 
@@ -1140,7 +1140,7 @@ Torch n'étant pas installé, le MLP est en **numpy** (384→64→14, ReLU, Adam
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 467 autres
+- … et 472 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1259,4 +1259,5 @@ Torch n'étant pas installé, le MLP est en **numpy** (384→64→14, ReLU, Adam
 - N6.3b3bis — LE MLP TORCH (ARRÊT PRÉCOCE + DROPOUT) FAIT 0,0209, CORR +0,088 : AU-DESSUS DU RIDGE (0,0183) ET DU NUL (0,0168) ; LE NÉGATIF NUMPY ÉTAIT EN PARTIE 
 - N6.3b4 — LA LECTURE PAR TOKEN N'AJOUTE PAS : SOMME 0,0384 (CORR +0,078), ATTENTION 0,0375 (+0,068), SOUS LE RIDGE (+0,111) ; LE NUL 0,0285 INVALIDE LE MRR" 2>&1
 - N6.3a — LE LEXIQUE CONSOLIDÉ : ARTEFACT 0,86 Mo (FLOAT16, SHA256, Ȳ, 4 REFUS), JEU 30 K CACHÉ, 5 FOLDS (CORR 0,342 ; RIDGE λ=1 MRR 0,0141 = 84× LE HASARD), TRAN
+- N6.3e3 — LE RIDGE EST SIGNIFICATIF SUR LE 30 K : 0,01486 CONTRE UN NUL DE 0,00136 (HASARD 0,00017), p 0,032 ; LA CONSOLIDATION DU LEXIQUE A SON CONTRÔLE COMPLET
 

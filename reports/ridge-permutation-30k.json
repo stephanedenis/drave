@@ -1,0 +1,60 @@
+{
+ "schema": "drave.ridge-permutation-30k",
+ "version": 1,
+ "date": "2026-11-28",
+ "dispositif": {
+  "paires": 30000,
+  "train": 24000,
+  "test": 6000,
+  "lam": 1.0,
+  "permutations": 30,
+  "methode": "ridge sparse (lsqr) sur les comptes de mots"
+ },
+ "observe": {
+  "corr": 0.3417,
+  "mrr": 0.01486
+ },
+ "nul": {
+  "moyen": 0.00136,
+  "ecart": 0.00016,
+  "max": 0.00171
+ },
+ "p": 0.0323,
+ "hasard": 0.000167,
+ "controles": {
+  "significatif": true,
+  "au_dessus_du_hasard": true
+ },
+ "nul_par_permutation": [
+  0.00129,
+  0.00144,
+  0.0011,
+  0.00132,
+  0.00125,
+  0.00132,
+  0.00125,
+  0.00138,
+  0.00119,
+  0.00134,
+  0.00121,
+  0.00154,
+  0.00126,
+  0.00158,
+  0.00129,
+  0.00169,
+  0.0012,
+  0.00145,
+  0.00157,
+  0.00171,
+  0.00138,
+  0.00145,
+  0.00133,
+  0.00122,
+  0.00138,
+  0.00124,
+  0.00138,
+  0.00104,
+  0.00146,
+  0.00151
+ ]
+}

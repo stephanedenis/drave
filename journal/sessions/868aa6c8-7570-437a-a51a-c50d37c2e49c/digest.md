@@ -10307,3 +10307,143 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| fichiers \\/ JSON de résultats | \\*\\*879\\*\\* \\/ \\*\\*1312\\*\\* |/| fichiers \\/ JSON de résultats | **880** \\/ **1315** |/' docs/pilotage/en-cours.md && timeout 300 python3 tools/revue_documentation.py 2>&1 | tail … [853 caractères tronqués]`
+
+  ```
+revue de documentation · 880 fiche(s) · 1315 JSON · 136 doc(s) · 95 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+ create mode 100644 tools/lexique_transfert.py
+ create mode 100644 tools/lexique_v14.py
+ create mode 100644 tools/preparer_lexique.py
+--- 3 vertes, 0 rouges ---
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : work/portes-1128-13h16
+13:17
+  ```
+
+### 🤖 Assistant
+
+⏵ Item 4 : le contrôle par permutation du ridge sur le **30 k** (le vrai chiffre, pas le sous-ensemble 2 k)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > tools/ridge_permutation_30k.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"ridge_permutation_30k.py — le contrôle par permutation du ridge sur le jeu 30 k caché.\n\nPOURQUOI. N6.3e3 a contrôlé le ridge sur les 2 000 paires dont les é … [4013 caractères tronqués]`
+
+  ```
+started background job bash-508
+  ```
+
+- **bash** `{"command": "sleep 560; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; tail -2 work/nuit-27-11/ridge30k.log; pgrep -f \"ridge_permutation_30k\" >/dev/null && echo \"en cours\" || echo \"fini\"", "description": "Wait and check the 30k permutation", "timeoutMs": 600000}`
+
+  ```
+13:27
+
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/ridge-permutation-30k.json
+en cours
+  ```
+
+### 👤 Utilisateur
+
+background job bash-508 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > tools/ridge_permutation_30k.py <<'PY'
+#!/usr/bin/env python3
+"""ridge_permutation_30k.py — le contrôle par permutation du ridge sur le jeu 30 k caché.
+
+POURQUOI. N6.3e3 a contrôlé le ridge sur les 2 000 paires dont les états étaient sauvés ; le
+chiffre de l'instrument (N6.3e) est sur 30 000. Ce script refait le contrôle sur le jeu caché
+(`work/lexique-v14/`) : le ridge λ=1 observé, puis 30 permutations de l'appariement
+d'entraînement, sur le même découpage 80/20 que les folds.
+
+SORTIE. `reports/ridge-permutation-30k.json` et un tableau.
+
+USAGE.
+  python3 tools/ridge_permutation_30k.py --permutations 30
+"""
+from __future__ import annotations
+
+import argparse, json, pathlib, random, sys
+import numpy as np
+
+RACINE = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RACINE))
+from tools.chef_v14 import corr_centree, mrr
+from tools.ridge_permutation import matrice, ridge
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--cache", default=str(RACINE / "work/lexique-v14"))
+    ap.add_argument("--test", type=int, default=6000)
+    ap.add_argument("--lam", type=float, default=1.0)
+    ap.add_argument("--permutations", type=int, default=30)
+    ap.add_argument("--graine", type=int, default=0)
+    ap.add_argument("--json", default=str(RACINE / "reports/ridge-permutation-30k.json"))
+    a = ap.parse_args()
+    cache = pathlib.Path(a.cache)
+    Y = np.load(cache / "cibles.npy").astype(np.float64)
+    docs = json.load(open(cache / "docs.json", encoding="utf-8"))
+    idx = list(range(len(Y)))
+    random.Random(a.graine).shuffle(idx)
+    test, train = idx[:a.test], idx[a.test:]
+    vocab = sorted({w for i in train for w in docs[i]})
+    vi = {w: j for j, w in enumerate(vocab)}
+    Xtr, Xte = matrice(docs, train, vi), matrice(docs, test, vi)
+    P = ridge(Xtr, Y[train], Xte, lam=a.lam)
+    obs = {"corr": round(corr_centree(P, Y[test]), 4), "mrr": round(mrr(P, Y[test]), 5)}
+    rng = np.random.default_rng(a.graine)
+    nul = []
+    for k in range(a.permutations):
+        perm = rng.permutation(np.array(train))
+        Pp = ridge(Xtr, Y[perm], Xte, lam=a.lam)
+        nul.append(round(mrr(Pp, Y[test]), 5))
+        if (k + 1) % 5 == 0:
+            print(f"[ridge30k] {k+1}/{a.permutations}", file=sys.stderr, flush=True)
+    p = (1 + sum(1 for v in nul if v >= obs["mrr"])) / (1 + len(nul))
+    hasard = 1.0 / len(test)
+    res = {"schema": "drave.ridge-permutation-30k", "version": 1,
+           "date": __import__("datetime").date.today().isoformat(),
+           "dispositif": {"paires": len(Y), "train": len(train), "test": len(test),
+                           "lam": a.lam, "permutations": a.permutations,
+                           "methode": "ridge sparse (lsqr) sur les comptes de mots"},
+           "observe": obs, "nul": {"moyen": round(float(np.mean(nul)), 5),
+                                    "ecart": round(float(np.std(nul)), 5),
+                                    "max": round(float(np.max(nul)), 5)},
+           "p": round(p, 4), "hasard": round(hasard, 6),
+           "controles": {"significatif": bool(p <= 0.05), "au_dessus_du_hasard": bool(obs["mrr"] > hasard)},
+           "nul_par_permutation": nul}
+    pathlib.Path(a.json).write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"\n| mesure | valeur |")
+    print(f"|---|---:|")
+    print(f"| ridge observé | corr {obs['corr']:+.4f} · MRR {obs['mrr']:.5f} |")
+    print(f"| nul ({a.permutations}) | {np.mean(nul):.5f} ± {np.std(nul):.5f} |")
+    print(f"| hasard | {hasard:.6f} |")
+    print(f"| **p** | **{p:.3f}** |")
+    print(f"\nJSON : {a.json}")
+
+
+if __name__ == "__main__":
+    main()
+PY
+python3 -c "import ast; ast.parse(open('tools/ridge_permutation_30k.py').read()); print('syntaxe ok')"; setsid nohup python3 -u tools/ridge_permutation_30k.py --permutations 30 > work/nuit-27-11/ridge30k.log 2>&1 < /dev/null & echo "pid $!"; sleep 60; tail -3 work/nuit-27-11/ridge30k.log; date '+%H:%M') finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json\nd=json.load(open('reports/ridge-permutation-30k.json'))\nprint('observe', d['observe']); print('nul', d['nul']); print('p', d['p'], '| hasard', d['hasard']); print(d['controles'])\nprint('nul perms', d['nu … [102 caractères tronqués]`
+
+  ```
+observe {'corr': 0.3417, 'mrr': 0.01486}
+nul {'moyen': 0.00136, 'ecart': 0.00016, 'max': 0.00171}
+p 0.0323 | hasard 0.000167
+{'significatif': True, 'au_dessus_du_hasard': True}
+nul perms [0.00129, 0.00144, 0.0011, 0.00132, 0.00125, 0.00132, 0.00125, 0.00138, 0.00119, 0.00134]
+13:27
+  ```
+
+### 🤖 Assistant
+
+⏵ Le contrôle du ridge sur le 30 k est significatif (0,0149 contre un nul de 0,00136, p=0,032) — ajout à la fiche et commit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/rapport-lexique-consolide.md'); s=p.read_text()\ns=s.replace(\"λ = 1 est le meilleur ; λ = 10 écrase le retrieval. Le hasard\\n(1/6 000) vaut 0,00017 : le ridge est **84×** le … [5507 caractères tronqués]`
+
+  ```
+ok
+  ❌ 2 anomalie(s) :
+     · compteurs : en-cours.md dit 880 fichiers, le disque en a 881
+     · compteurs : en-cours.md dit 1315 JSON, le disque en a 1316
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| fichiers \\/ JSON de résultats | \\*\\*880\\*\\* \\/ \\*\\*1315\\*\\* |/| fichiers \\/ JSON de résultats | **881** \\/ **1316** |/' docs/pilotage/en-cours.md && timeout 300 python3 tools/revue_documentation.py 2>&1 | tail … [658 caractères tronqués]`
