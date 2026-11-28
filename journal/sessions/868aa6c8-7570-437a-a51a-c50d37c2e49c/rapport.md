@@ -7,14 +7,14 @@
 | Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
-| Durée | 24.5 h |
+| Durée | 24.6 h |
 | Tours | 14 |
-| Messages | 508 |
-| Appels d'outils | 473 |
+| Messages | 510 |
+| Appels d'outils | 475 |
 | Fichiers touchés | 20 |
-| Commandes | 424 |
+| Commandes | 426 |
 | Sous-agents | 0 |
-| Commits | 30 |
+| Commits | 31 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -602,17 +602,19 @@ Deux items de la clôture des limites restent : le **contrôle par permutation d
 
 ### Tour 14 — <goal_round> Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un  … [1005 caractères tronqués]
 
-*5 appels d'outils.* Actions notables :
+*7 appels d'outils.* Actions notables :
 
 - bash — Write and launch the ridge permutation control
 - bash — Wait and check the ridge permutation progress
 - bash — Read the ridge permutation result
 - bash — Write the ridge control fiche and update docs
 - bash — Commit the ridge permutation control
+- bash — Assess the Rust parity feasibility
+- bash — Name the Rust parity constraint and commit
 
 **Synthèse produite :**
 
-⏵ Le contrôle du ridge est significatif (p=0,032, nul au hasard) — fiche et commit
+⏵ La parité Rust est un chantier à part : `drave-core` est std-seul (pas de crates) — je nomme la contrainte
 
 ## 3. Travail accompli
 
@@ -683,7 +685,7 @@ Deux items de la clôture des limites restent : le **contrôle par permutation d
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 384 autres
+- … et 386 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -791,4 +793,5 @@ Deux items de la clôture des limites restent : le **contrôle par permutation d
 - N6.6e — LA COMPOSITION EXÉCUTÉE : UN TEXTE TRAVERSE M (PRODUIT, HASH) → F (DEGRÉS, Ł3, INCONNU) → N (PORTE) ; 8/8 CONTRÔLES" 2>&1 | tail -3; date '+%H:%M'
 - N6.3e2 — LE FILTRE DE NOMS NE PAIE PAS (0,0243 CONTRE 0,0262, 4 FOLDS SUR 4) ; LES NOMS PORTENT DU SIGNAL DE PAIRE, LA LONGUEUR EST MARGINALE" 2>&1 | tail -3; d
 - N6.3e3 — LE RIDGE EST CONTRÔLÉ : MRR 0,0256 CONTRE UN NUL DE 0,0158 (HASARD 0,0164), p 0,032 ; LE NUL EST PLAT, L'APPARIEMENT PORTE LE SIGNAL" 2>&1 | tail -3; d
+- ÉTAT — LA PARITÉ RUST (N6.6d) EST NOMMÉE : drave-core EST STD-SEUL, IL FAUT SHA-256 ET GRAND ENTIER PURS" 2>&1 | tail -2; date '+%H:%M'
 

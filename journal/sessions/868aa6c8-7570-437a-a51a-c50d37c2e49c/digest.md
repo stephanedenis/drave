@@ -8115,3 +8115,49 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-ridge-permutation.md reports/ridge-permutation.json reports/README.md reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md journal/2026-11-28/README.md tools/ridge_permutation.py && git commit - … [255 caractères tronqués]`
+
+  ```
+create mode 100644 reports/rapport-ridge-permutation.md
+ create mode 100644 reports/ridge-permutation.json
+ create mode 100644 tools/ridge_permutation.py
+08:43
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat drave-core/Cargo.toml 2>/dev/null | head -30; echo \"=== deps sha/bigint ===\"; grep -rn \"sha2\\|num-bigint\\|sha256\" drave-core/Cargo.toml drave-core/src/*.rs 2>/dev/null | head -8; echo \"=== CLI ===\"; grep -n \"drvm-inspect … [117 caractères tronqués]`
+
+  ```
+[package]
+name = "drave-core"
+version = "0.1.0"
+edition = "2021"
+description = "Drave — moteur d'exécution par listes d'activation (stream of logs) pour modèles quantifiés"
+
+[[bin]]
+name = "drave"
+path = "src/main.rs"
+
+[dependencies]
+# aucune : std seul, pour rester sans dépendance réseau
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+=== deps sha/bigint ===
+=== CLI ===
+124:    let args: Vec<String> = std::env::args().collect();
+125:    if args.len() < 2 {
+127:        eprintln!("       drave --drvm-inspect MODELE.drvm  en-tête, graphe et tenseurs DRVM");
+180:    if args[1] == "--drvm-serve" {
+181:        let f = args.get(2).cloned().unwrap_or_default();
+182:        let port: u16 = args.get(3).and_then(|x| x.parse().ok()).unwrap_or(8766);
+186:    if args[1] == "--drvm-native-ppl" {
+187:        let f = args.get(2).cloned().unwrap_or_default();
+  ```
+
+### 🤖 Assistant
+
+⏵ La parité Rust est un chantier à part : `drave-core` est std-seul (pas de crates) — je nomme la contrainte
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/roadmap.md'); s=p.read_text()\ns=s.replace(\"**N6.3e3** le ridge est **contrôlé** (p 0,032) ([fiche](../../reports/rapport-ridge-permutation.md)) |\",\n            \"**N … [1143 caractères tronqués]`
