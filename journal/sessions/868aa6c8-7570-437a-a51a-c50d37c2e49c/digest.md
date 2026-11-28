@@ -6308,3 +6308,28 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-porte-rsn.md reports/README.md reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md journal/2026-11-27/mesures.md tools/porte-rsn.sh tools/drvm_infere.py && git commit -m \"N6.6c — LA PORTE RSN  … [216 caractères tronqués]`
+
+  ```
+17 files changed, 277 insertions(+), 28 deletions(-)
+ create mode 100644 reports/rapport-porte-rsn.md
+ create mode 100755 tools/porte-rsn.sh
+19:10:46
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && pgrep -fa \"sleep 45415|veille-portes\" | grep -v pgrep | head -3; date '+%H:%M:%S'; git log --oneline -1; echo \"--- état ---\"; python3 tools/verifie_en_cours.py 2>&1 | tail -1", "description": "Verify gate job, watcher and state v … [9 caractères tronqués]`
+
+  ```
+2147602 bash -c sleep 45415; bash tools/toutes-les-portes.sh > work/nuit-27-11/portes-05h.log 2>&1; echo FINI >> work/nuit-27-11/portes-05h.log
+2147605 sleep 45415
+2200248 /bin/bash /tmp/veille-portes.sh
+19:10:51
+0d6711cde N6.6c — LA PORTE RSN EST TENUE : LE MOTEUR REFUSE UN SENS INVALIDE (RSN_HASH, RSN_LISIBLE, CODE 3) ET REND L'IDENTITÉ D'UN VALIDE ; 95 PORTES
+--- état ---
+     · puce > 80 mots : **N6 — les trois mondes (27/11)** : corps RSN **8/8** (sac),
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction de la longueur de la puce N6 (le vérificateur d'état la signale)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib, re\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\nm=re.search(r\"- \\*\\*N6 — les trois mondes \\(27/11\\)\\*\\* :.*?\\n\", s)\nprint('ancienne longueur mots:', len(m.group(0).split() … [989 caractères tronqués]`

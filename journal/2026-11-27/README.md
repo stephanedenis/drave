@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**16 commits** · **2 session(s)** · **4 thème(s)**
+**17 commits** · **2 session(s)** · **5 thème(s)**
 
 ## Thèmes du jour
 
@@ -15,6 +15,7 @@
 | docs | 5 | [docs.md](docs.md) |
 | memoire | 2 | [memoire.md](memoire.md) |
 | mesures | 8 | [mesures.md](mesures.md) |
+| moteur | 1 | [moteur.md](moteur.md) |
 
 ## Sessions DSH
 
@@ -43,6 +44,7 @@
 | 17:55 | `15c1d93b4` | N6.3b — LE CHEF v14 EST NÉGATIF : MRR 0,0169 CONTRE 0,0219 AU LEXIQUE (p 0,317) ; z DILUE LE TOKEN, LA LECTURE PAR TOKEN EST LA SUITE |
 | 19:00 | `753779fd4` | N6.3b2 — LA LECTURE PAR MOTS EST LA SEULE SIGNIFICATIVE (MRR 0,0190, p 0,040) ; z EST LA PIRE (0,0169, p 0,317) ; LE PORT v14 SE LIT AUX FINS DE MOTS |
 | 19:04 | `04b0d81c8` | N6.6 — LE BANC À TROIS COLONNES : N (PPL 2,40, mots 0,0190), F (τ 0,01, couverture 90,4 %), M (SAC 8/8, ORDRE 8/8, PREUVE 42/42) ; LA COMPOSITION EST SPÉCIFIÉE, PAS EXÉCUTÉE (N6.6c) |
+| 19:08 | `0d6711cde` | N6.6c — LA PORTE RSN EST TENUE : LE MOTEUR REFUSE UN SENS INVALIDE (RSN_HASH, RSN_LISIBLE, CODE 3) ET REND L'IDENTITÉ D'UN VALIDE ; 95 PORTES |
 
 ## Le récit de la journée (écrit à la main)
 
