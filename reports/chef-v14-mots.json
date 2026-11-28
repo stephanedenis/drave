@@ -1,0 +1,81 @@
+{
+ "schema": "drave.chef-v14-mots",
+ "version": 1,
+ "date": "2026-11-28",
+ "dispositif": {
+  "paires": 1000,
+  "mots": 11315,
+  "folds": 5,
+  "modele": "torch 2.15.0+cpu · linéaire 384→14 par mot + somme/attention",
+  "epoques": 300,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "graine": 0
+ },
+ "agregat": {
+  "lexique": {
+   "mrr_moyen": 0.0451,
+   "mrr_ecart": 0.0114,
+   "mrr_par_fold": [
+    0.0427,
+    0.0639,
+    0.0512,
+    0.0338,
+    0.034
+   ],
+   "corr_moyenne": 0.147
+  },
+  "ridge": {
+   "mrr_moyen": 0.033,
+   "mrr_ecart": 0.0054,
+   "mrr_par_fold": [
+    0.0405,
+    0.0362,
+    0.0242,
+    0.0317,
+    0.0324
+   ],
+   "corr_moyenne": 0.1114
+  },
+  "mots_somme": {
+   "mrr_moyen": 0.0384,
+   "mrr_ecart": 0.0038,
+   "mrr_par_fold": [
+    0.0381,
+    0.0385,
+    0.0426,
+    0.0315,
+    0.0411
+   ],
+   "corr_moyenne": 0.0783
+  },
+  "mots_attention": {
+   "mrr_moyen": 0.0375,
+   "mrr_ecart": 0.0036,
+   "mrr_par_fold": [
+    0.0338,
+    0.0412,
+    0.0325,
+    0.04,
+    0.0402
+   ],
+   "corr_moyenne": 0.0684
+  },
+  "mots_nul": {
+   "mrr_moyen": 0.0285,
+   "mrr_ecart": 0.004,
+   "mrr_par_fold": [
+    0.0271,
+    0.036,
+    0.028,
+    0.0274,
+    0.0241
+   ]
+  }
+ },
+ "comparaison": {
+  "somme_bat_lexique": false,
+  "somme_bat_ridge": true,
+  "attention_bat_somme": false
+ }
+}

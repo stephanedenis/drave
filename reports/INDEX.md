@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **875 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **876 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -136,6 +136,7 @@
 | [rapport-chargement-paresseux.md](rapport-chargement-paresseux.md) | Le chargement construisait 2,7 Go de « listes » que personne ne lisait |
 | [rapport-chef-v14-lectures.md](rapport-chef-v14-lectures.md) | La lecture par mots — `z` est la pire des quatre, la fin de mot est la seule significative |
 | [rapport-chef-v14-mlp.md](rapport-chef-v14-mlp.md) | Le chef non linéaire — le MLP n'ajoute rien, et sa corrélation est nulle |
+| [rapport-chef-v14-mots.md](rapport-chef-v14-mots.md) | Le chef par token — la lecture locale n'ajoute pas, et le MRR ment |
 | [rapport-chef-v14.md](rapport-chef-v14.md) | Le chef `v14` — l'état du natif ne bat pas le lexique |
 | [rapport-ci.md](rapport-ci.md) | Z1 — L'intégration continue : le workflow, la matrice et le contrôle négatif |
 | [rapport-cic-v2.md](rapport-cic-v2.md) | B3 — Corpus d'or CIC v2 : le type de Bruijn vérifié, le sha256 rejoué deux fois |

@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**14 commits** · **1 session(s)** · **6 thème(s)**
+**15 commits** · **1 session(s)** · **6 thème(s)**
 
 ## Thèmes du jour
 
@@ -13,7 +13,7 @@
 |---|---|---|
 | docs | 2 | [docs.md](docs.md) |
 | memoire | 1 | [memoire.md](memoire.md) |
-| mesures | 1 | [mesures.md](mesures.md) |
+| mesures | 2 | [mesures.md](mesures.md) |
 | modele | 2 | [modele.md](modele.md) |
 | moteur | 5 | [moteur.md](moteur.md) |
 | portes | 3 | [portes.md](portes.md) |
@@ -22,7 +22,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `868aa6c8-7570-437a-a51a-c50d37c2e49c` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 27.2 h | [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md) |
+| `868aa6c8-7570-437a-a51a-c50d37c2e49c` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 28.0 h | [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -42,6 +42,7 @@
 | 09:11 | `c1e1f15b0` | N6.6d — LA PORTE porte-rsn COUVRE LES DEUX CODECS (5/5) : LE MOTEUR PYTHON ET LE CODEC RUST REFUSENT LE MÊME DOCUMENT (CODE 3) |
 | 09:16 | `b426e3763` | N6.6d — LA PARITÉ RUST EST CLOSE : L'OPTION --rsn DU MOTEUR VALIDE AVANT TOUT CHARGEMENT (CODE 3) ; PORTE 6/6, CODEC 12/12 |
 | 11:08 | `ada3be213` | N6.3b3 — LE CHEF NON LINÉAIRE NE PAIE PAS : MLP 0,0193 ± 0,0037 CONTRE RIDGE 0,0183 ± 0,0009 (+0,0011, 2/5 FOLDS) ET CORRÉLATION −0,006 ; LE NUL RECOUVRE L'OBSERVÉ |
+| 11:25 | `4e8762571` | N6.3b3bis — LE MLP TORCH (ARRÊT PRÉCOCE + DROPOUT) FAIT 0,0209, CORR +0,088 : AU-DESSUS DU RIDGE (0,0183) ET DU NUL (0,0168) ; LE NÉGATIF NUMPY ÉTAIT EN PARTIE UN ARTEFACT |
 
 ## Le récit de la journée (écrit à la main)
 
@@ -131,4 +132,10 @@ refait avec **arrêt précoce** et **dropout** : **0,0209 ± 0,0029**, corr **+0
 ridge (0,0183) et du nul (0,0168, proche du hasard). Le négatif numpy (corr 0) était **en partie un
 artefact d'implémentation**. Le lexique reste devant (0,0262). La leçon : une non-linéarité mal
 réglée ne paie pas ; bien réglée, elle extrait un peu.
+
+**N6.3b4 — la lecture par token n'ajoute pas (12 h 15).** Torch installé, le chef par mot (somme
+0,0384, corr +0,078 ; attention 0,0375, +0,068) reste **sous** le ridge (0,111) et le MLP torch
+(0,088) ; le **nul à 0,0285** (5,7× le hasard) montre que le MRR récompense une prédiction lisse —
+la corrélation est le seul juge. Le lexique (0,0451, +0,147) reste devant. La leçon : le plafond est
+l'information, pas la lecture ; la suite est un modèle plus grand ou une autre annotation.
 <!-- /notes -->

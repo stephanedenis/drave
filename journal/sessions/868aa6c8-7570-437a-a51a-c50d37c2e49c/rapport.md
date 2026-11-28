@@ -7,14 +7,14 @@
 | Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
-| Durée | 27.2 h |
+| Durée | 28.0 h |
 | Tours | 22 |
-| Messages | 587 |
-| Appels d'outils | 531 |
+| Messages | 600 |
+| Appels d'outils | 542 |
 | Fichiers touchés | 20 |
-| Commandes | 480 |
+| Commandes | 491 |
 | Sous-agents | 0 |
-| Commits | 39 |
+| Commits | 40 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -979,7 +979,7 @@ Torch n'étant pas installé, le MLP est en **numpy** (384→64→14, ReLU, Adam
 
 ### Tour 22 — Installe Torch et prends les chatiers les plus prometteurs
 
-*12 appels d'outils.* Actions notables :
+*23 appels d'outils.* Actions notables :
 
 - bash — Check pip, network and torch wheel cache
 - bash — Install CPU torch and verify
@@ -993,10 +993,13 @@ Torch n'étant pas installé, le MLP est en **numpy** (384→64→14, ReLU, Adam
 - bash — Run the torch MLP with early stopping
 - bash — Update the MLP fiche with the torch correction
 - bash — Commit the torch MLP correction and check states progress
+- bash — Wait and check the per-word states progress
+- bash — Restart the per-word states on 1000 pairs
+- … et 8 autres
 
 **Synthèse produite :**
 
-⏵ Correction importante : le MLP **torch** (arrêt précoce + dropout) récupère un signal (0,0209, corr +0,088) — le négatif numpy était en partie un artefact
+⏵ N6.3b4 : la lecture par token n'ajoute pas (corr +0,078 < ridge +0,111 ; le nul à 0,0285 invalide le MRR) — fiche du négatif
 
 ## 3. Travail accompli
 
@@ -1067,7 +1070,7 @@ Torch n'étant pas installé, le MLP est en **numpy** (384→64→14, ReLU, Adam
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 440 autres
+- … et 451 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1184,4 +1187,5 @@ Torch n'étant pas installé, le MLP est en **numpy** (384→64→14, ReLU, Adam
 - N6.6d — LA PARITÉ RUST EST CLOSE : L'OPTION --rsn DU MOTEUR VALIDE AVANT TOUT CHARGEMENT (CODE 3) ; PORTE 6/6, CODEC 12/12" 2>&1 | tail -2; date '+%H:%M'
 - N6.3b3 — LE CHEF NON LINÉAIRE NE PAIE PAS : MLP 0,0193 ± 0,0037 CONTRE RIDGE 0,0183 ± 0,0009 (+0,0011, 2/5 FOLDS) ET CORRÉLATION −0,006 ; LE NUL RECOUVRE L'OBSE
 - N6.3b3bis — LE MLP TORCH (ARRÊT PRÉCOCE + DROPOUT) FAIT 0,0209, CORR +0,088 : AU-DESSUS DU RIDGE (0,0183) ET DU NUL (0,0168) ; LE NÉGATIF NUMPY ÉTAIT EN PARTIE 
+- N6.3b4 — LA LECTURE PAR TOKEN N'AJOUTE PAS : SOMME 0,0384 (CORR +0,078), ATTENTION 0,0375 (+0,068), SOUS LE RIDGE (+0,111) ; LE NUL 0,0285 INVALIDE LE MRR" 2>&1
 

@@ -9606,3 +9606,130 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| fichiers \\/ JSON de résultats | \\*\\*878\\*\\* \\/ \\*\\*1310\\*\\* |/| fichiers \\/ JSON de résultats | **878** \\/ **1311** |/' docs/pilotage/en-cours.md && timeout 300 python3 tools/revue_documentation.py 2>&1 | tail … [636 caractères tronqués]`
+
+  ```
+revue de documentation · 878 fiche(s) · 1311 JSON · 136 doc(s) · 95 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+ create mode 100644 reports/chef-v14-mlp-torch.json
+ create mode 100644 tools/chef_v14_mlp_torch.py
+0
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+11:28
+  ```
+
+- **bash** `{"command": "sleep 400; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; grep -c \"\\[mots\\]\" work/nuit-27-11/etats-mots.log; tail -2 work/nuit-27-11/etats-mots.log; pgrep -f etats_mots >/dev/null && echo \"en cours\" || echo \"fini\"", "description": "Wait and check the per-wo … [41 caractères tronqués]`
+
+  ```
+11:35
+1
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+[mots] 200 paires, 2171 mots
+en cours
+  ```
+
+### 🤖 Assistant
+
+⏵ La lecture par mot est lente (~3,6 s/paire) : je ramène l'échantillon à 1 000 paires pour tenir dans la session
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && PID=$(ps -eo pid,cmd | grep \"tools/etats_mots.py\" | grep -v grep | awk '{print $1}' | head -1); echo \"pid $PID\"; [ -n \"$PID\" ] && kill \"$PID\"; sleep 2; setsid nohup python3 -u tools/etats_mots.py --paires 1000 > work/nuit-27- … [207 caractères tronqués]`
+
+  ```
+started background job bash-482
+  ```
+
+- **bash** `{"command": "sleep 420; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; tail -2 work/nuit-27-11/etats-mots.log; ps -eo etime,pcpu,cmd | grep \"etats_mots.py\" | grep -v grep | head -1", "description": "Wait and check the 1000-pair states progress", "timeoutMs": 460000}`
+
+  ```
+11:42
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+[mots] 200 paires, 2171 mots
+      07:01 99.9 python3 -u tools/etats_mots.py --paires 1000
+  ```
+
+### 👤 Utilisateur
+
+background job bash-482 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && PID=$(ps -eo pid,cmd | grep "tools/etats_mots.py" | grep -v grep | awk '{print $1}' | head -1); echo "pid $PID"; [ -n "$PID" ] && kill "$PID"; sleep 2; setsid nohup python3 -u tools/etats_mots.py --paires 1000 > work/nuit-27-11/etats-mots.log 2>&1 < /dev/null & echo "relancé"; sleep 15; tail -2 work/nuit-27-11/etats-mots.log; date '+%H:%M') finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "sleep 560; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; tail -1 work/nuit-27-11/etats-mots.log; ps -eo etime= -p $(pgrep -f \"tools/etats_mots.py\" | head -1) 2>/dev/null | tr -s ' '", "description": "Wait and check the states progress", "timeoutMs": 600000}`
+
+  ```
+11:52
+[mots] 400 paires, 4550 mots
+ 16:26
+  ```
+
+- **bash** `{"command": "sleep 580; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; tail -1 work/nuit-27-11/etats-mots.log; pgrep -f \"tools/etats_mots.py\" >/dev/null && echo \"en cours\" || echo \"fini\"", "description": "Wait and check the states progress", "timeoutMs": 620000}`
+
+  ```
+12:01
+[mots] 800 paires, 9156 mots
+en cours
+  ```
+
+- **bash** `{"command": "sleep 360; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; tail -2 work/nuit-27-11/etats-mots.log; ls -la work/nuit-27-11/etats-mots.npz 2>/dev/null; pgrep -f \"tools/etats_mots.py\" >/dev/null && echo \"en cours\" || echo \"fini\"", "description": "Wait for the sta … [47 caractères tronqués]`
+
+  ```
+12:08
+[mots] 1000 paires, 11315 mots
+1000 paires · 11315 mots · X(11315, 384) → /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-27-11/etats-mots.npz
+-rw-r--r--. 1 stephane stephane 17500584 28 nov 12:04 work/nuit-27-11/etats-mots.npz
+en cours
+  ```
+
+### 🤖 Assistant
+
+⏵ Les états par mot sont prêts (1 000 paires, 11 315 mots) — lancement du chef par token (torch)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && setsid nohup work/venv-torch/bin/python -u tools/chef_v14_mots.py --folds 5 --epoques 300 > work/nuit-27-11/chef-mots.log 2>&1 < /dev/null & echo \"pid $!\"; sleep 60; tail -4 work/nuit-27-11/chef-mots.log; date '+%H:%M'", "descripti … [63 caractères tronqués]`
+
+  ```
+started background job bash-487
+  ```
+
+- **bash** `{"command": "sleep 240; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; tail -6 work/nuit-27-11/chef-mots.log; pgrep -f \"chef_v14_mots.py\" >/dev/null && echo \"en cours\" || echo \"fini\"", "description": "Wait and check the per-token head", "timeoutMs": 280000}`
+
+  ```
+12:12
+| mots_attention | 0.0375 | 0.0036 | +0.0684 |
+| mots_nul | 0.0285 | 0.0040 | +nan |
+
+somme > lexique : False · > ridge : True · attention > somme : False
+
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/chef-v14-mots.json
+en cours
+  ```
+
+### 👤 Utilisateur
+
+background job bash-487 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && setsid nohup work/venv-torch/bin/python -u tools/chef_v14_mots.py --folds 5 --epoques 300 > work/nuit-27-11/chef-mots.log 2>&1 < /dev/null & echo "pid $!"; sleep 60; tail -4 work/nuit-27-11/chef-mots.log; date '+%H:%M') finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json\nd=json.load(open('reports/chef-v14-mots.json'))\nprint('dispositif', d['dispositif'])\nfor n,a in d['agregat'].items(): print(n, a)\nprint(d['comparaison'])\n\"; echo \"=== hasard 1/200 ===\"; python3 -c \ … [96 caractères tronqués]`
+
+  ```
+dispositif {'paires': 1000, 'mots': 11315, 'folds': 5, 'modele': 'torch 2.15.0+cpu · linéaire 384→14 par mot + somme/attention', 'epoques': 300, 'lr': 0.001, 'wd': 0.0001, 'graine': 0}
+lexique {'mrr_moyen': 0.0451, 'mrr_ecart': 0.0114, 'mrr_par_fold': [0.0427, 0.0639, 0.0512, 0.0338, 0.034], 'corr_moyenne': 0.147}
+ridge {'mrr_moyen': 0.033, 'mrr_ecart': 0.0054, 'mrr_par_fold': [0.0405, 0.0362, 0.0242, 0.0317, 0.0324], 'corr_moyenne': 0.1114}
+mots_somme {'mrr_moyen': 0.0384, 'mrr_ecart': 0.0038, 'mrr_par_fold': [0.0381, 0.0385, 0.0426, 0.0315, 0.0411], 'corr_moyenne': 0.0783}
+mots_attention {'mrr_moyen': 0.0375, 'mrr_ecart': 0.0036, 'mrr_par_fold': [0.0338, 0.0412, 0.0325, 0.04, 0.0402], 'corr_moyenne': 0.0684}
+mots_nul {'mrr_moyen': 0.0285, 'mrr_ecart': 0.004, 'mrr_par_fold': [0.0271, 0.036, 0.028, 0.0274, 0.0241]}
+{'somme_bat_lexique': False, 'somme_bat_ridge': True, 'attention_bat_somme': False}
+=== hasard 1/200 ===
+0.005
+12:12
+  ```
+
+### 🤖 Assistant
+
+⏵ N6.3b4 : la lecture par token n'ajoute pas (corr +0,078 < ridge +0,111 ; le nul à 0,0285 invalide le MRR) — fiche du négatif
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/rapport-chef-v14-mots.md <<'MD'\n# Le chef par token — la lecture locale n'ajoute pas, et le MRR ment\n\n> **Ligne de roadmap** : **N6.3b4** (les trois mondes) · **Date** : 2026-11-28\n> **Verdict** : ❌ **la lecture par … [8269 caractères tronqués]`
+
+  ```
+ok
+  ❌ 2 anomalie(s) :
+     · compteurs : en-cours.md dit 878 fichiers, le disque en a 879
+     · compteurs : en-cours.md dit 1311 JSON, le disque en a 1312
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| fichiers \\/ JSON de résultats | \\*\\*878\\*\\* \\/ \\*\\*1311\\*\\* |/| fichiers \\/ JSON de résultats | **879** \\/ **1312** |/' docs/pilotage/en-cours.md && timeout 300 python3 tools/revue_documentation.py 2>&1 | tail … [639 caractères tronqués]`
