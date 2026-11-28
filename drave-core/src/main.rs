@@ -92,6 +92,7 @@ mod trace_globale;
 mod episodique;
 mod bus;
 mod sha256;
+mod rsn;
 
 use engine::{matvec_dense, matvec_shift_add, Pool, SparseVec};
 use gguf::Gguf;
@@ -123,6 +124,22 @@ fn rapport_hebb_diff(mdl: &model::Model) {
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
+    if args.get(1).map(|s| s.as_str()) == Some("--rsn-corps") {
+        let f = match args.get(2) {
+            Some(f) => f.clone(),
+            None => { eprintln!("usage: drave --rsn-corps FICHIER [--canonique]"); std::process::exit(2); }
+        };
+        let t = std::fs::read_to_string(&f).unwrap_or_else(|e| { eprintln!("lecture {f} : {e}"); std::process::exit(2); });
+        let (atomes, ordre, niveaux) = rsn::lire(&t).unwrap_or_else(|e| { eprintln!("corps : {e}"); std::process::exit(2); });
+        let c = rsn::canonique(&atomes, &ordre, &niveaux);
+        if args.iter().any(|a| a == "--canonique") { println!("{c}"); }
+        println!("{}", sha256::hex_digest(c.as_bytes()));
+        match rsn::produit(&atomes) {
+            Some(p) => println!("{p}"),
+            None => { eprintln!("produit : symbole inconnu"); std::process::exit(2); }
+        }
+        return;
+    }
     if args.get(1).map(|s| s.as_str()) == Some("--sha256") {
         let (data, nom) = if args.get(2).map(|s| s.as_str()) == Some("--texte") {
             (args.get(3).cloned().unwrap_or_default().into_bytes(), "texte".to_string())

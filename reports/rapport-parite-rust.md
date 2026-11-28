@@ -1,85 +1,91 @@
-# La parité Rust de la porte RSN — la brique SHA-256 est en place
+# La parité Rust de la porte RSN — les trois briques sont bit-exactes
 
 > **Ligne de roadmap** : **N6.6d** (les trois mondes) · **Date** : 2026-11-28
-> **Verdict** : ✅ **première brique de la parité : le SHA-256 du moteur Rust est bit-exact.**
-> `drave-core` est **std-seul** (aucune crate, choix du dépôt) ; le module
-> [`sha256.rs`](../drave-core/src/sha256.rs) implémente **FIPS 180-4** en pur `std`, passe les **4**
-> vecteurs NIST (vide/`abc`, 448 bits, 896 bits, 1 000 octets) et rend, sur le **corps canonique d'un
-> vrai document RSN**, le **même hash** que le codec Python (`4cfe5c19…`) et que `sha256sum`. Le CLI
-> gagne `drave --sha256 FICHIER` (et `--sha256 --texte TEXTE`).
-> **Dispositif** : `cargo build --release` (**52,69 s**) ; `cargo test --release sha256`
-> (**4/4**) ; la comparaison sur `reports/format-rsn.json` (document 1) : le hash attendu, le hash
-> Rust, le hash de `sha256sum` — les trois coïncident.
-> **Contrôles** : les vecteurs NIST (dont la frontière de bloc à 1 000 octets) ; un vrai corps RSN
-> (pas un cas de synthèse) ; et `sha256sum` comme tiers.
-> **Ce qui reste pour la parité complète** : le **grand entier** (le produit de premiers fait des
-> centaines de chiffres, et `std` n'a pas de big-int), le **JSON canonique** (l'ordre des clés et la
-> sérialisation), et la **logique des 12 refus** dans le moteur Rust. Ce sont des briques pures, du
-> même ordre que celle-ci.
-> **JSON** : [`parite-rust.json`](parite-rust.json) · **Module** :
-> [`../drave-core/src/sha256.rs`](../drave-core/src/sha256.rs) · **Porte** :
+> **Verdict** : ✅ **la parité a ses trois briques de base, et elles sont bit-exactes.** `drave-core`
+> est **std-seul** (aucune crate) ; il porte désormais un **SHA-256** (FIPS 180-4, **4/4** vecteurs
+> NIST), un **JSON canonique** du corps RSN (clés triées, échappement standard, **identique** à
+> `json.dumps` sur un vrai document), et un **grand entier** (le produit de premiers, base 10⁹,
+> **identique** à Python sur 11 et **32** chiffres). Le CLI gagne `--sha256` et `--rsn-corps`.
+> **Il reste la validation** : les refus de **corps** (symbole, ordre, niveaux, hash, produit) sont
+> faisables sur les briques ; les refus de **document** (format, version, clés, fuite) exigent un
+> **parseur JSON** pur std — c'est la prochaine brique.
+> **Dispositif** : `cargo build --release` (**~54 s**) ; `cargo test --release rsn` (**4/4**) ;
+> `drave --rsn-corps FICHIER [--canonique]` rend le canonique, le hash et le produit ; la comparaison
+> porte sur les documents 1 et 2 de [`format-rsn.json`](format-rsn.json).
+> **Contrôles** : les vecteurs NIST (dont la frontière de bloc) ; le hash, le canonique et le produit
+> d'un **vrai** document RSN contre le codec Python ; et deux tailles de produit (11 et 32 chiffres).
+> **Ce qui pourrait le rendre faux** : trois briques ne sont pas la porte — le moteur Rust ne refuse
+> encore **aucun** `rsn` ; la canonicalisation est testée sur un document ; le produit à 10⁶ tokens
+> demandera une arithmétique plus large.
+> **JSON** : [`parite-rust.json`](parite-rust.json) · **Modules** :
+> [`../drave-core/src/sha256.rs`](../drave-core/src/sha256.rs) ·
+> [`../drave-core/src/rsn.rs`](../drave-core/src/rsn.rs) · **Porte** :
 > [`rapport-porte-rsn.md`](rapport-porte-rsn.md).
 
-## 1. La contrainte, et la brique
+## 1. Les trois briques
 
-`drave-core` est **std-seul** : pas de `sha2`, pas de `num-bigint`, pas de `serde_json`. La parité
-avec le codec Python demande donc des **briques pures**. La première est le **SHA-256**, que le
-moteur numpy utilise pour l'identité du corps RSN.
+| brique | fichier | preuve | bit-exact ? |
+|---|---|---|---|
+| **SHA-256** (FIPS 180-4) | `sha256.rs` | **4/4** vecteurs NIST (vide/`abc`, 448, 896, 1 000 octets) ; le hash du corps RSN = le codec Python = `sha256sum` | ✅ |
+| **JSON canonique** | `rsn.rs` | clés triées, échappement standard ; le canonique du **document 1** est **identique** à `json.dumps(ensure_ascii=False, sort_keys=True)` | ✅ |
+| **grand entier** (produit de premiers) | `rsn.rs` | base 10⁹ ; le produit du document 1 (**11** chiffres) et du document 2 (**32** chiffres) est **identique** à Python | ✅ |
 
-## 2. Les preuves
+**Les tests unitaires** : `cargo test --release rsn` → **4/4** (le corps simple, l'échappement,
+les petits produits, le symbole inconnu) ; `cargo test --release sha256` → **4/4** (NIST).
 
-| preuve | résultat |
-|---|---|
-| `cargo test --release sha256` | **4/4** vecteurs NIST (vide/`abc`, 448 bits, 896 bits, 1 000 octets) |
-| hash du corps canonique (document 1 de `format-rsn.json`) | `4cfe5c19…` — **identique** au codec Python et à `sha256sum` |
-| `drave --sha256 --texte abc` | `ba7816bf…` — le vecteur NIST standard |
-| build release | **52,69 s** |
+## 2. Le CLI
 
-**Pourquoi 1 000 octets** : la frontière de bloc (le padding traverse deux blocs) est l'endroit où
-les implémentations fautives se séparent. Le test y passe.
+```bash
+drave --sha256 FICHIER            # le hash des octets
+drave --sha256 --texte TEXTE      # le hash d'une chaîne
+drave --rsn-corps FICHIER [--canonique]   # le canonique, le hash et le produit du corps
+```
+
+Le `--rsn-corps` lit le format texte simple (`atomes SYM COMPTE`, `ordre SUITE`, `niveaux ROLE`) :
+c'est la porte d'entrée des briques, pas encore le document RSN complet.
 
 ## 3. Ce qui reste
 
 | brique | difficulté | mesure |
 |---|---|---|
-| le **grand entier** (produit de premiers) | `std` n'a pas de big-int ; il faut une multiplication et un formatage décimaux purs | le produit d'un vrai document (11–32 chiffres) |
-| le **JSON canonique** | l'ordre des clés, les séparateurs, l'UTF-8 | le même corps → les mêmes octets qu'en Python |
-| les **12 refus** | la logique de validation, dans le moteur | la porte `porte-rsn` côté Rust |
+| les **refus de corps** (symbole, ordre, niveaux, hash, produit) | faible : les briques sont là | 5 refus nommés, code 3 |
+| les **refus de document** (format, version, clés, fuite) | moyenne : il faut un **parseur JSON** pur std | les 7 refus restants |
+| la **porte complète** | l'intégration au CLI du moteur | le même comportement que `porte-rsn` (4/4, code 3) |
 
-**L'ordre** : le JSON canonique d'abord (il conditionne le hash), puis le grand entier, puis les
-refus. Chacun est une brique pure, testable isolément — comme le SHA-256.
+**L'ordre** : les refus de corps d'abord (ils testent les trois briques), puis le parseur JSON et les
+refus de document, puis la porte.
 
 ## 4. Ce qui pourrait rendre cette fiche fausse
 
-1. **Une brique n'est pas la parité** : le moteur Rust ne refuse encore **aucun** `rsn` ; le codec
-   Python reste la seule porte. La fiche dit « première brique », pas « parité ».
-2. **Le CLI hache des octets** : la parité exige le **JSON canonique** ; le test compare le hash du
-   corps déjà canonisé par Python. La canonicalisation Rust reste à écrire.
-3. **Le build** : 52,69 s sur cette machine ; l'ajout de modules allongera le temps, pas la
-   correction.
-4. **Le big-int** : le produit de premiers d'un document réel (11–32 chiffres ici) tiendra dans un
-   grand entier simple ; à 10⁶ tokens, il faudra une vraie arithmétique.
+1. **Trois briques ne sont pas la porte** : le moteur Rust ne refuse encore aucun `rsn` ; le codec
+   Python reste la seule porte. La fiche dit « briques », pas « parité ».
+2. **La canonicalisation est testée sur un document** (le 1) ; les cas d'échappement réels (guillemets
+   dans un rôle) sont couverts par un test unitaire, pas par un document.
+3. **Le produit à 10⁶ tokens** (des centaines de chiffres) tiendra dans la base 10⁹ (des dizaines de
+   membres), mais la multiplication est en O(n²) : le coût est à mesurer.
+4. **Le parseur JSON** n'existe pas : les refus de document attendent.
 
 ## 5. Fichiers et reproduction
 
 | fichier | rôle |
 |---|---|
-| [`../drave-core/src/sha256.rs`](../drave-core/src/sha256.rs) | le module (FIPS 180-4, 4 tests) |
-| [`../drave-core/src/main.rs`](../drave-core/src/main.rs) | le CLI `--sha256` |
-| [`parite-rust.json`](parite-rust.json) | les vecteurs, la comparaison, le reste |
-| [`rapport-porte-rsn.md`](rapport-porte-rsn.md) | la porte côté Python |
+| [`../drave-core/src/sha256.rs`](../drave-core/src/sha256.rs) | le SHA-256 (4 tests NIST) |
+| [`../drave-core/src/rsn.rs`](../drave-core/src/rsn.rs) | le JSON canonique, le grand entier (4 tests) |
+| [`../drave-core/src/main.rs`](../drave-core/src/main.rs) | les CLI `--sha256` et `--rsn-corps` |
+| [`parite-rust.json`](parite-rust.json) | les trois briques, les comparaisons, le reste |
+| [`rapport-porte-rsn.md`](rapport-porte-rsn.md) | la porte côté Python (4/4) |
 
 Reproduction :
 
 ```bash
-cd drave-core && cargo test --release sha256 && cargo build --release
-cd .. && ./drave-core/target/release/drave --sha256 /tmp/corps-canonique.json
+cd drave-core && cargo test --release && cargo build --release
+cd .. && ./drave-core/target/release/drave --rsn-corps /tmp/corps.txt --canonique
 ```
 
 ## 6. Verdict
 
-- **Le SHA-256 du moteur Rust est bit-exact** : 4/4 vecteurs NIST, et le hash d'un vrai corps RSN
-  coïncide avec le codec Python et `sha256sum`.
-- **La parité n'est pas finie** : le grand entier, le JSON canonique et les 12 refus restent —
-  trois briques pures, du même ordre.
-- **La contrainte std-seul est tenue** : aucune crate ajoutée.
+- **Les trois briques de la parité sont bit-exactes** : SHA-256 (4/4 NIST), JSON canonique, grand
+  entier (11 et 32 chiffres).
+- **La contrainte std-seul est tenue** : aucune crate.
+- **La porte Rust n'existe pas encore** : les refus de corps (faisables), les refus de document (le
+  parseur JSON), puis l'intégration.

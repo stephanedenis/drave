@@ -8360,3 +8360,137 @@ nouvelle: 62
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add drave-core/src/sha256.rs drave-core/src/main.rs reports/rapport-parite-rust.md reports/parite-rust.json reports/README.md reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md journal/2026-11-28/README.md && git … [288 caractères tronqués]`
+
+  ```
+create mode 100644 drave-core/src/sha256.rs
+ create mode 100644 reports/parite-rust.json
+ create mode 100644 reports/rapport-parite-rust.md
+08:52
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 300 python3 tools/revue_documentation.py 2>&1 | tail -2; DELAI=300 JOURNAUX=work/portes-1128-08h53 PORTES=\"etat tableaux\" bash tools/toutes-les-portes.sh 2>&1 | tail -3; git log --oneline -1 | cut -c1-55", "description": "F … [63 caractères tronqués]`
+
+  ```
+revue de documentation · 877 fiche(s) · 1309 JSON · 136 doc(s) · 95 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+--- 3 vertes, 0 rouges ---
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : work/portes-1128-08h53
+9f6f7f8ce N6.6d — LA BRIQUE SHA-256 DU RUST EST BIT-EXA
+  ```
+
+### 🤖 Assistant
+
+⏵ La parité Rust a sa première brique : SHA-256 bit-exact, le goal continue sur le JSON canonique
+
+## N6.6d — la brique SHA-256 du moteur Rust
+
+`drave-core` est **std-seul** (aucune crate, choix du dépôt) : la parité de la porte RSN demande des briques pures. La première est en place.
+
+| preuve | résultat |
+|---|---|
+| `cargo test --release sha256` | **4/4** vecteurs NIST (vide/`abc`, 448, 896, 1 000 octets — la frontière de bloc) |
+| hash du **corps canonique d'un vrai document RSN** | `4cfe5c19…` — **identique** au codec Python et à `sha256sum` |
+| `drave --sha256 --texte abc` | `ba7816bf…` — le vecteur standard |
+| build release | **52,69 s**, aucune crate ajoutée |
+
+Le CLI gagne `drave --sha256 FICHIER` (et `--texte`). **La parité n'est pas finie** : restent le **grand entier** (le produit de premiers, des centaines de chiffres — `std` n'en a pas), le **JSON canonique** (l'ordre des clés et la sérialisation), et les **12 refus** dans le moteur. Trois briques pures, du même ordre que celle-ci.
+
+## Où en est le goal
+
+| item | état |
+|---|---|
+| (1) composition exécutée (M→F→N, 8/8) | ✅ |
+| (2) filtre de noms | ✅ (négatif, la limite est close) |
+| (2) contrôle du ridge | ✅ (p 0,032) |
+| (2) parité Rust | 🔬 **la brique SHA-256 faite** ; le grand entier, le JSON et les refus restent |
+
+**Vérifications** : revue de documentation **✅** (877 fiches / 1309 JSON / 95 portes), état **✅** (1 712 mots), portes état/tableaux **3/3**, commit `9f6f7f8ce`.
+
+**Le goal reste actif** ; le prochain round attaque le **JSON canonique** en Rust (la brique qui conditionne le hash), puis le grand entier et les refus. Si la session s'arrête avant, l'état, la roadmap et la fiche portent ces trois briques.
+
+
+## Tour 16
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journal ; (2) fermer les limites nommées : le filtre IDF/noms du lexique français, le contrôle par permutation du ridge, et la parité Rust de la porte RSN. Chaque étape doit être mesurée, écrite, committée ; s'arrêter sur l'objectif atteint ou un blocage nommé."
+Round: 4/200
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 4 : la deuxième brique de la parité — le JSON canonique du corps RSN en Rust
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > drave-core/src/rsn.rs <<'RS'\n//! rsn.rs — le JSON canonique du corps RSN, en pur `std` (deuxième brique de la parité).\n//!\n//! POURQUOI. Le codec RSN hache le **corps canonique** : `{\"atomes\":{…},\"niveaux\":[…],\"ordre\": … [5300 caractères tronqués]`
+
+  ```
+main patché
+warning: `drave-core` (bin "drave") generated 70 warnings (run `cargo fix --bin "drave" -p drave-core` to apply 30 suggestions)
+    Finished `release` profile [optimized] target(s) in 53.34s
+failures:
+    rsn::tests::corps_simple
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 153 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--bin drave`
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('drave-core/src/rsn.rs'); s=p.read_text()\ns=s.replace('\"{\\\\\"atomes\\\\\":{\\\\\"∆\\\\\":2,\\\\\"∃\\\\\":1},\\\\\"niveaux\\\\\":[\\\\\"modifier\\\\\",\\\\\"subject\\\\\"],\\\\\"ord … [1428 caractères tronqués]`
+
+  ```
+ok
+test rsn::tests::corps_simple ... ok
+test rsn::tests::echappement ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 153 filtered out; finished in 0.00s
+
+=== test réel vs Python ===
+canoniques égaux: True
+hash python: 4cfe5c1924e9406d8d41ba32c14a26f1a007eaeac27e791fc4e841c738ec08e1
+hash rust  : 4cfe5c1924e9406d8d41ba32c14a26f1a007eaeac27e791fc4e841c738ec08e1 | égal True
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('drave-core/src/rsn.rs'); s=p.read_text()\najout = '''\n// ── le grand entier : le produit de premiers (base 10^9, pur std) ───────────────────────\n\nconst PREMIERS: [(&str, u64); 14] … [3353 caractères tronqués]`
+
+  ```
+patché
+warning: `drave-core` (bin "drave") generated 70 warnings (run `cargo fix --bin "drave" -p drave-core` to apply 30 suggestions)
+    Finished `release` profile [optimized] target(s) in 53.96s
+running 4 tests
+test rsn::tests::corps_simple ... ok
+test rsn::tests::echappement ... ok
+test rsn::tests_produit::petits_produits ... ok
+test rsn::tests_produit::symbole_inconnu ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 153 filtered out; finished in 0.00s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json, subprocess\nd=json.load(open('reports/format-rsn.json'))['documents']['1']\nout=subprocess.run(['./drave-core/target/release/drave','--rsn-corps','/tmp/corps.txt'],capture_output=True,text=True).stdout. … [954 caractères tronqués]`
+
+  ```
+hash  égal: True
+produit python: 90281730000
+produit rust  : 90281730000 | égal True
+doc2 hash égal: True | produit égal: True (produit 32 chiffres)
+08:56
+  ```
+
+### 🤖 Assistant
+
+⏵ Les trois briques de la parité sont bit-exactes (SHA-256, JSON canonique, grand entier) — mise à jour et commit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json, subprocess, pathlib\nd1=json.load(open('reports/format-rsn.json'))['documents']['1']\nd2=json.load(open('reports/format-rsn.json'))['documents']['2']\ndef rust(p):\n    out=subprocess.run(['./drave-core … [9023 caractères tronqués]`
+
+  ```
+JSON v2 écrit True
+ok
+  revue de documentation · 877 fiche(s) · 1309 JSON · 136 doc(s) · 95 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add drave-core/src/rsn.rs drave-core/src/main.rs reports/rapport-parite-rust.md reports/parite-rust.json reports/README.md reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md journal/2026-11-28/README.md && git co … [416 caractères tronqués]`

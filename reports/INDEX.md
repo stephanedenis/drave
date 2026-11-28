@@ -492,7 +492,7 @@
 | [rapport-pannes-nommees.md](rapport-pannes-nommees.md) | C11 — la panne du pair est nommée au pas et en octets |
 | [rapport-parcimonie-entrainee.md](rapport-parcimonie-entrainee.md) | La parcimonie entraînée — premier banc, et la loi du coût par événement |
 | [rapport-parcimonie-imposee.md](rapport-parcimonie-imposee.md) | Parcimonie imposée à l'inférence — la frontière mesurée |
-| [rapport-parite-rust.md](rapport-parite-rust.md) | La parité Rust de la porte RSN — la brique SHA-256 est en place |
+| [rapport-parite-rust.md](rapport-parite-rust.md) | La parité Rust de la porte RSN — les trois briques sont bit-exactes |
 | [rapport-partition-integree.md](rapport-partition-integree.md) | B13 — la partition des syntagmes : les alternatives sont étiquetées, les mesures ne bougent pas |
 | [rapport-partition-syntagmes.md](rapport-partition-syntagmes.md) | Partition des syntagmes — cartographie, deux options mesurées, recommandation |
 | [rapport-passage-a-l-echelle.md](rapport-passage-a-l-echelle.md) | Passer aux gros modèles : ce qui bloque, chiffré |
