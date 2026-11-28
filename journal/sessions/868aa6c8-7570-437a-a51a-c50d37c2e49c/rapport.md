@@ -7,14 +7,14 @@
 | Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
-| Durée | 24.4 h |
-| Tours | 13 |
-| Messages | 499 |
-| Appels d'outils | 467 |
+| Durée | 24.5 h |
+| Tours | 14 |
+| Messages | 508 |
+| Appels d'outils | 473 |
 | Fichiers touchés | 20 |
-| Commandes | 418 |
+| Commandes | 424 |
 | Sous-agents | 0 |
-| Commits | 29 |
+| Commits | 30 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -53,6 +53,8 @@
 **Tour 12** — continue
 
 **Tour 13** — <goal_round> Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journal ; (2) fermer les limites nommées : le filtre IDF/noms du lexique françai … [725 caractères tronqués]
+
+**Tour 14** — <goal_round> Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journal ; (2) fermer les limites nommées : le filtre IDF/noms du lexique françai … [725 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -559,16 +561,58 @@ Nouveau goal actif (`goal-3e62d5d3`, 200 rounds) : **item 1 fait** (la compositi
 
 ### Tour 13 — <goal_round> Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un  … [1005 caractères tronqués]
 
-*4 appels d'outils.* Actions notables :
+*5 appels d'outils.* Actions notables :
 
 - bash — Write and run the name filter and length normalization
 - bash — Write the name filter negative fiche
 - bash — Update docs and state for the name filter
 - bash — Commit the name filter negative result
+- bash — Final state gates and commit check
 
 **Synthèse produite :**
 
-⏵ Le filtre de noms ne paie pas (il retire du signal) ; la longueur est marginale — fiche du négatif
+⏵ Deux résultats de plus et tout est vert ; le goal continue sur le contrôle du ridge et la parité Rust
+
+Le « continue » a produit deux étapes de plus, toutes deux committées.
+
+\## N6.6e — la composition exécutée (8/8)
+
+Un texte traverse les trois mondes : **M** (le corps exact, produit de premiers, hash) → **F** (les degrés, l'inconnu, le statut Ł3 à τ = 0,01) → **N** (l'instrument + la porte qui valide). Tous les documents sont **valides et cohérents**, le mélange donne le **même produit** et un **hash différent**, la corruption est **refusée** (`RSN_HASH`), le non-sens est **inconnu**. Sur l'article 3 (couverture 0,5), **5 atomes restent `inconnu`** — l'absence n'est pas certifiée. La composition tourne **sans** le chef du natif : c'est l'instrument qui la porte.
+
+\## N6.3e2 — le filtre de noms ne paie pas
+
+La limite nommée du lexique (« les noms dominent ») est close par un **négatif** :
+
+| variante | MRR (5 folds) |
+|---|---:|
+| base | **0,0262** ± 0,0027 |
+| filtre de noms | **0,0243** ± 0,0027 (sous la base dans **4/4** folds) |
+| normalisation par la longueur | 0,0275 (dans le bruit) |
+
+Les noms **portent du signal de paire** (le film, le personnage) ; les retirer appauvrit le lexique. Et ils ne sont que **6/84** des top-6 — le « les noms dominent » décrivait les **extrêmes**, pas le lexique. Le levier reste le **ridge** (0,0288).
+
+\## Vérifications
+
+- Revue de documentation **✅** (875 fiches / 1307 JSON / 95 portes), état **✅** (1 682 mots), portes état/tableaux **3/3**.
+- Commits : `N6.6e` (composition) et `N6.3e2` (filtre), avec fiche + JSON + état + journal.
+
+\## Le goal reste actif
+
+Deux items de la clôture des limites restent : le **contrôle par permutation du ridge** et la **parité Rust de la porte RSN**. Le prochain round les attaque ; le contrôle du ridge peut se faire sur les états sauvés (2 000 paires), la parité Rust demande un build du moteur. Si la session devait s'arrêter avant, l'état et le goal portent ces deux prochaines actions.
+
+### Tour 14 — <goal_round> Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un  … [1005 caractères tronqués]
+
+*5 appels d'outils.* Actions notables :
+
+- bash — Write and launch the ridge permutation control
+- bash — Wait and check the ridge permutation progress
+- bash — Read the ridge permutation result
+- bash — Write the ridge control fiche and update docs
+- bash — Commit the ridge permutation control
+
+**Synthèse produite :**
+
+⏵ Le contrôle du ridge est significatif (p=0,032, nul au hasard) — fiche et commit
 
 ## 3. Travail accompli
 
@@ -639,7 +683,7 @@ Nouveau goal actif (`goal-3e62d5d3`, 200 rounds) : **item 1 fait** (la compositi
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 378 autres
+- … et 384 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -746,4 +790,5 @@ Nouveau goal actif (`goal-3e62d5d3`, 200 rounds) : **item 1 fait** (la compositi
 - ÉTAT — L'EN-TÊTE PASSE AU 28/11 (LA COLLISION AVEC LA SESSION 10 h 12 EST RÉSOLUE ; LE RESTE DE L'ÉTAT ÉTAIT À JOUR)" 2>&1 | tail -2; date '+%H:%M'
 - N6.6e — LA COMPOSITION EXÉCUTÉE : UN TEXTE TRAVERSE M (PRODUIT, HASH) → F (DEGRÉS, Ł3, INCONNU) → N (PORTE) ; 8/8 CONTRÔLES" 2>&1 | tail -3; date '+%H:%M'
 - N6.3e2 — LE FILTRE DE NOMS NE PAIE PAS (0,0243 CONTRE 0,0262, 4 FOLDS SUR 4) ; LES NOMS PORTENT DU SIGNAL DE PAIRE, LA LONGUEUR EST MARGINALE" 2>&1 | tail -3; d
+- N6.3e3 — LE RIDGE EST CONTRÔLÉ : MRR 0,0256 CONTRE UN NUL DE 0,0158 (HASARD 0,0164), p 0,032 ; LE NUL EST PLAT, L'APPARIEMENT PORTE LE SIGNAL" 2>&1 | tail -3; d
 

@@ -7889,3 +7889,229 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-v14-filtre.md reports/v14-filtre.json reports/README.md reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md journal/2026-11-28/README.md tools/v14_filtre.py && git commit -m \"N6.3e2 — LE FILTR … [236 caractères tronqués]`
+
+  ```
+create mode 100644 reports/rapport-v14-filtre.md
+ create mode 100644 reports/v14-filtre.json
+ create mode 100644 tools/v14_filtre.py
+08:35
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && DELAI=300 JOURNAUX=work/portes-1128-08h36 PORTES=\"etat tableaux\" bash tools/toutes-les-portes.sh 2>&1 | tail -3; git log --oneline -1 | cut -c1-50; date '+%H:%M'", "description": "Final state gates and commit check", "timeoutMs": 3 … [6 caractères tronqués]`
+
+  ```
+--- 3 vertes, 0 rouges ---
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : work/portes-1128-08h36
+ab42278ef N6.3e2 — LE FILTRE DE NOMS NE PAIE PAS (
+08:35
+  ```
+
+### 🤖 Assistant
+
+⏵ Deux résultats de plus et tout est vert ; le goal continue sur le contrôle du ridge et la parité Rust
+
+Le « continue » a produit deux étapes de plus, toutes deux committées.
+
+## N6.6e — la composition exécutée (8/8)
+
+Un texte traverse les trois mondes : **M** (le corps exact, produit de premiers, hash) → **F** (les degrés, l'inconnu, le statut Ł3 à τ = 0,01) → **N** (l'instrument + la porte qui valide). Tous les documents sont **valides et cohérents**, le mélange donne le **même produit** et un **hash différent**, la corruption est **refusée** (`RSN_HASH`), le non-sens est **inconnu**. Sur l'article 3 (couverture 0,5), **5 atomes restent `inconnu`** — l'absence n'est pas certifiée. La composition tourne **sans** le chef du natif : c'est l'instrument qui la porte.
+
+## N6.3e2 — le filtre de noms ne paie pas
+
+La limite nommée du lexique (« les noms dominent ») est close par un **négatif** :
+
+| variante | MRR (5 folds) |
+|---|---:|
+| base | **0,0262** ± 0,0027 |
+| filtre de noms | **0,0243** ± 0,0027 (sous la base dans **4/4** folds) |
+| normalisation par la longueur | 0,0275 (dans le bruit) |
+
+Les noms **portent du signal de paire** (le film, le personnage) ; les retirer appauvrit le lexique. Et ils ne sont que **6/84** des top-6 — le « les noms dominent » décrivait les **extrêmes**, pas le lexique. Le levier reste le **ridge** (0,0288).
+
+## Vérifications
+
+- Revue de documentation **✅** (875 fiches / 1307 JSON / 95 portes), état **✅** (1 682 mots), portes état/tableaux **3/3**.
+- Commits : `N6.6e` (composition) et `N6.3e2` (filtre), avec fiche + JSON + état + journal.
+
+## Le goal reste actif
+
+Deux items de la clôture des limites restent : le **contrôle par permutation du ridge** et la **parité Rust de la porte RSN**. Le prochain round les attaque ; le contrôle du ridge peut se faire sur les états sauvés (2 000 paires), la parité Rust demande un build du moteur. Si la session devait s'arrêter avant, l'état et le goal portent ces deux prochaines actions.
+
+
+## Tour 14
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journal ; (2) fermer les limites nommées : le filtre IDF/noms du lexique français, le contrôle par permutation du ridge, et la parité Rust de la porte RSN. Chaque étape doit être mesurée, écrite, committée ; s'arrêter sur l'objectif atteint ou un blocage nommé."
+Round: 2/200
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Item 2 (suite) : le contrôle par permutation du ridge, sur les états sauvés
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > tools/ridge_permutation.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"ridge_permutation.py — N6.3e3 : le contrôle par permutation du ridge du lexique.\n\nPOURQUOI. Le ridge (N6.3e) triple le retrieval du centroïde (MRR 0,0288 contre … [5443 caractères tronqués]`
+
+  ```
+started background job bash-420
+  ```
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; tail -3 work/nuit-27-11/ridge-perm.log; pgrep -f ridge_permutation >/dev/null && echo \"en cours\"", "description": "Wait and check the ridge permutation progress", "timeoutMs": 340000}`
+
+  ```
+08:40
+| **p** | **0.032** |
+
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/ridge-permutation.json
+en cours
+  ```
+
+### 👤 Utilisateur
+
+background job bash-420 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > tools/ridge_permutation.py <<'PY'
+#!/usr/bin/env python3
+"""ridge_permutation.py — N6.3e3 : le contrôle par permutation du ridge du lexique.
+
+POURQUOI. Le ridge (N6.3e) triple le retrieval du centroïde (MRR 0,0288 contre 0,0094 sur le
+corpus 30 k), mais il n'a pas son **contrôle par permutation** — la limite nommée de la fiche.
+Ce banc le fait sur les **2 000 paires** dont les cibles et les documents sont sauvés : le ridge
+observé, puis 30 permutations de l'appariement d'entraînement (les cibles mélangées), et le p.
+
+CE QUI EST MESURÉ. Le MRR et la corrélation centrée du ridge observé ; la distribution nulle
+(30 permutations) ; le p unilatéral ; et le rapport au hasard du retrieval (1/n_test).
+
+SORTIE. `reports/ridge-permutation.json` et un tableau.
+
+USAGE.
+  python3 tools/ridge_permutation.py --permutations 30
+"""
+from __future__ import annotations
+
+import argparse, json, pathlib, random, sys
+import numpy as np
+from scipy.sparse import csr_matrix
+from scipy.sparse.linalg import lsqr
+
+RACINE = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RACINE))
+from tools.chef_v14 import corr_centree, mrr
+from tools.v14_francais import mots_fr
+
+
+def charger(source: str, paires: int, graine: int):
+    raw = json.load(open(source, encoding="utf-8"))
+    random.Random(graine).shuffle(raw)
+    docs, frs = [], []
+    for p in raw[:paires]:
+        fr, en = p.get("fr", ""), p.get("en", "")
+        if fr and en:
+            docs.append(mots_fr(fr)); frs.append(fr)
+    return docs
+
+
+def matrice(docs, indices, vi):
+    lignes, cols, vals = [], [], []
+    for r, i in enumerate(indices):
+        for w in docs[i]:
+            j = vi.get(w)
+            if j is not None:
+                lignes.append(r); cols.append(j); vals.append(1.0)
+    return csr_matrix((vals, (lignes, cols)), shape=(len(indices), len(vi)))
+
+
+def ridge(Xtr, Ytr, Xte, lam=1.0):
+    Ybar = Ytr.mean(0)
+    B = np.zeros((Xtr.shape[1], 14))
+    for k in range(14):
+        B[:, k] = lsqr(Xtr, Ytr[:, k] - Ybar[k], damp=lam)[0]
+    P = np.asarray(Xte @ B) + Ybar
+    P = np.clip(P, 0, None)
+    s = P.sum(1, keepdims=True); s[s == 0] = 1
+    return P / s
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--source", default=str(RACINE / "work/nuit-27-11/paires-30k.json"))
+    ap.add_argument("--etats", default=str(RACINE / "work/nuit-27-11/etats-2k.npz"))
+    ap.add_argument("--test", type=int, default=400)
+    ap.add_argument("--permutations", type=int, default=30)
+    ap.add_argument("--graine", type=int, default=0)
+    ap.add_argument("--json", default=str(RACINE / "reports/ridge-permutation.json"))
+    a = ap.parse_args()
+
+    d = np.load(a.etats)
+    Y = d["Y"]
+    docs = charger(a.source, len(Y), a.graine)
+    idx = list(range(len(docs)))
+    random.Random(a.graine).shuffle(idx)
+    test, train = idx[:a.test], idx[a.test:]
+    vocab = sorted({w for i in train for w in docs[i]})
+    vi = {w: j for j, w in enumerate(vocab)}
+    Xtr, Xte = matrice(docs, train, vi), matrice(docs, test, vi)
+    P = ridge(Xtr, Y[train], Xte)
+    obs = {"corr": round(corr_centree(P, Y[test]), 4), "mrr": round(mrr(P, Y[test]), 4)}
+    rng = np.random.default_rng(a.graine)
+    nul = []
+    for k in range(a.permutations):
+        perm = rng.permutation(np.array(train))
+        Pp = ridge(Xtr, Y[perm], Xte)
+        nul.append(mrr(Pp, Y[test]))
+        if (k + 1) % 10 == 0:
+            print(f"[ridge] {k+1}/{a.permutations} permutations", file=sys.stderr, flush=True)
+    p = (1 + sum(1 for v in nul if v >= obs["mrr"])) / (1 + len(nul))
+    hasard = sum(1 / k for k in range(1, len(test) + 1)) / len(test)
+    res = {"schema": "drave.ridge-permutation", "version": 1,
+           "date": __import__("datetime").date.today().isoformat(),
+           "dispositif": {"paires": len(docs), "train": len(train), "test": len(test),
+                           "methode": "ridge sparse (lsqr) sur les comptes de mots, λ=1",
+                           "permutations": a.permutations},
+           "observe": obs, "nul": {"moyen": round(float(np.mean(nul)), 4),
+                                    "ecart": round(float(np.std(nul)), 4),
+                                    "max": round(float(np.max(nul)), 4)},
+           "p": round(p, 4), "mrr_hasard": round(hasard, 4),
+           "controles": {"significatif": bool(p <= 0.05),
+                          "au_dessus_du_hasard": bool(obs["mrr"] > hasard),
+                          "nul_par_fold": [round(x, 4) for x in nul]}}
+    pathlib.Path(a.json).parent.mkdir(parents=True, exist_ok=True)
+    pathlib.Path(a.json).write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"\n| mesure | valeur |")
+    print(f"|---|---:|")
+    print(f"| ridge observé | corr {obs['corr']:+.4f} · MRR {obs['mrr']:.4f} |")
+    print(f"| nul ({a.permutations} permutations) | {np.mean(nul):.4f} ± {np.std(nul):.4f} |")
+    print(f"| hasard | 0 · {hasard:.4f} |")
+    print(f"| **p** | **{p:.3f}** |")
+    print(f"\nJSON : {a.json}")
+
+
+if __name__ == "__main__":
+    main()
+PY
+python3 -c "import ast; ast.parse(open('tools/ridge_permutation.py').read()); print('syntaxe ok')"; setsid nohup python3 -u tools/ridge_permutation.py --permutations 30 > work/nuit-27-11/ridge-perm.log 2>&1 < /dev/null & echo "pid $!"; sleep 20; tail -2 work/nuit-27-11/ridge-perm.log; date '+%H:%M') finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json\nd=json.load(open('reports/ridge-permutation.json'))\nprint('observe', d['observe'], '| nul', d['nul'], '| p', d['p'], '| hasard', d['mrr_hasard'])\nprint('controles', d['controles']['significatif'], d['con … [105 caractères tronqués]`
+
+  ```
+observe {'corr': 0.1339, 'mrr': 0.0256} | nul {'moyen': 0.0158, 'ecart': 0.0021, 'max': 0.0201} | p 0.0323 | hasard 0.0164
+controles True True
+08:40
+  ```
+
+### 🤖 Assistant
+
+⏵ Le contrôle du ridge est significatif (p=0,032, nul au hasard) — fiche et commit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/rapport-ridge-permutation.md <<'MD'\n# Le contrôle du ridge — significatif, et le nul est au hasard\n\n> **Ligne de roadmap** : **N6.3e3** (les trois mondes) · **Date** : 2026-11-28\n> **Verdict** : ✅ **le ridge a son c … [6850 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 876 fiche(s) · 1308 JSON · 136 doc(s) · 95 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-ridge-permutation.md reports/ridge-permutation.json reports/README.md reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md journal/2026-11-28/README.md tools/ridge_permutation.py && git commit - … [255 caractères tronqués]`

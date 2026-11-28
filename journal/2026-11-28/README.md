@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**4 commits** · **1 session(s)** · **3 thème(s)**
+**5 commits** · **1 session(s)** · **4 thème(s)**
 
 ## Thèmes du jour
 
@@ -13,13 +13,14 @@
 |---|---|---|
 | docs | 1 | [docs.md](docs.md) |
 | memoire | 1 | [memoire.md](memoire.md) |
+| modele | 1 | [modele.md](modele.md) |
 | portes | 2 | [portes.md](portes.md) |
 
 ## Sessions DSH
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `868aa6c8-7570-437a-a51a-c50d37c2e49c` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 24.4 h | [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md) |
+| `868aa6c8-7570-437a-a51a-c50d37c2e49c` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 24.5 h | [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -29,6 +30,7 @@
 | 07:01 | `cb9c2e438` | JOURNAL — LA NUIT N6 : QUATRE RÉSULTATS ET 95 PORTES (93/95, 2 TOLÉRÉES) ; LE LEXIQUE GAGNE, LA LECTURE mots EST LA MEILLEURE |
 | 07:04 | `e72ea9c77` | ÉTAT — L'EN-TÊTE PASSE AU 28/11 (LA COLLISION AVEC LA SESSION 10 h 12 EST RÉSOLUE ; LE RESTE DE L'ÉTAT ÉTAIT À JOUR) |
 | 08:28 | `07fa223f5` | N6.6e — LA COMPOSITION EXÉCUTÉE : UN TEXTE TRAVERSE M (PRODUIT, HASH) → F (DEGRÉS, Ł3, INCONNU) → N (PORTE) ; 8/8 CONTRÔLES |
+| 08:32 | `ab42278ef` | N6.3e2 — LE FILTRE DE NOMS NE PAIE PAS (0,0243 CONTRE 0,0262, 4 FOLDS SUR 4) ; LES NOMS PORTENT DU SIGNAL DE PAIRE, LA LONGUEUR EST MARGINALE |
 
 ## Le récit de la journée (écrit à la main)
 
@@ -68,4 +70,9 @@ close par un **négatif** : retirer les mots capitalisés hors début de phrase 
 (0,0243 contre 0,0262, dans 4 folds sur 4) — les noms portent du signal de paire. La normalisation
 par la longueur est marginale (0,0275, dans le bruit). Et les noms ne sont que **6/84** des top-6 :
 le « les noms dominent » décrivait les extrêmes. Le levier reste le ridge (0,0288).
+
+**N6.3e3 — le contrôle du ridge (8 h 45).** Le ridge du lexique a son contrôle : MRR **0,0256** sur
+2 000 paires, nul (30 permutations) **0,0158 ± 0,0021** — le **hasard** (0,0164) —, observé au-dessus du
+maximum du nul, **p 0,032**. Le signal vient de l'appariement, pas de la structure des comptes. La
+limite nommée de N6.3e est close ; reste la parité Rust de la porte RSN.
 <!-- /notes -->
