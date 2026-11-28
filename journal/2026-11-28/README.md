@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**13 commits** · **1 session(s)** · **5 thème(s)**
+**14 commits** · **1 session(s)** · **6 thème(s)**
 
 ## Thèmes du jour
 
@@ -13,6 +13,7 @@
 |---|---|---|
 | docs | 2 | [docs.md](docs.md) |
 | memoire | 1 | [memoire.md](memoire.md) |
+| mesures | 1 | [mesures.md](mesures.md) |
 | modele | 2 | [modele.md](modele.md) |
 | moteur | 5 | [moteur.md](moteur.md) |
 | portes | 3 | [portes.md](portes.md) |
@@ -21,7 +22,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `868aa6c8-7570-437a-a51a-c50d37c2e49c` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 27.0 h | [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md) |
+| `868aa6c8-7570-437a-a51a-c50d37c2e49c` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 27.2 h | [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -40,6 +41,7 @@
 | 09:08 | `60794f0ba` | N6.6d — LE CODEC RUST EST À PARITÉ 12/12 AVEC LE CODEC PYTHON : PARSEUR JSON PUR STD, 11 CODES, HASH ET PRODUIT IDENTIQUES ; RESTENT L'INTÉGRATION AU MOTEUR ET LA PORTE |
 | 09:11 | `c1e1f15b0` | N6.6d — LA PORTE porte-rsn COUVRE LES DEUX CODECS (5/5) : LE MOTEUR PYTHON ET LE CODEC RUST REFUSENT LE MÊME DOCUMENT (CODE 3) |
 | 09:16 | `b426e3763` | N6.6d — LA PARITÉ RUST EST CLOSE : L'OPTION --rsn DU MOTEUR VALIDE AVANT TOUT CHARGEMENT (CODE 3) ; PORTE 6/6, CODEC 12/12 |
+| 11:08 | `ada3be213` | N6.3b3 — LE CHEF NON LINÉAIRE NE PAIE PAS : MLP 0,0193 ± 0,0037 CONTRE RIDGE 0,0183 ± 0,0009 (+0,0011, 2/5 FOLDS) ET CORRÉLATION −0,006 ; LE NUL RECOUVRE L'OBSERVÉ |
 
 ## Le récit de la journée (écrit à la main)
 
@@ -123,4 +125,10 @@ bit-exactes, 11 codes, 12/12 cas, 6/6 à la porte.
 folds) — un match nul — et sa **corrélation centrée est −0,006** : il n'apprend pas le profil des
 atomes. Son nul (cibles mélangées) recouvre l'observé. La leçon : ce n'est pas la non-linéarité qui
 manque, c'est le signal ; la suite est une autre lecture, pas un plus gros MLP.
+
+**N6.3b3bis — le MLP torch (11 h 25).** Torch installé (2.15 CPU, venv `work/venv-torch`), le MLP
+refait avec **arrêt précoce** et **dropout** : **0,0209 ± 0,0029**, corr **+0,088**, au-dessus du
+ridge (0,0183) et du nul (0,0168, proche du hasard). Le négatif numpy (corr 0) était **en partie un
+artefact d'implémentation**. Le lexique reste devant (0,0262). La leçon : une non-linéarité mal
+réglée ne paie pas ; bien réglée, elle extrait un peu.
 <!-- /notes -->

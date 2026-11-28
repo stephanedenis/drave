@@ -7,14 +7,14 @@
 | Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
-| Durée | 27.0 h |
-| Tours | 21 |
-| Messages | 572 |
-| Appels d'outils | 519 |
+| Durée | 27.2 h |
+| Tours | 22 |
+| Messages | 587 |
+| Appels d'outils | 531 |
 | Fichiers touchés | 20 |
-| Commandes | 468 |
+| Commandes | 480 |
 | Sous-agents | 0 |
-| Commits | 38 |
+| Commits | 39 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -71,6 +71,8 @@
 **Tour 20** — <goal_round> Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journal ; (2) fermer les limites nommées : le filtre IDF/noms du lexique françai … [725 caractères tronqués]
 
 **Tour 21** — N6.3b3 go
+
+**Tour 22** — Installe Torch et prends les chatiers les plus prometteurs
 
 ## 2. Déroulé, étape par étape
 
@@ -946,7 +948,55 @@ Le goal est atteint et marqué complet. Voici ce qui a été livré, mesuré et 
 
 **Synthèse produite :**
 
-⏵ Le MLP ne bat pas le ridge et sa corrélation est nulle — fiche du négatif N6.3b3
+⏵ N6.3b3 livré : le MLP ne bat pas le ridge et sa corrélation est nulle — le négatif est committé
+
+\## N6.3b3 — le chef non linéaire est négatif
+
+Torch n'étant pas installé, le MLP est en **numpy** (384→64→14, ReLU, Adam, 300 époques, poids décroissants), sur la lecture `mots`, avec les **mêmes 5 folds** que N6.3b2.
+
+| lecture | MRR (5 folds) | écart-type | corr. centrée |
+|---|---:|---:|---:|
+| **lexique** (les mots) | **0,0262** | 0,0027 | **+0,162** |
+| ridge (linéaire sur `mots`) | 0,0183 | **0,0009** | **+0,105** |
+| **MLP** | 0,0193 | 0,0037 | **−0,006** |
+| nul (MLP, cibles mélangées) | 0,0175 | 0,0041 | — |
+
+**Trois constats.**
+
+1. **Le MRR ne tranche pas** : +0,0011 ± 0,0033, gagnant dans **2/5** folds — un match nul, pas une victoire.
+2. **La corrélation tranche** : le MLP est à **−0,006** — il n'apprend pas le profil des atomes ; le ridge (+0,105) et le lexique (+0,162) le suivent. Le MRR du MLP est porté par la structure lisse de ses prédictions, pas par le sens.
+3. **Le nul recouvre l'observé** (0,0175 ± 0,0041 contre 0,0193 ± 0,0037) : la métrique seule aurait menti ; c'est la corrélation qui a tranché.
+
+**La leçon** : ce n'est pas la non-linéarité qui manque, c'est le **signal**. La lecture `mots` porte un signal **linéaire faible** ; ajouter de la capacité n'extrait pas les atomes. La suite n'est pas « un plus gros MLP » mais **une autre lecture** : par token (chaque position), un pooling appris (attention), ou un modèle plus grand (N5, gelé).
+
+\## Vérifications
+
+- Fiche + JSON + état + journal ; commit `N6.3b3`.
+- Revue de documentation **✅** (878 fiches / 1310 JSON / 95 portes), état **✅** (1 720 mots), portes état/tableaux **3/3**.
+- Limites écrites : hyperparamètres fixés, 2 000 paires, nul bruité, numpy (pas torch), cible anglaise.
+
+**Options pour la suite** : (a) la lecture **par token** (les états de chaque position, pas la fin de mot) — la plus prometteuse au vu de N6.3b2 ; (b) un **pooling appris** ; (c) attendre un modèle plus grand. Dites-moi laquelle, ou un autre chantier.
+
+### Tour 22 — Installe Torch et prends les chatiers les plus prometteurs
+
+*12 appels d'outils.* Actions notables :
+
+- bash — Check pip, network and torch wheel cache
+- bash — Install CPU torch and verify
+- bash — Create venv and install CPU torch
+- bash — Write and launch the per-word states extraction
+- bash — Write the per-token torch head
+- bash — Fix the ridge reload and index_reduce, check states progress
+- bash — Check the states extraction process
+- bash — Install numpy and scipy in the torch venv
+- bash — Synthetic test of the per-token torch head
+- bash — Run the torch MLP with early stopping
+- bash — Update the MLP fiche with the torch correction
+- bash — Commit the torch MLP correction and check states progress
+
+**Synthèse produite :**
+
+⏵ Correction importante : le MLP **torch** (arrêt précoce + dropout) récupère un signal (0,0209, corr +0,088) — le négatif numpy était en partie un artefact
 
 ## 3. Travail accompli
 
@@ -1017,7 +1067,7 @@ Le goal est atteint et marqué complet. Voici ce qui a été livré, mesuré et 
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 428 autres
+- … et 440 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1133,4 +1183,5 @@ Le goal est atteint et marqué complet. Voici ce qui a été livré, mesuré et 
 - N6.6d — LA PORTE porte-rsn COUVRE LES DEUX CODECS (5/5) : LE MOTEUR PYTHON ET LE CODEC RUST REFUSENT LE MÊME DOCUMENT (CODE 3)" 2>&1 | tail -2; date '+%H:%M'
 - N6.6d — LA PARITÉ RUST EST CLOSE : L'OPTION --rsn DU MOTEUR VALIDE AVANT TOUT CHARGEMENT (CODE 3) ; PORTE 6/6, CODEC 12/12" 2>&1 | tail -2; date '+%H:%M'
 - N6.3b3 — LE CHEF NON LINÉAIRE NE PAIE PAS : MLP 0,0193 ± 0,0037 CONTRE RIDGE 0,0183 ± 0,0009 (+0,0011, 2/5 FOLDS) ET CORRÉLATION −0,006 ; LE NUL RECOUVRE L'OBSE
+- N6.3b3bis — LE MLP TORCH (ARRÊT PRÉCOCE + DROPOUT) FAIT 0,0209, CORR +0,088 : AU-DESSUS DU RIDGE (0,0183) ET DU NUL (0,0168) ; LE NÉGATIF NUMPY ÉTAIT EN PARTIE 
 

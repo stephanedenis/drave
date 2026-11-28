@@ -9323,3 +9323,286 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| fichiers \\/ JSON de résultats | \\*\\*877\\*\\* \\/ \\*\\*1309\\*\\* |/| fichiers \\/ JSON de résultats | **878** \\/ **1310** |/' docs/pilotage/en-cours.md && timeout 300 python3 tools/revue_documentation.py 2>&1 | tail … [631 caractères tronqués]`
+
+  ```
+revue de documentation · 878 fiche(s) · 1310 JSON · 136 doc(s) · 95 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+ create mode 100644 reports/chef-v14-mlp.json
+ create mode 100644 reports/rapport-chef-v14-mlp.md
+ create mode 100644 tools/chef_v14_mlp.py
+--- 3 vertes, 0 rouges ---
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : work/portes-1128-11h10
+11:11
+  ```
+
+### 🤖 Assistant
+
+⏵ N6.3b3 livré : le MLP ne bat pas le ridge et sa corrélation est nulle — le négatif est committé
+
+## N6.3b3 — le chef non linéaire est négatif
+
+Torch n'étant pas installé, le MLP est en **numpy** (384→64→14, ReLU, Adam, 300 époques, poids décroissants), sur la lecture `mots`, avec les **mêmes 5 folds** que N6.3b2.
+
+| lecture | MRR (5 folds) | écart-type | corr. centrée |
+|---|---:|---:|---:|
+| **lexique** (les mots) | **0,0262** | 0,0027 | **+0,162** |
+| ridge (linéaire sur `mots`) | 0,0183 | **0,0009** | **+0,105** |
+| **MLP** | 0,0193 | 0,0037 | **−0,006** |
+| nul (MLP, cibles mélangées) | 0,0175 | 0,0041 | — |
+
+**Trois constats.**
+
+1. **Le MRR ne tranche pas** : +0,0011 ± 0,0033, gagnant dans **2/5** folds — un match nul, pas une victoire.
+2. **La corrélation tranche** : le MLP est à **−0,006** — il n'apprend pas le profil des atomes ; le ridge (+0,105) et le lexique (+0,162) le suivent. Le MRR du MLP est porté par la structure lisse de ses prédictions, pas par le sens.
+3. **Le nul recouvre l'observé** (0,0175 ± 0,0041 contre 0,0193 ± 0,0037) : la métrique seule aurait menti ; c'est la corrélation qui a tranché.
+
+**La leçon** : ce n'est pas la non-linéarité qui manque, c'est le **signal**. La lecture `mots` porte un signal **linéaire faible** ; ajouter de la capacité n'extrait pas les atomes. La suite n'est pas « un plus gros MLP » mais **une autre lecture** : par token (chaque position), un pooling appris (attention), ou un modèle plus grand (N5, gelé).
+
+## Vérifications
+
+- Fiche + JSON + état + journal ; commit `N6.3b3`.
+- Revue de documentation **✅** (878 fiches / 1310 JSON / 95 portes), état **✅** (1 720 mots), portes état/tableaux **3/3**.
+- Limites écrites : hyperparamètres fixés, 2 000 paires, nul bruité, numpy (pas torch), cible anglaise.
+
+**Options pour la suite** : (a) la lecture **par token** (les états de chaque position, pas la fin de mot) — la plus prometteuse au vu de N6.3b2 ; (b) un **pooling appris** ; (c) attendre un modèle plus grand. Dites-moi laquelle, ou un autre chantier.
+
+
+## Tour 22
+
+### 👤 Utilisateur
+
+Installe Torch et prends les chatiers les plus prometteurs
+
+### 🤖 Assistant
+
+⏵ Installation de Torch (roue CPU) puis choix des chantiers les plus prometteurs
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 --version; python3 -m pip --version 2>&1 | head -1; echo \"=== réseau ? ===\"; timeout 15 python3 -c \"\nimport urllib.request\ntry:\n    urllib.request.urlopen('https://pypi.org/simple/', timeout=10); print('pypi joignable') … [328 caractères tronqués]`
+
+  ```
+Python 3.13.18
+pip 26.2.2 from /usr/lib/python3.13/site-packages/pip (python 3.13)
+=== réseau ? ===
+pypi joignable
+=== wheels en cache ? ===
+http
+http-v2
+selfcheck
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 900 python3 -m pip install --user torch --index-url https://download.pytorch.org/whl/cpu 2>&1 | tail -8; echo \"=== vérification ===\"; python3 -c \"import torch; print('torch', torch.__version__, '| cpu', torch.cuda.is_avail … [94 caractères tronqués]`
+
+  ```
+Then use path/to/venv/bin/python and path/to/venv/bin/pip.
+    
+    If you wish to install a non-rpm packaged Python application,
+    it may be easiest to use `pipx install xyz`, which will manage a
+    virtual environment for you. Install pipx via `zypper install python313-pipx` .
+
+note: If you believe this is a mistake, please contact your Python installation or OS distribution provider. You can override this, at the risk of breaking your Python installation or OS, by passing --break-system-packages.
+hint: See PEP 668 for the detailed specification.
+=== vérification ===
+    ^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'torch'
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -m venv work/venv-torch 2>&1 | tail -3; echo \"=== pip venv ===\"; work/venv-torch/bin/python -m pip --version 2>&1 | head -1; echo \"=== installation ===\"; timeout 900 work/venv-torch/bin/pip install torch --index-url https … [287 caractères tronqués]`
+
+  ```
+=== pip venv ===
+pip 26.2.2 from /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/venv-torch/lib64/python3.13/site-packages/pip (python 3.13)
+=== installation ===
+Using cached markupsafe-3.0.3-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Installing collected packages: mpmath, typing-extensions, sympy, setuptools, networkx, MarkupSafe, fsspec, filelock, jinja2, torch
+
+Successfully installed MarkupSafe-3.0.3 filelock-4.2.4 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.7 setuptools-78.1.0 sympy-1.14.0 torch-2.15.0+cpu typing-extensions-4.16.0
+=== vérification ===
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+torch 2.15.0+cpu | cuda False
+  ```
+
+### 🤖 Assistant
+
+⏵ Torch est installé (2.15 CPU, venv `work/venv-torch`) ; chantier le plus prometteur : la lecture PAR TOKEN
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > tools/etats_mots.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"etats_mots.py — N6.3b4 : les états PAR MOT du natif (la lecture locale, pas la moyenne).\n\nPOURQUOI. Toutes les lectures testées (moyenne, dernière, max, fin de mot moy … [3163 caractères tronqués]`
+
+  ```
+started background job bash-472
+  ```
+
+### 🤖 Assistant
+
+⏵ Pendant l'extraction (33 min), j'écris le chef par token (torch) : somme de mots + attention apprise
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > tools/chef_v14_mots.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"chef_v14_mots.py — N6.3b4 : le chef PAR TOKEN, en torch (somme de mots + attention apprise).\n\nPOURQUOI. Les lectures testées jusqu'ici sont des **poolings** (moyenn … [9534 caractères tronqués]`
+
+  ```
+syntaxe ok
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+11:23
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/chef_v14_mots.py'); s=p.read_text()\ns=s.replace('''                mx = torch.full((n,), -1e9)\n                mx = mx.index_reduce(0, pair_index, s, \"amax\", include_self=Tr … [955 caractères tronqués]`
+
+  ```
+patché
+74:                mx.index_reduce_(0, pair_index, s, "amax", include_self=True)
+103:        Xnp = d["X"]
+=== états ===
+0
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+11:24
+  ```
+
+### 👤 Utilisateur
+
+background job bash-472 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > tools/etats_mots.py <<'PY'
+#!/usr/bin/env python3
+"""etats_mots.py — N6.3b4 : les états PAR MOT du natif (la lecture locale, pas la moyenne).
+
+POURQUOI. Toutes les lectures testées (moyenne, dernière, max, fin de mot moyennée) sont des
+**poolings** : elles écrasent les mots. Or un atome V14 est porté par un **mot** — la moyenne dilue.
+Ce script sauve, pour chaque paire, l'état du natif à la **fin de chaque mot** (le dernier octet
+avant un séparateur) : une matrice `(mots, 384)` par paire, aplatie avec des offsets. C'est l'entrée
+du chef par token (N6.3b4) : un mot → 14 atomes, la paire = la somme des mots.
+
+SORTIE. `work/nuit-27-11/etats-mots.npz` : `X` (mots × 384), `offsets` (paires + 1), `Y` (paires × 14),
+et `etats-mots.docs.json` (les mots de chaque paire).
+
+USAGE.
+  python3 tools/etats_mots.py --paires 2000
+"""
+from __future__ import annotations
+
+import argparse, json, pathlib, random, sys
+import numpy as np
+
+RACINE = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RACINE))
+from tools.v14_francais import mots_fr
+from tools.sonde_atomes import charger_decomposeur, signature_v14
+
+SEPARATEURS = b" .,;:!?\n\t-'\"()"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--source", default=str(RACINE / "work/nuit-27-11/paires-30k.json"))
+    ap.add_argument("--paires", type=int, default=2000)
+    ap.add_argument("--drvm", default=str(RACINE / "work/n2ac/mix1024-60k.drvm"))
+    ap.add_argument("--sortie", default=str(RACINE / "work/nuit-27-11/etats-mots.npz"))
+    ap.add_argument("--graine", type=int, default=0)
+    a = ap.parse_args()
+    from tools.ecart_natif_nipada import Natif
+    natif = Natif(pathlib.Path(a.drvm))
+    decomp = charger_decomposeur()
+    raw = json.load(open(a.source, encoding="utf-8"))
+    random.Random(a.graine).shuffle(raw)
+    X, offsets, Y, docs = [], [0], [], []
+    for p in raw:
+        fr, en = p.get("fr", ""), p.get("en", "")
+        if not fr or not en:
+            continue
+        ids = list(fr[:192].encode("utf-8"))
+        x = natif.etats(ids)
+        idx = [i - 1 for i in range(1, len(ids)) if ids[i] in SEPARATEURS and ids[i - 1] not in SEPARATEURS]
+        if not idx:
+            idx = [len(ids) - 1]
+        X.append(x[idx].astype(np.float32))
+        offsets.append(offsets[-1] + len(idx))
+        Y.append(signature_v14(decomp, en))
+        docs.append([fr])
+        if len(docs) % 200 == 0:
+            print(f"[mots] {len(docs)} paires, {offsets[-1]} mots", file=sys.stderr, flush=True)
+        if len(docs) >= a.paires:
+            break
+    X = np.vstack(X); Y = np.array(Y)
+    np.savez(a.sortie, X=X, offsets=np.array(offsets), Y=Y)
+    pathlib.Path(a.sortie).with_suffix(".docs.json").write_text(json.dumps(docs, ensure_ascii=False), encoding="utf-8")
+    print(f"{len(docs)} paires · {len(X)} mots · X{X.shape} → {a.sortie}")
+
+
+if __name__ == "__main__":
+    main()
+PY
+python3 -c "import ast; ast.parse(open('tools/etats_mots.py').read()); print('syntaxe ok')"; setsid nohup python3 -u tools/etats_mots.py --paires 2000 > work/nuit-27-11/etats-mots.log 2>&1 < /dev/null & echo "pid $!"; sleep 20; tail -2 work/nuit-27-11/etats-mots.log; date '+%H:%M') finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; ps -eo pid,etime,pcpu,cmd | grep \"etats_mots\" | grep -v grep | head -2; ls -la work/nuit-27-11/etats-mots.log; tail -3 work/nuit-27-11/etats-mots.log", "description": "Check the states extraction process"}`
+
+  ```
+11:24
+3077935       00:31  100 python3 -u tools/etats_mots.py --paires 2000
+-rw-r--r--. 1 stephane stephane 45 28 nov 11:23 work/nuit-27-11/etats-mots.log
+[V14Projector] Loaded 7542 EN words, 57 MWEs
+  ```
+
+### 🤖 Assistant
+
+⏵ Le venv a besoin de numpy/scipy ; test du chef par token sur données synthétiques avant le vrai run
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 300 work/venv-torch/bin/pip install numpy scipy 2>&1 | tail -2; work/venv-torch/bin/python -c \"import numpy, scipy, torch; print('numpy', numpy.__version__, '| scipy', scipy.__version__, '| torch', torch.__version__)\"", "de … [77 caractères tronqués]`
+
+  ```
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/venv-torch/bin/python3 -m pip install --upgrade pip
+numpy 2.5.5 | scipy 1.18.1 | torch 2.15.0+cpu
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && work/venv-torch/bin/python - <<'PY'\nimport numpy as np\nrng=np.random.default_rng(0)\nn=100; m=4\nX=rng.normal(size=(n*m,384)).astype(np.float32)\noffsets=np.arange(0,n*m+1,m)\nY=rng.random((n,14)); Y/=Y.sum(1,keepdims=True)\nnp.sav … [370 caractères tronqués]`
+
+  ```
+test npz (400, 384) 101
+
+| lecture | MRR moyen | écart | corr. moyenne |
+|---|---:|---:|---:|
+| lexique | 0.0769 | 0.0169 | -0.0390 |
+| ridge | 0.0868 | 0.0025 | -0.0223 |
+| mots_somme | 0.1006 | 0.0067 | +0.0229 |
+| mots_attention | 0.0867 | 0.0030 | +0.0059 |
+| mots_nul | 0.1201 | 0.0039 | +nan |
+
+somme > lexique : True · > ridge : True · attention > somme : False
+
+JSON : /tmp/test-mots.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Chantier 2 : le MLP en torch (la limite nommée de N6.3b3 — « le MLP était en numpy »)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > tools/chef_v14_mlp_torch.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"chef_v14_mlp_torch.py — N6.3b3bis : le MLP en torch, avec arrêt précoce et dropout.\n\nPOURQUOI. N6.3b3 a conclu que le MLP numpy (384→64→14) ne bat pas le ridge … [7717 caractères tronqués]`
+
+  ```
+syntaxe ok
+[torch] fold 2 : lexique 0.0301 · ridge 0.0169 · torch 0.0203 (corr +0.087) · nul 0.0177
+[torch] fold 3 : lexique 0.0262 · ridge 0.0195 · torch 0.0228 (corr +0.099) · nul 0.0162
+[torch] fold 4 : lexique 0.0251 · ridge 0.0181 · torch 0.0163 (corr +0.085) · nul 0.0172
+
+| lecture | MRR moyen | écart | corr. moyenne |
+|---|---:|---:|---:|
+| lexique | 0.0262 | 0.0027 | +0.1617 |
+| ridge | 0.0183 | 0.0009 | +0.1046 |
+| mlp_torch | 0.0209 | 0.0029 | +0.0878 |
+| mlp_torch_nul | 0.0168 | 0.0015 | +nan |
+
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/chef-v14-mlp-torch.json
+11:25
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction importante : le MLP **torch** (arrêt précoce + dropout) récupère un signal (0,0209, corr +0,088) — le négatif numpy était en partie un artefact
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/rapport-chef-v14-mlp.md'); s=p.read_text()\ns=s.replace(\"**Verdict** : ❌ **le chef non linéaire ne paie pas.**\",\n            \"**Verdict** : ⚠️ **le MLP numpy ne paie pas — … [5650 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 878 fiche(s) · 1311 JSON · 136 doc(s) · 95 porte(s) · 8 chapitre(s)
+  ❌ 1 anomalie(s) :
+     · compteurs : en-cours.md dit 1310 JSON, le disque en a 1311
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| fichiers \\/ JSON de résultats | \\*\\*878\\*\\* \\/ \\*\\*1310\\*\\* |/| fichiers \\/ JSON de résultats | **878** \\/ **1311** |/' docs/pilotage/en-cours.md && timeout 300 python3 tools/revue_documentation.py 2>&1 | tail … [636 caractères tronqués]`
