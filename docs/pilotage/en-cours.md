@@ -66,7 +66,7 @@
 |---|---|---|
 | portes | **95** (dont `porte-rsn` le 27/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **879** / **1312** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **880** / **1315** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **136** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |

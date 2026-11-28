@@ -1,0 +1,31 @@
+{
+ "schema": "drave.lexique-transfert",
+ "version": 1,
+ "date": "2026-11-28",
+ "dispositif": {
+  "paires_verne": 1000,
+  "test_domaine": 300,
+  "lexique": "sous-titres 30 k (artefact v0)",
+  "cible": "signature V14 anglaise de Verne"
+ },
+ "resultat": {
+  "sous_titres_sur_verne": {
+   "corr": 0.22,
+   "mrr": 0.01123
+  },
+  "constante_ybar": {
+   "corr": 0.0667,
+   "mrr": 0.00749
+  },
+  "verne_en_domaine": {
+   "corr": 0.157,
+   "mrr": 0.03063
+  },
+  "hasard": 0.001,
+  "couverture_sous_titres": 0.6826
+ },
+ "controles": {
+  "le_transfert_bat_la_constante": true,
+  "l_en_domaine_bat_le_transfert": false
+ }
+}

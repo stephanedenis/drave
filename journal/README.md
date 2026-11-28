@@ -193,7 +193,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `850eebf1` | Tu travailles dans le dépôt | 2026-10-08 09:18 | 0.1 h | 1 | 60 | 0 | 0 | [rapport](sessions/850eebf1-88b1-443e-b75e-6f89890b35ec/rapport.md) |
 | `8549abcb` | Tu travailles dans le dépôt | 2026-10-02 15:03 | 0.1 h | 1 | 28 | 0 | 0 | [rapport](sessions/8549abcb-5d9a-4594-915b-5628c80a2a08/rapport.md) |
 | `861d98b1` | Tu travailles dans le dépôt | 2026-10-19 14:15 | 0.3 h | 1 | 102 | 1 | 0 | [rapport](sessions/861d98b1-8179-4589-b485-f1a87704cab1/rapport.md) |
-| `868aa6c8` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 28.0 h | 22 | 542 | 20 | 40 | [rapport](sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) |
+| `868aa6c8` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 29.1 h | 23 | 559 | 20 | 41 | [rapport](sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) |
 | `8734fc13` | Tu es un relecteur ADVERSARIAL | 2026-10-02 18:10 | 0.2 h | 1 | 108 | 0 | 0 | [rapport](sessions/8734fc13-aeb8-4cdf-b005-c182f77be0dc/rapport.md) |
 | `8a0aa6e5` | Tu es un relecteur adverse. | 2026-10-01 11:15 | 0.2 h | 1 | 66 | 0 | 0 | [rapport](sessions/8a0aa6e5-1a5e-450f-a6ea-070eed249d63/rapport.md) |
 | `8b315bb2` | Tu es relecteur ADVERSE. Tu | 2026-10-02 09:51 | 0.1 h | 1 | 30 | 0 | 0 | [rapport](sessions/8b315bb2-abba-4033-b3d4-177d04b4f194/rapport.md) |

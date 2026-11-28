@@ -7,14 +7,14 @@
 | Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
-| Durée | 28.0 h |
-| Tours | 22 |
-| Messages | 600 |
-| Appels d'outils | 542 |
+| Durée | 29.1 h |
+| Tours | 23 |
+| Messages | 621 |
+| Appels d'outils | 559 |
 | Fichiers touchés | 20 |
-| Commandes | 491 |
+| Commandes | 507 |
 | Sous-agents | 0 |
-| Commits | 40 |
+| Commits | 41 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -27,6 +27,8 @@
 … [256 caractères tronqués]
 - **complete** — Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journ
 … [256 caractères tronqués]
+- **create** — Consolider le lexique V14 français (le gagnant de N6) et continuer en autonomie jusqu'au 28/11 16 h 00 HNE : (1) un artefact versionné (format compact, sha256, métadonnées, chargeur/vérificateur) ; (2) le jeu de données 30 k caché (paires + cibles anglaises) pour la reproduction ; (3) l'évaluation 5
+… [285 caractères tronqués]
 
 ## 1. Ce qui a été demandé
 
@@ -73,6 +75,8 @@
 **Tour 21** — N6.3b3 go
 
 **Tour 22** — Installe Torch et prends les chatiers les plus prometteurs
+
+**Tour 23** — consolide le lexique et continue en autonomie jusqu'à 16h
 
 ## 2. Déroulé, étape par étape
 
@@ -999,7 +1003,73 @@ Torch n'étant pas installé, le MLP est en **numpy** (384→64→14, ReLU, Adam
 
 **Synthèse produite :**
 
-⏵ N6.3b4 : la lecture par token n'ajoute pas (corr +0,078 < ridge +0,111 ; le nul à 0,0285 invalide le MRR) — fiche du négatif
+⏵ Torch installé et les deux chantiers les plus prometteurs tranchés : un positif (le MLP torch) et un négatif (le par-token)
+
+\## Torch installé
+
+`torch 2.15.0+cpu` dans un **venv** `work/venv-torch` (le Python système est verrouillé PEP 668), avec numpy 2.5.5 et scipy 1.18.1. Aucune roue CUDA (la règle 11 garde le GPU pour Drave) ; les scripts torch l'utilisent via `work/venv-torch/bin/python`.
+
+\## Chantier 1 — le MLP en torch (N6.3b3bis) : un positif qui corrige le négatif
+
+| lecture | MRR (5 folds) | corr. centrée |
+|---|---:|---:|
+| lexique | **0,0262** | **+0,162** |
+| **MLP torch** (arrêt précoce + dropout) | **0,0209 ± 0,0029** | **+0,088** |
+| ridge | 0,0183 | +0,105 |
+| MLP numpy (N6.3b3) | 0,0193 | **−0,006** |
+| nul torch | 0,0168 | — |
+
+**Le négatif de N6.3b3 était en partie un artefact** : le MLP numpy (300 époques fixes, sans dropout) avait une corrélation nulle ; le MLP torch (arrêt précoce, dropout) a une corrélation **positive** et **bat le ridge et le nul**. Le lexique reste devant (80 % de son MRR).
+
+\## Chantier 2 — la lecture par token (N6.3b4) : un négatif net
+
+1 000 paires, 11 315 mots, chefs torch par mot (somme, attention) :
+
+| lecture | MRR | corr. centrée |
+|---|---:|---:|
+| lexique | 0,0451 | **+0,147** |
+| ridge (moyenne des mots) | 0,0330 | **+0,111** |
+| **somme de mots** | 0,0384 | **+0,078** |
+| attention apprise | 0,0375 | +0,068 |
+| **nul** (cibles mélangées) | **0,0285** | — |
+
+**Deux leçons.** Le **MRR ment** : son nul à 0,0285 (5,7× le hasard) montre que la métrique récompense une prédiction lisse — la **corrélation** est le seul juge, et elle place les chefs par token **sous** le ridge. Et **l'attention n'aide pas** : apprendre quels mots comptent n'ajoute rien. Le plafond n'est pas la lecture, c'est **l'information** : le modèle de 34,3 M ne porte pas les atomes mieux que la co-occurrence des mots.
+
+\## Fichiers et vérifications
+
+- Fiches : [`rapport-chef-v14-mlp.md`](reports/rapport-chef-v14-mlp.md) (avec la correction torch) · [`rapport-chef-v14-mots.md`](reports/rapport-chef-v14-mots.md)
+- JSON : `chef-v14-mlp-torch.json`, `chef-v14-mots.json` ; données : `work/nuit-27-11/etats-mots.npz` (1 000 paires, 11 315 mots — réutilisable)
+- Revue **✅** (879 fiches / 1312 JSON / 95 portes), état **✅**, portes état/tableaux **3/3**.
+
+\## La suite, par ordre de valeur
+
+1. **N5 — un modèle plus grand** (50–100 M) : c'est le plafond identifié ; les chefs sont prêts à être réévalués dessus.
+2. **Le modèle au service des atomes n'es
+… [341 caractères tronqués]
+
+### Tour 23 — consolide le lexique et continue en autonomie jusqu'à 16h
+
+*17 appels d'outils.* Actions notables :
+
+- create_goal
+- bash — Write and launch the cached lexicon dataset
+- bash — Write the lexicon artifact tool and autotest
+- bash — Fix autotest and build the lexicon artifact
+- bash — Compact the artifact words and rebuild
+- bash — Add the global mean ybar to the artifact
+- bash — Inspect the Verne parallel corpus structure
+- bash — Write the folds and transfer scripts
+- bash — Wait for the cache completion
+- bash — Build artifact, launch folds and transfer
+- bash — Check the folds and transfer progress
+- bash — Read transfer result and wait for folds
+- bash — Measure the float16 quantization effect
+- bash — Debug the artifact vs reference predictions
+- … et 3 autres
+
+**Synthèse produite :**
+
+⏵ La quantification est sans perte (0,356 → 0,356) ; la fuite est identifiée. Fiche de consolidation et commit
 
 ## 3. Travail accompli
 
@@ -1070,7 +1140,7 @@ Torch n'étant pas installé, le MLP est en **numpy** (384→64→14, ReLU, Adam
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 451 autres
+- … et 467 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1188,4 +1258,5 @@ Torch n'étant pas installé, le MLP est en **numpy** (384→64→14, ReLU, Adam
 - N6.3b3 — LE CHEF NON LINÉAIRE NE PAIE PAS : MLP 0,0193 ± 0,0037 CONTRE RIDGE 0,0183 ± 0,0009 (+0,0011, 2/5 FOLDS) ET CORRÉLATION −0,006 ; LE NUL RECOUVRE L'OBSE
 - N6.3b3bis — LE MLP TORCH (ARRÊT PRÉCOCE + DROPOUT) FAIT 0,0209, CORR +0,088 : AU-DESSUS DU RIDGE (0,0183) ET DU NUL (0,0168) ; LE NÉGATIF NUMPY ÉTAIT EN PARTIE 
 - N6.3b4 — LA LECTURE PAR TOKEN N'AJOUTE PAS : SOMME 0,0384 (CORR +0,078), ATTENTION 0,0375 (+0,068), SOUS LE RIDGE (+0,111) ; LE NUL 0,0285 INVALIDE LE MRR" 2>&1
+- N6.3a — LE LEXIQUE CONSOLIDÉ : ARTEFACT 0,86 Mo (FLOAT16, SHA256, Ȳ, 4 REFUS), JEU 30 K CACHÉ, 5 FOLDS (CORR 0,342 ; RIDGE λ=1 MRR 0,0141 = 84× LE HASARD), TRAN
 

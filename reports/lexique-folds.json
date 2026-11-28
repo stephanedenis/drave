@@ -1,0 +1,67 @@
+{
+ "schema": "drave.lexique-folds",
+ "version": 1,
+ "date": "2026-11-28",
+ "dispositif": {
+  "paires": 30000,
+  "folds": 5,
+  "lambdas": [
+   0.1,
+   1.0,
+   10.0
+  ],
+  "graine": 0,
+  "cache": "work/lexique-v14"
+ },
+ "agregat": {
+  "centroide": {
+   "mrr_moyen": 0.0042,
+   "mrr_ecart": 0.00048,
+   "corr_moyenne": 0.3423,
+   "mrr_par_fold": [
+    0.00447,
+    0.00485,
+    0.00416,
+    0.00414,
+    0.00338
+   ]
+  },
+  "ridge_l0.1": {
+   "mrr_moyen": 0.01338,
+   "mrr_ecart": 0.00094,
+   "corr_moyenne": 0.2627,
+   "mrr_par_fold": [
+    0.01161,
+    0.01323,
+    0.01383,
+    0.0141,
+    0.01413
+   ]
+  },
+  "ridge_l1.0": {
+   "mrr_moyen": 0.01409,
+   "mrr_ecart": 0.00062,
+   "corr_moyenne": 0.3396,
+   "mrr_par_fold": [
+    0.01486,
+    0.01418,
+    0.01451,
+    0.01383,
+    0.01305
+   ]
+  },
+  "ridge_l10.0": {
+   "mrr_moyen": 0.00405,
+   "mrr_ecart": 0.0005,
+   "corr_moyenne": 0.3425,
+   "mrr_par_fold": [
+    0.0037,
+    0.00411,
+    0.00364,
+    0.005,
+    0.00378
+   ]
+  }
+ },
+ "meilleur": "ridge_l1.0"
+}

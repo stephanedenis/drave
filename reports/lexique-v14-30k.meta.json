@@ -1,0 +1,30 @@
+{
+ "format": "LEXVIE",
+ "version": 0,
+ "type": "lexique-v14",
+ "npz": "lexique-v14-30k.npz",
+ "sha256": "aaa505f70c333eceb41782d3cf6eae2f1a082b6a84d7ac720cd3e1cb79fc0dae",
+ "mots": 22999,
+ "atomes": 14,
+ "quant": "float16",
+ "provenance": "OpenSubtitles en-fr.tmx.gz → projections parallèles (N6.3a)",
+ "ybar": [
+  0.434549,
+  0.025151,
+  0.049861,
+  0.003572,
+  0.143049,
+  0.055143,
+  0.030144,
+  0.018588,
+  0.07613,
+  0.082609,
+  0.026937,
+  0.037624,
+  0.0002,
+  0.002544
+ ],
+ "evaluation": {
+  "note": "voir reports/rapport-lexique-consolide.md"
+ }
+}

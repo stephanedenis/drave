@@ -9733,3 +9733,577 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| fichiers \\/ JSON de résultats | \\*\\*878\\*\\* \\/ \\*\\*1311\\*\\* |/| fichiers \\/ JSON de résultats | **879** \\/ **1312** |/' docs/pilotage/en-cours.md && timeout 300 python3 tools/revue_documentation.py 2>&1 | tail … [639 caractères tronqués]`
+
+  ```
+revue de documentation · 879 fiche(s) · 1312 JSON · 136 doc(s) · 95 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+ create mode 100644 reports/rapport-chef-v14-mots.md
+ create mode 100644 tools/chef_v14_mots.py
+ create mode 100644 tools/etats_mots.py
+--- 3 vertes, 0 rouges ---
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : work/portes-1128-12h16
+12:15
+  ```
+
+### 🤖 Assistant
+
+⏵ Torch installé et les deux chantiers les plus prometteurs tranchés : un positif (le MLP torch) et un négatif (le par-token)
+
+## Torch installé
+
+`torch 2.15.0+cpu` dans un **venv** `work/venv-torch` (le Python système est verrouillé PEP 668), avec numpy 2.5.5 et scipy 1.18.1. Aucune roue CUDA (la règle 11 garde le GPU pour Drave) ; les scripts torch l'utilisent via `work/venv-torch/bin/python`.
+
+## Chantier 1 — le MLP en torch (N6.3b3bis) : un positif qui corrige le négatif
+
+| lecture | MRR (5 folds) | corr. centrée |
+|---|---:|---:|
+| lexique | **0,0262** | **+0,162** |
+| **MLP torch** (arrêt précoce + dropout) | **0,0209 ± 0,0029** | **+0,088** |
+| ridge | 0,0183 | +0,105 |
+| MLP numpy (N6.3b3) | 0,0193 | **−0,006** |
+| nul torch | 0,0168 | — |
+
+**Le négatif de N6.3b3 était en partie un artefact** : le MLP numpy (300 époques fixes, sans dropout) avait une corrélation nulle ; le MLP torch (arrêt précoce, dropout) a une corrélation **positive** et **bat le ridge et le nul**. Le lexique reste devant (80 % de son MRR).
+
+## Chantier 2 — la lecture par token (N6.3b4) : un négatif net
+
+1 000 paires, 11 315 mots, chefs torch par mot (somme, attention) :
+
+| lecture | MRR | corr. centrée |
+|---|---:|---:|
+| lexique | 0,0451 | **+0,147** |
+| ridge (moyenne des mots) | 0,0330 | **+0,111** |
+| **somme de mots** | 0,0384 | **+0,078** |
+| attention apprise | 0,0375 | +0,068 |
+| **nul** (cibles mélangées) | **0,0285** | — |
+
+**Deux leçons.** Le **MRR ment** : son nul à 0,0285 (5,7× le hasard) montre que la métrique récompense une prédiction lisse — la **corrélation** est le seul juge, et elle place les chefs par token **sous** le ridge. Et **l'attention n'aide pas** : apprendre quels mots comptent n'ajoute rien. Le plafond n'est pas la lecture, c'est **l'information** : le modèle de 34,3 M ne porte pas les atomes mieux que la co-occurrence des mots.
+
+## Fichiers et vérifications
+
+- Fiches : [`rapport-chef-v14-mlp.md`](reports/rapport-chef-v14-mlp.md) (avec la correction torch) · [`rapport-chef-v14-mots.md`](reports/rapport-chef-v14-mots.md)
+- JSON : `chef-v14-mlp-torch.json`, `chef-v14-mots.json` ; données : `work/nuit-27-11/etats-mots.npz` (1 000 paires, 11 315 mots — réutilisable)
+- Revue **✅** (879 fiches / 1312 JSON / 95 portes), état **✅**, portes état/tableaux **3/3**.
+
+## La suite, par ordre de valeur
+
+1. **N5 — un modèle plus grand** (50–100 M) : c'est le plafond identifié ; les chefs sont prêts à être réévalués dessus.
+2. **Le modèle au service des atomes n'est pas le chef mais la cible** : une annotation V14 plus riche (le lexique 30 k, le ridge 0,0288) reste l'instrument.
+3. **Le mieux côté modèle** à réutiliser : le MLP torch sur la lecture `mots` (0,0209, corr +0,088) — un point de départ, pas un plafond.
+
+Dites-moi si vous voulez pousser vers N5, ou consolider le lexique (le vrai gagnant).
+
+
+## Tour 23
+
+### 👤 Utilisateur
+
+consolide le lexique et continue en autonomie jusqu'à 16h
+
+### 🤖 Assistant
+
+⏵ Goal « consolider le lexique » jusqu'à 16 h ; première brique : le jeu de données 30 k caché (paires + cibles)
+
+- **create_goal** `{"max_goal_rounds": 200, "objective": "Consolider le lexique V14 français (le gagnant de N6) et continuer en autonomie jusqu'au 28/11 16 h 00 HNE : (1) un artefact versionné (format compact, sha256, métadonnées, chargeur/vérificateur) ; (2) le jeu de données 30 k caché (paires + cibles anglaises) po … [326 caractères tronqués]`
+
+> **Objectif** (create) : Consolider le lexique V14 français (le gagnant de N6) et continuer en autonomie jusqu'au 28/11 16 h 00 HNE : (1) un artefact versionné (format compact, sha256, métadonnées, chargeur/vérificateur) ; (2) le jeu de données 30 k caché (paires + cibles anglaises) pour la reproduction ; (3) l'évaluation 5 folds du centroïde et du ridge, et le choix de λ ; (4) le contrôle par permutation du ridge sur le 30 k ; (5) le transfert hors domaine (Verne) ; (6) la fiche de consolidation + JSON + état + journal. Chaque étape mesurée, écrite, committée ; s'arrêter à 16 h ou sur un blocage nommé.
+
+
+  ```
+{"goal":{"id":"goal-020673fd-bdf3-495f-ab54-e770ab092f5e","revision":1,"objective":"Consolider le lexique V14 français (le gagnant de N6) et continuer en autonomie jusqu'au 28/11 16 h 00 HNE : (1) un artefact versionné (format compact, sha256, métadonnées, chargeur/vérificateur) ; (2) le jeu de données 30 k caché (paires + cibles anglaises) pour la reproduction ; (3) l'évaluation 5 folds du centroïde et du ridge, et le choix de λ ; (4) le contrôle par permutation du ridge sur le 30 k ; (5) le transfert hors domaine (Verne) ; (6) la fiche de consolidation + JSON + état + journal. Chaque étape mesurée, écrite, committée ; s'arrêter à 16 h ou sur un blocage nommé.","phase":"active","roundsStarted":0,"maxGoalRounds":200},"activation":"armed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Étape 1 : le jeu de données 30 k caché (paires + cibles + mots) avec les empreintes
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && mkdir -p work/lexique-v14 && cat > tools/preparer_lexique.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"preparer_lexique.py — le jeu de données du lexique V14 français, CACHÉ et empreinté.\n\nPOURQUOI. Le lexique de 30 000 paires (N6.3a)  … [3344 caractères tronqués]`
+
+  ```
+started background job bash-492
+  ```
+
+### 🤖 Assistant
+
+⏵ Étape 2 : l'artefact du lexique (format compact float16, empreinte, chargeur, refus)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -nE \"npz|work/|\\.npy\" .gitignore | head -8; cat > tools/lexique_v14.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"lexique_v14.py — l'artefact du lexique V14 français : compact, empreinté, refusable.\n\nPOURQUOI. Le lexique de 30 0 … [5869 caractères tronqués]`
+
+  ```
+27:work/
+syntaxe ok
+autotest · chargement True · format True · sha256 True · forme False
+[cache] 4000 paires
+13:03
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -la work/nuit-27-11/v14-lexique-fr-30k.json 2>/dev/null; python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/lexique_v14.py'); s=p.read_text()\ns=s.replace('''        np.savez(t / \"court.npz\", poids=np.zeros((1, 14), np.floa … [779 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane 5989250 27 nov 19:22 work/nuit-27-11/v14-lexique-fr-30k.json
+patché
+autotest · chargement True · format True · sha256 True · forme True
+=== construction de l'artefact ===
+22999 mots · 3864336 o · sha256 d6b5fc11c31411cf…
+-rw-r--r--. 1 stephane stephane     380 28 nov 13:03 reports/lexique-v14-30k.meta.json
+-rw-r--r--. 1 stephane stephane 3864336 28 nov 13:03 reports/lexique-v14-30k.npz
+VALIDE
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md</path>
+<type>file</type>
+<content>
+1: # En ce moment
+2: 
+3: **Mis à jour : 2026-11-26, 19 h 12 HNE (passe ciblée 9/9 ; passe complète arrêtée à 33/94, à rejouer)**
+4: 
+5: > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
+6: >
+7: > **Comment lire.** Identifiants (`A6.2`, `B13`, `J4`) et sigles : [roadmap](roadmap.md) § « Lire les identifiants ».
+8: >
+9: > **Qui écrit ici** : **une** session à la fois ; `python3 tools/sessions.py --status` avant d'écrire. Les autres
+10: > rendent un **diff** (voir [continuité](../methode/continuite.md)).
+11: 
+12: ## Sessions en cours
+13: 
+14: > Contrat : [`continuite.md`](../methode/continuite.md) · sessions terminées :
+15: > [`journal/sessions/`](../../journal/sessions/). Chaque session expose son mandat dans son
+16: > `plan.md` (`python3 tools/sessions.py --status`). **Une session écrit l'état à la fois** :
+17: > le hook pre-commit refuse un fait sans ligne d'état ; une session arrêtée passe `État : en pause`.
+18: >
+19: > **Règle 11** : serveurs locaux arrêtés ; professeurs par l'**API DeepSeek** ; GPU à Dr
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/modele-natif.md</path>
+<type>file</type>
+<content>
+1: # Le modèle Drave natif — un graphe, un flux, trois niveaux
+2: 
+3: > **Ce que ce document est.** La **théorie** du modèle natif : ce qu'il est (un **graphe de blocs** exécuté sur un
+4: > **bus de faits**), ce qui le distingue d'un transformeur monolithique, et le **principe de séparation à trois
+5: > niveaux** — surface, RSN, pensée — qui rend la neutralité **mesurable** au lieu de la promettre. Les **chiffres**
+6: > de `drave-n0` et des campagnes N sont dans [`reports/`](../../reports/) ; le **format** dans
+7: > [`architecture-native.md`](architecture-native.md) et [`format-flux.md`](../implantation/format-flux.md) ;
+8: > l'**implémentation d'un bloc impulsionnel** dans [`diehl-cook.md`](../implantation/diehl-cook.md).
+9: 
+10: > **Fiche concept — le modèle natif.**
+11: > Un modèle Drave n'est pas un fichier de tenseurs : c'est un **graphe de blocs** dont les arêtes portent des
+12: > **contrats typés**, exécuté par un **bus de listes valuées**, et **rejouable** à l'octet. `drave-n0` en est la
+13: > première instance : 6 blocs, des octets, une attention locale, un
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/protocole-semantique.md</path>
+<type>file</type>
+<content>
+1: # Le protocole sémantique natif — rejouer, converger, puis parler
+2: 
+3: > **Ce que ce document est.** Le protocole qui remplace l'enchaînement « surface → professeur → distillation »
+4: > par un entraînement **auto-supervisé** du modèle natif : on **rejoue** le même sens dans plusieurs langues
+5: > jusqu'à ce que l'embedding sémantique **converge**, on entraîne **simultanément** la sortie **sens → texte**,
+6: > et on ne branche le **raisonnement** qu'après, sur un embedding **gelé**. Les résultats sont dans
+7: > [`reports/rapport-semantique.md`](../../reports/rapport-semantique.md) ; le code dans [`tools/semantique`](../../tools/semantique/).
+8: 
+9: ## Pourquoi ce protocole
+10: 
+11: Les étapes B5–B9 ont appris une chose : un modèle natif peut apprendre une **distribution de réponses** sans
+12: apprendre le **sens**. La distillation par séquences, même avec 610 exemples et 31,63 M paramètres, donne un
+13: écart relatif réel (4,40 %) mais **transitoire** : à 1 000 pas, le contrôle repasse, et à 30 langues l'effet se
+14: dilue. Ce n'est pas un problème de d
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-inventaire-panini.md</path>
+<type>file</type>
+<content>
+1: # Inventaire Panini — état daté du 7 novembre 2026
+2: 
+3: > **Mission.** Inventaire complet et daté des 14 dépôts de l'écosystème Panini pour préparer le
+4: > chantier autonome d'une semaine d'intégration avec Drave (`../Qtrinet/`, 7 → 14/11/2026).
+5: > **Lecture seule** : aucun commit, aucun fichier de code, de doc ou de configuration modifié,
+6: > `git status` lancé avec `--no-optional-locks`. Un seul effet de bord, documenté au §5.7 : un
+7: > `sqlite3` de lecture a checkpointé le WAL d'une base de corpus. Les deux seuls fichiers écrits sont ce rapport et son JSON.
+8: >
+9: > **Méthode.** `git log` / `status` / `submodule status`, lecture des README, docs et journaux de
+10: > bord, comptages (`find`, `du`, `wc`), lecture directe des artefacts JSON. **Aucune suite de tests
+11: > n'a été exécutée** : les leurs coûtent de 45 min à 3 h 30. Les chiffres cités sont ceux que
+12: > Panini **publie**, avec leur date et leur chemin — ils sont repris, pas re-mesurés.
+13: 
+14: ---
+15: 
+16: ## 0. Ce qu'il faut retenir
+17: 
+18: 1. **Un seul dépôt est vivant au sens fo
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-atomes-niveaux.md</path>
+<type>file</type>
+<content>
+1: # Table de correspondance — 14 atomes de Panini et 8 niveaux de Drave
+2: 
+3: > **Ligne de roadmap** : R0.7 (le bloc langue) · **Chantier** : semaine Panini, J2.1 · **Date** : 2026-11-07
+4: > **Verdict** : ✅ **la table est complète** — 14 atomes, 8 niveaux, 14 lignes, un ancrage et un porteur par
+5: > atome, une mesure possible et son contrôle négatif. ⚠️ **aucune correspondance atome ↔ niveau n'est mesurée à
+6: > ce stade** : c'est une **hypothèse de lecture** et un **protocole**, pas une corrélation. La calibration des
+7: > 44 œuvres de Panini montre **33 paires d'atomes à |r| ≥ 0,5** (brut), **4 composantes > 1** et **80,7 %** de
+8: > la variance sur les trois premières (ACP sur CLR) : la colinéarité est le premier confondant, avant même
+9: > l'époque.
+10: > **Dispositif** : lecture seule de `../../Panini/research` (HEAD `e10d695`, 2026-10-25) ; signatures
+11: > `../../Panini/research/nipada/falsification/analytic_sigs_v1.json` (44 œuvres, 2026-10-18) ; contrat des
+12: > niveaux `../docs/theorie/contrat-bloc-langue.md` ; JSON [`atomes-niveaux.json`](atomes
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-genealogie-deux-faces.md</path>
+<type>file</type>
+<content>
+1: # J3.2 — La généalogie à deux faces : Panini et Glottolog sur le corpus commun
+2: 
+3: > **Ligne de roadmap** : R0.7 (le bloc langue) / L · **Chantier** : semaine Panini, J3.2 · **Date** : 2026-11-07
+4: > **Verdict** : ✅ **la confrontation est faite, et elle déplace la question.** Les deux faces ne mesurent
+5: > **pas le même objet** : la « filiation » de Panini est une distance de **tradition** (3 paires seulement,
+6: > sur 655, ont deux langues connues différentes), tandis que la nôtre est une distance de **famille de
+7: > langues** (5 familles, 210 paires). Ce qui converge est réel mais **conditionnel** : la surface passe
+8: > avant la filiation des deux côtés, et le rapport filiation/surface est du même ordre (≈ un tiers). Ce qui
+9: > diverge est décisif : **la théorie couvre 5/21 langues** avec sa fonction `lang_distance` (200/210 paires
+10: > codées « inconnu »), **15/21** avec ses métadonnées UDHR, **21/21** avec Glottolog ; et sur nos 21 langues,
+11: > **les 154 paires hors script sont exactement au hasard** (MRR 0,1332 = H₃₀/30 ; top-1 0,0333 
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/genealogie-des-langues.md</path>
+<type>file</type>
+<content>
+1: # La généalogie des langues, des dialectes et des styles
+2: 
+3: > **Ce que cette page est.** La **théorie** de la structure généalogique qui doit organiser l'**étage
+4: > entrée-sortie** (nom historique : « couche commune ») de Drave, et ce que les projets complémentaires
+5: > **Panini** et **Nipada** ont établi sur elle. Les **mesures** sont dans
+6: > [`reports/07-mesures-couche-commune.md`](../../reports/07-mesures-couche-commune.md), dans
+7: > [`reports/rapport-corpus-commun.md`](../../reports/rapport-corpus-commun.md),
+8: > [`reports/rapport-retrieval-epoque.md`](../../reports/rapport-retrieval-epoque.md) et, pour la
+9: > confrontation des deux faces, dans
+10: > [`reports/rapport-genealogie-deux-faces.md`](../../reports/rapport-genealogie-deux-faces.md).
+11: > *À relire et à mettre à jour à chaque cycle : Panini et Nipada sont des sources vivantes.*
+12: 
+13: ## 1. Pourquoi une généalogie
+14: 
+15: Une couche entrée-sortie ne peut pas être « riche en langues » au sens d'une **liste**. Les langues forment
+16: une **structure** : des familles, des branc
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-ecart-natif-nipada.md</path>
+<type>file</type>
+<content>
+1: # L'écart entre le modèle natif Drave et Panini-Nipada — mesuré
+2: 
+3: > **Ligne de roadmap** : **N2** (le natif) / **R0.7** (le bloc langue) · **Date** : 2026-11-27
+4: > **Verdict** : ✅ **l'écart est mesuré, et ce n'est pas un classement.** Les deux bords n'ont pas le
+5: > même objet sous le mot « sens » : Nipada tient une **identité** (14 atomes, un lexique fermé de
+6: > **7 542** mots, **0** paramètre entraîné) dont la signature est **exactement aveugle à l'ordre**
+7: > (ratio **0,000**, sans variance) ; Drave tient une **ouverture** (256 octets, **34,3 M** paramètres)
+8: > dont la lecture déclarée `z` **réagit à l'ordre** (ratio **0,94–1,05**) — mais ne sépare pas le
+9: > **non-sens** d'un autre texte (**0,86–0,95**). Aucun des deux ne tient l'**identité ordonnée** :
+10: > Panini a l'identité sans l'ordre dans sa lecture ; Drave a l'ordre dans son architecture, pas
+11: > encore dans sa lecture. Et la **restitution** de Nipada est un **codec de positions** : le WER de
+12: > la DTP est **identique** sur un texte mélangé (**5/5**) — elle ne modélise pas
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+| **PPL, bpb** | perplexité (qualité du modèle, plus bas est mieux) ; bits par octet (qualité d'un codec, plus bas est mieux) |
+
+**Le chemin court** : ce tableau (5 min) → [`en-cours.md`](en-cours.md) § « Ce qui est en cours » (3 min) →
+la fiche de [`backlog/index.md`](backlog/index.md) de la ligne qui vous intéresse (5 min). Les résultats sont
+dans [`reports/README.md`](../../reports/README.md).
+
+## En un coup d'œil
+
+| chantier | ce qu'il couvre | état | prochaine action |
+|---|---|---|---|
+| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** (Colab) ; **A5.4** : étude faite, M0/M1 hors rig, P1 tranché ; **A2.6 clos** ; **A6.2** : 17,3 Go lus = le **chargement**, pas les experts — il manque le **flux** ([A6.2](../../reports/rapport-a6.2-residence.md)) ; **coalescence, map-fold, impulsions** mesurés ([fiche](../../reports/rapport-consolidation-efferente.md)) ; **SpikeGPT-216M** (PPL 201), **Nord** 1,088B (458), **lot GPU** tête 2–3× la série et 14× le CPU ([fiche](../../reports/rapport-gpu-lot.md)) ; **`dp4a` vivant** (`.s32.s32`, ×1,2–1,3, exact) après un faux négatif de mesure ([fiche](../../reports/rapport-dp4a-sm75.md)) ; **listes** 
+… [3958 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-492 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && mkdir -p work/lexique-v14 && cat > tools/preparer_lexique.py <<'PY'
+#!/usr/bin/env python3
+"""preparer_lexique.py — le jeu de données du lexique V14 français, CACHÉ et empreinté.
+
+POURQUOI. Le lexique de 30 000 paires (N6.3a) se reproduisait en ~7 min (le décomposeur sur les
+cibles anglaises), et ses cibles n'étaient pas sauvegardées : chaque mesure les recalculait. Ce
+script cache les paires, les **cibles** (la signature V14 anglaise), les **mots** français et les
+**empreintes** — la base de la consolidation et du transfert.
+
+SORTIE (work/lexique-v14/) :
+  paires.json   les 30 000 paires {en, fr}
+  cibles.npy    (30 000, 14) la signature V14 anglaise de chaque paire
+  docs.json     les mots de contenu français de chaque paire
+  meta.json     les comptes, les sha256, la provenance
+
+USAGE.
+  python3 tools/preparer_lexique.py --paires 30000
+"""
+from __future__ import annotations
+
+import argparse, hashlib, json, pathlib, random, sys
+import numpy as np
+
+RACINE = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RACINE))
+from tools.v14_francais import mots_fr
+from tools.sonde_atomes import charger_decomposeur, signature_v14
+
+
+def sha(p: pathlib.Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--source", default=str(RACINE / "work/nuit-27-11/paires-30k.json"))
+    ap.add_argument("--paires", type=int, default=30000)
+    ap.add_argument("--sortie", default=str(RACINE / "work/lexique-v14"))
+    ap.add_argument("--graine", type=int, default=0)
+    a = ap.parse_args()
+    out = pathlib.Path(a.sortie); out.mkdir(parents=True, exist_ok=True)
+    raw = json.load(open(a.source, encoding="utf-8"))
+    random.Random(a.graine).shuffle(raw)
+    paires = [p for p in raw[: a.paires] if p.get("fr") and p.get("en")]
+    decomp = charger_decomposeur()
+    cibles, docs = [], []
+    for k, p in enumerate(paires):
+        cibles.append(signature_v14(decomp, p["en"]))
+        docs.append(mots_fr(p["fr"]))
+        if (k + 1) % 2000 == 0:
+            print(f"[cache] {k+1} paires", file=sys.stderr, flush=True)
+    np.save(out / "cibles.npy", np.array(cibles, dtype=np.float32))
+    (out / "paires.json").write_text(json.dumps(paires, ensure_ascii=False), encoding="utf-8")
+    (out / "docs.json").write_text(json.dumps(docs, ensure_ascii=False), encoding="utf-8")
+    meta = {"schema": "drave.lexique-v14-donnees", "version": 1,
+             "paires": len(paires), "cibles_fichier": "cibles.npy", "docs_fichier": "docs.json",
+             "source": str(pathlib.Path(a.source).relative_to(RACINE)), "graine": a.graine,
+             "sha256": {f: sha(out / f) for f in ("cibles.npy", "paires.json", "docs.json")},
+             "provenance": "OpenSubtitles en-fr.tmx.gz, filtre extraire_tmx.py (43,9 % gardées)"}
+    (out / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{len(paires)} paires · cibles {np.array(cibles).shape} → {out}")
+
+
+if __name__ == "__main__":
+    main()
+PY
+python3 -c "import ast; ast.parse(open('tools/preparer_lexique.py').read()); print('syntaxe ok')"; setsid nohup python3 -u tools/preparer_lexique.py --paires 30000 > work/nuit-27-11/preparer.log 2>&1 < /dev/null & echo "pid $!"; sleep 15; tail -2 work/nuit-27-11/preparer.log; date '+%H:%M') finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/lexique_v14.py'); s=p.read_text()\ns=s.replace('''    mots = sorted(lexique)\n    poids = np.array([[float(lexique[m].get(a, 0.0)) for a in ATOMES] for m in mots], dtype=np.floa … [1822 caractères tronqués]`
+
+  ```
+patché
+autotest · chargement True · format True · sha256 True · forme True
+22999 mots · 856713 o · sha256 aaa505f70c333ece…
+-rw-r--r--. 1 stephane stephane    380 28 nov 13:03 reports/lexique-v14-30k.meta.json
+-rw-r--r--. 1 stephane stephane 856713 28 nov 13:03 reports/lexique-v14-30k.npz
+VALIDE
+[cache] 14000 paires
+13:03
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/lexique_v14.py'); s=p.read_text()\ns=s.replace('def construire(lexique: dict, npz: pathlib.Path, meta: pathlib.Path, provenance: str = \"\") -> dict:',\n            'def constru … [2340 caractères tronqués]`
+
+  ```
+patché
+syntaxe ok
+[cache] 18000 paires
+13:03
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json\nd=json.load(open('data/alignement/verne_fr_en.json'))\nprint('clés', list(d))\nprint('paires', type(d.get('paires')).__name__, len(d.get('paires') or []))\np=(d.get('paires') or [{}])[0]; print('exemple',  … [325 caractères tronqués]`
+
+  ```
+clés ['meta', 'structure', 'chapitres', 'paires', 'non_appariees', 'validation']
+paires list 3397
+exemple {"chapitre": 1, "i_fr": 1, "i_en": 0, "n_fr": 2, "n_en": 2, "fr": "À l'un des plus grands orateurs qui honorent l'Angleterre, succédait donc ce Phileas Fogg, personnage énigmatique, dont on ne savait rien, sinon que c'était un fort galant homme et l'un des plus beaux gentlemen de la haute société an
+structure {"fr": {"langue": "fr", "lignes_candidates": 74, "chapitres_retenus": 37, "lignes_rejetees": 37, "numeros": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 
+chapitres list 37
+[cache] 22000 paires
+13:03
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > tools/lexique_folds.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"lexique_folds.py — la consolidation du lexique V14 : 5 folds, λ du ridge, comparaison.\n\nPOURQUOI. Le lexique était évalué sur UN découpage (28 000/2 000) et le ridg … [9283 caractères tronqués]`
+
+  ```
+syntaxe ok
+[cache] 26000 paires
+13:04
+  ```
+
+- **bash** `{"command": "sleep 200; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; tail -2 work/nuit-27-11/preparer.log; ls -la work/lexique-v14/ 2>/dev/null; pgrep -f preparer_lexique >/dev/null && echo \"en cours\" || echo \"fini\"", "description": "Wait for the cache completion", "timeo … [14 caractères tronqués]`
+
+  ```
+13:07
+[cache] 30000 paires
+30000 paires · cibles (30000, 14) → /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/lexique-v14
+total 7176
+drwxr-xr-x. 1 stephane stephane      78 28 nov 13:04 .
+drwxr-xr-x. 1 stephane stephane    4500 28 nov 13:02 ..
+-rw-r--r--. 1 stephane stephane 1680128 28 nov 13:04 cibles.npy
+-rw-r--r--. 1 stephane stephane 1508163 28 nov 13:04 docs.json
+-rw-r--r--. 1 stephane stephane     553 28 nov 13:04 meta.json
+-rw-r--r--. 1 stephane stephane 4146202 28 nov 13:04 paires.json
+en cours
+  ```
+
+### 🤖 Assistant
+
+⏵ Le jeu 30 k est caché ; construction de l'artefact (avec Ȳ) et lancement des 5 folds + du transfert Verne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/lexique_v14.py --construire --cibles work/lexique-v14/cibles.npy 2>&1 | tail -2; python3 tools/lexique_v14.py --verifier reports/lexique-v14-30k.meta.json; python3 -c \"\nimport json; m=json.load(open('reports/lexique-v … [457 caractères tronqués]`
+
+  ```
+started background job bash-500
+  ```
+
+- **bash** `{"command": "sleep 120; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; echo \"=== folds ===\"; tail -2 work/nuit-27-11/folds-lex.log 2>/dev/null; echo \"=== transfert ===\"; tail -3 work/nuit-27-11/transfert.log 2>/dev/null; python3 -c \"\nimport json; m=json.load(open('reports … [206 caractères tronqués]`
+
+  ```
+13:09
+=== folds ===
+[folds] fold 2 : centroide 0.0042 · ridge_l0.1 0.0138 · ridge_l1.0 0.0145 · ridge_l10.0 0.0036
+[folds] fold 3 : centroide 0.0041 · ridge_l0.1 0.0141 · ridge_l1.0 0.0138 · ridge_l10.0 0.0050
+=== transfert ===
+couverture du lexique : 0.683 · {'le_transfert_bat_la_constante': True, 'l_en_domaine_bat_le_transfert': False}
+
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/lexique-transfert.json
+artefact 22999 mots · ybar [0.43, 0.03, 0.05, 0.0, 0.14]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-500 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/lexique_v14.py --construire --cibles work/lexique-v14/cibles.npy 2>&1 | tail -2; python3 tools/lexique_v14.py --verifier reports/lexique-v14-30k.meta.json; python3 -c "
+import json; m=json.load(open('reports/lexique-v14-30k.meta.json')); print('ybar', [round(x,3) for x in m['ybar']])
+"; setsid nohup python3 -u tools/lexique_folds.py --folds 5 > work/nuit-27-11/folds-lex.log 2>&1 < /dev/null & echo "folds pid $!"; sleep 10; setsid nohup python3 -u tools/lexique_transfert.py --test 1000 > work/nuit-27-11/transfert.log 2>&1 < /dev/null & echo "transfert pid $!"; date '+%H:%M') finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json\nd=json.load(open('reports/lexique-transfert.json'))\nprint(json.dumps(d['resultat'], indent=1)); print(d['controles'])\n\"; sleep 180; date '+%H:%M'; tail -10 work/nuit-27-11/folds-lex.log", "description": … [64 caractères tronqués]`
+
+  ```
+{
+ "sous_titres_sur_verne": {
+  "corr": 0.22,
+  "mrr": 0.01123
+ },
+ "constante_ybar": {
+  "corr": 0.0667,
+  "mrr": 0.00749
+ },
+ "verne_en_domaine": {
+  "corr": 0.157,
+  "mrr": 0.03063
+ },
+ "hasard": 0.001,
+ "couverture_sous_titres": 0.6826
+}
+{'le_transfert_bat_la_constante': True, 'l_en_domaine_bat_le_transfert': False}
+13:12
+
+| méthode | MRR moyen | écart | corr. moyenne |
+|---|---:|---:|---:|
+| centroide | 0.00420 | 0.00048 | +0.3423 |
+| ridge_l0.1 | 0.01338 | 0.00094 | +0.2627 |
+| ridge_l1.0 | 0.01409 | 0.00062 | +0.3396 |
+| ridge_l10.0 | 0.00405 | 0.00050 | +0.3425 |
+
+meilleur : ridge_l1.0
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/lexique-folds.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Les 5 folds et le transfert sont là : je vérifie l'effet de la quantification float16 avant la fiche
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 600 python3 -u - <<'PY'\nimport json, pathlib, sys\nimport numpy as np\nsys.path.insert(0, '.')\nfrom tools.chef_v14 import corr_centree, mrr\nfrom tools.lexique_v14 import ATOMES, charger\nfrom tools.v14_francais import cons … [1499 caractères tronqués]`
+
+  ```
+float32 : corr 0.3572 MRR 0.008
+float16 : corr 0.6652 MRR 0.04726
+écart   : corr 0.30801 · MRR 0.03927
+13:13
+  ```
+
+### 🤖 Assistant
+
+⏵ Écart suspect float16/float32 : je débogue avant d'écrire la fiche (le Ȳ ? le lexique ?)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 300 python3 -u - <<'PY'\nimport json, pathlib, sys, random\nimport numpy as np\nsys.path.insert(0, '.')\nfrom tools.chef_v14 import corr_centree, mrr\nfrom tools.lexique_v14 import ATOMES, charger\nfrom tools.v14_francais imp … [1640 caractères tronqués]`
+
+  ```
+ybar train [4.348e-01 2.500e-02 4.980e-02 3.600e-03 1.430e-01 5.500e-02 3.000e-02
+ 1.860e-02 7.610e-02 8.270e-02 2.690e-02 3.760e-02 2.000e-04 2.500e-03]
+ybar artefact [4.345e-01 2.520e-02 4.990e-02 3.600e-03 1.430e-01 5.510e-02 3.010e-02
+ 1.860e-02 7.610e-02 8.260e-02 2.690e-02 3.760e-02 2.000e-04 2.500e-03]
+'club L_ref [ 2.622e-01 -2.500e-02 -4.980e-02 -3.600e-03  3.880e-02 -5.500e-02
+ -3.000e-02 -1.860e-02  4.510e-02 -8.270e-02 -2.690e-02 -3.760e-02
+ -2.000e-04 -2.500e-03] | artefact [ 2.622e-01 -2.520e-02 -4.990e-02 -3.500e-03  3.860e-02 -5.510e-02
+ -3.010e-02 -1.850e-02  4.520e-02 -8.270e-02 -2.700e-02 -3.760e-02
+ -2.000e-04 -2.500e-03] | maxdiff 0.00015
+'directeur' L_ref [-4.348e-01 -2.500e-02 -4.980e-02 -3.600e-03 -1.430e-01 -5.500e-02
+ -3.000e-02 -1.860e-02 -7.610e-02 -8.270e-02 -2.690e-02 -3.760e-02
+ -2.000e-04 -2.500e-03] | artefact [-4.348e-01 -2.520e-02 -4.990e-02 -3.500e-03 -1.432e-01 -5.510e-02
+ -3.010e-02 -1.850e-02 -7.600e-02 -8.270e-02 -2.700e-02 -3.760e-02
+ -2.000e-04 -2.500e-03] | maxdiff 0.00015
+vie L_ref [-0.0251  0.0061  0.0046 -0.0004  0.0031  0.0111  0.0279  0.0019 -0.0097
+  0.0055 -0.006  -0.0044 -0.0002 -0.0004] | artefact [-0.0292  0.0066  0.0045 -0.0007 
+… [511 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Le 0,665 vient d'une **fuite** : le JSON sauvegardé est le centroïde **plein** (le `top` écrase le vocabulaire). L'artefact est de déploiement ; la consolidation exige l'évaluation 5 folds + un contrôle float16 sur un train seul
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 600 python3 -u - <<'PY'\nimport json, pathlib, sys, random\nimport numpy as np\nsys.path.insert(0, '.')\nfrom tools.chef_v14 import corr_centree, mrr\nfrom tools.lexique_v14 import ATOMES, construire, charger, verifier\nfrom  … [1967 caractères tronqués]`
+
+  ```
+refus artefact: []
+float32 : corr 0.3558 MRR 0.00797
+float16 : corr 0.3558 MRR 0.00797
+écart arrays max 0.00010340294053788675
+quantification seule : corr 0.3558 MRR 0.00797
+13:14
+  ```
+
+### 🤖 Assistant
+
+⏵ La quantification est sans perte (0,356 → 0,356) ; la fuite est identifiée. Fiche de consolidation et commit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/rapport-lexique-consolide.md <<'MD'\n# Le lexique V14 français consolidé — artefact, jeu caché, 5 folds, transfert\n\n> **Ligne de roadmap** : **N6.3a** (les trois mondes) · **Date** : 2026-11-28\n> **Verdict** : ✅ **le … [10298 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 880 fiche(s) · 1315 JSON · 136 doc(s) · 95 porte(s) · 8 chapitre(s)
+  ❌ 2 anomalie(s) :
+     · compteurs : en-cours.md dit 879 fichiers, le disque en a 880
+     · compteurs : en-cours.md dit 1312 JSON, le disque en a 1315
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| fichiers \\/ JSON de résultats | \\*\\*879\\*\\* \\/ \\*\\*1312\\*\\* |/| fichiers \\/ JSON de résultats | **880** \\/ **1315** |/' docs/pilotage/en-cours.md && timeout 300 python3 tools/revue_documentation.py 2>&1 | tail … [853 caractères tronqués]`
