@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**12 commits** · **1 session(s)** · **5 thème(s)**
+**13 commits** · **1 session(s)** · **5 thème(s)**
 
 ## Thèmes du jour
 
@@ -14,14 +14,14 @@
 | docs | 2 | [docs.md](docs.md) |
 | memoire | 1 | [memoire.md](memoire.md) |
 | modele | 2 | [modele.md](modele.md) |
-| moteur | 4 | [moteur.md](moteur.md) |
+| moteur | 5 | [moteur.md](moteur.md) |
 | portes | 3 | [portes.md](portes.md) |
 
 ## Sessions DSH
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `868aa6c8-7570-437a-a51a-c50d37c2e49c` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 25.1 h | [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md) |
+| `868aa6c8-7570-437a-a51a-c50d37c2e49c` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 27.0 h | [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -39,6 +39,7 @@
 | 09:02 | `996080232` | N6.6d — LES 5 REFUS DE CORPS DE LA PORTE RUST SONT OPÉRATIONNELS (RSN_ATOME, ORDRE, NIVEAUX, HASH, PRODUIT ; CODE 3) ; 7/7 TESTS ; RESTENT LE PARSEUR JSON ET LES REFUS DE DOCUMENT |
 | 09:08 | `60794f0ba` | N6.6d — LE CODEC RUST EST À PARITÉ 12/12 AVEC LE CODEC PYTHON : PARSEUR JSON PUR STD, 11 CODES, HASH ET PRODUIT IDENTIQUES ; RESTENT L'INTÉGRATION AU MOTEUR ET LA PORTE |
 | 09:11 | `c1e1f15b0` | N6.6d — LA PORTE porte-rsn COUVRE LES DEUX CODECS (5/5) : LE MOTEUR PYTHON ET LE CODEC RUST REFUSENT LE MÊME DOCUMENT (CODE 3) |
+| 09:16 | `b426e3763` | N6.6d — LA PARITÉ RUST EST CLOSE : L'OPTION --rsn DU MOTEUR VALIDE AVANT TOUT CHARGEMENT (CODE 3) ; PORTE 6/6, CODEC 12/12 |
 
 ## Le récit de la journée (écrit à la main)
 
@@ -116,4 +117,10 @@ tout chargement : `REFUS RSN : RSN_HASH` (code 3) sur un document corrompu, `RSN
 sur un valide, le drapeau retiré pour que le parseur d'options ne le signale pas. `porte-rsn` passe à
 **6 cas** (le codec et le moteur Rust). La parité Rust de la porte RSN est **close** : 3 briques
 bit-exactes, 11 codes, 12/12 cas, 6/6 à la porte.
+
+**N6.3b3 — le chef non linéaire est négatif (11 h 08).** Le MLP numpy (384→64→14) sur la lecture
+`mots` fait MRR **0,0193 ± 0,0037** contre **0,0183 ± 0,0009** au ridge (+0,0011 ± 0,0033, 2/5
+folds) — un match nul — et sa **corrélation centrée est −0,006** : il n'apprend pas le profil des
+atomes. Son nul (cibles mélangées) recouvre l'observé. La leçon : ce n'est pas la non-linéarité qui
+manque, c'est le signal ; la suite est une autre lecture, pas un plus gros MLP.
 <!-- /notes -->

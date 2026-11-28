@@ -7,14 +7,14 @@
 | Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
-| Durée | 25.1 h |
-| Tours | 20 |
-| Messages | 551 |
-| Appels d'outils | 504 |
+| Durée | 27.0 h |
+| Tours | 21 |
+| Messages | 572 |
+| Appels d'outils | 519 |
 | Fichiers touchés | 20 |
-| Commandes | 455 |
+| Commandes | 468 |
 | Sous-agents | 0 |
-| Commits | 37 |
+| Commits | 38 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -24,6 +24,8 @@
 - **complete** — Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à chaque étape, un résultat mesuré, écrit, committé (fiche + JSON + état + journal), ou un blocage nommé. Cible prioritaire : N6.3a (une cible V14 française), puis N6.3b (le chef v14), N6.4 (le bloc preuve 
 … [290 caractères tronqués]
 - **create** — Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journ
+… [256 caractères tronqués]
+- **complete** — Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journ
 … [256 caractères tronqués]
 
 ## 1. Ce qui a été demandé
@@ -67,6 +69,8 @@
 **Tour 19** — <goal_round> Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journal ; (2) fermer les limites nommées : le filtre IDF/noms du lexique françai … [725 caractères tronqués]
 
 **Tour 20** — <goal_round> Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journal ; (2) fermer les limites nommées : le filtre IDF/noms du lexique françai … [725 caractères tronqués]
+
+**Tour 21** — N6.3b3 go
 
 ## 2. Déroulé, étape par étape
 
@@ -881,16 +885,68 @@ Le parseur JSON **pur std**, les six clés, le format, la version, la fuite d'an
 
 ### Tour 20 — <goal_round> Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un  … [1005 caractères tronqués]
 
-*4 appels d'outils.* Actions notables :
+*7 appels d'outils.* Actions notables :
 
 - bash — Add --rsn to the Rust engine, build and test
 - bash — Remove the flag after validation and rebuild
 - bash — Add the Rust engine case to the gate and run it
 - bash — Clean core, update fiches, commit the closed parity
+- bash — Final gates, RSN gate and evidence check
+- get_goal
+- update_goal
 
 **Synthèse produite :**
 
-⏵ L'option `--rsn` est branchée sur le moteur Rust (validation avant chargement) — porte 6/6 et clôture
+⏵ Clôture : l'objectif N6 est atteint — composition exécutée, limites fermées, parité Rust close
+
+Le goal est atteint et marqué complet. Voici ce qui a été livré, mesuré et vérifié depuis votre « continue ».
+
+\## (1) La composition des trois mondes — exécutée
+
+`tools/compose_sens.py` fait traverser un texte par le pipeline **M → F → N** : le corps exact (comptes, ordre, niveaux) → le **produit de premiers** et le **hash** ; les **degrés** V14, l'**inconnu**, le statut **Ł3** (τ mesuré = 0,01) ; puis la **porte** qui valide le document. Sur 3 articles de la DUDH : tous **valides et cohérents**, le mélange donne le **même produit** et un **hash différent**, la corruption est refusée (`RSN_HASH`), le non-sens est `inconnu` — **8/8 contrôles**. Sur l'article 3 (couverture 0,5), **5 atomes restent `inconnu`** : l'absence n'est pas certifiée.
+
+→ [fiche](reports/rapport-composition-sens.md) · [JSON](reports/composition-sens.json) · commit `N6.6e`.
+
+\## (2) Les trois limites nommées — fermées
+
+| limite | résultat |
+|---|---|
+| **le filtre de noms** du lexique | **négatif** : 0,0243 contre 0,0262 (4 folds sur 4) — les noms portent du **signal de paire** ; ils ne sont que 6/84 des top-6. La limite est close par un négatif. |
+| **le contrôle du ridge** | **significatif** : MRR **0,0256** contre un nul de **0,0158 ± 0,0021** (hasard 0,0164), **p = 0,032** ; le nul est plat, l'appariement porte le signal. |
+| **la parité Rust de la porte RSN** | **close** : `drave-core` (std-seul) porte un **SHA-256** (4/4 NIST), le **JSON canonique**, le **grand entier** (11 et 32 chiffres) — tous bit-exacts ; le **codec** reproduit les **12/12** cas du codec Python (11 codes, code 3) ; `porte-rsn` passe à **6 cas** (le codec et le moteur Rust) ; l'option **`--rsn`** du moteur valide le document **avant tout chargement**. |
+
+→ [filtre](reports/rapport-v14-filtre.md) · [ridge](reports/rapport-ridge-permutation.md) · [parité](reports/rapport-parite-rust.md) · [porte](reports/rapport-porte-rsn.md).
+
+\## Vérifications
+
+- **Revue de documentation ✅** (877 fiches / 1309 JSON / 136 docs / 95 portes), **état ✅** (1 682 mots, puces et questions dans les bornes), **portes état/tableaux 3/3**, **`porte-rsn` 6/6 (code 0)**.
+- Chaque étape a sa **fiche + JSON + ligne d'état + récit au journal**, et son commit (la série `N6.6d` va de la brique SHA-256 à la parité close ; `N6.6e`, `N6.3e2`, `N6.3e3` pour le reste).
+
+\## Ce que vous devriez relire
+
+- La [fiche de la composition](reports/rapport-compositi
+… [985 caractères tronqués]
+
+### Tour 21 — N6.3b3 go
+
+*12 appels d'outils.* Actions notables :
+
+- bash — Check torch availability and cached states
+- bash — Write and launch the numpy MLP head
+- bash — Wait and check the MLP progress
+- bash — Fix name collision and rerun the MLP
+- bash — Wait and check the MLP run
+- bash — Check the patch state and running process
+- bash — Apply the patch and launch the MLP
+- bash — Check the MLP run progress
+- bash — Wait for the MLP result
+- bash — Read the full MLP aggregate
+- bash — Write the MLP negative fiche and update docs
+- bash — Update counts, commit the MLP negative, verify gates
+
+**Synthèse produite :**
+
+⏵ Le MLP ne bat pas le ridge et sa corrélation est nulle — fiche du négatif N6.3b3
 
 ## 3. Travail accompli
 
@@ -961,7 +1017,7 @@ Le parseur JSON **pur std**, les six clés, le format, la version, la fuite d'an
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 415 autres
+- … et 428 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1076,4 +1132,5 @@ Le parseur JSON **pur std**, les six clés, le format, la version, la fuite d'an
 - N6.6d — LE CODEC RUST EST À PARITÉ 12/12 AVEC LE CODEC PYTHON : PARSEUR JSON PUR STD, 11 CODES, HASH ET PRODUIT IDENTIQUES ; RESTENT L'INTÉGRATION AU MOTEUR ET 
 - N6.6d — LA PORTE porte-rsn COUVRE LES DEUX CODECS (5/5) : LE MOTEUR PYTHON ET LE CODEC RUST REFUSENT LE MÊME DOCUMENT (CODE 3)" 2>&1 | tail -2; date '+%H:%M'
 - N6.6d — LA PARITÉ RUST EST CLOSE : L'OPTION --rsn DU MOTEUR VALIDE AVANT TOUT CHARGEMENT (CODE 3) ; PORTE 6/6, CODEC 12/12" 2>&1 | tail -2; date '+%H:%M'
+- N6.3b3 — LE CHEF NON LINÉAIRE NE PAIE PAS : MLP 0,0193 ± 0,0037 CONTRE RIDGE 0,0183 ± 0,0009 (+0,0011, 2/5 FOLDS) ET CORRÉLATION −0,006 ; LE NUL RECOUVRE L'OBSE
 

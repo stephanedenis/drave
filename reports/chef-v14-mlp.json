@@ -1,0 +1,76 @@
+{
+ "schema": "drave.chef-v14-mlp",
+ "version": 1,
+ "date": "2026-11-28",
+ "dispositif": {
+  "paires": 2000,
+  "folds": 5,
+  "features": "Z_mots (384)",
+  "mlp": "384→64→14, ReLU, Adam, 300 époques, wd 1e-4",
+  "cible": "signature V14 anglaise",
+  "graine": 0
+ },
+ "agregat": {
+  "lexique": {
+   "mrr_moyen": 0.0262,
+   "mrr_ecart": 0.0027,
+   "mrr_par_fold": [
+    0.0219,
+    0.0275,
+    0.0301,
+    0.0262,
+    0.0251
+   ],
+   "corr_moyenne": 0.1617
+  },
+  "ridge": {
+   "mrr_moyen": 0.0183,
+   "mrr_ecart": 0.0009,
+   "mrr_par_fold": [
+    0.019,
+    0.0178,
+    0.0169,
+    0.0195,
+    0.0181
+   ],
+   "corr_moyenne": 0.1046
+  },
+  "mlp": {
+   "mrr_moyen": 0.0193,
+   "mrr_ecart": 0.0037,
+   "mrr_par_fold": [
+    0.0187,
+    0.0141,
+    0.0169,
+    0.0228,
+    0.0241
+   ],
+   "corr_moyenne": -0.0055
+  },
+  "mlp_nul": {
+   "mrr_moyen": 0.0175,
+   "mrr_ecart": 0.0041,
+   "mrr_par_fold": [
+    0.0157,
+    0.0243,
+    0.0124,
+    0.0198,
+    0.0153
+   ]
+  }
+ },
+ "comparaison": {
+  "mlp_moins_ridge_moyen": 0.0011,
+  "ecart": 0.0033,
+  "par_fold": [
+   -0.0002999999999999982,
+   -0.0037,
+   0.0,
+   0.003300000000000001,
+   0.005999999999999998
+  ],
+  "mlp_bat_ridge": true,
+  "mlp_bat_lexique": false,
+  "nul_au_hasard": true
+ }
+}

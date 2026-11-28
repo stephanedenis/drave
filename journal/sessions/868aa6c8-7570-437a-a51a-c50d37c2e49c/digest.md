@@ -8902,3 +8902,424 @@ PORTE TENUE : 6 cas — le moteur Python et le moteur Rust refusent un RSN inval
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -la core* 2>/dev/null | head -3; rm -f core 2>/dev/null; python3 - <<'PY'\nimport pathlib, json\np=pathlib.Path('reports/rapport-parite-rust.md'); s=p.read_text()\ns=s.replace(\"| l'**intégration au moteur** (l'option `--rsn` sur  … [3516 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 877 fiche(s) · 1309 JSON · 136 doc(s) · 95 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+[s/v7 b426e3763] N6.6d — LA PARITÉ RUST EST CLOSE : L'OPTION --rsn DU MOTEUR VALIDE AVANT TOUT CHARGEMENT (CODE 3) ; PORTE 6/6, CODEC 12/12
+ 16 files changed, 224 insertions(+), 27 deletions(-)
+09:19
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale de l'objectif : les portes, l'état et les preuves, puis clôture du goal
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && DELAI=300 JOURNAUX=work/portes-1128-09h20 PORTES=\"etat tableaux\" bash tools/toutes-les-portes.sh 2>&1 | tail -3; timeout 300 bash tools/porte-rsn.sh > /tmp/pr.log 2>&1; echo \"porte-rsn exit $?\"; tail -1 /tmp/pr.log; echo \"=== co … [254 caractères tronqués]`
+
+  ```
+--- 3 vertes, 0 rouges ---
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : work/portes-1128-09h20
+porte-rsn exit 0
+PORTE TENUE : 6 cas — le moteur Python et le moteur Rust refusent un RSN invalide (code 3), rendent l'identité d'un valide
+=== commits ===
+b426e3763 N6.6d — LA PARITÉ RUST EST CLOSE : L'OPTION --rsn DU MOTEUR 
+c1e1f15b0 N6.6d — LA PORTE porte-rsn COUVRE LES DEUX CODECS (5/5) : LE
+60794f0ba N6.6d — LE CODEC RUST EST À PARITÉ 12/12 AVEC LE CODEC PYTHO
+996080232 N6.6d — LES 5 REFUS DE CORPS DE LA PORTE RUST SONT OPÉRATION
+fa07db67c N6.6d — LES TROIS BRIQUES DE LA PARITÉ RUST SONT BIT-EXACTES
+9f6f7f8ce N6.6d — LA BRIQUE SHA-256 DU RUST EST BIT-EXACTE (4/4 NIST, 
+=== état ===
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-3e62d5d3-2cab-479b-947b-cd2182ff9200","revision":1,"objective":"Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journal ; (2) fermer les limites nommées : le filtre IDF/noms du lexique français, le contrôle par permutation du ridge, et la parité Rust de la porte RSN. Chaque étape doit être mesurée, écrite, committée ; s'arrêter sur l'objectif atteint ou un blocage nommé.","phase":"active","roundsStarted":8,"maxGoalRounds":200},"activation":"armed"}
+  ```
+
+- **update_goal** `{"action": "complete", "goal_id": "goal-3e62d5d3-2cab-479b-947b-cd2182ff9200", "revision": 1}`
+
+> **Objectif** (complete) : Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journal ; (2) fermer les limites nommées : le filtre IDF/noms du lexique français, le contrôle par permutation du ridge, et la parité Rust de la porte RSN. Chaque étape doit être mesurée, écrite, committée ; s'arrêter sur l'objectif atteint ou un blocage nommé.
+
+
+  ```
+{"goal":{"id":"goal-3e62d5d3-2cab-479b-947b-cd2182ff9200","revision":2,"objective":"Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journal ; (2) fermer les limites nommées : le filtre IDF/noms du lexique français, le contrôle par permutation du ridge, et la parité Rust de la porte RSN. Chaque étape doit être mesurée, écrite, committée ; s'arrêter sur l'objectif atteint ou un blocage nommé.","phase":"complete","roundsStarted":8,"maxGoalRounds":200},"activation":"disarmed"}
+  ```
+
+### 👤 Utilisateur
+
+<goal_complete>
+Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journal ; (2) fermer les limites nommées : le filtre IDF/noms du lexique français, le contrôle par permutation du ridge, et la parité Rust de la porte RSN. Chaque étape doit être mesurée, écrite, committée ; s'arrêter sur l'objectif atteint ou un blocage nommé."
+The goal is marked complete and this autonomous run is ending. Write the closing message to the user now: state the outcome, summarize what was done and how it was verified, and point to the concrete results (files, commits, or other artifacts). Report only what earlier rounds and tool results in this session actually establish; when a detail is not in the session, say so instead of inventing it. Note anything the user should review or do next. Address the user directly. Do not call any more tools in this run; further work waits for the user's next instruction.
+</goal_complete>
+
+### 🤖 Assistant
+
+⏵ Clôture : l'objectif N6 est atteint — composition exécutée, limites fermées, parité Rust close
+
+Le goal est atteint et marqué complet. Voici ce qui a été livré, mesuré et vérifié depuis votre « continue ».
+
+## (1) La composition des trois mondes — exécutée
+
+`tools/compose_sens.py` fait traverser un texte par le pipeline **M → F → N** : le corps exact (comptes, ordre, niveaux) → le **produit de premiers** et le **hash** ; les **degrés** V14, l'**inconnu**, le statut **Ł3** (τ mesuré = 0,01) ; puis la **porte** qui valide le document. Sur 3 articles de la DUDH : tous **valides et cohérents**, le mélange donne le **même produit** et un **hash différent**, la corruption est refusée (`RSN_HASH`), le non-sens est `inconnu` — **8/8 contrôles**. Sur l'article 3 (couverture 0,5), **5 atomes restent `inconnu`** : l'absence n'est pas certifiée.
+
+→ [fiche](reports/rapport-composition-sens.md) · [JSON](reports/composition-sens.json) · commit `N6.6e`.
+
+## (2) Les trois limites nommées — fermées
+
+| limite | résultat |
+|---|---|
+| **le filtre de noms** du lexique | **négatif** : 0,0243 contre 0,0262 (4 folds sur 4) — les noms portent du **signal de paire** ; ils ne sont que 6/84 des top-6. La limite est close par un négatif. |
+| **le contrôle du ridge** | **significatif** : MRR **0,0256** contre un nul de **0,0158 ± 0,0021** (hasard 0,0164), **p = 0,032** ; le nul est plat, l'appariement porte le signal. |
+| **la parité Rust de la porte RSN** | **close** : `drave-core` (std-seul) porte un **SHA-256** (4/4 NIST), le **JSON canonique**, le **grand entier** (11 et 32 chiffres) — tous bit-exacts ; le **codec** reproduit les **12/12** cas du codec Python (11 codes, code 3) ; `porte-rsn` passe à **6 cas** (le codec et le moteur Rust) ; l'option **`--rsn`** du moteur valide le document **avant tout chargement**. |
+
+→ [filtre](reports/rapport-v14-filtre.md) · [ridge](reports/rapport-ridge-permutation.md) · [parité](reports/rapport-parite-rust.md) · [porte](reports/rapport-porte-rsn.md).
+
+## Vérifications
+
+- **Revue de documentation ✅** (877 fiches / 1309 JSON / 136 docs / 95 portes), **état ✅** (1 682 mots, puces et questions dans les bornes), **portes état/tableaux 3/3**, **`porte-rsn` 6/6 (code 0)**.
+- Chaque étape a sa **fiche + JSON + ligne d'état + récit au journal**, et son commit (la série `N6.6d` va de la brique SHA-256 à la parité close ; `N6.6e`, `N6.3e2`, `N6.3e3` pour le reste).
+
+## Ce que vous devriez relire
+
+- La [fiche de la composition](reports/rapport-composition-sens.md) : c'est la démonstration que les trois mondes tournent **ensemble**, et que la composition se passe du chef du natif.
+- La [fiche de la parité](reports/rapport-parite-rust.md) : le codec Rust est à parité ; la porte vérifie les deux moteurs.
+
+## Ce qui reste ouvert (écrit, pas caché)
+
+- Le **filtre de noms** est un négatif : la lisibilité du lexique ne se règle pas ainsi ; le levier est le **ridge** (0,0288 sur le 30 k), et la sémantique demanderait un juge externe.
+- Le **grand entier** et le **parseur JSON** Rust sont testés sur les documents réels ; l'échelle (10⁶ tokens) demanderait une arithmétique plus large et un test de coût.
+- Le **chef `v14`** du natif reste **négatif** (N6.3b) : la composition tourne avec l'instrument (le décomposeur), pas avec le modèle. C'est le prochain grand chantier, avec **N6.3b3** (un chef entraîné sur la lecture `mots`).
+
+La session s'arrête ici ; dites-moi si vous voulez enchaîner sur N6.3b3, ou passer à un autre chantier.
+
+
+## Tour 21
+
+### 👤 Utilisateur
+
+N6.3b3 go
+
+### 🤖 Assistant
+
+⏵ N6.3b3 : un chef non linéaire sur la lecture `mots` — d'abord l'environnement et les données
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; python3 -c \"import torch\" 2>&1 | head -1; ls /tmp/venv* ~/.venv* work/*venv* 2>/dev/null | head -5; python3 -c \"\nimport numpy as np, json\nd=np.load('work/nuit-27-11/etats-2k.npz')\nprint('clés', list(d.keys()))\nf … [196 caractères tronqués]`
+
+  ```
+10:56
+Traceback (most recent call last):
+clés ['Y', 'Z_moyenne', 'Z_derniere', 'Z_mots', 'Z_max']
+Y (2000, 14) float64
+Z_moyenne (2000, 384) float64
+Z_derniere (2000, 384) float64
+Z_mots (2000, 384) float64
+Z_max (2000, 384) float64
+docs 2000
+  ```
+
+### 🤖 Assistant
+
+⏵ Torch absent : le chef N6.3b3 sera un MLP numpy (autonome, sans dépendance lourde)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > tools/chef_v14_mlp.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"chef_v14_mlp.py — N6.3b3 : un chef NON LINÉAIRE sur la lecture `mots`.\n\nPOURQUOI. N6.3b2 a montré que la lecture `mots` (l'état aux fins de mots) est la meilleure de … [8657 caractères tronqués]`
+
+  ```
+started background job bash-458
+  ```
+
+- **bash** `{"command": "sleep 200; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; tail -4 work/nuit-27-11/mlp.log; pgrep -f chef_v14_mlp >/dev/null && echo \"en cours\"", "description": "Wait and check the MLP progress", "timeoutMs": 240000}`
+
+  ```
+11:00
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/chef_v14_mlp.py", line 116, in main
+    Pl = np.array([predire(docs[i], Ybar, L, vi) for i in test])
+                   ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+TypeError: predire() takes 2 positional arguments but 4 were given
+en cours
+  ```
+
+### 👤 Utilisateur
+
+background job bash-458 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > tools/chef_v14_mlp.py <<'PY'
+#!/usr/bin/env python3
+"""chef_v14_mlp.py — N6.3b3 : un chef NON LINÉAIRE sur la lecture `mots`.
+
+POURQUOI. N6.3b2 a montré que la lecture `mots` (l'état aux fins de mots) est la meilleure des
+quatre, et la validation 5 folds a tempéré son avantage sur `z`. N6.3b3 pose la question qui
+reste : un chef **non linéaire** sur cette lecture bat-il le ridge linéaire (0,0183 sur 5 folds)
+et le lexique (0,0262) ? Torch n'est pas installé : le MLP est en **numpy** (Adam, ReLU,
+poids décroissants), sans dépendance lourde.
+
+LE DISPOSITIF. Les 2 000 paires dont les états sont sauvés (`etats-2k.npz`, lecture `Z_mots`,
+cible `Y`) ; les **mêmes 5 folds** que N6.3b2 (graine 0) ; quatre lectures comparées sur les
+mêmes plis : le **lexique** (les mots), le **ridge** (linéaire sur `Z_mots`), le **MLP**
+(384→64→14), et le **MLP sur cibles mélangées** (le nul).
+
+MESURES. MRR et corrélation centrée par fold ; la moyenne ± écart-type ; l'écart apparié
+MLP − ridge par fold ; le nul (MLP sur des cibles mélangées).
+
+SORTIE. `reports/chef-v14-mlp.json` et un tableau.
+
+USAGE.
+  python3 tools/chef_v14_mlp.py --folds 5 --epochs 300
+"""
+from __future__ import annotations
+
+import argparse, json, pathlib, random, sys
+import numpy as np
+
+RACINE = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RACINE))
+from tools.chef_v14 import chef_ridge, corr_centree, mrr
+from tools.v14_francais import construire_lexique, mots_fr, predire
+
+
+def init_mlp(graine, d_in, h, d_out):
+    rng = np.random.default_rng(graine)
+    return {"W1": rng.normal(0, np.sqrt(2.0 / d_in), (d_in, h)), "b1": np.zeros(h),
+            "W2": rng.normal(0, np.sqrt(2.0 / h), (h, d_out)), "b2": np.zeros(d_out)}
+
+
+def forward(p, X):
+    z1 = X @ p["W1"] + p["b1"]
+    h = np.maximum(z1, 0.0)
+    return h @ p["W2"] + p["b2"], h
+
+
+def entrainer(X, Y, graine, h=64, epoques=300, lr=1e-3, wd=1e-4, lot=256):
+    p = init_mlp(graine, X.shape[1], h, Y.shape[1])
+    m = {k: np.zeros_like(v) for k, v in p.items()}
+    v = {k: np.zeros_like(v) for k, v in p.items()}
+    t = 0
+    rng = np.random.default_rng(graine + 1)
+    n = len(X)
+    for ep in range(epoques):
+        idx = rng.permutation(n)
+        for d in range(0, n, lot):
+            b = idx[d:d + lot]
+            Xb, Yb = X[b], Y[b]
+            pred, h = forward(p, Xb)
+            dout = 2.0 * (pred - Yb) / len(b)
+            gW2 = h.T @ dout; gb2 = dout.sum(0)
+            dh = (dout @ p["W2"].T) * (h > 0)
+            gW1 = Xb.T @ dh; gb1 = dh.sum(0)
+            for k, g in (("W1", gW1), ("b1", gb1), ("W2", gW2), ("b2", gb2)):
+                if k.startswith("W"):
+                    g = g + wd * p[k]
+                t += 1
+                m[k] = 0.9 * m[k] + 0.1 * g
+                v[k] = 0.999 * v[k] + 0.001 * g * g
+                mh = m[k] / (1 - 0.9 ** t)
+                vh = v[k] / (1 - 0.999 ** t)
+                p[k] = p[k] - lr * mh / (np.sqrt(vh) + 1e-8)
+    return p
+
+
+def predire(P, X):
+    out, _ = forward(P, X)
+    out = np.clip(out, 0, None)
+    s = out.sum(1, keepdims=True); s[s == 0] = 1
+    return out / s
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--etats", default=str(RACINE / "work/nuit-27-11/etats-2k.npz"))
+    ap.add_argument("--source", default=str(RACINE / "work/nuit-27-11/paires-30k.json"))
+    ap.add_argument("--folds", type=int, default=5)
+    ap.add_argument("--epochs", type=int, default=300)
+    ap.add_argument("--cache", type=int, default=64)
+    ap.add_argument("--graine", type=int, default=0)
+    ap.add_argument("--json", default=str(RACINE / "reports/chef-v14-mlp.json"))
+    a = ap.parse_args()
+
+    d = np.load(a.etats)
+    Y = d["Y"]; Z = d["Z_mots"]
+    raw = json.load(open(a.source, encoding="utf-8"))
+    random.Random(a.graine).shuffle(raw)
+    docs = [mots_fr(p["fr"]) for p in raw[: len(Y)] if p.get("fr") and p.get("en")]
+    if len(docs) != len(Y):
+        sys.exit(f"désalignement : {len(docs)} docs vs {len(Y)} cibles")
+
+    idx = list(range(len(Y)))
+    random.Random(a.graine).shuffle(idx)
+    taille = len(idx) // a.folds
+    splits = [(idx[:f * taille] + idx[(f + 1) * taille:], idx[f * taille:(f + 1) * taille])
+              for f in range(a.folds)]
+    res = {"lexique": {"mrr": [], "corr": []}, "ridge": {"mrr": [], "corr": []},
+           "mlp": {"mrr": [], "corr": []}, "mlp_nul": {"mrr": []}}
+    for f, (train, test) in enumerate(splits):
+        m, e = Z[train].mean(0), Z[train].std(0); e = np.where(e == 0, 1.0, e)
+        Xtr, Xte = (Z[train] - m) / e, (Z[test] - m) / e
+        Ytr, Yte = Y[train], Y[test]
+        # lexique
+        vocab = sorted({w for i in train for w in docs[i]})
+        vi = {w: j for j, w in enumerate(vocab)}
+        Ybar, L = construire_lexique(docs, Y, vi, train)
+        Pl = np.array([predire(docs[i], Ybar, L, vi) for i in test])
+        res["lexique"]["mrr"].append(round(mrr(Pl, Yte), 4))
+        res["lexique"]["corr"].append(round(corr_centree(Pl, Yte), 4))
+        # ridge linéaire
+        Pr, _ = chef_ridge(Z[train], Ytr, Z[test], 20, 10.0)
+        res["ridge"]["mrr"].append(round(mrr(Pr, Yte), 4))
+        res["ridge"]["corr"].append(round(corr_centree(Pr, Yte), 4))
+        # MLP
+        Pm = predire(entrainer(Xtr, Ytr, a.graine + f, h=a.cache, epoques=a.epochs), Xte)
+        res["mlp"]["mrr"].append(round(mrr(Pm, Yte), 4))
+        res["mlp"]["corr"].append(round(corr_centree(Pm, Yte), 4))
+        # nul : MLP sur des cibles mélangées (une par fold)
+        perm = np.random.default_rng(a.graine + 100 + f).permutation(len(train))
+        Pn = predire(entrainer(Xtr, Ytr[perm], a.graine + 50 + f, h=a.cache, epoques=a.epochs), Xte)
+        res["mlp_nul"]["mrr"].append(round(mrr(Pn, Yte), 4))
+        print(f"[mlp] fold {f} : lexique {res['lexique']['mrr'][-1]:.4f} · ridge {res['ridge']['mrr'][-1]:.4f} · "
+              f"mlp {res['mlp']['mrr'][-1]:.4f} · nul {res['mlp_nul']['mrr'][-1]:.4f}", file=sys.stderr, flush=True)
+
+    agregat = {}
+    for nom, v in res.items():
+        agregat[nom] = {"mrr_moyen": round(float(np.mean(v["mrr"])), 4),
+                         "mrr_ecart": round(float(np.std(v["mrr"])), 4),
+                         "mrr_par_fold": v["mrr"]}
+        if "corr" in v:
+            agregat[nom]["corr_moyenne"] = round(float(np.mean(v["corr"])), 4)
+    diff = [res["mlp"]["mrr"][i] - res["ridge"]["mrr"][i] for i in range(len(splits))]
+    sortie = {"schema": "drave.chef-v14-mlp", "version": 1,
+              "date": __import__("datetime").date.today().isoformat(),
+              "dispositif": {"paires": len(Y), "folds": a.folds, "features": "Z_mots (384)",
+                              "mlp": f"384→{a.cache}→14, ReLU, Adam, {a.epochs} époques, wd 1e-4",
+                              "cible": "signature V14 anglaise", "graine": a.graine},
+              "agregat": agregat,
+              "comparaison": {"mlp_moins_ridge_moyen": round(float(np.mean(diff)), 4),
+                               "ecart": round(float(np.std(diff)), 4), "par_fold": diff,
+                               "mlp_bat_ridge": bool(np.mean(diff) > 0),
+                               "mlp_bat_lexique": bool(agregat["mlp"]["mrr_moyen"] > agregat["lexique"]["mrr_moyen"]),
+                               "nul_au_hasard": bool(abs(agregat["mlp_nul"]["mrr_moyen"] - 0.0164) < 0.003)}}
+    pathlib.Path(a.json).parent.mkdir(parents=True, exist_ok=True)
+    pathlib.Path(a.json).write_text(json.dumps(sortie, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("\n| lecture | MRR moyen | écart | corr. moyenne |")
+    print("|---|---:|---:|---:|")
+    for nom in ("lexique", "ridge", "mlp", "mlp_nul"):
+        ag = agregat[nom]
+        print(f"| {nom} | {ag['mrr_moyen']:.4f} | {ag['mrr_ecart']:.4f} | {ag.get('corr_moyenne', float('nan')):+.4f} |")
+    print(f"\nMLP − ridge : {sortie['comparaison']['mlp_moins_ridge_moyen']:+.4f} ± {sortie['comparaison']['ecart']:.4f} (5 folds)")
+    print(f"MLP bat le ridge : {sortie['comparaison']['mlp_bat_ridge']} · bat le lexique : {sortie['comparaison']['mlp_bat_lexique']}")
+    print(f"\nJSON : {a.json}")
+
+
+if __name__ == "__main__":
+    main()
+PY
+python3 -c "import ast; ast.parse(open('tools/chef_v14_mlp.py').read()); print('syntaxe ok')"; setsid nohup python3 -u tools/chef_v14_mlp.py --folds 5 --epochs 300 > work/nuit-27-11/mlp.log 2>&1 < /dev/null & echo "pid $!"; sleep 30; tail -3 work/nuit-27-11/mlp.log; date '+%H:%M') finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && pgrep -f chef_v14_mlp | xargs -r kill 2>/dev/null; python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/chef_v14_mlp.py'); s=p.read_text()\ns=s.replace('def predire(P, X):', 'def predire_mlp(P, X):')\ns=s.replace('Pm = predire(ent … [418 caractères tronqués]`
+
+  ```
+started background job bash-460
+  ```
+
+- **bash** `{"command": "sleep 180; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; tail -4 work/nuit-27-11/mlp.log; pgrep -f chef_v14_mlp >/dev/null && echo \"en cours\" || echo \"fini\"", "description": "Wait and check the MLP run", "timeoutMs": 220000}`
+
+  ```
+11:03
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/chef_v14_mlp.py", line 116, in main
+    Pl = np.array([predire(docs[i], Ybar, L, vi) for i in test])
+                   ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+TypeError: predire() takes 2 positional arguments but 4 were given
+en cours
+  ```
+
+### 👤 Utilisateur
+
+background job bash-460 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && pgrep -f chef_v14_mlp | xargs -r kill 2>/dev/null; python3 - <<'PY'
+import pathlib
+p=pathlib.Path('tools/chef_v14_mlp.py'); s=p.read_text()
+s=s.replace('def predire(P, X):', 'def predire_mlp(P, X):')
+s=s.replace('Pm = predire(entrainer(', 'Pm = predire_mlp(entrainer(')
+s=s.replace('Pn = predire(entrainer(', 'Pn = predire_mlp(entrainer(')
+p.write_text(s); print('ok')
+PY
+setsid nohup python3 -u tools/chef_v14_mlp.py --folds 5 --epochs 300 > work/nuit-27-11/mlp.log 2>&1 < /dev/null & echo "pid $!"; sleep 60; tail -3 work/nuit-27-11/mlp.log; date '+%H:%M') finished [status: killed, signal: SIGTERM]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"def predire\\|predire_mlp\\|predire(docs\" tools/chef_v14_mlp.py | head -8; pgrep -af \"python3 -u tools/chef_v14_mlp\" | head -2", "description": "Check the patch state and running process"}`
+
+  ```
+75:def predire(P, X):
+116:        Pl = np.array([predire(docs[i], Ybar, L, vi) for i in test])
+3067124 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n "def predire\|predire_mlp\|predire(docs" tools/chef_v14_mlp.py | head -8; pgrep -af "python3 -u tools/chef_v14_mlp" | head -2
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/chef_v14_mlp.py'); s=p.read_text()\ns=s.replace('def predire(P, X):', 'def predire_mlp(P, X):')\ns=s.replace('Pm = predire(entrainer(', 'Pm = predire_mlp(entrainer(')\ns=s.repla … [498 caractères tronqués]`
+
+  ```
+started background job bash-463
+  ```
+
+- **bash** `{"command": "sleep 120; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; tail -3 work/nuit-27-11/mlp.log; pgrep -f \"tools/chef_v14_mlp.py\" >/dev/null && echo \"en cours\" || echo \"fini\"", "description": "Check the MLP run progress", "timeoutMs": 160000}`
+
+  ```
+11:06
+[mlp] fold 1 : lexique 0.0275 · ridge 0.0178 · mlp 0.0141 · nul 0.0243
+[mlp] fold 2 : lexique 0.0301 · ridge 0.0169 · mlp 0.0169 · nul 0.0124
+[mlp] fold 3 : lexique 0.0262 · ridge 0.0195 · mlp 0.0228 · nul 0.0198
+en cours
+  ```
+
+### 👤 Utilisateur
+
+background job bash-463 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'
+import pathlib
+p=pathlib.Path('tools/chef_v14_mlp.py'); s=p.read_text()
+s=s.replace('def predire(P, X):', 'def predire_mlp(P, X):')
+s=s.replace('Pm = predire(entrainer(', 'Pm = predire_mlp(entrainer(')
+s=s.replace('Pn = predire(entrainer(', 'Pn = predire_mlp(entrainer(')
+p.write_text(s); print('patché', 'predire_mlp' in s, s.count('predire_mlp'))
+PY
+grep -n "def predire_mlp\|predire_mlp(entrainer" tools/chef_v14_mlp.py | head -4; setsid nohup python3 -u tools/chef_v14_mlp.py --folds 5 --epochs 300 > work/nuit-27-11/mlp.log 2>&1 < /dev/null & echo "pid $!"; sleep 20; tail -2 work/nuit-27-11/mlp.log; date '+%H:%M') finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "sleep 90; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; tail -8 work/nuit-27-11/mlp.log; pgrep -f \"tools/chef_v14_mlp.py\" >/dev/null && echo \"en cours\" || echo \"fini\"", "description": "Wait for the MLP result", "timeoutMs": 120000}`
+
+  ```
+11:07
+| ridge | 0.0183 | 0.0009 | +0.1046 |
+| mlp | 0.0193 | 0.0037 | -0.0055 |
+| mlp_nul | 0.0175 | 0.0041 | +nan |
+
+MLP − ridge : +0.0011 ± 0.0033 (5 folds)
+MLP bat le ridge : True · bat le lexique : False
+
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/chef-v14-mlp.json
+en cours
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json\nd=json.load(open('reports/chef-v14-mlp.json'))\nfor n,a in d['agregat'].items(): print(n, a)\nprint('comparaison', d['comparaison'])\n\"; date '+%H:%M'", "description": "Read the full MLP aggregate"}`
+
+  ```
+lexique {'mrr_moyen': 0.0262, 'mrr_ecart': 0.0027, 'mrr_par_fold': [0.0219, 0.0275, 0.0301, 0.0262, 0.0251], 'corr_moyenne': 0.1617}
+ridge {'mrr_moyen': 0.0183, 'mrr_ecart': 0.0009, 'mrr_par_fold': [0.019, 0.0178, 0.0169, 0.0195, 0.0181], 'corr_moyenne': 0.1046}
+mlp {'mrr_moyen': 0.0193, 'mrr_ecart': 0.0037, 'mrr_par_fold': [0.0187, 0.0141, 0.0169, 0.0228, 0.0241], 'corr_moyenne': -0.0055}
+mlp_nul {'mrr_moyen': 0.0175, 'mrr_ecart': 0.0041, 'mrr_par_fold': [0.0157, 0.0243, 0.0124, 0.0198, 0.0153]}
+comparaison {'mlp_moins_ridge_moyen': 0.0011, 'ecart': 0.0033, 'par_fold': [-0.0002999999999999982, -0.0037, 0.0, 0.003300000000000001, 0.005999999999999998], 'mlp_bat_ridge': True, 'mlp_bat_lexique': False, 'nul_au_hasard': True}
+11:08
+  ```
+
+### 🤖 Assistant
+
+⏵ Le MLP ne bat pas le ridge et sa corrélation est nulle — fiche du négatif N6.3b3
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/rapport-chef-v14-mlp.md <<'MD'\n# Le chef non linéaire — le MLP n'ajoute rien, et sa corrélation est nulle\n\n> **Ligne de roadmap** : **N6.3b3** (les trois mondes) · **Date** : 2026-11-28\n> **Verdict** : ❌ **le chef n … [8132 caractères tronqués]`
+
+  ```
+ok
+     · compteurs : en-cours.md dit 877 fichiers, le disque en a 878
+     · compteurs : en-cours.md dit 1309 JSON, le disque en a 1310
+  en-cours · 1720 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| fichiers \\/ JSON de résultats | \\*\\*877\\*\\* \\/ \\*\\*1309\\*\\* |/| fichiers \\/ JSON de résultats | **878** \\/ **1310** |/' docs/pilotage/en-cours.md && timeout 300 python3 tools/revue_documentation.py 2>&1 | tail … [631 caractères tronqués]`

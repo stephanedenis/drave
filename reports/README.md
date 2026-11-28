@@ -47,6 +47,7 @@
 | [`rapport-composition-sens.md`](rapport-composition-sens.md) | **N6.6e** — la composition **exécutée** : un texte → M (produit, hash) → F (degrés, statut Ł3, inconnu) → N (la porte) ; **8/8** contrôles (mélange, corruption, non-sens) |
 | [`rapport-v14-filtre.md`](rapport-v14-filtre.md) | **N6.3e2** — le filtre de noms **ne paie pas** : 0,0243 contre 0,0262 (4 folds sur 4) ; la longueur est marginale (0,0275, dans le bruit) ; les noms sont 6/84 des top-6 |
 | [`rapport-ridge-permutation.md`](rapport-ridge-permutation.md) | **N6.3e3** — le contrôle du ridge : **MRR 0,0256** contre un nul de **0,0158 ± 0,0021** (hasard 0,0164), **p 0,032** ; le nul est plat, l'appariement porte le signal |
+| [`rapport-chef-v14-mlp.md`](rapport-chef-v14-mlp.md) | **N6.3b3** — le chef non linéaire **ne paie pas** : MLP 0,0193 ± 0,0037 contre ridge 0,0183 ± 0,0009 (+0,0011 ± 0,0033, 2/5 folds) et **corrélation −0,006** ; le nul recouvre l'observé |
 | [`rapport-parite-rust.md`](rapport-parite-rust.md) | **N6.6d** — le **codec Rust est à parité 12/12** avec le codec Python (11 codes, parseur JSON pur std, hash/produit identiques) ; restent l'intégration au moteur et la porte |
 | [`rapport-bloc-preuve.md`](rapport-bloc-preuve.md) | **N6.4** — le bloc `preuve` : **42/42**, **36/36** altérées, rejeu **42/42**, refus nommés, **4,27 ms** par preuve |
 | [`rapport-base-reelle.md`](rapport-base-reelle.md) | **B13** — la base honnête : `--reel`, 452 phrases, POS 88,91 %, F1 79,06 % |
