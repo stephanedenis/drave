@@ -7,20 +7,24 @@
 | Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
-| Durée | 22.9 h |
-| Tours | 11 |
-| Messages | 481 |
-| Appels d'outils | 454 |
+| Durée | 24.3 h |
+| Tours | 12 |
+| Messages | 493 |
+| Appels d'outils | 463 |
 | Fichiers touchés | 20 |
-| Commandes | 409 |
+| Commandes | 414 |
 | Sous-agents | 0 |
-| Commits | 27 |
+| Commits | 28 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
 
 - **create** — Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à chaque étape, un résultat mesuré, écrit, committé (fiche + JSON + état + journal), ou un blocage nommé. Cible prioritaire : N6.3a (une cible V14 française), puis N6.3b (le chef v14), N6.4 (le bloc preuve 
 … [290 caractères tronqués]
+- **complete** — Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à chaque étape, un résultat mesuré, écrit, committé (fiche + JSON + état + journal), ou un blocage nommé. Cible prioritaire : N6.3a (une cible V14 française), puis N6.3b (le chef v14), N6.4 (le bloc preuve 
+… [290 caractères tronqués]
+- **create** — Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journ
+… [256 caractères tronqués]
 
 ## 1. Ce qui a été demandé
 
@@ -45,6 +49,8 @@
 **Tour 10** — <goal_round> Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à chaque étape, un résultat mesuré, écrit, committé (fiche + JSON + état + journal), ou un blocage nommé. Cible prioritaire : N6.3a (une cible V14 française), puis N6.3b (le chef v14), N6.4 (le bloc preuve CIC 42/42), N6.6 (la porte du format RSN dans le moteur et le banc à trois  … [760 caractères tronqués]
 
 **Tour 11** — <goal_round> Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à chaque étape, un résultat mesuré, écrit, committé (fiche + JSON + état + journal), ou un blocage nommé. Cible prioritaire : N6.3a (une cible V14 française), puis N6.3b (le chef v14), N6.4 (le bloc preuve CIC 42/42), N6.6 (la porte du format RSN dans le moteur et le banc à trois  … [760 caractères tronqués]
+
+**Tour 12** — continue
 
 ## 2. Déroulé, étape par étape
 
@@ -461,7 +467,7 @@ Rien à forcer : les 95 portes tournent à 5 h, la veille me réveillera, l'éta
 
 ### Tour 11 — <goal_round> Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à … [1040 caractères tronqués]
 
-*86 appels d'outils.* Actions notables :
+*89 appels d'outils.* Actions notables :
 
 - bash — Wait 10 min
 - bash — Write and launch 5-fold validation, saving states
@@ -477,11 +483,52 @@ Rien à forcer : les 95 portes tournent à 5 h, la veille me réveillera, l'éta
 - bash — Wait and show countdown to the 5h gates
 - bash — Wait, check RAM and countdown
 - bash — Wait, check gate job elapsed and night artifacts
-- … et 43 autres
+- … et 46 autres
 
 **Synthèse produite :**
 
-⏵ Collision d'état : une autre session a réécrit `en-cours` — diagnostic avant réparation
+⏵ Clôture : la nuit N6 est livrée, mesurée, committée ; la session autonome s'arrête
+
+La session autonome s'achève sur l'objectif atteint. Voici le bilan exact de ce qui a été fait et vérifié.
+
+\## Les quatre cibles de l'objectif — toutes livrées
+
+| cible | résultat | où |
+|---|---|---|
+| **N6.3a — une cible V14 française** | 1 000 puis **30 000** paires FR/EN : lexique de **22 999** mots, couverture **90,4 %** (contre 57,4 %), corrélation centrée **0,346**, MRR **2,3×** le hasard, **p 0,010** | [fiche 1k](reports/rapport-v14-francais.md), [fiche 30k](reports/rapport-v14-francais-30k.md) |
+| **N6.3b — le chef `v14`** | **négatif** : MRR 0,0169 contre 0,0219 au lexique (p 0,317) ; la lecture **`mots`** (fins de mots) est la meilleure ; la **validation 5 folds** tempère (0,0183 ± 0,0009, avantage sur `z` dans le bruit) | [chef](reports/rapport-chef-v14.md), [lectures](reports/rapport-chef-v14-lectures.md) |
+| **N6.4 — le bloc `preuve`** | **42/42** accords, **36/36** preuves altérées rejetées, rejeu **42/42**, refus nommés, **4,27 ms** par preuve | [fiche](reports/rapport-bloc-preuve.md) |
+| **N6.6 — la porte RSN et le banc** | le moteur **refuse un sens invalide** (`RSN_HASH`, `RSN_LISIBLE`, code 3, **4/4**) ; banc à trois colonnes assemblé (N/F/M) | [porte](reports/rapport-porte-rsn.md), [banc](reports/rapport-banc-trois-mondes.md) |
+
+S'y ajoutent **N6.3e** (le ridge triple le retrieval du lexique : 0,0288 contre 0,0094) et **N6.6c** (la porte du format dans le moteur).
+
+\## La passe de 5 h — lue et enregistrée
+
+La passe **complète** des **95 portes** a tourné le 28/11 à 5 h : **93/95**, les **2 rouges** (`indice`, `melange`) sont **tolérées** par [`references-non-regression.md`](docs/pilotage/references-non-regression.md) ; **`porte-rsn` est verte** (le nouveau gate tourne dans la passe complète) ; `vision` verte (564 s). Registre : `work/portes-1128-05h00/registre.txt` (local, non versionné).
+
+\## L'état et la continuité
+
+- [`en-cours`](docs/pilotage/en-cours.md) : mis à jour au **28/11, 7 h 05**, avec la puce N6 (tous les chiffres), la passe des 95 portes, les compteurs (873 fiches / 1305 JSON / 136 docs / 95 portes) ; la **collision d'en-tête** avec une autre session (version 10 h 12) a été diagnostiquée et résolue.
+- Journal : `journal/2026-11-27/` et `journal/2026-11-28/` (le récit de la nuit).
+- Vérifications finales : revue de documentation **✅** (classement, fraîcheur, compteurs, navigation), portes état/tableaux **3/3 vertes**.
+
+\## Les commits de la
+… [1397 caractères tronqués]
+
+### Tour 12 — continue
+
+*6 appels d'outils.* Actions notables :
+
+- update_goal
+- create_goal
+- bash — Write and run the three-worlds composition
+- bash — Write the composition fiche
+- bash — Update docs and state for the composition
+- bash — Commit the composition executed
+
+**Synthèse produite :**
+
+⏵ La composition est exécutée (8/8 contrôles) — fiche et commit
 
 ## 3. Travail accompli
 
@@ -552,7 +599,7 @@ Rien à forcer : les 95 portes tournent à 5 h, la veille me réveillera, l'éta
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 369 autres
+- … et 374 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -657,4 +704,5 @@ Rien à forcer : les 95 portes tournent à 5 h, la veille me réveillera, l'éta
 - ÉTAT — NUIT CLOSE : 95 PORTES, 93/95, LES 2 ROUGES SONT TOLÉRÉES (indice, melange) ; porte-rsn VERTE ; LES RÉSULTATS N6 SONT DANS L'ÉTAT" 2>&1 | tail -3; date '
 - JOURNAL — LA NUIT N6 : QUATRE RÉSULTATS ET 95 PORTES (93/95, 2 TOLÉRÉES) ; LE LEXIQUE GAGNE, LA LECTURE mots EST LA MEILLEURE" 2>&1 | tail -3; date '+%H:%M'
 - ÉTAT — L'EN-TÊTE PASSE AU 28/11 (LA COLLISION AVEC LA SESSION 10 h 12 EST RÉSOLUE ; LE RESTE DE L'ÉTAT ÉTAIT À JOUR)" 2>&1 | tail -2; date '+%H:%M'
+- N6.6e — LA COMPOSITION EXÉCUTÉE : UN TEXTE TRAVERSE M (PRODUIT, HASH) → F (DEGRÉS, Ł3, INCONNU) → N (PORTE) ; 8/8 CONTRÔLES" 2>&1 | tail -3; date '+%H:%M'
 

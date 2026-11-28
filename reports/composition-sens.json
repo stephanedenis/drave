@@ -1,0 +1,84 @@
+{
+ "schema": "drave.composition-sens",
+ "version": 1,
+ "date": "2026-11-28",
+ "pipeline": [
+  "M — le corps exact, le produit, le hash",
+  "F — les degrés, l'inconnu, le statut Ł3",
+  "N — l'instrument qui lit la surface, la porte qui vérifie"
+ ],
+ "tau_haut": 0.01,
+ "corpus": {
+  "source": "data/udhr/articles.jsonl",
+  "langue": "eng"
+ },
+ "textes": [
+  {
+   "article": 1,
+   "jetons": 30,
+   "atomes": 7,
+   "produit_chiffres": 11,
+   "hash": "4cfe5c1924e9406d",
+   "vrai": 12,
+   "inconnu_statut": 1,
+   "faux": 1,
+   "inconnu": 0.0,
+   "valide": true,
+   "coherent": true,
+   "melange_meme_produit": true,
+   "melange_hash_different": true,
+   "melange_memes_degres": true,
+   "corruption_refusee": true,
+   "non_sens_inconnu": 0.963,
+   "non_sens_produit_different": true
+  },
+  {
+   "article": 2,
+   "jetons": 77,
+   "atomes": 8,
+   "produit_chiffres": 32,
+   "hash": "47651c6ee79ca626",
+   "vrai": 11,
+   "inconnu_statut": 3,
+   "faux": 0,
+   "inconnu": 0.2143,
+   "valide": true,
+   "coherent": true,
+   "melange_meme_produit": true,
+   "melange_hash_different": true,
+   "melange_memes_degres": true,
+   "corruption_refusee": true,
+   "non_sens_inconnu": 0.9833,
+   "non_sens_produit_different": true
+  },
+  {
+   "article": 3,
+   "jetons": 12,
+   "atomes": 3,
+   "produit_chiffres": 4,
+   "hash": "c3b414545fb15a22",
+   "vrai": 9,
+   "inconnu_statut": 5,
+   "faux": 0,
+   "inconnu": 0.5,
+   "valide": true,
+   "coherent": true,
+   "melange_meme_produit": true,
+   "melange_hash_different": true,
+   "melange_memes_degres": true,
+   "corruption_refusee": true,
+   "non_sens_inconnu": 1.0,
+   "non_sens_produit_different": true
+  }
+ ],
+ "controles": {
+  "tous_coherents": true,
+  "tous_valides": true,
+  "melange_meme_produit": true,
+  "melange_hash_different": true,
+  "melange_memes_degres": true,
+  "corruption_refusee": true,
+  "non_sens_inconnu_eleve": true,
+  "non_sens_produit_different": true
+ }
+}

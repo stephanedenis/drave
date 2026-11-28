@@ -44,6 +44,7 @@
 | [`rapport-chef-v14-lectures.md`](rapport-chef-v14-lectures.md) | **N6.3b2** — la lecture **`mots`** : 0,0190 sur un split, **0,0183 ± 0,0009 sur 5 folds** (la meilleure, mais l'avantage sur `z` est dans le bruit) ; le lexique reste devant (**0,0262 ± 0,0027**) |
 | [`rapport-banc-trois-mondes.md`](rapport-banc-trois-mondes.md) | **N6.6** — le banc à trois colonnes : N (PPL 2,40, `mots` 0,0190), F (τ 0,01, couverture 90,4 %), M (sac 8/8, ordre 8/8, preuve 42/42) ; la composition est **spécifiée**, pas exécutée (N6.6c) |
 | [`rapport-porte-rsn.md`](rapport-porte-rsn.md) | **N6.6c** — la porte RSN : le moteur refuse un document invalide (`RSN_HASH`, `RSN_LISIBLE`, code 3) et rend l'identité d'un valide ; **4/4** |
+| [`rapport-composition-sens.md`](rapport-composition-sens.md) | **N6.6e** — la composition **exécutée** : un texte → M (produit, hash) → F (degrés, statut Ł3, inconnu) → N (la porte) ; **8/8** contrôles (mélange, corruption, non-sens) |
 | [`rapport-bloc-preuve.md`](rapport-bloc-preuve.md) | **N6.4** — le bloc `preuve` : **42/42**, **36/36** altérées, rejeu **42/42**, refus nommés, **4,27 ms** par preuve |
 | [`rapport-base-reelle.md`](rapport-base-reelle.md) | **B13** — la base honnête : `--reel`, 452 phrases, POS 88,91 %, F1 79,06 % |
 | [`note-panini-334.md`](note-panini-334.md) | **Panini** — la note à envoyer : H0 reproduite, β époque non, la collinéarité |

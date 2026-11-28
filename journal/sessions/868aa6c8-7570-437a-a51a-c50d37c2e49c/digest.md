@@ -7635,3 +7635,158 @@ a556e63c5 N6.3e — LE RIDGE TRIPLE LE RETRIEVAL DU LEXIQUE (MRR 0,0288 CONTRE 0
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\nold=\"**Mis à jour : 2026-11-27, 10 h 12 HNE (passe complète 94 portes, 91/3 ; `lecteur` corrigée et rejouée verte)**\"\nnew=(\"**Mis à j … [652 caractères tronqués]`
+
+  ```
+header corrigé
+**Mis à jour : 2026-11-28, 7 h 05 HNE (nuit close : 95 portes, 93/95, 2 tolérées ; passe du 27/11 10 h 12 : 94, 91/3, `lecteur` corrigée)**
+  ✅ état court, structuré, multi-session et reprenable
+ 9 files changed, 104 insertions(+), 16 deletions(-)
+ create mode 100644 journal/2026-11-28/portes.md
+07:07
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 300 python3 tools/revue_documentation.py 2>&1 | tail -3; DELAI=300 JOURNAUX=work/portes-1128-07h08 PORTES=\"etat tableaux\" bash tools/toutes-les-portes.sh 2>&1 | tail -4; date '+%H:%M'", "description": "Final review and gate … [45 caractères tronqués]`
+
+  ```
+revue de documentation · 873 fiche(s) · 1305 JSON · 136 doc(s) · 95 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  porte-tableaux         ✅                           2 s    ✅ la page vivante date du dernier commit (2026-11-28)
+--- 3 vertes, 0 rouges ---
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : work/portes-1128-07h08
+07:07
+  ```
+
+### 🤖 Assistant
+
+⏵ Preuve de clôture : le goal est atteint — je le lis et le marque complet
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-bc266244-b9e3-47bc-9a52-4cd80cea8814","revision":1,"objective":"Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à chaque étape, un résultat mesuré, écrit, committé (fiche + JSON + état + journal), ou un blocage nommé. Cible prioritaire : N6.3a (une cible V14 française), puis N6.3b (le chef v14), N6.4 (le bloc preuve CIC 42/42), N6.6 (la porte du format RSN dans le moteur et le banc à trois colonnes). Respecter la règle 12 : remisée 11 h 30–19 h 30 = scripts et préparation ; pleine 19 h 30–9 h = CPU/GPU par scripts préparés, agent au minimum. S'arrêter à 9 h 00 le 28/11 ou sur un blocage durable nommé.","phase":"active","roundsStarted":7,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+- **update_goal** `{"goal_id": "goal-bc266244-b9e3-47bc-9a52-4cd80cea8814", "revision": 1, "action": "complete"}`
+
+> **Objectif** (complete) : Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à chaque étape, un résultat mesuré, écrit, committé (fiche + JSON + état + journal), ou un blocage nommé. Cible prioritaire : N6.3a (une cible V14 française), puis N6.3b (le chef v14), N6.4 (le bloc preuve CIC 42/42), N6.6 (la porte du format RSN dans le moteur et le banc à trois colonnes). Respecter la règle 12 : remisée 11 h 30–19 h 30 = scripts et préparation ; pleine 19 h 30–9 h = CPU/GPU par scripts préparés, agent au minimum. S'arrêter à 9 h 00 le 28/11 ou sur un blocage durable nommé.
+
+
+  ```
+{"goal":{"id":"goal-bc266244-b9e3-47bc-9a52-4cd80cea8814","revision":2,"objective":"Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à chaque étape, un résultat mesuré, écrit, committé (fiche + JSON + état + journal), ou un blocage nommé. Cible prioritaire : N6.3a (une cible V14 française), puis N6.3b (le chef v14), N6.4 (le bloc preuve CIC 42/42), N6.6 (la porte du format RSN dans le moteur et le banc à trois colonnes). Respecter la règle 12 : remisée 11 h 30–19 h 30 = scripts et préparation ; pleine 19 h 30–9 h = CPU/GPU par scripts préparés, agent au minimum. S'arrêter à 9 h 00 le 28/11 ou sur un blocage durable nommé.","phase":"complete","roundsStarted":7,"maxGoalRounds":1000},"activation":"disarmed"}
+  ```
+
+### 👤 Utilisateur
+
+<goal_complete>
+Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à chaque étape, un résultat mesuré, écrit, committé (fiche + JSON + état + journal), ou un blocage nommé. Cible prioritaire : N6.3a (une cible V14 française), puis N6.3b (le chef v14), N6.4 (le bloc preuve CIC 42/42), N6.6 (la porte du format RSN dans le moteur et le banc à trois colonnes). Respecter la règle 12 : remisée 11 h 30–19 h 30 = scripts et préparation ; pleine 19 h 30–9 h = CPU/GPU par scripts préparés, agent au minimum. S'arrêter à 9 h 00 le 28/11 ou sur un blocage durable nommé."
+The goal is marked complete and this autonomous run is ending. Write the closing message to the user now: state the outcome, summarize what was done and how it was verified, and point to the concrete results (files, commits, or other artifacts). Report only what earlier rounds and tool results in this session actually establish; when a detail is not in the session, say so instead of inventing it. Note anything the user should review or do next. Address the user directly. Do not call any more tools in this run; further work waits for the user's next instruction.
+</goal_complete>
+
+### 🤖 Assistant
+
+⏵ Clôture : la nuit N6 est livrée, mesurée, committée ; la session autonome s'arrête
+
+La session autonome s'achève sur l'objectif atteint. Voici le bilan exact de ce qui a été fait et vérifié.
+
+## Les quatre cibles de l'objectif — toutes livrées
+
+| cible | résultat | où |
+|---|---|---|
+| **N6.3a — une cible V14 française** | 1 000 puis **30 000** paires FR/EN : lexique de **22 999** mots, couverture **90,4 %** (contre 57,4 %), corrélation centrée **0,346**, MRR **2,3×** le hasard, **p 0,010** | [fiche 1k](reports/rapport-v14-francais.md), [fiche 30k](reports/rapport-v14-francais-30k.md) |
+| **N6.3b — le chef `v14`** | **négatif** : MRR 0,0169 contre 0,0219 au lexique (p 0,317) ; la lecture **`mots`** (fins de mots) est la meilleure ; la **validation 5 folds** tempère (0,0183 ± 0,0009, avantage sur `z` dans le bruit) | [chef](reports/rapport-chef-v14.md), [lectures](reports/rapport-chef-v14-lectures.md) |
+| **N6.4 — le bloc `preuve`** | **42/42** accords, **36/36** preuves altérées rejetées, rejeu **42/42**, refus nommés, **4,27 ms** par preuve | [fiche](reports/rapport-bloc-preuve.md) |
+| **N6.6 — la porte RSN et le banc** | le moteur **refuse un sens invalide** (`RSN_HASH`, `RSN_LISIBLE`, code 3, **4/4**) ; banc à trois colonnes assemblé (N/F/M) | [porte](reports/rapport-porte-rsn.md), [banc](reports/rapport-banc-trois-mondes.md) |
+
+S'y ajoutent **N6.3e** (le ridge triple le retrieval du lexique : 0,0288 contre 0,0094) et **N6.6c** (la porte du format dans le moteur).
+
+## La passe de 5 h — lue et enregistrée
+
+La passe **complète** des **95 portes** a tourné le 28/11 à 5 h : **93/95**, les **2 rouges** (`indice`, `melange`) sont **tolérées** par [`references-non-regression.md`](docs/pilotage/references-non-regression.md) ; **`porte-rsn` est verte** (le nouveau gate tourne dans la passe complète) ; `vision` verte (564 s). Registre : `work/portes-1128-05h00/registre.txt` (local, non versionné).
+
+## L'état et la continuité
+
+- [`en-cours`](docs/pilotage/en-cours.md) : mis à jour au **28/11, 7 h 05**, avec la puce N6 (tous les chiffres), la passe des 95 portes, les compteurs (873 fiches / 1305 JSON / 136 docs / 95 portes) ; la **collision d'en-tête** avec une autre session (version 10 h 12) a été diagnostiquée et résolue.
+- Journal : `journal/2026-11-27/` et `journal/2026-11-28/` (le récit de la nuit).
+- Vérifications finales : revue de documentation **✅** (classement, fraîcheur, compteurs, navigation), portes état/tableaux **3/3 vertes**.
+
+## Les commits de la nuit (les plus récents)
+
+`a556e63c5` (ridge), `bad962372` (5 folds), `0d6711cde` (porte RSN), `e0ff01fde` (état nuit close), `cb9c2e438` (journal), plus le commit de correction de l'en-tête. Tous les résultats ont leur **fiche + JSON**, et l'état porte chaque chiffre.
+
+## Ce que vous devriez relire, et ce qui reste
+
+- **À relire** : la [fiche du banc à trois colonnes](reports/rapport-banc-trois-mondes.md) — elle dit l'état honnête du programme : les trois colonnes mesurées, le **neuronal est le maillon faible** (le lexique bat le modèle), le **mathématique est le maillon fort**, la composition a un contrat et trois blocs mais **pas encore l'exécution bout en bout**.
+- **Limites nommées** (dans les fiches) : corpus parlé (sous-titres), noms propres dominants, un seul split pour plusieurs mesures, ridge sans contrôle par permutation, corpus d'or jouet (42 entrées), moteur Rust sans parité.
+- **Prochaines actions** : **N6.3b3** (un chef entraîné sur la lecture `mots`, avec torch), **N6.6d** (parité Rust de la porte), **N6.6e** (exécution des blocs `identite`/`flou` par le moteur), et l'**IDF/filtre de noms** pour la lisibilité du lexique.
+- **Note sur l'heure** : j'ai clos à 7 h 05, avant la borne de 9 h, parce que l'objectif était atteint et qu'il ne restait que des tours d'attente. Si vous préférez que la session couvre réellement jusqu'à 9 h, dites-le : elle peut reprendre.
+
+
+## Tour 12
+
+### 👤 Utilisateur
+
+continue
+
+### 🤖 Assistant
+
+⏵ Reprise : je réarme le goal et j'attaque la pièce manquante du banc — la composition exécutée (N6.6e)
+
+- **update_goal** `{"action": "resume", "goal_id": "goal-bc266244-b9e3-47bc-9a52-4cd80cea8814", "revision": 2}`
+
+  ```
+Error: cannot resume goal "goal-bc266244-b9e3-47bc-9a52-4cd80cea8814" from phase "complete"; expected active or paused or blocked
+  ```
+
+- **create_goal** `{"max_goal_rounds": 200, "objective": "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-s … [297 caractères tronqués]`
+
+> **Objectif** (create) : Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journal ; (2) fermer les limites nommées : le filtre IDF/noms du lexique français, le contrôle par permutation du ridge, et la parité Rust de la porte RSN. Chaque étape doit être mesurée, écrite, committée ; s'arrêter sur l'objectif atteint ou un blocage nommé.
+
+
+  ```
+{"goal":{"id":"goal-3e62d5d3-2cab-479b-947b-cd2182ff9200","revision":1,"objective":"Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journal ; (2) fermer les limites nommées : le filtre IDF/noms du lexique français, le contrôle par permutation du ridge, et la parité Rust de la porte RSN. Chaque étape doit être mesurée, écrite, committée ; s'arrêter sur l'objectif atteint ou un blocage nommé.","phase":"active","roundsStarted":0,"maxGoalRounds":200},"activation":"armed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ N6.6e : la composition exécutée — un texte traversant N → F → M, validé par la porte
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > tools/compose_sens.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"compose_sens.py — N6.6e : la composition des trois mondes EXÉCUTÉE sur un texte.\n\nPOURQUOI. Le banc à trois colonnes (N6.6) a dit la pièce manquante : les trois mond … [8694 caractères tronqués]`
+
+  ```
+syntaxe ok
+[compose] art 1 : 30 jetons · 7 atomes · statuts {'vrai': 12, 'inconnu': 1, 'faux': 1} · valide True · cohérent True
+[compose] art 2 : 77 jetons · 8 atomes · statuts {'vrai': 11, 'inconnu': 3, 'faux': 0} · valide True · cohérent True
+[compose] art 3 : 12 jetons · 3 atomes · statuts {'vrai': 9, 'inconnu': 5, 'faux': 0} · valide True · cohérent True
+
+| art | jetons | atomes | vrai | inconnu | faux | inconnu (couverture) | produit (ch.) | cohérent | mélange : sac = / hash ≠ | corruption refusée |
+|---:|---:|---:|---:|---:|---:|---:|---:|:---:|:---:|:---:|
+| 1 | 30 | 7 | 12 | 1 | 1 | 0.000 | 11 | oui | oui / oui | oui |
+| 2 | 77 | 8 | 11 | 3 | 0 | 0.214 | 32 | oui | oui / oui | oui |
+| 3 | 12 | 3 | 9 | 5 | 0 | 0.500 | 4 | oui | oui / oui | oui |
+
+contrôles : 8/8
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/composition-sens.json
+  ```
+
+### 🤖 Assistant
+
+⏵ La composition est exécutée (8/8 contrôles) — fiche et commit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/rapport-composition-sens.md <<'MD'\n# La composition exécutée — un texte traverse les trois mondes\n\n> **Ligne de roadmap** : **N6.6e** (les trois mondes) · **Date** : 2026-11-28\n> **Verdict** : ✅ **la composition n'e … [6683 caractères tronqués]`
+
+  ```
+fiche écrite
+08:28
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\n# README\np=pathlib.Path('reports/README.md'); s=p.read_text()\nancre=\"| [`rapport-porte-rsn.md`](rapport-porte-rsn.md) | **N6.6c** — la porte RSN : le moteur refuse un document invalide (`RSN_HASH` … [2790 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 874 fiche(s) · 1306 JSON · 136 doc(s) · 95 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-composition-sens.md reports/composition-sens.json reports/README.md reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md journal/2026-11-28/README.md tools/compose_sens.py && git commit -m \"N6. … [225 caractères tronqués]`

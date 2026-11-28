@@ -5,12 +5,13 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**2 commits** · **1 session(s)** · **2 thème(s)**
+**3 commits** · **1 session(s)** · **3 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
+| docs | 1 | [docs.md](docs.md) |
 | memoire | 1 | [memoire.md](memoire.md) |
 | portes | 1 | [portes.md](portes.md) |
 
@@ -18,7 +19,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `868aa6c8-7570-437a-a51a-c50d37c2e49c` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 22.9 h | [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md) |
+| `868aa6c8-7570-437a-a51a-c50d37c2e49c` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 24.3 h | [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -26,6 +27,7 @@
 |---|---|---|
 | 06:58 | `e0ff01fde` | ÉTAT — NUIT CLOSE : 95 PORTES, 93/95, LES 2 ROUGES SONT TOLÉRÉES (indice, melange) ; porte-rsn VERTE ; LES RÉSULTATS N6 SONT DANS L'ÉTAT |
 | 07:01 | `cb9c2e438` | JOURNAL — LA NUIT N6 : QUATRE RÉSULTATS ET 95 PORTES (93/95, 2 TOLÉRÉES) ; LE LEXIQUE GAGNE, LA LECTURE mots EST LA MEILLEURE |
+| 07:04 | `e72ea9c77` | ÉTAT — L'EN-TÊTE PASSE AU 28/11 (LA COLLISION AVEC LA SESSION 10 h 12 EST RÉSOLUE ; LE RESTE DE L'ÉTAT ÉTAIT À JOUR) |
 
 ## Le récit de la journée (écrit à la main)
 
@@ -51,4 +53,12 @@ par `references-non-regression.md` ; `vision` verte (564 s) ; `registre work/por
 **La conclusion honnête** : le modèle ne bat pas le lexique, mais la **lecture** qui marche est
 identifiée (`mots`), le **flou** est calibré (τ_haut 0,01) et la **porte** du format tient. Le
 programme N6 a ses trois colonnes, son banc, et un maillon faible nommé.
+
+**N6.6e — la composition exécutée (8 h 30).** Le banc disait la pièce manquante : la composition
+n'était pas exécutée. Elle l'est : `tools/compose_sens.py` fait traverser un texte par les trois
+mondes — le corps exact (produit, hash), les degrés et le statut Ł3 (τ = 0,01), puis la porte qui
+valide. **8/8 contrôles** : même produit sur le mélange, hash différent, corruption refusée
+(`RSN_HASH`), non-sens inconnu. Sur l'article 3 (couverture 0,5), **5 atomes** restent `inconnu` —
+l'absence n'est pas certifiée. La composition tourne **sans** le chef du natif ; c'est l'instrument
+qui la porte, et le chef (N6.3b3) la remplacera.
 <!-- /notes -->
