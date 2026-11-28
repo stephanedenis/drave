@@ -1,217 +1,215 @@
-# UTILISER DRAVE — ce qui marche aujourd'hui, et ce qui manque
+# UTILISER DRAVE — la vision, la recherche, et le plan vers le quotidien
 
-> Écrit le **16/10**, **revu le 2026-10-27**. en réponse à une question simple : « que manque-t-il pour que je puisse utiliser
-> tout ça ? ». Ce document dit **ce qui s'utilise tout de suite** ✓, **la commande exacte** ✓, et
-> **ce qui n'existe pas encore** ✗ — avec ce que chaque manque coûterait ✓.
-> Règle de lecture : tout ce qui est ✅ a été **exécuté** le jour de l'écriture ✓ ; tout ce qui est ❌
-> est un **manque constaté**, pas une supposition ✓.
+> **Écrit le 28/11**, en réponse à la question d'ensemble : « où en est Drave, qu'est-ce que la recherche a établi,
+> et comment l'utiliser vraiment au quotidien ? » Ce document **résume** (la [vision](../theorie/vision.md), les
+> [résultats](../../reports/README.md), l'[état](en-cours.md)) et **propose un plan** ; il ne remplace ni la
+> roadmap ni les fiches. Règle de lecture : ✅ = mesuré et utilisable ; 🔬 = en cours ; ❌ = manque constaté, avec
+> son coût. Les chiffres sont ceux des fiches citées, au 28/11.
 
-## 1. ✅ Ce qui s'utilise tout de suite
+## 1. La vision en une page
 
-### Parler au modèle — le chat
+**Drave est un bus d'événements pour l'IA.** Une activation n'est pas une case dans une matrice, c'est un **fait**
+(« le neurone 2 539 de la couche 23 a valu 27,8 »), regroupé en **listes valuées poussées** vers ses lecteurs. Le
+coût suit l'**activité**, pas la taille du modèle ; le modèle devient **observable**, **décomposable**,
+**répartissable** et **rejouable**.
 
-```bash
-python3 tools/chat.py                       # REPL : Qwen2.5-0.5B, contexte 2048, 256 jetons/réponse
-python3 tools/chat.py --modele models/Qwen2.5-0.5B-Q4_0.gguf --temp 0.9 --n 512
-```
+**La thèse : la structure bat la taille.** Un pont linéaire, une grille de conversion, un routage de blocs valent
+mieux que des paramètres ajoutés. La mesure a tranché plusieurs fois : la sonde est **plate dès 1,5 B**, le pont
+**plafonne à 0,87**, le 14 B est **dernier** à profondeur fixe (0,4833).
 
-Commandes dans le REPL : `/aide`, `/reset`, `/system TEXTE`, `/temp X`, `/n X`, `/ctx X`, `/brut`,
-`/quitter` ✓. **Ce que ce script corrige, et qui manquait** ✗ : `--chat` **seul ne fait rien** ✗ (le
-gabarit n'est appliqué qu'avec `--prompt` ✓ — sans lui, le moteur lance un **banc de mesure** ✗✓) ; et
-il n'existe **aucun mode silencieux** ✗ (la télémétrie suit la réponse ✓) → le REPL construit le
-gabarit Qwen, tient l'historique, et **coupe l'instrumentation** ✓✓.
+**Deux programmes, un seul projet** : le **moteur** (le bus, les blocs, les formats, le rejeu, les portes) et
+l'**intelligence** (la langue d'abord, la pensée ensuite). L'ordre est strict dans l'intelligence — on ne bâtit pas
+la pensée sur une entrée-sortie qui n'est pas fiable — mais le moteur avance en parallèle, et c'est lui qui rend
+l'intelligence **observable**.
 
-### La documentation, en ligne — **un seul serveur, `docwatch`**
+**Le trajet d'un texte** : la **surface** (les octets, les mots) → la **RSN** (des faits structurés, lisibles par
+un bloc classique comme par un bloc neuronal) → la **pensée** itère sur la RSN → la sortie refait le trajet
+inverse, et le **miroir** valide que ce qui sort correspond à ce qui est entré (la fluidité n'est pas la fidélité).
 
-[**docwatch**](https://github.com/stephanedenis/docwatch) est le **seul** serveur de documentation du
-dépôt ✓. Il affiche une **collection de documents Markdown** pendant que d'autres processus les écrivent :
-**arbre** de contenu ✓, **rendu** HTML ✓, **rechargement** (le navigateur interroge `/stat` toutes les 3 s ✓,
-comparaison par jetons de version en 64 bits ✓), **épingles** ✓ (`/pins`,
-`~/.config/docwatch/pins.json` ✓ — `docs`, `reports` et `en-cours.md` y sont ✓), **changement de racine** ✓
-(ne peut que **restreindre** la vue ✗), **filtrage** ✓, **images et annexes** ✓, **navigation par URL** ✓
-(`/drave/docs/guide.md`, retour/avant, liens relatifs et ancres, sans rechargement de page), **montages
-multiples** ✓ (`/drave/…`, `/docwatch/…`) et **diagrammes** ✓ (`.mmd`/`.puml` → `<source>.svg`).
+**L'hybridation est le point, pas un détail.** Là où le classique est plus fiable — une opération exacte, une
+recherche exhaustive, une règle —, il est un **bloc classique** à part entière, branché sur le même bus ; là où
+l'intuition aide, un **bloc neuronal**. Le bus fournit le contrat, la trace et la mesure.
 
-| quoi | valeur |
-|---|---|
-| adresse | **http://127.0.0.1:8771/drave/** ✓ et **http://127.0.0.1:8771/docwatch/** ✓ |
-| portée | **127.0.0.1 seulement** ✗ (garantie par construction ✓) |
-| dépôt | [**stephanedenis/docwatch**](https://github.com/stephanedenis/docwatch) ✓ — licence MIT, CI Python 3.9–3.13 |
-| service | `docwatch.service` ✓ (`systemd --user`, `Restart=always` ✓, journal `/tmp/docwatch.log` ✓, config `~/.config/docwatch/config.toml` ✓) |
-| écritures | **aucune** sur les `.md` ✓ ; seules les **épingles** et les **SVG de diagrammes générés** s'écrivent ✓ |
+## 2. Ce que la recherche a établi
 
-**Le 27/10, l'outil a été isolé de Drave** ✓✓ : code, **87 tests**, CI Python 3.9–3.13, README et licence MIT
-dans [**stephanedenis/docwatch**](https://github.com/stephanedenis/docwatch). Ancien nom : `mdserve`
-(paquet `mdserve-local`) ; les commandes sont désormais `docwatch` et `docopen`.
+### 2.1 Le moteur (A) — il est mature
 
-Installation et mise à jour :
+Le format **DRVM** transporte le graphe (en-tête, index, poids, routes) ; la **trace** et le **rejeu** mesurent le
+même événement ; la **consolidation** des activations est **÷886**/**÷355**, exacte ; le **dp4a** est **vivant**
+(`.s32.s32`, ×1,2–1,3, exact) ; le **codec des listes** (`liste-h`) fait **×4,81** (Huffman ×2,10, préfixe −38 %) ;
+le placement lit **7,0 Go/s** en bande (A2.6) ; le **croisement sparse/dense** est mesuré à **~22 %** de densité —
+en dessous les listes gagnent, au-dessus le dense. Les deux chemins restent, la mesure choisit.
 
-```bash
-pipx install --force "git+https://github.com/stephanedenis/docwatch.git"
-pipx reinstall docwatch        # après une évolution du dépôt
-```
+### 2.2 L'intelligence (B) — la langue tient, la pensée cherche
 
-Le service lance le paquet avec `--config ~/.config/docwatch/config.toml --no-browser` ✓. Il n'y a **plus de
-patch hors dépôt** ✓ : les sauvegardes `~/.local/share/docwatch-migration/mdserve.*` ne servent qu'au retour
-arrière ✓.
+Le **bloc langue** : **398 langues à 0,9687**, script 1,0, quatre modes 0,9309/0,8226/0,8784, fusion **0,9954** ;
+le **tagger** 402 **0,9643**, H50 **0,8607**, le lot 612 **0,9572** (+9,47). La **chaîne sémantique** B13 :
+**183/183 portes**, gold neuronal POS **0,9415**. La **pensée** : le décodeur est levé (32,5 vs 26,7) mais le `z`
+ne porte que 1,5–2,6 points ; la **pensée silencieuse** existe (elle bat le jeton) mais la boucle est expansive.
 
-### Montages et diagrammes
+### 2.3 Le natif (N) et les trois mondes (N6) — le cœur de la session
 
-La configuration `~/.config/docwatch/config.toml` déclare les montages :
+**Le natif `drave-n0-rope`** : **34,3 M** paramètres (6 blocs, `d_model` 384, 4 têtes, MoE 8 experts top-2, k-WTA
+0,25, fenêtre 1 024, vocabulaire 256 octets), entraîné **30 000** pas sur **1,017 Go** en **13 331 s CPU** ; PPL
+val **2,4038** ; fenêtre 1 024 : **2,4759 / 2,4373** ; la porte propre reste à 2,7856. Ses **limites** sont
+mesurées : le seuil de capacité (9,23–9,96 M), le négatif à 30 langues, la consigne courte **24/24 vus, 0/4
+tenus**.
 
-```toml
-[[mounts]]
-name = "drave"
-path = "~/Data13TB/stephane/GitHub/Qtrinet"
-label = "Drave"
+**L'écart avec Panini-Nipada** (27/11) : la V14 est **aveugle à l'ordre** (ratio **0,000**), le `z` porte l'ordre
+(0,94–1,05) mais **ne sépare pas le non-sens** (0,86–0,95), le codec DTP a le **même WER** sur des positions
+mélangées (5/5), et il faut **4 548 paramètres par mot** de lexique. **Conclusion : le natif est un petit modèle
+de langue, pas un moteur sémantique ; les atomes sont dans les mots, pas dans l'état.**
 
-[[mounts]]
-name = "docwatch"
-path = "~/Data13TB/stephane/GitHub/Qtrinet/tools/docwatch"
-label = "docwatch"
-```
+**Les trois mondes (N6)** : le **corps RSN** a deux identités (le **sac** invariant 8/8, l'**ordre** 8/8, le hash
+8/8) et **12 refus** nommés ; le statut **Ł3** à **τ = 0,01** (calibré : 5,76 % de faux vrais sous 0,005, 0 au-delà
+de 0,02) ; le **bloc de preuve** 42/42, 36/36 altérés rejetés, rejeu 42/42 (4,27 ms) ; la **composition exécutée**
+8/8 (un texte → M → F → N ; sur la DUDH : article 1 vrai 12/inconnu 1/faux 1, article 3 vrai 9/inconnu 5/faux
+0). **Le lexique français consolidé** : 30 000 paires, couverture **90,4 %**, corr. **0,342** (5 folds), le ridge
+λ=1 **0,0141** (**84×** le hasard, permutation **p 0,032**), transfert Verne **0,220** contre 0,067 (68 % de
+couverture), artefact **0,86 Mo** (float16, sha256, Ȳ, refus) — **le lexique est le gagnant, pas le chef du
+natif** (le MLP torch sur la lecture `mots` : 0,0209, corr +0,088 ; la lecture par token : négative).
 
-Une seule instance sert donc les deux dépôts : `/drave/docs/pilotage/en-cours.md` et `/docwatch/README.md` ✓.
-Les épingles et le filtre temporel suivent le montage courant ✓.
+**La parité Rust** : `drave-core` est std-seul et porte le **SHA-256** (4/4 NIST), le **JSON canonique**, le
+**grand entier** (11 et 32 chiffres), les **11 codes** de refus (12/12 cas identiques au codec Python), la **porte**
+6/6 ; l'option `--rsn` valide **avant** tout chargement.
 
-Les sources **Mermaid** (`.mmd`, `.mermaid`) et **PlantUML** (`.puml`, `.pu`, `.plantuml`) sont converties
-automatiquement en SVG **à côté du source**, en conservant l'extension en affixe :
-`pipeline.mmd` → `pipeline.mmd.svg`, `decision.puml` → `decision.puml.svg` ✓. C'est ce que
-`docs/schemas/README.md` référence ✓. Les blocs Markdown `mermaid` / `puml` sont aussi rendus, via le cache
-et la route `/diagram/<hash>.<affixe>.svg` ✓. Un outil absent laisse le bloc intact ✓.
+### 2.4 Le lecteur (R), les structures (S), la langue (L), les données (D)
 
-Outils installés localement : `~/.local/bin/plantuml` (JAR) et `~/.local/bin/mmdc`
-(`@mermaid-js/mermaid-cli`, Chrome système) ✓. Les chemins sont dans `[diagrams]` ✓.
+La **restitution** v3 : gold S **144/144**, rôles **18/18** ; la **famille** 66,1 % (sœurs 0,619 vs 0,0445) ; les
+**structures** v7 : 61/61 types, 56 tests ; l'**UDHR 418/438** ; les **données** : 10 corpus texte intégral
+(20,53 M articles, 81,2 Go), 1 927 PDF, 3 384 documents.
 
-**Le 27/10, l'ancien `serveur-doc.py` (port 8787, `drave-doc.service`) a été retiré** ✓ : il faisait double
-emploi avec docwatch et n'était pas versionnable indépendamment. La page « où en est » se lit désormais
-directement dans [`docs/pilotage/en-cours.md`](en-cours.md) ✓ — c'est le document épinglé à ouvrir dans docwatch ✓.
-Le code reste dans l'historique Git et une sauvegarde hors dépôt ✓.
+### 2.5 Le coût — deux usages, deux prix
 
-**Ce qui change pour la suite** : toute évolution de la présentation (arbre, rendu, épingles, routes) va dans
-le dépôt public — il est épinglé dans **`tools/docwatch/`** comme sous-module ✓. Drave ne garde **aucun**
-serveur de documentation ✓.
+**149,03 $** de DSH (l'agent) contre **0,148 $** de professeur — **1 005×** ; 60 % au plein tarif, 56 % en lecture
+de cache ; la borne haute **169,41 $**. Le **local** (Qwen3-30B-A3B) : **5/5** outils, **0,42 s** contre **1,34 s**
+(3,2×), **0 $**. 
 
-### Le code est un sous-module de Drave
+## 3. Ce qui s'utilise aujourd'hui — les commandes
 
-Après un clone :
-
-```bash
-git submodule update --init --recursive
-```
-
-Pour faire évoluer une fonctionnalité :
-
-```bash
-cd tools/docwatch
-pytest && ruff check .
-git add -A && git commit -m "…" && git push
-cd ../..
-git add tools/docwatch && git commit -m "DOCWATCH — …"   # pointeur du sous-module
-```
-
-Le service tourne sur une installation **éditable** du sous-module — `pipx install --editable tools/docwatch` —
-donc après une modification Python : `systemctl --user restart docwatch.service` ✓.
-
-### Mesurer un modèle
-
-```bash
-./drave-core/target/release/drave models/Qwen2.5-0.5B-Q8_0.gguf --ppl TEXTE.txt --limit 1024 --ctx 1024 --threads 8
-```
-Donne la **perplexité** ✓, le détail des paires poids × activation, les postes de temps ✓. C'est
-l'instrument de base de tout le dépôt ✓.
-
-### Les portes (les 49 vérifications)
-
-```bash
-bash tools/porte-tableaux.sh        # 2 s : tableaux + liens + fraîcheur de la page vivante
-bash tools/porte-vision.sh          # la tour de vision, en isolation et le projecteur
-bash tools/toutes-les-portes.sh     # la passe complète, ~1 h 34, écrit son REGISTRE
-```
-⚠️ **Ne jamais lire une porte à travers un `tail`** ✗ : le code de sortie devient celui du tuyau ✓
-(leçon payée le 16/10 ✓). La passe écrit désormais `registre.txt` avec chaque code de sortie ✓.
-
-### La vision (le banc)
-
-```bash
-DRAVE_VISION_IMAGE=image.f32 DRAVE_VISION_NOYAU=noyau.f32 \
-  ./drave-core/target/release/drave models/vision/mmproj-Qwen2-VL-2B-Instruct-Q8_0.gguf --banc-vision sortie.bin
-```
-Le chemin image est **vérifié** ✓ (embedding exact, 31 couches à 7,58e-06 en isolation, projecteur à
-0,71 % ✓) — mais ce n'est **pas encore** une vision multimodale utilisable ✗ (§ 2).
-
-### La synthèse théorique (à lire en premier, ou en dernier)
-
-**`docs/theorie/synthese/`** ✓ — **huit chapitres** **vulgarisés** et **quatorze schémas SVG** : l'idée fondatrice, l'anatomie
-interne (régions, liens, bus, horloges), les modes d'exécution et les portes, les douze facultés et les neuf
-apports de biologie, la pensée sans verbaliser (le travail du 16/10), la méthode avec ses cinq pièges, les
-modèles alternatifs de l'entrée-sortie, et les opérations (la négation, la composition, la grappe).
-Entrée : **`docs/theorie/synthese/index.md`** ✓.
-
-⚠️ **Où les schémas s'affichent** ✓ : sur **docwatch** (route `/asset` et réécriture des `src`) ; si une image
-reste cassée, c'est un **cache** ✗ : rechargez avec `Ctrl+Maj+R` ✓ — ou ouvrez directement le fichier
-`docs/theorie/synthese/schemas/vue-ensemble.svg` ✓ (les SVG sont autonomes ✓).
-
-### Les outils de la nuit du 16/10 (langage abstrait, empreinte, pensée itérative)
-
-Tous sont dans `tools/`, documentés dans la fiche `reports/rapport-modele-drave.md`, et leurs pièges
-d'instrument y sont **écrits à côté des chiffres** ✗✓ :
-
-| outil | ce qu'il fait | la commande |
+| quoi | la commande | l'état |
 |---|---|---|
-| `chat.py` ✓ | **parler** au modèle (REPL, historique, coupe la télémétrie) | `python3 tools/chat.py` |
-| `lora_recopie.py` ✓ | apprend au modèle à **recopier** (LoRA, 100,0 % avec contrôle à 0,0 % ✓) | `python3 tools/lora_recopie.py --hf <snapshot> --ids <corpus>` |
-| `empreinte.py` ✓ | l'**empreinte** du texte dans l'état, **avec contre-épreuve** ✓ | `python3 tools/empreinte.py --hf <snapshot> --ids <corpus> --lora /tmp/lora-recopie.pt` |
-| `pont_abstrait.py` ✓ | le **mapping** sortie prélinguistique → entrée postlinguistique (le pont actuel ; la **RSN** visée) (+ balayage par couche et horizon ✓) | `... --hf <snapshot> --ids <corpus> [--couches … --horizons …]` |
-| `pensee_silencieuse.py` ✓ | penser **sans verbaliser** (itération d'état) vs verbaliser | `... --morceau <ids> --amorces … [--pont …]` |
-| `pas_latent.py` ✓ | le **pas** `h_p → h_{p+1}` : contraction et contenu | `... --hf <snapshot> --ids <corpus>` |
-| `boucle_directe.py` ✓ | la boucle **sans pont** (λ, contenu) | `... --hf <modèle> --ids <corpus>` |
-| `operateur_pensee.py` ✓ | l'**opérateur post-hoc** (contractant, λ = 0,997 ✓) | `... --hf <modèle aligné> --ids <corpus>` |
-| `iterer_bloc.py` ✓ | **itérer** un bloc répété : contenu et déplacement ✓ | `... --partage <modèle> --distinct <témoin> --ids <corpus>` |
-| **`banc_lecteur.py`** ✓ | **le banc** : λ de ridge par **validation croisée** ✓ et **batterie de longueurs** ✓ — il transforme un chiffre en **mesure** ✓✓ | `python3 tools/banc_lecteur.py --modeles A,B --ids <corpus> --longueurs 32,64,128,256` |
-| **`lecteur_non_lineaire.py`** ✓ | le lecteur **MLP** (et sa leçon : mal réglé, il **sur-apprend** ✗ — 119,9 % contre 85,2 % pour le ridge ✓) | `... --modeles A,B --ids <corpus>` |
+| **parler au modèle** | `python3 tools/chat.py` (REPL, 0,5 B) | ✅ mais la qualité du 0,5 B est faible (il hallucine) |
+| **mesurer un modèle** | `./drave-core/target/release/drave MODELE.gguf --ppl TEXTE.txt --limit 1024` | ✅ PPL, paires poids × activation, temps |
+| **inspecter un DRVM** | `./drave-core/target/release/drave --drvm-inspect MODELE.drvm` | ✅ en-tête, graphe, tenseurs |
+| **signer / vérifier une RSN** | `python3 tools/rsn_codec.py` (encoder/verifier) ; `drave --rsn DOC.json` | ✅ 12 refus, les deux identités, code 3 |
+| **composer les trois mondes** | `python3 tools/compose_sens.py --articles 3` | ✅ un texte → M → F → N, 8/8 contrôles |
+| **le lexique français** | `python3 tools/lexique_v14.py --verifier reports/lexique-v14-30k.meta.json` | ✅ artefact, 5 folds, transfert |
+| **les portes** | `bash tools/toutes-les-portes.sh` | ✅ 96 portes, 94/2 tolérées |
+| **la documentation** | docwatch, `http://127.0.0.1:8771/drave/` | ✅ la page vivante et les fiches |
 
-⚠️ **Ce que les mesures de la nuit ont appris sur l'instrument** ✓✓ — à lire avant de refaire une mesure :
-un ridge **sous-déterminé** (moins de positions que de coefficients ✓) **interpole** et rend 0,0 % ✓✗ ;
-une cible qui contient **sa propre source** (même position ✓) rend aussi 0,0 % ✓✗ ; un plan de textes qui
-sort du corpus rend « n = 149 » sur 24 demandés ✓✗ ; et un **λ fixé** rend les chiffres dépendants des
-réglages (**104,3** à longueur 64, **87,0** à 128 ✓✗). Dans les quatre cas, la même règle sauve la mesure :
-**écrire à côté du chiffre ce qui pourrait le rendre faux** ✓✓.
+**Ce que cela ne fait pas encore** : répondre avec la qualité d'un 3–7 B ; servir une API HTTP ; signer un dossier
+entier automatiquement ; penser sans verbaliser ; voir une image de bout en bout.
 
-Et l'entraîneur a gagné **quatre** options pour ce programme ✓ : `--alignement λ` (unifier entrée et
-sortie ✓), `--partage` (bloc répété ✓), `--recurrence-max T` (entraîner **sur** l'itération ✓), et
-`--kwta`/`--signes` (les contraintes biologiques ✓).
+## 4. L'utilisation potentielle — six usages réels
 
-### Les facultés du « cerveau » (la recherche)
+1. **L'assistant local** — le chat frugal (0,5 B aujourd'hui, 3–7 B demain), **0 $**, **hors ligne**, la vie privée
+   par construction. 
+2. **Les documents sémantiques** — la **RSN** : le corps **exact** (le sac, l'ordre), l'**annotation floue** (les
+   degrés, le statut Ł3, l'inconnu), la **trace**. Un document qu'on peut **vérifier** (le hash, le produit), pas
+   seulement lire. L'usage : l'archivage, le juridique, la chaîne de preuve.
+3. **La vérification** — le produit de premiers et le hash : deux identités, douze refus, une porte. Un
+   document altéré est **refusé** (`RSN_HASH`), et le refus est **nommé**. L'usage : l'intégrité d'une archive, la
+   comparaison de versions.
+4. **Le poste frugal** — le CPU, le MoE, les 34,3 M, le DRVM : un moteur qui tourne **sans GPU** et dont le coût
+   suit l'activité. L'usage : la machine modeste, le bord, l'embarqué.
+5. **La composition** — un texte → les **atomes** (avec les statuts vrai/inconnu/faux) → la **porte**. L'usage :
+   l'analyse d'un texte par les trois mondes, l'audit d'une traduction, la mesure de la couverture.
+6. **L'observabilité** — la trace, le diff **par couche**, le rejeu. L'usage : savoir **où** un calcul diverge,
+   comparer deux versions, diagnostiquer.
 
-Chaque faculté a **sa fiche** (`reports/`) et **sa porte** ✓ : consolidation et sommeil (C7 ✓),
-homéostasie E9 ✓, cycle C2 ✓, mémoire épisodique C6 ✓, bus C5 ✓, budgets C10 ✓, topologie C1 ✓.
-Point d'entrée : le chapitre 4 de la synthèse (`docs/theorie/synthese/04-les-facultes-et-la-biologie.md`) pour la
-carte courante, l'ancienne carte archivée (`docs/archive/cerveau-facultes.md`) pour l'historique, et
-`tools/boucle-cerveau.sh` pour la chaîne.
+## 5. Le plan vers le quotidien — quatre phases
 
-### Le journal et l'état
+**Les principes** : l'ordre est la **valeur** et les **dépendances**, jamais une date ; chaque phase a une
+**mesure** et un **critère de sortie** ; le local d'abord ; le **mesuré** avant le raconté ; les négatifs sont
+écrits.
 
-`docs/pilotage/en-cours.md` (**la page vivante** ✓, servie par le serveur ✓) et `docs/pilotage/roadmap.md` (le plan) ;
-l'ancien état complet est archivé (`docs/archive/etat-cerveau.md`) ; `journal/AAAA-MM-JJ.md` est le récit
-du jour ✓. **Une porte vérifie que la page vivante date du dernier commit** ✓✓ : un cycle qui commite sans
-la mettre à jour **échoue** ✓.
+### Phase 0 — le socle (les jours qui viennent)
 
-## 2. ❌ Ce qui manque, par ordre de ce que ça coûte
+**Objectif** : une commande unique, un modèle qui répond, des documents qu'on signe.
 
-| # | ce qui manque | ce que ça bloque | ce que ça coûte |
+| action | la commande / le livrable | le critère |
+|---|---|---|
+| un **CLI `drave`** qui expose l'existant | `drave sign`, `drave verify`, `drave compose`, `drave chat`, `drave serve`, `drave search` (un wrapper des outils) | les 6 sous-commandes passent |
+| **`--aide` et `--silence`** dans le moteur | deux drapeaux, la reconstruction, la passe | la commande se découvre sans lire la source |
+| un **modèle 3–7 B** | le télécharger (quantifié), le tester avec `chat.py` | 10 questions, les réponses tiennent |
+| **le premier dossier signé** | 100 documents → la RSN → la vérification | 0 faux refus, 0 altération non détectée |
+
+**La première action** : le wrapper `drave` (les sous-commandes `sign`/`verify`/`compose`/`chat`/`serve`/`search`)
+— il ne demande **aucune** recherche, seulement l'assemblage de ce qui existe.
+
+### Phase 1 — la boucle documentaire (les semaines)
+
+**Objectif** : un dossier vivant où chaque document est **signé**, **annoté**, **retrouvable**, **vérifiable**.
+
+- Un **observateur de dossier** : chaque fichier nouveau → le corps RSN (les mots, l'ordre, les niveaux) + la
+  **signature** (le produit, le hash) + l'**annotation** (les degrés, le statut, l'inconnu) + la **trace**.
+- Un **index** : la recherche par les atomes, les statuts, les degrés ; la comparaison de deux versions (le diff
+  nommé).
+- La **vérification** : `drave verify` sur le dossier ; un rapport des refus (les 12 codes).
+- La **mesure** : 1 000 documents, le temps de signature, les erreurs détectées, les faux refus.
+- **Le critère de sortie** : un dossier réel (les documents personnels ou juridiques) que l'on **ouvre, vérifie et
+  interroge** sans le code.
+
+### Phase 2 — le modèle au service du sens (les mois)
+
+**Objectif** : que le modèle **ajoute** au lexique, pas qu'il le remplace.
+
+- **Le lexique dans la composition** : `compose_sens` lit l'artefact (0,86 Mo) et le ridge (0,0141) ; la
+  couverture et les statuts sont mesurés sur les documents de la phase 1.
+- **Le 3–7 B** : le chat de qualité, le français, le multilingue (les 398 langues du bloc langue).
+- **Le natif plus grand** (le palier 1, 100–150 M, 3–6 Go) : si et seulement si le lecteur (R) et la porte propre
+  le justifient ; N5 reste **gelé** tant que R11 n'a pas tranché.
+- **La mesure** : la corr. du lexique sur les documents réels, la composition (les statuts), le transfert.
+
+### Phase 3 — le produit (les trimestres)
+
+**Objectif** : un service utilisable par d'autres, pas seulement par l'auteur.
+
+- Le **serveur d'inférence** (`drave serve`, HTTP), le contrat d'API, la file.
+- La **privacy** : le local par défaut, le réseau local, la clé.
+- La **mesure du quotidien** : les tâches, le temps gagné, les erreurs attrapées, les documents signés.
+- **Le critère de sortie** : une semaine d'usage réel, les chiffres dans le journal.
+
+### La mesure du quotidien
+
+Chaque jour : les **tâches** (le document signé, la question posée, la vérification), le **temps** (la signature,
+la recherche), les **erreurs** (les refus justes, les faux refus), et **ce qui a manqué** (le modèle, la commande).
+Chaque semaine : la revue — ce qui a servi, ce qui n'a pas servi, la prochaine action. **C'est le seul juge** : un
+usage qui ne sert pas une tâche réelle n'est pas un usage.
+
+## 6. Ce qui manque encore, par ordre de coût
+
+| # | ce qui manque | ce que ça bloque | le coût |
 |---|---|---|---|
-| 1 | **un modèle plus gros** (le seul texte disponible fait **0,5 B** ✓) | toute réponse de qualité ✗ : le 0,5 B hallucine (« créé par Anthropic » ✓) et radote ✓ | télécharger un 3-7 B quantifié ✓ + vérifier la mémoire (16 Go ✓) — **le plus rentable** ✓ |
-| 2 | **la vision multimodale de bout en bout** ✗ | poser une question **sur une image** ✗ — le chemin image est vérifié ✓ mais le **mRoPE** du modèle de langue manque ✗ | **cadré en 4 pas, 3 faits** ✓ (`rapport-vision-qwen2vl.md` § 4) : valeurs d'or ✓ puis branchement (une édition ✓) puis vérification ✓ |
-| 3 | **un serveur d'inférence** (HTTP) ✗ | appeler Drave depuis un autre programme ✗ | il n'existe **que** le serveur de documentation ✓ ; un `--serveur` d'inférence est un ajout ✓ |
-| 4 | **`--aide` et un mode silencieux dans le moteur** ✗ | la commande exacte se **découvre dans la source** ✗ | un drapeau `--silence` ✓ + une aide ✓ — petit, mais **c'est le moteur** ✓ (reconstruction + passe ✓) |
-| 5 | **la pensée sans verbaliser** ✗ | penser sans passer par les jetons ✗ | **recherche, mesurée** ✓ : le langage abstrait **existe** ✓ (il bat le jeton ✓), mais **la boucle est expansive** ✗ — il faut apprendre une **dynamique contractante** ✓ (`rapport-pensee-silencieuse.md` ✓) |
-| 6 | **un seul cerveau, pas de « produit »** ✗ | un usage « clé en main » des facultés ✗ | les facultés sont des **outils et des portes** ✓, pas un service ✓ — c'est un choix de conception, pas un oubli ✓ |
+| 1 | **un modèle 3–7 B** | la qualité des réponses (le 0,5 B hallucine) | le télécharger (quantifié), le tester — **le plus rentable** |
+| 2 | **un serveur d'inférence** (HTTP) | appeler Drave depuis un autre programme | un `--serve` (le moteur l'a presque) |
+| 3 | **`--aide` / `--silence`** | la commande se découvre dans la source | deux drapeaux, une passe |
+| 4 | **la boucle documentaire** | signer un dossier entier automatiquement | l'observateur + l'index (Phase 1) |
+| 5 | **la consigne du natif** (0/4) | un natif qui « suit » une consigne | le palier 1 (le corpus épinglé, le run à époques égales) |
+| 6 | **la vision de bout en bout** | poser une question sur une image | le mRoPE (3 pas sur 4 sont faits) |
+| 7 | **le « produit »** (un seul cerveau) | un usage clé en main des facultés | un choix de conception |
 
-## 3. Le chemin le plus court vers « je peux m'en servir »
+## 7. La vérité de l'ensemble
 
-1. **`tools/chat.py`** ✓ — c'est fait, et c'est utilisable **maintenant** ✓ (avec un 0,5 B ✓) ;
-2. **un modèle 3-7 B** ✓ — c'est ce qui change le plus la valeur perçue ✓ (une commande à vérifier,
-   pas un développement ✓) ;
-3. **le mRoPE** ✓ — c'est ce qui ouvre la vision **utilisable** ✓ (3 pas sur 4 sont faits ✓) ;
-4. **`--silence` + `--aide` dans le moteur** ✓ — pour que le moteur soit **lisible** par ses utilisateurs ✓.
+**Ce qui est solide** : le moteur (les formats, la trace, le rejeu, les portes), la RSN (les deux identités, les
+refus, la parité Rust), le lexique (le 5 folds, la permutation, le transfert), le bloc langue (398 langues, le
+tagger), les données.
+
+**Ce qui est fragile** : le natif (petit, la consigne 0/4, les atomes dans les mots), la pensée (la boucle
+expansive), la vision (le mRoPE), le « produit » (les facultés sont des outils, pas un service).
+
+**La leçon de la session** : **la structure bat la taille** — le lexique (0,342) bat le chef du natif (0,0209), la
+RSN range ce que le modèle ne porte pas, et la porte refuse ce que le modèle ne sait pas. Le chemin vers le
+quotidien n'est pas un plus gros modèle : c'est **l'assemblage de ce qui est mesuré** (la RSN, le lexique, la
+composition, les portes) et **un modèle 3–7 B pour la langue**.
+
+## 8. Où lire la suite
+
+- **Comprendre** : [la vision](../theorie/vision.md) · [la synthèse en huit chapitres](../theorie/synthese/index.md) ·
+  [les trois mondes](../theorie/trois-mondes.md) · [la RSN](../implantation/format-rsn.md).
+- **L'état et les preuves** : [en-cours](en-cours.md) · [la roadmap](roadmap.md) · [reports/](../../reports/README.md) ·
+  [le journal](../../journal/).
+- **Les fiches de ce document** : [l'écart natif/Nipada](../../reports/rapport-ecart-natif-nipada.md) ·
+  [le lexique consolidé](../../reports/rapport-lexique-consolide.md) · [la composition](../../reports/rapport-composition-sens.md) ·
+  [la parité Rust](../../reports/rapport-parite-rust.md) · [le banc des trois mondes](../../reports/rapport-banc-trois-mondes.md).
