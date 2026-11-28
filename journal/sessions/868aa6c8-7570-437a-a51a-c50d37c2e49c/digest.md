@@ -7542,3 +7542,32 @@ revue de documentation · 873 fiche(s) · 1305 JSON · 136 doc(s) · 95 porte(s)
 ⏵ Clôture de la nuit : l'état à jour (95 portes, 93/95, 2 tolérées) et le commit
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib, re\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\ns=s.replace(\"**Mis à jour : 2026-11-27, 19 h 15 HNE (N6 : porte RSN dans le moteur (4/4) ; 95 portes ; passe complète à 5 h)**\",\n  … [1563 caractères tronqués]`
+
+  ```
+ok
+  ✅ état court, structuré, multi-session et reprenable
+[s/v7 e0ff01fde] ÉTAT — NUIT CLOSE : 95 PORTES, 93/95, LES 2 ROUGES SONT TOLÉRÉES (indice, melange) ; porte-rsn VERTE ; LES RÉSULTATS N6 SONT DANS L'ÉTAT
+ 6 files changed, 530 insertions(+), 15 deletions(-)
+ create mode 100644 journal/2026-11-28/README.md
+07:00
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls journal/2026-11-28/; cat journal/2026-11-28/README.md | head -12", "description": "Inspect the new day journal folder"}`
+
+  ```
+README.md
+# 2026-11-28
+
+> **Généré** par `tools/journal_auto.py` — index de la journée, dans le dossier
+> [`journal/2026-11-28/`](README.md). Le récit écrit à la main est conservé plus bas, dans
+> le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
+> [l'index des sessions](../README.md#sessions).
+
+**0 commits** · **1 session(s)** · **0 thème(s)**
+
+## Thèmes du jour
+
+| thème | commits | fichier |
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('journal/2026-11-28/README.md'); s=p.read_text()\nnote = \"\"\"\n**La nuit du 27 au 28/11 — N6, les trois mondes.** La session autonome a livré quatre résultats\nmesurés et committés,  … [1994 caractères tronqués]`

@@ -5,12 +5,13 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**0 commits** · **1 session(s)** · **0 thème(s)**
+**1 commits** · **1 session(s)** · **1 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
+| memoire | 1 | [memoire.md](memoire.md) |
 
 ## Sessions DSH
 
@@ -18,8 +19,34 @@
 |---|---|---|---|---|
 | `868aa6c8-7570-437a-a51a-c50d37c2e49c` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 22.8 h | [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md) |
 
+## Tous les commits (heure réelle)
+
+| heure | commit | fait |
+|---|---|---|
+| 06:58 | `e0ff01fde` | ÉTAT — NUIT CLOSE : 95 PORTES, 93/95, LES 2 ROUGES SONT TOLÉRÉES (indice, melange) ; porte-rsn VERTE ; LES RÉSULTATS N6 SONT DANS L'ÉTAT |
+
 ## Le récit de la journée (écrit à la main)
 
 <!-- notes -->
+**La nuit du 27 au 28/11 — N6, les trois mondes.** La session autonome a livré quatre résultats
+mesurés et committés, puis la passe complète des portes.
 
+1. **N6.3c — le lexique V14 français élargi** (30 000 paires FR/EN filtrées) : couverture **90,4 %**
+   (contre 57,4 %), corrélation **0,346**, MRR **2,3×** le hasard, **p 0,010** ; mais les top mots
+   sont des **noms** — le grand corpus achète la statistique, pas le sens.
+2. **N6.3e — le ridge** : le retrieval **triple** (MRR 0,0288 contre 0,0094 au centroïde) ; le profil
+   ne change pas (0,342).
+3. **N6.3b — le chef `v14`** : négatif (MRR 0,0169 contre 0,0219 au lexique, p 0,317) ;
+   **N6.3b2** : la lecture `mots` (fins de mots) est la meilleure ; **la validation 5 folds** tempère
+   (0,0183 ± 0,0009, l'avantage sur `z` est dans le bruit ; le lexique gagne 0,0262 ± 0,0027).
+4. **N6.4 — le bloc `preuve`** : 42/42, 36/36, rejeu 42/42, 4,27 ms.
+5. **N6.6 — le banc à trois colonnes** et **N6.6c — la porte RSN** : le moteur refuse un sens invalide
+   (4/4, code 3) ; `porte-rsn` est **verte** dans la passe complète.
+
+**La passe de 5 h** : **95 portes**, **93/95**, les 2 rouges (`indice`, `melange`) sont **tolérées**
+par `references-non-regression.md` ; `vision` verte (564 s) ; `registre work/portes-1128-05h00/`.
+
+**La conclusion honnête** : le modèle ne bat pas le lexique, mais la **lecture** qui marche est
+identifiée (`mots`), le **flou** est calibré (τ_haut 0,01) et la **porte** du format tient. Le
+programme N6 a ses trois colonnes, son banc, et un maillon faible nommé.
 <!-- /notes -->

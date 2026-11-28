@@ -9,12 +9,12 @@
 | Début | 2026-11-27 08:10 |
 | Durée | 22.8 h |
 | Tours | 11 |
-| Messages | 474 |
-| Appels d'outils | 447 |
+| Messages | 476 |
+| Appels d'outils | 449 |
 | Fichiers touchés | 20 |
-| Commandes | 402 |
+| Commandes | 404 |
 | Sous-agents | 0 |
-| Commits | 25 |
+| Commits | 26 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -461,7 +461,7 @@ Rien à forcer : les 95 portes tournent à 5 h, la veille me réveillera, l'éta
 
 ### Tour 11 — <goal_round> Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à … [1040 caractères tronqués]
 
-*79 appels d'outils.* Actions notables :
+*81 appels d'outils.* Actions notables :
 
 - bash — Wait 10 min
 - bash — Write and launch 5-fold validation, saving states
@@ -477,7 +477,7 @@ Rien à forcer : les 95 portes tournent à 5 h, la veille me réveillera, l'éta
 - bash — Wait and show countdown to the 5h gates
 - bash — Wait, check RAM and countdown
 - bash — Wait, check gate job elapsed and night artifacts
-- … et 36 autres
+- … et 38 autres
 
 **Synthèse produite :**
 
@@ -552,7 +552,7 @@ Rien à forcer : les 95 portes tournent à 5 h, la veille me réveillera, l'éta
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 362 autres
+- … et 364 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -654,4 +654,5 @@ Rien à forcer : les 95 portes tournent à 5 h, la veille me réveillera, l'éta
 - ÉTAT — LA CONSIGNE DU MATIN EST INSCRITE (LIRE LES 95 PORTES, CORRIGER LES COMPTEURS, CLORE)" 2>&1 | tail -2; date '+%H:%M'
 - ÉTAT — LA CONSIGNE DU MATIN EST INSCRITE (LIRE LES 95 PORTES, CORRIGER LES COMPTEURS, CLORE)" 2>&1 | tail -2; date '+%H:%M'
 - ÉTAT — NUIT CLOSE : 95 PORTES, 93/95, LES 2 ROUGES SONT TOLÉRÉES (indice, melange) ; porte-rsn VERTE ; LES RÉSULTATS N6 SONT DANS L'ÉTAT" 2>&1 | tail -3; date '
+- JOURNAL — LA NUIT N6 : QUATRE RÉSULTATS ET 95 PORTES (93/95, 2 TOLÉRÉES) ; LE LEXIQUE GAGNE, LA LECTURE mots EST LA MEILLEURE" 2>&1 | tail -3; date '+%H:%M'
 
