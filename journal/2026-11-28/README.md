@@ -5,13 +5,13 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**6 commits** · **1 session(s)** · **4 thème(s)**
+**7 commits** · **1 session(s)** · **4 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
-| docs | 1 | [docs.md](docs.md) |
+| docs | 2 | [docs.md](docs.md) |
 | memoire | 1 | [memoire.md](memoire.md) |
 | modele | 2 | [modele.md](modele.md) |
 | portes | 2 | [portes.md](portes.md) |
@@ -32,6 +32,7 @@
 | 08:28 | `07fa223f5` | N6.6e — LA COMPOSITION EXÉCUTÉE : UN TEXTE TRAVERSE M (PRODUIT, HASH) → F (DEGRÉS, Ł3, INCONNU) → N (PORTE) ; 8/8 CONTRÔLES |
 | 08:32 | `ab42278ef` | N6.3e2 — LE FILTRE DE NOMS NE PAIE PAS (0,0243 CONTRE 0,0262, 4 FOLDS SUR 4) ; LES NOMS PORTENT DU SIGNAL DE PAIRE, LA LONGUEUR EST MARGINALE |
 | 08:40 | `efea1a6b4` | N6.3e3 — LE RIDGE EST CONTRÔLÉ : MRR 0,0256 CONTRE UN NUL DE 0,0158 (HASARD 0,0164), p 0,032 ; LE NUL EST PLAT, L'APPARIEMENT PORTE LE SIGNAL |
+| 08:44 | `21cd9f28b` | ÉTAT — LA PARITÉ RUST (N6.6d) EST NOMMÉE : drave-core EST STD-SEUL, IL FAUT SHA-256 ET GRAND ENTIER PURS |
 
 ## Le récit de la journée (écrit à la main)
 
@@ -76,4 +77,10 @@ le « les noms dominent » décrivait les extrêmes. Le levier reste le ridge (0
 2 000 paires, nul (30 permutations) **0,0158 ± 0,0021** — le **hasard** (0,0164) —, observé au-dessus du
 maximum du nul, **p 0,032**. Le signal vient de l'appariement, pas de la structure des comptes. La
 limite nommée de N6.3e est close ; reste la parité Rust de la porte RSN.
+
+**N6.6d — la brique SHA-256 du Rust (8 h 55).** `drave-core` est std-seul : la parité de la porte RSN
+demande des briques pures. La première est en place : un SHA-256 FIPS 180-4, **4/4** vecteurs NIST
+(dont la frontière de bloc à 1 000 octets), et sur le corps canonique d'un vrai document RSN le
+**même hash** que le codec Python et que `sha256sum` (`4cfe5c19…`). Restent le grand entier (le
+produit de premiers), le JSON canonique et les 12 refus.
 <!-- /notes -->

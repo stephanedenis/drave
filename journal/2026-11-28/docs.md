@@ -4,11 +4,12 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (1)
+## Commits du jour (2)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 07:04 | `e72ea9c77` | ÉTAT — L'EN-TÊTE PASSE AU 28/11 (LA COLLISION AVEC LA SESSION 10 h 12 EST RÉSOLUE ; LE RESTE DE L'ÉTAT ÉTAIT À JOUR) | `en-cours.md`, `README.md`, `memoire.md` (+6) |
+| 08:44 | `21cd9f28b` | ÉTAT — LA PARITÉ RUST (N6.6d) EST NOMMÉE : drave-core EST STD-SEUL, IL FAUT SHA-256 ET GRAND ENTIER PURS | `en-cours.md`, `roadmap.md`, `README.md` (+9) |
 
 ## Sessions actives ce jour
 

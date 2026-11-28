@@ -8,13 +8,13 @@
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
 | Durée | 24.6 h |
-| Tours | 14 |
-| Messages | 510 |
-| Appels d'outils | 475 |
+| Tours | 15 |
+| Messages | 520 |
+| Appels d'outils | 483 |
 | Fichiers touchés | 20 |
-| Commandes | 426 |
+| Commandes | 434 |
 | Sous-agents | 0 |
-| Commits | 31 |
+| Commits | 32 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -55,6 +55,8 @@
 **Tour 13** — <goal_round> Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journal ; (2) fermer les limites nommées : le filtre IDF/noms du lexique françai … [725 caractères tronqués]
 
 **Tour 14** — <goal_round> Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journal ; (2) fermer les limites nommées : le filtre IDF/noms du lexique françai … [725 caractères tronqués]
+
+**Tour 15** — <goal_round> Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journal ; (2) fermer les limites nommées : le filtre IDF/noms du lexique françai … [725 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -614,7 +616,52 @@ Deux items de la clôture des limites restent : le **contrôle par permutation d
 
 **Synthèse produite :**
 
-⏵ La parité Rust est un chantier à part : `drave-core` est std-seul (pas de crates) — je nomme la contrainte
+⏵ Le ridge est contrôlé (p=0,032) ; la parité Rust est un chantier nommé, le goal reste actif
+
+\## N6.3e3 — le contrôle du ridge
+
+Sur les 2 000 paires sauvées, le ridge sparse (λ=1) a maintenant son contrôle par permutation :
+
+| mesure | valeur |
+|---|---:|
+| **ridge observé** | corr +0,134 · MRR **0,0256** |
+| nul (30 permutations) | **0,0158 ± 0,0021** (max 0,0201) |
+| hasard du retrieval | 0,0164 |
+| **p** | **0,032** |
+
+Le nul est **au niveau du hasard** et l'observé **dépasse son maximum** : le signal vient de l'appariement, pas de la structure des comptes. La limite nommée de N6.3e est **close**.
+
+\## La parité Rust — évaluée et nommée
+
+`drave-core` est **std-seul** (aucune dépendance, par choix du dépôt). La parité de la porte RSN demanderait donc d'y porter **un SHA-256**, **un grand entier** (les produits de premiers font des centaines de chiffres) et le **JSON canonique** — en pur Rust : c'est un chantier **multi-heures**, pas une session. La contrainte est inscrite dans la roadmap et dans l'état (N6.6d), pour qu'elle ne soit pas redécouverte.
+
+\## Où en est le goal
+
+| item | état |
+|---|---|
+| (1) la composition exécutée (M→F→N, 8/8) | ✅ |
+| (2) filtre de noms | ✅ (négatif, la limite est close) |
+| (2) contrôle du ridge | ✅ (p 0,032) |
+| (2) parité Rust | ⏳ **chantier nommé** (std-seul : SHA-256 + grand entier purs) |
+
+Le goal **reste actif** ; le prochain round peut attaquer la parité Rust, ou attendre votre arbitrage. Vérifications : revue de documentation **✅** (876 fiches / 1308 JSON), état **✅** (1 682 mots), commits `ab42278ef`, `21cd9f28b`.
+
+### Tour 15 — <goal_round> Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un  … [1005 caractères tronqués]
+
+*8 appels d'outils.* Actions notables :
+
+- bash — Check Rust toolchain, existing hash and binary
+- bash — Inspect Rust module declarations and main entry
+- bash — Find module declarations in Rust main
+- bash — Add SHA-256 module and CLI, build the Rust engine
+- bash — Run SHA-256 tests and compare with Python
+- bash — Write the Rust parity fiche and update docs
+- bash — Shorten the N6 bullet under 80 words
+- bash — Commit the Rust SHA-256 brick
+
+**Synthèse produite :**
+
+⏵ La brique SHA-256 est bit-exacte (4/4 vecteurs NIST, hash du corps RSN identique) — fiche et commit
 
 ## 3. Travail accompli
 
@@ -685,7 +732,7 @@ Deux items de la clôture des limites restent : le **contrôle par permutation d
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 386 autres
+- … et 394 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -794,4 +841,5 @@ Deux items de la clôture des limites restent : le **contrôle par permutation d
 - N6.3e2 — LE FILTRE DE NOMS NE PAIE PAS (0,0243 CONTRE 0,0262, 4 FOLDS SUR 4) ; LES NOMS PORTENT DU SIGNAL DE PAIRE, LA LONGUEUR EST MARGINALE" 2>&1 | tail -3; d
 - N6.3e3 — LE RIDGE EST CONTRÔLÉ : MRR 0,0256 CONTRE UN NUL DE 0,0158 (HASARD 0,0164), p 0,032 ; LE NUL EST PLAT, L'APPARIEMENT PORTE LE SIGNAL" 2>&1 | tail -3; d
 - ÉTAT — LA PARITÉ RUST (N6.6d) EST NOMMÉE : drave-core EST STD-SEUL, IL FAUT SHA-256 ET GRAND ENTIER PURS" 2>&1 | tail -2; date '+%H:%M'
+- N6.6d — LA BRIQUE SHA-256 DU RUST EST BIT-EXACTE (4/4 NIST, HASH D'UN VRAI CORPS RSN IDENTIQUE AU CODEC PYTHON) ; RESTENT LE GRAND ENTIER, LE JSON CANONIQUE ET 
 

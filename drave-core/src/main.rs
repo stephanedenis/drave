@@ -91,6 +91,7 @@ mod topologie;
 mod trace_globale;
 mod episodique;
 mod bus;
+mod sha256;
 
 use engine::{matvec_dense, matvec_shift_add, Pool, SparseVec};
 use gguf::Gguf;
@@ -122,6 +123,20 @@ fn rapport_hebb_diff(mdl: &model::Model) {
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
+    if args.get(1).map(|s| s.as_str()) == Some("--sha256") {
+        let (data, nom) = if args.get(2).map(|s| s.as_str()) == Some("--texte") {
+            (args.get(3).cloned().unwrap_or_default().into_bytes(), "texte".to_string())
+        } else {
+            let f = match args.get(2) {
+                Some(f) => f.clone(),
+                None => { eprintln!("usage: drave --sha256 FICHIER | --sha256 --texte TEXTE"); std::process::exit(2); }
+            };
+            let d = std::fs::read(&f).unwrap_or_else(|e| { eprintln!("lecture {f} : {e}"); std::process::exit(2); });
+            (d, f)
+        };
+        println!("{}  {}", sha256::hex_digest(&data), nom);
+        return;
+    }
     if args.len() < 2 {
         eprintln!("usage: drave <modele.gguf|dossier-de-clusters> [--matrix NOM] [--threads N]");
         eprintln!("       drave --drvm-inspect MODELE.drvm  en-tête, graphe et tenseurs DRVM");

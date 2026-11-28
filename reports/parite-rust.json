@@ -1,0 +1,22 @@
+{
+ "schema": "drave.parite-rust",
+ "version": 1,
+ "date": "2026-11-28",
+ "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+ "brique": "SHA-256 pur std (FIPS 180-4)",
+ "tests_nist": {
+  "vecteurs": 4,
+  "passes": 4
+ },
+ "comparaison": {
+  "corps_rsn_sha256_attendu": "4cfe5c1924e9406d8d41ba32c14a26f1a007eaeac27e791fc4e841c738ec08e1",
+  "corps_rsn_sha256_rust": "4cfe5c1924e9406d8d41ba32c14a26f1a007eaeac27e791fc4e841c738ec08e1",
+  "sha256sum": "4cfe5c1924e9406d8d41ba32c14a26f1a007eaeac27e791fc4e841c738ec08e1",
+  "egal": true
+ },
+ "reste": [
+  "le grand entier (produit de premiers)",
+  "le JSON canonique",
+  "la logique des 12 refus"
+ ]
+}

@@ -8161,3 +8161,202 @@ panic = "abort"
 ⏵ La parité Rust est un chantier à part : `drave-core` est std-seul (pas de crates) — je nomme la contrainte
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/roadmap.md'); s=p.read_text()\ns=s.replace(\"**N6.3e3** le ridge est **contrôlé** (p 0,032) ([fiche](../../reports/rapport-ridge-permutation.md)) |\",\n            \"**N … [1143 caractères tronqués]`
+
+  ```
+ok
+  ✅ état court, structuré, multi-session et reprenable
+[s/v7 21cd9f28b] ÉTAT — LA PARITÉ RUST (N6.6d) EST NOMMÉE : drave-core EST STD-SEUL, IL FAUT SHA-256 ET GRAND ENTIER PURS
+ 12 files changed, 75 insertions(+), 22 deletions(-)
+08:46
+  ```
+
+### 🤖 Assistant
+
+⏵ Le ridge est contrôlé (p=0,032) ; la parité Rust est un chantier nommé, le goal reste actif
+
+## N6.3e3 — le contrôle du ridge
+
+Sur les 2 000 paires sauvées, le ridge sparse (λ=1) a maintenant son contrôle par permutation :
+
+| mesure | valeur |
+|---|---:|
+| **ridge observé** | corr +0,134 · MRR **0,0256** |
+| nul (30 permutations) | **0,0158 ± 0,0021** (max 0,0201) |
+| hasard du retrieval | 0,0164 |
+| **p** | **0,032** |
+
+Le nul est **au niveau du hasard** et l'observé **dépasse son maximum** : le signal vient de l'appariement, pas de la structure des comptes. La limite nommée de N6.3e est **close**.
+
+## La parité Rust — évaluée et nommée
+
+`drave-core` est **std-seul** (aucune dépendance, par choix du dépôt). La parité de la porte RSN demanderait donc d'y porter **un SHA-256**, **un grand entier** (les produits de premiers font des centaines de chiffres) et le **JSON canonique** — en pur Rust : c'est un chantier **multi-heures**, pas une session. La contrainte est inscrite dans la roadmap et dans l'état (N6.6d), pour qu'elle ne soit pas redécouverte.
+
+## Où en est le goal
+
+| item | état |
+|---|---|
+| (1) la composition exécutée (M→F→N, 8/8) | ✅ |
+| (2) filtre de noms | ✅ (négatif, la limite est close) |
+| (2) contrôle du ridge | ✅ (p 0,032) |
+| (2) parité Rust | ⏳ **chantier nommé** (std-seul : SHA-256 + grand entier purs) |
+
+Le goal **reste actif** ; le prochain round peut attaquer la parité Rust, ou attendre votre arbitrage. Vérifications : revue de documentation **✅** (876 fiches / 1308 JSON), état **✅** (1 682 mots), commits `ab42278ef`, `21cd9f28b`.
+
+
+## Tour 15
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journal ; (2) fermer les limites nommées : le filtre IDF/noms du lexique français, le contrôle par permutation du ridge, et la parité Rust de la porte RSN. Chaque étape doit être mesurée, écrite, committée ; s'arrêter sur l'objectif atteint ou un blocage nommé."
+Round: 3/200
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 3 : évaluation précise de la brique SHA-256 du moteur Rust (peut-être déjà là)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cargo --version 2>/dev/null || echo \"pas de cargo\"; echo \"=== hash dans le Rust ===\"; grep -rn \"fn sha\\|sha256\\|Sha256\\|fn hash\\|u128\\|u64.*mul\" drave-core/src/*.rs 2>/dev/null | head -12; echo \"=== fichiers ===\"; ls dra … [184 caractères tronqués]`
+
+  ```
+cargo 1.99.1 (5f94df478 2026-08-27)
+=== hash dans le Rust ===
+drave-core/src/gguf.rs:875:    pub fn shard_de(nom: &str) -> Option<(String, usize, usize)> {
+drave-core/src/gguf.rs:934:    pub fn shards_presents(path: &Path) -> Option<(usize, usize)> {
+drave-core/src/gguf.rs:2636:    fn shards_reconnus_et_rassembles() {
+drave-core/src/main.rs:7882:                    let h = (*c as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15) >> 32;
+drave-core/src/model.rs:6769:            (kvl * qkn + vd * kvl + vd) as u64        // k_b (scores) + v_b (sortie) + accumulation
+drave-core/src/native.rs:686:            for b in n.bytes() { h ^= b as u64; h = h.wrapping_mul(0x100000001b3); }
+drave-core/src/native.rs:688:                for b in v.to_le_bytes() { h ^= b as u64; h = h.wrapping_mul(0x100000001b3); }
+=== fichiers ===
+bus.rs
+clusters.rs
+drvm.rs
+engine.rs
+engram.rs
+episodique.rs
+formats.rs
+gguf.rs
+gpu.rs
+kimi_k3.rs
+liste_h.rs
+list.rs
+main.rs
+materiel.rs
+model.rs
+mrope.rs
+native.rs
+placement.rs
+tokenizer.rs
+topologie.rs
+trace_globale.rs
+=== binaire ===
+-rwxr-xr-x. 2 stephane stephane 3316992 26 nov 18:06 drave-core/target/release/drave
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '1,30p' drave-core/src/main.rs | grep -n \"^mod\\|^use\"; echo \"=== fn main ===\"; sed -n '120,135p' drave-core/src/main.rs", "description": "Inspect Rust module declarations and main entry"}`
+
+  ```
+=== fn main ===
+    if let Ok(c) = std::env::var("DRAVE_HEBB_SAUVER") { hd.sauver(&c); }
+}
+
+fn main() {
+    let args: Vec<String> = std::env::args().collect();
+    if args.len() < 2 {
+        eprintln!("usage: drave <modele.gguf|dossier-de-clusters> [--matrix NOM] [--threads N]");
+        eprintln!("       drave --drvm-inspect MODELE.drvm  en-tête, graphe et tenseurs DRVM");
+        eprintln!("       drave <modele> --infer (--ids 1,2,3 | --prompt TEXTE | --ids-file F)");
+        eprintln!("             [--n 32] [--temp 0] [--ctx 512] [--threads N]");
+        eprintln!("       drave <modele> --ppl FICHIER-IDS [--ctx N] [--limit N] [--dense]");
+        eprintln!("       drave --fusionner-trace T1 T2 [...] [--fusion-sortie F]");
+        eprintln!("                                     fusionne des traces de plusieurs processus,");
+        eprintln!("                                     ordonnées par le TEMPS MURAL, mesure la");
+        eprintln!("                                     dérive des horloges et confronte les deux");
+        eprintln!("                                     bouts de chaque lien. Ne charge aucun");
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"^mod \\|^pub mod \\|mod drvm\\|mod gguf\\|mod native\" drave-core/src/main.rs | head -20", "description": "Find module declarations in Rust main"}`
+
+  ```
+75:mod clusters;
+76:mod kimi_k3;
+77:mod drvm;
+78:mod native;
+79:mod liste_h;
+80:mod engine;
+81:mod engram;
+82:mod formats;
+83:mod gguf;
+84:mod list;
+85:mod materiel;
+86:mod model;
+87:mod gpu;
+88:mod placement;
+89:mod tokenizer;
+90:mod topologie;
+91:mod trace_globale;
+92:mod episodique;
+93:mod bus;
+8774:mod tests_niveaux {
+  ```
+
+### 🤖 Assistant
+
+⏵ La brique SHA-256 du moteur Rust (FIPS 180-4, std seul) et son test contre les vecteurs NIST
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > drave-core/src/sha256.rs <<'RS'\n//! sha256.rs — SHA-256 pur `std` (FIPS 180-4), la première brique de la parité Rust de la porte RSN.\n//!\n//! POURQUOI. `drave-core` est **std-seul** (aucune crate, choix du dépôt). Le codec R … [6549 caractères tronqués]`
+
+  ```
+main.rs patché
+     |
+     = note: `#[warn(non_shorthand_field_patterns)]` on by default
+
+warning: `drave-core` (bin "drave") generated 70 warnings (run `cargo fix --bin "drave" -p drave-core` to apply 30 suggestions)
+    Finished `release` profile [optimized] target(s) in 52.69s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet/drave-core && timeout 300 cargo test --release sha256 2>&1 | tail -8; echo \"=== CLI vs python ===\"; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json\nfrom tools.rsn_codec import canonique\nd=json.load(o … [431 caractères tronqués]`
+
+  ```
+running 4 tests
+test sha256::tests::nist_896_bits ... ok
+test sha256::tests::bloc_superieur_a_un ... ok
+test sha256::tests::nist_448_bits ... ok
+test sha256::tests::nist_vides_et_abc ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 149 filtered out; finished in 0.00s
+
+=== CLI vs python ===
+attendu 4cfe5c1924e9406d8d41ba32c14a26f1a007eaeac27e791fc4e841c738ec08e1
+4cfe5c1924e9406d8d41ba32c14a26f1a007eaeac27e791fc4e841c738ec08e1  /tmp/corps-canonique.json
+4cfe5c1924e9406d8d41ba32c14a26f1a007eaeac27e791fc4e841c738ec08e1
+ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad  texte
+  ```
+
+### 🤖 Assistant
+
+⏵ La brique SHA-256 est bit-exacte (4/4 vecteurs NIST, hash du corps RSN identique) — fiche et commit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json, hashlib, subprocess, pathlib\nfrom tools.rsn_codec import canonique\nd=json.load(open('reports/format-rsn.json'))['documents']['1']\ncorps=canonique(d['corps'])\nh_rust=subprocess.run(['./drave-core/tar … [8375 caractères tronqués]`
+
+  ```
+JSON écrit True
+ok
+  revue de documentation · 877 fiche(s) · 1309 JSON · 136 doc(s) · 95 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+     · puce > 80 mots : **N6 — les trois mondes (27/11)** : corps RSN sac **8/8**, o
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib, re\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\nm=re.search(r\"- \\*\\*N6 — les trois mondes \\(27/11\\)\\*\\* :.*?\\n\", s)\nprint('ancienne:', len(m.group(0).split()))\nnouvelle = … [827 caractères tronqués]`
+
+  ```
+ancienne: 84
+nouvelle: 62
+  en-cours · 1712 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add drave-core/src/sha256.rs drave-core/src/main.rs reports/rapport-parite-rust.md reports/parite-rust.json reports/README.md reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md journal/2026-11-28/README.md && git … [288 caractères tronqués]`
