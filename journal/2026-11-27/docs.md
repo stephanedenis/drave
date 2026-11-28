@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (5)
+## Commits du jour (6)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -13,6 +13,7 @@
 | 16:09 | `26ea5ffab` | ÉTAT — PASSE CIBLÉE 10/10 (14 h 20) ; LE FORMAT RSN ET LA CALIBRATION FLOUE DANS L'ÉTAT | `en-cours.md`, `README.md`, `distribue.md` (+8) |
 | 16:32 | `e278b8be8` | ÉTAT — PASSE CIBLÉE 10/10 (18 h 10) ; N6.3a ET N6.4 DANS L'ÉTAT ; NUIT 30 K + CHEF ARMÉE | `en-cours.md`, `README.md`, `distribue.md` (+8) |
 | 16:35 | `513519dcc` | ÉTAT — HORODATAGES CORRIGÉS (16 h 30) ; LA NUIT RESTE ARMÉE POUR 19 h 30 | `en-cours.md`, `README.md`, `docs.md` (+5) |
+| 19:11 | `9d58c4355` | ÉTAT — LA PUCE N6 RACCOURCIE (LE VÉRIFICATEUR LA SIGNALAIT À PLUS DE 80 MOTS) | `en-cours.md`, `README.md`, `moteur.md` (+5) |
 
 ## Chiffres du jour
 
@@ -23,7 +24,7 @@
 ## Sessions actives ce jour
 
 - `757b47b5-f578-4090-a0a9-84794bf7e342` — Session bloquée plusieurs heures (début 2026-11-26 17:08, 17.1 h) → [rapport](../sessions/757b47b5-f578-4090-a0a9-84794bf7e342/rapport.md) · [digest](../sessions/757b47b5-f578-4090-a0a9-84794bf7e342/digest.md)
-- `868aa6c8-7570-437a-a51a-c50d37c2e49c` — Comparaison Drave natif et Panini-nipada (début 2026-11-27 08:10, 11.0 h) → [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md)
+- `868aa6c8-7570-437a-a51a-c50d37c2e49c` — Comparaison Drave natif et Panini-nipada (début 2026-11-27 08:10, 11.3 h) → [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md)
 
 ## Mesures et rapports touchés
 

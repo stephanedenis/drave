@@ -117,11 +117,31 @@ python3 tools/v14_francais.py --source work/nuit-27-11/paires-30k.json --paires 
         --lexique work/nuit-27-11/v14-lexique-fr-30k.json
 ```
 
+## 8 bis. N6.3e — le ridge : le retrieval triple
+
+Le centroïde est une **moyenne** : il ignore les corrélations entre mots. Une régression **ridge
+sparse** sur les comptes de mots (`lsqr`, λ = 1), sur le **même** découpage et le **même** test :
+
+| méthode | corr. centrée | MRR |
+|---|---:|---:|
+| centroïde | +0,346 | 0,0094 |
+| **ridge** | **+0,342** | **0,0288** |
+
+**La corrélation du profil est la même ; le retrieval triple** (0,0094 → 0,0288, soit **7×** le
+hasard 0,0041). Le ridge exploite les mots corrélés que le centroïde moyenne. C'est le nouveau
+plafond de l'instrument — et il rend le chef du natif (`mots`, 0,0190) encore plus loin du lexique
+(0,0288).
+
+**Limites** : le ridge n'a pas encore son contrôle par permutation (le centroïde a p = 0,010) ; λ = 1
+n'est pas réglé ; et il est moins **interprétable** que le centroïde (les poids sont répartis).
+
 ## 8. Verdict
 
 - **Le corpus plus grand paie** : couverture **57 → 90 %**, corrélation **0,21 → 0,35**, MRR
   **1,5× → 2,3×** le hasard, **p = 0,010**.
 - **Il paie en statistique, pas en sens** : les top mots sont des noms ; la lisibilité du petit
   corpus (⧖ = `demain`, `hier`, `semaine`) est perdue.
+- **Le ridge porte le retrieval à 0,0288** (3× le centroïde) : c'est le nouveau plafond de
+  l'instrument, et le chef du natif (0,0190) en est plus loin.
 - **La prochaine mesure est la pondération IDF** (ou un filtre de noms), et **le chef `v14`** en
   cours : c'est lui qui dira si l'état du natif porte cette cible.

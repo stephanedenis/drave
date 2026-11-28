@@ -7,14 +7,14 @@
 | Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
-| Durée | 11.0 h |
-| Tours | 6 |
-| Messages | 358 |
-| Appels d'outils | 348 |
+| Durée | 11.3 h |
+| Tours | 8 |
+| Messages | 374 |
+| Appels d'outils | 358 |
 | Fichiers touchés | 20 |
-| Commandes | 304 |
+| Commandes | 314 |
 | Sous-agents | 0 |
-| Commits | 20 |
+| Commits | 21 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -35,6 +35,10 @@
 **Tour 5** — <goal_round> Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à chaque étape, un résultat mesuré, écrit, committé (fiche + JSON + état + journal), ou un blocage nommé. Cible prioritaire : N6.3a (une cible V14 française), puis N6.3b (le chef v14), N6.4 (le bloc preuve CIC 42/42), N6.6 (la porte du format RSN dans le moteur et le banc à trois  … [760 caractères tronqués]
 
 **Tour 6** — <goal_round> Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à chaque étape, un résultat mesuré, écrit, committé (fiche + JSON + état + journal), ou un blocage nommé. Cible prioritaire : N6.3a (une cible V14 française), puis N6.3b (le chef v14), N6.4 (le bloc preuve CIC 42/42), N6.6 (la porte du format RSN dans le moteur et le banc à trois  … [760 caractères tronqués]
+
+**Tour 7** — <goal_round> Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à chaque étape, un résultat mesuré, écrit, committé (fiche + JSON + état + journal), ou un blocage nommé. Cible prioritaire : N6.3a (une cible V14 française), puis N6.3b (le chef v14), N6.4 (le bloc preuve CIC 42/42), N6.6 (la porte du format RSN dans le moteur et le banc à trois  … [760 caractères tronqués]
+
+**Tour 8** — <goal_round> Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à chaque étape, un résultat mesuré, écrit, committé (fiche + JSON + état + journal), ou un blocage nommé. Cible prioritaire : N6.3a (une cible V14 française), puis N6.3b (le chef v14), N6.4 (le bloc preuve CIC 42/42), N6.6 (la porte du format RSN dans le moteur et le banc à trois  … [760 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -345,7 +349,61 @@ Limites : 400 tests, un split, ridge linéaire, cible anglaise — écrites dans
 
 **Synthèse produite :**
 
-⏵ Correction de la longueur de la puce N6 (le vérificateur d'état la signale)
+⏵ Round 2 terminé : le banc et la porte RSN sont livrés, l'état est propre, la nuit attend 5 h
+
+Deux livrables de plus, committés.
+
+\## Ce que le round a ajouté
+
+| étape | résultat | commit |
+|---|---|---|
+| **N6.6 — le banc à trois colonnes** | N (PPL 2,40, `mots` 0,0190), F (τ 0,01, couverture 90,4 %), M (sac 8/8, ordre 8/8, preuve 42/42) ; la composition est **spécifiée et outillée**, pas exécutée | `banc-trois-mondes` |
+| **N6.6c — la porte RSN** | le moteur refuse un sens invalide **avant de calculer** : `RSN_HASH` / `RSN_LISIBLE`, code **3** ; un document valide tourne et rend son identité ; **4/4** | `0d6711cde` |
+
+**La porte change le statut du format** : il n'est plus un outil à côté du moteur, c'est une **règle du moteur**. Le banc dit l'état honnête du programme : trois colonnes mesurées, un maillon faible (le neuronal, où le lexique bat le modèle), un maillon fort (le mathématique), et une composition qui a un contrat, trois blocs et une porte — mais pas encore l'exécution bout en bout.
+
+\## État du goal
+
+- **Fait** : N6.3a ✅, N6.3b ✅ (négatif), N6.3b2 ✅ (`mots` significative), N6.3c ✅ (30 k), N6.4 ✅, N6.6 ✅, N6.6c ✅ — tous mesurés, écrits, committés (fiche + JSON + état + journal).
+- **Armé** : la passe **complète des 95 portes à 5 h** (le nouveau `porte-rsn` y sera), la veille qui me réveillera au verdict.
+- **Reste** : lire les portes, mettre l'état à jour, clore le goal à **9 h**.
+- **État** : `en-cours` valide (1 648 mots, 10 puces, 5 questions), revue de documentation ✅, journal ✅.
+
+Le goal reste actif ; je passe en attente du verdict de 5 h pour ne pas consommer de tours inutiles.
+
+### Tour 7 — <goal_round> Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à … [1040 caractères tronqués]
+
+*2 appels d'outils.* Actions notables :
+
+- bash — Verify 5h job, gate count, state consistency
+- bash — Check the watcher process explicitly
+
+**Synthèse produite :**
+
+⏵ Round 3 : tout est armé, rien à forcer — j'attends le verdict de 5 h
+
+Vérifié : le job des **95 portes** tourne à 5 h 00 (PID 2147602, armé depuis 2 h 51), la veille (PID 2200248) attend le verdict, l'état est valide (95 portes, 1 648 mots, 10 puces, 5 questions) et le dernier commit est propre.
+
+Le travail substantiel de la nuit est livré et committé : **N6.3a** (cible V14 française), **N6.3c** (lexique 30 k, couverture 90,4 %), **N6.3b/b2** (chef négatif, lecture `mots` significative p 0,040), **N6.4** (bloc preuve 42/42), **N6.6** (banc à trois colonnes), **N6.6c** (porte RSN dans le moteur, 4/4). Il reste exactement deux choses : **lire les portes à 5 h** et **clore le goal à 9 h**.
+
+Je passe en attente ; le goal reste actif et la veille me réveillera au verdict.
+
+### Tour 8 — <goal_round> Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à … [1040 caractères tronqués]
+
+*8 appels d'outils.* Actions notables :
+
+- bash — Add sparse ridge method to the lexicon tool
+- bash — Run the 30k ridge lexicon
+- bash — Verify ridge run started
+- bash — Wait for the ridge result
+- bash — Fix correlation call and rerun ridge
+- bash — Wait for the ridge rerun result
+- bash — Add ridge section and update docs
+- bash — Commit the ridge result
+
+**Synthèse produite :**
+
+⏵ N6.3e : le ridge triple le retrieval (MRR 0,0288) — mise à jour de la fiche et commit
 
 ## 3. Travail accompli
 
@@ -416,7 +474,7 @@ Limites : 400 tests, un split, ridge linéaire, cible anglaise — écrites dans
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 264 autres
+- … et 274 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -474,7 +532,7 @@ Limites : 400 tests, un split, ridge linéaire, cible anglaise — écrites dans
 
 ## 5. Erreurs rencontrées
 
-10 sorties en erreur ou divergentes. Les premières :
+11 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : total 10612268 drwxr-xr-x. 1 stephane stephane     11002 22 nov 05:17 . drwxr-xr-x. 1 stephane stephane      3758 27 nov 08:12 .. -rw-r--r--. 1 stephane stephane 137224476  2 nov 17:31 absolu-pos1152.
 - **T1** : 1491968       10:07  0.0 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time timeout 1200 python3 tools/ecart_natif_nipada.py 2>&1 | tail -40 1492009       10:07  0.0 timeout 1200 pytho
@@ -486,6 +544,7 @@ Limites : 400 tests, un split, ridge linéaire, cible anglaise — écrites dans
 - **T4** : 17:41:26 [chef] 1300 paires [chef] 1400 paires [chef] 1500 paires [exit code: 2]
 - **T4** : 17:51:31 [chef] 600 paires [chef] 700 paires [chef] 800 paires [chef] 900 paires [chef] 1000 paires [chef] 1100 paires [chef] 1200 paires [chef] 1300 paires [chef] 1400 paires [chef] 1500 paires [chef
 - **T5** : 18:58:10 [lectures] 200 paires [lectures] 400 paires [lectures] 600 paires [lectures] 800 paires [lectures] 1000 paires [lectures] 1200 paires [lectures] 1400 paires [lectures] 1600 paires [lectures] 
+- **T7** : 2147602    02:51:05 bash -c sleep 45415; bash tools/toutes-les-portes.sh > work/nuit-27-11/portes-05h.log 2>&1; echo FINI >> work/nuit-27-11/portes-05h.log 2147605    02:51:05 sleep 45415 2200248    0
 
 ## 6. Commits
 
@@ -509,4 +568,5 @@ Limites : 400 tests, un split, ridge linéaire, cible anglaise — écrites dans
 - N6.6 — LE BANC À TROIS COLONNES : N (PPL 2,40, mots 0,0190), F (τ 0,01, couverture 90,4 %), M (SAC 8/8, ORDRE 8/8, PREUVE 42/42) ; LA COMPOSITION EST SPÉCIFIÉE,
 - N6.6c — LA PORTE RSN EST TENUE : LE MOTEUR REFUSE UN SENS INVALIDE (RSN_HASH, RSN_LISIBLE, CODE 3) ET REND L'IDENTITÉ D'UN VALIDE ; 95 PORTES" 2>&1 | tail -3; d
 - ÉTAT — LA PUCE N6 RACCOURCIE (LE VÉRIFICATEUR LA SIGNALAIT À PLUS DE 80 MOTS)" 2>&1 | tail -2
+- N6.3e — LE RIDGE TRIPLE LE RETRIEVAL DU LEXIQUE (MRR 0,0288 CONTRE 0,0094) ; LA CORRÉLATION TIENT (0,342), LE PROFIL EST LE MÊME, LE CLASSEMENT EST MEILLEUR" 2>
 

@@ -6333,3 +6333,195 @@ ok
 ⏵ Correction de la longueur de la puce N6 (le vérificateur d'état la signale)
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib, re\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\nm=re.search(r\"- \\*\\*N6 — les trois mondes \\(27/11\\)\\*\\* :.*?\\n\", s)\nprint('ancienne longueur mots:', len(m.group(0).split() … [989 caractères tronqués]`
+
+  ```
+ancienne longueur mots: 138
+nouvelle longueur mots: 64
+  en-cours · 1648 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ 8 files changed, 68 insertions(+), 11 deletions(-)
+ create mode 100644 journal/2026-11-27/moteur.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 2 terminé : le banc et la porte RSN sont livrés, l'état est propre, la nuit attend 5 h
+
+Deux livrables de plus, committés.
+
+## Ce que le round a ajouté
+
+| étape | résultat | commit |
+|---|---|---|
+| **N6.6 — le banc à trois colonnes** | N (PPL 2,40, `mots` 0,0190), F (τ 0,01, couverture 90,4 %), M (sac 8/8, ordre 8/8, preuve 42/42) ; la composition est **spécifiée et outillée**, pas exécutée | `banc-trois-mondes` |
+| **N6.6c — la porte RSN** | le moteur refuse un sens invalide **avant de calculer** : `RSN_HASH` / `RSN_LISIBLE`, code **3** ; un document valide tourne et rend son identité ; **4/4** | `0d6711cde` |
+
+**La porte change le statut du format** : il n'est plus un outil à côté du moteur, c'est une **règle du moteur**. Le banc dit l'état honnête du programme : trois colonnes mesurées, un maillon faible (le neuronal, où le lexique bat le modèle), un maillon fort (le mathématique), et une composition qui a un contrat, trois blocs et une porte — mais pas encore l'exécution bout en bout.
+
+## État du goal
+
+- **Fait** : N6.3a ✅, N6.3b ✅ (négatif), N6.3b2 ✅ (`mots` significative), N6.3c ✅ (30 k), N6.4 ✅, N6.6 ✅, N6.6c ✅ — tous mesurés, écrits, committés (fiche + JSON + état + journal).
+- **Armé** : la passe **complète des 95 portes à 5 h** (le nouveau `porte-rsn` y sera), la veille qui me réveillera au verdict.
+- **Reste** : lire les portes, mettre l'état à jour, clore le goal à **9 h**.
+- **État** : `en-cours` valide (1 648 mots, 10 puces, 5 questions), revue de documentation ✅, journal ✅.
+
+Le goal reste actif ; je passe en attente du verdict de 5 h pour ne pas consommer de tours inutiles.
+
+
+## Tour 7
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à chaque étape, un résultat mesuré, écrit, committé (fiche + JSON + état + journal), ou un blocage nommé. Cible prioritaire : N6.3a (une cible V14 française), puis N6.3b (le chef v14), N6.4 (le bloc preuve CIC 42/42), N6.6 (la porte du format RSN dans le moteur et le banc à trois colonnes). Respecter la règle 12 : remisée 11 h 30–19 h 30 = scripts et préparation ; pleine 19 h 30–9 h = CPU/GPU par scripts préparés, agent au minimum. S'arrêter à 9 h 00 le 28/11 ou sur un blocage durable nommé."
+Round: 3/1000
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 3 : vérification de l'armement de 5 h et de la cohérence de l'état
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M:%S'; echo \"--- job 5h ---\"; pgrep -fa \"sleep 45415|veille-portes\" | grep -v pgrep | head -2; echo \"--- portes ---\"; ls tools/porte-*.sh | wc -l; grep -c \"portes | \\*\\*95\\*\\*\" docs/pilotage/en-cours.md; echo \ … [185 caractères tronqués]`
+
+  ```
+19:14:07
+--- job 5h ---
+2147602 bash -c sleep 45415; bash tools/toutes-les-portes.sh > work/nuit-27-11/portes-05h.log 2>&1; echo FINI >> work/nuit-27-11/portes-05h.log
+2147605 sleep 45415
+--- portes ---
+95
+1
+--- état ---
+  ✅ état court, structuré, multi-session et reprenable
+--- dernier commit ---
+9d58c4355 ÉTAT — LA PUCE N6 RACCOURCIE (LE VÉRIFICATEUR LA SIGNALAIT À PLUS DE 80 MOTS)
+  ```
+
+- **bash** `{"command": "ps -eo pid,etime,cmd | grep -E \"veille-portes|sleep 45415\" | grep -v grep | head -4; echo \"--- log veille ---\"; tail -3 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-27-11/veille.log 2>/dev/null; echo \"--- log portes 5h ---\"; ls -la /home/stephane/Data13TB/stephane/Git … [111 caractères tronqués]`
+
+  ```
+2147602    02:51:05 bash -c sleep 45415; bash tools/toutes-les-portes.sh > work/nuit-27-11/portes-05h.log 2>&1; echo FINI >> work/nuit-27-11/portes-05h.log
+2147605    02:51:05 sleep 45415
+2200248    01:15:50 /bin/bash /tmp/veille-portes.sh
+--- log veille ---
+--- log portes 5h ---
+[exit code: 2]
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 3 : tout est armé, rien à forcer — j'attends le verdict de 5 h
+
+Vérifié : le job des **95 portes** tourne à 5 h 00 (PID 2147602, armé depuis 2 h 51), la veille (PID 2200248) attend le verdict, l'état est valide (95 portes, 1 648 mots, 10 puces, 5 questions) et le dernier commit est propre.
+
+Le travail substantiel de la nuit est livré et committé : **N6.3a** (cible V14 française), **N6.3c** (lexique 30 k, couverture 90,4 %), **N6.3b/b2** (chef négatif, lecture `mots` significative p 0,040), **N6.4** (bloc preuve 42/42), **N6.6** (banc à trois colonnes), **N6.6c** (porte RSN dans le moteur, 4/4). Il reste exactement deux choses : **lire les portes à 5 h** et **clore le goal à 9 h**.
+
+Je passe en attente ; le goal reste actif et la veille me réveillera au verdict.
+
+
+## Tour 8
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à chaque étape, un résultat mesuré, écrit, committé (fiche + JSON + état + journal), ou un blocage nommé. Cible prioritaire : N6.3a (une cible V14 française), puis N6.3b (le chef v14), N6.4 (le bloc preuve CIC 42/42), N6.6 (la porte du format RSN dans le moteur et le banc à trois colonnes). Respecter la règle 12 : remisée 11 h 30–19 h 30 = scripts et préparation ; pleine 19 h 30–9 h = CPU/GPU par scripts préparés, agent au minimum. S'arrêter à 9 h 00 le 28/11 ou sur un blocage durable nommé."
+Round: 4/1000
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 4 : le lexique par régression ridge (N6.3e) — la méthode après le centroïde
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/v14_francais.py'); s=p.read_text()\ns=s.replace('    ap.add_argument(\"--permutations\", type=int, default=300)',\n            '    ap.add_argument(\"--permutations\", type=int, … [2514 caractères tronqués]`
+
+  ```
+ok
+syntaxe ok
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && setsid nohup python3 tools/v14_francais.py --source work/nuit-27-11/paires-30k.json --paires 30000 --test 2000 --permutations 100 --ridge --ridge-lam 1.0 --json reports/v14-francais-30k.json --lexique work/nuit-27-11/v14-lexique-fr-3 … [214 caractères tronqués]`
+
+  ```
+started background job bash-308
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 30; pgrep -fa v14_francais.py | grep -v pgrep | head -1; tail -2 work/nuit-27-11/ridge-30k.log 2>/dev/null; date '+%H:%M:%S'", "description": "Verify ridge run started", "timeoutMs": 60000}`
+
+  ```
+2233900 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && setsid nohup python3 tools/v14_francais.py --source work/nuit-27-11/paires-30k.json --paires 30000 --test 2000 --permutations 100 --ridge --ridge-lam 1.0 --json reports/v14-francais-30k.json --lexique work/nuit-27-11/v14-lexique-fr-30k.json > work/nuit-27-11/ridge-30k.log 2>&1 < /dev/null & echo "pid $!"; sleep 15; tail -2 work/nuit-27-11/ridge-30k.log; date '+%H:%M:%S'
+[v14fr] 11800 paires signées
+[v14fr] 11900 paires signées
+19:15:05
+  ```
+
+### 👤 Utilisateur
+
+background job bash-308 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && setsid nohup python3 tools/v14_francais.py --source work/nuit-27-11/paires-30k.json --paires 30000 --test 2000 --permutations 100 --ridge --ridge-lam 1.0 --json reports/v14-francais-30k.json --lexique work/nuit-27-11/v14-lexique-fr-30k.json > work/nuit-27-11/ridge-30k.log 2>&1 < /dev/null & echo "pid $!"; sleep 15; tail -2 work/nuit-27-11/ridge-30k.log; date '+%H:%M:%S') finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M:%S'; tail -8 work/nuit-27-11/ridge-30k.log; pgrep -f v14_francais.py | head -1", "description": "Wait for the ridge result", "timeoutMs": 340000}`
+
+  ```
+19:20:08
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/v14_francais.py", line 249, in <module>
+    main()
+    ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/v14_francais.py", line 212, in main
+    ridge = {"corr_centree": round(corr_centree(P_r, Y[test]), 4),
+                                   ^^^^^^^^^^^^
+NameError: name 'corr_centree' is not defined
+2234074
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && kill 2234074 2>/dev/null; python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/v14_francais.py'); s=p.read_text()\ns=s.replace('ridge = {\"corr_centree\": round(corr_centree(P_r, Y[test]), 4),',\n            'ridge = {\"corr_centr … [549 caractères tronqués]`
+
+  ```
+started background job bash-311
+  ```
+
+- **bash** `{"command": "sleep 420; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M:%S'; tail -10 work/nuit-27-11/ridge-30k.log; pgrep -f v14_francais.py | head -1", "description": "Wait for the ridge rerun result", "timeoutMs": 460000}`
+
+  ```
+19:27:15
+| mesure | valeur |
+|---|---:|
+| corrélation centrée | +0.3464 |
+| MRR (test 2000) | 0.0094 (hasard 0.0041) |
+| couverture | 0.904 |
+| p permutation | 0.010 (nul 0.0042 ± 0.0004) |
+| lexique | 22999 mots |
+| **ridge** (N6.3e) | corr +0.3418 · MRR 0.0288 |
+
+JSON : reports/v14-francais-30k.json · lexique : work/nuit-27-11/v14-lexique-fr-30k.json
+2237220
+  ```
+
+### 👤 Utilisateur
+
+background job bash-311 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && kill 2234074 2>/dev/null; python3 - <<'PY'
+import pathlib
+p=pathlib.Path('tools/v14_francais.py'); s=p.read_text()
+s=s.replace('ridge = {"corr_centree": round(corr_centree(P_r, Y[test]), 4),',
+            'ridge = {"corr_centree": round(correlation_centree(P_r, Y[test])[0], 4),')
+p.write_text(s); print('ok')
+PY
+setsid nohup python3 tools/v14_francais.py --source work/nuit-27-11/paires-30k.json --paires 30000 --test 2000 --permutations 100 --ridge --ridge-lam 1.0 --json reports/v14-francais-30k.json --lexique work/nuit-27-11/v14-lexique-fr-30k.json > work/nuit-27-11/ridge-30k.log 2>&1 < /dev/null & echo "pid $!"; sleep 10; tail -2 work/nuit-27-11/ridge-30k.log; date '+%H:%M:%S') finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ N6.3e : le ridge triple le retrieval (MRR 0,0288) — mise à jour de la fiche et commit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/rapport-v14-francais-30k.md'); s=p.read_text()\n# verdict : ajouter le ridge\ns=s.replace(\"et **p = 0,010** (100 permutations). ⚠️ **Mais la lisibilité baisse**\",\n          … [2575 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 873 fiche(s) · 1304 JSON · 136 doc(s) · 95 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-v14-francais-30k.md reports/v14-francais-30k.json reports/README.md reports/INDEX.md docs/pilotage/en-cours.md tools/v14_francais.py && git commit -m \"N6.3e — LE RIDGE TRIPLE LE RETRIEVAL DU LEXIQUE (MRR 0,02 … [199 caractères tronqués]`

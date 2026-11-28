@@ -5,14 +5,14 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**17 commits** · **2 session(s)** · **5 thème(s)**
+**18 commits** · **2 session(s)** · **5 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | distribue | 1 | [distribue.md](distribue.md) |
-| docs | 5 | [docs.md](docs.md) |
+| docs | 6 | [docs.md](docs.md) |
 | memoire | 2 | [memoire.md](memoire.md) |
 | mesures | 8 | [mesures.md](mesures.md) |
 | moteur | 1 | [moteur.md](moteur.md) |
@@ -22,7 +22,7 @@
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
 | `757b47b5-f578-4090-a0a9-84794bf7e342` | Session bloquée plusieurs heures | 2026-11-26 17:08 | 17.1 h | [rapport](../sessions/757b47b5-f578-4090-a0a9-84794bf7e342/rapport.md) · [digest](../sessions/757b47b5-f578-4090-a0a9-84794bf7e342/digest.md) |
-| `868aa6c8-7570-437a-a51a-c50d37c2e49c` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 11.0 h | [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md) |
+| `868aa6c8-7570-437a-a51a-c50d37c2e49c` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 11.3 h | [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -45,6 +45,7 @@
 | 19:00 | `753779fd4` | N6.3b2 — LA LECTURE PAR MOTS EST LA SEULE SIGNIFICATIVE (MRR 0,0190, p 0,040) ; z EST LA PIRE (0,0169, p 0,317) ; LE PORT v14 SE LIT AUX FINS DE MOTS |
 | 19:04 | `04b0d81c8` | N6.6 — LE BANC À TROIS COLONNES : N (PPL 2,40, mots 0,0190), F (τ 0,01, couverture 90,4 %), M (SAC 8/8, ORDRE 8/8, PREUVE 42/42) ; LA COMPOSITION EST SPÉCIFIÉE, PAS EXÉCUTÉE (N6.6c) |
 | 19:08 | `0d6711cde` | N6.6c — LA PORTE RSN EST TENUE : LE MOTEUR REFUSE UN SENS INVALIDE (RSN_HASH, RSN_LISIBLE, CODE 3) ET REND L'IDENTITÉ D'UN VALIDE ; 95 PORTES |
+| 19:11 | `9d58c4355` | ÉTAT — LA PUCE N6 RACCOURCIE (LE VÉRIFICATEUR LA SIGNALAIT À PLUS DE 80 MOTS) |
 
 ## Le récit de la journée (écrit à la main)
 

@@ -120,6 +120,8 @@ def main():
     ap.add_argument("--paires", type=int, default=1000)
     ap.add_argument("--test", type=int, default=200)
     ap.add_argument("--permutations", type=int, default=300)
+    ap.add_argument("--ridge", action="store_true", help="ajoute la régression ridge (méthode N6.3e)")
+    ap.add_argument("--ridge-lam", type=float, default=1.0)
     ap.add_argument("--graine", type=int, default=0)
     ap.add_argument("--json", default=str(RACINE / "reports/v14-francais.json"))
     ap.add_argument("--lexique", default=str(RACINE / "reports/v14-lexique-fr.json"))
@@ -183,6 +185,35 @@ def main():
     for k, atome in enumerate(ATOMES):
         top[atome] = [w for _, w in sorted(((L[vi[w], k], w) for w in vocab if freq.get(w, 0) >= 3),
                                            reverse=True)[:6]]
+    # N6.3e — la régression ridge : le centroïde est une moyenne ; un modèle linéaire sur les
+    # comptes de mots exploite les corrélations entre mots (et la fréquence), ce que le centroïde
+    # ignore. Même découpage, même test, comparaison appariée.
+    ridge = None
+    if a.ridge:
+        from scipy.sparse import csr_matrix
+        from scipy.sparse.linalg import lsqr
+        def matrice(indices):
+            lignes, cols, vals = [], [], []
+            for r, i in enumerate(indices):
+                for w in docs[i]:
+                    j = vi.get(w)
+                    if j is not None:
+                        lignes.append(r); cols.append(j); vals.append(1.0)
+            return csr_matrix((vals, (lignes, cols)), shape=(len(indices), len(vocab)))
+        Xtr = matrice(train); Xte = matrice(test)
+        Ybar_r = Y[train].mean(0)
+        B = np.zeros((len(vocab), 14))
+        for k in range(14):
+            B[:, k] = lsqr(Xtr, Y[train][:, k] - Ybar_r[k], damp=a.ridge_lam)[0]
+        P_r = np.asarray(Xte @ B) + Ybar_r
+        P_r = np.clip(P_r, 0, None)
+        tot = P_r.sum(1, keepdims=True); tot[tot == 0] = 1
+        P_r = P_r / tot
+        ridge = {"corr_centree": round(correlation_centree(P_r, Y[test])[0], 4),
+                 "mrr": round(mrr(P_r, Y[test]), 4), "lam": a.ridge_lam,
+                 "methode": "ridge sparse (lsqr) sur les comptes de mots"}
+        print(f"[ridge] corr {ridge['corr_centree']:+.4f} · MRR {ridge['mrr']:.4f}", file=sys.stderr, flush=True)
+
     res = {"schema": "drave.v14-francais", "version": 1,
            "date": __import__("datetime").date.today().isoformat(),
            "dispositif": {"paires": len(docs), "test": len(test), "train": len(train),
@@ -195,6 +226,8 @@ def main():
                           "p_permutation": round(p, 4), "nul_moyen": round(float(np.mean(nul)), 4),
                           "nul_ecart": round(float(np.std(nul)), 4)},
            "lexique": {"mots": len(vocab), "top": top}}
+    if ridge:
+        res["ridge"] = ridge
     pathlib.Path(a.json).parent.mkdir(parents=True, exist_ok=True)
     pathlib.Path(a.json).write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     pathlib.Path(a.lexique).write_text(json.dumps(
@@ -207,6 +240,8 @@ def main():
     print(f"| couverture | {np.mean(cov):.3f} |")
     print(f"| p permutation | {p:.3f} (nul {np.mean(nul):.4f} ± {np.std(nul):.4f}) |")
     print(f"| lexique | {len(vocab)} mots |")
+    if ridge:
+        print(f"| **ridge** (N6.3e) | corr {ridge['corr_centree']:+.4f} · MRR {ridge['mrr']:.4f} |")
     print(f"\nJSON : {a.json} · lexique : {a.lexique}")
 
 

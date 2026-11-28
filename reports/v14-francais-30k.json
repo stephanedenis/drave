@@ -135,5 +135,11 @@
     "troisiéme"
    ]
   }
+ },
+ "ridge": {
+  "corr_centree": 0.3418,
+  "mrr": 0.0288,
+  "lam": 1.0,
+  "methode": "ridge sparse (lsqr) sur les comptes de mots"
  }
 }
