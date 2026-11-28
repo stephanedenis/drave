@@ -7,14 +7,14 @@
 | Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
-| Durée | 29.3 h |
+| Durée | 31.5 h |
 | Tours | 24 |
-| Messages | 631 |
-| Appels d'outils | 566 |
+| Messages | 648 |
+| Appels d'outils | 581 |
 | Fichiers touchés | 20 |
-| Commandes | 514 |
+| Commandes | 529 |
 | Sous-agents | 0 |
-| Commits | 43 |
+| Commits | 44 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -1096,14 +1096,23 @@ Les **six items** de la consolidation sont faits. Le goal reste actif, comme dem
 
 ### Tour 24 — <goal_round> Objective: "Consolider le lexique V14 français (le gagnant de N6) et continuer en autonomie jusqu'au 28/11  … [1034 caractères tronqués]
 
-*2 appels d'outils.* Actions notables :
+*17 appels d'outils.* Actions notables :
 
 - bash — Write and run the lexicon gate
 - bash — Commit the lexicon gate and run the targeted check
+- bash — Launch the full 96-gate pass
+- bash — Wait and check the full pass progress
+- bash — Check the full pass progress
+- bash — Check the full pass progress and the running gate
+- bash — Check the full pass progress and verdict
+- bash — Check the full pass completion
+- bash — Check the pass tail and the running gate
+- bash — Read the full pass final verdict
+- bash — Update state with the full pass verdict and commit
 
 **Synthèse produite :**
 
-⏵ La porte lexique tient (5/5) ; je l'inscris (96 portes) et je lance la **passe complète** avant 16 h
+⏵ Passe complète : **96 portes, 94 vertes, 2 rouges tolérées** ; je clos l'état et le goal
 
 ## 3. Travail accompli
 
@@ -1174,7 +1183,7 @@ Les **six items** de la consolidation sont faits. Le goal reste actif, comme dem
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 474 autres
+- … et 489 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1295,4 +1304,5 @@ Les **six items** de la consolidation sont faits. Le goal reste actif, comme dem
 - N6.3a — LE LEXIQUE CONSOLIDÉ : ARTEFACT 0,86 Mo (FLOAT16, SHA256, Ȳ, 4 REFUS), JEU 30 K CACHÉ, 5 FOLDS (CORR 0,342 ; RIDGE λ=1 MRR 0,0141 = 84× LE HASARD), TRAN
 - N6.3e3 — LE RIDGE EST SIGNIFICATIF SUR LE 30 K : 0,01486 CONTRE UN NUL DE 0,00136 (HASARD 0,00017), p 0,032 ; LA CONSOLIDATION DU LEXIQUE A SON CONTRÔLE COMPLET
 - N6.3a — LA PORTE LEXIQUE : L'INSTRUMENT V14 EST INTÈGRE (ARTEFACT, CACHE, MÉTRIQUES, CORRUPTION REFUSÉE) ; 96 PORTES" 2>&1 | tail -2; DELAI=300 JOURNAUX=work/po
+- ÉTAT — PASSE COMPLÈTE DU 28/11 : 96 PORTES, 94 VERTES, 2 ROUGES TOLÉRÉES (indice, melange) ; porte-lexique VERTE ; LE LEXIQUE EST CONSOLIDÉ" 2>&1 | tail -2; git
 

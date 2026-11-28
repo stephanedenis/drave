@@ -10523,3 +10523,151 @@ PORTE TENUE : artefact vérifié, autotest 4/4, cache empreinté, métriques au-
 ⏵ La porte lexique tient (5/5) ; je l'inscris (96 portes) et je lance la **passe complète** avant 16 h
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\ns=s.replace(\"| portes | **95** (dont `porte-rsn` le 27/11) | `tools/porte-*.sh` |\",\n            \"| portes | **96** (dont `porte-rsn`  … [1939 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 881 fiche(s) · 1316 JSON · 136 doc(s) · 96 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+ 10 files changed, 201 insertions(+), 18 deletions(-)
+ create mode 100755 tools/porte-lexique.sh
+  porte-lexique          ✅                           1 s  PORTE TENUE : artefact vérifié, autotest 4/4, cache empreinté, métriques au-dessus des seuils, c
+  porte-tableaux         ✅                           1 s    ✅ la page vivante date du dernier commit (2026-11-28)
+--- 4 vertes, 0 rouges ---
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : work/portes-1128-13h36
+13:34
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe complète des 96 portes lancée (le verdict doit tomber avant 16 h)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && setsid nohup bash tools/toutes-les-portes.sh > work/nuit-27-11/portes-full-28-11.log 2>&1 < /dev/null & echo \"pid $!\"; sleep 20; tail -3 work/nuit-27-11/portes-full-28-11.log; date '+%H:%M'", "description": "Launch the full 96-gate … [34 caractères tronqués]`
+
+  ```
+started background job bash-515
+  ```
+
+- **bash** `{"command": "sleep 480; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; J=$(grep -o \"work/portes-[^ ]*\" work/nuit-27-11/portes-full-28-11.log | head -1); echo \"registre $J\"; awk '$1 ~ /^porte-/ {n++} END {print n\" gates\"}' \"$J/registre.txt\" 2>/dev/null; awk '$1 ~ /^porte … [157 caractères tronqués]`
+
+  ```
+13:42
+registre work/portes-1128-13h34
+12 gates
+  ```
+
+### 👤 Utilisateur
+
+background job bash-515 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && setsid nohup bash tools/toutes-les-portes.sh > work/nuit-27-11/portes-full-28-11.log 2>&1 < /dev/null & echo "pid $!"; sleep 20; tail -3 work/nuit-27-11/portes-full-28-11.log; date '+%H:%M') finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "sleep 590; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; J=work/portes-1128-13h34; awk '$1 ~ /^porte-/ {n++} END {print n\" gates\"}' \"$J/registre.txt\"; awk '$1 ~ /^porte-/ && $2 != 0 {print \"ROUGE\", $1}' \"$J/registre.txt\" | head -6", "description": "Check t … [44 caractères tronqués]`
+
+  ```
+13:52
+26 gates
+  ```
+
+- **bash** `{"command": "sleep 590; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; J=work/portes-1128-13h34; awk '$1 ~ /^porte-/ {n++} END {print n\" gates\"}' \"$J/registre.txt\"; awk '$1 ~ /^porte-/ && $2 != 0 {print \"ROUGE\", $1}' \"$J/registre.txt\" | head -6", "description": "Check t … [44 caractères tronqués]`
+
+  ```
+14:02
+32 gates
+  ```
+
+- **bash** `{"command": "sleep 590; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; J=work/portes-1128-13h34; awk '$1 ~ /^porte-/ {n++} END {print n\" gates\"}' \"$J/registre.txt\"; awk '$1 ~ /^porte-/ && $2 != 0 {print \"ROUGE\", $1}' \"$J/registre.txt\" | head -8; ps -eo etime=,cmd= | gre … [134 caractères tronqués]`
+
+  ```
+14:12
+33 gates
+      01:47 timeout 1800 bash tools/porte-harnais-invariants.sh
+  ```
+
+- **bash** `{"command": "sleep 590; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; J=work/portes-1128-13h34; awk '$1 ~ /^porte-/ {n++} END {print n\" gates\"}' \"$J/registre.txt\"; awk '$1 ~ /^porte-/ && $2 != 0 {print \"ROUGE\", $1}' \"$J/registre.txt\" | head -8", "description": "Check t … [44 caractères tronqués]`
+
+  ```
+14:22
+36 gates
+  ```
+
+- **bash** `{"command": "sleep 590; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; J=work/portes-1128-13h34; awk '$1 ~ /^porte-/ {n++} END {print n\" gates\"}' \"$J/registre.txt\"; awk '$1 ~ /^porte-/ && $2 != 0 {print \"ROUGE\", $1}' \"$J/registre.txt\" | head -8; ps -eo etime=,cmd= | gre … [113 caractères tronqués]`
+
+  ```
+14:32
+36 gates
+      10:14 timeout 1800 bash tools/porte-indice.sh
+  ```
+
+- **bash** `{"command": "sleep 590; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; J=work/portes-1128-13h34; awk '$1 ~ /^porte-/ {n++} END {print n\" gates\"}' \"$J/registre.txt\"; awk '$1 ~ /^porte-/ && $2 != 0 {print \"ROUGE\", $1}' \"$J/registre.txt\" | head -8", "description": "Check t … [44 caractères tronqués]`
+
+  ```
+14:42
+57 gates
+ROUGE porte-indice
+ROUGE porte-melange
+  ```
+
+- **bash** `{"command": "sleep 590; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; J=work/portes-1128-13h34; awk '$1 ~ /^porte-/ {n++} END {print n\" gates\"}' \"$J/registre.txt\"; awk '$1 ~ /^porte-/ && $2 != 0 {print \"ROUGE\", $1}' \"$J/registre.txt\" | head -8; grep -E \"^--- |TOUTES L … [141 caractères tronqués]`
+
+  ```
+14:52
+71 gates
+ROUGE porte-indice
+ROUGE porte-melange
+  ```
+
+- **bash** `{"command": "sleep 590; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; J=work/portes-1128-13h34; awk '$1 ~ /^porte-/ {n++} END {print n\" gates\"}' \"$J/registre.txt\"; grep -E \"^--- |TOUTES LES PORTES\" work/nuit-27-11/portes-full-28-11.log | tail -2; pgrep -f \"toutes-les-po … [127 caractères tronqués]`
+
+  ```
+15:01
+77 gates
+en cours
+  ```
+
+- **bash** `{"command": "sleep 590; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; J=work/portes-1128-13h34; awk '$1 ~ /^porte-/ {n++} END {print n\" gates\"}' \"$J/registre.txt\"; grep -E \"^--- |TOUTES LES PORTES\" work/nuit-27-11/portes-full-28-11.log | tail -2; pgrep -f \"toutes-les-po … [127 caractères tronqués]`
+
+  ```
+15:11
+79 gates
+en cours
+  ```
+
+- **bash** `{"command": "sleep 590; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; J=work/portes-1128-13h34; awk '$1 ~ /^porte-/ {n++} END {print n\" gates\"}' \"$J/registre.txt\"; grep -E \"^--- |TOUTES LES PORTES\" work/nuit-27-11/portes-full-28-11.log | tail -2; pgrep -f \"toutes-les-po … [127 caractères tronqués]`
+
+  ```
+15:21
+90 gates
+en cours
+  ```
+
+### 👤 Utilisateur
+
+You are repeating the exact same tool call with identical arguments. Carefully analyze the previous result before calling again: if the task is not complete, try a different approach or different arguments instead of repeating the call.
+
+- **bash** `{"command": "sleep 500; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; tail -4 work/nuit-27-11/portes-full-28-11.log; awk '$1 ~ /^porte-/ {n++} END {print n\" gates\"}' work/portes-1128-13h34/registre.txt; ps -eo etime=,cmd= | grep \"tools/porte-\" | grep -v grep | head -1", "d … [77 caractères tronqués]`
+
+  ```
+15:30
+  porte-tableaux         ✅                           1 s    ✅ la page vivante date du dernier commit (2026-11-28)
+  porte-tokenizer-kimi   ✅                           6 s    ✅ 10 textes identiques au tokenizer officiel (accents, emoji, CJK, arabe, code, nombres)
+  porte-topologie        ✅                          98 s    ✅ PPL épinglées : reference 17.4702 · historique 30.4363 · topologie 30.4363 · relais 2 42.547
+  porte-trace            ✅                          27 s    ✅ la trace fausse est détectée et nommée
+95 gates
+      05:11 timeout 1800 bash tools/porte-vision.sh
+  ```
+
+- **bash** `{"command": "sleep 560; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; grep -E \"^--- |TOUTES LES PORTES|Journaux\" work/nuit-27-11/portes-full-28-11.log | tail -3; awk '$1 ~ /^porte-/ {n++} END {print n\" gates\"}' work/portes-1128-13h34/registre.txt; awk '$1 ~ /^porte-/ && $2 … [138 caractères tronqués]`
+
+  ```
+15:39
+--- 94 vertes, 2 rouges ---
+Journaux complets : work/portes-1128-13h34
+96 gates
+ROUGE porte-indice
+ROUGE porte-melange
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe complète : **96 portes, 94 vertes, 2 rouges tolérées** ; je clos l'état et le goal
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib, re\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\ns=s.replace(\"**Mis à jour : 2026-11-28, 13 h 35 HNE (lexique consolidé + porte-lexique (96 portes) ; passe complète lancée)**\",\n   … [1715 caractères tronqués]`

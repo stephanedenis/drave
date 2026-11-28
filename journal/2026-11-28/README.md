@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**18 commits** · **1 session(s)** · **7 thème(s)**
+**19 commits** · **1 session(s)** · **7 thème(s)**
 
 ## Thèmes du jour
 
@@ -17,13 +17,13 @@
 | mesures | 2 | [mesures.md](mesures.md) |
 | modele | 2 | [modele.md](modele.md) |
 | moteur | 5 | [moteur.md](moteur.md) |
-| portes | 3 | [portes.md](portes.md) |
+| portes | 4 | [portes.md](portes.md) |
 
 ## Sessions DSH
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `868aa6c8-7570-437a-a51a-c50d37c2e49c` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 29.3 h | [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md) |
+| `868aa6c8-7570-437a-a51a-c50d37c2e49c` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 31.5 h | [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -47,6 +47,7 @@
 | 12:12 | `09e1f1c77` | N6.3b4 — LA LECTURE PAR TOKEN N'AJOUTE PAS : SOMME 0,0384 (CORR +0,078), ATTENTION 0,0375 (+0,068), SOUS LE RIDGE (+0,111) ; LE NUL 0,0285 INVALIDE LE MRR |
 | 13:14 | `460ac2d32` | N6.3a — LE LEXIQUE CONSOLIDÉ : ARTEFACT 0,86 Mo (FLOAT16, SHA256, Ȳ, 4 REFUS), JEU 30 K CACHÉ, 5 FOLDS (CORR 0,342 ; RIDGE λ=1 MRR 0,0141 = 84× LE HASARD), TRANSFERT VERNE 0,220 CONTRE 0,067 ; FUITE DU JSON CORRIGÉE |
 | 13:27 | `2680ff9fe` | N6.3e3 — LE RIDGE EST SIGNIFICATIF SUR LE 30 K : 0,01486 CONTRE UN NUL DE 0,00136 (HASARD 0,00017), p 0,032 ; LA CONSOLIDATION DU LEXIQUE A SON CONTRÔLE COMPLET |
+| 13:31 | `d581e1b67` | N6.3a — LA PORTE LEXIQUE : L'INSTRUMENT V14 EST INTÈGRE (ARTEFACT, CACHE, MÉTRIQUES, CORRUPTION REFUSÉE) ; 96 PORTES |
 
 ## Le récit de la journée (écrit à la main)
 
@@ -160,4 +161,9 @@ du nul, 87× le hasard. La consolidation du lexique a son contrôle complet : ar
 au-dessus de leurs seuils (centroïde 0,342 ; ridge 0,0141 ; p 0,032 ; transfert 0,220), et refuse un
 artefact **corrompu** (`LEX_SHA256`). 5/5. Le dépôt passe à **96 portes** ; la passe complète est
 lancée avant 16 h.
+
+**La passe complète du 28/11 (15 h 39).** **96 portes**, **94 vertes**, **2 rouges tolérées**
+(`indice`, `melange`) ; la nouvelle **`porte-lexique` est verte** (artefact vérifié, autotest 4/4,
+cache empreinté, métriques au-dessus des seuils, corruption refusée). `vision` verte (564 s).
+Journaux : `work/portes-1128-13h34/`.
 <!-- /notes -->

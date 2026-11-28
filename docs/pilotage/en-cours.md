@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-28, 13 h 35 HNE (lexique consolidé + porte-lexique (96 portes) ; passe complète lancée)**
+**Mis à jour : 2026-11-28, 15 h 45 HNE (lexique consolidé ; passe complète 96 portes, 94/2 tolérées)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -70,7 +70,7 @@
 | documents de `docs/` | **136** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
-| dernière passe | **28/11 5 h** : passe **complète** des **95** portes — **93/95**, 2 rouges **tolérées** (`indice`, `melange`) ; **`porte-rsn` verte** (le moteur refuse un RSN invalide, 4 cas) ; `vision` verte (564 s) | `work/portes-1128-05h00/registre.txt` (local, non versionné) — lire `awk '$1 ~ /^porte-/ && $2'` |
+| dernière passe | **28/11 13 h 34** : passe **complète** des **96** portes — **94/96**, 2 rouges **tolérées** (`indice`, `melange`) ; **`porte-lexique` verte** (artefact, cache, métriques, corruption refusée) ; `vision` verte (564 s) | `work/portes-1128-13h34/registre.txt` (local, non versionné) — lire `awk '$1 ~ /^porte-/ && $2'` |
 
 ## Les chantiers et leurs bloquants
 
