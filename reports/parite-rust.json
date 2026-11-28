@@ -1,6 +1,6 @@
 {
  "schema": "drave.parite-rust",
- "version": 3,
+ "version": 4,
  "date": "2026-11-28",
  "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
  "briques": {
@@ -33,8 +33,8 @@
   }
  },
  "reste": [
-  "les refus de document (format, version, clés, fuite) — exigent un parseur JSON pur std",
-  "la parité de la porte complète (le moteur refuse un rsn invalide comme le codec Python)"
+  "l'intégration au chemin du moteur (l'option --rsn sur l'inférence, comme drvm_infere.py)",
+  "la porte porte-rsn couvrant le moteur Rust (les 4 cas, code 3)"
  ],
  "refus_de_corps": {
   "codes": [
@@ -48,5 +48,24 @@
   "tests": "7/7 cargo test --release rsn",
   "cli": "--attendu <sha256> --produit <produit>",
   "verifie_sur": "document 1 : valide (code 0), hash faux (code 3, RSN_HASH), produit faux (code 3, RSN_PRODUIT)"
+ },
+ "codec_12_cas": {
+  "cas": 12,
+  "identiques": 12,
+  "code_sortie": 3,
+  "methode": "les 12 cas de l'autotest du codec Python rejoués par `drave --rsn-doc`",
+  "codes": [
+   "RSN_FORMAT",
+   "RSN_VERSION",
+   "RSN_CLE",
+   "RSN_ATOME",
+   "RSN_COMPTE",
+   "RSN_FLOTTANT",
+   "RSN_ORDRE",
+   "RSN_NIVEAUX",
+   "RSN_HASH",
+   "RSN_PRODUIT",
+   "RSN_FUITE"
+  ]
  }
 }

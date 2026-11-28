@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**9 commits** · **1 session(s)** · **5 thème(s)**
+**10 commits** · **1 session(s)** · **5 thème(s)**
 
 ## Thèmes du jour
 
@@ -15,13 +15,13 @@
 | memoire | 1 | [memoire.md](memoire.md) |
 | modele | 2 | [modele.md](modele.md) |
 | moteur | 2 | [moteur.md](moteur.md) |
-| portes | 2 | [portes.md](portes.md) |
+| portes | 3 | [portes.md](portes.md) |
 
 ## Sessions DSH
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `868aa6c8-7570-437a-a51a-c50d37c2e49c` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 24.9 h | [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md) |
+| `868aa6c8-7570-437a-a51a-c50d37c2e49c` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 25.0 h | [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -36,6 +36,7 @@
 | 08:44 | `21cd9f28b` | ÉTAT — LA PARITÉ RUST (N6.6d) EST NOMMÉE : drave-core EST STD-SEUL, IL FAUT SHA-256 ET GRAND ENTIER PURS |
 | 08:49 | `9f6f7f8ce` | N6.6d — LA BRIQUE SHA-256 DU RUST EST BIT-EXACTE (4/4 NIST, HASH D'UN VRAI CORPS RSN IDENTIQUE AU CODEC PYTHON) ; RESTENT LE GRAND ENTIER, LE JSON CANONIQUE ET LES 12 REFUS |
 | 08:57 | `fa07db67c` | N6.6d — LES TROIS BRIQUES DE LA PARITÉ RUST SONT BIT-EXACTES : SHA-256 (4/4 NIST), JSON CANONIQUE, GRAND ENTIER (11 ET 32 CHIFFRES) ; RESTENT LES REFUS ET LE PARSEUR JSON |
+| 09:02 | `996080232` | N6.6d — LES 5 REFUS DE CORPS DE LA PORTE RUST SONT OPÉRATIONNELS (RSN_ATOME, ORDRE, NIVEAUX, HASH, PRODUIT ; CODE 3) ; 7/7 TESTS ; RESTENT LE PARSEUR JSON ET LES REFUS DE DOCUMENT |
 
 ## Le récit de la journée (écrit à la main)
 
@@ -97,4 +98,9 @@ Restent les refus de corps, le parseur JSON et la porte complète.
 `--attendu <sha256>` et `--produit <produit>`. `cargo test --release rsn` : **7/7** ; sur le document
 1, le valide passe (code 0), le hash faux et le produit faux sont refusés (code 3). Restent les refus
 de document (le parseur JSON) et la porte complète.
+
+**N6.6d — le codec Rust à parité 12/12 (9 h 12).** Le parseur JSON pur std, les six clés, le format, la
+version, la fuite, le hash et le produit : `drave --rsn-doc` rend **les mêmes codes que le codec
+Python sur les 12 cas** (code 3 pour les refus), et `cargo test --release rsn` passe **9/9**.
+Restent l'intégration de l'option `--rsn` au chemin du moteur et la porte `porte-rsn` côté Rust.
 <!-- /notes -->

@@ -8598,3 +8598,116 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add drave-core/src/rsn.rs drave-core/src/main.rs reports/rapport-parite-rust.md reports/parite-rust.json reports/README.md reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md journal/2026-11-28/README.md && git co … [419 caractères tronqués]`
+
+  ```
+✅ index : aucun fait stagé sans état
+[s/v7 996080232] N6.6d — LES 5 REFUS DE CORPS DE LA PORTE RUST SONT OPÉRATIONNELS (RSN_ATOME, ORDRE, NIVEAUX, HASH, PRODUIT ; CODE 3) ; 7/7 TESTS ; RESTENT LE PARSEUR JSON ET LES REFUS DE DOCUMENT
+ 17 files changed, 312 insertions(+), 33 deletions(-)
+--- 3 vertes, 0 rouges ---
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : work/portes-1128-09h03
+09:05
+  ```
+
+### 🤖 Assistant
+
+⏵ La porte Rust a ses 5 refus de corps (code 3, 7/7 tests) ; il reste le parseur JSON et les refus de document
+
+## N6.6d — les refus de corps de la porte Rust
+
+Après les trois briques bit-exactes (SHA-256 4/4 NIST, JSON canonique, grand entier 11/32 chiffres), la validation du **corps** est en place :
+
+| refus | condition | preuve |
+|---|---|---|
+| `RSN_ATOME` | un symbole hors des 14 | test unitaire |
+| `RSN_ORDRE` | un caractère de l'ordre hors des 14 et `·` | test unitaire |
+| `RSN_NIVEAUX` | `len(niveaux) != len(ordre)` | test unitaire |
+| `RSN_HASH` | le hash recalculé ≠ `--attendu` | **document 1** (code 3) |
+| `RSN_PRODUIT` | le produit recalculé ≠ `--produit` | **document 1** (code 3) |
+
+`cargo test --release rsn` : **7/7**. Le CLI : `--rsn-corps FICHIER [--attendu HASH] [--produit PRODUIT] [--canonique]` ; un corps invalide sort en **code 3** avec `REFUS RSN : <CODES>`, un corps valide rend le canonique, le hash et le produit. C'est le même contrat que `porte-rsn` côté Python, pour le corps.
+
+## Ce qui reste pour la parité complète
+
+| brique | difficulté |
+|---|---|
+| les **refus de document** (format, version, clés, fuite) | un **parseur JSON** pur std |
+| la **porte complète** (le moteur refuse un `rsn` invalide comme le codec Python) | l'assemblage |
+
+## Où en est le goal
+
+| item | état |
+|---|---|
+| (1) composition exécutée (M→F→N, 8/8) | ✅ |
+| (2) filtre de noms | ✅ (négatif) |
+| (2) contrôle du ridge | ✅ (p 0,032) |
+| (2) parité Rust | 🔬 **3 briques + 5 refus de corps** ; le parseur JSON et la porte restent |
+
+**Vérifications** : revue **✅** (877 fiches / 1309 JSON / 95 portes), état **✅**, portes état/tableaux **3/3**, commit `996080232`. **Le goal reste actif** : le prochain round écrit le parseur JSON pur std, puis les 7 refus de document et la porte.
+
+
+## Tour 18
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journal ; (2) fermer les limites nommées : le filtre IDF/noms du lexique français, le contrôle par permutation du ridge, et la parité Rust de la porte RSN. Chaque étape doit être mesurée, écrite, committée ; s'arrêter sur l'objectif atteint ou un blocage nommé."
+Round: 6/200
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 6 : le parseur JSON pur std et les refus de document — la dernière brique de la parité
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat >> drave-core/src/rsn.rs <<'RS'\n\n// ── le parseur JSON minimal (pur std) et la validation du document ─────────────────────\n\n#[derive(Debug, Clone)]\npub enum Json {\n    Null,\n    Bool(bool),\n    Num(f64),\n    Str(String) … [11254 caractères tronqués]`
+
+  ```
+main patché
+
+warning: `drave-core` (bin "drave") generated 71 warnings (run `cargo fix --bin "drave" -p drave-core` to apply 30 suggestions)
+    Finished `release` profile [optimized] target(s) in 51.33s
+test rsn::tests_refus::atome_ordre_niveaux ... ok
+test rsn::tests_refus::valide ... ok
+test rsn::tests_refus::hash_et_produit ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 153 filtered out; finished in 0.00s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('drave-core/src/rsn.rs'); s=p.read_text()\nancien='''    if e.is_empty() {\n        e.extend(valider(&atomes, &ordre, &niveaux, None, None));\n    }\n    if e.is_empty() {\n        Ok( … [3495 caractères tronqués]`
+
+  ```
+patché
+warning: `drave-core` (bin "drave") generated 71 warnings (run `cargo fix --bin "drave" -p drave-core` to apply 30 suggestions)
+    Finished `release` profile [optimized] target(s) in 51.42s
+✅ valide           python [] · rust []
+✅ format           python ['RSN_FORMAT'] · rust ['RSN_FORMAT']
+✅ version          python ['RSN_VERSION'] · rust ['RSN_VERSION']
+✅ clé en trop      python ['RSN_CLE'] · rust ['RSN_CLE']
+✅ atome inconnu    python ['RSN_ATOME'] · rust ['RSN_ATOME']
+✅ compte négatif   python ['RSN_COMPTE'] · rust ['RSN_COMPTE']
+✅ flottant         python ['RSN_FLOTTANT'] · rust ['RSN_FLOTTANT']
+✅ ordre inconnu    python ['RSN_ORDRE'] · rust ['RSN_ORDRE']
+✅ niveaux          python ['RSN_NIVEAUX'] · rust ['RSN_NIVEAUX']
+✅ hash             python ['RSN_HASH'] · rust ['RSN_HASH']
+✅ produit          python ['RSN_PRODUIT'] · rust ['RSN_PRODUIT']
+✅ fuite            python ['RSN_CLE', 'RSN_FUITE'] · rust ['RSN_CLE', 'RSN_FUITE']
+
+12/12 cas identiques
+  ```
+
+### 🤖 Assistant
+
+⏵ 12/12 : le codec Rust reproduit exactement les refus du codec Python — fiche et commit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json, pathlib, subprocess, tempfile, sys\nsys.path.insert(0,'.')\nfrom tools.rsn_codec import encoder, verifier\nd=json.load(open('reports/parite-rust.json'))\nd['version']=4\nd['codec_12_cas']={\"cas\":12,\" … [5939 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 877 fiche(s) · 1309 JSON · 136 doc(s) · 95 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add drave-core/src/rsn.rs drave-core/src/main.rs reports/rapport-parite-rust.md reports/parite-rust.json reports/README.md reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md journal/2026-11-28/README.md && git co … [407 caractères tronqués]`

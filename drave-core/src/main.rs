@@ -124,6 +124,25 @@ fn rapport_hebb_diff(mdl: &model::Model) {
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
+    if args.get(1).map(|s| s.as_str()) == Some("--rsn-doc") {
+        let f = match args.get(2) {
+            Some(f) => f.clone(),
+            None => { eprintln!("usage: drave --rsn-doc DOCUMENT.json"); std::process::exit(2); }
+        };
+        let t = std::fs::read_to_string(&f).unwrap_or_else(|e| { eprintln!("lecture {f} : {e}"); std::process::exit(2); });
+        match rsn::valider_document(&t) {
+            Ok((atomes, ordre, niveaux)) => {
+                let c = rsn::canonique(&atomes, &ordre, &niveaux);
+                println!("{}", sha256::hex_digest(c.as_bytes()));
+                println!("{}", rsn::produit(&atomes).unwrap_or_default());
+            }
+            Err(refus) => {
+                eprintln!("REFUS RSN : {}", refus.join(","));
+                std::process::exit(3);
+            }
+        }
+        return;
+    }
     if args.get(1).map(|s| s.as_str()) == Some("--rsn-corps") {
         let f = match args.get(2) {
             Some(f) => f.clone(),

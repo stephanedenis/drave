@@ -267,3 +267,300 @@ mod tests_refus {
         assert!(valider(&a, &o, &n, Some(&h), Some(&p)).is_empty());
     }
 }
+
+// ── le parseur JSON minimal (pur std) et la validation du document ─────────────────────
+
+#[derive(Debug, Clone)]
+pub enum Json {
+    Null,
+    Bool(bool),
+    Num(f64),
+    Str(String),
+    Arr(Vec<Json>),
+    Obj(Vec<(String, Json)>),
+}
+
+pub struct Parseur<'a> {
+    b: &'a [u8],
+    i: usize,
+}
+
+impl<'a> Parseur<'a> {
+    pub fn new(s: &'a str) -> Self {
+        Self { b: s.as_bytes(), i: 0 }
+    }
+    fn espaces(&mut self) {
+        while self.i < self.b.len() && matches!(self.b[self.i], b' ' | b'\n' | b'\r' | b'\t') {
+            self.i += 1;
+        }
+    }
+    fn valeur(&mut self) -> Result<Json, String> {
+        self.espaces();
+        if self.i >= self.b.len() {
+            return Err("fin inattendue".into());
+        }
+        match self.b[self.i] {
+            b'{' => self.objet(),
+            b'[' => self.tableau(),
+            b'"' => Ok(Json::Str(self.chaine()?)),
+            b't' | b'f' | b'n' => self.litteral(),
+            _ => self.nombre(),
+        }
+    }
+    fn objet(&mut self) -> Result<Json, String> {
+        self.i += 1; // {
+        let mut o = Vec::new();
+        self.espaces();
+        if self.b.get(self.i) == Some(&b'}') {
+            self.i += 1;
+            return Ok(Json::Obj(o));
+        }
+        loop {
+            self.espaces();
+            let k = self.chaine()?;
+            self.espaces();
+            if self.b.get(self.i) != Some(&b':') {
+                return Err(format!("':' attendu après {k:?}"));
+            }
+            self.i += 1;
+            let v = self.valeur()?;
+            o.push((k, v));
+            self.espaces();
+            match self.b.get(self.i) {
+                Some(b',') => {
+                    self.i += 1;
+                }
+                Some(b'}') => {
+                    self.i += 1;
+                    return Ok(Json::Obj(o));
+                }
+                _ => return Err("',' ou '}' attendu".into()),
+            }
+        }
+    }
+    fn tableau(&mut self) -> Result<Json, String> {
+        self.i += 1; // [
+        let mut a = Vec::new();
+        self.espaces();
+        if self.b.get(self.i) == Some(&b']') {
+            self.i += 1;
+            return Ok(Json::Arr(a));
+        }
+        loop {
+            a.push(self.valeur()?);
+            self.espaces();
+            match self.b.get(self.i) {
+                Some(b',') => {
+                    self.i += 1;
+                }
+                Some(b']') => {
+                    self.i += 1;
+                    return Ok(Json::Arr(a));
+                }
+                _ => return Err("',' ou ']' attendu".into()),
+            }
+        }
+    }
+    fn chaine(&mut self) -> Result<String, String> {
+        self.espaces();
+        if self.b.get(self.i) != Some(&b'"') {
+            return Err("chaîne attendue".into());
+        }
+        self.i += 1;
+        let mut s = String::new();
+        while self.i < self.b.len() {
+            let c = self.b[self.i];
+            match c {
+                b'"' => {
+                    self.i += 1;
+                    return Ok(s);
+                }
+                b'\\' => {
+                    self.i += 1;
+                    let e = *self.b.get(self.i).ok_or("échappement tronqué")?;
+                    self.i += 1;
+                    match e {
+                        b'"' => s.push('"'),
+                        b'\\' => s.push('\\'),
+                        b'/' => s.push('/'),
+                        b'b' => s.push('\u{08}'),
+                        b'f' => s.push('\u{0c}'),
+                        b'n' => s.push('\n'),
+                        b'r' => s.push('\r'),
+                        b't' => s.push('\t'),
+                        b'u' => {
+                            let h = std::str::from_utf8(self.b.get(self.i..self.i + 4).ok_or("\\u tronqué")?)
+                                .map_err(|_| "\\u invalide")?;
+                            let cp = u32::from_str_radix(h, 16).map_err(|_| "\\u invalide")?;
+                            self.i += 4;
+                            s.push(char::from_u32(cp).ok_or("\\u hors BMP")?);
+                        }
+                        _ => return Err("échappement inconnu".into()),
+                    }
+                }
+                _ => {
+                    let reste = std::str::from_utf8(&self.b[self.i..]).map_err(|_| "UTF-8 invalide")?;
+                    let ch = reste.chars().next().ok_or("fin")?;
+                    s.push(ch);
+                    self.i += ch.len_utf8();
+                }
+            }
+        }
+        Err("chaîne non fermée".into())
+    }
+    fn litteral(&mut self) -> Result<Json, String> {
+        for (mot, v) in [("true", Json::Bool(true)), ("false", Json::Bool(false)), ("null", Json::Null)] {
+            if self.b[self.i..].starts_with(mot.as_bytes()) {
+                self.i += mot.len();
+                return Ok(v);
+            }
+        }
+        Err("littéral inconnu".into())
+    }
+    fn nombre(&mut self) -> Result<Json, String> {
+        let debut = self.i;
+        while self.i < self.b.len() && matches!(self.b[self.i], b'-' | b'+' | b'.' | b'e' | b'E' | b'0'..=b'9') {
+            self.i += 1;
+        }
+        let t = std::str::from_utf8(&self.b[debut..self.i]).map_err(|_| "nombre invalide")?;
+        t.parse::<f64>().map(Json::Num).map_err(|_| format!("nombre invalide : {t:?}"))
+    }
+}
+
+pub fn parse_json(s: &str) -> Result<Json, String> {
+    let mut p = Parseur::new(s);
+    let v = p.valeur()?;
+    p.espaces();
+    if p.i != p.b.len() {
+        return Err("trailing".into());
+    }
+    Ok(v)
+}
+
+fn champ<'j>(o: &'j [(String, Json)], nom: &str) -> Option<&'j Json> {
+    o.iter().find(|(k, _)| k == nom).map(|(_, v)| v)
+}
+
+/// Valide un **document** RSN (les six clés) et rend (corps, annotation) ou les codes de refus.
+pub fn valider_document(texte: &str) -> Result<(Vec<(String, u64)>, String, Vec<String>), Vec<String>> {
+    let doc = match parse_json(texte) {
+        Ok(Json::Obj(o)) => o,
+        _ => return Err(vec!["RSN_FORMAT".into()]),
+    };
+    let mut e: Vec<String> = Vec::new();
+    let cles: Vec<&str> = doc.iter().map(|(k, _)| k.as_str()).collect();
+    let attendues = ["format", "version", "corps", "annotation", "identites", "sha256"];
+    if cles.iter().any(|k| !attendues.contains(k)) || attendues.iter().any(|k| !cles.contains(k)) {
+        e.push("RSN_CLE".into());
+    }
+    match champ(&doc, "format") {
+        Some(Json::Str(s)) if s == "RSN" => {}
+        _ => e.push("RSN_FORMAT".into()),
+    }
+    match champ(&doc, "version") {
+        Some(Json::Num(v)) if *v == 0.0 => {}
+        _ => e.push("RSN_VERSION".into()),
+    }
+    let corps = match champ(&doc, "corps") {
+        Some(Json::Obj(o)) => o,
+        _ => {
+            e.push("RSN_CLE".into());
+            return Err(e);
+        }
+    };
+    let cles_corps: Vec<&str> = corps.iter().map(|(k, _)| k.as_str()).collect();
+    if cles_corps.iter().any(|k| !["atomes", "ordre", "niveaux"].contains(k)) {
+        e.push("RSN_CLE".into());
+    }
+    if cles_corps.iter().any(|k| ["annotation", "degres", "langue", "confiance", "statut_l3"].contains(k)) {
+        e.push("RSN_FUITE".into());
+    }
+    let mut atomes: Vec<(String, u64)> = Vec::new();
+    if let Some(Json::Obj(a)) = champ(corps, "atomes") {
+        for (k, v) in a {
+            match v {
+                Json::Num(x) if x.fract() != 0.0 => e.push("RSN_FLOTTANT".into()),
+                Json::Num(x) if *x < 0.0 => e.push("RSN_COMPTE".into()),
+                Json::Num(x) => atomes.push((k.clone(), *x as u64)),
+                _ => e.push("RSN_COMPTE".into()),
+            }
+        }
+    } else {
+        e.push("RSN_COMPTE".into());
+    }
+    let ordre = match champ(corps, "ordre") {
+        Some(Json::Str(s)) => s.clone(),
+        _ => {
+            e.push("RSN_ORDRE".into());
+            String::new()
+        }
+    };
+    let niveaux: Vec<String> = match champ(corps, "niveaux") {
+        Some(Json::Arr(a)) => a
+            .iter()
+            .map(|v| match v {
+                Json::Str(s) => s.clone(),
+                _ => String::new(),
+            })
+            .collect(),
+        _ => {
+            e.push("RSN_NIVEAUX".into());
+            Vec::new()
+        }
+    };
+    if e.is_empty() {
+        e.extend(valider(&atomes, &ordre, &niveaux, None, None));
+    }
+    // le document porte ses identités : le hash (sha256 et identites.hash) et le produit.
+    if e.is_empty() {
+        let c = canonique(&atomes, &ordre, &niveaux);
+        let h = crate::sha256::hex_digest(c.as_bytes());
+        let sha_doc = match champ(&doc, "sha256") { Some(Json::Str(s)) => Some(s.clone()), _ => None };
+        if sha_doc.as_deref() != Some(h.as_str()) { e.push("RSN_HASH".into()); }
+        if let Some(Json::Obj(id)) = champ(&doc, "identites") {
+            if let Some(Json::Str(hh)) = champ(id, "hash") { if hh != &h { e.push("RSN_HASH".into()); } }
+            else { e.push("RSN_HASH".into()); }
+            match (champ(id, "produit"), produit(&atomes)) {
+                (Some(Json::Str(pp)), Some(rp)) if pp == &rp => {}
+                _ => e.push("RSN_PRODUIT".into()),
+            }
+        } else {
+            e.push("RSN_PRODUIT".into());
+        }
+    }
+    if e.is_empty() {
+        Ok((atomes, ordre, niveaux))
+    } else {
+        e.sort();
+        e.dedup();
+        Err(e)
+    }
+}
+
+#[cfg(test)]
+mod tests_document {
+    use super::*;
+
+    fn doc() -> String {
+        "{\"format\":\"RSN\",\"version\":0,\"corps\":{\"atomes\":{\"∃\":1,\"∆\":1},\"niveaux\":[\"a\",\"b\",\"c\",\"d\"],\"ordre\":\"·∃·∆\"},\"annotation\":{},\"identites\":{\"produit\":\"6\",\"hash\":\"x\"},\"sha256\":\"x\"}".to_string()
+    }
+
+    #[test]
+    fn valide() {
+        assert!(valider_document(&doc()).is_ok());
+    }
+
+    #[test]
+    fn document_refuse() {
+        let cas = [
+            (doc().replace("\"RSN\"", "\"GGUF\""), "RSN_FORMAT"),
+            (doc().replace("\"version\":0", "\"version\":1"), "RSN_VERSION"),
+            (doc().replace("\"sha256\":\"x\"", "\"sha256\":\"x\",\"extra\":1"), "RSN_CLE"),
+            (doc().replace("\"niveaux\"", "\"langue\":\"fra\",\"niveaux\""), "RSN_FUITE"),
+        ];
+        for (texte, code) in cas {
+            let e = valider_document(&texte).unwrap_err();
+            assert!(e.contains(&code.to_string()), "{code} attendu, obtenu {e:?}");
+        }
+    }
+}
