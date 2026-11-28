@@ -7,14 +7,14 @@
 | Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
-| Durée | 15.7 h |
+| Durée | 22.8 h |
 | Tours | 11 |
-| Messages | 420 |
-| Appels d'outils | 394 |
+| Messages | 474 |
+| Appels d'outils | 447 |
 | Fichiers touchés | 20 |
-| Commandes | 349 |
+| Commandes | 402 |
 | Sous-agents | 0 |
-| Commits | 24 |
+| Commits | 25 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -461,7 +461,7 @@ Rien à forcer : les 95 portes tournent à 5 h, la veille me réveillera, l'éta
 
 ### Tour 11 — <goal_round> Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à … [1040 caractères tronqués]
 
-*26 appels d'outils.* Actions notables :
+*79 appels d'outils.* Actions notables :
 
 - bash — Wait 10 min
 - bash — Write and launch 5-fold validation, saving states
@@ -477,11 +477,11 @@ Rien à forcer : les 95 portes tournent à 5 h, la veille me réveillera, l'éta
 - bash — Wait and show countdown to the 5h gates
 - bash — Wait, check RAM and countdown
 - bash — Wait, check gate job elapsed and night artifacts
-- … et 5 autres
+- … et 36 autres
 
 **Synthèse produite :**
 
-⏵ Hedge de continuité : la consigne du matin inscrite dans l'état (si la session s'arrête avant 9 h)
+⏵ Clôture de la nuit : l'état à jour (95 portes, 93/95, 2 tolérées) et le commit
 
 ## 3. Travail accompli
 
@@ -552,7 +552,7 @@ Rien à forcer : les 95 portes tournent à 5 h, la veille me réveillera, l'éta
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 309 autres
+- … et 362 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -607,6 +607,9 @@ Rien à forcer : les 95 portes tournent à 5 h, la veille me réveillera, l'éta
 - **T4** `[still running after 600000ms; moved to background job bash-265]`
 - **T4** `2c0c037a2 N6.3c — LE LEXIQUE 30 K : COUVERTURE 90,4 %, CORR 0,346, p 0,010 ; LES NOMS DOMINENT, L'IDF EST LA SUITE`
 - **T5** `[still running after 600000ms; moved to background job bash-284]`
+- **T11** `[still running after 600000ms; moved to background job bash-383]`
+- **T11** `porte-pont             ✅                          81 s    ✅ 448 fibres : +2.81 % · 392 fibres : +25.35 % — la marche est entre les deux`
+- **T11** `porte-reparti-moteur   ✅                           3 s  PORTE TENUE : le découpage ne change pas la perplexité (écart relatif 0.0000 %)`
 
 ## 5. Erreurs rencontrées
 
@@ -650,4 +653,5 @@ Rien à forcer : les 95 portes tournent à 5 h, la veille me réveillera, l'éta
 - N6.3b2bis — LA VALIDATION 5 FOLDS TEMPÈRE : mots RESTE LA MEILLEURE LECTURE (0,0183 ± 0,0009) MAIS SON AVANTAGE SUR z EST DANS LE BRUIT ; LE LEXIQUE GAGNE (0,02
 - ÉTAT — LA CONSIGNE DU MATIN EST INSCRITE (LIRE LES 95 PORTES, CORRIGER LES COMPTEURS, CLORE)" 2>&1 | tail -2; date '+%H:%M'
 - ÉTAT — LA CONSIGNE DU MATIN EST INSCRITE (LIRE LES 95 PORTES, CORRIGER LES COMPTEURS, CLORE)" 2>&1 | tail -2; date '+%H:%M'
+- ÉTAT — NUIT CLOSE : 95 PORTES, 93/95, LES 2 ROUGES SONT TOLÉRÉES (indice, melange) ; porte-rsn VERTE ; LES RÉSULTATS N6 SONT DANS L'ÉTAT" 2>&1 | tail -3; date '
 

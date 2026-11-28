@@ -55,7 +55,7 @@
 - **A2.6** (24/11) : bande **7,0 Go/s** ; **branchée** sous opt-in (**1,10 Go/jeton · 157 ms → VRAM**), **15/15** tests ; clusters **comptés**, **décision branchée** ; **clos** ; [fiche](../../reports/rapport-a2.6-branchement.md).
 - **A6.2 / A5** (24/11) : **17,3 Go lus** = le **chargement** (1,96 Go/couche) ; **consolidation** **÷886**/**÷355**, exacte ; **impulsions** 8 bits **26,86**, 1/cycle **2 412**, désync **13 M** ; **préentraînés** : SpikeGPT **201**, Nord **1,088B 458**, **618M 266**, **140M 415**, 7B **sans poids** ; **lot tête** **2-3×**, **14×** le CPU ([gpu-lot](../../reports/rapport-gpu-lot.md), [A6.2](../../reports/rapport-a6.2-residence.md), [A5](../../reports/rapport-localite-poids-27b.md), [consolidation](../../reports/rapport-consolidation-efferente.md), [impulsions](../../reports/rapport-impulsions-activation.md), [SpikeGPT](../../reports/rapport-spikegpt-216m.md), [gros](../../reports/rapport-gros-modeles-spikes.md)) ; **`dp4a` vivant** (`.s32.s32`, ×1,2–1,3, exact ; ×0,8 la petite) après un faux négatif de mesure ([fiche](../../reports/rapport-dp4a-sm75.md)).
 - **Boucles** : 27 h en deux pas ; `tools/garde_boucle.py` ([fiche](../../reports/rapport-boucle-raisonnement.md)).
-- **N6 — les trois mondes (27/11)** : corps RSN sac **8/8**, ordre **8/8** ; format **12/12** refus ; degré τ_haut **0,01** ; cible V14 fr. **22 999** mots, couverture **90,4 %**, corr. **0,346** (p **0,010**), ridge MRR **0,0288** ; chef `v14` **négatif** ; 5 folds : `mots` **0,0183** (la meilleure, dans le bruit), lexique **0,0262** ; **banc** N/F/M assemblé ; **porte RSN** 4/4 (code 3) — [banc](../../reports/rapport-banc-trois-mondes.md), [lectures](../../reports/rapport-chef-v14-lectures.md), [théorie](../theorie/trois-mondes.md).
+- **N6 — les trois mondes (27/11)** : corps RSN sac **8/8**, ordre **8/8** ; format **12/12** refus ; degré τ_haut **0,01** ; cible V14 fr. **22 999** mots, couverture **90,4 %**, corr. **0,346** (p **0,010**), ridge MRR **0,0288** ; chef `v14` **négatif** ; 5 folds : `mots` **0,0183**, lexique **0,0262**, ridge **0,0288** ; **banc** N/F/M assemblé ; **porte RSN** 4/4 (code 3) — [banc](../../reports/rapport-banc-trois-mondes.md), [lectures](../../reports/rapport-chef-v14-lectures.md), [théorie](../theorie/trois-mondes.md).
 - **A5/A6** : ternaire **plancher** ; hubs, **aucun groupe partagé**. **Listes** : **`liste-h`** (×4,81) ; préfixe **−42/−39/−36 %** ; **bascule ~5,5e-4** (à 1e-3 **−1,25/−1,91**) ; longueur **+0,32/+0,21/+0,12** (2,8/11/34 M) ; GPU ×1,3, bus ÷2,7 — [natif](../../reports/rapport-natif-listes-12m.md), [moteur](../../reports/rapport-drvm-listes.md).
 
 ## Les chiffres de l'état
@@ -70,7 +70,7 @@
 | documents de `docs/` | **136** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
-| dernière passe | **27/11 16 h 30** : passe **ciblée** sur les changements — **10/10 vertes** ; la **complète** est **programmée à 5 h** (nuit 27/11, `work/nuit-27-11/`) ; la complète du 27/11 10 h 05 : **94** portes, **91/3** — `indice` et `melange` **structurelles**, `lecteur` corrigée | `work/portes-1127-16h30/registre.txt` (local, non versionné) |
+| dernière passe | **28/11 5 h** : passe **complète** des **95** portes — **93/95**, 2 rouges **tolérées** (`indice`, `melange`) ; **`porte-rsn` verte** (le moteur refuse un RSN invalide, 4 cas) ; `vision` verte (564 s) | `work/portes-1128-05h00/registre.txt` (local, non versionné) — lire `awk '$1 ~ /^porte-/ && $2'` |
 
 ## Les chantiers et leurs bloquants
 
@@ -89,7 +89,7 @@ externes** et la **prochaine action**.
 
 ## Ce qui reste
 
-**Matin 28/11** : lire le registre des **95 portes** (`work/nuit-27-11/portes-05h.log`, `awk '$1 ~ /^porte-/ && $2'`), corriger les compteurs si les runs de la nuit ont ajouté des fichiers, puis clore.
+**Nuit 27-28/11** : **close** — 95 portes lues (93/95, 2 **tolérées**), résultats N6 committés, compteurs à jour ; la session s'arrête.
 
 **Listes** : clos — la qualité suit le **pas d'apprentissage** (~5,5e-4 ; au-dessus, le dense diverge) ; le format vit par le **bus**.
 **N** : un run `--compteur-suite` ; la porte propre (0,29) ; N4.

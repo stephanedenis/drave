@@ -7056,3 +7056,489 @@ a556e63c5 N6.3e — LE RIDGE TRIPLE LE RETRIEVAL DU LEXIQUE (MRR 0,0288 CONTRE 0
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\nancre=\"## Ce qui reste\\n\\n\"\nligne=(\"## Ce qui reste\\n\\n**Matin 28/11** : lire le registre des **95 portes** (`work/nuit-27-11/por … [641 caractères tronqués]`
+
+  ```
+écrit
+1
+  ✅ état court, structuré, multi-session et reprenable
+[s/v7 f59e9ea8d] ÉTAT — LA CONSIGNE DU MATIN EST INSCRITE (LIRE LES 95 PORTES, CORRIGER LES COMPTEURS, CLORE)
+ 12 files changed, 143 insertions(+), 21 deletions(-)
+23:53
+  ```
+
+- **bash** `{"command": "sleep 585; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; echo \"portes dans $(( ($(date -d 'tomorrow 05:00' +%s) - $(date +%s)) / 60 )) min\"", "description": "Wait and show countdown to the 5h gates", "timeoutMs": 620000}`
+
+  ```
+00:03
+portes dans 1736 min
+  ```
+
+- **bash** `{"command": "sleep 560; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%F %H:%M'; echo \"portes dans $(( ($(date -d '2026-11-28 05:00' +%s) - $(date +%s)) / 60 )) min\"", "description": "Wait with absolute countdown to the 5h gates", "timeoutMs": 600000}`
+
+  ```
+2026-11-28 00:12
+portes dans 287 min
+  ```
+
+- **bash** `{"command": "sleep 590; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; echo \"portes dans $(( ($(date -d '2026-11-28 05:00' +%s) - $(date +%s)) / 60 )) min\"", "description": "Wait and show countdown to the 5h gates", "timeoutMs": 620000}`
+
+  ```
+00:22
+portes dans 277 min
+  ```
+
+- **bash** `{"command": "sleep 500; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; cat /proc/loadavg | cut -d' ' -f1-3; echo \"portes dans $(( ($(date -d '2026-11-28 05:00' +%s) - $(date +%s)) / 60 )) min\"", "description": "Wait, check load and countdown", "timeoutMs": 560000}`
+
+  ```
+00:30
+0.80 0.97 1.07
+portes dans 269 min
+  ```
+
+- **bash** `{"command": "sleep 590; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; echo \"portes dans $(( ($(date -d '2026-11-28 05:00' +%s) - $(date +%s)) / 60 )) min\"; pgrep -f \"veille-portes\" >/dev/null && echo \"veille ok\"", "description": "Wait, countdown and watcher check", "time … [15 caractères tronqués]`
+
+  ```
+00:40
+portes dans 259 min
+veille ok
+  ```
+
+- **bash** `{"command": "sleep 570; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; ls tools/porte-*.sh | wc -l; git log --oneline -1 | cut -c1-45; echo \"portes dans $(( ($(date -d '2026-11-28 05:00' +%s) - $(date +%s)) / 60 )) min\"", "description": "Wait, check gate count, last commit an … [34 caractères tronqués]`
+
+  ```
+00:50
+95
+f59e9ea8d ÉTAT — LA CONSIGNE DU MATIN EST INS
+portes dans 249 min
+  ```
+
+- **bash** `{"command": "sleep 590; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; echo \"portes dans $(( ($(date -d '2026-11-28 05:00' +%s) - $(date +%s)) / 60 )) min\"", "description": "Wait and show countdown to the 5h gates", "timeoutMs": 620000}`
+
+  ```
+01:00
+portes dans 239 min
+  ```
+
+- **bash** `{"command": "sleep 550; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; wc -w docs/pilotage/en-cours.md | awk '{print \"état \"$1\" mots\"}'; echo \"portes dans $(( ($(date -d '2026-11-28 05:00' +%s) - $(date +%s)) / 60 )) min\"", "description": "Wait, check state size and count … [27 caractères tronqués]`
+
+  ```
+01:09
+état 1685 mots
+portes dans 230 min
+  ```
+
+- **bash** `{"command": "sleep 585; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; echo \"portes dans $(( ($(date -d '2026-11-28 05:00' +%s) - $(date +%s)) / 60 )) min\"; df -h . | tail -1 | awk '{print $4\" libre\"}'", "description": "Wait, countdown and disk check", "timeoutMs": 620000}`
+
+  ```
+01:19
+portes dans 220 min
+1,8T libre
+  ```
+
+- **bash** `{"command": "sleep 515; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; ps -o etime= -p 2147602 2>/dev/null | tr -s ' '; echo \"portes dans $(( ($(date -d '2026-11-28 05:00' +%s) - $(date +%s)) / 60 )) min\"", "description": "Wait, check gate job elapsed and countdown", "timeout … [12 caractères tronqués]`
+
+  ```
+01:28
+ 09:04:55
+portes dans 211 min
+  ```
+
+- **bash** `{"command": "sleep 590; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; echo \"portes dans $(( ($(date -d '2026-11-28 05:00' +%s) - $(date +%s)) / 60 )) min\"", "description": "Wait and show countdown to the 5h gates", "timeoutMs": 620000}`
+
+  ```
+01:37
+portes dans 202 min
+  ```
+
+- **bash** `{"command": "sleep 560; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; echo \"portes dans $(( ($(date -d '2026-11-28 05:00' +%s) - $(date +%s)) / 60 )) min\"", "description": "Wait and show countdown to the 5h gates", "timeoutMs": 600000}`
+
+  ```
+01:47
+portes dans 192 min
+  ```
+
+- **bash** `{"command": "sleep 575; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; echo \"portes dans $(( ($(date -d '2026-11-28 05:00' +%s) - $(date +%s)) / 60 )) min\"; pgrep -f \"veille-portes\" >/dev/null && echo \"veille ok\"", "description": "Wait, countdown and watcher check", "time … [15 caractères tronqués]`
+
+  ```
+01:56
+portes dans 183 min
+veille ok
+  ```
+
+- **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; git status --short | awk '{print $1}' | sort | uniq -c; echo \"portes dans $(( ($(date -d '2026-11-28 05:00' +%s) - $(date +%s)) / 60 )) min\"", "description": "Wait, summarize git status and countdown", "ti … [17 caractères tronqués]`
+
+  ```
+02:06
+     48 ??
+      1 m
+     15 M
+portes dans 173 min
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short | grep -E \"^ M|^m \" | head -12; date '+%H:%M'", "description": "List modified files in the working tree"}`
+
+  ```
+M journal/README.md
+ M journal/sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md
+ M journal/sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md
+ M journal/sessions/MANIFEST.md
+ M reports/v14-francais.json
+ M tools/drave.py
+ M tools/or_roles_adjudication.py
+ M tools/or_roles_second.py
+ M tools/pensee/operateurs.py
+ M tools/tests/linguistique/qualifier_quatre_modes.py
+ M tools/tests/linguistique/qualifier_tagger_612.py
+ M tools/tests/linguistique/qualifier_tagger_h50.py
+02:06
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git checkout -- reports/v14-francais.json && git status --short reports/v14-francais.json; echo \"---\"; date '+%H:%M'; echo \"portes dans $(( ($(date -d '2026-11-28 05:00' +%s) - $(date +%s)) / 60 )) min\"", "description": "Revert m … [33 caractères tronqués]`
+
+  ```
+---
+02:06
+portes dans 173 min
+  ```
+
+- **bash** `{"command": "sleep 585; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; echo \"portes dans $(( ($(date -d '2026-11-28 05:00' +%s) - $(date +%s)) / 60 )) min\"", "description": "Wait and show countdown to the 5h gates", "timeoutMs": 620000}`
+
+  ```
+02:16
+portes dans 163 min
+  ```
+
+- **bash** `{"command": "sleep 595; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; echo \"portes dans $(( ($(date -d '2026-11-28 05:00' +%s) - $(date +%s)) / 60 )) min\"", "description": "Wait and show countdown to the 5h gates", "timeoutMs": 620000}`
+
+  ```
+02:26
+portes dans 153 min
+  ```
+
+- **bash** `{"command": "sleep 520; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; ls journal/ | tail -2 | tr '\\n' ' '; python3 tools/verifie_en_cours.py 2>&1 | tail -1; echo \"portes dans $(( ($(date -d '2026-11-28 05:00' +%s) - $(date +%s)) / 60 )) min\"", "description": "Wait, check jo … [54 caractères tronqués]`
+
+  ```
+02:34
+sessions THEMES.md   ✅ état court, structuré, multi-session et reprenable
+portes dans 145 min
+  ```
+
+- **bash** `{"command": "sleep 575; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; echo \"portes dans $(( ($(date -d '2026-11-28 05:00' +%s) - $(date +%s)) / 60 )) min\"; pgrep -f \"veille-portes\" >/dev/null && echo \"veille ok\"", "description": "Wait, countdown and watcher check", "time … [15 caractères tronqués]`
+
+  ```
+02:44
+portes dans 135 min
+veille ok
+  ```
+
+- **bash** `{"command": "sleep 590; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; echo \"portes dans $(( ($(date -d '2026-11-28 05:00' +%s) - $(date +%s)) / 60 )) min\"", "description": "Wait and show countdown to the 5h gates", "timeoutMs": 620000}`
+
+  ```
+02:54
+portes dans 125 min
+  ```
+
+- **bash** `{"command": "sleep 555; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; cat /proc/loadavg | cut -d' ' -f1; ls work/nuit-27-11/portes-05h.log 2>/dev/null || echo \"log portes pas encore\"; echo \"portes dans $(( ($(date -d '2026-11-28 05:00' +%s) - $(date +%s)) / 60 )) min\"", "d … [77 caractères tronqués]`
+
+  ```
+03:03
+1.14
+log portes pas encore
+portes dans 116 min
+  ```
+
+- **bash** `{"command": "sleep 585; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; echo \"portes dans $(( ($(date -d '2026-11-28 05:00' +%s) - $(date +%s)) / 60 )) min\"", "description": "Wait and show countdown to the 5h gates", "timeoutMs": 620000}`
+
+  ```
+03:13
+portes dans 106 min
+  ```
+
+- **bash** `{"command": "sleep 590; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; echo \"portes dans $(( ($(date -d '2026-11-28 05:00' +%s) - $(date +%s)) / 60 )) min\"", "description": "Wait and show countdown to the 5h gates", "timeoutMs": 620000}`
+
+  ```
+03:23
+portes dans 96 min
+  ```
+
+- **bash** `{"command": "sleep 545; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; git log --oneline -1 | cut -c1-40; df -h . | tail -1 | awk '{print $4\" libre\"}'; echo \"portes dans $(( ($(date -d '2026-11-28 05:00' +%s) - $(date +%s)) / 60 )) min\"", "description": "Wait, check last co … [47 caractères tronqués]`
+
+  ```
+03:32
+f59e9ea8d ÉTAT — LA CONSIGNE DU MATIN ES
+1,8T libre
+portes dans 87 min
+  ```
+
+- **bash** `{"command": "sleep 580; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; echo \"portes dans $(( ($(date -d '2026-11-28 05:00' +%s) - $(date +%s)) / 60 )) min\"; pgrep -f \"veille-portes\" >/dev/null && echo \"veille ok\"", "description": "Wait, countdown and watcher check", "time … [15 caractères tronqués]`
+
+  ```
+03:42
+portes dans 77 min
+veille ok
+  ```
+
+- **bash** `{"command": "sleep 590; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; echo \"portes dans $(( ($(date -d '2026-11-28 05:00' +%s) - $(date +%s)) / 60 )) min\"", "description": "Wait and show countdown to the 5h gates", "timeoutMs": 620000}`
+
+  ```
+03:52
+portes dans 67 min
+  ```
+
+- **bash** `{"command": "sleep 525; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; git status --short | wc -l | awk '{print $1\" changements\"}'; echo \"portes dans $(( ($(date -d '2026-11-28 05:00' +%s) - $(date +%s)) / 60 )) min\"", "description": "Wait, count working-tree changes and co … [30 caractères tronqués]`
+
+  ```
+04:00
+63 changements
+portes dans 59 min
+  ```
+
+- **bash** `{"command": "sleep 590; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; echo \"portes dans $(( ($(date -d '2026-11-28 05:00' +%s) - $(date +%s)) / 60 )) min\"", "description": "Wait and show countdown to the 5h gates", "timeoutMs": 620000}`
+
+  ```
+04:10
+portes dans 49 min
+  ```
+
+- **bash** `{"command": "sleep 585; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; echo \"portes dans $(( ($(date -d '2026-11-28 05:00' +%s) - $(date +%s)) / 60 )) min\"; pgrep -f \"veille-portes\" >/dev/null && echo \"veille ok\"", "description": "Wait, countdown and watcher check", "time … [15 caractères tronqués]`
+
+  ```
+04:20
+portes dans 39 min
+veille ok
+  ```
+
+- **bash** `{"command": "sleep 590; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; echo \"portes dans $(( ($(date -d '2026-11-28 05:00' +%s) - $(date +%s)) / 60 )) min\"", "description": "Wait and show countdown to the 5h gates", "timeoutMs": 620000}`
+
+  ```
+04:30
+portes dans 29 min
+  ```
+
+- **bash** `{"command": "sleep 560; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; echo \"portes dans $(( ($(date -d '2026-11-28 05:00' +%s) - $(date +%s)) / 60 )) min\"; ls work/nuit-27-11/portes-05h.log 2>/dev/null || echo \"log pas encore\"", "description": "Wait, countdown and gate log … [29 caractères tronqués]`
+
+  ```
+04:39
+portes dans 20 min
+log pas encore
+  ```
+
+- **bash** `{"command": "sleep 590; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; echo \"portes dans $(( ($(date -d '2026-11-28 05:00' +%s) - $(date +%s)) / 60 )) min\"; pgrep -fa \"toutes-les-portes\" | grep -v pgrep | head -1", "description": "Wait, countdown and check if gate pass star … [26 caractères tronqués]`
+
+  ```
+04:49
+portes dans 10 min
+2147602 bash -c sleep 45415; bash tools/toutes-les-portes.sh > work/nuit-27-11/portes-05h.log 2>&1; echo FINI >> work/nuit-27-11/portes-05h.log
+  ```
+
+- **bash** `{"command": "sleep 620; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; ls -la work/nuit-27-11/portes-05h.log 2>/dev/null; tail -5 work/nuit-27-11/portes-05h.log 2>/dev/null; pgrep -fa \"toutes-les-portes\" | grep -v pgrep | head -1", "description": "Wait for the 5h gate pass to … [29 caractères tronqués]`
+
+  ```
+[still running after 600000ms; moved to background job bash-383]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; ls -la work/nuit-27-11/portes-05h.log 2>/dev/null; tail -4 work/nuit-27-11/portes-05h.log 2>/dev/null; pgrep -fa \"toutes-les-portes\" | grep -v pgrep | head -1", "description": "Check the gate pass start directly"}`
+
+  ```
+04:59
+2147602 bash -c sleep 45415; bash tools/toutes-les-portes.sh > work/nuit-27-11/portes-05h.log 2>&1; echo FINI >> work/nuit-27-11/portes-05h.log
+  ```
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; tail -6 work/nuit-27-11/portes-05h.log 2>/dev/null; pgrep -fa \"toutes-les-portes|porte-\" | grep -v pgrep | head -2", "description": "Wait and check the gate pass start", "timeoutMs": 340000}`
+
+  ```
+05:05
+  porte-balayage         ✅                           0 s  ✅ porte balayage verte
+  porte-banc-performance ✅                          14 s  ✅ porte banc-performance verte
+  porte-bloc-code        ✅                          15 s  ✅ porte bloc code verte
+  porte-bloc-linguistique ✅                          20 s  ✅ porte bloc linguistique verte
+  porte-bloc-maths       ✅                           1 s  ✅ porte bloc maths verte
+  porte-bloc-tableaux    ✅                           2 s  ✅ porte bloc tableaux verte
+2147602 bash -c sleep 45415; bash tools/toutes-les-portes.sh > work/nuit-27-11/portes-05h.log 2>&1; echo FINI >> work/nuit-27-11/portes-05h.log
+2417958 bash tools/toutes-les-portes.sh
+  ```
+
+### 👤 Utilisateur
+
+background job bash-383 (bash: sleep 620; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; ls -la work/nuit-27-11/portes-05h.log 2>/dev/null; tail -5 work/nuit-27-11/portes-05h.log 2>/dev/null; pgrep -fa "toutes-les-portes" | grep -v pgrep | head -1) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "sleep 580; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; J=$(grep -o \"work/portes-[^ ]*\" work/nuit-27-11/portes-05h.log | head -1); echo \"registre $J\"; [ -n \"$J\" ] && echo \"$(awk '$1 ~ /^porte-/ {n++} END {print n\" gates faites\"}' \"$J/registre.txt\" 2>/d … [195 caractères tronqués]`
+
+  ```
+05:14
+registre work/portes-1128-05h00
+20 gates faites
+0 rouges
+  ```
+
+- **bash** `{"command": "sleep 580; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; J=work/portes-1128-05h00; awk '$1 ~ /^porte-/ {n++} END {print n\" gates\"}' \"$J/registre.txt\"; awk '$1 ~ /^porte-/ && $2 != 0 {print $1}' \"$J/registre.txt\" | head -5", "description": "Wait and check gat … [42 caractères tronqués]`
+
+  ```
+05:24
+32 gates
+  ```
+
+- **bash** `{"command": "sleep 590; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; J=work/portes-1128-05h00; awk '$1 ~ /^porte-/ {n++} END {print n\" gates\"}' \"$J/registre.txt\"; awk '$1 ~ /^porte-/ && $2 != 0 {print \"ROUGE\", $1}' \"$J/registre.txt\" | head -5", "description": "Wait an … [53 caractères tronqués]`
+
+  ```
+05:34
+33 gates
+  ```
+
+- **bash** `{"command": "sleep 590; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; J=work/portes-1128-05h00; awk '$1 ~ /^porte-/ {n++} END {print n\" gates\"}' \"$J/registre.txt\"; awk '$1 ~ /^porte-/ && $2 != 0 {print \"ROUGE\", $1}' \"$J/registre.txt\" | head -5", "description": "Wait an … [53 caractères tronqués]`
+
+  ```
+05:44
+34 gates
+  ```
+
+- **bash** `{"command": "sleep 585; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; J=work/portes-1128-05h00; awk '$1 ~ /^porte-/ {n++} END {print n\" gates\"}' \"$J/registre.txt\"; ps -eo etime=,cmd= | grep \"tools/porte-\" | grep -v grep | head -1 | sed 's/  */ /g'", "description": "Wait  … [49 caractères tronqués]`
+
+  ```
+05:54
+36 gates
+ 09:02 timeout 1800 bash tools/porte-indice.sh
+  ```
+
+- **bash** `{"command": "sleep 590; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; J=work/portes-1128-05h00; awk '$1 ~ /^porte-/ {n++} END {print n\" gates\"}' \"$J/registre.txt\"; awk '$1 ~ /^porte-/ && $2 != 0 {print \"ROUGE\", $1}' \"$J/registre.txt\" | head -4", "description": "Wait an … [53 caractères tronqués]`
+
+  ```
+06:04
+48 gates
+ROUGE porte-indice
+ROUGE porte-melange
+  ```
+
+- **bash** `{"command": "sleep 590; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; J=work/portes-1128-05h00; awk '$1 ~ /^porte-/ {n++} END {print n\" gates\"}' \"$J/registre.txt\"; awk '$1 ~ /^porte-/ && $2 != 0 {print \"ROUGE\", $1}' \"$J/registre.txt\" | head -6", "description": "Wait an … [53 caractères tronqués]`
+
+  ```
+06:14
+70 gates
+ROUGE porte-indice
+ROUGE porte-melange
+  ```
+
+- **bash** `{"command": "sleep 590; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; J=work/portes-1128-05h00; awk '$1 ~ /^porte-/ {n++} END {print n\" gates\"}' \"$J/registre.txt\"; awk '$1 ~ /^porte-/ && $2 != 0 {print \"ROUGE\", $1}' \"$J/registre.txt\" | head -6; tail -3 work/nuit-27-11/ … [91 caractères tronqués]`
+
+  ```
+06:23
+76 gates
+ROUGE porte-indice
+ROUGE porte-melange
+  porte-peripherie       ✅                          15 s  PORTE TENUE : l'entrée est injectée, la sortie est écrite, le délai est exact, les refus sont
+  porte-poids-creux      ✅                         323 s  ✅ porte poids creux : le noyau creux est EXACT et il paie la sparsité — paires divisées sur
+  porte-pont             ✅                          81 s    ✅ 448 fibres : +2.81 % · 392 fibres : +25.35 % — la marche est entre les deux
+  ```
+
+- **bash** `{"command": "sleep 580; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; J=work/portes-1128-05h00; awk '$1 ~ /^porte-/ {n++} END {print n\" gates\"}' \"$J/registre.txt\"; tail -4 work/nuit-27-11/portes-05h.log; pgrep -f \"toutes-les-portes\" >/dev/null && echo \"passe en cours\"  … [100 caractères tronqués]`
+
+  ```
+06:33
+78 gates
+  porte-poids-creux      ✅                         323 s  ✅ porte poids creux : le noyau creux est EXACT et il paie la sparsité — paires divisées sur
+  porte-pont             ✅                          81 s    ✅ 448 fibres : +2.81 % · 392 fibres : +25.35 % — la marche est entre les deux
+  porte-prechargement    ✅                         183 s    PORTE TENUE
+  porte-produit          ✅                         166 s  ✅ porte produit verte
+passe en cours
+  ```
+
+- **bash** `{"command": "sleep 590; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; J=work/portes-1128-05h00; awk '$1 ~ /^porte-/ {n++} END {print n\" gates\"}' \"$J/registre.txt\"; grep -E \"porte-rsn|porte-registre|porte-sessions\" work/nuit-27-11/portes-05h.log | tail -4; pgrep -f \"tout … [157 caractères tronqués]`
+
+  ```
+06:43
+89 gates
+  porte-registre         ✅                          15 s    ✅ région absente : refusée en la nommant (code 2), rien n'est calculé
+  porte-rsn              ✅                           1 s  PORTE TENUE : le moteur refuse un RSN invalide (4 cas, code 3), et rend l'identité d'un valide
+  porte-sessions         ✅                           0 s  PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+passe en cours
+  ```
+
+- **bash** `{"command": "sleep 340; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; J=work/portes-1128-05h00; awk '$1 ~ /^porte-/ {n++} END {print n\" gates\"}' \"$J/registre.txt\"; tail -6 work/nuit-27-11/portes-05h.log; pgrep -f \"toutes-les-portes\" >/dev/null && echo \"passe en cours\"  … [101 caractères tronqués]`
+
+  ```
+06:49
+94 gates
+  porte-sessions         ✅                           0 s  PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+  porte-speculatif       ✅                          69 s    ✅ porte tenue (invariant exact · taux rendu · témoin à zéro · brouillon invalide refusé)
+  porte-tableaux         ✅                           1 s    ✅ la page vivante date du dernier commit (2026-11-27)
+  porte-tokenizer-kimi   ✅                           6 s    ✅ 10 textes identiques au tokenizer officiel (accents, emoji, CJK, arabe, code, nombres)
+  porte-topologie        ✅                          95 s    ✅ PPL épinglées : reference 17.4702 · historique 30.4363 · topologie 30.4363 · relais 2 42.547
+  porte-trace            ✅                          27 s    ✅ la trace fausse est détectée et nommée
+passe en cours
+  ```
+
+- **bash** `{"command": "sleep 180; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; tail -10 work/nuit-27-11/portes-05h.log; echo \"=== registre ===\"; awk '$1 ~ /^porte-/ {n++} END {print n\" gates\"}' work/portes-1128-05h00/registre.txt; awk '$1 ~ /^porte-/ && $2 != 0 {print \"ROUGE\", $1 … [116 caractères tronqués]`
+
+  ```
+06:52
+  porte-reparti-moteur   ✅                           3 s  PORTE TENUE : le découpage ne change pas la perplexité (écart relatif 0.0000 %)
+  porte-ressources       ✅                           1 s  ✅ porte ressources verte : autotest 9 cas, registre cohérent, GPU réservés à Drave
+  porte-rsn              ✅                           1 s  PORTE TENUE : le moteur refuse un RSN invalide (4 cas, code 3), et rend l'identité d'un valide
+  porte-sauvegarde-modele ✅                          53 s  ✅ porte sauvegarde du modèle : la perte de validation est la MÊME aux quatre étapes
+  porte-sessions         ✅                           0 s  PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+  porte-speculatif       ✅                          69 s    ✅ porte tenue (invariant exact · taux rendu · témoin à zéro · brouillon invalide refusé)
+  porte-tableaux         ✅                           1 s    ✅ la page vivante date du dernier commit (2026-11-27)
+  porte-tokenizer-kimi   ✅                           6 s    ✅ 10 textes identiques au tokenizer officiel (accents, emoji, CJK, arabe, code, nombres)
+  porte-topologie        ✅                          95 s    ✅ PPL
+… [259 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; pgrep -f \"toutes-les-portes\" >/dev/null && echo \"passe en cours\" || echo \"passe finie\"; for f in tools/porte-*.sh; do n=$(basename \"$f\" .sh); grep -q \"^$n \" work/portes-1128-05h00/registre.txt || echo \"manqu … [197 caractères tronqués]`
+
+  ```
+06:52
+passe en cours
+manquante: porte-vision
+--- tolerées ---
+8:> `indice` (876 s) et `melange` (110 s) **structurelles** ; `sessions` **rouge de circonstance** (heartbeat de la
+31:| `porte-indice` | l'indice extérieur ne bat pas le témoin à la marge exigée | **tolérée** tant que la mesure reste stable ; toute **autre** rouge est une régression |
+32:| `porte-melange` | l'état de A ne rend pas le code de A dans le mélange | **tolérée** ; la cause est nommée dans la fiche de la porte |
+  ```
+
+- **bash** `{"command": "sleep 300; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; tail -8 work/nuit-27-11/portes-05h.log; pgrep -f \"toutes-les-portes\" >/dev/null && echo \"passe en cours\" || echo \"passe finie\"; cat work/nuit-27-11/veille.log 2>/dev/null | tail -5", "description": "Wa … [69 caractères tronqués]`
+
+  ```
+06:57
+    === 1. prélever l'état FINAL depuis l'INFÉRENCE (même numérotation) ===
+        capture d'état    : position(s) [1470] (depuis la fin d'une invite de 1471 jetons) écrite(s) dans /tmp/tmp.HoOcVtdvbT/etatA
+        capture d'état    : position(s) [1470] (depuis la fin d'une invite de 1471 jetons) écrite(s) dans /tmp/tmp.HoOcVtdvbT/etatB
+    === 2. CALIBRATION : quelle position porte vraiment le contenu ? ===
+      ❌ l'état de A ne rend pas le code de A dans une
+         invite qui n'en contient aucun : le mélange ne pourrait rien dire
+Journaux complets : work/portes-1128-05h00
+FINI
+passe en cours
+=== VERDICT DES PORTES DE 5 h ===
+log absent
+  ```
+
+### 🤖 Assistant
+
+⏵ Les portes de 5 h sont finies — lecture du verdict final
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; grep -E \"^--- |TOUTES LES PORTES|rouges\" work/nuit-27-11/portes-05h.log | tail -4; echo \"=== registre ===\"; awk '$1 ~ /^porte-/ {n++} END {print n\" gates\"}' work/portes-1128-05h00/registre.txt; awk '$1 ~ /^porte- … [224 caractères tronqués]`
+
+  ```
+06:57
+--- 93 vertes, 2 rouges ---
+=== registre ===
+95 gates
+ROUGE porte-indice 1
+ROUGE porte-melange 1
+=== vision ===
+  porte-vision           ✅                         564 s    ✅ porte tenue (refus dit · embedding NON comparé · formes · couches isolées NON vérifiées · pr
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 300 python3 tools/revue_documentation.py 2>&1 | tail -6", "description": "Run documentation review for the morning close", "timeoutMs": 350000}`
+
+  ```
+revue de documentation · 873 fiche(s) · 1305 JSON · 136 doc(s) · 95 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Clôture de la nuit : l'état à jour (95 portes, 93/95, 2 tolérées) et le commit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib, re\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\ns=s.replace(\"**Mis à jour : 2026-11-27, 19 h 15 HNE (N6 : porte RSN dans le moteur (4/4) ; 95 portes ; passe complète à 5 h)**\",\n  … [1563 caractères tronqués]`
