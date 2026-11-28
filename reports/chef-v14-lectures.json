@@ -1,0 +1,61 @@
+{
+ "schema": "drave.chef-v14-lectures",
+ "version": 1,
+ "date": "2026-11-27",
+ "dispositif": {
+  "paires": 2000,
+  "train": 1600,
+  "test": 400,
+  "source": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/nuit-27-11/paires-30k.json",
+  "cible": "v14 anglaise (décomposeur à graphe)",
+  "chef": "ACP 20 + ridge 10.0",
+  "permutations": 100
+ },
+ "resultat": {
+  "moyenne": {
+   "corr_centree": 0.1077,
+   "mrr": 0.0169,
+   "p": 0.3168,
+   "nul_moyen": 0.0164,
+   "nul_ecart": 0.0012,
+   "variance_acp": 0.6172,
+   "bat_le_lexique": false,
+   "significatif": false
+  },
+  "derniere": {
+   "corr_centree": -0.0026,
+   "mrr": 0.0189,
+   "p": 0.0495,
+   "nul_moyen": 0.016,
+   "nul_ecart": 0.0015,
+   "variance_acp": 0.4558,
+   "bat_le_lexique": false,
+   "significatif": true
+  },
+  "mots": {
+   "corr_centree": 0.1219,
+   "mrr": 0.019,
+   "p": 0.0396,
+   "nul_moyen": 0.0163,
+   "nul_ecart": 0.0012,
+   "variance_acp": 0.5292,
+   "bat_le_lexique": false,
+   "significatif": true
+  },
+  "max": {
+   "corr_centree": 0.0507,
+   "mrr": 0.0176,
+   "p": 0.0891,
+   "nul_moyen": 0.0166,
+   "nul_ecart": 0.0006,
+   "variance_acp": 0.4081,
+   "bat_le_lexique": false,
+   "significatif": false
+  }
+ },
+ "lexique": {
+  "corr_centree": 0.1521,
+  "mrr": 0.0219
+ },
+ "mrr_hasard": 0.0164
+}

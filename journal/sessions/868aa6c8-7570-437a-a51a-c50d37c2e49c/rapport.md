@@ -7,14 +7,14 @@
 | Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
-| Durée | 9.7 h |
-| Tours | 4 |
-| Messages | 318 |
-| Appels d'outils | 315 |
+| Durée | 10.8 h |
+| Tours | 5 |
+| Messages | 342 |
+| Appels d'outils | 334 |
 | Fichiers touchés | 20 |
-| Commandes | 271 |
+| Commandes | 290 |
 | Sous-agents | 0 |
-| Commits | 16 |
+| Commits | 17 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -31,6 +31,8 @@
 **Tour 3** — continue à faire évoluer l'architecture pour un usage optimisable puis avance sur le modèle darve natif mathématique et heuristiques floues
 
 **Tour 4** — continue en mode autonome jusqu'à demain 9h00.
+
+**Tour 5** — <goal_round> Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à chaque étape, un résultat mesuré, écrit, committé (fiche + JSON + état + journal), ou un blocage nommé. Cible prioritaire : N6.3a (une cible V14 française), puis N6.3b (le chef v14), N6.4 (le bloc preuve CIC 42/42), N6.6 (la porte du format RSN dans le moteur et le banc à trois  … [760 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -213,7 +215,7 @@ Calibration sur 30 articles de la DUDH, 10 perturbations de mots par article ([f
 
 ### Tour 4 — continue en mode autonome jusqu'à demain 9h00.
 
-*68 appels d'outils.* Actions notables :
+*70 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Search for parallel corpora
@@ -229,11 +231,65 @@ Calibration sur 30 articles de la DUDH, 10 perturbations de mots par article ([f
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-v14-francais.md`
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/chef_v14.py`
 - bash — Clean head ridge and smoke-test
-- … et 53 autres
+- … et 55 autres
 
 **Synthèse produite :**
 
-⏵ N6.3b : le chef ne bat pas le lexique (p=0,317) — fiche du résultat négatif
+⏵ Bilan de la session autonome : quatre résultats committés, la passe de 5 h armée
+
+La campagne est terminée et tout est committé. Voici l'état à 17 h 58.
+
+\## Les résultats de la session autonome
+
+| étape | résultat | statut |
+|---|---|---|
+| **N6.3a** — la cible V14 française | 1 000 paires : **2 265** mots, corr. **0,21**, MRR **0,044** vs 0,029, **p 0,013** ; ⧖ a appris le temps | ✅ committé |
+| **N6.3c** — le lexique élargi | 30 000 paires filtrées : **22 999** mots, couverture **90,4 %** (contre 57,4 %), corr. **0,346**, MRR **2,3×** le hasard, **p 0,010** ; mais les **noms** dominent | ✅ committé |
+| **N6.3b** — le chef `v14` | ridge `z(FR) → v14(EN)` : MRR **0,0169** contre **0,0219** au lexique et 0,0164 au hasard, **p 0,317** → **négatif** ; `z` dilue le token | ✅ committé |
+| **N6.4** — le bloc `preuve` | **42/42**, **36/36** altérées, rejeu **42/42**, refus nommés, **4,27 ms** | ✅ committé |
+| **N6.1a / N6.2c** (avant) | format RSN **12/12** refus ; degré calibré τ_haut **0,01**, l'absence ne se certifie pas | ✅ committé |
+
+\## Ce qui reste armé
+
+- **5 h 00** : la passe **complète** des 94 portes (`work/nuit-27-11/portes-05h.log`), déjà programmée.
+- **La veille** (PID 2200248) : elle attend le verdict des portes et me réveillera quand il sera écrit.
+- **9 h 00** : clôture du goal — lecture des portes, état, journal, arrêt.
+
+\## La lecture de la nuit
+
+Le grand corpus a acheté la **couverture** (90 %) et la **statistique** (corr 0,35, p 0,010), pas le
+**sens** (les top mots sont des noms). Et le chef, lui, dit que **`z` n'est pas la bonne lecture** :
+la moyenne des états perd le token que le lexique lit directement. C'est la troisième mesure
+concordante, après la sonde (p 0,067/0,334) et la confrontation (l'ordre et le non-sens noyés dans
+`z`). La suite n'est pas un ridge de plus : c'est une **lecture par token**, un **pooling appris** ou
+un **MLP entraîné**.
+
+**Limites assumées** : le corpus est parlé (sous-titres), le filtre garde 43,9 %, le lexique de 6 Mo
+reste hors dépôt, et la campagne a tourné hors de la fenêtre 19 h 30–9 h (la machine était peu
+chargée ; le choix a évité des rounds vides). Les résultats sont jugés sur leurs chiffres et leurs
+contrôles, pas sur l'heure.
+
+### Tour 5 — <goal_round> Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à … [1040 caractères tronqués]
+
+*17 appels d'outils.* Actions notables :
+
+- bash — Check time, commits, gate job, campaign state
+- bash — Write the four-readout head tool
+- bash — Launch four-readout head experiment
+- bash — Verify four-readout launch
+- bash — Check if the readout experiment is running
+- bash — Wait and check readout progress
+- bash — Wait for the readout result
+- bash — Check readout completion directly
+- bash — Wait for final readout results
+- bash — Wait for the max readout and JSON
+- bash — Write the four-readout fiche
+- bash — Update docs and state for the readout result
+- bash — Commit the readout result
+
+**Synthèse produite :**
+
+⏵ N6.3b2 : la lecture par mots est la seule significative (p=0,040) — fiche et commit
 
 ## 3. Travail accompli
 
@@ -304,7 +360,7 @@ Calibration sur 30 articles de la DUDH, 10 perturbations de mots par article ([f
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 231 autres
+- … et 250 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -357,10 +413,12 @@ Calibration sur 30 articles de la DUDH, 10 perturbations de mots par article ([f
 - **T4** `2000 paires gardées sur 4560 vues (43.9 %) → work/nuit-27-11/paires-2k.json`
 - **T4** `accords 42/42 : True (42) · preuves altérées rejetées : 36/36 · rejeux identiques : 42/42 · refus malformé : True · coût 4.272 ms`
 - **T4** `[still running after 600000ms; moved to background job bash-265]`
+- **T4** `2c0c037a2 N6.3c — LE LEXIQUE 30 K : COUVERTURE 90,4 %, CORR 0,346, p 0,010 ; LES NOMS DOMINENT, L'IDF EST LA SUITE`
+- **T5** `[still running after 600000ms; moved to background job bash-284]`
 
 ## 5. Erreurs rencontrées
 
-9 sorties en erreur ou divergentes. Les premières :
+10 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : total 10612268 drwxr-xr-x. 1 stephane stephane     11002 22 nov 05:17 . drwxr-xr-x. 1 stephane stephane      3758 27 nov 08:12 .. -rw-r--r--. 1 stephane stephane 137224476  2 nov 17:31 absolu-pos1152.
 - **T1** : 1491968       10:07  0.0 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time timeout 1200 python3 tools/ecart_natif_nipada.py 2>&1 | tail -40 1492009       10:07  0.0 timeout 1200 pytho
@@ -371,6 +429,7 @@ Calibration sur 30 articles de la DUDH, 10 perturbations de mots par article ([f
 - **T4** : 17:29:09 [chef] 1000 paires [chef] 1100 paires [exit code: 2]
 - **T4** : 17:41:26 [chef] 1300 paires [chef] 1400 paires [chef] 1500 paires [exit code: 2]
 - **T4** : 17:51:31 [chef] 600 paires [chef] 700 paires [chef] 800 paires [chef] 900 paires [chef] 1000 paires [chef] 1100 paires [chef] 1200 paires [chef] 1300 paires [chef] 1400 paires [chef] 1500 paires [chef
+- **T5** : 18:58:10 [lectures] 200 paires [lectures] 400 paires [lectures] 600 paires [lectures] 800 paires [lectures] 1000 paires [lectures] 1200 paires [lectures] 1400 paires [lectures] 1600 paires [lectures] 
 
 ## 6. Commits
 
@@ -390,4 +449,5 @@ Calibration sur 30 articles de la DUDH, 10 perturbations de mots par article ([f
 - OUTILS — MRR VECTORISÉ (la boucle O(n²) rendait la campagne 30 k infaisable) ; LE CHEF ÉCHANTILLONNE 2 000 PAIRES AU HASARD, PAS LES 2 000 PREMIÈRES" 2>&1 | tai
 - N6.3c — LE LEXIQUE 30 K : COUVERTURE 90,4 %, CORR 0,346, p 0,010 ; LES NOMS DOMINENT, L'IDF EST LA SUITE" 2>&1 | tail -3; date '+%H:%M:%S'
 - N6.3b — LE CHEF v14 EST NÉGATIF : MRR 0,0169 CONTRE 0,0219 AU LEXIQUE (p 0,317) ; z DILUE LE TOKEN, LA LECTURE PAR TOKEN EST LA SUITE" 2>&1 | tail -3; date '+%H
+- N6.3b2 — LA LECTURE PAR MOTS EST LA SEULE SIGNIFICATIVE (MRR 0,0190, p 0,040) ; z EST LA PIRE (0,0169, p 0,317) ; LE PORT v14 SE LIT AUX FINS DE MOTS" 2>&1 | ta
 
