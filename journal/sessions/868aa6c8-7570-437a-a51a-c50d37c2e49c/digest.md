@@ -6245,3 +6245,66 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-banc-trois-mondes.md reports/banc-trois-mondes.json reports/README.md reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md journal/2026-11-27/mesures.md tools/banc_trois_mondes.py && git commit  … [292 caractères tronqués]`
+
+  ```
+create mode 100644 reports/banc-trois-mondes.json
+ create mode 100644 reports/rapport-banc-trois-mondes.md
+ create mode 100644 tools/banc_trois_mondes.py
+19:07:10
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 2 (suite) : la porte du moteur (N6.6c) — le moteur refuse un RSN invalide
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/drvm_infere.py'); s=p.read_text()\ns=s.replace('''    ap.add_argument(\"--n\", type=int, default=16)''',\n'''    ap.add_argument(\"--n\", type=int, default=16)\n    ap.add_argum … [1995 caractères tronqués]`
+
+  ```
+ok
+syntaxe ok
+documents ['1', '2', '3']
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json\nd=json.load(open('reports/format-rsn.json'))['documents']['1']\njson.dump(d, open('/tmp/rsn-valide.json','w'), ensure_ascii=False)\nbad=json.loads(json.dumps(d)); bad['sha256']='0'*64; bad['identites']['ha … [524 caractères tronqués]`
+
+  ```
+écrits
+=== valide ===
+{"schema": "drave.generation", "version": 1, "moteur": "numpy", "drvm": "work/n2ac/mix1024-60k.drvm", "prompt": "La", "n": 2, "texte": "La n", "rsn": {"valide": true, "sha256": "4cfe5c1924e9406d8d41ba32c14a26f1a007eaeac27e791fc4e841c738ec08e1", "produit": "90281730000"}}
+=== faux ===
+REFUS RSN : RSN_HASH
+code 0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > tools/porte-rsn.sh <<'SH'\n#!/bin/bash\n# porte-rsn.sh — N6.6c : le MOTEUR refuse un RSN invalide, avant de calculer.\n#\n# POURQUOI CETTE PORTE EXISTE. Le format RSN refuse (12/12) et le bloc preuve est exact, mais\n# tant que … [2598 caractères tronqués]`
+
+  ```
+=== PORTE RSN — LE MOTEUR REFUSE UN SENS INVALIDE ===
+=== 1. document valide ===
+  ✅ valide : le moteur tourne et rend l'identité
+=== 2. hash faux ===
+  ✅ refus RSN_HASH (code 3), rien n'est calculé
+=== 3. fichier absent ===
+  ✅ refus RSN_LISIBLE (code 3)
+=== 4. fichier illisible ===
+  ✅ refus RSN_LISIBLE (code 3)
+PORTE TENUE : le moteur refuse un RSN invalide (4 cas, code 3), et rend l'identité d'un valide
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/rapport-porte-rsn.md <<'MD'\n# La porte RSN — le moteur refuse un sens invalide\n\n> **Ligne de roadmap** : **N6.6c** (les trois mondes) · **Date** : 2026-11-27\n> **Verdict** : ✅ **le format est devenu une porte.** Le  … [5759 caractères tronqués]`
+
+  ```
+écrit
+19:07:51
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\n# README\np=pathlib.Path('reports/README.md'); s=p.read_text()\nancre=\"| [`rapport-banc-trois-mondes.md`](rapport-banc-trois-mondes.md) | **N6.6** — le banc à trois colonnes : N (PPL 2,40, `mots` 0, … [2555 caractères tronqués]`
+
+  ```
+ok
+  870 fiches → reports/INDEX.md
+  revue de documentation · 873 fiche(s) · 1304 JSON · 136 doc(s) · 95 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-porte-rsn.md reports/README.md reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md journal/2026-11-27/mesures.md tools/porte-rsn.sh tools/drvm_infere.py && git commit -m \"N6.6c — LA PORTE RSN  … [216 caractères tronqués]`

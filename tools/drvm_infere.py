@@ -186,14 +186,34 @@ def main() -> None:
     ap.add_argument("--drvm", default="work/n2ac/mix1024-60k.drvm")
     ap.add_argument("--prompt", default="La France est un pays")
     ap.add_argument("--n", type=int, default=16)
+    ap.add_argument("--rsn", default=None, help="un document RSN à vérifier AVANT de calculer")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args()
+    # LA PORTE DU SENS (N6.6c). Si le moteur doit émettre un RSN, il le VÉRIFIE d'abord :
+    # un document invalide est refusé, nommé, et rien n'est calculé. L'inconnu est une
+    # erreur, pas une extension — la règle du format, appliquée par le moteur.
+    rsn_info = None
+    if a.rsn:
+        import json as _json
+        from tools.rsn_codec import verifier as _verifier_rsn
+        try:
+            doc = _json.load(open(a.rsn, encoding="utf-8"))
+        except Exception as exc:
+            print(f"REFUS RSN : RSN_LISIBLE ({exc})", file=sys.stderr)
+            sys.exit(3)
+        refus = _verifier_rsn(doc)
+        if refus:
+            print("REFUS RSN : " + ",".join(refus), file=sys.stderr)
+            sys.exit(3)
+        rsn_info = {"valide": True, "sha256": doc.get("sha256"), "produit": doc.get("identites", {}).get("produit")}
     t, cfg, impls = charger(a.drvm)
     texte = greedy(t, cfg, a.prompt, a.n, min(cfg["window"], 1024), impls)
     if a.json:
-        print(json.dumps({"schema": "drave.generation", "version": 1, "moteur": "numpy",
-                          "drvm": a.drvm, "prompt": a.prompt, "n": a.n, "texte": texte},
-                         ensure_ascii=False))
+        sortie = {"schema": "drave.generation", "version": 1, "moteur": "numpy",
+                  "drvm": a.drvm, "prompt": a.prompt, "n": a.n, "texte": texte}
+        if rsn_info:
+            sortie["rsn"] = rsn_info
+        print(json.dumps(sortie, ensure_ascii=False))
     else:
         print(texte)
 

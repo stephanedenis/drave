@@ -7,14 +7,14 @@
 | Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
-| Durée | 10.9 h |
+| Durée | 11.0 h |
 | Tours | 6 |
-| Messages | 350 |
-| Appels d'outils | 340 |
+| Messages | 356 |
+| Appels d'outils | 346 |
 | Fichiers touchés | 20 |
-| Commandes | 296 |
+| Commandes | 302 |
 | Sous-agents | 0 |
-| Commits | 18 |
+| Commits | 19 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -326,7 +326,7 @@ Limites : 400 tests, un split, ridge linéaire, cible anglaise — écrites dans
 
 ### Tour 6 — <goal_round> Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à … [1040 caractères tronqués]
 
-*6 appels d'outils.* Actions notables :
+*12 appels d'outils.* Actions notables :
 
 - bash — Check which result JSONs are available for the bench
 - bash — Inspect generation bench JSON schema
@@ -334,10 +334,16 @@ Limites : 400 tests, un split, ridge linéaire, cible anglaise — écrites dans
 - bash — Write the three-column bench fiche
 - bash — Update docs and state for the bench
 - bash — Commit the three-column bench
+- bash — Add RSN door to the numpy engine
+- bash — Test the engine RSN door
+- bash — Write and run the RSN engine gate
+- bash — Write the RSN gate fiche
+- bash — Update docs, counts and state for the RSN gate
+- bash — Commit the RSN gate
 
 **Synthèse produite :**
 
-⏵ Round 2 : le banc à trois colonnes (N6.6) — assembler les mesures en un verdict
+⏵ Round 2 (suite) : la porte du moteur (N6.6c) — le moteur refuse un RSN invalide
 
 ## 3. Travail accompli
 
@@ -408,7 +414,7 @@ Limites : 400 tests, un split, ridge linéaire, cible anglaise — écrites dans
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 256 autres
+- … et 262 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -499,4 +505,5 @@ Limites : 400 tests, un split, ridge linéaire, cible anglaise — écrites dans
 - N6.3b — LE CHEF v14 EST NÉGATIF : MRR 0,0169 CONTRE 0,0219 AU LEXIQUE (p 0,317) ; z DILUE LE TOKEN, LA LECTURE PAR TOKEN EST LA SUITE" 2>&1 | tail -3; date '+%H
 - N6.3b2 — LA LECTURE PAR MOTS EST LA SEULE SIGNIFICATIVE (MRR 0,0190, p 0,040) ; z EST LA PIRE (0,0169, p 0,317) ; LE PORT v14 SE LIT AUX FINS DE MOTS" 2>&1 | ta
 - N6.6 — LE BANC À TROIS COLONNES : N (PPL 2,40, mots 0,0190), F (τ 0,01, couverture 90,4 %), M (SAC 8/8, ORDRE 8/8, PREUVE 42/42) ; LA COMPOSITION EST SPÉCIFIÉE,
+- N6.6c — LA PORTE RSN EST TENUE : LE MOTEUR REFUSE UN SENS INVALIDE (RSN_HASH, RSN_LISIBLE, CODE 3) ET REND L'IDENTITÉ D'UN VALIDE ; 95 PORTES" 2>&1 | tail -3; d
 

@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (7)
+## Commits du jour (8)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -15,22 +15,24 @@
 | 17:29 | `2c0c037a2` | N6.3c — LE LEXIQUE 30 K : COUVERTURE 90,4 %, CORR 0,346, p 0,010 ; LES NOMS DOMINENT, L'IDF EST LA SUITE | `en-cours.md`, `README.md`, `distribue.md` (+12) |
 | 17:55 | `15c1d93b4` | N6.3b — LE CHEF v14 EST NÉGATIF : MRR 0,0169 CONTRE 0,0219 AU LEXIQUE (p 0,317) ; z DILUE LE TOKEN, LA LECTURE PAR TOKEN EST LA SUITE | `en-cours.md`, `roadmap.md`, `README.md` (+13) |
 | 19:00 | `753779fd4` | N6.3b2 — LA LECTURE PAR MOTS EST LA SEULE SIGNIFICATIVE (MRR 0,0190, p 0,040) ; z EST LA PIRE (0,0169, p 0,317) ; LE PORT v14 SE LIT AUX FINS DE MOTS | `en-cours.md`, `roadmap.md`, `README.md` (+14) |
+| 19:04 | `04b0d81c8` | N6.6 — LE BANC À TROIS COLONNES : N (PPL 2,40, mots 0,0190), F (τ 0,01, couverture 90,4 %), M (SAC 8/8, ORDRE 8/8, PREUVE 42/42) ; LA COMPOSITION EST SPÉCIFIÉE, PAS EXÉCUTÉE (N6.6c) | `en-cours.md`, `roadmap.md`, `README.md` (+14) |
 
 ## Chiffres du jour
 
-`0,0190` · `0,040` · `0,0169` · `0,317` · `0,0219` · `90,4 %` · `0,346` · `0,010` · `4,27 ms` · `0,013` · `0,067` · `0,334`
+`90,4 %` · `0,0190` · `0,040` · `0,0169` · `0,317` · `0,0219` · `0,346` · `0,010` · `4,27 ms` · `0,013` · `0,067` · `0,334`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
 ## Sessions actives ce jour
 
 - `757b47b5-f578-4090-a0a9-84794bf7e342` — Session bloquée plusieurs heures (début 2026-11-26 17:08, 17.1 h) → [rapport](../sessions/757b47b5-f578-4090-a0a9-84794bf7e342/rapport.md) · [digest](../sessions/757b47b5-f578-4090-a0a9-84794bf7e342/digest.md)
-- `868aa6c8-7570-437a-a51a-c50d37c2e49c` — Comparaison Drave natif et Panini-nipada (début 2026-11-27 08:10, 10.9 h) → [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md)
+- `868aa6c8-7570-437a-a51a-c50d37c2e49c` — Comparaison Drave natif et Panini-nipada (début 2026-11-27 08:10, 11.0 h) → [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md)
 
 ## Mesures et rapports touchés
 
 - [reports/INDEX.md](../../reports/INDEX.md)
 - [reports/README.md](../../reports/README.md)
+- [reports/rapport-banc-trois-mondes.md](../../reports/rapport-banc-trois-mondes.md)
 - [reports/rapport-bloc-preuve.md](../../reports/rapport-bloc-preuve.md)
 - [reports/rapport-chef-v14-lectures.md](../../reports/rapport-chef-v14-lectures.md)
 - [reports/rapport-chef-v14.md](../../reports/rapport-chef-v14.md)
@@ -140,4 +142,10 @@ banc ne mesure rien : il lit les JSON et dit, colonne par colonne, la meilleure 
 limite. La composition est **spécifiée et outillée** (contrat RSN, trois blocs), mais **pas exécutée**
 par le moteur : la porte (N6.6c) est la pièce manquante. Le maillon faible est le neuronal (le lexique
 bat le modèle) ; le maillon fort est le mathématique (identités exactes, preuve).
+
+**N6.6c — la porte RSN (19 h 15).** Le format n'était qu'un outil : le moteur ne refusait rien. Il
+refuse maintenant un document RSN invalide **avant de calculer** — `RSN_HASH` pour un hash faux,
+`RSN_LISIBLE` pour un fichier absent ou illisible, code **3** — et rend l'identité d'un document
+valide. La porte `tools/porte-rsn.sh` tient les **4** cas, avec un contrôle positif. Le moteur Rust
+n'a pas encore la parité (N6.6d).
 <!-- /notes -->
