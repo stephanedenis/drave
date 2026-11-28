@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (8)
+## Commits du jour (9)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -16,17 +16,18 @@
 | 17:55 | `15c1d93b4` | N6.3b — LE CHEF v14 EST NÉGATIF : MRR 0,0169 CONTRE 0,0219 AU LEXIQUE (p 0,317) ; z DILUE LE TOKEN, LA LECTURE PAR TOKEN EST LA SUITE | `en-cours.md`, `roadmap.md`, `README.md` (+13) |
 | 19:00 | `753779fd4` | N6.3b2 — LA LECTURE PAR MOTS EST LA SEULE SIGNIFICATIVE (MRR 0,0190, p 0,040) ; z EST LA PIRE (0,0169, p 0,317) ; LE PORT v14 SE LIT AUX FINS DE MOTS | `en-cours.md`, `roadmap.md`, `README.md` (+14) |
 | 19:04 | `04b0d81c8` | N6.6 — LE BANC À TROIS COLONNES : N (PPL 2,40, mots 0,0190), F (τ 0,01, couverture 90,4 %), M (SAC 8/8, ORDRE 8/8, PREUVE 42/42) ; LA COMPOSITION EST SPÉCIFIÉE, PAS EXÉCUTÉE (N6.6c) | `en-cours.md`, `roadmap.md`, `README.md` (+14) |
+| 22:19 | `bad962372` | N6.3b2bis — LA VALIDATION 5 FOLDS TEMPÈRE : mots RESTE LA MEILLEURE LECTURE (0,0183 ± 0,0009) MAIS SON AVANTAGE SUR z EST DANS LE BRUIT ; LE LEXIQUE GAGNE (0,0262 ± 0,0027) | `en-cours.md`, `README.md`, `distribue.md` (+13) |
 
 ## Chiffres du jour
 
-`90,4 %` · `0,0190` · `0,040` · `0,0169` · `0,317` · `0,0219` · `0,346` · `0,010` · `4,27 ms` · `0,013` · `0,067` · `0,334`
+`0,0183` · `0,0009` · `0,0262` · `0,0027` · `90,4 %` · `0,0190` · `0,040` · `0,0169` · `0,317` · `0,0219` · `0,346` · `0,010`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
 ## Sessions actives ce jour
 
 - `757b47b5-f578-4090-a0a9-84794bf7e342` — Session bloquée plusieurs heures (début 2026-11-26 17:08, 17.1 h) → [rapport](../sessions/757b47b5-f578-4090-a0a9-84794bf7e342/rapport.md) · [digest](../sessions/757b47b5-f578-4090-a0a9-84794bf7e342/digest.md)
-- `868aa6c8-7570-437a-a51a-c50d37c2e49c` — Comparaison Drave natif et Panini-nipada (début 2026-11-27 08:10, 14.1 h) → [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md)
+- `868aa6c8-7570-437a-a51a-c50d37c2e49c` — Comparaison Drave natif et Panini-nipada (début 2026-11-27 08:10, 15.7 h) → [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md)
 
 ## Mesures et rapports touchés
 

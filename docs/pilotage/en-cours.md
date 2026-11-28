@@ -89,6 +89,8 @@ externes** et la **prochaine action**.
 
 ## Ce qui reste
 
+**Matin 28/11** : lire le registre des **95 portes** (`work/nuit-27-11/portes-05h.log`, `awk '$1 ~ /^porte-/ && $2'`), corriger les compteurs si les runs de la nuit ont ajouté des fichiers, puis clore.
+
 **Listes** : clos — la qualité suit le **pas d'apprentissage** (~5,5e-4 ; au-dessus, le dense diverge) ; le format vit par le **bus**.
 **N** : un run `--compteur-suite` ; la porte propre (0,29) ; N4.
 **A** : A2.6, A3.4, A5.4, A6.2.

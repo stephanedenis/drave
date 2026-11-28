@@ -6946,3 +6946,113 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| fichiers \\/ JSON de résultats | \\*\\*873\\*\\* \\/ \\*\\*1304\\*\\* |/| fichiers \\/ JSON de résultats | **873** \\/ **1305** |/' docs/pilotage/en-cours.md && git add reports/rapport-chef-v14-lectures.md reports/chef-v1 … [391 caractères tronqués]`
+
+  ```
+16 files changed, 909 insertions(+), 28 deletions(-)
+ create mode 100644 reports/chef-v14-folds.json
+ create mode 100644 tools/chef_v14_folds.py
+22:21
+  ```
+
+- **bash** `{"command": "sleep 540; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; uptime | sed 's/.*load/load/'; ps -o etime=,pcpu= -p 2147605 2>/dev/null | tr -s ' '; df -h . | tail -1 | awk '{print \"disque \"$4\" libre\"}'", "description": "Wait, check load, gate timer and disk", "time … [15 caractères tronqués]`
+
+  ```
+22:30
+load average: 0,81, 1,09, 1,59
+ 06:07:54 0.0
+disque 1,8T libre
+  ```
+
+- **bash** `{"command": "sleep 560; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; git log --oneline -1 | cut -c1-50; python3 tools/verifie_en_cours.py 2>&1 | tail -1", "description": "Wait, check last commit and state validity", "timeoutMs": 600000}`
+
+  ```
+22:40
+bad962372 N6.3b2bis — LA VALIDATION 5 FOLDS TEMPÈR
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "sleep 575; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; echo \"portes dans $(( ($(date -d 'tomorrow 05:00' +%s) - $(date +%s)) / 60 )) min\"; pgrep -f \"veille-portes\" >/dev/null && echo \"veille ok\"", "description": "Wait and show countdown to the 5h gates", " … [19 caractères tronqués]`
+
+  ```
+22:50
+portes dans 369 min
+veille ok
+  ```
+
+- **bash** `{"command": "sleep 585; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; echo \"portes dans $(( ($(date -d 'tomorrow 05:00' +%s) - $(date +%s)) / 60 )) min\"", "description": "Wait and show countdown to the 5h gates", "timeoutMs": 620000}`
+
+  ```
+22:59
+portes dans 360 min
+  ```
+
+- **bash** `{"command": "sleep 520; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; free -g | awk '/Mem:/{print \"RAM libre \"$4\" Go\"}'; echo \"portes dans $(( ($(date -d 'tomorrow 05:00' +%s) - $(date +%s)) / 60 )) min\"", "description": "Wait, check RAM and countdown", "timeoutMs": 5800 … [3 caractères tronqués]`
+
+  ```
+23:08
+RAM libre 8 Go
+portes dans 351 min
+  ```
+
+- **bash** `{"command": "sleep 590; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; echo \"portes dans $(( ($(date -d 'tomorrow 05:00' +%s) - $(date +%s)) / 60 )) min\"", "description": "Wait and show countdown to the 5h gates", "timeoutMs": 620000}`
+
+  ```
+23:18
+portes dans 341 min
+  ```
+
+- **bash** `{"command": "sleep 545; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; ps -o etime= -p 2147602 2>/dev/null | tr -s ' '; ls work/nuit-27-11/ | tr '\\n' ' '", "description": "Wait, check gate job elapsed and night artifacts", "timeoutMs": 600000}`
+
+  ```
+23:27
+ 07:04:35
+campagne.done chef-2k.log chef-v14-2k.json etats-2k.docs.json etats-2k.npz folds.log lectures.log lexique-30k.log nuit.log paires-2k.json paires-30k.json ridge-30k.log v14-francais-30k.json v14-lexique-fr-30k.json veille.log
+  ```
+
+- **bash** `{"command": "sleep 580; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; echo \"portes dans $(( ($(date -d 'tomorrow 05:00' +%s) - $(date +%s)) / 60 )) min\"; git status --short | wc -l", "description": "Wait, countdown and working tree status", "timeoutMs": 620000}`
+
+  ```
+23:37
+portes dans 322 min
+64
+  ```
+
+- **bash** `{"command": "sleep 590; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date '+%H:%M'; echo \"portes dans $(( ($(date -d 'tomorrow 05:00' +%s) - $(date +%s)) / 60 )) min\"", "description": "Wait and show countdown to the 5h gates", "timeoutMs": 620000}`
+
+  ```
+23:47
+portes dans 312 min
+  ```
+
+### 🤖 Assistant
+
+⏵ Hedge de continuité : la consigne du matin inscrite dans l'état (si la session s'arrête avant 9 h)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\nancre=\"- **Coût** : le **plein** de l'agent (**89,35 $**)\"\nligne=\"- **Matin 28/11** : lire le registre des **95 portes** (`work/nuit- … [588 caractères tronqués]`
+
+  ```
+ok
+  ✅ état court, structuré, multi-session et reprenable
+
+no changes added to commit (use "git add" and/or "git commit -a")
+23:50
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"Matin 28/11\" docs/pilotage/en-cours.md | head -2; git status --short docs/pilotage/en-cours.md; git log --oneline -2", "description": "Check state line and git status"}`
+
+  ```
+bad962372 N6.3b2bis — LA VALIDATION 5 FOLDS TEMPÈRE : mots RESTE LA MEILLEURE LECTURE (0,0183 ± 0,0009) MAIS SON AVANTAGE SUR z EST DANS LE BRUIT ; LE LEXIQUE GAGNE (0,0262 ± 0,0027)
+a556e63c5 N6.3e — LE RIDGE TRIPLE LE RETRIEVAL DU LEXIQUE (MRR 0,0288 CONTRE 0,0094) ; LA CORRÉLATION TIENT (0,342), LE PROFIL EST LE MÊME, LE CLASSEMENT EST MEILLEUR
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"## Ce qui reste\" docs/pilotage/en-cours.md; sed -n '/## Ce qui reste/,+3p' docs/pilotage/en-cours.md", "description": "Inspect the \"Ce qui reste\" section"}`
+
+  ```
+90:## Ce qui reste
+## Ce qui reste
+
+**Listes** : clos — la qualité suit le **pas d'apprentissage** (~5,5e-4 ; au-dessus, le dense diverge) ; le format vit par le **bus**.
+**N** : un run `--compteur-suite` ; la porte propre (0,29) ; N4.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\nancre=\"## Ce qui reste\\n\\n\"\nligne=(\"## Ce qui reste\\n\\n**Matin 28/11** : lire le registre des **95 portes** (`work/nuit-27-11/por … [641 caractères tronqués]`

@@ -7,14 +7,14 @@
 | Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
-| Durée | 14.1 h |
+| Durée | 15.7 h |
 | Tours | 11 |
-| Messages | 407 |
-| Appels d'outils | 381 |
+| Messages | 420 |
+| Appels d'outils | 394 |
 | Fichiers touchés | 20 |
-| Commandes | 336 |
+| Commandes | 349 |
 | Sous-agents | 0 |
-| Commits | 22 |
+| Commits | 24 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -461,7 +461,7 @@ Rien à forcer : les 95 portes tournent à 5 h, la veille me réveillera, l'éta
 
 ### Tour 11 — <goal_round> Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à … [1040 caractères tronqués]
 
-*13 appels d'outils.* Actions notables :
+*26 appels d'outils.* Actions notables :
 
 - bash — Wait 10 min
 - bash — Write and launch 5-fold validation, saving states
@@ -472,10 +472,16 @@ Rien à forcer : les 95 portes tournent à 5 h, la veille me réveillera, l'éta
 - bash — Fix list-to-array and rerun folds from saved states
 - bash — Add 5-fold validation section and update docs
 - bash — Commit the 5-fold validation
+- bash — Wait, check load, gate timer and disk
+- bash — Wait, check last commit and state validity
+- bash — Wait and show countdown to the 5h gates
+- bash — Wait, check RAM and countdown
+- bash — Wait, check gate job elapsed and night artifacts
+- … et 5 autres
 
 **Synthèse produite :**
 
-⏵ La validation 5 folds tempère le résultat : `mots` reste la meilleure lecture mais dans le bruit
+⏵ Hedge de continuité : la consigne du matin inscrite dans l'état (si la session s'arrête avant 9 h)
 
 ## 3. Travail accompli
 
@@ -546,7 +552,7 @@ Rien à forcer : les 95 portes tournent à 5 h, la veille me réveillera, l'éta
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 296 autres
+- … et 309 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -642,4 +648,6 @@ Rien à forcer : les 95 portes tournent à 5 h, la veille me réveillera, l'éta
 - ÉTAT — LA PUCE N6 RACCOURCIE (LE VÉRIFICATEUR LA SIGNALAIT À PLUS DE 80 MOTS)" 2>&1 | tail -2
 - N6.3e — LE RIDGE TRIPLE LE RETRIEVAL DU LEXIQUE (MRR 0,0288 CONTRE 0,0094) ; LA CORRÉLATION TIENT (0,342), LE PROFIL EST LE MÊME, LE CLASSEMENT EST MEILLEUR" 2>
 - N6.3b2bis — LA VALIDATION 5 FOLDS TEMPÈRE : mots RESTE LA MEILLEURE LECTURE (0,0183 ± 0,0009) MAIS SON AVANTAGE SUR z EST DANS LE BRUIT ; LE LEXIQUE GAGNE (0,02
+- ÉTAT — LA CONSIGNE DU MATIN EST INSCRITE (LIRE LES 95 PORTES, CORRIGER LES COMPTEURS, CLORE)" 2>&1 | tail -2; date '+%H:%M'
+- ÉTAT — LA CONSIGNE DU MATIN EST INSCRITE (LIRE LES 95 PORTES, CORRIGER LES COMPTEURS, CLORE)" 2>&1 | tail -2; date '+%H:%M'
 
