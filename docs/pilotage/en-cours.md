@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-27, 10 h 12 HNE (passe complète 94 portes, 91/3 ; `lecteur` corrigée et rejouée verte)**
+**Mis à jour : 2026-11-28, 7 h 05 HNE (nuit close : 95 portes, 93/95, 2 tolérées ; passe du 27/11 10 h 12 : 94, 91/3, `lecteur` corrigée)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >

@@ -5,25 +5,27 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**1 commits** · **1 session(s)** · **1 thème(s)**
+**2 commits** · **1 session(s)** · **2 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | memoire | 1 | [memoire.md](memoire.md) |
+| portes | 1 | [portes.md](portes.md) |
 
 ## Sessions DSH
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `868aa6c8-7570-437a-a51a-c50d37c2e49c` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 22.8 h | [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md) |
+| `868aa6c8-7570-437a-a51a-c50d37c2e49c` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 22.9 h | [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md) |
 
 ## Tous les commits (heure réelle)
 
 | heure | commit | fait |
 |---|---|---|
 | 06:58 | `e0ff01fde` | ÉTAT — NUIT CLOSE : 95 PORTES, 93/95, LES 2 ROUGES SONT TOLÉRÉES (indice, melange) ; porte-rsn VERTE ; LES RÉSULTATS N6 SONT DANS L'ÉTAT |
+| 07:01 | `cb9c2e438` | JOURNAL — LA NUIT N6 : QUATRE RÉSULTATS ET 95 PORTES (93/95, 2 TOLÉRÉES) ; LE LEXIQUE GAGNE, LA LECTURE mots EST LA MEILLEURE |
 
 ## Le récit de la journée (écrit à la main)
 

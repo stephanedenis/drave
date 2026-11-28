@@ -7,14 +7,14 @@
 | Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
-| Durée | 22.8 h |
+| Durée | 22.9 h |
 | Tours | 11 |
-| Messages | 476 |
-| Appels d'outils | 449 |
+| Messages | 481 |
+| Appels d'outils | 454 |
 | Fichiers touchés | 20 |
-| Commandes | 404 |
+| Commandes | 409 |
 | Sous-agents | 0 |
-| Commits | 26 |
+| Commits | 27 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -461,7 +461,7 @@ Rien à forcer : les 95 portes tournent à 5 h, la veille me réveillera, l'éta
 
 ### Tour 11 — <goal_round> Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à … [1040 caractères tronqués]
 
-*81 appels d'outils.* Actions notables :
+*86 appels d'outils.* Actions notables :
 
 - bash — Wait 10 min
 - bash — Write and launch 5-fold validation, saving states
@@ -477,11 +477,11 @@ Rien à forcer : les 95 portes tournent à 5 h, la veille me réveillera, l'éta
 - bash — Wait and show countdown to the 5h gates
 - bash — Wait, check RAM and countdown
 - bash — Wait, check gate job elapsed and night artifacts
-- … et 38 autres
+- … et 43 autres
 
 **Synthèse produite :**
 
-⏵ Clôture de la nuit : l'état à jour (95 portes, 93/95, 2 tolérées) et le commit
+⏵ Collision d'état : une autre session a réécrit `en-cours` — diagnostic avant réparation
 
 ## 3. Travail accompli
 
@@ -552,7 +552,7 @@ Rien à forcer : les 95 portes tournent à 5 h, la veille me réveillera, l'éta
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 364 autres
+- … et 369 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -610,6 +610,7 @@ Rien à forcer : les 95 portes tournent à 5 h, la veille me réveillera, l'éta
 - **T11** `[still running after 600000ms; moved to background job bash-383]`
 - **T11** `porte-pont             ✅                          81 s    ✅ 448 fibres : +2.81 % · 392 fibres : +25.35 % — la marche est entre les deux`
 - **T11** `porte-reparti-moteur   ✅                           3 s  PORTE TENUE : le découpage ne change pas la perplexité (écart relatif 0.0000 %)`
+- **T11** `58:- **N6 — les trois mondes (27/11)** : corps RSN sac **8/8**, ordre **8/8** ; format **12/12** refus ; degré τ_haut **0,01** ; cible V14 fr. **22 999** mots, couverture **90,4 %**, corr. **0,346** (`
 
 ## 5. Erreurs rencontrées
 
@@ -655,4 +656,5 @@ Rien à forcer : les 95 portes tournent à 5 h, la veille me réveillera, l'éta
 - ÉTAT — LA CONSIGNE DU MATIN EST INSCRITE (LIRE LES 95 PORTES, CORRIGER LES COMPTEURS, CLORE)" 2>&1 | tail -2; date '+%H:%M'
 - ÉTAT — NUIT CLOSE : 95 PORTES, 93/95, LES 2 ROUGES SONT TOLÉRÉES (indice, melange) ; porte-rsn VERTE ; LES RÉSULTATS N6 SONT DANS L'ÉTAT" 2>&1 | tail -3; date '
 - JOURNAL — LA NUIT N6 : QUATRE RÉSULTATS ET 95 PORTES (93/95, 2 TOLÉRÉES) ; LE LEXIQUE GAGNE, LA LECTURE mots EST LA MEILLEURE" 2>&1 | tail -3; date '+%H:%M'
+- ÉTAT — L'EN-TÊTE PASSE AU 28/11 (LA COLLISION AVEC LA SESSION 10 h 12 EST RÉSOLUE ; LE RESTE DE L'ÉTAT ÉTAIT À JOUR)" 2>&1 | tail -2; date '+%H:%M'
 

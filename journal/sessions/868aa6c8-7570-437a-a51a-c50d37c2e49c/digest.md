@@ -7571,3 +7571,67 @@ README.md
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('journal/2026-11-28/README.md'); s=p.read_text()\nnote = \"\"\"\n**La nuit du 27 au 28/11 — N6, les trois mondes.** La session autonome a livré quatre résultats\nmesurés et committés,  … [1994 caractères tronqués]`
+
+  ```
+ok
+[s/v7 cb9c2e438] JOURNAL — LA NUIT N6 : QUATRE RÉSULTATS ET 95 PORTES (93/95, 2 TOLÉRÉES) ; LE LEXIQUE GAGNE, LA LECTURE mots EST LA MEILLEURE
+ 7 files changed, 89 insertions(+), 11 deletions(-)
+ create mode 100644 journal/2026-11-28/memoire.md
+07:04
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 300 python3 tools/revue_documentation.py 2>&1 | tail -3; DELAI=300 JOURNAUX=work/portes-1128-07h05 PORTES=\"etat tableaux\" bash tools/toutes-les-portes.sh 2>&1 | tail -4; date '+%H:%M'", "description": "Final review and stat … [37 caractères tronqués]`
+
+  ```
+revue de documentation · 873 fiche(s) · 1305 JSON · 136 doc(s) · 95 porte(s) · 8 chapitre(s)
+  ❌ 1 anomalie(s) :
+     · fraîcheur : en-cours.md dit 2026-11-27, le dernier commit date du 2026-11-28
+         → mettre à jour docs/pilotage/en-cours.md (l'état du travail, les questions ouvertes, ce qui est
+           nouveau), puis relancer cette porte. Un petit cycle sans page à jour est un cycle
+           que personne ne peut lire.
+Journaux complets : work/portes-1128-07h05
+07:04
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && head -3 docs/pilotage/en-cours.md; grep -n \"Mis à jour\" docs/pilotage/en-cours.md | head -2", "description": "Inspect the state header date"}`
+
+  ```
+# En ce moment
+
+**Mis à jour : 2026-11-27, 10 h 12 HNE (passe complète 94 portes, 91/3 ; `lecteur` corrigée et rejouée verte)**
+3:**Mis à jour : 2026-11-27, 10 h 12 HNE (passe complète 94 portes, 91/3 ; `lecteur` corrigée et rejouée verte)**
+  ```
+
+### 🤖 Assistant
+
+⏵ Collision d'état : une autre session a réécrit `en-cours` — diagnostic avant réparation
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -6 -- docs/pilotage/en-cours.md; echo \"=== HEAD ===\"; git show HEAD:docs/pilotage/en-cours.md | head -3; echo \"=== worktree vs HEAD ===\"; git diff --stat docs/pilotage/en-cours.md; git status --short docs/pilota … [83 caractères tronqués]`
+
+  ```
+e0ff01fde ÉTAT — NUIT CLOSE : 95 PORTES, 93/95, LES 2 ROUGES SONT TOLÉRÉES (indice, melange) ; porte-rsn VERTE ; LES RÉSULTATS N6 SONT DANS L'ÉTAT
+f59e9ea8d ÉTAT — LA CONSIGNE DU MATIN EST INSCRITE (LIRE LES 95 PORTES, CORRIGER LES COMPTEURS, CLORE)
+bad962372 N6.3b2bis — LA VALIDATION 5 FOLDS TEMPÈRE : mots RESTE LA MEILLEURE LECTURE (0,0183 ± 0,0009) MAIS SON AVANTAGE SUR z EST DANS LE BRUIT ; LE LEXIQUE GAGNE (0,0262 ± 0,0027)
+a556e63c5 N6.3e — LE RIDGE TRIPLE LE RETRIEVAL DU LEXIQUE (MRR 0,0288 CONTRE 0,0094) ; LA CORRÉLATION TIENT (0,342), LE PROFIL EST LE MÊME, LE CLASSEMENT EST MEILLEUR
+9d58c4355 ÉTAT — LA PUCE N6 RACCOURCIE (LE VÉRIFICATEUR LA SIGNALAIT À PLUS DE 80 MOTS)
+0d6711cde N6.6c — LA PORTE RSN EST TENUE : LE MOTEUR REFUSE UN SENS INVALIDE (RSN_HASH, RSN_LISIBLE, CODE 3) ET REND L'IDENTITÉ D'UN VALIDE ; 95 PORTES
+=== HEAD ===
+# En ce moment
+
+**Mis à jour : 2026-11-27, 10 h 12 HNE (passe complète 94 portes, 91/3 ; `lecteur` corrigée et rejouée verte)**
+=== worktree vs HEAD ===
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"N6 —\\|dernière passe\\|fichiers / JSON\\|portes |\\|Matin 28/11\\|Nuit 27-28\" docs/pilotage/en-cours.md | head -8; echo \"=== N6 présent ? ===\"; grep -c \"N6 —\" docs/pilotage/en-cours.md", "description": "Inspect curren … [37 caractères tronqués]`
+
+  ```
+58:- **N6 — les trois mondes (27/11)** : corps RSN sac **8/8**, ordre **8/8** ; format **12/12** refus ; degré τ_haut **0,01** ; cible V14 fr. **22 999** mots, couverture **90,4 %**, corr. **0,346** (p **0,010**), ridge MRR **0,0288** ; chef `v14` **négatif** ; 5 folds : `mots` **0,0183**, lexique **0,0262**, ridge **0,0288** ; **banc** N/F/M assemblé ; **porte RSN** 4/4 (code 3) — [banc](../../reports/rapport-banc-trois-mondes.md), [lectures](../../reports/rapport-chef-v14-lectures.md), [théorie](../theorie/trois-mondes.md).
+67:| portes | **95** (dont `porte-rsn` le 27/11) | `tools/porte-*.sh` |
+69:| fichiers / JSON de résultats | **873** / **1305** | `reports/*.md` / `reports/*.json` |
+73:| dernière passe | **28/11 5 h** : passe **complète** des **95** portes — **93/95**, 2 rouges **tolérées** (`indice`, `melange`) ; **`porte-rsn` verte** (le moteur refuse un RSN invalide, 4 cas) ; `vision` verte (564 s) | `work/portes-1128-05h00/registre.txt` (local, non versionné) — lire `awk '$1 ~ /^porte-/ && $2'` |
+92:**Nuit 27-28/11** : **close** — 95 portes lues (93/95, 2 **tolérées**), résultats N6 committés, compteurs à jour ; la session s'arrête.
+=== N6 présent ? ===
+1
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\nold=\"**Mis à jour : 2026-11-27, 10 h 12 HNE (passe complète 94 portes, 91/3 ; `lecteur` corrigée et rejouée verte)**\"\nnew=(\"**Mis à j … [652 caractères tronqués]`
