@@ -7,14 +7,14 @@
 | Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
-| Durée | 10.8 h |
-| Tours | 5 |
-| Messages | 342 |
-| Appels d'outils | 334 |
+| Durée | 10.9 h |
+| Tours | 6 |
+| Messages | 350 |
+| Appels d'outils | 340 |
 | Fichiers touchés | 20 |
-| Commandes | 290 |
+| Commandes | 296 |
 | Sous-agents | 0 |
-| Commits | 17 |
+| Commits | 18 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -33,6 +33,8 @@
 **Tour 4** — continue en mode autonome jusqu'à demain 9h00.
 
 **Tour 5** — <goal_round> Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à chaque étape, un résultat mesuré, écrit, committé (fiche + JSON + état + journal), ou un blocage nommé. Cible prioritaire : N6.3a (une cible V14 française), puis N6.3b (le chef v14), N6.4 (le bloc preuve CIC 42/42), N6.6 (la porte du format RSN dans le moteur et le banc à trois  … [760 caractères tronqués]
+
+**Tour 6** — <goal_round> Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à chaque étape, un résultat mesuré, écrit, committé (fiche + JSON + état + journal), ou un blocage nommé. Cible prioritaire : N6.3a (une cible V14 française), puis N6.3b (le chef v14), N6.4 (le bloc preuve CIC 42/42), N6.6 (la porte du format RSN dans le moteur et le banc à trois  … [760 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -289,7 +291,53 @@ contrôles, pas sur l'heure.
 
 **Synthèse produite :**
 
-⏵ N6.3b2 : la lecture par mots est la seule significative (p=0,040) — fiche et commit
+⏵ Round 1 terminé : la lecture par mots est significative, la nuit attend les portes de 5 h
+
+Le round a produit un résultat de plus, committé.
+
+\## Nouveau résultat : N6.3b2 — la lecture compte plus que le chef
+
+Sur le **même** état du natif, le même passage avant, les mêmes 2 000 paires (1 600/400) et le même ridge, quatre lectures :
+
+| lecture | MRR | p | verdict |
+|---|---:|---:|---|
+| `moyenne` (`z`) | 0,0169 | 0,317 | la **pire** — `z` ne porte pas les atomes |
+| `derniere` | 0,0189 | 0,050 | à la frontière |
+| **`mots`** (fins de mots) | **0,0190** | **0,040** | **la seule significative**, 87 % de l'écart au lexique |
+| `max` | 0,0176 | 0,089 | faible |
+| lexique (instrument) | 0,0219 | — | reste devant |
+
+**Conséquence de conception** : le port `v14` du natif se lit **aux fins de mots**, pas sur `z`. `z` reste la lecture du protocole sémantique (une statistique de phrase), pas celle des atomes. C'est la première lecture de l'état qui porte un signal **significatif** pour le V14.
+
+\## État de la session autonome
+
+| résultat | commit | chiffre |
+|---|---|---|
+| N6.3a — cible V14 française | ✅ | 2 265 mots, p 0,013 |
+| N6.3c — lexique 30 k | ✅ | couverture 90,4 %, corr 0,346, p 0,010 |
+| N6.3b — chef sur `z` | ✅ | négatif, p 0,317 |
+| **N6.3b2 — lecture `mots`** | ✅ | **0,0190, p 0,040** |
+| N6.4 — bloc `preuve` | ✅ | 42/42, 36/36, rejeu 42/42 |
+
+- **Portes** : passe ciblée **10/10** ; la **complète** des 94 portes est armée pour **5 h 00** (`work/nuit-27-11/portes-05h.log`), la veille (PID 2200248) me réveillera au verdict.
+- **Reste** : lire les portes, mettre l'état à jour, clore le goal à **9 h 00**.
+
+Limites : 400 tests, un split, ridge linéaire, cible anglaise — écrites dans la fiche. Le lexique reste devant le modèle ; le modèle n'est plus muet. Le goal reste actif.
+
+### Tour 6 — <goal_round> Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à … [1040 caractères tronqués]
+
+*6 appels d'outils.* Actions notables :
+
+- bash — Check which result JSONs are available for the bench
+- bash — Inspect generation bench JSON schema
+- bash — Write and run the three-column bench
+- bash — Write the three-column bench fiche
+- bash — Update docs and state for the bench
+- bash — Commit the three-column bench
+
+**Synthèse produite :**
+
+⏵ Round 2 : le banc à trois colonnes (N6.6) — assembler les mesures en un verdict
 
 ## 3. Travail accompli
 
@@ -360,7 +408,7 @@ contrôles, pas sur l'heure.
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 250 autres
+- … et 256 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -450,4 +498,5 @@ contrôles, pas sur l'heure.
 - N6.3c — LE LEXIQUE 30 K : COUVERTURE 90,4 %, CORR 0,346, p 0,010 ; LES NOMS DOMINENT, L'IDF EST LA SUITE" 2>&1 | tail -3; date '+%H:%M:%S'
 - N6.3b — LE CHEF v14 EST NÉGATIF : MRR 0,0169 CONTRE 0,0219 AU LEXIQUE (p 0,317) ; z DILUE LE TOKEN, LA LECTURE PAR TOKEN EST LA SUITE" 2>&1 | tail -3; date '+%H
 - N6.3b2 — LA LECTURE PAR MOTS EST LA SEULE SIGNIFICATIVE (MRR 0,0190, p 0,040) ; z EST LA PIRE (0,0169, p 0,317) ; LE PORT v14 SE LIT AUX FINS DE MOTS" 2>&1 | ta
+- N6.6 — LE BANC À TROIS COLONNES : N (PPL 2,40, mots 0,0190), F (τ 0,01, couverture 90,4 %), M (SAC 8/8, ORDRE 8/8, PREUVE 42/42) ; LA COMPOSITION EST SPÉCIFIÉE,
 

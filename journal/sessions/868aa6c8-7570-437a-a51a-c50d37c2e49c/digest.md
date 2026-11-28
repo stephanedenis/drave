@@ -6143,3 +6143,105 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-chef-v14-lectures.md reports/chef-v14-lectures.json reports/README.md reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md journal/2026-11-27/mesures.md tools/chef_v14_lectures.py && git commit  … [256 caractères tronqués]`
+
+  ```
+create mode 100644 reports/chef-v14-lectures.json
+ create mode 100644 reports/rapport-chef-v14-lectures.md
+ create mode 100644 tools/chef_v14_lectures.py
+19:03:12
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 1 terminé : la lecture par mots est significative, la nuit attend les portes de 5 h
+
+Le round a produit un résultat de plus, committé.
+
+## Nouveau résultat : N6.3b2 — la lecture compte plus que le chef
+
+Sur le **même** état du natif, le même passage avant, les mêmes 2 000 paires (1 600/400) et le même ridge, quatre lectures :
+
+| lecture | MRR | p | verdict |
+|---|---:|---:|---|
+| `moyenne` (`z`) | 0,0169 | 0,317 | la **pire** — `z` ne porte pas les atomes |
+| `derniere` | 0,0189 | 0,050 | à la frontière |
+| **`mots`** (fins de mots) | **0,0190** | **0,040** | **la seule significative**, 87 % de l'écart au lexique |
+| `max` | 0,0176 | 0,089 | faible |
+| lexique (instrument) | 0,0219 | — | reste devant |
+
+**Conséquence de conception** : le port `v14` du natif se lit **aux fins de mots**, pas sur `z`. `z` reste la lecture du protocole sémantique (une statistique de phrase), pas celle des atomes. C'est la première lecture de l'état qui porte un signal **significatif** pour le V14.
+
+## État de la session autonome
+
+| résultat | commit | chiffre |
+|---|---|---|
+| N6.3a — cible V14 française | ✅ | 2 265 mots, p 0,013 |
+| N6.3c — lexique 30 k | ✅ | couverture 90,4 %, corr 0,346, p 0,010 |
+| N6.3b — chef sur `z` | ✅ | négatif, p 0,317 |
+| **N6.3b2 — lecture `mots`** | ✅ | **0,0190, p 0,040** |
+| N6.4 — bloc `preuve` | ✅ | 42/42, 36/36, rejeu 42/42 |
+
+- **Portes** : passe ciblée **10/10** ; la **complète** des 94 portes est armée pour **5 h 00** (`work/nuit-27-11/portes-05h.log`), la veille (PID 2200248) me réveillera au verdict.
+- **Reste** : lire les portes, mettre l'état à jour, clore le goal à **9 h 00**.
+
+Limites : 400 tests, un split, ridge linéaire, cible anglaise — écrites dans la fiche. Le lexique reste devant le modèle ; le modèle n'est plus muet. Le goal reste actif.
+
+
+## Tour 6
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à chaque étape, un résultat mesuré, écrit, committé (fiche + JSON + état + journal), ou un blocage nommé. Cible prioritaire : N6.3a (une cible V14 française), puis N6.3b (le chef v14), N6.4 (le bloc preuve CIC 42/42), N6.6 (la porte du format RSN dans le moteur et le banc à trois colonnes). Respecter la règle 12 : remisée 11 h 30–19 h 30 = scripts et préparation ; pleine 19 h 30–9 h = CPU/GPU par scripts préparés, agent au minimum. S'arrêter à 9 h 00 le 28/11 ou sur un blocage durable nommé."
+Round: 2/1000
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 2 : le banc à trois colonnes (N6.6) — assembler les mesures en un verdict
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json, pathlib\nR = pathlib.Path('.')\ndef lit(n):\n    p = R / 'reports' / n\n    return json.load(open(p, encoding='utf-8')) if p.exists() else None\necart = lit('ecart-natif-nipada.json'); rsn = lit('rsn-at … [576 caractères tronqués]`
+
+  ```
+fichiers lus : {'ecart': True, 'rsn': True, 'flou': True, 'format': True, 'preuve': True, 'v14': True, 'v14k': True, 'chef': True, 'lectures': True, 'sonde': True}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json\nd=json.load(open('reports/banc-generation.json'))\nprint(type(d).__name__, list(d)[:8] if isinstance(d,dict) else len(d))\nprint(json.dumps(d, ensure_ascii=False)[:600])\n\" 2>&1 | head -8", "description": … [40 caractères tronqués]`
+
+  ```
+dict ['modele', 'aleatoire', 'n', 'vocabulaire', 'reglages', 'prompts']
+{"modele": "work/n2ac/mix1024-60k.pt", "aleatoire": false, "n": 128, "vocabulaire": 50000, "reglages": {"greedy": {"mots_valides": 0.8703, "distinct_2": 0.7258, "repetition": 15, "echo": 0.0094, "octets": 2560, "secondes": 70.41, "octets_s": 36.4, "echantillons": [{"mots": 40, "mots_valides": 0.85, "distinct_2": 0.8718, "repetition": 2, "echo": 0.02857142857142857, "prompt": "La France est un pays", "texte": "La France est un pays don d d da d 20 n dese de 1 20 20 aba dele  1  la  1 20 20 201 1  19 1 190 20  20 1 2020199201901 19 1 19 20 2019 20201010101 1", "octets": 128}, {"mots": 44, "mots_
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > tools/banc_trois_mondes.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"banc_trois_mondes.py — N6.6 : les trois colonnes, assemblées et statuées.\n\nPOURQUOI. Chaque monde a été mesuré séparément : le neuronal (PPL, génération, la lec … [6297 caractères tronqués]`
+
+  ```
+colonne    meilleure pièce                        garantie                              
+------------------------------------------------------------------------------------------
+N          lexique 30 k (corr 0,346, p 0,010)     prédire, couvrir l’ouvert             
+F          degré calibré τ_haut 0,01              degrés, inconnu                       
+M          sac 8/8 · ordre 8/8 · preuve 42/42     identité exacte, preuve               
+
+composition : les trois colonnes sont mesurées ; la composition a un contrat et trois blocs ; la porte du moteur (N6.6c) est la pièce manquante
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/banc-trois-mondes.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/rapport-banc-trois-mondes.md <<'MD'\n# Le banc à trois colonnes — les trois mondes mesurés, la composition spécifiée\n\n> **Ligne de roadmap** : **N6.6** (les trois mondes) · **Date** : 2026-11-27\n> **Verdict** : ✅ **l … [8317 caractères tronqués]`
+
+  ```
+écrit
+19:04:15
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\n# README\np=pathlib.Path('reports/README.md'); s=p.read_text()\nancre=\"| [`rapport-chef-v14-lectures.md`](rapport-chef-v14-lectures.md) | **N6.3b2** — la lecture **`mots`** (fins de mots) est la seu … [2631 caractères tronqués]`
+
+  ```
+ok
+  869 fiches → reports/INDEX.md
+  revue de documentation · 872 fiche(s) · 1304 JSON · 136 doc(s) · 94 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-banc-trois-mondes.md reports/banc-trois-mondes.json reports/README.md reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md journal/2026-11-27/mesures.md tools/banc_trois_mondes.py && git commit  … [292 caractères tronqués]`

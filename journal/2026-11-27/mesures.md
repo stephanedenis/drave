@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (6)
+## Commits du jour (7)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -14,23 +14,25 @@
 | 16:24 | `7e4073c50` | N6 — LA CIBLE V14 FRANÇAISE (2 265 MOTS, p 0,013) ET LE BLOC PREUVE (42/42, 36/36, REJEU 42/42, 4,27 ms) ; NUIT 30 K + CHEF PROGRAMMÉE | `en-cours.md`, `roadmap.md`, `trois-mondes.md` (+22) |
 | 17:29 | `2c0c037a2` | N6.3c — LE LEXIQUE 30 K : COUVERTURE 90,4 %, CORR 0,346, p 0,010 ; LES NOMS DOMINENT, L'IDF EST LA SUITE | `en-cours.md`, `README.md`, `distribue.md` (+12) |
 | 17:55 | `15c1d93b4` | N6.3b — LE CHEF v14 EST NÉGATIF : MRR 0,0169 CONTRE 0,0219 AU LEXIQUE (p 0,317) ; z DILUE LE TOKEN, LA LECTURE PAR TOKEN EST LA SUITE | `en-cours.md`, `roadmap.md`, `README.md` (+13) |
+| 19:00 | `753779fd4` | N6.3b2 — LA LECTURE PAR MOTS EST LA SEULE SIGNIFICATIVE (MRR 0,0190, p 0,040) ; z EST LA PIRE (0,0169, p 0,317) ; LE PORT v14 SE LIT AUX FINS DE MOTS | `en-cours.md`, `roadmap.md`, `README.md` (+14) |
 
 ## Chiffres du jour
 
-`0,0169` · `0,0219` · `0,317` · `90,4 %` · `0,346` · `0,010` · `4,27 ms` · `0,013` · `0,067` · `0,334` · `0,000`
+`0,0190` · `0,040` · `0,0169` · `0,317` · `0,0219` · `90,4 %` · `0,346` · `0,010` · `4,27 ms` · `0,013` · `0,067` · `0,334`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
 ## Sessions actives ce jour
 
 - `757b47b5-f578-4090-a0a9-84794bf7e342` — Session bloquée plusieurs heures (début 2026-11-26 17:08, 17.1 h) → [rapport](../sessions/757b47b5-f578-4090-a0a9-84794bf7e342/rapport.md) · [digest](../sessions/757b47b5-f578-4090-a0a9-84794bf7e342/digest.md)
-- `868aa6c8-7570-437a-a51a-c50d37c2e49c` — Comparaison Drave natif et Panini-nipada (début 2026-11-27 08:10, 10.8 h) → [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md)
+- `868aa6c8-7570-437a-a51a-c50d37c2e49c` — Comparaison Drave natif et Panini-nipada (début 2026-11-27 08:10, 10.9 h) → [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md)
 
 ## Mesures et rapports touchés
 
 - [reports/INDEX.md](../../reports/INDEX.md)
 - [reports/README.md](../../reports/README.md)
 - [reports/rapport-bloc-preuve.md](../../reports/rapport-bloc-preuve.md)
+- [reports/rapport-chef-v14-lectures.md](../../reports/rapport-chef-v14-lectures.md)
 - [reports/rapport-chef-v14.md](../../reports/rapport-chef-v14.md)
 - [reports/rapport-ecart-natif-nipada.md](../../reports/rapport-ecart-natif-nipada.md)
 - [reports/rapport-rsn-atomes.md](../../reports/rapport-rsn-atomes.md)
@@ -131,4 +133,11 @@ quatre lectures donnent : `moyenne` (`z`) 0,0169 (**p 0,317**), `derniere` 0,018
 **`mots` 0,0190 (p 0,040)**, `max` 0,0176 (p 0,089) ; le lexique 0,0219. La moyenne est la **pire** ;
 la fin de mot est la **seule significative** et ferme 87 % de l'écart au lexique. Conséquence de
 conception : le port `v14` du natif se lit **aux fins de mots**, pas sur `z`.
+
+**N6.6 — le banc à trois colonnes (19 h 10).** Les trois mondes sont assemblés : N (PPL 2,40, `mots`
+0,0190), F (τ_haut 0,01, couverture 90,4 %), M (sac 8/8, ordre 8/8, format 12/12, preuve 42/42). Le
+banc ne mesure rien : il lit les JSON et dit, colonne par colonne, la meilleure pièce, sa garantie, sa
+limite. La composition est **spécifiée et outillée** (contrat RSN, trois blocs), mais **pas exécutée**
+par le moteur : la porte (N6.6c) est la pièce manquante. Le maillon faible est le neuronal (le lexique
+bat le modèle) ; le maillon fort est le mathématique (identités exactes, preuve).
 <!-- /notes -->
