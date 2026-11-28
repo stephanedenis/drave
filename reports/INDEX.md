@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **871 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **872 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -860,6 +860,7 @@
 | [rapport-travail-reel.md](rapport-travail-reel.md) | Le moteur est-il prêt pour du vrai travail ? |
 | [rapport-typoglycemie.md](rapport-typoglycemie.md) | La typoglycémie du modèle : il lit les lettres, pas les formes |
 | [rapport-universaux.md](rapport-universaux.md) | Rapport — base d'universaux typés |
+| [rapport-v14-filtre.md](rapport-v14-filtre.md) | Le filtre de noms du lexique — il retire du signal, pas du bruit |
 | [rapport-v14-francais-30k.md](rapport-v14-francais-30k.md) | Le lexique V14 français élargi — 30 000 paires, la couverture passe à 90 % |
 | [rapport-v14-francais.md](rapport-v14-francais.md) | Une cible V14 française — le lexique par projection parallèle |
 | [rapport-v2-slice.md](rapport-v2-slice.md) | Le corpus dédupliqué en entraînement : +2,1 % de PPL à pas égal — mais le test est confondu |

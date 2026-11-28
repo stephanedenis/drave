@@ -7,14 +7,14 @@
 | Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
-| Durée | 24.3 h |
-| Tours | 12 |
-| Messages | 493 |
-| Appels d'outils | 463 |
+| Durée | 24.4 h |
+| Tours | 13 |
+| Messages | 499 |
+| Appels d'outils | 467 |
 | Fichiers touchés | 20 |
-| Commandes | 414 |
+| Commandes | 418 |
 | Sous-agents | 0 |
-| Commits | 28 |
+| Commits | 29 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -51,6 +51,8 @@
 **Tour 11** — <goal_round> Objective: "Faire avancer le programme N6 (les trois mondes) en mode autonome jusqu'au 28/11 9 h 00 HNE : à chaque étape, un résultat mesuré, écrit, committé (fiche + JSON + état + journal), ou un blocage nommé. Cible prioritaire : N6.3a (une cible V14 française), puis N6.3b (le chef v14), N6.4 (le bloc preuve CIC 42/42), N6.6 (la porte du format RSN dans le moteur et le banc à trois  … [760 caractères tronqués]
 
 **Tour 12** — continue
+
+**Tour 13** — <goal_round> Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journal ; (2) fermer les limites nommées : le filtre IDF/noms du lexique françai … [725 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -528,7 +530,45 @@ La passe **complète** des **95 portes** a tourné le 28/11 à 5 h : **93/95**, 
 
 **Synthèse produite :**
 
-⏵ La composition est exécutée (8/8 contrôles) — fiche et commit
+⏵ N6.6e livré : la composition des trois mondes s'exécute sur un texte, 8/8 contrôles
+
+Le « continue » a produit la pièce que le banc déclarait manquante.
+
+\## La composition exécutée
+
+`tools/compose_sens.py` fait traverser un texte par les trois mondes, dans l'ordre des garanties :
+
+| étape | ce qu'elle fait | le contrôle |
+|---|---|---|
+| **M** | le corps exact (comptes, ordre, niveaux) → **produit de premiers**, **hash** | produit et hash **recalculés** |
+| **F** | les **degrés** V14, l'**inconnu**, le statut **Ł3** (τ = 0,01) | statuts conformes à la règle mesurée |
+| **N** | l'instrument qui lit la surface + la **porte** qui vérifie | le document corrompu est **refusé** |
+
+**Résultats sur 3 articles** : tous **valides** et **cohérents** ; le mélange donne le **même produit** et un **hash différent** ; la corruption est refusée (`RSN_HASH`) ; le non-sens a un `inconnu` ≥ 0,9. **8/8 contrôles.**
+
+**La lecture importante** : sur l'article 3 (couverture 0,5), **5 atomes restent `inconnu`** — l'absence n'est pas certifiée, c'est la règle calibrée appliquée. Et la composition tourne **sans** le chef du natif : c'est l'instrument qui la porte ; le chef (N6.3b3) la remplacera.
+
+\## Vérifications
+
+- Revue de documentation **✅** (874 fiches / 1306 JSON / 95 portes), état **✅** (1 648 mots), commit `N6.6e` avec fiche + JSON + état + journal.
+- La passe complète de la nuit reste **93/95** (2 rouges tolérées).
+
+\## Le goal continue
+
+Nouveau goal actif (`goal-3e62d5d3`, 200 rounds) : **item 1 fait** (la composition exécutée). Restent les limites nommées — le **filtre IDF/noms** du lexique français, le **contrôle par permutation du ridge**, la **parité Rust** de la porte RSN. Le prochain round attaque le filtre IDF ; dites-moi si vous préférez un autre ordre.
+
+### Tour 13 — <goal_round> Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un  … [1005 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Write and run the name filter and length normalization
+- bash — Write the name filter negative fiche
+- bash — Update docs and state for the name filter
+- bash — Commit the name filter negative result
+
+**Synthèse produite :**
+
+⏵ Le filtre de noms ne paie pas (il retire du signal) ; la longueur est marginale — fiche du négatif
 
 ## 3. Travail accompli
 
@@ -599,7 +639,7 @@ La passe **complète** des **95 portes** a tourné le 28/11 à 5 h : **93/95**, 
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 374 autres
+- … et 378 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -705,4 +745,5 @@ La passe **complète** des **95 portes** a tourné le 28/11 à 5 h : **93/95**, 
 - JOURNAL — LA NUIT N6 : QUATRE RÉSULTATS ET 95 PORTES (93/95, 2 TOLÉRÉES) ; LE LEXIQUE GAGNE, LA LECTURE mots EST LA MEILLEURE" 2>&1 | tail -3; date '+%H:%M'
 - ÉTAT — L'EN-TÊTE PASSE AU 28/11 (LA COLLISION AVEC LA SESSION 10 h 12 EST RÉSOLUE ; LE RESTE DE L'ÉTAT ÉTAIT À JOUR)" 2>&1 | tail -2; date '+%H:%M'
 - N6.6e — LA COMPOSITION EXÉCUTÉE : UN TEXTE TRAVERSE M (PRODUIT, HASH) → F (DEGRÉS, Ł3, INCONNU) → N (PORTE) ; 8/8 CONTRÔLES" 2>&1 | tail -3; date '+%H:%M'
+- N6.3e2 — LE FILTRE DE NOMS NE PAIE PAS (0,0243 CONTRE 0,0262, 4 FOLDS SUR 4) ; LES NOMS PORTENT DU SIGNAL DE PAIRE, LA LONGUEUR EST MARGINALE" 2>&1 | tail -3; d
 

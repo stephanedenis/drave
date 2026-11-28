@@ -1,0 +1,221 @@
+{
+ "schema": "drave.v14-filtre",
+ "version": 1,
+ "date": "2026-11-28",
+ "dispositif": {
+  "paires": 2000,
+  "folds": 5,
+  "filtre": "un mot est un nom si ses occurrences capitalisées hors début de phrase sont majoritaires",
+  "longueur": "poids 1/len(paire)"
+ },
+ "agregat": {
+  "base": {
+   "mrr_moyen": 0.0262,
+   "mrr_ecart": 0.0027,
+   "corr_moyenne": 0.1617,
+   "mrr_par_fold": [
+    0.0219,
+    0.0275,
+    0.0301,
+    0.0262,
+    0.0251
+   ]
+  },
+  "filtre": {
+   "mrr_moyen": 0.0243,
+   "mrr_ecart": 0.0027,
+   "corr_moyenne": 0.1576,
+   "mrr_par_fold": [
+    0.0221,
+    0.0246,
+    0.0289,
+    0.0248,
+    0.021
+   ]
+  },
+  "longueur": {
+   "mrr_moyen": 0.0275,
+   "mrr_ecart": 0.0029,
+   "corr_moyenne": 0.1645,
+   "mrr_par_fold": [
+    0.0233,
+    0.0261,
+    0.0323,
+    0.0274,
+    0.0282
+   ]
+  },
+  "filtre+longueur": {
+   "mrr_moyen": 0.0261,
+   "mrr_ecart": 0.0047,
+   "corr_moyenne": 0.162,
+   "mrr_par_fold": [
+    0.0243,
+    0.0222,
+    0.0348,
+    0.0269,
+    0.0224
+   ]
+  }
+ },
+ "top_mots": {
+  "∃": {
+   "top": [
+    "n'étais",
+    "alcatraz",
+    "net",
+    "arrangé",
+    "pharmacien",
+    "wung"
+   ],
+   "noms": 2
+  },
+  "∆": {
+   "top": [
+    "penser",
+    "collaboratrice",
+    "méprise",
+    "longue",
+    "curieux",
+    "jeter"
+   ],
+   "noms": 0
+  },
+  "∼": {
+   "top": [
+    "musulman",
+    "abandonnez",
+    "différence",
+    "patientes",
+    "avertissement",
+    "gladiateurs"
+   ],
+   "noms": 0
+  },
+  "↗": {
+   "top": [
+    "mignonne",
+    "laissez-moi",
+    "bien--",
+    "émotionnellement",
+    "l'esprit",
+    "failli"
+   ],
+   "noms": 1
+  },
+  "⊙": {
+   "top": [
+    "pere",
+    "annie",
+    "souffrante",
+    "châtelaine",
+    "répondez-vous",
+    "censé"
+   ],
+   "noms": 1
+  },
+  "⧖": {
+   "top": [
+    "troisième",
+    "coucheras",
+    "demanderons",
+    "studio",
+    "passes",
+    "excusez-moi"
+   ],
+   "noms": 0
+  },
+  "◇": {
+   "top": [
+    "curieux",
+    "solitudes",
+    "habituellement",
+    "souffrance",
+    "l'àme",
+    "laboratoire"
+   ],
+   "noms": 0
+  },
+  "№": {
+   "top": [
+    "histoires",
+    "parasite",
+    "décidera",
+    "conseil",
+    "débarquer",
+    "fouiller"
+   ],
+   "noms": 0
+  },
+  "⊕": {
+   "top": [
+    "mignonne",
+    "laissez-moi",
+    "bien--",
+    "endroits",
+    "cacher",
+    "formée"
+   ],
+   "noms": 1
+  },
+  "⊗": {
+   "top": [
+    "rater",
+    "piloté",
+    "perçait",
+    "partez",
+    "pareil",
+    "nulle"
+   ],
+   "noms": 0
+  },
+  "λ": {
+   "top": [
+    "romantique",
+    "patientes",
+    "porte-la",
+    "avertissement",
+    "trognon",
+    "demanderont"
+   ],
+   "noms": 0
+  },
+  "⊞": {
+   "top": [
+    "émotionnellement",
+    "gendarmes",
+    "catastrophe",
+    "journaux",
+    "technique",
+    "opération"
+   ],
+   "noms": 0
+  },
+  "≍": {
+   "top": [
+    "produisent",
+    "ondes",
+    "obtenues",
+    "identique",
+    "période",
+    "similaires"
+   ],
+   "noms": 0
+  },
+  "≡": {
+   "top": [
+    "histoires",
+    "parasite",
+    "chanceux",
+    "gagne",
+    "patrie",
+    "mueller"
+   ],
+   "noms": 1
+  }
+ },
+ "controles": {
+  "filtre_effet": false,
+  "longueur_effet": true
+ }
+}

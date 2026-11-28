@@ -7790,3 +7790,102 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-composition-sens.md reports/composition-sens.json reports/README.md reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md journal/2026-11-28/README.md tools/compose_sens.py && git commit -m \"N6. … [225 caractères tronqués]`
+
+  ```
+create mode 100644 reports/composition-sens.json
+ create mode 100644 reports/rapport-composition-sens.md
+ create mode 100644 tools/compose_sens.py
+08:31
+  ```
+
+### 🤖 Assistant
+
+⏵ N6.6e livré : la composition des trois mondes s'exécute sur un texte, 8/8 contrôles
+
+Le « continue » a produit la pièce que le banc déclarait manquante.
+
+## La composition exécutée
+
+`tools/compose_sens.py` fait traverser un texte par les trois mondes, dans l'ordre des garanties :
+
+| étape | ce qu'elle fait | le contrôle |
+|---|---|---|
+| **M** | le corps exact (comptes, ordre, niveaux) → **produit de premiers**, **hash** | produit et hash **recalculés** |
+| **F** | les **degrés** V14, l'**inconnu**, le statut **Ł3** (τ = 0,01) | statuts conformes à la règle mesurée |
+| **N** | l'instrument qui lit la surface + la **porte** qui vérifie | le document corrompu est **refusé** |
+
+**Résultats sur 3 articles** : tous **valides** et **cohérents** ; le mélange donne le **même produit** et un **hash différent** ; la corruption est refusée (`RSN_HASH`) ; le non-sens a un `inconnu` ≥ 0,9. **8/8 contrôles.**
+
+**La lecture importante** : sur l'article 3 (couverture 0,5), **5 atomes restent `inconnu`** — l'absence n'est pas certifiée, c'est la règle calibrée appliquée. Et la composition tourne **sans** le chef du natif : c'est l'instrument qui la porte ; le chef (N6.3b3) la remplacera.
+
+## Vérifications
+
+- Revue de documentation **✅** (874 fiches / 1306 JSON / 95 portes), état **✅** (1 648 mots), commit `N6.6e` avec fiche + JSON + état + journal.
+- La passe complète de la nuit reste **93/95** (2 rouges tolérées).
+
+## Le goal continue
+
+Nouveau goal actif (`goal-3e62d5d3`, 200 rounds) : **item 1 fait** (la composition exécutée). Restent les limites nommées — le **filtre IDF/noms** du lexique français, le **contrôle par permutation du ridge**, la **parité Rust** de la porte RSN. Le prochain round attaque le filtre IDF ; dites-moi si vous préférez un autre ordre.
+
+
+## Tour 13
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journal ; (2) fermer les limites nommées : le filtre IDF/noms du lexique français, le contrôle par permutation du ridge, et la parité Rust de la porte RSN. Chaque étape doit être mesurée, écrite, committée ; s'arrêter sur l'objectif atteint ou un blocage nommé."
+Round: 1/200
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Item 2 : le filtre de noms du lexique français (la limite nommée de N6.3c)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > tools/v14_filtre.py <<'PY'\n#!/usr/bin/env python3\n\"\"\"v14_filtre.py — N6.3e2 : filtrer les noms propres du lexique V14 français.\n\nPOURQUOI. Le lexique de 30 000 paires (N6.3c) a une bonne couverture (90,4 %) mais ses top  … [7422 caractères tronqués]`
+
+  ```
+syntaxe ok
+[filtre] fold 1 : base 0.0275 · filtre 0.0246 · longueur 0.0261 · filtre+longueur 0.0222
+[filtre] fold 2 : base 0.0301 · filtre 0.0289 · longueur 0.0323 · filtre+longueur 0.0348
+[filtre] fold 3 : base 0.0262 · filtre 0.0248 · longueur 0.0274 · filtre+longueur 0.0269
+[filtre] fold 4 : base 0.0251 · filtre 0.0210 · longueur 0.0282 · filtre+longueur 0.0224
+
+| variante | MRR moyen | écart | corr. moyenne |
+|---|---:|---:|---:|
+| base | 0.0262 | 0.0027 | +0.1617 |
+| filtre | 0.0243 | 0.0027 | +0.1576 |
+| longueur | 0.0275 | 0.0029 | +0.1645 |
+| filtre+longueur | 0.0261 | 0.0047 | +0.1620 |
+
+noms dans les top-6 : 6/84
+  ⧖ : troisième, coucheras, demanderons, studio, passes, excusez-moi (0 noms)
+  ⊗ : rater, piloté, perçait, partez, pareil, nulle (0 noms)
+  ⊞ : émotionnellement, gendarmes, catastrophe, journaux, technique, opération (0 noms)
+
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/v14-filtre.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Le filtre de noms ne paie pas (il retire du signal) ; la longueur est marginale — fiche du négatif
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/rapport-v14-filtre.md <<'MD'\n# Le filtre de noms du lexique — il retire du signal, pas du bruit\n\n> **Ligne de roadmap** : **N6.3e2** (les trois mondes) · **Date** : 2026-11-28\n> **Verdict** : ❌ **le filtre de noms n … [6338 caractères tronqués]`
+
+  ```
+écrit
+08:32
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('reports/README.md'); s=p.read_text()\nancre=\"| [`rapport-composition-sens.md`](rapport-composition-sens.md) | **N6.6e** — la composition **exécutée** : un texte → M (produit, hash) → … [2258 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 875 fiche(s) · 1307 JSON · 136 doc(s) · 95 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  en-cours · 1682 mots · 7 sections · 2 session(s) · 10 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-v14-filtre.md reports/v14-filtre.json reports/README.md reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md journal/2026-11-28/README.md tools/v14_filtre.py && git commit -m \"N6.3e2 — LE FILTR … [236 caractères tronqués]`
