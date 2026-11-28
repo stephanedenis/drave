@@ -7,14 +7,14 @@
 | Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
-| Durée | 24.8 h |
-| Tours | 16 |
-| Messages | 529 |
-| Appels d'outils | 490 |
+| Durée | 24.9 h |
+| Tours | 17 |
+| Messages | 535 |
+| Appels d'outils | 494 |
 | Fichiers touchés | 20 |
-| Commandes | 441 |
+| Commandes | 445 |
 | Sous-agents | 0 |
-| Commits | 33 |
+| Commits | 34 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -59,6 +59,8 @@
 **Tour 15** — <goal_round> Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journal ; (2) fermer les limites nommées : le filtre IDF/noms du lexique françai … [725 caractères tronqués]
 
 **Tour 16** — <goal_round> Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journal ; (2) fermer les limites nommées : le filtre IDF/noms du lexique françai … [725 caractères tronqués]
+
+**Tour 17** — <goal_round> Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journal ; (2) fermer les limites nommées : le filtre IDF/noms du lexique françai … [725 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -705,7 +707,53 @@ Le CLI gagne `drave --sha256 FICHIER` (et `--texte`). **La parité n'est pas fin
 
 **Synthèse produite :**
 
-⏵ Les trois briques de la parité sont bit-exactes (SHA-256, JSON canonique, grand entier) — mise à jour et commit
+⏵ La parité Rust a ses trois briques bit-exactes ; il reste la validation, le goal continue
+
+\## N6.6d — les trois briques de la parité sont en place
+
+`drave-core` est **std-seul** ; il porte maintenant les trois fondations de la porte RSN, chacune testée contre le codec Python :
+
+| brique | preuve | bit-exact ? |
+|---|---|---|
+| **SHA-256** (FIPS 180-4) | **4/4** vecteurs NIST (dont la frontière de bloc à 1 000 octets) ; le hash du corps RSN = Python = `sha256sum` | ✅ |
+| **JSON canonique** | clés triées, échappement standard ; le canonique du document 1 est **identique** à `json.dumps` | ✅ |
+| **grand entier** (produit de premiers, base 10⁹) | les produits du document 1 (**11** chiffres) et du 2 (**32** chiffres) sont **identiques** à Python | ✅ |
+
+`cargo test --release` : **4/4** sur `rsn`, **4/4** sur `sha256` ; le CLI gagne `--sha256` et `--rsn-corps FICHIER [--canonique]` (qui rend le canonique, le hash et le produit). Build : ~54 s, **aucune crate ajoutée**.
+
+\## Ce qui reste pour la parité complète
+
+| brique | difficulté |
+|---|---|
+| les **refus de corps** (symbole, ordre, niveaux, hash, produit) | faible : les briques sont là |
+| les **refus de document** (format, version, clés, fuite) | moyenne : un **parseur JSON** pur std |
+| la **porte** intégrée au CLI du moteur | l'assemblage, comme `porte-rsn` côté Python (4/4) |
+
+\## Où en est le goal
+
+| item | état |
+|---|---|
+| (1) composition exécutée (M→F→N, 8/8) | ✅ |
+| (2) filtre de noms | ✅ (négatif) |
+| (2) contrôle du ridge | ✅ (p 0,032) |
+| (2) parité Rust | 🔬 **3 briques bit-exactes** ; la validation reste |
+
+**Vérifications** : revue **✅** (877 fiches / 1309 JSON / 95 portes), état **✅**, portes état/tableaux **3/3**, commit `N6.6d` (trois briques).
+
+**Le goal reste actif** : le prochain round attaque les **refus de corps** (les briques le permettent), puis le **parseur JSON** et la porte. L'heure de la nuit est passée ; le goal, lui, n'a pas de date limite — dites-moi si vous voulez que je m'arrête là ou que je poursuive la parité.
+
+### Tour 17 — <goal_round> Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un  … [1005 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Add body refusals, build and test
+- bash — Test Rust body refusals on the real document
+- bash — Update the parity fiche with the body refusals
+- bash — Commit the body refusals and verify gates
+
+**Synthèse produite :**
+
+⏵ Les refus de corps de la porte Rust sont opérationnels (5 refus, code 3) — fiche et commit
 
 ## 3. Travail accompli
 
@@ -776,7 +824,7 @@ Le CLI gagne `drave --sha256 FICHIER` (et `--texte`). **La parité n'est pas fin
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 401 autres
+- … et 405 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -887,4 +935,5 @@ Le CLI gagne `drave --sha256 FICHIER` (et `--texte`). **La parité n'est pas fin
 - ÉTAT — LA PARITÉ RUST (N6.6d) EST NOMMÉE : drave-core EST STD-SEUL, IL FAUT SHA-256 ET GRAND ENTIER PURS" 2>&1 | tail -2; date '+%H:%M'
 - N6.6d — LA BRIQUE SHA-256 DU RUST EST BIT-EXACTE (4/4 NIST, HASH D'UN VRAI CORPS RSN IDENTIQUE AU CODEC PYTHON) ; RESTENT LE GRAND ENTIER, LE JSON CANONIQUE ET 
 - N6.6d — LES TROIS BRIQUES DE LA PARITÉ RUST SONT BIT-EXACTES : SHA-256 (4/4 NIST), JSON CANONIQUE, GRAND ENTIER (11 ET 32 CHIFFRES) ; RESTENT LES REFUS ET LE PA
+- N6.6d — LES 5 REFUS DE CORPS DE LA PORTE RUST SONT OPÉRATIONNELS (RSN_ATOME, ORDRE, NIVEAUX, HASH, PRODUIT ; CODE 3) ; 7/7 TESTS ; RESTENT LE PARSEUR JSON ET LE
 

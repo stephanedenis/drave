@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**8 commits** · **1 session(s)** · **5 thème(s)**
+**9 commits** · **1 session(s)** · **5 thème(s)**
 
 ## Thèmes du jour
 
@@ -14,14 +14,14 @@
 | docs | 2 | [docs.md](docs.md) |
 | memoire | 1 | [memoire.md](memoire.md) |
 | modele | 2 | [modele.md](modele.md) |
-| moteur | 1 | [moteur.md](moteur.md) |
+| moteur | 2 | [moteur.md](moteur.md) |
 | portes | 2 | [portes.md](portes.md) |
 
 ## Sessions DSH
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `868aa6c8-7570-437a-a51a-c50d37c2e49c` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 24.8 h | [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md) |
+| `868aa6c8-7570-437a-a51a-c50d37c2e49c` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 24.9 h | [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -35,6 +35,7 @@
 | 08:40 | `efea1a6b4` | N6.3e3 — LE RIDGE EST CONTRÔLÉ : MRR 0,0256 CONTRE UN NUL DE 0,0158 (HASARD 0,0164), p 0,032 ; LE NUL EST PLAT, L'APPARIEMENT PORTE LE SIGNAL |
 | 08:44 | `21cd9f28b` | ÉTAT — LA PARITÉ RUST (N6.6d) EST NOMMÉE : drave-core EST STD-SEUL, IL FAUT SHA-256 ET GRAND ENTIER PURS |
 | 08:49 | `9f6f7f8ce` | N6.6d — LA BRIQUE SHA-256 DU RUST EST BIT-EXACTE (4/4 NIST, HASH D'UN VRAI CORPS RSN IDENTIQUE AU CODEC PYTHON) ; RESTENT LE GRAND ENTIER, LE JSON CANONIQUE ET LES 12 REFUS |
+| 08:57 | `fa07db67c` | N6.6d — LES TROIS BRIQUES DE LA PARITÉ RUST SONT BIT-EXACTES : SHA-256 (4/4 NIST), JSON CANONIQUE, GRAND ENTIER (11 ET 32 CHIFFRES) ; RESTENT LES REFUS ET LE PARSEUR JSON |
 
 ## Le récit de la journée (écrit à la main)
 
@@ -90,4 +91,10 @@ produit de premiers), le JSON canonique et les 12 refus.
 (identique à `json.dumps` sur le document 1) et le **grand entier** (produit de premiers, 11 et 32
 chiffres, identiques à Python). `cargo test --release rsn` : 4/4. La contrainte std-seul est tenue.
 Restent les refus de corps, le parseur JSON et la porte complète.
+
+**N6.6d — les refus de corps (9 h 02).** La porte Rust a ses cinq refus de corps : `RSN_ATOME`,
+`RSN_ORDRE`, `RSN_NIVEAUX`, `RSN_HASH`, `RSN_PRODUIT` — code **3**, `REFUS RSN : <CODES>`, avec
+`--attendu <sha256>` et `--produit <produit>`. `cargo test --release rsn` : **7/7** ; sur le document
+1, le valide passe (code 0), le hash faux et le produit faux sont refusés (code 3). Restent les refus
+de document (le parseur JSON) et la porte complète.
 <!-- /notes -->

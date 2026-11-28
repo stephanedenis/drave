@@ -1,14 +1,15 @@
 # La parité Rust de la porte RSN — les trois briques sont bit-exactes
 
 > **Ligne de roadmap** : **N6.6d** (les trois mondes) · **Date** : 2026-11-28
-> **Verdict** : ✅ **la parité a ses trois briques de base, et elles sont bit-exactes.** `drave-core`
+> **Verdict** : ✅ **la parité a ses trois briques de base, bit-exactes, et ses premiers refus.** `drave-core`
 > est **std-seul** (aucune crate) ; il porte désormais un **SHA-256** (FIPS 180-4, **4/4** vecteurs
 > NIST), un **JSON canonique** du corps RSN (clés triées, échappement standard, **identique** à
 > `json.dumps` sur un vrai document), et un **grand entier** (le produit de premiers, base 10⁹,
 > **identique** à Python sur 11 et **32** chiffres). Le CLI gagne `--sha256` et `--rsn-corps`.
-> **Il reste la validation** : les refus de **corps** (symbole, ordre, niveaux, hash, produit) sont
-> faisables sur les briques ; les refus de **document** (format, version, clés, fuite) exigent un
-> **parseur JSON** pur std — c'est la prochaine brique.
+> **Les refus de corps sont faits** : `RSN_ATOME`, `RSN_ORDRE`, `RSN_NIVEAUX`, `RSN_HASH`,
+> `RSN_PRODUIT` — code **3**, `REFUS RSN : <CODES>` ; le CLI prend `--attendu <sha256>` et
+> `--produit <produit>`. **Il reste les refus de document** (format, version, clés, fuite), qui
+> exigent un **parseur JSON** pur std, puis la porte complète.
 > **Dispositif** : `cargo build --release` (**~54 s**) ; `cargo test --release rsn` (**4/4**) ;
 > `drave --rsn-corps FICHIER [--canonique]` rend le canonique, le hash et le produit ; la comparaison
 > porte sur les documents 1 et 2 de [`format-rsn.json`](format-rsn.json).
@@ -43,6 +44,20 @@ drave --rsn-corps FICHIER [--canonique]   # le canonique, le hash et le produit 
 
 Le `--rsn-corps` lit le format texte simple (`atomes SYM COMPTE`, `ordre SUITE`, `niveaux ROLE`) :
 c'est la porte d'entrée des briques, pas encore le document RSN complet.
+
+## 2 bis. Les refus de corps — 5 nommés, code 3
+
+| refus | condition | vérifié sur |
+|---|---|---|
+| `RSN_ATOME` | un symbole hors des 14 | le test unitaire |
+| `RSN_ORDRE` | un caractère de l'ordre hors des 14 (et `·`) | le test unitaire |
+| `RSN_NIVEAUX` | `len(niveaux) != len(ordre)` | le test unitaire |
+| `RSN_HASH` | le hash recalculé diffère de `--attendu` | le **document 1** (code 3) |
+| `RSN_PRODUIT` | le produit recalculé diffère de `--produit` | le **document 1** (code 3) |
+
+**Les preuves** : `cargo test --release rsn` → **7/7** (dont les 6 tests de refus) ; le CLI sur le
+document 1 : **valide** (code 0, le produit rendu), **hash faux** (code 3, `RSN_HASH`), **produit
+faux** (code 3, `RSN_PRODUIT`). C'est le même contrat que `porte-rsn` côté Python, pour le corps.
 
 ## 3. Ce qui reste
 
@@ -87,5 +102,5 @@ cd .. && ./drave-core/target/release/drave --rsn-corps /tmp/corps.txt --canoniqu
 - **Les trois briques de la parité sont bit-exactes** : SHA-256 (4/4 NIST), JSON canonique, grand
   entier (11 et 32 chiffres).
 - **La contrainte std-seul est tenue** : aucune crate.
-- **La porte Rust n'existe pas encore** : les refus de corps (faisables), les refus de document (le
-  parseur JSON), puis l'intégration.
+- **La porte Rust a ses refus de corps** (5 nommés, code 3) ; il reste les refus de document (le
+  parseur JSON) et l'intégration complète.

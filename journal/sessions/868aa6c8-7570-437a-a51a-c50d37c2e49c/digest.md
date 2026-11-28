@@ -8494,3 +8494,107 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add drave-core/src/rsn.rs drave-core/src/main.rs reports/rapport-parite-rust.md reports/parite-rust.json reports/README.md reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md journal/2026-11-28/README.md && git co … [416 caractères tronqués]`
+
+  ```
+19 files changed, 532 insertions(+), 91 deletions(-)
+ create mode 100644 drave-core/src/rsn.rs
+ create mode 100644 journal/2026-11-28/moteur.md
+--- 3 vertes, 0 rouges ---
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : work/portes-1128-09h00
+09:00
+  ```
+
+### 🤖 Assistant
+
+⏵ La parité Rust a ses trois briques bit-exactes ; il reste la validation, le goal continue
+
+## N6.6d — les trois briques de la parité sont en place
+
+`drave-core` est **std-seul** ; il porte maintenant les trois fondations de la porte RSN, chacune testée contre le codec Python :
+
+| brique | preuve | bit-exact ? |
+|---|---|---|
+| **SHA-256** (FIPS 180-4) | **4/4** vecteurs NIST (dont la frontière de bloc à 1 000 octets) ; le hash du corps RSN = Python = `sha256sum` | ✅ |
+| **JSON canonique** | clés triées, échappement standard ; le canonique du document 1 est **identique** à `json.dumps` | ✅ |
+| **grand entier** (produit de premiers, base 10⁹) | les produits du document 1 (**11** chiffres) et du 2 (**32** chiffres) sont **identiques** à Python | ✅ |
+
+`cargo test --release` : **4/4** sur `rsn`, **4/4** sur `sha256` ; le CLI gagne `--sha256` et `--rsn-corps FICHIER [--canonique]` (qui rend le canonique, le hash et le produit). Build : ~54 s, **aucune crate ajoutée**.
+
+## Ce qui reste pour la parité complète
+
+| brique | difficulté |
+|---|---|
+| les **refus de corps** (symbole, ordre, niveaux, hash, produit) | faible : les briques sont là |
+| les **refus de document** (format, version, clés, fuite) | moyenne : un **parseur JSON** pur std |
+| la **porte** intégrée au CLI du moteur | l'assemblage, comme `porte-rsn` côté Python (4/4) |
+
+## Où en est le goal
+
+| item | état |
+|---|---|
+| (1) composition exécutée (M→F→N, 8/8) | ✅ |
+| (2) filtre de noms | ✅ (négatif) |
+| (2) contrôle du ridge | ✅ (p 0,032) |
+| (2) parité Rust | 🔬 **3 briques bit-exactes** ; la validation reste |
+
+**Vérifications** : revue **✅** (877 fiches / 1309 JSON / 95 portes), état **✅**, portes état/tableaux **3/3**, commit `N6.6d` (trois briques).
+
+**Le goal reste actif** : le prochain round attaque les **refus de corps** (les briques le permettent), puis le **parseur JSON** et la porte. L'heure de la nuit est passée ; le goal, lui, n'a pas de date limite — dites-moi si vous voulez que je m'arrête là ou que je poursuive la parité.
+
+
+## Tour 17
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journal ; (2) fermer les limites nommées : le filtre IDF/noms du lexique français, le contrôle par permutation du ridge, et la parité Rust de la porte RSN. Chaque étape doit être mesurée, écrite, committée ; s'arrêter sur l'objectif atteint ou un blocage nommé."
+Round: 5/200
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 5 : les refus de corps de la porte Rust (5 refus nommés, code 3)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('drave-core/src/rsn.rs'); s=p.read_text()\najout = '''\n// ── la validation du corps : les refus nommés (le pendant de `verifier` côté Python) ─────\n\n/// Valide un corps et, si les a … [3839 caractères tronqués]`
+
+  ```
+patché
+warning: `drave-core` (bin "drave") generated 70 warnings (run `cargo fix --bin "drave" -p drave-core` to apply 30 suggestions)
+    Finished `release` profile [optimized] target(s) in 52.40s
+test rsn::tests::corps_simple ... ok
+test rsn::tests_produit::petits_produits ... ok
+test rsn::tests_produit::symbole_inconnu ... ok
+test rsn::tests::echappement ... ok
+test rsn::tests_refus::atome_ordre_niveaux ... ok
+test rsn::tests_refus::valide ... ok
+test rsn::tests_refus::hash_et_produit ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 153 filtered out; finished in 0.00s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json, subprocess\nd=json.load(open('reports/format-rsn.json'))['documents']['1']\nh, p = d['sha256'], d['identites']['produit']\ndef run(extra):\n    r=subprocess.run(['./drave-core/target/release/drave','--r … [447 caractères tronqués]`
+
+  ```
+valide        : (0, '90281730000', '')
+hash faux     : (3, '', 'REFUS RSN : RSN_HASH')
+produit faux  : (3, '', 'REFUS RSN : RSN_PRODUIT')
+09:02
+  ```
+
+### 🤖 Assistant
+
+⏵ Les refus de corps de la porte Rust sont opérationnels (5 refus, code 3) — fiche et commit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport json, pathlib\n# JSON v3\nd=json.load(open('reports/parite-rust.json'))\nd['version']=3\nd['refus_de_corps']={\"codes\":[\"RSN_ATOME\",\"RSN_ORDRE\",\"RSN_NIVEAUX\",\"RSN_HASH\",\"RSN_PRODUIT\"],\n            … [4948 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 877 fiche(s) · 1309 JSON · 136 doc(s) · 95 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add drave-core/src/rsn.rs drave-core/src/main.rs reports/rapport-parite-rust.md reports/parite-rust.json reports/README.md reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md journal/2026-11-28/README.md && git co … [419 caractères tronqués]`

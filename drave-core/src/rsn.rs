@@ -186,3 +186,84 @@ mod tests_produit {
         assert!(produit(&[("Ω".to_string(), 1)]).is_none());
     }
 }
+
+// ── la validation du corps : les refus nommés (le pendant de `verifier` côté Python) ─────
+
+/// Valide un corps et, si les attendus sont fournis, son hash et son produit.
+/// Rend la liste triée des codes de refus ; vide = valide.
+pub fn valider(
+    atomes: &[(String, u64)],
+    ordre: &str,
+    niveaux: &[String],
+    attendu_hash: Option<&str>,
+    attendu_produit: Option<&str>,
+) -> Vec<String> {
+    let mut e: Vec<String> = Vec::new();
+    for (s, _) in atomes {
+        if premier(s).is_none() {
+            e.push("RSN_ATOME".to_string());
+        }
+    }
+    let symboles: Vec<char> = PREMIERS.iter().map(|(s, _)| s.chars().next().unwrap()).collect();
+    let mauvais = ordre.chars().any(|c| c != '·' && !symboles.contains(&c));
+    if mauvais {
+        e.push("RSN_ORDRE".to_string());
+    }
+    if niveaux.len() != ordre.chars().count() {
+        e.push("RSN_NIVEAUX".to_string());
+    }
+    if e.is_empty() {
+        let c = canonique(atomes, ordre, niveaux);
+        let h = crate::sha256::hex_digest(c.as_bytes());
+        if let Some(a) = attendu_hash {
+            if a != h {
+                e.push("RSN_HASH".to_string());
+            }
+        }
+        if let Some(p) = attendu_produit {
+            match produit(atomes) {
+                Some(v) if v == p => {}
+                _ => e.push("RSN_PRODUIT".to_string()),
+            }
+        }
+    }
+    e.sort();
+    e.dedup();
+    e
+}
+
+#[cfg(test)]
+mod tests_refus {
+    use super::*;
+
+    fn corps() -> (Vec<(String, u64)>, String, Vec<String>) {
+        (vec![("∃".to_string(), 1), ("∆".to_string(), 1)], "·∃·∆".to_string(),
+         vec!["a".to_string(), "b".to_string(), "c".to_string(), "d".to_string()])
+    }
+
+    #[test]
+    fn valide() {
+        let (a, o, n) = corps();
+        assert!(valider(&a, &o, &n, None, None).is_empty());
+    }
+
+    #[test]
+    fn atome_ordre_niveaux() {
+        let (a, o, n) = corps();
+        assert_eq!(valider(&[("Ω".to_string(), 1)], &o, &n, None, None), vec!["RSN_ATOME"]);
+        assert_eq!(valider(&a, "·∃·Z", &n, None, None), vec!["RSN_ORDRE"]);
+        assert_eq!(valider(&a, &o, &n[..3], None, None), vec!["RSN_NIVEAUX"]);
+    }
+
+    #[test]
+    fn hash_et_produit() {
+        let (a, o, n) = corps();
+        let faux = "0".repeat(64);
+        assert_eq!(valider(&a, &o, &n, Some(&faux), None), vec!["RSN_HASH"]);
+        assert_eq!(valider(&a, &o, &n, None, Some("1")), vec!["RSN_PRODUIT"]);
+        let c = canonique(&a, &o, &n);
+        let h = crate::sha256::hex_digest(c.as_bytes());
+        let p = produit(&a).unwrap();
+        assert!(valider(&a, &o, &n, Some(&h), Some(&p)).is_empty());
+    }
+}

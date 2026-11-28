@@ -131,6 +131,16 @@ fn main() {
         };
         let t = std::fs::read_to_string(&f).unwrap_or_else(|e| { eprintln!("lecture {f} : {e}"); std::process::exit(2); });
         let (atomes, ordre, niveaux) = rsn::lire(&t).unwrap_or_else(|e| { eprintln!("corps : {e}"); std::process::exit(2); });
+        let opt = |nom: &str| -> Option<String> {
+            args.iter().position(|a| a == nom).and_then(|i| args.get(i + 1)).cloned()
+        };
+        let attendu = opt("--attendu");
+        let produit_att = opt("--produit");
+        let refus = rsn::valider(&atomes, &ordre, &niveaux, attendu.as_deref(), produit_att.as_deref());
+        if !refus.is_empty() {
+            eprintln!("REFUS RSN : {}", refus.join(","));
+            std::process::exit(3);
+        }
         let c = rsn::canonique(&atomes, &ordre, &niveaux);
         if args.iter().any(|a| a == "--canonique") { println!("{c}"); }
         println!("{}", sha256::hex_digest(c.as_bytes()));
