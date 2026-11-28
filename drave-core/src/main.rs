@@ -123,7 +123,7 @@ fn rapport_hebb_diff(mdl: &model::Model) {
 }
 
 fn main() {
-    let args: Vec<String> = std::env::args().collect();
+    let mut args: Vec<String> = std::env::args().collect();
     if args.get(1).map(|s| s.as_str()) == Some("--rsn-doc") {
         let f = match args.get(2) {
             Some(f) => f.clone(),
@@ -168,6 +168,29 @@ fn main() {
             None => { eprintln!("produit : symbole inconnu"); std::process::exit(2); }
         }
         return;
+    }
+    // LA PORTE DU SENS dans le moteur : si `--rsn` est passé, le document est vérifié AVANT
+    // tout chargement de modèle — un document invalide ne coûte rien, et rien n'est calculé.
+    if let Some(i) = args.iter().position(|a| a == "--rsn") {
+        let f = match args.get(i + 1) {
+            Some(f) => f.clone(),
+            None => { eprintln!("--rsn : document attendu"); std::process::exit(2); }
+        };
+        let t = std::fs::read_to_string(&f).unwrap_or_else(|e| { eprintln!("lecture {f} : {e}"); std::process::exit(3); });
+        match rsn::valider_document(&t) {
+            Ok((atomes, ordre, niveaux)) => {
+                let c = rsn::canonique(&atomes, &ordre, &niveaux);
+                eprintln!("RSN VALIDE : {} {}", sha256::hex_digest(c.as_bytes()),
+                          rsn::produit(&atomes).unwrap_or_default());
+            }
+            Err(refus) => {
+                eprintln!("REFUS RSN : {}", refus.join(","));
+                std::process::exit(3);
+            }
+        }
+        // le drapeau a fait son effet : on le retire pour que le parseur d'options du modèle
+        // ne le signale pas comme inconnu.
+        if i + 1 < args.len() { args.drain(i..=i + 1); }
     }
     if args.get(1).map(|s| s.as_str()) == Some("--sha256") {
         let (data, nom) = if args.get(2).map(|s| s.as_str()) == Some("--texte") {

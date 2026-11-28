@@ -79,7 +79,7 @@ chaînes échappées, nombres, littéraux) est dans `rsn.rs`.
 |---|---|---|
 | les **refus de codec** (11 codes) | ✅ fait : parseur JSON + validation | **12/12** cas identiques |
 | ✅ la **porte `porte-rsn`** couvre le codec Rust | fait | 5 cas, code 3 |
-| l'**intégration au moteur** (l'option `--rsn` sur l'inférence Rust) | faible : le codec est là | le même comportement que `drvm_infere.py` |
+| ✅ l'**option `--rsn` sur le moteur** | fait : la validation précède le chargement | `REFUS RSN`, code 3, avant tout calcul ; `RSN VALIDE` sinon |
 
 **L'ordre** : l'intégration au moteur (l'option `--rsn` sur l'inférence), puis la porte `porte-rsn`
 côté Rust.
@@ -117,4 +117,5 @@ cd .. && ./drave-core/target/release/drave --rsn-corps /tmp/corps.txt --canoniqu
   entier (11 et 32 chiffres).
 - **La contrainte std-seul est tenue** : aucune crate.
 - **Le codec Rust est à parité** : 12/12 cas, les 11 codes, le parseur JSON pur std ; la porte
-  `porte-rsn` couvre les deux codecs (5 cas) ; il reste l'option `--rsn` sur l'inférence Rust.
+  `porte-rsn` couvre les deux moteurs (6 cas), et l'option `--rsn` du moteur Rust valide le document
+  **avant** tout chargement. **La parité est close.**

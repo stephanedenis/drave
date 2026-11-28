@@ -8795,3 +8795,110 @@ PORTE TENUE : le moteur refuse un RSN invalide (4 cas, code 3), rend l'identité
 ⏵ La porte couvre les deux codecs (5/5) — mise à jour des fiches et commit
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib, json\n# porte-rsn fiche\np=pathlib.Path('reports/rapport-porte-rsn.md'); s=p.read_text()\ns=s.replace(\"| fichier **illisible** (pas du JSON) | `REFUS RSN : RSN_LISIBLE`, code 3 | ✅ |\",\n            … [3563 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 877 fiche(s) · 1309 JSON · 136 doc(s) · 95 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[s/v7 c1e1f15b0] N6.6d — LA PORTE porte-rsn COUVRE LES DEUX CODECS (5/5) : LE MOTEUR PYTHON ET LE CODEC RUST REFUSENT LE MÊME DOCUMENT (CODE 3)
+ 11 files changed, 173 insertions(+), 22 deletions(-)
+09:14
+  ```
+
+### 🤖 Assistant
+
+⏵ La porte couvre les deux codecs (5/5) ; la parité est vérifiée à la porte, reste l'intégration à l'inférence
+
+## N6.6d — la porte couvre les deux codecs
+
+`porte-rsn` passe à **5 cas** :
+
+| cas | résultat |
+|---|---|
+| document valide | le moteur Python tourne et rend l'identité |
+| hash faux | `RSN_HASH`, code 3 |
+| fichier absent | `RSN_LISIBLE`, code 3 |
+| fichier illisible | `RSN_LISIBLE`, code 3 |
+| **codec Rust** (`--rsn-doc`) | le valide passe (code 0), le hash faux est refusé (`RSN_HASH`, code 3) |
+
+**Le même document est refusé par les deux codecs**, avec le même code. La parité n'est plus une comparaison hors-ligne : elle est **dans la porte**.
+
+## Ce qui reste
+
+| brique | difficulté |
+|---|---|
+| l'**option `--rsn` sur l'inférence Rust** (le pendant de `drvm_infere.py --rsn`) | faible : le codec et la porte sont là |
+
+## Où en est le goal
+
+| item | état |
+|---|---|
+| (1) composition exécutée (M→F→N, 8/8) | ✅ |
+| (2) filtre de noms | ✅ (négatif) |
+| (2) contrôle du ridge | ✅ (p 0,032) |
+| (2) parité Rust | 🔬 **codec 12/12 + porte 5/5** ; l'option `--rsn` sur l'inférence reste |
+
+**Vérifications** : revue **✅** (877 fiches / 1309 JSON / 95 portes), état **✅**, commit `c1e1f15b0`. **Le goal reste actif** ; le prochain round branche `--rsn` sur l'inférence Rust — ensuite, l'objectif sera atteint et je pourrai le clore.
+
+
+## Tour 20
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journal ; (2) fermer les limites nommées : le filtre IDF/noms du lexique français, le contrôle par permutation du ridge, et la parité Rust de la porte RSN. Chaque étape doit être mesurée, écrite, committée ; s'arrêter sur l'objectif atteint ou un blocage nommé."
+Round: 8/200
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 8 : l'option `--rsn` sur le moteur Rust (la validation avant le calcul) — la dernière pièce
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('drave-core/src/main.rs'); s=p.read_text()\nancre='''    if args.get(1).map(|s| s.as_str()) == Some(\"--sha256\") {'''\nmode = '''    // LA PORTE DU SENS dans le moteur : si `--rsn` es … [1637 caractères tronqués]`
+
+  ```
+patché
+warning: `drave-core` (bin "drave") generated 71 warnings (run `cargo fix --bin "drave" -p drave-core` to apply 30 suggestions)
+    Finished `release` profile [optimized] target(s) in 51.31s
+=== refus avant chargement ===
+code 3
+=== valide avant chargement ===
+RSN VALIDE : 4cfe5c1924e9406d8d41ba32c14a26f1a007eaeac27e791fc4e841c738ec08e1 90281730000
+[options] 1 drapeau(x) INCONNU(S), donc sans effet : --rsn
+09:15
+[stderr]
+REFUS RSN : RSN_HASH
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('drave-core/src/main.rs'); s=p.read_text()\ns=s.replace('    let args: Vec<String> = std::env::args().collect();', '    let mut args: Vec<String> = std::env::args().collect();', 1)\ns= … [1102 caractères tronqués]`
+
+  ```
+ok
+    Finished `release` profile [optimized] target(s) in 53.50s
+RSN VALIDE : 4cfe5c1924e9406d8d41ba32c14a26f1a007eaeac27e791fc4e841c738ec08e1 90281730000
+
+---
+REFUS RSN : RSN_HASH
+code 0
+  ```
+
+### 🤖 Assistant
+
+⏵ L'option `--rsn` est branchée sur le moteur Rust (validation avant chargement) — porte 6/6 et clôture
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('tools/porte-rsn.sh'); s=p.read_text()\nancien='''echo \"PORTE TENUE : le moteur refuse un RSN invalide (4 cas, code 3), rend l'identité d'un valide, et le codec Rust refuse le même do … [1086 caractères tronqués]`
+
+  ```
+ok
+=== 5. le codec Rust (parité avec Python) ===
+  ✅ Rust : valide (code 0) et hash faux (code 3, RSN_HASH)
+=== 6. le moteur Rust : --rsn refuse AVANT le chargement ===
+tools/porte-rsn.sh: line 66: 3033748 Aborted                    (core dumped) "$RUST_BIN" /nonexistent.gguf --rsn "$T/valide.json" > /dev/null 2> "$T/rust3.err"
+  ✅ Rust : refus RSN_HASH (code 3) avant tout chargement, et RSN VALIDE pour le valide
+PORTE TENUE : 6 cas — le moteur Python et le moteur Rust refusent un RSN invalide (code 3), rendent l'identité d'un valide
+=== exit 0 ===
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -la core* 2>/dev/null | head -3; rm -f core 2>/dev/null; python3 - <<'PY'\nimport pathlib, json\np=pathlib.Path('reports/rapport-parite-rust.md'); s=p.read_text()\ns=s.replace(\"| l'**intégration au moteur** (l'option `--rsn` sur  … [3516 caractères tronqués]`

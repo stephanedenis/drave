@@ -7,14 +7,14 @@
 | Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
-| Durée | 25.0 h |
-| Tours | 19 |
-| Messages | 545 |
-| Appels d'outils | 500 |
+| Durée | 25.1 h |
+| Tours | 20 |
+| Messages | 551 |
+| Appels d'outils | 504 |
 | Fichiers touchés | 20 |
-| Commandes | 451 |
+| Commandes | 455 |
 | Sous-agents | 0 |
-| Commits | 36 |
+| Commits | 37 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -65,6 +65,8 @@
 **Tour 18** — <goal_round> Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journal ; (2) fermer les limites nommées : le filtre IDF/noms du lexique françai … [725 caractères tronqués]
 
 **Tour 19** — <goal_round> Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journal ; (2) fermer les limites nommées : le filtre IDF/noms du lexique françai … [725 caractères tronqués]
+
+**Tour 20** — <goal_round> Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un texte — le pipeline N (les degrés V14) → F (le statut Ł3, l'inconnu) → M (le corps, le produit, le hash, la porte RSN), avec les contrôles (mélange, corruption, non-sens) et une fiche + JSON + état + journal ; (2) fermer les limites nommées : le filtre IDF/noms du lexique françai … [725 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -844,7 +846,51 @@ Le parseur JSON **pur std**, les six clés, le format, la version, la fuite d'an
 
 **Synthèse produite :**
 
-⏵ La porte couvre les deux codecs (5/5) — mise à jour des fiches et commit
+⏵ La porte couvre les deux codecs (5/5) ; la parité est vérifiée à la porte, reste l'intégration à l'inférence
+
+\## N6.6d — la porte couvre les deux codecs
+
+`porte-rsn` passe à **5 cas** :
+
+| cas | résultat |
+|---|---|
+| document valide | le moteur Python tourne et rend l'identité |
+| hash faux | `RSN_HASH`, code 3 |
+| fichier absent | `RSN_LISIBLE`, code 3 |
+| fichier illisible | `RSN_LISIBLE`, code 3 |
+| **codec Rust** (`--rsn-doc`) | le valide passe (code 0), le hash faux est refusé (`RSN_HASH`, code 3) |
+
+**Le même document est refusé par les deux codecs**, avec le même code. La parité n'est plus une comparaison hors-ligne : elle est **dans la porte**.
+
+\## Ce qui reste
+
+| brique | difficulté |
+|---|---|
+| l'**option `--rsn` sur l'inférence Rust** (le pendant de `drvm_infere.py --rsn`) | faible : le codec et la porte sont là |
+
+\## Où en est le goal
+
+| item | état |
+|---|---|
+| (1) composition exécutée (M→F→N, 8/8) | ✅ |
+| (2) filtre de noms | ✅ (négatif) |
+| (2) contrôle du ridge | ✅ (p 0,032) |
+| (2) parité Rust | 🔬 **codec 12/12 + porte 5/5** ; l'option `--rsn` sur l'inférence reste |
+
+**Vérifications** : revue **✅** (877 fiches / 1309 JSON / 95 portes), état **✅**, commit `c1e1f15b0`. **Le goal reste actif** ; le prochain round branche `--rsn` sur l'inférence Rust — ensuite, l'objectif sera atteint et je pourrai le clore.
+
+### Tour 20 — <goal_round> Objective: "Poursuivre le programme N6 après la nuit : (1) exécuter la composition des trois mondes sur un  … [1005 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Add --rsn to the Rust engine, build and test
+- bash — Remove the flag after validation and rebuild
+- bash — Add the Rust engine case to the gate and run it
+- bash — Clean core, update fiches, commit the closed parity
+
+**Synthèse produite :**
+
+⏵ L'option `--rsn` est branchée sur le moteur Rust (validation avant chargement) — porte 6/6 et clôture
 
 ## 3. Travail accompli
 
@@ -915,7 +961,7 @@ Le parseur JSON **pur std**, les six clés, le format, la version, la fuite d'an
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 411 autres
+- … et 415 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1029,4 +1075,5 @@ Le parseur JSON **pur std**, les six clés, le format, la version, la fuite d'an
 - N6.6d — LES 5 REFUS DE CORPS DE LA PORTE RUST SONT OPÉRATIONNELS (RSN_ATOME, ORDRE, NIVEAUX, HASH, PRODUIT ; CODE 3) ; 7/7 TESTS ; RESTENT LE PARSEUR JSON ET LE
 - N6.6d — LE CODEC RUST EST À PARITÉ 12/12 AVEC LE CODEC PYTHON : PARSEUR JSON PUR STD, 11 CODES, HASH ET PRODUIT IDENTIQUES ; RESTENT L'INTÉGRATION AU MOTEUR ET 
 - N6.6d — LA PORTE porte-rsn COUVRE LES DEUX CODECS (5/5) : LE MOTEUR PYTHON ET LE CODEC RUST REFUSENT LE MÊME DOCUMENT (CODE 3)" 2>&1 | tail -2; date '+%H:%M'
+- N6.6d — LA PARITÉ RUST EST CLOSE : L'OPTION --rsn DU MOTEUR VALIDE AVANT TOUT CHARGEMENT (CODE 3) ; PORTE 6/6, CODEC 12/12" 2>&1 | tail -2; date '+%H:%M'
 

@@ -56,4 +56,13 @@ else
   echo "  ⚠️ binaire Rust absent : le cas Rust est sauté (construire drave-core)"
 fi
 
-echo "PORTE TENUE : le moteur refuse un RSN invalide (4 cas, code 3), rend l'identité d'un valide, et le codec Rust refuse le même document"
+echo "=== 6. le moteur Rust : --rsn refuse AVANT le chargement ==="
+if [ -x "$RUST_BIN" ]; then
+  "$RUST_BIN" /nonexistent.gguf --rsn "$T/faux.json" > /dev/null 2> "$T/rust2.err"; code=$?
+  [ "$code" -eq 3 ] && grep -q "RSN_HASH" "$T/rust2.err" || { echo "  ❌ le moteur Rust n'a pas refusé avant le chargement (code $code)"; cat "$T/rust2.err"; exit 1; }
+  "$RUST_BIN" /nonexistent.gguf --rsn "$T/valide.json" > /dev/null 2> "$T/rust3.err" || true
+  grep -q "RSN VALIDE" "$T/rust3.err" || { echo "  ❌ le moteur Rust n'a pas validé le document"; exit 1; }
+  echo "  ✅ Rust : refus RSN_HASH (code 3) avant tout chargement, et RSN VALIDE pour le valide"
+fi
+
+echo "PORTE TENUE : 6 cas — le moteur Python et le moteur Rust refusent un RSN invalide (code 3), rendent l'identité d'un valide"

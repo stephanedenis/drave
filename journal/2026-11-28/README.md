@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**11 commits** · **1 session(s)** · **5 thème(s)**
+**12 commits** · **1 session(s)** · **5 thème(s)**
 
 ## Thèmes du jour
 
@@ -14,14 +14,14 @@
 | docs | 2 | [docs.md](docs.md) |
 | memoire | 1 | [memoire.md](memoire.md) |
 | modele | 2 | [modele.md](modele.md) |
-| moteur | 3 | [moteur.md](moteur.md) |
+| moteur | 4 | [moteur.md](moteur.md) |
 | portes | 3 | [portes.md](portes.md) |
 
 ## Sessions DSH
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `868aa6c8-7570-437a-a51a-c50d37c2e49c` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 25.0 h | [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md) |
+| `868aa6c8-7570-437a-a51a-c50d37c2e49c` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 25.1 h | [rapport](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) · [digest](../sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -38,6 +38,7 @@
 | 08:57 | `fa07db67c` | N6.6d — LES TROIS BRIQUES DE LA PARITÉ RUST SONT BIT-EXACTES : SHA-256 (4/4 NIST), JSON CANONIQUE, GRAND ENTIER (11 ET 32 CHIFFRES) ; RESTENT LES REFUS ET LE PARSEUR JSON |
 | 09:02 | `996080232` | N6.6d — LES 5 REFUS DE CORPS DE LA PORTE RUST SONT OPÉRATIONNELS (RSN_ATOME, ORDRE, NIVEAUX, HASH, PRODUIT ; CODE 3) ; 7/7 TESTS ; RESTENT LE PARSEUR JSON ET LES REFUS DE DOCUMENT |
 | 09:08 | `60794f0ba` | N6.6d — LE CODEC RUST EST À PARITÉ 12/12 AVEC LE CODEC PYTHON : PARSEUR JSON PUR STD, 11 CODES, HASH ET PRODUIT IDENTIQUES ; RESTENT L'INTÉGRATION AU MOTEUR ET LA PORTE |
+| 09:11 | `c1e1f15b0` | N6.6d — LA PORTE porte-rsn COUVRE LES DEUX CODECS (5/5) : LE MOTEUR PYTHON ET LE CODEC RUST REFUSENT LE MÊME DOCUMENT (CODE 3) |
 
 ## Le récit de la journée (écrit à la main)
 
@@ -109,4 +110,10 @@ Restent l'intégration de l'option `--rsn` au chemin du moteur et la porte `port
 valide (le moteur tourne), le hash faux (code 3), le fichier absent, le fichier illisible, et le
 **codec Rust** (`--rsn-doc`) qui refuse le même document (code 3, `RSN_HASH`) et accepte le valide.
 La parité des deux codecs est vérifiée à la porte ; reste l'option `--rsn` sur l'inférence Rust.
+
+**N6.6d — la parité est close (9 h 18).** L'option `--rsn` du moteur Rust valide le document **avant**
+tout chargement : `REFUS RSN : RSN_HASH` (code 3) sur un document corrompu, `RSN VALIDE` et l'identité
+sur un valide, le drapeau retiré pour que le parseur d'options ne le signale pas. `porte-rsn` passe à
+**6 cas** (le codec et le moteur Rust). La parité Rust de la porte RSN est **close** : 3 briques
+bit-exactes, 11 codes, 12/12 cas, 6/6 à la porte.
 <!-- /notes -->
