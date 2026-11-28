@@ -8,13 +8,13 @@
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
 | Durée | 29.3 h |
-| Tours | 23 |
-| Messages | 627 |
-| Appels d'outils | 564 |
+| Tours | 24 |
+| Messages | 631 |
+| Appels d'outils | 566 |
 | Fichiers touchés | 20 |
-| Commandes | 512 |
+| Commandes | 514 |
 | Sous-agents | 0 |
-| Commits | 42 |
+| Commits | 43 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -77,6 +77,8 @@
 **Tour 22** — Installe Torch et prends les chatiers les plus prometteurs
 
 **Tour 23** — consolide le lexique et continue en autonomie jusqu'à 16h
+
+**Tour 24** — <goal_round> Objective: "Consolider le lexique V14 français (le gagnant de N6) et continuer en autonomie jusqu'au 28/11 16 h 00 HNE : (1) un artefact versionné (format compact, sha256, métadonnées, chargeur/vérificateur) ; (2) le jeu de données 30 k caché (paires + cibles anglaises) pour la reproduction ; (3) l'évaluation 5 folds du centroïde et du ridge, et le choix de λ ; (4) le contrôle par per … [754 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -1069,7 +1071,39 @@ Torch n'étant pas installé, le MLP est en **numpy** (384→64→14, ReLU, Adam
 
 **Synthèse produite :**
 
-⏵ Le contrôle du ridge sur le 30 k est significatif (0,0149 contre un nul de 0,00136, p=0,032) — ajout à la fiche et commit
+⏵ Le lexique est consolidé : artefact, cache, 5 folds, permutation 30 k et transfert Verne — le goal veille jusqu'à 16 h
+
+\## Le lexique V14 est devenu un instrument
+
+| pièce | résultat |
+|---|---|
+| **l'artefact** | **22 999** mots, **0,86 Mo** (contre 6,0 Mo en JSON), **float16** (contrôle : corr et MRR **identiques** au float32, écart max 1·10⁻⁴), **sha256** `aaa505f7…`, **Ȳ** stocké, **4 refus** (`LEX_FORMAT`, `LEX_VERSION`, `LEX_SHA256`, `LEX_FORME`), autotest **4/4** |
+| **le jeu 30 k caché** | 30 000 paires + cibles + mots, **empreinté** (sha256) — la reproduction ne recalcule plus les cibles |
+| **les 5 folds** | centroïde corr. **0,342** ; **ridge λ=1** : corr. **0,340**, MRR **0,0141** = **84×** le hasard ; λ=1 choisi (λ=10 écrase le retrieval) |
+| **la permutation 30 k** | observé **0,01486**, nul **0,00136 ± 0,00016**, **p = 0,032** — l'observé est **8,7×** le maximum du nul, **87×** le hasard |
+| **le transfert Verne** | sous-titres → Verne : corr. **0,220** contre **0,067** pour la constante, couverture **68 %** ; le Verne en domaine (700 paires) fait **moins bien** (0,157) — **la taille bat le domaine** |
+
+**Une fuite trouvée et corrigée** : le JSON du lexique est le centroïde **plein** (le bloc « top mots » écrase le vocabulaire) ; l'évaluer sur son propre test donne **0,665**, un chiffre faux. L'évaluation honnête est le **5 folds** (le procédé : 0,342) et le **transfert** (l'artefact sur un corpus jamais vu : 0,220).
+
+\## Vérifications
+
+- Revue de documentation **✅** (881 fiches / 1316 JSON / 95 portes), état **✅**, portes état/tableaux **3/3**.
+- Commits : les quatre outils (`preparer_lexique`, `lexique_v14`, `lexique_folds`, `lexique_transfert`, `ridge_permutation_30k`), l'artefact + ses métadonnées, les trois JSON de mesure, la fiche de consolidation et la fiche du contrôle 30 k.
+
+\## Le goal
+
+Les **six items** de la consolidation sont faits. Le goal reste actif, comme demandé, jusqu'à **16 h** : les rounds restants sont des points de contrôle (l'état, les compteurs, les portes), sans nouveau chantier. Si vous voulez utiliser ces 2 h 30 autrement, dites-moi — sinon je veille et je clos à 16 h.
+
+### Tour 24 — <goal_round> Objective: "Consolider le lexique V14 français (le gagnant de N6) et continuer en autonomie jusqu'au 28/11  … [1034 caractères tronqués]
+
+*2 appels d'outils.* Actions notables :
+
+- bash — Write and run the lexicon gate
+- bash — Commit the lexicon gate and run the targeted check
+
+**Synthèse produite :**
+
+⏵ La porte lexique tient (5/5) ; je l'inscris (96 portes) et je lance la **passe complète** avant 16 h
 
 ## 3. Travail accompli
 
@@ -1140,7 +1174,7 @@ Torch n'étant pas installé, le MLP est en **numpy** (384→64→14, ReLU, Adam
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 472 autres
+- … et 474 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1260,4 +1294,5 @@ Torch n'étant pas installé, le MLP est en **numpy** (384→64→14, ReLU, Adam
 - N6.3b4 — LA LECTURE PAR TOKEN N'AJOUTE PAS : SOMME 0,0384 (CORR +0,078), ATTENTION 0,0375 (+0,068), SOUS LE RIDGE (+0,111) ; LE NUL 0,0285 INVALIDE LE MRR" 2>&1
 - N6.3a — LE LEXIQUE CONSOLIDÉ : ARTEFACT 0,86 Mo (FLOAT16, SHA256, Ȳ, 4 REFUS), JEU 30 K CACHÉ, 5 FOLDS (CORR 0,342 ; RIDGE λ=1 MRR 0,0141 = 84× LE HASARD), TRAN
 - N6.3e3 — LE RIDGE EST SIGNIFICATIF SUR LE 30 K : 0,01486 CONTRE UN NUL DE 0,00136 (HASARD 0,00017), p 0,032 ; LA CONSOLIDATION DU LEXIQUE A SON CONTRÔLE COMPLET
+- N6.3a — LA PORTE LEXIQUE : L'INSTRUMENT V14 EST INTÈGRE (ARTEFACT, CACHE, MÉTRIQUES, CORRUPTION REFUSÉE) ; 96 PORTES" 2>&1 | tail -2; DELAI=300 JOURNAUX=work/po
 

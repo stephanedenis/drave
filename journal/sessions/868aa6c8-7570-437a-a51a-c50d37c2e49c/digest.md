@@ -10447,3 +10447,79 @@ ok
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| fichiers \\/ JSON de résultats | \\*\\*880\\*\\* \\/ \\*\\*1315\\*\\* |/| fichiers \\/ JSON de résultats | **881** \\/ **1316** |/' docs/pilotage/en-cours.md && timeout 300 python3 tools/revue_documentation.py 2>&1 | tail … [658 caractères tronqués]`
+
+  ```
+revue de documentation · 881 fiche(s) · 1316 JSON · 136 doc(s) · 95 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+ create mode 100644 reports/ridge-permutation-30k.json
+ create mode 100644 tools/ridge_permutation_30k.py
+--- 3 vertes, 0 rouges ---
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : work/portes-1128-13h29
+13:30
+  ```
+
+### 🤖 Assistant
+
+⏵ Le lexique est consolidé : artefact, cache, 5 folds, permutation 30 k et transfert Verne — le goal veille jusqu'à 16 h
+
+## Le lexique V14 est devenu un instrument
+
+| pièce | résultat |
+|---|---|
+| **l'artefact** | **22 999** mots, **0,86 Mo** (contre 6,0 Mo en JSON), **float16** (contrôle : corr et MRR **identiques** au float32, écart max 1·10⁻⁴), **sha256** `aaa505f7…`, **Ȳ** stocké, **4 refus** (`LEX_FORMAT`, `LEX_VERSION`, `LEX_SHA256`, `LEX_FORME`), autotest **4/4** |
+| **le jeu 30 k caché** | 30 000 paires + cibles + mots, **empreinté** (sha256) — la reproduction ne recalcule plus les cibles |
+| **les 5 folds** | centroïde corr. **0,342** ; **ridge λ=1** : corr. **0,340**, MRR **0,0141** = **84×** le hasard ; λ=1 choisi (λ=10 écrase le retrieval) |
+| **la permutation 30 k** | observé **0,01486**, nul **0,00136 ± 0,00016**, **p = 0,032** — l'observé est **8,7×** le maximum du nul, **87×** le hasard |
+| **le transfert Verne** | sous-titres → Verne : corr. **0,220** contre **0,067** pour la constante, couverture **68 %** ; le Verne en domaine (700 paires) fait **moins bien** (0,157) — **la taille bat le domaine** |
+
+**Une fuite trouvée et corrigée** : le JSON du lexique est le centroïde **plein** (le bloc « top mots » écrase le vocabulaire) ; l'évaluer sur son propre test donne **0,665**, un chiffre faux. L'évaluation honnête est le **5 folds** (le procédé : 0,342) et le **transfert** (l'artefact sur un corpus jamais vu : 0,220).
+
+## Vérifications
+
+- Revue de documentation **✅** (881 fiches / 1316 JSON / 95 portes), état **✅**, portes état/tableaux **3/3**.
+- Commits : les quatre outils (`preparer_lexique`, `lexique_v14`, `lexique_folds`, `lexique_transfert`, `ridge_permutation_30k`), l'artefact + ses métadonnées, les trois JSON de mesure, la fiche de consolidation et la fiche du contrôle 30 k.
+
+## Le goal
+
+Les **six items** de la consolidation sont faits. Le goal reste actif, comme demandé, jusqu'à **16 h** : les rounds restants sont des points de contrôle (l'état, les compteurs, les portes), sans nouveau chantier. Si vous voulez utiliser ces 2 h 30 autrement, dites-moi — sinon je veille et je clos à 16 h.
+
+
+## Tour 24
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Consolider le lexique V14 français (le gagnant de N6) et continuer en autonomie jusqu'au 28/11 16 h 00 HNE : (1) un artefact versionné (format compact, sha256, métadonnées, chargeur/vérificateur) ; (2) le jeu de données 30 k caché (paires + cibles anglaises) pour la reproduction ; (3) l'évaluation 5 folds du centroïde et du ridge, et le choix de λ ; (4) le contrôle par permutation du ridge sur le 30 k ; (5) le transfert hors domaine (Verne) ; (6) la fiche de consolidation + JSON + état + journal. Chaque étape mesurée, écrite, committée ; s'arrêter à 16 h ou sur un blocage nommé."
+Round: 1/200
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 1 : la consolidation devient une **porte** (artefact, cache, métriques, corruption refusée)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > tools/porte-lexique.sh <<'SH'\n#!/bin/bash\n# porte-lexique.sh — le lexique V14 consolidé : l'instrument est INTÈGRE et ne RÉGRESSE pas.\n#\n# POURQUOI CETTE PORTE EXISTE. Le lexique a un artefact, un cache, des mesures — mais  … [3479 caractères tronqués]`
+
+  ```
+=== PORTE LEXIQUE — L'INSTRUMENT V14 EST INTÈGRE ===
+=== 1. l'artefact ===
+  ✅ artefact vérifié (sha256, forme, version, Ȳ)
+=== 2. l'autotest du codec ===
+  ✅ autotest 4/4
+=== 3. le cache 30 k ===
+  30000 paires, 3 fichiers empreintés
+=== 4. les métriques (non-régression) ===
+  centroide_corr 0.3423 · ridge_mrr 0.0141 · permutation_p 0.0323 · transfert_corr 0.2200
+=== 5. la corruption est refusée ===
+  ✅ corruption refusée (LEX_SHA256)
+PORTE TENUE : artefact vérifié, autotest 4/4, cache empreinté, métriques au-dessus des seuils, corruption refusée
+13:31
+  ```
+
+### 🤖 Assistant
+
+⏵ La porte lexique tient (5/5) ; je l'inscris (96 portes) et je lance la **passe complète** avant 16 h
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PY'\nimport pathlib\np=pathlib.Path('docs/pilotage/en-cours.md'); s=p.read_text()\ns=s.replace(\"| portes | **95** (dont `porte-rsn` le 27/11) | `tools/porte-*.sh` |\",\n            \"| portes | **96** (dont `porte-rsn`  … [1939 caractères tronqués]`

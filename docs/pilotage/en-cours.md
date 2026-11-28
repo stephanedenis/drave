@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-28, 8 h 55 HNE (SHA-256 Rust bit-exact ; ridge contrôlé p 0,032 ; composition 8/8 ; nuit close 95 portes, 93/95)**
+**Mis à jour : 2026-11-28, 13 h 35 HNE (lexique consolidé + porte-lexique (96 portes) ; passe complète lancée)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -64,7 +64,7 @@
 
 | invariant | valeur | contrôle |
 |---|---|---|
-| portes | **95** (dont `porte-rsn` le 27/11) | `tools/porte-*.sh` |
+| portes | **96** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
 | fichiers / JSON de résultats | **881** / **1316** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **136** (hors archive et README) | `docs/**/*.md` |

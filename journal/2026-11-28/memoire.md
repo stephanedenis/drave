@@ -4,16 +4,17 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (2)
+## Commits du jour (3)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 06:58 | `e0ff01fde` | ÉTAT — NUIT CLOSE : 95 PORTES, 93/95, LES 2 ROUGES SONT TOLÉRÉES (indice, melange) ; porte-rsn VERTE ; LES RÉSULTATS N6 SONT DANS L'ÉTAT | `en-cours.md`, `README.md`, `README.md` (+3) |
 | 13:14 | `460ac2d32` | N6.3a — LE LEXIQUE CONSOLIDÉ : ARTEFACT 0,86 Mo (FLOAT16, SHA256, Ȳ, 4 REFUS), JEU 30 K CACHÉ, 5 FOLDS (CORR 0,342 ; RIDGE λ=1 MRR 0,0141 = 84× LE HASARD), TRANSFERT VERNE 0,220 CONTRE 0,067 ; FUITE DU JSON CORRIGÉE | `en-cours.md`, `roadmap.md`, `README.md` (+23) |
+| 13:27 | `2680ff9fe` | N6.3e3 — LE RIDGE EST SIGNIFICATIF SUR LE 30 K : 0,01486 CONTRE UN NUL DE 0,00136 (HASARD 0,00017), p 0,032 ; LA CONSOLIDATION DU LEXIQUE A SON CONTRÔLE COMPLET | `en-cours.md`, `README.md`, `attention.md` (+17) |
 
 ## Chiffres du jour
 
-`0,86 Mo` · `0,342` · `0,0141` · `0,220` · `0,067`
+`0,032` · `0,86 Mo` · `0,342` · `0,0141` · `0,220` · `0,067`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
@@ -26,6 +27,7 @@
 - [reports/INDEX.md](../../reports/INDEX.md)
 - [reports/README.md](../../reports/README.md)
 - [reports/rapport-lexique-consolide.md](../../reports/rapport-lexique-consolide.md)
+- [reports/rapport-ridge-permutation-30k.md](../../reports/rapport-ridge-permutation-30k.md)
 
 <!-- notes -->
 
