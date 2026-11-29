@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-29, 14 h 45 HNE (N6.7 le pont dhātu × V14 mesuré ; campagne OCR en cours, 1 100/1 232 ; 96 portes, 94/2 tolérées)**
+**Mis à jour : 2026-11-29, 16 h 50 HNE (la campagne OCR est **FINIE** : 1 232 traités, 285 textes, 947 sans couche ; N6.7 mesuré ; 96 portes, 94/2 tolérées)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -54,10 +54,13 @@ le **mélange des atomes** effondre le taux (**p 0,0001**). Négatifs nommés : 
 (couverture), cosinus groupé **p 0,064**. [Fiche](../../reports/rapport-pont-dhatu-v14.md) · [JSON](../../reports/pont-dhatu-v14.json) ·
 [outil](../../tools/dhatu_v14.py).
 
-**Campagne OCR en cours** — `tools/ocr_scans.py`, PID vivant, **33/1 232** à 12 h 39 (38 min,
-ETA ~23 h 30), index `work/dossier-vivant/ocr-index.jsonl`, RSN `work/dossier-vivant/rsn-ocr/`,
-journal `work/nuit-27-11/ocr-campagne.log` ; l'état : `python3 tools/etat_ocr.py` ; un watchdog la surveille et la relance ; la fenêtre du test concurrent (lignes 19–27) est **ré-OCRée : 7/7 identiques** [preuve](../../reports/ocr-verification-19-27.json). Le dossier
-temporaire est désormais **par processus** (deux runs se volaient les pages — constaté le 29/11).
+**Campagne OCR — FINIE** (29/11 16 h 40). **1 232/1 232**, **285 succès** (23,1 %),
+**947 erreurs** nommées (646 pages au texte < 50 car., 210 sans pages, 91 pages minuscules),
+**285/285 RSN valides**, **0 doublon**, **4 h 37** (script), couverture **0,4584**. Le « 794 vrais
+scans » de la fiche du dossier vivant était un **surcompte par les pages**. [Fiche](../../reports/rapport-ocr-campagne.md) ·
+[JSON](../../reports/ocr-campagne-etat.json) · [outil](../../tools/ocr_scans.py) ·
+[état](../../tools/etat_ocr.py). Suite : re-télécharger les 210 sans pages, décider le seuil des
+textes courts, mesurer la fidélité (R4.4).
 
 ## Les chiffres de l'état
 
@@ -67,7 +70,7 @@ temporaire est désormais **par processus** (deux runs se volaient les pages —
 |---|---|---|
 | portes | **96** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **884** / **1321** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **885** / **1322** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **136** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |

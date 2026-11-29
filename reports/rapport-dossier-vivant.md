@@ -33,6 +33,12 @@
 de 100 pages) et **166 PDF corrompus** (pas d'entrée `Pages`, à re-télécharger) ; 2 échecs et
 2 timeouts `pdftotext` ; 1 zip invalide (EPUB corrompu).
 
+> **Correction (29/11, campagne OCR)** : le compte de **794 « vrais scans »** était un
+> **surcompte par le nombre de pages**. L'OCR des 1 232 montre que **285 seulement rendent un
+> texte** ; **947** n'ont pas de couche lisible : 646 pages au texte < 50 caractères, 210 PDF
+> sans pages, 91 pages minuscules (< 1 pouce). Voir
+> [`rapport-ocr-campagne.md`](rapport-ocr-campagne.md).
+
 ## 2. La leçon d'instrument
 
 **Le français est deux fois mieux couvert que l'anglais** (0,635 contre 0,328) : le lexique

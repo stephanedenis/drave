@@ -1,0 +1,47 @@
+{
+ "heure": "2026-11-29 16:41:02",
+ "attendus": 1232,
+ "faits": 1232,
+ "succes": 285,
+ "erreurs": 947,
+ "restants": 0,
+ "lignes": 1232,
+ "distincts": 1232,
+ "doublons": 0,
+ "par_source": {
+  "Bibliotheque": {
+   "succes": 49,
+   "erreurs": 17
+  },
+  "pdf": {
+   "succes": 42,
+   "erreurs": 838
+  },
+  "Biblio": {
+   "succes": 194,
+   "erreurs": 92
+  }
+ },
+ "langues": {
+  "fra": 186,
+  "eng": 99
+ },
+ "erreurs_par_type": {
+  "OCR vide": 947
+ },
+ "erreurs_classees": {
+  "pages présentes, texte < 50 car.": 646,
+  "sans pages (pdfinfo)": 210,
+  "page minuscule (< 1 pouce)": 91
+ },
+ "couverture_moyenne": 0.4584,
+ "couverture_mediane": 0.4343,
+ "jetons_total": 402952,
+ "pages_total": 6546,
+ "ms_mediane": 458.0,
+ "ms_p90": 61404,
+ "ms_median_recent": 64033.0,
+ "reste_estime_h": null,
+ "processus": null,
+ "tesseract": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/ocr/root/usr/bin/tesseract"
+}

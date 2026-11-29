@@ -8,6 +8,17 @@ la couverture mesurée par langue (0,41 en / 0,77 fr).
 - **Les fiches** : [lot-100.md](../../reports/rapport-lot-100.md) · [lot-100.json](../../reports/lot-100.json).
 - **L'état** : [en-cours](../../docs/pilotage/en-cours.md).
 
+## La campagne OCR
+
+**1 232 « texte vide », 285 textes.** Lancée à 11 h 59, finie à 16 h 40 : **1 232/1 232**
+documents, **285 succès** (23,1 %), **947 erreurs** nommées — **646** pages au texte < 50
+caractères, **210** PDF sans pages, **91** pages minuscules (< 1 pouce). **285/285 RSN valides**,
+**0 doublon**, **4 h 37**, couverture **0,4584**. La leçon : le « texte vide » n'est pas une
+classe — et le « 794 vrais scans » de la fiche du dossier vivant était un **surcompte par le
+nombre de pages**. Les échecs sont structurels (pages de 23 × 29 px, PDF corrompus, pages
+vectorielles), pas un bug du run. [Fiche](../../reports/rapport-ocr-campagne.md) ·
+[JSON](../../reports/ocr-campagne-etat.json).
+
 ## Le pont dhātu × V14
 
 **Deux vocabulaires, une mesure.** Pendant que la campagne OCR tourne, le pont entre les **7 dhātu**
