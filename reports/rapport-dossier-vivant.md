@@ -56,8 +56,10 @@ le sens fonctionne sur les documents signés.
 
 **L'OCR** : `tesseract 5.5.4` installé **sans root** (les RPM extraits dans `work/ocr/root`). Le test sur le
 seul vrai scan de la file, *Mandarin Grammar* (6 pages) : `pdftotext` rend **0** caractère, l'OCR en rend
-**38 029**. Les **78 autres « texte vide » sont des PDF corrompus** (pas d'entrée `Pages` — des
-téléchargements z-lib cassés), pas des scans : ils sont à re-télécharger, pas à océriser.
+**38 029**. Sur les **960 « texte vide »** du 29/11 09 h 45 : **794 sont de vrais scans valides** (le `pdfinfo`
+rend leurs pages, dont **34 de plus de 100 pages**) et **166 sont corrompus** (pas d'entrée `Pages`, des
+téléchargements z-lib cassés, à re-télécharger). L'OCR des **794 scans** demanderait **15–25 h** ; le
+test du Mandarin (6 pages, 38 029 caractères) prouve la faisabilité, il reste à le passer en campagne.
 
 **Le jumelage** : les **7 dhātu** de Panini-FS (`COMM`, `ITER`, `TRANS`, `DECIDE`, `LOCATE`, `GROUP`,
 `SEQ` — `docs/dhatu-framework.md`) sont des **opérateurs** ; les **14 atomes V14** sont des
