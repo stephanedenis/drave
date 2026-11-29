@@ -56,7 +56,7 @@ taux (**p 0,0001**). Négatifs nommés : UDHR anglais **0/40** (couverture), cos
 
 **Campagne OCR en cours** — `tools/ocr_scans.py`, PID vivant, **33/1 232** à 12 h 39 (38 min,
 ETA ~23 h 30), index `work/dossier-vivant/ocr-index.jsonl`, RSN `work/dossier-vivant/rsn-ocr/`,
-journal `work/nuit-27-11/ocr-campagne.log` ; un watchdog la surveille et la relance. Le dossier
+journal `work/nuit-27-11/ocr-campagne.log` ; l'état : `python3 tools/etat_ocr.py` ; un watchdog la surveille et la relance. Le dossier
 temporaire est désormais **par processus** (deux runs se volaient les pages — constaté le 29/11).
 
 ## Les chiffres de l'état
