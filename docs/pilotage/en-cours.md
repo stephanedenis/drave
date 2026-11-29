@@ -56,7 +56,7 @@ le **mélange des atomes** effondre le taux (**p 0,0001**). Négatifs nommés : 
 
 **Campagne OCR en cours** — `tools/ocr_scans.py`, PID vivant, **33/1 232** à 12 h 39 (38 min,
 ETA ~23 h 30), index `work/dossier-vivant/ocr-index.jsonl`, RSN `work/dossier-vivant/rsn-ocr/`,
-journal `work/nuit-27-11/ocr-campagne.log` ; l'état : `python3 tools/etat_ocr.py` ; un watchdog la surveille et la relance. Le dossier
+journal `work/nuit-27-11/ocr-campagne.log` ; l'état : `python3 tools/etat_ocr.py` ; un watchdog la surveille et la relance ; la fenêtre du test concurrent (lignes 19–27) est **ré-OCRée : 7/7 identiques** [preuve](../../reports/ocr-verification-19-27.json). Le dossier
 temporaire est désormais **par processus** (deux runs se volaient les pages — constaté le 29/11).
 
 ## Les chiffres de l'état
@@ -67,7 +67,7 @@ temporaire est désormais **par processus** (deux runs se volaient les pages —
 |---|---|---|
 | portes | **96** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **884** / **1320** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **884** / **1321** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **136** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |

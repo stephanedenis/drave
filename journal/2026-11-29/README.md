@@ -22,8 +22,10 @@ cosinus groupé **p 0,064**. Le pont est
 [outil](../../tools/dhatu_v14.py).
 
 **Un incident d'instrument.** Un OCR de test lancé pendant la campagne a océrisé **les pages de la
-campagne** : le dossier temporaire était partagé. Il est désormais **par processus** — la course
-est fermée, et la campagne en cours n'a pas été polluée (elle était seule).
+campagne** : le dossier temporaire était partagé. Il est désormais **par processus** — la course est fermée.
+Les documents dont le traitement a chevauché la fenêtre (lignes **19–27** de l'index) ont été
+**ré-OCRés et comparés** (`tools/verifier_ocr.py`) : **7/7 identiques**, aucun corrigé — la
+campagne était saine. [Preuve](../../reports/ocr-verification-19-27.json).
 
 ## Sessions DSH
 

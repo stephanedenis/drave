@@ -1,0 +1,89 @@
+{
+ "verifies": [
+  {
+   "id": "f0ad6f4befae6c0c",
+   "verdict": "identique",
+   "langue": "fra",
+   "pages": 40,
+   "hash_campagne": "d401dbdb9b9f0e02642072fb690e5b0959cb4f595be1f050513a4493f4355948",
+   "hash_refait": "d401dbdb9b9f0e02642072fb690e5b0959cb4f595be1f050513a4493f4355948",
+   "couverture_campagne": 0.0862,
+   "couverture_refaite": 0.0862,
+   "ms": 188114,
+   "relpath": "Divers/Biblio/Informatique/IA/Introductory techniques for 3-D computer vision by Trucco, Alessandro Verri (z-lib.org).pdf"
+  },
+  {
+   "id": "950d61e7ea3702cc",
+   "verdict": "identique",
+   "langue": "fra",
+   "pages": 1,
+   "hash_campagne": "dc3318f74069bbc45801d4f60a407e982a7fcddc76c13cb5cae82f3eac0f276a",
+   "hash_refait": "dc3318f74069bbc45801d4f60a407e982a7fcddc76c13cb5cae82f3eac0f276a",
+   "couverture_campagne": 0.5,
+   "couverture_refaite": 0.5,
+   "ms": 2559,
+   "relpath": "Divers/Biblio/My Kindle Content/2014-07-02 SDenis - relevé de notes.pdf"
+  },
+  {
+   "id": "fe809db1a13f3b5d",
+   "verdict": "identique",
+   "langue": "fra",
+   "pages": 1,
+   "hash_campagne": "3907472e8fbf52d92d21bafe8e907c035c644dbd32d0771b847dca8e0a75c185",
+   "hash_refait": "3907472e8fbf52d92d21bafe8e907c035c644dbd32d0771b847dca8e0a75c185",
+   "couverture_campagne": 0.1765,
+   "couverture_refaite": 0.1765,
+   "ms": 921,
+   "relpath": "Divers/Biblio/My Kindle Content/Romeo_Layout_v100.pdf"
+  },
+  {
+   "id": "92be15bba02be07d",
+   "verdict": "identique",
+   "langue": "eng",
+   "pages": 18,
+   "hash_campagne": "49854d480e054d9ee0521279ebf51e54c7c6e0b587cad3b54d86cf2c627ffbab",
+   "hash_refait": "49854d480e054d9ee0521279ebf51e54c7c6e0b587cad3b54d86cf2c627ffbab",
+   "couverture_campagne": 0.3298,
+   "couverture_refaite": 0.3298,
+   "ms": 74108,
+   "relpath": "Divers/Biblio/My Kindle Content/1992 Object-Oriented_and_Conventional_Analysi (1).pdf"
+  },
+  {
+   "id": "b13a832ed6db0bf1",
+   "verdict": "identique",
+   "langue": "eng",
+   "pages": 10,
+   "hash_campagne": "b374c3a4df3927f3f19558fa664ee1cf9c5dbbfd48d2362b9da65187fce0e99c",
+   "hash_refait": "b374c3a4df3927f3f19558fa664ee1cf9c5dbbfd48d2362b9da65187fce0e99c",
+   "couverture_campagne": 0.3058,
+   "couverture_refaite": 0.3058,
+   "ms": 35936,
+   "relpath": "Divers/Biblio/My Kindle Content/1994 Achieving_software_quality_with_testing.pdf"
+  },
+  {
+   "id": "02aa29c0d3a47a26",
+   "verdict": "identique",
+   "langue": "fra",
+   "pages": 40,
+   "hash_campagne": "dac2dcb2b20e323459fb0d18418d8d8fc6e2bb5e7d9363919c3cc1715e2c1894",
+   "hash_refait": "dac2dcb2b20e323459fb0d18418d8d8fc6e2bb5e7d9363919c3cc1715e2c1894",
+   "couverture_campagne": 0.5892,
+   "couverture_refaite": 0.5892,
+   "ms": 84992,
+   "relpath": "Divers/Biblio/My Kindle Content/Electronique.pdf"
+  },
+  {
+   "id": "625f7e202ec59122",
+   "verdict": "identique",
+   "langue": "fra",
+   "pages": 40,
+   "hash_campagne": "49917a4022c48fcd5563b31e8de540f2ebb4cc0461bb1f92284955bd68281fa6",
+   "hash_refait": "49917a4022c48fcd5563b31e8de540f2ebb4cc0461bb1f92284955bd68281fa6",
+   "couverture_campagne": 0.6084,
+   "couverture_refaite": 0.6084,
+   "ms": 79219,
+   "relpath": "Divers/Biblio/My Kindle Content/Conduire un projet informatique - Eyrolles.pdf"
+  }
+ ],
+ "corrections": []
+}
