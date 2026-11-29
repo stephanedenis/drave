@@ -92,8 +92,9 @@ de cache ; la borne haute **169,41 $**. Le **local** (Qwen3-30B-A3B) : **5/5** o
 | **parler au modèle** | `python3 tools/chat.py` (REPL, 0,5 B) | ✅ mais la qualité du 0,5 B est faible (il hallucine) |
 | **mesurer un modèle** | `./drave-core/target/release/drave MODELE.gguf --ppl TEXTE.txt --limit 1024` | ✅ PPL, paires poids × activation, temps |
 | **inspecter un DRVM** | `./drave-core/target/release/drave --drvm-inspect MODELE.drvm` | ✅ en-tête, graphe, tenseurs |
-| **signer / vérifier une RSN** | `python3 tools/rsn_codec.py` (encoder/verifier) ; `drave --rsn DOC.json` | ✅ 12 refus, les deux identités, code 3 |
-| **composer les trois mondes** | `python3 tools/compose_sens.py --articles 3` | ✅ un texte → M → F → N, 8/8 contrôles |
+| **signer / vérifier une RSN** | `python3 tools/drave_quotidien.py sign TEXTE --langue fr\|en` ; `python3 tools/drave_quotidien.py verify DOC.rsn.json` | ✅ 12 refus, les deux codecs d'accord, code 3 |
+| **composer les trois mondes** | `python3 tools/drave_quotidien.py compose TEXTE` | ✅ un texte → M → F → N, 5/5 cohérence |
+| **chercher par le sens** | `python3 tools/drave_quotidien.py search DOSSIER "requête"` | ✅ le cosinus des degrés (article 1 fr : 1,000 contre −0,153) |
 | **le lexique français** | `python3 tools/lexique_v14.py --verifier reports/lexique-v14-30k.meta.json` | ✅ artefact, 5 folds, transfert |
 | **les portes** | `bash tools/toutes-les-portes.sh` | ✅ 96 portes, 94/2 tolérées |
 | **la documentation** | docwatch, `http://127.0.0.1:8771/drave/` | ✅ la page vivante et les fiches |
@@ -130,13 +131,13 @@ entier automatiquement ; penser sans verbaliser ; voir une image de bout en bout
 
 | action | la commande / le livrable | le critère |
 |---|---|---|
-| un **CLI `drave`** qui expose l'existant | `drave sign`, `drave verify`, `drave compose`, `drave chat`, `drave serve`, `drave search` (un wrapper des outils) | les 6 sous-commandes passent |
+| un **CLI `drave`** qui expose l'existant | ✅ **fait le 28/11** : `tools/drave_quotidien.py` (`sign`, `verify`, `compose`, `search`, `chat`, `serve`) | les sous-commandes testées : sign en/fr, verify (deux codecs), compose (5/5), search (1,000) |
 | **`--aide` et `--silence`** dans le moteur | deux drapeaux, la reconstruction, la passe | la commande se découvre sans lire la source |
 | un **modèle 3–7 B** | le télécharger (quantifié), le tester avec `chat.py` | 10 questions, les réponses tiennent |
 | **le premier dossier signé** | 100 documents → la RSN → la vérification | 0 faux refus, 0 altération non détectée |
 
-**La première action** : le wrapper `drave` (les sous-commandes `sign`/`verify`/`compose`/`chat`/`serve`/`search`)
-— il ne demande **aucune** recherche, seulement l'assemblage de ce qui existe.
+**La première action** : ✅ **faite le 28/11** — `tools/drave_quotidien.py` (les six sous-commandes) ; la suite de la phase 0 :
+les **100 documents** signés et le modèle 3–7 B.
 
 ### Phase 1 — la boucle documentaire (les semaines)
 

@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-28, 15 h 45 HNE (lexique consolidé ; passe complète 96 portes, 94/2 tolérées)**
+**Mis à jour : 2026-11-28, 21 h 35 HNE (CLI `drave` phase 0 ; lexique consolidé ; 96 portes, 94/2 tolérées)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -47,16 +47,6 @@
 
 ## Ce qui est en cours
 
-- **Coût, agent local, DeepSeek V4.1** : **149,03 $** DSH contre **0,148 $** professeur (**1 005×**) ; **Qwen3-30B-A3B local** : **5/5** outils, **0,42 s** contre **1,34 s** (**3,2×**), **0 $** ; **règle 11** : GPU0, allowlist ; **Windows** : `local-win` (TUI MIT, `pwsh`), LAN clé ; **DeepSeek** : tout sur `deepseek-flash` (V4.1), le Pro retiré des configs, **20 tests** ; [coût](../../reports/rapport-cout-deux-usages.md), [local](../../reports/rapport-agent-local-qwen3.md), [windows](../../reports/rapport-agent-local-windows.md), [v4.1](../../reports/rapport-deepseek-v41.md).
-- **L** : contrat ; frontière 1,0 / langue 0,137/0,9687 ; fusion **0,9309/0,8226/0,8784/0,9954**.
-- **R0.7 / W2–W3 — le tagger** : 402 **0,9198 → 0,9643**, H50 **0,6842 → 0,8607** ; défaut hors ligne **0 socket** ; **lot 612** : POS **0,9572** contre **0,8625** (**+9,47**), **0 refus**, **0,01869 $** — [W2](../../reports/rapport-tagger-h50.md), [lot](../../reports/rapport-tagger-612.md).
-- **Panini** : UDHR **418/438** ; J3.2 **5/21** langues ; B2 **négatif** ; B1 **60 paires**, **42/44** ; **écart avec le natif (27/11)** : V14 **aveugle à l'ordre** (**0,000**), `z` **0,94–1,05** et ne sépare pas le non-sens (**0,86–0,95**), DTP **codec de positions** (WER mélangé **identique**, **5/5**) — [écart](../../reports/rapport-ecart-natif-nipada.md), [JSON](../../reports/ecart-natif-nipada.json) ; [atomes](../../reports/rapport-atomes-niveaux.md), [B1](../../reports/rapport-protocole-date.md), [CIC](../../reports/rapport-cic-v2.md).
-- **N4 — grammaticalité et données** : GV **6,90 → 1,45** ; **135,5 Go** ; corpus v2 **6,90 Go** ; [grammaticalité](../../reports/rapport-grammaticalite-100m.md), [données](../../reports/rapport-donnees-inventaire.md).
-- **A2.6** (24/11) : bande **7,0 Go/s** ; **branchée** sous opt-in (**1,10 Go/jeton · 157 ms → VRAM**), **15/15** tests ; clusters **comptés**, **décision branchée** ; **clos** ; [fiche](../../reports/rapport-a2.6-branchement.md).
-- **A6.2 / A5** (24/11) : **17,3 Go lus** = le **chargement** (1,96 Go/couche) ; **consolidation** **÷886**/**÷355**, exacte ; **impulsions** 8 bits **26,86**, 1/cycle **2 412**, désync **13 M** ; **préentraînés** : SpikeGPT **201**, Nord **1,088B 458**, **618M 266**, **140M 415**, 7B **sans poids** ; **lot tête** **2-3×**, **14×** le CPU ([gpu-lot](../../reports/rapport-gpu-lot.md), [A6.2](../../reports/rapport-a6.2-residence.md), [A5](../../reports/rapport-localite-poids-27b.md), [consolidation](../../reports/rapport-consolidation-efferente.md), [impulsions](../../reports/rapport-impulsions-activation.md), [SpikeGPT](../../reports/rapport-spikegpt-216m.md), [gros](../../reports/rapport-gros-modeles-spikes.md)) ; **`dp4a` vivant** (`.s32.s32`, ×1,2–1,3, exact ; ×0,8 la petite) après un faux négatif de mesure ([fiche](../../reports/rapport-dp4a-sm75.md)).
-- **Boucles** : 27 h en deux pas ; `tools/garde_boucle.py` ([fiche](../../reports/rapport-boucle-raisonnement.md)).
-- **N6 — les trois mondes (27/11)** : sac **8/8**, ordre **8/8** ; format **12/12** refus ; τ **0,01** ; cible fr. **22 999** mots, couverture **90,4 %** (p **0,010**), ridge **0,0288** (**p 0,032**) ; chef **négatif** (`mots` **0,0183**, lexique **0,0262**) ; **banc** + **composition** **8/8** ; **porte RSN** 4/4 ; **parité Rust** : codec **12/12** + porte **6/6** + `--rsn` moteur ; **filtre noms négatif** — [banc](../../reports/rapport-banc-trois-mondes.md), [composition](../../reports/rapport-composition-sens.md), [théorie](../theorie/trois-mondes.md).
-- **A5/A6** : ternaire **plancher** ; hubs, **aucun groupe partagé**. **Listes** : **`liste-h`** (×4,81) ; préfixe **−42/−39/−36 %** ; **bascule ~5,5e-4** (à 1e-3 **−1,25/−1,91**) ; longueur **+0,32/+0,21/+0,12** (2,8/11/34 M) ; GPU ×1,3, bus ÷2,7 — [natif](../../reports/rapport-natif-listes-12m.md), [moteur](../../reports/rapport-drvm-listes.md).
 
 ## Les chiffres de l'état
 
