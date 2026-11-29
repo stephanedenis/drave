@@ -113,6 +113,14 @@ def etat():
     restants = [x for x in attendus if x.get("id") not in faits]
 
     chemins = {x.get("id"): x.get("path") for x in attendus}
+    sources = {}
+    for x in lignes:
+        d = sources.setdefault(x.get("source") or "?", {"succes": 0, "erreurs": 0})
+        d["succes"] += 1
+    for x in erreurs:
+        d = sources.setdefault(x.get("source") or "?", {"succes": 0, "erreurs": 0})
+        d["erreurs"] += 1
+    nb_lignes = len(lignes) + len(erreurs)
     par_langue = Counter(x.get("langue") or "?" for x in lignes)
     par_erreur = Counter(x.get("erreur") or "?" for x in erreurs)
     couvs = [float(x["couverture"]) for x in lignes if x.get("couverture") is not None]
@@ -132,6 +140,10 @@ def etat():
         "succes": len(lignes),
         "erreurs": len(erreurs),
         "restants": len(restants),
+        "lignes": nb_lignes,
+        "distincts": len(faits),
+        "doublons": nb_lignes - len(faits),
+        "par_source": sources,
         "langues": dict(par_langue.most_common()),
         "erreurs_par_type": dict(par_erreur.most_common()),
         "erreurs_classees": classer_erreurs(erreurs, chemins),
@@ -156,6 +168,8 @@ def principal() -> int:
         return 0
     print(f"{e['faits']}/{e['attendus']} faits · {e['succes']} succès · {e['erreurs']} erreurs · "
           f"{e['restants']} restants")
+    print(f"lignes {e['lignes']} · distincts {e['distincts']} · doublons {e['doublons']}")
+    print(f"par source : {e['par_source']}")
     print(f"langues : {e['langues']}")
     print(f"erreurs : {e['erreurs_par_type']}")
     print(f"classées : {e['erreurs_classees']}")
