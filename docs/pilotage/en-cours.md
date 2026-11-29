@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-29, 12 h 45 HNE (N6.7 le pont dhātu × V14 mesuré ; campagne OCR en cours, 33/1 232)**
+**Mis à jour : 2026-11-29, 14 h 45 HNE (N6.7 le pont dhātu × V14 mesuré ; campagne OCR en cours, 1 100/1 232 ; 96 portes, 94/2 tolérées)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -71,7 +71,7 @@ temporaire est désormais **par processus** (deux runs se volaient les pages —
 | documents de `docs/` | **136** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
-| dernière passe | **28/11 13 h 34** : passe **complète** des **96** portes — **94/96**, 2 rouges **tolérées** (`indice`, `melange`) ; **`porte-lexique` verte** (artefact, cache, métriques, corruption refusée) ; `vision` verte (564 s) | `work/portes-1128-13h34/registre.txt` (local, non versionné) — lire `awk '$1 ~ /^porte-/ && $2'` |
+| dernière passe | **29/11 12 h 42** : passe **complète** des **96** portes — **94/96**, 2 rouges **tolérées** (`indice` 892 s, `melange`) ; les 94 autres vertes | `work/portes-1129-12h42/registre.txt` (local, non versionné) — lire `awk '$1 ~ /^porte-/ && $2'` |
 
 ## Les chantiers et leurs bloquants
 
