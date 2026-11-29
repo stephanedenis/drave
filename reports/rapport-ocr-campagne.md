@@ -100,8 +100,9 @@ Les échecs n'ont coûté que **0,22 h** ; les **4,41 h** restantes sont les 285
    transcription de référence pour ces pages. La couverture (0,4584) mesure la **rencontre avec
    le lexique du décomposeur**, pas la fidélité au texte imprimé. Un WER sur 10 pages choisies
    reste à faire (R4.4).
-2. **Le plafond de 40 pages** tronque les livres longs : 34 documents de plus de 100 pages sont
-   des **échantillons**, pas des lectures complètes. La couverture d'un livre n'est donc pas sa
+2. **Le plafond de 40 pages** tronque les livres longs : les documents de plus de 40 pages (dont
+   **34 de plus de 100 pages** dans l'échantillon de 960 de la fiche du dossier vivant) sont des
+   **échantillons**, pas des lectures complètes. La couverture d'un livre n'est donc pas sa
    couverture.
 3. **Le seuil de 50 caractères** écarte ~10 % de textes très courts (13 caractères mesurés) ;
    un seuil plus bas ajouterait une soixantaine de RSN de couverture quasi nulle — un choix, pas

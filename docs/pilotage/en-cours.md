@@ -56,7 +56,7 @@ le **mélange des atomes** effondre le taux (**p 0,0001**). Négatifs nommés : 
 
 **Campagne OCR — FINIE** (29/11 16 h 40). **1 232/1 232**, **285 succès** (23,1 %),
 **947 erreurs** nommées (646 pages au texte < 50 car., 210 sans pages, 91 pages minuscules),
-**285/285 RSN valides**, **0 doublon**, **4 h 37** (script), couverture **0,4584**. Le « 794 vrais
+**285/285 RSN valides**, **0 doublon**, **4 h 37** (script), couverture **0,4584** ; les 947 échecs n'ont coûté que **0,22 h**. Le « 794 vrais
 scans » de la fiche du dossier vivant était un **surcompte par les pages**. [Fiche](../../reports/rapport-ocr-campagne.md) ·
 [JSON](../../reports/ocr-campagne-etat.json) · [outil](../../tools/ocr_scans.py) ·
 [état](../../tools/etat_ocr.py). Suite : re-télécharger les 210 sans pages, décider le seuil des
