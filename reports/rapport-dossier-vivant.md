@@ -1,7 +1,7 @@
 # Le dossier vivant — les trois bibliothèques (en cours)
 
-> **Statut** : 🔬 **lancé le 2026-11-29 à 08 h 58** ; le traitement des **17 537** documents
-> (14 320 PDF, 2 681 EPUB, 456 MD/TXT) est **en cours** ; l'index (la reprise) et l'ETA par document
+> **Statut** : 🔬 **lancé le 2026-11-29 à 08 h 58** ; au **29/11 09 h 10**, **262** documents traités
+> sur **17 535** (le run continue, ~0,55 doc/s, ETA 8–9 h) ; l'index (la reprise) et l'ETA par document
 > sont dans `work/dossier-vivant/`.
 > **Verdict partiel** : les **2** premiers livres signés (l'anglais, la couverture **0,35/0,36**), les
 > **3** erreurs nommées (2 **scans** sans texte, 1 livre dont l'extraction dépasse **300 s**), les
