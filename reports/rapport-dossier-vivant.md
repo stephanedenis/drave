@@ -44,6 +44,14 @@
 | erreurs nommées | **3** (2 scans, 1 timeout) |
 | ETA au 1er document | 18 h 47 (biaisé) |
 
+## 2 bis. La recherche et la vérification (à 95 documents)
+
+**Vérifiés** (2 documents au hasard) : `VALIDE (codec Python)` + `VALIDE (codec Rust)` — les deux
+codecs d'accord. **La recherche** du dossier vivant, sur la requête « la théorie des fractales et le
+chaos » : les trois premiers voisins à **0,658 / 0,646 / 0,636** de cosinus des degrés — et le
+premier est précisément le livre *Fractals and Chaos* (signé 40 documents plus tôt). La recherche par
+le sens fonctionne sur les documents signés.
+
 ## 3. La lecture
 
 **Le dossier vivant est une chaîne, pas un lot** : les liens rendent les fichiers visibles sans les
