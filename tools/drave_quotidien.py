@@ -39,17 +39,19 @@ def lire(fichier: str) -> str:
     return pathlib.Path(fichier).read_text(encoding="utf-8")
 
 
-def signer_en(texte: str) -> dict:
+def signer_en(texte: str, decomp=None) -> dict:
     from tools.rsn_atomes import charger_decomposeur, corps
-    decomp, _ = charger_decomposeur()
+    if decomp is None:
+        decomp, _ = charger_decomposeur()
     return corps(decomp, texte)
 
 
-def signer_fr(texte: str) -> dict:
+def signer_fr(texte: str, lex=None, ybar=None) -> dict:
     """Le corps français par le lexique consolidé : les atomes, les degrés ; les rôles manquent."""
     from tools.lexique_v14 import ATOMES as SYM, charger
     from tools.v14_francais import mots_fr
-    lex, ybar = charger(RACINE / "reports/lexique-v14-30k.meta.json", avec_ybar=True)
+    if lex is None:
+        lex, ybar = charger(RACINE / "reports/lexique-v14-30k.meta.json", avec_ybar=True)
     mots = [m for m in mots_fr(texte) if m]
     comptes = {s: 0 for s in SYM}
     degres = {s: 0.0 for s in SYM}

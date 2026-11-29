@@ -134,7 +134,7 @@ entier automatiquement ; penser sans verbaliser ; voir une image de bout en bout
 | un **CLI `drave`** qui expose l'existant | ✅ **fait le 28/11** : `tools/drave_quotidien.py` (`sign`, `verify`, `compose`, `search`, `chat`, `serve`) | les sous-commandes testées : sign en/fr, verify (deux codecs), compose (5/5), search (1,000) |
 | **`--aide` et `--silence`** dans le moteur | deux drapeaux, la reconstruction, la passe | la commande se découvre sans lire la source |
 | un **modèle 3–7 B** | le télécharger (quantifié), le tester avec `chat.py` | 10 questions, les réponses tiennent |
-| **le premier dossier signé** | 100 documents → la RSN → la vérification | 0 faux refus, 0 altération non détectée |
+| **le premier lot signé** | ✅ **fait le 29/11** : **100** documents (DUDH + Verne) → la RSN → les deux codecs | 100/100 vérifiés, 5/5 corrompus refusés ; couverture 0,41 en / 0,77 fr |
 
 **La première action** : ✅ **faite le 28/11** — `tools/drave_quotidien.py` (les six sous-commandes) ; la suite de la phase 0 :
 les **100 documents** signés et le modèle 3–7 B.
