@@ -80,6 +80,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limite", type=int, default=0)
     ap.add_argument("--pages-max", type=int, default=40)
+    ap.add_argument("--retenter", action="store_true",
+                    help="ré-essaie les documents déjà en erreur (par défaut, la reprise les saute)")
     a = ap.parse_args()
     RSN.mkdir(parents=True, exist_ok=True)
     from tools.v14_francais import STOP
@@ -89,13 +91,17 @@ def main():
     from tools.rsn_atomes import charger_decomposeur
     lex, ybar = charger(RACINE / "reports/lexique-v14-30k.meta.json", avec_ybar=True)
     decomp, _ = charger_decomposeur()
+    # La reprise saute TOUT document déjà vu, erreur comprise : sinon un relancement
+    # re-tenterait des centaines d'échecs structurels (pages minuscules, vectorielles) et
+    # dupliquerait leurs lignes. --retenter rend l'ancien comportement.
     traites = set()
     if OCR_INDEX.exists():
         for l in open(OCR_INDEX, encoding="utf-8"):
             try:
                 x = json.loads(l)
-                if not x.get("erreur"):
-                    traites.add(x["id"])
+                if a.retenter and x.get("erreur"):
+                    continue
+                traites.add(x["id"])
             except Exception:
                 pass
     a_faire = [s for s in scans() if s.get("id") not in traites]

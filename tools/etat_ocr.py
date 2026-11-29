@@ -60,6 +60,42 @@ def lire():
     return lignes, erreurs
 
 
+def pages_pdf(chemin):
+    """(pages, côté max en points) — pdfinfo ; (0, 0) si illisible."""
+    try:
+        r = subprocess.run(["pdfinfo", str(chemin)], capture_output=True, text=True, timeout=20)
+        n, taille = 0, 0.0
+        for l in r.stdout.splitlines():
+            if l.startswith("Pages:"):
+                n = int(l.split()[1])
+            elif l.startswith("Page size:"):
+                # « Page size: 10.96 x 13.95 pts »
+                try:
+                    a, b = l.split(":", 1)[1].split("pts")[0].split("x")
+                    taille = max(float(a), float(b))
+                except Exception:
+                    pass
+        return n, taille
+    except Exception:
+        return 0, 0.0
+
+
+def classer_erreurs(erreurs, chemins):
+    """Sépare les PDF sans pages (corrompus, à re-télécharger) des pages sans texte."""
+    classes = {}
+    for e in erreurs:
+        p = chemins.get(e.get("id"))
+        n, taille = pages_pdf(p) if p else (0, 0.0)
+        if n <= 0:
+            k = "sans pages (pdfinfo)"
+        elif 0 < taille < 72:
+            k = "page minuscule (< 1 pouce)"
+        else:
+            k = "pages présentes, texte < 50 car."
+        classes[k] = classes.get(k, 0) + 1
+    return dict(sorted(classes.items(), key=lambda kv: -kv[1]))
+
+
 def mediane(xs):
     xs = sorted(xs)
     if not xs:
@@ -76,6 +112,7 @@ def etat():
     faits = ids_ok | ids_err
     restants = [x for x in attendus if x.get("id") not in faits]
 
+    chemins = {x.get("id"): x.get("path") for x in attendus}
     par_langue = Counter(x.get("langue") or "?" for x in lignes)
     par_erreur = Counter(x.get("erreur") or "?" for x in erreurs)
     couvs = [float(x["couverture"]) for x in lignes if x.get("couverture") is not None]
@@ -97,6 +134,7 @@ def etat():
         "restants": len(restants),
         "langues": dict(par_langue.most_common()),
         "erreurs_par_type": dict(par_erreur.most_common()),
+        "erreurs_classees": classer_erreurs(erreurs, chemins),
         "couverture_moyenne": round(sum(couvs) / len(couvs), 4) if couvs else None,
         "couverture_mediane": round(mediane(couvs), 4) if couvs else None,
         "jetons_total": sum(jetons),
@@ -120,6 +158,7 @@ def principal() -> int:
           f"{e['restants']} restants")
     print(f"langues : {e['langues']}")
     print(f"erreurs : {e['erreurs_par_type']}")
+    print(f"classées : {e['erreurs_classees']}")
     print(f"couverture : moy {e['couverture_moyenne']} · médiane {e['couverture_mediane']} · "
           f"{e['pages_total']} pages · {e['jetons_total']} jetons")
     print(f"temps : médiane {e['ms_mediane']} ms · p90 {e['ms_p90']} ms · "
