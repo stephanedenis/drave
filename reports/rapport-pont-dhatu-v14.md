@@ -13,7 +13,8 @@
 > la mesure ; les listes de dhātu (7 × ~50 mots EN, ~40 FR) ; le décomposeur
 > `MultiLevelDecomposer` (7 542 mots EN) ; 10 000 permutations de la table et 10 000 mélanges
 > d'atomes, graine **20261129** ; textes de 40 000 caractères au plus.
-> **JSON** : [`pont-dhatu-v14.json`](pont-dhatu-v14.json).
+> **JSON** : [`pont-dhatu-v14.json`](pont-dhatu-v14.json) · **Table** :
+> [`pont-dhatu-v14-table.json`](pont-dhatu-v14-table.json).
 
 ## 1. La table, déclarée avant la mesure
 
@@ -70,8 +71,11 @@ leur **appariement au mot**.
 - **Le cosinus groupé n'est pas significatif** (0,854 contre un nul de 0,687, p 0,064) : le
   vecteur à 7 dimensions est **significatif** sur le Mandarin (p 0,0044) mais pas prouvé sur
   l'ensemble. La preuve est **au niveau du mot**, pas du document.
-- **Le français n'est pas testé** : le décomposeur est anglais ; un texte français donnerait des
-  atomes de repli, qui sont écartés — la mesure ne dirait rien. C'est une limite déclarée.
+- **Le français n'est pas testé — et c'est mesuré** : le décomposeur est anglais ; un texte
+  français donne des atomes de repli, qui sont écartés. Le contrôle sur
+  [`rapport-dossier-vivant.md`](rapport-dossier-vivant.md) donne **1 observable** en 4 625
+  caractères (taux 0,000 ; cosinus 0,178, p 0,124). La mesure ne dit rien du français, et le
+  script le sait.
 
 ## 4. Ce qui pourrait le rendre faux
 
@@ -87,6 +91,10 @@ leur **appariement au mot**.
    grand et un décomposeur plus couvrant changeraient les chiffres — pas nécessairement le signe.
 4. **Le taux de succès n'est pas la sémantique** : un mot peut déclencher deux dhātu (les listes
    se recouvrent) ; le taux mesure un accord, pas une identité.
+
+La table est un **artefact** ([`pont-dhatu-v14-table.json`](pont-dhatu-v14-table.json)) :
+`--table` la remplace sans toucher au code, ce qui permet à un tiers de **pré-enregistrer** la
+sienne et de rejouer la mesure.
 
 **Falsification** : le pont serait réfuté si le taux observé n'était pas au-dessus du nul des
 tables permutées (il l'est, p 0,0076 réunis), ou si le mélange des atomes donnait le même taux
@@ -105,5 +113,5 @@ compte pas deux fois la même information — et le pont se lit **sans charger l
 signés.
 
 **Ligne de roadmap** : **N6.7** (le pont des vocabulaires, dans N6 — les trois mondes).
-**Suite** : `dhatu_v14.py --campagne` sur les textes OCR de la campagne (ils arrivent), et la
-table **pré-enregistrée** dans un fichier pour une réplication indépendante.
+**Suite** : `dhatu_v14.py --campagne` sur les textes OCR de la campagne (ils arrivent), et une
+table **pré-enregistrée par un tiers** (l'artefact et l'option `--table` sont prêts).

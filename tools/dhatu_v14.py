@@ -317,6 +317,9 @@ def principal() -> int:
                    help="les textes déclarés de la campagne")
     a.add_argument("--n-perm", type=int, default=10000)
     a.add_argument("--graine", type=int, default=20261129)
+    a.add_argument("--table", default=None,
+                   help="un JSON atome → dhātu (14 clés, 7 valeurs) qui remplace la table "
+                        "déclarée — pour une réplication indépendante")
     a.add_argument("--pool", action="store_true",
                    help="réunir les observables de tous les textes en une seule mesure")
     a.add_argument("--autotest", action="store_true")
@@ -325,6 +328,17 @@ def principal() -> int:
 
     if args.autotest:
         return autotest()
+
+    table = MAPPING
+    if args.table:
+        table = json.loads(pathlib.Path(args.table).read_text(encoding="utf-8"))
+        if set(table) != set(MAPPING):
+            print(f"table invalide : il faut les 14 atomes, reçu {len(table)} clés", file=sys.stderr)
+            return 2
+        if sorted(set(table.values())) != sorted(DHATUS):
+            print(f"table invalide : les valeurs doivent couvrir les 7 dhātu", file=sys.stderr)
+            return 2
+        globals()["MAPPING"] = table
 
     textes = []
     if args.campagne:
@@ -364,7 +378,7 @@ def principal() -> int:
                   f"taux {r['taux']:.3f} (p table {r['p_table']:.4f}, p mélange {r['p_melange']:.4f}) · "
                   f"cosinus {r['cosinus']:.3f} (p {r['p_cosinus']:.4f})")
         if args.json:
-            print(json.dumps({"graphe": str(graphe), "table": MAPPING,
+            print(json.dumps({"graphe": str(graphe), "table": table,
                               "resultats": resultats}, ensure_ascii=False, indent=1))
         return 0
     for nom, chemin in textes:
@@ -383,7 +397,7 @@ def principal() -> int:
                   f"taux {r['taux']:.3f} (p table {r['p_table']:.4f}, p mélange {r['p_melange']:.4f}) · "
                   f"cosinus {r['cosinus']:.3f} (p {r['p_cosinus']:.4f})")
     if args.json:
-        print(json.dumps({"graphe": str(graphe), "table": MAPPING,
+        print(json.dumps({"graphe": str(graphe), "table": table,
                           "resultats": resultats}, ensure_ascii=False, indent=1))
     return 0
 

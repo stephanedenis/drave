@@ -67,7 +67,7 @@ temporaire est désormais **par processus** (deux runs se volaient les pages —
 |---|---|---|
 | portes | **96** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **884** / **1319** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **884** / **1320** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **136** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
@@ -91,8 +91,8 @@ externes** et la **prochaine action**.
 ## Ce qui reste
 
 **N6.7** : la table du pont est déclarée **avant** la mesure mais écrite par son auteur — la
-répliquer avec une table **pré-enregistrée** dans un fichier, et la passer aux textes OCR de la
-campagne. **N6.6d** : la **parité Rust** de la porte RSN est un chantier à part — `drave-core` est **std-seul** (aucune dépendance, par choix) ; il faut y porter un **SHA-256** et un **grand entier** purs, plus le JSON canonique : multi-heures, à planifier.
+répliquer avec une table **pré-enregistrée** dans un fichier (`--table` est prêt), et la passer
+aux textes OCR de la campagne. **N6.6d** : la **parité Rust** de la porte RSN est un chantier à part — `drave-core` est **std-seul** (aucune dépendance, par choix) ; il faut y porter un **SHA-256** et un **grand entier** purs, plus le JSON canonique : multi-heures, à planifier.
 **Nuit 27-28/11** : **close** — 95 portes lues (93/95, 2 **tolérées**), résultats N6 committés, compteurs à jour ; la session s'arrête.
 
 **Listes** : clos — la qualité suit le **pas d'apprentissage** (~5,5e-4 ; au-dessus, le dense diverge) ; le format vit par le **bus**.
