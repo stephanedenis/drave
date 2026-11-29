@@ -332,6 +332,7 @@ def principal() -> int:
             ("mandarin", RACINE / "work/ocr/texte/mandarin-grammar.txt"),
             ("udhr_en", RACINE / "data/udhr/udhr_train.txt"),
             ("corpus_en", RACINE / "data/corpus_en.txt"),
+            ("wikitext2", RACINE / "data/wikitext2_test.txt"),
         ]
     for t in args.texte or []:
         textes.append((pathlib.Path(t).stem, pathlib.Path(t)))

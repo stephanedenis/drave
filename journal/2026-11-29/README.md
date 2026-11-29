@@ -12,10 +12,11 @@ la couverture mesurée par langue (0,41 en / 0,77 fr).
 
 **Deux vocabulaires, une mesure.** Pendant que la campagne OCR tourne, le pont entre les **7 dhātu**
 de Panini-FS et les **14 atomes** de Panini est mesuré : la table a priori 14 → 7 tient **mot par
-mot** (Mandarin **0,447**, p **0,0003** ; *corpus_en* **0,313**, p **0,0127** ; réunis **424**
-observables, **0,358** contre un nul de **0,147**, **p 0,0076**), et le **mélange des atomes**
-effondre le taux (**p 0,0001**) — c'est la liaison mot ↔ atome, pas la fréquence. Les négatifs sont
-nommés : l'UDHR anglais **0/40** (couverture), le cosinus groupé **p 0,090**. Le pont est
+mot** (Mandarin **0,447**, p **0,0003** ; *corpus_en* **0,313**, p **0,0127** ; *wikitext2*
+**0,522**, p **0,0003** ; réunis **583** observables, **0,403** contre un nul de **0,143**,
+**p 0,0008**), et le **mélange des atomes** effondre le taux (**p 0,0001**) — c'est la liaison
+mot ↔ atome, pas la fréquence. Les négatifs sont nommés : l'UDHR anglais **0/40** (couverture), le
+cosinus groupé **p 0,064**. Le pont est
 **lexical** : il dit que les deux projections sont compatibles, pas que l'une dérive de l'autre.
 [Fiche](../../reports/rapport-pont-dhatu-v14.md) · [JSON](../../reports/pont-dhatu-v14.json) ·
 [outil](../../tools/dhatu_v14.py).

@@ -1,13 +1,14 @@
 # Le pont dhātu × V14 — la table 14 → 7, mot par mot (N6.7)
 
 > **Statut** : ✅ **mesuré le 2026-11-29** : la table a priori des **14 atomes V14** vers les
-> **7 dhātu** de Panini-FS tient **mot par mot** sur **2 textes anglais sur 3** — Mandarin
-> **0,447** (nul 0,143, **p 0,0003**), *corpus_en* **0,313** (nul 0,136, **p 0,0127**), réunis
-> **0,358** contre **0,147** (**p 0,0076**). Le contrôle du **mélange des atomes** effondre le
-> taux (**p 0,0001**) : c'est bien la liaison mot ↔ atome qui porte, pas la fréquence.
+> **7 dhātu** de Panini-FS tient **mot par mot** sur **3 textes anglais sur 4** — Mandarin
+> **0,447** (nul 0,143, **p 0,0003**), *corpus_en* **0,313** (nul 0,136, **p 0,0127**),
+> *wikitext2* **0,522** (nul 0,130, **p 0,0003**), réunis **583 observables, 0,403** contre
+> **0,143** (**p 0,0008**). Le contrôle du **mélange des atomes** effondre le taux
+> (**p 0,0001**) : c'est bien la liaison mot ↔ atome qui porte, pas la fréquence.
 > **Verdict** : ✅ **le pont existe** entre les deux vocabulaires — c'est une **projection
 > lexicale**, pas une dérivation ; le vecteur global à 7 dimensions, lui, n'est **pas** prouvé
-> (cosinus groupé **p 0,090**), et l'UDHR anglais est **négatif** (0/40).
+> (cosinus groupé **p 0,064**), et l'UDHR anglais est **négatif** (0/40).
 > **Dispositif** : [`../tools/dhatu_v14.py`](../tools/dhatu_v14.py) ; la table déclarée **avant**
 > la mesure ; les listes de dhātu (7 × ~50 mots EN, ~40 FR) ; le décomposeur
 > `MultiLevelDecomposer` (7 542 mots EN) ; 10 000 permutations de la table et 10 000 mélanges
@@ -49,11 +50,13 @@ que le mot **déclenche**. Un mot est **observable** si ses listes ne sont pas v
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Mandarin Grammar (OCR) | 38 030 | **237** | **0,447** | 0,143 | **0,0003** | 0,187 | **0,0001** | **0,951** | 0,629 | **0,0044** |
 | *corpus_en* (littérature) | 40 000 | **147** | **0,313** | 0,136 | **0,0127** | 0,155 | **0,0001** | 0,767 | 0,580 | 0,104 |
+| *wikitext2* (Wikipédia) | 40 000 | **159** | **0,522** | 0,130 | **0,0003** | 0,150 | **0,0001** | 0,809 | 0,586 | 0,057 |
 | UDHR anglais | 8 286 | 40 | 0,000 | 0,214 | 1,000 | 0,015 | 1,000 | 0,021 | 0,368 | 0,897 |
-| **réunis** | — | **424** | **0,358** | **0,147** | **0,0076** | 0,158 | **0,0001** | 0,843 | 0,706 | 0,090 |
+| **réunis** | — | **583** | **0,403** | **0,143** | **0,0008** | 0,155 | **0,0001** | 0,854 | 0,687 | 0,064 |
 
 **Lecture.** Sur le texte de grammaire, la table fait **3,1×** le hasard des tables (0,447 contre
-0,143) ; sur la littérature, **2,3×** ; réunis, **2,4×**. Le **mélange des atomes** — qui garde les
+0,143) ; sur la littérature, **2,3×** ; sur Wikipédia, **4,0×** ; réunis, **2,8×**. Le
+**mélange des atomes** — qui garde les
 dhātu de chaque mot et remplace son atome par un atome tiré selon la fréquence du texte — donne
 0,158 : **le taux s'effondre**, donc ce n'est pas la fréquence des atomes qui fait le succès, c'est
 leur **appariement au mot**.
@@ -64,8 +67,8 @@ leur **appariement au mot**.
   puissance** — le décomposeur ne couvre que 40 des mots de contenu du texte (8 286 caractères,
   registre juridique), et ces 40 mots ne tombent pas dans les listes. Le pont est mesuré sur le
   **lexique** du décomposeur : il hérite de sa couverture (7 542 mots, la limite déjà connue).
-- **Le cosinus groupé n'est pas significatif** (0,843 contre un nul de 0,706, p 0,090) : le
-  vecteur à 7 dimensions est **suggestif** sur le Mandarin (p 0,0044) mais pas prouvé sur
+- **Le cosinus groupé n'est pas significatif** (0,854 contre un nul de 0,687, p 0,064) : le
+  vecteur à 7 dimensions est **significatif** sur le Mandarin (p 0,0044) mais pas prouvé sur
   l'ensemble. La preuve est **au niveau du mot**, pas du document.
 - **Le français n'est pas testé** : le décomposeur est anglais ; un texte français donnerait des
   atomes de repli, qui sont écartés — la mesure ne dirait rien. C'est une limite déclarée.
@@ -80,7 +83,7 @@ leur **appariement au mot**.
    projettent tous deux des mots : la mesure valide une **compatibilité de surface**, pas une
    structure profonde. Le contrôle du mélange écarte la fréquence, pas la coïncidence de
    vocabulaire.
-3. **Peu d'observables** (424). La couverture est le facteur limitant ; un lexique de dhātu plus
+3. **Peu d'observables** (583). La couverture est le facteur limitant ; un lexique de dhātu plus
    grand et un décomposeur plus couvrant changeraient les chiffres — pas nécessairement le signe.
 4. **Le taux de succès n'est pas la sémantique** : un mot peut déclencher deux dhātu (les listes
    se recouvrent) ; le taux mesure un accord, pas une identité.

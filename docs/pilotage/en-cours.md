@@ -47,11 +47,11 @@
 
 ## Ce qui est en cours
 
-**N6.7 — le pont dhātu × V14 est mesuré.** La table a priori 14 → 7 tient mot par mot sur 2 textes
-anglais sur 3 : Mandarin **0,447** (nul 0,143, **p 0,0003**), *corpus_en* **0,313** (**p 0,0127**),
-réunis **424 observables, 0,358 contre 0,147, p 0,0076** ; le **mélange des atomes** effondre le
-taux (**p 0,0001**). Négatifs nommés : UDHR anglais **0/40** (couverture), cosinus groupé
-**p 0,090**. [Fiche](../../reports/rapport-pont-dhatu-v14.md) · [JSON](../../reports/pont-dhatu-v14.json) ·
+**N6.7 — le pont dhātu × V14 est mesuré.** La table a priori 14 → 7 tient mot par mot sur 3 textes
+anglais sur 4 : Mandarin **0,447** (**p 0,0003**), *corpus_en* **0,313** (**p 0,0127**),
+*wikitext2* **0,522** (**p 0,0003**) ; réunis **583 observables, 0,403 contre 0,143, p 0,0008** ;
+le **mélange des atomes** effondre le taux (**p 0,0001**). Négatifs nommés : UDHR anglais **0/40**
+(couverture), cosinus groupé **p 0,064**. [Fiche](../../reports/rapport-pont-dhatu-v14.md) · [JSON](../../reports/pont-dhatu-v14.json) ·
 [outil](../../tools/dhatu_v14.py).
 
 **Campagne OCR en cours** — `tools/ocr_scans.py`, PID vivant, **33/1 232** à 12 h 39 (38 min,
