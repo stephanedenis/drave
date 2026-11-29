@@ -16,7 +16,8 @@
 > [`../tools/verifier_ocr.py`](../tools/verifier_ocr.py). **Plafond : 40 pages par document**
 > (déclaré — les livres de plus de 40 pages sont océrisés sur leurs 40 premières pages).
 > **JSON** : [`ocr-campagne-etat.json`](ocr-campagne-etat.json) ·
-> [`ocr-verification-19-27.json`](ocr-verification-19-27.json).
+> [`ocr-verification-19-27.json`](ocr-verification-19-27.json) ·
+> [`ocr-verification-echantillon.json`](ocr-verification-echantillon.json).
 
 ## 1. Les chiffres
 
@@ -65,8 +66,8 @@ Les échecs n'ont coûté que **0,22 h** ; les **4,41 h** restantes sont les 285
 
 ## 3. Les preuves
 
-- **La RSN est valide** : 285/285 `valide: true` dans l'index ; **5/5** fichiers relus par le
-  codec indépendamment. 285 fichiers, aucun orphelin.
+- **La RSN est valide** : 285/285 `valide: true` dans l'index ; **10/10** fichiers relus par le
+  codec indépendamment ([preuve](ocr-verification-echantillon.json)). 285 fichiers, aucun orphelin.
 - **Une ligne par document** : 1 232 lignes, 1 232 ids distincts, **0 doublon** (aucune relance).
 - **La reprise est vérifiée** : les documents dont le traitement a chevauché un test concurrent
   (lignes **19–27**) ont été **ré-OCRés** : **7/7 identiques**, aucun corrigé

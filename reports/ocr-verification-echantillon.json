@@ -1,0 +1,87 @@
+{
+ "graine": 20261129,
+ "fichiers": [
+  {
+   "id": "0b809d251f281732",
+   "fichier": "0b809d251f281732.rsn.json",
+   "valide": true,
+   "refus": null,
+   "sha256": "4253de074e70ec57951a0a38960d3d89de07d3184222671c84fd8633fa2fb9f9",
+   "atomes": 12
+  },
+  {
+   "id": "b7c60ac5ba25544a",
+   "fichier": "b7c60ac5ba25544a.rsn.json",
+   "valide": true,
+   "refus": null,
+   "sha256": "f78d81c80e96677c267819e37ef29c777b583ba9f86d9d1a4785285af03ff4b7",
+   "atomes": 6
+  },
+  {
+   "id": "8638b06b307b1ecb",
+   "fichier": "8638b06b307b1ecb.rsn.json",
+   "valide": true,
+   "refus": null,
+   "sha256": "b52e26879be6299f387511e423ee3fbd8e1a2a4f9d748fa752711abf71271da0",
+   "atomes": 2
+  },
+  {
+   "id": "53450cfb8054904c",
+   "fichier": "53450cfb8054904c.rsn.json",
+   "valide": true,
+   "refus": null,
+   "sha256": "4253de074e70ec57951a0a38960d3d89de07d3184222671c84fd8633fa2fb9f9",
+   "atomes": 12
+  },
+  {
+   "id": "19502295055bb685",
+   "fichier": "19502295055bb685.rsn.json",
+   "valide": true,
+   "refus": null,
+   "sha256": "f010886fb176c6d1939580dd9a608dc1157ee92ac647e314d861e02a10fa8bd8",
+   "atomes": 12
+  },
+  {
+   "id": "ae29fdc49df35164",
+   "fichier": "ae29fdc49df35164.rsn.json",
+   "valide": true,
+   "refus": null,
+   "sha256": "f337a536a0714cd8e36ceeff5f1330d3380d114076029dc7fe085fbf0a85b4f1",
+   "atomes": 10
+  },
+  {
+   "id": "87a807d4392598bb",
+   "fichier": "87a807d4392598bb.rsn.json",
+   "valide": true,
+   "refus": null,
+   "sha256": "bd2e5165afe1b3cdb1b290f419a1c586e96d6c51265a0c59ea437dfeb7a63c58",
+   "atomes": 13
+  },
+  {
+   "id": "559922257b07ee3d",
+   "fichier": "559922257b07ee3d.rsn.json",
+   "valide": true,
+   "refus": null,
+   "sha256": "3be4bc051f3eeda9b3e1ad02bca5f7c4a1faabbebee1299c8201817e78f48c4c",
+   "atomes": 10
+  },
+  {
+   "id": "66032e55a2b3c004",
+   "fichier": "66032e55a2b3c004.rsn.json",
+   "valide": true,
+   "refus": null,
+   "sha256": "51d64ac3139b3757ca267691fbe1170157ca671e4786714886f8c5df22e89f5c",
+   "atomes": 11
+  },
+  {
+   "id": "0cf68324f3ce5b7e",
+   "fichier": "0cf68324f3ce5b7e.rsn.json",
+   "valide": true,
+   "refus": null,
+   "sha256": "a3d2fb67774e4a798641f369a100675fb4ec19f78b428fa395af1f5a316f896b",
+   "atomes": 11
+  }
+ ],
+ "valides": 10,
+ "total": 10
+}
