@@ -169,7 +169,8 @@ def main():
             try:
                 lg = langue(texte)
                 if lg == "en":
-                    c = signer_en(texte, decomp)
+                    c = signer_en(texte[:20000], decomp)
+                    c["annotation"]["echantillon"] = 20000 if len(texte) > 20000 else None
                 elif lg == "fr":
                     c = signer_fr(texte, lex, ybar, langue="fra")
                 else:

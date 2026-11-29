@@ -11,7 +11,7 @@
 > **Dispositif** : `tools/observateur.py` ; les trois sources (Documents/Bibliotheque, Documents/pdf,
 > GitHub/Biblio) liées par **17 537** liens symboliques ; l'extraction **parallèle** (8 travailleurs :
 > `pdftotext` 300 s max, EPUB en zip, MD/TXT) ; la langue (fr/en/?, les mots vides) ; la signature
-> (le lexique pour le français, le décomposeur pour l'anglais) ; l'index JSONL ; l'état tous les 50.
+> (le lexique pour le français, le décomposeur pour l'anglais **sur les 20 000 premiers caractères** — l'échantillon, déclaré dans l'annotation) ; l'index JSONL ; l'état tous les 50.
 > **Contrôles** : les 2 documents signés **valides** (le codec) ; les erreurs **nommées** ; la
 > reprise (l'index) ; et le test de 5 documents avant le lancement.
 > **Ce qui pourrait le rendre faux** : le débit réel (les livres lourds, les scans) ; l'ETA initial ;
@@ -64,6 +64,6 @@ absent) sont **nommés**, pas ignorés — l'OCR est le prochain étage.
 ## 5. Verdict
 
 - **La chaîne tourne** : 17 537 documents recensés, 17 535 à traiter, l'ETA à chaque document.
-- **Les premiers signés sont valides** ; les erreurs sont **nommées** (scans, timeout, AZW/KFX).
+- **Les premiers signés sont valides** ; les erreurs sont **nommées** (scans, timeout, AZW/KFX) ; l'anglais est signé sur un **échantillon** de 20 000 caractères (déclaré), sinon l'ETA initial était de 18 h 47.
 - **La fiche est « en cours »** : elle sera close quand l'index aura fini (ou à la prochaine session,
   la reprise est automatique).
