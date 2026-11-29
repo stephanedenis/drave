@@ -1,6 +1,6 @@
 # Le dossier vivant — les trois bibliothèques (en cours)
 
-> **Statut** : 🔬 **lancé le 2026-11-29 à 08 h 58** ; au **29/11 09 h 10**, **262** documents traités
+> **Statut** : 🔬 **lancé le 2026-11-29 à 08 h 58** ; au **29/11 09 h 37**, **4 083** documents traités
 > sur **17 535** (le run continue, ~0,55 doc/s, ETA 8–9 h) ; l'index (la reprise) et l'ETA par document
 > sont dans `work/dossier-vivant/`.
 > **Verdict partiel** : les **2** premiers livres signés (l'anglais, la couverture **0,35/0,36**), les
@@ -51,6 +51,20 @@ codecs d'accord. **La recherche** du dossier vivant, sur la requête « la théo
 chaos » : les trois premiers voisins à **0,658 / 0,646 / 0,636** de cosinus des degrés — et le
 premier est précisément le livre *Fractals and Chaos* (signé 40 documents plus tôt). La recherche par
 le sens fonctionne sur les documents signés.
+
+## 2 ter. L'OCR et le jumelage Panini-FS (09 h 37)
+
+**L'OCR** : `tesseract 5.5.4` installé **sans root** (les RPM extraits dans `work/ocr/root`). Le test sur le
+seul vrai scan de la file, *Mandarin Grammar* (6 pages) : `pdftotext` rend **0** caractère, l'OCR en rend
+**38 029**. Les **78 autres « texte vide » sont des PDF corrompus** (pas d'entrée `Pages` — des
+téléchargements z-lib cassés), pas des scans : ils sont à re-télécharger, pas à océriser.
+
+**Le jumelage** : les **7 dhātu** de Panini-FS (`COMM`, `ITER`, `TRANS`, `DECIDE`, `LOCATE`, `GROUP`,
+`SEQ` — `docs/dhatu-framework.md`) sont des **opérateurs** ; les **14 atomes V14** sont des
+**catégories**. Sur le texte OCR du Mandarin : `LOCATE` 130, `GROUP` 114, `SEQ` 41, `DECIDE` 16,
+`ITER` 15, `COMM` 13, `TRANS` 5 ; côté V14 : 13 atomes, couverture 0,305. **Deux points de vue sur le
+même texte**, à croiser — le pont `tools/dhatu_v14.py` reste à écrire (le code des dhātu de Panini-FS
+est vide : seuls les `docs/` et le chunker existent).
 
 ## 3. La lecture
 

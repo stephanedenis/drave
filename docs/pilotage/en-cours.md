@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-29, 9 h 05 HNE (dossier vivant lancé, 17 537 documents ; lot 100 ; CLI `drave` ; 96 portes, 94/2 tolérées)**
+**Mis à jour : 2026-11-29, 9 h 40 HNE (dossier vivant 4 083/17 535 ; OCR 38 k sur le Mandarin ; 78 PDF corrompus ; lot 100 ; 96 portes, 94/2 tolérées)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
