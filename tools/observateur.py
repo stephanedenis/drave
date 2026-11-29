@@ -202,6 +202,8 @@ def main():
         ms_cum.append(ms)
         if len(ms_cum) > 200:
             ms_cum.pop(0)
+        if i == 50:            # la mise en route (chargement, premiers livres lourds) ne compte pas
+            debut = time.time()
         reste = (N - i) * (time.time() - debut) / i
         couv = f" · couv {c['annotation']['couverture']:.2f}" if c else f" · ⚠️ {err}"
         print(f"[{i:05d}/{N}] {d['source']}/{d['relpath'][:70]} · {ligne.get('langue') or '?'} · {ms} ms{couv} · reste ~{fmt_reste(reste)}", flush=True)
