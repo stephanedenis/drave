@@ -182,9 +182,20 @@ def cmd_search(a) -> int:
         except Exception:
             continue
     scores.sort(reverse=True)
+    # les titres : si l'index du dossier vivant est à côté, on affiche le chemin, pas l'id
+    titres = {}
+    idx = dossier.parent / "index.jsonl"
+    if idx.exists():
+        for l in idx.read_text(encoding="utf-8", errors="ignore").splitlines():
+            try:
+                x = json.loads(l)
+                titres[x["id"]] = f"{x.get('source', '?')}/{x.get('relpath', '?')}"
+            except Exception:
+                pass
     print(f"requête ({a.langue}) : {resumer(c).splitlines()[0]}")
     for s, nom in scores[: a.top]:
-        print(f"  {s:.3f}  {nom}")
+        id_ = nom.replace(".rsn.json", "")
+        print(f"  {s:.3f}  {titres.get(id_, nom)}")
     return 0
 
 
