@@ -8,6 +8,22 @@ la couverture mesurée par langue (0,41 en / 0,77 fr).
 - **Les fiches** : [lot-100.md](../../reports/rapport-lot-100.md) · [lot-100.json](../../reports/lot-100.json).
 - **L'état** : [en-cours](../../docs/pilotage/en-cours.md).
 
+## Le pont dhātu × V14
+
+**Deux vocabulaires, une mesure.** Pendant que la campagne OCR tourne, le pont entre les **7 dhātu**
+de Panini-FS et les **14 atomes** de Panini est mesuré : la table a priori 14 → 7 tient **mot par
+mot** (Mandarin **0,447**, p **0,0003** ; *corpus_en* **0,313**, p **0,0127** ; réunis **424**
+observables, **0,358** contre un nul de **0,147**, **p 0,0076**), et le **mélange des atomes**
+effondre le taux (**p 0,0001**) — c'est la liaison mot ↔ atome, pas la fréquence. Les négatifs sont
+nommés : l'UDHR anglais **0/40** (couverture), le cosinus groupé **p 0,090**. Le pont est
+**lexical** : il dit que les deux projections sont compatibles, pas que l'une dérive de l'autre.
+[Fiche](../../reports/rapport-pont-dhatu-v14.md) · [JSON](../../reports/pont-dhatu-v14.json) ·
+[outil](../../tools/dhatu_v14.py).
+
+**Un incident d'instrument.** Un OCR de test lancé pendant la campagne a océrisé **les pages de la
+campagne** : le dossier temporaire était partagé. Il est désormais **par processus** — la course
+est fermée, et la campagne en cours n'a pas été polluée (elle était seule).
+
 ## Sessions DSH
 
 L'index des sessions est dans le [journal](../README.md#sessions) ; les rapports et les digests sont

@@ -1,0 +1,332 @@
+{
+ "graphe": "/home/stephane/Data13TB/stephane/GitHub/Panini/research/nipada/encyclopedia/v2/ontowave_graph_sprint1_v13.json",
+ "table": {
+  "∃": "LOCATE",
+  "∆": "DECIDE",
+  "∼": "GROUP",
+  "↗": "COMM",
+  "⊙": "COMM",
+  "⧖": "SEQ",
+  "◇": "DECIDE",
+  "№": "ITER",
+  "⊕": "LOCATE",
+  "⊗": "TRANS",
+  "λ": "DECIDE",
+  "⊞": "GROUP",
+  "≍": "GROUP",
+  "≡": "GROUP"
+ },
+ "resultats": {
+  "mandarin": {
+   "observables": 237,
+   "couverture_atomes": 1140,
+   "succes": 106,
+   "taux": 0.4473,
+   "p_table": 0.00029997000299970003,
+   "nul_table": 0.1428,
+   "p_melange": 9.999000099990002e-05,
+   "nul_melange": 0.1873,
+   "cosinus": 0.951,
+   "nul_cosinus": 0.6289,
+   "p_cosinus": 0.004399560043995601,
+   "vecteur_mots": {
+    "COMM": 80,
+    "ITER": 26,
+    "TRANS": 41,
+    "DECIDE": 12,
+    "LOCATE": 25,
+    "GROUP": 34,
+    "SEQ": 25
+   },
+   "vecteur_atomes": {
+    "COMM": 346,
+    "ITER": 80,
+    "TRANS": 185,
+    "DECIDE": 68,
+    "LOCATE": 252,
+    "GROUP": 101,
+    "SEQ": 108
+   },
+   "par_dhatu": {
+    "COMM": {
+     "mots": 80,
+     "atomes": 346,
+     "succes": 29,
+     "observables": 50
+    },
+    "ITER": {
+     "mots": 26,
+     "atomes": 80,
+     "succes": 10,
+     "observables": 17
+    },
+    "TRANS": {
+     "mots": 41,
+     "atomes": 185,
+     "succes": 28,
+     "observables": 62
+    },
+    "DECIDE": {
+     "mots": 12,
+     "atomes": 68,
+     "succes": 0,
+     "observables": 16
+    },
+    "LOCATE": {
+     "mots": 25,
+     "atomes": 252,
+     "succes": 19,
+     "observables": 24
+    },
+    "GROUP": {
+     "mots": 34,
+     "atomes": 101,
+     "succes": 9,
+     "observables": 26
+    },
+    "SEQ": {
+     "mots": 25,
+     "atomes": 108,
+     "succes": 11,
+     "observables": 42
+    }
+   },
+   "graine": 20261129,
+   "n_perm": 10000,
+   "caracteres": 38030
+  },
+  "udhr_en": {
+   "observables": 40,
+   "couverture_atomes": 416,
+   "succes": 0,
+   "taux": 0.0,
+   "p_table": 1.0,
+   "nul_table": 0.2143,
+   "p_melange": 1.0,
+   "nul_melange": 0.0146,
+   "cosinus": 0.0213,
+   "nul_cosinus": 0.3682,
+   "p_cosinus": 0.8972102789721028,
+   "vecteur_mots": {
+    "COMM": 0,
+    "ITER": 0,
+    "TRANS": 0,
+    "DECIDE": 40,
+    "LOCATE": 0,
+    "GROUP": 0,
+    "SEQ": 0
+   },
+   "vecteur_atomes": {
+    "COMM": 94,
+    "ITER": 18,
+    "TRANS": 1,
+    "DECIDE": 6,
+    "LOCATE": 263,
+    "GROUP": 31,
+    "SEQ": 3
+   },
+   "par_dhatu": {
+    "COMM": {
+     "mots": 0,
+     "atomes": 94,
+     "succes": 0,
+     "observables": 0
+    },
+    "ITER": {
+     "mots": 0,
+     "atomes": 18,
+     "succes": 0,
+     "observables": 0
+    },
+    "TRANS": {
+     "mots": 0,
+     "atomes": 1,
+     "succes": 0,
+     "observables": 0
+    },
+    "DECIDE": {
+     "mots": 40,
+     "atomes": 6,
+     "succes": 0,
+     "observables": 0
+    },
+    "LOCATE": {
+     "mots": 0,
+     "atomes": 263,
+     "succes": 0,
+     "observables": 40
+    },
+    "GROUP": {
+     "mots": 0,
+     "atomes": 31,
+     "succes": 0,
+     "observables": 0
+    },
+    "SEQ": {
+     "mots": 0,
+     "atomes": 3,
+     "succes": 0,
+     "observables": 0
+    }
+   },
+   "graine": 20261129,
+   "n_perm": 10000,
+   "caracteres": 40000
+  },
+  "corpus_en": {
+   "observables": 147,
+   "couverture_atomes": 989,
+   "succes": 46,
+   "taux": 0.3129,
+   "p_table": 0.012698730126987301,
+   "nul_table": 0.1364,
+   "p_melange": 9.999000099990002e-05,
+   "nul_melange": 0.1553,
+   "cosinus": 0.7673,
+   "nul_cosinus": 0.5798,
+   "p_cosinus": 0.10418958104189581,
+   "vecteur_mots": {
+    "COMM": 18,
+    "ITER": 22,
+    "TRANS": 50,
+    "DECIDE": 8,
+    "LOCATE": 14,
+    "GROUP": 28,
+    "SEQ": 8
+   },
+   "vecteur_atomes": {
+    "COMM": 307,
+    "ITER": 50,
+    "TRANS": 170,
+    "DECIDE": 62,
+    "LOCATE": 219,
+    "GROUP": 121,
+    "SEQ": 60
+   },
+   "par_dhatu": {
+    "COMM": {
+     "mots": 18,
+     "atomes": 307,
+     "succes": 5,
+     "observables": 28
+    },
+    "ITER": {
+     "mots": 22,
+     "atomes": 50,
+     "succes": 5,
+     "observables": 6
+    },
+    "TRANS": {
+     "mots": 50,
+     "atomes": 170,
+     "succes": 22,
+     "observables": 42
+    },
+    "DECIDE": {
+     "mots": 8,
+     "atomes": 62,
+     "succes": 0,
+     "observables": 11
+    },
+    "LOCATE": {
+     "mots": 14,
+     "atomes": 219,
+     "succes": 1,
+     "observables": 15
+    },
+    "GROUP": {
+     "mots": 28,
+     "atomes": 121,
+     "succes": 6,
+     "observables": 30
+    },
+    "SEQ": {
+     "mots": 8,
+     "atomes": 60,
+     "succes": 7,
+     "observables": 15
+    }
+   },
+   "graine": 20261129,
+   "n_perm": 10000,
+   "caracteres": 40000
+  },
+  "_pool": {
+   "observables": 424,
+   "couverture_atomes": 2545,
+   "succes": 152,
+   "taux": 0.3585,
+   "p_table": 0.007599240075992401,
+   "nul_table": 0.1473,
+   "p_melange": 9.999000099990002e-05,
+   "nul_melange": 0.1584,
+   "cosinus": 0.8432,
+   "nul_cosinus": 0.7062,
+   "p_cosinus": 0.09009099090090991,
+   "vecteur_mots": {
+    "COMM": 98,
+    "ITER": 48,
+    "TRANS": 91,
+    "DECIDE": 60,
+    "LOCATE": 39,
+    "GROUP": 62,
+    "SEQ": 33
+   },
+   "vecteur_atomes": {
+    "COMM": 747,
+    "ITER": 148,
+    "TRANS": 356,
+    "DECIDE": 136,
+    "LOCATE": 734,
+    "GROUP": 253,
+    "SEQ": 171
+   },
+   "par_dhatu": {
+    "COMM": {
+     "mots": 98,
+     "atomes": 747,
+     "succes": 34,
+     "observables": 78
+    },
+    "ITER": {
+     "mots": 48,
+     "atomes": 148,
+     "succes": 15,
+     "observables": 23
+    },
+    "TRANS": {
+     "mots": 91,
+     "atomes": 356,
+     "succes": 50,
+     "observables": 104
+    },
+    "DECIDE": {
+     "mots": 60,
+     "atomes": 136,
+     "succes": 0,
+     "observables": 27
+    },
+    "LOCATE": {
+     "mots": 39,
+     "atomes": 734,
+     "succes": 20,
+     "observables": 79
+    },
+    "GROUP": {
+     "mots": 62,
+     "atomes": 253,
+     "succes": 15,
+     "observables": 56
+    },
+    "SEQ": {
+     "mots": 33,
+     "atomes": 171,
+     "succes": 18,
+     "observables": 57
+    }
+   },
+   "graine": 20261129,
+   "n_perm": 10000
+  }
+ }
+}

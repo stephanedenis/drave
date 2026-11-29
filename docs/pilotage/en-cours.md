@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-29, 11 h 35 HNE (dossier vivant **FINI** : 17 537 documents, 16 300 succès, 1 237 erreurs, 2 h 25 ; 96 portes, 94/2 tolérées)**
+**Mis à jour : 2026-11-29, 12 h 45 HNE (N6.7 le pont dhātu × V14 mesuré ; campagne OCR en cours, 33/1 232)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -47,6 +47,17 @@
 
 ## Ce qui est en cours
 
+**N6.7 — le pont dhātu × V14 est mesuré.** La table a priori 14 → 7 tient mot par mot sur 2 textes
+anglais sur 3 : Mandarin **0,447** (nul 0,143, **p 0,0003**), *corpus_en* **0,313** (**p 0,0127**),
+réunis **424 observables, 0,358 contre 0,147, p 0,0076** ; le **mélange des atomes** effondre le
+taux (**p 0,0001**). Négatifs nommés : UDHR anglais **0/40** (couverture), cosinus groupé
+**p 0,090**. [Fiche](../../reports/rapport-pont-dhatu-v14.md) · [JSON](../../reports/pont-dhatu-v14.json) ·
+[outil](../../tools/dhatu_v14.py).
+
+**Campagne OCR en cours** — `tools/ocr_scans.py`, PID vivant, **33/1 232** à 12 h 39 (38 min,
+ETA ~23 h 30), index `work/dossier-vivant/ocr-index.jsonl`, RSN `work/dossier-vivant/rsn-ocr/`,
+journal `work/nuit-27-11/ocr-campagne.log` ; un watchdog la surveille et la relance. Le dossier
+temporaire est désormais **par processus** (deux runs se volaient les pages — constaté le 29/11).
 
 ## Les chiffres de l'état
 
@@ -79,7 +90,9 @@ externes** et la **prochaine action**.
 
 ## Ce qui reste
 
-**N6.6d** : la **parité Rust** de la porte RSN est un chantier à part — `drave-core` est **std-seul** (aucune dépendance, par choix) ; il faut y porter un **SHA-256** et un **grand entier** purs, plus le JSON canonique : multi-heures, à planifier.
+**N6.7** : la table du pont est déclarée **avant** la mesure mais écrite par son auteur — la
+répliquer avec une table **pré-enregistrée** dans un fichier, et la passer aux textes OCR de la
+campagne. **N6.6d** : la **parité Rust** de la porte RSN est un chantier à part — `drave-core` est **std-seul** (aucune dépendance, par choix) ; il faut y porter un **SHA-256** et un **grand entier** purs, plus le JSON canonique : multi-heures, à planifier.
 **Nuit 27-28/11** : **close** — 95 portes lues (93/95, 2 **tolérées**), résultats N6 committés, compteurs à jour ; la session s'arrête.
 
 **Listes** : clos — la qualité suit le **pas d'apprentissage** (~5,5e-4 ; au-dessus, le dense diverge) ; le format vit par le **bus**.
