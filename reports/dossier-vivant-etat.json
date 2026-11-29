@@ -1,0 +1,15 @@
+{
+ "debut": 1795960341.9267771,
+ "maj": 1795960658.6093357,
+ "traites": 5,
+ "documents": 17537,
+ "non_supportes": 4738,
+ "casses": 1136,
+ "doublons": 0,
+ "erreurs": 3,
+ "langues": {
+  "eng": 2
+ },
+ "ms_moyen": 9413.2,
+ "reste_s": 0
+}

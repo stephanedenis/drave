@@ -34,6 +34,9 @@ import pathlib
 import random
 import sys
 
+# les produits de premiers des livres dépassent la limite de 4 300 chiffres de Python 3.11+
+sys.set_int_max_str_digits(0)
+
 RACINE = pathlib.Path(__file__).resolve().parent.parent
 PANINI = (RACINE.parent / "Panini-Research").resolve()
 if not (PANINI / "src").exists():

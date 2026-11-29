@@ -46,7 +46,7 @@ def signer_en(texte: str, decomp=None) -> dict:
     return corps(decomp, texte)
 
 
-def signer_fr(texte: str, lex=None, ybar=None) -> dict:
+def signer_fr(texte: str, lex=None, ybar=None, langue: str = "fra") -> dict:
     """Le corps français par le lexique consolidé : les atomes, les degrés ; les rôles manquent."""
     from tools.lexique_v14 import ATOMES as SYM, charger
     from tools.v14_francais import mots_fr
@@ -78,7 +78,7 @@ def signer_fr(texte: str, lex=None, ybar=None) -> dict:
     body = {"version": 0, "atomes": {s: n for s, n in comptes.items() if n},
             "ordre": "".join(ordre), "niveaux": niveaux}
     annotation = {"degres": degres, "confiance": None, "inconnu": inconnu,
-                  "couverture": couverture, "langue": "fra", "roles": "inconnus",
+                  "couverture": couverture, "langue": langue, "roles": "inconnus",
                   "statut_l3": statut}
     produit = 1
     for s, n in comptes.items():
