@@ -74,7 +74,7 @@ textes courts, mesurer la fidélité (R4.4).
 | documents de `docs/` | **136** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
-| dernière passe | **29/11 12 h 42** : passe **complète** des **96** portes — **94/96**, 2 rouges **tolérées** (`indice` 892 s, `melange`) ; les 94 autres vertes | `work/portes-1129-12h42/registre.txt` (local, non versionné) — lire `awk '$1 ~ /^porte-/ && $2'` |
+| dernière passe | **29/11 16 h 42** : passe complète — **95/96** avant correction, **3 rouges** : `indice` et `melange` **tolérées**, `tableaux` (roadmap, 5ᵉ cellule) **corrigée et re-vérifiée verte** ; une passe de confirmation est en cours | `work/portes-1129-1642/registre.txt` (local, non versionné) — lire `awk '$1 ~ /^porte-/ && $2'` |
 
 ## Les chantiers et leurs bloquants
 
