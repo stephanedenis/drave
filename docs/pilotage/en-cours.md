@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-29, 16 h 50 HNE (la campagne OCR est **FINIE** : 1 232 traités, 285 textes, 947 sans couche ; N6.7 mesuré ; 96 portes, 94/2 tolérées)**
+**Mis à jour : 2026-11-29, 20 h 30 HNE (campagne OCR **FINIE** : 1 232 traités, 285 textes, 947 sans couche ; N6.7 mesuré ; portes **94/96**, 2 tolérées)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -74,7 +74,7 @@ textes courts, mesurer la fidélité (R4.4).
 | documents de `docs/` | **136** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
-| dernière passe | **29/11 16 h 42** : passe complète — **95/96** avant correction, **3 rouges** : `indice` et `melange` **tolérées**, `tableaux` (roadmap, 5ᵉ cellule) **corrigée et re-vérifiée verte** ; une passe de confirmation est en cours | `work/portes-1129-1642/registre.txt` (local, non versionné) — lire `awk '$1 ~ /^porte-/ && $2'` |
+| dernière passe | **29/11 18 h 30** : passe **complète** de confirmation — **94/96**, 2 rouges **tolérées** (`indice`, `melange`) ; `tableaux`, `document`, `vision` **vertes** | `work/portes-1129-18h30/registre.txt` (local, non versionné) — lire `awk '$1 ~ /^porte-/ && $2'` |
 
 ## Les chantiers et leurs bloquants
 
