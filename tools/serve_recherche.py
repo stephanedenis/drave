@@ -50,6 +50,38 @@ class Etat:
         }
 
 
+PAGE = """<!doctype html><html lang="fr"><meta charset="utf-8">
+<title>Drave — la bibliothèque</title>
+<style>
+ body{font:15px/1.5 system-ui,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;color:#222}
+ input[type=search]{width:70%;padding:.5rem;font-size:1rem}
+ button{padding:.5rem 1rem;font-size:1rem}
+ .r{border-top:1px solid #ddd;padding:.6rem 0}
+ .m{color:#666;font-size:.85rem}
+ .e{color:#444;font-size:.9rem;margin-top:.2rem}
+ code{background:#f4f4f4;padding:0 .2rem}
+</style>
+<h1>Drave — la bibliothèque</h1>
+<form onsubmit="cherche(event)">
+ <input id="q" type="search" placeholder="apprendre Python, Kant raison pure, TCP/IP…" autofocus>
+ <button>Chercher</button>
+</form>
+<p class="m" id="etat"></p><div id="res"></div>
+<script>
+async function cherche(e){
+ e.preventDefault(); const q=document.getElementById('q').value.trim(); if(!q) return;
+ const r=await fetch('/cherche?top=8&q='+encodeURIComponent(q)); const d=await r.json();
+ document.getElementById('res').innerHTML=d.resultats.map(x=>
+  `<div class="r"><b>${x.rang}. ${x.relpath}</b>
+   <div class="m">${x.langue} · couverture ${x.couverture} · score ${x.score}</div>
+   <div class="e">${(x.extrait||'').replace(/</g,'&lt;')}</div></div>`).join('')
+  || '<p>Aucun résultat.</p>';
+}
+fetch('/etat').then(r=>r.json()).then(e=>{document.getElementById('etat').textContent=
+ `${e.index_documents} textes indexés · ${e.signes} documents signés · ${e.erreurs} erreurs`;});
+</script></html>"""
+
+
 class Handler(BaseHTTPRequestHandler):
     etat: Etat = None
 
@@ -77,7 +109,15 @@ class Handler(BaseHTTPRequestHandler):
             return self._json({"requete": texte, "resultats": res})
         if u.path == "/etat":
             return self._json(self.etat.etat)
-        return self._json({"routes": ["/cherche?q=...&top=5", "/etat"],
+        if u.path == "/":
+            corps = PAGE.encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(corps)))
+            self.end_headers()
+            self.wfile.write(corps)
+            return
+        return self._json({"routes": ["/", "/cherche?q=...&top=5", "/etat"],
                            "usage": "curl 'http://127.0.0.1:8770/cherche?q=Python&top=3'"})
 
     def log_message(self, fmt, *args):

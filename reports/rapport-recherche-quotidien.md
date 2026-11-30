@@ -105,6 +105,29 @@ le sens ne s'ajoute pas par la fusion. La suite (Phase A2) : un **banc sémantiq
 sans mot-clé, avec une vérité), et un **reranking** par le profil d'atomes dans le top 50, pas par
 un second classement global.
 
+### 4 sexies. Dix questions réelles — 7/10
+
+Dix questions posées « comme un utilisateur », top 1 lu à la main :
+
+| question | top 1 | verdict |
+|---|---|---|
+| comment apprendre à programmer en Python | *Apprendre à programmer avec Python* (Swinnen) | ✅ |
+| la philosophie de Kant | *Kant — critique de la raison pure* | ✅ |
+| les réseaux TCP IP | *Réseaux et Télécom* (Eyrolles) | ✅ |
+| le machine learning | *Master Machine Learning Algorithms* (Brownlee) | ✅ |
+| la sécurité des applications web | *Asterisk — la téléphonie d'entreprise* | ❌ |
+| l'histoire de l'informatique | *Histoire de la chimie* | ❌ |
+| la physique quantique | *Étude des états liés* | ✅ |
+| le cerveau et la psychologie | *Cerveau & Psycho* | ✅ |
+| les nombres premiers | *Le mystère des nombres* (Du Sautoy) | ✅ |
+| la cuisine méditerranéenne | *Atlas de…* | ❌ (aucun document) |
+
+**7/10 pertinentes**, 2 hors sujet et 1 requête **sans document** qui rend du bruit. Les erreurs
+sont **lexicales** : « sécurité » et « histoire » dominent des livres qui les contiennent sans être
+le sujet ; et un index de mots ne sait pas dire « je n'ai pas ce livre ». C'est le prochain
+chantier (Phase A2) : un **seuil** de non-réponse et un **banc sémantique**. Le jugement est celui
+de l'auteur, pas un gold.
+
 ### 4 quinquies. Les accents repliés — l'usage réel
 
 L'utilisateur tape rarement les accents. Les mots sont **repliés à l'indexation et à la requête**
@@ -172,7 +195,7 @@ python3 tools/drave_quotidien.py index-livre          # (re)construire l'index B
 python3 tools/drave_quotidien.py search-livre "apprendre Python programmation" --top 5
 python3 tools/drave_quotidien.py search-livre "Kant raison pure" --top 3 --json /tmp/kant.json
 python3 tools/drave_quotidien.py etat-biblio          # 17 537 documents, 16 300 signés, 1 237 erreurs
-python3 tools/drave_quotidien.py serve-recherche      # GET /cherche?q=...&top=5 et /etat (JSON)
+python3 tools/drave_quotidien.py serve-recherche      # http://127.0.0.1:8770/ (page), /cherche?q=… (JSON), /etat
 ```
 
 Le serveur HTTP (0 dépendance, 127.0.0.1) rend la bibliothèque **appelable** : `curl

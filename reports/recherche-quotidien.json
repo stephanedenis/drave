@@ -572,5 +572,12 @@
     "ms": 0.1
    }
   ]
+ },
+ "essai_main": {
+  "n": 10,
+  "pertinentes": 7,
+  "hors_sujet": 2,
+  "sans_document": 1,
+  "verdict": "jugement de l'auteur, pas un gold ; les erreurs sont lexicales (polysémie de « sécurité », « histoire ») et la requête sans document rend du bruit"
  }
 }
