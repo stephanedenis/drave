@@ -8,6 +8,16 @@ la couverture mesurée par langue (0,41 en / 0,77 fr).
 - **Les fiches** : [lot-100.md](../../reports/rapport-lot-100.md) · [lot-100.json](../../reports/lot-100.json).
 - **L'état** : [en-cours](../../docs/pilotage/en-cours.md).
 
+## Le banc sémantique
+
+**Les atomes traversent la langue.** Sur les **31 articles** de la DUDH (fra/eng), la signature
+d'un article français retrouve son article anglais par les **14 atomes** : cosinus centré **MRR
+0,3475**, **P@1 0,2581**, **p 0,0020**, **sans mots communs** (57 cognates retirés) ; le baseline
+**lexical** tombe de **0,842** à **0,235**, **sous** les atomes. Le verdict « le sens ne classe
+pas » valait pour les **titres** et le **reranking** ; au niveau de l'article, les atomes portent
+un signal **indépendant des mots**. [Fiche](../../reports/rapport-banc-semantique.md) ·
+[JSON](../../reports/banc-semantique.json).
+
 ## La bibliothèque interrogeable
 
 **7 335 textes, 0,3 ms.** L'index de termes du dossier vivant (299 329 termes, 4,06 M paires,

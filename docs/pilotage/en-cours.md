@@ -47,6 +47,15 @@
 
 ## Ce qui est en cours
 
+**N6.8 — le banc sémantique (30/11 00 h 30).** Les **14 atomes** apparient les traductions des **31
+articles** de la DUDH (fra/eng) : **cosinus centré MRR 0,3475**, **P@1 0,2581**, **p 0,0020**,
+**sans mots communs** (les 57 cognates retirés) ; le **lexical** tombe de **0,842** à **0,235**,
+sous les atomes. Les atomes **traversent la langue** au niveau de l'article — le verdict « le sens
+ne classe pas » valait pour les **titres** et le **reranking**, pas pour l'appariement
+interlingue. [Fiche](../../reports/rapport-banc-semantique.md) ·
+[JSON](../../reports/banc-semantique.json).
+
+
 **Phase A — la bibliothèque interrogeable (29/11 23 h 30).** L'index de termes des **7 335 textes
 distincts** (16 563 fichiers signés, **9 228 copies repliées par le hash RSN** ; dont 285 OCR ;
 299 329 termes, 4,06 M paires, 29,8 Mo) et la recherche **BM25** : **MRR@10 0,8917**, **P@5
@@ -81,7 +90,7 @@ textes courts, mesurer la fidélité (R4.4).
 |---|---|---|
 | portes | **96** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **886** / **1335** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **887** / **1337** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **136** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
