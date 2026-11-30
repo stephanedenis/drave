@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-29, 20 h 30 HNE (campagne OCR **FINIE** : 1 232 traités, 285 textes, 947 sans couche ; N6.7 mesuré ; portes **94/96**, 2 tolérées)**
+**Mis à jour : 2026-11-29, 22 h 15 HNE (Phase A : la bibliothèque est **interrogeable** — 16 278 textes, MRR 0,7617, P@5 1,0, 0,4 ms ; OCR fini ; N6.7 mesuré ; portes 94/96)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -46,6 +46,14 @@
 - **Bloquants** : heartbeat à rafraîchir. **Journal** : [la session](../../journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/).
 
 ## Ce qui est en cours
+
+**Phase A — la bibliothèque interrogeable (29/11 22 h 05).** L'index de termes des **16 278**
+documents signés (302 702 termes, 9,0 M paires, 59,6 Mo) et la recherche **BM25** : **MRR@10
+0,7617**, **P@5 1,0** sur 20 requêtes étiquetées, **0,4 ms** par requête ; le **bonus de titre**
+vaut **+0,098** de MRR ; le contrôle négatif rend **0**. `drave index-livre`, `search-livre`,
+`etat-biblio`. [Fiche](../../reports/rapport-recherche-quotidien.md) ·
+[JSON](../../reports/recherche-quotidien.json) · [plan d'usage](../pilotage/utilisation.md).
+
 
 **N6.7 — le pont dhātu × V14 est mesuré.** La table a priori 14 → 7 tient mot par mot sur 3 textes
 anglais sur 4 : Mandarin **0,447** (**p 0,0003**), *corpus_en* **0,313** (**p 0,0127**),

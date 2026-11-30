@@ -8,6 +8,15 @@ la couverture mesurée par langue (0,41 en / 0,77 fr).
 - **Les fiches** : [lot-100.md](../../reports/rapport-lot-100.md) · [lot-100.json](../../reports/lot-100.json).
 - **L'état** : [en-cours](../../docs/pilotage/en-cours.md).
 
+## La bibliothèque interrogeable
+
+**16 278 textes, 0,4 ms.** L'index de termes du dossier vivant (302 702 termes, 9,0 M paires,
+59,6 Mo) et la recherche BM25 : **MRR@10 0,7617**, **P@5 1,0** sur 20 requêtes étiquetées ; le
+**bonus de titre** vaut **+0,098** de MRR, les langages d'une lettre **+0,035** ; le contrôle
+négatif rend **0** ; le passage autour du mot est rendu en **0,93 s**. `drave search-livre`.
+[Fiche](../../reports/rapport-recherche-quotidien.md) ·
+[JSON](../../reports/recherche-quotidien.json).
+
 ## La campagne OCR
 
 **1 232 « texte vide », 285 textes.** Lancée à 11 h 59, finie à 16 h 40 : **1 232/1 232**

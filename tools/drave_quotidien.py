@@ -11,6 +11,9 @@ USAGE.
   python3 tools/drave_quotidien.py verify FICHIER.rsn.json [--sans-rust]
   python3 tools/drave_quotidien.py compose TEXTE.txt [--json]
   python3 tools/drave_quotidien.py search DOSSIER "requête" [--top 5] [--langue fr|en]
+  python3 tools/drave_quotidien.py index-livre            # l'index BM25 des 16 300 signés
+  python3 tools/drave_quotidien.py search-livre "requête" [--top 5] [--json]
+  python3 tools/drave_quotidien.py etat-biblio            # l'état du dossier vivant
   python3 tools/drave_quotidien.py chat [options de tools/chat.py]
   python3 tools/drave_quotidien.py serve [--port 8766]
   python3 tools/drave_quotidien.py aide | version
@@ -213,6 +216,44 @@ def cmd_serve(a) -> int:
     return subprocess.run([str(rust), "--drvm-serve", str(RACINE / modele), str(a.port)]).returncode
 
 
+def cmd_index_livre(a) -> int:
+    return subprocess.run([sys.executable, str(RACINE / "tools/recherche.py"),
+                           "--construire"]).returncode
+
+
+def cmd_search_livre(a) -> int:
+    cmd = [sys.executable, str(RACINE / "tools/recherche.py"),
+           "--requete", a.requete, "--top", str(a.top)]
+    if a.json:
+        cmd += ["--json", a.json]
+    return subprocess.run(cmd).returncode
+
+
+def cmd_etat_biblio(a) -> int:
+    import collections
+    vus, lignes = set(), []
+    for l in open(RACINE / "work/dossier-vivant/index.jsonl", encoding="utf-8"):
+        x = json.loads(l)
+        if x.get("id") in vus:      # les doublons de démarrage de la première passe
+            continue
+        vus.add(x.get("id"))
+        lignes.append(x)
+    ok = [x for x in lignes if not x.get("erreur")]
+    langs = collections.Counter(x.get("langue") or "?" for x in ok)
+    src = collections.Counter(x.get("source") for x in lignes)
+    cov = [x["couverture"] for x in ok if x.get("couverture") is not None]
+    termes = RACINE / "work/dossier-vivant/termes.jsonl"
+    n_termes = sum(1 for _ in open(termes, encoding="utf-8")) if termes.exists() else 0
+    print(f"bibliothèque : {len(lignes)} documents · {len(ok)} signés · "
+          f"{len(lignes) - len(ok)} erreurs")
+    print(f"langues : {dict(langs.most_common())}")
+    print(f"sources : {dict(src.most_common())}")
+    if cov:
+        print(f"couverture moyenne : {sum(cov) / len(cov):.4f}")
+    print(f"index de termes : {n_termes} documents")
+    return 0
+
+
 def cmd_aide(a) -> int:
     print(__doc__)
     return 0
@@ -230,6 +271,9 @@ def main() -> int:
     p = sub.add_parser("verify", help="vérifier un document RSN (les deux codecs)"); p.add_argument("fichier"); p.add_argument("--sans-rust", action="store_true"); p.set_defaults(f=cmd_verify)
     p = sub.add_parser("compose", help="composer un texte (M→F→N)"); p.add_argument("fichier"); p.add_argument("--json"); p.set_defaults(f=cmd_compose)
     p = sub.add_parser("search", help="chercher par le sens dans un dossier de RSN"); p.add_argument("dossier"); p.add_argument("requete"); p.add_argument("--top", type=int, default=5); p.add_argument("--langue", choices=["fr", "en"], default="fr"); p.set_defaults(f=cmd_search)
+    p = sub.add_parser("index-livre", help="construire l'index BM25 de la bibliothèque"); p.set_defaults(f=cmd_index_livre)
+    p = sub.add_parser("search-livre", help="chercher par les mots dans la bibliothèque"); p.add_argument("requete"); p.add_argument("--top", type=int, default=5); p.add_argument("--json"); p.set_defaults(f=cmd_search_livre)
+    p = sub.add_parser("etat-biblio", help="l'état du dossier vivant"); p.set_defaults(f=cmd_etat_biblio)
     p = sub.add_parser("chat", help="parler au modèle (tools/chat.py)"); p.add_argument("reste", nargs=argparse.REMAINDER); p.set_defaults(f=cmd_chat)
     p = sub.add_parser("serve", help="le serveur DRVM du moteur Rust"); p.add_argument("--port", type=int, default=8766); p.add_argument("--modele"); p.set_defaults(f=cmd_serve)
     p = sub.add_parser("aide", help="l'aide"); p.set_defaults(f=cmd_aide)
