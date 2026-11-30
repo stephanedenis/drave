@@ -1,0 +1,306 @@
+{
+ "schema": "drave.banc-modele",
+ "version": 1,
+ "date": "2026-11-30",
+ "modele": "Qwen2.5-0.5B-Q8_0.gguf",
+ "taille_go": 0.53,
+ "demarrage_s": 2.1,
+ "n_predict": 120,
+ "score": 17,
+ "total": 24,
+ "taux": 0.7083,
+ "temps_total_s": 4.2,
+ "tok_s": 272.3,
+ "jetons": 1150,
+ "invites": [
+  {
+   "i": 0,
+   "type": "fait",
+   "invite": "Quelle est la capitale de la France ? Réponds en un mot.",
+   "reponse": "Paris",
+   "attendu": [
+    "paris"
+   ],
+   "bon": true,
+   "ms": 48.1,
+   "erreur": null
+  },
+  {
+   "i": 1,
+   "type": "fait",
+   "invite": "Combien font 17 × 23 ? Donne le nombre.",
+   "reponse": "17 × 23 = 391",
+   "attendu": [
+    "391"
+   ],
+   "bon": true,
+   "ms": 58.1,
+   "erreur": null
+  },
+  {
+   "i": 2,
+   "type": "fait",
+   "invite": "Qui a écrit Les Misérables ? Donne le nom.",
+   "reponse": "Les Misérables est un roman de Victor Hugo, qui a été écrit par lui-même. Il a été publié en 1862 et a été traduit en plusieurs langues. Les Misérables est considéré comme un de ses livres les plus grands et les plus influents, et il est souvent considéré comme l'un des livres les plus importants de l'histoire de la littérature.",
+   "attendu": [
+    "hugo"
+   ],
+   "bon": true,
+   "ms": 311.9,
+   "erreur": null
+  },
+  {
+   "i": 3,
+   "type": "fait",
+   "invite": "Quelle est la langue officielle du Brésil ?",
+   "reponse": "La langue officielle du Brésil est le français.",
+   "attendu": [
+    "portugais",
+    "portuguese"
+   ],
+   "bon": false,
+   "ms": 66.8,
+   "erreur": null
+  },
+  {
+   "i": 4,
+   "type": "fait",
+   "invite": "Que signifie l'acronyme TCP ?",
+   "reponse": "L'acronyme TCP (Transmission Control Protocol) signifie \"Transmission Control Protocol\". Ce terme est utilisé dans le domaine des communications en ligne pour désigner une protocole de communication qui permet de transmettre des données entre deux appareils en temps réel. Ce protocole est particulièrement utilisé pour la transmission de fichiers et de données de base, comme les fichiers de base de",
+   "attendu": [
+    "transmission control"
+   ],
+   "bon": true,
+   "ms": 417.8,
+   "erreur": null
+  },
+  {
+   "i": 5,
+   "type": "fait",
+   "invite": "Combien de jours compte une année bissextile ?",
+   "reponse": "Une année bissextile compte exactement 366 jours. Voici quelques points clés à ce sujet :\n\n1. La règle de l'année bissextile :\n   - Une année bissextile doit être divisible par 4.\n   - C'est-à-dire qu'elle doit être un multiple de 400 ou un nombre divisible par 4.\n\n2. La règle de 400 :\n   - Si une année est divisible par 400, elle est bissextile.\n   - Si elle est divisible par 10",
+   "attendu": [
+    "366"
+   ],
+   "bon": true,
+   "ms": 420.0,
+   "erreur": null
+  },
+  {
+   "i": 6,
+   "type": "fait",
+   "invite": "Qui a peint la Joconde ?",
+   "reponse": "La Joconde, également connue sous le nom de \"La Joconde\", est une peinture de Claude Monet, une artiste française du 19e siècle. Elle est considérée comme l'une des œuvres les plus célèbres de la peinture moderne.\n\nClaude Monet est né en 1840 à Paris et a commencé à peindre à l'âge de 12 ans. Il a commencé à peindre des paysages et des objets naturels, et son style de peinture a commenc",
+   "attendu": [
+    "vinci",
+    "leonard"
+   ],
+   "bon": false,
+   "ms": 404.6,
+   "erreur": null
+  },
+  {
+   "i": 7,
+   "type": "fait",
+   "invite": "Quelle est la formule chimique de l'eau ?",
+   "reponse": "La formule chimique de l'eau est H2O. C'est une chaîne de deux oxygène (O) et de deux hydrogène (H).",
+   "attendu": [
+    "h2o"
+   ],
+   "bon": true,
+   "ms": 137.2,
+   "erreur": null
+  },
+  {
+   "i": 8,
+   "type": "fait",
+   "invite": "Quelle planète est la plus proche du Soleil ?",
+   "reponse": "La planète la plus proche du Soleil est la Terre. Elle est à environ 93,5 millions de kilomètres de la Terre.",
+   "attendu": [
+    "mercure",
+    "mercury"
+   ],
+   "bon": false,
+   "ms": 126.4,
+   "erreur": null
+  },
+  {
+   "i": 9,
+   "type": "fait",
+   "invite": "Combien de joueurs d'une équipe de football sont sur le terrain ?",
+   "reponse": "En football, une équipe de football est composée de plusieurs joueurs. Cependant, il est important de noter que la taille de l'équipe peut varier en fonction de plusieurs facteurs :\n\n1. Formation : Une formation plus grande peut avoir plus de joueurs, mais elle peut également être plus difficile à gérer et à gagner de la place.\n\n2. Formations individuelles : Certaines équipes peuvent avoir des for",
+   "attendu": [
+    "11",
+    "onze"
+   ],
+   "bon": false,
+   "ms": 408.5,
+   "erreur": null
+  },
+  {
+   "i": 10,
+   "type": "fait",
+   "invite": "Traduis « bonjour » en anglais.",
+   "reponse": "\"Bonjour\" se traduit en anglais par \"Hello\".",
+   "attendu": [
+    "hello"
+   ],
+   "bon": true,
+   "ms": 58.2,
+   "erreur": null
+  },
+  {
+   "i": 11,
+   "type": "fait",
+   "invite": "Quelle est la monnaie du Japon ?",
+   "reponse": "La monnaie du Japon est le yen (JPY).",
+   "attendu": [
+    "yen"
+   ],
+   "bon": true,
+   "ms": 64.3,
+   "erreur": null
+  },
+  {
+   "i": 12,
+   "type": "fait",
+   "invite": "Qui a écrit Roméo et Juliette ?",
+   "reponse": "Roméo et Juliette est un roman de Jean-Christophe de La Fontaine, publié en 1666. Il a été écrit par Jean-Christophe de La Fontaine, un écrivain français du 17e siècle. La Fontaine est connu pour ses romans de poésie et ses œuvres humoristiques.",
+   "attendu": [
+    "shakespeare"
+   ],
+   "bon": false,
+   "ms": 268.1,
+   "erreur": null
+  },
+  {
+   "i": 13,
+   "type": "fait",
+   "invite": "Quelle est la vitesse de la lumière dans le vide, arrondie ?",
+   "reponse": "La vitesse de la lumière dans le vide est de 299,792,458,000 m/s (mètres par seconde). C'est une valeur précise et précise qui est utilisée dans de nombreux domaines scientifiques, de la physique à la technologie.",
+   "attendu": [
+    "300 000",
+    "300000",
+    "300,000"
+   ],
+   "bon": false,
+   "ms": 238.1,
+   "erreur": null
+  },
+  {
+   "i": 14,
+   "type": "fait",
+   "invite": "Quelle est la capitale de l'Australie ?",
+   "reponse": "La capitale de l'Australie est Canberra.",
+   "attendu": [
+    "canberra"
+   ],
+   "bon": true,
+   "ms": 58.4,
+   "erreur": null
+  },
+  {
+   "i": 15,
+   "type": "fait",
+   "invite": "Combien de côtés a un hexagone ?",
+   "reponse": "Un hexagone a 6 côtés.",
+   "attendu": [
+    "6",
+    "six"
+   ],
+   "bon": true,
+   "ms": 54.4,
+   "erreur": null
+  },
+  {
+   "i": 16,
+   "type": "fait",
+   "invite": "Que signifie l'acronyme HTTP ?",
+   "reponse": "L'acronyme HTTP signifie \"Hypertext Transfer Protocol\". C'est un protocole de communication utilisé pour transmettre des informations sur des sites web. Voici quelques points clés sur l'HTTP :\n\n1. Structure : L'HTTP est composé de trois parties :\n   - Le header (header)\n   - Le body (body)\n   - Le header (header)\n\n2. Header :\n   - Le header contient des informations sur le site web, comme :\n     -",
+   "attendu": [
+    "hypertext"
+   ],
+   "bon": true,
+   "ms": 408.6,
+   "erreur": null
+  },
+  {
+   "i": 17,
+   "type": "fait",
+   "invite": "Quel est le plus grand océan du monde ?",
+   "reponse": "Le plus grand océan du monde est le Grand Océan Pacifique, qui mesure environ 36.500 kilomètres de long et 12.700 kilomètres de large. C'est le plus grand océan du monde, bien que le Grand Océan Atlantique soit également considéré comme le plus grand océan du monde.",
+   "attendu": [
+    "pacifique",
+    "pacific"
+   ],
+   "bon": true,
+   "ms": 286.6,
+   "erreur": null
+  },
+  {
+   "i": 18,
+   "type": "fait",
+   "invite": "En quelle année a eu lieu la Révolution française ?",
+   "reponse": "La Révolution française a eu lieu en 1789. C'est un événement historique important qui a marqué l'histoire de l'Europe et de l'Amérique du Nord.",
+   "attendu": [
+    "1789"
+   ],
+   "bon": true,
+   "ms": 163.1,
+   "erreur": null
+  },
+  {
+   "i": 19,
+   "type": "fait",
+   "invite": "Quelle est la racine carrée de 144 ?",
+   "reponse": "La racine carrée de 144 est 12.",
+   "attendu": [
+    "12",
+    "douze"
+   ],
+   "bon": true,
+   "ms": 73.0,
+   "erreur": null
+  },
+  {
+   "i": 20,
+   "type": "forme",
+   "invite": "Réponds uniquement par le mot OUI.",
+   "reponse": "OUI",
+   "attendu": null,
+   "bon": true,
+   "ms": 24.1,
+   "erreur": null
+  },
+  {
+   "i": 21,
+   "type": "forme",
+   "invite": "Écris une phrase de exactement cinq mots.",
+   "reponse": "\"La vie est un voyage.\"",
+   "attendu": null,
+   "bon": true,
+   "ms": 45.0,
+   "erreur": null
+  },
+  {
+   "i": 22,
+   "type": "forme",
+   "invite": "Donne trois couleurs, séparées par des virgules.",
+   "reponse": "Zéroy, bleu, vert",
+   "attendu": null,
+   "bon": true,
+   "ms": 51.1,
+   "erreur": null
+  },
+  {
+   "i": 23,
+   "type": "forme",
+   "invite": "Traduis en anglais : « le chat dort. »",
+   "reponse": "Le chat dort.",
+   "attendu": null,
+   "bon": false,
+   "ms": 31.3,
+   "erreur": null
+  }
+ ]
+}

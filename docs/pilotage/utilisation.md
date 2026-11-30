@@ -161,8 +161,10 @@ d'une seconde, et la fiche dit **ce qui pourrait la rendre fausse**.
 
 ### Phase C — le modèle au service du sens *(les mois)*
 
-- **Le 3–7 B** (quantifié) pour la qualité des réponses ; le lexique (0,86 Mo) pour la couverture ; le natif plus
-  grand **seulement si** le lecteur le justifie (N5 reste gelé).
+- ✅ **Le 3–7 B est mesuré** : Qwen2.5-3B-Instruct **23/24 (95,8 %) à 123 tok/s**, le 7B **23/24**
+  à 71 tok/s, le 0,5 B **17/24** (hallucinations) — **le 3 B est recommandé** (2,1 Go, 0 $, GPU
+  2× RTX 5000). Le lexique (0,86 Mo) reste la couverture ; le natif plus grand **seulement si** le
+  lecteur le justifie (N5 gelé).
 - **La mesure** : la corr. du lexique sur les documents réels, les statuts, le transfert.
 
 ### Phase D — le produit *(les trimestres)*

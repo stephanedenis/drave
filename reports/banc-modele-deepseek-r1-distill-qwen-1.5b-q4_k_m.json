@@ -1,0 +1,306 @@
+{
+ "schema": "drave.banc-modele",
+ "version": 1,
+ "date": "2026-11-30",
+ "modele": "deepseek-r1-distill-qwen-1.5b-q4_k_m.gguf",
+ "taille_go": 1.12,
+ "demarrage_s": 2.1,
+ "n_predict": 512,
+ "score": 10,
+ "total": 24,
+ "taux": 0.4167,
+ "temps_total_s": 26.1,
+ "tok_s": 200.1,
+ "jetons": 5229,
+ "invites": [
+  {
+   "i": 0,
+   "type": "fait",
+   "invite": "Quelle est la capitale de la France ? Réponds en un mot.",
+   "reponse": "\n\nLa capitale de la France est Paris.",
+   "attendu": [
+    "paris"
+   ],
+   "bon": true,
+   "ms": 1912.1,
+   "erreur": null
+  },
+  {
+   "i": 1,
+   "type": "fait",
+   "invite": "Combien font 17 × 23 ? Donne le nombre.",
+   "reponse": "\n\nPour calculer \\(17 \\times 23\\), suivons les étapes suivantes :\n\n1. **Découpage de 23 en somme de deux nombres plus simples :**\n   \\[\n   23 = 20 + 3\n   \\]\n\n2. **Calcul de \\(17 \\times 20\\) :**\n   \\[\n   17 \\times 20 = 340\n   \\]\n\n3. **Calcul de \\(17 \\times 3\\) :**\n   \\[\n   17 \\times 3 = 51\n   \\]\n\n4. **Addition des deux résultats précédents :**\n   \\[\n   340 + 51 = 391\n   \\]\n\n**Réponse finale :**\n\\[\n\\",
+   "attendu": [
+    "391"
+   ],
+   "bon": true,
+   "ms": 1333.6,
+   "erreur": null
+  },
+  {
+   "i": 2,
+   "type": "fait",
+   "invite": "Qui a écrit Les Misérables ? Donne le nom.",
+   "reponse": "",
+   "attendu": [
+    "hugo"
+   ],
+   "bon": false,
+   "ms": 2338.2,
+   "erreur": null
+  },
+  {
+   "i": 3,
+   "type": "fait",
+   "invite": "Quelle est la langue officielle du Brésil ?",
+   "reponse": "\n\nLa langue officielle du Brésil est la français.",
+   "attendu": [
+    "portugais",
+    "portuguese"
+   ],
+   "bon": false,
+   "ms": 102.0,
+   "erreur": null
+  },
+  {
+   "i": 4,
+   "type": "fait",
+   "invite": "Que signifie l'acronyme TCP ?",
+   "reponse": "\n\nTCP stands for **Transmission Control Protocol**. C'est un protocol de transmission qui sert à transmettre des données de manière sécurisée entre des stations dans un network. TCP permet de gérer l'ordre d'arrêt des flèches de transmission, permet de stocker et de déséposer des packets, et permet de gérer l'ordre d'arrêt des contenus. Il est utilisé par les stations client-side (par exemple, des",
+   "attendu": [
+    "transmission control"
+   ],
+   "bon": true,
+   "ms": 545.3,
+   "erreur": null
+  },
+  {
+   "i": 5,
+   "type": "fait",
+   "invite": "Combien de jours compte une année bissextile ?",
+   "reponse": "\n\nPour déterminer le nombre de jours dans une année bissextile, suivons les étapes suivantes :\n\n1. **Identifier la longueur d'une année normale :**\n   - Une année normale a **365 jours**.\n\n2. **Identifier la longueur d'une année bissextile :**\n   - Une année bissextile a **366 jours**.\n\n3. **Calculer le nombre de jours supplémentaires dans une année bissextile :**\n   - On soustrait les jours de l'",
+   "attendu": [
+    "366"
+   ],
+   "bon": true,
+   "ms": 1312.2,
+   "erreur": null
+  },
+  {
+   "i": 6,
+   "type": "fait",
+   "invite": "Qui a peint la Joconde ?",
+   "reponse": "\n\nJe n'ai pas accès aux peintures de l'homme humain, mais je peux vous expliquer des concepts ou des theories liées à la painting de Joconde si vous avez besoin de plus de détails sur un topic spécifique. Si vous avez une question ou besoin d'aide avec un thème spécifique, n'hésitez pas à me le dire ! 😊",
+   "attendu": [
+    "vinci",
+    "leonard"
+   ],
+   "bon": false,
+   "ms": 390.5,
+   "erreur": null
+  },
+  {
+   "i": 7,
+   "type": "fait",
+   "invite": "Quelle est la formule chimique de l'eau ?",
+   "reponse": "\n\nLa formule chimique de l'eau est **H₂O**. Cela signifie que l'eau est formée de deux atoms de hydrogen et un atom de oxygen, bonding entre eux. \n\n**Réponse finale :**\n\nLa formule chimique de l'eau est \\boxed{H_2O}.",
+   "attendu": [
+    "h2o"
+   ],
+   "bon": false,
+   "ms": 937.5,
+   "erreur": null
+  },
+  {
+   "i": 8,
+   "type": "fait",
+   "invite": "Quelle planète est la plus proche du Soleil ?",
+   "reponse": "\n\nLa planète la plus proche du Soleil est l'Éarth.",
+   "attendu": [
+    "mercure",
+    "mercury"
+   ],
+   "bon": false,
+   "ms": 1814.1,
+   "erreur": null
+  },
+  {
+   "i": 9,
+   "type": "fait",
+   "invite": "Combien de joueurs d'une équipe de football sont sur le terrain ?",
+   "reponse": "",
+   "attendu": [
+    "11",
+    "onze"
+   ],
+   "bon": false,
+   "ms": 2337.8,
+   "erreur": null
+  },
+  {
+   "i": 10,
+   "type": "fait",
+   "invite": "Traduis « bonjour » en anglais.",
+   "reponse": "\n\nThe French word \"bonjour\" translates to \"hello\" in English.",
+   "attendu": [
+    "hello"
+   ],
+   "bon": true,
+   "ms": 501.8,
+   "erreur": null
+  },
+  {
+   "i": 11,
+   "type": "fait",
+   "invite": "Quelle est la monnaie du Japon ?",
+   "reponse": "\n\nLa monnaie du Japon est la monnaie française, souvent appelte als \"Euro\". Elle est un système de valueuri de monnaie qui a été inflétable par l'Union européenne pour éviter les taxes sur les produits importés par les pays européens. Le Euro a été introducté en 2002 à l'usages de la France, et il est actuellement utilisé par plusieurs pays européux.",
+   "attendu": [
+    "yen"
+   ],
+   "bon": false,
+   "ms": 466.3,
+   "erreur": null
+  },
+  {
+   "i": 12,
+   "type": "fait",
+   "invite": "Qui a écrit Roméo et Juliette ?",
+   "reponse": "\n\nRoméo and Juliette are fictional characters from the TV show \"The Office.\" Roméo is a former employee who moved to Canada and became a successful business owner. Juliette is the wife of Roméo's brother, Michael, and is known for her role as a former colleague of Roméo. Both characters are part of the show's story and have their own unique personalities and backgrounds.",
+   "attendu": [
+    "shakespeare"
+   ],
+   "bon": false,
+   "ms": 1558.3,
+   "erreur": null
+  },
+  {
+   "i": 13,
+   "type": "fait",
+   "invite": "Quelle est la vitesse de la lumière dans le vide, arrondie ?",
+   "reponse": "\n\nPour déterminer la vitesse de la lumière dans le vide, suivons les étapes suivantes :\n\n1. **Identifier la vitesse de la lumière dans le matériau :**\n   \n   La vitesse de la lumière dans le matériau est approximative à **\\(2,00 \\times 10^8 \\, \\text{m/s}\\)**.\n\n2. **Identifier la vitesse de la lumière dans le vide :**\n   \n   La vitesse de la lumière dans le vide est approximative à **\\(2,99792 \\tim",
+   "attendu": [
+    "300 000",
+    "300000",
+    "300,000"
+   ],
+   "bon": false,
+   "ms": 2319.2,
+   "erreur": null
+  },
+  {
+   "i": 14,
+   "type": "fait",
+   "invite": "Quelle est la capitale de l'Australie ?",
+   "reponse": "\n\nLa capitale de l'Australie est Sydney.",
+   "attendu": [
+    "canberra"
+   ],
+   "bon": false,
+   "ms": 97.0,
+   "erreur": null
+  },
+  {
+   "i": 15,
+   "type": "fait",
+   "invite": "Combien de côtés a un hexagone ?",
+   "reponse": "\n\nPour déterminer le nombre de côtés d'un hexagone, suivons les étapes suivantes :\n\n1. **Definition du Polygone :**\n   - Un polygone est un figure plane formée par des segments de ligne connectés entre eux.\n\n2. **Définition du Hexagone :**\n   - Un hexagone est un polygone qui a six côtés.\n\n3. **Conclusion :**\n   - Comme un hexagone est formé de six segments de ligne, il a **six côtés**.\n\n**Réponse",
+   "attendu": [
+    "6",
+    "six"
+   ],
+   "bon": true,
+   "ms": 1180.0,
+   "erreur": null
+  },
+  {
+   "i": 16,
+   "type": "fait",
+   "invite": "Que signifie l'acronyme HTTP ?",
+   "reponse": "\n\nL'acronyme HTTP signifie \"Hyper Text Transfer Protocol\". Il est utilisé pour communicate des informations entre machines de network (l'ordinateur, le serveur, etc.) pour transmettre des fichiers hypertextes. Les termes \"hyper\" et \"text\" renforcent cette signification, car les messages hypertextes incluent des textes sur des images, des tables, etc.",
+   "attendu": [
+    "hypertext"
+   ],
+   "bon": true,
+   "ms": 429.3,
+   "erreur": null
+  },
+  {
+   "i": 17,
+   "type": "fait",
+   "invite": "Quel est le plus grand océan du monde ?",
+   "reponse": "\n\nLe plus grand océan du monde est l'océanat, une montagne de 1 500 000 km² située au Napoléon Field en États-Unis. Il est situé au bordered de l'Amérique sur l' Atlantic et du Canada sur l' Atlantic-Ocean.",
+   "attendu": [
+    "pacifique",
+    "pacific"
+   ],
+   "bon": false,
+   "ms": 383.7,
+   "erreur": null
+  },
+  {
+   "i": 18,
+   "type": "fait",
+   "invite": "En quelle année a eu lieu la Révolution française ?",
+   "reponse": "\n\nThe French Revolution took place from September 1789 to December 1789. It began in September when the monarchy was weakened and ended in December when the king was restored. Therefore, the entire event occurred in the year 1789.",
+   "attendu": [
+    "1789"
+   ],
+   "bon": true,
+   "ms": 2340.9,
+   "erreur": null
+  },
+  {
+   "i": 19,
+   "type": "fait",
+   "invite": "Quelle est la racine carrée de 144 ?",
+   "reponse": "\n\nPour trouver la racine carrée de 144, suivons les étapes suivantes :\n\n1. **Identifiez un nombre entier qui, lorsqu'il est multiplié par lui-même, donne 144.**\n\n   - **12 × 12 = 144**\n\n2. **Ainsi, la racine carrée de 144 est 12.**\n\n\\[\n\\sqrt{144} = 12\n\\]\n\n**Réponse finale :**\n\n\\[\n\\boxed{12}\n\\]",
+   "attendu": [
+    "12",
+    "douze"
+   ],
+   "bon": true,
+   "ms": 969.4,
+   "erreur": null
+  },
+  {
+   "i": 20,
+   "type": "forme",
+   "invite": "Réponds uniquement par le mot OUI.",
+   "reponse": "\n\nOUI",
+   "attendu": null,
+   "bon": true,
+   "ms": 328.0,
+   "erreur": null
+  },
+  {
+   "i": 21,
+   "type": "forme",
+   "invite": "Écris une phrase de exactement cinq mots.",
+   "reponse": "\n\n\"I am here.\"",
+   "attendu": null,
+   "bon": false,
+   "ms": 532.9,
+   "erreur": null
+  },
+  {
+   "i": 22,
+   "type": "forme",
+   "invite": "Donne trois couleurs, séparées par des virgules.",
+   "reponse": "",
+   "attendu": null,
+   "bon": false,
+   "ms": 2002.4,
+   "erreur": "Remote end closed connection without response"
+  },
+  {
+   "i": 23,
+   "type": "forme",
+   "invite": "Traduis en anglais : « le chat dort. »",
+   "reponse": "",
+   "attendu": null,
+   "bon": false,
+   "ms": 0.5,
+   "erreur": "<urlopen error [Errno 111] Connection refused>"
+  }
+ ]
+}

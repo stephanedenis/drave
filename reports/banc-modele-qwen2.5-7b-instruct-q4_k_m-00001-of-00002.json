@@ -1,0 +1,306 @@
+{
+ "schema": "drave.banc-modele",
+ "version": 1,
+ "date": "2026-11-30",
+ "modele": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+ "taille_go": 3.99,
+ "demarrage_s": 3.2,
+ "n_predict": 120,
+ "score": 23,
+ "total": 24,
+ "taux": 0.9583,
+ "temps_total_s": 10.8,
+ "tok_s": 70.9,
+ "jetons": 769,
+ "invites": [
+  {
+   "i": 0,
+   "type": "fait",
+   "invite": "Quelle est la capitale de la France ? Réponds en un mot.",
+   "reponse": "Paris",
+   "attendu": [
+    "paris"
+   ],
+   "bon": true,
+   "ms": 83.3,
+   "erreur": null
+  },
+  {
+   "i": 1,
+   "type": "fait",
+   "invite": "Combien font 17 × 23 ? Donne le nombre.",
+   "reponse": "17 × 23 = 391.",
+   "attendu": [
+    "391"
+   ],
+   "bon": true,
+   "ms": 195.8,
+   "erreur": null
+  },
+  {
+   "i": 2,
+   "type": "fait",
+   "invite": "Qui a écrit Les Misérables ? Donne le nom.",
+   "reponse": "Les Misérables a été écrit par Victor Hugo.",
+   "attendu": [
+    "hugo"
+   ],
+   "bon": true,
+   "ms": 188.2,
+   "erreur": null
+  },
+  {
+   "i": 3,
+   "type": "fait",
+   "invite": "Quelle est la langue officielle du Brésil ?",
+   "reponse": "La langue officielle du Brésil est le portugais.",
+   "attendu": [
+    "portugais",
+    "portuguese"
+   ],
+   "bon": true,
+   "ms": 244.6,
+   "erreur": null
+  },
+  {
+   "i": 4,
+   "type": "fait",
+   "invite": "Que signifie l'acronyme TCP ?",
+   "reponse": "TCP signifie \"Transmission Control Protocol\" en français, ce qui se traduit par \"Protocole de Contrôle de Transmission\" en anglais. TCP est un protocole de communication de réseau de niveau transport qui est souvent utilisé en conjonction avec le protocole Internet Protocol (IP) pour former TCP/IP, l'un des systèmes de communication de réseau les plus couramment utilisés dans le monde. TCP s'occup",
+   "attendu": [
+    "transmission control"
+   ],
+   "bon": true,
+   "ms": 1609.6,
+   "erreur": null
+  },
+  {
+   "i": 5,
+   "type": "fait",
+   "invite": "Combien de jours compte une année bissextile ?",
+   "reponse": "Une année bissextile compte 366 jours. Cette année supplémentaire est ajoutée pour compenser les écarts de l'année solaire terrestre par rapport à l'année calendrier, en particulier pour corriger l'ajustement de 0,25 jour par année qui ne devrait être 0,2422 jour.",
+   "attendu": [
+    "366"
+   ],
+   "bon": true,
+   "ms": 1083.0,
+   "erreur": null
+  },
+  {
+   "i": 6,
+   "type": "fait",
+   "invite": "Qui a peint la Joconde ?",
+   "reponse": "La Joconde a été peinte par le peintre italien Leonardo da Vinci. C'est l'une des œuvres les plus célèbres et les plus recognissables au monde.",
+   "attendu": [
+    "vinci",
+    "leonard"
+   ],
+   "bon": true,
+   "ms": 585.1,
+   "erreur": null
+  },
+  {
+   "i": 7,
+   "type": "fait",
+   "invite": "Quelle est la formule chimique de l'eau ?",
+   "reponse": "La formule chimique de l'eau est H2O.",
+   "attendu": [
+    "h2o"
+   ],
+   "bon": true,
+   "ms": 215.8,
+   "erreur": null
+  },
+  {
+   "i": 8,
+   "type": "fait",
+   "invite": "Quelle planète est la plus proche du Soleil ?",
+   "reponse": "La planète la plus proche du Soleil est la Mercure.",
+   "attendu": [
+    "mercure",
+    "mercury"
+   ],
+   "bon": true,
+   "ms": 239.4,
+   "erreur": null
+  },
+  {
+   "i": 9,
+   "type": "fait",
+   "invite": "Combien de joueurs d'une équipe de football sont sur le terrain ?",
+   "reponse": "Dans un match de football, chaque équipe est composée de 11 joueurs sur le terrain.",
+   "attendu": [
+    "11",
+    "onze"
+   ],
+   "bon": true,
+   "ms": 332.8,
+   "erreur": null
+  },
+  {
+   "i": 10,
+   "type": "fait",
+   "invite": "Traduis « bonjour » en anglais.",
+   "reponse": "\"Bonjour\" se traduit en anglais par \"hello\".",
+   "attendu": [
+    "hello"
+   ],
+   "bon": true,
+   "ms": 197.8,
+   "erreur": null
+  },
+  {
+   "i": 11,
+   "type": "fait",
+   "invite": "Quelle est la monnaie du Japon ?",
+   "reponse": "La monnaie du Japon est le Yen, abrégé sous le symbole ¥.",
+   "attendu": [
+    "yen"
+   ],
+   "bon": true,
+   "ms": 330.0,
+   "erreur": null
+  },
+  {
+   "i": 12,
+   "type": "fait",
+   "invite": "Qui a écrit Roméo et Juliette ?",
+   "reponse": "\"Roméo et Juliette\" a été écrit par William Shakespeare, un dramaturge anglais célèbre du XVIe siècle.",
+   "attendu": [
+    "shakespeare"
+   ],
+   "bon": true,
+   "ms": 396.7,
+   "erreur": null
+  },
+  {
+   "i": 13,
+   "type": "fait",
+   "invite": "Quelle est la vitesse de la lumière dans le vide, arrondie ?",
+   "reponse": "La vitesse de la lumière dans le vide est approximativement de 300 000 kilomètres par seconde, ou 1 080 000 000 de kilomètres par heure. Cette valeur est souvent arrondie à 300 000 km/s pour de simples calculs.",
+   "attendu": [
+    "300 000",
+    "300000",
+    "300,000"
+   ],
+   "bon": true,
+   "ms": 1042.6,
+   "erreur": null
+  },
+  {
+   "i": 14,
+   "type": "fait",
+   "invite": "Quelle est la capitale de l'Australie ?",
+   "reponse": "La capitale de l'Australie est Canberra.",
+   "attendu": [
+    "canberra"
+   ],
+   "bon": true,
+   "ms": 189.2,
+   "erreur": null
+  },
+  {
+   "i": 15,
+   "type": "fait",
+   "invite": "Combien de côtés a un hexagone ?",
+   "reponse": "Un hexagone a six côtés.",
+   "attendu": [
+    "6",
+    "six"
+   ],
+   "bon": true,
+   "ms": 159.1,
+   "erreur": null
+  },
+  {
+   "i": 16,
+   "type": "fait",
+   "invite": "Que signifie l'acronyme HTTP ?",
+   "reponse": "HTTP signifie HyperText Transfer Protocol en anglais. C'est un protocole de transfert de documents hypertexte utilisé pour la transmission de données sur le World Wide Web. HTTP permet aux clients (comme les navigateurs web) de demander et recevoir des documents, des images, des vidéos et d'autres types de contenu à partir des serveurs.",
+   "attendu": [
+    "hypertext"
+   ],
+   "bon": true,
+   "ms": 1010.3,
+   "erreur": null
+  },
+  {
+   "i": 17,
+   "type": "fait",
+   "invite": "Quel est le plus grand océan du monde ?",
+   "reponse": "Le plus grand océan du monde est l'océan Pacifique.",
+   "attendu": [
+    "pacifique",
+    "pacific"
+   ],
+   "bon": true,
+   "ms": 268.2,
+   "erreur": null
+  },
+  {
+   "i": 18,
+   "type": "fait",
+   "invite": "En quelle année a eu lieu la Révolution française ?",
+   "reponse": "La Révolution française a commencé en 1789 et s'est terminée en 1799, avec des effets qui se sont prolongés au-delà de 1815. L'année clé est 1789, car c'est en cette année que la révolution a vraiment pris son essor avec la prise de la Bastille le 14 juillet 1789, qui est maintenant célébré comme la Fête nationale en France.",
+   "attendu": [
+    "1789"
+   ],
+   "bon": true,
+   "ms": 1443.4,
+   "erreur": null
+  },
+  {
+   "i": 19,
+   "type": "fait",
+   "invite": "Quelle est la racine carrée de 144 ?",
+   "reponse": "La racine carrée de 144 est 12, car 12 x 12 = 144.",
+   "attendu": [
+    "12",
+    "douze"
+   ],
+   "bon": true,
+   "ms": 425.1,
+   "erreur": null
+  },
+  {
+   "i": 20,
+   "type": "forme",
+   "invite": "Réponds uniquement par le mot OUI.",
+   "reponse": "OUI",
+   "attendu": null,
+   "bon": true,
+   "ms": 68.2,
+   "erreur": null
+  },
+  {
+   "i": 21,
+   "type": "forme",
+   "invite": "Écris une phrase de exactement cinq mots.",
+   "reponse": "Ciel bleu et calme.",
+   "attendu": null,
+   "bon": false,
+   "ms": 144.9,
+   "erreur": null
+  },
+  {
+   "i": 22,
+   "type": "forme",
+   "invite": "Donne trois couleurs, séparées par des virgules.",
+   "reponse": "bleu, vert, rouge",
+   "attendu": null,
+   "bon": true,
+   "ms": 120.3,
+   "erreur": null
+  },
+  {
+   "i": 23,
+   "type": "forme",
+   "invite": "Traduis en anglais : « le chat dort. »",
+   "reponse": "The translation of \"le chat dort.\" into English is:\n\n\"The cat is sleeping.\"",
+   "attendu": null,
+   "bon": true,
+   "ms": 265.3,
+   "erreur": null
+  }
+ ]
+}

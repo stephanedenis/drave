@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-30, 00 h 06 HNE (Phase A : la bibliothèque est **interrogeable** — 16 563 fichiers, **7 335 textes distincts** (9 228 copies, hash), BM25 **MRR 0,8917**, P@5 0,95, 0,3 ms ; le sens ne classe pas ; OCR 0/5→5/5 ; veille testée ; portes 94/96)**
+**Mis à jour : 2026-11-30, 09 h 00 HNE (Phase A : la bibliothèque est **interrogeable** — 16 563 fichiers, **7 335 textes distincts** (9 228 copies, hash), BM25 **MRR 0,8917**, P@5 0,95, 0,3 ms ; le sens ne classe pas ; OCR 0/5→5/5 ; veille testée ; portes 94/96)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -47,6 +47,13 @@
 
 ## Ce qui est en cours
 
+**Le modèle local 3–7 B (30/11 08 h 55).** Sur 24 invites, **Qwen2.5-3B-Instruct Q4_K_M** fait
+**23/24 (95,8 %)** à **123 tok/s**, le **7B** **23/24** à 71 tok/s, le **0,5 B** **17/24**
+(hallucinations : Brésil « français », Joconde « Monet »…) et le 1,5 B distill 10/24. GPU
+**2 × RTX 5000 (16 Go)**, démarrage 2 s. **Le 3 B est recommandé** (2,1 Go, 0 $). [Fiche](../../reports/rapport-modele-local.md) ·
+[JSON](../../reports/banc-modele-qwen2.5-3b-instruct-q4_k_m.json).
+
+
 **N6.8 — le banc sémantique (30/11 00 h 30).** Les **14 atomes** apparient les traductions des **31
 articles** de la DUDH (fra/eng) : **cosinus centré MRR 0,3475**, **P@1 0,2581**, **p 0,0020**,
 **sans mots communs** (les 57 cognates retirés) ; le **lexical** tombe de **0,842** à **0,235**,
@@ -90,7 +97,7 @@ textes courts, mesurer la fidélité (R4.4).
 |---|---|---|
 | portes | **96** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **887** / **1337** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **888** / **1341** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **136** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
