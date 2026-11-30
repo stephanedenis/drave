@@ -73,6 +73,17 @@ chaque ligne est un run complet, pas une estimation.
   est rendu en **0,93 s** (relecture du PDF) — « Gérard Swinnen Apprendre à programmer avec
   Python… Objet • Multithreading • Bases de données… ».
 
+### 4 bis. La fusion mot + sens — le négatif mesuré
+
+Le mode **sens** (les 14 degrés de la RSN, cosinus) a été mesuré sur le même banc : **MRR@10
+0,0000, P@5 0,0**, en français (le lexique) comme en anglais (le décomposeur). Il ne retrouve pas
+les titres : les 14 degrés sont un **résumé** du document, pas un index de retrieval. La **fusion**
+RRF (BM25 + sens, k = 60) fait **0,7242 / 0,9** — **sous** le BM25 seul (0,7617 / 1,0) : elle
+**dilue** les bons rangs. Le verdict est net : sur des requêtes **lexicales**, le BM25 seul gagne ;
+le sens ne s'ajoute pas par la fusion. La suite (Phase A2) : un **banc sémantique** (des questions
+sans mot-clé, avec une vérité), et un **reranking** par le profil d'atomes dans le top 50, pas par
+un second classement global.
+
 ## 5. Ce qui pourrait le rendre faux
 
 1. **20 requêtes lexicales étiquetées** : c'est un banc de **retrieval**, pas de **sémantique**. Il
@@ -108,8 +119,9 @@ et le statut — sans ouvrir un seul PDF. La RSN reste l'identité du document (
 l'index de termes est la **porte d'entrée**, pas la preuve. C'est la première brique du quotidien :
 la matière (16 585 textes signés) et l'accès (0,4 ms) sont là.
 
-**Ce qui manque encore pour la Phase A** : la **fusion mot + sens** (les 14 degrés + les 7 dhātu),
-le banc sémantique, et l'**indexation des 285 OCR** (ils demandent la ré-OCR avec texte).
+**Ce qui manque encore pour la Phase A** : la **fusion mot + sens** (mesurée **négative** ce
+soir : 0,0 en sens seul, 0,7242 en fusion), le **banc sémantique**, et l'**indexation des 285
+OCR** (ils demandent la ré-OCR avec texte).
 
 **Ligne de roadmap** : **R** (le lecteur : retrouver le document et le passage) et **D** (les
 données : le dossier vivant interrogeable).

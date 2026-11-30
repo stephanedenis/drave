@@ -1,0 +1,269 @@
+{
+ "n": 20,
+ "mrr@10": 0.0,
+ "p@5": 0.0,
+ "ms_moyen": 872.1,
+ "ms_median": 857.9,
+ "requetes": [
+  {
+   "requete": "WebSocket en temps réel",
+   "attendu": "WebSocket",
+   "rang": null,
+   "top": [
+    "f168681976_Das_filecontents_Paket∗.pdf",
+    "f159757024_Lorem_ipsum.pdf",
+    "f159582000_Chapter_1.pdf",
+    "f159619536_Chapter_1.pdf",
+    "f168682384_europecv__eine_inoffizielle_Dokumentklasse.pdf"
+   ],
+   "ms": 937.5
+  },
+  {
+   "requete": "Data Mesh architecture",
+   "attendu": "Data Mesh",
+   "rang": null,
+   "top": [
+    "catalogue_OLD_20260419/Tobias Oetiker, Ukrainian translation by Maksym Polyakov/The not so short introduction to LaTeX (1597)/The not so short introduction to LaTeX - Tobias Oetiker, Ukrainian translation by M.pdf",
+    "collection/000 Informatique/005 Logiciels/005.13 Langages/005.13 Oetiker 2003, The not so short introduction to LaTeX.pdf",
+    "catalogue/Tobias Oetiker, Ukrainian translation by Maksym Polyakov/The not so short introduction to LaTeX (4458)/The not so short introduction to LaTeX - Tobias Oetiker, Ukrainian translation by M.pdf",
+    "f167914224_OPmac_–_rozšiřující_makra_plainTEXu.pdf",
+    "f167829352_Prvni_setkani_s_TeXem.pdf"
+   ],
+   "ms": 855.0
+  },
+  {
+   "requete": "Street Coder",
+   "attendu": "Street Coder",
+   "rang": null,
+   "top": [
+    "catalogue/Tony Tokuya/C10-M52R (1105)/C10-M52R - Tony Tokuya.pdf",
+    "catalogue_OLD_20260419/Tony Tokuya/C10-M52R (531)/C10-M52R - Tony Tokuya.pdf",
+    "collection/000 Informatique/001 Connaissance/001.0 Import General/001.0 Tokuya, C10-M52R.pdf",
+    "Divers/Biblio/My Kindle Content/PPD42NS.pdf",
+    ".git/push_batch_4.txt"
+   ],
+   "ms": 862.3
+  },
+  {
+   "requete": "Google App Engine",
+   "attendu": "Google App Engine",
+   "rang": null,
+   "top": [
+    "catalogue/Inconnu(e)/B0B63L8JL7 EBOK (3739)/B0B63L8JL7 EBOK - Inconnu(e).epub",
+    "catalogue/Inconnu(e)/B016LIWYSK EBOK (2998)/B016LIWYSK EBOK - Inconnu(e).epub",
+    "catalogue/Inconnu(e)/B08DNV5VX4 EBOK (3597)/B08DNV5VX4 EBOK - Inconnu(e).epub",
+    "catalogue/Inconnu(e)/B00W0EQCC4 EBOK (2891)/B00W0EQCC4 EBOK - Inconnu(e).epub",
+    "catalogue/Inconnu(e)/B0B2LPZ91Y EBOK (3729)/B0B2LPZ91Y EBOK - Inconnu(e).epub"
+   ],
+   "ms": 930.9
+  },
+  {
+   "requete": "fundamentals of business",
+   "attendu": "Fundamentals of Business",
+   "rang": null,
+   "top": [
+    "collection/300 Sciences Sociales/370 Education/371.3 Formation/371.3 CamScanner, cours uml.pdf",
+    "catalogue/CamScanner/cours uml (40)/cours uml - CamScanner.pdf",
+    "Divers/Biblio/My Kindle Content/(manuscrit) cours_uml.pdf",
+    "catalogue_OLD_20260419/CamScanner/cours uml (2463)/cours uml - CamScanner.pdf",
+    "Divers/Biblio/My Kindle Content/Tensorflow for android developers - Joe Birch.pdf"
+   ],
+   "ms": 857.9
+  },
+  {
+   "requete": "Decoding Jung's metaphysics",
+   "attendu": "Decoding Jung",
+   "rang": null,
+   "top": [
+    "f215462560_Module_7.pdf",
+    "f214622088_Module_6.pdf",
+    "collection/000 Informatique/004 CS Linux/004.0 CS General/004.0 Inconnu(e) 2021, HBR, 50 Books.pdf",
+    "catalogue_OLD_20260419/50 Books/HBR - 50 Books (1068)/HBR - 50 Books - 50 Books.pdf",
+    "catalogue/Inconnu(e)/HBR - 50 Books (5870)/HBR - 50 Books - Inconnu(e).pdf"
+   ],
+   "ms": 857.9
+  },
+  {
+   "requete": "OCUP 2 certification",
+   "attendu": "OCUP 2",
+   "rang": null,
+   "top": [
+    "f699222952_Communication_lectronique.pdf",
+    "collection/700 Arts/700.0 Design UX/700.0 Hewitt 2019, Semantic Software Design.epub",
+    "catalogue/Adam Bellemare/Building Event-Driven Microservices (6518)/Building Event-Driven Microservices - Adam Bellemare.epub",
+    "catalogue/Eben Hewitt/Semantic Software Design (7133)/Semantic Software Design - Eben Hewitt.epub",
+    "collection/000 Informatique/005 Logiciels/005.3 Architecture/005.3 Bellemare 2020, Building event-driven microservices leveraging organizational data at scale.epub"
+   ],
+   "ms": 930.2
+  },
+  {
+   "requete": "Linux system programming",
+   "attendu": "Linux System Programming",
+   "rang": null,
+   "top": [
+    "f159836296_Persona_Description.pdf",
+    "collection/300 Sciences Sociales/370 Education/371.3 Formation/371.3 Firesmith, Method Framework for Engineering System Architectures (MFESA) One-Day Tutorial for.pdf",
+    "Divers/Biblio/My Kindle Content/MFESA-NDIA-SE.pdf",
+    "catalogue_OLD_20260419/Donald Firesmith/Method Framework for Engineering System Architectures (MFESA) One-Day Tutorial for SSTC'2009 (2446)/Method Framework for Engineering System Ar - Donald Firesmith.pdf",
+    "catalogue/Donald Firesmith/Method Framework for Engineering System Architectures (MFESA) One-Day Tutorial for SSTC'2009 (997)/Method Framework for Engineering System Ar - Donald Firesmith.pdf"
+   ],
+   "ms": 853.8
+  },
+  {
+   "requete": "The Art of R Programming",
+   "attendu": "The Art of R Programming",
+   "rang": null,
+   "top": [
+    "Divers/Biblio/My Kindle Content/Windows PowerShell Web Access.pdf",
+    "catalogue/Christian Hagel-Sorensen/Slide 1 (1396)/Slide 1 - Christian Hagel-Sorensen.pdf",
+    "catalogue_OLD_20260419/.caltrash/b/35/Slide 1 - Christian Hagel-Sorensen.pdf",
+    "catalogue_OLD_20260419/Christian Hagel-Sorensen/Slide 1 (529)/Slide 1 - Christian Hagel-Sorensen.pdf",
+    "catalogue_OLD_20260419/.caltrash/b/65/Slide 1 - Christian Hagel-Sorensen.pdf"
+   ],
+   "ms": 848.7
+  },
+  {
+   "requete": "client-side data storage",
+   "attendu": "Client-Side Data Storage",
+   "rang": null,
+   "top": [
+    "f201363448_Mike_Cohn.pdf",
+    "f206724128_BUS_-_Module_3_-_Worksheet.pdf",
+    "f196377512_Mike_Cohn.pdf",
+    "f201827512_Mike_Cohn.pdf",
+    "f195416104_Mike_Cohn.pdf"
+   ],
+   "ms": 920.3
+  },
+  {
+   "requete": "Agile processes extreme programming",
+   "attendu": "Agile Processes",
+   "rang": null,
+   "top": [
+    "catalogue/Inconnu(e)/B0D4W3M82S EBOK (3846)/B0D4W3M82S EBOK - Inconnu(e).epub",
+    "catalogue/Octal Publishing, Inc_/Modernize-Existing-.NET-applications-with-Azure-cloud-and-Windows-Containers (1033)/Modernize-Existing-.NET-applications-with- - Octal Publishing, Inc_.pdf",
+    "Divers/Biblio/My Kindle Content/Modernize-Existing-.NET-applications-with-Azure-cloud-and-Windows-Containers.pdf",
+    "catalogue/Octal Publishing, Inc_/004.62 Octal Publishing 2019, Modernize-Existing-.NET-applications-with-Azure-cloud-and-Windows (5939)/004.62 Octal Publishing 2019, Modernize-Ex - Octal Publishing, Inc_.pdf",
+    "catalogue_OLD_20260419/Octal Publishing, Inc_/[Octal Publishing2019] Modernize-Existing-.NET-applications-with-Azure-cloud-and-Windows-Contai (1221)/[Octal Publishing2019] Modernize-Existing- - Octal Publishing, Inc_.pdf"
+   ],
+   "ms": 847.5
+  },
+  {
+   "requete": "a programmer's companion to algorithm analysis",
+   "attendu": "Programmer's Companion",
+   "rang": null,
+   "top": [
+    "collection/000 Informatique/004 CS Linux/004.6 Reseaux/004.6 2025 Ghostscript Documentation.pdf",
+    "catalogue_OLD_20260419/Artifex/Ghostscript Documentation (1138)/Ghostscript Documentation - Artifex.pdf",
+    "catalogue/Artifex/Ghostscript Documentation (4475)/Ghostscript Documentation - Artifex.pdf",
+    "f12381336_GhostscriptDocumentation.pdf",
+    "collection/000 Informatique/006 IA Vision/006.31 Machine Learning/006.31 lijiao 2016, ibmodm (1).pdf"
+   ],
+   "ms": 853.1
+  },
+  {
+   "requete": "aspect-oriented security hardening UML",
+   "attendu": "Aspect-Oriented",
+   "rang": null,
+   "top": [
+    "f168682384_europecv__eine_inoffizielle_Dokumentklasse.pdf",
+    "f168684752_Eine_originelle_Lebenslauf-Klasse.pdf",
+    "f167786440_LaTeX2e-Kurzbeschreibung.pdf",
+    "f168681976_Das_filecontents_Paket∗.pdf",
+    "Divers/AnaMark_Documentation/Manual_ger.pdf"
+   ],
+   "ms": 931.6
+  },
+  {
+   "requete": "variant construction theoretical foundation",
+   "attendu": "Variant Construction",
+   "rang": null,
+   "top": [
+    "catalogue/Inconnu(e)/B0039IT38K EBOK (2022)/B0039IT38K EBOK - Inconnu(e).epub",
+    "collection/000 Informatique/004 CS Linux/004.0 CS General/004.0 Decomposing the will (Andy Clark, Julian Kiverstein etc.) (z-lib.org).pdf",
+    "catalogue/Vierkant, Till.,Kiverstein, Julian.,Clark, Andy/Decomposing the Will (5857)/Decomposing the Will - Vierkant, Till.,Kiverstein, Julian.,Clark,.pdf",
+    "catalogue/Inconnu(e)/B0BPQG418T EBOK (3769)/B0BPQG418T EBOK - Inconnu(e).epub",
+    "collection/000 Informatique/001 Connaissance/001.5 Presentations/index.md"
+   ],
+   "ms": 845.6
+  },
+  {
+   "requete": "bridging the gap structured requirements",
+   "attendu": "Bridging the gap",
+   "rang": null,
+   "top": [
+    "f214622088_Module_6.pdf",
+    "catalogue/Inconnu(e)/B0D1WYHZMK EBOK (3838)/B0D1WYHZMK EBOK - Inconnu(e).epub",
+    "f215462560_Module_7.pdf",
+    "collection/000 Informatique/004 CS Linux/004.0 CS General/004.0 Inconnu(e) 2021, HBR, 50 Books.pdf",
+    "catalogue_OLD_20260419/50 Books/HBR - 50 Books (1068)/HBR - 50 Books - 50 Books.pdf"
+   ],
+   "ms": 842.9
+  },
+  {
+   "requete": "beginning software engineering",
+   "attendu": "Beginning Software Engineering",
+   "rang": null,
+   "top": [
+    "f159517144_Some_background.pdf",
+    "f159641456_Some_background.pdf",
+    "catalogue_OLD_20260419/Inconnu(e)/004.0 Kellett 2025, Gratitude journal (1037)/004.0 Kellett 2025, Gratitude journal - Inconnu(e).pdf",
+    "collection/000 Informatique/004 CS Linux/004.0 CS General/004.0 Kellett 2025, Gratitude journal.pdf",
+    "catalogue/Inconnu(e)/004.0 Kellett 2025, Gratitude journal (5707)/004.0 Kellett 2025, Gratitude journal - Inconnu(e).pdf"
+   ],
+   "ms": 912.6
+  },
+  {
+   "requete": "cyber security",
+   "attendu": "Cyber Security",
+   "rang": null,
+   "top": [
+    "Divers/Biblio/My Kindle Content/B015FL4BLC_EBOK/CR!KG27HDVWE57AS6293RKA4140HQGT.azw.md",
+    "Divers/Biblio/My Kindle Content/B0787XSD4H_EBOK/CR!DCM9X7YJKS1XDD57VRZ5GY60F8SC.azw.md",
+    "Divers/Biblio/My Kindle Content/B016J12RCC_EBOK/CR!H74BGA0W4D1A548X8NGBVFY7QM3N.azw.md",
+    "Divers/Biblio/My Kindle Content/B078XC7TRC_EBOK/CR!S26FGJ2QG55M3DYJVQZM8QQVBMSY.azw.md",
+    "Divers/Biblio/My Kindle Content/B07H988NV3_EBOK/CR!KRT54R1R8N4JQARVEJTB1NHR8MS3.azw.md"
+   ],
+   "ms": 828.3
+  },
+  {
+   "requete": "fundamentals of C programming",
+   "attendu": "Fundamentals_of_C_Programming",
+   "rang": null,
+   "top": [
+    "catalogue/CamScanner/cours uml (40)/cours uml - CamScanner.pdf",
+    "Divers/Biblio/My Kindle Content/(manuscrit) cours_uml.pdf",
+    "collection/300 Sciences Sociales/370 Education/371.3 Formation/371.3 CamScanner, cours uml.pdf",
+    "catalogue_OLD_20260419/CamScanner/cours uml (2463)/cours uml - CamScanner.pdf",
+    "catalogue/Inconnu(e)/B08B91CLCD EBOK (3588)/B08B91CLCD EBOK - Inconnu(e).epub"
+   ],
+   "ms": 785.0
+  },
+  {
+   "requete": "optique en 26 fiches",
+   "attendu": "Optique",
+   "rang": null,
+   "top": [
+    "Divers/Biblio/My Kindle Content/B01D8X6UN6_EBOK/CR!KSE05SE0PN1YQ4JR2Q268JM4CFZ6.azw.md",
+    "Divers/Biblio/My Kindle Content/B013GHBNZO_EBOK/CR!CB93X3H04S60N1QK8C1K4FQR3T0G.azw.md",
+    "catalogue/Inconnu(e)/B08ZYCGMQP EBOK (3669)/B08ZYCGMQP EBOK - Inconnu(e).epub",
+    "catalogue/Inconnu(e)/B07WH48QRM EBOK (3498)/B07WH48QRM EBOK - Inconnu(e).epub",
+    "catalogue/Inconnu(e)/B00Y8V9Y0E EBOK (2909)/B00Y8V9Y0E EBOK - Inconnu(e).epub"
+   ],
+   "ms": 906.6
+  },
+  {
+   "requete": "cerveau et psycho",
+   "attendu": "Cerveau",
+   "rang": null,
+   "top": [
+    "Divers/Biblio/My Kindle Content/B015FL4BLC_EBOK/CR!KG27HDVWE57AS6293RKA4140HQGT.azw.md",
+    "Divers/Biblio/My Kindle Content/B0787XSD4H_EBOK/CR!DCM9X7YJKS1XDD57VRZ5GY60F8SC.azw.md",
+    "Divers/Biblio/My Kindle Content/B016J12RCC_EBOK/CR!H74BGA0W4D1A548X8NGBVFY7QM3N.azw.md",
+    "Divers/Biblio/My Kindle Content/B078XC7TRC_EBOK/CR!S26FGJ2QG55M3DYJVQZM8QQVBMSY.azw.md",
+    "Divers/Biblio/My Kindle Content/B07H988NV3_EBOK/CR!KRT54R1R8N4JQARVEJTB1NHR8MS3.azw.md"
+   ],
+   "ms": 834.2
+  }
+ ]
+}

@@ -1,0 +1,209 @@
+{
+ "n": 20,
+ "mrr@10": 0.0,
+ "p@5": 0.0,
+ "ms_moyen": 117.9,
+ "ms_median": 114.9,
+ "requetes": [
+  {
+   "requete": "WebSocket en temps réel",
+   "attendu": "WebSocket",
+   "rang": null,
+   "top": [
+    "f160376888_Qu_bec_solidaire.pdf",
+    "f160899112_Qu_bec_solidaire.pdf",
+    "catalogue_OLD_20260419/CYCLIQUE 4/CYCLIQUE (1149)/CYCLIQUE - CYCLIQUE 4.pdf",
+    "collection/000 Informatique/004 CS Linux/004.6 Reseaux/004.6 2025 CYCLIQUE 4.pdf",
+    "catalogue/CYCLIQUE 4/CYCLIQUE (4670)/CYCLIQUE - CYCLIQUE 4.pdf"
+   ],
+   "ms": 160.7
+  },
+  {
+   "requete": "Data Mesh architecture",
+   "attendu": "Data Mesh",
+   "rang": null,
+   "top": [],
+   "ms": 123.2
+  },
+  {
+   "requete": "Street Coder",
+   "attendu": "Street Coder",
+   "rang": null,
+   "top": [
+    "Divers/Biblio/My Kindle Content/B005R7T1VA_EBOK/CR!K0W7Z379XN6YNAHCC3V8VTW6RJBP.azw.md",
+    "catalogue/Inconnu(e)/300.0 Inconnu(e), jean dit (6723)/300.0 Inconnu(e), jean dit - Inconnu(e).pdf",
+    "collection/300 Sciences Sociales/300.0 Gouvernance/300.0 Inconnu(e), jean dit.pdf",
+    "Divers/Biblio/My Kindle Content/jean-dit.pdf",
+    "catalogue/Inconnu(e)/jean-dit (590)/jean-dit - Inconnu(e).pdf"
+   ],
+   "ms": 123.5
+  },
+  {
+   "requete": "Google App Engine",
+   "attendu": "Google App Engine",
+   "rang": null,
+   "top": [],
+   "ms": 116.2
+  },
+  {
+   "requete": "fundamentals of business",
+   "attendu": "Fundamentals of Business",
+   "rang": null,
+   "top": [
+    "f167731816_Руководство_пользователя_TEX_Live_—_2021.pdf",
+    "catalogue/Inconnu(e)/B01D8X5XTS EBOK (1695)/B01D8X5XTS EBOK - Inconnu(e).epub",
+    "f168925192_TEX_Live_2020__Приручник∗.pdf",
+    "catalogue/Inconnu(e)/001.0 f37308424 (5459)/001.0 f37308424 - Inconnu(e).pdf",
+    "collection/000 Informatique/001 Connaissance/001.0 Import General/001.0 f37308424.pdf"
+   ],
+   "ms": 116.7
+  },
+  {
+   "requete": "Decoding Jung's metaphysics",
+   "attendu": "Decoding Jung",
+   "rang": null,
+   "top": [],
+   "ms": 109.4
+  },
+  {
+   "requete": "OCUP 2 certification",
+   "attendu": "OCUP 2",
+   "rang": null,
+   "top": [],
+   "ms": 109.2
+  },
+  {
+   "requete": "Linux system programming",
+   "attendu": "Linux System Programming",
+   "rang": null,
+   "top": [],
+   "ms": 113.0
+  },
+  {
+   "requete": "The Art of R Programming",
+   "attendu": "The Art of R Programming",
+   "rang": null,
+   "top": [
+    "Divers/Biblio/My Kindle Content/B01D8X6086_EBOK/CR!W5E6ZF12RX12Z0XYGE8QQ0NVYHSW.azw.md",
+    "f168689216_Une_nouvelle_écriture_des_environnements_tabular.pdf",
+    "Divers/Biblio/My Kindle Content/TableauDesPlacesDisponibles_Automne2020_tour3-3.pdf",
+    "f220711312_Layout_1.pdf",
+    "catalogue_OLD_20260419/Gilles Perrouin/Architecting Software Systems using Model Transformations and Architectural Frameworks (2078)/Architecting Software Systems using Model - Gilles Perrouin.pdf"
+   ],
+   "ms": 113.1
+  },
+  {
+   "requete": "client-side data storage",
+   "attendu": "Client-Side Data Storage",
+   "rang": null,
+   "top": [],
+   "ms": 112.7
+  },
+  {
+   "requete": "Agile processes extreme programming",
+   "attendu": "Agile Processes",
+   "rang": null,
+   "top": [
+    "Divers/Biblio/Informatique/SW Engineering/AOP/AbjectOrientedProgramming.md",
+    "f201952024__4_0_0_3_-_s_p_e_e_d_d_a_t_i_n_g_i_n_f_o_r_m_a_t_i_o_n_n_e_l_-_A_g_i_l_e_O_p_e_n.pdf",
+    "f202017600__4_0_0_4_-_C_l_i_n_i_q_u_e_A_g_i_l_e.pdf",
+    "collection/000 Informatique/004 CS Linux/004.6 Reseaux/004.6 2026 Document sans titre 1.pdf",
+    "catalogue/Document sans titre 1/2026 (4573)/2026 - Document sans titre 1.pdf"
+   ],
+   "ms": 128.6
+  },
+  {
+   "requete": "a programmer's companion to algorithm analysis",
+   "attendu": "Programmer's Companion",
+   "rang": null,
+   "top": [
+    "catalogue_OLD_20260419/Inconnu(e)/000.1 Releve 8 (306)/000.1 Releve 8 - Inconnu(e).pdf",
+    "catalogue_OLD_20260419/.caltrash/b/52/000.1 Releve 8 - Inconnu(e).pdf",
+    "catalogue_OLD_20260419/.caltrash/b/12/000.1 Releve 8 - Inconnu(e).pdf",
+    "catalogue_OLD_20260419/.caltrash/b/150/000.1 Releve 8 - Inconnu(e).pdf",
+    "catalogue_OLD_20260419/.caltrash/b/22/000.1 Releve 8 - Inconnu(e).pdf"
+   ],
+   "ms": 115.1
+  },
+  {
+   "requete": "aspect-oriented security hardening UML",
+   "attendu": "Aspect-Oriented",
+   "rang": null,
+   "top": [],
+   "ms": 114.9
+  },
+  {
+   "requete": "variant construction theoretical foundation",
+   "attendu": "Variant Construction",
+   "rang": null,
+   "top": [
+    "f168689216_Une_nouvelle_écriture_des_environnements_tabular.pdf",
+    "Divers/Biblio/Informatique/SW Engineering/MDD/Th. Architecting Model tranf. and frameworks .pdf",
+    "catalogue/Gilles Perrouin/Architecting Software Systems using Model Transformations and Architectural Frameworks (6448)/Architecting Software Systems using Model - Gilles Perrouin.pdf",
+    "catalogue_OLD_20260419/Gilles Perrouin/Architecting Software Systems using Model Transformations and Architectural Frameworks (2078)/Architecting Software Systems using Model - Gilles Perrouin.pdf",
+    "collection/000 Informatique/005 Logiciels/005.3 Architecture/005.3 Perrouin 2007, ARCHITECTING_SOFTWARE_SYSTEMS_USING_MODE.pdf"
+   ],
+   "ms": 118.0
+  },
+  {
+   "requete": "bridging the gap structured requirements",
+   "attendu": "Bridging the gap",
+   "rang": null,
+   "top": [
+    "f168689216_Une_nouvelle_écriture_des_environnements_tabular.pdf",
+    "collection/000 Informatique/005 Logiciels/005.3 Architecture/005.3 Perrouin 2007, ARCHITECTING_SOFTWARE_SYSTEMS_USING_MODE.pdf",
+    "Divers/Biblio/Informatique/SW Engineering/MDD/Th. Architecting Model tranf. and frameworks .pdf",
+    "catalogue_OLD_20260419/Gilles Perrouin/Architecting Software Systems using Model Transformations and Architectural Frameworks (2078)/Architecting Software Systems using Model - Gilles Perrouin.pdf",
+    "catalogue/Gilles Perrouin/Architecting Software Systems using Model Transformations and Architectural Frameworks (6448)/Architecting Software Systems using Model - Gilles Perrouin.pdf"
+   ],
+   "ms": 118.7
+  },
+  {
+   "requete": "beginning software engineering",
+   "attendu": "Beginning Software Engineering",
+   "rang": null,
+   "top": [],
+   "ms": 113.0
+  },
+  {
+   "requete": "cyber security",
+   "attendu": "Cyber Security",
+   "rang": null,
+   "top": [],
+   "ms": 111.3
+  },
+  {
+   "requete": "fundamentals of C programming",
+   "attendu": "Fundamentals_of_C_Programming",
+   "rang": null,
+   "top": [],
+   "ms": 112.0
+  },
+  {
+   "requete": "optique en 26 fiches",
+   "attendu": "Optique",
+   "rang": null,
+   "top": [
+    "Divers/Biblio/My Kindle Content/B07ZZ3MNBM_EBOK/CR!TSSEX569XD6N96QPTQ2V09VB620S.azw.md",
+    "Divers/Biblio/My Kindle Content/B06X3SSND3_EBOK/CR!YKB3GYNZ7N49QB3KEFYE5XSWHF4T.azw.md",
+    "f161051640_Mme_Valérie.pdf",
+    "f168688504_Customizing_ClassicThesis_with_the_ArsClassica_package.pdf",
+    "Divers/Biblio/My Kindle Content/B01LZ2SOXD_EBOK/CR!S6BVWRHV897MX4P6A9JNMTKPH71D.azw.md"
+   ],
+   "ms": 114.2
+  },
+  {
+   "requete": "cerveau et psycho",
+   "attendu": "Cerveau",
+   "rang": null,
+   "top": [
+    "collection/100 Philosophie Psychologie/150 Psychologie/index.md",
+    "collection/900 Histoire/900.0 Histoire Humanites/index.md",
+    "catalogue/socrative.com/Student Quiz Report (1129)/Student Quiz Report - socrative.com.pdf",
+    "Divers/Biblio/My Kindle Content/Question_11_17_2017__15_04_QZ_quiz5noté.pdf",
+    "collection/000 Informatique/001 Connaissance/001.0 Import General/001.0 socrative.com, Student Quiz Report.pdf"
+   ],
+   "ms": 113.7
+  }
+ ]
+}
