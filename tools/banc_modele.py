@@ -146,12 +146,13 @@ def principal() -> int:
     a.add_argument("--port", type=int, default=8082)
     a.add_argument("--n-predict", type=int, default=120)
     a.add_argument("--ctx", type=int, default=4096)
+    a.add_argument("--ngl", type=int, default=99)
     a.add_argument("--json", default=None)
     a.add_argument("--banc", choices=["facile", "dur"], default="facile")
     args = a.parse_args()
 
     invites = INVITES_DUR if args.banc == "dur" else INVITES
-    srv = Serveur(args.modele, args.port, ctx=args.ctx)
+    srv = Serveur(args.modele, args.port, ctx=args.ctx, ngl=args.ngl)
     try:
         attente = srv.attendre()
         print(f"serveur prêt en {attente:.1f} s · {pathlib.Path(args.modele).name}", flush=True)
