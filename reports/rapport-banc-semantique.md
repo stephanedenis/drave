@@ -88,9 +88,10 @@ par un corpus plus grand où le rang 1 resterait sous 10 %.
 
 ## 5. La suite
 
-- **Un autre couple de langues** : Panini fournit un lexique V14 `de` (`v14_lexicons_enriched.json`,
-  clés `en`, `fr`, `de`) — un banc **fra/allemand** testerait la généralité (et les cognates
-  français/allemands sont plus rares).
+- **Un autre couple de langues — bloqué par le lexique** : Panini fournit un fichier `fr`/`de`
+  (`v14_lexicons_enriched.json`), mais il ne contient que **30 mots par atome** (420 mots par
+  langue) — insuffisant pour projeter les articles. Il faudrait un **lexique FR/DE projeté** comme
+  le français (22 999 mots) ; la généralisation reste à faire, et le blocage est nommé.
 - **Des textes plus longs** : apparier des **paragraphes** de livres bilingues, ou des **scènes**
   de théâtre traduites, pour voir si le signal tient.
 - **L'usage** : l'**alignement de traductions** par les atomes (un chapitre français ↔ un chapitre
