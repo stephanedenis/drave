@@ -100,10 +100,12 @@ Misérables ? » → *Victor Hugo*, puis « en quelle année est-il né ? » →
 - **Un banc plus dur** : raisonnement à plusieurs étapes, français long, questions sans réponse
   unique — le 3 B y perdra sans doute des points, et c'est là que le 7 B ou le 14 B pourraient
   payer.
-- **Le 14 B local** (`deepseek-r1-distill-qwen-14b-q4_k_m.gguf`, 9 Go) : il tient sur un GPU, mais
-  son serveur **s'est arrêté au chargement** pendant la passe des portes (essayé trois fois) — le
-  banc n'a pas tourné ; à refaire machine au calme. C'est un **échec de démarrage**, pas un
-  verdict sur le modèle.
+- **Le 14 B local** (`deepseek-r1-distill-qwen-14b-q4_k_m.gguf`, 9 Go) : il **se charge** et
+  répond (**33–40 tok/s**), mais son serveur **tombe après ~10–13 requêtes** (connexion fermée),
+  à `-c 4096` comme à `-c 2048`, avec ou sans `--parallel 1` ; deux bancs interrompus (9/24 et
+  13/24, les échecs étant des « connection refused »). **Instabilité du serveur**, pas un verdict
+  sur le modèle ; à reprendre avec un **offload partiel** (`-ngl` réduit) ou une quantification
+  plus petite.
 - **L'intégration** : `tools/chat.py` parle au moteur Drave (non construit) ; un `drave
   chat-local` branché sur `llama-server` rendrait l'assistant accessible depuis le CLI.
 - **Le choix** : le 3 B par défaut, le 7 B/14 B sur demande, le 0,5 B retiré de l'usage.

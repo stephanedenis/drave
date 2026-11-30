@@ -45,12 +45,19 @@ if not MODELE.exists():
 
 
 class Serveur:
-    def __init__(self, modele, port, ctx=4096):
+    def __init__(self, modele, port, ctx=4096, parallel=1):
         self.port = port
         self.proc = subprocess.Popen(
             ["llama-server", "-m", str(modele), "--port", str(port), "-ngl", "99",
-             "-c", str(ctx), "--no-webui"],
+             "-c", str(ctx), "--no-webui", "-t", "16", "-np", str(parallel)],
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    def est_vivant(self):
+        try:
+            with urllib.request.urlopen(f"http://127.0.0.1:{self.port}/health", timeout=2) as r:
+                return r.status == 200
+        except Exception:
+            return False
 
     def attendre(self, timeout=180):
         debut = time.time()
@@ -71,7 +78,9 @@ class Serveur:
             headers={"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=300) as r:
             d = json.loads(r.read())
-        return d["choices"][0]["message"].get("content") or ""
+        m = d["choices"][0]["message"]
+        # un modèle de raisonnement met le raisonnement dans `reasoning_content`
+        return ((m.get("content") or "") + "\n" + (m.get("reasoning_content") or "")).strip()
 
     def stop(self):
         self.proc.terminate()
@@ -92,6 +101,8 @@ def principal() -> int:
     a.add_argument("--bibliotheque", action="store_true",
                    help="répondre à partir des extraits de la bibliothèque (BM25 + citations)")
     a.add_argument("--top", type=int, default=3)
+    a.add_argument("--verifier-citations", action="store_true",
+                   help="signaler les noms et nombres de la réponse absents des passages")
     a.add_argument("--sans-passages", action="store_true",
                    help="donner le début du document au lieu du passage autour du mot")
     args = a.parse_args()
@@ -126,6 +137,16 @@ def principal() -> int:
             morceaux.append(f"[{k}] {d.get('relpath')} — {extrait[:900]}")
         return "\n".join(morceaux), res
 
+    from tools.citations import verifier as verifier_citations
+
+    def controler(rep, ctx):
+        if not args.verifier_citations:
+            return
+        noms, nombres = verifier_citations(rep, [ctx])
+        if noms or nombres:
+            print(f"[citations] ⚠ absents des extraits : "
+                  f"{', '.join(noms + nombres)}", file=sys.stderr, flush=True)
+
     srv = Serveur(args.modele, args.port, args.ctx)
     try:
         attente = srv.attendre()
@@ -144,7 +165,10 @@ def principal() -> int:
                 ctx, _ = contexte(invite)
                 invite = f"Extraits :\n{ctx}\n\nQuestion : {invite}"
             messages.append({"role": "user", "content": invite})
-            print(srv.repondre(messages, args.n_predict, args.temperature))
+            rep = srv.repondre(messages, args.n_predict, args.temperature)
+            print(rep)
+            if args.bibliotheque:
+                controler(rep, invite)
             return 0
         while True:
             try:
@@ -164,6 +188,8 @@ def principal() -> int:
             rep = srv.repondre(messages, args.n_predict, args.temperature)
             messages.append({"role": "assistant", "content": rep})
             print(f"drave> {rep}\n")
+            if args.bibliotheque:
+                controler(rep, contenu)
         return 0
     finally:
         srv.stop()

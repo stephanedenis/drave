@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-30, 10 h 50 HNE (Phase A : la bibliothèque est **interrogeable** — 16 563 fichiers, **7 335 textes distincts** (9 228 copies, hash), BM25 **MRR 0,8917**, P@5 0,95, 0,3 ms ; le sens ne classe pas ; OCR 0/5→5/5 ; veille testée ; portes 94/96)**
+**Mis à jour : 2026-11-30, 13 h 10 HNE (Phase A : la bibliothèque est **interrogeable** — 16 563 fichiers, **7 335 textes distincts** (9 228 copies, hash), BM25 **MRR 0,8917**, P@5 0,95, 0,3 ms ; le sens ne classe pas ; OCR 0/5→5/5 ; veille testée ; portes 94/96)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -46,6 +46,15 @@
 - **Bloquants** : heartbeat à rafraîchir. **Journal** : [la session](../../journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/).
 
 ## Ce qui est en cours
+
+**Phase D — le RAG mesuré (30/11 13 h).** **50 questions** « qui a écrit X ? » (gold = l'auteur du
+chemin), **3 répétitions** à 0 °C, le 3 B : **retrieval@3 70 %**, **réponse@1 60 %**, **citation@1
+58 %**, **fidélité@1 98 %** (le contrôle de citation attrape les noms/chiffres absents), **199 ms**
+par question. Le **lexique FR/DE** n'est pas acquis : transfert bge **bloqué** (serveur instable
+après 300–6 000 tâches), co-occurrence **négative** (MRR 0,1199, p 0,63). Le **14 B** est
+**instable** (serveur qui tombe après ~10–13 requêtes). [Fiche RAG](../../reports/rapport-banc-rag.md) ·
+[FR/DE](../../reports/rapport-lexique-de.md).
+
 
 **Le modèle local 3–7 B (30/11 08 h 55).** Sur 24 invites, **Qwen2.5-3B-Instruct Q4_K_M** fait
 **23/24 (95,8 %)** et **10/10 au banc dur** à **126 tok/s**, le **7B** **23/24** et **10/10** à 71 tok/s, le **0,5 B** **17/24** (5/10 au dur)
@@ -97,7 +106,7 @@ textes courts, mesurer la fidélité (R4.4).
 |---|---|---|
 | portes | **96** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **889** / **1349** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **891** / **1352** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **136** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |

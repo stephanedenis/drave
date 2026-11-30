@@ -88,10 +88,11 @@ par un corpus plus grand où le rang 1 resterait sous 10 %.
 
 ## 5. La suite
 
-- **Un autre couple de langues — bloqué par le lexique** : Panini fournit un fichier `fr`/`de`
-  (`v14_lexicons_enriched.json`), mais il ne contient que **30 mots par atome** (420 mots par
-  langue) — insuffisant pour projeter les articles. Il faudrait un **lexique FR/DE projeté** comme
-  le français (22 999 mots) ; la généralisation reste à faire, et le blocage est nommé.
+- **Un autre couple de langues — deux tentatives, un négatif** : le transfert par **embeddings**
+  (bge-m3) est **bloqué** (le serveur d'embeddings ferme la connexion après 300–6 000 tâches) et la
+  **co-occurrence** sur les 31 articles parallèles est **négative** (MRR **0,1199** contre un nul de
+  **0,1299**, p **0,63**) — [fiche](rapport-lexique-de.md). Le FR↔EN reste acquis ; l'allemand
+  demande un vrai lexique, pas un transfert de fortune.
 - **Des textes plus longs** : apparier des **paragraphes** de livres bilingues, ou des **scènes**
   de théâtre traduites, pour voir si le signal tient.
 - **L'usage** : l'**alignement de traductions** par les atomes (un chapitre français ↔ un chapitre

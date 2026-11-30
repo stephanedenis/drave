@@ -126,7 +126,11 @@ class Serveur:
             headers={"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=180) as r:
             d = json.loads(r.read())
-        return d["choices"][0]["message"].get("content") or "", d.get("usage") or {}
+        m = d["choices"][0]["message"]
+        # un modèle de raisonnement met le raisonnement dans `reasoning_content` : on le rend
+        # avec la réponse (le banc cherche la réponse dans le texte, pas dans un champ)
+        return ((m.get("content") or "") + "\n" + (m.get("reasoning_content") or "")).strip(), \
+            d.get("usage") or {}
 
     def stop(self):
         self.proc.terminate()
@@ -141,12 +145,13 @@ def principal() -> int:
     a.add_argument("--modele", required=True)
     a.add_argument("--port", type=int, default=8082)
     a.add_argument("--n-predict", type=int, default=120)
+    a.add_argument("--ctx", type=int, default=4096)
     a.add_argument("--json", default=None)
     a.add_argument("--banc", choices=["facile", "dur"], default="facile")
     args = a.parse_args()
 
     invites = INVITES_DUR if args.banc == "dur" else INVITES
-    srv = Serveur(args.modele, args.port)
+    srv = Serveur(args.modele, args.port, ctx=args.ctx)
     try:
         attente = srv.attendre()
         print(f"serveur prêt en {attente:.1f} s · {pathlib.Path(args.modele).name}", flush=True)

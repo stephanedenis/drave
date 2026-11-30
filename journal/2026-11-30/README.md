@@ -51,4 +51,11 @@ portent un signal **indépendant des mots**. [Fiche](../../reports/rapport-banc-
 Le **RAG local** (`--bibliotheque`) : 5 questions → la bibliothèque → le 3 B ; **2 à 4 réponses
 sourcées selon la température, 0 hallucination**, 0,6–2,1 s ; sans les passages, 0/5 — le maillon
 faible est le retrieval. [Fiche](../../reports/rapport-rag-local.md).
+
+**Le RAG mesuré.** 50 questions « qui a écrit X ? » (gold dans le chemin), 3 répétitions à 0 °C :
+**retrieval@3 70 %, réponse@1 60 %, citation@1 58 %, fidélité@1 98 %**, 199 ms ; le **contrôle de
+citation** attrape les noms et chiffres absents des passages. **FR/DE** : transfert bge **bloqué**
+(serveur instable), co-occurrence **négative** (MRR 0,1199, p 0,63). **14 B** : serveur **instable**
+(tombe après ~10–13 requêtes). [Fiche RAG](../../reports/rapport-banc-rag.md) ·
+[FR/DE](../../reports/rapport-lexique-de.md).
 <!-- /notes -->
