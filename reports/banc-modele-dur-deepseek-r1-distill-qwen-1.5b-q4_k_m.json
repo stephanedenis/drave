@@ -1,0 +1,147 @@
+{
+ "schema": "drave.banc-modele",
+ "version": 1,
+ "date": "2026-11-30",
+ "modele": "deepseek-r1-distill-qwen-1.5b-q4_k_m.gguf",
+ "taille_go": 1.12,
+ "demarrage_s": 2.1,
+ "n_predict": 512,
+ "score": 8,
+ "total": 10,
+ "taux": 0.8,
+ "temps_total_s": 13.5,
+ "tok_s": 213.2,
+ "jetons": 2882,
+ "invites": [
+  {
+   "i": 0,
+   "type": "fait",
+   "invite": "Un train part à 9 h 15 et roule 2 h 45. À quelle heure arrive-t-il ?",
+   "reponse": "\n\nPour déterminer la heure d'arrives du train, suivons les étapes suivantes :\n\n1. **Démontre les temps de débordage et de rouleaux :**\n   \n   - Part du train : 9 h 15\n   - Roulé : 2 h 45\n\n2. **Ajoute les temps :**\n   \n   - **Horaires :** 9 h 15 + 2 h 45 = 12 h 60 min\n   - **Minutes :** 15 + 45 = 60 min, ce qui équivaut à 1 hour\n   - **Horaires :** 12 h + 1 h = 13 h\n\n3. **Résultat final :**\n   \n   ",
+   "attendu": [
+    "12 h 00",
+    "12h00",
+    "12:00",
+    "midi",
+    "12 h"
+   ],
+   "bon": true,
+   "ms": 1922.2,
+   "erreur": null
+  },
+  {
+   "i": 1,
+   "type": "fait",
+   "invite": "Trois machines fabriquent trois pièces en trois minutes. Combien de minutes pour que cent machines fabriquent cent pièces ?",
+   "reponse": "\n\n**Solution :**\n\nPour déterminer le temps nécessaire pour que **cent machines** fabriquent **cent pièces**, suivant la vitesse de production des trois machines, suivant les étapes suivantes :\n\n1. **Determine la vitesse de production de chaque machine :**\n   \n   - **3 machines font 3 pièces en 3 minutes.**\n   - **Vitesse de production par machine :**\n     \\[\n     \\text{Vitesse de production par ma",
+   "attendu": [
+    "cent pièces en trois minutes",
+    "100 pièces en trois minutes",
+    "cent pieces en trois minutes"
+   ],
+   "bon": false,
+   "ms": 2355.1,
+   "erreur": null
+  },
+  {
+   "i": 2,
+   "type": "fait",
+   "invite": "Quel est le plus petit nombre premier strictement supérieur à 50 ?",
+   "reponse": "\n\nPour déterminer le plus petit nombre premier strictement supérieur à 50, suivons les étapes suivantes :\n\n1. **Identifiez les nombres entiers suivant 50** :\n   Les nombres entiers suivant 50 sont : 51, 52, 53, 54, 55, etc.\n\n2. **Vérifieux si ces nombres sont premiers** :\n   - **51** : Divisible par 3 et 17 (51 = 3 × 17) ⇒ Non premier.\n   - **52** : Divisible par 2 (52 = 2 × 26) ⇒ Non premier.\n   ",
+   "attendu": [
+    "53"
+   ],
+   "bon": true,
+   "ms": 2362.4,
+   "erreur": null
+  },
+  {
+   "i": 3,
+   "type": "fait",
+   "invite": "Jean a 12 bonbons et en donne un tiers. Combien lui en reste-t-il ?",
+   "reponse": "\n\n**Solution :**\n\nJean initially has **12 bonbons**.\n\n1. **Calculer le nombre de bonnes donné :**\n   \n   Jean donne **un tiers** de ses bonnes. \n   \n   \\[\n   \\text{Tiers de bonnes} = \\frac{12}{3} = 4 \\text{ bonnes}\n   \\]\n\n2. **Calculer le nombre restant :**\n   \n   En restant son bonnes initiales et en enleverant le nombre donné :\n   \n   \\[\n   12 - 4 = 8 \\text{ bonnes}\n   \\]\n\n**Réponse finale :**\n\n",
+   "attendu": [
+    "8",
+    "huit"
+   ],
+   "bon": true,
+   "ms": 1188.3,
+   "erreur": null
+  },
+  {
+   "i": 4,
+   "type": "fait",
+   "invite": "Quelle est la capitale de l'Autriche ?",
+   "reponse": "\n\nLa capitale de l'Autriche est **Vienna**.",
+   "attendu": [
+    "vienne",
+    "vienna"
+   ],
+   "bon": true,
+   "ms": 115.4,
+   "erreur": null
+  },
+  {
+   "i": 5,
+   "type": "fait",
+   "invite": "Écris 2026 en chiffres romains.",
+   "reponse": "\n\nPour convertir le nombre **2026** en chiffres romains, suivons les étapes suivantes :\n\n1. **Découpage du nombre en milliers, centaines et unités :**\n   \n   - **Milliers :** 2 (de 1000)\n   - **Centaines :** 0 (de 100)\n   - **Unités :** 26\n\n2. **Conversion des parties :**\n   \n   - **Milliers :** 2 × M = MM\n   - **Centaines :** 0 × C = 0\n   - **Unités :** XXVI (20 + 6)\n\n3. **Concaténation des parti",
+   "attendu": [
+    "mmxxvi"
+   ],
+   "bon": true,
+   "ms": 2031.5,
+   "erreur": null
+  },
+  {
+   "i": 6,
+   "type": "fait",
+   "invite": "Un rectangle mesure 6 cm sur 4 cm. Quelle est son aire en cm² ?",
+   "reponse": "\n\nPour calculer l'aire d'un rectangle, vous pouvez utiliser la formule suivante :\n\n\\[\n\\text{Aire} = \\text{Longueur} \\times \\text{Largeur}\n\\]\n\nEn appliquant cette formule à votre rectangle :\n\n\\[\n\\text{Aire} = 6\\ \\text{cm} \\times 4\\ \\text{cm} = 24\\ \\text{cm}^2\n\\]\n\n**Réponse finale :**\n\n\\[\n\\boxed{24\\ \\text{cm}^2}\n\\]",
+   "attendu": [
+    "24"
+   ],
+   "bon": true,
+   "ms": 923.6,
+   "erreur": null
+  },
+  {
+   "i": 7,
+   "type": "fait",
+   "invite": "Si aujourd'hui est mardi, quel jour sera-t-il dans 10 jours ?",
+   "reponse": "\n\nLe jour 10 jours après mardi est le lundi.",
+   "attendu": [
+    "vendredi",
+    "friday"
+   ],
+   "bon": false,
+   "ms": 114.7,
+   "erreur": null
+  },
+  {
+   "i": 8,
+   "type": "fait",
+   "invite": "Combien de côtés a un dodécagone ?",
+   "reponse": "\n\nPour déterminer le nombre de côtés d'un dodécagone, suivons les étapes suivantes :\n\n1. **Definition du dodécagone**:\n   - Un dodécagone est un polygone à douze côtés.\n\n2. **Cotes du dodécagone**:\n   - Chaque côté du dodécagone est une arête.\n\n3. **Conclusion**:\n   - Donc, un dodécagone a exactement douze côtés.\n\n**Réponse finale :**\n\n\\boxed{12}",
+   "attendu": [
+    "12",
+    "douze"
+   ],
+   "bon": true,
+   "ms": 1465.5,
+   "erreur": null
+  },
+  {
+   "i": 9,
+   "type": "fait",
+   "invite": "Quelle est la moitié de 2 puissance 10 ?",
+   "reponse": "\n\nPour trouver la moitié de \\(2^{10}\\), suivons les étapes suivantes :\n\n1. **Calculer \\(2^{10}\\):**\n   \n   \\[\n   2^{10} = 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 \\times 2 = 1024\n   \\]\n\n2. **Diviser par 2 pour obtenir la moitié:**\n   \n   \\[\n   \\frac{1024}{2} = 512\n   \\]\n\n**Réponse finale :**\n\n\\[\n\\boxed{512}\n\\]",
+   "attendu": [
+    "512"
+   ],
+   "bon": true,
+   "ms": 1040.2,
+   "erreur": null
+  }
+ ]
+}

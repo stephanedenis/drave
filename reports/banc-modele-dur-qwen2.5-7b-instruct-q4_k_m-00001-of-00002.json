@@ -1,0 +1,147 @@
+{
+ "schema": "drave.banc-modele",
+ "version": 1,
+ "date": "2026-11-30",
+ "modele": "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+ "taille_go": 3.99,
+ "demarrage_s": 3.1,
+ "n_predict": 384,
+ "score": 10,
+ "total": 10,
+ "taux": 1.0,
+ "temps_total_s": 12.2,
+ "tok_s": 73.0,
+ "jetons": 891,
+ "invites": [
+  {
+   "i": 0,
+   "type": "fait",
+   "invite": "Un train part à 9 h 15 et roule 2 h 45. À quelle heure arrive-t-il ?",
+   "reponse": "Pour déterminer l'heure d'arrivée du train, il faut additionner l'heure de départ avec le temps de trajet.\n\nLe train part à 9 h 15 et le trajet dure 2 h 45.\n\nOn peut additionner les heures et les minutes séparément :\n\n1. Les minutes : 15 + 45 = 60 minutes. Cela signifie 1 heure supplémentaire.\n2. Les heures : 9 + 2 + 1 (du fait des 60 minutes) = 12 heures.\n\nDonc, le train arrive à 12 h.\n\nLa répons",
+   "attendu": [
+    "12 h 00",
+    "12h00",
+    "12:00",
+    "midi",
+    "12 h"
+   ],
+   "bon": true,
+   "ms": 2049.2,
+   "erreur": null
+  },
+  {
+   "i": 1,
+   "type": "fait",
+   "invite": "Trois machines fabriquent trois pièces en trois minutes. Combien de minutes pour que cent machines fabriquent cent pièces ?",
+   "reponse": "Pour résoudre ce problème, il est important de comprendre la relation entre le nombre de machines, le nombre de pièces et le temps nécessaire pour fabriquer ces pièces.\n\nSelon l'énoncé, trois machines fabriquent trois pièces en trois minutes. Cela signifie que chaque machine fabrique une pièce en trois minutes.\n\nAinsi, si nous avons cent machines, chaque machine continuera à fabriquer une pièce en",
+   "attendu": [
+    "cent pièces en trois minutes",
+    "100 pièces en trois minutes",
+    "cent pieces en trois minutes"
+   ],
+   "bon": true,
+   "ms": 1618.7,
+   "erreur": null
+  },
+  {
+   "i": 2,
+   "type": "fait",
+   "invite": "Quel est le plus petit nombre premier strictement supérieur à 50 ?",
+   "reponse": "Le plus petit nombre premier strictement supérieur à 50 est 53.",
+   "attendu": [
+    "53"
+   ],
+   "bon": true,
+   "ms": 270.2,
+   "erreur": null
+  },
+  {
+   "i": 3,
+   "type": "fait",
+   "invite": "Jean a 12 bonbons et en donne un tiers. Combien lui en reste-t-il ?",
+   "reponse": "Jean a initialement 12 bonbons. Si elle en donne un tiers, on calcule un tiers de 12 :\n\n\\[ \\frac{1}{3} \\times 12 = 4 \\]\n\nDonc, Jean donne 4 bonbons. Pour savoir combien lui en reste, on soustrait le nombre de bonbons donnés du nombre initial :\n\n\\[ 12 - 4 = 8 \\]\n\nAinsi, Jean lui en reste 8 bonbons.",
+   "attendu": [
+    "8",
+    "huit"
+   ],
+   "bon": true,
+   "ms": 1422.8,
+   "erreur": null
+  },
+  {
+   "i": 4,
+   "type": "fait",
+   "invite": "Quelle est la capitale de l'Autriche ?",
+   "reponse": "La capitale de l'Autriche est Vienne.",
+   "attendu": [
+    "vienne",
+    "vienna"
+   ],
+   "bon": true,
+   "ms": 218.0,
+   "erreur": null
+  },
+  {
+   "i": 5,
+   "type": "fait",
+   "invite": "Écris 2026 en chiffres romains.",
+   "reponse": "2026 en chiffres romains s'écrit MMXXVI.",
+   "attendu": [
+    "mmxxvi"
+   ],
+   "bon": true,
+   "ms": 266.4,
+   "erreur": null
+  },
+  {
+   "i": 6,
+   "type": "fait",
+   "invite": "Un rectangle mesure 6 cm sur 4 cm. Quelle est son aire en cm² ?",
+   "reponse": "Pour calculer l'aire d'un rectangle, on utilise la formule :\n\n\\[ \\text{Aire} = \\text{longueur} \\times \\text{largeur} \\]\n\nDonc, pour un rectangle mesurant 6 cm de longueur et 4 cm de largeur, l'aire sera :\n\n\\[ \\text{Aire} = 6 \\, \\text{cm} \\times 4 \\, \\text{cm} = 24 \\, \\text{cm}^2 \\]\n\nAinsi, l'aire du rectangle est de 24 cm².",
+   "attendu": [
+    "24"
+   ],
+   "bon": true,
+   "ms": 1743.7,
+   "erreur": null
+  },
+  {
+   "i": 7,
+   "type": "fait",
+   "invite": "Si aujourd'hui est mardi, quel jour sera-t-il dans 10 jours ?",
+   "reponse": "Si aujourd'hui est mardi, dans 10 jours il sera lundi. Voici le calcul :\n\n- Mardi + 1 jour = Mercredi\n- Mercredi + 1 jour = Jeudi\n- Jeudi + 1 jour = Vendredi\n- Vendredi + 1 jour = Samedi\n- Samedi + 1 jour = Dimanche\n- Dimanche + 1 jour = Lundi\n- Lundi + 1 jour = Mardi\n- Mardi + 1 jour = Mercredi\n- Mercredi + 1 jour = Jeudi\n- Jeudi + 1 jour = Vendredi\n\nDonc, 10 jours après un mardi, c'est un vendre",
+   "attendu": [
+    "vendredi",
+    "friday"
+   ],
+   "bon": true,
+   "ms": 2425.5,
+   "erreur": null
+  },
+  {
+   "i": 8,
+   "type": "fait",
+   "invite": "Combien de côtés a un dodécagone ?",
+   "reponse": "Un dodécagone a douze côtés. Le mot \"dodécagone\" vient du grec ancien \"dodeka\", qui signifie \"douze\", et \"gōnē\", qui signifie \"angle\" ou \"côté\".",
+   "attendu": [
+    "12",
+    "douze"
+   ],
+   "bon": true,
+   "ms": 818.9,
+   "erreur": null
+  },
+  {
+   "i": 9,
+   "type": "fait",
+   "invite": "Quelle est la moitié de 2 puissance 10 ?",
+   "reponse": "La question demande de calculer la moitié de \\(2^{10}\\).\n\nD'abord, calculons \\(2^{10}\\):\n\\[2^{10} = 1024\\]\n\nPuis, la moitié de 1024 est:\n\\[\\frac{1024}{2} = 512\\]\n\nDonc, la moitié de \\(2^{10}\\) est 512.",
+   "attendu": [
+    "512"
+   ],
+   "bon": true,
+   "ms": 1366.0,
+   "erreur": null
+  }
+ ]
+}

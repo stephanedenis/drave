@@ -1,0 +1,147 @@
+{
+ "schema": "drave.banc-modele",
+ "version": 1,
+ "date": "2026-11-30",
+ "modele": "qwen2.5-3b-instruct-q4_k_m.gguf",
+ "taille_go": 2.1,
+ "demarrage_s": 2.1,
+ "n_predict": 384,
+ "score": 10,
+ "total": 10,
+ "taux": 1.0,
+ "temps_total_s": 5.1,
+ "tok_s": 125.9,
+ "jetons": 647,
+ "invites": [
+  {
+   "i": 0,
+   "type": "fait",
+   "invite": "Un train part à 9 h 15 et roule 2 h 45. À quelle heure arrive-t-il ?",
+   "reponse": "Le train part à 9 h 15 et roule pendant 2 h 45. Pour calculer l'heure d'arrivée, nous devons ajouter le temps de voyage au départ.\n\n1. Ajouter 2 heures à 9 h 15 donne : 9 h 15 + 2 heures = 11 h 15.\n2. Ajouter les 45 minutes supplémentaires à 11 h 15 donne : 11 h 15 + 45 minutes = 11 h 60 minutes.\n\n11 h 60 minutes est équivalent à 12 h 00 minutes.\n\nDonc, le train arrive à 12 h.",
+   "attendu": [
+    "12 h 00",
+    "12h00",
+    "12:00",
+    "midi",
+    "12 h"
+   ],
+   "bon": true,
+   "ms": 1248.4,
+   "erreur": null
+  },
+  {
+   "i": 1,
+   "type": "fait",
+   "invite": "Trois machines fabriquent trois pièces en trois minutes. Combien de minutes pour que cent machines fabriquent cent pièces ?",
+   "reponse": "Pour comprendre ce problème, nous allons d'abord analyser la tâche de manière plus générale.\n\nSi trois machines fabriquent trois pièces en trois minutes, cela signifie que chaque machine fabrique une pièce en trois minutes. \n\nMaintenant, si nous avons cent machines, chacune fabriquant une pièce en trois minutes, alors toutes les cent machines pourront fabriquer cent pièces en trois minutes.\n\nLa ré",
+   "attendu": [
+    "cent pièces en trois minutes",
+    "100 pièces en trois minutes",
+    "cent pieces en trois minutes"
+   ],
+   "bon": true,
+   "ms": 756.0,
+   "erreur": null
+  },
+  {
+   "i": 2,
+   "type": "fait",
+   "invite": "Quel est le plus petit nombre premier strictement supérieur à 50 ?",
+   "reponse": "Le plus petit nombre premier strictement supérieur à 50 est 53.\n\nPour confirmer, je vais vérifier si 53 est un nombre premier. Un nombre est premier si il est divisible uniquement par 1 et par lui-même. \n\n53 est divisible uniquement par 1 et 53, donc il est un nombre premier.",
+   "attendu": [
+    "53"
+   ],
+   "bon": true,
+   "ms": 591.9,
+   "erreur": null
+  },
+  {
+   "i": 3,
+   "type": "fait",
+   "invite": "Jean a 12 bonbons et en donne un tiers. Combien lui en reste-t-il ?",
+   "reponse": "Jean a commencé avec 12 bonbons. Il donne un tiers de ses bonbons, donc il donne 12 bonbons / 3 = 4 bonbons.\n\nAprès avoir donné 4 bonbons, il lui reste 12 - 4 = 8 bonbons.",
+   "attendu": [
+    "8",
+    "huit"
+   ],
+   "bon": true,
+   "ms": 491.4,
+   "erreur": null
+  },
+  {
+   "i": 4,
+   "type": "fait",
+   "invite": "Quelle est la capitale de l'Autriche ?",
+   "reponse": "La capitale de l'Autriche est Vienne (en allemand : Wien).",
+   "attendu": [
+    "vienne",
+    "vienna"
+   ],
+   "bon": true,
+   "ms": 174.6,
+   "erreur": null
+  },
+  {
+   "i": 5,
+   "type": "fait",
+   "invite": "Écris 2026 en chiffres romains.",
+   "reponse": "2026 en chiffres romains est écrit comme MMXXVI.",
+   "attendu": [
+    "mmxxvi"
+   ],
+   "bon": true,
+   "ms": 148.5,
+   "erreur": null
+  },
+  {
+   "i": 6,
+   "type": "fait",
+   "invite": "Un rectangle mesure 6 cm sur 4 cm. Quelle est son aire en cm² ?",
+   "reponse": "Pour calculer l'aire d'un rectangle, on utilise la formule :\n\nAire = longueur × largeur\n\nDans ce cas, la longueur est 6 cm et la largeur est 4 cm. Donc :\n\nAire = 6 cm × 4 cm = 24 cm²\n\nDonc, l'aire du rectangle est de 24 cm².",
+   "attendu": [
+    "24"
+   ],
+   "bon": true,
+   "ms": 641.4,
+   "erreur": null
+  },
+  {
+   "i": 7,
+   "type": "fait",
+   "invite": "Si aujourd'hui est mardi, quel jour sera-t-il dans 10 jours ?",
+   "reponse": "Si aujourd'hui est mardi, alors dans 10 jours, il sera vendredi.",
+   "attendu": [
+    "vendredi",
+    "friday"
+   ],
+   "bon": true,
+   "ms": 173.0,
+   "erreur": null
+  },
+  {
+   "i": 8,
+   "type": "fait",
+   "invite": "Combien de côtés a un dodécagone ?",
+   "reponse": "Un dodécagone a 12 côtés.",
+   "attendu": [
+    "12",
+    "douze"
+   ],
+   "bon": true,
+   "ms": 118.6,
+   "erreur": null
+  },
+  {
+   "i": 9,
+   "type": "fait",
+   "invite": "Quelle est la moitié de 2 puissance 10 ?",
+   "reponse": "La moitié de 2 puissance 10 est équivalente à 2 puissance 9. \n\nVoici le calcul détaillé :\n\n1. 2 puissance 10 est égal à 1024.\n2. La moitié de 1024 est égal à 512, ce qui est également égal à 2 puissance 9.\n\nDonc, la réponse est 2 puissance 9.",
+   "attendu": [
+    "512"
+   ],
+   "bon": true,
+   "ms": 793.4,
+   "erreur": null
+  }
+ ]
+}

@@ -68,6 +68,24 @@ INVITES = [
 ]
 
 
+INVITES_DUR = [
+    ("Un train part à 9 h 15 et roule 2 h 45. À quelle heure arrive-t-il ?", "fait",
+     ["12 h 00", "12h00", "12:00", "midi", "12 h"]),
+    ("Trois machines fabriquent trois pièces en trois minutes. Combien de minutes pour que cent "
+     "machines fabriquent cent pièces ?", "fait",
+     ["cent pièces en trois minutes", "100 pièces en trois minutes", "cent pieces en trois minutes"]),
+    ("Quel est le plus petit nombre premier strictement supérieur à 50 ?", "fait", ["53"]),
+    ("Jean a 12 bonbons et en donne un tiers. Combien lui en reste-t-il ?", "fait", ["8", "huit"]),
+    ("Quelle est la capitale de l'Autriche ?", "fait", ["vienne", "vienna"]),
+    ("Écris 2026 en chiffres romains.", "fait", ["mmxxvi"]),
+    ("Un rectangle mesure 6 cm sur 4 cm. Quelle est son aire en cm² ?", "fait", ["24"]),
+    ("Si aujourd'hui est mardi, quel jour sera-t-il dans 10 jours ?", "fait",
+     ["vendredi", "friday"]),
+    ("Combien de côtés a un dodécagone ?", "fait", ["12", "douze"]),
+    ("Quelle est la moitié de 2 puissance 10 ?", "fait", ["512"]),
+]
+
+
 def forme_ok(i, rep):
     a = norm(rep)
     if i == 20:
@@ -124,8 +142,10 @@ def principal() -> int:
     a.add_argument("--port", type=int, default=8082)
     a.add_argument("--n-predict", type=int, default=120)
     a.add_argument("--json", default=None)
+    a.add_argument("--banc", choices=["facile", "dur"], default="facile")
     args = a.parse_args()
 
+    invites = INVITES_DUR if args.banc == "dur" else INVITES
     srv = Serveur(args.modele, args.port)
     try:
         attente = srv.attendre()
@@ -134,7 +154,7 @@ def principal() -> int:
         total_t = 0.0
         total_tok = 0
         ok = 0
-        for i, (invite, typ, accept) in enumerate(INVITES):
+        for i, (invite, typ, accept) in enumerate(invites):
             t0 = time.perf_counter()
             try:
                 rep, usage = srv.chat(invite, args.n_predict)
@@ -151,20 +171,20 @@ def principal() -> int:
             ok += 1 if bon else 0
             resultats.append({"i": i, "type": typ, "invite": invite, "reponse": rep[:400],
                               "attendu": accept, "bon": bon, "ms": round(ms, 1), "erreur": err})
-            print(f"[{i+1:02d}/24] {'✅' if bon else '❌'} {ms:7.0f} ms · {invite[:52]}", flush=True)
+            print(f"[{i+1:02d}/{len(invites)}] {'✅' if bon else '❌'} {ms:7.0f} ms · {invite[:52]}", flush=True)
         res = {"schema": "drave.banc-modele", "version": 1, "date": "2026-11-30",
                "modele": pathlib.Path(args.modele).name, "taille_go": round(
                    pathlib.Path(args.modele).stat().st_size / 1e9, 2),
                "demarrage_s": round(attente, 1), "n_predict": args.n_predict,
-               "score": ok, "total": len(INVITES), "taux": round(ok / len(INVITES), 4),
+               "score": ok, "total": len(invites), "taux": round(ok / len(invites), 4),
                "temps_total_s": round(total_t / 1000, 1),
                "tok_s": round(total_tok / (total_t / 1000), 1) if total_t else None,
                "jetons": total_tok, "invites": resultats}
-        sortie = args.json or str(RACINE / "reports" / ("banc-modele-" +
+        sortie = args.json or str(RACINE / "reports" / ("banc-modele-" + ("" if args.banc == "facile" else "dur-") +
                                                          pathlib.Path(args.modele).stem + ".json"))
         pathlib.Path(sortie).parent.mkdir(parents=True, exist_ok=True)
         pathlib.Path(sortie).write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
-        print(f"\nscore {ok}/{len(INVITES)} ({res['taux']:.1%}) · {res['tok_s']} tok/s · "
+        print(f"\nscore {ok}/{len(invites)} ({res['taux']:.1%}) · {res['tok_s']} tok/s · "
               f"{res['temps_total_s']} s · {sortie}")
         return 0
     finally:

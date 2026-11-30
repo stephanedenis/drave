@@ -42,7 +42,7 @@ classe pas » valait pour les **titres** et le **reranking** ; au niveau de l'ar
 portent un signal **indépendant des mots**. [Fiche](../../reports/rapport-banc-semantique.md).
 
 **Le 3 B local.** Sur 24 invites, **Qwen2.5-3B-Instruct Q4_K_M** fait **23/24 (95,8 %)** à
-**123 tok/s**, le **7B** **23/24** à 71 tok/s, le **0,5 B** **17/24** (Brésil « français », Joconde
+**123 tok/s** et **10/10 au banc dur**, le **7B** **23/24** et **10/10** à 71 tok/s, le **0,5 B** **17/24** (5/10 au dur) (Brésil « français », Joconde
 « Monet », 4 continents, vitesse de la lumière ×1 000…) et le 1,5 B distill 10/24. GPU
 **2 × RTX 5000 (16 Go)**, démarrage 2 s. **Le 3 B est recommandé** (2,1 Go, 0 $).
 [Fiche](../../reports/rapport-modele-local.md). L'assistant est **utilisable** :

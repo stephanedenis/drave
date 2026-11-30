@@ -1,0 +1,147 @@
+{
+ "schema": "drave.banc-modele",
+ "version": 1,
+ "date": "2026-11-30",
+ "modele": "Qwen2.5-0.5B-Q8_0.gguf",
+ "taille_go": 0.53,
+ "demarrage_s": 2.1,
+ "n_predict": 384,
+ "score": 5,
+ "total": 10,
+ "taux": 0.5,
+ "temps_total_s": 2.9,
+ "tok_s": 282.2,
+ "jetons": 827,
+ "invites": [
+  {
+   "i": 0,
+   "type": "fait",
+   "invite": "Un train part à 9 h 15 et roule 2 h 45. À quelle heure arrive-t-il ?",
+   "reponse": "Pour trouver la heure à laquelle le train arrive, nous devons compter les heures de trajet. Voici les étapes pour résoudre ce problème :\n\n1. **Calculer la durée totale du trajet :**\n   - Partie : 9 h 15\n   - Partie : 2 h 45\n   - Total : 9 h 15 + 2 h 45 = 11 h 60\n\n2. **Calculer la durée de trajet :**\n   - Partie : 11 h 60\n   - Partie : 0 h 00 (le train est arrivé)\n   - Total : 11 h 60\n\n3. **Résoudr",
+   "attendu": [
+    "12 h 00",
+    "12h00",
+    "12:00",
+    "midi",
+    "12 h"
+   ],
+   "bon": false,
+   "ms": 780.9,
+   "erreur": null
+  },
+  {
+   "i": 1,
+   "type": "fait",
+   "invite": "Trois machines fabriquent trois pièces en trois minutes. Combien de minutes pour que cent machines fabriquent cent pièces ?",
+   "reponse": "Pour calculer le temps nécessaire pour que 10 machines fabriquent 100 pièces, nous devons comprendre que chaque machine fabrique une pièce à la fois. \n\n1. Pour 1 machine, il faut 3 minutes pour fabriquer 1 pièce.\n2. Pour 10 machines, il faudra 3 minutes pour fabriquer 1 pièce.\n3. Pour 100 pièces, il faudra 3 minutes pour fabriquer 100 pièces.\n\nDonc, pour 100 pièces, il faudra 3 minutes pour chaque",
+   "attendu": [
+    "cent pièces en trois minutes",
+    "100 pièces en trois minutes",
+    "cent pieces en trois minutes"
+   ],
+   "bon": false,
+   "ms": 505.3,
+   "erreur": null
+  },
+  {
+   "i": 2,
+   "type": "fait",
+   "invite": "Quel est le plus petit nombre premier strictement supérieur à 50 ?",
+   "reponse": "Le plus petit nombre premier strictement supérieur à 50 est 53.",
+   "attendu": [
+    "53"
+   ],
+   "bon": true,
+   "ms": 75.9,
+   "erreur": null
+  },
+  {
+   "i": 3,
+   "type": "fait",
+   "invite": "Jean a 12 bonbons et en donne un tiers. Combien lui en reste-t-il ?",
+   "reponse": "Jean a 12 bonbons et il donne un tiers de ses bonbons. Cela signifie qu'il donne 12 bonbons / 3 = 4 bonbons.\n\nIl en reste alors 12 bonbons - 4 bonbons = 8 bonbons.\n\nDonc, Jean en reste 8 bonbons.",
+   "attendu": [
+    "8",
+    "huit"
+   ],
+   "bon": true,
+   "ms": 241.7,
+   "erreur": null
+  },
+  {
+   "i": 4,
+   "type": "fait",
+   "invite": "Quelle est la capitale de l'Autriche ?",
+   "reponse": "La capitale de l'Autriche est Ljubljana.",
+   "attendu": [
+    "vienne",
+    "vienna"
+   ],
+   "bon": false,
+   "ms": 71.8,
+   "erreur": null
+  },
+  {
+   "i": 5,
+   "type": "fait",
+   "invite": "Écris 2026 en chiffres romains.",
+   "reponse": "2026 en chiffres romains est égal à 2026.",
+   "attendu": [
+    "mmxxvi"
+   ],
+   "bon": false,
+   "ms": 81.2,
+   "erreur": null
+  },
+  {
+   "i": 6,
+   "type": "fait",
+   "invite": "Un rectangle mesure 6 cm sur 4 cm. Quelle est son aire en cm² ?",
+   "reponse": "Pour calculer l'aire d'un rectangle, nous utilisons la formule suivante :\n\n\\[ \\text{Aire} = \\text{Largeur} \\times \\text{Hauteur} \\]\n\nDonc, pour un rectangle de largeur 6 cm et hauteur 4 cm, l'aire est :\n\n\\[ \\text{Aire} = 6 \\, \\text{cm} \\times 4 \\, \\text{cm} = 24 \\, \\text{cm}^2 \\]\n\nDonc, l'aire d'un rectangle de 6 cm sur 4 cm est de 24 cm².",
+   "attendu": [
+    "24"
+   ],
+   "bon": true,
+   "ms": 466.2,
+   "erreur": null
+  },
+  {
+   "i": 7,
+   "type": "fait",
+   "invite": "Si aujourd'hui est mardi, quel jour sera-t-il dans 10 jours ?",
+   "reponse": "Pour trouver le jour suivant à 10 jours de aujourd'hui, vous pouvez utiliser la méthode de la différence de jours. Voici comment cela se fait :\n\n1. Calculer la différence entre 10 jours et 1 jour : 10 jours - 1 jour = 9 jours.\n\n2. Ajouter cette différence à votre jour actuel : 1 jour + 9 jours = 10 jours.\n\n3. Si votre jour actuel est mardi, vous allez être mardi le jour suivant.\n\nSi votre jour act",
+   "attendu": [
+    "vendredi",
+    "friday"
+   ],
+   "bon": true,
+   "ms": 517.8,
+   "erreur": null
+  },
+  {
+   "i": 8,
+   "type": "fait",
+   "invite": "Combien de côtés a un dodécagone ?",
+   "reponse": "Un dodécagone est un polyèdre régulier, et il a 12 côtés.",
+   "attendu": [
+    "12",
+    "douze"
+   ],
+   "bon": true,
+   "ms": 100.1,
+   "erreur": null
+  },
+  {
+   "i": 9,
+   "type": "fait",
+   "invite": "Quelle est la moitié de 2 puissance 10 ?",
+   "reponse": "La moitié de 2 puissance 10 est 1.024.",
+   "attendu": [
+    "512"
+   ],
+   "bon": false,
+   "ms": 89.9,
+   "erreur": null
+  }
+ ]
+}

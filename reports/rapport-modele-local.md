@@ -5,32 +5,46 @@
 > **122,7 tok/s** et **Qwen2.5-7B-Instruct Q4_K_M fait 23/24 (95,8 %)** à **70,9 tok/s**, sur les
 > **2 × Quadro RTX 5000 (16 Go)** de la machine ; le **0,5 B** (base) fait **17/24 (70,8 %)** et le
 > **1,5 B R1-distill** **10/24 (41,7 %)**. Démarrage du serveur : **2–3 s**.
-> **Verdict** : ✅ **le 3–7 B est validé** — le **3 B** est le **meilleur compromis** (qualité 96 %,
-> 2,1 Go, 123 tok/s) ; le 7 B **n'ajoute rien** sur ce banc et coûte 1,7× plus de temps ; le 0,5 B
-> **hallucine** (17/24 : Brésil « français », Joconde « Monet », planète « la Terre », 4
-> continents, *Roméo* « La Fontaine », vitesse de la lumière ×1 000) et n'est pas un assistant.
+> **Verdict** : ✅ **le 3–7 B est validé** — le **3 B** est le **meilleur compromis** (23/24 et
+> 10/10, 2,1 Go, **126 tok/s**) ; le 7 B **n'ajoute rien** (mêmes scores) et coûte **1,7× plus de
+> temps** ; le 0,5 B **hallucine** (17/24 : Brésil « français », Joconde « Monet », planète « la
+> Terre », 4 continents, *Roméo* « La Fontaine », vitesse de la lumière ×1 000) et n'est pas un
+> assistant ; le 1,5 B distill est un modèle de **raisonnement** (8/10 au dur) au français cassé.
 > **Dispositif** : [`../tools/banc_modele.py`](../tools/banc_modele.py) ; `llama-server` (CUDA,
 > `-ngl 99`) ; l'API `/v1/chat/completions` (le gabarit de chat du modèle) ; température 0 ;
 > **120 jetons** (512 pour le distill) ; le score = sous-chaînes attendues dans la réponse
 > normalisée ; **JSON** : un par modèle.
-> **JSON** : [`banc-modele-qwen2.5-3b-instruct-q4_k_m.json`](banc-modele-qwen2.5-3b-instruct-q4_k_m.json) ·
-> [`banc-modele-qwen2.5-7b-instruct-q4_k_m-00001-of-00002.json`](banc-modele-qwen2.5-7b-instruct-q4_k_m-00001-of-00002.json) ·
-> [`banc-modele-Qwen2.5-0.5B-Q8_0.json`](banc-modele-Qwen2.5-0.5B-Q8_0.json) ·
-> [`banc-modele-deepseek-r1-distill-qwen-1.5b-q4_k_m.json`](banc-modele-deepseek-r1-distill-qwen-1.5b-q4_k_m.json).
+> **JSON** : les quatre du banc facile ([3 B](banc-modele-qwen2.5-3b-instruct-q4_k_m.json) ·
+> [7 B](banc-modele-qwen2.5-7b-instruct-q4_k_m-00001-of-00002.json) ·
+> [0,5 B](banc-modele-Qwen2.5-0.5B-Q8_0.json) · [1,5 B](banc-modele-deepseek-r1-distill-qwen-1.5b-q4_k_m.json))
+> et les quatre du banc dur ([3 B](banc-modele-dur-qwen2.5-3b-instruct-q4_k_m.json) ·
+> [7 B](banc-modele-dur-qwen2.5-7b-instruct-q4_k_m-00001-of-00002.json) ·
+> [0,5 B](banc-modele-dur-Qwen2.5-0.5B-Q8_0.json) · [1,5 B](banc-modele-dur-deepseek-r1-distill-qwen-1.5b-q4_k_m.json)).
 
 ## 1. Les chiffres
 
-| modèle | taille | quant. | score | tok/s | démarrage | temps des 24 |
-|---|---:|---|---:|---:|---:|---:|
-| **Qwen2.5-3B-Instruct** | **2,1 Go** | Q4_K_M | **23/24 (95,8 %)** | **122,7** | 2,1 s | **6,3 s** |
-| Qwen2.5-7B-Instruct | 4,7 Go | Q4_K_M | 23/24 (95,8 %) | 70,9 | 3,1 s | 10,8 s |
-| Qwen2.5-0.5B (base) | 0,5 Go | Q8_0 | 17/24 (70,8 %) | 272,3 | ~1,5 s | 4,2 s |
-| DeepSeek-R1-Distill-Qwen-1.5B | 1,1 Go | Q4_K_M | 10/24 (41,7 %) | 200,1 | 2,1 s | 26,1 s |
+| modèle | taille | quant. | **facile /24** | **dur /10** | tok/s | démarrage | temps (24 faciles) |
+|---|---:|---|---:|---:|---:|---:|---:|
+| **Qwen2.5-3B-Instruct** | **2,1 Go** | Q4_K_M | **23/24 (95,8 %)** | **10/10 (100 %)** | **125,9** | 2,1 s | **6,3 s** |
+| Qwen2.5-7B-Instruct | 4,7 Go | Q4_K_M | 23/24 (95,8 %) | 10/10 (100 %) | 73,0 | 3,1 s | 10,8 s |
+| Qwen2.5-0.5B (base) | 0,5 Go | Q8_0 | 17/24 (70,8 %) | 5/10 (50 %) | 282,2 | ~1,5 s | 4,2 s |
+| DeepSeek-R1-Distill-Qwen-1.5B | 1,1 Go | Q4_K_M | 10/24 (41,7 %) | 8/10 (80 %) | 213,2 | 2,1 s | 26,1 s |
 
 Les 24 invites : 20 questions factuelles à réponse vérifiable (« capitale de la France »,
 « 17 × 23 », « TCP », « 1789 »…) et 4 consignes de forme (« réponds uniquement par OUI », « une
 phrase de cinq mots », « trois couleurs », « traduis *le chat dort* »). Le score est un **décompte
 de sous-chaînes** dans la réponse normalisée — grossier, reproductible, sans jugement humain.
+
+### 1 bis. Le banc dur — 10 questions de raisonnement
+
+Un second banc, plus dur, pour départager : heure d'arrivée d'un train (9 h 15 + 2 h 45), le
+problème des **trois machines** (3 pièces en 3 minutes → 100 machines, 100 pièces), le plus petit
+premier > 50, les deux tiers de 12, la capitale de l'Autriche, **2026 en chiffres romains**, l'aire
+d'un rectangle 6 × 4, le jour à +10 depuis mardi, les côtés d'un dodécagone, la moitié de 2¹⁰.
+
+**Le 3 B et le 7 B font 10/10** ; le 0,5 B **5/10** ; le 1,5 B distill **8/10** (le raisonnement
+lui convient mieux que les faits, mais son français reste cassé). **La conclusion ne change pas :
+le 3 B égale le 7 B pour 1,7× moins de temps.**
 
 ## 2. Ce que les échecs disent
 
@@ -41,10 +55,14 @@ de sous-chaînes** dans la réponse normalisée — grossier, reproductible, san
 - **1,5 B R1-distill** : le modèle de **raisonnement** écrit un long raisonnement (512 jetons) et
   rend un français cassé (« la français », « l'Éarth », « Roméo and Juliette… The Office »). Le
   banc n'est pas fait pour lui ; il est **hors comparaison**.
-- **3 B et 7 B** : une seule erreur, la **consigne de forme** « une phrase de cinq mots » — le 7 B
-  écrit *« Ciel bleu et calme. »* (4 mots), le 3 B une phrase de 6 mots. Les 20 questions
-  factuelles passent **toutes**. La consigne de forme est le vrai test : elle sépare un modèle qui
-  **sait** d'un modèle qui **suit une instruction**.
+- **3 B et 7 B** : une seule erreur au banc facile, la **consigne de forme** « une phrase de cinq
+  mots » — le 7 B écrit *« Ciel bleu et calme. »* (4 mots), le 3 B une phrase de 6 mots. Les 20
+  questions factuelles passent **toutes**. La consigne de forme est le vrai test : elle sépare un
+  modèle qui **sait** d'un modèle qui **suit une instruction**.
+- **Deux corrections de banc, déclarées** : (1) à 120 jetons, les réponses du banc dur étaient
+  **tronquées** avant la conclusion — le banc dur tourne à **384 jetons** ; (2) la question des
+  machines acceptait « 3 » et refusait « trois minutes » : l'accept est la **phrase de conclusion**
+  (« cent pièces en trois minutes »), pas le nombre nu. Après correction, 3 B et 7 B font 10/10.
 - **Une question a été remplacée** : « combien de continents ? » — le 7 B répond **cinq**, ce qui
   se défend (5, 6 ou 7 selon les conventions) ; le banc ne doit pas trancher une convention. Elle
   est remplacée par « combien de joueurs de football sur le terrain ? » (11).
