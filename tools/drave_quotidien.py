@@ -14,6 +14,7 @@ USAGE.
   python3 tools/drave_quotidien.py index-livre            # l'index BM25 des 16 300 signés
   python3 tools/drave_quotidien.py search-livre "requête" [--top 5] [--json]
   python3 tools/drave_quotidien.py etat-biblio            # l'état du dossier vivant
+  python3 tools/drave_quotidien.py serve-recherche [--port 8770]   # la bibliothèque par HTTP
   python3 tools/drave_quotidien.py chat [options de tools/chat.py]
   python3 tools/drave_quotidien.py serve [--port 8766]
   python3 tools/drave_quotidien.py aide | version
@@ -229,6 +230,12 @@ def cmd_search_livre(a) -> int:
     return subprocess.run(cmd).returncode
 
 
+def cmd_serve_recherche(a) -> int:
+    import os
+    os.execv(sys.executable, [sys.executable, str(RACINE / "tools/serve_recherche.py"),
+                              "--port", str(a.port)])
+
+
 def cmd_etat_biblio(a) -> int:
     import collections
     vus, lignes = set(), []
@@ -274,6 +281,7 @@ def main() -> int:
     p = sub.add_parser("index-livre", help="construire l'index BM25 de la bibliothèque"); p.set_defaults(f=cmd_index_livre)
     p = sub.add_parser("search-livre", help="chercher par les mots dans la bibliothèque"); p.add_argument("requete"); p.add_argument("--top", type=int, default=5); p.add_argument("--json"); p.set_defaults(f=cmd_search_livre)
     p = sub.add_parser("etat-biblio", help="l'état du dossier vivant"); p.set_defaults(f=cmd_etat_biblio)
+    p = sub.add_parser("serve-recherche", help="la bibliothèque par HTTP"); p.add_argument("--port", type=int, default=8770); p.set_defaults(f=cmd_serve_recherche)
     p = sub.add_parser("chat", help="parler au modèle (tools/chat.py)"); p.add_argument("reste", nargs=argparse.REMAINDER); p.set_defaults(f=cmd_chat)
     p = sub.add_parser("serve", help="le serveur DRVM du moteur Rust"); p.add_argument("--port", type=int, default=8766); p.add_argument("--modele"); p.set_defaults(f=cmd_serve)
     p = sub.add_parser("aide", help="l'aide"); p.set_defaults(f=cmd_aide)

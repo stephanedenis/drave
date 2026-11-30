@@ -10,11 +10,12 @@ la couverture mesurée par langue (0,41 en / 0,77 fr).
 
 ## La bibliothèque interrogeable
 
-**16 278 textes, 0,4 ms.** L'index de termes du dossier vivant (302 702 termes, 9,0 M paires,
-59,6 Mo) et la recherche BM25 : **MRR@10 0,7617**, **P@5 1,0** sur 20 requêtes étiquetées ; le
+**16 563 textes, 0,4 ms.** L'index de termes du dossier vivant (306 275 termes, 9,1 M paires,
+60,4 Mo) et la recherche BM25 : **MRR@10 0,8267**, **P@5 1,0** sur 20 requêtes étiquetées ; le
 **bonus de titre** vaut **+0,098** de MRR, les langages d'une lettre **+0,035** ; le contrôle
-négatif rend **0** ; le passage autour du mot est rendu en **0,93 s**. `drave search-livre`.
-[Fiche](../../reports/rapport-recherche-quotidien.md) ·
+négatif rend **0** ; le passage autour du mot est rendu en **0,93 s** ; les **285 OCR** entrent
+dans l'index (39 min, 0 erreur) et leur banc passe de **0/5 à 5/5**. La veille de dossier est
+testée. `drave search-livre`, `serve-recherche`. [Fiche](../../reports/rapport-recherche-quotidien.md) ·
 [JSON](../../reports/recherche-quotidien.json).
 
 ## La campagne OCR

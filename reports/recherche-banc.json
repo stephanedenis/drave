@@ -1,6 +1,6 @@
 {
  "n": 20,
- "mrr@10": 0.7617,
+ "mrr@10": 0.8267,
  "p@5": 1.0,
  "ms_moyen": 0.4,
  "ms_median": 0.4,
@@ -23,8 +23,8 @@
    "attendu": "Data Mesh",
    "rang": 1,
    "top": [
-    "catalogue/Inconnu(e)/Data Mesh Architecture (6398)/Data Mesh Architecture - Inconnu(e).pdf",
     "catalogue_OLD_20260419/Inconnu(e)/Data Mesh Architecture (1928)/Data Mesh Architecture - Inconnu(e).pdf",
+    "catalogue/Inconnu(e)/Data Mesh Architecture (6398)/Data Mesh Architecture - Inconnu(e).pdf",
     "collection/000 Informatique/005 Logiciels/005.3 Architecture/005.3 Inconnu(e) 2023, Data Mesh Architecture.pdf",
     "Divers/Biblio/Informatique/SW Engineering/Learning Domain-Driven Design Aligning Software Architecture and Business Strategy by Vladik Khononov (z-lib.org).epub",
     "catalogue/Inconnu(e)/B0B7B1Q9S5 EBOK (3743)/B0B7B1Q9S5 EBOK - Inconnu(e).epub"
@@ -40,7 +40,7 @@
     "catalogue_OLD_20260419/Sedat Kapanoglu/Street Coder (3785)/Street Coder - Sedat Kapanoglu.pdf",
     "collection/000 Informatique/001 Connaissance/001.0 Import General/001.0 Kapanoglu 2022, Street Coder The rules to break and how to break them.pdf",
     "Divers/Biblio/Informatique/Hardware/Make 3D Printing Projects Toys, Bots, Tools, and Vehicles To Print Yourself (Brook Drumm, James Floyd Kelly, Rick Winscot etc.) (z-lib.org).pdf",
-    "collection/000 Informatique/006 IA Vision/006.31 Machine Learning/006.31 f253696048 Domain Driven Design The First 15 Years.epub"
+    "catalogue/The DDD Community/Domain-Driven Design_ The First 15 Years (6363)/Domain-Driven Design_ The First 15 Years - The DDD Community.epub"
    ],
    "ms": 0.2
   },
@@ -51,8 +51,8 @@
    "top": [
     "catalogue/Dan Sanderson/Programming Google App Engine (1118)/Programming Google App Engine - Dan Sanderson.pdf",
     "catalogue_OLD_20260419/Dan Sanderson/Programming Google App Engine (1699)/Programming Google App Engine - Dan Sanderson.pdf",
-    "collection/000 Informatique/005 Logiciels/005.13 Langages/005.13 Sanderson 2010, Programming Google App Engine.pdf",
     "Divers/Biblio/My Kindle Content/Programming Google App Engine, 2nd Edition.pdf",
+    "collection/000 Informatique/005 Logiciels/005.13 Langages/005.13 Sanderson 2010, Programming Google App Engine.pdf",
     "catalogue/Inconnu(e)/4447-rc079-010d-google-app-engine-4 (189)/4447-rc079-010d-google-app-engine-4 - Inconnu(e).pdf"
    ],
    "ms": 0.4
@@ -62,8 +62,8 @@
    "attendu": "Fundamentals of Business",
    "rang": 1,
    "top": [
-    "catalogue/Marlon Dumas, Marcello La Rosa, Jan Mendling, Hajo A. Reijers/Fundamentals of Business Process Management (7107)/Fundamentals of Business Process Managemen - Marlon Dumas, Marcello La Rosa, Jan Mendli.pdf",
     "catalogue/Marlon Dumas, Marcello La Rosa, Jan Mendling, Hajo A. Reijers/Fundamentals of Business Process Management (4175)/Fundamentals of Business Process Managemen - Marlon Dumas, Marcello La Rosa, Jan Mendli.pdf",
+    "catalogue/Marlon Dumas, Marcello La Rosa, Jan Mendling, Hajo A. Reijers/Fundamentals of Business Process Management (7107)/Fundamentals of Business Process Managemen - Marlon Dumas, Marcello La Rosa, Jan Mendli.pdf",
     "catalogue_OLD_20260419/Marlon Dumas, Marcello La Rosa, Jan Mendling, Hajo A. Reijers/Fundamentals of Business Process Management (2946)/Fundamentals of Business Process Managemen - Marlon Dumas, Marcello La Rosa, Jan Mendli.pdf",
     "Divers/Biblio/Fundamentals of Business Process Management.pdf",
     "Marlon_Dumas_-_Fundamentals_of_Business_Process_Management_1.pdf"
@@ -79,7 +79,7 @@
     "catalogue_OLD_20260419/Inconnu(e)/150 Kastrup 2021, Decoding Jung's Metaphysics (2339)/150 Kastrup 2021, Decoding Jung's Metaphys - Inconnu(e).pdf",
     "collection/100 Philosophie Psychologie/150 Psychologie/index.md",
     "collection/100 Philosophie Psychologie/150 Psychologie/150 Kastrup 2021, Decoding Jung's Metaphysics.pdf",
-    "catalogue/Inconnu(e)/B07KZL1MS1 EBOK (3407)/B07KZL1MS1 EBOK - Inconnu(e).epub"
+    "catalogue_OLD_20260419/Inconnu(e)/005.11 Inconnu(e) 2017, publik 262129 (1430)/005.11 Inconnu(e) 2017, publik 262129 - Inconnu(e).pdf"
    ],
    "ms": 0.2
   },
@@ -94,7 +94,7 @@
     "catalogue_OLD_20260419/Inconnu(e)/Weilkiens 2006, UML 2 Certification Guide Fundamental Intermediate Exams (The MK OMG Press) by (2071)/Weilkiens 2006, UML 2 Certification Guide - Inconnu(e).pdf",
     "catalogue/Inconnu(e)/005.3 Weilkiens 2006, UML 2 Certification Guide Fundamental Intermediate Exams (The MK OMG Pres (6514)/005.3 Weilkiens 2006, UML 2 Certification - Inconnu(e).pdf"
    ],
-   "ms": 0.2
+   "ms": 0.1
   },
   {
    "requete": "Linux system programming",
@@ -103,11 +103,11 @@
    "top": [
     "Divers/Biblio/Informatique/The Linux programming interface a Linux and UNIX system programming handbook by Michael Kerrisk (z-lib.org).pdf",
     "catalogue/Inconnu(e)/Linux System Programming (649)/Linux System Programming - Inconnu(e).pdf",
-    "catalogue/Inconnu(e)/005.13 Inconnu(e) 2007, Linux System Programming (6075)/005.13 Inconnu(e) 2007, Linux System Progr - Inconnu(e).pdf",
     "catalogue_OLD_20260419/Inconnu(e)/005.13 Inconnu(e) 2007, Linux System Programming (1678)/005.13 Inconnu(e) 2007, Linux System Progr - Inconnu(e).pdf",
+    "catalogue/Inconnu(e)/005.13 Inconnu(e) 2007, Linux System Programming (6075)/005.13 Inconnu(e) 2007, Linux System Progr - Inconnu(e).pdf",
     "Divers/Biblio/My Kindle Content/Linux System Programming.pdf"
    ],
-   "ms": 0.7
+   "ms": 0.8
   },
   {
    "requete": "The Art of R Programming",
@@ -117,8 +117,8 @@
     "Divers/Biblio/Informatique/The Art of R Programming A Tour of Statistical Software Design by Norman Matloff (z-lib.org).pdf",
     "catalogue_OLD_20260419/Inconnu(e)/Alebrahim 2017, Bridging the Gap between Requirements Engineering and Software Architecture A P (1871)/Alebrahim 2017, Bridging the Gap between R - Inconnu(e).pdf",
     "f201952024__4_0_0_3_-_s_p_e_e_d_d_a_t_i_n_g_i_n_f_o_r_m_a_t_i_o_n_n_e_l_-_A_g_i_l_e_O_p_e_n.pdf",
-    "catalogue_OLD_20260419/R.J.A. Buhr, R. Casselman (PDF by D. Amyot)/Use Case Maps for Object-Oriented Systems (2044)/Use Case Maps for Object-Oriented Systems - R.J.A. Buhr, R. Casselman (PDF by D. Amyot.pdf",
-    "catalogue/R.J.A. Buhr, R. Casselman (PDF by D. Amyot)/Use Case Maps for Object-Oriented Systems (6520)/Use Case Maps for Object-Oriented Systems - R.J.A. Buhr, R. Casselman (PDF by D. Amyot.pdf"
+    "catalogue/R.J.A. Buhr, R. Casselman (PDF by D. Amyot)/Use Case Maps for Object-Oriented Systems (6520)/Use Case Maps for Object-Oriented Systems - R.J.A. Buhr, R. Casselman (PDF by D. Amyot.pdf",
+    "catalogue_OLD_20260419/R.J.A. Buhr, R. Casselman (PDF by D. Amyot)/Use Case Maps for Object-Oriented Systems (2044)/Use Case Maps for Object-Oriented Systems - R.J.A. Buhr, R. Casselman (PDF by D. Amyot.pdf"
    ],
    "ms": 0.5
   },
@@ -128,8 +128,8 @@
    "rang": 2,
    "top": [
     "catalogue/Inconnu(e)/B01M3S7IBN EBOK (1794)/B01M3S7IBN EBOK - Inconnu(e).epub",
-    "catalogue/Raymond Camden/Client-Side Data Storage (5687)/Client-Side Data Storage - Raymond Camden.pdf",
     "catalogue_OLD_20260419/Raymond Camden/Client-Side Data Storage (1022)/Client-Side Data Storage - Raymond Camden.pdf",
+    "catalogue/Raymond Camden/Client-Side Data Storage (5687)/Client-Side Data Storage - Raymond Camden.pdf",
     "collection/000 Informatique/004 CS Linux/004.0 CS General/004.0 Camden 2016, Client-side data storage keeping it local.pdf",
     "catalogue/Inconnu(e)/B00ZY1K0Z0 EBOK (2916)/B00ZY1K0Z0 EBOK - Inconnu(e).epub"
    ],
@@ -140,8 +140,8 @@
    "attendu": "Agile Processes",
    "rang": 3,
    "top": [
-    "f224702584_Process_Agility_and_Software_Usability.pdf",
     "Divers/Biblio/My Kindle Content/2002 Process_Agility_and_Software_Usability_T.pdf",
+    "f224702584_Process_Agility_and_Software_Usability.pdf",
     "catalogue_OLD_20260419/Jutta Eckstein, Hubert Baumeister/Extreme Programming and Agile Processes in Software Engineering _ 5th International Conference, (1755)/Extreme Programming and Agile Processes in - Jutta Eckstein, Hubert Baumeister.pdf",
     "catalogue/Jutta Eckstein, Hubert Baumeister/Extreme Programming and Agile Processes in Software Engineering _ 5th International Conference, (6235)/Extreme Programming and Agile Processes in - Jutta Eckstein, Hubert Baumeister.pdf",
     "catalogue/Inconnu(e)/B00K5AFFF0 EBOK (2781)/B00K5AFFF0 EBOK - Inconnu(e).epub"
@@ -153,13 +153,13 @@
    "attendu": "Programmer's Companion",
    "rang": 1,
    "top": [
-    "catalogue/Ernst L. Leiss/A Programmer's Companion to Algorithm Analysis (62)/A Programmer's Companion to Algorithm Anal - Ernst L. Leiss.pdf",
     "catalogue_OLD_20260419/Ernst L. Leiss/A Programmer's Companion to Algorithm Analysis (1426)/A Programmer's Companion to Algorithm Anal - Ernst L. Leiss.pdf",
+    "catalogue/Ernst L. Leiss/A Programmer's Companion to Algorithm Analysis (62)/A Programmer's Companion to Algorithm Anal - Ernst L. Leiss.pdf",
     "collection/000 Informatique/005 Logiciels/005.11 Algorithmes/index.md",
     "Divers/Biblio/My Kindle Content/1584886730 {F4916431} A Programmer's Companion to Algorithm Analysis [Leiss 2006-09-26].pdf",
     "collection/000 Informatique/005 Logiciels/005.11 Algorithmes/005.11 Leiss 2007, A programmer's companion to algorithm analysis.pdf"
    ],
-   "ms": 0.5
+   "ms": 0.4
   },
   {
    "requete": "aspect-oriented security hardening UML",
@@ -181,9 +181,9 @@
    "top": [
     "catalogue_OLD_20260419/Jeffrey Zheng/Variant Construction from Theoretical Foundation to Applications (751)/Variant Construction from Theoretical Foun - Jeffrey Zheng.pdf",
     "catalogue_OLD_20260419/Jeffrey Zheng/Variant Construction from Theoretical Foundation to Applications (3929)/Variant Construction from Theoretical Foun - Jeffrey Zheng.pdf",
+    "catalogue/Jeffrey Zheng/Variant Construction from Theoretical Foundation to Applications (1343)/Variant Construction from Theoretical Foun - Jeffrey Zheng.pdf",
     "catalogue/Jeffrey Zheng/Variant Construction from Theoretical Foundation to Applications (5532)/Variant Construction from Theoretical Foun - Jeffrey Zheng.pdf",
-    "catalogue/Jeffrey Zheng/Variant Construction from Theoretical Foundation to Applications (1491)/Variant Construction from Theoretical Foun - Jeffrey Zheng.pdf",
-    "catalogue/Jeffrey Zheng/Variant Construction from Theoretical Foundation to Applications (1343)/Variant Construction from Theoretical Foun - Jeffrey Zheng.pdf"
+    "catalogue/Jeffrey Zheng/Variant Construction from Theoretical Foundation to Applications (1491)/Variant Construction from Theoretical Foun - Jeffrey Zheng.pdf"
    ],
    "ms": 0.4
   },
@@ -205,8 +205,8 @@
    "attendu": "Beginning Software Engineering",
    "rang": 1,
    "top": [
-    "catalogue_OLD_20260419/Rod Stephens/Beginning Software Engineering (3657)/Beginning Software Engineering - Rod Stephens.pdf",
     "catalogue/Inconnu(e)/Beginning Software Engineering (2015) (312)/Beginning Software Engineering (2015) - Inconnu(e).pdf",
+    "catalogue_OLD_20260419/Rod Stephens/Beginning Software Engineering (3657)/Beginning Software Engineering - Rod Stephens.pdf",
     "catalogue/Rod Stephens/Beginning Software Engineering (738)/Beginning Software Engineering - Rod Stephens.pdf",
     "collection/000 Informatique/005 Logiciels/005.13 Langages/index.md",
     "collection/000 Informatique/001 Connaissance/001.0 Import General/001.0 Beginning Software Engineering.pdf"
@@ -224,17 +224,17 @@
     "collection/000 Informatique/005 Logiciels/005.8 Securite/005.8 Inconnu(e) 2015, Cyber Security.pdf",
     "catalogue/Inconnu(e)/B01DK0RDT2 EBOK (3083)/B01DK0RDT2 EBOK - Inconnu(e).epub"
    ],
-   "ms": 0.2
+   "ms": 0.3
   },
   {
    "requete": "fundamentals of C programming",
    "attendu": "Fundamentals_of_C_Programming",
    "rang": 5,
    "top": [
-    "catalogue/andrey/file___C__Documents%20and%20Settings_andrey_Meus%20documentos_d (5373)/file___C__Documents%20and%20Settings_andre - andrey.pdf",
     "catalogue_OLD_20260419/andrey/file___C__Documents%20and%20Settings_andrey_Meus%20documentos_d (3656)/file___C__Documents%20and%20Settings_andre - andrey.pdf",
-    "catalogue_OLD_20260419/Inconnu(e)/004.0 Okita 2019, Learning C# Programming with Unity 3D Second Edition (1006)/004.0 Okita 2019, Learning C# Programming - Inconnu(e).pdf",
+    "catalogue/andrey/file___C__Documents%20and%20Settings_andrey_Meus%20documentos_d (5373)/file___C__Documents%20and%20Settings_andre - andrey.pdf",
     "catalogue/Inconnu(e)/004.0 Okita 2019, Learning C# Programming with Unity 3D Second Edition (5674)/004.0 Okita 2019, Learning C# Programming - Inconnu(e).pdf",
+    "catalogue_OLD_20260419/Inconnu(e)/004.0 Okita 2019, Learning C# Programming with Unity 3D Second Edition (1006)/004.0 Okita 2019, Learning C# Programming - Inconnu(e).pdf",
     "f199711544_Fundamentals_of_C_Programming.pdf"
    ],
    "ms": 0.4
@@ -242,26 +242,26 @@
   {
    "requete": "optique en 26 fiches",
    "attendu": "Optique",
-   "rang": 2,
+   "rang": 1,
    "top": [
-    "catalogue/Jean-Pierre Provost, Bernard Raffaelli, Gerard Vallee/Mathematiques en physique (7503)/Mathematiques en physique - Jean-Pierre Provost, Bernard Raffaelli, Ge.pdf",
-    "collection/000 Informatique/001 Connaissance/001.0 Import General/001.0 Electricite et optique Les théories de.pdf",
-    "catalogue_OLD_20260419/Jean fred/LE FFDI (519)/LE FFDI - Jean fred.pdf",
-    "catalogue/Jean fred/LE FFDI (965)/LE FFDI - Jean fred.pdf",
-    "Divers/Biblio/My Kindle Content/Les_reseaux_FFDI.pdf"
+    "catalogue/Optique en 26 Fiches/Dunod (435)/Dunod - Optique en 26 Fiches.pdf",
+    "Divers/Biblio/My Kindle Content/Dunod_-_Optique_en_26_Fiches.pdf",
+    "collection/000 Informatique/005 Logiciels/005.13 Langages/005.13 fehmi 2010, Flash.pdf",
+    "catalogue_OLD_20260419/fehmi/Flash (1702)/Flash - fehmi.pdf",
+    "catalogue/fehmi/Flash (825)/Flash - fehmi.pdf"
    ],
    "ms": 0.1
   },
   {
    "requete": "cerveau et psycho",
    "attendu": "Cerveau",
-   "rang": 5,
+   "rang": 1,
    "top": [
+    "catalogue/CRoy/Cerveau & Psycho nAdeg118.pdf (978)/Cerveau & Psycho nAdeg118.pdf - CRoy.pdf",
+    "catalogue_OLD_20260419/CRoy/Cerveau & Psycho nAdeg118.pdf (2352)/Cerveau & Psycho nAdeg118.pdf - CRoy.pdf",
+    "collection/100 Philosophie Psychologie/150 Psychologie/150 CRoy, Cerveau & Psycho nÂ°118.pdf.pdf",
     "collection/100 Philosophie Psychologie/150 Psychologie/index.md",
-    "catalogue/Inconnu(e)/150 Inconnu(e) 2025, Le Paradigme perdu. La nature humaine (6666)/150 Inconnu(e) 2025, Le Paradigme perdu. L - Inconnu(e).pdf",
-    "catalogue_OLD_20260419/Inconnu(e)/150 Inconnu(e) 2025, Le Paradigme perdu. La nature humaine (2329)/150 Inconnu(e) 2025, Le Paradigme perdu. L - Inconnu(e).pdf",
-    "collection/100 Philosophie Psychologie/150 Psychologie/150 Inconnu(e) 2025, Le Paradigme perdu. La nature humaine.pdf",
-    "catalogue/Sophie Scott/Le cerveau (7406)/Le cerveau - Sophie Scott.epub"
+    "catalogue_OLD_20260419/Inconnu(e)/150 Inconnu(e) 2025, Le Paradigme perdu. La nature humaine (2329)/150 Inconnu(e) 2025, Le Paradigme perdu. L - Inconnu(e).pdf"
    ],
    "ms": 0.1
   }

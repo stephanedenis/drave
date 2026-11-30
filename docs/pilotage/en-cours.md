@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-29, 22 h 15 HNE (Phase A : la bibliothèque est **interrogeable** — 16 278 textes, MRR 0,7617, P@5 1,0, 0,4 ms ; OCR fini ; N6.7 mesuré ; portes 94/96)**
+**Mis à jour : 2026-11-29, 22 h 55 HNE (Phase A : la bibliothèque est **interrogeable** — 16 563 textes (dont 285 OCR), MRR 0,8267, P@5 1,0, 0,4 ms ; N6.7 mesuré ; portes 94/96)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -47,11 +47,13 @@
 
 ## Ce qui est en cours
 
-**Phase A — la bibliothèque interrogeable (29/11 22 h 05).** L'index de termes des **16 278**
-documents signés (302 702 termes, 9,0 M paires, 59,6 Mo) et la recherche **BM25** : **MRR@10
-0,7617**, **P@5 1,0** sur 20 requêtes étiquetées, **0,4 ms** par requête ; le **bonus de titre**
-vaut **+0,098** de MRR ; le contrôle négatif rend **0**. `drave index-livre`, `search-livre`,
-`etat-biblio`. [Fiche](../../reports/rapport-recherche-quotidien.md) ·
+**Phase A — la bibliothèque interrogeable (29/11 22 h 50).** L'index de termes des **16 563**
+documents (16 278 textes + **285 OCR** ; 306 275 termes, 9,1 M paires, 60,4 Mo) et la recherche
+**BM25** : **MRR@10 0,8267**, **P@5 1,0** sur 20 requêtes étiquetées, **0,4 ms** par requête ; le
+**bonus de titre** vaut **+0,098** de MRR ; le contrôle négatif rend **0** ; les **285 OCR**
+entrent dans l'index (39 min, 0 erreur) et leur banc passe de **0/5 à 5/5**. La **veille**
+(`tools/veille_biblio.py`) est **testée** (2 fichiers → 2 RSN → cherchables). `drave index-livre`,
+`search-livre`, `etat-biblio`, `serve-recherche` (HTTP). [Fiche](../../reports/rapport-recherche-quotidien.md) ·
 [JSON](../../reports/recherche-quotidien.json) · [plan d'usage](../pilotage/utilisation.md).
 
 
@@ -78,7 +80,7 @@ textes courts, mesurer la fidélité (R4.4).
 |---|---|---|
 | portes | **96** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **886** / **1328** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **886** / **1330** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **136** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |

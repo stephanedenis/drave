@@ -1,0 +1,74 @@
+{
+ "n": 5,
+ "mrr@10": 0.75,
+ "p@5": 1.0,
+ "ms_moyen": 0.2,
+ "ms_median": 0.2,
+ "requetes": [
+  {
+   "requete": "Mandarin Chinese grammar essentials",
+   "attendu": "Mandarin Grammar",
+   "rang": 1,
+   "top": [
+    "Divers/Biblio/Mandarin Grammar Essentials of Chinese Grammar for Students, Travelers  Businesspeople (Quick Study Academic) (Lung-Hua Gail Hu) (z-lib.org).pdf",
+    "catalogue/Inconnu(e)/B00E9IUNXI EBOK (2573)/B00E9IUNXI EBOK - Inconnu(e).epub",
+    "Divers/Biblio/Mandarin Chinese Picture Dictionary by Yi Ren (z-lib.org).epub",
+    "catalogue/Inconnu(e)/B015FLZAKI EBOK (1638)/B015FLZAKI EBOK - Inconnu(e).epub",
+    "catalogue/Alison Matthews/Tuttle Learning Chinese Characters (7363)/Tuttle Learning Chinese Characters - Alison Matthews.pdf"
+   ],
+   "ms": 0.4
+  },
+  {
+   "requete": "dictionnaire étymologique de la langue grecque",
+   "attendu": "Dictionnaire étymologique",
+   "rang": 1,
+   "top": [
+    "Divers/Biblio/Dictionnaire étymologique de la langue grecque  Histoire des mots (Pierre Chantraine) (z-lib.org).pdf",
+    "catalogue/Boulanger, Jean-Claude (aut.), Courbon, Bruno (dir.)/De la conception du lexique a sa dictionnarisation (4757)/De la conception du lexique a sa dictionna - Boulanger, Jean-Claude (aut.), Courbon, Br.pdf",
+    "collection/000 Informatique/004 CS Linux/004.0 CS General/004.0 Boulanger 2024, De la conception du lexique à sa dictionnarisation.pdf",
+    "catalogue_OLD_20260419/Boulanger, Jean-Claude (aut.), Courbon, Bruno (dir.)/De la conception du lexique a sa dictionnarisation (1115)/De la conception du lexique a sa dictionna - Boulanger, Jean-Claude (aut.), Courbon, Br.pdf",
+    "catalogue/Alain Rey, Gilles Siouffi/De la necessite du grec et du latin (7493)/De la necessite du grec et du latin - Alain Rey, Gilles Siouffi.epub"
+   ],
+   "ms": 0.2
+  },
+  {
+   "requete": "Norbert Wiener cybernétique",
+   "attendu": "Wiener",
+   "rang": 1,
+   "top": [
+    "catalogue/Inconnu(e)/006.31 Inconnu(e) 2015, Norbert Wiener Cybernetics (6633)/006.31 Inconnu(e) 2015, Norbert Wiener Cyb - Inconnu(e).pdf",
+    "catalogue_OLD_20260419/Inconnu(e)/006.31 Inconnu(e) 2015, Norbert Wiener Cybernetics (2249)/006.31 Inconnu(e) 2015, Norbert Wiener Cyb - Inconnu(e).pdf",
+    "collection/000 Informatique/006 IA Vision/006.31 Machine Learning/006.31 Inconnu(e) 2015, Norbert Wiener Cybernetics.pdf",
+    "collection/000 Informatique/006 IA Vision/006.31 Machine Learning/index.md",
+    "catalogue_OLD_20260419/George Dyson/Turing's Cathedral (3709)/Turing's Cathedral - George Dyson.epub"
+   ],
+   "ms": 0.2
+  },
+  {
+   "requete": "le mystère des nombres",
+   "attendu": "mystere",
+   "rang": 2,
+   "top": [
+    "collection/000 Informatique/004 CS Linux/004.0 CS General/004.0 Sautoy, Le mystère des nombres.pdf",
+    "catalogue_OLD_20260419/Marcus Du Sautoy/Le mystere des nombres (934)/Le mystere des nombres - Marcus Du Sautoy.pdf",
+    "catalogue/Marcus Du Sautoy/Le mystere des nombres (5847)/Le mystere des nombres - Marcus Du Sautoy.pdf",
+    "catalogue/Mario Livio/Le Nombre d'or (7436)/Le Nombre d'or - Mario Livio.epub",
+    "catalogue/marieleman/OBJETS MATHEMATIQUES.pdf (7491)/OBJETS MATHEMATIQUES.pdf - marieleman.pdf"
+   ],
+   "ms": 0.1
+  },
+  {
+   "requete": "Kant critique de la raison pure",
+   "attendu": "Critique de la raison pure",
+   "rang": 4,
+   "top": [
+    "collection/000 Informatique/004 CS Linux/004.0 CS General/004.0 Métivier 2019, Kant à la plage La raison pure dans un transat.pdf",
+    "catalogue/Inconnu(e)/004.0 Inconnu(e) 2025, Kant a la plage (5791)/004.0 Inconnu(e) 2025, Kant a la plage - Inconnu(e).pdf",
+    "catalogue_OLD_20260419/Inconnu(e)/004.0 Inconnu(e) 2025, Kant a la plage (946)/004.0 Inconnu(e) 2025, Kant a la plage - Inconnu(e).pdf",
+    "catalogue/critique de la raison pure vol1/Kant (596)/Kant - critique de la raison pure vol1.pdf",
+    "Divers/Biblio/My Kindle Content/Kant - critique de la raison pure vol1.PDF"
+   ],
+   "ms": 0.3
+  }
+ ]
+}

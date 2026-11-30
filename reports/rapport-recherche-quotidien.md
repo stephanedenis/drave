@@ -1,9 +1,10 @@
 # La bibliothèque interrogeable — 16 278 textes, MRR 0,7617 (Phase A)
 
-> **Statut** : ✅ **mesuré le 2026-11-29 à 22 h 05** : l'**index de termes** des **16 278**
-> documents signés (sur 16 300 ; 22 sans texte), **302 702** termes, **9 000 309** paires ;
+> **Statut** : ✅ **mesuré le 2026-11-29 à 22 h 50** : l'**index de termes** des **16 563**
+> documents (16 278 textes + **285 OCR**), **306 275** termes, **9 120 617** paires ;
 > la recherche **BM25** rend le document **et son passage** en **0,4 ms** par requête (0,65–0,9 s
-> avec le chargement), **MRR@10 0,7617**, **P@5 1,0** sur **20 requêtes étiquetées** ; le
+> avec le chargement), **MRR@10 0,8267**, **P@5 1,0** sur **20 requêtes étiquetées** ; les **285
+> textes OCR** entrent dans l'index (39 min, 0 erreur) et leur banc passe de **0/5 à 5/5** ; le
 > **contrôle négatif** (deux mots absents) rend **0 résultat**.
 > **Verdict** : ✅ **la bibliothèque est interrogeable par les mots** — c'est l'usage quotidien le
 > plus proche, et il tient : on demande « où est ce passage ? », on reçoit le chemin, la langue, la
@@ -21,13 +22,13 @@
 
 | mesure | valeur |
 |---|---:|
-| documents indexés | **16 278** (sur 16 300 signés ; 22 sans mots) |
-| termes (vocabulaire) | **302 702** |
-| paires (terme, document) | **9 000 309** |
-| taille de l'index | **59,6 Mo** (`bm25.npz`) + **15,2 Mo** (méta) |
+| documents indexés | **16 563** (16 278 textes + **285 OCR**) |
+| termes (vocabulaire) | **306 275** |
+| paires (terme, document) | **9 120 617** |
+| taille de l'index | **60,4 Mo** (`bm25.npz`) + **15,5 Mo** (méta) |
 | construction de l'index de termes | **12 min** (8 travailleurs) |
 | construction du BM25 | **13,5 s** |
-| **MRR@10** | **0,7617** |
+| **MRR@10** | **0,8267** |
 | **P@5** | **1,0** |
 | temps par requête | **0,4 ms** (médiane 0,4 ms) ; **0,65–0,9 s** avec le chargement |
 
@@ -43,10 +44,10 @@
 | Decoding Jung's metaphysics | 1 | | beginning software engineering | 1 |
 | OCUP 2 certification | 1 | | cyber security | 2 |
 | Linux system programming | 2 | | fundamentals of C programming | 5 |
-| The Art of R Programming | 1 | | optique en 26 fiches | 2 |
-| client-side data storage | 2 | | cerveau et psycho | 5 |
+| The Art of R Programming | 1 | | optique en 26 fiches | 1 |
+| client-side data storage | 2 | | cerveau et psycho | 1 |
 
-**20/20 dans le top 5**, 14 au rang 1. Les cinq rangs 2–5 sont des **copies multiples** du même
+**20/20 dans le top 5**, 16 au rang 1. Les quatre rangs 2–5 sont des **copies multiples** du même
 livre (`catalogue` et `catalogue_OLD_20260419`), ce qui est un artefact de la bibliothèque, pas une
 erreur du moteur : la première copie trouvée est la bonne.
 
@@ -84,6 +85,34 @@ le sens ne s'ajoute pas par la fusion. La suite (Phase A2) : un **banc sémantiq
 sans mot-clé, avec une vérité), et un **reranking** par le profil d'atomes dans le top 50, pas par
 un second classement global.
 
+### 4 quater. Les 285 OCR entrent dans l'index — 0/5 → 5/5
+
+Les 285 textes océrisés le 29/11 n'avaient **pas de texte stocké** : absents de l'index, donc de la
+recherche. [`../tools/ocr_termes.py`](../tools/ocr_termes.py) les ré-OCRise (8 travailleurs,
+dossier privé par appel) et écrit leurs termes : **285 indexés, 0 erreur, 39 min**. Le banc de
+**5 requêtes dont les documents n'existent pas dans l'index texte** donne :
+
+| requête | avant | après |
+|---|---|---|
+| Mandarin Chinese grammar essentials | ❌ | **rang 1** |
+| dictionnaire étymologique de la langue grecque | ❌ | **rang 1** |
+| Norbert Wiener cybernétique | ❌ | **rang 1** |
+| le mystère des nombres | ❌ | **rang 2** |
+| Kant critique de la raison pure | ❌ | **rang 4** |
+
+**MRR@10 0,0000 → 0,7500** (P@5 0 → 1,0). Ce sont des documents que `pdftotext` ne lisait pas :
+l'OCR les rend **cherchables**. Le banc principal monte de **0,7617 à 0,8267** (16 requêtes au
+rang 1).
+
+### 4 ter. La veille — un fichier déposé devient cherchable (Phase B)
+
+[`../tools/veille_biblio.py`](../tools/veille_biblio.py) ferme la boucle : il parcourt un dossier,
+ne traite que les fichiers **nouveaux** (id absent de l'index), extrait le texte, **signe** (RSN),
+ajoute la ligne d'index et la ligne de termes, puis reconstruit le BM25. Testé sur un dossier
+isolé de deux fichiers : **2 RSN** écrites, **2** lignes d'index et de termes, la requête
+« bibliothèque cherchable française » rend `fr.txt` **rang 1** ; une seconde passe ne fait rien
+(« rien de nouveau »). Le coût d'un fichier texte est **2–9 ms** ; un PDF paie son extraction.
+
 ## 5. Ce qui pourrait le rendre faux
 
 1. **20 requêtes lexicales étiquetées** : c'est un banc de **retrieval**, pas de **sémantique**. Il
@@ -94,9 +123,9 @@ un second classement global.
 3. **40 pages par PDF** : le texte indexé est le début du livre, pas le livre ; un passage de la
    page 300 n'est pas dans l'index (il l'est dans la RSN ? non — la RSN signe les 20 000 premiers
    caractères). La limite est la même que celle de la signature.
-4. **22 documents sans index** (extraction vide) et **285 OCR sans texte stocké** : les textes OCR
-   sont signés (RSN) mais leur texte n'est pas dans `termes.jsonl` ; les indexer demande de les
-   ré-OCRer avec conservation du texte.
+4. **22 documents sans index** (extraction vide) — les 285 OCR sont désormais indexés, mais leur
+   texte est un OCR (150 dpi) : une erreur de lecture devient un terme faux ; et il porte sur les
+   **40 premières pages**, comme le texte.
 5. **Les copies multiples** (le même livre dans `catalogue` et `catalogue_OLD`) gonflent le top 5 et
    dégradent le MRR sans être des erreurs ; un dédoublonnage par hash de texte les enlèverait.
 
@@ -112,7 +141,12 @@ python3 tools/drave_quotidien.py index-livre          # (re)construire l'index B
 python3 tools/drave_quotidien.py search-livre "apprendre Python programmation" --top 5
 python3 tools/drave_quotidien.py search-livre "Kant raison pure" --top 3 --json /tmp/kant.json
 python3 tools/drave_quotidien.py etat-biblio          # 17 537 documents, 16 300 signés, 1 237 erreurs
+python3 tools/drave_quotidien.py serve-recherche      # GET /cherche?q=...&top=5 et /etat (JSON)
 ```
+
+Le serveur HTTP (0 dépendance, 127.0.0.1) rend la bibliothèque **appelable** : `curl
+'http://127.0.0.1:8770/cherche?q=apprendre%20Python&top=3'` rend le livre et l'extrait en JSON ; le
+test du 29/11 rend 17 537 documents, 16 300 signés et le bon livre au rang 1.
 
 **L'usage réel** : trouver **le livre** et **le passage**, avec le chemin, la langue, la couverture
 et le statut — sans ouvrir un seul PDF. La RSN reste l'identité du document (le hash, le produit) ;
@@ -120,8 +154,7 @@ l'index de termes est la **porte d'entrée**, pas la preuve. C'est la première 
 la matière (16 585 textes signés) et l'accès (0,4 ms) sont là.
 
 **Ce qui manque encore pour la Phase A** : la **fusion mot + sens** (mesurée **négative** ce
-soir : 0,0 en sens seul, 0,7242 en fusion), le **banc sémantique**, et l'**indexation des 285
-OCR** (ils demandent la ré-OCR avec texte).
+soir : 0,0 en sens seul, 0,7242 en fusion) et le **banc sémantique** ; les 285 OCR sont indexés.
 
 **Ligne de roadmap** : **R** (le lecteur : retrouver le document et le passage) et **D** (les
 données : le dossier vivant interrogeable).

@@ -40,8 +40,12 @@ from tools.index_texte import extraire_borne  # noqa: E402
 
 VIVANT = RACINE / "work/dossier-vivant"
 TERMES = VIVANT / "termes.jsonl"
+TERMES_OCR = VIVANT / "termes-ocr.jsonl"
 NPZ = VIVANT / "bm25.npz"
 META = VIVANT / "bm25-meta.json"
+NPZ_D = VIVANT / "degres.npz"
+IDS_D = VIVANT / "degres-ids.json"
+ATOMES = ["∃", "∆", "∼", "↗", "⊙", "⧖", "◇", "№", "⊕", "⊗", "λ", "⊞", "≍", "≡"]
 STOP = STOP_FR | STOP_EN
 MOT = re.compile(r"[a-zàâäéèêëîïôöùûüç']+")
 MOT_TITRE = re.compile(r"[a-zàâäéèêëîïôöùûüç0-9']+")
@@ -60,10 +64,18 @@ def tokeniser_titre(relpath):
     return [m for m in MOT_TITRE.findall(t) if (len(m) >= 2 or m in LANGS) and m not in STOP]
 
 
-def construire():
+def construire(vivant=None):
     """Lit termes.jsonl et écrit l'index inversé (vocab, indptr, indices, tf, longueurs)."""
+    vivant = pathlib.Path(vivant) if vivant else VIVANT
+    termes_f = vivant / "termes.jsonl"
+    termes_ocr_f = vivant / "termes-ocr.jsonl"
+    npz_f = vivant / "bm25.npz"
+    meta_f = vivant / "bm25-meta.json"
     docs, postings = [], collections.defaultdict(list)
-    for l in open(TERMES, encoding="utf-8"):
+    lignes = list(open(termes_f, encoding="utf-8"))
+    if termes_ocr_f.exists():
+        lignes += list(open(termes_ocr_f, encoding="utf-8"))
+    for l in lignes:
         d = json.loads(l)
         if d.get("erreur"):
             continue
@@ -86,26 +98,90 @@ def construire():
             indices.append(i)
             tfs.append(tf)
         indptr[vi[t] + 1] = len(indices)
-    np.savez(NPZ,
+    np.savez(npz_f,
              vocab=np.array(vocab, dtype=object),
              indptr=indptr,
              indices=np.array(indices, dtype=np.int32),
              tfs=np.array(tfs, dtype=np.uint16),
              doc_len=np.array([d["n"] or 1 for d in docs], dtype=np.int32))
-    META.write_text(json.dumps(docs, ensure_ascii=False), encoding="utf-8")
+    meta_f.write_text(json.dumps(docs, ensure_ascii=False), encoding="utf-8")
     df = np.diff(indptr)
     idf = np.log((len(docs) - df + 0.5) / (df + 0.5) + 1.0)
     print(f"index construit : {len(docs)} documents, {len(vocab)} termes, "
-          f"{len(indices)} paires · {NPZ.stat().st_size / 1e6:.1f} Mo + "
-          f"{META.stat().st_size / 1e6:.1f} Mo")
+          f"{len(indices)} paires · {npz_f.stat().st_size / 1e6:.1f} Mo + "
+          f"{meta_f.stat().st_size / 1e6:.1f} Mo")
     print(f"termes les plus fréquents : " +
           ", ".join(f"{vocab[i]} ({int(df[i])})" for i in np.argsort(-df)[:8]))
     return 0
 
 
+def charger_degres(vivant=None):
+    """La matrice (documents × 14) des degrés RSN, alignée sur les documents de l'index."""
+    vivant = pathlib.Path(vivant) if vivant else VIVANT
+    npz_d, ids_d = vivant / "degres.npz", vivant / "degres-ids.json"
+    if npz_d.exists() and ids_d.exists():
+        return np.load(npz_d)["degres"], json.loads(ids_d.read_text(encoding="utf-8"))
+    import glob
+    ids = [d["id"] for d in json.loads((vivant / "bm25-meta.json").read_text(encoding="utf-8"))]
+    fichiers = {pathlib.Path(p).name.replace(".rsn.json", ""): p
+                for p in glob.glob(str(vivant / "rsn" / "*.rsn.json"))}
+    M = np.zeros((len(ids), 14), dtype=np.float32)
+    for r, id_ in enumerate(ids):
+        p = fichiers.get(id_)
+        if not p:
+            continue
+        try:
+            d = json.loads(pathlib.Path(p).read_text(encoding="utf-8"))
+            deg = (d.get("annotation") or {}).get("degres") or {}
+            for k, a in enumerate(ATOMES):
+                M[r, k] = float(deg.get(a, 0.0))
+        except Exception:
+            pass
+    np.savez(npz_d, degres=M)
+    ids_d.write_text(json.dumps(ids, ensure_ascii=False), encoding="utf-8")
+    return M, ids
+
+
+def signer(texte, langue="fr"):
+    """La signature V14 d'une requête : le lexique pour le français, le décomposeur pour l'anglais."""
+    from tools.drave_quotidien import signer_fr, signer_en
+    if langue == "fr":
+        from tools.lexique_v14 import charger
+        lex, ybar = charger(RACINE / "reports/lexique-v14-30k.meta.json", avec_ybar=True)
+        c = signer_fr(texte, lex, ybar, langue="fra")
+    else:
+        from tools.rsn_atomes import charger_decomposeur
+        decomp, _ = charger_decomposeur()
+        c = signer_en(texte, decomp)
+    deg = (c.get("annotation") or {}).get("degres") or {}
+    return np.array([float(deg.get(a, 0.0)) for a in ATOMES], dtype=np.float32)
+
+
+def sens_topk(qv, M, top=10):
+    nq = np.linalg.norm(qv)
+    if nq == 0:
+        return []
+    nd = np.linalg.norm(M, axis=1)
+    nd[nd == 0] = 1.0
+    scores = (M @ qv) / (nd * nq)
+    ordre = np.argsort(-scores)
+    return [(int(i), float(scores[i])) for i in ordre[:top]]
+
+
+def rrf(listes, k=60, top=10):
+    """La fusion par rang réciproque : chaque liste apporte 1/(k + rang)."""
+    score = collections.defaultdict(float)
+    for liste in listes:
+        for rang, (i, _) in enumerate(liste, 1):
+            score[i] += 1.0 / (k + rang)
+    ordre = sorted(score.items(), key=lambda kv: -kv[1])
+    return ordre[:top]
+
+
 class Index:
-    def __init__(self):
-        d = np.load(NPZ, allow_pickle=True)
+    def __init__(self, vivant=None):
+        vivant = pathlib.Path(vivant) if vivant else VIVANT
+        d = np.load(vivant / "bm25.npz", allow_pickle=True)
         self.vocab = [str(x) for x in d["vocab"]]
         self.vi = {t: j for j, t in enumerate(self.vocab)}
         self.indptr = d["indptr"]
@@ -113,7 +189,7 @@ class Index:
         self.tfs = d["tfs"].astype(np.float32)
         self.doc_len = d["doc_len"].astype(np.float32)
         self.avgdl = float(self.doc_len.mean())
-        self.docs = json.loads(META.read_text(encoding="utf-8"))
+        self.docs = json.loads((vivant / "bm25-meta.json").read_text(encoding="utf-8"))
         df = np.diff(self.indptr).astype(np.float32)
         self.idf = np.log((len(self.docs) - df + 0.5) / (df + 0.5) + 1.0)
 
@@ -147,12 +223,15 @@ def main() -> int:
     a.add_argument("--benchmark", default=None)
     a.add_argument("--extrait", action="store_true",
                    help="rendre le passage autour du premier mot de la requête (relit le document)")
+    a.add_argument("--mode", choices=["bm25", "sens", "fusion"], default="bm25")
+    a.add_argument("--langue", choices=["fr", "en"], default="fr")
+    a.add_argument("--vivant", default=str(VIVANT))
     args = a.parse_args()
 
     if args.construire:
-        return construire()
+        return construire(args.vivant)
 
-    idx = Index()
+    idx = Index(args.vivant)
 
     def ligne(i, score):
         d = idx.docs[i]
@@ -193,10 +272,16 @@ def main() -> int:
     if args.benchmark:
         import time
         queries = json.loads(pathlib.Path(args.benchmark).read_text(encoding="utf-8"))
+        M, _ = charger_degres(args.vivant) if args.mode != "bm25" else (None, None)
         resultats, mrrs, p5, temps = [], [], [], []
         for q in queries:
             t0 = time.perf_counter()
-            res = idx.bm25(tokeniser(q["requete"]), 10)
+            toks = tokeniser(q["requete"])
+            res = idx.bm25(toks, 10)
+            if args.mode != "bm25":
+                qv = signer(q["requete"], args.langue)
+                sens = sens_topk(qv, M, 50)
+                res = sens[:10] if args.mode == "sens" else rrf([idx.bm25(toks, 50), sens], top=10)
             ms = (time.perf_counter() - t0) * 1000
             temps.append(ms)
             attendu = q["attendu"].lower()
