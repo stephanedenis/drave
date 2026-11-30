@@ -105,6 +105,18 @@ le sens ne s'ajoute pas par la fusion. La suite (Phase A2) : un **banc sémantiq
 sans mot-clé, avec une vérité), et un **reranking** par le profil d'atomes dans le top 50, pas par
 un second classement global.
 
+### 4 septies. La non-réponse — ce n'est pas un seuil
+
+Peut-on dire « je n'ai pas ce livre » ? Mesuré : le **score BM25 du top 1** des 10 questions
+réelles va de **7,07 à 24,85** ; celui de **10 requêtes « absentes »** (couscous, xylophone, droit
+fiscal lituanien, guarani…) va de **12,30 à 22,32** — les distributions **se recouvrent**. Un seuil
+ne sépare pas. Et la règle du **terme le plus rare** échoue aussi : dans **9/10** des requêtes
+« absentes », le mot rare est **présent** dans la bibliothèque (un livre de cuisine parle du
+couscous, un livre de lichens des champignons) ; seul `rugby` manque. Le top 1 est donc un
+document qui **contient les mots**, pas un document **sur le sujet**. La non-réponse n'est pas un
+problème de seuil : c'est un problème de **pertinence sémantique** — celui que la fusion mot + sens
+devait résoudre et qu'elle n'a pas résolu (0,0). C'est le chantier de la Phase A2.
+
 ### 4 sexies. Dix questions réelles — 7/10
 
 Dix questions posées « comme un utilisateur », top 1 lu à la main :

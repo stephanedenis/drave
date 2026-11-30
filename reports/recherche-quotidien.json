@@ -579,5 +579,21 @@
   "hors_sujet": 2,
   "sans_document": 1,
   "verdict": "jugement de l'auteur, pas un gold ; les erreurs sont lexicales (polysémie de « sécurité », « histoire ») et la requête sans document rend du bruit"
+ },
+ "non_reponse": {
+  "scores_reelles": {
+   "min": 7.07,
+   "max": 24.85
+  },
+  "scores_absentes": {
+   "min": 12.3,
+   "max": 22.32
+  },
+  "recouvrement": true,
+  "terme_rare_present_top1": {
+   "reelles": "10/10",
+   "absentes": "9/10"
+  },
+  "verdict": "négatif : un seuil de score BM25 ne sépare pas ; les « absentes » partagent leurs mots avec la bibliothèque ; la non-réponse demande un modèle de pertinence"
  }
 }
