@@ -29,6 +29,16 @@ import urllib.request
 
 RACINE = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RACINE))
+from tools.recherche import tokeniser  # noqa: E402
+
+# Les mots de la question qui ne sont pas des sujets : la question se reformule avant le BM25.
+STOP_REQUETE = set("""comment pourquoi quelle quel quelles quels qui que quoi dit disent parle
+parlent livre livres bibliotheque resume explique donne trouve sait savoir peux peut quoi est-ce
+quels sont sont-ils sont-elles""".split())
+
+
+def mots_requete(question):
+    return [t for t in tokeniser(question) if t not in STOP_REQUETE]
 MODELE = RACINE.parent / "modeles/gguf/qwen2.5-3b-instruct-q4_k_m.gguf"
 if not MODELE.exists():
     MODELE = RACINE.parent.parent / "modeles/gguf/qwen2.5-3b-instruct-q4_k_m.gguf"
@@ -97,7 +107,7 @@ def principal() -> int:
 
     def contexte(question):
         """Les passages de la bibliothèque pour la question (BM25 + fenêtre autour du mot)."""
-        toks = tokeniser(question)
+        toks = mots_requete(question)
         res = idx.bm25(toks, args.top)
         morceaux = []
         for k, (i, score) in enumerate(res, 1):

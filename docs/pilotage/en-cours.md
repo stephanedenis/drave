@@ -50,7 +50,7 @@
 **Le modèle local 3–7 B (30/11 08 h 55).** Sur 24 invites, **Qwen2.5-3B-Instruct Q4_K_M** fait
 **23/24 (95,8 %)** et **10/10 au banc dur** à **126 tok/s**, le **7B** **23/24** et **10/10** à 71 tok/s, le **0,5 B** **17/24** (5/10 au dur)
 (hallucinations : Brésil « français », Joconde « Monet »…), le 1,5 B distill 10/24 (8/10 au dur). GPU
-**2 × RTX 5000 (16 Go)**, démarrage 2 s. **Le 3 B est recommandé** (2,1 Go, 0 $) et l'assistant est **utilisable** : `drave chat-local` (Paris, Victor Hugo, 1802, 391) et le **RAG local** (`--bibliotheque`) répond avec sources (2/5, 3 refus justes, 0 hallucination, 0,6–1,9 s). [Fiche](../../reports/rapport-modele-local.md) ·
+**2 × RTX 5000 (16 Go)**, démarrage 2 s. **Le 3 B est recommandé** (2,1 Go, 0 $) et l'assistant est **utilisable** : `drave chat-local` (Paris, Victor Hugo, 1802, 391) et le **RAG local** (`--bibliotheque`) répond avec sources (**2 à 4/5 selon la température**, 0 hallucination, 0,6–2,1 s ; la variance est mesurée). [Fiche](../../reports/rapport-modele-local.md) ·
 [JSON](../../reports/banc-modele-qwen2.5-3b-instruct-q4_k_m.json).
 
 
@@ -97,7 +97,7 @@ textes courts, mesurer la fidélité (R4.4).
 |---|---|---|
 | portes | **96** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **889** / **1347** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **889** / **1349** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **136** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
