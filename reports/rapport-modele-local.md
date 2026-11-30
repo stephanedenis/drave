@@ -100,8 +100,10 @@ Misérables ? » → *Victor Hugo*, puis « en quelle année est-il né ? » →
 - **Un banc plus dur** : raisonnement à plusieurs étapes, français long, questions sans réponse
   unique — le 3 B y perdra sans doute des points, et c'est là que le 7 B ou le 14 B pourraient
   payer.
-- **Le 14 B local** (`deepseek-r1-distill-qwen-14b-q4_k_m.gguf`, 9 Go) : il tient sur un GPU ;
-  à mesurer sur le même banc (le modèle de raisonnement demandera plus de jetons).
+- **Le 14 B local** (`deepseek-r1-distill-qwen-14b-q4_k_m.gguf`, 9 Go) : il tient sur un GPU, mais
+  son serveur **s'est arrêté au chargement** pendant la passe des portes (essayé trois fois) — le
+  banc n'a pas tourné ; à refaire machine au calme. C'est un **échec de démarrage**, pas un
+  verdict sur le modèle.
 - **L'intégration** : `tools/chat.py` parle au moteur Drave (non construit) ; un `drave
   chat-local` branché sur `llama-server` rendrait l'assistant accessible depuis le CLI.
 - **Le choix** : le 3 B par défaut, le 7 B/14 B sur demande, le 0,5 B retiré de l'usage.
