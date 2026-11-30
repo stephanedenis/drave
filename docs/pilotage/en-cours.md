@@ -55,10 +55,11 @@ après 300–6 000 tâches), co-occurrence **négative** (MRR 0,1199, p 0,63). L
 [FR/DE](../../reports/rapport-lexique-de.md).
 
 
-**Le modèle local 3–7 B (30/11 08 h 55).** Sur 24 invites, **Qwen2.5-3B-Instruct Q4_K_M** fait
-**23/24 (95,8 %)** et **10/10 au banc dur** à **126 tok/s**, le **7B** **23/24** et **10/10** à 71 tok/s, le **0,5 B** **17/24** (5/10 au dur)
-(hallucinations : Brésil « français », Joconde « Monet »…), le 1,5 B distill 10/24 (8/10 au dur). GPU
-**2 × RTX 5000 (16 Go)**, démarrage 2 s. **Le 3 B est recommandé** (2,1 Go, 0 $) et l'assistant est **utilisable** : `drave chat-local` (Paris, Victor Hugo, 1802, 391) et le **RAG local** (`--bibliotheque`) répond avec sources (**2 à 4/5 selon la température**, 0 hallucination, 0,6–2,1 s ; la variance est mesurée). [Fiche](../../reports/rapport-modele-local.md) ·
+**Le modèle local 3–7 B.** **Qwen2.5-3B-Instruct** : **23/24** et **10/10** au dur, **126 tok/s** ;
+**7B** : mêmes scores, 71 tok/s ; **0,5 B** : **17/24** (hallucinations) ; 1,5 B distill 10/24.
+GPU 2 × RTX 5000, démarrage 2 s ; **le 3 B est recommandé** (2,1 Go, 0 $). `drave chat-local` et
+le **RAG local** (`--bibliotheque`, 2–4/5, 0 hallucination) sont utilisables.
+[Fiche](../../reports/rapport-modele-local.md) ·
 [JSON](../../reports/banc-modele-qwen2.5-3b-instruct-q4_k_m.json).
 
 
