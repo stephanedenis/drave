@@ -1,0 +1,209 @@
+{
+ "n": 20,
+ "mrr@10": 0.0,
+ "p@5": 0.0,
+ "ms_moyen": 120.8,
+ "ms_median": 119.9,
+ "requetes": [
+  {
+   "requete": "WebSocket en temps réel",
+   "attendu": "WebSocket",
+   "rang": null,
+   "top": [
+    "f160376888_Qu_bec_solidaire.pdf",
+    "collection/000 Informatique/004 CS Linux/004.6 Reseaux/004.6 2025 CYCLIQUE 4.pdf",
+    "collection/000 Informatique/004 CS Linux/004.6 Reseaux/004.6 2025 CYCLIQUE 1.pdf",
+    "catalogue_OLD_20260419/Inconnu(e)/CYCLIQUE (3149)/CYCLIQUE - Inconnu(e).pdf",
+    "collection/000 Informatique/004 CS Linux/004.6 Reseaux/004.6 2025 CYCLIQUE.pdf"
+   ],
+   "ms": 136.3
+  },
+  {
+   "requete": "Data Mesh architecture",
+   "attendu": "Data Mesh",
+   "rang": null,
+   "top": [],
+   "ms": 124.6
+  },
+  {
+   "requete": "Street Coder",
+   "attendu": "Street Coder",
+   "rang": null,
+   "top": [
+    "Divers/Biblio/My Kindle Content/B005R7T1VA_EBOK/CR!K0W7Z379XN6YNAHCC3V8VTW6RJBP.azw.md",
+    "Divers/Biblio/My Kindle Content/jean-dit.pdf",
+    "Divers/Biblio/My Kindle Content/B01D8X6086_EBOK/CR!W5E6ZF12RX12Z0XYGE8QQ0NVYHSW.azw.md",
+    "catalogue/Inconnu(e)/B00V2FJA94 EBOK (1622)/B00V2FJA94 EBOK - Inconnu(e).epub",
+    "Divers/Biblio/My Kindle Content/Guide d'utilisation de Slack.pdf"
+   ],
+   "ms": 123.8
+  },
+  {
+   "requete": "Google App Engine",
+   "attendu": "Google App Engine",
+   "rang": null,
+   "top": [],
+   "ms": 124.2
+  },
+  {
+   "requete": "fundamentals of business",
+   "attendu": "Fundamentals of Business",
+   "rang": null,
+   "top": [
+    "f167731816_Руководство_пользователя_TEX_Live_—_2021.pdf",
+    "catalogue/Inconnu(e)/B01D8X5XTS EBOK (1695)/B01D8X5XTS EBOK - Inconnu(e).epub",
+    "collection/000 Informatique/001 Connaissance/001.0 Import General/001.0 f37308424.pdf",
+    "f167662168_l2tabusp_--_Una_guia_esencial_para_el_uso_de_LaTeX2e.pdf",
+    "f167717256_FAQ_de_CervanTEX.pdf"
+   ],
+   "ms": 125.0
+  },
+  {
+   "requete": "Decoding Jung's metaphysics",
+   "attendu": "Decoding Jung",
+   "rang": null,
+   "top": [],
+   "ms": 132.0
+  },
+  {
+   "requete": "OCUP 2 certification",
+   "attendu": "OCUP 2",
+   "rang": null,
+   "top": [],
+   "ms": 122.3
+  },
+  {
+   "requete": "Linux system programming",
+   "attendu": "Linux System Programming",
+   "rang": null,
+   "top": [],
+   "ms": 124.7
+  },
+  {
+   "requete": "The Art of R Programming",
+   "attendu": "The Art of R Programming",
+   "rang": null,
+   "top": [
+    "Divers/Biblio/My Kindle Content/B01D8X6086_EBOK/CR!W5E6ZF12RX12Z0XYGE8QQ0NVYHSW.azw.md",
+    "f168689216_Une_nouvelle_écriture_des_environnements_tabular.pdf",
+    "Divers/Biblio/My Kindle Content/TableauDesPlacesDisponibles_Automne2020_tour3-3.pdf",
+    "catalogue/Gilles Perrouin/Architecting Software Systems using Model Transformations and Architectural Frameworks (6448)/Architecting Software Systems using Model - Gilles Perrouin.pdf",
+    "Divers/Biblio/Informatique/Text Analysis Pipelines Towards Ad-hoc Large-Scale Text Mining by Henning Wachsmuth (auth.) (z-lib.org).pdf"
+   ],
+   "ms": 117.8
+  },
+  {
+   "requete": "client-side data storage",
+   "attendu": "Client-Side Data Storage",
+   "rang": null,
+   "top": [],
+   "ms": 119.9
+  },
+  {
+   "requete": "Agile processes extreme programming",
+   "attendu": "Agile Processes",
+   "rang": null,
+   "top": [
+    "Divers/Biblio/Informatique/SW Engineering/AOP/AbjectOrientedProgramming.md",
+    "f201952024__4_0_0_3_-_s_p_e_e_d_d_a_t_i_n_g_i_n_f_o_r_m_a_t_i_o_n_n_e_l_-_A_g_i_l_e_O_p_e_n.pdf",
+    "f202017600__4_0_0_4_-_C_l_i_n_i_q_u_e_A_g_i_l_e.pdf",
+    "catalogue/Inconnu(e)/004.6 2026 Document sans titre 1 (5898)/004.6 2026 Document sans titre 1 - Inconnu(e).pdf",
+    "f299029696_Preuve_de_signature_lectronique.pdf"
+   ],
+   "ms": 128.6
+  },
+  {
+   "requete": "a programmer's companion to algorithm analysis",
+   "attendu": "Programmer's Companion",
+   "rang": null,
+   "top": [
+    "catalogue_OLD_20260419/Inconnu(e)/000.1 Releve 8 (306)/000.1 Releve 8 - Inconnu(e).pdf",
+    "catalogue/Uwe Ziegenhagen, ww.uweziegenhagen.1de/TeX Live Anleitung (4531)/TeX Live Anleitung - Uwe Ziegenhagen, ww.uweziegenhagen.1de.pdf",
+    "f160576576_Bulletins.pdf",
+    "Divers/Biblio/My Kindle Content/B07ZRBMCJJ_EBOK/CR!FEBZT3X5Q972BFSZJSKETRBB92RV.azw.md",
+    "f168688504_Customizing_ClassicThesis_with_the_ArsClassica_package.pdf"
+   ],
+   "ms": 119.0
+  },
+  {
+   "requete": "aspect-oriented security hardening UML",
+   "attendu": "Aspect-Oriented",
+   "rang": null,
+   "top": [],
+   "ms": 119.1
+  },
+  {
+   "requete": "variant construction theoretical foundation",
+   "attendu": "Variant Construction",
+   "rang": null,
+   "top": [
+    "f168689216_Une_nouvelle_écriture_des_environnements_tabular.pdf",
+    "catalogue/Gilles Perrouin/Architecting Software Systems using Model Transformations and Architectural Frameworks (6448)/Architecting Software Systems using Model - Gilles Perrouin.pdf",
+    "Divers/Biblio/My Kindle Content/B01D8X6086_EBOK/CR!W5E6ZF12RX12Z0XYGE8QQ0NVYHSW.azw.md",
+    "f160551632_The_Chinese_Economic_Transformation.pdf",
+    "Divers/Biblio/Informatique/Text Analysis Pipelines Towards Ad-hoc Large-Scale Text Mining by Henning Wachsmuth (auth.) (z-lib.org).pdf"
+   ],
+   "ms": 119.4
+  },
+  {
+   "requete": "bridging the gap structured requirements",
+   "attendu": "Bridging the gap",
+   "rang": null,
+   "top": [
+    "f168689216_Une_nouvelle_écriture_des_environnements_tabular.pdf",
+    "catalogue/Gilles Perrouin/Architecting Software Systems using Model Transformations and Architectural Frameworks (6448)/Architecting Software Systems using Model - Gilles Perrouin.pdf",
+    "catalogue/Pedagogie/371.3 Pedagogie, Comm press (6726)/371.3 Pedagogie, Comm press - Pedagogie.pdf",
+    "Divers/Biblio/My Kindle Content/2016_Carte_Ville_de_Saint-Hyacinthe.pdf",
+    "Divers/Biblio/Informatique/Text Analysis Pipelines Towards Ad-hoc Large-Scale Text Mining by Henning Wachsmuth (auth.) (z-lib.org).pdf"
+   ],
+   "ms": 111.6
+  },
+  {
+   "requete": "beginning software engineering",
+   "attendu": "Beginning Software Engineering",
+   "rang": null,
+   "top": [],
+   "ms": 111.2
+  },
+  {
+   "requete": "cyber security",
+   "attendu": "Cyber Security",
+   "rang": null,
+   "top": [],
+   "ms": 112.4
+  },
+  {
+   "requete": "fundamentals of C programming",
+   "attendu": "Fundamentals_of_C_Programming",
+   "rang": null,
+   "top": [],
+   "ms": 114.7
+  },
+  {
+   "requete": "optique en 26 fiches",
+   "attendu": "Optique",
+   "rang": null,
+   "top": [
+    "Divers/Biblio/My Kindle Content/B07ZZ3MNBM_EBOK/CR!TSSEX569XD6N96QPTQ2V09VB620S.azw.md",
+    "Divers/Biblio/My Kindle Content/B06X3SSND3_EBOK/CR!YKB3GYNZ7N49QB3KEFYE5XSWHF4T.azw.md",
+    "f161051640_Mme_Valérie.pdf",
+    "f168688504_Customizing_ClassicThesis_with_the_ArsClassica_package.pdf",
+    "Divers/Biblio/My Kindle Content/B01LZ2SOXD_EBOK/CR!S6BVWRHV897MX4P6A9JNMTKPH71D.azw.md"
+   ],
+   "ms": 115.8
+  },
+  {
+   "requete": "cerveau et psycho",
+   "attendu": "Cerveau",
+   "rang": null,
+   "top": [
+    "collection/100 Philosophie Psychologie/150 Psychologie/index.md",
+    "collection/900 Histoire/900.0 Histoire Humanites/index.md",
+    "collection/000 Informatique/001 Connaissance/001.0 Import General/001.0 socrative.com, Student Quiz Report.pdf",
+    "Divers/Biblio/My Kindle Content/B004TZ08F4_EBOK/CR!C0M25NZ4MS74BAMSP1VRWKVEZ56N.azw.md",
+    "f160551632_The_Chinese_Economic_Transformation.pdf"
+   ],
+   "ms": 112.7
+  }
+ ]
+}

@@ -52,7 +52,7 @@ distincts** (16 563 fichiers signés, **9 228 copies repliées par le hash RSN**
 299 329 termes, 4,06 M paires, 29,8 Mo) et la recherche **BM25** : **MRR@10 0,8917**, **P@5
 0,95** sur 20 requêtes étiquetées, **0,3 ms** par requête ; le dédoublonnage par le hash **divise
 l'index par deux et améliore le MRR** (0,8267 → 0,8917) ; le **bonus de titre** vaut **+0,098** ;
-le contrôle négatif rend **0** ; les **285 OCR** passent de **0/5 à 5/5** (MRR 0,9) ; les **accents sont repliés** (4/4 sans accent, MRR 0,875) ; **10 questions réelles : 7/10** pertinentes (les erreurs sont lexicales ; **la non-réponse n'est pas un seuil** (scores réels 7,07–24,85 contre absents 12,30–22,32, recouvrement). La **veille**
+le contrôle négatif rend **0** ; les **285 OCR** passent de **0/5 à 5/5** (MRR 0,9) ; les **accents sont repliés** (4/4 sans accent, MRR 0,875) ; **10 questions réelles : 7/10** pertinentes (les erreurs sont lexicales ; **la non-réponse n'est pas un seuil** (scores réels 7,07–24,85 contre absents 12,30–22,32) ; le **sens ne classe pas** (fusion 0,835, rerank 0,871/0,793, sens seul 0,0 contre BM25 0,8917). La **veille**
 (`tools/veille_biblio.py`) est **testée** (2 fichiers → 2 RSN → cherchables). `drave index-livre`,
 `search-livre`, `etat-biblio`, `serve-recherche` (HTTP). [Fiche](../../reports/rapport-recherche-quotidien.md) ·
 [JSON](../../reports/recherche-quotidien.json) · [plan d'usage](../pilotage/utilisation.md).

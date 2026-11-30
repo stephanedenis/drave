@@ -96,14 +96,24 @@ chaque ligne est un run complet, pas une estimation.
 
 ### 4 bis. La fusion mot + sens — le négatif mesuré
 
-Le mode **sens** (les 14 degrés de la RSN, cosinus) a été mesuré sur le même banc : **MRR@10
-0,0000, P@5 0,0**, en français (le lexique) comme en anglais (le décomposeur). Il ne retrouve pas
-les titres : les 14 degrés sont un **résumé** du document, pas un index de retrieval. La **fusion**
-RRF (BM25 + sens, k = 60) fait **0,7242 / 0,9** — **sous** le BM25 seul (0,7617 / 1,0) : elle
-**dilue** les bons rangs. Le verdict est net : sur des requêtes **lexicales**, le BM25 seul gagne ;
-le sens ne s'ajoute pas par la fusion. La suite (Phase A2) : un **banc sémantique** (des questions
-sans mot-clé, avec une vérité), et un **reranking** par le profil d'atomes dans le top 50, pas par
-un second classement global.
+Le mode **sens** (les 14 degrés de la RSN, cosinus) et ses combinaisons ont été mesurés sur le
+même banc, sur l'index dédoublonné :
+
+| mode | MRR@10 | P@5 |
+|---|---:|---:|
+| **BM25 seul** | **0,8917** | **0,95** |
+| + **rerank** des degrés dans le top 50, α = 0,1 | 0,8708 | — |
+| + **rerank** des degrés, α = 0,3 | 0,7933 | — |
+| **fusion** RRF (BM25 + sens, k = 60) | 0,8350 | 0,90 |
+| **sens seul** (14 degrés) | 0,0000 | 0,00 |
+
+**Toutes les combinaisons dégradent.** Les 14 degrés ne retrouvent pas les titres (0,0 en sens
+seul, en français comme en anglais) et, ajoutés au BM25 — globalement ou en rerank local —, ils
+**diluent** les bons rangs. Le verdict est net : sur ces requêtes, **le BM25 seul gagne**. La RSN
+est l'**identité** et le **statut** du document (le hash, le sac, la couverture), pas un
+**classement** ; les atomes décrivent, ils ne rangent pas. La suite (Phase A2) : un **banc
+sémantique** (des questions sans mot-clé, avec une vérité) et un modèle de **pertinence** — pas un
+second score de sac.
 
 ### 4 septies. La non-réponse — ce n'est pas un seuil
 

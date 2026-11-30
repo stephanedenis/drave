@@ -1,0 +1,269 @@
+{
+ "n": 20,
+ "mrr@10": 0.835,
+ "p@5": 0.9,
+ "ms_moyen": 128.7,
+ "ms_median": 128.8,
+ "requetes": [
+  {
+   "requete": "WebSocket en temps réel",
+   "attendu": "WebSocket",
+   "rang": null,
+   "top": [
+    "Divers/Biblio/My Kindle Content/jeu-prenoms.pdf",
+    "Divers/Biblio/My Kindle Content/Demorgon_Inventer.pdf",
+    "collection/000 Informatique/004 CS Linux/004.6 Reseaux/004.6 2025 CYCLIQUE 4.pdf",
+    "collection/000 Informatique/004 CS Linux/004.6 Reseaux/004.6 2025 CYCLIQUE 1.pdf",
+    "catalogue_OLD_20260419/Inconnu(e)/CYCLIQUE (3149)/CYCLIQUE - Inconnu(e).pdf"
+   ],
+   "ms": 144.1
+  },
+  {
+   "requete": "Data Mesh architecture",
+   "attendu": "Data Mesh",
+   "rang": 1,
+   "top": [
+    "collection/000 Informatique/005 Logiciels/005.3 Architecture/005.3 Inconnu(e) 2023, Data Mesh Architecture.pdf",
+    "Divers/Biblio/Informatique/SW Engineering/Learning Domain-Driven Design Aligning Software Architecture and Business Strategy by Vladik Khononov (z-lib.org).epub",
+    "catalogue/Inconnu(e)/B0B7B1Q9S5 EBOK (3743)/B0B7B1Q9S5 EBOK - Inconnu(e).epub",
+    "catalogue/Inconnu(e)/B00EBCGHZA EBOK (2577)/B00EBCGHZA EBOK - Inconnu(e).epub",
+    "Divers/Biblio/Informatique/SW Engineering/Software Architecture The Hard Parts Modern Trade-Off Analyses for Distributed Architectures by Neal Ford, Mark Richards, Pramod Sadalage, Zhamak Dehghani (z-lib.org).pdf"
+   ],
+   "ms": 130.3
+  },
+  {
+   "requete": "Street Coder",
+   "attendu": "Street Coder",
+   "rang": 1,
+   "top": [
+    "collection/000 Informatique/001 Connaissance/001.0 Import General/001.0 Kapanoglu 2022, Street Coder The rules to break and how to break them.pdf",
+    "Divers/Biblio/My Kindle Content/B005R7T1VA_EBOK/CR!K0W7Z379XN6YNAHCC3V8VTW6RJBP.azw.md",
+    "Divers/Biblio/Informatique/Hardware/Make 3D Printing Projects Toys, Bots, Tools, and Vehicles To Print Yourself (Brook Drumm, James Floyd Kelly, Rick Winscot etc.) (z-lib.org).pdf",
+    "Divers/Biblio/My Kindle Content/jean-dit.pdf",
+    "catalogue/The DDD Community/Domain-Driven Design_ The First 15 Years (6363)/Domain-Driven Design_ The First 15 Years - The DDD Community.epub"
+   ],
+   "ms": 129.4
+  },
+  {
+   "requete": "Google App Engine",
+   "attendu": "Google App Engine",
+   "rang": 1,
+   "top": [
+    "collection/000 Informatique/005 Logiciels/005.13 Langages/005.13 Sanderson 2010, Programming Google App Engine.pdf",
+    "Divers/Biblio/My Kindle Content/4447-rc079-010d-google-app-engine-4.pdf",
+    "Divers/Biblio/My Kindle Content/GoogleAppEngineandComputeEngine.pdf",
+    "catalogue/Inconnu(e)/B07LGC64B4 EBOK (3412)/B07LGC64B4 EBOK - Inconnu(e).epub",
+    "catalogue/Jessie Stricchiola, Stephan Spencer, Eric Enge/The Art of SEO (1273)/The Art of SEO - Jessie Stricchiola, Stephan Spencer, Eric .pdf"
+   ],
+   "ms": 129.0
+  },
+  {
+   "requete": "fundamentals of business",
+   "attendu": "Fundamentals of Business",
+   "rang": 1,
+   "top": [
+    "catalogue/Marlon Dumas, Marcello La Rosa, Jan Mendling, Hajo A. Reijers/Fundamentals of Business Process Management (4175)/Fundamentals of Business Process Managemen - Marlon Dumas, Marcello La Rosa, Jan Mendli.pdf",
+    "f167731816_Руководство_пользователя_TEX_Live_—_2021.pdf",
+    "collection/600 Technologies/658 Gestion/658.4 Management Agile/658.4 Skripak 2018, Fundamentals of Business.pdf",
+    "catalogue/Inconnu(e)/B01D8X5XTS EBOK (1695)/B01D8X5XTS EBOK - Inconnu(e).epub",
+    "catalogue/Michael Collier/Microsoft Azure Essentials - Fundamentals of Azure (29)/Microsoft Azure Essentials - Fundamentals - Michael Collier.pdf"
+   ],
+   "ms": 130.1
+  },
+  {
+   "requete": "Decoding Jung's metaphysics",
+   "attendu": "Decoding Jung",
+   "rang": 1,
+   "top": [
+    "collection/100 Philosophie Psychologie/150 Psychologie/150 Kastrup 2021, Decoding Jung's Metaphysics.pdf",
+    "collection/100 Philosophie Psychologie/150 Psychologie/index.md",
+    "catalogue/Martin Tomlinson, Cen Jung Tjhai, Marcel Ambroze, Mohammed Ahmed, Mubarak Jibril/Error-Correction Coding and Decoding (1468)/Error-Correction Coding and Decoding - Martin Tomlinson, Cen Jung Tjhai, Marcel A.pdf",
+    "catalogue/Inconnu(e)/005.11 Inconnu(e) 2017, publik 262129 (6051)/005.11 Inconnu(e) 2017, publik 262129 - Inconnu(e).pdf",
+    "Divers/Biblio/Informatique/SW Engineering/Coding Theory - Algorithms, Architectures, and Applications by Andre Neubauer, Jurgen Freudenberger, Volker Kuhn.pdf"
+   ],
+   "ms": 130.3
+  },
+  {
+   "requete": "OCUP 2 certification",
+   "attendu": "OCUP 2",
+   "rang": 1,
+   "top": [
+    "collection/000 Informatique/005 Logiciels/005.3 Architecture/005.3 Chonoles 2018, OCUP 2 certification guide preparing for the OMG certified UML 2.5 professional 2.pdf",
+    "collection/000 Informatique/005 Logiciels/005.3 Architecture/005.3 Weilkiens 2006, UML 2 Certification Guide Fundamental Intermediate Exams (The MK OMG Press) by Tim.pdf",
+    "collection/000 Informatique/005 Logiciels/005.276 Tests DevOps/index.md",
+    "collection/000 Informatique/005 Logiciels/005.276 Tests DevOps/005.276 OCUP 2 Certification Guide Ch10 B978 0 12 809640 6.00011 8.pdf",
+    "index.md"
+   ],
+   "ms": 130.9
+  },
+  {
+   "requete": "Linux system programming",
+   "attendu": "Linux System Programming",
+   "rang": 1,
+   "top": [
+    "Divers/Biblio/My Kindle Content/Linux System Programming.pdf",
+    "Divers/Biblio/Informatique/The Linux programming interface a Linux and UNIX system programming handbook by Michael Kerrisk (z-lib.org).pdf",
+    "catalogue/Inconnu(e)/B00CRO0EYY EBOK (2517)/B00CRO0EYY EBOK - Inconnu(e).epub",
+    "Divers/Biblio/Informatique/Hardware/Robotique/Robot Operating System (ROS) for Absolute Beginners Robotics Programming Made Easy by Lentin Joseph (z-lib.org).pdf",
+    "catalogue/Inconnu(e)/B00LX9UQX8 EBOK (2813)/B00LX9UQX8 EBOK - Inconnu(e).epub"
+   ],
+   "ms": 128.8
+  },
+  {
+   "requete": "The Art of R Programming",
+   "attendu": "The Art of R Programming",
+   "rang": 1,
+   "top": [
+    "Divers/Biblio/Informatique/The Art of R Programming A Tour of Statistical Software Design by Norman Matloff (z-lib.org).pdf",
+    "Divers/Biblio/My Kindle Content/B01D8X6086_EBOK/CR!W5E6ZF12RX12Z0XYGE8QQ0NVYHSW.azw.md",
+    "catalogue/R.J.A. Buhr, R. Casselman (PDF by D. Amyot)/Use Case Maps for Object-Oriented Systems (6520)/Use Case Maps for Object-Oriented Systems - R.J.A. Buhr, R. Casselman (PDF by D. Amyot.pdf",
+    "f168689216_Une_nouvelle_écriture_des_environnements_tabular.pdf",
+    "collection/000 Informatique/005 Logiciels/005.13 Langages/005.13 Briggs 2012, Python for Kids.pdf"
+   ],
+   "ms": 127.5
+  },
+  {
+   "requete": "client-side data storage",
+   "attendu": "Client-Side Data Storage",
+   "rang": 1,
+   "top": [
+    "collection/000 Informatique/004 CS Linux/004.0 CS General/004.0 Camden 2016, Client-side data storage keeping it local.pdf",
+    "catalogue/Inconnu(e)/B01M3S7IBN EBOK (1794)/B01M3S7IBN EBOK - Inconnu(e).epub",
+    "catalogue/Inconnu(e)/B00ZY1K0Z0 EBOK (2916)/B00ZY1K0Z0 EBOK - Inconnu(e).epub",
+    "catalogue/Inconnu(e)/B089LTPG46 EBOK (3584)/B089LTPG46 EBOK - Inconnu(e).epub",
+    "Divers/Biblio/My Kindle Content/Razor PDF-6-18-18.pdf"
+   ],
+   "ms": 127.6
+  },
+  {
+   "requete": "Agile processes extreme programming",
+   "attendu": "Agile Processes",
+   "rang": 1,
+   "top": [
+    "catalogue/Rashina Hoda/Agile Processes in Software Engineering and Extreme Programming - Workshops (1431)/Agile Processes in Software Engineering an - Rashina Hoda.pdf",
+    "Divers/Biblio/Informatique/SW Engineering/AOP/AbjectOrientedProgramming.md",
+    "catalogue/Helen Sharp, Tracy Hall/Agile Processes, in Software Engineering, and Extreme Programming (6244)/Agile Processes, in Software Engineering, - Helen Sharp, Tracy Hall.pdf",
+    "f201952024__4_0_0_3_-_s_p_e_e_d_d_a_t_i_n_g_i_n_f_o_r_m_a_t_i_o_n_n_e_l_-_A_g_i_l_e_O_p_e_n.pdf",
+    "catalogue/Jutta Eckstein, Hubert Baumeister/Extreme Programming and Agile Processes in Software Engineering _ 5th International Conference, (6235)/Extreme Programming and Agile Processes in - Jutta Eckstein, Hubert Baumeister.pdf"
+   ],
+   "ms": 133.3
+  },
+  {
+   "requete": "a programmer's companion to algorithm analysis",
+   "attendu": "Programmer's Companion",
+   "rang": 1,
+   "top": [
+    "catalogue/Ernst L. Leiss/A Programmer's Companion to Algorithm Analysis (62)/A Programmer's Companion to Algorithm Anal - Ernst L. Leiss.pdf",
+    "catalogue_OLD_20260419/Inconnu(e)/000.1 Releve 8 (306)/000.1 Releve 8 - Inconnu(e).pdf",
+    "collection/000 Informatique/005 Logiciels/005.11 Algorithmes/index.md",
+    "catalogue/Uwe Ziegenhagen, ww.uweziegenhagen.1de/TeX Live Anleitung (4531)/TeX Live Anleitung - Uwe Ziegenhagen, ww.uweziegenhagen.1de.pdf",
+    "catalogue/Inconnu(e)/B0BRGVQY9B EBOK (3772)/B0BRGVQY9B EBOK - Inconnu(e).epub"
+   ],
+   "ms": 124.6
+  },
+  {
+   "requete": "aspect-oriented security hardening UML",
+   "attendu": "Aspect-Oriented",
+   "rang": 1,
+   "top": [
+    "collection/000 Informatique/005 Logiciels/005.8 Securite/005.8 Mouheb 2015, Aspect-Oriented Security Hardening of UML Design Models.pdf",
+    "collection/000 Informatique/005 Logiciels/005.8 Securite/index.md",
+    "index.md",
+    "collection/000 Informatique/005 Logiciels/005.13 Langages/005.13 IEEE 2013, Paper Title (use style paper title).pdf",
+    "Divers/Biblio/My Kindle Content/2009 JOT  UML Extensions for Aspect Oriented Software Development.pdf"
+   ],
+   "ms": 123.0
+  },
+  {
+   "requete": "variant construction theoretical foundation",
+   "attendu": "Variant Construction",
+   "rang": 1,
+   "top": [
+    "catalogue/Jeffrey Zheng/Variant Construction from Theoretical Foundation to Applications (1343)/Variant Construction from Theoretical Foun - Jeffrey Zheng.pdf",
+    "f168689216_Une_nouvelle_écriture_des_environnements_tabular.pdf",
+    "catalogue/Inconnu(e)/B07FKJ4RXB EBOK (3365)/B07FKJ4RXB EBOK - Inconnu(e).epub",
+    "catalogue/Gilles Perrouin/Architecting Software Systems using Model Transformations and Architectural Frameworks (6448)/Architecting Software Systems using Model - Gilles Perrouin.pdf",
+    "Divers/Biblio/My Kindle Content/3540220674 {F558DE18} Experimental and Efficient Algorithms [Ribeiro _ Martins 2004-05-11].pdf"
+   ],
+   "ms": 127.0
+  },
+  {
+   "requete": "bridging the gap structured requirements",
+   "attendu": "Bridging the gap",
+   "rang": 1,
+   "top": [
+    "collection/000 Informatique/001 Connaissance/001.0 Import General/001.0 1996 Bridging the gap between structured requ.pdf",
+    "f168689216_Une_nouvelle_écriture_des_environnements_tabular.pdf",
+    "collection/000 Informatique/005 Logiciels/005.276 Tests DevOps/005.276 Alebrahim 2017, Bridging the Gap between Requirements Engineering and Software Architecture A.pdf",
+    "catalogue/Gilles Perrouin/Architecting Software Systems using Model Transformations and Architectural Frameworks (6448)/Architecting Software Systems using Model - Gilles Perrouin.pdf",
+    "catalogue/Maria Bielikova/Bridging the gap between service-oriented and object-oriented approach in information systems d (120)/Bridging the gap between service-oriented - Maria Bielikova.pdf"
+   ],
+   "ms": 123.5
+  },
+  {
+   "requete": "beginning software engineering",
+   "attendu": "Beginning Software Engineering",
+   "rang": 1,
+   "top": [
+    "catalogue/Rod Stephens/Beginning Software Engineering (738)/Beginning Software Engineering - Rod Stephens.pdf",
+    "collection/000 Informatique/005 Logiciels/005.13 Langages/index.md",
+    "Divers/Biblio/Beginning Software Engineering.pdf",
+    "collection/000 Informatique/001 Connaissance/001.0 Import General/index.md",
+    "Divers/Biblio/Informatique/SW Engineering/Topological UML Modeling. An Improved Approach for Domain Modeling and Software Development. A volume in Computer Science Reviews and Trends by Janis Osis and Uldis Donins (Auth.) (z-l.pdf"
+   ],
+   "ms": 141.9
+  },
+  {
+   "requete": "cyber security",
+   "attendu": "Cyber Security",
+   "rang": 1,
+   "top": [
+    "collection/000 Informatique/005 Logiciels/005.8 Securite/005.8 Inconnu(e) 2015, Cyber Security.pdf",
+    "catalogue/Inconnu(e)/B0C79TXWFK EBOK (3801)/B0C79TXWFK EBOK - Inconnu(e).epub",
+    "collection/000 Informatique/005 Logiciels/005.8 Securite/005.8 Buckler 2021, Cyber Security Rules to Live By.pdf",
+    "catalogue/Inconnu(e)/B01DK0RDT2 EBOK (3083)/B01DK0RDT2 EBOK - Inconnu(e).epub",
+    "catalogue/Inconnu(e)/B019VEYWUY EBOK (3043)/B019VEYWUY EBOK - Inconnu(e).epub"
+   ],
+   "ms": 121.0
+  },
+  {
+   "requete": "fundamentals of C programming",
+   "attendu": "Fundamentals_of_C_Programming",
+   "rang": null,
+   "top": [
+    "Divers/Biblio/My Kindle Content/Fundamentals of C++ Programming.pdf",
+    "collection/000 Informatique/004 CS Linux/004.0 CS General/004.0 Okita 2019, Learning C# Programming with Unity 3D Second Edition.pdf",
+    "catalogue/andrey/file___C__Documents%20and%20Settings_andrey_Meus%20documentos_d (5373)/file___C__Documents%20and%20Settings_andre - andrey.pdf",
+    "catalogue/Yohan J. Rodriguez/The C# and .NET Interview Compendium (6155)/The C# and .NET Interview Compendium - Yohan J. Rodriguez.pdf",
+    "Divers/Biblio/[Foster2022] Software Engineering A Methodical Approach by Elvis C. Towle Jr., Bradford A. Foster (z-lib.org).pdf"
+   ],
+   "ms": 121.6
+  },
+  {
+   "requete": "optique en 26 fiches",
+   "attendu": "Optique",
+   "rang": 5,
+   "top": [
+    "collection/000 Informatique/005 Logiciels/005.13 Langages/005.13 fehmi 2010, Flash.pdf",
+    "Divers/Biblio/My Kindle Content/B07ZZ3MNBM_EBOK/CR!TSSEX569XD6N96QPTQ2V09VB620S.azw.md",
+    "catalogue/Jean-Pierre Provost, Bernard Raffaelli, Gerard Vallee/Mathematiques en physique (7503)/Mathematiques en physique - Jean-Pierre Provost, Bernard Raffaelli, Ge.pdf",
+    "Divers/Biblio/My Kindle Content/B06X3SSND3_EBOK/CR!YKB3GYNZ7N49QB3KEFYE5XSWHF4T.azw.md",
+    "collection/000 Informatique/001 Connaissance/001.0 Import General/001.0 Electricite et optique Les théories de.pdf"
+   ],
+   "ms": 125.4
+  },
+  {
+   "requete": "cerveau et psycho",
+   "attendu": "Cerveau",
+   "rang": 2,
+   "top": [
+    "collection/100 Philosophie Psychologie/150 Psychologie/index.md",
+    "collection/100 Philosophie Psychologie/150 Psychologie/150 CRoy, Cerveau & Psycho nÂ°118.pdf.pdf",
+    "collection/900 Histoire/900.0 Histoire Humanites/index.md",
+    "catalogue/Inconnu(e)/150 Inconnu(e) 2025, Le Paradigme perdu. La nature humaine (6666)/150 Inconnu(e) 2025, Le Paradigme perdu. L - Inconnu(e).pdf",
+    "collection/000 Informatique/001 Connaissance/001.0 Import General/001.0 socrative.com, Student Quiz Report.pdf"
+   ],
+   "ms": 124.3
+  }
+ ]
+}

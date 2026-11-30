@@ -342,7 +342,7 @@
    "ms": 121.9
   }
  },
- "verdict_fusion": "négatif : les 14 degrés ne retrouvent pas les titres (0,0 en fr et en en) et la fusion RRF dilue le BM25 (0,7242 < 0,7617) ; le mode sens n'est pas un index de retrieval sur ce banc lexical",
+ "verdict_fusion": "négatif sur tous les modes : sens seul 0,0 ; fusion RRF 0,835 < BM25 0,8917 ; rerank α=0,1 0,8708 et α=0,3 0,7933 < BM25 ; les 14 degrés sont une identité/annotation, pas un classement",
  "banc_ocr": {
   "avant": {
    "mrr@10": 0.0,
@@ -595,5 +595,25 @@
    "absentes": "9/10"
   },
   "verdict": "négatif : un seuil de score BM25 ne sépare pas ; les « absentes » partagent leurs mots avec la bibliothèque ; la non-réponse demande un modèle de pertinence"
+ },
+ "modes_dedup": {
+  "bm25": {
+   "mrr@10": 0.8917,
+   "p@5": 0.95
+  },
+  "rerank_degres_01": {
+   "mrr@10": 0.8708
+  },
+  "rerank_degres_03": {
+   "mrr@10": 0.7933
+  },
+  "fusion_rrf": {
+   "mrr@10": 0.835,
+   "p@5": 0.9
+  },
+  "sens_seul": {
+   "mrr@10": 0.0,
+   "p@5": 0.0
+  }
  }
 }
