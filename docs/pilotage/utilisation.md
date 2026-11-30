@@ -84,7 +84,8 @@ recherche et la vérification passent sur le dossier réel.
 **La campagne OCR (29/11)** : les **1 232** « texte vide » traités — **285 textes** signés (RSN), **947 erreurs**
 nommées (646 pages au texte < 50 car., 210 PDF sans pages, 91 pages minuscules), **285/285 RSN valides**, **4 h
 37**, couverture **0,4584**. **Le « 794 vrais scans » était un surcompte par les pages** : la bibliothèque compte
-**16 585** textes signés (16 300 + 285), pas 17 000.
+**16 585 signatures** pour **7 335 textes distincts** — le **hash RSN** révèle **9 228 copies**
+(les mêmes livres dans `catalogue`, `catalogue_OLD` et `Divers/Biblio`).
 
 ### 2.5 Le coût — deux usages, deux prix
 
@@ -100,7 +101,9 @@ s** contre **1,34 s**, **0 $**.
 | **inspecter un DRVM** | `./drave-core/target/release/drave --drvm-inspect MODELE.drvm` | ✅ |
 | **signer / vérifier une RSN** | `python3 tools/drave_quotidien.py sign TEXTE --langue fr\|en` ; `verify DOC` | ✅ 12 refus, deux codecs |
 | **composer les trois mondes** | `python3 tools/drave_quotidien.py compose TEXTE` | ✅ 8/8 |
-| **chercher par le sens** | `python3 tools/drave_quotidien.py search DOSSIER "requête"` | ✅ mais le cosinus des **14 degrés** est grossier |
+| **chercher par le sens** | `python3 tools/drave_quotidien.py search DOSSIER "requête"` | ✅ mais le cosinus des **14 degrés** est grossier (0,0 sur le banc) |
+| **chercher dans la bibliothèque** | `python3 tools/drave_quotidien.py search-livre "requête"` | ✅ **7 335** textes, **MRR 0,8917**, **0,3 ms** |
+| **la bibliothèque par HTTP** | `python3 tools/drave_quotidien.py serve-recherche` | ✅ `/cherche?q=…` et `/etat` en JSON |
 | **le lexique français** | `python3 tools/lexique_v14.py --verifier reports/lexique-v14-30k.meta.json` | ✅ |
 | **l'état de la campagne OCR** | `python3 tools/etat_ocr.py [--json]` | ✅ |
 | **vérifier un OCR** | `python3 tools/verifier_ocr.py --lignes 19-27` | ✅ 7/7 |
@@ -139,11 +142,12 @@ image de bout en bout.
 
 | action | le livrable | le critère |
 |---|---|---|
-| l'**index de termes** des 16 300 documents (PDF 40 pages max, EPUB, texte) | `work/dossier-vivant/termes.jsonl` (id, langue, n, termes, extrait) | 16 300 lignes, reprise, ETA, 0 doublon |
-| la **recherche BM25** + métadonnées + extrait | `tools/recherche.py` ; `drave search-livre "requête"` | 20 requêtes étiquetées, MRR@10 et P@5 mesurés, temps < 1 s |
-| la **fusion mot + sens** (BM25 + cosinus des 14 degrés + 7 dhātu) | le même outil, `--fusion` | la fusion bat le mot seul sur les requêtes **sans** mot-clé exact |
-| l'**état de la bibliothèque** | `drave etat-biblio` | 16 585 signés, les langues, la couverture, les erreurs |
-| la **fiche** | `reports/rapport-recherche-quotidien.md` + JSON | chiffres, contrôle négatif (requête absente), falsification |
+| l'**index de termes** des 16 563 fichiers | ✅ 7 335 textes distincts, 299 329 termes, 12 min | 16 563 lignes, reprise, ETA, 0 doublon |
+| la **recherche BM25** + métadonnées + extrait | ✅ `tools/recherche.py` ; `drave search-livre` | **MRR 0,8917**, **P@5 0,95**, **0,3 ms** |
+| le **dédoublonnage par le hash** | ✅ 9 228 copies repliées, index ÷2, MRR **+0,065** | l'index est plus petit et meilleur |
+| la **fusion mot + sens** | ❌ **négative** : sens 0,0 ; fusion 0,7242 < BM25 0,7617 | la fusion bat le mot seul — **non** |
+| l'**état de la bibliothèque** | ✅ `drave etat-biblio` | 17 537 documents, 16 300 signés, 1 237 erreurs |
+| la **fiche** | ✅ `reports/rapport-recherche-quotidien.md` + JSON | chiffres, contrôle négatif, falsification |
 
 **Le critère de sortie** : une question réelle trouve **le bon document dans le top 5**, avec son extrait, en moins
 d'une seconde, et la fiche dit **ce qui pourrait la rendre fausse**.
@@ -177,10 +181,10 @@ juge** : un usage qui ne sert pas une tâche réelle n'est pas un usage.
 
 | # | ce qui manque | ce que ça bloque | le coût |
 |---|---|---|---|
-| 1 | **l'index de termes** | chercher dans les 16 585 textes | **cette nuit** (Phase A) |
+| 1 | ~~**l'index de termes**~~ | ~~chercher dans les 16 585 textes~~ | ✅ **fait** (Phase A : 7 335 textes, MRR 0,8917) |
 | 2 | **un modèle 3–7 B** | la qualité des réponses | le télécharger, le tester — **le plus rentable ensuite** |
 | 3 | **le serveur HTTP** | appeler Drave depuis un autre programme | un `--serve` (le moteur l'a presque) |
-| 4 | **la fusion mot + sens** | les requêtes sans mot-clé | cette nuit, si le temps le permet |
+| 4 | **la fusion mot + sens** | les requêtes sans mot-clé | ❌ **mesurée négative** (sens 0,0) ; le banc sémantique reste à faire |
 | 5 | **la consigne du natif** (0/4) | un natif qui « suit » une consigne | le palier 1 |
 | 6 | **la vision de bout en bout** | poser une question sur une image | le mRoPE (3 pas sur 4) |
 | 7 | **le « produit »** (un seul cerveau) | un usage clé en main | un choix de conception |

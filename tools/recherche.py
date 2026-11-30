@@ -64,31 +64,87 @@ def tokeniser_titre(relpath):
     return [m for m in MOT_TITRE.findall(t) if (len(m) >= 2 or m in LANGS) and m not in STOP]
 
 
-def construire(vivant=None):
-    """Lit termes.jsonl et écrit l'index inversé (vocab, indptr, indices, tf, longueurs)."""
+def charger_hashes(vivant):
+    """id → hash (l'identité RSN) depuis les deux index ; les copies partagent le hash."""
+    h = {}
+    for nom in ("index.jsonl", "ocr-index.jsonl"):
+        f = vivant / nom
+        if not f.exists():
+            continue
+        for l in open(f, encoding="utf-8"):
+            d = json.loads(l)
+            if d.get("hash"):
+                h[d["id"]] = d["hash"]
+    return h
+
+
+def _score_chemin(relpath):
+    """Le meilleur chemin d'un texte : descriptif d'abord, hors `catalogue_OLD`, puis le plus long.
+
+    Un nom générique (`f254410784_New_PDF_Document.pdf`) porte le texte mais pas son titre : le
+    garder perd le mot qui rend le document trouvable (mesuré sur le scan Mandarin)."""
+    r = (relpath or "").lower()
+    base = pathlib.Path(r).name
+    generique = 1 if (re.match(r"f\d+", base) or "new_pdf_document" in base
+                      or "document sans titre" in base or "inconnu" in base) else 0
+    vieux = 1 if "catalogue_old" in r else 0
+    return (generique, vieux, -len(r))
+
+
+def construire(vivant=None, dedup=True):
+    """Lit termes.jsonl et écrit l'index inversé (vocab, indptr, indices, tf, longueurs).
+
+    Dédoublonnage par le **hash** (l'identité RSN) : les copies du même texte ne sont indexées
+    qu'une fois, mais leurs **titres sont fusionnés** (le bonus de titre ×3) et le **meilleur
+    chemin** est gardé — sinon on perd le titre qui porte la requête (mesuré : 0,8267 → 0,7083).
+    """
     vivant = pathlib.Path(vivant) if vivant else VIVANT
     termes_f = vivant / "termes.jsonl"
     termes_ocr_f = vivant / "termes-ocr.jsonl"
     npz_f = vivant / "bm25.npz"
     meta_f = vivant / "bm25-meta.json"
-    docs, postings = [], collections.defaultdict(list)
+    hashes = charger_hashes(vivant)
     lignes = list(open(termes_f, encoding="utf-8"))
     if termes_ocr_f.exists():
         lignes += list(open(termes_ocr_f, encoding="utf-8"))
-    for l in lignes:
+
+    # passe 1 : les groupes (hash) et le titre réuni de toutes les copies
+    groupes, par_hash = [], {}
+    for idx, l in enumerate(lignes):
         d = json.loads(l)
         if d.get("erreur"):
             continue
+        h = hashes.get(d["id"])
+        titre = collections.Counter(tokeniser_titre(d.get("relpath") or ""))
+        if dedup and h and h in par_hash:
+            g = par_hash[h]
+            g["copies"] += 1
+            g["titre"].update(titre)
+            if _score_chemin(d.get("relpath")) < _score_chemin(
+                    json.loads(lignes[g["keep"]]).get("relpath")):
+                g["keep"] = idx
+            continue
+        g = {"keep": idx, "titre": titre, "copies": 0}
+        if dedup and h:
+            par_hash[h] = g
+        groupes.append(g)
+
+    # passe 2 : les documents et les postings
+    docs, postings = [], collections.defaultdict(list)
+    for g in groupes:
+        d = json.loads(lignes[g["keep"]])
+        h = hashes.get(d["id"])
         i = len(docs)
         docs.append({k: d.get(k) for k in
                      ("id", "source", "relpath", "path", "ext", "langue", "couverture",
-                      "vrai", "inconnu", "faux", "atomes", "n", "extrait")})
+                      "vrai", "inconnu", "faux", "atomes", "n", "extrait")} |
+                    {"hash": h, "copies": g["copies"]})
         termes = dict(d["termes"])
-        # bonus de titre : les mots du chemin comptent 3× (un titre dit le sujet)
-        for t, tf in collections.Counter(tokeniser_titre(d.get("relpath") or "")).items():
+        for t, tf in g["titre"].items():
             termes[t] = termes.get(t, 0) + 3 * tf
         for t, tf in termes.items():
             postings[t].append((i, tf))
+
     vocab = sorted(postings)
     vi = {t: j for j, t in enumerate(vocab)}
     indptr = np.zeros(len(vocab) + 1, dtype=np.int64)
@@ -217,6 +273,7 @@ class Index:
 def main() -> int:
     a = argparse.ArgumentParser()
     a.add_argument("--construire", action="store_true")
+    a.add_argument("--sans-dedup", action="store_true", help="ne pas dédoublonner par hash")
     a.add_argument("--requete", default=None)
     a.add_argument("--top", type=int, default=5)
     a.add_argument("--json", default=None)
@@ -229,7 +286,7 @@ def main() -> int:
     args = a.parse_args()
 
     if args.construire:
-        return construire(args.vivant)
+        return construire(args.vivant, dedup=not args.sans_dedup)
 
     idx = Index(args.vivant)
 

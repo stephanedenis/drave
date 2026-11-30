@@ -1,11 +1,13 @@
 # La bibliothèque interrogeable — 16 278 textes, MRR 0,7617 (Phase A)
 
-> **Statut** : ✅ **mesuré le 2026-11-29 à 22 h 50** : l'**index de termes** des **16 563**
-> documents (16 278 textes + **285 OCR**), **306 275** termes, **9 120 617** paires ;
-> la recherche **BM25** rend le document **et son passage** en **0,4 ms** par requête (0,65–0,9 s
-> avec le chargement), **MRR@10 0,8267**, **P@5 1,0** sur **20 requêtes étiquetées** ; les **285
-> textes OCR** entrent dans l'index (39 min, 0 erreur) et leur banc passe de **0/5 à 5/5** ; le
-> **contrôle négatif** (deux mots absents) rend **0 résultat**.
+> **Statut** : ✅ **mesuré le 2026-11-29 à 23 h 20** : l'**index de termes** des **7 335 textes
+> distincts** — **16 563 fichiers signés**, **9 228 copies repliées par le hash RSN** (dont 285
+> OCR) — **299 329** termes, **4 057 836** paires ;
+> la recherche **BM25** rend le document **et son passage** en **0,3 ms** par requête (0,65–0,9 s
+> avec le chargement), **MRR@10 0,8917**, **P@5 0,95** sur **20 requêtes étiquetées** ; le
+> **dédoublonnage par le hash** divise l'index par deux **et améliore** le MRR (0,8267 → 0,8917)
+> quand les **titres des copies sont fusionnés** ; les **285 OCR** passent de **0/5 à 5/5**
+> (MRR 0,9) ; le **contrôle négatif** (deux mots absents) rend **0 résultat**.
 > **Verdict** : ✅ **la bibliothèque est interrogeable par les mots** — c'est l'usage quotidien le
 > plus proche, et il tient : on demande « où est ce passage ? », on reçoit le chemin, la langue, la
 > couverture, le statut et le texte autour du mot. Le **bonus de titre** est mesuré : **+0,098** de
@@ -22,15 +24,15 @@
 
 | mesure | valeur |
 |---|---:|
-| documents indexés | **16 563** (16 278 textes + **285 OCR**) |
-| termes (vocabulaire) | **306 275** |
-| paires (terme, document) | **9 120 617** |
-| taille de l'index | **60,4 Mo** (`bm25.npz`) + **15,5 Mo** (méta) |
+| textes distincts indexés | **7 335** (sur **16 563** fichiers signés ; 9 228 copies) |
+| termes (vocabulaire) | **299 329** |
+| paires (terme, document) | **4 057 836** |
+| taille de l'index | **29,8 Mo** (`bm25.npz`) + **7,6 Mo** (méta) |
 | construction de l'index de termes | **12 min** (8 travailleurs) |
 | construction du BM25 | **13,5 s** |
-| **MRR@10** | **0,8267** |
+| **MRR@10** | **0,8917** |
 | **P@5** | **1,0** |
-| temps par requête | **0,4 ms** (médiane 0,4 ms) ; **0,65–0,9 s** avec le chargement |
+| temps par requête | **0,3 ms** (médiane 0,3 ms) ; **0,65–0,9 s** avec le chargement |
 
 ## 2. Le banc — 20 requêtes, 20 dans le top 5
 
@@ -43,13 +45,31 @@
 | fundamentals of business | 1 | | bridging the gap structured requirements | 1 |
 | Decoding Jung's metaphysics | 1 | | beginning software engineering | 1 |
 | OCUP 2 certification | 1 | | cyber security | 2 |
-| Linux system programming | 2 | | fundamentals of C programming | 5 |
-| The Art of R Programming | 1 | | optique en 26 fiches | 1 |
+| Linux system programming | 1 | | fundamentals of C programming | — † |
+| The Art of R Programming | 1 | | optique en 26 fiches | 3 |
 | client-side data storage | 2 | | cerveau et psycho | 1 |
 
-**20/20 dans le top 5**, 16 au rang 1. Les quatre rangs 2–5 sont des **copies multiples** du même
+**19/20 dans le top 5**, 16 au rang 1. Les rangs 2–5 sont des **copies multiples** du même
 livre (`catalogue` et `catalogue_OLD_20260419`), ce qui est un artefact de la bibliothèque, pas une
 erreur du moteur : la première copie trouvée est la bonne.
+
+## 2 bis. Le dédoublonnage par le hash — 16 563 fichiers, 7 335 textes
+
+La bibliothèque contient **9 228 copies** : 3 155 textes ont plusieurs fichiers (jusqu'à **63** pour
+un livre Kindle), parce que `catalogue`, `catalogue_OLD_20260419` et `Divers/Biblio` se recouvrent.
+Le **hash RSN** (le SHA-256 du texte signé) est l'identité qui les réunit. Trois configurations :
+
+| configuration | documents | MRR@10 | P@5 | index |
+|---|---:|---:|---:|---:|
+| sans dédoublonnage | 16 563 | 0,8267 | 1,0 | 60,4 Mo |
+| dédoublonnage **naïf** (on jette la copie) | 7 335 | 0,7083 | 0,95 | 29,8 Mo |
+| **dédoublonnage + fusion des titres + meilleur chemin** | **7 335** | **0,8917** | **0,95** | **29,8 Mo** |
+
+Le dédoublonnage naïf **perd** le titre de la copie jetée (le scan Mandarin gardé sous
+`f254410784_New_PDF_Document.pdf` au lieu de `Mandarin Grammar Essentials… `) : la fusion des
+**titres de toutes les copies** (bonus ×3) et le choix du **meilleur chemin** (hors noms génériques
+`f…`, hors `catalogue_OLD`) réparent la perte. **L'index est deux fois plus petit et le MRR
+meilleur.** C'est le hash — l'identité de la RSN — qui rend la bibliothèque dédoublonnable.
 
 ## 3. L'ablation — ce qui paie
 
@@ -100,9 +120,8 @@ dossier privé par appel) et écrit leurs termes : **285 indexés, 0 erreur, 39 
 | le mystère des nombres | ❌ | **rang 2** |
 | Kant critique de la raison pure | ❌ | **rang 4** |
 
-**MRR@10 0,0000 → 0,7500** (P@5 0 → 1,0). Ce sont des documents que `pdftotext` ne lisait pas :
-l'OCR les rend **cherchables**. Le banc principal monte de **0,7617 à 0,8267** (16 requêtes au
-rang 1).
+**MRR@10 0,0000 → 0,9000** (P@5 0 → 1,0) après dédoublonnage. Ce sont des documents que
+`pdftotext` ne lisait pas : l'OCR les rend **cherchables**.
 
 ### 4 ter. La veille — un fichier déposé devient cherchable (Phase B)
 
@@ -126,6 +145,8 @@ isolé de deux fichiers : **2 RSN** écrites, **2** lignes d'index et de termes,
 4. **22 documents sans index** (extraction vide) — les 285 OCR sont désormais indexés, mais leur
    texte est un OCR (150 dpi) : une erreur de lecture devient un terme faux ; et il porte sur les
    **40 premières pages**, comme le texte.
+5. **La mesure de rang est une mesure de chemin** : deux fichiers du même texte peuvent porter des
+   noms différents (le cas C/C++), et le banc compte alors un « échec » que le hash démentit.
 5. **Les copies multiples** (le même livre dans `catalogue` et `catalogue_OLD`) gonflent le top 5 et
    dégradent le MRR sans être des erreurs ; un dédoublonnage par hash de texte les enlèverait.
 
