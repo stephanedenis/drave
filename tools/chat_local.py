@@ -28,6 +28,7 @@ import time
 import urllib.request
 
 RACINE = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RACINE))
 MODELE = RACINE.parent / "modeles/gguf/qwen2.5-3b-instruct-q4_k_m.gguf"
 if not MODELE.exists():
     MODELE = RACINE.parent.parent / "modeles/gguf/qwen2.5-3b-instruct-q4_k_m.gguf"
@@ -78,10 +79,43 @@ def principal() -> int:
     a.add_argument("--n-predict", type=int, default=256)
     a.add_argument("--temperature", type=float, default=0.3)
     a.add_argument("--une-fois", default=None)
+    a.add_argument("--bibliotheque", action="store_true",
+                   help="répondre à partir des extraits de la bibliothèque (BM25 + citations)")
+    a.add_argument("--top", type=int, default=3)
+    a.add_argument("--sans-passages", action="store_true",
+                   help="donner le début du document au lieu du passage autour du mot")
     args = a.parse_args()
 
     if not pathlib.Path(args.modele).exists():
         sys.exit(f"modèle absent : {args.modele}")
+    idx = None
+    if args.bibliotheque:
+        from tools.recherche import Index, tokeniser
+        idx = Index(str(RACINE / "work/dossier-vivant"))
+        print(f"[chat-local] bibliothèque : {len(idx.docs)} textes indexés", file=sys.stderr,
+              flush=True)
+
+    def contexte(question):
+        """Les passages de la bibliothèque pour la question (BM25 + fenêtre autour du mot)."""
+        toks = tokeniser(question)
+        res = idx.bm25(toks, args.top)
+        morceaux = []
+        for k, (i, score) in enumerate(res, 1):
+            d = idx.docs[i]
+            extrait = d.get("extrait") or ""
+            if not args.sans_passages:
+                try:
+                    from tools.index_texte import extraire_borne
+                    texte = extraire_borne(d.get("path"), d.get("ext") or ".pdf")
+                    bas = texte.lower()
+                    pos = next((bas.find(t) for t in toks if bas.find(t) >= 0), -1)
+                    if pos >= 0:
+                        extrait = " ".join(texte[max(0, pos - 250):pos + 750].split())
+                except Exception:
+                    pass
+            morceaux.append(f"[{k}] {d.get('relpath')} — {extrait[:900]}")
+        return "\n".join(morceaux), res
+
     srv = Serveur(args.modele, args.port, args.ctx)
     try:
         attente = srv.attendre()
@@ -89,8 +123,17 @@ def principal() -> int:
               f"port {args.port}", file=sys.stderr, flush=True)
         messages = [{"role": "system", "content":
                      "Tu es Drave, un assistant local. Réponds en français, brièvement et exactement."}]
+        if args.bibliotheque:
+            messages[0]["content"] = (
+                "Tu es Drave. Réponds à la question en t'appuyant UNIQUEMENT sur les extraits "
+                "fournis. Cite les sources par leur numéro ([1], [2]) après chaque affirmation. "
+                "Si les extraits ne contiennent pas la réponse, dis-le clairement.")
         if args.une_fois:
-            messages.append({"role": "user", "content": args.une_fois})
+            invite = args.une_fois
+            if args.bibliotheque:
+                ctx, _ = contexte(invite)
+                invite = f"Extraits :\n{ctx}\n\nQuestion : {invite}"
+            messages.append({"role": "user", "content": invite})
             print(srv.repondre(messages, args.n_predict, args.temperature))
             return 0
         while True:
@@ -103,7 +146,11 @@ def principal() -> int:
                 break
             if not invite.strip():
                 continue
-            messages.append({"role": "user", "content": invite})
+            contenu = invite
+            if args.bibliotheque:
+                ctx, _ = contexte(invite)
+                contenu = f"Extraits :\n{ctx}\n\nQuestion : {invite}"
+            messages.append({"role": "user", "content": contenu})
             rep = srv.repondre(messages, args.n_predict, args.temperature)
             messages.append({"role": "assistant", "content": rep})
             print(f"drave> {rep}\n")

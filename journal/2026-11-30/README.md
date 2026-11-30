@@ -48,4 +48,7 @@ portent un signal **indépendant des mots**. [Fiche](../../reports/rapport-banc-
 [Fiche](../../reports/rapport-modele-local.md). L'assistant est **utilisable** :
 `drave chat-local` (une fois ou REPL) — testé « capitale de la France ? » → *Paris*,
 « qui a écrit Les Misérables ? » → *Victor Hugo*, puis « en quelle année ? » → *1802*.
+Le **RAG local** (`--bibliotheque`) : 5 questions → la bibliothèque → le 3 B ; **2 réponses
+sourcées, 3 refus justes, 0 hallucination**, 0,6–1,9 s ; sans les passages, 0/5 — le maillon
+faible est le retrieval. [Fiche](../../reports/rapport-rag-local.md).
 <!-- /notes -->

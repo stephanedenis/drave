@@ -1,0 +1,132 @@
+{
+ "modele": "qwen2.5-3b-instruct-q4_k_m",
+ "index_documents": 7335,
+ "top": 3,
+ "questions": [
+  {
+   "question": "Comment apprendre à programmer en Python ?",
+   "sources": [
+    {
+     "rang": 1,
+     "score": 24.85,
+     "relpath": "catalogue/Gerard Swinnen/Apprendre a programmer avec Python  Avec plus de 40 pages d'exercices corriges ! (4177)/Apprendre a programmer avec Python  Avec p - Gerard Swinnen.pdf",
+     "extrait": "Gérard Swinnen\n\nApprendre\nà\nApprendre à\nprogrammer\navec\nprogrammer avec\n\nPython\nPython\n\nAvec plus de 40 pages d’exercices corrigés !\nAvec plus de 40 pages d’exercices corrigés !\nObjet\n• Multithreading\n• Bases de données • Événements\nObjet\n• Multithreading • Bases de données • Événements\nProgrammatio"
+    },
+    {
+     "rang": 2,
+     "score": 23.93,
+     "relpath": "catalogue/Eyrolles PDOC/Cahier d'activites Python pour les kids - Eyrolles (3947)/Cahier d'activites Python pour les kids - - Eyrolles PDOC.pdf",
+     "extrait": "David Weinachter Cahier d'activités Dès 10 ans Apprends à coder en tamusant ! EGpyright © 2016 Eyrolles Cahier d'activités PUTHON pour les Ki D S Apprends a coder en Python en t’amusant ! Avec le livre que tu tiens entre les mains, tu vas apprendre a coder ton propre jeu vidéo en Python, l’un des la"
+    },
+    {
+     "rang": 3,
+     "score": 23.63,
+     "relpath": "collection/000 Informatique/005 Logiciels/005.13 Langages/005.13 Inconnu(e) 2016, Python pour les kids Eyrolles.pdf",
+     "extrait": "La programmation accessible aux enfants ! _ È on fs PYTHON . KIDS Dés 10 ans Fr EYROLLES Ze La programmation accessible à tous ! Python est un langage de programmation puissant, expressif, facile à apprendre et amusant. II est compatible avec Mac, Windows et Linux. Python pour les kids donne vie à P"
+    }
+   ],
+   "reponse": "[1] et [2] ne fournissent pas d'informations directes sur comment apprendre à programmer en Python. Ils mentionnent des livres et des exercices sur Python mais ne donnent pas de méthodologie ou de conseils pour apprendre le langage.",
+   "ms": 636
+  },
+  {
+   "question": "Que disent les livres sur TCP et les réseaux ?",
+   "sources": [
+    {
+     "rang": 1,
+     "score": 19.62,
+     "relpath": "collection/000 Informatique/005 Logiciels/005.8 Securite/005.8 Nicolas 2016, Devenez hACkTEUR !.pdf",
+     "extrait": "\fDevenez hACkTEUR !\nN’acceptez pas les règles, améliorez les !\nAlexis Nicolas\nCe livre est en vente à http://leanpub.com/hackteur\nVersion publiée le 2016-09-30\n\nThis is a Leanpub book. Leanpub empowers authors and\npublishers with the Lean Publishing process. Lean Publishing is\nthe act of publishing "
+    },
+    {
+     "rang": 2,
+     "score": 19.41,
+     "relpath": "collection/000 Informatique/006 IA Vision/006.31 Machine Learning/006.31 Cépaduès, 2002, Information Interaction Intelligence N° hors série 2002.pdf",
+     "extrait": "INTELLIGENCE gRTIFICIELLE INFORMATIQUE THEORIQUE ,.. J.-M. ALLIOT T. SCHIEX P. BRISSET F. GARCIA Intelligence artificielle et Informatique théorique 2° édition Jean-Marc ALLIOT Ancien élève de Polytechnique Docteur en Informatique Thomas SCHIEX Ancien élève de l'École Centrale des Arts et Manufactur"
+    },
+    {
+     "rang": 3,
+     "score": 19.22,
+     "relpath": "f206055976_How_to_Change_the_World.pdf",
+     "extrait": "\fComment changer le monde?\nManagement du changement 3.0\n\nJurgen Appelo\n\nwww.management30.com/how-to-change-the-world\n\n\fCopyright © 2012 Jurgen Appelo\nEvery precaution was taken in the preparation of this text. However, the author assumes no\nresponsibility for errors or omissions. Even some of the jo"
+    }
+   ],
+   "reponse": "Les extraits fournis ne contiennent aucun contenu sur TCP et les réseaux. Donc, je ne peux pas répondre à cette question en utilisant uniquement ces extraits. [1], [2]",
+   "ms": 493
+  },
+  {
+   "question": "Qui a écrit la critique de la raison pure et de quoi parle-t-elle ?",
+   "sources": [
+    {
+     "rang": 1,
+     "score": 36.19,
+     "relpath": "collection/100 Philosophie Psychologie/150 Psychologie/150 Derrida 1967, L'Écriture et la différence.pdf",
+     "extrait": "JACQUES DERRIDA\n\nL'écriture\net la différence\n\nCollection «Tel Quel\"\n\nAUX ÉDITIONS DU SEUIL\n\n\fL'ÉCRITURE ET LA DIFFÉRENCE\n\n\fDU MÊME AUTEUR\nAUX MÊMES ÉDITIONS\n\nLa dissémination\nAUX PRESSES UNIVERSITAIRES DE FRANCE\n\nL'origine de la géométrie, de Husserl\ntraduction et introduction\n\nLa voix et le phénomè"
+    },
+    {
+     "rang": 2,
+     "score": 33.53,
+     "relpath": "collection/000 Informatique/004 CS Linux/004.0 CS General/004.0 Métivier 2019, Kant à la plage La raison pure dans un transat.pdf",
+     "extrait": "\f\f\fDANS LA MÊME\nCOLLECTION\nColette à la plage, Marie-Odile André\nSchrödinger à la plage, Charles Antoine\nMarx à la plage, Jean-Numa Ducange\nProust à la plage, Johan Faerber\nEinstein à la plage, Marc Lachièze-Rey\nDarwin à la plage, Jean-Baptiste de Panafieu\nSapiens à la plage, Jean-Baptiste de Panafi"
+    },
+    {
+     "rang": 3,
+     "score": 31.38,
+     "relpath": "collection/000 Informatique/004 CS Linux/004.0 CS General/004.0 La voie de la conscience, Husserl, Sartre, Merleau-Ponty, Ricœur.pdf",
+     "extrait": "\fUne histoire personnelle\nde la philosophie\n\nest placée sous la direction scienti que\nde MICHAËL FOESSEL\n\n\f\f\fISBN numérique : 978-2-13-080280-8\nDépôt légal – 1re édition : 2018, janvier\n© Presses Universitaires de France/Humensis, 2018\n170 bis, boulevard du Montparnasse, 75014 Paris\n\n\fPour Héloïse, "
+    }
+   ],
+   "reponse": "Je ne trouve aucun extrait correspondant à la critique de la raison pure dans les extraits fournis. Ces extraits ne mentionnent pas cette critique de Kant.",
+   "ms": 426
+  },
+  {
+   "question": "Quelle est la recette du couscous ?",
+   "sources": [
+    {
+     "rang": 1,
+     "score": 22.32,
+     "relpath": "catalogue/Ricardo Larrivee/A la plaque (7474)/A la plaque - Ricardo Larrivee.epub",
+     "extrait": " \r\n \r\n \r\n   \r\n     \r\n     \r\n    ol { list-style-type: none; }\r\n     \r\n   La plaque \r\n   \r\n   \r\n     \r\n       Table of Contents \r\n       \r\n         \r\n           Couverture \r\n         \r\n         \r\n           Titre \r\n         \r\n         \r\n           Crédits \r\n         \r\n         \r\n           Votre nouv"
+    },
+    {
+     "rang": 2,
+     "score": 17.28,
+     "relpath": "Divers/Biblio/Informatique/SW Engineering/60_question_corrige_QCM_genie_logiciel_c.pdf",
+     "extrait": "I. Génie logiciel\nQ1. Le rôle d'un diagramme d'activités UML est de :\na)\n\nModéliser un workflow dans un use case ou entre plusieurs use cases\n\nb)\n\nDécrire la logique d'une méthode dans une classe\n\nc)\n\nModéliser la dynamique d'une tâche en phase de stabilisation d'un diagramme de classes\n\nQ2. Un diag"
+    },
+    {
+     "rang": 3,
+     "score": 15.7,
+     "relpath": "catalogue/Techniques fondamentales de programmation (exemple en JAVA)/Algorithmique (265)/Algorithmique - Techniques fondamentales de programmation .pdf",
+     "extrait": "Algorithmique\nTechniques fondamentales de programmation\n\nSébastien ROHAUT\n\nRésumé\nCe livre s’adresse à toute personne désireuse de maîtriser les bases essentielles de la programmation. Pour apprendre à programmer, il\nfaut d’abord comprendre ce qu’est vraiment un ordinateur, comment il fonctionne et "
+    }
+   ],
+   "reponse": "Je regrette, mais les extraits que vous avez fournis ne répondent pas à la question posée. Ils ne contiennent pas d'information sur le couscous ou sur la recette du couscous.",
+   "ms": 468
+  },
+  {
+   "question": "Que dit la bibliothèque sur les nombres premiers ?",
+   "sources": [
+    {
+     "rang": 1,
+     "score": 22.51,
+     "relpath": "catalogue/Marcus Du Sautoy/Le mystere des nombres (5847)/Le mystere des nombres - Marcus Du Sautoy.pdf",
+     "extrait": "ra a = > wy = a UOMO Ky 3 TAN 18481 Su x 34 120 = 7644 oe Si 528 @ gy! y -8976103 717835, 113 - 16025 COLLECTION FOLIO ESSAIS Marcus du Sautoy Le mystère des nombres Odyssée mathématique à travers notre quotidien Traduit de l'anglais par Hélène Borraz Gallimard Né en 1965, Marcus du Sautoy est profe"
+    },
+    {
+     "rang": 2,
+     "score": 22.37,
+     "relpath": "catalogue/Inconnu(e)/B005R3VFSQ EBOK (2166)/B005R3VFSQ EBOK - Inconnu(e).epub",
+     "extrait": " \n \n   \n     section-0_1_bbffd0b1b621a1b7_520 \n     \n   \n \n \n   \n De l'esprit géométrique \n \n \n   \n  éditions eBooksFrance   \n www.ebooksfrance.com \n \n  Adaptation d'un texte électronique provenant de la Bibliothèque Nationale de France :   \n http://www.bnf.fr/ \n \n \n   \n  •     SECTION 1   \n  •     "
+    },
+    {
+     "rang": 3,
+     "score": 21.92,
+     "relpath": "f167712672_Quelques_aspects_de_la_programmation_avec_Expl.pdf",
+     "extrait": "Quelques aspects de la programmation avec Expl*\nYvon Henel\n mars \n\nRésumé\nQuelques aspects de la programmation avec Expl présentés au travers de code calculant sur les\nentiers : écriture des n premiers entiers premiers ; crible d’Ératosthène ; suites de Kaprekar.\n\nRemerciements\nJe remercie F"
+    }
+   ],
+   "reponse": "Les extraits fournis ne contiennent pas d'informations spécifiques sur les nombres premiers. Ils ne répondent pas à la question posée.",
+   "ms": 401
+  }
+ ]
+}
