@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-30, 09 h 00 HNE (Phase A : la bibliothèque est **interrogeable** — 16 563 fichiers, **7 335 textes distincts** (9 228 copies, hash), BM25 **MRR 0,8917**, P@5 0,95, 0,3 ms ; le sens ne classe pas ; OCR 0/5→5/5 ; veille testée ; portes 94/96)**
+**Mis à jour : 2026-11-30, 10 h 50 HNE (Phase A : la bibliothèque est **interrogeable** — 16 563 fichiers, **7 335 textes distincts** (9 228 copies, hash), BM25 **MRR 0,8917**, P@5 0,95, 0,3 ms ; le sens ne classe pas ; OCR 0/5→5/5 ; veille testée ; portes 94/96)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -101,7 +101,7 @@ textes courts, mesurer la fidélité (R4.4).
 | documents de `docs/` | **136** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
-| dernière passe | **29/11 21 h 55** : passe **complète** après la Phase A — **94/96**, 2 rouges **tolérées** (`indice`, `melange`) ; `tableaux`, `document`, `vision`, `ocr`, `ocr-scans` **vertes** | `work/portes-1129-21h55/registre.txt` (local, non versionné) — lire `awk '$1 ~ /^porte-/ && $2'` |
+| dernière passe | **30/11 08 h 47** : passe **complète** après N6.8, la Phase C et le RAG — **94/96**, 2 rouges **tolérées** (`indice`, `melange`) ; `tableaux`, `document`, `vision`, `ocr` **vertes** | `work/portes-1130-08h47/registre.txt` (local, non versionné) — lire `awk '$1 ~ /^porte-/ && $2'` |
 
 ## Les chantiers et leurs bloquants
 
