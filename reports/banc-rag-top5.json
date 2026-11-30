@@ -1,0 +1,1325 @@
+{
+ "schema": "drave.banc-rag",
+ "version": 1,
+ "date": "2026-11-30",
+ "dispositif": {
+  "modele": "qwen2.5-3b-instruct-q4_k_m.gguf",
+  "top": 5,
+  "repetitions": 1,
+  "temperature": 0.0,
+  "passages": true,
+  "n_predict": 200
+ },
+ "agregat": {
+  "questions": 50,
+  "retrieval@3": 0.76,
+  "reponse@1": 0.66,
+  "reponse@3rep": 0.66,
+  "citation@1": 0.26,
+  "fidelite@1": 1.0,
+  "fidelite@3": 1.0,
+  "ms_moyen": 470.7
+ },
+ "questions": [
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Antifragile Software. Building Adaptable Software with Microservices by Russ Miles (z » ? Réponds par le nom de l'auteur.",
+   "gold": "miles",
+   "doc_id": "5744e4702fba83ae",
+   "relpath": "catalogue/Russ Miles/Antifragile Software. Building Adaptable Software with Microservices by Russ Miles (z-lib.org) (3943)/Antifragile Software. Building Adaptable S - Russ Miles.pdf",
+   "ctx": "[1] catalogue/Russ Miles/Antifragile Software. Building Adaptable Software with Microservices by Russ Miles (z-lib.org) (3943)/Antifragile Software. Building Adaptable S - Russ Miles.pdf — Antifragile Software Building Adaptable Software with Microservices Russ Miles This book is for sale at http://leanpub.com/antifragilesoftware This version was published on 2016-02-08 This is a Leanpub book. Leanpub empowers authors and publishers with the Lean Publishing process. Lean Publishing is the act of publishing an in-progress ebook using lightweight tools and many iterations to get reader feedback, pivot until you have the right book and build traction once you do. © 2013 - 2016 Russ Miles Tweet This Book! Please help Russ Miles by spreading the word about this book on Twitter! The suggested hashtag for this book is #antifragilesoftware. Find out what other people are saying about the book by clicking on this link to search for\n[2] collection/000 Informatique/005 Logiciels/005.3 Architecture/index.md — ture into architectural.pdf) - [005.3 Martin 2008, 2009 Clean Code.pdf](005.3 Martin 2008, 2009 Clean Code.pdf) - [005.3 Microsoft Microservices Book, Douglas Franco.mobi](005.3 Microsoft Microservices Book, Douglas Franco.mobi) - [005.3 Miles 2016, Antifragile Software.pdf](005.3 Miles 2016, Antifragile Software.pdf) - [005.3 Miles, Antifragile Software. Building Adaptable Software with Microservices by Russ Miles.pdf](005.3 Miles, Antifragile Software. Building Adaptable Software with Microservices by Russ Miles.pdf) - [005.3 Mistrik 2014, Economics-Driven Software Architecture (Ivan Mistrik, Rami Bahsoon, Rick Kazman etc.).pdf](005.3 Mistrik 2014, Economics-Driven Software Architecture \\(Ivan Mistrik, Rami Bahsoon, Rick Kazman etc.\\).pdf) - [005.3 Mistrik 2017, Managing Trade-Offs in Adaptable Software Architectures (Ivan Mistrik, Nour Ali, Rick.pdf](005.3 Mistrik 2017, Managing Trade\n[3] catalogue/Inconnu(e)/B004TW5CVC EBOK (2083)/B004TW5CVC EBOK - Inconnu(e).epub — uronnes; polichinelles des grands enfants. Le boucher Legendre assommait Lanjuinais de coups de poing à la tribune de la Convention:—Fais donc d'abord décréter que je suis un boeuf!—dit Lanjuinais. La France est toujours à la mode en Europe. L'Ecriture conte qu'il y a eu un roi qui fut pendant sept ans bête fauve dans les bois, puis reprit sa forme humaine. Il arrive parfois que c'est le tour du peuple. Il fait aussi ses sept années de bête féroce, puis redevient homme. Ces métamorphoses s'appelle",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Russ Miles",
+     "ms": 423,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 423.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Embedded Systems Architecture for Agile Development » ? Réponds par le nom de l'auteur.",
+   "gold": "mirtalebi",
+   "doc_id": "cc8ffd99ef105c2f",
+   "relpath": "catalogue/Mohsen Mirtalebi/Embedded Systems Architecture for Agile Development (6439)/Embedded Systems Architecture for Agile De - Mohsen Mirtalebi.epub",
+   "ctx": "[1] catalogue/Inconnu(e)/B004TW5CVC EBOK (2083)/B004TW5CVC EBOK - Inconnu(e).epub — uronnes; polichinelles des grands enfants. Le boucher Legendre assommait Lanjuinais de coups de poing à la tribune de la Convention:—Fais donc d'abord décréter que je suis un boeuf!—dit Lanjuinais. La France est toujours à la mode en Europe. L'Ecriture conte qu'il y a eu un roi qui fut pendant sept ans bête fauve dans les bois, puis reprit sa forme humaine. Il arrive parfois que c'est le tour du peuple. Il fait aussi ses sept années de bête féroce, puis redevient homme. Ces métamorphoses s'appellent révolutions. Le peuple, comme le roi, y gagne la sagesse. TOAST: A l'abolition de la loi salique! Que désormais la France soit régie par une reine, et que cette reine s'appelle la loi. Singulier parallélisme des destinées de Rome! après un sénat qui faisait des dieux, un conclave qui fait des saints. Qu'est-ce que c'est donc que cette sagesse humaine qui ressemble si fort à la folie quand on \n[2] catalogue/John Locke, Gottfried Wilhelm Leibniz/Oeuvres de Locke et Leibnitz, contenant l'Essai sur l'Entendement humain (7302)/Oeuvres de Locke et Leibnitz, contenant l' - John Locke, Gottfried Wilhelm Leibniz.pdf — A propos de ce livre Ceci est une copie numérique d’un ouvrage conservé depuis des générations dans les rayonnages d’une bibliothèque avant d’être numérisé avec précaution par Google dans le cadre d’un projet visant à permettre aux internautes de découvrir l’ensemble du patrimoine littéraire mondial en ligne. Ce livre étant relativement ancien, il n’est plus protégé par la loi sur les droits d’auteur et appartient à présent au domaine public. L’expression “appartenir au domaine public” signifie que le livre en question n’a jamais été soumis aux droits d’auteur ou que ses droits légaux sont arrivés à expiration. Les conditions requises pour qu’un livre tombe dans le domaine public peuvent varier d’un pays à l’autre. Les livres libres de droit sont autant de liens avec le passé. Ils sont les témoins de la richesse de notre histoire, de notre patrimoine culturel et de la connaissance humain\n[3] catalogue/Inconnu(e)/B004UJWT24 EBOK (1530)/B004UJWT24 EBOK - Inconnu(e).epub — section-0_1_c4abe0cb7e4f9dfb_23a0 12787.—Imprimerie A. Lahure, rue de Fleurus, 9, à Paris . PRÉFACE Parmi les nombreux problèmes que l'homme s'est proposé de résoudre, il n'en est peut-être pas de plus difficile que celui de la navigation aérienne. Des ailes! Des ailes! a pu dire le poète dès les premiers âg",
+   "retrieval": false,
+   "rang": null,
+   "reponses_ok": [
+    false
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Le nom de l'auteur de « Embedded Systems Architecture for Agile Development » n'est pas mentionné dans les extraits fournis.",
+     "ms": 553,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 553.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Making AI Intelligible _ Philosophical Foundations » ? Réponds par le nom de l'auteur.",
+   "gold": "cappelen",
+   "doc_id": "9b9b7ff2f1e886c1",
+   "relpath": "catalogue/Herman Cappelen/Making AI Intelligible _ Philosophical Foundations (4381)/Making AI Intelligible _ Philosophical Fou - Herman Cappelen.pdf",
+   "ctx": "[1] catalogue/Herman Cappelen/Making AI Intelligible _ Philosophical Foundations (4381)/Making AI Intelligible _ Philosophical Fou - Herman Cappelen.pdf — www.dbooks.org M A K I NG A I I N T E L L IG I BL E www.dbooks.org herman cappelen and josh dever MAKING AI INTELLIGIBLE Philosophical Foundations 1 1 Great Clarendon Street, Oxford, ox2 6dp, United Kingdom Oxford University Press is a department of the University of Oxford. It furthers the University’s objective of excellence in research, scholarship, and education by publishing worldwide. Oxford is a registered trade mark of Oxford University Press in the UK and in certain other countries © Herman Cappelen and Josh Dever 2021 The moral rights of the authors have been asserted First Edition published in 2021 Impression: 1 Some rights reserved. No part of this publication may be reproduced, stored in a retrieval system, or transmitted, in any form or by any means, for commercial purposes, without the prior permission in writing of Ox\n[2] catalogue/John Locke, Gottfried Wilhelm Leibniz/Oeuvres de Locke et Leibnitz, contenant l'Essai sur l'Entendement humain (7302)/Oeuvres de Locke et Leibnitz, contenant l' - John Locke, Gottfried Wilhelm Leibniz.pdf — durable. Il y a peu de gens, à mon avis, qui n'aient observé en eux-mêmes, ou dans les autres , que ce qui , proposé d'une certaine manière , avait été fort obscur , est devenu mettre la main à la plume , je crus que tout ce que fort clair et fort intelligible , exprimé en d'autres j'avais à dire pourrait être renfermé dans une termes , quoique dans la suite l'esprit ne trouvât feuille de papier : mais à mesure que j'avançai , je pas grande différence dans ces différentes phrases , découvris toujours plus de pays : et , les découver- et qu'il fût surpris que l'une eût été moins aisée à tes que je faisais m'engageant dans de nouvelles entendre que l'autre. Mais chaque chose ne frappe recherches , l'ouvrage parvint insensiblement à la pas également l'imagination de chaque homme en grosseur où vous le voyez présentement. Je ne particulier. Il n'y a pas moins de différence dans veux pas nier\n[3] catalogue/Inconnu(e)/B004UJWT24 EBOK (1530)/B004UJWT24 EBOK - Inconnu(e).epub — s pourraient franchir les espaces. Je suis flatté de pouvoir vous offrir aujourd'hui la réussite de mes recherches. Le voici, dit-il, en présentant un écrit; mais cet écrit ne suffit pas. La théorie quoique fort simple, ne serait peut-être pas assez intelligible dans une matière aussi neuve. ",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Herman Cappelen",
+     "ms": 361,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 361.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Professional Coaching for Agilists_ Accelerating Agile Adoption » ? Réponds par le nom de l'auteur.",
+   "gold": "poole",
+   "doc_id": "d610b9ccacb1ad0a",
+   "relpath": "catalogue/Damon Poole/Professional Coaching for Agilists_ Accelerating Agile Adoption (5472)/Professional Coaching for Agilists_ Accele - Damon Poole.epub",
+   "ctx": "[1] catalogue/Damon Poole/Professional Coaching for Agilists_ Accelerating Agile Adoption (5472)/Professional Coaching for Agilists_ Accele - Damon Poole.epub — tions. To our copy editor Christopher Keane for his attention to detail. To Menka Mehta for keeping us on track. And to everyone else on the Pearson team who helped to make the book a book. We’d like to thank Lyssa Adkins for blazing the trail for Professional Coaching in the Agile community. We’d like to thank all of the people who participated in our classes and encouraged us by asking, “When will you write a book?” We’d like to thank the first five graduates of our Professional Coaching program for believing in us and the overlap that they helped to create between that program and this book: Dave Horecny, Jim Turosak, Rebecca Stevenson, Todd Scanlan, and Scott Showalter. We would like to thank the many people who contributed to reviewing the book, including Stuart Adair, Zeeshan Amjad, Hadassah Ban, Anastasia Beavers, John Belge, Ashutosh Bhatawadekar, Sachin Bhatnagar, Jayaram Bhogi,\n[2] catalogue/Inconnu(e)/B004TW5CVC EBOK (2083)/B004TW5CVC EBOK - Inconnu(e).epub — uronnes; polichinelles des grands enfants. Le boucher Legendre assommait Lanjuinais de coups de poing à la tribune de la Convention:—Fais donc d'abord décréter que je suis un boeuf!—dit Lanjuinais. La France est toujours à la mode en Europe. L'Ecriture conte qu'il y a eu un roi qui fut pendant sept ans bête fauve dans les bois, puis reprit sa forme humaine. Il arrive parfois que c'est le tour du peuple. Il fait aussi ses sept années de bête féroce, puis redevient homme. Ces métamorphoses s'appellent révolutions. Le peuple, comme le roi, y gagne la sagesse. TOAST: A l'abolition de la loi salique! Que désormais la France soit régie par une reine, et que cette reine s'appelle la loi. Singulier parallélisme des destinées de Rome! après un sénat qui faisait des dieux, un conclave qui fait des saints. Qu'est-ce que c'est donc que cette sagesse humaine qui ressemble si fort à la folie quand on \n[3] catalogue/Pascale Belorgey, Nathalie Van Laethem/La MEGA boite a outils du manager leader (617)/La MEGA boite a outils du manager leader - Pascale Belorgey, Nathalie Van Laethem.pdf —  ) 2016 Dunod. righ © Oo Couverture : © Caroline Joubert (www.atelier-du-livre.fr) ; adaptation : © Amélina Bouchez Pictogrammes : © Vectorpro-Shutterstock.com ; © Dilon Choudhury-The Noun Project; © Demetria Rose-The Noun Project ; © Prasad-The Noun Project ; © Ma",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Damon Poole",
+     "ms": 298,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 298.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Software Development Pearls_ Lessons from Fifty Years of Software Experience » ? Réponds par le nom de l'auteur.",
+   "gold": "wiegers",
+   "doc_id": "a6cadf7a9a0d8adf",
+   "relpath": "catalogue/Karl Wiegers/Software Development Pearls_ Lessons from Fifty Years of Software Experience (5470)/Software Development Pearls_ Lessons from - Karl Wiegers.epub",
+   "ctx": "[1] catalogue/Karl Wiegers/Software Development Pearls_ Lessons from Fifty Years of Software Experience (5470)/Software Development Pearls_ Lessons from - Karl Wiegers.epub — xibility around at least one of the five dimensions of scope, schedule, budget, staff, and quality. #32. If you don’t control your project’s risks, they will control you. #33. The customer is not always right. #34. We do too much pretending in software. Culture and Teamwork #35. Knowledge is not zero-sum. #36. No matter how much pressure others exert, never make a commitment you know you can’t fulfill. #37. Without training and better practices, don’t expect higher productivity to happen by magic. #38. People talk a lot about their rights, but the flip side of every right is a responsibility. #39. It takes little physical separation to inhibit communication and collaboration. #40. Informal approaches that work for a small colocated team don’t scale up well. #41. Don’t underestimate the challenge of changing an organization’s culture as it moves toward new ways of working. #42. No enginee\n[2] catalogue/Inconnu(e)/B004UJWT24 EBOK (1530)/B004UJWT24 EBOK - Inconnu(e).epub — section-0_1_c4abe0cb7e4f9dfb_23a0 12787.—Imprimerie A. Lahure, rue de Fleurus, 9, à Paris . PRÉFACE Parmi les nombreux problèmes que l'homme s'est proposé de résoudre, il n'en est peut-être pas de plus difficile que celui de la navigation aérienne. Des ailes! Des ailes! a pu dire le poète dès les premiers âges du monde. Oui des ailes, pour voler comme l'oiseau, pour parcourir les espaces sans rencontrer d'obstacles, pour planer dans cet océan sans rivages que nous appelons l'atmosphère. Mais la mécanique impuissante n'a pas encore su les construire. Il a fallu, après des milliers d'années de conceptions vaines, que les frères Montgolfier aient songé à remplir d'air chaud et raréfié, un sac de papier de grand volume, et l'art aéronautique a été créé. L'hydrogène remplaçant l'air chaud, le ballon à gaz a succédé à l\n[3] catalogue/Inconnu(e)/B004TW5CVC EBOK (2083)/B004TW5CVC EBOK - Inconnu(e).epub — uronnes; polichinelles des grands enfants. Le boucher Legendre assommait Lanjuinais de coups de poing à la tribune de la Convention:—Fais donc d'abord décréter que je suis un boeuf!—dit Lanjuinais. La France est toujours à la mode en Europe. L'Ecriture conte qu'il y a eu un roi qui fut pendant sept ans bête fauve dans les bois, puis reprit sa forme humaine. Il arrive parfois que c'est le tour du peuple. Il fait aussi ses sept ",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Karl Wiegers",
+     "ms": 350,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 350.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Strategic Monoliths and Microservices_ Driving Innovation Using Purposeful Architecture » ? Réponds par le nom de l'auteur.",
+   "gold": "vernon",
+   "doc_id": "9d16a46676ac9140",
+   "relpath": "catalogue/Vaughn Vernon/Strategic Monoliths and Microservices_ Driving Innovation Using Purposeful Architecture (6440)/Strategic Monoliths and Microservices_ Dri - Vaughn Vernon.epub",
+   "ctx": "[1] catalogue/Vaughn Vernon/Strategic Monoliths and Microservices_ Driving Innovation Using Purposeful Architecture (6440)/Strategic Monoliths and Microservices_ Dri - Vaughn Vernon.epub — s of professional experience as a developer and software architect, and worked for many companies in the e-commerce, industry, insurance, and financial fields. He has mainly focused on creating software that delivers true business value, aligns with strategic business initiatives, and provides solutions with clearly identifiable competitive advantages. Tomasz is also a main contributor to the OSS project XOOM for the .NET platform. In his free time, Tomasz perfects his guitar playing and spends time with his family. Twitter: @tjaskula LinkedIn: https://linkedin.com/in/tomasz-jaskula-16b2823/ Chapter 1 Business Goals and Digital Transformation The most outstanding business achievement is to create a product that is needed by a great number of consumers, is completely unique, and is optimally priced. Historically, and in a general sense, the realization of such an accomplishment has depend\n[2] Divers/Biblio/My Kindle Content/3259596-dzonerefcardz-gettingstartedmicroservices.pdf — ices may help, but that is often just the byproduct of refactoring your application and typically rewriting code using guidelines required by this architecture style. True success requires significant investment. GOOD DESIGN PRINCIPLES FOR EXISTING MONOLITHS Refactoring a monolith into a microservices-based application will not help solve all architectural issues. Before you start breaking up a monolith, it’s important to make sure the monolith is designed following good software architecture principles. Some common rules are: SERVICE REPLICATION Each service needs to replicate, typically using X-axis cloning or Y-axis partitioning. There should be a standard mechanism by which services can easily scale based upon metadata. A container-optimized application platform such as OpenShift by Red Hat, can simplify this functionality. 1. Separate your concerns. Consider using Model-ViewControll\n[3] collection/000 Informatique/005 Logiciels/005.3 Architecture/005.3 Wolff 2017, Microservices Flexible Software Architecture (Eberhard Wolff).pdf — III: Implementing Microservices . . . . . . . . . . . . . . . . . . 95 Chapter 7: Architecture of Microservice-Based Systems . . . . . . . . . . . . . . . 99 7.1 Domain Architecture . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . Strategic Design",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    false
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Tomasz Jaskula",
+     "ms": 330,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 330.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « SOFTWARE METRICS A Guide to Planning, Analysis, and Application » ? Réponds par le nom de l'auteur.",
+   "gold": "pandian",
+   "doc_id": "244c35528e62f266",
+   "relpath": "catalogue/C. Ravindranath Pandian/SOFTWARE METRICS A Guide to Planning, Analysis, and Application (5688)/SOFTWARE METRICS A Guide to Planning, Anal - C. Ravindranath Pandian.pdf",
+   "ctx": "[1] catalogue/C. Ravindranath Pandian/SOFTWARE METRICS A Guide to Planning, Analysis, and Application (5688)/SOFTWARE METRICS A Guide to Planning, Anal - C. Ravindranath Pandian.pdf — SOFTWARE METRICS A Guide to Planning, Analysis, and Application OTHER AUERBACH PUBLICATIONS The ABCs of IP Addressing Gilbert Held ISBN: 0-8493-1144-6 The ABCs of LDAP Reinhard Voglmaier ISBN: 0-8493-1346-5 Information Security Policies, Procedures, and Standards: Guidelines for Effective Information Security Management Thomas R. Peltier ISBN: 0-8493-1137-3 Information Security Risk Analysis Thomas R. Peltier ISBN: 0-8493-0880-1 The ABCs of TCP/IP Gilbert Held ISBN: 0-8493-1463-1 Building an Information Security Awareness Program Mark B. Desman ISBN: 0-8493-0116-5 Building a Wireless Office Gilbert Held ISBN: 0-8493-1271-X The Complete Book of Middleware Judith Myerson ISBN: 0-8493-1272-8 Computer Telephony Integration, 2nd Edition Will\n[2] catalogue/Inconnu(e)/B004TW5CVC EBOK (2083)/B004TW5CVC EBOK - Inconnu(e).epub — uronnes; polichinelles des grands enfants. Le boucher Legendre assommait Lanjuinais de coups de poing à la tribune de la Convention:—Fais donc d'abord décréter que je suis un boeuf!—dit Lanjuinais. La France est toujours à la mode en Europe. L'Ecriture conte qu'il y a eu un roi qui fut pendant sept ans bête fauve dans les bois, puis reprit sa forme humaine. Il arrive parfois que c'est le tour du peuple. Il fait aussi ses sept années de bête féroce, puis redevient homme. Ces métamorphoses s'appellent révolutions. Le peuple, comme le roi, y gagne la sagesse. TOAST: A l'abolition de la loi salique! Que désormais la France soit régie par une reine, et que cette reine s'appelle la loi. Singulier parallélisme des destinées de Rome! après un sénat qui faisait des dieux, un conclave qui fait des saints. Qu'est-ce que c'est donc que cette sagesse humaine qui ressemble si fort à la folie quand on \n[3] catalogue/Inconnu(e)/B004TUY0N0 EBOK (2070)/B004TUY0N0 EBOK - Inconnu(e).epub — me reste à vous annoncer: vous n'avez plus de père.» Je tombai sous le coup, et je fus un quart d'heure sans couleur et sans voix. Rendu à la vie et aux larmes, je voulois partir sur-le-champ pour aller sauver du désespoir ma pauvre mère; mais, sans guide et par les montagnes, la nuit m'alloit surprendre; il fallut attendre le point du jour. J'avois douze grandes lieues à faire sur un cheval de louage; et, en le pressant le plus qu'il m'étoit possible, je n'allois que très lentement. Durant ce f",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] catalogue/C. Ravindranath Pandian/SOFTWARE METRICS A Guide to Planning, Analysis, and Application (5688)/SOFTWARE METRICS A Guide to Planning, Anal - C. Ravindranath Pandian.pdf — C. Ravindranath Pandian",
+     "ms": 777,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 777.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Designing the Requirements_ Building Applications that the User Wants and Needs » ? Réponds par le nom de l'auteur.",
+   "gold": "britton",
+   "doc_id": "7778d6c50b928fa4",
+   "relpath": "catalogue/Chris Britton/Designing the Requirements_ Building Applications that the User Wants and Needs (5512)/Designing the Requirements_ Building Appli - Chris Britton.pdf",
+   "ctx": "[1] catalogue/Chris Britton/Designing the Requirements_ Building Applications that the User Wants and Needs (5512)/Designing the Requirements_ Building Appli - Chris Britton.pdf — Designing the Requirements This page intentionally left blank Designing the Requirements Building Applications that the User Wants and Needs Chris Britton New York • Boston • Indianapolis • San Francisco Toronto • Montreal • London • Munich • Paris • Madrid Capetown • Sydney • Tokyo • Singapore • Mexico City Many of the designations used by manufacturers and sellers to distinguish their products are claimed as trademarks. Where those designations appear in this book, and the publisher was aware of a trademark claim, the designations have been printed with initial capital letters or in all capitals. The author and publisher have taken care in the preparation of this book, but make no expressed or implied warranty of any kind and assu\n[2] catalogue/Inconnu(e)/B004TW5CVC EBOK (2083)/B004TW5CVC EBOK - Inconnu(e).epub — uronnes; polichinelles des grands enfants. Le boucher Legendre assommait Lanjuinais de coups de poing à la tribune de la Convention:—Fais donc d'abord décréter que je suis un boeuf!—dit Lanjuinais. La France est toujours à la mode en Europe. L'Ecriture conte qu'il y a eu un roi qui fut pendant sept ans bête fauve dans les bois, puis reprit sa forme humaine. Il arrive parfois que c'est le tour du peuple. Il fait aussi ses sept années de bête féroce, puis redevient homme. Ces métamorphoses s'appellent révolutions. Le peuple, comme le roi, y gagne la sagesse. TOAST: A l'abolition de la loi salique! Que désormais la France soit régie par une reine, et que cette reine s'appelle la loi. Singulier parallélisme des destinées de Rome! après un sénat qui faisait des dieux, un conclave qui fait des saints. Qu'est-ce que c'est donc que cette sagesse humaine qui ressemble si fort à la folie quand on \n[3] Divers/Biblio/My Kindle Content/Ecriture_et_performativite_du_code_sourc.pdf — teur propose une ébauche de code, en vue de recevoir des commentaires. La figure 10.4, quant à elle, présente une capture d'écran d'un répertoire de « code snippets », des petits morceaux de code qui peuvent être réutilisés dans la création d'autres applications. 6 L'IRC (Internet Relay Chat) est un protocole de communication instantanée sur Internet qui sert principalement à la communication en groupe. Écriture et performativité du code source informatique 9 Figure 10.2. Morceau de code source dans un c",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] Le nom de l'auteur de « Designing the Requirements_ Building Applications that the User Wants and Needs » est Chris Britton.",
+     "ms": 521,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 521.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Bien programmer en Java 7 » ? Réponds par le nom de l'auteur.",
+   "gold": "puybaret",
+   "doc_id": "b06dae057323cecf",
+   "relpath": "catalogue/Emmanuel Puybaret/Bien programmer en Java 7 (5398)/Bien programmer en Java 7 - Emmanuel Puybaret.pdf",
+   "ctx": "[1] Divers/Biblio/My Kindle Content/C# pour les nuls.pdf — t a présenté sa réponse, sous la forme d'une famille de langages et d'outils appelée .NET (prononcer \"point net\", ou \"dot net\" pour faire américain), avec son emblématique langage de programmation C# (prononcer \"C sharp\", autrement dit \"do dièse\"). Bientôt peut-être, on pourra programmer en si bémol majeur ! Les buveurs de Java en revendiquent la supériorité, mais les NETitiens ont aussi leurs arguments. Sans prendre part à leur polémique, on peut dire qu'une bonne partie de la différence peut se résumer en une phrase : Java vous dit qu'il vous suffit de tout réécrire en Java, et vous pourrez exécuter KIU G# pour tes Nuts le résultat sur n'importe quelle machine ; .NET vous dit de ne rien réécrire, et vous pourrez exécuter le résultat sous Windows. (En principe, .NET n'est pas directement lié au système d'exploitation Windows, mais en pratique il y a bien peu de chances que d'autres syst\n[2] collection/000 Informatique/001 Connaissance/001.0 Import General/001.0 Swinnen 2006, Apprendre à programmer avec Phyton.pdf — re informatique à base de fenêtres et autres objets graphiques interactifs. S'ils choisissent d'apprendre la programmation, ils sont forcément impatients de créer par eux-mêmes des applications (peut-être très simples) où l'aspect graphique est déjà bien présent. Nous avons donc choisi cette approche un peu inhabituelle afin de permettre à nos élèves de se lancer très tôt dans de petits projets personnels attrayants, par lesquels ils puissent se sentir valorisés. Nous leur imposerons cependant de réaliser leurs projets sans faire appel à l'un ou l'autre de ces environnements de programmation sophistiqués qui écrivent automatiquement de nombreuses lignes de code, parce que nous ne voulons pas non plus masquer la complexité sous-jacente. Certains nous reprocheront que notre démarche n'est pas suffisamment centrée sur l'algorithmique pure et dure. Nous pensons qu'une telle approche n'est gu\n[3] collection/000 Informatique/005 Logiciels/005.13 Langages/005.13 Inconnu(e) 2016, Python pour les kids Eyrolles.pdf — La programmation accessible aux enfants ! _ È on fs PYTHON . KIDS Dés 10 ans Fr EYROLLES Ze La programmation accessible à tous ! Python est un langage de programmation puissant, expressif, facile à apprendre et amusant. II est compatible avec Mac, Windows et Linux. Python pour les kids donne vie à Python et tem- mène, ainsi que tes parents, dans l'univers de la programmation. Avec de",
+   "retrieval": false,
+   "rang": null,
+   "reponses_ok": [
+    false
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "[1]",
+     "ms": 298,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 298.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « La programmation orientee objet » ? Réponds par le nom de l'auteur.",
+   "gold": "bersini",
+   "doc_id": "8977031fd44d556b",
+   "relpath": "catalogue/Hugues Bersini/La programmation orientee objet - 4e edition _ Cours et exercices en UML2 (5389)/La programmation orientee objet - 4e editi - Hugues Bersini.pdf",
+   "ctx": "[1] Divers/Biblio/My Kindle Content/C# pour les nuls.pdf — a concaténation Mettre SplitQ dans le programme de concaténation Maltriser String.FormatQ 195 200 20r 202 202 204 208 209 210 212 215 2r7 2r7 22r 223 224 Quatrième partie : La programmatîon orientée ùbiet................. 229 Chapitre l0 : La programmation orientée objet : qu'est-ce que c'est ? ...231 L'abstraction, concept numéro un de la programmation orientée objet............. 231 ...232 Préparer des nachos fonctionnels .233 Préparer des nachos orientés objet La classification, concept numéro deux de la programmation orientée objet ....... 234 ...... 235 Pourquoi classifier ?.............. Une interface utilisable, concept numéro trois de la programmation orientée objet . 236 Le contrôle d'accès, concept numéro quatre de la programmation orientée objet .... 237 Comment la programmation orientée objet est-elle implémentée par C#........... 238 Sommaire Chapitre I I : Rendre une classe\n[2] collection/000 Informatique/001 Connaissance/001.0 Import General/001.0 riahi_304kshe 2016, Flash.pdf — la-Vallée, Anne Tasso enseigne le langage java en formation initiale et continue, au sein du département MMI (Métiers du Multimédia et de l'Internet) de l'IUT de Marne-la-Vallée. Son public universitaire est essentiellement constitué de débutants en programmation, ce qui lui a permis d'élaborer une méthode pédagogique structurée et imagée. Son objectif est d'expliquer, avec des mots simples, les techniques de programmation jusqu'à un niveau avancé. Apprendre java en douceur Vous avez décidé de vous initier à la programmation et souhaitez opter pour un langage largement utilisé dans le monde professionnel ? java se révèle un choix idéal comme vous le constaterez dans ce livre conçu pour les vrais débutants en programmation. Vous apprendrez d'abord, à travers des exemples simples en java, à maîtriser les notions communes à tous les langages : variables, types de données, boucles et instruc\n[3] collection/300 Sciences Sociales/370 Education/371.3 Formation/371.3 Benelhad 2009, Modelisation_des_Systemes_dInformation_P.pdf — A13 A1 7 Dico préparé (en liste de listes) Position de SADT dans la gestion d'un projet SADT va permettre d'aider à la gestion d'un projet. Par son rôle d'analyse, il sera possible de l'utiliser à tous niveaux de la conception du SA au codage (programmation du système automatisé). SADT est avant tout un langage de communication. Cette communication se fait à différents niveaux. Au niveau de l'",
+   "retrieval": true,
+   "rang": 4,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Hugues Bersini",
+     "ms": 355,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 355.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Software Engineering Tenth Edition Global Edition » ? Réponds par le nom de l'auteur.",
+   "gold": "sommerville",
+   "doc_id": "e479b7a32f4aa0f7",
+   "relpath": "catalogue/Ian Sommerville/Software Engineering Tenth Edition Global Edition (5419)/Software Engineering Tenth Edition Global - Ian Sommerville.pdf",
+   "ctx": "[1] catalogue/Ian Sommerville/Software Engineering Tenth Edition Global Edition (5419)/Software Engineering Tenth Edition Global - Ian Sommerville.pdf — Global edition Software Engineering TENTH edition Ian Sommerville Software Engineering Tenth Edition Ian Sommerville Boston Columbus Indianapolis New York San Francisco Hoboken Amsterdam Cape Town Dubai London Madrid Milan Munich Paris Montreal Toronto Delhi Mexico City São Paulo Sydney Hong Kong Seoul Singapore Taipei Tokyo Editorial Director: Marcia Horton Editor in Chief: Michael Hirsch Acquisitions Editor: Matt Goldstein Editorial Assistant: Chelsea Bell Assistant Acquisitions Editor, Global Edition: Murchana Borthakur Associate Project Editor, Global Edition: Binita Roy Managing Editor: Jeff Holcomb Senior Production Project Manager: Marilyn Lloyd Director of Marketing: Margaret Waples Marketing Coordinator: Kathryn Ferr\n[2] catalogue/John Locke, Gottfried Wilhelm Leibniz/Oeuvres de Locke et Leibnitz, contenant l'Essai sur l'Entendement humain (7302)/Oeuvres de Locke et Leibnitz, contenant l' - John Locke, Gottfried Wilhelm Leibniz.pdf — A propos de ce livre Ceci est une copie numérique d’un ouvrage conservé depuis des générations dans les rayonnages d’une bibliothèque avant d’être numérisé avec précaution par Google dans le cadre d’un projet visant à permettre aux internautes de découvrir l’ensemble du patrimoine littéraire mondial en ligne. Ce livre étant relativement ancien, il n’est plus protégé par la loi sur les droits d’auteur et appartient à présent au domaine public. L’expression “appartenir au domaine public” signifie que le livre en question n’a jamais été soumis aux droits d’auteur ou que ses droits légaux sont arrivés à expiration. Les conditions requises pour qu’un livre tombe dans le domaine public peuvent varier d’un pays à l’autre. Les livres libres de droit sont autant de liens avec le passé. Ils sont les témoins de la richesse de notre histoire, de notre patrimoine culturel et de la connaissance humain\n[3] catalogue/Inconnu(e)/B004TUY0N0 EBOK (2070)/B004TUY0N0 EBOK - Inconnu(e).epub — section-0_1_f4f6cdd85a946aca_63a MÉMOIRES DE MARMONTEL PUBLIÉS AVEC PRÉFACE, NOTES ET TABLES PAR MAURICE TOURNEUX TOME PREMIER PARIS LIBRAIRIE DES BIBLIOPHILES M DCCC XCI PRÉFACE I Les Mémoires d'un Père pour servir à l'instruction de ses enfants ont été, comme le rappelle deux fois l'auteur, rédigés dans ce hameau d'Abloville, dépendant de Saint-Aubin-sur-Gaillon (Eure), où il s'était réfugié en 1792,",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] Indique que Ian Sommerville a écrit ce livre, en référence au catalogue mentionné qui cite Ian Sommerville comme auteur de \"Software Engineering Tenth Edition Global Edition\".",
+     "ms": 823,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 823.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Microsoft Word - 2020-Scrum-Guide-French » ? Réponds par le nom de l'auteur.",
+   "gold": "white",
+   "doc_id": "2cd333387cd4a6fe",
+   "relpath": "catalogue/Kristen White/Microsoft Word - 2020-Scrum-Guide-French-2.0.docx (6996)/Microsoft Word - 2020-Scrum-Guide-French-2 - Kristen White.pdf",
+   "ctx": "[1] catalogue/Kristen White/Microsoft Word - 2020-Scrum-Guide-French-2.0.docx (6996)/Microsoft Word - 2020-Scrum-Guide-French-2 - Kristen White.pdf — Ken Schwaber & Jeff Sutherland Le Guide Scrum Le guide de Référence de Scrum : Les règles du jeu Novembre 2020 But du guide Scrum Nous avons développé Scrum au début des années 1990. Nous avons écrit la première version du Guide Scrum en 2010 pour aider les gens du monde entier à comprendre Scrum. Depuis, nous avons fait évoluer ce Guide en y apportant de petites mises à jour fonctionnelles. C’est ensemble que nous continuons à le faire évoluer. Le Guide Scrum contient la définition du cadre de travail Scrum. Chaque élément du cadre contribue à un objectif précis qui est essentiel à la valeur globale et aux résultats obtenus avec Scrum. Changer la conception ou les idées de base de Scrum, omettre des éléments, ou ne pas suivre les règles de Scrum, contribue à dissimuler les pr\n[2] Divers/Biblio/My Kindle Content/Ecriture_et_performativite_du_code_sourc.pdf — entre humains et machines. Bibliographie ARNS, I., 2005, « Code as performative speech act », Artnodes, Juillet. En ligne <http://www.uoc.edu/artnodes/espai/eng/art/arns0505.pdf> Consulté le 14 juillet 2010. AUSTIN, J., 1975, How to do things with words, 2e édition, Cambridge : Harvard University Press. BUTLER, J., 1997, Excitable Speech: A Politics of the Performative. 1ère édition, New York, Routledge. 18 Stéphane Couture BUTLER, J., 2004, Le pouvoir des mots : Politique du performatif, Paris, Éditions Amsterdam. DENIS, J. 2006, « Les nouveaux visages de la performativité », Études de communication, n° 29, p. 7-24. DENIS, J., PONTILLE D., 2010a, Petite sociologie de la signalétique : Les coulisses des panneaux du métro, Paris, Presses de l'Ecole des mines. DENIS, J, PONTILLE D., 2010b. « Performativité de l’écrit et travail de maintenance », Réseaux, vol. 163, n° 5, p. 105-130. FRAENKE\n[3] collection/600 Technologies/658 Gestion/658.4 Management Agile/index.md — nées.pdf](658.4 \\(France\\). 1985, Catalogue des prototypes de recherche en logiciel pour l'analyse de données.pdf) - [658.4 1998++ Reifying configuration management for ob.pdf](658.4 1998++ Reifying configuration management for ob.pdf) - [658.4 2006 Microsoft Word DSDM and RUP Done.doc.pdf](658.4 2006 Microsoft Word DSDM and RUP Done.doc.pdf) - [658.4 2010 0321685458.pdf.pdf](658.4 2010 0321685458.pdf.pdf) - [658.4 2016 Introduction to OKRs.pdf](658.4 2016 Introduction to OKRs.pdf) - [658.4 2017",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    false
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] Le Guide Scrum a été écrit par Ken Schwaber et Jeff Sutherland.",
+     "ms": 650,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 650.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Modelisation des bases de donnees » ? Réponds par le nom de l'auteur.",
+   "gold": "soutou",
+   "doc_id": "2b4be136fa72ef54",
+   "relpath": "catalogue/Christian Soutou/Modelisation des bases de donnees (6177)/Modelisation des bases de donnees - Christian Soutou.pdf",
+   "ctx": "[1] Biblio_Large_From_Calibre_20260320/Christian Soutou/UML 2 pour les bases de donnees (1318)/UML 2 pour les bases de donnees - Christian Soutou__02.pdf — uvrage accessible par la fiche du livre sur www.editions-eyrolles.com, les errata ainsi que d’éventuelles discussions. Vous pouvez aussi poster des questions sur vos modèles sur http://www.developpez.net/ forums/f940/general-developpement/conception/modelisation/, de nombreux contributeurs s’y retrouvent. 10 Livre SOUTOU.indb 10 © Éditions Eyrolles 15/02/12 07:04 Chapitre 1 Le niveau conceptuel Ce chapitre détaille la première étape de conception d’une base de données : il s’agit d’élaborer un schéma conceptuel. Bien que le formalisme graphique préconisé soit le diagramme de classes de la notation UML, vous trouverez toutes les équivalences avec les modèles de type entité-association. La modélisation est un processus à la fois incontournable et crucial. Incontournable, car même si vous maîtrisez le modèle relationnel et connaissez parfaitement l’environnement à automatiser, vous ne pouve\n[2] Divers/Biblio/My Kindle Content/0017-formation-uml-modelisation.pdf — urs/ UML, le langage de modélisation objet unifié par Laurent Piechocki int calculer_delai_rappel(Type_doc type) { switch(type) { case LIVRE: return 20; case CASSETTE_VIDEO: return 7; case CD_ROM: return 5; /* autres \"case\" bienvenus ici ! */ } } Ecrit en ces termes, notre logiciel sera plus facile à maintenir et bien plus lisible. Le stockage et le calcul du délai avant rappel des documents, est désormais assuré par une seule et unique unité physique (quelques lignes de code, rapidement identifiables). Pour accéder à la caractéristique \"délai avant rappel\" d'un document, il suffit de récupérer la valeur correspondante parmi les champs qui décrivent le document. Pour assurer la prise en compte d'un nouveau type de document dans le calcul du délai avant rappel, il suffit de modifier une seule fonction, située au même endroit que la structure de données qui décrit les documents : void ajou\n[3] catalogue/Christian Soutou/Modelisation des bases de donnees (6177)/Modelisation des bases de donnees - Christian Soutou.pdf — ncheurs INSTEAD OF • Les outils du marché : de la théorie à la pratique. 9 À qui s’adresse ce livre ? • Aux étudiants en IUT, master et écoles d’ingénieur, ainsi qu’à leurs professeurs • Aux professionnels souhaitant s’initier à la modélisation de bases de données • À tous les concepteurs de bases de données Code éditeur : G14206 ISBN ",
+   "retrieval": true,
+   "rang": 3,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Christian Soutou",
+     "ms": 435,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 435.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Architecting Software Systems using Model Transformations and Architectural Frameworks » ? Réponds par le nom de l'auteur.",
+   "gold": "perrouin",
+   "doc_id": "cc5cb90cd9f32732",
+   "relpath": "catalogue/Gilles Perrouin/Architecting Software Systems using Model Transformations and Architectural Frameworks (6448)/Architecting Software Systems using Model - Gilles Perrouin.pdf",
+   "ctx": "[1] catalogue/Gilles Perrouin/Architecting Software Systems using Model Transformations and Architectural Frameworks (6448)/Architecting Software Systems using Model - Gilles Perrouin.pdf — E Soutenue le 20/09/2007 à Luxembourg En vue de l’obtention des grades académiques de DOCTEUR DE L’UNIVERSITÉ DU LUXEMBOURG EN INFORMATIQUE & DOCTEUR DE L’UNIVERSITÉ DE NAMUR EN SCIENCES par Gilles PERROUIN Né le 30 Novembre 1978 à Rennes, France ARCHITECTING SOFTWARE SYSTEMS USING MODEL TRANSFORMATIONS AND ARCHITECTURAL FRAMEWORKS Jury de thèse Prof. Dr. Pascal BOUVRY, Président, Université du Luxembourg, Luxembourg Prof. Dr. Jean-Luc HAINAUT, Président Suppléant, Université de Namur (FUNDP), Belgique Prof. Dr. Jean-Marc JÉZÉQUEL, Rapporteur, Université de Rennes I / IRISA, France Dr. Frank VAN DER LINDEN, Rapporteur, Philips Medical Systems, Pays-Bas Prof. Dr. Pierre-Yves SCHOBBENS, Expert Invité, Université de Namur (FUNDP), Belgique Dr. Olivier BIBERSTEIN, Expert Invité, Université des Sciences Appliquées de Berne, Suisse Dr. Eric DUBOIS, Expert Invité, CITI CRP Henri Tudor, Luxembou\n[2] Divers/Biblio/Informatique/SW Engineering/[ISOIECIEEE 420102011] Systems and software engineering — Architecture description by ISOIEC JTC 1SC 7 Software and systems engineering (z-lib.org).pdf — .................................................................................................................. 3\u0003 Conceptual model of architecture description ................................................................................... 3\u0003 Architecting in the life cycle ................................................................................................................. 8\u0003 Uses of architecture descriptions ....................................................................................................... 8\u0003 Architecture frameworks and architecture description languages ................................................. 9\u0003 5\u0003 5.1\u0003 5.2\u0003 5.3\u0003 5.4\u0003 5.5\u0003 5.6\u0003 5.7\u0003 5.8\u0003 Architecture descriptions ................................................................................................................... 11\u0003 Introduction ...........................................\n[3] Divers/Biblio/Informatique/SW Engineering/DDD/Large-Scale Agile Development with Domain-Driven Design 978-3-319-91602-6_16.pdf — n increasing number of large organizations are adopting agile and lean methods at larger scale for building complex software systems. One major critique of agile development a",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Gilles Perrouin",
+     "ms": 404,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 404.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Windows Runtime via C# ebook » ? Réponds par le nom de l'auteur.",
+   "gold": "richter",
+   "doc_id": "ff20141542677721",
+   "relpath": "catalogue/Jeffrey Richter/Windows Runtime via C# ebook (4341)/Windows Runtime via C# ebook - Jeffrey Richter.pdf",
+   "ctx": "[1] Divers/Biblio/My Kindle Content/C# pour les nuls.pdf — lisés dans cet ouvrage sont des marques déposées ou cles appellations commerciales de leur propriétaire respectif. Sommaire Prgmière partîe : Créer fus premigrs prngrammes C#..................... Chapitre I : Créer votre premier programme C# pour Windows................ 3 Chapitre 2 : Créer votre première application console en C# Créer un modèle d'application console Créer le programme source Tester le résultat .............. Créer votre première véritable application console Examinons ce programme Le cadre de travail du programme Les commentaires La substance du programme ............. 2r 22 22 23 24 25 26 26 27 Deurième partîe : Programmatîon élémentaire en C#.............. .... 29 Chapitre 3 : Déclarer des variables de type valeur Déclarer une variable .......... Qu'est-ce qq'un int ? ........ Les règles de déclaration de variable............. Variations sur un thème : des int de dif\n[2] catalogue/Jeffrey Richter/Windows Runtime via C# ebook (4341)/Windows Runtime via C# ebook - Jeffrey Richter.pdf — Professional Windows Runtime via C# Jeffrey Richter Maarten van de Bospoort PUBLISHED BY Microsoft Press A Division of Microsoft Corporation One Microsoft Way Redmond, Washington 98052-6399 Copyright © 2013 by Jeffrey Richter All rights reserved. No part of the contents of this book may be reproduced or transmitted in any form or by any means without the written permission of the publisher. Library of Congress Control Number: 2013952561 ISBN: 978-0-7356-7927-6 Printed and bound in the United States of America. First Printing Microsoft Press books are available through booksellers and distributors worldwide. If you need support related to this book, email Microsoft Press Book Support at mspinput@microsoft.com. Please tell us what you think of this book\n[3] collection/000 Informatique/001 Connaissance/001.0 Import General/001.0 Albahari 2022, C# 10 in a nutshell the definitive reference.pdf — . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 585 Conditional Compilation Debug and Trace Classes Debugger Integration Processes and Process Threads StackTrace and StackFrame vi | Table of Contents 585 589 592 593 594 Windows Event Logs Performance Counters The Stopwatch Class Cross-Platform Diagnostic Tools 596 598 602 603 14. Concurrency and Asynchrony. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 609 Introduction Threading Tasks Principles of Asynchrony",
+   "retrieval": true,
+   "rang": 2,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Jeffrey Richter",
+     "ms": 440,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 440.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Network Programming with Rust_ Build fast and resilient network servers and clients by leveragi » ? Réponds par le nom de l'auteur.",
+   "gold": "chanda",
+   "doc_id": "67c566a7045c7c85",
+   "relpath": "catalogue/Abhishek Chanda/Network Programming with Rust_ Build fast and resilient network servers and clients by leveragi (6224)/Network Programming with Rust_ Build fast - Abhishek Chanda.epub",
+   "ctx": "[1] catalogue/Abhishek Chanda/Network Programming with Rust_ Build fast and resilient network servers and clients by leveragi (6224)/Network Programming with Rust_ Build fast - Abhishek Chanda.epub — Title Page Network Programming with Rust Build fast and resilient network servers and clients by leveraging Rust's memory-safety and concurrency features Abhishek Chanda BIRMINGHAM - MUMBAI Copyright and Credits Network Programming with Rust Network Programming with Rust Copyright © 2018 Packt Pu\n[2] collection/000 Informatique/005 Logiciels/005.13 Langages/index.md — .pdf](005.13 2024 Document sans titre 25.pdf) - [005.13 2024 Document sans titre 8.pdf](005.13 2024 Document sans titre 8.pdf) - [005.13 2015, Reversing Python Packaging.pdf](005.13 2015, Reversing Python Packaging.pdf) - [005.13 Abhishek Chanda Network Programming with Rust Build fast and resilient network servers.epub](005.13 Abhishek Chanda Network Programming with Rust Build fast and resilient network servers.epub) - [005.13 Ackx 2024, Introduction to Programming with Go.pdf](005.13 Ackx 2024, Introduction to Programming with Go.pdf) - [005.13 Agarwal 2019, Python re(gex).pdf](005.13 Agarwal 2019, Python re\\(gex\\).pdf) - [005.13 Agarwal 2022, Advanced Python Tips.pdf](005.13 Agarwal 2022, Advanced Python Tips.pdf) - [005.13 Ahmed 2018, Programming Languages and Systems.pdf](005.13 Ahmed 2018, Programming Languages and Systems.pdf) - [005.13 Alves 2021, Rust Programming for Beginners-\n[3] Divers/Biblio/Informatique/Rust/Practical Rust Web Projects Building Cloud and Web-Based Applications by Shing Lyu (z-lib.org).pdf — er hardware. © Shing Lyu 2021 S. Lyu, Practical Rust Web Projects, https://doi.org/10.1007/978-1-4842-6589-5_2 9 Chapter 2 Developing Websites Rust also has a vibrant ecosystem that provides both high-level frameworks and low-level control over networking, database access, and type-safe templating. We are going to explore how to build a server-side rendered website in Rust. \u0007What Are You Building? In the game Pokémon, there is a device called Pokédex, which is an index/ encyclopedia of all Pokémons. In this chapter, we are going to build a cat index called Catdex. The Catdex should have the following features: • Show a list of cats. This demonstrates how to render a list of things using a server-side template. • Read the cats from a database. This demonstrates how to set up a database with Object Relational Mapping (ORM). • Use a form to add a new cat to the database. This demon",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] Abhishek Chanda",
+     "ms": 444,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 444.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Programming FPGAs_ Getting Started with Verilog » ? Réponds par le nom de l'auteur.",
+   "gold": "simon",
+   "doc_id": "040bf33920b78891",
+   "relpath": "catalogue/Monk, Simon/Programming FPGAs_ Getting Started with Verilog (4429)/Programming FPGAs_ Getting Started with Ve - Monk, Simon.epub",
+   "ctx": "[1] catalogue/Monk, Simon/Programming FPGAs_ Getting Started with Verilog (4429)/Programming FPGAs_ Getting Started with Ve - Monk, Simon.epub — Cover Programming FPGAs Programming FPGAs Copyright © 2017 by McGraw-Hill Education. All rights reserved. Except as permitted under the United States Copyright Act of 1976, no part of this publication may be reproduced or distributed in any form or by any means, or stored in a database or retrieval system, without the prior written permission of the publisher. ISBN: 978-1-25-964377-4 MHID: 1-25-964377-8. The material in this eBook also appears in the print version of this title: ISBN: 978-1-25-964376-7, MHID: 1-25-964376-X. eBook conversion by codeMantra Version 1.0 All trademarks are trademarks of their respective owners. Rather than put a trademark symbol after every o\n[2] catalogue/Inconnu(e)/Intel(r) Quartus(r) Prime Pro Edition User Guides - Combined (7456)/Intel(r) Quartus(r) Prime Pro Edition User - Inconnu(e).pdf — ite is a comprehensive development platform to design with FPGAs(1), from design entry and synthesis to optimization, verification, simulation, and binary generation. The Quartus Prime software supports fast design processing, straightforward device programming, and integration with other industrystandard EDA tools. The user interface makes it easy for you to focus on your design— not on the design tool. The modular compiler streamlines the FPGA development process and ensures the highest performance for the least effort. Quartus Prime Software Editions The Quartus Prime Software is available in three editions based on your design requirements: Table 1. (1) Quartus Prime Software Editions Pro Edition Standard Edition Lite Edition Optimized to support the advanced features in FPGAs and SoCs with the following device families: • Agilex™ 3 • Agilex 5 • Agilex 7 • Stratix® 10 • Arria® 10 • C\n[3] collection/700 Arts/700.0 Design UX/700.0 f4892556224 Make FPGAs.pdf — teresting and fun DIY projects. Many of you have had experience with Arduino or similar small microcontroller projects. With these types of projects, you usually breadboard up a small circuit, connect it to your Arduino, and write some code in the C programming language (which Arduino is based on) to perform the task at hand. Typically your breadboard can hold at best a few discrete components and one or two small ICs. Then you always need to go through the pain of wiring up the circuit and connecting it to your Arduino with a rat’s nest ",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Simon Monk",
+     "ms": 395,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 395.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Image Processing and Pattern Recognition_ Fundamentals and Techniques » ? Réponds par le nom de l'auteur.",
+   "gold": "shih",
+   "doc_id": "60f3b8fba127c8af",
+   "relpath": "catalogue/Frank Y. Shih/Image Processing and Pattern Recognition_ Fundamentals and Techniques (4348)/Image Processing and Pattern Recognition_ - Frank Y. Shih.pdf",
+   "ctx": "[1] catalogue/Frank Y. Shih/Image Processing and Pattern Recognition_ Fundamentals and Techniques (4348)/Image Processing and Pattern Recognition_ - Frank Y. Shih.pdf — IMAGE PROCESSING AND PATTERN RECOGNITION Fundamentals and Techniques FRANK Y. SHIH IMAGE PROCESSING AND PATTERN RECOGNITION IEEE Press 445 Hoes Lane Piscataway, NJ 08854 IEEE Press Editorial Board Lajos Hanzo, Editor in Chief R. Abari J. Anderson F. Canavero T. G. Croda M. El-Hawary B. M. Hammerli M. Lanzerotti O. Malik S. Nahavandi W. Reeve T. Samad G. Zobrist Kenneth Moore, Director of IEEE Book and Information Services (BIS) Reviewers Tim Newman Ed Wong IMAGE PROCESSING AND PATTERN RECOGNITION Fundamentals and Techniques FRANK Y. SHIH Copyright \u0002 2010 by the Institute of Electrical and Electronics Engineers, Inc. Published by John Wiley & Sons, Inc., Hoboken, New Jersey. Published simultaneously in Canada. No part of this p\n[2] collection/000 Informatique/006 IA Vision/006.37 Vision Image/index.md — # 006.37 Vision Image *14 documents — updated 2026-04-19* - [006.37 2015 Copyright.pdf](006.37 2015 Copyright.pdf) - [006.37 2019 Document sans titre 2.pdf](006.37 2019 Document sans titre 2.pdf) - [006.37 2020 Index 1.pdf](006.37 2020 Index 1.pdf) - [006.37 2020 Microsoft Word CSUnplugged OS 2015 v3.1.docx.pdf](006.37 2020 Microsoft Word CSUnplugged OS 2015 v3.1.docx.pdf) - [006.37 Akramullah 2014, Digital video concepts, methods, and metrics quality, compression, performance, and.pdf](006.37 Akramullah 2014, Digital video concepts, methods, and metrics quality, compression, performance, and.pdf) - [006.37 Brahmbhatt 2013, Practical OpenCV.pdf](006.37 Brahmbhatt 2013, Practical OpenCV.pdf) - [006.37 Erik 2012, Programming Computer Vision With Python.pdf\n[3] Divers/Biblio/My Kindle Content/Ecriture_et_performativite_du_code_sourc.pdf — le des instructions qui décrivent le fonctionnement d'un logiciel ou d'un système informatique. En utilisant la notion de performativité, initialement développée en linguistique pragmatique mais maintenant mobilisée en sociologie des sciences et des techniques et dans certains travaux d’anthropologie de l’écriture, le texte cherche à articuler la performativité du code informatique à son insertion dans un système d’autorisations et de chaînes d’écritures. 1 Doctorant en communication à l'Université du Québec à Montréal (steph@stephcouture.info). La recherche doctorale sur laquelle ce texte s’appuie a bénéficié d’un appui financier du Conseil de recherche en sci",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] Le nom de l'auteur de \"Image Processing and Pattern Recognition_ Fundamentals and Techniques\" est Frank Y. Shih.",
+     "ms": 682,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 682.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Natural Language Processing and Text Mining » ? Réponds par le nom de l'auteur.",
+   "gold": "kao",
+   "doc_id": "a0f6f77d40220f0a",
+   "relpath": "catalogue/Anne Kao/Natural Language Processing and Text Mining (4321)/Natural Language Processing and Text Minin - Anne Kao.pdf",
+   "ctx": "[1] Divers/Biblio/Informatique/IA/Practical Natural Language Processing with Python With Case Studies from Industries Using Text Data at Scale by Mathangi Sri (z-lib.org).pdf — Practical Natural Language Processing with Python With Case Studies from Industries Using Text Data at Scale — Mathangi Sri Practical Natural Language Processing with Python With Case Studies from Industries Using Text Data at Scale Mathangi Sri Practical Natural Language Processing with Python Mathangi Sri Bangalore, Karnataka, India ISBN-13 (pbk): 978-1-4842-6245-0 https://doi.org/10.1007/978-1-4842-6246-7 ISBN-13 (electronic): 978-1-4842-6246-7 Copyright © 2021 by Mathangi Sri This work is subject to copyright. All rights are reserved by the Publisher, whether the whole or part of the material is concerned, specifically the rights of translation, reprinting, reuse of illustrations, recitation, broadcasting, reproduction on microfilms or\n[2] catalogue/Anne Kao/Natural Language Processing and Text Mining (4321)/Natural Language Processing and Text Minin - Anne Kao.pdf — Natural Language Processing and Text Mining Anne Kao and Stephen R. Poteet (Eds) Natural Language Processing and Text Mining Anne Kao, BA, MA, MS, PhD Bellevue, WA98008, USA Stephen R. Poteet, BA, MA, CPhil Bellevue, WA98008, USA British Library Cataloguing in Publication Data A catalogue record for this book is available from the British Library Library of Congress Control Number: 2006927721 ISBN-10: 1-84628-175-X ISBN-13: 978-1-84628-175-4 Printed on acid-free paper ©Springer-Verlag London Limited 2007 Apart from any fair dealing for the purposes of research or private study, or criticism or review, as permitted under the Copyright, Designs and Patents Act 1988, this publication may only be reproduced, stored or transmitted, in a\n[3] catalogue/Inconnu(e)/B004TW5CVC EBOK (2083)/B004TW5CVC EBOK - Inconnu(e).epub — uronnes; polichinelles des grands enfants. Le boucher Legendre assommait Lanjuinais de coups de poing à la tribune de la Convention:—Fais donc d'abord décréter que je suis un boeuf!—dit Lanjuinais. La France est toujours à la mode en Europe. L'Ecriture conte qu'il y a eu un roi qui fut pendant sept ans bête fauve dans les bois, puis reprit sa forme humaine. Il arrive parfois que c'est le tour du peuple. Il fait aussi ses sept années de bête féroce, puis redevient homme. Ces métamorphoses s'appellent révolutions. Le peuple, comme le roi, y gagne la sagesse. TOAST: A l'abolition de la loi salique! Que désorm",
+   "retrieval": true,
+   "rang": 2,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[2] Anne Kao",
+     "ms": 430,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 430.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Structured Systems Analysis and Design » ? Réponds par le nom de l'auteur.",
+   "gold": "duffy",
+   "doc_id": "c9f00f761962a507",
+   "relpath": "catalogue/Kevin P. Duffy/Structured Systems Analysis and Design (1381)/Structured Systems Analysis and Design - Kevin P. Duffy.pdf",
+   "ctx": "[1] catalogue/Inconnu(e)/B004TW5CVC EBOK (2083)/B004TW5CVC EBOK - Inconnu(e).epub — uronnes; polichinelles des grands enfants. Le boucher Legendre assommait Lanjuinais de coups de poing à la tribune de la Convention:—Fais donc d'abord décréter que je suis un boeuf!—dit Lanjuinais. La France est toujours à la mode en Europe. L'Ecriture conte qu'il y a eu un roi qui fut pendant sept ans bête fauve dans les bois, puis reprit sa forme humaine. Il arrive parfois que c'est le tour du peuple. Il fait aussi ses sept années de bête féroce, puis redevient homme. Ces métamorphoses s'appellent révolutions. Le peuple, comme le roi, y gagne la sagesse. TOAST: A l'abolition de la loi salique! Que désormais la France soit régie par une reine, et que cette reine s'appelle la loi. Singulier parallélisme des destinées de Rome! après un sénat qui faisait des dieux, un conclave qui fait des saints. Qu'est-ce que c'est donc que cette sagesse humaine qui ressemble si fort à la folie quand on \n[2] Divers/Biblio/My Kindle Content/Ecriture_et_performativite_du_code_sourc.pdf — ve d'un déterminisme technique dur où « la technique », dans son essence, impacterait le social, le rôle des technologies a été nuancé à la fois par la perspective d'un constructivisme social ou encore par la proposition que les artefacts, dans leur design même, ont une capacité prescriptive ou « font de la politique », pour reprendre l'expression de Langdon Winner (2002). Dans ce dernier type d'analyse, la catégorie du code, et en particulier du « code informatique », a été mobilisée à plusieurs reprises. Le juriste américain Lawrence Lessig, dans son ouvrage Code 2.0, propose par exemple de considérer le code informatique à la manière d'un code juridique qui prescrirait ou limiterait certains comportements humains (Lessig, 2006). Ainsi, ceux et celles qui écrivent le code informatique, les « code writers », définiraient la nature de l'Internet. L'objectif de Lessig, dans ce livre, est \n[3] catalogue/John Locke, Gottfried Wilhelm Leibniz/Oeuvres de Locke et Leibnitz, contenant l'Essai sur l'Entendement humain (7302)/Oeuvres de Locke et Leibnitz, contenant l' - John Locke, Gottfried Wilhelm Leibniz.pdf — A propos de ce livre Ceci est une copie numérique d’un ouvrage conservé depuis des générations dans les rayonnages d’une bibliothèque avant d’être numérisé avec précaution par Google dans le cadre d’un projet visant à permettre aux internautes de découvrir l’ensemble du patrimoine littéraire mondial en ligne.",
+   "retrieval": false,
+   "rang": null,
+   "reponses_ok": [
+    false
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Les extraits ne répondent pas à la question posée.",
+     "ms": 593,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 593.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Tutorials Point, Simply Easy Learning » ? Réponds par le nom de l'auteur.",
+   "gold": "point",
+   "doc_id": "081cee9ffb643f95",
+   "relpath": "catalogue/Tutorials Point/Tutorials Point, Simply Easy Learning (129)/Tutorials Point, Simply Easy Learning - Tutorials Point.pdf",
+   "ctx": "[1] catalogue/Inconnu(e)/B004TW5CVC EBOK (2083)/B004TW5CVC EBOK - Inconnu(e).epub — uronnes; polichinelles des grands enfants. Le boucher Legendre assommait Lanjuinais de coups de poing à la tribune de la Convention:—Fais donc d'abord décréter que je suis un boeuf!—dit Lanjuinais. La France est toujours à la mode en Europe. L'Ecriture conte qu'il y a eu un roi qui fut pendant sept ans bête fauve dans les bois, puis reprit sa forme humaine. Il arrive parfois que c'est le tour du peuple. Il fait aussi ses sept années de bête féroce, puis redevient homme. Ces métamorphoses s'appellent révolutions. Le peuple, comme le roi, y gagne la sagesse. TOAST: A l'abolition de la loi salique! Que désormais la France soit régie par une reine, et que cette reine s'appelle la loi. Singulier parallélisme des destinées de Rome! après un sénat qui faisait des dieux, un conclave qui fait des saints. Qu'est-ce que c'est donc que cette sagesse humaine qui ressemble si fort à la folie quand on \n[2] catalogue/John Locke, Gottfried Wilhelm Leibniz/Oeuvres de Locke et Leibnitz, contenant l'Essai sur l'Entendement humain (7302)/Oeuvres de Locke et Leibnitz, contenant l' - John Locke, Gottfried Wilhelm Leibniz.pdf — Nous avons donc lieu d'espérer qu'une plus grande correction , et les additions importantes dont elle est enrichie, donneront à cette édition une supériorité incontestable sur toutes celles qui l'ont précédée , et pourront rendre, jusqu'à un certain point , à l'ouvrage lui-même l'attrait de la nouveauté. PRÉFACE DE L'AUTEUR . VOICI , cher lecteur, ce qui a fait le divertisse- Tel est l'amusement de ceux qui laissent errer li- ment de quelques heures de loisir que je n'étais pas brement leurs pensées , et qui s'y abandonnent en d'humeur à employer à autre chose. Si cet ouvrage écrivant : c'est un plaisir que vous ne devez pas a le bonheur d'occuper , de la même manière , quel- leur envier , puisqu'ils vous fournissent l'occasion que petite partie d'un temps où vous serez bien d'en goûter un semblable , si , en lisant leurs proaise de vous relâcher de vos affaires plus impor- ductions , vo\n[3] catalogue/Voltaire/Dictionnaire philosophique (7466)/Dictionnaire philosophique - Voltaire.epub — , ne craint pas grand-chose, mais il sait qu'il y a des limites à ne pas dépasser. Il y a donc une part de peur réelle dans ses dénégations, qui redoublent quand il apprend que la Cour s'intéresse un peu trop à son Portatif, comme il l'appelle, au point que Choiseul se moque de lui : « Pour",
+   "retrieval": false,
+   "rang": null,
+   "reponses_ok": [
+    false
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Le nom de l'auteur n'est pas mentionné dans les extraits fournis.",
+     "ms": 564,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 564.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Microsoft Word - Livre-blanc-qualite-logicielle » ? Réponds par le nom de l'auteur.",
+   "gold": "legardeur",
+   "doc_id": "6ff6c688d91006f1",
+   "relpath": "catalogue/Matthieu Legardeur/Microsoft Word - Livre-blanc-qualite-logicielle-2.docx (968)/Microsoft Word - Livre-blanc-qualite-logic - Matthieu Legardeur.pdf",
+   "ctx": "[1] catalogue/Matthieu Legardeur/Microsoft Word - Livre-blanc-qualite-logicielle-2.docx (968)/Microsoft Word - Livre-blanc-qualite-logic - Matthieu Legardeur.pdf — ualité. Ces Craftsmen, ou artisans en français, sont des praticiens aguerris. Humbles, ils sont mus par le désir permanent de s’améliorer et souhaitent transmettre avec générosité, leur amour de la qualité logicielle aux moins expérimentés. Ce livre Blanc a été écrit par deux Craftsmen » Luc Legardeur Président Xebia IT Architects SAS Qualité logicielle, pragmatisme et productivité - Xebia IT Architects SAS - 2 / 46 Table des matières Préface ........................................................................................................................................ 2 1 La qualité logicielle est une notion évanescente .............................................................. 5 2 Qualité, vous avez dit qualité ? ........................................................................................... 6 2.1 2.2 Fiabilité : le coût visible de la non-qualité ...............\n[2] Divers/Biblio/Informatique/SW Engineering/UML/Modelisation_UML_Diagrammes_Structurels.pdf — dans les fichiers makefile, qui décrivent des dépendances des codes sources qui doivent être employés pour compiler correctement une application. M. Grimaldi – février 2007 – page 3/14 Représentation Composant un composant représente une entité logicielle d'un système. (fichier de code source, programmes, documents, fichiers de ressource .etc.). Un composant est représenté par une boîte rectangulaire, avec deux rectangles dépassant du côté gauche. Dépendance une dépendance est utilisée pour modéliser la relation entre deux composants. La notation utilisée pour cette relation de dépendance est une flèche pointillée, se dirigeant d'un composant donné au composant dont il dépend Par exemple, le diagramme des composants ci-dessous identifie myWebComps.dll comme dépendante des fichiers sources BaseDB.cs et SiteConfig.cs. Vous pouvez personnaliser l'affectation des icônes, en utilisant les icô\n[3] Divers/Biblio/Informatique/SW Engineering/Du_decoupage_a_lassemblage_non_anticipe.pdf — . 16 2.5 Représentation graphique d’un objet COM nommé CA possédant deux interfaces IX et IY 20 2.6 Organisation interne d’un objet COM ayant deux interfaces fournies IX et IY . . . . . . . . 20 2.7 Principe de la connexion d’objets COM (extrait de [Microsoft, 1995]) . . . . . . . . . . . . . 21 2.8 Réutilisation par containment (a) ou par agré",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] Luc Legardeur Président Xebia IT Architects SAS",
+     "ms": 634,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 634.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Core Java, Volume II- » ? Réponds par le nom de l'auteur.",
+   "gold": "horstmann",
+   "doc_id": "2c25cf1f72c34c1d",
+   "relpath": "catalogue/Cay S. Horstmann/Core Java, Volume II--Advanced Features_ 2 (Core Series) (778)/Core Java, Volume II--Advanced Features_ 2 - Cay S. Horstmann.pdf",
+   "ctx": "[1] catalogue/Inconnu(e)/B004TW5CVC EBOK (2083)/B004TW5CVC EBOK - Inconnu(e).epub — uronnes; polichinelles des grands enfants. Le boucher Legendre assommait Lanjuinais de coups de poing à la tribune de la Convention:—Fais donc d'abord décréter que je suis un boeuf!—dit Lanjuinais. La France est toujours à la mode en Europe. L'Ecriture conte qu'il y a eu un roi qui fut pendant sept ans bête fauve dans les bois, puis reprit sa forme humaine. Il arrive parfois que c'est le tour du peuple. Il fait aussi ses sept années de bête féroce, puis redevient homme. Ces métamorphoses s'appellent révolutions. Le peuple, comme le roi, y gagne la sagesse. TOAST: A l'abolition de la loi salique! Que désormais la France soit régie par une reine, et que cette reine s'appelle la loi. Singulier parallélisme des destinées de Rome! après un sénat qui faisait des dieux, un conclave qui fait des saints. Qu'est-ce que c'est donc que cette sagesse humaine qui ressemble si fort à la folie quand on \n[2] catalogue/Inconnu(e)/B004UJWT24 EBOK (1530)/B004UJWT24 EBOK - Inconnu(e).epub — e poète dès les premiers âges du monde. Oui des ailes, pour voler comme l'oiseau, pour parcourir les espaces sans rencontrer d'obstacles, pour planer dans cet océan sans rivages que nous appelons l'atmosphère. Mais la mécanique impuissante n'a pas encore su les construire. Il a fallu, après des milliers d'années de conceptions vaines, que les frères Montgolfier aient songé à remplir d'air chaud et raréfié, un sac de papier de grand volume, et l'art aéronautique a été créé. L'hydrogène remplaçant l'air chaud, le ballon à gaz a succédé à la Montgolfière. L'aérostat a permis à l'explorateur de s'affranchir des lois de la pesanteur, de quitter la surface du sol, pour traverser les nuages, visiter le domaine des météores et pénétrer dans les hautes régions, au delà des limites que l'aigle lui-même n'a jamais atteintes. On demande au ballon plus encore aujourd'hui. Bouée flottante au sein des \n[3] catalogue/John Locke, Gottfried Wilhelm Leibniz/Oeuvres de Locke et Leibnitz, contenant l'Essai sur l'Entendement humain (7302)/Oeuvres de Locke et Leibnitz, contenant l' - John Locke, Gottfried Wilhelm Leibniz.pdf — tit pas vous jugerez avec candeur ; et , en ce cas-là , quelmoins que celui qui court un cerf ou un sanglier. que censure que vous fassiez de mon ouvrage , je D'ailleurs , il faut avoir fortpeu de connaissance du n'en serai nullement choqué. Car , encore qu'il soit sujet de ce livre , je veux dire l'ENTENDEM",
+   "retrieval": false,
+   "rang": null,
+   "reponses_ok": [
+    false
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Les extraits ne répondent pas à la question posée.",
+     "ms": 613,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 613.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Agile Tour Lille » ? Réponds par le nom de l'auteur.",
+   "gold": "domenjoud",
+   "doc_id": "c4bed17a21b91c7e",
+   "relpath": "catalogue/Michel Domenjoud/Agile Tour Lille - Ratez vos revues de code (696)/Agile Tour Lille - Ratez vos revues de cod - Michel Domenjoud.pdf",
+   "ctx": "[1] catalogue/Michel Domenjoud/Agile Tour Lille - Ratez vos revues de code (696)/Agile Tour Lille - Ratez vos revues de cod - Michel Domenjoud.pdf — RATEZ RÉUSSISSEZ VOS REVUES DE CODE EN 5 LEÇONS Michel DOMENJOUD Agile Tour Lille – 15 octobre 2015 www.octo.com - www.usievents.com @mdomenjoud #AgileTourLille #CodeReview 1 MICHEL DOMENJOUD Développeur, in love with code since 2003. Tech Lead – Coach Craft chez Octo Technology @mdomenjoud #BetterPlacesWithBetterCode www.octo.com - www.usievents.com @mdomenjoud #AgileTourLille #CodeReview 2 S’il n’y avait qu’une seule chose à garder… …la revue de code ! www.octo.com - www.usievents.com @mdomenjoud #AgileTourLille #CodeReview 3 Un objectif : Détecter les défauts le plus tôt possible Jusqu’à 65% des défauts détectés ROI de 4 pour 1 1h de revue → 4h de debug économisées Des bénéfices conséquents : Partager des standards Renforcer la propriété collective du code Faciliter l’apprentissage Amél\n[2] catalogue/Inconnu(e)/B004UJWT24 EBOK (1530)/B004UJWT24 EBOK - Inconnu(e).epub — s deux ailes étendues (fig. 1 ). Il est vrai que l'on s'accorde à considérer cette pièce comme une composition symbolique plutôt que comme la représentation d'un appareil d'aviation. Abaris, d'après les récits de Diodore de Sicile, aurait fait le tour de la Terre, assis sur une flèche d'or. L'oracle du temple d'Hiéropolis se serait élevé dans les airs. Sous Néron, Simon le Magicien aurait aussi connu le moyen de voler dans l'espace. Les Capnobates, peuple de l'Asie Mineure, dont le nom signifie marcheurs par la fumée , auraient trouvé le moyen de s'élever à l'aide de l'air raréfié par le feu. Reproduire avec détails des fables de ce genre, n'aurait qu'un intérêt purement mythologique. Là n'est pas notre but; nous voulons passer en revue les expériences qui ont pu être faites, et les idées rationnelles qui ont pu être émises au sujet de la navigation aérienne avant les Montgolfier. Sans c\n[3] f682192984_Agile_Tour_Lille_Ratez_vos_revues_de_code.pdf — RATEZ RÉUSSISSEZ VOS REVUES DE CODE EN 5 LEÇONS Michel DOMENJOUD Agile Tour Lille – 15 octobre 2015 www.octo.com - www.usievents.com @mdomenjoud #AgileTourLille #CodeReview 1 MICHEL DOMENJOUD DØveloppeur, in love with code since 2003. Tech Lead – Coach Craft chez Octo Technology @mdomenjoud #BetterPlacesWithBetterCode www.octo.com - www.usievents.com @mdomenjoud #AgileTourLille #CodeReview 2 S’il n’y avait qu’une seule chose à garder… …la revue de code ! www.octo.com - www.usievents.com @mdomenjou",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] Michel Domenjoud",
+     "ms": 525,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 525.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Serge Tahe - Introduction a la programmation de tablettes Android avec Android Studio » ? Réponds par le nom de l'auteur.",
+   "gold": "tahe",
+   "doc_id": "0ce9bf986360140e",
+   "relpath": "catalogue/Serge Tahe/Serge Tahe - Introduction a la programmation de tablettes Android avec Android Studio (932)/Serge Tahe - Introduction a la programmati - Serge Tahe.pdf",
+   "ctx": "[1] catalogue/Serge Tahe/Serge Tahe - Introduction a la programmation de tablettes Android avec Android Studio (932)/Serge Tahe - Introduction a la programmati - Serge Tahe.pdf — ..........................................................138 1.14.6 DÉFINITION DE LA SESSION..................................................................................................................................................140 1.14.7 ECRITURE FINALE DES FRAGMENTS......................................................................................................................................140 1.14.8 GESTION DU CYCLE DE VIE DES FRAGMENTS........................................................................................................................142 1.14.9 CONCLUSION......................................................................................................................................................................143 1.15 EXEMPLE-14 : UNE ARCHITECTURE À DEUX COUCHES...............................................................................\n[2] f202995712_Serge_Tah_Introduction_la_programmation_de_tablettes_Android_avec_Android_Studio.pdf — ..........................................................138 1.14.6 DÉFINITION DE LA SESSION..................................................................................................................................................140 1.14.7 ECRITURE FINALE DES FRAGMENTS......................................................................................................................................140 1.14.8 GESTION DU CYCLE DE VIE DES FRAGMENTS........................................................................................................................142 1.14.9 CONCLUSION......................................................................................................................................................................143 1.15 EXEMPLE-14 : UNE ARCHITECTURE À DEUX COUCHES...............................................................................\n[3] collection/000 Informatique/004 CS Linux/004.65 Web/index.md — b Services.azw) - [004.65 Stapp 2009, Mindful Universe_ Quantum Mechanics and the Participating Observer (The Frontier.htmlz](004.65 Stapp 2009, Mindful Universe_ Quantum Mechanics and the Participating Observer \\(The Frontier.htmlz) - [004.65 Tahé, Serge Tahé - Introduction à la programmation de tablettes Android avec Android Studio.pdf](004.65 Ta",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1], [2] indiquent que c'est Serge Tahé qui a écrit \"Serge Tahe - Introduction à la programmation de tablettes Android avec Android Studio\".",
+     "ms": 592,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 592.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Kotlin Development for Android_ (Create Your Own App) » ? Réponds par le nom de l'auteur.",
+   "gold": "fordham",
+   "doc_id": "cdeabc22d0dde9ed",
+   "relpath": "catalogue/Michael Fordham/Kotlin Development for Android_ (Create Your Own App) (948)/Kotlin Development for Android_ (Create Yo - Michael Fordham.pdf",
+   "ctx": "[1] catalogue/Michael Fordham/Kotlin Development for Android_ (Create Your Own App) (948)/Kotlin Development for Android_ (Create Yo - Michael Fordham.pdf — Kotlin Development for Android (Create Your Own App) by Michael J. Fordham 2017 Copyright: All code displayed in this book is of my own creation. You may re-use the code for the purposes of education and personal learning, and if you wish to republish this code, you must give reference back to myself and this book. Any republication of this book without prior consent from myself will result in a take-down notice being issued. Any information found via research which isn’t my own has been referenced in the Harvard referencing format, and must be referenced by yourselves in this way if you copy this information down for other uses. Kotlin is a language developed and trademarked by JetBrains. I do not suggest this book is affiliated or endor\n[2] Divers/Biblio/My Kindle Content/kotlin-for-android-developers Version June 2017.pdf — Kotlin for Android Developers Learn Kotlin the easy way while developing an Android App Antonio Leiva This book is for sale at http://leanpub.com/kotlin-for-android-developers This version was published on 2017-06-20 This is a Leanpub book. Leanpub empowers authors and publishers with the Lean Publishing process. Lean Publishing is the act of publishing an in-progress ebook using lightweight tools and many iterations to get reader feedback, pivot until you have the right book and build traction once you do. © 2015 - 2017 Antonio Leiva Tweet This Book! Please help Antonio Leiva by spreading the word about this book on Twitter! The suggested hashtag for this book is #kotlinandroiddev. Find out what other people are saying about the book by\n[3] Divers/Biblio/My Kindle Content/Advanced Android App Architecture (First Edition) Real-world app architecture in Kotlin 1.3 by Yun Cheng, Aldo Olivares Dominguez (z-lib.org).pdf — e theory behind them. raywenderlich.com 18 Advanced Android App Architectures Chapter 1: Introduction Who is this book written for? This book is for you if: • You’re a developer who already has a basic understanding of creating Android apps in Kotlin. • You want to take your apps to the next level with robust architecture. • You’re familiar with unit testing with JUnit and want to write unit tests for your app. How to use this book It’s not necessary to read the chapters in this book in order. Feel free to jump to the architecture pattern that interests you the most",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Michael J. Fordham",
+     "ms": 331,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 331.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Cohesion, Coherence and Temporal Reference from an Experimental Corpus Pragmatics Perspective » ? Réponds par le nom de l'auteur.",
+   "gold": "grisot",
+   "doc_id": "56a844195780b38f",
+   "relpath": "catalogue/Cristina Grisot/Cohesion, Coherence and Temporal Reference from an Experimental Corpus Pragmatics Perspective (1419)/Cohesion, Coherence and Temporal Reference - Cristina Grisot.pdf",
+   "ctx": "[1] catalogue/Cristina Grisot/Cohesion, Coherence and Temporal Reference from an Experimental Corpus Pragmatics Perspective (1419)/Cohesion, Coherence and Temporal Reference - Cristina Grisot.pdf — Yearbook of Corpus Linguistics and Pragmatics Cristina Grisot Cohesion, Coherence and Temporal Reference from an Experimental Corpus Pragmatics Perspective www.dbooks.org Yearbook of Corpus Linguistics and Pragmatics Editor-in-Chief Jesús Romero-Trillo, Universidad Autónoma de Madrid, Spain Reviews Editor Dawn Knight, Cardiff University, Cardiff, UK Advisory Editorial Board Karin Aijmer, University of Gothenburg, Sweden Belén Díez-Bedmar, Universidad de Jaén, Spain Ronald Geluykens, University of Oldenburg, Germany Anna Gladkova, University of Sussex and University of Brighton, UK Stefan Gries: University of California, Santa Barbara, USA Leo Francis Hoye, University of Hong Kong, China Jingyang Jiang, Zhejiang University, China Anne O’Keefe, Mary Immaculate College, Limerick, Ireland Silvia Riesco\n[2] collection/100 Philosophie Psychologie/150 Psychologie/index.md — onsciousness.pdf](150 Gamez 2018, Human and machine consciousness.pdf) - [150 Gilles Deleuze (Pierre Verstraeten, Isabelle Stengers) (z-lib.org).pdf](150 Gilles Deleuze \\(Pierre Verstraeten, Isabelle Stengers\\) \\(z-lib.org\\).pdf) - [150 Grisot 2018, Cohesion, Coherence and Temporal Reference from an Experimental Corpus Pragmatics.pdf](150 Grisot 2018, Cohesion, Coherence and Temporal Reference from an Experimental Corpus Pragmatics.pdf) - [150 Hampton 2017, Compositionality and Concepts in Linguistics and Psychology.pdf](150 Hampton 2017, Compositionality and Concepts in Linguistics and Psychology.pdf) - [150 Hannula 2019, Affect and Mathematics Education Fresh Perspectives on Motivation, Engagement, and.azw](150 Hannula 2019, Affect and Mathematics Education Fresh Perspectives on Motivation, Engagement, and.azw) - [150 Hargrave 2016, Mind Hacking.pdf](150 Hargrave 2016, Mind Hacking.pdf\n[3] catalogue/Inconnu(e)/B07J3XKHDF EBOK (3391)/B07J3XKHDF EBOK - Inconnu(e).epub — cB4 © The Author(s) 2018 c5R3 Cristina Grisot, Cohesion, Coherence and Temporal Reference from an Experimental Corpus Pragmatics Perspective , Yearbook of Corpus Linguistics and Pragmatics https://doi.org/10.1007/978-3-319-96752-3_3 3. Corpus-Based Contrastive Study of Verbal Tenses Cristina Grisot 1 (1) Department of Linguistics, University of Geneva, Geneva 4, Switzerland Keywords Translation corpus – Source language – Target langu",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Cristina Grisot",
+     "ms": 372,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 372.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Document TitleUse Initial Caps[Style_ CS Primary Title] » ? Réponds par le nom de l'auteur.",
+   "gold": "ninness",
+   "doc_id": "f2307fd011300f0e",
+   "relpath": "catalogue/Michael A Ninness/Document TitleUse Initial Caps[Style_ CS Primary Title] (7099)/Document TitleUse Initial Caps[Style_ CS P - Michael A Ninness.pdf",
+   "ctx": "[1] catalogue/Michael A Ninness/Document TitleUse Initial Caps[Style_ CS Primary Title] (7099)/Document TitleUse Initial Caps[Style_ CS P - Michael A Ninness.pdf — of The Open Group in the United States and other countries. All other trademarks are the property of their respective owners. Open Standards in the Field of Boundaryless Information Flow, Business Process, and Web Services ISBN No.: 1-931624-17-8 Document No.: W202 Published by The Open Group, July 2002 Any comments relating to the material contained in this document may be submitted to: The Open Group 44 Montgomery St. #960 San Francisco, CA 94104 or by Electronic Mail to: ogpubs@opengroup.org www.opengroup.org A Whi t e Paper Publ i s hed by The Open Gr oup 2 Open Standards in the Field of Boundaryless Information Flow Table of Contents Executive Summary 4 About this Document 5 The Role of Open Standards 6 Open Standards Activities 7 The right set of standards............................................................................... 7 Business Processes 8 eBusiness standards......\n[2] catalogue/Inconnu(e)/B004TW5CVC EBOK (2083)/B004TW5CVC EBOK - Inconnu(e).epub — uronnes; polichinelles des grands enfants. Le boucher Legendre assommait Lanjuinais de coups de poing à la tribune de la Convention:—Fais donc d'abord décréter que je suis un boeuf!—dit Lanjuinais. La France est toujours à la mode en Europe. L'Ecriture conte qu'il y a eu un roi qui fut pendant sept ans bête fauve dans les bois, puis reprit sa forme humaine. Il arrive parfois que c'est le tour du peuple. Il fait aussi ses sept années de bête féroce, puis redevient homme. Ces métamorphoses s'appellent révolutions. Le peuple, comme le roi, y gagne la sagesse. TOAST: A l'abolition de la loi salique! Que désormais la France soit régie par une reine, et que cette reine s'appelle la loi. Singulier parallélisme des destinées de Rome! après un sénat qui faisait des dieux, un conclave qui fait des saints. Qu'est-ce que c'est donc que cette sagesse humaine qui ressemble si fort à la folie quand on \n[3] catalogue/John Locke, Gottfried Wilhelm Leibniz/Oeuvres de Locke et Leibnitz, contenant l'Essai sur l'Entendement humain (7302)/Oeuvres de Locke et Leibnitz, contenant l' - John Locke, Gottfried Wilhelm Leibniz.pdf — uction, la reconnaissance optique de caractères ou tout autre domaine nécessitant de disposer d’importantes quantités de texte, n’hésitez pas à nous contacter. Nous encourageons pour la réalisation de ce type de travaux l’utilisa",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] catalogue/Michael A Ninness/Document TitleUse Initial Caps[Style_ CS Primary Title] (7099)/Document TitleUse Initial Caps[Style_ CS P - Michael A Ninness.pdf",
+     "ms": 674,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 674.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Building Cloud Apps with Microsoft Azure_ Best practices for DevOps, data storage, high availabi » ? Réponds par le nom de l'auteur.",
+   "gold": "guthrie",
+   "doc_id": "888a756002b570b2",
+   "relpath": "catalogue/Scott Guthrie/Building Cloud Apps with Microsoft Azure_ Best practices for DevOps, data storage, high availabi (27)/Building Cloud Apps with Microsoft Azure_ - Scott Guthrie.pdf",
+   "ctx": "[1] catalogue/Scott Guthrie/Building Cloud Apps with Microsoft Azure_ Best practices for DevOps, data storage, high availabi (27)/Building Cloud Apps with Microsoft Azure_ - Scott Guthrie.pdf — rs ...................................................................................................................................................................... 195 8 Introduction This ebook walks you through a patterns-based approach to building real-world cloud solutions. The patterns apply to the development process as well as to architecture and coding practices. The content is based on a presentation developed by Scott Guthrie and delivered by him at the Norwegian Developers Conference (NDC) in June of 2013 (part 1, part 2), and at Microsoft Tech Ed Australia in September 2013 (part 1, part 2). Many others updated and augmented the content while transitioning it from video to written form. Who should read this book Developers who are curious about developing for the cloud, are considering a move to the cloud, or are new to cloud development will find here a concise overview\n[2] collection/000 Informatique/004 CS Linux/004.62 Cloud/index.md — # 004.62 Cloud *79 documents — updated 2026-04-19* - [004.62 -, .pdf](004.62 -, .pdf) - [004.62 2014 Building Cloud Apps with Microsoft Azure Best Practices for DevOps, Data Storage.pdf](004.62 2014 Building Cloud Apps with Microsoft Azure Best Practices for DevOps, Data Storage.pdf) - [004.62 2014 Building Cloud Apps with Microsoft Azure Best Practices for DevOps, Data Storage__2.pdf](004.62 2014 Building Cloud Apps with Microsoft Azure Best Practices for DevOps, Data Storage__2.pdf) - [004.62 2018 Document sans titre 1.pdf](004.62 2018 Document sans titre 1.pdf) - [004.62 2019 Document sans titre 4.pdf](004.62 2019 Document sans titre 4.pdf) - [004.62 2020 Document sans titre 1.pdf](004.62 2020 Document sans titre 1.pdf) - [004.62 2020 Document sans titre 5.pdf](004.62 2020 Document sans titre 5.pdf) - [004.62 2021 Document sans titre 1.\n[3] collection/000 Informatique/004 CS Linux/004.62 Cloud/004.62 2014 Building Cloud Apps with Microsoft Azure Best Practices for DevOps, Data Storage__2.pdf — rs ...................................................................................................................................................................... 195 8 Introduction This ebook walks you through a patterns-based approach to building real-world cloud solutions. The patterns apply to the development ",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Scott Guthrie",
+     "ms": 334,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 334.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Beginning Software Engineering » ? Réponds par le nom de l'auteur.",
+   "gold": "stephens",
+   "doc_id": "f4e54940c64be5d0",
+   "relpath": "catalogue/Rod Stephens/Beginning Software Engineering (738)/Beginning Software Engineering - Rod Stephens.pdf",
+   "ctx": "[1] catalogue/Inconnu(e)/B004TW5CVC EBOK (2083)/B004TW5CVC EBOK - Inconnu(e).epub — uronnes; polichinelles des grands enfants. Le boucher Legendre assommait Lanjuinais de coups de poing à la tribune de la Convention:—Fais donc d'abord décréter que je suis un boeuf!—dit Lanjuinais. La France est toujours à la mode en Europe. L'Ecriture conte qu'il y a eu un roi qui fut pendant sept ans bête fauve dans les bois, puis reprit sa forme humaine. Il arrive parfois que c'est le tour du peuple. Il fait aussi ses sept années de bête féroce, puis redevient homme. Ces métamorphoses s'appellent révolutions. Le peuple, comme le roi, y gagne la sagesse. TOAST: A l'abolition de la loi salique! Que désormais la France soit régie par une reine, et que cette reine s'appelle la loi. Singulier parallélisme des destinées de Rome! après un sénat qui faisait des dieux, un conclave qui fait des saints. Qu'est-ce que c'est donc que cette sagesse humaine qui ressemble si fort à la folie quand on \n[2] catalogue/John Locke, Gottfried Wilhelm Leibniz/Oeuvres de Locke et Leibnitz, contenant l'Essai sur l'Entendement humain (7302)/Oeuvres de Locke et Leibnitz, contenant l' - John Locke, Gottfried Wilhelm Leibniz.pdf — A propos de ce livre Ceci est une copie numérique d’un ouvrage conservé depuis des générations dans les rayonnages d’une bibliothèque avant d’être numérisé avec précaution par Google dans le cadre d’un projet visant à permettre aux internautes de découvrir l’ensemble du patrimoine littéraire mondial en ligne. Ce livre étant relativement ancien, il n’est plus protégé par la loi sur les droits d’auteur et appartient à présent au domaine public. L’expression “appartenir au domaine public” signifie que le livre en question n’a jamais été soumis aux droits d’auteur ou que ses droits légaux sont arrivés à expiration. Les conditions requises pour qu’un livre tombe dans le domaine public peuvent varier d’un pays à l’autre. Les livres libres de droit sont autant de liens avec le passé. Ils sont les témoins de la richesse de notre histoire, de notre patrimoine culturel et de la connaissance humain\n[3] catalogue/Inconnu(e)/B004UJWT24 EBOK (1530)/B004UJWT24 EBOK - Inconnu(e).epub — section-0_1_c4abe0cb7e4f9dfb_23a0 12787.—Imprimerie A. Lahure, rue de Fleurus, 9, à Paris . PRÉFACE Parmi les nombreux problèmes que l'homme s'est proposé de résoudre, il n'en est peut-être pas de plus difficile que celui de la navigation aérienne. Des ailes! Des ailes! a pu dire le poète dès les premiers âg",
+   "retrieval": false,
+   "rang": null,
+   "reponses_ok": [
+    false
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Les extraits ne répondent pas à la question posée.",
+     "ms": 409,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 409.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Stability and Control of Linear Systems » ? Réponds par le nom de l'auteur.",
+   "gold": "bacciotti",
+   "doc_id": "5068e2d59a70b4ff",
+   "relpath": "catalogue/Andrea Bacciotti/Stability and Control of Linear Systems (1233)/Stability and Control of Linear Systems - Andrea Bacciotti.pdf",
+   "ctx": "[1] catalogue/Inconnu(e)/B004TW5CVC EBOK (2083)/B004TW5CVC EBOK - Inconnu(e).epub — uronnes; polichinelles des grands enfants. Le boucher Legendre assommait Lanjuinais de coups de poing à la tribune de la Convention:—Fais donc d'abord décréter que je suis un boeuf!—dit Lanjuinais. La France est toujours à la mode en Europe. L'Ecriture conte qu'il y a eu un roi qui fut pendant sept ans bête fauve dans les bois, puis reprit sa forme humaine. Il arrive parfois que c'est le tour du peuple. Il fait aussi ses sept années de bête féroce, puis redevient homme. Ces métamorphoses s'appellent révolutions. Le peuple, comme le roi, y gagne la sagesse. TOAST: A l'abolition de la loi salique! Que désormais la France soit régie par une reine, et que cette reine s'appelle la loi. Singulier parallélisme des destinées de Rome! après un sénat qui faisait des dieux, un conclave qui fait des saints. Qu'est-ce que c'est donc que cette sagesse humaine qui ressemble si fort à la folie quand on \n[2] catalogue/John Locke, Gottfried Wilhelm Leibniz/Oeuvres de Locke et Leibnitz, contenant l'Essai sur l'Entendement humain (7302)/Oeuvres de Locke et Leibnitz, contenant l' - John Locke, Gottfried Wilhelm Leibniz.pdf — A propos de ce livre Ceci est une copie numérique d’un ouvrage conservé depuis des générations dans les rayonnages d’une bibliothèque avant d’être numérisé avec précaution par Google dans le cadre d’un projet visant à permettre aux internautes de découvrir l’ensemble du patrimoine littéraire mondial en ligne. Ce livre étant relativement ancien, il n’est plus protégé par la loi sur les droits d’auteur et appartient à présent au domaine public. L’expression “appartenir au domaine public” signifie que le livre en question n’a jamais été soumis aux droits d’auteur ou que ses droits légaux sont arrivés à expiration. Les conditions requises pour qu’un livre tombe dans le domaine public peuvent varier d’un pays à l’autre. Les livres libres de droit sont autant de liens avec le passé. Ils sont les témoins de la richesse de notre histoire, de notre patrimoine culturel et de la connaissance humain\n[3] catalogue/Inconnu(e)/B004UJWT24 EBOK (1530)/B004UJWT24 EBOK - Inconnu(e).epub — section-0_1_c4abe0cb7e4f9dfb_23a0 12787.—Imprimerie A. Lahure, rue de Fleurus, 9, à Paris . PRÉFACE Parmi les nombreux problèmes que l'homme s'est proposé de résoudre, il n'en est peut-être pas de plus difficile que celui de la navigation aérienne. Des ailes! Des ailes! a pu dire le poète dès les premiers âg",
+   "retrieval": false,
+   "rang": null,
+   "reponses_ok": [
+    false
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Ce n'est pas mentionné dans les extraits fournies.",
+     "ms": 157,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 157.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « ASP.NET WebHooks Succinctly » ? Réponds par le nom de l'auteur.",
+   "gold": "arora",
+   "doc_id": "6ca50b17a2df811c",
+   "relpath": "catalogue/Gaurav Arora/ASP.NET WebHooks Succinctly (733)/ASP.NET WebHooks Succinctly - Gaurav Arora.pdf",
+   "ctx": "[1] catalogue/Gaurav Arora/ASP.NET WebHooks Succinctly (733)/ASP.NET WebHooks Succinctly - Gaurav Arora.pdf — www.dbooks.org ASP.NET WebHooks Succinctly By Gaurav Arora Foreword by Daniel Jebaraj Copyright © 2017 by Syncfusion, Inc. 2501 Aerial Center Parkway Suite 200 Morrisville, NC 27560 USA All rights reserved. Important licensing information. Please read. This book is available for free download from www.syncfusion.com on completion of a registration form. If you obtained this book from any other source, please register and download a free copy from www.syncfusion.com. This book is licensed for reading only if obtained from www.syncfusion.com. This book is licensed strictly for personal or educational use. Redistribution in any form is prohibited. The authors and copyright holders provide absolutely no warranty for any information provided. The authors a\n[2] collection/000 Informatique/004 CS Linux/004.65 Web/index.md — vice Amazon Web Services.mobi](004.65 Amazon Simple Notification Service Amazon Web Services.mobi) - [004.65 Amazon Simple Storage Service Amazon Web Services.mobi](004.65 Amazon Simple Storage Service Amazon Web Services.mobi) - [004.65 Arora 2017, ASP.NET WebHooks Succinctly.pdf](004.65 Arora 2017, ASP.NET WebHooks Succinctly.pdf) - [004.65 AWS Cloud9, Amazon Web Services.mobi](004.65 AWS Cloud9, Amazon Web Services.mobi) - [004.65 AWS CloudFormation, Amazon Web Services.mobi](004.65 AWS CloudFormation, Amazon Web Services.mobi) - [004.65 AWS Identity and Access Management Amazon Web Services.mobi](004.65 AWS Identity and Access Management Amazon Web Services.mobi) - [004.65 AWS IoT, Amazon Web Services.mobi](004.65 AWS IoT, Amazon Web Services.mobi) - [004.65 AWS Step Functions, Amazon Web Services.mobi](004.65 AWS Step Functions, Amazon Web Services.mobi) - [004.65 Berlindroid, MVVM \n[3] Divers/Biblio/My Kindle Content/C# pour les nuls.pdf — des fichiers, et décompressezJe dans un répertoire de votre choix. lcônes utilisées dans ce liure Tout au long de ce livre, j'utilise les icônes suivantes pour mettre en évidence des informations importantes. e9N'@^ S%Ç| \\ Cette icône indique des aspects techniques que vous pouvez ignorer en \\7 / première lecture. \\ô/ = td Introduction U L'icône Truc signale une information qui peut vous épargner pas mal de temps et d'efforts. .Ë Souvenez-vous de cela. C'est important. éf\\ =(D *-f*li3 F l----Fr:fn Ël | | \\-.Y Souvenez-vous aussi de ce qui est indiqué par cette icône. C'est le genre de chose qui",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Gaurav Arora",
+     "ms": 329,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 329.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Android Tablets For Dummies » ? Réponds par le nom de l'auteur.",
+   "gold": "gookin",
+   "doc_id": "9a064acb673faf3b",
+   "relpath": "catalogue/Dan Gookin/Android Tablets For Dummies (724)/Android Tablets For Dummies - Dan Gookin.pdf",
+   "ctx": "[1] catalogue/Dan Gookin/Android Tablets For Dummies (724)/Android Tablets For Dummies - Dan Gookin.pdf — Android Tablets ™ Android Tablets ™ By Dan Gookin Android Tablets™ For Dummies® Published by John Wiley & Sons, Inc. 111 River Street Hoboken, NJ 07030-5774 www.wiley.com Copyright © 2013 by John Wiley & Sons, Inc., Hoboken, New Jersey Published simultaneously in Canada No part of this publication may be reproduced, stored in a retrieval system or transmitted in any form or by any means, electronic, mechanical, photocopying, recording, scanning or otherwise, except as permitted under Sections 107 or 108 of the 1976 United States Copyright Act, without either the prior written permission of the Publisher, or authorization through payment of the appropriate per-copy fee to the Copyright Clearance Center, 222 Rosewood Drive, Danvers, MA\n[2] Divers/Biblio/Android Tablets For Dummies April 2013 [ Opsylum ].pdf — Download from Wow! eBook <www.wowebook.com> Android Tablets ™ Android Tablets ™ By Dan Gookin Android Tablets™ For Dummies® Published by John Wiley & Sons, Inc. 111 River Street Hoboken, NJ 07030-5774 www.wiley.com Copyright © 2013 by John Wiley & Sons, Inc., Hoboken, New Jersey Published simultaneously in Canada No part of this publication may be reproduced, stored in a retrieval system or transmitted in any form or by any means, electronic, mechanical, photocopying, recording, scanning or otherwise, except as permitted under Sections 107 or 108 of the 1976 United States Copyright Act, without either the prior written permission of the Publisher, or authorization through payment of the appropriate per-copy fee to the Copyright Clearance Center, 222 Rosewood Drive, Danvers, MA\n[3] catalogue/Inconnu(e)/B005GMR9S8 EBOK (2130)/B005GMR9S8 EBOK - Inconnu(e).epub — 9x0jHWDaSw22lNLTytPlIQ10 Android Development Bibliography Safari Content Team Published by Safari Books Online 9x0jHWDaSw22lNLTytPlIQ2451 Android Development Bibliography Table of Contents 1. Introduction 2. Beginning Android Development Learning Android Android How to Program Instant Android Systems Development How-to Learn Android App Development Introduction to Android Application Development: Android Essentials, Fourth Edition Sams Teach Yourself Android Application Development in 24 Hours, Third Edition Android Application Development For Dummies, 2nd Edition Beginning Android 4 Beginning Android™ 4 Application Development Android for Programmers: An App-Driven Approach\n[4] Divers/Biblio/M",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1], [2] indiquent que l'auteur de « Android Tablets For Dummies » est Dan Gookin.",
+     "ms": 490,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 490.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Agile Processes in Software Engineering and Extreme Programming » ? Réponds par le nom de l'auteur.",
+   "gold": "hoda",
+   "doc_id": "4009f3f7267b9c2f",
+   "relpath": "catalogue/Rashina Hoda/Agile Processes in Software Engineering and Extreme Programming - Workshops (1431)/Agile Processes in Software Engineering an - Rashina Hoda.pdf",
+   "ctx": "[1] catalogue/Inconnu(e)/B004TW5CVC EBOK (2083)/B004TW5CVC EBOK - Inconnu(e).epub — uronnes; polichinelles des grands enfants. Le boucher Legendre assommait Lanjuinais de coups de poing à la tribune de la Convention:—Fais donc d'abord décréter que je suis un boeuf!—dit Lanjuinais. La France est toujours à la mode en Europe. L'Ecriture conte qu'il y a eu un roi qui fut pendant sept ans bête fauve dans les bois, puis reprit sa forme humaine. Il arrive parfois que c'est le tour du peuple. Il fait aussi ses sept années de bête féroce, puis redevient homme. Ces métamorphoses s'appellent révolutions. Le peuple, comme le roi, y gagne la sagesse. TOAST: A l'abolition de la loi salique! Que désormais la France soit régie par une reine, et que cette reine s'appelle la loi. Singulier parallélisme des destinées de Rome! après un sénat qui faisait des dieux, un conclave qui fait des saints. Qu'est-ce que c'est donc que cette sagesse humaine qui ressemble si fort à la folie quand on \n[2] catalogue/Rashina Hoda/Agile Processes in Software Engineering and Extreme Programming - Workshops (1431)/Agile Processes in Software Engineering an - Rashina Hoda.pdf — LNBIP 364 Rashina Hoda (Ed.) Agile Processes in Software Engineering and Extreme Programming – Workshops XP 2019 Workshops Montréal, QC, Canada, May 21–25, 2019 Proceedings www.dbooks.org Lecture Notes in Business Information Processing Series Editors Wil van der Aalst RWTH Aachen University, Aachen, Germany John Mylopoulos University of Trento, Trento, Italy Michael Rosemann Queensland University of Technology, Brisbane, QLD, Australia Michael J. Shaw University of Illinois, Urbana-Champaign, IL, USA Clemens Szyperski Microsoft Research, Redmond, WA, USA 364 More information about this series at http://www.springer.com/series/7911 www.dbooks.org Rashina Hoda (Ed.) Agile Processes in Software Engineering and Extreme Programming – Workshops XP 2019 Workshops M\n[3] catalogue/Helen Sharp, Tracy Hall/Agile Processes, in Software Engineering, and Extreme Programming (6244)/Agile Processes, in Software Engineering, - Helen Sharp, Tracy Hall.pdf — LNBIP 251 Helen Sharp Tracy Hall (Eds.) Agile Processes in Software Engineering and Extreme Programming 17th International Conference, XP 2016 Edinburgh, UK, May 24–27, 2016 Proceedings www.dbooks.org Lecture Notes in Business Information Processing Series Editors Wil van der Aalst Eindhoven Technical University, Eindhoven, The Netherlands John Mylopoulos University of Trento, Povo, ",
+   "retrieval": true,
+   "rang": 2,
+   "reponses_ok": [
+    false
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "",
+     "ms": 4,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 4.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Addison Wesley - Facts and Fallacies of Software Engineering » ? Réponds par le nom de l'auteur.",
+   "gold": "glass",
+   "doc_id": "de06433db0f4087e",
+   "relpath": "catalogue/Robert L. Glass/Addison Wesley - Facts and Fallacies of Software Engineering (685)/Addison Wesley - Facts and Fallacies of So - Robert L. Glass.pdf",
+   "ctx": "[1] catalogue/Robert L. Glass/Addison Wesley - Facts and Fallacies of Software Engineering (685)/Addison Wesley - Facts and Fallacies of So - Robert L. Glass.pdf — Facts and Fallacies of Software Engineering By Robert L. Glass Publisher: Addison Wesley Pub Date: October 25, 2002 ISBN: 0-321-11742-5 Pages: 224 The practice of building software is a \"new kid on the block\" technology. Though it may not seem this way for those who have been in the field for most of their careers, in the overall scheme of professions, software builders are relative \"newbies.\" In the short history of the software field, a lot of facts have been identified, and a lot of fallacies promulgated. Those facts and fallacies are what this book is about. There's a problem with those facts—and, as you might imagine, those fallacies. Many of these fundamentally important facts are learned by a software engineer, but over the short lifespan of the software field, all too many of them have been forgotten. Wh\n[2] collection/000 Informatique/005 Logiciels/005.3 Architecture/index.md — m.pdf](005.3 2001 whole book.fm.pdf) - [005.3 2001, Simposio internacional IUFRO. Desarrollando el eucalipto del futuro. Actas IUFRO.pdf](005.3 2001, Simposio internacional IUFRO. Desarrollando el eucalipto del futuro. Actas IUFRO.pdf) - [005.3 2003 Addison Wesley Facts and Fallacies of Software Engineering.pdf](005.3 2003 Addison Wesley Facts and Fallacies of Software Engineering.pdf) - [005.3 2004 Computer Science at Kent.pdf](005.3 2004 Computer Science at Kent.pdf) - [005.3 2005 Mobile Computing Principles Designing and Developing Mobile Applications With UML.pdf](005.3 2005 Mobile Computing Principles Designing and Developing Mobile Applications With UML.pdf) - [005.3 2006 Microsoft Word DSDM and UML.doc.pdf](005.3 2006 Microsoft Word DSDM and UML.doc.pdf) - [005.3 2006 United Modeling Language 2.0 Proposal.pdf](005.3 2006 United Modeling Language 2.0 Proposal.pdf) - [005.3 2007 Pro\n[3] collection/300 Sciences Sociales/370 Education/371.3 Formation/371.3 guibert, cours UML.pdf — hodeOO_image_fr.html) ou documentées dans N. Kettani, D. Mignet, P. Paré et C. Rosenthal-Sabroux, De MERISE à UML, Eyrolles, 1998. Catalysis, D. D'Souza. • D. D'Souza et A. Wills, Objects, Components, and Frameworks with UML: The Catalysis Approach, AddisonWesley, 1998, http://iconcomp.com/catalysis/catalysis-book/index.html. • http://www.iconcomp.com/catalysis/ HOOD (Hierarchical Object Oriented Design), B. Delatte, M. Heitz et J.F.",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Robert L. Glass",
+     "ms": 530,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 530.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Advances in Discrete Differential Geometry » ? Réponds par le nom de l'auteur.",
+   "gold": "bobenko",
+   "doc_id": "d45eda49c900c9f5",
+   "relpath": "catalogue/Alexander I. Bobenko/Advances in Discrete Differential Geometry (1498)/Advances in Discrete Differential Geometry - Alexander I. Bobenko.pdf",
+   "ctx": "[1] catalogue/Alexander I. Bobenko/Advances in Discrete Differential Geometry (1498)/Advances in Discrete Differential Geometry - Alexander I. Bobenko.pdf — Alexander I. Bobenko Editor Advances in Discrete Differential Geometry www.dbooks.org Advances in Discrete Differential Geometry Alexander I. Bobenko Editor Advances in Discrete Differential Geometry www.dbooks.org Editor Alexander I. Bobenko Institut für Mathematik Technische Universität Berlin Berlin Germany ISBN 978-3-662-50446-8 DOI 10.1007/978-3-662-50447-5 ISBN 978-3-662-50447-5 (eBook) Library of Congress Control Number: 2016939574 © The Editor(s) (if applicable) and The Author(s) 2016. This book is published open access. Open Access This book is distributed under the terms of the Creative Commons AttributionNoncommercial 2.5 License (http://creativecommons.org/licenses/by-nc/2.5/) which permits any noncommercial use, distribution, and reproduction\n[2] collection/500 Sciences/510 Mathematiques/index.md — [510 Apiecionek 2017, Theory and Applications of Ordered Fuzzy Numbers A Tribute to Professor Witold Kosiński.pdf](510 Apiecionek 2017, Theory and Applications of Ordered Fuzzy Numbers A Tribute to Professor Witold Kosiński.pdf) - [510 Bobenko 2016, Advances in Discrete Differential Geometry.pdf](510 Bobenko 2016, Advances in Discrete Differential Geometry.pdf) - [510 Bookboon.com 2013, Partial differential equations and operators.pdf](510 Bookboon.com 2013, Partial differential equations and operators.pdf) - [510 Castel 2024, La mathématisation du temps.pdf](510 Castel 2024, La mathématisation du temps.pdf) - [510 Chabot 2022, tout est vrai.pdf](510 Chabot 2022, tout est vrai.pdf) - [510 CK 12 Math Analysis CK 12 Foundation.azw3](510 CK 12 Math Analysis CK 12 Foundation.azw3) - [510 CK 12 Probability and Statistics Basic ( CK 12 Foundation.mobi](510 CK 12 Probability and Statistics Basi\n[3] catalogue/Inconnu(e)/B004TW5CVC EBOK (2083)/B004TW5CVC EBOK - Inconnu(e).epub — uronnes; polichinelles des grands enfants. Le boucher Legendre assommait Lanjuinais de coups de poing à la tribune de la Convention:—Fais donc d'abord décréter que je suis un boeuf!—dit Lanjuinais. La France est toujours à la mode en Europe. L'Ecriture conte qu'il y a eu un roi qui fut pendant sept ans bête fauve dans les bois, puis reprit sa forme humaine. Il arrive parfois que c'est le tour du peuple. Il fait aussi ses sept années de bête féroce, puis redevient homme. Ces métamorphoses s'appellent révolutions. Le peuple, comme ",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Alexander I. Bobenko",
+     "ms": 471,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 471.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Architectural Blueprints--The _4_1_ View Model of Software Architecture » ? Réponds par le nom de l'auteur.",
+   "gold": "corporation",
+   "doc_id": "2cb5041ccd5f7b04",
+   "relpath": "catalogue/Rational Software Corporation/Architectural Blueprints--The _4_1_ View Model of Software Architecture (664)/Architectural Blueprints--The _4_1_ View M - Rational Software Corporation.pdf",
+   "ctx": "[1] catalogue/Rational Software Corporation/Architectural Blueprints--The _4_1_ View Model of Software Architecture (664)/Architectural Blueprints--The _4_1_ View M - Rational Software Corporation.pdf — Paper published in IEEE Software 12 (6) November 1995, pp. 42-50 Architectural Blueprints—The “4+1” View Model of Software Architecture Philippe Kruchten Rational Software Corp. Abstract This article presents a model for describing the architecture of software-intensive systems, based on the use of multiple, concurrent views. This use of multiple views allows to address separately the concerns of the various ‘stakeholders’ of the architecture: end-user, developers, systems engineers, project managers, etc., and to handle separately the functional and non functional requirements. Each of the five views is described, together with a notation to capture it. The views are designed using an architecture-centered, scenariodriven, iterative development process. Keywords: software architecture, view, object-ori\n[2] catalogue/Inconnu(e)/004.0 Inconnu(e) 2009, 4_1View (5786)/004.0 Inconnu(e) 2009, 4_1View - Inconnu(e).pdf — @The 4+1 View Model organizes a description of a software architecture using five concurrent views, each of which addresses a specific set of concerns. Architects capture their design decisions in four views and use the fifth view to illustrate and validate them. The 4+1 View Model of Architecture PHILIPPE B. KRUCHTEN, Rational Software fe all have seen many books and articles in which a single di\n[3] catalogue/Inconnu(e)/B004TW5CVC EBOK (2083)/B004TW5CVC EBOK - Inconnu(e).epub — uronnes; polichinelles des grands enfants. Le boucher Legendre assommait Lanjuinais de coups de poing à la tribune de la Convention:—Fais donc d'abord décréter que je suis un boeuf!—dit Lanjuinais. La France est toujours à la mode en Europe. L'Ecriture conte qu'il y a eu un roi qui fut pendant sept ans bête fauve dans les bois, puis reprit sa forme humaine. Il arrive parfois que c'est le tour du peuple. Il fait aussi ses sept années de bête féroce, puis redevient homme. Ces métamorphoses s'appellent révolutions. Le peuple, comme le roi, y gagne la sagesse. TOAST: A l'abolition de la loi salique! Que désormais la France soit régie par une reine, et que cette reine s'appelle la loi. Singulier parallélisme des destinées de Rome! après un sénat qui faisait des dieux, un conclave qui fait des saints. Qu'est-ce que c'est donc que cette sagesse humaine qui ressemble si fort à la",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    false
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] Philippe Kruchten",
+     "ms": 458,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 458.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Microsoft Azure Essentials » ? Réponds par le nom de l'auteur.",
+   "gold": "collier",
+   "doc_id": "203272ee8afee63d",
+   "relpath": "catalogue/Michael Collier/Microsoft Azure Essentials - Fundamentals of Azure (29)/Microsoft Azure Essentials - Fundamentals - Michael Collier.pdf",
+   "ctx": "[1] Divers/Biblio/My Kindle Content/Ecriture_et_performativite_du_code_sourc.pdf — t depuis longtemps l'objet de préoccupations en sciences sociales. Longtemps appréhendé sous la perspective d'un déterminisme technique dur où « la technique », dans son essence, impacterait le social, le rôle des technologies a été nuancé à la fois par la perspective d'un constructivisme social ou encore par la proposition que les artefacts, dans leur design même, ont une capacité prescriptive ou « font de la politique », pour reprendre l'expression de Langdon Winner (2002). Dans ce dernier type d'analyse, la catégorie du code, et en particulier du « code informatique », a été mobilisée à plusieurs reprises. Le juriste américain Lawrence Lessig, dans son ouvrage Code 2.0, propose par exemple de considérer le code informatique à la manière d'un code juridique qui prescrirait ou limiterait certains comportements humains (Lessig, 2006). Ainsi, ceux et celles qui écrivent le code informatiq\n[2] Divers/Biblio/My Kindle Content/C# pour les nuls.pdf — lutions basées sur le système d'exploitation Windows, et \"les autres\". Au début, ce sont \"les autres\" qui prirent I'avantage. Leurs outils, basés sur le langage Java, permettaient d'écrire des programmes distribués sur le Web. C'est en juin 2000 que Microsoft a présenté sa réponse, sous la forme d'une famille de langages et d'outils appelée .NET (prononcer \"point net\", ou \"dot net\" pour faire américain), avec son emblématique langage de programmation C# (prononcer \"C sharp\", autrement dit \"do dièse\"). Bientôt peut-être, on pourra programmer en si bémol majeur ! Les buveurs de Java en revendiquent la supériorité, mais les NETitiens ont aussi leurs arguments. Sans prendre part à leur polémique, on peut dire qu'une bonne partie de la différence peut se résumer en une phrase : Java vous dit qu'il vous suffit de tout réécrire en Java, et vous pourrez exécuter KIU G# pour tes Nuts le résultat \n[3] catalogue/Inconnu(e)/B004TW5CVC EBOK (2083)/B004TW5CVC EBOK - Inconnu(e).epub — uronnes; polichinelles des grands enfants. Le boucher Legendre assommait Lanjuinais de coups de poing à la tribune de la Convention:—Fais donc d'abord décréter que je suis un boeuf!—dit Lanjuinais. La France est toujours à la mode en Europe. L'Ecriture conte qu'il y a eu un roi qui fut pendant sept ans bête fauve dans les bois, puis reprit sa forme humaine. Il arrive parfois que c'est le tour du peuple. Il fait aussi ses sept années de bête féroce, puis redevient homm",
+   "retrieval": true,
+   "rang": 4,
+   "reponses_ok": [
+    false
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Jeff Barnes",
+     "ms": 385,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 385.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Foundations of Quantum Theory » ? Réponds par le nom de l'auteur.",
+   "gold": "landsman",
+   "doc_id": "69387c25dff484a5",
+   "relpath": "catalogue/Klaas Landsman/Foundations of Quantum Theory (1453)/Foundations of Quantum Theory - Klaas Landsman.pdf",
+   "ctx": "[1] Divers/Biblio/My Kindle Content/Ecriture_et_performativite_du_code_sourc.pdf — ns deux articles. Dans un court article en art médiatique, Inke Arns propose d'utiliser la notion de performativité pour appréhender les conséquences politiques, esthétiques et sociales du code informatique : « This notion — borrowed from speech act theory — not only involves the ability to generate in a technical context, but also encompasses the implications and repercussions of code in terms of aesthetics, politics and society. » (Arns, 2005, p. 1). Sur le plan politique, l'auteure réfère à Lessig en écrivant que le code informatique devient la loi, en ce sens que sa « performativité codée » (« coded performativity ») a la capacité de mobiliser ou d'immobiliser les utilisateurs. La spécificité du code informatique, par rapport aux autres actes de langage décrits par Austin, est que les mots correspondent directement au faire : « it directly affects, and literally sets in motion, or ev\n[2] catalogue/Inconnu(e)/B004TW5CVC EBOK (2083)/B004TW5CVC EBOK - Inconnu(e).epub — uronnes; polichinelles des grands enfants. Le boucher Legendre assommait Lanjuinais de coups de poing à la tribune de la Convention:—Fais donc d'abord décréter que je suis un boeuf!—dit Lanjuinais. La France est toujours à la mode en Europe. L'Ecriture conte qu'il y a eu un roi qui fut pendant sept ans bête fauve dans les bois, puis reprit sa forme humaine. Il arrive parfois que c'est le tour du peuple. Il fait aussi ses sept années de bête féroce, puis redevient homme. Ces métamorphoses s'appellent révolutions. Le peuple, comme le roi, y gagne la sagesse. TOAST: A l'abolition de la loi salique! Que désormais la France soit régie par une reine, et que cette reine s'appelle la loi. Singulier parallélisme des destinées de Rome! après un sénat qui faisait des dieux, un conclave qui fait des saints. Qu'est-ce que c'est donc que cette sagesse humaine qui ressemble si fort à la folie quand on \n[3] catalogue/John Locke, Gottfried Wilhelm Leibniz/Oeuvres de Locke et Leibnitz, contenant l'Essai sur l'Entendement humain (7302)/Oeuvres de Locke et Leibnitz, contenant l' - John Locke, Gottfried Wilhelm Leibniz.pdf — A propos de ce livre Ceci est une copie numérique d’un ouvrage conservé depuis des générations dans les rayonnages d’une bibliothèque avant d’être numérisé avec précaution par Google dans le cadre d’un projet visant à permettre aux internautes de découvrir l’ensemble du patrimoine littéraire mondial en ligne.",
+   "retrieval": false,
+   "rang": null,
+   "reponses_ok": [
+    false
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Les extraits ne répondent pas à la question posée.",
+     "ms": 590,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 590.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Finite Difference Computing with Exponential Decay Models » ? Réponds par le nom de l'auteur.",
+   "gold": "langtangen",
+   "doc_id": "bdfa5078548cbf77",
+   "relpath": "catalogue/Hans Petter Langtangen/Finite Difference Computing with Exponential Decay Models (1415)/Finite Difference Computing with Exponenti - Hans Petter Langtangen.pdf",
+   "ctx": "[1] catalogue/Hans Petter Langtangen/Finite Difference Computing with Exponential Decay Models (1415)/Finite Difference Computing with Exponenti - Hans Petter Langtangen.pdf — 110 Hans Petter Langtangen Finite Diﬀerence Computing with Exponential Decay Models Editorial Board T. J.Barth M.Griebel D.E.Keyes R.M.Nieminen D.Roose T.Schlick www.dbooks.org Lecture Notes in Computational Science and Engineering Editors: Timothy J. Barth Michael Griebel David E. Keyes Risto M. Nieminen Dirk Roose Tamar Schlick 110 More information about this series at http://www.springer.com/series/3527 www.dbooks.org Hans Petter Langtangen Finite Difference Computing with Exponential Decay Models Hans Petter Langtangen Simula Research Laboratory Lysaker, Norway On leave from: Department of Informatics University of Oslo Oslo, Norway ISSN 1439-7358 ISSN 2197-7100 (electronic) Lecture Notes in Computational Science and Engineering ISBN 978-3-319-29438-\n[2] collection/500 Sciences/510 Mathematiques/index.md — r Graphics.pdf](510 Janke 2014, Mathematical Structures for Computer Graphics.pdf) - [510 jgerard 2009, Microsoft Word - Black Book of Lie Detection.doc.pdf](510 jgerard 2009, Microsoft Word - Black Book of Lie Detection.doc.pdf) - [510 Kemeny 2009, Finite Markov Chains.pdf](510 Kemeny 2009, Finite Markov Chains.pdf) - [510 Kuttler 2014, A First Course in Linear Algebra.pdf](510 Kuttler 2014, A First Course in Linear Algebra.pdf) - [510 Landsman 2017, Foundations of Quantum Theory.pdf](510 Landsman 2017, Foundations of Quantum Theory.pdf) - [510 Lang 1970, Algebraic number theory..pdf](510 Lang 1970, Algebraic number theory..pdf) - [510 Langtangen 2016, Finite Difference Computing with Exponential Decay Models.pdf](510 Langtangen 2016, Finite Difference Computing with Exponential Decay Models.pdf) - [510 Langtangen 2016, Scaling of Differential Equations.pdf](510 Langtangen 2016, Scaling\n[3] catalogue/Hans Petter Langtangen, Svein Linge/Finite Difference Computing with PDEs (6803)/Finite Difference Computing with PDEs - Hans Petter Langtangen, Svein Linge.pdf — u 0 u1 u u5 2 u3 u4 16 Hans Petter Langtangen · Svein Linge Finite Diﬀerence Computing with PDEs A Modern Software Approach Editorial Board T. J.Barth M.Griebel D.E.Keyes R.M.Nieminen D.Roose T.Schlick www.dbooks.org Texts in Computational Science and Engineering Editors Timothy J. Barth Michael Griebel David E. Keyes Risto M. Nieminen Dirk Roose Tamar Schlick 16 More information about this series at http://www.springer.",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Hans Petter Langtangen",
+     "ms": 469,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 469.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Designing Distributed Systems » ? Réponds par le nom de l'auteur.",
+   "gold": "burns",
+   "doc_id": "d846439c06c6bb43",
+   "relpath": "catalogue/Brendan Burns/Designing Distributed Systems (805)/Designing Distributed Systems - Brendan Burns.pdf",
+   "ctx": "[1] catalogue/Inconnu(e)/B004TW5CVC EBOK (2083)/B004TW5CVC EBOK - Inconnu(e).epub — uronnes; polichinelles des grands enfants. Le boucher Legendre assommait Lanjuinais de coups de poing à la tribune de la Convention:—Fais donc d'abord décréter que je suis un boeuf!—dit Lanjuinais. La France est toujours à la mode en Europe. L'Ecriture conte qu'il y a eu un roi qui fut pendant sept ans bête fauve dans les bois, puis reprit sa forme humaine. Il arrive parfois que c'est le tour du peuple. Il fait aussi ses sept années de bête féroce, puis redevient homme. Ces métamorphoses s'appellent révolutions. Le peuple, comme le roi, y gagne la sagesse. TOAST: A l'abolition de la loi salique! Que désormais la France soit régie par une reine, et que cette reine s'appelle la loi. Singulier parallélisme des destinées de Rome! après un sénat qui faisait des dieux, un conclave qui fait des saints. Qu'est-ce que c'est donc que cette sagesse humaine qui ressemble si fort à la folie quand on \n[2] catalogue/John Locke, Gottfried Wilhelm Leibniz/Oeuvres de Locke et Leibnitz, contenant l'Essai sur l'Entendement humain (7302)/Oeuvres de Locke et Leibnitz, contenant l' - John Locke, Gottfried Wilhelm Leibniz.pdf — A propos de ce livre Ceci est une copie numérique d’un ouvrage conservé depuis des générations dans les rayonnages d’une bibliothèque avant d’être numérisé avec précaution par Google dans le cadre d’un projet visant à permettre aux internautes de découvrir l’ensemble du patrimoine littéraire mondial en ligne. Ce livre étant relativement ancien, il n’est plus protégé par la loi sur les droits d’auteur et appartient à présent au domaine public. L’expression “appartenir au domaine public” signifie que le livre en question n’a jamais été soumis aux droits d’auteur ou que ses droits légaux sont arrivés à expiration. Les conditions requises pour qu’un livre tombe dans le domaine public peuvent varier d’un pays à l’autre. Les livres libres de droit sont autant de liens avec le passé. Ils sont les témoins de la richesse de notre histoire, de notre patrimoine culturel et de la connaissance humain\n[3] catalogue/Inconnu(e)/B004UJWT24 EBOK (1530)/B004UJWT24 EBOK - Inconnu(e).epub — section-0_1_c4abe0cb7e4f9dfb_23a0 12787.—Imprimerie A. Lahure, rue de Fleurus, 9, à Paris . PRÉFACE Parmi les nombreux problèmes que l'homme s'est proposé de résoudre, il n'en est peut-être pas de plus difficile que celui de la navigation aérienne. Des ailes! Des ailes! a pu dire le poète dès les premiers âg",
+   "retrieval": false,
+   "rang": null,
+   "reponses_ok": [
+    false
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Ce n'est pas mentionné dans les extraits fournies.",
+     "ms": 586,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 586.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Computer Vision Metrics_ Survey, Taxonomy, and Analysis » ? Réponds par le nom de l'auteur.",
+   "gold": "krig",
+   "doc_id": "cecf295d3b4a4c79",
+   "relpath": "catalogue/Scott Krig/Computer Vision Metrics_ Survey, Taxonomy, and Analysis (768)/Computer Vision Metrics_ Survey, Taxonomy, - Scott Krig.pdf",
+   "ctx": "[1] catalogue/Scott Krig/Computer Vision Metrics_ Survey, Taxonomy, and Analysis (768)/Computer Vision Metrics_ Survey, Taxonomy, - Scott Krig.pdf — n Pipelines and Optimizations\b��������������������������� 313 ■■Appendix A: Synthetic Feature Analysis\b������������������������������������� 365 ■■Appendix B: Survey of Ground Truth Datasets\b���������������������������� 401 ■■Appendix C: Imaging and Computer Vision Resources\b��������������� 411 ■■Appendix D: Extended SDM Metrics\b������������������������������������������� 419 ■■Bibliography\b������������������������������������������������������������������������������� 437 Index\b���������������������������������������������������������������������������������������������� 465 v www.itbook.store/books/9781430259299 Introduction Dirt. This is a jar of dirt. Yes. . . . Is the jar of dirt going to help? If you don’t want it, give it back. —Pirates Of The Carribean, Jack Sparrow and Tia Dalma This work focuses on a slice through the field - Computer Vision Metrics – from the view of feature d\n[2] collection/300 Sciences Sociales/370 Education/371.3 Formation/371.3 Krig 2016, Computer Vision Metrics Textbook Edition.pdf — n Pipelines and Optimizations\b��������������������������� 313 ■■Appendix A: Synthetic Feature Analysis\b������������������������������������� 365 ■■Appendix B: Survey of Ground Truth Datasets\b���������������������������� 401 ■■Appendix C: Imaging and Computer Vision Resources\b��������������� 411 ■■Appendix D: Extended SDM Metrics\b������������������������������������������� 419 ■■Bibliography\b������������������������������������������������������������������������������� 437 Index\b���������������������������������������������������������������������������������������������� 465 v www.dbooks.org Introduction Dirt. This is a jar of dirt. Yes. . . . Is the jar of dirt going to help? If you don’t want it, give it back. —Pirates Of The Carribean, Jack Sparrow and Tia Dalma This work focuses on a slice through the field - Computer Vision Metrics – from the view of feature description metrics, or\n[3] collection/000 Informatique/006 IA Vision/006.37 Vision Image/index.md — and.pdf](006.37 Akramullah 2014, Digital video concepts, methods, and metrics quality, compression, performance, and.pdf) - [006.37 Brahmbhatt 2013, Practical OpenCV.pdf](006.37 Brahmbhatt 2013, Practical OpenCV.pdf) - [006.37 Erik 2012, Programming Computer Vision With Python.pdf](006.37 Erik 2012, Programming Computer Vision With Python.",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Scott Krig",
+     "ms": 500,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 500.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Managing Agile Open-Source Software Projects with Visual Studio Online » ? Réponds par le nom de l'auteur.",
+   "gold": "blackman",
+   "doc_id": "b61a5e522c0759f8",
+   "relpath": "catalogue/Brian Blackman/Managing Agile Open-Source Software Projects with Visual Studio Online (989)/Managing Agile Open-Source Software Projec - Brian Blackman.pdf",
+   "ctx": "[1] catalogue/Brian Blackman/Managing Agile Open-Source Software Projects with Visual Studio Online (989)/Managing Agile Open-Source Software Projec - Brian Blackman.pdf — ly what you learn to a pragmatic, agile coding project Get code samples at: http://github.com/garymclean/AdaptiveCode Hall microsoft.com/mspress ISBN: 978-0-7356-8320-4 U.S.A. $49.99 Canada $56.99 [Recommended] Programming/Agile/C# 9781509300648_ManagingAgileOpenSource_cover.indd 1 Celebrating over 30 years! Managing Agile Open-Source Software Projects with Microsoft Visual Studio Online Professional Agile coding with design patterns and SOLID principles Adaptive Code via C# Adaptive Code via C# Brian Blackman, Gordon Beeming, Michael Fourie, and Willy-Peter Schaub 4/2/2015 9:40:03 AM Visit us today at microsoftpressstore.com • \u0007Hundreds of titles available – Books, eBooks, and online resources from industry experts • Free U.S. shipping • \u0007eBooks in multiple formats – Read on your computer, tablet, mobile device, or e-reader • \u0007Print & eBook Best Value Packs • \u0007eBook Deal of the Week – S\n[2] collection/600 Technologies/658 Gestion/658.4 Management Agile/658.4 f3448511936 Managing Agile Open Source Software Projects with Visual Studio Online.pdf — ly what you learn to a pragmatic, agile coding project Get code samples at: http://github.com/garymclean/AdaptiveCode Hall microsoft.com/mspress ISBN: 978-0-7356-8320-4 U.S.A. $49.99 Canada $56.99 [Recommended] Programming/Agile/C# 9781509300648_ManagingAgileOpenSource_cover.indd 1 Celebrating over 30 years! Managing Agile Open-Source Software Projects with Microsoft Visual Studio Online Professional Agile coding with design patterns and SOLID principles Adaptive Code via C# Adaptive Code via C# Brian Blackman, Gordon Beeming, Michael Fourie, and Willy-Peter Schaub 4/2/2015 9:40:03 AM PUBLISHED BY Microsoft Press A Division of Microsoft Corporation One Microsoft Way Redmond, Washington 98052-6399 Copyright © 2015 Microsoft Corporation All rights reserved. No part of the contents of this book may be reproduced or transmitted in any form or by any means without the written permission of th\n[3] Divers/Biblio/My Kindle Content/C# pour les nuls.pdf — Créer fus premigrs prngrammes C#..................... Chapitre I : Créer votre premier programme C# pour Windows................ 3 Chapitre 2 : Créer votre première application console en C# Créer un modèle d'application console Créer le programme source Tester le résultat .............. Créer votre prem",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Brian Blackman",
+     "ms": 488,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 488.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Linear Algebra with Applications » ? Réponds par le nom de l'auteur.",
+   "gold": "nicholson",
+   "doc_id": "999d4773940e86f4",
+   "relpath": "catalogue/Keith Nicholson/Linear Algebra with Applications (970)/Linear Algebra with Applications - Keith Nicholson.pdf",
+   "ctx": "[1] catalogue/Inconnu(e)/B004TW5CVC EBOK (2083)/B004TW5CVC EBOK - Inconnu(e).epub — uronnes; polichinelles des grands enfants. Le boucher Legendre assommait Lanjuinais de coups de poing à la tribune de la Convention:—Fais donc d'abord décréter que je suis un boeuf!—dit Lanjuinais. La France est toujours à la mode en Europe. L'Ecriture conte qu'il y a eu un roi qui fut pendant sept ans bête fauve dans les bois, puis reprit sa forme humaine. Il arrive parfois que c'est le tour du peuple. Il fait aussi ses sept années de bête féroce, puis redevient homme. Ces métamorphoses s'appellent révolutions. Le peuple, comme le roi, y gagne la sagesse. TOAST: A l'abolition de la loi salique! Que désormais la France soit régie par une reine, et que cette reine s'appelle la loi. Singulier parallélisme des destinées de Rome! après un sénat qui faisait des dieux, un conclave qui fait des saints. Qu'est-ce que c'est donc que cette sagesse humaine qui ressemble si fort à la folie quand on \n[2] catalogue/John Locke, Gottfried Wilhelm Leibniz/Oeuvres de Locke et Leibnitz, contenant l'Essai sur l'Entendement humain (7302)/Oeuvres de Locke et Leibnitz, contenant l' - John Locke, Gottfried Wilhelm Leibniz.pdf — A propos de ce livre Ceci est une copie numérique d’un ouvrage conservé depuis des générations dans les rayonnages d’une bibliothèque avant d’être numérisé avec précaution par Google dans le cadre d’un projet visant à permettre aux internautes de découvrir l’ensemble du patrimoine littéraire mondial en ligne. Ce livre étant relativement ancien, il n’est plus protégé par la loi sur les droits d’auteur et appartient à présent au domaine public. L’expression “appartenir au domaine public” signifie que le livre en question n’a jamais été soumis aux droits d’auteur ou que ses droits légaux sont arrivés à expiration. Les conditions requises pour qu’un livre tombe dans le domaine public peuvent varier d’un pays à l’autre. Les livres libres de droit sont autant de liens avec le passé. Ils sont les témoins de la richesse de notre histoire, de notre patrimoine culturel et de la connaissance humain\n[3] catalogue/Inconnu(e)/B004UJWT24 EBOK (1530)/B004UJWT24 EBOK - Inconnu(e).epub — 'une pierre. Il avait perdu connaissance en arrivant à terre, où il reçut un coup terrible sur la nuque, et il expira, avant qu'on eût pu le transporter à l'hôpital de Chelsea, où sa femme accourut en même temps que son cadavre arrivait. Après les applications si malheureuses et si funestes qui ont été faite",
+   "retrieval": false,
+   "rang": null,
+   "reponses_ok": [
+    false
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Les extraits ne répondent pas à la question posée, qui demande le nom de l'auteur de « Linear Algebra with Applications ».",
+     "ms": 588,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 588.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Learning Three.js_ The JavaScript 3D Library for WebGL » ? Réponds par le nom de l'auteur.",
+   "gold": "dirksen",
+   "doc_id": "700b07d504cc70c1",
+   "relpath": "catalogue/Jos Dirksen/Learning Three.js_ The JavaScript 3D Library for WebGL (962)/Learning Three.js_ The JavaScript 3D Libra - Jos Dirksen.pdf",
+   "ctx": "[1] catalogue/Jos Dirksen/Learning Three.js_ The JavaScript 3D Library for WebGL (962)/Learning Three.js_ The JavaScript 3D Libra - Jos Dirksen.pdf — www.itbook.store/books/9781782166283 Learning Three.js: The JavaScript 3D Library for WebGL Create and animate stunning 3D graphics using the open source Three.js JavaScript library Jos Dirksen BIRMINGHAM - MUMBAI www.itbook.store/books/9781782166283 Learning Three.js: The JavaScript 3D Library for WebGL Copyright © 2013 Packt Publishing All rights reserved. No part of this book may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, without the prior written permission of the publisher, except in the case of brief quotations embedded in critical articles or reviews. Every effort has been made in the preparation of this book to ensure the accuracy of the information presented. However, the information contained in this book is sold w\n[2] collection/000 Informatique/005 Logiciels/005.13 Langages/005.13 Dirksen 2013, Learning Three.js: The JavaScript 3D Library for WebGL.pdf — www.it-ebooks.info Learning Three.js: The JavaScript 3D Library for WebGL Create and animate stunning 3D graphics using the open source Three.js JavaScript library Jos Dirksen BIRMINGHAM - MUMBAI www.it-ebooks.info Learning Three.js: The JavaScript 3D Library for WebGL Copyright © 2013 Packt Publishing All rights reserved. No part of this book may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, without the prior written permission of the publisher, except in the case of brief quotations embedded in critical articles or reviews. Every effort has been made in the preparation of this book to ensure the accuracy of the information presented. However, the information contained in this book is sold without warranty, e\n[3] f212445392_Renonciation_a_la_garantie_d_assurance_traitement_en_cas_d_invalidite_prolonge_e.pdf — RENONCIATION À LA GARANTIE D’ASSURANCE TRAITEMENT EN CAS D’INVALIDITÉ PROLONGÉE La Capitale assureur de l’administration publique inc. 625, rue Jacques-Parizeau, case postale 1500, Québec (Québec) G1K 8X9 418 644-4200 ou 1 800 463-4856 No de groupe 0 0 No d’employeur 9 9 0 No d’identification 0 1. RENSEIGNEMENTS RELATIFS À LA PERSONNE ADHÉRENTE Nom Prénom Date de naissance (AAAA/MM/JJ) N°, rue, app. Ville Province Code Postal Téléphone principal Poste Téléphone (autre) Adresse courriel1 Poste Note 1 : En donnant mon adresse courriel, j’accepte de recevoi",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Jos Dirksen",
+     "ms": 429,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 429.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Java Network Programming, 3rd Edition » ? Réponds par le nom de l'auteur.",
+   "gold": "harold",
+   "doc_id": "80b0fe6077410859",
+   "relpath": "catalogue/Elliotte Rusty Harold/Java Network Programming, 3rd Edition (4268)/Java Network Programming, 3rd Edition - Elliotte Rusty Harold.pdf",
+   "ctx": "[1] Divers/Biblio/My Kindle Content/C# pour les nuls.pdf — e Web. Avec I'avènement du Web, le monde s'est divisé en deux camps : les adeptes des solutions basées sur le système d'exploitation Windows, et \"les autres\". Au début, ce sont \"les autres\" qui prirent I'avantage. Leurs outils, basés sur le langage Java, permettaient d'écrire des programmes distribués sur le Web. C'est en juin 2000 que Microsoft a présenté sa réponse, sous la forme d'une famille de langages et d'outils appelée .NET (prononcer \"point net\", ou \"dot net\" pour faire américain), avec son emblématique langage de programmation C# (prononcer \"C sharp\", autrement dit \"do dièse\"). Bientôt peut-être, on pourra programmer en si bémol majeur ! Les buveurs de Java en revendiquent la supériorité, mais les NETitiens ont aussi leurs arguments. Sans prendre part à leur polémique, on peut dire qu'une bonne partie de la différence peut se résumer en une phrase : Java vous dit qu'il vous suf\n[2] catalogue/John Locke, Gottfried Wilhelm Leibniz/Oeuvres de Locke et Leibnitz, contenant l'Essai sur l'Entendement humain (7302)/Oeuvres de Locke et Leibnitz, contenant l' - John Locke, Gottfried Wilhelm Leibniz.pdf — A propos de ce livre Ceci est une copie numérique d’un ouvrage conservé depuis des générations dans les rayonnages d’une bibliothèque avant d’être numérisé avec précaution par Google dans le cadre d’un projet visant à permettre aux internautes de découvrir l’ensemble du patrimoine littéraire mondial en ligne. Ce livre étant relativement ancien, il n’est plus protégé par la loi sur les droits d’auteur et appartient à présent au domaine public. L’expression “appartenir au domaine public” signifie que le livre en question n’a jamais été soumis aux droits d’auteur ou que ses droits légaux sont arrivés à expiration. Les conditions requises pour qu’un livre tombe dans le domaine public peuvent varier d’un pays à l’autre. Les livres libres de droit sont autant de liens avec le passé. Ils sont les témoins de la richesse de notre histoire, de notre patrimoine culturel et de la connaissance humain\n[3] catalogue/Inconnu(e)/B004TUY0N0 EBOK (2070)/B004TUY0N0 EBOK - Inconnu(e).epub — section-0_1_f4f6cdd85a946aca_63a MÉMOIRES DE MARMONTEL PUBLIÉS AVEC PRÉFACE, NOTES ET TABLES PAR MAURICE TOURNEUX TOME PREMIER PARIS LIBRAIRIE DES BIBLIOPHILES M DCCC XCI PRÉFACE I Les Mémoires d'un Père pour servir à l'instruction de ses enfants ont été, comme le rappelle deux fois l'auteur, rédigés dans ce hameau d'Abloville, dépe",
+   "retrieval": false,
+   "rang": null,
+   "reponses_ok": [
+    false
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Les extraits ne mentionnent pas l'auteur de \"Java Network Programming, 3rd Edition\".",
+     "ms": 689,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 689.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « [tel-00336839, v1] Ingenierie systeme guidee par les modeles_Application du standard IEEE 15288 » ? Réponds par le nom de l'auteur.",
+   "gold": "skander",
+   "doc_id": "e341753e856a3e2c",
+   "relpath": "catalogue/Turki, Skander/[tel-00336839, v1] Ingenierie systeme guidee par les modeles_Application du standard IEEE 15288 (912)/[tel-00336839, v1] Ingenierie systeme guid - Turki, Skander.pdf",
+   "ctx": "[1] catalogue/Turki, Skander/[tel-00336839, v1] Ingenierie systeme guidee par les modeles_Application du standard IEEE 15288 (912)/[tel-00336839, v1] Ingenierie systeme guid - Turki, Skander.pdf — THÈSE Présentée pour obtenir le titre de Docteur de L’Université du Sud Toulon-Var Spécialité : Sciences et techniques industrielles Par Skander TURKI tel-00336839, version 1 - 5 Nov 2008 Ingénieur informaticien de la faculté des sciences de Tunis DEA MCAO Aix-Marseille III Ingénierie système guidée par les modèles: Application du standard IEEE 15288, de l’architecture MDA et du langage SysML à la conception des systèmes mécatroniques Sous la direction de : M. Thierry Soriano Soutenue le 02 Octobre 2008 devant le jury composé de : Jacques LOTTIN Polytech’Savoie Annecy Pierre de SAQUI-SANNES ISAE Toulouse Hubert KADIMA EISTI Cergy Pontoise Jean Philippe DIGUET UBS Lorient Yves LACROIX USTV Toulon Thierry SORIANO SUPMECA Toulon Président Rapporteur Rapporteur Examinateur Examinateur Directeur de thèse Thèse préparée au Laboratoire LISMMA (EA 2336) Supmeca Toulon Dans l’équipe : Ingénier\n[2] collection/000 Informatique/005 Logiciels/005.3 Architecture/005.3 UML 2 ET MDE Ingénierie des modèles avec études de cas.pdf — Tout partager », les constructeurs automobiles ne l’ont pas fait, les informaticiens l’ont fait, ou presque, pour la modélisation des systèmes logiciels, d’où le M pour modeling et surtout le U pour unified (unifié). Le résultat final est qu’UML est tellement ouvert (donc bancal, mal fini…), flexible (donc imprécis, ambigu…), que sais-je encore, qu’il n’existe pour ainsi dire pas : le cerner et le synthétiser est quasi impossible. En d’autres termes, il fait tout et donc il ne fait rien. Tout le monde a vérifié en pratique cet adage dans d’autres domaines. Prenez maintenant un langage de programmation, vous le mettez en œuvre, vous codez, vous compilez, vous exécutez. Prenez UML, vous ne pouvez pas le mettre en UML.book Page XIII Mardi, 27. septembre 2005 12:45 12 Avant-propos XIII œuvre. Cela commence plutôt mal… Comme la fable des constructeurs automobiles, qu’allez-vous devoir changer\n[3] Divers/Biblio/Informatique/SW Engineering/MDA en action by Blanc (z-lib.org).pdf — ������������ ÉDITIONS EYROLLES 61, bd Saint-Germain 75240 Paris Cedex 05 www.editions-eyrolles.com IBM et Rational sont des marques déposées de International Business Machines Corp. aux États-Unis et dans d’autres pays. Le code de la propriété intellectuelle du 1er juillet 1992 interd",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Skander Turki",
+     "ms": 367,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 367.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Internet Routing Architectures, Second Edition » ? Réponds par le nom de l'auteur.",
+   "gold": "halabi",
+   "doc_id": "687e34bba66a8383",
+   "relpath": "catalogue/Sam Halabi/Internet Routing Architectures, Second Edition (920)/Internet Routing Architectures, Second Edi - Sam Halabi.pdf",
+   "ctx": "[1] catalogue/John Locke, Gottfried Wilhelm Leibniz/Oeuvres de Locke et Leibnitz, contenant l'Essai sur l'Entendement humain (7302)/Oeuvres de Locke et Leibnitz, contenant l' - John Locke, Gottfried Wilhelm Leibniz.pdf — avec elle, ou qu'elle est employée à lui ser- sions répandent des ténèbres sur la matière même , et que la manière dont je traite ces notions em- vir de fondement . pêche les autres de les comprendre facilement , je Voici ce que j'ajoutai dans la seconde Édition . trouve que souvent on prend mål le sens de mes paroles , et que je n'ai pas le bonheur d'être enLe libraire ne me le pardonnerait pas , si je ne disais rien de cette nouvelle édition , qu'il a promis de purger de tant de fautes qui défiguraient la première. Il souhaite aussi qu'on sache qu'il y a dans cette édition un nouveau chapitre touchant l'iden- tendu partout comme il faut. C'est de quoi l'ingénieux auteur d'un Discours sur la nature de l'homme m'a fourni , depuis peu , un exemple sensible , pour ne parler d'aucun autre. Car l'honnêteté de ses expressions et la can- tité, et quantité d'additions et de corrections qu'on de\n[2] Divers/Biblio/My Kindle Content/Ecriture_et_performativite_du_code_sourc.pdf — considérer le code informatique à la manière d'un code juridique qui prescrirait ou limiterait certains comportements humains (Lessig, 2006). Ainsi, ceux et celles qui écrivent le code informatique, les « code writers », définiraient la nature de l'Internet. L'objectif de Lessig, dans ce livre, est d'insister sur la nécessité d'une plus grande régulation de la part des pouvoirs publics du travail d'écriture du code : « How the code regulates, who the code writers are, and who controls the code writers these are questions on which any practice of justice must focus in the age of cyberspace » (Lessig, 2006, p. 79). Dans une autre perspective, la sociologie des sciences et des techniques, et en particulier la théorie de l'acteur-réseau, s'est tournée récemment vers la notion de performativité pour appréhender cet effet des artefacts, ce qu'ils « font » ou « font faire ». Introduite par Aust\n[3] catalogue/Inconnu(e)/B004TUY0N0 EBOK (2070)/B004TUY0N0 EBOK - Inconnu(e).epub — PÉDIQUE, _soit au texte lui-même, car la pièce a été imprimée[7]. Ce nouvel «hommage» était depuis longtemps oublié quand les_ MÉMOIRES D'UN PÈRE, publiés en 1804, étaient dans toutes les mains, et que Morellet lut enfin devant ses confrères de la seconde classe de l'Institut (12 thermidor an XIII—30 juillet ",
+   "retrieval": true,
+   "rang": 5,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "[3] catalogue/Sam Halabi/Internet Routing Architectures, Second Edition (920)/Internet Routing Routing Architectures, Second Edi - Sam Halabi.pdf — Sam Halabi",
+     "ms": 602,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 602.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Introducing Windows Azure for IT Professionals » ? Réponds par le nom de l'auteur.",
+   "gold": "tulloch",
+   "doc_id": "e9acefb085b7cc9e",
+   "relpath": "catalogue/Mitch Tulloch/Introducing Windows Azure for IT Professionals (921)/Introducing Windows Azure for IT Professio - Mitch Tulloch.pdf",
+   "ctx": "[1] catalogue/Mitch Tulloch/Introducing Windows Azure for IT Professionals (921)/Introducing Windows Azure for IT Professio - Mitch Tulloch.pdf — Introducing Windows Azure For IT Professionals Mitch Tulloch with the Windows Azure Team PUBLISHED BY Microsoft Press A Division of Microsoft Corporation One Microsoft Way Redmond, Washington 98052-6399 Copyright © 2013 Microsoft Corporation All rights reserved. No part of the contents of this book may be reproduced or transmitted in any form or by any means without the written permission of the publisher. Library of Congress Control Number: 2013949894 ISBN: 978-0-7356-8288-7 Microsoft Press books are available through booksellers and distributors worldwide. If you need support related to this book, email Microsoft Press Book Support at mspinput@microsoft.com. Please tell us what you think of this book at http://www.microsoft.com/learning\n[2] collection/000 Informatique/004 CS Linux/004.62 Cloud/index.md — f) - [004.62 f4934739256.pdf](004.62 f4934739256.pdf) - [004.62 f4942728456.pdf](004.62 f4942728456.pdf) - [004.62 f806703560 Copyright.pdf](004.62 f806703560 Copyright.pdf) - [004.62 Farley 2013, Rethinking Enterprise Storage- A Hybrid Cloud Model (Introducing).pdf](004.62 Farley 2013, Rethinking Enterprise Storage- A Hybrid Cloud Model \\(Introducing\\).pdf) - [004.62 Freeman 2022, Pro ASP.NET Core 6 Develop Cloud-Ready Web Applications Using MVC, Blazor, and Razor.pdf](004.62 Freeman 2022, Pro ASP.NET Core 6 Develop Cloud-Ready Web Applications Using MVC, Blazor, and Razor.pdf) - [004.62 Garrison 2017, Cloud Native Infrastructure Patterns for Scalable Infrastructure and Applications in a.pdf](004.62 Garrison 2017, Cloud Native Infrastructure Patterns for Scalable Infrastructure and Applications in a.pdf) - [004.62 Glassey 2019, Adopting Git-Github within Teaching- A Survey of Tool Suppo\n[3] Divers/Biblio/My Kindle Content/C# pour les nuls.pdf — lisés dans cet ouvrage sont des marques déposées ou cles appellations commerciales de leur propriétaire respectif. Sommaire Prgmière partîe : Créer fus premigrs prngrammes C#..................... Chapitre I : Créer votre premier programme C# pour Windows................ 3 Chapitre 2 : Créer votre première application console en C# Créer un modèle d'application console Créer le programme source Tester le résultat .............. Créer votre première véritable application console Examinons ce programme Le cadre de travail du programme Les commentaires La substance du progr",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Mitch Tulloch",
+     "ms": 360,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 360.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Human and Machine Consciousness » ? Réponds par le nom de l'auteur.",
+   "gold": "gamez",
+   "doc_id": "ab421ae700f17cb6",
+   "relpath": "catalogue/David Gamez/Human and Machine Consciousness (908)/Human and Machine Consciousness - David Gamez.pdf",
+   "ctx": "[1] catalogue/Inconnu(e)/B004UJWT24 EBOK (1530)/B004UJWT24 EBOK - Inconnu(e).epub — , intelligible pour l'auteur seul, était un moyen de conserver le secret de ses découvertes; mais le penseur, en agissant ainsi, a eu le tort de ne pas comprendre que si l'inventeur a l'usufruit de ses découvertes, la nue propriété en appartient à l'humanité tout entière. La partie capitale du manuscrit de Léonard de Vinci, est celle qui a trait aux principes mêmes du vol. Léonard établit que l'oiseau, étant plus lourd que l'air, s'y soutient et avance en rendant «ce fluide plus dense là où il passe que là où il ne passe pas». Il avait donc compris que l'animal pour voler doit prendre son point d'appui sur l'air, et l'ensemble de sa théorie se rapproche beaucoup des théories modernes s'appuyant sur l'influence de la vitesse sur la suspension. L'examen des dessins originaux du grand artiste italien est curieux à approfondir. Nous en reproduisons par l'héliogravure une planche complète (fi\n[2] catalogue/Inconnu(e)/B004TW5CVC EBOK (2083)/B004TW5CVC EBOK - Inconnu(e).epub — uronnes; polichinelles des grands enfants. Le boucher Legendre assommait Lanjuinais de coups de poing à la tribune de la Convention:—Fais donc d'abord décréter que je suis un boeuf!—dit Lanjuinais. La France est toujours à la mode en Europe. L'Ecriture conte qu'il y a eu un roi qui fut pendant sept ans bête fauve dans les bois, puis reprit sa forme humaine. Il arrive parfois que c'est le tour du peuple. Il fait aussi ses sept années de bête féroce, puis redevient homme. Ces métamorphoses s'appellent révolutions. Le peuple, comme le roi, y gagne la sagesse. TOAST: A l'abolition de la loi salique! Que désormais la France soit régie par une reine, et que cette reine s'appelle la loi. Singulier parallélisme des destinées de Rome! après un sénat qui faisait des dieux, un conclave qui fait des saints. Qu'est-ce que c'est donc que cette sagesse humaine qui ressemble si fort à la folie quand on \n[3] Divers/Biblio/My Kindle Content/C# pour les nuls.pdf — endre part à leur polémique, on peut dire qu'une bonne partie de la différence peut se résumer en une phrase : Java vous dit qu'il vous suffit de tout réécrire en Java, et vous pourrez exécuter KIU G# pour tes Nuts le résultat sur n'importe quelle machine ; .NET vous dit de ne rien réécrire, et vous pourrez exécuter le résultat sous Windows. (En principe, .NET n'est pas directement lié au système d'exploitation Windows, mais en pratique il y a bien peu de chances que",
+   "retrieval": false,
+   "rang": null,
+   "reponses_ok": [
+    false
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Ce passage n'est pas mentionné dans les extraits fournis.",
+     "ms": 433,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 433.0
+  }
+ ]
+}

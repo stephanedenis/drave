@@ -40,6 +40,22 @@ La famille **« mot rare » est un mauvais banc** : les mots tirés sont souvent
 des concaténations (« annaskoulikari », « precisemoney ») et le gold (le titre) est bruité. La
 famille **« auteur » est propre** et c'est elle qui est retenue pour le banc de référence.
 
+### 1 bis. 3 B, 5 textes, 7 B — ce qui paie
+
+| configuration (50 questions, 1 répétition) | retrieval | réponse@1 | citation@1 | fidélité@1 | ms |
+|---|---:|---:|---:|---:|---:|
+| **3 B, top 3** (le banc de référence, 3 reps) | 70 % (@3) | **60 %** | 58 % | 98 % | **199** |
+| **3 B, top 5** | 76 % (@5) | **66 %** | 26 %\* | 100 % | 471 |
+| **7 B, top 3** | 70 % (@3) | **66 %** | **70 %** | **100 %** | 591 |
+
+\* La citation est **sensible au rang** : avec 5 textes, le bon document est souvent 4ᵉ ou 5ᵉ et le
+modèle cite [1]–[2] ; le taux baisse **mécaniquement**, il ne mesure pas la même chose.
+
+**Lecture.** Donner **5 textes** au 3 B fait gagner **+6 points** de réponse (60 → 66 %) pour
+**+270 ms** ; le **7 B** fait le même score avec 3 textes, mais cite mieux (70 %) et coûte **3×**
+le temps. **Le compromis est le 3 B à 5 textes** ; le 7 B se justifie quand la **citation** compte
+plus que la latence.
+
 ## 2. Ce que les échecs disent
 
 - **Les échecs de retrieval (15/50)** : le titre de la question ne retrouve pas le document —
