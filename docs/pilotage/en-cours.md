@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-29, 23 h 55 HNE (Phase A : la bibliothèque est **interrogeable** — 16 563 fichiers, **7 335 textes distincts** (9 228 copies, hash), BM25 **MRR 0,8917**, P@5 0,95, 0,3 ms ; le sens ne classe pas ; OCR 0/5→5/5 ; veille testée ; portes 94/96)**
+**Mis à jour : 2026-11-30, 00 h 06 HNE (Phase A : la bibliothèque est **interrogeable** — 16 563 fichiers, **7 335 textes distincts** (9 228 copies, hash), BM25 **MRR 0,8917**, P@5 0,95, 0,3 ms ; le sens ne classe pas ; OCR 0/5→5/5 ; veille testée ; portes 94/96)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
