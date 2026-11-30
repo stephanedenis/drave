@@ -1,0 +1,147 @@
+{
+ "schema": "drave.banc-modele",
+ "version": 1,
+ "date": "2026-11-30",
+ "modele": "deepseek-r1-distill-qwen-14b-q4_k_m.gguf",
+ "taille_go": 8.99,
+ "demarrage_s": 3.1,
+ "n_predict": 512,
+ "score": 0,
+ "total": 10,
+ "taux": 0.0,
+ "temps_total_s": 45.5,
+ "tok_s": 0.0,
+ "jetons": 0,
+ "invites": [
+  {
+   "i": 0,
+   "type": "fait",
+   "invite": "Un train part à 9 h 15 et roule 2 h 45. À quelle heure arrive-t-il ?",
+   "reponse": "",
+   "attendu": [
+    "12 h 00",
+    "12h00",
+    "12:00",
+    "midi",
+    "12 h"
+   ],
+   "bon": false,
+   "ms": 45524.3,
+   "erreur": "Remote end closed connection without response"
+  },
+  {
+   "i": 1,
+   "type": "fait",
+   "invite": "Trois machines fabriquent trois pièces en trois minutes. Combien de minutes pour que cent machines fabriquent cent pièces ?",
+   "reponse": "",
+   "attendu": [
+    "cent pièces en trois minutes",
+    "100 pièces en trois minutes",
+    "cent pieces en trois minutes"
+   ],
+   "bon": false,
+   "ms": 0.4,
+   "erreur": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "i": 2,
+   "type": "fait",
+   "invite": "Quel est le plus petit nombre premier strictement supérieur à 50 ?",
+   "reponse": "",
+   "attendu": [
+    "53"
+   ],
+   "bon": false,
+   "ms": 0.2,
+   "erreur": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "i": 3,
+   "type": "fait",
+   "invite": "Jean a 12 bonbons et en donne un tiers. Combien lui en reste-t-il ?",
+   "reponse": "",
+   "attendu": [
+    "8",
+    "huit"
+   ],
+   "bon": false,
+   "ms": 0.2,
+   "erreur": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "i": 4,
+   "type": "fait",
+   "invite": "Quelle est la capitale de l'Autriche ?",
+   "reponse": "",
+   "attendu": [
+    "vienne",
+    "vienna"
+   ],
+   "bon": false,
+   "ms": 0.2,
+   "erreur": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "i": 5,
+   "type": "fait",
+   "invite": "Écris 2026 en chiffres romains.",
+   "reponse": "",
+   "attendu": [
+    "mmxxvi"
+   ],
+   "bon": false,
+   "ms": 0.2,
+   "erreur": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "i": 6,
+   "type": "fait",
+   "invite": "Un rectangle mesure 6 cm sur 4 cm. Quelle est son aire en cm² ?",
+   "reponse": "",
+   "attendu": [
+    "24"
+   ],
+   "bon": false,
+   "ms": 0.2,
+   "erreur": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "i": 7,
+   "type": "fait",
+   "invite": "Si aujourd'hui est mardi, quel jour sera-t-il dans 10 jours ?",
+   "reponse": "",
+   "attendu": [
+    "vendredi",
+    "friday"
+   ],
+   "bon": false,
+   "ms": 0.2,
+   "erreur": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "i": 8,
+   "type": "fait",
+   "invite": "Combien de côtés a un dodécagone ?",
+   "reponse": "",
+   "attendu": [
+    "12",
+    "douze"
+   ],
+   "bon": false,
+   "ms": 0.2,
+   "erreur": "<urlopen error [Errno 111] Connection refused>"
+  },
+  {
+   "i": 9,
+   "type": "fait",
+   "invite": "Quelle est la moitié de 2 puissance 10 ?",
+   "reponse": "",
+   "attendu": [
+    "512"
+   ],
+   "bon": false,
+   "ms": 0.2,
+   "erreur": "<urlopen error [Errno 111] Connection refused>"
+  }
+ ]
+}

@@ -101,11 +101,11 @@ Misérables ? » → *Victor Hugo*, puis « en quelle année est-il né ? » →
   unique — le 3 B y perdra sans doute des points, et c'est là que le 7 B ou le 14 B pourraient
   payer.
 - **Le 14 B local** (`deepseek-r1-distill-qwen-14b-q4_k_m.gguf`, 9 Go) : il **se charge** et
-  répond (**33–40 tok/s**), mais son serveur **tombe après ~10–13 requêtes** (connexion fermée),
-  à `-c 4096` comme à `-c 2048`, avec ou sans `--parallel 1` ; deux bancs interrompus (9/24 et
-  13/24, les échecs étant des « connection refused »). **Instabilité du serveur**, pas un verdict
-  sur le modèle ; à reprendre avec un **offload partiel** (`-ngl` réduit) ou une quantification
-  plus petite.
+  répond (**33–40 tok/s** à `-ngl 99`, **6,4 tok/s** à `-ngl 20`), mais son serveur **tombe après
+  quelques requêtes** (connexion fermée) : `-ngl 99` vers la 10–13ᵉ, `-ngl 20` vers la 6ᵉ ; trois
+  bancs interrompus (9/24, 13/24, **0/10**). **Instabilité du serveur**, pas un verdict sur le
+  modèle : il répond juste (Paris) quand le serveur vit. À reprendre avec un **binaire ou une
+  machine plus stables**.
 - **L'intégration** : `tools/chat.py` parle au moteur Drave (non construit) ; un `drave
   chat-local` branché sur `llama-server` rendrait l'assistant accessible depuis le CLI.
 - **Le choix** : le 3 B par défaut, le 7 B/14 B sur demande, le 0,5 B retiré de l'usage.
