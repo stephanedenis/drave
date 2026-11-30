@@ -105,6 +105,14 @@ le sens ne s'ajoute pas par la fusion. La suite (Phase A2) : un **banc sémantiq
 sans mot-clé, avec une vérité), et un **reranking** par le profil d'atomes dans le top 50, pas par
 un second classement global.
 
+### 4 quinquies. Les accents repliés — l'usage réel
+
+L'utilisateur tape rarement les accents. Les mots sont **repliés à l'indexation et à la requête**
+(`mystère → mystere`, `étymologique → etymologique`) : un banc de **4 requêtes sans accents** dont
+les documents sont accentués donne **4/4 dans le top 2**, **MRR@10 0,875**, **P@5 1,0**, **0,2 ms**.
+Les deux bancs principaux sont inchangés (0,8917 / 0,9). Sans le repli, ces requêtes ne
+trouvaient rien : c'est une correction d'**usage**, pas de performance.
+
 ### 4 quater. Les 285 OCR entrent dans l'index — 0/5 → 5/5
 
 Les 285 textes océrisés le 29/11 n'avaient **pas de texte stocké** : absents de l'index, donc de la

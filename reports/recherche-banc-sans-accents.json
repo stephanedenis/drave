@@ -1,0 +1,61 @@
+{
+ "n": 4,
+ "mrr@10": 0.875,
+ "p@5": 1.0,
+ "ms_moyen": 0.2,
+ "ms_median": 0.2,
+ "requetes": [
+  {
+   "requete": "ou est la critique de la raison pure",
+   "attendu": "Critique de la raison pure",
+   "rang": 2,
+   "top": [
+    "collection/000 Informatique/004 CS Linux/004.0 CS General/004.0 Métivier 2019, Kant à la plage La raison pure dans un transat.pdf",
+    "catalogue/critique de la raison pure vol1/Kant (596)/Kant - critique de la raison pure vol1.pdf",
+    "collection/100 Philosophie Psychologie/150 Psychologie/150 Derrida 1967, L'Écriture et la différence.pdf",
+    "catalogue/Proudhon, Pierre-Joseph/Systeme des contradictions economiques ou philosophie de la misere. 1 (7373)/Systeme des contradictions economiques ou - Proudhon, Pierre-Joseph.pdf",
+    "catalogue/Inconnu(e)/B015ODF1TM EBOK (2950)/B015ODF1TM EBOK - Inconnu(e).epub"
+   ],
+   "ms": 0.4
+  },
+  {
+   "requete": "le mystere des nombres",
+   "attendu": "mystere",
+   "rang": 1,
+   "top": [
+    "catalogue/Marcus Du Sautoy/Le mystere des nombres (5847)/Le mystere des nombres - Marcus Du Sautoy.pdf",
+    "catalogue/Mario Livio/Le Nombre d'or (7436)/Le Nombre d'or - Mario Livio.epub",
+    "catalogue/marieleman/OBJETS MATHEMATIQUES.pdf (7491)/OBJETS MATHEMATIQUES.pdf - marieleman.pdf",
+    "collection/900 Histoire/900.0 Histoire Humanites/900.0 Ferrara 2021, La Fabuleuse Histoire de l'invention de l'écriture.pdf",
+    "catalogue/Inconnu(e)/004.0 Inconnu(e) 2026, Recoltes et semailles (Tome 1) Alexandre Grothendieck (5784)/004.0 Inconnu(e) 2026, Recoltes et semaill - Inconnu(e).pdf"
+   ],
+   "ms": 0.1
+  },
+  {
+   "requete": "apprendre a programmer avec python",
+   "attendu": "Apprendre a programmer",
+   "rang": 1,
+   "top": [
+    "catalogue/Gerard Swinnen/Apprendre a programmer avec Python  Avec plus de 40 pages d'exercices corriges ! (4177)/Apprendre a programmer avec Python  Avec p - Gerard Swinnen.pdf",
+    "collection/000 Informatique/001 Connaissance/001.0 Import General/001.0 Swinnen 2006, Apprendre à programmer avec Phyton.pdf",
+    "collection/000 Informatique/005 Logiciels/005.13 Langages/005.13 Inconnu(e) 2016, Python pour les kids Eyrolles.pdf",
+    "catalogue/Eyrolles PDOC/Cahier d'activites Python pour les kids - Eyrolles (3947)/Cahier d'activites Python pour les kids - - Eyrolles PDOC.pdf",
+    "catalogue/Hugues Bersini/La programmation orientee objet - 4e edition _ Cours et exercices en UML2 (5389)/La programmation orientee objet - 4e editi - Hugues Bersini.pdf"
+   ],
+   "ms": 0.2
+  },
+  {
+   "requete": "dictionnaire etymologique grec",
+   "attendu": "Dictionnaire",
+   "rang": 1,
+   "top": [
+    "Divers/Biblio/Dictionnaire étymologique de la langue grecque  Histoire des mots (Pierre Chantraine) (z-lib.org).pdf",
+    "f176578216_Dhātu_-_Analyse_Linguistique_Comparative.pdf",
+    "catalogue/Sylvie BRUNET/Petit livre de - Les mots aux origines etonnantes (7471)/Petit livre de - Les mots aux origines eto - Sylvie BRUNET.epub",
+    "catalogue/Alain Rey, Gilles Siouffi/De la necessite du grec et du latin (7493)/De la necessite du grec et du latin - Alain Rey, Gilles Siouffi.epub",
+    "catalogue/Boulanger, Jean-Claude (aut.), Courbon, Bruno (dir.)/De la conception du lexique a sa dictionnarisation (4757)/De la conception du lexique a sa dictionna - Boulanger, Jean-Claude (aut.), Courbon, Br.pdf"
+   ],
+   "ms": 0.1
+  }
+ ]
+}

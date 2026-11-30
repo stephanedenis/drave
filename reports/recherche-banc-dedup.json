@@ -2,7 +2,7 @@
  "n": 20,
  "mrr@10": 0.8917,
  "p@5": 0.95,
- "ms_moyen": 0.3,
+ "ms_moyen": 0.2,
  "ms_median": 0.3,
  "requetes": [
   {
@@ -14,7 +14,7 @@
     "catalogue/Vanessa Wang/The Definitive Guide to HTML5 WebSocket (891)/The Definitive Guide to HTML5 WebSocket - Vanessa Wang.pdf",
     "Divers/Biblio/My Kindle Content/rc152-010d-websocket_2.pdf",
     "collection/000 Informatique/005 Logiciels/005.13 Langages/005.13 Lombardi 2015, WebSocket.pdf",
-    "Divers/Biblio/My Kindle Content/Demorgon_Inventer.pdf"
+    "catalogue/Inconnu(e)/005.3 Inconnu(e) 2016, chip (6392)/005.3 Inconnu(e) 2016, chip - Inconnu(e).pdf"
    ],
    "ms": 0.4
   },
@@ -29,7 +29,7 @@
     "catalogue/Inconnu(e)/B00EBCGHZA EBOK (2577)/B00EBCGHZA EBOK - Inconnu(e).epub",
     "Divers/Biblio/Informatique/SW Engineering/Software Architecture The Hard Parts Modern Trade-Off Analyses for Distributed Architectures by Neal Ford, Mark Richards, Pramod Sadalage, Zhamak Dehghani (z-lib.org).pdf"
    ],
-   "ms": 0.4
+   "ms": 0.3
   },
   {
    "requete": "Street Coder",

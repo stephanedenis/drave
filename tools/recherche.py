@@ -50,18 +50,24 @@ STOP = STOP_FR | STOP_EN
 MOT = re.compile(r"[a-zàâäéèêëîïôöùûüç']+")
 MOT_TITRE = re.compile(r"[a-zàâäéèêëîïôöùûüç0-9']+")
 LANGS = {"c", "r", "d"}   # les langages d'une lettre : un mot du titre, pas du bruit
+PLI = str.maketrans("àâäéèêëîïôöùûüçñœæ", "aaaeeeeiioouuucnoe")
+
+
+def plier(mot):
+    """Replie les accents : l'utilisateur tape « mystere », le texte dit « mystère »."""
+    return mot.translate(PLI)
 K1, B = 1.5, 0.75
 
 
 def tokeniser(texte):
-    return [m for m in MOT.findall(texte.lower())
+    return [plier(m) for m in MOT.findall(texte.lower())
             if (len(m) >= 3 or m in LANGS) and m not in STOP]
 
 
 def tokeniser_titre(relpath):
     """Les mots du chemin : le titre et l'auteur, qui portent le sujet du document."""
     t = relpath.lower().replace("/", " ").replace("_", " ").replace("-", " ").replace(".", " ")
-    return [m for m in MOT_TITRE.findall(t) if (len(m) >= 2 or m in LANGS) and m not in STOP]
+    return [plier(m) for m in MOT_TITRE.findall(t) if (len(m) >= 2 or m in LANGS) and m not in STOP]
 
 
 def charger_hashes(vivant):
@@ -139,7 +145,9 @@ def construire(vivant=None, dedup=True):
                      ("id", "source", "relpath", "path", "ext", "langue", "couverture",
                       "vrai", "inconnu", "faux", "atomes", "n", "extrait")} |
                     {"hash": h, "copies": g["copies"]})
-        termes = dict(d["termes"])
+        termes = collections.Counter()
+        for t, tf in d["termes"].items():
+            termes[plier(t)] += tf
         for t, tf in g["titre"].items():
             termes[t] = termes.get(t, 0) + 3 * tf
         for t, tf in termes.items():

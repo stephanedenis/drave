@@ -52,7 +52,7 @@ distincts** (16 563 fichiers signés, **9 228 copies repliées par le hash RSN**
 299 329 termes, 4,06 M paires, 29,8 Mo) et la recherche **BM25** : **MRR@10 0,8917**, **P@5
 0,95** sur 20 requêtes étiquetées, **0,3 ms** par requête ; le dédoublonnage par le hash **divise
 l'index par deux et améliore le MRR** (0,8267 → 0,8917) ; le **bonus de titre** vaut **+0,098** ;
-le contrôle négatif rend **0** ; les **285 OCR** passent de **0/5 à 5/5** (MRR 0,9). La **veille**
+le contrôle négatif rend **0** ; les **285 OCR** passent de **0/5 à 5/5** (MRR 0,9) ; les **accents sont repliés** (4/4 sans accent, MRR 0,875). La **veille**
 (`tools/veille_biblio.py`) est **testée** (2 fichiers → 2 RSN → cherchables). `drave index-livre`,
 `search-livre`, `etat-biblio`, `serve-recherche` (HTTP). [Fiche](../../reports/rapport-recherche-quotidien.md) ·
 [JSON](../../reports/recherche-quotidien.json) · [plan d'usage](../pilotage/utilisation.md).
@@ -81,7 +81,7 @@ textes courts, mesurer la fidélité (R4.4).
 |---|---|---|
 | portes | **96** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **886** / **1332** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **886** / **1333** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **136** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
