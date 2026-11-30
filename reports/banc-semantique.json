@@ -27,7 +27,7 @@
   "signature_fr": "lexique V14 22 999 mots",
   "signature_en": "décomposeur Panini 7 542 mots",
   "metrique": "cosinus des 14 degrés, rang de l'article apparié",
-  "permutations": 500
+  "permutations": 10000
  },
  "fr_vers_en": {
   "mrr@30": 0.1723,
@@ -354,12 +354,12 @@
   ]
  },
  "permutation": {
-  "nul_moyen": 0.1305,
-  "nul_ecart": 0.0226,
-  "p": 0.0319,
-  "centre_nul_moyen": 0.1286,
-  "centre_nul_ecart": 0.0292,
-  "centre_p": 0.006
+  "nul_moyen": 0.1303,
+  "nul_ecart": 0.0225,
+  "p": 0.0373,
+  "centre_nul_moyen": 0.1296,
+  "centre_nul_ecart": 0.0281,
+  "centre_p": 0.0036
  },
  "baseline_lexicale": {
   "mrr@30": 0.842,

@@ -4,7 +4,7 @@
 > (français / anglais), la signature d'un article français retrouve son article anglais par les
 > **14 atomes** — **cosinus centré MRR@30 0,3475**, **P@1 0,2581**, **p 0,0020** (500
 > permutations), **sans aucun mot commun** aux deux textes. Textes complets : MRR **0,2157**
-> (p 0,0060). Le **baseline lexical** (les mots, sans atomes) fait **0,842** sur les textes
+> (p 0,0036). Le **baseline lexical** (les mots, sans atomes) fait **0,842** sur les textes
 > complets — les **cognates** — mais tombe à **0,235** quand on retire les 57 mots communs, **sous
 > les atomes**. Le hasard est 1/31 = **0,0323**.
 > **Verdict** : ✅ **les atomes traversent la langue** — au niveau de l'**article**, la projection
@@ -31,7 +31,7 @@
 | **JS** (plus proche = plus grand) | 0,1794 | 0,1544 |
 | **baseline lexicale** | **0,8420** (P@1 0,7945) | **0,2352** (P@1 0,1031) |
 | **hasard** | 0,0323 | 0,0323 |
-| **permutation, p (centré)** | **0,0060** | **0,0020** |
+| **permutation, p (centré)** | **0,0036** | **0,0001** |
 
 **Lecture.** Avec tous les mots, les **cognates** font l'essentiel : le baseline lexical
 (« conscience », « religion », « opinion »… identiques dans les deux langues) retrouve la
@@ -57,8 +57,8 @@ les 14 atomes résument le **sens** assez pour traverser la langue.
 
 ## 3. Les contrôles
 
-- **Permutation** des colonnes (500 tirages) : nul centré **0,1286 ± 0,0292** (textes complets),
-  **0,1319 ± 0,0352** (sans cognates) ; observé 0,2157 (p 0,0060) et 0,3475 (p 0,0020).
+- **Permutation** des colonnes (**10 000 tirages**) : nul centré **0,1296 ± 0,0281** (textes
+  complets), **0,1300 ± 0,0337** (sans cognates) ; observé 0,2157 (p 0,0036) et 0,3475 (p **0,0001**).
 - **Baseline lexical** : 0,842 avec les cognates, 0,235 sans — le second est **sous** les atomes.
 - **Retrait des mots communs** : 57 tokens identiques retirés des deux corpus (il reste 3 tokens
   partagés, artefacts de tokenisation : accents, apostrophes) ; les textes sont quasi disjoints.

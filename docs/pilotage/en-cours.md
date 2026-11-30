@@ -55,7 +55,7 @@
 
 
 **N6.8 — le banc sémantique (30/11 00 h 30).** Les **14 atomes** apparient les traductions des **31
-articles** de la DUDH (fra/eng) : **cosinus centré MRR 0,3475**, **P@1 0,2581**, **p 0,0020**,
+articles** de la DUDH (fra/eng) : **cosinus centré MRR 0,3475**, **P@1 0,2581**, **p 0,0001**,
 **sans mots communs** (les 57 cognates retirés) ; le **lexical** tombe de **0,842** à **0,235**,
 sous les atomes. Les atomes **traversent la langue** au niveau de l'article — le verdict « le sens
 ne classe pas » valait pour les **titres** et le **reranking**, pas pour l'appariement

@@ -36,7 +36,7 @@
 <!-- notes -->
 **N6.8 — les atomes traversent la langue.** Sur les **31 articles** de la DUDH appariés fra/eng,
 la signature d'un article français retrouve son article anglais par les **14 atomes** : cosinus
-centré **MRR 0,3475**, **P@1 0,2581**, **p 0,0020**, **sans mots communs** (57 cognates retirés) ;
+centré **MRR 0,3475**, **P@1 0,2581**, **p 0,0001**, **sans mots communs** (57 cognates retirés) ;
 le baseline **lexical** tombe de **0,842** à **0,235**, sous les atomes. Le verdict « le sens ne
 classe pas » valait pour les **titres** et le **reranking** ; au niveau de l'article, les atomes
 portent un signal **indépendant des mots**. [Fiche](../../reports/rapport-banc-semantique.md).
