@@ -33,6 +33,12 @@ la **durée** qui le tue.
 
 **Ce que ça coûte** : le lexique allemand n'a pas été écrit ; aucun artefact.
 
+**Les tentatives de contournement** : un serveur par lot (100 mots, redémarrage à chaque lot,
+ports 8300+) — le **premier serveur du build ne répond pas** dans les 180 s (le même serveur,
+lancé à la main, répond en 2,6–3,5 s et embarque) ; les démarrages en série dans le processus de
+construction échouent. Le blocage est donc **opérationnel** (le serveur d'embeddings ne tient pas
+dans ce contexte), pas une propriété de la méthode.
+
 ## 2. La méthode 2 — la co-occurrence (négative)
 
 Les 31 articles sont des **traductions** : les mots qui co-occurrent dans un article sont des

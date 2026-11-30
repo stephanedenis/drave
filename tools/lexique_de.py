@@ -31,6 +31,7 @@ import random
 import re
 import subprocess
 import sys
+import time
 import urllib.request
 
 import numpy as np
@@ -146,30 +147,48 @@ def construire(args):
     print(f"{len(mots_fr)} mots français", flush=True)
     srv = None
     url = args.url
-    if url == "auto":
+    if url == "auto" and not args.par_lot:
         srv = ServeurBge(args.modele_bge, args.port)
         attente = srv.attendre()
         print(f"serveur bge prêt en {attente:.1f} s", flush=True)
         url = f"http://127.0.0.1:{args.port}"
     textes = mots_fr + vde
-    E = []
-    lot = 64
-    try:
-        if srv:
-            for i in range(0, len(textes), lot):
-                if i and (i // lot) % 20 == 0:
-                    srv.stop()
-                    srv = ServeurBge(args.modele_bge, args.port)
-                    srv.attendre()
-                E.extend(lot_embeddings(textes[i:i + lot], url))
-                if (i // lot) % 20 == 0:
-                    print(f"  embeddings {min(i + lot, len(textes))}/{len(textes)}", flush=True)
-            E = np.array(E, dtype=np.float32)
-        else:
-            E = embeddings(textes, url)
-    finally:
+    E = None
+    if args.par_lot:
+        # un serveur par lot : le serveur bge ferme la connexion après quelques centaines de tâches
+        E = []
+        for b, i in enumerate(range(0, len(textes), args.lot)):
+            port = 8300 + (b % 50)
+            s = ServeurBge(args.modele_bge, port)
+            s.attendre()
+            E.extend(lot_embeddings(textes[i:i + args.lot], f"http://127.0.0.1:{port}"))
+            s.stop()
+            time.sleep(0.5)
+            if b % 20 == 0:
+                print(f"  lot {b} · {min(i + args.lot, len(textes))}/{len(textes)}", flush=True)
+        E = np.array(E, dtype=np.float32)
         if srv:
             srv.stop()
+        srv = None
+    if E is None:
+        E = []
+        lot = 64
+        try:
+            if srv:
+                for i in range(0, len(textes), lot):
+                    if i and (i // lot) % 20 == 0:
+                        srv.stop()
+                        srv = ServeurBge(args.modele_bge, args.port)
+                        srv.attendre()
+                    E.extend(lot_embeddings(textes[i:i + lot], url))
+                    if (i // lot) % 20 == 0:
+                        print(f"  embeddings {min(i + lot, len(textes))}/{len(textes)}", flush=True)
+                E = np.array(E, dtype=np.float32)
+            else:
+                E = embeddings(textes, url)
+        finally:
+            if srv:
+                srv.stop()
     Efr, Ede = E[:len(mots_fr)], E[len(mots_fr):]
     Efr /= np.linalg.norm(Efr, axis=1, keepdims=True) + 1e-9
     Ede /= np.linalg.norm(Ede, axis=1, keepdims=True) + 1e-9
@@ -304,6 +323,8 @@ def principal() -> int:
     a.add_argument("--port", type=int, default=8121)
     a.add_argument("--modele-bge", default=str(BGE))
     a.add_argument("--k", type=int, default=10)
+    a.add_argument("--par-lot", action="store_true")
+    a.add_argument("--lot", type=int, default=100)
     a.add_argument("--permutations", type=int, default=10000)
     args = a.parse_args()
     if args.construire:
