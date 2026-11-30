@@ -145,7 +145,7 @@ image de bout en bout.
 | l'**index de termes** des 16 563 fichiers | ✅ 7 335 textes distincts, 299 329 termes, 12 min | 16 563 lignes, reprise, ETA, 0 doublon |
 | la **recherche BM25** + métadonnées + extrait | ✅ `tools/recherche.py` ; `drave search-livre` | **MRR 0,8917**, **P@5 0,95**, **0,3 ms** |
 | le **dédoublonnage par le hash** | ✅ 9 228 copies repliées, index ÷2, MRR **+0,065** | l'index est plus petit et meilleur |
-| la **fusion mot + sens** | ❌ **négative** : sens 0,0 ; fusion 0,7242 < BM25 0,7617 | la fusion bat le mot seul — **non** |
+| la **fusion mot + sens** | ❌ **négative** : sens 0,0 ; fusion 0,835 < BM25 0,8917 ; rerank 0,871/0,793 | la fusion bat le mot seul — **non** ; les atomes ne classent pas |
 | l'**état de la bibliothèque** | ✅ `drave etat-biblio` | 17 537 documents, 16 300 signés, 1 237 erreurs |
 | la **fiche** | ✅ `reports/rapport-recherche-quotidien.md` + JSON | chiffres, contrôle négatif, falsification |
 
