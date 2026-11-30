@@ -13,6 +13,7 @@ chaque rapport renvoie à son jour et à `en-cours`.
 
 | jour | index | thèmes |
 |---|---|---|
+| **2026-11-30** | [2026-11-30/README.md](2026-11-30/README.md) | [docs](2026-11-30/docs.md) · [memoire](2026-11-30/memoire.md) · [modele](2026-11-30/modele.md) |
 | **2026-11-29** | [2026-11-29/README.md](2026-11-29/README.md) | [usage](2026-11-29/usage.md) |
 | **2026-11-28** | [2026-11-28/README.md](2026-11-28/README.md) | [attention](2026-11-28/attention.md) · [docs](2026-11-28/docs.md) · [memoire](2026-11-28/memoire.md) · [mesures](2026-11-28/mesures.md) · [modele](2026-11-28/modele.md) · [moteur](2026-11-28/moteur.md) · [portes](2026-11-28/portes.md) |
 | **2026-11-27** | [2026-11-27/README.md](2026-11-27/README.md) | [distribue](2026-11-27/distribue.md) · [docs](2026-11-27/docs.md) · [memoire](2026-11-27/memoire.md) · [mesures](2026-11-27/mesures.md) · [moteur](2026-11-27/moteur.md) |
