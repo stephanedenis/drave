@@ -138,7 +138,9 @@ ne traite que les fichiers **nouveaux** (id absent de l'index), extrait le texte
 ajoute la ligne d'index et la ligne de termes, puis reconstruit le BM25. Testé sur un dossier
 isolé de deux fichiers : **2 RSN** écrites, **2** lignes d'index et de termes, la requête
 « bibliothèque cherchable française » rend `fr.txt` **rang 1** ; une seconde passe ne fait rien
-(« rien de nouveau »). Le coût d'un fichier texte est **2–9 ms** ; un PDF paie son extraction.
+(« rien de nouveau »). Testé aussi sur un **PDF réel** (`w3handout.pdf`, 20 Ko) : signé en
+**141 ms**, couverture **0,484**, cherchable au rang 1 (« w3handout world wide web »). Le coût
+d'un fichier texte est **2–9 ms** ; un PDF paie son extraction.
 
 ## 5. Ce qui pourrait le rendre faux
 
