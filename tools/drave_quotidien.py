@@ -15,6 +15,7 @@ USAGE.
   python3 tools/drave_quotidien.py search-livre "requête" [--top 5] [--json]
   python3 tools/drave_quotidien.py etat-biblio            # l'état du dossier vivant
   python3 tools/drave_quotidien.py serve-recherche [--port 8770]   # la bibliothèque par HTTP
+  python3 tools/drave_quotidien.py chat-local ["question"]        # l'assistant local 3 B (GPU)
   python3 tools/drave_quotidien.py chat [options de tools/chat.py]
   python3 tools/drave_quotidien.py serve [--port 8766]
   python3 tools/drave_quotidien.py aide | version
@@ -203,6 +204,14 @@ def cmd_search(a) -> int:
     return 0
 
 
+def cmd_chat_local(a) -> int:
+    import os
+    args = [sys.executable, str(RACINE / "tools/chat_local.py")]
+    if a.une_fois:
+        args += ["--une-fois", a.une_fois]
+    os.execv(sys.executable, args)
+
+
 def cmd_chat(a) -> int:
     import os
     os.execv(sys.executable, [sys.executable, str(RACINE / "tools/chat.py")] + a.reste)
@@ -283,6 +292,7 @@ def main() -> int:
     p = sub.add_parser("etat-biblio", help="l'état du dossier vivant"); p.set_defaults(f=cmd_etat_biblio)
     p = sub.add_parser("serve-recherche", help="la bibliothèque par HTTP"); p.add_argument("--port", type=int, default=8770); p.set_defaults(f=cmd_serve_recherche)
     p = sub.add_parser("chat", help="parler au modèle (tools/chat.py)"); p.add_argument("reste", nargs=argparse.REMAINDER); p.set_defaults(f=cmd_chat)
+    p = sub.add_parser("chat-local", help="l'assistant local 3 B (llama-server, GPU)"); p.add_argument("une_fois", nargs="?"); p.set_defaults(f=cmd_chat_local)
     p = sub.add_parser("serve", help="le serveur DRVM du moteur Rust"); p.add_argument("--port", type=int, default=8766); p.add_argument("--modele"); p.set_defaults(f=cmd_serve)
     p = sub.add_parser("aide", help="l'aide"); p.set_defaults(f=cmd_aide)
     p = sub.add_parser("version", help="la version"); p.set_defaults(f=cmd_version)

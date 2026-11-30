@@ -45,5 +45,7 @@ portent un signal **indépendant des mots**. [Fiche](../../reports/rapport-banc-
 **123 tok/s**, le **7B** **23/24** à 71 tok/s, le **0,5 B** **17/24** (Brésil « français », Joconde
 « Monet », 4 continents, vitesse de la lumière ×1 000…) et le 1,5 B distill 10/24. GPU
 **2 × RTX 5000 (16 Go)**, démarrage 2 s. **Le 3 B est recommandé** (2,1 Go, 0 $).
-[Fiche](../../reports/rapport-modele-local.md).
+[Fiche](../../reports/rapport-modele-local.md). L'assistant est **utilisable** :
+`drave chat-local` (une fois ou REPL) — testé « capitale de la France ? » → *Paris*,
+« qui a écrit Les Misérables ? » → *Victor Hugo*, puis « en quelle année ? » → *1802*.
 <!-- /notes -->

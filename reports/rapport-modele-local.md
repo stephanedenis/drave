@@ -71,9 +71,11 @@ de **70,8 % à 95,8 %** par rapport au 0,5 B, à **123 tok/s** sur GPU, pour **2
 **La recommandation est le 3 B** : il tient dans 16 Go, démarre en 2 s, et ne coûte rien. Le 7 B
 reste disponible pour les cas difficiles, mais ce banc ne lui trouve pas d'avantage.
 
-L'assistant local devient **utilisable** : `llama-server -m qwen2.5-3b-instruct-q4_k_m.gguf
---port 8080 -ngl 99 -c 4096`, puis l'API de chat ; la bibliothèque (`search-livre`) et la RSN
-(vérifier, composer) sont les autres briques du quotidien.
+L'assistant local devient **utilisable** : `python3 tools/drave_quotidien.py chat-local` (ou
+`chat-local "question"` pour une fois) démarre `llama-server` sur le 3 B, tient la conversation et
+s'arrête en sortant — testé : « capitale de la France ? » → *Paris* ; « qui a écrit Les
+Misérables ? » → *Victor Hugo*, puis « en quelle année est-il né ? » → *1802*. La bibliothèque
+(`search-livre`) et la RSN (vérifier, composer) sont les autres briques du quotidien.
 
 ## 5. La suite
 

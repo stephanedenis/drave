@@ -50,7 +50,7 @@
 **Le modèle local 3–7 B (30/11 08 h 55).** Sur 24 invites, **Qwen2.5-3B-Instruct Q4_K_M** fait
 **23/24 (95,8 %)** à **123 tok/s**, le **7B** **23/24** à 71 tok/s, le **0,5 B** **17/24**
 (hallucinations : Brésil « français », Joconde « Monet »…) et le 1,5 B distill 10/24. GPU
-**2 × RTX 5000 (16 Go)**, démarrage 2 s. **Le 3 B est recommandé** (2,1 Go, 0 $). [Fiche](../../reports/rapport-modele-local.md) ·
+**2 × RTX 5000 (16 Go)**, démarrage 2 s. **Le 3 B est recommandé** (2,1 Go, 0 $) et l'assistant est **utilisable** : `drave chat-local` (Paris, Victor Hugo, 1802, 391). [Fiche](../../reports/rapport-modele-local.md) ·
 [JSON](../../reports/banc-modele-qwen2.5-3b-instruct-q4_k_m.json).
 
 
