@@ -47,8 +47,12 @@
 
 ## Ce qui est en cours
 
+**A6.2 — le flux (01/12).** Sur le 0,53 Go, une passe de 128 jetons **écrit 16,6 Mo**
+d'activations et **lit 502,7 Mio** ; la trace ne change ni la PPL (22,7321) ni un octet lu. Le joint experts du 30B est **1,097 Go/jeton** (11,4× le fichier) **en RAM** — le
+disque ne voit que le chargement. [Fiche](../../reports/rapport-flux-a6.2.md).
+
 **Clôture de la session fermée (01/12).** Archives de **4 sessions**, journal 28/11, correctifs
-(`deepseek-flash`, or_roles, tests) et **32 JSON** du banc de nuit committés (`485853b8c`) ; le
+(`deepseek-flash`, or_roles, tests) et **32 JSON** committés (`485853b8c`) ; le
 banc du palier 1 s'agrège.
 
 **Phase D — le RAG mesuré (30/11 13 h).** **50 questions** « qui a écrit X ? » (gold = l'auteur du
@@ -78,9 +82,8 @@ interlingue. [Fiche](../../reports/rapport-banc-semantique.md) ·
 
 **Phase A — la bibliothèque interrogeable (29/11 23 h 30).** L'index de termes des **7 335 textes
 distincts** (16 563 fichiers signés, **9 228 copies repliées par le hash RSN** ; dont 285 OCR ;
-299 329 termes, 4,06 M paires, 29,8 Mo) et la recherche **BM25** : **MRR@10 0,8917**, **P@5
-0,95** sur 20 requêtes étiquetées, **0,3 ms** par requête ; le dédoublonnage par le hash **divise
-l'index par deux et améliore le MRR** (0,8267 → 0,8917) ; le **bonus de titre** vaut **+0,098** ;
+) et la recherche **BM25** : **MRR@10 0,8917**, **P@5
+0,95** sur 20 requêtes étiquetées, **0,3 ms** par requête ;
 le contrôle négatif rend **0** ; **10 questions réelles : 7/10** pertinentes (les erreurs sont lexicales ; **la non-réponse n'est pas un seuil** (scores réels 7,07–24,85 contre absents 12,30–22,32) ; le **sens ne classe pas** (fusion 0,835, rerank 0,871/0,793, sens seul 0,0 contre BM25 0,8917). La **veille**
 (`tools/veille_biblio.py`) est **testée** (2 fichiers → 2 RSN → cherchables). `drave index-livre`,
 `search-livre`, `etat-biblio`, `serve-recherche` (HTTP). [Fiche](../../reports/rapport-recherche-quotidien.md) ·
@@ -90,8 +93,7 @@ le contrôle négatif rend **0** ; **10 questions réelles : 7/10** pertinentes 
 **N6.7 — le pont dhātu × V14 est mesuré, gelé, et tient sur l'OCR.** La table a priori 14 → 7 tient
 mot par mot sur 3 textes anglais sur 4 : Mandarin **0,447** (**p 0,0003**), *corpus_en* **0,313**
 (**p 0,0127**), *wikitext2* **0,522** (**p 0,0003**) ; réunis **583 observables, 0,403 contre 0,143,
-p 0,0008** ; le **mélange** effondre le taux (**p 0,0001**). La table est **gelée dans un fichier committé avant les runs** (sha256 `737a72d6…`), rejouée
-par `--table` à taux **identiques**. Sur
+p 0,0008** ;  La table est **gelée** (sha256 `737a72d6…`) et rejouée à taux **identiques**. Sur
 **7 textes OCR anglais** (ré-OCRés) : réunis **1 552 observables, 0,511 contre 0,150** (**p 0,0005**),
 cosinus **0,9018** (**p 0,0245**). [Fiche](../../reports/rapport-pont-dhatu-v14.md) ·
 [JSON](../../reports/pont-dhatu-v14.json) · [OCR](../../reports/pont-dhatu-v14-ocr-pool.json) ·
@@ -111,9 +113,9 @@ textes courts, mesurer la fidélité (R4.4).
 
 | invariant | valeur | contrôle |
 |---|---|---|
-| portes | **96** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
+| portes | **97** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **891** / **1363** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **894** / **1365** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **136** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
@@ -126,7 +128,7 @@ externes** et la **prochaine action**.
 
 | chantier | ligne ouverte | bloquant (ressource) | prochaine action |
 |---|---|---|---|
-| **A — le moteur** | **A6.2** | A3.4 (Colab) ; A5.4 (rig+ring) | **A6.2** : le flux ; **A5.4** : M0/M1 |
+| **A — le moteur** | **A6.2** | A3.4 (Colab) ; A5.4 (rig+ring) | **A6.2** : chronomètre par couche + compteur HC ; **A5.4** : M0/M1 |
 | **B — l'intelligence** | **B13** | B1.5 (corpus) ; B10.3 (encodeur) ; J4 (décision humaine) | **le gold B13** ; la politique DRVM/native ; **J4** |
 | **N — le natif** | **N2, N4** | aucun (N5 gelé par choix) | **le palier 1** (corpus épinglé) ; la porte propre (0,29) |
 | **R — le lecteur** | **J4** | J4 (décision humaine) ; Panini (26 signatures) ; R4.4 (vérité humaine des scans) | **J4** ; Panini ; R2/R3 attendent N5/N4 |
@@ -155,7 +157,7 @@ OCR **français** (décomposeur anglais). **N6.6d** : la **parité Rust** de la 
 ## Les questions ouvertes
 
 - **R1** : **1 024 octets** ? → **R1.2** (3,0107 à octets constants).
-- **N2** : **< 2,5** ? → **oui par la fenêtre** : 2,4759 / 2,4373 au grand corpus (1 024, 30 k pas) ; la porte **propre** reste à 2,7856. **Listes** : à quelle densité la qualité tient-elle ? → la nuit (5/10/25 %). **Natif × Nipada** : quelle lecture est **exacte** ET **ordonnée** ? → **N6** la réunit (sac + ordre, exacts) ; N6.3a **fait** (lexique consolidé), N6.3b4 **négatif** ; la suite : le **palier 1**, la **porte propre**.
+- **N2** : **< 2,5** ? → **oui par la fenêtre** : 2,4759 / 2,4373 au grand corpus (1 024, 30 k pas) ; la porte **propre** reste à 2,7856. **Natif × Nipada** : quelle lecture est **exacte** ET **ordonnée** ? → **N6** la réunit (sac + ordre, exacts) ; N6.3a **fait** (lexique consolidé), N6.3b4 **négatif** ; la suite : le **palier 1**, la **porte propre**.
 - **A5.4** : **P1 tranché** — GPU **29,37 G év/s** contre FPGA projeté (19,3) → le kernel GPU.
 - **Coût** : la **remise du week-end** est-elle réelle ? → sans elle, la borne est **169,41 $** au lieu de **149,03 $**.
 - **Pensée** : l'**absence** est-elle annotable ? → le **v0 suivant** tranche ; la v3 sépare les cinq rôles (**18/18**) mais le gold v2 reste à **20/46** ; J4 suit.

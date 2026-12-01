@@ -1,0 +1,541 @@
+{
+ "schema": "drave.a6.2-flux",
+ "version": 1,
+ "date": "2026-12-01",
+ "ligne": "A6.2",
+ "titre": "le flux d'activations mesuré à part du chargement ; le joint experts du 30B est en RAM",
+ "modele": {
+  "nom": "Qwen2.5-0.5B-Q8_0.gguf",
+  "chemin": "models/Qwen2.5-0.5B-Q8_0.gguf",
+  "octets": 531068480,
+  "couches": 24,
+  "hidden": 896,
+  "quantification": "Q8_0"
+ },
+ "dispositif": {
+  "harnais": [
+   "work/flux-a6.2/mesure_flux.sh",
+   "work/flux-a6.2/repetitions.sh"
+  ],
+  "depouillement": "work/flux-a6.2/depouille.py",
+  "jetons": 128,
+  "contexte": 256,
+  "threads": 20,
+  "ids": "/tmp/ids30.txt",
+  "froid": "posix_fadvise(POSIX_FADV_DONTNEED) sur le fichier du modèle",
+  "chaud": "même passe immédiatement après, sans éviction",
+  "lecture": "/usr/bin/time -v File system inputs (blocs de 512 o)",
+  "trace": "--trace-flux (DRVF v2, 3 o par activation)",
+  "repetitions": "3 par cellule pour les 4 cellules froid/chaud × sans/avec trace"
+ },
+ "mesure": {
+  "passes": {
+   "A_froid_128": {
+    "ppl": 22.7321,
+    "tokens": 127,
+    "chargement_s": 3.167731109,
+    "calcul_moteur_s": 5.2,
+    "mur_s": 9.14,
+    "lus_blocs512": 1029496,
+    "lus_Mio": 502.7,
+    "rss_Mio": 652.2
+   },
+   "B_chaud_128": {
+    "ppl": 22.7321,
+    "tokens": 127,
+    "chargement_s": 1.271975716,
+    "calcul_moteur_s": 4.3,
+    "mur_s": 6.23,
+    "lus_blocs512": 0,
+    "lus_Mio": 0.0,
+    "rss_Mio": 654.1
+   },
+   "C_froid_128_trace": {
+    "ppl": 22.7321,
+    "tokens": 127,
+    "chargement_s": 2.982608549,
+    "calcul_moteur_s": 5.3,
+    "trace_listes": 6144,
+    "trace_actifs": 5502020,
+    "trace_Mo": 17.0,
+    "mur_s": 8.89,
+    "lus_blocs512": 1029496,
+    "lus_Mio": 502.7,
+    "rss_Mio": 652.7
+   },
+   "D_chaud_128_trace": {
+    "ppl": 22.7321,
+    "tokens": 127,
+    "chargement_s": 1.187057574,
+    "calcul_moteur_s": 4.8,
+    "trace_listes": 6144,
+    "trace_actifs": 5502020,
+    "trace_Mo": 17.0,
+    "mur_s": 6.58,
+    "lus_blocs512": 0,
+    "lus_Mio": 0.0,
+    "rss_Mio": 653.6
+   },
+   "E_froid_128_c0": {
+    "ppl": 22.7321,
+    "tokens": 127,
+    "chargement_s": 2.959047761,
+    "calcul_moteur_s": 5.2,
+    "trace_listes": 128,
+    "trace_actifs": 113838,
+    "trace_Mo": 0.0,
+    "mur_s": 8.78,
+    "lus_blocs512": 1029496,
+    "lus_Mio": 502.7,
+    "rss_Mio": 653.7
+   },
+   "F_froid_32": {
+    "ppl": 26.5973,
+    "tokens": 31,
+    "chargement_s": 2.938405827,
+    "calcul_moteur_s": 1.8,
+    "mur_s": 5.35,
+    "lus_blocs512": 1029496,
+    "lus_Mio": 502.7,
+    "rss_Mio": 653.5
+   },
+   "G_froid_128_c99": {
+    "ppl": 22.7321,
+    "tokens": 127,
+    "chargement_s": 2.932337566,
+    "calcul_moteur_s": 5.4,
+    "trace_listes": 0,
+    "trace_actifs": 0,
+    "trace_Mo": 0.0,
+    "mur_s": 9.01,
+    "lus_blocs512": 1029496,
+    "lus_Mio": 502.7,
+    "rss_Mio": 653.0
+   }
+  },
+  "medianes": {
+   "froid_sans": {
+    "n": 3,
+    "mur_median_s": 9.73,
+    "mur_min_s": 9.15,
+    "mur_max_s": 9.77,
+    "lus_blocs512": [
+     1029496
+    ],
+    "ppl": [
+     22.7321
+    ]
+   },
+   "froid_trace": {
+    "n": 3,
+    "mur_median_s": 9.76,
+    "mur_min_s": 9.26,
+    "mur_max_s": 9.82,
+    "lus_blocs512": [
+     1029496
+    ],
+    "ppl": [
+     22.7321
+    ]
+   },
+   "chaud_sans": {
+    "n": 3,
+    "mur_median_s": 7.45,
+    "mur_min_s": 7.38,
+    "mur_max_s": 7.65,
+    "lus_blocs512": [
+     0
+    ],
+    "ppl": [
+     22.7321
+    ]
+   },
+   "chaud_trace": {
+    "n": 3,
+    "mur_median_s": 7.62,
+    "mur_min_s": 6.59,
+    "mur_max_s": 7.64,
+    "lus_blocs512": [
+     0
+    ],
+    "ppl": [
+     22.7321
+    ]
+   }
+  },
+  "chargement": {
+   "lus_blocs512": 1029496,
+   "lus_Mio": 502.7,
+   "annonce_moteur_s_froid": [
+    2.93,
+    3.17
+   ],
+   "annonce_moteur_s_chaud": [
+    1.19,
+    1.27
+   ],
+   "difference_mur_median_s": 2.28,
+   "debit_Mio_s": 220.5
+  },
+  "flux": {
+   "octets_ecrits": 16592092,
+   "Mio": 15.82,
+   "listes": 6144,
+   "joints_par_couche_et_jeton": 2,
+   "actifs": 5502020,
+   "densite_pct": 99.945,
+   "par_couche_octets_moyen": 691337.0,
+   "par_couche_octets_min": 343306,
+   "par_couche_octets_max": 345826,
+   "par_bloc_par_jeton_octets": 5400,
+   "etat_f32_equivalent_octets": 22020096,
+   "flux_sur_fichier_pct": 3.12,
+   "flux_sur_etat_f32_pct": 75.35,
+   "poids_par_couche_octets": 22127853.333333332,
+   "jetons_pour_amortir_une_couche": 4098,
+   "cout_trace_s": {
+    "chaud_median": 0.17,
+    "froid_median": 0.03,
+    "verdict": "non distinguable du bruit (intervalles recouvrants)"
+   }
+  },
+  "controles": {
+   "ppl": {
+    "valeur": 22.7321,
+    "passes": 18,
+    "verdict": "identique avec/sans trace, à froid et à chaud"
+   },
+   "lus": {
+    "froid_blocs512": 1029496,
+    "chaud_blocs512": 0,
+    "verdict": "la trace n'ajoute aucune lecture disque"
+   },
+   "couche_0_seule": {
+    "octets": 343322,
+    "listes": 128,
+    "attendu_sur_total_pct": 2.0833333333333335,
+    "obtenu_sur_total_pct": 2.07
+   },
+   "couche_99_absente": {
+    "octets": 16,
+    "listes": 0
+   },
+   "32_jetons": {
+    "calcul_s": 1.8,
+    "lus_Mio": 502.7,
+    "note": "même chargement (502,7 Mio), calcul 1,8 s au lieu de 5,2 s"
+   },
+   "compteur_moteur_vs_fichier": {
+    "annonce_Mo": 17.0,
+    "fichier_octets": 16592092
+   }
+  },
+  "par_couche": {
+   "0": {
+    "listes": 128,
+    "actifs": 113838,
+    "octets": 343306
+   },
+   "1": {
+    "listes": 128,
+    "actifs": 114665,
+    "octets": 345787
+   },
+   "2": {
+    "listes": 128,
+    "actifs": 114671,
+    "octets": 345805
+   },
+   "3": {
+    "listes": 128,
+    "actifs": 114654,
+    "octets": 345754
+   },
+   "4": {
+    "listes": 128,
+    "actifs": 114648,
+    "octets": 345736
+   },
+   "5": {
+    "listes": 128,
+    "actifs": 114655,
+    "octets": 345757
+   },
+   "6": {
+    "listes": 128,
+    "actifs": 114646,
+    "octets": 345730
+   },
+   "7": {
+    "listes": 128,
+    "actifs": 114644,
+    "octets": 345724
+   },
+   "8": {
+    "listes": 128,
+    "actifs": 114641,
+    "octets": 345715
+   },
+   "9": {
+    "listes": 128,
+    "actifs": 114635,
+    "octets": 345697
+   },
+   "10": {
+    "listes": 128,
+    "actifs": 114652,
+    "octets": 345748
+   },
+   "11": {
+    "listes": 128,
+    "actifs": 114645,
+    "octets": 345727
+   },
+   "12": {
+    "listes": 128,
+    "actifs": 114655,
+    "octets": 345757
+   },
+   "13": {
+    "listes": 128,
+    "actifs": 114659,
+    "octets": 345769
+   },
+   "14": {
+    "listes": 128,
+    "actifs": 114642,
+    "octets": 345718
+   },
+   "15": {
+    "listes": 128,
+    "actifs": 114655,
+    "octets": 345757
+   },
+   "16": {
+    "listes": 128,
+    "actifs": 114666,
+    "octets": 345790
+   },
+   "17": {
+    "listes": 128,
+    "actifs": 114654,
+    "octets": 345754
+   },
+   "18": {
+    "listes": 128,
+    "actifs": 114657,
+    "octets": 345763
+   },
+   "19": {
+    "listes": 128,
+    "actifs": 114642,
+    "octets": 345718
+   },
+   "20": {
+    "listes": 128,
+    "actifs": 114657,
+    "octets": 345763
+   },
+   "21": {
+    "listes": 128,
+    "actifs": 114649,
+    "octets": 345739
+   },
+   "22": {
+    "listes": 128,
+    "actifs": 114664,
+    "octets": 345784
+   },
+   "23": {
+    "listes": 128,
+    "actifs": 114658,
+    "octets": 345766
+   },
+   "1000": {
+    "listes": 128,
+    "actifs": 114673,
+    "octets": 345811
+   },
+   "1001": {
+    "listes": 128,
+    "actifs": 114678,
+    "octets": 345826
+   },
+   "1002": {
+    "listes": 128,
+    "actifs": 114545,
+    "octets": 345427
+   },
+   "1003": {
+    "listes": 128,
+    "actifs": 114581,
+    "octets": 345535
+   },
+   "1004": {
+    "listes": 128,
+    "actifs": 114646,
+    "octets": 345730
+   },
+   "1005": {
+    "listes": 128,
+    "actifs": 114522,
+    "octets": 345358
+   },
+   "1006": {
+    "listes": 128,
+    "actifs": 114650,
+    "octets": 345742
+   },
+   "1007": {
+    "listes": 128,
+    "actifs": 114633,
+    "octets": 345691
+   },
+   "1008": {
+    "listes": 128,
+    "actifs": 114526,
+    "octets": 345370
+   },
+   "1009": {
+    "listes": 128,
+    "actifs": 114612,
+    "octets": 345628
+   },
+   "1010": {
+    "listes": 128,
+    "actifs": 114649,
+    "octets": 345739
+   },
+   "1011": {
+    "listes": 128,
+    "actifs": 114653,
+    "octets": 345751
+   },
+   "1012": {
+    "listes": 128,
+    "actifs": 114649,
+    "octets": 345739
+   },
+   "1013": {
+    "listes": 128,
+    "actifs": 114649,
+    "octets": 345739
+   },
+   "1014": {
+    "listes": 128,
+    "actifs": 114646,
+    "octets": 345730
+   },
+   "1015": {
+    "listes": 128,
+    "actifs": 114648,
+    "octets": 345736
+   },
+   "1016": {
+    "listes": 128,
+    "actifs": 114649,
+    "octets": 345739
+   },
+   "1017": {
+    "listes": 128,
+    "actifs": 114637,
+    "octets": 345703
+   },
+   "1018": {
+    "listes": 128,
+    "actifs": 114638,
+    "octets": 345706
+   },
+   "1019": {
+    "listes": 128,
+    "actifs": 114643,
+    "octets": 345721
+   },
+   "1020": {
+    "listes": 128,
+    "actifs": 114656,
+    "octets": 345760
+   },
+   "1021": {
+    "listes": 128,
+    "actifs": 114640,
+    "octets": 345712
+   },
+   "1022": {
+    "listes": 128,
+    "actifs": 114674,
+    "octets": 345814
+   },
+   "1023": {
+    "listes": 128,
+    "actifs": 114671,
+    "octets": 345805
+   }
+  }
+ },
+ "derive_30b": {
+  "avertissement": "DÉRIVÉ : table des tenseurs GGUF + dimensions lues par le moteur ; ce n'est pas un run",
+  "modele": "qwen3-30b-a3b-Q4_K_M.gguf",
+  "octets_fichier": 18556686752,
+  "couches": 48,
+  "hidden": 2048,
+  "experts": 128,
+  "top_k": 8,
+  "somme_tenseurs_octets": 18551000000,
+  "controle_somme": "18,551 Go de tenseurs contre 18,557 Go de fichier (6 Mo d'en-tête/métadonnées)",
+  "expert_moyen_octets": 2857000,
+  "experts_par_jeton_octets": 1097000000,
+  "experts_par_passe_192_octets": 210624000000,
+  "experts_par_passe_sur_fichier": 11.35,
+  "experts_par_passe_sur_poids_experts": 12.0,
+  "activations_par_jeton_octets": 12288,
+  "activations_par_passe_192_octets": 113246208,
+  "activations_par_passe_sur_fichier_pct": 0.61,
+  "frontiere_1_coupe_par_jeton_octets": 8192,
+  "frontiere_1_coupe_par_passe_192_octets": 1572864,
+  "seuil_amortissement_activations_jetons": 31461,
+  "seuil_amortissement_experts_jetons": 16.0,
+  "ram_machine_Go": 125,
+  "ram_disponible_Go": 72
+ },
+ "experts_30b_une_couche": {
+  "avertissement": "run réel, 1 couche, 8 jetons ; la PPL (141107,8899) n'a pas de sens sans tête et n'est pas un contrôle",
+  "commande": "DRAVE_TRACE_EXPERTS=... DRAVE_TRACE_EXPERTS_ORDRE=1 drave 30B --ppl /tmp/ids30.txt --limit 8 --ctx 32 --threads 8 --couches 0:1",
+  "mur_s": 10.11,
+  "chargement_annonce_s": 9.19,
+  "calcul_s": 0.4,
+  "lus_blocs512": 3563560,
+  "lus_GiB": 1.7,
+  "rss_Mio": 1992.0,
+  "routage": {
+   "lignes": 8,
+   "selections": 64,
+   "experts_distincts": 43,
+   "expert_14_choisi": 7,
+   "octets_touches_couche_0": 195821568
+  }
+ },
+ "limites": [
+  "un seul modèle et une seule quantification (Q8_0) : la densité de 99,95 % est celle de la trace 8 bits",
+  "la trace enregistre le vecteur quantifié (i16, 3 o/activation), pas l'état f32",
+  "deux joints par couche (entrée de bloc base 0, entrée de FFN base 1000) : 5 400 o/bloc/jeton est un choix de comptage",
+  "128 jetons, une machine, 3 répétitions : le coût de la trace (+0,17 s) est dans le bruit",
+  "le 30B est dérivé de la table des tenseurs, pas compté par le moteur (le 1,097 Go/jeton est le chiffre A2.6)",
+  "les hyper-connexions ne sont pas mesurées : aucun modèle V4.1 local, aucun compteur de flux HC",
+  "les frontières ne sont pesées ni en octets ni en temps : seule la taille de l'état est dérivée"
+ ],
+ "prochaine_action": [
+  "chronomètre par couche dans forward (4 postes × 48 couches)",
+  "compteur d'octets dans Vue4/CacheExpertsRam : remplacer le 1,097 Go/jeton dérivé par un compteur de run",
+  "flux HC : compter hc copies × hidden × raccords quand un V4.1 est local",
+  "peser pas_aval(frontiere) en octets et en temps sur le petit modèle",
+  "trace v3 (DRAVE_TRACE_BLOCS=1) : comparer 2 o/activation à 3 o"
+ ],
+ "fichiers": {
+  "rapport": "reports/rapport-flux-a6.2.md",
+  "json": "reports/flux-a6.2.json",
+  "mesures_brutes": "work/flux-a6.2/mesures.json",
+  "traces": "work/flux-a6.2/*.drvf",
+  "routage": "work/flux-a6.2/routage30.txt"
+ }
+}

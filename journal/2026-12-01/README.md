@@ -43,6 +43,14 @@ propre. Limites : 8 textes, l'anglais seulement (le décomposeur est anglais), u
 [OCR pool](../../reports/pont-dhatu-v14-ocr-pool.json).
 
 
+**A6.2 — le flux, mesuré à part du chargement.** Sur le petit modèle (0,53 Go, 24 couches), une
+passe de 128 jetons **écrit 16 592 092 o** d'activations (**3,12 %** du fichier) pendant qu'elle
+**lit 502,7 Mio** pour charger ; la trace ne change **ni la PPL (22,7321) ni un octet lu** —
+1 029 496 blocs froids, 0 chaud. Le joint experts du 30B fait **210,6 Go par passe de 192
+jetons** (11,4× le fichier, 12,0× les poids experts) **en RAM**, jamais sur le disque : c'est la
+**correction d'A6.2** (17,3 Go lus = le chargement). Négatifs nommés : hyper-connexions non
+mesurées, frontières non pesées. [Fiche](../../reports/rapport-flux-a6.2.md).
+
 **Phase D — le retrieval par titre.** Le RAG butait sur le retrieval (70 % @3). En retirant les
 **mots de la question** du BM25 (+10) puis en ajoutant le **titre** (IDF des jetons du chemin,
 +26) et en **fusionnant** les deux (RRF), le bon document est dans le top 3 **100 %** des 50
