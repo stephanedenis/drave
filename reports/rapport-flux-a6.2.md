@@ -108,7 +108,7 @@ sont pas un run.
 
 | flux | par jeton | par passe de 192 jetons | / fichier (18,56 Go) |
 |---|---:|---:|---:|
-| **activations** (2 joints × 2048 × 3 o) | 12 288 o | **113,2 Mo** | 0,61 % |
+| **activations** (2 joints × 2048 × 3 o) | 12 288 o **(par couche)** | **113,2 Mo** (× 48 couches) | 0,61 % |
 | **experts routés** (8 × 2,857 Mo × 48) | **1,097 Go** | **210,6 Go** | **11,4×** |
 | état de frontière (1 coupe, 2048 f32) | 8 192 o | 1,5 Mio | 0,008 % |
 

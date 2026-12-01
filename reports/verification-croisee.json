@@ -1,0 +1,861 @@
+{
+ "schema": "drave.verification-croisee",
+ "version": 1,
+ "date": "2026-12-01",
+ "objet": "vérification croisée des six résultats du 2026-12-01",
+ "methode": "ré-exécution des mesures légères, recomptage depuis les artefacts bruts, recalcul indépendant des textes stockés, vérification des sha256 et des commandes de reproduction ; les mesures lourdes sont auditées, pas refaites",
+ "auteur": "sous-agent de vérification",
+ "fiches": [
+  {
+   "id": "flux-a6.2",
+   "titre": "A6.2 — le flux d'activations mesuré à part du chargement",
+   "fichiers": [
+    "reports/rapport-flux-a6.2.md",
+    "reports/flux-a6.2.json"
+   ],
+   "chiffre_cle": "16 592 092 o d'activations pour 128 jetons",
+   "checks": [
+    {
+     "id": "1.1",
+     "chiffre": "octets de flux",
+     "annonce": "16 592 092 o pour 128 jetons",
+     "methode": "ré-exécution de la passe C avec trace (work/verification-croisee/verif.drvf) ; taille de C.drvf ; somme des 48 joints + en-tête de 16 o",
+     "resultat": "concordant",
+     "ecart": "16 592 092 o exactement, trois mesures indépendantes",
+     "sur_pieces": false
+    },
+    {
+     "id": "1.2",
+     "chiffre": "octets lus à froid",
+     "annonce": "502,7 Mio",
+     "methode": "1 029 496 blocs de 512 o dans les 15 fichiers .temps froids",
+     "resultat": "concordant",
+     "ecart": "527 102 952 o = 502,68 Mio",
+     "sur_pieces": false
+    },
+    {
+     "id": "1.3",
+     "chiffre": "perplexité",
+     "annonce": "22,7321",
+     "methode": "18 journaux de passe (A–E, G, 12 répétitions) + passe rejouée",
+     "resultat": "concordant",
+     "ecart": "22,7321 partout (127 jetons notés)",
+     "sur_pieces": false
+    },
+    {
+     "id": "1.4",
+     "chiffre": "part du fichier",
+     "annonce": "3,12 %",
+     "methode": "16 592 092 / 531 068 480",
+     "resultat": "concordant",
+     "ecart": "3,1243 %",
+     "sur_pieces": false
+    },
+    {
+     "id": "1.5",
+     "chiffre": "listes, actifs, densité",
+     "annonce": "6 144 listes ; 5 502 020 actifs ; 99,95 %",
+     "methode": "somme des 48 entrées par_couche du JSON",
+     "resultat": "concordant",
+     "ecart": "6 144 ; 5 502 020 ; 99,9454 %",
+     "sur_pieces": false
+    },
+    {
+     "id": "1.6",
+     "chiffre": "octets par couche",
+     "annonce": "691 337 o (689 117–691 613 ; 0,36 %)",
+     "methode": "somme des deux joints (base 0 et base 1000) pour chacune des 24 couches",
+     "resultat": "concordant",
+     "ecart": "691 336,5 o ; 689 117–691 613 ; 0,362 %",
+     "sur_pieces": false
+    },
+    {
+     "id": "1.7",
+     "chiffre": "couche 0 seule",
+     "annonce": "343 322 o",
+     "methode": "taille du fichier E.drvf",
+     "resultat": "concordant",
+     "ecart": "343 322 o = 2,07 % du total (1/48 = 2,08 %)",
+     "sur_pieces": false
+    },
+    {
+     "id": "1.8",
+     "chiffre": "couche 99 absente",
+     "annonce": "16 o",
+     "methode": "taille du fichier G.drvf",
+     "resultat": "concordant",
+     "ecart": "16 o, 0 liste",
+     "sur_pieces": false
+    },
+    {
+     "id": "1.9",
+     "chiffre": "passe de 32 jetons",
+     "annonce": "PPL 26,5973 ; 502,7 Mio lus",
+     "methode": "journal F_froid_32",
+     "resultat": "concordant",
+     "ecart": "identique",
+     "sur_pieces": false
+    },
+    {
+     "id": "1.10",
+     "chiffre": "routage 30B",
+     "annonce": "43 experts distincts ; expert 14 choisi 7 fois",
+     "methode": "recompte des 8 lignes × 8 experts de routage30.txt",
+     "resultat": "concordant",
+     "ecart": "64 choix, 43 distincts, expert 14 : 7",
+     "sur_pieces": false
+    },
+    {
+     "id": "1.11",
+     "chiffre": "experts 30B par passe",
+     "annonce": "210,6 Go ; 11,35× le fichier",
+     "methode": "2 857 000 × 8 × 48 × 192 = 210 640 896 000 o ; / 18 556 686 752",
+     "resultat": "concordant",
+     "ecart": "11,35×",
+     "sur_pieces": false
+    },
+    {
+     "id": "1.12",
+     "chiffre": "activations 30B par passe",
+     "annonce": "113,2 Mo ; 0,61 %",
+     "methode": "12 288 × 48 × 192 = 113 246 208 o ; / 18 556 686 752",
+     "resultat": "concordant",
+     "ecart": "0,61 %",
+     "sur_pieces": false
+    },
+    {
+     "id": "1.13",
+     "chiffre": "activations 30B « par jeton »",
+     "annonce": "12 288 o",
+     "methode": "12 288 × 192 = 2 359 296 o, à comparer aux 113,2 Mo de la passe",
+     "resultat": "discordant",
+     "ecart": "facteur 48 : 12 288 o est par jeton ET par couche ; la colonne devrait dire 589 824 o par jeton (48 couches) ou « par couche »",
+     "sur_pieces": false
+    },
+    {
+     "id": "1.14",
+     "chiffre": "seuils d'amortissement 30B",
+     "annonce": "31 461 jetons (activations) ; 16 jetons (experts)",
+     "methode": "18 556 686 752 / 48 / 12 288 ; 18 556 686 752 / 1 097 088 000",
+     "resultat": "concordant",
+     "ecart": "31 461 ; 16,91 arrondi à 16",
+     "sur_pieces": false
+    }
+   ],
+   "discordances": [
+    "La ligne « activations » du tableau dérivé du 30B (§5) donne 12 288 o « par jeton » et 113,2 Mo « par passe de 192 jetons » : le premier est par couche, le second somme 48 couches (facteur 48). Le total de passe et le 0,61 % sont justes ; c'est la colonne qui est mal nommée.",
+    "Le JSON porte par_couche_octets_min = 343 306 et max = 345 826 (par joint), alors que la moyenne 691 337 et les bornes de la fiche (689 117–691 613) sont par couche (deux joints) : mêmes données, deux granularités."
+   ],
+   "non_couvert": [
+    "L'expert moyen de 2 857 000 o n'a pas été recalculé depuis la table des tenseurs GGUF (donnée dérivée).",
+    "La passe experts du 30B (10,11 s) n'a pas été rejouée ; seuls les chiffres de routage du fichier ont été recomptés.",
+    "Les temps par poste (projets-attn, rope, attention, proj+mlp) et le débit de 7 Go/s ne sont pas vérifiés."
+   ]
+  },
+  {
+   "id": "palier1-banc",
+   "titre": "Palier 1 — 50 octets sur trois prompts",
+   "fichiers": [
+    "reports/rapport-palier1-banc.md",
+    "reports/palier1-banc.json"
+   ],
+   "chiffre_cle": "V14 génération 0,715 greedy / 0,539 top-40 ; référence 34 M 0,188 / 0,067",
+   "checks": [
+    {
+     "id": "2.1",
+     "chiffre": "V14 palier 1, greedy",
+     "annonce": "0,715",
+     "methode": "recomptage depuis les 3 textes stockés dans le JSON, lexique V14 (22 882 mots), même tokenisation (split, ponctuation retirée, minuscules), moyenne des 3 taux",
+     "resultat": "concordant",
+     "ecart": "0,7146 → 0,715",
+     "sur_pieces": false
+    },
+    {
+     "id": "2.2",
+     "chiffre": "V14 palier 1, top-40/0,5",
+     "annonce": "0,539",
+     "methode": "idem",
+     "resultat": "concordant",
+     "ecart": "0,5386 → 0,539",
+     "sur_pieces": false
+    },
+    {
+     "id": "2.3",
+     "chiffre": "V14 référence 34 M, greedy",
+     "annonce": "0,188",
+     "methode": "idem",
+     "resultat": "concordant",
+     "ecart": "0,1875 → 0,188",
+     "sur_pieces": false
+    },
+    {
+     "id": "2.4",
+     "chiffre": "V14 référence 34 M, top-40/0,5",
+     "annonce": "0,067",
+     "methode": "idem",
+     "resultat": "concordant",
+     "ecart": "0,0667 → 0,067",
+     "sur_pieces": false
+    },
+    {
+     "id": "2.5",
+     "chiffre": "V14 contrôles négatifs",
+     "annonce": "0,000",
+     "methode": "idem (3 textes du contrôle aléatoire)",
+     "resultat": "concordant",
+     "ecart": "0,0000",
+     "sur_pieces": false
+    },
+    {
+     "id": "2.6",
+     "chiffre": "PPL des deux modèles",
+     "annonce": "3,0209 (73 M) ; 2,4038 (34 M)",
+     "methode": "lecture des sidecars .pt.json",
+     "resultat": "concordant",
+     "ecart": "3,020858… ; 2,403826…",
+     "sur_pieces": true
+    },
+    {
+     "id": "2.7",
+     "chiffre": "paramètres",
+     "annonce": "73 366 568 ; 34 301 224",
+     "methode": "lecture des sidecars",
+     "resultat": "concordant",
+     "ecart": "identiques",
+     "sur_pieces": true
+    },
+    {
+     "id": "2.8",
+     "chiffre": "corpus d'entraînement du palier 1",
+     "annonce": "3 691 727 067 o",
+     "methode": "stat du fichier data/corpus_wiki_fr_palier1/train.txt",
+     "resultat": "concordant",
+     "ecart": "identique",
+     "sur_pieces": false
+    },
+    {
+     "id": "2.9",
+     "chiffre": "répétition trigrammes",
+     "annonce": "2 / 1 / 2 / 1 ; max 2",
+     "methode": "agrégats et textes du JSON",
+     "resultat": "concordant",
+     "ecart": "identique",
+     "sur_pieces": false
+    },
+    {
+     "id": "2.10",
+     "chiffre": "boucles greedy",
+     "annonce": "2 des 3 sorties bouclent",
+     "methode": "inspection des 3 textes : « Jean Bertrand » ×2 et « de Paris et de la commune » ×2",
+     "resultat": "concordant",
+     "ecart": "2 segments ≥ 12 o",
+     "sur_pieces": false
+    },
+    {
+     "id": "2.11",
+     "chiffre": "reproductibilité de la référence",
+     "annonce": "2 runs identiques au bit",
+     "methode": "comparaison de work/palier1-banc/mesures.json et mesures-reference.json",
+     "resultat": "concordant",
+     "ecart": "textes générés identiques pour greedy et top-40",
+     "sur_pieces": false
+    },
+    {
+     "id": "2.12",
+     "chiffre": "rejeu torch 34 M",
+     "annonce": "64/64 octets identiques",
+     "methode": "le texte attendu est bien présent dans reports/banc-generation-34m-64o.json ; rejeu non ré-exécuté (python torch absent)",
+     "resultat": "concordant",
+     "ecart": "pièces cohérentes ; exécution non refaite",
+     "sur_pieces": true
+    },
+    {
+     "id": "2.13",
+     "chiffre": "cohérence 0/3",
+     "annonce": "0/3 au sens strict",
+     "methode": "jugement manuel, non reproductible par un script",
+     "resultat": "non_verifiable",
+     "ecart": "les textes sont présents et le jugement est cohérent, mais il reste subjectif",
+     "sur_pieces": false
+    },
+    {
+     "id": "2.14",
+     "chiffre": "verbatim de la référence 34 M",
+     "annonce": "« esta dome… » (greedy)",
+     "methode": "comparaison du texte affiché avec texte_complet / texte_genere du JSON",
+     "resultat": "concordant_nuance",
+     "ecart": "la colonne 34 M inclut le « est » du prompt ; le texte généré commence à « a dome… » ; aucune incidence sur les taux",
+     "sur_pieces": false
+    }
+   ],
+   "discordances": [
+    "Présentation seulement : dans le tableau §3, les lignes du 34 M incluent le « est » du prompt (« esta dome… ») alors que les lignes du palier 1 ne l'incluent pas. Le JSON stocke bien 50 octets générés ; les métriques sont calculées sur ces 50 octets."
+   ],
+   "non_couvert": [
+    "La génération complète (367,86 s pour 3 sorties du 73 M) n'a pas été rejouée : l'audit porte sur les textes stockés, les sidecars et la cohérence interne.",
+    "La parité numpy ↔ torch du 73 M reste non vérifiable (torch absent) ; seule celle du 34 M est enregistrée.",
+    "Le jugement 0/3 est manuel ; aucun détecteur automatique de cohérence n'est fourni.",
+    "La fenêtre 256 annoncée par la fiche n'a pas été relue dans le .pt (le sidecar ne porte pas window)."
+   ]
+  },
+  {
+   "id": "porte-n2",
+   "titre": "N2 — la porte propre outillée",
+   "fichiers": [
+    "reports/rapport-porte-n2.md",
+    "reports/porte-n2.json",
+    "tools/porte-n2.sh"
+   ],
+   "chiffre_cle": "2,7856 deux fois, test 2,8566, permuté 1 636,1104",
+   "checks": [
+    {
+     "id": "3.1",
+     "chiffre": "PPL val",
+     "annonce": "2,7856",
+     "methode": "ré-exécution complète de tools/porte-n2.sh (26,7 s)",
+     "resultat": "concordant",
+     "ecart": "2,7856",
+     "sur_pieces": false
+    },
+    {
+     "id": "3.2",
+     "chiffre": "PPL val, deuxième exécution",
+     "annonce": "2,7856",
+     "methode": "même exécution, processus séparé",
+     "resultat": "concordant",
+     "ecart": "2,7856 ; déterminisme",
+     "sur_pieces": false
+    },
+    {
+     "id": "3.3",
+     "chiffre": "PPL test",
+     "annonce": "2,8566",
+     "methode": "même porte, split test",
+     "resultat": "concordant",
+     "ecart": "2,8566",
+     "sur_pieces": false
+    },
+    {
+     "id": "3.4",
+     "chiffre": "contrôle permuté",
+     "annonce": "1 636,1104",
+     "methode": "même porte, graine 0",
+     "resultat": "concordant",
+     "ecart": "1 636,1104",
+     "sur_pieces": false
+    },
+    {
+     "id": "3.5",
+     "chiffre": "sha256 du checkpoint",
+     "annonce": "37c5673b…eefc",
+     "methode": "sha256sum work/n2ac/propre512-8k.pt (137 248 474 o)",
+     "resultat": "concordant",
+     "ecart": "identique",
+     "sur_pieces": false
+    },
+    {
+     "id": "3.6",
+     "chiffre": "sha256 du corpus",
+     "annonce": "d9ffb0bb… ; 566d467e…",
+     "methode": "sha256sum data/corpus_propre/val.txt et test.txt",
+     "resultat": "concordant",
+     "ecart": "identiques",
+     "sur_pieces": false
+    },
+    {
+     "id": "3.7",
+     "chiffre": "sha256 du DRVM",
+     "annonce": "b2034de3…8bcf",
+     "methode": "sha256sum work/n2ac/propre512-8k.drvm",
+     "resultat": "concordant",
+     "ecart": "identique",
+     "sur_pieces": false
+    },
+    {
+     "id": "3.8",
+     "chiffre": "durée de la porte",
+     "annonce": "27 s",
+     "methode": "chronométrage de la ré-exécution",
+     "resultat": "concordant",
+     "ecart": "26,7 s",
+     "sur_pieces": false
+    },
+    {
+     "id": "3.9",
+     "chiffre": "marge de non-régression",
+     "annonce": "0,0144",
+     "methode": "2,80 − 2,7856",
+     "resultat": "concordant",
+     "ecart": "0,0144",
+     "sur_pieces": false
+    },
+    {
+     "id": "3.10",
+     "chiffre": "manque du seuil chantier",
+     "annonce": "0,2856",
+     "methode": "2,7856 − 2,50",
+     "resultat": "concordant",
+     "ecart": "0,2856",
+     "sur_pieces": false
+    },
+    {
+     "id": "3.11",
+     "chiffre": "mesures du palier 1 dans la porte (RoPE)",
+     "annonce": "34,4472 (val, deux fois) ; 33,0432 (test) ; 194,9952 (permuté)",
+     "methode": "lecture de work/porte-n2/palier1-mesure.json ; non ré-exécutées",
+     "resultat": "concordant",
+     "ecart": "identiques au JSON ; exécution non refaite",
+     "sur_pieces": true
+    },
+    {
+     "id": "3.12",
+     "chiffre": "mesure du palier 1 au mètre absolu",
+     "annonce": "13,4683 (1 024 octets)",
+     "methode": "recherche de la valeur dans work/porte-n2/ et reports/porte-n2.json",
+     "resultat": "non_verifie",
+     "ecart": "valeur absente des artefacts de la porte ; non retrouvée, donc non contrôlée",
+     "sur_pieces": false
+    }
+   ],
+   "discordances": [],
+   "non_couvert": [
+    "Les mesures du palier 1 (13,4683 en absolu, 34,4472 en RoPE) n'ont pas été rejouées ; seules les traces JSON sont cohérentes.",
+    "La porte n'a pas été testée sur une autre machine ; le JSON note déjà que work/ et data/ sont gitignorés."
+   ]
+  },
+  {
+   "id": "livres-paralleles",
+   "titre": "D — les livres parallèles Wikisource/Gutenberg",
+   "fichiers": [
+    "reports/rapport-livres-paralleles.md",
+    "reports/livres-paralleles.json"
+   ],
+   "chiffre_cle": "5 paires, 7 330 954 o, 1 226 225 mots",
+   "checks": [
+    {
+     "id": "4.1",
+     "chiffre": "nombre de paires",
+     "annonce": "5",
+     "methode": "comptage des entrées de oeuvres",
+     "resultat": "concordant",
+     "ecart": "5",
+     "sur_pieces": false
+    },
+    {
+     "id": "4.2",
+     "chiffre": "octets des 10 volumes",
+     "annonce": "7 330 954 o",
+     "methode": "somme des tailles des 10 fichiers data/livres_paralleles/*/*.txt",
+     "resultat": "concordant",
+     "ecart": "7 330 954 o",
+     "sur_pieces": false
+    },
+    {
+     "id": "4.3",
+     "chiffre": "mots des 10 volumes",
+     "annonce": "1 226 225 mots",
+     "methode": "recomptage avec la regex du JSON (apostrophes et traits d'union dans le mot)",
+     "resultat": "concordant",
+     "ecart": "1 226 225 mots",
+     "sur_pieces": false
+    },
+    {
+     "id": "4.4",
+     "chiffre": "sha256 des 10 volumes",
+     "annonce": "10 empreintes",
+     "methode": "sha256sum des 10 fichiers",
+     "resultat": "concordant",
+     "ecart": "10/10 identiques",
+     "sur_pieces": false
+    },
+    {
+     "id": "4.5",
+     "chiffre": "sha256 du corpus « vérifié »",
+     "annonce": "11 empreintes",
+     "methode": "sha256sum des 11 fichiers Panini/data/gutenberg_multilingual_verified/",
+     "resultat": "concordant",
+     "ecart": "11/11 identiques",
+     "sur_pieces": false
+    },
+    {
+     "id": "4.6",
+     "chiffre": "faux du corpus vérifié",
+     "annonce": "3/11",
+     "methode": "inspection des en-têtes : Vocations Explained (dracula_fr), Library Work with Children (metamorphosis_de), Pride and Prejudice anglais (pride_prejudice_de)",
+     "resultat": "concordant",
+     "ecart": "les 3 sont bien d'autres œuvres ou une autre langue",
+     "sur_pieces": false
+    },
+    {
+     "id": "4.7",
+     "chiffre": "ratios de mots",
+     "annonce": "0,262 ; 1,522 ; 0,858 ; 1,109 ; 1,115",
+     "methode": "division des comptes de mots du JSON",
+     "resultat": "concordant",
+     "ecart": "0,2624 ; 1,5217 ; 0,8581 ; 1,1093 ; 1,1145",
+     "sur_pieces": false
+    },
+    {
+     "id": "4.8",
+     "chiffre": "11 livres Wikisource",
+     "annonce": "8 756 698 o ; 1 379 587 mots ; 11 sha256",
+     "methode": "recomptage des 11 fichiers et de leurs empreintes",
+     "resultat": "concordant",
+     "ecart": "totaux et 11 sha256 exacts",
+     "sur_pieces": false
+    },
+    {
+     "id": "4.9",
+     "chiffre": "octets vrais / faux du corpus vérifié",
+     "annonce": "3 368 531 o vrais ; 1 602 551 o faux",
+     "methode": "somme des tailles des 8 vrais et des 3 faux",
+     "resultat": "concordant",
+     "ecart": "identiques",
+     "sur_pieces": false
+    },
+    {
+     "id": "4.10",
+     "chiffre": "chapitres de Monte-Cristo",
+     "annonce": "31 chapitres FR / 117 EN",
+     "methode": "comptage de chapitres non refait",
+     "resultat": "non_verifie",
+     "ecart": "seul le JSON l'affirme ; non contrôlé indépendamment",
+     "sur_pieces": false
+    },
+    {
+     "id": "4.11",
+     "chiffre": "faux distincts et copies",
+     "annonce": "5 textes faux distincts, 6 copies",
+     "methode": "non recompté",
+     "resultat": "non_verifie",
+     "ecart": "donnée du JSON",
+     "sur_pieces": false
+    }
+   ],
+   "discordances": [],
+   "non_couvert": [
+    "Le comptage des chapitres et scènes (Monte-Cristo 31/117, Roméo 24/24, Crime 39/40) n'a pas été refait.",
+    "La détection de langue n'a pas été rejouée ; les 3 faux du corpus vérifié sont établis par leur page de titre.",
+    "Le réseau Gutenberg (503, retry-after 21600) n'a pas été retesté."
+   ]
+  },
+  {
+   "id": "ocr-seuil",
+   "titre": "R4.4 — le seuil des textes courts",
+   "fichiers": [
+    "reports/rapport-ocr-seuil.md",
+    "reports/ocr-seuil.json",
+    "work/ocr-seuil/"
+   ],
+   "chiffre_cle": "645 documents, 0 ≥ 50 caractères, 520 à 0, 605 sources pdf",
+   "checks": [
+    {
+     "id": "5.1",
+     "chiffre": "documents du lot",
+     "annonce": "645",
+     "methode": "lignes de reocr-0.jsonl + reocr-1.jsonl",
+     "resultat": "concordant",
+     "ecart": "645",
+     "sur_pieces": false
+    },
+    {
+     "id": "5.2",
+     "chiffre": "documents ≥ 50 car.",
+     "annonce": "0",
+     "methode": "maximum des car_total",
+     "resultat": "concordant",
+     "ecart": "0 ; maximum 48",
+     "sur_pieces": false
+    },
+    {
+     "id": "5.3",
+     "chiffre": "documents à 0 car.",
+     "annonce": "520",
+     "methode": "comptage des car_total == 0",
+     "resultat": "concordant",
+     "ecart": "520",
+     "sur_pieces": false
+    },
+    {
+     "id": "5.4",
+     "chiffre": "distribution",
+     "annonce": "44 / 55 / 7 / 19",
+     "methode": "reclassement des car_total",
+     "resultat": "concordant",
+     "ecart": "1–9 : 44 ; 10–19 : 55 ; 20–29 : 7 ; 30–49 : 19",
+     "sur_pieces": false
+    },
+    {
+     "id": "5.5",
+     "chiffre": "caractères du lot",
+     "annonce": "1 909 car. ; max 48",
+     "methode": "somme et maximum des car_total",
+     "resultat": "concordant",
+     "ecart": "1 909 ; 48",
+     "sur_pieces": false
+    },
+    {
+     "id": "5.6",
+     "chiffre": "sources pdf",
+     "annonce": "605",
+     "methode": "comptage de source == pdf dans classification.jsonl",
+     "resultat": "concordant",
+     "ecart": "605",
+     "sur_pieces": false
+    },
+    {
+     "id": "5.7",
+     "chiffre": "empreintes MD5",
+     "annonce": "617 uniques ; 28 doublons",
+     "methode": "recomptage de work/ocr-seuil/dedup.json",
+     "resultat": "concordant",
+     "ecart": "617 ; 28",
+     "sur_pieces": false
+    },
+    {
+     "id": "5.8",
+     "chiffre": "sources présentes",
+     "annonce": "947/947 fichiers présents",
+     "methode": "os.path.exists sur les 947 chemins de classification.jsonl",
+     "resultat": "concordant",
+     "ecart": "947/947",
+     "sur_pieces": false
+    },
+    {
+     "id": "5.9",
+     "chiffre": "pages",
+     "annonce": "1 266 pages ; 628 documents à 1 page",
+     "methode": "somme des pages de classification.jsonl",
+     "resultat": "concordant",
+     "ecart": "1 266 ; 628",
+     "sur_pieces": false
+    },
+    {
+     "id": "5.10",
+     "chiffre": "réconciliation des classes",
+     "annonce": "645 + 211 + 91 = 947",
+     "methode": "comptage des trois classes",
+     "resultat": "concordant",
+     "ecart": "645 + 211 + 91 = 947",
+     "sur_pieces": false
+    },
+    {
+     "id": "5.11",
+     "chiffre": "succès courts",
+     "annonce": "28 documents, 51–148 car., 2 496 car., 18 ≤ 100",
+     "methode": "recomptage de reocr-succes.jsonl",
+     "resultat": "concordant",
+     "ecart": "28 ; 51–148 ; 2 496 ; 18",
+     "sur_pieces": false
+    },
+    {
+     "id": "5.12",
+     "chiffre": "index de campagne",
+     "annonce": "1 232 lignes",
+     "methode": "wc -l work/dossier-vivant/ocr-index.jsonl",
+     "resultat": "concordant",
+     "ecart": "1 232",
+     "sur_pieces": false
+    },
+    {
+     "id": "5.13",
+     "chiffre": "fichiers nommés f*.pdf",
+     "annonce": "605 f*.pdf",
+     "methode": "comptage des basenames f*.pdf du lot",
+     "resultat": "concordant_nuance",
+     "ecart": "611 basenames f*.pdf : 605 de source pdf + 6 importés de la bibliothèque",
+     "sur_pieces": false
+    },
+    {
+     "id": "5.14",
+     "chiffre": "coût du ré-OCR",
+     "annonce": "457,4 s ; 0,71 s/document",
+     "methode": "non refait ; 457,4 / 645 = 0,709",
+     "resultat": "non_verifie",
+     "ecart": "arithmétique cohérente, exécution non refaite",
+     "sur_pieces": false
+    }
+   ],
+   "discordances": [
+    "Libellé : « 605 f*.pdf » désigne 605 documents de source `pdf` ; 611 fichiers ont un basename f*.pdf (6 viennent de la bibliothèque, ce que la fiche dit par ailleurs §2). Aucun chiffre faux, mais la parenthèse « les f*.pdf » est ambiguë."
+   ],
+   "non_couvert": [
+    "Le ré-OCR des 645 documents (457 s) n'a pas été refait ; les textes et les car_total viennent des JSONL produits le 01/12.",
+    "La fidélité (WER) n'est pas mesurée, comme la fiche le dit déjà.",
+    "Le classement pdfinfo parallèle (1 faux « sans pages ») n'a pas été rejoué."
+   ]
+  },
+  {
+   "id": "banc-rag-contenu",
+   "titre": "Phase D — le banc RAG à gold de contenu",
+   "fichiers": [
+    "reports/rapport-banc-rag-contenu.md",
+    "reports/banc-rag-contenu.json"
+   ],
+   "chiffre_cle": "retrieval@3 100 %, réponse@1 84 %, fidélité@1 96 %, 2/2 refus",
+   "checks": [
+    {
+     "id": "6.1",
+     "chiffre": "retrieval@3 fusion",
+     "annonce": "100 % (25/25)",
+     "methode": "recomptage des 25 questions : rangs.fusion ≤ 3",
+     "resultat": "concordant",
+     "ecart": "25/25",
+     "sur_pieces": false
+    },
+    {
+     "id": "6.2",
+     "chiffre": "réponse@1",
+     "annonce": "84 % (21/25)",
+     "methode": "classe == juste sur la première répétition",
+     "resultat": "concordant",
+     "ecart": "21/25",
+     "sur_pieces": false
+    },
+    {
+     "id": "6.3",
+     "chiffre": "fidélité@1",
+     "annonce": "96 % (24/25)",
+     "methode": "fidelite == true sur la première répétition",
+     "resultat": "concordant",
+     "ecart": "24/25",
+     "sur_pieces": false
+    },
+    {
+     "id": "6.4",
+     "chiffre": "contrôle négatif",
+     "annonce": "2/2 refus",
+     "methode": "les deux négatifs refusés aux 3 répétitions",
+     "resultat": "concordant",
+     "ecart": "2/2",
+     "sur_pieces": false
+    },
+    {
+     "id": "6.5",
+     "chiffre": "questions et documents",
+     "annonce": "25 questions sur 25 documents distincts",
+     "methode": "comptage des doc_id et relpath distincts",
+     "resultat": "concordant",
+     "ecart": "25 et 25",
+     "sur_pieces": false
+    },
+    {
+     "id": "6.6",
+     "chiffre": "retrieval par mode",
+     "annonce": "BM25 96 % ; titre 88 % ; fusion auteur 92 %",
+     "methode": "recomptage rangs ≤ 3",
+     "resultat": "concordant",
+     "ecart": "24/25 ; 22/25 ; 23/25",
+     "sur_pieces": false
+    },
+    {
+     "id": "6.7",
+     "chiffre": "passage et preuve",
+     "annonce": "passage@1 100 % ; passage-preuve 88 % ; preuve_top 88 %",
+     "methode": "recomptage des booléens",
+     "resultat": "concordant",
+     "ecart": "25/25 ; 22/25 ; 22/25",
+     "sur_pieces": false
+    },
+    {
+     "id": "6.8",
+     "chiffre": "citation@1",
+     "annonce": "84 % (21/25)",
+     "methode": "cite_gold sur la première répétition",
+     "resultat": "concordant",
+     "ecart": "21/25",
+     "sur_pieces": false
+    },
+    {
+     "id": "6.9",
+     "chiffre": "temps par réponse",
+     "annonce": "602 ms",
+     "methode": "moyenne des ms de la première répétition",
+     "resultat": "concordant",
+     "ecart": "601,8 ms ; les 3 répétitions donnent 442,9 ms (les suivantes sont plus rapides)",
+     "sur_pieces": false
+    },
+    {
+     "id": "6.10",
+     "chiffre": "stabilité des 3 répétitions",
+     "annonce": "même classe pour les 25 questions",
+     "methode": "aucune question à classes mixtes",
+     "resultat": "concordant",
+     "ecart": "0 question mixte",
+     "sur_pieces": false
+    },
+    {
+     "id": "6.11",
+     "chiffre": "fidélité des réponses non refusées",
+     "annonce": "95,5 % (21/22)",
+     "methode": "21 fidèles sur 22 non-refusés",
+     "resultat": "concordant",
+     "ecart": "0,9545",
+     "sur_pieces": false
+    },
+    {
+     "id": "6.12",
+     "chiffre": "citations manquantes",
+     "annonce": "Q3, Q18, Q25 justes non citées",
+     "methode": "recomptage des justes avec cite_gold == false",
+     "resultat": "concordant",
+     "ecart": "Q3, Q18, Q25",
+     "sur_pieces": false
+    },
+    {
+     "id": "6.13",
+     "chiffre": "temps total du run",
+     "annonce": "46,8 s",
+     "methode": "non stocké dans le JSON",
+     "resultat": "non_verifie",
+     "ecart": "la somme des 75 temps de réponse est 33,2 s ; l'écart n'est pas documenté dans le JSON",
+     "sur_pieces": false
+    }
+   ],
+   "discordances": [],
+   "non_couvert": [
+    "Le run LLM complet (25 × 3 + 2 × 3 appels, serveur 3 B) n'a pas été rejoué ; les métriques sont recalculées depuis les réponses stockées.",
+    "La vérité externe des golds et la qualité du découpage de passage ne sont pas vérifiées.",
+    "Le temps total de 46,8 s n'est pas dans le JSON et n'a pas été reproduit."
+   ]
+  }
+ ],
+ "synthese": {
+  "chiffres_controles": 78,
+  "chiffres_verifies": 72,
+  "chiffres_verifies_independamment": 68,
+  "chiffres_verifies_sur_pieces": 4,
+  "concordants": 69,
+  "nuances_de_libelle": 2,
+  "discordants": 1,
+  "non_verifies": 5,
+  "non_verifiables": 1,
+  "chiffres_cles_concordants": 6,
+  "chiffres_cles_discordants": 0
+ },
+ "discordances_globales": [
+  "A6.2 §5 : la colonne « par jeton » de la ligne activations du 30B est par couche ; la passe de 192 jetons multiplie par 48 (facteur 48 entre 12 288 o et 113,2 Mo). Le total de passe reste juste.",
+  "A6.2 JSON : par_couche_octets_min/max sont par joint (343 306/345 826), la moyenne et les bornes de la fiche sont par couche (689 117–691 613).",
+  "OCR : 605 documents de source `pdf` ; 611 fichiers ont un basename f*.pdf (6 importés de la bibliothèque). Aucun chiffre faux, libellé ambigu.",
+  "Palier 1 : les lignes verbatim du 34 M incluent le « est » du prompt ; les métriques portent bien sur 50 octets générés."
+ ],
+ "non_couvert_global": [
+  "Les mesures lourdes (génération du palier 1, 368 s ; ré-OCR, 457 s ; run RAG complet) n'ont pas été rejouées.",
+  "Le run experts du 30B (10 s) et la table des tenseurs GGUF n'ont pas été refaits.",
+  "La parité numpy ↔ torch du 73 M reste non vérifiable (torch absent).",
+  "Les jugements manuels (0/3 de cohérence) ne sont pas reproductibles.",
+  "La vérité externe des golds RAG, le WER OCR et l'identité des traductions ne sont pas mesurés ici."
+ ],
+ "fichiers_ecrits": [
+  "reports/rapport-verification-croisee-2026-12-01.md",
+  "reports/verification-croisee-2026-12-01.md",
+  "reports/verification-croisee.json",
+  "work/verification-croisee/porte-n2.json",
+  "work/verification-croisee/porte-n2.log",
+  "work/verification-croisee/verif.drvf",
+  "work/verification-croisee/flux.log",
+  "work/verification-croisee/flux.temps",
+  "work/verification-croisee/depouille.log",
+  "work/verification-croisee/mesures-avant.json"
+ ]
+}

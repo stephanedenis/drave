@@ -69,6 +69,10 @@ avant sur tout le contexte à chaque octet : ces durées ne sont pas un débit d
 
 ## 3. Les sorties (verbatim)
 
+> **Lecture des tableaux** : les sorties du **34 M** sont montrées **avec le dernier mot du
+> prompt** (« est » + « a dome… ») ; celles du **palier 1** sans le prompt (les 50 octets générés).
+> Le JSON stocke les 50 octets générés pour les deux.
+
 ### Palier 1, greedy
 
 | prompt | 50 octets générés |

@@ -38,7 +38,7 @@
 d'activations et **lit 502,7 Mio** ; la trace ne change ni la PPL (22,7321) ni un octet lu. Le joint experts du 30B est **1,097 Go/jeton** (11,4× le fichier) **en RAM** — le
 disque ne voit que le chargement. [Fiche](../../reports/rapport-flux-a6.2.md).
 
-**Palier 1, porte propre, livres (01/12, sous-agents).** Le **palier 1** (73,4 M) **bat le 34 M** sur la génération (V14 0,715/0,539 contre 0,188/0,067) mais fait **0/3 de cohérence stricte** — critère **non atteint**, et la clause « répétition ≤ 3 » ne sépare pas (max 2 partout). La **porte propre** est **mesurée** (2,7856 reproduit deux fois, test 2,8566) et **outillée** (`tools/porte-n2.sh`, 27 s) ; le **corpus « vérifié » de Panini est faux 3 fois sur 11** (Dracula FR = anglais, etc.) ; **5 paires parallèles** extraites (7,33 Mo, 1,23 M mots).
+**Palier 1, porte propre, livres (01/12).** Le **palier 1** (73,4 M) **bat le 34 M** (V14 0,715/0,539 contre 0,188/0,067) mais **0/3 de cohérence** — critère **non atteint** ; la **porte propre** est **mesurée** (2,7856) et **outillée** (`porte-n2.sh`) ; le corpus « vérifié » est **faux 3/11** ; **13 paires** de livres (8 traductions retrouvées). **Vérification croisée** : 78 chiffres, **69 concordants**, **0/6 clés discordantes**, 3 libellés corrigés ; mesures lourdes non rejouées.
 
 **OCR — le lot des « textes courts » est vide (01/12).** Les **645** documents « pages présentes, texte < 50 car. » ré-OCRés : **0 atteint 50** (max 48 ; **520 à 0**), **605 = `f*.pdf`** (corpus d'épreuves), **40 lignes = 12 documents de bibliothèque** ; l'échantillon des 10 plus longs : 1 page de garde, 9 bruit. **Seuil 50 inchangé** (le descendre ne récupère que des miettes, 0,0 de couverture ; le monter ne récupère rien) ; re-télécharger **63 lignes de bibliothèque**, pas les 148 `f*.pdf`. [Fiche](../../reports/rapport-ocr-seuil.md).
 
@@ -104,7 +104,7 @@ textes courts, mesurer la fidélité (R4.4).
 |---|---|---|
 | portes | **97** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **897** / **1368** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **898** / **1370** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **136** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |

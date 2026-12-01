@@ -69,6 +69,13 @@ dans les 40 premières pages : **retrieval 100 %** (fusion), **réponses 84 %**,
 le retrieval mais le **passage** (la phrase-preuve exacte 22/25) et l'**ordre des extraits**.
 [Fiche](../../reports/rapport-banc-rag-contenu.md).
 
+**Vérification croisée — les six résultats passent le contrôle (01/12).** 78 chiffres contrôlés,
+**72 vérifiés** (68 indépendamment), **69 concordants**, **0 discordance sur les 6 chiffres-clés** ;
+2 nuances et 1 discordance de **libellé** (A6.2 : 12 288 o par couche et 113,2 Mo × 48 ; palier 1 :
+le « est » du prompt dans un tableau ; OCR : 605 documents de source `pdf` vs 611 fichiers) —
+**corrigées**. 5 non vérifiés (mesures lourdes), 1 non vérifiable (torch absent).
+[Fiche](../../reports/rapport-verification-croisee-2026-12-01.md).
+
 **Phase D — le retrieval par titre.** Le RAG butait sur le retrieval (70 % @3). En retirant les
 **mots de la question** du BM25 (+10) puis en ajoutant le **titre** (IDF des jetons du chemin,
 +26) et en **fusionnant** les deux (RRF), le bon document est dans le top 3 **100 %** des 50

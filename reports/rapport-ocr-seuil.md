@@ -41,7 +41,7 @@ sous charge). C'est un défaut de **mon** classement parallèle, pas de la campa
 | grandeur | valeur |
 |---|---:|
 | documents (lignes) | **645** |
-| dont source `pdf` (les `f*.pdf`) | **605** (93,8 %) |
+| dont source `pdf` (**605** documents ; **611** fichiers ont un basename `f*.pdf`, 6 de la bibliothèque) | **605** (93,8 %) |
 | dont source `Biblio` / `Bibliotheque` | 37 / 3 |
 | empreintes MD5 distinctes | **617** (28 doublons exacts) |
 | pages (somme) | **1 266** |
@@ -49,7 +49,7 @@ sous charge). C'est un défaut de **mon** classement parallèle, pas de la campa
 | documents de plus d'une page | 17 (dont **5** à 96 p) |
 | octets (somme) | 0,96 Go |
 
-**Les 605 `f*.pdf` sont un corpus d'épreuves PDF, pas des livres** : `f303900480_foo.pdf`,
+**Les 605 documents de source `pdf` sont un corpus d'épreuves PDF, pas des livres** : `f303900480_foo.pdf`,
 `f159643472_the_toksE.pdf`, `f97221608 EEtitleEEtitleend.pdf`, `f193129520_testps_fig1_dvi.pdf`,
 `f159755768_basem3-1.eps.pdf`, `f25264176_pdfoutlinetext.pdf`. Les **17 documents multi-pages**
 sont 5 copies de l'Arduino (96 p), 3 de Mathematica (31 p) et **9 `f*.pdf`** (2 à 29 p) qui
