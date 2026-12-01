@@ -7,14 +7,14 @@
 | Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
-| Durée | 100.3 h |
-| Tours | 651 |
-| Messages | 2802 |
-| Appels d'outils | 1402 |
+| Durée | 104.1 h |
+| Tours | 666 |
+| Messages | 2939 |
+| Appels d'outils | 1510 |
 | Fichiers touchés | 45 |
-| Commandes | 1138 |
-| Sous-agents | 2 |
-| Commits | 113 |
+| Commandes | 1216 |
+| Sous-agents | 10 |
+| Commits | 126 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -49,6 +49,8 @@
 … [236 caractères tronqués]
 - **complete** — La Phase A du plan vers le quotidien (docs/pilotage/utilisation.md) : construire l'index de termes des 16 300 documents signés du dossier vivant, la recherche BM25 avec extraits et métadonnées (tools/recherche.py, drave search-livre), la fusion mot + sens (14 degrés + 7 dhātu), l'état de la biblioth
 … [236 caractères tronqués]
+- **create** — Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes de la session fermée (76 fichiers non committés), déléguer aux sous-agents par vagues (2–4, briefs autoporteurs, sans commits ni en-cours/roadmap/journal), superviser et intégrer leurs résultats, committer,
+… [69 caractères tronqués]
 
 ## 1. Ce qui a été demandé
 
@@ -1353,6 +1355,36 @@
 **Tour 650** — background job bash-1139 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet sleep 2400 echo "portes : $(grep -c '^  porte-' work/portes-1130-1410.log)"; tail -2 work/portes-1130-1410.log; date '+%H:%M:%S' grep "❌" work/portes-1130-1410.log | awk '{print $1}' ps -eo pid,etime,cmd | grep "[t]outes-les-portes" | head -1 || echo "PASSE FINIE") finished [status: completed, exit code: 0]. Read it … [25 caractères tronqués]
 
 **Tour 651** — d'après http://127.0.0.1:8771/drave/docs/pilotage/en-cours.md il y a encore beaucoup de travaux en cours. peut-tu continuer ces travaux et mettre à jour les états
+
+**Tour 652** — J'ai fermé l'autre session, tu peux prendre la relève de l'ensemble du projet. travaille en autonomie jusqu'à 17h. tu dois laisser travailler le plus de sous-agents possibles et garder l'agent principal pour la supervision et les questions-réponses avec moi
+
+**Tour 653** — <goal_round> Objective: "Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes de la session fermée (76 fichiers non committés), déléguer aux sous-agents par vagues (2–4, briefs autoporteurs, sans commits ni en-cours/roadmap/journal), superviser et intégrer leurs résultats, committer, mettre à jour en-cours/roadmap/journal, et répondre à l'utilisateur." Roun … [537 caractères tronqués]
+
+**Tour 654** — <goal_round> Objective: "Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes de la session fermée (76 fichiers non committés), déléguer aux sous-agents par vagues (2–4, briefs autoporteurs, sans commits ni en-cours/roadmap/journal), superviser et intégrer leurs résultats, committer, mettre à jour en-cours/roadmap/journal, et répondre à l'utilisateur." Roun … [537 caractères tronqués]
+
+**Tour 655** — <goal_round> Objective: "Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes de la session fermée (76 fichiers non committés), déléguer aux sous-agents par vagues (2–4, briefs autoporteurs, sans commits ni en-cours/roadmap/journal), superviser et intégrer leurs résultats, committer, mettre à jour en-cours/roadmap/journal, et répondre à l'utilisateur." Roun … [537 caractères tronqués]
+
+**Tour 656** — <goal_round> Objective: "Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes de la session fermée (76 fichiers non committés), déléguer aux sous-agents par vagues (2–4, briefs autoporteurs, sans commits ni en-cours/roadmap/journal), superviser et intégrer leurs résultats, committer, mettre à jour en-cours/roadmap/journal, et répondre à l'utilisateur." Roun … [537 caractères tronqués]
+
+**Tour 657** — <goal_round> Objective: "Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes de la session fermée (76 fichiers non committés), déléguer aux sous-agents par vagues (2–4, briefs autoporteurs, sans commits ni en-cours/roadmap/journal), superviser et intégrer leurs résultats, committer, mettre à jour en-cours/roadmap/journal, et répondre à l'utilisateur." Roun … [537 caractères tronqués]
+
+**Tour 658** — <goal_round> Objective: "Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes de la session fermée (76 fichiers non committés), déléguer aux sous-agents par vagues (2–4, briefs autoporteurs, sans commits ni en-cours/roadmap/journal), superviser et intégrer leurs résultats, committer, mettre à jour en-cours/roadmap/journal, et répondre à l'utilisateur." Roun … [537 caractères tronqués]
+
+**Tour 659** — <goal_round> Objective: "Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes de la session fermée (76 fichiers non committés), déléguer aux sous-agents par vagues (2–4, briefs autoporteurs, sans commits ni en-cours/roadmap/journal), superviser et intégrer leurs résultats, committer, mettre à jour en-cours/roadmap/journal, et répondre à l'utilisateur." Roun … [537 caractères tronqués]
+
+**Tour 660** — <goal_round> Objective: "Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes de la session fermée (76 fichiers non committés), déléguer aux sous-agents par vagues (2–4, briefs autoporteurs, sans commits ni en-cours/roadmap/journal), superviser et intégrer leurs résultats, committer, mettre à jour en-cours/roadmap/journal, et répondre à l'utilisateur." Roun … [537 caractères tronqués]
+
+**Tour 661** — <goal_round> Objective: "Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes de la session fermée (76 fichiers non committés), déléguer aux sous-agents par vagues (2–4, briefs autoporteurs, sans commits ni en-cours/roadmap/journal), superviser et intégrer leurs résultats, committer, mettre à jour en-cours/roadmap/journal, et répondre à l'utilisateur." Roun … [537 caractères tronqués]
+
+**Tour 662** — <goal_round> Objective: "Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes de la session fermée (76 fichiers non committés), déléguer aux sous-agents par vagues (2–4, briefs autoporteurs, sans commits ni en-cours/roadmap/journal), superviser et intégrer leurs résultats, committer, mettre à jour en-cours/roadmap/journal, et répondre à l'utilisateur." Roun … [538 caractères tronqués]
+
+**Tour 663** — <goal_round> Objective: "Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes de la session fermée (76 fichiers non committés), déléguer aux sous-agents par vagues (2–4, briefs autoporteurs, sans commits ni en-cours/roadmap/journal), superviser et intégrer leurs résultats, committer, mettre à jour en-cours/roadmap/journal, et répondre à l'utilisateur." Roun … [538 caractères tronqués]
+
+**Tour 664** — <goal_round> Objective: "Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes de la session fermée (76 fichiers non committés), déléguer aux sous-agents par vagues (2–4, briefs autoporteurs, sans commits ni en-cours/roadmap/journal), superviser et intégrer leurs résultats, committer, mettre à jour en-cours/roadmap/journal, et répondre à l'utilisateur." Roun … [538 caractères tronqués]
+
+**Tour 665** — <goal_round> Objective: "Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes de la session fermée (76 fichiers non committés), déléguer aux sous-agents par vagues (2–4, briefs autoporteurs, sans commits ni en-cours/roadmap/journal), superviser et intégrer leurs résultats, committer, mettre à jour en-cours/roadmap/journal, et répondre à l'utilisateur." Roun … [538 caractères tronqués]
+
+**Tour 666** — <goal_round> Objective: "Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes de la session fermée (76 fichiers non committés), déléguer aux sous-agents par vagues (2–4, briefs autoporteurs, sans commits ni en-cours/roadmap/journal), superviser et intégrer leurs résultats, committer, mettre à jour en-cours/roadmap/journal, et répondre à l'utilisateur." Roun … [538 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -7102,6 +7134,366 @@ Deux chantiers **débloqués** de l'état, choisis pour être mesurables et comp
 Une **autre session est active** dans l'arbre : 49 fichiers modifiés/non suivis (`reports/banc-generation-*`, `banc-grammaticalite-*`, `journal/2026-11-28`, `tools/or_roles_*`, `tools/pensee`, tests, `reports/INDEX.md`). Le **palier 1 / porte propre** relève de cette session. J'ai mesuré le palier 1 sur le corpus propre de N2 (13,5 en absolu, 34,4 en RoPE) mais **j'ai retiré ces deux JSON** : c'est une mesure **inter-corpus**, pas la porte propre (le palie
 … [515 caractères tronqués]
 
+### Tour 652 — J'ai fermé l'autre session, tu peux prendre la relève de l'ensemble du projet. travaille en autonomie jusqu'à 17h. tu do … [137 caractères tronqués]
+
+*16 appels d'outils.* Actions notables :
+
+- bash — Check time and git state
+- create_goal
+- sous-agent — Banc du palier 1
+- sous-agent — Porte propre N2
+- sous-agent — A6.2 le flux
+- sous-agent — Livres parallèles D
+- bash — Triage diff stats and untracked files
+- bash — Inspect key leftovers
+- bash — Count reports and inspect grammaticalite JSON
+- bash — Locate bench files
+- bash — Commit closed session leftovers
+- bash — Add closure line and trim en-cours
+- bash — Commit state update
+- list_agents
+- … et 2 autres
+
+**Synthèse produite :**
+
+⏵ Vague 1 en cours (4 sous-agents), reliquats de la session fermée intégrés ; je supervise et j'attends leurs preuves
+
+**Ce qui tourne (4 sous-agents, ~60–75 min, retour vers 16 h 00) :**
+
+1. **Banc du palier 1** — le critère du plan natif (« 50 octets cohérents, répétition ≤ 3 ») sur `mix1024-100m-palier1` (73,4 M) contre le 34 M ; il part des **32 JSON du banc de nuit** laissés par la session fermée.
+2. **Porte propre N2** — reproduire le **2,7856** au mètre RoPE sur `data/corpus_propre`, écrire `tools/porte-n2.sh` (seuils 2,80 / 2,5) et mesurer le palier 1 **sans confondre les corpus**.
+3. **A6.2 — le flux** — distinguer le chargement des experts : inventaire, mesure légère ou négatif nommé.
+4. **Livres parallèles D** — inventorier et extraire les œuvres Gutenberg (Monte-Cristo, Roméo, Crime et Châtiment), mesurer les paires, dire où sont les « 11 livres ».
+
+**Ce que j'ai intégré en tant que superviseur :**
+
+- **La session fermée est committée** (`485853b8c`) : archives de 4 sessions, journal 28/11 régénéré, correctifs (`deepseek-flash`, or_roles, tests) et **32 JSON** du banc de nuit (génération + grammaticalité) — laissés non committés par la session.
+- **`en-cours`** : ligne de clôture + banc du palier 1 en agrégation ; **1 991 mots**, revue de documentation verte.
+- **`reports/INDEX`** régénéré (888 fiches) ; journal vérifié.
+
+Je ne lance pas de nouvelle vague avant d'avoir **relu et intégré** les 4 retours (règle : 2–4 par vague, preuves d'abord). Vers 16 h 00 : revue des diffs, doc review, commits explicites, mise à jour d'`en-cours`/roadmap/journal, puis une **vague 2 d'intégration** (vérification croisée des fiches, contre-mesures, compteurs) jusqu'à 17 h.
+
+### Tour 653 — <goal_round> Objective: "Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes d … [817 caractères tronqués]
+
+*10 appels d'outils.* Actions notables :
+
+- bash — Check subagent outputs so far
+- list_agents
+- bash — Read roadmap next actions and N row
+- bash — Extract N row next-action cell and en-cours N6.3a line
+- bash — Fix stale roadmap/en-cours and commit
+- bash — Trim en-cours and amend commit
+- bash — Trim 7 words and amend
+- bash — Check load and subagent outputs
+- bash — Aggregate night bench JSONs for supervision
+
+**Synthèse produite :**
+
+⏵ Supervise : reliquats committés, roadmap dé-périmée ; j'ai l'agrégat de référence du banc de nuit pour vérifier le sous-agent
+
+**Round 1 — fait :**
+
+- **Session fermée intégrée** (`485853b8c`) : archives de 4 sessions, journal 28/11 régénéré, correctifs (`deepseek-flash`, or_roles, tests), **32 JSON** du banc de nuit.
+- **Roadmap dé-périmée** (`6697b9063`) : la cellule « prochaine action » de N annonçait encore **N6.3a/b** (faits : lexique consolidé, chef `v14` négatif) → elle pointe désormais **le palier 1, la porte propre, N6.6f**. `en-cours` aligné (≤ 2 000 mots), `reports/INDEX` régénéré (888 fiches), revue de documentation **verte**.
+- **Agrégat de référence du banc de nuit** (pour vérifier le sous-agent, calculé par moi) :
+
+| réglage | mots valides | distinct-2 | **répétition** | écho | sans verbe |
+|---|---:|---:|---:|---:|---:|
+| greedy | 0,947 | 0,567 | **10,19** | 0,132 | 28,8 % |
+| **top40_0.8** | 0,889 | **0,974** | **1,63** | **0,049** | **4,4 %** |
+| top20_0.5 | 0,913 | 0,873 | 4,75 | 0,074 | 8,1 % |
+
+→ le **top40_0.8** tient le critère de répétition (≤ 3) et la meilleure diversité ; le greedy boucle (10×) et perd le verbe une fois sur quatre.
+
+**En cours :** les 4 sous-agents (palier 1, porte propre, A6.2, livres parallèles) explorent ; sorties attendues vers **16 h 00**. Je ne lancerai la vague 2 (intégration/vérification croisée) qu'après avoir relu leurs preuves ; objectif 17 h tenu.
+
+### Tour 654 — <goal_round> Objective: "Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes d … [817 caractères tronqués]
+
+*6 appels d'outils.* Actions notables :
+
+- bash — Check subagent progress
+- list_agents
+- bash — Add takeover note to journal
+- bash — Inspect journal notes, README diff, windows script
+- bash — Read journal notes block and history
+- bash — Add missing journal notes and commit leftovers
+
+**Synthèse produite :**
+
+⏵ Journal réparé (Phase D + relève), restes de la session committés ; les sous-agents produisent leurs premières mesures
+
+**Round 2 — fait :**
+
+- **Journal 01/12 réparé** (`f70a8966d`) : la note **Phase D** (fusion 100 %/86 %) et la note **« la relève »** (clôture + 4 sous-agents) étaient absentes — ajoutées ; index du journal (ligne 01/12) et script Windows de la session fermée committés.
+- **Vérifications** : `verifie_journal` vert ; `en-cours` à 1 997 mots ; revue de documentation verte **hors compteurs** (les JSON en cours des sous-agents font bouger le disque — je fige les compteurs à l'intégration).
+
+**En cours (supervision) :**
+
+- Le sous-agent **palier 1** produit déjà `reports/ppl-wikitext2-q11…q28.json` (16 checkpoints) et `banc-grammaticalite-q18/q21…` — il élargit le banc au-delà de ma demande (bon signe) ; je vérifierai ses agrégats contre les miens (top40_0.8 : répétition 1,63, sans verbe 4,4 %).
+- **Porte propre** : il a créé `work/porte-n2/tmp/perm/` (le contrôle permuté) — il est dans la reproduction du 2,7856.
+- **A6.2** et **livres parallèles** : exploration.
+
+Je laisse tourner ; à leurs retours (~16 h 00), je relis les diffs, je recalcule les compteurs, je committe et je lance la vague 2 d'intégration jusqu'à 17 h.
+
+### Tour 655 — <goal_round> Objective: "Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes d … [817 caractères tronqués]
+
+*2 appels d'outils.* Actions notables :
+
+- bash — Inspect new PPL JSON and counters
+- bash — Verify backlog and sessions gates
+
+**Synthèse produite :**
+
+⏵ Backlog cohérent (frontière = A6.2, N2, N4 — exactement les sous-agents) ; sessions vertes
+
+**Round 3 — vérifications :**
+
+- **Backlog** : graphe cohérent (aucune arête morte, aucun cycle) ; la **frontière est A6.2, N2, N4** — précisément les chantiers confiés aux sous-agents (A6.2 le flux, palier 1/porte propre, N4).
+- **Sessions** : `porte-sessions` **tenue** (plans lisibles, autotest doublon/champ manquant/pause, check strict) — les archives de la session fermée sont bien formées.
+- **Compteurs** : disque **1 362 JSON / 891 fiches**, revue verte ; les JSON intermédiaires des sous-agents (PPL wikitext2, grammaticalité) sont transitoires et nettoyés.
+
+**En cours** : les 4 sous-agents (banc du palier 1, porte propre, A6.2, livres parallèles) ; premiers signes : le palier 1 mesure déjà la **PPL wikitext2** sur les 16 checkpoints (141,9 M de paramètres), et la porte propre construit son **contrôle permuté**.
+
+Prochain point : relève des 4 preuves vers **16 h 00**, revue, compteurs figés, commits explicites, mise à jour `en-cours`/roadmap/journal, puis vague 2 d'intégration jusqu'à 17 h.
+
+### Tour 656 — <goal_round> Objective: "Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes d … [817 caractères tronqués]
+
+*2 appels d'outils.* Actions notables :
+
+- sous-agent — RAG à gold de contenu
+- sous-agent — OCR — le seuil des textes courts
+
+**Synthèse produite :**
+
+⏵ Vague élargie : **6 sous-agents** en parallèle (4 + RAG contenu + seuil OCR) ; l'agent principal garde la supervision
+
+**Round 4 — fait :**
+
+- **2 sous-agents ajoutés** :
+  - **RAG à gold de contenu** — 25 questions dont la réponse est **dans le texte** (pas dans le chemin), avec la fusion, la citation et un contrôle négatif ; comparaison à la famille auteur (100 %/86 %).
+  - **OCR — le seuil des textes courts** — les **646** « pages < 50 car. » : distribution, 2–3 seuils chiffrés (documents récupérés / coût / valeur), échantillon classé, recommandation.
+- **État vérifié** : backlog cohérent (frontière A6.2, N2, N4), sessions vertes, compteurs **1 362 JSON / 891 fiches**, revue verte.
+
+**Les 6 en cours** (retours échelonnés vers 16 h 00) : banc du palier 1, porte propre N2, A6.2 le flux, livres parallèles, RAG contenu, seuil OCR.
+
+À leurs retours : je relis chaque diff, je **vérifie les chiffres-clés** (mon agrégat de référence du banc de nuit est prêt), je committe par lots explicites, je fige les compteurs et je mets à jour `en-cours`/roadmap/journal — puis la vague finale d'intégration jusqu'à 17 h.
+
+### Tour 657 — <goal_round> Objective: "Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes d … [817 caractères tronqués]
+
+*3 appels d'outils.* Actions notables :
+
+- bash — Supervision checks: Gutenberg DBs, porte-n2 tmp, recent files
+- bash — Inspect Gutenberg DB schemas for FR/DE parallel works
+- bash — Query Gutenberg backlog columns and samples
+
+**Synthèse produite :**
+
+⏵ Reconnaissance pour la vague 3 : les DBs Gutenberg ont bien des textes fr/de mais **pas d'œuvres parallèles FR/DE** — le FR/DE reste bloqué par les données
+
+**Round 5 — fait / appris :**
+
+- **Livres parallèles (sous-agent D)** : il extrait déjà `data/livres_paralleles/` — Monte-Cristo, Roméo et Juliette, Crime et Châtiment, Alice, Le Tour du monde en 80 jours (en/fr/es) — et `reports/livres-paralleles.json`.
+- **Reconnaissance FR/DE** : les DBs `backlog_gutenberg_{fr,de,en,es}.db` existent (fr 11 œuvres, de 10, en/es plus) mais les œuvres **fr et de ne se recoupent pas** (Le Fantôme de l'Opéra, Les Mille et une nuits côté fr ; Dr. Mabuse, Die Traumdeutung côté de) → **pas de corpus parallèle FR/DE** dans ces DBs. Le FR/DE de N6.8 reste bloqué par les **données**, pas seulement par le serveur d'embeddings : c'est une conclusion à écrire, pas un échec à retenter à l'identique.
+- **Porte propre** : le contrôle permuté tourne (`work/porte-n2/tmp/perm/`).
+
+**En cours** : les 6 sous-agents ; retours attendus vers 16 h 00. À l'intégration : le banc du palier 1, la porte propre, le flux A6.2, l'inventaire D, le RAG contenu, le seuil OCR — puis la vague 3 (vérification croisée et le FR/EN/ES sur les livres parallèles, si le temps le permet).
+
+### Tour 658 — <goal_round> Objective: "Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes d … [817 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Add FR/DE data recon and check state
+- bash — Commit FR/DE data finding
+- bash — Check in-flight artifacts
+- list_agents
+
+**Synthèse produite :**
+
+⏵ Le sous-agent D a extrait 5 œuvres parallèles et **démasqué des fichiers mal étiquetés** du corpus Panini ; la porte `porte-n2.sh` est écrite
+
+**Round 6 — acquis (supervision) :**
+
+- **Livres parallèles (D)** : `reports/livres-paralleles.json` + `data/livres_paralleles/` — **Monte-Cristo** (en 2,7 Mo / fr 0,75 Mo), **Roméo et Juliette** (en 144 Ko / fr 246 Ko), **Crime et Châtiment** (en 1,2 Mo / es 1,1 Mo), **Alice**, **Le Tour du monde en 80 jours** (en/fr) ; UTF-8, sha256, chapitres, langues vérifiés.
+  **Trouvaille** : le corpus `gutenberg_multilingual_verified` de Panini contient des **fichiers mal étiquetés** — `dracula_fr.txt` est *Vocations Explained* (anglais), `metamorphosis_de.txt` est *Library Work with Children*, `pride_prejudice_de.txt` est l'anglais — le sous-agent les a **écartés** (`corpus_verifie_non_retenu`) et mesure un recouvrement de 1,2 % entre un faux DE et le vrai EN. C'est un **avertissement pour N6.5/généalogie** : ne pas se fier aux noms de fichiers sans contrôle de langue.
+- **Porte propre (B)** : `tools/porte-n2.sh` (5,3 Ko) est écrit — en-tête qui dit pourquoi elle existe (le mètre vit dans `work/`, l'outil absolu rend 8,02 au lieu de 2,7856) ; à vérifier à son retour.
+- **FR/DE** : la recon Gutenberg ne montre **aucune œuvre parallèle FR/DE** (fr 11 / de 10, aucun recouvrement) — la limite est aussi celle des **données** (fiche mise à jour, committée).
+
+Les 6 sous-agents tournent encore ; je relis et j'intègre à leurs retours (le JSON de D et la porte de B sont déjà sur le disque), puis je fige compteurs et état.
+
+### Tour 659 — <goal_round> Objective: "Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes d … [817 caractères tronqués]
+
+*39 appels d'outils.* Actions notables :
+
+- bash — Check data tracking and review porte-n2.sh
+- bash — Wait 25 minutes for subagents
+- job_output
+- bash — Read A6.2 fiche and verify JSON
+- bash — Inspect A row cells for update
+- bash — Integrate A6.2 into roadmap and en-cours
+- bash — Trim en-cours and fix gate count
+- bash — Trim further under 2000 words
+- bash — Final trim and counter
+- bash — Commit A6.2 integration
+- bash — Wait 20 minutes for remaining subagents
+- bash — Check integration files and gate glob
+- bash — Integrate three results into en-cours
+- bash — Compress sessions and add OCR result
+- … et 19 autres
+
+**Synthèse produite :**
+
+⏵ Six résultats intégrés et committés, porte `n2` verte ; la vague 3 (vérification croisée + 8 traductions) travaille
+
+**Bilan de la vague 1-2 — les 6 sous-agents, intégrés et committés :**
+
+| résultat | chiffre-clé | commit |
+|---|---|---|
+| **A6.2 — le flux** | 16,6 Mo d'activations (3,12 %), 502,7 Mio lus ; joint experts 30B **210 Go/passe en RAM** (12× les poids) | `53d58ec30` |
+| **Palier 1** | 73,4 M **bat** le 34 M (V14 gén. 0,715/0,539 contre 0,188/0,067) mais **0/3 de cohérence stricte** — critère **non atteint** | `3ef462799` |
+| **Porte propre** | **2,7856** reproduit deux fois, test 2,8566, permuté 1 636 ; **outillée** (`porte-n2.sh`, 27 s) | `3ef462799` |
+| **Livres parallèles** | **5 paires** (7,33 Mo, 1,23 M mots) ; le corpus « vérifié » de Panini est **faux 3/11** | `3ef462799` |
+| **OCR — le seuil** | le lot des 646 « textes courts » est **vide** (0/645 ≥ 50 car. ; 605 = `f*.pdf`) — **seuil 50 inchangé** | `3ef462799` |
+| **RAG de contenu** | retrieval **100 %** (fusion), réponses **84 %**, fidélité **96 %**, **2/2 refus** ; le maillon faible est le **passage** (preuve exacte 22/25) | `da8f9b66b` |
+
+**Vérifications** : sous-ensemble de portes **6/6 vertes**, dont la nouvelle **`porte-n2`** (« 2,7856 ≤ 2,80 ; le seuil scientifique reste à 0,2856 ») ; `porte-etat`, `document`, `tableaux`, `rsn` vertes ; `en-cours` à **1 998 mots**, revue de documentation verte (897 fiches / 1 368 JSON / 97 portes).
+
+**En cours (vague 3, ~45 min)** : un **vérificateur croisé** qui rejoue les chiffres-clés des 6 fiches (le log de `porte-n2` et le flux sont déjà dans `work/verification-croisee/`), et les **8 traductions anglaises** manquantes (Trois Mousquetaires, Bovary, Germinal, Rouge et Noir, Vingt mille lieues, Bel-Ami, Père Goriot, Mare au Diable) cherchées dans les bases locales (Gutenberg en 503).
+
+À leur retour : relecture, compteurs figés, commits explicites, puis le **bilan final** avant 17 h.
+
+### Tour 660 — <goal_round> Objective: "Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes d … [817 caractères tronqués]
+
+*2 appels d'outils.* Actions notables :
+
+- bash — Check wave 3 progress and index
+- list_agents
+
+**Synthèse produite :**
+
+⏵ Vague 3 : le sous-agent **traductions retrouve les textes anglais dans les bases locales** (Mousquetaires, Bovary, Vingt mille lieues déjà écrits) ; le vérificateur rejoue les mesures
+
+**Round 8 — acquis :**
+
+- **Traductions (W)** : les 8 anglaises manquantes sont **dans les bases locales** — déjà extraites : `trois-mousquetaires` (en/fr), `madame-bovary` (en/fr), `vingt-mille-lieues` (en) ; la fiche et le JSON suivent. C'est le bon chemin (Gutenberg.org est en 503, mais le corpus Panini les portait).
+- **Vérification croisée (V)** : `work/verification-croisee/` contient `porte-n2.log` (2,7856 rejoué), `flux.log`/`flux.temps` (le flux re-mesuré), `mesures-avant.json` et le dépouillement — il audite les 6 fiches.
+- **Index** : `reports/INDEX.md` est resté à **888 fiches** (les 9 fiches du jour ne sont pas indexées) — à régénérer à l'intégration finale.
+
+À leur retour (~16 h 35) : relecture, régénération de l'index, compteurs figés, commits, puis le **bilan final** de la relève (objectif : tout clos avant 17 h).
+
+### Tour 661 — <goal_round> Objective: "Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes d … [817 caractères tronqués]
+
+*3 appels d'outils.* Actions notables :
+
+- bash — Spot-check translations and wave 3 progress
+- bash — Read verification JSON summary
+- bash — Read verification synthesis and discordances
+
+**Synthèse produite :**
+
+⏵ Vérification croisée : **6/6 chiffres-clés concordants**, 69/78 contrôles concordants, 2 nuances de libellé, 1 discordance de libellé — les mesures lourdes non rejouées (torch absent)
+
+**Round 9 — résultats de la vérification :**
+
+- **78 chiffres contrôlés**, **72 vérifiés** (68 indépendamment, 4 sur pièces) ; **69 concordants**, **0 discordance sur les 6 chiffres-clés**, **2 nuances** et **1 discordance** de **libellé** :
+  - A6.2 §5 : la colonne « par jeton » de la ligne activations du 30B est **par couche** (le total de passe reste juste) ;
+  - A6.2 JSON : `par_couche_octets_min/max` sont **par joint**, la fiche les donne par couche ;
+  - OCR : 605 documents de source `pdf` vs 611 fichiers — la différence est à nommer.
+- **Non couvert** (nommé) : la génération du palier 1 (368 s), le ré-OCR (457 s), le run RAG complet, le run experts 30B, la parité numpy↔torch du 73 M (torch absent), les jugements manuels.
+
+**Traductions** : **13 paires / 27 fichiers** déjà écrits (Mousquetaires, Bovary, Vingt mille lieues, etc.) — à confronter à la fiche du sous-agent.
+
+Les deux fiches de la vague 3 sont en cours d'écriture ; à leur retour : intégration, correction des 3 libellés, régénération de l'index, compteurs figés, commit final et bilan.
+
+### Tour 662 — <goal_round> Objective: "Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes d … [818 caractères tronqués]
+
+*3 appels d'outils.* Actions notables :
+
+- bash — Check wave 3 fiches
+- list_agents
+- bash — Inspect verification per-fiche details
+
+**Synthèse produite :**
+
+⏵ Vérification : 3 corrections de **libellé** identifiées (A6.2 par couche, palier 1 avec/sans « est », OCR 605/611) ; les 3 autres fiches sont **sans discordance**
+
+**Round 10 — détail de la vérification :**
+
+| fiche | discordance | nature |
+|---|---|---|
+| **A6.2** | la ligne « activations » du 30B (§5) donne 12 288 o « par jeton » (c'est **par couche**) et 113,2 Mo « par passe » (somme des 48 couches) | libellé, total juste |
+| **Palier 1** | le tableau §3 inclut le « est » du prompt pour le 34 M mais pas pour le palier 1 (même 50 octets générés dans le JSON) | présentation |
+| **OCR** | « 605 `f*.pdf` » = 605 documents de **source `pdf`** ; 611 **fichiers** ont ce basename (6 de la bibliothèque) | libellé |
+| **Porte propre · Livres · RAG contenu** | **aucune** | — |
+
+**Bilan du vérificateur** : 78 chiffres contrôlés, **69 concordants**, **0 discordance sur les 6 chiffres-clés**, 2 nuances + 1 discordance de libellé, 5 non vérifiés (mesures lourdes), 1 non vérifiable (torch absent).
+
+Les deux fiches de la vague 3 sont en écriture ; dès leur retour : les 3 corrections de libellé, l'intégration, l'index régénéré, les compteurs figés, le commit final et le bilan.
+
+### Tour 663 — <goal_round> Objective: "Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes d … [818 caractères tronqués]
+
+*3 appels d'outils.* Actions notables :
+
+- bash — Locate the three label fixes
+- bash — Read the three passages to fix
+- bash — Apply three label fixes from verification
+
+**Synthèse produite :**
+
+⏵ Les 3 corrections de libellé du vérificateur sont appliquées ; les 2 fiches de la vague 3 sont en écriture
+
+**Round 11 — fait :**
+
+- **A6.2** : la ligne « activations » du 30B est marquée **par couche** (12 288 o) et **113,2 Mo = ×48 couches** (le total de passe reste juste).
+- **Palier 1** : note ajoutée — les sorties du **34 M** sont montrées **avec le « est » du prompt**, celles du palier 1 sans (le JSON stocke les 50 octets générés).
+- **OCR** : « 605 documents de **source `pdf`** » ; **611 fichiers** ont un basename `f*.pdf` (6 de la bibliothèque) — la distinction est faite.
+- Revue de documentation : **verte** hors compteurs (le `verification-croisee.json` du sous-agent est arrivé : 1 369 JSON au disque, à figer avec les fiches).
+
+À leur retour (~16 h 35) : intégration des 2 fiches, compteurs/index, commit final, bilan de la relève.
+
+### Tour 664 — <goal_round> Objective: "Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes d … [818 caractères tronqués]
+
+*7 appels d'outils.* Actions notables :
+
+- bash — Check wave 3 status for wrap-up
+- list_agents
+- bash — Read translations index and pair sizes
+- bash — Check wave 3 fiches after wait
+- send_message
+
+**Synthèse produite :**
+
+⏵ Ordre de clôture envoyé aux 2 sous-agents (fiches dans 10 min, sans nouvelle mesure) — j'attends pour l'intégration finale
+
+Les deux fiches (vérification croisée, traductions) sont en écriture forcée. Dès leurs retours : index régénéré, compteurs figés, commit final, puis le bilan de la relève. Il reste ~45 min avant 17 h — le chemin critique est l'écriture des deux fiches, pas les mesures.
+
+### Tour 665 — <goal_round> Objective: "Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes d … [818 caractères tronqués]
+
+*2 appels d'outils.* Actions notables :
+
+- bash — Check fiches after wrap-up
+- list_agents
+
+**Synthèse produite :**
+
+⏵ Les 2 fiches sont en écriture (ordre de clôture reçu) ; j'attends leur dépôt pour intégrer — pas de nouvelle mesure
+
+Le temps est dans les mesures : ~40 min avant 17 h, l'intégration (index, compteurs, commits) prend ~15 min. Rien d'autre à lancer ; je reste sur la supervision des 2 dépôts.
+
+### Tour 666 — <goal_round> Objective: "Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes d … [818 caractères tronqués]
+
+*6 appels d'outils.* Actions notables :
+
+- bash — Check fiches again
+- bash — Read verification fiche header
+- bash — Integrate verification into state and journal
+- bash — Commit verification and label fixes
+- bash — Check translations fiche
+- list_agents
+
+**Synthèse produite :**
+
+⏵ Le vérificateur a laissé un doublon de fiche : je le retire, je fige les compteurs et je committe la vérification + les 3 libellés corrigés
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
@@ -7158,6 +7550,14 @@ Une **autre session est active** dans l'arbre : 49 fichiers modifiés/non suivis
 
 - tour 36 — Surveillance du dossier vivant
 - tour 234 — Surveillance de la campagne OCR
+- tour 652 — Banc du palier 1
+- tour 652 — Porte propre N2
+- tour 652 — A6.2 le flux
+- tour 652 — Livres parallèles D
+- tour 656 — RAG à gold de contenu
+- tour 656 — OCR — le seuil des textes courts
+- tour 659 — Vérification croisée des 6 fiches
+- tour 659 — Les 8 traductions anglaises
 
 ### Commandes exécutées (échantillon)
 
@@ -7201,7 +7601,7 @@ Une **autre session est active** dans l'arbre : 49 fichiers modifiés/non suivis
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 1098 autres
+- … et 1176 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -7462,4 +7862,17 @@ Une **autre session est active** dans l'arbre : 49 fichiers modifiés/non suivis
 - journal 01/12 — N6.7 : la table gelée et le pont sur 7 textes OCR (0,511 contre 0,150, p 0,0005)" git log --oneline -1
 - Phase D — le retrieval par titre et la fusion BM25+titre : retrieval@3 100 %, réponses 86 % (contre 60 % BM25) ; chat_local --bibliotheque utilise la fusion" gi
 - en-cours — compteurs 891 / 1362 après retrait du JSON 14 B partiel (non référencé)" git log --oneline -1
+- clôture de la session fermée — archives de session, journal 28/11 régénéré, correctifs (deepseek-flash, or_roles, tests) et 32 JSON du banc de nuit (génération 
+- en-cours — la clôture de la session fermée (archives, journal 28/11, correctifs, 32 JSON du banc de nuit) et le banc du palier 1 en agrégation" git log --onelin
+- reports/INDEX — régénéré : 888 fiches (les fiches N6.7 et Phase D incluses)" git log --oneline -1 date '+%H:%M:%S'
+- roadmap + en-cours — N6.3a/b sont faits (lexique consolidé, chef v14 négatif) : la suite est le palier 1, la porte propre et N6.6f" git log --oneline -1
+- roadmap + en-cours — N6.3a/b sont faits (lexique consolidé, chef v14 négatif) : la suite est le palier 1, la porte propre et N6.6f" git log --oneline -1
+- roadmap + en-cours — N6.3a/b sont faits (lexique consolidé, chef v14 négatif) : la suite est le palier 1, la porte propre et N6.6f" git log --oneline -1
+- journal 01/12 — la relève : clôture de la session fermée (archives, correctifs, 32 JSON) et les 4 sous-agents en cours" git log --oneline -1
+- journal 01/12 — Phase D (fusion 100 %/86 %) et la relève ; index du journal et script Windows de la session fermée" git log --oneline -1 python3 tools/verifie_j
+- N6.8 — le FR/DE n'a pas d'œuvres parallèles dans les bases Gutenberg (fr 11, de 10, aucun recouvrement) : le blocage est aussi celui des données" git log --onel
+- A6.2 — le flux mesuré : 16,6 Mo d'activations par passe (3,12 % du fichier) et 502,7 Mio de chargement ; le joint experts du 30B est 210,6 Go/passe en RAM (12× 
+- Sous-agents 01/12 — palier 1 (73,4 M bat le 34 M mais critère non atteint), porte propre outillée (2,7856), livres parallèles (5 paires ; le corpus « vérifié » 
+- Phase D — le RAG à gold de contenu : retrieval 100 % (fusion), réponses 84 %, citation 84 %, fidélité 96 %, 2/2 refus ; le maillon faible est le passage (preuve
+- Vérification croisée des 6 résultats — 78 chiffres, 69 concordants, 0/6 chiffres-clés discordants ; 3 libellés corrigés (A6.2 par couche, palier 1 « est », OCR 
 
