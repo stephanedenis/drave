@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **879 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **888 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -97,6 +97,8 @@
 | [rapport-banc-612.md](rapport-banc-612.md) | Le banc du modèle natif sur le gold gelé (602 phrases) |
 | [rapport-banc-generation-100m.md](rapport-banc-generation-100m.md) | N4 — le banc de génération du 100 M : la répétition tombe de 9 à 6, la composition ne vient pas |
 | [rapport-banc-generation.md](rapport-banc-generation.md) | Le banc de génération du natif — le modèle a appris les mots, pas la phrase |
+| [rapport-banc-rag.md](rapport-banc-rag.md) | Le banc RAG à gold — 50 questions, 3 répétitions, la citation contrôlée (Phase D) |
+| [rapport-banc-semantique.md](rapport-banc-semantique.md) | Le banc sémantique — les 14 atomes apparient les traductions (N6.8) |
 | [rapport-banc-trois-mondes.md](rapport-banc-trois-mondes.md) | Le banc à trois colonnes — les trois mondes mesurés, la composition spécifiée |
 | [rapport-base-reelle.md](rapport-base-reelle.md) | B13 — la base honnête : `evaluer --reel`, 452 phrases réelles, et ce que le synthétique cachait |
 | [rapport-bilan-chantier.md](rapport-bilan-chantier.md) | J10.1 — le bilan du chantier : F1 0,7533 → 0,7902, attachement 236 → 238, Panini mesuré et borné |
@@ -208,6 +210,7 @@
 | [rapport-diversite-sources.md](rapport-diversite-sources.md) | La diversité du corpus : les sources ne se laissent pas moissonner (503 Gutenberg, Wikisource à transclusions) |
 | [rapport-diversite-wikisource.md](rapport-diversite-wikisource.md) | D — La diversité n'est plus bloquée : Wikisource par les Pages, 4 livres, 3,48 Mo |
 | [rapport-donnees-inventaire.md](rapport-donnees-inventaire.md) | L'inventaire des données pour le palier 1 : 1,02 Go épinglés sur 3–6 Go demandés |
+| [rapport-dossier-vivant.md](rapport-dossier-vivant.md) | Le dossier vivant — les trois bibliothèques (fini) |
 | [rapport-dp4a-sm75.md](rapport-dp4a-sm75.md) | dp4a sur sm_75 : la « mort » était une erreur de mesure, le gain est réel mais petit |
 | [rapport-drapeaux-ignores.md](rapport-drapeaux-ignores.md) | Drapeaux et variables « analysés mais jamais appliqués » — audit systématique |
 | [rapport-drvm-listes.md](rapport-drvm-listes.md) | Moteur — le FFN natif entre dans DRVM en listes (fichier ÷ 4,05) ; le Rust refuse plutôt que de lire, et la compression après coup coûte +18,6 % de bpb là où la contrainte entraînée coûte +0,30 % |
@@ -313,6 +316,7 @@
 | [rapport-langues-maitres.md](rapport-langues-maitres.md) | B7/B8 — 71 langues pour les jeux, et les livres des maîtres mesurés |
 | [rapport-lecteur-multifichiers.md](rapport-lecteur-multifichiers.md) | Rapport — un modèle éclaté se lit comme un seul |
 | [rapport-lexique-consolide.md](rapport-lexique-consolide.md) | Le lexique V14 français consolidé — artefact, jeu caché, 5 folds, transfert |
+| [rapport-lexique-de.md](rapport-lexique-de.md) | Le lexique FR/DE — deux tentatives, un blocage et un négatif (N6.8) |
 | [rapport-listes-huffman.md](rapport-listes-huffman.md) | Listes — l'adressage Huffman est dominé (×2,10) ; le gain est le préfixe partagé, et il faut l'imposer (−38 %, qualité au moins égale) |
 | [rapport-listes-modele-natif.md](rapport-listes-modele-natif.md) | Listes — sur les vrais modèles natifs, le prix ne dépend que de la densité (0,571 b/poids à 10 %) |
 | [rapport-localite-activation.md](rapport-localite-activation.md) | Localité d'activation : ce que PowerInfer apporte, et ce qu'on en garde |
@@ -338,6 +342,7 @@
 | [rapport-mode-listes.md](rapport-mode-listes.md) | Drave — « mode listes » : exécuter sans GPU |
 | [rapport-mode4-lot-listes.md](rapport-mode4-lot-listes.md) | Mode 4 — le lot en listes : ÷2,3 sur les octets, et ce qu'il coûte |
 | [rapport-modele-drave.md](rapport-modele-drave.md) | DÉVELOPPER UN MODÈLE **NATIF DRAVE** — étude, et le plan pour le mesurer |
+| [rapport-modele-local.md](rapport-modele-local.md) | Le modèle local 3–7 B — 23/24 pour le 3 B, 123 tok/s (Phase C) |
 | [rapport-modele-moteur.md](rapport-modele-moteur.md) | Le modèle produit ici tourne dans Drave — et se découpe |
 | [rapport-modele-reel.md](rapport-modele-reel.md) | Drave — le modèle réel expose-t-il ses grappes ? |
 | [rapport-modules-famille.md](rapport-modules-famille.md) | C3.2b — un module de restitution par famille : l'indo-européen recopie à 100 % |
@@ -479,6 +484,7 @@
 | [rapport-nuit-21-22.md](rapport-nuit-21-22.md) | La nuit du 21 au 22 novembre — ce qui a été mesuré, écrit, committé |
 | [rapport-nuit-palier1-110k.md](rapport-nuit-palier1-110k.md) | La nuit du 20-21/11 : le palier 1 à 110 000 pas, et ce que les vals disent vraiment |
 | [rapport-nuit-wikibig.md](rapport-nuit-wikibig.md) | La nuit du 19-20/11 : `wiki_big` seul, 110 000 pas — le corpus de 1 Go qui bat le mélange |
+| [rapport-ocr-campagne.md](rapport-ocr-campagne.md) | La campagne OCR du dossier vivant — 285 textes sur 1 232 « sans texte » (fini) |
 | [rapport-ocr-cegep-64.md](rapport-ocr-cegep-64.md) | D — le corpus CEGEP à 64 documents est contaminé : DOC2 (val) est un quasi-doublon du train |
 | [rapport-ocr-cegep.md](rapport-ocr-cegep.md) | Le corpus OCR du CEGEP — 147 scans détectés, 91 uniques, 1 982 pages océrisées |
 | [rapport-ocr-pdf-restants.md](rapport-ocr-pdf-restants.md) | D — les 8 `.PDF` restants : 4 documents, 49 pages, 3 doublons — la limite est mesurée |
@@ -731,6 +737,7 @@
 | [rapport-placement-kv-8k.md](rapport-placement-kv-8k.md) | Le placement du KV à 8 k : ×1,93 sur le préremplissage, ×5,8 sur l'attention |
 | [rapport-plateau-semantique.md](rapport-plateau-semantique.md) | Rapport — le plateau sémantique, mesuré sur un corpus multilingue réel |
 | [rapport-politique-budget-attention.md](rapport-politique-budget-attention.md) | Le budget d'attention a-t-il une bonne taille par texte ? — le coût de la moitié varie de ×180 |
+| [rapport-pont-dhatu-v14.md](rapport-pont-dhatu-v14.md) | Le pont dhātu × V14 — la table 14 → 7, mot par mot (N6.7) |
 | [rapport-pont-generatif.md](rapport-pont-generatif.md) | Le pont GÉNÉRATIF : le réseau naît, l'attrition le RÉDUIT |
 | [rapport-pont-semantique.md](rapport-pont-semantique.md) | Rapport — le pont linguistique-sémantique, mesuré |
 | [rapport-pool-tampons.md](rapport-pool-tampons.md) | Le pool de tampons : neutre en temps — et l'hypothèse qui l'avait motivé est réfutée |
@@ -790,8 +797,10 @@
 | [rapport-r43-bloc-maths.md](rapport-r43-bloc-maths.md) | R4.3 — le bloc maths : 32 formules exactes, 10/10 dérivées, l'oracle sympy d'accord |
 | [rapport-r44-ocr-pilote.md](rapport-r44-ocr-pilote.md) | R4.4 — l'OCR lit dix pages à 4,48 % de WER, parité 90 %, et la page « photo » tombe à 26,7 % |
 | [rapport-r44-scans.md](rapport-r44-scans.md) | R4.4 — les scans : la photo passe de 55,9 % à 6,7 % de WER, les colonnes de 89 % à 0,5 % |
+| [rapport-rag-local.md](rapport-rag-local.md) | Le RAG local — la question, la bibliothèque, le 3 B (Phase D) |
 | [rapport-raid0-nvme.md](rapport-raid0-nvme.md) | Le raid0 de 4 NVMe en service — débits, QPI, et ce que le moteur n'en voit pas |
 | [rapport-re-test-produit.md](rapport-re-test-produit.md) | B13 — re-test produit : 50 textes libres, la vue linéaire supprime les chevauchements |
+| [rapport-recherche-quotidien.md](rapport-recherche-quotidien.md) | La bibliothèque interrogeable — 16 278 textes, MRR 0,7617 (Phase A) |
 | [rapport-regle-placement-perte.md](rapport-regle-placement-perte.md) | A8.3 — la règle place et perte choisit le KV comme la main |
 | [rapport-rejeu-des-fenetres.md](rapport-rejeu-des-fenetres.md) | Le rejeu des fenêtres : chaque tranche rejouait le même échantillon — 110 000 pas ne valent pas 900 Mo de données neuves |
 | [rapport-replis-cible.md](rapport-replis-cible.md) | B13 — les trois retouches A3 sur le live : +1, +2, +1, et 145/145 exact/top1 |
