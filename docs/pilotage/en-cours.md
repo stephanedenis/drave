@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-11-30, 16 h 10 HNE (Phase A : la bibliothèque est **interrogeable** — 16 563 fichiers, **7 335 textes distincts** (9 228 copies, hash), BM25 **MRR 0,8917**, P@5 0,95, 0,3 ms ; le sens ne classe pas ; OCR 0/5→5/5 ; veille testée ; portes 94/96)**
+**Mis à jour : 2026-12-01, 12 h 30 HNE (N6.7 : table **gelée** (sha256 `737a72d6…`) et pont sur **7 textes OCR** — **0,511** contre 0,150, **p 0,0005** ; Phase D : RAG 60 % ; FR/DE négatif ; portes 94/96)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -77,17 +77,21 @@ distincts** (16 563 fichiers signés, **9 228 copies repliées par le hash RSN**
 299 329 termes, 4,06 M paires, 29,8 Mo) et la recherche **BM25** : **MRR@10 0,8917**, **P@5
 0,95** sur 20 requêtes étiquetées, **0,3 ms** par requête ; le dédoublonnage par le hash **divise
 l'index par deux et améliore le MRR** (0,8267 → 0,8917) ; le **bonus de titre** vaut **+0,098** ;
-le contrôle négatif rend **0** ; les **285 OCR** passent de **0/5 à 5/5** (MRR 0,9) ; les **accents sont repliés** (4/4 sans accent, MRR 0,875) ; **10 questions réelles : 7/10** pertinentes (les erreurs sont lexicales ; **la non-réponse n'est pas un seuil** (scores réels 7,07–24,85 contre absents 12,30–22,32) ; le **sens ne classe pas** (fusion 0,835, rerank 0,871/0,793, sens seul 0,0 contre BM25 0,8917). La **veille**
+le contrôle négatif rend **0** ; les **285 OCR** passent de **0/5 à 5/5** (MRR 0,9) ; **accents** 4/4 ; **10 questions réelles : 7/10** pertinentes (les erreurs sont lexicales ; **la non-réponse n'est pas un seuil** (scores réels 7,07–24,85 contre absents 12,30–22,32) ; le **sens ne classe pas** (fusion 0,835, rerank 0,871/0,793, sens seul 0,0 contre BM25 0,8917). La **veille**
 (`tools/veille_biblio.py`) est **testée** (2 fichiers → 2 RSN → cherchables). `drave index-livre`,
 `search-livre`, `etat-biblio`, `serve-recherche` (HTTP). [Fiche](../../reports/rapport-recherche-quotidien.md) ·
 [JSON](../../reports/recherche-quotidien.json) · [plan d'usage](../pilotage/utilisation.md).
 
 
-**N6.7 — le pont dhātu × V14 est mesuré.** La table a priori 14 → 7 tient mot par mot sur 3 textes
-anglais sur 4 : Mandarin **0,447** (**p 0,0003**), *corpus_en* **0,313** (**p 0,0127**),
-*wikitext2* **0,522** (**p 0,0003**) ; réunis **583 observables, 0,403 contre 0,143, p 0,0008** ;
-le **mélange des atomes** effondre le taux (**p 0,0001**). Négatifs nommés : UDHR anglais **0/40**
-(couverture), cosinus groupé **p 0,064**. [Fiche](../../reports/rapport-pont-dhatu-v14.md) · [JSON](../../reports/pont-dhatu-v14.json) ·
+**N6.7 — le pont dhātu × V14 est mesuré, gelé, et tient sur l'OCR.** La table a priori 14 → 7 tient
+mot par mot sur 3 textes anglais sur 4 : Mandarin **0,447** (**p 0,0003**), *corpus_en* **0,313**
+(**p 0,0127**), *wikitext2* **0,522** (**p 0,0003**) ; réunis **583 observables, 0,403 contre 0,143,
+p 0,0008** ; le **mélange** effondre le taux (**p 0,0001**). La table est **gelée dans un fichier committé avant les runs** (sha256 `737a72d6…`), rejouée
+par `--table` à taux **identiques**. Sur
+**7 textes OCR anglais** (ré-OCRés) : réunis **1 552 observables, 0,511 contre 0,150** (**p 0,0005**),
+cosinus **0,9018** (**p 0,0245**). Négatifs nommés : UDHR anglais
+**0/40**, cosinus groupé **p 0,064** (avant l'OCR). [Fiche](../../reports/rapport-pont-dhatu-v14.md) ·
+[JSON](../../reports/pont-dhatu-v14.json) · [OCR](../../reports/pont-dhatu-v14-ocr-pool.json) ·
 [outil](../../tools/dhatu_v14.py).
 
 **Campagne OCR — FINIE** (29/11 16 h 40). **1 232/1 232**, **285 succès** (23,1 %),
@@ -106,7 +110,7 @@ textes courts, mesurer la fidélité (R4.4).
 |---|---|---|
 | portes | **96** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **891** / **1355** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **891** / **1360** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **136** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
@@ -129,9 +133,9 @@ externes** et la **prochaine action**.
 
 ## Ce qui reste
 
-**N6.7** : la table du pont est déclarée **avant** la mesure mais écrite par son auteur — la
-répliquer avec une table **pré-enregistrée** dans un fichier (`--table` est prêt), et la passer
-aux textes OCR de la campagne. **N6.6d** : la **parité Rust** de la porte RSN est un chantier à part — `drave-core` est **std-seul** (aucune dépendance, par choix) ; il faut y porter un **SHA-256** et un **grand entier** purs, plus le JSON canonique : multi-heures, à planifier.
+**N6.7** : la table est **gelée et committée avant les runs** (sha256 `737a72d6…`) et le pont est
+mesuré sur **7 textes OCR anglais** (0,511, p 0,0005) — reste la déclaration par un **tiers** et les
+OCR **français** (décomposeur anglais). **N6.6d** : la **parité Rust** de la porte RSN est un chantier à part — `drave-core` est **std-seul** (aucune dépendance, par choix) ; il faut y porter un **SHA-256** et un **grand entier** purs, plus le JSON canonique : multi-heures, à planifier.
 **Nuit 27-28/11** : **close** — 95 portes lues (93/95, 2 **tolérées**), résultats N6 committés, compteurs à jour ; la session s'arrête.
 
 **Listes** : clos — la qualité suit le **pas d'apprentissage** (~5,5e-4 ; au-dessus, le dense diverge) ; le format vit par le **bus**.

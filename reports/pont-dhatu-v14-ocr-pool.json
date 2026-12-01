@@ -1,0 +1,130 @@
+{
+ "graphe": "/home/stephane/Data13TB/stephane/GitHub/Panini/research/nipada/encyclopedia/v2/ontowave_graph_sprint1_v13.json",
+ "table": {
+  "∃": "LOCATE",
+  "∆": "DECIDE",
+  "∼": "GROUP",
+  "↗": "COMM",
+  "⊙": "COMM",
+  "⧖": "SEQ",
+  "◇": "DECIDE",
+  "№": "ITER",
+  "⊕": "LOCATE",
+  "⊗": "TRANS",
+  "λ": "DECIDE",
+  "⊞": "GROUP",
+  "≍": "GROUP",
+  "≡": "GROUP"
+ },
+ "resultats": {
+  "26f898a3a18e9c3d": {
+   "caracteres": 38029,
+   "observables": 1140
+  },
+  "36f87807c095caf7": {
+   "caracteres": 40000,
+   "observables": 1215
+  },
+  "414fb008d9c7e98a": {
+   "caracteres": 40000,
+   "observables": 1237
+  },
+  "58e71f3116cc5fc4": {
+   "caracteres": 40000,
+   "observables": 979
+  },
+  "5e33ec1b24254682": {
+   "caracteres": 25311,
+   "observables": 736
+  },
+  "6d64aec2dcb2f61e": {
+   "caracteres": 40000,
+   "observables": 1242
+  },
+  "a2b27903dfe66dd1": {
+   "caracteres": 40000,
+   "observables": 1078
+  },
+  "d1808a8e53eddc8b": {
+   "caracteres": 33811,
+   "observables": 800
+  },
+  "_pool": {
+   "observables": 1552,
+   "couverture_atomes": 8427,
+   "succes": 793,
+   "taux": 0.511,
+   "p_table": 0.0004997501249375312,
+   "nul_table": 0.1499,
+   "p_melange": 0.0004997501249375312,
+   "nul_melange": 0.1669,
+   "cosinus": 0.9018,
+   "nul_cosinus": 0.69,
+   "p_cosinus": 0.02448775612193903,
+   "vecteur_mots": {
+    "COMM": 384,
+    "ITER": 189,
+    "TRANS": 316,
+    "DECIDE": 134,
+    "LOCATE": 97,
+    "GROUP": 308,
+    "SEQ": 174
+   },
+   "vecteur_atomes": {
+    "COMM": 2290,
+    "ITER": 458,
+    "TRANS": 1880,
+    "DECIDE": 745,
+    "LOCATE": 1690,
+    "GROUP": 884,
+    "SEQ": 480
+   },
+   "par_dhatu": {
+    "COMM": {
+     "mots": 384,
+     "atomes": 2290,
+     "succes": 219,
+     "observables": 441
+    },
+    "ITER": {
+     "mots": 189,
+     "atomes": 458,
+     "succes": 72,
+     "observables": 83
+    },
+    "TRANS": {
+     "mots": 316,
+     "atomes": 1880,
+     "succes": 205,
+     "observables": 291
+    },
+    "DECIDE": {
+     "mots": 134,
+     "atomes": 745,
+     "succes": 3,
+     "observables": 140
+    },
+    "LOCATE": {
+     "mots": 97,
+     "atomes": 1690,
+     "succes": 40,
+     "observables": 152
+    },
+    "GROUP": {
+     "mots": 308,
+     "atomes": 884,
+     "succes": 122,
+     "observables": 249
+    },
+    "SEQ": {
+     "mots": 174,
+     "atomes": 480,
+     "succes": 132,
+     "observables": 196
+    }
+   },
+   "graine": 20261129,
+   "n_perm": 2000
+  }
+ }
+}

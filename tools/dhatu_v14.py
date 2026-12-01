@@ -315,6 +315,8 @@ def principal() -> int:
                    help="fichier texte à mesurer (répétable)")
     a.add_argument("--campagne", action="store_true",
                    help="les textes déclarés de la campagne")
+    a.add_argument("--dossier", default=None,
+                   help="un dossier de .txt à mesurer (tous les fichiers, un par texte)")
     a.add_argument("--n-perm", type=int, default=10000)
     a.add_argument("--graine", type=int, default=20261129)
     a.add_argument("--table", default=None,
@@ -350,6 +352,9 @@ def principal() -> int:
         ]
     for t in args.texte or []:
         textes.append((pathlib.Path(t).stem, pathlib.Path(t)))
+    if args.dossier:
+        for f in sorted(pathlib.Path(args.dossier).glob("*.txt")):
+            textes.append((f.stem, f))
 
     if not textes:
         a.print_help()

@@ -1,0 +1,645 @@
+{
+ "graphe": "/home/stephane/Data13TB/stephane/GitHub/Panini/research/nipada/encyclopedia/v2/ontowave_graph_sprint1_v13.json",
+ "table": {
+  "∃": "LOCATE",
+  "∆": "DECIDE",
+  "∼": "GROUP",
+  "↗": "COMM",
+  "⊙": "COMM",
+  "⧖": "SEQ",
+  "◇": "DECIDE",
+  "№": "ITER",
+  "⊕": "LOCATE",
+  "⊗": "TRANS",
+  "λ": "DECIDE",
+  "⊞": "GROUP",
+  "≍": "GROUP",
+  "≡": "GROUP"
+ },
+ "resultats": {
+  "26f898a3a18e9c3d": {
+   "observables": 237,
+   "couverture_atomes": 1140,
+   "succes": 106,
+   "taux": 0.4473,
+   "p_table": 0.00029997000299970003,
+   "nul_table": 0.1428,
+   "p_melange": 9.999000099990002e-05,
+   "nul_melange": 0.1873,
+   "cosinus": 0.951,
+   "nul_cosinus": 0.6289,
+   "p_cosinus": 0.004399560043995601,
+   "vecteur_mots": {
+    "COMM": 80,
+    "ITER": 26,
+    "TRANS": 41,
+    "DECIDE": 12,
+    "LOCATE": 25,
+    "GROUP": 34,
+    "SEQ": 25
+   },
+   "vecteur_atomes": {
+    "COMM": 346,
+    "ITER": 80,
+    "TRANS": 185,
+    "DECIDE": 68,
+    "LOCATE": 252,
+    "GROUP": 101,
+    "SEQ": 108
+   },
+   "par_dhatu": {
+    "COMM": {
+     "mots": 80,
+     "atomes": 346,
+     "succes": 29,
+     "observables": 50
+    },
+    "ITER": {
+     "mots": 26,
+     "atomes": 80,
+     "succes": 10,
+     "observables": 17
+    },
+    "TRANS": {
+     "mots": 41,
+     "atomes": 185,
+     "succes": 28,
+     "observables": 62
+    },
+    "DECIDE": {
+     "mots": 12,
+     "atomes": 68,
+     "succes": 0,
+     "observables": 16
+    },
+    "LOCATE": {
+     "mots": 25,
+     "atomes": 252,
+     "succes": 19,
+     "observables": 24
+    },
+    "GROUP": {
+     "mots": 34,
+     "atomes": 101,
+     "succes": 9,
+     "observables": 26
+    },
+    "SEQ": {
+     "mots": 25,
+     "atomes": 108,
+     "succes": 11,
+     "observables": 42
+    }
+   },
+   "graine": 20261129,
+   "n_perm": 10000,
+   "caracteres": 38029
+  },
+  "36f87807c095caf7": {
+   "observables": 235,
+   "couverture_atomes": 1215,
+   "succes": 149,
+   "taux": 0.634,
+   "p_table": 9.999000099990002e-05,
+   "nul_table": 0.1185,
+   "p_melange": 9.999000099990002e-05,
+   "nul_melange": 0.1723,
+   "cosinus": 0.7843,
+   "nul_cosinus": 0.4629,
+   "p_cosinus": 0.04889511048895111,
+   "vecteur_mots": {
+    "COMM": 49,
+    "ITER": 29,
+    "TRANS": 98,
+    "DECIDE": 13,
+    "LOCATE": 6,
+    "GROUP": 22,
+    "SEQ": 26
+   },
+   "vecteur_atomes": {
+    "COMM": 382,
+    "ITER": 72,
+    "TRANS": 204,
+    "DECIDE": 123,
+    "LOCATE": 197,
+    "GROUP": 147,
+    "SEQ": 90
+   },
+   "par_dhatu": {
+    "COMM": {
+     "mots": 49,
+     "atomes": 382,
+     "succes": 25,
+     "observables": 47
+    },
+    "ITER": {
+     "mots": 29,
+     "atomes": 72,
+     "succes": 8,
+     "observables": 9
+    },
+    "TRANS": {
+     "mots": 98,
+     "atomes": 204,
+     "succes": 84,
+     "observables": 87
+    },
+    "DECIDE": {
+     "mots": 13,
+     "atomes": 123,
+     "succes": 2,
+     "observables": 22
+    },
+    "LOCATE": {
+     "mots": 6,
+     "atomes": 197,
+     "succes": 2,
+     "observables": 16
+    },
+    "GROUP": {
+     "mots": 22,
+     "atomes": 147,
+     "succes": 8,
+     "observables": 26
+    },
+    "SEQ": {
+     "mots": 26,
+     "atomes": 90,
+     "succes": 20,
+     "observables": 28
+    }
+   },
+   "graine": 20261129,
+   "n_perm": 10000,
+   "caracteres": 40000
+  },
+  "414fb008d9c7e98a": {
+   "observables": 241,
+   "couverture_atomes": 1237,
+   "succes": 97,
+   "taux": 0.4025,
+   "p_table": 0.004999500049995001,
+   "nul_table": 0.1761,
+   "p_melange": 9.999000099990002e-05,
+   "nul_melange": 0.1576,
+   "cosinus": 0.7285,
+   "nul_cosinus": 0.7033,
+   "p_cosinus": 0.4881511848815118,
+   "vecteur_mots": {
+    "COMM": 46,
+    "ITER": 19,
+    "TRANS": 47,
+    "DECIDE": 30,
+    "LOCATE": 15,
+    "GROUP": 75,
+    "SEQ": 15
+   },
+   "vecteur_atomes": {
+    "COMM": 443,
+    "ITER": 36,
+    "TRANS": 214,
+    "DECIDE": 85,
+    "LOCATE": 302,
+    "GROUP": 106,
+    "SEQ": 51
+   },
+   "par_dhatu": {
+    "COMM": {
+     "mots": 46,
+     "atomes": 443,
+     "succes": 37,
+     "observables": 89
+    },
+    "ITER": {
+     "mots": 19,
+     "atomes": 36,
+     "succes": 7,
+     "observables": 8
+    },
+    "TRANS": {
+     "mots": 47,
+     "atomes": 214,
+     "succes": 22,
+     "observables": 37
+    },
+    "DECIDE": {
+     "mots": 30,
+     "atomes": 85,
+     "succes": 0,
+     "observables": 13
+    },
+    "LOCATE": {
+     "mots": 15,
+     "atomes": 302,
+     "succes": 4,
+     "observables": 35
+    },
+    "GROUP": {
+     "mots": 75,
+     "atomes": 106,
+     "succes": 19,
+     "observables": 46
+    },
+    "SEQ": {
+     "mots": 15,
+     "atomes": 51,
+     "succes": 8,
+     "observables": 13
+    }
+   },
+   "graine": 20261129,
+   "n_perm": 10000,
+   "caracteres": 40000
+  },
+  "58e71f3116cc5fc4": {
+   "observables": 218,
+   "couverture_atomes": 979,
+   "succes": 99,
+   "taux": 0.4541,
+   "p_table": 0.00039996000399960006,
+   "nul_table": 0.1553,
+   "p_melange": 9.999000099990002e-05,
+   "nul_melange": 0.1452,
+   "cosinus": 0.8195,
+   "nul_cosinus": 0.7467,
+   "p_cosinus": 0.17548245175482452,
+   "vecteur_mots": {
+    "COMM": 34,
+    "ITER": 33,
+    "TRANS": 32,
+    "DECIDE": 28,
+    "LOCATE": 17,
+    "GROUP": 46,
+    "SEQ": 39
+   },
+   "vecteur_atomes": {
+    "COMM": 273,
+    "ITER": 64,
+    "TRANS": 183,
+    "DECIDE": 61,
+    "LOCATE": 204,
+    "GROUP": 124,
+    "SEQ": 70
+   },
+   "par_dhatu": {
+    "COMM": {
+     "mots": 34,
+     "atomes": 273,
+     "succes": 13,
+     "observables": 59
+    },
+    "ITER": {
+     "mots": 33,
+     "atomes": 64,
+     "succes": 15,
+     "observables": 16
+    },
+    "TRANS": {
+     "mots": 32,
+     "atomes": 183,
+     "succes": 16,
+     "observables": 28
+    },
+    "DECIDE": {
+     "mots": 28,
+     "atomes": 61,
+     "succes": 0,
+     "observables": 12
+    },
+    "LOCATE": {
+     "mots": 17,
+     "atomes": 204,
+     "succes": 2,
+     "observables": 15
+    },
+    "GROUP": {
+     "mots": 46,
+     "atomes": 124,
+     "succes": 23,
+     "observables": 50
+    },
+    "SEQ": {
+     "mots": 39,
+     "atomes": 70,
+     "succes": 30,
+     "observables": 38
+    }
+   },
+   "graine": 20261129,
+   "n_perm": 10000,
+   "caracteres": 40000
+  },
+  "5e33ec1b24254682": {
+   "observables": 83,
+   "couverture_atomes": 736,
+   "succes": 63,
+   "taux": 0.759,
+   "p_table": 9.999000099990002e-05,
+   "nul_table": 0.1577,
+   "p_melange": 9.999000099990002e-05,
+   "nul_melange": 0.1601,
+   "cosinus": 0.8086,
+   "nul_cosinus": 0.6857,
+   "p_cosinus": 0.2238776122387761,
+   "vecteur_mots": {
+    "COMM": 27,
+    "ITER": 3,
+    "TRANS": 10,
+    "DECIDE": 9,
+    "LOCATE": 7,
+    "GROUP": 16,
+    "SEQ": 11
+   },
+   "vecteur_atomes": {
+    "COMM": 144,
+    "ITER": 10,
+    "TRANS": 204,
+    "DECIDE": 156,
+    "LOCATE": 118,
+    "GROUP": 80,
+    "SEQ": 24
+   },
+   "par_dhatu": {
+    "COMM": {
+     "mots": 27,
+     "atomes": 144,
+     "succes": 26,
+     "observables": 30
+    },
+    "ITER": {
+     "mots": 3,
+     "atomes": 10,
+     "succes": 1,
+     "observables": 1
+    },
+    "TRANS": {
+     "mots": 10,
+     "atomes": 204,
+     "succes": 10,
+     "observables": 15
+    },
+    "DECIDE": {
+     "mots": 9,
+     "atomes": 156,
+     "succes": 0,
+     "observables": 1
+    },
+    "LOCATE": {
+     "mots": 7,
+     "atomes": 118,
+     "succes": 2,
+     "observables": 7
+    },
+    "GROUP": {
+     "mots": 16,
+     "atomes": 80,
+     "succes": 13,
+     "observables": 18
+    },
+    "SEQ": {
+     "mots": 11,
+     "atomes": 24,
+     "succes": 11,
+     "observables": 11
+    }
+   },
+   "graine": 20261129,
+   "n_perm": 10000,
+   "caracteres": 25311
+  },
+  "6d64aec2dcb2f61e": {
+   "observables": 260,
+   "couverture_atomes": 1242,
+   "succes": 150,
+   "taux": 0.5769,
+   "p_table": 0.00029997000299970003,
+   "nul_table": 0.1613,
+   "p_melange": 9.999000099990002e-05,
+   "nul_melange": 0.1647,
+   "cosinus": 0.7891,
+   "nul_cosinus": 0.664,
+   "p_cosinus": 0.21597840215978403,
+   "vecteur_mots": {
+    "COMM": 85,
+    "ITER": 21,
+    "TRANS": 46,
+    "DECIDE": 15,
+    "LOCATE": 7,
+    "GROUP": 66,
+    "SEQ": 26
+   },
+   "vecteur_atomes": {
+    "COMM": 325,
+    "ITER": 55,
+    "TRANS": 208,
+    "DECIDE": 116,
+    "LOCATE": 336,
+    "GROUP": 138,
+    "SEQ": 64
+   },
+   "par_dhatu": {
+    "COMM": {
+     "mots": 85,
+     "atomes": 325,
+     "succes": 57,
+     "observables": 89
+    },
+    "ITER": {
+     "mots": 21,
+     "atomes": 55,
+     "succes": 6,
+     "observables": 6
+    },
+    "TRANS": {
+     "mots": 46,
+     "atomes": 208,
+     "succes": 25,
+     "observables": 34
+    },
+    "DECIDE": {
+     "mots": 15,
+     "atomes": 116,
+     "succes": 0,
+     "observables": 36
+    },
+    "LOCATE": {
+     "mots": 7,
+     "atomes": 336,
+     "succes": 3,
+     "observables": 16
+    },
+    "GROUP": {
+     "mots": 66,
+     "atomes": 138,
+     "succes": 36,
+     "observables": 50
+    },
+    "SEQ": {
+     "mots": 26,
+     "atomes": 64,
+     "succes": 23,
+     "observables": 29
+    }
+   },
+   "graine": 20261129,
+   "n_perm": 10000,
+   "caracteres": 40000
+  },
+  "a2b27903dfe66dd1": {
+   "observables": 112,
+   "couverture_atomes": 1078,
+   "succes": 52,
+   "taux": 0.4643,
+   "p_table": 0.00029997000299970003,
+   "nul_table": 0.1703,
+   "p_melange": 9.999000099990002e-05,
+   "nul_melange": 0.1715,
+   "cosinus": 0.7806,
+   "nul_cosinus": 0.6842,
+   "p_cosinus": 0.24017598240175983,
+   "vecteur_mots": {
+    "COMM": 19,
+    "ITER": 11,
+    "TRANS": 22,
+    "DECIDE": 15,
+    "LOCATE": 10,
+    "GROUP": 31,
+    "SEQ": 7
+   },
+   "vecteur_atomes": {
+    "COMM": 199,
+    "ITER": 42,
+    "TRANS": 467,
+    "DECIDE": 59,
+    "LOCATE": 175,
+    "GROUP": 109,
+    "SEQ": 27
+   },
+   "par_dhatu": {
+    "COMM": {
+     "mots": 19,
+     "atomes": 199,
+     "succes": 17,
+     "observables": 37
+    },
+    "ITER": {
+     "mots": 11,
+     "atomes": 42,
+     "succes": 5,
+     "observables": 6
+    },
+    "TRANS": {
+     "mots": 22,
+     "atomes": 467,
+     "succes": 8,
+     "observables": 12
+    },
+    "DECIDE": {
+     "mots": 15,
+     "atomes": 59,
+     "succes": 0,
+     "observables": 5
+    },
+    "LOCATE": {
+     "mots": 10,
+     "atomes": 175,
+     "succes": 5,
+     "observables": 23
+    },
+    "GROUP": {
+     "mots": 31,
+     "atomes": 109,
+     "succes": 13,
+     "observables": 20
+    },
+    "SEQ": {
+     "mots": 7,
+     "atomes": 27,
+     "succes": 4,
+     "observables": 9
+    }
+   },
+   "graine": 20261129,
+   "n_perm": 10000,
+   "caracteres": 40000
+  },
+  "d1808a8e53eddc8b": {
+   "observables": 166,
+   "couverture_atomes": 800,
+   "succes": 77,
+   "taux": 0.4639,
+   "p_table": 0.0024997500249975004,
+   "nul_table": 0.1328,
+   "p_melange": 9.999000099990002e-05,
+   "nul_melange": 0.161,
+   "cosinus": 0.8372,
+   "nul_cosinus": 0.5788,
+   "p_cosinus": 0.0362963703629637,
+   "vecteur_mots": {
+    "COMM": 44,
+    "ITER": 47,
+    "TRANS": 20,
+    "DECIDE": 12,
+    "LOCATE": 10,
+    "GROUP": 18,
+    "SEQ": 25
+   },
+   "vecteur_atomes": {
+    "COMM": 178,
+    "ITER": 99,
+    "TRANS": 215,
+    "DECIDE": 77,
+    "LOCATE": 106,
+    "GROUP": 79,
+    "SEQ": 46
+   },
+   "par_dhatu": {
+    "COMM": {
+     "mots": 44,
+     "atomes": 178,
+     "succes": 15,
+     "observables": 40
+    },
+    "ITER": {
+     "mots": 47,
+     "atomes": 99,
+     "succes": 20,
+     "observables": 20
+    },
+    "TRANS": {
+     "mots": 20,
+     "atomes": 215,
+     "succes": 12,
+     "observables": 16
+    },
+    "DECIDE": {
+     "mots": 12,
+     "atomes": 77,
+     "succes": 1,
+     "observables": 35
+    },
+    "LOCATE": {
+     "mots": 10,
+     "atomes": 106,
+     "succes": 3,
+     "observables": 16
+    },
+    "GROUP": {
+     "mots": 18,
+     "atomes": 79,
+     "succes": 1,
+     "observables": 13
+    },
+    "SEQ": {
+     "mots": 25,
+     "atomes": 46,
+     "succes": 25,
+     "observables": 26
+    }
+   },
+   "graine": 20261129,
+   "n_perm": 10000,
+   "caracteres": 33811
+  }
+ }
+}
