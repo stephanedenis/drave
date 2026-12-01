@@ -1,0 +1,117 @@
+{
+ "porte": "porte-n2",
+ "version": 1,
+ "date_utc": "2026-12-01T20:21:01+00:00",
+ "duree_s": 26.7,
+ "mode": "non-regression",
+ "commande": "tools/porte-n2.sh --json reports/porte-n2.json",
+ "checkpoint": {
+  "chemin": "work/n2ac/propre512-8k.pt",
+  "octets": 137248474,
+  "sha256": "37c5673b3d51f6f871c4391b97015b401f73c842d04d4a05f78a70c2b264eefc",
+  "reference": true,
+  "sha256_attendu": "37c5673b3d51f6f871c4391b97015b401f73c842d04d4a05f78a70c2b264eefc",
+  "sidecar": {
+   "modele": "drave-n0-rope",
+   "parametres": 34301224,
+   "corpus": "data/corpus_propre/train.txt",
+   "octets": 3244858,
+   "pas": 8000,
+   "seq": 512,
+   "lot": 8,
+   "lr": 0.0003,
+   "graine": 1,
+   "window": 512,
+   "positions": "rope",
+   "init": "work/n2j/base-wiki-45m.pt",
+   "perte_finale": 0.8525079488754272,
+   "ppl_val": 3.363862704237594,
+   "jetons_val": 32768,
+   "tetes": true,
+   "drvm": "work/n2ac/propre512-8k.drvm",
+   "sha256_drvm": "b2034de3cd0d84f4ea2481fe5f7b449eabf5534e4a8463fa0b000fbb73fb8bcf",
+   "duree_s": 1561.0706672668457
+  },
+  "sidecar_conforme": true,
+  "metre_conforme": true
+ },
+ "corpus": {
+  "repertoire": "data/corpus_propre",
+  "val": {
+   "fichier": "data/corpus_propre/val.txt",
+   "octets": 180224,
+   "sha256": "d9ffb0bb49d5fe088062d411e0b1b7b1d373c2d602e2c6f4556c93a101819f57",
+   "sha256_attendu": "d9ffb0bb49d5fe088062d411e0b1b7b1d373c2d602e2c6f4556c93a101819f57",
+   "conforme": true
+  },
+  "test": {
+   "fichier": "data/corpus_propre/test.txt",
+   "octets": 180224,
+   "sha256": "566d467e3c7ecdbd280fbc6766627adc6d8d37560c04a69d6b8c554be6983531",
+   "sha256_attendu": "566d467e3c7ecdbd280fbc6766627adc6d8d37560c04a69d6b8c554be6983531",
+   "conforme": true
+  },
+  "manifeste": "reports/corpus-propre.json",
+  "contamination_val": 0.0
+ },
+ "metre": {
+  "script": "work/n2ac/eval_longueurs.py",
+  "positions": "rope",
+  "longueur": 1024,
+  "n_lots": 8,
+  "fenetres": 16,
+  "canal": "fourni"
+ },
+ "mesures": {
+  "val": 2.7856,
+  "val_bis": 2.7856,
+  "test": 2.8566,
+  "permute": 1636.1104
+ },
+ "durees_s": {
+  "val": 6.6,
+  "val_bis": 6.5,
+  "test": 6.4,
+  "permute": 6.6
+ },
+ "controles": {
+  "determinisme": true,
+  "permutation": {
+   "graine": 0,
+   "ppl": 1636.1104,
+   "seuil": 100.0,
+   "sensible": true
+  },
+  "test_superieur_val": true,
+  "reference": {
+   "attendu_val_1024": 2.7856,
+   "ecart": 0.0,
+   "attendu_test_1024": 2.8566,
+   "test": 2.8566,
+   "tolerance": 0.01,
+   "coherente": true
+  }
+ },
+ "seuils": {
+  "non_regression": 2.8,
+  "chantier": 2.5
+ },
+ "verdict": {
+  "code": 0,
+  "seuils_appliques": true,
+  "non_regression": true,
+  "marge_non_regression": 0.0144,
+  "porte_chantier_atteinte": false,
+  "manque_chantier": 0.2856,
+  "anomalies": [],
+  "avertissements": []
+ },
+ "limites": [
+  "PPL n'est pas lecture : un chiffre sous 2,5 ne prouverait pas la restitution (règle du miroir).",
+  "2,7856 est le meilleur de quatre longueurs choisi sur la validation ; le test (2,8566) est la mesure honnête, il manque 0,36.",
+  "Une seule graine, un seul run : la porte n'a pas de barre d'erreur.",
+  "La porte dépend de work/ et data/ non suivis : elle est locale à Hauru et ne se rejoue pas sur un clone neuf.",
+  "Le mètre est CUDA-only (evalue_canal.fenetres fait .cuda()) : sans GPU, la porte sort 2.",
+  "L'architecture est lue dans le sidecar .pt.json (le sha256 épingle les poids, pas la config)."
+ ]
+}

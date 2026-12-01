@@ -1,0 +1,718 @@
+{
+ "date": "2026-12-01",
+ "campagne": {
+  "attendus": 1232,
+  "succes": 285,
+  "erreurs": 947,
+  "ms_echecs_s": 791.4,
+  "ms_succes_s": 15885.2
+ },
+ "classification": {
+  "total_echecs": 947,
+  "classes": {
+   "pages_sans_texte": {
+    "lignes": 645,
+    "sources": {
+     "pdf": 605,
+     "Biblio": 37,
+     "Bibliotheque": 3
+    },
+    "pages": {
+     "somme": 1266,
+     "mediane": 1,
+     "max": 96,
+     "une_page": 628
+    },
+    "octets_somme": 961525018,
+    "timeouts_pdfinfo": 0
+   },
+   "sans_pages": {
+    "lignes": 211,
+    "sources": {
+     "pdf": 148,
+     "Biblio": 49,
+     "Bibliotheque": 14
+    },
+    "pages": {
+     "somme": 0,
+     "mediane": 0,
+     "max": 0,
+     "une_page": 0
+    },
+    "octets_somme": 11536940225,
+    "timeouts_pdfinfo": 14
+   },
+   "page_minuscule": {
+    "lignes": 91,
+    "sources": {
+     "pdf": 85,
+     "Biblio": 6,
+     "Bibliotheque": 0
+    },
+    "pages": {
+     "somme": 91,
+     "mediane": 1,
+     "max": 1,
+     "une_page": 91
+    },
+    "octets_somme": 269919647,
+    "timeouts_pdfinfo": 0
+   }
+  },
+  "reconciliation_avec_etat": {
+   "etat_du_29_11": {
+    "pages_sans_texte": 646,
+    "sans_pages": 210,
+    "page_minuscule": 91
+   },
+   "refait_le_01_12": {
+    "pages_sans_texte": 645,
+    "sans_pages": 211,
+    "page_minuscule": 91
+   },
+   "cause": "pdfinfo 8 s ici contre 20 s dans etat_ocr.py : 1 document bascule en sans_pages"
+  },
+  "delais_verifies": [
+   {
+    "id": "5ed8bf62c18e6cd8",
+    "relpath": "Dewey/000_Informatique_et_Généralités/f314172880_Application_Security_in_NET_Succinctly.pdf",
+    "octets": 644861933,
+    "pdfinfo_pages": null,
+    "pdfinfo_s": 4.0,
+    "pdfinfo_err": [
+     "Syntax Error (2393231): Illegal character ')'"
+    ],
+    "gs_pages": null,
+    "taille_pts": 0.0
+   },
+   {
+    "id": "9412db21dff2ae7d",
+    "relpath": "Dewey/000_Informatique_et_Généralités/Ian_Sommerville_-_Software_Engineering.pdf",
+    "octets": 1319366663,
+    "pdfinfo_pages": null,
+    "pdfinfo_s": 15.3,
+    "pdfinfo_err": [
+     "Syntax Error: Couldn't find trailer dictionary"
+    ],
+    "gs_pages": null,
+    "taille_pts": 0.0
+   },
+   {
+    "id": "82d76515d11b94f3",
+    "relpath": "Ian_Sommerville_-_Software_Engineering.pdf",
+    "octets": 1319366663,
+    "pdfinfo_pages": null,
+    "pdfinfo_s": 15.5,
+    "pdfinfo_err": [
+     "Syntax Error: Couldn't find trailer dictionary"
+    ],
+    "gs_pages": null,
+    "taille_pts": 0.0
+   },
+   {
+    "id": "72eb7137a66fa98b",
+    "relpath": "f314172880_Application_Security_in_NET_Succinctly.pdf",
+    "octets": 644861933,
+    "pdfinfo_pages": null,
+    "pdfinfo_s": 4.1,
+    "pdfinfo_err": [
+     "Syntax Error (2393231): Illegal character ')'"
+    ],
+    "gs_pages": null,
+    "taille_pts": 0.0
+   },
+   {
+    "id": "144bd1e938197f37",
+    "relpath": "f726053912_Communication_lectronique.pdf",
+    "octets": 220990406,
+    "pdfinfo_pages": null,
+    "pdfinfo_s": 5.9,
+    "pdfinfo_err": [
+     "Syntax Error (449024): Illegal character '}'"
+    ],
+    "gs_pages": null,
+    "taille_pts": 0.0
+   },
+   {
+    "id": "295da89cd9c715ce",
+    "relpath": "f862557184_Evernote.pdf",
+    "octets": 307307066,
+    "pdfinfo_pages": null,
+    "pdfinfo_s": 7.8,
+    "pdfinfo_err": [
+     "Syntax Error (10309950): Illegal character '{'"
+    ],
+    "gs_pages": null,
+    "taille_pts": 0.0
+   },
+   {
+    "id": "7ef15282c1abc2bb",
+    "relpath": "f25264176_pdfoutlinetext.pdf",
+    "octets": 192954478,
+    "pdfinfo_pages": null,
+    "pdfinfo_s": 120.0,
+    "pdfinfo_err": "timeout120",
+    "gs_pages": null,
+    "taille_pts": 0.0
+   },
+   {
+    "id": "e16e5d7484a052e9",
+    "relpath": "f476011088_Íå_î÷åíü_êðàòêîå.pdf",
+    "octets": 20641986,
+    "pdfinfo_pages": null,
+    "pdfinfo_s": 38.1,
+    "pdfinfo_err": [
+     "Syntax Error (16944521): Dictionary key must be a name object"
+    ],
+    "gs_pages": null,
+    "taille_pts": 0.0
+   },
+   {
+    "id": "ca8b0d970fec873d",
+    "relpath": "f477118168_Valgrind_Documentation.pdf",
+    "octets": 170938672,
+    "pdfinfo_pages": null,
+    "pdfinfo_s": 10.6,
+    "pdfinfo_err": [
+     "Syntax Error (166880739): Dictionary key must be a name object"
+    ],
+    "gs_pages": null,
+    "taille_pts": 0.0
+   },
+   {
+    "id": "453d41d070917d10",
+    "relpath": "f338519000_y¤·–_U_ÓÒ__MZ[QWV.pdf",
+    "octets": 234733042,
+    "pdfinfo_pages": null,
+    "pdfinfo_s": 120.0,
+    "pdfinfo_err": "timeout120",
+    "gs_pages": null,
+    "taille_pts": 0.0
+   },
+   {
+    "id": "6bc1dac9fa54a7f3",
+    "relpath": "f392711592_Release_Notes_for_the_DocBook_XSL_Stylesheets.pdf",
+    "octets": 296408642,
+    "pdfinfo_pages": null,
+    "pdfinfo_s": 32.3,
+    "pdfinfo_err": [
+     "Syntax Error (141857947): Dictionary key must be a name object"
+    ],
+    "gs_pages": null,
+    "taille_pts": 0.0
+   },
+   {
+    "id": "c602d40ab23e8d79",
+    "relpath": "f609794448__u_n_F_I_X_I_n_t_r_o_d_u_c_t_i_o_n_-_n_e_u_t_r_a_l_-_s_h_a_r_i_n_g_f_o_r_p_a_r_t.pdf",
+    "octets": 258461481,
+    "pdfinfo_pages": null,
+    "pdfinfo_s": 24.3,
+    "pdfinfo_err": [
+     "Syntax Error (244289298): Dictionary key must be a name object"
+    ],
+    "gs_pages": null,
+    "taille_pts": 0.0
+   },
+   {
+    "id": "41c00313f1cad09a",
+    "relpath": "f305637664.pdf",
+    "octets": 304362366,
+    "pdfinfo_pages": 1,
+    "pdfinfo_s": 6.0,
+    "pdfinfo_err": [
+     "Syntax Error (55689227): Illegal character '}'"
+    ],
+    "gs_pages": null,
+    "taille_pts": 0.0
+   },
+   {
+    "id": "cb48c1b408315b19",
+    "relpath": "f1419804984.pdf",
+    "octets": 2018813910,
+    "pdfinfo_pages": null,
+    "pdfinfo_s": 23.3,
+    "pdfinfo_err": [
+     "Syntax Error: Couldn't find trailer dictionary"
+    ],
+    "gs_pages": null,
+    "taille_pts": 0.0
+   }
+  ]
+ },
+ "lot_pages_sans_texte": {
+  "n": 645,
+  "car_total": 1909,
+  "distribution": {
+   "0": 520,
+   "1-9": 44,
+   "10-19": 55,
+   "20-29": 7,
+   "30-49": 19,
+   ">=50": 0
+  },
+  "uniques_md5": 617,
+  "doublons_md5": 28,
+  "mots_texte": 198,
+  "mots_hors_chemin": 83,
+  "textes_non_vides_sans_mot_nouveau": 51,
+  "seuils": [
+   {
+    "seuil": 1,
+    "lignes": 125,
+    "uniques_md5": 109,
+    "car_total": 1909,
+    "car_par_doc": 15.3,
+    "mots_hors_chemin": 83,
+    "dont_nombre_ajoute_au_corpus_actuel": 0
+   },
+   {
+    "seuil": 5,
+    "lignes": 109,
+    "uniques_md5": 93,
+    "car_total": 1869,
+    "car_par_doc": 17.1,
+    "mots_hors_chemin": 77,
+    "dont_nombre_ajoute_au_corpus_actuel": 0
+   },
+   {
+    "seuil": 10,
+    "lignes": 81,
+    "uniques_md5": 67,
+    "car_total": 1658,
+    "car_par_doc": 20.5,
+    "mots_hors_chemin": 74,
+    "dont_nombre_ajoute_au_corpus_actuel": 0
+   },
+   {
+    "seuil": 20,
+    "lignes": 26,
+    "uniques_md5": 16,
+    "car_total": 898,
+    "car_par_doc": 34.5,
+    "mots_hors_chemin": 51,
+    "dont_nombre_ajoute_au_corpus_actuel": 0
+   },
+   {
+    "seuil": 30,
+    "lignes": 19,
+    "uniques_md5": 9,
+    "car_total": 727,
+    "car_par_doc": 38.3,
+    "mots_hors_chemin": 40,
+    "dont_nombre_ajoute_au_corpus_actuel": 0
+   },
+   {
+    "seuil": 50,
+    "lignes": 0,
+    "uniques_md5": 0,
+    "car_total": 0,
+    "car_par_doc": 0,
+    "mots_hors_chemin": 0,
+    "dont_nombre_ajoute_au_corpus_actuel": 0
+   },
+   {
+    "seuil": 100,
+    "lignes": 0,
+    "uniques_md5": 0,
+    "car_total": 0,
+    "car_par_doc": 0,
+    "mots_hors_chemin": 0,
+    "dont_nombre_ajoute_au_corpus_actuel": 0
+   },
+   {
+    "seuil": 200,
+    "lignes": 0,
+    "uniques_md5": 0,
+    "car_total": 0,
+    "car_par_doc": 0,
+    "mots_hors_chemin": 0,
+    "dont_nombre_ajoute_au_corpus_actuel": 0
+   }
+  ],
+  "plus_riches_10": [
+   {
+    "car": 48,
+    "texte": "Full Color 08 06 04 02 00 Converted to grayscale",
+    "relpath": "f159485104_Color2Gray_eps.pdf",
+    "mots_nouveaux": 4
+   },
+   {
+    "car": 45,
+    "texte": "Android Continuous Integration And Deployment",
+    "relpath": "Divers/Biblio/My Kindle Content/CI.pdf",
+    "mots_nouveaux": 5
+   },
+   {
+    "car": 45,
+    "texte": "Android Continuous Integration And Deployment",
+    "relpath": "collection/000 Informatique/005 Logiciels/005.276 Tests DevOps/005.276 Inconnu(e), CI.pdf",
+    "mots_nouveaux": 5
+   },
+   {
+    "car": 45,
+    "texte": "Android Continuous Integration And Deployment",
+    "relpath": "catalogue_OLD_20260419/Inconnu(e)/[Inconnu(e)] CI (1827)/[Inconnu(e)] CI - Inconnu(e).pdf",
+    "mots_nouveaux": 5
+   },
+   {
+    "car": 45,
+    "texte": "Android Continuous Integration And Deployment",
+    "relpath": "catalogue/Inconnu(e)/CI (336)/CI - Inconnu(e).pdf",
+    "mots_nouveaux": 5
+   },
+   {
+    "car": 45,
+    "texte": "Android Continuous Integration And Deployment",
+    "relpath": "catalogue/Inconnu(e)/005.276 Inconnu(e), CI (6299)/005.276 Inconnu(e), CI - Inconnu(e).pdf",
+    "mots_nouveaux": 5
+   },
+   {
+    "car": 39,
+    "texte": "",
+    "relpath": "Divers/Biblio/My Kindle Content/Make a Mind-Controlled Arduino Robot.pdf",
+    "mots_nouveaux": 0
+   },
+   {
+    "car": 39,
+    "texte": "",
+    "relpath": "collection/600 Technologies/621 Genie Electrique/621.381 Electronique/621.381 Karvinen 2012, Make a Mind-Controlled Arduino Robot Use Your Brain as a Remote.pdf",
+    "mots_nouveaux": 0
+   },
+   {
+    "car": 39,
+    "texte": "",
+    "relpath": "catalogue_OLD_20260419/Inconnu(e)/621.381 Inconnu(e), Make a Mind-Controlled Arduino Robot (2627)/621.381 Inconnu(e), Make a Mind-Controlled - Inconnu(e).pdf",
+    "mots_nouveaux": 0
+   },
+   {
+    "car": 39,
+    "texte": "",
+    "relpath": "catalogue/Inconnu(e)/Make a Mind-Controlled Arduino Robot (979)/Make a Mind-Controlled Arduino Robot - Inconnu(e).pdf",
+    "mots_nouveaux": 0
+   }
+  ],
+  "hasard_10": [
+   {
+    "car": 0,
+    "texte": "",
+    "relpath": "f305274296.pdf"
+   },
+   {
+    "car": 0,
+    "texte": "",
+    "relpath": "f159669304.pdf"
+   },
+   {
+    "car": 0,
+    "texte": "",
+    "relpath": "f645725000.pdf"
+   },
+   {
+    "car": 0,
+    "texte": "",
+    "relpath": "f192803752.pdf"
+   },
+   {
+    "car": 0,
+    "texte": "",
+    "relpath": "f222881232.pdf"
+   },
+   {
+    "car": 3,
+    "texte": "",
+    "relpath": "f804502136.pdf"
+   },
+   {
+    "car": 0,
+    "texte": "",
+    "relpath": "f629201576_Aide_m_moire_pour_les_d_tentrices_et_d_tenteurs.pdf"
+   },
+   {
+    "car": 0,
+    "texte": "",
+    "relpath": "f629297464.pdf"
+   },
+   {
+    "car": 38,
+    "texte": "Printer Test Page UNIX PRINTING SYSTEM",
+    "relpath": "f10274688_Printer_Test_Page.pdf"
+   },
+   {
+    "car": 5,
+    "texte": "",
+    "relpath": "f193272728.pdf"
+   }
+  ],
+  "echantillon_textes_distincts": [
+   {
+    "car": 48,
+    "copies": 1,
+    "texte": "Full Color 08 06 04 02 00 Converted to grayscale",
+    "relpath": "f159485104_Color2Gray_eps.pdf"
+   },
+   {
+    "car": 45,
+    "copies": 5,
+    "texte": "Android Continuous Integration And Deployment",
+    "relpath": "Divers/Biblio/My Kindle Content/CI.pdf"
+   },
+   {
+    "car": 38,
+    "copies": 1,
+    "texte": "Printer Test Page UNIX PRINTING SYSTEM",
+    "relpath": "f10274688_Printer_Test_Page.pdf"
+   },
+   {
+    "car": 34,
+    "copies": 1,
+    "texte": "Pie Sam 21:02 | Pyramide proximite",
+    "relpath": "f160872672_Pyramide_proximite.pdf"
+   },
+   {
+    "car": 32,
+    "copies": 1,
+    "texte": "Ntm 09:40 | Darwin 09:44 | Views",
+    "relpath": "f160292280_Darwin.pdf"
+   },
+   {
+    "car": 31,
+    "copies": 1,
+    "texte": "\\ » f € PAR DUNKERQUE. ~ “ENER®",
+    "relpath": "f167557800__logoiut.eps.pdf"
+   },
+   {
+    "car": 29,
+    "copies": 1,
+    "texte": "curveb-hyperbola-construction",
+    "relpath": "f159425072_curves-hyperbola-construction.pdf"
+   },
+   {
+    "car": 28,
+    "copies": 1,
+    "texte": "Exchange & study away part 2",
+    "relpath": "f159454232_Exchange_&_study_away_part_2.pdf"
+   },
+   {
+    "car": 27,
+    "copies": 1,
+    "texte": "Joël et la crise. De samedi",
+    "relpath": "f159454760_Joël_et_la_crise._De_samedi.pdf"
+   },
+   {
+    "car": 22,
+    "copies": 3,
+    "texte": "HALTE Gaz» GENDARMERIE",
+    "relpath": "f159692736.pdf"
+   }
+  ]
+ },
+ "succes": {
+  "n": 285,
+  "jetons": 402952,
+  "pages": 6546,
+  "ms": 15885208,
+  "couverture_moyenne": 0.4584,
+  "jetons_histo": {
+   "2-5": 12,
+   "5-10": 5,
+   "10-20": 11,
+   "20-50": 7,
+   "50-100": 13,
+   "100-200": 35,
+   "200-500": 17,
+   "500+": 185
+  }
+ },
+ "succes_courts": {
+  "n": 28,
+  "car": {
+   "min": 51,
+   "mediane": 79.5,
+   "max": 148,
+   "somme": 2496,
+   "<=100": 18,
+   "<=150": 28
+  },
+  "part_jetons": 0.00062,
+  "textes": [
+   {
+    "car": 113,
+    "texte": "Copyrighted Materials Copyright © 2005 ISA Retrieved from www.knovel.com Dedicat",
+    "relpath": "Divers/Biblio/Informatique/Hardware/Software for Automation - Architecture, Integration, and Security/78986_dedi.pdf"
+   },
+   {
+    "car": 131,
+    "texte": "i i LEROBOT uuu. DF Robot. com rs nt x cree secs LON Sorry ato = vel oa [Lis 5 a",
+    "relpath": "Divers/Biblio/My Kindle Content/Romeo_Layout_v100.pdf"
+   },
+   {
+    "car": 148,
+    "texte": "8 ii ü XOUT YOUT ZOUT uss UDD SLEEP ac GSELECT st TITLE: MMA7361-Breakout-v11 sr",
+    "relpath": "Divers/Biblio/My Kindle Content/MMA7361 Module Schematic .pdf"
+   },
+   {
+    "car": 51,
+    "texte": "2 22 | | 8MHzZ ATMEGA328P K103603BS = HOT 2578AY-AT",
+    "relpath": "Divers/Biblio/My Kindle Content/4586-2.pdf"
+   },
+   {
+    "car": 99,
+    "texte": "Visible light (billions of colors) Color film Offset printing on: Color Monitor ",
+    "relpath": "f159621112_spectrum_eps.pdf"
+   },
+   {
+    "car": 71,
+    "texte": "Visible Color Gamut RGB Color CLS) PANTONE Color Gamut CMYK Color Gamut",
+    "relpath": "f159571240_gamuts_eps.pdf"
+   },
+   {
+    "car": 101,
+    "texte": "RS ee) ete ET à dy ( & {| os LES Tes ig SAAR LUN ANS SRE enr oszy TERRES DT aa S",
+    "relpath": "f167417136.pdf"
+   },
+   {
+    "car": 56,
+    "texte": "VVYVVYV VVVVYVY VVYVVVVYV VVVVVVVYV AAAAAAA AAAAAA AAAAA",
+    "relpath": "f168781728.pdf"
+   },
+   {
+    "car": 131,
+    "texte": "i i LEROBOT uuu. DF Robot. com rs nt x cree secs LON Sorry ato = vel oa [Lis 5 a",
+    "relpath": "collection/000 Informatique/001 Connaissance/001.0 Import General/001.0 WXX@DFROBOT-WXX, New Printout.pdf"
+   },
+   {
+    "car": 53,
+    "texte": "COOL FREE  NEW   sos",
+    "relpath": "collection/000 Informatique/001 Connaissance/001.0 Import General/001.0 f1556658616.pdf"
+   },
+   {
+    "car": 51,
+    "texte": "2 22 | | 8MHzZ ATMEGA328P K103603BS = HOT 2578AY-AT",
+    "relpath": "collection/000 Informatique/001 Connaissance/001.0 Import General/001.0 User, 4586-2.pdf"
+   },
+   {
+    "car": 148,
+    "texte": "8 ii ü XOUT YOUT ZOUT uss UDD SLEEP ac GSELECT st TITLE: MMA7361-Breakout-v11 sr",
+    "relpath": "collection/000 Informatique/001 Connaissance/001.0 Import General/001.0 Inconnu(e), MMA7361 Breakout v11.sch.pdf"
+   },
+   {
+    "car": 88,
+    "texte": "et balcon au Ze ét. SO à MAISON 1,96, 2 étages brique No civ. 915 hs : > on Gale",
+    "relpath": "collection/000 Informatique/004 CS Linux/004.0 CS General/004.0 Inconnu(e) 2025, CarreMaison.pdf"
+   },
+   {
+    "car": 69,
+    "texte": "PL SNS NNN NN 7 C7 | Co} | A ra A A #1 À #1 À À VA ra en ee Le Falcon",
+    "relpath": "collection/000 Informatique/004 CS Linux/004.0 CS General/004.0 Inconnu(e) 2025, CarreMaison template.pdf"
+   },
+   {
+    "car": 53,
+    "texte": "COOL FREE  NEW   sos",
+    "relpath": "catalogue_OLD_20260419/Inconnu(e)/f1556658616 (350)/f1556658616 - Inconnu(e).pdf"
+   },
+   {
+    "car": 148,
+    "texte": "8 ii ü XOUT YOUT ZOUT uss UDD SLEEP ac GSELECT st TITLE: MMA7361-Breakout-v11 sr",
+    "relpath": "catalogue_OLD_20260419/Inconnu(e)/MMA7361-Breakout-v11.sch (488)/MMA7361-Breakout-v11.sch - Inconnu(e).pdf"
+   },
+   {
+    "car": 69,
+    "texte": "PL SNS NNN NN 7 C7 | Co} | A ra A A #1 À #1 À À VA ra en ee Le Falcon",
+    "relpath": "catalogue_OLD_20260419/Inconnu(e)/004.0 Inconnu(e) 2025, CarreMaison template (1046)/004.0 Inconnu(e) 2025, CarreMaison templat - Inconnu(e).pdf"
+   },
+   {
+    "car": 88,
+    "texte": "et balcon au Ze ét. SO à MAISON 1,96, 2 étages brique No civ. 915 hs : > on Gale",
+    "relpath": "catalogue_OLD_20260419/Inconnu(e)/004.0 Inconnu(e) 2025, CarreMaison (1048)/004.0 Inconnu(e) 2025, CarreMaison - Inconnu(e).pdf"
+   },
+   {
+    "car": 51,
+    "texte": "2 22 | | 8MHzZ ATMEGA328P K103603BS = HOT 2578AY-AT",
+    "relpath": "catalogue_OLD_20260419/Windows 9x_NT_2000_XP User/No Title (427)/No Title - Windows 9x_NT_2000_XP User.pdf"
+   },
+   {
+    "car": 131,
+    "texte": "i i LEROBOT uuu. DF Robot. com rs nt x cree secs LON Sorry ato = vel oa [Lis 5 a",
+    "relpath": "catalogue_OLD_20260419/WXX@DFROBOT-WXX/New Printout (502)/New Printout - WXX@DFROBOT-WXX.pdf"
+   },
+   {
+    "car": 51,
+    "texte": "2 22 | | 8MHzZ ATMEGA328P K103603BS = HOT 2578AY-AT",
+    "relpath": "catalogue/Inconnu(e)/4586-2 (169)/4586-2 - Inconnu(e).pdf"
+   },
+   {
+    "car": 148,
+    "texte": "8 ii ü XOUT YOUT ZOUT uss UDD SLEEP ac GSELECT st TITLE: MMA7361-Breakout-v11 sr",
+    "relpath": "catalogue/Inconnu(e)/MMA7361-Breakout-v11.sch (1021)/MMA7361-Breakout-v11.sch - Inconnu(e).pdf"
+   },
+   {
+    "car": 53,
+    "texte": "COOL FREE  NEW   sos",
+    "relpath": "catalogue/Inconnu(e)/f1556658616 (4448)/f1556658616 - Inconnu(e).pdf"
+   },
+   {
+    "car": 53,
+    "texte": "COOL FREE  NEW   sos",
+    "relpath": "catalogue/Inconnu(e)/001.0 f1556658616 (5348)/001.0 f1556658616 - Inconnu(e).pdf"
+   },
+   {
+    "car": 88,
+    "texte": "et balcon au Ze ét. SO à MAISON 1,96, 2 étages brique No civ. 915 hs : > on Gale",
+    "relpath": "catalogue/Inconnu(e)/004.0 Inconnu(e) 2025, CarreMaison (5749)/004.0 Inconnu(e) 2025, CarreMaison - Inconnu(e).pdf"
+   },
+   {
+    "car": 69,
+    "texte": "PL SNS NNN NN 7 C7 | Co} | A ra A A #1 À #1 À À VA ra en ee Le Falcon",
+    "relpath": "catalogue/Inconnu(e)/004.0 Inconnu(e) 2025, CarreMaison template (5837)/004.0 Inconnu(e) 2025, CarreMaison templat - Inconnu(e).pdf"
+   },
+   {
+    "car": 131,
+    "texte": "i i LEROBOT uuu. DF Robot. com rs nt x cree secs LON Sorry ato = vel oa [Lis 5 a",
+    "relpath": "catalogue/WXX@DFROBOT-WXX/New Printout (1181)/New Printout - WXX@DFROBOT-WXX.pdf"
+   },
+   {
+    "car": 53,
+    "texte": "COOL FREE  NEW   sos",
+    "relpath": "catalogue/Document sans titre 2/2026 (4574)/2026 - Document sans titre 2.pdf"
+   }
+  ]
+ },
+ "decision": {
+  "seuil_recommande_caracteres": 50,
+  "statut": "inchange",
+  "pourquoi": [
+   "aucun des 645 documents n'atteint 50 car. (max 48) : 100 et 200 ne récupèrent rien",
+   "à 10 car., 81 documents (67 uniques) pour 1 658 car. (20,5 par document) et 37 mots-types hors chemin, dont 5 pour un seul titre",
+   "51 des 125 textes non vides n'ajoutent aucun mot au nom de fichier",
+   "le coût du ré-OCR est déjà payé (457 s) : la décision porte sur ce qu'on garde, pas sur le temps"
+  ],
+  "actions_separees": [
+   "sauver nommément CI.pdf (45 car., « Android Continuous Integration And Deployment ») si le hub veut ce titre",
+   "porter car_total dans l'index OCR puis, si la pureté prime, filtrer l'index à 150 car. (retire les 28 artefacts mesurés, 11 uniques)",
+   "re-télécharger les 63 lignes de bibliothèque (51 noms distincts) du lot sans pages, pas les 148 f*.pdf"
+  ],
+  "risques": [
+   "classement pdfinfo parallèle : 1 faux sans_pages (f305637664.pdf, 1 page) ; lot mesuré 645 au lieu de 646",
+   "plafond 40 pages sur les 5 documents de 96 p (mais 0 car. à 300 dpi sur 3 pages)",
+   "texte normalisé : 39 « caractères » de blancs comptés comme du texte (surestime)",
+   "nouveauté lexicale vs chemin = proxy, pas une mesure de recherche",
+   "banc de recherche n=5 : l'effet marginal de 37 mots-types n'est pas mesurable",
+   "les 211 sans pages : 13/14 vérifiés sans pages, 1 avec 1 page",
+   "f*.pdf jugé « épreuves » sur ses noms : inférence, pas preuve d'origine"
+  ],
+  "ce_qui_manque": [
+   "la fidélité (WER) n'est pas mesurée (R4.4)",
+   "un banc de recherche d'au moins 50 requêtes pour mesurer l'apport des textes courts",
+   "les 96 pages des 5 Arduino ne sont pas lues au-delà de 40"
+  ]
+ },
+ "cout": {
+  "reocr_645_s": 457.4,
+  "reocr_645_s_par_doc": 0.71,
+  "campagne_echecs_s": 791.4,
+  "campagne_echecs_s_par_doc": 0.84,
+  "campagne_succes_s": 15885.2,
+  "pages_du_lot": 1266,
+  "s_par_page_lot": 0.36
+ }
+}

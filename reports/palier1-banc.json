@@ -1,0 +1,1698 @@
+{
+ "schema": "drave.banc-palier1",
+ "version": 1,
+ "date": "2026-12-01T15:00:18",
+ "critere": "50 octets cohérents sur 3 prompts ; répétition ≤ 3",
+ "dispositif": {
+  "moteur": "tools/drvm_infere.py (numpy, greedy) + top-k/température ajouté ici",
+  "prompts": [
+   "La France est",
+   "Le chat",
+   "Dans la ville"
+  ],
+  "octets": 50,
+  "graine_echantillonnage": 1234,
+  "lexiques": {
+   "v14": 22882,
+   "corpus_50k": 50000
+  },
+  "fenetre_max": 1024,
+  "repetition": "trigrammes de mots (banc_generation) + plus long segment/cycle"
+ },
+ "modeles": {
+  "palier1_73m": {
+   "drvm": "work/n2ac/mix1024-100m-palier1.drvm",
+   "role": "palier 1",
+   "chargement_s": 1.4,
+   "parametres": 73366568,
+   "ppl_val": 3.0208581484129358,
+   "architecture": {
+    "d_model": 640,
+    "early_blocks": [
+     1,
+     3,
+     5
+    ],
+    "expert_hidden": 640,
+    "kind": "drave-n0",
+    "kwta": 0.25,
+    "n_blocks": 6,
+    "n_experts": 8,
+    "n_heads": 4,
+    "thought_steps": 2,
+    "top_k": 2,
+    "vocab": 256,
+    "window": 256
+   },
+   "impls": [
+    "defaut",
+    "defaut",
+    "defaut",
+    "defaut",
+    "defaut",
+    "defaut"
+   ],
+   "regimes": {
+    "greedy": {
+     "lignes": [
+      {
+       "octets_generes": 50,
+       "utf8": {
+        "strict": true,
+        "invalides": 0,
+        "queue_incomplete": false
+       },
+       "texte_genere": " un film de Jean Bertrand et de Jean Bertrand et d",
+       "texte_complet": "La France est un film de Jean Bertrand et de Jean Bertrand et d",
+       "mots": 14,
+       "mots_valides_v14": 0.7143,
+       "mots_valides_50k": 0.6429,
+       "mots_valides_v14_generation": 0.7273,
+       "mots_valides_50k_generation": 0.6364,
+       "repetition_trigrammes": 2,
+       "repetition_trigrammes_generation": 2,
+       "repetition_mots": {
+        "max_2grammes": {
+         "occurrences": 2,
+         "ngramme": [
+          "de",
+          "jean"
+         ]
+        },
+        "max_3grammes": {
+         "occurrences": 2,
+         "ngramme": [
+          "de",
+          "jean",
+          "bertrand"
+         ]
+        },
+        "max_4grammes": {
+         "occurrences": 2,
+         "ngramme": [
+          "de",
+          "jean",
+          "bertrand",
+          "et"
+         ]
+        },
+        "plus_long": {
+         "longueur_mots": 4,
+         "occurrences": 2,
+         "ngramme": [
+          "de",
+          "jean",
+          "bertrand",
+          "et"
+         ]
+        }
+       },
+       "plus_long_segment_repete": {
+        "longueur": 20,
+        "segment": " de Jean Bertrand et",
+        "positions": [
+         8,
+         28
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 20,
+        "segment": " de Jean Bertrand et",
+        "position": 8
+       },
+       "grammaticalite": {
+        "mots": 14,
+        "gv": 2,
+        "gn": 2,
+        "ciment": 0.5714,
+        "attaches": 0.8571
+       },
+       "prompt": "La France est",
+       "regime": "greedy",
+       "secondes": 128.851,
+       "octets_s": 0.4
+      },
+      {
+       "octets_generes": 50,
+       "utf8": {
+        "strict": true,
+        "invalides": 0,
+        "queue_incomplete": false
+       },
+       "texte_genere": "te de la commune de Berlin est un chanteur de la c",
+       "texte_complet": "Le chatte de la commune de Berlin est un chanteur de la c",
+       "mots": 13,
+       "mots_valides_v14": 0.6923,
+       "mots_valides_50k": 0.8462,
+       "mots_valides_v14_generation": 0.6667,
+       "mots_valides_50k_generation": 0.9167,
+       "repetition_trigrammes": 1,
+       "repetition_trigrammes_generation": 1,
+       "repetition_mots": {
+        "max_2grammes": {
+         "occurrences": 2,
+         "ngramme": [
+          "de",
+          "la"
+         ]
+        },
+        "max_3grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "le",
+          "chatte",
+          "de"
+         ]
+        },
+        "max_4grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "le",
+          "chatte",
+          "de",
+          "la"
+         ]
+        },
+        "plus_long": {
+         "longueur_mots": 2,
+         "occurrences": 2,
+         "ngramme": [
+          "de",
+          "la"
+         ]
+        }
+       },
+       "plus_long_segment_repete": {
+        "longueur": 8,
+        "segment": " de la c",
+        "positions": [
+         2,
+         42
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 1,
+        "segment": "m",
+        "position": 11
+       },
+       "grammaticalite": {
+        "mots": 13,
+        "gv": 2,
+        "gn": 2,
+        "ciment": 0.6923,
+        "attaches": 0.875
+       },
+       "prompt": "Le chat",
+       "regime": "greedy",
+       "secondes": 112.19,
+       "octets_s": 0.4
+      },
+      {
+       "octets_generes": 50,
+       "utf8": {
+        "strict": true,
+        "invalides": 0,
+        "queue_incomplete": false
+       },
+       "texte_genere": " de Paris et de la commune de Paris et de la commu",
+       "texte_complet": "Dans la ville de Paris et de la commune de Paris et de la commu",
+       "mots": 15,
+       "mots_valides_v14": 0.6667,
+       "mots_valides_50k": 1.0,
+       "mots_valides_v14_generation": 0.75,
+       "mots_valides_50k_generation": 1.0,
+       "repetition_trigrammes": 2,
+       "repetition_trigrammes_generation": 2,
+       "repetition_mots": {
+        "max_2grammes": {
+         "occurrences": 2,
+         "ngramme": [
+          "de",
+          "paris"
+         ]
+        },
+        "max_3grammes": {
+         "occurrences": 2,
+         "ngramme": [
+          "de",
+          "paris",
+          "et"
+         ]
+        },
+        "max_4grammes": {
+         "occurrences": 2,
+         "ngramme": [
+          "de",
+          "paris",
+          "et",
+          "de"
+         ]
+        },
+        "plus_long": {
+         "longueur_mots": 5,
+         "occurrences": 2,
+         "ngramme": [
+          "de",
+          "paris",
+          "et",
+          "de",
+          "la"
+         ]
+        }
+       },
+       "plus_long_segment_repete": {
+        "longueur": 24,
+        "segment": " de Paris et de la commu",
+        "positions": [
+         0,
+         26
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 1,
+        "segment": "m",
+        "position": 21
+       },
+       "grammaticalite": {
+        "mots": 15,
+        "gv": 0,
+        "gn": 0,
+        "ciment": 0.6667,
+        "attaches": 0.6667
+       },
+       "prompt": "Dans la ville",
+       "regime": "greedy",
+       "secondes": 126.816,
+       "octets_s": 0.4
+      }
+     ],
+     "agregat": {
+      "textes": 3,
+      "mots_valides_v14": 0.6911,
+      "mots_valides_50k": 0.8297,
+      "repetition_trigrammes_max": 2,
+      "repetition_trigrammes_gen_max": 2,
+      "plus_long_segment_repete_max": 24,
+      "plus_long_cycle_max": 20,
+      "utf8_strict": 3,
+      "octets_invalides": 0,
+      "gv_moyen": 1.33,
+      "gn_moyen": 1.33,
+      "ciment": 0.6435,
+      "attaches": 0.7996,
+      "sans_verbe": 0.3333,
+      "secondes": 367.86
+     }
+    },
+    "top40_0.5": {
+     "lignes": [
+      {
+       "octets_generes": 50,
+       "utf8": {
+        "strict": true,
+        "invalides": 0,
+        "queue_incomplete": false
+       },
+       "texte_genere": " créée en 1938 par le portrait de l'architecte C",
+       "texte_complet": "La France est créée en 1938 par le portrait de l'architecte C",
+       "mots": 12,
+       "mots_valides_v14": 0.5,
+       "mots_valides_50k": 0.9167,
+       "mots_valides_v14_generation": 0.4444,
+       "mots_valides_50k_generation": 1.0,
+       "repetition_trigrammes": 1,
+       "repetition_trigrammes_generation": 1,
+       "repetition_mots": {
+        "max_2grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "la",
+          "france"
+         ]
+        },
+        "max_3grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "la",
+          "france",
+          "est"
+         ]
+        },
+        "max_4grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "la",
+          "france",
+          "est",
+          "créée"
+         ]
+        },
+        "plus_long": {
+         "longueur_mots": 0,
+         "occurrences": 0,
+         "ngramme": []
+        }
+       },
+       "plus_long_segment_repete": {
+        "longueur": 2,
+        "segment": "é",
+        "positions": [
+         3,
+         5
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 2,
+        "segment": "é",
+        "position": 3
+       },
+       "grammaticalite": {
+        "mots": 13,
+        "gv": 2,
+        "gn": 1,
+        "ciment": 0.6154,
+        "attaches": 0.8571
+       },
+       "prompt": "La France est",
+       "regime": "top40_0.5",
+       "secondes": 123.684,
+       "octets_s": 0.4
+      },
+      {
+       "octets_generes": 50,
+       "utf8": {
+        "strict": true,
+        "invalides": 0,
+        "queue_incomplete": false
+       },
+       "texte_genere": "ine de l'année 1969 est élu à l'année 1960 et ",
+       "texte_complet": "Le chatine de l'année 1969 est élu à l'année 1960 et ",
+       "mots": 11,
+       "mots_valides_v14": 0.6364,
+       "mots_valides_50k": 0.9091,
+       "mots_valides_v14_generation": 0.6,
+       "mots_valides_50k_generation": 1.0,
+       "repetition_trigrammes": 1,
+       "repetition_trigrammes_generation": 1,
+       "repetition_mots": {
+        "max_2grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "le",
+          "chatine"
+         ]
+        },
+        "max_3grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "le",
+          "chatine",
+          "de"
+         ]
+        },
+        "max_4grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "le",
+          "chatine",
+          "de",
+          "l'année"
+         ]
+        },
+        "plus_long": {
+         "longueur_mots": 0,
+         "occurrences": 0,
+         "ngramme": []
+        }
+       },
+       "plus_long_segment_repete": {
+        "longueur": 13,
+        "segment": " l'année 196",
+        "positions": [
+         6,
+         32
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 1,
+        "segment": "n",
+        "position": 10
+       },
+       "grammaticalite": {
+        "mots": 13,
+        "gv": 1,
+        "gn": 1,
+        "ciment": 0.5385,
+        "attaches": 1.0
+       },
+       "prompt": "Le chat",
+       "regime": "top40_0.5",
+       "secondes": 102.823,
+       "octets_s": 0.5
+      },
+      {
+       "octets_generes": 50,
+       "utf8": {
+        "strict": true,
+        "invalides": 0,
+        "queue_incomplete": false
+       },
+       "texte_genere": ", comme précisément à Marseille Pays et réalis",
+       "texte_complet": "Dans la ville, comme précisément à Marseille Pays et réalis",
+       "mots": 10,
+       "mots_valides_v14": 0.5,
+       "mots_valides_50k": 0.8,
+       "mots_valides_v14_generation": 0.5714,
+       "mots_valides_50k_generation": 0.7143,
+       "repetition_trigrammes": 1,
+       "repetition_trigrammes_generation": 1,
+       "repetition_mots": {
+        "max_2grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "dans",
+          "la"
+         ]
+        },
+        "max_3grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "dans",
+          "la",
+          "ville"
+         ]
+        },
+        "max_4grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "dans",
+          "la",
+          "ville",
+          "comme"
+         ]
+        },
+        "plus_long": {
+         "longueur_mots": 0,
+         "occurrences": 0,
+         "ngramme": []
+        }
+       },
+       "plus_long_segment_repete": {
+        "longueur": 3,
+        "segment": "ré",
+        "positions": [
+         9,
+         43
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 1,
+        "segment": "m",
+        "position": 4
+       },
+       "grammaticalite": {
+        "mots": 11,
+        "gv": 1,
+        "gn": 0,
+        "ciment": 0.5455,
+        "attaches": 1.0
+       },
+       "prompt": "Dans la ville",
+       "regime": "top40_0.5",
+       "secondes": 124.624,
+       "octets_s": 0.4
+      }
+     ],
+     "agregat": {
+      "textes": 3,
+      "mots_valides_v14": 0.5455,
+      "mots_valides_50k": 0.8753,
+      "repetition_trigrammes_max": 1,
+      "repetition_trigrammes_gen_max": 1,
+      "plus_long_segment_repete_max": 13,
+      "plus_long_cycle_max": 2,
+      "utf8_strict": 3,
+      "octets_invalides": 0,
+      "gv_moyen": 1.33,
+      "gn_moyen": 0.67,
+      "ciment": 0.5665,
+      "attaches": 0.9524,
+      "sans_verbe": 0.0,
+      "secondes": 351.13
+     }
+    }
+   }
+  },
+  "reference_34m": {
+   "drvm": "work/n2ac/mix1024-60k.drvm",
+   "role": "34 M de référence (drave-n0-rope, PPL 2,4038)",
+   "chargement_s": 0.4,
+   "parametres": 34301224,
+   "ppl_val": 2.4038261088297856,
+   "architecture": {
+    "d_model": 384,
+    "early_blocks": [
+     1,
+     3,
+     5
+    ],
+    "expert_hidden": 512,
+    "kind": "drave-n0",
+    "kwta": 0.25,
+    "n_blocks": 6,
+    "n_experts": 8,
+    "n_heads": 4,
+    "thought_steps": 2,
+    "top_k": 2,
+    "vocab": 256,
+    "window": 1024
+   },
+   "impls": [
+    "defaut",
+    "defaut",
+    "defaut",
+    "defaut",
+    "defaut",
+    "defaut"
+   ],
+   "regimes": {
+    "greedy": {
+     "lignes": [
+      {
+       "octets_generes": 50,
+       "utf8": {
+        "strict": true,
+        "invalides": 0,
+        "queue_incomplete": false
+       },
+       "texte_genere": "a dome e don d 2 da 20 20 201 201 201 20 20 la 201",
+       "texte_complet": "La France esta dome e don d 2 da 20 20 201 201 201 20 20 la 201",
+       "mots": 18,
+       "mots_valides_v14": 0.1111,
+       "mots_valides_50k": 0.8333,
+       "mots_valides_v14_generation": 0.0625,
+       "mots_valides_50k_generation": 0.9375,
+       "repetition_trigrammes": 1,
+       "repetition_trigrammes_generation": 1,
+       "repetition_mots": {
+        "max_2grammes": {
+         "occurrences": 2,
+         "ngramme": [
+          "20",
+          "20"
+         ]
+        },
+        "max_3grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "la",
+          "france",
+          "esta"
+         ]
+        },
+        "max_4grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "la",
+          "france",
+          "esta",
+          "dome"
+         ]
+        },
+        "plus_long": {
+         "longueur_mots": 2,
+         "occurrences": 2,
+         "ngramme": [
+          "20",
+          "20"
+         ]
+        }
+       },
+       "plus_long_segment_repete": {
+        "longueur": 7,
+        "segment": " 20 20 ",
+        "positions": [
+         19,
+         37
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 4,
+        "segment": " 201",
+        "position": 25
+       },
+       "grammaticalite": {
+        "mots": 18,
+        "gv": 1,
+        "gn": 3,
+        "ciment": 0.1667,
+        "attaches": 1.0
+       },
+       "prompt": "La France est",
+       "regime": "greedy",
+       "secondes": 55.925,
+       "octets_s": 0.9
+      },
+      {
+       "octets_generes": 50,
+       "utf8": {
+        "strict": true,
+        "invalides": 0,
+        "queue_incomplete": false
+       },
+       "texte_genere": "in de en 1 1 de a 1 la da 1 1 1  1 19 1 1 19 1 19 ",
+       "texte_complet": "Le chatin de en 1 1 de a 1 la da 1 1 1  1 19 1 1 19 1 19 ",
+       "mots": 21,
+       "mots_valides_v14": 0.1429,
+       "mots_valides_50k": 0.9524,
+       "mots_valides_v14_generation": 0.1,
+       "mots_valides_50k_generation": 1.0,
+       "repetition_trigrammes": 2,
+       "repetition_trigrammes_generation": 2,
+       "repetition_mots": {
+        "max_2grammes": {
+         "occurrences": 5,
+         "ngramme": [
+          "1",
+          "1"
+         ]
+        },
+        "max_3grammes": {
+         "occurrences": 2,
+         "ngramme": [
+          "1",
+          "1",
+          "1"
+         ]
+        },
+        "max_4grammes": {
+         "occurrences": 2,
+         "ngramme": [
+          "1",
+          "1",
+          "19",
+          "1"
+         ]
+        },
+        "plus_long": {
+         "longueur_mots": 4,
+         "occurrences": 2,
+         "ngramme": [
+          "1",
+          "1",
+          "19",
+          "1"
+         ]
+        }
+       },
+       "plus_long_segment_repete": {
+        "longueur": 7,
+        "segment": " 1 19 1",
+        "positions": [
+         32,
+         39
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 7,
+        "segment": " 1 19 1",
+        "position": 32
+       },
+       "grammaticalite": {
+        "mots": 21,
+        "gv": 2,
+        "gn": 3,
+        "ciment": 0.2857,
+        "attaches": 0.8333
+       },
+       "prompt": "Le chat",
+       "regime": "greedy",
+       "secondes": 47.147,
+       "octets_s": 1.1
+      },
+      {
+       "octets_generes": 50,
+       "utf8": {
+        "strict": true,
+        "invalides": 0,
+        "queue_incomplete": false
+       },
+       "texte_genere": "nes d de des d d de del de dest de 1  le dest ecel",
+       "texte_complet": "Dans la villenes d de des d d de del de dest de 1  le dest ecel",
+       "mots": 17,
+       "mots_valides_v14": 0.3529,
+       "mots_valides_50k": 0.7647,
+       "mots_valides_v14_generation": 0.4,
+       "mots_valides_50k_generation": 0.8,
+       "repetition_trigrammes": 1,
+       "repetition_trigrammes_generation": 1,
+       "repetition_mots": {
+        "max_2grammes": {
+         "occurrences": 2,
+         "ngramme": [
+          "d",
+          "de"
+         ]
+        },
+        "max_3grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "dans",
+          "la",
+          "villenes"
+         ]
+        },
+        "max_4grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "dans",
+          "la",
+          "villenes",
+          "d"
+         ]
+        },
+        "plus_long": {
+         "longueur_mots": 2,
+         "occurrences": 2,
+         "ngramme": [
+          "d",
+          "de"
+         ]
+        }
+       },
+       "plus_long_segment_repete": {
+        "longueur": 8,
+        "segment": " d de de",
+        "positions": [
+         3,
+         14
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 3,
+        "segment": " de",
+        "position": 5
+       },
+       "grammaticalite": {
+        "mots": 17,
+        "gv": 0,
+        "gn": 1,
+        "ciment": 0.6471,
+        "attaches": 0.5
+       },
+       "prompt": "Dans la ville",
+       "regime": "greedy",
+       "secondes": 56.31,
+       "octets_s": 0.9
+      }
+     ],
+     "agregat": {
+      "textes": 3,
+      "mots_valides_v14": 0.2023,
+      "mots_valides_50k": 0.8501,
+      "repetition_trigrammes_max": 2,
+      "repetition_trigrammes_gen_max": 2,
+      "plus_long_segment_repete_max": 8,
+      "plus_long_cycle_max": 7,
+      "utf8_strict": 3,
+      "octets_invalides": 0,
+      "gv_moyen": 1.0,
+      "gn_moyen": 2.33,
+      "ciment": 0.3665,
+      "attaches": 0.7778,
+      "sans_verbe": 0.3333,
+      "secondes": 159.38
+     }
+    },
+    "top40_0.5": {
+     "lignes": [
+      {
+       "octets_generes": 50,
+       "utf8": {
+        "strict": true,
+        "invalides": 0,
+        "queue_incomplete": false
+       },
+       "texte_genere": "i que dé a Fin pr B fa 2  1 adere Elesest é e e ",
+       "texte_complet": "La France esti que dé a Fin pr B fa 2  1 adere Elesest é e e ",
+       "mots": 17,
+       "mots_valides_v14": 0.1765,
+       "mots_valides_50k": 0.7647,
+       "mots_valides_v14_generation": 0.1333,
+       "mots_valides_50k_generation": 0.8667,
+       "repetition_trigrammes": 1,
+       "repetition_trigrammes_generation": 1,
+       "repetition_mots": {
+        "max_2grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "la",
+          "france"
+         ]
+        },
+        "max_3grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "la",
+          "france",
+          "esti"
+         ]
+        },
+        "max_4grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "la",
+          "france",
+          "esti",
+          "que"
+         ]
+        },
+        "plus_long": {
+         "longueur_mots": 0,
+         "occurrences": 0,
+         "ngramme": []
+        }
+       },
+       "plus_long_segment_repete": {
+        "longueur": 3,
+        "segment": "é ",
+        "positions": [
+         7,
+         43
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 2,
+        "segment": "es",
+        "position": 37
+       },
+       "grammaticalite": {
+        "mots": 17,
+        "gv": 1,
+        "gn": 2,
+        "ciment": 0.1765,
+        "attaches": 0.8
+       },
+       "prompt": "La France est",
+       "regime": "top40_0.5",
+       "secondes": 56.101,
+       "octets_s": 0.9
+      },
+      {
+       "octets_generes": 50,
+       "utf8": {
+        "strict": true,
+        "invalides": 0,
+        "queue_incomplete": false
+       },
+       "texte_genere": "oit d  done ma a e 201 a Fre e 201 himen 102 1 20 ",
+       "texte_complet": "Le chatoit d  done ma a e 201 a Fre e 201 himen 102 1 20 ",
+       "mots": 16,
+       "mots_valides_v14": 0.125,
+       "mots_valides_50k": 0.75,
+       "mots_valides_v14_generation": 0.0667,
+       "mots_valides_50k_generation": 0.7333,
+       "repetition_trigrammes": 1,
+       "repetition_trigrammes_generation": 1,
+       "repetition_mots": {
+        "max_2grammes": {
+         "occurrences": 2,
+         "ngramme": [
+          "e",
+          "201"
+         ]
+        },
+        "max_3grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "le",
+          "chatoit",
+          "d"
+         ]
+        },
+        "max_4grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "le",
+          "chatoit",
+          "d",
+          "done"
+         ]
+        },
+        "plus_long": {
+         "longueur_mots": 2,
+         "occurrences": 2,
+         "ngramme": [
+          "e",
+          "201"
+         ]
+        }
+       },
+       "plus_long_segment_repete": {
+        "longueur": 7,
+        "segment": " e 201 ",
+        "positions": [
+         16,
+         28
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 2,
+        "segment": "a ",
+        "position": 13
+       },
+       "grammaticalite": {
+        "mots": 16,
+        "gv": 2,
+        "gn": 1,
+        "ciment": 0.3125,
+        "attaches": 0.6
+       },
+       "prompt": "Le chat",
+       "regime": "top40_0.5",
+       "secondes": 47.183,
+       "octets_s": 1.1
+      },
+      {
+       "octets_generes": 50,
+       "utf8": {
+        "strict": true,
+        "invalides": 0,
+        "queue_incomplete": false
+       },
+       "texte_genere": "la da 1 A desie la bud. dra dailetarie dat ba ena ",
+       "texte_complet": "Dans la villela da 1 A desie la bud. dra dailetarie dat ba ena ",
+       "mots": 14,
+       "mots_valides_v14": 0.0,
+       "mots_valides_50k": 0.5,
+       "mots_valides_v14_generation": 0.0,
+       "mots_valides_50k_generation": 0.5,
+       "repetition_trigrammes": 1,
+       "repetition_trigrammes_generation": 1,
+       "repetition_mots": {
+        "max_2grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "dans",
+          "la"
+         ]
+        },
+        "max_3grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "dans",
+          "la",
+          "villela"
+         ]
+        },
+        "max_4grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "dans",
+          "la",
+          "villela",
+          "da"
+         ]
+        },
+        "plus_long": {
+         "longueur_mots": 0,
+         "occurrences": 0,
+         "ngramme": []
+        }
+       },
+       "plus_long_segment_repete": {
+        "longueur": 4,
+        "segment": "a da",
+        "positions": [
+         1,
+         26
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 0,
+        "segment": "",
+        "position": -1
+       },
+       "grammaticalite": {
+        "mots": 15,
+        "gv": 2,
+        "gn": 1,
+        "ciment": 0.3333,
+        "attaches": 1.0
+       },
+       "prompt": "Dans la ville",
+       "regime": "top40_0.5",
+       "secondes": 55.975,
+       "octets_s": 0.9
+      }
+     ],
+     "agregat": {
+      "textes": 3,
+      "mots_valides_v14": 0.1005,
+      "mots_valides_50k": 0.6716,
+      "repetition_trigrammes_max": 1,
+      "repetition_trigrammes_gen_max": 1,
+      "plus_long_segment_repete_max": 7,
+      "plus_long_cycle_max": 2,
+      "utf8_strict": 3,
+      "octets_invalides": 0,
+      "gv_moyen": 1.67,
+      "gn_moyen": 1.33,
+      "ciment": 0.2741,
+      "attaches": 0.8,
+      "sans_verbe": 0.0,
+      "secondes": 159.26
+     }
+    }
+   }
+  },
+  "controle_aleatoire": {
+   "drvm": "work/n2ac/mix1024-100m-palier1.drvm (poids réinitialisés, graine 1234)",
+   "role": "contrôle négatif : même architecture, poids au hasard",
+   "architecture": {
+    "d_model": 640,
+    "early_blocks": [
+     1,
+     3,
+     5
+    ],
+    "expert_hidden": 640,
+    "kind": "drave-n0",
+    "kwta": 0.25,
+    "n_blocks": 6,
+    "n_experts": 8,
+    "n_heads": 4,
+    "thought_steps": 2,
+    "top_k": 2,
+    "vocab": 256,
+    "window": 256
+   },
+   "regimes": {
+    "greedy": {
+     "lignes": [
+      {
+       "octets_generes": 50,
+       "utf8": {
+        "strict": false,
+        "invalides": 36,
+        "queue_incomplete": false
+       },
+       "texte_genere": "������������������������������󿿿����\u0012��",
+       "texte_complet": "La France est������������������������������󿿿����\u0012��",
+       "mots": 3,
+       "mots_valides_v14": 0.3333,
+       "mots_valides_50k": 0.3333,
+       "mots_valides_v14_generation": 0.0,
+       "mots_valides_50k_generation": 0.0,
+       "repetition_trigrammes": 1,
+       "repetition_trigrammes_generation": 0,
+       "repetition_mots": {
+        "max_2grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "la",
+          "france"
+         ]
+        },
+        "max_3grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "la",
+          "france",
+          "est������������������������������󿿿����\u0012��"
+         ]
+        },
+        "max_4grammes": {
+         "occurrences": 0,
+         "ngramme": []
+        },
+        "plus_long": {
+         "longueur_mots": 0,
+         "occurrences": 0,
+         "ngramme": []
+        }
+       },
+       "plus_long_segment_repete": {
+        "longueur": 10,
+        "segment": "����������",
+        "positions": [
+         0,
+         10
+        ],
+        "occurrences": 0
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 10,
+        "segment": "����������",
+        "position": 0
+       },
+       "grammaticalite": {
+        "mots": 41,
+        "gv": 1,
+        "gn": 1,
+        "ciment": 0.9756,
+        "attaches": 1.0
+       },
+       "prompt": "La France est",
+       "regime": "greedy"
+      },
+      {
+       "octets_generes": 50,
+       "utf8": {
+        "strict": false,
+        "invalides": 32,
+        "queue_incomplete": false
+       },
+       "texte_genere": "���������&��\u0012��\u0012\u0012�\u0012\u0012�\u0012\u0012��\u0012������\u0012��\u0012�����󿿿��",
+       "texte_complet": "Le chat���������&��\u0012��\u0012\u0012�\u0012\u0012�\u0012\u0012��\u0012������\u0012��\u0012�����󿿿��",
+       "mots": 2,
+       "mots_valides_v14": 0.5,
+       "mots_valides_50k": 0.5,
+       "mots_valides_v14_generation": 0.0,
+       "mots_valides_50k_generation": 0.0,
+       "repetition_trigrammes": 0,
+       "repetition_trigrammes_generation": 0,
+       "repetition_mots": {
+        "max_2grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "le",
+          "chat���������&��\u0012��\u0012\u0012�\u0012\u0012�\u0012\u0012��\u0012������\u0012��\u0012�����󿿿��"
+         ]
+        },
+        "max_3grammes": {
+         "occurrences": 0,
+         "ngramme": []
+        },
+        "max_4grammes": {
+         "occurrences": 0,
+         "ngramme": []
+        },
+        "plus_long": {
+         "longueur_mots": 0,
+         "occurrences": 0,
+         "ngramme": []
+        }
+       },
+       "plus_long_segment_repete": {
+        "longueur": 6,
+        "segment": "������",
+        "positions": [
+         38,
+         44
+        ],
+        "occurrences": 0
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 6,
+        "segment": "������",
+        "position": 38
+       },
+       "grammaticalite": {
+        "mots": 46,
+        "gv": 0,
+        "gn": 1,
+        "ciment": 0.9783,
+        "attaches": 0.0
+       },
+       "prompt": "Le chat",
+       "regime": "greedy"
+      },
+      {
+       "octets_generes": 50,
+       "utf8": {
+        "strict": false,
+        "invalides": 44,
+        "queue_incomplete": false
+       },
+       "texte_genere": "�����������쿿��������������쿿�������������������",
+       "texte_complet": "Dans la ville�����������쿿��������������쿿�������������������",
+       "mots": 3,
+       "mots_valides_v14": 0.0,
+       "mots_valides_50k": 0.6667,
+       "mots_valides_v14_generation": 0.0,
+       "mots_valides_50k_generation": 0.0,
+       "repetition_trigrammes": 1,
+       "repetition_trigrammes_generation": 0,
+       "repetition_mots": {
+        "max_2grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "dans",
+          "la"
+         ]
+        },
+        "max_3grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "dans",
+          "la",
+          "ville�����������쿿��������������쿿�������������������"
+         ]
+        },
+        "max_4grammes": {
+         "occurrences": 0,
+         "ngramme": []
+        },
+        "plus_long": {
+         "longueur_mots": 0,
+         "occurrences": 0,
+         "ngramme": []
+        }
+       },
+       "plus_long_segment_repete": {
+        "longueur": 17,
+        "segment": "쿿��������������",
+        "positions": [
+         11,
+         28
+        ],
+        "occurrences": 0
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 17,
+        "segment": "쿿��������������",
+        "position": 11
+       },
+       "grammaticalite": {
+        "mots": 49,
+        "gv": 0,
+        "gn": 0,
+        "ciment": 0.9388,
+        "attaches": 0.0
+       },
+       "prompt": "Dans la ville",
+       "regime": "greedy"
+      }
+     ],
+     "agregat": {
+      "textes": 3,
+      "mots_valides_v14": 0.2778,
+      "mots_valides_50k": 0.5,
+      "repetition_trigrammes_max": 1,
+      "plus_long_segment_repete_max": 17,
+      "utf8_strict": 0,
+      "octets_invalides": 112
+     }
+    }
+   }
+  },
+  "controle_unigramme": {
+   "role": "contrôle négatif : octets tirés à la fréquence du corpus, sans modèle",
+   "regimes": {
+    "unigramme_octets": {
+     "lignes": [
+      {
+       "octets_generes": 50,
+       "utf8": {
+        "strict": false,
+        "invalides": 6,
+        "queue_incomplete": false
+       },
+       "texte_genere": "�evad ad�aenttoorM,t oon �ei aterv'�.� gtat�teei R",
+       "texte_complet": "La France est�evad ad�aenttoorM,t oon �ei aterv'�.� gtat�teei R",
+       "mots": 9,
+       "mots_valides_v14": 0.1111,
+       "mots_valides_50k": 0.2222,
+       "mots_valides_v14_generation": 0.0,
+       "mots_valides_50k_generation": 0.1429,
+       "repetition_trigrammes": 1,
+       "repetition_trigrammes_generation": 1,
+       "repetition_mots": {
+        "max_2grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "la",
+          "france"
+         ]
+        },
+        "max_3grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "la",
+          "france",
+          "est�evad"
+         ]
+        },
+        "max_4grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "la",
+          "france",
+          "est�evad",
+          "ad�aenttoorm,t"
+         ]
+        },
+        "plus_long": {
+         "longueur_mots": 0,
+         "occurrences": 0,
+         "ngramme": []
+        }
+       },
+       "plus_long_segment_repete": {
+        "longueur": 3,
+        "segment": "ei ",
+        "positions": [
+         26,
+         46
+        ],
+        "occurrences": 2
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 1,
+        "segment": "t",
+        "position": 12
+       },
+       "grammaticalite": {
+        "mots": 22,
+        "gv": 4,
+        "gn": 1,
+        "ciment": 0.5455,
+        "attaches": 0.8
+       },
+       "prompt": "La France est",
+       "regime": "unigramme_octets"
+      },
+      {
+       "octets_generes": 50,
+       "utf8": {
+        "strict": false,
+        "invalides": 4,
+        "queue_incomplete": false
+       },
+       "texte_genere": "krec�rgfrtbrsu inaei� :ad d8tn Lo � sicaue  ftes� ",
+       "texte_complet": "Le chatkrec�rgfrtbrsu inaei� :ad d8tn Lo � sicaue  ftes� ",
+       "mots": 9,
+       "mots_valides_v14": 0.1111,
+       "mots_valides_50k": 0.4444,
+       "mots_valides_v14_generation": 0.0,
+       "mots_valides_50k_generation": 0.375,
+       "repetition_trigrammes": 1,
+       "repetition_trigrammes_generation": 1,
+       "repetition_mots": {
+        "max_2grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "le",
+          "chatkrec�rgfrtbrsu"
+         ]
+        },
+        "max_3grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "le",
+          "chatkrec�rgfrtbrsu",
+          "inaei�"
+         ]
+        },
+        "max_4grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "le",
+          "chatkrec�rgfrtbrsu",
+          "inaei�",
+          "ad"
+         ]
+        },
+        "plus_long": {
+         "longueur_mots": 0,
+         "occurrences": 0,
+         "ngramme": []
+        }
+       },
+       "plus_long_segment_repete": {
+        "longueur": 2,
+        "segment": "� ",
+        "positions": [
+         34,
+         48
+        ],
+        "occurrences": 0
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 1,
+        "segment": " ",
+        "position": 42
+       },
+       "grammaticalite": {
+        "mots": 14,
+        "gv": 2,
+        "gn": 2,
+        "ciment": 0.4286,
+        "attaches": 0.8
+       },
+       "prompt": "Le chat",
+       "regime": "unigramme_octets"
+      },
+      {
+       "octets_generes": 50,
+       "utf8": {
+        "strict": false,
+        "invalides": 4,
+        "queue_incomplete": false
+       },
+       "texte_genere": "cnc-iroancaya�:les �r-o l  eoromul  �s �ou mi, o a",
+       "texte_complet": "Dans la villecnc-iroancaya�:les �r-o l  eoromul  �s �ou mi, o a",
+       "mots": 11,
+       "mots_valides_v14": 0.0,
+       "mots_valides_50k": 0.6364,
+       "mots_valides_v14_generation": 0.0,
+       "mots_valides_50k_generation": 0.5556,
+       "repetition_trigrammes": 1,
+       "repetition_trigrammes_generation": 1,
+       "repetition_mots": {
+        "max_2grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "dans",
+          "la"
+         ]
+        },
+        "max_3grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "dans",
+          "la",
+          "villecnc-iroancaya�:les"
+         ]
+        },
+        "max_4grammes": {
+         "occurrences": 1,
+         "ngramme": [
+          "dans",
+          "la",
+          "villecnc-iroancaya�:les",
+          "�r-o"
+         ]
+        },
+        "plus_long": {
+         "longueur_mots": 0,
+         "occurrences": 0,
+         "ngramme": []
+        }
+       },
+       "plus_long_segment_repete": {
+        "longueur": 3,
+        "segment": "s �",
+        "positions": [
+         17,
+         37
+        ],
+        "occurrences": 0
+       },
+       "plus_long_cycle_consecutif": {
+        "longueur": 1,
+        "segment": " ",
+        "position": 25
+       },
+       "grammaticalite": {
+        "mots": 18,
+        "gv": 4,
+        "gn": 3,
+        "ciment": 0.7222,
+        "attaches": 0.75
+       },
+       "prompt": "Dans la ville",
+       "regime": "unigramme_octets"
+      }
+     ],
+     "agregat": {
+      "textes": 3,
+      "mots_valides_v14": 0.0741,
+      "mots_valides_50k": 0.4343,
+      "repetition_trigrammes_max": 1,
+      "plus_long_segment_repete_max": 3,
+      "utf8_strict": 0,
+      "octets_invalides": 14,
+      "gv_moyen": 3.33,
+      "sans_verbe": 0.0
+     }
+    }
+   }
+  }
+ },
+ "controle_moteur": {
+  "rejeu_torch_34m_64o": {
+   "prompt": "La France est un pays",
+   "n": 64,
+   "attendu_torch_18_11": "La France est un pays don d d da d 20 n dese de 1 20 20 aba dele  1  la  1 20 20 201 ",
+   "obtenu_numpy_moins_prompt": " don d d da d 20 n dese de 1 20 20 aba dele  1  la  1 20 20 201 ",
+   "identiques": true,
+   "note": "64/64 octets identiques ; le moteur numpy reproduit le texte torch enregistré"
+  },
+  "reproductibilite_reference": true,
+  "torch_disponible": false
+ },
+ "restes_session": {
+  "fichiers": 16,
+  "modeles": [
+   "work/nuit-26-11/q11.pt",
+   "work/nuit-26-11/q12.pt",
+   "work/nuit-26-11/q13.pt",
+   "work/nuit-26-11/q14.pt",
+   "work/nuit-26-11/q15.pt",
+   "work/nuit-26-11/q16.pt",
+   "work/nuit-26-11/q17.pt",
+   "work/nuit-26-11/q18.pt",
+   "work/nuit-26-11/q21.pt",
+   "work/nuit-26-11/q22.pt",
+   "work/nuit-26-11/q23.pt",
+   "work/nuit-26-11/q24.pt",
+   "work/nuit-26-11/q25.pt",
+   "work/nuit-26-11/q26.pt",
+   "work/nuit-26-11/q27.pt",
+   "work/nuit-26-11/q28.pt"
+  ],
+  "n": 128,
+  "prompts": 20,
+  "reglages": {
+   "greedy": {
+    "mots_valides": 0.9467,
+    "repetition_moyenne": 10.19,
+    "repetition_min": 7,
+    "repetition_max": 16,
+    "distinct_2": 0.5667
+   },
+   "top40_0.8": {
+    "mots_valides": 0.8886,
+    "repetition_moyenne": 1.62,
+    "repetition_min": 1,
+    "repetition_max": 2,
+    "distinct_2": 0.9741
+   },
+   "top20_0.5": {
+    "mots_valides": 0.9128,
+    "repetition_moyenne": 4.75,
+    "repetition_min": 3,
+    "repetition_max": 15,
+    "distinct_2": 0.8728
+   }
+  },
+  "grammaticalite": {
+   "greedy_gv_moyen": 2.18,
+   "greedy_sans_verbe": 0.287,
+   "greedy_ciment": 0.61,
+   "top40_0.8_gv_moyen": 3.08
+  },
+  "modele_typique": {
+   "parametres": 141935400,
+   "corpus_octets": 3691727067,
+   "pas": 10000,
+   "ppl_val_q28": 2.7604705306162303
+  }
+ },
+ "verdict": {
+  "critere_atteint_sens_strict": false,
+  "critere_atteint_sens_faible": {
+   "palier1_greedy": "3/3 mots français et syntaxe locale",
+   "palier1_top40": "3/3 mots français et syntaxe locale",
+   "reference_34m": "0/3"
+  },
+  "repetition": {
+   "palier1_73m_greedy": 2,
+   "palier1_73m_top40": 1,
+   "reference_34m_greedy": 2,
+   "reference_34m_top40": 1,
+   "lecture": "≤ 3 partout : la métrique trigramme ne sépare pas le français du bruit à 50 octets"
+  },
+  "boucles": {
+   "palier1_73m_greedy_segments_12o": 2,
+   "palier1_73m_top40_segments_12o": 1,
+   "reference_34m_segments_12o": 0
+  },
+  "jugements": [
+   {
+    "modele": "palier1_73m",
+    "regime": "greedy",
+    "prompt": "La France est",
+    "jugement": "phrase nominale correcte jusqu'à « Bertrand », puis boucle de 20 octets ; 50 octets non cohérents"
+   },
+   {
+    "modele": "palier1_73m",
+    "regime": "greedy",
+    "prompt": "Le chat",
+    "jugement": "accord fautif (« Le chatte »), puis phrase syntaxiquement française mais sémantiquement incohérente ; tronquée"
+   },
+   {
+    "modele": "palier1_73m",
+    "regime": "greedy",
+    "prompt": "Dans la ville",
+    "jugement": "GN français, boucle de 24 octets, aucun verbe"
+   },
+   {
+    "modele": "palier1_73m",
+    "regime": "top40_0.5",
+    "prompt": "La France est",
+    "jugement": "phrase complète, syntaxe correcte, sémantique étrange (« créée par le portrait »), pas de boucle"
+   },
+   {
+    "modele": "palier1_73m",
+    "regime": "top40_0.5",
+    "prompt": "Le chat",
+    "jugement": "mot inventé (« chatine »), syntaxe française, sémantique incohérente, pas de boucle"
+   },
+   {
+    "modele": "palier1_73m",
+    "regime": "top40_0.5",
+    "prompt": "Dans la ville",
+    "jugement": "début français, « Marseille Pays » et « réalis » (tronqué), pas de boucle"
+   },
+   {
+    "modele": "reference_34m",
+    "regime": "greedy",
+    "prompt": "",
+    "jugement": "mots-outils et nombres, aucun mot plein, aucune phrase"
+   },
+   {
+    "modele": "reference_34m",
+    "regime": "top40_0.5",
+    "prompt": "",
+    "jugement": "idem : bruit, aucun mot plein"
+   },
+   {
+    "modele": "controle_aleatoire",
+    "regime": "greedy",
+    "prompt": "",
+    "jugement": "bruit d'octets, aucune structure"
+   },
+   {
+    "modele": "controle_unigramme",
+    "regime": "unigramme_octets",
+    "prompt": "",
+    "jugement": "bruit d'octets à la fréquence du corpus, aucune structure"
+   }
+  ]
+ }
+}

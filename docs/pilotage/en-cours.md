@@ -18,21 +18,6 @@
 >
 > **Règle 11** : serveurs locaux arrêtés ; professeurs par l'**API DeepSeek** ; GPU à Drave.
 
-### Session `a9775987-49a7-4c03-82b1-375e8f0c5e03` — Coût, les deux usages de DeepSeek *(en pause)*
-
-- **Id** : `a9775987-49a7-4c03-82b1-375e8f0c5e03` — [`plan.md`](../../journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md).
-- **Rôle** : **Coût** — mesurer l'agent (**DSH**) et le **professeur**, corriger la règle de la fenêtre pleine.
-- **Plan** : coût.
-- **Ambition** : le prix d'une tâche en deux lignes, et la nuit plus jamais « gratuite » par convention.
-- **Stratégie** : les traces d'abord, le prix par fenêtre, puis la règle.
-- **Objectif final** : deux compteurs, une règle de nuit, des leviers chiffrés.
-- **Fait** : **1 005×** — **149,03 $** DSH contre **0,148 $** professeur ; **60 %** au plein tarif ; **56 %** en lecture de cache ; borne haute **169,41 $** ; **règle 12** et **cycle de préparation** ; **5/5** mandats clos (`d916d591`) ; [fiche](../../reports/rapport-cout-deux-usages.md), [JSON](../../reports/cout-api.json).
-- **Ce qu'elle fait** : les **deux usages** et les leviers : **−44,67 $** en déplaçant le plein, **−41,9 $** (projection) par un contexte court, la nuit à scripts.
-- **Ce que font les autres** : N (le palier 1) ; B13 et R0.7 attendent **J4** et la décision `auto`.
-- **Prochaine action** : **Windows** (test, ufw, BYOK 4.1) ; **Inkling 2 Mini** (#1/#2/#3) ; **session longue**, **routeur**, **préemption**.
-- **Bloquants** : aucun ; la remise du week-end est à confirmer (borne **169,41 $**).
-- **Journal** : [la session](../../journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/).
-
 ### Session `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` — Listes, l'adressage des poids *(en pause ; en clôture)*
 
 - **Id** : `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` — [`plan.md`](../../journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/plan.md).
@@ -45,11 +30,17 @@
 - **Prochaine action** : **clore la session** — la ligne est close (le pas décide, le format vit par le bus) ; le codec et la parité sont faits.
 - **Bloquants** : heartbeat à rafraîchir. **Journal** : [la session](../../journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/).
 
+**Coût** (`a9775987…`, en pause) : **1 005×**, 149,03 $ DSH contre 0,148 $ professeur ; prochaine : Windows, Inkling 2 Mini. [plan](../../journal/sessions/a9775987-49a7-4c03-82b1-375e8f0c5e03/plan.md).
+
 ## Ce qui est en cours
 
 **A6.2 — le flux (01/12).** Sur le 0,53 Go, une passe de 128 jetons **écrit 16,6 Mo**
 d'activations et **lit 502,7 Mio** ; la trace ne change ni la PPL (22,7321) ni un octet lu. Le joint experts du 30B est **1,097 Go/jeton** (11,4× le fichier) **en RAM** — le
 disque ne voit que le chargement. [Fiche](../../reports/rapport-flux-a6.2.md).
+
+**Palier 1, porte propre, livres (01/12, sous-agents).** Le **palier 1** (73,4 M) **bat le 34 M** sur la génération (V14 0,715/0,539 contre 0,188/0,067) mais fait **0/3 de cohérence stricte** — critère **non atteint**, et la clause « répétition ≤ 3 » ne sépare pas (max 2 partout). La **porte propre** est **mesurée** (2,7856 reproduit deux fois, test 2,8566) et **outillée** (`tools/porte-n2.sh`, 27 s) ; le **corpus « vérifié » de Panini est faux 3 fois sur 11** (Dracula FR = anglais, etc.) ; **5 paires parallèles** extraites (7,33 Mo, 1,23 M mots).
+
+**OCR — le lot des « textes courts » est vide (01/12).** Les **645** documents « pages présentes, texte < 50 car. » ré-OCRés : **0 atteint 50** (max 48 ; **520 à 0**), **605 = `f*.pdf`** (corpus d'épreuves), **40 lignes = 12 documents de bibliothèque** ; l'échantillon des 10 plus longs : 1 page de garde, 9 bruit. **Seuil 50 inchangé** (le descendre ne récupère que des miettes, 0,0 de couverture ; le monter ne récupère rien) ; re-télécharger **63 lignes de bibliothèque**, pas les 148 `f*.pdf`. [Fiche](../../reports/rapport-ocr-seuil.md).
 
 **Clôture de la session fermée (01/12).** Archives de **4 sessions**, journal 28/11, correctifs
 (`deepseek-flash`, or_roles, tests) et **32 JSON** committés (`485853b8c`) ; le
@@ -115,7 +106,7 @@ textes courts, mesurer la fidélité (R4.4).
 |---|---|---|
 | portes | **97** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **894** / **1365** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **896** / **1368** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **136** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |

@@ -51,6 +51,18 @@ jetons** (11,4× le fichier, 12,0× les poids experts) **en RAM**, jamais sur le
 **correction d'A6.2** (17,3 Go lus = le chargement). Négatifs nommés : hyper-connexions non
 mesurées, frontières non pesées. [Fiche](../../reports/rapport-flux-a6.2.md).
 
+**Palier 1, porte propre, livres, OCR — les sous-agents (01/12).** Le **palier 1** (73,4 M)
+**bat le 34 M** sur la génération (V14 0,715/0,539 contre 0,188/0,067 ; le hasard 0,000) mais fait
+**0/3 de cohérence stricte** : le critère est **non atteint**, et sa clause « répétition ≤ 3 » ne
+sépare pas (max 2 partout). La **porte propre** est **reproduite** (2,7856 deux fois, test 2,8566,
+permuté 1 636) et **outillée** (`tools/porte-n2.sh`, 27 s, codes 0/1/2). Le **corpus « vérifié » de
+Panini est faux 3 fois sur 11** (`dracula_fr` = *Vocations Explained*, `metamorphosis_de` = *Library
+Work with Children*, `pride_de` = anglais) ; **5 paires parallèles** extraites (7,33 Mo, 1,23 M
+mots). **OCR** : le lot des 646 « textes courts » est **vide** (0/645 ≥ 50 car. ; 520 à 0 ;
+605 = `f*.pdf`) — **seuil 50 inchangé**, re-télécharger 63 lignes de bibliothèque.
+[Palier 1](../../reports/rapport-palier1-banc.md) · [Porte](../../reports/rapport-porte-n2.md) ·
+[Livres](../../reports/rapport-livres-paralleles.md) · [OCR](../../reports/rapport-ocr-seuil.md).
+
 **Phase D — le retrieval par titre.** Le RAG butait sur le retrieval (70 % @3). En retirant les
 **mots de la question** du BM25 (+10) puis en ajoutant le **titre** (IDF des jetons du chemin,
 +26) et en **fusionnant** les deux (RRF), le bon document est dans le top 3 **100 %** des 50
