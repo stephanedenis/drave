@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **888 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **896 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -97,6 +97,7 @@
 | [rapport-banc-612.md](rapport-banc-612.md) | Le banc du modèle natif sur le gold gelé (602 phrases) |
 | [rapport-banc-generation-100m.md](rapport-banc-generation-100m.md) | N4 — le banc de génération du 100 M : la répétition tombe de 9 à 6, la composition ne vient pas |
 | [rapport-banc-generation.md](rapport-banc-generation.md) | Le banc de génération du natif — le modèle a appris les mots, pas la phrase |
+| [rapport-banc-rag-contenu.md](rapport-banc-rag-contenu.md) | Le banc RAG à gold de contenu — 25 questions, 3 répétitions, le fait dans le texte (Phase D) |
 | [rapport-banc-rag.md](rapport-banc-rag.md) | Le banc RAG à gold — 50 questions, 3 répétitions, la citation contrôlée (Phase D) |
 | [rapport-banc-semantique.md](rapport-banc-semantique.md) | Le banc sémantique — les 14 atomes apparient les traductions (N6.8) |
 | [rapport-banc-trois-mondes.md](rapport-banc-trois-mondes.md) | Le banc à trois colonnes — les trois mondes mesurés, la composition spécifiée |
@@ -251,6 +252,7 @@
 | [rapport-file-taches.md](rapport-file-taches.md) | La file des tâches — inventaire, trois files et ordre pour 09 h 30 → 12 h |
 | [rapport-final-bonsai-ternaire.md](rapport-final-bonsai-ternaire.md) | Bonsai ternaire — rapport final : l'entropie est au plancher, le gain est ailleurs |
 | [rapport-flou-calibration.md](rapport-flou-calibration.md) | La calibration floue — le degré est une confiance pour la présence, pas pour l'absence |
+| [rapport-flux-a6.2.md](rapport-flux-a6.2.md) | A6.2 — le flux : 16,6 Mo d'activations par passe de 128 jetons, 527 Mo de chargement — et le joint experts, 210 Go par passe, que `/proc/self/io` ne voit pas |
 | [rapport-format-rsn.md](rapport-format-rsn.md) | Le format RSN v0 — le sens devient un fichier qu'on refuse |
 | [rapport-frontieres-integrees.md](rapport-frontieres-integrees.md) | B13 — les frontières de phrase : 32/40 textes faux → 0, et le gold ne bouge pas |
 | [rapport-frontieres-phrase.md](rapport-frontieres-phrase.md) | Frontières de phrase — P0-4 du bloc linguistique |
@@ -319,6 +321,8 @@
 | [rapport-lexique-de.md](rapport-lexique-de.md) | Le lexique FR/DE — deux tentatives, un blocage et un négatif (N6.8) |
 | [rapport-listes-huffman.md](rapport-listes-huffman.md) | Listes — l'adressage Huffman est dominé (×2,10) ; le gain est le préfixe partagé, et il faut l'imposer (−38 %, qualité au moins égale) |
 | [rapport-listes-modele-natif.md](rapport-listes-modele-natif.md) | Listes — sur les vrais modèles natifs, le prix ne dépend que de la densité (0,571 b/poids à 10 %) |
+| [rapport-livres-paralleles.md](rapport-livres-paralleles.md) | D — Les livres parallèles Wikisource/Gutenberg : inventaire et extraction |
+| [rapport-livres-traductions.md](rapport-livres-traductions.md) | Les traductions anglaises retrouvées — 13 paires de livres parallèles (D) |
 | [rapport-localite-activation.md](rapport-localite-activation.md) | Localité d'activation : ce que PowerInfer apporte, et ce qu'on en garde |
 | [rapport-localite-poids-27b.md](rapport-localite-poids-27b.md) | Localité et structure des poids — rien dans le bf16, rien à compacter dans le ternaire |
 | [rapport-logits-gpu-vs-cpu.md](rapport-logits-gpu-vs-cpu.md) | Rapport — pourquoi le déport des projections change (ou non) la perplexité |
@@ -489,6 +493,7 @@
 | [rapport-ocr-cegep.md](rapport-ocr-cegep.md) | Le corpus OCR du CEGEP — 147 scans détectés, 91 uniques, 1 982 pages océrisées |
 | [rapport-ocr-pdf-restants.md](rapport-ocr-pdf-restants.md) | D — les 8 `.PDF` restants : 4 documents, 49 pages, 3 doublons — la limite est mesurée |
 | [rapport-ocr-pdf.md](rapport-ocr-pdf.md) | Le corpus OCR — les livres scannés, 20 livres, 15,4 M caractères |
+| [rapport-ocr-seuil.md](rapport-ocr-seuil.md) | Le seuil des textes courts — 645 documents, 1 909 caractères, aucun au-delà de 48 : garder 50 |
 | [rapport-operateur-negation.md](rapport-operateur-negation.md) | B4.1 — la négation n'est pas une opération portée par l'état |
 | [rapport-optimisations-auto.md](rapport-optimisations-auto.md) | Rapport — détection matérielle et configuration automatique |
 | [rapport-optimisations.md](rapport-optimisations.md) | Moteur d'événements Rust — les 4 optimisations, et les 3 pièges |
@@ -496,6 +501,7 @@
 | [rapport-outillage-index.md](rapport-outillage-index.md) | B13 — l'outillage repris : `index_reports` a une aide, et l'index passe de 625 à 677 fiches |
 | [rapport-p0-flux.md](rapport-p0-flux.md) | P0 — Le harnais de flux : compter ce qu'on paie, par provenance |
 | [rapport-page-s-mesure.md](rapport-page-s-mesure.md) | La page `/` de S : 369/0 contre 359/99 — la recette, et pourquoi « 0 » n'est pas « zéro verdict » |
+| [rapport-palier1-banc.md](rapport-palier1-banc.md) | Le banc du palier 1 — 50 octets sur trois prompts |
 | [rapport-palier1-resumes.md](rapport-palier1-resumes.md) | Le palier 1 : les résumés Wikipédia, 3,69 Go — à 20 000 pas, il mène `wiki_big` |
 | [rapport-panini-334.md](rapport-panini-334.md) | J12.1 — Le §334 et les 44 œuvres : le retrieval et la prédiction de l'époque vs la filiation |
 | [rapport-panini-manifeste.md](rapport-panini-manifeste.md) | W4 — Panini : le manifeste des 26 signatures V14 et le rejeu disponible |
@@ -741,6 +747,7 @@
 | [rapport-pont-generatif.md](rapport-pont-generatif.md) | Le pont GÉNÉRATIF : le réseau naît, l'attrition le RÉDUIT |
 | [rapport-pont-semantique.md](rapport-pont-semantique.md) | Rapport — le pont linguistique-sémantique, mesuré |
 | [rapport-pool-tampons.md](rapport-pool-tampons.md) | Le pool de tampons : neutre en temps — et l'hypothèse qui l'avait motivé est réfutée |
+| [rapport-porte-n2.md](rapport-porte-n2.md) | N2 — la porte propre outillée : 2,7856 reproduit, `tools/porte-n2.sh` verte en non-régression, seuil 2,5 manqué de 0,2856 |
 | [rapport-porte-rsn.md](rapport-porte-rsn.md) | La porte RSN — le moteur refuse un sens invalide |
 | [rapport-portes-p0-p9.md](rapport-portes-p0-p9.md) | Les deux portes, phase par phase (P0 → P9) |
 | [rapport-portes-rouges.md](rapport-portes-rouges.md) | Les deux portes rouges — le diagnostic (structurelles, tolérées, comprises) |
@@ -889,6 +896,7 @@
 | [rapport-val-tiers.md](rapport-val-tiers.md) | Le val tiers tranche : v1 gagne aussi sur wikitext2 (6,87 contre 7,09) — et la cause est la propreté, pas le volume |
 | [rapport-valeur-unaire.md](rapport-valeur-unaire.md) | Drave — éliminer la valeur par répétition d'adresse ? |
 | [rapport-variance-graines.md](rapport-variance-graines.md) | La variance du run-à-run : trois graines de `wiki_big` à 30 000 pas |
+| [rapport-verification-croisee-2026-12-01.md](rapport-verification-croisee-2026-12-01.md) | Vérification croisée des six résultats du 2026-12-01 |
 | [rapport-vie-quatre-jours.md](rapport-vie-quatre-jours.md) | Quatre jours de suite — deux refusés par le protocole, un qui dégrade |
 | [rapport-vision-qwen2vl.md](rapport-vision-qwen2vl.md) | La vision n'est plus bloquée — elle est MESURÉE, et elle a tort |
 | [rapport-vitesse-v41.md](rapport-vitesse-v41.md) | Rapport — La nuit des optimisations V4.1 : ×3,54 sur la passe, et pas un chiffre changé |
