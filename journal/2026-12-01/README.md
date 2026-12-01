@@ -63,6 +63,12 @@ mots). **OCR** : le lot des 646 « textes courts » est **vide** (0/645 ≥ 50 c
 [Palier 1](../../reports/rapport-palier1-banc.md) · [Porte](../../reports/rapport-porte-n2.md) ·
 [Livres](../../reports/rapport-livres-paralleles.md) · [OCR](../../reports/rapport-ocr-seuil.md).
 
+**RAG de contenu — le gold dans le texte (01/12).** 25 questions dont le gold est un fait vérifié
+dans les 40 premières pages : **retrieval 100 %** (fusion), **réponses 84 %**, **citation 84 %**,
+**fidélité 96 %**, **2/2 refus** sur les questions hors bibliothèque ; le maillon faible n'est plus
+le retrieval mais le **passage** (la phrase-preuve exacte 22/25) et l'**ordre des extraits**.
+[Fiche](../../reports/rapport-banc-rag-contenu.md).
+
 **Phase D — le retrieval par titre.** Le RAG butait sur le retrieval (70 % @3). En retirant les
 **mots de la question** du BM25 (+10) puis en ajoutant le **titre** (IDF des jetons du chemin,
 +26) et en **fusionnant** les deux (RRF), le bon document est dans le top 3 **100 %** des 50
