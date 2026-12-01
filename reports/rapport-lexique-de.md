@@ -67,8 +67,11 @@ co-occurrences de comptage 1. La méthode ne peut pas fonctionner avec si peu de
    binaire qui tienne 23 k embeddings (lot par lot, ou un `llama-embedding` dédié), ou un autre
    modèle d'embeddings.
 2. **Plus de données parallèles** : 31 articles de la DUDH, c'est trop peu pour une induction
-   lexicale ; il faudrait des **livres bilingues** (le dossier vivant en a peut-être) ou un
-   **dictionnaire FR/DE**.
+   lexicale ; il faudrait des **livres bilingues** ou un **dictionnaire FR/DE**. **Vérifié le
+   01/12** : les bases Gutenberg de Panini (`backlog_gutenberg_{fr,de,en,es}.db`) portent **fr 11 /
+   de 10 œuvres**, mais **aucune œuvre parallèle FR/DE** (les titres ne se recoupent pas : *Le
+   Fantôme de l'Opéra*, *Les Mille et une nuits* côté fr ; *Dr. Mabuse*, *Die Traumdeutung* côté
+   de) — le corpus parallèle FR/DE n'est **pas** dans ces bases.
 3. **Le lexique FR/DE de Panini** (`v14_lexicons_enriched.json`) : **30 mots par atome** — une
    amorce, pas un lexique.
 4. **Une autre méthode** : un dictionnaire bilingue existant, ou un alignement de mots par
