@@ -76,6 +76,14 @@ le « est » du prompt dans un tableau ; OCR : 605 documents de source `pdf` vs 
 **corrigées**. 5 non vérifiés (mesures lourdes), 1 non vérifiable (torch absent).
 [Fiche](../../reports/rapport-verification-croisee-2026-12-01.md).
 
+**Les 8 traductions anglaises retrouvées (01/12).** Les traductions qui manquaient aux 11
+fichiers français Wikisource étaient **dans les bases locales** de Panini (Gutenberg.org répondait
+503) : Mousquetaires, Bovary, Germinal, Rouge et Noir, Vingt mille lieues, Bel-Ami, Père Goriot,
+Mare au Diable — **13 paires** au total, **26 volumes**, langue et UTF-8 contrôlés ; les ratios
+FR/EN sont plausibles (0,86–1,05) sauf **Bovary (1,50)** et la **Mare (1,46)**, expliqués par
+l'édition. Restent Dracula FR, Métamorphose DE, Orgueil DE, Frankenstein DE (les fichiers
+« vérifiés » sont faux). [Fiche](../../reports/rapport-livres-traductions.md).
+
 **Phase D — le retrieval par titre.** Le RAG butait sur le retrieval (70 % @3). En retirant les
 **mots de la question** du BM25 (+10) puis en ajoutant le **titre** (IDF des jetons du chemin,
 +26) et en **fusionnant** les deux (RRF), le bon document est dans le top 3 **100 %** des 50
