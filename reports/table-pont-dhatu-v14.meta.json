@@ -1,0 +1,12 @@
+{
+ "format": "TABLE-PONT-DHATU-V14",
+ "version": 1,
+ "date": "2026-12-01 11:52 -0500",
+ "auteur": "session DSH (l'auteur de la table du code)",
+ "objet": "la table 14 atomes → 7 dhātu, gelée AVANT la mesure de réplication",
+ "sha256": "737a72d66ecb6f9b7aeaeb25af58b56352d066b7117ca9a0e755b96ed8ed699c",
+ "atomes": 14,
+ "dhatus": 7,
+ "note": "pré-enregistrement : le fichier est committé avant le run ; la déclaration par un TIERS (idéal de la fiche) reste à faire",
+ "source": "tools/dhatu_v14.py, MAPPING"
+}

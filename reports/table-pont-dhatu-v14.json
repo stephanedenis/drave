@@ -1,0 +1,16 @@
+{
+ "∃": "LOCATE",
+ "∆": "DECIDE",
+ "∼": "GROUP",
+ "↗": "COMM",
+ "⊙": "COMM",
+ "⧖": "SEQ",
+ "◇": "DECIDE",
+ "№": "ITER",
+ "⊕": "LOCATE",
+ "⊗": "TRANS",
+ "λ": "DECIDE",
+ "⊞": "GROUP",
+ "≍": "GROUP",
+ "≡": "GROUP"
+}
