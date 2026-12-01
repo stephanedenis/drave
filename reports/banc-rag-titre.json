@@ -1,0 +1,1326 @@
+{
+ "schema": "drave.banc-rag",
+ "version": 1,
+ "date": "2026-11-30",
+ "dispositif": {
+  "modele": "qwen2.5-3b-instruct-q4_k_m.gguf",
+  "top": 3,
+  "retrieval": "titre",
+  "repetitions": 1,
+  "temperature": 0.0,
+  "passages": true,
+  "n_predict": 200
+ },
+ "agregat": {
+  "questions": 50,
+  "retrieval@3": 0.96,
+  "reponse@1": 0.78,
+  "reponse@3rep": 0.78,
+  "citation@1": 0.52,
+  "fidelite@1": 1.0,
+  "fidelite@3": 1.0,
+  "ms_moyen": 263.4
+ },
+ "questions": [
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Antifragile Software. Building Adaptable Software with Microservices by Russ Miles (z » ? Réponds par le nom de l'auteur.",
+   "gold": "miles",
+   "doc_id": "5744e4702fba83ae",
+   "relpath": "catalogue/Russ Miles/Antifragile Software. Building Adaptable Software with Microservices by Russ Miles (z-lib.org) (3943)/Antifragile Software. Building Adaptable S - Russ Miles.pdf",
+   "ctx": "[1] catalogue/Russ Miles/Antifragile Software. Building Adaptable Software with Microservices by Russ Miles (z-lib.org) (3943)/Antifragile Software. Building Adaptable S - Russ Miles.pdf — Antifragile Software Building Adaptable Software with Microservices Russ Miles This book is for sale at http://leanpub.com/antifragilesoftware This version was published on 2016-02-08 This is a Leanpub book. Leanpub empowers authors and publishers with the Lean Publishing process. Lean Publishing is the act of publishing an in-progress ebook using lightweight tools and many iterations to get reader feedback, pivot until you have the right book and build traction once you do. © 2013 - 2016 Russ Miles Tweet This Book! Please help Russ Miles by spreading the word about this book on Twitter! The suggested hashtag for this book is #antifragilesoftware. Find out what other people are saying about the book by clicking on this link to search for\n[2] catalogue/_4_8=8AB@0B_@/005.3 Mistrik 2017, Managing Trade-Offs in Adaptable Software Architectures (Ivan Mistrik, Nour (6525)/005.3 Mistrik 2017, Managing Trade-Offs in - _4_8=8AB@0B_@.pdf — Managing Trade-offs in Adaptable Software Architectures Managing Trade-offs in Adaptable Software Architectures Edited by Ivan Mistrik Nour Ali Rick Kazman John Grundy Bradley Schmerl AMSTERDAM • BOSTON • HEIDELBERG • LONDON NEW YORK • OXFORD • PARIS • SAN DIEGO SAN FRANCISCO • SINGAPORE • SYDNEY • TOKYO Morgan Kaufmann is an imprint of Elsevier Morgan Kaufmann is an imprint of Elsevier 50 Hampshire Street, 5th Floor, Cambridge, MA 02139, United States Copyright # 2017 Elsevier Inc. All rights reserved. No part of this publication may be reproduced or transmitted in any form or by any means, electronic or mechanical, including photocopying, recording, or any information storage and retrieval system, without permission in writing from the publisher. Details on how to s\n[3] collection/000 Informatique/005 Logiciels/005.3 Architecture/005.3 Wolff 2017, Microservices Flexible Software Architecture (Eberhard Wolff).pdf — Microservices This page intentionally left blank Microservices Flexible Software Architecture Eberhard Wolff Boston • Columbus • Indianapolis • New York • San Francisco Amsterdam • Cape Town • Dubai • London • Madrid • Milan Munich • Paris • Montreal • Toronto • Delhi • Mexico City São Paulo • Sydney • Hong Kong • Seoul • Singapore • Taipei • Tokyo Many of the designations used by manufacturers and sellers to distinguish their produc",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Russ Miles",
+     "ms": 237,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 237.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Embedded Systems Architecture for Agile Development » ? Réponds par le nom de l'auteur.",
+   "gold": "mirtalebi",
+   "doc_id": "cc8ffd99ef105c2f",
+   "relpath": "catalogue/Mohsen Mirtalebi/Embedded Systems Architecture for Agile Development (6439)/Embedded Systems Architecture for Agile De - Mohsen Mirtalebi.epub",
+   "ctx": "[1] catalogue/Mohsen Mirtalebi/Embedded Systems Architecture for Agile Development (6439)/Embedded Systems Architecture for Agile De - Mohsen Mirtalebi.epub — The History of Layers Architecture © Mohsen Mirtalebi 2017 Mohsen Mirtalebi Embedded Systems Architecture for Agile Development https://doi.org/10.1007/978-1-4842-3051-0_1 1. The History of Layers Architecture Mohsen Mirtalebi 1 (1) Indianapolis, Indiana, USA What does developing a real-time system project have in common with a construction project , from the project management perspective? Can we develop and manage both projects with the same methodologies and tools? Some of you might think from a project management standpoint, developing real-time or embedded systems should not resemble developing a construction project. Although both might look similar organizationally and share the same types of resources such as time, money, and people; however, the fac\n[2] collection/000 Informatique/005 Logiciels/005.3 Architecture/005.3 Lean architecture for agile software development (Coplien.epub — of working directly with end users, achieving the ultimate Agile goal of short feedback loops that minimize requirements misunderstandings. It is common that a Scrum team delivers to another software team developing code in which its own code is embedded. These projects are challenging to run in an Agile way. It is rare that such a team has or even can have meaningful discussions with end users. If your software has repercussions for end users (and what software doesn’t?), then your own customer is likely to introduce delay that makes it difficult to receive timely customer feedback before starting your next Sprint. Testing, and, in general, most notions of “done,” become difficult. In these situations it is much better to extend the scope of “done” to include such customers and to effectively enlarge the scope of development to engage the party as a development partner rather than as a \n[3] catalogue/Jim Cooling/Modelling software with pictures_ UML diagramming for real-time embedded systems (The engineeri (6512)/Modelling software with pictures_ UML diag - Jim Cooling.pdf — s of software diagrams 2.2.1 Fundamentals 2.2.2 Basic qualities Review Chapter 3 Diagramming and UML - a broad perspective 3.1 Setting the groundwork 3.2 Software diagramming - a historical prelude. 3.2.1 The evolution of software diagramming - the embedded world 3.2.2 The evolution of software diagramming - the MIS world 3.2.3 Enter UML 3.3",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    false
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] Drave",
+     "ms": 239,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 239.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Making AI Intelligible _ Philosophical Foundations » ? Réponds par le nom de l'auteur.",
+   "gold": "cappelen",
+   "doc_id": "9b9b7ff2f1e886c1",
+   "relpath": "catalogue/Herman Cappelen/Making AI Intelligible _ Philosophical Foundations (4381)/Making AI Intelligible _ Philosophical Fou - Herman Cappelen.pdf",
+   "ctx": "[1] catalogue/Herman Cappelen/Making AI Intelligible _ Philosophical Foundations (4381)/Making AI Intelligible _ Philosophical Fou - Herman Cappelen.pdf — www.dbooks.org M A K I NG A I I N T E L L IG I BL E www.dbooks.org herman cappelen and josh dever MAKING AI INTELLIGIBLE Philosophical Foundations 1 1 Great Clarendon Street, Oxford, ox2 6dp, United Kingdom Oxford University Press is a department of the University of Oxford. It furthers the University’s objective of excellence in research, scholarship, and education by publishing worldwide. Oxford is a registered trade mark of Oxford University Press in the UK and in certain other countries © Herman Cappelen and Josh Dever 2021 The moral rights of the authors have been asserted First Edition published in 2021 Impression: 1 Some rights reserved. No part of this publication may be reproduced, stored in a retrieval system, or transmitted, in any form or by any means, for commercial purposes, without the prior permission in writing of Ox\n[2] collection/000 Informatique/005 Logiciels/005.11 Algorithmes/005.11 Akin 2015, Algorithmic Foundations of Robotics XI.pdf — Interaction.” Oussama Khatib focused on “Working with the New Robots.” We owe many thanks to all the authors for submitting such high quality work, all the PC members and auxiliary reviewers for all of their hard work, and all WAFR participants for making WAFR 2014 a success. We would like to express our gratitude to Boğaziçi University’s Faculty of Engineering for the venue with breathtaking views, and University of Minnesota’s Department of Computer Science and Engineering for their support. Finally, we gratefully acknowledge travel support by the United States National Science Foundation for student participants. H. Levent Akin Nancy M. Amato Volkan Isler A. Frank van der Stappen www.it-ebooks.info Program Committee Levent Akin, Bogazici University Ron Alterovitz, University of North Carolina at Chapel Hill Nancy Amato, Texas A&M University Aaron Ames, Texas A&M University Devin Balkc\n[3] catalogue/Klaas Landsman/Foundations of Quantum Theory (1453)/Foundations of Quantum Theory - Klaas Landsman.pdf — dboud University Nijmegen, partly through a sabbatical in 2014. • The Netherlands Organization for Scientiﬁc Research (NWO), initially by funding various projects eventually contributing to this book, and most recently by paying the Open Access fee, making the book widely available. • The Templeton World Charity Foundation (TWCF), by funding the Oxf",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Herman Cappelen",
+     "ms": 233,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 233.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Professional Coaching for Agilists_ Accelerating Agile Adoption » ? Réponds par le nom de l'auteur.",
+   "gold": "poole",
+   "doc_id": "d610b9ccacb1ad0a",
+   "relpath": "catalogue/Damon Poole/Professional Coaching for Agilists_ Accelerating Agile Adoption (5472)/Professional Coaching for Agilists_ Accele - Damon Poole.epub",
+   "ctx": "[1] catalogue/Damon Poole/Professional Coaching for Agilists_ Accelerating Agile Adoption (5472)/Professional Coaching for Agilists_ Accele - Damon Poole.epub — tions. To our copy editor Christopher Keane for his attention to detail. To Menka Mehta for keeping us on track. And to everyone else on the Pearson team who helped to make the book a book. We’d like to thank Lyssa Adkins for blazing the trail for Professional Coaching in the Agile community. We’d like to thank all of the people who participated in our classes and encouraged us by asking, “When will you write a book?” We’d like to thank the first five graduates of our Professional Coaching program for believing in us and the overlap that they helped to create between that program and this book: Dave Horecny, Jim Turosak, Rebecca Stevenson, Todd Scanlan, and Scott Showalter. We would like to thank the many people who contributed to reviewing the book, including Stuart Adair, Zeeshan Amjad, Hadassah Ban, Anastasia Beavers, John Belge, Ashutosh Bhatawadekar, Sachin Bhatnagar, Jayaram Bhogi,\n[2] collection/600 Technologies/658 Gestion/658.4 Management Agile/658.4 Agile Coaching Growth Wheel Version 3.2.pdf — e to Bob’s article, in the Spring of 2021 the Scrum Alliance hosted an Open Space with the question of “what competencies are needed for a successful Agile Coach.” The outcome of the Open Space was the formation of a working group whose goal was to “Professionalize the world of Agile Coaching.” Using the 2018 Agile Coaching Growth Wheel as a start they refined it to what you see today. Our goal is that the Agile Coaching growth wheel lays down the core competencies that allow practitioners to go from good to great through a reflective process with clear guidance to assess their progress. Where We Came From, On the Shoulders of Giants In 2011 Lyssa Adkins and Michael Spayd created a competency framework for Agile Coaches. Intentionally this was not a competency model, as it did not define specific behaviors, skills, knowledge, or proficiency levels. The “X-Wing” model, as it is commonly k\n[3] collection/600 Technologies/658 Gestion/658.4 Management Agile/658.4 ROLFE 2013, Coaching for Success.pdf — Coaching for Success RICHARD ROLFE This book is for sale at http://leanpub.com/coachingforsuccess This version was published on 2013-01-01 This is a Leanpub book. Leanpub empowers authors and publishers with the Lean Publishing process. Lean Publishing is the act of publishing an in-progress ebook using l",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Damon Poole",
+     "ms": 237,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 237.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Software Development Pearls_ Lessons from Fifty Years of Software Experience » ? Réponds par le nom de l'auteur.",
+   "gold": "wiegers",
+   "doc_id": "a6cadf7a9a0d8adf",
+   "relpath": "catalogue/Karl Wiegers/Software Development Pearls_ Lessons from Fifty Years of Software Experience (5470)/Software Development Pearls_ Lessons from - Karl Wiegers.epub",
+   "ctx": "[1] catalogue/Karl Wiegers/Software Development Pearls_ Lessons from Fifty Years of Software Experience (5470)/Software Development Pearls_ Lessons from - Karl Wiegers.epub — xibility around at least one of the five dimensions of scope, schedule, budget, staff, and quality. #32. If you don’t control your project’s risks, they will control you. #33. The customer is not always right. #34. We do too much pretending in software. Culture and Teamwork #35. Knowledge is not zero-sum. #36. No matter how much pressure others exert, never make a commitment you know you can’t fulfill. #37. Without training and better practices, don’t expect higher productivity to happen by magic. #38. People talk a lot about their rights, but the flip side of every right is a responsibility. #39. It takes little physical separation to inhibit communication and collaboration. #40. Informal approaches that work for a small colocated team don’t scale up well. #41. Don’t underestimate the challenge of changing an organization’s culture as it moves toward new ways of working. #42. No enginee\n[2] Divers/Biblio/Informatique/SW Engineering/Software Engineering Best Practices Lessons from Successful Projects in the Top Companies by Capers Jones (z-lib.org).pdf — Software Engineering Best Practices ABOUT THE AUTHOR CAPERS JONES is currently the president and CEO of Capers Jones & Associates LLC. He is also the founder and former chairman of Software Productivity Research LLC (SPR). He holds the title of Chief Scientist Emeritus at SPR. Capers Jones founded SPR in 1984. Before founding SPR, Capers was assistant director of programming technology for the ITT Corporation at the Programming Technology Center in Stratford, Connecticut. He was also a manager and researcher at IBM in California. Capers is a well-known author and international public speaker. Some of his books have been translated into six languages. All of his books are translated into Japanese, and his newest books are available in Chin\n[3] catalogue/Barry Boehm/Agile Software Development Cost Modeling for the US DoD (7071)/Agile Software Development Cost Modeling f - Barry Boehm.pdf — Agile Software Development Cost Modeling for the US DoD Wilson Rosa, Naval Center for Cost Analysis Ray Madachy, Naval Postgraduate School Bradford Clark, Software Metrics, Inc. Barry Boehm, University of Southern California SEI Software and Cyber Solutions Symposium March 27, 2018 3/27/2018 1 A Short History of Software Estimation Accuracy Relative P",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Karl Wiegers",
+     "ms": 226,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 226.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Strategic Monoliths and Microservices_ Driving Innovation Using Purposeful Architecture » ? Réponds par le nom de l'auteur.",
+   "gold": "vernon",
+   "doc_id": "9d16a46676ac9140",
+   "relpath": "catalogue/Vaughn Vernon/Strategic Monoliths and Microservices_ Driving Innovation Using Purposeful Architecture (6440)/Strategic Monoliths and Microservices_ Dri - Vaughn Vernon.epub",
+   "ctx": "[1] catalogue/Vaughn Vernon/Strategic Monoliths and Microservices_ Driving Innovation Using Purposeful Architecture (6440)/Strategic Monoliths and Microservices_ Dri - Vaughn Vernon.epub — s of professional experience as a developer and software architect, and worked for many companies in the e-commerce, industry, insurance, and financial fields. He has mainly focused on creating software that delivers true business value, aligns with strategic business initiatives, and provides solutions with clearly identifiable competitive advantages. Tomasz is also a main contributor to the OSS project XOOM for the .NET platform. In his free time, Tomasz perfects his guitar playing and spends time with his family. Twitter: @tjaskula LinkedIn: https://linkedin.com/in/tomasz-jaskula-16b2823/ Chapter 1 Business Goals and Digital Transformation The most outstanding business achievement is to create a product that is needed by a great number of consumers, is completely unique, and is optimally priced. Historically, and in a general sense, the realization of such an accomplishment has depend\n[2] Divers/Biblio/Software Architecture with C 10 and .NET 6 Develop software solutions using microservices, DevOps, EF Core, and design... (Gabriel Baptista, Francesco Abbruzzese) (z-lib.org).pdf — Software Architecture with C# 10 and .NET 6 Third Edition Develop software solutions using microservices, DevOps, EF Core, and design patterns for Azure Gabriel Baptista Francesco Abbruzzese BIRMINGHAM—MUMBAI Software Architecture with C# 10 and .NET 6 Third Edition Copyright © 2022 Packt Publishing All rights reserved. No part of this book may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, without the prior written permission of the publisher, except in the case of brief quotations embedded in critical articles or reviews. Every effort has been made in the preparation of this book to ensure the accuracy of the information presented. However, the information contained in this book is sold without warranty, either express or implied. Neither the authors, nor Packt Publishing or its de\n[3] collection/000 Informatique/005 Logiciels/005.3 Architecture/005.3 Richards 2016, Microservices AntiPatterns and Pitfalls by Mark Richards.pdf — Microservices AntiPatterns and Pitfalls Mark Richards Microservices AntiPatterns and Pitfalls Mark Richards Beijing Boston Farnham Sebastopol Tokyo Microservices Antipatterns and Pitfalls by Mark Richards Copyright © 2016 O’R",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    false
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] Tomasz Jaskula",
+     "ms": 248,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 248.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « SOFTWARE METRICS A Guide to Planning, Analysis, and Application » ? Réponds par le nom de l'auteur.",
+   "gold": "pandian",
+   "doc_id": "244c35528e62f266",
+   "relpath": "catalogue/C. Ravindranath Pandian/SOFTWARE METRICS A Guide to Planning, Analysis, and Application (5688)/SOFTWARE METRICS A Guide to Planning, Anal - C. Ravindranath Pandian.pdf",
+   "ctx": "[1] catalogue/C. Ravindranath Pandian/SOFTWARE METRICS A Guide to Planning, Analysis, and Application (5688)/SOFTWARE METRICS A Guide to Planning, Anal - C. Ravindranath Pandian.pdf — SOFTWARE METRICS A Guide to Planning, Analysis, and Application OTHER AUERBACH PUBLICATIONS The ABCs of IP Addressing Gilbert Held ISBN: 0-8493-1144-6 The ABCs of LDAP Reinhard Voglmaier ISBN: 0-8493-1346-5 Information Security Policies, Procedures, and Standards: Guidelines for Effective Information Security Management Thomas R. Peltier ISBN: 0-8493-1137-3 Information Security Risk Analysis Thomas R. Peltier ISBN: 0-8493-0880-1 The ABCs of TCP/IP Gilbert Held ISBN: 0-8493-1463-1 Building an Information Security Awareness Program Mark B. Desman ISBN: 0-8493-0116-5 Building a Wireless Office Gilbert Held ISBN: 0-8493-1271-X The Complete Book of Middleware Judith Myerson ISBN: 0-8493-1272-8 Computer Telephony Integration, 2nd Edition Will\n[2] catalogue/Scott Krig/Computer Vision Metrics_ Survey, Taxonomy, and Analysis (768)/Computer Vision Metrics_ Survey, Taxonomy, - Scott Krig.pdf — computer vision and imaging for high-end military and research customers based on expensive and now extinct workstations (SGI, Apollo, Sun… gone, all gone now…), and I have stayed interested ever since. Many things have changed in our industry; the software seems to all be free, and the hardware or SOC is almost free as well, so I am not sure how anyone can make any money at this anymore. More recently, others have also provided inspiration. Thanks to Paul Rosin for synthetic images and organizational ideas. Thanks to Yann LeCun for providing key references into deep learning and convolutional networks, and thanks to Shree Nayar for permission to use a few images, and continuing to provide the computer vision community with inspiration via the Cave Research projects. And thanks to Luciano Oviedo for vast coverage of industry activity and strategy about where it is all going, and lively d\n[3] collection/000 Informatique/005 Logiciels/005.8 Securite/005.8 Fisher 2021, Application Security Program Handbook A guide for software engineers and team leaders.pdf — MEAP Edition Manning Early Access Program Application Security Program Handbook A guide for software engineers and team leaders Version 2 Copyright 2021 Manning Publications For more information on this and other Manning titles go to manning.com ©Manning Publications Co. To comment go to liveBook welcome Thank you for your interest in this book ",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] C. Ravindranath Pandian",
+     "ms": 286,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 286.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Designing the Requirements_ Building Applications that the User Wants and Needs » ? Réponds par le nom de l'auteur.",
+   "gold": "britton",
+   "doc_id": "7778d6c50b928fa4",
+   "relpath": "catalogue/Chris Britton/Designing the Requirements_ Building Applications that the User Wants and Needs (5512)/Designing the Requirements_ Building Appli - Chris Britton.pdf",
+   "ctx": "[1] catalogue/Chris Britton/Designing the Requirements_ Building Applications that the User Wants and Needs (5512)/Designing the Requirements_ Building Appli - Chris Britton.pdf — Designing the Requirements This page intentionally left blank Designing the Requirements Building Applications that the User Wants and Needs Chris Britton New York • Boston • Indianapolis • San Francisco Toronto • Montreal • London • Munich • Paris • Madrid Capetown • Sydney • Tokyo • Singapore • Mexico City Many of the designations used by manufacturers and sellers to distinguish their products are claimed as trademarks. Where those designations appear in this book, and the publisher was aware of a trademark claim, the designations have been printed with initial capital letters or in all capitals. The author and publisher have taken care in the preparation of this book, but make no expressed or implied warranty of any kind and assu\n[2] Divers/Biblio/Informatique/Hardware/Open-source robotics and process control cookbook designing and building robust, dependable real-time systems by Lewin Edwards (z-lib.org).pdf — g@msn. com Reason: I attest to the accuracy and integrity of this document Date: 2005.04.11 14:40:33 +08'00' Open-Source Robotics and Process Control Cookbook This page intentionally left blank Open-Source Robotics and Process Control Cookbook Designing and Building Robust, Dependable Real-Time Systems by Lewin A.R.W. Edwards AMSTERDAM • BOSTON • HEIDELBERG • LONDON NEW YORK • OXFORD • PARIS • SAN DIEGO SAN FRANCISCO • SINGAPORE • SYDNEY • TOKYO Newnes is an imprint of Elsevier Newnes is an imprint of Elsevier 30 Corporate Drive, Suite 400, Burlington, MA 01803, USA Linacre House, Jordan Hill, Oxford OX2 8DP, UK Copyright © 2005, Elsevier Inc. All rights reserved. No part of this publication may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, electronic, mechanical, photocopying, recording, or otherwise, without the prior written permission of the\n[3] Martin_Kleppmann_-_Designing_Data-Intensive_Applications__The_Big_Ideas_Behind_Reliable,_Scalable,_and_Maintainable_Sys_1.pdf — Designing Data-Intensive Applications The Big Ideas Behind Reliable, Scalable, and Maintainable Systems Martin Kleppmann Beijing Boston Farnham Sebastopol Tokyo Designing Data-Intensive Applications by Martin Kleppmann Copyright © 2017 Martin Kleppmann. All rights reserved. Printed in the United States of America. Published by O’Reilly Media, Inc., 1005 Gra",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] Chris Britton",
+     "ms": 232,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 232.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Bien programmer en Java 7 » ? Réponds par le nom de l'auteur.",
+   "gold": "puybaret",
+   "doc_id": "b06dae057323cecf",
+   "relpath": "catalogue/Emmanuel Puybaret/Bien programmer en Java 7 (5398)/Bien programmer en Java 7 - Emmanuel Puybaret.pdf",
+   "ctx": "[1] catalogue/Emmanuel Puybaret/Bien programmer en Java 7 (5398)/Bien programmer en Java 7 - Emmanuel Puybaret.pdf — Bien programmer en Java 7 Avec plus de 50 études de cas et des comparaisons avec C++ et C# Plus de 10 000 ex. vendus ! Édition en couleur Emmanuel Puybaret © Groupe Eyrolles, 2012, ISBN : 978-2-212-12974-8 Avant-propos T Configuration logicielle requise Les études de cas présentées dans cet ouvrage peuvent être reproduites sur toute machine qui supporte Java 7 (ou une version ultérieure) et le système de gestion de bases de données MySQL, c’est-à-dire à peu près sur n’importe quel système, notamment Windows, Linux, Mac OS X, Solaris et FreeBSD. Ces études de cas ont en particulier été testées avec succès avec Java SE 7, MySQL 5.5 et Tomcat 7 sous Windows XP/7, Linux (distribution Ubuntu) et Mac OS X (10.7). Java est reconnu comme\n[2] catalogue/S G Ganesh/Oracle Certified Professional Java SE 7 Programmer Exams 1Z0-804 and 1Z0-805 (4180)/Oracle Certified Professional Java SE 7 Pr - S G Ganesh.pdf — ����������������������������������������������������������������������619 vi www.it-ebooks.info Introduction This book is a comprehensive guide to preparing for the OCPJP 7 exam. This book covers the exam objectives of both OCPJP exams, Java SE 7 Programmer II (1Z0-804 exam) and Upgrade to Java SE 7 Programmer (1Z0-805 exam). The main objective of this book is to prepare the reader to take the OCPJP 7 exam and pass it with ease. The book covers all of the exam topics for Java SE 7 Programmer II (1Z0-804 exam). The chapters and sections in this book map one-to-one to the exam objectives and subtopics. This one-to-one mapping between chapters and the exam objectives ensures that we cover only the topics to the required breadth and depth—no more, no less. If you’re taking Upgrade to Java SE 7 Programmer (1Z0-805 exam), see Appendix A for the key to how the exam topics map to the chapters of\n[3] collection/000 Informatique/005 Logiciels/005.13 Langages/005.13 Delannoy 2008, Programmer en JAVA Eyrolles.pdf — asses, héritage, tableaux et chaînes de caractères. Les aspects les plus fondamentaux de la programmation orientée objet que sont le polymorphisme, la surdéfinition et la redéfinition des méthodes y sont également étudiés de façon approfondie, aussi bien dans leur puissance que dans leurs limitations. Tous les aspects du langage sont couverts, y compris ceux qui sont spécifiques à Java comme les interfaces, les classes internes, les classes anonymes",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] Emmanuel Puybaret",
+     "ms": 256,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 256.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « La programmation orientee objet » ? Réponds par le nom de l'auteur.",
+   "gold": "bersini",
+   "doc_id": "8977031fd44d556b",
+   "relpath": "catalogue/Hugues Bersini/La programmation orientee objet - 4e edition _ Cours et exercices en UML2 (5389)/La programmation orientee objet - 4e editi - Hugues Bersini.pdf",
+   "ctx": "[1] catalogue/Hugues Bersini/La programmation orientee objet - 4e edition _ Cours et exercices en UML2 (5389)/La programmation orientee objet - 4e editi - Hugues Bersini.pdf — Page 1 Hugues Bersini Ingénieur physicien, directeur du Laboratoire d’intelligence artificielle de l’Université libre de Bruxelles, Hugues Bersini enseigne l’informatique et la programmation aux facultés polytechnique et Solvay de cette même université. Ivan Wellesz est développeur Java indépendant et formateur Unix, C et Java chez Orsys. Il a travaillé treize ans chez Tektronix où il a participé à la conception d’interfaces homme-machine et de systèmes d’armes à DCN-BREST. Hugues Bersini L’approche objet est enseignée dans les universités dès les premiers niveaux des cursus informatiques, car sa compréhension est le prérequis indispensable à toute pratique économe, fiable et élégante de la plupart des techniques informatiques qui en sont dérivées, depuis Java et Python, jusqu’à UML 2, en passant par C# et C++. L’objet par la pratique avec Python, Java, C# et C++ et PHP 5… en UML 2 Cette\n[2] Divers/Biblio/Informatique/SW Engineering/Initiation_a_la_programmation_objet_avec.pdf — Initiation à la programmation objet avec Java Olivier Capuozzo 17 Avril 2004 Ceci est un support de cours DAIGL (Développement d'Applications Informatiques et Génie Logiciel) à destination d'étudiants en STS IG (Section de Technicien Supérieur en Informatique de Gestion). Il fait suite à 2 mois d'initiation à la programmation avec PHP. Ce support est basé sur le langage Java, et mis en oeuvre sous GNU/Linux, mais peut l'être sur d'autres environnements non ouverts, non libres, comme MSWindows, sans aucun problème particulier. Attention : ce support de cours demande, de la part des étudiants, un engagement personnel qui va bien au-delà d'un investissement durant les trois petites heures de TP hebdomadaires prévues par le référentiel actuel. Certaines partie\n[3] Divers/Biblio/Informatique/SW Engineering/Programmation_par_composants.pdf — Programmation par composants par Michel RIVEILL Professeur à l’université de Nice-Sophia-Antipolis et Philippe MERLE Maître de conférences à l’université des sciences et technologies de Lille Laboratoire d’informatique fondamentale de Lille (LIFL) 1. 1.1 1.2 1.3 1.4 1.5 1.6 1.7 1.8 Des objets aux composants .................................................................. Des objets … .............................................................................................",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] Hugues Bersini",
+     "ms": 261,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 261.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Software Engineering Tenth Edition Global Edition » ? Réponds par le nom de l'auteur.",
+   "gold": "sommerville",
+   "doc_id": "e479b7a32f4aa0f7",
+   "relpath": "catalogue/Ian Sommerville/Software Engineering Tenth Edition Global Edition (5419)/Software Engineering Tenth Edition Global - Ian Sommerville.pdf",
+   "ctx": "[1] catalogue/Ian Sommerville/Software Engineering Tenth Edition Global Edition (5419)/Software Engineering Tenth Edition Global - Ian Sommerville.pdf — Global edition Software Engineering TENTH edition Ian Sommerville Software Engineering Tenth Edition Ian Sommerville Boston Columbus Indianapolis New York San Francisco Hoboken Amsterdam Cape Town Dubai London Madrid Milan Munich Paris Montreal Toronto Delhi Mexico City São Paulo Sydney Hong Kong Seoul Singapore Taipei Tokyo Editorial Director: Marcia Horton Editor in Chief: Michael Hirsch Acquisitions Editor: Matt Goldstein Editorial Assistant: Chelsea Bell Assistant Acquisitions Editor, Global Edition: Murchana Borthakur Associate Project Editor, Global Edition: Binita Roy Managing Editor: Jeff Holcomb Senior Production Project Manager: Marilyn Lloyd Director of Marketing: Margaret Waples Marketing Coordinator: Kathryn Ferr\n[2] catalogue_OLD_20260419/2nd Edition/Rexport - Software Engineering - The Soft Parts - 2nd Edition (1067)/Rexport - Software Engineering - The Soft - 2nd Edition.pdf — 1 Software Engineering - The Soft Parts By Addy Osmani 2 Table of Contents Prologue ..........................................................................................................6 About the Author ...........................................................................................7 A 2025 Essay ...................................................................................................8 Lesson 1: Embrace Lifelong Learning ..................................................8 Lesson 2: Put Users Front and Center ...................................................8 Lesson 3: Collaborate To Amplify Impact.............................................9 Lesson 4: Just Start. You Can Edit a Bad Page, Not a Blank One. ...10\n[3] catalogue/Ian Sommerville/Software  Engineering (2011 - 9th edition) (1227)/Software  Engineering (2011 - 9th edition) - Ian Sommerville.pdf — namdatviet E-books collection Visit us at: http://tusachtonghop.com/forums/ Thank you, and happy learning! SOFTWARE ENGINEERING Ninth Edition Ian Sommerville Addison-Wesley Boston Columbus Indianapolis New York San Francisco Upper Saddle River Amsterdam Cape Town Dubai London Madrid Milan Munich Paris Montreal Toronto Delhi Mexico City São Paulo Sydney Hong Kong Seoul Singapore Taipei Tokyo http://avaxhome.ws/blogs/ChrisRedfield Editorial Director: Marcia Horton Editor in Chief: Michael Hirsch Acquisitions Editor: Matt Goldstein Editorial",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    false
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] Drave",
+     "ms": 216,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 216.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Microsoft Word - 2020-Scrum-Guide-French » ? Réponds par le nom de l'auteur.",
+   "gold": "white",
+   "doc_id": "2cd333387cd4a6fe",
+   "relpath": "catalogue/Kristen White/Microsoft Word - 2020-Scrum-Guide-French-2.0.docx (6996)/Microsoft Word - 2020-Scrum-Guide-French-2 - Kristen White.pdf",
+   "ctx": "[1] catalogue/Kristen White/Microsoft Word - 2020-Scrum-Guide-French-2.0.docx (6996)/Microsoft Word - 2020-Scrum-Guide-French-2 - Kristen White.pdf — Ken Schwaber & Jeff Sutherland Le Guide Scrum Le guide de Référence de Scrum : Les règles du jeu Novembre 2020 But du guide Scrum Nous avons développé Scrum au début des années 1990. Nous avons écrit la première version du Guide Scrum en 2010 pour aider les gens du monde entier à comprendre Scrum. Depuis, nous avons fait évoluer ce Guide en y apportant de petites mises à jour fonctionnelles. C’est ensemble que nous continuons à le faire évoluer. Le Guide Scrum contient la définition du cadre de travail Scrum. Chaque élément du cadre contribue à un objectif précis qui est essentiel à la valeur globale et aux résultats obtenus avec Scrum. Changer la conception ou les idées de base de Scrum, omettre des éléments, ou ne pas suivre les règles de Scrum, contribue à dissimuler les pr\n[2] collection/000 Informatique/001 Connaissance/001.0 Import General/001.0 cathy 2012, Microsoft Word t9.1 gloss french sanity.pdf — industry’s premier certification service Further information on The Open Group is available at www.opengroup.org. The Open Group publishes a wide range of technical documentation, most of which is focused on development of Open Group Standards and Guides, but which also includes white papers, technical studies, certification and testing documentation, and business titles. Full details and a catalog are available at www.opengroup.org/bookstore. Readers should note that updates – in the form of Corrigenda – may apply to any publication. This information is published at www.opengroup.org/corrigenda. This Document This document is the Technical Standard for the TOGAF 9.1 Translation Glossary: English – French. It has been developed and approved by The Open Group. iv Technical Standard (2012) Trademarks ArchiMate®, Jericho Forum®, Making Standards Work®, The Open Group®, TOGAF®, UNIX®, and th\n[3] catalogue/Guide de reference IAD Editeurs Fevrier 2019.docx/Microsoft Word - Guide de reference_IAD_Editeurs_Fevrier 2019.docx (4859)/Microsoft Word - Guide de reference_IAD_Ed - Guide de reference IAD Editeurs Fevrier 20.pdf — L’IMPRESSION À LA DEMANDE: UNE STRATÉGIE COMMERCIALE INNOVANTE POUR L’EXPORTATION DES LIVRES QUÉBÉCOIS ET FRANCO-CANADIENS PROGRAMME DE SUBVENTION DÉDIÉ AUX ÉDITEURS QUÉBÉCOIS ET FRANCO-CANADIENS Guide de référence préparé par l’ANEL Février 2019 PRÉSENTATION DU GUIDE Les informations présentée",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    false
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] Ken Schwaber & Jeff Sutherland",
+     "ms": 274,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 274.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Modelisation des bases de donnees » ? Réponds par le nom de l'auteur.",
+   "gold": "soutou",
+   "doc_id": "2b4be136fa72ef54",
+   "relpath": "catalogue/Christian Soutou/Modelisation des bases de donnees (6177)/Modelisation des bases de donnees - Christian Soutou.pdf",
+   "ctx": "[1] catalogue/Christian Soutou/Modelisation des bases de donnees (6177)/Modelisation des bases de donnees - Christian Soutou.pdf — ncheurs INSTEAD OF • Les outils du marché : de la théorie à la pratique. 9 À qui s’adresse ce livre ? • Aux étudiants en IUT, master et écoles d’ingénieur, ainsi qu’à leurs professeurs • Aux professionnels souhaitant s’initier à la modélisation de bases de données • À tous les concepteurs de bases de données Code éditeur : G14206 ISBN : 978-2-212-14206-8 En grande partie réécrite pour prendre en compte les formalismes entité-association tels que Merise ou Barker, cette troisième édition est commentée par Frédéric Brouard, expert SQL Server et auteur de nombreux ouvrages et articles sur le langage SQL. Émaillée d’une centaine de schémas et d’illustrations, elle est complétée par 30 exercices inspirés de cas réels. 29,90 E C. Soutou Frédéric Brouard MVP SQL Server depuis plus de dix ans, Frédéric Brouard dirige la société SQL Spot qui fournit des services d’assistance, de conseil, d’audit \n[2] collection/000 Informatique/005 Logiciels/005.74 Bases Donnees/005.74 Karwin 2010, SQL antipatterns avoiding the pitfalls of database programming.pdf — ew resource for your pragmatic bookshelf! ➤ Arjen Lentz Executive Director of Open Query (http://openquery.com); Coauthor of High Performance MySQL, Second Edition This book is obviously the product of many years of practical experience with SQL databases. Each topic is covered in great depth, and the attention to detail in the book was beyond my expectations. Although it’s not a beginner’s book, any developer with a reasonable amount of SQL experience should find it to be a valuable reference and would be hard-pressed not to learn something new. ➤ Mike Naberezny Partner at Maintainable Software; Coauthor of Rails for PHP Developers This is an excellent book for the software engineer who knows basic SQL but finds herself needing to design SQL databases for projects that go a little beyond the basics. ➤ Liz Neely Senior Database Programmer Karwin’s book is full of good and practical advic\n[3] collection/000 Informatique/005 Logiciels/005.74 Bases Donnees/005.74 Celko 2000, Joe Celko's SQL for smarties advanced SQL programming.pdf — y of Congress For information on all MK publications visit our web site at www.mkp.com To Ann and Jackers This page intentionally left blank C O N T E N T S Introduction to the Fifth Edition xvii Part 1 Data Declaration Features 1 1 Databases Versus File Systems 3 ",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] Christian Soutou",
+     "ms": 262,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 262.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Architecting Software Systems using Model Transformations and Architectural Frameworks » ? Réponds par le nom de l'auteur.",
+   "gold": "perrouin",
+   "doc_id": "cc5cb90cd9f32732",
+   "relpath": "catalogue/Gilles Perrouin/Architecting Software Systems using Model Transformations and Architectural Frameworks (6448)/Architecting Software Systems using Model - Gilles Perrouin.pdf",
+   "ctx": "[1] catalogue/Gilles Perrouin/Architecting Software Systems using Model Transformations and Architectural Frameworks (6448)/Architecting Software Systems using Model - Gilles Perrouin.pdf — E Soutenue le 20/09/2007 à Luxembourg En vue de l’obtention des grades académiques de DOCTEUR DE L’UNIVERSITÉ DU LUXEMBOURG EN INFORMATIQUE & DOCTEUR DE L’UNIVERSITÉ DE NAMUR EN SCIENCES par Gilles PERROUIN Né le 30 Novembre 1978 à Rennes, France ARCHITECTING SOFTWARE SYSTEMS USING MODEL TRANSFORMATIONS AND ARCHITECTURAL FRAMEWORKS Jury de thèse Prof. Dr. Pascal BOUVRY, Président, Université du Luxembourg, Luxembourg Prof. Dr. Jean-Luc HAINAUT, Président Suppléant, Université de Namur (FUNDP), Belgique Prof. Dr. Jean-Marc JÉZÉQUEL, Rapporteur, Université de Rennes I / IRISA, France Dr. Frank VAN DER LINDEN, Rapporteur, Philips Medical Systems, Pays-Bas Prof. Dr. Pierre-Yves SCHOBBENS, Expert Invité, Université de Namur (FUNDP), Belgique Dr. Olivier BIBERSTEIN, Expert Invité, Université des Sciences Appliquées de Berne, Suisse Dr. Eric DUBOIS, Expert Invité, CITI CRP Henri Tudor, Luxembou\n[2] catalogue/Rational Software Corporation/Architectural Blueprints--The _4_1_ View Model of Software Architecture (664)/Architectural Blueprints--The _4_1_ View M - Rational Software Corporation.pdf — Paper published in IEEE Software 12 (6) November 1995, pp. 42-50 Architectural Blueprints—The “4+1” View Model of Software Architecture Philippe Kruchten Rational Software Corp. Abstract This article presents a model for describing the architecture of software-intensive systems, based on the use of multiple, concurrent views. This use of multiple views allows to address separately the concerns of the various ‘stakeholders’ of the architecture: end-user, developers, systems engineers, project managers, etc., and to handle separately the functional and non functional requirements. Each of the five views is described, together with a notation to capture it. The views are designed using an architecture-centered, scenariodriven, iterative development process. Keyword\n[3] Divers/Biblio/Informatique/SW Engineering/MDD/Automated_Model_Transformations_in_Domai.pdf — hank all fellow colleagues and friends who participated in the Viatra2 project by providing valuable testing and feedback. Contents 1 Introduction 1.1 Multi-Domain Systems Engineering . . . . . . . . . . . . . . . . . . . . . . . . 1.1.1 Models in software engineering . . . . . . . . . . . . . . . . . . . . . . 1.1.2 The evolution of ",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] Gilles Perrouin",
+     "ms": 281,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 281.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Windows Runtime via C# ebook » ? Réponds par le nom de l'auteur.",
+   "gold": "richter",
+   "doc_id": "ff20141542677721",
+   "relpath": "catalogue/Jeffrey Richter/Windows Runtime via C# ebook (4341)/Windows Runtime via C# ebook - Jeffrey Richter.pdf",
+   "ctx": "[1] catalogue/Jeffrey Richter/Windows Runtime via C# ebook (4341)/Windows Runtime via C# ebook - Jeffrey Richter.pdf — Professional Windows Runtime via C# Jeffrey Richter Maarten van de Bospoort PUBLISHED BY Microsoft Press A Division of Microsoft Corporation One Microsoft Way Redmond, Washington 98052-6399 Copyright © 2013 by Jeffrey Richter All rights reserved. No part of the contents of this book may be reproduced or transmitted in any form or by any means without the written permission of the publisher. Library of Congress Control Number: 2013952561 ISBN: 978-0-7356-7927-6 Printed and bound in the United States of America. First Printing Microsoft Press books are available through booksellers and distributors worldwide. If you need support related to this book, email Microsoft Press Book Support at mspinput@microsoft.com. Please tell us what you think of this book\n[2] Divers/Biblio/Informatique/.Net/CLR via C, 4th Edition by Jeffrey Richter.pdf — ad pools, tasks, cancellations, timers, and asynchronous functions • Use exception handling to assist with state management • Construct dynamically extensible apps using CLR hosting, AppDomains, assembly loading, and reflection • Interoperate with Windows Runtime (WinRT) components ® Get Visual C#® 2012 code samples Download from the author’s website: http://wintellect.com/books About the Author Jeffrey Richter is a cofounder of Wintellect (www.wintellect.com), a training and consulting firm dedicated to helping companies build better software faster. In addition to this book’s highly regarded previous editions, he’s written several other popular titles, including Windows via C/C++. A longtime consultant to the Microsoft .NET Framework Team, Jeff worked with Microsoft to develop a new asynchronous programming model that’s part of .NET Framework 4.5. edition Richter microsoft.com/mspress \n[3] collection/300 Sciences Sociales/370 Education/371.3 Formation/371.3 Inconnu(e) 2004, Microsoft Windows Scripting Self Paced Learning Guide eBook.pdf — . . . . . . . .xx Outline of This Book . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .xx Part 1: Covering the Basics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xxi Part 2: Basic Windows Administration. . . . . . . . . . . . . . . . . . . . . . . . . . . . . xxi Part 3: Advanced Windows Administration . . . . . . . . . . . . . . . . . . . . . . . . . . xxi Part 4: Scripting Other Applications . . . . . . ",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] Jeffrey Richter",
+     "ms": 262,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 262.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Network Programming with Rust_ Build fast and resilient network servers and clients by leveragi » ? Réponds par le nom de l'auteur.",
+   "gold": "chanda",
+   "doc_id": "67c566a7045c7c85",
+   "relpath": "catalogue/Abhishek Chanda/Network Programming with Rust_ Build fast and resilient network servers and clients by leveragi (6224)/Network Programming with Rust_ Build fast - Abhishek Chanda.epub",
+   "ctx": "[1] catalogue/Abhishek Chanda/Network Programming with Rust_ Build fast and resilient network servers and clients by leveragi (6224)/Network Programming with Rust_ Build fast - Abhishek Chanda.epub — Title Page Network Programming with Rust Build fast and resilient network servers and clients by leveraging Rust's memory-safety and concurrency features Abhishek Chanda BIRMINGHAM - MUMBAI Copyright and Credits Network Programming with Rust Network Programming with Rust Copyright © 2018 Packt Pu\n[2] Divers/Biblio/Informatique/Rust/Rust Web Programming A hands-on guide to developing fast and secure web apps with the Rust programming language by Maxwell Flitton (z-lib.org).pdf — Rust Web Programming A hands-on guide to developing fast and secure web apps with the Rust programming language Maxwell Flitton BIRMINGHAM—MUMBAI Rust Web Programming Copyright © 2021 Packt Publishing All rights reserved. No part of this book may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, without the prior written permission of the publisher, except in the case of brief quotations embedded in critical articles or reviews. Every effort has been made in the preparation of this book to ensure the accuracy of the information presented. However, the information contained in this book is sold without warranty, either express or implied. Neither the author(s), nor Packt Publishing or its dealers and distri\n[3] Divers/Biblio/Informatique/Rust/Rust Programming for Beginners Unmatched Power for Building Fast and Secure Apps by Claudia Alves  Mem Lnc [Alves, Claudia  Lnc, Mem] (z-lib.org).epub — no_run /// loop { /// println! (\"Hello, world\"); ///} /// fn foo () {} The `no_run` attribute will compile your code, but will not execute it. This is important for examples like \"Here's how to start a network service,\" which you should make sure compiles, but it could cause an infinite loop! ### Documenting modules Rust has another type of documentation comment, `//!`. This comment does not document the next item, it comments the item that encloses it. In other words: `` 'rust mod foo { //! This is documentation for the `foo` module. //! //! # Examples // ... } This is where you will see //! most often used: for module documentation. If you have a module in foo.rs , frequently when you open its code you will see this: //! A module to use `foo`s. //! //! The `foo` module contains a lot of functionality",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] Abhishek Chanda",
+     "ms": 253,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 253.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Programming FPGAs_ Getting Started with Verilog » ? Réponds par le nom de l'auteur.",
+   "gold": "simon",
+   "doc_id": "040bf33920b78891",
+   "relpath": "catalogue/Monk, Simon/Programming FPGAs_ Getting Started with Verilog (4429)/Programming FPGAs_ Getting Started with Ve - Monk, Simon.epub",
+   "ctx": "[1] catalogue/Monk, Simon/Programming FPGAs_ Getting Started with Verilog (4429)/Programming FPGAs_ Getting Started with Ve - Monk, Simon.epub — Cover Programming FPGAs Programming FPGAs Copyright © 2017 by McGraw-Hill Education. All rights reserved. Except as permitted under the United States Copyright Act of 1976, no part of this publication may be reproduced or distributed in any form or by any means, or stored in a database or retrieval system, without the prior written permission of the publisher. ISBN: 978-1-25-964377-4 MHID: 1-25-964377-8. The material in this eBook also appears in the print version of this title: ISBN: 978-1-25-964376-7, MHID: 1-25-964376-X. eBook conversion by codeMantra Version 1.0 All trademarks are trademarks of their respective owners. Rather than put a trademark symbol after every o\n[2] collection/700 Arts/700.0 Design UX/700.0 f4892556224 Make FPGAs.pdf — teresting and fun DIY projects. Many of you have had experience with Arduino or similar small microcontroller projects. With these types of projects, you usually breadboard up a small circuit, connect it to your Arduino, and write some code in the C programming language (which Arduino is based on) to perform the task at hand. Typically your breadboard can hold at best a few discrete components and one or two small ICs. Then you always need to go through the pain of wiring up the circuit and connecting it to your Arduino with a rat’s nest of jumper wires. Instead, imagine having a breadboard the size of a basketball court or football field to play with and, best of all, no jumper wires. Imagine you can connect everything virtually. You don’t even need to buy a separate microcontroller board; you can just drop different processors into your design as you choose. Now that’s what I’m talking\n[3] Divers/Biblio/Informatique/Hardware/Make FPGAs Turning Software into Hardware with Eight Fun and Easy DIY Projects (David Romano) (z-lib.org).pdf — onceptual hump and sets you on the path to creating amazing things. Step-by-step instructions for eight fun projects help you to get up and running right away with low-cost FPGA boards. FPGAs Field Programmable Gate Arrays (FPGAs) allow you to use programming to specify the fundamental hardware functionality of a chip just as if you’d designed a chip from scratch. Using software, you define the behaviors you want to see, and the FPGA implements your design in its reconfigurable hardware. Make: FPGAs Develop the skills you need to turn softwa",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] Mon auteur est Simon Monk.",
+     "ms": 283,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 283.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Image Processing and Pattern Recognition_ Fundamentals and Techniques » ? Réponds par le nom de l'auteur.",
+   "gold": "shih",
+   "doc_id": "60f3b8fba127c8af",
+   "relpath": "catalogue/Frank Y. Shih/Image Processing and Pattern Recognition_ Fundamentals and Techniques (4348)/Image Processing and Pattern Recognition_ - Frank Y. Shih.pdf",
+   "ctx": "[1] catalogue/Frank Y. Shih/Image Processing and Pattern Recognition_ Fundamentals and Techniques (4348)/Image Processing and Pattern Recognition_ - Frank Y. Shih.pdf — IMAGE PROCESSING AND PATTERN RECOGNITION Fundamentals and Techniques FRANK Y. SHIH IMAGE PROCESSING AND PATTERN RECOGNITION IEEE Press 445 Hoes Lane Piscataway, NJ 08854 IEEE Press Editorial Board Lajos Hanzo, Editor in Chief R. Abari J. Anderson F. Canavero T. G. Croda M. El-Hawary B. M. Hammerli M. Lanzerotti O. Malik S. Nahavandi W. Reeve T. Samad G. Zobrist Kenneth Moore, Director of IEEE Book and Information Services (BIS) Reviewers Tim Newman Ed Wong IMAGE PROCESSING AND PATTERN RECOGNITION Fundamentals and Techniques FRANK Y. SHIH Copyright \u0002 2010 by the Institute of Electrical and Electronics Engineers, Inc. Published by John Wiley & Sons, Inc., Hoboken, New Jersey. Published simultaneously in Canada. No part of this p\n[2] Divers/Biblio/Informatique/IA/Practical Machine Learning and Image Processing For Facial Recognition, Object Detection, and Pattern Recognition Using Python by Himanshu Singh (z-lib.org).pdf — Practical Machine Learning and Image Processing For Facial Recognition, Object Detection, and Pattern Recognition Using Python — Himanshu Singh Practical Machine Learning and Image Processing For Facial Recognition, Object Detection, and Pattern Recognition Using Python Himanshu Singh Practical Machine Learning and Image Processing Himanshu Singh Allahabad, Uttar Pradesh, India ISBN-13 (pbk): 978-1-4842-4148-6 https://doi.org/10.1007/978-1-4842-4149-3 ISBN-13 (electronic): 978-1-4842-4149-3 Library of Congress Control Number: 2019933848 Copyright © 2019 by Himanshu Singh This work is subject to copyright. All rights are reserved by the Publisher, whether the whole or part of the material is concerned, specifically the rights of translation, reprinting, reuse of\n[3] Divers/Biblio/Informatique/IA/Pattern Recognition in Speech and Language Processing by Wu Chou, Biing-Hwang Juang.pdf — aurav Sharma Pattern Recognition in Speech and Language Processing Wu Chou and Biing Huang Juang Forthcoming Titles Propagation Data Handbook for Wireless Communication System Design Robert Crane Smart Antennas Lal Chand Godara Nonlinear Signal and Image Processing: Theory, Methods, and Applications Kenneth Barner and Gonzalo R. Arce \u0003\u0015\u0013\u0013\u0016\u0003E\\\u0003&5&\u00033UHVV\u0003//&\u0003 Forthcoming Titles (continued) Soft Computing with MATLAB® Ali Zilouchian Signal and Image Processing Navigational Systems Vyacheslav P. Tuz",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Frank Y. Shih",
+     "ms": 235,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 235.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Natural Language Processing and Text Mining » ? Réponds par le nom de l'auteur.",
+   "gold": "kao",
+   "doc_id": "a0f6f77d40220f0a",
+   "relpath": "catalogue/Anne Kao/Natural Language Processing and Text Mining (4321)/Natural Language Processing and Text Minin - Anne Kao.pdf",
+   "ctx": "[1] catalogue/Anne Kao/Natural Language Processing and Text Mining (4321)/Natural Language Processing and Text Minin - Anne Kao.pdf — Natural Language Processing and Text Mining Anne Kao and Stephen R. Poteet (Eds) Natural Language Processing and Text Mining Anne Kao, BA, MA, MS, PhD Bellevue, WA98008, USA Stephen R. Poteet, BA, MA, CPhil Bellevue, WA98008, USA British Library Cataloguing in Publication Data A catalogue record for this book is available from the British Library Library of Congress Control Number: 2006927721 ISBN-10: 1-84628-175-X ISBN-13: 978-1-84628-175-4 Printed on acid-free paper ©Springer-Verlag London Limited 2007 Apart from any fair dealing for the purposes of research or private study, or criticism or review, as permitted under the Copyright, Designs and Patents Act 1988, this publication may only be reproduced, stored or transmitted, in a\n[2] Divers/Biblio/Informatique/IA/Practical Natural Language Processing with Python With Case Studies from Industries Using Text Data at Scale by Mathangi Sri (z-lib.org).pdf — Practical Natural Language Processing with Python With Case Studies from Industries Using Text Data at Scale — Mathangi Sri Practical Natural Language Processing with Python With Case Studies from Industries Using Text Data at Scale Mathangi Sri Practical Natural Language Processing with Python Mathangi Sri Bangalore, Karnataka, India ISBN-13 (pbk): 978-1-4842-6245-0 https://doi.org/10.1007/978-1-4842-6246-7 ISBN-13 (electronic): 978-1-4842-6246-7 Copyright © 2021 by Mathangi Sri This work is subject to copyright. All rights are reserved by the Publisher, whether the whole or part of the material is concerned, specifically the rights of translation, reprinting, reuse of illustrations, recitation, broadcasting, reproduction on microfilms or\n[3] Divers/Biblio/Informatique/IA/Practical Natural Language Processing with Python With Case Studies from Industries Using Text Data at Scale by Mathangi Sri (z-lib.org).epub — NLP in Customer Service © Mathangi Sri 2021 M. Sri Practical Natural Language Processing with Python https://doi.org/10.1007/978-1-4842-6246-7_2 2. NLP in Customer Service Mathangi Sri 1 (1) Bangalore, Karnataka, India Customer service is a multi-billion dollar industry. The cost of bad customer experience is estimated to be a trillion dollars globally ( https://blog.hubspot.com/service/customer-service-stats ). Customer service has its early origins in the form of call centers in the 1960s. The need for customer ",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Anne Kao",
+     "ms": 219,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 219.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Structured Systems Analysis and Design » ? Réponds par le nom de l'auteur.",
+   "gold": "duffy",
+   "doc_id": "c9f00f761962a507",
+   "relpath": "catalogue/Kevin P. Duffy/Structured Systems Analysis and Design (1381)/Structured Systems Analysis and Design - Kevin P. Duffy.pdf",
+   "ctx": "[1] catalogue/Kevin P. Duffy/Structured Systems Analysis and Design (1381)/Structured Systems Analysis and Design - Kevin P. Duffy.pdf — Local Touch – Global Reach Structured Systems Analysis and Design Sogeti University February 1, 2011 Dr. Kevin P. Duffy www.us.sogeti.com www.wright.edu/idse Local Touch – Global Reach What is SSAD? A few definitions to start everybody off on the same page ….  System: A collection of interrelated components that function together to achieve some outcome (goal or objective)  Structured Systems Analysis and Design: an organizational process used to develop and maintain computer-based information systems (both business and systems professionals participate in SSAD). www.us.sogeti.com www.wright.edu/idse 2 Local Touch – Global Reach What is SSAD? Hence, a Systems Development Methodology is a standard process followed in an organization to conduct all the ste\n[2] catalogue/SametTonyali/700.0 SametTonyali, Structured Systems Analysis and Design Method (7128)/700.0 SametTonyali, Structured Systems Ana - SametTonyali.pdf — STRUCTURED SYSTEMS ANALYSIS AND DESIGN METHOD • Structured systems analysis and design development (SSADM) is a systems approach to the analysis and design of information systems. • SSADM is a waterfall method. SSADM Techniques • The three most importatnt techniques that are used in SSADM are : 1. Logical Data Modeling : The process of identifying, modeling and documenting the data requirements of the system being designed. The data are separated into entities (things about which a business needs to record information) and relationships (the association b/w the entities). 2. Data Flow Modeling : The process of identifying, modeling and documenting how data moves around an information system. Data Flow Modeling examines processes (act\n[3] catalogue/Simon Bennett, Stephen McRobb, Raymond Farmer/Object-Oriented Systems Analysis and Design - Using UML (6480)/Object-Oriented Systems Analysis and Desig - Simon Bennett, Stephen McRobb, Raymond Far.pdf — s 3 Preface Guided Tour Technology to enhance learning and teaching Custom Publishing Solutions Make the grade! Acknowledgements About the Authors Introduction A1 Agate Ltd Case Study—Introduction A1.1 Introduction to Agate A1.2 Existing Computer Systems A1.3 Business Activities in the Current System A1.4 Summary of Requirements B1 FoodCo Ltd Case Study—Introduction B1.1 Introduction to FoodCo B1.2 FoodCo Today B1.3 The Proposal 1 Information Systems—What Are They? 1",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] Dr. Kevin P. Duffy",
+     "ms": 255,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 255.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Tutorials Point, Simply Easy Learning » ? Réponds par le nom de l'auteur.",
+   "gold": "point",
+   "doc_id": "081cee9ffb643f95",
+   "relpath": "catalogue/Tutorials Point/Tutorials Point, Simply Easy Learning (129)/Tutorials Point, Simply Easy Learning - Tutorials Point.pdf",
+   "ctx": "[1] catalogue/Tutorials Point/Tutorials Point, Simply Easy Learning (129)/Tutorials Point, Simply Easy Learning - Tutorials Point.pdf — Tutorials Point, Simply Easy Learning UML Tutorial Tutorialspoint.com UML is a standard language for specifying, visualizing, constructing, and documenting the artifacts of software systems. UML was created by Object Management Group and UML 1.0 specification draft was proposed to the OMG in January 1997. This tutorial gives an initial push to start you with UML. For more detail kindly check tutorialspoint.com/uml UML is a standard language for specifying, visualizing, constructing, and documenting the artifacts of software systems. UML was created by Object Management Group (OMG) and UML 1.0 specification draft was proposed to the OMG in January 1997. OMG is continuously putting effort to make a truly industry standard.    UML stands\n[2] collection/600 Technologies/658 Gestion/658.4 Management Agile/658.4 Davis 2012, Backbone Tutorials.pdf — Backbone Tutorials Beginner, Intermediate and Advanced Thomas Davis This book is for sale at http://leanpub.com/backbonetutorials This version was published on 2012-10-23 This is a Leanpub book. Leanpub helps authors to self-publish in-progress ebooks. We call this idea Lean Publishing. To learn more about Lean Publishing, go to http://leanpub.com/manifesto. To learn more about Leanpub, go to http://leanpub.com. ©2012 Leanpub Tweet This Book! Please help Thomas Davis by spreading the word about this book on Twitter! The suggested hashtag for this book is #backbonetutorials. Find out what other people are saying about the book by clicking on this link to search for this hashtag on Twitter: https://twitter.com/search/#backbonetutorials Contents W\n[3] catalogue/Inconnu(e)/621.381 Inconnu(e) 2025, Electronic enclosures for 3d printing Tutorials, tricks and (6834)/621.381 Inconnu(e) 2025, Electronic enclos - Inconnu(e).pdf — view. After we have the contour and the holes for Leds, buttons, etc we will just add 2mm depth and our part will be ready to print. Go to Create Section, Sketch. Now we have to select in which plane to place that Sketch. It is not important at this point and we will just select Front from the upper right box and then left click to place the sketch there. Now we are ready to create the enclosure front contour. It is important to understand how to navigate the screen. You will need to zoom in, zoom out and move through the screen and those actions are performed with ",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    false
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "",
+     "ms": 3,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 3.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Microsoft Word - Livre-blanc-qualite-logicielle » ? Réponds par le nom de l'auteur.",
+   "gold": "legardeur",
+   "doc_id": "6ff6c688d91006f1",
+   "relpath": "catalogue/Matthieu Legardeur/Microsoft Word - Livre-blanc-qualite-logicielle-2.docx (968)/Microsoft Word - Livre-blanc-qualite-logic - Matthieu Legardeur.pdf",
+   "ctx": "[1] catalogue/Matthieu Legardeur/Microsoft Word - Livre-blanc-qualite-logicielle-2.docx (968)/Microsoft Word - Livre-blanc-qualite-logic - Matthieu Legardeur.pdf — ualité. Ces Craftsmen, ou artisans en français, sont des praticiens aguerris. Humbles, ils sont mus par le désir permanent de s’améliorer et souhaitent transmettre avec générosité, leur amour de la qualité logicielle aux moins expérimentés. Ce livre Blanc a été écrit par deux Craftsmen » Luc Legardeur Président Xebia IT Architects SAS Qualité logicielle, pragmatisme et productivité - Xebia IT Architects SAS - 2 / 46 Table des matières Préface ........................................................................................................................................ 2 1 La qualité logicielle est une notion évanescente .............................................................. 5 2 Qualité, vous avez dit qualité ? ........................................................................................... 6 2.1 2.2 Fiabilité : le coût visible de la non-qualité ...............\n[2] f201848984_81_-_L'IA_pour_accroître_votre_qualité_logicielle_(1).pptx.pdf — remercie tous ses partenaires 2024 Or Argent Bronze Services Présentation de Danny Paradis Il y a 2 ans… En novembre 2022 En tant que spécialiste en présentation et IA, je veux préparer une présentation de 30 minutes, pour un auditoire d’environ 100 personnes, sur l’utilisation de l’IA dans toutes les phases du développement logiciel. Donne-moi les grandes lignes que je devrais présenter. Introduction ● Pourquoi l’IA dans le développement logiciel? Présente rapidement comment l’IA transforme le développement logiciel, les gains potentiels en matière de qualité, d’efficacité et de rapidité. ● Exemple concret : Démarre avec un exemple percutant où l’IA améliore un aspect particulier du cycle de vie logiciel. Idéation et conception ● Génératio\n[3] catalogue_OLD_20260419/The History of NET Web Development 3rd ED.docx/Microsoft Word - The_History_of_NET_Web_Development 3rd ED.docx (3137)/Microsoft Word - The_History_of_NET_Web_De - The History of NET Web Development 3rd ED.pdf — the popularity of the Web grew, so did the need for more powerful and reliable server-side scripting languages. With Perl, web developers could write scripts that generated HTML files on the fly. This made it possible to create dynamic websites, and Microsoft wasn't far behind. 23 THE HISTORY OF .NET WEB DEVELOPMENT Active Server Pages In 1996, the first version",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] Luc Legardeur",
+     "ms": 269,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 269.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Core Java, Volume II- » ? Réponds par le nom de l'auteur.",
+   "gold": "horstmann",
+   "doc_id": "2c25cf1f72c34c1d",
+   "relpath": "catalogue/Cay S. Horstmann/Core Java, Volume II--Advanced Features_ 2 (Core Series) (778)/Core Java, Volume II--Advanced Features_ 2 - Cay S. Horstmann.pdf",
+   "ctx": "[1] catalogue/Cay S. Horstmann/Core Java, Volume II--Advanced Features_ 2 (Core Series) (778)/Core Java, Volume II--Advanced Features_ 2 - Cay S. Horstmann.pdf — mat may compromise the presentation of the code listing, you will see a “Click here to view code image” link. Click the link to view the print-fidelity code image. To return to the previous page viewed, click the Back button on your device or app. Core Java® Volume II—Advanced Features Tenth Edition Cay S. Horstmann Boston • Columbus • Indianapolis • New York • San Francisco • Amsterdam • Cape Town Dubai • London • Madrid • Milan • Munich • Paris • Montreal • Toronto • Delhi • Mexico City São Paulo • Sydney • Hong Kong • Seoul • Singapore • Taipei • Tokyo The author and publisher have taken care in the preparation of this book, but make no expressed or implied warranty of any kind and assume no responsibility for errors or omissions. No liability is assumed for incidental or consequential damages in connection with or arising out of the use of the information or programs contained herein\n[2] catalogue/Arnaud Weil/Learn Kubernetes & Docker - .NET Core, Java, Node.JS, PHP or Python (6120)/Learn Kubernetes & Docker - .NET Core, Jav - Arnaud Weil.pdf — Learn Kubernetes & Docker .NET Core, Java, Node.JS, PHP or Python Be ready to create and run your containerized and orchestrated application next week. Arnaud Weil This book is for sale at http://leanpub.com/k8s This version was published on 2021-11-26 This is a Leanpub book. Leanpub empowers authors and publishers with the Lean Publishing process. Lean Publishing is the act of publishing an in-progress ebook using lightweight tools and many iterations to get reader feedback, pivot until you have the right book and build traction once you do. © 2018 - 2020 Arnaud Weil To my parents, for teaching me freedom and making sure I can enjoy it. To my wonderful family. Your love and support fueled this book. To my readers who suggested improvements to this book, especially Do\n[3] catalogue/Jeff Langr/Pragmatic Unit Testingin Java 8 with JUnit (5417)/Pragmatic Unit Testingin Java 8 with JUnit - Jeff Langr.pdf — ve appropriate protection when doing so. You know…tests. An Opportunity for Refactoring Let’s revisit the iloveyouboss code. You wrote a couple of tests with us for it back in Chapter 2, Getting Real with JUnit, on page ?. As a reminder, here’s the core matches() method from the Profile class: iloveyouboss/16/src/iloveyouboss/Profile.java public boolean m",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "[Cay S. Horstmann]",
+     "ms": 267,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 267.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Agile Tour Lille » ? Réponds par le nom de l'auteur.",
+   "gold": "domenjoud",
+   "doc_id": "c4bed17a21b91c7e",
+   "relpath": "catalogue/Michel Domenjoud/Agile Tour Lille - Ratez vos revues de code (696)/Agile Tour Lille - Ratez vos revues de cod - Michel Domenjoud.pdf",
+   "ctx": "[1] f682192984_Agile_Tour_Lille_Ratez_vos_revues_de_code.pdf — RATEZ RÉUSSISSEZ VOS REVUES DE CODE EN 5 LEÇONS Michel DOMENJOUD Agile Tour Lille – 15 octobre 2015 www.octo.com - www.usievents.com @mdomenjoud #AgileTourLille #CodeReview 1 MICHEL DOMENJOUD DØveloppeur, in love with code since 2003. Tech Lead – Coach Craft chez Octo Technology @mdomenjoud #BetterPlacesWithBetterCode www.octo.com - www.usievents.com @mdomenjoud #AgileTourLille #CodeReview 2 S’il n’y avait qu’une seule chose à garder… …la revue de code ! www.octo.com - www.usievents.com @mdomenjoud #AgileTourLille #CodeReview 3 Un objectif : DØtecter les dØfauts le plus tt possible Jusqu’à 65% des défauts détectés ROI de 4 pour 1 1h de revue → 4h de debug ØconomisØes Des bØnØfices consØquents : Partager des standards Renforcer la propriØtØ collective du code Faciliter l’apprentissage Am\n[2] catalogue/Michel Domenjoud/Agile Tour Lille - Ratez vos revues de code (696)/Agile Tour Lille - Ratez vos revues de cod - Michel Domenjoud.pdf — RATEZ RÉUSSISSEZ VOS REVUES DE CODE EN 5 LEÇONS Michel DOMENJOUD Agile Tour Lille – 15 octobre 2015 www.octo.com - www.usievents.com @mdomenjoud #AgileTourLille #CodeReview 1 MICHEL DOMENJOUD Développeur, in love with code since 2003. Tech Lead – Coach Craft chez Octo Technology @mdomenjoud #BetterPlacesWithBetterCode www.octo.com - www.usievents.com @mdomenjoud #AgileTourLille #CodeReview 2 S’il n’y avait qu’une seule chose à garder… …la revue de code ! www.octo.com - www.usievents.com @mdomenjoud #AgileTourLille #CodeReview 3 Un objectif : Détecter les défauts le plus tôt possible Jusqu’à 65% des défauts détectés ROI de 4 pour 1 1h de revue → 4h de debug économisées Des bénéfices conséquents : Partager des standards Renforcer la propriété collective du code Faciliter l’apprentissage Amél\n[3] f206547176_16_-_Maïeutyk_Elke_Steinwender_Agile_Tour_Cocréer_sa_transfo_numérique_28_nov_2024_v2FAT.pptx.pdf — le négatif ♦ Possibilité de ne pas atteindre les objectifs ou les attentes ♦ Confidentialité 22 Meilleures pratiques d’affaires (MPA) * 23 24 La réalité du processus de cocréation Une boule de laine! * Préparé par Maïeutyk 2024 25 26 Tour de table 27 Important à retenir Processus itératif avec approche d’amélioration continue 28 Faites notre diagnostic gratuit et testez votre niveau d’alignement aujourd’hui Préparé par Maïeutyk 2024 Merci d’avoir participé à cette session Partage ton ressenti pour aider à l’améliorer",
+   "retrieval": true,
+   "rang": 2,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "[1] Michel DOMENJOUD",
+     "ms": 279,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 279.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Serge Tahe - Introduction a la programmation de tablettes Android avec Android Studio » ? Réponds par le nom de l'auteur.",
+   "gold": "tahe",
+   "doc_id": "0ce9bf986360140e",
+   "relpath": "catalogue/Serge Tahe/Serge Tahe - Introduction a la programmation de tablettes Android avec Android Studio (932)/Serge Tahe - Introduction a la programmati - Serge Tahe.pdf",
+   "ctx": "[1] catalogue/Serge Tahe/Serge Tahe - Introduction a la programmation de tablettes Android avec Android Studio (932)/Serge Tahe - Introduction a la programmati - Serge Tahe.pdf — Introduction à la programmation de tablettes Android avec Android Studio Serge Tahé, IstiA - université d'Angers août 2016 http://tahe.developpez.com 1/512 Table des matières 1 APPRENTISSAGE DE LA PROGRAMMATION ANDROID.............................................................................................9 1.1 INTRODUCTION..........................................................................................................................................................................9 1.1.1 CONTENU.................................................................................................................................................................................9 1.1.2 PRÉ-REQUIS..............................................................................................................\n[2] f202995712_Serge_Tah_Introduction_la_programmation_de_tablettes_Android_avec_Android_Studio.pdf — Introduction à la programmation de tablettes Android avec Android Studio Serge Tahé, IstiA - université d'Angers août 2016 http://tahe.developpez.com 1/512 Table des matières 1 APPRENTISSAGE DE LA PROGRAMMATION ANDROID.............................................................................................9 1.1 INTRODUCTION..........................................................................................................................................................................9 1.1.1 CONTENU.................................................................................................................................................................................9 1.1.2 PRÉ-REQUIS..............................................................................................................\n[3] catalogue/Eyrolles/Hackez Google Android Introduction a  la programmation systeme (520)/Hackez Google Android Introduction a  la p - Eyrolles.pdf — Frédéric Brault • Préface d’Albert Cohen Hackez Google Android Introduction à la programmation système Appropriez-vous le système Android conçu par Google pour équiper les téléphones mobiles et les netbooks et affranchissez-vous des limites habituelles : accédez à toutes les couches basses du système pour exécuter un shell, développer des scripts, installer des modules Linux… L’image système étudiée dans ce livre est tirée ",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Serge Tahe",
+     "ms": 214,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 214.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Kotlin Development for Android_ (Create Your Own App) » ? Réponds par le nom de l'auteur.",
+   "gold": "fordham",
+   "doc_id": "cdeabc22d0dde9ed",
+   "relpath": "catalogue/Michael Fordham/Kotlin Development for Android_ (Create Your Own App) (948)/Kotlin Development for Android_ (Create Yo - Michael Fordham.pdf",
+   "ctx": "[1] catalogue/Michael Fordham/Kotlin Development for Android_ (Create Your Own App) (948)/Kotlin Development for Android_ (Create Yo - Michael Fordham.pdf — Kotlin Development for Android (Create Your Own App) by Michael J. Fordham 2017 Copyright: All code displayed in this book is of my own creation. You may re-use the code for the purposes of education and personal learning, and if you wish to republish this code, you must give reference back to myself and this book. Any republication of this book without prior consent from myself will result in a take-down notice being issued. Any information found via research which isn’t my own has been referenced in the Harvard referencing format, and must be referenced by yourselves in this way if you copy this information down for other uses. Kotlin is a language developed and trademarked by JetBrains. I do not suggest this book is affiliated or endor\n[2] Divers/Biblio/My Kindle Content/Advanced Android App Architecture (First Edition) Real-world app architecture in Kotlin 1.3 by Yun Cheng, Aldo Olivares Dominguez (z-lib.org).pdf — e theory behind them. raywenderlich.com 18 Advanced Android App Architectures Chapter 1: Introduction Who is this book written for? This book is for you if: • You’re a developer who already has a basic understanding of creating Android apps in Kotlin. • You want to take your apps to the next level with robust architecture. • You’re familiar with unit testing with JUnit and want to write unit tests for your app. How to use this book It’s not necessary to read the chapters in this book in order. Feel free to jump to the architecture pattern that interests you the most. If there are concepts that are covered in another chapter, you’ll be directed to those chapters for more information. For instance, the sample project uses the following Android Architecture Components at various points in the book: Room, LiveData, ViewModel and data binding, so you may want to read the Android Architecture \n[3] Divers/Biblio/My Kindle Content/Extension_Functions_of_Kotlin_in_Android_Development.pdf — 10 Extension Functions of Kotlin in Android Development @magiepooh About me Takuma Fujita @magiepooh @magie_pooh Company CyberAgent, Inc. 10 Extension Functions of Kotlin in Android Development @magiepooh What’s Kotlin? Kotlin • By JetBrains • Lambdas • Nullable(NonNull) • Higher-Order Functions (Stream) • Extension Functions Kotlin • By JetBrains • Lambdas -> Retrolambda • Nullable(NonNull) • Higher-Order Func",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] Michael J. Fordham",
+     "ms": 251,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 251.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Cohesion, Coherence and Temporal Reference from an Experimental Corpus Pragmatics Perspective » ? Réponds par le nom de l'auteur.",
+   "gold": "grisot",
+   "doc_id": "56a844195780b38f",
+   "relpath": "catalogue/Cristina Grisot/Cohesion, Coherence and Temporal Reference from an Experimental Corpus Pragmatics Perspective (1419)/Cohesion, Coherence and Temporal Reference - Cristina Grisot.pdf",
+   "ctx": "[1] catalogue/Cristina Grisot/Cohesion, Coherence and Temporal Reference from an Experimental Corpus Pragmatics Perspective (1419)/Cohesion, Coherence and Temporal Reference - Cristina Grisot.pdf — Yearbook of Corpus Linguistics and Pragmatics Cristina Grisot Cohesion, Coherence and Temporal Reference from an Experimental Corpus Pragmatics Perspective www.dbooks.org Yearbook of Corpus Linguistics and Pragmatics Editor-in-Chief Jesús Romero-Trillo, Universidad Autónoma de Madrid, Spain Reviews Editor Dawn Knight, Cardiff University, Cardiff, UK Advisory Editorial Board Karin Aijmer, University of Gothenburg, Sweden Belén Díez-Bedmar, Universidad de Jaén, Spain Ronald Geluykens, University of Oldenburg, Germany Anna Gladkova, University of Sussex and University of Brighton, UK Stefan Gries: University of California, Santa Barbara, USA Leo Francis Hoye, University of Hong Kong, China Jingyang Jiang, Zhejiang University, China Anne O’Keefe, Mary Immaculate College, Limerick, Ireland Silvia Riesco\n[2] catalogue_OLD_20260419/Recherche Universelle _ Baby Sign/Corpus Dhatu Complet - Recherche Universelle _ Baby Sign Exhaustif (1781)/Corpus Dhatu Complet - Recherche Universel - Recherche Universelle _ Baby Sign.pdf — nfants STOP Non No Volterra (1994) - 92% enfants COMM Salut Hi/Bye Capirci (1996) - 85% enfants WANT + COMM Donner Give Iverson (2005) - 79% enfants STADE 3 : 9-12 MOIS - Combinaisons Gestuelles Émergence neurologique : Maturation aires temporales + début combinatoire syntaxique Dhātu primitifs ajoutés : POINT, ITER, DONE Âge Geste 9m 9.5m 10m 10.5m 11m 11.5m 🎯 Index pointé 🔄 Rotation poignets ✅ Paumes retournées 🍼 Doigts à bouche 💤 Tête sur main 📞 Main à oreille Dhātu Français Anglais Validation POINT Ça/Là That/There Acredolo (2002) - 91% enfants ITER Répéter Again Garcia (1987) - 73% enfants DONE Fini All done Volterra (1994) - 84% enfants EAT/DRINK Manger/Boire Eat/Drink Capirci (1996) - 89% enfants SLEEP Dormir Sleep Iverson (2005) - 67% enfants PHONE/COMM Téléphone Phone Rowe (2009) - 72% enfants STADE 4 : 12-15 MOIS - Syntaxe Gestuelle Émergente Émergence neurologique : Connection\n[3] collection/000 Informatique/005 Logiciels/005.74 Bases Donnees/005.74 Celko 2008, Joe Celko's thinking in sets auxiliary, temporal, and virtual tables in SQL.pdf — The ORDER BY Clause 12.6.3 The RANGE Clause 12.6.4 Programming Tricks 13 Turning Specifications into Code 13.1 13.2 Signs of Bad SQL 13.1.1 Is the Code Formatted Like Another Language? 13.1.2 Assuming Se",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Cristina Grisot",
+     "ms": 319,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 319.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Document TitleUse Initial Caps[Style_ CS Primary Title] » ? Réponds par le nom de l'auteur.",
+   "gold": "ninness",
+   "doc_id": "f2307fd011300f0e",
+   "relpath": "catalogue/Michael A Ninness/Document TitleUse Initial Caps[Style_ CS Primary Title] (7099)/Document TitleUse Initial Caps[Style_ CS P - Michael A Ninness.pdf",
+   "ctx": "[1] catalogue/Michael A Ninness/Document TitleUse Initial Caps[Style_ CS Primary Title] (7099)/Document TitleUse Initial Caps[Style_ CS P - Michael A Ninness.pdf — of The Open Group in the United States and other countries. All other trademarks are the property of their respective owners. Open Standards in the Field of Boundaryless Information Flow, Business Process, and Web Services ISBN No.: 1-931624-17-8 Document No.: W202 Published by The Open Group, July 2002 Any comments relating to the material contained in this document may be submitted to: The Open Group 44 Montgomery St. #960 San Francisco, CA 94104 or by Electronic Mail to: ogpubs@opengroup.org www.opengroup.org A Whi t e Paper Publ i s hed by The Open Gr oup 2 Open Standards in the Field of Boundaryless Information Flow Table of Contents Executive Summary 4 About this Document 5 The Role of Open Standards 6 Open Standards Activities 7 The right set of standards............................................................................... 7 Business Processes 8 eBusiness standards......\n[2] collection/000 Informatique/005 Logiciels/005.13 Langages/005.13 IEEE 2013, Paper Title (use style paper title).pdf — nt, (IJCSIS) International Journal of Computer Science and Information Security, Vol. XXX, No. XXX, 2010 different types of advice include ʺaroundʺ, ʺbeforeʺ and “after” advice.   of using aspects, such as aspect-aware CASE tools, hyperlinked documents and pattern catalogues that collects well-known and feasible aspects. These would increase the reusability of aspect-based design [15],[8]. Weaving linking aspects with other application type or objects to create an advised object,this can be done at compile time (using the AspectJ compiler, for exam ple), load time, or at runtime. Target object is an object being advised by one or more aspects also referred to as the advised object [13]. B . ASPECT-ORIENTED MODELING AND DESIGN AOM aims at supporting separation of crosscutting concerns at the modeling level, with the purpose of enhancing productivity, quality and reusability through the \n[3] collection/600 Technologies/658 Gestion/658.4 Management Agile/658.4 Pyhäjärvi 2018, Strong-Style Pair Programming.pdf — Strong-Style Pair Programming Maaret Pyhäjärvi This book is for sale at http://leanpub.com/StrongStylePairProgramming This version was published on 2018-12-27 This is a Leanpub book. Leanpub empowers authors and publishers with the Lean Publishing process. Lean Publishing is the act of ",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    false
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1]",
+     "ms": 232,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 232.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Building Cloud Apps with Microsoft Azure_ Best practices for DevOps, data storage, high availabi » ? Réponds par le nom de l'auteur.",
+   "gold": "guthrie",
+   "doc_id": "888a756002b570b2",
+   "relpath": "catalogue/Scott Guthrie/Building Cloud Apps with Microsoft Azure_ Best practices for DevOps, data storage, high availabi (27)/Building Cloud Apps with Microsoft Azure_ - Scott Guthrie.pdf",
+   "ctx": "[1] catalogue/Scott Guthrie/Building Cloud Apps with Microsoft Azure_ Best practices for DevOps, data storage, high availabi (27)/Building Cloud Apps with Microsoft Azure_ - Scott Guthrie.pdf — rs ...................................................................................................................................................................... 195 8 Introduction This ebook walks you through a patterns-based approach to building real-world cloud solutions. The patterns apply to the development process as well as to architecture and coding practices. The content is based on a presentation developed by Scott Guthrie and delivered by him at the Norwegian Developers Conference (NDC) in June of 2013 (part 1, part 2), and at Microsoft Tech Ed Australia in September 2013 (part 1, part 2). Many others updated and augmented the content while transitioning it from video to written form. Who should read this book Developers who are curious about developing for the cloud, are considering a move to the cloud, or are new to cloud development will find here a concise overview\n[2] collection/000 Informatique/004 CS Linux/004.62 Cloud/004.62 2014 Building Cloud Apps with Microsoft Azure Best Practices for DevOps, Data Storage.pdf — rs ...................................................................................................................................................................... 195 8 Introduction This ebook walks you through a patterns-based approach to building real-world cloud solutions. The patterns apply to the development process as well as to architecture and coding practices. The content is based on a presentation developed by Scott Guthrie and delivered by him at the Norwegian Developers Conference (NDC) in June of 2013 (part 1, part 2), and at Microsoft Tech Ed Australia in September 2013 (part 1, part 2). Many others updated and augmented the content while transitioning it from video to written form. Who should read this book Developers who are curious about developing for the cloud, are considering a move to the cloud, or are new to cloud development will find here a concise overview\n[3] collection/000 Informatique/004 CS Linux/004.62 Cloud/004.62 2014 Building Cloud Apps with Microsoft Azure Best Practices for DevOps, Data Storage__2.pdf — rs ...................................................................................................................................................................... 195 8 Introductio",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Scott Guthrie",
+     "ms": 218,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 218.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Beginning Software Engineering » ? Réponds par le nom de l'auteur.",
+   "gold": "stephens",
+   "doc_id": "f4e54940c64be5d0",
+   "relpath": "catalogue/Rod Stephens/Beginning Software Engineering (738)/Beginning Software Engineering - Rod Stephens.pdf",
+   "ctx": "[1] catalogue/Rod Stephens/Beginning Software Engineering (738)/Beginning Software Engineering - Rod Stephens.pdf — BEGINNING SOFTWARE ENGINEERING INTRODUCTION . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xxi ▸ PART I SOFTWARE ENGINEERING STEP‐BY‐STEP CHAPTER 1 Software Engineering from 20,000 Feet. . . . . . . . . . . . . . . . . . . . . . . 3 CHAPTER 2 Before the Beginning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15 CHAPTER 3 Project Management . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29 CHAPTER 4 Requirement Gathering . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 53 CHAPTER 5 High‐Level Design . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 87 CHAPTER 6 Low‐Leve\n[2] Divers/Biblio/Beginning Software Engineering.pdf — www.it-ebooks.info www.it-ebooks.info BEGINNING SOFTWARE ENGINEERING INTRODUCTION . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xxi ▸ PART I SOFTWARE ENGINEERING STEP‐BY‐STEP CHAPTER 1 Software Engineering from 20,000 Feet. . . . . . . . . . . . . . . . . . . . . . . 3 CHAPTER 2 Before the Beginning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15 CHAPTER 3 Project Management . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29 CHAPTER 4 Requirement Gathering . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 53 CHAPTER 5 High‐Level Design . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 87 CHAPTER 6 Low‐Leve\n[3] Divers/Biblio/Informatique/SW Engineering/Programmation_par_composants.pdf — p COM Component Object Model OMT Object Modeling Technique CORBA Common Objet Request Broker Architecture OQL Object Query language COTS Commercial On The Shelf ORB Object Request Broker DCE Distributed Computing Environment OSD Open Software Description DCOM Distributed Component Object Model POA Portable Object Adapter DII Dynamic Invocation Interface RMI Remote Method Invocation DNA Distributed Network Architecture RPC Remote Procedure Call DTD Document Type Definition SGBD système de gestion de base de données EAI Enterprise Application Integration SIRAC EJB Enterprise Java Beans systèmes informatiques répartis pour applications coopératives GUI Graphic User Interface SSL Secure Sockets Layer HTML HyperText Markup Language",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Rod Stephens",
+     "ms": 213,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 213.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Stability and Control of Linear Systems » ? Réponds par le nom de l'auteur.",
+   "gold": "bacciotti",
+   "doc_id": "5068e2d59a70b4ff",
+   "relpath": "catalogue/Andrea Bacciotti/Stability and Control of Linear Systems (1233)/Stability and Control of Linear Systems - Andrea Bacciotti.pdf",
+   "ctx": "[1] catalogue/Andrea Bacciotti/Stability and Control of Linear Systems (1233)/Stability and Control of Linear Systems - Andrea Bacciotti.pdf — Studies in Systems, Decision and Control 185 Andrea Bacciotti Stability and Control of Linear Systems www.dbooks.org Studies in Systems, Decision and Control Volume 185 Series editor Janusz Kacprzyk, Polish Academy of Sciences, Warsaw, Poland e-mail: kacprzyk@ibspan.waw.pl The series “Studies in Systems, Decision and Control” (SSDC) covers both new developments and advances, as well as the state of the art, in the various areas of broadly perceived systems, decision making and control–quickly, up to date and with a high quality. The intent is to cover the theory, applications, and perspectives on the state of the art and future developments relevant to systems, decision making, control, complex processes and related areas, as embedded in the ﬁelds of engineering, computer science, physics, econom\n[2] collection/000 Informatique/001 Connaissance/001.0 Import General/001.0 Bookboon.com 2013, Stability Analysis via Matrix Functions Method.pdf — Stability Analysis via Matrix Functions Method Part I A. A. Martynyuk Download free books at A.A. Martynyuk Stability Analysis via Matrix Functions Method Part I Download free eBooks at bookboon.com 2 Stability Analysis via Matrix Functions Method: Part I 1st edition © 2013 A.A. Martynyuk & bookboon.com ISBN 978-87-403-0446-6 Download free eBooks at bookboon.com 3 Contents Stability Analysis via Matrix Functions Method Contents Preface 7 Notation 9 1 Preliminaries 11 1.1 Introduction 11 1.2 On Definition of Stability 12 1.3 Brief Outline of Trends in Liapunov’s Stability Theory 30 1.4 Notes 59 2 Matrix Liapunov Function Method in General 61 2.1 Introduction 61 2.2 Definition of Matrix-Valued Liapunov\n[3] collection/000 Informatique/004 CS Linux/004.0 CS General/004.0 Linear and Nonlinear Programming, 4th Edition.pdf — tanford University Stanford, CA, USA ISSN 0884-8289 ISSN 2214-7934 (electronic) International Series in Operations Research & Management Science ISBN 978-3-319-18841-6 ISBN 978-3-319-18842-3 (eBook) DOI 10.1007/978-3-319-18842-3 Library of Congress Control Number: 2015942692 Springer Cham Heidelberg New York Dordrecht London © Springer International Publishing Switzerland 1973, 1984 (2003 reprint), 2008, 2016 This work is subject to copyright. All rights are reserved by the Publisher, whether the whole or part of the material is concerned, specifically the rights o",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Andrea Bacciotti",
+     "ms": 234,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 234.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « ASP.NET WebHooks Succinctly » ? Réponds par le nom de l'auteur.",
+   "gold": "arora",
+   "doc_id": "6ca50b17a2df811c",
+   "relpath": "catalogue/Gaurav Arora/ASP.NET WebHooks Succinctly (733)/ASP.NET WebHooks Succinctly - Gaurav Arora.pdf",
+   "ctx": "[1] catalogue/Gaurav Arora/ASP.NET WebHooks Succinctly (733)/ASP.NET WebHooks Succinctly - Gaurav Arora.pdf — www.dbooks.org ASP.NET WebHooks Succinctly By Gaurav Arora Foreword by Daniel Jebaraj Copyright © 2017 by Syncfusion, Inc. 2501 Aerial Center Parkway Suite 200 Morrisville, NC 27560 USA All rights reserved. Important licensing information. Please read. This book is available for free download from www.syncfusion.com on completion of a registration form. If you obtained this book from any other source, please register and download a free copy from www.syncfusion.com. This book is licensed for reading only if obtained from www.syncfusion.com. This book is licensed strictly for personal or educational use. Redistribution in any form is prohibited. The authors and copyright holders provide absolutely no warranty for any information provided. The authors a\n[2] catalogue/Michele Aponte/Using .NET Core, Docker, and Kubernetes Succinctly (1342)/Using .NET Core, Docker, and Kubernetes Su - Michele Aponte.pdf — ......................................................................................................... 8 Acknowledgments ................................................................................................................. 8 Chapter 1 ASP.NET and Docker Together ............................................................................10 How it all began ....................................................................................................................10 Execute .NET Core application with Docker .........................................................................11 Chapter 2 Create your Application with Docker ..................................................................18 Develop your ASP.NET Core application using Docker ........................................................18 Add containers to your project .................................\n[3] collection/000 Informatique/005 Logiciels/005.11 Algorithmes/005.11 Strauss 2017, Cryptography in .NET Succinctly.pdf — to digest In reality, this translates into a lot of book orders, blog searches, and Twitter scans. While more information is becoming available on the Internet and more and more books are being published, even on topics that are relatively new, one aspect that continues to inhibit us is the inability to find concise technology overview books. We are usually faced with two options: read several 500+ page books or scour the web for relevant blog po",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] Gaurav Arora",
+     "ms": 254,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 254.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Android Tablets For Dummies » ? Réponds par le nom de l'auteur.",
+   "gold": "gookin",
+   "doc_id": "9a064acb673faf3b",
+   "relpath": "catalogue/Dan Gookin/Android Tablets For Dummies (724)/Android Tablets For Dummies - Dan Gookin.pdf",
+   "ctx": "[1] catalogue/Dan Gookin/Android Tablets For Dummies (724)/Android Tablets For Dummies - Dan Gookin.pdf — Android Tablets ™ Android Tablets ™ By Dan Gookin Android Tablets™ For Dummies® Published by John Wiley & Sons, Inc. 111 River Street Hoboken, NJ 07030-5774 www.wiley.com Copyright © 2013 by John Wiley & Sons, Inc., Hoboken, New Jersey Published simultaneously in Canada No part of this publication may be reproduced, stored in a retrieval system or transmitted in any form or by any means, electronic, mechanical, photocopying, recording, scanning or otherwise, except as permitted under Sections 107 or 108 of the 1976 United States Copyright Act, without either the prior written permission of the Publisher, or authorization through payment of the appropriate per-copy fee to the Copyright Clearance Center, 222 Rosewood Drive, Danvers, MA\n[2] Divers/Biblio/Android Tablets For Dummies April 2013 [ Opsylum ].pdf — Download from Wow! eBook <www.wowebook.com> Android Tablets ™ Android Tablets ™ By Dan Gookin Android Tablets™ For Dummies® Published by John Wiley & Sons, Inc. 111 River Street Hoboken, NJ 07030-5774 www.wiley.com Copyright © 2013 by John Wiley & Sons, Inc., Hoboken, New Jersey Published simultaneously in Canada No part of this publication may be reproduced, stored in a retrieval system or transmitted in any form or by any means, electronic, mechanical, photocopying, recording, scanning or otherwise, except as permitted under Sections 107 or 108 of the 1976 United States Copyright Act, without either the prior written permission of the Publisher, or authorization through payment of the appropriate per-copy fee to the Copyright Clearance Center, 222 Rosewood Drive, Danvers, MA\n[3] collection/600 Technologies/621 Genie Electrique/621.381 Electronique/621.381 Inconnu(e) 2005, Electronics For Dummies.pdf — Electronics FOR DUMmIES ‰ by Gordon McComb and Earl Boysen Electronics For Dummies® Published by Wiley Publishing, Inc. 111 River Street Hoboken, NJ 07030-5774 Copyright © 2005 by Wiley Publishing, Inc., Indianapolis, Indiana Published by Wiley Publishing, Inc., Indianapolis, Indiana Published simultaneously in Canada No part of this publication may be reproduced, stored in a retrieval system or transmitted in any form or by any means, electronic, mechanical, photocopying, recording, scanning or otherwise, except as permitted under Sections 107 or 108 of the 1976 United States Copyright Act, without either the prior written permission of the Publishe",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] et [2] indiquent que l'auteur de « Android Tablets For Dummies » est Dan Gookin.",
+     "ms": 397,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 397.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Agile Processes in Software Engineering and Extreme Programming » ? Réponds par le nom de l'auteur.",
+   "gold": "hoda",
+   "doc_id": "4009f3f7267b9c2f",
+   "relpath": "catalogue/Rashina Hoda/Agile Processes in Software Engineering and Extreme Programming - Workshops (1431)/Agile Processes in Software Engineering an - Rashina Hoda.pdf",
+   "ctx": "[1] catalogue/Jutta Eckstein, Hubert Baumeister/Extreme Programming and Agile Processes in Software Engineering _ 5th International Conference, (6235)/Extreme Programming and Agile Processes in - Jutta Eckstein, Hubert Baumeister.pdf — ersity, Houston, TX, USA Gerhard Weikum Max-Planck Institute of Computer Science, Saarbruecken, Germany 3092 Springer Berlin Heidelberg New York Hong Kong London Milan Paris Tokyo Jutta Eckstein Hubert Baumeister (Eds.) Extreme Programming and Agile Processes in Software Engineering 5th International Conference, XP 2004 Garmisch-Partenkirchen, Germany, June 6-10,2004 Proceedings Springer eBook ISBN: Print ISBN: 3-540-24853-6 3-540-22137-9 ©2005 Springer Science + Business Media, Inc. Print ©2004 Springer-Verlag Berlin Heidelberg All rights reserved No part of this eBook may be reproduced or transmitted in any form or by any means, electronic, mechanical, recording, or otherwise, without written consent from the Publisher Created in the United States of America Visit Springer's eBookstore at: and the Springer Global Website Online at: http://ebooks.springerlink.com http://www.springeronli\n[2] catalogue/Helen Sharp, Tracy Hall/Agile Processes, in Software Engineering, and Extreme Programming (6244)/Agile Processes, in Software Engineering, - Helen Sharp, Tracy Hall.pdf — LNBIP 251 Helen Sharp Tracy Hall (Eds.) Agile Processes in Software Engineering and Extreme Programming 17th International Conference, XP 2016 Edinburgh, UK, May 24–27, 2016 Proceedings www.dbooks.org Lecture Notes in Business Information Processing Series Editors Wil van der Aalst Eindhoven Technical University, Eindhoven, The Netherlands John Mylopoulos University of Trento, Povo, Italy Michael Rosemann Queensland University of Technology, Brisbane, QLD, Australia Michael J. Shaw University of Illinois, Urbana-Champaign, IL, USA Clemens Szyperski Microsoft Research, Redmond, WA, USA 251 More information about this series at http://www.springer.com/series/7911 www.dbooks.org Helen Sharp Tracy Hall (Eds.) • Agile Processes in Software Engineering and Extreme Programming\n[3] catalogue/Juan Garbajosa, Xiaofeng Wang, Ademar Aguiar/Agile Processes in Software Engineering and Extreme Programming (1483)/Agile Processes in Software Engineering an - Juan Garbajosa, Xiaofeng Wang, Ademar Agui.pdf — LNBIP 314 Juan Garbajosa · Xiaofeng Wang Ademar Aguiar (Eds.) Agile Processes in Software Engineering and Extreme Programming 19th International Conference, XP 2018 Porto, P",
+   "retrieval": false,
+   "rang": null,
+   "reponses_ok": [
+    false
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "[2] Helen Sharp, Tracy Hall",
+     "ms": 260,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 260.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Addison Wesley - Facts and Fallacies of Software Engineering » ? Réponds par le nom de l'auteur.",
+   "gold": "glass",
+   "doc_id": "de06433db0f4087e",
+   "relpath": "catalogue/Robert L. Glass/Addison Wesley - Facts and Fallacies of Software Engineering (685)/Addison Wesley - Facts and Fallacies of So - Robert L. Glass.pdf",
+   "ctx": "[1] catalogue/Robert L. Glass/Addison Wesley - Facts and Fallacies of Software Engineering (685)/Addison Wesley - Facts and Fallacies of So - Robert L. Glass.pdf — Facts and Fallacies of Software Engineering By Robert L. Glass Publisher: Addison Wesley Pub Date: October 25, 2002 ISBN: 0-321-11742-5 Pages: 224 The practice of building software is a \"new kid on the block\" technology. Though it may not seem this way for those who have been in the field for most of their careers, in the overall scheme of professions, software builders are relative \"newbies.\" In the short history of the software field, a lot of facts have been identified, and a lot of fallacies promulgated. Those facts and fallacies are what this book is about. There's a problem with those facts—and, as you might imagine, those fallacies. Many of these fundamentally important facts are learned by a software engineer, but over the short lifespan of the software field, all too many of them have been forgotten. Wh\n[2] Divers/Biblio/Domain Storytelling A Collaborative, Visual, and Agile Way to Build Domain-Driven Software (Addison-Wesley Signature Series (Vernon)) by Stefan Hofer, Henning Schwentner.epub — ling practitioner, you might need guidance that exceeds the format of talks, blogs, and hands-on sessions. Hence, we decided to write this book, which started as a self-publishing project on Leanpub and eventually moved on to become a “real” book at Addison-Wesley. After presenting the method on DDD eXchange, Explore DDD, and KanDDDinsky, other members of the DDD community started to use and adapt it. It became clear that the different approaches for collaborative modeling have a lot in common. From this insight, the Visual Collaboration Tools book [ Baas-Schwegler/Rosa 2020 ] and CoMoCamp [ CoMoCamp Website ] were conceived. Martin Schimak incorporated Domain Storytelling into Storystorming and invented an alternative notation with sticky notes [ Schimak 2019 ]. Nick Tune used it as an inspiration for Domain Message Flow Modelling [ Tune 2021 ]. In 2018 the development of an open-source\n[3] catalogue/UNKNOWN/Addison Wesley _ Use Cases_ Requirements in Context, Second Edition (5553)/Addison Wesley _ Use Cases_ Requirements i - UNKNOWN.pdf — • Table of Contents Use Cases: Requirements in Context, Second Edition By Daryl Kulak, Eamonn Guiney Publisher : Addison Wesley Pub Date : July 25, 2003 ISBN : 0-321-15498-3 Pages : 272 This book describes how to gather and define software requirements using a",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Robert L. Glass",
+     "ms": 226,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 226.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Advances in Discrete Differential Geometry » ? Réponds par le nom de l'auteur.",
+   "gold": "bobenko",
+   "doc_id": "d45eda49c900c9f5",
+   "relpath": "catalogue/Alexander I. Bobenko/Advances in Discrete Differential Geometry (1498)/Advances in Discrete Differential Geometry - Alexander I. Bobenko.pdf",
+   "ctx": "[1] catalogue/Alexander I. Bobenko/Advances in Discrete Differential Geometry (1498)/Advances in Discrete Differential Geometry - Alexander I. Bobenko.pdf — Alexander I. Bobenko Editor Advances in Discrete Differential Geometry www.dbooks.org Advances in Discrete Differential Geometry Alexander I. Bobenko Editor Advances in Discrete Differential Geometry www.dbooks.org Editor Alexander I. Bobenko Institut für Mathematik Technische Universität Berlin Berlin Germany ISBN 978-3-662-50446-8 DOI 10.1007/978-3-662-50447-5 ISBN 978-3-662-50447-5 (eBook) Library of Congress Control Number: 2016939574 © The Editor(s) (if applicable) and The Author(s) 2016. This book is published open access. Open Access This book is distributed under the terms of the Creative Commons AttributionNoncommercial 2.5 License (http://creativecommons.org/licenses/by-nc/2.5/) which permits any noncommercial use, distribution, and reproduction\n[2] catalogue/First, Michael B.;/DSM-5(r) Handbook of Differential Diagnosis (7349)/DSM-5(r) Handbook of Differential Diagnosi - First, Michael B.;.pdf — DSM-5TM Handbook of Differential Diagnosis This page intentionally left blank DSM-5TM Handbook of Differential Diagnosis Michael B. First, M.D. Professor of Clinical Psychiatry, Columbia University; and Research Psychiatrist, Division of Clinical Phenomenology, New York State Psychiatric Institute, New York, New York Washington, DC London, England Note: The author has worked to ensure that all information in this book is accurate at the time of publication and consistent with general psychiatric and medical standards, and that information concerning drug dosages, schedules, and routes of administration is accurate at the time of publication and consistent with standards set by the U.S. Food and Drug Administration and the general medical community. As\n[3] f227725360_ADS1222_24_Bit_A_D_Conv_with_2_Channel_Differential_Input_Multiplexer_datasheet_Rev_B.pdf — 09 ELECTRICAL CHARACTERISTICS All specifications at TA = −40°C to +85°C, VDD = +5V, fCLK = 2MHz, and VREF = +2.5V, unless otherwise noted. PARAMETER TEST CONDITIONS MIN TYP MAX UNIT Analog Input Full-scale input voltage Absolute input voltage Differential input impedance Common-mode input impedance ±2VREF AINP − AINN V Buffer off; AINP, AINN with respect to GND GND − 0.1 VDD + 0.1 Buffer on; AINP, AINN with respect to GND GND + 0.05 VDD − 1.5 V V Buffer off; fCLK = 2MHz 2.7 MΩ Buffer on; fCLK = 2MHz 1.2 GΩ Buffer off; fCLK = 2MHz 5.4 MΩ 120 (fCLK/2",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Alexander I. Bobenko",
+     "ms": 255,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 255.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Architectural Blueprints--The _4_1_ View Model of Software Architecture » ? Réponds par le nom de l'auteur.",
+   "gold": "corporation",
+   "doc_id": "2cb5041ccd5f7b04",
+   "relpath": "catalogue/Rational Software Corporation/Architectural Blueprints--The _4_1_ View Model of Software Architecture (664)/Architectural Blueprints--The _4_1_ View M - Rational Software Corporation.pdf",
+   "ctx": "[1] catalogue/Rational Software Corporation/Architectural Blueprints--The _4_1_ View Model of Software Architecture (664)/Architectural Blueprints--The _4_1_ View M - Rational Software Corporation.pdf — Paper published in IEEE Software 12 (6) November 1995, pp. 42-50 Architectural Blueprints—The “4+1” View Model of Software Architecture Philippe Kruchten Rational Software Corp. Abstract This article presents a model for describing the architecture of software-intensive systems, based on the use of multiple, concurrent views. This use of multiple views allows to address separately the concerns of the various ‘stakeholders’ of the architecture: end-user, developers, systems engineers, project managers, etc., and to handle separately the functional and non functional requirements. Each of the five views is described, together with a notation to capture it. The views are designed using an architecture-centered, scenariodriven, iterative development process. Keywords: software architecture, view, object-ori\n[2] catalogue/Gilles Perrouin/Architecting Software Systems using Model Transformations and Architectural Frameworks (6448)/Architecting Software Systems using Model - Gilles Perrouin.pdf — s grades académiques de DOCTEUR DE L’UNIVERSITÉ DU LUXEMBOURG EN INFORMATIQUE & DOCTEUR DE L’UNIVERSITÉ DE NAMUR EN SCIENCES par Gilles PERROUIN Né le 30 Novembre 1978 à Rennes, France ARCHITECTING SOFTWARE SYSTEMS USING MODEL TRANSFORMATIONS AND ARCHITECTURAL FRAMEWORKS Jury de thèse Prof. Dr. Pascal BOUVRY, Président, Université du Luxembourg, Luxembourg Prof. Dr. Jean-Luc HAINAUT, Président Suppléant, Université de Namur (FUNDP), Belgique Prof. Dr. Jean-Marc JÉZÉQUEL, Rapporteur, Université de Rennes I / IRISA, France Dr. Frank VAN DER LINDEN, Rapporteur, Philips Medical Systems, Pays-Bas Prof. Dr. Pierre-Yves SCHOBBENS, Expert Invité, Université de Namur (FUNDP), Belgique Dr. Olivier BIBERSTEIN, Expert Invité, Université des Sciences Appliquées de Berne, Suisse Dr. Eric DUBOIS, Expert Invité, CITI CRP Henri Tudor, Luxembourg Prof. Dr. Nicolas GUELFI, directeur de thèse, Université du\n[3] catalogue/Inconnu(e)/Web Design Blueprints (4199)/Web Design Blueprints - Inconnu(e).pdf — www.it-ebooks.info Web Design Blueprints Build websites and applications using the latest techniques in modern web development Benjamin LaGrone BIRMINGHAM - MUMBAI www.it-ebooks.info Web Design Blueprints Copyright © 2016 Packt Publishing All rights reserved. No part of this book may be reproduc",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    false
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] Dr Philippe Kruchten a écrit « Architectural Blueprints--The _4_1_ View Model of Software Architecture ».",
+     "ms": 421,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 421.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Microsoft Azure Essentials » ? Réponds par le nom de l'auteur.",
+   "gold": "collier",
+   "doc_id": "203272ee8afee63d",
+   "relpath": "catalogue/Michael Collier/Microsoft Azure Essentials - Fundamentals of Azure (29)/Microsoft Azure Essentials - Fundamentals - Michael Collier.pdf",
+   "ctx": "[1] catalogue/Carl Rabeler/Microsoft Azure Essentials Migrating SQL Server Databases to Azure (1017)/Microsoft Azure Essentials Migrating SQL S - Carl Rabeler.pdf — Migrating SQL Server Databases to Azure Microsoft Azure Essentials Carl Rabeler www.dbooks.org PUBLISHED BY Microsoft Press A division of Microsoft Corporation One Microsoft Way Redmond, Washington 98052-6399 Copyright © 2016 by Microsoft Corporation. All rights reserved. All rights reserved. No part of the contents of this book may be reproduced or transmitted in any form or by any means without the written permission of the publisher. ISBN: 978-1-5093-0292-5 Microsoft Press books are available through booksellers and distributors worldwide. If you need support related to this book, email Microsoft Press Support at mspinput@microsoft.com. Please tell us what you think of this book at http://aka.ms/tellpress. This book is provided “as-is” and expresses the author’s views and o\n[2] collection/000 Informatique/006 IA Vision/006.31 Machine Learning/006.31 Barnes 2015, Microsoft Azure Essentials Azure Machine Learning.pdf — Azure Machine Learning Microsoft Azure Essentials Jeff Barnes PUBLISHED BY Microsoft Press A division of Microsoft Corporation One Microsoft Way Redmond, Washington 98052-6399 Copyright © 2015 Microsoft Corporation. All rights reserved. No part of the contents of this book may be reproduced or transmitted in any form or by any means without the written permission of the publisher. ISBN: 978-0-7356-9817-8 Microsoft Press books are available through booksellers and distributors worldwide. If you need support related to this book, email Microsoft Press Support at mspinput@microsoft.com. Please tell us what you think of this book at http://aka.ms/tellpress. This book is provided “as-is” and expresses the authors’ views and opinions. The views, opinions, and inform\n[3] Divers/Biblio/My Kindle Content/Microsoft Azure Essentials Azure Machine Learning.pdf — Azure Machine Learning Microsoft Azure Essentials Jeff Barnes Visit us today at microsoftpressstore.com • \u0007Hundreds of titles available – Books, eBooks, and online resources from industry experts • Free U.S. shipping • \u0007eBooks in multiple formats – Read on your computer, tablet, mobile device, or e-reader • \u0007Print & eBook Best Value Packs • \u0007eBook Deal of the Week – Save up to 60% on featured titles • \u0007Newsletter and special offers – Be the first to hear about new releases, specials, and more • \u0007Register your book – Get additional b",
+   "retrieval": false,
+   "rang": null,
+   "reponses_ok": [
+    false
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "[2] Jeff Barnes",
+     "ms": 244,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 244.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Foundations of Quantum Theory » ? Réponds par le nom de l'auteur.",
+   "gold": "landsman",
+   "doc_id": "69387c25dff484a5",
+   "relpath": "catalogue/Klaas Landsman/Foundations of Quantum Theory (1453)/Foundations of Quantum Theory - Klaas Landsman.pdf",
+   "ctx": "[1] catalogue/Klaas Landsman/Foundations of Quantum Theory (1453)/Foundations of Quantum Theory - Klaas Landsman.pdf — Fundamental Theories of Physics 188 Klaas Landsman Foundations of Quantum Theory From Classical Concepts to Operator Algebras www.dbooks.org Fundamental Theories of Physics Volume 188 Series editors Henk van Beijeren, Utrecht, The Netherlands Philippe Blanchard, Bielefeld, Germany Paul Busch, York, UK Bob Coecke, Oxford, UK Dennis Dieks, Utrecht, The Netherlands Bianca Dittrich, Waterloo, Canada Detlef Dürr, München, Germany Ruth Durrer, Genève, Switzerland Roman Frigg, London, UK Christopher Fuchs, Boston, USA Giancarlo Ghirardi, Trieste, Italy Domenico J.W. Giulini, Bremen, Germany Gregg Jaeger, Boston, USA Claus Kiefer, Köln, Germany Nicolaas P. Landsman, Nijmegen, The Netherlands Christian Maes, Leuven, Belgium Mio Murao, Bunkyo-ku, Japan Hermann Nicolai, Potsdam, Germany Vesselin P\n[2] catalogue/Inconnu(e)/Theory of Quantum Gravitation, The Theory of Everything (3nd Edition) PDF (5973)/Theory of Quantum Gravitation, The Theory - Inconnu(e).pdf — theory of quantum gravitation: Theory of everything Dong Edwards (William hidden) © Mal Sawm Dawnga This book is dedicated to all the scientific community across the world, including independent researchers. It took me only two days to write this book. It was never my intention to write such a book like this, but i did it out of boredom. My full appreciation to everyone who reads it or at least try to understand the writings. I cannot thank you all enough for your support. Thank you so much. Dong Edwards Indianapolis, Indiana www.malsawmdawnga93@gmail.com Do what you enjoy, love and cherish! Most importantly, that someone who is waiting for you. People say String Theory, i’m like What? You surely don’t understand what quantum gravity really is\n[3] catalogue/Dr. I. Pearson/Quantum Theory Replaced (7304)/Quantum Theory Replaced - Dr. I. Pearson.pdf — tum theory books that are normally needed to cover the same ground. Instead of separate texts on basic wave mechanics, 3 spin, angular momentum, atomic structure, scattering, perturbation theory, quantum electrodynamics, neutrino oscillations and foundations, you will find a single coherent story: how a universe built from one kind of spinning disk produces all of the behaviour we currently bundle under the label “quantum”. The structure of the book reflects that aim. Early chapters explain why quantum theory never had a physical foundation in the f",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] Klaas Landsman",
+     "ms": 251,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 251.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Finite Difference Computing with Exponential Decay Models » ? Réponds par le nom de l'auteur.",
+   "gold": "langtangen",
+   "doc_id": "bdfa5078548cbf77",
+   "relpath": "catalogue/Hans Petter Langtangen/Finite Difference Computing with Exponential Decay Models (1415)/Finite Difference Computing with Exponenti - Hans Petter Langtangen.pdf",
+   "ctx": "[1] catalogue/Hans Petter Langtangen/Finite Difference Computing with Exponential Decay Models (1415)/Finite Difference Computing with Exponenti - Hans Petter Langtangen.pdf — 110 Hans Petter Langtangen Finite Diﬀerence Computing with Exponential Decay Models Editorial Board T. J.Barth M.Griebel D.E.Keyes R.M.Nieminen D.Roose T.Schlick www.dbooks.org Lecture Notes in Computational Science and Engineering Editors: Timothy J. Barth Michael Griebel David E. Keyes Risto M. Nieminen Dirk Roose Tamar Schlick 110 More information about this series at http://www.springer.com/series/3527 www.dbooks.org Hans Petter Langtangen Finite Difference Computing with Exponential Decay Models Hans Petter Langtangen Simula Research Laboratory Lysaker, Norway On leave from: Department of Informatics University of Oslo Oslo, Norway ISSN 1439-7358 ISSN 2197-7100 (electronic) Lecture Notes in Computational Science and Engineering ISBN 978-3-319-29438-\n[2] catalogue/Hans Petter Langtangen, Svein Linge/Finite Difference Computing with PDEs (6803)/Finite Difference Computing with PDEs - Hans Petter Langtangen, Svein Linge.pdf — u 0 u1 u u5 2 u3 u4 16 Hans Petter Langtangen · Svein Linge Finite Diﬀerence Computing with PDEs A Modern Software Approach Editorial Board T. J.Barth M.Griebel D.E.Keyes R.M.Nieminen D.Roose T.Schlick www.dbooks.org Texts in Computational Science and Engineering Editors Timothy J. Barth Michael Griebel David E. Keyes Risto M. Nieminen Dirk Roose Tamar Schlick 16 More information about this series at http://www.springer.com/series/5151 www.dbooks.org Hans Petter Langtangen \u0002 Svein Linge Finite Difference Computing with PDEs A Modern Software Approach Hans Petter Langtangen Lysaker, Norway Svein Linge Process, Energy & Environmental Technology University College of Southeast Norway Porsgrunn, Norway ISSN 1611-0994 Texts in Computational Science and Engineering ISBN 978-3-319-55455-6 ISB\n[3] catalogue/Fedor V. Fomin, Dieter Kratsch/Exact Exponential Algorithms (161)/Exact Exponential Algorithms - Fedor V. Fomin, Dieter Kratsch.pdf — rd problems is the family of NP-complete problems. Most likely there are no polynomial time algorithms solving these hard problems and in the worst-case scenario the exponential running time is unavoidable. Every combinatorial problem is solvable in finite time by enumerating all possible solutions, i.e. by brute-force search. But is brute-force search always unavoidable? Definitely not. Already in the nineteen sixties and seventies ",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] Hans Petter Langtangen",
+     "ms": 274,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 274.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Designing Distributed Systems » ? Réponds par le nom de l'auteur.",
+   "gold": "burns",
+   "doc_id": "d846439c06c6bb43",
+   "relpath": "catalogue/Brendan Burns/Designing Distributed Systems (805)/Designing Distributed Systems - Brendan Burns.pdf",
+   "ctx": "[1] catalogue/Brendan Burns/Designing Distributed Systems (805)/Designing Distributed Systems - Brendan Burns.pdf — Azure Try these hands-on labs for designing distributed systems In this GitHub repository, you’ll find hands-on labs to build practical experience with the reusable patterns and components covered in the e-book. Follow step-by-step examples to create containerized and distributed apps in Kubernetes and Kubeless, using Azure Container Services (AKS) and other services to put them into production. Learn about: The single-node ambassador pattern—your first step in creating and extending a containerized application. Patterns for replicating containerized applications and augmenting functions in a serverless environment. Try the labs at https://aka.ms/GetHandsOn Event-driven and distributed patterns by creating a containerized batch-processing workflow. Designing Distribute\n[2] collection/000 Informatique/005 Logiciels/005.13 Langages/005.13 Gray 2019, Designing Elixir systems with OTP write highly scalable, self-healing software with.pdf — Early Praise for Designing Elixir Systems with OTP This book has a pragmatic approach that (correctly) prioritizes what you need to do over what the frameworks do. ➤ Dave Thomas Author of Programming Elixir 1.6 James and Bruce have a way of teaching that distills ideas into easily understandable chunks. Designing Elixir Systems with OTP brings their reliable teaching techniques to print. You will walk away with a solid foundation of functional programming design principles and a wheelhouse of simple techniques to help you along your journey. ➤ Amos King CEO, Binary Noggin This isn’t a textbook or a reference. It’s a mentorship. It doesn’t teach you how to do something. It teaches you how to think about all the things you do in Elixir. ➤ Adrian P. Dunston Se\n[3] Divers/Biblio/Informatique/Hardware/Open-source robotics and process control cookbook designing and building robust, dependable real-time systems by Lewin Edwards (z-lib.org).pdf — g@msn. com Reason: I attest to the accuracy and integrity of this document Date: 2005.04.11 14:40:33 +08'00' Open-Source Robotics and Process Control Cookbook This page intentionally left blank Open-Source Robotics and Process Control Cookbook Designing and Building Robust, Dependable Real-Time Systems by Lewin A.R.W. Edwards AMSTERDAM • BOSTON • HEIDELBERG • LONDON NEW YORK • OXFORD • PARIS • SAN DIEGO SAN FRANCISCO • SINGAPORE • SYDNEY • TOKYO Newnes is an imprint of Elsevie",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Brendan Burns",
+     "ms": 219,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 219.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Computer Vision Metrics_ Survey, Taxonomy, and Analysis » ? Réponds par le nom de l'auteur.",
+   "gold": "krig",
+   "doc_id": "cecf295d3b4a4c79",
+   "relpath": "catalogue/Scott Krig/Computer Vision Metrics_ Survey, Taxonomy, and Analysis (768)/Computer Vision Metrics_ Survey, Taxonomy, - Scott Krig.pdf",
+   "ctx": "[1] catalogue/Scott Krig/Computer Vision Metrics_ Survey, Taxonomy, and Analysis (768)/Computer Vision Metrics_ Survey, Taxonomy, - Scott Krig.pdf — n Pipelines and Optimizations\b��������������������������� 313 ■■Appendix A: Synthetic Feature Analysis\b������������������������������������� 365 ■■Appendix B: Survey of Ground Truth Datasets\b���������������������������� 401 ■■Appendix C: Imaging and Computer Vision Resources\b��������������� 411 ■■Appendix D: Extended SDM Metrics\b������������������������������������������� 419 ■■Bibliography\b������������������������������������������������������������������������������� 437 Index\b���������������������������������������������������������������������������������������������� 465 v www.itbook.store/books/9781430259299 Introduction Dirt. This is a jar of dirt. Yes. . . . Is the jar of dirt going to help? If you don’t want it, give it back. —Pirates Of The Carribean, Jack Sparrow and Tia Dalma This work focuses on a slice through the field - Computer Vision Metrics – from the view of feature d\n[2] collection/300 Sciences Sociales/370 Education/371.3 Formation/371.3 Krig 2016, Computer Vision Metrics Textbook Edition.pdf — n Pipelines and Optimizations\b��������������������������� 313 ■■Appendix A: Synthetic Feature Analysis\b������������������������������������� 365 ■■Appendix B: Survey of Ground Truth Datasets\b���������������������������� 401 ■■Appendix C: Imaging and Computer Vision Resources\b��������������� 411 ■■Appendix D: Extended SDM Metrics\b������������������������������������������� 419 ■■Bibliography\b������������������������������������������������������������������������������� 437 Index\b���������������������������������������������������������������������������������������������� 465 v www.dbooks.org Introduction Dirt. This is a jar of dirt. Yes. . . . Is the jar of dirt going to help? If you don’t want it, give it back. —Pirates Of The Carribean, Jack Sparrow and Tia Dalma This work focuses on a slice through the field - Computer Vision Metrics – from the view of feature description metrics, or\n[3] collection/000 Informatique/006 IA Vision/006.37 Vision Image/006.37 Akramullah 2014, Digital video concepts, methods, and metrics quality, compression, performance, and.pdf — ion requirements. Furthermore, a user can make informed product choices by considering the results of the tradeoff analysis. 8 www.dbooks.org Chapter 1 ■ Introduction Emerging Video Applications Compute performance has increased to a leve",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] Scott Krig",
+     "ms": 252,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 252.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Managing Agile Open-Source Software Projects with Visual Studio Online » ? Réponds par le nom de l'auteur.",
+   "gold": "blackman",
+   "doc_id": "b61a5e522c0759f8",
+   "relpath": "catalogue/Brian Blackman/Managing Agile Open-Source Software Projects with Visual Studio Online (989)/Managing Agile Open-Source Software Projec - Brian Blackman.pdf",
+   "ctx": "[1] collection/600 Technologies/658 Gestion/658.4 Management Agile/658.4 f3448511936 Managing Agile Open Source Software Projects with Visual Studio Online.pdf — ly what you learn to a pragmatic, agile coding project Get code samples at: http://github.com/garymclean/AdaptiveCode Hall microsoft.com/mspress ISBN: 978-0-7356-8320-4 U.S.A. $49.99 Canada $56.99 [Recommended] Programming/Agile/C# 9781509300648_ManagingAgileOpenSource_cover.indd 1 Celebrating over 30 years! Managing Agile Open-Source Software Projects with Microsoft Visual Studio Online Professional Agile coding with design patterns and SOLID principles Adaptive Code via C# Adaptive Code via C# Brian Blackman, Gordon Beeming, Michael Fourie, and Willy-Peter Schaub 4/2/2015 9:40:03 AM PUBLISHED BY Microsoft Press A Division of Microsoft Corporation One Microsoft Way Redmond, Washington 98052-6399 Copyright © 2015 Microsoft Corporation All rights reserved. No part of the contents of this book may be reproduced or transmitted in any form or by any means without the written permission of th\n[2] catalogue/Brian Blackman/Managing Agile Open-Source Software Projects with Visual Studio Online (989)/Managing Agile Open-Source Software Projec - Brian Blackman.pdf — ly what you learn to a pragmatic, agile coding project Get code samples at: http://github.com/garymclean/AdaptiveCode Hall microsoft.com/mspress ISBN: 978-0-7356-8320-4 U.S.A. $49.99 Canada $56.99 [Recommended] Programming/Agile/C# 9781509300648_ManagingAgileOpenSource_cover.indd 1 Celebrating over 30 years! Managing Agile Open-Source Software Projects with Microsoft Visual Studio Online Professional Agile coding with design patterns and SOLID principles Adaptive Code via C# Adaptive Code via C# Brian Blackman, Gordon Beeming, Michael Fourie, and Willy-Peter Schaub 4/2/2015 9:40:03 AM Visit us today at microsoftpressstore.com • \u0007Hundreds of titles available – Books, eBooks, and online resources from industry experts • Free U.S. shipping • \u0007eBooks in multiple formats – Read on your computer, tablet, mobile device, or e-reader • \u0007Print & eBook Best Value Packs • \u0007eBook Deal of the Week – S\n[3] Divers/Biblio/Informatique/SW Engineering/Scrum/Agile Contracts Creating and Managing Successful Projects with Scrum.pdf — of contract.” —Dr. Stefan Klein, Head of Development, Infonova WILEY SERIES IN SYSTEMS ENGINEERING AND MANAGEMENT Andrew P. Sage, Editor A complete list of the titles in this series appears at the end of this volume. AGILE CONTRACTS Crea",
+   "retrieval": true,
+   "rang": 2,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Brian Blackman",
+     "ms": 224,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 224.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Linear Algebra with Applications » ? Réponds par le nom de l'auteur.",
+   "gold": "nicholson",
+   "doc_id": "999d4773940e86f4",
+   "relpath": "catalogue/Keith Nicholson/Linear Algebra with Applications (970)/Linear Algebra with Applications - Keith Nicholson.pdf",
+   "ctx": "[1] catalogue/Keith Nicholson/Linear Algebra with Applications (970)/Linear Algebra with Applications - Keith Nicholson.pdf — with Open Texts LINEAR ALGEBRA with Applications Open Edition BASE TEXTBOOK VERSION 2019 – REVISION A ADAPTABLE | ACCESSIBLE | AFFORDABLE by W. Keith Nicholson Creative Commons License (CC BY-NC-SA) www.dbooks.org a d v a n c i n g l e a r n i n g Champions of Access to Knowledge ONLINE ASSESSMENT OPEN TEXT All digital forms of access to our high-quality open texts are entirely FREE! All content is reviewed for excellence and is wholly adaptable; custom editions are produced by Lyryx for those adopting Lyryx assessment. Access to the original source files is also open to anyone! We have been developing superior online formative assessment for more than 15 years. Our questions are continuously adapted with the content and reviewed for qual\n[2] catalogue/Ken Kuttler/A First Course in Linear Algebra (676)/A First Course in Linear Algebra - Ken Kuttler.pdf — with Open Texts A First Course in LINEAR ALGEBRA an Open Text BASE TEXTBOOK VERSION 2017 – REVISION A ADAPTABLE | ACCESSIBLE | AFFORDABLE by Lyryx Learning based on the original text by K. Kuttler Creative Commons License (CC BY) www.dbooks.org a d v a n c i n g l e a r n i n g Champions of Access to Knowledge ONLINE ASSESSMENT OPEN TEXT All digital forms of access to our high-quality open texts are entirely FREE! All content is reviewed for excellence and is wholly adaptable; custom editions are produced by Lyryx for those adopting Lyryx assessment. Access to the original source files is also open to anyone! We have been developing superior online formative assessment for more than 15 years. Our questions are continuously adapted with the content and revi\n[3] catalogue/Peter J. Olver, Chehrzad Shakiban/Applied Linear Algebra (1452)/Applied Linear Algebra - Peter J. Olver, Chehrzad Shakiban.pdf — Undergraduate Texts in Mathematics Peter J. Olver · Chehrzad Shakiban Applied Linear Algebra Second Edition www.dbooks.org Undergraduate Texts in Mathematics Undergraduate Texts in Mathematics Series Editors: Sheldon Axler San Francisco State University, San Francisco, CA, USA Kenneth Ribet University of California, Berkeley, CA, USA Advisory Board: Colin Adams, Williams College David A. Cox, Amherst College L. Craig Evans, University of California, Berkeley Pamela Gorkin, Bucknell University Roger E. Howe, Yale University Michael Orrison, Harvey Mudd College Lisette G. de Pillis, Harvey Mu",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Keith Nicholson",
+     "ms": 217,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 217.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Learning Three.js_ The JavaScript 3D Library for WebGL » ? Réponds par le nom de l'auteur.",
+   "gold": "dirksen",
+   "doc_id": "700b07d504cc70c1",
+   "relpath": "catalogue/Jos Dirksen/Learning Three.js_ The JavaScript 3D Library for WebGL (962)/Learning Three.js_ The JavaScript 3D Libra - Jos Dirksen.pdf",
+   "ctx": "[1] collection/000 Informatique/005 Logiciels/005.13 Langages/005.13 Dirksen 2013, Learning Three.js: The JavaScript 3D Library for WebGL.pdf — www.it-ebooks.info Learning Three.js: The JavaScript 3D Library for WebGL Create and animate stunning 3D graphics using the open source Three.js JavaScript library Jos Dirksen BIRMINGHAM - MUMBAI www.it-ebooks.info Learning Three.js: The JavaScript 3D Library for WebGL Copyright © 2013 Packt Publishing All rights reserved. No part of this book may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, without the prior written permission of the publisher, except in the case of brief quotations embedded in critical articles or reviews. Every effort has been made in the preparation of this book to ensure the accuracy of the information presented. However, the information contained in this book is sold without warranty, e\n[2] catalogue/Jos Dirksen/Learning Three.js_ The JavaScript 3D Library for WebGL (962)/Learning Three.js_ The JavaScript 3D Libra - Jos Dirksen.pdf — www.itbook.store/books/9781782166283 Learning Three.js: The JavaScript 3D Library for WebGL Create and animate stunning 3D graphics using the open source Three.js JavaScript library Jos Dirksen BIRMINGHAM - MUMBAI www.itbook.store/books/9781782166283 Learning Three.js: The JavaScript 3D Library for WebGL Copyright © 2013 Packt Publishing All rights reserved. No part of this book may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, without the prior written permission of the publisher, except in the case of brief quotations embedded in critical articles or reviews. Every effort has been made in the preparation of this book to ensure the accuracy of the information presented. However, the information contained in this book is sold w\n[3] collection/000 Informatique/004 CS Linux/004.0 CS General/004.0 Okita 2019, Learning C# Programming with Unity 3D Second Edition.pdf — www.it-ebooks.info Learning D Leverage the modern convenience and modeling power of the D programming language to develop software with native efficiency Michael Parker BIRMINGHAM - MUMBAI www.it-ebooks.info Learning D Copyright © 2015 Packt Publishing All rights reserved. No part of this book may be reproduced, stored in a retrieval system, or transmitted in any form or by any means, without the prior written permission of the publisher, except in the case of brief quotations embedded in critical articles or reviews.",
+   "retrieval": true,
+   "rang": 2,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Jos Dirksen",
+     "ms": 229,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 229.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Java Network Programming, 3rd Edition » ? Réponds par le nom de l'auteur.",
+   "gold": "harold",
+   "doc_id": "80b0fe6077410859",
+   "relpath": "catalogue/Elliotte Rusty Harold/Java Network Programming, 3rd Edition (4268)/Java Network Programming, 3rd Edition - Elliotte Rusty Harold.pdf",
+   "ctx": "[1] catalogue/Elliotte Rusty Harold/Java Network Programming, 4th Edition (4226)/Java Network Programming, 4th Edition - Elliotte Rusty Harold.pdf — www.it-ebooks.info www.it-ebooks.info FOURTH EDITION Java Network Programming Elliotte Rusty Harold www.it-ebooks.info Java Network Programming, Fourth Edition by Elliotte Rusty Harold Copyright © 2014 Elliotte Rusty Harold. All rights reserved. Printed in the United States of America. Published by O’Reilly Media, Inc., 1005 Gravenstein Highway North, Sebastopol, CA 95472. O’Reilly books may be purchased for educational, business, or sales promotional use. Online editions are also available for most titles (http://my.safaribooksonline.com). For more information, contact our corporate/ institutional sales department: 800-998-9938 or corporate@oreilly.com. Editor: Meghan Blanchette Production Editor: Nicole Shelby Copyeditor: Kim Cofer Proofreader: Jasmine Kwityn October 2013: Indexer: Ju\n[2] catalogue/Elliotte Rusty Harold/Java Network Programming, 3rd Edition (4268)/Java Network Programming, 3rd Edition - Elliotte Rusty Harold.pdf — www.it-ebooks.info www.it-ebooks.info  Java Network Programming www.it-ebooks.info Other Java™ resources from O’Reilly Related titles Java Books Resource Center Enterprise JavaBeans™ Java™ and XML Java™ Cookbook™ Java™ Enterprise in a Nutshell Java™ I/O Java™ in a Nutshell Java™ Performance Tuning Java™ Programming with Oracle SQLJ Java™ Security JavaServer™ Pages Java™ Swing Learning Java™ java.oreilly.com is a complete catalog of O’Reilly’s books on Java and related technologies, including sample chapters and code examples. OnJava.com is a one-stop resource for enterprise Java developers, featuring news, code recipes, interviews, weblogs, and more. Conferences O’Reilly brings diverse innovators together to nurture the ideas that spark revolutionary industries. We spec\n[3] catalogue/Barry Burd/Beginning Programming with Java For Dummies, 3rd Edition (4278)/Beginning Programming with Java For Dummie - Barry Burd.pdf — www.it-ebooks.info www.it-ebooks.info Beginning Programming with Java® FOR DUMmIES ‰ 3RD EDITION www.it-ebooks.info www.it-ebooks.info Beginning Programming with Java® FOR DUMmIES ‰ 3RD EDITION by Barry Burd Author of Java 2 For Dummies www.it-ebooks.info Beginning Programming with Java® For Dummies®, 3rd Edition Published by John Wiley & Sons, Inc. 111 River Street Hoboken, NJ 07030-5774 www.wiley.com Copyright © 2012 by John Wiley & Sons, Inc., Hoboken, New Jersey ",
+   "retrieval": true,
+   "rang": 2,
+   "reponses_ok": [
+    false
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[2] Barry Burd",
+     "ms": 263,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 263.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « [tel-00336839, v1] Ingenierie systeme guidee par les modeles_Application du standard IEEE 15288 » ? Réponds par le nom de l'auteur.",
+   "gold": "skander",
+   "doc_id": "e341753e856a3e2c",
+   "relpath": "catalogue/Turki, Skander/[tel-00336839, v1] Ingenierie systeme guidee par les modeles_Application du standard IEEE 15288 (912)/[tel-00336839, v1] Ingenierie systeme guid - Turki, Skander.pdf",
+   "ctx": "[1] catalogue/Turki, Skander/[tel-00336839, v1] Ingenierie systeme guidee par les modeles_Application du standard IEEE 15288 (912)/[tel-00336839, v1] Ingenierie systeme guid - Turki, Skander.pdf — THÈSE Présentée pour obtenir le titre de Docteur de L’Université du Sud Toulon-Var Spécialité : Sciences et techniques industrielles Par Skander TURKI tel-00336839, version 1 - 5 Nov 2008 Ingénieur informaticien de la faculté des sciences de Tunis DEA MCAO Aix-Marseille III Ingénierie système guidée par les modèles: Application du standard IEEE 15288, de l’architecture MDA et du langage SysML à la conception des systèmes mécatroniques Sous la direction de : M. Thierry Soriano Soutenue le 02 Octobre 2008 devant le jury composé de : Jacques LOTTIN Polytech’Savoie Annecy Pierre de SAQUI-SANNES ISAE Toulouse Hubert KADIMA EISTI Cergy Pontoise Jean Philippe DIGUET UBS Lorient Yves LACROIX USTV Toulon Thierry SORIANO SUPMECA Toulon Président Rapporteur Rapporteur Examinateur Examinateur Directeur de thèse Thèse préparée au Laboratoire LISMMA (EA 2336) Supmeca Toulon Dans l’équipe : Ingénier\n[2] collection/000 Informatique/005 Logiciels/005.3 Architecture/005.3 UML 2 ET MDE Ingénierie des modèles avec études de cas.pdf — Tout partager », les constructeurs automobiles ne l’ont pas fait, les informaticiens l’ont fait, ou presque, pour la modélisation des systèmes logiciels, d’où le M pour modeling et surtout le U pour unified (unifié). Le résultat final est qu’UML est tellement ouvert (donc bancal, mal fini…), flexible (donc imprécis, ambigu…), que sais-je encore, qu’il n’existe pour ainsi dire pas : le cerner et le synthétiser est quasi impossible. En d’autres termes, il fait tout et donc il ne fait rien. Tout le monde a vérifié en pratique cet adage dans d’autres domaines. Prenez maintenant un langage de programmation, vous le mettez en œuvre, vous codez, vous compilez, vous exécutez. Prenez UML, vous ne pouvez pas le mettre en UML.book Page XIII Mardi, 27. septembre 2005 12:45 12 Avant-propos XIII œuvre. Cela commence plutôt mal… Comme la fable des constructeurs automobiles, qu’allez-vous devoir changer\n[3] collection/000 Informatique/001 Connaissance/001.0 Import General/001.0 Ingenierie Systeme Genie Logiciel Mars 2012.pdf — ombreuses normes internationales ont été développées pour capter des pratiques d’ingénierie éprouvées. Toutefois, les TPO ont du mal à s’approprier ces normes qui n’ont pas été écrites pour elles et sont par conséquent difficiles à appliquer dans",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] catalogue/Turki, Skander/[tel-00336839, v1] Ingenierie systeme guidee par les modeles_Application du standard IEEE 15288 (912)/[tel-00336839, v1] Ingenierie systeme guid - Turki, Skander.pdf — THÈSE Présentée pour obtenir le titre de Docteur de L’Université du Sud Toulon-Var Spécialité : Sciences et techniques industrielles Par Skander TURKI",
+     "ms": 1171,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 1171.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Internet Routing Architectures, Second Edition » ? Réponds par le nom de l'auteur.",
+   "gold": "halabi",
+   "doc_id": "687e34bba66a8383",
+   "relpath": "catalogue/Sam Halabi/Internet Routing Architectures, Second Edition (920)/Internet Routing Architectures, Second Edi - Sam Halabi.pdf",
+   "ctx": "[1] catalogue/Sam Halabi/Internet Routing Architectures, Second Edition (920)/Internet Routing Architectures, Second Edi - Sam Halabi.pdf — Internet Routing Architectures, Second Edition Sam Halabi Danny McPherson Publisher: Cisco Press Second Edition August 23, 2000 ISBN: 1-57870-233-X, 528 pages Internet Routing Architectures, Second Edition expands on the highly successful first edition, with new updates on BGP4 and current perspectives on internetworking routing architectures. This book is intended for any organization needing to build an efficient, reliable, enterprise network accessing the Internet. Its purpose is to make you an expert on integrating your network into the global Internet. It is written to address real routing issues, using real scenarios, in a comprehensive and accessible manner. Internet Routing Architectures, Second Edition uses a practical, example-o\n[2] Divers/Biblio/Informatique/SW Engineering/UML/Documenting Software Architectures Views and Beyond (2nd Edition) by David Garlan, Felix Bachmann, James Ivers, Reed Little, Judith Stafford, Len Bass, Paul Clements, Paulo Merson, Robert Nord (z-lib.org).pdf — les (Section 5.5) PublishSubscribe Style (Section 4.4.1) Shared-Data Style (Section 4.5.1) Key A Multi-tier Style (Section 4.6.2) label B Concept A has relationship “label” with Concept B. Praise for the First Edition of Documenting Software Architectures “For many years, box and line diagrams have decorated the text that describes system implementations. These diagrams can be evocative, sometimes inspirational, occasionally informative, but are rarely precise and never complete. Recent years have brought appreciation for the importance of a deliberate structural design, or architecture, for a system. Now, in Documenting Software Architectures, we have guidance for capturing that knowledge, both to aid design and—perhaps more significantly—to inform subsequent maintainers, who hold over half the total cost of a system’s software in their hands. Half of this cost goes into figuring out ho\n[3] catalogue/Alex Xu/System Design Interview - An insider's guide, Second Edition_ Step by Step Guide, Tips and 15 S (7226)/System Design Interview - An insider's gui - Alex Xu.pdf — ic source. Let us first look at the request flow (Figure 1-2). 1. Users access websites through domain names, such as api.mysite.com. Usually, the Domain Name System (DNS) is a paid service provided by 3rd parties and not hosted by our servers. 2. Internet Protocol",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "Sam Halabi",
+     "ms": 257,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 257.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Introducing Windows Azure for IT Professionals » ? Réponds par le nom de l'auteur.",
+   "gold": "tulloch",
+   "doc_id": "e9acefb085b7cc9e",
+   "relpath": "catalogue/Mitch Tulloch/Introducing Windows Azure for IT Professionals (921)/Introducing Windows Azure for IT Professio - Mitch Tulloch.pdf",
+   "ctx": "[1] catalogue/Mitch Tulloch/Introducing Windows Azure for IT Professionals (921)/Introducing Windows Azure for IT Professio - Mitch Tulloch.pdf — Introducing Windows Azure For IT Professionals Mitch Tulloch with the Windows Azure Team PUBLISHED BY Microsoft Press A Division of Microsoft Corporation One Microsoft Way Redmond, Washington 98052-6399 Copyright © 2013 Microsoft Corporation All rights reserved. No part of the contents of this book may be reproduced or transmitted in any form or by any means without the written permission of the publisher. Library of Congress Control Number: 2013949894 ISBN: 978-0-7356-8288-7 Microsoft Press books are available through booksellers and distributors worldwide. If you need support related to this book, email Microsoft Press Book Support at mspinput@microsoft.com. Please tell us what you think of this book at http://www.microsoft.com/learning\n[2] catalogue/Octal Publishing, Inc_/004.62 Octal Publishing 2019, Modernize-Existing-.NET-applications-with-Azure-cloud-and-Windows (5939)/004.62 Octal Publishing 2019, Modernize-Ex - Octal Publishing, Inc_.pdf — Modernize existing .NET applications with Azure cloud and Windows Containers (2.2.1 edition) PUBLISHED BY Microsoft Press and Microsoft DevDiv Divisions of Microsoft Corporation One Microsoft Way Redmond, Washington 98052-6399 Copyright © 2019 by Microsoft Corporation All rights reserved. No part of the contents of this book may be reproduced in any form or by any means without the written permission of the publisher. This book is available for free in the form of an electronic book (eBook) available through multiple channels at Microsoft such as http://dot.net/architecture If you have questions related to this book, email at dotnet-architecture-ebooks-feedback@service.microsoft.com This book is provided “as-is” and expresses the author’s views and opinions. The views, opinions and information exp\n[3] Divers/Biblio/Informatique/.Net/Modernize-Existing-.NET-applications-with-Azure-cloud-and-Windows-Containers.pdf — nt without significantly altering the application’s code and basic architecture. This guide also highlights the benefits of moving your apps to the cloud and partially modernizing apps by using a specific set of new technologies and approaches, like Windows Containers and related compute-platforms in Azure supporting Windows Containers. Path to the cloud for existing .NET applications Organizations typically choose to move to the cloud for the agility and spe",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    true
+   ],
+   "citees": [
+    true
+   ],
+   "reps": [
+    {
+     "reponse": "[1] Mitch Tulloch",
+     "ms": 257,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 257.0
+  },
+  {
+   "type": "auteur",
+   "question": "Qui a écrit « Human and Machine Consciousness » ? Réponds par le nom de l'auteur.",
+   "gold": "gamez",
+   "doc_id": "ab421ae700f17cb6",
+   "relpath": "catalogue/David Gamez/Human and Machine Consciousness (908)/Human and Machine Consciousness - David Gamez.pdf",
+   "ctx": "[1] catalogue/David Gamez/Human and Machine Consciousness (908)/Human and Machine Consciousness - David Gamez.pdf — Human and Machine Consciousness DAVID GAMEZ www.dbooks.org HUMAN AND MACHINE CONSCIOUSNESS www.dbooks.org Human and Machine Consciousness David Gamez https://www.openbookpublishers.com © 2018 David Gamez This work is licensed under a Creative Commons Attribution 4.0 International license (CC BY 4.0). This license allows you to share, copy, distribute and transmit the work; to adapt the work and to make commercial use of the work providing attribution is made to the authors (but not in any way that suggests that they endorse you or your use of the work). Attribution should include the following information: David Gamez. Human and Machine Consciousness. Cambridge, UK: Open Book Publishers, 2018. https://doi.org/10.11647/OBP.0107 I\n[2] Dewey/100_Philosophie_et_Psychologie/David_Gamez_-_Human_and_Machine_Consciousness.pdf — Human and Machine Consciousness DAVID GAMEZ www.dbooks.org HUMAN AND MACHINE CONSCIOUSNESS www.dbooks.org https://www.openbookpublishers.com © 2018 David Gamez This work is licensed under a Creative Commons Attribution 4.0 International license (CC BY 4.0). This license allows you to share, copy, distribute and transmit the work; to adapt the work and to make commercial use of the work providing attribution is made to the authors (but not in any way that suggests that they endorse you or your use of the work). Attribution should include the following information: David Gamez. Human and Machine Consciousness. Cambridge, UK: Open Book Publishers, 2018. https://doi.org/10.11647/OBP.0107 In order to access detailed and updated informat\n[3] catalogue/Winfield, Richard Dien/The Living Mind From Psyche to Consciousness (4224)/The Living Mind From Psyche to Consciousne - Winfield, Richard Dien.pdf — 155 156 157 159 162 163 164 167 168 169 172 177 180 182 182 183 185 185 187 188 191 191 195 201 204 205 212 6/15/11 5:41 PM viii C ONTENTS 9.7 The Genetic and/or Constitutive Role of Recognitive Desire in Self-Consciousness 9.8 “Animal” versus “Human” Self-Consciousness 216 220 10 Consciousness as Reason 10.1 From Universal Self-Consciousness to Consciousness as Reason 10.2 Reason as the Unity of Consciousness and SelfConsciousness 10.3 Reason as a Shape of Consciousness 10.4 Reason as Observation of Nature and of Self-Consciousness 10.5 Transition from Consciousness to Intelligence 224 224 227 228 Notes 229 Bibliography 291 Index 297 Abou",
+   "retrieval": true,
+   "rang": 1,
+   "reponses_ok": [
+    false
+   ],
+   "citees": [
+    false
+   ],
+   "reps": [
+    {
+     "reponse": "",
+     "ms": 3,
+     "fidelite": true,
+     "noms_absents": [],
+     "nombres_absents": []
+    }
+   ],
+   "ms": 3.0
+  }
+ ]
+}

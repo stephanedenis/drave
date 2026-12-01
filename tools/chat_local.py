@@ -34,7 +34,7 @@ from tools.recherche import tokeniser  # noqa: E402
 # Les mots de la question qui ne sont pas des sujets : la question se reformule avant le BM25.
 STOP_REQUETE = set("""comment pourquoi quelle quel quelles quels qui que quoi dit disent parle
 parlent livre livres bibliotheque resume explique donne trouve sait savoir peux peut quoi est-ce
-quels sont sont-ils sont-elles""".split())
+quels sont sont-ils sont-elles ecrit ecrits ecrite ecrivain auteur auteurs titre titres""".split())
 
 
 def mots_requete(question):
@@ -103,6 +103,7 @@ def principal() -> int:
     a.add_argument("--top", type=int, default=3)
     a.add_argument("--verifier-citations", action="store_true",
                    help="signaler les noms et nombres de la réponse absents des passages")
+    a.add_argument("--retrieval", choices=["bm25", "titre", "fusion"], default="fusion")
     a.add_argument("--sans-passages", action="store_true",
                    help="donner le début du document au lieu du passage autour du mot")
     args = a.parse_args()
@@ -110,16 +111,41 @@ def principal() -> int:
     if not pathlib.Path(args.modele).exists():
         sys.exit(f"modèle absent : {args.modele}")
     idx = None
+    titre_inv = {}
     if args.bibliotheque:
         from tools.recherche import Index, tokeniser
         idx = Index(str(RACINE / "work/dossier-vivant"))
+        # l'index des titres : jeton du chemin → documents (pour la fusion BM25 + titre)
+        for i, d in enumerate(idx.docs):
+            for t in set(tokeniser(d.get("relpath") or "")):
+                titre_inv.setdefault(t, []).append(i)
         print(f"[chat-local] bibliothèque : {len(idx.docs)} textes indexés", file=sys.stderr,
               flush=True)
+
+    def top_titre(toks, k):
+        scores = {}
+        for t in toks:
+            j = idx.vi.get(t)
+            if j is None:
+                continue
+            w = float(idx.idf[j])
+            for i in titre_inv.get(t, ()):
+                scores[i] = scores.get(i, 0.0) + w
+        return sorted(scores.items(), key=lambda x: -x[1])[:k]
+
+    def top_fusion(toks, k, rrf_k=60):
+        acc = {}
+        for liste in (idx.bm25(toks, 50), top_titre(toks, 50)):
+            for r, (i, _) in enumerate(liste, 1):
+                acc[i] = acc.get(i, 0.0) + 1.0 / (rrf_k + r)
+        return sorted(acc.items(), key=lambda x: -x[1])[:k]
 
     def contexte(question):
         """Les passages de la bibliothèque pour la question (BM25 + fenêtre autour du mot)."""
         toks = mots_requete(question)
-        res = idx.bm25(toks, args.top)
+        res = (top_fusion(toks, args.top) if args.retrieval == "fusion"
+               else top_titre(toks, args.top) if args.retrieval == "titre"
+               else idx.bm25(toks, args.top))
         morceaux = []
         for k, (i, score) in enumerate(res, 1):
             d = idx.docs[i]

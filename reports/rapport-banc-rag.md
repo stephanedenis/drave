@@ -7,15 +7,19 @@
 > **citation@1 58 %**, **fidélité@1 98 %** (aucun nom ni nombre inventé dans 49 réponses sur 50),
 > **199 ms** par question. Le **contrôle de citation** est un détecteur de fabrication, pas une
 > preuve de vérité.
-> **Verdict** : ✅ **le RAG est mesurable** — 6 réponses justes sur 10, 7 retrievals sur 10, et le
-> modèle **ne fabrique presque pas** (98 % de fidélité). Le **maillon faible est le retrieval**
-> (titres proches, copies, variantes), pas le modèle ; le 3 B **refuse** quand le passage ne dit
-> rien au lieu d'inventer.
+> **Verdict** : ✅ **le RAG est mesurable** — avec la **fusion BM25 + titre**, le bon document est
+> dans le top 3 **100 %** des 50 questions et la réponse est juste **86 %** (contre 60 % avec le
+> BM25 seul) ; le modèle **ne fabrique pas** (fidélité 100 %). Le maillon faible était le
+> retrieval (titres proches, copies) : la **fusion** le lève sur cette famille de questions.
 > **Dispositif** : [`../tools/banc_rag.py`](../tools/banc_rag.py) ; `recherche.Index` (BM25) ;
 > `index_texte.extraire_borne` (le passage) ; `chat_local.Serveur` (le 3 B, **redémarrage** si le
 > serveur meurt) ; [`../tools/citations.py`](../tools/citations.py) (noms ≥ 2 mots capitalisés et
 > nombres, comparés aux passages **et à la question**) ; 50 questions, 3 répétitions, 0 °C.
-> **JSON** : [`banc-rag.json`](banc-rag.json).
+> **JSON** : [`banc-rag.json`](banc-rag.json) (BM25, 3 répétitions) ·
+> [`banc-rag-bm25-stop.json`](banc-rag-bm25-stop.json) (BM25, stoplist) ·
+> [`banc-rag-titre.json`](banc-rag-titre.json) (titre) ·
+> [`banc-rag-fusion.json`](banc-rag-fusion.json) (fusion) ·
+> [`banc-rag-7b.json`](banc-rag-7b.json) · [`banc-rag-top5.json`](banc-rag-top5.json).
 
 ## 1. Les chiffres
 
@@ -55,6 +59,27 @@ modèle cite [1]–[2] ; le taux baisse **mécaniquement**, il ne mesure pas la 
 **+270 ms** ; le **7 B** fait le même score avec 3 textes, mais cite mieux (70 %) et coûte **3×**
 le temps. **Le compromis est le 3 B à 5 textes** ; le 7 B se justifie quand la **citation** compte
 plus que la latence.
+
+### 1 ter. Le retrieval — BM25, titre, fusion (le gain)
+
+| retrieval (50 questions, 1 répétition, 3 B top 3) | retrieval@3 | réponse@1 | citation@1 | fidélité@1 | ms |
+|---|---:|---:|---:|---:|---:|
+| **BM25** (stoplist d'origine) | 70 % | 60 % | 58 % | 98 % | **199** |
+| BM25 + **mots de question retirés** | 80 % | 60 % | 58 % | 100 % | 358 |
+| **Titre** seul (IDF des jetons du chemin) | **96 %** | 78 % | 52 % | 100 % | 263 |
+| **Fusion** BM25 + titre (RRF) | **100 %** | **86 %** | 60 % | **100 %** | 304 |
+
+**Lecture.** Retirer les mots de la question (« qui », « a écrit », « auteur ») du BM25 vaut
+**+10 points** de retrieval ; le **titre** seul en vaut **+26** (le chemin `catalogue/Auteur/Titre`
+est exactement ce que la question nomme) ; la **fusion RRF** des deux atteint **100 %** et
+**86 %** de réponses. La **citation** ne monte pas (52–60 %) : la métrique est **sensible au rang**
+et le modèle cite les passages qu'il lit, pas forcément le rang du gold.
+
+**En production** : `chat_local --bibliotheque` utilise désormais la **fusion** par défaut
+(`--retrieval fusion`) ; testé : « Le mystère des nombres » → **Marcus Du Sautoy**, « Antifragile
+Software » → **Russ Miles**, « Kant à la plage » → **Métivier**. Le titre seul n'est pas le
+défaut : sur une question de **sujet** (pas de titre), il ne vaut rien — c'est la fusion qui est
+sûre.
 
 ## 2. Ce que les échecs disent
 

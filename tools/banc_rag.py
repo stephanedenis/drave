@@ -122,6 +122,7 @@ def principal() -> int:
     a.add_argument("--n-auteur", type=int, default=50)
     a.add_argument("--n-mot", type=int, default=0)
     a.add_argument("--repetitions", type=int, default=3)
+    a.add_argument("--retrieval", choices=["bm25", "titre", "fusion"], default="bm25")
     a.add_argument("--top", type=int, default=3)
     a.add_argument("--n-predict", type=int, default=200)
     a.add_argument("--modele", default=str(MODELE))
@@ -136,6 +137,25 @@ def principal() -> int:
     vocab = [str(x) for x in d["vocab"]]
     df = {t: int(n) for t, n in zip(vocab, np.diff(d["indptr"]))}
     meta = idx.docs
+    # le retrieval par titre : les jetons du chemin (titre + auteur), pondérés par l'IDF
+    import math
+    N = len(meta)
+    idf = {t: math.log(1.0 + N / (1.0 + n)) for t, n in df.items()}
+    titre_toks = [set(tokeniser(d.get("relpath") or "")) for d in meta]
+
+    def top_titre(toks, k):
+        scores = [(sum(idf.get(t, 0.0) for t in toks if t in titre_toks[i]), i)
+                  for i in range(N)]
+        scores.sort(reverse=True)
+        return [(i, sc) for sc, i in scores[:k]]
+
+    def rrf(listes, k=60):
+        acc = {}
+        for liste in listes:
+            for r, (i, _) in enumerate(liste, 1):
+                acc[i] = acc.get(i, 0.0) + 1.0 / (k + r)
+        return sorted(acc.items(), key=lambda x: -x[1])[:args.top]
+
     tous = items(meta, termes, df, args.n_auteur, args.n_mot)
     choisis = tous[:args.n]
     print(f"{len(tous)} questions construites · {len(choisis)} retenues "
@@ -154,7 +174,12 @@ def principal() -> int:
                 srv = Serveur(args.modele, args.port)
                 srv.attendre()
             toks = mots_requete(q["question"])
-            top = idx.bm25(toks, args.top)
+            if args.retrieval == "titre":
+                top = top_titre(toks, args.top)
+            elif args.retrieval == "fusion":
+                top = rrf([idx.bm25(toks, 50), top_titre(toks, 50)])
+            else:
+                top = idx.bm25(toks, args.top)
             ids = [idx.docs[i]["id"] for i, _ in top]
             rangs = [r + 1 for r, (i, _) in enumerate(top) if idx.docs[i]["id"] == q["doc_id"]]
             morceaux = []
@@ -208,6 +233,7 @@ def principal() -> int:
           "ms_moyen": round(sum(r["ms"] for r in res) / n, 1)}
     sortie = {"schema": "drave.banc-rag", "version": 1, "date": "2026-11-30",
               "dispositif": {"modele": pathlib.Path(args.modele).name, "top": args.top,
+                              "retrieval": args.retrieval,
                               "repetitions": args.repetitions, "temperature": 0.0,
                               "passages": True, "n_predict": args.n_predict},
               "agregat": ag, "questions": res}
