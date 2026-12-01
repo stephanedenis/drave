@@ -47,6 +47,10 @@
 
 ## Ce qui est en cours
 
+**Clôture de la session fermée (01/12).** Archives de **4 sessions**, journal 28/11, correctifs
+(`deepseek-flash`, or_roles, tests) et **32 JSON** du banc de nuit committés (`485853b8c`) ; le
+banc du palier 1 s'agrège.
+
 **Phase D — le RAG mesuré (30/11 13 h).** **50 questions** « qui a écrit X ? » (gold = l'auteur du
 chemin), **3 répétitions** à 0 °C, le 3 B : **retrieval@3 70 %**, **réponse@1 60 %**, **citation@1
 58 %**, **fidélité@1 98 %** (le contrôle de citation attrape les noms/chiffres absents), **199 ms**
@@ -77,7 +81,7 @@ distincts** (16 563 fichiers signés, **9 228 copies repliées par le hash RSN**
 299 329 termes, 4,06 M paires, 29,8 Mo) et la recherche **BM25** : **MRR@10 0,8917**, **P@5
 0,95** sur 20 requêtes étiquetées, **0,3 ms** par requête ; le dédoublonnage par le hash **divise
 l'index par deux et améliore le MRR** (0,8267 → 0,8917) ; le **bonus de titre** vaut **+0,098** ;
-le contrôle négatif rend **0** ; les **285 OCR** passent de **0/5 à 5/5** (MRR 0,9) ; **accents** 4/4 ; **10 questions réelles : 7/10** pertinentes (les erreurs sont lexicales ; **la non-réponse n'est pas un seuil** (scores réels 7,07–24,85 contre absents 12,30–22,32) ; le **sens ne classe pas** (fusion 0,835, rerank 0,871/0,793, sens seul 0,0 contre BM25 0,8917). La **veille**
+le contrôle négatif rend **0** ; **10 questions réelles : 7/10** pertinentes (les erreurs sont lexicales ; **la non-réponse n'est pas un seuil** (scores réels 7,07–24,85 contre absents 12,30–22,32) ; le **sens ne classe pas** (fusion 0,835, rerank 0,871/0,793, sens seul 0,0 contre BM25 0,8917). La **veille**
 (`tools/veille_biblio.py`) est **testée** (2 fichiers → 2 RSN → cherchables). `drave index-livre`,
 `search-livre`, `etat-biblio`, `serve-recherche` (HTTP). [Fiche](../../reports/rapport-recherche-quotidien.md) ·
 [JSON](../../reports/recherche-quotidien.json) · [plan d'usage](../pilotage/utilisation.md).
@@ -89,8 +93,7 @@ mot par mot sur 3 textes anglais sur 4 : Mandarin **0,447** (**p 0,0003**), *cor
 p 0,0008** ; le **mélange** effondre le taux (**p 0,0001**). La table est **gelée dans un fichier committé avant les runs** (sha256 `737a72d6…`), rejouée
 par `--table` à taux **identiques**. Sur
 **7 textes OCR anglais** (ré-OCRés) : réunis **1 552 observables, 0,511 contre 0,150** (**p 0,0005**),
-cosinus **0,9018** (**p 0,0245**). Négatifs nommés : UDHR anglais
-**0/40**, cosinus groupé **p 0,064** (avant l'OCR). [Fiche](../../reports/rapport-pont-dhatu-v14.md) ·
+cosinus **0,9018** (**p 0,0245**). [Fiche](../../reports/rapport-pont-dhatu-v14.md) ·
 [JSON](../../reports/pont-dhatu-v14.json) · [OCR](../../reports/pont-dhatu-v14-ocr-pool.json) ·
 [outil](../../tools/dhatu_v14.py).
 
