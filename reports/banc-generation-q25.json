@@ -1,0 +1,759 @@
+{
+ "modele": "work/nuit-26-11/q25.pt",
+ "aleatoire": false,
+ "n": 128,
+ "vocabulaire": 50000,
+ "reglages": {
+  "greedy": {
+   "mots_valides": 0.9552,
+   "distinct_2": 0.5457,
+   "repetition": 11,
+   "echo": 0.1363,
+   "octets": 2560,
+   "secondes": 22.71,
+   "octets_s": 112.7,
+   "echantillons": [
+    {
+     "mots": 24,
+     "mots_valides": 0.9583,
+     "distinct_2": 0.7826,
+     "repetition": 2,
+     "echo": 0.21052631578947367,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays de la Révolution française. Le pays de la Révolution française est constitué de deux communautés de communautés de commu",
+     "octets": 128
+    },
+    {
+     "mots": 31,
+     "mots_valides": 1.0,
+     "distinct_2": 0.5333,
+     "repetition": 3,
+     "echo": 0.10714285714285714,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, le groupe se produit à la fin des années 1950 et le groupe se produit à la fin des années 1960. Le groupe se produit à la",
+     "octets": 128
+    },
+    {
+     "mots": 29,
+     "mots_valides": 0.9655,
+     "distinct_2": 0.8571,
+     "repetition": 2,
+     "echo": 0.04,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois le contrat de la saison 2007-2008. Il a été conservé au Musée des arts de Londres en 1999 et a été conservé au Musée de",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 24,
+     "mots_valides": 0.9583,
+     "distinct_2": 0.7826,
+     "repetition": 2,
+     "echo": 0.21052631578947367,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays de la Révolution française. Le pays de la Révolution française est constitué de deux communautés de communautés de commu",
+     "octets": 128
+    },
+    {
+     "mots": 31,
+     "mots_valides": 1.0,
+     "distinct_2": 0.5333,
+     "repetition": 3,
+     "echo": 0.10714285714285714,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, le groupe se produit à la fin des années 1950 et le groupe se produit à la fin des années 1960. Le groupe se produit à la",
+     "octets": 128
+    },
+    {
+     "mots": 29,
+     "mots_valides": 0.9655,
+     "distinct_2": 0.8571,
+     "repetition": 2,
+     "echo": 0.04,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois le contrat de la saison 2007-2008. Il a été conservé au Musée des arts de Londres en 1999 et a été conservé au Musée de",
+     "octets": 128
+    },
+    {
+     "mots": 29,
+     "mots_valides": 0.8966,
+     "distinct_2": 0.5357,
+     "repetition": 3,
+     "echo": 0.21428571428571427,
+     "prompt": "Le chat",
+     "texte": "Le chat de la commune est le seul chat de la commune de Lescourt et de Lescourt et de Lescourt. Le chat de la commune est de . Le chat ",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9583,
+     "distinct_2": 0.7391,
+     "repetition": 2,
+     "echo": 0.22727272727272727,
+     "prompt": "La mer",
+     "texte": "La mer de La Chaudière est un monument historique situé dans le département de la Meuse. Localisation La mer de La Chaudière est s",
+     "octets": 128
+    },
+    {
+     "mots": 30,
+     "mots_valides": 0.9667,
+     "distinct_2": 0.6207,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent de la finale de la Coupe du monde de football 2009 et de la finale de la Coupe du monde de football 2009. Le , il est transfér",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.9259,
+     "distinct_2": 0.7308,
+     "repetition": 2,
+     "echo": 0.13043478260869565,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de construire un premier ministre de la ville de Leipzig et de la construction de la ville de Leipzig. Le gouvernement a été ",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 0.6522,
+     "repetition": 3,
+     "echo": 0.0,
+     "prompt": "Paris est",
+     "texte": "Paris est un acteur français. Biographie Filmographie Cinéma 1999 : Le Prince de la mort (The Prince de la mort (The Prince de la mort ",
+     "octets": 128
+    },
+    {
+     "mots": 16,
+     "mots_valides": 0.9375,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme politique américain (1992) Annexes Notes et références Liens externes Articles connexes Catégorie:Personnalité politique a",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 1.0,
+     "distinct_2": 0.2692,
+     "repetition": 4,
+     "echo": 0.52,
+     "prompt": "La musique",
+     "texte": "La musique de la composition de la chanson La musique de la composition de la chanson La musique de la chanson La musique de la chanson La",
+     "octets": 128
+    },
+    {
+     "mots": 29,
+     "mots_valides": 1.0,
+     "distinct_2": 0.3214,
+     "repetition": 4,
+     "echo": 0.0,
+     "prompt": "Le livre",
+     "texte": "Le livre de la maison de la première femme de la maison de la première femme de la maison de la première femme de la maison de la pre",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 1.0,
+     "distinct_2": 0.6667,
+     "repetition": 3,
+     "echo": 0.20833333333333334,
+     "prompt": "La guerre",
+     "texte": "La guerre de Sécession est la plus grande de la guerre de Sécession. Le , le commandant de la guerre de Sécession est libéré par le ",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 0.3043,
+     "repetition": 4,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie de la communauté de communes de la communauté de communes de la communauté de communes de la communauté de communes de la c",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9231,
+     "distinct_2": 0.8,
+     "repetition": 2,
+     "echo": 0.125,
+     "prompt": "Le sport",
+     "texte": "Le sport de la chanson a été produit par le groupe de musique de la chanson avec le producteur George Bennett et le groupe de musique ",
+     "octets": 128
+    },
+    {
+     "mots": 19,
+     "mots_valides": 0.8947,
+     "distinct_2": 0.6667,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "La science",
+     "texte": "La science est professeure de mathématiques à l'Université de Louvain. Elle est professeure de mathématiques à l'Université de Louva",
+     "octets": 128
+    },
+    {
+     "mots": 37,
+     "mots_valides": 1.0,
+     "distinct_2": 0.1944,
+     "repetition": 8,
+     "echo": 0.2571428571428571,
+     "prompt": "La ville",
+     "texte": "La ville de La Palme et de La Palme et de La Palme et de La Palme et de La Palme et de La Palme et de La Palme et de La Palme et de La P",
+     "octets": 128
+    },
+    {
+     "mots": 37,
+     "mots_valides": 1.0,
+     "distinct_2": 0.1389,
+     "repetition": 11,
+     "echo": 0.0,
+     "prompt": "Le temps",
+     "texte": "Le temps de la cour de la cour de la cour de la cour de la cour de la cour de la cour de la cour de la cour de la cour de la cour de la ",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.76,
+     "distinct_2": 0.4167,
+     "repetition": 3,
+     "echo": 0.13043478260869565,
+     "prompt": "La vie",
+     "texte": "La vie de la princesse Catherine de Bretagne et de la princesse Catherine de Bretagne et de la princesse Catherine de Bretagne et de l",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9615,
+     "distinct_2": 0.32,
+     "repetition": 4,
+     "echo": 0.2222222222222222,
+     "prompt": "Le monde",
+     "texte": "Le monde de la communication est de . Le monde de la communication est de . Le monde de la communication est de . Le monde de la communi",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.9565,
+     "distinct_2": 0.3636,
+     "repetition": 5,
+     "echo": 0.3333333333333333,
+     "prompt": "La question",
+     "texte": "La question de la protection de la construction de la construction de la construction de la construction de la construction de la construct",
+     "octets": 128
+    }
+   ]
+  },
+  "top40_0.8": {
+   "mots_valides": 0.8911,
+   "distinct_2": 0.9555,
+   "repetition": 2,
+   "echo": 0.0604,
+   "octets": 2560,
+   "secondes": 22.99,
+   "octets_s": 111.4,
+   "echantillons": [
+    {
+     "mots": 25,
+     "mots_valides": 0.76,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.09523809523809523,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysage de la Shoah normande et constitue le site International Union pour le pays (LELP) de Clausus Clausus (État de Saint-Louis) ",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.92,
+     "distinct_2": 0.9167,
+     "repetition": 2,
+     "echo": 0.13043478260869565,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, il rejoint le DC Stuttgart, qui est l'un des plus actifs de l'État, le . La construction importante située dans les années ",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.92,
+     "distinct_2": 0.9583,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois sénécession de la campagne du Pays hôte de l'année troisième du pays avant 1980, conseillant à la suite de l'assemblée d",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 25,
+     "mots_valides": 0.76,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.09523809523809523,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysage de la Shoah normande et constitue le site International Union pour le pays (LELP) de Clausus Clausus (État de Saint-Louis) ",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.92,
+     "distinct_2": 0.9167,
+     "repetition": 2,
+     "echo": 0.13043478260869565,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, il rejoint le DC Stuttgart, qui est l'un des plus actifs de l'État, le . La construction importante située dans les années ",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.92,
+     "distinct_2": 0.9583,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois sénécession de la campagne du Pays hôte de l'année troisième du pays avant 1980, conseillant à la suite de l'assemblée d",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.8,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.043478260869565216,
+     "prompt": "Le chat",
+     "texte": "Le chat de Niort-Flandre, le cadre de la brève de chatch Capte du monde de Centre en automne 2013. Il permet aux États-Unis en obtena",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.9643,
+     "distinct_2": 0.9259,
+     "repetition": 1,
+     "echo": 0.11538461538461539,
+     "prompt": "La mer",
+     "texte": "La mer Europe après la recherche du moment, dit que la mer émerge ou encore de vie profonde et du moment il est donné en 1820 à Ap",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.6818,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent à Haguenaum et Wradin. Concert Messings et porten dans un comté appelé Wradin. Le mot « Forrerero » est appelé « Forrero",
+     "octets": 128
+    },
+    {
+     "mots": 29,
+     "mots_valides": 0.931,
+     "distinct_2": 0.9643,
+     "repetition": 1,
+     "echo": 0.11538461538461539,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de se rendre à son renfort. Devenu le premier ministre en 1927 se rend à la fin du , le gouvernement roi Philippe III, par un",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9583,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.045454545454545456,
+     "prompt": "Paris est",
+     "texte": "Paris est un parasite et femme politique belge de commerce originaire de Clermont, puis en 1982, elle est élue de cette distinction en B",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9091,
+     "distinct_2": 0.9524,
+     "repetition": 1,
+     "echo": 0.1,
+     "prompt": "Un homme",
+     "texte": "Un homme avec un femme dans le plus gris notamment dont le plus grand siècle porte un univers d'un compressionnaire de l'approvisionnai",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9091,
+     "distinct_2": 0.9524,
+     "repetition": 1,
+     "echo": 0.15,
+     "prompt": "La musique",
+     "texte": "La musique de Valentina est une chanson de la musique, reliant son chansonnier et son performance, devenue violente solent surnommée la m",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.7619,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le livre",
+     "texte": "Le livre urbain américain lui-même de Lewin Hessler. En 1965, George Bachelor et Alilett, elle contient aussi des produits de l'animat",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.88,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.043478260869565216,
+     "prompt": "La guerre",
+     "texte": "La guerre russo-polonaise et la colonisation avec les Allemands contre les États de Berg et les colons de sa colonie de Northern et de N",
+     "octets": 128
+    },
+    {
+     "mots": 20,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.05263157894736842,
+     "prompt": "L'économie",
+     "texte": "L'économie de santé et de ressources humaines et sociales à l'économie traditionnelle. Le consensus des matériaux rend la plupart des ",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.9259,
+     "distinct_2": 0.9231,
+     "repetition": 1,
+     "echo": 0.08,
+     "prompt": "Le sport",
+     "texte": "Le sport est concentré sur le survenu en souté de la municipalité de la prière de la gare. Origines du stadion De 1949 à 1950, le T",
+     "octets": 128
+    },
+    {
+     "mots": 19,
+     "mots_valides": 1.0,
+     "distinct_2": 0.9444,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La science",
+     "texte": "La science est internationale et au départ des associations au sein de l'Institut des associations commerciales de l'Éducation nationale",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9167,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.045454545454545456,
+     "prompt": "La ville",
+     "texte": "La ville de San Francisco a été désignée comme la plus haute d'entrée dans le comté de Mayotte, lors du recensement général de M",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.96,
+     "distinct_2": 0.875,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Le temps",
+     "texte": "Le temps a par exemple fait partie de la famille royale de la famille Roche ; décrivant la fin de la guerre de Septières ; décrit son",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.7826,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.047619047619047616,
+     "prompt": "La vie",
+     "texte": "La vie sublombant est une arabe à la mer avec un parc vert comme transfronte, et de ce jardin. thumb|300px|100px| Ami Gudman Mitsuyuk",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.8846,
+     "distinct_2": 0.88,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le monde",
+     "texte": "Le monde de la Chatte de la Savoie qui s'est vraiment affronté au début de 1654 au Prix Lions de l'inscription de la Pophyrolle de la ",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.9565,
+     "distinct_2": 0.8182,
+     "repetition": 2,
+     "echo": 0.14285714285714285,
+     "prompt": "La question",
+     "texte": "La question de l'intégration en principes du système social et de la présentation de l'insuline de la présentation de la prière de l'a",
+     "octets": 128
+    }
+   ]
+  },
+  "top20_0.5": {
+   "mots_valides": 0.9169,
+   "distinct_2": 0.8218,
+   "repetition": 8,
+   "echo": 0.0867,
+   "octets": 2560,
+   "secondes": 22.95,
+   "octets_s": 111.5,
+   "echantillons": [
+    {
+     "mots": 28,
+     "mots_valides": 0.8929,
+     "distinct_2": 0.7407,
+     "repetition": 2,
+     "echo": 0.2,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays de la Révolution française du , par le ministère de la Défense de la France et de la République française du , par le gou",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.9643,
+     "distinct_2": 0.9259,
+     "repetition": 1,
+     "echo": 0.04,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, dans le film de 1957, ont pu de dater en 2009 l'année suivante. En 2009, le premier film de la série télévisée Expus est ",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 1.0,
+     "distinct_2": 0.9615,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois sacré championne du monde de course en moto en 1997 en remportant le trophée du championnat du monde par équipes, et celle d",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 28,
+     "mots_valides": 0.8929,
+     "distinct_2": 0.7407,
+     "repetition": 2,
+     "echo": 0.2,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays de la Révolution française du , par le ministère de la Défense de la France et de la République française du , par le gou",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.9643,
+     "distinct_2": 0.9259,
+     "repetition": 1,
+     "echo": 0.04,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, dans le film de 1957, ont pu de dater en 2009 l'année suivante. En 2009, le premier film de la série télévisée Expus est ",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 1.0,
+     "distinct_2": 0.9615,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois sacré championne du monde de course en moto en 1997 en remportant le trophée du championnat du monde par équipes, et celle d",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.8929,
+     "distinct_2": 0.8148,
+     "repetition": 2,
+     "echo": 0.15384615384615385,
+     "prompt": "Le chat",
+     "texte": "Le chat de Marle est un chat de la compagnie des chats de l'armée américaine au Canada et au Canada. Le chat est un chat avec les cha",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9231,
+     "distinct_2": 0.88,
+     "repetition": 2,
+     "echo": 0.20833333333333334,
+     "prompt": "La mer",
+     "texte": "La mer est la suite de la plus grande majorité de la plage du Trias nord, avec la distribution de la plage de l'Organisation des math",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 1.0,
+     "distinct_2": 0.6538,
+     "repetition": 3,
+     "echo": 0.08333333333333333,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent plusieurs parties de la série de films de la série de films de la série télévisée Les Enfants de personnages et de la sé",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.88,
+     "repetition": 2,
+     "echo": 0.2608695652173913,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de se présenter à l'élection de 1797. Le , le gouvernement a été renommé en 1799 par le gouvernement de la république de",
+     "octets": 128
+    },
+    {
+     "mots": 19,
+     "mots_valides": 0.4737,
+     "distinct_2": 0.5556,
+     "repetition": 8,
+     "echo": 0.0,
+     "prompt": "Paris est",
+     "texte": "Paris est un producteur et acteur français. Biographie Bernard Bernard Bernard Bernard Bernard Bernard Bernard Bernard Bernard Bernard B",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9545,
+     "distinct_2": 0.9048,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme politique américain, exerce à la direction de la profession de la Seconde Guerre mondiale, de la Société des États-Unis et",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9583,
+     "distinct_2": 0.8261,
+     "repetition": 2,
+     "echo": 0.18181818181818182,
+     "prompt": "La musique",
+     "texte": "La musique en préparatique de la fin de l'époque du spectacle des artistes automobiles et à la concentration de la fin de la sécurité",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9615,
+     "distinct_2": 0.56,
+     "repetition": 3,
+     "echo": 0.04,
+     "prompt": "Le livre",
+     "texte": "Le livre de la racine est de . Description vignette|gauche|Le livre de la revue de la racine en 2025. La racine est de la racine en 2025",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.7143,
+     "distinct_2": 0.95,
+     "repetition": 1,
+     "echo": 0.09090909090909091,
+     "prompt": "La guerre",
+     "texte": "La guerre de Sécession de Berlin 1946-1947 : La Légion d'Arménie 1947-1948 : Le Coup de cœur de la Révolution de Berlin 1948-1949 : ",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.9524,
+     "distinct_2": 0.9,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie de l'agriculture et de l'agriculture en Allemagne. Son travail est de marbre et de plusieurs établissements dans les années 1",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.9259,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.16,
+     "prompt": "Le sport",
+     "texte": "Le sport a pris le nom de sport avec le club de la Ligue d'amiral dans le championnat d'Afrique de junior 2007. Il fait ses débuts avec",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.9524,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La science",
+     "texte": "La science, le prince passe à l'établissement d'une certaine autorité de l'Anneau. En 1617, il est professeur de philosophie à l'unive",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.96,
+     "distinct_2": 0.8333,
+     "repetition": 2,
+     "echo": 0.13043478260869565,
+     "prompt": "La ville",
+     "texte": "La ville de Saint-Aubin-du-Port est située sous la forme de commune de La Grange à l'est de l'ancien commune de La Grange à l'ouest d",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le temps",
+     "texte": "Le temps est décrit comme étant partiellement dans les principales auteurs de plus de de longue date de 1965. Les fouilles sont plus a",
+     "octets": 128
+    },
+    {
+     "mots": 29,
+     "mots_valides": 0.931,
+     "distinct_2": 0.8929,
+     "repetition": 1,
+     "echo": 0.18518518518518517,
+     "prompt": "La vie",
+     "texte": "La vie avant le début de la guerre de Sécession de 1927, le capitaine de l'état de la Sarthe de la Garde à la Cour État de la Gar",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.9286,
+     "distinct_2": 0.4074,
+     "repetition": 6,
+     "echo": 0.0,
+     "prompt": "Le monde",
+     "texte": "Le monde de la rivière est de la rivière Magnus et la rivière de la rivière de la rivière de la rivière de la rivière de la rivi�",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.9524,
+     "distinct_2": 0.75,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "La question",
+     "texte": "La question du contre-la-montre par équipes locales du Championnat du monde de football Équipe du Championnat du monde de football Équip",
+     "octets": 128
+    }
+   ]
+  }
+ },
+ "prompts": [
+  "La France est un pays",
+  "Dans les années 1950",
+  "Il était une fois",
+  "Le chat",
+  "La mer",
+  "Les enfants jouent",
+  "Le gouvernement a décidé",
+  "Paris est",
+  "Un homme",
+  "La musique",
+  "Le livre",
+  "La guerre",
+  "L'économie",
+  "Le sport",
+  "La science",
+  "La ville",
+  "Le temps",
+  "La vie",
+  "Le monde",
+  "La question"
+ ]
+}

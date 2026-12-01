@@ -1,0 +1,759 @@
+{
+ "modele": "work/nuit-26-11/q15.pt",
+ "aleatoire": false,
+ "n": 128,
+ "vocabulaire": 50000,
+ "reglages": {
+  "greedy": {
+   "mots_valides": 0.9495,
+   "distinct_2": 0.5493,
+   "repetition": 8,
+   "echo": 0.1463,
+   "octets": 2560,
+   "secondes": 23.32,
+   "octets_s": 109.8,
+   "echantillons": [
+    {
+     "mots": 33,
+     "mots_valides": 0.8485,
+     "distinct_2": 0.4375,
+     "repetition": 4,
+     "echo": 0.42857142857142855,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays de la commune de La France et de la commune de La France et de la commune de La France et de La France. Le patrimoine est dans ",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 1.0,
+     "distinct_2": 0.8519,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, le concept de la série a été écrit par le groupe de rock alternatif américain All Stars et le groupe de rock alternatif a",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.9643,
+     "distinct_2": 0.6667,
+     "repetition": 4,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois le premier album de la chanson de l'album de la chanson de l'album de l'album de l'album de l'année 1988. Le groupe est compos",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 33,
+     "mots_valides": 0.8485,
+     "distinct_2": 0.4375,
+     "repetition": 4,
+     "echo": 0.42857142857142855,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays de la commune de La France et de la commune de La France et de la commune de La France et de La France. Le patrimoine est dans ",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 1.0,
+     "distinct_2": 0.8519,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, le concept de la série a été écrit par le groupe de rock alternatif américain All Stars et le groupe de rock alternatif a",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.9643,
+     "distinct_2": 0.6667,
+     "repetition": 4,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois le premier album de la chanson de l'album de la chanson de l'album de l'album de l'album de l'année 1988. Le groupe est compos",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.963,
+     "distinct_2": 0.5385,
+     "repetition": 2,
+     "echo": 0.12,
+     "prompt": "Le chat",
+     "texte": "Le chat est le chat est le plus courant de la cour de la principauté de La Constitution de la cour de la principauté de La Constituti",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.24,
+     "repetition": 7,
+     "echo": 0.3333333333333333,
+     "prompt": "La mer",
+     "texte": "La mer de la Chartreuse de la Chartreuse de la Chartreuse de la Chartreuse de la Chartreuse de la Chartreuse de la Chartreuse de la Ch",
+     "octets": 128
+    },
+    {
+     "mots": 32,
+     "mots_valides": 1.0,
+     "distinct_2": 0.4194,
+     "repetition": 8,
+     "echo": 0.0,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent le rôle de la maison de la famille de la famille de Marie de Marie de Marie de Marie de Marie de Marie de Marie de Marie de Ma",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.48,
+     "repetition": 5,
+     "echo": 0.045454545454545456,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de retrouver le pouvoir de la construction de la construction de la construction de la construction de la construction de la co",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 1.0,
+     "distinct_2": 0.619,
+     "repetition": 3,
+     "echo": 0.0,
+     "prompt": "Paris est",
+     "texte": "Paris est un ancien couvent des Allemands de la Résistance française et de la Résistance française et de la Résistance française. I",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.7273,
+     "distinct_2": 0.9048,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme d'affaires de la famille de la famille des Philippines. Le couple a deux enfants : Anna (1917-1920), Anna (1917-1922), Anna (19",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 1.0,
+     "distinct_2": 0.3333,
+     "repetition": 6,
+     "echo": 0.34615384615384615,
+     "prompt": "La musique",
+     "texte": "La musique de la composition est la composition de la chanson de la chanson de la chanson de la chanson de la chanson de la chanson de la ",
+     "octets": 128
+    },
+    {
+     "mots": 31,
+     "mots_valides": 0.9677,
+     "distinct_2": 0.3333,
+     "repetition": 6,
+     "echo": 0.0,
+     "prompt": "Le livre",
+     "texte": "Le livre de la poésie est de la poésie et de la poésie est de la poésie et de la poésie est de la poésie. La poésie est de la po�",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.68,
+     "repetition": 3,
+     "echo": 0.2,
+     "prompt": "La guerre",
+     "texte": "La guerre de Sécession est la fin de la guerre de Sécession et de la guerre de Sécession de 1870. Le , le gouvernement de Sécession e",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.92,
+     "distinct_2": 0.8333,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie de la province de Liège est constituée de deux pays dont le plus grand pays de la province de Liège. Le pays est constitué ",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 0.4348,
+     "repetition": 5,
+     "echo": 0.2727272727272727,
+     "prompt": "Le sport",
+     "texte": "Le sport de la médaille d'argent est le troisième et le troisième et le troisième et le troisième et le troisième et le troisième",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.9524,
+     "distinct_2": 0.4,
+     "repetition": 3,
+     "echo": 0.3684210526315789,
+     "prompt": "La science",
+     "texte": "La science de la série télévisée américaine La science de la série télévisée américaine La science de la série télévisée am�",
+     "octets": 128
+    },
+    {
+     "mots": 33,
+     "mots_valides": 0.8788,
+     "distinct_2": 0.4062,
+     "repetition": 4,
+     "echo": 0.12903225806451613,
+     "prompt": "La ville",
+     "texte": "La ville est construite en 1927 par le comte de La Haye et le comte de La Haye et le comte de La Haye et le comte de La Haye et le comte",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.963,
+     "distinct_2": 0.7692,
+     "repetition": 2,
+     "echo": 0.04,
+     "prompt": "Le temps",
+     "texte": "Le temps de la commune est déclaré par le parti de la communauté de communes du Pays de Galles et de la communauté de communes de la",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.84,
+     "distinct_2": 0.7917,
+     "repetition": 2,
+     "echo": 0.08695652173913043,
+     "prompt": "La vie",
+     "texte": "La vie de la province de Liège est considérée comme la province de Liège en 1922. Le comté de Liège est constitué de deux comt�",
+     "octets": 128
+    },
+    {
+     "mots": 29,
+     "mots_valides": 0.9655,
+     "distinct_2": 0.6071,
+     "repetition": 3,
+     "echo": 0.2222222222222222,
+     "prompt": "Le monde",
+     "texte": "Le monde est un monde de transport en commun et le monde est un monde de transport en commun de la commune de Barbenz. Le monde est un m",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.24,
+     "repetition": 7,
+     "echo": 0.3333333333333333,
+     "prompt": "La question",
+     "texte": "La question de la production de la production de la production de la production de la production de la production de la production de la pr",
+     "octets": 128
+    }
+   ]
+  },
+  "top40_0.8": {
+   "mots_valides": 0.8697,
+   "distinct_2": 0.9924,
+   "repetition": 1,
+   "echo": 0.0316,
+   "octets": 2560,
+   "secondes": 23.73,
+   "octets_s": 107.9,
+   "echantillons": [
+    {
+     "mots": 30,
+     "mots_valides": 0.8667,
+     "distinct_2": 0.931,
+     "repetition": 1,
+     "echo": 0.12,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays de la Tanzanie en bordure de la station Hunanumit attribuée à la fin du même titre sous le nom de Maya Aleksandra et le nom ",
+     "octets": 128
+    },
+    {
+     "mots": 19,
+     "mots_valides": 0.4737,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950-07 : Drake Dance : Ándrea Danse : Sala Direction artistique : Amantha Carson Photographie : Jan Louis Montage : Gilles Petite-",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9545,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois sa championne du monde de participation au niveau international. Déroulement Le , alors que le Pâtin international d'usage es",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 30,
+     "mots_valides": 0.8667,
+     "distinct_2": 0.931,
+     "repetition": 1,
+     "echo": 0.12,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays de la Tanzanie en bordure de la station Hunanumit attribuée à la fin du même titre sous le nom de Maya Aleksandra et le nom ",
+     "octets": 128
+    },
+    {
+     "mots": 19,
+     "mots_valides": 0.4737,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950-07 : Drake Dance : Ándrea Danse : Sala Direction artistique : Amantha Carson Photographie : Jan Louis Montage : Gilles Petite-",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9545,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois sa championne du monde de participation au niveau international. Déroulement Le , alors que le Pâtin international d'usage es",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.8333,
+     "distinct_2": 0.9565,
+     "repetition": 1,
+     "echo": 0.18181818181818182,
+     "prompt": "Le chat",
+     "texte": "Le chat regroupant le corps de fumelage de porie, l'eau dans la région de l'océan Indien. Apparmi le diamètre de la Compara, le chat",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.8095,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.05263157894736842,
+     "prompt": "La mer",
+     "texte": "La mer Admirale (les deux frères de Lille, avec tournée étrangère et Bourgogne) était une maison automobile du mamba (la machine ",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent dans de logements à l'époque du bras de l'Union soviétique, car ils présentent le homme de prêtre. Ils sont pourvus par le",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de rejoindre l'autorité et les matériaux de bâtiments en 1901. La base de données est écrite par l'autorité en 1921 et la",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.8696,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.045454545454545456,
+     "prompt": "Paris est",
+     "texte": "Paris est racheté par de nombreux auteurs de pionnier, et le débat du Palin des Éditions Français. Le , il est nommé Francis Aubert,",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.7826,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme est probablement dessiné par l'architecte Dirk Mc Cardis et son beau-père Marion Regell de la propriété. De nos jours, le d",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9091,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La musique",
+     "texte": "La musique est actuellement composée de cinq petites et se retransmettant autour de trois femmes de voix ; elle se concentra effectuée e",
+     "octets": 128
+    },
+    {
+     "mots": 20,
+     "mots_valides": 0.85,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.045454545454545456,
+     "prompt": "Le livre",
+     "texte": "Le livre de Luyèle Larmelle est corrière de plusieurs étudiants « Les Contributions », depuis 2011 et « Le destin du plaisir », d",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.7692,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.041666666666666664,
+     "prompt": "La guerre",
+     "texte": "La guerre du Congo au Moyen Âge (Tanguy Diament Au premier arbitre de Gongo) de 1598 à 1597, le Relais Malanda a occupé la poste supé",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.8846,
+     "distinct_2": 0.96,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie du village se trouve à de Kolíčevo et à de Pinách dans la province de Voïvodine. Il était aussi un le chef-lieu de la mu",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.96,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le sport",
+     "texte": "Le sport a été l'un des deux clubs professionnels du Brésil en 1980. La première division a eu lieu en 1990. Historique La semaine p",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9091,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.05,
+     "prompt": "La science",
+     "texte": "La science du génitement allemand de la dénomination métropolitaine du nom et a été publié à son retrait, le génétique est exploi",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.8148,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La ville",
+     "texte": "La ville abrite le massif des Pyrénées et le Sarter. Le parc est situé au cœur de l'entrée de Grand Nigel au sud de Hamoe en Bretag",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.913,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.047619047619047616,
+     "prompt": "Le temps",
+     "texte": "Le temps de toutes les œuvres du mambrique est le nom de l'instrument. Différentes fois partie du mammoritzeliement et du groupe de la",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.9565,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.047619047619047616,
+     "prompt": "La vie",
+     "texte": "La vie montre la montée du pistolet de l'amour est consacrée en 1988. Le pistolet sélectionne les chaussures et dont il est enterr�",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9091,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le monde",
+     "texte": "Le monde : la prise de recherche avec la liberté des cultures de Propertagoniste du Montever où la liaison des entraîne les fondation",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.9286,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La question",
+     "texte": "La question est de 5 à 7 après ses quelques moteurs de lecture et de réaménager. De fait, elle a été construite en 1997 à Tokyo en 1",
+     "octets": 128
+    }
+   ]
+  },
+  "top20_0.5": {
+   "mots_valides": 0.9363,
+   "distinct_2": 0.8694,
+   "repetition": 4,
+   "echo": 0.08,
+   "octets": 2560,
+   "secondes": 23.65,
+   "octets_s": 108.2,
+   "echantillons": [
+    {
+     "mots": 28,
+     "mots_valides": 0.8214,
+     "distinct_2": 0.8889,
+     "repetition": 2,
+     "echo": 0.30434782608695654,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays de l'Australie de la Loire. La géographie de la commune est située au sud de la commune de Barbezinie. Le pays est aujourd'hu",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, le conseil municipal de l'Institut de recherche et de communication municipale. La commune est située au contour de la ville ",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.96,
+     "distinct_2": 0.875,
+     "repetition": 2,
+     "echo": 0.047619047619047616,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois sélectionné lors de la saison 2018-2019. Il remporta le championnat du monde de Stockholm en 2020 et le championnat du monde ",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 28,
+     "mots_valides": 0.8214,
+     "distinct_2": 0.8889,
+     "repetition": 2,
+     "echo": 0.30434782608695654,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays de l'Australie de la Loire. La géographie de la commune est située au sud de la commune de Barbezinie. Le pays est aujourd'hu",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, le conseil municipal de l'Institut de recherche et de communication municipale. La commune est située au contour de la ville ",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.96,
+     "distinct_2": 0.875,
+     "repetition": 2,
+     "echo": 0.047619047619047616,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois sélectionné lors de la saison 2018-2019. Il remporta le championnat du monde de Stockholm en 2020 et le championnat du monde ",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9583,
+     "distinct_2": 0.9565,
+     "repetition": 1,
+     "echo": 0.045454545454545456,
+     "prompt": "Le chat",
+     "texte": "Le chat est de couleur brillante est un chevet à couleur brillante. Les cheveux à chevet sont placés dans le plus grand nombre d'imp",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.88,
+     "distinct_2": 0.9167,
+     "repetition": 2,
+     "echo": 0.08695652173913043,
+     "prompt": "La mer",
+     "texte": "La mer de Cincinnati est une commune rurale en région Centre-Val de Loire. Géographie Le village est situé au climat de la mer de C",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.88,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.045454545454545456,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent le premier et le chanteur Jacques Van der Les Antilles sans participation au concert de la montée de l'album de Singapour, en ",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.963,
+     "distinct_2": 0.8462,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de la commission du projet de la société de mise en œuvre de l'école d'assurance du projet de la Mission de Bruxelles. Sur ",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9167,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.09090909090909091,
+     "prompt": "Paris est",
+     "texte": "Paris est un homme politique français né le à Paris. Il est porte-parole de Rome en 1910. Biographie Débuts et formation Karl von Die",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.9259,
+     "distinct_2": 0.8077,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme de logique et de la région de Melle. Il a participé au montant de la faille de la République de Melle. Il a été également",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.52,
+     "repetition": 4,
+     "echo": 0.32,
+     "prompt": "La musique",
+     "texte": "La musique de la musique est composée de : Le chanteur de compositeurs de la musique de chambre de la musique de chambre de la musique de",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.8696,
+     "distinct_2": 0.9545,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le livre",
+     "texte": "Le livre de John Mancellar est créé au service de la province de la région de Lombardie. La deuxième participation est dirigée par ",
+     "octets": 128
+    },
+    {
+     "mots": 20,
+     "mots_valides": 0.9,
+     "distinct_2": 0.7895,
+     "repetition": 2,
+     "echo": 0.1111111111111111,
+     "prompt": "La guerre",
+     "texte": "La guerre de Sécession est incorporée au sud-ouest de la famille des Riodinidae. Description La famille des Riodinidae est incorporée ",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.92,
+     "distinct_2": 0.8333,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie de la province de Brassagne est devenue une chaîne de manière interne et province de la commune de Brassagne. Le site de la c",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9583,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le sport",
+     "texte": "Le sport est l'un des sports d'équipe de développement de l'équipe, de la Royal Navy. Son acte de sa compagne de chevaux comporte deu",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.913,
+     "distinct_2": 0.8636,
+     "repetition": 2,
+     "echo": 0.08695652173913043,
+     "prompt": "La science",
+     "texte": "La science des animaux de la population est de . La population de l'exploitant est de . Des découvertes sont très élevées par les chem",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.8929,
+     "distinct_2": 0.6667,
+     "repetition": 3,
+     "echo": 0.23076923076923078,
+     "prompt": "La ville",
+     "texte": "La ville est en pleine famille de la maison de la rivière Ravenne et de la française de la maison d'Angelo et de la maison de la maiso",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.09090909090909091,
+     "prompt": "Le temps",
+     "texte": "Le temps de la maison pour le commerce des orphelins. Le secteur des grands et les mécène des conditions de paysages est également si",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 1.0,
+     "distinct_2": 0.7692,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "La vie",
+     "texte": "La vie civile se trouve dans le passage du musée du Ballon des arts du musée du Ballon des arts du cadre de l'ancien bâtiment du mu",
+     "octets": 128
+    },
+    {
+     "mots": 31,
+     "mots_valides": 0.9677,
+     "distinct_2": 0.8,
+     "repetition": 3,
+     "echo": 0.034482758620689655,
+     "prompt": "Le monde",
+     "texte": "Le monde de la race est un relief plat de forme en culture de la race et un serpent de la race est un grand portant de long sur le bassi",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 1.0,
+     "distinct_2": 0.9,
+     "repetition": 2,
+     "echo": 0.10526315789473684,
+     "prompt": "La question",
+     "texte": "La question alimentaire des compétences et de la manière du contrôle des services militaires et des constructions de la manière défini",
+     "octets": 128
+    }
+   ]
+  }
+ },
+ "prompts": [
+  "La France est un pays",
+  "Dans les années 1950",
+  "Il était une fois",
+  "Le chat",
+  "La mer",
+  "Les enfants jouent",
+  "Le gouvernement a décidé",
+  "Paris est",
+  "Un homme",
+  "La musique",
+  "Le livre",
+  "La guerre",
+  "L'économie",
+  "Le sport",
+  "La science",
+  "La ville",
+  "Le temps",
+  "La vie",
+  "Le monde",
+  "La question"
+ ]
+}

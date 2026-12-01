@@ -96,11 +96,11 @@ class PolitiqueLLM(Politique):
 
     nom = "llm"
 
-    def __init__(self, modele: str = "deepseek-chat", endpoint: str | None = None,
+    def __init__(self, modele: str = "deepseek-flash", endpoint: str | None = None,
                  jeu: str = "labyrinthe", variante: str = "regle", timeout: int = 120,
                  transport=None, cle: str | None = None):
         super().__init__()
-        self.modele = str(modele) if modele else "deepseek-chat"
+        self.modele = str(modele) if modele else "deepseek-flash"
         self.endpoint = (endpoint or os.environ.get("DEEPSEEK_BASE_URL")
                          or "https://api.deepseek.com").rstrip("/")
         self.cle = cle

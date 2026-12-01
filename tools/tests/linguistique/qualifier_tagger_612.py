@@ -12,7 +12,7 @@ tagger : ~1 214 appels, ~360 k tokens, ~20 min pour 612 phrases.
 USAGE.
     DEEPSEEK_KEY_FILE=$HOME/.config/drave/deepseek.key \
     DEEPSEEK_CACHE=$(mktemp -d /tmp/j43-cache.XXXX) \
-    DEEPSEEK_MODEL=deepseek-chat \
+    DEEPSEEK_MODEL=deepseek-flash \
     PYTHONPATH=. python3 tools/tests/linguistique/qualifier_tagger_612.py \
       --sortie /tmp/tagger-612.json
 
@@ -101,8 +101,8 @@ def main() -> None:
         return r.contenu
 
     h = Heuristique()
-    pos = NeuronalLLMPOS("deepseek-chat", transport=transport)
-    chunks = NeuronalLLMChunks("deepseek-chat", transport=transport)
+    pos = NeuronalLLMPOS("deepseek-flash", transport=transport)
+    chunks = NeuronalLLMChunks("deepseek-flash", transport=transport)
     compose = NeuronalLLMCompose(pos, chunks)  # sans pragmatique : la décision est POS
     modes = {
         "heuristique": h,
@@ -138,7 +138,7 @@ def main() -> None:
         "gold": {"phrases": len(phrases),
                  "tokens": sum(len(p["mots"]) for p in phrases),
                  "sources": dict(Counter(p["source"] for p in phrases)),
-                 "modalite": "api-deepseek (deepseek-chat → modèle renvoyé), aucun serveur local"},
+                 "modalite": "api-deepseek (deepseek-flash → modèle renvoyé), aucun serveur local"},
         "modeles_renvoyes": dict(modeles),
         "modes": mesures,
         "pos_par_source": pos_par_source,
@@ -164,7 +164,7 @@ def main() -> None:
         "duree_totale_s": round(time.perf_counter() - t0, 1),
         "limites": [
             "mesure exécutée hors dépôt, sur une copie de travail : aucun code existant modifié",
-            "le modèle demandé est deepseek-chat ; le modèle renvoyé est consigné",
+            "le modèle demandé est deepseek-flash ; le modèle renvoyé est consigné",
             "le cache DeepSeek est neuf : aucun rejeu des réponses du 2026-11-04",
             "la pragmatique reste à l'heuristique (non appelée) ; la décision porte sur le POS",
         ],

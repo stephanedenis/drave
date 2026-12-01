@@ -1,0 +1,759 @@
+{
+ "modele": "work/nuit-26-11/q12.pt",
+ "aleatoire": false,
+ "n": 128,
+ "vocabulaire": 50000,
+ "reglages": {
+  "greedy": {
+   "mots_valides": 0.9521,
+   "distinct_2": 0.6189,
+   "repetition": 14,
+   "echo": 0.1245,
+   "octets": 2560,
+   "secondes": 23.25,
+   "octets_s": 110.1,
+   "echantillons": [
+    {
+     "mots": 28,
+     "mots_valides": 0.8571,
+     "distinct_2": 0.5556,
+     "repetition": 3,
+     "echo": 0.25,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysage de la plantation de la famille des Caraïbes. Le paysage de la famille des Caraïbes est un paysage de la famille des Caraï",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9167,
+     "distinct_2": 0.7826,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, le conseil municipal de la ville de Saint-Laurent est constitué de son propre conseil municipal de la ville de Saint-Laurent-",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9545,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois en 1993 et est considéré comme le plus grand concert de la série télévisée américaine Catégorie:Production de manière ",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 28,
+     "mots_valides": 0.8571,
+     "distinct_2": 0.5556,
+     "repetition": 3,
+     "echo": 0.25,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysage de la plantation de la famille des Caraïbes. Le paysage de la famille des Caraïbes est un paysage de la famille des Caraï",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9167,
+     "distinct_2": 0.7826,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, le conseil municipal de la ville de Saint-Laurent est constitué de son propre conseil municipal de la ville de Saint-Laurent-",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9545,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois en 1993 et est considéré comme le plus grand concert de la série télévisée américaine Catégorie:Production de manière ",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.9565,
+     "distinct_2": 0.2727,
+     "repetition": 6,
+     "echo": 0.0,
+     "prompt": "Le chat",
+     "texte": "Le chat de la construction de la construction de la construction de la construction de la construction de la construction de la constru",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.32,
+     "repetition": 5,
+     "echo": 0.25,
+     "prompt": "La mer",
+     "texte": "La mer de la Marine maritime de la Marine marine maritime de la Marine maritime de la Marine maritime de la Marine maritime de la Mari",
+     "octets": 128
+    },
+    {
+     "mots": 18,
+     "mots_valides": 0.8889,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent un rôle important dans la série télévisée américaine Catégorie:Film dramatique français Catégorie:Film réalisé par J",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 1.0,
+     "distinct_2": 0.8148,
+     "repetition": 2,
+     "echo": 0.125,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de se rendre à la promotion de la communication et de la communication en 1994. Le gouvernement a été créé en 1994 et cons",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.913,
+     "distinct_2": 0.8636,
+     "repetition": 2,
+     "echo": 0.13636363636363635,
+     "prompt": "Paris est",
+     "texte": "Paris est un architecte français né à La Rochefoucauld (Allier) et mort à Paris le , est un architecte français. Biographie Il est l",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9545,
+     "distinct_2": 0.3333,
+     "repetition": 6,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme de conservation de la conservation de la conservation de la conservation de la conservation de la conservation de la conservati",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 0.3913,
+     "repetition": 14,
+     "echo": 0.045454545454545456,
+     "prompt": "La musique",
+     "texte": "La musique de la chanson est composée par Marie Marie Marie Marie Marie Marie Marie Marie Marie Marie Marie Marie Marie Marie Marie Marie",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 0.7391,
+     "repetition": 3,
+     "echo": 0.22727272727272727,
+     "prompt": "Le livre",
+     "texte": "Le livre de la communication est le premier livre de la communication et de la communication en 1998. Le livre est considéré comme le ",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.2,
+     "repetition": 8,
+     "echo": 0.3333333333333333,
+     "prompt": "La guerre",
+     "texte": "La guerre de la conquête de la Conquête de la Conquête de la Conquête de la Conquête de la Conquête de la Conquête de la Conquête",
+     "octets": 128
+    },
+    {
+     "mots": 19,
+     "mots_valides": 1.0,
+     "distinct_2": 0.7222,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie de la communication est constituée de deux conseils de communication et de communication de communication et de communication ",
+     "octets": 128
+    },
+    {
+     "mots": 30,
+     "mots_valides": 1.0,
+     "distinct_2": 0.3448,
+     "repetition": 7,
+     "echo": 0.07142857142857142,
+     "prompt": "Le sport",
+     "texte": "Le sport de la commune est le plus haut sport de la commune de La Commune de La Commune de La Commune de La Commune de La Commune de La ",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.9565,
+     "distinct_2": 0.2727,
+     "repetition": 6,
+     "echo": 0.3333333333333333,
+     "prompt": "La science",
+     "texte": "La science de la consommation de la consommation de la consommation de la consommation de la consommation de la consommation de la consomm",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.8571,
+     "distinct_2": 0.8,
+     "repetition": 2,
+     "echo": 0.10526315789473684,
+     "prompt": "La ville",
+     "texte": "La ville de Saint-Martin-de-Beauce est située à l'est de la commune de Saint-Martin-de-Beauce et à l'ouest de la commune de Saint-Mar",
+     "octets": 128
+    },
+    {
+     "mots": 29,
+     "mots_valides": 0.931,
+     "distinct_2": 0.5,
+     "repetition": 3,
+     "echo": 0.20689655172413793,
+     "prompt": "Le temps",
+     "texte": "Le temps de la commune est de . Le temps de la commune est de . Le temps de la commune est le canton de Champanie et le canton de Champa",
+     "octets": 128
+    },
+    {
+     "mots": 19,
+     "mots_valides": 0.8947,
+     "distinct_2": 0.9444,
+     "repetition": 1,
+     "echo": 0.11764705882352941,
+     "prompt": "La vie",
+     "texte": "La vie de la commune de Saint-Martin-de-Bresse est construite en 1863 par le château de la Chapelle-Saint-Martin-de-Bresse. Elle est ",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9615,
+     "distinct_2": 0.76,
+     "repetition": 3,
+     "echo": 0.20833333333333334,
+     "prompt": "Le monde",
+     "texte": "Le monde en 1994 et le monde en 1996. En 2000, le monde en 1996 est construit par le comité de la commune de La Chapelle-Saint-Martin, ",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.76,
+     "repetition": 2,
+     "echo": 0.08,
+     "prompt": "La question",
+     "texte": "La question de la population de la population est de . Le projet est considéré comme le plus grand nombre de par le plus grand nombre de ",
+     "octets": 128
+    }
+   ]
+  },
+  "top40_0.8": {
+   "mots_valides": 0.8962,
+   "distinct_2": 0.9769,
+   "repetition": 2,
+   "echo": 0.043,
+   "octets": 2560,
+   "secondes": 23.72,
+   "octets_s": 107.9,
+   "echantillons": [
+    {
+     "mots": 28,
+     "mots_valides": 0.9286,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.041666666666666664,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysage de sa toiture. Les côtés ont été abandonnés en 1890, tout en prenant la commune et se retrouvent dans le bassin du foss",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.047619047619047616,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, les principales activités de l'association sont inconnues. Des livres de mon parrain et de roman pour remplacer la même jour",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.8462,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois en 1942 contre la ville de Kragor Jude pendant les Territoires avec Hamadi, les évêques mineurent en 1974 à la division mine",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 28,
+     "mots_valides": 0.9286,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.041666666666666664,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysage de sa toiture. Les côtés ont été abandonnés en 1890, tout en prenant la commune et se retrouvent dans le bassin du foss",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.047619047619047616,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, les principales activités de l'association sont inconnues. Des livres de mon parrain et de roman pour remplacer la même jour",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.8462,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois en 1942 contre la ville de Kragor Jude pendant les Territoires avec Hamadi, les évêques mineurent en 1974 à la division mine",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.875,
+     "distinct_2": 0.9565,
+     "repetition": 1,
+     "echo": 0.045454545454545456,
+     "prompt": "Le chat",
+     "texte": "Le chat Del Cam est déposé de sa patte, composée par la communauté municipale Jean-Paul Ongued et proposée par le projet de sa ré",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9167,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.045454545454545456,
+     "prompt": "La mer",
+     "texte": "La mer du Massif constitue en 1794 à poste en 1840. Elle est interrompue par la ville de Dressus. Elle devient présidente de l'armé",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.96,
+     "distinct_2": 0.9583,
+     "repetition": 1,
+     "echo": 0.08,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent « la famille que les insulaires » et en fait nettement l'un des plus grands communiqués du texte jouent à la famille : La t",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.8519,
+     "distinct_2": 0.9615,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de se porter auprès de la personne de se procher en relation avec la communauté de Monsigny en 1940. Les croiseurs Pau rendez",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Paris est",
+     "texte": "Paris est appelé au controverse du Conseil constitué de la concession de ces coureurs. Elle pratique la défense d'or et la victoire de",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.963,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme arabietis entre le plan anglais anglais et le chant en page prévu en 1956. Il a été récompensé par le film à la vidéo Cu",
+     "octets": 128
+    },
+    {
+     "mots": 18,
+     "mots_valides": 0.4444,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La musique",
+     "texte": "La musique criminale : Martine Roose Marchand : Jean Examplair (1993) Caroline Day : The Madame Shepherd Ruth Conservateur : Bernie Bradle",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.9048,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.05263157894736842,
+     "prompt": "Le livre",
+     "texte": "Le livre de scène ou développé par les deux théâtres électrique, le catholicostéracès est établi en sans escrit une activité a",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9583,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La guerre",
+     "texte": "La guerre Le livre le plan historique du XVIIIe siècle en 1789. Le gouverneur est supprimé et démontre que le pouvoir était encore vi",
+     "octets": 128
+    },
+    {
+     "mots": 20,
+     "mots_valides": 0.9,
+     "distinct_2": 0.8947,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie, responsable de la Nymphe alors apparente de la Nouvelle Islam, pour la proximité de la circulation, provient d'une circulatio",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.76,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.08695652173913043,
+     "prompt": "Le sport",
+     "texte": "Le sport est connu sous le nom de Svora Antonio Camada dans le Géorgie, sa place de grande carrière taïfaste de Vittorio, une toile d",
+     "octets": 128
+    },
+    {
+     "mots": 20,
+     "mots_valides": 0.95,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.047619047619047616,
+     "prompt": "La science",
+     "texte": "La science fondée en , après la dissolution de 1930 () des élections départementales du . Elle est décomposée en 1939 et remplacée ",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.913,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.047619047619047616,
+     "prompt": "La ville",
+     "texte": "La ville est inaugurée en 1895 avant le début du Bonville par les communautés voisines de Lyon en 1898. L'ensemble de la communauté ",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.96,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le temps",
+     "texte": "Le temps a appris sa prise de participer à la Ligue de Chester. En 2011, il a créé ses activités consacrées aux déplacements, et e",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9545,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.05,
+     "prompt": "La vie",
+     "texte": "La vie de l'impératrice de Vita. Elle y reste comme filles considérée comme la compagne internationale de ce parc. Elle est consid�",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9091,
+     "distinct_2": 0.9524,
+     "repetition": 1,
+     "echo": 0.1,
+     "prompt": "Le monde",
+     "texte": "Le monde révèle du capital augriculturel a vendu des rôles accélérates comme le plus grand it le reste du capital représentant du ",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.9286,
+     "distinct_2": 0.8148,
+     "repetition": 2,
+     "echo": 0.21428571428571427,
+     "prompt": "La question",
+     "texte": "La question de la vie au même commissaire La « suite 16 », de son entourage du conseil en la mandature de la prise de la prise de la Po�",
+     "octets": 128
+    }
+   ]
+  },
+  "top20_0.5": {
+   "mots_valides": 0.899,
+   "distinct_2": 0.866,
+   "repetition": 3,
+   "echo": 0.089,
+   "octets": 2488,
+   "secondes": 22.95,
+   "octets_s": 108.4,
+   "echantillons": [
+    {
+     "mots": 11,
+     "mots_valides": 0.6364,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysage représentant du Japon. Catégorie:Culture de Japon\n",
+     "octets": 56
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.7619,
+     "distinct_2": 0.95,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, le secrétaire d'État Élisabeth Le Mans de l'école centrale Saint-Georges de Saint-André-de-Tours le . Le , le Parti socia",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9231,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.045454545454545456,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois avec la maison d'éducation et le professeur Charles Murrero en 1830. Il est apprenti à la piste de l'ancien président de la ",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 11,
+     "mots_valides": 0.6364,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysage représentant du Japon. Catégorie:Culture de Japon\n",
+     "octets": 56
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.7619,
+     "distinct_2": 0.95,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, le secrétaire d'État Élisabeth Le Mans de l'école centrale Saint-Georges de Saint-André-de-Tours le . Le , le Parti socia",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9231,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.045454545454545456,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois avec la maison d'éducation et le professeur Charles Murrero en 1830. Il est apprenti à la piste de l'ancien président de la ",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.8571,
+     "distinct_2": 0.7037,
+     "repetition": 2,
+     "echo": 0.19230769230769232,
+     "prompt": "Le chat",
+     "texte": "Le chat de son temps le plus probable et le chat de son ami Alice Gilleston est le premier album de son ami Alice Gilleston et le fils ",
+     "octets": 128
+    },
+    {
+     "mots": 29,
+     "mots_valides": 0.9655,
+     "distinct_2": 0.8929,
+     "repetition": 2,
+     "echo": 0.14814814814814814,
+     "prompt": "La mer",
+     "texte": "La mer du Nord est une mer du Nord qui se drettait à un autre sur la rive gauche de la rivière Marie allemande et du confluent de la",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.09523809523809523,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent dans les contrats de recherche et de son travail. Au cours de la guerre de Sécession, les anciens conseillers accompagnés de ",
+     "octets": 128
+    },
+    {
+     "mots": 30,
+     "mots_valides": 0.9333,
+     "distinct_2": 0.7241,
+     "repetition": 3,
+     "echo": 0.0,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de se rendre à la puissance de la part de la compagnie de la Charité de la compagnie de la compagnie de Minsk avec la compagn",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.913,
+     "distinct_2": 0.9091,
+     "repetition": 1,
+     "echo": 0.047619047619047616,
+     "prompt": "Paris est",
+     "texte": "Paris est un arrondissement de la commune de Basse-Agadin dans le département de la Marne. Localisation Le village est situé dans le d�",
+     "octets": 128
+    },
+    {
+     "mots": 20,
+     "mots_valides": 0.85,
+     "distinct_2": 0.8421,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme d’affaires de la famille de l’Antiquité, la seconde étape de la famille de Poitiers Saint-Germain (aujourd'hui disparue e",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 1.0,
+     "distinct_2": 0.85,
+     "repetition": 2,
+     "echo": 0.15789473684210525,
+     "prompt": "La musique",
+     "texte": "La musique de La musique de La Clarté de l'État du Continental oriental arabe traditionnel arabe traditionnelle présent dans le journal",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.8182,
+     "distinct_2": 0.9524,
+     "repetition": 1,
+     "echo": 0.14285714285714285,
+     "prompt": "Le livre",
+     "texte": "Le livre se concentre sur le drapeau de la province de Scanador. Le livre compte parmi les revues suivantes : Jacques Fournier, Charles ",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 1.0,
+     "distinct_2": 0.8182,
+     "repetition": 2,
+     "echo": 0.047619047619047616,
+     "prompt": "La guerre",
+     "texte": "La guerre de Trente Ans est commandée par le commandement du commandement du commandant de conseil et commandée par le commandant de la",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 1.0,
+     "distinct_2": 0.8636,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie des libres et des libres est communément appelée « conseil de la libre » au sud de cette administration. Le conseil de la l",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.9286,
+     "distinct_2": 0.8889,
+     "repetition": 1,
+     "echo": 0.038461538461538464,
+     "prompt": "Le sport",
+     "texte": "Le sport de la chanson est écrit en deux tournois de plateau de 100 m après le plateau de la Compagnie de San Francisco et de la chans",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.8571,
+     "distinct_2": 0.85,
+     "repetition": 2,
+     "echo": 0.10526315789473684,
+     "prompt": "La science",
+     "texte": "La science est la première édition du compositeur français Charles Noël de la première édition du Comité des Nations unies (COMUC) ",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.84,
+     "distinct_2": 0.875,
+     "repetition": 2,
+     "echo": 0.08695652173913043,
+     "prompt": "La ville",
+     "texte": "La ville de Bergerac, est située dans le département de la Charente et la région Normandie. Le plan de Bergerac est situé dans le qu",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.9643,
+     "distinct_2": 0.8148,
+     "repetition": 2,
+     "echo": 0.19230769230769232,
+     "prompt": "Le temps",
+     "texte": "Le temps sur le temps renvoie au poison de la ville avec le pont de la ligne de La Ville. Le temps est contesté de lignes de cuirantes ",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.8,
+     "distinct_2": 0.875,
+     "repetition": 2,
+     "echo": 0.08695652173913043,
+     "prompt": "La vie",
+     "texte": "La vie de La Maison de Marcel du Limousin. En 1863, il se produit à La Maison de Marcel Berthelon en comprenant les archives d’Arge",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.9643,
+     "distinct_2": 0.8889,
+     "repetition": 2,
+     "echo": 0.10714285714285714,
+     "prompt": "Le monde",
+     "texte": "Le monde et le résultat de la loi du 1 juillet 2017 : Le nombre de 14,2 éditions de la Cité des changements de la cité, 2004 : Le lo",
+     "octets": 128
+    },
+    {
+     "mots": 30,
+     "mots_valides": 0.9667,
+     "distinct_2": 0.6207,
+     "repetition": 3,
+     "echo": 0.2857142857142857,
+     "prompt": "La question",
+     "texte": "La question de la vie de la mémoire de la vie. La constante de la constante a été constatée en 1895, et la constante de la vie de la co",
+     "octets": 128
+    }
+   ]
+  }
+ },
+ "prompts": [
+  "La France est un pays",
+  "Dans les années 1950",
+  "Il était une fois",
+  "Le chat",
+  "La mer",
+  "Les enfants jouent",
+  "Le gouvernement a décidé",
+  "Paris est",
+  "Un homme",
+  "La musique",
+  "Le livre",
+  "La guerre",
+  "L'économie",
+  "Le sport",
+  "La science",
+  "La ville",
+  "Le temps",
+  "La vie",
+  "Le monde",
+  "La question"
+ ]
+}

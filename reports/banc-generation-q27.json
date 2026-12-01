@@ -1,0 +1,759 @@
+{
+ "modele": "work/nuit-26-11/q27.pt",
+ "aleatoire": false,
+ "n": 128,
+ "vocabulaire": 50000,
+ "reglages": {
+  "greedy": {
+   "mots_valides": 0.9652,
+   "distinct_2": 0.6013,
+   "repetition": 16,
+   "echo": 0.1307,
+   "octets": 2560,
+   "secondes": 22.42,
+   "octets_s": 114.2,
+   "echantillons": [
+    {
+     "mots": 33,
+     "mots_valides": 0.9394,
+     "distinct_2": 0.5,
+     "repetition": 4,
+     "echo": 0.35714285714285715,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays de la région de la Champagne et de la Région de l'Est. Le pays de la région de la Champagne est un pays de la Région de l'E",
+     "octets": 128
+    },
+    {
+     "mots": 29,
+     "mots_valides": 0.9655,
+     "distinct_2": 0.4286,
+     "repetition": 3,
+     "echo": 0.38461538461538464,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, le groupe se retrouve dans les années 1950 et 1950. Le groupe se retrouve dans les années 1950 et 1950 et le groupe se retro",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9583,
+     "distinct_2": 0.6087,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois professeur de philosophie et de philosophie à l'université de Paris et de philosophie à l'université de Paris et de philoso",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 33,
+     "mots_valides": 0.9394,
+     "distinct_2": 0.5,
+     "repetition": 4,
+     "echo": 0.35714285714285715,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays de la région de la Champagne et de la Région de l'Est. Le pays de la région de la Champagne est un pays de la Région de l'E",
+     "octets": 128
+    },
+    {
+     "mots": 29,
+     "mots_valides": 0.9655,
+     "distinct_2": 0.4286,
+     "repetition": 3,
+     "echo": 0.38461538461538464,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, le groupe se retrouve dans les années 1950 et 1950. Le groupe se retrouve dans les années 1950 et 1950 et le groupe se retro",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9583,
+     "distinct_2": 0.6087,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois professeur de philosophie et de philosophie à l'université de Paris et de philosophie à l'université de Paris et de philoso",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 1.0,
+     "distinct_2": 0.7083,
+     "repetition": 3,
+     "echo": 0.043478260869565216,
+     "prompt": "Le chat",
+     "texte": "Le chat de la rivière Carrefour est un affluent de la rivière Carrefour et de la rivière Carrefour qui coule sur le territoire de la",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 0.5217,
+     "repetition": 6,
+     "echo": 0.045454545454545456,
+     "prompt": "La mer",
+     "texte": "La mer de la frontière est un complexe de complexe de complexes de complexes de complexes de complexes de complexes de complexes de c",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 1.0,
+     "distinct_2": 0.963,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent un rôle important dans la compétition en 2010 et 2011. Le , il est remplacé par le club de la Fédérale de La Réunion et l",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 1.0,
+     "distinct_2": 0.4167,
+     "repetition": 6,
+     "echo": 0.0,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de se retirer de la constitution de la Constitution de la Constitution de la Constitution de la Constitution de la Constitution",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.963,
+     "distinct_2": 0.9231,
+     "repetition": 2,
+     "echo": 0.037037037037037035,
+     "prompt": "Paris est",
+     "texte": "Paris est de . Le , le conseil de sécurité de la Compagnie des chemins de fer de l'Est (CFD) est renommé en 1999 par le conseil de sé",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9091,
+     "distinct_2": 0.9048,
+     "repetition": 1,
+     "echo": 0.1,
+     "prompt": "Un homme",
+     "texte": "Un homme de la province de San Francisco est un homme politique américain nommé par le président de la République américaine Andrew",
+     "octets": 128
+    },
+    {
+     "mots": 30,
+     "mots_valides": 1.0,
+     "distinct_2": 0.1379,
+     "repetition": 9,
+     "echo": 0.6428571428571429,
+     "prompt": "La musique",
+     "texte": "La musique de la musique de la musique de la musique de la musique de la musique de la musique de la musique de la musique de la musique d",
+     "octets": 128
+    },
+    {
+     "mots": 29,
+     "mots_valides": 0.9655,
+     "distinct_2": 0.3929,
+     "repetition": 6,
+     "echo": 0.037037037037037035,
+     "prompt": "Le livre",
+     "texte": "Le livre de la composition de la chanson est un livre de la chanson de la chanson de la chanson de la chanson de la chanson de la chanso",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9545,
+     "distinct_2": 0.8095,
+     "repetition": 2,
+     "echo": 0.1,
+     "prompt": "La guerre",
+     "texte": "La guerre de Sécession est déclarée mise en place par le gouvernement de la République de Sécession. Le gouvernement de la Républiq",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 0.3043,
+     "repetition": 4,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie de la communauté de communes de la communauté de communes de la communauté de communes de la communauté de communes de la c",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 1.0,
+     "distinct_2": 0.4074,
+     "repetition": 16,
+     "echo": 0.0,
+     "prompt": "Le sport",
+     "texte": "Le sport de la série de bande dessinée Les Sept Sept Sept Sept Sept Sept Sept Sept Sept Sept Sept Sept Sept Sept Sept Sept Sept Sept S",
+     "octets": 128
+    },
+    {
+     "mots": 30,
+     "mots_valides": 0.9667,
+     "distinct_2": 0.5172,
+     "repetition": 4,
+     "echo": 0.2857142857142857,
+     "prompt": "La science",
+     "texte": "La science et le dessin de la science et le dessin de la science et de la théorie des sciences et des arts de la science et de la théori",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.8696,
+     "distinct_2": 0.9091,
+     "repetition": 1,
+     "echo": 0.14285714285714285,
+     "prompt": "La ville",
+     "texte": "La ville de La Rochelle est située dans le département de la Haute-Savoie, en région Occitanie. C'est une commune rurale de la commun",
+     "octets": 128
+    },
+    {
+     "mots": 19,
+     "mots_valides": 0.8947,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.058823529411764705,
+     "prompt": "Le temps",
+     "texte": "Le temps de la révolution est découvert par le programme LONEOS. Caractéristiques orbitales L'orbite de cet astéroïde est caractér",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9167,
+     "distinct_2": 0.6522,
+     "repetition": 5,
+     "echo": 0.045454545454545456,
+     "prompt": "La vie",
+     "texte": "La vie de la peinture de Jean Bourdieu est un marchand de chantier de chasseurs de chasseurs de chasseurs de chasseurs de chasseurs de",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.68,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Le monde",
+     "texte": "Le monde de la commune est disposé de 20 % de la population de la population de la commune. La commune est disposée de 2 éléments : ",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.24,
+     "repetition": 7,
+     "echo": 0.3333333333333333,
+     "prompt": "La question",
+     "texte": "La question de la propagande de la propagande de la propagande de la propagande de la propagande de la propagande de la propagande de la pr",
+     "octets": 128
+    }
+   ]
+  },
+  "top40_0.8": {
+   "mots_valides": 0.9117,
+   "distinct_2": 0.9723,
+   "repetition": 2,
+   "echo": 0.0665,
+   "octets": 2560,
+   "secondes": 22.7,
+   "octets_s": 112.8,
+   "echantillons": [
+    {
+     "mots": 27,
+     "mots_valides": 0.7778,
+     "distinct_2": 0.9231,
+     "repetition": 1,
+     "echo": 0.2727272727272727,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays dans les départements de la Vienne en France. vignette|Le pays des frontières de la France et de l'Espagne. Le pays de Nichol",
+     "octets": 128
+    },
+    {
+     "mots": 29,
+     "mots_valides": 0.931,
+     "distinct_2": 0.9643,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950 et 1960, le dix-septième épisode fait de la série on fait la série revivalité et sa vie de ce comic moins sortie sur la c�",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.8519,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois dans la guerre de Sécession. La mondiale est le principal titre de la série des Sunder Piro Marina, Le Fil du Minamore.... R�",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 27,
+     "mots_valides": 0.7778,
+     "distinct_2": 0.9231,
+     "repetition": 1,
+     "echo": 0.2727272727272727,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays dans les départements de la Vienne en France. vignette|Le pays des frontières de la France et de l'Espagne. Le pays de Nichol",
+     "octets": 128
+    },
+    {
+     "mots": 29,
+     "mots_valides": 0.931,
+     "distinct_2": 0.9643,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950 et 1960, le dix-septième épisode fait de la série on fait la série revivalité et sa vie de ce comic moins sortie sur la c�",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.8519,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois dans la guerre de Sécession. La mondiale est le principal titre de la série des Sunder Piro Marina, Le Fil du Minamore.... R�",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.875,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.08695652173913043,
+     "prompt": "Le chat",
+     "texte": "Le chat du mont Saint-Amand (en ) des années 1990, dans la Rome antique, vers le sud-est près de Saint-Charles. Le chien se marque la",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9583,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La mer",
+     "texte": "La mer Noire à dique quoi et à double femmes, que promeut initialement un club de football féminin, promeut qu’il quitte. Il en e",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9091,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.10526315789473684,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent des vibingianes en montant de rencontre en castillan avec la superficie contre les états d'Aktioutchakov sur les éleveurs et ",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.92,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.09523809523809523,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de coordonner le nommero devenu chef du gouvernement. En 1929, il est nommé commissaire du droit de la fédération de Siparte",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9615,
+     "distinct_2": 0.92,
+     "repetition": 1,
+     "echo": 0.08333333333333333,
+     "prompt": "Paris est",
+     "texte": "Paris est né en 1999 et artiste, à Paris en 1999, à l’âge de 24 ans, mais aussi à Paris, très remarqueuse, sise dans les faubourg",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.875,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.09090909090909091,
+     "prompt": "Un homme",
+     "texte": "Un homme légendaire est un bende qui souhaite faire promouvoir un petit mention sur lequel sur la puntaine mais se distingue par son p�",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.8182,
+     "distinct_2": 0.9048,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "La musique",
+     "texte": "La musique montre des poésies morales de l'Occident, le Conservatoire de Robert Cartel, le Robert et le Conservatoire de Rouen. Le groupe",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.8182,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.05,
+     "prompt": "Le livre",
+     "texte": "Le livre des Minaux était le premier des reins d'une part de nombreux colloques qui entouraient leurs états déposés à Caminoud, où",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.913,
+     "distinct_2": 0.8636,
+     "repetition": 2,
+     "echo": 0.16666666666666666,
+     "prompt": "La guerre",
+     "texte": "La guerre du Pacifique ; la guerre du royaume de Nouvelle-Galles du Sud (, Garde) ; la guerre de Trente Ans. Mars 1965, le premier comman",
+     "octets": 128
+    },
+    {
+     "mots": 18,
+     "mots_valides": 0.8333,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie de 1887 à 1889 Les collèges, délibérés, conservateur de la Loire-Atlantique, construit en 1891, économiste et grammaticai",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le sport",
+     "texte": "Le sport adapte à répartis sur distance en trafic de fuite. En tant que stars étranger, il en a dû se déterminer comme un attentat ",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9231,
+     "distinct_2": 0.96,
+     "repetition": 1,
+     "echo": 0.16666666666666666,
+     "prompt": "La science",
+     "texte": "La science humaine étudiante est faite à l'Ormete de Montréal et de la Propagande, et à la fixation de la relation entre la femme et l",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9545,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La ville",
+     "texte": "La ville est réputée de médiocre. Les marins et les combattais sont des résidents (pour certains de ses déplacements de plusieurs c",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9615,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.16,
+     "prompt": "Le temps",
+     "texte": "Le temps de la mémoire est sorti le . Le contre-amiral du Seldner en second portant le nom se lit avant de prendre sa neuvième avec le",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 0.9565,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La vie",
+     "texte": "La vie poétique taillé de son époque le 1 décembre 2008., le premier propose de son utilisation pour le tout nouvel article du com",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 1.0,
+     "distinct_2": 0.9545,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le monde",
+     "texte": "Le monde de la meilleure animation de face à des spectacles de population et de population. La réorganisation des faces a été créé",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.9524,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.05263157894736842,
+     "prompt": "La question",
+     "texte": "La question des Francs, des économistes du mémoire de la séculation géologique, des sources de cancers humains, sont donc étudiées en",
+     "octets": 128
+    }
+   ]
+  },
+  "top20_0.5": {
+   "mots_valides": 0.915,
+   "distinct_2": 0.88,
+   "repetition": 4,
+   "echo": 0.0647,
+   "octets": 2560,
+   "secondes": 22.66,
+   "octets_s": 113.0,
+   "echantillons": [
+    {
+     "mots": 29,
+     "mots_valides": 0.9655,
+     "distinct_2": 0.9286,
+     "repetition": 1,
+     "echo": 0.04,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysan installé à Paris en 1926 et à Paris. Le paysan avait été construit en 1931 dans les années 1930 et 1940. Le paysan est ",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.875,
+     "distinct_2": 0.9565,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, il est influencé par le conservatoire de musique de Montauban et de composition de Montauban. Le compositeur sert à démontr",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.8148,
+     "distinct_2": 0.8462,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois sur les cours de l'année 1372 et les cours de l'architecte Vincent Verneuil, par le collège de Nicolas Vary et le collège de",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 29,
+     "mots_valides": 0.9655,
+     "distinct_2": 0.9286,
+     "repetition": 1,
+     "echo": 0.04,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysan installé à Paris en 1926 et à Paris. Le paysan avait été construit en 1931 dans les années 1930 et 1940. Le paysan est ",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.875,
+     "distinct_2": 0.9565,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, il est influencé par le conservatoire de musique de Montauban et de composition de Montauban. Le compositeur sert à démontr",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.8148,
+     "distinct_2": 0.8462,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois sur les cours de l'année 1372 et les cours de l'architecte Vincent Verneuil, par le collège de Nicolas Vary et le collège de",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.8462,
+     "distinct_2": 0.84,
+     "repetition": 2,
+     "echo": 0.08333333333333333,
+     "prompt": "Le chat",
+     "texte": "Le chat de la ferme est érigé en 1670 par le capitaine Jules de Charles de La Rochefoucauld, le chapitre de la famille de Charles de ",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.8519,
+     "distinct_2": 0.9231,
+     "repetition": 1,
+     "echo": 0.07692307692307693,
+     "prompt": "La mer",
+     "texte": "La mer de Karim Lorenza, qui se déroule du 2 au , dans la région de San Martino et se jette dans la Sixième Région à San Martino ",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 0.6957,
+     "repetition": 2,
+     "echo": 0.14285714285714285,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent un rôle important dans la compétition des matchs aller-retour. Les enfants jouent un rôle important dans la défense de la p",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.96,
+     "distinct_2": 0.9583,
+     "repetition": 1,
+     "echo": 0.09523809523809523,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de pouvoir en 1982 de reprendre le contrôle de la région autonome de France. Le président de la République est considéré ",
+     "octets": 128
+    },
+    {
+     "mots": 20,
+     "mots_valides": 0.75,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Paris est",
+     "texte": "Paris est découvert le à l'observatoire Palomar, situé dans le comté de Socorro, au Nouveau-Mexique (États-Unis), par le projet Linc",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.88,
+     "repetition": 2,
+     "echo": 0.041666666666666664,
+     "prompt": "Un homme",
+     "texte": "Un homme et un pilote de rallyes en cas de déchets pour les championnats du monde masculin en cas de déchets sportifs. Il est suivi de",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.9565,
+     "distinct_2": 0.9091,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La musique",
+     "texte": "La musique de l'émission de télévision et de télévision en animation et en animation de comédie sous le nom de Chansons de Belgique ",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.68,
+     "distinct_2": 0.75,
+     "repetition": 3,
+     "echo": 0.17391304347826086,
+     "prompt": "Le livre",
+     "texte": "Le livre de Marcel Leclerc (1934) Le livre de Marc Leclerc (1944) La Libre de Marc Leclerc (1947) Le transfert de Marc Leclerc (1948) Le",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.96,
+     "distinct_2": 0.9167,
+     "repetition": 2,
+     "echo": 0.08333333333333333,
+     "prompt": "La guerre",
+     "texte": "La guerre de Colonne et de Manchester, au moins trois mois suivants : déclarent quant à leur exemple dans les forces de la guerre de Co",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 0.913,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie est la plus ancienne constituante de la plus grande partie de l'île de La Réunion. Cette île interdit à la fin des années ",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.963,
+     "distinct_2": 0.7308,
+     "repetition": 4,
+     "echo": 0.0,
+     "prompt": "Le sport",
+     "texte": "Le sport de la nation est un développement de la nation et de la nation de la nation américaine qui la compte de contrôle de la natio",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9545,
+     "distinct_2": 0.9048,
+     "repetition": 1,
+     "echo": 0.1,
+     "prompt": "La science",
+     "texte": "La science politique est une scierie de la communication relative à la communication entre les sciences et les sciences politiques et soc",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.7619,
+     "distinct_2": 0.95,
+     "repetition": 1,
+     "echo": 0.10526315789473684,
+     "prompt": "La ville",
+     "texte": "La ville de Liège (1900-1913), directeur de la photographie de son père, président de la résistance de Robert Houcher (1902-1903), d",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 1.0,
+     "distinct_2": 0.7083,
+     "repetition": 2,
+     "echo": 0.043478260869565216,
+     "prompt": "Le temps",
+     "texte": "Le temps de créer un programme relative à la production de la production de la gamme de temps de créer un programme de créature comm",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 1.0,
+     "distinct_2": 0.875,
+     "repetition": 2,
+     "echo": 0.043478260869565216,
+     "prompt": "La vie",
+     "texte": "La vie est particulièrement acceptée par un fort de chevaux de plaine et de marbre. Cette vie est acceptée par un cheval de barbe o",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9615,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.08333333333333333,
+     "prompt": "Le monde",
+     "texte": "Le monde au début des années 1990. Le jeune compte de Nicosie, dont le premier dirigeant est rendu à la suite de la démocratie de so",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 0.913,
+     "repetition": 1,
+     "echo": 0.18181818181818182,
+     "prompt": "La question",
+     "texte": "La question de la personne de la direction de l'empereur Guerre médiévale. Pendant la conquête de la Chambre des communes, le port de Co",
+     "octets": 128
+    }
+   ]
+  }
+ },
+ "prompts": [
+  "La France est un pays",
+  "Dans les années 1950",
+  "Il était une fois",
+  "Le chat",
+  "La mer",
+  "Les enfants jouent",
+  "Le gouvernement a décidé",
+  "Paris est",
+  "Un homme",
+  "La musique",
+  "Le livre",
+  "La guerre",
+  "L'économie",
+  "Le sport",
+  "La science",
+  "La ville",
+  "Le temps",
+  "La vie",
+  "Le monde",
+  "La question"
+ ]
+}

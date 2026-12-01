@@ -102,7 +102,7 @@ class TestAjustements(unittest.TestCase):
 
 
 class TestTagger(unittest.TestCase):
-    LIGNE = ("drave: TAGGER API · modèle=deepseek-chat · appels=92 · réseau=92 "
+    LIGNE = ("drave: TAGGER API · modèle=deepseek-flash · appels=92 · réseau=92 "
              "· cache=0 · tokens=14677 · latence=109.1 s")
 
     def test_lecture_de_la_ligne(self) -> None:

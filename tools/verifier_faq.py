@@ -171,7 +171,7 @@ def q4_tagger() -> dict:
     assert d["base_reelle_452"]["pos_tagger"] == 0.95, d["base_reelle_452"]
 
     source = DRAVE.read_text(encoding="utf-8")
-    assert 'MODELE_TAGGER = "deepseek-chat"' in source
+    assert 'MODELE_TAGGER = "deepseek-flash"' in source
     assert "SEUIL_TAGGER = 0.6" in source
     assert 'PRIORITE_TAGGER["syntagme"] = "heuristique"' in source
     return {

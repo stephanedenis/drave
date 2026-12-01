@@ -61,9 +61,9 @@ def main() -> None:
         return r.contenu
 
     h = Heuristique()
-    pos = NeuronalLLMPOS("deepseek-chat", transport=transport)
-    chunks = NeuronalLLMChunks("deepseek-chat", transport=transport)
-    pragma = NeuronalLLMPragmatique("deepseek-chat", transport=transport)
+    pos = NeuronalLLMPOS("deepseek-flash", transport=transport)
+    chunks = NeuronalLLMChunks("deepseek-flash", transport=transport)
+    pragma = NeuronalLLMPragmatique("deepseek-flash", transport=transport)
     compose = NeuronalLLMCompose(pos, chunks, pragma)
     modes = {
         "heuristique": h,
@@ -106,7 +106,7 @@ def main() -> None:
         "date": time.strftime("%Y-%m-%d %H:%M %Z"),
         "gold": {"phrases": len(phrases),
                  "tokens": sum(len(p["mots"]) for p in phrases),
-                 "modalite": "api-deepseek (deepseek-chat), aucun serveur local"},
+                 "modalite": "api-deepseek (deepseek-flash), aucun serveur local"},
         "modes": mesures,
         "seuils": seuils,
         "refus": len(refus), "refus_detail": refus[:10],

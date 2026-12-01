@@ -7,7 +7,7 @@ contredisent la source anglaise »). J4 demande **un second cadre** : un second 
 relève les mêmes cadres sémantiques, pour mesurer l'**accord inter-annotateurs** — si deux
 annotateurs indépendants retrouvent les mêmes rôles, l'or tient ; sinon, il mesure le désaccord.
 
-Le second annotateur est l'API (`deepseek-chat`), avec le même schéma : 7 rôles (agent, prédicat,
+Le second annotateur est l'API (`deepseek-flash`), avec le même schéma : 7 rôles (agent, prédicat,
 lieu, temps, destinataire, possession, complément), chaque rôle une liste d'expressions **copiées
 du texte**. La comparaison se fait par **expression** (les chaînes, normalisées), pas par offset —
 le modèle ne compte pas les caractères.
@@ -28,7 +28,7 @@ import urllib.request
 
 RACINE = pathlib.Path(__file__).resolve().parent.parent
 OR = RACINE / "reports" / "or-roles-base-v1.json"
-MODELE = "deepseek-chat"
+MODELE = "deepseek-flash"
 URL = "https://api.deepseek.com/chat/completions"
 ROLES = ("agent", "predicat", "lieu", "temps", "destinataire", "possession", "complement")
 

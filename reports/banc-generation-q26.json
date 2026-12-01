@@ -1,0 +1,759 @@
+{
+ "modele": "work/nuit-26-11/q26.pt",
+ "aleatoire": false,
+ "n": 128,
+ "vocabulaire": 50000,
+ "reglages": {
+  "greedy": {
+   "mots_valides": 0.938,
+   "distinct_2": 0.5998,
+   "repetition": 7,
+   "echo": 0.186,
+   "octets": 2560,
+   "secondes": 22.78,
+   "octets_s": 112.4,
+   "echantillons": [
+    {
+     "mots": 27,
+     "mots_valides": 0.8889,
+     "distinct_2": 0.8846,
+     "repetition": 1,
+     "echo": 0.30434782608695654,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays de la région de la commune de La France en région Provence-Alpes-Côte d'Azur. Le pays est composé de deux communes : La Fra",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 1.0,
+     "distinct_2": 0.375,
+     "repetition": 6,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, le projet de la construction de la construction de la construction de la construction de la construction de la construction de",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.9259,
+     "distinct_2": 0.8077,
+     "repetition": 2,
+     "echo": 0.043478260869565216,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois le plus grand proche de la famille des Coccidentidae. Le proche de la famille des Coccidentidae est une famille de plantes à f",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 27,
+     "mots_valides": 0.8889,
+     "distinct_2": 0.8846,
+     "repetition": 1,
+     "echo": 0.30434782608695654,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays de la région de la commune de La France en région Provence-Alpes-Côte d'Azur. Le pays est composé de deux communes : La Fra",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 1.0,
+     "distinct_2": 0.375,
+     "repetition": 6,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, le projet de la construction de la construction de la construction de la construction de la construction de la construction de",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.9259,
+     "distinct_2": 0.8077,
+     "repetition": 2,
+     "echo": 0.043478260869565216,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois le plus grand proche de la famille des Coccidentidae. Le proche de la famille des Coccidentidae est une famille de plantes à f",
+     "octets": 128
+    },
+    {
+     "mots": 32,
+     "mots_valides": 1.0,
+     "distinct_2": 0.2581,
+     "repetition": 7,
+     "echo": 0.35135135135135137,
+     "prompt": "Le chat",
+     "texte": "Le chat de la commune est de . Le chat est de . Le chat est de . Le chat est de . Le chat est de . Le chat est de . Le chat est de . Le",
+     "octets": 128
+    },
+    {
+     "mots": 35,
+     "mots_valides": 0.8857,
+     "distinct_2": 0.3824,
+     "repetition": 7,
+     "echo": 0.48484848484848486,
+     "prompt": "La mer",
+     "texte": "La mer de la mer de la mer de la mer de la Marne et de la mer de la Marne. La mer de la mer de la Marne est située dans la partie oue",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 1.0,
+     "distinct_2": 0.5185,
+     "repetition": 4,
+     "echo": 0.0,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent un rôle important dans le combat de la maison de contrôle de la maison de contrôle de la maison de contrôle de la maison de",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9167,
+     "distinct_2": 0.8696,
+     "repetition": 2,
+     "echo": 0.14285714285714285,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de former le nouveau président de la République démocratique du Congo en 2008. Le , le président de la République démocra",
+     "octets": 128
+    },
+    {
+     "mots": 29,
+     "mots_valides": 1.0,
+     "distinct_2": 0.7143,
+     "repetition": 3,
+     "echo": 0.14814814814814814,
+     "prompt": "Paris est",
+     "texte": "Paris est un parc de la commune de Paris. Il est situé à l'est de la commune de Paris. Le parc de la commune est situé dans le départ",
+     "octets": 128
+    },
+    {
+     "mots": 19,
+     "mots_valides": 0.7368,
+     "distinct_2": 0.9444,
+     "repetition": 1,
+     "echo": 0.1111111111111111,
+     "prompt": "Un homme",
+     "texte": "Un homme est un petit homme de la famille des Compostunidae. Liste des genres Selon : Compostunidae Compostunidae Compostunidae Compostu",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.9643,
+     "distinct_2": 0.4815,
+     "repetition": 5,
+     "echo": 0.2692307692307692,
+     "prompt": "La musique",
+     "texte": "La musique de chambre de la composition de la chanson est une chanson de la chanson de la chanson de la chanson de la chanson de la chanso",
+     "octets": 128
+    },
+    {
+     "mots": 30,
+     "mots_valides": 1.0,
+     "distinct_2": 0.5517,
+     "repetition": 5,
+     "echo": 0.03571428571428571,
+     "prompt": "Le livre",
+     "texte": "Le livre de la composition de la chanson est un livre de la chanson et de la chanson de la chanson de l'album solo de la chanson de la c",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.9565,
+     "distinct_2": 0.6818,
+     "repetition": 3,
+     "echo": 0.18181818181818182,
+     "prompt": "La guerre",
+     "texte": "La guerre de Corée est une guerre de la Révolution française du , de la Révolution française et de la Révolution française. Les de",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.8077,
+     "distinct_2": 0.76,
+     "repetition": 3,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie de la population de la ville est de . Le canton de Berne est constitué de deux communes : Berne et Berne et Berne et Berne et ",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.8846,
+     "distinct_2": 0.88,
+     "repetition": 2,
+     "echo": 0.08,
+     "prompt": "Le sport",
+     "texte": "Le sportif de la ville est un sport de la ville de Londres qui se déroule dans le département de la Haute-Garonne et la région Nord-O",
+     "octets": 128
+    },
+    {
+     "mots": 31,
+     "mots_valides": 1.0,
+     "distinct_2": 0.3333,
+     "repetition": 6,
+     "echo": 0.5172413793103449,
+     "prompt": "La science",
+     "texte": "La science est une science de la science et de la science et la science et la science de la science et de la science et de la science et d",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.8889,
+     "distinct_2": 0.7308,
+     "repetition": 3,
+     "echo": 0.24,
+     "prompt": "La ville",
+     "texte": "La ville de Montréal est située sur la rive droite de la rivière de la rivière de la Sainte-Croix de La Rochelle et de la rivière d",
+     "octets": 128
+    },
+    {
+     "mots": 30,
+     "mots_valides": 1.0,
+     "distinct_2": 0.4138,
+     "repetition": 3,
+     "echo": 0.2,
+     "prompt": "Le temps",
+     "texte": "Le temps de la population de la ville est de . Le temps de la population de la ville est en 2006. Le temps de la ville est de . Le temps",
+     "octets": 128
+    },
+    {
+     "mots": 31,
+     "mots_valides": 0.9032,
+     "distinct_2": 0.4333,
+     "repetition": 4,
+     "echo": 0.27586206896551724,
+     "prompt": "La vie",
+     "texte": "La vie de la petite ville de La Rochelle est une vie de la petite ville de la ville de La Rochelle et de la ville de La Rochelle et de",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 1.0,
+     "distinct_2": 0.6154,
+     "repetition": 3,
+     "echo": 0.0,
+     "prompt": "Le monde",
+     "texte": "Le monde de la course est la première étape de la course en ligne droite et la première étape de la course en ligne droite en 1999. ",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.36,
+     "repetition": 6,
+     "echo": 0.3333333333333333,
+     "prompt": "La question",
+     "texte": "La question de la production de la compagnie de la compagnie de la compagnie de la compagnie de la compagnie de la chaîne de la compagnie ",
+     "octets": 128
+    }
+   ]
+  },
+  "top40_0.8": {
+   "mots_valides": 0.8882,
+   "distinct_2": 0.9748,
+   "repetition": 1,
+   "echo": 0.0624,
+   "octets": 2544,
+   "secondes": 22.84,
+   "octets_s": 111.4,
+   "echantillons": [
+    {
+     "mots": 27,
+     "mots_valides": 0.8148,
+     "distinct_2": 0.9615,
+     "repetition": 1,
+     "echo": 0.18181818181818182,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays marqué par la commune de La France et le comitat d'Arras. Les activités de Jean-Lelève se présentent sous la forme d'un éc",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.7692,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, il reçoit le Prix Alexia \"In Autore as Schwabmere (1952-1964)\" puis meurtre ses parents : In Betti J. Tone, Je veux cuivre (1",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.8182,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois pour son inscription aux élections du Royaume-Uni fut un évêque de Corhester (1955-1956), présent à Londres, fut consacré",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 27,
+     "mots_valides": 0.8148,
+     "distinct_2": 0.9615,
+     "repetition": 1,
+     "echo": 0.18181818181818182,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays marqué par la commune de La France et le comitat d'Arras. Les activités de Jean-Lelève se présentent sous la forme d'un éc",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.7692,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, il reçoit le Prix Alexia \"In Autore as Schwabmere (1952-1964)\" puis meurtre ses parents : In Betti J. Tone, Je veux cuivre (1",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.8182,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois pour son inscription aux élections du Royaume-Uni fut un évêque de Corhester (1955-1956), présent à Londres, fut consacré",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9583,
+     "distinct_2": 0.9565,
+     "repetition": 1,
+     "echo": 0.18181818181818182,
+     "prompt": "Le chat",
+     "texte": "Le chat différentiel patronal afin d'obtenir un unité aux institutions du chat. Le chat initial est le plus important du vide à un c",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.913,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.08695652173913043,
+     "prompt": "La mer",
+     "texte": "La mer Baltique, connue sous le nom de « mout la cour » est un petit manifeste de laboratoire allemand qui désigne la présence de ",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.8333,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent le rôle de Jean-Baptiste Militaire en 2000 le choix de son fils Jean-François Gessaouillo dans le film Le Désordre de Louis ",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.9565,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé des expressions établi aux législatives révolutionnaires de 1946 séminales de 1950 à 1977 puis de 1988 à 1994. Biographie",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.9048,
+     "distinct_2": 0.95,
+     "repetition": 1,
+     "echo": 0.05263157894736842,
+     "prompt": "Paris est",
+     "texte": "Paris est une étrangère terrestre située en Europe. Localisation Le chef-lieu de la région est nommée arros, commune de la province ",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme à la race de Miss Black et en température courte en matière de chargement de conseiller littéraire littéraire et qui a for",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.88,
+     "distinct_2": 0.875,
+     "repetition": 1,
+     "echo": 0.17391304347826086,
+     "prompt": "La musique",
+     "texte": "La musique de bassin du latin (du schlonnet) de la péninsule de la Montagne de la Messe (réservée de dioxyde de la Méduse) de l'Élys�",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9167,
+     "distinct_2": 0.913,
+     "repetition": 1,
+     "echo": 0.043478260869565216,
+     "prompt": "Le livre",
+     "texte": "Le livre de la marque de la puissante famille et surtout les agences, est le fabricant du segment de la pratique « Palais Samuel Hoskie",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.8095,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.10526315789473684,
+     "prompt": "La guerre",
+     "texte": "La guerre commandée par Goddalajowa, qui se solda au Bas-Rhin à la préparation de la municipalité de Goddalajowa est considérée com",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.9524,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie soviétique a été prolongée pour la période de randonnée de l'État. Elle est surtout connue pour avoir suivi la dispariti",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.9565,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le sport",
+     "texte": "Le sportif est caractérisé par une forme en équipe de Lorraine. Les douze équipes se disputent 38 matches tout en s'imposant en coul",
+     "octets": 128
+    },
+    {
+     "mots": 16,
+     "mots_valides": 0.8125,
+     "distinct_2": 0.9333,
+     "repetition": 1,
+     "echo": 0.14285714285714285,
+     "prompt": "La science",
+     "texte": "La science est la métaphysique. La métaphysique de l'échantillon, dont certains sont des oireaux sous-expérimentés sous-expérimental",
+     "octets": 128
+    },
+    {
+     "mots": 17,
+     "mots_valides": 0.8235,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.058823529411764705,
+     "prompt": "La ville",
+     "texte": "La ville comptait 566 habitants : Population des sols : Notes et références Catégorie:Ville dans la région de Zilan\n",
+     "octets": 112
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.8636,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le temps",
+     "texte": "Le temps de la bande de garde se voit confraint leur détonation… Cela est racheté par un détonateur électrique monoplan qui croise",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9545,
+     "distinct_2": 0.9524,
+     "repetition": 1,
+     "echo": 0.125,
+     "prompt": "La vie",
+     "texte": "La vie de profondeur est la vitesse pratique de la réceptions majeure de la désignation « Día ». Ce seul « café vrai » pour le",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.913,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le monde",
+     "texte": "Le monde de l'industrie est celui d'une localité linguistique avec la Sicile à l'époque où il rien nombre de productions de la docum",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.913,
+     "distinct_2": 0.9545,
+     "repetition": 1,
+     "echo": 0.09523809523809523,
+     "prompt": "La question",
+     "texte": "La question des taux de recourtes de probabilité définie par le développement du centre de la politique et de la publication des électi",
+     "octets": 128
+    }
+   ]
+  },
+  "top20_0.5": {
+   "mots_valides": 0.9366,
+   "distinct_2": 0.8761,
+   "repetition": 3,
+   "echo": 0.0828,
+   "octets": 2560,
+   "secondes": 23.04,
+   "octets_s": 111.1,
+   "echantillons": [
+    {
+     "mots": 28,
+     "mots_valides": 0.8571,
+     "distinct_2": 0.8148,
+     "repetition": 2,
+     "echo": 0.125,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysan du Languedoc aux élèves de l'Académie de la langue allemande en 1901 et 1902. Le paysan du Languedoc est un paysan du Lang",
+     "octets": 128
+    },
+    {
+     "mots": 29,
+     "mots_valides": 0.8966,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950 et 1960, le rappeur Auguste Delisle décida de rester sur le continent et la fin de la période de son pays d'origine et de s'e",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 1.0,
+     "distinct_2": 0.9231,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois pour le combat de conduite en 1961 et 1962 de la première ligne du régiment d'infanterie de la Ligue de football de football ",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 28,
+     "mots_valides": 0.8571,
+     "distinct_2": 0.8148,
+     "repetition": 2,
+     "echo": 0.125,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysan du Languedoc aux élèves de l'Académie de la langue allemande en 1901 et 1902. Le paysan du Languedoc est un paysan du Lang",
+     "octets": 128
+    },
+    {
+     "mots": 29,
+     "mots_valides": 0.8966,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950 et 1960, le rappeur Auguste Delisle décida de rester sur le continent et la fin de la période de son pays d'origine et de s'e",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 1.0,
+     "distinct_2": 0.9231,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois pour le combat de conduite en 1961 et 1962 de la première ligne du régiment d'infanterie de la Ligue de football de football ",
+     "octets": 128
+    },
+    {
+     "mots": 29,
+     "mots_valides": 1.0,
+     "distinct_2": 0.75,
+     "repetition": 2,
+     "echo": 0.2222222222222222,
+     "prompt": "Le chat",
+     "texte": "Le chat de La Marche en 1986. Le chat est la première partie de la plupart des enfants en couple avec le chat de La Marche et le chat ",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9583,
+     "distinct_2": 0.9565,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La mer",
+     "texte": "La mer des Chartes est un film français réalisé par Rose Prisonnier et sorti en 1980. Synopsis Un vieux jeune jeune jeune joueur es",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.92,
+     "distinct_2": 0.9583,
+     "repetition": 1,
+     "echo": 0.045454545454545456,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent un rôle important dans la régulation du contrôle de la propriété de la région de Montréal et les conflits avec la défen",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9583,
+     "distinct_2": 0.8261,
+     "repetition": 2,
+     "echo": 0.15,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé d'atteindre les conflits de la ville et de la ville. Le gouvernement a été nommé premier vice-président des États-Unis de ",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9615,
+     "distinct_2": 0.96,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Paris est",
+     "texte": "Paris est un compositeur français et un proche de la partie de son fils Marie et de son épouse, Marie Brandon, mariée au chanteur de c",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 1.0,
+     "distinct_2": 0.9524,
+     "repetition": 1,
+     "echo": 0.05,
+     "prompt": "Un homme",
+     "texte": "Un homme au pays est un champignon de trois paires de marais de champignons. Les portes de champignons sont continuellement des feuilles",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.8889,
+     "distinct_2": 0.8846,
+     "repetition": 2,
+     "echo": 0.08,
+     "prompt": "La musique",
+     "texte": "La musique de chambre de Mayence ou encore Le premier single de la série solo ou Le billet de Mayence, est un single de la chanson produi",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 1.0,
+     "distinct_2": 0.9615,
+     "repetition": 1,
+     "echo": 0.04,
+     "prompt": "Le livre",
+     "texte": "Le livre des bouches de la souris est de ses dernières années. Les femmes sont de 18 ans, le seul ancien coureur des épreuves de la s",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.96,
+     "distinct_2": 0.875,
+     "repetition": 2,
+     "echo": 0.08695652173913043,
+     "prompt": "La guerre",
+     "texte": "La guerre de Corée, est une compagnie de chantiers de transport de départements de la compagnie du chemin de fer de la compagnie de cha",
+     "octets": 128
+    },
+    {
+     "mots": 19,
+     "mots_valides": 1.0,
+     "distinct_2": 0.7778,
+     "repetition": 2,
+     "echo": 0.05555555555555555,
+     "prompt": "L'économie",
+     "texte": "L'économie de l'agriculture et des serres. Projet de constitution L'économie de l'agriculture est un projet de constitution d'économie d",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.8077,
+     "distinct_2": 0.88,
+     "repetition": 2,
+     "echo": 0.08,
+     "prompt": "Le sport",
+     "texte": "Le sportif complet de l'équipe de France des moins de 20 ans avec le club du Partizan Bordera League Fleur et le club du Partizan Borde",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.8696,
+     "distinct_2": 0.9091,
+     "repetition": 2,
+     "echo": 0.047619047619047616,
+     "prompt": "La science",
+     "texte": "La science a été intégrée à la faculté de droit de l'université de Californie à l'université de Californie en 1998. Elle est actu",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.9643,
+     "distinct_2": 0.9259,
+     "repetition": 1,
+     "echo": 0.15384615384615385,
+     "prompt": "La ville",
+     "texte": "La ville la plus peuvent passer à la ville de Quimper pour le climat. Elle est encore visible à la fin du concert, et elle sert dans l",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.7727,
+     "distinct_2": 0.7619,
+     "repetition": 2,
+     "echo": 0.1,
+     "prompt": "Le temps",
+     "texte": "Le temps de la ligne de Saint-Maurice à Bruxelles-sur-Savoie à Bruxelles (Loiret). Histoire Le temps de la ligne de Charleroi était c",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.963,
+     "distinct_2": 0.6538,
+     "repetition": 3,
+     "echo": 0.24,
+     "prompt": "La vie",
+     "texte": "La vie de la principale vie est le nom de scène de la principale ville de la vie de la principale ville de Nassau (en référence à ",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 1.0,
+     "distinct_2": 0.8462,
+     "repetition": 2,
+     "echo": 0.08,
+     "prompt": "Le monde",
+     "texte": "Le monde de la course est la première course de cyclisme. Le parcours de la course se déroule dans la course sur le territoire de la c",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9545,
+     "distinct_2": 0.9048,
+     "repetition": 1,
+     "echo": 0.1,
+     "prompt": "La question",
+     "texte": "La question de l'activité de l'activité des activités de l'organisation et de la part de la construction du chantier naval des établiss",
+     "octets": 128
+    }
+   ]
+  }
+ },
+ "prompts": [
+  "La France est un pays",
+  "Dans les années 1950",
+  "Il était une fois",
+  "Le chat",
+  "La mer",
+  "Les enfants jouent",
+  "Le gouvernement a décidé",
+  "Paris est",
+  "Un homme",
+  "La musique",
+  "Le livre",
+  "La guerre",
+  "L'économie",
+  "Le sport",
+  "La science",
+  "La ville",
+  "Le temps",
+  "La vie",
+  "Le monde",
+  "La question"
+ ]
+}

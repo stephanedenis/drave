@@ -112,7 +112,7 @@ class _FauxClient:
         self.tokens += 17
         return SimpleNamespace(contenu=transport_factice(prompt, "", 0),
                                usage={"total_tokens": 17}, latence_s=0.0,
-                               cache=False, modele="deepseek-chat")
+                               cache=False, modele="deepseek-flash")
 
 
 class TestCascadeTagger(unittest.TestCase):
@@ -411,7 +411,7 @@ class TestErreursTagger(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             def transport(*_args):
                 return {"choices": [{"message": {"content": "Je ne peux pas répondre."}}],
-                        "model": "deepseek-chat", "usage": {}}
+                        "model": "deepseek-flash", "usage": {}}
 
             code, sortie, erreur = self._lancer(
                 self._client(tmp, transport), "analyser", TEXTE, "--tagger", "--json")
@@ -432,7 +432,7 @@ class TestErreursTagger(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             def transport(*_args):
                 return {"choices": [{"message": {"content": '{"pos": ["DET"]}'}}],
-                        "model": "deepseek-chat", "usage": {}}
+                        "model": "deepseek-flash", "usage": {}}
 
             code, sortie, erreur = self._lancer(
                 self._client(tmp, transport), "analyser", TEXTE, "--tagger", "--json")
@@ -690,7 +690,7 @@ class TestTaggerAuto(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             def transport(*_args):
                 return {"choices": [{"message": {"content": "Je ne peux pas répondre."}}],
-                        "model": "deepseek-chat", "usage": {}}
+                        "model": "deepseek-flash", "usage": {}}
 
             client = self._client_en_panne(tmp, transport)
             code, sortie, erreur = self._lancer(

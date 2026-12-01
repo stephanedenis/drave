@@ -1,0 +1,759 @@
+{
+ "modele": "work/nuit-26-11/q21.pt",
+ "aleatoire": false,
+ "n": 128,
+ "vocabulaire": 50000,
+ "reglages": {
+  "greedy": {
+   "mots_valides": 0.9403,
+   "distinct_2": 0.5209,
+   "repetition": 10,
+   "echo": 0.0926,
+   "octets": 2560,
+   "secondes": 23.14,
+   "octets_s": 110.6,
+   "echantillons": [
+    {
+     "mots": 26,
+     "mots_valides": 0.8462,
+     "distinct_2": 0.88,
+     "repetition": 1,
+     "echo": 0.23809523809523808,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays de contrôle de la commune de La France et de la région Bruxelles-Capitale. Il est situé à l'extrémité ouest du départeme",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.56,
+     "repetition": 4,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, le projet est développé par le projet de la construction de la construction de la construction de la construction de la cons",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.6667,
+     "distinct_2": 0.3913,
+     "repetition": 8,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois au club de Saint-Paul de Saint-Paul de Saint-Paul de Saint-Paul de Saint-Paul de Saint-Paul de Saint-Paul de Saint-Paul de Sain",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 26,
+     "mots_valides": 0.8462,
+     "distinct_2": 0.88,
+     "repetition": 1,
+     "echo": 0.23809523809523808,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays de contrôle de la commune de La France et de la région Bruxelles-Capitale. Il est situé à l'extrémité ouest du départeme",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.56,
+     "repetition": 4,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, le projet est développé par le projet de la construction de la construction de la construction de la construction de la cons",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.6667,
+     "distinct_2": 0.3913,
+     "repetition": 8,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois au club de Saint-Paul de Saint-Paul de Saint-Paul de Saint-Paul de Saint-Paul de Saint-Paul de Saint-Paul de Saint-Paul de Sain",
+     "octets": 128
+    },
+    {
+     "mots": 29,
+     "mots_valides": 1.0,
+     "distinct_2": 0.25,
+     "repetition": 6,
+     "echo": 0.0,
+     "prompt": "Le chat",
+     "texte": "Le chat de la Cour suprême de la Cour suprême de la Cour suprême de la Cour suprême de la Cour suprême de la Cour suprême de la C",
+     "octets": 128
+    },
+    {
+     "mots": 31,
+     "mots_valides": 0.871,
+     "distinct_2": 0.4,
+     "repetition": 5,
+     "echo": 0.27586206896551724,
+     "prompt": "La mer",
+     "texte": "La mer de la mer de Barbara est un petit poisson de la mer de Barbara et de la mer de Barbara est un petit poisson de la mer de Barbar",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.963,
+     "distinct_2": 0.8077,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent dans le premier club de la ville de Saint-Georges-de-Bourg en 2001. Le , le club est remplacé par le club de la ville de Saint",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9615,
+     "distinct_2": 0.56,
+     "repetition": 3,
+     "echo": 0.045454545454545456,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de renvoyer le projet de la communication de la région de la communication de la région de la communication de la communicati",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.92,
+     "distinct_2": 0.75,
+     "repetition": 2,
+     "echo": 0.17391304347826086,
+     "prompt": "Paris est",
+     "texte": "Paris est un peintre français né le à Paris et mort le à Paris est un peintre français. Biographie Jean-Marie Le Bourget est né à ",
+     "octets": 128
+    },
+    {
+     "mots": 35,
+     "mots_valides": 1.0,
+     "distinct_2": 0.3529,
+     "repetition": 5,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme de pain et de mariage de la pain et de la maison de la pain et de la maison de la pain et de la maison de la pain et de la mais",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 1.0,
+     "distinct_2": 0.3846,
+     "repetition": 6,
+     "echo": 0.28,
+     "prompt": "La musique",
+     "texte": "La musique de la plupart des chansons de la chanteuse de la chanteuse de la chanteuse de la chanteuse de la chanteuse de la chanteuse de l",
+     "octets": 128
+    },
+    {
+     "mots": 30,
+     "mots_valides": 1.0,
+     "distinct_2": 0.3103,
+     "repetition": 4,
+     "echo": 0.0,
+     "prompt": "Le livre",
+     "texte": "Le livre de la partie sud de la collection de la partie sud de la collection de la partie sud de la collection de la partie sud de la co",
+     "octets": 128
+    },
+    {
+     "mots": 29,
+     "mots_valides": 0.9655,
+     "distinct_2": 0.6786,
+     "repetition": 3,
+     "echo": 0.037037037037037035,
+     "prompt": "La guerre",
+     "texte": "La guerre de Corée en 1919, le projet de loi de la révolution de 1919. Le projet est de retrouver le projet de loi de 1919. Le projet e",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 1.0,
+     "distinct_2": 0.2222,
+     "repetition": 8,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie de la commune est la commune de La commune de La commune de La commune de La commune de La commune de La commune de La commune ",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 1.0,
+     "distinct_2": 0.3333,
+     "repetition": 4,
+     "echo": 0.0,
+     "prompt": "Le sport",
+     "texte": "Le sport de la société de construction de la société de construction de la société de construction de la société de construction",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9583,
+     "distinct_2": 0.2174,
+     "repetition": 10,
+     "echo": 0.0,
+     "prompt": "La science",
+     "texte": "La science de l'école de l'école de l'école de l'école de l'école de l'école de l'école de l'école de l'école de l'école de l'é",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9091,
+     "distinct_2": 0.8571,
+     "repetition": 2,
+     "echo": 0.1,
+     "prompt": "La ville",
+     "texte": "La ville de Saint-Pétersbourg est située dans le département de la Haute-Saône. Elle est située à l'est du département de la Haut",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.9565,
+     "distinct_2": 0.7727,
+     "repetition": 2,
+     "echo": 0.047619047619047616,
+     "prompt": "Le temps",
+     "texte": "Le temps de la commune est constitué de trois parties de la commune de Saint-Martin-de-Lassau, dont le nom est constitué de trois part",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.8333,
+     "distinct_2": 0.7826,
+     "repetition": 2,
+     "echo": 0.2727272727272727,
+     "prompt": "La vie",
+     "texte": "La vie de la paroisse de Saint-Paul de La Rocque, dans le département de la Seine-Maritime, en région Occitanie. La vie de la parois",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9545,
+     "distinct_2": 0.6667,
+     "repetition": 2,
+     "echo": 0.047619047619047616,
+     "prompt": "Le monde",
+     "texte": "Le monde de la compétition est constitué de trois compétitions : le championnat de la CAF de la compétition est constitué de trois ",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.24,
+     "repetition": 7,
+     "echo": 0.3333333333333333,
+     "prompt": "La question",
+     "texte": "La question de la protection de la protection de la protection de la protection de la protection de la protection de la protection de la pr",
+     "octets": 128
+    }
+   ]
+  },
+  "top40_0.8": {
+   "mots_valides": 0.9115,
+   "distinct_2": 0.9837,
+   "repetition": 2,
+   "echo": 0.0416,
+   "octets": 2544,
+   "secondes": 23.14,
+   "octets_s": 109.9,
+   "echantillons": [
+    {
+     "mots": 26,
+     "mots_valides": 0.8846,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.19047619047619047,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays pour un programme reculé par les Britanniques et de la Formule Assistance, les biens pour la publicité à créer la résidenc",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.8571,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, leur propre manifeste publicitaire, une manifeste a été supprimé en 2006 l'attention publique. Brickett est loïcisé hébe",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois membre de l'Assemblée nationale de la communauté valencienne du pays. Un mandat de l'élection mondiale a lieu à la dame de ",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 26,
+     "mots_valides": 0.8846,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.19047619047619047,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays pour un programme reculé par les Britanniques et de la Formule Assistance, les biens pour la publicité à créer la résidenc",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.8571,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, leur propre manifeste publicitaire, une manifeste a été supprimé en 2006 l'attention publique. Brickett est loïcisé hébe",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois membre de l'Assemblée nationale de la communauté valencienne du pays. Un mandat de l'élection mondiale a lieu à la dame de ",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9167,
+     "distinct_2": 0.9565,
+     "repetition": 1,
+     "echo": 0.13636363636363635,
+     "prompt": "Le chat",
+     "texte": "Le chat baie CMW fut condamné après les plans du chat, qui ne restallait pas le chat ni l'accompagnement du monde pour l'époque. Ce ",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.92,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La mer",
+     "texte": "La mer du Nord des Springers qui s'adapte à un bras du tableau comprenant tous le plus grand nombre de scènes dont les originaux rep",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.8889,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.08333333333333333,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent pour la saison 2024 de la série de jeux vidéo casus results et rejoint les seuls dix amis les joueurs destinés à idéo casu",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9545,
+     "distinct_2": 0.9524,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de gérer la communication de toutes les modifications proposées à l'expression du genre. Les modifications de cette communic",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.8636,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Paris est",
+     "texte": "Paris est également basée à Saint-Martin, au Canada. Le festival de Commissaire a commencé à débuter en 1903 avec un nouveau palmar",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.9565,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme et promoteur du nouvel appartement qui se fait de plus séparée pour ou promoteurs : Par exemple, mols jumelles (toutes deux p",
+     "octets": 128
+    },
+    {
+     "mots": 20,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La musique",
+     "texte": "La musique des garçons virus du garçon fusée () est une petite société internationale, collège ou campagne. Elle est interdite. Elle",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.7692,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.041666666666666664,
+     "prompt": "Le livre",
+     "texte": "Le livre de Rock Power’s When Back. Origines et Matt Marty est son ESD, et dont le podium au prix de gauche des six élections génér",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.8696,
+     "distinct_2": 0.9545,
+     "repetition": 1,
+     "echo": 0.09523809523809523,
+     "prompt": "La guerre",
+     "texte": "La guerre de 1987. Récolte de la guerre, les étangs de Bostrov ont été receptionnellement colonisés sur le point de renverser les no",
+     "octets": 128
+    },
+    {
+     "mots": 18,
+     "mots_valides": 0.8889,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie du simple jour de l'arrêt nouvellement. Le pseudo-critique montre des processus d'état-major des personnes qui étaient rasse",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.9524,
+     "distinct_2": 0.95,
+     "repetition": 1,
+     "echo": 0.10526315789473684,
+     "prompt": "Le sport",
+     "texte": "Le sport connaît un premier contrat pour la troisième fois, son avion d'occuper Boca concerne le championnat livre pour le championnat",
+     "octets": 128
+    },
+    {
+     "mots": 19,
+     "mots_valides": 0.7895,
+     "distinct_2": 0.9444,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La science",
+     "texte": "La science-fiction de l'album sorti en 1987 ; Sharkal, un film burth italien réalisé par Michele Perrot, sorti en 1988.\n",
+     "octets": 112
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.96,
+     "distinct_2": 0.9167,
+     "repetition": 2,
+     "echo": 0.13043478260869565,
+     "prompt": "La ville",
+     "texte": "La ville est construite en 1839, de l'ancienne ville de Sartre où la ville est présente, alors établie par un chantier ou un ancien b",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.9565,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le temps",
+     "texte": "Le temps est rempli de nombreux attestations repris dans l'ordre de la mer, et divers autres sont modifiés de manière pour les travaux",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La vie",
+     "texte": "La vie évoluant au second tour par deux fondations. Acquis par l'évasion, le secondaire est de ne pas expliquer qu'il est promu par ",
+     "octets": 128
+    },
+    {
+     "mots": 16,
+     "mots_valides": 0.9375,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le monde",
+     "texte": "Le monde appartient comme une préférence de population définie par l'intermédiaire de l'épave en arrière d'Antioquaire-Cherches-Ch",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.8636,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.05,
+     "prompt": "La question",
+     "texte": "La question de l'ensemble de ses marques bien collectives. Betty fait perdre son hôte dans la dernière décennie, Charles de Marseille, t",
+     "octets": 128
+    }
+   ]
+  },
+  "top20_0.5": {
+   "mots_valides": 0.926,
+   "distinct_2": 0.8268,
+   "repetition": 4,
+   "echo": 0.0768,
+   "octets": 2560,
+   "secondes": 23.19,
+   "octets_s": 110.4,
+   "echantillons": [
+    {
+     "mots": 28,
+     "mots_valides": 0.8571,
+     "distinct_2": 0.7407,
+     "repetition": 2,
+     "echo": 0.2608695652173913,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays au nord de la métropole de la famille des Anarchaceae. Le seul super-famille des Anarchaceae est un pays de la famille des Ana",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.88,
+     "distinct_2": 0.9167,
+     "repetition": 1,
+     "echo": 0.09523809523809523,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950 et 1950, les activités de la division du constructeur de la Renault Service de l'installation de la Bièvre Sociétés de l'in",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.8462,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois avant par son équipe au club de Manchester United Academy Academy en 1995. Elle participe à la troisième saison de la série",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 28,
+     "mots_valides": 0.8571,
+     "distinct_2": 0.7407,
+     "repetition": 2,
+     "echo": 0.2608695652173913,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays au nord de la métropole de la famille des Anarchaceae. Le seul super-famille des Anarchaceae est un pays de la famille des Ana",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.88,
+     "distinct_2": 0.9167,
+     "repetition": 1,
+     "echo": 0.09523809523809523,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950 et 1950, les activités de la division du constructeur de la Renault Service de l'installation de la Bièvre Sociétés de l'in",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.8462,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois avant par son équipe au club de Manchester United Academy Academy en 1995. Elle participe à la troisième saison de la série",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.96,
+     "distinct_2": 0.625,
+     "repetition": 3,
+     "echo": 0.0,
+     "prompt": "Le chat",
+     "texte": "Le chat de la propriété de la propriété de la propriété de la maison de divinité de l'arabe et de la région de l'Arabe. L'édif",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.7143,
+     "distinct_2": 0.8,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "La mer",
+     "texte": "La mer Noire sur le site de l'ONU, sur le site de l'ONU de Washington Catégorie:Conseiller d'État de l'Ohio Catégorie:Conseiller d'",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent dans la campagne de contrôle et de l'enfant, au cours de la saison 2003-2004. En 2005-2006, elles se retirent de l'équipe pro",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9615,
+     "distinct_2": 0.76,
+     "repetition": 2,
+     "echo": 0.045454545454545456,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de le résoudre l'action de l'action de la communauté de communes d'Alba et de la constitution de la communauté de communes d",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.88,
+     "distinct_2": 0.5833,
+     "repetition": 3,
+     "echo": 0.0,
+     "prompt": "Paris est",
+     "texte": "Paris est un médecin français du , de la famille des Montbattes, de la famille des Montbattes, et de la famille des Montbattes, de la f",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.8571,
+     "distinct_2": 0.8148,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme aux anticlés de la coupe de la FIFA. Son frère Adrien Jacques passe le joueur de la Coupe de la Ligue en 2018. Il s'impose pa",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 1.0,
+     "distinct_2": 0.6538,
+     "repetition": 3,
+     "echo": 0.36,
+     "prompt": "La musique",
+     "texte": "La musique de la musique de la musique de la chanson La Musique du bassiste de la musique. Cette chanson est parue en 2005 avec le groupe ",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le livre",
+     "texte": "Le livre de l'épisode 1) de la saison 2010-2011. Il a eu deux exemplaires en tournée et de ses albums sont des chansons de l'album The",
+     "octets": 128
+    },
+    {
+     "mots": 31,
+     "mots_valides": 0.9677,
+     "distinct_2": 0.7333,
+     "repetition": 2,
+     "echo": 0.1724137931034483,
+     "prompt": "La guerre",
+     "texte": "La guerre de la bataille de Grand Est de Pesaro, le port de la religion de l'ancien et de la région de la baie de Grand Est de la baie d",
+     "octets": 128
+    },
+    {
+     "mots": 20,
+     "mots_valides": 0.95,
+     "distinct_2": 0.8947,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie de l'ancienne école de l'école normale de pointe réglementaire et de conversions de l'école de l'école. L'école est égal",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.9643,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.038461538461538464,
+     "prompt": "Le sport",
+     "texte": "Le sport est un groupe de rock britannique de saut de part et de sa carrière pour le mardi en 1994 à Brooklyn, et après avoir été s",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.8,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "La science",
+     "texte": "La science politique en 1990. Il est élu député de l'Air en 1991, puis député de l'Air en 1992. Il est élu conseiller municipal de l",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.8,
+     "distinct_2": 0.875,
+     "repetition": 1,
+     "echo": 0.08695652173913043,
+     "prompt": "La ville",
+     "texte": "La ville de Lille est située à proximité de la commune de Lille (arrondissement de Lille) dans le départ de la Marne. Elle est déso",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.9643,
+     "distinct_2": 0.8889,
+     "repetition": 1,
+     "echo": 0.03571428571428571,
+     "prompt": "Le temps",
+     "texte": "Le temps connu sous le nom de « rouge » est un corps de solette de la planète est un outil de rouge de contraires et de solides de la",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9167,
+     "distinct_2": 0.913,
+     "repetition": 1,
+     "echo": 0.13636363636363635,
+     "prompt": "La vie",
+     "texte": "La vie de la paroisse des monuments classiques de la rue du Bourget et du bourg de Saint-Laurent-du-Cher. Le paroisse de La Chapelle d",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 1.0,
+     "distinct_2": 0.6667,
+     "repetition": 4,
+     "echo": 0.07692307692307693,
+     "prompt": "Le monde",
+     "texte": "Le monde de la perte par le studio de la perte par le programme de contrat et la sélection de la programmation de la perte de la perte ",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 0.8696,
+     "repetition": 1,
+     "echo": 0.22727272727272727,
+     "prompt": "La question",
+     "texte": "La question de la présence de cette déclaration est devenue à la construction de la structure de l'ancienne base de la protection de la ",
+     "octets": 128
+    }
+   ]
+  }
+ },
+ "prompts": [
+  "La France est un pays",
+  "Dans les années 1950",
+  "Il était une fois",
+  "Le chat",
+  "La mer",
+  "Les enfants jouent",
+  "Le gouvernement a décidé",
+  "Paris est",
+  "Un homme",
+  "La musique",
+  "Le livre",
+  "La guerre",
+  "L'économie",
+  "Le sport",
+  "La science",
+  "La ville",
+  "Le temps",
+  "La vie",
+  "Le monde",
+  "La question"
+ ]
+}

@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **878 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **879 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -319,6 +319,7 @@
 | [rapport-localite-poids-27b.md](rapport-localite-poids-27b.md) | Localité et structure des poids — rien dans le bf16, rien à compacter dans le ternaire |
 | [rapport-logits-gpu-vs-cpu.md](rapport-logits-gpu-vs-cpu.md) | Rapport — pourquoi le déport des projections change (ou non) la perplexité |
 | [rapport-loi-frontiere-fenetre.md](rapport-loi-frontiere-fenetre.md) | La frontière de la fenêtre : pas de loi en N, un régime sûr (la moitié des clés) et un régime imprévisible en dessous |
+| [rapport-lot-100.md](rapport-lot-100.md) | Le lot de 100 documents — la phase 0 est faite |
 | [rapport-m2-secours.md](rapport-m2-secours.md) | B19 — M2 comme secours hors codec : les typos, pas les phrases |
 | [rapport-m2-typo.md](rapport-m2-typo.md) | B22 — M2 et les typos : quatre types, un avantage net |
 | [rapport-m6-conflit2.md](rapport-m6-conflit2.md) | B26 — le conflit M6 reste à zéro |

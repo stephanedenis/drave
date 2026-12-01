@@ -7,12 +7,12 @@
 | Identifiant | `757b47b5-f578-4090-a0a9-84794bf7e342` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-26 17:08 |
-| Durée | 17.1 h |
-| Tours | 4 |
-| Messages | 256 |
-| Appels d'outils | 251 |
+| Durée | 115.1 h |
+| Tours | 5 |
+| Messages | 262 |
+| Appels d'outils | 255 |
 | Fichiers touchés | 5 |
-| Commandes | 202 |
+| Commandes | 206 |
 | Sous-agents | 6 |
 | Commits | 7 |
 | Compactages de contexte | 0 |
@@ -26,6 +26,8 @@
 **Tour 3** — as-tu des travaux de nuit de planifié? Si oui, go!
 
 **Tour 4** — fais La passe complète des 94 portes
+
+**Tour 5** — redémarre docwatch
 
 ## 2. Déroulé, étape par étape
 
@@ -237,6 +239,34 @@ Les 91 autres sont vertes, y compris les lourdes (`greffe` 11 min, `ocr-scans` ~
 1. **Le dépôt a reçu deux écrivains ce matin.** Une seconde session DSH (`868aa6c8`) a commité `620af0fea`, `29725bdcb`, `39c035976` (l'écart natif × Nipada) **pendant** ma passe. J'ai vérifié après coup que les portes d'état et de tableaux sont vertes sur l'état final ; la règle « une session écrit l'état à la fois » a été respectée de fait (elle était inactive de
 … [492 caractères tronqués]
 
+### Tour 5 — redémarre docwatch
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Locate how docwatch is supervised
+- bash — Inspect docwatch service status and port
+- bash — Restart docwatch and verify it came back
+- bash — Confirm docwatch serves and shows no errors
+
+**Synthèse produite :**
+
+\## docwatch redémarré
+
+`systemctl --user restart docwatch.service` — fait.
+
+| | |
+|---|---|
+| État | **active (running)** depuis 12 h 15 min 06 s |
+| PID | **131 265** (ancien : 3 344, qui tournait depuis 9 jours) |
+| Écoute | **127.0.0.1:8771** |
+| Réponse | **HTTP 200** en 3 ms |
+| Redémarrages | 0 (pas de boucle de crash) |
+| Journal | aucune erreur depuis le redémarrage |
+
+Le service avait consommé 14 h 43 de CPU sur 1 semaine et 2 jours de veille ; la coupure a été propre (`Stopping` → `Stopped` → `Started`), et le port est revenu immédiatement.
+
+Pour l'ouvrir : <http://127.0.0.1:8771/> — le service pointe sur `docs/en-cours.md` du dépôt Qtrinet.
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
@@ -300,7 +330,7 @@ Les 91 autres sont vertes, y compris les lourdes (`greffe` 11 min, `ocr-scans` ~
 - **T2** Inspect commit hook and session dir
 - **T2** Check session status, timers, archiver CLI
 - **T2** Inspect sessions gate and plan template
-- … et 162 autres
+- … et 166 autres
 
 ## 4. Mesures et résultats marquants
 

@@ -27,7 +27,7 @@ import urllib.request
 RACINE = pathlib.Path(__file__).resolve().parent.parent
 OR = RACINE / "reports" / "or-roles-base-v1.json"
 SECOND = RACINE / "reports" / "or-roles-second.json"
-MODELE = "deepseek-chat"
+MODELE = "deepseek-flash"
 URL = "https://api.deepseek.com/chat/completions"
 ROLES = ("agent", "predicat", "lieu", "temps", "destinataire", "possession", "complement")
 

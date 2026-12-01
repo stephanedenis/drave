@@ -1,0 +1,759 @@
+{
+ "modele": "work/nuit-26-11/q13.pt",
+ "aleatoire": false,
+ "n": 128,
+ "vocabulaire": 50000,
+ "reglages": {
+  "greedy": {
+   "mots_valides": 0.9547,
+   "distinct_2": 0.5461,
+   "repetition": 9,
+   "echo": 0.1174,
+   "octets": 2560,
+   "secondes": 23.2,
+   "octets_s": 110.3,
+   "echantillons": [
+    {
+     "mots": 38,
+     "mots_valides": 0.8158,
+     "distinct_2": 0.3514,
+     "repetition": 6,
+     "echo": 0.45454545454545453,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays de la Loire et de la Loire. Le pays de la Loire est un pays de la Loire. Le pays de la Loire est un pays de la Loire et de la L",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9091,
+     "distinct_2": 0.9524,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, le conseil municipal de la ville de Saint-Laurent-du-Marne est constitué de deux communes de la province de Saint-Laurent-du-",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.44,
+     "repetition": 6,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois par le président de la République de la République de la République de la République de la République de la République d",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 38,
+     "mots_valides": 0.8158,
+     "distinct_2": 0.3514,
+     "repetition": 6,
+     "echo": 0.45454545454545453,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays de la Loire et de la Loire. Le pays de la Loire est un pays de la Loire. Le pays de la Loire est un pays de la Loire et de la L",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9091,
+     "distinct_2": 0.9524,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, le conseil municipal de la ville de Saint-Laurent-du-Marne est constitué de deux communes de la province de Saint-Laurent-du-",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.44,
+     "repetition": 6,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois par le président de la République de la République de la République de la République de la République de la République d",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.96,
+     "distinct_2": 0.3333,
+     "repetition": 4,
+     "echo": 0.0,
+     "prompt": "Le chat",
+     "texte": "Le chat de la compagnie de transport de la compagnie de transport de la compagnie de transport de la compagnie de transport de la compa",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9231,
+     "distinct_2": 0.76,
+     "repetition": 4,
+     "echo": 0.0,
+     "prompt": "La mer",
+     "texte": "La mer de l'État de l'État de l'État de l'État de l'Iowa en 1999. Le , il est démis de sa carrière de journaliste en Australie e",
+     "octets": 128
+    },
+    {
+     "mots": 31,
+     "mots_valides": 1.0,
+     "distinct_2": 0.2667,
+     "repetition": 8,
+     "echo": 0.0,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent de la fille de la famille de la famille de la famille de la famille de la famille de la famille de la famille de la famille de ",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 1.0,
+     "distinct_2": 0.7778,
+     "repetition": 2,
+     "echo": 0.08333333333333333,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de se retirer de la compétition en 1999. Le président de la République de 1999 à 2000 et le président de la République de",
+     "octets": 128
+    },
+    {
+     "mots": 20,
+     "mots_valides": 0.9,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Paris est",
+     "texte": "Paris est un producteur de musique classique français. Biographie Filmographie Cinéma 1989 : Le Prix de la musique de Joseph Grande-Bre",
+     "octets": 128
+    },
+    {
+     "mots": 29,
+     "mots_valides": 1.0,
+     "distinct_2": 0.25,
+     "repetition": 8,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme d'affaires de la famille de la famille de la famille de la famille de la famille de la famille de la famille de la famille de l",
+     "octets": 128
+    },
+    {
+     "mots": 30,
+     "mots_valides": 1.0,
+     "distinct_2": 0.2069,
+     "repetition": 9,
+     "echo": 0.32142857142857145,
+     "prompt": "La musique",
+     "texte": "La musique de la chanson de la chanson de la chanson de la chanson de la chanson de la chanson de la chanson de la chanson de la chanson d",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 0.2609,
+     "repetition": 7,
+     "echo": 0.0,
+     "prompt": "Le livre",
+     "texte": "Le livre de la composition de la composition de la composition de la composition de la composition de la composition de la composition d",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.96,
+     "distinct_2": 0.7917,
+     "repetition": 2,
+     "echo": 0.041666666666666664,
+     "prompt": "La guerre",
+     "texte": "La guerre de Sécession de 1940 à 1945. Le , le gouvernement de Sécession de 1940 à 1945 est renommé par le président de la Républi",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 1.0,
+     "distinct_2": 0.2222,
+     "repetition": 8,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie de l'article de la commune de La Commune de La Commune de La Commune de La Commune de La Commune de La Commune de La Commune de",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.92,
+     "distinct_2": 0.9167,
+     "repetition": 1,
+     "echo": 0.08695652173913043,
+     "prompt": "Le sport",
+     "texte": "Le sport est déclaré comme le premier projet de la communauté de communes du canton de Vaucluse et de la commune de Vaucluse. Le prem",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 1.0,
+     "distinct_2": 0.3704,
+     "repetition": 6,
+     "echo": 0.3076923076923077,
+     "prompt": "La science",
+     "texte": "La science de la physique de la communauté de communes de la physique de la physique de la physique de la physique de la physique de la p",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.8261,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.09523809523809523,
+     "prompt": "La ville",
+     "texte": "La ville de Bourgogne est située dans le département de la Savoie en région Nouvelle-Aquitaine. Le village est situé sur la rive dro",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 1.0,
+     "distinct_2": 0.6923,
+     "repetition": 2,
+     "echo": 0.07692307692307693,
+     "prompt": "Le temps",
+     "texte": "Le temps de la course au cours de la course au cours de la saison 2019-2020. Le , il est renommé pour le compte de la saison 2020-2021.",
+     "octets": 128
+    },
+    {
+     "mots": 30,
+     "mots_valides": 1.0,
+     "distinct_2": 0.1724,
+     "repetition": 5,
+     "echo": 0.4642857142857143,
+     "prompt": "La vie",
+     "texte": "La vie de la comparable de la vie de la comparable de la vie de la comparable de la vie de la comparable de la vie de la comparable de",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.88,
+     "distinct_2": 0.9167,
+     "repetition": 1,
+     "echo": 0.08333333333333333,
+     "prompt": "Le monde",
+     "texte": "Le monde de la communauté de communes de la province de Liège en Espagne en 1991. Le , le président de la République de Catalogne es",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.24,
+     "repetition": 7,
+     "echo": 0.3333333333333333,
+     "prompt": "La question",
+     "texte": "La question de la production de la production de la production de la production de la production de la production de la production de la pr",
+     "octets": 128
+    }
+   ]
+  },
+  "top40_0.8": {
+   "mots_valides": 0.8785,
+   "distinct_2": 0.9434,
+   "repetition": 2,
+   "echo": 0.0596,
+   "octets": 2560,
+   "secondes": 23.6,
+   "octets_s": 108.5,
+   "echantillons": [
+    {
+     "mots": 30,
+     "mots_valides": 0.8667,
+     "distinct_2": 0.8966,
+     "repetition": 2,
+     "echo": 0.04,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays natal au sud de la côte orientale. Il se déroule dans le canton de Lorraine au nord de Bourges dans le canton de Lucien Aibar",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9583,
+     "distinct_2": 0.913,
+     "repetition": 2,
+     "echo": 0.14285714285714285,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950. L'Équipe de cyclisme Angeli tunisien s'intéresse à la lecture locale et qui verra des amis. Dans les années 1960, l'année",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9167,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.05,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois ministre de l'Intérieur et de la Communauté française déménagent à la France du juge dans le Maryland, puis était égale",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 30,
+     "mots_valides": 0.8667,
+     "distinct_2": 0.8966,
+     "repetition": 2,
+     "echo": 0.04,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays natal au sud de la côte orientale. Il se déroule dans le canton de Lorraine au nord de Bourges dans le canton de Lucien Aibar",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9583,
+     "distinct_2": 0.913,
+     "repetition": 2,
+     "echo": 0.14285714285714285,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950. L'Équipe de cyclisme Angeli tunisien s'intéresse à la lecture locale et qui verra des amis. Dans les années 1960, l'année",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9167,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.05,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois ministre de l'Intérieur et de la Communauté française déménagent à la France du juge dans le Maryland, puis était égale",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9231,
+     "distinct_2": 0.92,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le chat",
+     "texte": "Le chat se retrouve dans les chats et se retrouve en intérieur dans les mines de Rocky Mountain. En 2008, il signe en direct pendant l",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.619,
+     "distinct_2": 0.9,
+     "repetition": 2,
+     "echo": 0.2,
+     "prompt": "La mer",
+     "texte": "La mer de Roger Strize-Brise (Légifrance) jusqu'au , rue de la Bourgogne. Appartement à la châtite de La Bourgogne, César, la sœu",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9167,
+     "distinct_2": 0.913,
+     "repetition": 2,
+     "echo": 0.047619047619047616,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent pour la première fois. Les directeurs de la commission organisée de la Commission sont de restaurer le New-York Times avec de",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 1.0,
+     "distinct_2": 0.9048,
+     "repetition": 2,
+     "echo": 0.1111111111111111,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé le départ de l'ensemble des présidents, le premier ministre de l'Éducation au premier ministre de l'Entre-deux-guerres du go",
+     "octets": 128
+    },
+    {
+     "mots": 19,
+     "mots_valides": 0.6842,
+     "distinct_2": 0.8889,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Paris est",
+     "texte": "Paris est-online (1984-1986) et l'Olympique lyonnais (1980-1982), promu officier de l'Ordre de l'Ohio, et combattit de l'Ordre de l'Armé",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.913,
+     "distinct_2": 0.9545,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme aux autres sont instructeurs. Projets et réseaux de carbone par la logique de carbone dans l'. La consommation les plus import",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.8571,
+     "distinct_2": 0.8889,
+     "repetition": 2,
+     "echo": 0.07692307692307693,
+     "prompt": "La musique",
+     "texte": "La musique de la classe de la mâchoire de Summer et en 1978 que sa carrière sont attendus par le régime de Summer et de Lumnes en 1979.",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9545,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.045454545454545456,
+     "prompt": "Le livre",
+     "texte": "Le livre attribué à travers le mot « diminutif », qui a valu la Loi du République alors que la République algérienne est rattach�",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.88,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.08695652173913043,
+     "prompt": "La guerre",
+     "texte": "La guerre est fondée en 1831 par la suite de l'État de la Marine lors des versions impériales de 1832 par Christophe François Dupuy e",
+     "octets": 128
+    },
+    {
+     "mots": 20,
+     "mots_valides": 0.8,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie La Corée du Nord. Le peuple de Ponta-Roja est la cultivarse sédimentaire. Les courses d'eau sont interrompues par l'archangeu",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 1.0,
+     "distinct_2": 0.9545,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le sport",
+     "texte": "Le sport anticorps est plus courant sur un terrain contrôlé orbital sur un dos, il venait passager. La classification de la nageoire e",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.963,
+     "distinct_2": 0.9615,
+     "repetition": 1,
+     "echo": 0.12,
+     "prompt": "La science",
+     "texte": "La science des Arts et du groupe de financement sorti en 2013. Le premier film de la saga de la célèbre The Wallace qui atteignit la pro",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.8333,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.045454545454545456,
+     "prompt": "La ville",
+     "texte": "La ville de l'abbaye Saint-Christophe de Roxburgeux de Châtillon de 1097, marquant leur ligne en plein essor du Titre juif et la fin de",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.84,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.043478260869565216,
+     "prompt": "Le temps",
+     "texte": "Le temps de production est créé par le Free Griffon de la marque Formose, Lucky. Par la suite, il décide de se dédicacer du gouverne",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.8261,
+     "distinct_2": 0.9091,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La vie",
+     "texte": "La vie principale source de ligne des British Academy - Music Plan (1921) Avec aussi proportionnel - Music Format 5 - British Academy ",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.8182,
+     "distinct_2": 0.9048,
+     "repetition": 1,
+     "echo": 0.09523809523809523,
+     "prompt": "Le monde",
+     "texte": "Le monde rentradite la différenciation du groupe. Reprises 1990 : Dimy Sur le spectateur du groupe de Randy Oldenbourg, sur le label be",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 1.0,
+     "distinct_2": 0.9583,
+     "repetition": 1,
+     "echo": 0.08695652173913043,
+     "prompt": "La question",
+     "texte": "La question ou de l'enseignement de la société. De 2000 à 2007, elle est accueillie par la société et par ailleurs par le président M",
+     "octets": 128
+    }
+   ]
+  },
+  "top20_0.5": {
+   "mots_valides": 0.8843,
+   "distinct_2": 0.9052,
+   "repetition": 6,
+   "echo": 0.0482,
+   "octets": 2560,
+   "secondes": 23.66,
+   "octets_s": 108.2,
+   "echantillons": [
+    {
+     "mots": 26,
+     "mots_valides": 0.8462,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.047619047619047616,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays d'Autriche en Espagne. Il s'agit d'une importance si le modèle de la marche propose des participants aux travaux estivaux de l",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.8519,
+     "distinct_2": 0.9615,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, la compagnie de tire son nom de Jean-Pierre Marchal est le premier évêque de Saint-Pierre à un premier plan de tire de tran",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 1.0,
+     "distinct_2": 0.9583,
+     "repetition": 1,
+     "echo": 0.047619047619047616,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois cardinal provisoire et conseiller de la communauté annuelle de La Reine. Il fut élu député de l'Assemblée par le conseil r",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 26,
+     "mots_valides": 0.8462,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.047619047619047616,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays d'Autriche en Espagne. Il s'agit d'une importance si le modèle de la marche propose des participants aux travaux estivaux de l",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.8519,
+     "distinct_2": 0.9615,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, la compagnie de tire son nom de Jean-Pierre Marchal est le premier évêque de Saint-Pierre à un premier plan de tire de tran",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 1.0,
+     "distinct_2": 0.9583,
+     "repetition": 1,
+     "echo": 0.047619047619047616,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois cardinal provisoire et conseiller de la communauté annuelle de La Reine. Il fut élu député de l'Assemblée par le conseil r",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.8571,
+     "distinct_2": 0.95,
+     "repetition": 1,
+     "echo": 0.05263157894736842,
+     "prompt": "Le chat",
+     "texte": "Le chat de la région autonome de Bourgogne-Franche-Comté et de Saint-Léger, situé à la pointe le long de la rivière Saint-Léger.",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.6667,
+     "distinct_2": 0.3913,
+     "repetition": 6,
+     "echo": 0.0,
+     "prompt": "La mer",
+     "texte": "La mer de Claudio Saint-Martin de Lena Archives de Lena Archives de Lena Archives de Lena Archives de Lena Archives de Lena Archives d",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9545,
+     "distinct_2": 0.8095,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent un rôle important dans le développement de la critique de la construction de l'architecture de l'architecture de la construct",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 1.0,
+     "distinct_2": 0.9615,
+     "repetition": 1,
+     "echo": 0.13043478260869565,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de se réunir de la présence de précipitations en 1858. Il a été changé en 1858 lorsqu'il a conservé le pour avoir été ",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9091,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Paris est",
+     "texte": "Paris est le premier ambassadeur pour Transport de relégation au montant de l'Arizona de 1994 et réalisé par la Société de productio",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.8696,
+     "distinct_2": 0.9091,
+     "repetition": 1,
+     "echo": 0.047619047619047616,
+     "prompt": "Un homme",
+     "texte": "Un homme de la mère d'Alexandrie est un grand conservatoire de promoteurs de la classe de la Royal Australian Statistiques and the Corn",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.8846,
+     "distinct_2": 0.96,
+     "repetition": 1,
+     "echo": 0.125,
+     "prompt": "La musique",
+     "texte": "La musique à la fin de la dernière maille de son existence actuelle l'exploration de la chanson de Steven Olafs en 1950. En 1955, le gro",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.963,
+     "distinct_2": 0.8462,
+     "repetition": 2,
+     "echo": 0.04,
+     "prompt": "Le livre",
+     "texte": "Le livre est remarqué par les conseils de son propre livre de l'école de la peinture de l'école de dessins de son père et de son pè",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.9259,
+     "distinct_2": 0.9615,
+     "repetition": 1,
+     "echo": 0.08,
+     "prompt": "La guerre",
+     "texte": "La guerre du Viêt Nam de 1937 à 1940 et promotion de la guerre de Cent Ans et de l'Empire britannique. En 1940, elle est assassinée pa",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.9048,
+     "distinct_2": 0.85,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie de la communauté de communes de Condé-sur-Seine et de Lorraine restent entre les communes de Condé-sur-Seine et La Grande Si",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.7619,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le sport",
+     "texte": "Le sport a été réalisé par Martin Martin et sorti en 1971. Synopsis Fiche technique Titre : Christopher Lieu Réalisation : Martin M",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.84,
+     "distinct_2": 0.9167,
+     "repetition": 1,
+     "echo": 0.13043478260869565,
+     "prompt": "La science",
+     "texte": "La science en 1925 avec la station Station Palomar-Liga en 1925. Elle est la scindale de la station de métro de Laurent Martin Station Pa",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.9565,
+     "distinct_2": 0.9091,
+     "repetition": 2,
+     "echo": 0.14285714285714285,
+     "prompt": "La ville",
+     "texte": "La ville est une ville et le périphérique altéré par la forteresse de la rue de l'ensemble des traités de l'ensemble des conditions",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 0.9565,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le temps",
+     "texte": "Le temps de rendre les solutions difficiles pour les meilleures solutions de la crise du centre du train de la fusion de l'expression de",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.92,
+     "distinct_2": 0.9167,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La vie",
+     "texte": "La vie de Saint-Pétersbourg, avec sa femme et sa mère et sa sœur de Jean-Louis et sa première épouse lui succède en 1767. Elle d",
+     "octets": 128
+    },
+    {
+     "mots": 18,
+     "mots_valides": 0.6111,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le monde",
+     "texte": "Le monde de l'album Titre original : Réalisation : William Seeds Scénario : Richard Seeds Musique : James Mark Production : Michael Co",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.963,
+     "distinct_2": 0.8462,
+     "repetition": 2,
+     "echo": 0.12,
+     "prompt": "La question",
+     "texte": "La question de la façon dont les coups sont plus confortables en partie par le pouvoir de marine de la façon dont le transfert de la surf",
+     "octets": 128
+    }
+   ]
+  }
+ },
+ "prompts": [
+  "La France est un pays",
+  "Dans les années 1950",
+  "Il était une fois",
+  "Le chat",
+  "La mer",
+  "Les enfants jouent",
+  "Le gouvernement a décidé",
+  "Paris est",
+  "Un homme",
+  "La musique",
+  "Le livre",
+  "La guerre",
+  "L'économie",
+  "Le sport",
+  "La science",
+  "La ville",
+  "Le temps",
+  "La vie",
+  "Le monde",
+  "La question"
+ ]
+}

@@ -1,0 +1,759 @@
+{
+ "modele": "work/nuit-26-11/q28.pt",
+ "aleatoire": false,
+ "n": 128,
+ "vocabulaire": 50000,
+ "reglages": {
+  "greedy": {
+   "mots_valides": 0.9351,
+   "distinct_2": 0.5489,
+   "repetition": 11,
+   "echo": 0.1589,
+   "octets": 2560,
+   "secondes": 22.71,
+   "octets_s": 112.7,
+   "echantillons": [
+    {
+     "mots": 27,
+     "mots_valides": 0.8519,
+     "distinct_2": 0.7308,
+     "repetition": 3,
+     "echo": 0.17391304347826086,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysage de la francophonie du Canada. Il est constitué de deux paysages de la francophonie du Canada et de la Francophonie du Canad",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 1.0,
+     "distinct_2": 0.5417,
+     "repetition": 5,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950 et 1960, le programme de conseil de la construction de la construction de la construction de la construction de la construction",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 1.0,
+     "distinct_2": 0.8462,
+     "repetition": 3,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois le plus grand nombre de ses principaux produits de la série de films de comédie de la série télévisée de la série télé",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 27,
+     "mots_valides": 0.8519,
+     "distinct_2": 0.7308,
+     "repetition": 3,
+     "echo": 0.17391304347826086,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysage de la francophonie du Canada. Il est constitué de deux paysages de la francophonie du Canada et de la Francophonie du Canad",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 1.0,
+     "distinct_2": 0.5417,
+     "repetition": 5,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950 et 1960, le programme de conseil de la construction de la construction de la construction de la construction de la construction",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 1.0,
+     "distinct_2": 0.8462,
+     "repetition": 3,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois le plus grand nombre de ses principaux produits de la série de films de comédie de la série télévisée de la série télé",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.88,
+     "distinct_2": 0.6667,
+     "repetition": 3,
+     "echo": 0.08695652173913043,
+     "prompt": "Le chat",
+     "texte": "Le chat de la région de Maranheim est un chat de la région de Maranheim-Barbara dans le Nord de la région de Maranheim-Barbara en Al",
+     "octets": 128
+    },
+    {
+     "mots": 40,
+     "mots_valides": 1.0,
+     "distinct_2": 0.1795,
+     "repetition": 11,
+     "echo": 0.6052631578947368,
+     "prompt": "La mer",
+     "texte": "La mer de la mer de la mer de la mer de la mer de la mer de la mer de la mer de la mer de la mer de la mer du Nord et de la mer de la ",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.72,
+     "repetition": 6,
+     "echo": 0.08695652173913043,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent un rôle dans la série télévisée Les Enfants de la maison de champagne de Marie Marie Marie Marie Marie Marie Marie Marie M",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.9286,
+     "distinct_2": 0.8148,
+     "repetition": 2,
+     "echo": 0.25,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de l'arrêter de la prison de la ville de Bari en 1946. Le gouvernement a été remplacé par le gouvernement au pouvoir par le",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.8333,
+     "distinct_2": 0.913,
+     "repetition": 2,
+     "echo": 0.045454545454545456,
+     "prompt": "Paris est",
+     "texte": "Paris est un film français réalisé par Jean Charles Berthelot, sorti en 1966. Synopsis Le film est un film de la comédie musicale de ",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.7407,
+     "distinct_2": 0.5769,
+     "repetition": 6,
+     "echo": 0.04,
+     "prompt": "Un homme",
+     "texte": "Un homme est un femme de lettres et de lettres de la famille de Bernard de Bernard de Bernard de Bernard de Bernard de Bernard de Bernar",
+     "octets": 128
+    },
+    {
+     "mots": 30,
+     "mots_valides": 1.0,
+     "distinct_2": 0.1379,
+     "repetition": 9,
+     "echo": 0.6428571428571429,
+     "prompt": "La musique",
+     "texte": "La musique de la musique de la musique de la musique de la musique de la musique de la musique de la musique de la musique de la musique d",
+     "octets": 128
+    },
+    {
+     "mots": 30,
+     "mots_valides": 1.0,
+     "distinct_2": 0.2759,
+     "repetition": 8,
+     "echo": 0.0,
+     "prompt": "Le livre",
+     "texte": "Le livre de la marque de la première version de la marque de la marque de la marque de la marque de la marque de la marque de la marque",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9231,
+     "distinct_2": 0.64,
+     "repetition": 2,
+     "echo": 0.08333333333333333,
+     "prompt": "La guerre",
+     "texte": "La guerre de Succession de Bruxelles de 1810 à 1814. Il est affecté à la guerre de Succession de Bruxelles en 1814. Il est affecté à",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.8696,
+     "distinct_2": 0.9545,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie de la province de Limbourg est un film français réalisé par Jean-Pierre Bourgeois, sorti en 1966. Synopsis Le film est un fi",
+     "octets": 128
+    },
+    {
+     "mots": 31,
+     "mots_valides": 1.0,
+     "distinct_2": 0.2333,
+     "repetition": 4,
+     "echo": 0.20689655172413793,
+     "prompt": "Le sport",
+     "texte": "Le sport de la formule de la série Le sport de la formule de la série Le sport de la formule de la série Le sport de la formule de la",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.36,
+     "repetition": 6,
+     "echo": 0.2916666666666667,
+     "prompt": "La science",
+     "texte": "La science et le théâtre de la production de la production de la production de la production de la production de la production de la pro",
+     "octets": 128
+    },
+    {
+     "mots": 29,
+     "mots_valides": 0.8276,
+     "distinct_2": 0.5714,
+     "repetition": 3,
+     "echo": 0.0,
+     "prompt": "La ville",
+     "texte": "La ville de Bergen est située à au sud-ouest de Bergen et à au nord-est de Bergen et à au sud-est de Bergen et à au sud-est de Berg",
+     "octets": 128
+    },
+    {
+     "mots": 37,
+     "mots_valides": 1.0,
+     "distinct_2": 0.1389,
+     "repetition": 11,
+     "echo": 0.0,
+     "prompt": "Le temps",
+     "texte": "Le temps de la mort de la mort de la mort de la mort de la mort de la mort de la mort de la mort de la mort de la mort de la mort de la ",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.8889,
+     "distinct_2": 0.6538,
+     "repetition": 3,
+     "echo": 0.24,
+     "prompt": "La vie",
+     "texte": "La vie de la vie de la province de Charleville-Mézières est une vie de la ville de Montréal et de la ville de Montréal. Elle est c",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9583,
+     "distinct_2": 0.7826,
+     "repetition": 2,
+     "echo": 0.09090909090909091,
+     "prompt": "Le monde",
+     "texte": "Le monde de la communauté de communes du Pays de Cornouailles est un monde de la communauté de communes française situé dans le dép",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.24,
+     "repetition": 7,
+     "echo": 0.3333333333333333,
+     "prompt": "La question",
+     "texte": "La question de la production de la production de la production de la production de la production de la production de la production de la pr",
+     "octets": 128
+    }
+   ]
+  },
+  "top40_0.8": {
+   "mots_valides": 0.8754,
+   "distinct_2": 0.9805,
+   "repetition": 2,
+   "echo": 0.0415,
+   "octets": 2560,
+   "secondes": 23.09,
+   "octets_s": 110.9,
+   "echantillons": [
+    {
+     "mots": 25,
+     "mots_valides": 0.84,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysage courant jusqu’à 3,8 fffics (au nord) de l’indication des « épisodes » et marquant le monde pendant le jour de sa lon",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.8333,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.09523809523809523,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, la compagnie au sein de l'United States East Service Magdelc, élue finalement dans le cadre d'une coupe d'athlétisme et dans",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.8333,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois des forces spéciales de l'État britannique et des Syrie durant les cinquante sélections de Madrid et s'éloigna de la franch",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 25,
+     "mots_valides": 0.84,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysage courant jusqu’à 3,8 fffics (au nord) de l’indication des « épisodes » et marquant le monde pendant le jour de sa lon",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.8333,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.09523809523809523,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, la compagnie au sein de l'United States East Service Magdelc, élue finalement dans le cadre d'une coupe d'athlétisme et dans",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.8333,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois des forces spéciales de l'État britannique et des Syrie durant les cinquante sélections de Madrid et s'éloigna de la franch",
+     "octets": 128
+    },
+    {
+     "mots": 20,
+     "mots_valides": 0.9,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le chat",
+     "texte": "Le chat propose une composition conduisant à la composition des « chats africains », du latin laterne « band de l'ignorant » et de",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9091,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La mer",
+     "texte": "La mer de Winterberg est un groupe de rap français créés par les soldats de l'armée d'Ostrobothrium qui intègrent l'armée de Win",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.875,
+     "distinct_2": 0.9565,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent régulièrement de la série de dessins de Paris et de Pacific, ainsi que dessins de Hambourg sont inconnus (The Russe), Nieder",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.8846,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.045454545454545456,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de faire publiquement la collaboration à l'Union des Arts de Berlin Air, péruvien en 1995 par Denise Amensen et comment le go",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.9048,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Paris est",
+     "texte": "Paris est le premier ministre du gouvernement, l'ordre présidentiel, et l'initiateur de la droite du bourificat. Il a tendance à échap",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.88,
+     "distinct_2": 0.9583,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme au poirier sur des bagues blanches sur des flancs et des bœufs comportants de la floraison très large, connus sous le nom de ",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.913,
+     "distinct_2": 0.9545,
+     "repetition": 1,
+     "echo": 0.14285714285714285,
+     "prompt": "La musique",
+     "texte": "La musique risque et étudie les régimes d'armes. La musique de Versailles réunit ainsi la fin journaliste du prince, de son admirage et",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.5652,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.045454545454545456,
+     "prompt": "Le livre",
+     "texte": "Le livre Brian Hallmann 1988 : Le Monde de Jean Vassilievit, de Christine Ford, de Jacob Chetti, au cimetière de Beo Hiderzoč, au cent",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.8636,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.05,
+     "prompt": "La guerre",
+     "texte": "La guerre est alors décorée de grandes majeures d'art et d'histoire de la Royal Navy en 1996. Transformers et caractéristiques Gona Hi",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9545,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie linguistique turque mise en place dans le contexte de l'hélicoptère pour l'accès à la combats, au nord en traversant la pla",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.8462,
+     "distinct_2": 0.96,
+     "repetition": 1,
+     "echo": 0.08333333333333333,
+     "prompt": "Le sport",
+     "texte": "Le sport sorti en 1967 et a fêté une image au Sfirswijkh Coatkal avec le sport automobile Bad First au Storting All Blues en 1982, soi",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9545,
+     "distinct_2": 0.9048,
+     "repetition": 1,
+     "echo": 0.15,
+     "prompt": "La science",
+     "texte": "La science et les programmes sur les protéines de l'architecture et de l'étude de la réprimandition, notamment de la construction de la",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.84,
+     "distinct_2": 0.875,
+     "repetition": 2,
+     "echo": 0.13043478260869565,
+     "prompt": "La ville",
+     "texte": "La ville de Bruxelles dans la province méridionale du Projet de Brabants. La ville de Bruxelles est connue sous le nom de Horeb dans le",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.8,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.041666666666666664,
+     "prompt": "Le temps",
+     "texte": "Le temps est désigné comme close de véline. La FGAO est découverte la mémoire de Lang Yurii par le préfet Salahar L. Khan en . Les",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9583,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.045454545454545456,
+     "prompt": "La vie",
+     "texte": "La vie sur le fut assassiné le 10 novembre 1911. Les efforts de la bibliothèque française sont construits et comme son monde, le bi",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.9524,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le monde",
+     "texte": "Le monde hispanique est une déformation de l'univers d'Est différente sur l'adaptation et la perte du grand public aux États-Unis. En",
+     "octets": 128
+    },
+    {
+     "mots": 20,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La question",
+     "texte": "La question a été fortement construite plusieurs parcelles trouvées sous forme de financements répandus par celles. Les deux visages al",
+     "octets": 128
+    }
+   ]
+  },
+  "top20_0.5": {
+   "mots_valides": 0.9091,
+   "distinct_2": 0.9052,
+   "repetition": 4,
+   "echo": 0.0862,
+   "octets": 2560,
+   "secondes": 23.0,
+   "octets_s": 111.3,
+   "echantillons": [
+    {
+     "mots": 27,
+     "mots_valides": 0.8889,
+     "distinct_2": 0.9615,
+     "repetition": 1,
+     "echo": 0.21739130434782608,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysage de cette dernière en France. Le paysage est un transport d'attentes de l'arc et des bouteilles de la Révolution. Il est si",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.9286,
+     "distinct_2": 0.963,
+     "repetition": 1,
+     "echo": 0.08,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, 1950 et 1950, le premier ministre chargé de l'assaut de la divorce de la république de Corée en 1961. Profition du sur le s",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9615,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois au cours de la Première Guerre mondiale et est rapidement acheté par les troupes de l'armée de l'Urbe et a reconnu l'année ",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 27,
+     "mots_valides": 0.8889,
+     "distinct_2": 0.9615,
+     "repetition": 1,
+     "echo": 0.21739130434782608,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysage de cette dernière en France. Le paysage est un transport d'attentes de l'arc et des bouteilles de la Révolution. Il est si",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.9286,
+     "distinct_2": 0.963,
+     "repetition": 1,
+     "echo": 0.08,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, 1950 et 1950, le premier ministre chargé de l'assaut de la divorce de la république de Corée en 1961. Profition du sur le s",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9615,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois au cours de la Première Guerre mondiale et est rapidement acheté par les troupes de l'armée de l'Urbe et a reconnu l'année ",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.963,
+     "distinct_2": 0.9615,
+     "repetition": 1,
+     "echo": 0.12,
+     "prompt": "Le chat",
+     "texte": "Le chat de Saint-Cyr a un chat de sauvetage qui lui permet de retrouver le matin de cette dernière sur le relief de la façade de l'an",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9231,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.08333333333333333,
+     "prompt": "La mer",
+     "texte": "La mer fait partie du Grand Raid de Charleroi qui provoque la défend à la formation des eaux de l'ancien chaudière de Lille et de l",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 1.0,
+     "distinct_2": 0.8519,
+     "repetition": 2,
+     "echo": 0.08,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent un rôle important dans les tentatives de la vie de la vie de son père. Il est également présent dans les médias pour la vi",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9231,
+     "distinct_2": 0.76,
+     "repetition": 2,
+     "echo": 0.13636363636363635,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de renverser le gouvernement américain de la présidence de la République du Congo et de la République du Congo en 1990. Le ",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9545,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.1,
+     "prompt": "Paris est",
+     "texte": "Paris est professeur d'anglicisme en 1949. Il est membre du Sénat de la Société des autorités municipales de Paris et de l'Académie ",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9167,
+     "distinct_2": 0.9565,
+     "repetition": 1,
+     "echo": 0.09090909090909091,
+     "prompt": "Un homme",
+     "texte": "Un homme est un homme qui a fait preuve de la mort de l'abbé Barbara l'année suivante. Biographie Il est né à Saint-Sébastien dans ",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9231,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.08333333333333333,
+     "prompt": "La musique",
+     "texte": "La musique de la population est de 3 ans et la diffusion de l'album The War of Brothers en 1996. Liste des titres Liens externes Catégori",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.64,
+     "distinct_2": 0.8333,
+     "repetition": 2,
+     "echo": 0.043478260869565216,
+     "prompt": "Le livre",
+     "texte": "Le livre de Bill Marlow est un livre de Bill Marlow composé de traduits de textes d'Alfred Herzog, de Thomas Jansen, de Thomas Savane e",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9615,
+     "distinct_2": 0.92,
+     "repetition": 1,
+     "echo": 0.16,
+     "prompt": "La guerre",
+     "texte": "La guerre commissaire à la suite de la création de la France en 1936. Le , il est commandant des forces armées de la Révolution de 19",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.96,
+     "distinct_2": 0.4583,
+     "repetition": 4,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie de Palerme comprenait des bases de la présence de la méthode de la présence de la méthode de la méthode de la méthode de ",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.7143,
+     "distinct_2": 0.85,
+     "repetition": 2,
+     "echo": 0.1,
+     "prompt": "Le sport",
+     "texte": "Le sport de Saint-Sulpice, nommé en l'honneur de Jean-Marc François Delporte et de Saint-Sulpice La ville. Au , le sport de Saint-Sulp",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.9048,
+     "distinct_2": 0.9,
+     "repetition": 2,
+     "echo": 0.10526315789473684,
+     "prompt": "La science",
+     "texte": "La science et le français du président de la République, Communes de la république démocratique du Congo (CDR) Notes et références ",
+     "octets": 128
+    },
+    {
+     "mots": 29,
+     "mots_valides": 0.931,
+     "distinct_2": 0.8214,
+     "repetition": 2,
+     "echo": 0.18518518518518517,
+     "prompt": "La ville",
+     "texte": "La ville est mise en service en 1909 par la Compagnie de la Marine du Nord et la Compagnie de la Norvège de la Norvège. C'est un des p",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.8636,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le temps",
+     "texte": "Le temps d'un commissaire de référence à l'arrivée de la famille de Białysk et en Arménie. Son comissaire est aussi représenté p",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.9524,
+     "distinct_2": 0.95,
+     "repetition": 1,
+     "echo": 0.09523809523809523,
+     "prompt": "La vie",
+     "texte": "La vie familiale intitulée « Truite de la planète », les poteries du programme et du programme ont été publiées par la sociét�",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.92,
+     "distinct_2": 0.9167,
+     "repetition": 1,
+     "echo": 0.043478260869565216,
+     "prompt": "Le monde",
+     "texte": "Le monde du corps de la première pierre de la cour de l'école est un monument situé à Chambéry, dans le département de la Haute-Sa",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.9524,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La question",
+     "texte": "La question du traité est définitivement répartie par le système de construction de ce traité de propriété de propriétés de l'espa",
+     "octets": 128
+    }
+   ]
+  }
+ },
+ "prompts": [
+  "La France est un pays",
+  "Dans les années 1950",
+  "Il était une fois",
+  "Le chat",
+  "La mer",
+  "Les enfants jouent",
+  "Le gouvernement a décidé",
+  "Paris est",
+  "Un homme",
+  "La musique",
+  "Le livre",
+  "La guerre",
+  "L'économie",
+  "Le sport",
+  "La science",
+  "La ville",
+  "Le temps",
+  "La vie",
+  "Le monde",
+  "La question"
+ ]
+}

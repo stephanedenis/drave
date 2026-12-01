@@ -6369,3 +6369,110 @@ Les 91 autres sont vertes, y compris les lourdes (`greffe` 11 min, `ocr-scans` ~
 1. **Le dépôt a reçu deux écrivains ce matin.** Une seconde session DSH (`868aa6c8`) a commité `620af0fea`, `29725bdcb`, `39c035976` (l'écart natif × Nipada) **pendant** ma passe. J'ai vérifié après coup que les portes d'état et de tableaux sont vertes sur l'état final ; la règle « une session écrit l'état à la fois » a été respectée de fait (elle était inactive depuis 09 h 23 quand j'ai écrit).
 2. **La nuit a rendu son verdict** (les 16 checkpoints sont là, zéro erreur dans les journaux) : le palier 1 **n'a pas buté** — de 110 k à 190 k pas, wikitext2 **7,03 → 6,50** (graine 1) et **7,05 → 6,46** (graine 2), val propre **6,67 / 6,59**, `permute` 376–497. Le plateau de 7,03 était un **rejou des fenêtres**, pas la capacité. Les 48 JSON bruts sont dans `reports/` mais **non commités** : la fiche est la prochaine action (je peux l'écrire si tu veux).
 
+
+## Tour 5
+
+### 👤 Utilisateur
+
+redémarre docwatch
+
+### 🤖 Assistant
+
+⏵ Je regarde comment docwatch est lancé avant de le redémarrer
+
+- **bash** `{"command": "systemctl --user list-units --all 2>/dev/null | grep -i docwatch; echo \"--- units ---\"; systemctl --user list-unit-files 2>/dev/null | grep -i docwatch; echo \"--- process ---\"; ps -eo pid,ppid,etime,args | grep \"[d]ocwatch\" | cut -c1-160; echo \"--- autostart ---\"; ls ~/.config/a … [86 caractères tronqués]`
+
+  ```
+dsh-subprocess-912604-b5ce3e76aeaf.scope                                                                                                          loaded    active   running   [systemd-run] /usr/bin/node26 /home/stephane/.local/lib/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-subprocess-local/lib/runner.js -- bash -c "systemctl --user list-units --all 2>/dev/null | grep -i docwatch; echo \"--- units ---\"; systemctl --user list-unit-files 2>/dev/null | grep -i docwatch; echo \"--- process ---\"; ps -eo pid,ppid,etime,args | grep \"[d]ocwatch\" | cut -c1-160; echo \"--- autostart ---\"; ls ~/.config/autostart/ 2>/dev/null | head -10"
+  docwatch.service                                                                                                                                  loaded    active   running   docwatch — affichage vivant de la documentation (multi-racines, diagrammes)
+--- units ---
+docwatch.service                                                         enabled   disabled
+--- process ---
+   3344    2934  9-03:13:38 /home/stephane/.local/share/pipx/venvs/docwatch/bin/python -E /home/stephane/.local/bin/docwatch --config /home/stephane/.config/doc
+ 131093  
+… [169 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ docwatch tourne depuis 9 jours comme service utilisateur : je le redémarre proprement
+
+- **bash** `{"command": "systemctl --user status docwatch.service --no-pager 2>&1 | head -12; echo \"=== config (port) ===\"; grep -iE \"port|host|racine|root\" ~/.config/docwatch/config.toml 2>/dev/null | head -8; ss -ltnp 2>/dev/null | grep -i docwatch | head -3", "description": "Inspect docwatch service stat … [13 caractères tronqués]`
+
+  ```
+● docwatch.service - docwatch — affichage vivant de la documentation (multi-racines, diagrammes)
+     Loaded: loaded (/home/stephane/.config/systemd/user/docwatch.service; enabled; preset: disabled)
+     Active: active (running) since Sun 2026-11-22 09:01:13 EST; 1 week 2 days ago
+ Invocation: fe60223a84744915b680fd4207f09f2e
+       Docs: file:///home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/en-cours.md
+   Main PID: 3344 (docwatch)
+      Tasks: 4 (limit: 154204)
+        CPU: 14h 43min 45.561s
+     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/docwatch.service
+             └─3344 /home/stephane/.local/share/pipx/venvs/docwatch/bin/python -E /home/stephane/.local/bin/docwatch --config /home/stephane/.config/docwatch/config.toml --no-browser
+
+nov 22 09:01:13 Hauru systemd[2934]: docwatch.service: Scheduled restart job, restart counter is at 3.
+=== config (port) ===
+port = 8771
+LISTEN 0      5          127.0.0.1:8771       0.0.0.0:*    users:(("docwatch",pid=3344,fd=3))
+  ```
+
+- **bash** `{"command": "systemctl --user restart docwatch.service; sleep 4; systemctl --user is-active docwatch.service; systemctl --user status docwatch.service --no-pager 2>&1 | sed -n '1,10p'; echo \"=== port ===\"; ss -ltnp 2>/dev/null | grep 8771; echo \"=== journal ===\"; journalctl --user -u docwatch.se … [117 caractères tronqués]`
+
+  ```
+active
+● docwatch.service - docwatch — affichage vivant de la documentation (multi-racines, diagrammes)
+     Loaded: loaded (/home/stephane/.config/systemd/user/docwatch.service; enabled; preset: disabled)
+     Active: active (running) since Tue 2026-12-01 12:15:06 EST; 4s ago
+ Invocation: 4b717ffde8464a19897f2d3a2d19a5fd
+       Docs: file:///home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/en-cours.md
+   Main PID: 131265 (docwatch)
+      Tasks: 3 (limit: 154204)
+        CPU: 5.196s
+     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/docwatch.service
+             └─131265 /home/stephane/.local/share/pipx/venvs/docwatch/bin/python -E /home/stephane/.local/bin/docwatch --config /home/stephane/.config/docwatch/config.toml --no-browser
+=== port ===
+LISTEN 0      5          127.0.0.1:8771       0.0.0.0:*    users:(("docwatch",pid=131265,fd=3))
+=== journal ===
+nov 22 09:01:10 Hauru systemd[2934]: docwatch.service: Main process exited, code=exited, status=200/CHDIR
+nov 22 09:01:10 Hauru systemd[2934]: docwatch.service: Failed with result 'exit-code'.
+nov 22 09:01:13 Hauru systemd[2934]: docwatch.service: Scheduled restart job, restart counter is at 3.
+nov 22 09:01:13 H
+… [609 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification que le service répond vraiment après le redémarrage
+
+- **bash** `{"command": "sleep 6; systemctl --user is-active docwatch.service; systemctl --user show -p MainPID -p NRestarts --value docwatch.service; echo \"=== http ===\"; curl -s -o /dev/null -w \"HTTP %{http_code} en %{time_total}s\\n\" http://127.0.0.1:8771/ ; echo \"=== erreurs récentes ===\"; journalctl  … [242 caractères tronqués]`
+
+  ```
+active
+131265
+0
+=== http ===
+HTTP 200 en 0.003106s
+=== erreurs récentes ===
+(vide = aucune erreur)
+  ```
+
+### 🤖 Assistant
+
+## docwatch redémarré
+
+`systemctl --user restart docwatch.service` — fait.
+
+| | |
+|---|---|
+| État | **active (running)** depuis 12 h 15 min 06 s |
+| PID | **131 265** (ancien : 3 344, qui tournait depuis 9 jours) |
+| Écoute | **127.0.0.1:8771** |
+| Réponse | **HTTP 200** en 3 ms |
+| Redémarrages | 0 (pas de boucle de crash) |
+| Journal | aucune erreur depuis le redémarrage |
+
+Le service avait consommé 14 h 43 de CPU sur 1 semaine et 2 jours de veille ; la coupure a été propre (`Stopping` → `Stopped` → `Started`), et le port est revenu immédiatement.
+
+Pour l'ouvrir : <http://127.0.0.1:8771/> — le service pointe sur `docs/en-cours.md` du dépôt Qtrinet.
+

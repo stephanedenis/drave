@@ -1,0 +1,759 @@
+{
+ "modele": "work/nuit-26-11/q24.pt",
+ "aleatoire": false,
+ "n": 128,
+ "vocabulaire": 50000,
+ "reglages": {
+  "greedy": {
+   "mots_valides": 0.9277,
+   "distinct_2": 0.5997,
+   "repetition": 9,
+   "echo": 0.1459,
+   "octets": 2560,
+   "secondes": 26.61,
+   "octets_s": 96.2,
+   "echantillons": [
+    {
+     "mots": 30,
+     "mots_valides": 0.8667,
+     "distinct_2": 0.7586,
+     "repetition": 3,
+     "echo": 0.28,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays protégé par les archives de la France. Il est le premier à être utilisé pour les archives de la France et de la France. Le",
+     "octets": 128
+    },
+    {
+     "mots": 30,
+     "mots_valides": 0.7667,
+     "distinct_2": 0.5862,
+     "repetition": 7,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, il est le premier à remporter le titre de champion de France de France de France de France de France de France de France de F",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9583,
+     "distinct_2": 0.913,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois le premier prix de la meilleure professionnalité pour la compilation de la meilleure professionnelle en 2010. En 2011, elle a ",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 30,
+     "mots_valides": 0.8667,
+     "distinct_2": 0.7586,
+     "repetition": 3,
+     "echo": 0.28,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays protégé par les archives de la France. Il est le premier à être utilisé pour les archives de la France et de la France. Le",
+     "octets": 128
+    },
+    {
+     "mots": 30,
+     "mots_valides": 0.7667,
+     "distinct_2": 0.5862,
+     "repetition": 7,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, il est le premier à remporter le titre de champion de France de France de France de France de France de France de France de F",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9583,
+     "distinct_2": 0.913,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois le premier prix de la meilleure professionnalité pour la compilation de la meilleure professionnelle en 2010. En 2011, elle a ",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.8519,
+     "distinct_2": 0.6154,
+     "repetition": 2,
+     "echo": 0.16,
+     "prompt": "Le chat",
+     "texte": "Le chat de la ville de Saint-Jean de Castille est construit en 1900 par le chat de la ville de Saint-Jean de Castille en 1900. Le chat ",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 1.0,
+     "distinct_2": 0.4815,
+     "repetition": 3,
+     "echo": 0.11538461538461539,
+     "prompt": "La mer",
+     "texte": "La mer de la Compagnie des chemins de fer de l'Ouest et de la Compagnie des chemins de fer de l'Ouest et de la Compagnie des chemins d",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 1.0,
+     "distinct_2": 0.8636,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent le rôle de l'acteur de la série télévisée de l'émission de télévision et de la série télévisée américaine Star War",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.8,
+     "repetition": 3,
+     "echo": 0.2727272727272727,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de constituer une constitution de la Constitution de 1990 à 1992. Le gouvernement a été créé en 1992 par le gouvernement a",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.8929,
+     "distinct_2": 0.7407,
+     "repetition": 3,
+     "echo": 0.038461538461538464,
+     "prompt": "Paris est",
+     "texte": "Paris est un parc de la ville de Marseille en France. Il est situé à l'extrémité nord de la ville de Marseille. Le parc de la ville e",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.9565,
+     "distinct_2": 0.8182,
+     "repetition": 3,
+     "echo": 0.047619047619047616,
+     "prompt": "Un homme",
+     "texte": "Un homme de l'armée américaine est un professeur de l'armée américaine et de l'armée américaine. Il est libéré en 1914 par le g�",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.96,
+     "distinct_2": 0.6667,
+     "repetition": 3,
+     "echo": 0.08695652173913043,
+     "prompt": "La musique",
+     "texte": "La musique de l'album est une musique de l'album sorti en 1990. Elle est considérée comme une musique de l'album en 1990. Elle est consi",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 1.0,
+     "distinct_2": 0.3077,
+     "repetition": 9,
+     "echo": 0.04,
+     "prompt": "Le livre",
+     "texte": "Le livre de l'album est un livre de l'album de l'album de l'album de l'album de l'album de l'album de l'album de l'album de l'album de l",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.8333,
+     "distinct_2": 0.6087,
+     "repetition": 3,
+     "echo": 0.2727272727272727,
+     "prompt": "La guerre",
+     "texte": "La guerre de 1940-1945 est la première guerre de 1940-1945 et la première guerre de 1945-1946 est la première guerre de 1946-1947 et l",
+     "octets": 128
+    },
+    {
+     "mots": 19,
+     "mots_valides": 0.9474,
+     "distinct_2": 0.1667,
+     "repetition": 8,
+     "echo": 0.4444444444444444,
+     "prompt": "L'économie",
+     "texte": "L'économie de l'économie de l'économie de l'économie de l'économie de l'économie de l'économie de l'économie de l'économie de l'é",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9583,
+     "distinct_2": 0.6522,
+     "repetition": 3,
+     "echo": 0.17391304347826086,
+     "prompt": "Le sport",
+     "texte": "Le sportif de la compétition est le sport de la compétition. Le sport de la compétition est composé de deux points de la compétitio",
+     "octets": 128
+    },
+    {
+     "mots": 20,
+     "mots_valides": 0.95,
+     "distinct_2": 0.4737,
+     "repetition": 3,
+     "echo": 0.0,
+     "prompt": "La science",
+     "texte": "La science de l'éducation est l'éducation de l'éducation et de l'éducation de l'éducation de l'éducation et de l'éducation de l'éd",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.8636,
+     "distinct_2": 0.8571,
+     "repetition": 2,
+     "echo": 0.1,
+     "prompt": "La ville",
+     "texte": "La ville de Saint-Louis est située dans le département de la Seine-Maritime et la région Bretagne. Elle est située dans le quartier ",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.7917,
+     "distinct_2": 0.6957,
+     "repetition": 3,
+     "echo": 0.13636363636363635,
+     "prompt": "Le temps",
+     "texte": "Le temps de l'armée de l'air est construit en 1999 par le général Joseph Barton et le général Joseph Barton et le général Joseph ",
+     "octets": 128
+    },
+    {
+     "mots": 32,
+     "mots_valides": 1.0,
+     "distinct_2": 0.1935,
+     "repetition": 9,
+     "echo": 0.3333333333333333,
+     "prompt": "La vie",
+     "texte": "La vie de la maison de la maison de la maison de la maison de la maison de la maison de la maison de la maison de la maison de la mais",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 0.5217,
+     "repetition": 3,
+     "echo": 0.08333333333333333,
+     "prompt": "Le monde",
+     "texte": "Le monde de l'année est constitué de deux parties : le parti de l'année est constitué de deux parties : le parti de l'année est con",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.9565,
+     "distinct_2": 0.2727,
+     "repetition": 6,
+     "echo": 0.3333333333333333,
+     "prompt": "La question",
+     "texte": "La question de la construction de la construction de la construction de la construction de la construction de la construction de la constru",
+     "octets": 128
+    }
+   ]
+  },
+  "top40_0.8": {
+   "mots_valides": 0.9232,
+   "distinct_2": 0.979,
+   "repetition": 1,
+   "echo": 0.042,
+   "octets": 2503,
+   "secondes": 26.65,
+   "octets_s": 93.9,
+   "echantillons": [
+    {
+     "mots": 30,
+     "mots_valides": 0.8667,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays respecté à l'âge de 19 ans. Entre 1756 et 1760, il devient chrétien et comte de Rome à Charles de Louvain. Il assiste au s",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9583,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, il exerce la profession de construction de l'hôpital de Nacredan. Il est également professeur honoris de l'impôt de la mari",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.8571,
+     "distinct_2": 0.95,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois notamment compressionnée et spontanées au début de la réalisation de la vie quotidienne pour la prépondération artistique",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 30,
+     "mots_valides": 0.8667,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays respecté à l'âge de 19 ans. Entre 1756 et 1760, il devient chrétien et comte de Rome à Charles de Louvain. Il assiste au s",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9583,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, il exerce la profession de construction de l'hôpital de Nacredan. Il est également professeur honoris de l'impôt de la mari",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.8571,
+     "distinct_2": 0.95,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois notamment compressionnée et spontanées au début de la réalisation de la vie quotidienne pour la prépondération artistique",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.963,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le chat",
+     "texte": "Le chat de Huezia s'arrête de 1898 à 1913. Cette collection remonte à 1925. Lors de la soirée de 1930, on a décoré en 1929, les p",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.7391,
+     "distinct_2": 0.9545,
+     "repetition": 1,
+     "echo": 0.041666666666666664,
+     "prompt": "La mer",
+     "texte": "La mer de Christian Teller internationale de BAF : six mois avant : son épouse Gueldre Girls échangée ru de la finale : six mois de",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9583,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent l'exil en France dans une bataille jouant la bataille pour le contact à la reconnaissance officielle de leur titre. Au moment ",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9583,
+     "distinct_2": 0.9565,
+     "repetition": 1,
+     "echo": 0.09523809523809523,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé d'aller le prolongement militaire de chefs d'État le , ministre de l'Emploi et de la Famille espagnole de la Communauté fran�",
+     "octets": 128
+    },
+    {
+     "mots": 14,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Paris est",
+     "texte": "Paris est une petite tête française, elle fait partie du boulevard sur le cou\n",
+     "octets": 71
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9583,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.043478260869565216,
+     "prompt": "Un homme",
+     "texte": "Un homme, il propose un type de sauveteur et accompagné d'une femme peuvent se produire dans le domaine inspiré du nom. Il est nommé ",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.9565,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.09090909090909091,
+     "prompt": "La musique",
+     "texte": "La musique des cultures familiales La chanson est créée pour arriver dans la Recom, à Diable. De 1974 à , elle présente une tournée ",
+     "octets": 128
+    },
+    {
+     "mots": 20,
+     "mots_valides": 0.9,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.05555555555555555,
+     "prompt": "Le livre",
+     "texte": "Le livre scientifique et les traditions engagenées par le violon. Elle reprend les entreprises de jeunesse dont l'activité des réflex",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.88,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.08695652173913043,
+     "prompt": "La guerre",
+     "texte": "La guerre rompillée en Europe et fondée en 1969. La Base de reconstruction a été produite par la suite à l'Osier de Dauphine, le (pl",
+     "octets": 128
+    },
+    {
+     "mots": 20,
+     "mots_valides": 0.9,
+     "distinct_2": 0.9474,
+     "repetition": 1,
+     "echo": 0.05263157894736842,
+     "prompt": "L'économie",
+     "texte": "L'économie par la population vers la population et l'économie composée de verre et de brousses d'articles du préfet économique, écono",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.9048,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.047619047619047616,
+     "prompt": "Le sport",
+     "texte": "Le sportif de la compétition sportive en 2016. Cette compétition est appelée Soundwich découvert le , ou en fonction du défonteur e",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.1,
+     "prompt": "La science",
+     "texte": "La science recevant toutes les créations dont l'intérêt s'est diffusé en 1995 et la destination de son activité sur l’école de la ",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.84,
+     "distinct_2": 0.9583,
+     "repetition": 1,
+     "echo": 0.08695652173913043,
+     "prompt": "La ville",
+     "texte": "La ville de Rabah de la rue dans la vallée de Rabah qui avait été connue sous sa forme géologique, marginalisé pour chacun des verr",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9583,
+     "distinct_2": 0.9565,
+     "repetition": 1,
+     "echo": 0.09090909090909091,
+     "prompt": "Le temps",
+     "texte": "Le temps est le stade d'un bâtiment historique et le stade. L'achèvement du match se termine par un tour d'argent de l'avant de décis",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9545,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La vie",
+     "texte": "La vie est mal, démonstraire, accident de ne pas être vu pour créer un décor pourpre et maintenant une action complexe américaine",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9545,
+     "distinct_2": 0.8571,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le monde",
+     "texte": "Le monde de la convocation de rapport avec l'immense convocation de l'ère de la route nationale par l'entraînement de l'ère des élé",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.9565,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.047619047619047616,
+     "prompt": "La question",
+     "texte": "La question du bâtiment vote que le romane dès la seconde moitié du est précédé en 1573/1574 et d'un dispositif de tentative d'appel ",
+     "octets": 128
+    }
+   ]
+  },
+  "top20_0.5": {
+   "mots_valides": 0.8934,
+   "distinct_2": 0.889,
+   "repetition": 4,
+   "echo": 0.0564,
+   "octets": 2560,
+   "secondes": 27.16,
+   "octets_s": 94.3,
+   "echantillons": [
+    {
+     "mots": 28,
+     "mots_valides": 0.8571,
+     "distinct_2": 0.8889,
+     "repetition": 2,
+     "echo": 0.20833333333333334,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysage de l'Espagne. Il est aussi un peu plus connu de l'étrange, de la Romande, de la Marine canadienne ou de la Marine canadienn",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.9643,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.04,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, il apparaît dans le roman de l'année 1967 pour un projet de production en Europe en 1968. En 1972, il est transféré de l'a",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9231,
+     "distinct_2": 0.96,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois présent à l'Euro 1984 au Final Festival de Saint-Louis et à l'Avenue de l'Euro 1984. Biographie Elle est la fille de l'aîn�",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 28,
+     "mots_valides": 0.8571,
+     "distinct_2": 0.8889,
+     "repetition": 2,
+     "echo": 0.20833333333333334,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysage de l'Espagne. Il est aussi un peu plus connu de l'étrange, de la Romande, de la Marine canadienne ou de la Marine canadienn",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.9643,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.04,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, il apparaît dans le roman de l'année 1967 pour un projet de production en Europe en 1968. En 1972, il est transféré de l'a",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9231,
+     "distinct_2": 0.96,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois présent à l'Euro 1984 au Final Festival de Saint-Louis et à l'Avenue de l'Euro 1984. Biographie Elle est la fille de l'aîn�",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.8846,
+     "distinct_2": 0.88,
+     "repetition": 2,
+     "echo": 0.125,
+     "prompt": "Le chat",
+     "texte": "Le chat de son père a été construit en 1998. Le chat de son fils, Frédéric de Hoche, est un chat français de la Révolution fran�",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.8261,
+     "distinct_2": 0.9545,
+     "repetition": 1,
+     "echo": 0.043478260869565216,
+     "prompt": "La mer",
+     "texte": "La mer de Frederick Palmer est un palais de la nouvelle maison forte du château de Bettini de Casalina (« Avenue ») et du château ",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9583,
+     "distinct_2": 0.8696,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent un rôle important dans la littérature de la comédie musicale et de la comédie musicale pour la télévision jouant à l'ori",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9583,
+     "distinct_2": 0.9565,
+     "repetition": 1,
+     "echo": 0.05,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de rendre le projet de procureur de l’Institut de promotion de la Loire-Atlantique. Il est finalement démissionnaire de la C",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.8696,
+     "distinct_2": 0.9545,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Paris est",
+     "texte": "Paris est un alphabet de la ceinture principale d'astéroïdes. Il fut découvert le à l'observatoire de La Silla, au Chili, par le prog",
+     "octets": 128
+    },
+    {
+     "mots": 16,
+     "mots_valides": 0.75,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme nommé Discographe Discographie Références Liens externes Catégorie:Album musical sorti en 1999 Catégorie:Album de Discogra",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.7917,
+     "distinct_2": 0.913,
+     "repetition": 1,
+     "echo": 0.09090909090909091,
+     "prompt": "La musique",
+     "texte": "La musique de la formation de Rouen est une musique de formation de style néo-classique de Scottica di Giovanni di Domenico di Standino e",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.96,
+     "distinct_2": 0.75,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Le livre",
+     "texte": "Le livre de la peinture est une peinture de la façon de la Société de production de littérature de la façon de la basilique Saint-L",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9167,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.045454545454545456,
+     "prompt": "La guerre",
+     "texte": "La guerre des cantons et des nombreux cantons de Barcelone, au sud-est de Paris. Le territoire de la canton est localisé en 1997. Histoi",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.8182,
+     "distinct_2": 0.8095,
+     "repetition": 2,
+     "echo": 0.047619047619047616,
+     "prompt": "L'économie",
+     "texte": "L'économie est la première manière de l'économie de la campagne de l'ONU. Contexte L'ancienne catastrale de la campagne de l'ONU a ét�",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9615,
+     "distinct_2": 0.76,
+     "repetition": 2,
+     "echo": 0.041666666666666664,
+     "prompt": "Le sport",
+     "texte": "Le sport de sport de carrière est constitué de milieux blancs de poids et de carrière en équipe de France de poids et de carrière e",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.92,
+     "distinct_2": 0.7917,
+     "repetition": 2,
+     "echo": 0.17391304347826086,
+     "prompt": "La science",
+     "texte": "La science de la technologie de la sience et de l’espace visible de la steppe de béton et de l’interdiction de l'espace visible de la",
+     "octets": 128
+    },
+    {
+     "mots": 20,
+     "mots_valides": 0.75,
+     "distinct_2": 0.8947,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "La ville",
+     "texte": "La ville est desservie par les travaux de l'architecte Joseph Seignelle et les vallées de l'architecte Joseph Seignelles de l'architect",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.8462,
+     "distinct_2": 0.84,
+     "repetition": 2,
+     "echo": 0.08333333333333333,
+     "prompt": "Le temps",
+     "texte": "Le temps de la famille des Calcionnaires est en forme de couleur et de violettes. Le temps de la famille de Calcio est une petite famill",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 1.0,
+     "distinct_2": 0.6818,
+     "repetition": 4,
+     "echo": 0.0,
+     "prompt": "La vie",
+     "texte": "La vie des pilastres est complétée par les travaux de l'hôtel de l'hôtel de l'hôtel de l'hôtel de l'église de l'hôtel. Le prem",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.913,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.047619047619047616,
+     "prompt": "Le monde",
+     "texte": "Le monde mondial de la production est inconnu. En 2020, l'équipe prend le nom d'équipe de l'équipe en équipe de l'Arizona de footbal",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 1.0,
+     "distinct_2": 0.875,
+     "repetition": 2,
+     "echo": 0.13043478260869565,
+     "prompt": "La question",
+     "texte": "La question de proposer le site de la formation de l'histoire de la communauté. Le nom de la communauté de communes était une commune à",
+     "octets": 128
+    }
+   ]
+  }
+ },
+ "prompts": [
+  "La France est un pays",
+  "Dans les années 1950",
+  "Il était une fois",
+  "Le chat",
+  "La mer",
+  "Les enfants jouent",
+  "Le gouvernement a décidé",
+  "Paris est",
+  "Un homme",
+  "La musique",
+  "Le livre",
+  "La guerre",
+  "L'économie",
+  "Le sport",
+  "La science",
+  "La ville",
+  "Le temps",
+  "La vie",
+  "Le monde",
+  "La question"
+ ]
+}

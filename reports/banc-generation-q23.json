@@ -1,0 +1,759 @@
+{
+ "modele": "work/nuit-26-11/q23.pt",
+ "aleatoire": false,
+ "n": 128,
+ "vocabulaire": 50000,
+ "reglages": {
+  "greedy": {
+   "mots_valides": 0.9537,
+   "distinct_2": 0.6112,
+   "repetition": 13,
+   "echo": 0.0964,
+   "octets": 2560,
+   "secondes": 22.67,
+   "octets_s": 112.9,
+   "echantillons": [
+    {
+     "mots": 31,
+     "mots_valides": 0.8387,
+     "distinct_2": 0.6667,
+     "repetition": 3,
+     "echo": 0.2222222222222222,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysage de la région de la Mauritanie et de la région de la Mauritanie. Il est situé dans le sud de la Mauritanie et dans le sud-",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 1.0,
+     "distinct_2": 0.7407,
+     "repetition": 3,
+     "echo": 0.12,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, il est le premier à remporter le prix de la meilleure actrice dans un second rôle dans un second rôle dans un second rôle ",
+     "octets": 128
+    },
+    {
+     "mots": 32,
+     "mots_valides": 0.9375,
+     "distinct_2": 0.8387,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois de son père et de sa mère en 1911, et de sa mère en 1912. Elle est la fille de l'acteur et de scénariste John Williams et d",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 31,
+     "mots_valides": 0.8387,
+     "distinct_2": 0.6667,
+     "repetition": 3,
+     "echo": 0.2222222222222222,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysage de la région de la Mauritanie et de la région de la Mauritanie. Il est situé dans le sud de la Mauritanie et dans le sud-",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 1.0,
+     "distinct_2": 0.7407,
+     "repetition": 3,
+     "echo": 0.12,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, il est le premier à remporter le prix de la meilleure actrice dans un second rôle dans un second rôle dans un second rôle ",
+     "octets": 128
+    },
+    {
+     "mots": 32,
+     "mots_valides": 0.9375,
+     "distinct_2": 0.8387,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois de son père et de sa mère en 1911, et de sa mère en 1912. Elle est la fille de l'acteur et de scénariste John Williams et d",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.9259,
+     "distinct_2": 0.8846,
+     "repetition": 1,
+     "echo": 0.04,
+     "prompt": "Le chat",
+     "texte": "Le chat de la région de la Salle de Belle-Île est une commune de la province de Liège. Elle est située dans le département de la S",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.8095,
+     "distinct_2": 0.8,
+     "repetition": 2,
+     "echo": 0.21052631578947367,
+     "prompt": "La mer",
+     "texte": "La mer de La Chaux-de-Fonds est une mer de La Chaux-de-Fonds située dans le département de la Charente-Maritime en région Normandie",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.9643,
+     "distinct_2": 0.8889,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent un rôle important dans le club de la ville de Bordeaux dans le cadre de la compétition de la saison 2017-2018. Le , il est é",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 1.0,
+     "distinct_2": 0.875,
+     "repetition": 2,
+     "echo": 0.23809523809523808,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de faire plusieurs conflits avec le gouvernement de la République de 1958 à 1962. Le gouvernement a été constitué en 1962 ",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.88,
+     "distinct_2": 0.9167,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Paris est",
+     "texte": "Paris est un coureur cycliste belge né le à Liège et mort le à Liège. Biographie Palmarès 1999 Champion de Belgique de la course de",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 1.0,
+     "distinct_2": 0.4815,
+     "repetition": 3,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme au sommet de la présence de la cour de la région de la Champagne de la région de la Champagne de la région de la Champagne ",
+     "octets": 128
+    },
+    {
+     "mots": 31,
+     "mots_valides": 1.0,
+     "distinct_2": 0.1667,
+     "repetition": 13,
+     "echo": 0.0,
+     "prompt": "La musique",
+     "texte": "La musique de l'art de l'art de l'art de l'art de l'art de l'art de l'art de l'art de l'art de l'art de l'art de l'art de l'art de l'art d",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.9565,
+     "distinct_2": 0.2727,
+     "repetition": 6,
+     "echo": 0.0,
+     "prompt": "Le livre",
+     "texte": "Le livre de la confirmation de la confirmation de la confirmation de la confirmation de la confirmation de la confirmation de la confirm",
+     "octets": 128
+    },
+    {
+     "mots": 32,
+     "mots_valides": 0.875,
+     "distinct_2": 0.4839,
+     "repetition": 5,
+     "echo": 0.23333333333333334,
+     "prompt": "La guerre",
+     "texte": "La guerre de Cent Ans et le commandant de la de la marine de la Royal Navy de la Royal Navy de la Royal Navy de la Royal Navy de la Royal",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.96,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie de la commune de La Chapelle est une commune rurale qui compte en , après avoir connu un pic de population de en 1999. Elle es",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 1.0,
+     "distinct_2": 0.7308,
+     "repetition": 2,
+     "echo": 0.07692307692307693,
+     "prompt": "Le sport",
+     "texte": "Le sport de la marque de la compétition est de plus en plus de la saison 2015-2016. Le sport de la compétition est disputé du 20 au .",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 0.8696,
+     "repetition": 2,
+     "echo": 0.13636363636363635,
+     "prompt": "La science",
+     "texte": "La science de la psychologie et de la sociologie et de la technologie en 1999. En 2000, il est professeur de psychologie à l'Université ",
+     "octets": 128
+    },
+    {
+     "mots": 31,
+     "mots_valides": 1.0,
+     "distinct_2": 0.1667,
+     "repetition": 13,
+     "echo": 0.0,
+     "prompt": "La ville",
+     "texte": "La ville de Marie de Marie de Marie de Marie de Marie de Marie de Marie de Marie de Marie de Marie de Marie de Marie de Marie de Marie d",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9231,
+     "distinct_2": 0.48,
+     "repetition": 3,
+     "echo": 0.0,
+     "prompt": "Le temps",
+     "texte": "Le temps de la communauté de communes du Pays de La Rochelle, de la communauté de communes du Pays de La Rochelle, de la communauté d",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 0.2609,
+     "repetition": 7,
+     "echo": 0.3181818181818182,
+     "prompt": "La vie",
+     "texte": "La vie de la propriété de la propriété de la propriété de la propriété de la propriété de la propriété de la propriété d",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.963,
+     "distinct_2": 0.5,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Le monde",
+     "texte": "Le monde de la communauté de communes du Pays de La Réunion et de la communauté de communes du Pays de La Réunion et de la communaut",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.24,
+     "repetition": 7,
+     "echo": 0.3333333333333333,
+     "prompt": "La question",
+     "texte": "La question de la production de la production de la production de la production de la production de la production de la production de la pr",
+     "octets": 128
+    }
+   ]
+  },
+  "top40_0.8": {
+   "mots_valides": 0.8617,
+   "distinct_2": 0.9545,
+   "repetition": 2,
+   "echo": 0.0607,
+   "octets": 2543,
+   "secondes": 22.73,
+   "octets_s": 111.9,
+   "echantillons": [
+    {
+     "mots": 25,
+     "mots_valides": 0.68,
+     "distinct_2": 0.9583,
+     "repetition": 1,
+     "echo": 0.15,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays du Loire depuis Agriculteur de la France antidéparative au Loir du désert. Sangue Touré Classement est établi sur le résea",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.913,
+     "distinct_2": 0.8182,
+     "repetition": 2,
+     "echo": 0.4,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, il émigre à Marbellès annoncé le 1950, dans les années 1970Dans les années 1950, les cavités sont désormais impliquée",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9091,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.05555555555555555,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois une en tant qu'armée comptable pour l'équipage. Biographie Africaine Antoine et armée commença sa carrière d'armée de l'a",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 25,
+     "mots_valides": 0.68,
+     "distinct_2": 0.9583,
+     "repetition": 1,
+     "echo": 0.15,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays du Loire depuis Agriculteur de la France antidéparative au Loir du désert. Sangue Touré Classement est établi sur le résea",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.913,
+     "distinct_2": 0.8182,
+     "repetition": 2,
+     "echo": 0.4,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, il émigre à Marbellès annoncé le 1950, dans les années 1970Dans les années 1950, les cavités sont désormais impliquée",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9091,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.05555555555555555,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois une en tant qu'armée comptable pour l'équipage. Biographie Africaine Antoine et armée commença sa carrière d'armée de l'a",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9615,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.041666666666666664,
+     "prompt": "Le chat",
+     "texte": "Le chat au soir. Le film a suite été moniteur de ce procédé de proposer un des photographies de la station de rappeur que les pièc",
+     "octets": 128
+    },
+    {
+     "mots": 19,
+     "mots_valides": 0.8421,
+     "distinct_2": 0.7222,
+     "repetition": 2,
+     "echo": 0.17647058823529413,
+     "prompt": "La mer",
+     "texte": "La mer de la Nouvelle-Zélande Site de la Nouvelle-Zélande Site de la Records Catégorie:Titre de nom sorti en 1984\n",
+     "octets": 111
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent une première fois à la Suisse, dont leur personnage se déroule dans une chapelle construite en 1919 et qui est mariée en 19",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.96,
+     "repetition": 1,
+     "echo": 0.045454545454545456,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de renverser le Comité de la commission. Ces élections sont succédé à la suite des élections lors de la démission du con",
+     "octets": 128
+    },
+    {
+     "mots": 15,
+     "mots_valides": 0.4667,
+     "distinct_2": 0.7857,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Paris est",
+     "texte": "Paris est un patronyme porté par : Royaume-Uni ; Royaume-Uni ; Royaume-Uni ; Royaume-Uni ; The Whundo ; Royaume-Uni ; Royaume-Uni ; Roya",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.88,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.043478260869565216,
+     "prompt": "Un homme",
+     "texte": "Un homme avec un autre désir) est une proie de la scène fictionnelle qui donne le nombre en hors-jet. Comme son experse, le Concept es",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.8182,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.047619047619047616,
+     "prompt": "La musique",
+     "texte": "La musique du Concentre date du . La première traduction de Raymond Leland est aussi une demi-vie de Ribern, première cathédrale de Lan",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.8696,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le livre",
+     "texte": "Le livre de Gabriel Sandoul, connaissance du passage en 2009 consacré aux sciences de la plus ancienne et de ses propres conflats rouge",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.875,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La guerre",
+     "texte": "La guerre de Sept Rays et un Total Region Les environs de Baris créés en 1994, plusieurs années, dont deux membres ont été annulés ",
+     "octets": 128
+    },
+    {
+     "mots": 19,
+     "mots_valides": 0.9474,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.05555555555555555,
+     "prompt": "L'économie",
+     "texte": "L'économie de gare et de commerce, en améliorant les différents conditions commerciales en Europe. L'économie originaire de La Paroisse",
+     "octets": 128
+    },
+    {
+     "mots": 19,
+     "mots_valides": 0.8947,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le sport",
+     "texte": "Le sport, étroitement utilisé par les premiers humpatons des maraphismes, rapidement créés comme un médicament des écrans.. Les tr",
+     "octets": 128
+    },
+    {
+     "mots": 17,
+     "mots_valides": 0.7647,
+     "distinct_2": 0.9375,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La science",
+     "texte": "La science politique du Travail le . Références Liens externes Catégorie:Étudiant de l'université de Vaux Catégorie:Étudiant de l'u",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.8696,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La ville",
+     "texte": "La ville de Twitt est en double maisons de compagnies de plateaux-ciel, parmi lesquels elle se consacre en 1846. En sortant, elle consti",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.913,
+     "distinct_2": 0.9545,
+     "repetition": 1,
+     "echo": 0.047619047619047616,
+     "prompt": "Le temps",
+     "texte": "Le temps de la ville hébergée de Lech, comme les membres de la communauté de Lignon, des Controverses contre les fédéraux contre le",
+     "octets": 128
+    },
+    {
+     "mots": 20,
+     "mots_valides": 0.85,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.05555555555555555,
+     "prompt": "La vie",
+     "texte": "La vie poétique de la participation du peuple du Petit Kadiranga et qui était siège du préfet de Kapiranga. Catégorie:Personnalit",
+     "octets": 128
+    },
+    {
+     "mots": 17,
+     "mots_valides": 0.8235,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le monde",
+     "texte": "Le monde sportique du ciel ou presque d'une pour cinq programmmes. Jeunesse vignette|gauche|redresse=1|Escalier à Escaliers en étoile ",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.9565,
+     "distinct_2": 0.9545,
+     "repetition": 1,
+     "echo": 0.09523809523809523,
+     "prompt": "La question",
+     "texte": "La question a été renouvelée par la médecine et dirigée par la bourse de Roussillon qui démissionne en 1980. Sa carrière contribua �",
+     "octets": 128
+    }
+   ]
+  },
+  "top20_0.5": {
+   "mots_valides": 0.8788,
+   "distinct_2": 0.8301,
+   "repetition": 15,
+   "echo": 0.0537,
+   "octets": 2560,
+   "secondes": 22.91,
+   "octets_s": 111.8,
+   "echantillons": [
+    {
+     "mots": 30,
+     "mots_valides": 0.8667,
+     "distinct_2": 0.8966,
+     "repetition": 2,
+     "echo": 0.24,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays de la municipalité de Tarbes. Le transport est situé sur le plateau de Centre-Val de Loire et un pays de la Manche sur la com",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.8696,
+     "distinct_2": 0.9545,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, Javier Baranovsky se produisant à la première réalisation néerlandaise de la mini-série de la Calédonie. Le film a été",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.8696,
+     "distinct_2": 0.9545,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois de fond de la confrécialisation des différentes parties de la province de Pologne, près de Lisbonne. Biographie Liens extern",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 30,
+     "mots_valides": 0.8667,
+     "distinct_2": 0.8966,
+     "repetition": 2,
+     "echo": 0.24,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays de la municipalité de Tarbes. Le transport est situé sur le plateau de Centre-Val de Loire et un pays de la Manche sur la com",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.8696,
+     "distinct_2": 0.9545,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, Javier Baranovsky se produisant à la première réalisation néerlandaise de la mini-série de la Calédonie. Le film a été",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.8696,
+     "distinct_2": 0.9545,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois de fond de la confrécialisation des différentes parties de la province de Pologne, près de Lisbonne. Biographie Liens extern",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.2692,
+     "distinct_2": 0.4,
+     "repetition": 15,
+     "echo": 0.0,
+     "prompt": "Le chat",
+     "texte": "Le chat de Brun de Lee et de Salom Salom Salom Salom Salom Salom Salom Salom Salom Salom Salom Salom Salom Salom Salom Salom Salom Salo",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.8148,
+     "distinct_2": 0.7692,
+     "repetition": 3,
+     "echo": 0.2,
+     "prompt": "La mer",
+     "texte": "La mer de Lune est la première de la province de La Trope à la province de Lugano. La province de Lugano de Biance de Montevideo est",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.92,
+     "repetition": 2,
+     "echo": 0.043478260869565216,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent un rôle important dans le service de la série de bases de données sous des marques pour les caractéristiques de la série d",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.963,
+     "distinct_2": 0.9615,
+     "repetition": 1,
+     "echo": 0.043478260869565216,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de faire partie des combats de la confédération en 1936. À la fin de la Seconde Guerre mondiale, il a été nommé commandan",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Paris est",
+     "texte": "Paris est un coureur cycliste belge et polyvalent américain développé par l'argent et se reconnait depuis 1930 un club de Suisse. Il a",
+     "octets": 128
+    },
+    {
+     "mots": 20,
+     "mots_valides": 0.75,
+     "distinct_2": 0.9474,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme pour le championnat de France de distance Source : International France Format Format Format Label Theme Computer Computer Comp",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.913,
+     "distinct_2": 0.7273,
+     "repetition": 2,
+     "echo": 0.09523809523809523,
+     "prompt": "La musique",
+     "texte": "La musique du concerto pour piano de la chanson, qui deviendra l'auteur-concerto pour piano de la chanson. Le concerto pour piano est diff",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.8,
+     "distinct_2": 0.9583,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le livre",
+     "texte": "Le livre de garçons qui se déroulent à l'époque de la province de Lubumba de la région de Santa Cruz de Carabora en Espagne. Cette ",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.7917,
+     "distinct_2": 0.9565,
+     "repetition": 1,
+     "echo": 0.09090909090909091,
+     "prompt": "La guerre",
+     "texte": "La guerre de Cent Ans est remplacée en 1849 par le président de la République française Dominique Damien Poulin de La Haye de France ",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.963,
+     "distinct_2": 0.8846,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie de la province de Trembélé, a déclaré que le nombre de communes de la commune est plus de 100 % des voies de la commune et ",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 1.0,
+     "distinct_2": 0.6538,
+     "repetition": 2,
+     "echo": 0.07692307692307693,
+     "prompt": "Le sport",
+     "texte": "Le sport de la main d'une maison de gamme de produits de la Route () Le sport de la maison d'édition, de la maison d'édition de la con",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.92,
+     "distinct_2": 0.9583,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La science",
+     "texte": "La science andalouse de l'école des arts et des sciences de l'école de cinéma de Paris. Par ailleurs, il est aussi un peintre de ciném",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.8571,
+     "distinct_2": 0.7037,
+     "repetition": 3,
+     "echo": 0.19230769230769232,
+     "prompt": "La ville",
+     "texte": "La ville de Santa Cruz de la ville de Valladolid et est située au sud-ouest de la province de Valladolid et à l'est de la ville de Val",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9615,
+     "distinct_2": 0.76,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Le temps",
+     "texte": "Le temps de la première semaine de la ville de Bello pour être entretenu par la construction de la première semaine de la ligne de ch",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 0.9565,
+     "repetition": 1,
+     "echo": 0.09090909090909091,
+     "prompt": "La vie",
+     "texte": "La vie des signes de son père, était alors désignée par le gouvernement. Elle est désormais une interview de la carrière de la c",
+     "octets": 128
+    },
+    {
+     "mots": 30,
+     "mots_valides": 0.9667,
+     "distinct_2": 0.5862,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Le monde",
+     "texte": "Le monde de la base de la tour de la cour de la Renaissance au cours de la cour de la reine de la Martinique de la Renaissance au cours ",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 0.6522,
+     "repetition": 3,
+     "echo": 0.0,
+     "prompt": "La question",
+     "texte": "La question de l'école secondaire des arts et contemporains de l'Institut de région de l'École secondaire des arts et des arts et des ar",
+     "octets": 128
+    }
+   ]
+  }
+ },
+ "prompts": [
+  "La France est un pays",
+  "Dans les années 1950",
+  "Il était une fois",
+  "Le chat",
+  "La mer",
+  "Les enfants jouent",
+  "Le gouvernement a décidé",
+  "Paris est",
+  "Un homme",
+  "La musique",
+  "Le livre",
+  "La guerre",
+  "L'économie",
+  "Le sport",
+  "La science",
+  "La ville",
+  "Le temps",
+  "La vie",
+  "Le monde",
+  "La question"
+ ]
+}

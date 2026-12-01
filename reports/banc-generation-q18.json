@@ -1,0 +1,759 @@
+{
+ "modele": "work/nuit-26-11/q18.pt",
+ "aleatoire": false,
+ "n": 128,
+ "vocabulaire": 50000,
+ "reglages": {
+  "greedy": {
+   "mots_valides": 0.9412,
+   "distinct_2": 0.5078,
+   "repetition": 12,
+   "echo": 0.116,
+   "octets": 2560,
+   "secondes": 23.0,
+   "octets_s": 111.3,
+   "echantillons": [
+    {
+     "mots": 31,
+     "mots_valides": 0.7742,
+     "distinct_2": 0.6333,
+     "repetition": 3,
+     "echo": 0.3076923076923077,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays de la France en Auvergne et de la France en Auvergne. Il est considéré comme le plus grand pays de la France en Auvergne et l",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 1.0,
+     "distinct_2": 0.7308,
+     "repetition": 3,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, le compositeur de la chanson est le premier album de la chanson et de la chanteuse américaine. Le compositeur de la chanson e",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.48,
+     "repetition": 4,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois présentateur de la commission de la commission des forces de la commission des forces de la commission des forces de la commis",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 31,
+     "mots_valides": 0.7742,
+     "distinct_2": 0.6333,
+     "repetition": 3,
+     "echo": 0.3076923076923077,
+     "prompt": "La France est un pays",
+     "texte": "La France est un pays de la France en Auvergne et de la France en Auvergne. Il est considéré comme le plus grand pays de la France en Auvergne et l",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 1.0,
+     "distinct_2": 0.7308,
+     "repetition": 3,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, le compositeur de la chanson est le premier album de la chanson et de la chanteuse américaine. Le compositeur de la chanson e",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.48,
+     "repetition": 4,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois présentateur de la commission de la commission des forces de la commission des forces de la commission des forces de la commis",
+     "octets": 128
+    },
+    {
+     "mots": 29,
+     "mots_valides": 1.0,
+     "distinct_2": 0.2857,
+     "repetition": 11,
+     "echo": 0.037037037037037035,
+     "prompt": "Le chat",
+     "texte": "Le chat est un chat de combat de combat de combat de combat de combat de combat de combat de combat de combat de combat de combat de co",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.8333,
+     "distinct_2": 0.5652,
+     "repetition": 2,
+     "echo": 0.2727272727272727,
+     "prompt": "La mer",
+     "texte": "La mer de Charleville-Mézières est une mer de la rivière de la Méditerranée et de la rivière de la Méditerranée et de la rivi�",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9231,
+     "distinct_2": 0.6,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent un rôle dans la communauté de communes du Pays de Galles, de la communauté de communes du Pays de Galles, de la communauté ",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9615,
+     "distinct_2": 0.88,
+     "repetition": 2,
+     "echo": 0.22727272727272727,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de rejoindre le gouvernement de la république de Caroline du Sud en 1999. Le gouvernement a été renvoyé pour la première f",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.84,
+     "distinct_2": 0.6667,
+     "repetition": 3,
+     "echo": 0.0,
+     "prompt": "Paris est",
+     "texte": "Paris est un peintre français. Biographie Fils de l'acteur et de la comédienne Anne Barrat et de la comédienne Anne Barrat et de la co",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 1.0,
+     "distinct_2": 0.1852,
+     "repetition": 12,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme de course de course de course de course de course de course de course de course de course de course de course de course de cour",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 1.0,
+     "distinct_2": 0.5385,
+     "repetition": 5,
+     "echo": 0.16,
+     "prompt": "La musique",
+     "texte": "La musique est une musique de la compositrice et de la chanson de l'album de la chanson de l'album de l'album de l'album de l'album de l'a",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 0.2609,
+     "repetition": 7,
+     "echo": 0.0,
+     "prompt": "Le livre",
+     "texte": "Le livre de la composition de la composition de la composition de la composition de la composition de la composition de la composition d",
+     "octets": 128
+    },
+    {
+     "mots": 29,
+     "mots_valides": 0.8276,
+     "distinct_2": 0.4286,
+     "repetition": 4,
+     "echo": 0.2222222222222222,
+     "prompt": "La guerre",
+     "texte": "La guerre de Corée et de la guerre de Corée et de la guerre de Corée et de la guerre de Corée. En 1945, le gouvernement de Corée est",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 0.3043,
+     "repetition": 4,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie de la production de contrôle de la production de contrôle de la production de contrôle de la production de contrôle de la p",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.9286,
+     "distinct_2": 0.7037,
+     "repetition": 2,
+     "echo": 0.11538461538461539,
+     "prompt": "Le sport",
+     "texte": "Le sport de la compétition est remporté par le club de la ville de San Francisco en 1998. Le club est remporté par le club de la vill",
+     "octets": 128
+    },
+    {
+     "mots": 18,
+     "mots_valides": 1.0,
+     "distinct_2": 0.2353,
+     "repetition": 7,
+     "echo": 0.0,
+     "prompt": "La science",
+     "texte": "La science de l'entreprise de l'entreprise de l'entreprise de l'entreprise de l'entreprise de l'entreprise de l'entreprise de l'entreprise",
+     "octets": 128
+    },
+    {
+     "mots": 30,
+     "mots_valides": 0.9,
+     "distinct_2": 0.6552,
+     "repetition": 3,
+     "echo": 0.25,
+     "prompt": "La ville",
+     "texte": "La ville de La Rochelle en 1918 et le chef de la ville de La Rochelle en 1919. En 1920, il est nommé directeur de la ville de La Rochel",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 1.0,
+     "distinct_2": 0.4231,
+     "repetition": 4,
+     "echo": 0.16,
+     "prompt": "Le temps",
+     "texte": "Le temps de cette dernière est un temps de cette dernière et le temps de cette dernière est un temps de cette dernière et de cette d",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.96,
+     "distinct_2": 0.2917,
+     "repetition": 5,
+     "echo": 0.2608695652173913,
+     "prompt": "La vie",
+     "texte": "La vie de la compositrice et de la compositrice et de la compositrice et de la compositrice et de la compositrice et de la compositric",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.875,
+     "distinct_2": 0.913,
+     "repetition": 2,
+     "echo": 0.045454545454545456,
+     "prompt": "Le monde",
+     "texte": "Le monde est un film américain réalisé par John Carter et sorti en 1999. Synopsis Le film est un film de science-fiction américain r",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 1.0,
+     "distinct_2": 0.375,
+     "repetition": 5,
+     "echo": 0.2608695652173913,
+     "prompt": "La question",
+     "texte": "La question de la précédente et de la précédente et de la précédente et de la précédente. Le procédé de la précédente et de la ",
+     "octets": 128
+    }
+   ]
+  },
+  "top40_0.8": {
+   "mots_valides": 0.868,
+   "distinct_2": 0.9732,
+   "repetition": 2,
+   "echo": 0.0517,
+   "octets": 2497,
+   "secondes": 22.71,
+   "octets_s": 109.9,
+   "echantillons": [
+    {
+     "mots": 27,
+     "mots_valides": 0.8519,
+     "distinct_2": 0.9231,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysage alluvial qui représente une forme courte de mer correcte de mer correcte . Il peut se risquer de ses profondeurs et de calo",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.8333,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.045454545454545456,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950 232-1951 : Lucky Costumes : Tricia Autour du film Le Roi ou Trice des ténèbres, colonel mettant en scène les plus célèbres",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.96,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois participante à la finale en 1999, mais elle ne disputa pas le décalage jusqu'en 1999. Elle remporte le classement personnel p",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 27,
+     "mots_valides": 0.8519,
+     "distinct_2": 0.9231,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysage alluvial qui représente une forme courte de mer correcte de mer correcte . Il peut se risquer de ses profondeurs et de calo",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.8333,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.045454545454545456,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950 232-1951 : Lucky Costumes : Tricia Autour du film Le Roi ou Trice des ténèbres, colonel mettant en scène les plus célèbres",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.96,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois participante à la finale en 1999, mais elle ne disputa pas le décalage jusqu'en 1999. Elle remporte le classement personnel p",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.8095,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.05,
+     "prompt": "Le chat",
+     "texte": "Le chateau de Saint-Martin-de-Brette le village de Valnugouroux est à l'origine des domaines des frescentes. Il est attesté par les p",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.7391,
+     "distinct_2": 0.9091,
+     "repetition": 2,
+     "echo": 0.09523809523809523,
+     "prompt": "La mer",
+     "texte": "La mer de deux rivières le Site Lac-Omer Lac-Omer Lac-Omer Lac-Omer Pont, rassembleure longue de 1810 m via la puissance de la Carbur",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.92,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.045454545454545456,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent une place à l'avant-arrière en coupe du monde. En simple, les ensembles se font activement étendus au sein du Bureau du Qué",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9583,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.1,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé qu'il renvoyait le seul travail de son prédécesseur Sans être pris par décret sur le projet d'immatriculation du couloir. L",
+     "octets": 128
+    },
+    {
+     "mots": 19,
+     "mots_valides": 0.9474,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Paris est",
+     "texte": "Paris est l'une des plus connues de l'auteure de romans policiers parisiens de 1982. Sources Liens externes Catégorie:Personnalité poli",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.8095,
+     "distinct_2": 0.8,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme passé au moment de la première saison de la première saison avant en tête du classement|240px|Brand Brandon Brandon Brandon",
+     "octets": 128
+    },
+    {
+     "mots": 13,
+     "mots_valides": 0.9231,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.09090909090909091,
+     "prompt": "La musique",
+     "texte": "La musique vit le folklore de Knowles. Le regroupe longtemps, la plupart d\n",
+     "octets": 65
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.9048,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.05263157894736842,
+     "prompt": "Le livre",
+     "texte": "Le livre de Spainlaustransam est publié en 1867 par le comité de tourisme qui a compté plusieurs projets de spécialistes (associatio",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.7917,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.08695652173913043,
+     "prompt": "La guerre",
+     "texte": "La guerre (flotterans et grente française de la Somme Ligne - Améline). Elle loue la bataille de John Björlage le , est ornée d'un fi",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.8182,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie des Péri et des pays comme l'Europe, la géométrie et la production d'adversaires de l'Europe unifiée par le Team Garden. Il",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9167,
+     "distinct_2": 0.9565,
+     "repetition": 1,
+     "echo": 0.13636363636363635,
+     "prompt": "Le sport",
+     "texte": "Le sport de l'équipe a lieu en septembre et l'a disputé en 2014. Buiser conserve le sport à l'arrivée droite le club de l'Extraliga ",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.8636,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.05,
+     "prompt": "La science",
+     "texte": "La science que Ninformance est un homme politique belge de l’Oregon sans que l’informatique est élu conseiller de député de la mer ",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.8846,
+     "distinct_2": 0.92,
+     "repetition": 2,
+     "echo": 0.041666666666666664,
+     "prompt": "La ville",
+     "texte": "La ville y revient le Parc de Mortimer et le Parc de la Fogge en mêlé que l'on peut connaître sa première congrégation en deux bât",
+     "octets": 128
+    },
+    {
+     "mots": 17,
+     "mots_valides": 0.7647,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.06666666666666667,
+     "prompt": "Le temps",
+     "texte": "Le temps 1973-1974 (Consulté le 13 juin 2019) Références Catégorie:Compétition de football au Luxembourg Catégorie:Football au Lux",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9091,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La vie",
+     "texte": "La vie religieuse d'écrivains français venus de son adoption de Michel Kesstel avait commencé à voler pour son rôle de critique d",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.8696,
+     "distinct_2": 0.9545,
+     "repetition": 1,
+     "echo": 0.09523809523809523,
+     "prompt": "Le monde",
+     "texte": "Le monde en locution en cour sans travaux de tels clics sont différés. Le monde présent les productions d'album est soit partagé ent",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.8846,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.07692307692307693,
+     "prompt": "La question",
+     "texte": "La question de l'entretoire de l'ensemble de la communauté maronite est un peu partout à la fin du . Il reprend le nom de « qui est mod�",
+     "octets": 128
+    }
+   ]
+  },
+  "top20_0.5": {
+   "mots_valides": 0.8863,
+   "distinct_2": 0.8597,
+   "repetition": 4,
+   "echo": 0.0662,
+   "octets": 2560,
+   "secondes": 23.35,
+   "octets_s": 109.6,
+   "echantillons": [
+    {
+     "mots": 29,
+     "mots_valides": 0.931,
+     "distinct_2": 0.8571,
+     "repetition": 2,
+     "echo": 0.24,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysage de la région pour la province de Belgique. Il est donc utilisé pour la première fois pour la première fois en 1989, la F",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.8462,
+     "distinct_2": 0.76,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, le collectif était détenu par le musée de Charles Barthouse par le musée de Charles Barthouse en 1951. Le collectif est ac",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.92,
+     "distinct_2": 0.9583,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois plus couramment lesbienne et a été amené à travailler pour le projet d'exposition de la construction de la forêt d'El Plaz",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 29,
+     "mots_valides": 0.931,
+     "distinct_2": 0.8571,
+     "repetition": 2,
+     "echo": 0.24,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysage de la région pour la province de Belgique. Il est donc utilisé pour la première fois pour la première fois en 1989, la F",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.8462,
+     "distinct_2": 0.76,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, le collectif était détenu par le musée de Charles Barthouse par le musée de Charles Barthouse en 1951. Le collectif est ac",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.92,
+     "distinct_2": 0.9583,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois plus couramment lesbienne et a été amené à travailler pour le projet d'exposition de la construction de la forêt d'El Plaz",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.7407,
+     "distinct_2": 0.5769,
+     "repetition": 4,
+     "echo": 0.0,
+     "prompt": "Le chat",
+     "texte": "Le chat de Pourtou est l'un des principaux chats de Pourtou de la Pourtou de la Pourtou de l'Église de la Pourtou de la Pourtou de l'�",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 0.7826,
+     "repetition": 2,
+     "echo": 0.18181818181818182,
+     "prompt": "La mer",
+     "texte": "La mer est de création en 1877 par la construction de la marine américaine de la marine américaine de l'armée française de la con",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.92,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent une place en deuxième division. Le , un tenant du titre, est le titre de champion de Suisse de la course en deuxième division",
+     "octets": 128
+    },
+    {
+     "mots": 29,
+     "mots_valides": 0.931,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.12,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de décrocher le sur le marché du contre-la-montre de la Marine nationale et la Virtus en Espagne en 1986. Le gaz de ce type e",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9231,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.041666666666666664,
+     "prompt": "Paris est",
+     "texte": "Paris est le premier récipiendaire de la même année de 1928 à 1931. En 1931, il est nommé évêque de Brugas au consulat de Naples e",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.8182,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme de main de l'architecte John William Watson, qui réunit le directeur de l'Académie américaine des arts et des sciences polit",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.7083,
+     "distinct_2": 0.9565,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La musique",
+     "texte": "La musique est de Marie de Bournon, dans le rôle de Maurice dans le téléfilm Dennis Le Chevau-les-Vignes de Marseille et Martine de Bou",
+     "octets": 128
+    },
+    {
+     "mots": 20,
+     "mots_valides": 0.75,
+     "distinct_2": 0.5789,
+     "repetition": 3,
+     "echo": 0.0,
+     "prompt": "Le livre",
+     "texte": "Le livre de Lyon de Marie Catégorie:Livre paru en 1966 Catégorie:Livre paru en 1966 Catégorie:Livre paru en 1966 Catégorie:Livre par",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.8889,
+     "distinct_2": 0.9615,
+     "repetition": 1,
+     "echo": 0.08,
+     "prompt": "La guerre",
+     "texte": "La guerre de Corée du Sud est commissaire de la France de 1871 à 1872 puis de 1873 à 1873 puis promu général de la République féd�",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.8462,
+     "distinct_2": 0.72,
+     "repetition": 3,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie des agents de l'Europe et des agents de l'Europe et de l'Afrique du Nord et de l'Ouest. Les agents de l'Europe sont promus en E",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.8696,
+     "distinct_2": 0.9545,
+     "repetition": 1,
+     "echo": 0.045454545454545456,
+     "prompt": "Le sport",
+     "texte": "Le sport de la ville le . Après avoir rejoint l'Américain Stanford en 1978, il est converti en campagne de l'American Stanford en 1980",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 1.0,
+     "distinct_2": 0.8636,
+     "repetition": 2,
+     "echo": 0.09523809523809523,
+     "prompt": "La science",
+     "texte": "La science de la formation et de l'information est un projet de développement de la formation de l'entreprise serbe de l'entreprise de re",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.9643,
+     "distinct_2": 0.7778,
+     "repetition": 2,
+     "echo": 0.15384615384615385,
+     "prompt": "La ville",
+     "texte": "La ville reliant le nord de la ville de Chicago à l'ouest et se trouve au nord de la préfecture de la Marine centrale et se trouve à ",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9615,
+     "distinct_2": 0.84,
+     "repetition": 2,
+     "echo": 0.125,
+     "prompt": "Le temps",
+     "texte": "Le temps de ce dernier est en contact avec le résultat de la propagation de l'année 1995. Le temps de cette recourbe est en contact av",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.8571,
+     "distinct_2": 0.9259,
+     "repetition": 2,
+     "echo": 0.07407407407407407,
+     "prompt": "La vie",
+     "texte": "La vie de l'époque de la vie de ce même mois qu'il connaît de son ami et de ses parents. Ce sont les suivants : Anne Brian, Anne Br",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.7692,
+     "distinct_2": 0.96,
+     "repetition": 1,
+     "echo": 0.041666666666666664,
+     "prompt": "Le monde",
+     "texte": "Le monde de Santa María de Carlos Gotia est un monde de football mexicain situé à proximité de la mer d'Asie dans la vallée de l'As",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.8,
+     "repetition": 3,
+     "echo": 0.125,
+     "prompt": "La question",
+     "texte": "La question pour la première fois dans la première fois en 1970 pour le compte de la première fois dans le but de construire des restes ",
+     "octets": 128
+    }
+   ]
+  }
+ },
+ "prompts": [
+  "La France est un pays",
+  "Dans les années 1950",
+  "Il était une fois",
+  "Le chat",
+  "La mer",
+  "Les enfants jouent",
+  "Le gouvernement a décidé",
+  "Paris est",
+  "Un homme",
+  "La musique",
+  "Le livre",
+  "La guerre",
+  "L'économie",
+  "Le sport",
+  "La science",
+  "La ville",
+  "Le temps",
+  "La vie",
+  "Le monde",
+  "La question"
+ ]
+}

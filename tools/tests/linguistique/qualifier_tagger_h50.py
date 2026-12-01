@@ -464,7 +464,7 @@ def construire_rapport(args, phrases, split, bases, passes) -> dict:
         "tache": "W2 — le tagger POS sur le split 402 / H50",
         "ligne_roadmap": "R0.7 (le lecteur) / B13",
         "commit_mesure": _commit(),
-        "modele_demande": args.modele or "deepseek-chat (défaut du client)",
+        "modele_demande": args.modele or "deepseek-flash (défaut du client)",
         "or": {
             "phrases": len(phrases), "tokens": sum(len(p["mots"]) for p in phrases),
             "sources": dict(collections.Counter(p.get("source") for p in phrases)),
@@ -541,7 +541,7 @@ def construire_rapport(args, phrases, split, bases, passes) -> dict:
             "Un changement de l'heuristique ou de la tokenisation après le 2026-11-15 : H50, "
             "donc le delta, change.",
             "Une annotation des 4 cibles de H50 après cette mesure : le test serait contaminé.",
-            "Un modèle d'API différent (deepseek-chat demandé, modèle renvoyé consigné) ou un "
+            "Un modèle d'API différent (deepseek-flash demandé, modèle renvoyé consigné) ou un "
             "changement de routage.",
             "Un cache chaud pris pour la mesure API : les réponses peuvent venir d'un autre jour.",
             "Une lecture du delta H50 sans le delta 402 : c'est précisément le sur-apprentissage "

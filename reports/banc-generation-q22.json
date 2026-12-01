@@ -1,0 +1,759 @@
+{
+ "modele": "work/nuit-26-11/q22.pt",
+ "aleatoire": false,
+ "n": 128,
+ "vocabulaire": 50000,
+ "reglages": {
+  "greedy": {
+   "mots_valides": 0.9378,
+   "distinct_2": 0.6145,
+   "repetition": 7,
+   "echo": 0.1318,
+   "octets": 2560,
+   "secondes": 22.84,
+   "octets_s": 112.1,
+   "echantillons": [
+    {
+     "mots": 34,
+     "mots_valides": 0.8235,
+     "distinct_2": 0.3636,
+     "repetition": 4,
+     "echo": 0.43333333333333335,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysan de la famille de La France et de la famille de La France et de la famille de La France et de la famille de La France. La fami",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.7692,
+     "distinct_2": 0.76,
+     "repetition": 3,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, le couple a été construit en 1952 par le professeur John Henry Harrison et le professeur John Harrison et le professeur John",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 1.0,
+     "distinct_2": 0.6667,
+     "repetition": 3,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois le surnom de « le plus de de la consommation de référence » de la consommation de référence de la consommation de référ",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 34,
+     "mots_valides": 0.8235,
+     "distinct_2": 0.3636,
+     "repetition": 4,
+     "echo": 0.43333333333333335,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysan de la famille de La France et de la famille de La France et de la famille de La France et de la famille de La France. La fami",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.7692,
+     "distinct_2": 0.76,
+     "repetition": 3,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, le couple a été construit en 1952 par le professeur John Henry Harrison et le professeur John Harrison et le professeur John",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 1.0,
+     "distinct_2": 0.6667,
+     "repetition": 3,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois le surnom de « le plus de de la consommation de référence » de la consommation de référence de la consommation de référ",
+     "octets": 128
+    },
+    {
+     "mots": 29,
+     "mots_valides": 0.931,
+     "distinct_2": 0.5357,
+     "repetition": 4,
+     "echo": 0.14285714285714285,
+     "prompt": "Le chat",
+     "texte": "Le chat de la commune est le chat de la commune de Martinique et de la commune de Martinique. Le chat de la commune est de ; il est com",
+     "octets": 128
+    },
+    {
+     "mots": 36,
+     "mots_valides": 0.8611,
+     "distinct_2": 0.3143,
+     "repetition": 6,
+     "echo": 0.4411764705882353,
+     "prompt": "La mer",
+     "texte": "La mer de la mer de la mer de la mer de la Madrid et de la Madrid et de la Madrid de la Madrid. La mer de la mer de la Madrid est un p",
+     "octets": 128
+    },
+    {
+     "mots": 29,
+     "mots_valides": 0.8966,
+     "distinct_2": 0.9643,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent dans le club de l'AS Monaco en 1994 et 1995. Il est considéré comme le plus grand prix de la compagnie de joueurs de l'AS Mon",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.96,
+     "distinct_2": 0.5,
+     "repetition": 5,
+     "echo": 0.0,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de se présenter à la constitution de la constitution de la constitution de la constitution de la constitution de la constitut",
+     "octets": 128
+    },
+    {
+     "mots": 30,
+     "mots_valides": 1.0,
+     "distinct_2": 0.5862,
+     "repetition": 3,
+     "echo": 0.17857142857142858,
+     "prompt": "Paris est",
+     "texte": "Paris est un parc de la ville de Paris situé à l'est de la ville de Paris. Il est situé à l'ouest de la ville de Paris. Il est situé",
+     "octets": 128
+    },
+    {
+     "mots": 12,
+     "mots_valides": 0.9167,
+     "distinct_2": 0.9091,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme de la maison de campagne de la commune de Marie-Marie-Marie-Marie-Marie-Marie-Marie-Marie-Marie-Marie-Marie-Marie-Marie-Marie-M",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 1.0,
+     "distinct_2": 0.2083,
+     "repetition": 4,
+     "echo": 0.4782608695652174,
+     "prompt": "La musique",
+     "texte": "La musique de la personnalité de la musique de la personnalité de la musique de la personnalité de la musique de la personnalité de la",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.24,
+     "repetition": 7,
+     "echo": 0.0,
+     "prompt": "Le livre",
+     "texte": "Le livre de la collection de la collection de la collection de la collection de la collection de la collection de la collection de la co",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.913,
+     "distinct_2": 0.8182,
+     "repetition": 2,
+     "echo": 0.14285714285714285,
+     "prompt": "La guerre",
+     "texte": "La guerre de la Première Guerre mondiale est la première femme à construire le comté de Saint-Louis en 1942. Le comté de Saint-Louis",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.913,
+     "distinct_2": 0.8182,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie de la commune de La Chapelle-sur-Mer est construite en 1984 par le parc naturel régional de La Chapelle-sur-Mer et de la commu",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 1.0,
+     "distinct_2": 0.8571,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Le sport",
+     "texte": "Le sport de la compétition est considéré comme un programme de compétition de compétitions de compétitions de la Coupe du monde de",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 0.5217,
+     "repetition": 4,
+     "echo": 0.2727272727272727,
+     "prompt": "La science",
+     "texte": "La science et les sciences de la mathématique et de la communication de la communication de la communication de la communication de la co",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.8148,
+     "distinct_2": 0.7692,
+     "repetition": 2,
+     "echo": 0.08,
+     "prompt": "La ville",
+     "texte": "La ville de Berlin est une ville de la province de Berlin en Allemagne. Elle est située dans le comté de Berlin et le comté de Berlin",
+     "octets": 128
+    },
+    {
+     "mots": 32,
+     "mots_valides": 1.0,
+     "distinct_2": 0.2903,
+     "repetition": 6,
+     "echo": 0.05263157894736842,
+     "prompt": "Le temps",
+     "texte": "Le temps de la commune est de ; il est de . Le temps de la commune est de ; il est de ; il est de ; il est de ; il est de ; il est de ; ",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.9565,
+     "distinct_2": 0.9545,
+     "repetition": 1,
+     "echo": 0.09523809523809523,
+     "prompt": "La vie",
+     "texte": "La vie de la maison de disparition de la commune de Saint-Martin-de-Lancastre est un peintre paroissial fondé en 1840 par le pape Pie",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 1.0,
+     "distinct_2": 0.9524,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le monde",
+     "texte": "Le monde de la commune est de ; son accès au conseil municipal est composé de deux cantons : Communes Communes Communes (1980) Commune",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 0.2609,
+     "repetition": 7,
+     "echo": 0.3181818181818182,
+     "prompt": "La question",
+     "texte": "La question de la proposition de la proposition de la proposition de la proposition de la proposition de la proposition de la proposition d",
+     "octets": 128
+    }
+   ]
+  },
+  "top40_0.8": {
+   "mots_valides": 0.8673,
+   "distinct_2": 0.9637,
+   "repetition": 2,
+   "echo": 0.0455,
+   "octets": 2560,
+   "secondes": 23.12,
+   "octets_s": 110.7,
+   "echantillons": [
+    {
+     "mots": 27,
+     "mots_valides": 0.8889,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.08695652173913043,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysager palais construit par Charles Curtiz en 1766 et inauguré en 1789. Il est signé chez lui comme abandon de la chancellerie d",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9615,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, elle a servi de musicien à une partie de Saint-Marc. Elle dispose en 2018. Cette édition du premier groupe ayant commencé �",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.8571,
+     "distinct_2": 0.9259,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois titre du royaume de Bavière au cours de l'été 1333 à prendre dans un bureau en 1368 au cours de l'exposition très peu apr�",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 27,
+     "mots_valides": 0.8889,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.08695652173913043,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysager palais construit par Charles Curtiz en 1766 et inauguré en 1789. Il est signé chez lui comme abandon de la chancellerie d",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9615,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, elle a servi de musicien à une partie de Saint-Marc. Elle dispose en 2018. Cette édition du premier groupe ayant commencé �",
+     "octets": 128
+    },
+    {
+     "mots": 28,
+     "mots_valides": 0.8571,
+     "distinct_2": 0.9259,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois titre du royaume de Bavière au cours de l'été 1333 à prendre dans un bureau en 1368 au cours de l'exposition très peu apr�",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.8182,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le chat",
+     "texte": "Le chat de Saint-Italie destiné à des protocoles de l'entrée en fin de son maison pour L'Xellé, puis L'Helieux de Saint-Hilaire (18",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.963,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.08,
+     "prompt": "La mer",
+     "texte": "La mer est la station de métro de l'ancien marquis de Glost. Cette marque est produite en plus de la liste de tous les tableaux de pl",
+     "octets": 128
+    },
+    {
+     "mots": 18,
+     "mots_valides": 0.8889,
+     "distinct_2": 0.8824,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent également un mélange d'anatomie et d'anatomie et d'anatomie. : « Dénommage le soir » (ETSA), « Dénomination du magazine ",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9615,
+     "distinct_2": 0.96,
+     "repetition": 1,
+     "echo": 0.045454545454545456,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de passer le chef de sanctuaire lors de la guerre d'indépendance. Depuis 2019, à la suite de la démission d'Hispanie comme c",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.875,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Paris est",
+     "texte": "Paris est le premier président délégué de la Seine-Maritime de 1981 à 1985 (sous la présidence de Léon Désiré de 1984) dans le v",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9167,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme passe levée. Elle rejoint River lors d'un rebord chef de la majorité du garrot chevalier Blas, où elle reprend sa guerre. En",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.8696,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "La musique",
+     "texte": "La musique est une méthode de minaufoliaction. Sous son nom de germanifolies et créditées, les plus anciennes de classe des ventes et d",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9091,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le livre",
+     "texte": "Le livre ne reçoit plus répergé les du fait que l'histoire originale au lendemain du centre de la fusion des relations étroites.|vig",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9167,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.045454545454545456,
+     "prompt": "La guerre",
+     "texte": "La guerre civile coloniale se réfugie à Paris pour consacrer les générations de la ville de Paris. Sépuder de 1885 à 1897, il comma",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9545,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "L'économie",
+     "texte": "L'économie de l'artillerie de marche. En 1980, le marche est devenu le marché de l'armée française (économie) et le colonel Holden Mar",
+     "octets": 128
+    },
+    {
+     "mots": 23,
+     "mots_valides": 0.7391,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.08695652173913043,
+     "prompt": "Le sport",
+     "texte": "Le sportif de la musique avec des sportifs NB : Homer Magic Chiffree AFC Chart sur la Guardiane par sport Triptyque précédente pour le",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.8095,
+     "distinct_2": 0.85,
+     "repetition": 1,
+     "echo": 0.21052631578947367,
+     "prompt": "La science",
+     "texte": "La science d'architecture appartenant à la même période allemande (1979-1971) et à la science (1983). La même année, James Lee const",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9545,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.1,
+     "prompt": "La ville",
+     "texte": "La ville judiciaire de Suse... Démographie La population se trouve à d'altitude, sur la rive gauche du Nord-Est (densément par un dé",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 1.0,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le temps",
+     "texte": "Le temps de décor orthographié spatial la contemporaine du monde et spatial sur culture orthographié dans la première partie de son ",
+     "octets": 128
+    },
+    {
+     "mots": 18,
+     "mots_valides": 0.2222,
+     "distinct_2": 0.8235,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "La vie",
+     "texte": "La vieille saison Piccolo Stadium Sánchez Stadium Sánchez Stadium Servet Sanchez Stadium Stadium Sanchez Stadium SMStadium Stadium S",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9167,
+     "distinct_2": 0.913,
+     "repetition": 2,
+     "echo": 0.13043478260869565,
+     "prompt": "Le monde",
+     "texte": "Le monde du Monde, est une résidence suisse au conseil sur la région de Westminster. Histoire Vers 1960 ; Le monde du port fut constru",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9231,
+     "distinct_2": 0.92,
+     "repetition": 1,
+     "echo": 0.125,
+     "prompt": "La question",
+     "texte": "La question de la rue devient Maures (en 1981) créé par Richard Maire en 1973, lors de la constitution de la communauté de communes de l",
+     "octets": 128
+    }
+   ]
+  },
+  "top20_0.5": {
+   "mots_valides": 0.9212,
+   "distinct_2": 0.9228,
+   "repetition": 3,
+   "echo": 0.0663,
+   "octets": 2560,
+   "secondes": 23.13,
+   "octets_s": 110.7,
+   "echantillons": [
+    {
+     "mots": 27,
+     "mots_valides": 0.9259,
+     "distinct_2": 0.9615,
+     "repetition": 1,
+     "echo": 0.13043478260869565,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysage fondé sur le marchand de la chanteuse de la province de Galicie. Il est connu pour ses paroles avec une musique classique. ",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9231,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, elle est créée par le groupe chinois La Pandémie des études de la province chinoise et au lycée Japonaises de Soushio Sun",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.963,
+     "distinct_2": 0.9615,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois en 1929 à la suite de la construction de ces derniers et le premier chantier naval de la région de Mantes-Capitaine. Son nom ",
+     "octets": 128
+    }
+   ],
+   "lignes": [
+    {
+     "mots": 27,
+     "mots_valides": 0.9259,
+     "distinct_2": 0.9615,
+     "repetition": 1,
+     "echo": 0.13043478260869565,
+     "prompt": "La France est un pays",
+     "texte": "La France est un paysage fondé sur le marchand de la chanteuse de la province de Galicie. Il est connu pour ses paroles avec une musique classique. ",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 0.9231,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Dans les années 1950",
+     "texte": "Dans les années 1950, elle est créée par le groupe chinois La Pandémie des études de la province chinoise et au lycée Japonaises de Soushio Sun",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.963,
+     "distinct_2": 0.9615,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Il était une fois",
+     "texte": "Il était une fois en 1929 à la suite de la construction de ces derniers et le premier chantier naval de la région de Mantes-Capitaine. Son nom ",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 1.0,
+     "distinct_2": 0.95,
+     "repetition": 1,
+     "echo": 0.0,
+     "prompt": "Le chat",
+     "texte": "Le chat de la croissance économique (dimensions particulières au sens des cultes de la plupart des dernières années) est une commun",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.8571,
+     "distinct_2": 0.9,
+     "repetition": 1,
+     "echo": 0.17391304347826086,
+     "prompt": "La mer",
+     "texte": "La mer de San Martin, s'appelait aussi « San Martin » (« la maison de la mort ») dans le territoire de la Colombie-Britannique. La",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.88,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Les enfants jouent",
+     "texte": "Les enfants jouent au football en tant que choisissant de la direction de la compétition, dont il est présent à la première place en tant que ",
+     "octets": 128
+    },
+    {
+     "mots": 27,
+     "mots_valides": 0.963,
+     "distinct_2": 0.9231,
+     "repetition": 1,
+     "echo": 0.043478260869565216,
+     "prompt": "Le gouvernement a décidé",
+     "texte": "Le gouvernement a décidé de se développer dans le cadre de la Défense de la constitution affiliée au président de la République de Chine. Il est su",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.84,
+     "distinct_2": 0.875,
+     "repetition": 2,
+     "echo": 0.13043478260869565,
+     "prompt": "Paris est",
+     "texte": "Paris est un architecte français, né le à Paris. Biographie Jeunesse et formation Paris est le fils de Jean Proust et de Jean Proust a",
+     "octets": 128
+    },
+    {
+     "mots": 19,
+     "mots_valides": 0.8421,
+     "distinct_2": 0.8889,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Un homme",
+     "texte": "Un homme et devient le professeur de mathématiques anglais Frank Stone (1992-2003) et professeur de mathématiques. Il devient ensuite ",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9167,
+     "distinct_2": 0.8696,
+     "repetition": 2,
+     "echo": 0.18181818181818182,
+     "prompt": "La musique",
+     "texte": "La musique de la musique de science (Scotia State) a été considérée comme la première femme de la scène musicale et continue à comp",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 1.0,
+     "distinct_2": 0.8261,
+     "repetition": 3,
+     "echo": 0.043478260869565216,
+     "prompt": "Le livre",
+     "texte": "Le livre de proposition : Le commentaire de l'article de l'édition de 1940 à 1946, de l'édition de 1944 à 1948, de l'édition de 194",
+     "octets": 128
+    },
+    {
+     "mots": 21,
+     "mots_valides": 0.8571,
+     "distinct_2": 0.95,
+     "repetition": 1,
+     "echo": 0.15789473684210525,
+     "prompt": "La guerre",
+     "texte": "La guerre de la province de Libération et de Saint-Geneviève dans le département de la Loire et la région Provençal-Camain. Pendant ",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.92,
+     "distinct_2": 0.9583,
+     "repetition": 1,
+     "echo": 0.041666666666666664,
+     "prompt": "L'économie",
+     "texte": "L'économie de Marcel Gagnon (la force sur le terrain est due au sur le fleuve Pôle et est en partie le caractère possible de l'économie",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9091,
+     "distinct_2": 0.8571,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Le sport",
+     "texte": "Le sport de la série télévisée de Carl Manners et de la série télévisée britannique Télévision 1 Les deux courts-métrages 1 �",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.9583,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.045454545454545456,
+     "prompt": "La science",
+     "texte": "La science et le magazine pour le travail et la production de réalisateurs en 1995. Sur le premier album, Australia, il devient l'un des ",
+     "octets": 128
+    },
+    {
+     "mots": 20,
+     "mots_valides": 0.8,
+     "distinct_2": 1.0,
+     "repetition": 1,
+     "echo": 0.05555555555555555,
+     "prompt": "La ville",
+     "texte": "La ville mitosée Marial Balla (1926). Patrimoine La partie abrite des collections de l'archipel des Landes en Colombie-Britannique et d",
+     "octets": 128
+    },
+    {
+     "mots": 24,
+     "mots_valides": 0.875,
+     "distinct_2": 0.913,
+     "repetition": 1,
+     "echo": 0.09090909090909091,
+     "prompt": "Le temps",
+     "texte": "Le temps de la série Les Trois Virginies franchissantes (2019), le premier spectacle de la Radio de la Guerre et le spectacle du ciném",
+     "octets": 128
+    },
+    {
+     "mots": 25,
+     "mots_valides": 0.92,
+     "distinct_2": 0.9167,
+     "repetition": 1,
+     "echo": 0.12,
+     "prompt": "La vie",
+     "texte": "La vie de la couronne du Capitole de la ville. Le terme « chapelle » désigne une promenade de la paroisse de Troyes et qui a été ",
+     "octets": 128
+    },
+    {
+     "mots": 22,
+     "mots_valides": 0.9545,
+     "distinct_2": 0.9048,
+     "repetition": 2,
+     "echo": 0.0,
+     "prompt": "Le monde",
+     "texte": "Le monde du football est l’auteur de reconnues de l’époque des races pour des rares distributions de l’époque des Gaylors de la ",
+     "octets": 128
+    },
+    {
+     "mots": 26,
+     "mots_valides": 1.0,
+     "distinct_2": 0.92,
+     "repetition": 1,
+     "echo": 0.1111111111111111,
+     "prompt": "La question",
+     "texte": "La question de la loi du , avec les déployés de la commune appelée « aux campagnes de la Seine » de 1947 à 1949. Le déploiement a é",
+     "octets": 128
+    }
+   ]
+  }
+ },
+ "prompts": [
+  "La France est un pays",
+  "Dans les années 1950",
+  "Il était une fois",
+  "Le chat",
+  "La mer",
+  "Les enfants jouent",
+  "Le gouvernement a décidé",
+  "Paris est",
+  "Un homme",
+  "La musique",
+  "Le livre",
+  "La guerre",
+  "L'économie",
+  "Le sport",
+  "La science",
+  "La ville",
+  "Le temps",
+  "La vie",
+  "Le monde",
+  "La question"
+ ]
+}
