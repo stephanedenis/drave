@@ -13,6 +13,7 @@ chaque rapport renvoie à son jour et à `en-cours`.
 
 | jour | index | thèmes |
 |---|---|---|
+| **2026-12-01** | [2026-12-01/README.md](2026-12-01/README.md) | [distribue](2026-12-01/distribue.md) · [mesures](2026-12-01/mesures.md) |
 | **2026-11-30** | [2026-11-30/README.md](2026-11-30/README.md) | [docs](2026-11-30/docs.md) · [memoire](2026-11-30/memoire.md) · [modele](2026-11-30/modele.md) |
 | **2026-11-29** | [2026-11-29/README.md](2026-11-29/README.md) | [usage](2026-11-29/usage.md) |
 | **2026-11-28** | [2026-11-28/README.md](2026-11-28/README.md) | [attention](2026-11-28/attention.md) · [docs](2026-11-28/docs.md) · [memoire](2026-11-28/memoire.md) · [mesures](2026-11-28/mesures.md) · [modele](2026-11-28/modele.md) · [moteur](2026-11-28/moteur.md) · [portes](2026-11-28/portes.md) |
@@ -180,7 +181,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `7263ca42` | Tu travailles dans le dépôt | 2026-11-05 14:22 | 0.7 h | 1 | 58 | 1 | 0 | [rapport](sessions/7263ca42-cd56-4c36-a6dd-8ff2d1024a43/rapport.md) |
 | `74947af5` | Tu es un DÉVELOPPEUR qui | 2026-11-25 22:36 | 0.1 h | 1 | 42 | 0 | 0 | [rapport](sessions/74947af5-ce2e-400f-9db0-8f14e210946f/rapport.md) |
 | `7557cea8` | — | 2026-10-28 15:21 | 0.0 h | 0 | 0 | 0 | 0 | [rapport](sessions/7557cea8-bca5-4702-811a-5c2374adebbb/rapport.md) |
-| `757b47b5` | Session bloquée plusieurs heures | 2026-11-26 17:08 | 17.1 h | 4 | 251 | 5 | 7 | [rapport](sessions/757b47b5-f578-4090-a0a9-84794bf7e342/rapport.md) |
+| `757b47b5` | Session bloquée plusieurs heures | 2026-11-26 17:08 | 115.1 h | 5 | 255 | 5 | 7 | [rapport](sessions/757b47b5-f578-4090-a0a9-84794bf7e342/rapport.md) |
 | `7635f5f5` | Tu travailles dans /home/stephane/Data13 | 2026-11-06 21:13 | 1.7 h | 1 | 159 | 2 | 0 | [rapport](sessions/7635f5f5-11b8-4d10-bea5-50a90e536e31/rapport.md) |
 | `77d26bc7` | Tu travailles dans /home/stephane/Data13 | 2026-11-07 00:49 | 1.4 h | 1 | 94 | 6 | 0 | [rapport](sessions/77d26bc7-1657-4c96-83c9-bba7c25dd828/rapport.md) |
 | `7a63b441` | Dépôt /home/stephane/GitHub/Qtrinet, s | 2026-10-27 12:03 | 0.6 h | 1 | 81 | 3 | 0 | [rapport](sessions/7a63b441-9131-42c8-9f21-da97ea1dbaaa/rapport.md) |
@@ -196,7 +197,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `850eebf1` | Tu travailles dans le dépôt | 2026-10-08 09:18 | 0.1 h | 1 | 60 | 0 | 0 | [rapport](sessions/850eebf1-88b1-443e-b75e-6f89890b35ec/rapport.md) |
 | `8549abcb` | Tu travailles dans le dépôt | 2026-10-02 15:03 | 0.1 h | 1 | 28 | 0 | 0 | [rapport](sessions/8549abcb-5d9a-4594-915b-5628c80a2a08/rapport.md) |
 | `861d98b1` | Tu travailles dans le dépôt | 2026-10-19 14:15 | 0.3 h | 1 | 102 | 1 | 0 | [rapport](sessions/861d98b1-8179-4589-b485-f1a87704cab1/rapport.md) |
-| `868aa6c8` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 80.2 h | 650 | 1341 | 45 | 108 | [rapport](sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) |
+| `868aa6c8` | Comparaison Drave natif et Panini-nipada | 2026-11-27 08:10 | 100.3 h | 651 | 1402 | 45 | 113 | [rapport](sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md) |
 | `8734fc13` | Tu es un relecteur ADVERSARIAL | 2026-10-02 18:10 | 0.2 h | 1 | 108 | 0 | 0 | [rapport](sessions/8734fc13-aeb8-4cdf-b005-c182f77be0dc/rapport.md) |
 | `8a0aa6e5` | Tu es un relecteur adverse. | 2026-10-01 11:15 | 0.2 h | 1 | 66 | 0 | 0 | [rapport](sessions/8a0aa6e5-1a5e-450f-a6ea-070eed249d63/rapport.md) |
 | `8b315bb2` | Tu es relecteur ADVERSE. Tu | 2026-10-02 09:51 | 0.1 h | 1 | 30 | 0 | 0 | [rapport](sessions/8b315bb2-abba-4033-b3d4-177d04b4f194/rapport.md) |

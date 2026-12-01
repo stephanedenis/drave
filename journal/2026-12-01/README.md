@@ -42,4 +42,19 @@ propre. Limites : 8 textes, l'anglais seulement (le décomposeur est anglais), u
 [Fiche N6.7](../../reports/rapport-pont-dhatu-v14.md) ·
 [OCR pool](../../reports/pont-dhatu-v14-ocr-pool.json).
 
+
+**Phase D — le retrieval par titre.** Le RAG butait sur le retrieval (70 % @3). En retirant les
+**mots de la question** du BM25 (+10) puis en ajoutant le **titre** (IDF des jetons du chemin,
++26) et en **fusionnant** les deux (RRF), le bon document est dans le top 3 **100 %** des 50
+questions et la réponse est juste **86 %** (contre 60 % avec le BM25 seul) ; `chat_local
+--bibliotheque` utilise la fusion par défaut (testé : Du Sautoy, Russ Miles, Métivier).
+[Fiche RAG](../../reports/rapport-banc-rag.md) · [fusion](../../reports/banc-rag-fusion.json).
+
+**La relève et la clôture.** La session précédente est **clôturée** : ses archives (4 sessions),
+le journal du 28/11 régénéré, ses correctifs (`deepseek-flash`, or_roles, tests) et les **32 JSON**
+de son banc de nuit sont committés (`485853b8c`). L'état et la roadmap sont remis à jour (N6.3a/b
+**faits**, la suite : **palier 1**, **porte propre**, N6.6f). **Quatre sous-agents** travaillent en
+parallèle (banc du palier 1, porte propre de N2, A6.2 le flux, livres parallèles Gutenberg) sous la
+supervision de l'agent principal — leurs preuves seront relues et intégrées avant 17 h.
+
 <!-- /notes -->
