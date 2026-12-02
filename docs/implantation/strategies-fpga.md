@@ -1,6 +1,6 @@
 # FPGA et architecture native — six stratégies, leurs coûts, leurs portes
 
-> **Document daté — dernière vérification : 2026-11-24.** Note de conception, pas une fiche de
+> **Document daté — dernière vérification : 2026-12-01** (voir § 11). Note de conception, pas une fiche de
 > résultat : elle **calcule** à partir des mesures existantes et **projette** explicitement. La
 > feuille de route courante est [`roadmap.md`](../pilotage/roadmap.md) ; l'état est
 > [`en-cours.md`](../pilotage/en-cours.md).
@@ -633,3 +633,55 @@ depuis les dimensions et le support mesuré (0,900174). Le point **3,61 Mo** est
 `reports/listes-natif-12m.json` (`pareto_6000.hubs_10_liste`) ; le point **11,65 Mo** est le
 DRVM 11,8 M à fenêtre 512, non quantifié. **Le point 11,8 M quantifié n'existe pas encore :
 c'est M1.**
+
+## 11. Mise à jour du 2026-12-01 — les cartes deviennent programmables, le 40G arrive sur Hauru
+
+**Les faits nouveaux.** Les 4 cartes Storey Peak du *mining rig* (`GW-B856D`) passent de
+« montées » à **programmables sous peu** : Quartus Prime Standard **21.1** est installé (la seule
+édition qui compile Stratix V), le JTAG passe par le FT232H (`tools/jtag_*.sh`), le bitstream
+`safe_idle` évite le blocage du POST, et les noyaux **K1** (distance L2 V14, 14 DSP, 2 cycles) et
+**K2** (Bellman-Ford §334) sont en RTL avec leurs testbenches. Le **seul blocage** est la
+**licence Quartus** (fichier `.dat` lié au NIC). Le rig lui-même est une carte B85 de minage :
+Celeron G1840 (2 cœurs), **8 Go DDR3 single-channel**, **aucun disque**, 1 GbE, 3 ports PEG ×16
+Gen3 + 5 slots PCH ×1 Gen2 — le **plan de contrôle**, pas un hôte de calcul. Une carte **40GbE**
+va être ajoutée à Hauru (le T7910) pour relier la machine à la chaîne : le Slot2_CPU2 (×16, node
+NUMA 1) est libre si les 4 cartes restent au rig ; le Slot3 est ×4 Gen2 (2 Go/s, **sous** le 40G).
+
+**Où ça sert, dans l'ordre de valeur pour Drave.**
+
+1. **Le bus d'événements matériel — la piste nouvelle.** Les 4 cartes comme **nœuds du bus**, le
+   ring QSFP+ (4,8 Go/s par lien) et le 40G vers Hauru : les **listes valuées** (le format RSN)
+   sont **validées à la ligne** — le codec **`liste-h`** (×2,10 et −38 % en logiciel), les
+   **identités RSN** (SHA-256 + produit de premiers, le 42/42 du bloc preuve) en matériel, la
+   **trace** (le flux A6.2 : **16,6 Mo par passe de 128 jetons**, soit 130 Ko/token) et le
+   **rejeu déterministe**. Débit : 10–40 k tok/s × 130 Ko = **1,3–5,2 Go/s** ; le ring à 4,8 Go/s
+   est **à la limite** au haut de la plage — la note « quasi jamais le goulot » vaut pour quelques
+   centaines de Ko par itération, pas pour le flux A6.2.
+2. **Le natif 11 M en S3, puis le 34 M/73 M en S4.** **M1** (le fit ≤ 3,7 Mo) reste la première
+   mesure ; les 4 cartes rendent le **S4** (pipeline 4 étages) et le **S5** (répliques)
+   exécutables. Le 73 M (293 Mo de DRVM, ~18 Mo à 2 bits) ne tient **pas** en M20K → DDR3 et S4.
+3. **Les noyaux V14 (K1/K2) à l'ingestion.** La distance L2 aux 14 atomes (la projection V14 de
+   Panini, le `signer_en`) et le graphe §334 (N6.7) ; les 4 cartes en **data-parallel** (aucun
+   ring nécessaire) pour signer les **16 300 documents**, l'OCR, les **13 paires** de livres.
+4. **Le bord / le quotidien.** Le natif 11 M (3,61 Mo) résident : latence **déterministe**,
+   énergie ; le 3B Q4 (2,1 Go) tient en DDR3 mais à **~4,6 tok/s** (9,7 Go/s) — le GPU garde la
+   vitesse.
+5. **Le 40G sur Hauru.** Le lien **hôte ↔ ring** ; **pas** un chemin local plus rapide que le
+   PCIe ×8 (6,5 Go/s) : son rôle est le **ring externe** (les cartes déportées), le **banc
+   d'essai** du ring avant de sortir les cartes, et le lien Hauru ↔ rig.
+
+**Ce que les 4 cartes ne changent pas.** Le GPU garde le **débit dense** (29,37 G év/s contre
+19,3 projetés ; 30–100 k tok/s contre 10–40 k), les **30B experts** (210 Go/passe ; la DDR3
+9,7 Go/s contre la HBM), l'entraînement, et la capacité au-delà de la DDR3. Le FPGA reste un
+**complément** : résidence, énergie, déterminisme, distribution, **bus**.
+
+**L'ordre des mesures** (le § 8, mis à jour) : **la licence Quartus d'abord** ; **M1** (le fit du
+conteneur 11 M) ; **M4** (le ring : 2 cartes, le lien QSFP+ en PRBS — **aucun exemple public** sur
+cette carte, c'est le risque n° 1 —, les 4 cartes visibles, le PCIe) ; **M0** (les événements par
+token) ; **la spécification du bus** (le format des listes sur le fil, le codec) ; **les noyaux
+K1/K2 sur le corpus** ; puis M2/M3/M5/M6.
+
+**Les décisions à prendre.** (a) la **licence** Quartus ; (b) le budget du **bringup du ring**
+(le risque QSFP+) ; (c) la **place du 40G** sur Hauru (Slot2_CPU2 ×16 vs Slot3 ×4 Gen2 ; NUMA :
+la NIC sur le node 1, les GPU sur le node 0 → le QPI) ; (d) la **nouvelle ligne « bus matériel »**
+(sous-item A5.4 ou A9) ; (e) le pilote 40G (DPDK / AF_XDP) et le switch.
