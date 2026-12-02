@@ -49,7 +49,8 @@ ATOMES = [("∃", 2), ("∆", 3), ("∼", 5), ("↗", 7), ("⊙", 11), ("⧖", 1
 PREMIER = dict(ATOMES)
 SYMBOLE = {p: s for s, p in ATOMES}
 GLU = "·"          # la marque d'un mot fonction : il porte l'ordre, pas le sens
-TAU_VRAI = 0.05    # seuil Ł3 : au-dessus, l'atome est « vrai »
+TAU_VRAI = 0.01    # seuil Ł3 **mesuré** (flou-calibration, N6.2c) : 0/2 922 basculements au-dessus de 0,02 ;
+                   # l'ancien 0,05 était une valeur d'avant la calibration
 
 
 def canonique(objet) -> str:
