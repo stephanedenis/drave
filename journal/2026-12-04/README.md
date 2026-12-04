@@ -5,14 +5,14 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**7 commits** · **2 session(s)** · **4 thème(s)**
+**8 commits** · **2 session(s)** · **4 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | memoire | 3 | [memoire.md](memoire.md) |
-| mesures | 1 | [mesures.md](mesures.md) |
+| mesures | 2 | [mesures.md](mesures.md) |
 | modele | 2 | [modele.md](modele.md) |
 | portes | 1 | [portes.md](portes.md) |
 
@@ -20,7 +20,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `633dfc38-d48d-4cdb-8719-4d05b1441f30` | Chantier préféré en recherche fondamentale | 2026-12-03 22:25 | 3.8 h | [rapport](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/rapport.md) · [digest](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/digest.md) |
+| `633dfc38-d48d-4cdb-8719-4d05b1441f30` | Chantier préféré en recherche fondamentale | 2026-12-03 22:25 | 3.9 h | [rapport](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/rapport.md) · [digest](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/digest.md) |
 | `96ee5b99-240c-4029-b384-2af3e23e55f6` | Chantier préféré en recherche fondamentale | 2026-12-04 00:07 | 0.2 h | [rapport](../sessions/96ee5b99-240c-4029-b384-2af3e23e55f6/rapport.md) · [digest](../sessions/96ee5b99-240c-4029-b384-2af3e23e55f6/digest.md) |
 
 ## Tous les commits (heure réelle)
@@ -34,6 +34,7 @@
 | 00:32 | `cba896eb2` | Revue adverse (suite) — la scala porte les deux échelles de gain dans son § 4 (1,6 → 0,595 ; 2,4 → 0,663) et non le seul point 2,4 |
 | 00:46 | `b3f8c5a19` | N5-k-scala (suite) — le verdict et le § 4 portent les deux gains calibrés (1,6 → 0,595 ; 2,4 → 0,663) ; la roadmap passe à 400 regroupements (p 0,0025–0,055) |
 | 02:07 | `73035ef9f` | Portes — la passe complète du 04/12 (2 h 07) : 95 vertes, 2 rouges tolérées (indice 850 s, melange 107 s) ; tableaux, document, vision, sessions et bloc-tableaux vertes |
+| 02:11 | `c4fb450fa` | R2.1 — le gist gagne en retirant les entités concurrentes : fait proche sans distracteurs 96,7 %, avec deux quasi-appariements 10,0 %, loin sans 86,7 % — la distance coûte 10 points, les distracteurs 87 |
 
 ## Le récit de la journée (écrit à la main)
 

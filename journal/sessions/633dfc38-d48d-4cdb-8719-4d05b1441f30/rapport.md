@@ -7,14 +7,14 @@
 | Identifiant | `633dfc38-d48d-4cdb-8719-4d05b1441f30` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-03 22:25 |
-| Durée | 3.8 h |
+| Durée | 3.9 h |
 | Tours | 2 |
-| Messages | 533 |
-| Appels d'outils | 529 |
+| Messages | 552 |
+| Appels d'outils | 546 |
 | Fichiers touchés | 13 |
-| Commandes | 417 |
+| Commandes | 433 |
 | Sous-agents | 3 |
-| Commits | 16 |
+| Commits | 17 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -67,7 +67,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 
 ### Tour 2 — vas-y librement jusqu'à demain 8h00. Tu as un budget boosté, donc ne tient pas compte des limitations de tarif, même si  … [141 caractères tronqués]
 
-*518 appels d'outils.* Actions notables :
+*535 appels d'outils.* Actions notables :
 
 - bash — Check time, git status and last commits
 - bash — Check session status and GPU availability
@@ -83,11 +83,11 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - job_output
 - bash — Find virtualenv with torch
 - bash — Probe python interpreters for torch
-- … et 428 autres
+- … et 440 autres
 
 **Synthèse produite :**
 
-⏵ Replicating the isolation and headline arms on a second document seed
+⏵ Adding the 0.5B size inversion to the R2.1 fiche
 
 ## 3. Travail accompli
 
@@ -157,7 +157,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - **T2** Aggregate memory results with graceful keys
 - **T2** Check subagent output files
 - **T2** Peek at 3B probe results
-- … et 377 autres
+- … et 393 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -319,4 +319,5 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - N5-k-scala (suite) — le verdict et le § 4 portent les deux gains calibrés (1,6 → 0,595 ; 2,4 → 0,663) ; la roadmap passe à 400 regroupements (p 0,0025–0,055)" -
 - Portes — la passe complète du 04/12 (2 h 07) : 95 vertes, 2 rouges tolérées (indice 850 s, melange 107 s) ; tableaux, document, vision, sessions et bloc-tableau
 - R2.1 — le gist gagne en retirant les entités concurrentes : fait proche sans distracteurs 96,7 %, avec deux quasi-appariements 10,0 %, loin sans 86,7 % — la dis
+- R2.1 (réplication) — deux graines, 60 documents : proche sans distracteurs 95,0 %, avec deux quasi-appariements 6,7 %, loin sans 86,7 % ; la distance coûte 8 po
 

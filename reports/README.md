@@ -19,7 +19,7 @@
 | [`rapport-memoire-scala.md`](rapport-memoire-scala.md) | **N5-k-scala** — la taille n'achète pas la mémoire : à gain 1,0 le 3B lit k=2 à 0,317 contre 0,618 pour le 0,5B, mais à gain calibré (2,4) il lit 0,663 — l'écart était l'échelle ; l'horizon appris ne tranche pas |
 | [`rapport-sonde-atomes-3b.md`](rapport-sonde-atomes-3b.md) | **N6.2 (3B)** — les **7 dhātu** dans `z` (R² **+0,239**, p 0,001, L30, FR→EN) ; la table **14 → 7** bat 500 regroupements au hasard dès L12 ; les 14 atomes restent partiels (+0,110) |
 | [`rapport-pont-dhatu-v14-fr.md`](rapport-pont-dhatu-v14-fr.md) | **N6.7 (FR)** — le pont tient **sans décomposeur anglais** : **0,4671** contre 0,1557 (p 0,0012) ; clés réparées **0,3539** |
-| [`rapport-r21-gist.md`](rapport-r21-gist.md) | **R2.1** — le gist gagne en **retirant les entités concurrentes** : proche sans distracteurs **96,7 %**, avec deux quasi-appariements **10,0 %**, loin sans **86,7 %** ; le gist **93,3 %** (citation 90,0 %) à 587 jetons contre **13,3 %** à 4 823 |
+| [`rapport-r21-gist.md`](rapport-r21-gist.md) | **R2.1** — le gist gagne en **retirant les entités concurrentes** (deux graines) : proche sans distracteurs **95,0 %**, avec deux quasi-appariements **6,7 %**, loin sans **86,7 %** ; le gist **93,3 %** (citation 90,0 %) à 587 jetons contre **10,0 %** à 4 823 |
 | [`rapport-gpu-tandem.md`](rapport-gpu-tandem.md) | **N** — les 2 GPU vs CPU |
 | [`rapport-native-reproductibilite.md`](rapport-native-reproductibilite.md) | **N4** — le 2,40 invérifiable |
 | [`rapport-natif-numpy.md`](rapport-natif-numpy.md) | **N4** — l'inférence numpy |

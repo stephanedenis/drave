@@ -7002,3 +7002,152 @@ started background job bash-571
 started background job bash-572
   ```
 
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 50; git log --oneline -1; date +%H:%M; tail -2 work/memoire/r21-seed2.log", "description": "Check isolation commit and replication"}`
+
+  ```
+73035ef9f Portes — la passe complète du 04/12 (2 h 07) : 95 vertes, 2 rouges tolérées (indice 850 s, melange 107 s) ; tableaux, document, vision, sessions et bloc-tableaux vertes
+02:12
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:   7%|▋         | 29/434 [00:00<00:01, 276.01it/s]Loading weights:  15%|█▍        | 64/434 [00:00<00:01, 306.41it/s]Loading weights:  23%|██▎       | 99/434 [00:00<00:01, 306.84it/s]Loading weights:  31%|███       | 134/434 [00:00<00:00, 320.29it/s]Loading weights:  38%|███▊      | 167/434 [00:00<00:00, 317.19it/s]Loading weights:  46%|████▌     | 199/434 [00:00<00:00, 295.26it/s]Loading weights:  53%|█████▎    | 231/434 [00:00<00:00, 295.40it/s]Loading weights:  62%|██████▏   | 268/434 [00:00<00:00, 312.45it/s]Loading weights:  70%|██████▉   | 303/434 [00:00<00:00, 316.59it/s]Loading weights:  77%|███████▋  | 335/434 [00:01<00:00, 311.45it/s]Loading weights:  85%|████████▍ | 367/434 [00:01<00:00, 298.41it/s]Loading weights:  92%|█████████▏| 400/434 [00:01<00:00, 297.96it/s]Loading weights: 100%|██████████| 434/434 [00:01<00:00, 306.91it/s]
+modèle chargé · 30 documents · 12 sections · bras ['full2', 'gist', 'court',
+… [31 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-572 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && CUDA_VISIBLE_DEVICES=1 nohup /home/stephane/Data13TB/stephane/gpu-env/bin/python tools/r21_gist.py --documents 30 --sections 12 --graine 20261204 --conditions full2,gist,court,court_distract,loin_sans --json reports/r21-gist-seed2.json > work/memoire/r21-seed2.log 2>&1 &
+echo lancé; sleep 40; tail -2 work/memoire/r21-seed2.log) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; tail -1 work/memoire/r21-seed2.log; git log --oneline -1", "description": "Check replication and commit"}`
+
+  ```
+02:13
+  5/30 documents
+73035ef9f Portes — la passe complète du 04/12 (2 h 07) : 95 vertes, 2 rouges tolérées (indice 850 s, melange 107 s) ; tableaux, document, vision, sessions et bloc-tableaux vertes
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; tail -1 work/memoire/r21-seed2.log; git log --oneline -1", "description": "Check replication and commit"}`
+
+  ```
+02:14
+  10/30 documents
+c4fb450fa R2.1 — le gist gagne en retirant les entités concurrentes : fait proche sans distracteurs 96,7 %, avec deux quasi-appariements 10,0 %, loin sans 86,7 % — la distance coûte 10 points, les distracteurs 87
+  ```
+
+### 👤 Utilisateur
+
+background job bash-571 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/r21_gist.py reports/rapport-r21-gist.md reports/r21-gist-isolement.json reports/README.md reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md && git commit -q -m "R2.1 — le gist gagne en retirant les entités concurrentes : fait proche sans distracteurs 96,7 %, avec deux quasi-appariements 10,0 %, loin sans 86,7 % — la distance coûte 10 points, les distracteurs 87" -m "Isolation sur les mêmes 30 documents (bras court, court_distract, loin_sans), Qwen2.5-3B greedy, 90 générations. Le gist (93,3 %, citation 90,0 %, 587 jetons) filtre les entités ; il ne rapproche pas le fait (loin_sans à 86,7 %)." 2>&1 | tail -2; echo "EXIT $?") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short | head -3; python3 tools/revue_documentation.py 2>&1 | tail -2; date +%H:%M", "description": "Verify state after isolation commit"}`
+
+  ```
+m tools/structures
+  revue de documentation · 904 fiche(s) · 1379 JSON · 136 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+02:14
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; tail -1 work/memoire/r21-seed2.log", "description": "Check replication progress"}`
+
+  ```
+02:15
+  15/30 documents
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; tail -1 work/memoire/r21-seed2.log", "description": "Check replication progress"}`
+
+  ```
+02:16
+  15/30 documents
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '/## 4. Lecture/,/## 5/p' reports/rapport-r21-gist.md | head -40", "description": "Review the rewritten R2.1 reading"}`
+
+  ```
+## 4. Lecture
+
+**Le contexte long n'est pas lu, il est traversé.** Le 3B ne retrouve le code que dans **4 cas sur
+30** quand il est au milieu du document, et il rend un **code faux** dans les 26 autres — **jamais un
+refus**. La répartition dit comment il se trompe : **7 fois** le code du voisin, **6 fois** celui de
+l'ancien (les quasi-appariements), **13 fois** un code lointain d'une autre section. Il ne « perd » pas
+le fait : il attrape **un** code, pas celui de l'entité demandée.
+
+| bras | justes | voisin | ancien | lointain | autre | aucun | échecs sur quasi-appariement |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `full2` | 4 | 7 | 6 | 13 | 0 | 0 | 50,0 % |
+| `full6` | 3 | 8 | **17** | 2 | 0 | 0 | **92,6 %** |
+| `full_last` | 23 | 4 | 2 | 1 | 0 | 0 | 85,7 % |
+| `gist` | 28 | 0 | 0 | 0 | 0 | 2 | — |
+| `closed_book` | 0 | 0 | 0 | 0 | 0 | 30 | — |
+| `wrong_gist` | 0 | 0 | 0 | 0 | 29 | 1 | — |
+
+**À § 6, c'est la récence qui décide.** Le fait déplacé en section 6 : **17 échecs sur 27** prennent le
+code de « l'ancien sceau » (section 7), le quasi-appariement **le plus proche de la question** —
+92,6 % des échecs tombent sur un quasi-appariement, contre 50,0 % quand le fait est en § 2. 
+… [1415 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; tail -2 work/memoire/r21-seed2.log", "description": "Check replication progress"}`
+
+  ```
+02:17
+  15/30 documents
+  20/30 documents
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; tail -2 work/memoire/r21-seed2.log", "description": "Check replication progress"}`
+
+  ```
+02:18
+  20/30 documents
+  25/30 documents
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; tail -10 work/memoire/r21-seed2.log", "description": "Read replication results"}`
+
+  ```
+02:19
+
+| bras | correct | citation juste | code inventé | refus | jetons d'entrée |
+|---|---:|---:|---:|---:|---:|
+| full2 | 0.067 | 0.067 | 0.933 | 0.000 | 4824 |
+| gist | 0.933 | 0.867 | 0.000 | 0.033 | 587 |
+| court | 0.933 | 0.700 | 0.000 | 0.000 | 486 |
+| court_distract | 0.033 | 0.133 | 0.567 | 0.033 | 544 |
+| loin_sans | 0.867 | 0.700 | 0.000 | 0.033 | 860 |
+
+JSON : reports/r21-gist-seed2.json
+  ```
+
+### 🤖 Assistant
+
+⏵ The replication confirms — integrating the two-seed result
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-r21-gist.md')\ns = p.read_text()\n\nold_verdict = \"\"\"> **Verdict** : ✅ **le gist gagne, mais pas pour la raison qu'on croyait : ce sont les\n> distracteurs, pa … [3452 caractères tronqués]`
+
+  ```
+ok
+5:> distracteurs, pas la distance.** Isolé sur les mêmes documents, **deux graines (60 documents)** :
+112:**Réplication (graine 20261204, 30 nouveaux documents).** Le même ordre, avec les mêmes bras :
+  ✅ 5781 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 51 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-04)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text()\nold = \"**R2.1 — le gist gagne en retirant les entités concurrentes (04/12).** Fait proche sans distracteurs : **96,7 %** ; proche … [2319 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 904 fiche(s) · 1380 JSON · 136 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 🤖 Assistant
+
+⏵ Committing the two-seed replication
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-r21-gist.md reports/r21-gist-seed2.json reports/README.md reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md && git commit -q -m \"R2.1 (réplication) — deux graines, 60 documents : proche sans … [385 caractères tronqués]`
+
+  ```
+started background job bash-585
+  ```
+

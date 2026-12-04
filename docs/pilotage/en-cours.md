@@ -52,7 +52,7 @@
 
 **N5-k — l'écho de la mémoire (04/12).** Signal lisible à **r 0,891** (k=1), **0,593** (k=2), **0,125** (k=4), **0,084** (k=8) ; le LoRA rachète k=2 (**0,791**) ; le tampon lit k=8 à **0,945** ; le R² publié (−2,77) était l'**échelle**, pas le signal. **La taille n'achète pas la mémoire** : à gain calibré, le 3B lit k=2 à **0,663** comme le 0,5B (0,618) ([fiche](../../reports/rapport-memoire-horizon.md) · [scala](../../reports/rapport-memoire-scala.md)).
 
-**R2.1 — le gist gagne en retirant les entités concurrentes (04/12).** Fait proche sans distracteurs : **96,7 %** ; proche avec deux quasi-appariements : **10,0 %** ; loin sans : **86,7 %** — la **distance** coûte 10 points, les **distracteurs** 87 ; le gist fait **93,3 %** (citation 90,0 %) à 587 jetons contre 13,3 % à 4 823 ([fiche](../../reports/rapport-r21-gist.md)).
+**R2.1 — le gist gagne en retirant les entités concurrentes (04/12).** Deux graines (60 documents) : proche sans distracteurs **95,0 %**, proche avec deux quasi-appariements **6,7 %**, loin sans **86,7 %** — la **distance** coûte 8 points, les **distracteurs** 88 ; le gist fait **93,3 %** (citation 90,0 %) à 587 jetons contre 10,0 % à 4 823 ([fiche](../../reports/rapport-r21-gist.md)).
 
 **N6.7 — le pont tient en français (03/12).** 319 observables, **0,4671** contre une table permutée de **0,1557** (**p 0,0012**), sans décomposeur anglais : l'artefact de lexique (22 999 mots) sert d'atomes ; réserve : les clés sales ramènent à **0,3539** (p 0,0175), couverture 3,9 % ([fiche](../../reports/rapport-pont-dhatu-v14-fr.md)).
 
@@ -85,7 +85,7 @@
 |---|---|---|
 | portes | **97** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **904** / **1379** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **904** / **1380** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **136** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
