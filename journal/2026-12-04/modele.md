@@ -4,21 +4,22 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (1)
+## Commits du jour (2)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 00:29 | `043c4f4d5` | Revue adverse — les cinq fiches corrigées : scala (deux échelles de gain, point 1,6 à 0,595), sonde (400 tirages, p 0,0025–0,055), r21 (~4 800 jetons, 8×, codes nus), horizon (−0,26/+0,59, z_r 1,9), pont (fréquences non sauvées) | `en-cours.md`, `README.md`, `memoire.md` (+46) |
+| 00:32 | `cba896eb2` | Revue adverse (suite) — la scala porte les deux échelles de gain dans son § 4 (1,6 → 0,595 ; 2,4 → 0,663) et non le seul point 2,4 | `en-cours.md`, `README.md`, `modele.md` (+6) |
 
 ## Chiffres du jour
 
-`4800 jetons` · `0,595` · `0,0025` · `0,055`
+`0,595` · `0,663` · `4800 jetons` · `0,0025` · `0,055`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
 ## Sessions actives ce jour
 
-- `633dfc38-d48d-4cdb-8719-4d05b1441f30` — Chantier préféré en recherche fondamentale (début 2026-12-03 22:25, 2.1 h) → [rapport](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/rapport.md) · [digest](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/digest.md)
+- `633dfc38-d48d-4cdb-8719-4d05b1441f30` — Chantier préféré en recherche fondamentale (début 2026-12-03 22:25, 2.4 h) → [rapport](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/rapport.md) · [digest](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/digest.md)
 - `96ee5b99-240c-4029-b384-2af3e23e55f6` — Chantier préféré en recherche fondamentale (début 2026-12-04 00:07, 0.2 h) → [rapport](../sessions/96ee5b99-240c-4029-b384-2af3e23e55f6/rapport.md) · [digest](../sessions/96ee5b99-240c-4029-b384-2af3e23e55f6/digest.md)
 
 ## Mesures et rapports touchés

@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-04, 01 h 05 HNE (nuit : **N5-k** r 0,89 → 0,08, tampon 0,95 ; **N6.2** 3B +0,239 ; **N6.7** 0,4671 ; **R2.1** 93,3 % contre 13,3 % ; 904 f. / 1 377 JSON)**
+**Mis à jour : 2026-12-04, 01 h 15 HNE (nuit : **N5-k** r 0,89 → 0,08, tampon 0,95 ; **N6.2** 3B +0,239 ; **N6.7** 0,4671 ; **R2.1** 93,3 % contre 13,3 % ; 904 f. / 1 377 JSON)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >

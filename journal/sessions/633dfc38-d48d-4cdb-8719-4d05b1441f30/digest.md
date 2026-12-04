@@ -6194,3 +6194,290 @@ started background job bash-507
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 45; git log --oneline -1; date +%H:%M; wc -l < work/portes/nuit-full/registre.txt; awk '$2 != 0' work/portes/nuit-full/registre.txt", "description": "Check commit and gates"}`
+
+  ```
+043c4f4d5 Revue adverse — les cinq fiches corrigées : scala (deux échelles de gain, point 1,6 à 0,595), sonde (400 tirages, p 0,0025–0,055), r21 (~4 800 jetons, 8×, codes nus), horizon (−0,26/+0,59, z_r 1,9), pont (fréquences non sauvées)
+00:33
+31
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ps aux | grep -E \"porte-\" | grep -v grep | awk '{print $12, $13}' | head -3; tail -2 work/portes-nuit-full.log", "description": "Check current gate"}`
+
+  ```
+1800 bash
+tools/porte-gain.sh 
+tools/porte-gain.sh 
+  porte-flux             ✅                          26 s    mode 4 — lot en listes           4.45e-3  ✅  (réf 60.8135 / deux nœuds 60.5427)
+  porte-fusion           ✅                           8 s    ✅ v1 refusée (code 2), trace seule refusée (code 2)
+  ```
+
+- **job_output** `{"job_id": "bash-507", "timeout_ms": 240000, "wait": true}`
+
+  ```
+ok
+  ✅ index : aucun fait stagé sans état
+EXIT 0
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -3; git status --short | head -4; date +%H:%M; wc -l < work/portes/nuit-full/registre.txt", "description": "Verify final commits and working tree"}`
+
+  ```
+cba896eb2 Revue adverse (suite) — la scala porte les deux échelles de gain dans son § 4 (1,6 → 0,595 ; 2,4 → 0,663) et non le seul point 2,4
+043c4f4d5 Revue adverse — les cinq fiches corrigées : scala (deux échelles de gain, point 1,6 à 0,595), sonde (400 tirages, p 0,0025–0,055), r21 (~4 800 jetons, 8×, codes nus), horizon (−0,26/+0,59, z_r 1,9), pont (fréquences non sauvées)
+b8535af06 R2.1 — où le lecteur se trompe : les échecs de full2 sont 7 voisins, 6 anciens et 13 lointains ; à §6, 92,6 % prennent le quasi-appariement le plus proche — c'est la récence, pas la mémoire
+ m tools/structures
+00:35
+32
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; wc -l < work/portes/nuit-full/registre.txt; awk '$2 != 0' work/portes/nuit-full/registre.txt; tail -1 work/portes/nuit-full/registre.txt", "description": "Check gate pass progress"}`
+
+  ```
+00:36
+32
+porte-gain 0 222
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls journal/2026-12-04/ 2>/dev/null; head -20 journal/2026-12-04/*.md 2>/dev/null | head -25", "description": "Check the new journal day"}`
+
+  ```
+memoire.md
+mesures.md
+modele.md
+README.md
+==> journal/2026-12-04/memoire.md <==
+# 2026-12-04 — Mémoire épisodique, consolidation, greffe
+
+> **Généré** par `tools/journal_auto.py` (sources : git + `journal/sessions/`).
+> Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
+> Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
+
+## Commits du jour (2)
+
+| heure | commit | fait | fichiers |
+|---|---|---|---|
+| 00:01 | `c3e57dbb6` | N5-k-scala — la taille n'achète pas la mémoire : à gain 1,0 le 3B lit k=2 à 0,317 contre 0,618 pour le 0,5B, mais à gain calibré (2,4) il lit 0,663 ; l'écart était l'échelle d'injection, pas la capacité | `en-cours.md`, `roadmap.md`, `memoire.md` (+30) |
+| 00:13 | `b8535af06` | R2.1 — où le lecteur se trompe : les échecs de full2 sont 7 voisins, 6 anciens et 13 lointains ; à §6, 92,6 % prennent le quasi-appariement le plus proche — c'est la récence, pas la mémoire | `en-cours.md`, `README.md`, `memoire.md` (+13) |
+
+## Chiffres du jour
+
+`92,6 %` · `0,317` · `0,618` · `0,663`
+
+*Extraits des sujets de commit et des étapes — le détail et les conditions so
+… [151 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('journal/2026-12-04/memoire.md')\ns = p.read_text()\nnote = \"\"\"<!-- notes -->\n\n## 04/12 — les corrections de la revue adverse\n\nTrois corrections après la revue adverse des  … [672 caractères tronqués]`
+
+  ```
+ok
+  journal · 65 jour(s) · 290 session(s) · 3536 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+00:36
+32
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; wc -l < work/portes/nuit-full/registre.txt; awk '$2 != 0' work/portes/nuit-full/registre.txt; tail -1 work/portes/nuit-full/registre.txt", "description": "Check gates"}`
+
+  ```
+00:37
+32
+porte-gain 0 222
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ps aux | grep -E \"porte-\" | grep -v grep | awk '{print $12, $13}' | head -2; tail -1 work/portes-nuit-full.log", "description": "Check current gate name"}`
+
+  ```
+1800 bash
+tools/porte-greffe.sh 
+  porte-gain             ✅                         222 s    ✅ drapeau VIVANT mais conditionnel : 0 casse (29.0206 → 1297.5437), 24 améliore (27.4439), san
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -o \"N6.2 (3B, 03/12)[^;]*\" docs/pilotage/roadmap.md | head -1; echo \"---\"; grep -o \"R2.1\\*\\* | \\*\\*mémoire[^|]*\" docs/pilotage/roadmap.md | head -1 | cut -c1-400", "description": "Check roadmap updates"}`
+
+  ```
+N6.2 (3B, 03/12)** : les **7 dhātu** sont décodables dans `z` (R² **+0,239**, p 0,001, couche 30, FR→EN) et la table **14 → 7** bat 500 regroupements au hasard dès la couche 12 (p 0,003–0,02), pas à la couche 0 — la structure est **construite par la profondeur** 
+---
+R2.1** | **mémoire de travail / gist** : état de résumé par section, table d'entités et de faits, tampon en entrée
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/roadmap.md')\ns = p.read_text()\ns = s.replace(\"bat 500 regroupements au hasard dès la couche 12 (p 0,003–0,02), pas à la couche 0\",\n              \"bat 400 regr … [243 caractères tronqués]`
+
+  ```
+ok
+400 regroupements au hasard dès la couche 12 (p 0,0025–0,055), pas à la couche 0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; wc -l < work/portes/nuit-full/registre.txt; awk '$2 != 0' work/portes/nuit-full/registre.txt; tail -1 work/portes/nuit-full/registre.txt", "description": "Check gate progress"}`
+
+  ```
+00:38
+32
+porte-gain 0 222
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/revue_documentation.py 2>&1 | tail -3; python3 tools/verifie_en_cours.py 2>&1 | tail -2", "description": "Run documentation review after roadmap edit"}`
+
+  ```
+revue de documentation · 904 fiche(s) · 1378 JSON · 136 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; wc -l < work/portes/nuit-full/registre.txt; awk '$2 != 0' work/portes/nuit-full/registre.txt; tail -1 work/portes/nuit-full/registre.txt", "description": "Check gate progress"}`
+
+  ```
+00:40
+32
+porte-gain 0 222
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; wc -l < work/portes/nuit-full/registre.txt; tail -1 work/portes/nuit-full/registre.txt; ps aux | grep \"porte-\" | grep -v grep | awk '{print $13}' | head -1", "description": "Check gate and current name"}`
+
+  ```
+00:41
+32
+porte-gain 0 222
+bash
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -2 work/portes-nuit-full.log; ps aux | grep \"tools/porte-\" | grep -v grep | awk '{print $12, $13}' | head -2", "description": "Identify current gate"}`
+
+  ```
+porte-fusion           ✅                           8 s    ✅ v1 refusée (code 2), trace seule refusée (code 2)
+  porte-gain             ✅                         222 s    ✅ drapeau VIVANT mais conditionnel : 0 casse (29.0206 → 1297.5437), 24 améliore (27.4439), san
+1800 bash
+tools/porte-greffe.sh
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"python\\|train\\|epoch\\|pas \" tools/porte-greffe.sh | head -8", "description": "Estimate greffe gate runtime"}`
+
+  ```
+5:# Ce qui n'était pas mesuré est le PASSAGE : si l'on injecte l'état d'un moment vécu
+6:# dans un calcul qui ne l'a pas vécu, l'information portée est-elle encore là ?
+16:# Cette porte concluait « une greffe d'état n'est pas une greffe de contexte », parce que
+27:# invite n'a pas d'effet sur la réponse).
+35:#      positions ⇒ le code n'apparaît PAS. **Une greffe d'état n'est pas une greffe de
+45:# écrit comme tel, pas un réglage à trouver.
+53:# fichier. Un fichier d'entrée de mesure qui n'est pas versionné rend la mesure non
+71:python3 - "$SRC" "$T" <<'PY'
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; wc -l < work/portes/nuit-full/registre.txt; tail -1 work/portes/nuit-full/registre.txt; ps aux | grep \"tools/porte-\" | grep -v grep | awk '{print $13}' | head -1", "description": "Check gate progress"}`
+
+  ```
+00:42
+32
+porte-gain 0 222
+bash
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -3 work/portes/nuit-full/porte-greffe.log 2>/dev/null; ls -la --time-style=+%H:%M work/portes/nuit-full/porte-greffe.log 2>/dev/null", "description": "Check greffe gate log"}`
+
+  ```
+poids 1    : [220, 16, 17, 18, 19, 20, 21, 22]
+  poids 2    : [1863, 48, 41, 43, 198, 16141, 374, 25]
+  poids 4    : [1863, 48, 41, 43, 198, 16141, 374, 25]
+-rw-r--r--. 1 stephane stephane 1000 00:41 work/portes/nuit-full/porte-greffe.log
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; wc -l < work/portes/nuit-full/registre.txt; tail -1 work/portes/nuit-full/registre.txt", "description": "Check gate progress"}`
+
+  ```
+00:43
+32
+porte-gain 0 222
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; wc -l < work/portes/nuit-full/registre.txt; tail -1 work/portes/nuit-full/registre.txt", "description": "Check gate progress"}`
+
+  ```
+00:44
+32
+porte-gain 0 222
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -la --time-style=+%H:%M:%S work/portes/nuit-full/porte-greffe.log; tail -1 work/portes/nuit-full/porte-greffe.log", "description": "Check greffe log activity"}`
+
+  ```
+-rw-r--r--. 1 stephane stephane 1355 00:43:43 work/portes/nuit-full/porte-greffe.log
+=== 5. la greffe porte TOUT le contenu, pas seulement le premier jeton ===
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-memoire-scala.md')\ns = p.read_text()\ns = s.replace(\"\"\"> relativement plus faible. À **gain calibré** (2,4), le 3B lit k=2 à **r 0,663 ± 0,012**, au niveau du … [451 caractères tronqués]`
+
+  ```
+ok
+> **moins** loin que le 0,5B — k=1 r **0,809** contre 0,908, k=2 **0,317** contre 0,618, k=4 **0,040**
+> contre 0,125 — mais la **norme de l'embarquement** du 3B est **2,4×** celle du 0,5B : le signal y est
+> relativement plus faible. À **gain calibré**, le 3B lit k=2 à **r 0,595 ± 0,074** (gain 1,6) et
+> **0,663 ± 0,012** (gain 2,4), au niveau du 0,5B (0,618) : **l'écart gelé était l'échelle, pas la
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; wc -l < work/portes/nuit-full/registre.txt; awk '$2 != 0' work/portes/nuit-full/registre.txt; tail -1 work/portes/nuit-full/registre.txt", "description": "Check gate progress"}`
+
+  ```
+00:45
+33
+porte-greffe 0 643
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 45,80p reports/rapport-memoire-horizon.md", "description": "Review horizon fiche sections 2-3"}`
+
+  ```
+**Le R² de ce protocole n'est pas une mesure de signal.** Un ridge ajusté sur 896 dimensions avec
+~500 points peut **sur-ajuster** : sa prédiction a une échelle et un biais qui ne sont pas ceux de la
+cible, et le R² (qui pénalise l'échelle) devient très négatif même quand la prédiction est **corrélée**
+à la cible. Le contrôle « cibles mélangées » de la fiche N5 (ajuster sur la vraie cible, mesurer sur
+une cible mélangée) donne ≈ −1 **par construction** : il ne donne pas l'échelle du hasard.
+
+Deux corrections :
+
+1. le **nul du banc** : ajuster la sonde sur une cible **mélangée** et la mesurer sur une cible
+   **mélangée** — c'est le R² (et le r) qu'on obtient quand il n'y a **rien** à lire, avec le même
+   sur-ajustement ;
+2. le **r de Pearson**, borné dans [−1, 1], insensible à l'échelle : c'est lui qui dit si le signal
+   est **lu**.
+
+Le k=2 de cette passe le montre en une ligne : **R² −0,26, r +0,59** sur la même prédiction.
+
+## 3. La courbe en k
+
+| k | n | gelé R² | gelé **r** | z_r | entraîné R² | entraîné **r** | z_r | nul (r) |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 5 | +0,666 | **+0,891** | +21,8 | +0,737 | +0,890 | +22,0 | +0,001 ± 0,041 |
+| 2 | 5 | −0,261 | *
+… [1112 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; wc -l < work/portes/nuit-full/registre.txt; awk '$2 != 0' work/portes/nuit-full/registre.txt; tail -1 work/portes/nuit-full/registre.txt", "description": "Check gate progress"}`
+
+  ```
+00:46
+34
+porte-harnais-invariants 0 110
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short | head -8; date +%H:%M", "description": "Check uncommitted changes"}`
+
+  ```
+M docs/pilotage/roadmap.md
+ M journal/2026-12-04/memoire.md
+ M reports/rapport-memoire-scala.md
+ m tools/structures
+00:46
+  ```
+
+### 🤖 Assistant
+
+⏵ Committing the final state corrections
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text().replace(\"01 h 05 HNE\", \"01 h 15 HNE\")\np.write_text(s)\nprint('ok')\nPYEOF\ngit add docs/pilotage/roadmap.md journal/2026-12-04 … [459 caractères tronqués]`
+
+  ```
+started background job bash-534
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; wc -l < work/portes/nuit-full/registre.txt; awk '$2 != 0' work/portes/nuit-full/registre.txt; tail -1 work/portes/nuit-full/registre.txt", "description": "Check gates during final commit"}`

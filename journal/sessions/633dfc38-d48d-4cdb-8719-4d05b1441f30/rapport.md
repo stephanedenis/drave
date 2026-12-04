@@ -7,14 +7,14 @@
 | Identifiant | `633dfc38-d48d-4cdb-8719-4d05b1441f30` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-03 22:25 |
-| Durée | 2.1 h |
+| Durée | 2.4 h |
 | Tours | 2 |
-| Messages | 455 |
-| Appels d'outils | 455 |
+| Messages | 482 |
+| Appels d'outils | 482 |
 | Fichiers touchés | 13 |
-| Commandes | 352 |
+| Commandes | 379 |
 | Sous-agents | 3 |
-| Commits | 13 |
+| Commits | 14 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -67,7 +67,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 
 ### Tour 2 — vas-y librement jusqu'à demain 8h00. Tu as un budget boosté, donc ne tient pas compte des limitations de tarif, même si  … [141 caractères tronqués]
 
-*444 appels d'outils.* Actions notables :
+*471 appels d'outils.* Actions notables :
 
 - bash — Check time, git status and last commits
 - bash — Check session status and GPU availability
@@ -83,11 +83,11 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - job_output
 - bash — Find virtualenv with torch
 - bash — Probe python interpreters for torch
-- … et 378 autres
+- … et 398 autres
 
 **Synthèse produite :**
 
-⏵ Committing the last scala paragraph fix
+⏵ Committing the final state corrections
 
 ## 3. Travail accompli
 
@@ -157,7 +157,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - **T2** Aggregate memory results with graceful keys
 - **T2** Check subagent output files
 - **T2** Peek at 3B probe results
-- … et 312 autres
+- … et 339 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -316,4 +316,5 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - Revue adverse — les cinq fiches corrigées : scala (deux échelles de gain, point 1,6 à 0,595), sonde (400 tirages, p 0,0025–0,055), r21 (~4 800 jetons, 8×, codes
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ps aux | grep -E "session_report|journal_auto|git commit" | grep -v grep | awk '{print $11, $12}'; date +%
 - Revue adverse (suite) — la scala porte les deux échelles de gain dans son § 4 (1,6 → 0,595 ; 2,4 → 0,663) et non le seul point 2,4" 2>&1 | tail -2; echo "EXIT $
+- N5-k-scala (suite) — le verdict et le § 4 portent les deux gains calibrés (1,6 → 0,595 ; 2,4 → 0,663) ; la roadmap passe à 400 regroupements (p 0,0025–0,055)" -
 

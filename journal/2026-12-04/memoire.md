@@ -19,7 +19,7 @@
 
 ## Sessions actives ce jour
 
-- `633dfc38-d48d-4cdb-8719-4d05b1441f30` — Chantier préféré en recherche fondamentale (début 2026-12-03 22:25, 2.1 h) → [rapport](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/rapport.md) · [digest](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/digest.md)
+- `633dfc38-d48d-4cdb-8719-4d05b1441f30` — Chantier préféré en recherche fondamentale (début 2026-12-03 22:25, 2.4 h) → [rapport](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/rapport.md) · [digest](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/digest.md)
 - `96ee5b99-240c-4029-b384-2af3e23e55f6` — Chantier préféré en recherche fondamentale (début 2026-12-04 00:07, 0.2 h) → [rapport](../sessions/96ee5b99-240c-4029-b384-2af3e23e55f6/rapport.md) · [digest](../sessions/96ee5b99-240c-4029-b384-2af3e23e55f6/digest.md)
 
 ## Mesures et rapports touchés
@@ -31,5 +31,11 @@
 - [reports/rapport-r21-gist.md](../../reports/rapport-r21-gist.md)
 
 <!-- notes -->
+## 04/12 — les corrections de la revue adverse
 
+Trois corrections après la revue adverse des cinq fiches : la **scala** porte les deux échelles de
+gain (1,6 → 0,595 ; 2,4 → 0,663 : la parité avec le 0,5B tient aux deux) ; le **R2.1** gagne
+l'analyse des échecs (7 voisins, 6 anciens, 13 lointains ; à § 6, 92,6 % prennent le plus proche —
+la **récence**) ; la **sonde** passe de 500 à 400 tirages, et l'horizon de N5-k est corrigé
+(−0,26/+0,59, z_r 1,9, une graine du tampon à 0,64).
 <!-- /notes -->

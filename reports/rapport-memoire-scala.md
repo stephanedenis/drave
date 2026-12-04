@@ -4,8 +4,9 @@
 > **Verdict** : ✅ **la taille n'achète pas la mémoire.** À injection égale (gain 1,0), le 3B lit
 > **moins** loin que le 0,5B — k=1 r **0,809** contre 0,908, k=2 **0,317** contre 0,618, k=4 **0,040**
 > contre 0,125 — mais la **norme de l'embarquement** du 3B est **2,4×** celle du 0,5B : le signal y est
-> relativement plus faible. À **gain calibré** (2,4), le 3B lit k=2 à **r 0,663 ± 0,012**, au niveau du
-> 0,5B (0,618) : **l'écart gelé était l'échelle, pas la capacité.** L'**horizon appris** ne tranche pas
+> relativement plus faible. À **gain calibré**, le 3B lit k=2 à **r 0,595 ± 0,074** (gain 1,6) et
+> **0,663 ± 0,012** (gain 2,4), au niveau du 0,5B (0,618) : **l'écart gelé était l'échelle, pas la
+> capacité.** L'**horizon appris** ne tranche pas
 > — le 3B apprend k=4 à **0,336** contre **0,239** pour le 0,5B, mais k=2 à **0,601** contre **0,791** :
 > pas d'avantage net. Le paramètre de l'horizon gelé est le **rapport signal / embarquement**, pas le
 > nombre de paramètres.
