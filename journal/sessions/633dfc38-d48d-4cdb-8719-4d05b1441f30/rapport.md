@@ -7,14 +7,14 @@
 | Identifiant | `633dfc38-d48d-4cdb-8719-4d05b1441f30` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-03 22:25 |
-| Durée | 4.0 h |
+| Durée | 4.1 h |
 | Tours | 2 |
-| Messages | 563 |
-| Appels d'outils | 555 |
+| Messages | 570 |
+| Appels d'outils | 562 |
 | Fichiers touchés | 13 |
-| Commandes | 441 |
+| Commandes | 447 |
 | Sous-agents | 3 |
-| Commits | 19 |
+| Commits | 20 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -67,7 +67,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 
 ### Tour 2 — vas-y librement jusqu'à demain 8h00. Tu as un budget boosté, donc ne tient pas compte des limitations de tarif, même si  … [141 caractères tronqués]
 
-*544 appels d'outils.* Actions notables :
+*551 appels d'outils.* Actions notables :
 
 - bash — Check time, git status and last commits
 - bash — Check session status and GPU availability
@@ -83,11 +83,11 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - job_output
 - bash — Find virtualenv with torch
 - bash — Probe python interpreters for torch
-- … et 448 autres
+- … et 454 autres
 
 **Synthèse produite :**
 
-⏵ Integrating the three-seed isolation result
+⏵ Committing the theory alignment
 
 ## 3. Travail accompli
 
@@ -157,7 +157,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - **T2** Aggregate memory results with graceful keys
 - **T2** Check subagent output files
 - **T2** Peek at 3B probe results
-- … et 401 autres
+- … et 407 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -285,7 +285,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 
 ## 5. Erreurs rencontrées
 
-13 sorties en erreur ou divergentes. Les premières :
+14 sorties en erreur ou divergentes. Les premières :
 
 - **T2** : total 28 drwxr-xr-x. 1 stephane stephane  184 22:37 . drwxr-xr-x. 1 stephane stephane 7244 22:33 .. -rw-r--r--. 1 stephane stephane  318 22:34 base-k8.json -rwxr-xr-x. 1 stephane stephane 1227 22:35 m
 - **T2** : [stderr] Traceback (most recent call last):   File "<stdin>", line 5, in <module> KeyError: 'graine' [exit code: 1]
@@ -300,6 +300,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - **T2** : 23:03   10/30 documents   15/30 documents   20/30 documents   25/30 documents [exit code: 2]
 - **T2** : ok 0 [exit code: 1]
 - **T2** : ok 6:> **Contrôle de la table** : la table 14 → 7 bat 400 regroupements aléatoires de même taille à partir de la couche 12 (p 0,0025–0,055), pas à la couche 0 (p 0,26–0,32) — la structure est **constr
+- **T2** : revue de documentation · 904 fiche(s) · 1382 JSON · 136 doc(s) · 97 porte(s) · 8 chapitre(s)   ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigatio
 
 ## 6. Commits
 
@@ -322,4 +323,5 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - R2.1 (réplication) — deux graines, 60 documents : proche sans distracteurs 95,0 %, avec deux quasi-appariements 6,7 %, loin sans 86,7 % ; la distance coûte 8 po
 - R2.1 (0,5B) — le petit modèle est moins trompé par les quasi-appariements : 0,533 contre 0,067 pour le 3B ; le gist gagne sur les deux (0,967 / 0,933)" -m "Le 0
 - R2.1 (trois graines) — 90 documents : proche sans distracteurs 94,4 %, avec deux quasi-appariements 4,4 %, loin sans 83,4 % ; la distance coûte 11 points, les d
+- Théorie — le premier pas de N6.3 n'est plus « construire la cible » mais « choisir le grain » : la sonde est positive au grain des 7 dhātu sur un 3B (R² 0,239, 
 

@@ -123,11 +123,21 @@ Le modèle natif actuel rend des octets et des états. Pour intégrer Nipada et 
 `langue` est une annotation, jamais le corps (sinon deux traductions du même sens n'ont plus le même
 corps). Le modèle **propose**, le contrat **décide**.
 
-**Le premier pas n'est pas d'entraîner, c'est de sonder.** Si l'état du natif contient déjà les
+**Le premier pas n'est pas d'entraîner, c'est de sonder.** Si l'état du modèle contient déjà les
 atomes, un petit chef suffit ; si l'état ne les contient pas, il faut entraîner — et la sonde le dit
-avant la dépense. Elle est faite, et elle est **négative** : `z` ne décode pas les atomes, et la cible
-française manque. Le premier pas devient donc de **construire la cible** (une signature V14 dans la
-langue du modèle), pas d'ajouter un chef. Voir [`reports/rapport-sonde-atomes.md`](../../reports/rapport-sonde-atomes.md).
+avant la dépense.
+
+Sur le **natif**, la sonde est **négative** : `z` ne décode pas les 14 atomes
+([`rapport-sonde-atomes.md`](../../reports/rapport-sonde-atomes.md)). Sur un **3B**, elle est
+**positive au grain des 7 dhātu** — R² **0,239** (p 0,001, couche 30, à travers la traduction) — et la
+table 14 → 7 est **spécifique au fond** dès la couche 12, pas à la couche 0
+([`rapport-sonde-atomes-3b.md`](../../reports/rapport-sonde-atomes-3b.md)). Le grain fin (14 atomes)
+reste partiel (+0,110).
+
+Le premier pas n'est donc pas « construire la cible » mais **choisir le grain** : un chef `v14` à
+**7 dhātu** est viable sur un grand modèle, un chef à **14 atomes** demande encore d'entraîner. La
+distinction est celle de la RSN : les 7 opérateurs sont une **annotation** lisible, les 14 atomes sont
+une **projection** plus fine que l'état ne porte qu'à moitié.
 
 ## 8. La généalogie : une annotation, pas une couche
 

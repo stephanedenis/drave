@@ -7332,3 +7332,79 @@ f2f60e3f1 R2.1 (0,5B) — le petit modèle est moins trompé par les quasi-appar
 started background job bash-598
   ```
 
+- **job_output** `{"job_id": "bash-598", "timeout_ms": 300000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+EXIT 0
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -1; git status --short | head -3; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/verifie_en_cours.py 2>&1 | tail -1; date +%H:%M", "description": "Verify the final state"}`
+
+  ```
+ee6962889 R2.1 (trois graines) — 90 documents : proche sans distracteurs 94,4 %, avec deux quasi-appariements 4,4 %, loin sans 83,4 % ; la distance coûte 11 points, les distracteurs 90
+ m tools/structures
+  revue de documentation · 904 fiche(s) · 1382 JSON · 136 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+02:29
+  ```
+
+### 🤖 Assistant
+
+⏵ Updating the three-worlds theory with the 3B probe result
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/theorie/trois-mondes.md')\ns = p.read_text()\nold = \"\"\"**Le premier pas n'est pas d'entraîner, c'est de sonder.** Si l'état du natif contient déjà les\natomes, un petit c … [1760 caractères tronqués]`
+
+  ```
+revue de documentation · 904 fiche(s) · 1382 JSON · 136 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 25, in <module>
+AssertionError
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"premier pas\" docs/theorie/trois-mondes.md; sed -n 124,132p docs/theorie/trois-mondes.md", "description": "Read the exact theory text"}`
+
+  ```
+126:**Le premier pas n'est pas d'entraîner, c'est de sonder.** Si l'état du natif contient déjà les
+129:française manque. Le premier pas devient donc de **construire la cible** (une signature V14 dans la
+corps). Le modèle **propose**, le contrat **décide**.
+
+**Le premier pas n'est pas d'entraîner, c'est de sonder.** Si l'état du natif contient déjà les
+atomes, un petit chef suffit ; si l'état ne les contient pas, il faut entraîner — et la sonde le dit
+avant la dépense. Elle est faite, et elle est **négative** : `z` ne décode pas les atomes, et la cible
+française manque. Le premier pas devient donc de **construire la cible** (une signature V14 dans la
+langue du modèle), pas d'ajouter un chef. Voir [`reports/rapport-sonde-atomes.md`](../../reports/rapport-sonde-atomes.md).
+
+## 8. La généalogie : une annotation, pas une couche
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/theorie/trois-mondes.md')\ns = p.read_text()\nold = \"\"\"**Le premier pas n'est pas d'entraîner, c'est de sonder.** Si l'état du natif contient déjà les\natomes, un petit c … [1702 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 904 fiche(s) · 1382 JSON · 136 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Committing the theory alignment
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text().replace(\"03 h 15 HNE\", \"03 h 30 HNE\")\np.write_text(s)\nprint('ok')\nPYEOF\ngit add docs/theorie/trois-mondes.md docs/pilotage/ … [334 caractères tronqués]`
+
+  ```
+started background job bash-603
+  ```
+
+- **bash** `{"command": "sleep 3000; date +%H:%M; echo \"timer-1\"", "description": "Timer to space the final checks", "run_in_background": true}`
+
+  ```
+started background job bash-604
+  ```
+
+- **job_output** `{"job_id": "bash-603", "timeout_ms": 300000, "wait": true}`
