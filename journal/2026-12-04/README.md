@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**3 commits** · **2 session(s)** · **2 thème(s)**
+**4 commits** · **2 session(s)** · **3 thème(s)**
 
 ## Thèmes du jour
 
@@ -13,6 +13,7 @@
 |---|---|---|
 | memoire | 2 | [memoire.md](memoire.md) |
 | mesures | 1 | [mesures.md](mesures.md) |
+| modele | 1 | [modele.md](modele.md) |
 
 ## Sessions DSH
 
@@ -28,6 +29,7 @@
 | 00:01 | `c3e57dbb6` | N5-k-scala — la taille n'achète pas la mémoire : à gain 1,0 le 3B lit k=2 à 0,317 contre 0,618 pour le 0,5B, mais à gain calibré (2,4) il lit 0,663 ; l'écart était l'échelle d'injection, pas la capacité |
 | 00:04 | `af7e4adea` | docs — le tableau « famille auteur » avait 7 cellules d'en-tête pour 6 séparateurs : la porte tableaux refusait le tableau entier (rapport-banc-rag-contenu.md) |
 | 00:13 | `b8535af06` | R2.1 — où le lecteur se trompe : les échecs de full2 sont 7 voisins, 6 anciens et 13 lointains ; à §6, 92,6 % prennent le quasi-appariement le plus proche — c'est la récence, pas la mémoire |
+| 00:29 | `043c4f4d5` | Revue adverse — les cinq fiches corrigées : scala (deux échelles de gain, point 1,6 à 0,595), sonde (400 tirages, p 0,0025–0,055), r21 (~4 800 jetons, 8×, codes nus), horizon (−0,26/+0,59, z_r 1,9), pont (fréquences non sauvées) |
 
 ## Le récit de la journée (écrit à la main)
 

@@ -6134,3 +6134,63 @@ renvoie à la **structure** — le tampon lit k=8 à r **0,945** pour zéro para
 … [79 caractères tronqués]
   ```
 
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-memoire-scala.md')\ns = p.read_text()\nold = \"\"\"**Le gain explique l'écart.** Le 3B à gain 2,4 lit k=2 à **0,663 ± 0,012** — au niveau du 0,5B\n(**0,618 ± 0,07 … [1052 caractères tronqués]`
+
+  ```
+ok
+**Le gain explique l'écart.** La lecture gelée du 3B à k=2 monte avec le gain : **0,317** (1,0) →
+**0,595** (1,6) → **0,663** (2,4). À **1,6** — l'échelle du **canal injecté**, la plus petite — le 3B
+est déjà au niveau du 0,5B (**0,618 ± 0,079**) ; à 2,4 il le dépasse, avec un écart-type **sept fois**
+plus petit (0,012 contre 0,079). Le point de parité est donc **entre 1,0 et 1,6**, et il tient aux
+deux calibrations : le paramètre qui décide de l'horizon gelé n'est pas le nombre de couches, c'est
+le **rapport signal / embarquement**.
+
+**L'horizon appris ne donne pas d'avantage net.** Le 3B apprend k=4 (**0,336**) mieux que le 0,5B
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 50; git log --oneline -1; date +%H:%M; wc -l < work/portes/nuit-full/registre.txt", "description": "Wait for correction commit"}`
+
+  ```
+b8535af06 R2.1 — où le lecteur se trompe : les échecs de full2 sont 7 voisins, 6 anciens et 13 lointains ; à §6, 92,6 % prennent le quasi-appariement le plus proche — c'est la récence, pas la mémoire
+00:30
+31
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ps aux | grep -E \"session_report|journal_auto|git commit\" | grep -v grep | awk '{print $11, $12}'; date +%H:%M", "description": "Check correction commit hook"}`
+
+  ```
+bash -c
+git commit
+/usr/bin/python3 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/session_report.py
+00:30
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; git log --oneline -1; date +%H:%M", "description": "Wait for correction commit"}`
+
+  ```
+b8535af06 R2.1 — où le lecteur se trompe : les échecs de full2 sont 7 voisins, 6 anciens et 13 lointains ; à §6, 92,6 % prennent le quasi-appariement le plus proche — c'est la récence, pas la mémoire
+00:31
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; git log --oneline -1; date +%H:%M", "description": "Wait for correction commit completion"}`
+
+  ```
+043c4f4d5 Revue adverse — les cinq fiches corrigées : scala (deux échelles de gain, point 1,6 à 0,595), sonde (400 tirages, p 0,0025–0,055), r21 (~4 800 jetons, 8×, codes nus), horizon (−0,26/+0,59, z_r 1,9), pont (fréquences non sauvées)
+00:32
+  ```
+
+### 👤 Utilisateur
+
+background job bash-499 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-memoire-horizon.md reports/memoire-horizon/ reports/rapport-memoire-scala.md reports/memoire-scala.json reports/memoire-scala/ reports/rapport-sonde-atomes-3b.md reports/rapport-r21-gist.md reports/rapport-pont-dhatu-v14-fr.md reports/INDEX.md docs/pilotage/en-cours.md journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md && git commit -q -m "Revue adverse — les cinq fiches corrigées : scala (deux échelles de gain, point 1,6 à 0,595), sonde (400 tirages, p 0,0025–0,055), r21 (~4 800 jetons, 8×, codes nus), horizon (−0,26/+0,59, z_r 1,9), pont (fréquences non sauvées)" -m "Contrôles : chaque chiffre du texte retrouvé dans le JSON ; les bruts d'horizon portent modele/dtype/hidden ; le point gain 1,6 du 3B est mesuré (0,595 ± 0,074, parité avec le 0,5B à 0,618) et le JSON de la scala porte la calibration (norme de ligne 2,4, canal 1,61)." 2>&1 | tail -2; echo "EXIT $?") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Committing the last scala paragraph fix
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text().replace(\"01 h 00 HNE\", \"01 h 05 HNE\")\np.write_text(s)\nprint('ok')\nPYEOF\ngit add reports/rapport-memoire-scala.md docs/pilot … [281 caractères tronqués]`
+
+  ```
+started background job bash-507
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 45; git log --oneline -1; date +%H:%M; wc -l < work/portes/nuit-full/registre.txt; awk '$2 != 0' work/portes/nuit-full/registre.txt", "description": "Check commit and gates"}`

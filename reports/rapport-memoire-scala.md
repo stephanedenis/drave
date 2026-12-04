@@ -65,10 +65,12 @@ N5-k.
 **À injection égale, le 3B est moins bon.** k=1 **0,809** contre 0,908 ; k=2 **0,317** contre 0,618 ;
 k=4 **0,040** contre 0,125. La pente est plus raide, alors que le modèle est six fois plus gros.
 
-**Le gain explique l'écart.** Le 3B à gain 2,4 lit k=2 à **0,663 ± 0,012** — au niveau du 0,5B
-(**0,618 ± 0,079**), avec un écart-type **sept fois** plus petit. Le paramètre qui décide de l'horizon
-gelé n'est pas le nombre de couches, c'est le **rapport signal / embarquement** : le signal doit
-peser assez lourd pour que l'état le porte.
+**Le gain explique l'écart.** La lecture gelée du 3B à k=2 monte avec le gain : **0,317** (1,0) →
+**0,595** (1,6) → **0,663** (2,4). À **1,6** — l'échelle du **canal injecté**, la plus petite — le 3B
+est déjà au niveau du 0,5B (**0,618 ± 0,079**) ; à 2,4 il le dépasse, avec un écart-type **sept fois**
+plus petit (0,012 contre 0,079). Le point de parité est donc **entre 1,0 et 1,6**, et il tient aux
+deux calibrations : le paramètre qui décide de l'horizon gelé n'est pas le nombre de couches, c'est
+le **rapport signal / embarquement**.
 
 **L'horizon appris ne donne pas d'avantage net.** Le 3B apprend k=4 (**0,336**) mieux que le 0,5B
 (**0,239**), mais k=2 à **0,601** contre **0,614** en bf16 — parité ; le 0,791 est le 0,5B **fp32**, hors de cette comparaison de précision. La variance est plus grande

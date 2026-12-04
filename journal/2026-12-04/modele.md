@@ -1,0 +1,34 @@
+# 2026-12-04 — Modèles, entraînement, parcimonie, biologie
+
+> **Généré** par `tools/journal_auto.py` (sources : git + `journal/sessions/`).
+> Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
+> Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
+
+## Commits du jour (1)
+
+| heure | commit | fait | fichiers |
+|---|---|---|---|
+| 00:29 | `043c4f4d5` | Revue adverse — les cinq fiches corrigées : scala (deux échelles de gain, point 1,6 à 0,595), sonde (400 tirages, p 0,0025–0,055), r21 (~4 800 jetons, 8×, codes nus), horizon (−0,26/+0,59, z_r 1,9), pont (fréquences non sauvées) | `en-cours.md`, `README.md`, `memoire.md` (+46) |
+
+## Chiffres du jour
+
+`4800 jetons` · `0,595` · `0,0025` · `0,055`
+
+*Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
+
+## Sessions actives ce jour
+
+- `633dfc38-d48d-4cdb-8719-4d05b1441f30` — Chantier préféré en recherche fondamentale (début 2026-12-03 22:25, 2.1 h) → [rapport](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/rapport.md) · [digest](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/digest.md)
+- `96ee5b99-240c-4029-b384-2af3e23e55f6` — Chantier préféré en recherche fondamentale (début 2026-12-04 00:07, 0.2 h) → [rapport](../sessions/96ee5b99-240c-4029-b384-2af3e23e55f6/rapport.md) · [digest](../sessions/96ee5b99-240c-4029-b384-2af3e23e55f6/digest.md)
+
+## Mesures et rapports touchés
+
+- [reports/rapport-memoire-horizon.md](../../reports/rapport-memoire-horizon.md)
+- [reports/rapport-memoire-scala.md](../../reports/rapport-memoire-scala.md)
+- [reports/rapport-pont-dhatu-v14-fr.md](../../reports/rapport-pont-dhatu-v14-fr.md)
+- [reports/rapport-r21-gist.md](../../reports/rapport-r21-gist.md)
+- [reports/rapport-sonde-atomes-3b.md](../../reports/rapport-sonde-atomes-3b.md)
+
+<!-- notes -->
+
+<!-- /notes -->
