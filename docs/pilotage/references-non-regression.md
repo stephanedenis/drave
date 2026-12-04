@@ -9,6 +9,10 @@
 > `document`, `vision` et `bloc-tableaux` sont **vertes** (la rouge de circonstance du 03/12 — tableaux à
 > 7 cellules et timing sous charge — est **corrigée**). Journal `work/portes/nuit-full/registre.txt`.
 >
+> **Sous-ensembles du 04/12 (jour) :** `etat`, `sessions`, `tableaux`, `bloc-tableaux`, `document`,
+> `registre` — **6/6 vertes** (`work/portes/jour-1204/registre.txt`) ; `memoire`, `lexique`, `rsn`,
+> `pont`, `n3-pont`, `peripherie` — **6/6 vertes** (`work/portes/jour-1204b/registre.txt`).
+>
 > `work/` n'est pas versionné : un clone public ne porte pas le registre ; la passe se rejoue.
 
 ## 1. Ce qui se vérifie en une commande

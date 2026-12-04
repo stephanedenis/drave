@@ -8977,3 +8977,561 @@ started background job bash-710
   ```
 
 - **job_output** `{"job_id": "bash-710", "timeout_ms": 300000, "wait": true}`
+
+  ```
+ok
+  ✅ index : aucun fait stagé sans état
+EXIT 0
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Les portes de l'état, des tableaux, du document et du registre
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -1; JOURNAUX=work/portes/jour-1204 PORTES=\"etat sessions tableaux document registre\" DELAI=900 bash tools/toutes-les-portes.sh 2>&1 | tail -15", "description": "Run the state and documentation gates", "run_in_back … [14 caractères tronqués]`
+
+  ```
+started background job bash-712
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 50; date +%H:%M; cat work/portes/jour-1204/registre.txt 2>/dev/null; date +%H:%M", "description": "Check the gate subset"}`
+
+  ```
+12:36
+porte-bloc-tableaux 0 2
+porte-document 0 6
+porte-etat 0 0
+porte-registre 0 15
+porte-sessions 0 0
+porte-tableaux 0 2
+--- 6 vertes, 0 rouges ---
+12:36
+  ```
+
+### 👤 Utilisateur
+
+background job bash-712 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -1; JOURNAUX=work/portes/jour-1204 PORTES="etat sessions tableaux document registre" DELAI=900 bash tools/toutes-les-portes.sh 2>&1 | tail -15) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Revue adverse des fiches du jour
+
+- **subagent_fork** `{"description": "Revue adverse des fiches du jour", "prompt": "Relis de façon adverse les documents écrits aujourd'hui et leurs JSON, dans /home/stephane/Data13TB/stephane/GitHub/Qtrinet :\n\n1. `reports/rapport-chef-v14-3b.md` + `reports/chef-v14-3b.json` (le chef v14 qui transfère).\n2. `reports/r … [1638 caractères tronqués]`
+
+  ```
+started subagent 27b4637b-ffe3-4a94-a61c-a99716558c9d
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline 2c50496be..HEAD | head -15; echo \"---\"; git status --short | head -3; date +%H:%M", "description": "List the day's commits"}`
+
+  ```
+43ff5fc9b Roadmap — N6.3 mesuré : le chef v14 transfère (EN→FR +0,390, p 0,005 ; appariement mélangé −0,116) ; le banc de contenu gagne --dtype et --mots
+6cd2c6551 Théorie — la mémoire de travail en trois régimes (écho, structure, filtre) ; et les mots réels sont plus lisibles que les ids : 0,818 / 0,193 contre 0,725 / 0,156
+5fa053e2c R2.1/N5-contenu — le filtre est indépendant du modèle (1,000 au 0,5B, 88,3 % au 3B) mais le contexte long fait moins de mal au petit (0,533 contre 0,100) ; le tampon du 3B sur 3 graines vaut 0,510
+3b4f0c2fd N5-contenu (3B) — la taille porte le contenu : 0,977 (k=1) et 0,281 (k=2) contre 0,725 et 0,156 pour le 0,5B ; le tampon 0,535 contre 0,392
+f22fb19b4 R2.1 (réplication du filtre) — 60 documents : filtre 88,3 %, bm25_top3 98,3 %, document entier 10,0 % ; instrument 30/30 sur les deux graines
+---
+ m tools/structures
+12:36
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib, re\np = pathlib.Path('journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md')\ns = p.read_text()\ns = re.sub(r\"- \\*\\*Heartbeat\\*\\* : .*\", \"- **Heartbeat** : 2026-12-04 14:30\", s)\n … [834 caractères tronqués]`
+
+  ```
+ok
+  ✅ plans cohérents
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; python3 tools/verifie_journal.py 2>&1 | tail -2; python3 tools/taille_documents.py 2>&1 | grep -c \"T1\"", "description": "Check the journal and budgets"}`
+
+  ```
+12:37
+  journal · 65 jour(s) · 290 session(s) · 3545 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+13
+  ```
+
+- **list_agents** `{}`
+
+  ```
+8f4c45a0-1222-4f24-88a9-bbb32ccbe6c9 [inactive] — Pont dhātu V14 en français
+70c1ec42-3f16-4436-9627-831c2b0f8225 [inactive] — Sonde atomes sur Qwen 3B
+96ee5b99-240c-4029-b384-2af3e23e55f6 [inactive] — Revue adverse des cinq fiches
+27b4637b-ffe3-4a94-a61c-a99716558c9d [running] — Revue adverse des fiches du jour
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; git log --oneline -1; git status --short | head -3", "description": "Light state check while the review runs"}`
+
+  ```
+12:38
+43ff5fc9b Roadmap — N6.3 mesuré : le chef v14 transfère (EN→FR +0,390, p 0,005 ; appariement mélangé −0,116) ; le banc de contenu gagne --dtype et --mots
+ M journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md
+ m tools/structures
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -12 journal/2026-12-04/memoire.md", "description": "Read the day journal notes"}`
+
+  ```
+- [reports/rapport-memoire-scala.md](../../reports/rapport-memoire-scala.md)
+- [reports/rapport-r21-gist.md](../../reports/rapport-r21-gist.md)
+
+<!-- notes -->
+## 04/12 — les corrections de la revue adverse
+
+Trois corrections après la revue adverse des cinq fiches : la **scala** porte les deux échelles de
+gain (1,6 → 0,595 ; 2,4 → 0,663 : la parité avec le 0,5B tient aux deux) ; le **R2.1** gagne
+l'analyse des échecs (7 voisins, 6 anciens, 13 lointains ; à § 6, 92,6 % prennent le plus proche —
+la **récence**) ; la **sonde** passe de 500 à 400 tirages, et l'horizon de N5-k est corrigé
+(−0,26/+0,59, z_r 1,9, une graine du tampon à 0,64).
+<!-- /notes -->
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('journal/2026-12-04/memoire.md')\ns = p.read_text()\nnote = \"\"\"\n\n## 04/12, jour — trois mesures et une théorie\n\n**N6.3 — le chef `v14` transfère.** Entraîné sur les états a … [1164 caractères tronqués]`
+
+  ```
+ok
+  journal · 65 jour(s) · 290 session(s) · 3545 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; git status --short | head -4; python3 tools/index_reports.py --verifier 2>&1 | tail -1", "description": "Check the index and state"}`
+
+  ```
+12:40
+ M journal/2026-12-04/memoire.md
+ M journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md
+ m tools/structures
+  ```
+
+- **list_agents** `{}`
+
+  ```
+8f4c45a0-1222-4f24-88a9-bbb32ccbe6c9 [inactive] — Pont dhātu V14 en français
+70c1ec42-3f16-4436-9627-831c2b0f8225 [inactive] — Sonde atomes sur Qwen 3B
+96ee5b99-240c-4029-b384-2af3e23e55f6 [inactive] — Revue adverse des cinq fiches
+27b4637b-ffe3-4a94-a61c-a99716558c9d [running] — Revue adverse des fiches du jour
+  ```
+
+### 🤖 Assistant
+
+⏵ Les portes des zones touchées : mémoire, lexique, RSN, pont, périphérie
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && JOURNAUX=work/portes/jour-1204b PORTES=\"memoire lexique rsn pont peripherie\" DELAI=900 bash tools/toutes-les-portes.sh 2>&1 | tail -12", "description": "Run the memory, lexicon, RSN, pont and periphery gates", "run_in_background":  … [5 caractères tronqués]`
+
+  ```
+started background job bash-734
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; cat work/portes/jour-1204b/registre.txt 2>/dev/null; echo \"---\"; git status --short | head -3", "description": "Check the second gate subset"}`
+
+  ```
+12:41
+porte-lexique 0 0
+porte-memoire 0 11
+porte-n3-pont 0 4
+porte-peripherie 0 18
+---
+ M journal/2026-12-04/memoire.md
+ M journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md
+ m tools/structures
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; cat work/portes/jour-1204b/registre.txt 2>/dev/null; ps aux | grep \"porte-rsn\" | grep -v grep | head -1 | awk '{print $12, $13}'", "description": "Check the RSN gate"}`
+
+  ```
+12:42
+porte-lexique 0 0
+porte-memoire 0 11
+porte-n3-pont 0 4
+porte-peripherie 0 18
+porte-pont 0 83
+porte-rsn 0 1
+--- 6 vertes, 0 rouges ---
+  ```
+
+### 👤 Utilisateur
+
+background job bash-734 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && JOURNAUX=work/portes/jour-1204b PORTES="memoire lexique rsn pont peripherie" DELAI=900 bash tools/toutes-les-portes.sh 2>&1 | tail -12) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **list_agents** `{}`
+
+  ```
+8f4c45a0-1222-4f24-88a9-bbb32ccbe6c9 [inactive] — Pont dhātu V14 en français
+70c1ec42-3f16-4436-9627-831c2b0f8225 [inactive] — Sonde atomes sur Qwen 3B
+96ee5b99-240c-4029-b384-2af3e23e55f6 [inactive] — Revue adverse des cinq fiches
+27b4637b-ffe3-4a94-a61c-a99716558c9d [running] — Revue adverse des fiches du jour
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/references-non-regression.md')\ns = p.read_text()\nold = \"> `work/` n'est pas versionné : un clone public ne porte pas le registre ; la passe se rejoue.\"\nnew = \ … [585 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 906 fiche(s) · 1389 JSON · 137 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text()\nold = \"`sessions`, `tableaux`, `document`, `vision`, `bloc-tableaux` **vertes**\"\nnew = \"`sessions`, `tableaux`, `document`, `v … [264 caractères tronqués]`
+
+  ```
+ok
+  ❌ 1 anomalie(s) :
+     · 2001 mots > budget 2 000
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text().replace(\"sous-ensembles du jour **12/12**\", \"sous-ensembles **12/12**\")\np.write_text(s)\nprint('ok')\nPYEOF\npython3 tools/ver … [65 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; ls -la --time-style=+%H:%M reports/rapport-chef-v14-3b.md reports/rapport-r21-gist.md reports/rapport-memoire-contenu.md docs/theorie/memoire-de-travail.md | awk '{print $6, $7}'", "description": "Check the rev … [25 caractères tronqués]`
+
+  ```
+12:43
+12:27 docs/theorie/memoire-de-travail.md
+11:56 reports/rapport-chef-v14-3b.md
+12:29 reports/rapport-memoire-contenu.md
+12:24 reports/rapport-r21-gist.md
+  ```
+
+### 👤 Utilisateur
+
+Agent 27b4637b-ffe3-4a94-a61c-a99716558c9d sent a message: 
+REVUE ADVERSE — 4 documents + leurs JSON (aucun fichier modifié, aucun commit). Versions : chef 11:56, r21 12:24, contenu 12:29, synthèse 12:27. Liens : 0 cassé (3/13/8/7) ; tableaux : 0 incohérence de cellules. Le chef v14 (tableau vs JSON), le contenu 0,5B/3B/mots et les moyennes correspondantes sont exacts. Voici les désaccords.
+
+(a) FAUX
+1. `reports/rapport-r21-gist.md` §3 quinquies, l. 151 : « 15 mots avant, 8 après » → le JSON `r21-filtre.json` (dispositif.pre) et `tools/r21_filtre.py` ont **14** mots avant (ancien, ancienne, autre, grand, grande, même, nouveau, nouvelle, petit, petite, premier, première, vieille, vieux) + 8 après = **22**. Correction : 14/8, et synthèse l. 92 « 23 modificateurs » → 22.
+2. `docs/theorie/memoire-de-travail.md` §3, l. 45-46 : « le LoRA n'améliore pas le tampon (… 0,852 contre 0,945) » — vrai pour le scalaire, **faux pour le contenu** : `memoire-contenu.json` tampon 0,392 → 0,477 ; `memoire-contenu-3b.json` 0,510 → 0,620. Correction : « pour le scalaire il dégrade (0,852 vs 0,945) ; pour le contenu il améliore (0,392→0,477 ; 3B 0,510→0,620) ».
+3. `reports/rapport-r21-gist.md` §3 quinquies, tableau l. 154-161 : la colonne « citation §2 » des bras `filtre`, `filtre_section`, `bm25` n'est **pas une citation** : le prompt est `"Texte :\n\n{phrase_exacte}\n\nQuestion…"` (sans étiquette de section, `tools/r21_filtre.py` l. 171-173), donc le modèle invente « section 1 » (doc00 : « MA-279 (section 1) ») et `citation_2` (l. 205) compte les réponses contenant « section 2 ». 0,333 ne mesure rien. Correction : étiqueter la phrase « Section 2. » ou retirer la colonne.
+4. `docs/theorie/memoire-de-travail.md` §5.4, l. 83 : « le 3B cite 43 % » — graine 2 seule (`r21-filtre-seed2.json` citation_2 0,4333), métrique invalide (point 3) ; moyenne 2 graines 0,383 ; à retirer ou refonder sur le gist (90 %) / full (10 %).
+5. `reports/rapport-memoire-contenu.md` §5, l. 130 : « Un seul modèle (0,5 B, 24 couches) : le 3B ou le 7B déplacerait la courbe » — contredit par §3 bis (3B mesuré : 0,977/0,281) ; le verdict l. 24-25 dit encore « un seul modèle ». Correction : deux modèles (0,5B, 3B), 7B non testé.
+6. `reports/rapport-memoire-contenu.md` §5.5, l. 133 : « un vocabulaire réel rend le problème plus dur, pas plus facile » — contredit par §3 ter : les mots réels sont **plus lisibles** (0,818 vs 0,725 ; 0,193 vs 0,156 ; entraîné 0,425 vs 0,306). Correction : « plus facile ».
+7. `reports/rapport-memoire-contenu.md` §7, l. 144 et 149 : la « suite » propose les mots réels (1) et le 3B (4) — **déjà faits** en §3 ter/§3 bis. Correction : 7B, canal dédié, filtre.
+8. `reports/rapport-r21-gist.md` §2, l. 18 et 48 : « six bras » et « modèle : Qwen2.5-3B » — le rapport a 12 bras (filtre, filtre_section, bm25, bm25_top3, full ajoutés en §3 quinquies) et deux modèles (0,5B §3 bis/quater/quinquies). Correction : compléter le dispositif.
+9. `reports/rapport-r21-gist.md` §7, l. 261 : « Un seul modèle, un seul corpus… » — deux modèles. Correction : « Deux modèles (3B, 0,5B) ».
+
+(b) ARRONDIS / n MÉLANGÉS
+10. `rapport-r21-gist.md` verdict l. 9 et §4 l. 209 : « trois mentions : 100 % » — graine 1 (bm25_top3 1,000) ; graine 2 0,967 ; réunis 0,983 (l. 173). Correction : « 98,3 % (2 graines) » ou « 100 % (graine 1) ».
+11. `rapport-r21-gist.md` verdict l. 7 et §4 l. 213 : « document entier : 13,3 % » — graine 1 ; réunis 0,100 (l. 173-174). Correction : 10,0 % (2 graines).
+12. `rapport-r21-gist.md` l. 221 : « le gist oracle fait aussi bien » — 2 graines : gist 0,933 vs filtre 0,883. Correction : « fait un peu mieux (0,933 vs 0,883) ».
+13. `rapport-chef-v14-3b.md` verdict l. 6-7 : « +0,390 (ACP16) et +0,293 (ACP6), contre un nul de −0,110 » — le nul −0,110 est l'ACP16 (`7_dhatu|acp16.nul_transfert` [−0,1104, 0,0742]) ; l'ACP6 est −0,044 ([−0,0441, 0,0603]). Correction : deux nuls.
+14. Synthèse §2, l. 35 : « le R² vaut −5 » — les nuls de `memoire-horizon.json` vont de −4,705 à −5,601. Correction : « −5 environ ».
+15. Synthèse l. 5-6 : « 88–93 % à 118 jetons » — 3B : 93,3 (g.1), 83,3 (g.2), 88,3 (réunis) ; « 83–93 % ».
+
+(c) NON ÉTAYÉ
+16. `rapport-r21-gist.md` l. 167-168 : « `bm25` tombe sur la même phrase **par ordre du document** » — les bras `filtre` et `bm25` sont **identiques 30/30 dans les 3 fichiers** (mêmes sorties, mêmes jetons, mêmes sélections) et `bm25` prend le **score max** (`tools/r21_filtre.py` l. 116-118), pas l'ordre du document (c'est `bm25_top` qui trie). La distinction est narrative. Correction : « les deux sélectionnent la même phrase 30/30 ; la raison n'est pas mesurée ».
+17. `rapport-chef-v14-3b.md` §3, l. 68-69 : « le LOO −0,045 venait du **manque de points** » — le transfert a aussi 30 points d'entraînement ; la différence est le **schéma** (LOO vs test séparé), que le point 4 dit. Correction : « le LOO sur 30 points sur-ajuste ; le test séparé en profite ».
+18. `rapport-chef-v14-3b.md` verdict l. 11 : « indépendant de la langue » — deux langues, cible anglaise dans les deux sens. Correction : « qui traverse FR↔EN ».
+19. `rapport-r21-gist.md` l. 22 : `r21-filtre-seed2.json` (réplication l. 172-174) n'est **lié nulle part** ; `r21-filtre-05b.json` est lié l. 176 mais absent de la liste. Correction : les ajouter.
+20. `rapport-memoire-contenu.md` §3 bis, l. 68-70 : « le contrôle de précision ne s'applique pas ici » — l'injection native règle le **gain**, pas la **précision** (0,5B fp32, 3B bf16, non contrôlée). Correction : le dire.
+21. `rapport-memoire-contenu.md` §3 bis : les valeurs 3B du tableau sont **gelées** ; le JSON donne l'entraîné 0,962 (k=1) et 0,227 (k=2), **inférieurs** au gelé (0,977/0,281) ; seul le tampon s'améliore (0,620 vs 0,510). Le « le LoRA prolonge un peu » (§4) est alors lu comme général. Correction : le préciser.
+22. `rapport-r21-gist.md` §8, l. 273 : « plus de distance (32 sections) » — contredit par le résultat (distance 11 points, séparation 90). Correction : plus de concurrents séparés.
+23. `rapport-chef-v14-3b.md` §2, l. 43-46 : le R² « −17 » n'existe que dans le commentaire de `tools/chef_v14_3b.py` l. 59-61, aucun JSON. Correction : le dire « première version non conservée » ou l'archiver.
+24. `rapport-r21-gist.md` §4, l. 204 : « Quatre contextes » + 5 lignes (le 5e est le document entier, la référence). Cosmétique.
+
+(d) LIENS : aucun cassé ; tableaux conformes. Seule la liste JSON l. 22 est incomplète (point 19).
+
+3 POINTS LES PLUS FRAGILES
+1. **La citation des bras du filtre est invalide** (point 3) : sans étiquette de section, `citation_2` compte un « section 2 » inventé ; la colonne du tableau et « le 3B cite 43 % » de la synthèse ne sont pas étayés — or la citation est présentée comme la moitié de la porte R2.1.
+2. **La distinction filtre / bm25** (point 16) : identiques 30/30 ; le filtre reste un résultat (0,933, 30/30, 118 jetons), mais `bm25` n'apporte aucune preuve indépendante et le récit « ordre du document » n'est pas mesuré.
+3. **Le mélange des n** (points 10-12) : 100 % et 13,3 % (graine 1) voisinent 94,4/4,4/83,4 (3 graines) et 88,3/10,0 (2 graines) sans étiquette ; une convention unique suffirait.
+
+Mentions : lexique 14/22 (off-by-one propagé), tampon/ LoRA contenu, sections « suite » périmées (contenu §7, R2.1 §8), « un seul modèle » périmé (contenu §5, R2.1 §7). Le chef v14 est le plus propre côté chiffres ; c'est la rédaction de son §3 (points 17-18) qui dépasse la mesure.
+
+### 👤 Utilisateur
+
+Background subagent 27b4637b-ffe3-4a94-a61c-a99716558c9d finished and will do no further work unless you send it more.
+Its closing message:
+J'ai relu les quatre documents et leurs JSON, sans rien modifier. Le détail complet (24 points classés) a été envoyé à l'agent parent ; voici l'essentiel.
+
+## Ce qui est juste
+
+- **Chef v14** : le tableau (`rapport-chef-v14-3b.md` §3) correspond au JSON — LOO 0,084 / 0,216 / −0,045 / 0,058 ; EN→FR 0,390 / 0,293 / 0,357 / 0,231 ; FR→EN 0,424 / 0,304 / 0,439 / 0,245 ; nuls −0,110 / −0,044 / −0,112 / −0,043 ; p 0,005 ; 200 tirages.
+- **Contenu** : toutes les moyennes (0,725/0,156/0,075 ; 3B 0,977/0,281/0,510 ; mots 0,818/0,193) sont exactes, n=3, écarts-types compris.
+- **Liens et tableaux** : aucun lien cassé (3/13/8/7), aucune incohérence de cellules.
+
+## Les désaccords les plus lourds
+
+**(a) Faux**
+1. `rapport-r21-gist.md` l. 151 : « 15 mots avant » → le JSON et le code en ont **14** (+8 après = 22, pas 23 ; la synthèse l. 92 dit « 23 modificateurs »).
+2. Synthèse l. 45-46 : « le LoRA n'améliore pas le tampon » — vrai pour le scalaire (0,852 vs 0,945), **faux pour le contenu** (0,392→0,477 ; 3B 0,510→0,620).
+3. `rapport-r21-gist.md` l. 154-161 : la colonne « citation §2 » des bras `filtre`/`bm25`/`filtre_section` est **invalide** — le prompt ne porte aucune étiquette de section (`tools/r21_filtre.py` l. 171-173), donc le modèle invente « section 1 » et `citation_2` compte un « section 2 » qui n'existe pas.
+4. `rapport-memoire-contenu.md` §5 : « un seul modèle » (le 3B est mesuré en §3 bis) et « un vocabulaire réel rend le problème plus dur » (il le rend **plus facile** : 0,818 vs 0,725) ; la « suite » §7 propose les mots réels et le 3B, déjà faits.
+
+**(b) n mélangés** : 100 % (bm25_top3) et 13,3 % (document entier) sont la **graine 1** ; les mêmes bras valent 98,3 % et 10,0 % réunis sur 2 graines, et 94,4/4,4/83,4 sur 3 graines — le verdict et le tableau §4 les mélangent sans étiquette. Le « gist fait aussi bien » (0,933) ignore que le filtre est à 0,883 sur 60 documents.
+
+**(c) Non étayé** : `bm25` et `filtre` sont **identiques 30/30 dans les trois fichiers** (mêmes sorties, mêmes jetons) ; le récit « bm25 par ordre du document » n'est pas mesuré. Le « manque de points » du chef v14 (LOO −0,045) est en réalité le **schéma LOO**, pas n. Le R² « −17 » n'existe que dans un commentaire d'outil, pas dans un JSON. `r21-filtre-seed2.json` n'est lié nulle part.
+
+## Les 3 points les plus fragiles
+
+1. **La citation des bras du filtre** : sans étiquette de section, elle ne mesure rien — or la citation est présentée comme la moitié de la porte R2.1, et la synthèse en tire « le 3B cite 43 % ».
+2. **La distinction filtre / bm25** : les deux bras sont le même résultat ; `bm25` n'apporte aucune preuve indépendante.
+3. **Le mélange des n** : graine 1, 2 graines et 3 graines cohabitent dans le même verdict sans convention.
+
+### 🤖 Assistant
+
+⏵ Corrections de la revue adverse : citation, n mélangés, périmés
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"15 mots\\|23 modificateurs\\|n'améliore pas le tampon\\|cite 43\\|R² vaut −5\\|88–93\" docs/theorie/memoire-de-travail.md reports/rapport-r21-gist.md | head", "description": "Locate the theory errors"}`
+
+  ```
+docs/theorie/memoire-de-travail.md:6:> (88–93 % à 118 jetons). Confondre ces trois régimes est l'erreur qui a fait lire un R² comme une
+docs/theorie/memoire-de-travail.md:46:n'améliore pas le tampon (il le dégrade parfois, 0,852 contre 0,945).
+docs/theorie/memoire-de-travail.md:80:   levier de R2.1 ; il rend 88–93 % à 118 jetons contre 10–13 % au document entier.
+docs/theorie/memoire-de-travail.md:83:4. **La citation est la preuve** : le 3B cite 43 %, le 0,5B jamais (0 %). Une réponse sans citation
+docs/theorie/memoire-de-travail.md:92:- **Une résolution d'entité apprise** : le filtre est un lexique de 23 modificateurs ; un modèle
+reports/rapport-r21-gist.md:151:voisine »). Il garde la phrase de l'entité **exacte**. Lexique de modificateurs : 15 mots avant, 8
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/theorie/memoire-de-travail.md')\ns = p.read_text()\n\ns = s.replace(\"(88–93 % à 118 jetons)\", \"(83–93 % à 118 jetons)\")\ns = s.replace(\"il rend 88–93 % à 118 jetons con … [2410 caractères tronqués]`
+
+  ```
+theorie ok
+r21 ok
+docs/theorie/memoire-de-travail.md:6:> (83–93 % à 118 jetons). Confondre ces trois régimes est l'erreur qui a fait lire un R² comme une
+docs/theorie/memoire-de-travail.md:85:   levier de R2.1 ; il rend 83–93 % à 118 jetons contre 10–13 % au document entier.
+docs/theorie/memoire-de-travail.md:88:4. **La citation est la preuve** — quand elle est mesurable : le gist cite sa section (90 %), le
+docs/theorie/memoire-de-travail.md:99:- **Une résolution d'entité apprise** : le filtre est un lexique de 22 modificateurs ; un modèle
+reports/rapport-r21-gist.md:151:voisine »). Il garde la phrase de l'entité **exacte**. Lexique de modificateurs : 14 mots avant, 8
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 145,185p reports/rapport-r21-gist.md", "description": "Read the filter section to rewrite"}`
+
+  ```
+### 3 quinquies. Le filtre d'entités, sans oracle (ajouté le 04/12)
+
+Le gist de § 3 est **extractif** : il sait où est le fait. Un **filtre classique** ne le sait pas. Il
+prend l'entité de la question (« sceau de la maison »), trouve ses occurrences, et **écarte** celles
+qu'un modificateur change — avant (« ancien sceau de la maison ») ou après (« le sceau de la maison
+voisine »). Il garde la phrase de l'entité **exacte**. Lexique de modificateurs : 14 mots avant, 8
+après (`tools/r21_filtre.py`).
+
+| bras | correct | citation §2 | code inventé | jetons d'entrée |
+|---|---:|---:|---:|---:|
+| `filtre` (la phrase exacte) | **0,933** | 0,333 | 0,000 | **118** |
+| `filtre_section` (phrase exacte + dernière section) | 0,833 | 0,000 | 0,000 | 493 |
+| `bm25` (top-1 lexical) | 0,933 | 0,333 | 0,000 | 118 |
+| `bm25_top3` (les trois mentions, adjacentes) | **1,000** | 0,100 | 0,000 | 168 |
+| `full` (le document entier) | 0,133 | 0,100 | 0,867 | 4 823 |
+| `closed_book` | 0,000 | 0,000 | 0,000 | 100 |
+
+**L'instrument.** Le filtre retrouve **30/30** la phrase qui contient le vrai code (précision 1,000),
+sur 30 phrases exactes. Il ne connaît ni le code ni sa position : il applique une règle d'enti
+… [1390 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-r21-gist.md')\ns = p.read_text()\nold = \"\"\"| bras | correct | citation §2 | code inventé | jetons d'entrée |\n|---|---:|---:|---:|---:|\n| `filtre` (la phrase  … [4814 caractères tronqués]`
+
+  ```
+ok
+9:> (lexique de modificateurs, **sans oracle**) retrouve **30/30** la phrase exacte et rend **88,3 %** à
+10:> **118 jetons** — contre 13,3 % pour le document entier (4 823) ; **88,3 % sur deux graines** (60
+11:documents), contre 10,0 % au document entier. Le gist oracle (93,3 %, citation 90,0 %) fait aussi
+171:**Lecture.** Le filtre rend **88,3 %** à **118 jetons**, sans oracle — le gist n'est pas nécessaire.
+174:lexical ne l'explique pas). `bm25_top3` (les trois mentions **adjacentes**) : **98,3 %** — quand les
+175:concurrents sont sous ses yeux, le modèle compare les qualificatifs. Le document entier : **10,0 %**.
+210:| les trois mentions **adjacentes** | 168 | **98,3 %** |
+214:| le document entier | 4 823 | **10,0 %** |
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 4,12p reports/rapport-r21-gist.md; echo \"---\"; sed -n 200,216p reports/rapport-r21-gist.md", "description": "Read the verdict and the context table"}`
+
+  ```
+> **Verdict** : ✅ **la désambiguïsation est le levier, et un filtre classique la fait.** Le modèle
+> **résout** l'entité quand les concurrents sont **adjacents** (les trois mentions se suivent :
+> **100 %**) ou **absents** (le fait seul : **94,4 %**), et **échoue** quand du texte les **sépare**
+> (fait proche + deux quasi-appariements : **4,4 %** ; document entier : **13,3 %**). La distance au
+> fait coûte 11 points, la **séparation** des concurrents **90**. Un **filtre d'entités** classique
+> (lexique de modificateurs, **sans oracle**) retrouve **30/30** la phrase exacte et rend **88,3 %** à
+> **118 jetons** — contre 13,3 % pour le document entier (4 823) ; **88,3 % sur deux graines** (60
+documents), contre 10,0 % au document entier. Le gist oracle (93,3 %, citation 90,0 %) fait aussi
+bien ; le filtre, lui, ne sait pas où est le fait. Closed-book **0 %** (100 % de
+---
+**À § 6, c'est la récence qui décide.** Le fait déplacé en section 6 : **17 échecs sur 27** prennent le
+code de « l'ancien sceau » (section 7), le quasi-appariement **le plus proche de la question** —
+92,6 % des échecs tombent sur un quasi-appariement, contre 50,0 % quand le fait est en § 2. Ce n'est
+pas une mémoire 
+… [648 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 4,14p reports/rapport-r21-gist.md", "description": "Read the full verdict block"}`
+
+  ```
+> **Verdict** : ✅ **la désambiguïsation est le levier, et un filtre classique la fait.** Le modèle
+> **résout** l'entité quand les concurrents sont **adjacents** (les trois mentions se suivent :
+> **100 %**) ou **absents** (le fait seul : **94,4 %**), et **échoue** quand du texte les **sépare**
+> (fait proche + deux quasi-appariements : **4,4 %** ; document entier : **13,3 %**). La distance au
+> fait coûte 11 points, la **séparation** des concurrents **90**. Un **filtre d'entités** classique
+> (lexique de modificateurs, **sans oracle**) retrouve **30/30** la phrase exacte et rend **88,3 %** à
+> **118 jetons** — contre 13,3 % pour le document entier (4 823) ; **88,3 % sur deux graines** (60
+documents), contre 10,0 % au document entier. Le gist oracle (93,3 %, citation 90,0 %) fait aussi
+bien ; le filtre, lui, ne sait pas où est le fait. Closed-book **0 %** (100 % de
+> refus) ; wrong-gist **0 %**.
+> **Dispositif** : 30 documents français **synthétiques** de **12 sections** (~4 800 jetons) construits
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-r21-gist.md')\ns = p.read_text()\nold = \"\"\"> **Verdict** : ✅ **la désambiguïsation est le levier, et un filtre classique la fait.** Le modèle\n> **résout** l'e … [2156 caractères tronqués]`
+
+  ```
+ok
+> **Verdict** : ✅ **la désambiguïsation est le levier, et un filtre classique la fait.** Le modèle
+> **résout** l'entité quand les concurrents sont **adjacents** (les trois mentions se suivent :
+> **98,3 %**) ou **absents** (le fait seul : **94,4 %**), et **échoue** quand du texte les **sépare**
+> (fait proche + deux quasi-appariements : **4,4 %** ; document entier : **10,0 %**). La distance au
+> fait coûte 11 points, la **séparation** des concurrents **90**. Un **filtre d'entités** classique
+> (lexique de modificateurs, **sans oracle**) retrouve **30/30** la phrase exacte et rend **88,3 %** à
+> **118 jetons** (60 documents), contre **10,0 %** pour le document entier (4 823). Le gist oracle
+> (93,3 %, citation 90,0 %) fait un peu mieux ; le filtre, lui, ne sait pas où est le fait.
+> Closed-book **0 %** (100 % de refus) ; wrong-gist **0 %**.
+12:> Closed-book **0 %** (100 % de refus) ; wrong-gist **0 %**.
+217:la présence des concurrents seule (100 % à 168) : c'est leur **séparation**.
+229:- **Closed-book** : **0 % de bonnes réponses, 100 % de refus** (« inconnu ») — sans le texte, le
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-r21-gist.md')\ns = p.read_text().replace(\"la présence des concurrents seule (100 % à 168)\", \"la présence des concurrents seule (98,3 % à 168)\")\np.write_text( … [187 caractères tronqués]`
+
+  ```
+ok
+17:> Qwen2.5-3B-Instruct (bf16, greedy, 64 jetons) ; six bras ; une graine.
+24:> l'emplacement du fait, un seul modèle, n = 30, une seule graine.
+49:**Les six bras.**
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"Un seul modèle\\|32 sections\\|plus de distance\" reports/rapport-r21-gist.md; sed -n 17,25p reports/rapport-r21-gist.md", "description": "Locate the stale R2.1 claims"}`
+
+  ```
+261:- Un seul modèle, un seul corpus, une seule langue, un seul type de question.
+273:3. **Plus de distance** : 32 sections (~8 000 jetons), où le contexte long devrait décrocher.
+> Qwen2.5-3B-Instruct (bf16, greedy, 64 jetons) ; six bras ; une graine.
+> **Contrôles** : `closed_book` (question seule), `wrong_gist` (le gist d'un autre document), position
+> du fait (`full6`, `full_last`), citation de la section, et le **coût en jetons d'entrée** mesuré
+> pour chaque bras.
+> **JSON** : [`r21-gist.json`](r21-gist.json) · [`r21-analyse.json`](r21-analyse.json) · [`r21-gist-isolement.json`](r21-gist-isolement.json) · [`r21-gist-seed2.json`](r21-gist-seed2.json) · [`r21-gist-seed3.json`](r21-gist-seed3.json) · [`r21-gist-isolement-05b.json`](r21-gist-isolement-05b.json) · [`r21-filtre.json`](r21-filtre.json) · **Outils** :
+> [`../tools/r21_gist.py`](../tools/r21_gist.py), [`../tools/r21_analyse.py`](../tools/r21_analyse.py), [`../tools/r21_filtre.py`](../tools/r21_filtre.py).
+> **Ce qui pourrait le rendre faux** : voir § 6 — documents synthétiques, gist **extractif** qui connaît
+> l'emplacement du fait, un seul modèle, n = 30, une seule graine.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-r21-gist.md')\ns = p.read_text()\ns = s.replace(\"> Qwen2.5-3B-Instruct (bf16, greedy, 64 jetons) ; six bras ; une graine.\",\n              \"> Qwen2.5-3B et 0,5 … [1454 caractères tronqués]`
+
+  ```
+ok
+25:> l'emplacement du fait, deux modèles, n = 30 à 90 selon les bras, 1 à 3 graines.
+93:comparaison des deux modèles est une comparaison de deux échecs différents, pas un classement.
+274:3. **Plus de concurrents séparés** : un document où les mentions concurrentes sont éloignées du fait, à distance de fait constante — le facteur mesuré, pas la longueur.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 20,23p reports/rapport-r21-gist.md", "description": "Read the JSON header line"}`
+
+  ```
+> du fait (`full6`, `full_last`), citation de la section, et le **coût en jetons d'entrée** mesuré
+> pour chaque bras.
+> **JSON** : [`r21-gist.json`](r21-gist.json) · [`r21-analyse.json`](r21-analyse.json) · [`r21-gist-isolement.json`](r21-gist-isolement.json) · [`r21-gist-seed2.json`](r21-gist-seed2.json) · [`r21-gist-seed3.json`](r21-gist-seed3.json) · [`r21-gist-isolement-05b.json`](r21-gist-isolement-05b.json) · [`r21-filtre.json`](r21-filtre.json) · **Outils** :
+> [`../tools/r21_gist.py`](../tools/r21_gist.py), [`../tools/r21_analyse.py`](../tools/r21_analyse.py), [`../tools/r21_filtre.py`](../tools/r21_filtre.py).
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-r21-gist.md')\ns = p.read_text()\ns = s.replace(\"· [`r21-filtre.json`](r21-filtre.json) · **Outils** :\",\n              \"· [`r21-filtre.json`](r21-filtre.json) … [306 caractères tronqués]`
+
+  ```
+ok
+22:> **JSON** : [`r21-gist.json`](r21-gist.json) · [`r21-analyse.json`](r21-analyse.json) · [`r21-gist-isolement.json`](r21-gist-isolement.json) · [`r21-gist-seed2.json`](r21-gist-seed2.json) · [`r21-gist-seed3.json`](r21-gist-seed3.json) · [`r21-gist-isolement-05b.json`](r21-gist-isolement-05b.json) · [`r21-filtre.json`](r21-filtre.json) · [`r21-filtre-seed2.json`](r21-filtre-seed2.json) ·
+  ✅ 5805 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 51 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-04)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"un seul modèle\\|plus dur\\|ne s'applique pas\\|LoRA prolonge\\|Les mots réels\\|Le 3B\\|7B\" reports/rapport-memoire-contenu.md | head -12", "description": "Locate the content fiche's stale claims"}`
+
+  ```
+25:> porteurs de sens), la sonde est linéaire, un seul modèle.
+66:### 3 bis. Le 3B : la taille porte le contenu (ajouté le 04/12)
+69:l'échelle du modèle, sans gain à choisir — le contrôle de précision de N5-k-scala ne s'applique pas
+78:**Lecture.** Le 3B lit le contenu **beaucoup mieux** : +0,25 à k=1, +0,13 à k=2, +0,12 avec le tampon.
+98:**Lecture.** Les mots réels sont **plus lisibles** : +0,09 à k=1, +0,04 à k=2 ; et l'entraînement
+114:**Le LoRA prolonge un peu.** Il porte k=1 à **0,904**, k=2 à **0,306** (le double de la part au-dessus
+118:**Ce que cela dit pour R2.1.** Retenir **qui** est plus dur que retenir **combien**. C'est pourquoi le
+130:3. **Un seul modèle** (0,5 B, 24 couches) : le 3B ou le 7B déplacerait la courbe.
+133:5. **16 classes, pas 16 000** : un vocabulaire réel rend le problème plus dur, pas plus facile.
+144:1. **Les mots réels** : remplacer les 16 ids par 16 mots porteurs de sens, et mesurer la même courbe.
+149:4. **Le 3B** : la même courbe, à gain calibré, pour voir si le contenu tient plus loin.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-memoire-contenu.md')\ns = p.read_text()\ns = s.replace(\"> porteurs de sens), la sonde est linéaire, un seul modèle.\",\n              \"> porteurs de sens), la s … [3370 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 906 fiche(s) · 1389 JSON · 137 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 5805 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 51 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-04)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"0,293\\|manque de points\\|indépendant de la langue\\|−17\" reports/rapport-chef-v14-3b.md | head", "description": "Locate the chef v14 fixes"}`
+
+  ```
+6:> articles depuis les états **français** : **R² +0,390** (7 dhātu, ACP 16) et **+0,293** (ACP 6),
+11:> **lecteur de contenu, indépendant de la langue**.
+45:à **−17** (le décalage de distribution, pas la sémantique). La standardisation et l'ACP sont
+53:| 7 dhātu | 6 | +0,216 | +0,293 | −0,044 (0,005) | +0,304 | −0,095 (0,005) |
+68:   décodage « partiel » du grain fin (LOO −0,045 à ACP 16) venait du **manque de points** (n = 30,
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 4,12p reports/rapport-chef-v14-3b.md; echo \"---\"; sed -n 62,72p reports/rapport-chef-v14-3b.md", "description": "Read the chef v14 verdict and reading"}`
+
+  ```
+> **Verdict** : ✅ **le chef tient sur des articles tenus à l'écart, et il traverse la langue.** Un
+> modèle linéaire entraîné sur les états **anglais** de 30 articles prédit la signature V14 de ces
+> articles depuis les états **français** : **R² +0,390** (7 dhātu, ACP 16) et **+0,293** (ACP 6),
+> contre un nul de **−0,110** (**p 0,005**) ; l'inverse (FR→EN) donne **+0,424 / +0,304**. Les
+> **14 atomes** transfèrent aussi (**+0,357 / +0,231**). Surtout, le **contrôle d'appariement** — les
+> états français testés contre une cible **mélangée** — tombe à **−0,116** (p 0,005) : le chef rend la
+> cible **de l'article**, pas un thème moyen. Le port `v14` n'est donc pas une sonde : c'est un
+> **lecteur de contenu, indépendant de la langue**.
+> **Dispositif** : les états `z` de `work/sonde-3b` (Qwen2.5-3B-Instruct, 30 articles de la DUDH,
+---
+1. **Le transfert tient, et il est fort.** +0,390 (7 dhātu, ACP 16) et +0,424 dans l'autre sens : un
+   chef linéaire entraîné sur une langue rend la cible de l'autre. Le port `v14` est viable.
+2. **Le contrôle d'appariement tranche.** Contre une cible **mélangée**, le même chef tombe à
+   **−0,116** : il rend la cible **de l'article**, pas un thème mo
+… [564 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-chef-v14-3b.md')\ns = p.read_text()\ns = s.replace(\"articles depuis les états **français** : **R² +0,390** (7 dhātu, ACP 16) et **+0,293** (ACP 6),\\n> contre un … [1021 caractères tronqués]`
+
+  ```
+ok
+7:> contre des nuls de **−0,110** et **−0,044** (**p 0,005** pour les deux) ; l'inverse (FR→EN) donne **+0,424 / +0,304**. Les
+11:> **lecteur de contenu qui traverse FR↔EN**.
+45:à **−17** (le décalage de distribution, pas la sémantique ; première version non conservée). La standardisation et l'ACP sont
+53:| 7 dhātu | 6 | +0,216 | +0,293 | −0,044 (0,005) | +0,304 | −0,095 (0,005) |
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"R² vaut\\|−5\" docs/theorie/memoire-de-travail.md | head -3", "description": "Check the theory's R² claim"}`
+
+  ```
+35:**Le corollaire méthodologique.** Le R² d'une sonde ridge ajustée sur une cible bruitée vaut −5 sans
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/theorie/memoire-de-travail.md')\ns = p.read_text()\ns = s.replace(\"Le R² d'une sonde ridge ajustée sur une cible bruitée vaut −5 sans\",\n              \"Le R² d'une sonde  … [287 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 906 fiche(s) · 1389 JSON · 137 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 5805 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 51 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-04)
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit des corrections de la revue du jour
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-r21-gist.md reports/rapport-memoire-contenu.md reports/rapport-chef-v14-3b.md docs/theorie/memoire-de-travail.md docs/pilotage/references-non-regression.md docs/pilotage/en-cours.md journal/2026-12-04/memoire. … [512 caractères tronqués]`
+
+  ```
+started background job bash-769
+  ```
+
+- **job_output** `{"job_id": "bash-769", "timeout_ms": 300000, "wait": true}`

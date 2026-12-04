@@ -4,11 +4,11 @@
 > **Verdict** : ✅ **le chef tient sur des articles tenus à l'écart, et il traverse la langue.** Un
 > modèle linéaire entraîné sur les états **anglais** de 30 articles prédit la signature V14 de ces
 > articles depuis les états **français** : **R² +0,390** (7 dhātu, ACP 16) et **+0,293** (ACP 6),
-> contre un nul de **−0,110** (**p 0,005**) ; l'inverse (FR→EN) donne **+0,424 / +0,304**. Les
+> contre des nuls de **−0,110** et **−0,044** (**p 0,005** pour les deux) ; l'inverse (FR→EN) donne **+0,424 / +0,304**. Les
 > **14 atomes** transfèrent aussi (**+0,357 / +0,231**). Surtout, le **contrôle d'appariement** — les
 > états français testés contre une cible **mélangée** — tombe à **−0,116** (p 0,005) : le chef rend la
 > cible **de l'article**, pas un thème moyen. Le port `v14` n'est donc pas une sonde : c'est un
-> **lecteur de contenu, indépendant de la langue**.
+> **lecteur de contenu qui traverse FR↔EN**.
 > **Dispositif** : les états `z` de `work/sonde-3b` (Qwen2.5-3B-Instruct, 30 articles de la DUDH,
 > couche 30, moyenne des positions, 2 langues) et la cible V14 du texte **anglais** ; ridge
 > (λ = 10) sur une ACP **apprise sur l'entraînement** (6 ou 16 composantes), standardisation et
@@ -42,7 +42,7 @@ atomes de la même matière.
 
 **Le piège corrigé.** La première version standardisait le test avec ses **propres** statistiques :
 en EN→FR, les états des deux langues n'ont ni la même moyenne ni le même écart-type, et le R² tombait
-à **−17** (le décalage de distribution, pas la sémantique). La standardisation et l'ACP sont
+à **−17** (le décalage de distribution, pas la sémantique ; première version non conservée). La standardisation et l'ACP sont
 maintenant **apprises sur l'entraînement** et appliquées au test.
 
 ## 3. Résultats

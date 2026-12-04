@@ -126,6 +126,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `24001907` | Tu travailles dans le dépôt | 2026-11-05 19:25 | 1.4 h | 1 | 141 | 1 | 0 | [rapport](sessions/24001907-4f19-4ea5-87f6-98334496719f/rapport.md) |
 | `24529ced` | Tu travailles dans le dépôt | 2026-11-05 19:25 | 1.5 h | 1 | 97 | 0 | 0 | [rapport](sessions/24529ced-6556-4491-9633-9401c2dffb0c/rapport.md) |
 | `24e34ad3` | Tu travailles dans /home/stephane/Data13 | 2026-11-14 09:53 | 1.5 h | 1 | 165 | 5 | 0 | [rapport](sessions/24e34ad3-f423-4394-bb1c-74a6930a57e5/rapport.md) |
+| `27b4637b` | Chantier préféré en recherche fondamentale | 2026-12-04 12:36 | 0.1 h | 3 | 623 | 15 | 23 | [rapport](sessions/27b4637b-ffe3-4a94-a61c-a99716558c9d/rapport.md) |
 | `27c99b10` | Tu écris un tokenizer BPE | 2026-09-25 19:40 | 0.2 h | 1 | 54 | 1 | 0 | [rapport](sessions/27c99b10-c57e-4599-a23a-f7b1a54c17a1/rapport.md) |
 | `29ad180d` | Session structures CPU analyseur rôles | 2026-11-02 16:14 | 48.3 h | 18 | 430 | 17 | 42 | [rapport](sessions/29ad180d-38a5-4481-a9a7-ec6ab31c895f/rapport.md) |
 | `2abacbb9` | Optimisation Drave natif par adressage Huffman | 2026-11-24 07:38 | 0.0 h | 6 | 483 | 19 | 34 | [rapport](sessions/2abacbb9-10cb-4862-923d-18bf7068bef9/rapport.md) |
@@ -175,7 +176,7 @@ de la session ; le `digest.md` voisin en donne le verbatim complet.
 | `599e9c0e` | Tu travailles dans /home/stephane/Data13 | 2026-11-06 21:13 | 1.1 h | 1 | 107 | 2 | 0 | [rapport](sessions/599e9c0e-4252-43ca-a89a-3886d723c379/rapport.md) |
 | `5c1bbea7` | Tu es relecteur ADVERSE. Tu | 2026-10-02 09:52 | 0.1 h | 1 | 52 | 0 | 0 | [rapport](sessions/5c1bbea7-1d14-47b6-a48c-fea15f2b857e/rapport.md) |
 | `5ce3f080` | Tu es relecteur ADVERSARIAL dans | 2026-09-30 15:32 | 0.3 h | 1 | 77 | 9 | 0 | [rapport](sessions/5ce3f080-2d3d-467a-8ee1-df697f3f3e68/rapport.md) |
-| `633dfc38` | Chantier préféré en recherche fondamentale | 2026-12-03 22:25 | 14.1 h | 3 | 691 | 19 | 32 | [rapport](sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/rapport.md) |
+| `633dfc38` | Chantier préféré en recherche fondamentale | 2026-12-03 22:25 | 14.3 h | 3 | 732 | 19 | 33 | [rapport](sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/rapport.md) |
 | `63d4c619` | Tu travailles dans le dépôt | 2026-11-05 13:11 | 0.6 h | 1 | 70 | 1 | 0 | [rapport](sessions/63d4c619-63e8-41b9-a183-5c6f1ac05a21/rapport.md) |
 | `65495a29` | Tu travailles dans le dépôt | 2026-11-05 13:16 | 1.2 h | 1 | 93 | 1 | 0 | [rapport](sessions/65495a29-10c0-4571-96be-e7729f1efebf/rapport.md) |
 | `6551e4dc` | Tu es un relecteur adverse. | 2026-10-01 11:57 | 0.1 h | 1 | 63 | 2 | 0 | [rapport](sessions/6551e4dc-b73d-4df7-8fc4-b8c9fdbb0688/rapport.md) |

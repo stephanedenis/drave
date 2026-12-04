@@ -93,7 +93,7 @@
 | documents de `docs/` | **137** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
-| dernière passe | **04/12 02 h 07** : passe **complète** — **95/97**, 2 rouges **tolérées** (`indice`, `melange`) ; `sessions`, `tableaux`, `document`, `vision`, `bloc-tableaux` **vertes** | `work/portes/nuit-full/registre.txt` (local) — lire `awk '$1 ~ /^porte-/ && $2'` |
+| dernière passe | **04/12 02 h 07** : passe **complète** — **95/97**, 2 rouges **tolérées** (`indice`, `melange`) ; `sessions`, `tableaux`, `document`, `vision`, `bloc-tableaux` **vertes** ; sous-ensembles **12/12** | `work/portes/nuit-full/registre.txt` (local) — lire `awk '$1 ~ /^porte-/ && $2'` |
 
 ## Les chantiers et leurs bloquants
 

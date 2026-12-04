@@ -22,7 +22,7 @@
 > [`memoire-contenu/`](memoire-contenu/) · **3B** : [`memoire-contenu-3b.json`](memoire-contenu-3b.json) et
 > [`memoire-contenu-3b/`](memoire-contenu-3b/) · **Mots réels** : [`memoire-contenu-mots.json`](memoire-contenu-mots.json) · **Outil** : [`../tools/memoire_contenu.py`](../tools/memoire_contenu.py).
 > **Ce qui pourrait le rendre faux** : voir § 5 — les 16 jetons sont arbitraires (pas des mots
-> porteurs de sens), la sonde est linéaire, un seul modèle.
+> porteurs de sens), la sonde est linéaire, deux modèles (0,5B, 3B).
 
 ## 1. La question
 
@@ -66,8 +66,8 @@ mesuré par 10 tirages d'étiquettes mélangées.*
 ### 3 bis. Le 3B : la taille porte le contenu (ajouté le 04/12)
 
 Le même banc sur **Qwen2.5-3B-Instruct** (bf16 ; l'injection est l'**embarquement du jeton**, donc à
-l'échelle du modèle, sans gain à choisir — le contrôle de précision de N5-k-scala ne s'applique pas
-ici), 3 graines :
+l'échelle du modèle, sans gain à choisir — le contrôle de **gain** de N5-k-scala ne s'applique pas
+ici ; la **précision**, elle, diffère (fp32 / bf16) et n'est pas contrôlée), 3 graines :
 
 | k | 0,5B (fp32) | 3B (bf16) | au-dessus du hasard (0,5B / 3B) |
 |---:|---:|---:|---:|
@@ -80,6 +80,11 @@ Normalisé au-dessus du hasard, le contenu à k=2 passe de **0,10** à **0,23** 
 différence de **représentation** : la taille ne portait pas le **scalaire** (N5-k-scala : la parité
 revenait à gain calibré), elle porte le **contenu**. Un identifiant de 16 classes trouve dans l'état
 d'un 3B un code plus riche que dans celui d'un 0,5B.
+
+**Le LoRA, au 3B, ne prolonge pas** : il baisse le gelé (0,962 / 0,227 contre 0,977 / 0,281) et
+n'améliore que le tampon (0,620 contre 0,510). Le gain d'entraînement observé sur le 0,5B (k=2 :
+0,306 contre 0,156) n'est pas reproduit sur le 3B : à cette taille, la lecture gelée est déjà au
+plafond du banc.
 
 **Ce que cela change pour la lecture.** La mémoire d'une **entité** n'est pas hors de portée par
 principe : elle est hors de portée à 0,5B, et le 3B la lit deux fois mieux à deux pas. Le levier de
@@ -111,9 +116,10 @@ ne survit pas deux pas.
 identifiant de 16 classes **ne se copie pas** comme une amplitude : l'état additionne les
 embarquements, et le classifieur doit séparer le jeton d'il y a deux pas de celui du présent.
 
-**Le LoRA prolonge un peu.** Il porte k=1 à **0,904**, k=2 à **0,306** (le double de la part au-dessus
-du hasard), et ne fait rien à k=4 (0,092). C'est le même geste que sur le scalaire : il rachète une
-partie d'un pas, pas l'horizon.
+**Le LoRA prolonge un peu — au 0,5B.** Il porte k=1 à **0,904**, k=2 à **0,306** (le double de la
+part au-dessus du hasard), et ne fait rien à k=4 (0,092). Au 3B, il ne prolonge pas (0,962 / 0,227
+contre 0,977 / 0,281 gelé). C'est le même geste que sur le scalaire : il rachète une partie d'un pas,
+pas l'horizon — et seulement quand la lecture gelée n'est pas déjà au plafond.
 
 **Ce que cela dit pour R2.1.** Retenir **qui** est plus dur que retenir **combien**. C'est pourquoi le
 levier du lecteur n'est pas un tampon plus grand, mais un **filtre** : la fiche R2.1 montre que le
@@ -127,10 +133,10 @@ n'a pas à porter 16 identifiants, il n'en garde qu'un.
    ou des jetons orthogonaux par construction, changerait les chiffres.
 2. **La sonde est linéaire** : un code non linéaire (produit, porte) serait invisible ; le contenu
    pourrait être là sans être linéairement séparable.
-3. **Un seul modèle** (0,5 B, 24 couches) : le 3B ou le 7B déplacerait la courbe.
+3. **Deux modèles** (0,5 B, 3 B) : le 7B n'est pas testé ; il déplacerait peut-être la courbe.
 4. **Le tampon additionne l'embarquement** (pas de canal dédié) : c'est un choix ; un canal séparé
    rendrait la lecture plus facile, et le 0,392 est un **plancher** du tampon.
-5. **16 classes, pas 16 000** : un vocabulaire réel rend le problème plus dur, pas plus facile.
+5. **16 classes, pas 16 000** : un vocabulaire réel rend le problème **plus facile** (0,818 / 0,193 contre 0,725 / 0,156) ; un vocabulaire de 16 000 le rendrait plus dur.
 
 ## 6. Limites
 
@@ -141,9 +147,9 @@ n'a pas à porter 16 identifiants, il n'en garde qu'un.
 
 ## 7. Suite
 
-1. **Les mots réels** : remplacer les 16 ids par 16 mots porteurs de sens, et mesurer la même courbe.
+1. **Le 7B** : la même courbe, sur un modèle plus grand, pour voir si le contenu continue de croître.
 2. **Le canal dédié** : un tampon sur des canaux propres (pas une addition), pour séparer le plancher
    du tampon de son plafond.
 3. **Le filtre** : un store d'entités qui retire les concurrents, mesuré sur les quasi-appariements
    de R2.1 — le vrai levier.
-4. **Le 3B** : la même courbe, à gain calibré, pour voir si le contenu tient plus loin.
+4. **Le canal dédié** : un tampon sur des canaux propres (pas une addition d'embarquements), pour séparer le plancher du plafond.

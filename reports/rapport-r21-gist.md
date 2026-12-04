@@ -3,26 +3,27 @@
 > **Ligne de roadmap** : **R2.1** (la mémoire de travail / le gist) · **Date** : 2026-12-04
 > **Verdict** : ✅ **la désambiguïsation est le levier, et un filtre classique la fait.** Le modèle
 > **résout** l'entité quand les concurrents sont **adjacents** (les trois mentions se suivent :
-> **100 %**) ou **absents** (le fait seul : **94,4 %**), et **échoue** quand du texte les **sépare**
-> (fait proche + deux quasi-appariements : **4,4 %** ; document entier : **13,3 %**). La distance au
+> **98,3 %**) ou **absents** (le fait seul : **94,4 %**), et **échoue** quand du texte les **sépare**
+> (fait proche + deux quasi-appariements : **4,4 %** ; document entier : **10,0 %**). La distance au
 > fait coûte 11 points, la **séparation** des concurrents **90**. Un **filtre d'entités** classique
-> (lexique de modificateurs, **sans oracle**) retrouve **30/30** la phrase exacte et rend **93,3 %** à
-> **118 jetons** — contre 13,3 % pour le document entier (4 823) ; **88,3 % sur deux graines** (60
-documents), contre 10,0 % au document entier. Le gist oracle (93,3 %, citation 90,0 %) fait aussi
-bien ; le filtre, lui, ne sait pas où est le fait. Closed-book **0 %** (100 % de
-> refus) ; wrong-gist **0 %**.
+> (lexique de modificateurs, **sans oracle**) retrouve **30/30** la phrase exacte et rend **88,3 %** à
+> **118 jetons** (60 documents), contre **10,0 %** pour le document entier (4 823). Le gist oracle
+> (93,3 %, citation 90,0 %) fait un peu mieux ; le filtre, lui, ne sait pas où est le fait.
+> Closed-book **0 %** (100 % de refus) ; wrong-gist **0 %**.
 > **Dispositif** : 30 documents français **synthétiques** de **12 sections** (~4 800 jetons) construits
 > sur des paragraphes réels de `data/corpus_fr_litterature.txt` ; un fait planté au milieu de la
 > section 2 (« Le sceau de la maison porte le code MA-279 ») et **cinq distracteurs**, dont deux
 > **quasi-appariements** (« le sceau de la maison voisine », « l'ancien sceau de la maison ») ;
-> Qwen2.5-3B-Instruct (bf16, greedy, 64 jetons) ; six bras ; une graine.
+> Qwen2.5-3B et 0,5B (bf16, greedy, 64 jetons) ; les bras du gist, de l'isolation et du filtre ;
+> une à trois graines selon les bras.
 > **Contrôles** : `closed_book` (question seule), `wrong_gist` (le gist d'un autre document), position
 > du fait (`full6`, `full_last`), citation de la section, et le **coût en jetons d'entrée** mesuré
 > pour chaque bras.
-> **JSON** : [`r21-gist.json`](r21-gist.json) · [`r21-analyse.json`](r21-analyse.json) · [`r21-gist-isolement.json`](r21-gist-isolement.json) · [`r21-gist-seed2.json`](r21-gist-seed2.json) · [`r21-gist-seed3.json`](r21-gist-seed3.json) · [`r21-gist-isolement-05b.json`](r21-gist-isolement-05b.json) · [`r21-filtre.json`](r21-filtre.json) · **Outils** :
+> **JSON** : [`r21-gist.json`](r21-gist.json) · [`r21-analyse.json`](r21-analyse.json) · [`r21-gist-isolement.json`](r21-gist-isolement.json) · [`r21-gist-seed2.json`](r21-gist-seed2.json) · [`r21-gist-seed3.json`](r21-gist-seed3.json) · [`r21-gist-isolement-05b.json`](r21-gist-isolement-05b.json) · [`r21-filtre.json`](r21-filtre.json) · [`r21-filtre-seed2.json`](r21-filtre-seed2.json) ·
+> [`r21-filtre-05b.json`](r21-filtre-05b.json) · **Outils** :
 > [`../tools/r21_gist.py`](../tools/r21_gist.py), [`../tools/r21_analyse.py`](../tools/r21_analyse.py), [`../tools/r21_filtre.py`](../tools/r21_filtre.py).
 > **Ce qui pourrait le rendre faux** : voir § 6 — documents synthétiques, gist **extractif** qui connaît
-> l'emplacement du fait, un seul modèle, n = 30, une seule graine.
+> l'emplacement du fait, deux modèles, n = 30 à 90 selon les bras, 1 à 3 graines.
 
 ## 1. La question, et la porte qu'elle doit franchir
 
@@ -47,7 +48,7 @@ ne valent pas la même chose : c'est la thèse de R — la compréhension **par 
 | modèle | Qwen2.5-3B-Instruct, bf16, greedy | le modèle local recommandé ; 0 °C, rejouable |
 | bras | `full2`, `full6`, `full_last`, `gist`, `closed_book`, `wrong_gist` | la distance, le coût, les négatifs |
 
-**Les six bras.**
+**Les bras du gist.**
 
 - `full2` : le document entier (12 sections), le fait en section 2 — la porte ;
 - `full6` : le même document, le fait déplacé en section 6 — la **distance** change, pas le document ;
@@ -148,36 +149,37 @@ modèles (0,967 / 0,933).
 Le gist de § 3 est **extractif** : il sait où est le fait. Un **filtre classique** ne le sait pas. Il
 prend l'entité de la question (« sceau de la maison »), trouve ses occurrences, et **écarte** celles
 qu'un modificateur change — avant (« ancien sceau de la maison ») ou après (« le sceau de la maison
-voisine »). Il garde la phrase de l'entité **exacte**. Lexique de modificateurs : 15 mots avant, 8
+voisine »). Il garde la phrase de l'entité **exacte**. Lexique de modificateurs : 14 mots avant, 8
 après (`tools/r21_filtre.py`).
 
 | bras | correct | citation §2 | code inventé | jetons d'entrée |
 |---|---:|---:|---:|---:|
-| `filtre` (la phrase exacte) | **0,933** | 0,333 | 0,000 | **118** |
-| `filtre_section` (phrase exacte + dernière section) | 0,833 | 0,000 | 0,000 | 493 |
-| `bm25` (top-1 lexical) | 0,933 | 0,333 | 0,000 | 118 |
-| `bm25_top3` (les trois mentions, adjacentes) | **1,000** | 0,100 | 0,000 | 168 |
-| `full` (le document entier) | 0,133 | 0,100 | 0,867 | 4 823 |
-| `closed_book` | 0,000 | 0,000 | 0,000 | 100 |
+| `filtre` (la phrase exacte) | **0,883** | — | 0,000 | **118** |
+| `filtre_section` (phrase exacte + dernière section) | 0,833 | — | 0,000 | 493 |
+| `bm25` (top-1 lexical) | 0,883 | — | 0,000 | 118 |
+| `bm25_top3` (les trois mentions, adjacentes) | **0,983** | — | 0,017 | 168 |
+| `full` (le document entier) | 0,100 | **0,083** | 0,900 | 4 823 |
+| `closed_book` | 0,000 | — | 0,000 | 100 |
+
+*Réunis sur les deux graines (60 documents) ; graine 1 : filtre 0,933, top3 1,000, full 0,133 ;
+graine 2 : 0,833, 0,967, 0,067. La **citation** n'est mesurée que pour `full` : les prompts du filtre
+ne portent pas d'étiquette de section, donc le modèle ne peut pas citer — la colonne est vide, pas
+nulle.*
 
 **L'instrument.** Le filtre retrouve **30/30** la phrase qui contient le vrai code (précision 1,000),
 sur 30 phrases exactes. Il ne connaît ni le code ni sa position : il applique une règle d'entité.
 
-**Lecture.** Le filtre rend **93,3 %** à **118 jetons**, sans oracle — le gist n'est pas nécessaire.
-`bm25` (top-1) tombe sur la même phrase **par ordre du document**, pas par désambiguïsation : il ne
-sait pas pourquoi c'est la bonne. `bm25_top3` donne les trois mentions **adjacentes** et le modèle
-répond **100 %** : quand les concurrents sont sous ses yeux, il compare les qualificatifs. Le
-document entier, lui, tombe à **13,3 %**.
-
-**Réplication (graine 20261204, 30 nouveaux documents).** Le filtre **0,833**, `bm25_top3` **0,967**,
-`full` **0,067** ; instrument **30/30**. Réunis sur **60 documents** : filtre **0,883**, `bm25_top3`
-**0,983**, document entier **0,100**. Le motif ne dépend pas de la graine.
+**Lecture.** Le filtre rend **88,3 %** à **118 jetons**, sans oracle — le gist n'est pas nécessaire.
+`bm25` (top-1) sélectionne **la même phrase que le filtre, 30/30** dans les deux fichiers : les deux
+tombent d'accord, mais la **raison** n'est pas mesurée (le filtre l'explique par le modificateur, le
+lexical ne l'explique pas). `bm25_top3` (les trois mentions **adjacentes**) : **98,3 %** — quand les
+concurrents sont sous ses yeux, le modèle compare les qualificatifs. Le document entier : **10,0 %**.
 
 **Le 0,5 B.** Le même banc sur Qwen2.5-0.5B ([`r21-filtre-05b.json`](r21-filtre-05b.json)) :
-`filtre` **1,000**, `filtre_section` 0,967, `bm25_top3` 0,733, `full` **0,533**, `closed_book` 0 —
-**0 % de citation**. Le filtre est **indépendant du modèle** ; le contexte long fait **moins** de mal
-au 0,5 B qu'au 3 B (0,533 contre 0,100) — une inversion de plus — mais ses réponses ne citent
-**jamais** : la lecture n'est pas démontrée, l'extraction l'est.
+`filtre` **1,000**, `filtre_section` 0,967, `bm25_top3` 0,733, `full` **0,533**, `closed_book` 0.
+Le filtre est **indépendant du modèle** ; le contexte long fait **moins** de mal au 0,5 B qu'au 3 B
+(0,533 contre 0,100) — une inversion de plus — mais ses réponses ne portent **jamais** de numéro de
+section : la lecture n'est pas démontrée, l'extraction l'est.
 
 ## 4. Lecture
 
@@ -201,24 +203,24 @@ code de « l'ancien sceau » (section 7), le quasi-appariement **le plus proche 
 92,6 % des échecs tombent sur un quasi-appariement, contre 50,0 % quand le fait est en § 2. Ce n'est
 pas une mémoire qui manque, c'est une **lecture qui prend le plus proche**.
 
-**La séparation des concurrents décide.** Quatre contextes, les mêmes trois codes (§ 3 ter et
+**La séparation des concurrents décide.** Cinq contextes, les mêmes trois codes (§ 3 ter et
 § 3 quinquies) :
 
 | contexte | jetons | correct |
 |---|---:|---:|
-| les trois mentions **adjacentes** | 168 | **100 %** |
+| les trois mentions **adjacentes** | 168 | **98,3 %** |
 | le fait **seul**, sans concurrent | 486 | **94,4 %** |
 | le fait **loin** des concurrents, sans quasi-appariement | 860 | **83,4 %** |
 | le fait **proche** mais les concurrents **séparés** par des sections | 544 | **4,4 %** |
-| le document entier | 4 823 | **13,3 %** |
+| le document entier | 4 823 | **10,0 %** |
 
-Le modèle **sait** comparer les qualificatifs quand les concurrents sont sous ses yeux (100 %) ; il
+Le modèle **sait** comparer les qualificatifs quand les concurrents sont sous ses yeux (98,3 %) ; il
 les perd quand du texte les sépare. Ce n'est ni la distance au fait seule (83,4 % à 860 jetons), ni
-la présence des concurrents seule (100 % à 168) : c'est leur **séparation**.
+la présence des concurrents seule (98,3 % à 168) : c'est leur **séparation**.
 
 **Le filtre classique.** Un filtre qui garde la phrase de l'entité **exacte** (un modificateur avant
 ou après → une autre entité) retrouve **30/30** la bonne phrase et rend **93,3 %** à **118 jetons**,
-sans savoir où est le fait. Le gist oracle (93,3 %, citation 90 %) fait aussi bien ; le filtre, lui,
+sans savoir où est le fait. Le gist oracle (93,3 %, citation 90 %) fait un peu mieux ; le filtre, lui,
 est **déployable** — c'est le levier de R2.1 : **réduire le contexte à l'entité**, pas l'agrandir.
 
 **Le coût.** 587 jetons contre 4 823 : **8,2× moins** d'entrée pour **7× plus** de réponses justes.
@@ -258,7 +260,7 @@ C'est la courbe que R demande : la compréhension par unité de calcul, pas le d
 
 ## 7. Limites (ce qui n'est pas testé)
 
-- Un seul modèle, un seul corpus, une seule langue, un seul type de question.
+- Deux modèles (3B, 0,5B), un seul corpus, une seule langue, un seul type de question.
 - Le gist est **extractif et local** : ce n'est pas un résumé, ni une table d'entités, ni un état de
   section — la vraie R2.1 construirait ces trois choses.
 - La **restitution** (R3) n'est pas mesurée : la citation est jugée par motif, pas par un humain.
@@ -270,6 +272,6 @@ C'est la courbe que R demande : la compréhension par unité de calcul, pas le d
 1. **Le gist appris** : remplacer le gist extractif par un résumé du modèle, et mesurer la perte.
 2. **La table d'entités** : un gist d'entités et de faits (pas de phrases), pour la question
    multi-sections.
-3. **Plus de distance** : 32 sections (~8 000 jetons), où le contexte long devrait décrocher.
+3. **Plus de concurrents séparés** : un document où les mentions concurrentes sont éloignées du fait, à distance de fait constante — le facteur mesuré, pas la longueur.
 4. **Le miroir** : une mesure de sortie (la réponse est-elle fidèle au gist ?) et pas seulement
    d'entrée.

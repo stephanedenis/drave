@@ -3,7 +3,7 @@
 > **En une ligne.** Un modèle ne « retient » pas : il **laisse passer** un écho de un ou deux pas, il
 > **lit** une structure quand on la lui donne (le tampon : k=8 à r 0,945), et il **échoue** quand des
 > entités concurrentes sont séparées par du texte — un **filtre classique** répare ce dernier point
-> (88–93 % à 118 jetons). Confondre ces trois régimes est l'erreur qui a fait lire un R² comme une
+> (83–93 % à 118 jetons). Confondre ces trois régimes est l'erreur qui a fait lire un R² comme une
 > mémoire. Les chiffres sont dans les fiches (liens en § 7) ; cette page est la **théorie**.
 
 ## 1. Les trois questions
@@ -32,7 +32,8 @@ Trois faits contraignent la théorie :
 3. **La taille porte le contenu** : le 3B lit **0,977** (k=1) et **0,281** (k=2) contre **0,725** et
    **0,156** pour le 0,5B. Un identifiant trouve dans un état plus riche un code plus lisible.
 
-**Le corollaire méthodologique.** Le R² d'une sonde ridge ajustée sur une cible bruitée vaut −5 sans
+**Le corollaire méthodologique.** Le R² d'une sonde ridge ajustée sur une cible bruitée vaut **≈ −5** (de −4,7 à −5,6 selon les
+tirages) sans
 que rien ne soit faux : il mesure l'**échelle** de la prédiction. C'est **r** (borné, insensible à
 l'échelle) qui dit si le signal est lu. La fiche N5 avait lu le R² et conclu « le réseau n'apprend
 pas » ; relue au r, la même prédiction donne R² −0,26 et **r +0,59**.
@@ -44,6 +45,11 @@ k=8 pour le scalaire, pour **zéro paramètre**. Le contenu, lui, remonte à **0
 **0,510** (3B) : l'état additionne les embarquements, et le classifieur doit séparer le jeton d'il y a
 deux pas de celui du présent. **La structure est le levier, l'entraînement ne l'est pas** : le LoRA
 n'améliore pas le tampon (il le dégrade parfois, 0,852 contre 0,945).
+
+**Le LoRA n'est pas le canal.** Pour le scalaire, il **dégrade** la lecture du tampon (0,852 contre
+0,945) ; pour le contenu, il l'**améliore** (0,392 → 0,477 au 0,5B ; 0,510 → 0,620 au 3B). La
+structure reste le levier, mais un apprentissage de **lecture** peut s'y ajouter — c'est la nuance de
+N5 : le réseau apprend à *lire* une mémoire, pas à *être* une mémoire.
 
 **Ce que cela impose.** La mémoire de travail n'est pas une capacité à entraîner : c'est un **canal**
 à écrire. Un modèle plus grand ne remplace pas le canal (la taille ne porte pas le scalaire) ; le
@@ -77,11 +83,13 @@ classique font aussi bien l'un que l'autre ; le second est déployable.
 1. **Ne pas compter sur la mémoire du modèle** : écrire la structure (le tampon, le gist) pour ce qui
    doit être retenu — et **mesurer** ce qu'elle rend (0,51 pour le contenu, pas 1,0).
 2. **Filtrer avant de générer** : un store d'entités (la phrase exacte, les qualificatifs) est le
-   levier de R2.1 ; il rend 88–93 % à 118 jetons contre 10–13 % au document entier.
+   levier de R2.1 ; il rend 83–93 % à 118 jetons contre 10–13 % au document entier.
 3. **Le modèle plus grand aide le contenu** (0,28 contre 0,16 à k=2) **et pas le scalaire** ; il ne
    dispense ni du canal ni du filtre.
-4. **La citation est la preuve** : le 3B cite 43 %, le 0,5B jamais (0 %). Une réponse sans citation
-   est une extraction, pas une lecture.
+4. **La citation est la preuve** — quand elle est mesurable : le gist cite sa section (90 %), le
+   document entier 8–10 %, le 0,5B jamais (0 %). Les bras du filtre ne portent pas d'étiquette de
+   section : leur citation n'est **pas** mesurée. Une réponse sans citation est une extraction, pas
+   une lecture.
 
 ## 6. Ce qui pourrait renverser cette page
 
@@ -89,7 +97,7 @@ classique font aussi bien l'un que l'autre ; le second est déployable.
   invisible et changerait l'horizon.
 - **Un corpus réel** (pas des documents synthétiques) : les quasi-appariements sont construits ; un
   document naturel a d'autres formes de concurrence.
-- **Une résolution d'entité apprise** : le filtre est un lexique de 23 modificateurs ; un modèle
+- **Une résolution d'entité apprise** : le filtre est un lexique de 22 modificateurs ; un modèle
   pourrait faire mieux, ou pire.
 - **Le natif** : tout est mesuré sur Qwen ; `drave-n0` n'est pas testé.
 

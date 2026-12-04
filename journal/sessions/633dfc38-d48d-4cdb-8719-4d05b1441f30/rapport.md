@@ -7,14 +7,14 @@
 | Identifiant | `633dfc38-d48d-4cdb-8719-4d05b1441f30` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-03 22:25 |
-| Durée | 14.1 h |
+| Durée | 14.3 h |
 | Tours | 3 |
-| Messages | 710 |
-| Appels d'outils | 691 |
+| Messages | 755 |
+| Appels d'outils | 732 |
 | Fichiers touchés | 19 |
-| Commandes | 554 |
-| Sous-agents | 3 |
-| Commits | 32 |
+| Commandes | 590 |
+| Sous-agents | 4 |
+| Commits | 33 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -119,7 +119,7 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 
 ### Tour 3 — vas-y librement jusqu'à 17h00.
 
-*96 appels d'outils.* Actions notables :
+*137 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Check time, state, sessions and GPU
@@ -135,11 +135,11 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-chef-v14-3b.md`
 - bash — Read the current results lines
 - bash — Add the N6.3 line and trim the state
-- … et 75 autres
+- … et 113 autres
 
 **Synthèse produite :**
 
-⏵ Commit de la théorie des trois régimes et des mots réels
+⏵ Commit des corrections de la revue du jour
 
 ## 3. Travail accompli
 
@@ -172,6 +172,7 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 - tour 2 — Pont dhātu V14 en français
 - tour 2 — Sonde atomes sur Qwen 3B
 - tour 2 — Revue adverse des cinq fiches
+- tour 3 — Revue adverse des fiches du jour
 
 ### Commandes exécutées (échantillon)
 
@@ -215,7 +216,7 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 - **T2** Aggregate memory results with graceful keys
 - **T2** Check subagent output files
 - **T2** Peek at 3B probe results
-- … et 514 autres
+- … et 550 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -395,4 +396,5 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 - R2.1/N5-contenu — le filtre est indépendant du modèle (1,000 au 0,5B, 88,3 % au 3B) mais le contexte long fait moins de mal au petit (0,533 contre 0,100) ; le t
 - Théorie — la mémoire de travail en trois régimes (écho, structure, filtre) ; et les mots réels sont plus lisibles que les ids : 0,818 / 0,193 contre 0,725 / 0,1
 - Roadmap — N6.3 mesuré : le chef v14 transfère (EN→FR +0,390, p 0,005 ; appariement mélangé −0,116) ; le banc de contenu gagne --dtype et --mots" 2>&1 | tail -2;
+- Revue adverse (jour) — citation des bras du filtre retirée (non mesurable sans étiquette de section), n homogénéisés (2 et 3 graines), 14 modificateurs avant, b
 

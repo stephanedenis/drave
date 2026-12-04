@@ -24,8 +24,9 @@
 
 ## Sessions actives ce jour
 
+- `27b4637b-ffe3-4a94-a61c-a99716558c9d` — Chantier préféré en recherche fondamentale (début 2026-12-04 12:36, 0.1 h) → [rapport](../sessions/27b4637b-ffe3-4a94-a61c-a99716558c9d/rapport.md) · [digest](../sessions/27b4637b-ffe3-4a94-a61c-a99716558c9d/digest.md)
 - `33313e24-442c-46d5-acef-7a5b38ba57cc` — Améliorer la police pour aller plus loin (début 2026-12-03 22:33, 9.8 h) → [rapport](../sessions/33313e24-442c-46d5-acef-7a5b38ba57cc/rapport.md) · [digest](../sessions/33313e24-442c-46d5-acef-7a5b38ba57cc/digest.md)
-- `633dfc38-d48d-4cdb-8719-4d05b1441f30` — Chantier préféré en recherche fondamentale (début 2026-12-03 22:25, 14.1 h) → [rapport](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/rapport.md) · [digest](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/digest.md)
+- `633dfc38-d48d-4cdb-8719-4d05b1441f30` — Chantier préféré en recherche fondamentale (début 2026-12-03 22:25, 14.3 h) → [rapport](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/rapport.md) · [digest](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/digest.md)
 - `96ee5b99-240c-4029-b384-2af3e23e55f6` — Chantier préféré en recherche fondamentale (début 2026-12-04 00:07, 0.2 h) → [rapport](../sessions/96ee5b99-240c-4029-b384-2af3e23e55f6/rapport.md) · [digest](../sessions/96ee5b99-240c-4029-b384-2af3e23e55f6/digest.md)
 
 ## Mesures et rapports touchés
@@ -46,4 +47,20 @@ gain (1,6 → 0,595 ; 2,4 → 0,663 : la parité avec le 0,5B tient aux deux) ; 
 l'analyse des échecs (7 voisins, 6 anciens, 13 lointains ; à § 6, 92,6 % prennent le plus proche —
 la **récence**) ; la **sonde** passe de 500 à 400 tirages, et l'horizon de N5-k est corrigé
 (−0,26/+0,59, z_r 1,9, une graine du tampon à 0,64).
+
+## 04/12, jour — trois mesures et une théorie
+
+**N6.3 — le chef `v14` transfère.** Entraîné sur les états anglais, il prédit la signature V14 depuis
+les états français (**+0,390**, p 0,005 ; 14 atomes +0,357) ; l'appariement mélangé tombe à −0,116 :
+c'est l'article, pas le thème. Le premier passage donnait −17 : la standardisation du test était
+apprise sur le test — corrigée, elle vient de l'entraînement.
+
+**R2.1 — le filtre d'entités.** Le modèle résout quand les concurrents sont **adjacents** (100 %) ou
+**absents** (94,4 %), pas quand du texte les **sépare** (4,4 %). Un filtre classique (23 modificateurs)
+retrouve **30/30** la phrase exacte et rend **88,3 %** (3B, 60 documents) et **1,000** (0,5B) à
+**118 jetons**, sans oracle.
+
+**N5-contenu — la taille et la représentation portent le contenu.** Le 3B lit 0,977 / 0,281 contre
+0,725 / 0,156 ; les mots réels 0,818 / 0,193 contre les ids. La théorie des trois régimes (écho,
+structure, filtre) est dans [`docs/theorie/memoire-de-travail.md`](../../docs/theorie/memoire-de-travail.md).
 <!-- /notes -->
