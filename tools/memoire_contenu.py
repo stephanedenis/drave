@@ -84,6 +84,8 @@ def main() -> int:
     ap.add_argument("--dtype", default="float32", choices=["float32", "bfloat16", "float16"],
                     help="bfloat16 pour le 3B (12 Go de poids en fp32)")
     ap.add_argument("--classes", type=int, default=16)
+    ap.add_argument("--mots", default=None,
+                    help="16 mots réels séparés par des virgules (défaut : ids 1000..1015)")
     ap.add_argument("--retard", type=int, default=2)
     ap.add_argument("--pas", type=int, default=1024)
     ap.add_argument("--sequences", type=int, default=4)
@@ -106,7 +108,7 @@ def main() -> int:
     torch.use_deterministic_algorithms(True, warn_only=True)
     torch.manual_seed(a.graine); np.random.seed(a.graine)
     dev = "cuda"
-    from transformers import AutoModelForCausalLM
+    from transformers import AutoModelForCausalLM, AutoTokenizer
     m = AutoModelForCausalLM.from_pretrained(
         a.modele, dtype=getattr(torch, a.dtype)).to(dev).eval()
     for p in m.parameters():
@@ -115,8 +117,16 @@ def main() -> int:
     h = m.config.hidden_size
     gen = np.random.default_rng(a.graine)
     k = a.retard
-    # 16 jetons distincts et fréquents, pris dans le vocabulaire (ids arbitraires mais fixes)
-    ids = torch.arange(1000, 1000 + a.classes, device=dev)
+    # 16 jetons distincts : des ids arbitraires, ou des mots réels (--mots)
+    if a.mots:
+        tok = AutoTokenizer.from_pretrained(a.modele, local_files_only=True)
+        liste = [m.strip() for m in a.mots.split(",") if m.strip()]
+        assert len(liste) == a.classes, f"--mots : {len(liste)} mots pour {a.classes} classes"
+        ids = torch.tensor([tok.encode(m, add_special_tokens=False)[0] for m in liste], device=dev)
+        res_mots = liste
+    else:
+        ids = torch.arange(1000, 1000 + a.classes, device=dev)
+        res_mots = None
 
     def sequence(L: int, grad: bool = True, w=None):
         """Un pas = le jeton w[t]. Rend (états [L, h], w [L])."""
@@ -201,6 +211,7 @@ def main() -> int:
           f"{np.nanstd(nul_ent):.3f}")
 
     res = {"modele": a.modele, "dtype": a.dtype, "classes": a.classes, "retard": k,
+           "mots": res_mots,
            "tampon": a.tampon, "apparie": a.apparie, "graine": a.graine,
            "pas": a.pas, "epoques": a.epoques, "couches_lora": a.couches_lora,
            "gele_exactitude": acc_gele, "gele_nul_moyen": float(np.nanmean(nul)),

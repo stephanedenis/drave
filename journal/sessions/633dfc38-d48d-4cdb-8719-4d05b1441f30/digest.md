@@ -8946,3 +8946,34 @@ started background job bash-708
   ```
 
 - **job_output** `{"job_id": "bash-708", "timeout_ms": 300000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+EXIT 0
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -1; git status --short | head -3; python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/roadmap.md')\ns = p.read_text()\nold = \"**N6.3** le chef `v14` à **7 dhātu** est la suite : le signal est là, i … [485 caractères tronqués]`
+
+  ```
+6cd2c6551 Théorie — la mémoire de travail en trois régimes (écho, structure, filtre) ; et les mots réels sont plus lisibles que les ids : 0,818 / 0,193 contre 0,725 / 0,156
+ M tools/memoire_contenu.py
+ m tools/structures
+ok
+  revue de documentation · 906 fiche(s) · 1389 JSON · 137 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text().replace(\"14 h 00 HNE\", \"14 h 15 HNE\")\np.write_text(s)\nprint('ok')\nPYEOF\ngit add docs/pilotage/roadmap.md tools/memoire_cont … [323 caractères tronqués]`
+
+  ```
+started background job bash-710
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/taille_documents.py 2>&1 | grep -E \"memoire-de-travail|document chargeable\" | head -3; wc -w docs/theorie/memoire-de-travail.md", "description": "Check the theory doc size"}`
+
+  ```
+1069 docs/theorie/memoire-de-travail.md
+  ```
+
+- **job_output** `{"job_id": "bash-710", "timeout_ms": 300000, "wait": true}`

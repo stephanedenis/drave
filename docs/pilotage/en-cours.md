@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-04, 14 h 00 HNE (nuit **close** : **N5-k** r 0,89 → 0,08, tampon 0,95 ; **N5-contenu** 0,73 → 0,08 ; **N5-k-scala** parité à gain calibré ; **N6.2** 3B +0,239 ; **N6.7** FR 0,4671 ; **R2.1** le gist filtre — 94,4 / 4,4 / 83,4 ; portes 95/97 ; 905 f. / 1 383 JSON)**
+**Mis à jour : 2026-12-04, 14 h 15 HNE (nuit **close** : **N5-k** r 0,89 → 0,08, tampon 0,95 ; **N5-contenu** 0,73 → 0,08 ; **N5-k-scala** parité à gain calibré ; **N6.2** 3B +0,239 ; **N6.7** FR 0,4671 ; **R2.1** le gist filtre — 94,4 / 4,4 / 83,4 ; portes 95/97 ; 905 f. / 1 383 JSON)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
