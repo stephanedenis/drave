@@ -10,7 +10,7 @@
 > **0 %** de bonnes réponses et **96,7 %** de codes inventés.
 > **Dispositif** : 30 documents français **synthétiques** de **12 sections** (~4 800 jetons) construits
 > sur des paragraphes réels de `data/corpus_fr_litterature.txt` ; un fait planté au milieu de la
-> section 2 (« Le sceau de la maison porte le code KX-482 ») et **cinq distracteurs**, dont deux
+> section 2 (« Le sceau de la maison porte le code MA-279 ») et **cinq distracteurs**, dont deux
 > **quasi-appariements** (« le sceau de la maison voisine », « l'ancien sceau de la maison ») ;
 > Qwen2.5-3B-Instruct (bf16, greedy, 64 jetons) ; six bras ; une graine.
 > **Contrôles** : `closed_book` (question seule), `wrong_gist` (le gist d'un autre document), position
@@ -36,7 +36,7 @@ ne valent pas la même chose : c'est la thèse de R — la compréhension **par 
 
 | pièce | choix | pourquoi |
 |---|---|---|
-| documents | 30 × 12 sections, ~3 000 jetons | le fait est loin de la question |
+| documents | 30 × 12 sections, ~4 800 jetons | le fait est loin de la question |
 | fait | un code unique, planté au milieu de la section 2 | localisable et vérifiable |
 | distracteurs | 3 lointains + 2 quasi-appariements | une lecture de surface doit pouvoir se tromper **d'entité** |
 | question | « Quel est le code du sceau de la maison ? » | ne dit pas la section |
@@ -50,7 +50,7 @@ ne valent pas la même chose : c'est la thèse de R — la compréhension **par 
 - `full6` : le même document, le fait déplacé en section 6 — la **distance** change, pas le document ;
 - `full_last` : le fait déplacé dans la dernière section — le contrôle de **position** ;
 - `gist` : le gist extractif de la section 2 (la phrase du fait, celle d'avant, celle d'après) +
-  la dernière section + la question — **~5× moins de jetons** ;
+  la dernière section + la question — **~8× moins de jetons** ;
 - `closed_book` : la question seule — doit échouer ;
 - `wrong_gist` : le gist d'un **autre** document + la question — le code attendu ne peut pas s'y trouver.
 
@@ -66,7 +66,8 @@ ne valent pas la même chose : c'est la thèse de R — la compréhension **par 
 | `wrong_gist` | 0,000 | 0,000 | 0,967 | 0,033 | 587 |
 
 *30 documents, Qwen2.5-3B-Instruct, greedy, une graine ; `citation juste` = la section citée est celle
-où le fait se trouve **pour ce bras** (2, 6, 12 ou 2 pour le gist).*
+où le fait se trouve **pour ce bras** (2, 6, 12 ou 2 pour le gist). Pour le `gist`, la colonne « aucun »
+vaut 1 refus (« inconnu ») et 1 réponse vide (doc19, « (section 2) »).*
 
 ### 3 bis. Le 0,5 B — un contre-exemple de taille (ajouté le 04/12)
 
@@ -81,8 +82,10 @@ Le même banc, avec **Qwen2.5-0.5B-Instruct** ([`r21-gist-05b.json`](r21-gist-05
 | `closed_book` | 0,000 | 0,000 | 0,000 | 100 |
 
 **Lecture.** Le 0,5 B fait **mieux** que le 3 B sur `full2` (0,533 contre 0,133) et **pareil** sur le
-gist (0,967 contre 0,933) — mais il ne cite **jamais** (0 %) : il ne répond pas, il **recopie** un
-code. Les deux chiffres ne mesurent donc pas la même chose. Ce n'est pas une loi de taille : c'est
+gist (0,967 contre 0,933) — mais il ne cite **jamais** (0 %) : ses réponses sont des **codes nus**, et la provenance n'est
+pas démontrée — le chiffre mesure une extraction, pas une lecture. Et `closed_book` ne refuse pas
+(refus **0,0** contre **1,0** pour le 3B) : il se tait sans le dire ; `wrong_gist` fait 0 % de
+bonnes réponses et 96,7 % de codes inventés. Ce n'est pas une loi de taille : c'est
 le **miroir** qui manque — sans la citation, le 0,5 B est un extracteur, pas un lecteur. La
 comparaison des deux modèles est une comparaison de deux échecs différents, pas un classement.
 
@@ -109,7 +112,7 @@ code de « l'ancien sceau » (section 7), le quasi-appariement **le plus proche 
 pas une mémoire qui manque, c'est une **lecture qui prend le plus proche**.
 
 **La position est le premier facteur.** Le même document, le même fait, déplacé en dernière section :
-**76,7 %** de réponses justes. Le document fait 4 823 jetons, largement dans la fenêtre du 3B (32 k) :
+**76,7 %** de réponses justes. Le document fait 4 823 jetons, largement dans la fenêtre du banc (6 144 jetons) et du modèle (32 k) :
 ce n'est donc pas la fenêtre qui manque, c'est l'**usage du milieu**.
 
 **La compression est le second.** Le gist (587 jetons) fait **mieux que le document entier avec le
@@ -142,7 +145,7 @@ C'est la courbe que R demande : la compréhension par unité de calcul, pas le d
 2. **Deux modèles, deux échecs différents** (3B et 0,5B, § 3 bis) et **une seule graine** de décodage (greedy, 0 °C) : un modèle plus grand
    ou plus petit déplacerait le plancher ; le taux de citation, notamment, est peut-être un effet du
    modèle.
-3. **n = 30** et des codes saillants (`KX-482`) : la tâche peut être résolue par appariement de motif ;
+3. **n = 30** et des codes saillants (du type `MA-279`) : la tâche peut être résolue par appariement de motif ;
    les quasi-appariements sont là pour que l'entité compte, mais ils ne suffisent pas à garantir une
    lecture sémantique.
 4. **La fenêtre de 12 sections (~4 800 jetons)** : au-delà (32 k), la dégradation serait peut-être plus

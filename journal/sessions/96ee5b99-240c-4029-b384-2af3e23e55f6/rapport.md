@@ -7,12 +7,12 @@
 | Identifiant | `96ee5b99-240c-4029-b384-2af3e23e55f6` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-04 00:07 |
-| Durée | 0.1 h |
+| Durée | 0.2 h |
 | Tours | 2 |
-| Messages | 51 |
-| Appels d'outils | 67 |
+| Messages | 59 |
+| Appels d'outils | 75 |
 | Fichiers touchés | 0 |
-| Commandes | 50 |
+| Commandes | 57 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -63,7 +63,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 
 ### Tour 2 — Relis de façon adverse les cinq fiches écrites cette nuit et leurs JSON, dans /home/stephane/Data13TB/stephane/GitHub/Qt … [2227 caractères tronqués]
 
-*56 appels d'outils.* Actions notables :
+*64 appels d'outils.* Actions notables :
 
 - bash — List the ten target files and two directories
 - bash — Count lines and bytes of target files
@@ -79,11 +79,26 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - bash — Inspect r21 gist JSON structure
 - bash — Print r21 gist resume and details keys
 - bash — Inspect one r21 detail record
-- … et 35 autres
+- … et 43 autres
 
 **Synthèse produite :**
 
-⏵ Inventorying the five fiches and their JSON before the adversarial read
+⏵ Delivering the adversarial review report
+
+**Préambule.** Revue faite sur les versions courantes : `rapport-memoire-horizon.md` (mtime 00:08), `memoire-scala.md` (00:00), `rapport-r21-gist.md` (00:12), `rapport-sonde-atomes-3b.md` (22:55), `rapport-pont-dhatu-v14-fr.md` (22:58). ⚠️ Les deux premiers fichiers ont été modifiés **pendant** la revue — les chiffres ci-dessous sont contre les versions actuelles. Aucun fichier modifié, aucun commit. Les 25 liens relatifs des cinq fiches résolvent ; les tableaux markdown ont un nombre de cellules constant partout (d).
+
+\## (a) Faux
+
+1. **horizon §2, l. 59** : « R² −0,32, r +0,64 » → JSON k=2/24 couches : **−0,2611 / +0,5926** (l'en-tête dit −0,26/+0,59). Corriger en −0,26 / +0,59.
+2. **horizon §3, l. 77** : « z_r reste au-dessus de 2 à k=8 » → tableau **+1,9** ; JSON `z_r_gele` 1,878, `z_r_entraine` 1,890 ; (0,0835−0,0072)/0,0409 = 1,87. Écrire « z_r ≈ 1,9, sous 2 ».
+3. **horizon §5, l. 107** : « une graine à 0,38 » → bruts tampon entraîné r = **0,960 / 0,6445 / 0,9518** ; aucune à 0,38 (0,3742 est le 3B gain 2,4 de la scala). Corriger en « une graine à 0,64 » ; « dégrade » = en moyenne (0,852 vs 0,945), 2 graines sur 3.
+4. **scala §4, l. 65** : « écart-type trois fois plus petit » → JSON **0,0785/0,0115 = 6,8×**. Corriger en « sept fois ».
+5. **scala §4, l. 71** : « variance plus grande (0,27 contre 0,19) » → JSON **3B k=2 0,3137 ; 0,5B bf16 0,2226** (fp32 0,1855). Corriger en « 0,31 contre 0,22 » (bf16), ou dire fp32.
+6. **scala l. 19** : « le présent (0,98–0,99 partout) » → 3B gain 1,0 : `gele_present` R² **0,759–0,906**, `gele_present_r` **0,929–0,964**. Seuls le 0,5B (0,979–0,985 / 0,992–0,994) et le 3B gain 2,4 (0,971–0,983 / 0,989–0,992) sont à 0,98–0,99. Corriger : « 0,98–0,99 pour le 0,5B et le 3B gain 2,4 ; 0,93–0,96 (r) pour le 3B gain 1,0 ».
+7. **scala §4, l. 69-71** : « k=2 moins bien (0,601 contre 0,791) » → 0,791 est le **0,5B fp32** (N5-k) ; le contrôle **bf16 apparié** est **0,6139** (table). Corriger : 0,6012 (3B bf16) contre 0,6139 (0,5B bf16) = parité ; 0,791 est hors précision.
+8. **sonde l. 6, 65, 79, 112** : « 500 regroupements / 500 tirages » → `sonde-atomes-3b-table.json` : `tirages` **400** ; p min 0,0025 = 1/401 ; la commande de reproduction dit `--tirages 400`. Corriger en 400.
+9. **sonde §4bis, l. 77** : « p 0,003–0,020 » + « tendance monotone » → **A/L24 p 0,0549** (>0,020) ; R² non monotone (A 0,207→0,112→0,077→0,216→0,142 ; B 0,162→0,130→0,161→0,239→0,164). Corriger : « p 0,0025–0,0
+… [5182 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -134,7 +149,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - **T2** Print pont results, controls and sensitivities
 - **T2** Compute sha256 of pont JSON and artefact
 - **T2** Print absent words and type-level p
-- … et 10 autres
+- … et 17 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -143,6 +158,11 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - **T2** `f"{c['autre']} | {c['aucun']} | {'—' if part is None else f'{part:.1%}'} |")`
 - **T2** `> (r **0,593**), puis **0,125** à quatre pas et **0,084** à huit — une **décroissance**, pas une falaise ; le **LoRA** (rang 8, 6 époques, 4 séquences de 1 024 pas, toutes les`
 - **T2** `Le tampon lit k=8 à **R² +0,841 ± 0,046** et **r +0,945 ± 0,023** (3 graines) : quand le passé est`
+- **T2** `39:| documents | 30 × 12 sections, ~3 000 jetons | le fait est loin de la question |`
+- **T2** `84:gist (0,967 contre 0,933) — mais il ne cite **jamais** (0 %) : il ne répond pas, il **recopie** un`
+- **T2** `112:**76,7 %** de réponses justes. Le document fait 4 823 jetons, largement dans la fenêtre du 3B (32 k) :`
+- **T2** `40:2. **14 atomes : pas de gain avec la profondeur.** A culmine à la **couche 0** (+0,110), sur la moyenne des embeddings — un sac lexical ; B culmine à la couche 6 (+0,066). La moyenne des 14 R² est `
+- **T2** `79:**Réserves.** 14 tests non corrigés (7 couches × 2 sondes) : au seuil de Bonferroni 0,0036, seul le point L36/B (0,0025) passe ; l'argument est la **tendance**, pas un point. Les regroupements gard`
 
 ## 5. Erreurs rencontrées
 

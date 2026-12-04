@@ -61,6 +61,17 @@
   {
    "modele": "3B",
    "dtype": "bfloat16",
+   "gain": 1.6,
+   "k": 2,
+   "n": 3,
+   "gele_r_moyen": 0.5951,
+   "gele_r_ecart": 0.0744,
+   "entraine_r_moyen": 0.6968,
+   "entraine_r_ecart": 0.1178
+  },
+  {
+   "modele": "3B",
+   "dtype": "bfloat16",
    "gain": 2.4,
    "k": 2,
    "n": 3,
@@ -69,5 +80,24 @@
    "entraine_r_moyen": 0.5233,
    "entraine_r_ecart": 0.1292
   }
- ]
+ ],
+ "calibration": {
+  "norme_ligne_moyenne": {
+   "0.5B": 0.453,
+   "3B": 1.089,
+   "rapport": 2.4
+  },
+  "canal_0_rms": {
+   "0.5B": 0.0153,
+   "3B": 0.0246,
+   "rapport": 1.61
+  },
+  "gain_utilise": 2.4,
+  "note": "deux échelles possibles : la norme moyenne de ligne (2,4) et le rms du canal 0 (1,61) ; le gain 2,4 est le choix conservateur (le plus proche de l'échelle du vecteur entier) ; un point à gain 1,6 est mesuré pour trancher (voir le champ gain16)",
+  "gain16": {
+   "gain": 1.6,
+   "gele_r_moyen": 0.5951,
+   "entraine_r_moyen": 0.6968
+  }
+ }
 }

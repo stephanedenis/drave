@@ -16,7 +16,7 @@
 > 896), tous deux en **bfloat16** (le contrôle de précision) ; k ∈ {1, 2, 4}.
 > **Contrôles** : le 0,5B bf16 (même précision que le 3B : k=1 0,908, k=2 0,618 — la précision ne
 > change pas la courbe) ; le **gain calibré** (2,4 = rapport des normes d'embarquement) ; le **présent**
-> (0,98–0,99 partout) ; l'**avenir** (négatif) ; le **tampon** k=8 du 0,5B (r **0,945**).
+> (0,98–0,99 pour le 0,5B et le 3B à gain 2,4 ; 0,93–0,96 en r pour le 3B à gain 1,0) ; l'**avenir** (négatif) ; le **tampon** k=8 du 0,5B (r **0,945**).
 > **Ce qui pourrait le rendre faux** : voir § 5 — deux modèles, un canal, un signal, une longueur ; le
 > gain calibré est une correction au premier ordre (norme), pas une calibration apprise ; le 3B est
 > en bf16.
@@ -34,13 +34,16 @@ et pas une **capacité**.
 ## 2. Le dispositif, et le piège du gain
 
 Le signal est injecté avec `--gain 1.0` sur le canal 0, comme dans la campagne. Mais le canal 0 n'a
-pas le même poids relatif dans les deux modèles : la norme moyenne d'une ligne d'embarquement vaut
-**0,453** pour le 0,5B et **1,089** pour le 3B (canal 0 : 0,0153 contre 0,0246). À gain égal, le
-signal est donc **2,4× plus faible relativement** dans le 3B. C'est le piège : une différence de
-lecture peut être une différence d'**échelle d'injection**, pas de capacité.
+pas le même poids relatif dans les deux modèles. **Deux échelles sont possibles** : la norme moyenne
+d'une ligne d'embarquement — **0,453** (0,5B) contre **1,089** (3B), rapport **2,4** — et le rms du
+canal 0 — 0,0153 contre 0,0246, rapport **1,61**. Les deux ne coïncident pas : le gain **1,6** est celui du **canal injecté** (le plus petit), le **2,4**
+celui du **vecteur entier**. Les deux points sont mesurés (§ 3) : à **gain 1,6**, le 3B lit k=2 à **0,595 ± 0,074** — déjà la parité
+avec le 0,5B (0,618) ; à **2,4**, **0,663 ± 0,012**. C'est le piège : une différence de lecture peut être une
+différence d'**échelle d'injection**, pas de capacité.
 
 Deux corrections : le **contrôle de précision** (le 0,5B tourne aussi en bf16, comme le 3B) et le
-**gain calibré** (2,4 pour le 3B). Le reste du protocole est identique à N5-k.
+**gain calibré**, mesuré aux **deux échelles** (1,6 et 2,4). Le reste du protocole est identique à
+N5-k.
 
 ## 3. Résultats
 
@@ -51,6 +54,7 @@ Deux corrections : le **contrôle de précision** (le 0,5B tourne aussi en bf16,
 | 3B | 1,0 | 1 | 0,809 ± 0,024 | 0,913 ± 0,077 |
 | 3B | 1,0 | 2 | 0,317 ± 0,104 | 0,601 ± 0,314 |
 | 3B | 1,0 | 4 | 0,040 ± 0,074 | 0,336 ± 0,260 |
+| 3B | **1,6** | 2 | **0,595 ± 0,074** | 0,697 ± 0,118 |
 | 3B | **2,4** | 2 | **0,663 ± 0,012** | 0,523 ± 0,129 |
 | *0,5B fp32 (rappel N5-k)* | 1,0 | 1 / 2 / 4 / 8 | 0,891 / 0,593 / 0,125 / 0,084 | 0,890 / 0,791 / 0,239 / 0,083 |
 
@@ -62,13 +66,13 @@ Deux corrections : le **contrôle de précision** (le 0,5B tourne aussi en bf16,
 k=4 **0,040** contre 0,125. La pente est plus raide, alors que le modèle est six fois plus gros.
 
 **Le gain explique l'écart.** Le 3B à gain 2,4 lit k=2 à **0,663 ± 0,012** — au niveau du 0,5B
-(**0,618 ± 0,079**), avec un écart-type trois fois plus petit. Le paramètre qui décide de l'horizon
+(**0,618 ± 0,079**), avec un écart-type **sept fois** plus petit. Le paramètre qui décide de l'horizon
 gelé n'est pas le nombre de couches, c'est le **rapport signal / embarquement** : le signal doit
 peser assez lourd pour que l'état le porte.
 
 **L'horizon appris ne donne pas d'avantage net.** Le 3B apprend k=4 (**0,336**) mieux que le 0,5B
-(**0,239**), mais k=2 moins bien (**0,601** contre **0,791**) — et avec une variance plus grande
-(0,27 contre 0,19). Sur trois graines, ce n'est pas un avantage : c'est du bruit de budget.
+(**0,239**), mais k=2 à **0,601** contre **0,614** en bf16 — parité ; le 0,791 est le 0,5B **fp32**, hors de cette comparaison de précision. La variance est plus grande
+(0,31 contre 0,22). Sur trois graines, ce n'est pas un avantage : c'est du bruit de budget.
 
 **Ce que cela dit pour Drave.** La mémoire de travail n'est pas une affaire de taille : un 3B ne
 retient pas plus loin qu'un 0,5B à échelle de signal égale. C'est la troisième mesure du dépôt qui

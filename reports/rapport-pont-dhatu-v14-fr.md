@@ -74,7 +74,7 @@ validée **en moyenne**, pas atome par atome (`∼ → GROUP` 1/10, `∆ → DEC
    les tables au hasard », pas « est-ce la meilleure »). Une table pré-enregistrée par un tiers manque.
 5. **La cible V14 française est elle-même une prédiction.** Le contrôle des atomes garde la marge globale, **pas la marge par fréquence** : un mot fréquent pourrait
    recevoir ∃ plus souvent qu'un mot rare sans que ce soit sémantique.
-6. **Le p est un p de jetons, pas de mots indépendants.** `ordre` pèse 15 fois, `structure` 12 ; au niveau type le taux est 0,3833 (p 0,0002) — plus bas, toujours
+6. **Le p est un p de jetons, pas de mots indépendants.** Les mots de liste les plus fréquents pèsent une dizaine de fois (les fréquences par mot ne sont pas sauvées dans le JSON) ; au niveau type le taux est 0,3833 (p 0,0002) — plus bas, toujours
    au-dessus du nul.
 
 ## 5. Limites (ce qui n'est pas testé)

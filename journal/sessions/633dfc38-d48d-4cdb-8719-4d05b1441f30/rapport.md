@@ -7,14 +7,14 @@
 | Identifiant | `633dfc38-d48d-4cdb-8719-4d05b1441f30` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-03 22:25 |
-| Durée | 1.8 h |
+| Durée | 2.1 h |
 | Tours | 2 |
-| Messages | 401 |
-| Appels d'outils | 405 |
+| Messages | 449 |
+| Appels d'outils | 450 |
 | Fichiers touchés | 13 |
-| Commandes | 305 |
+| Commandes | 348 |
 | Sous-agents | 3 |
-| Commits | 9 |
+| Commits | 12 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -67,7 +67,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 
 ### Tour 2 — vas-y librement jusqu'à demain 8h00. Tu as un budget boosté, donc ne tient pas compte des limitations de tarif, même si  … [141 caractères tronqués]
 
-*394 appels d'outils.* Actions notables :
+*439 appels d'outils.* Actions notables :
 
 - bash — Check time, git status and last commits
 - bash — Check session status and GPU availability
@@ -83,11 +83,11 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - job_output
 - bash — Find virtualenv with torch
 - bash — Probe python interpreters for torch
-- … et 336 autres
+- … et 375 autres
 
 **Synthèse produite :**
 
-⏵ Saving the failure-mode analysis as a tool and updating the fiche
+⏵ Committing the independently-reviewed corrections
 
 ## 3. Travail accompli
 
@@ -157,7 +157,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - **T2** Aggregate memory results with graceful keys
 - **T2** Check subagent output files
 - **T2** Peek at 3B probe results
-- … et 265 autres
+- … et 308 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -285,7 +285,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 
 ## 5. Erreurs rencontrées
 
-12 sorties en erreur ou divergentes. Les premières :
+13 sorties en erreur ou divergentes. Les premières :
 
 - **T2** : total 28 drwxr-xr-x. 1 stephane stephane  184 22:37 . drwxr-xr-x. 1 stephane stephane 7244 22:33 .. -rw-r--r--. 1 stephane stephane  318 22:34 base-k8.json -rwxr-xr-x. 1 stephane stephane 1227 22:35 m
 - **T2** : [stderr] Traceback (most recent call last):   File "<stdin>", line 5, in <module> KeyError: 'graine' [exit code: 1]
@@ -299,6 +299,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - **T2** : 23:02   15/30 documents   20/30 documents   25/30 documents [exit code: 2]
 - **T2** : 23:03   10/30 documents   15/30 documents   20/30 documents   25/30 documents [exit code: 2]
 - **T2** : ok 0 [exit code: 1]
+- **T2** : ok 6:> **Contrôle de la table** : la table 14 → 7 bat 400 regroupements aléatoires de même taille à partir de la couche 12 (p 0,0025–0,055), pas à la couche 0 (p 0,26–0,32) — la structure est **constr
 
 ## 6. Commits
 
@@ -311,4 +312,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - docs — le tableau « famille auteur » avait 7 cellules d'en-tête pour 6 séparateurs : la porte tableaux refusait le tableau entier (rapport-banc-rag-contenu.md)"
 - ps aux | grep -E "session_report|git commit" | grep -v grep | awk '{print $11, $12, $13}' | head -3; date +%H:%M:%S
 - R2.1 — où le lecteur se trompe : les échecs de full2 sont 7 voisins, 6 anciens et 13 lointains ; à §6, 92,6 % prennent le quasi-appariement le plus proche — c'e
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ps aux | grep -E "session_report|journal_auto|git commit" | grep -v grep | awk '{print $11, $12}'; date +%
+- Revue adverse — les cinq fiches corrigées : scala (deux échelles de gain, point 1,6 à 0,595), sonde (400 tirages, p 0,0025–0,055), r21 (~4 800 jetons, 8×, codes
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ps aux | grep -E "session_report|journal_auto|git commit" | grep -v grep | awk '{print $11, $12}'; date +%
 

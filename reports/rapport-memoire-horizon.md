@@ -5,7 +5,7 @@
 > (r **0,593**), puis **0,125** à quatre pas et **0,084** à huit — une **décroissance**, pas une falaise ; le **LoRA** (rang 8, 6 époques, 4 séquences de 1 024 pas, toutes les
 > couches) **augmente la lecture à deux pas** (r **0,791** contre 0,593) sans dépasser le plafond
 > d'un pas.
-> Le **tampon** (le passé écrit dans l'entrée) lit k=8 à R² **+0,83** — le contrôle positif montre que
+> Le **tampon** (le passé écrit dans l'entrée) lit k=8 à R² **+0,84** — le contrôle positif montre que
 > le banc sait lire un passé présent.
 > ⚠️ **Le R² publié (−2,77) n'était pas une mesure de la mémoire : c'était l'échelle d'une sonde
 > ajustée sur du bruit.** À **k=8**, le r dit la même chose que lui (0,083 : pas de mémoire) ; mais à
@@ -56,7 +56,7 @@ Deux corrections :
 2. le **r de Pearson**, borné dans [−1, 1], insensible à l'échelle : c'est lui qui dit si le signal
    est **lu**.
 
-Le k=2 de cette passe le montre en une ligne : **R² −0,32, r +0,64** sur la même prédiction.
+Le k=2 de cette passe le montre en une ligne : **R² −0,26, r +0,59** sur la même prédiction.
 
 ## 3. La courbe en k
 
@@ -67,14 +67,13 @@ Le k=2 de cette passe le montre en une ligne : **R² −0,32, r +0,64** sur la m
 | 4 | 5 | −4,839 | +0,125 | +2,7 | −2,389 | +0,239 | +4,6 | +0,010 ± 0,046 |
 | 8 | 5 | −3,281 | +0,084 | +1,9 | −5,816 | +0,083 | +1,9 | +0,007 ± 0,041 |
 
-*Moyennes de 5 graines (0–4) ; le nul est la moyenne des 20 tirages du banc par graine ; z_r =
-(r observé − r du nul) / écart-type du nul. Les R² sont ceux du même ajustement que les r : c'est
+*Moyennes de 5 graines (0–4) ; le nul est la moyenne des 20 tirages du banc par graine ; z_r est la **moyenne des z par graine**, z = (r observé − r du nul) / écart-type du nul. Les R² sont ceux du même ajustement que les r : c'est
 la démonstration de § 2.*
 
 **Lecture.** **Le signal s'éteint avec la distance.** r passe de **0,891** (k=1) à **0,593** (k=2), **0,125**
 (k=4), **0,084** (k=8) : ce n'est pas une falaise, c'est une décroissance, avec un **plancher de
 fuite** autour de 0,08 — le réseau ne retient pas, il **laisse passer** un peu de chaque signal. Le
-z_r reste au-dessus de 2 à k=8 (0,084 contre un nul de 0,007 ± 0,041), mais 0,08 de corrélation
+z_r vaut ≈ 1,9 à k=8, sous 2 (0,084 contre un nul de 0,007 ± 0,041), mais 0,08 de corrélation
 n'est pas une mémoire : c'est un résidu.
 
 **Le R², lui, ne décrit pas la même chose.** Il vaut +0,666 (k=1), −0,261 (k=2), −4,839 (k=4),
@@ -95,7 +94,7 @@ d'entraînement n'est pas encore réglé — le LoRA apprend, mais pas à chaque
 
 **Où la lecture s'apprend.** Le LoRA sur les **4 premières couches** donne r **0,714 ± 0,202**
 (k=2, 3 graines : 0,802 / 0,482 / 0,857), sur les **4 dernières** **0,634 ± 0,064** (0,619 / 0,705 /
-0,581), et sur **les 24** **0,791 ± 0,19** (gelé : **0,616**). La lecture s'apprend **surtout tôt** —
+0,581), et sur **les 24** **0,791 ± 0,19** (5 graines ; gelé **0,593**) — sur les 3 graines des couches, le 24-couches vaut **0,731 ± 0,23** contre **0,616**. La lecture s'apprend **surtout tôt** —
 les premières couches écrivent l'information, les dernières la lisent — mais le gain croît avec le
 nombre de couches : il n'est pas localisé dans une seule extrémité.
 
@@ -104,7 +103,7 @@ nombre de couches : il n'est pas localisé dans une seule extrémité.
 Le tampon lit k=8 à **R² +0,841 ± 0,046** et **r +0,945 ± 0,023** (3 graines) : quand le passé est
 **écrit** dans l'entrée, la lecture est immédiate. C'est le contrôle positif — le **0,084** de k=8
 sans tampon n'est pas un défaut de la sonde, c'est l'absence du passé. Le LoRA, lui, ne l'améliore
-pas (r **+0,852 ± 0,180**, une graine à 0,38) : il **dégrade** même la lecture quand le passé est
+pas (r **+0,852 ± 0,180**, une graine à 0,64) : il **dégrade** même la lecture quand le passé est
 donné. La structure est meilleure que l'entraînement, et c'est le troisième résultat du dépôt qui le
 dit (après la récurrence locale et la récurrence linéaire).
 

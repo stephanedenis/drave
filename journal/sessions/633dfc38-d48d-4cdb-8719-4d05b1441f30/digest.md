@@ -5544,3 +5544,593 @@ porte-bloc-tableaux 0 2
 porte-budget 0 45
   ```
 
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 45; git log --oneline -1; date +%H:%M; wc -l < work/portes/nuit-full/registre.txt", "description": "Wait for correction commit"}`
+
+  ```
+af7e4adea docs — le tableau « famille auteur » avait 7 cellules d'en-tête pour 6 séparateurs : la porte tableaux refusait le tableau entier (rapport-banc-rag-contenu.md)
+00:13
+11
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ps aux | grep -E \"porte-|gpu-env/bin/python\" | grep -v grep | awk '{print $12, $13}' | head -4; date +%H:%M", "description": "Check which gate is running"}`
+
+  ```
+1800 bash
+tools/porte-bus-socket.sh 
+tools/porte-bus-socket.sh 
+00:14
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 50; git log --oneline -1; date +%H:%M; wc -l < work/portes/nuit-full/registre.txt", "description": "Wait for correction commit and gates"}`
+
+  ```
+af7e4adea docs — le tableau « famille auteur » avait 7 cellules d'en-tête pour 6 séparateurs : la porte tableaux refusait le tableau entier (rapport-banc-rag-contenu.md)
+00:15
+12
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; git log --oneline -1; date +%H:%M; wc -l < work/portes/nuit-full/registre.txt; tail -2 work/portes/nuit-full/registre.txt", "description": "Wait for commit and gate progress"}`
+
+  ```
+af7e4adea docs — le tableau « famille auteur » avait 7 cellules d'en-tête pour 6 séparateurs : la porte tableaux refusait le tableau entier (rapport-banc-rag-contenu.md)
+00:16
+13
+porte-bus 0 80
+porte-bus-socket 0 95
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ps aux | grep -E \"session_report|journal_auto|git commit\" | grep -v grep | awk '{print $11, $12}'; date +%H:%M", "description": "Check commit hook stage"}`
+
+  ```
+bash -c
+git commit
+python3 tools/session_report.py
+00:16
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; git log --oneline -1; date +%H:%M", "description": "Wait for correction commit completion"}`
+
+  ```
+b8535af06 R2.1 — où le lecteur se trompe : les échecs de full2 sont 7 voisins, 6 anciens et 13 lointains ; à §6, 92,6 % prennent le quasi-appariement le plus proche — c'est la récence, pas la mémoire
+00:17
+  ```
+
+### 👤 Utilisateur
+
+background job bash-440 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'
+import pathlib
+p = pathlib.Path('docs/pilotage/en-cours.md')
+s = p.read_text()
+s = s.replace("00 h 30 HNE", "00 h 45 HNE")
+s = s.replace("en dernière section, 76,7 % — c'est la **position** ;", "en dernière section, 76,7 % — **position et récence** ;")
+p.write_text(s)
+print('ok')
+PYEOF
+python3 tools/verifie_en_cours.py 2>&1 | tail -2; git add tools/r21_analyse.py reports/r21-analyse.json reports/rapport-r21-gist.md reports/rapport-memoire-horizon.md docs/pilotage/en-cours.md journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md && git commit -q -m "R2.1 — où le lecteur se trompe : les échecs de full2 sont 7 voisins, 6 anciens et 13 lointains ; à §6, 92,6 % prennent le quasi-appariement le plus proche — c'est la récence, pas la mémoire" -m "Ajoute tools/r21_analyse.py et reports/r21-analyse.json ; nuance le verdict de N5-k (le R² publié valait pour k=8, pas pour k=2)." 2>&1 | tail -2; echo "EXIT $?") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **send_message** `{"agent_id": "96ee5b99-240c-4029-b384-2af3e23e55f6", "message": "Rends ton rapport maintenant, même partiel : les désaccords précis que tu as déjà trouvés (fichier, chiffre du texte, chiffre du JSON, correction), et les 3 points les plus fragiles. Pas besoin d'être exhaustif."}`
+
+  ```
+message delivered to agent 96ee5b99-240c-4029-b384-2af3e23e55f6
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/verifie_en_cours.py 2>&1 | tail -2; python3 tools/revue_documentation.py 2>&1 | tail -3; git status --short | head -5", "description": "Verify state after correction commit"}`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 904 fiche(s) · 1378 JSON · 136 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ❌ 1 anomalie(s) :
+     · compteurs : en-cours.md dit 1377 JSON, le disque en a 1378
+ M journal/sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/digest.md
+ M journal/sessions/96ee5b99-240c-4029-b384-2af3e23e55f6/digest.md
+ m tools/structures
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text().replace(\"| fichiers / JSON de résultats | **904** / **1377** |\", \"| fichiers / JSON de résultats | **904** / **1378** |\")\np.wr … [171 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 904 fiche(s) · 1378 JSON · 136 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; wc -l < work/portes/nuit-full/registre.txt; tail -3 work/portes/nuit-full/registre.txt", "description": "Check gate progress"}`
+
+  ```
+00:17
+18
+porte-cic 0 11
+porte-coalescence 0 0
+porte-codec-listes 0 2
+  ```
+
+- **list_agents** `{}`
+
+  ```
+8f4c45a0-1222-4f24-88a9-bbb32ccbe6c9 [inactive] — Pont dhātu V14 en français
+70c1ec42-3f16-4436-9627-831c2b0f8225 [inactive] — Sonde atomes sur Qwen 3B
+96ee5b99-240c-4029-b384-2af3e23e55f6 [running] — Revue adverse des cinq fiches
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; wc -l < work/portes/nuit-full/registre.txt", "description": "Wait and check gates"}`
+
+  ```
+00:18
+19
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '/## 4. Lecture/,/## 5/p' reports/rapport-r21-gist.md", "description": "Review R2.1 reading section"}`
+
+  ```
+## 4. Lecture
+
+**Le contexte long n'est pas lu, il est traversé.** Le 3B ne retrouve le code que dans **4 cas sur
+30** quand il est au milieu du document, et il rend un **code faux** dans les 26 autres — **jamais un
+refus**. La répartition dit comment il se trompe : **7 fois** le code du voisin, **6 fois** celui de
+l'ancien (les quasi-appariements), **13 fois** un code lointain d'une autre section. Il ne « perd » pas
+le fait : il attrape **un** code, pas celui de l'entité demandée.
+
+| bras | justes | voisin | ancien | lointain | autre | aucun | échecs sur quasi-appariement |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `full2` | 4 | 7 | 6 | 13 | 0 | 0 | 50,0 % |
+| `full6` | 3 | 8 | **17** | 2 | 0 | 0 | **92,6 %** |
+| `full_last` | 23 | 4 | 2 | 1 | 0 | 0 | 85,7 % |
+| `gist` | 28 | 0 | 0 | 0 | 0 | 2 | — |
+| `closed_book` | 0 | 0 | 0 | 0 | 0 | 30 | — |
+| `wrong_gist` | 0 | 0 | 0 | 0 | 29 | 1 | — |
+
+**À § 6, c'est la récence qui décide.** Le fait déplacé en section 6 : **17 échecs sur 27** prennent le
+code de « l'ancien sceau » (section 7), le quasi-appariement **le plus proche de la question** —
+92,6 % des échecs tombent sur un quasi-appariement, contre 50,0 % quand le fait est en § 2. 
+… [845 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; wc -l < work/portes/nuit-full/registre.txt; tail -2 work/portes/nuit-full/registre.txt", "description": "Wait and check gates"}`
+
+  ```
+00:19
+19
+porte-codec-listes 0 2
+porte-consolidation 0 69
+  ```
+
+### 👤 Utilisateur
+
+Agent 96ee5b99-240c-4029-b384-2af3e23e55f6 sent a message: 
+RAPPORT ADVERSARIAL — 5 fiches. Versions vérifiées : horizon (mtime 00:08), scala (00:00), r21 (00:12), sonde (22:55), pont (22:58). ⚠️ `rapport-r21-gist.md` et `rapport-memoire-horizon.md` ont été modifiés pendant ma revue ; les chiffres ci-dessous sont contre les versions actuelles. Aucun fichier modifié.
+
+(a) FAUX
+1. horizon §2 l.59 : « R² −0,32, r +0,64 » — JSON k=2/24 couches : `gele_memoire` −0,2611, `gele_memoire_r` +0,5926 (l'en-tête dit −0,26/+0,59). Correction : −0,26 / +0,59.
+2. horizon §3 l.77 : « z_r reste au-dessus de 2 à k=8 » — tableau +1,9 ; JSON `z_r_gele` 1,878, `z_r_entraine` 1,890 ; (0,0835−0,0072)/0,0409 = 1,87. Correction : « z_r ≈ 1,9, sous 2 ».
+3. horizon §5 l.107 : « une graine à 0,38 » — bruts tampon entraîné r = 0,960 / 0,6445 / 0,9518 ; aucune à 0,38 (0,3742 est le 3B gain 2,4 de la scala). Correction : « une graine à 0,64 » ; « dégrade » = en moyenne (0,852 vs 0,945), 2 graines/3.
+4. scala §4 l.65 : « écart-type trois fois plus petit » — JSON 0,0785/0,0115 = 6,8×. Correction : « sept fois ».
+5. scala §4 l.71 : « variance plus grande (0,27 contre 0,19) » — JSON 3B k=2 entraîné 0,3137 ; 0,5B bf16 0,2226 (fp32 0,1855). Correction : « 0,31 contre 0,22 » (bf16) ; si fp32, le dire.
+6. scala l.19 : « le présent (0,98–0,99 partout) » — 3B gain 1,0 : `gele_present` R² 0,759–0,906, `gele_present_r` 0,929–0,964. Seuls le 0,5B (0,979–0,985 / 0,992–0,994) et le 3B gain 2,4 (0,971–0,983 / 0,989–0,992) sont à 0,98–0,99. Correction : « 0,98–0,99 pour le 0,5B et le 3B gain 2,4 ; 0,93–0,96 (r) pour le 3B gain 1,0 ».
+7. scala §4 l.69-71 : « k=2 moins bien (0,601 contre 0,791) » — 0,791 est le 0,5B fp32 (N5-k) ; le contrôle bf16 apparié est 0,6139 (tableau). Correction : comparer 3B bf16 0,6012 à 0,5B bf16 0,6139 = parité ; 0,791 est hors précision.
+8. sonde l.6, l.65, l.79, l.112 : « 500 regroupements / 500 tirages » — `sonde-atomes-3b-table.json` : `tirages` 400 ; p min 0,0025 = 1/401 ; la commande de reproduction dit `--tirages 400`. Correction : 400.
+9. sonde §4bis l.77 : « p 0,003–0,020 » + « tendance monotone » — A/L24 p 0,0549 (>0,020) ; R² non monotone (A 0,207→0,112→0,077→0,216→0,142 ; B 0,162→0,130→0,161→0,239→0,164). Correction : « p 0,0025–0,055 (A/L24 = 0,055) » et « tendance globale, non monotone ».
+10. r21 §2 l.39 : « ~3 000 jetons » — JSON `entree_jetons_moyen` 4 823,4 (docstring de l'outil : ~5 500). Correction : ~4 800.
+11. r21 §2 l.53 : « ~5× moins de jetons » — JSON 4 823,4/587,0 = 8,2× ; §4 dit 8,2×. Correction : ~8×.
+
+(b) ARRONDIS
+12. horizon l.8 : « +0,83 » — JSON 0,8406 ; §5 dit 0,841. Correction : +0,84.
+13. sonde l.40 : « ≍ 2,8 × 10⁻⁸ » — JSON variance 3e-08 (arrondi du tool à 8 décimales). Correction : 3 × 10⁻⁸.
+14. r21 l.13/145 : « KX-482 » — aucun des 30 codes plantés n'est KX-482 (ce sont MA-279, VE-675, …MA-823 ; 0 occurrence dans le JSON) ; c'est le gabarit. Correction : « un code du type KX-482 » ou l'exemple réel (doc00 = MA-279).
+
+(c) NON ÉTAYÉ
+15. scala §2 l.38-40 : « le signal est 2,4× plus faible » — 2,4 = 1,089/0,453 (norme moyenne de ligne) ; le rapport du canal 0 donné dans la même phrase est 0,0246/0,0153 = 1,61. Le choix d'échelle n'est pas justifié ; à 1,6 le gain 2,4 sur-injecte de 1,5×. Correction : dire les deux, justifier, ou ajouter un point gain 1,6.
+16. scala : 0,453/1,089/0,0153/0,0246 absents de `memoire-scala.json` (aucun champ norme). Correction : sauver ces mesures dans le JSON.
+17. scala l.17 : « la précision ne change pas la courbe » — gelé : 0,891/0,593 → bf16 0,908/0,618 (+0,017/+0,025) ; entraîné : 0,890/0,791 → bf16 0,761/0,614 (−0,129/−0,177). Correction : restreindre la neutralité au gelé ; pour l'entraîné, comparer au bf16 (0,761/0,614), pas au fp32.
+18. horizon l.98 : « 0,791 ± 0,19 (gelé : 0,616) » — 0,791 ± 0,19 = 5 graines, 0,616 = 3 graines ; sur les mêmes 3 graines le 24-couches entraîné vaut 0,731 ± 0,23. Correction : 0,731 ± 0,23 (3 graines) vs 0,616, ou 0,791 ± 0,19 vs 0,593 (5 graines).
+19. horizon note l.70-72 : « z_r = (r − r_nul)/σ_nul » — la colonne est la moyenne des z par graine ; sur les moyennes publiées k=2 donne 14,7, pas 16,3. Correction : « moyenne des z par graine ».
+20. sonde l.57 : « longueur seule : −0,037 / −0,014 » — absent de `sonde-atomes-3b.json` (`controles` = autotest_banc, agregation, decale). Correction : ajouter le contrôle au JSON ou retirer la ligne.
+21. sonde l.61 : « p ≥ 0,42 dès la couche 12 » — faux en dernier_token : L12 A/14 p 0,1239, A/7 p 0,1319. Correction : « p ≥ 0,12 partout ; ≥ 0,42 pour la lecture moyenne ».
+22. r21 l.83-86 : « il ne répond pas, il recopie un code. Les deux chiffres ne mesurent pas la même chose » — le metric `correct` est le même ; la différence est la citation (0 % vs 90 %). « Recopie » n'est pas distinguable de « lit » dans le JSON (pas de provenance). Correction : « il ne cite jamais ; ses réponses sont des codes nus — la lecture n'est pas démontrée ».
+23. r21 l.75 : tableau 0,5B sans `wrong_gist` ni `refus` — JSON : wrong_gist 0 correct / 0,967 inventé / 0,033 refus ; closed_book refus 0,0 (3B : 1,0). Correction : ajouter la ligne/colonne ou le dire ; « closed-book échoue » échoue autrement pour le 0,5B (pas de refus).
+24. r21 l.112 : « fenêtre du 3B (32 k) » — `max_entree` du banc = 6 144 ; 4 823 < 6 144. Correction : « dans la fenêtre du banc (6 144) et du modèle (32 k) ».
+25. r21 tableau l.102 : `gist` « aucun 2 » vs `refus` 0,033 (1/30) — l'autre « aucun » est doc19 « (section 2) » (pas de code, pas de refus). Correction : renommer « sans code » et noter 1 refus + 1 réponse vide.
+26. pont l.77 : « ordre pèse 15 fois, structure 12 » — absent de `pont-dhatu-v14-fr.json` (pas de table de fréquences par mot). Correction : ajouter au JSON ou retirer.
+27. horizon l.15-16 : « fp32 », « 896 dimensions », « U(−2,2) » — absents de `memoire-horizon.json` (les bruts ne portent ni modèle ni dtype). Correction : ajouter modele/dtype aux bruts.
+
+(d) LIENS : aucun cassé. Les 25 liens relatifs des 5 fiches résolvent ; `work/sonde-3b/`, `data/udhr/articles.jsonl`, `data/corpus_fr*.txt` existent. Tableaux markdown : aucun désaccord de cellules (9/5/3-6/3-7/9 colonnes).
+
+3 POINTS LES PLUS FRAGILES
+1. Scala — calibration : 2,4 (norme de ligne) vs 1,61 (canal 0) ; le point « calibré » peut sur-injecter de 1,5×, et les comparaisons entraînées sont inter-précision (0,5B bf16 0,614 vs fp32 0,791). « L'écart gelé était l'échelle, pas la capacité » n'est pas établi.
+2. R21 — causalité du gist : le bras gist change à la fois la proximité et les distracteurs ; le seul contrôle de position déplace le fait dans le document entier, pas dans un document court. Le §4 (récence, 17/27 sur l'« ancien » adjacent) favorise même la proximité comme moteur ; « la compression est le second » n'est pas isolé.
+3. Sonde — le contrôle de table : 14 tests non corrigés, un seul survivant Bonferroni (L36/B, 0,0025), tendance non monotone, A/L24 p 0,055 ; « construite par la profondeur » repose sur une tendance, et le « 500 » est en réalité 400.
+
+Le pont dhātu FR est le plus propre : tous ses taux, nuls, p et le sha256 `665be38d…` concordent ; seuls « 0,340/84× » (cross-ref) et « ordre 15/structure 12 » ne sont pas dans le JSON. Le r21 §4 nouveau (7 voisin / 6 ancien / 13 lointain, 50 %/92,6 %/85,7 %) concorde exactement avec `r21-analyse.json` — la correction a été faite pendant ma revue.
+
+### 👤 Utilisateur
+
+Background subagent 96ee5b99-240c-4029-b384-2af3e23e55f6 finished and will do no further work unless you send it more.
+Its closing message:
+⏵ Delivering the adversarial review report
+
+**Préambule.** Revue faite sur les versions courantes : `rapport-memoire-horizon.md` (mtime 00:08), `memoire-scala.md` (00:00), `rapport-r21-gist.md` (00:12), `rapport-sonde-atomes-3b.md` (22:55), `rapport-pont-dhatu-v14-fr.md` (22:58). ⚠️ Les deux premiers fichiers ont été modifiés **pendant** la revue — les chiffres ci-dessous sont contre les versions actuelles. Aucun fichier modifié, aucun commit. Les 25 liens relatifs des cinq fiches résolvent ; les tableaux markdown ont un nombre de cellules constant partout (d).
+
+## (a) Faux
+
+1. **horizon §2, l. 59** : « R² −0,32, r +0,64 » → JSON k=2/24 couches : **−0,2611 / +0,5926** (l'en-tête dit −0,26/+0,59). Corriger en −0,26 / +0,59.
+2. **horizon §3, l. 77** : « z_r reste au-dessus de 2 à k=8 » → tableau **+1,9** ; JSON `z_r_gele` 1,878, `z_r_entraine` 1,890 ; (0,0835−0,0072)/0,0409 = 1,87. Écrire « z_r ≈ 1,9, sous 2 ».
+3. **horizon §5, l. 107** : « une graine à 0,38 » → bruts tampon entraîné r = **0,960 / 0,6445 / 0,9518** ; aucune à 0,38 (0,3742 est le 3B gain 2,4 de la scala). Corriger en « une graine à 0,64 » ; « dégrade » = en moyenne (0,852 vs 0,945), 2 graines sur 3.
+4. **scala §4, l. 65** : « écart-type trois fois plus petit » → JSON **0,0785/0,0115 = 6,8×**. Corriger en « sept fois ».
+5. **scala §4, l. 71** : « variance plus grande (0,27 contre 0,19) » → JSON **3B k=2 0,3137 ; 0,5B bf16 0,2226** (fp32 0,1855). Corriger en « 0,31 contre 0,22 » (bf16), ou dire fp32.
+6. **scala l. 19** : « le présent (0,98–0,99 partout) » → 3B gain 1,0 : `gele_present` R² **0,759–0,906**, `gele_present_r` **0,929–0,964**. Seuls le 0,5B (0,979–0,985 / 0,992–0,994) et le 3B gain 2,4 (0,971–0,983 / 0,989–0,992) sont à 0,98–0,99. Corriger : « 0,98–0,99 pour le 0,5B et le 3B gain 2,4 ; 0,93–0,96 (r) pour le 3B gain 1,0 ».
+7. **scala §4, l. 69-71** : « k=2 moins bien (0,601 contre 0,791) » → 0,791 est le **0,5B fp32** (N5-k) ; le contrôle **bf16 apparié** est **0,6139** (table). Corriger : 0,6012 (3B bf16) contre 0,6139 (0,5B bf16) = parité ; 0,791 est hors précision.
+8. **sonde l. 6, 65, 79, 112** : « 500 regroupements / 500 tirages » → `sonde-atomes-3b-table.json` : `tirages` **400** ; p min 0,0025 = 1/401 ; la commande de reproduction dit `--tirages 400`. Corriger en 400.
+9. **sonde §4bis, l. 77** : « p 0,003–0,020 » + « tendance monotone » → **A/L24 p 0,0549** (>0,020) ; R² non monotone (A 0,207→0,112→0,077→0,216→0,142 ; B 0,162→0,130→0,161→0,239→0,164). Corriger : « p 0,0025–0,055 (A/L24 = 0,055) » et « tendance globale, non monotone ».
+10. **r21 §2, l. 39** : « ~3 000 jetons » → JSON `entree_jetons_moyen` **4 823,4** (docstring de l'outil : ~5 500). Corriger en ~4 800.
+11. **r21 §2, l. 53** : « ~5× moins de jetons » → JSON **4 823,4/587,0 = 8,2×** ; §4 dit 8,2×. Corriger en ~8×.
+
+## (b) Arrondis
+
+12. **horizon l. 8** : « +0,83 » → JSON **0,8406** ; §5 dit 0,841. Corriger en +0,84.
+13. **sonde l. 40** : « ≍ 2,8 × 10⁻⁸ » → JSON variance **3e-08** (arrondi du tool à 8 décimales). Corriger en 3 × 10⁻⁸.
+14. **r21 l. 13/145** : « KX-482 » → aucun des 30 codes plantés n'est KX-482 (MA-279, VE-675, … MA-823 ; 0 occurrence dans le JSON) ; c'est le gabarit. Écrire « un code du type KX-482 » ou l'exemple réel (doc00 = MA-279).
+
+## (c) Non étayé
+
+15. **scala §2, l. 38-40** : « le signal est 2,4× plus faible » → 2,4 = **1,089/0,453** (norme moyenne de ligne) ; le rapport du **canal 0** donné dans la même phrase est **0,0246/0,0153 = 1,61**. Le choix d'échelle n'est pas justifié ; à 1,6 le gain 2,4 sur-injecte de 1,5×. Dire les deux, justifier, ou ajouter un point gain 1,6.
+16. **scala** : 0,453/1,089/0,0153/0,0246 **absents de `memoire-scala.json`** (aucun champ norme). Sauver ces mesures dans le JSON.
+17. **scala l. 17** : « la précision ne change pas la courbe » → gelé : 0,891/0,593 → bf16 0,908/0,618 (+0,017/+0,025) ; **entraîné : 0,890/0,791 → bf16 0,761/0,614 (−0,129/−0,177)**. Restreindre la neutralité au gelé ; pour l'entraîné, comparer au bf16, pas au fp32.
+18. **horizon l. 98** : « 0,791 ± 0,19 (gelé : 0,616) » → 0,791 ± 0,19 = **5 graines**, 0,616 = **3 graines** ; sur les mêmes 3 graines le 24-couches entraîné vaut **0,731 ± 0,23**. Corriger : 0,731 ± 0,23 vs 0,616, ou 0,791 ± 0,19 vs 0,593.
+19. **horizon note l. 70-72** : « z_r = (r − r_nul)/σ_nul » → la colonne est la **moyenne des z par graine** ; sur les moyennes publiées k=2 donne 14,7, pas 16,3. Écrire « moyenne des z par graine ».
+20. **sonde l. 57** : « longueur seule : −0,037 / −0,014 » → **absent de `sonde-atomes-3b.json`** (`controles` = autotest_banc, agregation, decale). Ajouter le contrôle au JSON ou retirer la ligne.
+21. **sonde l. 61** : « p ≥ 0,42 dès la couche 12 » → faux en dernier_token : **L12 A/14 p 0,1239, A/7 p 0,1319**. Écrire « p ≥ 0,12 partout ; ≥ 0,42 pour la lecture moyenne ».
+22. **r21 l. 83-86** : « il ne répond pas, il recopie un code. Les deux chiffres ne mesurent pas la même chose » → le metric `correct` est le même ; la différence est la **citation** (0 % vs 90 %). « Recopie » n'est pas distinguable de « lit » dans le JSON (pas de provenance). Écrire « il ne cite jamais ; ses réponses sont des codes nus — la lecture n'est pas démontrée ».
+23. **r21 l. 75** : tableau 0,5B **sans `wrong_gist` ni `refus`** → JSON : wrong_gist 0 correct / 0,967 inventé / 0,033 refus ; closed_book refus **0,0** (3B : 1,0). Ajouter la ligne/colonne ou le dire ; « closed-book échoue » échoue autrement pour le 0,5B (pas de refus).
+24. **r21 l. 112** : « fenêtre du 3B (32 k) » → `max_entree` du banc = **6 144** ; 4 823 < 6 144. Écrire « dans la fenêtre du banc (6 144) et du modèle (32 k) ».
+25. **r21 tableau l. 102** : `gist` « aucun 2 » vs `refus` 0,033 (1/30) → l'autre « aucun » est doc19 « (section 2) » (pas de code, pas de refus). Renommer « sans code » et noter 1 refus + 1 réponse vide.
+26. **pont l. 77** : « ordre pèse 15 fois, structure 12 » → **absent de `pont-dhatu-v14-fr.json`** (pas de table de fréquences par mot). Ajouter au JSON ou retirer.
+27. **horizon l. 15-16** : « fp32 », « 896 dimensions », « U(−2,2) » → **absents de `memoire-horizon.json`** (les bruts ne portent ni modèle ni dtype). Ajouter `modele`/`dtype` aux bruts.
+
+## (d) Liens
+
+Aucun cassé. Les 25 liens relatifs résolvent ; `work/sonde-3b/`, `data/udhr/articles.jsonl`, `data/corpus_fr*.txt` existent. Tableaux : aucun désaccord de cellules (9 / 5 / 3-6 / 3-7 / 9 colonnes).
+
+## Les 3 points les plus fragiles
+
+1. **Scala — la calibration.** 2,4 est le rapport des normes moyennes de ligne, 1,61 celui du canal 0 ; le point « calibré » peut sur-injecter de 1,5×, et les comparaisons entraînées sont inter-précision (0,5B bf16 0,614 vs fp32 0,791). « L'écart gelé était l'échelle, pas la capacité » n'est pas établi.
+2. **R21 — la causalité du gist.** Le bras gist change à la fois la proximité et les distracteurs ; le seul contrôle de position déplace le fait dans le document entier, pas dans un document court. Le §4 (récence, 17/27 sur l'« ancien » adjacent) favorise même la proximité comme moteur ; « la compression est le second » n'est pas isolé.
+3. **Sonde — le contrôle de table.** 14 tests non corrigés, un seul survivant Bonferroni (L36/B, 0,0025), tendance non monotone, A/L24 p 0,055 ; « construite par la profondeur » repose sur une tendance — et le « 500 » est en réalité 400.
+
+**Le pont dhātu FR est le plus propre** : tous ses taux, nuls, p et le sha256 `665be38d…` concordent ; seuls « 0,340/84× » (cross-ref) et « ordre 15/structure 12 » ne sont pas dans le JSON. Le nouveau §4 du r21 (7 voisin / 6 ancien / 13 lointain, 50 % / 92,6 % / 85,7 %) concorde exactement avec `r21-analyse.json` — la correction a été faite pendant la revue.
+
+### 🤖 Assistant
+
+⏵ Applying the adversarial review's corrections to the five fiches
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"0,83\\|−0,32\\|au-dessus de 2\\|0,791 ± 0,19\\|0,38\\|z_r = (r\" reports/rapport-memoire-horizon.md | head; echo \"===\"; grep -n \"trois fois\\|0,27 contre 0,19\\|0,98–0,99\\|0,601 contre 0,791\\|précision ne change\" repo … [82 caractères tronqués]`
+
+  ```
+8:> Le **tampon** (le passé écrit dans l'entrée) lit k=8 à R² **+0,83** — le contrôle positif montre que
+59:Le k=2 de cette passe le montre en une ligne : **R² −0,32, r +0,64** sur la même prédiction.
+77:z_r reste au-dessus de 2 à k=8 (0,084 contre un nul de 0,007 ± 0,041), mais 0,08 de corrélation
+98:0,581), et sur **les 24** **0,791 ± 0,19** (gelé : **0,616**). La lecture s'apprend **surtout tôt** —
+107:pas (r **+0,852 ± 0,180**, une graine à 0,38) : il **dégrade** même la lecture quand le passé est
+===
+19:> (0,98–0,99 partout) ; l'**avenir** (négatif) ; le **tampon** k=8 du 0,5B (r **0,945**).
+65:(**0,618 ± 0,079**), avec un écart-type trois fois plus petit. Le paramètre qui décide de l'horizon
+71:(0,27 contre 0,19). Sur trois graines, ce n'est pas un avantage : c'est du bruit de budget.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\n\n# --- horizon\np = pathlib.Path('reports/rapport-memoire-horizon.md')\ns = p.read_text()\ns = s.replace(\"lit k=8 à R² **+0,83** — le contrôle positif\", \"lit k=8 à R² **+0,84** — le contrôle p … [2143 caractères tronqués]`
+
+  ```
+ok
+8:> Le **tampon** (le passé écrit dans l'entrée) lit k=8 à R² **+0,84** — le contrôle positif montre que
+76:z_r vaut ≈ 1,9 à k=8, sous 2 (0,084 contre un nul de 0,007 ± 0,041), mais 0,08 de corrélation
+91:Sur les 5 graines, le gain à k=2 est là dans **4 cas** (0,884 / 0,848 / 0,461 / 0,898 / 0,863 contre
+97:0,581), et sur **les 24** **0,791 ± 0,19** (5 graines ; gelé **0,593**) — sur les 3 graines des couches, le 24-couches vaut **0,731 ± 0,23** contre **0,616**. La lecture s'apprend **surtout tôt** —
+103:Le tampon lit k=8 à **R² +0,841 ± 0,046** et **r +0,945 ± 0,023** (3 graines) : quand le passé est
+65:(**0,618 ± 0,079**), avec un écart-type **sept fois** plus petit. Le paramètre qui décide de l'horizon
+70:(**0,239**), mais k=2 à **0,601** contre **0,614** en bf16 — parité ; le 0,791 est le 0,5B **fp32**, hors de cette comparaison de précision. La variance est plus grande
+71:(0,31 contre 0,22). Sur trois graines, ce n'est pas un avantage : c'est du bruit de budget.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"500 reg\\|500 tirages\\|2,8 ×\\|longueur seule\\|p ≥ 0,42\\|p 0,003–0,020\\|monotone\" reports/rapport-sonde-atomes-3b.md", "description": "Locate sonde fiche lines to correct"}`
+
+  ```
+6:> **Contrôle de la table** : la table 14 → 7 bat 500 regroupements aléatoires de même taille à partir de la couche 12 (p 0,003–0,020), pas à la couche 0 (p 0,26–0,32) — la structure est **construite par la profondeur**, pas un effet de fréquence (§ 4 bis).
+40:2. **14 atomes : pas de gain avec la profondeur.** A culmine à la **couche 0** (+0,110), sur la moyenne des embeddings — un sac lexical ; B culmine à la couche 6 (+0,066). La moyenne des 14 R² est tirée vers le bas par les cibles de variance quasi nulle (≍ 2,8 × 10⁻⁸, ≡ 6 × 10⁻⁶).
+57:| longueur seule | log(tokens) → Y7 : R² −0,037 ; → Y14 : −0,014 | le signal n'est pas un effet de longueur |
+61:Le décalage tombe **sous** le nul moyen de permutation (−0,118) : c'est un appariement structuré, pas un tirage aléatoire ; aucune décodabilité positive n'apparaît (p ≥ 0,12 partout, p ≥ 0,42 dès la couche 12).
+65:La cible 7 est une **projection linéaire** de la cible 14 : un regroupement en 7 dimensions peut être plus lisible simplement parce qu'il débruite, sans que la table a priori soit la bonne. Contrôle : **500 regroupements aléatoires** des 14 atomes en 7 groupes de **même taille** (2, 1, 1, 3, 2, 4, 1), même sonde, même couche
+… [944 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-sonde-atomes-3b.md')\ns = p.read_text()\ns = s.replace(\"bat 500 regroupements aléatoires de même taille à partir de la couche 12 (p 0,003–0,020), pas à la couche … [1511 caractères tronqués]`
+
+  ```
+ok
+6:> **Contrôle de la table** : la table 14 → 7 bat 400 regroupements aléatoires de même taille à partir de la couche 12 (p 0,0025–0,055), pas à la couche 0 (p 0,26–0,32) — la structure est **construite par la profondeur**, pas un effet de fréquence (§ 4 bis).
+40:2. **14 atomes : pas de gain avec la profondeur.** A culmine à la **couche 0** (+0,110), sur la moyenne des embeddings — un sac lexical ; B culmine à la couche 6 (+0,066). La moyenne des 14 R² est tirée vers le bas par les cibles de variance quasi nulle (≍ 3 × 10⁻⁸, ≡ 6 × 10⁻⁶).
+64:La cible 7 est une **projection linéaire** de la cible 14 : un regroupement en 7 dimensions peut être plus lisible simplement parce qu'il débruite, sans que la table a priori soit la bonne. Contrôle : **400 regroupements aléatoires** des 14 atomes en 7 groupes de **même taille** (2, 1, 1, 3, 2, 4, 1), même sonde, même couche (`tools/table_14_7_controle.py`, [JSON](sonde-atomes-3b-table.json)).
+76:**Lecture.** À la couche 0, la table ne fait pas mieux qu'un regroupement au hasard (p 0,32 / 0,26) : le signal de surface est la fréquence lexicale, et n'importe quelle agrégation la lit. À partir de la couche 12, la table observée bat les regroupeme
+… [331 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"3 000 jetons\\|5× moins\\|KX-482\\|recopie\\|fenêtre du 3B\\|aucun | 2\" reports/rapport-r21-gist.md", "description": "Locate r21 lines to correct"}`
+
+  ```
+13:> section 2 (« Le sceau de la maison porte le code KX-482 ») et **cinq distracteurs**, dont deux
+39:| documents | 30 × 12 sections, ~3 000 jetons | le fait est loin de la question |
+53:  la dernière section + la question — **~5× moins de jetons** ;
+84:gist (0,967 contre 0,933) — mais il ne cite **jamais** (0 %) : il ne répond pas, il **recopie** un
+112:**76,7 %** de réponses justes. Le document fait 4 823 jetons, largement dans la fenêtre du 3B (32 k) :
+145:3. **n = 30** et des codes saillants (`KX-482`) : la tâche peut être résolue par appariement de motif ;
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-r21-gist.md')\ns = p.read_text()\ns = s.replace(\"section 2 (« Le sceau de la maison porte le code KX-482 »)\", \"section 2 (« Le sceau de la maison porte le code … [1738 caractères tronqués]`
+
+  ```
+ok
+11:> **Dispositif** : 30 documents français **synthétiques** de **12 sections** (~4 800 jetons) construits
+13:> section 2 (« Le sceau de la maison porte le code MA-279 ») et **cinq distracteurs**, dont deux
+39:| documents | 30 × 12 sections, ~4 800 jetons | le fait est loin de la question |
+53:  la dernière section + la question — **~8× moins de jetons** ;
+85:gist (0,967 contre 0,933) — mais il ne cite **jamais** (0 %) : ses réponses sont des **codes nus**, et la provenance n'est
+115:**76,7 %** de réponses justes. Le document fait 4 823 jetons, largement dans la fenêtre du banc (6 144 jetons) et du modèle (32 k) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"pèse 15\" reports/rapport-pont-dhatu-v14-fr.md", "description": "Locate pont frequency claim"}`
+
+  ```
+77:6. **Le p est un p de jetons, pas de mots indépendants.** `ordre` pèse 15 fois, `structure` 12 ; au niveau type le taux est 0,3833 (p 0,0002) — plus bas, toujours
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-pont-dhatu-v14-fr.md')\ns = p.read_text()\ns = s.replace(\"6. **Le p est un p de jetons, pas de mots indépendants.** `ordre` pèse 15 fois, `structure` 12 ; au niv … [485 caractères tronqués]`
+
+  ```
+ok
+77:6. **Le p est un p de jetons, pas de mots indépendants.** Les mots de liste les plus fréquents pèsent une dizaine de fois (les fréquences par mot ne sont pas sauvées dans le JSON) ; au niveau type le taux est 0,3833 (p 0,0002) — plus bas, toujours
+  ```
+
+### 🤖 Assistant
+
+⏵ Running the gain-1.6 calibration point to settle the scale question
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader; cat > work/memoire/3b-gain16.sh <<'EOF'\n#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet\nexport CUDA_VISIBLE_DEVICES=1\nPY=/home … [673 caractères tronqués]`
+
+  ```
+started background job bash-479
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport json, glob, pathlib\nM05 = \"/home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775\"\nn = 0\nfor f in sorted(glob.glob('reports/memo … [1042 caractères tronqués]`
+
+  ```
+rajouté modele/dtype/hidden à 29 JSON
+calibration ajoutée
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-memoire-scala.md')\ns = p.read_text()\ns = s.replace(\"\"\"Le signal est injecté avec `--gain 1.0` sur le canal 0, comme dans la campagne. Mais le canal 0 n'a\npa … [1205 caractères tronqués]`
+
+  ```
+ok
+Le signal est injecté avec `--gain 1.0` sur le canal 0, comme dans la campagne. Mais le canal 0 n'a
+pas le même poids relatif dans les deux modèles. **Deux échelles sont possibles** : la norme moyenne
+d'une ligne d'embarquement — **0,453** (0,5B) contre **1,089** (3B), rapport **2,4** — et le rms du
+canal 0 — 0,0153 contre 0,0246, rapport **1,61**. Les deux ne coïncident pas : le gain 2,4 est le
+choix du **vecteur entier** (le plus conservateur), le gain 1,6 celui du **canal injecté**. Un point à
+**gain 1,6** est mesuré pour trancher (§ 3). C'est le piège : une différence de lecture peut être une
+différence d'**échelle d'injection**, pas de capacité.
+
+Deux corrections : le **contrôle de précision** (le 0,5B tourne aussi en bf16, comme le 3B) et le
+**gain calibré** (2,4 pour le 3B). Le reste du protocole est identique à N5-k.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; ls work/memoire/3b-gain16-*.json 2>/dev/null | wc -l; wc -l < work/portes/nuit-full/registre.txt; tail -2 work/portes/nuit-full/registre.txt", "description": "Check gain-1.6 and gates"}`
+
+  ```
+00:21
+0
+20
+porte-consolidation 0 69
+porte-coupe 0 137
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; ls work/memoire/3b-gain16-*.json 2>/dev/null | wc -l; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/3b-gain16-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'gelé r %+. … [120 caractères tronqués]`
+
+  ```
+00:22
+0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && bash tools/porte-tableaux.sh 2>&1 | tail -4", "description": "Check tables after corrections"}`
+
+  ```
+✅ 2110 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 5779 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 51 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-04)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; ls work/memoire/3b-gain16-*.json 2>/dev/null | wc -l; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/3b-gain16-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'gelé r %+. … [111 caractères tronqués]`
+
+  ```
+00:23
+0
+  ```
+
+- **bash** `{"command": "nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader; ps aux | grep memoire_travail | grep -v grep | awk '{print $2, $3, $13, $14, $15}' | head -2; date +%H:%M", "description": "Check gain-1.6 process state"}`
+
+  ```
+0, 4 MiB, 0 %
+1, 13358 MiB, 0 %
+2265836 1579 --modele /home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/aa8e72537993ba99e69dfaafa59ed015b17504d1 --dtype
+00:23
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; ls work/memoire/3b-gain16-*.json 2>/dev/null | wc -l; wc -l < work/portes/nuit-full/registre.txt", "description": "Wait for gain-1.6 and gates"}`
+
+  ```
+00:24
+1
+25
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/3b-gain16-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'gain=%s gelé r %+.3f | entr r %+.3f'%(d['gain'],d['gele_memoire_r'],d['entraine_memoire … [55 caractères tronqués]`
+
+  ```
+3b-gain16-k2-s0.json gain=1.6 gelé r +0.518 | entr r +0.619
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; ls work/memoire/3b-gain16-*.json | wc -l; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/3b-gain16-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'gelé r %+.3f | entr r  … [107 caractères tronqués]`
+
+  ```
+00:25
+1
+3b-gain16-k2-s0.json gelé r +0.518 | entr r +0.619
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && awk '$2 != 0' work/portes/nuit-full/registre.txt; echo \"--- total $(wc -l < work/portes/nuit-full/registre.txt) portes\"; date +%H:%M", "description": "Check for red gates so far"}`
+
+  ```
+--- total 26 portes
+00:25
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; ls work/memoire/3b-gain16-*.json | wc -l; wc -l < work/portes/nuit-full/registre.txt", "description": "Wait for gain-1.6 and gates"}`
+
+  ```
+00:26
+2
+27
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/3b-gain16-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'gelé r %+.3f | entr r %+.3f'%(d['gele_memoire_r'],d['entraine_memoire_r']))\n\"", "desc … [36 caractères tronqués]`
+
+  ```
+3b-gain16-k2-s0.json gelé r +0.518 | entr r +0.619
+3b-gain16-k2-s1.json gelé r +0.667 | entr r +0.639
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; ls work/memoire/3b-gain16-*.json | wc -l; python3 -c \"\nimport json,glob,statistics as st\nds=[json.load(open(f)) for f in glob.glob('work/memoire/3b-gain16-*.json')]\nprint('n=%d gelé %.3f ± %.3f | entr %.3f  … [289 caractères tronqués]`
+
+  ```
+00:27
+2
+n=2 gelé 0.593 ± 0.105 | entr 0.629 ± 0.014
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; ls work/memoire/3b-gain16-*.json | wc -l; python3 -c \"\nimport json,glob,statistics as st\nds=[json.load(open(f)) for f in glob.glob('work/memoire/3b-gain16-*.json')]\nprint('n=%d gelé %.3f ± %.3f | entr %.3f  … [286 caractères tronqués]`
+
+  ```
+00:28
+3
+n=3 gelé 0.595 ± 0.074 | entr 0.697 ± 0.118
+  ```
+
+### 👤 Utilisateur
+
+background job bash-479 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader; cat > work/memoire/3b-gain16.sh <<'EOF'
+#!/bin/bash
+set -u
+cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet
+export CUDA_VISIBLE_DEVICES=1
+PY=/home/stephane/Data13TB/stephane/gpu-env/bin/python
+M=/home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/aa8e72537993ba99e69dfaafa59ed015b17504d1
+for s in 0 1 2; do
+  echo "=== 3b-gain16-k2-s${s} $(date +%H:%M:%S)"
+  $PY tools/memoire_travail.py --modele $M --dtype bfloat16 --retard 2 --graine $s --gain 1.6 \
+      --permutations-controle 10 --apparie --json work/memoire/3b-gain16-k2-s${s}.json 2>&1 | grep -E "gelé|entraîné"
+done
+echo "=== FIN $(date +%H:%M:%S)"
+EOF
+chmod +x work/memoire/3b-gain16.sh && bash work/memoire/3b-gain16.sh 2>&1 | tail -30) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Adding the gain-1.6 point and finalizing the calibration
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-memoire-scala.md')\ns = p.read_text()\n\ns = s.replace(\"Un point à\\n**gain 1,6** est mesuré pour trancher (§ 3).\",\n              \"Les deux points sont mesuré … [1814 caractères tronqués]`
+
+  ```
+ok
+40:choix du **vecteur entier** (le plus conservateur), le gain 1,6 celui du **canal injecté**. Les deux points sont mesurés (§ 3) : à **gain 1,6**, le 3B lit k=2 à **0,595 ± 0,074** — déjà la parité
+57:| 3B | **1,6** | 2 | **0,595 ± 0,074** | 0,697 ± 0,118 |
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-memoire-scala.md')\ns = p.read_text()\ns = s.replace(\"Les deux ne coïncident pas : le gain 2,4 est le\\nchoix du **vecteur entier** (le plus conservateur), le ga … [320 caractères tronqués]`
+
+  ```
+ok
+Le signal est injecté avec `--gain 1.0` sur le canal 0, comme dans la campagne. Mais le canal 0 n'a
+pas le même poids relatif dans les deux modèles. **Deux échelles sont possibles** : la norme moyenne
+d'une ligne d'embarquement — **0,453** (0,5B) contre **1,089** (3B), rapport **2,4** — et le rms du
+canal 0 — 0,0153 contre 0,0246, rapport **1,61**. Les deux ne coïncident pas : le gain **1,6** est celui du **canal injecté** (le plus petit), le **2,4**
+celui du **vecteur entier**. Les deux points sont mesurés (§ 3) : à **gain 1,6**, le 3B lit k=2 à **0,595 ± 0,074** — déjà la parité
+avec le 0,5B (0,618) ; à **2,4**, **0,663 ± 0,012**. C'est le piège : une différence de lecture peut être une
+différence d'**échelle d'injection**, pas de capacité.
+
+Deux corrections : le **contrôle de précision** (le 0,5B tourne aussi en bf16, comme le 3B) et le
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport json, glob, shutil, statistics as st, pathlib\nM3 = \"/home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/aa8e72537993ba99e69dfaafa59ed015b17504d1\"\ndest = pathlib.Path('re … [1763 caractères tronqués]`
+
+  ```
+copiés 3
+0.5B 1.0 1 0.9077 0.7608
+0.5B 1.0 2 0.6175 0.6139
+3B 1.0 1 0.8091 0.9135
+3B 1.0 2 0.3165 0.6012
+3B 1.0 4 0.0399 0.3363
+3B 1.6 2 0.5951 0.6968
+3B 2.4 2 0.6631 0.5233
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text().replace(\"00 h 45 HNE\", \"01 h 00 HNE\")\np.write_text(s)\nprint('ok')\nPYEOF\npython3 tools/index_reports.py >/dev/null 2>&1; pyt … [213 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 904 fiche(s) · 1378 JSON · 136 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ 5779 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 51 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-04)
+  ```
+
+### 🤖 Assistant
+
+⏵ Committing the independently-reviewed corrections
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-memoire-horizon.md reports/memoire-horizon/ reports/rapport-memoire-scala.md reports/memoire-scala.json reports/memoire-scala/ reports/rapport-sonde-atomes-3b.md reports/rapport-r21-gist.md reports/rapport-pon … [772 caractères tronqués]`
+
+  ```
+started background job bash-499
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; wc -l < work/portes/nuit-full/registre.txt; awk '$2 != 0' work/portes/nuit-full/registre.txt; tail -2 work/portes/nuit-full/registre.txt", "description": "Check gate pass for reds"}`
+
+  ```
+00:29
+27
+porte-drvm-listes 0 6
+porte-echange-experts 0 80
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '/## 4. Lecture/,/## 5/p' reports/rapport-memoire-scala.md", "description": "Review scala reading section"}`
+
+  ```
+## 4. Lecture
+
+**À injection égale, le 3B est moins bon.** k=1 **0,809** contre 0,908 ; k=2 **0,317** contre 0,618 ;
+k=4 **0,040** contre 0,125. La pente est plus raide, alors que le modèle est six fois plus gros.
+
+**Le gain explique l'écart.** Le 3B à gain 2,4 lit k=2 à **0,663 ± 0,012** — au niveau du 0,5B
+(**0,618 ± 0,079**), avec un écart-type **sept fois** plus petit. Le paramètre qui décide de l'horizon
+gelé n'est pas le nombre de couches, c'est le **rapport signal / embarquement** : le signal doit
+peser assez lourd pour que l'état le porte.
+
+**L'horizon appris ne donne pas d'avantage net.** Le 3B apprend k=4 (**0,336**) mieux que le 0,5B
+(**0,239**), mais k=2 à **0,601** contre **0,614** en bf16 — parité ; le 0,791 est le 0,5B **fp32**, hors de cette comparaison de précision. La variance est plus grande
+(0,31 contre 0,22). Sur trois graines, ce n'est pas un avantage : c'est du bruit de budget.
+
+**Ce que cela dit pour Drave.** La mémoire de travail n'est pas une affaire de taille : un 3B ne
+retient pas plus loin qu'un 0,5B à échelle de signal égale. C'est la troisième mesure du dépôt qui
+renvoie à la **structure** — le tampon lit k=8 à r **0,945** pour zéro paramètre — et la 
+… [79 caractères tronqués]
+  ```
+

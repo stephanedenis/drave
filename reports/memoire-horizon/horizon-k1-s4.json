@@ -56,5 +56,8 @@
   "r_moyen": 0.0172,
   "r_ecart": 0.0483
  },
- "z_entraine_memoire": 4.006
+ "z_entraine_memoire": 4.006,
+ "modele": "/home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775",
+ "dtype": "float32",
+ "hidden": 896
 }

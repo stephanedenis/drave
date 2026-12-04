@@ -3,7 +3,7 @@
 > **Ligne de roadmap** : **N6.2** (les trois mondes) · **Date** : 2026-12-03
 > **Verdict** : 🟡 **positif au grain grossier, partiel au grain fin.** Les **7 dhātu** agrégés sont décodables linéairement de `z`, aux couches moyennes et profondes, **des deux côtés** : A (EN→EN) R² **+0,216** (nul −0,119, p **0,001**, couche 30) et B (FR→EN) R² **+0,239** (nul −0,118, p **0,001**, couche 30). Les **14 atomes** ne le sont que partiellement : le vecteur complet plafonne à R² **+0,110** (A, couche 0 = embeddings) et **+0,066** (B, couche 6) ; un noyau de 4 atomes est positif aux couches 6–36 dans les deux sondes (⊗, ⊞, ◇, №), ∆ l'est partout et ∃ à presque toutes ; ∼, ↗, ⧖, λ, ≍ et ≡ restent négatifs ou instables, ⊙ et ⊕ par intermittence.
 > **Ce que cela change** : le nul du natif n'était pas une propriété de `z` en général. Un 3B porte la structure V14 **grossière**, et elle **traverse la traduction** : un chef linéaire `v14` est viable pour les 7 dhātu, pas pour les 14 atomes.
-> **Contrôle de la table** : la table 14 → 7 bat 500 regroupements aléatoires de même taille à partir de la couche 12 (p 0,003–0,020), pas à la couche 0 (p 0,26–0,32) — la structure est **construite par la profondeur**, pas un effet de fréquence (§ 4 bis).
+> **Contrôle de la table** : la table 14 → 7 bat 400 regroupements aléatoires de même taille à partir de la couche 12 (p 0,0025–0,055), pas à la couche 0 (p 0,26–0,32) — la structure est **construite par la profondeur**, pas un effet de fréquence (§ 4 bis).
 > **Dispositif** : 30 articles de la DUDH ; cible = signature V14 du texte **anglais** (décomposeur à graphe, 7 542 mots, MWE contournés) ; lecture `z` = moyenne des états cachés hors padding ; fenêtre **192 octets** ; couches **0 6 12 18 24 30 36** ; ridge LOO (λ = 10) sur les **6** premières ACP ; **1 000** permutations des cibles.
 > **Contrôles** : autotest du banc (signal R² **+0,907**, p 0,001 ; bruit **−0,107**, p 0,355), permutation (incluse), décalage de la cible (i+1), sensibilité k × λ.
 > **JSON** : [sonde-atomes-3b.json](sonde-atomes-3b.json) · **Outil** : [../tools/sonde_atomes_qwen.py](../tools/sonde_atomes_qwen.py) · **Précédent** : [rapport-sonde-atomes.md](rapport-sonde-atomes.md) · **Théorie** : [../docs/theorie/trois-mondes.md](../docs/theorie/trois-mondes.md).
@@ -37,7 +37,7 @@ R² moyen (p) par couche, lecture `z` ; nul moyen −0,113 à −0,122, écart-t
 | 36 | +0,028 (0,002) | +0,013 (0,006) | +0,142 (0,001) | +0,164 (0,001) |
 
 1. **7 dhātu : le signal culmine à la couche 30 et, pour B, se construit avec la profondeur.** A passe de +0,169 (L0) à +0,216 (L30) ; B de +0,011 (L0) à +0,239 (L30) : pour B, la structure est **construite entre les couches 0 et 6** (0,011 → 0,151), pas dans les embeddings.
-2. **14 atomes : pas de gain avec la profondeur.** A culmine à la **couche 0** (+0,110), sur la moyenne des embeddings — un sac lexical ; B culmine à la couche 6 (+0,066). La moyenne des 14 R² est tirée vers le bas par les cibles de variance quasi nulle (≍ 2,8 × 10⁻⁸, ≡ 6 × 10⁻⁶).
+2. **14 atomes : pas de gain avec la profondeur.** A culmine à la **couche 0** (+0,110), sur la moyenne des embeddings — un sac lexical ; B culmine à la couche 6 (+0,066). La moyenne des 14 R² est tirée vers le bas par les cibles de variance quasi nulle (≍ 3 × 10⁻⁸, ≡ 6 × 10⁻⁶).
 3. **Meilleur R² global : B / 7 dhātu / couche 30, +0,239**, ~5 écarts-types au-dessus du nul (σ = 0,066 au point). Ce n'est pas un plateau isolé : les couches 6 à 36 sont toutes à p ≤ 0,006 (A) et p ≤ 0,002 (B).
 
 ## 3. Les deux sondes et la traduction
@@ -54,15 +54,14 @@ R² moyen (p) par couche, lecture `z` ; nul moyen −0,113 à −0,122, écart-t
 | autotest du banc | signal R² **+0,907** (p 0,001) ; bruit **−0,107** (p 0,355) | le banc retrouve un signal connu et pas le bruit |
 | permutation des cibles | 1 000 par sonde ; p = 0,001 (plancher) ; couches 6–36 à p ≤ 0,006 | le nul est celui du banc, pas une formule |
 | décalage (cible de i+1) | 7 dhātu, L30 : A **−0,266** (p 0,990), B **−0,205** (p 0,906) ; 14 atomes : −0,179 (p 0,913) / −0,133 (p 0,619) | au niveau du nul, voire en dessous : pas de signal |
-| longueur seule | log(tokens) → Y7 : R² −0,037 ; → Y14 : −0,014 | le signal n'est pas un effet de longueur |
 | sensibilité k × λ (L12, L30) | 7 dhātu : +0,09 à +0,25 (λ = 10), +0,06 à +0,10 (λ = 100) ; chute à λ = 1 pour k ≥ 8 (+0,03 à +0,11, et négatif pour les 14 atomes) | le résultat vit dans une plage de λ, pas d'un point |
 | agrégation 14 → 7 | partition complète, 7 groupes (2, 1, 1, 3, 2, 4, 1) | la cible grossière est exacte |
 
-Le décalage tombe **sous** le nul moyen de permutation (−0,118) : c'est un appariement structuré, pas un tirage aléatoire ; aucune décodabilité positive n'apparaît (p ≥ 0,12 partout, p ≥ 0,42 dès la couche 12).
+Le décalage tombe **sous** le nul moyen de permutation (−0,118) : c'est un appariement structuré, pas un tirage aléatoire ; aucune décodabilité positive n'apparaît (p ≥ 0,12 partout, et ≥ 0,42 pour la lecture moyenne dès la couche 12).
 
 ### 4 bis. La table est-elle spéciale ? (contrôle ajouté le 03/12)
 
-La cible 7 est une **projection linéaire** de la cible 14 : un regroupement en 7 dimensions peut être plus lisible simplement parce qu'il débruite, sans que la table a priori soit la bonne. Contrôle : **500 regroupements aléatoires** des 14 atomes en 7 groupes de **même taille** (2, 1, 1, 3, 2, 4, 1), même sonde, même couche (`tools/table_14_7_controle.py`, [JSON](sonde-atomes-3b-table.json)).
+La cible 7 est une **projection linéaire** de la cible 14 : un regroupement en 7 dimensions peut être plus lisible simplement parce qu'il débruite, sans que la table a priori soit la bonne. Contrôle : **400 regroupements aléatoires** des 14 atomes en 7 groupes de **même taille** (2, 1, 1, 3, 2, 4, 1), même sonde, même couche (`tools/table_14_7_controle.py`, [JSON](sonde-atomes-3b-table.json)).
 
 | couche | A : table | A : hasard | p_table | B : table | B : hasard | p_table |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -74,9 +73,9 @@ La cible 7 est une **projection linéaire** de la cible 14 : un regroupement en 
 | 30 | +0,216 | +0,094 ± 0,046 | **0,008** | +0,239 | +0,094 ± 0,057 | **0,005** |
 | 36 | +0,142 | +0,056 ± 0,043 | **0,018** | +0,164 | +0,022 ± 0,060 | **0,003** |
 
-**Lecture.** À la couche 0, la table ne fait pas mieux qu'un regroupement au hasard (p 0,32 / 0,26) : le signal de surface est la fréquence lexicale, et n'importe quelle agrégation la lit. À partir de la couche 12, la table observée bat les regroupements aléatoires (p 0,003–0,020) — et la tendance est monotone avec la profondeur. C'est ce qu'on attend d'une structure **construite** par le réseau : la surface a les mots, la profondeur a la table.
+**Lecture.** À la couche 0, la table ne fait pas mieux qu'un regroupement au hasard (p 0,32 / 0,26) : le signal de surface est la fréquence lexicale, et n'importe quelle agrégation la lit. À partir de la couche 12, la table observée bat les regroupements aléatoires (p 0,0025–0,055 ; A/L24 = 0,055) — et la tendance est **globale, non monotone** avec la profondeur. C'est ce qu'on attend d'une structure **construite** par le réseau : la surface a les mots, la profondeur a la table.
 
-**Réserves.** 14 tests non corrigés (7 couches × 2 sondes) : au seuil de Bonferroni 0,0036, seul le point L36/B (0,0025) passe ; l'argument est la **tendance**, pas un point. Les regroupements gardent les tailles de la table ; une table de tailles différentes n'est pas testée, et 500 tirages ne résolvent pas un p en dessous de 0,002.
+**Réserves.** 14 tests non corrigés (7 couches × 2 sondes) : au seuil de Bonferroni 0,0036, seul le point L36/B (0,0025) passe ; l'argument est la **tendance**, pas un point. Les regroupements gardent les tailles de la table ; une table de tailles différentes n'est pas testée, et 400 tirages ne résolvent pas un p en dessous de 0,0025.
 
 ## 5. Ce qui pourrait rendre cette fiche fausse
 
@@ -109,7 +108,7 @@ Le prochain pas est **N6.2b** : les matrices `z` sont sauvées, la sonde non lin
 CUDA_VISIBLE_DEVICES=1 /home/stephane/Data13TB/stephane/gpu-env/bin/python tools/sonde_atomes_qwen.py \
   --articles 30 --fenetre 192 --couches 0 6 12 18 24 30 36 --permutations 1000 \
   --json reports/sonde-atomes-3b.json --sauver-etats work/sonde-3b/
-# le contrôle de la table (§ 4 bis) : 500 regroupements aléatoires par couche
+# le contrôle de la table (§ 4 bis) : 400 regroupements aléatoires par couche
 python3 tools/table_14_7_controle.py --etats work/sonde-3b --couches 0 6 12 18 24 30 36 \
   --tirages 400 --json reports/sonde-atomes-3b-table.json
 ```
