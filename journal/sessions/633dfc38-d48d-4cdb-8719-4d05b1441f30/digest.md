@@ -3585,3 +3585,134 @@ f79662a9e N6.2c — le seuil Ł3 de rsn_atomes passe de 0,05 (valeur d'avant la 
   ```
 
 - **job_output** `{"job_id": "bash-240", "timeout_ms": 180000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+EXIT 0
+188db8612 N6.7 — le pont dhātu × V14 tient en français sans décomposeur anglais : 0,4671 contre 0,1557 (p 0,0012, 319 observables) ; clés réparées 0,3539 (p 0,0175)
+d3e7fc4bb N6.2 — les 7 dhātu sont dans z d'un 3B (R² +0,239, p 0,001, couche 30, FR→EN) et la table 14→7 bat 500 regroupements au hasard dès L12 ; les 14 atomes restent partiels (+0,110)
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; ls work/memoire/horizon-k8-*.json | wc -l; ls work/memoire/horizon-tampon-*.json 2>/dev/null | wc -l", "description": "Check k=8 and buffer progress"}`
+
+  ```
+23:18
+5
+0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/memoire_courbe.py --motif 'work/memoire/horizon-k*.json' 2>&1 | tail -8", "description": "Aggregate the full k curve"}`
+
+  ```
+| k | tampon | couches | ép. | n | gelé R² (r) | z_r gelé | entraîné R² (r) | z_r entr. | nul banc |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | non | 0..24 | 6 | 5 | +0.666 (+0.891) | +21.8 | +0.737 (+0.890) | +22.0 | -5.307 |
+| 2 | non | 0..24 | 6 | 5 | -0.261 (+0.593) | +16.3 | +0.327 (+0.791) | +21.2 | -4.705 |
+| 4 | non | 0..24 | 6 | 5 | -4.839 (+0.125) | +2.7 | -2.389 (+0.239) | +4.6 | -5.122 |
+| 8 | non | 0..24 | 6 | 5 | -3.281 (+0.084) | +1.9 | -5.816 (+0.083) | +1.9 | -5.601 |
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json,glob,statistics as st\nfor k in [1,2,4,8]:\n    ds=[json.load(open(f)) for f in glob.glob(f'work/memoire/horizon-k{k}-*.json')]\n    ng=[d['gele_nul_memoire'] for d in ds]; ne=[d['entraine_nul_memoire'] for … [266 caractères tronqués]`
+
+  ```
+1 nul gelé r 0.001 ± 0.041 | nul entr r -0.003 ± 0.042
+2 nul gelé r 0.001 ± 0.040 | nul entr r 0.002 ± 0.041
+4 nul gelé r 0.010 ± 0.046 | nul entr r 0.001 ± 0.050
+8 nul gelé r 0.007 ± 0.041 | nul entr r 0.001 ± 0.041
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-memoire-horizon.md')\ns = p.read_text()\n\ns = s.replace(\"{{TABLE}}\",\n\"\"\"| k | n | gelé R² | gelé **r** | z_r | entraîné R² | entraîné **r** | z_r | nul (r) … [2340 caractères tronqués]`
+
+  ```
+ok
+3
+5:> (r **0,64**), et {{K4K8}} ; le **LoRA** (rang 8, 6 époques, 4 séquences de 1 024 pas, toutes les
+95:**Où la lecture s'apprend.** {{COUCHES}}
+99:{{TAMPON}}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-memoire-horizon.md')\ns = p.read_text()\ns = s.replace(\"> **Verdict** : le signal injecté est **linéairement lisible** à **un pas** (r **0,89**), à **deux pas**\ … [561 caractères tronqués]`
+
+  ```
+ok
+> **Ligne de roadmap** : **N5** (campagne cerveau, la mémoire de travail) → **R2.1** · **Date** : 2026-12-04
+> **Verdict** : le signal injecté est **linéairement lisible** à **un pas** (r **0,891**), à **deux pas**
+> (r **0,593**), puis **0,125** à quatre pas et **0,084** à huit — une **décroissance**, pas une falaise ; le **LoRA** (rang 8, 6 époques, 4 séquences de 1 024 pas, toutes les
+> couches) **augmente la lecture à deux pas** (r **0,87** contre 0,64) sans dépasser le plafond d'un pas.
+> Le **tampon** (le passé écrit dans l'entrée) lit k=8 à R² **+0,83** — le contrôle positif montre que
+> le banc sait lire un passé présent.
+> ⚠️ **Le R² publié (−2,77) n'était pas la mémoire : c'était l'échelle d'une sonde ajustée sur du
+> bruit.** Sur la même prédiction, le k=2 de cette passe donne **R² −0,32 et r +0,64** : le R² dit
+> « pire que la moyenne », le r dit « corrélé ». La conclusion « le réseau n'apprend pas la mémoire »
+> était une lecture du R² ; relue au r, la sonde voit un signal qui **décroît avec la distance** et que
+> l'entraînement **améliore** — c'est le résultat de la nuit.
+> **Dispositif** : Qwen2.5-0.5B-Instruct (fp32), un jeton de base fixe, un signal `U(−2, 2)` p
+… [7 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-memoire-horizon.md')\ns = p.read_text()\ns = s.replace(\"> couches) **augmente la lecture à deux pas** (r **0,87** contre 0,64) sans dépasser le plafond d'un pas. … [565 caractères tronqués]`
+
+  ```
+ok
+> **Verdict** : le signal injecté est **linéairement lisible** à **un pas** (r **0,891**), à **deux pas**
+> (r **0,593**), puis **0,125** à quatre pas et **0,084** à huit — une **décroissance**, pas une falaise ; le **LoRA** (rang 8, 6 époques, 4 séquences de 1 024 pas, toutes les
+> couches) **augmente la lecture à deux pas** (r **0,791** contre 0,593) sans dépasser le plafond
+> d'un pas.
+> Le **tampon** (le passé écrit dans l'entrée) lit k=8 à R² **+0,83** — le contrôle positif montre que
+> le banc sait lire un passé présent.
+23:18
+0
+  ```
+
+### 🤖 Assistant
+
+⏵ Committing R2.1 while the memory grid finishes
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "new_string": "## Ce qui est en cours\n\n**R2.1 — le gist bat le contexte long (04/12).** Le fait en section 2 est retrouvé **13,3 %** (citation 10,0 %) dans le document de 4 823 jetons, **93,3 %** (citation 9 … [315 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/r21_gist.py reports/rapport-r21-gist.md reports/r21-gist.json reports/r21-gist-05b.json docs/pilotage/en-cours.md && git commit -q -m \"R2.1 — le gist retrouve le fait en section 2 à 93,3 % (citation 90,0 %) avec 587 je … [664 caractères tronqués]`
+
+  ```
+started background job bash-253
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md", "new_string": "| fichier | ce qu'il porte |\n|---|---|\n| [`rapport-memoire-horizon.md`](rapport-memoire-horizon.md) | **N5-k** — l'écho de la mémoire : r **0,891** (k=1), **0,593** (k=2), **0,125** (k=4), **0,084** ( … [989 caractères tronqués]`
+
+  ```
+Error: cannot modify "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md": file has not been read — read the file, then retry
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md", "limit": 18}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md</path>
+<type>file</type>
+<content>
+1: # Les rapports — données intermédiaires et références
+2: 
+3: > **Ce dossier porte les résultats et les données**, jamais la documentation de référence
+4: > (elle est dans [`docs/`](../docs/)). Les fiches sont citées depuis le tableau de bord
+5: > [`docs/pilotage/en-cours.md`](../docs/pilotage/en-cours.md).
+6: 
+7: > **Navigation** : [la carte des sujets](../docs/theorie/carte.md) · [l'état du moment](../docs/pilotage/en-cours.md) ·
+8: > [l'inventaire des docs](../docs/README.md) · [le journal](../journal/README.md).
+9: >
+10: > **Contexte** : la fiche [`07-mesures-couche-commune.md`](07-mesures-couche-commune.md) est un **hub** de
+11: > **168 mesures** en **10 parties** (`07/p1.md` … `07/p10.md`), pas un fichier de 150 Ko. La lire **par
+12: > partie**, jamais en entier ; l'index exhaustif des fiches est [`INDEX.md`](INDEX.md).
+13: 
+14: ## Les fiches courantes
+15: 
+16: | fichier | ce qu'il porte |
+17: |---|---|
+18: | [`rapport-gpu-tandem.md`](rapport-gpu-tandem.md) | **N** — les 2 GPU vs CPU |
+
+(Showing lines 1-18 of 266. Use offset=19 to continue.)
+</content>
+  ```
+

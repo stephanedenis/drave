@@ -9,10 +9,10 @@
 | Début | 2026-12-03 22:33 |
 | Durée | 0.7 h |
 | Tours | 2 |
-| Messages | 36 |
-| Appels d'outils | 48 |
+| Messages | 37 |
+| Appels d'outils | 50 |
 | Fichiers touchés | 0 |
-| Commandes | 43 |
+| Commandes | 45 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -83,7 +83,7 @@ La courbe de Pareto est excellente :
 
 ### Tour 2 — maintenant, un 3e repo, pour m'apprendre le mandarin. caractères simplifiés, pin-yin en dessous avec annotation de tons  … [58 caractères tronqués]
 
-*15 appels d'outils.* Actions notables :
+*17 appels d'outils.* Actions notables :
 
 - bash — Check environment, GitHub auth, Chinese fonts
 - bash — Check font tooling and Inter asset
@@ -99,7 +99,7 @@ La courbe de Pareto est excellente :
 - bash — Install Python deps and test pinyin
 - bash — Test frequency and tone conversion
 - bash — Check pinyin strings without spaces
-- … et 1 autres
+- … et 3 autres
 
 **Synthèse produite :**
 
@@ -154,7 +154,7 @@ La courbe de Pareto est excellente :
 - **T2** Create ziyin repo and check GitHub name
 - **T2** Check repo name and Python
 - **T2** Install Python deps and test pinyin
-- … et 3 autres
+- … et 5 autres
 
 ## 4. Mesures et résultats marquants
 

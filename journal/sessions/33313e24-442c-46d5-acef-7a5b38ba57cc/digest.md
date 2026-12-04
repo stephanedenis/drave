@@ -1487,3 +1487,67 @@ HSK1 158 HSK2 150
 … [5197 caractères tronqués]
   ```
 
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/ziyin && .venv/bin/python - <<'PY'\nimport json\nfrom pypinyin import pinyin, Style\nh2=json.load(open('data/hsk2.json'))\nprint('HSK2', len(h2))\nfor i,(w,v) in enumerate(h2.items()):\n    print(f'{i+1:3d} {w:6s} {v[\"pinyin\"]:18s} {v[\"trans … [62 caractères tronqués]`
+
+  ```
+HSK2 150
+  1 吧      ba                 particule interrogative
+  2 白      bái                blanc, clair, pure
+  3 百      bǎi                cent, 100
+  4 帮助     bāng zhù           aide, assistance
+  5 报纸     bào zhǐ            journal
+  6 比      bǐ                 comparer, par rapport à
+  7 别      bié                ne pas, partir, autre
+  8 长 (cháng) cháng              longueur, long
+  9 长 (zhǎng) zhǎng              chef, ainé, grandir
+ 10 唱歌     chàng gē           chanter
+ 11 出      chū                sortir
+ 12 穿      chuān              porter, mettre des habits
+ 13 次      cì                 nombre de fois, ordre
+ 14 从      cóng               (à partir) de, depuis
+ 15 错      cuò                faux, erreur
+ 16 大家     dà jiā             tout le monde, tous
+ 17 打篮球    dǎ lán qiú         jouer au basketball
+ 18 但是     dàn shì            mais, cependant
+ 19 到      dào                arriver, atteindre, jusqu'à
+ 20 得 (de) de                 particule pour indiquer un résultat, une possibilité
+ 21 得 (dé) dé                 acquérir, gagner
+ 22 得 (děi) děi                devoir, falloir, nécessiter
+ 23 等      děng               attendre, échelon, être égal à
+ 24 弟弟     dì di        
+… [6174 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/ziyin && .venv/bin/python - <<'PY'\nfrom pypinyin import pinyin, Style\nfor w in ['哪儿','那儿','这儿','一点儿','女儿','儿子','杯子','桌子','椅子','谢谢','什么','怎么','怎么样','时候','朋友','名字','东西','衣服','爸爸','妈妈','先生','学生','老师','医生','小姐','多少','我们','你们','他们','她们','的','了','吗 … [245 caractères tronqués]`
+
+  ```
+哪儿 [['na3'], ['er2']] | [['nǎ'], ['ér']]
+那儿 [['na4'], ['er2']] | [['nà'], ['ér']]
+这儿 [['zhe4'], ['er2']] | [['zhè'], ['ér']]
+一点儿 [['yi4'], ['dian3'], ['er2']] | [['yì'], ['diǎn'], ['ér']]
+女儿 [['nv3'], ['er2']] | [['nǚ'], ['ér']]
+儿子 [['er2'], ['zi5']] | [['ér'], ['zi']]
+杯子 [['bei1'], ['zi5']] | [['bēi'], ['zi']]
+桌子 [['zhuo1'], ['zi5']] | [['zhuō'], ['zi']]
+椅子 [['yi3'], ['zi5']] | [['yǐ'], ['zi']]
+谢谢 [['xie4'], ['xie4']] | [['xiè'], ['xiè']]
+什么 [['shen2'], ['me5']] | [['shén'], ['me']]
+怎么 [['zen3'], ['me5']] | [['zěn'], ['me']]
+怎么样 [['zen3'], ['me5'], ['yang4']] | [['zěn'], ['me'], ['yàng']]
+时候 [['shi2'], ['hou4']] | [['shí'], ['hòu']]
+朋友 [['peng2'], ['you3']] | [['péng'], ['yǒu']]
+名字 [['ming2'], ['zi4']] | [['míng'], ['zì']]
+东西 [['dong1'], ['xi1']] | [['dōng'], ['xī']]
+衣服 [['yi1'], ['fu2']] | [['yī'], ['fú']]
+爸爸 [['ba4'], ['ba4']] | [['bà'], ['bà']]
+妈妈 [['ma1'], ['ma1']] | [['mā'], ['mā']]
+先生 [['xian1'], ['sheng1']] | [['xiān'], ['shēng']]
+学生 [['xue2'], ['sheng1']] | [['xué'], ['shēng']]
+老师 [['lao3'], ['shi1']] | [['lǎo'], ['shī']]
+医生 [['yi1'], ['sheng1']] | [['yī'], ['shēng']]
+小姐 [['xiao3'], ['jie3']] | [['xiǎo'], ['jiě']]
+多少 [['duo1'], ['shao3']] | [['duō'], ['shǎo']]
+我们 [['wo3'],
+… [551 caractères tronqués]
+  ```
+
