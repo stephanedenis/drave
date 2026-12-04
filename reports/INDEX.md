@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **896 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **900 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -339,6 +339,7 @@
 | [rapport-map-fold-afferent.md](rapport-map-fold-afferent.md) | Map-fold afférent — la consolidation est direction-agnostique (même frame à 0,18 % près) ; le mode est un choix de working set : pull quand S < D, push quand D < S |
 | [rapport-materiel-disque-ou-cpu.md](rapport-materiel-disque-ou-cpu.md) | Disque ou CPU ? — ce que la mesure dit d'un deuxième NVMe |
 | [rapport-matvec-f32-parallele.md](rapport-matvec-f32-parallele.md) | Rapport — Le produit matrice-vecteur f32 de V4.1 : ×9,34 sur l'attention, sans changer un bit |
+| [rapport-memoire-horizon.md](rapport-memoire-horizon.md) | N5-k — l'écho de la mémoire : r 0,89 à un pas, 0,59 à deux, et le LoRA apprend à lire plus loin |
 | [rapport-memoire-travail-n5.md](rapport-memoire-travail-n5.md) | N5 — la mémoire de travail : le réseau ne l'APPREND pas, la structure la donne (+0,96 contre −2,77) |
 | [rapport-minimal.md](rapport-minimal.md) | Drave — test de principe : modèle minimal en ternaire / multi-bits |
 | [rapport-miroir-blocs.md](rapport-miroir-blocs.md) | Le miroir des trois blocs : 34/34 tableaux, 296/296 modules, 42/42 formules |
@@ -743,6 +744,7 @@
 | [rapport-placement-kv-8k.md](rapport-placement-kv-8k.md) | Le placement du KV à 8 k : ×1,93 sur le préremplissage, ×5,8 sur l'attention |
 | [rapport-plateau-semantique.md](rapport-plateau-semantique.md) | Rapport — le plateau sémantique, mesuré sur un corpus multilingue réel |
 | [rapport-politique-budget-attention.md](rapport-politique-budget-attention.md) | Le budget d'attention a-t-il une bonne taille par texte ? — le coût de la moitié varie de ×180 |
+| [rapport-pont-dhatu-v14-fr.md](rapport-pont-dhatu-v14-fr.md) | Le pont dhātu × V14 sur le français — l'artefact de lexique comme source d'atomes (N6.7) |
 | [rapport-pont-dhatu-v14.md](rapport-pont-dhatu-v14.md) | Le pont dhātu × V14 — la table 14 → 7, mot par mot (N6.7) |
 | [rapport-pont-generatif.md](rapport-pont-generatif.md) | Le pont GÉNÉRATIF : le réseau naît, l'attrition le RÉDUIT |
 | [rapport-pont-semantique.md](rapport-pont-semantique.md) | Rapport — le pont linguistique-sémantique, mesuré |
@@ -798,6 +800,7 @@
 | [rapport-r13.2-vocab1024.md](rapport-r13.2-vocab1024.md) | R13.2 — vocab 1024 : le BPE perd encore plus à octets égaux |
 | [rapport-r13.3-anglais.md](rapport-r13.3-anglais.md) | R13.3 — anglais 100 Mo : le BPE perd encore à octets égaux |
 | [rapport-r13.4-graines.md](rapport-r13.4-graines.md) | R13.4 — deux graines : le BPE 512 est dans le bruit, le 1024 perd |
+| [rapport-r21-gist.md](rapport-r21-gist.md) | R2.1 — le gist : une mémoire de travail bat-elle le contexte long ? |
 | [rapport-r264-elision.md](rapport-r264-elision.md) | B13 — `r264` réglé : le GV s'arrête au marqueur élidé (`qu'il`), couverture 0,9916 |
 | [rapport-r41-bloc-tableaux.md](rapport-r41-bloc-tableaux.md) | R4.1 — le bloc tableaux : 996 cellules, 802 exactes à leur place, le texte plat rate 3/3 |
 | [rapport-r42-bloc-code.md](rapport-r42-bloc-code.md) | R4.2 — le bloc code : 294 fichiers, 453 038 nœuds, 24/24 extraits exécutés |
@@ -857,6 +860,7 @@
 | [rapport-sommeil-budget.md](rapport-sommeil-budget.md) | Le budget du sommeil — ce que le rejeu rapporte (÷ croissant en domaine) et ce qu'il coûte (bruité) |
 | [rapport-sommeil-deux-nuits.md](rapport-sommeil-deux-nuits.md) | Deux nuits, deux expériences — la première garde son gain, la seconde n'ajoute presque rien |
 | [rapport-sommeil-selection.md](rapport-sommeil-selection.md) | La sélection du rejeu — à volume égal, *ce qu'on rejoue* compte moins que *rejouer* |
+| [rapport-sonde-atomes-3b.md](rapport-sonde-atomes-3b.md) | La sonde des atomes sur Qwen2.5-3B — le grain grossier passe, le grain fin à moitié |
 | [rapport-sonde-atomes.md](rapport-sonde-atomes.md) | La sonde des atomes — l'état du natif ne les contient pas (encore) |
 | [rapport-sous-familles-autres.md](rapport-sous-familles-autres.md) | C3.2e — les sous-familles des autres familles |
 | [rapport-spans-chunker.md](rapport-spans-chunker.md) | Chunker seul et les 94 spans REL/SUB/GP — 0 exact, deux règles en récupèrent 84 sans perdre un span déjà bon |

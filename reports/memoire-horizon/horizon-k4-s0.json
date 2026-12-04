@@ -1,0 +1,60 @@
+{
+ "retard": 4,
+ "canal": 0,
+ "gain": 1.0,
+ "tampon": false,
+ "couches_lora": 24,
+ "couches_debut": 0,
+ "epoques": 6,
+ "sequences": 4,
+ "pas": 1024,
+ "graine": 0,
+ "apparie": true,
+ "permutations_controle": 20,
+ "gele_memoire": -2.3937599068995272,
+ "gele_present": 0.9824698266701691,
+ "gele_memoire_r": 0.1604549653725382,
+ "gele_present_r": 0.9925342277473459,
+ "gele_changement": null,
+ "gele_avenir": -2.610373324502559,
+ "gele_nul_memoire": {
+  "n": 20,
+  "moyen": -4.355,
+  "ecart": 1.902,
+  "max": -1.7093,
+  "r_moyen": 0.0103,
+  "r_ecart": 0.0354
+ },
+ "gele_nul_present": {
+  "n": 20,
+  "moyen": -3.9546,
+  "ecart": 1.0545,
+  "max": -2.7257,
+  "r_moyen": -0.0007,
+  "r_ecart": 0.0444
+ },
+ "z_gele_memoire": 1.031,
+ "entraine_memoire": -1.2422407120529253,
+ "entraine_present": 0.9979356279487377,
+ "entraine_memoire_r": 0.37564067459650535,
+ "entraine_present_r": 0.9992107732379102,
+ "entraine_avenir": -2.7618999121955117,
+ "melange": -2.219573095659636,
+ "entraine_nul_memoire": {
+  "n": 20,
+  "moyen": -3.4096,
+  "ecart": 2.6243,
+  "max": -1.5472,
+  "r_moyen": 0.0165,
+  "r_ecart": 0.0485
+ },
+ "entraine_nul_present": {
+  "n": 20,
+  "moyen": -3.1697,
+  "ecart": 2.0977,
+  "max": -1.8695,
+  "r_moyen": -0.0008,
+  "r_ecart": 0.039
+ },
+ "z_entraine_memoire": 0.826
+}

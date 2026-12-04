@@ -7,12 +7,12 @@
 | Identifiant | `33313e24-442c-46d5-acef-7a5b38ba57cc` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-03 22:33 |
-| Durée | 0.7 h |
+| Durée | 1.0 h |
 | Tours | 2 |
-| Messages | 37 |
-| Appels d'outils | 50 |
+| Messages | 40 |
+| Appels d'outils | 52 |
 | Fichiers touchés | 0 |
-| Commandes | 45 |
+| Commandes | 47 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -83,7 +83,7 @@ La courbe de Pareto est excellente :
 
 ### Tour 2 — maintenant, un 3e repo, pour m'apprendre le mandarin. caractères simplifiés, pin-yin en dessous avec annotation de tons  … [58 caractères tronqués]
 
-*17 appels d'outils.* Actions notables :
+*19 appels d'outils.* Actions notables :
 
 - bash — Check environment, GitHub auth, Chinese fonts
 - bash — Check font tooling and Inter asset
@@ -99,11 +99,11 @@ La courbe de Pareto est excellente :
 - bash — Install Python deps and test pinyin
 - bash — Test frequency and tone conversion
 - bash — Check pinyin strings without spaces
-- … et 3 autres
+- … et 5 autres
 
 **Synthèse produite :**
 
-⏵ Préparation du troisième dépôt : annotations de mandarin
+⏵ Bascule sur une fonte auto-annotante : pinyin sous chaque caractère
 
 ## 3. Travail accompli
 
@@ -154,7 +154,7 @@ La courbe de Pareto est excellente :
 - **T2** Create ziyin repo and check GitHub name
 - **T2** Check repo name and Python
 - **T2** Install Python deps and test pinyin
-- … et 5 autres
+- … et 7 autres
 
 ## 4. Mesures et résultats marquants
 

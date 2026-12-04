@@ -7,14 +7,14 @@
 | Identifiant | `633dfc38-d48d-4cdb-8719-4d05b1441f30` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-03 22:25 |
-| Durée | 0.9 h |
+| Durée | 1.1 h |
 | Tours | 2 |
-| Messages | 234 |
-| Appels d'outils | 244 |
+| Messages | 273 |
+| Appels d'outils | 281 |
 | Fichiers touchés | 11 |
-| Commandes | 154 |
+| Commandes | 190 |
 | Sous-agents | 2 |
-| Commits | 4 |
+| Commits | 5 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -67,7 +67,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 
 ### Tour 2 — vas-y librement jusqu'à demain 8h00. Tu as un budget boosté, donc ne tient pas compte des limitations de tarif, même si  … [141 caractères tronqués]
 
-*233 appels d'outils.* Actions notables :
+*270 appels d'outils.* Actions notables :
 
 - bash — Check time, git status and last commits
 - bash — Check session status and GPU availability
@@ -83,11 +83,11 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - job_output
 - bash — Find virtualenv with torch
 - bash — Probe python interpreters for torch
-- … et 184 autres
+- … et 220 autres
 
 **Synthèse produite :**
 
-⏵ Committing R2.1 while the memory grid finishes
+⏵ Testing the 3B memory run before the size-comparison grid
 
 ## 3. Travail accompli
 
@@ -154,7 +154,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - **T2** Aggregate memory results with graceful keys
 - **T2** Check subagent output files
 - **T2** Peek at 3B probe results
-- … et 114 autres
+- … et 150 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -243,6 +243,11 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - **T2** `5:> (r **0,64**), et {{K4K8}} ; le **LoRA** (rang 8, 6 époques, 4 séquences de 1 024 pas, toutes les`
 - **T2** `> (r **0,593**), puis **0,125** à quatre pas et **0,084** à huit — une **décroissance**, pas une falaise ; le **LoRA** (rang 8, 6 époques, 4 séquences de 1 024 pas, toutes les`
 - **T2** `horizon-tampon-k8-s0.json gelé R² +0.831 r +0.952 | entr R² +0.915 r +0.960 | présent +0.921`
+- **T2** `1d10ccf81 R2.1 — le gist retrouve le fait en section 2 à 93,3 % (citation 90,0 %) avec 587 jetons, contre 13,3 % (citation 10,0 %) pour le document entier (4 823 jetons) ; le fait en dernière section `
+- **T2** `| [rapport-map-fold-afferent.md](rapport-map-fold-afferent.md) | Map-fold afférent — la consolidation est direction-agnostique (même frame à 0,18 % près) ; le mode est un choix de working set : pull q`
+- **T2** `| [rapport-matvec-f32-parallele.md](rapport-matvec-f32-parallele.md) | Rapport — Le produit matrice-vecteur f32 de V4.1 : ×9,34 sur l'attention, sans changer un bit |`
+- **T2** `[still running after 60000ms; moved to background job bash-268]`
+- **T2** `3:**Mis à jour : 2026-12-03, 23 h 50 HNE (nuit mémoire & pont : **N5-k** r 0,89 → 0,08 et le tampon à 0,95 ; **N6.2** 3B +0,239 ; **N6.7** FR 0,4671 ; **R2.1** gist 93,3 % contre 13,3 % ; 903 fiches, `
 
 ## 5. Erreurs rencontrées
 
@@ -267,4 +272,5 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - N6.7 — le pont dhātu × V14 tient en français sans décomposeur anglais : 0,4671 contre 0,1557 (p 0,0012, 319 observables) ; clés réparées 0,3539 (p 0,0175)" -m "
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ps aux | grep -E "session_report|journal_auto|archive_sessions|git commit" | grep -v grep | awk '{print $1
 - R2.1 — le gist retrouve le fait en section 2 à 93,3 % (citation 90,0 %) avec 587 jetons, contre 13,3 % (citation 10,0 %) pour le document entier (4 823 jetons) 
+- N5-k — l'écho de la mémoire vaut r 0,891 (k=1), 0,593 (k=2), 0,125 (k=4), 0,084 (k=8) et le LoRA rachète un pas (k=2 : 0,791 contre 0,593) ; le R² publié (−2,77
 

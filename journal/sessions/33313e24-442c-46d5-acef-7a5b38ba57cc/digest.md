@@ -1551,3 +1551,76 @@ HSK2 150
 … [551 caractères tronqués]
   ```
 
+### 👤 Utilisateur
+
+l'idée de base est de pouvoir lire un texte en caractères simplifiés et avoir une font qui nous aide à en comprendre la prononciatin
+
+### 🤖 Assistant
+
+⏵ Bascule sur une fonte auto-annotante : pinyin sous chaque caractère
+
+- **bash** `{"command": "cd /tmp && mkdir -p hsk && cd hsk && for i in 1 2 3 4 5 6; do timeout 60 curl -sL -o hsk$i.json \"https://raw.githubusercontent.com/clem109/hsk-vocabulary/master/hsk-vocab-json/hsk-level-$i.json\"; echo \"$i: $(wc -c < hsk$i.json)\"; done; echo '--- sample'; python3 - <<'PY'\nimport jso … [264 caractères tronqués]`
+
+  ```
+1: 29037
+2: 29463
+3: 55245
+4: 110379
+5: 229474
+6: 417563
+--- sample
+1 <class 'list'> 150
+[{"id": 1, "hanzi": "爱", "pinyin": "ài", "translations": ["to love", "affection", "to be fond of", "to like"]}, {"id": 2, "hanzi": "八", "pinyin": "bā", "translations": ["eight", "8"]}]
+3 <class 'list'> 299
+[{"id": 301, "hanzi": "阿姨", "pinyin": "ā yí", "translations": ["maternal aunt", "step-mother", "childcare worker", "nursemaid", "woman of similar age to one's parents (term of address used by child)", "CL:個|个[gè]"]}, {"id": 302, "hanzi": "啊", "pinyin": "a", "translations": ["modal particle ending sentence", "showing affirmation", "approval", "or consent"]}]
+6 <class 'list'> 2500
+[{"id": 2501, "hanzi": "哎哟", "pinyin": "āi yō", "translations": ["hey", "ow", "ouch", "interjection of pain or surprise"]}, {"id": 2502, "hanzi": "挨", "pinyin": "ái", "translations": ["to suffer", "to endure", "to pull through (hard times)", "to delay", "to stall", "to play for time", "to dawdle"]}]
+  ```
+
+- **bash** `{"command": "cd /tmp && timeout 30 curl -sL https://raw.githubusercontent.com/clem109/hsk-vocabulary/master/README.md | head -60; echo '--- license'; timeout 20 curl -sL -o /dev/null -w \"%{http_code}\\n\" https://raw.githubusercontent.com/clem109/hsk-vocabulary/master/LICENSE", "description": "Insp … [43 caractères tronqués]`
+
+  ```
+# HSK Vocabulary
+
+HSK vocabulary, source: [gigacool/hanyu-shuiping-kaoshi](https://github.com/gigacool/hanyu-shuiping-kaoshi)
+
+## Project Goals
+
+- [ ] Add example sentences, can be used to show English and Chinese version with pinyin included.
+- [ ] API for accesing the Character data
+
+## Contributions
+
+Please please please contribute to this, if you have an example sentence or wish to improve a translation please submit a pull request. Pull requests will be verified by native English/Chinese speakers.
+
+**If you are lazy and a pull request is too annoying, just submit an issue and I can merge it myself**
+
+For now contributions are for fixing mistakes and adding sentence examples:
+
+```json
+  {
+    "id": 1,
+    "hanzi": "爱",
+    "pinyin": "ài",
+    "translations": [
+      "to love",
+      "affection",
+      "to be fond of",
+      "to like"
+    ],
+    "examples": [
+      {
+      "zh": "我爱你",
+      "pinyin": "wǒ ài nǐ",
+      "en": "I love you"
+      }
+    ]
+  },
+```
+
+If you want to convert chinese to pinyin you can use this online tool: [Chinese Converter](https://www.chineseconverter.com/en/convert/chinese-to-pinyin)
+
+--- license
+200
+  ```
+

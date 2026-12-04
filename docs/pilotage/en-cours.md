@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-01, 16 h 30 HNE (N6.7 : table **gelée** (sha256 `737a72d6…`) et pont sur **7 textes OCR** — **0,511** contre 0,150, **p 0,0005** ; Phase D : RAG 60 % ; FR/DE négatif ; portes 94/96)**
+**Mis à jour : 2026-12-03, 23 h 50 HNE (nuit mémoire & pont : **N5-k** r 0,89 → 0,08, tampon 0,95 ; **N6.2** 3B +0,239 ; **N6.7** FR 0,4671 ; **R2.1** gist 93,3 % contre 13,3 % ; 903 fiches / 1 376 JSON)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -50,7 +50,9 @@
 
 ## Ce qui est en cours
 
-**R2.1 — le gist bat le contexte long (04/12).** Le fait en section 2 est retrouvé **13,3 %** (citation 10,0 %) dans le document de 4 823 jetons, **93,3 %** (citation 90,0 %) avec le gist de 587 jetons ; en dernière section, 76,7 % — c'est la **position** ; closed-book **0 %**, wrong-gist **0 %** ([fiche](../../reports/rapport-r21-gist.md)).
+**N5-k — l'écho de la mémoire (04/12).** Signal lisible à **r 0,891** (k=1), **0,593** (k=2), **0,125** (k=4), **0,084** (k=8) ; le LoRA porte k=2 à **0,791**, rien à k=8 ; le tampon lit k=8 à **r 0,945** ; le R² publié (−2,77) était l'**échelle** d'une sonde, pas le signal ([fiche](../../reports/rapport-memoire-horizon.md)).
+
+**R2.1 — le gist bat le contexte long (04/12).** Fait en section 2 : **13,3 %** (citation 10,0 %) dans le document de 4 823 jetons, **93,3 %** (citation 90,0 %) avec le gist de 587 ; en dernière section, 76,7 % — c'est la **position** ; closed-book et wrong-gist **0 %** ([fiche](../../reports/rapport-r21-gist.md)).
 
 **N6.7 — le pont tient en français (03/12).** 319 observables, **0,4671** contre une table permutée de **0,1557** (**p 0,0012**), sans décomposeur anglais : l'artefact de lexique (22 999 mots) sert de source d'atomes ; réserve déclarée : les clés sales ramènent à **0,3539** (p 0,0175), la couverture est 3,9 % ([fiche](../../reports/rapport-pont-dhatu-v14-fr.md)).
 
@@ -83,7 +85,7 @@
 |---|---|---|
 | portes | **97** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **899** / **1370** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **903** / **1376** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **136** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |

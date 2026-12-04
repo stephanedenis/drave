@@ -3716,3 +3716,400 @@ Error: cannot modify "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/RE
 </content>
   ```
 
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md", "new_string": "| fichier | ce qu'il porte |\n|---|---|\n| [`rapport-memoire-horizon.md`](rapport-memoire-horizon.md) | **N5-k** — l'écho de la mémoire : r **0,891** (k=1), **0,593** (k=2), **0,125** (k=4), **0,084** ( … [989 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; ls work/memoire/horizon-tampon-*.json 2>/dev/null | wc -l; git log --oneline -1", "description": "Check buffer and R2.1 commit"}`
+
+  ```
+23:19
+1
+188db8612 N6.7 — le pont dhātu × V14 tient en français sans décomposeur anglais : 0,4671 contre 0,1557 (p 0,0012, 319 observables) ; clés réparées 0,3539 (p 0,0175)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/horizon-tampon-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'gelé R² %+.3f r %+.3f | entr R² %+.3f r %+.3f | présent %+.3f'%(d['gele_memoire'], … [138 caractères tronqués]`
+
+  ```
+horizon-tampon-k8-s0.json gelé R² +0.831 r +0.952 | entr R² +0.915 r +0.960 | présent +0.921
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 40; git log --oneline -1; date +%H:%M; ls work/memoire/horizon-tampon-*.json | wc -l; ls work/memoire/horizon-debut4-*.json 2>/dev/null | wc -l", "description": "Wait for commit and buffer"}`
+
+  ```
+188db8612 N6.7 — le pont dhātu × V14 tient en français sans décomposeur anglais : 0,4671 contre 0,1557 (p 0,0012, 319 observables) ; clés réparées 0,3539 (p 0,0175)
+23:20
+1
+0
+  ```
+
+- **job_output** `{"job_id": "bash-253", "timeout_ms": 240000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+EXIT 0
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -2; date +%H:%M; ls work/memoire/horizon-tampon-*.json | wc -l", "description": "Verify R2.1 commit and buffer progress"}`
+
+  ```
+1d10ccf81 R2.1 — le gist retrouve le fait en section 2 à 93,3 % (citation 90,0 %) avec 587 jetons, contre 13,3 % (citation 10,0 %) pour le document entier (4 823 jetons) ; le fait en dernière section remonte à 76,7 %
+188db8612 N6.7 — le pont dhātu × V14 tient en français sans décomposeur anglais : 0,4671 contre 0,1557 (p 0,0012, 319 observables) ; clés réparées 0,3539 (p 0,0175)
+23:23
+3
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json,glob,statistics as st\nds=[json.load(open(f)) for f in glob.glob('work/memoire/horizon-tampon-*.json')]\nfor champ in ['gele_memoire','gele_memoire_r','entraine_memoire','entraine_memoire_r','gele_present'] … [143 caractères tronqués]`
+
+  ```
+gele_memoire 0.841 ± 0.046
+gele_memoire_r 0.945 ± 0.023
+entraine_memoire 0.574 ± 0.538
+entraine_memoire_r 0.852 ± 0.180
+gele_present 0.941 ± 0.017
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-memoire-horizon.md')\ns = p.read_text()\ns = s.replace(\"{{TAMPON}}\",\n\"\"\"Le tampon lit k=8 à **R² +0,841 ± 0,046** et **r +0,945 ± 0,023** (3 graines) : quan … [700 caractères tronqués]`
+
+  ```
+ok
+1
+23:24
+1
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/horizon-debut4-*.json')) + sorted(glob.glob('work/memoire/horizon-fin4-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'k=%s L=%s..%s | gelé r %+. … [187 caractères tronqués]`
+
+  ```
+horizon-debut4-k2-s0.json k=2 L=0..4 | gelé r +0.607 | entr r +0.802
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py 2>&1 | tail -3; git diff --stat reports/INDEX.md | tail -2", "description": "Regenerate the reports index"}`
+
+  ```
+900 fiches → reports/INDEX.md
+ reports/INDEX.md | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git diff reports/INDEX.md | head -20", "description": "Inspect index diff"}`
+
+  ```
+diff --git a/reports/INDEX.md b/reports/INDEX.md
+index 85ee85887..fe627b27d 100644
+--- a/reports/INDEX.md
++++ b/reports/INDEX.md
+@@ -1,6 +1,6 @@
+ # Index des fiches de reports/
+ 
+-> **Généré** par `tools/index_reports.py` — **896 fiches**. Les fichiers
++> **Généré** par `tools/index_reports.py` — **900 fiches**. Les fichiers
+ > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
+ > la page d'état, elle, compte tous les `.md` de `reports/`.
+ 
+@@ -339,6 +339,7 @@
+ | [rapport-map-fold-afferent.md](rapport-map-fold-afferent.md) | Map-fold afférent — la consolidation est direction-agnostique (même frame à 0,18 % près) ; le mode est un choix de working set : pull quand S < D, push quand D < S |
+ | [rapport-materiel-disque-ou-cpu.md](rapport-materiel-disque-ou-cpu.md) | Disque ou CPU ? — ce que la mesure dit d'un deuxième NVMe |
+ | [rapport-matvec-f32-parallele.md](rapport-matvec-f32-parallele.md) | Rapport — Le produit matrice-vecteur f32 de V4.1 : ×9,34 sur l'attention, sans changer un bit |
++| [rapport-memoire-horizon.md](rapport-memoire-horizon.md) | N5-k — l'écho de la mémoire : r 0,89 à un pas, 0,64 à deux, et le LoRA apprend à lire plus loin |
+ | [ra
+… [412 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-memoire-horizon.md')\ns = p.read_text()\ns = s.replace(\"# N5-k — l'écho de la mémoire : r 0,89 à un pas, 0,64 à deux, et le LoRA apprend à lire plus loin\",\n    … [353 caractères tronqués]`
+
+  ```
+ok
+# N5-k — l'écho de la mémoire : r 0,89 à un pas, 0,59 à deux, et le LoRA apprend à lire plus loin
+
+> **Ligne de roadmap** : **N5** (campagne cerveau, la mémoire de travail) → **R2.1** · **Date** : 2026-12-04
+> **Verdict** : le signal injecté est **linéairement lisible** à **un pas** (r **0,891**), à **deux pas**
+23:24
+1
+  ```
+
+### 🤖 Assistant
+
+⏵ Running the new tools' self-tests
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -m py_compile tools/memoire_travail.py tools/memoire_courbe.py tools/r21_gist.py tools/dhatu_v14_fr.py tools/sonde_atomes_qwen.py tools/table_14_7_controle.py && echo \"compile ok\"; timeout 300 python3 tools/dhatu_v14_fr.py  … [151 caractères tronqués]`
+
+  ```
+compile ok
+autotest OK — signal : taux 1,0, p table 0.0020 ; bruit : taux 0.1328, p table 0.7186 ; constante ∃→LOCATE 0.1719 = marge ; reproductible.
+agrégation 14 atomes → 7 dhātu : ✅ (partition complète : True, forme [3, 7])
+groupes : COMM:2, ITER:1, TRANS:1, DECIDE:3, LOCATE:2, GROUP:4, SEQ:1
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 50; date +%H:%M; ls work/memoire/horizon-debut4-*.json | wc -l; ls work/memoire/horizon-fin4-*.json 2>/dev/null | wc -l", "description": "Wait and check layer runs"}`
+
+  ```
+23:25
+2
+0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls reports/*.md | wc -l; ls reports/*.json | wc -l; find docs -name \"*.md\" -not -path \"docs/archive/*\" | wc -l; ls tools/porte-*.sh | wc -l", "description": "Count fiches, JSON, docs and gates"}`
+
+  ```
+903
+1375
+477
+97
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls journal/2026-12-03/ 2>/dev/null; head -30 journal/2026-12-03/*.md 2>/dev/null | head -40", "description": "Inspect the generated journal day"}`
+
+  ```
+memoire.md
+mesures.md
+README.md
+==> journal/2026-12-03/memoire.md <==
+# 2026-12-03 — Mémoire épisodique, consolidation, greffe
+
+> **Généré** par `tools/journal_auto.py` (sources : git + `journal/sessions/`).
+> Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
+> Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
+
+## Commits du jour (1)
+
+| heure | commit | fait | fichiers |
+|---|---|---|---|
+| 23:13 | `188db8612` | N6.7 — le pont dhātu × V14 tient en français sans décomposeur anglais : 0,4671 contre 0,1557 (p 0,0012, 319 observables) ; clés réparées 0,3539 (p 0,0175) | `en-cours.md`, `README.md`, `mesures.md` (+10) |
+
+## Chiffres du jour
+
+`0,4671` · `0,1557` · `0,0012` · `0,3539` · `0,0175`
+
+*Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
+
+## Sessions actives ce jour
+
+- `33313e24-442c-46d5-acef-7a5b38ba57cc` — Améliorer la police pour aller plus loin (début 2026-12-03 22:33, 0.7 h) → [rapport](../sessions/33313e24-442c-46d5-acef-7a5b38ba57cc/rapport.md) · [digest](../sessions/33313e24-442c-46d5-a
+… [2005 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 60; date +%H:%M; ls work/memoire/horizon-debut4-*.json | wc -l; ls work/memoire/horizon-fin4-*.json 2>/dev/null | wc -l", "description": "Wait for layer runs"}`
+
+  ```
+[still running after 60000ms; moved to background job bash-268]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; ls work/memoire/horizon-debut4-*.json | wc -l; ls work/memoire/horizon-fin4-*.json 2>/dev/null | wc -l; ls work/memoire/horizon-*.json | wc -l", "description": "Check layer run progress"}`
+
+  ```
+23:26
+3
+0
+26
+  ```
+
+### 👤 Utilisateur
+
+background job bash-268 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 60; date +%H:%M; ls work/memoire/horizon-debut4-*.json | wc -l; ls work/memoire/horizon-fin4-*.json 2>/dev/null | wc -l) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json,glob,statistics as st\nds=[json.load(open(f)) for f in glob.glob('work/memoire/horizon-debut4-*.json')]\nprint('debut4 k2: gelé r %.3f | entr r %.3f ± %.3f'%(st.mean(d['gele_memoire_r'] for d in ds), st.mea … [251 caractères tronqués]`
+
+  ```
+debut4 k2: gelé r 0.616 | entr r 0.714 ± 0.202
+  0 gelé +0.607 entr +0.802
+  1 gelé +0.671 entr +0.482
+  2 gelé +0.570 entr +0.857
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 45; date +%H:%M; ls work/memoire/horizon-fin4-*.json 2>/dev/null | wc -l", "description": "Check last-4-layers progress"}`
+
+  ```
+23:28
+0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 600 python3 tools/revue_documentation.py 2>&1 | tail -25", "description": "Run the documentation review"}`
+
+  ```
+revue de documentation · 903 fiche(s) · 1375 JSON · 136 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ❌ 3 anomalie(s) :
+     · fraîcheur : en-cours.md dit 2026-12-01, le dernier commit date du 2026-12-03
+     · compteurs : en-cours.md dit 899 fichiers, le disque en a 903
+     · compteurs : en-cours.md dit 1370 JSON, le disque en a 1375
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; ls work/memoire/horizon-fin4-*.json 2>/dev/null | wc -l; ls work/memoire/horizon-*.json | wc -l", "description": "Check fin4 progress"}`
+
+  ```
+23:28
+1
+27
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/horizon-fin4-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'L=%s..%s | gelé r %+.3f | entr r %+.3f'%(d['couches_debut'],d['couches_debut']+d['co … [114 caractères tronqués]`
+
+  ```
+horizon-fin4-k2-s0.json L=20..24 | gelé r +0.607 | entr r +0.619
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 50; date +%H:%M; ls work/memoire/horizon-fin4-*.json | wc -l", "description": "Wait for fin4 seeds"}`
+
+  ```
+23:29
+1
+  ```
+
+- **job_list** `{}`
+
+  ```
+bash-10 [bash] completed — cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && CUDA_VISIBLE_DEVICES=0 timeout 600 python3 tools/memoire_travail.py --pas 256 --sequences 1 --epoques 1 --retard 8 --couches-lora 2 2>&1 | tail -20
+bash-17 [bash] completed — cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && mkdir -p work/memoire && /usr/bin/time -f "TEMPS %e s" env CUDA_VISIBLE_DEVICES=0 /home/stephane/Data13TB/stephane/gpu-env/bin/python tools/memoire_travail.py --retard 8 --epoques 6 --sequences 4 --pas 1024 --json work/memoire/base-k8.json 2>&1 | tail -25
+bash-24 [bash] completed — cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > work/memoire/matrice.sh <<'EOF'
+#!/bin/bash
+# Matrice N5-k — la mémoire de travail : graines, courbe en k, couches, tampon.
+set -u
+cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet
+export CUDA_VISIBLE_DEVICES=0
+PY=/home/stephane/Data13TB/stephane/gpu-env/bin/python
+W=work/memoire
+run() { nom=$1; shift; echo "=== $nom $(date +%H:%M:%S)"; $PY tools/memoire_travail.py "$@" --json $W/$nom.json 2>&1 | grep -E "gelé|entraîné|TEMPS"; }
+# Phase 1 — la réplication : k=8, 5 graines, réglages publiés
+for s in 0 1 2 3 4; do run rep-k8-s$s --retard 8 --
+… [8888 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 40; date +%H:%M; ls work/memoire/horizon-fin4-*.json | wc -l; ls work/memoire/horizon-*.json | wc -l", "description": "Wait for fin4 completion"}`
+
+  ```
+23:30
+2
+28
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/horizon-fin4-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'gelé r %+.3f | entr r %+.3f'%(d['gele_memoire_r'],d['entraine_memoire_r']))\n\"", "d … [40 caractères tronqués]`
+
+  ```
+horizon-fin4-k2-s0.json gelé r +0.607 | entr r +0.619
+horizon-fin4-k2-s1.json gelé r +0.671 | entr r +0.705
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 50; date +%H:%M; ls work/memoire/horizon-fin4-*.json | wc -l; python3 -c \"\nimport json,glob,statistics as st\nds=[json.load(open(f)) for f in glob.glob('work/memoire/horizon-fin4-*.json')]\nprint('fin4 n=%d entr r %.3f ± %.3f … [172 caractères tronqués]`
+
+  ```
+23:31
+3
+fin4 n=3 entr r 0.635 ± 0.064
+  ```
+
+### 👤 Utilisateur
+
+background job bash-132 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'
+import pathlib
+p = pathlib.Path('tools/memoire_travail.py')
+s = p.read_text()
+s = s.replace('"gele_changement": r2_gele_chg, "gele_avenir": r2_gele_av,',
+              '"gele_changement": (None if r2_gele_chg != r2_gele_chg else r2_gele_chg),\n             "gele_avenir": r2_gele_av,')
+p.write_text(s)
+print('ok')
+EOF
+cat > work/memoire/horizon.sh <<'EOF'
+#!/bin/bash
+# La grille propre — 5 graines, nul du banc (20 tirages), test apparié.
+set -u
+cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet
+export CUDA_VISIBLE_DEVICES=0
+PY=/home/stephane/Data13TB/stephane/gpu-env/bin/python
+W=work/memoire
+run() { nom=$1; shift; echo "=== $nom"; $PY tools/memoire_travail.py "$@" --permutations-controle 20 --apparie --json $W/$nom.json 2>&1 | grep -E "gelé|nul|entraîné"; }
+for k in 1 2 4 8; do for s in 0 1 2 3 4; do run horizon-k${k}-s${s} --retard $k --graine $s; done; done
+for s in 0 1 2; do run horizon-tampon-k8-s${s} --retard 8 --graine $s --tampon; done
+for s in 0 1 2; do run horizon-debut4-k2-s${s} --retard 2 --graine $s --couches-lora 4 --couches-debut 0; done
+for s in 0 1 2; do run horizon-fin4-k2-s${s} --retard 2 --graine $s --couches-lora 4 --couches-debut 20; done
+echo "=== FIN"
+EOF
+chmod +x work/memoire/horizon.sh && bash work/memoire/horizon.sh 2>&1 | tail -200) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Filling the layer decomposition and assembling the memory commit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-memoire-horizon.md')\ns = p.read_text()\ns = s.replace(\"**Où la lecture s'apprend.** {{COUCHES}}\",\n\"\"\"**Où la lecture s'apprend.** Le LoRA sur les **4 premi … [617 caractères tronqués]`
+
+  ```
+ok
+0
+k=1 gelé (0,89) — il ne repousse pas l'horizon.
+
+Sur les 5 graines, le gain à k=2 est là dans **4 cas** (0,884 / 0,848 / 0,461 / 0,898 / 0,863 contre
+0,607 / 0,671 / 0,570 / 0,657 / 0,458) : **un échec** (0,461), et c'est le signe que le budget
+d'entraînement n'est pas encore réglé — le LoRA apprend, mais pas à chaque graine.
+
+**Où la lecture s'apprend.** Le LoRA sur les **4 premières couches** donne r **0,714 ± 0,202**
+(k=2, 3 graines : 0,802 / 0,482 / 0,857), sur les **4 dernières** **0,635 ± 0,064** (0,619 / 0,705 /
+0,581), et sur **les 24** **0,791 ± 0,19** (gelé : **0,616**). La lecture s'apprend **surtout tôt** —
+les premières couches écrivent l'information, les dernières la lisent — mais le gain croît avec le
+nombre de couches : il n'est pas localisé dans une seule extrémité.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && mkdir -p reports/memoire-horizon && cp work/memoire/horizon-*.json reports/memoire-horizon/ && ls reports/memoire-horizon/*.json | wc -l && python3 tools/memoire_courbe.py --motif 'reports/memoire-horizon/horizon-*.json' --json repor … [96 caractères tronqués]`
+
+  ```
+29
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | non | 0..24 | 6 | 5 | +0.666 (+0.891) | +21.8 | +0.737 (+0.890) | +22.0 | -5.307 |
+| 2 | non | 0..4 | 6 | 3 | -0.238 (+0.616) | +16.6 | +0.212 (+0.714) | +18.1 | -4.378 |
+| 2 | non | 0..24 | 6 | 5 | -0.261 (+0.593) | +16.3 | +0.327 (+0.791) | +21.2 | -4.705 |
+| 2 | non | 20..24 | 6 | 3 | -0.238 (+0.616) | +16.6 | -0.284 (+0.634) | +15.7 | -4.378 |
+| 4 | non | 0..24 | 6 | 5 | -4.839 (+0.125) | +2.7 | -2.389 (+0.239) | +4.6 | -5.122 |
+| 8 | non | 0..24 | 6 | 5 | -3.281 (+0.084) | +1.9 | -5.816 (+0.083) | +1.9 | -5.601 |
+| 8 | oui | 0..24 | 6 | 3 | +0.841 (+0.945) | +19.6 | +0.574 (+0.852) | +20.7 | -5.901 |
+
+JSON : reports/memoire-horizon.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text()\n\ns = s.replace(\"**Mis à jour : 2026-12-01, 16 h 30 HNE (N6.7 : table **gelée** (sha256 `737a72d6…`) et pont sur **7 textes OCR** … [1223 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 2011 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · 2011 mots > budget 2 000
+3:**Mis à jour : 2026-12-03, 23 h 50 HNE (nuit mémoire & pont : **N5-k** r 0,89 → 0,08 et le tampon à 0,95 ; **N6.2** 3B +0,239 ; **N6.7** FR 0,4671 ; **R2.1** gist 93,3 % contre 13,3 % ; 903 fiches, 1 376 JSON)**
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text()\ns = s.replace(\"**N5-k — l'écho de la mémoire (04/12).** Le signal injecté est lisible à **r 0,891** (k=1), **0,593** (k=2), **0,1 … [1203 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 2002 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · 2002 mots > budget 2 000
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text()\ns = s.replace(\"**N5-k** r 0,89 → 0,08 et le tampon à 0,95 ;\", \"**N5-k** r 0,89 → 0,08, tampon 0,95 ;\")\ns = s.replace(\"903 fi … [184 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-memoire-horizon.md')\ns = p.read_text().replace(\"**0,635 ± 0,064** (0,619 / 0,705 /\\n0,581)\", \"**0,634 ± 0,064** (0,619 / 0,705 /\\n0,581)\")\np.write_text(s) … [147 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 903 fiche(s) · 1376 JSON · 136 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Committing the memory horizon result
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/memoire_travail.py tools/memoire_courbe.py reports/rapport-memoire-horizon.md reports/memoire-horizon.json reports/memoire-horizon/ reports/README.md reports/INDEX.md docs/pilotage/en-cours.md && git commit -q -m \"N5-k … [711 caractères tronqués]`
+
+  ```
+started background job bash-285
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 30; git log --oneline -1; date +%H:%M", "description": "Check memory commit progress"}`

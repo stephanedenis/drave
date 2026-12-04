@@ -64,9 +64,15 @@ class LoraLineaire(nn.Module):
         return self.base(x) + (x @ self.A.T @ self.B.T) * self.echelle
 
 
-def poser_lora(modele, couches: int, rang: int, alpha: float):
+def poser_lora(modele, couches: int, rang: int, alpha: float, debut: int = 0):
+    """Pose le LoRA sur les couches [debut, debut + couches).
+
+    `debut` a été ajouté le 03/12 pour la question des couches : la mémoire peut s'apprendre
+    dans les premières couches (l'information circule) ou dans les dernières (la lecture se
+    décide) — ou nulle part. Le défaut (0) laisse le comportement publié inchangé.
+    """
     params = []
-    for i in range(couches):
+    for i in range(debut, min(debut + couches, len(modele.model.layers))):
         attn = modele.model.layers[i].self_attn
         for nom in ("q_proj", "k_proj", "v_proj", "o_proj"):
             base = getattr(attn, nom)
@@ -80,6 +86,16 @@ def r2(prev, cible) -> float:
     prev = np.asarray(prev, dtype=np.float64)
     cible = np.asarray(cible, dtype=np.float64)
     return float(1.0 - ((cible - prev) ** 2).sum() / (((cible - cible.mean()) ** 2).sum() + 1e-12))
+
+
+def correlation(prev, cible) -> float:
+    """Le R² est instable quand la sonde ajuste du bruit (il peut valoir −5) : r est borné et
+    c'est la statistique qui compare les bras sans être dominée par l'échelle de la prédiction."""
+    a = np.asarray(prev, dtype=np.float64)
+    b = np.asarray(cible, dtype=np.float64)
+    if a.std() < 1e-12 or b.std() < 1e-12:
+        return 0.0
+    return float(np.corrcoef(a, b)[0, 1])
 
 
 def ridge(Xtr, ytr, Xte):
@@ -121,6 +137,9 @@ def main() -> int:
     ap.add_argument("--rang", type=int, default=8)
     ap.add_argument("--alpha", type=float, default=16.0)
     ap.add_argument("--couches-lora", type=int, default=24)
+    ap.add_argument("--couches-debut", type=int, default=0,
+                    help="première couche du LoRA : 0 (défaut, les premières) ou 20 (les dernières) "
+                         "— la question « où la mémoire s'apprend-elle ? »")
     ap.add_argument("--pas-lora", type=float, default=1e-3)
     ap.add_argument("--pas-sonde", type=float, default=1e-2)
     ap.add_argument("--cachee-sonde", type=int, default=0, help="0 = sonde linéaire")
@@ -132,6 +151,11 @@ def main() -> int:
                     help="donner le passé au réseau (canal `canal+retard` : c'est "
                          "`--entree-memoire`) — la référence haute, R² 1,000 pour 0 paire")
     ap.add_argument("--graine", type=int, default=0)
+    ap.add_argument("--permutations-controle", type=int, default=0,
+                    help="nul du BANC (ajuster sur une cible mélangée, mesurer sur une cible "
+                         "mélangée) : n tirages. 0 = pas de nul (comportement publié)")
+    ap.add_argument("--apparie", action="store_true",
+                    help="même séquence de test pour les deux bras (apparié)")
     ap.add_argument("--json", default=None)
     ap.add_argument("--sauver", default=None, help="écrire le LoRA appris (.pt) pour l'export")
     a = ap.parse_args()
@@ -150,18 +174,19 @@ def main() -> int:
     m = AutoModelForCausalLM.from_pretrained(a.modele, dtype=torch.float32).to(dev).eval()
     for p in m.parameters():
         p.requires_grad_(False)
-    loras = poser_lora(m, a.couches_lora, a.rang, a.alpha)
+    loras = poser_lora(m, a.couches_lora, a.rang, a.alpha, a.couches_debut)
     h = m.config.hidden_size
     gen = np.random.default_rng(a.graine)
     k = a.retard
 
-    def sequence(L: int, grad: bool = True):
+    def sequence(L: int, grad: bool = True, v=None):
         """Un pas = le jeton de base + le signal sur un canal. Rend (états [L, h], v [L]).
 
         `grad=False` pour la sonde GELÉE : ses états ne doivent pas porter de graphe, sinon le
         premier `backward` le libère et le second lève « backward through the graph a second
         time » (attrapé au premier essai)."""
-        v = gen.uniform(-2.0, 2.0, size=L).astype(np.float32)     # « bruit », comme la campagne
+        if v is None:
+            v = gen.uniform(-2.0, 2.0, size=L).astype(np.float32)     # « bruit », comme la campagne
         # LE SIGNAL EST POSÉ SANS MODIFICATION EN PLACE : `emb[0, :, canal] += …` modifie une VUE
         # de l'embarquement, et autograd refuse alors de remonter le graphe (« a variable needed
         # for gradient computation has been modified by an inplace operation »). On construit donc
@@ -200,6 +225,35 @@ def main() -> int:
             out = out + (torch.tensor(v[debut:fin] - v[debut - 1:fin - 1], device=dev),)
         return out
 
+    def nul_propre(Xa, Xb, ya, yb, n, graine_nul):
+        """Le nul du BANC : on ajuste la sonde sur une cible MÉLANGÉE et on la mesure sur une
+        cible MÉLANGÉE. C'est le R² qu'on obtient quand il n'y a rien à lire — avec le même
+        sur-ajustement de la sonde. Le nul « cible de test mélangée » (ajustement sur la vraie
+        cible) mesure autre chose : la corrélation de la prédiction avec une cible au hasard, qui
+        vaut ≈ −1 par construction et ne donne pas l'échelle du hasard."""
+        if n <= 0:
+            return None
+        rng_nul = np.random.default_rng(graine_nul)
+        ya0 = np.asarray(ya, dtype=np.float64)
+        yb0 = np.asarray(yb, dtype=np.float64)
+        vals_r2, vals_r = [], []
+        for _ in range(n):
+            pred = ridge(Xa, rng_nul.permutation(ya0), Xb)
+            ybp = rng_nul.permutation(yb0)
+            vals_r2.append(r2(pred, ybp))
+            vals_r.append(correlation(pred, ybp))
+        vals_r2 = np.array(vals_r2)
+        return {"n": n, "moyen": round(float(vals_r2.mean()), 4),
+                "ecart": round(float(vals_r2.std()), 4),
+                "max": round(float(vals_r2.max()), 4),
+                "r_moyen": round(float(np.mean(vals_r)), 4),
+                "r_ecart": round(float(np.std(vals_r)), 4)}
+
+    def z_score(observe, nul):
+        if not nul or nul["ecart"] <= 0:
+            return None
+        return round((observe - nul["moyen"]) / nul["ecart"], 3)
+
     # ---------------------------------------------------------------- bras GELÉ
     # LE PROTOCOLE DE LA CAMPAGNE : la sonde apprend sur la PREMIÈRE moitié d'une séquence et se
     # mesure sur la SECONDE — même séquence. (Apprendre sur une séquence et mesurer sur une AUTRE
@@ -215,17 +269,29 @@ def main() -> int:
     # aussi contre le PRÉSENT : elle rendait alors −0,93 pour le présent, là où la campagne publie
     # +0,992. On ajuste donc trois sondes, comme la campagne.
     Xa_np, Xb_np = Xa.cpu().numpy(), Xb.cpu().numpy()
-    r2_gele_pres = r2(ridge(Xa_np, pa.cpu().numpy(), Xb_np), pb.cpu().numpy())
-    r2_gele_mem = r2(ridge(Xa_np, ya.cpu().numpy(), Xb_np), yb.cpu().numpy())
+    pa_np, pb_np = pa.cpu().numpy(), pb.cpu().numpy()
+    ya_np, yb_np = ya.cpu().numpy(), yb.cpu().numpy()
+    aa_np, ab_np = aa.cpu().numpy(), ab.cpu().numpy()
+    pred_gele_pres = ridge(Xa_np, pa_np, Xb_np)
+    pred_gele_mem = ridge(Xa_np, ya_np, Xb_np)
+    r2_gele_pres, r_gele_pres = r2(pred_gele_pres, pb_np), correlation(pred_gele_pres, pb_np)
+    r2_gele_mem, r_gele_mem = r2(pred_gele_mem, yb_np), correlation(pred_gele_mem, yb_np)
     # L'HABITUATION : la cible « changement » (v[t] − v[t−1]). Si le gain négatif sert à quelque
     # chose, c'est ici que ça se voit — et nulle part ailleurs (le passé, lui, reste lisible).
     r2_gele_chg = (r2(ridge(Xa_np, ta[4].cpu().numpy(), Xb_np), tb[4].cpu().numpy())
                    if a.changement else float("nan"))
-    r2_gele_av = r2(ridge(Xa_np, aa.cpu().numpy(), Xb_np), ab.cpu().numpy())
+    r2_gele_av = r2(ridge(Xa_np, aa_np, Xb_np), ab_np)
+    # LE NUL DU BANC (mélanger l'ajustement ET la mesure) — la seule échelle de « rien à lire ».
+    nul_gele_pres = nul_propre(Xa_np, Xb_np, pa_np, pb_np, a.permutations_controle, a.graine + 1000)
+    nul_gele_mem = nul_propre(Xa_np, Xb_np, ya_np, yb_np, a.permutations_controle, a.graine + 2000)
     if a.changement:
         print(f"  gelé    : CHANGEMENT R² {r2_gele_chg:+.3f} (la cible de l'habituation)")
-    print(f"  gelé    : mémoire R² {r2_gele_mem:+.3f} · présent R² {r2_gele_pres:+.3f} "
+    print(f"  gelé    : mémoire R² {r2_gele_mem:+.3f} (r {r_gele_mem:+.3f}) · "
+          f"présent R² {r2_gele_pres:+.3f} (r {r_gele_pres:+.3f}) "
           f"(chiffres publiés : −0,681 / +0,992)")
+    if nul_gele_mem:
+        print(f"  nul gelé: mémoire {nul_gele_mem['moyen']:+.3f} ± {nul_gele_mem['ecart']:.3f} "
+              f"(n {nul_gele_mem['n']}) · z {z_score(r2_gele_mem, nul_gele_mem)}")
 
     # ---------------------------------------------------------------- bras ENTRAÎNÉ
     sonde2 = faire_sonde(h, a.cachee_sonde, dev)
@@ -262,17 +328,31 @@ def main() -> int:
         q.data.copy_(r)
     # LA SONDE DU BRAS ENTRAÎNÉ EST RÉAJUSTÉE SUR LA PREMIÈRE MOITIÉ DE LA SÉQUENCE DE MESURE —
     # exactement comme pour le bras gelé : sinon on comparerait deux protocoles, pas deux modèles.
-    st_te2, v_te2 = sequence(a.pas, grad=False)
+    # `--apparie` rejoue la MÊME séquence d'entrée (même v) sur le modèle entraîné : les deux bras
+    # voient alors les mêmes données, et l'écart n'est plus dû au tirage de la séquence de test.
+    st_te2, v_te2 = (sequence(a.pas, grad=False, v=v_te) if a.apparie
+                     else sequence(a.pas, grad=False))
     dem = a.pas // 2
     Xa2, ya2, pa2, aa2 = tranche(st_te2, v_te2, k, dem)
     Xb2, yb2, pb2, ab2 = tranche(st_te2, v_te2, dem, a.pas)
     Xa2_np, Xb2_np = Xa2.cpu().numpy(), Xb2.cpu().numpy()
-    r2_ent_mem = r2(ridge(Xa2_np, ya2.cpu().numpy(), Xb2_np), yb2.cpu().numpy())
-    r2_ent_pres = r2(ridge(Xa2_np, pa2.cpu().numpy(), Xb2_np), pb2.cpu().numpy())
-    r2_ent_av = r2(ridge(Xa2_np, aa2.cpu().numpy(), Xb2_np), ab2.cpu().numpy())
-    r2_mel = r2(ridge(Xa2_np, ya2.cpu().numpy(), Xb2_np), gen.permutation(yb2.cpu().numpy()))
-    print(f"  entraîné: mémoire R² {r2_ent_mem:+.3f} · présent R² {r2_ent_pres:+.3f} · "
+    pa2_np, pb2_np = pa2.cpu().numpy(), pb2.cpu().numpy()
+    ya2_np, yb2_np = ya2.cpu().numpy(), yb2.cpu().numpy()
+    aa2_np, ab2_np = aa2.cpu().numpy(), ab2.cpu().numpy()
+    pred_ent_mem = ridge(Xa2_np, ya2_np, Xb2_np)
+    pred_ent_pres = ridge(Xa2_np, pa2_np, Xb2_np)
+    r2_ent_mem, r_ent_mem = r2(pred_ent_mem, yb2_np), correlation(pred_ent_mem, yb2_np)
+    r2_ent_pres, r_ent_pres = r2(pred_ent_pres, pb2_np), correlation(pred_ent_pres, pb2_np)
+    r2_ent_av = r2(ridge(Xa2_np, aa2_np, Xb2_np), ab2_np)
+    r2_mel = r2(pred_ent_mem, gen.permutation(yb2_np))
+    nul_ent_mem = nul_propre(Xa2_np, Xb2_np, ya2_np, yb2_np, a.permutations_controle, a.graine + 3000)
+    nul_ent_pres = nul_propre(Xa2_np, Xb2_np, pa2_np, pb2_np, a.permutations_controle, a.graine + 4000)
+    print(f"  entraîné: mémoire R² {r2_ent_mem:+.3f} (r {r_ent_mem:+.3f}) · "
+          f"présent R² {r2_ent_pres:+.3f} (r {r_ent_pres:+.3f}) · "
           f"avenir (témoin) {r2_ent_av:+.3f} · cibles mélangées {r2_mel:+.3f}")
+    if nul_ent_mem:
+        print(f"  nul entr: mémoire {nul_ent_mem['moyen']:+.3f} ± {nul_ent_mem['ecart']:.3f} "
+              f"(n {nul_ent_mem['n']}) · z {z_score(r2_ent_mem, nul_ent_mem)}")
 
     print()
     print(f"| bras | R²(v[t−{k}]) mémoire | R²(v[t]) présent | R²(v[t+1]) témoin |")
@@ -284,21 +364,35 @@ def main() -> int:
     print(f"| référence : tampon (`--entree-memoire`) | **1,000** | 1,000 | — |")
     if a.sauver:
         torch.save({"rang": a.rang, "alpha": a.alpha, "profondeur": a.couches_lora,
+                    "debut": a.couches_debut,
                     "adaptateur": None,
                     "lora": [{"nom": f"model.layers.{i}.self_attn.{p}_proj.weight",
                               "A": getattr(m.model.layers[i].self_attn, p + "_proj").A.detach().cpu(),
                               "B": getattr(m.model.layers[i].self_attn, p + "_proj").B.detach().cpu(),
                               "echelle": a.alpha / a.rang}
-                             for i in range(a.couches_lora)
+                             for i in range(a.couches_debut,
+                                            min(a.couches_debut + a.couches_lora,
+                                                len(m.model.layers)))
                              for p in ("q", "k", "v", "o")]}, a.sauver)
         print(f"LoRA écrit : {a.sauver}")
     if a.json:
         pathlib.Path(a.json).write_text(json.dumps(
             {"retard": k, "canal": a.canal, "gain": a.gain, "tampon": a.tampon,
+             "couches_lora": a.couches_lora, "couches_debut": a.couches_debut,
+             "epoques": a.epoques, "sequences": a.sequences, "pas": a.pas, "graine": a.graine,
+             "apparie": a.apparie, "permutations_controle": a.permutations_controle,
              "gele_memoire": r2_gele_mem, "gele_present": r2_gele_pres,
-             "gele_changement": r2_gele_chg,
+             "gele_memoire_r": r_gele_mem, "gele_present_r": r_gele_pres,
+             "gele_changement": (None if r2_gele_chg != r2_gele_chg else r2_gele_chg),
+             "gele_avenir": r2_gele_av,
+             "gele_nul_memoire": nul_gele_mem, "gele_nul_present": nul_gele_pres,
+             "z_gele_memoire": z_score(r2_gele_mem, nul_gele_mem),
              "entraine_memoire": r2_ent_mem, "entraine_present": r2_ent_pres,
-             "entraine_avenir": r2_ent_av, "melange": r2_mel}, indent=1, ensure_ascii=False))
+             "entraine_memoire_r": r_ent_mem, "entraine_present_r": r_ent_pres,
+             "entraine_avenir": r2_ent_av, "melange": r2_mel,
+             "entraine_nul_memoire": nul_ent_mem, "entraine_nul_present": nul_ent_pres,
+             "z_entraine_memoire": z_score(r2_ent_mem, nul_ent_mem)}, indent=1,
+            ensure_ascii=False))
     return 0
 
 
