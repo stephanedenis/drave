@@ -7644,3 +7644,67 @@ started background job bash-619
   ```
 
 - **job_output** `{"job_id": "bash-619", "timeout_ms": 300000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+EXIT 0
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -1; git status --short | head -3; bash tools/porte-tableaux.sh 2>&1 | tail -3; python3 tools/verifie_journal.py 2>&1 | tail -2; python3 tools/verifie_en_cours.py 2>&1 | tail -1", "description": "Final checks after t … [19 caractères tronqués]`
+
+  ```
+f8bdc0a65 N5-contenu — la mémoire d'un jeton se perd plus vite que celle d'un scalaire : 0,725 (k=1), 0,156 (k=2), 0,075 (k=4) sur 16 classes (hasard 0,0625) ; le tampon remonte à 0,392 contre 0,945 pour le scalaire
+ M reports/rapport-sonde-atomes-3b.md
+ m tools/structures
+  ✅ 2114 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 5791 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 51 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-04)
+  journal · 65 jour(s) · 290 session(s) · 3543 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text().replace(\"03 h 45 HNE\", \"04 h 00 HNE\")\np.write_text(s)\nprint('ok')\nPYEOF\ngit add reports/rapport-sonde-atomes-3b.md docs/pil … [272 caractères tronqués]`
+
+  ```
+started background job bash-621
+  ```
+
+- **job_output** `{"job_id": "bash-621", "timeout_ms": 300000, "wait": true}`
+
+  ```
+ok
+     mets docs/pilotage/en-cours.md à jour, puis :
+     git add docs/pilotage/en-cours.md
+EXIT 0
+[status: completed, exit code: 0]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-621 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'
+import pathlib
+p = pathlib.Path('docs/pilotage/en-cours.md')
+s = p.read_text().replace("03 h 45 HNE", "04 h 00 HNE")
+p.write_text(s)
+print('ok')
+PYEOF
+git add reports/rapport-sonde-atomes-3b.md docs/pilotage/en-cours.md && git commit -q -m "Sonde 3B — la réserve note le premier passage à 500 tirages (rejoué à 400, le chiffre du JSON et de la commande de reproduction)" 2>&1 | tail -2; echo "EXIT $?") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -1; git status --short | head -4; grep -o \"[0-9][0-9] h [0-9][0-9] HNE\" docs/pilotage/en-cours.md | head -1", "description": "Check refused commit and header time"}`
+
+  ```
+f8bdc0a65 N5-contenu — la mémoire d'un jeton se perd plus vite que celle d'un scalaire : 0,725 (k=1), 0,156 (k=2), 0,075 (k=4) sur 16 classes (hasard 0,0625) ; le tampon remonte à 0,392 contre 0,945 pour le scalaire
+M  reports/rapport-sonde-atomes-3b.md
+ m tools/structures
+02 h 15 HNE
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text().replace(\"02 h 15 HNE\", \"03 h 30 HNE\")\np.write_text(s)\nprint('ok')\nPYEOF\ngit add reports/rapport-sonde-atomes-3 … [307 caractères tronqués]`
+
+  ```
+started background job bash-623
+  ```
+
+- **job_output** `{"job_id": "bash-623", "timeout_ms": 300000, "wait": true}`

@@ -75,7 +75,7 @@ La cible 7 est une **projection linéaire** de la cible 14 : un regroupement en 
 
 **Lecture.** À la couche 0, la table ne fait pas mieux qu'un regroupement au hasard (p 0,32 / 0,26) : le signal de surface est la fréquence lexicale, et n'importe quelle agrégation la lit. À partir de la couche 12, la table observée bat les regroupements aléatoires (p 0,0025–0,055 ; A/L24 = 0,055) — et la tendance est **globale, non monotone** avec la profondeur. C'est ce qu'on attend d'une structure **construite** par le réseau : la surface a les mots, la profondeur a la table.
 
-**Réserves.** 14 tests non corrigés (7 couches × 2 sondes) : au seuil de Bonferroni 0,0036, seul le point L36/B (0,0025) passe ; l'argument est la **tendance**, pas un point. Les regroupements gardent les tailles de la table ; une table de tailles différentes n'est pas testée, et 400 tirages ne résolvent pas un p en dessous de 0,0025.
+**Réserves.** 14 tests non corrigés (7 couches × 2 sondes) : au seuil de Bonferroni 0,0036, seul le point L36/B (0,0025) passe ; l'argument est la **tendance**, pas un point. Les regroupements gardent les tailles de la table ; une table de tailles différentes n'est pas testée, et 400 tirages ne résolvent pas un p en dessous de 0,0025. (Un premier passage à 500 tirages avait donné les mêmes conclusions ; c'est 400 que le JSON et la commande de reproduction portent.)
 
 ## 5. Ce qui pourrait rendre cette fiche fausse
 
