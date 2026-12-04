@@ -8757,3 +8757,192 @@ ok
 started background job bash-693
   ```
 
+### 🤖 Assistant
+
+⏵ La mémoire de contenu avec des mots réels, pas des identifiants arbitraires
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('tools/memoire_contenu.py')\ns = p.read_text()\ns = s.replace('''    ap.add_argument(\"--classes\", type=int, default=16)''',\n'''    ap.add_argument(\"--classes\", type=int, defa … [1461 caractères tronqués]`
+
+  ```
+ok
+compile-ok
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && CUDA_VISIBLE_DEVICES=0 timeout 300 /home/stephane/Data13TB/stephane/gpu-env/bin/python tools/memoire_contenu.py --mots \"chat,chien,maison,arbre,voiture,livre,table,chaise,fleur,rivière,montagne,soleil,lune,étoile,nuage,pluie\" --pas … [176 caractères tronqués]`
+
+  ```
+gelé    : exactitude 0.062 (hasard 0.062) · nul 0.099 ± 0.058
+    époque 1/1 · train 11.5058 · val 15.8929 ← meilleur
+  entraîné: exactitude 0.062 · nul 0.057 ± 0.027
+
+résumé : k=1 tampon=False · gelé 0.062 · entraîné 0.062 (hasard 0.062)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > work/memoire/contenu-mots.sh <<'EOF'\n#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet\nexport CUDA_VISIBLE_DEVICES=0\nPY=/home/stephane/Data13TB/stephane/gpu-env/bin/python\nMOTS=\"chat,chien,maison,arbr … [596 caractères tronqués]`
+
+  ```
+started background job bash-696
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 50; date +%H:%M; git log --oneline -1; ls work/memoire/contenu-mots-*.json 2>/dev/null | wc -l; tail -2 work/memoire/contenu-mots.sh.log 2>/dev/null", "description": "Check the commit and the real-words run"}`
+
+  ```
+12:26
+3b4f0c2fd N5-contenu (3B) — la taille porte le contenu : 0,977 (k=1) et 0,281 (k=2) contre 0,725 et 0,156 pour le 0,5B ; le tampon 0,535 contre 0,392
+1
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/contenu-mots-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'mots=%s k=%s | gelé %.3f | entr %.3f'%(str(d.get('mots') is not None),d['retard'],d[ … [102 caractères tronqués]`
+
+  ```
+contenu-mots-k1-s0.json mots=True k=1 | gelé 0.842 | entr 0.930
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"trois-mondes\\|lecture-rapide\" docs/README.md docs/theorie/carte.md 2>/dev/null | head -8; echo \"===\"; ls docs/theorie/ | head -5", "description": "Check the theory navigation files"}`
+
+  ```
+docs/README.md:67:| [`theorie/trois-mondes.md`](theorie/trois-mondes.md) | **N6** — le neuronal, le flou et le mathématique : le contrat RSN qui les compose, deux identités, les ports du natif |
+docs/README.md:69:| [`theorie/lecture-rapide.md`](theorie/lecture-rapide.md) | la [lecture rapide](theorie/glossaire/entrees/lecture-rapide.md) humaine, les 14 techniques |
+docs/theorie/carte.md:17:| [la lecture rapide](lecture-rapide.md) · [le backlog](../pilotage/backlog/index.md) — 14 techniques, 5 couches, une fiche par fonctionnalité | |
+===
+architecture-native.md
+carte.md
+contrat-bloc-langue.md
+deux-entropies.md
+genealogie-des-langues.md
+  ```
+
+### 🤖 Assistant
+
+⏵ La synthèse théorique des trois régimes de la mémoire
+
+- **write** `{"content": "# Écho, structure, filtre — trois régimes de la mémoire de travail\n\n> **En une ligne.** Un modèle ne « retient » pas : il **laisse passer** un écho de un ou deux pas, il\n> **lit** une structure quand on la lui donne (le tampon : k=8 à r 0,945), et il **échoue** quand des\n> entités c … [6373 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/memoire-de-travail.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 60,75p docs/README.md; echo \"===\"; sed -n 10,22p docs/theorie/carte.md", "description": "Read the theory navigation tables"}`
+
+  ```
+| [`theorie/jeux-symboliques.md`](theorie/jeux-symboliques.md) | surface → [RSN-jeu](theorie/glossaire/entrees/rsn-jeu.md) → pensée, 71 langues, maîtres |
+| [`theorie/genealogie-des-langues.md`](theorie/genealogie-des-langues.md) | la [généalogie](theorie/glossaire/entrees/genealogie.md) et l'avertissement époque/filiation |
+| [`theorie/rsn-3-niveaux.md`](theorie/rsn-3-niveaux.md) · [`theorie/rsn-interface.md`](theorie/rsn-interface.md) · [`theorie/contrat-bloc-langue.md`](theorie/contrat-bloc-langue.md) | le RSN à trois niveaux · son interface · le contrat du bloc langue |
+| [`theorie/synthese/index.md`](theorie/synthese/index.md) | la synthèse en 8 chapitres |
+| [`theorie/glossaire.md`](theorie/glossaire.md) | le vocabulaire : [couche](theorie/glossaire/entrees/couche.md) vs étage, [unité](theorie/glossaire/entrees/unite.md) de sens, RSN |
+| [`theorie/glossaire/README.md`](theorie/glossaire/README.md) | les **336 fiches** du glossaire |
+| [`theorie/architecture-native.md`](theorie/architecture-native.md) · [`theorie/modele-natif.md`](theorie/modele-natif.md) | le format natif · le modèle natif, le bus, les blocs |
+| [`theorie/trois-mondes.md`](theorie/trois-mondes.md) | **N6** — 
+… [1618 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/README.md')\ns = p.read_text()\ns = s.replace(\"| [`theorie/lecture-rapide.md`](theorie/lecture-rapide.md) | la [lecture rapide](theorie/glossaire/entrees/lecture-rapide.md) … [1206 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 906 fiche(s) · 1388 JSON · 137 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ❌ 1 anomalie(s) :
+     · compteurs : en-cours.md dit 136 documents, le disque en a 137
+  ✅ 5802 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 51 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-04)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text()\ns = s.replace(\"| documents de `docs/` | **136** (hors archive et README) |\", \"| documents de `docs/` | **137** (hors archive et … [522 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 906 fiche(s) · 1388 JSON · 137 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+12:27
+3b4f0c2fd N5-contenu (3B) — la taille porte le contenu : 0,977 (k=1) et 0,281 (k=2) contre 0,725 et 0,156 pour le 0,5B ; le tampon 0,535 contre 0,392
+mots k=1 n=3 gelé 0.818 | entr 0.812
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; git log --oneline -1; python3 -c \"\nimport json,glob,statistics as st\nfor k in [1,2]:\n    ds=[json.load(open(f)) for f in glob.glob(f'work/memoire/contenu-mots-k{k}-*.json')]\n    if ds: print('mots k=%d n=% … [189 caractères tronqués]`
+
+  ```
+12:28
+5fa053e2c R2.1/N5-contenu — le filtre est indépendant du modèle (1,000 au 0,5B, 88,3 % au 3B) mais le contexte long fait moins de mal au petit (0,533 contre 0,100) ; le tampon du 3B sur 3 graines vaut 0,510
+mots k=1 n=3 gelé 0.818 | entr 0.812
+mots k=2 n=2 gelé 0.202 | entr 0.500
+  ```
+
+### 👤 Utilisateur
+
+background job bash-693 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/r21-filtre-05b.json reports/rapport-r21-gist.md reports/rapport-memoire-contenu.md reports/memoire-contenu-3b.json reports/memoire-contenu-3b/ reports/README.md reports/INDEX.md docs/pilotage/en-cours.md && git commit -q -m "R2.1/N5-contenu — le filtre est indépendant du modèle (1,000 au 0,5B, 88,3 % au 3B) mais le contexte long fait moins de mal au petit (0,533 contre 0,100) ; le tampon du 3B sur 3 graines vaut 0,510" -m "Le 0,5B ne cite jamais (0 %) : la lecture n'est pas démontrée, l'extraction l'est. Tampon 3B : 0,535 / 0,518 / 0,478 (n=3)." 2>&1 | tail -2; echo "EXIT $?") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for i in $(seq 1 12); do [ -f work/memoire/contenu-mots-k2-s2.json ] && break; sleep 5; done; date +%H:%M; python3 -c \"\nimport json,glob,statistics as st\nfor k in [1,2]:\n    ds=[json.load(open(f)) for f in glob.glob(f'work/memoir … [347 caractères tronqués]`
+
+  ```
+12:28
+mots k=1 n=3 gelé 0.818 ± 0.026 | entr 0.812 ± 0.204
+mots k=2 n=3 gelé 0.193 ± 0.020 | entr 0.425 ± 0.153
+  ```
+
+### 🤖 Assistant
+
+⏵ Les mots réels sont plus lisibles que les identifiants — intégration
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && mkdir -p reports/memoire-contenu-mots && cp work/memoire/contenu-mots-*.json reports/memoire-contenu-mots/ && python3 - <<'PYEOF'\nimport json, glob, statistics as st, pathlib\nrows = {}\nfor f in sorted(glob.glob('reports/memoire-co … [2345 caractères tronqués]`
+
+  ```
+{'k': 1, 'n': 3, 'gele_moyen': 0.8184, 'gele_ecart': 0.0256, 'entraine_moyen': 0.8118, 'entraine_ecart': 0.2041}
+{'k': 2, 'n': 3, 'gele_moyen': 0.1927, 'gele_ecart': 0.0196, 'entraine_moyen': 0.4251, 'entraine_ecart': 0.1534}
+ok
+  ✅ 5803 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 51 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-04)
+  ❌ 1 anomalie(s) :
+     · compteurs : en-cours.md dit 1388 JSON, le disque en a 1389
+  ```
+
+### 👤 Utilisateur
+
+background job bash-696 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > work/memoire/contenu-mots.sh <<'EOF'
+#!/bin/bash
+set -u
+cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet
+export CUDA_VISIBLE_DEVICES=0
+PY=/home/stephane/Data13TB/stephane/gpu-env/bin/python
+MOTS="chat,chien,maison,arbre,voiture,livre,table,chaise,fleur,rivière,montagne,soleil,lune,étoile,nuage,pluie"
+for k in 1 2; do for s in 0 1 2; do
+  echo "=== contenu-mots-k${k}-s${s} $(date +%H:%M:%S)"
+  $PY tools/memoire_contenu.py --mots "$MOTS" --retard $k --graine $s \
+      --permutations-controle 10 --apparie --json work/memoire/contenu-mots-k${k}-s${s}.json 2>&1 | grep -E "gelé|entraîné|résumé"
+done; done
+echo "=== FIN"
+EOF
+chmod +x work/memoire/contenu-mots.sh && bash work/memoire/contenu-mots.sh 2>&1 | tail -30) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text()\nold = \"**N5-contenu — la mémoire d'un jeton (04/12).** Contenu (16 classes) : **0,725** (k=1), **0,156** (k=2), **0,075** (k=4) à … [1566 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 906 fiche(s) · 1389 JSON · 137 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+     · 2005 mots > budget 2 000
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text()\nold = \"**N5-contenu — la mémoire d'un jeton (04/12).** Contenu (16 classes) : **0,725** (k=1), **0,156** (k=2), **0,075** (k=4) à … [615 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1996 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit de la théorie des trois régimes et des mots réels
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/theorie/memoire-de-travail.md docs/README.md docs/theorie/carte.md reports/rapport-memoire-contenu.md reports/memoire-contenu-mots.json reports/memoire-contenu-mots/ reports/README.md reports/INDEX.md docs/pilotage/en-co … [528 caractères tronqués]`
+
+  ```
+started background job bash-708
+  ```
+
+- **job_output** `{"job_id": "bash-708", "timeout_ms": 300000, "wait": true}`

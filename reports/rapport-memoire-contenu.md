@@ -20,7 +20,7 @@
 > scalaire ([`rapport-memoire-horizon.md`](rapport-memoire-horizon.md)).
 > **JSON** : [`memoire-contenu.json`](memoire-contenu.json) et les bruts
 > [`memoire-contenu/`](memoire-contenu/) · **3B** : [`memoire-contenu-3b.json`](memoire-contenu-3b.json) et
-> [`memoire-contenu-3b/`](memoire-contenu-3b/) · **Outil** : [`../tools/memoire_contenu.py`](../tools/memoire_contenu.py).
+> [`memoire-contenu-3b/`](memoire-contenu-3b/) · **Mots réels** : [`memoire-contenu-mots.json`](memoire-contenu-mots.json) · **Outil** : [`../tools/memoire_contenu.py`](../tools/memoire_contenu.py).
 > **Ce qui pourrait le rendre faux** : voir § 5 — les 16 jetons sont arbitraires (pas des mots
 > porteurs de sens), la sonde est linéaire, un seul modèle.
 
@@ -84,6 +84,21 @@ d'un 3B un code plus riche que dans celui d'un 0,5B.
 **Ce que cela change pour la lecture.** La mémoire d'une **entité** n'est pas hors de portée par
 principe : elle est hors de portée à 0,5B, et le 3B la lit deux fois mieux à deux pas. Le levier de
 R2.1 (le filtre d'entités) reste le bon — un modèle plus grand rend seulement le filtre plus facile.
+
+### 3 ter. Des mots réels (ajouté le 04/12)
+
+Le même banc avec **16 mots réels** (chat, chien, maison, arbre, voiture, livre, table, chaise,
+fleur, rivière, montagne, soleil, lune, étoile, nuage, pluie) au lieu d'ids arbitraires :
+
+| k | 16 ids | 16 mots réels | entraîné (ids / mots) |
+|---:|---:|---:|---:|
+| 1 | 0,725 | **0,818** | 0,904 / 0,812 |
+| 2 | 0,156 | **0,193** | 0,306 / **0,425** |
+
+**Lecture.** Les mots réels sont **plus lisibles** : +0,09 à k=1, +0,04 à k=2 ; et l'entraînement
+lit k=2 à **0,425** contre 0,306. La **structure sémantique** des embarquements aide — les 16 ids
+arbitraires étaient une **borne basse**. Un vocabulaire réel rend le contenu plus traçable, pas
+moins : la « mémoire d'un jeton » dépend de la **représentation** du jeton.
 
 ## 4. Lecture
 

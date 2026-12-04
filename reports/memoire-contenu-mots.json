@@ -1,0 +1,43 @@
+{
+ "schema": "drave.memoire-contenu-mots",
+ "version": 1,
+ "date": "2026-12-04",
+ "modele": "Qwen2.5-0.5B-Instruct",
+ "mots": [
+  "arbre",
+  "chaise",
+  "chat",
+  "chien",
+  "fleur",
+  "livre",
+  "lune",
+  "maison",
+  "montagne",
+  "nuage",
+  "pluie",
+  "rivière",
+  "soleil",
+  "table",
+  "voiture",
+  "étoile"
+ ],
+ "hasard": 0.0625,
+ "points": [
+  {
+   "k": 1,
+   "n": 3,
+   "gele_moyen": 0.8184,
+   "gele_ecart": 0.0256,
+   "entraine_moyen": 0.8118,
+   "entraine_ecart": 0.2041
+  },
+  {
+   "k": 2,
+   "n": 3,
+   "gele_moyen": 0.1927,
+   "gele_ecart": 0.0196,
+   "entraine_moyen": 0.4251,
+   "entraine_ecart": 0.1534
+  }
+ ]
+}

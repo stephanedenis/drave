@@ -7,14 +7,14 @@
 | Identifiant | `633dfc38-d48d-4cdb-8719-4d05b1441f30` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-03 22:25 |
-| Durée | 14.0 h |
+| Durée | 14.1 h |
 | Tours | 3 |
-| Messages | 696 |
-| Appels d'outils | 679 |
+| Messages | 706 |
+| Appels d'outils | 687 |
 | Fichiers touchés | 19 |
-| Commandes | 544 |
+| Commandes | 551 |
 | Sous-agents | 3 |
-| Commits | 30 |
+| Commits | 31 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -119,7 +119,7 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 
 ### Tour 3 — vas-y librement jusqu'à 17h00.
 
-*84 appels d'outils.* Actions notables :
+*92 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Check time, state, sessions and GPU
@@ -135,11 +135,11 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-chef-v14-3b.md`
 - bash — Read the current results lines
 - bash — Add the N6.3 line and trim the state
-- … et 65 autres
+- … et 72 autres
 
 **Synthèse produite :**
 
-⏵ La synthèse théorique des trois régimes de la mémoire
+⏵ Commit de la théorie des trois régimes et des mots réels
 
 ## 3. Travail accompli
 
@@ -215,7 +215,7 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 - **T2** Aggregate memory results with graceful keys
 - **T2** Check subagent output files
 - **T2** Peek at 3B probe results
-- … et 504 autres
+- … et 511 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -393,4 +393,5 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 - N5-contenu (3B) — la taille porte le contenu : 0,977 (k=1) et 0,281 (k=2) contre 0,725 et 0,156 pour le 0,5B ; le tampon 0,535 contre 0,392" -m "Même banc, inje
 - ps aux | grep -E "session_report|journal_auto|git commit" | grep -v grep | awk '{print $11, $12}' | head -3; date +%H:%M
 - R2.1/N5-contenu — le filtre est indépendant du modèle (1,000 au 0,5B, 88,3 % au 3B) mais le contexte long fait moins de mal au petit (0,533 contre 0,100) ; le t
+- Théorie — la mémoire de travail en trois régimes (écho, structure, filtre) ; et les mots réels sont plus lisibles que les ids : 0,818 / 0,193 contre 0,725 / 0,1
 

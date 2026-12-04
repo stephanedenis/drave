@@ -67,6 +67,7 @@
 | [`theorie/trois-mondes.md`](theorie/trois-mondes.md) | **N6** — le neuronal, le flou et le mathématique : le contrat RSN qui les compose, deux identités, les ports du natif |
 | [`theorie/pensee-iterative.md`](theorie/pensee-iterative.md) | la RSN plurielle et les stratégies |
 | [`theorie/lecture-rapide.md`](theorie/lecture-rapide.md) | la [lecture rapide](theorie/glossaire/entrees/lecture-rapide.md) humaine, les 14 techniques |
+| [`theorie/memoire-de-travail.md`](theorie/memoire-de-travail.md) | **R2.1** — les trois régimes de la mémoire : l'**écho** (r 0,89 → 0,08), la **structure** (le tampon, 0,945), le **filtre** (la désambiguïsation, 88–93 % à 118 jetons) |
 | [`theorie/pre-traitement-linguistique.md`](theorie/pre-traitement-linguistique.md) | la couche heuristique : niveaux, cascade, coloration, coût |
 
 ## Implantation — comment c'est construit

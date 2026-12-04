@@ -15,6 +15,7 @@
 | [l'état](../pilotage/en-cours.md) — ce qui est en cours, les chiffres qui comptent, les questions | |
 | [la roadmap](../pilotage/roadmap.md) — programmes A, B, N, R, lignes S, L, D, file « jamais en attente » | |
 | [la lecture rapide](lecture-rapide.md) · [le backlog](../pilotage/backlog/index.md) — 14 techniques, 5 couches, une fiche par fonctionnalité | |
+| [la mémoire de travail](memoire-de-travail.md) — écho, structure, filtre ; ce que « retenir » veut dire | [les fiches](../../reports/rapport-r21-gist.md) |
 | [les portes](../pilotage/references-non-regression.md) — les passes complètes, les repères | |
 | [le glossaire](glossaire.md) — le vocabulaire non négociable | |
 

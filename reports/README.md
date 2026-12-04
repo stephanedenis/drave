@@ -16,7 +16,7 @@
 | fichier | ce qu'il porte |
 |---|---|
 | [`rapport-memoire-horizon.md`](rapport-memoire-horizon.md) | **N5-k** — l'écho de la mémoire : r **0,891** (k=1), **0,593** (k=2), **0,125** (k=4), **0,084** (k=8) ; le LoRA porte k=2 à **0,791** ; le R² publié (−2,77) était l'échelle d'une sonde, pas le signal |
-| [`rapport-memoire-contenu.md`](rapport-memoire-contenu.md) | **N5-contenu** — la mémoire d'un jeton : 0,725 / 0,156 / 0,075 à 0,5B (hasard 0,0625) ; tampon 0,392 ; sur un 3B, 0,977 / 0,281 — la taille porte le contenu |
+| [`rapport-memoire-contenu.md`](rapport-memoire-contenu.md) | **N5-contenu** — la mémoire d'un jeton : 0,725 / 0,156 / 0,075 à 0,5B (hasard 0,0625) ; tampon 0,392 ; 3B 0,977 / 0,281 ; mots réels 0,818 / 0,193 — la taille et la représentation portent le contenu |
 | [`rapport-memoire-scala.md`](rapport-memoire-scala.md) | **N5-k-scala** — la taille n'achète pas la mémoire : à gain 1,0 le 3B lit k=2 à 0,317 contre 0,618 pour le 0,5B, mais à gain calibré (2,4) il lit 0,663 — l'écart était l'échelle ; l'horizon appris ne tranche pas |
 | [`rapport-sonde-atomes-3b.md`](rapport-sonde-atomes-3b.md) | **N6.2 (3B)** — les **7 dhātu** dans `z` (R² **+0,239**, p 0,001, L30, FR→EN) ; la table **14 → 7** bat 500 regroupements au hasard dès L12 ; les 14 atomes restent partiels (+0,110) |
 | [`rapport-chef-v14-3b.md`](rapport-chef-v14-3b.md) | **N6.3** — le chef `v14` à 7 dhātu : entraîné sur les états anglais, il prédit la signature V14 depuis les états français (**+0,390**, p 0,005) ; l'appariement mélangé tombe à −0,116 — c'est l'article, pas le thème |
