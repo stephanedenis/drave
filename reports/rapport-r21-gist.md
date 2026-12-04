@@ -16,7 +16,8 @@
 > **Contrôles** : `closed_book` (question seule), `wrong_gist` (le gist d'un autre document), position
 > du fait (`full6`, `full_last`), citation de la section, et le **coût en jetons d'entrée** mesuré
 > pour chaque bras.
-> **JSON** : [`r21-gist.json`](r21-gist.json) · **Outil** : [`../tools/r21_gist.py`](../tools/r21_gist.py).
+> **JSON** : [`r21-gist.json`](r21-gist.json) · [`r21-analyse.json`](r21-analyse.json) · **Outils** :
+> [`../tools/r21_gist.py`](../tools/r21_gist.py), [`../tools/r21_analyse.py`](../tools/r21_analyse.py).
 > **Ce qui pourrait le rendre faux** : voir § 6 — documents synthétiques, gist **extractif** qui connaît
 > l'emplacement du fait, un seul modèle, n = 30, une seule graine.
 
@@ -88,10 +89,24 @@ comparaison des deux modèles est une comparaison de deux échecs différents, p
 ## 4. Lecture
 
 **Le contexte long n'est pas lu, il est traversé.** Le 3B ne retrouve le code que dans **4 cas sur
-30** quand il est au milieu du document, et il **invente** un code dans **26 cas sur 30** — presque
-toujours un des **quasi-appariements** (« le sceau de la maison voisine », « l'ancien sceau de la
-maison »). Ce n'est pas un échec de mémoire au sens de « le fait a disparu » : c'est un échec de
-**désambiguïsation** — le modèle attrape l'entité qui ressemble, pas celle qui est demandée.
+30** quand il est au milieu du document, et il rend un **code faux** dans les 26 autres — **jamais un
+refus**. La répartition dit comment il se trompe : **7 fois** le code du voisin, **6 fois** celui de
+l'ancien (les quasi-appariements), **13 fois** un code lointain d'une autre section. Il ne « perd » pas
+le fait : il attrape **un** code, pas celui de l'entité demandée.
+
+| bras | justes | voisin | ancien | lointain | autre | aucun | échecs sur quasi-appariement |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `full2` | 4 | 7 | 6 | 13 | 0 | 0 | 50,0 % |
+| `full6` | 3 | 8 | **17** | 2 | 0 | 0 | **92,6 %** |
+| `full_last` | 23 | 4 | 2 | 1 | 0 | 0 | 85,7 % |
+| `gist` | 28 | 0 | 0 | 0 | 0 | 2 | — |
+| `closed_book` | 0 | 0 | 0 | 0 | 0 | 30 | — |
+| `wrong_gist` | 0 | 0 | 0 | 0 | 29 | 1 | — |
+
+**À § 6, c'est la récence qui décide.** Le fait déplacé en section 6 : **17 échecs sur 27** prennent le
+code de « l'ancien sceau » (section 7), le quasi-appariement **le plus proche de la question** —
+92,6 % des échecs tombent sur un quasi-appariement, contre 50,0 % quand le fait est en § 2. Ce n'est
+pas une mémoire qui manque, c'est une **lecture qui prend le plus proche**.
 
 **La position est le premier facteur.** Le même document, le même fait, déplacé en dernière section :
 **76,7 %** de réponses justes. Le document fait 4 823 jetons, largement dans la fenêtre du 3B (32 k) :

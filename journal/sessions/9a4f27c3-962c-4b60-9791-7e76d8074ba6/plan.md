@@ -10,7 +10,7 @@
   `tools/dhatu_v14*.py`, `reports/rapport-memoire-*.md`, `reports/rapport-pont-*.md`,
   `reports/rapport-sonde-3b*.md`, `reports/memoire-*.json`, `reports/pont-*.json`, `reports/sonde-3b*.json`,
   `work/memoire/`
-- **Heartbeat** : 2026-12-03 23:50
+- **Heartbeat** : 2026-12-04 00:15
 - **Prochaine action** : la **courbe en k** (1, 2, 4, 8, 16) sur Qwen2.5-0.5B, gelé + entraîné, avec le
   contrôle à cibles mélangées ; puis les couches du LoRA ; puis le pont français et la sonde 3B.
 - **État** : actif

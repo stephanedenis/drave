@@ -5194,3 +5194,353 @@ started background job bash-374
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 45; git log --oneline -1; date +%H:%M", "description": "Wait for table-fix commit"}`
+
+  ```
+c3e57dbb6 N5-k-scala — la taille n'achète pas la mémoire : à gain 1,0 le 3B lit k=2 à 0,317 contre 0,618 pour le 0,5B, mais à gain calibré (2,4) il lit 0,663 ; l'écart était l'échelle d'injection, pas la capacité
+00:04
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -c \"quatre mesures\" journal/2026-12-03/memoire.md; grep -c \"N6.2 (3B)\" journal/2026-12-03/mesures.md; ls journal/2026-12-03/", "description": "Check journal notes preservation"}`
+
+  ```
+1
+1
+docs.md
+memoire.md
+mesures.md
+README.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 50; git log --oneline -1; date +%H:%M", "description": "Wait for table-fix commit"}`
+
+  ```
+c3e57dbb6 N5-k-scala — la taille n'achète pas la mémoire : à gain 1,0 le 3B lit k=2 à 0,317 contre 0,618 pour le 0,5B, mais à gain calibré (2,4) il lit 0,663 ; l'écart était l'échelle d'injection, pas la capacité
+00:05
+  ```
+
+- **bash** `{"command": "ps aux | grep -E \"session_report|git commit\" | grep -v grep | awk '{print $11, $12, $13}' | head -3; date +%H:%M:%S", "description": "Check commit hook process"}`
+
+  ```
+bash -c cd
+git commit -q
+python3 tools/session_report.py --quiet
+00:05:54
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; git log --oneline -1; date +%H:%M", "description": "Wait for commit completion"}`
+
+  ```
+c3e57dbb6 N5-k-scala — la taille n'achète pas la mémoire : à gain 1,0 le 3B lit k=2 à 0,317 contre 0,618 pour le 0,5B, mais à gain calibré (2,4) il lit 0,663 ; l'écart était l'échelle d'injection, pas la capacité
+00:06
+  ```
+
+- **job_output** `{"job_id": "bash-374", "timeout_ms": 180000, "wait": true}`
+
+  ```
+ok
+  ✅ index : aucun fait stagé sans état
+EXIT 0
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -2; git status --short | head -5; date +%H:%M", "description": "Verify HEAD and working tree"}`
+
+  ```
+af7e4adea docs — le tableau « famille auteur » avait 7 cellules d'en-tête pour 6 séparateurs : la porte tableaux refusait le tableau entier (rapport-banc-rag-contenu.md)
+c3e57dbb6 N5-k-scala — la taille n'achète pas la mémoire : à gain 1,0 le 3B lit k=2 à 0,317 contre 0,618 pour le 0,5B, mais à gain calibré (2,4) il lit 0,663 ; l'écart était l'échelle d'injection, pas la capacité
+ m tools/structures
+00:07
+  ```
+
+### 🤖 Assistant
+
+⏵ Launching the full gate pass on the night's final state
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && JOURNAUX=work/portes/nuit-full DELAI=1800 bash tools/toutes-les-portes.sh > work/portes-nuit-full.log 2>&1; echo \"FIN $?\"", "description": "Run all 97 gates", "run_in_background": true}`
+
+  ```
+started background job bash-381
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -l \"{{\" reports/rapport-memoire-horizon.md reports/rapport-memoire-scala.md reports/rapport-r21-gist.md reports/rapport-sonde-atomes-3b.md reports/rapport-pont-dhatu-v14-fr.md 2>/dev/null; echo \"--- placeholders: aucun si vid … [237 caractères tronqués]`
+
+  ```
+--- placeholders: aucun si vide
+  144 reports/rapport-memoire-horizon.md
+  106 reports/rapport-memoire-scala.md
+  155 reports/rapport-r21-gist.md
+  117 reports/rapport-sonde-atomes-3b.md
+   98 reports/rapport-pont-dhatu-v14-fr.md
+  620 total
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '/## Ce qui est en cours/,/## Les chiffres/p' docs/pilotage/en-cours.md | head -30", "description": "Review final en-cours section"}`
+
+  ```
+## Ce qui est en cours
+
+**N5-k — l'écho de la mémoire (04/12).** Signal lisible à **r 0,891** (k=1), **0,593** (k=2), **0,125** (k=4), **0,084** (k=8) ; le LoRA rachète k=2 (**0,791**) ; le tampon lit k=8 à **0,945** ; le R² publié (−2,77) était l'**échelle**, pas le signal. **La taille n'achète pas la mémoire** : à gain calibré, le 3B lit k=2 à **0,663** comme le 0,5B (0,618) ([fiche](../../reports/rapport-memoire-horizon.md) · [scala](../../reports/rapport-memoire-scala.md)).
+
+**R2.1 — le gist bat le contexte long (04/12).** Fait en section 2 : **13,3 %** (citation 10,0 %) dans le document de 4 823 jetons, **93,3 %** (citation 90,0 %) avec le gist de 587 ; en dernière section, 76,7 % — c'est la **position** ; closed-book et wrong-gist **0 %** ([fiche](../../reports/rapport-r21-gist.md)).
+
+**N6.7 — le pont tient en français (03/12).** 319 observables, **0,4671** contre une table permutée de **0,1557** (**p 0,0012**), sans décomposeur anglais : l'artefact de lexique (22 999 mots) sert d'atomes ; réserve : les clés sales ramènent à **0,3539** (p 0,0175), couverture 3,9 % ([fiche](../../reports/rapport-pont-dhatu-v14-fr.md)).
+
+**N6.2 (3B) — les atomes sont dans un 3B (03/12).** Les *
+… [2846 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Asking an independent reviewer to audit the five fiches against their JSONs
+
+- **subagent_fork** `{"description": "Revue adverse des cinq fiches", "prompt": "Relis de façon adverse les cinq fiches écrites cette nuit et leurs JSON, dans /home/stephane/Data13TB/stephane/GitHub/Qtrinet :\n\n1. `reports/rapport-memoire-horizon.md` + `reports/memoire-horizon.json` + `reports/memoire-horizon/`\n2. `re … [1662 caractères tronqués]`
+
+  ```
+started subagent 96ee5b99-240c-4029-b384-2af3e23e55f6
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 40; date +%H:%M; cat work/portes/nuit-full/registre.txt 2>/dev/null | wc -l; tail -3 work/portes/nuit-full/registre.txt 2>/dev/null; tail -2 work/portes-nuit-full.log 2>/dev/null", "description": "Check full gate pass progress" … [1 caractères tronqués]`
+
+  ```
+00:08
+2
+porte-a2.6-experts 0 1
+porte-adaptateur-sortie 0 67
+  porte-a2.6-experts     ✅                           1 s    ✅ bande 4,93/6,99 Go/s · coût 156,9 ms pour 1,097 Go/jeton · refus nommé · trace
+  porte-adaptateur-sortie ✅                          67 s    ✅ porte tenue (écriture fidèle · invariant · effet · refus)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 3,16p reports/rapport-memoire-horizon.md; echo \"=== §5\"; grep -n \"## 5\" reports/rapport-memoire-horizon.md", "description": "Read memory verdict for nuance fix"}`
+
+  ```
+> **Ligne de roadmap** : **N5** (campagne cerveau, la mémoire de travail) → **R2.1** · **Date** : 2026-12-04
+> **Verdict** : le signal injecté est **linéairement lisible** à **un pas** (r **0,891**), à **deux pas**
+> (r **0,593**), puis **0,125** à quatre pas et **0,084** à huit — une **décroissance**, pas une falaise ; le **LoRA** (rang 8, 6 époques, 4 séquences de 1 024 pas, toutes les
+> couches) **augmente la lecture à deux pas** (r **0,791** contre 0,593) sans dépasser le plafond
+> d'un pas.
+> Le **tampon** (le passé écrit dans l'entrée) lit k=8 à R² **+0,83** — le contrôle positif montre que
+> le banc sait lire un passé présent.
+> ⚠️ **Le R² publié (−2,77) n'était pas la mémoire : c'était l'échelle d'une sonde ajustée sur du
+> bruit.** Sur la même prédiction, le k=2 de cette passe donne **R² −0,26 et r +0,59** : le R² dit
+> « pire que la moyenne », le r dit « corrélé ». La conclusion « le réseau n'apprend pas la mémoire »
+> était une lecture du R² ; relue au r, la sonde voit un signal qui **décroît avec la distance** et que
+> l'entraînement **améliore** — c'est le résultat de la nuit.
+> **Dispositif** : Qwen2.5-0.5B-Instruct (fp32), un jeton de base fixe, un signal `U(−2, 2)` 
+… [157 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-memoire-horizon.md')\ns = p.read_text()\ns = s.replace(\"\"\"> ⚠️ **Le R² publié (−2,77) n'était pas la mémoire : c'était l'échelle d'une sonde ajustée sur du\n>  … [975 caractères tronqués]`
+
+  ```
+ok
+> le banc sait lire un passé présent.
+> ⚠️ **Le R² publié (−2,77) n'était pas une mesure de la mémoire : c'était l'échelle d'une sonde
+> ajustée sur du bruit.** À **k=8**, le r dit la même chose que lui (0,083 : pas de mémoire) ; mais à
+> **k=2**, le r voit un signal (0,593) que le R² manquait, et l'entraînement l'améliore (0,791). La
+> conclusion de N5 valait pour **k=8** ; elle ne valait pas pour tout l'horizon — c'est la **courbe**
+> qui manquait, et c'est la correction de la nuit.
+  ```
+
+- **list_agents** `{}`
+
+  ```
+8f4c45a0-1222-4f24-88a9-bbb32ccbe6c9 [inactive] — Pont dhātu V14 en français
+70c1ec42-3f16-4436-9627-831c2b0f8225 [inactive] — Sonde atomes sur Qwen 3B
+96ee5b99-240c-4029-b384-2af3e23e55f6 [running] — Revue adverse des cinq fiches
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; wc -l < work/portes/nuit-full/registre.txt; tail -3 work/portes/nuit-full/registre.txt", "description": "Check reviewer and gate progress"}`
+
+  ```
+00:08
+2
+porte-a2.6-experts 0 1
+porte-adaptateur-sortie 0 67
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py --verifier 2>&1 | tail -3; grep -c \"rapport-memoire-scala\\|rapport-memoire-horizon\\|rapport-r21-gist\\|rapport-sonde-atomes-3b\\|rapport-pont-dhatu-v14-fr\" reports/INDEX.md", "description": "Verify  … [26 caractères tronqués]`
+
+  ```
+5
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 50; date +%H:%M; wc -l < work/portes/nuit-full/registre.txt; tail -2 work/portes/nuit-full/registre.txt", "description": "Check gate progress"}`
+
+  ```
+00:09
+2
+porte-a2.6-experts 0 1
+porte-adaptateur-sortie 0 67
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -4 work/portes-nuit-full.log; ps aux | grep \"porte-\" | grep -v grep | awk '{print $12, $13}' | head -3", "description": "Check current gate running"}`
+
+  ```
+=== PASSE COMPLÈTE DES PORTES (97 portes, borne 1800 s) ===
+    journaux : work/portes/nuit-full
+  porte-a2.6-experts     ✅                           1 s    ✅ bande 4,93/6,99 Go/s · coût 156,9 ms pour 1,097 Go/jeton · refus nommé · trace
+  porte-adaptateur-sortie ✅                          67 s    ✅ porte tenue (écriture fidèle · invariant · effet · refus)
+1800 bash
+tools/porte-audit-drapeaux.sh 
+1800 /home/stephane/gpu-env/bin/python
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && head -12 tools/porte-audit-drapeaux.sh", "description": "Inspect audit-drapeaux gate"}`
+
+  ```
+#!/bin/bash
+# porte-audit-drapeaux.sh — chaque drapeau du harnais laisse-t-il dans le FICHIER sa trace ?
+#
+# POURQUOI CETTE PORTE. Le dépôt a un audit des drapeaux du MOTEUR (« huit drapeaux analysés mais
+# jamais appliqués »). Le harnais vient de coûter **trois résultats faux publiés** pour la même
+# raison, et le 11/10 l'audit en a trouvé **deux de plus** :
+#
+#   · `--masque 0.25` ne masquait que les `nn.Linear` (5,8 % des poids) : l'occupation du fichier
+#     valait **83,9 %** là où le drapeau annonçait 26 %. Les chiffres d'E1 et d'E2 décrivaient
+#     l'attention seule, sans le dire ;
+#   · `--croissance` héritait du même défaut, et son gradient était lu sur `mod.weight.grad` — qui
+#     vaut `None` quand le poids est reparamétré, donc la croissance ne voyait **aucun** gradient.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib, re\np = pathlib.Path('journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md')\ns = p.read_text()\ns = s.replace(\"- **Fait** : quatre résultats committés — **N6.2 (3B)** +0,239, **N6.7 (FR … [561 caractères tronqués]`
+
+  ```
+ok
+  ✅ plans cohérents
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 50; date +%H:%M; wc -l < work/portes/nuit-full/registre.txt; tail -1 work/portes/nuit-full/registre.txt; ls -la --time-style=+%H:%M reports/rapport-*.md | tail -2", "description": "Check gates and files"}`
+
+  ```
+00:10
+2
+porte-adaptateur-sortie 0 67
+-rw-r--r--. 1 stephane stephane  5992 09:17 reports/rapport-vitesse-v41.md
+-rw-------. 1 stephane stephane  7224 00:18 reports/rapport-vram-transfert.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -3 work/portes/nuit-full/porte-audit-drapeaux.log 2>/dev/null; ps -o pid,etime,pcpu -p $(pgrep -f \"porte-audit-drapeaux\" | head -1) 2>/dev/null", "description": "Check audit-drapeaux progress"}`
+
+  ```
+PID     ELAPSED %CPU
+2197379       02:44  0.0
+  ```
+
+- **bash** `{"command": "nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader; ps aux | grep -E \"gpu-env/bin/python\" | grep -v grep | awk '{print $2, $3, $10}' | head -3", "description": "Check GPU activity during gate"}`
+
+  ```
+0, 1 MiB, 8 %
+1, 1 MiB, 0 %
+2197447 0.0 0:00
+2197449 3.3 0:05
+2199870 4642 0:03
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git show --stat 4a97d44c7 | grep -c \"memoire-horizon/\"; git show --stat c3e57dbb6 | grep -c \"memoire-scala/\"; git ls-files reports/memoire-horizon/ | wc -l; git ls-files reports/memoire-scala/ | wc -l", "description": "Verify raw … [22 caractères tronqués]`
+
+  ```
+29
+18
+29
+18
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; wc -l < work/portes/nuit-full/registre.txt; tail -2 work/portes/nuit-full/registre.txt", "description": "Check gate progress again"}`
+
+  ```
+00:12
+10
+porte-bloc-maths 0 1
+porte-bloc-tableaux 0 2
+  ```
+
+### 🤖 Assistant
+
+⏵ Classifying the R2.1 failures by distractor type
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport sys, json, random, pathlib\nsys.path.insert(0, '.')\nimport tools.r21_gist as g\nrng = random.Random(20261203)\nparas = g.paragraphes(pathlib.Path('data/corpus_fr_litterature.txt'))\ndocs = [g.construire_d … [857 caractères tronqués]`
+
+  ```
+full2 {'correct': 4, 'voisin': 7, 'ancien': 6, 'lointain': 13, 'autre': 0, 'aucun': 0}
+full6 {'correct': 3, 'voisin': 8, 'ancien': 17, 'lointain': 2, 'autre': 0, 'aucun': 0}
+full_last {'correct': 23, 'voisin': 4, 'ancien': 2, 'lointain': 1, 'autre': 0, 'aucun': 0}
+  ```
+
+### 🤖 Assistant
+
+⏵ Saving the failure-mode analysis as a tool and updating the fiche
+
+- **write** `{"content": "#!/usr/bin/env python3\n\"\"\"r21_analyse.py — où le lecteur se trompe : la réponse fausse est-elle le fait voisin, ou un autre ?\n\nPOURQUOI. `r21_gist.py` mesure le taux de réponses justes ; il ne dit pas **quel** code le modèle a\nchoisi quand il se trompe. Le dispositif a cinq distr … [3737 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r21_analyse.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/r21_analyse.py 2>&1 | tail -12", "description": "Run the failure-mode analysis"}`
+
+  ```
+| bras | justes | voisin | ancien | lointain | aucun | échecs sur quasi-appariement |
+|---|---:|---:|---:|---:|---:|---:|
+| full2 | 4 | 7 | 6 | 13 | 0 | 50.0% |
+| full6 | 3 | 8 | 17 | 2 | 0 | 92.6% |
+| full_last | 23 | 4 | 2 | 1 | 0 | 85.7% |
+| gist | 28 | 0 | 0 | 0 | 2 | 0.0% |
+| closed_book | 0 | 0 | 0 | 0 | 30 | 0.0% |
+| wrong_gist | 0 | 0 | 0 | 0 | 1 | 0.0% |
+
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/r21-analyse.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('tools/r21_analyse.py')\ns = p.read_text()\ns = s.replace('print(\"| bras | justes | voisin | ancien | lointain | aucun | échecs sur quasi-appariement |\")\\n    print(\"|---|---: … [799 caractères tronqués]`
+
+  ```
+ok
+| bras | justes | voisin | ancien | lointain | autre | aucun | échecs sur quasi-appariement |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| full2 | 4 | 7 | 6 | 13 | 0 | 0 | 50.0% |
+| full6 | 3 | 8 | 17 | 2 | 0 | 0 | 92.6% |
+| full_last | 23 | 4 | 2 | 1 | 0 | 0 | 85.7% |
+| gist | 28 | 0 | 0 | 0 | 0 | 2 | 0.0% |
+| closed_book | 0 | 0 | 0 | 0 | 0 | 30 | 0.0% |
+| wrong_gist | 0 | 0 | 0 | 0 | 29 | 1 | 0.0% |
+
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/r21-analyse.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-r21-gist.md')\ns = p.read_text()\n\ns = s.replace(\"\"\"> **JSON** : [`r21-gist.json`](r21-gist.json) · **Outil** : [`../tools/r21_gist.py`](../tools/r21_gist.py) … [2261 caractères tronqués]`
+
+  ```
+ok
+1
+100:| `full6` | 3 | 8 | **17** | 2 | 0 | 0 | **92,6 %** |
+108:92,6 % des échecs tombent sur un quasi-appariement, contre 50,0 % quand le fait est en § 2. Ce n'est
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text()\ns = s.replace(\"00 h 30 HNE\", \"00 h 45 HNE\")\ns = s.replace(\"en dernière section, 76,7 % — c'est la **position** ;\", \"en der … [809 caractères tronqués]`
+
+  ```
+started background job bash-440
+  ```
+
+- **list_agents** `{}`
+
+  ```
+8f4c45a0-1222-4f24-88a9-bbb32ccbe6c9 [inactive] — Pont dhātu V14 en français
+70c1ec42-3f16-4436-9627-831c2b0f8225 [inactive] — Sonde atomes sur Qwen 3B
+96ee5b99-240c-4029-b384-2af3e23e55f6 [running] — Revue adverse des cinq fiches
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; wc -l < work/portes/nuit-full/registre.txt; tail -3 work/portes/nuit-full/registre.txt", "description": "Check gates and reviewer status"}`
+
+  ```
+00:13
+11
+porte-bloc-maths 0 1
+porte-bloc-tableaux 0 2
+porte-budget 0 45
+  ```
+

@@ -1,0 +1,68 @@
+{
+ "schema": "drave.r21-analyse",
+ "version": 1,
+ "date": "2026-12-04",
+ "resultat": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/r21-gist.json",
+ "bras": {
+  "full2": {
+   "n": 30,
+   "correct": 4,
+   "voisin": 7,
+   "ancien": 6,
+   "lointain": 13,
+   "autre": 0,
+   "aucun": 0,
+   "part_echecs_sur_voisin_ou_ancien": 0.5
+  },
+  "full6": {
+   "n": 30,
+   "correct": 3,
+   "voisin": 8,
+   "ancien": 17,
+   "lointain": 2,
+   "autre": 0,
+   "aucun": 0,
+   "part_echecs_sur_voisin_ou_ancien": 0.9259
+  },
+  "full_last": {
+   "n": 30,
+   "correct": 23,
+   "voisin": 4,
+   "ancien": 2,
+   "lointain": 1,
+   "autre": 0,
+   "aucun": 0,
+   "part_echecs_sur_voisin_ou_ancien": 0.8571
+  },
+  "gist": {
+   "n": 30,
+   "correct": 28,
+   "voisin": 0,
+   "ancien": 0,
+   "lointain": 0,
+   "autre": 0,
+   "aucun": 2,
+   "part_echecs_sur_voisin_ou_ancien": 0.0
+  },
+  "closed_book": {
+   "n": 30,
+   "correct": 0,
+   "voisin": 0,
+   "ancien": 0,
+   "lointain": 0,
+   "autre": 0,
+   "aucun": 30,
+   "part_echecs_sur_voisin_ou_ancien": 0.0
+  },
+  "wrong_gist": {
+   "n": 30,
+   "correct": 0,
+   "voisin": 0,
+   "ancien": 0,
+   "lointain": 0,
+   "autre": 29,
+   "aucun": 1,
+   "part_echecs_sur_voisin_ou_ancien": 0.0
+  }
+ }
+}

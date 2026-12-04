@@ -7,14 +7,14 @@
 | Identifiant | `633dfc38-d48d-4cdb-8719-4d05b1441f30` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-03 22:25 |
-| Durée | 1.7 h |
+| Durée | 1.8 h |
 | Tours | 2 |
-| Messages | 370 |
-| Appels d'outils | 372 |
-| Fichiers touchés | 12 |
-| Commandes | 277 |
-| Sous-agents | 2 |
-| Commits | 8 |
+| Messages | 401 |
+| Appels d'outils | 405 |
+| Fichiers touchés | 13 |
+| Commandes | 305 |
+| Sous-agents | 3 |
+| Commits | 9 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -67,7 +67,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 
 ### Tour 2 — vas-y librement jusqu'à demain 8h00. Tu as un budget boosté, donc ne tient pas compte des limitations de tarif, même si  … [141 caractères tronqués]
 
-*361 appels d'outils.* Actions notables :
+*394 appels d'outils.* Actions notables :
 
 - bash — Check time, git status and last commits
 - bash — Check session status and GPU availability
@@ -83,11 +83,11 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - job_output
 - bash — Find virtualenv with torch
 - bash — Probe python interpreters for torch
-- … et 307 autres
+- … et 336 autres
 
 **Synthèse produite :**
 
-⏵ Committing the pre-existing table fix, then starting the full gate pass
+⏵ Saving the failure-mode analysis as a tool and updating the fiche
 
 ## 3. Travail accompli
 
@@ -107,11 +107,13 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-memoire-horizon.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md` | 0 | 2 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-memoire-scala.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r21_analyse.py` | 1 | 0 |
 
 ### Sous-agents lancés
 
 - tour 2 — Pont dhātu V14 en français
 - tour 2 — Sonde atomes sur Qwen 3B
+- tour 2 — Revue adverse des cinq fiches
 
 ### Commandes exécutées (échantillon)
 
@@ -155,7 +157,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - **T2** Aggregate memory results with graceful keys
 - **T2** Check subagent output files
 - **T2** Peek at 3B probe results
-- … et 237 autres
+- … et 265 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -278,6 +280,8 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - **T2** `**Mis à jour : 2026-12-04, 00 h 15 HNE (nuit mémoire & pont : **N5-k** r 0,89 → 0,08, tampon 0,95 ; **N6.2** 3B +0,239 ; **N6.7** FR 0,4671 ; **R2.1** gist 93,3 % contre 13,3 % ; 904 fiches / 1 377 JS`
 - **T2** `3:**Mis à jour : 2026-12-04, 00 h 15 HNE (nuit : **N5-k** r 0,89 → 0,08, tampon 0,95 ; **N6.2** 3B +0,239 ; **N6.7** 0,4671 ; **R2.1** 93,3 % contre 13,3 % ; 904 f. / 1 377 JSON)**`
 - **T2** `[still running after 60000ms; moved to background job bash-369]`
+- **T2** `**R2.1 — le gist bat le contexte long (04/12).** Fait en section 2 : **13,3 %** (citation 10,0 %) dans le document de 4 823 jetons, **93,3 %** (citation 90,0 %) avec le gist de 587 ; en dernière secti`
+- … (tronqué)
 
 ## 5. Erreurs rencontrées
 
@@ -306,4 +310,5 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - N5-k-scala — la taille n'achète pas la mémoire : à gain 1,0 le 3B lit k=2 à 0,317 contre 0,618 pour le 0,5B, mais à gain calibré (2,4) il lit 0,663 ; l'écart ét
 - docs — le tableau « famille auteur » avait 7 cellules d'en-tête pour 6 séparateurs : la porte tableaux refusait le tableau entier (rapport-banc-rag-contenu.md)"
 - ps aux | grep -E "session_report|git commit" | grep -v grep | awk '{print $11, $12, $13}' | head -3; date +%H:%M:%S
+- R2.1 — où le lecteur se trompe : les échecs de full2 sont 7 voisins, 6 anciens et 13 lointains ; à §6, 92,6 % prennent le quasi-appariement le plus proche — c'e
 

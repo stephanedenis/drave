@@ -7,11 +7,11 @@
 > d'un pas.
 > Le **tampon** (le passé écrit dans l'entrée) lit k=8 à R² **+0,83** — le contrôle positif montre que
 > le banc sait lire un passé présent.
-> ⚠️ **Le R² publié (−2,77) n'était pas la mémoire : c'était l'échelle d'une sonde ajustée sur du
-> bruit.** Sur la même prédiction, le k=2 de cette passe donne **R² −0,26 et r +0,59** : le R² dit
-> « pire que la moyenne », le r dit « corrélé ». La conclusion « le réseau n'apprend pas la mémoire »
-> était une lecture du R² ; relue au r, la sonde voit un signal qui **décroît avec la distance** et que
-> l'entraînement **améliore** — c'est le résultat de la nuit.
+> ⚠️ **Le R² publié (−2,77) n'était pas une mesure de la mémoire : c'était l'échelle d'une sonde
+> ajustée sur du bruit.** À **k=8**, le r dit la même chose que lui (0,083 : pas de mémoire) ; mais à
+> **k=2**, le r voit un signal (0,593) que le R² manquait, et l'entraînement l'améliore (0,791). La
+> conclusion de N5 valait pour **k=8** ; elle ne valait pas pour tout l'horizon — c'est la **courbe**
+> qui manquait, et c'est la correction de la nuit.
 > **Dispositif** : Qwen2.5-0.5B-Instruct (fp32), un jeton de base fixe, un signal `U(−2, 2)` posé sur
 > le canal 0 de l'embarquement, séquences de **1 024** pas, sonde **ridge** ajustée sur la **première**
 > moitié et mesurée sur la **seconde** ; **5 graines** par k ; test **apparié** (mêmes données pour les
