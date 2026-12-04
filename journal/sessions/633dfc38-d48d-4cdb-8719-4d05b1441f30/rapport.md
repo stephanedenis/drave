@@ -9,12 +9,12 @@
 | Début | 2026-12-03 22:25 |
 | Durée | 13.9 h |
 | Tours | 3 |
-| Messages | 671 |
-| Appels d'outils | 654 |
+| Messages | 675 |
+| Appels d'outils | 659 |
 | Fichiers touchés | 18 |
-| Commandes | 521 |
+| Commandes | 526 |
 | Sous-agents | 3 |
-| Commits | 27 |
+| Commits | 28 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -119,7 +119,7 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 
 ### Tour 3 — vas-y librement jusqu'à 17h00.
 
-*59 appels d'outils.* Actions notables :
+*64 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Check time, state, sessions and GPU
@@ -135,11 +135,11 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-chef-v14-3b.md`
 - bash — Read the current results lines
 - bash — Add the N6.3 line and trim the state
-- … et 41 autres
+- … et 46 autres
 
 **Synthèse produite :**
 
-⏵ Le 3B porte le contenu : 0,977 / 0,281 contre 0,725 / 0,156 — fiche
+⏵ Le filtre sur le 0,5B, et deux graines de plus pour le tampon du 3B
 
 ## 3. Travail accompli
 
@@ -214,7 +214,7 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 - **T2** Aggregate memory results with graceful keys
 - **T2** Check subagent output files
 - **T2** Peek at 3B probe results
-- … et 481 autres
+- … et 486 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -389,4 +389,5 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 - ps aux | grep -E "session_report|journal_auto|git commit|archive_sessions" | grep -v grep | awk '{print $11, $12, $13}' | head -4; date +%H:%M
 - R2.1 — la désambiguïsation se joue sur la séparation des concurrents : adjacents 100 %, absents 94,4 %, séparés 4,4 % ; un filtre d'entités classique fait 93,3 
 - R2.1 (réplication du filtre) — 60 documents : filtre 88,3 %, bm25_top3 98,3 %, document entier 10,0 % ; instrument 30/30 sur les deux graines" -m "Graine 202612
+- N5-contenu (3B) — la taille porte le contenu : 0,977 (k=1) et 0,281 (k=2) contre 0,725 et 0,156 pour le 0,5B ; le tampon 0,535 contre 0,392" -m "Même banc, inje
 

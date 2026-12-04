@@ -4,17 +4,18 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (3)
+## Commits du jour (4)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 02:20 | `c9a480112` | R2.1 (réplication) — deux graines, 60 documents : proche sans distracteurs 95,0 %, avec deux quasi-appariements 6,7 %, loin sans 86,7 % ; la distance coûte 8 points, les distracteurs 88 | `en-cours.md`, `roadmap.md`, `README.md` (+12) |
 | 02:26 | `ee6962889` | R2.1 (trois graines) — 90 documents : proche sans distracteurs 94,4 %, avec deux quasi-appariements 4,4 %, loin sans 83,4 % ; la distance coûte 11 points, les distracteurs 90 | `en-cours.md`, `roadmap.md`, `README.md` (+9) |
 | 02:29 | `e16ec25ac` | Théorie — le premier pas de N6.3 n'est plus « construire la cible » mais « choisir le grain » : la sonde est positive au grain des 7 dhātu sur un 3B (R² 0,239, p 0,001) et négative sur le natif | `trois-mondes.md`, `README.md`, `docs.md` (+9) |
+| 12:17 | `f22fb19b4` | R2.1 (réplication du filtre) — 60 documents : filtre 88,3 %, bm25_top3 98,3 %, document entier 10,0 % ; instrument 30/30 sur les deux graines | `en-cours.md`, `roadmap.md`, `README.md` (+13) |
 
 ## Chiffres du jour
 
-`0,239` · `0,001` · `94,4 %` · `4,4 %` · `83,4 %` · `95,0 %` · `6,7 %` · `86,7 %`
+`88,3 %` · `98,3 %` · `10,0 %` · `0,239` · `0,001` · `94,4 %` · `4,4 %` · `83,4 %` · `95,0 %` · `6,7 %` · `86,7 %`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 

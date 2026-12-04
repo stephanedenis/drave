@@ -8497,3 +8497,85 @@ started background job bash-674
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for i in $(seq 1 10); do [ -f work/memoire/contenu-3b-tampon-k2-s0.json ] && break; sleep 5; done; date +%H:%M; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/contenu-3b-tampon-*.json')):\n    d=json.load(op … [190 caractères tronqués]`
+
+  ```
+12:18
+contenu-3b-tampon-k2-s0.json gelé 0.535 | entr 0.602
+2c50496be R2.1 — la désambiguïsation se joue sur la séparation des concurrents : adjacents 100 %, absents 94,4 %, séparés 4,4 % ; un filtre d'entités classique fait 93,3 % à 118 jetons sans oracle (document entier 13,3 %)
+  ```
+
+### 👤 Utilisateur
+
+background job bash-659 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > work/memoire/contenu-3b.sh <<'EOF'
+#!/bin/bash
+set -u
+cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet
+export CUDA_VISIBLE_DEVICES=1
+PY=/home/stephane/Data13TB/stephane/gpu-env/bin/python
+M=/home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/aa8e72537993ba99e69dfaafa59ed015b17504d1
+W=work/memoire
+for k in 1 2; do for s in 0 1 2; do
+  echo "=== contenu-3b-k${k}-s${s} $(date +%H:%M:%S)"
+  $PY tools/memoire_contenu.py --modele $M --dtype bfloat16 --retard $k --graine $s \
+      --permutations-controle 5 --apparie --json $W/contenu-3b-k${k}-s${s}.json 2>&1 | grep -E "gelé|entraîné|résumé"
+done; done
+for s in 0; do
+  echo "=== contenu-3b-tampon-k2-s${s} $(date +%H:%M:%S)"
+  $PY tools/memoire_contenu.py --modele $M --dtype bfloat16 --retard 2 --graine $s --tampon \
+      --permutations-controle 5 --apparie --json $W/contenu-3b-tampon-k2-s${s}.json 2>&1 | grep -E "gelé|entraîné|résumé"
+done
+echo "=== FIN $(date +%H:%M:%S)"
+EOF
+chmod +x work/memoire/contenu-3b.sh && bash work/memoire/contenu-3b.sh 2>&1 | tail -40) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Le 3B porte le contenu : 0,977 / 0,281 contre 0,725 / 0,156 — fiche
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-memoire-contenu.md')\ns = p.read_text()\n\ns = s.replace(\"> restaurait le scalaire à **0,945** : **un identifiant de 16 classes ne se copie pas comme une\\n> amp … [2465 caractères tronqués]`
+
+  ```
+ok
+11:> amplitude.** Mais **la taille porte le contenu** : sur un **3B**, le même banc lit **0,977** (k=1) et
+66:### 3 bis. Le 3B : la taille porte le contenu (ajouté le 04/12)
+74:| 1 | 0,725 | **0,977** | 0,71 / 0,98 |
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && mkdir -p reports/memoire-contenu-3b && cp work/memoire/contenu-3b-*.json reports/memoire-contenu-3b/ && python3 - <<'PYEOF'\nimport json, glob, statistics as st, pathlib\nrows = {}\nfor f in sorted(glob.glob('reports/memoire-contenu- … [1440 caractères tronqués]`
+
+  ```
+{'k': 1, 'tampon': False, 'n': 3, 'gele_moyen': 0.9766, 'gele_ecart': 0.0174, 'entraine_moyen': 0.9622, 'entraine_ecart': 0.0473}
+{'k': 2, 'tampon': False, 'n': 3, 'gele_moyen': 0.2806, 'gele_ecart': 0.009, 'entraine_moyen': 0.2266, 'entraine_ecart': 0.0423}
+{'k': 2, 'tampon': True, 'n': 1, 'gele_moyen': 0.5352, 'gele_ecart': 0.0, 'entraine_moyen': 0.6016, 'entraine_ecart': 0.0}
+titre ok
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text()\nold = \"**N5-contenu — la mémoire d'un jeton (04/12).** Contenu (16 classes) : **0,725** (k=1), **0,156** (k=2), **0,075** (k=4) — … [1501 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 906 fiche(s) · 1387 JSON · 136 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **job_output** `{"job_id": "bash-674", "timeout_ms": 300000, "wait": true}`
+
+  ```
+ok
+  ✅ index : aucun fait stagé sans état
+EXIT 0
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -1; git status --short | head -4; git add tools/memoire_contenu.py reports/rapport-memoire-contenu.md reports/memoire-contenu-3b.json reports/memoire-contenu-3b/ reports/README.md reports/INDEX.md docs/pilotage/en-c … [500 caractères tronqués]`
+
+  ```
+started background job bash-679
+  ```
+
+### 🤖 Assistant
+
+⏵ Le filtre sur le 0,5B, et deux graines de plus pour le tampon du 3B
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && CUDA_VISIBLE_DEVICES=0 nohup /home/stephane/Data13TB/stephane/gpu-env/bin/python tools/r21_filtre.py --modele /home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a … [220 caractères tronqués]`

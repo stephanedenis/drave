@@ -1,4 +1,4 @@
-# N5-contenu — la mémoire d'un jeton se perd plus vite que celle d'un scalaire
+# N5-contenu — la mémoire d'un jeton : fragile à 0,5B, portée par la taille à 3B
 
 > **Ligne de roadmap** : **N5** (campagne cerveau) → **R2.1** · **Date** : 2026-12-04
 > **Verdict** : le **contenu** (un jeton parmi 16) se lit à **0,725** à un pas (hasard **0,0625**),
@@ -8,7 +8,9 @@
 > double la part au-dessus du hasard à k=2 (0,10 → 0,26) sans tenir à k=4. Le **tampon** (le jeton de
 > t−k ajouté à l'entrée) remonte à **0,392** — il aide, mais il ne restaure pas le contenu, là où il
 > restaurait le scalaire à **0,945** : **un identifiant de 16 classes ne se copie pas comme une
-> amplitude.**
+> amplitude.** Mais **la taille porte le contenu** : sur un **3B**, le même banc lit **0,977** (k=1) et
+> **0,281** (k=2), contre **0,725** et **0,156** pour le 0,5B — la représentation plus riche porte
+> l'identifiant plus loin, là où le scalaire, lui, était limité par le **gain** (N5-k-scala).
 > **Dispositif** : Qwen2.5-0.5B-Instruct (fp32) ; à chaque pas, l'entrée est l'embarquement d'un jeton
 > tiré uniformément parmi **16** (ids 1000–1015, pas de jeton de base) ; **1 024** pas ; sonde
 > **linéaire** (moindres carrés vers les 16 indicatrices) ajustée sur la première moitié, mesurée sur
@@ -17,7 +19,8 @@
 > **Contrôles** : nul du banc (0,0617 ± 0,0043, le hasard), tampon k=2 (positif), et le rappel du
 > scalaire ([`rapport-memoire-horizon.md`](rapport-memoire-horizon.md)).
 > **JSON** : [`memoire-contenu.json`](memoire-contenu.json) et les bruts
-> [`memoire-contenu/`](memoire-contenu/) · **Outil** : [`../tools/memoire_contenu.py`](../tools/memoire_contenu.py).
+> [`memoire-contenu/`](memoire-contenu/) · **3B** : [`memoire-contenu-3b.json`](memoire-contenu-3b.json) et
+> [`memoire-contenu-3b/`](memoire-contenu-3b/) · **Outil** : [`../tools/memoire_contenu.py`](../tools/memoire_contenu.py).
 > **Ce qui pourrait le rendre faux** : voir § 5 — les 16 jetons sont arbitraires (pas des mots
 > porteurs de sens), la sonde est linéaire, un seul modèle.
 
@@ -59,6 +62,28 @@ mesuré par 10 tirages d'étiquettes mélangées.*
 
 **Normalisé au-dessus du hasard** (0,725 → 0,71 ; 0,156 → 0,10 ; 0,075 → 0,01), contre le scalaire
 (r² : 0,79 / 0,35 / 0,02) : à k=2, le contenu est **3,5 fois plus faible** que le scalaire.
+
+### 3 bis. Le 3B : la taille porte le contenu (ajouté le 04/12)
+
+Le même banc sur **Qwen2.5-3B-Instruct** (bf16 ; l'injection est l'**embarquement du jeton**, donc à
+l'échelle du modèle, sans gain à choisir — le contrôle de précision de N5-k-scala ne s'applique pas
+ici), 3 graines :
+
+| k | 0,5B (fp32) | 3B (bf16) | au-dessus du hasard (0,5B / 3B) |
+|---:|---:|---:|---:|
+| 1 | 0,725 | **0,977** | 0,71 / 0,98 |
+| 2 | 0,156 | **0,281** | 0,10 / 0,23 |
+| tampon k=2 | 0,392 | **0,535** | 0,35 / 0,50 |
+
+**Lecture.** Le 3B lit le contenu **beaucoup mieux** : +0,25 à k=1, +0,13 à k=2, +0,14 avec le tampon.
+Normalisé au-dessus du hasard, le contenu à k=2 passe de **0,10** à **0,23** — **2,3×**. C'est une
+différence de **représentation** : la taille ne portait pas le **scalaire** (N5-k-scala : la parité
+revenait à gain calibré), elle porte le **contenu**. Un identifiant de 16 classes trouve dans l'état
+d'un 3B un code plus riche que dans celui d'un 0,5B.
+
+**Ce que cela change pour la lecture.** La mémoire d'une **entité** n'est pas hors de portée par
+principe : elle est hors de portée à 0,5B, et le 3B la lit deux fois mieux à deux pas. Le levier de
+R2.1 (le filtre d'entités) reste le bon — un modèle plus grand rend seulement le filtre plus facile.
 
 ## 4. Lecture
 

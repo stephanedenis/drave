@@ -340,7 +340,7 @@
 | [rapport-map-fold-afferent.md](rapport-map-fold-afferent.md) | Map-fold afférent — la consolidation est direction-agnostique (même frame à 0,18 % près) ; le mode est un choix de working set : pull quand S < D, push quand D < S |
 | [rapport-materiel-disque-ou-cpu.md](rapport-materiel-disque-ou-cpu.md) | Disque ou CPU ? — ce que la mesure dit d'un deuxième NVMe |
 | [rapport-matvec-f32-parallele.md](rapport-matvec-f32-parallele.md) | Rapport — Le produit matrice-vecteur f32 de V4.1 : ×9,34 sur l'attention, sans changer un bit |
-| [rapport-memoire-contenu.md](rapport-memoire-contenu.md) | N5-contenu — la mémoire d'un jeton se perd plus vite que celle d'un scalaire |
+| [rapport-memoire-contenu.md](rapport-memoire-contenu.md) | N5-contenu — la mémoire d'un jeton : fragile à 0,5B, portée par la taille à 3B |
 | [rapport-memoire-horizon.md](rapport-memoire-horizon.md) | N5-k — l'écho de la mémoire : r 0,89 à un pas, 0,59 à deux, et le LoRA apprend à lire plus loin |
 | [rapport-memoire-scala.md](rapport-memoire-scala.md) | N5-k-scala — la taille n'achète pas la mémoire : le gain explique l'horizon gelé, l'horizon appris ne tranche pas |
 | [rapport-memoire-travail-n5.md](rapport-memoire-travail-n5.md) | N5 — la mémoire de travail : le réseau ne l'APPREND pas, la structure la donne (+0,96 contre −2,77) |

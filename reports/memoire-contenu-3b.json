@@ -1,0 +1,38 @@
+{
+ "schema": "drave.memoire-contenu-3b",
+ "version": 1,
+ "date": "2026-12-04",
+ "modele": "Qwen2.5-3B-Instruct",
+ "dtype": "bfloat16",
+ "hasard": 0.0625,
+ "classes": 16,
+ "points": [
+  {
+   "k": 1,
+   "tampon": false,
+   "n": 3,
+   "gele_moyen": 0.9766,
+   "gele_ecart": 0.0174,
+   "entraine_moyen": 0.9622,
+   "entraine_ecart": 0.0473
+  },
+  {
+   "k": 2,
+   "tampon": false,
+   "n": 3,
+   "gele_moyen": 0.2806,
+   "gele_ecart": 0.009,
+   "entraine_moyen": 0.2266,
+   "entraine_ecart": 0.0423
+  },
+  {
+   "k": 2,
+   "tampon": true,
+   "n": 1,
+   "gele_moyen": 0.5352,
+   "gele_ecart": 0.0,
+   "entraine_moyen": 0.6016,
+   "entraine_ecart": 0.0
+  }
+ ]
+}

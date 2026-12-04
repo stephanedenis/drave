@@ -81,6 +81,8 @@ def exactitude(Xtr, ytr, Xte, yte, classes: int) -> float:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--modele", default=SNAPSHOT_DEFAUT)
+    ap.add_argument("--dtype", default="float32", choices=["float32", "bfloat16", "float16"],
+                    help="bfloat16 pour le 3B (12 Go de poids en fp32)")
     ap.add_argument("--classes", type=int, default=16)
     ap.add_argument("--retard", type=int, default=2)
     ap.add_argument("--pas", type=int, default=1024)
@@ -105,7 +107,8 @@ def main() -> int:
     torch.manual_seed(a.graine); np.random.seed(a.graine)
     dev = "cuda"
     from transformers import AutoModelForCausalLM
-    m = AutoModelForCausalLM.from_pretrained(a.modele, dtype=torch.float32).to(dev).eval()
+    m = AutoModelForCausalLM.from_pretrained(
+        a.modele, dtype=getattr(torch, a.dtype)).to(dev).eval()
     for p in m.parameters():
         p.requires_grad_(False)
     loras = poser_lora(m, a.couches_lora, a.rang, a.alpha)
@@ -197,7 +200,7 @@ def main() -> int:
     print(f"  entraîné: exactitude {acc_ent:.3f} · nul {np.nanmean(nul_ent):.3f} ± "
           f"{np.nanstd(nul_ent):.3f}")
 
-    res = {"modele": a.modele, "dtype": "float32", "classes": a.classes, "retard": k,
+    res = {"modele": a.modele, "dtype": a.dtype, "classes": a.classes, "retard": k,
            "tampon": a.tampon, "apparie": a.apparie, "graine": a.graine,
            "pas": a.pas, "epoques": a.epoques, "couches_lora": a.couches_lora,
            "gele_exactitude": acc_gele, "gele_nul_moyen": float(np.nanmean(nul)),

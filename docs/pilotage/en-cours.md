@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-04, 13 h 00 HNE (nuit **close** : **N5-k** r 0,89 → 0,08, tampon 0,95 ; **N5-contenu** 0,73 → 0,08 ; **N5-k-scala** parité à gain calibré ; **N6.2** 3B +0,239 ; **N6.7** FR 0,4671 ; **R2.1** le gist filtre — 94,4 / 4,4 / 83,4 ; portes 95/97 ; 905 f. / 1 383 JSON)**
+**Mis à jour : 2026-12-04, 13 h 15 HNE (nuit **close** : **N5-k** r 0,89 → 0,08, tampon 0,95 ; **N5-contenu** 0,73 → 0,08 ; **N5-k-scala** parité à gain calibré ; **N6.2** 3B +0,239 ; **N6.7** FR 0,4671 ; **R2.1** le gist filtre — 94,4 / 4,4 / 83,4 ; portes 95/97 ; 905 f. / 1 383 JSON)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -52,7 +52,7 @@
 
 **N6.3 — le chef `v14` transfère (04/12).** Entraîné sur les états **anglais** d'un 3B, il prédit la signature V14 depuis les états **français** : **+0,390** (7 dhātu), **+0,357** (14 atomes), p 0,005 ; l'appariement mélangé tombe à −0,116 — c'est l'**article**, pas le thème ([fiche](../../reports/rapport-chef-v14-3b.md)).
 
-**N5-contenu — la mémoire d'un jeton (04/12).** Contenu (16 classes) : **0,725** (k=1), **0,156** (k=2), **0,075** (k=4) — **3,5× plus vite perdu** que le scalaire ; tampon **0,392** (0,945) ([fiche](../../reports/rapport-memoire-contenu.md)).
+**N5-contenu — la mémoire d'un jeton (04/12).** Contenu (16 classes) : **0,725** (k=1), **0,156** (k=2), **0,075** (k=4) à 0,5B ; tampon **0,392** ; mais le **3B** lit **0,977** / **0,281** : la taille porte le contenu ([fiche](../../reports/rapport-memoire-contenu.md)).
 
 **N5-k — l'écho de la mémoire (04/12).** **r 0,891** (k=1), **0,593** (k=2), **0,125** (k=4), **0,084** (k=8) ; LoRA k=2 **0,791** ; tampon **0,945** ; le R² publié était l'**échelle**, pas le signal. **La taille n'achète pas la mémoire** : à gain calibré, le 3B lit **0,663** comme le 0,5B (0,618) ([fiche](../../reports/rapport-memoire-horizon.md) · [scala](../../reports/rapport-memoire-scala.md)).
 
@@ -89,7 +89,7 @@
 |---|---|---|
 | portes | **97** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **906** / **1386** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **906** / **1387** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **136** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |

@@ -1,0 +1,18 @@
+{
+ "modele": "/home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/aa8e72537993ba99e69dfaafa59ed015b17504d1",
+ "dtype": "bfloat16",
+ "classes": 16,
+ "retard": 1,
+ "tampon": false,
+ "apparie": true,
+ "graine": 0,
+ "pas": 1024,
+ "epoques": 6,
+ "couches_lora": 24,
+ "gele_exactitude": 0.99609375,
+ "gele_nul_moyen": 0.06953125,
+ "gele_nul_ecart": 0.008062409156464959,
+ "entraine_exactitude": 0.908203125,
+ "entraine_nul_moyen": 0.0640625,
+ "entraine_nul_ecart": 0.009679306010440522
+}
