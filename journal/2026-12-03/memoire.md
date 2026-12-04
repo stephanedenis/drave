@@ -32,4 +32,20 @@
 
 <!-- notes -->
 
+## La nuit du 03 au 04/12 — quatre mesures, un erratum
+
+**N5-k (→ R2.1).** Le R² de la fiche N5 n'était pas la mémoire : c'était l'échelle d'une sonde
+ajustée sur du bruit. Relue au **r**, la courbe est nette — 0,891 (k=1), 0,593 (k=2), 0,125 (k=4),
+0,084 (k=8) — et le LoRA rachète une partie du prix d'un pas (0,791 à k=2), surtout dans les
+**premières** couches (0,714) plutôt que les dernières (0,634). Le **tampon** lit k=8 à 0,945 : la
+structure, pas l'entraînement — le troisième résultat du dépôt qui le dit.
+
+**N6.7 (FR).** Le pont dhātu × V14 tient **sans décomposeur anglais** : 0,4671 contre 0,1557
+(p 0,0012, 319 observables), avec la réserve des clés sales (0,3539). Le pont n'était donc pas un
+effet du lexique anglais.
+
+**R2.1.** Le gist retrouve le fait en section 2 à 93,3 % (citation 90 %) avec 587 jetons, contre
+13,3 % (citation 10 %) pour le document entier de 4 823 : la **position** commande, la compression
+aide. Le 0,5 B fait 53,3 % mais ne cite **jamais** — deux échecs différents, pas un classement.
+
 <!-- /notes -->

@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-03, 23 h 50 HNE (nuit mémoire & pont : **N5-k** r 0,89 → 0,08, tampon 0,95 ; **N6.2** 3B +0,239 ; **N6.7** FR 0,4671 ; **R2.1** gist 93,3 % contre 13,3 % ; 903 fiches / 1 376 JSON)**
+**Mis à jour : 2026-12-04, 00 h 15 HNE (nuit : **N5-k** r 0,89 → 0,08, tampon 0,95 ; **N6.2** 3B +0,239 ; **N6.7** 0,4671 ; **R2.1** 93,3 % contre 13,3 % ; 904 f. / 1 377 JSON)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -50,13 +50,13 @@
 
 ## Ce qui est en cours
 
-**N5-k — l'écho de la mémoire (04/12).** Signal lisible à **r 0,891** (k=1), **0,593** (k=2), **0,125** (k=4), **0,084** (k=8) ; le LoRA porte k=2 à **0,791**, rien à k=8 ; le tampon lit k=8 à **r 0,945** ; le R² publié (−2,77) était l'**échelle** d'une sonde, pas le signal ([fiche](../../reports/rapport-memoire-horizon.md)).
+**N5-k — l'écho de la mémoire (04/12).** Signal lisible à **r 0,891** (k=1), **0,593** (k=2), **0,125** (k=4), **0,084** (k=8) ; le LoRA rachète k=2 (**0,791**) ; le tampon lit k=8 à **0,945** ; le R² publié (−2,77) était l'**échelle**, pas le signal. **La taille n'achète pas la mémoire** : à gain calibré, le 3B lit k=2 à **0,663** comme le 0,5B (0,618) ([fiche](../../reports/rapport-memoire-horizon.md) · [scala](../../reports/rapport-memoire-scala.md)).
 
 **R2.1 — le gist bat le contexte long (04/12).** Fait en section 2 : **13,3 %** (citation 10,0 %) dans le document de 4 823 jetons, **93,3 %** (citation 90,0 %) avec le gist de 587 ; en dernière section, 76,7 % — c'est la **position** ; closed-book et wrong-gist **0 %** ([fiche](../../reports/rapport-r21-gist.md)).
 
-**N6.7 — le pont tient en français (03/12).** 319 observables, **0,4671** contre une table permutée de **0,1557** (**p 0,0012**), sans décomposeur anglais : l'artefact de lexique (22 999 mots) sert de source d'atomes ; réserve déclarée : les clés sales ramènent à **0,3539** (p 0,0175), la couverture est 3,9 % ([fiche](../../reports/rapport-pont-dhatu-v14-fr.md)).
+**N6.7 — le pont tient en français (03/12).** 319 observables, **0,4671** contre une table permutée de **0,1557** (**p 0,0012**), sans décomposeur anglais : l'artefact de lexique (22 999 mots) sert d'atomes ; réserve : les clés sales ramènent à **0,3539** (p 0,0175), couverture 3,9 % ([fiche](../../reports/rapport-pont-dhatu-v14-fr.md)).
 
-**N6.2 (3B) — les atomes sont dans un 3B (03/12).** Les **7 dhātu** sont décodables dans `z` de Qwen2.5-3B (R² **+0,239**, p 0,001, couche 30, FR→EN) et la table **14 → 7** bat 500 regroupements au hasard dès la couche 12 (p 0,003–0,02), pas à la couche 0 : la structure est **construite par la profondeur** ; les **14 atomes** restent partiels (+0,110 au mieux) ([fiche](../../reports/rapport-sonde-atomes-3b.md)).
+**N6.2 (3B) — les atomes sont dans un 3B (03/12).** Les **7 dhātu** sont dans `z` de Qwen2.5-3B (R² **+0,239**, p 0,001, couche 30, FR→EN) et la table **14 → 7** bat 500 regroupements au hasard dès L12 (p 0,003–0,02), pas à L0 : la structure est **construite par la profondeur** ; les **14 atomes** restent partiels (+0,110 au mieux) ([fiche](../../reports/rapport-sonde-atomes-3b.md)).
 
 **A6.2 — le flux (01/12).** Sur le 0,53 Go, une passe de 128 jetons **écrit 16,6 Mo** et **lit 502,7 Mio** ; la trace ne change pas la PPL (22,7321). Le joint experts du 30B est **1,097 Go/jeton** **en RAM**. [Fiche](../../reports/rapport-flux-a6.2.md).
 
@@ -85,7 +85,7 @@
 |---|---|---|
 | portes | **97** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **903** / **1376** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **904** / **1377** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **136** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |

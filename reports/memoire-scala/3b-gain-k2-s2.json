@@ -1,0 +1,62 @@
+{
+ "retard": 2,
+ "canal": 0,
+ "gain": 2.4,
+ "tampon": false,
+ "couches_lora": 24,
+ "couches_debut": 0,
+ "epoques": 6,
+ "sequences": 4,
+ "pas": 1024,
+ "graine": 2,
+ "apparie": true,
+ "permutations_controle": 10,
+ "gele_memoire": 0.13782264116857967,
+ "gele_present": 0.9706886510048874,
+ "gele_memoire_r": 0.652686437283699,
+ "gele_present_r": 0.9889695076171567,
+ "gele_changement": null,
+ "gele_avenir": -1.8074325268508162,
+ "gele_nul_memoire": {
+  "n": 10,
+  "moyen": -2.1209,
+  "ecart": 0.8389,
+  "max": -1.5824,
+  "r_moyen": 0.0047,
+  "r_ecart": 0.0357
+ },
+ "gele_nul_present": {
+  "n": 10,
+  "moyen": -2.3573,
+  "ecart": 0.8922,
+  "max": -1.2,
+  "r_moyen": -0.0161,
+  "r_ecart": 0.0474
+ },
+ "z_gele_memoire": 2.692,
+ "entraine_memoire": -0.059540409562517826,
+ "entraine_present": 0.9928843385456897,
+ "entraine_memoire_r": 0.3741961390055785,
+ "entraine_present_r": 0.9971544645636882,
+ "entraine_avenir": -0.8233210299779212,
+ "melange": -0.6703671883119844,
+ "entraine_nul_memoire": {
+  "n": 10,
+  "moyen": -0.8634,
+  "ecart": 0.1,
+  "max": -0.6792,
+  "r_moyen": 0.0145,
+  "r_ecart": 0.0295
+ },
+ "entraine_nul_present": {
+  "n": 10,
+  "moyen": -0.8805,
+  "ecart": 0.0839,
+  "max": -0.7372,
+  "r_moyen": 0.0037,
+  "r_ecart": 0.0345
+ },
+ "z_entraine_memoire": 8.039,
+ "modele": "/home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/aa8e72537993ba99e69dfaafa59ed015b17504d1",
+ "dtype": "bfloat16"
+}

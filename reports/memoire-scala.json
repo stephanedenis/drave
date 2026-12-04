@@ -1,0 +1,73 @@
+{
+ "schema": "drave.memoire-scala",
+ "version": 1,
+ "date": "2026-12-04",
+ "points": [
+  {
+   "modele": "0.5B",
+   "dtype": "bfloat16",
+   "gain": 1.0,
+   "k": 1,
+   "n": 3,
+   "gele_r_moyen": 0.9077,
+   "gele_r_ecart": 0.0272,
+   "entraine_r_moyen": 0.7608,
+   "entraine_r_ecart": 0.2796
+  },
+  {
+   "modele": "0.5B",
+   "dtype": "bfloat16",
+   "gain": 1.0,
+   "k": 2,
+   "n": 3,
+   "gele_r_moyen": 0.6175,
+   "gele_r_ecart": 0.0785,
+   "entraine_r_moyen": 0.6139,
+   "entraine_r_ecart": 0.2226
+  },
+  {
+   "modele": "3B",
+   "dtype": "bfloat16",
+   "gain": 1.0,
+   "k": 1,
+   "n": 3,
+   "gele_r_moyen": 0.8091,
+   "gele_r_ecart": 0.024,
+   "entraine_r_moyen": 0.9135,
+   "entraine_r_ecart": 0.0766
+  },
+  {
+   "modele": "3B",
+   "dtype": "bfloat16",
+   "gain": 1.0,
+   "k": 2,
+   "n": 3,
+   "gele_r_moyen": 0.3165,
+   "gele_r_ecart": 0.1036,
+   "entraine_r_moyen": 0.6012,
+   "entraine_r_ecart": 0.3137
+  },
+  {
+   "modele": "3B",
+   "dtype": "bfloat16",
+   "gain": 1.0,
+   "k": 4,
+   "n": 3,
+   "gele_r_moyen": 0.0399,
+   "gele_r_ecart": 0.0739,
+   "entraine_r_moyen": 0.3363,
+   "entraine_r_ecart": 0.2603
+  },
+  {
+   "modele": "3B",
+   "dtype": "bfloat16",
+   "gain": 2.4,
+   "k": 2,
+   "n": 3,
+   "gele_r_moyen": 0.6631,
+   "gele_r_ecart": 0.0115,
+   "entraine_r_moyen": 0.5233,
+   "entraine_r_ecart": 0.1292
+  }
+ ]
+}

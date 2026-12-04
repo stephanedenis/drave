@@ -7,14 +7,14 @@
 | Identifiant | `633dfc38-d48d-4cdb-8719-4d05b1441f30` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-03 22:25 |
-| Durée | 1.1 h |
+| Durée | 1.6 h |
 | Tours | 2 |
-| Messages | 273 |
-| Appels d'outils | 281 |
-| Fichiers touchés | 11 |
-| Commandes | 190 |
+| Messages | 361 |
+| Appels d'outils | 363 |
+| Fichiers touchés | 12 |
+| Commandes | 269 |
 | Sous-agents | 2 |
-| Commits | 5 |
+| Commits | 6 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -67,7 +67,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 
 ### Tour 2 — vas-y librement jusqu'à demain 8h00. Tu as un budget boosté, donc ne tient pas compte des limitations de tarif, même si  … [141 caractères tronqués]
 
-*270 appels d'outils.* Actions notables :
+*352 appels d'outils.* Actions notables :
 
 - bash — Check time, git status and last commits
 - bash — Check session status and GPU availability
@@ -83,11 +83,11 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - job_output
 - bash — Find virtualenv with torch
 - bash — Probe python interpreters for torch
-- … et 220 autres
+- … et 300 autres
 
 **Synthèse produite :**
 
-⏵ Testing the 3B memory run before the size-comparison grid
+⏵ Committing the size-comparison result with its calibrated gain
 
 ## 3. Travail accompli
 
@@ -106,6 +106,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r21-gist.md` | 1 | 3 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-memoire-horizon.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md` | 0 | 2 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-memoire-scala.md` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -154,7 +155,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - **T2** Aggregate memory results with graceful keys
 - **T2** Check subagent output files
 - **T2** Peek at 3B probe results
-- … et 150 autres
+- … et 229 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -248,6 +249,35 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - **T2** `| [rapport-matvec-f32-parallele.md](rapport-matvec-f32-parallele.md) | Rapport — Le produit matrice-vecteur f32 de V4.1 : ×9,34 sur l'attention, sans changer un bit |`
 - **T2** `[still running after 60000ms; moved to background job bash-268]`
 - **T2** `3:**Mis à jour : 2026-12-03, 23 h 50 HNE (nuit mémoire & pont : **N5-k** r 0,89 → 0,08 et le tampon à 0,95 ; **N6.2** 3B +0,239 ; **N6.7** FR 0,4671 ; **R2.1** gist 93,3 % contre 13,3 % ; 903 fiches, `
+- **T2** `0, 13114 MiB, 100 %`
+- **T2** `0, 13118 MiB, 97 %`
+- **T2** `# mesure a nommé la cause : l'état de sortie porte le signal **courant** (R² 0,992) mais pas celui`
+- **T2** `#      de la qualité — 3 664 octets et +7,8 % de perplexité à 448 fibres. C'est`
+- **T2** `3b-k1-s0.json k=1 | gelé R² +0.487 r +0.801 | entr R² +0.839 r +0.929`
+- **T2** `4. coût        : ×2.32 de temps pour ×4 cellules (4.41 ms / 150 cellules)`
+- **T2** `- coût non linéaire : ×2.32 pour ×4`
+- **T2** `| **auteur** (« Qui a écrit <titre> ? ») | 50 | **100 %** | **86 %** | 60 % | 100 % | **304** |`
+- **T2** `| **contenu** (ce banc) | 25 | **100 %** | **84 %** | **84 %** | **96 %** | **602** |`
+- **T2** `**Lecture.** La réponse est **à 2 points** de la famille auteur (84 % contre 86 %) : à n = 25, une`
+- **T2** `05b-bf16-k1-s0.json k=1 | gelé R² +0.784 r +0.918 | entr R² +0.753 r +0.896`
+- **T2** `0, 13118 MiB, 100 %`
+- **T2** `1, 1134 MiB, 18 %`
+- **T2** `Loading weights:  43%|████▎     | 125/290 [00:00<00:00, 1246.80it/s]`
+- **T2** `Loading weights:  86%|████████▌ | 250/290 [00:00<00:00, 1121.29it/s]`
+- **T2** `Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1161.78it/s]`
+- **T2** `Loading weights:  11%|█         | 47/434 [00:00<00:00, 467.03it/s]`
+- **T2** `Loading weights:  22%|██▏       | 94/434 [00:00<00:00, 433.77it/s]`
+- **T2** `Loading weights:  34%|███▍      | 147/434 [00:00<00:00, 453.47it/s]`
+- **T2** `Loading weights:  45%|████▌     | 197/434 [00:00<00:00, 435.19it/s]`
+- **T2** `Loading weights:  56%|█████▌    | 244/434 [00:00<00:00, 445.17it/s]`
+- **T2** `Loading weights:  67%|██████▋   | 289/434 [00:00<00:00, 397.52it/s]`
+- **T2** `Loading weights:  76%|███████▌  | 330/434 [00:00<00:00, 388.45it/s]`
+- **T2** `Loading weights:  88%|████████▊ | 381/434 [00:00<00:00, 421.37it/s]`
+- **T2** `Loading weights:  98%|█████████▊| 424/434 [00:01<00:00, 396.44it/s]`
+- **T2** `Loading weights: 100%|██████████| 434/434 [00:01<00:00, 420.90it/s]`
+- **T2** `**Mis à jour : 2026-12-04, 00 h 15 HNE (nuit mémoire & pont : **N5-k** r 0,89 → 0,08, tampon 0,95 ; **N6.2** 3B +0,239 ; **N6.7** FR 0,4671 ; **R2.1** gist 93,3 % contre 13,3 % ; 904 fiches / 1 377 JS`
+- **T2** `3:**Mis à jour : 2026-12-04, 00 h 15 HNE (nuit : **N5-k** r 0,89 → 0,08, tampon 0,95 ; **N6.2** 3B +0,239 ; **N6.7** 0,4671 ; **R2.1** 93,3 % contre 13,3 % ; 904 f. / 1 377 JSON)**`
+- **T2** `[still running after 60000ms; moved to background job bash-369]`
 
 ## 5. Erreurs rencontrées
 
@@ -273,4 +303,5 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ps aux | grep -E "session_report|journal_auto|archive_sessions|git commit" | grep -v grep | awk '{print $1
 - R2.1 — le gist retrouve le fait en section 2 à 93,3 % (citation 90,0 %) avec 587 jetons, contre 13,3 % (citation 10,0 %) pour le document entier (4 823 jetons) 
 - N5-k — l'écho de la mémoire vaut r 0,891 (k=1), 0,593 (k=2), 0,125 (k=4), 0,084 (k=8) et le LoRA rachète un pas (k=2 : 0,791 contre 0,593) ; le R² publié (−2,77
+- N5-k-scala — la taille n'achète pas la mémoire : à gain 1,0 le 3B lit k=2 à 0,317 contre 0,618 pour le 0,5B, mais à gain calibré (2,4) il lit 0,663 ; l'écart ét
 

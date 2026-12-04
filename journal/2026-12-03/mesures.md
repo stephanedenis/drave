@@ -32,4 +32,9 @@
 
 <!-- notes -->
 
+**N6.2 (3B).** Les 7 dhātu sont dans `z` d'un 3B (R² +0,239, p 0,001, L30, FR→EN) et la table 14→7
+bat 500 regroupements au hasard dès la couche 12 (p 0,003–0,02), pas à la couche 0 (p 0,26–0,32) :
+la structure est **construite par la profondeur**. Les 14 atomes restent partiels (+0,110) — le
+grain grossier passe, le grain fin à moitié.
+
 <!-- /notes -->

@@ -125,6 +125,8 @@ def faire_sonde(h: int, cachee: int, dev: str) -> nn.Module:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--modele", default=SNAPSHOT_DEFAUT)
+    ap.add_argument("--dtype", default="float32", choices=["float32", "bfloat16", "float16"],
+                    help="précision du modèle : bfloat16 pour le 3B (12 Go de poids en fp32)")
     ap.add_argument("--jeton-base", type=int, default=220,
                     help="le jeton de base des pas (l'entrée ne porte QUE le signal)")
     ap.add_argument("--canal", type=int, default=0)
@@ -171,7 +173,8 @@ def main() -> int:
     torch.manual_seed(a.graine); np.random.seed(a.graine)
     dev = "cuda"
     from transformers import AutoModelForCausalLM
-    m = AutoModelForCausalLM.from_pretrained(a.modele, dtype=torch.float32).to(dev).eval()
+    m = AutoModelForCausalLM.from_pretrained(
+        a.modele, dtype=getattr(torch, a.dtype)).to(dev).eval()
     for p in m.parameters():
         p.requires_grad_(False)
     loras = poser_lora(m, a.couches_lora, a.rang, a.alpha, a.couches_debut)
@@ -192,7 +195,7 @@ def main() -> int:
         # for gradient computation has been modified by an inplace operation »). On construit donc
         # un delta, et on ADDITIONNE — c'est le même calcul, sans piège.
         emb = m.model.embed_tokens(torch.full((1, L), a.jeton_base, device=dev))
-        delta = torch.zeros(1, L, h, device=dev)
+        delta = torch.zeros(1, L, h, device=dev, dtype=emb.dtype)
         delta[0, :, a.canal] = a.gain * torch.tensor(v, device=dev)
         if a.tampon:
             decale = np.concatenate([np.zeros(k, dtype=np.float32), v[:L - k]])
@@ -268,17 +271,17 @@ def main() -> int:
     # UNE SONDE PAR CIBLE. Le premier essai n'en ajustait qu'une (sur la mémoire) et la mesurait
     # aussi contre le PRÉSENT : elle rendait alors −0,93 pour le présent, là où la campagne publie
     # +0,992. On ajuste donc trois sondes, comme la campagne.
-    Xa_np, Xb_np = Xa.cpu().numpy(), Xb.cpu().numpy()
-    pa_np, pb_np = pa.cpu().numpy(), pb.cpu().numpy()
-    ya_np, yb_np = ya.cpu().numpy(), yb.cpu().numpy()
-    aa_np, ab_np = aa.cpu().numpy(), ab.cpu().numpy()
+    Xa_np, Xb_np = Xa.float().cpu().numpy(), Xb.float().cpu().numpy()
+    pa_np, pb_np = pa.float().cpu().numpy(), pb.float().cpu().numpy()
+    ya_np, yb_np = ya.float().cpu().numpy(), yb.float().cpu().numpy()
+    aa_np, ab_np = aa.float().cpu().numpy(), ab.float().cpu().numpy()
     pred_gele_pres = ridge(Xa_np, pa_np, Xb_np)
     pred_gele_mem = ridge(Xa_np, ya_np, Xb_np)
     r2_gele_pres, r_gele_pres = r2(pred_gele_pres, pb_np), correlation(pred_gele_pres, pb_np)
     r2_gele_mem, r_gele_mem = r2(pred_gele_mem, yb_np), correlation(pred_gele_mem, yb_np)
     # L'HABITUATION : la cible « changement » (v[t] − v[t−1]). Si le gain négatif sert à quelque
     # chose, c'est ici que ça se voit — et nulle part ailleurs (le passé, lui, reste lisible).
-    r2_gele_chg = (r2(ridge(Xa_np, ta[4].cpu().numpy(), Xb_np), tb[4].cpu().numpy())
+    r2_gele_chg = (r2(ridge(Xa_np, ta[4].float().cpu().numpy(), Xb_np), tb[4].float().cpu().numpy())
                    if a.changement else float("nan"))
     r2_gele_av = r2(ridge(Xa_np, aa_np, Xb_np), ab_np)
     # LE NUL DU BANC (mélanger l'ajustement ET la mesure) — la seule échelle de « rien à lire ».
@@ -308,14 +311,15 @@ def main() -> int:
             st, v = sequence(a.pas)
             Xa, ya, _, _ = tranche(st, v, k, a.pas // 2)
             opt.zero_grad()
-            perte = nn.functional.mse_loss(sonde2(Xa).squeeze(-1), ya)
+            perte = nn.functional.mse_loss(sonde2(Xa.float()).squeeze(-1), ya.float())
             perte.backward(); opt.step()
             total += float(perte.detach())
         # l'époque se choisit sur une séquence de VALIDATION (jamais celle du test final)
         st_va, v_va = sequence(a.pas, grad=False)
         Xa_va, ya_va, _, _ = tranche(st_va, v_va, k, a.pas // 2)
         with torch.no_grad():
-            pv = nn.functional.mse_loss(sonde2(Xa_va).squeeze(-1), ya_va).item()
+            pv = nn.functional.mse_loss(sonde2(Xa_va.float()).squeeze(-1),
+                                        ya_va.float()).item()
         marque = ""
         if pv < meilleur[0]:
             meilleur = (pv, {n: t.detach().clone() for n, t in sonde2.state_dict().items()},
@@ -335,10 +339,10 @@ def main() -> int:
     dem = a.pas // 2
     Xa2, ya2, pa2, aa2 = tranche(st_te2, v_te2, k, dem)
     Xb2, yb2, pb2, ab2 = tranche(st_te2, v_te2, dem, a.pas)
-    Xa2_np, Xb2_np = Xa2.cpu().numpy(), Xb2.cpu().numpy()
-    pa2_np, pb2_np = pa2.cpu().numpy(), pb2.cpu().numpy()
-    ya2_np, yb2_np = ya2.cpu().numpy(), yb2.cpu().numpy()
-    aa2_np, ab2_np = aa2.cpu().numpy(), ab2.cpu().numpy()
+    Xa2_np, Xb2_np = Xa2.float().cpu().numpy(), Xb2.float().cpu().numpy()
+    pa2_np, pb2_np = pa2.float().cpu().numpy(), pb2.float().cpu().numpy()
+    ya2_np, yb2_np = ya2.float().cpu().numpy(), yb2.float().cpu().numpy()
+    aa2_np, ab2_np = aa2.float().cpu().numpy(), ab2.float().cpu().numpy()
     pred_ent_mem = ridge(Xa2_np, ya2_np, Xb2_np)
     pred_ent_pres = ridge(Xa2_np, pa2_np, Xb2_np)
     r2_ent_mem, r_ent_mem = r2(pred_ent_mem, yb2_np), correlation(pred_ent_mem, yb2_np)
@@ -377,7 +381,8 @@ def main() -> int:
         print(f"LoRA écrit : {a.sauver}")
     if a.json:
         pathlib.Path(a.json).write_text(json.dumps(
-            {"retard": k, "canal": a.canal, "gain": a.gain, "tampon": a.tampon,
+            {"modele": a.modele, "dtype": a.dtype,
+             "retard": k, "canal": a.canal, "gain": a.gain, "tampon": a.tampon,
              "couches_lora": a.couches_lora, "couches_debut": a.couches_debut,
              "epoques": a.epoques, "sequences": a.sequences, "pas": a.pas, "graine": a.graine,
              "apparie": a.apparie, "permutations_controle": a.permutations_controle,

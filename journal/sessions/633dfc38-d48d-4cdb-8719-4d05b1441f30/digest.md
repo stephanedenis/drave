@@ -4113,3 +4113,1014 @@ started background job bash-285
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 30; git log --oneline -1; date +%H:%M", "description": "Check memory commit progress"}`
+
+  ```
+1d10ccf81 R2.1 — le gist retrouve le fait en section 2 à 93,3 % (citation 90,0 %) avec 587 jetons, contre 13,3 % (citation 10,0 %) pour le document entier (4 823 jetons) ; le fait en dernière section remonte à 76,7 %
+23:32
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('tools/memoire_travail.py')\ns = p.read_text()\n# 1. dtype option\ns = s.replace('''    ap.add_argument(\"--modele\", default=SNAPSHOT_DEFAUT)''',\n'''    ap.add_argument(\"--mode … [788 caractères tronqués]`
+
+  ```
+ok
+79:            lora = LoraLineaire(base, rang, alpha).to(base.weight.device, base.weight.dtype)
+86:    prev = np.asarray(prev, dtype=np.float64)
+87:    cible = np.asarray(cible, dtype=np.float64)
+94:    a = np.asarray(prev, dtype=np.float64)
+95:    b = np.asarray(cible, dtype=np.float64)
+compile-ok
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n '\"--dtype\"\\|dtype=getattr' tools/memoire_travail.py; grep -c \"float().cpu().numpy()\" tools/memoire_travail.py", "description": "Verify dtype edit landed"}`
+
+  ```
+128:    ap.add_argument("--dtype", default="float32", choices=["float32", "bfloat16", "float16"],
+177:        a.modele, dtype=getattr(torch, a.dtype)).to(dev).eval()
+9
+  ```
+
+### 🤖 Assistant
+
+⏵ Testing the 3B memory run before the size-comparison grid
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && CUDA_VISIBLE_DEVICES=0 timeout 600 /home/stephane/Data13TB/stephane/gpu-env/bin/python tools/memoire_travail.py --modele /home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/aa8e72537993ba99e69dfaafa59e … [210 caractères tronqués]`
+
+  ```
+~~~~~~~~~^^^
+  File "/home/stephane/Data13TB/stephane/gpu-env/lib64/python3.13/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/stephane/Data13TB/stephane/gpu-env/lib64/python3.13/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/stephane/Data13TB/stephane/gpu-env/lib64/python3.13/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: mat1 and mat2 must have the same dtype, but got Float and BFloat16
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('tools/memoire_travail.py')\ns = p.read_text()\ns = s.replace(\"        delta = torch.zeros(1, L, h, device=dev)\",\n              \"        delta = torch.zeros(1, L, h, device=de … [951 caractères tronqués]`
+
+  ```
+ok
+  nul entr: mémoire -1.188 ± 0.491 (n 3) · z 1.364
+
+| bras | R²(v[t−1]) mémoire | R²(v[t]) présent | R²(v[t+1]) témoin |
+|---|---:|---:|---:|
+| gelé + sonde | -0.447 | +0.890 | -2.479 |
+| **entraîné** (LoRA + sonde) | **-0.518** | +0.833 | -2.934 |
+| contrôle : cibles mélangées | -1.132 | — | — |
+| référence : tampon (`--entree-memoire`) | **1,000** | 1,000 | — |
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -1; cat > work/memoire/horizon-3b.sh <<'EOF'\n#!/bin/bash\n# La même courbe sur le 3B : l'horizon grandit-il avec le modèle ?\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet\nexport CUDA_VISIBLE_DEVICES= … [704 caractères tronqués]`
+
+  ```
+started background job bash-291
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 45; git log --oneline -1; date +%H:%M; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader", "description": "Wait for memory commit and check 3B grid"}`
+
+  ```
+1d10ccf81 R2.1 — le gist retrouve le fait en section 2 à 93,3 % (citation 90,0 %) avec 587 jetons, contre 13,3 % (citation 10,0 %) pour le document entier (4 823 jetons) ; le fait en dernière section remonte à 76,7 %
+23:34
+0, 13114 MiB, 100 %
+1, 1 MiB, 0 %
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,45p docs/pilotage/references-non-regression.md", "description": "Read tolerated gate failures"}`
+
+  ```
+# Références de non-régression
+
+> **Ce que ce fichier porte.** Les **rouges tolérées** d'une passe complète, les **repères stables** qui ne
+> changent pas d'une machine à l'autre, et où lire les chiffres. Les mesures de campagne sont dans `reports/`
+> (une fiche par expérience) ; l'état courant est dans [`en-cours.md`](en-cours.md).
+
+> **Dernière passe — 2026-11-25 (5 h, fin de nuit) :** **94 portes, 91 vertes, 3 rouges** —
+> `indice` (876 s) et `melange` (110 s) **structurelles** ; `sessions` **rouge de circonstance** (heartbeat de la
+> session courante rafraîchi, **rejouée verte après la passe**) ; `coalescence` incluse et verte. Journal
+> `work/portes-1125-05h00/registre.txt`.
+>
+> `work/` n'est pas versionné : un clone public ne porte pas le registre ; la passe se rejoue.
+
+## 1. Ce qui se vérifie en une commande
+
+| quoi | commande | attendu |
+|---|---|---|
+| tests unitaires | `cargo test --release` (dans `drave-core/`) | zéro échec ; le compte est dans la sortie |
+| toutes les portes | `bash tools/toutes-les-portes.sh` | le nombre de portes est celui du disque (`ls tools/porte-*.sh`) ; voir la dernière passe ci-dessus |
+| une porte | `bash tools/porte-<nom>.sh` | sa dernière lig
+… [1312 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date \"+%Y-%m-%d %H:%M HNE\" && python3 - <<'PYEOF'\nimport pathlib, datetime\np = pathlib.Path('journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md')\ns = p.read_text()\nimport re\ns = re.sub(r\"- \\*\\*Heartbeat\\*\\* : . … [202 caractères tronqués]`
+
+  ```
+2026-12-03 23:34 HNE
+ok
+  ❌ /home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md : heartbeat illisible
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"heartbeat\\|Heartbeat\\|HEARTBEAT\" tools/sessions.py | head -12", "description": "Find heartbeat parsing logic"}`
+
+  ```
+5:périmètre, fichiers réservés, heartbeat, prochaine action, état. Les autres
+8:et les heartbeats périmés (le `--check` seul les signale). Les **fichiers
+16:l'état, son heartbeat n'est plus exigé, et la reprise la remet `actif`.
+18:`work/ressources.json` : le heartbeat n'est pas exigé ; le registre distingue le
+34:CHAMPS = ("session", "rôle", "périmètre", "fichiers réservés", "heartbeat",
+71:    hb = champs.get("heartbeat", "")
+72:    heartbeat = None
+77:            heartbeat = datetime.fromisoformat(brut)
+79:            heartbeat = datetime.strptime(brut, "%Y-%m-%d %H:%M")
+80:        age = (datetime.now() - heartbeat).total_seconds() / 60.0
+84:            "fichiers": fic, "heartbeat": heartbeat, "age": age,
+113:    heartbeat = f"{m.group(1)} {int(m.group(2)):02d}:{m.group(3)} HAE" if m else ""
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 60,90p tools/sessions.py", "description": "Read heartbeat parser"}`
+
+  ```
+valeur = " ".join(x.strip() for x in m.group(2).splitlines()).strip()
+        champs[_cle(m.group(1))] = _valeur(valeur)
+    # tolérances : Role / Perimetre sans accent
+    for alias, cible in (("role", "rôle"), ("perimetre", "périmètre"),
+                         ("fichiers reserves", "fichiers réservés"),
+                         ("prochaine", "prochaine action"), ("etat", "état")):
+        if cible not in champs and alias in champs:
+            champs[cible] = champs[alias]
+    sid = champs.get("session") or chemin.parent.name
+    per = [x.strip().strip("`") for x in re.split(r"[,;]", champs.get("périmètre", "")) if x.strip()]
+    fic = [x.strip().strip("`") for x in re.split(r"[,;]", champs.get("fichiers réservés", "")) if x.strip()]
+    hb = champs.get("heartbeat", "")
+    heartbeat = None
+    age = None
+    try:
+        brut = re.sub(r"\s*(HAE|EDT|EST|UTC[−-]?[0-9]+)\s*$", "", hb).strip()
+        if "T" in brut:
+            heartbeat = datetime.fromisoformat(brut)
+        else:
+            heartbeat = datetime.strptime(brut, "%Y-%m-%d %H:%M")
+        age = (datetime.now() - heartbeat).total_seconds() / 60.0
+    except Exception:
+        pass
+    return {"id": sid, "chemin": c
+… [246 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib, re\np = pathlib.Path('journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md')\ns = p.read_text()\ns = re.sub(r\"- \\*\\*Heartbeat\\*\\* : .*\", \"- **Heartbeat** : 2026-12-03 23:36\", s)\n … [126 caractères tronqués]`
+
+  ```
+ok
+  ✅ plans cohérents
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -1; date +%H:%M; ls work/memoire/3b-*.json 2>/dev/null | wc -l; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader", "description": "Check commit C and 3B grid"}`
+
+  ```
+1d10ccf81 R2.1 — le gist retrouve le fait en section 2 à 93,3 % (citation 90,0 %) avec 587 jetons, contre 13,3 % (citation 10,0 %) pour le document entier (4 823 jetons) ; le fait en dernière section remonte à 76,7 %
+23:35
+0
+0, 13118 MiB, 97 %
+1, 1 MiB, 0 %
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls tools/porte-*.sh | sed 's|tools/porte-||;s|\\.sh||' | tr '\\n' ' ' | fold -w 160 | head -6", "description": "List gate names"}`
+
+  ```
+a2.6-experts adaptateur-sortie audit-drapeaux b1110-hybride balayage banc-performance bloc-code bloc-linguistique bloc-maths bloc-tableaux budget bus bus-socket
+ c4-retard cerveau cic coalescence codec-listes consolidation coupe cycle-c2 deepseek delais diff-couche document drvm-listes echange-experts episodique etat fl
+ux fusion gain greffe harnais-invariants homeostasie horloge indice jeux jumeaux lecteur lecture lexique m5-brouillon melange memoire miroir-blocs mistral n2 n3
+-cache n3-composition n3-court n3-deux-processus n3-deux-regions n3-generation n3-inventaire n3-moteurs n3-placement n3-pont n3-positions n3-profondeur n3-refus
+ n3-reseau n3-route n3-routes n3-service-briques n3-service n3-seuil n3-sparsite-compte n3-sparsite n3-variante occupation-elagage occupation-moteur ocr-scans o
+cr pannes peripherie poids-creux pont prechargement produit profondeur-routee push-paresseux r13-bpe recurrence reflexe registre reparti-moteur ressources rsn s
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls tools/porte-*.sh | sed 's|tools/porte-||;s|\\.sh||' | tr '\\n' ' ' | fold -w 160 | tail -4", "description": "List remaining gate names"}`
+
+  ```
+-cache n3-composition n3-court n3-deux-processus n3-deux-regions n3-generation n3-inventaire n3-moteurs n3-placement n3-pont n3-positions n3-profondeur n3-refus
+ n3-reseau n3-route n3-routes n3-service-briques n3-service n3-seuil n3-sparsite-compte n3-sparsite n3-variante occupation-elagage occupation-moteur ocr-scans o
+cr pannes peripherie poids-creux pont prechargement produit profondeur-routee push-paresseux r13-bpe recurrence reflexe registre reparti-moteur ressources rsn s
+auvegarde-modele sessions speculatif tableaux tokenizer-kimi topologie trace vision
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && head -30 tools/porte-memoire.sh; echo \"===\"; head -20 tools/porte-pont.sh", "description": "Inspect memoire and pont gates"}`
+
+  ```
+#!/bin/bash
+# porte-memoire.sh — C8 : la MÉMOIRE de la région frontière, retenue HORS du réseau.
+#
+# POURQUOI ELLE EXISTE. La tâche fermée de C8 (poursuivre un signal) n'était pas résolue, et la
+# mesure a nommé la cause : l'état de sortie porte le signal **courant** (R² 0,992) mais pas celui
+# d'il y a 8 pas (R² −0,681, y compris pour une lecture non linéaire) ; un tampon remis **en
+# entrée** ne le rend que partiellement (+0,283) ; une **ligne à retard** le rend exactement
+# (1,000). Autrement dit : **retenir demande une structure qui ne passe pas par la
+# transformation du réseau** (reports/rapport-c8-peripherie.md). Le moteur l'a maintenant :
+# `--memoire K` retient les K derniers signaux injectés, `--sortie-memoire F` les écrit.
+#
+# Ce que la porte verrouille, et pourquoi chacun :
+#   1. **la mémoire est EXACTE** (au bit près) : c'est un tampon, pas un approximateur — la
+#      comparaison se fait en f32 des DEUX côtés (comparer des octets écrits en f32 à des flottants
+#      relus en f64 fabrique un écart de 5,9e-08 qui n'existe pas) ;
+#   2. **elle ne coûte AUCUNE paire** : la mémoire ne traverse aucune couche ⇒ les paires par
+#      décision doivent être identiques avec et 
+… [1888 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 30; git log --oneline -1; date +%H:%M; ls work/memoire/3b-*.json 2>/dev/null | wc -l", "description": "Wait for commit C"}`
+
+  ```
+4a97d44c7 N5-k — l'écho de la mémoire vaut r 0,891 (k=1), 0,593 (k=2), 0,125 (k=4), 0,084 (k=8) et le LoRA rachète un pas (k=2 : 0,791 contre 0,593) ; le R² publié (−2,77) était l'échelle d'une sonde, pas le signal
+23:35
+0
+  ```
+
+### 👤 Utilisateur
+
+background job bash-285 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/memoire_travail.py tools/memoire_courbe.py reports/rapport-memoire-horizon.md reports/memoire-horizon.json reports/memoire-horizon/ reports/README.md reports/INDEX.md docs/pilotage/en-cours.md && git commit -q -m "N5-k — l'écho de la mémoire vaut r 0,891 (k=1), 0,593 (k=2), 0,125 (k=4), 0,084 (k=8) et le LoRA rachète un pas (k=2 : 0,791 contre 0,593) ; le R² publié (−2,77) était l'échelle d'une sonde, pas le signal" -m "Dispositif : Qwen2.5-0.5B-Instruct, signal U(−2,2) sur le canal 0, 1 024 pas, sonde ridge première moitié → seconde, 5 graines par k, test apparié, nul du banc (20 tirages : ajuster sur une cible mélangée, mesurer sur une cible mélangée). Contrôles : tampon k=8 r 0,945 ; présent 0,94–0,99 ; avenir négatif ; LoRA 0..3 (0,714) contre 20..23 (0,634) et 0..24 (0,791)." 2>&1 | tail -3; echo "EXIT $?"; git log --oneline -1) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short | grep -E \"memoire_travail|3b-|r21|sonde\" | head; echo \"===\"; git log --oneline -4", "description": "Check working tree after commits"}`
+
+  ```
+M tools/memoire_travail.py
+===
+4a97d44c7 N5-k — l'écho de la mémoire vaut r 0,891 (k=1), 0,593 (k=2), 0,125 (k=4), 0,084 (k=8) et le LoRA rachète un pas (k=2 : 0,791 contre 0,593) ; le R² publié (−2,77) était l'échelle d'une sonde, pas le signal
+1d10ccf81 R2.1 — le gist retrouve le fait en section 2 à 93,3 % (citation 90,0 %) avec 587 jetons, contre 13,3 % (citation 10,0 %) pour le document entier (4 823 jetons) ; le fait en dernière section remonte à 76,7 %
+188db8612 N6.7 — le pont dhātu × V14 tient en français sans décomposeur anglais : 0,4671 contre 0,1557 (p 0,0012, 319 observables) ; clés réparées 0,3539 (p 0,0175)
+d3e7fc4bb N6.2 — les 7 dhātu sont dans z d'un 3B (R² +0,239, p 0,001, couche 30, FR→EN) et la table 14→7 bat 500 regroupements au hasard dès L12 ; les 14 atomes restent partiels (+0,110)
+  ```
+
+### 🤖 Assistant
+
+⏵ Running the documentation and state gates on the night's changes
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && JOURNAUX=work/portes/nuit-1203 PORTES=\"etat sessions tableaux document vision registre\" DELAI=900 bash tools/toutes-les-portes.sh 2>&1 | tail -40", "description": "Run targeted gates etat, sessions, tableaux, document, vision, regi … [33 caractères tronqués]`
+
+  ```
+started background job bash-304
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -8 journal/2026-12-03/memoire.md; echo \"===\"; tail -5 journal/2026-12-03/mesures.md", "description": "Check journal notes blocks"}`
+
+  ```
+## Mesures et rapports touchés
+
+- [reports/rapport-pont-dhatu-v14-fr.md](../../reports/rapport-pont-dhatu-v14-fr.md)
+
+<!-- notes -->
+
+<!-- /notes -->
+===
+- [reports/rapport-sonde-atomes-3b.md](../../reports/rapport-sonde-atomes-3b.md)
+
+<!-- notes -->
+
+<!-- /notes -->
+  ```
+
+### 🤖 Assistant
+
+⏵ Writing the night's journal notes
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\nnote_memoire = \"\"\"<!-- notes -->\n\n## La nuit du 03 au 04/12 — quatre mesures, un erratum\n\n**N5-k (→ R2.1).** Le R² de la fiche N5 n'était pas la mémoire : c'était l'échelle d'une sonde\naju … [1808 caractères tronqués]`
+
+  ```
+ok
+1
+23:36
+1
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/3b-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'k=%s | gelé R² %+.3f r %+.3f | entr R² %+.3f r %+.3f'%(d['retard'],d['gele_memoire'],d['gele_m … [111 caractères tronqués]`
+
+  ```
+3b-k1-s0.json k=1 | gelé R² +0.487 r +0.801 | entr R² +0.839 r +0.929
+  ```
+
+- **job_output** `{"job_id": "bash-304"}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 🤖 Assistant
+
+⏵ Running a bf16 control on the 0.5B to isolate precision from model size
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > work/memoire/05b-bf16.sh <<'EOF'\n#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet\nexport CUDA_VISIBLE_DEVICES=1\nPY=/home/stephane/Data13TB/stephane/gpu-env/bin/python\nM=/home/stephane/IA/cache/hugging … [622 caractères tronqués]`
+
+  ```
+started background job bash-308
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 30; ls work/portes/nuit-1203/ 2>/dev/null; tail -5 work/portes/nuit-1203/registre.txt 2>/dev/null; date +%H:%M", "description": "Check gate progress"}`
+
+  ```
+porte-bloc-tableaux.log
+porte-document.log
+porte-etat.log
+porte-registre.log
+registre.txt
+porte-bloc-tableaux 1 2
+porte-document 0 6
+porte-etat 0 0
+23:37
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -20 work/portes/nuit-1203/porte-bloc-tableaux.log", "description": "Read the red gate log"}`
+
+  ```
+=== PORTE R4.1 — LE BLOC TABLEAUX ===
+=== PORTE R4.1 — LE BLOC TABLEAUX ===
+1. corpus      : 35 tableaux, 966 cellules (1 csv, 2 html, 32 markdown), 0 refus nommés
+   provenance  : 772/772 cellules exactement à leur place
+2. opérations  : 8/8 justes
+3. contrôle    : texte plat faux 3/3, grille juste 3/3
+     somme_colonne  grille      120 · plat      146
+     cellule_2_2    grille        3 · plat B4	40	3	rouge	—
+     filtre_etat    grille        2 · plat        3
+   refus        : sans en-tête signalé, irrégulier refusé, en-tête fusionnée refusée, tableau imbriqué refusé, 3 fusions marquées (3 cases couvertes)
+   typage       : coût 4/4 entiers, état texte 4/4, agrégat sur texte refusé
+4. coût        : ×2.32 de temps pour ×4 cellules (4.41 ms / 150 cellules)
+5. miroir      : 34/34 tableaux rendus puis relus à l'identique (1 non représentables : fusions/sans en-tête) ; contrôle plat perdu
+6. rejeu       : identique (2 tableaux)
+❌ porte bloc tableaux ROUGE
+   - coût non linéaire : ×2.32 pour ×4
+❌ porte bloc tableaux ROUGE (code 1)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 40; cat work/portes/nuit-1203/registre.txt 2>/dev/null; date +%H:%M", "description": "Read gate registry"}`
+
+  ```
+porte-bloc-tableaux 1 2
+porte-document 0 6
+porte-etat 0 0
+porte-registre 0 80
+porte-sessions 0 0
+porte-tableaux 1 1
+23:38
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat work/portes/nuit-1203/porte-tableaux.log | tail -30", "description": "Read table gate failure"}`
+
+  ```
+❌ 3 tableau(x) ne rendront pas (mistune refuse le tableau ENTIER) :
+     reports/rapport-banc-rag-contenu.md:114 — en-tête 7 cellules ≠ séparateur 6
+     reports/rapport-banc-rag-contenu.md:116 — 7 cellules ≠ 6 attendues
+     reports/rapport-banc-rag-contenu.md:117 — 7 cellules ≠ 6 attendues
+  2106 fichier(s) examiné(s)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 108,122p reports/rapport-banc-rag-contenu.md", "description": "Inspect the broken table"}`
+
+  ```
+comportement attendu, et c'est un point **positif** pour la Phase D. La limite : ces deux négatifs
+sont **faciles** (un pays, un taux de change) ; un négatif **plausible** (un fait sur un livre de la
+bibliothèque qui n'y est pas) serait plus dur et n'est pas mesuré ici.
+
+## 3. La comparaison avec la famille « auteur »
+
+| famille | questions | retrieval@3 fusion | réponse@1 | citation@1 | fidélité@1 | ms |
+|---|---:|---:|---:|---:|---:|
+| **auteur** (« Qui a écrit <titre> ? ») | 50 | **100 %** | **86 %** | 60 % | 100 % | **304** |
+| **contenu** (ce banc) | 25 | **100 %** | **84 %** | **84 %** | **96 %** | **602** |
+
+**Lecture.** La réponse est **à 2 points** de la famille auteur (84 % contre 86 %) : à n = 25, une
+question vaut 4 points, donc **l'écart n'est pas significatif**. Le contenu est plus dur **en
+principe** (il faut lire une phrase, pas recopier un auteur du chemin), mais le banc est **favorable**
+par construction : la question **nomme le titre** (le retrieval est presque gratuit) et le passage
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-banc-rag-contenu.md')\ns = p.read_text()\ns = s.replace(\"\"\"| famille | questions | retrieval@3 fusion | réponse@1 | citation@1 | fidélité@1 | ms |\n|---|---:|- … [334 caractères tronqués]`
+
+  ```
+ok
+  ✅ 2106 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 5771 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 51 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-03)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; ls work/memoire/3b-*.json | wc -l; ls work/memoire/05b-bf16-*.json 2>/dev/null | wc -l; cat work/portes/nuit-1203/registre.txt", "description": "Check grids and gate registry"}`
+
+  ```
+23:38
+1
+1
+porte-bloc-tableaux 1 2
+porte-document 0 6
+porte-etat 0 0
+porte-registre 0 80
+porte-sessions 0 0
+porte-tableaux 1 1
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -3 work/portes/nuit-1203/porte-vision.log 2>/dev/null; ps aux | grep porte-vision | grep -v grep | head -2", "description": "Check vision gate"}`
+
+  ```
+porte de la vision — mmproj-Qwen2-VL-2B-Instruct-Q8_0.gguf
+  ✅ 1. un modèle sans tour de vision est refusé en le disant
+stephane 2163724  0.0  0.0   5852  2532 ?        S    23:37   0:00 timeout 900 bash tools/porte-vision.sh
+stephane 2163725  0.0  0.0   7836  4276 ?        S    23:37   0:00 bash tools/porte-vision.sh
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/05b-bf16-*.json')) + sorted(glob.glob('work/memoire/3b-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'k=%s | gelé R² %+.3f r %+.3f | entr R² %+. … [163 caractères tronqués]`
+
+  ```
+05b-bf16-k1-s0.json k=1 | gelé R² +0.784 r +0.918 | entr R² +0.753 r +0.896
+3b-k1-s0.json k=1 | gelé R² +0.487 r +0.801 | entr R² +0.839 r +0.929
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 40; cat work/portes/nuit-1203/registre.txt; date +%H:%M; ls work/memoire/3b-*.json | wc -l", "description": "Wait for vision gate"}`
+
+  ```
+porte-bloc-tableaux 1 2
+porte-document 0 6
+porte-etat 0 0
+porte-registre 0 80
+porte-sessions 0 0
+porte-tableaux 1 1
+23:39
+2
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -6 work/portes/nuit-1203/porte-vision.log; ps -o pid,etime,cmd -p $(pgrep -f \"porte-vision.sh\" | head -1) 2>/dev/null", "description": "Check vision gate progress"}`
+
+  ```
+porte de la vision — mmproj-Qwen2-VL-2B-Instruct-Q8_0.gguf
+  ✅ 1. un modèle sans tour de vision est refusé en le disant
+    PID     ELAPSED CMD
+2163724       02:16 timeout 900 bash tools/porte-vision.sh
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/3b-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'k=%s s=%s | gelé r %+.3f | entr r %+.3f'%(d['retard'],d['graine'],d['gele_memoire_r'],d['entra … [59 caractères tronqués]`
+
+  ```
+3b-k1-s0.json k=1 s=0 | gelé r +0.801 | entr r +0.929
+3b-k1-s1.json k=1 s=1 | gelé r +0.836 | entr r +0.830
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/verifie_journal.py 2>&1 | tail -8; echo \"===\"; python3 tools/taille_documents.py 2>&1 | head -6", "description": "Check journal and document budgets"}`
+
+  ```
+journal · 64 jour(s) · 289 session(s) · 3515 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+===
+  budget de contexte · documents chargeables
+    mots lignes  cat budget  document
+    6474    399   T1   9000  docs/pilotage/roadmap.md
+    5999    597 DATÉ      0  docs/implantation/contexte-long.md
+    5418    460 DATÉ      0  docs/pilotage/plan-travail.md
+    4887    519   T1   5000  docs/theorie/glossaire/10-le-pont-linguistico-semantique-le-vocabu.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 50; cat work/portes/nuit-1203/registre.txt; date +%H:%M; ls work/memoire/3b-*.json | wc -l", "description": "Wait for vision gate and 3B"}`
+
+  ```
+porte-bloc-tableaux 1 2
+porte-document 0 6
+porte-etat 0 0
+porte-registre 0 80
+porte-sessions 0 0
+porte-tableaux 1 1
+23:41
+2
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -3 work/portes/nuit-1203/porte-vision.log; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader", "description": "Diagnose vision gate and GPU"}`
+
+  ```
+porte de la vision — mmproj-Qwen2-VL-2B-Instruct-Q8_0.gguf
+  ✅ 1. un modèle sans tour de vision est refusé en le disant
+0, 13118 MiB, 100 %
+1, 1134 MiB, 18 %
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; ls work/memoire/3b-*.json | wc -l; ls work/memoire/05b-bf16-*.json | wc -l; cat work/portes/nuit-1203/registre.txt | tail -3", "description": "Wait for 3B k=2 and vision"}`
+
+  ```
+23:42
+2
+4
+porte-registre 0 80
+porte-sessions 0 0
+porte-tableaux 1 1
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/05b-bf16-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'k=%s s=%s | gelé r %+.3f | entr r %+.3f'%(d['retard'],d['graine'],d['gele_memoire_r'],d[ … [70 caractères tronqués]`
+
+  ```
+05b-bf16-k1-s0.json k=1 s=0 | gelé r +0.918 | entr r +0.896
+05b-bf16-k1-s1.json k=1 s=1 | gelé r +0.928 | entr r +0.439
+05b-bf16-k1-s2.json k=1 s=2 | gelé r +0.877 | entr r +0.947
+05b-bf16-k2-s0.json k=2 s=0 | gelé r +0.585 | entr r +0.770
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ps -o pid,etime -p $(pgrep -f \"porte-vision.sh\" | head -1) 2>/dev/null; tail -2 work/portes/nuit-1203/porte-vision.log; cat work/portes/nuit-1203/registre.txt | wc -l", "description": "Check vision gate status"}`
+
+  ```
+PID     ELAPSED
+2163724       05:01
+porte de la vision — mmproj-Qwen2-VL-2B-Instruct-Q8_0.gguf
+  ✅ 1. un modèle sans tour de vision est refusé en le disant
+6
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 50; date +%H:%M; ls work/memoire/3b-*.json | wc -l; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/3b-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'k=%s s=%s | gelé r %+.3f | entr r %+ … [126 caractères tronqués]`
+
+  ```
+23:43
+3
+3b-k1-s0.json k=1 s=0 | gelé r +0.801 | entr r +0.929
+3b-k1-s1.json k=1 s=1 | gelé r +0.836 | entr r +0.830
+3b-k1-s2.json k=1 s=2 | gelé r +0.790 | entr r +0.981
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; ls work/memoire/3b-*.json | wc -l; tail -4 work/portes/nuit-1203/registre.txt; ps -o pid,etime -p $(pgrep -f \"porte-vision.sh\" | head -1) 2>/dev/null", "description": "Wait and check 3B k=2 and vision"}`
+
+  ```
+23:44
+3
+porte-etat 0 0
+porte-registre 0 80
+porte-sessions 0 0
+porte-tableaux 1 1
+    PID     ELAPSED
+2163724       07:13
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; ls work/memoire/3b-*.json | wc -l; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/3b-k2-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'k=2 s=%s | gelé r %+.3f | entr r  … [116 caractères tronqués]`
+
+  ```
+23:45
+4
+3b-k2-s0.json k=2 s=0 | gelé r +0.272 | entr r +0.269
+  ```
+
+### 👤 Utilisateur
+
+background job bash-308 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > work/memoire/05b-bf16.sh <<'EOF'
+#!/bin/bash
+set -u
+cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet
+export CUDA_VISIBLE_DEVICES=1
+PY=/home/stephane/Data13TB/stephane/gpu-env/bin/python
+M=/home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775
+W=work/memoire
+for k in 1 2; do for s in 0 1 2; do
+  echo "=== 05b-bf16-k${k}-s${s} $(date +%H:%M:%S)"
+  $PY tools/memoire_travail.py --modele $M --dtype bfloat16 --retard $k --graine $s \
+      --permutations-controle 10 --apparie --json $W/05b-bf16-k${k}-s${s}.json 2>&1 | grep -E "gelé|nul|entraîné"
+done; done
+echo "=== FIN $(date +%H:%M:%S)"
+EOF
+chmod +x work/memoire/05b-bf16.sh && bash work/memoire/05b-bf16.sh 2>&1 | tail -60) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **job_output** `{"job_id": "bash-308"}`
+
+  ```
+=== 05b-bf16-k1-s0 23:36:37
+  gelé    : mémoire R² +0.784 (r +0.918) · présent R² +0.982 (r +0.993) (chiffres publiés : −0,681 / +0,992)
+  nul gelé: mémoire -3.630 ± 1.117 (n 10) · z 3.952
+  entraîné: mémoire R² +0.753 (r +0.896) · présent R² +0.990 (r +0.997) · avenir (témoin) -6.533 · cibles mélangées -1.000
+  nul entr: mémoire -3.717 ± 0.684 (n 10) · z 6.539
+| gelé + sonde | +0.784 | +0.982 | -2.269 |
+| **entraîné** (LoRA + sonde) | **+0.753** | +0.990 | -6.533 |
+=== 05b-bf16-k1-s1 23:38:04
+  gelé    : mémoire R² +0.837 (r +0.928) · présent R² +0.985 (r +0.994) (chiffres publiés : −0,681 / +0,992)
+  nul gelé: mémoire -4.153 ± 2.167 (n 10) · z 2.303
+  entraîné: mémoire R² -4.614 (r +0.439) · présent R² +0.956 (r +0.980) · avenir (témoin) -34.093 · cibles mélangées -6.509
+  nul entr: mémoire -13.697 ± 6.269 (n 10) · z 1.449
+| gelé + sonde | +0.837 | +0.985 | -5.889 |
+| **entraîné** (LoRA + sonde) | **-4.614** | +0.956 | -34.093 |
+=== 05b-bf16-k1-s2 23:39:33
+  gelé    : mémoire R² +0.693 (r +0.877) · présent R² +0.979 (r +0.992) (chiffres publiés : −0,681 / +0,992)
+  nul gelé: mémoire -4.556 ± 2.630 (n 10) · z 1.996
+  entraîné: mémoire R² +0.888 (r +0.947) · présent R² +0.983 (r +0
+… [1680 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && /home/stephane/Data13TB/stephane/gpu-env/bin/python -c \"\nimport torch\nfrom transformers import AutoModelForCausalLM\nfor nom, p in [('0.5B','/home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae … [534 caractères tronqués]`
+
+  ```
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  43%|████▎     | 125/290 [00:00<00:00, 1246.80it/s]Loading weights:  86%|████████▌ | 250/290 [00:00<00:00, 1121.29it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1161.78it/s]
+0.5B shape (151936, 896) norme moyenne 0.453 | canal 0 rms 0.0153
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:  11%|█         | 47/434 [00:00<00:00, 467.03it/s]Loading weights:  22%|██▏       | 94/434 [00:00<00:00, 433.77it/s]Loading weights:  34%|███▍      | 147/434 [00:00<00:00, 453.47it/s]Loading weights:  45%|████▌     | 197/434 [00:00<00:00, 435.19it/s]Loading weights:  56%|█████▌    | 244/434 [00:00<00:00, 445.17it/s]Loading weights:  67%|██████▋   | 289/434 [00:00<00:00, 397.52it/s]Loading weights:  76%|███████▌  | 330/434 [00:00<00:00, 388.45it/s]Loading weights:  88%|████████▊ | 381/434 [00:00<00:00, 421.37it/s]Loading weights:  98%|█████████▊| 424/434 [00:01<00:00, 396.44it/s]Loading weights: 100%|██████████| 434/434 [00:01<00:00, 420.90it/s]
+3B shape (151936, 2048) norme moyenne 1.089 | canal 0 rms 0.0246
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ps -o pid,etime -p $(pgrep -f \"porte-vision.sh\" | head -1) 2>/dev/null; tail -3 work/portes/nuit-1203/porte-vision.log", "description": "Check vision gate state"}`
+
+  ```
+PID     ELAPSED
+2163724       09:01
+porte de la vision — mmproj-Qwen2-VL-2B-Instruct-Q8_0.gguf
+  ✅ 1. un modèle sans tour de vision est refusé en le disant
+  ```
+
+### 🤖 Assistant
+
+⏵ Calibrating the 3B signal gain to its embedding scale
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > work/memoire/3b-gain.sh <<'EOF'\n#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet\nexport CUDA_VISIBLE_DEVICES=1\nPY=/home/stephane/Data13TB/stephane/gpu-env/bin/python\nM=/home/stephane/IA/cache/huggingf … [640 caractères tronqués]`
+
+  ```
+started background job bash-332
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 45; cat work/portes/nuit-1203/registre.txt; date +%H:%M; ls work/memoire/3b-gain-*.json 2>/dev/null | wc -l", "description": "Check vision gate timeout and gain runs"}`
+
+  ```
+porte-bloc-tableaux 1 2
+porte-document 0 6
+porte-etat 0 0
+porte-registre 0 80
+porte-sessions 0 0
+porte-tableaux 1 1
+23:47
+0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib, re\np = pathlib.Path('journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md')\ns = p.read_text()\ns = re.sub(r\"- \\*\\*Heartbeat\\*\\* : .*\", \"- **Heartbeat** : 2026-12-03 23:50\", s)\n … [564 caractères tronqués]`
+
+  ```
+ok
+  ✅ plans cohérents
+23:47
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; ls work/memoire/3b-*.json | wc -l; ls work/memoire/3b-gain-*.json 2>/dev/null | wc -l; cat work/portes/nuit-1203/registre.txt | tail -2", "description": "Wait and check 3B grids"}`
+
+  ```
+23:48
+5
+0
+porte-sessions 0 0
+porte-tableaux 1 1
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/3b-k2-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'gelé r %+.3f | entr r %+.3f'%(d['gele_memoire_r'],d['entraine_memoire_r']))\n\"", "descript … [26 caractères tronqués]`
+
+  ```
+3b-k2-s0.json gelé r +0.272 | entr r +0.269
+3b-k2-s1.json gelé r +0.435 | entr r +0.893
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; ls work/memoire/3b-*.json | wc -l; ls work/memoire/3b-gain-*.json 2>/dev/null | wc -l; cat work/portes/nuit-1203/registre.txt | tail -2", "description": "Wait for 3B and gain results"}`
+
+  ```
+23:49
+6
+1
+porte-sessions 0 0
+porte-tableaux 1 1
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/3b-k2-*.json'))+sorted(glob.glob('work/memoire/3b-gain-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'k=%s gain=%s s=%s | gelé r %+.3f | entr r  … [135 caractères tronqués]`
+
+  ```
+3b-k2-s0.json k=2 gain=1.0 s=0 | gelé r +0.272 | entr r +0.269
+3b-k2-s1.json k=2 gain=1.0 s=1 | gelé r +0.435 | entr r +0.893
+3b-gain-k2-s0.json k=2 gain=2.4 s=0 | gelé r +0.661 | entr r +0.602
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; ls work/memoire/3b-*.json | wc -l; ls work/memoire/3b-gain-*.json | wc -l; cat work/portes/nuit-1203/registre.txt | tail -2", "description": "Wait for 3B k=4 and gain seeds"}`
+
+  ```
+23:50
+6
+1
+porte-sessions 0 0
+porte-tableaux 1 1
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ps -o pid,etime -p $(pgrep -f \"porte-vision.sh\" | head -1) 2>/dev/null; tail -2 work/portes/nuit-1203/porte-vision.log; date +%H:%M", "description": "Check vision gate timeout"}`
+
+  ```
+PID     ELAPSED
+2163724       13:24
+porte de la vision — mmproj-Qwen2-VL-2B-Instruct-Q8_0.gguf
+  ✅ 1. un modèle sans tour de vision est refusé en le disant
+23:51
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; cat work/portes/nuit-1203/registre.txt | tail -2; ls work/memoire/3b-*.json | wc -l; ls work/memoire/3b-gain-*.json | wc -l", "description": "Wait for vision timeout and results"}`
+
+  ```
+23:52
+porte-sessions 0 0
+porte-tableaux 1 1
+7
+1
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/3b-k4-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'gelé r %+.3f | entr r %+.3f'%(d['gele_memoire_r'],d['entraine_memoire_r']))\n\"", "descript … [31 caractères tronqués]`
+
+  ```
+(no output)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls work/memoire/3b-*.json | sed 's|work/memoire/||'; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/3b-k2-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'gelé r %+.3f | entr r %+.3f'%(d['gele_ … [80 caractères tronqués]`
+
+  ```
+3b-gain-k2-s0.json
+3b-k1-s0.json
+3b-k1-s1.json
+3b-k1-s2.json
+3b-k2-s0.json
+3b-k2-s1.json
+3b-k2-s2.json
+3b-k2-s0.json gelé r +0.272 | entr r +0.269
+3b-k2-s1.json gelé r +0.435 | entr r +0.893
+3b-k2-s2.json gelé r +0.242 | entr r +0.642
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 45; date +%H:%M; cat work/portes/nuit-1203/registre.txt; tail -4 work/portes/nuit-1203/porte-vision.log", "description": "Check vision gate final status"}`
+
+  ```
+23:53
+porte-bloc-tableaux 1 2
+porte-document 0 6
+porte-etat 0 0
+porte-registre 0 80
+porte-sessions 0 0
+porte-tableaux 1 1
+porte-vision 124 900
+--- 4 vertes, 3 rouges ---
+     s'effondre (entropie 0,16 à la couche 15) et bascule d'un patch à l'autre (variation
+     totale 0,94) — c'est pourquoi la vérification se fait EN ISOLATION (étape 5).
+  ⚠️ 5. déchargement des poids ou noyau réparé absent : les couches isolées ne sont pas
+     vérifiées ici (DRAVE_VISION_POIDS=all et le noyau sommé, voir la fiche)
+  ```
+
+### 👤 Utilisateur
+
+background job bash-304 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && JOURNAUX=work/portes/nuit-1203 PORTES="etat sessions tableaux document vision registre" DELAI=900 bash tools/toutes-les-portes.sh 2>&1 | tail -40) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -6 work/portes/nuit-1203/porte-document.log", "description": "Read document gate result"}`
+
+  ```
+data/onu/pdf/A_RES_80_10-en.pdf                       155 régions  fidélité 1.000
+    … et 24 autres
+
+✅ les 50 pages sont découpées, les partitions exactes, le rejeu identique,
+   la fidélité ≥ 0,99 et les trois contrôles négatifs se comportent comme prévu.
+✅ porte document verte
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; ls work/memoire/3b-k4-*.json 2>/dev/null | wc -l; ls work/memoire/3b-gain-*.json | wc -l", "description": "Wait for 3B k=4 and gain"}`
+
+  ```
+23:54
+0
+2
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/3b-gain-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'gain=%s s=%s | gelé r %+.3f | entr r %+.3f'%(d['gain'],d['graine'],d['gele_memoire_r'],d[ … [74 caractères tronqués]`
+
+  ```
+3b-gain-k2-s0.json gain=2.4 s=0 | gelé r +0.661 | entr r +0.602
+3b-gain-k2-s1.json gain=2.4 s=1 | gelé r +0.675 | entr r +0.594
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; ls work/memoire/3b-k4-*.json 2>/dev/null | wc -l; ls work/memoire/3b-gain-*.json | wc -l; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/3b-k4-*.json'))+sorted(glob.glob('work/memoire/ … [236 caractères tronqués]`
+
+  ```
+23:55
+1
+3
+3b-k4-s0.json gain=1.0 s=0 | gelé r -0.043 | entr r +0.515
+3b-gain-k2-s2.json gain=2.4 s=2 | gelé r +0.653 | entr r +0.374
+  ```
+
+### 👤 Utilisateur
+
+background job bash-332 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > work/memoire/3b-gain.sh <<'EOF'
+#!/bin/bash
+set -u
+cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet
+export CUDA_VISIBLE_DEVICES=1
+PY=/home/stephane/Data13TB/stephane/gpu-env/bin/python
+M=/home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/aa8e72537993ba99e69dfaafa59ed015b17504d1
+W=work/memoire
+for k in 2; do for s in 0 1 2; do
+  echo "=== 3b-gain-k${k}-s${s} $(date +%H:%M:%S)"
+  $PY tools/memoire_travail.py --modele $M --dtype bfloat16 --retard $k --graine $s --gain 2.4 \
+      --permutations-controle 10 --apparie --json $W/3b-gain-k${k}-s${s}.json 2>&1 | grep -E "gelé|nul|entraîné"
+done; done
+echo "=== FIN $(date +%H:%M:%S)"
+EOF
+chmod +x work/memoire/3b-gain.sh && bash work/memoire/3b-gain.sh 2>&1 | tail -40) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; ls work/memoire/3b-k4-*.json | wc -l; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/3b-k4-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'gelé r %+.3f | entr r %+.3f'%( … [91 caractères tronqués]`
+
+  ```
+23:56
+1
+3b-k4-s0.json gelé r -0.043 | entr r +0.515
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; ls work/memoire/3b-k4-*.json | wc -l; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/3b-k4-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'gelé r %+.3f | entr r %+.3f'%( … [97 caractères tronqués]`
+
+  ```
+23:57
+2
+3b-k4-s0.json gelé r -0.043 | entr r +0.515
+3b-k4-s1.json gelé r +0.063 | entr r +0.456
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; ls work/memoire/3b-k4-*.json | wc -l; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/3b-k4-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'gelé r %+.3f | entr r %+.3f'%( … [95 caractères tronqués]`
+
+  ```
+23:58
+2
+3b-k4-s0.json gelé r -0.043 | entr r +0.515
+3b-k4-s1.json gelé r +0.063 | entr r +0.456
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('tools/memoire_travail.py')\ns = p.read_text()\ns = s.replace('''            {\"retard\": k, \"canal\": a.canal, \"gain\": a.gain, \"tampon\": a.tampon,''',\n'''            {\"mod … [343 caractères tronqués]`
+
+  ```
+ok
+compile-ok
+23:58
+2
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 45; date +%H:%M; ls work/memoire/3b-k4-*.json | wc -l; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/3b-k4-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'gelé r %+.3f | entr r %+.3f'%( … [93 caractères tronqués]`
+
+  ```
+23:59
+3
+3b-k4-s0.json gelé r -0.043 | entr r +0.515
+3b-k4-s1.json gelé r +0.063 | entr r +0.456
+3b-k4-s2.json gelé r +0.100 | entr r +0.038
+  ```
+
+### 👤 Utilisateur
+
+background job bash-291 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -1; cat > work/memoire/horizon-3b.sh <<'EOF'
+#!/bin/bash
+# La même courbe sur le 3B : l'horizon grandit-il avec le modèle ?
+set -u
+cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet
+export CUDA_VISIBLE_DEVICES=0
+PY=/home/stephane/Data13TB/stephane/gpu-env/bin/python
+M=/home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/aa8e72537993ba99e69dfaafa59ed015b17504d1
+W=work/memoire
+for k in 1 2 4; do for s in 0 1 2; do
+  echo "=== 3b-k${k}-s${s} $(date +%H:%M:%S)"
+  $PY tools/memoire_travail.py --modele $M --dtype bfloat16 --retard $k --graine $s \
+      --permutations-controle 10 --apparie --json $W/3b-k${k}-s${s}.json 2>&1 | grep -E "gelé|nul|entraîné"
+done; done
+echo "=== FIN $(date +%H:%M:%S)"
+EOF
+chmod +x work/memoire/horizon-3b.sh && bash work/memoire/horizon-3b.sh 2>&1 | tail -120) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json,glob,statistics as st\ndef moy(pattern, champ):\n    ds=[json.load(open(f)) for f in sorted(glob.glob(pattern))]\n    xs=[d[champ] for d in ds]\n    return st.mean(xs), (st.stdev(xs) if len(xs)>1 else 0), l … [509 caractères tronqués]`
+
+  ```
+3B k1      gelé 0.809 ± 0.024 (n=3) | entr 0.913 ± 0.077 (n=3)
+3B k2      gelé 0.316 ± 0.104 (n=3) | entr 0.601 ± 0.314 (n=3)
+3B k4      gelé 0.040 ± 0.074 (n=3) | entr 0.336 ± 0.260 (n=3)
+3B gain k2 gelé 0.663 ± 0.012 (n=3) | entr 0.523 ± 0.129 (n=3)
+05B k1     gelé 0.908 ± 0.027 (n=3) | entr 0.761 ± 0.280 (n=3)
+05B k2     gelé 0.618 ± 0.079 (n=3) | entr 0.614 ± 0.223 (n=3)
+  ```
+
+### 🤖 Assistant
+
+⏵ Writing the size-comparison fiche with the calibrated-gain result
+
+- **write** `{"content": "# N5-k-scala — la taille n'achète pas la mémoire : le gain explique l'horizon gelé, l'horizon appris ne tranche pas\n\n> **Ligne de roadmap** : **N5** (campagne cerveau) → **R2.1** · **Date** : 2026-12-04\n> **Verdict** : ✅ **la taille n'achète pas la mémoire.** À injection égale (gain  … [6851 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-memoire-scala.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport json, glob, pathlib, shutil\np = pathlib.Path('reports/rapport-memoire-scala.md')\ns = p.read_text().replace(\"du bruit de budgéte\", \"du bruit de budget\")\np.write_text(s)\n\ndest = pathlib.Path('report … [843 caractères tronqués]`
+
+  ```
+copiés 18
+18
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport json, glob, statistics as st, pathlib\nrows = {}\nfor f in sorted(glob.glob('reports/memoire-scala/*.json')):\n    d = json.load(open(f))\n    modele = '3B' if 'Qwen2.5-3B' in d.get('modele','') else '0.5B … [1163 caractères tronqués]`
+
+  ```
+0.5B gain 1.0 k=1 n=3 gelé +0.908 entr +0.761
+ 0.5B gain 1.0 k=2 n=3 gelé +0.618 entr +0.614
+   3B gain 1.0 k=1 n=3 gelé +0.809 entr +0.913
+   3B gain 1.0 k=2 n=3 gelé +0.317 entr +0.601
+   3B gain 1.0 k=4 n=3 gelé +0.040 entr +0.336
+   3B gain 2.4 k=2 n=3 gelé +0.663 entr +0.523
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-memoire-scala.md')\ns = p.read_text().replace(\"0,316 ± 0,104\", \"0,317 ± 0,104\").replace(\"k=2 **0,316** contre 0,618\", \"k=2 **0,317** contre 0,618\")\np.wri … [154 caractères tronqués]`
+
+  ```
+ok
+5:> **moins** loin que le 0,5B — k=1 r **0,809** contre 0,908, k=2 **0,317** contre 0,618, k=4 **0,040**
+52:| 3B | 1,0 | 2 | 0,317 ± 0,104 | 0,601 ± 0,314 |
+61:**À injection égale, le 3B est moins bon.** k=1 **0,809** contre 0,908 ; k=2 **0,317** contre 0,618 ;
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text()\ns = s.replace(\"**Mis à jour : 2026-12-03, 23 h 50 HNE (nuit mémoire & pont :\",\n              \"**Mis à jour : 2026-12-04, 00 h  … [1068 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 2015 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · 2015 mots > budget 2 000
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text()\ns = s.replace(\"l'artefact de lexique (22 999 mots) sert de source d'atomes ; réserve déclarée : les clés sales ramènent à **0,353 … [743 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 2005 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · 2005 mots > budget 2 000
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text()\ns = s.replace(\"(nuit mémoire & pont : N5-k r 0,89 → 0,08, tampon 0,95 ; N6.2 3B +0,239 ; N6.7 FR 0,4671 ; R2.1 gist 93,3 % contre … [309 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 2005 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · 2005 mots > budget 2 000
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 3p docs/pilotage/en-cours.md", "description": "Read current header"}`
+
+  ```
+**Mis à jour : 2026-12-04, 00 h 15 HNE (nuit mémoire & pont : **N5-k** r 0,89 → 0,08, tampon 0,95 ; **N6.2** 3B +0,239 ; **N6.7** FR 0,4671 ; **R2.1** gist 93,3 % contre 13,3 % ; 904 fiches / 1 377 JSON)**
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text()\ns = s.replace(\"(nuit mémoire & pont : **N5-k** r 0,89 → 0,08, tampon 0,95 ; **N6.2** 3B +0,239 ; **N6.7** FR 0,4671 ; **R2.1** gi … [351 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · 2001 mots > budget 2 000
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text().replace(\"**N6.7** FR 0,4671\", \"**N6.7** 0,4671\")\np.write_text(s)\nprint('ok')\nPYEOF\npython3 tools/verifie_en_cours.py 2>&1 | … [55 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/roadmap.md')\ns = p.read_text()\ns = s.replace(\"wrong-gist **0 %** (96,7 % de codes inventés) ([fiche](../../reports/rapport-r21-gist.md)) | le **gist appris**\",\ … [423 caractères tronqués]`
+
+  ```
+ok
+1
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/README.md')\ns = p.read_text()\ns = s.replace(\"| [`rapport-sonde-atomes-3b.md`](rapport-sonde-atomes-3b.md)\",\n\"\"\"| [`rapport-memoire-scala.md`](rapport-memoire-scal … [492 caractères tronqués]`
+
+  ```
+ok
+  901 fiches → reports/INDEX.md
+  ❌ 3 anomalie(s) :
+     · fraîcheur : en-cours.md dit 2026-12-04, le dernier commit date du 2026-12-03
+     · compteurs : en-cours.md dit 903 fichiers, le disque en a 904
+     · compteurs : en-cours.md dit 1376 JSON, le disque en a 1377
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"fichiers / JSON\" docs/pilotage/en-cours.md; grep -n \"904 f\" docs/pilotage/en-cours.md", "description": "Check en-cours counters"}`
+
+  ```
+88:| fichiers / JSON de résultats | **903** / **1376** | `reports/*.md` / `reports/*.json` |
+3:**Mis à jour : 2026-12-04, 00 h 15 HNE (nuit : **N5-k** r 0,89 → 0,08, tampon 0,95 ; **N6.2** 3B +0,239 ; **N6.7** 0,4671 ; **R2.1** 93,3 % contre 13,3 % ; 904 f. / 1 377 JSON)**
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text().replace(\"| fichiers / JSON de résultats | **903** / **1376** |\", \"| fichiers / JSON de résultats | **904** / **1377** |\")\np.wr … [126 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 🤖 Assistant
+
+⏵ Committing the size-comparison result with its calibrated gain
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/memoire_travail.py reports/rapport-memoire-scala.md reports/memoire-scala.json reports/memoire-scala/ reports/INDEX.md reports/README.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md journal/sessions/9a4f27c3-962c- … [693 caractères tronqués]`
+
+  ```
+started background job bash-368
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 60; git log --oneline -1; date +%H:%M", "description": "Wait for the scala commit"}`
