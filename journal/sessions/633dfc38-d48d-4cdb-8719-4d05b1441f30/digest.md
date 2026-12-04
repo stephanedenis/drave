@@ -5124,3 +5124,73 @@ started background job bash-368
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 60; git log --oneline -1; date +%H:%M", "description": "Wait for the scala commit"}`
+
+  ```
+[still running after 60000ms; moved to background job bash-369]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -1; date +%H:%M; ps aux | grep -E \"session_report|journal_auto\" | grep -v grep | awk '{print $11, $12}' | head -3", "description": "Check scala commit status"}`
+
+  ```
+4a97d44c7 N5-k — l'écho de la mémoire vaut r 0,891 (k=1), 0,593 (k=2), 0,125 (k=4), 0,084 (k=8) et le LoRA rachète un pas (k=2 : 0,791 contre 0,593) ; le R² publié (−2,77) était l'échelle d'une sonde, pas le signal
+00:02
+/usr/bin/python3 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/session_report.py
+  ```
+
+### 👤 Utilisateur
+
+background job bash-369 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 60; git log --oneline -1; date +%H:%M) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 45; git log --oneline -1; date +%H:%M", "description": "Wait for scala commit"}`
+
+  ```
+4a97d44c7 N5-k — l'écho de la mémoire vaut r 0,891 (k=1), 0,593 (k=2), 0,125 (k=4), 0,084 (k=8) et le LoRA rachète un pas (k=2 : 0,791 contre 0,593) ; le R² publié (−2,77) était l'échelle d'une sonde, pas le signal
+00:03
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json\nd=json.load(open('reports/memoire-scala/3b-k1-s0.json'))\nprint('modele:', d.get('modele','ABSENT')); print('dtype:', d.get('dtype','ABSENT')); print('gain:', d['gain'], 'k:', d['retard'])\n\"; ls reports/ … [151 caractères tronqués]`
+
+  ```
+modele: /home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/aa8e72537993ba99e69dfaafa59ed015b17504d1
+dtype: bfloat16
+gain: 1.0 k: 1
+05b-bf16-k1-s0.json
+05b-bf16-k1-s1.json
+05b-bf16-k1-s2.json
+05b-bf16-k2-s0.json
+A  reports/memoire-scala.json
+A  reports/memoire-scala/05b-bf16-k1-s0.json
+A  reports/memoire-scala/05b-bf16-k1-s1.json
+  ```
+
+- **job_output** `{"job_id": "bash-368", "timeout_ms": 180000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+EXIT 0
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -2; git status --short | head -8; python3 tools/revue_documentation.py 2>&1 | tail -4", "description": "Verify scala commit and review"}`
+
+  ```
+c3e57dbb6 N5-k-scala — la taille n'achète pas la mémoire : à gain 1,0 le 3B lit k=2 à 0,317 contre 0,618 pour le 0,5B, mais à gain calibré (2,4) il lit 0,663 ; l'écart était l'échelle d'injection, pas la capacité
+4a97d44c7 N5-k — l'écho de la mémoire vaut r 0,891 (k=1), 0,593 (k=2), 0,125 (k=4), 0,084 (k=8) et le LoRA rachète un pas (k=2 : 0,791 contre 0,593) ; le R² publié (−2,77) était l'échelle d'une sonde, pas le signal
+ M reports/rapport-banc-rag-contenu.md
+ m tools/structures
+  revue de documentation · 904 fiche(s) · 1377 JSON · 136 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Committing the pre-existing table fix, then starting the full gate pass
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text().replace(\"00 h 15 HNE\", \"00 h 30 HNE\")\np.write_text(s)\nprint('ok')\nPYEOF\ngit add reports/rapport-banc-rag-contenu.md docs/pi … [303 caractères tronqués]`
+
+  ```
+started background job bash-374
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 45; git log --oneline -1; date +%H:%M", "description": "Wait for table-fix commit"}`

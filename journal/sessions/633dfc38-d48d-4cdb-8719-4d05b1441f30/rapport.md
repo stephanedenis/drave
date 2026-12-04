@@ -7,14 +7,14 @@
 | Identifiant | `633dfc38-d48d-4cdb-8719-4d05b1441f30` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-03 22:25 |
-| Durée | 1.6 h |
+| Durée | 1.7 h |
 | Tours | 2 |
-| Messages | 361 |
-| Appels d'outils | 363 |
+| Messages | 370 |
+| Appels d'outils | 372 |
 | Fichiers touchés | 12 |
-| Commandes | 269 |
+| Commandes | 277 |
 | Sous-agents | 2 |
-| Commits | 6 |
+| Commits | 8 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -67,7 +67,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 
 ### Tour 2 — vas-y librement jusqu'à demain 8h00. Tu as un budget boosté, donc ne tient pas compte des limitations de tarif, même si  … [141 caractères tronqués]
 
-*352 appels d'outils.* Actions notables :
+*361 appels d'outils.* Actions notables :
 
 - bash — Check time, git status and last commits
 - bash — Check session status and GPU availability
@@ -83,11 +83,11 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - job_output
 - bash — Find virtualenv with torch
 - bash — Probe python interpreters for torch
-- … et 300 autres
+- … et 307 autres
 
 **Synthèse produite :**
 
-⏵ Committing the size-comparison result with its calibrated gain
+⏵ Committing the pre-existing table fix, then starting the full gate pass
 
 ## 3. Travail accompli
 
@@ -155,7 +155,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - **T2** Aggregate memory results with graceful keys
 - **T2** Check subagent output files
 - **T2** Peek at 3B probe results
-- … et 229 autres
+- … et 237 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -304,4 +304,6 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - R2.1 — le gist retrouve le fait en section 2 à 93,3 % (citation 90,0 %) avec 587 jetons, contre 13,3 % (citation 10,0 %) pour le document entier (4 823 jetons) 
 - N5-k — l'écho de la mémoire vaut r 0,891 (k=1), 0,593 (k=2), 0,125 (k=4), 0,084 (k=8) et le LoRA rachète un pas (k=2 : 0,791 contre 0,593) ; le R² publié (−2,77
 - N5-k-scala — la taille n'achète pas la mémoire : à gain 1,0 le 3B lit k=2 à 0,317 contre 0,618 pour le 0,5B, mais à gain calibré (2,4) il lit 0,663 ; l'écart ét
+- docs — le tableau « famille auteur » avait 7 cellules d'en-tête pour 6 séparateurs : la porte tableaux refusait le tableau entier (rapport-banc-rag-contenu.md)"
+- ps aux | grep -E "session_report|git commit" | grep -v grep | awk '{print $11, $12, $13}' | head -3; date +%H:%M:%S
 

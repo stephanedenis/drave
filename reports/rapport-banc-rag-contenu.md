@@ -112,7 +112,7 @@ bibliothèque qui n'y est pas) serait plus dur et n'est pas mesuré ici.
 ## 3. La comparaison avec la famille « auteur »
 
 | famille | questions | retrieval@3 fusion | réponse@1 | citation@1 | fidélité@1 | ms |
-|---|---:|---:|---:|---:|---:|
+|---|---:|---:|---:|---:|---:|---:|
 | **auteur** (« Qui a écrit <titre> ? ») | 50 | **100 %** | **86 %** | 60 % | 100 % | **304** |
 | **contenu** (ce banc) | 25 | **100 %** | **84 %** | **84 %** | **96 %** | **602** |
 
