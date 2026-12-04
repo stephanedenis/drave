@@ -9,12 +9,12 @@
 | Début | 2026-12-03 22:25 |
 | Durée | 4.0 h |
 | Tours | 2 |
-| Messages | 558 |
-| Appels d'outils | 551 |
+| Messages | 563 |
+| Appels d'outils | 555 |
 | Fichiers touchés | 13 |
-| Commandes | 438 |
+| Commandes | 441 |
 | Sous-agents | 3 |
-| Commits | 18 |
+| Commits | 19 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -67,7 +67,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 
 ### Tour 2 — vas-y librement jusqu'à demain 8h00. Tu as un budget boosté, donc ne tient pas compte des limitations de tarif, même si  … [141 caractères tronqués]
 
-*540 appels d'outils.* Actions notables :
+*544 appels d'outils.* Actions notables :
 
 - bash — Check time, git status and last commits
 - bash — Check session status and GPU availability
@@ -83,11 +83,11 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - job_output
 - bash — Find virtualenv with torch
 - bash — Probe python interpreters for torch
-- … et 445 autres
+- … et 448 autres
 
 **Synthèse produite :**
 
-⏵ Running a third seed for the isolation
+⏵ Integrating the three-seed isolation result
 
 ## 3. Travail accompli
 
@@ -157,7 +157,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - **T2** Aggregate memory results with graceful keys
 - **T2** Check subagent output files
 - **T2** Peek at 3B probe results
-- … et 398 autres
+- … et 401 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -321,4 +321,5 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - R2.1 — le gist gagne en retirant les entités concurrentes : fait proche sans distracteurs 96,7 %, avec deux quasi-appariements 10,0 %, loin sans 86,7 % — la dis
 - R2.1 (réplication) — deux graines, 60 documents : proche sans distracteurs 95,0 %, avec deux quasi-appariements 6,7 %, loin sans 86,7 % ; la distance coûte 8 po
 - R2.1 (0,5B) — le petit modèle est moins trompé par les quasi-appariements : 0,533 contre 0,067 pour le 3B ; le gist gagne sur les deux (0,967 / 0,933)" -m "Le 0
+- R2.1 (trois graines) — 90 documents : proche sans distracteurs 94,4 %, avec deux quasi-appariements 4,4 %, loin sans 83,4 % ; la distance coûte 11 points, les d
 

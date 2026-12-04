@@ -7258,3 +7258,77 @@ started background job bash-591
 started background job bash-592
   ```
 
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 50; git log --oneline -1; date +%H:%M; tail -3 work/memoire/r21-seed3.log", "description": "Check commit and third seed"}`
+
+  ```
+c9a480112 R2.1 (réplication) — deux graines, 60 documents : proche sans distracteurs 95,0 %, avec deux quasi-appariements 6,7 %, loin sans 86,7 % ; la distance coûte 8 points, les distracteurs 88
+02:24
+modèle chargé · 30 documents · 12 sections · bras ['court', 'court_distract', 'loin_sans']
+  5/30 documents
+  10/30 documents
+  ```
+
+### 👤 Utilisateur
+
+background job bash-592 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && CUDA_VISIBLE_DEVICES=1 nohup /home/stephane/Data13TB/stephane/gpu-env/bin/python tools/r21_gist.py --documents 30 --sections 12 --graine 20261205 --conditions court,court_distract,loin_sans --json reports/r21-gist-seed3.json > work/memoire/r21-seed3.log 2>&1 &
+echo lancé; sleep 40; tail -2 work/memoire/r21-seed3.log) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 50; date +%H:%M; tail -2 work/memoire/r21-seed3.log; git log --oneline -1", "description": "Check third seed and commit"}`
+
+  ```
+02:25
+  15/30 documents
+  20/30 documents
+c9a480112 R2.1 (réplication) — deux graines, 60 documents : proche sans distracteurs 95,0 %, avec deux quasi-appariements 6,7 %, loin sans 86,7 % ; la distance coûte 8 points, les distracteurs 88
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 50; date +%H:%M; tail -7 work/memoire/r21-seed3.log; git log --oneline -1", "description": "Read third seed results"}`
+
+  ```
+02:26
+| bras | correct | citation juste | code inventé | refus | jetons d'entrée |
+|---|---:|---:|---:|---:|---:|
+| court | 0.933 | 0.767 | 0.000 | 0.000 | 486 |
+| court_distract | 0.000 | 0.033 | 0.667 | 0.033 | 544 |
+| loin_sans | 0.767 | 0.633 | 0.000 | 0.033 | 860 |
+
+JSON : reports/r21-gist-seed3.json
+c9a480112 R2.1 (réplication) — deux graines, 60 documents : proche sans distracteurs 95,0 %, avec deux quasi-appariements 6,7 %, loin sans 86,7 % ; la distance coûte 8 points, les distracteurs 88
+  ```
+
+### 🤖 Assistant
+
+⏵ Integrating the three-seed isolation result
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-r21-gist.md')\ns = p.read_text()\n\nold_verdict = \"\"\"> **Verdict** : ✅ **le gist gagne, mais pas pour la raison qu'on croyait : ce sont les\n> distracteurs, pa … [5418 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 904 fiche(s) · 1382 JSON · 136 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 👤 Utilisateur
+
+background job bash-591 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -1 && git add reports/rapport-r21-gist.md reports/r21-gist-isolement-05b.json reports/INDEX.md docs/pilotage/en-cours.md && git commit -q -m "R2.1 (0,5B) — le petit modèle est moins trompé par les quasi-appariements : 0,533 contre 0,067 pour le 3B ; le gist gagne sur les deux (0,967 / 0,933)" -m "Le 0,5B ne cite jamais (0 %) : la comparaison porte sur le même metric, pas sur la lecture démontrée ; mais elle montre que plus de paramètres ne veut pas dire meilleure désambiguïsation." 2>&1 | tail -2; echo "EXIT $?") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -1; date +%H:%M; git status --short | head -6", "description": "Check HEAD and uncommitted changes"}`
+
+  ```
+f2f60e3f1 R2.1 (0,5B) — le petit modèle est moins trompé par les quasi-appariements : 0,533 contre 0,067 pour le 3B ; le gist gagne sur les deux (0,967 / 0,933)
+02:26
+ M docs/pilotage/en-cours.md
+ M docs/pilotage/roadmap.md
+ M reports/README.md
+ M reports/rapport-r21-gist.md
+ m tools/structures
+?? reports/r21-gist-seed3.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/rapport-r21-gist.md reports/r21-gist-seed3.json reports/README.md reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md && git commit -q -m \"R2.1 (trois graines) — 90 documents : proche sans distracteur … [345 caractères tronqués]`
+
+  ```
+started background job bash-598
+  ```
+

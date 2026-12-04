@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**9 commits** · **2 session(s)** · **5 thème(s)**
+**10 commits** · **2 session(s)** · **5 thème(s)**
 
 ## Thèmes du jour
 
@@ -14,7 +14,7 @@
 | docs | 1 | [docs.md](docs.md) |
 | memoire | 3 | [memoire.md](memoire.md) |
 | mesures | 2 | [mesures.md](mesures.md) |
-| modele | 2 | [modele.md](modele.md) |
+| modele | 3 | [modele.md](modele.md) |
 | portes | 1 | [portes.md](portes.md) |
 
 ## Sessions DSH
@@ -37,6 +37,7 @@
 | 02:07 | `73035ef9f` | Portes — la passe complète du 04/12 (2 h 07) : 95 vertes, 2 rouges tolérées (indice 850 s, melange 107 s) ; tableaux, document, vision, sessions et bloc-tableaux vertes |
 | 02:11 | `c4fb450fa` | R2.1 — le gist gagne en retirant les entités concurrentes : fait proche sans distracteurs 96,7 %, avec deux quasi-appariements 10,0 %, loin sans 86,7 % — la distance coûte 10 points, les distracteurs 87 |
 | 02:20 | `c9a480112` | R2.1 (réplication) — deux graines, 60 documents : proche sans distracteurs 95,0 %, avec deux quasi-appariements 6,7 %, loin sans 86,7 % ; la distance coûte 8 points, les distracteurs 88 |
+| 02:23 | `f2f60e3f1` | R2.1 (0,5B) — le petit modèle est moins trompé par les quasi-appariements : 0,533 contre 0,067 pour le 3B ; le gist gagne sur les deux (0,967 / 0,933) |
 
 ## Le récit de la journée (écrit à la main)
 

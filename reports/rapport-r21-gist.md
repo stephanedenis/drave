@@ -2,9 +2,9 @@
 
 > **Ligne de roadmap** : **R2.1** (la mémoire de travail / le gist) · **Date** : 2026-12-04
 > **Verdict** : ✅ **le gist gagne, mais pas pour la raison qu'on croyait : ce sont les
-> distracteurs, pas la distance.** Isolé sur les mêmes documents, **deux graines (60 documents)** :
-> fait **proche sans distracteurs 95,0 %**, fait **proche avec deux quasi-appariements 6,7 %**, fait
-> **loin sans quasi-appariements 86,7 %**. La distance coûte **8 points**, les distracteurs **88**.
+> distracteurs, pas la distance.** Isolé sur les mêmes documents, **trois graines (90 documents)** :
+> fait **proche sans distracteurs 94,4 %**, fait **proche avec deux quasi-appariements 4,4 %**, fait
+> **loin sans quasi-appariements 83,4 %**. La distance coûte **11 points**, les distracteurs **90**.
 > Le gist (93,3 %, citation **90,0 %**, 587 jetons contre 4 823) gagne parce qu'il **retire les
 > entités concurrentes** : c'est un problème de **désambiguïsation**, pas de mémoire. Closed-book
 > **0 %** (100 % de refus) ; wrong-gist **0 %** (96,7 % de codes inventés).
@@ -16,7 +16,7 @@
 > **Contrôles** : `closed_book` (question seule), `wrong_gist` (le gist d'un autre document), position
 > du fait (`full6`, `full_last`), citation de la section, et le **coût en jetons d'entrée** mesuré
 > pour chaque bras.
-> **JSON** : [`r21-gist.json`](r21-gist.json) · [`r21-analyse.json`](r21-analyse.json) · [`r21-gist-isolement.json`](r21-gist-isolement.json) · [`r21-gist-seed2.json`](r21-gist-seed2.json) · [`r21-gist-isolement-05b.json`](r21-gist-isolement-05b.json) · **Outils** :
+> **JSON** : [`r21-gist.json`](r21-gist.json) · [`r21-analyse.json`](r21-analyse.json) · [`r21-gist-isolement.json`](r21-gist-isolement.json) · [`r21-gist-seed2.json`](r21-gist-seed2.json) · [`r21-gist-seed3.json`](r21-gist-seed3.json) · [`r21-gist-isolement-05b.json`](r21-gist-isolement-05b.json) · **Outils** :
 > [`../tools/r21_gist.py`](../tools/r21_gist.py), [`../tools/r21_analyse.py`](../tools/r21_analyse.py).
 > **Ce qui pourrait le rendre faux** : voir § 6 — documents synthétiques, gist **extractif** qui connaît
 > l'emplacement du fait, un seul modèle, n = 30, une seule graine.
@@ -109,17 +109,18 @@ coûtent **87** (0,967 → 0,100). Ce n'est donc pas la fenêtre ni la mémoire 
 **désambiguïsation**. Le gist gagne (0,933) parce qu'il **retire les entités concurrentes**, pas
 parce qu'il rapproche le fait — `loin_sans` prouve que la proximité n'est pas nécessaire.
 
-**Réplication (graine 20261204, 30 nouveaux documents).** Le même ordre, avec les mêmes bras :
+**Réplication (graines 20261204 et 20261205, 60 nouveaux documents).** Le même ordre, avec les mêmes
+bras :
 
-| bras | graine 20261203 | graine 20261204 | réunis (n = 60) |
-|---|---:|---:|---:|
-| `court` | 0,967 | 0,933 | **0,950** |
-| `court_distract` | 0,100 | 0,033 | **0,067** |
-| `loin_sans` | 0,867 | 0,867 | **0,867** |
-| `full2` | 0,133 | 0,067 | **0,100** |
-| `gist` | 0,933 | 0,933 | **0,933** |
+| bras | graine 1 | graine 2 | graine 3 | réunis |
+|---|---:|---:|---:|---:|
+| `court` | 0,967 | 0,933 | 0,933 | **0,944** |
+| `court_distract` | 0,100 | 0,033 | 0,000 | **0,044** |
+| `loin_sans` | 0,867 | 0,867 | 0,767 | **0,834** |
+| `full2` | 0,133 | 0,067 | — | 0,100 (2 graines) |
+| `gist` | 0,933 | 0,933 | — | 0,933 (2 graines) |
 
-La distance coûte **8 points** (0,950 → 0,867) et les distracteurs **88** (0,950 → 0,067) : le
+La distance coûte **11 points** (0,944 → 0,834) et les distracteurs **90** (0,944 → 0,044) : le
 résultat ne dépend pas de la graine. `full2` varie davantage (0,133 → 0,067), et c'est attendu —
 c'est le bras où le modèle se trompe le plus.
 
