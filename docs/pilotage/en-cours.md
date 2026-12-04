@@ -18,6 +18,22 @@
 >
 > **Règle 11** : serveurs locaux arrêtés ; professeurs par l'**API DeepSeek** ; GPU à Drave.
 
+### Session `9a4f27c3-962c-4b60-9791-7e76d8074ba6` — Mémoire & pont *(actif)*
+
+- **Id** : `9a4f27c3-962c-4b60-9791-7e76d8074ba6` — [`plan.md`](../../journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md).
+- **Rôle** : **Mémoire & pont** — l'usage (N5 → R2.1) et la profondeur du pont dhātu (N6.7, N6.2).
+- **Plan** : N5-k (la courbe en k), N6.7-fr (le pont français), N6.2-3B (la sonde des atomes), R2.1 (le gist).
+- **Ambition** : relier **ce que le réseau peut lire** et **ce qu'il utilise** : la courbe en k de la mémoire
+  de travail, et le pont sur une langue que le décomposeur ne couvre pas.
+- **Stratégie** : N5-k (GPU0) ; le pont français (CPU) ; la sonde des atomes sur un 3B (GPU1) ; R2.1 si le temps.
+- **Objectif final** : trois fiches, trois JSON, une ligne d'état par résultat, portes vertes, un commit par résultat.
+- **Fait** : le **pont FR** (0,4671 contre 0,1557, p 0,0012 ; 319 observables) et la **sonde 3B** (7 dhātu R² +0,239, p 0,001 ; la table bat les regroupements au hasard dès L12) — fiches en cours.
+- **Ce qu'elle fait** : la courbe en k, puis les couches du LoRA.
+- **Ce que font les autres** : A6.2 (le flux) ; N (le palier 1) ; R (J4).
+- **Prochaine action** : la courbe en k (1, 2, 4, 8, 16), gelé + entraîné, contrôle à cibles mélangées.
+- **Bloquants** : aucun (GPU libre, modèles locaux).
+- **Journal** : [la session](../../journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/).
+
 ### Session `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` — Listes, l'adressage des poids *(en pause ; en clôture)*
 
 - **Id** : `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` — [`plan.md`](../../journal/sessions/1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7/plan.md).
@@ -34,67 +50,26 @@
 
 ## Ce qui est en cours
 
-**A6.2 — le flux (01/12).** Sur le 0,53 Go, une passe de 128 jetons **écrit 16,6 Mo**
-d'activations et **lit 502,7 Mio** ; la trace ne change ni la PPL (22,7321) ni un octet lu. Le joint experts du 30B est **1,097 Go/jeton** (11,4× le fichier) **en RAM** — le
-disque ne voit que le chargement. [Fiche](../../reports/rapport-flux-a6.2.md).
+**N6.2 (3B) — les atomes sont dans un 3B (03/12).** Les **7 dhātu** sont décodables dans `z` de Qwen2.5-3B (R² **+0,239**, p 0,001, couche 30, FR→EN) et la table **14 → 7** bat 500 regroupements au hasard dès la couche 12 (p 0,003–0,02), pas à la couche 0 : la structure est **construite par la profondeur** ; les **14 atomes** restent partiels (+0,110 au mieux) ([fiche](../../reports/rapport-sonde-atomes-3b.md)).
 
-**Palier 1, porte propre, livres (01/12).** Le **palier 1** (73,4 M) **bat le 34 M** (V14 0,715/0,539 contre 0,188/0,067) mais **0/3 de cohérence** — critère **non atteint** ; la **porte propre** est **mesurée** (2,7856) et **outillée** (`porte-n2.sh`) ; le corpus « vérifié » est **faux 3/11** ; **13 paires** de livres (8 traductions retrouvées). **Vérification croisée** : 78 chiffres, **69 concordants**, **0/6 clés discordantes**, 3 libellés corrigés ; mesures lourdes non rejouées.
+**A6.2 — le flux (01/12).** Sur le 0,53 Go, une passe de 128 jetons **écrit 16,6 Mo** et **lit 502,7 Mio** ; la trace ne change pas la PPL (22,7321). Le joint experts du 30B est **1,097 Go/jeton** **en RAM**. [Fiche](../../reports/rapport-flux-a6.2.md).
 
-**OCR — le lot des « textes courts » est vide (01/12).** Les **645** documents « pages présentes, texte < 50 car. » ré-OCRés : **0 atteint 50** (max 48 ; **520 à 0**), **605 = `f*.pdf`** (corpus d'épreuves), **40 lignes = 12 documents de bibliothèque** ; l'échantillon des 10 plus longs : 1 page de garde, 9 bruit. **Seuil 50 inchangé** (le descendre ne récupère que des miettes, 0,0 de couverture ; le monter ne récupère rien) ; re-télécharger **63 lignes de bibliothèque**, pas les 148 `f*.pdf`. [Fiche](../../reports/rapport-ocr-seuil.md).
+**Palier 1 (01/12).** Le 73,4 M **bat le 34 M** (V14 0,715/0,539 contre 0,188/0,067) mais **0/3 de cohérence** ; la **porte propre** est **2,7856** et outillée (`porte-n2.sh`) ; le corpus « vérifié » est **faux 3/11** ; **13 paires** de livres (8 traductions retrouvées). **Vérification croisée** : 78 chiffres, **69 concordants**, **0/6 clés discordantes**.
 
-**Clôture de la session fermée (01/12).** Archives de **4 sessions**, journal 28/11, correctifs
-(`deepseek-flash`, or_roles, tests) et **32 JSON** committés (`485853b8c`) ; le
-banc du palier 1 s'agrège.
+**OCR — le lot des « textes courts » est vide (01/12).** 645 documents ré-OCRés : **0 atteint 50 car.** (520 à 0) ; **seuil 50 inchangé** ; re-télécharger **63 lignes de bibliothèque**. [Fiche](../../reports/rapport-ocr-seuil.md).
 
-**Phase D — le RAG mesuré (30/11 13 h).** **50 questions** « qui a écrit X ? » (gold = l'auteur du
-chemin), **3 répétitions** à 0 °C, le 3 B : **retrieval@3 70 %**, **réponse@1 60 %**, **citation@1
-58 %**, **fidélité@1 98 %** (le contrôle de citation attrape les noms/chiffres absents), Sur **25 questions de contenu** (gold dans le texte) : **retrieval 100 %** (fusion), **réponses 84 %**, **fidélité 96 %**, **2/2 refus** ; le maillon faible est le **passage** (preuve exacte 22/25). Le **lexique FR/DE** n'est pas acquis : transfert bge **bloqué**, co-occurrence **négative** (MRR 0,1199, p 0,63). Le **14 B** est **instable** (serveur qui tombe après 6–13 requêtes, `-ngl 99` comme `-ngl 20`). [Fiche RAG](../../reports/rapport-banc-rag.md) ·
-[FR/DE](../../reports/rapport-lexique-de.md).
+**Phase D — le RAG (30/11).** 50 questions « qui a écrit X ? » (3 répétitions, 0 °C, le 3 B) : retrieval@3 **70 %**, réponse@1 **60 %**, citation@1 **58 %**, fidélité@1 **98 %** ; sur 25 questions de contenu : retrieval **100 %**, réponses **84 %**, fidélité **96 %** ; le maillon faible est le **passage** (22/25). Le lexique **FR/DE** n'est pas acquis (MRR 0,1199, p 0,63) ; le **14 B** est instable. [Fiche](../../reports/rapport-banc-rag.md) · [FR/DE](../../reports/rapport-lexique-de.md).
 
 
-**Le modèle local 3–7 B.** **Qwen2.5-3B-Instruct** : **23/24** et **10/10** au dur, **126 tok/s** ;
-**7B** : mêmes scores, 71 tok/s ; **0,5 B** : **17/24** (hallucinations) ; 1,5 B distill 10/24.
-GPU 2 × RTX 5000, démarrage 2 s ; **le 3 B est recommandé** (2,1 Go, 0 $). `drave chat-local` et
-le **RAG local** (`--bibliotheque`, 2–4/5, 0 hallucination) sont utilisables.
-[Fiche](../../reports/rapport-modele-local.md) ·
-[JSON](../../reports/banc-modele-qwen2.5-3b-instruct-q4_k_m.json).
+**Le modèle local 3–7 B (30/11).** Qwen2.5-3B : **23/24** et **10/10** au dur, 126 tok/s ; le 7B : mêmes scores ; le 3B est recommandé (2,1 Go, 0 $) ; le RAG local fonctionne. [Fiche](../../reports/rapport-modele-local.md).
 
+**N6.8 — le banc sémantique (30/11).** Les 14 atomes apparient les traductions des 31 articles de la DUDH : **MRR 0,3475**, **p 0,0001**, **sans mots communs** ; le lexical tombe de 0,842 à 0,235. [Fiche](../../reports/rapport-banc-semantique.md).
 
-**N6.8 — le banc sémantique (30/11 00 h 30).** Les **14 atomes** apparient les traductions des **31
-articles** de la DUDH (fra/eng) : **cosinus centré MRR 0,3475**, **P@1 0,2581**, **p 0,0001**,
-**sans mots communs** (les 57 cognates retirés) ; le **lexical** tombe de **0,842** à **0,235**,
-sous les atomes. Les atomes **traversent la langue** au niveau de l'article — le verdict « le sens
-ne classe pas » valait pour les **titres** et le **reranking**, pas pour l'appariement
-interlingue. [Fiche](../../reports/rapport-banc-semantique.md) ·
-[JSON](../../reports/banc-semantique.json).
+**Phase A — la bibliothèque (29/11).** 7 335 textes distincts indexés, **BM25 MRR@10 0,8917**, **P@5 0,95**, 0,3 ms ; 10 questions réelles : **7/10** ; le **sens ne classe pas** (sens seul 0,0). [Fiche](../../reports/rapport-recherche-quotidien.md).
 
+**N6.7 — le pont dhātu × V14 (29/11).** La table 14 → 7 tient en anglais (0,403 contre 0,143, p 0,0008) et sur 7 textes OCR (0,511 contre 0,150, p 0,0005) ; la table est **gelée** (sha256 `737a72d6…`). [Fiche](../../reports/rapport-pont-dhatu-v14.md).
 
-**Phase A — la bibliothèque interrogeable (29/11 23 h 30).** L'index de termes des **7 335 textes
-distincts** (16 563 fichiers signés, **9 228 copies repliées par le hash RSN** ; dont 285 OCR ;
-) et la recherche **BM25** : **MRR@10 0,8917**, **P@5
-0,95** sur 20 requêtes étiquetées, **0,3 ms** par requête ;
-le contrôle négatif rend **0** ; **10 questions réelles : 7/10** pertinentes (les erreurs sont lexicales ; **la non-réponse n'est pas un seuil** (scores réels 7,07–24,85 contre absents 12,30–22,32) ; le **sens ne classe pas** (fusion 0,835, rerank 0,871/0,793, sens seul 0,0 contre BM25 0,8917). La **veille**
-(`tools/veille_biblio.py`) est **testée** (2 fichiers → 2 RSN → cherchables). `drave index-livre`,
-`search-livre`, `etat-biblio`, `serve-recherche` (HTTP). [Fiche](../../reports/rapport-recherche-quotidien.md) ·
-[JSON](../../reports/recherche-quotidien.json) · [plan d'usage](../pilotage/utilisation.md).
-
-
-**N6.7 — le pont dhātu × V14 est mesuré, gelé, et tient sur l'OCR.** La table a priori 14 → 7 tient
-mot par mot sur 3 textes anglais sur 4 : Mandarin **0,447** (**p 0,0003**), *corpus_en* **0,313**
-(**p 0,0127**), *wikitext2* **0,522** (**p 0,0003**) ; réunis **583 observables, 0,403 contre 0,143,
-p 0,0008** ;  La table est **gelée** (sha256 `737a72d6…`) et rejouée à taux **identiques**. Sur
-**7 textes OCR anglais** (ré-OCRés) : réunis **1 552 observables, 0,511 contre 0,150** (**p 0,0005**),
-cosinus **0,9018** (**p 0,0245**). [Fiche](../../reports/rapport-pont-dhatu-v14.md) ·
-[JSON](../../reports/pont-dhatu-v14.json) · [OCR](../../reports/pont-dhatu-v14-ocr-pool.json) ·
-[outil](../../tools/dhatu_v14.py).
-
-**Campagne OCR — FINIE** (29/11 16 h 40). **1 232/1 232**, **285 succès** (23,1 %),
-**947 erreurs** nommées (646 pages au texte < 50 car., 210 sans pages, 91 pages minuscules),
-**285/285 RSN valides**, **0 doublon**, **4 h 37** (script), couverture **0,4584** ; les 947 échecs n'ont coûté que **0,22 h**. Le « 794 vrais
-scans » de la fiche du dossier vivant était un **surcompte par les pages**. [Fiche](../../reports/rapport-ocr-campagne.md) ·
-[JSON](../../reports/ocr-campagne-etat.json) · [outil](../../tools/ocr_scans.py) ·
-[état](../../tools/etat_ocr.py). Suite : re-télécharger les 210 sans pages, décider le seuil des
-textes courts, mesurer la fidélité (R4.4).
+**Campagne OCR (29/11).** 1 232/1 232, **285 succès** (23,1 %), 947 erreurs nommées, **4 h 37**, couverture **0,4584**. [Fiche](../../reports/rapport-ocr-campagne.md).
 
 ## Les chiffres de l'état
 

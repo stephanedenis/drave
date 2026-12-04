@@ -1863,3 +1863,29 @@ index 5dde0eb50..1aa250948 100644
 message delivered to agent 868aa6c8-7570-437a-a51a-c50d37c2e49c
   ```
 
+### 🤖 Assistant
+
+⏵ Bilan final de la vérification croisée
+
+**Fiche écrite** : `reports/rapport-verification-croisee-2026-12-01.md` (nom demandé), doublon volontaire `reports/verification-croisee-2026-12-01.md` (nom du brief initial), et `reports/verification-croisee.json`. Preuves dans `work/verification-croisee/`. Aucun commit ; `docs/pilotage/`, `AGENTS.md` et `journal/` non touchés.
+
+## Chiffres
+
+- **78 chiffres contrôlés** ; **72 vérifiés** (68 indépendamment, 4 sur pièces).
+- **69 concordants**, **2 nuances de libellé**, **1 discordance interne**.
+- **5 non vérifiés**, **1 non vérifiable**.
+- **6/6 chiffres-clés concordants.**
+
+Les mesures refaites : passe C du flux → **16 592 092 o à l'octet** ; porte N2 complète → **2,7856 / 2,7856 / 2,8566 / 1 636,1104** en 26,7 s ; dépouillement → `mesures.json` identique ; 10 volumes → **7 330 954 o / 1 226 225 mots** et **10/10 sha256** ; 11 fichiers du corpus « vérifié » → **11/11 sha256** ; OCR → **645 / 1 909 car. / max 48 / 520 à 0 / 0 ≥ 50** ; RAG → **25/25, 21/25, 24/25, 2/2**. Le taux V14 du palier 1 a été recalculé depuis les textes stockés : **0,7146 / 0,5386 / 0,1875 / 0,0667**.
+
+## Discordances exactes
+
+1. **A6.2, table dérivée du 30B, facteur 48** : « 12 288 o par jeton » est **par couche** ; 12 288 × 192 = 2,36 Mo, pas 113,2 Mo. La passe de 192 jetons vaut bien 113 246 208 o (× 48 couches, 0,61 %). Le total est juste, la colonne « par jeton » devrait dire 589 824 o.
+2. **A6.2, JSON `par_couche`** : min/max 343 306 / 345 826 sont par joint ; moyenne et bornes de la fiche (691 337 ; 689 117–691 613) sont par couche. Aucun compte faux, granularités différentes.
+3. **OCR** : 605 = documents de source `pdf` ; **611** fichiers ont un basename `f*.pdf` (6 importés de la bibliothèque). 605 est juste pour la source ; la parenthèse « les f*.pdf » est ambiguë.
+4. **Palier 1** : le verbatim 34 M inclut le « est » du prompt (« esta dome… ») ; les 50 octets générés commencent à « a dome… ». Présentation seulement.
+
+## Reste non vérifié
+
+Les mesures lourdes n'ont pas été rejouées : génération du palier 1 (368 s), ré-OCR (457 s), run RAG complet. Restent non vérifiés : 13,4683 au mètre absolu (absent des artefacts), chapitres 31/117, « 5 faux distincts / 6 copies », coût du ré-OCR 457,4 s, temps total RAG 46,8 s. Non vérifiable : le **0/3 de cohérence** (jugement manuel). Non couverts aussi : table des tenseurs GGUF du 30B, parité torch du 73 M (`torch` absent), WER OCR, vérité externe des golds.
+

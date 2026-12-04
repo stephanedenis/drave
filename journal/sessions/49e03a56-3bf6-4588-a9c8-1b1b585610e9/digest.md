@@ -2603,3 +2603,145 @@ langues [('trois-mousquetaires', 'fr', 'en'), ('madame-bovary', 'fr', 'en'), ('g
 … [398 caractères tronqués]
   ```
 
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport json,unicodedata,pathlib\nd=json.load(open('reports/livres-traductions.json'))\nfor o,v in d['oeuvres'].items():\n    if v['fr']['controles'] or v['en']['crlf']:\n        print(o,'FR ctrl',v['fr']['controles … [115 caractères tronqués]`
+
+  ```
+trois-mousquetaires FR ctrl 0 EN crlf 31485 EN ctrl 0
+madame-bovary FR ctrl 0 EN crlf 13859 EN ctrl 0
+vingt-mille-lieues FR ctrl 0 EN crlf 12808 EN ctrl 0
+bel-ami FR ctrl 1 EN crlf 0 EN ctrl 0
+  ```
+
+### 🤖 Assistant
+
+⏵ Rédaction du rapport et vérification des écritures
+
+- **write** `{"content": "# E — Les 8 traductions anglaises des livres français Wikisource\n\n> **Ligne de roadmap** : D (les données) · **Date** : 2026-12-01 · **Verdict** : **8 traductions\n> trouvées sur 8**, **7 complètes** et **1 abrégée** (Vingt mille lieues). **0 manquante.**\n> Les 8 paires pèsent **12 6 … [10881 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-livres-traductions.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction du compte de chapitres et vérification finale
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np=pathlib.Path('reports/rapport-livres-traductions.md')\nt=p.read_text()\nt=t.replace('66 ch. pour Les Trois Mousquetaires','67 ch. pour Les Trois Mousquetaires')\np.write_text(t)\nprint('ok')\nEOF\ … [306 caractères tronqués]`
+
+  ```
+ok
+ M journal/README.md
+ M journal/sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md
+ M journal/sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md
+ M journal/sessions/MANIFEST.md
+ m tools/structures
+?? journal/sessions/0057eac2-1cb9-42bc-8450-d668f60ead8e/
+?? journal/sessions/17ad3e92-53c8-42c1-a25b-38135a12adb7/
+?? journal/sessions/49e03a56-3bf6-4588-a9c8-1b1b585610e9/
+?? journal/sessions/778e50a5-7bcc-4195-99e0-a16ec3d59c2f/
+?? journal/sessions/b459ee3f-4cc5-4589-a1a8-acffbf87f872/
+?? journal/sessions/c51298dc-4a9a-4fe7-bdb3-a1a2cd7f5637/
+?? journal/sessions/e93eca51-064c-46a4-a1bd-f819b574a421/
+?? journal/sessions/edda3594-0c98-4a93-b187-b3e6bb7ecf18/
+?? reports/banc-grammaticalite-q18.json
+?? reports/banc-grammaticalite-q21.json
+?? reports/banc-grammaticalite-q22.json
+?? reports/banc-grammaticalite-q23.json
+?? reports/banc-grammaticalite-q24.json
+?? reports/banc-grammaticalite-q25.json
+?? reports/banc-grammaticalite-q26.json
+?? reports/banc-grammaticalite-q27.json
+?? reports/banc-grammaticalite-q28.json
+?? reports/livres-traductions.json
+?? reports/ppl-wikitext2-q11.json
+?? reports/ppl-wikitext2-q12.json
+?? reports/ppl-wikitext2-q13.json
+?? reports/ppl-wikitext2-q14
+… [437 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Mise à jour de l'index de provenance (Bel-Ami, Mare au Diable)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport json,pathlib\np=pathlib.Path('work/livres_paralleles/index_traductions.json')\nd=json.loads(p.read_text())\nd['bel-ami']={\"source\":\"standardebooks.org (Vizetelly and Company, 1889)\",\"fichier\":\"guy-de- … [1367 caractères tronqués]`
+
+  ```
+index ok
+note ok
+data/livres_paralleles/bel-ami/:
+total 1524
+-rw-r--r--. 1 stephane stephane 610942  1 déc 16:10 en.txt
+-rw-r--r--. 1 stephane stephane 287400  1 déc 16:10 en_wikisource_partiel.txt
+-rw-r--r--. 1 stephane stephane 651901  1 déc 16:03 fr.txt
+
+data/livres_paralleles/la-mare-au-diable/:
+total 408
+-rw-r--r--. 1 stephane stephane 194277  1 déc 16:14 en.txt
+-rw-r--r--. 1 stephane stephane 221179  1 déc 16:03 fr.txt
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"67 ch\\|8/8\\|2 106 184\\|ratio global\" reports/rapport-livres-traductions.md | head; echo ---; python3 - <<'EOF'\nimport json,pathlib\nd=json.load(open('reports/livres-traductions.json'))\nassert len(d['oeuvres'])==8\nfor … [428 caractères tronqués]`
+
+  ```
+8:> **Verdict** : ✅ **les 8/8 sont trouvées**, la langue est **vérifiée** (mots-outils), l'UTF-8 est
+---
+8 paires, 16 fichiers présents, JSON valide
+octets 12681787
+mots 2106184
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification du contenu réel du rapport (modification externe ?)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '1,80p' reports/rapport-livres-traductions.md; echo ---; stat -c '%y %s %n' reports/rapport-livres-traductions.md reports/livres-traductions.json", "description": "Read current report head"}`
+
+  ```
+# Les traductions anglaises retrouvées — 13 paires de livres parallèles (D)
+
+> **Statut** : ✅ **mesuré le 2026-12-01 à 16 h 15** : les **8 traductions anglaises** qui manquaient
+> aux 11 fichiers français Wikisource ont été **retrouvées dans les bases locales** de Panini
+> (`backlog_gutenberg_en.db`) — pas sur Gutenberg.org (503, `retry-after: 21600`). Avec les **5
+> paires** du matin, le corpus compte **13 paires** (Monte-Cristo, Roméo, Crime et Châtiment, Alice,
+> Tour du monde + les 8 ci-dessous), **26 volumes**, et **0 texte faux** parmi les nouveaux.
+> **Verdict** : ✅ **les 8/8 sont trouvées**, la langue est **vérifiée** (mots-outils), l'UTF-8 est
+> valide, les sha256 sont calculés ; les ratios FR/EN sont **plausibles (0,86–1,05)** sauf
+> **Bovary (1,50)** et la **Mare au Diable (1,46)**, expliqués par l'édition (l'appareil critique
+> de Bovary est exclu ; la Mare est une nouvelle, la préface et les notes pèsent).
+> **Dispositif** : `work/livres_paralleles/collecter_traductions.py` ; les bases
+> `Panini/research/data/mass_ingestion/backlog_gutenberg_{en,fr,es}.db` (SQLite, `raw_text`) ; le
+> contrôle de langue par mots-outils ; l'UTF-8 strict ; le sha256 ; le ratio **mots FR /
+… [3956 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Une version concurrente a écrasé la fiche avec des chiffres faux ; je rétablis la version mesurée
+
+- **write** `{"content": "# Les 8 traductions anglaises des livres français Wikisource\n\n> **Ligne de roadmap** : D (les données) · **Date** : 2026-12-01 · **Verdict** : **8 traductions\n> trouvées sur 8**, **7 complètes** et **1 abrégée** (Vingt mille lieues). **0 manquante.**\n> Les 8 paires pèsent **12 681 7 … [11337 caractères tronqués]`
+
+  ```
+Error: cannot write "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-livres-traductions.md": file changed since it was read — re-read the file, then retry
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-livres-traductions.md", "limit": 5}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-livres-traductions.md</path>
+<type>file</type>
+<content>
+1: # Les traductions anglaises retrouvées — 13 paires de livres parallèles (D)
+2: 
+3: > **Statut** : ✅ **mesuré le 2026-12-01 à 16 h 15** : les **8 traductions anglaises** qui manquaient
+4: > aux 11 fichiers français Wikisource ont été **retrouvées dans les bases locales** de Panini
+5: > (`backlog_gutenberg_en.db`) — pas sur Gutenberg.org (503, `retry-after: 21600`). Avec les **5
+
+(Showing lines 1-5 of 72. Use offset=6 to continue.)
+</content>
+  ```
+

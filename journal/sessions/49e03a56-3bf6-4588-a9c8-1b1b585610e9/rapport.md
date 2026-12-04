@@ -9,10 +9,10 @@
 | Début | 2026-12-01 15:49 |
 | Durée | 0.5 h |
 | Tours | 1 |
-| Messages | 86 |
-| Appels d'outils | 107 |
-| Fichiers touchés | 2 |
-| Commandes | 98 |
+| Messages | 94 |
+| Appels d'outils | 114 |
+| Fichiers touchés | 3 |
+| Commandes | 102 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -25,7 +25,7 @@
 
 ### Tour 1 — Tu es un sous-agent du projet Drave. Dépôt : /home/stephane/Data13TB/stephane/GitHub/Qtrinet. Français, ton sobre, chiff … [2927 caractères tronqués]
 
-*107 appels d'outils.* Actions notables :
+*114 appels d'outils.* Actions notables :
 
 - bash — List reports, work and data for livres paralleles
 - bash — Inspect Panini data dirs
@@ -41,11 +41,11 @@
 - bash — Inspect full_texts and corpus dirs
 - bash — Find target works by filename
 - bash — Grep titles across full_texts
-- … et 90 autres
+- … et 97 autres
 
 **Synthèse produite :**
 
-⏵ Calcul des totaux et contrôles agrégés
+⏵ Une version concurrente a écrasé la fiche avec des chiffres faux ; je rétablis la version mesurée
 
 ## 3. Travail accompli
 
@@ -55,6 +55,7 @@
 |---|---|---|
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/livres_paralleles/collecter_traductions.py` | 1 | 1 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/livres_paralleles/mesurer_traductions.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-livres-traductions.md` | 2 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -98,7 +99,7 @@
 - **T1** Inspect existing pairs layout
 - **T1** Fetch raw pages for four works
 - **T1** Search Wikisource API
-- … et 58 autres
+- … et 62 autres
 
 ## 4. Mesures et résultats marquants
 

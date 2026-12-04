@@ -1,0 +1,336 @@
+{
+ "schema": "drave.sonde-atomes-3b-table",
+ "version": 2,
+ "date": "2026-12-03",
+ "couches": [
+  0,
+  6,
+  12,
+  18,
+  24,
+  30,
+  36
+ ],
+ "tirages": 400,
+ "groupes_table": [
+  [
+   3,
+   4
+  ],
+  [
+   7
+  ],
+  [
+   9
+  ],
+  [
+   1,
+   6,
+   10
+  ],
+  [
+   0,
+   8
+  ],
+  [
+   2,
+   11,
+   12,
+   13
+  ],
+  [
+   5
+  ]
+ ],
+ "tailles": [
+  2,
+  1,
+  1,
+  3,
+  2,
+  4,
+  1
+ ],
+ "sonde": {
+  "L00_eng_moyenne": {
+   "couche": 0,
+   "source": "eng",
+   "lecture": "moyenne",
+   "r2_table": 0.1687,
+   "nul_moyen": 0.1415,
+   "nul_ecart": 0.0538,
+   "nul_max": 0.2687,
+   "p_table": 0.3217
+  },
+  "L00_fra_moyenne": {
+   "couche": 0,
+   "source": "fra",
+   "lecture": "moyenne",
+   "r2_table": 0.0105,
+   "nul_moyen": -0.0209,
+   "nul_ecart": 0.0493,
+   "nul_max": 0.1256,
+   "p_table": 0.2594
+  },
+  "L00_eng_dernier_token": {
+   "couche": 0,
+   "source": "eng",
+   "lecture": "dernier_token",
+   "r2_table": -0.1361,
+   "nul_moyen": -0.1515,
+   "nul_ecart": 0.044,
+   "nul_max": -0.0376,
+   "p_table": 0.3292
+  },
+  "L00_fra_dernier_token": {
+   "couche": 0,
+   "source": "fra",
+   "lecture": "dernier_token",
+   "r2_table": -0.0753,
+   "nul_moyen": -0.0853,
+   "nul_ecart": 0.0409,
+   "nul_max": 0.0257,
+   "p_table": 0.4389
+  },
+  "L06_eng_moyenne": {
+   "couche": 6,
+   "source": "eng",
+   "lecture": "moyenne",
+   "r2_table": 0.1316,
+   "nul_moyen": 0.0697,
+   "nul_ecart": 0.0419,
+   "nul_max": 0.1736,
+   "p_table": 0.0599
+  },
+  "L06_fra_moyenne": {
+   "couche": 6,
+   "source": "fra",
+   "lecture": "moyenne",
+   "r2_table": 0.1508,
+   "nul_moyen": 0.0796,
+   "nul_ecart": 0.049,
+   "nul_max": 0.2168,
+   "p_table": 0.0748
+  },
+  "L06_eng_dernier_token": {
+   "couche": 6,
+   "source": "eng",
+   "lecture": "dernier_token",
+   "r2_table": -0.1623,
+   "nul_moyen": -0.1728,
+   "nul_ecart": 0.0324,
+   "nul_max": -0.0939,
+   "p_table": 0.394
+  },
+  "L06_fra_dernier_token": {
+   "couche": 6,
+   "source": "fra",
+   "lecture": "dernier_token",
+   "r2_table": -0.0498,
+   "nul_moyen": -0.0614,
+   "nul_ecart": 0.0348,
+   "nul_max": 0.0696,
+   "p_table": 0.3591
+  },
+  "L12_eng_moyenne": {
+   "couche": 12,
+   "source": "eng",
+   "lecture": "moyenne",
+   "r2_table": 0.2074,
+   "nul_moyen": 0.0985,
+   "nul_ecart": 0.0442,
+   "nul_max": 0.214,
+   "p_table": 0.0075
+  },
+  "L12_fra_moyenne": {
+   "couche": 12,
+   "source": "fra",
+   "lecture": "moyenne",
+   "r2_table": 0.1619,
+   "nul_moyen": 0.0529,
+   "nul_ecart": 0.0454,
+   "nul_max": 0.1919,
+   "p_table": 0.0125
+  },
+  "L12_eng_dernier_token": {
+   "couche": 12,
+   "source": "eng",
+   "lecture": "dernier_token",
+   "r2_table": -0.0907,
+   "nul_moyen": -0.1059,
+   "nul_ecart": 0.0316,
+   "nul_max": -0.0199,
+   "p_table": 0.3416
+  },
+  "L12_fra_dernier_token": {
+   "couche": 12,
+   "source": "fra",
+   "lecture": "dernier_token",
+   "r2_table": -0.0915,
+   "nul_moyen": -0.1304,
+   "nul_ecart": 0.033,
+   "nul_max": -0.0443,
+   "p_table": 0.1172
+  },
+  "L18_eng_moyenne": {
+   "couche": 18,
+   "source": "eng",
+   "lecture": "moyenne",
+   "r2_table": 0.1123,
+   "nul_moyen": 0.0099,
+   "nul_ecart": 0.0434,
+   "nul_max": 0.1236,
+   "p_table": 0.01
+  },
+  "L18_fra_moyenne": {
+   "couche": 18,
+   "source": "fra",
+   "lecture": "moyenne",
+   "r2_table": 0.1303,
+   "nul_moyen": 0.0303,
+   "nul_ecart": 0.0455,
+   "nul_max": 0.1459,
+   "p_table": 0.01
+  },
+  "L18_eng_dernier_token": {
+   "couche": 18,
+   "source": "eng",
+   "lecture": "dernier_token",
+   "r2_table": -0.1464,
+   "nul_moyen": -0.1544,
+   "nul_ecart": 0.0446,
+   "nul_max": -0.0565,
+   "p_table": 0.4613
+  },
+  "L18_fra_dernier_token": {
+   "couche": 18,
+   "source": "fra",
+   "lecture": "dernier_token",
+   "r2_table": -0.1215,
+   "nul_moyen": -0.1415,
+   "nul_ecart": 0.0435,
+   "nul_max": -0.0358,
+   "p_table": 0.3342
+  },
+  "L24_eng_moyenne": {
+   "couche": 24,
+   "source": "eng",
+   "lecture": "moyenne",
+   "r2_table": 0.0766,
+   "nul_moyen": 0.0095,
+   "nul_ecart": 0.0428,
+   "nul_max": 0.1153,
+   "p_table": 0.0549
+  },
+  "L24_fra_moyenne": {
+   "couche": 24,
+   "source": "fra",
+   "lecture": "moyenne",
+   "r2_table": 0.1606,
+   "nul_moyen": 0.0632,
+   "nul_ecart": 0.048,
+   "nul_max": 0.1991,
+   "p_table": 0.02
+  },
+  "L24_eng_dernier_token": {
+   "couche": 24,
+   "source": "eng",
+   "lecture": "dernier_token",
+   "r2_table": -0.1369,
+   "nul_moyen": -0.149,
+   "nul_ecart": 0.0433,
+   "nul_max": -0.036,
+   "p_table": 0.4214
+  },
+  "L24_fra_dernier_token": {
+   "couche": 24,
+   "source": "fra",
+   "lecture": "dernier_token",
+   "r2_table": -0.1039,
+   "nul_moyen": -0.1203,
+   "nul_ecart": 0.0332,
+   "nul_max": -0.0337,
+   "p_table": 0.3292
+  },
+  "L30_eng_moyenne": {
+   "couche": 30,
+   "source": "eng",
+   "lecture": "moyenne",
+   "r2_table": 0.2161,
+   "nul_moyen": 0.0942,
+   "nul_ecart": 0.0457,
+   "nul_max": 0.2238,
+   "p_table": 0.0075
+  },
+  "L30_fra_moyenne": {
+   "couche": 30,
+   "source": "fra",
+   "lecture": "moyenne",
+   "r2_table": 0.2388,
+   "nul_moyen": 0.094,
+   "nul_ecart": 0.057,
+   "nul_max": 0.2539,
+   "p_table": 0.005
+  },
+  "L30_eng_dernier_token": {
+   "couche": 30,
+   "source": "eng",
+   "lecture": "dernier_token",
+   "r2_table": -0.0099,
+   "nul_moyen": -0.0525,
+   "nul_ecart": 0.0336,
+   "nul_max": 0.052,
+   "p_table": 0.0973
+  },
+  "L30_fra_dernier_token": {
+   "couche": 30,
+   "source": "fra",
+   "lecture": "dernier_token",
+   "r2_table": -0.1031,
+   "nul_moyen": -0.1131,
+   "nul_ecart": 0.0277,
+   "nul_max": -0.0371,
+   "p_table": 0.3741
+  },
+  "L36_eng_moyenne": {
+   "couche": 36,
+   "source": "eng",
+   "lecture": "moyenne",
+   "r2_table": 0.1423,
+   "nul_moyen": 0.056,
+   "nul_ecart": 0.0429,
+   "nul_max": 0.1757,
+   "p_table": 0.0175
+  },
+  "L36_fra_moyenne": {
+   "couche": 36,
+   "source": "fra",
+   "lecture": "moyenne",
+   "r2_table": 0.1635,
+   "nul_moyen": 0.0218,
+   "nul_ecart": 0.0596,
+   "nul_max": 0.1628,
+   "p_table": 0.0025
+  },
+  "L36_eng_dernier_token": {
+   "couche": 36,
+   "source": "eng",
+   "lecture": "dernier_token",
+   "r2_table": -0.1266,
+   "nul_moyen": -0.1286,
+   "nul_ecart": 0.0369,
+   "nul_max": -0.0211,
+   "p_table": 0.4913
+  },
+  "L36_fra_dernier_token": {
+   "couche": 36,
+   "source": "fra",
+   "lecture": "dernier_token",
+   "r2_table": -0.095,
+   "nul_moyen": -0.0767,
+   "nul_ecart": 0.028,
+   "nul_max": 0.0053,
+   "p_table": 0.7057
+  }
+ }
+}

@@ -1,0 +1,255 @@
+# Session 33313e24 — Améliorer la police pour aller plus loin
+
+> **Journaux :** [le jour](../../2026-12-03/README.md) · [l'état](../../../docs/pilotage/en-cours.md) · [l'index des sessions](../../README.md#sessions).
+
+| | |
+|---|---|
+| Identifiant | `33313e24-442c-46d5-acef-7a5b38ba57cc` |
+| Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
+| Début | 2026-12-03 22:33 |
+| Durée | 0.5 h |
+| Tours | 2 |
+| Messages | 27 |
+| Appels d'outils | 33 |
+| Fichiers touchés | 0 |
+| Commandes | 29 |
+| Sous-agents | 0 |
+| Commits | 0 |
+| Compactages de contexte | 0 |
+
+## 1. Ce qui a été demandé
+
+**Tour 1** — que pourrait faire cette font pour aller encore plus loin?
+
+**Tour 2** — maintenant, un 3e repo, pour m'apprendre le mandarin. caractères simplifiés, pin-yin en dessous avec annotation de tons en chiffres et désambiguisation en lettre après le chiffre
+
+## 2. Déroulé, étape par étape
+
+### Tour 1 — que pourrait faire cette font pour aller encore plus loin?
+
+*33 appels d'outils.* Actions notables :
+
+- bash — List repo root and recent commits
+- grep
+- bash — Check submodule state and locate lig-fr repo
+- bash — Read current state header
+- bash — Inspect lig-fr repo structure and history
+- bash — Inspect lig-en repo
+- read
+- bash — Inspect font source sizes and table
+- bash — Probe font tables and shaping of edge cases
+- bash — Read docs and test inventory
+- bash — Probe shaping edge cases and kerning of ligature glyphs
+- bash — Inspect kerning test and build feature handling
+- bash — Check kern coverage, sidebearings, GDEF classes
+- bash — Inspect build functions for glyph metrics
+- … et 19 autres
+
+**Synthèse produite :**
+
+⏵ Audit Lexique de Lig-FR et pistes pour la suite
+
+Elle a déjà fait le plus dur : elle tient debout, elle est reproductible, elle est testée, et son texte reste intact (les ligatures sont une substitution de rendu, pas une réécriture). Ce qui lui manque n'est plus du dessin : c'est de la **connaissance du français** — et un peu d'**usage réel**.
+
+J'ai façonné les 125 653 formes de Lexique 3.83 avec HarfBuzz et comparé chaque ligature à la prononciation. Premier passage, à confirmer par un alignement lettre-phonème, mais les ordres de grandeur sont nets :
+
+| Classe | Exemple | Sous-titres | Livres |
+|---|---|---:|---:|
+| `-ent` 3e personne | `parlent`, `étaient` | 0,46 % | 1,15 % |
+| muette marquée à tort | `donc`, `fils`, `dix`, `six` | 0,38 % | 0,38 % |
+| ambiguïtés | `tous`, `plus`, `os` | 0,15 % | 0,13 % |
+| `et` + `t` prononcé | `cet`, `net` | 0,06 % | 0,06 % |
+| `monsieur` | — | 0,06 % | 0,03 % |
+| `ch` dur | `chrétien`, `technique` | 0,03 % | 0,04 % |
+| `um` latin | `album`, `forum` | 0,01 % | 0,02 % |
+| `gn` hiatus | `gnome`, `stagner` | 0,00 % | 0,00 % |
+| **total dur** | | **~1,1 %** | **~1,8 %** |
+
+À quoi s'ajoutent ~2,5 % d'**étiquettes approximatives** : `en` → /ɛ̃/ (`bien`, 0,48 % à lui seul), `ou` → /w/ (`oui`, 0,35 %), `oi` → /wɛ̃/ (`loin`), `ai` → /a/ + /j/ (`travail`), `et` → /ɛ/ (`jouet`). Au total, **3 à 4 % des tokens** portent une erreur ou une approximation. Le positif : 29,7 % des tokens ont une muette correctement en exposant — la couche `calt` marche la plupart du temps.
+
+Le point méthodologique est plus important que les chiffres : **les tests sont verts parce qu'ils testent la table, pas la langue**. `gaz ` y est attendu en `z.sup`, `jouet ` en `et.liga` (or `jouet` est /ʒwɛ/), `chrétien` est laissé tel quel. Le README liste déjà ces exceptions ; ce qui manque, c'est de les **chiffrer, les prioriser et les corriger**. C'est exactement le geste « contrôle négatif » qui manque au projet.
+
+\## Le levier : un micro-lexique embarqué
+
+Une fonte ne peut pas contenir un dictionnaire, mais elle peut contenir **100 à 500 exceptions de mots entiers** : des règles contextuelles (`sub space s e p t' [breaks] by t.pron;`) et quelques doublons de glyphes (`t.pron`, `s.pron`, `e.exc`). Le build les génère depuis un TSV ; la fonte reste une fonte, sans JS, et le texte copié ne change pas.
+
+La courbe de Pareto est excellente :
+
+| Mots corrigés | Erreurs dures couvertes (sous-titres) | Livres |
+|---:|---:|---:|
+| 5 | 34 % | 23 % |
+| 25 | 52 % | 38 %
+… [5454 caractères tronqués]
+
+### Tour 2 — maintenant, un 3e repo, pour m'apprendre le mandarin. caractères simplifiés, pin-yin en dessous avec annotation de tons  … [58 caractères tronqués]
+
+## 3. Travail accompli
+
+### Fichiers créés ou modifiés
+
+| Fichier | Écritures | Éditions |
+|---|---|---|
+
+### Commandes exécutées (échantillon)
+
+- **T1** List repo root and recent commits
+- **T1** Check submodule state and locate lig-fr repo
+- **T1** Read current state header
+- **T1** Inspect lig-fr repo structure and history
+- **T1** Inspect lig-en repo
+- **T1** Inspect font source sizes and table
+- **T1** Probe font tables and shaping of edge cases
+- **T1** Read docs and test inventory
+- **T1** Probe shaping edge cases and kerning of ligature glyphs
+- **T1** Inspect kerning test and build feature handling
+- **T1** Check kern coverage, sidebearings, GDEF classes
+- **T1** Inspect build functions for glyph metrics
+- **T1** Test frequent and tricky French words
+- **T1** Read the feature code generation
+- **T1** Look for French lexicon and corpora in Drave data
+- **T1** Inspect variant/weight plumbing in build
+- **T1** Probe silent-letter and ending behavior with trailing space
+- **T1** Check kern second-glyph coverage for ligature glyphs
+- **T1** Check tests for known exceptions
+- **T1** Try downloading Lexique 3.83
+- **T1** Check corpus size and pandas
+- **T1** Diagnose Lexique download URL
+- **T1** Look for Lexique mirror on GitHub
+- **T1** List Lexique database directory
+- **T1** Download Lexique 3.83 TSV
+- **T1** Inspect Lexique rows for key words
+- **T1** Load Lexique and sanity-check shaping
+- **T1** Run lexicon audit of ligature errors
+- **T1** Refined audit with categories and Pareto
+
+## 4. Mesures et résultats marquants
+
+- **T1** `b91813adc A5.4 — les 4 cartes deviennent programmables et le 40G arrive sur Hauru : priorités (bus matériel, M1, S4, noyaux V14), limites (licence Quartus, QSFP+ sans exemple, DDR3 9,7 Go/s) ; stratég`
+- **T1** `da8f9b66b Phase D — le RAG à gold de contenu : retrieval 100 % (fusion), réponses 84 %, citation 84 %, fidélité 96 %, 2/2 refus ; le maillon faible est le passage (preuve exacte 22/25)`
+- **T1** `53d58ec30 A6.2 — le flux mesuré : 16,6 Mo d'activations par passe (3,12 % du fichier) et 502,7 Mio de chargement ; le joint experts du 30B est 210,6 Go/passe en RAM (12× les poids) — la correction d'A`
+- **T1** `f70a8966d journal 01/12 — Phase D (fusion 100 %/86 %) et la relève ; index du journal et script Windows de la session fermée`
+- **T1** `**Mis à jour : 2026-12-01, 16 h 30 HNE (N6.7 : table **gelée** (sha256 `737a72d6…`) et pont sur **7 textes OCR** — **0,511** contre 0,150, **p 0,0005** ; Phase D : RAG 60 % ; FR/DE négatif ; portes 94`
+- **T1** `- **Fait** : Huffman **×2,10** (invariant par permutation) ; préfixe **−38/−45 %** ; **`liste-h` dans DRVM** (codec, décodeur **Rust** ; parité **1,4·10⁻⁴**) ; non-FFN quantifié **3,61 Mo** ; sortie *`
+- **T1** `**A6.2 — le flux (01/12).** Sur le 0,53 Go, une passe de 128 jetons **écrit 16,6 Mo**`
+- **T1** `chemin), **3 répétitions** à 0 °C, le 3 B : **retrieval@3 70 %**, **réponse@1 60 %**, **citation@1`
+- **T1** `58 %**, **fidélité@1 98 %** (le contrôle de citation attrape les noms/chiffres absents), Sur **25 questions de contenu** (gold dans le texte) : **retrieval 100 %** (fusion), **réponses 84 %**, **fidél`
+- **T1** `**Le modèle local 3–7 B.** **Qwen2.5-3B-Instruct** : **23/24** et **10/10** au dur, **126 tok/s** ;`
+- **T1** `**7B** : mêmes scores, 71 tok/s ; **0,5 B** : **17/24** (hallucinations) ; 1,5 B distill 10/24.`
+- **T1** `0,95** sur 20 requêtes étiquetées, **0,3 ms** par requête ;`
+- **T1** `# réduites à 62 % et écartées. Les piles de deux lettres suivent la ligne du`
+- **T1** `chrétien     lig= 7359 brut= 7882 delta=  -6.6% ch.liga en.liga`
+- **T1** `chœur        lig= 5887 brut= 6410 delta=  -8.2% ch.liga oeu.liga`
+- **T1** `technique    lig= 8911 brut= 9590 delta=  -7.1% ch.liga qu.liga`
+- **T1** `PHARE        lig= 6792 brut= 6792 delta=   0.0%`
+- **T1** `BEAU         lig= 5468 brut= 5468 delta=   0.0%`
+- **T1** `les amis     lig= 7407 brut= 7868 delta=  -5.9% s.sup`
+- **T1** `comte        lig= 6036 brut= 6036 delta=   0.0%`
+- **T1** `bonheur      lig= 7417 brut= 8079 delta=  -8.2% on.liga eu.liga`
+- **T1** `enivrer      lig= 6753 brut= 6753 delta=   0.0%`
+- **T1** `stagner      lig= 6849 brut= 7342 delta=  -6.7% gn.liga`
+- **T1** `net          lig= 3074 brut= 3074 delta=   0.0%`
+- **T1** `sept         lig= 4199 brut= 4199 delta=   0.0%`
+- **T1** `fils         lig= 2831 brut= 2831 delta=   0.0%`
+- **T1** `sens         lig= 4286 brut= 4566 delta=  -6.1% en.liga`
+- **T1** `beau         lig= 4106 brut= 4829 delta= -15.0% eau.liga`
+- **T1** `beauté       lig= 5950 brut= 6673 delta= -10.8% eau.liga`
+- **T1** `parlent          -4.1% en.liga`
+- **T1** `chantent        -11.8% ch.liga an.liga en.liga`
+- **T1** `aiment          -11.9% ai.liga en.liga`
+- **T1** `viennent        -17.9% n.gem en.liga`
+- **T1** `prennent        -17.2% n.gem en.liga`
+- **T1** `paient          -13.3% ai.liga en.liga`
+- **T1** `monsieur         -7.4% on.liga eu.liga`
+- **T1** `solennel        -14.9% n.gem`
+- **T1** `paquet           -6.5% qu.liga`
+- **T1** `filet             0.0%`
+- **T1** `jouet            -8.0% ou.liga`
+- **T1** `et                0.0%`
+- **T1** `net               0.0%`
+- **T1** `sept              0.0%`
+- **T1** `femme           -26.9% m.gem`
+- **T1** `examen           -3.7% en.liga`
+- **T1** `pollen          -13.2% l.gem en.liga`
+- **T1** `hiver             0.0%`
+- **T1** `les héros        -5.2% s.sup`
+- **T1** `les hommes      -19.4% s.sup m.gem`
+- **T1** `un homme        -22.4% un.liga m.gem`
+- **T1** `grand homme     -21.0% an.liga d.sup m.gem`
+- **T1** `vous avez        -8.3% ou.liga s.sup`
+- **T1** `ils ont         -14.6% s.sup on.liga`
+- **T1** `dix ans         -14.1% x.sup an.liga`
+- **T1** `beaux           -12.2% eau.liga`
+- **T1** `beaux arts      -11.8% eau.liga x.sup`
+- **T1** `sens             -6.1% en.liga`
+- **T1** `temps            -4.4% em.liga`
+- **T1** `printemps        -8.0% in.liga em.liga`
+- **T1** `pays              0.0%`
+- **T1** `payer             0.0%`
+- **T1** `royal             0.0%`
+- **T1** `loin            -10.1% oi.liga`
+- **T1** `point            -7.2% oi.liga`
+- **T1** `bien             -6.7% en.liga`
+- **T1** `rien             -7.6% en.liga`
+- **T1** `client           -5.3% en.liga`
+- **T1** `huit              0.0%`
+- **T1** `nuit              0.0%`
+- **T1** `soleil           -5.6% ei.liga`
+- **T1** `travail          -8.3% ai.liga`
+- **T1** `fauteuil        -10.1% au.liga eu.liga`
+- **T1** `grenouille       -9.2% ou.liga l.gem`
+- **T1** `fille           -14.4% l.gem`
+- **T1** `ville           -12.9% l.gem`
+- **T1** `'parlent '         -7.5% en.liga t.sup`
+- **T1** `'chantent '       -14.1% ch.liga an.liga en.liga t.sup`
+- **T1** `'aiment '         -14.8% ai.liga en.liga t.sup`
+- **T1** `'viennent '       -19.8% n.gem en.liga t.sup`
+- **T1** `'prennent '       -19.1% n.gem en.liga t.sup`
+- **T1** `'paient '         -16.3% ai.liga en.liga t.sup`
+- **T1** `'monsieur '        -6.9% on.liga eu.liga`
+- **T1** `'et '             -12.7% et.liga`
+- **T1** `'net '             -8.5% et.liga`
+- **T1** `'sept '            -5.8% t.sup`
+- **T1** `'fils '           -13.5% s.sup`
+- **T1** `'sens '           -14.4% en.liga s.sup`
+- **T1** `'os '             -16.0% s.sup`
+- **T1** `'bus '            -11.2% s.sup`
+- **T1** `'gaz '            -11.8% z.sup`
+- **T1** `'donc '           -16.2% on.liga c.sup`
+- **T1** `'cap '            -12.9% p.sup`
+- **T1** `'index '          -16.0% in.liga x.sup`
+- **T1** `'mars '            -8.6% s.sup`
+- **T1** `'ours '           -17.3% ou.liga s.sup`
+- **T1** `'but '             -7.4% t.sup`
+- **T1** `'sud '            -13.1% d.sup`
+- **T1** `'temps '          -19.2% em.liga p.sup s.sup`
+- **T1** `'enfants '        -18.7% en.liga an.liga t.sup s.sup`
+- **T1** `'grands '         -20.5% an.liga d.sup s.sup`
+- **T1** `'poids '          -22.9% oi.liga d.sup s.sup`
+- **T1** `'longtemps '      -15.3% on.liga em.liga p.sup s.sup`
+- **T1** `'aspect '          -3.9% t.sup`
+- **T1** `'respect '         -3.5% t.sup`
+- **T1** `'exact '           -4.7% t.sup`
+- **T1** `'estomac '          0.0%`
+- **T1** `'tabac '            0.0%`
+- **T1** `'gentil '          -4.7% en.liga`
+- **T1** `'outil '           -8.2% ou.liga`
+- **T1** `'fusil '            0.0%`
+- **T1** `'fruit '           -6.2% t.sup`
+- **T1** `'bruit '           -5.5% t.sup`
+- **T1** `lettre muette marquée mais prononcée               6,172   0.68%`
+- **T1** `ent muet (verbe 3p)                                4,181   0.46%`
+- **T1** `monsieur                                             583   0.06%`
+- **T1** `et + t prononcé                                      558   0.06%`
+- **T1** `ch dur /k/                                           286   0.03%`
+- **T1** `um latin /ɔm/                                        111   0.01%`
+- **T1** `gn hiatus /gn/                                        16   0.00%`
+- **T1** `UNION dur                                         11,908   1.31%`
+- … (tronqué)
+
+## 5. Erreurs rencontrées
+
+2 sorties en erreur ou divergentes. Les premières :
+
+- **T1** : jeu 03 déc 2026 22:33:40 EST --- gitmodules [submodule "tools/docwatch"] 	path = tools/docwatch 	url = https://github.com/stephanedenis/docwatch.git [submodule "tools/structures"] 	path = tools/struct
+- **T1** : tables: ['GDEF', 'GPOS', 'GSUB', 'GlyphOrder', 'OS/2', 'STAT', 'cmap', 'gasp', 'glyf', 'head', 'hhea', 'hmtx', 'loca', 'maxp', 'name', 'post', 'prep'] glyphes: 1010 GSUB features: ['calt', 'ccmp', 'cl
+

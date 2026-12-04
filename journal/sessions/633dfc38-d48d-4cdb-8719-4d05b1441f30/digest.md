@@ -1,0 +1,3238 @@
+# Session DSH — relecture
+
+- identifiant : `633dfc38-d48d-4cdb-8719-4d05b1441f30`
+- dossier : `/home/stephane/Data13TB/stephane/GitHub/Qtrinet`
+- créée : 2026-12-03 22:25:59
+- agent : standard
+
+
+## Tour 1
+
+### 👤 Utilisateur
+
+au niveau de la recherche fondamentale, quel serait ton chantier préféré?
+
+### 👤 Utilisateur
+
+<system-reminder>
+The following workspace instructions may be relevant to your work. Use them as guidance when applicable. More specific instructions take precedence over broader ones. They do not override system, developer, or direct user instructions.
+
+Instructions from: AGENTS.md
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants** : [`en-cours`](docs/pilotage/en-cours.md).
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. Le détail n'est pas ici : il est dans [`docs/methode/`](docs/methode/)
+> (tableau § 3). L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+> [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+
+## 1. La vision (l'essentiel)
+
+**Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. Construire le moteur et modèle optimisé qui rend cette structure observable, décomposable, répartissable et rejouable permet d'atteindre de nouveaux sommets. L'approche par **bus d'événements** rend chaque bloc fonctionnel optimisable, comparable et substituable (neuronal là où l'intuition aide, computationnel là où la fiabilité prime).
+
+Né du besoin de faire tourner des modèles **de types différents** sur des machines **limitées**, de les
+**combiner**, de les **décomposer** en couches et grappes exécutables par du matériel divers, voire **distribué
+en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejouer** des événements.
+
+
+## 2. Les règles non négociables
+
+1. **Rangement** : `docs/` = état, vision, concepts ; `reports/` =
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat dans
+   `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+   rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R…). *Sans contrôle négatif, ce n'est pas un
+   résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; registre `$JOURNAUX/registre.txt`, verdict : `awk '$1 ~ /^porte-/ && $2'` — **jamais** les marqueurs ni un tube. Rouges
+   tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   [`docs/methode/portes.md`](docs/methode/portes.md)
+4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
+   `tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. La surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
+6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
+   la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
+7. **La roadmap** ([`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md)) : chaque chantier a une **prochaine action** ; l'ordre est la **valeur** et les **dépendances**, jamais une date. Un chantier est **fini** quand il est
+   mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
+8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
+   — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+9. **Les illustrations sont des SVG.** Aucun **ASCII art**. Un schéma est un **`.svg`**
+   (direct ou généré par **docwatch** depuis `.mmd`/`.puml`) avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+   `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
+   → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. **L'agent principal
+    coordonne, les sous-agents exécutent** : 2–4 par vague, brief autoporteur, diff et preuves, sans
+    toucher `en-cours`/`roadmap`/`AGENTS`/`journal` ni committer. **Un pas de plus de 30 min sans
+    résultat : Échap, `tools/garde_boucle.py`, relance étroite.** **État** : une session
+    écrit `en-cours` à la fois ; aucun fait sans sa ligne (`verifie_etat_a_jour.py`). Git : `git add`
+    explicite. Clôture : `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **GPU : Drave d'abord, l'agent local en priorité basse.** Un `llama.cpp` **désigné** peut
+    servir l'**agent** ; un run lourd de Drave le **préempte** (`serve.sh stop`). Les
+    **professeurs** restent à l'API ; **réseau local** (clé + firewall).
+    Garde-fous : `hauru-gpu-guard` (allowlist), `porte-ressources`. → [`ressources.md`](docs/methode/ressources.md)
+
+12. **Trois usages de DeepSeek, trois coûts** : **DSH** (DeepSeek Harness, l'agent) est un client API, plein
+    tarif ; le **professeur** (`tools/llm/`) et **Copilot** les autres. **Remisée 11:30 → 19:30** :
+    les **tokens** — penser, écrire les scripts, **préparer la nuit** ; **pleine
+    19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
+    **l'agent au minimum** (lancer, vérifier, noter). **Deux files** ; pas de tâche
+    coûteuse en pleine. `tools/cout_api.py`. →
+    [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
+
+## 3. Routage : lire le document de sa tâche, pas les autres
+
+| si la tâche est… | lire |
+|---|---|
+| comprendre la **vision** (les flots, les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
+| la **roadmap** (A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la lecture rapide** et son backlog | [`docs/theorie/lecture-rapide.md`](docs/theorie/lecture-rapide.md) · [`docs/pilotage/backlog/index.md`](docs/pilotage/backlog/index.md) |
+| comprendre la mission et les priorités | [`docs/methode/mission.md`](docs/methode/mission.md) |
+| écrire un résultat (fiche, JSON, commit, journal) | [`docs/methode/resultats.md`](docs/methode/resultats.md) |
+| ranger un fichier, revue de documentation, synthèse | [`docs/methode/rangement.md`](docs/methode/rangement.md) |
+| **charger le contexte** | [`docs/methode/contexte.md`](docs/methode/contexte.md) |
+| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+| **rapporter à l'humain, un round** | [`docs/methode/relations-humaines.md`](docs/methode/relations-humaines.md) |
+| **dessiner un schéma** | [`docs/methode/illustrations.md`](docs/methode/illustrations.md) |
+| lancer ou lire les portes | [`docs/methode/portes.md`](docs/methode/portes.md) |
+| étudier Panini/Nipada, la généalogie | [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md) |
+| concevoir un test d'entrée/sortie, corriger | [`docs/methode/miroir.md`](docs/methode/miroir.md) |
+| planifier une campagne, le matériel | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+| **le protocole sémantique** (rejouer, convergence, sens → texte, raisonnement gelé) | [`docs/theorie/protocole-semantique.md`](docs/theorie/protocole-semantique.md) |
+| **l'état courant** (synthèse + chantiers + questions) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
+| le **vocabulaire** (couche vs étage, termes du dépôt) | [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md) |
+| **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
+| la carte de la documentation | [`docs/README.md`](docs/README.md) |
+
+> **Chargement facultatif.** Sauf `en-cours` (toujours lu), les documents de cette table, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le document de tâche suffit. Charger « pour être complet » coûte.
+
+> **Le contexte est un budget** : `AGENTS.md` + `en-cours` + **un** document de tâche ; `tools/taille_documents.py`.
+
+## 4. Le minimum avant de conclure
+
+- l'état est à jour dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) (synthèse, chantiers, questions en attente) ;
+- la **roadmap** est à jour : le chantier fini y est marqué, le suivant est désigné ;
+- la fiche est dans `reports/`, le récit dans `journal/`, le commit porte le chiffre ;
+- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+- la revue de documentation passe, et les liens résolvent.
+- le budget de contexte est vérifié : `python3 tools/taille_documents.py`.
+- l'état est court et reprenable : `tools/verifie_en_cours.py` ; journal : `tools/verifie_journal.py`.
+- les schémas sont des SVG valides et référencés : `tools/verifier_schemas.py`.
+
+</system-reminder>
+
+### 👤 Utilisateur
+
+Current runtime context. This snapshot supersedes earlier runtime-context snapshots.
+
+Current DSH file policy: danger-full-access. The DSH file sandbox does not restrict file modifications by available operations.
+
+Approval prompts are disabled in this session: actions that require approval are rejected automatically — do not request sandbox escalation (do not set `sandbox_permissions`).
+
+### 👤 Utilisateur
+
+<system-reminder>
+A skill is a reusable set of task-specific instructions. The following skills are available in this session:
+
+<available_skills>
+- `microsoft-foundry`: Deploy, evaluate, fine-tune, and manage Foundry agents end-to-end with azd: hosted agent scaffold/run/deploy, prompt agent create, batch eval, continuous eval, prompt optimizer, Agent Optimizer scaffold, agent.yaml, dataset curation from traces, model fine-tuning (SFT/DPO/RFT). USE FOR: azd ai agent, azd provision/deploy, deploy agent, hosted agent, create agent, add tool to agent, invoke agent, evaluate agent, continuous eval, continuous monitoring, agent CI/CD, optimize prompt, improve prom...
+</available_skills>
+
+If the user names a skill, or the task clearly matches a skill's description, call the `skill` tool with the exact skill name before taking task actions. Load all applicable skills, then follow their full instructions. This catalog contains summaries only; do not infer or follow a skill's instructions until it has been loaded.
+A user may also invoke a skill directly; its <skill_content> block then appears in this conversation. Follow it, and do not call the `skill` tool again for that skill.
+</system-reminder>
+
+### 🤖 Assistant
+
+⏵ Reading the project state and roadmap to ground the answer
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md"}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md</path>
+<type>file</type>
+<content>
+1: # En ce moment
+2: 
+3: **Mis à jour : 2026-12-01, 16 h 30 HNE (N6.7 : table **gelée** (sha256 `737a72d6…`) et pont sur **7 textes OCR** — **0,511** contre 0,150, **p 0,0005** ; Phase D : RAG 60 % ; FR/DE négatif ; portes 94/96)**
+4: 
+5: > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
+6: >
+7: > **Comment lire.** Identifiants (`A6.2`, `B13`, `J4`) et sigles : [roadmap](roadmap.md) § « Lire les identifiants ».
+8: >
+9: > **Qui écrit ici** : **une** session à la fois ; `python3 tools/sessions.py --status` avant d'écrire. Les autres
+10: > rendent un **diff** (voir [continuité](../methode/continuite.md)).
+11: 
+12: ## Sessions en cours
+13: 
+14: > Contrat : [`continuite.md`](../methode/continuite.md) · sessions terminées :
+15: > [`journal/sessions/`](../../journal/sessions/). Chaque session expose son mandat dans son
+16: > `plan.md` (`python3 tools/sessions.py --status`). **Une session écrit l'état à la fois** :
+17: > le hook pre-commit refuse un fait sans ligne d'état ; une session arrêtée passe `État : en pau
+… [12949 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md</path>
+<type>file</type>
+<content>
+1: # La roadmap de [Drave](../theorie/glossaire/entrees/drave.md) — un seul plan, quatre programmes et trois lignes
+2: 
+3: > **Un seul document de plan.** Le **moteur** (A), l'**intelligence** (B), le **natif** (N), le **lecteur** (R) — et les
+4: > lignes **S** (structures), **L** (bloc langue), **D** (données).
+5: > L'ordre se décide par la **valeur** et les **dépendances**, jamais par une date. Les chiffres, les séries et les
+6: > contrôles vivent dans [`reports/`](../../reports/) ; ici : l'[état](../theorie/glossaire/entrees/etat.md), la prochaine action, et ce qui bloque.
+7: >
+8: > **Détail et histoire** : l'ancien plan [A/B](../theorie/glossaire/entrees/a-b.md) est archivé dans
+9: > [`roadmap-detail-2026-10-29.md`](../archive/roadmap-detail-2026-10-29.md), le détail N dans
+10: > [`roadmap-native-2026-10-29.md`](../archive/roadmap-native-2026-10-29.md). Les **fiches de fonctionnalité** sont
+11: > dans [`backlog/index.md`](backlog/index.md) ; le **graphe des dépendances** est dans
+12: > [`backlog/dependances.md`](backlog/dependances.md). La **page vivante** est [`en-
+… [43665 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Checking how the repo frames "fundamental research" before choosing
+
+- **grep** `{"pattern": "fondamental", "path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs", "include": "*.md"}`
+
+  ```
+No matches found
+  ```
+
+- **bash** `{"command": "ls /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/", "description": "List theory docs"}`
+
+  ```
+architecture-native.md
+carte.md
+contrat-bloc-langue.md
+deux-entropies.md
+genealogie-des-langues.md
+glossaire
+glossaire.md
+histoire.md
+jeux-symboliques.md
+lecture-rapide.md
+modele-natif.md
+modules-cerveau-langage.md
+parcours.md
+pensee-iterative.md
+pre-traitement-linguistique.md
+protocole-semantique.md
+rsn-3-niveaux.md
+rsn-interface.md
+semantique-universaux.md
+synthese
+trois-mondes.md
+vision.md
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/trois-mondes.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/trois-mondes.md</path>
+<type>file</type>
+<content>
+1: # Les trois mondes — neuronal, flou, mathématique — et le contrat qui les compose
+2: 
+3: > **Ce que cette page est.** La **théorie** du programme qui fait de Drave le **meilleur des trois
+4: > mondes** : le **neuronal** (apprendre, prédire, couvrir l'ouvert), le **flou** (les degrés,
+5: > l'ambiguïté, l'inconnu) et le **mathématique** (l'identité exacte, la preuve, le rejeu). Elle dit
+6: > **ce que chaque monde garantit**, **où il échoue**, et **comment le contrat RSN les compose** sans
+7: > les confondre. Les **mesures** sont dans [`reports/rapport-ecart-natif-nipada.md`](../../reports/rapport-ecart-natif-nipada.md)
+8: > (l'écart mesuré), [`reports/rapport-rsn-atomes.md`](../../reports/rapport-rsn-atomes.md) (le corps
+9: > exact à deux identités) et [`reports/rapport-sonde-atomes.md`](../../reports/rapport-sonde-atomes.md)
+10: > (la sonde cross-lingue des atomes). La **ligne de roadmap** est **N6**.
+11: 
+12: ## 1. La demande, et ce qu'elle exige
+13: 
+14: La demande est : *Drave doit pouvoir devenir le meilleur des trois mondes, et le modèle natif doit
+15: intégr
+… [15898 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && wc -l docs/theorie/vision.md docs/theorie/deux-entropies.md reports/rapport-pont-dhatu-v14.md 2>/dev/null", "description": "Check sizes of theory and report files"}`
+
+  ```
+147 docs/theorie/vision.md
+  136 docs/theorie/deux-entropies.md
+  158 reports/rapport-pont-dhatu-v14.md
+  441 total
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-pont-dhatu-v14.md"}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/deux-entropies.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-pont-dhatu-v14.md</path>
+<type>file</type>
+<content>
+1: # Le pont dhātu × V14 — la table 14 → 7, mot par mot (N6.7)
+2: 
+3: > **Statut** : ✅ **mesuré le 2026-11-29** : la table a priori des **14 atomes V14** vers les
+4: > **7 dhātu** de Panini-FS tient **mot par mot** sur **3 textes anglais sur 4** — Mandarin
+5: > **0,447** (nul 0,143, **p 0,0003**), *corpus_en* **0,313** (nul 0,136, **p 0,0127**),
+6: > *wikitext2* **0,522** (nul 0,130, **p 0,0003**), réunis **583 observables, 0,403** contre
+7: > **0,143** (**p 0,0008**). Le contrôle du **mélange des atomes** effondre le taux
+8: > (**p 0,0001**) : c'est bien la liaison mot ↔ atome qui porte, pas la fréquence. La table
+9: > **gelée dans un fichier** (sha256 `737a72d6…`) reproduit ces taux à l'identique, et le pont
+10: > **tient sur 7 textes OCR anglais** : réunis **1 552 observables, 0,511 contre 0,150**
+11: > (**p 0,0005**), cosinus **0,9018** (**p 0,0245**).
+12: > **Verdict** : ✅ **le pont existe** entre les deux vocabulaires — c'est une **projection
+13: > lexicale**, pas une dérivation ; le vecteur global à 7 dimensions, lui, n'est **pas** prouvé
+14: > (cosinus 
+… [10023 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/deux-entropies.md</path>
+<type>file</type>
+<content>
+1: # Les deux entropies — pourquoi l'ordre des neurones n'a jamais été appris
+2: 
+3: > **En une ligne** : dans un modèle entraîné, l'entropie mesurée sur les **axes** (le support, les blocs, les
+4: > adresses, les listes) est un **artefact** — de la symétrie de permutation, de l'initialisation, et de la base choisie
+5: > par l'encodeur. L'entropie **sans coordonnées** (le spectre, le rang) est, elle, une **propriété de la fonction**,
+6: > forcée par la donnée. Drave doit donc cesser de *chercher* la première, l'**imposer** quand elle en a besoin, et
+7: > s'appuyer sur la seconde.
+8: 
+9: Ce document est la **théorie** : les chiffres qui la portent vivent dans les fiches, liées au § 9.
+10: 
+11: ## 1. La question
+12: 
+13: Sept mesures indépendantes ont trouvé la même chose sur un modèle entraîné : support quasi i.i.d., lignes gaussiennes,
+14: aucune localité d'ordre, modularité faible, pas de groupes partagés, adresses presque équiprobables, ordonnancement
+15: sans gain. Faut-il en conclure que la donnée est ainsi — ou que le **mode d'apprentissage** ne peut pas prod
+… [8811 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Locating the memory-gap measurements before making the case
+
+- **grep** `{"pattern": "0,992|0\\.992|\\-0,681|−0,681|\\+0,879|\\+0.879", "path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports"}`
+
+  ```
+Found 178 matches
+
+reports/pas-de-pensee-corrige-14b.json
+Line 16:    "effondrement": 0.9927,
+
+reports/pas-de-pensee-corrige-3b.json
+Line 16:    "effondrement": 0.992,
+
+reports/seuil-bruit-3b.json
+Line 558:    "surprisal": 10.992,
+
+reports/universaux-mesures.json
+Line 39:    "chemin_2": 0.9920424403183024
+
+reports/rapport-pont-generatif.md
+Line 111: | 32 | 6 | 0,5521 | 0,6076 | 0,4677 | 0,9924 | 0,9817 |
+Line 414: | 8 | 0,4779 | 0,9926 | 0,0074 |
+Line 422: **corrélation r = 0,9920 · erreur maximale 0,0047.** La relation est linéaire, et
+
+reports/rapport-cycle-rapide.md
+Line 74: | 5ᵉ centile | 0,9924 |
+
+reports/07/p10.md
+Line 259: | 6 | 0,793 | **0,992** | 0,992 |
+
+reports/07/p8.md
+Line 21: | 3 B | 0,784-0,921 | 0,797-0,927 | 0,598-0,865 | **0,933-0,992** | 0-6,7 % | 6,7-33,3 % | 0-2,2 % | 2,2-11,1 % |
+
+reports/rapport-c8-peripherie.md
+Line 65: | **`v[t]`** (le présent) | R² +0,982 | R² **+0,992** |
+Line 66: | **`v[t−8]`** (la mémoire) | R² −0,611 | R² **−0,681** |
+Line 69: **Le présent est parfaitement lisible (0,992) et le passé ne l'est pas du tout (−0,681)** : la
+Line 87: | état du modèle, lecture **non linéaire** | −0,681 |
+Line 141: | état du réseau (non linéaire) | −0,681 | —
+… [14069 caractères tronqués]
+  ```
+
+- **grep** `{"pattern": "mémoire|memoire", "path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/lecture-rapide.md"}`
+
+  ```
+Found 12 matches
+
+docs/theorie/lecture-rapide.md
+Line 17:    hiérarchique, une mémoire de travail, une restitution — et un [banc](../theorie/glossaire/entrees/banc.md) qui mesure la compréhension **par [unité](../theorie/glossaire/entrees/unite.md) de
+Line 33: - **la mémoire** : garder le [gist](../theorie/glossaire/entrees/gist.md), les entités, les faits, et savoir **où** revenir ;
+Line 45: | **[L1](../theorie/glossaire/entrees/l1-l2-ligne-de-cache-banque-memoire.md) — saut de calcul** | sortie précoce, [parcimonie](../theorie/glossaire/entrees/parcimonie.md), chemin court | ✅ mesuré |
+Line 48: | **L4 — mémoire** | gist, entités, faits, épisodique | ❌ négatif (N5) |
+Line 87: | 7 | **Relecture / [régression](../theorie/glossaire/entrees/regression.md)** | retour arrière, mémoire épisodique | ❌ N5 négatif | tampon épisodique + déclencheur |
+Line 139: ### 5.4 La mémoire de travail et épisodique (L4)
+Line 168: | **Prose / récit** | écrémage, relecture, mémoire des entités | 129 octets, pas d'épisodique | contexte hiérarchique + gist |
+Line 196: qui répond de mémoire ; petit N ; temps mesuré à chaud. La fiche doit les nommer avant le code, comme le veut la
+Line 201: attendre N5. Sinon
+… [473 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-memoire-travail-n5.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-memoire-travail-n5.md</path>
+<type>file</type>
+<content>
+1: # N5 — la mémoire de travail : le réseau ne l'APPREND pas, la structure la donne (+0,96 contre −2,77)
+2: 
+3: > Campagne : **cerveau** · expérience : N5 (« le modèle n'a aucune mémoire d'un signal injecté »),
+4: > et la suite que la fiche du 13/10 appelait : **un entraînement**.
+5: > Question : le réseau peut-il **apprendre** à retenir un scalaire injecté 8 pas plus tôt — ou
+6: > faut-il une **structure** ? Et si structure il faut, laquelle est la plus efficiente ?
+7: > Verdict : **la structure.** Entraîné huit époques (LoRA rang 8 sur les 24 couches, 4 séquences de
+8: > 2 048 pas, objectif « retrouver `v[t−8]` »), le réseau **n'apprend pas** : R² **−1,091 → −2,773**
+9: > (le contrôle à cibles mélangées est à **−2,855** : l'entraîné ne fait pas mieux que le hasard).
+10: > Avec le **tampon** (`--entree-memoire 8`, le passé écrit dans un canal), le modèle **gelé** lit
+11: > déjà `v[t−8]` à **+0,879** et l'entraînement le porte à **+0,964** — et le moteur, mesuré par
+12: > l'outil de la campagne, rend **+0,766** (non linéaire) contre **−0,493** sans tampon. 
+… [5807 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Answering with the one line I would open, and why
+
+Si je devais choisir un seul chantier de recherche fondamentale, ce serait **la mémoire de travail — R2.1, et la question qu'elle cache : pourquoi un réseau n'apprend-il pas ce qu'il sait lire ?**
+
+C'est le seul endroit du dépôt où un négatif et un positif tiennent dans le même tableau 2×2, et où le négatif est total ([fiche](../../reports/rapport-memoire-travail-n5.md)) :
+
+| | sans tampon | avec tampon |
+|---|---:|---:|
+| gelé (sonde seule) | −1,091 | **+0,879** |
+| entraîné (LoRA rang 8) | −2,773 | **+0,964** |
+| contrôle : cibles mélangées | −2,855 | −0,887 |
+
+Le présent reste lisible partout (+0,99) : le protocole ne fuit pas. Le passé, lui, n'est lisible que si on l'**écrit dans l'entrée** ; et l'entraînement du réseau ne fait pas mieux que le contrôle à cibles mélangées. Le tampon lu directement vaut **1,000 pour zéro paire**. La formule de la fiche est exacte : le réseau apprend à **lire** une mémoire, il n'apprend pas à **être** une mémoire.
+
+Pourquoi c'est de la recherche fondamentale et pas du réglage : ce n'est ni « il manque des paramètres » ni « il manque des données ». C'est une question sur ce que la descente de gradient **sélectionne** — elle prend la feature prédictive la moins chère (le présent) et n'a aucune raison d'aller chercher un signal à huit pas, même quand ce signal est linéairement décodable. C'est la version mesurable du *shortcut learning*, et c'est le même mécanisme qui explique trois autres négatifs : R0.4 (survol), R0.5 (routeur), B12.10 (M4 seul = 0). S'il n'y a qu'un mécanisme, on ne le paie pas trois fois.
+
+Et il est presque gratuit : le tampon et l'outil existent (`tools/memoire_travail.py`), pas de GPU, pas de corpus. Le programme que j'ouvrirais, dans cet ordre :
+
+1. **la courbe en k** (1, 2, 4, 8, 16) — si k=2 s'apprend et k=8 non, la thèse passe de « la mémoire est une structure » à « l'horizon est court » ; ce n'est pas la même théorie, et la fiche le réclame déjà (§4) ;
+2. **un LoRA sur les dernières couches seulement** — si la mémoire s'apprend là, l'échec est une profondeur d'optimisation, pas une architecture ;
+3. **le test en génération**, pas seulement en R² de sonde — le miroir entrée/sortie : est-ce que le tampon change une réponse, ou seulement une lecture ?
+
+Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plusieurs graines. **Ce qui le réfuterait** : un tampon qui ne fait rien gagner en génération — la mémoire serait alors un artefact de sonde, et R2.1 tomberait avec.
+
+Mon second choix, plus romantique et moins cher à tuer : **la profondeur du pont dhātu × V14** ([N6.7](../../reports/rapport-pont-dhatu-v14.md)). La table gelée tient — 0,511 contre 0,150, p 0,0005, sur sept textes OCR — mais la fiche nomme elle-même sa faille : deux projections **lexicales** comparées, une table écrite par son auteur. Le test qui trancherait est une table pré-enregistrée par un tiers, des mots hors lexique, un décomposeur non anglais. C'est la question « le sens a-t-il sept opérateurs ? » posée de façon falsifiable.
+
+Je garderais le premier, parce qu'il décide si R1/R2/R3 valent le calcul — et parce qu'il porte la thèse du projet là où elle est la plus fragile : la structure n'est pas seulement ce qui bat la taille, c'est ce que l'entraînement ne trouve pas tout seul.
+
+
+## Tour 2
+
+### 👤 Utilisateur
+
+vas-y librement jusqu'à demain 8h00. Tu as un budget boosté, donc ne tient pas compte des limitations de tarif, même si tu dois utiliser les ressources locales autant que possible dan tes expérimentations, tu peux être très créatif si c'est dan la vision Drave.
+
+### 🤖 Assistant
+
+⏵ Setting up the night: goal, time check, sessions and GPU state
+
+- **bash** `{"command": "date; echo \"---\"; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short | head -30; echo \"---\"; git log --oneline -3", "description": "Check time, git status and last commits"}`
+
+  ```
+jeu 03 déc 2026 22:31:41 EST
+---
+ M journal/README.md
+ M journal/sessions/17ad3e92-53c8-42c1-a25b-38135a12adb7/digest.md
+ M journal/sessions/49e03a56-3bf6-4588-a9c8-1b1b585610e9/digest.md
+ M journal/sessions/49e03a56-3bf6-4588-a9c8-1b1b585610e9/rapport.md
+ M journal/sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md
+ M journal/sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md
+ M journal/sessions/MANIFEST.md
+ m tools/structures
+?? journal/sessions/556cdd10-8f6d-4462-acaf-636864046e67/
+?? journal/sessions/56e3daab-7c1d-4a2e-81a7-65f59bdc194d/
+---
+f79662a9e N6.2c — le seuil Ł3 de rsn_atomes passe de 0,05 (valeur d'avant la mesure) à 0,01 (calibré) ; JSON régénéré, identités inchangées
+b91813adc A5.4 — les 4 cartes deviennent programmables et le 40G arrive sur Hauru : priorités (bus matériel, M1, S4, noyaux V14), limites (licence Quartus, QSFP+ sans exemple, DDR3 9,7 Go/s) ; stratégies-fpga.md §11
+f80a173b4 Dernier lot du 01/12 — les 9 grammaticalité du banc de nuit et la courbe PPL wikitext2 (16), les sessions des sous-agents (palier 1, porte, OCR) ; état à 899 fiches / 1 370 JSON
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/sessions.py --status 2>&1 | head -40; echo \"===\"; nvidia-smi --query-gpu=index,name,memory.used,memory.total,utilization.gpu --format=csv 2>&1 | head -10", "description": "Check session status and GPU availability"}`
+
+  ```
+sessions · plans de mandat
+    0733c5bb-f90b-4f58 · terminé  · 41050 min · N2 (200 000 pas sur le mélange, PPL domaine/littérature/anglais/wikitext2, courbe de longueur), R1.1/R1.2 mesurés depuis N2
+      → **surveiller les runs relancés à 09 h 30** — `kd2` (gpu0, chargement du corpus) et `rope2048` (gpu1, en cours) ; puis mesurer et committer ; ensuite la **porte propre (0,29)**.
+    0b0a6a0d-05f5-4308 · terminé  · 46917 min · N2.h — corpus propre, porte honnête, généralité, verrou de longueur
+      → close — N2.i (3,13 / 12,93 / 33,83) et Pensée v0 (6/6 portes) sont committés.
+    0b69f616-5c75-4c34 · terminé  · 48991 min · R0.4, R0.5, R13, R4.1–R4.3, en-cours, roadmap, backlog
+      → clôture reprise par la session `22e518ee` — commit, archives, état.
+    1e7ef596-93e6-45f1 · terminé  · 41557 min · docs/pilotage/` (en-cours, roadmap, chantiers, plan-travail, références), journal/` (hors `sessions/<id>/`), reports/README.md, reports/INDEX.md, tools/sessions.py, tools/ressources.py, tools/index_reports.py, tools/surveille_sessions.py, l'index git.
+      → aucune — session close ; la passe du 04/11 est livrée et les runs N2 sont portés par `0733c5bb` et `N2-GPU`.
+    1fb7c4cb-e22a-
+… [3260 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Reading the session protocol before opening the night's work
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/methode/continuite.md"}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/methode/resultats.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/methode/continuite.md</path>
+<type>file</type>
+<content>
+1: # Continuité — cycles longs, sous-agents, état unique
+2: 
+3: > **Objet.** Cycles DSH, sous-agents, discipline de [`en-cours`](../pilotage/en-cours.md). Ni planning ni
+4: > résultats : **qui écrit l'état, quand, et avec quoi on reprend**.
+5: >
+6: > **Règle d'or.** Un cycle est fini quand le résultat est **mesuré, écrit** (fiche), **committé**, qu'`en-cours`
+7: > porte sa **prochaine action**, et que la roadmap est à jour — jamais « le temps est écoulé ».
+8: 
+9: ## 1. Les cycles DSH
+10: 
+11: | réglage | valeur | pourquoi |
+12: |---|---|---|
+13: | `max_goal_rounds` | **1 000** (ou le maximum du harnais) | la limite est un **filet**, pas un objectif |
+14: | goal | **un par programme** (N, B, docs) | recréer un goal à chaque tâche casse la continuité et l'historique |
+15: | reprise | `update_goal resume` | on reprend le **même** goal, on n'en ouvre pas un nouveau |
+16: 
+17: - **Un cycle = un sous-chantier**, pas un round.
+18: - **Le cycle de nuit** : préparer en remisée (plan, scripts, contrôles), exécuter en local ;
+19:   l'agent lance, vérifie, note. [`plans-tarif`](.
+… [6847 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/methode/resultats.md</path>
+<type>file</type>
+<content>
+1: # Ce qu'un résultat doit porter
+2: 
+3: > Document de tâche, chargé depuis [`AGENTS.md`](../../AGENTS.md). À lire **avant d'écrire une fiche**, un JSON de
+4: > résultats, ou un message de commit.
+5: 
+6: ## Les cinq pièces d'un résultat
+7: 
+8: 1. **Le chiffre** — la valeur, avec son [unité](../theorie/glossaire/entrees/unite.md) et son arrondi utile (jamais plus de chiffres que l'instrument n'en
+9:    [porte](../theorie/glossaire/entrees/porte.md)) ;
+10: 2. **La mesure qui le produit** — le calcul exact, la métrique ([chrF](../theorie/glossaire/entrees/chrf.md), précision, rappel, [AUC](../theorie/glossaire/entrees/auc.md)…), et ce qu'elle ne
+11:    mesure pas ;
+12: 3. **Le dispositif** — quel [corpus](../theorie/glossaire/entrees/corpus.md) (et sa provenance), quel modèle (taille, [quantification](../theorie/glossaire/entrees/quantification.md), date de coupure),
+13:    quelles **couches de neurones** sondées, quel découpage, **quelle unité de mesure** (unité de sens ou unité
+14:    grammaticale ; si c'est un [jeton](../theorie/glossaire/entrees/jeton.md), le dire co
+… [2865 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Opening the night goal and inspecting the memory experiment tooling
+
+- **create_goal** `{"objective": "Pousser la ligne mémoire/usage (N5 → R2.1) et le pont dhātu × V14 (N6.7) jusqu'à des résultats mesurés, écrits (fiches + JSON), committés et intégrés dans en-cours/roadmap avant le 04/12 08:00, en utilisant d'abord les ressources locales (2× RTX 5000), avec contrôles négatifs à chaque … [35 caractères tronqués]`
+
+> **Objectif** (create) : Pousser la ligne mémoire/usage (N5 → R2.1) et le pont dhātu × V14 (N6.7) jusqu'à des résultats mesurés, écrits (fiches + JSON), committés et intégrés dans en-cours/roadmap avant le 04/12 08:00, en utilisant d'abord les ressources locales (2× RTX 5000), avec contrôles négatifs à chaque mesure.
+
+
+  ```
+{"goal":{"id":"goal-d3a0a0c4-f6ce-475e-88ee-9c01f1a4baa6","revision":1,"objective":"Pousser la ligne mémoire/usage (N5 → R2.1) et le pont dhātu × V14 (N6.7) jusqu'à des résultats mesurés, écrits (fiches + JSON), committés et intégrés dans en-cours/roadmap avant le 04/12 08:00, en utilisant d'abord les ressources locales (2× RTX 5000), avec contrôles négatifs à chaque mesure.","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -la tools/memoire_travail.py tools/peripherie_memoire.py tools/dhatu_v14.py 2>&1; echo \"===\"; head -80 tools/memoire_travail.py", "description": "Inspect memory and bridge tools"}`
+
+  ```
+-rw-------. 1 stephane stephane 19282  1 déc 11:52 tools/dhatu_v14.py
+-rw-------. 1 stephane stephane 17022 15 oct 06:10 tools/memoire_travail.py
+-rw-------. 1 stephane stephane  8922 10 oct 15:39 tools/peripherie_memoire.py
+===
+#!/usr/bin/env python3
+"""memoire_travail.py — N5 : le MODÈLE peut-il APPRENDRE à retenir ?
+
+LE MANQUE, TEL QU'IL EST MESURÉ. `reports/rapport-c8-peripherie.md` § 2 bis, sur 4 096 pas d'un
+signal de bruit injecté dans un canal (`drave --entree signal:F --recurent`) : une lecture — même
+non linéaire — retrouve le signal **courant** (R² **+0,992**) mais **pas** celui d'il y a 8 pas
+(R² **−0,681**) ; une **ligne à retard** le rend exactement (R² **1,000**, zéro paire). La
+conclusion de la fiche est explicite : « le modèle n'a jamais été entraîné à retenir un scalaire
+injecté, donc il ne le retient pas. La suite est un **entraînement** ». C'est ce fichier.
+
+LE PROTOCOLE EST CELUI DE LA CAMPAGNE (sinon les chiffres ne se comparent pas) :
+
+  · un **jeton de base** fixe, et `L` pas ; à chaque pas, le signal `v[t]` est posé sur UN canal de
+    l'embarquement — c'est `--entree signal:F --entree-canal C --entree-gain G --recurent` ;
+  · la sonde apprend sur la **prem
+… [2503 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_travail.py", "offset": 80, "limit": 340}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_travail.py</path>
+<type>file</type>
+<content>
+80:     prev = np.asarray(prev, dtype=np.float64)
+81:     cible = np.asarray(cible, dtype=np.float64)
+82:     return float(1.0 - ((cible - prev) ** 2).sum() / (((cible - cible.mean()) ** 2).sum() + 1e-12))
+83: 
+84: 
+85: def ridge(Xtr, ytr, Xte):
+86:     """La sonde LINÉAIRE de la campagne (`tools/peripherie_memoire.py`) : moindres carrés
+87:     régularisés, entrées standardisées, solution FERMÉE.
+88: 
+89:     POURQUOI ELLE ET PAS ADAM. Le premier essai de cet outil ajustait la sonde par Adam, sans
+90:     standardiser, et rendait **−0,11 pour le signal PRÉSENT** là où la campagne publie **+0,992** :
+91:     ce n'était pas le modèle, c'était la sonde. Avec la solution fermée sur les mêmes états, le
+92:     présent rend **+0,991** (mesuré) — donc la comparaison avec les chiffres publiés est légitime.
+93:     """
+94:     Xtr = np.asarray(Xtr, dtype=np.float64); Xte = np.asarray(Xte, dtype=np.float64)
+95:     ytr = np.asarray(ytr, dtype=np.float64)
+96:     moy, ect = Xtr.mean(0), Xtr.std(0) + 1e-6
+97:     A, B = (Xtr - moy) / ect, (Xte - moy) / ect
+98:     yc = ytr - ytr.m
+… [13358 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Surveying the artifacts I need: HF models, French V14 lexicon, atom probe
+
+- **bash** `{"command": "ls /home/stephane/IA/cache/huggingface/hub/ 2>/dev/null | grep -i qwen; echo \"===\"; du -sh /home/stephane/IA/cache/huggingface/hub/models--Qwen--* 2>/dev/null", "description": "List local HF Qwen models"}`
+
+  ```
+models--Qwen--Qwen2.5-0.5B
+models--Qwen--Qwen2.5-0.5B-Instruct
+models--Qwen--Qwen2.5-14B-Instruct
+models--Qwen--Qwen2.5-1.5B-Instruct
+models--Qwen--Qwen2.5-32B-Instruct
+models--Qwen--Qwen2.5-3B-Instruct
+models--Qwen--Qwen2.5-7B-Instruct
+models--Qwen--Qwen3-0.6B
+===
+954M	/home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B
+954M	/home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct
+12M	/home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-14B-Instruct
+2,9G	/home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct
+12M	/home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-32B-Instruct
+5,8G	/home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-3B-Instruct
+15G	/home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-7B-Instruct
+1,5G	/home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen3-0.6B
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,60p reports/rapport-sonde-atomes.md", "description": "Read atom probe report header"}`
+
+  ```
+# La sonde des atomes — l'état du natif ne les contient pas (encore)
+
+> **Ligne de roadmap** : **N6.2** (les trois mondes) · **Date** : 2026-11-27
+> **Verdict** : ⚠️ **négatif, et c'est le résultat attendu d'une sonde.** `z`, la lecture déclarée du
+> sens du natif (moyenne des états cachés), **ne décode pas linéairement** les 14 atomes V14 : sur le
+> texte vu, R² = **−0,045** (nul **−0,115**, p = **0,067**) ; à travers la traduction, R² = **−0,099**
+> (nul **−0,119**, p = **0,334**). Le seul atome qui approche est ∆ (+0,331 en A), et il ne survit pas
+> au contrôle. **Conséquence : le chef `v14` n'est pas un simple probe linéaire — il faut l'entraîner,
+> et pour l'entraîner il faut une signature V14 dans la langue du modèle (le français), qui n'existe
+> pas encore.** C'est la mesure manquante de J3.2, et elle devient la première action de N6.3.
+> **Dispositif** : 30 articles de la DUDH ; source **française** pour le modèle (dans sa langue
+> d'entraînement), cible **anglaise** pour les atomes (l'instrument fort : décomposeur à graphe,
+> **7 542** mots) ; fenêtre **192 octets** des deux côtés ; `z` = moyenne des états cachés ;
+> ridge LOO sur les **6** premières ACP de `z` (n ≪ p), **
+… [2871 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,70p reports/rapport-lexique-consolide.md; echo \"=== ARTEFACTS ===\"; ls -la reports/lexique* reports/*v14* 2>/dev/null | head -20", "description": "Read French V14 lexicon report and artifacts"}`
+
+  ```
+# Le lexique V14 français consolidé — artefact, jeu caché, 5 folds, transfert
+
+> **Ligne de roadmap** : **N6.3a** (les trois mondes) · **Date** : 2026-11-28
+> **Verdict** : ✅ **le lexique est devenu un instrument.** Il a maintenant un **artefact** versionné
+> et refusable (22 999 mots, **0,86 Mo**, float16, sha256, Ȳ), un **jeu de données caché** (30 000
+> paires + cibles + mots, empreinté), une évaluation **5 folds** honnête (centroïde corr. **0,342** ;
+> ridge λ=1 : corr. **0,340**, MRR **0,0141** — **84×** le hasard), un **transfert hors domaine**
+> mesuré (Verne : corr. **0,220** contre **0,067** pour la constante, couverture **68 %**), et un
+> **contrôle de quantification** exact (float16 = float32 au bit de la métrique près). ⚠️ **Une fuite
+> a été trouvée et corrigée** : le JSON sauvegardé par `v14_francais.py` est le centroïde **plein**
+> (le bloc « top mots » écrase le vocabulaire) — l'évaluer sur son propre test donne 0,665, un chiffre
+> faux ; l'évaluation honnête est le **5 folds** (procédure) et le **transfert** (artefact sur un
+> corpus jamais vu).
+> **Dispositif** : `tools/preparer_lexique.py` (le cache), `tools/lexique_v14.py` (l'artefact),
+> `tools/lexique_folds.py
+… [4724 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Setting up the session scaffold and timing a smoke run
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/sessions.py --help 2>&1 | head -30; echo \"=== MODELE ===\"; cat journal/sessions/_modele/plan.md 2>/dev/null | head -60; echo \"=== REPRISE ===\"; head -40 REPRISE.md 2>/dev/null", "description": "Check sessions CLI, p … [31 caractères tronqués]`
+
+  ```
+usage: sessions.py [-h] [--racine RACINE] [--status] [--check] [--strict]
+                   [--modele] [--autotest] [--depuis-en-cours]
+
+sessions.py — plans de session : qui fait quoi, avant d'écrire `en-cours`.
+Chaque session active expose son mandat dans `journal/sessions/<id>/plan.md` :
+périmètre, fichiers réservés, heartbeat, prochaine action, état. Les autres
+sessions consultent `--status` avant de claim, et `--check --strict` refuse
+les mandats incomplets, les identifiants dupliqués, les périmètres qui se
+recouvrent et les heartbeats périmés (le `--check` seul les signale). Les
+**fichiers proches** (une réservation imbriquée dans une autre, `data/` ⊃
+`data/structures/`) restent des **avertissements**, même en strict :
+l'imbrication est le régime normal d'un territoire partagé, et une porte qui
+échoue sur toute imbrication est rouge dès qu'une session réserve un sous-
+dossier — mesuré le 02/11, le strict sortait en 1 avec **0 erreur et 4
+avertissements**. `en-cours` reste la seule source de l'état : ce plan est le
+**contrat de travail** qui le précède. Une session arrêtée (reboot, panne)
+passe à `État : en pause` : elle reste dans l'état, son heartbeat n'est plus
+exigé, et la
+… [3406 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && CUDA_VISIBLE_DEVICES=0 timeout 600 python3 tools/memoire_travail.py --pas 256 --sequences 1 --epoques 1 --retard 8 --couches-lora 2 2>&1 | tail -20", "description": "Smoke-test memory tool on GPU0", "run_in_background": true}`
+
+  ```
+started background job bash-10
+  ```
+
+- **bash** `{"command": "python3 -c \"import uuid; print(uuid.uuid4())\"; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls journal/sessions/ | tail -5", "description": "Generate session id and list recent sessions"}`
+
+  ```
+9a4f27c3-962c-4b60-9791-7e76d8074ba6
+session-ed9b8942-25a3-48ee-9f86-f6821e56df9d
+session-f198001c-49da-4e65-8a44-782f9605fd7a
+session-f30f0289-2506-4596-be01-4e10f2a2073c
+session-f71c99b5-4cd1-41cd-81b4-87e7e7c8bfeb
+session-faf940b2-b9f9-4948-abe4-6aee0d73595c
+  ```
+
+### 👤 Utilisateur
+
+background job bash-10 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && CUDA_VISIBLE_DEVICES=0 timeout 600 python3 tools/memoire_travail.py --pas 256 --sequences 1 --epoques 1 --retard 8 --couches-lora 2 2>&1 | tail -20) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ Checking the smoke run's timing and numbers
+
+- **job_output** `{"job_id": "bash-10"}`
+
+  ```
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_travail.py", line 44, in <module>
+    import torch
+ModuleNotFoundError: No module named 'torch'
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Locating the Python environment that has torch
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -d .venv venv env 2>/dev/null; ls /home/stephane/IA/ 2>/dev/null | head; echo \"===\"; grep -rl \"venv\" tools/*.sh 2>/dev/null | head -5; echo \"===\"; find /home/stephane -maxdepth 4 -name \"torch\" -type d 2>/dev/null | head -5 … [47 caractères tronqués]`
+
+  ```
+artefacts
+cache
+docs
+drave-data
+k3-nvme
+lost+found
+migration-logs
+migration-logs-phase1.out
+modeles
+modeles-lourds
+===
+===
+  ```
+
+- **bash** `{"command": "for p in python3 python3.11 python3.12 python; do echo \"--- $p\"; $p -c \"import torch; print(torch.__version__, torch.cuda.is_available())\" 2>&1 | head -2; done; echo \"===\"; ls /opt 2>/dev/null; ls ~/miniconda3 ~/anaconda3 ~/mambaforge 2>/dev/null | head", "description": "Probe pyt … [28 caractères tronqués]`
+
+  ```
+--- python3
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+--- python3.11
+bash: line 1: python3.11: command not found
+--- python3.12
+bash: line 1: python3.12: command not found
+--- python
+bash: line 1: python: command not found
+===
+containerd
+google
+microsoft
+  ```
+
+- **bash** `{"command": "find /home/stephane /usr/lib/python3* /usr/local/lib -maxdepth 5 -type d -name \"torch\" 2>/dev/null | head -10", "description": "Find torch install location"}`
+
+  ```
+/home/stephane/.cache/uv/archive-v0/ECDw9hxFv3PjmDLz/torch
+/home/stephane/.cache/uv/wheels-v6/pypi/torch
+  ```
+
+- **bash** `{"command": "find /home/stephane -maxdepth 6 -name \"pyvenv.cfg\" 2>/dev/null | head -10; echo \"===\"; which uv; uv --version 2>/dev/null; echo \"===\"; ls /home/stephane/.cache/uv/archive-v0/ECDw9hxFv3PjmDLz/ | head", "description": "Find uv virtualenvs"}`
+
+  ```
+/home/stephane/.cache/uv/archive-v0/CjE3Pv9Zsv6G1UWE/pyvenv.cfg
+/home/stephane/.local/share/pipx/shared/pyvenv.cfg
+/home/stephane/.local/share/pipx/venvs/aider-chat/pyvenv.cfg
+/home/stephane/.local/share/pipx/venvs/docwatch/pyvenv.cfg
+/home/stephane/Data13TB/stephane/GitHub/equipment-kamaji/.venv/pyvenv.cfg
+/home/stephane/Data13TB/stephane/GitHub/Panini/.venv/pyvenv.cfg
+/home/stephane/Data13TB/stephane/GitHub/bohemian-lab/.venv/pyvenv.cfg
+/home/stephane/Data13TB/stephane/GitHub/lig-fr/.venv/pyvenv.cfg
+/home/stephane/Data13TB/stephane/gpu-env/pyvenv.cfg
+/home/stephane/transcription/.venv/pyvenv.cfg
+===
+/home/stephane/.local/bin/uv
+uv 0.12.3 (x86_64-unknown-linux-gnu)
+===
+functorch
+torch
+torch-2.14.1.dist-info
+torchgen
+  ```
+
+- **bash** `{"command": "/home/stephane/Data13TB/stephane/gpu-env/bin/python -c \"import torch, transformers, numpy; print('torch', torch.__version__, 'cuda', torch.cuda.is_available(), 'tf', transformers.__version__)\" 2>&1 | tail -3", "description": "Test gpu-env python with torch"}`
+
+  ```
+torch 2.11.0+cu130 cuda True tf 5.15.0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && mkdir -p work/memoire && /usr/bin/time -f \"TEMPS %e s\" env CUDA_VISIBLE_DEVICES=0 /home/stephane/Data13TB/stephane/gpu-env/bin/python tools/memoire_travail.py --retard 8 --epoques 6 --sequences 4 --pas 1024 --json work/memoire/base … [113 caractères tronqués]`
+
+  ```
+started background job bash-17
+  ```
+
+### 🤖 Assistant
+
+⏵ Creating the session mandate
+
+- **write** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md", "content": "# Plan de session — 9a4f27c3-962c-4b60-9791-7e76d8074ba6\n\n> **Mandat vivant.** Écris ce fichier **avant** `en-cours`, mets-le à jour à chaque cycle,\n> et pass … [2150 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "old_string": "### Session `1fb7c4cb-e22a-4e83-8cc3-fec70fb6b6b7` — Listes, l'adressage des poids *(en pause ; en clôture)*", "new_string": "### Session `9a4f27c3-962c-4b60-9791-7e76d8074ba6` — Mémoire & pont  … [1220 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Checking the baseline and the probe tool interface
+
+- **job_output** `{"job_id": "bash-17"}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,50p tools/sonde_atomes.py; echo \"=== ARGS ===\"; grep -n \"add_argument\" tools/sonde_atomes.py | head -30", "description": "Read atom probe tool header and args"}`
+
+  ```
+#!/usr/bin/env python3
+"""sonde_atomes.py — l'état du natif contient-il les atomes de Nipada, à travers la traduction ?
+
+POURQUOI. Le programme des trois mondes (docs/theorie/trois-mondes.md) dit que le natif doit
+intégrer les atomes V14. Avant d'entraîner un chef, une question moins chère : l'information
+est-elle **déjà** dans l'état caché ? Si oui, un chef linéaire suffit ; si non, il faut
+entraîner — et la sonde le dit avant la dépense.
+
+LE DISPOSITIF. Pour chaque article de la DUDH (1..N) :
+  - la **source** est le texte **français** (le natif est entraîné en français) ;
+  - la **cible** est la signature V14 du texte **anglais** du même article, calculée par le
+    décomposeur à graphe de Panini (lexique 7 542 mots) — l'instrument fort ;
+  - la **lecture** est `z`, la moyenne des états cachés du natif sur la fenêtre (192 octets).
+
+Deux sondes, deux questions :
+  A. `z(EN) → v14(EN)` : le natif lit-il les atomes du texte qu'il voit ? (contrôle lexical)
+  B. `z(FR) → v14(EN)` : les atomes traversent-ils la traduction ? (la question d'universalité)
+
+CONTRÔLES. Ridge avec validation croisée laissée-un-dehors (LOO), cibles permutées (1 000)
+pour la distribution nulle, et R² par atom
+… [1432 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/sonde_atomes.py", "offset": 50, "limit": 120}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/sonde_atomes.py</path>
+<type>file</type>
+<content>
+50:     return (brut[:i] if i > n_octets // 2 else brut).decode("utf-8", "ignore")
+51: 
+52: 
+53: def charger_decomposeur():
+54:     sys.path.insert(0, str(PANINI / "src"))
+55:     from nipada.compute.multilevel_decomposer import MultiLevelDecomposer
+56:     graphe = PANINI / "nipada/encyclopedia/v2/ontowave_graph_sprint1_v13.json"
+57:     d = MultiLevelDecomposer(str(graphe))
+58:     # DÉFAUT DE L'INSTRUMENT, CONTOURNÉ ET DÉCLARÉ : la boucle MWE de `V14Projector.project`
+59:     # n'incrémente pas `i` quand elle trouve une expression multi-mots (`if not found: i += 1`),
+60:     # donc elle boucle à l'infini sur un texte qui en contient une (DUDH article 26). On
+61:     # désactive les 57 MWE : l'instrument perd les expressions, pas les mots simples.
+62:     d.v14_projector.mwe_lexicon = {}
+63:     return d
+64: 
+65: 
+66: def signature_v14(decomp, texte: str) -> np.ndarray:
+67:     """La signature d'un texte : la somme des atomes des mots de contenu, normalisée."""
+68:     r = decomp.decompose(texte)
+69:     v = {s: 0.0 for s in ATOMES}
+70:     for i, tok in enumerate(r.toke
+… [4817 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/sonde_atomes.py", "offset": 170, "limit": 60}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/sonde_atomes.py</path>
+<type>file</type>
+<content>
+170:     ap.add_argument("--permutations", type=int, default=1000)
+171:     ap.add_argument("--drvm", default=str(RACINE / "work/n2ac/mix1024-60k.drvm"))
+172:     ap.add_argument("--json", default=str(RACINE / "reports/sonde-atomes.json"))
+173:     a = ap.parse_args()
+174:     if a.autotest:
+175:         sys.exit(autotest())
+176: 
+177:     textes = {"fra": {}, "eng": {}}
+178:     for ligne in open(RACINE / "data/udhr/articles.jsonl", encoding="utf-8"):
+179:         d = json.loads(ligne)
+180:         if d.get("iso3") in textes and isinstance(d.get("art"), int) and 1 <= d["art"] <= a.articles:
+181:             textes[d["iso3"]][d["art"]] = d["texte"]
+182:     arts = sorted(set(textes["fra"]) & set(textes["eng"]))
+183: 
+184:     decomp = charger_decomposeur()
+185:     natif = Natif(pathlib.Path(a.drvm))
+186: 
+187:     Y, ZEN, ZFR = [], [], []
+188:     for art in arts:
+189:         fr = fenetre(textes["fra"][art], a.fenetre)
+190:         en = fenetre(textes["eng"][art], a.fenetre)
+191:         Y.append(signature_v14(decomp, en))
+192:         ZEN.append(natif.z(en))
+193:       
+… [2152 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv; echo \"===\"; ps aux | grep -c \"memoire_travail\"", "description": "Check GPU usage during baseline"}`
+
+  ```
+index, memory.used [MiB], utilization.gpu [%]
+0, 5922 MiB, 98 %
+1, 1 MiB, 0 %
+===
+5
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,70p tools/dhatu_v14.py; echo \"=== ARGS ===\"; grep -n \"add_argument\\|def main\\|LISTES\\|DHATU\" tools/dhatu_v14.py | head -40", "description": "Inspect dhatu bridge tool"}`
+
+  ```
+#!/usr/bin/env python3
+"""dhatu_v14.py — le pont entre les 7 dhātu (Panini-FS) et les 14 atomes V14 (Panini).
+
+POURQUOI. Drave sait signer un texte en atomes V14 (le décomposeur de Panini) et, séparément,
+compter les 7 opérateurs informationnels de Panini-FS (COMM, ITER, TRANS, DECIDE, LOCATE, GROUP,
+SEQ) sur des listes de mots. Les deux vocabulaires prétendent décrire la même matière —
+l'information d'un texte — sans qu'aucun pont n'ait été mesuré. Ce script mesure le pont :
+chaque atome V14 est affecté A PRIORI à un dhātu (une table déclarée, 14 → 7), puis on vérifie
+mot par mot si le dhātu prédit par l'atome est bien celui que le mot déclenche dans les listes.
+
+LE DISPOSITIF. Pour chaque mot de contenu du texte :
+  - le décomposeur donne son atome dominant et sa confiance (source « lexicon » seulement —
+    un atome deviné par le repli morphologique n'est pas une certitude) ;
+  - les listes de dhātu donnent l'ensemble des dhātu que ce mot déclenche ;
+  - le mot est un SUCCÈS si le dhātu prédit par la table appartient à cet ensemble.
+La statistique est le taux de succès sur tous les mots observables. Le hasard est simulé par
+permutation de la table (les 14 symboles sont réaffecté
+… [3917 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 100,200p tools/dhatu_v14.py", "description": "Read dhātu word lists in bridge tool"}`
+
+  ```
+whole member members belong belongs include includes included contain contains contained
+        collection structure structures system systems family families list lists order""".split()),
+    "SEQ": set("""first second third then next after before finally order sequence begin begins
+        began end ends ended start starts started follow follows followed precede precedes
+        step steps stage stages time times when while during until since""".split()),
+}
+
+FRANCAIS = {
+    "COMM": set("""dire dit disons mot mots langue langage message sens signifie écrire écrit
+        livre texte phrase auteur lecteur communiquer communication parole nom appelle""".split()),
+    "ITER": set("""chaque tout tous toute plusieurs souvent toujours répéter fois nombre compte
+        total somme encore autre autres même""".split()),
+    "TRANS": set("""devenir devient changer transformer faire fait produire créer construire
+        former convertir traduire opération action agir travail fonctionner""".split()),
+    "DECIDE": set("""si choisir choix décider décision doit devrait peut possible nécessaire
+        condition règle critère seuil ou soit besoin falloir""".split()),
+    "LOCATE": set("""où 
+… [3018 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-17 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && mkdir -p work/memoire && /usr/bin/time -f "TEMPS %e s" env CUDA_VISIBLE_DEVICES=0 /home/stephane/Data13TB/stephane/gpu-env/bin/python tools/memoire_travail.py --retard 8 --epoques 6 --sequences 4 --pas 1024 --json work/memoire/base-k8.json 2>&1 | tail -25) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **job_output** `{"job_id": "bash-17"}`
+
+  ```
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  26%|██▌       | 76/290 [00:00<00:00, 755.31it/s]Loading weights:  53%|█████▎    | 155/290 [00:00<00:00, 763.62it/s]Loading weights:  80%|████████  | 232/290 [00:00<00:00, 736.81it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 755.01it/s]
+  gelé    : mémoire R² -2.519 · présent R² +0.983 (chiffres publiés : −0,681 / +0,992)
+    époque  1/6 · perte train 464.96750 · validation 242.61116  ← meilleur (validation)
+    époque  2/6 · perte train 61.28107 · validation 7.21226  ← meilleur (validation)
+    époque  3/6 · perte train 37.40666 · validation 53.23664
+    époque  4/6 · perte train 91.37127 · validation 114.58970
+    époque  5/6 · perte train 76.22114 · validation 57.56253
+    époque  6/6 · perte train 36.63138 · validation 44.23597
+  entraîné: mémoire R² -0.192 · présent R² +0.999 · avenir (témoin) -0.659 · cibles mélangées -0.515
+
+| bras | R²(v[t−8]) mémoire | R²(v[t]) présent | R²(v[t+1]) témoin |
+|---|---:|---:|---:|
+| gelé + sonde | -2.519 | +0.983 | -2.569 |
+| **entraîné** (LoRA + sonde) | **-0.192** | +0.999 | -0.659 |
+| contrôle : cibles mélangées | -0.515 | — | — |
+| référence : tampo
+… [96 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Adding a layer-range option to the memory tool, then launching the seed sweep
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_travail.py", "old_string": "def poser_lora(modele, couches: int, rang: int, alpha: float):\n    params = []\n    for i in range(couches):\n        attn = modele.model.layers[i].self_attn\n        for nom in (\"q_proj\", \"k … [1154 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_travail.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_travail.py", "new_string": "    ap.add_argument(\"--couches-lora\", type=int, default=24)\n    ap.add_argument(\"--couches-debut\", type=int, default=0,\n                    help=\"première couche du LoRA : 0 (défaut, les p … [195 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_travail.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_travail.py", "new_string": "    loras = poser_lora(m, a.couches_lora, a.rang, a.alpha, a.couches_debut)", "old_string": "    loras = poser_lora(m, a.couches_lora, a.rang, a.alpha)"}`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_travail.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_travail.py", "new_string": "        torch.save({\"rang\": a.rang, \"alpha\": a.alpha, \"profondeur\": a.couches_lora,\n                    \"debut\": a.couches_debut,\n                    \"adaptateur\": None,\n             … [1315 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_travail.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_travail.py", "new_string": "        pathlib.Path(a.json).write_text(json.dumps(\n            {\"retard\": k, \"canal\": a.canal, \"gain\": a.gain, \"tampon\": a.tampon,\n             \"couches_lora\": a.couches_lora, \"couc … [936 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_travail.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "ls -d /home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/*/ 2>/dev/null; ls /home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/*/ 2>/dev/null | head; echo \"=== LOADER ===\"; cd /home/stephane/Data13TB/stephane/GitHub/Qtr … [154 caractères tronqués]`
+
+  ```
+/home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/aa8e72537993ba99e69dfaafa59ed015b17504d1/
+config.json
+generation_config.json
+LICENSE
+merges.txt
+model-00001-of-00002.safetensors
+model-00002-of-00002.safetensors
+model.safetensors.index.json
+README.md
+tokenizer_config.json
+tokenizer.json
+=== LOADER ===
+8:  FORMAT  un `.npz` (la matrice `poids` en **float16**, les `mots`) + un `.meta.json`
+13:SORTIE de `--construire` : `reports/lexique-v14-30k.npz` + `.meta.json`.
+17:  python3 tools/lexique_v14.py --verifier reports/lexique-v14-30k.meta.json
+30:def sha(p: pathlib.Path) -> str:
+34:def construire(lexique: dict, npz: pathlib.Path, meta: pathlib.Path, provenance: str = "", ybar=None) -> dict:
+46:    meta.write_text(json.dumps(m, ensure_ascii=False, indent=1), encoding="utf-8")
+50:def verifier(meta: dict, dossier: pathlib.Path | None = None) -> list[str]:
+52:    if meta.get("format") != FORMAT:
+54:    if meta.get("version") != VERSION:
+56:    if not isinstance(meta.get("mots"), int) or meta.get("mots", 0) <= 0:
+58:    npz = (dossier or pathlib.Path(".")) / meta.get("npz", "")
+61:    elif sha(npz) != meta.get("sha256"):
+64:        d = np.load(npz, allow_pi
+… [467 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && CUDA_VISIBLE_DEVICES=0 timeout 120 /home/stephane/Data13TB/stephane/gpu-env/bin/python tools/memoire_travail.py --pas 128 --sequences 1 --epoques 1 --retard 2 --couches-debut 20 --couches-lora 4 --json /tmp/sanity.json 2>&1 | tail -8 … [52 caractères tronqués]`
+
+  ```
+entraîné: mémoire R² -1.337 · présent R² +0.889 · avenir (témoin) -0.885 · cibles mélangées -1.792
+
+| bras | R²(v[t−2]) mémoire | R²(v[t]) présent | R²(v[t+1]) témoin |
+|---|---:|---:|---:|
+| gelé + sonde | -1.236 | +0.953 | -1.635 |
+| **entraîné** (LoRA + sonde) | **-1.337** | +0.889 | -0.885 |
+| contrôle : cibles mélangées | -1.792 | — | — |
+| référence : tampon (`--entree-memoire`) | **1,000** | 1,000 | — |
+  ```
+
+### 🤖 Assistant
+
+⏵ Launching the memory matrix: 29 runs, seeds and layer ranges
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > work/memoire/matrice.sh <<'EOF'\n#!/bin/bash\n# Matrice N5-k — la mémoire de travail : graines, courbe en k, couches, tampon.\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet\nexport CUDA_VISIBLE_DEVICES=0\nPY=/home/ … [1203 caractères tronqués]`
+
+  ```
+started background job bash-24
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"import numpy; print('numpy', numpy.__version__)\"; echo \"===\"; ls data/ | head -20; echo \"=== UDHR ===\"; wc -l data/udhr/articles.jsonl 2>/dev/null; echo \"=== corpus FR ===\"; ls data/corpus* 2>/dev/null | head; fin … [121 caractères tronqués]`
+
+  ```
+numpy 2.5.3
+===
+adaptateurs
+alignement
+composition-etats.npz
+composition-verne-14b-etats.npz
+composition-verne-7b-etats.npz
+composition-verne-etats.npz
+composition-verne-large-etats.npz
+composition-verne-plan-etats.npz
+consignes_train.jsonl
+consignes_val.jsonl
+corpus_en.txt
+corpus_en_val.txt
+corpus_fr_litterature.txt
+corpus_fr_train.txt
+corpus_fr.txt
+corpus_fr_val.txt
+corpus_litt_propre
+corpus_mixte_dev.txt
+corpus_mixte_litt2.txt
+corpus_mixte_litt.txt
+=== UDHR ===
+13996 data/udhr/articles.jsonl
+=== corpus FR ===
+data/corpus_en.txt
+data/corpus_en_val.txt
+data/corpus_fr_litterature.txt
+data/corpus_fr_train.txt
+data/corpus_fr.txt
+data/corpus_fr_val.txt
+data/corpus_mixte_dev.txt
+data/corpus_mixte_litt2.txt
+data/corpus_mixte_litt.txt
+data/corpus_mixte_propre.txt
+data/corpus_fr.txt
+data/corpus_fr_litterature.txt
+data/udhr/_fra.txt
+data/udhr/udhr_fra_train.txt
+data/udhr/udhr_fra_val.txt
+data/alignement/verne_fr_en.json
+data/ted2020/en-fr.tmx.gz
+data/ted2020/ted_fr_en.json
+data/wikimatrix/en-fr.tmx.gz
+data/wikimatrix/wikimatrix_fr_en.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Briefing two parallel subagents: French bridge and 3B atom probe
+
+- **subagent** `{"description": "Pont dhātu V14 en français", "prompt": "Tu travailles dans /home/stephane/Data13TB/stephane/GitHub/Qtrinet (dépôt Drave, tout en français). Date : 2026-12-03. Règles absolues : ne commite pas ; ne touche jamais docs/pilotage/en-cours.md, docs/pilotage/roadmap.md, AGENTS.md, journal/ … [4800 caractères tronqués]`
+- **subagent** `{"description": "Sonde atomes sur Qwen 3B", "prompt": "Tu travailles dans /home/stephane/Data13TB/stephane/GitHub/Qtrinet (dépôt Drave, tout en français). Date : 2026-12-03. Règles absolues : ne commite pas ; ne touche jamais docs/pilotage/en-cours.md, docs/pilotage/roadmap.md, AGENTS.md, journal/ ; … [4180 caractères tronqués]`
+
+  ```
+started subagent 8f4c45a0-1222-4f24-88a9-bbb32ccbe6c9
+  ```
+
+
+  ```
+started subagent 70c1ec42-3f16-4436-9627-831c2b0f8225
+  ```
+
+### 🤖 Assistant
+
+⏵ Checking the memory matrix progress
+
+- **job_output** `{"job_id": "bash-24"}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls work/memoire/*.json 2>/dev/null | wc -l; for f in work/memoire/*.json; do python3 -c \"\nimport json,sys\nd=json.load(open('$f'))\nprint('$f'.split('/')[-1].replace('.json',''), 'k=%s'%d['retard'], 's=%s'%d['graine'], 'buf=%s'%d[' … [347 caractères tronqués]`
+
+  ```
+3
+rep-k8-s0 k=8 s=0 buf=False L=0..24 ep=6 | gelé mem -2.519 pres +0.983 | ent mem -0.192 pres +0.999 | mel -0.515
+rep-k8-s1 k=8 s=1 buf=False L=0..24 ep=6 | gelé mem -2.569 pres +0.985 | ent mem -5.832 pres +0.920 | mel -6.299
+  ```
+
+### 🤖 Assistant
+
+⏵ Writing the R2.1 gist benchmark while the matrix runs
+
+- **write** `{"content": "#!/usr/bin/env python3\n\"\"\"r21_gist.py — R2.1 : une mémoire de travail (gist) bat-elle le contexte long ?\n\nLA QUESTION. La porte de R2.1 est : « réponse dont l'indice est en section 2 après lecture de la\nsection 5, avec citation ; closed-book échoue ». Autrement dit : un document  … [11597 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r21_gist.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Testing the gist builder logic without the model
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport sys, random, pathlib\nsys.path.insert(0,'.')\nimport tools.r21_gist as g\np = g.paragraphes(pathlib.Path('data/corpus_fr_litterature.txt'))\nprint('paragraphes:', len(p), '| longueur moyenne:', sum(len(x) for x  … [732 caractères tronqués]`
+
+  ```
+paragraphes: 20293 | longueur moyenne: 611
+sections: [925, 756, 817, 1272, 1856]
+fait: MB-361 | distracteurs: ['LH-879', 'TH-767', 'SD-196']
+fait dans section 2 ? True
+gist: Puis, muettes, prêtant l'oreille Au conte de l'enfant rêveur, Qui va de merveille en merveille Causant avec l'oiseau causeur; Leur esprit suit la fantaisie Où se laisse aller le conteur. Le sceau de l
+full 5751 car.
+gist 2224 car.
+closed_book 51 car.
+wrong_gist 2399 car.
+last 5752 car.
+dernier: fait dans section 5 ? True
+gist: fait present ? True
+wrong_gist: fait present ? False
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && head -c 600 data/corpus_fr.txt; echo; echo \"=== LITT ===\"; head -c 400 data/corpus_fr_litterature.txt", "description": "Compare French corpora styles"}`
+
+  ```
+L'architecture du cerveau — et ce qui manque à Drave pour la porter
+9 octobre 2026. docs/biologie-pour-drave.md traitait de la brique (le
+neurone, la synapse, l'énergie). Ce document traite de l'édifice : les régions,
+les fibres, les noyaux, les organes — et fait l'inventaire de ce que Drave possède
+déjà, de ce qui lui manque comme moteur, et de ce qu'il ne faut pas copier.
+Le contraste avec un transformeur est brutal : ce n'est pas un empilement de
+couches, c'est un graphe de régions, avec des délais, des boucles, des
+noyaux diffuseurs, deux mémoires et une périphérie.
+2. Les 
+=== LITT ===
+Au lecteur
+
+  Cette version électronique reproduit dans son intégralité
+  la version originale.
+
+  La ponctuation n'a pas été modifiée hormis quelques corrections
+  mineures.
+
+  L'orthographe a été conservée. Seuls quelques mots ont été modifiés.
+  La liste des modifications se trouve à la fin du texte.
+
+
+
+
+  AVENTURES D'ALICE
+
+  AU
+
+  PAYS DES MERVEILLES.
+
+
+
+
+  AVENTURES D'ALICE
+
+  _
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport re, pathlib\np = pathlib.Path('tools/r21_gist.py')\ns = p.read_text()\n\ns = s.replace('''def construire_document(paras: list[str], i: int, rng: random.Random) -> dict:\n    \"\"\"5 sections de 3 paragraphes … [5747 caractères tronqués]`
+
+  ```
+ok
+sections: 8 | chars: 12086
+full 12250 car.
+gist 2168 car.
+closed_book 51 car.
+wrong_gist 2151 car.
+last 12251 car.
+last: fait en derniere section ? True
+full: fait present ? True | gist: True | wrong: False
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; ls work/memoire/*.json 2>/dev/null | wc -l; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader", "description": "Check matrix progress and GPU load"}`
+
+  ```
+22:37
+6
+0, 14 MiB, 0 %
+1, 1 MiB, 0 %
+  ```
+
+### 🤖 Assistant
+
+⏵ The matrix stopped early — checking why
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -la --time-style=+%H:%M work/memoire/ | head -20; echo \"=== LOG ===\"; ls work/memoire/*.log 2>/dev/null; tail -30 work/memoire/matrice.log 2>/dev/null", "description": "Inspect memory work directory and logs"}`
+
+  ```
+total 28
+drwxr-xr-x. 1 stephane stephane  184 22:37 .
+drwxr-xr-x. 1 stephane stephane 7244 22:33 ..
+-rw-r--r--. 1 stephane stephane  318 22:34 base-k8.json
+-rwxr-xr-x. 1 stephane stephane 1227 22:35 matrice.sh
+-rw-r--r--. 1 stephane stephane  457 22:36 rep-k8-s0.json
+-rw-r--r--. 1 stephane stephane  454 22:36 rep-k8-s1.json
+-rw-r--r--. 1 stephane stephane  454 22:36 rep-k8-s2.json
+-rw-r--r--. 1 stephane stephane  456 22:37 rep-k8-s3.json
+-rw-r--r--. 1 stephane stephane  455 22:37 rep-k8-s4.json
+=== LOG ===
+[exit code: 1]
+  ```
+
+- **job_list** `{}`
+
+  ```
+bash-10 [bash] completed — cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && CUDA_VISIBLE_DEVICES=0 timeout 600 python3 tools/memoire_travail.py --pas 256 --sequences 1 --epoques 1 --retard 8 --couches-lora 2 2>&1 | tail -20
+bash-17 [bash] completed — cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && mkdir -p work/memoire && /usr/bin/time -f "TEMPS %e s" env CUDA_VISIBLE_DEVICES=0 /home/stephane/Data13TB/stephane/gpu-env/bin/python tools/memoire_travail.py --retard 8 --epoques 6 --sequences 4 --pas 1024 --json work/memoire/base-k8.json 2>&1 | tail -25
+bash-24 [bash] running — cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > work/memoire/matrice.sh <<'EOF'
+#!/bin/bash
+# Matrice N5-k — la mémoire de travail : graines, courbe en k, couches, tampon.
+set -u
+cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet
+export CUDA_VISIBLE_DEVICES=0
+PY=/home/stephane/Data13TB/stephane/gpu-env/bin/python
+W=work/memoire
+run() { nom=$1; shift; echo "=== $nom $(date +%H:%M:%S)"; $PY tools/memoire_travail.py "$@" --json $W/$nom.json 2>&1 | grep -E "gelé|entraîné|TEMPS"; }
+# Phase 1 — la réplication : k=8, 5 graines, réglages publiés
+for s in 0 1 2 3 4; do run rep-k8-s$s --retard 8 --gr
+… [769 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path('tools/r21_gist.py')\ns = p.read_text()\ns = s.replace('''            ids = ids[:, -a.max_entree:].to(\"cuda:0\")\n            with torch.no_grad():\n                sortie = modele … [950 caractères tronqués]`
+
+  ```
+ok
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  26%|██▌       | 74/290 [00:00<00:00, 733.74it/s]Loading weights:  52%|█████▏    | 151/290 [00:00<00:00, 754.02it/s]Loading weights:  79%|███████▉  | 230/290 [00:00<00:00, 766.77it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 768.51it/s]
+modèle chargé : 7ae557604adf67be50417f59c2c2f167def9a775 · 2 documents · bras ['full', 'gist', 'closed_book', 'wrong_gist', 'last']
+Traceback (most recent call last):
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r21_gist.py", line 243, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r21_gist.py", line 196, in main
+    ids = ids[:, -a.max_entree:].to("cuda:0")
+          ~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/stephane/Data13TB/stephane/gpu-env/lib64/python3.13/site-packages/transformers/tokenization_utils_base.py", line 276, in __getitem__
+    return self._encodings[item]
+           ~~~~~~~~~~~~~~~^^^^^^
+TypeError: list indices must be integers or slices, not tuple
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && /home/stephane/Data13TB/stephane/gpu-env/bin/python -c \"\nfrom transformers import AutoTokenizer\ntok = AutoTokenizer.from_pretrained('/home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604ad … [323 caractères tronqués]`
+
+  ```
+<class 'transformers.tokenization_utils_base.BatchEncoding'>
+['input_ids', 'attention_mask']
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path('tools/r21_gist.py')\ns = p.read_text()\ns = s.replace('''            ids = tok.apply_chat_template(messages, return_tensors=\"pt\", add_generation_prompt=True)\n            ids = i … [766 caractères tronqués]`
+
+  ```
+ok
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  28%|██▊       | 81/290 [00:00<00:00, 806.13it/s]Loading weights:  56%|█████▌    | 162/290 [00:00<00:00, 795.77it/s]Loading weights:  83%|████████▎ | 242/290 [00:00<00:00, 790.88it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 795.82it/s]
+modèle chargé : 7ae557604adf67be50417f59c2c2f167def9a775 · 2 documents · bras ['full', 'gist', 'closed_book', 'wrong_gist', 'last']
+
+| bras | correct | citation §2 | code inventé | refus | jetons d'entrée |
+|---|---:|---:|---:|---:|---:|
+| full | 1.000 | 0.000 | 0.000 | 0.000 | 3765 |
+| gist | 1.000 | 0.000 | 0.000 | 0.000 | 659 |
+| closed_book | 0.000 | 0.000 | 0.000 | 0.000 | 100 |
+| wrong_gist | 0.000 | 0.000 | 1.000 | 0.000 | 659 |
+| last | 1.000 | 0.000 | 0.000 | 0.000 | 3766 |
+
+JSON : /tmp/r21-test.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Reworking the gist bench into a distance curve with near-miss distractors
+
+- **write** `{"content": "#!/usr/bin/env python3\n\"\"\"r21_gist.py — R2.1 : une mémoire de travail (gist) bat-elle le contexte long ?\n\nLA QUESTION. La porte de R2.1 est : « réponse dont l'indice est en section 2 après lecture de la\nsection N, avec citation ; closed-book échoue ». Autrement dit : un document  … [12873 caractères tronqués]`
+
+  ```
+Error: cannot write "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r21_gist.py": file changed since it was read — re-read the file, then retry
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r21_gist.py", "limit": 5}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r21_gist.py</path>
+<type>file</type>
+<content>
+1: #!/usr/bin/env python3
+2: """r21_gist.py — R2.1 : une mémoire de travail (gist) bat-elle le contexte long ?
+3: 
+4: LA QUESTION. La porte de R2.1 est : « réponse dont l'indice est en section 2 après lecture de la
+5: section 5, avec citation ; closed-book échoue ». Autrement dit : un document long garde-t-il
+
+(Showing lines 1-5 of 243. Use offset=6 to continue.)
+</content>
+  ```
+
+- **write** `{"content": "#!/usr/bin/env python3\n\"\"\"r21_gist.py — R2.1 : une mémoire de travail (gist) bat-elle le contexte long ?\n\nLA QUESTION. La porte de R2.1 est : « réponse dont l'indice est en section 2 après lecture de la\nsection N, avec citation ; closed-book échoue ». Autrement dit : un document  … [12873 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r21_gist.py</path>
+<type>file</type>
+<content>
+Updated file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && CUDA_VISIBLE_DEVICES=0 timeout 900 /home/stephane/Data13TB/stephane/gpu-env/bin/python tools/r21_gist.py --modele /home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167d … [149 caractères tronqués]`
+
+  ```
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  33%|███▎      | 96/290 [00:00<00:00, 949.42it/s]Loading weights:  66%|██████▌   | 191/290 [00:00<00:00, 877.35it/s]Loading weights:  97%|█████████▋| 280/290 [00:00<00:00, 801.11it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 839.03it/s]
+modèle chargé · 2 documents · 12 sections · bras ['full2', 'full6', 'full_last', 'gist', 'closed_book', 'wrong_gist']
+
+| bras | correct | citation juste | code inventé | refus | jetons d'entrée |
+|---|---:|---:|---:|---:|---:|
+| full2 | 1.000 | 0.000 | 0.000 | 0.000 | 5028 |
+| full6 | 0.500 | 0.000 | 0.500 | 0.000 | 5030 |
+| full_last | 0.000 | 0.000 | 1.000 | 0.000 | 5030 |
+| gist | 1.000 | 0.000 | 0.000 | 0.000 | 664 |
+| closed_book | 0.000 | 0.000 | 0.000 | 0.000 | 100 |
+| wrong_gist | 0.000 | 0.000 | 1.000 | 0.000 | 664 |
+
+JSON : /tmp/r21-test2.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M:%S; ls work/memoire/*.json | wc -l; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader", "description": "Check matrix progress and GPU state"}`
+
+  ```
+22:40:34
+12
+0, 5872 MiB, 97 %
+1, 1 MiB, 0 %
+  ```
+
+- **list_agents** `{}`
+
+  ```
+8f4c45a0-1222-4f24-88a9-bbb32ccbe6c9 [running] — Pont dhātu V14 en français
+70c1ec42-3f16-4436-9627-831c2b0f8225 [running] — Sonde atomes sur Qwen 3B
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport json, glob, statistics as st\nrows=[]\nfor f in sorted(glob.glob('work/memoire/*.json')):\n    d=json.load(open(f))\n    rows.append((d['retard'], d['graine'], d['tampon'], d['couches_debut'], d['epoques'],\ … [952 caractères tronqués]`
+
+  ```
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+KeyError: 'graine'
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport json, glob, statistics as st\nrows=[]\nfor f in sorted(glob.glob('work/memoire/k*.json')) + sorted(glob.glob('work/memoire/rep-*.json')) + sorted(glob.glob('work/memoire/tampon-*.json')) + sorted(glob.glob(' … [1222 caractères tronqués]`
+
+  ```
+k  s buf L0 ep |     gelé     entr      mél        D   pres
+  1  0 False  0  6 |   +0.730   +0.919   -1.182   +2.101  0.996
+  1  1 False  0  6 |   +0.808   +0.731   -1.154   +1.885  0.994
+  1  2 False  0  6 |   +0.685   +0.898   -1.026   +1.924  0.997
+  2  0 False  0  6 |   -0.467   +0.532   -1.005   +1.537  0.996
+  2  1 False  0  6 |   -0.176   -1.363   -3.166   +1.802  0.978
+  2  2 False  0  6 |   -0.072   -0.923   -1.622   +0.699  0.962
+  4  0 False  0  6 |   -2.394   -0.411   -1.344   +0.934  0.998
+  8  0 False  0  6 |   -2.519   -0.192   -0.515   +0.323  0.999
+  8  1 False  0  6 |   -2.569   -5.832   -6.299   +0.467  0.920
+  8  2 False  0  6 |   -1.980   -1.286   -1.519   +0.233  0.932
+  8  3 False  0  6 |   -3.524   -4.965   -5.487   +0.522  0.999
+  8  4 False  0  6 |   -5.812   -1.774   -1.934   +0.160  0.986
+
+== par k (moyenne +- ecart-type, hors tampon) ==
+k= 1 n=3 | gele +0.741 +- 0.062 | entr +0.850 +- 0.103 | mel -1.120 +- 0.083 | D +1.970 +- 0.115
+k= 2 n=3 | gele -0.239 +- 0.205 | entr -0.585 +- 0.992 | mel -1.931 +- 1.113 | D +1.346 +- 0.576
+k= 4 n=1 | gele -2.394 | entr -0.411 | mel -1.344 | D +0.934
+k= 8 n=5 | gele -3.281 +- 1.520 | entr -2.810 +- 2.451 | mel -3.151
+… [29 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -la --time-style=+%H:%M tools/dhatu_v14_fr.py tools/sonde_atomes_qwen.py reports/pont-dhatu-v14-fr.json reports/sonde-atomes-3b.json 2>&1 | tail -5; echo \"===\"; git status --short | grep -E \"dhatu|sonde|pont|r21|memoire\" | hea … [49 caractères tronqués]`
+
+  ```
+ls: cannot access 'tools/dhatu_v14_fr.py': No such file or directory
+ls: cannot access 'reports/pont-dhatu-v14-fr.json': No such file or directory
+-rw-r--r--. 1 stephane stephane 53958 22:39 reports/sonde-atomes-3b.json
+-rw-------. 1 stephane stephane 21436 22:38 tools/sonde_atomes_qwen.py
+===
+ M tools/memoire_travail.py
+?? reports/sonde-atomes-3b.json
+?? tools/r21_gist.py
+?? tools/sonde_atomes_qwen.py
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json\nd=json.load(open('reports/sonde-atomes-3b.json'))\nprint('cles:', list(d.keys()))\nprint(json.dumps({k:v for k,v in d.items() if k not in ('details','par_couche','couches')}, ensure_ascii=False)[:1500])\n\ … [62 caractères tronqués]`
+
+  ```
+cles: ['schema', 'version', 'date', 'modele', 'logiciel', 'dispositif', 'cible', 'resume', 'courbe', 'controles', 'duree_s']
+{"schema": "drave.sonde-atomes-3b", "version": 1, "date": "2026-12-03", "modele": {"nom": "Qwen2.5-3B-Instruct", "chemin": "/home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/aa8e72537993ba99e69dfaafa59ed015b17504d1", "couches_totales": 36, "hidden": 2048, "vocabulaire": 151936, "dtype": "bfloat16", "device": "cuda:0", "parametres_milliards": 3.086, "etats_caches_rendus_par_forward": 37}, "logiciel": {"python": "3.13.18", "torch": "2.11.0+cu130", "transformers": "5.15.0", "numpy": "2.4.4"}, "dispositif": {"source_modele": "fra (B), eng (A)", "cible": "v14 du texte eng (décomposeur à graphe)", "lecture": "moyenne des états cachés hors padding ; second reading = dernier token", "fenetre_octets": 192, "articles": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30], "n_articles": 30, "couches": [0, 6, 12, 18, 24, 30, 36], "lectures": ["moyenne", "dernier_token"], "lambda_ridge": 10.0, "composantes_acp": 6, "permutations": 1000, "graines": "10*couche + {0:A, 1:B, 2:A_decal
+… [425 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json\nd=json.load(open('reports/sonde-atomes-3b.json'))\nprint('== RESUME =='); print(json.dumps(d['resume'], ensure_ascii=False, indent=1)[:2500])\nprint('== CONTROLES =='); print(json.dumps(d['controles'], ens … [109 caractères tronqués]`
+
+  ```
+== RESUME ==
+{
+ "14_atomes|moyenne|A": {
+  "couche": 0,
+  "r2_moyen": 0.1097,
+  "nul_moyen": -0.1188,
+  "p": 0.001
+ },
+ "14_atomes|moyenne|B": {
+  "couche": 6,
+  "r2_moyen": 0.0658,
+  "nul_moyen": -0.1139,
+  "p": 0.002
+ },
+ "14_atomes|dernier_token|A": {
+  "couche": 30,
+  "r2_moyen": -0.0684,
+  "nul_moyen": -0.1229,
+  "p": 0.1768
+ },
+ "14_atomes|dernier_token|B": {
+  "couche": 6,
+  "r2_moyen": -0.0603,
+  "nul_moyen": -0.0593,
+  "p": 0.5365
+ },
+ "7_dhatu|moyenne|A": {
+  "couche": 30,
+  "r2_moyen": 0.2161,
+  "nul_moyen": -0.1191,
+  "p": 0.001
+ },
+ "7_dhatu|moyenne|B": {
+  "couche": 30,
+  "r2_moyen": 0.2388,
+  "nul_moyen": -0.1181,
+  "p": 0.001
+ },
+ "7_dhatu|dernier_token|A": {
+  "couche": 30,
+  "r2_moyen": -0.0099,
+  "nul_moyen": -0.1236,
+  "p": 0.0759
+ },
+ "7_dhatu|dernier_token|B": {
+  "couche": 6,
+  "r2_moyen": -0.0498,
+  "nul_moyen": -0.0578,
+  "p": 0.4615
+ }
+}
+== CONTROLES ==
+{
+ "autotest_banc": {
+  "code": 0,
+  "ligne": "autotest · signal : R² +0.907, p 0.001 | bruit : R² -0.107, p 0.355 → ✅",
+  "signal": {
+   "r2_moyen": 0.9074,
+   "nul_moyen": -0.1201,
+   "nul_ecart": 0.0621,
+   "nul_q95": -0.0157,
+   "p": 0.001,
+   "composantes": 6,
+   "variance_expliquee": 0.2873,
+   "atome
+… [309 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; ls work/memoire/*.json | wc -l; python3 - <<'EOF'\nimport json, glob\nfor f in sorted(glob.glob('work/memoire/tampon-*.json')) + sorted(glob.glob('work/memoire/debut*.json')) + sorted(glob.glob('work/memoire/fin*.json')) … [402 caractères tronqués]`
+
+  ```
+22:41
+15
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json\nd=json.load(open('reports/sonde-atomes-3b.json'))\nc=d['courbe']\nprint(type(c), list(c)[:3] if isinstance(c,dict) else len(c))\nprint(json.dumps(c, ensure_ascii=False)[:3000])\n\" 2>&1 | head -50", "descr … [35 caractères tronqués]`
+
+  ```
+<class 'list'> 56
+[{"couche": 0, "lecture": "moyenne", "cible": "14_atomes", "sonde": "A", "r2_moyen": 0.1097, "nul_moyen": -0.1188, "nul_ecart": 0.0477, "nul_q95": -0.0398, "p": 0.001, "composantes": 6, "variance_expliquee": 0.4404, "atomes_valides": 14, "permutations": 1000, "graine": 0, "r2_par_atome": {"∃": 0.359, "∆": 0.2891, "∼": -0.0496, "↗": -0.1543, "⊙": 0.0323, "⧖": -0.0068, "◇": 0.2068, "№": 0.0456, "⊕": 0.2986, "⊗": 0.1326, "λ": 0.1409, "⊞": 0.3922, "≍": -0.0114, "≡": -0.1395}}, {"couche": 0, "lecture": "moyenne", "cible": "14_atomes", "sonde": "B", "r2_moyen": -0.0297, "nul_moyen": -0.1173, "nul_ecart": 0.0467, "nul_q95": -0.0409, "p": 0.036, "composantes": 6, "variance_expliquee": 0.441, "atomes_valides": 14, "permutations": 1000, "graine": 1, "r2_par_atome": {"∃": 0.1156, "∆": 0.2489, "∼": -0.0967, "↗": -0.1621, "⊙": -0.294, "⧖": -0.3583, "◇": 0.0173, "№": -0.0464, "⊕": 0.1979, "⊗": 0.0487, "λ": -0.1113, "⊞": 0.1971, "≍": -0.0094, "≡": -0.1625}}, {"couche": 6, "lecture": "moyenne", "cible": "14_atomes", "sonde": "A", "r2_moyen": 0.0429, "nul_moyen": -0.1187, "nul_ecart": 0.0474, "nul_q95": -0.0418, "p": 0.002, "composantes": 6, "variance_expliquee": 0.4879, "atomes_v
+… [1818 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -la work/sonde-3b/ 2>/dev/null | head; echo \"===\"; grep -n \"table\\|permut\" tools/sonde_atomes_qwen.py | head -20", "description": "Check saved states and table controls"}`
+
+  ```
+total 6856
+drwxr-xr-x. 1 stephane stephane   1704  3 déc 22:39 .
+drwxr-xr-x. 1 stephane stephane   7260  3 déc 22:39 ..
+-rw-r--r--. 1 stephane stephane  15855  3 déc 22:39 manifeste.json
+-rw-r--r--. 1 stephane stephane   3488  3 déc 22:39 Y14_atomes.npy
+-rw-r--r--. 1 stephane stephane   1808  3 déc 22:39 Y7_dhatu.npy
+-rw-r--r--. 1 stephane stephane 245888  3 déc 22:39 z_eng_dernier_token_couche00.npy
+-rw-r--r--. 1 stephane stephane 245888  3 déc 22:39 z_eng_dernier_token_couche06.npy
+-rw-r--r--. 1 stephane stephane 245888  3 déc 22:39 z_eng_dernier_token_couche12.npy
+-rw-r--r--. 1 stephane stephane 245888  3 déc 22:39 z_eng_dernier_token_couche18.npy
+===
+18:  - **inférence** = 1 000 permutations des lignes de la cible (nul du banc, pas une formule).
+22:  - `7_dhatu`   : les 14 atomes agrégés par la table `MAPPING` de `tools/dhatu_v14.py` (cible plus
+29:CONTRÔLES. Autotest du banc (signal synthétique ≈ +0,9 ; cible aléatoire p > 0,05), permutation
+33:SORTIE. `reports/sonde-atomes-3b.json`, un tableau markdown sur stdout, et les matrices `z` en
+40:      --articles 30 --fenetre 192 --couches 0 6 12 18 24 30 36 --permutations 1000 \
+58:from tools.dhatu_v14 import DHATUS, MAPPING  # noq
+… [983 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 60; date +%H:%M; ls work/memoire/*.json | wc -l; ls work/memoire/ | tail -8", "description": "Wait a minute and check matrix progress"}`
+
+  ```
+[still running after 60000ms; moved to background job bash-84]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; ls work/memoire/*.json | wc -l; ls work/memoire/ | grep -E \"tampon|debut|fin4|long\" | head", "description": "Check matrix phase progress"}`
+
+  ```
+22:43
+18
+  ```
+
+### 👤 Utilisateur
+
+background job bash-84 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 60; date +%H:%M; ls work/memoire/*.json | wc -l; ls work/memoire/ | tail -8) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -la --time-style=+%H:%M reports/rapport-sonde-atomes-3b.md 2>/dev/null && head -40 reports/rapport-sonde-atomes-3b.md", "description": "Check 3B report draft"}`
+
+  ```
+(no output)
+[exit code: 2]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls work/sonde-3b/ | grep -E \"couche30|Y14|Y7\" ; python3 -c \"\nimport numpy as np\nY=np.load('work/sonde-3b/Y14_atomes.npy'); print('Y14', Y.shape, Y.sum(1)[:3])\nz=np.load('work/sonde-3b/z_fra_moyenne_couche30.npy'); print('z fra  … [64 caractères tronqués]`
+
+  ```
+Y14_atomes.npy
+Y7_dhatu.npy
+z_eng_dernier_token_couche30.npy
+z_eng_moyenne_couche30.npy
+z_fra_dernier_token_couche30.npy
+z_fra_moyenne_couche30.npy
+Y14 (30, 14) [1. 1. 1.]
+z fra 30 (30, 2048)
+  ```
+
+### 🤖 Assistant
+
+⏵ Testing whether the specific 14→7 table beats random groupings
+
+- **write** `{"content": "#!/usr/bin/env python3\n\"\"\"table_14_7_controle.py — la table 14 → 7 est-elle SPÉCIALE, ou n'importe quel regroupement\nen 7 fait-il aussi bien ?\n\nPOURQUOI. La sonde des atomes sur Qwen2.5-3B (reports/rapport-sonde-atomes-3b.md) décode la cible\n« 7 dhātu » mieux que la cible « 14 a … [4504 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/table_14_7_controle.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 900 python3 tools/table_14_7_controle.py --etats work/sonde-3b --couche 30 --tirages 500 2>&1 | tail -10", "description": "Run the 14→7 table specificity control"}`
+
+  ```
+eng_moyenne · table R² +0.2161 · regroupements aléatoires +0.0934 ± 0.0458 (max +0.2214) · p_table 0.0040
+       fra_moyenne · table R² +0.2388 · regroupements aléatoires +0.1024 ± 0.0566 (max +0.2780) · p_table 0.0160
+ eng_dernier_token · table R² -0.0099 · regroupements aléatoires -0.0498 ± 0.0351 (max +0.0425) · p_table 0.1437
+ fra_dernier_token · table R² -0.1031 · regroupements aléatoires -0.1116 ± 0.0273 (max -0.0431) · p_table 0.4311
+
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/sonde-atomes-3b-table.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Making the table control a layer curve
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path('tools/table_14_7_controle.py')\ns = p.read_text()\ns = s.replace('''    ap.add_argument(\"--couche\", type=int, default=30)''',\n'''    ap.add_argument(\"--couches\", type=int, nar … [3872 caractères tronqués]`
+
+  ```
+ok
+[still running after 60000ms; moved to background job bash-102]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; ls work/memoire/*.json | wc -l; ls work/memoire/ | grep -E \"tampon|debut|fin4|long\"", "description": "Check matrix completion"}`
+
+  ```
+22:45
+23
+debut4-k8-s0.json
+debut4-k8-s1.json
+tampon-k8-s0.json
+tampon-k8-s1.json
+tampon-k8-s2.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport json, glob\nfor f in sorted(glob.glob('work/memoire/tampon-*.json')) + sorted(glob.glob('work/memoire/debut4-*.json')):\n    d=json.load(open(f))\n    print(f.split('/')[-1].replace('.json',''), '| gelé mem  … [225 caractères tronqués]`
+
+  ```
+tampon-k8-s0 | gelé mem +0.831 pres +0.921 | entr mem +0.900 pres +0.967 | mél -0.889
+tampon-k8-s1 | gelé mem +0.800 pres +0.950 | entr mem +0.381 pres +0.800 | mél -1.376
+tampon-k8-s2 | gelé mem +0.891 pres +0.951 | entr mem +0.825 pres +0.929 | mél -1.195
+debut4-k8-s0 | gelé mem -2.519 pres +0.983 | entr mem -2.880 pres +0.985 | mél -3.516
+debut4-k8-s1 | gelé mem -2.569 pres +0.985 | entr mem -2.963 pres +0.989 | mél -2.729
+debut4-k8-s2 | gelé mem -1.980 pres +0.966 | entr mem -1.311 pres +0.954 | mél -1.444
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; ls work/memoire/*.json | wc -l; ls work/memoire/ | grep -E \"fin4|long\"", "description": "Check remaining matrix arms"}`
+
+  ```
+22:45
+24
+[exit code: 1]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-102 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'
+import pathlib
+p = pathlib.Path('tools/table_14_7_controle.py')
+s = p.read_text()
+s = s.replace('''    ap.add_argument("--couche", type=int, default=30)''',
+'''    ap.add_argument("--couches", type=int, nargs="+", default=[30])''')
+s = s.replace('''    res = {"schema": "drave.sonde-atomes-3b-table", "version": 1, "date": "2026-12-03",
+           "couche": a.couche, "tirages": a.tirages, "groupes_table": groupes,
+           "tailles": tailles, "sonde": {}}
+
+    for lecture in ("moyenne", "dernier_token"):
+        for source in ("eng", "fra"):
+            f = dossier / f"z_{source}_{lecture}_couche{a.couche:02d}.npy"
+            if not f.exists():
+                continue
+            Z = np.load(f)
+            obs = r2_point(Z, agreger(Y14, groupes), a.lam, a.composantes)
+            nul = []
+            for _ in range(a.tirages):
+                perm = rng.permutation(len(ATOMES))
+                groupes_p = []
+                debut = 0
+                for t in tailles:
+                    groupes_p.append(list(perm[debut:debut + t]))
+                    debut += t
+                nul.append(r2_point(Z, agreger(Y14, groupes_p), a.lam, a.composantes))
+            nul = np.array(nul)
+            p = (1 + int((nul >= obs).sum())) / (1 + len(nul))
+            cle = f"{source}_{lecture}"
+            res["sonde"][cle] = {"r2_table": round(obs, 4),
+                                 "nul_moyen": round(float(nul.mean()), 4),
+                                 "nul_ecart": round(float(nul.std()), 4),
+                                 "nul_max": round(float(nul.max()), 4),
+                                 "p_table": round(p, 4)}
+            print(f"{cle:>18} · table R² {obs:+.4f} · regroupements aléatoires "
+                  f"{nul.mean():+.4f} ± {nul.std():.4f} (max {nul.max():+.4f}) · p_table {p:.4f}")''',
+'''    res = {"schema": "drave.sonde-atomes-3b-table", "version": 2, "date": "2026-12-03",
+           "couches": a.couches, "tirages": a.tirages, "groupes_table": groupes,
+           "tailles": tailles, "sonde": {}}
+
+    for couche in a.couches:
+        for lecture in ("moyenne", "dernier_token"):
+            for source in ("eng", "fra"):
+                f = dossier / f"z_{source}_{lecture}_couche{couche:02d}.npy"
+                if not f.exists():
+                    continue
+                Z = np.load(f)
+                obs = r2_point(Z, agreger(Y14, groupes), a.lam, a.composantes)
+                nul = []
+                for _ in range(a.tirages):
+                    perm = rng.permutation(len(ATOMES))
+                    groupes_p = []
+                    debut = 0
+                    for t in tailles:
+                        groupes_p.append(list(perm[debut:debut + t]))
+                        debut += t
+                    nul.append(r2_point(Z, agreger(Y14, groupes_p), a.lam, a.composantes))
+                nul = np.array(nul)
+                p = (1 + int((nul >= obs).sum())) / (1 + len(nul))
+                cle = f"L{couche:02d}_{source}_{lecture}"
+                res["sonde"][cle] = {"couche": couche, "source": source, "lecture": lecture,
+                                     "r2_table": round(obs, 4),
+                                     "nul_moyen": round(float(nul.mean()), 4),
+                                     "nul_ecart": round(float(nul.std()), 4),
+                                     "nul_max": round(float(nul.max()), 4),
+                                     "p_table": round(p, 4)}
+                print(f"{cle:>22} · table R² {obs:+.4f} · regroupements aléatoires "
+                      f"{nul.mean():+.4f} ± {nul.std():.4f} (max {nul.max():+.4f}) · p_table {p:.4f}")''')
+p.write_text(s)
+print('ok')
+EOF
+timeout 1200 python3 tools/table_14_7_controle.py --etats work/sonde-3b --couches 0 6 12 18 24 30 36 --tirages 400 --json reports/sonde-atomes-3b-table.json 2>&1 | tail -30) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **job_output** `{"job_id": "bash-102"}`
+
+  ```
+L00_eng_moyenne · table R² +0.1687 · regroupements aléatoires +0.1415 ± 0.0538 (max +0.2687) · p_table 0.3217
+       L00_fra_moyenne · table R² +0.0105 · regroupements aléatoires -0.0209 ± 0.0493 (max +0.1256) · p_table 0.2594
+ L00_eng_dernier_token · table R² -0.1361 · regroupements aléatoires -0.1515 ± 0.0440 (max -0.0376) · p_table 0.3292
+ L00_fra_dernier_token · table R² -0.0753 · regroupements aléatoires -0.0853 ± 0.0409 (max +0.0257) · p_table 0.4389
+       L06_eng_moyenne · table R² +0.1316 · regroupements aléatoires +0.0697 ± 0.0419 (max +0.1736) · p_table 0.0599
+       L06_fra_moyenne · table R² +0.1508 · regroupements aléatoires +0.0796 ± 0.0490 (max +0.2168) · p_table 0.0748
+ L06_eng_dernier_token · table R² -0.1623 · regroupements aléatoires -0.1728 ± 0.0324 (max -0.0939) · p_table 0.3940
+ L06_fra_dernier_token · table R² -0.0498 · regroupements aléatoires -0.0614 ± 0.0348 (max +0.0696) · p_table 0.3591
+       L12_eng_moyenne · table R² +0.2074 · regroupements aléatoires +0.0985 ± 0.0442 (max +0.2140) · p_table 0.0075
+       L12_fra_moyenne · table R² +0.1619 · regroupements aléatoires +0.0529 ± 0.0454 (max +0.1919) · p_table 0.0125
+ L12_eng_dernier_token · table R² -0.
+… [2145 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; ls work/memoire/*.json | wc -l; ls work/memoire/ | grep -E \"fin4|long|debut4\"", "description": "Check matrix arms completion"}`
+
+  ```
+22:45
+25
+debut4-k8-s0.json
+debut4-k8-s1.json
+debut4-k8-s2.json
+fin4-k8-s0.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; ls work/memoire/*.json | wc -l; ls work/memoire/ | grep -E \"fin4|long\"", "description": "Check final matrix arms"}`
+
+  ```
+22:46
+26
+fin4-k8-s0.json
+fin4-k8-s1.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport json, glob\nfor f in sorted(glob.glob('work/memoire/fin4-*.json')):\n    d=json.load(open(f))\n    print(f.split('/')[-1].replace('.json',''), '| gelé mem %+.3f | entr mem %+.3f | mél %+.3f | Δ %+.3f | pres  … [185 caractères tronqués]`
+
+  ```
+fin4-k8-s0 | gelé mem -2.519 | entr mem -6.119 | mél -6.675 | Δ +0.556 | pres +0.973
+fin4-k8-s1 | gelé mem -2.569 | entr mem -7.884 | mél -8.691 | Δ +0.807 | pres +0.961
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; ls work/memoire/*.json | wc -l; ls work/memoire/ | grep -E \"long\"", "description": "Check long-budget arms"}`
+
+  ```
+22:46
+27
+[exit code: 1]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_travail.py", "limit": 120, "offset": 215}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_travail.py</path>
+<type>file</type>
+<content>
+215:     # ne reproduit PAS les chiffres publiés : la lecture d'un canal dépend du contexte, et le
+216:     # premier essai de cet outil rendait −3,6 au lieu de −0,68 pour cette seule raison.)
+217:     st_te, v_te = sequence(a.pas, grad=False)
+218:     dem = a.pas // 2
+219:     ta = tranche(st_te, v_te, k, dem, a.changement)
+220:     tb = tranche(st_te, v_te, dem, a.pas, a.changement)
+221:     Xa, ya, pa, aa = ta[0], ta[1], ta[2], ta[3]
+222:     Xb, yb, pb, ab = tb[0], tb[1], tb[2], tb[3]
+223:     # UNE SONDE PAR CIBLE. Le premier essai n'en ajustait qu'une (sur la mémoire) et la mesurait
+224:     # aussi contre le PRÉSENT : elle rendait alors −0,93 pour le présent, là où la campagne publie
+225:     # +0,992. On ajuste donc trois sondes, comme la campagne.
+226:     Xa_np, Xb_np = Xa.cpu().numpy(), Xb.cpu().numpy()
+227:     r2_gele_pres = r2(ridge(Xa_np, pa.cpu().numpy(), Xb_np), pb.cpu().numpy())
+228:     r2_gele_mem = r2(ridge(Xa_np, ya.cpu().numpy(), Xb_np), yb.cpu().numpy())
+229:     # L'HABITUATION : la cible « changement » (v[t] − v[t−1]). Si le gain négatif sert à
+… [5965 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_travail.py", "new_string": "def r2(prev, cible) -> float:\n    prev = np.asarray(prev, dtype=np.float64)\n    cible = np.asarray(cible, dtype=np.float64)\n    return float(1.0 - ((cible - prev) ** 2).sum() / (((cible - cibl … [718 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_travail.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_travail.py", "new_string": "    ap.add_argument(\"--graine\", type=int, default=0)\n    ap.add_argument(\"--permutations-controle\", type=int, default=0,\n                    help=\"nul du BANC (ajuster sur une cible mélang … [334 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_travail.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_travail.py", "new_string": "    def sequence(L: int, grad: bool = True, v=None):\n        \"\"\"Un pas = le jeton de base + le signal sur un canal. Rend (états [L, h], v [L]).\n\n        `grad=False` pour la sonde GELÉE : s … [3542 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_travail.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_travail.py", "new_string": "    def nul_propre(Xa, Xb, ya, yb, n, graine_nul):\n        \"\"\"Le nul du BANC : on ajuste la sonde sur une cible MÉLANGÉE et on la mesure sur une\n        cible MÉLANGÉE. C'est le R² qu'on obt … [1484 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_travail.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_travail.py", "new_string": "    Xa_np, Xb_np = Xa.cpu().numpy(), Xb.cpu().numpy()\n    pa_np, pb_np = pa.cpu().numpy(), pb.cpu().numpy()\n    ya_np, yb_np = ya.cpu().numpy(), yb.cpu().numpy()\n    aa_np, ab_np = aa.cpu().nu … [2441 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_travail.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_travail.py", "new_string": "    # LA SONDE DU BRAS ENTRAÎNÉ EST RÉAJUSTÉE SUR LA PREMIÈRE MOITIÉ DE LA SÉQUENCE DE MESURE —\n    # exactement comme pour le bras gelé : sinon on comparerait deux protocoles, pas deux modèles. … [2724 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_travail.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_travail.py", "new_string": "    if a.json:\n        pathlib.Path(a.json).write_text(json.dumps(\n            {\"retard\": k, \"canal\": a.canal, \"gain\": a.gain, \"tampon\": a.tampon,\n             \"couches_lora\": a.couc … [1774 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_travail.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; ls work/memoire/*.json | wc -l; ls work/memoire/ | grep long; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader", "description": "Check if matrix is complete"}`
+
+  ```
+22:47
+28
+long-k8-s0.json
+0, 5922 MiB, 99 %
+1, 6124 MiB, 0 %
+  ```
+
+- **write** `{"content": "#!/usr/bin/env python3\n\"\"\"memoire_courbe.py — agrège les JSON de `memoire_travail.py` en courbe (k, graines).\n\nPOURQUOI. Une exécution de `memoire_travail.py` est un point (k, graine). Le résultat de la nuit\nest une COURBE : le R² et le r de chaque bras par k, avec l'écart-type d … [5128 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_courbe.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **job_output** `{"job_id": "bash-24"}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && CUDA_VISIBLE_DEVICES=1 timeout 300 /home/stephane/Data13TB/stephane/gpu-env/bin/python tools/memoire_travail.py --pas 128 --sequences 1 --epoques 1 --retard 2 --permutations-controle 5 --apparie --json /tmp/sanity2.json 2>&1 | tail - … [131 caractères tronqués]`
+
+  ```
+époque  1/1 · perte train 33.36129 · validation 711.92566  ← meilleur (validation)
+  entraîné: mémoire R² -0.515 (r +0.273) · présent R² +0.953 (r +0.990) · avenir (témoin) -2.316 · cibles mélangées -0.763
+  nul entr: mémoire -1.656 ± 0.643 (n 5) · z 1.774
+
+| bras | R²(v[t−2]) mémoire | R²(v[t]) présent | R²(v[t+1]) témoin |
+|---|---:|---:|---:|
+| gelé + sonde | -1.236 | +0.953 | -1.635 |
+| **entraîné** (LoRA + sonde) | **-0.515** | +0.953 | -2.316 |
+| contrôle : cibles mélangées | -0.763 | — | — |
+| référence : tampon (`--entree-memoire`) | **1,000** | 1,000 | — |
+=== JSON ===
+{
+ "retard": 2,
+ "canal": 0,
+ "gain": 1.0,
+ "tampon": false,
+ "couches_lora": 24,
+ "couches_debut": 0,
+ "epoques": 1,
+ "sequences": 1,
+ "pas": 128,
+ "graine": 0,
+ "apparie": true,
+ "permutations_controle": 5,
+ "gele_memoire": -1.2364271019417195,
+ "gele_present": 0.9527531677618849,
+ "gele_memoire_r": 0.2816346797982843,
+ "gele_present_r": 0.9887899261460829,
+ "gele_changement": NaN,
+ "gele_avenir": -1.6351745585409976,
+ "gele_nul_memoire": {
+  "n": 5,
+  "moyen": -2.3581,
+  "ecart": 0.9848,
+  "max": -0.7865,
+  "r_moyen": 0.0399,
+  "r_ecart": 0.0847
+ },
+ "gele_nul_present": {
+  "n": 5,
+  "moyen": -2.1835,
+  ```
+
+### 👤 Utilisateur
+
+background job bash-24 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > work/memoire/matrice.sh <<'EOF'
+#!/bin/bash
+# Matrice N5-k — la mémoire de travail : graines, courbe en k, couches, tampon.
+set -u
+cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet
+export CUDA_VISIBLE_DEVICES=0
+PY=/home/stephane/Data13TB/stephane/gpu-env/bin/python
+W=work/memoire
+run() { nom=$1; shift; echo "=== $nom $(date +%H:%M:%S)"; $PY tools/memoire_travail.py "$@" --json $W/$nom.json 2>&1 | grep -E "gelé|entraîné|TEMPS"; }
+# Phase 1 — la réplication : k=8, 5 graines, réglages publiés
+for s in 0 1 2 3 4; do run rep-k8-s$s --retard 8 --graine $s; done
+# Phase 2 — la courbe en k, 3 graines
+for k in 1 2 4 16; do for s in 0 1 2; do run k${k}-s$s --retard $k --graine $s; done; done
+# Phase 3 — le tampon (contrôle positif), 3 graines
+for s in 0 1 2; do run tampon-k8-s$s --retard 8 --graine $s --tampon; done
+# Phase 4 — où la mémoire s'apprend : premières vs dernières couches
+for s in 0 1 2; do run debut4-k8-s$s --retard 8 --graine $s --couches-lora 4 --couches-debut 0; done
+for s in 0 1 2; do run fin4-k8-s$s --retard 8 --graine $s --couches-lora 4 --couches-debut 20; done
+# Phase 5 — le budget : 12 époques
+for s in 0 1 2; do run long-k8-s$s --retard 8 --graine $s --epoques 12; done
+echo "=== FIN $(date +%H:%M:%S)"
+EOF
+chmod +x work/memoire/matrice.sh && bash work/memoire/matrice.sh 2>&1 | tail -80) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path('tools/memoire_travail.py')\ns = p.read_text()\ns = s.replace('\"gele_changement\": r2_gele_chg, \"gele_avenir\": r2_gele_av,',\n              '\"gele_changement\": (None if r2_gele … [1194 caractères tronqués]`
+
+  ```
+started background job bash-132
+  ```
+
+- **list_agents** `{}`
+
+  ```
+8f4c45a0-1222-4f24-88a9-bbb32ccbe6c9 [running] — Pont dhātu V14 en français
+70c1ec42-3f16-4436-9627-831c2b0f8225 [running] — Sonde atomes sur Qwen 3B
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -la --time-style=+%H:%M reports/rapport-sonde-atomes-3b.md reports/pont-dhatu-v14-fr.json tools/dhatu_v14_fr.py 2>&1 | tail -4; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader", "description": "Check … [38 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane 36530 22:47 reports/pont-dhatu-v14-fr.json
+-rw-------. 1 stephane stephane 10397 22:48 reports/rapport-sonde-atomes-3b.md
+-rw-------. 1 stephane stephane 33802 22:46 tools/dhatu_v14_fr.py
+0, 1 MiB, 0 %
+1, 1 MiB, 0 %
+  ```
+
+### 🤖 Assistant
+
+⏵ Launching the R2.1 gist bench on the 3B, GPU1
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && CUDA_VISIBLE_DEVICES=1 nohup /home/stephane/Data13TB/stephane/gpu-env/bin/python tools/r21_gist.py --documents 30 --sections 12 --json reports/r21-gist.json > work/memoire/r21.log 2>&1 &\necho \"lancé pid $!\"; sleep 45; tail -5 work … [68 caractères tronqués]`
+
+  ```
+lancé pid 2118934
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:   3%|▎         | 15/434 [00:00<00:02, 147.70it/s]Loading weights:   9%|▉         | 40/434 [00:00<00:01, 198.72it/s]Loading weights:  17%|█▋        | 75/434 [00:00<00:01, 245.72it/s]Loading weights:  25%|██▍       | 108/434 [00:00<00:01, 262.49it/s]Loading weights:  32%|███▏      | 137/434 [00:00<00:01, 265.75it/s]Loading weights:  38%|███▊      | 166/434 [00:00<00:01, 266.53it/s]Loading weights:  45%|████▌     | 196/434 [00:00<00:00, 269.67it/s]Loading weights:  53%|█████▎    | 228/434 [00:00<00:00, 284.59it/s]Loading weights:  59%|█████▉    | 257/434 [00:00<00:00, 268.49it/s]Loading weights:  66%|██████▌   | 285/434 [00:01<00:00, 270.61it/s]Loading weights:  72%|███████▏  | 314/434 [00:01<00:00, 247.69it/s]Loading weights:  81%|████████  | 350/434 [00:01<00:00, 261.27it/s]Loading weights:  88%|████████▊ | 380/434 [00:01<00:00, 265.39it/s]Loading weights:  97%|█████████▋| 419/434 [00:01<00:00, 281.88it/s]Loading weights: 100%|██████████| 434/434 [00:01<00:00, 270.93it/s]
+modèle chargé · 30 documents · 12 sections · bras ['full2', 'full6', 'full_last', 'gist', 'closed_book', 'w
+… [11 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+Agent 70c1ec42-3f16-4436-9627-831c2b0f8225 sent a message: 
+1. **Fait** — les 7 dhātu V14 sont décodables linéairement de `z` de Qwen2.5-3B-Instruct : meilleur R² **+0,239** (couche 30, FR→EN, nul −0,118, p **0,001**, 1 000 permutations) ; les 14 atomes ne le sont que partiellement (meilleur **+0,110**, couche 0, EN→EN) → verdict **positif au grain grossier, partiel au grain fin**.
+2. **Fichiers** — `tools/sonde_atomes_qwen.py`, `reports/sonde-atomes-3b.json` (69 Ko), `reports/rapport-sonde-atomes-3b.md` (95 lignes) ; états réanalysables dans `work/sonde-3b/` (30 `.npy`, 30×2048).
+3. **Mesure** — `CUDA_VISIBLE_DEVICES=1 /home/stephane/Data13TB/stephane/gpu-env/bin/python tools/sonde_atomes_qwen.py --modele /home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/aa8e72537993ba99e69dfaafa59ed015b17504d1 --articles 30 --fenetre 192 --couches 0 6 12 18 24 30 36 --permutations 1000 --json reports/sonde-atomes-3b.json --sauver-etats work/sonde-3b/` → 56 enregistrements couche×lecture×cible×sonde, 47,0 s, exit 0.
+4. **Contrôle négatif** — autotest importé : signal R² **+0,907** (p 0,001), bruit **−0,107** (p 0,355) ; permutation des cibles p = 0,001 ; décalage i+1 à L30 : A **−0,266** (p 0,990), B **−0,205** (p 0,906) pour les 7 dhātu, −0,179 (p 0,913) / −0,133 (p 0,619) pour les 14 atomes → au niveau du nul.
+5. **Ce qui pourrait le rendre faux** — n = 30 et k = 6 ACP, 56 tests non corrigés (p plancher 0,001) ; sonde seulement linéaire ; fenêtre 192 octets coupée au dernier espace ; cible = sac lexical (contrôle de paraphrase manquant) ; Qwen Instruct n'est pas le natif.
+6. **Limites** — un modèle, un corpus, un instrument (MWE désactivés), une lecture agrégée (`z`), aucune mesure de sortie ; présence linéaire ≠ usage.
+7. **Prochaine action** — N6.2b : sonde non linéaire (PLS/forêt) et par token sur `work/sonde-3b/`, puis contrôle de paraphrase.
+8. **Diff d'état** — ligne exacte pour `en-cours` : `- **N6.2 (3B)** : les **7 dhātu** V14 sont dans ``z`` de Qwen2.5-3B (R² +0,239, nul −0,118, p 0,001, couche 30, FR→EN) mais les **14 atomes** ne le sont que partiellement (+0,110 au mieux, couche 0) — ``reports/rapport-sonde-atomes-3b.md``, ``reports/sonde-atomes-3b.json``.`
+9. **Commit** — aucun.
+10. **Blocage** — aucun (GPU 0 non touché, `CUDA_VISIBLE_DEVICES=1` uniquement ; 30 articles, pas de repli à 24).
+
+### 👤 Utilisateur
+
+Agent 70c1ec42-3f16-4436-9627-831c2b0f8225 sent a message: 
+Correctif pour la ligne 8 de mon rapport (le backtick double la rendait littérale) — ligne exacte à mettre dans `en-cours`, sans code inline autour :
+
+- **N6.2 (3B)** : les **7 dhātu** V14 sont dans `z` de Qwen2.5-3B (R² +0,239, nul −0,118, p 0,001, couche 30, FR→EN) mais les **14 atomes** ne le sont que partiellement (+0,110 au mieux, couche 0) — `reports/rapport-sonde-atomes-3b.md`, `reports/sonde-atomes-3b.json`.
+
+Rien d'autre ne change : commit aucun, blocage aucun.
+
+### 👤 Utilisateur
+
+Background subagent 70c1ec42-3f16-4436-9627-831c2b0f8225 finished and will do no further work unless you send it more.
+Its closing message:
+1. **Fait** — les 7 dhātu V14 sont décodables linéairement de `z` de Qwen2.5-3B-Instruct : meilleur R² **+0,239** (couche 30, FR→EN, nul −0,118, p **0,001**, 1 000 permutations) ; les 14 atomes ne le sont que partiellement (meilleur **+0,110**, couche 0, EN→EN) → verdict **positif au grain grossier, partiel au grain fin**.
+2. **Fichiers** — `tools/sonde_atomes_qwen.py`, `reports/sonde-atomes-3b.json` (69 Ko), `reports/rapport-sonde-atomes-3b.md` (95 lignes) ; états réanalysables dans `work/sonde-3b/` (30 `.npy`, 30×2048).
+3. **Mesure** — `CUDA_VISIBLE_DEVICES=1 /home/stephane/Data13TB/stephane/gpu-env/bin/python tools/sonde_atomes_qwen.py --modele /home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/aa8e72537993ba99e69dfaafa59ed015b17504d1 --articles 30 --fenetre 192 --couches 0 6 12 18 24 30 36 --permutations 1000 --json reports/sonde-atomes-3b.json --sauver-etats work/sonde-3b/` → 56 enregistrements couche×lecture×cible×sonde, 47,0 s, exit 0.
+4. **Contrôle négatif** — autotest importé : signal R² **+0,907** (p 0,001), bruit **−0,107** (p 0,355) ; permutation des cibles p = 0,001 ; décalage i+1 à L30 : A **−0,266** (p 0,990), B **−0,205** (p 0,906) pour les 7 dhātu, −0,179 (p 0,913) / −0,133 (p 0,619) pour les 14 atomes → au niveau du nul.
+5. **Ce qui pourrait le rendre faux** — n = 30 et k = 6 ACP, 56 tests non corrigés (p plancher 0,001) ; sonde seulement linéaire ; fenêtre 192 octets coupée au dernier espace ; cible = sac lexical (contrôle de paraphrase manquant) ; Qwen Instruct n'est pas le natif.
+6. **Limites** — un modèle, un corpus, un instrument (MWE désactivés), une lecture agrégée (`z`), aucune mesure de sortie ; présence linéaire ≠ usage.
+7. **Prochaine action** — N6.2b : sonde non linéaire (PLS/forêt) et par token sur `work/sonde-3b/`, puis contrôle de paraphrase.
+8. **Diff d'état** — ligne exacte pour `en-cours` : `- **N6.2 (3B)** : les **7 dhātu** V14 sont dans z de Qwen2.5-3B (R² +0,239, nul −0,118, p 0,001, couche 30, FR→EN) mais les **14 atomes** ne le sont que partiellement (+0,110 au mieux, couche 0) — reports/rapport-sonde-atomes-3b.md, reports/sonde-atomes-3b.json.`
+9. **Commit** — aucun.
+10. **Blocage** — aucun (GPU 0 non touché, `CUDA_VISIBLE_DEVICES=1` uniquement ; 30 articles, pas de repli à 24).
+
+### 🤖 Assistant
+
+⏵ Reviewing the 3B probe report while the grids run
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-sonde-atomes-3b.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-sonde-atomes-3b.md</path>
+<type>file</type>
+<content>
+1: # La sonde des atomes sur Qwen2.5-3B — le grain grossier passe, le grain fin à moitié
+2: 
+3: > **Ligne de roadmap** : **N6.2** (les trois mondes) · **Date** : 2026-12-03
+4: > **Verdict** : 🟡 **positif au grain grossier, partiel au grain fin.** Les **7 dhātu** agrégés sont décodables linéairement de `z`, aux couches moyennes et profondes, **des deux côtés** : A (EN→EN) R² **+0,216** (nul −0,119, p **0,001**, couche 30) et B (FR→EN) R² **+0,239** (nul −0,118, p **0,001**, couche 30). Les **14 atomes** ne le sont que partiellement : le vecteur complet plafonne à R² **+0,110** (A, couche 0 = embeddings) et **+0,066** (B, couche 6) ; un noyau de 4 atomes est positif aux couches 6–36 dans les deux sondes (⊗, ⊞, ◇, №), ∆ l'est partout et ∃ à presque toutes ; ∼, ↗, ⧖, λ, ≍ et ≡ restent négatifs ou instables, ⊙ et ⊕ par intermittence.
+5: > **Ce que cela change** : le nul du natif n'était pas une propriété de `z` en général. Un 3B porte la structure V14 **grossière**, et elle **traverse la traduction** : un chef linéaire `v14` est viable pour les 7 dhātu, pas pour le
+… [9320 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -3 work/memoire/r21.log; echo \"=== HORIZON ===\"; ls work/memoire/horizon-*.json 2>/dev/null | wc -l; echo \"=== PONT FR ===\"; python3 -c \"\nimport json\nd=json.load(open('reports/pont-dhatu-v14-fr.json'))\nprint(list(d.keys( … [175 caractères tronqués]`
+
+  ```
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:   3%|▎         | 15/434 [00:00<00:02, 147.70it/s]Loading weights:   9%|▉         | 40/434 [00:00<00:01, 198.72it/s]Loading weights:  17%|█▋        | 75/434 [00:00<00:01, 245.72it/s]Loading weights:  25%|██▍       | 108/434 [00:00<00:01, 262.49it/s]Loading weights:  32%|███▏      | 137/434 [00:00<00:01, 265.75it/s]Loading weights:  38%|███▊      | 166/434 [00:00<00:01, 266.53it/s]Loading weights:  45%|████▌     | 196/434 [00:00<00:00, 269.67it/s]Loading weights:  53%|█████▎    | 228/434 [00:00<00:00, 284.59it/s]Loading weights:  59%|█████▉    | 257/434 [00:00<00:00, 268.49it/s]Loading weights:  66%|██████▌   | 285/434 [00:01<00:00, 270.61it/s]Loading weights:  72%|███████▏  | 314/434 [00:01<00:00, 247.69it/s]Loading weights:  81%|████████  | 350/434 [00:01<00:00, 261.27it/s]Loading weights:  88%|████████▊ | 380/434 [00:01<00:00, 265.39it/s]Loading weights:  97%|█████████▋| 419/434 [00:01<00:00, 281.88it/s]Loading weights: 100%|██████████| 434/434 [00:01<00:00, 270.93it/s]
+modèle chargé · 30 documents · 12 sections · bras ['full2', 'full6', 'full_last', 'gist', 'closed_book', 'wrong_gist']
+=== HOR
+… [236 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader; ps aux | grep -E \"memoire_travail|r21_gist\" | grep -v grep | awk '{print $11, $12, $13, $14, $15}'; echo \"===\"; ls -la --time-style=+%H:%M work/memoi … [102 caractères tronqués]`
+
+  ```
+0, 5872 MiB, 0 %
+1, 15160 MiB, 36 %
+/home/stephane/Data13TB/stephane/gpu-env/bin/python tools/memoire_travail.py --retard 1 --graine
+bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet &&
+/home/stephane/Data13TB/stephane/gpu-env/bin/python tools/r21_gist.py --documents 30 --sections
+===
+-rw-r--r--. 1 stephane stephane 1269 22:49 work/memoire/horizon-k1-s0.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json\nd=json.load(open('reports/pont-dhatu-v14-fr.json'))\nprint('== population =='); print(json.dumps(d['population'], ensure_ascii=False)[:600])\nprint('== resultats (cles) =='); print(list(d['resultats'].keys … [322 caractères tronqués]`
+
+  ```
+== population ==
+"mots de contenu : jetons de longueur >= 2 hors stopwords"
+== resultats (cles) ==
+['udhr_fra', 'corpus_fr', 'corpus_fr_litterature', '_pool']
+{"udhr_fra": {"observables": 25, "succes": 10, "taux": 0.4, "controles": {"table_permutee": {"nul": 0.1881, "p": 0.083792, "min": 0.0, "max": 0.68, "ecart_type": 0.1285, "tirages": 10000}, "atomes_melanges": {"nul": 0.1829, "p": 0.007199, "min": 0.0, "max": 0.48, "ecart_type": 0.0745, "tirages": 10000}, "listes_melangees": {"nul": 0.1826, "p": 0.0047, "min": 0.0, "max": 0.48, "ecart_type": 0.0715, "tirages": 10000}, "listes_echangees": {"nul": 0.1617, "p": 0.060494, "min": 0.0, "max": 0.64, "ecart_type": 0.1206, "tirages": 10000}}, "par_dhatu_predit": {"COMM": {"observables": 4, "succes": 1, "taux": 0.25}, "ITER": {"observables": 5, "succes": 0, "taux": 0.0}, "TRANS": {"observables": 6, "succes": 5, "taux": 0.8333}, "DECIDE": {"observables": 0, "succes": 0, "taux": null}, "LOCATE": {"observables": 3, "succes": 1, "taux": 0.3333}, "GROUP": {"observables": 5, "succes": 3, "taux": 0.6}, "SEQ": {"observables": 2, "succes": 0, "taux": 0.0}}, "par_atome": {"∃": {"observables": 3, "succes": 1, "taux": 0.3333}, "∆": {"observables": 0
+… [738 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json\nd=json.load(open('reports/pont-dhatu-v14-fr.json'))\nfor k,v in d['resultats'].items():\n    c=v.get('controles',{})\n    print(k, '| obs', v.get('observables'), '| succes', v.get('succes'), '| taux', v.ge … [345 caractères tronqués]`
+
+  ```
+udhr_fra | obs 25 | succes 10 | taux 0.4 | p_table 0.083792 | p_atomes 0.007199 | p_listes 0.0047
+corpus_fr | obs 158 | succes 74 | taux 0.4684 | p_table 0.0026 | p_atomes 0.0001 | p_listes 0.0001
+corpus_fr_litterature | obs 136 | succes 65 | taux 0.4779 | p_table 0.0037 | p_atomes 0.0001 | p_listes 0.0001
+_pool | obs 319 | succes 149 | taux 0.4671 | p_table 0.0012 | p_atomes 0.0001 | p_listes 0.0001
+
+constante: {"atome": "∃", "dhatu": "LOCATE", "choix": "atome dominant le plus fréquent des observables réunies", "frequence_atome_pool": 96, "observables_pool": 319, "taux": {"udhr_fra": 0.04, "corpus_fr": 0.1835, "corpus_fr_litterature": 0.3162, "_pool": 0.2288}, "marge_dhatu": {"udhr_fra": 0.04, "corpus_fr": 0.1835, "corpus_fr_litterature": 0.3162, "_pool": 0.2288}, "coherent": {"udhr_fra": true, "corpus_fr": true, "corpus_fr_litterature": true, "_pool": true}, "meilleur_dhatu_constant": {"dhatu": "SEQ", "taux": 0.3292, "note": "borne haute d'un prédicteur constant : toujours en dessous du taux observé
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -c \"documents\" work/memoire/r21.log; tail -2 work/memoire/r21.log; echo \"=== HORIZON ===\"; ls work/memoire/horizon-*.json 2>/dev/null | wc -l; ls -la --time-style=+%H:%M work/memoire/horizon-*.json 2>/dev/null | tail -2; dat … [60 caractères tronqués]`
+
+  ```
+1
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:   3%|▎         | 15/434 [00:00<00:02, 147.70it/s]Loading weights:   9%|▉         | 40/434 [00:00<00:01, 198.72it/s]Loading weights:  17%|█▋        | 75/434 [00:00<00:01, 245.72it/s]Loading weights:  25%|██▍       | 108/434 [00:00<00:01, 262.49it/s]Loading weights:  32%|███▏      | 137/434 [00:00<00:01, 265.75it/s]Loading weights:  38%|███▊      | 166/434 [00:00<00:01, 266.53it/s]Loading weights:  45%|████▌     | 196/434 [00:00<00:00, 269.67it/s]Loading weights:  53%|█████▎    | 228/434 [00:00<00:00, 284.59it/s]Loading weights:  59%|█████▉    | 257/434 [00:00<00:00, 268.49it/s]Loading weights:  66%|██████▌   | 285/434 [00:01<00:00, 270.61it/s]Loading weights:  72%|███████▏  | 314/434 [00:01<00:00, 247.69it/s]Loading weights:  81%|████████  | 350/434 [00:01<00:00, 261.27it/s]Loading weights:  88%|████████▊ | 380/434 [00:01<00:00, 265.39it/s]Loading weights:  97%|█████████▋| 419/434 [00:01<00:00, 281.88it/s]Loading weights: 100%|██████████| 434/434 [00:01<00:00, 270.93it/s]
+modèle chargé · 30 documents · 12 sections · bras ['full2', 'full6', 'full_last', 'gist', 'closed_book', 'wrong_gist']
+=== 
+… [94 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Adding the table-specificity control to the 3B probe report
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-sonde-atomes-3b.md", "new_string": "> **Ce que cela change** : le nul du natif n'était pas une propriété de `z` en général. Un 3B porte la structure V14 **grossière**, et elle **traverse la traduction** : un chef linéaire … [581 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-sonde-atomes-3b.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-sonde-atomes-3b.md", "new_string": "Le décalage tombe **sous** le nul moyen de permutation (−0,118) : c'est un appariement structuré, pas un tirage aléatoire ; aucune décodabilité positive n'apparaît (p ≥ 0,12 partout, p  … [2205 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-sonde-atomes-3b.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json\nd=json.load(open('work/memoire/horizon-k1-s0.json'))\nfor k in ['gele_memoire','gele_memoire_r','entraine_memoire','entraine_memoire_r','gele_present','melange','z_gele_memoire','z_entraine_memoire']:\n    … [207 caractères tronqués]`
+
+  ```
+gele_memoire 0.7302151877893934
+gele_memoire_r 0.9028296383105328
+entraine_memoire 0.7701247073633183
+entraine_memoire_r 0.957412122246016
+gele_present 0.9828394732944966
+melange -1.0505087993227376
+z_gele_memoire 2.078
+z_entraine_memoire 2.891
+nul gele {'n': 20, 'moyen': -4.0311, 'ecart': 2.291, 'max': -2.342, 'r_moyen': -0.0091, 'r_ecart': 0.0392}
+nul entr {'n': 20, 'moyen': -3.7182, 'ecart': 1.5525, 'max': -2.102, 'r_moyen': -0.0046, 'r_ecart': 0.0325}
+Loading weights:  97%|█████████▋| 419/434 [00:01<00:00, 281.88it/s]Loading weights: 100%|██████████| 434/434 [00:01<00:00, 270.93it/s]
+modèle chargé · 30 documents · 12 sections · bras ['full2', 'full6', 'full_last', 'gist', 'closed_book', 'wrong_gist']
+  ```
+
+### 🤖 Assistant
+
+⏵ Checking the state-line hook before writing results
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,60p tools/verifie_etat_a_jour.py", "description": "Read the state-line gate"}`
+
+  ```
+#!/usr/bin/env python3
+"""verifie_etat_a_jour.py — aucun fait commité sans sa ligne d'état.
+
+POURQUOI CET OUTIL EXISTE. `en-cours` est la seule source de l'état, et le contrat
+disait « seul le principal écrit ». Ce n'est pas une garantie : l'identité se déduit
+d'une variable d'environnement absente — un « pair » est autodéclaré — et si la
+principale s'arrête, l'état se fige. Surtout, rien ne comparait les commits : la
+revue ne regardait que la DATE, donc deux commits du même jour passaient. Le 29/10,
+A8.0 (15 h 51) a été commité après le dernier état (15 h 34) sans aucune alerte.
+
+La garantie est au commit, pas dans la discipline d'un écrivain :
+  --index  (hook pre-commit) : un commit qui prépare un fait (reports/, roadmap,
+           backlog) sans toucher `en-cours` est REFUSÉ ;
+  --head   : si un fait a été commité après le dernier commit d'`en-cours`, l'état
+           est en retard — la session qui le voit le corrige, sans attendre.
+
+Le journal est du récit dérivé (le hook l'archive) : il n'exige pas de ligne d'état.
+
+Usage :
+  python3 tools/verifie_etat_a_jour.py             # --head
+  python3 tools/verifie_etat_a_jour.py --index     # pour le hook
+  python3 tools/verifie_eta
+… [1326 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls -la work/memoire/r21.log; grep -c \"documents\" work/memoire/r21.log; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader; ps -o pid,etime,pcpu,rss,cmd -p 2118934 2>/dev/null", "description": "Diagnose g … [18 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane 1384  3 déc 22:51 work/memoire/r21.log
+2
+0, 1 MiB, 55 %
+1, 15160 MiB, 100 %
+    PID     ELAPSED %CPU   RSS CMD
+2118934       02:45  0.0  2152 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && CUDA_VISIBLE_DEVICES=1 nohup /home/stephane/Data13TB/stephane/gpu-env/bin/python tools/r21_gist.py --documents 30 --sections 12 --json reports/r21-gist.json > work/memoire/r21.log 2>&1 & echo "lancé pid $!"; sleep 45; tail -5 work/memoire/r21.log
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -3 work/memoire/r21.log; date +%H:%M:%S", "description": "Read gist progress lines"}`
+
+  ```
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:   3%|▎         | 15/434 [00:00<00:02, 147.70it/s]Loading weights:   9%|▉         | 40/434 [00:00<00:01, 198.72it/s]Loading weights:  17%|█▋        | 75/434 [00:00<00:01, 245.72it/s]Loading weights:  25%|██▍       | 108/434 [00:00<00:01, 262.49it/s]Loading weights:  32%|███▏      | 137/434 [00:00<00:01, 265.75it/s]Loading weights:  38%|███▊      | 166/434 [00:00<00:01, 266.53it/s]Loading weights:  45%|████▌     | 196/434 [00:00<00:00, 269.67it/s]Loading weights:  53%|█████▎    | 228/434 [00:00<00:00, 284.59it/s]Loading weights:  59%|█████▉    | 257/434 [00:00<00:00, 268.49it/s]Loading weights:  66%|██████▌   | 285/434 [00:01<00:00, 270.61it/s]Loading weights:  72%|███████▏  | 314/434 [00:01<00:00, 247.69it/s]Loading weights:  81%|████████  | 350/434 [00:01<00:00, 261.27it/s]Loading weights:  88%|████████▊ | 380/434 [00:01<00:00, 265.39it/s]Loading weights:  97%|█████████▋| 419/434 [00:01<00:00, 281.88it/s]Loading weights: 100%|██████████| 434/434 [00:01<00:00, 270.93it/s]
+modèle chargé · 30 documents · 12 sections · bras ['full2', 'full6', 'full_last', 'gist', 'closed_book', 'wrong_gist']
+  5/30 
+… [18 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,45p tools/dhatu_v14_fr.py", "description": "Read French bridge tool header"}`
+
+  ```
+#!/usr/bin/env python3
+"""dhatu_v14_fr.py — le pont dhātu × V14 mesuré sur le FRANÇAIS, sans décomposeur anglais.
+
+POURQUOI. Le pont des vocabulaires ([`rapport-pont-dhatu-v14.md`]) a été mesuré en anglais :
+le décomposeur de Panini donne à chaque mot son atome V14 dominant, la table déclarée 14 → 7
+prédit un dhātu, et le mot est un succès si ce dhātu est dans ceux que le mot déclenche dans les
+listes. Le français n'était pas testable : le décomposeur est anglais et ne rend que des atomes
+de repli, écartés. L'artefact [`lexique-v14-30k.npz`] change cela : 22 999 mots français, chacun
+porteur d'un vecteur V14 de 14 dimensions appris par ridge sur des paires parallèles. Ce script
+s'en sert comme source d'atomes et rejoue le protocole **sur des textes français**.
+
+LE DISPOSITIF. Pour chaque mot de contenu (non-stopword, longueur ≥ 2) :
+  - l'artefact donne son atome dominant (argmax des 14 dimensions) — seulement si le mot y est ;
+  - les listes FRANCAIS de `tools/dhatu_v14.py` donnent les dhātu que le mot déclenche ;
+  - le mot est un SUCCÈS si `MAPPING[atome dominant]` appartient à ces dhātu.
+La statistique est le taux de succès sur les mots observables, par texte et réunis. La couv
+… [1820 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls journal/ | tail -6; echo \"===\"; ls reports/README.md reports/INDEX.md 2>/dev/null; echo \"===\"; python3 tools/journal_auto.py --help 2>&1 | head -15; echo \"===\"; python3 tools/index_reports.py --help 2>&1 | head -10", "descri … [42 caractères tronqués]`
+
+  ```
+2026-11-29
+2026-11-30
+2026-12-01
+README.md
+sessions
+THEMES.md
+===
+reports/INDEX.md
+reports/README.md
+===
+usage: journal_auto.py [-h] [--jour JOUR] [--depuis DEPUIS] [--lister]
+                       [--dry-run] [--quiet]
+
+options:
+  -h, --help       show this help message and exit
+  --jour JOUR      AAAA-MM-JJ (défaut : aujourd'hui)
+  --depuis DEPUIS  générer chaque jour depuis cette date
+  --lister         montrer les thèmes et leurs mots-clés
+  --dry-run
+  --quiet
+===
+usage: index_reports.py [-h] [--verifier] [--aide]
+
+Génère reports/INDEX.md (déterministe).
+
+options:
+  -h, --help  show this help message and exit
+  --verifier  ne réécrit rien : compare l'index au disque, sort 1 s'il est
+              périmé
+  --aide      affiche l'aide et sort
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; ls work/memoire/horizon-*.json 2>/dev/null | wc -l; grep -c \"/30 documents\" work/memoire/r21.log; ls reports/rapport-pont-dhatu-v14-fr.md 2>/dev/null; tail -1 work/memoire/r21.log", "description": "Check all three runn … [10 caractères tronqués]`
+
+  ```
+22:51
+2
+1
+reports/rapport-pont-dhatu-v14-fr.md
+  5/30 documents
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-pont-dhatu-v14-fr.md"}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-pont-dhatu-v14-fr.md</path>
+<type>file</type>
+<content>
+1: # Le pont dhātu × V14 sur le français — l'artefact de lexique comme source d'atomes (N6.7)
+2: 
+3: > **Statut** : ✅ **mesuré le 2026-12-03** — **319 observables, 149 succès, taux 0,4671** contre un nul de table de
+4: > **0,1557**, **p 0,0012** (10 000 permutations, graine 20261203) ; atomes mélangés 0,1860 (p 0,0001), listes
+5: > mélangées 0,1855 (p 0,0001). ⚠️ **Réserve** : 17,4 % des clés de l'artefact sont sales ; réparées, le taux des
+6: > mots de contenu tombe à **0,3539** (p 0,0175) — le pont tient, l'ampleur est incertaine. L'UDHR seul n'est pas
+7: > significatif (25 obs, p 0,0838).
+8: > **Dispositif** : [`tools/dhatu_v14_fr.py`](../tools/dhatu_v14_fr.py), qui importe `MAPPING`, `FRANCAIS`,
+9: > `permuter`, `melanger_atomes`, `normaliser` de [`dhatu_v14.py`](../tools/dhatu_v14.py) (non modifié) ; artefact
+10: > [`lexique-v14-30k.npz`](lexique-v14-30k.npz) (sha256 `aaa505f7…`) ; 3 textes ; graine **20261203**. **JSON** :
+11: > [`pont-dhatu-v14-fr.json`](pont-dhatu-v14-fr.json) (sha256 `2639628d…`, deux exécutions identiques bit à bit).
+12: > **Roadma
+… [9412 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; tail -1 work/memoire/r21.log; ls work/memoire/horizon-*.json | wc -l; ls reports/rapport-pont-dhatu-v14-fr.md >/dev/null && echo \"rapport FR ok\"", "description": "Check progress of gist and horizon"}`
+
+  ```
+22:52
+  5/30 documents
+2
+rapport FR ok
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/verifie_en_cours.py 2>&1 | tail -10; echo \"===\"; python3 tools/taille_documents.py 2>&1 | head -12", "description": "Check en-cours budget"}`
+
+  ```
+en-cours · 2179 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 2 anomalie(s) :
+     · 2179 mots > budget 2 000
+     · session « Session `9a4f27c3-962c-4b60-9791-7e76d8074ba6` — Mémoire & pont *(actif)* » ne dit pas « **Plan** »
+===
+  budget de contexte · documents chargeables
+    mots lignes  cat budget  document
+    6304    399   T1   9000  docs/pilotage/roadmap.md
+    5999    597 DATÉ      0  docs/implantation/contexte-long.md
+    5418    460 DATÉ      0  docs/pilotage/plan-travail.md
+    4887    519   T1   5000  docs/theorie/glossaire/10-le-pont-linguistico-semantique-le-vocabu.md
+    4372    250 DATÉ      0  docs/pilotage/chantiers.md
+    4085    431 DATÉ      0  docs/implantation/numa-segregation.md
+    3925    267   T1   2800  reports/README.md
+    3635    293 DATÉ      0  docs/pilotage/semaine-autonome.md
+    3498    334   T1   3500  README.md
+    3072    341 DATÉ      0  docs/implantation/convertisseur.md
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "new_string": "- **Rôle** : **Mémoire & pont** — l'usage (N5 → R2.1) et la profondeur du pont dhātu (N6.7, N6.2).\n- **Plan** : N5-k (la courbe en k), N6.7-fr (le pont français), N6.2-3B (la sonde des atomes), … [134 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "new_string": "- **Fait** : le **pont FR** (0,4671 contre 0,1557, p 0,0012 ; 319 observables) et la **sonde 3B** (7 dhātu R² +0,239, p 0,001 ; la table bat les regroupements au hasard dès L12) — fiches en cour … [65 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **list_agents** `{}`
+
+  ```
+8f4c45a0-1222-4f24-88a9-bbb32ccbe6c9 [running] — Pont dhātu V14 en français
+70c1ec42-3f16-4436-9627-831c2b0f8225 [inactive] — Sonde atomes sur Qwen 3B
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; tail -1 work/memoire/r21.log; ls work/memoire/horizon-*.json | wc -l", "description": "Check gist and horizon progress"}`
+
+  ```
+22:52
+  5/30 documents
+3
+  ```
+
+### 🤖 Assistant
+
+⏵ Checking the Panini/Nipada side, as the cycle rule requires
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub && ls -d Panini* Nipada* 2>/dev/null; for d in Panini Panini-Research Nipada; do if [ -d \"$d/.git\" ]; then echo \"=== $d\"; git -C \"$d\" log -1 --format=\"%h %ad %s\" --date=short 2>/dev/null; git -C \"$d\" status --short 2>/dev/null | head  … [81 caractères tronqués]`
+
+  ```
+Panini
+Panini-AttributionRegistry
+Panini-AutonomousMissions
+Panini-CloudOrchestrator
+Panini-CoLabController
+Panini-CopilotageShared
+Panini-DatasetsIngestion
+Panini-ExecutionOrchestrator
+Panini-FS
+Panini-PublicationEngine
+Panini-Research
+Panini-SemanticCore
+Panini-SpecKit-Shared
+Panini-UltraReactive
+=== Panini
+9b80c323 2026-10-22 docs(readme): réécriture complète — état réel, 7 axes de recherche, lien avec Drave
+ M .github/copilot-instructions.md
+ M docs/index.md
+ m modules/core/filesystem
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; tail -1 work/memoire/r21.log; ls work/memoire/horizon-*.json | wc -l", "description": "Poll gist and horizon"}`
+
+  ```
+22:53
+  5/30 documents
+3
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"N6.2\\|N6.7\\|R2.1\" docs/pilotage/roadmap.md | head -12", "description": "Locate roadmap lines for N6 and R2"}`
+
+  ```
+201:| **N6** | **les trois mondes** : le corps RSN à deux identités, les ports `v14`/`niveaux`/`langue`, le bloc `preuve`, le banc à trois colonnes ([théorie](../theorie/trois-mondes.md)) | 🔬 **N6.1 mesuré** : le sac est exact et invariant (**8/8**), le hash de l'ordre change (**8/8**), l'annotation est un sac (**8/8**), l'`inconnu` prédit le WER (ρ **1,0** sur 5 articles) ([fiche](../../reports/rapport-rsn-atomes.md)) ; **N6.2** : la sonde des atomes est **négative** (p **0,067 / 0,334**) ([fiche](../../reports/rapport-sonde-atomes.md)) ; **N6.1a** : le **format RSN** (12/12 refus, 8/8 documents valides, encodeur 0,036 ms) ([fiche](../../reports/rapport-format-rsn.md)) ; **N6.2c** : le degré **calibré** — τ_haut **0,01**, 0/2 922 basculements au-dessus de 0,02 ; l'absence ne se certifie pas ; l'`inconnu` n'est pas la stabilité (ρ 0,19, p 0,29) ([fiche](../../reports/rapport-flou-calibration.md)) ; **N6.3a** : la cible V14 **française** **consolidée** — artefact 0,86 Mo (float16, sha256), 5 folds corr **0,342**, ridge **0,0141** (84× le hasard), transfert Verne **0,220**, **porte-lexique** 5/5 ([fiche](../../reports/rapport-lexique-consolide.md)) ; **N6.4** : le **bloc `preuve`** —
+… [1979 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; tail -1 work/memoire/r21.log; ls work/memoire/horizon-*.json | wc -l; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/horizon-k1-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'gel … [184 caractères tronqués]`
+
+  ```
+22:53
+  10/30 documents
+3
+horizon-k1-s0.json gelé r +0.903 entr r +0.957 | z 2.078 / 2.891
+horizon-k1-s1.json gelé r +0.929 entr r +0.903 | z 2.471 / 4.038
+horizon-k1-s2.json gelé r +0.870 entr r +0.974 | z 1.599 / 2.453
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/horizon-k1-*.json')):\n    d=json.load(open(f)); ng=d['gele_nul_memoire']; ne=d['entraine_nul_memoire']\n    zg=(d['gele_memoire_r']-ng['r_moyen'])/(ng['r_ecart … [204 caractères tronqués]`
+
+  ```
+horizon-k1-s0.json z_r gelé +23.3  z_r entr +29.6
+horizon-k1-s1.json z_r gelé +25.7  z_r entr +23.5
+horizon-k1-s2.json z_r gelé +20.0  z_r entr +21.3
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; tail -2 work/memoire/r21.log; ls work/memoire/horizon-*.json | wc -l", "description": "Check gist completion"}`
+
+  ```
+22:54
+  5/30 documents
+  10/30 documents
+3
+  ```
+
+### 🤖 Assistant
+
+⏵ Updating the roadmap with the measured 3B probe and French bridge
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md", "new_string": "**N6.2 (3B, 03/12)** : les **7 dhātu** sont décodables dans `z` (R² **+0,239**, p 0,001, couche 30, FR→EN) et la table **14 → 7** bat 500 regroupements au hasard dès la couche 12 (p 0,003–0,02),  … [550 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md", "new_string": "**N6.3** le chef `v14` à **7 dhātu** est la suite : le signal est là, il traverse la traduction, et la table est spécifique au fond ; **N6.3b** le chef `v14` (14 atomes, natif) — **négatif**", "o … [52 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; tail -1 work/memoire/r21.log; ls work/memoire/horizon-*.json | wc -l; ls -la work/memoire/horizon-k2-*.json 2>/dev/null | head -2", "description": "Poll gist and k=2"}`
+
+  ```
+22:54
+  10/30 documents
+4
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls journal/2026-12-01/ | head; echo \"===\"; head -30 journal/2026-12-01/*.md 2>/dev/null | head -40", "description": "Inspect journal format"}`
+
+  ```
+distribue.md
+mesures.md
+README.md
+===
+==> journal/2026-12-01/distribue.md <==
+# 2026-12-01 — Régions, flux, protocoles, budgets, pannes
+
+> **Généré** par `tools/journal_auto.py` (sources : git + `journal/sessions/`).
+> Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
+> Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
+
+## Commits du jour (1)
+
+| heure | commit | fait | fichiers |
+|---|---|---|---|
+| 11:52 | `26cde8908` | N6.7 — la table 14→7 est gelée dans un fichier et committée AVANT la mesure (pré-enregistrement ; un tiers reste à faire) | `table-pont-dhatu-v14.json`, `table-pont-dhatu-v14.meta.json` |
+
+<!-- notes -->
+
+<!-- /notes -->
+
+==> journal/2026-12-01/mesures.md <==
+# 2026-12-01 — Campagnes et mesures
+
+> **Généré** par `tools/journal_auto.py` (sources : git + `journal/sessions/`).
+> Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
+> Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
+
+## Commits du jour (1)
+
+| heure | commit | fait | fichiers |
+|-
+… [606 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; tail -1 work/memoire/r21.log; ls work/memoire/horizon-k2-*.json 2>/dev/null | wc -l", "description": "Poll gist and k=2 start"}`
+
+  ```
+22:55
+  10/30 documents
+0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; tail -1 work/memoire/r21.log; ls work/memoire/horizon-k2-*.json 2>/dev/null | wc -l; ls work/memoire/horizon-*.json | wc -l", "description": "Poll runs"}`
+
+  ```
+22:55
+  10/30 documents
+0
+4
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader; ps -o pid,etime,pcpu,rss,stat -p 2118934 2>/dev/null; ls -la --time-style=+%H:%M work/memoire/r21.log", "description": "Check gist GPU and process state" … [1 caractères tronqués]`
+
+  ```
+0, 5872 MiB, 0 %
+1, 11994 MiB, 100 %
+    PID     ELAPSED %CPU   RSS STAT
+2118934       06:49  0.0  2152 S
+-rw-r--r--. 1 stephane stephane 1402 22:53 work/memoire/r21.log
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-sonde-atomes-3b.md", "new_string": "```bash\nCUDA_VISIBLE_DEVICES=1 /home/stephane/Data13TB/stephane/gpu-env/bin/python tools/sonde_atomes_qwen.py \\\n  --articles 30 --fenetre 192 --couches 0 6 12 18 24 30 36 --permutati … [605 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-sonde-atomes-3b.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; tail -1 work/memoire/r21.log; ls work/memoire/horizon-k2-*.json 2>/dev/null | wc -l", "description": "Poll gist and k=2"}`
+
+  ```
+22:55
+  10/30 documents
+0
+  ```
+
+### 🤖 Assistant
+
+⏵ Drafting the R2.1 fiche skeleton while the bench runs
+
+- **write** `{"content": "# R2.1 — le gist : une mémoire de travail bat-elle le contexte long ?\n\n> **Ligne de roadmap** : **R2.1** (la mémoire de travail / le gist) · **Date** : 2026-12-04\n> **Verdict** : {{VERDICT}}\n> **Dispositif** : 30 documents français **synthétiques** de **12 sections** (~3 000 jetons) … [5982 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r21-gist.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M:%S; tail -1 work/memoire/r21.log; ls work/memoire/horizon-*.json | wc -l; ls reports/r21-gist.json 2>/dev/null", "description": "Poll gist completion"}`
+
+  ```
+22:56:02
+  10/30 documents
+5
+[exit code: 2]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls reports/ | grep -iE \"palier|seuil-ocr|ocr-seuil\" | head", "description": "Find palier-1 and OCR seuil fiches"}`
+
+  ```
+banc-612-palier1-3k.json
+banc-612-palier1.json
+corpus-epingle-palier1.json
+corpus-wiki-fr-palier1.json
+ocr-seuil.json
+palier1-banc.json
+rapport-100m-palier1.md
+rapport-corpus-palier1.md
+rapport-nuit-palier1-110k.md
+rapport-ocr-seuil.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && head -6 reports/rapport-100m-palier1.md; echo \"===\"; head -6 reports/rapport-nuit-palier1-110k.md", "description": "Identify the palier-1 fiche"}`
+
+  ```
+# Le 100 M sur le palier 1 (3,44 Go) — le test de la donnée
+
+> **Ce que ce document est.** Le run du **100 M sur le corpus `corpus_wiki_fr_palier1` (3,44 Go)**
+> — le vrai test du palier 1, avec **27 tokens/paramètre** au lieu des 30 du run sur 1 Go.
+> L'hypothèse, écrite d'avance : sur 3,44 Go, le 100 M **ne sur-apprend pas** et donne
+> **mots > 0,85, répétition ≤ 5, non-UTF-8 ≈ 0, PPL < 2,5**. Le run est lancé le 22/11 à 02 h 15.
+===
+# La nuit du 20-21/11 : le palier 1 à 110 000 pas, et ce que les vals disent vraiment
+
+> **Ligne de roadmap** : N · **Date** : 2026-11-20 → 21 · **Verdict** : *(en cours — les tranches
+> 5 à 11 tournent ; le point de 110 000 pas tombe vers 8 h 50)*. Deux graines du corpus du palier 1
+> (les résumés `frwiki_v14`, 3,69 Go, épinglé `469a6d78…`) reprises de 30 000 à 110 000 pas,
+> jugées à chaque tranche sur wikitext2 et, au bout, sur trois autres vals.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rl \"0,715\" reports/*.md | head -5; grep -rl \"13 paires\" reports/*.md | head -5", "description": "Find the palier-1 verification fiche"}`
+
+  ```
+reports/rapport-audit-r1r3.md
+reports/rapport-audit-v7.md
+reports/rapport-coherence-fiches-v7.md
+reports/rapport-coherence-fiches-v8.md
+reports/rapport-dev-test-v10.md
+reports/INDEX.md
+reports/rapport-livres-traductions.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rl \"2,7856\" reports/*.md | head -5; echo \"===\"; grep -rl \"13 paires de livres\\|13 paires\" reports/*.md | head -3; echo \"===\"; grep -rl \"faux 3/11\\|3/11\" reports/*.md | head -5", "description": "Locate porte propre a … [24 caractères tronqués]`
+
+  ```
+reports/INDEX.md
+reports/rapport-bilan-chantier.md
+reports/rapport-bilan-exploitable-2.md
+reports/rapport-coordination-n2.md
+reports/rapport-coordination-n2-v2.md
+===
+reports/INDEX.md
+reports/rapport-livres-traductions.md
+===
+reports/rapport-a6.2-residence.md
+reports/rapport-bilan-chantier.md
+reports/rapport-cloture-chantier.md
+reports/rapport-cloture-sessions.md
+reports/rapport-coherence-fiches-v7.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && head -12 reports/rapport-bilan-chantier.md", "description": "Check bilan-chantier fiche content"}`
+
+  ```
+# J10.1 — le bilan du chantier : F1 0,7533 → 0,7902, attachement 236 → 238, Panini mesuré et borné
+
+> **Instantané historique** — les chiffres publiés ici sont ceux du commit de la fiche ; ils ne
+> décrivent pas l'état courant. L'état courant du bloc est dans
+> [`en-cours`](../docs/pilotage/en-cours.md) et [`la roadmap`](../docs/pilotage/roadmap.md).
+
+> **Ligne de roadmap** : **B13** (le moteur de pensée), **R0.7** (le bloc langue), **N2**, **S**,
+> **R**, **A**, **Panini** · **Tâche** : J10.1 · **Date** : 2026-11-14 · **Verdict** : ✅
+>
+> **Ce que ce rapport est.** La **relecture consolidée** des fiches du chantier, de J1.1 à J9.1 :
+> les chiffres avant/après, les décisions, les rejets, les échecs de la boucle et ce qui reste.
+> **Aucune mesure nouvelle** : chaque chiffre est celui de sa fiche, avec sa base, son contrôle
+  ```
+
+### 🤖 Assistant
+
+⏵ Compressing the state file to stay within its word budget
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "new_string": "**A6.2 — le flux (01/12).** Sur le 0,53 Go, une passe de 128 jetons **écrit 16,6 Mo** et **lit 502,7 Mio** ; la trace ne change pas la PPL (22,7321). Le joint experts du 30B est **1,097 Go/jeton … [2260 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "new_string": "**Phase D — le RAG (30/11).** 50 questions « qui a écrit X ? » (3 répétitions, 0 °C, le 3 B) : retrieval@3 **70 %**, réponse@1 **60 %**, citation@1 **58 %**, fidélité@1 **98 %** ; sur 25 questio … [1115 caractères tronqués]`
+
+  ```
+Error: old_string was not found in "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md"
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"Phase D\" docs/pilotage/en-cours.md; sed -n '/Phase D/,/FR\\/DE/p' docs/pilotage/en-cours.md | head -12", "description": "Read exact Phase D block"}`
+
+  ```
+3:**Mis à jour : 2026-12-01, 16 h 30 HNE (N6.7 : table **gelée** (sha256 `737a72d6…`) et pont sur **7 textes OCR** — **0,511** contre 0,150, **p 0,0005** ; Phase D : RAG 60 % ; FR/DE négatif ; portes 94/96)**
+59:**Phase D — le RAG mesuré (30/11 13 h).** **50 questions** « qui a écrit X ? » (gold = l'auteur du
+**Mis à jour : 2026-12-01, 16 h 30 HNE (N6.7 : table **gelée** (sha256 `737a72d6…`) et pont sur **7 textes OCR** — **0,511** contre 0,150, **p 0,0005** ; Phase D : RAG 60 % ; FR/DE négatif ; portes 94/96)**
+
+> **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
+>
+> **Comment lire.** Identifiants (`A6.2`, `B13`, `J4`) et sigles : [roadmap](roadmap.md) § « Lire les identifiants ».
+>
+> **Qui écrit ici** : **une** session à la fois ; `python3 tools/sessions.py --status` avant d'écrire. Les autres
+> rendent un **diff** (voir [continuité](../methode/continuite.md)).
+
+## Sessions en cours
+
+> Contrat : [`continuite.md`](../methode/continuite.md) · sessions terminées :
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "limit": 10, "offset": 59}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md</path>
+<type>file</type>
+<content>
+59: **Phase D — le RAG mesuré (30/11 13 h).** **50 questions** « qui a écrit X ? » (gold = l'auteur du
+60: chemin), **3 répétitions** à 0 °C, le 3 B : **retrieval@3 70 %**, **réponse@1 60 %**, **citation@1
+61: 58 %**, **fidélité@1 98 %** (le contrôle de citation attrape les noms/chiffres absents), Sur **25 questions de contenu** (gold dans le texte) : **retrieval 100 %** (fusion), **réponses 84 %**, **fidélité 96 %**, **2/2 refus** ; le maillon faible est le **passage** (preuve exacte 22/25). Le **lexique FR/DE** n'est pas acquis : transfert bge **bloqué**, co-occurrence **négative** (MRR 0,1199, p 0,63). Le **14 B** est **instable** (serveur qui tombe après 6–13 requêtes, `-ngl 99` comme `-ngl 20`). [Fiche RAG](../../reports/rapport-banc-rag.md) ·
+62: [FR/DE](../../reports/rapport-lexique-de.md).
+63: 
+64: 
+65: **Le modèle local 3–7 B.** **Qwen2.5-3B-Instruct** : **23/24** et **10/10** au dur, **126 tok/s** ;
+66: **7B** : mêmes scores, 71 tok/s ; **0,5 B** : **17/24** (hallucinations) ; 1,5 B distill 10/24.
+67: GPU 2 × RTX 5000, démarrage 2 s ; **le 3 B est recommandé*
+… [189 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "new_string": "**Phase D — le RAG (30/11).** 50 questions « qui a écrit X ? » (3 répétitions, 0 °C, le 3 B) : retrieval@3 **70 %**, réponse@1 **60 %**, citation@1 **58 %**, fidélité@1 **98 %** ; sur 25 questio … [1114 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "limit": 40, "offset": 64}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md</path>
+<type>file</type>
+<content>
+64: GPU 2 × RTX 5000, démarrage 2 s ; **le 3 B est recommandé** (2,1 Go, 0 $). `drave chat-local` et
+65: le **RAG local** (`--bibliotheque`, 2–4/5, 0 hallucination) sont utilisables.
+66: [Fiche](../../reports/rapport-modele-local.md) ·
+67: [JSON](../../reports/banc-modele-qwen2.5-3b-instruct-q4_k_m.json).
+68: 
+69: 
+70: **N6.8 — le banc sémantique (30/11 00 h 30).** Les **14 atomes** apparient les traductions des **31
+71: articles** de la DUDH (fra/eng) : **cosinus centré MRR 0,3475**, **P@1 0,2581**, **p 0,0001**,
+72: **sans mots communs** (les 57 cognates retirés) ; le **lexical** tombe de **0,842** à **0,235**,
+73: sous les atomes. Les atomes **traversent la langue** au niveau de l'article — le verdict « le sens
+74: ne classe pas » valait pour les **titres** et le **reranking**, pas pour l'appariement
+75: interlingue. [Fiche](../../reports/rapport-banc-semantique.md) ·
+76: [JSON](../../reports/banc-semantique.json).
+77: 
+78: 
+79: **Phase A — la bibliothèque interrogeable (29/11 23 h 30).** L'index de termes des **7 335 textes
+80: distincts** (16 563 fichiers signés, 
+… [2297 caractères tronqués]
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "limit": 4, "offset": 61}`
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "limit": 4, "offset": 103}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md</path>
+<type>file</type>
+<content>
+61: 
+62: **Le modèle local 3–7 B.** **Qwen2.5-3B-Instruct** : **23/24** et **10/10** au dur, **126 tok/s** ;
+63: **7B** : mêmes scores, 71 tok/s ; **0,5 B** : **17/24** (hallucinations) ; 1,5 B distill 10/24.
+64: GPU 2 × RTX 5000, démarrage 2 s ; **le 3 B est recommandé** (2,1 Go, 0 $). `drave chat-local` et
+
+(Showing lines 61-64 of 166. Use offset=65 to continue.)
+</content>
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md</path>
+<type>file</type>
+<content>
+103: [état](../../tools/etat_ocr.py). Suite : re-télécharger les 210 sans pages, décider le seuil des
+104: textes courts, mesurer la fidélité (R4.4).
+105: 
+106: ## Les chiffres de l'état
+
+(Showing lines 103-106 of 166. Use offset=107 to continue.)
+</content>
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "new_string": "**Le modèle local 3–7 B (30/11).** Qwen2.5-3B : **23/24** et **10/10** au dur, 126 tok/s ; le 7B : mêmes scores ; le 3B est recommandé (2,1 Go, 0 $) ; le RAG local fonctionne. [Fiche](../../repo … [4407 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/verifie_en_cours.py 2>&1 | tail -6; date +%H:%M; tail -1 work/memoire/r21.log; ls work/memoire/horizon-k2-*.json 2>/dev/null | wc -l", "description": "Verify en-cours budget and check runs"}`
+
+  ```
+en-cours · 1776 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+22:58
+  20/30 documents
+2
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/horizon-k2-*.json')):\n    d=json.load(open(f)); ng=d['gele_nul_memoire']; ne=d['entraine_nul_memoire']\n    zg=(d['gele_memoire_r']-ng['r_moyen'])/(ng['r_ecart … [277 caractères tronqués]`
+
+  ```
+horizon-k2-s0.json gelé r +0.607 (z +22.7) | entr r +0.884 (z +23.2) | tampon False
+horizon-k2-s1.json gelé r +0.671 (z +16.9) | entr r +0.848 (z +28.4) | tampon False
+  ```
+
+### 🤖 Assistant
+
+⏵ The k=2 signal is real in correlation — waiting for k=4 and k=8
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; tail -1 work/memoire/r21.log; ls work/memoire/horizon-k4-*.json 2>/dev/null | wc -l", "description": "Poll k=4 and gist"}`
+
+  ```
+22:59
+  20/30 documents
+0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/memoire_courbe.py --motif 'work/memoire/horizon-k*.json' 2>&1 | tail -12", "description": "Test the aggregation tool on partial results"}`
+
+  ```
+| k | tampon | couches | ép. | n | gelé R² (r) | z gelé | entraîné R² (r) | z entr. | nul banc |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | non | 0..24 | 6 | 5 | +0.666 (+0.891) | +2.2 | +0.737 (+0.890) | +3.4 | -5.307 |
+| 2 | non | 0..24 | 6 | 2 | -0.322 (+0.639) | +2.1 | +0.723 (+0.866) | +6.5 | -4.215 |
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path('tools/memoire_courbe.py')\ns = p.read_text()\ns = s.replace('''def main() -> int:''',\n'''def z_r(d, bras):\n    \"\"\"Le z du r : (r observé − r du nul) / écart-type du nul. Le z  … [1842 caractères tronqués]`
+
+  ```
+| k | tampon | couches | ép. | n | gelé R² (r) | z gelé | entraîné R² (r) | z entr. | nul banc |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | non | 0..24 | 6 | 5 | +0.666 (+0.891) | +2.2 | +0.737 (+0.890) | +3.4 | -5.307 |
+| 2 | non | 0..24 | 6 | 2 | -0.322 (+0.639) | +2.1 | +0.723 (+0.866) | +6.5 | -4.215 |
+[stderr]
+  File "<stdin>", line 27
+    ze = "—" if l["z_entraine_memoire"] is None else f'{l["z_entraine_memoire"]:+.1f}'''',
+                                                                                        ^
+SyntaxError: unterminated string literal (detected at line 27)
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_courbe.py", "new_string": "def z_r(d, bras):\n    \"\"\"Le z du r : (r observé − r du nul) / écart-type du nul. Le z du R² est dominé par\n    l'échelle de la prédiction ; c'est le z du r qui dit si le signal est lu.\"\"\"\ … [283 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_courbe.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_courbe.py", "new_string": "            \"z_gele_memoire\": moyen([d.get(\"z_gele_memoire\") for d in ds]),\n            \"z_r_gele\": moyen([z_r(d, \"gele\") for d in ds]),", "old_string": "            \"z_gele_memoire\": m … [48 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_courbe.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_courbe.py", "new_string": "            \"z_entraine_memoire\": moyen([d.get(\"z_entraine_memoire\") for d in ds]),\n            \"z_r_entraine\": moyen([z_r(d, \"entraine\") for d in ds]),", "old_string": "            \"z_e … [72 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_courbe.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_courbe.py", "new_string": "    print(\"| k | tampon | couches | ép. | n | gelé R² (r) | z_r gelé | entraîné R² (r) | z_r entr. | nul banc |\")\n    print(\"|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|\")", "old_string … [184 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_courbe.py has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_courbe.py", "new_string": "        zg = \"—\" if l[\"z_r_gele\"] is None else f'{l[\"z_r_gele\"]:+.1f}'\n        ze = \"—\" if l[\"z_r_entraine\"] is None else f'{l[\"z_r_entraine\"]:+.1f}'", "old_string": "        zg = \"— … [172 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_courbe.py has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/memoire_courbe.py --motif 'work/memoire/horizon-k*.json' 2>&1 | tail -6; date +%H:%M; tail -1 work/memoire/r21.log", "description": "Test aggregation and check gist"}`
+
+  ```
+| k | tampon | couches | ép. | n | gelé R² (r) | z_r gelé | entraîné R² (r) | z_r entr. | nul banc |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | non | 0..24 | 6 | 5 | +0.666 (+0.891) | +21.8 | +0.737 (+0.890) | +22.0 | -5.307 |
+| 2 | non | 0..24 | 6 | 2 | -0.322 (+0.639) | +19.8 | +0.723 (+0.866) | +25.8 | -4.215 |
+23:00
+  20/30 documents
+  ```
+
+### 👤 Utilisateur
+
+Agent 8f4c45a0-1222-4f24-88a9-bbb32ccbe6c9 sent a message: 
+1. **Fait** : le pont dhātu × V14 est mesuré en français sur 319 observables — 149 succès, **0,4671** contre un nul de table de **0,1557**, **p 0,0012** ; pont positif, avec une réserve d'ampleur (0,3539 après réparation des clés sales, p 0,0175).
+2. **Fichiers** : `tools/dhatu_v14_fr.py` ; `reports/pont-dhatu-v14-fr.json` (sha256 `665be38d…`) ; `reports/rapport-pont-dhatu-v14-fr.md` (98 lignes).
+3. **Mesure** : `python3 tools/dhatu_v14_fr.py --json reports/pont-dhatu-v14-fr.json` → UDHR 25 obs 0,4000 (p 0,0838) ; corpus_fr 158 obs 0,4684 (p 0,0026) ; littérature 136 obs 0,4779 (p 0,0037) ; réunis 319 obs 0,4671 (p 0,0012) ; artefact sha256 `aaa505f7…` ; deux exécutions byte-identiques.
+4. **Contrôles négatifs** : table permutée 0,1557 p 0,0012 ; atomes mélangés 0,1860 p 0,0001 ; listes mélangées (types) 0,1596 p 0,0001 ; variante listes échangées 0,1647 p 0,0022 ; constante ∃→LOCATE 0,2288 (= marge LOCATE), sous le taux.
+5. **Ce qui pourrait le rendre faux** : artefact = projection apprise (corr 0,340), pas un lexique ; 17,4 % de clés sales → 0,3539 (p 0,0175) ; listes FR petites (128 mots, 35 absents) ; cible V14 française = prédiction ; p de jetons, pas de mots indépendants.
+6. **Limites** : 3 textes (2 registres + juridique), couverture 3,9 %, sac de mots, pas d'OCR/parlé, une seule table/liste, pas de réplication indépendante.
+7. **Prochaine action** : reconstruire l'artefact avec des clés propres et rejouer (~0,35 attendu) ; puis pré-enregistrement par un tiers et élargissement des listes FR.
+8. **Diff d'état** (ligne pour en-cours) : `- **N6.7** — pont dhātu × V14 mesuré en français : 319 observables, 0,4671 contre 0,1557 (p 0,0012) ; réserve clés sales 0,3539 (p 0,0175) ; fiche reports/rapport-pont-dhatu-v14-fr.md, outil tools/dhatu_v14_fr.py.`
+9. **Commit** : aucun.
+10. **Blocage** : aucun. (Note : docs/pilotage/roadmap.md et en-cours.md ont changé pendant la session — pas par moi ; je n'y ai pas touché.)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; tail -2 work/memoire/r21.log; ls reports/r21-gist.json 2>/dev/null; ls work/memoire/horizon-k4-*.json 2>/dev/null | wc -l", "description": "Poll gist completion"}`
+
+  ```
+23:00
+  15/30 documents
+  20/30 documents
+0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sha256sum reports/pont-dhatu-v14-fr.json; grep -n \"2639628d\\|665be38d\" reports/rapport-pont-dhatu-v14-fr.md", "description": "Verify the French bridge JSON hash"}`
+
+  ```
+665be38d1eaee330131250b3242acc9bfe6224af328186279b449700f3d25b95  reports/pont-dhatu-v14-fr.json
+8:> **20261203**. **JSON** : [`pont-dhatu-v14-fr.json`](pont-dhatu-v14-fr.json) (sha256 `665be38d…`, deux exécutions identiques bit à bit). **Roadmap** : **N6.7**.
+62:- **Reproductibilité** : deux exécutions complètes donnent le même JSON **bit à bit** (sha256 `665be38d…`), taux 0,4671 et p 0,0012.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M:%S; tail -1 work/memoire/r21.log; ls -la --time-style=+%H:%M reports/r21-gist.json 2>/dev/null", "description": "Poll gist"}`
+
+  ```
+23:00:38
+  20/30 documents
+[exit code: 2]
+  ```
+
+### 👤 Utilisateur
+
+Background subagent 8f4c45a0-1222-4f24-88a9-bbb32ccbe6c9 finished and will do no further work unless you send it more.
+Its closing message:
+1. **Fait** : le pont dhātu × V14 est mesuré en français sur **319 observables, 149 succès, taux 0,4671** contre un nul de table de **0,1557**, **p 0,0012** — pont positif, avec une réserve d'ampleur (0,3539 après réparation des clés sales, p 0,0175).
+2. **Fichiers** : `tools/dhatu_v14_fr.py` ; `reports/pont-dhatu-v14-fr.json` (sha256 `665be38d…`) ; `reports/rapport-pont-dhatu-v14-fr.md` (98 lignes).
+3. **Mesure** : `python3 tools/dhatu_v14_fr.py --json reports/pont-dhatu-v14-fr.json` → UDHR 25 obs, 0,4000 (p 0,0838) ; *corpus_fr* 158 obs, 0,4684 (p 0,0026) ; littérature 136 obs, 0,4779 (p 0,0037) ; réunis 319 obs, 0,4671 (p 0,0012) ; artefact sha256 `aaa505f7…` ; deux exécutions byte-identiques.
+4. **Contrôles négatifs** : table permutée 0,1557 (p 0,0012) ; atomes mélangés 0,1860 (p 0,0001) ; listes mélangées au niveau des types 0,1596 (p 0,0001) ; variante listes échangées 0,1647 (p 0,0022) ; constante ∃→LOCATE 0,2288 (= marge LOCATE), sous le taux.
+5. **Ce qui pourrait le rendre faux** : artefact = projection apprise (corr 0,340), pas un lexique ; 17,4 % de clés sales → 0,3539 (p 0,0175) ; listes FR petites (128 mots, 35 absents) ; cible V14 française = prédiction ; p de jetons, pas de mots indépendants.
+6. **Limites** : 3 textes (2 registres + juridique), couverture 3,9 %, sac de mots, pas d'OCR/parlé, une seule table/liste, pas de réplication indépendante.
+7. **Prochaine action** : reconstruire l'artefact avec des clés propres et rejouer (~0,35 attendu) ; puis pré-enregistrement par un tiers et élargissement des listes FR.
+8. **Diff d'état** (ligne pour en-cours) : `- **N6.7** — pont dhātu × V14 mesuré en français : 319 observables, 0,4671 contre 0,1557 (p 0,0012) ; réserve clés sales 0,3539 (p 0,0175) ; fiche reports/rapport-pont-dhatu-v14-fr.md, outil tools/dhatu_v14_fr.py.`
+9. **Commit** : aucun.
+10. **Blocage** : aucun. (Note : `docs/pilotage/roadmap.md` et `en-cours.md` ont changé pendant la session — pas par moi ; je n'y ai pas touché.)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,50p docs/methode/portes.md", "description": "Read the gate protocol"}`
+
+  ```
+# Les portes : lancer, lire le verdict, ne pas se tromper de rouge
+
+> Document de tâche, chargé depuis [`AGENTS.md`](../../AGENTS.md). À lire **avant de lancer ou de lire les portes**.
+
+## La commande
+
+```bash
+bash tools/toutes-les-portes.sh
+```
+
+Elle lance **toutes** les `tools/porte-*.sh`, séquentiellement, **sans s'arrêter à la première rouge** (on veut le
+[tableau](../theorie/glossaire/entrees/tableau.md), pas la première tuile), et borne **chaque** [porte](../theorie/glossaire/entrees/porte.md) à `DELAI=1800` s. Durée observée d'une passe complète :
+**plusieurs heures** sur Hauru (le compte est dans [l'état](../pilotage/en-cours.md) ; ≈5 h le 25/11 ; certaines entraînent de petits modèles,
+d'autres utilisent les [GPU](../theorie/glossaire/entrees/gpu-quadro-rtx-5000-miroir-vram-deport.md) ; `porte-deepseek` est **hors réseau** et rapide).
+La dernière passe (25/11, 5 h) a donné **91 vertes, 3 rouges** : `indice` et `melange` **structurelles**, `sessions`
+**de circonstance** (heartbeat rafraîchi, **repassée verte**). La liste et le diagnostic sont dans
+[`references-non-regression.md`](../pilotage/references-non-regression.md) ; `porte-deepseek` est **incluse** et verte.
+
+## Où e
+… [1351 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; tail -1 work/memoire/r21.log; ls work/memoire/horizon-k4-*.json 2>/dev/null | wc -l", "description": "Poll gist and k=4"}`
+
+  ```
+23:00
+  20/30 documents
+0
+  ```
+
+### 🤖 Assistant
+
+⏵ Drafting the memory fiche around the correlation correction
+
+- **write** `{"content": "# N5-k — l'écho de la mémoire : r 0,89 à un pas, 0,64 à deux, et le LoRA apprend à lire plus loin\n\n> **Ligne de roadmap** : **N5** (campagne cerveau, la mémoire de travail) → **R2.1** · **Date** : 2026-12-04\n> **Verdict** : le signal injecté est **linéairement lisible** à **un pas**  … [6451 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-memoire-horizon.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; tail -1 work/memoire/r21.log; ls reports/r21-gist.json 2>/dev/null; ls work/memoire/horizon-k4-*.json 2>/dev/null | wc -l", "description": "Poll gist and k=4"}`
+
+  ```
+23:01
+  25/30 documents
+0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && head -40 reports/README.md", "description": "Inspect reports README conventions"}`
+
+  ```
+# Les rapports — données intermédiaires et références
+
+> **Ce dossier porte les résultats et les données**, jamais la documentation de référence
+> (elle est dans [`docs/`](../docs/)). Les fiches sont citées depuis le tableau de bord
+> [`docs/pilotage/en-cours.md`](../docs/pilotage/en-cours.md).
+
+> **Navigation** : [la carte des sujets](../docs/theorie/carte.md) · [l'état du moment](../docs/pilotage/en-cours.md) ·
+> [l'inventaire des docs](../docs/README.md) · [le journal](../journal/README.md).
+>
+> **Contexte** : la fiche [`07-mesures-couche-commune.md`](07-mesures-couche-commune.md) est un **hub** de
+> **168 mesures** en **10 parties** (`07/p1.md` … `07/p10.md`), pas un fichier de 150 Ko. La lire **par
+> partie**, jamais en entier ; l'index exhaustif des fiches est [`INDEX.md`](INDEX.md).
+
+## Les fiches courantes
+
+| fichier | ce qu'il porte |
+|---|---|
+| [`rapport-gpu-tandem.md`](rapport-gpu-tandem.md) | **N** — les 2 GPU vs CPU |
+| [`rapport-native-reproductibilite.md`](rapport-native-reproductibilite.md) | **N4** — le 2,40 invérifiable |
+| [`rapport-natif-numpy.md`](rapport-natif-numpy.md) | **N4** — l'inférence numpy |
+| [`rapport-bilan-natif.md`](rapport-bilan-natif.md) | **Bi
+… [3282 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; tail -3 work/memoire/r21.log", "description": "Check gist completion"}`
+
+  ```
+23:01
+  15/30 documents
+  20/30 documents
+  25/30 documents
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; tail -2 work/memoire/r21.log; ls reports/r21-gist.json 2>/dev/null && echo \"JSON prêt\"", "description": "Poll gist"}`
+
+  ```
+23:01
+  20/30 documents
+  25/30 documents
+[exit code: 2]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 20; date +%H:%M; tail -2 work/memoire/r21.log; ls reports/r21-gist.json 2>/dev/null && echo PRET", "description": "Short wait then check gist"}`
+
+  ```
+23:02
+  20/30 documents
+  25/30 documents
+[exit code: 2]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls work/memoire/horizon-k2-*.json | wc -l; ls work/memoire/horizon-k4-*.json 2>/dev/null | wc -l; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader", "description": "Check k=2/k=4 and GPU"}`
+
+  ```
+4
+0
+0, 5868 MiB, 98 %
+1, 12010 MiB, 100 %
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 25; date +%H:%M; tail -3 work/memoire/r21.log; ls reports/r21-gist.json 2>/dev/null && echo PRET", "description": "Wait and check gist completion"}`
+
+  ```
+23:02
+  15/30 documents
+  20/30 documents
+  25/30 documents
+[exit code: 2]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 40; date +%H:%M; tail -4 work/memoire/r21.log; ls reports/r21-gist.json 2>/dev/null && echo PRET", "description": "Wait 40s and check gist"}`
+
+  ```
+23:03
+  10/30 documents
+  15/30 documents
+  20/30 documents
+  25/30 documents
+[exit code: 2]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ps -o pid,etime,pcpu,rss,stat,cmd -p $(pgrep -f \"r21_gist.py\" | head -1) 2>/dev/null; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader; ls -la --time-style=+%H:%M:%S work/memoire/r21.log", "description … [27 caractères tronqués]`
+
+  ```
+PID     ELAPSED %CPU   RSS STAT CMD
+2118934       15:09  0.0  2152 S    bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && CUDA_VISIBLE_DEVICES=1 nohup /home/stephane/Data13TB/stephane/gpu-env/bin/python tools/r21_gist.py --documents 30 --sections 12 --json reports/r21-gist.json > work/memoire/r21.log 2>&1 & echo "lancé pid $!"; sleep 45; tail -5 work/memoire/r21.log
+0, 5866 MiB, 80 %
+1, 12014 MiB, 100 %
+-rw-r--r--. 1 stephane stephane 1456 23:01:03 work/memoire/r21.log
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 50; date +%H:%M:%S; tail -3 work/memoire/r21.log; ls reports/r21-gist.json 2>/dev/null && echo PRET", "description": "Wait and check gist completion"}`
+
+  ```
+23:04:38
+| wrong_gist | 0.000 | 0.000 | 0.967 | 0.033 | 587 |
+
+JSON : reports/r21-gist.json
+reports/r21-gist.json
+PRET
+  ```
+
+### 🤖 Assistant
+
+⏵ Reading the R2.1 gist results
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '/| bras |/,$p' work/memoire/r21.log; echo \"=== EXEMPLES ===\"; python3 -c \"\nimport json\nd=json.load(open('reports/r21-gist.json'))\nfor bras in ['full2','full6','full_last','gist','closed_book','wrong_gist']:\n    det=d[' … [214 caractères tronqués]`
+
+  ```
+| bras | correct | citation juste | code inventé | refus | jetons d'entrée |
+|---|---:|---:|---:|---:|---:|
+| full2 | 0.133 | 0.100 | 0.867 | 0.000 | 4823 |
+| full6 | 0.100 | 0.133 | 0.900 | 0.000 | 4824 |
+| full_last | 0.767 | 0.667 | 0.233 | 0.000 | 4825 |
+| gist | 0.933 | 0.900 | 0.000 | 0.033 | 587 |
+| closed_book | 0.000 | 0.000 | 0.000 | 1.000 | 100 |
+| wrong_gist | 0.000 | 0.000 | 0.967 | 0.033 | 587 |
+
+JSON : reports/r21-gist.json
+=== EXEMPLES ===
+--- full2 {'n': 30, 'correct': 0.1333, 'citation_juste': 0.1, 'code_invente': 0.8667, 'refus': 0.0, 'entree_jetons_moyen': 4823.4}
+    doc00 | LF-233 (section 3)
+    doc01 | SA-503 (section 3)
+--- full6 {'n': 30, 'correct': 0.1, 'citation_juste': 0.1333, 'code_invente': 0.9, 'refus': 0.0, 'entree_jetons_moyen': 4824.4}
+    doc00 | SE-279 (section 11)
+    doc01 | TC-405 (section 7)
+--- full_last {'n': 30, 'correct': 0.7667, 'citation_juste': 0.6667, 'code_invente': 0.2333, 'refus': 0.0, 'entree_jetons_moyen': 4824.6}
+    doc00 | MA-279 (section 11)
+    doc01 | VE-675 (section 12)
+--- gist {'n': 30, 'correct': 0.9333, 'citation_juste': 0.9, 'code_invente': 0.0, 'refus': 0.0333, 'entree_jetons_moyen': 587.0}
+    doc00 | Le code du sc
+… [569 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Filling the R2.1 fiche with the measured distance effect
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-r21-gist.md')\ns = p.read_text()\n\ns = s.replace(\"> **Verdict** : {{VERDICT}}\",\n\"\"\"> **Verdict** : ✅ **la porte est franchie par le gist, ❌ par le contexte … [3936 caractères tronqués]`
+
+  ```
+ok
+0
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; ls work/memoire/horizon-k2-*.json | wc -l; ls work/memoire/horizon-k4-*.json 2>/dev/null | wc -l; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/horizon-k2-*.json')):\n    d=json.load(open(f));  … [373 caractères tronqués]`
+
+  ```
+23:05
+5
+1
+horizon-k2-s0.json gelé r +0.607 (z +22.7) | entr r +0.884 (z +23.2)
+horizon-k2-s1.json gelé r +0.671 (z +16.9) | entr r +0.848 (z +28.4)
+horizon-k2-s2.json gelé r +0.570 (z +10.2) | entr r +0.461 (z +7.4)
+horizon-k2-s3.json gelé r +0.657 (z +22.5) | entr r +0.898 (z +26.5)
+horizon-k2-s4.json gelé r +0.458 (z +9.0) | entr r +0.863 (z +20.5)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/horizon-k4-*.json')):\n    d=json.load(open(f)); ng=d['gele_nul_memoire']; ne=d['entraine_nul_memoire']\n    zg=(d['gele_memoire_r']-ng['r_moyen'])/(ng['r_ecart … [308 caractères tronqués]`
+
+  ```
+horizon-k4-s0.json gelé R² -2.394 r +0.160 (z +4.2) | entr R² -1.242 r +0.376 (z +7.4)
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md", "new_string": "| **R2.1** | **mémoire de travail / gist** : état de résumé par section, table d'entités et de faits, tampon en entrée | 🔬 **mesuré (04/12)** : le gist retrouve le fait en section 2 à **93,3 %**  … [657 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 60,130p tools/verifie_etat_a_jour.py", "description": "Read the hook's exact rule"}`
+
+  ```
+etat = dernier_commit(racine, [ETAT])
+    if etat is None:
+        return ("absent", None, [])
+    fait = dernier_commit(racine, list(FAITS))
+    if fait is None or fait[0] == etat[0]:
+        return None
+    if not est_ancetre(racine, etat[0], fait[0]):
+        return None
+    r = git(racine, "log", "--format=%h %s", f"{etat[0]}..{fait[0]}", "--", *FAITS)
+    lignes = [l for l in r.stdout.splitlines() if l.strip()]
+    return (etat, fait, lignes)
+
+
+def faits_index(racine: pathlib.Path):
+    """Rend les faits stagés si `en-cours` n'est pas stagé avec eux."""
+    r = git(racine, "diff", "--cached", "--name-only")
+    stages = [l for l in r.stdout.splitlines() if l.strip()]
+    faits = [p for p in stages if est_fait(p)]
+    if faits and ETAT not in stages:
+        return faits
+    return []
+
+
+def etat_modifie(racine: pathlib.Path) -> bool:
+    """Vrai si `en-cours` a une modification (index ou copie de travail) non commitée.
+
+    Sert à la revue de clôture : elle tourne AVANT le commit, donc l'état corrigé
+    n'est pas encore dans HEAD. On ne crie pas au retard quand la correction est
+    déjà dans l'arbre ; le hook, lui, vérifie qu'elle est bien dans l'index.
+    """
+    r = git(ra
+… [1348 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Running the R2.1 bench on the 0.5B for a size comparison
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && CUDA_VISIBLE_DEVICES=1 nohup /home/stephane/Data13TB/stephane/gpu-env/bin/python tools/r21_gist.py --modele /home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a77 … [215 caractères tronqués]`
+
+  ```
+lancé
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  41%|████▏     | 120/290 [00:00<00:00, 1198.85it/s]Loading weights:  83%|████████▎ | 242/290 [00:00<00:00, 1201.96it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1218.02it/s]
+modèle chargé · 30 documents · 12 sections · bras ['full2', 'full6', 'full_last', 'gist', 'closed_book', 'wrong_gist']
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "new_string": "## Ce qui est en cours\n\n**N6.2 (3B) — les atomes sont dans un 3B (03/12).** Les **7 dhātu** sont décodables dans `z` de Qwen2.5-3B (R² **+0,239**, p 0,001, couche 30, FR→EN) et la table **14 → … [351 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+### 🤖 Assistant
+
+⏵ Committing the 3B probe result with its state line
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/sonde_atomes_qwen.py tools/table_14_7_controle.py reports/rapport-sonde-atomes-3b.md reports/sonde-atomes-3b.json reports/sonde-atomes-3b-table.json docs/pilotage/en-cours.md docs/pilotage/roadmap.md journal/sessions/9a … [121 caractères tronqués]`
+
+  ```
+M  docs/pilotage/en-cours.md
+M  docs/pilotage/roadmap.md
+ M journal/README.md
+ M journal/sessions/17ad3e92-53c8-42c1-a25b-38135a12adb7/digest.md
+ M journal/sessions/49e03a56-3bf6-4588-a9c8-1b1b585610e9/digest.md
+ M journal/sessions/49e03a56-3bf6-4588-a9c8-1b1b585610e9/rapport.md
+ M journal/sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/digest.md
+ M journal/sessions/868aa6c8-7570-437a-a51a-c50d37c2e49c/rapport.md
+A  journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md
+ M journal/sessions/MANIFEST.md
+A  reports/rapport-sonde-atomes-3b.md
+A  reports/sonde-atomes-3b-table.json
+A  reports/sonde-atomes-3b.json
+ M tools/memoire_travail.py
+A  tools/sonde_atomes_qwen.py
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git commit -q -m \"N6.2 — les 7 dhātu sont dans z d'un 3B (R² +0,239, p 0,001, couche 30, FR→EN) et la table 14→7 bat 500 regroupements au hasard dès L12 ; les 14 atomes restent partiels (+0,110)\" -m \"Dispositif : 30 articles de la … [436 caractères tronqués]`

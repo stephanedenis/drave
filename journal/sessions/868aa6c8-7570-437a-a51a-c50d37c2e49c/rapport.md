@@ -7,15 +7,15 @@
 | Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
-| Durée | 104.1 h |
-| Tours | 666 |
-| Messages | 2939 |
-| Appels d'outils | 1510 |
+| Durée | 151.3 h |
+| Tours | 701 |
+| Messages | 3156 |
+| Appels d'outils | 1649 |
 | Fichiers touchés | 45 |
-| Commandes | 1216 |
+| Commandes | 1344 |
 | Sous-agents | 10 |
-| Commits | 126 |
-| Compactages de contexte | 3 |
+| Commits | 135 |
+| Compactages de contexte | 4 |
 
 ## Objectifs déclarés
 
@@ -50,6 +50,8 @@
 - **complete** — La Phase A du plan vers le quotidien (docs/pilotage/utilisation.md) : construire l'index de termes des 16 300 documents signés du dossier vivant, la recherche BM25 avec extraits et métadonnées (tools/recherche.py, drave search-livre), la fusion mot + sens (14 degrés + 7 dhātu), l'état de la biblioth
 … [236 caractères tronqués]
 - **create** — Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes de la session fermée (76 fichiers non committés), déléguer aux sous-agents par vagues (2–4, briefs autoporteurs, sans commits ni en-cours/roadmap/journal), superviser et intégrer leurs résultats, committer,
+… [69 caractères tronqués]
+- **complete** — Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes de la session fermée (76 fichiers non committés), déléguer aux sous-agents par vagues (2–4, briefs autoporteurs, sans commits ni en-cours/roadmap/journal), superviser et intégrer leurs résultats, committer,
 … [69 caractères tronqués]
 
 ## 1. Ce qui a été demandé
@@ -1385,6 +1387,76 @@
 **Tour 665** — <goal_round> Objective: "Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes de la session fermée (76 fichiers non committés), déléguer aux sous-agents par vagues (2–4, briefs autoporteurs, sans commits ni en-cours/roadmap/journal), superviser et intégrer leurs résultats, committer, mettre à jour en-cours/roadmap/journal, et répondre à l'utilisateur." Roun … [538 caractères tronqués]
 
 **Tour 666** — <goal_round> Objective: "Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes de la session fermée (76 fichiers non committés), déléguer aux sous-agents par vagues (2–4, briefs autoporteurs, sans commits ni en-cours/roadmap/journal), superviser et intégrer leurs résultats, committer, mettre à jour en-cours/roadmap/journal, et répondre à l'utilisateur." Roun … [538 caractères tronqués]
+
+**Tour 667** — <goal_round> Objective: "Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes de la session fermée (76 fichiers non committés), déléguer aux sous-agents par vagues (2–4, briefs autoporteurs, sans commits ni en-cours/roadmap/journal), superviser et intégrer leurs résultats, committer, mettre à jour en-cours/roadmap/journal, et répondre à l'utilisateur." Roun … [538 caractères tronqués]
+
+**Tour 668** — a branche s/v7 est en avance de 261 commits sur origin/s/v7 — le push est une décision humaine. push. doit-on merger? si oui, go
+
+**Tour 669** — les 4 cartes fpga seront disponibles à la programmation sous peu pour fonctionner sur le rig (voir /home/stephane/Data13TB/stephane/GitHub/equipment-rig/ et  /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/) où ça pourrait nous être utile? Une carte 40gbps pourra aussi être ajouté sur hauru (cette machine) pour se connecter à la chaine de cartes FPGA
+
+**Tour 670** — qu'en est-il des modèles en  logique floue
+
+**Tour 671** — le rig (/home/stephane/Data13TB/stephane/GitHub/equipment-rig/) a redémarré correctement. le fil usb pour la prog FPGA est sur la carte 1 sans la slot pcie 8 (la plus loin du CPU). La carte 1 a un cable sfp en loopback. tu peux maintenant tester une programmation FPGA de la carte /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/ afin de tester les protocoles Drave sur cables dédiés, et commu … [102 caractères tronqués]
+
+**Tour 672** — consigne pour le FPGA. tout développement réutilisable doit être placé dans le repo FPGA, idem pour le rig. Le rig a plusieurs slot pcie x1, mais probablement des slots avec plus de canaux. Pourrait-on faire une détection x8x8, x8, x4, ... et se rabbatre sur le x1 ou même rien si la carte est juste sur un raiser?
+
+**Tour 673** — en fait, la documentation du rig est très spéculative. il faut vraiment que la carte détecte automatiquement les capacités de la slot et qu'on ait le même comportement avec toutes les cartes pour ce bloc fonctionnel. Il se pourrait qu'on déplace éventuellement une des cartes sur le pc et qu'on apprécie la bifurcation x8x8. Aussi. la carte a au moins 8 leds vertes sur le dessus, pourrait-on s'en se … [45 caractères tronqués]
+
+**Tour 674** — vas-y
+
+**Tour 675** — fais toute la suite
+
+**Tour 676** — récupère le hack et continue
+
+**Tour 677** — où en est-on?
+
+**Tour 678** — oui
+
+**Tour 679** — j'ai plusieurs lumières vertes d'allumée sur la carte. peux-tu voir via le jtag à quoi ça correspond?
+
+**Tour 680** — ok, vas-y
+
+**Tour 681** — continue
+
+**Tour 682** — 2
+
+**Tour 683** — quartus ne semble pas installé
+
+**Tour 684** — je ne vois pas de menu hardware. il serait peutêtre préférable de faire un JTAG server et en avoir un sur le rig ensuite pour s'affranchir du cable entre les 2 machines
+
+**Tour 685** — seul ethernet blaster est disponible. J'ai branché un hub usb sur le rig et 4 fils usb, 1 par carte. tu peut tout faire via ssh ou via une application qui mappe les jtag usb sur des protocoles réseaux
+
+**Tour 686** — j'ai changé de hub et port. essaie encore
+
+**Tour 687** — j'ai changé le fil le plus slack. le cable hauru est débranché. tu devrais tout pouvoir faire via ethernet
+
+**Tour 688** — les "optional programming file format" dont .svc fait partie sont grisés. manque-t-il des extensions ou fichiers de support?
+
+**Tour 689** — je crois sérieusement qu'on serait mieux d'avoir une app ou service sur le rig qui fait abstraction du ft232h de chaque carte et expose directement le jtag comme service sur des port internet
+
+**Tour 690** — oui
+
+**Tour 691** — je ne comprends pas pourquoi on a programmé la carte plusieurs fois aujourd'hui sans problème de type de fichier et que maintenant ça ne fonctionne plus.
+
+**Tour 692** — oui, sinon option 3 est très clean
+
+**Tour 693** — vas-y
+
+**Tour 694** — This is an automatically generated checkpoint condensing an earlier span of the conversation to free up context. Treat the captured context as established background and build on it without restating it. Continue the task directly from the messages that follow, without acknowledging this checkpoint.  <compacted-summary> ## Primary Request and Intent - Original: "Étudie l'écart entre le modèle nati … [19792 caractères tronqués]
+
+**Tour 695** — j'ai attaché les fils pour plus de stabilité. réessaie
+
+**Tour 696** — refais l'énumération pour revérifier, puis procède à la programmation
+
+**Tour 697** — bien, on est donc prêt à tester la communication ethernet-pcie
+
+**Tour 698** — il doit y avoir plus de ports pcie logiques si la carte mère à 8 slots pcie de taille x16 et des périphériques internes qui ne partagent pas les voies avec ces cartes.
+
+**Tour 699** — je vais avoir besoin d'aide pour le bios du rig. crée une documentation détaillée avec images (ou layout texte équiv) dans le repo rig avec les points de configuration à considérer pour notre projet. Je peux aussi brancher un convertisseur vga-usb pour que tu "vois" l'écran du bios conne webcam si tu veux
+
+**Tour 700** — quelle combinaison de touches pour accéder au bios?
+
+**Tour 701** — le rig a redémarré avec quelques changement au bios. vois-tu une différence
 
 ## 2. Déroulé, étape par étape
 
@@ -7492,7 +7564,1170 @@ Le temps est dans les mesures : ~40 min avant 17 h, l'intégration (index, compt
 
 **Synthèse produite :**
 
-⏵ Le vérificateur a laissé un doublon de fiche : je le retire, je fige les compteurs et je committe la vérification + les 3 libellés corrigés
+⏵ La fiche des traductions est la dernière pièce (le JSON 27,5 Ko et les 13 paires sont prêts) ; j'attends le dépôt ou je le supplée dans 2 rounds
+
+Le vérificateur est intégré et committé (`66240c2ec`). Il reste : la fiche des traductions, l'index régénéré, les compteurs, le bilan. Le temps tient (la collecte est faite, seule l'écriture manque).
+
+### Tour 667 — <goal_round> Objective: "Prendre la relève du projet Drave en autonomie jusqu'à 17h00 le 2026-12-01 : trier les restes d … [818 caractères tronqués]
+
+*16 appels d'outils.* Actions notables :
+
+- bash — Check translations fiche and JSON
+- bash — Inspect one translation work entry
+- bash — Inspect word count fields
+- bash — Write translations integration fiche
+- bash — Commit translations integration
+- bash — Regenerate index and commit
+- bash — Check for W overwrite and dirty files
+- list_agents
+- bash — Read W fiche and session diffs
+- interrupt_agent
+- bash — Commit subagent session records and verify
+- bash — List untracked reports and session dirs
+- bash — Stage final reports and fix counters
+- bash — Commit final reports batch and verify
+- … et 2 autres
+
+**Synthèse produite :**
+
+\## La relève est faite — bilan de la journée
+
+**Les 76 restes de la session fermée sont triés et committés** (`485853b8c`) : archives de 4 sessions, journal du 28/11 régénéré, correctifs (`deepseek-flash`, or_roles, tests), **32 JSON** du banc de nuit, script Windows — puis les 25 JSON restants (grammaticalité q18/q21-28, courbe PPL wikitext2) et les **8 sessions des sous-agents** (`f80a173b4`, `f74dd0422`). Le `tools/structures` reste « dirty » (sous-module préexistant, non touché).
+
+\### Les 8 sous-agents, tous intégrés et vérifiés
+
+| résultat | chiffre-clé | commit |
+|---|---|---|
+| **A6.2 — le flux** | 16,6 Mo d'activations (3,12 % du fichier), 502,7 Mio lus ; joint experts 30B **210,6 Go/passe en RAM** (12× les poids) — la correction d'A6.2 | `53d58ec30` |
+| **Palier 1** | 73,4 M **bat** le 34 M (V14 0,715/0,539 contre 0,188/0,067) mais **0/3 de cohérence stricte** — critère **non atteint** | `3ef462799` |
+| **Porte propre N2** | **2,7856** reproduit deux fois, test 2,8566, permuté 1 636 ; **outillée** (`tools/porte-n2.sh`, 27 s, codes 0/1/2) | `3ef462799` |
+| **Livres parallèles** | 5 paires (7,33 Mo, 1,23 M mots) ; le corpus « vérifié » de Panini est **faux 3/11** | `3ef462799` |
+| **OCR — le seuil** | le lot des 646 « textes courts » est **vide** (0/645 ≥ 50 car. ; 605 = `f*.pdf`) — **seuil 50 inchangé** | `3ef462799` |
+| **RAG de contenu** | retrieval **100 %** (fusion), réponses **84 %**, fidélité **96 %**, **2/2 refus** ; le maillon faible est le **passage** (preuve exacte 22/25) | `da8f9b66b` |
+| **Vérification croisée** | **78 chiffres**, 69 concordants, **0/6 chiffres-clés discordants** ; 3 libellés corrigés (A6.2 par couche, palier 1 « est », OCR 605/611) | `66240c2ec` |
+| **8 traductions anglaises** | **8/8 retrouvées** dans les bases locales (Gutenberg.org en 503) → **13 paires, 26 volumes** ; ratios 0,86–1,05 sauf Bovary 1,50 et Mare 1,46 (écarts d'édition) | `078aa1858` |
+
+\### L'état, vérifié
+
+- **`en-cours`** ≤ 2 000 mots, compteurs **899 fiches / 1 370 JSON / 97 portes** ; revue de documentation **verte**, `verifie_journal` **vert**, `verifie_en_cours` **vert**.
+- **Roadmap dé-périmée** : N6.3a/b étaient marqués « à faire » alors qu'ils sont **faits** (lexique consolidé, chef `v14` négatif) ; la suite pointe le **critère du palier 1 à réécrire**, la **porte propre outillée**, **N6.6f**, les **livres** (13 paires, 4 à corriger).
+- **Journal du 01/12** : notes N6.7, Phase D (fusion 100 %/86 %), A6.2, palier/porte/livres, OCR, vérification
+… [1582 caractères tronqués]
+
+### Tour 668 — a branche s/v7 est en avance de 261 commits sur origin/s/v7 — le push est une décision humaine. push. doit-on merger? si … [8 caractères tronqués]
+
+*5 appels d'outils.* Actions notables :
+
+- bash — Inspect branches, remote, and divergence
+- bash — Fetch and check merge relationship
+- bash — Push s/v7 to origin
+- job_output
+- bash — Merge s/v7 into master as fast-forward and push
+
+**Synthèse produite :**
+
+\## Push et merge faits — `master` est à jour
+
+**Push de `s/v7`** : `06c912f67..f80a173b4` — **271 commits** publiés sur `origin/s/v7`. La branche est maintenant **en phase** avec son remote (`## s/v7...origin/s/v7`, aucun ahead/behind).
+
+**Merge : oui, et c'était un fast-forward.** `master` était un **ancêtre** de `s/v7` (0 commit de `s/v7..master`, 271 de `master..s/v7`) — donc aucun conflit, aucun commit de merge nécessaire. J'ai :
+
+1. poussé `s/v7:master` → `origin/master` est passé à **`f80a173b4`** (`06c912f67..f80a173b4`, fast-forward) ;
+2. synchronisé la référence locale `master` sur `f80a173b4`.
+
+**Vérifié** : `master`, `origin/master`, `s/v7`, `origin/s/v7` sont tous à **`f80a173b4`** — le trunk et la branche de travail sont identiques. L'arbre est propre, sauf `tools/structures` (sous-module « dirty », **préexistant**, non poussé — le pointeur parent n'a pas changé).
+
+**Ce que ce merge ne règle pas** (déjà signalé au bilan) :
+
+- la **passe complète des portes** n'a pas été relancée après les changements du 01/12 (2 h) ; la dernière passe complète reste celle du 30/11 14 h 09 (94/96, 2 tolérées) ; la revue de documentation, elle, est verte ;
+- les **décisions ouvertes** : réécrire le critère du palier 1, trancher la dépendance de `porte-n2` à `work/`/`data/` (clone neuf → code 2), corriger les 4 traductions du corpus « vérifié » de Panini.
+
+Si tu voulais un **commit de merge explicite** (`--no-ff`) pour marquer la publication, dis-le : le fast-forward a été choisi parce que l'historique est linéaire et que `master` n'avait aucun commit propre.
+
+### Tour 669 — les 4 cartes fpga seront disponibles à la programmation sous peu pour fonctionner sur le rig (voir /home/stephane/Data13 … [239 caractères tronqués]
+
+*11 appels d'outils.* Actions notables :
+
+- bash — List the two hardware repos
+- bash — Read FPGA README and rig docs listing
+- bash — Read multicartes and board docs
+- bash — Read rig hardware and multicartes ring section
+- bash — Check A5.4 numbers and rig rules
+- bash — Read the FPGA strategies doc
+- bash — Read the strategies doc conclusion
+- bash — Read FPGA limits and A5.4 backlog fiche
+- bash — Add 2026-12-01 update to FPGA strategies doc
+- bash — Update A5.4 backlog, roadmap, en-cours
+- bash — Commit FPGA plan update
+
+**Synthèse produite :**
+
+\## Où les 4 cartes et le 40G servent — et où ils ne servent pas
+
+J'ai lu les deux dépôts (`equipment-rig` : le rig `GW-B856D`, Celeron/8 Go/sans disque ; `FPGA-Stratix-V` : Quartus 21.1, JTAG, `safe_idle`, noyaux K1/K2, `multicartes`) et la note existante `docs/implantation/strategies-fpga.md` (635 lignes, six stratégies S0–S6, plan M0–M6). **J'ai ajouté son § 11 daté du 01/12** et mis à jour la fiche A5.4, la roadmap et l'état (`b91813adc`).
+
+\### Les quatre usages, par ordre de valeur
+
+**1. Le bus d'événements matériel — la piste nouvelle, la plus prometteuse.**
+Les 4 cartes comme **nœuds du bus** (ring QSFP+ 4,8 Go/s), le 40G vers Hauru : les **listes valuées** (le format RSN) **validées à la ligne** — le codec **`liste-h`** (×2,10 et −38 % en logiciel), les **identités RSN** (SHA-256 + produit de premiers, le 42/42 du bloc preuve) en matériel, la **trace** (le flux A6.2 : **16,6 Mo par passe de 128 jetons**, 130 Ko/token) et le **rejeu déterministe**.
+Le débit à tenir : 10–40 k tok/s × 130 Ko = **1,3–5,2 Go/s** → le ring à 4,8 Go/s est **à la limite** au haut de la plage (la note « quasi jamais le goulot » vaut pour quelques centaines de Ko par itération, pas pour le flux A6.2).
+
+**2. Le natif 11 M en S3, puis le 34 M/73 M en S4.**
+C'est le meilleur fit déjà calculé : 3,61 Mo quantifiés pour 4,91 Mo de M20K (fenêtre 256), **10–40 k tok/s** projetés. Les 4 cartes rendent le **S4** (pipeline 4 étages) et le **S5** (répliques) exécutables ; le **73 M** (293 Mo de DRVM, ~18 Mo à 2 bits) ne tient pas en M20K → DDR3 et S4. **M1** (le fit ≤ 3,7 Mo) reste la mesure qui décide.
+
+**3. Les noyaux V14 (K1/K2) à l'ingestion.**
+La distance L2 aux 14 atomes (14 DSP, 2 cycles) et le graphe §334, déjà en RTL : les 4 cartes en **data-parallel** (aucun ring nécessaire) pour signer les **16 300 documents**, l'OCR, les **13 paires** de livres — le `signer_en`/la projection V14 libérés du CPU.
+
+**4. Le bord / le quotidien.**
+Le natif 11 M résident : latence **déterministe**, énergie. Le 3B Q4 (2,1 Go) tient en DDR3 mais à **~4,6 tok/s** (9,7 Go/s) — le GPU garde la vitesse (123 tok/s).
+
+\### Le 40G sur Hauru : un lien, pas un accélérateur
+
+- **Rôle** : le lien **hôte ↔ ring** de la chaîne (les cartes déportées, le banc d'essai du ring avant de sortir les cartes), et non un chemin local plus rapide — le **PCIe ×8 fait 6,5 Go/s**, le 40G **4,8**.
+- **Place** : le **Slot2_CPU2 (×16, NUMA 1)** est libre si les 4 cartes restent au rig ; le **Slot3 est ×4 Gen2** (2 Go/s, sous le 40
+… [1385 caractères tronqués]
+
+### Tour 670 — qu'en est-il des modèles en  logique floue
+
+*7 appels d'outils.* Actions notables :
+
+- bash — Locate fuzzy-logic docs, reports, tools
+- bash — Read fuzzy-core docs and calibration report
+- bash — Read three-worlds bench and statut L3 code
+- bash — Check tau constants and pensée docs
+- bash — Check RSN atoms fiche and JSON status usage
+- bash — Fix tau constant and re-run RSN atoms probe
+- bash — Note tau fix in fiche and commit
+
+**Synthèse produite :**
+
+\## Les modèles en logique floue — état des lieux
+
+**En un mot : le monde flou existe comme *annotation + statut Ł3* — pas comme modèle d'inférence appris.** Et j'ai trouvé (et corrigé) une incohérence de seuil.
+
+\### Ce qui est en place
+
+| pièce | ce qu'elle fait | le chiffre |
+|---|---|---|
+| **Les degrés** | 14 atomes par texte, depuis le **lexique ridge** (FR, 22 999 mots) ou le décomposeur (EN) | corr. 5 folds **0,342**, ridge MRR **0,0141** (84× le hasard), transfert Verne **0,220** |
+| **L'`inconnu`** | la **couverture** (mots hors lexique), déclarée — pas la sortie du modèle | couverture 30 k : **90,4 %** |
+| **Le statut Ł3** | `vrai` si degré ≥ τ, `inconnu` si couverture trouée, `faux` sinon | **τ_haut = 0,01** mesuré (N6.2c) ; τ_bas jamais atteint |
+| **La RSN** | le corps exact (produit de premiers + SHA-256) **+** l'annotation floue | les **16 300 documents** signés la portent |
+| **La composition M → F → N** | un texte entre, un document signé sort, contrôlé | **8/8** contrôles (`compose_sens.py`) |
+| **Le banc à trois colonnes** | les trois mondes côte à côte | F = le degré calibré, le lexique (p 0,010) |
+| **Le bloc preuve** | le monde mathématique | **42/42** |
+
+**Les deux résultats forts de la calibration** : au-dessus de **0,02**, une perturbation d'un mot de contenu ne fait **jamais** basculer la présence (**0/2 922**) ; en dessous de 0,005, elle bascule **5,8 %** du temps. **L'absence ne se certifie pas** (aucune tranche n'atteint 50 % de basculements) : c'est la **couverture** qui tranche, pas le degré. Et l'`inconnu` **ne prédit pas** l'instabilité (ρ **+0,19**, p **0,29**, n = 30) — le ρ 1,0 vu sur 5 articles ne se généralise pas.
+
+\### Ce qui n'existe pas (au sens « modèle »)
+
+- **Pas de base de règles floues** (les connectives Ł3 : ET/OU/NON/implication, le modus ponens flou) ;
+- **Pas de modèle d'inférence** (Mamdani/TSK, la défuzzification) ;
+- **Pas de fonctions d'appartenance apprises** : les degrés sont une **projection** (ridge/décomposeur), et le chef `v14` entraîné a été **négatif** (N6.3b4 : 0,0183 sous le lexique 0,0262) ;
+- **Pas de couche floue dans le natif** : les niveaux sont l'heuristique `l2_syntax`, les rôles sont `inconnus` ;
+- **Pas de τ par langue** (calibration sur 30 articles anglais seulement) ;
+- **La pensée (B13)** est une **chaîne de rôles** (M1→M8), testée avec les 3B/7B/14B — pas un modèle flou.
+
+\### L'incohérence corrigée
+
+`tools/rsn_atomes.py` utilisait encore **τ = 0,05** (une valeur d'avant la mesure) 
+… [1432 caractères tronqués]
+
+### Tour 671 — le rig (/home/stephane/Data13TB/stephane/GitHub/equipment-rig/) a redémarré correctement. le fil usb pour la prog FPGA e … [382 caractères tronqués]
+
+*25 appels d'outils.* Actions notables :
+
+- bash — Read programming workflow and backups
+- bash — Inspect cards, safe_idle, USB, rig access
+- bash — Inspect JTAG tools and OpenOCD
+- bash — Read FPGA IDCODE via JTAG
+- bash — Check programming files and rig access
+- bash — Check licence status and rig SSH key
+- bash — Check rig connectivity and PCIe enumeration
+- bash — Inspect rig SSH method and key
+- bash — Query rig PCIe via rigctl
+- bash — Rig PCIe tree, slots, rescan
+- bash — Check licence and PCIe x1 plan
+- bash — Check licence, reference design, quartus tools
+- bash — Read PCIe x1 plan and fetch reference design
+- bash — Read Qsys mods and reference project layout
+- … et 11 autres
+
+**Synthèse produite :**
+
+\## État du bringup FPGA — la carte répond, le rig ne voit pas encore le PCIe
+
+**Ce qui marche déjà :**
+
+- **Le JTAG est vérifié** : IDCODE `0x029070dd` (Stratix V, la bonne part), **USERCODE `0x0253038f`** — la carte 1 est vivante et **un bitstream est chargé** (pas le `safe_idle`, qui laisserait `0xFFFFFFFF` ; c'est très probablement l'usine). Le FT232H est bien sur hauru.
+- **La licence Quartus est valide** (jusqu'au **2026-12-24**), Quartus 21.1.1 Standard ; `quartus_cpf`, `qsys-generate`, OpenOCD 0.12 fonctionnent.
+- **Le design de référence est récupéré** : `pp-sp-reference-design` (les **2 Hard IP PCIe x8**, le **40G QSFP**, le Nios/PIO), `pp-sp-linux-driver` (**le driver DMA Linux + TUI**), `storey-peak`. C'est exactement la chaîne PCIe + 40G + données.
+- **Le Qsys de référence est généré** (`system.qip`), la **compilation de sanity tourne** (l'Analysis & Synthesis a démarré ; ~30 min).
+
+**Ce qui bloque le PCIe aujourd'hui :**
+
+- Le rig voit **11 périphériques PCIe, aucun `1414:`** ; le **rescan** (`/sys/bus/pci/rescan`) n'ajoute rien. Les 4 cartes sont dans les **slots PCH x1** (5 slots « In Use ») : l'endpoint **x8 d'usine** de la carte 1 ne s'énumère pas en x1 — c'est exactement la raison d'être du `safe_idle` (le POST bloquait avec l'usine en x1).
+- La **SRAM** de la carte 1 porte le bitstream usine (volatile) ; la **flash** porte `safe_idle` (l'usine est sauvegardée : `backups/storey-peak-factory-20261201-1521.jic`, sha256 vérifié).
+
+**Le plan pour la suite, dans l'ordre :**
+
+1. **La dérivation x1** (le plan `docs/projet-pcie-x1.md`, phases 2–4) : copier le Qsys, `pcie1.lane_mask = x1`, `pcie2` désactivé, BAR0 minimal, générer, compiler → un endpoint **Gen2 x1** qui s'énumère dans le slot PCH x1 du rig, **sans** bloquer le POST.
+2. **Le 40G en loopback** (le câble SFP de la carte 1) : la chaîne 40G du design de référence (`signal_tap/forty_gig.stp`, l'I2C QSFP `IDT8NxQ001`) — le test de lien, puis les **protocoles Drave** (les listes RSN) sur ce lien dédié.
+3. **Le DMA et les données** : le `pp-sp-linux-driver` (DMA + TUI) pour la **télémétrie, l'audio, les images, la vidéo et les tokens** — le BAR0/DMA du design de référence.
+4. **Les protocoles Drave** : une application (le format des listes, le `liste-h`) posée sur le lien 40G et/ou le DMA — la partie à concevoir (pas dans le RTL actuel).
+
+**Deux décisions pour toi :**
+
+- **(a) Construire le x1 d'abord** (recommandé : c'est le seul design qui s'énumère dans les slots x1 du rig) — ~1 journée 
+… [596 caractères tronqués]
+
+### Tour 672 — consigne pour le FPGA. tout développement réutilisable doit être placé dans le repo FPGA, idem pour le rig. Le rig a plu … [194 caractères tronqués]
+
+*5 appels d'outils.* Actions notables :
+
+- bash — Rig slot widths and PCIe link capabilities
+- bash — Write and commit rig PCIe slot tool and doc
+- bash — Write FPGA multi-width plan and build script, check compile
+- bash — Read reference compile errors
+- bash — Check storey-peak repo and device parts
+
+**Synthèse produite :**
+
+\## Oui — et j'ai corrigé deux choses en chemin
+
+**Conventions d'abord :** le réutilisable est écrit et **committé** dans les deux dépôts — `equipment-rig` (`3f5b5b0` : `scripts/slots_pcie.sh` + `docs/pcie-slots.md`) et `FPGA-Stratix-V` (`df3dbe2` : `docs/projet-pcie-auto.md` + `tools/build_x8.sh`). Le scratch reste dans `work/`.
+
+\### 1. La réponse technique : oui, le lien se négocie
+
+| Niveau | Qui décide | Résultat |
+|---|---|---|
+| **Largeur** (x8/x4/x2/x1) | le **LTSSM** du Hard IP : max du design × max du slot | un **seul design x8** se rabat en x4/x2/x1 ; **pas** de bitstream par largeur |
+| **x8x8** | la **plateforme** (bifurcation BIOS/plan de voies) **et** les 2 Hard IP | 2 liens x8 seulement si le x16 est bifurqué ; sinon le 2ᵉ HIP reste down |
+| **Rien** (riser sans voie) | le **design** (lien down propre) | HIP en reset, **aucun BAR prêt** → le BIOS ignore le device → **le POST passe** |
+
+Donc : design **x8** par défaut, **repli x1** automatique (LTSSM), **inerte** si pas de lien. Le `pcie_x1` forcé ne sert que si un BIOS refuse l'endpoint x8 dans un slot x1.
+
+\### 2. Le rig : deux constats qui changent le placement
+
+- **Le seul slot > x1 est le J6B2 (PEG CPU x16) — et il est occupé par la NIC Realtek, qui n'y forme qu'un lien x1 !** Pour un test x8, il faut **déplacer la NIC** et mettre la carte dans le J6B2 (LnkCap x16 → la carte y formera x8).
+- **Les root ports PCH (`00:1c.*`) ne sont pas énumérés** : `lspci` n'en montre aucun alors que le DMI déclare les 5 slots « In Use ». Les 4 slots x1 sont **invisibles** — c'est un réglage **BIOS**, pas un problème de design. Tant qu'il n'est pas fait, une carte en slot x1 ne peut pas s'énumérer.
+
+\### 3. Le FPGA : la compilation a révélé le piège de la carte
+
+Le design de référence vise la **Pikes Peak** (`5SGSMD5K1F40C1`, **1 HIP**) ; la carte 1 est une **Storey Peak** (`5SGSKF40I3LNAC`, **2 HIPs**) — d'où l'erreur du fitter : *« Design requires 2 PCI Express hard IP — too many to fit in the 1 locations »*. Le `safe_idle` contourne le problème (0 HIP) ; le dépôt `storey-peak` récupéré contient **`sv_second_pcie_hip`** — le **hack qui débloque le 2ᵉ HIP** (le `LD_PRELOAD` dont parlait `multicartes.md`).
+
+Deux chemins, dans l'ordre :
+1. **Le 1-HIP** (le `pcie1` seul, le `pcie2` désactivé) : compile **sans** hack → x8 en J6B2, x1 en PCH, inerte sinon. **C'est le prochain build.**
+2. **Le 2-HIP** (x8x8) : le **hack** `sv_second_pcie_hip` + la **bifurcation** de la plateforme — après le 1-HIP.
+
+\### 4. Les pr
+… [597 caractères tronqués]
+
+### Tour 673 — en fait, la documentation du rig est très spéculative. il faut vraiment que la carte détecte automatiquement les capacit … [325 caractères tronqués]
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Inspect status IP and LED pins
+
+**Synthèse produite :**
+
+\## Oui — et c'est même la bonne façon de faire : la carte doit être la source de vérité
+
+\### 1. Les 8 LEDs vertes : le nombre de canaux actifs
+
+Le principe est simple et **identique pour toutes les cartes** (un seul bitstream) :
+
+| LED | Ce qu'elle montre |
+|---|---|
+| **LED0–LED7** | une **barre de largeur** : 1 LED = x1, 2 = x2, 4 = x4, 8 = x8 (le lien formé) |
+| (reste de la barre) | **éteinte** = voie absente |
+| **clignotement lent** | lien **down** (pas de slot / riser sans voie) — le mode inerte |
+| **fixe** | lien **up** (le LTSSM est en L0) |
+
+La **source** du chiffre est le **Hard IP lui-même** : le `hip_status` (`ltssmstate`, `link_up`) que le design de référence exploite déjà (`pcie_status_amm.sv`), et pour la largeur exacte le registre **`LnkSta` de l'espace de configuration** (via `hip_cfg`) — c'est **la carte** qui lit ce que le slot lui a réellement accordé, pas la doc du rig.
+
+\### 2. Le x8x8 (les 2 Hard IP)
+
+- **Le même bitstream** peut porter les 2 HIP : en slot x16 **bifurqué**, les LEDs montrent **4+4** (ou la barre du HIP1 + un témoin du HIP2) ; sans bifurcation, le HIP1 seul donne x8 (8 LEDs), le HIP2 reste down (son témoin éteint).
+- La **bifurcation** n'est pas une propriété de la carte mais de la plateforme : la carte la **détecte** (les 2 liens forment ou non) et l'affiche — c'est exactement le comportement « auto » demandé.
+
+\### 3. Ce qu'il faut construire (dans `FPGA-Stratix-V`)
+
+- **`rtl/link_led.sv`** : lit `hip_status` (+ `LnkSta` via `hip_cfg` pour la largeur), décode **1/2/4/8 voies**, l'up/le down, la vitesse (Gen1/Gen2) ; sort `led[7:0]`.
+- **Les broches** : `LED0` = `PIN_A11`, `LED7` = `PIN_A8` sont déjà connues (`safe_idle.qsf`) ; les 6 autres sont à retrouver dans `references/storey-peak/otma-pin-re` / la doc de la carte — je les identifierai.
+- **Le design** : le bloc LED s'ajoute au **1-HIP** (le `pcie1` seul) d'abord, puis au **2-HIP** (le hack `sv_second_pcie_hip` pour le x8x8).
+
+\### 4. Sur la doc du rig
+
+Tu as raison : mon `pcie-slots.md` ne doit affirmer que ce que le **DMI/`lspci`** montre — le J6B2 x16 occupé par la NIC, les root ports PCH absents — et marquer **« à tester »** les 2 autres connecteurs x16 et la bifurcation. La **carte** (les LEDs + le statut) sera la mesure de référence, pas la doc.
+
+**Je propose de faire maintenant** : `link_led.sv` + les broches + l'intégration au 1-HIP, puis le build et le test (J6B2 → 8 LEDs, x1 → 1, riser → clignotement). Je continue là-dessus ?
+
+### Tour 674 — vas-y
+
+*2 appels d'outils.* Actions notables :
+
+- bash — Find the 8 LED pins
+- bash — Write link_led RTL and LED pins doc, commit
+
+**Synthèse produite :**
+
+\## Le bloc LED est écrit et les 8 broches sont vérifiées
+
+**Les broches** (relevées dans le qsf du design de référence) :
+
+| LED | Broche | LED | Broche |
+|---|---|---|---|
+| `LEDS[0]` | **PIN_A11** | `LEDS[4]` | **PIN_C9** |
+| `LEDS[1]` | **PIN_A10** | `LEDS[5]` | **PIN_C8** |
+| `LEDS[2]` | **PIN_B10** | `LEDS[6]` | **PIN_B8** |
+| `LEDS[3]` | **PIN_C10** | `LEDS[7]` | **PIN_A8** |
+
+**Le bloc** [`rtl/link_led.sv`](FPGA-Stratix-V/rtl/link_led.sv) — le même bitstream pour toutes les cartes :
+
+- **`ltssmstate`** (L0 = `5'h10`), **`link_width`** (la largeur **négociée**, `LnkSta[9:4]`), **`link_up`** (`dl_up`) → `led[7:0]` ;
+- barre : **x1 → 1 LED, x2 → 2, x4 → 4, x8 → 8** (`(8'h01 << link_width) - 1`) ;
+- **lien down** → **clignotement lent** (~0,7 Hz) : le mode inerte, sans bloquer le POST ;
+- **x8x8** : la barre du HIP1 + un témoin du HIP2 (à câbler après le 2-HIP).
+
+**La doc** [`docs/leds-lien.md`](FPGA-Stratix-V/docs/leds-lien.md) : les broches, le comportement, l'intégration au top de référence (remplacer les `assign LEDS[...]` par l'instanciation), et la source des 3 signaux — le `hip_status` du `pcie1` (le `ltssmstate` y est déjà, cf. `pcie_status_amm.sv` ligne 33), le registre **`LnkSta`** via `hip_cfg` pour la largeur, ou le bloc `pcie_status_amm`.
+
+**Committé** dans `FPGA-Stratix-V` : `db2574a`.
+
+**La suite, dans l'ordre :**
+1. **L'intégration** : exposer `ltssmstate`/`link_width`/`dl_up` du `pcie1` au top (le Qsys), instancier `link_led`, retirer les `assign` LEDS.
+2. **Le 1-HIP** : désactiver le `pcie2` (le device `5SGSMD5` n'a qu'un HIP ; la carte en a 2) et compiler.
+3. **Le test** : J6B2 → 8 LEDs ; slot x1 → 1 LED ; riser sans voie → clignotement.
+
+Je poursuis sur l'intégration et le build du 1-HIP.
+
+### Tour 675 — fais toute la suite
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Inspect second-HIP hack and pcie2 in Qsys
+
+**Synthèse produite :**
+
+\## Point d'étape honnête : le bloc LED est fait, la chaîne de build bute sur deux points
+
+**Ce qui est livré et committé :**
+
+- `FPGA-Stratix-V` **`db2574a`** : `rtl/link_led.sv` (largeur négociée x1/x2/x4/x8, clignotement si down) + `docs/leds-lien.md` (les 8 broches vérifiées : A11, A10, B10, C10, C9, C8, B8, A8).
+- `FPGA-Stratix-V` **`df3dbe2`** : `docs/projet-pcie-auto.md` (le LTSSM négocie, le x8x8 exige la bifurcation, le repli inerte) + `tools/build_x8.sh`.
+- `equipment-rig` **`3f5b5b0`** : `scripts/slots_pcie.sh` + `docs/pcie-slots.md` (le J6B2 x16 occupé par la NIC en x1 ; les root ports PCH absents → BIOS).
+
+**Les deux blocages de la suite :**
+
+1. **Le 2ᵉ Hard IP** : le design de référence (2 HIP) ne tient pas dans le device `5SGSMD5` (1 HIP) — c'est le part commercial le plus proche de la carte `5SGSKF40` (qui a 2 HIP). Le dépôt `storey-peak` devait fournir **`sv_second_pcie_hip`** (le hack `LD_PRELOAD`) mais **le dossier est vide** dans le clone — il faut le récupérer (sous-module/LFS) ou passer par un **design 1-HIP**.
+2. **Le 1-HIP** : il faut retirer le `pcie2` du Qsys (35 références dans `system.qsys`) **et** du top `otma_bringup.sv`, puis compiler. C'est l'édition que je n'ai pas terminée.
+
+**Côté rig**, avant tout test : **activer les root ports PCH au BIOS** (sinon les slots x1 restent invisibles) et **déplacer la NIC** du J6B2 pour y mettre la carte (x8).
+
+**Les prochaines étapes, concrètes :**
+1. Récupérer `sv_second_pcie_hip` (le sous-module du dépôt `storey-peak`) **ou** faire le 1-HIP (le Qsys + le top sans `pcie2`).
+2. Compiler, générer le SVF, programmer la SRAM, vérifier le `lspci`/les LEDs.
+3. Le test : J6B2 → 8 LEDs ; x1 → 1 LED ; riser → clignotement.
+
+Je n'ai pas terminé « toute la suite » : le build et le test restent à faire, et ils dépendent du point 1. Dis-moi si je récupère le hack du 2ᵉ HIP ou si je fais le 1-HIP.
+
+### Tour 676 — récupère le hack et continue
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Inspect storey-peak submodules and hack docs
+- bash — Fetch the second-HIP hack submodule
+- bash — Read hack usage and build the preload library
+- bash — Compile 2-HIP design with preload hack
+
+**Synthèse produite :**
+
+⏵ Hack récupéré (`sv_second_pcie_hip`, sous-module), `.so` compilé, **build 2-HIP lancé avec `LD_PRELOAD`** — le fitter tourne
+
+**Ce qui vient d'être fait :**
+
+- **Le sous-module `sv_second_pcie_hip`** était vide : `git submodule update --init` l'a récupéré (`9a83f54`), avec `preload_me.c` et son mode d'emploi. Il patche `DEV_DIE_INFO::is_global_id_enabled` pour autoriser le **bloc PCIe « interdit »** (global id 1174964) — le 2ᵉ Hard IP que le device `5SGSMD5` (le part commercial le plus proche) refuse par défaut.
+- **Le `.so` est compilé** (`preload_me.so`, 17 Ko) et **le build 2-HIP du design de référence tourne** : `LD_PRELOAD=…/preload_me.so quartus_sh --flow compile otma_bringup`. L'Analysis & Synthesis a trouvé le module du HIP (`altpcie_sv_hip_ast_hwtcl`) ; le **fitter** est le juge — c'est lui qui, sans le hack, refusait « 2 HIP pour 1 emplacement ».
+- La compilation de référence **sans** hack avait déjà échoué exactement là (`Error 178000/13217`) ; avec le `LD_PRELOAD`, on saura dans ~20–30 min si les **2 HIPs tiennent** dans le device.
+
+**La suite automatique :**
+1. **Le résultat du fit** (le log `work/x1/compile-2hip.log`) — s'il passe : le `.sof`, le `.svf`.
+2. **La programmation SRAM** de la carte 1 via le JTAG (`jtag_program_svf.sh`).
+3. **Le test** : `lspci` du rig (l'endpoint `1414:`), puis les 8 LEDs (x8/x1/down) — dès que le bloc `link_led` est intégré au top et que le build 2-HIP est validé.
+
+Je surveille la compilation et j'enchaîne sur le SVF et la programmation dès qu'elle rend son verdict.
+
+### Tour 677 — où en est-on?
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Check 2-HIP compile status
+
+**Synthèse produite :**
+
+\## Le point : le build 2-HIP **a réussi** — le hack fonctionne
+
+**La compilation du design de référence avec les 2 Hard IP** (le `LD_PRELOAD` du hack) est **verte** :
+
+- **0 erreur**, « Quartus Prime Full Compilation was successful », l'analyseur de timing aussi — **25 min 48** de compilation, 1 h 15 de CPU.
+- Le fitter a **accepté les 2 HIPs** dans le device `5SGSMD5K1F40C1` (celui qui, sans hack, refusait avec `Error 178000` : « 2 HIP pour 1 emplacement »). Le `preload_me.so` fait exactement ce que le README promet : il réactive le bloc PCIe « interdit » (global id 1174964).
+- Le **`.sof`** est produit (`otma_bringup.sof`, 25 Mo) — c'est le bitstream **2-HIP** (le design de référence complet : PCIe ×2, DDR3, 40G, Nios).
+
+**Ce que ça débloque :** la carte peut être programmée avec un design qui porte **les deux HIPs** — donc le **x8x8** devient possible côté carte, dès que la plateforme bifurque (le PC, ou le rig si son BIOS le permet). Le même design forme x8/x1 par le LTSSM, et le `link_led` l'affichera.
+
+**Où en sont les dépôts :**
+- `FPGA-Stratix-V` : `df3dbe2` (le plan multi-largeur + `build_x8.sh`), `db2574a` (`link_led.sv` + les 8 broches), le hack récupéré (`9a83f54`), le `.sof` 2-HIP dans `references/…/output_files/` (non versionné).
+- `equipment-rig` : `3f5b5b0` (`slots_pcie.sh` + le doc ; J6B2 occupé par la NIC, root ports PCH absents).
+
+**La suite immédiate :**
+1. **Le `.svf`** (`quartus_cpf -c otma_bringup.sof …`) puis **la programmation SRAM** de la carte 1 (`jtag_program_svf.sh`) — la flash reste `safe_idle`, donc c'est réversible.
+2. **Le test** : `lspci` du rig (l'endpoint `1414:`), puis les LEDs (mais le bloc `link_led` n'est pas encore intégré au top — le design de référence pilote les LEDs par le DDR3/le heartbeat).
+3. **L'intégration du `link_led`** au top (le `pcie1`'s `hip_status`/le `LnkSta`) — le prochain build.
+
+Je génère le SVF et je programme la SRAM ? (la carte 1 est la seule avec le JTAG USB ; la flash `safe_idle` reste intacte et l'usine est sauvegardée).
+
+### Tour 678 — oui
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Generate SVF and check programmer tool
+- bash — Program card 1 SRAM with the 2-HIP bitstream
+- job_output
+- bash — Read usercode and check rig enumeration
+
+**Synthèse produite :**
+
+\## Programmation réussie — et le point de blocage est maintenant clairement identifié
+
+**Ce qui vient de marcher :**
+
+- **La SRAM de la carte 1 est programmée** avec le design **2-HIP** (`otma_bringup.sof`, 25 Mo) : « Configuration succeeded — 1 device(s) configured », IDCODE `029070DD`, 3 min 51, **0 erreur**.
+- **L'USERCODE a changé** : `064370fb` (contre `0253038f` l'usine) — c'est la **preuve** que le nouveau bitstream tourne. Le hack du 2ᵉ HIP a donc produit un bitstream **programmable** sur la carte réelle.
+- Le câble JTAG OTMA est vu par Quartus, le `quartus_pgm` fonctionne — la chaîne de programmation est **fiable** (elle servira pour tous les builds suivants).
+
+**Le blocage côté rig :**
+
+- Toujours **aucun `1414:`** après rescan, et **0 root port PCH** (`00:1c.*`). Les **slots x1 ne sont pas énumérés** — la carte 1 y est invisible, quel que soit le design. C'est un réglage **BIOS** (les ports PCIe du PCH / les slots x1), pas un problème de bitstream.
+- Le seul slot >x1 est le **J6B2 (PEG x16)**, occupé par la **NIC** (en x1).
+
+**Ce qu'il reste à faire, et qui dépend de toi pour le matériel :**
+
+1. **Le BIOS du rig** : activer les root ports PCH / les slots x1 (sinon les 4 slots x1 restent invisibles).
+2. **Le J6B2** : déplacer la NIC et y mettre la carte 1 → le design 2-HIP y formera **x8** (le LTSSM), et les LEDs du design de référence (heartbeat, DDR3) montreront que la carte vit.
+3. Ensuite : le **40G en loopback** (le câble SFP de la carte 1), l'**intégration du `link_led`** (le prochain build, pour afficher x8/x1/down sur les 8 LEDs), puis le DMA/les protocoles.
+
+**Bilan :** la chaîne **build → programmation → vérification** est prouvée de bout en bout sur la carte ; le PCIe est bloqué par la plateforme (BIOS/slot), pas par le FPGA. Dis-moi quand le BIOS/la NIC sont réglés (ou si tu veux que je tente le 40G en loopback pendant ce temps).
+
+### Tour 679 — j'ai plusieurs lumières vertes d'allumée sur la carte. peux-tu voir via le jtag à quoi ça correspond?
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Read LED mapping and Signal Tap availability
+
+**Synthèse produite :**
+
+\## Ce que les LEDs veulent dire (d'après le top du design programmé)
+
+Le design de référence affecte les 8 LEDs ainsi :
+
+| LED | Signal | Signification |
+|---|---|---|
+| **LED7** (`PIN_A8`) | `cntr[26]` | **cœur qui bat** (~1,5 Hz) — le design tourne |
+| **LED6** (`PIN_B8`) | `ddr3_init_done` | la **DDR3 est initialisée** |
+| **LED5** (`PIN_C8`) | `ddr3_cal_success` | la **DDR3 est calibrée** |
+| **LED4** (`PIN_C9`) | `pcie2_led_dbg` | debug du **2ᵉ Hard IP** (le lien PCIe2) |
+| **LED3** (`PIN_C10`) | `pcie1_led_dbg` | debug du **1ᵉʳ Hard IP** (le lien PCIe1) |
+| **LED2** (`PIN_B10`) | `clk_cntr_led_dbg` | compteur d'horloge (debug) |
+| **LED1–0** (`PIN_A10`, `PIN_A11`) | `led_dbg_export` | debug générique |
+
+**Donc, si tu vois plusieurs LEDs vertes :** le **cœur qui bat** (LED7) + la **DDR3 initialisée et calibrée** (LED6/5) + le **lien PCIe1** (LED3) + l'horloge (LED2) — c'est le tableau d'une carte **saine** : le bitstream 2-HIP tourne, la DDR3 a entraîné, et le premier HIP a formé un lien (le `led_dbg` du HIP s'allume quand le lien PCIe est up). La **LED4 (PCIe2)** restera probablement éteinte dans le slot x1 — le second HIP n'a pas de lien sans la bifurcation.
+
+**Via le JTAG**, on peut faire mieux que deviner :
+- **`quartus_stp`** (le Signal Tap) : le design contient **`signal_tap/ddr.stp`** et **`signal_tap/forty_gig.stp`** — on peut échantillonner la **DDR3** et la **chaîne 40G** en direct (`quartus_stp -s`, puis le script TCL). C'est le moyen de lire l'état **interne** (les compteurs, les erreurs 40G) sans toucher au PCIe.
+- **`jtag_read_id.sh`** : IDCODE `029070dd`, **USERCODE `064370fb`** — confirme que c'est bien le bitstream 2-HIP qui tourne.
+- En revanche, l'état des **broches LED elles-mêmes** n'est pas lisible par le JTAG (pas de readback des I/O sur Stratix V) : on lit les **signaux internes** qui les pilotent, pas la pin.
+
+**La suite logique** : lancer `quartus_stp` sur le `forty_gig.stp` pour voir si la **chaîne 40G** (le câble SFP en loopback) forme un lien et compte des erreurs — c'est le prochain test utile, en attendant le BIOS/le slot x1. Tu veux que je le fasse ?
+
+### Tour 680 — ok, vas-y
+
+*2 appels d'outils.* Actions notables :
+
+- bash — Inspect Signal Tap instance and session
+- bash — Enable Signal Tap and recompile
+
+**Synthèse produite :**
+
+\## Trouvé — et corrigé
+
+Le `.sof` qui tourne a été compilé avec **`ENABLE_SIGNALTAP OFF`** : la chaîne 40G **n'est pas instrumentée** dans le bitstream, donc `quartus_stp` n'a aucune instance à échantillonner. Le fichier `signal_tap/forty_gig.stp` existe (321 Ko, avec les sondes `fortygig_eth_mac` : `l4_rx_data`, `clk_rxmac`, etc.), mais il n'était pas dans le build.
+
+**Ce que j'ai fait :**
+- `ENABLE_SIGNALTAP ON` + `SIGNALTAP_FILE ../signal_tap/forty_gig.stp` dans le qsf de référence ;
+- **recompilation lancée** avec le hack du 2ᵉ HIP (`LD_PRELOAD`) — le design 2-HIP + les sondes 40G.
+
+**La suite, dès que la compilation rend :**
+1. **Programmer** la SRAM avec ce `.sof` (le programmateur OTMA, ~4 min).
+2. **Lancer `quartus_stp`** sur l'instance `auto_signaltap_0` : lire les compteurs/les données de la chaîne 40G (le câble SFP en loopback de la carte 1) — le lien, les erreurs, les trames.
+3. Si le lien 40G se forme et compte des trames, on pourra y poser les **protocoles Drave** (les listes RSN).
+
+Je surveille la compilation et j'enchaîne sur la programmation et le Signal Tap dès qu'elle est verte.
+
+### Tour 681 — continue
+
+*6 appels d'outils.* Actions notables :
+
+- bash — Check STP recompile status
+- bash — Program SRAM with the STP bitstream
+- job_output
+- bash — Run Signal Tap acquisition on 40G instance
+- bash — Run Signal Tap with the STP file
+- bash — Try open_session with sof option
+
+**Synthèse produite :**
+
+\## Le bitstream instrumenté est programmé, mais `quartus_stp` bute sur la session
+
+**Ce qui est acquis :**
+- La recompilation avec **Signal Tap activé** est verte (24 min 50, 0 erreur) et la **SRAM a été reprogrammée** avec ce `.sof` (3 min 52, 0 erreur) — la carte porte maintenant le design **2-HIP + les sondes 40G**.
+- Le fichier `signal_tap/forty_gig.stp` existe bien (les sondes `fortygig_eth_mac` : `l4_rx_data`, `clk_rxmac`…).
+
+**Le blocage :** `quartus_stp` refuse de trouver l'instance :
+- `open_session -name <le .sof>` → « Can't open Signal Tap File » (il attend un `.stp`) ;
+- `open_session -name <le .stp>` → « Can't find the instance » (il ne sait pas quel `.sof` est chargé) ;
+- l'option `-sof` n'existe pas dans cette version.
+
+C'est un problème de **session Signal Tap** (le lien entre le `.stp` et le bitstream programmé), pas de matériel : le design dans la carte contient bien l'instance (`ENABLE_SIGNALTAP ON` au build), mais l'outil en ligne de commande ne la retrouve pas sans la GUI/le device câblé.
+
+**Les options pour débloquer :**
+1. **La GUI Quartus** (`quartus`), *Tools → Signal Tap Logic Analyzer*, ouvrir `forty_gig.stp`, sélectionner le câble OTMA et le device — c'est le chemin documenté par le design de référence.
+2. Un **script TCL** avec `open_session` + `-device`/`-instance` corrects (à vérifier dans l'aide exacte de `quartus_stp` 21.1).
+3. **Sans Signal Tap** : le `led_dbg` des HIP (LED3/LED4) donne déjà l'état du lien PCIe ; pour le 40G, un petit design qui expose les compteurs sur les LEDs serait une alternative — mais c'est un autre build.
+
+Le matériel est prêt (le bitstream instrumenté tourne) ; il ne manque que la session Signal Tap. Je peux continuer sur le script TCL avec l'aide de `quartus_stp`, ou passer à l'intégration du `link_led` (le prochain build), ou au DMA/aux protocoles — dis-moi la priorité.
+
+### Tour 682 — 2
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Check quartus_stp help and try device option
+
+**Synthèse produite :**
+
+\## Le TCL bute encore — le chemin GUI est le plus sûr pour le Signal Tap
+
+Les essais `open_session` (avec `.sof`, avec `.stp`, avec `-device 1`) échouent tous à la ligne 1 : la version 21.1 de `quartus_stp` en ligne de commande ne retrouve pas la session sur le device programmé (l'aide ne documente pas les options attendues, et `-sof` n'existe pas). Le design **contient** bien l'instance (`ENABLE_SIGNALTAP ON` au build, la SRAM a été reprogrammée avec), mais l'outil CLI ne fait pas le lien `.stp` ↔ bitstream.
+
+**Le chemin qui marche** : la **GUI Quartus** (`quartus`), *Tools → Signal Tap Logic Analyzer* → ouvrir `references/pp-sp-reference-design/signal_tap/forty_gig.stp` → choisir le câble **OTMA FT232H** et le device `5SGSMD5` → *Run Analysis*. C'est le mode documenté par le design de référence, et le câble est vu par Quartus (la programmation SRAM vient de passer par lui).
+
+**Ce qui est déjà en place pour ce test :**
+- La carte 1 tourne le bitstream **2-HIP + Signal Tap** (programmé, 0 erreur).
+- Les 8 LEDs du design de référence donnent déjà l'état : heartbeat, DDR3 init/cal, `pcie1_led_dbg`, `pcie2_led_dbg`.
+- Le câble SFP en loopback est sur la carte 1.
+
+**Les options :**
+1. **La GUI** sur `forty_gig.stp` (recommandé, 5 min) — je peux te donner les clics exacts.
+2. **Un build dédié** qui expose les compteurs 40G sur les LEDs (sans Signal Tap) — un autre cycle de compilation (~25 min).
+3. **Passer au `link_led`** (le prochain build utile) et laisser le 40G pour la GUI.
+
+Dis-moi laquelle tu préfères ; sinon je prépare le build `link_led` (l'affichage x8/x1/down sur les 8 LEDs), qui est la brique suivante et ne dépend pas du Signal Tap.
+
+### Tour 683 — quartus ne semble pas installé
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Check Quartus GUI and display
+
+**Synthèse produite :**
+
+\## Quartus **est** installé — c'est le PATH (et peut-être l'affichage) qui te joue des tours
+
+Vérifié à l'instant :
+
+- **L'installation** : `~/intelFPGA/21.1/quartus/` est complète. Les binaires sont là : **`quartus`** (la GUI), `quartus_sh`, `quartus_pgm`, `quartus_cpf`, `quartus_stp`, `quartus_stpw`…
+- **`quartus` existe** : `~/intelFPGA/21.1/quartus/bin/quartus` (un script shell qui lance la GUI), et **`which quartus` le trouve** dès que l'environnement est sourcé.
+- **L'affichage** : `DISPLAY=:0` et le serveur X (`/tmp/.X11-unix/X0`) tournent — donc la GUI peut s'ouvrir sur l'écran de cette machine (ou via ton VNC/X forwarding si tu es à distance).
+
+**Ce qui manque probablement** : le `PATH`. La GUI n'est pas dans le PATH système ; il faut **sourcer l'environnement** :
+
+```bash
+cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V
+source tools/quartus_env.sh
+quartus            # la GUI
+```
+
+C'est exactement ce que faisaient nos compilations (le `source` avant `quartus_sh`/`quartus_pgm`).
+
+**Pour le Signal Tap 40G dans la GUI** :
+1. `quartus` → *File* → *Open Project* → `references/pp-sp-reference-design/project/otma_bringup.qpf`.
+2. *Tools* → *Signal Tap Logic Analyzer* → ouvrir `signal_tap/forty_gig.stp`.
+3. En haut : *Hardware* = le câble **OTMA FT232H**, *Device* = `5SGSMD5` ; *Run Analysis* (le bitstream instrumenté est déjà dans la carte).
+
+**Si tu es à distance** (pas d'écran sur hauru), dis-le : je peux soit préparer un **build dédié** qui met les compteurs 40G sur les LEDs (pas besoin de GUI), soit vérifier comment le Signal Tap peut être lu en TCL avec la bonne session (l'aide 21.1 est pauvre, mais c'est faisable).
+
+### Tour 684 — je ne vois pas de menu hardware. il serait peutêtre préférable de faire un JTAG server et en avoir un sur le rig ensuite … [48 caractères tronqués]
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Check jtagd server options and rig toolchain
+
+**Synthèse produite :**
+
+\## Le JTAG distant est prévu par l'outil — et le rig a déjà `openocd`
+
+**1. Le menu « Hardware »** : dans la GUI 21.1, le Signal Tap n'a pas de menu « Hardware » permanent — il y a un bouton **« Hardware… » / « Setup… »** dans la fenêtre du Signal Tap (ou *Tools → Signal Tap*, puis la ligne *Hardware:* en haut). Si le câble n'apparaît pas : `jtagconfig --enum` (en CLI) le liste ; sinon, *Hardware Setup…* permet de le choisir. C'est un point d'IHM, pas un problème d'installation.
+
+**2. Le JTAG server, c'est prévu** : `jtagconfig` sait faire exactement ce que tu décris —
+
+```bash
+\# sur la machine qui porte le câble (le futur rig) :
+jtagd                      # le serveur (ou --enableremote <motdepasse>)
+\# sur l'autre machine (hauru) :
+jtagconfig --addserver <rig> <motdepasse>
+```
+
+Le `jtagd` est le serveur JTAG de Quartus ; le `--addserver` le rend visible à distance, et `quartus_pgm`/`quartus_stp` s'y connectent comme à un câble local. **Mais** le `jtagd` fait partie de **Quartus** : il faudrait l'installer sur le rig (ou n'y mettre que les binaires du programmateur).
+
+**3. La voie la plus simple, sans installer Quartus sur le rig** : le rig a **`openocd` 0.12** (`/usr/bin/openocd`). C'est lui qui pilote déjà le FT232H dans nos scripts (`jtag_read_id.sh`, `jtag_program_svf.sh`). En mettant le **câble USB sur le rig** :
+- le rig exécute `openocd` en local (le câble est chez lui) ;
+- hauru lui envoie le **SVF** (le fichier de programmation) — ou le rig le génère s'il a le `.sof` ;
+- plus de câble entre les deux machines : seul le réseau reste.
+
+Il faut pour cela que je génère le **SVF** proprement (`quartus_cpf` a besoin du bon mode ; le `.sof` est là) — c'est le seul point à régler, et il est faisable.
+
+**4. La recommandation** :
+- **Court terme** : garder le câble sur hauru pour le Signal Tap (le GUI), et déplacer le câble sur le rig seulement quand on voudra programmer sans dépendre de hauru.
+- **Propre** : installer le **`jtagd` de Quartus sur le rig** (ou un `openocd` avec le SVF) + le `jtagconfig --addserver` sur hauru → le JTAG distant, sans câble.
+
+Tu veux que je prépare le **SVF** (pour la voie `openocd` côté rig) ou que je documente l'installation du `jtagd` sur le rig ?
+
+### Tour 685 — seul ethernet blaster est disponible. J'ai branché un hub usb sur le rig et 4 fils usb, 1 par carte. tu peut tout faire  … [80 caractères tronqués]
+
+*2 appels d'outils.* Actions notables :
+
+- bash — Check rig USB devices and usbip availability
+- bash — Check rig USB dmesg and xHCI status
+
+**Synthèse produite :**
+
+\## Le hub est vu mais **l'énumération échoue** — c'est un problème USB physique, pas de réseau
+
+Le `dmesg` du rig est net :
+
+```
+usb 2-1.1: new high-speed USB device number 4 ... device descriptor read/all, error -71
+attempt power cycle
+usb 2-1.1: device not accepting address 6/7, error -32
+unable to enumerate USB device
+```
+
+- **Les 4 FT232H ne sont pas vus** (`lsusb` ne montre que les root hubs, les 2 hubs Intel internes et le clavier) ;
+- **Le xHCI (USB 3.0) est absent** (désactivé au BIOS, comme le disait la doc matérielle) : il ne reste que les **2 contrôleurs USB 2.0 (EHCI)** ;
+- Le hub branché sur le port **2-1.1** ne passe pas l'énumération : `error -71` (erreur de protocole) puis `-32` — typiquement **l'alimentation du hub** ou le câble/le port.
+
+**Les pistes, dans l'ordre :**
+1. **Un hub alimenté** (avec son alimentation secteur) — les 4 FT232H + le hub demandent du courant que le port USB 2.0 du rig ne fournit pas.
+2. **Un autre port** : essayer les ports 2-1.2/2-1.3/2-1.5 (le hub est sur 2-1.1) ; le clavier est sur 2-1.4 et fonctionne, donc le contrôleur 2 est vivant.
+3. **Un câble à la fois** : brancher un seul FT232H directement sur le rig pour vérifier qu'il s'énumère (`lsusb` doit montrer `0403:6014`), puis le hub.
+4. **Le `usbip`** (pour le réseau) ne servira à rien tant que les FT232H ne sont pas énumérés localement sur le rig : on ne peut pas exporter un device que le noyau ne voit pas.
+
+**L'Ethernet Blaster** reste la solution la plus robuste pour le JTAG distant : il se branche en réseau et Quartus le voit via `jtagconfig --add EthernetBlaster <ip>`. En revanche, il ne fournit **qu'une chaîne JTAG à la fois** — pour les 4 cartes, il faudra soit un **hub JTAG/multiplexeur**, soit les 4 FT232H correctement alimentés sur le rig.
+
+Le point bloquant est donc **l'alimentation/le port USB du hub** : dès qu'un seul FT232H s'énumère sur le rig, on pourra soit l'utiliser en local (le rig a `openocd`), soit l'exporter en `usbip` vers hauru. Tu peux essayer un hub alimenté ou brancher une carte en direct ?
+
+### Tour 686 — j'ai changé de hub et port. essaie encore
+
+*2 appels d'outils.* Actions notables :
+
+- bash — Recheck rig USB after hub/port change
+- bash — Test JTAG via OpenOCD on the rig
+
+**Synthèse produite :**
+
+\## Le JTAG fonctionne **sur le rig** — le câble entre les deux machines n'est plus nécessaire
+
+`openocd` sur le rig vient de trouver la chaîne **`0x029070dd`** (le Stratix V) via un des FT232H. C'est exactement ce qu'il fallait :
+
+- **3 FT232H sur 4** sont énumérés (ports `2-1.3.1`, `2-1.3.3`, `2-1.3.4` ; `/dev/ttyUSB0/1/2`) — le 4ᵉ manque encore (le port 2 du hub, ou son câble).
+- Les 3 ont `SerialNumber=0` : c'est le **chemin de port** qui les identifie (`ftdi_location` dans OpenOCD, ex. `2-1.3.1`) — indispensable pour adresser une carte précise.
+- `openocd` 0.12 du rig sait piloter le FT232H : lecture d'IDCODE **OK**, donc **programmation possible depuis le rig**, par SSH, sans Quartus sur le rig.
+
+**Ce qu'il reste à faire, dans l'ordre :**
+1. **Le 4ᵉ FT232H** : vérifier son port/le câble (le hub a 4 ports ; un seul manque).
+2. **Le SVF** : le point à régler est la génération du `.svf` depuis le `.sof` (`quartus_cpf` exige un fichier de conversion `.cof` ; le `-c` direct a échoué). Dès qu'on l'a, le rig programme **les cartes avec son `openocd`** — plus de câble.
+3. **Le multi-cartes** : un `openocd` par carte avec `ftdi_location` (ou un script qui boucle sur les ports) — les 3 (puis 4) cartes programmables depuis le rig.
+4. **Le Signal Tap** : il peut alors tourner **sur le rig** (ou via le `jtagd` distant) sans dépendre du câble hauru.
+
+**La consigne « tout via SSH » est donc tenable** : le rig a `openocd`, les FT232H sont locaux chez lui, et le SVF est le seul chaînon manquant. Je m'attaque au SVF (la bonne option `quartus_cpf`) et, dès qu'il est là, à la programmation de la carte 1 depuis le rig.
+
+### Tour 687 — j'ai changé le fil le plus slack. le cable hauru est débranché. tu devrais tout pouvoir faire via ethernet
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Check 4 FTDI on rig and quartus_cpf SVF options
+- bash — Generate SVF with full error output
+- bash — Generate SVF with operation svf
+- bash — Try quartus_cpf with -o svf
+
+**Synthèse produite :**
+
+\## Le hub est complet (4 FT232H sur le rig) et le JTAG rig fonctionne — il ne manque que le SVF
+
+**Acquis :**
+- **4 FT232H** sur le rig (ports 1–4 du hub), tous en `ftdi_sio`.
+- `openocd` sur le rig trouve la chaîne **`0x029070dd`** — la programmation depuis le rig est possible, sans câble hauru.
+- Le câble hauru est débranché : tout passe par **SSH/ethernet**.
+
+**Le point restant : le SVF.** `quartus_cpf` refuse de convertir le `.sof` en `.svf` :
+- `-c` sans option → « Programming option to create Serial Vector Format File is missing » ;
+- `--operation=svf` → il réimprime l'usage (l'option n'existe pas sous cette forme) ;
+- `-o svf` → 3 erreurs (le `-o` attend un fichier de sortie, pas l'opération).
+
+La bonne syntaxe 21.1 n'est pas exposée clairement dans l'aide. Les options réalistes :
+1. **La GUI Quartus** : *File → Convert Programming Files…* → *Programming file type: Serial Vector Format (.svf)*, *Input: otma_bringup.sof* → *Generate* (30 s, pas besoin de câble). C'est le chemin le plus sûr.
+2. **`quartus_cpf` avec un `.cof`** : générer un fichier de conversion (via la GUI ou le modèle fourni) puis `quartus_cpf -c fichier.cof`.
+3. **Le `.rbf`** : `quartus_cpf -c --operation=rbf` (souvent accepté) puis l'envoyer par un autre chemin — mais OpenOCD veut un SVF.
+
+Dès qu'on a le `.svf`, le rig programme **les 4 cartes** avec son `openocd` (un `ftdi_location` par carte), et tout le reste (Signal Tap, tests) se fait **par ethernet**.
+
+Tu peux générer le SVF via la GUI (30 s) et me le déposer, ou me dire d'essayer `--operation=rbf`/le `.cof` ?
+
+### Tour 688 — les "optional programming file format" dont .svc fait partie sont grisés. manque-t-il des extensions ou fichiers de supp … [4 caractères tronqués]
+
+**Synthèse produite :**
+
+\## Le `.svf` grisé : ce n'est pas une extension manquante
+
+Le format **SVF est bien inclus dans Quartus 21.1** (Standard) — il n'y a ni extension ni fichier de support à installer. Dans *Convert Programming Files*, la section **« Optional Programming File(s) »** est grisée pour une raison de **mode de conversion**, pas de composant manquant :
+
+- **Le type de fichier de sortie** doit être un format qui **accepte** les fichiers optionnels (ex. *Programming File (.pof/.jic)*), et **le fichier d'entrée** (le `.sof`) doit être **ajouté à la liste** avant que les options ne s'activent ;
+- **le device** doit être renseigné (souvent il faut choisir *Configuration device* ou la famille/le device) ;
+- **le mode** (Active Serial / Passive Serial) conditionne les formats optionnels : le `.svf` est un format **Passive Serial** ; en *Active Serial* il reste grisé.
+
+**La voie la plus sûre pour le SVF, sans GUI** : `quartus_cpf` avec un **fichier de conversion `.cof`** (c'est ce que la GUI génère quand elle n'est pas grisée). On peut l'écrire à la main :
+
+```
+\# exemple de .cof (à adapter au device)
+set_global_assignment -name DEVICE 5SGSMD5K1F40C1
+set_global_assignment -name CONVERT_PROGRAMMING_FILE_INPUT_FILE "otma_bringup.sof"
+set_global_assignment -name CONVERT_PROGRAMMING_FILE_OUTPUT_FILE "otma_bringup.svf"
+set_global_assignment -name CONVERT_PROGRAMMING_FILE_OUTPUT_FORMAT SVF
+...
+```
+
+puis `quartus_cpf -c otma_bringup.cof`.
+
+**Mais** : pour notre besoin immédiat (programmer la carte via le rig), **on n'a pas besoin du SVF**. Le rig a le **programmateur Quartus** ? Non — mais il a **`openocd`**, qui sait jouer un **SVF**… et sans SVF, il ne peut pas programmer le `.sof`.
+
+**Deux options réalistes :**
+1. **La GUI sur hauru** : *File → Convert Programming Files*, choisir **Input: otma_bringup.sof**, **Output: SVF**, device `5SGSMD5K1F40C1` — et regarder **pourquoi** c'est grisé (le mode/le device) ; c'est 2 minutes.
+2. **Programmer depuis hauru** (le câble hauru est débranché, mais le hub est sur le rig) : on peut brancher **un** FT232H sur hauru, ou utiliser le **`jtagd` distant** (le rig n'a pas Quartus).
+
+Le plus court : **générer le `.cof`** (je peux l'écrire) et lancer `quartus_cpf -c` — dis-moi si tu veux que je tente le `.cof` maintenant.
+
+### Tour 689 — je crois sérieusement qu'on serait mieux d'avoir une app ou service sur le rig qui fait abstraction du ft232h de chaque  … [71 caractères tronqués]
+
+**Synthèse produite :**
+
+\## Oui — un service JTAG sur le rig qui abstrait les 4 FT232H, c'est la bonne architecture
+
+Le point clé : **les 4 FT232H sont identiques (SerialNumber=0)** ; ce qui les distingue, c'est le **chemin de port USB** (`2-1.3.1`, `2-1.3.3`, `2-1.3.4`…). Un service qui fige cette correspondance port→carte rend le reste du monde indifférent au câble.
+
+\### L'architecture proposée (dans `equipment-rig`)
+
+```
+rig (gw-b856d)
+├── jtagd/      → 1 openocd par carte, piloté par le FT232H de SON port
+│     carte1 : ftdi_location 2-1.3.1  · tcl_port 6601 · gdb_port 6602
+│     carte2 : ftdi_location 2-1.3.2  · tcl_port 6603 · gdb_port 6604
+│     carte3 : ftdi_location 2-1.3.3  · tcl_port 6605 · gdb_port 6606
+│     carte4 : ftdi_location 2-1.3.4  · tcl_port 6607 · gdb_port 6608
+└── jtag-service (HTTP/JSON, localhost ou LAN)
+      GET  /cartes                 → id, port, IDCODE, USERCODE, état
+      POST /carte/{id}/svf         → joue un SVF sur la carte (stream → RPC TCL d'openocd)
+      POST /carte/{id}/reset       → reset JTAG
+      GET  /carte/{id}/idcode      → lecture IDCODE/USERCODE
+```
+
+**Pourquoi c'est le bon design :**
+- **`openocd` a un serveur TCL RPC** (`tcl_port`) : on peut lui envoyer `svf fichier`, `irscan`/`drscan`, `reset` — **sans Quartus** sur le rig. C'est le cœur du service.
+- **Un `openocd` par carte** avec `ftdi_location` : l'abstraction est **par carte**, pas par câble ; le client ne voit qu'un id/port.
+- **HTTP/JSON** : n'importe quel client (hauru, un script, un futur `jtagd` distant) parle au service ; on peut aussi exposer les ports TCL/GDB pour Quartus si besoin.
+- **Le SVF** reste le format d'entrée : généré une fois côté hauru (`quartus_cpf`/la GUI), il est **streamé** au service — le rig n'a pas besoin de Quartus.
+
+\### Ce qu'il faut faire, dans l'ordre
+
+1. **Vérifier l'`ftdi_location`** des 4 FT232H sur le rig (`lsusb -t` : 2-1.3.1/2/3/4) et **un `openocd` par carte** (le `ftdi_location` + le `tcl_port`).
+2. **Le service** : un petit Python (FastAPI ou http.server) qui lance/arrête les `openocd`, expose les endpoints, et **streame le SVF** vers le RPC TCL.
+3. **Le SVF** : le point restant est sa génération (`quartus_cpf`/la GUI) ; dès qu'on l'a, le service le joue.
+4. **La doc** dans `equipment-rig/docs/` + le script dans `scripts/` (la consigne « tout le réutilisable dans le repo du rig »).
+
+**Le seul prérequis matériel** : que les 4 ports du hub soient stables (les `ftdi_location` changent si on débranche/rebranche — le service doit les re-d
+… [188 caractères tronqués]
+
+### Tour 690 — oui
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Get FTDI port locations and python on rig
+
+**Synthèse produite :**
+
+\## Le service JTAG du rig — la conception est prête, les 4 ports sont identifiés
+
+**Le relevé :** les 4 FT232H sont sur les ports **`2-1.3.1`, `2-1.3.2`, `2-1.3.3`, `2-1.3.4`** du hub (Bus 002), le rig a **Python 3.13.5**. Le service peut donc être écrit **sans dépendance** (stdlib), avec `openocd` déjà présent.
+
+**L'architecture (dans `equipment-rig`) :**
+
+```
+scripts/jtag_service.py
+  ├─ 4 cartes : {id: "carte1", location: "2-1.3.1"}, … "2-1.3.4"
+  ├─ 1 openocd par carte (à la demande) :
+  │    openocd -f interface/ftdi/um232h.cfg
+  │      -c "ftdi_location 2-1.3.1" -c "adapter speed 2000"
+  │      -c "transport select jtag"
+  │      -c "jtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd"
+  │      -c "init" … (idcode, svf, reset) … -c "shutdown"
+  └─ API HTTP (http.server, stdlib) :
+       GET  /cartes              → id, port, IDCODE, USERCODE
+       GET  /carte/{id}/idcode   → lit la chaîne de CETTE carte
+       POST /carte/{id}/svf      → joue un SVF (corps = le fichier)
+       POST /carte/{id}/reset    → reset JTAG
+```
+
+**Pourquoi ça répond à ta demande :**
+- **L'abstraction** est le `ftdi_location` → un **id de carte** stable ; le client ne voit plus de FT232H.
+- **Le réseau** : l'API HTTP sur un port (ex. 8800) suffit ; `curl`/un script/Quartus plus tard.
+- **Sans Quartus sur le rig** : `openocd` fait tout (IDCODE, SVF, reset) ; le SVF est généré une fois côté hauru.
+- **La sécurité** : l'écoute sur le LAN (ou `127.0.0.1` + tunnel SSH).
+
+**Le seul chaînon encore manquant** est le **SVF** (la génération `quartus_cpf`/GUI) : dès qu'on l'a, `POST /carte/1/svf` le joue.
+
+Je crée `scripts/jtag_service.py` + `docs/jtag-service.md` dans le repo du rig, je le lance sur le rig en lecture d'IDCODE sur les 4 cartes (le test qui ne dépend pas du SVF), et je te donne le tableau des 4 cartes. Je continue ?
+
+### Tour 691 — je ne comprends pas pourquoi on a programmé la carte plusieurs fois aujourd'hui sans problème de type de fichier et que  … [33 caractères tronqués]
+
+**Synthèse produite :**
+
+\## Tu as raison — et l'explication est simple : **le fichier n'a jamais été le problème, c'est le câble qui a changé de machine**
+
+Ce qui a marché 3 fois aujourd'hui, c'est :
+
+```bash
+bash tools/quartus_pgm_otma.sh -m jtag -o "p;otma_bringup.sof"
+```
+
+→ **`quartus_pgm`** (le programmateur de Quartus) avec le **`.sof` directement** — pas de SVF. Le câble USB était alors sur **hauru**, là où Quartus tourne.
+
+Depuis que tu as débranché le câble de hauru et mis les 4 FT232H sur le **rig**, `quartus_pgm` n'a plus de câble local : il ne peut plus programmer. Le **SVF** n'apparaît que parce que j'ai voulu faire programmer le **rig**, qui n'a **pas Quartus** — juste `openocd`, qui ne mange que du SVF. C'est un détour que j'ai pris, et c'est ce détour qui bloque.
+
+**Le chemin qui a marché, sans SVF, et qui peut continuer à marcher :**
+
+1. **Remettre un FT232H sur hauru** (le hub du rig peut rester pour les 3 autres) → `quartus_pgm` avec le `.sof`, exactement comme les 3 fois précédentes. C'est le plus simple.
+2. **`usbip`** : le rig **exporte** ses 4 FT232H sur le réseau, hauru les **importe** (`usbip attach`) → ils apparaissent comme des câbles **locaux** sur hauru → `quartus_pgm` avec le `.sof`, sans SVF et sans Quartus sur le rig.
+3. **Le `jtagd` distant** : installer seulement le `jtagd` de Quartus sur le rig, `jtagconfig --addserver` sur hauru → `quartus_pgm` avec le `.sof`, à distance.
+
+**Ma recommandation** : le **`usbip`** (option 2) — il garde les 4 câbles sur le rig, ne demande aucun SVF, et réutilise **le chemin `.sof` qui a déjà fait ses preuves**. Le SVF était une fausse piste ; je l'abandonne.
+
+Je vérifie si le rig a `usbip` (ou peut l'installer) et je monte l'export/import ?
+
+### Tour 692 — oui, sinon option 3 est très clean
+
+**Synthèse produite :**
+
+\## Tout s'explique — et le chemin `.sof` reste le bon
+
+Ce qui a marché 3 fois aujourd'hui : **`quartus_pgm` + le `.sof`**, le câble USB sur **hauru** (là où Quartus tourne). Depuis que le câble est passé sur le **rig**, `quartus_pgm` n'a plus de câble local : c'est **ça** qui bloque, pas le format. Le SVF n'est apparu que parce que le rig n'a **pas Quartus** (seulement `openocd`).
+
+**Ta préférence : l'option 3 (`jtagd` distant) est effectivement très propre.** Le plus simple pour la mettre en place :
+
+1. **Sur le rig** : faire tourner le **`jtagd`** de Quartus (le serveur JTAG). Il n'a besoin que des binaires `jtagd`/`libjtag*` — on peut les copier depuis hauru, sans installer tout Quartus.
+2. **Sur hauru** : `jtagconfig --addserver <rig> <motdepasse>` puis `jtagconfig --enableremote` côté rig.
+3. Ensuite, **`quartus_pgm` sur hauru avec le `.sof`** voit les câbles du rig **comme s'ils étaient locaux** — exactement le chemin qui a déjà fonctionné 3 fois, **sans SVF**.
+
+Le `usbip` (option 2) marche aussi, mais le `jtagd` est plus propre : il ne dépend pas du noyau du rig et Quartus le gère nativement.
+
+**Ce que je propose** : je vérifie ce qui manque au rig pour le `jtagd` (les binaires/les libs), je copie le strict nécessaire, je démarre le `jtagd` avec `--enableremote`, puis je fais le `jtagconfig --addserver` côté hauru et je **programme la carte 1 avec le `.sof`** — le chemin éprouvé. Je continue là-dessus ?
+
+### Tour 693 — vas-y
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Check jtagd binary, libs, and rig temp space
+
+### Tour 694 — This is an automatically generated checkpoint condensing an earlier span of the conversation to free up context. Treat t … [20072 caractères tronqués]
+
+*17 appels d'outils.* Actions notables :
+
+- bash — Copy jtagd and libs to the rig
+- bash — Start jtagd server on the rig
+- bash — List real jtagd library dependencies
+- bash — Copy all jtagd libs and start server
+- bash — Enable remote JTAG and add server on hauru
+- bash — Unload ftdi_sio, restart jtagd, enable remote
+- bash — Restart jtagd without ftdi_sio and enable remote
+- bash — Run jtagd as root and enumerate
+- bash — Find OTMA plugin mechanism in programmer script
+- read
+- bash — Locate OTMA plugin and check libstdc++ on rig
+- bash — Search for OTMA JTAG hardware plugin
+- job_output
+- bash — Install OTMA plugin and enumerate cables on rig
+- … et 3 autres
+
+**Synthèse produite :**
+
+\## Point de reprise — le JTAG distant est à mi-chemin, et le blocage est identifié
+
+**Ce qui tourne maintenant sur le rig :**
+- `jtagd` (copié depuis Quartus 21.1 avec ses 14 libs) **écoute sur le port 1309** — vérifié.
+- Le greffon `libjtag_hw_otma.so` est copié sur le rig.
+- Les 4 FT232H sont bien sur le hub (ports 2-1.3.1..4), `openocd` les voit (IDCODE `0x029070dd` lu).
+
+**Le blocage précis :** le `jtagd` du rig **ne charge pas le greffon OTMA** → `jtagconfig --enum` répond « No JTAG hardware available ». J'ai essayé : racine, plugin à côté du binaire, `QUARTUS_ROOTDIR=/tmp` + `/tmp/linux64/`, `LD_PRELOAD` du libstdc++ système — rien. Le mécanisme de découverte du plugin n'est pas celui supposé (il faudrait le vrai `QUARTUS_ROOTDIR` d'une installation complète, ou la variable que `quartus_pgm` utilise sur hauru).
+
+**L'autre voie (SVF + OpenOCD) est aussi bloquée** : `quartus_cpf` refuse la conversion `.sof → .svf` ; les formes `--operation=svf`, `--operation svf`, `-o svf`, l'option-file et le `.cof` écrit à la main échouent tous. Il manque le **`.cof` exact** que génère la GUI (*Convert Programming Files*), ou la GUI elle-même.
+
+**Les deux chemins qui marchent aujourd'hui :**
+1. **Le plus court** : rebrancher **un** FT232H (ou le hub) sur **hauru** → `quartus_pgm` avec le `.sof`, le chemin qui a réussi **3 fois** aujourd'hui. Rien à installer.
+2. **La GUI sur hauru** : *File → Convert Programming Files*, générer le `.svf` (30 s), puis le rig le joue avec `openocd` — le service JTAG devient possible sans Quartus sur le rig.
+
+**État des dépôts :** `equipment-rig` à `3f5b5b0` ; `FPGA-Stratix-V` à `db2574a` (LEDs) et `df3dbe2` (plan multi-largeur). Le service `jtag_service.py` n'est pas encore écrit — il attend le déblocage du greffon ou le SVF.
+
+**À noter** : le `ftdi_sio` a été déchargé sur le rig ; un `sudo modprobe ftdi_sio` restaure les `/dev/ttyUSB*` si tu veux réutiliser `openocd`.
+
+Dis-moi lequel des deux chemins tu préfères — ou si je pousse le diagnostic du greffon (comparer l'environnement exact que `quartus_pgm` donne au `jtagd` sur hauru).
+
+### Tour 695 — j'ai attaché les fils pour plus de stabilité. réessaie
+
+*2 appels d'outils.* Actions notables :
+
+- bash — Read IDCODE of each of the 4 cards
+- bash — Read USERCODE per card
+
+**Synthèse produite :**
+
+\## Résultat concret : **3 cartes sur 4 parlent au rig**
+
+Le hub et les fils stabilisés donnent :
+
+| Port FT232H | IDCODE lu | État |
+|---|---|---|
+| `2-1.3.1` | **`0x029070dd`** | ✅ carte vivante |
+| `2-1.3.3` | **`0x029070dd`** | ✅ carte vivante |
+| `2-1.3.4` | **`0x029070dd`** | ✅ carte vivante |
+| `2-1.3.2` | — | ❌ **non énuméré** (`lsusb` ne voit que les ports 1, 3, 4) |
+
+Donc **le JTAG depuis le rig fonctionne** sur 3 cartes, chacune identifiée par son **chemin de port** — exactement l'abstraction voulue. La 4ᵉ est un problème de **connexion physique** (le port 2 du hub ou son fil), pas de logiciel : `lsusb` ne le voit pas.
+
+**Ce que ça débloque :** la programmation et la lecture par `openocd` côté rig sont opérationnelles ; il ne manque **que le SVF** pour écrire un bitstream (la lecture fonctionne déjà, elle). Le `jtagd` distant reste bloqué sur le greffon OTMA, mais il n'est plus nécessaire : `openocd` fait le travail.
+
+**Deux choses à noter :**
+- Le `ftdi_sio` est déchargé sur le rig (les `/dev/ttyUSB*` ont disparu) ; `sudo modprobe ftdi_sio` les restaure si besoin.
+- L'USERCODE n'a pas pu être lu par OpenOCD avec l'instruction essayée (`0x008` a renvoyé l'IDCODE) ; le script `tools/jtag_read_id.sh` de hauru a la bonne instruction — je peux la reprendre pour identifier quelle carte porte le design 2-HIP (`064370fb`) parmi les trois.
+
+**La prochaine action utile** : soit tu vérifies le fil du port 2 (pour la 4ᵉ carte), soit on génère le **SVF** (GUI *Convert Programming Files*) et je programme la carte 1 depuis le rig — le chemin est prêt à 90 %.
+
+### Tour 696 — refais l'énumération pour revérifier, puis procède à la programmation
+
+*9 appels d'outils.* Actions notables :
+
+- bash — Re-enumerate cards and find cpf SVF syntax
+- bash — Generate SVF and start programming card 1
+- bash — See full cpf error and try literal svf type
+- bash — Find freq/voltage options and generate SVF
+- bash — Generate SVF with units and program card 1
+- job_output
+- bash — Check programming progress and usercode opcode
+- bash — Read USERCODE of the 4 cards after programming
+
+**Synthèse produite :**
+
+\## La chaîne complète fonctionne depuis le rig — sans câble entre les machines
+
+**Ré-énumération : 4 cartes sur 4** (les fils stabilisés ont réglé le port 2) :
+
+| Port | IDCODE |
+|---|---|
+| `2-1.3.1` | `0x029070dd` |
+| `2-1.3.2` | `0x029070dd` |
+| `2-1.3.3` | `0x029070dd` |
+| `2-1.3.4` | `0x029070dd` |
+
+**Le SVF était le chaînon manquant — résolu.** La syntaxe exacte de `quartus_cpf` :
+
+```bash
+quartus_cpf -c -n p --frequency=6MHz --voltage=2.5 otma_bringup.sof otma_bringup.svf
+```
+
+→ **52 Mo**, 0 erreur (les options `-n p`, `--frequency` **avec unité**, `--voltage` étaient les trois pièces manquantes).
+
+**La programmation depuis le rig : réussie.**
+
+```
+svf file programmed successfully for 20 commands with 0 errors
+Time used: 0m42s562ms
+```
+
+La carte 1 (port `2-1.3.1`) porte désormais le design **2-HIP + Signal Tap**, programmée par l'`openocd` du rig à 6 MHz — **42,5 s** pour 52 Mo, sans Quartus, sans câble USB vers hauru.
+
+**Une limite constatée** : la lecture d'USERCODE par OpenOCD renvoie l'IDCODE (`irscan 0x007` ne bascule pas l'instruction) — ce n'est pas un problème de programmation (le SVF vérifie l'IDCODE et a réussi), mais la vérification d'identité devra se faire via `jtag_read_id.sh`/Quartus ou en corrigeant l'`irscan`.
+
+**La chaîne est donc :** build → SVF → `scp` → OpenOCD rig → carte, **tout par Ethernet**. Il reste à graver cette recette dans `equipment-rig` (un `scripts/program_svf.sh` + la doc) et à écrire le `jtag_service.py` qui l'expose par carte — je peux enchaîner là-dessus, ou d'abord vérifier sur la carte 1 les LEDs du design 2-HIP (le cœur qui bat).
+
+### Tour 697 — bien, on est donc prêt à tester la communication ethernet-pcie
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Test PCIe enumeration of card 1 on rig
+
+**Synthèse produite :**
+
+\## Le test est prêt côté carte — mais la plateforme ne présente aucun slot à la carte
+
+Le résultat est net, après reprogrammation de la carte 1 et rescan :
+
+```
+=== endpoint 1414 ===        aucun 1414
+=== root ports PCH ===      0
+=== PEG ===                 00:01.0  bridge x16 (CPU)
+                            01:00.0  Realtek NIC  ← la NIC est dans le PEG
+```
+
+**Diagnostic :**
+1. **Les root ports PCH (`00:1c.*`) n'existent pas** — les 4 slots x1 ne sont pas exposés par le BIOS/la carte. Aucune carte FPGA ne peut s'y énumérer, même parfaitement programmée.
+2. **Le seul slot actif est le PEG x16 (`00:01.0`)**, et il porte la **NIC Realtek** — qui est aussi **le seul lien réseau du rig** : la retirer pour y mettre la carte couperait l'SSH, donc l'accès même au rig.
+
+**Ce qui est déjà validé :**
+- La carte 1 tourne le design 2-HIP (programmée par le rig, 42,5 s, 0 erreur).
+- Le rescan PCIe fonctionne (`/sys/bus/pci/rescan`, rc=0).
+- Le JTAG des 4 cartes est opérationnel par port (`2-1.3.1`..`4`).
+
+**Ce qui bloque, et qui est physique :** le BIOS du `GW-B856D`. Il faut y **activer les root ports PCIe du PCH** (les 5 slots x1 ; chercher « PCIe x1 slots », « PCH PCIe », « Above 4G Decoding »). Tant que ce n'est pas fait, aucun test Ethernet–PCIe ne peut aboutir.
+
+**Les options une fois le BIOS réglé :**
+1. **Les 4 cartes dans les slots x1** (le cas actuel) → chacune s'énumérera en x1 ; le design 2-HIP y formera un lien x1 (le LTSSM), et l'endpoint `1414:` apparaîtra.
+2. **La carte 1 dans le PEG x16** → x8, mais il faut alors déplacer la NIC vers un slot x1 — ce qui n'est possible **qu'après** le réglage BIOS. C'est le chemin pour le x8/x8x8.
+3. Le test x8x8 (les 2 HIPs) demandera en plus la **bifurcation** du PEG, à vérifier dans le BIOS.
+
+**En résumé :** côté carte et côté logiciel, tout est prêt (build → SVF → programmation → rescan). Le seul verrou est le **BIOS du rig**. Dès qu'il expose les root ports, je relance le rescan et on lit l'endpoint `1414:` — et on saura si le HIP du design 2-HIP a formé son lien.
+
+### Tour 698 — il doit y avoir plus de ports pcie logiques si la carte mère à 8 slots pcie de taille x16 et des périphériques internes  … [47 caractères tronqués]
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Full PCIe tree, DMI slots and BIOS version
+
+**Synthèse produite :**
+
+\## Tu as raison sur le principe — mais l'arbre PCIe dit autre chose, et c'est le BIOS qui tranche
+
+Voici les faits mesurés sur le rig (BIOS **5.6.5, 2021-01-25**) :
+
+```
+-[0000:00]-+-00.0            (host bridge)
+           +-01.0-[01]----00.0   ← PEG x16 → NIC Realtek
+           +-02.0            (iGPU)
+           +-03.0            (audio)
+           +-16.0, 1a.0, 1b.0, 1d.0, 1f.0, 1f.3   (ME, USB, ISA, SMBus)
+```
+
+- **11 devices au total, aucun `00:1c.*`** : les **8 root ports PCIe du PCH n'existent pas** dans l'espace de configuration. Ce ne sont pas des ports vides : les fonctions sont **absentes** (le BIOS les désactive ou les masque).
+- **Le DMI ne déclare que 5 slots** : `J6B2` (PEG, `00:01.0`) + `J6B1`, `J6D1`, `J7B1`, `J8B4` (PCH, `00:1c.3/4/5/6`). Les **3 autres connecteurs x16** de la carte n'ont **ni entrée DMI ni upstream** — ils sont soit câblés sur ces mêmes ports PCH, soit derrière un switch dont le lien amont n'est pas établi.
+- **Une carte mère à 8 connecteurs physiques ne donne pas 8 ports logiques** : le B85 offre 8 voies PCIe 2.0 au PCH + 16 voies CPU. Sans switch actif, le maximum logique est ce que le chipset expose — et ici le BIOS n'expose que le PEG.
+
+**Donc le verrou est bien le BIOS**, et c'est actionnable : il faut y activer les **ports PCIe du PCH** (les 4 slots `00:1c.3–6`). Cherche dans le menu du BIOS (souvent *Chipset → PCIe Configuration*, ou *Advanced → PCIe/PCH*) :
+
+- **« PCIe x1 slots » / « PCH PCIe ports » / « PCIe Root Ports »** → *Enabled* (ils sont peut-être sur *Disabled* ou *Auto* avec détection absente) ;
+- **« Above 4G Decoding »** → *Enabled* (nécessaire pour le BAR0 des cartes) ;
+- éventuellement **« PCIe Bifurcation »** pour le PEG (x8x8), si le menu existe.
+
+**Un détail qui compte** : la NIC est sur le PEG (`01:00.0`). Si le BIOS n'expose pas les ports PCH, déplacer la carte dans le PEG couperait le réseau — donc le BIOS est **le** prérequis, pas une option.
+
+Dès que les ports PCH sont activés (ou que tu me dis ce que le BIOS propose), je relance `rescan` et on lit l'endpoint `1414:` de la carte 1 — et les LEDs du design (LED3 = lien PCIe1) diront si le Hard IP a formé son lien.
+
+### Tour 699 — je vais avoir besoin d'aide pour le bios du rig. crée une documentation détaillée avec images (ou layout texte équiv) da … [186 caractères tronqués]
+
+*3 appels d'outils.* Actions notables :
+
+- bash — Check capture tooling and VGA notes
+- bash — Write and commit detailed BIOS doc in rig repo
+- bash — Check video devices and install capture tools
+
+**Synthèse produite :**
+
+\## La doc BIOS est dans le repo du rig — et oui pour le VGA-USB
+
+**Livré et committé** (`equipment-rig`, `b367a27`, 150 lignes) : [`docs/bios-rig.md`](equipment-rig/docs/bios-rig.md), référencé depuis `docs/hardware.md`.
+
+**Contenu :**
+1. **L'état mesuré** (BIOS 5.6.5 du 2021-01-25 ; DMI 5 slots ; 11 devices ; 0 root port PCH ; NIC sur le PEG ; 4/4 cartes en JTAG) — daté et reproductible.
+2. **Le tableau des 9 réglages** à considérer : root ports PCH (ports 3–6), Above 4G Decoding, bifurcation x8x8, vitesse Gen2, CSM, IOMMU, hot-plug, restore AC, POST delay — avec la valeur cible, la raison et le repli si absent.
+3. **Quatre maquettes d'écran** (menu Advanced, PCI Subsystem, PCI Express Configuration du PCH, Save & Exit) avec les mots-clés à chercher — clairement étiquetées « à confirmer ».
+4. **La checklist** avant/pendant/après, avec les commandes de vérification (`lspci -Dnn | grep -c 00:1c`, `LnkCap/LnkSta`, rescan) et le rollback.
+5. **Les risques et parades** : la NIC sur le PEG (ne jamais le désactiver), le POST bloqué (la flash `safe_idle` protège au boot ; le 2-HIP est en SRAM volatile), le BAR0 ≤ 64 Kio, l'absence de bifurcation.
+6. **La procédure de capture VGA-USB** pour l'agent.
+
+**Sur le VGA-USB : oui, ça vaut le coup.** État actuel de hauru : les `/dev/video0..4` sont la **webcam interne** (« HD WebCam 2MP »), et **`ffmpeg`/`v4l2-ctl` ne sont pas installés** ; `sudo` demande un mot de passe, donc je ne peux pas les installer moi-même.
+
+Deux options :
+1. **Toi** : `sudo zypper install ffmpeg v4l-utils` (une fois), puis tu branches le convertisseur — il apparaîtra comme un **nouveau** `/dev/videoN` (son nom diffère de la webcam). Je capture et je lis l'image.
+2. **Moi** : j'écris un petit **capture V4L2 en Python stdlib** (sans dépendance) dans le repo du rig — plus long mais autonome.
+
+**Le déroulé quand tu es prêt** : tu branches le convertisseur, tu redémarres le rig, tu **restes sur l'écran du BIOS** (il s'affiche en permanence), je capture une image nette, je te lis les libellés exacts, et on applique les réglages ensemble — en commençant par les **root ports PCH** et **Above 4G**, sans toucher au PEG (la NIC).
+
+### Tour 700 — quelle combinaison de touches pour accéder au bios?
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Check BIOS vendor and board notes
+
+**Synthèse produite :**
+
+\## Touche d'accès au BIOS : **Suppr (Del)**, avec **F2** en secours
+
+Le BIOS du rig est un **AMI** (American Megatrends, Aptio), version **5.6.5** du 2021-01-25 — sur ces cartes, la touche de setup est **Del/Suppr**, parfois **F2**. Le message exact s'affiche au POST (« Press **DEL** to enter SETUP ») : avec la capture VGA on le lira, mais tu peux déjà essayer.
+
+**La méthode fiable :**
+1. Éteins le rig (coupure d'alimentation si besoin).
+2. Rallume et **martèle `Suppr`** (une pression toutes les ~0,5 s) pendant les 5 premières secondes.
+3. Si rien : recommence avec **`F2`**, puis **`Échap`**.
+4. Ne confonds pas avec la **touche du menu de démarrage** (souvent `F11` ou `F7` sur AMI) qui sert à choisir le périphérique de boot, pas à entrer dans le setup.
+
+**Deux pièges spécifiques à ce rig :**
+- **Le clavier doit être sur un port USB 2.0** (noir) : le xHCI/USB 3.0 est **désactivé** dans le BIOS, donc un clavier branché sur un port bleu peut ne pas répondre au POST.
+- Si l'écran du POST défile trop vite, la **capture VGA-USB** permet de le figer et de lire le message exact — puis on entre dans le setup et je te guide réglage par réglage (root ports PCH d'abord, Above 4G ensuite, sans toucher au PEG où est la NIC).
+
+### Tour 701 — le rig a redémarré avec quelques changement au bios. vois-tu une différence
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Compare rig PCIe tree after BIOS change
+
+**Synthèse produite :**
+
+\## Oui — mais la différence est sur l'**USB**, pas sur le PCIe
+
+**Avant → après :**
+
+| Élément | Avant | Après |
+|---|---|---|
+| Total devices | 11 | **10** |
+| `00:1a.0` / `00:1d.0` (EHCI USB 2.0) | présents | **disparus** |
+| `00:14.0` (xHCI, USB 3.0) | **absent** | **présent** |
+| Root ports PCH (`00:1c.*`) | 0 | **toujours 0** |
+| PEG `00:01.0` → NIC | oui | oui (inchangé) |
+
+Le BIOS a donc **activé le contrôleur USB 3.0 (xHCI)** et, apparemment, désactivé les deux contrôleurs EHCI — c'est un changement réel, mais **ce n'est pas celui qui nous intéresse** : les **root ports PCIe du PCH n'apparaissent toujours pas** dans l'arbre (`lspci -t` ne montre que `00:01.0` et ses enfants).
+
+**Conséquence pratique :** le clavier peut maintenant se brancher sur un port **USB 3.0** (bleu) — utile pour le BIOS. Mais les 4 slots x1 restent invisibles.
+
+**Ce qu'il faut chercher dans le BIOS**, par ordre de probabilité sur cette carte :
+1. Une page **« PCIe Configuration »** (parfois `Advanced → PCIe Configuration` ou `Chipset → PCIe Configuration`) avec des lignes **`PCIE1` … `PCIE8`** en `Auto/Gen1/Gen2` **ou** `Enabled/Disabled` — c'est le vocabulaire des cartes minières.
+2. **`Chipset → PCH-IO Configuration → PCI Express Configuration`** : les **root ports 1 à 8** en `Enabled/Disabled` (ceux à activer : 3, 4, 5, 6).
+3. **`Advanced → PCI Subsystem Settings`** : `Above 4G Decoding` (pour le BAR0) et `PCIe Bifurcation` (pour le x8x8).
+
+Le fait que l'USB ait bougé prouve que tu es dans le bon BIOS et que les réglages s'appliquent. Dis-moi quelles pages tu vois (ou capture l'écran avec le VGA-USB) et on cible la bonne ligne — je peux te dire laquelle cocher d'après les libellés.
 
 ## 3. Travail accompli
 
@@ -7601,7 +8836,7 @@ Le temps est dans les mesures : ~40 min avant 17 h, l'intégration (index, compt
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 1176 autres
+- … et 1304 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -7729,7 +8964,7 @@ Le temps est dans les mesures : ~40 min avant 17 h, l'intégration (index, compt
 
 ## 5. Erreurs rencontrées
 
-22 sorties en erreur ou divergentes. Les premières :
+34 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : total 10612268 drwxr-xr-x. 1 stephane stephane     11002 22 nov 05:17 . drwxr-xr-x. 1 stephane stephane      3758 27 nov 08:12 .. -rw-r--r--. 1 stephane stephane 137224476  2 nov 17:31 absolu-pos1152.
 - **T1** : 1491968       10:07  0.0 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time timeout 1200 python3 tools/ecart_natif_nipada.py 2>&1 | tail -40 1492009       10:07  0.0 timeout 1200 pytho
@@ -7875,4 +9110,13 @@ Le temps est dans les mesures : ~40 min avant 17 h, l'intégration (index, compt
 - Sous-agents 01/12 — palier 1 (73,4 M bat le 34 M mais critère non atteint), porte propre outillée (2,7856), livres parallèles (5 paires ; le corpus « vérifié » 
 - Phase D — le RAG à gold de contenu : retrieval 100 % (fusion), réponses 84 %, citation 84 %, fidélité 96 %, 2/2 refus ; le maillon faible est le passage (preuve
 - Vérification croisée des 6 résultats — 78 chiffres, 69 concordants, 0/6 chiffres-clés discordants ; 3 libellés corrigés (A6.2 par couche, palier 1 « est », OCR 
+- D — les 8 traductions anglaises retrouvées dans les bases locales : 13 paires de livres parallèles, 26 volumes, langue/UTF-8/sha256 contrôlés ; les ratios Bovar
+- reports/INDEX — 899 fiches (les 10 fiches du 01/12 : A6.2, palier 1, porte, livres, OCR, RAG contenu, vérification, traductions)" git log --oneline -1 echo "===
+- journal — les sessions des sous-agents du 01/12 (RAG contenu, vérification, traductions, A6.2, livres) et l'index des sessions" git log --oneline -1 python3 too
+- Dernier lot du 01/12 — les 9 grammaticalité du banc de nuit et la courbe PPL wikitext2 (16), les sessions des sous-agents (palier 1, porte, OCR) ; état à 899 fi
+- A5.4 — les 4 cartes deviennent programmables et le 40G arrive sur Hauru : priorités (bus matériel, M1, S4, noyaux V14), limites (licence Quartus, QSFP+ sans exe
+- N6.2c — le seuil Ł3 de rsn_atomes passe de 0,05 (valeur d'avant la mesure) à 0,01 (calibré) ; JSON régénéré, identités inchangées" git log --oneline -1
+- PCIe multi-largeur — le LTSSM négocie x8→x1, le x8x8 exige la bifurcation, le repli inerte ; build_x8.sh (Qsys+compile+SVF)" echo "commit FPGA: $(git log --onel
+- LEDs du lien — le bloc link_led (largeur négociée x1/x2/x4/x8, clignotement si down) et les 8 broches vérifiées" echo "commit: $(git log --oneline -1)"
+- rig — doc BIOS détaillée : réglages PCIe (root ports PCH, Above 4G, bifurcation), maquettes d'écran, checklist, risques et capture VGA-USB" echo "commit: $(git 
 

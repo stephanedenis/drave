@@ -1,0 +1,255 @@
+# Session 633dfc38 — Chantier préféré en recherche fondamentale
+
+> **Journaux :** [le jour](../../2026-12-03/README.md) · [l'état](../../../docs/pilotage/en-cours.md) · [l'index des sessions](../../README.md#sessions).
+
+| | |
+|---|---|
+| Identifiant | `633dfc38-d48d-4cdb-8719-4d05b1441f30` |
+| Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
+| Début | 2026-12-03 22:25 |
+| Durée | 0.7 h |
+| Tours | 2 |
+| Messages | 194 |
+| Appels d'outils | 204 |
+| Fichiers touchés | 10 |
+| Commandes | 128 |
+| Sous-agents | 2 |
+| Commits | 1 |
+| Compactages de contexte | 0 |
+
+## Objectifs déclarés
+
+- **create** — Pousser la ligne mémoire/usage (N5 → R2.1) et le pont dhātu × V14 (N6.7) jusqu'à des résultats mesurés, écrits (fiches + JSON), committés et intégrés dans en-cours/roadmap avant le 04/12 08:00, en utilisant d'abord les ressources locales (2× RTX 5000), avec contrôles négatifs à chaque mesure.
+
+## 1. Ce qui a été demandé
+
+**Tour 1** — au niveau de la recherche fondamentale, quel serait ton chantier préféré?
+
+**Tour 2** — vas-y librement jusqu'à demain 8h00. Tu as un budget boosté, donc ne tient pas compte des limitations de tarif, même si tu dois utiliser les ressources locales autant que possible dan tes expérimentations, tu peux être très créatif si c'est dan la vision Drave.
+
+## 2. Déroulé, étape par étape
+
+### Tour 1 — au niveau de la recherche fondamentale, quel serait ton chantier préféré?
+
+*11 appels d'outils.* Actions notables :
+
+- read
+- grep
+- bash — List theory docs
+- bash — Check sizes of theory and report files
+
+**Synthèse produite :**
+
+⏵ Answering with the one line I would open, and why
+
+Si je devais choisir un seul chantier de recherche fondamentale, ce serait **la mémoire de travail — R2.1, et la question qu'elle cache : pourquoi un réseau n'apprend-il pas ce qu'il sait lire ?**
+
+C'est le seul endroit du dépôt où un négatif et un positif tiennent dans le même tableau 2×2, et où le négatif est total ([fiche](../../reports/rapport-memoire-travail-n5.md)) :
+
+| | sans tampon | avec tampon |
+|---|---:|---:|
+| gelé (sonde seule) | −1,091 | **+0,879** |
+| entraîné (LoRA rang 8) | −2,773 | **+0,964** |
+| contrôle : cibles mélangées | −2,855 | −0,887 |
+
+Le présent reste lisible partout (+0,99) : le protocole ne fuit pas. Le passé, lui, n'est lisible que si on l'**écrit dans l'entrée** ; et l'entraînement du réseau ne fait pas mieux que le contrôle à cibles mélangées. Le tampon lu directement vaut **1,000 pour zéro paire**. La formule de la fiche est exacte : le réseau apprend à **lire** une mémoire, il n'apprend pas à **être** une mémoire.
+
+Pourquoi c'est de la recherche fondamentale et pas du réglage : ce n'est ni « il manque des paramètres » ni « il manque des données ». C'est une question sur ce que la descente de gradient **sélectionne** — elle prend la feature prédictive la moins chère (le présent) et n'a aucune raison d'aller chercher un signal à huit pas, même quand ce signal est linéairement décodable. C'est la version mesurable du *shortcut learning*, et c'est le même mécanisme qui explique trois autres négatifs : R0.4 (survol), R0.5 (routeur), B12.10 (M4 seul = 0). S'il n'y a qu'un mécanisme, on ne le paie pas trois fois.
+
+Et il est presque gratuit : le tampon et l'outil existent (`tools/memoire_travail.py`), pas de GPU, pas de corpus. Le programme que j'ouvrirais, dans cet ordre :
+
+1. **la courbe en k** (1, 2, 4, 8, 16) — si k=2 s'apprend et k=8 non, la thèse passe de « la mémoire est une structure » à « l'horizon est court » ; ce n'est pas la même théorie, et la fiche le réclame déjà (§4) ;
+2. **un LoRA sur les dernières couches seulement** — si la mémoire s'apprend là, l'échec est une profondeur d'optimisation, pas une architecture ;
+3. **le test en génération**, pas seulement en R² de sonde — le miroir entrée/sortie : est-ce que le tampon change une réponse, ou seulement une lecture ?
+
+Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plusieurs graines. **Ce qui le réfuterait** : un tampon qui ne fait rien gagner en génération — la mémoire serait alors un arte
+… [836 caractères tronqués]
+
+### Tour 2 — vas-y librement jusqu'à demain 8h00. Tu as un budget boosté, donc ne tient pas compte des limitations de tarif, même si  … [141 caractères tronqués]
+
+*193 appels d'outils.* Actions notables :
+
+- bash — Check time, git status and last commits
+- bash — Check session status and GPU availability
+- read
+- create_goal
+- bash — Inspect memory and bridge tools
+- bash — List local HF Qwen models
+- bash — Read atom probe report header
+- bash — Read French V14 lexicon report and artifacts
+- bash — Check sessions CLI, plan template, resumption file
+- bash — Smoke-test memory tool on GPU0
+- bash — Generate session id and list recent sessions
+- job_output
+- bash — Find virtualenv with torch
+- bash — Probe python interpreters for torch
+- … et 151 autres
+
+**Synthèse produite :**
+
+⏵ Committing the 3B probe result with its state line
+
+## 3. Travail accompli
+
+### Fichiers créés ou modifiés
+
+| Fichier | Écritures | Éditions |
+|---|---|---|
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 0 | 8 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_travail.py` | 0 | 12 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r21_gist.py` | 3 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/table_14_7_controle.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_courbe.py` | 1 | 5 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-sonde-atomes-3b.md` | 0 | 3 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md` | 0 | 3 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r21-gist.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-memoire-horizon.md` | 1 | 0 |
+
+### Sous-agents lancés
+
+- tour 2 — Pont dhātu V14 en français
+- tour 2 — Sonde atomes sur Qwen 3B
+
+### Commandes exécutées (échantillon)
+
+- **T1** List theory docs
+- **T1** Check sizes of theory and report files
+- **T2** Check time, git status and last commits
+- **T2** Check session status and GPU availability
+- **T2** Inspect memory and bridge tools
+- **T2** List local HF Qwen models
+- **T2** Read atom probe report header
+- **T2** Read French V14 lexicon report and artifacts
+- **T2** Check sessions CLI, plan template, resumption file
+- **T2** Smoke-test memory tool on GPU0
+- **T2** Generate session id and list recent sessions
+- **T2** Find virtualenv with torch
+- **T2** Probe python interpreters for torch
+- **T2** Find torch install location
+- **T2** Find uv virtualenvs
+- **T2** Test gpu-env python with torch
+- **T2** Baseline memory run to time and reproduce
+- **T2** Read atom probe tool header and args
+- **T2** Check GPU usage during baseline
+- **T2** Inspect dhatu bridge tool
+- **T2** Read dhātu word lists in bridge tool
+- **T2** Find 3B snapshot path and lexicon loader API
+- **T2** Sanity-check layer-range option
+- **T2** Run the full memory matrix on GPU0
+- **T2** Check numpy and French corpora availability
+- **T2** Summarize memory JSONs produced so far
+- **T2** Validate gist document construction
+- **T2** Compare French corpora styles
+- **T2** Generalize gist tool to 8 sections and validate
+- **T2** Check matrix progress and GPU load
+- **T2** Inspect memory work directory and logs
+- **T2** Smoke-test gist benchmark with 0.5B
+- **T2** Inspect chat template return type
+- **T2** Re-test gist benchmark with fixed chat template
+- **T2** Test the 12-section gist bench on 0.5B
+- **T2** Check matrix progress and GPU state
+- **T2** Aggregate memory results so far
+- **T2** Aggregate memory results with graceful keys
+- **T2** Check subagent output files
+- **T2** Peek at 3B probe results
+- … et 88 autres
+
+## 4. Mesures et résultats marquants
+
+- **T2** `b91813adc A5.4 — les 4 cartes deviennent programmables et le 40G arrive sur Hauru : priorités (bus matériel, M1, S4, noyaux V14), limites (licence Quartus, QSFP+ sans exemple, DDR3 9,7 Go/s) ; stratég`
+- **T2** `0, Quadro RTX 5000, 1 MiB, 16384 MiB, 0 %`
+- **T2** `1, Quadro RTX 5000, 1 MiB, 16384 MiB, 0 %`
+- **T2** `* **référence haute** : le **tampon** (`--entree-memoire`, canaux suivants) donne R² 1,000 pour`
+- **T2** `| **A — `z(EN) → v14(EN)`** | **−0,0446** | −0,1149 | **0,067** | 6 (62 %) | 14 |`
+- **T2** `| **B — `z(FR) → v14(EN)`** | **−0,0987** | −0,1186 | **0,334** | 6 (64 %) | 14 |`
+- **T2** `> et refusable (22 999 mots, **0,86 Mo**, float16, sha256, Ȳ), un **jeu de données caché** (30 000`
+- **T2** `> mesuré (Verne : corr. **0,220** contre **0,067** pour la constante, couverture **68 %**), et un`
+- **T2** `| taille | **856 713 o** (contre 6,0 Mo en JSON) |`
+- **T2** `(`cibles.npy`, 30 000 × 14), les **mots** français (`docs.json`), et `meta.json` avec les **sha256**`
+- **T2** `0, 5922 MiB, 98 %`
+- **T2** `1, 1 MiB, 0 %`
+- **T2** `entraîné: mémoire R² -1.337 · présent R² +0.889 · avenir (témoin) -0.885 · cibles mélangées -1.792`
+- **T2** `0, 14 MiB, 0 %`
+- **T2** `Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]`
+- **T2** `Loading weights:  26%|██▌       | 74/290 [00:00<00:00, 733.74it/s]`
+- **T2** `Loading weights:  52%|█████▏    | 151/290 [00:00<00:00, 754.02it/s]`
+- **T2** `Loading weights:  79%|███████▉  | 230/290 [00:00<00:00, 766.77it/s]`
+- **T2** `Loading weights: 100%|██████████| 290/290 [00:00<00:00, 768.51it/s]`
+- **T2** `Loading weights:  28%|██▊       | 81/290 [00:00<00:00, 806.13it/s]`
+- **T2** `Loading weights:  56%|█████▌    | 162/290 [00:00<00:00, 795.77it/s]`
+- **T2** `Loading weights:  83%|████████▎ | 242/290 [00:00<00:00, 790.88it/s]`
+- **T2** `Loading weights: 100%|██████████| 290/290 [00:00<00:00, 795.82it/s]`
+- **T2** `Loading weights:  33%|███▎      | 96/290 [00:00<00:00, 949.42it/s]`
+- **T2** `Loading weights:  66%|██████▌   | 191/290 [00:00<00:00, 877.35it/s]`
+- **T2** `Loading weights:  97%|█████████▋| 280/290 [00:00<00:00, 801.11it/s]`
+- **T2** `Loading weights: 100%|██████████| 290/290 [00:00<00:00, 839.03it/s]`
+- **T2** `0, 5872 MiB, 97 %`
+- **T2** `"ligne": "autotest · signal : R² +0.907, p 0.001 | bruit : R² -0.107, p 0.355 → ✅",`
+- **T2** `[still running after 60000ms; moved to background job bash-84]`
+- **T2** `eng_moyenne · table R² +0.2161 · regroupements aléatoires +0.0934 ± 0.0458 (max +0.2214) · p_table 0.0040`
+- **T2** `fra_moyenne · table R² +0.2388 · regroupements aléatoires +0.1024 ± 0.0566 (max +0.2780) · p_table 0.0160`
+- **T2** `eng_dernier_token · table R² -0.0099 · regroupements aléatoires -0.0498 ± 0.0351 (max +0.0425) · p_table 0.1437`
+- **T2** `fra_dernier_token · table R² -0.1031 · regroupements aléatoires -0.1116 ± 0.0273 (max -0.0431) · p_table 0.4311`
+- **T2** `[still running after 60000ms; moved to background job bash-102]`
+- **T2** `0, 5922 MiB, 99 %`
+- **T2** `1, 6124 MiB, 0 %`
+- **T2** `entraîné: mémoire R² -0.515 (r +0.273) · présent R² +0.953 (r +0.990) · avenir (témoin) -2.316 · cibles mélangées -0.763`
+- **T2** `0, 1 MiB, 0 %`
+- **T2** `Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]`
+- **T2** `Loading weights:   3%|▎         | 15/434 [00:00<00:02, 147.70it/s]`
+- **T2** `Loading weights:   9%|▉         | 40/434 [00:00<00:01, 198.72it/s]`
+- **T2** `Loading weights:  17%|█▋        | 75/434 [00:00<00:01, 245.72it/s]`
+- **T2** `Loading weights:  25%|██▍       | 108/434 [00:00<00:01, 262.49it/s]`
+- **T2** `Loading weights:  32%|███▏      | 137/434 [00:00<00:01, 265.75it/s]`
+- **T2** `Loading weights:  38%|███▊      | 166/434 [00:00<00:01, 266.53it/s]`
+- **T2** `Loading weights:  45%|████▌     | 196/434 [00:00<00:00, 269.67it/s]`
+- **T2** `Loading weights:  53%|█████▎    | 228/434 [00:00<00:00, 284.59it/s]`
+- **T2** `Loading weights:  59%|█████▉    | 257/434 [00:00<00:00, 268.49it/s]`
+- **T2** `Loading weights:  66%|██████▌   | 285/434 [00:01<00:00, 270.61it/s]`
+- **T2** `Loading weights:  72%|███████▏  | 314/434 [00:01<00:00, 247.69it/s]`
+- **T2** `Loading weights:  81%|████████  | 350/434 [00:01<00:00, 261.27it/s]`
+- **T2** `Loading weights:  88%|████████▊ | 380/434 [00:01<00:00, 265.39it/s]`
+- **T2** `Loading weights:  97%|█████████▋| 419/434 [00:01<00:00, 281.88it/s]`
+- **T2** `Loading weights: 100%|██████████| 434/434 [00:01<00:00, 270.93it/s]`
+- **T2** `0, 5872 MiB, 0 %`
+- **T2** `1, 15160 MiB, 36 %`
+- **T2** `0, 1 MiB, 55 %`
+- **T2** `1, 15160 MiB, 100 %`
+- **T2** `201:| **N6** | **les trois mondes** : le corps RSN à deux identités, les ports `v14`/`niveaux`/`langue`, le bloc `preuve`, le banc à trois colonnes ([théorie](../theorie/trois-mondes.md)) | 🔬 **N6.1 m`
+- **T2** `1, 11994 MiB, 100 %`
+- **T2** `3:**Mis à jour : 2026-12-01, 16 h 30 HNE (N6.7 : table **gelée** (sha256 `737a72d6…`) et pont sur **7 textes OCR** — **0,511** contre 0,150, **p 0,0005** ; Phase D : RAG 60 % ; FR/DE négatif ; portes `
+- **T2** `**Mis à jour : 2026-12-01, 16 h 30 HNE (N6.7 : table **gelée** (sha256 `737a72d6…`) et pont sur **7 textes OCR** — **0,511** contre 0,150, **p 0,0005** ; Phase D : RAG 60 % ; FR/DE négatif ; portes 94`
+- **T2** `> **168 mesures** en **10 parties** (`07/p1.md` … `07/p10.md`), pas un fichier de 150 Ko. La lire **par`
+- **T2** `| [`rapport-format-rsn.md`](rapport-format-rsn.md) | **N6.1a** — le format RSN v0 : **12/12** refus, 8/8 documents, corps **2,5×** le texte, encodeur **0,036 ms** ; le sidecar, pas encore la porte |`
+- **T2** `0, 5868 MiB, 98 %`
+- **T2** `1, 12010 MiB, 100 %`
+- **T2** `0, 5866 MiB, 80 %`
+- **T2** `1, 12014 MiB, 100 %`
+- **T2** `horizon-k4-s0.json gelé R² -2.394 r +0.160 (z +4.2) | entr R² -1.242 r +0.376 (z +7.4)`
+- **T2** `Loading weights:  41%|████▏     | 120/290 [00:00<00:00, 1198.85it/s]`
+- **T2** `Loading weights:  83%|████████▎ | 242/290 [00:00<00:00, 1201.96it/s]`
+- **T2** `Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1218.02it/s]`
+- **T2** `[still running after 60000ms; moved to background job bash-227]`
+
+## 5. Erreurs rencontrées
+
+12 sorties en erreur ou divergentes. Les premières :
+
+- **T2** : total 28 drwxr-xr-x. 1 stephane stephane  184 22:37 . drwxr-xr-x. 1 stephane stephane 7244 22:33 .. -rw-r--r--. 1 stephane stephane  318 22:34 base-k8.json -rwxr-xr-x. 1 stephane stephane 1227 22:35 m
+- **T2** : [stderr] Traceback (most recent call last):   File "<stdin>", line 5, in <module> KeyError: 'graine' [exit code: 1]
+- **T2** : (no output) [exit code: 2]
+- **T2** : 22:45 24 [exit code: 1]
+- **T2** : 22:46 27 [exit code: 1]
+- **T2** : 22:56:02   10/30 documents 5 [exit code: 2]
+- **T2** : 23:00:38   20/30 documents [exit code: 2]
+- **T2** : 23:01   20/30 documents   25/30 documents [exit code: 2]
+- **T2** : 23:02   20/30 documents   25/30 documents [exit code: 2]
+- **T2** : 23:02   15/30 documents   20/30 documents   25/30 documents [exit code: 2]
+- **T2** : 23:03   10/30 documents   15/30 documents   20/30 documents   25/30 documents [exit code: 2]
+- **T2** : ok 0 [exit code: 1]
+
+## 6. Commits
+
+- N6.2 — les 7 dhātu sont dans z d'un 3B (R² +0,239, p 0,001, couche 30, FR→EN) et la table 14→7 bat 500 regroupements au hasard dès L12 ; les 14 atomes restent p
+
