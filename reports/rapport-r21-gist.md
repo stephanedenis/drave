@@ -1,13 +1,15 @@
-# R2.1 — le gist gagne en retirant les entités concurrentes, pas en rapprochant le fait
+# R2.1 — la désambiguïsation se joue sur la séparation des concurrents, et un filtre classique la fait
 
 > **Ligne de roadmap** : **R2.1** (la mémoire de travail / le gist) · **Date** : 2026-12-04
-> **Verdict** : ✅ **le gist gagne, mais pas pour la raison qu'on croyait : ce sont les
-> distracteurs, pas la distance.** Isolé sur les mêmes documents, **trois graines (90 documents)** :
-> fait **proche sans distracteurs 94,4 %**, fait **proche avec deux quasi-appariements 4,4 %**, fait
-> **loin sans quasi-appariements 83,4 %**. La distance coûte **11 points**, les distracteurs **90**.
-> Le gist (93,3 %, citation **90,0 %**, 587 jetons contre 4 823) gagne parce qu'il **retire les
-> entités concurrentes** : c'est un problème de **désambiguïsation**, pas de mémoire. Closed-book
-> **0 %** (100 % de refus) ; wrong-gist **0 %** (96,7 % de codes inventés).
+> **Verdict** : ✅ **la désambiguïsation est le levier, et un filtre classique la fait.** Le modèle
+> **résout** l'entité quand les concurrents sont **adjacents** (les trois mentions se suivent :
+> **100 %**) ou **absents** (le fait seul : **94,4 %**), et **échoue** quand du texte les **sépare**
+> (fait proche + deux quasi-appariements : **4,4 %** ; document entier : **13,3 %**). La distance au
+> fait coûte 11 points, la **séparation** des concurrents **90**. Un **filtre d'entités** classique
+> (lexique de modificateurs, **sans oracle**) retrouve **30/30** la phrase exacte et rend **93,3 %** à
+> **118 jetons** — contre 13,3 % pour le document entier (4 823). Le gist oracle (93,3 %, citation
+> 90,0 %) fait aussi bien ; le filtre, lui, ne sait pas où est le fait. Closed-book **0 %** (100 % de
+> refus) ; wrong-gist **0 %**.
 > **Dispositif** : 30 documents français **synthétiques** de **12 sections** (~4 800 jetons) construits
 > sur des paragraphes réels de `data/corpus_fr_litterature.txt` ; un fait planté au milieu de la
 > section 2 (« Le sceau de la maison porte le code MA-279 ») et **cinq distracteurs**, dont deux
@@ -16,8 +18,8 @@
 > **Contrôles** : `closed_book` (question seule), `wrong_gist` (le gist d'un autre document), position
 > du fait (`full6`, `full_last`), citation de la section, et le **coût en jetons d'entrée** mesuré
 > pour chaque bras.
-> **JSON** : [`r21-gist.json`](r21-gist.json) · [`r21-analyse.json`](r21-analyse.json) · [`r21-gist-isolement.json`](r21-gist-isolement.json) · [`r21-gist-seed2.json`](r21-gist-seed2.json) · [`r21-gist-seed3.json`](r21-gist-seed3.json) · [`r21-gist-isolement-05b.json`](r21-gist-isolement-05b.json) · **Outils** :
-> [`../tools/r21_gist.py`](../tools/r21_gist.py), [`../tools/r21_analyse.py`](../tools/r21_analyse.py).
+> **JSON** : [`r21-gist.json`](r21-gist.json) · [`r21-analyse.json`](r21-analyse.json) · [`r21-gist-isolement.json`](r21-gist-isolement.json) · [`r21-gist-seed2.json`](r21-gist-seed2.json) · [`r21-gist-seed3.json`](r21-gist-seed3.json) · [`r21-gist-isolement-05b.json`](r21-gist-isolement-05b.json) · [`r21-filtre.json`](r21-filtre.json) · **Outils** :
+> [`../tools/r21_gist.py`](../tools/r21_gist.py), [`../tools/r21_analyse.py`](../tools/r21_analyse.py), [`../tools/r21_filtre.py`](../tools/r21_filtre.py).
 > **Ce qui pourrait le rendre faux** : voir § 6 — documents synthétiques, gist **extractif** qui connaît
 > l'emplacement du fait, un seul modèle, n = 30, une seule graine.
 
@@ -140,6 +142,32 @@ deux quasi-appariements lui coûtent **47 points**, au 3 B **88**. Ce n'est pas 
 plus de paramètres ne veut pas dire meilleure désambiguïsation. Le gist, lui, gagne sur les deux
 modèles (0,967 / 0,933).
 
+### 3 quinquies. Le filtre d'entités, sans oracle (ajouté le 04/12)
+
+Le gist de § 3 est **extractif** : il sait où est le fait. Un **filtre classique** ne le sait pas. Il
+prend l'entité de la question (« sceau de la maison »), trouve ses occurrences, et **écarte** celles
+qu'un modificateur change — avant (« ancien sceau de la maison ») ou après (« le sceau de la maison
+voisine »). Il garde la phrase de l'entité **exacte**. Lexique de modificateurs : 15 mots avant, 8
+après (`tools/r21_filtre.py`).
+
+| bras | correct | citation §2 | code inventé | jetons d'entrée |
+|---|---:|---:|---:|---:|
+| `filtre` (la phrase exacte) | **0,933** | 0,333 | 0,000 | **118** |
+| `filtre_section` (phrase exacte + dernière section) | 0,833 | 0,000 | 0,000 | 493 |
+| `bm25` (top-1 lexical) | 0,933 | 0,333 | 0,000 | 118 |
+| `bm25_top3` (les trois mentions, adjacentes) | **1,000** | 0,100 | 0,000 | 168 |
+| `full` (le document entier) | 0,133 | 0,100 | 0,867 | 4 823 |
+| `closed_book` | 0,000 | 0,000 | 0,000 | 100 |
+
+**L'instrument.** Le filtre retrouve **30/30** la phrase qui contient le vrai code (précision 1,000),
+sur 30 phrases exactes. Il ne connaît ni le code ni sa position : il applique une règle d'entité.
+
+**Lecture.** Le filtre rend **93,3 %** à **118 jetons**, sans oracle — le gist n'est pas nécessaire.
+`bm25` (top-1) tombe sur la même phrase **par ordre du document**, pas par désambiguïsation : il ne
+sait pas pourquoi c'est la bonne. `bm25_top3` donne les trois mentions **adjacentes** et le modèle
+répond **100 %** : quand les concurrents sont sous ses yeux, il compare les qualificatifs. Le
+document entier, lui, tombe à **13,3 %**.
+
 ## 4. Lecture
 
 **Le contexte long n'est pas lu, il est traversé.** Le 3B ne retrouve le code que dans **4 cas sur
@@ -162,19 +190,25 @@ code de « l'ancien sceau » (section 7), le quasi-appariement **le plus proche 
 92,6 % des échecs tombent sur un quasi-appariement, contre 50,0 % quand le fait est en § 2. Ce n'est
 pas une mémoire qui manque, c'est une **lecture qui prend le plus proche**.
 
-**Et ce ne sont pas les distances, ce sont les entités.** Trois bras isolent les deux facteurs sur
-les mêmes documents (§ 3 ter) : le fait **proche sans distracteurs** donne **96,7 %** ; le fait
-**proche avec deux quasi-appariements** tombe à **10,0 %** ; le fait **loin sans quasi-appariements**
-reste à **86,7 %**. La **distance** coûte 10 points, les **distracteurs** en coûtent 87. Le modèle ne
-« perd » pas l'information dans le contexte : il **résout « le sceau de la maison » sur la mention la
-plus proche**, et les quasi-appariements le trompent — c'est un échec d'**entité**, pas de fenêtre.
+**La séparation des concurrents décide.** Quatre contextes, les mêmes trois codes (§ 3 ter et
+§ 3 quinquies) :
 
-**Ce que le gist fait vraiment.** Il gagne (93,3 %) non parce qu'il **rapproche** le fait —
-`loin_sans` montre que la distance n'est pas le problème — mais parce qu'il **retire les entités
-concurrentes**. C'est un **filtre**, pas un résumé : la mémoire de travail utile est celle qui
-**désambiguïse**. La position n'est qu'un **proxy** : le fait en dernière section remonte à 76,7 %
-parce qu'il passe **après** les quasi-appariements, et le modèle prend la mention la plus récente,
-qui se trouve être la bonne.
+| contexte | jetons | correct |
+|---|---:|---:|
+| les trois mentions **adjacentes** | 168 | **100 %** |
+| le fait **seul**, sans concurrent | 486 | **94,4 %** |
+| le fait **loin** des concurrents, sans quasi-appariement | 860 | **83,4 %** |
+| le fait **proche** mais les concurrents **séparés** par des sections | 544 | **4,4 %** |
+| le document entier | 4 823 | **13,3 %** |
+
+Le modèle **sait** comparer les qualificatifs quand les concurrents sont sous ses yeux (100 %) ; il
+les perd quand du texte les sépare. Ce n'est ni la distance au fait seule (83,4 % à 860 jetons), ni
+la présence des concurrents seule (100 % à 168) : c'est leur **séparation**.
+
+**Le filtre classique.** Un filtre qui garde la phrase de l'entité **exacte** (un modificateur avant
+ou après → une autre entité) retrouve **30/30** la bonne phrase et rend **93,3 %** à **118 jetons**,
+sans savoir où est le fait. Le gist oracle (93,3 %, citation 90 %) fait aussi bien ; le filtre, lui,
+est **déployable** — c'est le levier de R2.1 : **réduire le contexte à l'entité**, pas l'agrandir.
 
 **Le coût.** 587 jetons contre 4 823 : **8,2× moins** d'entrée pour **7× plus** de réponses justes.
 C'est la courbe que R demande : la compréhension par unité de calcul, pas le débit.

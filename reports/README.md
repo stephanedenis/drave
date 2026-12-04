@@ -21,7 +21,7 @@
 | [`rapport-sonde-atomes-3b.md`](rapport-sonde-atomes-3b.md) | **N6.2 (3B)** — les **7 dhātu** dans `z` (R² **+0,239**, p 0,001, L30, FR→EN) ; la table **14 → 7** bat 500 regroupements au hasard dès L12 ; les 14 atomes restent partiels (+0,110) |
 | [`rapport-chef-v14-3b.md`](rapport-chef-v14-3b.md) | **N6.3** — le chef `v14` à 7 dhātu : entraîné sur les états anglais, il prédit la signature V14 depuis les états français (**+0,390**, p 0,005) ; l'appariement mélangé tombe à −0,116 — c'est l'article, pas le thème |
 | [`rapport-pont-dhatu-v14-fr.md`](rapport-pont-dhatu-v14-fr.md) | **N6.7 (FR)** — le pont tient **sans décomposeur anglais** : **0,4671** contre 0,1557 (p 0,0012) ; clés réparées **0,3539** |
-| [`rapport-r21-gist.md`](rapport-r21-gist.md) | **R2.1** — le gist gagne en **retirant les entités concurrentes** (trois graines) : proche sans distracteurs **94,4 %**, avec deux quasi-appariements **4,4 %**, loin sans **83,4 %** ; le gist **93,3 %** (citation 90,0 %) à 587 jetons contre **10,0 %** à 4 823 |
+| [`rapport-r21-gist.md`](rapport-r21-gist.md) | **R2.1** — la **séparation des concurrents** décide : adjacents **100 %**, absents **94,4 %**, séparés **4,4 %** ; un **filtre d'entités** classique fait **93,3 %** à **118 jetons** sans oracle, contre **13,3 %** au document entier |
 | [`rapport-gpu-tandem.md`](rapport-gpu-tandem.md) | **N** — les 2 GPU vs CPU |
 | [`rapport-native-reproductibilite.md`](rapport-native-reproductibilite.md) | **N4** — le 2,40 invérifiable |
 | [`rapport-natif-numpy.md`](rapport-natif-numpy.md) | **N4** — l'inférence numpy |

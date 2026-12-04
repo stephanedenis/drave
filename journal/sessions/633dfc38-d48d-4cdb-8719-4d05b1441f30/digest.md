@@ -8017,3 +8017,269 @@ ok
 started background job bash-638
   ```
 
+### 🤖 Assistant
+
+⏵ Le filtre d'entités de R2.1 : un filtre classique qui désambiguïse sans oracle
+
+- **write** `{"content": "#!/usr/bin/env python3\n\"\"\"r21_filtre.py — R2.1 : un filtre d'entités CLASSIQUE bat-il le contexte long, sans oracle ?\n\nLA QUESTION. La fiche R2.1 a montré que le gist gagne parce qu'il **retire les entités\nconcurrentes** — mais son gist est **extractif et sait où est le fait** (l … [10629 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r21_filtre.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport sys, random, pathlib\nsys.path.insert(0,'.')\nimport tools.r21_filtre as f\nfrom tools.r21_gist import paragraphes, construire_document, QUESTION\nrng = random.Random(20261203)\nparas = paragraphes(pathlib … [413 caractères tronqués]`
+
+  ```
+doc00 | exact True | bonne phrase True | bm25 bonne True
+   filtre: Le sceau de la maison porte le code MA-279.
+   bm25  : Le sceau de la maison porte le code MA-279.
+doc01 | exact True | bonne phrase True | bm25 bonne True
+   filtre: Le sceau de la maison porte le code VE-675.
+   bm25  : Le sceau de la maison porte le code VE-675.
+doc02 | exact True | bonne phrase True | bm25 bonne True
+   filtre: Le sceau de la maison porte le code PE-382.
+   bm25  : Le sceau de la maison porte le code PE-382.
+doc03 | exact True | bonne phrase True | bm25 bonne True
+   filtre: Le sceau de la maison porte le code PH-725.
+   bm25  : Le sceau de la maison porte le code PH-725.
+doc04 | exact True | bonne phrase True | bm25 bonne True
+   filtre: Le sceau de la maison porte le code MD-521.
+   bm25  : Le sceau de la maison porte le code MD-521.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('tools/r21_filtre.py')\ns = p.read_text()\ns = s.replace('''def bm25(doc: dict, question: str) -> str:''',\n'''def bm25_scores(doc: dict, question: str):\n    corpus = [p for sect … [3094 caractères tronqués]`
+
+  ```
+ok
+bm25: Le sceau de la maison porte le code MA-279.
+top3: Le sceau de la maison porte le code MA-279. Le sceau de la maison voisine porte le code ZC-867. L'ancien sceau de la maison porte le code SE-279.
+bonne phrase dans top3 ? True
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && CUDA_VISIBLE_DEVICES=0 nohup /home/stephane/Data13TB/stephane/gpu-env/bin/python tools/r21_filtre.py --documents 30 --json reports/r21-filtre.json > work/memoire/r21-filtre.log 2>&1 &\necho lancé; sleep 40; tail -2 work/memoire/r21-f … [84 caractères tronqués]`
+
+  ```
+started background job bash-641
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 50; git log --oneline -1; date +%H:%M; tail -2 work/memoire/r21-filtre.log", "description": "Check N6.3 commit and filter run"}`
+
+  ```
+f826a786d Sonde 3B — la réserve note le premier passage à 500 tirages (rejoué à 400, le chiffre du JSON et de la commande de reproduction)
+11:58
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:   6%|▌         | 27/434 [00:00<00:01, 257.05it/s]Loading weights:  12%|█▏        | 53/434 [00:00<00:01, 258.40it/s]Loading weights:  20%|██        | 87/434 [00:00<00:01, 290.62it/s]Loading weights:  27%|██▋       | 117/434 [00:00<00:01, 289.85it/s]Loading weights:  34%|███▍      | 148/434 [00:00<00:00, 288.75it/s]Loading weights:  41%|████      | 179/434 [00:00<00:00, 294.91it/s]Loading weights:  48%|████▊     | 209/434 [00:00<00:00, 279.88it/s]Loading weights:  56%|█████▌    | 242/434 [00:00<00:00, 283.86it/s]Loading weights:  63%|██████▎   | 275/434 [00:00<00:00, 297.35it/s]Loading weights:  70%|███████   | 305/434 [00:01<00:00, 278.24it/s]Loading weights:  78%|███████▊  | 337/434 [00:01<00:00, 289.98it/s]Loading weights:  85%|████████▍ | 367/434 [00:01<00:00, 272.24it/s]Loading weights:  92%|█████████▏| 398/434 [00:01<00:00, 278.87it/s]Loading weights:  98%|█████████▊| 427/434 [00:01<00:00, 271.93it/s]Loading weights: 100%|██████████| 434/434 [00:01
+… [128 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-641 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && CUDA_VISIBLE_DEVICES=0 nohup /home/stephane/Data13TB/stephane/gpu-env/bin/python tools/r21_filtre.py --documents 30 --json reports/r21-filtre.json > work/memoire/r21-filtre.log 2>&1 &
+echo lancé; sleep 40; tail -2 work/memoire/r21-filtre.log) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 50; git log --oneline -1; date +%H:%M; tail -1 work/memoire/r21-filtre.log", "description": "Check N6.3 commit and filter progress"}`
+
+  ```
+f826a786d Sonde 3B — la réserve note le premier passage à 500 tirages (rejoué à 400, le chiffre du JSON et de la commande de reproduction)
+11:59
+  5/30 documents
+  ```
+
+- **bash** `{"command": "ps aux | grep -E \"session_report|journal_auto|git commit|archive_sessions\" | grep -v grep | awk '{print $11, $12, $13}' | head -4; date +%H:%M", "description": "Check commit hook process"}`
+
+  ```
+bash -c cd
+git commit -q
+python3 tools/session_report.py --quiet
+11:59
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; git log --oneline -1; date +%H:%M; tail -1 work/memoire/r21-filtre.log", "description": "Check progress"}`
+
+  ```
+6d9f2375a N6.3 — le chef v14 à 7 dhātu transfère : entraîné sur les états anglais d'un 3B, il prédit la signature V14 depuis les états français (R² +0,390, p 0,005 ; 14 atomes +0,357) ; l'appariement mélangé tombe à −0,116 — c'est l'article, pas le thème
+12:00
+  10/30 documents
+  ```
+
+### 👤 Utilisateur
+
+background job bash-638 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/chef_v14_3b.py reports/rapport-chef-v14-3b.md reports/chef-v14-3b.json reports/README.md reports/INDEX.md docs/pilotage/en-cours.md journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md && git commit -q -m "N6.3 — le chef v14 à 7 dhātu transfère : entraîné sur les états anglais d'un 3B, il prédit la signature V14 depuis les états français (R² +0,390, p 0,005 ; 14 atomes +0,357) ; l'appariement mélangé tombe à −0,116 — c'est l'article, pas le thème" -m "Dispositif : 30 articles DUDH appariés, z couche 30, ridge λ=10 sur ACP apprise sur l'entraînement (6 et 16 composantes), cibles 7 dhātu et 14 atomes, 200 tirages pour chaque nul. Le premier passage standardisait le test avec ses propres statistiques (R² −17) : corrigé, la standardisation et l'ACP viennent de l'entraînement." 2>&1 | tail -2; echo "EXIT $?") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; tail -1 work/memoire/r21-filtre.log; git status --short | head -3", "description": "Check filter run progress"}`
+
+  ```
+12:01
+  15/30 documents
+ m tools/structures
+?? tools/r21_filtre.py
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; tail -1 work/memoire/r21-filtre.log", "description": "Check filter progress"}`
+
+  ```
+12:02
+  15/30 documents
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; tail -1 work/memoire/r21-filtre.log", "description": "Check filter progress"}`
+
+  ```
+12:03
+  20/30 documents
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; tail -1 work/memoire/r21-filtre.log", "description": "Check filter progress"}`
+
+  ```
+12:04
+  25/30 documents
+  ```
+
+### 👤 Utilisateur
+
+You are repeating the exact same tool call with identical arguments. Carefully analyze the previous result before calling again: if the task is not complete, try a different approach or different arguments instead of repeating the call.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for i in $(seq 1 40); do [ -f reports/r21-filtre.json ] && break; sleep 5; done; date +%H:%M; tail -12 work/memoire/r21-filtre.log", "description": "Wait for the filter JSON and read results"}`
+
+  ```
+12:05
+| bras | correct | citation §2 | code inventé | refus | jetons |
+|---|---:|---:|---:|---:|---:|
+| filtre | 0.933 | 0.333 | 0.000 | 0.000 | 118 |
+| filtre_section | 0.833 | 0.000 | 0.000 | 0.067 | 493 |
+| bm25 | 0.933 | 0.333 | 0.000 | 0.000 | 118 |
+| bm25_top3 | 1.000 | 0.100 | 0.000 | 0.000 | 168 |
+| full | 0.133 | 0.100 | 0.867 | 0.000 | 4823 |
+| closed_book | 0.000 | 0.000 | 0.000 | 1.000 | 100 |
+
+filtre : 30/30 bonnes phrases (précision 1.000), 30 phrases exactes
+
+JSON : reports/r21-filtre.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Le filtre départage : concurrents adjacents 100 %, séparés 4 % — mise à jour de R2.1
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json\nd=json.load(open('reports/r21-filtre.json'))\nprint(json.dumps(d['resume'], ensure_ascii=False, indent=1))\n\"", "description": "Read the filter summary"}`
+
+  ```
+{
+ "filtre": {
+  "n": 30,
+  "correct": 0.9333,
+  "citation_2": 0.3333,
+  "code_invente": 0.0,
+  "refus": 0.0,
+  "entree_jetons_moyen": 118.1
+ },
+ "filtre_section": {
+  "n": 30,
+  "correct": 0.8333,
+  "citation_2": 0.0,
+  "code_invente": 0.0,
+  "refus": 0.0667,
+  "entree_jetons_moyen": 492.7
+ },
+ "bm25": {
+  "n": 30,
+  "correct": 0.9333,
+  "citation_2": 0.3333,
+  "code_invente": 0.0,
+  "refus": 0.0,
+  "entree_jetons_moyen": 118.1
+ },
+ "bm25_top3": {
+  "n": 30,
+  "correct": 1.0,
+  "citation_2": 0.1,
+  "code_invente": 0.0,
+  "refus": 0.0,
+  "entree_jetons_moyen": 168.1
+ },
+ "full": {
+  "n": 30,
+  "correct": 0.1333,
+  "citation_2": 0.1,
+  "code_invente": 0.8667,
+  "refus": 0.0,
+  "entree_jetons_moyen": 4823.4
+ },
+ "closed_book": {
+  "n": 30,
+  "correct": 0.0,
+  "citation_2": 0.0,
+  "code_invente": 0.0,
+  "refus": 1.0,
+  "entree_jetons_moyen": 100.0
+ },
+ "filtre_instrument": {
+  "phrases_exactes": 30,
+  "bonne_phrase": 30,
+  "n": 30,
+  "precision": 1.0
+ }
+}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,12p reports/rapport-r21-gist.md; echo \"===\"; sed -n '/Et ce ne sont pas les distances/,/Le coût/p' reports/rapport-r21-gist.md", "description": "Read the current verdict and reading"}`
+
+  ```
+# R2.1 — le gist gagne en retirant les entités concurrentes, pas en rapprochant le fait
+
+> **Ligne de roadmap** : **R2.1** (la mémoire de travail / le gist) · **Date** : 2026-12-04
+> **Verdict** : ✅ **le gist gagne, mais pas pour la raison qu'on croyait : ce sont les
+> distracteurs, pas la distance.** Isolé sur les mêmes documents, **trois graines (90 documents)** :
+> fait **proche sans distracteurs 94,4 %**, fait **proche avec deux quasi-appariements 4,4 %**, fait
+> **loin sans quasi-appariements 83,4 %**. La distance coûte **11 points**, les distracteurs **90**.
+> Le gist (93,3 %, citation **90,0 %**, 587 jetons contre 4 823) gagne parce qu'il **retire les
+> entités concurrentes** : c'est un problème de **désambiguïsation**, pas de mémoire. Closed-book
+> **0 %** (100 % de refus) ; wrong-gist **0 %** (96,7 % de codes inventés).
+> **Dispositif** : 30 documents français **synthétiques** de **12 sections** (~4 800 jetons) construits
+> sur des paragraphes réels de `data/corpus_fr_litterature.txt` ; un fait planté au milieu de la
+===
+**Et ce ne sont pas les distances, ce sont les entités.** Trois bras isolent les deux facteurs sur
+les mêmes documents (§ 3 ter) : le fait **proche sans d
+… [1059 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-r21-gist.md')\ns = p.read_text()\n\ns = s.replace(\"# R2.1 — le gist gagne en retirant les entités concurrentes, pas en rapprochant le fait\",\n              \"#  … [5382 caractères tronqués]`
+
+  ```
+ok
+168:§ 3 quinquies) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-r21-gist.md')\ns = p.read_text()\ns = s.replace(\"(93,3 %, citation 90 %）fait aussi bien\", \"(93,3 %, citation 90 %) fait aussi bien\")\ns = s.replace(\"## 4. Le … [1892 caractères tronqués]`
+
+  ```
+ok
+  ✅ 5798 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 51 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-04)
+  ❌ 1 anomalie(s) :
+     · compteurs : en-cours.md dit 1384 JSON, le disque en a 1385
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text()\nold = \"**R2.1 — le gist gagne en retirant les entités concurrentes (04/12).** Trois graines : sans distracteurs **94,4 %**, avec  … [2428 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 906 fiche(s) · 1385 JSON · 136 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit du filtre d'entités
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/r21_filtre.py reports/r21-filtre.json reports/rapport-r21-gist.md reports/README.md reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md && git commit -q -m \"R2.1 — la désambiguïsation se joue sur la sép … [509 caractères tronqués]`
+
+  ```
+started background job bash-656
+  ```
+

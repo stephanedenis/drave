@@ -7,14 +7,14 @@
 | Identifiant | `633dfc38-d48d-4cdb-8719-4d05b1441f30` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-03 22:25 |
-| Durée | 13.5 h |
+| Durée | 13.7 h |
 | Tours | 3 |
-| Messages | 630 |
-| Appels d'outils | 617 |
+| Messages | 650 |
+| Appels d'outils | 635 |
 | Fichiers touchés | 18 |
-| Commandes | 486 |
+| Commandes | 503 |
 | Sous-agents | 3 |
-| Commits | 24 |
+| Commits | 26 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -119,7 +119,7 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 
 ### Tour 3 — vas-y librement jusqu'à 17h00.
 
-*22 appels d'outils.* Actions notables :
+*40 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Check time, state, sessions and GPU
@@ -135,11 +135,11 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-chef-v14-3b.md`
 - bash — Read the current results lines
 - bash — Add the N6.3 line and trim the state
-- … et 8 autres
+- … et 24 autres
 
 **Synthèse produite :**
 
-⏵ Le filtre d'entités de R2.1 : un filtre classique qui désambiguïse sans oracle
+⏵ La mémoire de contenu sur le 3B, à précision égale
 
 ## 3. Travail accompli
 
@@ -214,7 +214,7 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 - **T2** Aggregate memory results with graceful keys
 - **T2** Check subagent output files
 - **T2** Peek at 3B probe results
-- … et 446 autres
+- … et 463 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -385,4 +385,6 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 - Sonde 3B — la réserve note le premier passage à 500 tirages (rejoué à 400, le chiffre du JSON et de la commande de reproduction)" 2>&1 | tail -2; echo "EXIT $?"
 - Sonde 3B — la réserve note le premier passage à 500 tirages (rejoué à 400, le chiffre du JSON et de la commande de reproduction)" 2>&1 | tail -2; echo "EXIT $?"
 - N6.3 — le chef v14 à 7 dhātu transfère : entraîné sur les états anglais d'un 3B, il prédit la signature V14 depuis les états français (R² +0,390, p 0,005 ; 14 a
+- ps aux | grep -E "session_report|journal_auto|git commit|archive_sessions" | grep -v grep | awk '{print $11, $12, $13}' | head -4; date +%H:%M
+- R2.1 — la désambiguïsation se joue sur la séparation des concurrents : adjacents 100 %, absents 94,4 %, séparés 4,4 % ; un filtre d'entités classique fait 93,3 
 
