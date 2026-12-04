@@ -71,7 +71,11 @@ def mentions(phrase: str) -> list[tuple[int, bool]]:
             continue
         avant = m[i - 1] if i > 0 else ""
         apres = m[i + len(ENTITE)] if i + len(ENTITE) < len(m) else ""
-        out.append((i, avant not in PRE and apres not in POST))
+        # L'ÉLISION : « L'ancien » est un seul jeton pour la regex (`l'ancien`) ; il faut lire le
+        # suffixe, sinon le modificateur antéposé passe pour exact (bug trouvé le 04/12 par le
+        # contrôle d'ordre : le fait déplacé en dernière section, le filtre choisissait « l'ancien »).
+        pre = any(avant == p or avant.endswith(p) for p in PRE)
+        out.append((i, not pre and apres not in POST))
     return out
 
 

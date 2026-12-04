@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**21 commits** · **4 session(s)** · **5 thème(s)**
+**22 commits** · **4 session(s)** · **5 thème(s)**
 
 ## Thèmes du jour
 
@@ -13,7 +13,7 @@
 |---|---|---|
 | docs | 4 | [docs.md](docs.md) |
 | memoire | 7 | [memoire.md](memoire.md) |
-| mesures | 4 | [mesures.md](mesures.md) |
+| mesures | 5 | [mesures.md](mesures.md) |
 | modele | 4 | [modele.md](modele.md) |
 | portes | 2 | [portes.md](portes.md) |
 
@@ -22,8 +22,8 @@
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
 | `27b4637b-ffe3-4a94-a61c-a99716558c9d` | Chantier préféré en recherche fondamentale | 2026-12-04 12:36 | 0.1 h | [rapport](../sessions/27b4637b-ffe3-4a94-a61c-a99716558c9d/rapport.md) · [digest](../sessions/27b4637b-ffe3-4a94-a61c-a99716558c9d/digest.md) |
-| `33313e24-442c-46d5-acef-7a5b38ba57cc` | Améliorer la police pour aller plus loin | 2026-12-03 22:33 | 9.8 h | [rapport](../sessions/33313e24-442c-46d5-acef-7a5b38ba57cc/rapport.md) · [digest](../sessions/33313e24-442c-46d5-acef-7a5b38ba57cc/digest.md) |
-| `633dfc38-d48d-4cdb-8719-4d05b1441f30` | Chantier préféré en recherche fondamentale | 2026-12-03 22:25 | 14.3 h | [rapport](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/rapport.md) · [digest](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/digest.md) |
+| `33313e24-442c-46d5-acef-7a5b38ba57cc` | Améliorer la police pour aller plus loin | 2026-12-03 22:33 | 14.3 h | [rapport](../sessions/33313e24-442c-46d5-acef-7a5b38ba57cc/rapport.md) · [digest](../sessions/33313e24-442c-46d5-acef-7a5b38ba57cc/digest.md) |
+| `633dfc38-d48d-4cdb-8719-4d05b1441f30` | Chantier préféré en recherche fondamentale | 2026-12-03 22:25 | 14.4 h | [rapport](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/rapport.md) · [digest](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/digest.md) |
 | `96ee5b99-240c-4029-b384-2af3e23e55f6` | Chantier préféré en recherche fondamentale | 2026-12-04 00:07 | 0.2 h | [rapport](../sessions/96ee5b99-240c-4029-b384-2af3e23e55f6/rapport.md) · [digest](../sessions/96ee5b99-240c-4029-b384-2af3e23e55f6/digest.md) |
 
 ## Tous les commits (heure réelle)
@@ -51,6 +51,7 @@
 | 12:25 | `5fa053e2c` | R2.1/N5-contenu — le filtre est indépendant du modèle (1,000 au 0,5B, 88,3 % au 3B) mais le contexte long fait moins de mal au petit (0,533 contre 0,100) ; le tampon du 3B sur 3 graines vaut 0,510 |
 | 12:29 | `6cd2c6551` | Théorie — la mémoire de travail en trois régimes (écho, structure, filtre) ; et les mots réels sont plus lisibles que les ids : 0,818 / 0,193 contre 0,725 / 0,156 |
 | 12:32 | `43ff5fc9b` | Roadmap — N6.3 mesuré : le chef v14 transfère (EN→FR +0,390, p 0,005 ; appariement mélangé −0,116) ; le banc de contenu gagne --dtype et --mots |
+| 12:46 | `ccadce0ed` | Revue adverse (jour) — citation des bras du filtre retirée (non mesurable sans étiquette de section), n homogénéisés (2 et 3 graines), 14 modificateurs avant, bm25/filtre identiques 30/30, claims périmés corrigés |
 
 ## Le récit de la journée (écrit à la main)
 

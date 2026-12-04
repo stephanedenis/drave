@@ -20,7 +20,7 @@
 > du fait (`full6`, `full_last`), citation de la section, et le **coût en jetons d'entrée** mesuré
 > pour chaque bras.
 > **JSON** : [`r21-gist.json`](r21-gist.json) · [`r21-analyse.json`](r21-analyse.json) · [`r21-gist-isolement.json`](r21-gist-isolement.json) · [`r21-gist-seed2.json`](r21-gist-seed2.json) · [`r21-gist-seed3.json`](r21-gist-seed3.json) · [`r21-gist-isolement-05b.json`](r21-gist-isolement-05b.json) · [`r21-filtre.json`](r21-filtre.json) · [`r21-filtre-seed2.json`](r21-filtre-seed2.json) ·
-> [`r21-filtre-05b.json`](r21-filtre-05b.json) · **Outils** :
+> [`r21-filtre-05b.json`](r21-filtre-05b.json) · [`r21-filtre-ordre.json`](r21-filtre-ordre.json) · **Outils** :
 > [`../tools/r21_gist.py`](../tools/r21_gist.py), [`../tools/r21_analyse.py`](../tools/r21_analyse.py), [`../tools/r21_filtre.py`](../tools/r21_filtre.py).
 > **Ce qui pourrait le rendre faux** : voir § 6 — documents synthétiques, gist **extractif** qui connaît
 > l'emplacement du fait, deux modèles, n = 30 à 90 selon les bras, 1 à 3 graines.
@@ -168,6 +168,14 @@ nulle.*
 
 **L'instrument.** Le filtre retrouve **30/30** la phrase qui contient le vrai code (précision 1,000),
 sur 30 phrases exactes. Il ne connaît ni le code ni sa position : il applique une règle d'entité.
+
+**Le contrôle d'ordre.** Le fait **déplacé en dernière section** (derrière les deux
+quasi-appariements) : le filtre le retrouve **30/30**, la **première mention** 0/30, `bm25` **3/30**
+([JSON](r21-filtre-ordre.json)). Ce n'est donc pas l'ordre du document qui fait le filtre, c'est la
+**règle du modificateur**. Ce contrôle a trouvé un **bug** : l'élision « L'ancien » (un seul jeton
+pour la regex) passait pour exacte ; corrigé, le filtre retrouve le fait quel que soit l'ordre. Les
+30/30 de la base ne sont donc pas un hasard d'ordre — ils l'étaient devenus par accident avant la
+correction.
 
 **Lecture.** Le filtre rend **88,3 %** à **118 jetons**, sans oracle — le gist n'est pas nécessaire.
 `bm25` (top-1) sélectionne **la même phrase que le filtre, 30/30** dans les deux fichiers : les deux

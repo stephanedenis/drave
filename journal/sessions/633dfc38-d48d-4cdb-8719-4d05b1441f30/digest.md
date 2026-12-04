@@ -9535,3 +9535,102 @@ started background job bash-769
   ```
 
 - **job_output** `{"job_id": "bash-769", "timeout_ms": 300000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+EXIT 0
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -1; git status --short | head -3; python3 tools/revue_documentation.py 2>&1 | tail -2; date +%H:%M", "description": "Verify the corrections commit and state"}`
+
+  ```
+ccadce0ed Revue adverse (jour) — citation des bras du filtre retirée (non mesurable sans étiquette de section), n homogénéisés (2 et 3 graines), 14 modificateurs avant, bm25/filtre identiques 30/30, claims périmés corrigés
+ m tools/structures
+  revue de documentation · 906 fiche(s) · 1389 JSON · 137 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+12:49
+  ```
+
+### 🤖 Assistant
+
+⏵ Le filtre est-il robuste à l'ordre ? Le fait déplacé en dernière section
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport sys, random, pathlib\nsys.path.insert(0,'.')\nimport tools.r21_filtre as f\nfrom tools.r21_gist import paragraphes, construire_document, deplacer, QUESTION\n\nrng = random.Random(20261203)\nparas = paragra … [1274 caractères tronqués]`
+
+  ```
+base {'filtre': 30, 'bm25': 30, 'premier': 30}
+last {'filtre': 0, 'bm25': 3, 'premier': 0}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport sys, random, pathlib\nsys.path.insert(0,'.')\nimport tools.r21_filtre as f\nfrom tools.r21_gist import paragraphes, construire_document, deplacer\n\nrng = random.Random(20261203)\nparas = paragraphes(pathl … [662 caractères tronqués]`
+
+  ```
+fait: MA-279
+phrase_fait: Le sceau de la maison porte le code MA-279.
+fait dans la dernière section ? True
+dernière section (fin): :
+
+_"Maître Corbeau sur un arbre perché, Faisait son nid entre des branches; Il avait relevé ses manches, Car il était très-affairé. Maître Renard, par là passant, Lui dit: 'Descendez donc, compère; Venez embrasser votre frère.' Le Corbeau, le reconnaissant, Lui répondit en son ramage: 'Fromage.'"_.
+filtre: True | L'ancien sceau de la maison porte le code SE-279.
+bonne phrase ? False
+mention: [(1, False)] Le sceau de la maison voisine porte le code ZC-867.
+mention: [(1, True)] L'ancien sceau de la maison porte le code SE-279.
+mention: [(1, True)] Le sceau de la maison porte le code MA-279.
+  ```
+
+### 🤖 Assistant
+
+⏵ Bug trouvé : l'élision « L'ancien » passait pour exacte — correction et contrôle d'ordre
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('tools/r21_filtre.py')\ns = p.read_text()\nold = \"\"\"        avant = m[i - 1] if i > 0 else \"\"\n        apres = m[i + len(ENTITE)] if i + len(ENTITE) < len(m) else \"\"\n      … [1906 caractères tronqués]`
+
+  ```
+ok
+base {'filtre': 30, 'bm25': 30, 'premier': 30}
+last {'filtre': 30, 'bm25': 3, 'premier': 0}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport sys, json, random, pathlib\nsys.path.insert(0,'.')\nimport tools.r21_filtre as f\nfrom tools.r21_gist import paragraphes, construire_document, deplacer, QUESTION\n\nrng = random.Random(20261203)\nparas = p … [1548 caractères tronqués]`
+
+  ```
+{
+ "schema": "drave.r21-filtre-ordre",
+ "version": 1,
+ "date": "2026-12-04",
+ "graine": 20261203,
+ "documents": 30,
+ "base": {
+  "n": 30,
+  "filtre": 30,
+  "bm25": 30,
+  "premiere_mention": 30
+ },
+ "fait_en_derniere_section": {
+  "n": 30,
+  "filtre": 30,
+  "bm25": 3,
+  "premiere_mention": 0
+ },
+ "note": "Le filtre est invariant à l'ordre : le fait déplacé derrière les deux quasi-appariements reste retrouvé 30/30 ; la première mention et bm25 tombent. L'élision « L'ancien » (un seul jeton pour la regex) a été corrigée à cette occasion."
+}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-r21-gist.md')\ns = p.read_text()\nold = \"\"\"**L'instrument.** Le filtre retrouve **30/30** la phrase qui contient le vrai code (précision 1,000),\nsur 30 phrase … [1787 caractères tronqués]`
+
+  ```
+ok
+  ✅ 5807 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 51 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-04)
+  revue de documentation · 906 fiche(s) · 1390 JSON · 137 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/r21_filtre.py reports/r21-filtre-ordre.json reports/rapport-r21-gist.md reports/INDEX.md docs/pilotage/en-cours.md && git commit -q -m \"R2.1 — le filtre est invariant à l'ordre : fait déplacé en dernière section, il le … [419 caractères tronqués]`
+
+  ```
+started background job bash-776
+  ```
+
+- **job_output** `{"job_id": "bash-776", "timeout_ms": 300000, "wait": true}`

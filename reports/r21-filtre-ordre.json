@@ -1,0 +1,20 @@
+{
+ "schema": "drave.r21-filtre-ordre",
+ "version": 1,
+ "date": "2026-12-04",
+ "graine": 20261203,
+ "documents": 30,
+ "base": {
+  "n": 30,
+  "filtre": 30,
+  "bm25": 30,
+  "premiere_mention": 30
+ },
+ "fait_en_derniere_section": {
+  "n": 30,
+  "filtre": 30,
+  "bm25": 3,
+  "premiere_mention": 0
+ },
+ "note": "Le filtre est invariant à l'ordre : le fait déplacé derrière les deux quasi-appariements reste retrouvé 30/30 ; la première mention et bm25 tombent. L'élision « L'ancien » (un seul jeton pour la regex) a été corrigée à cette occasion."
+}

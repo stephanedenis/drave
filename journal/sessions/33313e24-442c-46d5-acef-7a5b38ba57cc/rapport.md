@@ -7,12 +7,12 @@
 | Identifiant | `33313e24-442c-46d5-acef-7a5b38ba57cc` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-03 22:33 |
-| Durée | 9.8 h |
-| Tours | 4 |
-| Messages | 48 |
-| Appels d'outils | 58 |
+| Durée | 14.3 h |
+| Tours | 5 |
+| Messages | 50 |
+| Appels d'outils | 59 |
 | Fichiers touchés | 0 |
-| Commandes | 51 |
+| Commandes | 52 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -31,6 +31,8 @@
 **Tour 3** — on en est où?
 
 **Tour 4** — complète toute les tâches
+
+**Tour 5** — continue
 
 ## 2. Déroulé, étape par étape
 
@@ -161,6 +163,16 @@ Je pars sur : la lettre après le chiffre est bien l'**indice d'homophonie** —
 - bash — Inspect fontTools composite component API
 - bash — Check GlyphComponent transform and erhua pinyin
 
+### Tour 5 — continue
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Check Noto font metrics, glyph names and tooling
+
+**Synthèse produite :**
+
+⏵ Construction du pipeline de données (codes, lectures, règles de polyphonie)
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
@@ -210,7 +222,7 @@ Je pars sur : la lettre après le chiffre est bien l'**indice d'homophonie** —
 - **T2** Create ziyin repo and check GitHub name
 - **T2** Check repo name and Python
 - **T2** Install Python deps and test pinyin
-- … et 11 autres
+- … et 12 autres
 
 ## 4. Mesures et résultats marquants
 
