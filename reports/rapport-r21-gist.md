@@ -16,7 +16,7 @@
 > **Contrôles** : `closed_book` (question seule), `wrong_gist` (le gist d'un autre document), position
 > du fait (`full6`, `full_last`), citation de la section, et le **coût en jetons d'entrée** mesuré
 > pour chaque bras.
-> **JSON** : [`r21-gist.json`](r21-gist.json) · [`r21-analyse.json`](r21-analyse.json) · [`r21-gist-isolement.json`](r21-gist-isolement.json) · [`r21-gist-seed2.json`](r21-gist-seed2.json) · **Outils** :
+> **JSON** : [`r21-gist.json`](r21-gist.json) · [`r21-analyse.json`](r21-analyse.json) · [`r21-gist-isolement.json`](r21-gist-isolement.json) · [`r21-gist-seed2.json`](r21-gist-seed2.json) · [`r21-gist-isolement-05b.json`](r21-gist-isolement-05b.json) · **Outils** :
 > [`../tools/r21_gist.py`](../tools/r21_gist.py), [`../tools/r21_analyse.py`](../tools/r21_analyse.py).
 > **Ce qui pourrait le rendre faux** : voir § 6 — documents synthétiques, gist **extractif** qui connaît
 > l'emplacement du fait, un seul modèle, n = 30, une seule graine.
@@ -122,6 +122,22 @@ parce qu'il rapproche le fait — `loin_sans` prouve que la proximité n'est pas
 La distance coûte **8 points** (0,950 → 0,867) et les distracteurs **88** (0,950 → 0,067) : le
 résultat ne dépend pas de la graine. `full2` varie davantage (0,133 → 0,067), et c'est attendu —
 c'est le bras où le modèle se trompe le plus.
+
+### 3 quater. Le 0,5 B est moins sensible aux quasi-appariements (ajouté le 04/12)
+
+Le même banc d'isolation sur **Qwen2.5-0.5B-Instruct** ([`r21-gist-isolement-05b.json`](r21-gist-isolement-05b.json)) :
+
+| bras | 0,5 B correct | 3 B correct (2 graines) |
+|---|---:|---:|
+| `court` | **1,000** | 0,950 |
+| `court_distract` | **0,533** | 0,067 |
+| `loin_sans` | **0,967** | 0,867 |
+
+**Lecture.** Le 0,5 B est **moins** trompé par les quasi-appariements que le 3 B (0,533 contre 0,067) :
+deux quasi-appariements lui coûtent **47 points**, au 3 B **88**. Ce n'est pas une loi de taille — le
+0,5 B est au plafond sur `court` et ne cite **jamais** (0 %) — mais c'est une **inversion de plus** :
+plus de paramètres ne veut pas dire meilleure désambiguïsation. Le gist, lui, gagne sur les deux
+modèles (0,967 / 0,933).
 
 ## 4. Lecture
 

@@ -7151,3 +7151,110 @@ ok
 started background job bash-585
   ```
 
+### 🤖 Assistant
+
+⏵ Testing whether the filter effect is size-independent
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && CUDA_VISIBLE_DEVICES=1 nohup /home/stephane/Data13TB/stephane/gpu-env/bin/python tools/r21_gist.py --modele /home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a77 … [290 caractères tronqués]`
+
+  ```
+started background job bash-586
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 50; git log --oneline -1; date +%H:%M; tail -2 work/memoire/r21-iso-05b.log", "description": "Check commit and 0.5B isolation"}`
+
+  ```
+c4fb450fa R2.1 — le gist gagne en retirant les entités concurrentes : fait proche sans distracteurs 96,7 %, avec deux quasi-appariements 10,0 %, loin sans 86,7 % — la distance coûte 10 points, les distracteurs 87
+02:21
+
+JSON : reports/r21-gist-isolement-05b.json
+  ```
+
+### 👤 Utilisateur
+
+background job bash-586 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && CUDA_VISIBLE_DEVICES=1 nohup /home/stephane/Data13TB/stephane/gpu-env/bin/python tools/r21_gist.py --modele /home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a775 --documents 30 --sections 12 --conditions court,court_distract,loin_sans --json reports/r21-gist-isolement-05b.json > work/memoire/r21-iso-05b.log 2>&1 &
+echo lancé; sleep 40; tail -3 work/memoire/r21-iso-05b.log) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -A6 \"| bras |\" work/memoire/r21-iso-05b.log | tail -6; python3 -c \"\nimport json\nd=json.load(open('reports/r21-gist-isolement-05b.json'))\nprint(json.dumps(d['resume'], ensure_ascii=False, indent=1))\n\"", "description": "Re … [31 caractères tronqués]`
+
+  ```
+|---|---:|---:|---:|---:|---:|
+| court | 1.000 | 0.000 | 0.000 | 0.000 | 486 |
+| court_distract | 0.533 | 0.000 | 0.467 | 0.000 | 544 |
+| loin_sans | 0.967 | 0.000 | 0.000 | 0.000 | 860 |
+
+JSON : reports/r21-gist-isolement-05b.json
+{
+ "court": {
+  "n": 30,
+  "correct": 1.0,
+  "citation_juste": 0.0,
+  "code_invente": 0.0,
+  "refus": 0.0,
+  "entree_jetons_moyen": 485.7
+ },
+ "court_distract": {
+  "n": 30,
+  "correct": 0.5333,
+  "citation_juste": 0.0,
+  "code_invente": 0.4667,
+  "refus": 0.0,
+  "entree_jetons_moyen": 544.1
+ },
+ "loin_sans": {
+  "n": 30,
+  "correct": 0.9667,
+  "citation_juste": 0.0,
+  "code_invente": 0.0,
+  "refus": 0.0,
+  "entree_jetons_moyen": 860.3
+ }
+}
+  ```
+
+### 🤖 Assistant
+
+⏵ Adding the 0.5B size inversion to the R2.1 fiche
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-r21-gist.md')\ns = p.read_text()\ns = s.replace(\"> **JSON** : [`r21-gist.json`](r21-gist.json) · [`r21-analyse.json`](r21-analyse.json) · [`r21-gist-isolement.js … [1803 caractères tronqués]`
+
+  ```
+ok
+ok2
+  ✅ 5783 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 51 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-04)
+  revue de documentation · 904 fiche(s) · 1381 JSON · 136 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -1; date +%H:%M", "description": "Check replication commit"}`
+
+  ```
+c4fb450fa R2.1 — le gist gagne en retirant les entités concurrentes : fait proche sans distracteurs 96,7 %, avec deux quasi-appariements 10,0 %, loin sans 86,7 % — la distance coûte 10 points, les distracteurs 87
+02:21
+  ```
+
+- **job_output** `{"job_id": "bash-585", "timeout_ms": 300000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+EXIT 0
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -1 && git add reports/rapport-r21-gist.md reports/r21-gist-isolement-05b.json reports/INDEX.md docs/pilotage/en-cours.md && git commit -q -m \"R2.1 (0,5B) — le petit modèle est moins trompé par les quasi-appariement … [388 caractères tronqués]`
+
+  ```
+started background job bash-591
+  ```
+
+### 🤖 Assistant
+
+⏵ Running a third seed for the isolation
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && CUDA_VISIBLE_DEVICES=1 nohup /home/stephane/Data13TB/stephane/gpu-env/bin/python tools/r21_gist.py --documents 30 --sections 12 --graine 20261205 --conditions court,court_distract,loin_sans --json reports/r21-gist-seed3.json > work/m … [159 caractères tronqués]`
+
+  ```
+started background job bash-592
+  ```
+
