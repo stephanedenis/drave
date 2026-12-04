@@ -9634,3 +9634,343 @@ started background job bash-776
   ```
 
 - **job_output** `{"job_id": "bash-776", "timeout_ms": 300000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+EXIT 0
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -1; date +%H:%M; git status --short | head -3", "description": "Verify the state before the full pass"}`
+
+  ```
+a5d94df3f R2.1 — le filtre est invariant à l'ordre : fait déplacé en dernière section, il le retrouve 30/30 (première mention 0/30, bm25 3/30) ; l'élision « L'ancien » corrigée
+12:53
+ m tools/structures
+  ```
+
+### 🤖 Assistant
+
+⏵ Passe complète des portes sur l'état du jour
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && JOURNAUX=work/portes/jour-full DELAI=1800 bash tools/toutes-les-portes.sh > work/portes-jour-full.log 2>&1; echo \"FIN $?\"", "description": "Run the full 97-gate pass on the day's state", "run_in_background": true}`
+
+  ```
+started background job bash-778
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib, re\np = pathlib.Path('journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md')\ns = p.read_text()\ns = re.sub(r\"- \\*\\*Heartbeat\\*\\* : .*\", \"- **Heartbeat** : 2026-12-04 13:00\", s)\n … [605 caractères tronqués]`
+
+  ```
+ok
+  ✅ plans cohérents
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/memoire-de-travail.md", "limit": 50, "offset": 28}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/memoire-de-travail.md</path>
+<type>file</type>
+<content>
+28: 1. **L'entraînement rachète un pas, pas l'horizon.** Un LoRA porte k=2 de 0,593 à **0,791** (surtout
+29:    dans les premières couches) et ne fait rien à k=8 (0,083).
+30: 2. **La taille ne porte pas le scalaire** : la parité avec le 3B revient à **gain calibré** (0,595 à
+31:    1,6 ; 0,663 à 2,4 contre 0,618) — l'écart gelé était le **rapport signal/embarquement**.
+32: 3. **La taille porte le contenu** : le 3B lit **0,977** (k=1) et **0,281** (k=2) contre **0,725** et
+33:    **0,156** pour le 0,5B. Un identifiant trouve dans un état plus riche un code plus lisible.
+34: 
+35: **Le corollaire méthodologique.** Le R² d'une sonde ridge ajustée sur une cible bruitée vaut **≈ −5** (de −4,7 à −5,6 selon les
+36: tirages) sans
+37: que rien ne soit faux : il mesure l'**échelle** de la prédiction. C'est **r** (borné, insensible à
+38: l'échelle) qui dit si le signal est lu. La fiche N5 avait lu le R² et conclu « le réseau n'apprend
+39: pas » ; relue au r, la même prédiction donne R² −0,26 et **r +0,59**.
+40: 
+41: ## 3. La structure — ce qu'on écrit dans l'entrée
+42: 
+4
+… [2353 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/theorie/memoire-de-travail.md')\ns = p.read_text()\ns = s.replace(\"**La structure est le levier, l'entraînement ne l'est pas** : le LoRA\\nn'améliore pas le tampon (il le d … [731 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 906 fiche(s) · 1390 JSON · 137 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; wc -l < work/portes/jour-full/registre.txt 2>/dev/null; awk '$2 != 0' work/portes/jour-full/registre.txt 2>/dev/null; tail -2 work/portes-jour-full.log 2>/dev/null", "description": "Check the full pass progress"}`
+
+  ```
+12:54
+1
+    journaux : work/portes/jour-full
+  porte-a2.6-experts     ✅                           0 s    ✅ bande 4,93/6,99 Go/s · coût 156,9 ms pour 1,097 Go/jeton · refus nommé · trace
+  ```
+
+- **job_output** `{"job_id": "bash-778", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; wc -l < work/portes/jour-full/registre.txt; awk '$2 != 0' work/portes/jour-full/registre.txt; tail -2 work/portes/jour-full/registre.txt", "description": "Check the full pass after 10 min"}`
+
+  ```
+13:04
+18
+porte-coalescence 0 1
+porte-codec-listes 0 1
+  ```
+
+- **job_output** `{"job_id": "bash-778", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; wc -l < work/portes/jour-full/registre.txt; awk '$2 != 0' work/portes/jour-full/registre.txt; tail -1 work/portes/jour-full/registre.txt", "description": "Check the full pass"}`
+
+  ```
+13:14
+30
+porte-flux 0 26
+  ```
+
+- **job_output** `{"job_id": "bash-778", "timeout_ms": 900000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; wc -l < work/portes/jour-full/registre.txt; awk '$2 != 0' work/portes/jour-full/registre.txt; tail -1 work/portes/jour-full/registre.txt", "description": "Check the full pass after 15 min"}`
+
+  ```
+13:24
+32
+porte-gain 0 228
+  ```
+
+- **job_output** `{"job_id": "bash-778", "timeout_ms": 900000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; wc -l < work/portes/jour-full/registre.txt; awk '$2 != 0' work/portes/jour-full/registre.txt; tail -1 work/portes/jour-full/registre.txt", "description": "Check the full pass"}`
+
+  ```
+13:34
+34
+porte-harnais-invariants 0 112
+  ```
+
+- **job_output** `{"job_id": "bash-778", "timeout_ms": 1500000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; wc -l < work/portes/jour-full/registre.txt; awk '$2 != 0' work/portes/jour-full/registre.txt; tail -1 work/portes/jour-full/registre.txt", "description": "Check the full pass"}`
+
+  ```
+13:44
+36
+porte-horloge 0 27
+  ```
+
+- **job_output** `{"job_id": "bash-778", "timeout_ms": 900000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; wc -l < work/portes/jour-full/registre.txt; awk '$2 != 0' work/portes/jour-full/registre.txt; tail -2 work/portes/jour-full/registre.txt", "description": "Check the full pass"}`
+
+  ```
+13:54
+37
+porte-indice 1 865
+porte-horloge 0 27
+porte-indice 1 865
+  ```
+
+- **job_output** `{"job_id": "bash-778", "timeout_ms": 900000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; wc -l < work/portes/jour-full/registre.txt; awk '$2 != 0' work/portes/jour-full/registre.txt; tail -1 work/portes/jour-full/registre.txt", "description": "Check the full pass"}`
+
+  ```
+14:04
+72
+porte-indice 1 865
+porte-melange 1 109
+porte-occupation-moteur 0 55
+  ```
+
+- **job_output** `{"job_id": "bash-778", "timeout_ms": 1500000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; wc -l < work/portes/jour-full/registre.txt; awk '$2 != 0' work/portes/jour-full/registre.txt; tail -1 work/portes/jour-full/registre.txt", "description": "Check the full pass after 20 min"}`
+
+  ```
+14:14
+76
+porte-indice 1 865
+porte-melange 1 109
+porte-peripherie 0 16
+  ```
+
+- **job_output** `{"job_id": "bash-778", "timeout_ms": 1500000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; wc -l < work/portes/jour-full/registre.txt; awk '$2 != 0' work/portes/jour-full/registre.txt; tail -1 work/portes/jour-full/registre.txt", "description": "Check the full pass"}`
+
+  ```
+14:24
+79
+porte-indice 1 865
+porte-melange 1 109
+porte-prechargement 0 176
+  ```
+
+- **job_output** `{"job_id": "bash-778", "timeout_ms": 1500000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; wc -l < work/portes/jour-full/registre.txt; awk '$2 != 0' work/portes/jour-full/registre.txt; tail -1 work/portes/jour-full/registre.txt", "description": "Check the full pass"}`
+
+  ```
+14:35
+82
+porte-indice 1 865
+porte-melange 1 109
+porte-push-paresseux 0 30
+  ```
+
+- **job_output** `{"job_id": "bash-778", "timeout_ms": 1500000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; wc -l < work/portes/jour-full/registre.txt; awk '$2 != 0' work/portes/jour-full/registre.txt; tail -1 work/portes/jour-full/registre.txt", "description": "Check the full pass"}`
+
+  ```
+14:45
+96
+porte-indice 1 865
+porte-melange 1 109
+porte-sessions 1 0
+porte-trace 0 27
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -6 work/portes/jour-full/porte-sessions.log 2>/dev/null; date +%H:%M", "description": "Read the sessions gate failure"}`
+
+  ```
+autotest OK : plan valide, périmètre dupliqué refusé, champ manquant refusé, pause sans heartbeat exigé, mandat long avec claim accepté, reservation imbriquée avertie sans refus
+  ❌ mandat périmé (99 min) : 9a4f27c3-962c-4b60-9791-7e76d8074ba6 — heartbeat à rafraîchir
+14:45
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib, re\np = pathlib.Path('journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md')\ns = p.read_text()\ns = re.sub(r\"- \\*\\*Heartbeat\\*\\* : .*\", \"- **Heartbeat** : 2026-12-04 14:50\", s)\n … [315 caractères tronqués]`
+
+  ```
+ok
+  ✅ plans cohérents
+--- 1 vertes, 0 rouges ---
+TOUTES LES PORTES SONT VERTES — et elles ont TOUTES tourné, ce que rien ne garantissait avant.
+Journaux : work/portes/jour-full
+porte-sessions 0 0
+--- 1 vertes, 0 rouges ---
+  ```
+
+- **job_output** `{"job_id": "bash-778", "timeout_ms": 900000, "wait": true}`
+
+  ```
+FIN 1
+[status: completed, exit code: 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Lecture du verdict de la passe complète
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; wc -l < work/portes/jour-full/registre.txt; echo \"=== ROUGES ===\"; awk '$2 != 0' work/portes/jour-full/registre.txt; echo \"=== FIN ===\"; tail -4 work/portes-jour-full.log", "description": "Read the final full pass ve … [7 caractères tronqués]`
+
+  ```
+14:52
+100
+=== ROUGES ===
+porte-indice 1 865
+porte-melange 1 109
+porte-sessions 1 0
+--- 1 vertes, 0 rouges ---
+--- 94 vertes, 3 rouges ---
+=== FIN ===
+    autotest OK : plan valide, périmètre dupliqué refusé, champ manquant refusé, pause sans heartbeat exigé, mandat long avec claim accepté, reservation imbriquée avertie sans refus
+      ✅ plans cohérents
+    PORTE TENUE : plans lisibles · autotest doublon/champ manquant/pause · check strict
+Journaux complets : work/portes/jour-full
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -E \"porte-vision|porte-sessions\" work/portes/jour-full/registre.txt; tail -1 work/portes-jour-full.log", "description": "Check the vision and sessions entries"}`
+
+  ```
+porte-sessions 1 0
+porte-sessions 0 0
+porte-vision 0 582
+Journaux complets : work/portes/jour-full
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/references-non-regression.md')\ns = p.read_text()\nold = \"> **Sous-ensembles du 04/12 (jour) :**\"\nnew = \"\"\"> **Passe du 04/12 (jour, 12 h 54 → 14 h 52) :** ** … [1173 caractères tronqués]`
+
+  ```
+ok
+  ❌ 1 anomalie(s) :
+     · 2003 mots > budget 2 000
+  revue de documentation · 906 fiche(s) · 1390 JSON · 137 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text()\ns = s.replace(\"2 rouges **tolérées** (`indice` 865 s, `melange` 109 s) ; `sessions` rejouée **verte** (heartbeat), `vision` **ver … [284 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1995 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit de la clôture du jour
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/theorie/memoire-de-travail.md docs/pilotage/references-non-regression.md docs/pilotage/en-cours.md journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md journal/2026-12-04/ && git commit -q -m \"Portes — la passe … [332 caractères tronqués]`
+
+  ```
+started background job bash-799
+  ```
+
+- **job_output** `{"job_id": "bash-799", "timeout_ms": 300000, "wait": true}`

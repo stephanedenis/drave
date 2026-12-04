@@ -7,14 +7,14 @@
 | Identifiant | `633dfc38-d48d-4cdb-8719-4d05b1441f30` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-03 22:25 |
-| Durée | 14.4 h |
+| Durée | 16.5 h |
 | Tours | 3 |
-| Messages | 763 |
-| Appels d'outils | 740 |
+| Messages | 800 |
+| Appels d'outils | 777 |
 | Fichiers touchés | 19 |
-| Commandes | 597 |
+| Commandes | 620 |
 | Sous-agents | 4 |
-| Commits | 34 |
+| Commits | 35 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -119,7 +119,7 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 
 ### Tour 3 — vas-y librement jusqu'à 17h00.
 
-*145 appels d'outils.* Actions notables :
+*182 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Check time, state, sessions and GPU
@@ -135,11 +135,11 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-chef-v14-3b.md`
 - bash — Read the current results lines
 - bash — Add the N6.3 line and trim the state
-- … et 120 autres
+- … et 137 autres
 
 **Synthèse produite :**
 
-⏵ Bug trouvé : l'élision « L'ancien » passait pour exacte — correction et contrôle d'ordre
+⏵ Commit de la clôture du jour
 
 ## 3. Travail accompli
 
@@ -216,7 +216,7 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 - **T2** Aggregate memory results with graceful keys
 - **T2** Check subagent output files
 - **T2** Peek at 3B probe results
-- … et 557 autres
+- … et 580 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -398,4 +398,5 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 - Roadmap — N6.3 mesuré : le chef v14 transfère (EN→FR +0,390, p 0,005 ; appariement mélangé −0,116) ; le banc de contenu gagne --dtype et --mots" 2>&1 | tail -2;
 - Revue adverse (jour) — citation des bras du filtre retirée (non mesurable sans étiquette de section), n homogénéisés (2 et 3 graines), 14 modificateurs avant, b
 - R2.1 — le filtre est invariant à l'ordre : fait déplacé en dernière section, il le retrouve 30/30 (première mention 0/30, bm25 3/30) ; l'élision « L'ancien » co
+- Portes — la passe complète du 04/12 (14 h 52) : 95 vertes, 2 rouges tolérées (indice 865 s, melange 109 s) ; sessions rejouée verte (heartbeat), vision verte (5
 

@@ -7,12 +7,12 @@
 | Identifiant | `33313e24-442c-46d5-acef-7a5b38ba57cc` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-03 22:33 |
-| Durée | 14.3 h |
+| Durée | 15.1 h |
 | Tours | 5 |
-| Messages | 50 |
-| Appels d'outils | 59 |
-| Fichiers touchés | 0 |
-| Commandes | 52 |
+| Messages | 113 |
+| Appels d'outils | 130 |
+| Fichiers touchés | 10 |
+| Commandes | 105 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -20,6 +20,8 @@
 ## Objectifs déclarés
 
 - **create** — Construire et publier le dépôt `ziyin` : une fonte chinoise auto-annotée pour apprendre la prononciation — caractères simplifiés, pinyin sous chaque caractère avec ton en chiffre (1–5) et lettre de désambiguïsation des homophones, couverture HSK 1–6 (2 632 caractères), règles `calt` pour les caractè
+… [114 caractères tronqués]
+- **complete** — Construire et publier le dépôt `ziyin` : une fonte chinoise auto-annotée pour apprendre la prononciation — caractères simplifiés, pinyin sous chaque caractère avec ton en chiffre (1–5) et lettre de désambiguïsation des homophones, couverture HSK 1–6 (2 632 caractères), règles `calt` pour les caractè
 … [114 caractères tronqués]
 
 ## 1. Ce qui a été demandé
@@ -165,13 +167,60 @@ Je pars sur : la lettre après le chiffre est bien l'**indice d'homophonie** —
 
 ### Tour 5 — continue
 
-*1 appels d'outils.* Actions notables :
+*72 appels d'outils.* Actions notables :
 
 - bash — Check Noto font metrics, glyph names and tooling
+- write `/home/stephane/Data13TB/stephane/GitHub/ziyin/src/ziyin/syllables.py`
+- write `/home/stephane/Data13TB/stephane/GitHub/ziyin/src/ziyin/data.py`
+- bash — Rename repo to lig-zh, remove French data
+- bash — Recreate venv with tools
+- write `/home/stephane/Data13TB/stephane/GitHub/lig-zh/src/ligzh/syllables.py`
+- write `/home/stephane/Data13TB/stephane/GitHub/lig-zh/src/ligzh/data.py`
+- read
+- write `/home/stephane/Data13TB/stephane/GitHub/lig-zh/src/ligzh/syllables.py`
+- write `/home/stephane/Data13TB/stephane/GitHub/lig-zh/src/ligzh/data.py`
+- write `/home/stephane/Data13TB/stephane/GitHub/lig-zh/src/ligzh/codes.py`
+- write `/home/stephane/Data13TB/stephane/GitHub/lig-zh/src/ligzh/lexicon.py`
+- write `/home/stephane/Data13TB/stephane/GitHub/lig-zh/src/ligzh/__init__.py`
+- write `/home/stephane/Data13TB/stephane/GitHub/lig-zh/tools/build_data.py`
+- … et 57 autres
 
 **Synthèse produite :**
 
-⏵ Construction du pipeline de données (codes, lectures, règles de polyphonie)
+⏵ Lig-ZH est en ligne : fonte, démo, tests et Pages
+
+Tout est fait. Le dépôt s'appelle **`lig-zh`** (j'ai abandonné `ziyin`), le contenu est **chinois + anglais**, sans mélange de français — le README le dit explicitement.
+
+- **Dépôt :** <https://github.com/stephanedenis/lig-zh>
+- **Démo :** <https://stephanedenis.github.io/lig-zh/>
+- **Test navigateur :** <https://stephanedenis.github.io/lig-zh/test.html>
+
+\## Ce qui est livré
+
+**La fonte.** Chaque caractère couvert est remplacé par un glyphe composite : le caractère, puis son code `pinyin + ton + lettre` sous la ligne de base. Le texte reste du chinois : il se copie, se cherche et se lit normalement.
+
+| | |
+|---|---:|
+| Mots HSK 1–6 | 5 000 |
+| Caractères simplifiés | 2 632 |
+| Codes de lecture | 2 848 |
+| Groupes d'homophones | 1 133 (le plus grand : 19, `shi4`) |
+| Règles de polyphonie | 382, sur 368 mots |
+| Suffixes d'érhua | 9 |
+| Glyphes de la fonte | 5 540 |
+| WOFF2 annotée | **0,42 Mo** (TTF 0,99 Mo) |
+| WOFF2 simple | 0,37 Mo |
+
+Le code : `shi4a` = 是, `shi4b` = 事, `shi4g` = 试. Les lettres sont attribuées par fréquence dans chaque groupe `pinyin + ton`, puis figées dans `data/codes.tsv` — ajouter un mot ajoute la lettre suivante au lieu de renuméroter les anciennes.
+
+**La polyphonie.** Les 5 000 mots HSK pilotent une fonction `calt` : 学生 → 生 `sheng5a`, 银行 → 行 `hang2a`, 音乐 → 乐 `yue4c`, 便宜 → 便 `pian2a`, 头发 → 头 `tou2a` + 发 `fa5a`, 一会儿 → 儿 `r`. Hors de ces mots, le caractère affiche sa lecture par défaut — la limite honnête d'une fonte seule.
+
+**La démo.** Quatre vues : *Read* (dix leçons, taille réglable, audio), *Table* (5 000 mots et 2 632 caractères, recherche par caractère, code, pinyin ou sens), *Quiz* (caractère → code, code → caractère, sens → mot), *Paste* (collez votre texte, le compteur dit combien de caractères sont couverts). La bascule « Hide the pinyin » utilise la fonte **Lig-ZH Plain** ; `ss01` fait la même chose dans la fonte annotée.
+
+**Les tests.** 61 tests Python passent (`pytest`) : données, codes figés, lexique, façonnage HarfBuzz des mots polyphoniques, `calt`/`ss01`, métriques, rendu FreeType, site. Côté navigateur, le test live est à **4/4** : les deux fontes chargent, le code élargit bien le glyphe (窗 : 68,4 px contre 64,0 px), `ss01` le masque. La vérification Playwright de la démo ne remonte **aucune erreur console**.
+
+**Les licences.** Fonte dérivée de Noto Sans SC, sous **SIL OFL 1.1** ; code **MIT** ; données générées **CC BY-SA 4.0**. Les sources HSK, wordfreq et Noto 
+… [1336 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -179,6 +228,16 @@ Je pars sur : la lettre après le chiffre est bien l'**indice d'homophonie** —
 
 | Fichier | Écritures | Éditions |
 |---|---|---|
+| `/home/stephane/Data13TB/stephane/GitHub/ziyin/src/ziyin/syllables.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/ziyin/src/ziyin/data.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/lig-zh/src/ligzh/syllables.py` | 2 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/lig-zh/src/ligzh/data.py` | 2 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/lig-zh/src/ligzh/codes.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/lig-zh/src/ligzh/lexicon.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/lig-zh/src/ligzh/__init__.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/lig-zh/tools/build_data.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/lig-zh/data/lessons.json` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/lig-zh/src/ligzh/font.py` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -222,7 +281,7 @@ Je pars sur : la lettre après le chiffre est bien l'**indice d'homophonie** —
 - **T2** Create ziyin repo and check GitHub name
 - **T2** Check repo name and Python
 - **T2** Install Python deps and test pinyin
-- … et 12 autres
+- … et 65 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -350,9 +409,10 @@ Je pars sur : la lettre après le chiffre est bien l'**indice d'homophonie** —
 
 ## 5. Erreurs rencontrées
 
-3 sorties en erreur ou divergentes. Les premières :
+4 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : jeu 03 déc 2026 22:33:40 EST --- gitmodules [submodule "tools/docwatch"] 	path = tools/docwatch 	url = https://github.com/stephanedenis/docwatch.git [submodule "tools/structures"] 	path = tools/struct
 - **T1** : tables: ['GDEF', 'GPOS', 'GSUB', 'GlyphOrder', 'OS/2', 'STAT', 'cmap', 'gasp', 'glyf', 'head', 'hhea', 'hmtx', 'loca', 'maxp', 'name', 'post', 'prep'] glyphes: 1010 GSUB features: ['calt', 'ccmp', 'cl
 - **T2** : pypinyin 0.55.0 wordfreq ok 你好 [['ni3'], ['hao3']] 谢谢 [['xie4'], ['xie4']] 银行 [['yin2'], ['hang2']] 行走 [['xing2'], ['zou3']] 音乐 [['yin1'], ['yue4']] 快乐 [['kuai4'], ['le4']] 重要 [['zhong4'], ['yao4']] 重
+- **T5** : node:internal/modules/package_json_reader:343   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);         ^  Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'playwright' import
 

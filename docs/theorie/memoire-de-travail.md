@@ -43,8 +43,7 @@ pas » ; relue au r, la même prédiction donne R² −0,26 et **r +0,59**.
 Quand le passé est **écrit** dans l'entrée (le tampon), la lecture devient immédiate : **r 0,945** à
 k=8 pour le scalaire, pour **zéro paramètre**. Le contenu, lui, remonte à **0,392** (0,5B) et
 **0,510** (3B) : l'état additionne les embarquements, et le classifieur doit séparer le jeton d'il y a
-deux pas de celui du présent. **La structure est le levier, l'entraînement ne l'est pas** : le LoRA
-n'améliore pas le tampon (il le dégrade parfois, 0,852 contre 0,945).
+deux pas de celui du présent. **La structure est le levier** : elle rend le passé lisible sans entraîner le réseau.
 
 **Le LoRA n'est pas le canal.** Pour le scalaire, il **dégrade** la lecture du tampon (0,852 contre
 0,945) ; pour le contenu, il l'**améliore** (0,392 → 0,477 au 0,5B ; 0,510 → 0,620 au 3B). La
@@ -63,13 +62,13 @@ par du texte :
 
 | contexte | jetons | correct |
 |---|---:|---:|
-| trois mentions **adjacentes** | 168 | **100 %** |
+| trois mentions **adjacentes** | 168 | **98,3 %** |
 | le fait **seul** | 486 | **94,4 %** |
 | le fait **loin**, sans quasi-appariement | 860 | **83,4 %** |
 | le fait **proche**, concurrents **séparés** | 544 | **4,4 %** |
 | document entier | 4 823 | **10–13 %** |
 
-Le modèle **sait** comparer les qualificatifs quand les concurrents sont sous ses yeux (100 %) ; il
+Le modèle **sait** comparer les qualificatifs quand les concurrents sont sous ses yeux (98,3 %) ; il
 les perd quand du texte les sépare. Un **filtre classique** — garder la phrase de l'entité **exacte**,
 écarter les mentions qu'un modificateur change — retrouve **30/30** la bonne phrase et rend **88,3 %**
 (3B, 60 documents) et **1,000** (0,5B) à **118 jetons**, sans savoir où est le fait.

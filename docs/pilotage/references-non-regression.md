@@ -9,6 +9,11 @@
 > `document`, `vision` et `bloc-tableaux` sont **vertes** (la rouge de circonstance du 03/12 — tableaux à
 > 7 cellules et timing sous charge — est **corrigée**). Journal `work/portes/nuit-full/registre.txt`.
 >
+> **Passe du 04/12 (jour, 12 h 54 → 14 h 52) :** **97 portes, 95 vertes, 2 rouges** tolérées
+> (`indice` 865 s, `melange` 109 s) ; `sessions` **rouge de circonstance** (heartbeat à 99 min),
+> **rejouée verte** après rafraîchissement ; `vision` 582 s verte. Journal
+> `work/portes/jour-full/registre.txt`.
+>
 > **Sous-ensembles du 04/12 (jour) :** `etat`, `sessions`, `tableaux`, `bloc-tableaux`, `document`,
 > `registre` — **6/6 vertes** (`work/portes/jour-1204/registre.txt`) ; `memoire`, `lexique`, `rsn`,
 > `pont`, `n3-pont`, `peripherie` — **6/6 vertes** (`work/portes/jour-1204b/registre.txt`).

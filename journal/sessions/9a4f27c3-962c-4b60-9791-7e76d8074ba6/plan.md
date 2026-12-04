@@ -10,8 +10,8 @@
   `tools/dhatu_v14*.py`, `reports/rapport-memoire-*.md`, `reports/rapport-pont-*.md`,
   `reports/rapport-sonde-3b*.md`, `reports/memoire-*.json`, `reports/pont-*.json`, `reports/sonde-3b*.json`,
   `work/memoire/`
-- **Heartbeat** : 2026-12-04 14:30
-- **Prochaine action** : la **revue adverse** des fiches du jour, puis la clôture (en-cours, roadmap, journal, portes).
+- **Heartbeat** : 2026-12-04 14:50
+- **Prochaine action** : la **passe complète des portes** (en cours), puis la clôture.
   contrôle à cibles mélangées ; puis les couches du LoRA ; puis le pont français et la sonde 3B.
 - **État** : actif
 
