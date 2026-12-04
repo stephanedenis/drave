@@ -3236,3 +3236,352 @@ A  tools/sonde_atomes_qwen.py
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git commit -q -m \"N6.2 — les 7 dhātu sont dans z d'un 3B (R² +0,239, p 0,001, couche 30, FR→EN) et la table 14→7 bat 500 regroupements au hasard dès L12 ; les 14 atomes restent partiels (+0,110)\" -m \"Dispositif : 30 articles de la … [436 caractères tronqués]`
+
+  ```
+[still running after 60000ms; moved to background job bash-227]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; ls work/memoire/horizon-k4-*.json | wc -l; tail -2 work/memoire/r21-05b.log; tail -1 work/memoire/r21.log", "description": "Check k=4 and 0.5B gist"}`
+
+  ```
+23:07
+3
+  5/30 documents
+  10/30 documents
+JSON : reports/r21-gist.json
+  ```
+
+- **job_output** `{"job_id": "bash-227"}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/horizon-k4-*.json')):\n    d=json.load(open(f)); ng=d['gele_nul_memoire']; ne=d['entraine_nul_memoire']\n    zg=(d['gele_memoire_r']-ng['r_moyen'])/(ng['r_ecart … [296 caractères tronqués]`
+
+  ```
+horizon-k4-s0.json gelé r +0.160 (z +4.2) | entr r +0.376 (z +7.4)
+horizon-k4-s1.json gelé r +0.204 (z +4.5) | entr r +0.114 (z +3.0)
+horizon-k4-s2.json gelé r +0.177 (z +3.3) | entr r +0.358 (z +6.0)
+  5/30 documents
+  10/30 documents
+  ```
+
+- **job_output** `{"job_id": "bash-227", "timeout_ms": 120000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat .git/hooks/pre-commit 2>/dev/null | head -40; echo \"===\"; ps aux | grep -E \"pre-commit|revue_documentation|verifie_\" | grep -v grep | head -5", "description": "Inspect the pre-commit hook"}`
+
+  ```
+#!/bin/sh
+# pre-commit — l'état accompagne le fait, le journal accompagne le code.
+#
+# Versionné dans tools/hooks/ et installé par tools/installe_hooks.sh : un hook qui
+# ne vit que dans .git/hooks ne survit ni au clone ni au nettoyage.
+set -u
+cd "$(git rev-parse --show-toplevel)" || exit 0
+
+# 1. Aucun fait (reports/, roadmap, backlog) ne se commite sans sa ligne d'état.
+#    C'est la garantie de fraîcheur de docs/pilotage/en-cours.md : elle ne dépend
+#    pas de la survie d'une session « principale », elle est vérifiée au commit.
+if ! python3 tools/verifie_etat_a_jour.py --index; then
+    echo "  ⛔ commit refusé : un fait sans ligne d'état."
+    echo "     mets docs/pilotage/en-cours.md à jour, puis :"
+    echo "     git add docs/pilotage/en-cours.md"
+    exit 1
+fi
+
+# 2. Archive les traces de session DSH avant chaque commit : le journal doit
+#    accompagner le code, pas le suivre.
+python3 tools/archive_sessions.py --quiet >/dev/null || { echo "  ⛔ archivage des sessions en échec"; exit 1; }
+python3 tools/session_report.py --quiet >/dev/null || { echo "  ⛔ rapport de session en échec"; exit 1; }
+# Le journal du jour, par thème (sources : git + journal/sessions). L'index README est
+… [335 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; tail -2 work/memoire/r21-05b.log; ls work/memoire/horizon-k8-*.json 2>/dev/null | wc -l", "description": "Check 0.5B gist and k=8"}`
+
+  ```
+23:09
+  20/30 documents
+  25/30 documents
+0
+  ```
+
+- **job_output** `{"job_id": "bash-227", "timeout_ms": 60000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "ps aux | grep -E \"journal_auto|archive_sessions|session_report|python3\" | grep -v grep | awk '{print $2, $3, $10, $11, $12, $13}' | head -8", "description": "See which hook step is running"}`
+
+  ```
+2107 0.0 0:12 /usr/bin/python3.13 /usr/sbin/firewalld --nofork
+2286 0.0 13:12 /usr/bin/python3.13 /usr/bin/fail2ban-server -xf
+3048 0.0 5:11 /usr/bin/python3 /home/stephane/.local/share/pipewire-eq/eqdaemon.py 
+2135114 69.5 1:09 python3 tools/session_report.py --quiet
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; tail -8 work/memoire/r21-05b.log", "description": "Read 0.5B gist results"}`
+
+  ```
+23:11
+| full2 | 0.533 | 0.000 | 0.433 | 0.000 | 4823 |
+| full6 | 0.133 | 0.000 | 0.867 | 0.000 | 4824 |
+| full_last | 0.533 | 0.000 | 0.467 | 0.000 | 4825 |
+| gist | 0.967 | 0.000 | 0.000 | 0.033 | 587 |
+| closed_book | 0.000 | 0.000 | 0.000 | 0.000 | 100 |
+| wrong_gist | 0.000 | 0.000 | 0.967 | 0.033 | 587 |
+
+JSON : reports/r21-gist-05b.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json\nd=json.load(open('reports/r21-gist-05b.json'))\nfor x in d['details']['full2'][:4]:\n    print(x['id'], '|', x['sortie'][:140].replace(chr(10),' '), '| correct', x['correct'])\n\"", "description": "Check 0 … [34 caractères tronqués]`
+
+  ```
+doc00 | Le code du sceau de la maison est MA-279. | correct True
+doc01 | VE-675 | correct True
+doc02 | LB-972 | correct False
+doc03 | SH-929 | correct False
+  ```
+
+### 👤 Utilisateur
+
+background job bash-227 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git commit -q -m "N6.2 — les 7 dhātu sont dans z d'un 3B (R² +0,239, p 0,001, couche 30, FR→EN) et la table 14→7 bat 500 regroupements au hasard dès L12 ; les 14 atomes restent partiels (+0,110)" -m "Dispositif : 30 articles de la DUDH, fenêtre 192 octets, cible V14 anglaise (décomposeur 7 542 mots), lecture z = moyenne des états cachés de Qwen2.5-3B-Instruct, 7 couches, ridge LOO sur 6 ACP, 1 000 permutations. Contrôles : autotest (+0,907 ; bruit p 0,355), décalage de la cible (p ≥ 0,12), table contre 500 regroupements de même taille (p 0,003–0,02 dès L12 ; p 0,26–0,32 à L0)." 2>&1 | tail -15; echo "EXIT $?") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **job_output** `{"job_id": "bash-227"}`
+
+  ```
+✅ index : aucun fait stagé sans état
+EXIT 0
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -3; git status --short | grep -E \"sonde-atomes|rapport-sonde|en-cours|roadmap\" | head -5; date +%H:%M; ls work/memoire/horizon-k8-*.json 2>/dev/null | wc -l", "description": "Verify commit and check k=8"}`
+
+  ```
+d3e7fc4bb N6.2 — les 7 dhātu sont dans z d'un 3B (R² +0,239, p 0,001, couche 30, FR→EN) et la table 14→7 bat 500 regroupements au hasard dès L12 ; les 14 atomes restent partiels (+0,110)
+f79662a9e N6.2c — le seuil Ł3 de rsn_atomes passe de 0,05 (valeur d'avant la mesure) à 0,01 (calibré) ; JSON régénéré, identités inchangées
+b91813adc A5.4 — les 4 cartes deviennent programmables et le 40G arrive sur Hauru : priorités (bus matériel, M1, S4, noyaux V14), limites (licence Quartus, QSFP+ sans exemple, DDR3 9,7 Go/s) ; stratégies-fpga.md §11
+23:11
+1
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git show --stat --oneline HEAD | head -25", "description": "Inspect what the commit included"}`
+
+  ```
+d3e7fc4bb N6.2 — les 7 dhātu sont dans z d'un 3B (R² +0,239, p 0,001, couche 30, FR→EN) et la table 14→7 bat 500 regroupements au hasard dès L12 ; les 14 atomes restent partiels (+0,110)
+ docs/pilotage/en-cours.md                          |   97 +-
+ docs/pilotage/roadmap.md                           |    4 +-
+ journal/2026-12-03/README.md                       |   31 +
+ journal/README.md                                  |   10 +-
+ .../17ad3e92-53c8-42c1-a25b-38135a12adb7/digest.md |   26 +
+ .../33313e24-442c-46d5-acef-7a5b38ba57cc/digest.md | 1115 +++
+ .../rapport.md                                     |  255 +
+ .../49e03a56-3bf6-4588-a9c8-1b1b585610e9/digest.md |  142 +
+ .../rapport.md                                     |   17 +-
+ .../556cdd10-8f6d-4462-acaf-636864046e67/digest.md |  156 +
+ .../rapport.md                                     |   37 +
+ .../56e3daab-7c1d-4a2e-81a7-65f59bdc194d/digest.md | 9014 ++++++++++++++++++++
+ .../rapport.md                                     |  891 ++
+ .../633dfc38-d48d-4cdb-8719-4d05b1441f30/digest.md | 3238 +++++++
+ .../rapport.md                                     |  255 +
+ .../70c1ec42-3f16-4436-9627-831c2b0f8225/digest.md | 1224 +++
+ ..
+… [499 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Adding the 0.5B counter-example to the R2.1 fiche
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r21-gist.md", "new_string": "### 3 bis. Le 0,5 B — un contre-exemple de taille (ajouté le 04/12)\n\nLe même banc, avec **Qwen2.5-0.5B-Instruct** ([`r21-gist-05b.json`](r21-gist-05b.json)) :\n\n| bras | correct | citation  … [845 caractères tronqués]`
+
+  ```
+Error: cannot edit "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r21-gist.md": file changed since it was read — re-read the file, then retry
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r21-gist.md", "limit": 12}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r21-gist.md</path>
+<type>file</type>
+<content>
+1: # R2.1 — le gist : une mémoire de travail bat-elle le contexte long ?
+2: 
+3: > **Ligne de roadmap** : **R2.1** (la mémoire de travail / le gist) · **Date** : 2026-12-04
+4: > **Verdict** : ✅ **la porte est franchie par le gist, ❌ par le contexte long.** Le fait en
+5: > section 2 est retrouvé **13,3 %** du temps dans le document entier (4 823 jetons) mais **93,3 %**
+6: > du temps par le gist (587 jetons, **8,2× moins**), avec une **citation juste 90,0 %** contre 10,0 %.
+7: > Le fait déplacé en **dernière** section remonte à **76,7 %** dans le document entier : c'est la
+8: > **position**, pas la fenêtre, qui commande — et le gist gagne parce qu'il **rapproche** la bonne
+9: > section et **retire** les distracteurs. Closed-book : **0 %**, **100 % de refus** ; wrong-gist :
+10: > **0 %** de bonnes réponses et **96,7 %** de codes inventés.
+11: > **Dispositif** : 30 documents français **synthétiques** de **12 sections** (~3 000 jetons) construits
+12: > sur des paragraphes réels de `data/corpus_fr_litterature.txt` ; un fait planté au milieu de la
+
+(Showing lines 1-12 of 141
+… [40 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r21-gist.md", "new_string": "### 3 bis. Le 0,5 B — un contre-exemple de taille (ajouté le 04/12)\n\nLe même banc, avec **Qwen2.5-0.5B-Instruct** ([`r21-gist-05b.json`](r21-gist-05b.json)) :\n\n| bras | correct | citation  … [845 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r21-gist.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r21-gist.md", "new_string": "> **Dispositif** : 30 documents français **synthétiques** de **12 sections** (~4 800 jetons) construits", "old_string": "> **Dispositif** : 30 documents français **synthétiques** de **12 secti … [34 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r21-gist.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; ls work/memoire/horizon-k8-*.json 2>/dev/null | wc -l; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/horizon-k8-*.json')):\n    d=json.load(open(f)); ng=d['gele_nul_memoire']; ne=d['entraine_nu … [319 caractères tronqués]`
+
+  ```
+23:12
+1
+horizon-k8-s0.json gelé r +0.109 (z +2.2) | entr r +0.099 (z +2.5)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; ls work/memoire/horizon-k8-*.json | wc -l; ls work/memoire/horizon-tampon-*.json 2>/dev/null | wc -l", "description": "Check k=8 progress"}`
+
+  ```
+23:12
+1
+0
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 30; date +%H:%M; ls work/memoire/horizon-k8-*.json | wc -l; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/horizon-k8-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'gelé r %+.3f | entr  … [98 caractères tronqués]`
+
+  ```
+23:13
+2
+horizon-k8-s0.json gelé r +0.109 | entr r +0.099
+horizon-k8-s1.json gelé r +0.092 | entr r +0.044
+  ```
+
+### 🤖 Assistant
+
+⏵ Committing the French bridge result with its own state line
+
+- **edit** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md", "new_string": "## Ce qui est en cours\n\n**N6.7 — le pont tient en français (03/12).** 319 observables, **0,4671** contre une table permutée de **0,1557** (**p 0,0012**), sans décomposeur anglais : l'artefact  … [349 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/dhatu_v14_fr.py reports/rapport-pont-dhatu-v14-fr.md reports/pont-dhatu-v14-fr.json docs/pilotage/en-cours.md && git commit -q -m \"N6.7 — le pont dhātu × V14 tient en français sans décomposeur anglais : 0,4671 contre 0 … [592 caractères tronqués]`
+
+  ```
+started background job bash-240
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 40; date +%H:%M; ls work/memoire/horizon-k8-*.json | wc -l; git log --oneline -1", "description": "Check k=8 and commit progress"}`
+
+  ```
+23:14
+2
+d3e7fc4bb N6.2 — les 7 dhātu sont dans z d'un 3B (R² +0,239, p 0,001, couche 30, FR→EN) et la table 14→7 bat 500 regroupements au hasard dès L12 ; les 14 atomes restent partiels (+0,110)
+  ```
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r21-gist.md", "offset": 60, "limit": 80}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r21-gist.md</path>
+<type>file</type>
+<content>
+60: | `full2` (fait en § 2, document entier) | **0,133** | 0,100 | 0,867 | 0,000 | 4 823 |
+61: | `full6` (fait en § 6) | 0,100 | 0,133 | 0,900 | 0,000 | 4 824 |
+62: | `full_last` (fait en § 12) | **0,767** | 0,667 | 0,233 | 0,000 | 4 825 |
+63: | `gist` (gist § 2 + § 12) | **0,933** | **0,900** | **0,000** | 0,033 | **587** |
+64: | `closed_book` | 0,000 | 0,000 | 0,000 | 1,000 | 100 |
+65: | `wrong_gist` | 0,000 | 0,000 | 0,967 | 0,033 | 587 |
+66: 
+67: *30 documents, Qwen2.5-3B-Instruct, greedy, une graine ; `citation juste` = la section citée est celle
+68: où le fait se trouve **pour ce bras** (2, 6, 12 ou 2 pour le gist).*
+69: 
+70: ### 3 bis. Le 0,5 B — un contre-exemple de taille (ajouté le 04/12)
+71: 
+72: Le même banc, avec **Qwen2.5-0.5B-Instruct** ([`r21-gist-05b.json`](r21-gist-05b.json)) :
+73: 
+74: | bras | correct | citation juste | code inventé | jetons d'entrée |
+75: |---|---:|---:|---:|---:|
+76: | `full2` | 0,533 | 0,000 | 0,433 | 4 823 |
+77: | `full6` | 0,133 | 0,000 | 0,867 | 4 824 |
+78: | `full_last` | 0,533 | 0,000 | 0,467 | 4 825 |
+79: | `gist` | **0,9
+… [4728 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-r21-gist.md')\ns = p.read_text()\ns = s.replace(\"\"\"- **Closed-book** : **0 % de bonnes réponses, 100 % de refus** (« inconnu ») : sans le texte, le modèle ne d … [2908 caractères tronqués]`
+
+  ```
+ok
+---
+## 5. Les contrôles, un par un
+
+- **Closed-book** : **0 % de bonnes réponses, 100 % de refus** (« inconnu ») — sans le texte, le
+  modèle ne devine pas ; le protocole ne fuit pas et le fait planté n'est pas dans ses poids.
+- **Wrong-gist** : **0 % de bonnes réponses et 96,7 % de codes inventés** — le modèle répond avec le
+  code de l'autre document, sans hésiter : la forme du gist ne suffit pas, son **contenu** porte.
+- **Position** : `full6` et `full_last` contre `full2` — **0,133 → 0,100 → 0,767** de la section 2 à
+  la section 6 puis à la dernière : la courbe est plate au milieu et décolle à la fin. Le fait en
+  § 6 fait **moins bien** qu'en § 2 (0,100 contre 0,133) ; seule la fin protège.
+- **Citation** : **90,0 %** dans le gist, **10,0 %** dans le document entier (fait en § 2), **66,7 %**
+  quand le fait est en dernière section. Le modèle cite **quand il a trouvé** : la citation n'est pas
+  un ornement, c'est le signe que la réponse vient du texte (R3).
+- **Coût** : `gist` ≈ **12,2 %** des jetons de `full2` — la comparaison est à budget, pas seulement à
+  exactitude.
+
+## 6. Ce qui pourrait le rendre faux
+
+1. **Les documents sont synthétiques** : le fait est planté, les 
+… [223 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; git log --oneline -2; ls work/memoire/horizon-k8-*.json | wc -l", "description": "Check commit B and k=8"}`
+
+  ```
+23:14
+d3e7fc4bb N6.2 — les 7 dhātu sont dans z d'un 3B (R² +0,239, p 0,001, couche 30, FR→EN) et la table 14→7 bat 500 regroupements au hasard dès L12 ; les 14 atomes restent partiels (+0,110)
+f79662a9e N6.2c — le seuil Ł3 de rsn_atomes passe de 0,05 (valeur d'avant la mesure) à 0,01 (calibré) ; JSON régénéré, identités inchangées
+3
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/horizon-k8-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'gelé R² %+.3f r %+.3f | entr R² %+.3f r %+.3f'%(d['gele_memoire'],d['gele_memoire_r'], … [86 caractères tronqués]`
+
+  ```
+horizon-k8-s0.json gelé R² -2.519 r +0.109 | entr R² -0.810 r +0.099
+horizon-k8-s1.json gelé R² -2.569 r +0.092 | entr R² -3.559 r +0.044
+horizon-k8-s2.json gelé R² -1.980 r +0.074 | entr R² -13.898 r +0.050
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ps aux | grep -E \"session_report|journal_auto|archive_sessions|git commit\" | grep -v grep | awk '{print $11, $12, $13}'; git log --oneline -1", "description": "Check hook step for commit B"}`
+
+  ```
+bash -c cd
+git commit -q
+python3 tools/archive_sessions.py --quiet
+/usr/bin/python3 /home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/session_report.py --repo
+d3e7fc4bb N6.2 — les 7 dhātu sont dans z d'un 3B (R² +0,239, p 0,001, couche 30, FR→EN) et la table 14→7 bat 500 regroupements au hasard dès L12 ; les 14 atomes restent partiels (+0,110)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 45; git log --oneline -2; date +%H:%M; ls work/memoire/horizon-tampon-*.json 2>/dev/null | wc -l", "description": "Wait for commit B and check buffer"}`
+
+  ```
+d3e7fc4bb N6.2 — les 7 dhātu sont dans z d'un 3B (R² +0,239, p 0,001, couche 30, FR→EN) et la table 14→7 bat 500 regroupements au hasard dès L12 ; les 14 atomes restent partiels (+0,110)
+f79662a9e N6.2c — le seuil Ł3 de rsn_atomes passe de 0,05 (valeur d'avant la mesure) à 0,01 (calibré) ; JSON régénéré, identités inchangées
+23:15
+0
+  ```
+
+- **job_output** `{"job_id": "bash-240", "timeout_ms": 180000, "wait": true}`

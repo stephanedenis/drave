@@ -1,0 +1,1994 @@
+{
+ "outil": "tools/dhatu_v14_fr.py",
+ "date": "2026-12-03",
+ "objet": "le pont dhātu × V14 mesuré sur le français par l'artefact de lexique V14",
+ "graine": 20261203,
+ "n_perm": 10000,
+ "formule_p": "p = (1 + #{nul >= observé}) / (1 + tirages)",
+ "population": "mots de contenu : jetons de longueur >= 2 hors stopwords",
+ "tokenisation": {
+  "regex": "[^\\W\\d_]+",
+  "unicode": "NFC",
+  "minuscule": true,
+  "ponctuation": "retirée (l'élision coupe : l'homme -> l + homme)"
+ },
+ "stopwords": {
+  "n": 71,
+  "liste": [
+   "a",
+   "au",
+   "aux",
+   "avec",
+   "c",
+   "ce",
+   "ces",
+   "cet",
+   "cette",
+   "combien",
+   "comme",
+   "comment",
+   "d",
+   "dans",
+   "de",
+   "des",
+   "dont",
+   "du",
+   "elle",
+   "elles",
+   "en",
+   "est",
+   "et",
+   "il",
+   "ils",
+   "j",
+   "l",
+   "la",
+   "le",
+   "les",
+   "leur",
+   "leurs",
+   "m",
+   "mais",
+   "moins",
+   "n",
+   "ne",
+   "on",
+   "ou",
+   "où",
+   "par",
+   "pas",
+   "plus",
+   "pour",
+   "pourquoi",
+   "qu",
+   "quand",
+   "que",
+   "quel",
+   "quelle",
+   "quelles",
+   "quels",
+   "qui",
+   "quoi",
+   "s",
+   "sa",
+   "se",
+   "ses",
+   "si",
+   "son",
+   "sont",
+   "sur",
+   "t",
+   "tous",
+   "tout",
+   "toute",
+   "toutes",
+   "un",
+   "une",
+   "y",
+   "à"
+  ],
+  "provenance": "tools/lecteur_controleur.py (liste française) + élisions + à/y",
+  "note": "aucun stopword n'est observable sur l'artefact livré ; le taux est identique avec ou sans ce filtre (observables_hors_contenu = 0)"
+ },
+ "entrees": {
+  "artefact": {
+   "meta": "reports/lexique-v14-30k.meta.json",
+   "sha256_meta": "3416c8010a12173a70153c142dbaf62414ddb64b89784e8534dd7fbb19ffc53e",
+   "npz": "reports/lexique-v14-30k.npz",
+   "sha256_npz": "aaa505f70c333eceb41782d3cf6eae2f1a082b6a84d7ac720cd3e1cb79fc0dae",
+   "format": "LEXVIE",
+   "version": 0,
+   "mots": 22999,
+   "quant": "float16",
+   "provenance": "OpenSubtitles en-fr.tmx.gz → projections parallèles (N6.3a)",
+   "ybar": [
+    0.434549,
+    0.025151,
+    0.049861,
+    0.003572,
+    0.143049,
+    0.055143,
+    0.030144,
+    0.018588,
+    0.07613,
+    0.082609,
+    0.026937,
+    0.037624,
+    0.0002,
+    0.002544
+   ],
+   "cles_non_normalisees": 3995,
+   "formes_seulement_sales": 3838,
+   "note": "charger() a vérifié format, version, sha256 et forme"
+  },
+  "textes": {
+   "udhr_fra": {
+    "chemin": "data/udhr/articles.jsonl",
+    "description": "les 30 articles français (iso3 == fra, art ≥ 1)",
+    "selection": "iso3 == fra, art >= 1, 30 premiers dans l'ordre du fichier",
+    "articles": 30,
+    "arts": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30
+    ],
+    "note": "le préambule (art 0) est exclu : ce n'est pas un article",
+    "caracteres_utilises": 9305,
+    "sha256_texte_utilise": "60afb568319a860cc16966b2146af15c52d027a85df58b9b062cbbafeb7f3dec",
+    "sha256_fichier": "e31851d53a882a4ff2e62187a79c5e44d7a33eaf874aacd0ee380041ed992dbf"
+   },
+   "corpus_fr": {
+    "chemin": "data/corpus_fr.txt",
+    "description": "40 000 premiers caractères",
+    "caracteres_fichier": 4450260,
+    "caracteres_utilises": 40000,
+    "tronque": true,
+    "sha256_texte_utilise": "86f56fa1dbae9534ce0153676afe4236400fe1dc67d97024eec1d3b8c8a92b09",
+    "sha256_fichier": "1e39f1a8aeac403d7b7ff5adc598fd8dd14233287707d5849a37c3e667f145d4"
+   },
+   "corpus_fr_litterature": {
+    "chemin": "data/corpus_fr_litterature.txt",
+    "description": "40 000 premiers caractères",
+    "caracteres_fichier": 16502139,
+    "caracteres_utilises": 40000,
+    "tronque": true,
+    "sha256_texte_utilise": "ebda21bd6d020091d835243e61f5bbd29d1662989b83cc90e257f8224a89ca1e",
+    "sha256_fichier": "392f6c6274daaedfcb2957aa92b489cd28de6fcd7e92c7ae9eb4d8f14e9ed2df"
+   }
+  },
+  "outils": {
+   "tools/dhatu_v14.py": "dde0efc972bd1eb2028fd67af34c653361f97194e9e4af733679df0afdf1330b",
+   "tools/lexique_v14.py": "3d5dfab50bbc1d4eeb056269a909fef51c32511c736f46baa7e442c99ea56534",
+   "tools/rsn_atomes.py": "8047b60e09f2c9c7cd8ae2ee9356c1a62534b67819e9a10560b28ace0f5c7a1d"
+  },
+  "erreurs": {}
+ },
+ "table": {
+  "MAPPING": {
+   "∃": "LOCATE",
+   "∆": "DECIDE",
+   "∼": "GROUP",
+   "↗": "COMM",
+   "⊙": "COMM",
+   "⧖": "SEQ",
+   "◇": "DECIDE",
+   "№": "ITER",
+   "⊕": "LOCATE",
+   "⊗": "TRANS",
+   "λ": "DECIDE",
+   "⊞": "GROUP",
+   "≍": "GROUP",
+   "≡": "GROUP"
+  },
+  "tailles_groupes": {
+   "COMM": 2,
+   "ITER": 1,
+   "TRANS": 1,
+   "DECIDE": 3,
+   "LOCATE": 2,
+   "GROUP": 4,
+   "SEQ": 1
+  },
+  "source": "tools/dhatu_v14.py (importée, non modifiée)"
+ },
+ "listes_fr": {
+  "tailles": {
+   "COMM": 22,
+   "ITER": 17,
+   "TRANS": 17,
+   "DECIDE": 18,
+   "LOCATE": 22,
+   "GROUP": 18,
+   "SEQ": 18
+  },
+  "union": 128,
+  "total_entrees": 132,
+  "mots_multi": {
+   "après": [
+    "LOCATE",
+    "SEQ"
+   ],
+   "avant": [
+    "LOCATE",
+    "SEQ"
+   ],
+   "ordre": [
+    "GROUP",
+    "SEQ"
+   ],
+   "tout": [
+    "ITER",
+    "GROUP"
+   ]
+  },
+  "mots_avec_apostrophe": [
+   "d'abord",
+   "jusqu'ici"
+  ],
+  "mots_dans_artefact": 93,
+  "mots_absents_de_l_artefact": [
+   "autre",
+   "autres",
+   "catégorie",
+   "chaque",
+   "contexte",
+   "convertir",
+   "critère",
+   "dans",
+   "dire",
+   "dit",
+   "doit",
+   "encore",
+   "entre",
+   "faire",
+   "fait",
+   "fonctionner",
+   "inclure",
+   "lecteur",
+   "là",
+   "même",
+   "ou",
+   "où",
+   "peut",
+   "plusieurs",
+   "quand",
+   "seuil",
+   "si",
+   "situer",
+   "soit",
+   "sous",
+   "sur",
+   "toujours",
+   "tous",
+   "tout",
+   "toute"
+  ],
+  "source": "tools/dhatu_v14.py (FRANCAIS, importée, non modifiée)"
+ },
+ "resultats": {
+  "udhr_fra": {
+   "observables": 25,
+   "succes": 10,
+   "taux": 0.4,
+   "controles": {
+    "table_permutee": {
+     "nul": 0.1881,
+     "p": 0.083792,
+     "min": 0.0,
+     "max": 0.68,
+     "ecart_type": 0.1285,
+     "tirages": 10000
+    },
+    "atomes_melanges": {
+     "nul": 0.1829,
+     "p": 0.007199,
+     "min": 0.0,
+     "max": 0.48,
+     "ecart_type": 0.0745,
+     "tirages": 10000
+    },
+    "listes_melangees": {
+     "nul": 0.166,
+     "p": 0.059194,
+     "min": 0.0,
+     "max": 0.72,
+     "ecart_type": 0.1206,
+     "tirages": 10000
+    },
+    "listes_echangees": {
+     "nul": 0.1617,
+     "p": 0.060494,
+     "min": 0.0,
+     "max": 0.64,
+     "ecart_type": 0.1206,
+     "tirages": 10000
+    }
+   },
+   "par_dhatu_predit": {
+    "COMM": {
+     "observables": 4,
+     "succes": 1,
+     "taux": 0.25
+    },
+    "ITER": {
+     "observables": 5,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "TRANS": {
+     "observables": 6,
+     "succes": 5,
+     "taux": 0.8333
+    },
+    "DECIDE": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "LOCATE": {
+     "observables": 3,
+     "succes": 1,
+     "taux": 0.3333
+    },
+    "GROUP": {
+     "observables": 5,
+     "succes": 3,
+     "taux": 0.6
+    },
+    "SEQ": {
+     "observables": 2,
+     "succes": 0,
+     "taux": 0.0
+    }
+   },
+   "par_atome": {
+    "∃": {
+     "observables": 3,
+     "succes": 1,
+     "taux": 0.3333
+    },
+    "∆": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "∼": {
+     "observables": 1,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "↗": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊙": {
+     "observables": 4,
+     "succes": 1,
+     "taux": 0.25
+    },
+    "⧖": {
+     "observables": 2,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "◇": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "№": {
+     "observables": 5,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "⊕": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊗": {
+     "observables": 6,
+     "succes": 5,
+     "taux": 0.8333
+    },
+    "λ": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊞": {
+     "observables": 4,
+     "succes": 3,
+     "taux": 0.75
+    },
+    "≍": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "≡": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    }
+   },
+   "jetons": 1593,
+   "mots_contenu": 811,
+   "couverts_artefact": 581,
+   "types_contenu": 457,
+   "couverture": 0.0308,
+   "couverture_artefact": 0.7164,
+   "types_observables": 14,
+   "observables_hors_contenu": 0,
+   "observables_tous_jetons": 25,
+   "caracteres": 9305,
+   "description": "les 30 articles français (iso3 == fra, art ≥ 1)"
+  },
+  "corpus_fr": {
+   "observables": 158,
+   "succes": 74,
+   "taux": 0.4684,
+   "controles": {
+    "table_permutee": {
+     "nul": 0.171,
+     "p": 0.0026,
+     "min": 0.0,
+     "max": 0.538,
+     "ecart_type": 0.0899,
+     "tirages": 10000
+    },
+    "atomes_melanges": {
+     "nul": 0.1815,
+     "p": 0.0001,
+     "min": 0.0823,
+     "max": 0.3101,
+     "ecart_type": 0.0294,
+     "tirages": 10000
+    },
+    "listes_melangees": {
+     "nul": 0.1561,
+     "p": 0.0002,
+     "min": 0.0,
+     "max": 0.4747,
+     "ecart_type": 0.0708,
+     "tirages": 10000
+    },
+    "listes_echangees": {
+     "nul": 0.1709,
+     "p": 0.0022,
+     "min": 0.0,
+     "max": 0.5253,
+     "ecart_type": 0.0889,
+     "tirages": 10000
+    }
+   },
+   "par_dhatu_predit": {
+    "COMM": {
+     "observables": 10,
+     "succes": 3,
+     "taux": 0.3
+    },
+    "ITER": {
+     "observables": 22,
+     "succes": 8,
+     "taux": 0.3636
+    },
+    "TRANS": {
+     "observables": 21,
+     "succes": 4,
+     "taux": 0.1905
+    },
+    "DECIDE": {
+     "observables": 12,
+     "succes": 8,
+     "taux": 0.6667
+    },
+    "LOCATE": {
+     "observables": 50,
+     "succes": 26,
+     "taux": 0.52
+    },
+    "GROUP": {
+     "observables": 20,
+     "succes": 15,
+     "taux": 0.75
+    },
+    "SEQ": {
+     "observables": 23,
+     "succes": 10,
+     "taux": 0.4348
+    }
+   },
+   "par_atome": {
+    "∃": {
+     "observables": 50,
+     "succes": 26,
+     "taux": 0.52
+    },
+    "∆": {
+     "observables": 2,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "∼": {
+     "observables": 1,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "↗": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊙": {
+     "observables": 10,
+     "succes": 3,
+     "taux": 0.3
+    },
+    "⧖": {
+     "observables": 23,
+     "succes": 10,
+     "taux": 0.4348
+    },
+    "◇": {
+     "observables": 8,
+     "succes": 8,
+     "taux": 1.0
+    },
+    "№": {
+     "observables": 22,
+     "succes": 8,
+     "taux": 0.3636
+    },
+    "⊕": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊗": {
+     "observables": 21,
+     "succes": 4,
+     "taux": 0.1905
+    },
+    "λ": {
+     "observables": 2,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "⊞": {
+     "observables": 19,
+     "succes": 15,
+     "taux": 0.7895
+    },
+    "≍": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "≡": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    }
+   },
+   "jetons": 6617,
+   "mots_contenu": 3415,
+   "couverts_artefact": 1981,
+   "types_contenu": 1465,
+   "couverture": 0.0463,
+   "couverture_artefact": 0.5801,
+   "types_observables": 46,
+   "observables_hors_contenu": 0,
+   "observables_tous_jetons": 158,
+   "caracteres": 40000,
+   "description": "40 000 premiers caractères"
+  },
+  "corpus_fr_litterature": {
+   "observables": 136,
+   "succes": 65,
+   "taux": 0.4779,
+   "controles": {
+    "table_permutee": {
+     "nul": 0.132,
+     "p": 0.0037,
+     "min": 0.0,
+     "max": 0.5662,
+     "ecart_type": 0.1002,
+     "tirages": 10000
+    },
+    "atomes_melanges": {
+     "nul": 0.2183,
+     "p": 0.0001,
+     "min": 0.0882,
+     "max": 0.3603,
+     "ecart_type": 0.0335,
+     "tirages": 10000
+    },
+    "listes_melangees": {
+     "nul": 0.187,
+     "p": 0.0016,
+     "min": 0.0,
+     "max": 0.5588,
+     "ecart_type": 0.0879,
+     "tirages": 10000
+    },
+    "listes_echangees": {
+     "nul": 0.158,
+     "p": 0.006899,
+     "min": 0.0,
+     "max": 0.5662,
+     "ecart_type": 0.1063,
+     "tirages": 10000
+    }
+   },
+   "par_dhatu_predit": {
+    "COMM": {
+     "observables": 20,
+     "succes": 14,
+     "taux": 0.7
+    },
+    "ITER": {
+     "observables": 2,
+     "succes": 1,
+     "taux": 0.5
+    },
+    "TRANS": {
+     "observables": 29,
+     "succes": 2,
+     "taux": 0.069
+    },
+    "DECIDE": {
+     "observables": 3,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "LOCATE": {
+     "observables": 43,
+     "succes": 32,
+     "taux": 0.7442
+    },
+    "GROUP": {
+     "observables": 10,
+     "succes": 2,
+     "taux": 0.2
+    },
+    "SEQ": {
+     "observables": 29,
+     "succes": 14,
+     "taux": 0.4828
+    }
+   },
+   "par_atome": {
+    "∃": {
+     "observables": 43,
+     "succes": 32,
+     "taux": 0.7442
+    },
+    "∆": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "∼": {
+     "observables": 8,
+     "succes": 1,
+     "taux": 0.125
+    },
+    "↗": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊙": {
+     "observables": 20,
+     "succes": 14,
+     "taux": 0.7
+    },
+    "⧖": {
+     "observables": 29,
+     "succes": 14,
+     "taux": 0.4828
+    },
+    "◇": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "№": {
+     "observables": 2,
+     "succes": 1,
+     "taux": 0.5
+    },
+    "⊕": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊗": {
+     "observables": 29,
+     "succes": 2,
+     "taux": 0.069
+    },
+    "λ": {
+     "observables": 3,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "⊞": {
+     "observables": 2,
+     "succes": 1,
+     "taux": 0.5
+    },
+    "≍": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "≡": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    }
+   },
+   "jetons": 7113,
+   "mots_contenu": 3982,
+   "couverts_artefact": 2442,
+   "types_contenu": 1611,
+   "couverture": 0.0342,
+   "couverture_artefact": 0.6133,
+   "types_observables": 43,
+   "observables_hors_contenu": 0,
+   "observables_tous_jetons": 136,
+   "caracteres": 40000,
+   "description": "40 000 premiers caractères"
+  },
+  "_pool": {
+   "observables": 319,
+   "succes": 149,
+   "taux": 0.4671,
+   "controles": {
+    "table_permutee": {
+     "nul": 0.1557,
+     "p": 0.0012,
+     "min": 0.0,
+     "max": 0.5235,
+     "ecart_type": 0.084,
+     "tirages": 10000
+    },
+    "atomes_melanges": {
+     "nul": 0.186,
+     "p": 0.0001,
+     "min": 0.1066,
+     "max": 0.2821,
+     "ecart_type": 0.0206,
+     "tirages": 10000
+    },
+    "listes_melangees": {
+     "nul": 0.1596,
+     "p": 0.0001,
+     "min": 0.0,
+     "max": 0.4514,
+     "ecart_type": 0.0642,
+     "tirages": 10000
+    },
+    "listes_echangees": {
+     "nul": 0.1647,
+     "p": 0.0022,
+     "min": 0.0,
+     "max": 0.5141,
+     "ecart_type": 0.0863,
+     "tirages": 10000
+    }
+   },
+   "par_dhatu_predit": {
+    "COMM": {
+     "observables": 34,
+     "succes": 18,
+     "taux": 0.5294
+    },
+    "ITER": {
+     "observables": 29,
+     "succes": 9,
+     "taux": 0.3103
+    },
+    "TRANS": {
+     "observables": 56,
+     "succes": 11,
+     "taux": 0.1964
+    },
+    "DECIDE": {
+     "observables": 15,
+     "succes": 8,
+     "taux": 0.5333
+    },
+    "LOCATE": {
+     "observables": 96,
+     "succes": 59,
+     "taux": 0.6146
+    },
+    "GROUP": {
+     "observables": 35,
+     "succes": 20,
+     "taux": 0.5714
+    },
+    "SEQ": {
+     "observables": 54,
+     "succes": 24,
+     "taux": 0.4444
+    }
+   },
+   "par_atome": {
+    "∃": {
+     "observables": 96,
+     "succes": 59,
+     "taux": 0.6146
+    },
+    "∆": {
+     "observables": 2,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "∼": {
+     "observables": 10,
+     "succes": 1,
+     "taux": 0.1
+    },
+    "↗": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊙": {
+     "observables": 34,
+     "succes": 18,
+     "taux": 0.5294
+    },
+    "⧖": {
+     "observables": 54,
+     "succes": 24,
+     "taux": 0.4444
+    },
+    "◇": {
+     "observables": 8,
+     "succes": 8,
+     "taux": 1.0
+    },
+    "№": {
+     "observables": 29,
+     "succes": 9,
+     "taux": 0.3103
+    },
+    "⊕": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊗": {
+     "observables": 56,
+     "succes": 11,
+     "taux": 0.1964
+    },
+    "λ": {
+     "observables": 5,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "⊞": {
+     "observables": 25,
+     "succes": 19,
+     "taux": 0.76
+    },
+    "≍": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "≡": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    }
+   },
+   "caracteres": 89305,
+   "description": "les trois textes réunis",
+   "jetons": 15323,
+   "mots_contenu": 8208,
+   "couverts_artefact": 5004,
+   "types_contenu": 3139,
+   "types_observables": 60,
+   "couverture": 0.0389,
+   "couverture_artefact": 0.6096,
+   "observables_hors_contenu": 0,
+   "observables_tous_jetons": 319
+  }
+ },
+ "controle_constante": {
+  "atome": "∃",
+  "dhatu": "LOCATE",
+  "choix": "atome dominant le plus fréquent des observables réunies",
+  "frequence_atome_pool": 96,
+  "observables_pool": 319,
+  "taux": {
+   "udhr_fra": 0.04,
+   "corpus_fr": 0.1835,
+   "corpus_fr_litterature": 0.3162,
+   "_pool": 0.2288
+  },
+  "marge_dhatu": {
+   "udhr_fra": 0.04,
+   "corpus_fr": 0.1835,
+   "corpus_fr_litterature": 0.3162,
+   "_pool": 0.2288
+  },
+  "coherent": {
+   "udhr_fra": true,
+   "corpus_fr": true,
+   "corpus_fr_litterature": true,
+   "_pool": true
+  },
+  "meilleur_dhatu_constant": {
+   "dhatu": "SEQ",
+   "taux": 0.3292,
+   "note": "borne haute d'un prédicteur constant : toujours en dessous du taux observé"
+  }
+ },
+ "sensibilites": {
+  "sans_mots_multi": {
+   "note": "mots déclenchant 2 dhātu ou plus (après, avant, ordre) retirés",
+   "retires": 47,
+   "observables": 272,
+   "succes": 102,
+   "taux": 0.375,
+   "controles": {
+    "table_permutee": {
+     "nul": 0.1358,
+     "p": 0.0027,
+     "min": 0.0,
+     "max": 0.4412,
+     "ecart_type": 0.0698,
+     "tirages": 10000
+    }
+   },
+   "par_dhatu_predit": {
+    "COMM": {
+     "observables": 34,
+     "succes": 18,
+     "taux": 0.5294
+    },
+    "ITER": {
+     "observables": 29,
+     "succes": 9,
+     "taux": 0.3103
+    },
+    "TRANS": {
+     "observables": 56,
+     "succes": 11,
+     "taux": 0.1964
+    },
+    "DECIDE": {
+     "observables": 15,
+     "succes": 8,
+     "taux": 0.5333
+    },
+    "LOCATE": {
+     "observables": 67,
+     "succes": 30,
+     "taux": 0.4478
+    },
+    "GROUP": {
+     "observables": 17,
+     "succes": 2,
+     "taux": 0.1176
+    },
+    "SEQ": {
+     "observables": 54,
+     "succes": 24,
+     "taux": 0.4444
+    }
+   },
+   "par_atome": {
+    "∃": {
+     "observables": 67,
+     "succes": 30,
+     "taux": 0.4478
+    },
+    "∆": {
+     "observables": 2,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "∼": {
+     "observables": 10,
+     "succes": 1,
+     "taux": 0.1
+    },
+    "↗": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊙": {
+     "observables": 34,
+     "succes": 18,
+     "taux": 0.5294
+    },
+    "⧖": {
+     "observables": 54,
+     "succes": 24,
+     "taux": 0.4444
+    },
+    "◇": {
+     "observables": 8,
+     "succes": 8,
+     "taux": 1.0
+    },
+    "№": {
+     "observables": 29,
+     "succes": 9,
+     "taux": 0.3103
+    },
+    "⊕": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊗": {
+     "observables": 56,
+     "succes": 11,
+     "taux": 0.1964
+    },
+    "λ": {
+     "observables": 5,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "⊞": {
+     "observables": 7,
+     "succes": 1,
+     "taux": 0.1429
+    },
+    "≍": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "≡": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    }
+   }
+  },
+  "sans_cognats": {
+   "note": "mots présents dans les listes anglaises LEXIQUE retirés",
+   "retires": 24,
+   "taux_cognats": 0.1667,
+   "observables": 295,
+   "succes": 145,
+   "taux": 0.4915,
+   "controles": {
+    "table_permutee": {
+     "nul": 0.1505,
+     "p": 0.0005,
+     "min": 0.0,
+     "max": 0.5186,
+     "ecart_type": 0.0838,
+     "tirages": 10000
+    }
+   },
+   "par_dhatu_predit": {
+    "COMM": {
+     "observables": 27,
+     "succes": 16,
+     "taux": 0.5926
+    },
+    "ITER": {
+     "observables": 17,
+     "succes": 9,
+     "taux": 0.5294
+    },
+    "TRANS": {
+     "observables": 56,
+     "succes": 11,
+     "taux": 0.1964
+    },
+    "DECIDE": {
+     "observables": 15,
+     "succes": 8,
+     "taux": 0.5333
+    },
+    "LOCATE": {
+     "observables": 94,
+     "succes": 57,
+     "taux": 0.6064
+    },
+    "GROUP": {
+     "observables": 32,
+     "succes": 20,
+     "taux": 0.625
+    },
+    "SEQ": {
+     "observables": 54,
+     "succes": 24,
+     "taux": 0.4444
+    }
+   },
+   "par_atome": {
+    "∃": {
+     "observables": 94,
+     "succes": 57,
+     "taux": 0.6064
+    },
+    "∆": {
+     "observables": 2,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "∼": {
+     "observables": 10,
+     "succes": 1,
+     "taux": 0.1
+    },
+    "↗": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊙": {
+     "observables": 27,
+     "succes": 16,
+     "taux": 0.5926
+    },
+    "⧖": {
+     "observables": 54,
+     "succes": 24,
+     "taux": 0.4444
+    },
+    "◇": {
+     "observables": 8,
+     "succes": 8,
+     "taux": 1.0
+    },
+    "№": {
+     "observables": 17,
+     "succes": 9,
+     "taux": 0.5294
+    },
+    "⊕": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊗": {
+     "observables": 56,
+     "succes": 11,
+     "taux": 0.1964
+    },
+    "λ": {
+     "observables": 5,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "⊞": {
+     "observables": 22,
+     "succes": 19,
+     "taux": 0.8636
+    },
+    "≍": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "≡": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    }
+   }
+  },
+  "niveau_type": {
+   "note": "un type = un mot, première occurrence ; rompt la répétition des jetons",
+   "observables": 60,
+   "succes": 23,
+   "taux": 0.3833,
+   "controles": {
+    "table_permutee": {
+     "nul": 0.1501,
+     "p": 0.0002,
+     "min": 0.0,
+     "max": 0.3833,
+     "ecart_type": 0.0592,
+     "tirages": 10000
+    }
+   },
+   "par_dhatu_predit": {
+    "COMM": {
+     "observables": 8,
+     "succes": 3,
+     "taux": 0.375
+    },
+    "ITER": {
+     "observables": 4,
+     "succes": 2,
+     "taux": 0.5
+    },
+    "TRANS": {
+     "observables": 8,
+     "succes": 2,
+     "taux": 0.25
+    },
+    "DECIDE": {
+     "observables": 4,
+     "succes": 1,
+     "taux": 0.25
+    },
+    "LOCATE": {
+     "observables": 18,
+     "succes": 8,
+     "taux": 0.4444
+    },
+    "GROUP": {
+     "observables": 10,
+     "succes": 3,
+     "taux": 0.3
+    },
+    "SEQ": {
+     "observables": 8,
+     "succes": 4,
+     "taux": 0.5
+    }
+   },
+   "par_atome": {
+    "∃": {
+     "observables": 18,
+     "succes": 8,
+     "taux": 0.4444
+    },
+    "∆": {
+     "observables": 1,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "∼": {
+     "observables": 5,
+     "succes": 1,
+     "taux": 0.2
+    },
+    "↗": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊙": {
+     "observables": 8,
+     "succes": 3,
+     "taux": 0.375
+    },
+    "⧖": {
+     "observables": 8,
+     "succes": 4,
+     "taux": 0.5
+    },
+    "◇": {
+     "observables": 1,
+     "succes": 1,
+     "taux": 1.0
+    },
+    "№": {
+     "observables": 4,
+     "succes": 2,
+     "taux": 0.5
+    },
+    "⊕": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "⊗": {
+     "observables": 8,
+     "succes": 2,
+     "taux": 0.25
+    },
+    "λ": {
+     "observables": 2,
+     "succes": 0,
+     "taux": 0.0
+    },
+    "⊞": {
+     "observables": 5,
+     "succes": 2,
+     "taux": 0.4
+    },
+    "≍": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    },
+    "≡": {
+     "observables": 0,
+     "succes": 0,
+     "taux": null
+    }
+   }
+  },
+  "cles_normalisees": {
+   "note": "clés de bord réparées et doublons fusionnés par moyenne ; population mots de contenu (la variante tous jetons est réunie)",
+   "formes_normalisees": 22842,
+   "mots_contenu": {
+    "resultats": {
+     "udhr_fra": {
+      "observables": 33,
+      "succes": 10,
+      "taux": 0.303,
+      "controles": {
+       "table_permutee": {
+        "nul": 0.1943,
+        "p": 0.250475,
+        "min": 0.0,
+        "max": 0.7879,
+        "ecart_type": 0.1644,
+        "tirages": 10000
+       }
+      },
+      "par_dhatu_predit": {
+       "COMM": {
+        "observables": 12,
+        "succes": 1,
+        "taux": 0.0833
+       },
+       "ITER": {
+        "observables": 5,
+        "succes": 0,
+        "taux": 0.0
+       },
+       "TRANS": {
+        "observables": 6,
+        "succes": 5,
+        "taux": 0.8333
+       },
+       "DECIDE": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null
+       },
+       "LOCATE": {
+        "observables": 2,
+        "succes": 0,
+        "taux": 0.0
+       },
+       "GROUP": {
+        "observables": 5,
+        "succes": 3,
+        "taux": 0.6
+       },
+       "SEQ": {
+        "observables": 3,
+        "succes": 1,
+        "taux": 0.3333
+       }
+      },
+      "par_atome": {
+       "∃": {
+        "observables": 2,
+        "succes": 0,
+        "taux": 0.0
+       },
+       "∆": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null
+       },
+       "∼": {
+        "observables": 1,
+        "succes": 0,
+        "taux": 0.0
+       },
+       "↗": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null
+       },
+       "⊙": {
+        "observables": 12,
+        "succes": 1,
+        "taux": 0.0833
+       },
+       "⧖": {
+        "observables": 3,
+        "succes": 1,
+        "taux": 0.3333
+       },
+       "◇": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null
+       },
+       "№": {
+        "observables": 5,
+        "succes": 0,
+        "taux": 0.0
+       },
+       "⊕": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null
+       },
+       "⊗": {
+        "observables": 6,
+        "succes": 5,
+        "taux": 0.8333
+       },
+       "λ": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null
+       },
+       "⊞": {
+        "observables": 4,
+        "succes": 3,
+        "taux": 0.75
+       },
+       "≍": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null
+       },
+       "≡": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null
+       }
+      },
+      "mots_population": 811,
+      "couverture": 0.0407
+     },
+     "corpus_fr": {
+      "observables": 180,
+      "succes": 74,
+      "taux": 0.4111,
+      "controles": {
+       "table_permutee": {
+        "nul": 0.1697,
+        "p": 0.003,
+        "min": 0.0,
+        "max": 0.4889,
+        "ecart_type": 0.0791,
+        "tirages": 10000
+       }
+      },
+      "par_dhatu_predit": {
+       "COMM": {
+        "observables": 15,
+        "succes": 3,
+        "taux": 0.2
+       },
+       "ITER": {
+        "observables": 22,
+        "succes": 8,
+        "taux": 0.3636
+       },
+       "TRANS": {
+        "observables": 21,
+        "succes": 4,
+        "taux": 0.1905
+       },
+       "DECIDE": {
+        "observables": 12,
+        "succes": 8,
+        "taux": 0.6667
+       },
+       "LOCATE": {
+        "observables": 50,
+        "succes": 22,
+        "taux": 0.44
+       },
+       "GROUP": {
+        "observables": 33,
+        "succes": 15,
+        "taux": 0.4545
+       },
+       "SEQ": {
+        "observables": 27,
+        "succes": 14,
+        "taux": 0.5185
+       }
+      },
+      "par_atome": {
+       "∃": {
+        "observables": 50,
+        "succes": 22,
+        "taux": 0.44
+       },
+       "∆": {
+        "observables": 2,
+        "succes": 0,
+        "taux": 0.0
+       },
+       "∼": {
+        "observables": 1,
+        "succes": 0,
+        "taux": 0.0
+       },
+       "↗": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null
+       },
+       "⊙": {
+        "observables": 15,
+        "succes": 3,
+        "taux": 0.2
+       },
+       "⧖": {
+        "observables": 27,
+        "succes": 14,
+        "taux": 0.5185
+       },
+       "◇": {
+        "observables": 8,
+        "succes": 8,
+        "taux": 1.0
+       },
+       "№": {
+        "observables": 22,
+        "succes": 8,
+        "taux": 0.3636
+       },
+       "⊕": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null
+       },
+       "⊗": {
+        "observables": 21,
+        "succes": 4,
+        "taux": 0.1905
+       },
+       "λ": {
+        "observables": 2,
+        "succes": 0,
+        "taux": 0.0
+       },
+       "⊞": {
+        "observables": 32,
+        "succes": 15,
+        "taux": 0.4688
+       },
+       "≍": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null
+       },
+       "≡": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null
+       }
+      },
+      "mots_population": 3415,
+      "couverture": 0.0527
+     },
+     "corpus_fr_litterature": {
+      "observables": 208,
+      "succes": 65,
+      "taux": 0.3125,
+      "controles": {
+       "table_permutee": {
+        "nul": 0.1376,
+        "p": 0.10429,
+        "min": 0.0,
+        "max": 0.5865,
+        "ecart_type": 0.1077,
+        "tirages": 10000
+       }
+      },
+      "par_dhatu_predit": {
+       "COMM": {
+        "observables": 25,
+        "succes": 14,
+        "taux": 0.56
+       },
+       "ITER": {
+        "observables": 2,
+        "succes": 1,
+        "taux": 0.5
+       },
+       "TRANS": {
+        "observables": 29,
+        "succes": 2,
+        "taux": 0.069
+       },
+       "DECIDE": {
+        "observables": 3,
+        "succes": 0,
+        "taux": 0.0
+       },
+       "LOCATE": {
+        "observables": 47,
+        "succes": 23,
+        "taux": 0.4894
+       },
+       "GROUP": {
+        "observables": 64,
+        "succes": 2,
+        "taux": 0.0312
+       },
+       "SEQ": {
+        "observables": 38,
+        "succes": 23,
+        "taux": 0.6053
+       }
+      },
+      "par_atome": {
+       "∃": {
+        "observables": 47,
+        "succes": 23,
+        "taux": 0.4894
+       },
+       "∆": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null
+       },
+       "∼": {
+        "observables": 8,
+        "succes": 1,
+        "taux": 0.125
+       },
+       "↗": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null
+       },
+       "⊙": {
+        "observables": 25,
+        "succes": 14,
+        "taux": 0.56
+       },
+       "⧖": {
+        "observables": 38,
+        "succes": 23,
+        "taux": 0.6053
+       },
+       "◇": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null
+       },
+       "№": {
+        "observables": 2,
+        "succes": 1,
+        "taux": 0.5
+       },
+       "⊕": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null
+       },
+       "⊗": {
+        "observables": 29,
+        "succes": 2,
+        "taux": 0.069
+       },
+       "λ": {
+        "observables": 3,
+        "succes": 0,
+        "taux": 0.0
+       },
+       "⊞": {
+        "observables": 56,
+        "succes": 1,
+        "taux": 0.0179
+       },
+       "≍": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null
+       },
+       "≡": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null
+       }
+      },
+      "mots_population": 3982,
+      "couverture": 0.0522
+     },
+     "_pool": {
+      "observables": 421,
+      "succes": 149,
+      "taux": 0.3539,
+      "controles": {
+       "table_permutee": {
+        "nul": 0.1558,
+        "p": 0.017498,
+        "min": 0.0,
+        "max": 0.4964,
+        "ecart_type": 0.0808,
+        "tirages": 10000
+       }
+      },
+      "par_dhatu_predit": {
+       "COMM": {
+        "observables": 52,
+        "succes": 18,
+        "taux": 0.3462
+       },
+       "ITER": {
+        "observables": 29,
+        "succes": 9,
+        "taux": 0.3103
+       },
+       "TRANS": {
+        "observables": 56,
+        "succes": 11,
+        "taux": 0.1964
+       },
+       "DECIDE": {
+        "observables": 15,
+        "succes": 8,
+        "taux": 0.5333
+       },
+       "LOCATE": {
+        "observables": 99,
+        "succes": 45,
+        "taux": 0.4545
+       },
+       "GROUP": {
+        "observables": 102,
+        "succes": 20,
+        "taux": 0.1961
+       },
+       "SEQ": {
+        "observables": 68,
+        "succes": 38,
+        "taux": 0.5588
+       }
+      },
+      "par_atome": {
+       "∃": {
+        "observables": 99,
+        "succes": 45,
+        "taux": 0.4545
+       },
+       "∆": {
+        "observables": 2,
+        "succes": 0,
+        "taux": 0.0
+       },
+       "∼": {
+        "observables": 10,
+        "succes": 1,
+        "taux": 0.1
+       },
+       "↗": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null
+       },
+       "⊙": {
+        "observables": 52,
+        "succes": 18,
+        "taux": 0.3462
+       },
+       "⧖": {
+        "observables": 68,
+        "succes": 38,
+        "taux": 0.5588
+       },
+       "◇": {
+        "observables": 8,
+        "succes": 8,
+        "taux": 1.0
+       },
+       "№": {
+        "observables": 29,
+        "succes": 9,
+        "taux": 0.3103
+       },
+       "⊕": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null
+       },
+       "⊗": {
+        "observables": 56,
+        "succes": 11,
+        "taux": 0.1964
+       },
+       "λ": {
+        "observables": 5,
+        "succes": 0,
+        "taux": 0.0
+       },
+       "⊞": {
+        "observables": 92,
+        "succes": 19,
+        "taux": 0.2065
+       },
+       "≍": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null
+       },
+       "≡": {
+        "observables": 0,
+        "succes": 0,
+        "taux": null
+       }
+      },
+      "mots_population": 8208,
+      "couverture": 0.0513
+     }
+    }
+   },
+   "tous_jetons": {
+    "observables": 620,
+    "succes": 149,
+    "taux": 0.2403,
+    "controles": {
+     "table_permutee": {
+      "nul": 0.1909,
+      "p": 0.291771,
+      "min": 0.0,
+      "max": 0.5371,
+      "ecart_type": 0.0891,
+      "tirages": 10000
+     }
+    },
+    "par_dhatu_predit": {
+     "COMM": {
+      "observables": 52,
+      "succes": 18,
+      "taux": 0.3462
+     },
+     "ITER": {
+      "observables": 75,
+      "succes": 9,
+      "taux": 0.12
+     },
+     "TRANS": {
+      "observables": 56,
+      "succes": 11,
+      "taux": 0.1964
+     },
+     "DECIDE": {
+      "observables": 37,
+      "succes": 8,
+      "taux": 0.2162
+     },
+     "LOCATE": {
+      "observables": 179,
+      "succes": 45,
+      "taux": 0.2514
+     },
+     "GROUP": {
+      "observables": 153,
+      "succes": 20,
+      "taux": 0.1307
+     },
+     "SEQ": {
+      "observables": 68,
+      "succes": 38,
+      "taux": 0.5588
+     }
+    },
+    "par_atome": {
+     "∃": {
+      "observables": 179,
+      "succes": 45,
+      "taux": 0.2514
+     },
+     "∆": {
+      "observables": 24,
+      "succes": 0,
+      "taux": 0.0
+     },
+     "∼": {
+      "observables": 10,
+      "succes": 1,
+      "taux": 0.1
+     },
+     "↗": {
+      "observables": 0,
+      "succes": 0,
+      "taux": null
+     },
+     "⊙": {
+      "observables": 52,
+      "succes": 18,
+      "taux": 0.3462
+     },
+     "⧖": {
+      "observables": 68,
+      "succes": 38,
+      "taux": 0.5588
+     },
+     "◇": {
+      "observables": 8,
+      "succes": 8,
+      "taux": 1.0
+     },
+     "№": {
+      "observables": 75,
+      "succes": 9,
+      "taux": 0.12
+     },
+     "⊕": {
+      "observables": 0,
+      "succes": 0,
+      "taux": null
+     },
+     "⊗": {
+      "observables": 56,
+      "succes": 11,
+      "taux": 0.1964
+     },
+     "λ": {
+      "observables": 5,
+      "succes": 0,
+      "taux": 0.0
+     },
+     "⊞": {
+      "observables": 92,
+      "succes": 19,
+      "taux": 0.2065
+     },
+     "≍": {
+      "observables": 51,
+      "succes": 0,
+      "taux": 0.0
+     },
+     "≡": {
+      "observables": 0,
+      "succes": 0,
+      "taux": null
+     }
+    },
+    "mots_population": 15323,
+    "couverture": 0.0405
+   }
+  }
+ },
+ "reproductibilite": {
+  "executions": 2,
+  "identiques": true,
+  "taux": [
+   0.4671,
+   0.4671
+  ],
+  "p_table": [
+   0.0012,
+   0.0012
+  ],
+  "note": "deux appels indépendants du banc, même graine"
+ }
+}

@@ -7,14 +7,14 @@
 | Identifiant | `633dfc38-d48d-4cdb-8719-4d05b1441f30` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-03 22:25 |
-| Durée | 0.7 h |
+| Durée | 0.8 h |
 | Tours | 2 |
-| Messages | 194 |
-| Appels d'outils | 204 |
+| Messages | 219 |
+| Appels d'outils | 229 |
 | Fichiers touchés | 10 |
-| Commandes | 128 |
+| Commandes | 144 |
 | Sous-agents | 2 |
-| Commits | 1 |
+| Commits | 3 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -67,7 +67,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 
 ### Tour 2 — vas-y librement jusqu'à demain 8h00. Tu as un budget boosté, donc ne tient pas compte des limitations de tarif, même si  … [141 caractères tronqués]
 
-*193 appels d'outils.* Actions notables :
+*218 appels d'outils.* Actions notables :
 
 - bash — Check time, git status and last commits
 - bash — Check session status and GPU availability
@@ -83,11 +83,11 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - job_output
 - bash — Find virtualenv with torch
 - bash — Probe python interpreters for torch
-- … et 151 autres
+- … et 171 autres
 
 **Synthèse produite :**
 
-⏵ Committing the 3B probe result with its state line
+⏵ Committing the French bridge result with its own state line
 
 ## 3. Travail accompli
 
@@ -96,14 +96,14 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 | Fichier | Écritures | Éditions |
 |---|---|---|
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 0 | 8 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md` | 0 | 9 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_travail.py` | 0 | 12 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r21_gist.py` | 3 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/table_14_7_controle.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_courbe.py` | 1 | 5 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-sonde-atomes-3b.md` | 0 | 3 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md` | 0 | 3 |
-| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r21-gist.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r21-gist.md` | 1 | 3 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-memoire-horizon.md` | 1 | 0 |
 
 ### Sous-agents lancés
@@ -153,7 +153,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - **T2** Aggregate memory results with graceful keys
 - **T2** Check subagent output files
 - **T2** Peek at 3B probe results
-- … et 88 autres
+- … et 104 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -231,6 +231,14 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - **T2** `Loading weights:  83%|████████▎ | 242/290 [00:00<00:00, 1201.96it/s]`
 - **T2** `Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1218.02it/s]`
 - **T2** `[still running after 60000ms; moved to background job bash-227]`
+- **T2** `d3e7fc4bb N6.2 — les 7 dhātu sont dans z d'un 3B (R² +0,239, p 0,001, couche 30, FR→EN) et la table 14→7 bat 500 regroupements au hasard dès L12 ; les 14 atomes restent partiels (+0,110)`
+- **T2** `- **Closed-book** : **0 % de bonnes réponses, 100 % de refus** (« inconnu ») — sans le texte, le`
+- **T2** `- **Wrong-gist** : **0 % de bonnes réponses et 96,7 % de codes inventés** — le modèle répond avec le`
+- **T2** `- **Citation** : **90,0 %** dans le gist, **10,0 %** dans le document entier (fait en § 2), **66,7 %**`
+- **T2** `- **Coût** : `gist` ≈ **12,2 %** des jetons de `full2` — la comparaison est à budget, pas seulement à`
+- **T2** `horizon-k8-s0.json gelé R² -2.519 r +0.109 | entr R² -0.810 r +0.099`
+- **T2** `horizon-k8-s1.json gelé R² -2.569 r +0.092 | entr R² -3.559 r +0.044`
+- **T2** `horizon-k8-s2.json gelé R² -1.980 r +0.074 | entr R² -13.898 r +0.050`
 
 ## 5. Erreurs rencontrées
 
@@ -252,4 +260,6 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 ## 6. Commits
 
 - N6.2 — les 7 dhātu sont dans z d'un 3B (R² +0,239, p 0,001, couche 30, FR→EN) et la table 14→7 bat 500 regroupements au hasard dès L12 ; les 14 atomes restent p
+- N6.7 — le pont dhātu × V14 tient en français sans décomposeur anglais : 0,4671 contre 0,1557 (p 0,0012, 319 observables) ; clés réparées 0,3539 (p 0,0175)" -m "
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ps aux | grep -E "session_report|journal_auto|archive_sessions|git commit" | grep -v grep | awk '{print $1
 

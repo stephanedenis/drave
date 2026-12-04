@@ -7,12 +7,12 @@
 | Identifiant | `33313e24-442c-46d5-acef-7a5b38ba57cc` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-03 22:33 |
-| Durée | 0.5 h |
+| Durée | 0.7 h |
 | Tours | 2 |
-| Messages | 27 |
-| Appels d'outils | 33 |
+| Messages | 36 |
+| Appels d'outils | 48 |
 | Fichiers touchés | 0 |
-| Commandes | 29 |
+| Commandes | 43 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
@@ -83,6 +83,28 @@ La courbe de Pareto est excellente :
 
 ### Tour 2 — maintenant, un 3e repo, pour m'apprendre le mandarin. caractères simplifiés, pin-yin en dessous avec annotation de tons  … [58 caractères tronqués]
 
+*15 appels d'outils.* Actions notables :
+
+- bash — Check environment, GitHub auth, Chinese fonts
+- bash — Check font tooling and Inter asset
+- web_search
+- bash — Inspect French HSK 1 dataset structure
+- bash — Find HSK 1 JSON path and license
+- bash — Download and inspect HSK 1 word list
+- bash — Download Noto Sans SC variable font
+- bash — Probe frequency list and HSK sources
+- bash — Inspect HSK 1 entries and character count
+- bash — Create ziyin repo and check GitHub name
+- bash — Check repo name and Python
+- bash — Install Python deps and test pinyin
+- bash — Test frequency and tone conversion
+- bash — Check pinyin strings without spaces
+- … et 1 autres
+
+**Synthèse produite :**
+
+⏵ Préparation du troisième dépôt : annotations de mandarin
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
@@ -121,6 +143,18 @@ La courbe de Pareto est excellente :
 - **T1** Load Lexique and sanity-check shaping
 - **T1** Run lexicon audit of ligature errors
 - **T1** Refined audit with categories and Pareto
+- **T2** Check environment, GitHub auth, Chinese fonts
+- **T2** Check font tooling and Inter asset
+- **T2** Inspect French HSK 1 dataset structure
+- **T2** Find HSK 1 JSON path and license
+- **T2** Download and inspect HSK 1 word list
+- **T2** Download Noto Sans SC variable font
+- **T2** Probe frequency list and HSK sources
+- **T2** Inspect HSK 1 entries and character count
+- **T2** Create ziyin repo and check GitHub name
+- **T2** Check repo name and Python
+- **T2** Install Python deps and test pinyin
+- … et 3 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -248,8 +282,9 @@ La courbe de Pareto est excellente :
 
 ## 5. Erreurs rencontrées
 
-2 sorties en erreur ou divergentes. Les premières :
+3 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : jeu 03 déc 2026 22:33:40 EST --- gitmodules [submodule "tools/docwatch"] 	path = tools/docwatch 	url = https://github.com/stephanedenis/docwatch.git [submodule "tools/structures"] 	path = tools/struct
 - **T1** : tables: ['GDEF', 'GPOS', 'GSUB', 'GlyphOrder', 'OS/2', 'STAT', 'cmap', 'gasp', 'glyf', 'head', 'hhea', 'hmtx', 'loca', 'maxp', 'name', 'post', 'prep'] glyphes: 1010 GSUB features: ['calt', 'ccmp', 'cl
+- **T2** : pypinyin 0.55.0 wordfreq ok 你好 [['ni3'], ['hao3']] 谢谢 [['xie4'], ['xie4']] 银行 [['yin2'], ['hang2']] 行走 [['xing2'], ['zou3']] 音乐 [['yin1'], ['yue4']] 快乐 [['kuai4'], ['le4']] 重要 [['zhong4'], ['yao4']] 重
 
