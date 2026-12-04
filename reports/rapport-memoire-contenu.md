@@ -73,9 +73,9 @@ ici), 3 graines :
 |---:|---:|---:|---:|
 | 1 | 0,725 | **0,977** | 0,71 / 0,98 |
 | 2 | 0,156 | **0,281** | 0,10 / 0,23 |
-| tampon k=2 | 0,392 | **0,535** | 0,35 / 0,50 |
+| tampon k=2 | 0,392 | **0,510** | 0,35 / 0,48 |
 
-**Lecture.** Le 3B lit le contenu **beaucoup mieux** : +0,25 à k=1, +0,13 à k=2, +0,14 avec le tampon.
+**Lecture.** Le 3B lit le contenu **beaucoup mieux** : +0,25 à k=1, +0,13 à k=2, +0,12 avec le tampon.
 Normalisé au-dessus du hasard, le contenu à k=2 passe de **0,10** à **0,23** — **2,3×**. C'est une
 différence de **représentation** : la taille ne portait pas le **scalaire** (N5-k-scala : la parité
 revenait à gain calibré), elle porte le **contenu**. Un identifiant de 16 classes trouve dans l'état

@@ -8579,3 +8579,181 @@ started background job bash-679
 ⏵ Le filtre sur le 0,5B, et deux graines de plus pour le tampon du 3B
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && CUDA_VISIBLE_DEVICES=0 nohup /home/stephane/Data13TB/stephane/gpu-env/bin/python tools/r21_filtre.py --modele /home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots/7ae557604adf67be50417f59c2c2f167def9a … [220 caractères tronqués]`
+
+  ```
+filtre 0.5B lancé
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  34%|███▍      | 100/290 [00:00<00:00, 991.08it/s]Loading weights:  69%|██████▉   | 200/290 [00:00<00:00, 897.42it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 880.33it/s]
+modèle chargé · 30 documents · bras ['filtre', 'filtre_section', 'bm25', 'bm25_top3', 'full', 'closed_book']
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > work/memoire/contenu-3b-buf.sh <<'EOF'\n#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet\nexport CUDA_VISIBLE_DEVICES=1\nPY=/home/stephane/Data13TB/stephane/gpu-env/bin/python\nM=/home/stephane/IA/cache/h … [618 caractères tronqués]`
+
+  ```
+started background job bash-681
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; git log --oneline -1; tail -9 work/memoire/r21-filtre-05b.log 2>/dev/null | head -8; ls work/memoire/contenu-3b-tampon-*.json 2>/dev/null | wc -l", "description": "Check the 0.5B filter and the buffer seeds"}`
+
+  ```
+12:22
+f22fb19b4 R2.1 (réplication du filtre) — 60 documents : filtre 88,3 %, bm25_top3 98,3 %, document entier 10,0 % ; instrument 30/30 sur les deux graines
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  34%|███▍      | 100/290 [00:00<00:00, 991.08it/s]Loading weights:  69%|██████▉   | 200/290 [00:00<00:00, 897.42it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 880.33it/s]
+modèle chargé · 30 documents · bras ['filtre', 'filtre_section', 'bm25', 'bm25_top3', 'full', 'closed_book']
+  5/30 documents
+  10/30 documents
+  15/30 documents
+1
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for i in $(seq 1 12); do [ -f reports/r21-filtre-05b.json ] && break; sleep 5; done; date +%H:%M; sed -n '/| bras |/,$p' work/memoire/r21-filtre-05b.log | head -9", "description": "Read the 0.5B filter results"}`
+
+  ```
+12:23
+| bras | correct | citation §2 | code inventé | refus | jetons |
+|---|---:|---:|---:|---:|---:|
+| filtre | 1.000 | 0.000 | 0.000 | 0.000 | 118 |
+| filtre_section | 0.967 | 0.000 | 0.000 | 0.000 | 493 |
+| bm25 | 1.000 | 0.000 | 0.000 | 0.000 | 118 |
+| bm25_top3 | 0.733 | 0.000 | 0.233 | 0.000 | 168 |
+| full | 0.533 | 0.000 | 0.433 | 0.000 | 4823 |
+| closed_book | 0.000 | 0.000 | 0.000 | 0.000 | 100 |
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json,glob,statistics as st\nfor f in sorted(glob.glob('work/memoire/contenu-3b-tampon-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'gelé %.3f | entr %.3f'%(d['gele_exactitude'],d['entraine_exact … [94 caractères tronqués]`
+
+  ```
+contenu-3b-tampon-k2-s0.json gelé 0.535 | entr 0.602
+contenu-3b-tampon-k2-s1.json gelé 0.518 | entr 0.598
+f22fb19b4 R2.1 (réplication du filtre) — 60 documents : filtre 88,3 %, bm25_top3 98,3 %, document entier 10,0 % ; instrument 30/30 sur les deux graines
+12:23
+  ```
+
+- **bash** `{"command": "ps aux | grep -E \"session_report|journal_auto|git commit\" | grep -v grep | awk '{print $11, $12}' | head -3; date +%H:%M", "description": "Check the content commit hook"}`
+
+  ```
+bash -c
+git commit
+python3 tools/session_report.py
+12:23
+  ```
+
+- **job_output** `{"job_id": "bash-679", "timeout_ms": 240000, "wait": true}`
+
+  ```
+f22fb19b4 R2.1 (réplication du filtre) — 60 documents : filtre 88,3 %, bm25_top3 98,3 %, document entier 10,0 % ; instrument 30/30 sur les deux graines
+ M docs/pilotage/en-cours.md
+ M reports/INDEX.md
+ M reports/README.md
+ M reports/rapport-memoire-contenu.md
+  ✅ index : aucun fait stagé sans état
+EXIT 0
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -1; git status --short | head -4; date +%H:%M", "description": "Verify the content commit"}`
+
+  ```
+3b4f0c2fd N5-contenu (3B) — la taille porte le contenu : 0,977 (k=1) et 0,281 (k=2) contre 0,725 et 0,156 pour le 0,5B ; le tampon 0,535 contre 0,392
+ m tools/structures
+?? reports/r21-filtre-05b.json
+12:24
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for i in $(seq 1 10); do [ -f work/memoire/contenu-3b-tampon-k2-s2.json ] && break; sleep 5; done; python3 -c \"\nimport json,glob,statistics as st\nds=[json.load(open(f)) for f in glob.glob('work/memoire/contenu-3b-tampon-*.json')]\ … [184 caractères tronqués]`
+
+  ```
+n=3 gelé 0.510 entr 0.620
+  ```
+
+### 👤 Utilisateur
+
+background job bash-681 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > work/memoire/contenu-3b-buf.sh <<'EOF'
+#!/bin/bash
+set -u
+cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet
+export CUDA_VISIBLE_DEVICES=1
+PY=/home/stephane/Data13TB/stephane/gpu-env/bin/python
+M=/home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/aa8e72537993ba99e69dfaafa59ed015b17504d1
+for s in 1 2; do
+  echo "=== contenu-3b-tampon-k2-s${s} $(date +%H:%M:%S)"
+  $PY tools/memoire_contenu.py --modele $M --dtype bfloat16 --retard 2 --graine $s --tampon \
+      --permutations-controle 5 --apparie --json work/memoire/contenu-3b-tampon-k2-s${s}.json 2>&1 | grep -E "gelé|entraîné|résumé"
+done
+echo "=== FIN"
+EOF
+chmod +x work/memoire/contenu-3b-buf.sh && bash work/memoire/contenu-3b-buf.sh 2>&1 | tail -20) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cp work/memoire/contenu-3b-tampon-k2-s1.json work/memoire/contenu-3b-tampon-k2-s2.json reports/memoire-contenu-3b/ && python3 - <<'PYEOF'\nimport json, glob, statistics as st, pathlib\nrows = {}\nfor f in sorted(glob.glob('reports/me … [2057 caractères tronqués]`
+
+  ```
+{'k': 1, 'tampon': False, 'n': 3, 'gele_moyen': 0.9766, 'gele_ecart': 0.0174, 'entraine_moyen': 0.9622, 'entraine_ecart': 0.0473}
+{'k': 2, 'tampon': False, 'n': 3, 'gele_moyen': 0.2806, 'gele_ecart': 0.009, 'entraine_moyen': 0.2266, 'entraine_ecart': 0.0423}
+{'k': 2, 'tampon': True, 'n': 3, 'gele_moyen': 0.5098, 'gele_ecart': 0.0301, 'entraine_moyen': 0.6198, 'entraine_ecart': 0.035}
+ok
+12:> **0,281** (k=2), contre **0,725** et **0,156** pour le 0,5B — la représentation plus riche porte
+75:| 2 | 0,156 | **0,281** | 0,10 / 0,23 |
+76:| tampon k=2 | 0,392 | **0,510** | 0,35 / 0,48 |
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"0,535\\|0,14 avec\" reports/rapport-memoire-contenu.md; echo \"---\"; sed -n 66,90p reports/rapport-memoire-contenu.md", "description": "Check remaining buffer references"}`
+
+  ```
+---
+### 3 bis. Le 3B : la taille porte le contenu (ajouté le 04/12)
+
+Le même banc sur **Qwen2.5-3B-Instruct** (bf16 ; l'injection est l'**embarquement du jeton**, donc à
+l'échelle du modèle, sans gain à choisir — le contrôle de précision de N5-k-scala ne s'applique pas
+ici), 3 graines :
+
+| k | 0,5B (fp32) | 3B (bf16) | au-dessus du hasard (0,5B / 3B) |
+|---:|---:|---:|---:|
+| 1 | 0,725 | **0,977** | 0,71 / 0,98 |
+| 2 | 0,156 | **0,281** | 0,10 / 0,23 |
+| tampon k=2 | 0,392 | **0,510** | 0,35 / 0,48 |
+
+**Lecture.** Le 3B lit le contenu **beaucoup mieux** : +0,25 à k=1, +0,13 à k=2, +0,12 avec le tampon.
+Normalisé au-dessus du hasard, le contenu à k=2 passe de **0,10** à **0,23** — **2,3×**. C'est une
+différence de **représentation** : la taille ne portait pas le **scalaire** (N5-k-scala : la parité
+revenait à gain calibré), elle porte le **contenu**. Un identifiant de 16 classes trouve dans l'état
+d'un 3B un code plus riche que dans celui d'un 0,5B.
+
+**Ce que cela change pour la lecture.** La mémoire d'une **entité** n'est pas hors de portée par
+principe : elle est hors de portée à 0,5B, et le 3B la lit deux fois mieux à deux pas. Le levier de
+R2.1 (le filtre d'entités) reste le bon
+… [177 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-r21-gist.md')\ns = p.read_text()\ns = s.replace(\"`full` **0,067** ; instrument **30/30**. Réunis sur **60 documents** : filtre **0,883**, `bm25_top3`\\n**0,983** … [874 caractères tronqués]`
+
+  ```
+ok
+75:### 3 bis. Le 0,5 B — un contre-exemple de taille (ajouté le 04/12)
+87:**Lecture.** Le 0,5 B fait **mieux** que le 3 B sur `full2` (0,533 contre 0,133) et **pareil** sur le
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"r21-filtre-05b\" reports/rapport-r21-gist.md; grep -n \"Le filtre est\" reports/rapport-r21-gist.md", "description": "Check whether the 0.5B filter paragraph was inserted"}`
+
+  ```
+176:**Le 0,5 B.** Le même banc sur Qwen2.5-0.5B ([`r21-filtre-05b.json`](r21-filtre-05b.json)) :
+178:**0 % de citation**. Le filtre est **indépendant du modèle** ; le contexte long fait **moins** de mal
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text()\nold = \"un **filtre d'entités** classique fait **88,3 %** à **118 jetons** sans oracle (deux graines), contre **10,0 %** au docume … [1071 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 906 fiche(s) · 1388 JSON · 136 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit du filtre 0,5B et du tampon 3B
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/r21-filtre-05b.json reports/rapport-r21-gist.md reports/rapport-memoire-contenu.md reports/memoire-contenu-3b.json reports/memoire-contenu-3b/ reports/README.md reports/INDEX.md docs/pilotage/en-cours.md && git commit … [455 caractères tronqués]`
+
+  ```
+started background job bash-693
+  ```
+

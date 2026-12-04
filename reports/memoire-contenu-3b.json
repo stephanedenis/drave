@@ -28,11 +28,11 @@
   {
    "k": 2,
    "tampon": true,
-   "n": 1,
-   "gele_moyen": 0.5352,
-   "gele_ecart": 0.0,
-   "entraine_moyen": 0.6016,
-   "entraine_ecart": 0.0
+   "n": 3,
+   "gele_moyen": 0.5098,
+   "gele_ecart": 0.0301,
+   "entraine_moyen": 0.6198,
+   "entraine_ecart": 0.035
   }
  ]
 }

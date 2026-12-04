@@ -7,14 +7,14 @@
 | Identifiant | `633dfc38-d48d-4cdb-8719-4d05b1441f30` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-03 22:25 |
-| Durée | 13.9 h |
+| Durée | 14.0 h |
 | Tours | 3 |
-| Messages | 675 |
-| Appels d'outils | 659 |
-| Fichiers touchés | 18 |
-| Commandes | 526 |
+| Messages | 696 |
+| Appels d'outils | 679 |
+| Fichiers touchés | 19 |
+| Commandes | 544 |
 | Sous-agents | 3 |
-| Commits | 28 |
+| Commits | 30 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -119,7 +119,7 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 
 ### Tour 3 — vas-y librement jusqu'à 17h00.
 
-*64 appels d'outils.* Actions notables :
+*84 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Check time, state, sessions and GPU
@@ -135,11 +135,11 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-chef-v14-3b.md`
 - bash — Read the current results lines
 - bash — Add the N6.3 line and trim the state
-- … et 46 autres
+- … et 65 autres
 
 **Synthèse produite :**
 
-⏵ Le filtre sur le 0,5B, et deux graines de plus pour le tampon du 3B
+⏵ La synthèse théorique des trois régimes de la mémoire
 
 ## 3. Travail accompli
 
@@ -165,6 +165,7 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/chef_v14_3b.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-chef-v14-3b.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r21_filtre.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/theorie/memoire-de-travail.md` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -214,7 +215,7 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 - **T2** Aggregate memory results with graceful keys
 - **T2** Check subagent output files
 - **T2** Peek at 3B probe results
-- … et 486 autres
+- … et 504 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -342,7 +343,7 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 
 ## 5. Erreurs rencontrées
 
-16 sorties en erreur ou divergentes. Les premières :
+17 sorties en erreur ou divergentes. Les premières :
 
 - **T2** : total 28 drwxr-xr-x. 1 stephane stephane  184 22:37 . drwxr-xr-x. 1 stephane stephane 7244 22:33 .. -rw-r--r--. 1 stephane stephane  318 22:34 base-k8.json -rwxr-xr-x. 1 stephane stephane 1227 22:35 m
 - **T2** : [stderr] Traceback (most recent call last):   File "<stdin>", line 5, in <module> KeyError: 'graine' [exit code: 1]
@@ -390,4 +391,6 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 - R2.1 — la désambiguïsation se joue sur la séparation des concurrents : adjacents 100 %, absents 94,4 %, séparés 4,4 % ; un filtre d'entités classique fait 93,3 
 - R2.1 (réplication du filtre) — 60 documents : filtre 88,3 %, bm25_top3 98,3 %, document entier 10,0 % ; instrument 30/30 sur les deux graines" -m "Graine 202612
 - N5-contenu (3B) — la taille porte le contenu : 0,977 (k=1) et 0,281 (k=2) contre 0,725 et 0,156 pour le 0,5B ; le tampon 0,535 contre 0,392" -m "Même banc, inje
+- ps aux | grep -E "session_report|journal_auto|git commit" | grep -v grep | awk '{print $11, $12}' | head -3; date +%H:%M
+- R2.1/N5-contenu — le filtre est indépendant du modèle (1,000 au 0,5B, 88,3 % au 3B) mais le contexte long fait moins de mal au petit (0,533 contre 0,100) ; le t
 

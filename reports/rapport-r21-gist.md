@@ -173,6 +173,12 @@ document entier, lui, tombe à **13,3 %**.
 `full` **0,067** ; instrument **30/30**. Réunis sur **60 documents** : filtre **0,883**, `bm25_top3`
 **0,983**, document entier **0,100**. Le motif ne dépend pas de la graine.
 
+**Le 0,5 B.** Le même banc sur Qwen2.5-0.5B ([`r21-filtre-05b.json`](r21-filtre-05b.json)) :
+`filtre` **1,000**, `filtre_section` 0,967, `bm25_top3` 0,733, `full` **0,533**, `closed_book` 0 —
+**0 % de citation**. Le filtre est **indépendant du modèle** ; le contexte long fait **moins** de mal
+au 0,5 B qu'au 3 B (0,533 contre 0,100) — une inversion de plus — mais ses réponses ne citent
+**jamais** : la lecture n'est pas démontrée, l'extraction l'est.
+
 ## 4. Lecture
 
 **Le contexte long n'est pas lu, il est traversé.** Le 3B ne retrouve le code que dans **4 cas sur
