@@ -437,6 +437,7 @@ possible (`ls journal/*_<thème>.md`).
 | [2026-11-24](2026-11-24/portes.md) | — |
 | [2026-11-25](2026-11-25/portes.md) | `80 %` |
 | [2026-11-28](2026-11-28/portes.md) | — |
+| [2026-12-04](2026-12-04/portes.md) | `0,595` · `0,663` · `0,0025` · `0,055` |
 
 ### `docs` — Documentation, état, conventions
 

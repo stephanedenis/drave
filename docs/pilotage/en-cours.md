@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-04, 01 h 15 HNE (nuit : **N5-k** r 0,89 → 0,08, tampon 0,95 ; **N6.2** 3B +0,239 ; **N6.7** 0,4671 ; **R2.1** 93,3 % contre 13,3 % ; 904 f. / 1 377 JSON)**
+**Mis à jour : 2026-12-04, 02 h 15 HNE (nuit : **N5-k** r 0,89 → 0,08, tampon 0,95 ; **N6.2** 3B +0,239 ; **N6.7** 0,4671 ; **R2.1** 93,3 % contre 13,3 % ; 904 f. / 1 377 JSON)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -89,7 +89,7 @@
 | documents de `docs/` | **136** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
-| dernière passe | **30/11 14 h 09** : passe **complète** après le banc RAG, la citation, le FR/DE et le 14 B — **94/96**, 2 rouges **tolérées** (`indice`, `melange`) ; `etat`, `tableaux`, `document`, `vision`, `ocr` **vertes** | `work/portes-1130-14h09/registre.txt` (local, non versionné) — lire `awk '$1 ~ /^porte-/ && $2'` |
+| dernière passe | **04/12 02 h 07** : passe **complète** — **95/97**, 2 rouges **tolérées** (`indice`, `melange`) ; `sessions`, `tableaux`, `document`, `vision`, `bloc-tableaux` **vertes** | `work/portes/nuit-full/registre.txt` (local) — lire `awk '$1 ~ /^porte-/ && $2'` |
 
 ## Les chantiers et leurs bloquants
 

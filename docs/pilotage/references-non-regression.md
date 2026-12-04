@@ -4,10 +4,10 @@
 > changent pas d'une machine à l'autre, et où lire les chiffres. Les mesures de campagne sont dans `reports/`
 > (une fiche par expérience) ; l'état courant est dans [`en-cours.md`](en-cours.md).
 
-> **Dernière passe — 2026-11-25 (5 h, fin de nuit) :** **94 portes, 91 vertes, 3 rouges** —
-> `indice` (876 s) et `melange` (110 s) **structurelles** ; `sessions` **rouge de circonstance** (heartbeat de la
-> session courante rafraîchi, **rejouée verte après la passe**) ; `coalescence` incluse et verte. Journal
-> `work/portes-1125-05h00/registre.txt`.
+> **Dernière passe — 2026-12-04 (2 h 07, fin de nuit) :** **97 portes, 95 vertes, 2 rouges** —
+> `indice` (850 s) et `melange` (107 s), les deux **structurelles et tolérées**. `sessions`, `tableaux`,
+> `document`, `vision` et `bloc-tableaux` sont **vertes** (la rouge de circonstance du 03/12 — tableaux à
+> 7 cellules et timing sous charge — est **corrigée**). Journal `work/portes/nuit-full/registre.txt`.
 >
 > `work/` n'est pas versionné : un clone public ne porte pas le registre ; la passe se rejoue.
 

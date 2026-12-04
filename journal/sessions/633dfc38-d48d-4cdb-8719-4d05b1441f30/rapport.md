@@ -7,14 +7,14 @@
 | Identifiant | `633dfc38-d48d-4cdb-8719-4d05b1441f30` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-03 22:25 |
-| Durée | 2.4 h |
+| Durée | 3.7 h |
 | Tours | 2 |
-| Messages | 482 |
-| Appels d'outils | 482 |
+| Messages | 521 |
+| Appels d'outils | 519 |
 | Fichiers touchés | 13 |
-| Commandes | 379 |
+| Commandes | 408 |
 | Sous-agents | 3 |
-| Commits | 14 |
+| Commits | 15 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -67,7 +67,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 
 ### Tour 2 — vas-y librement jusqu'à demain 8h00. Tu as un budget boosté, donc ne tient pas compte des limitations de tarif, même si  … [141 caractères tronqués]
 
-*471 appels d'outils.* Actions notables :
+*508 appels d'outils.* Actions notables :
 
 - bash — Check time, git status and last commits
 - bash — Check session status and GPU availability
@@ -83,11 +83,11 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - job_output
 - bash — Find virtualenv with torch
 - bash — Probe python interpreters for torch
-- … et 398 autres
+- … et 419 autres
 
 **Synthèse produite :**
 
-⏵ Committing the final state corrections
+⏵ Isolating proximity from distractors in the R2.1 bench
 
 ## 3. Travail accompli
 
@@ -157,7 +157,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - **T2** Aggregate memory results with graceful keys
 - **T2** Check subagent output files
 - **T2** Peek at 3B probe results
-- … et 339 autres
+- … et 368 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -317,4 +317,5 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ps aux | grep -E "session_report|journal_auto|git commit" | grep -v grep | awk '{print $11, $12}'; date +%
 - Revue adverse (suite) — la scala porte les deux échelles de gain dans son § 4 (1,6 → 0,595 ; 2,4 → 0,663) et non le seul point 2,4" 2>&1 | tail -2; echo "EXIT $
 - N5-k-scala (suite) — le verdict et le § 4 portent les deux gains calibrés (1,6 → 0,595 ; 2,4 → 0,663) ; la roadmap passe à 400 regroupements (p 0,0025–0,055)" -
+- Portes — la passe complète du 04/12 (2 h 07) : 95 vertes, 2 rouges tolérées (indice 850 s, melange 107 s) ; tableaux, document, vision, sessions et bloc-tableau
 
