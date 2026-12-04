@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (5)
+## Commits du jour (6)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -13,17 +13,18 @@
 | 02:07 | `73035ef9f` | Portes — la passe complète du 04/12 (2 h 07) : 95 vertes, 2 rouges tolérées (indice 850 s, melange 107 s) ; tableaux, document, vision, sessions et bloc-tableaux vertes | `en-cours.md`, `references-non-regression.md`, `README.md` (+10) |
 | 03:21 | `f8bdc0a65` | N5-contenu — la mémoire d'un jeton se perd plus vite que celle d'un scalaire : 0,725 (k=1), 0,156 (k=2), 0,075 (k=4) sur 16 classes (hasard 0,0625) ; le tampon remonte à 0,392 contre 0,945 pour le scalaire | `en-cours.md`, `README.md`, `docs.md` (+26) |
 | 11:56 | `6d9f2375a` | N6.3 — le chef v14 à 7 dhātu transfère : entraîné sur les états anglais d'un 3B, il prédit la signature V14 depuis les états français (R² +0,390, p 0,005 ; 14 atomes +0,357) ; l'appariement mélangé tombe à −0,116 — c'est l'article, pas le thème | `en-cours.md`, `README.md`, `docs.md` (+16) |
+| 12:06 | `2c50496be` | R2.1 — la désambiguïsation se joue sur la séparation des concurrents : adjacents 100 %, absents 94,4 %, séparés 4,4 % ; un filtre d'entités classique fait 93,3 % à 118 jetons sans oracle (document entier 13,3 %) | `en-cours.md`, `roadmap.md`, `README.md` (+15) |
 
 ## Chiffres du jour
 
-`0,390` · `0,005` · `0,357` · `0,116` · `0,725` · `0,156` · `0,075` · `0,0625` · `0,392` · `0,945` · `850 s` · `107 s`
+`100 %` · `94,4 %` · `4,4 %` · `93,3 %` · `13,3 %` · `118 jetons` · `0,390` · `0,005` · `0,357` · `0,116` · `0,725` · `0,156`
 
 *Extraits des sujets de commit et des étapes — le détail et les conditions sont dans la fiche correspondante de `reports/`.*
 
 ## Sessions actives ce jour
 
 - `33313e24-442c-46d5-acef-7a5b38ba57cc` — Améliorer la police pour aller plus loin (début 2026-12-03 22:33, 9.8 h) → [rapport](../sessions/33313e24-442c-46d5-acef-7a5b38ba57cc/rapport.md) · [digest](../sessions/33313e24-442c-46d5-acef-7a5b38ba57cc/digest.md)
-- `633dfc38-d48d-4cdb-8719-4d05b1441f30` — Chantier préféré en recherche fondamentale (début 2026-12-03 22:25, 13.7 h) → [rapport](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/rapport.md) · [digest](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/digest.md)
+- `633dfc38-d48d-4cdb-8719-4d05b1441f30` — Chantier préféré en recherche fondamentale (début 2026-12-03 22:25, 13.9 h) → [rapport](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/rapport.md) · [digest](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/digest.md)
 - `96ee5b99-240c-4029-b384-2af3e23e55f6` — Chantier préféré en recherche fondamentale (début 2026-12-04 00:07, 0.2 h) → [rapport](../sessions/96ee5b99-240c-4029-b384-2af3e23e55f6/rapport.md) · [digest](../sessions/96ee5b99-240c-4029-b384-2af3e23e55f6/digest.md)
 
 ## Mesures et rapports touchés

@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-04, 12 h 45 HNE (nuit **close** : **N5-k** r 0,89 → 0,08, tampon 0,95 ; **N5-contenu** 0,73 → 0,08 ; **N5-k-scala** parité à gain calibré ; **N6.2** 3B +0,239 ; **N6.7** FR 0,4671 ; **R2.1** le gist filtre — 94,4 / 4,4 / 83,4 ; portes 95/97 ; 905 f. / 1 383 JSON)**
+**Mis à jour : 2026-12-04, 13 h 00 HNE (nuit **close** : **N5-k** r 0,89 → 0,08, tampon 0,95 ; **N5-contenu** 0,73 → 0,08 ; **N5-k-scala** parité à gain calibré ; **N6.2** 3B +0,239 ; **N6.7** FR 0,4671 ; **R2.1** le gist filtre — 94,4 / 4,4 / 83,4 ; portes 95/97 ; 905 f. / 1 383 JSON)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -56,7 +56,7 @@
 
 **N5-k — l'écho de la mémoire (04/12).** **r 0,891** (k=1), **0,593** (k=2), **0,125** (k=4), **0,084** (k=8) ; LoRA k=2 **0,791** ; tampon **0,945** ; le R² publié était l'**échelle**, pas le signal. **La taille n'achète pas la mémoire** : à gain calibré, le 3B lit **0,663** comme le 0,5B (0,618) ([fiche](../../reports/rapport-memoire-horizon.md) · [scala](../../reports/rapport-memoire-scala.md)).
 
-**R2.1 — la désambiguïsation se joue sur la séparation des concurrents (04/12).** Concurrents **adjacents** **100 %**, **absents** **94,4 %**, **séparés** **4,4 %** (proche) / **83,4 %** (loin) ; un **filtre d'entités** classique fait **93,3 %** à **118 jetons** sans oracle, contre 13,3 % au document entier ([fiche](../../reports/rapport-r21-gist.md)).
+**R2.1 — la désambiguïsation se joue sur la séparation des concurrents (04/12).** Concurrents **adjacents** **100 %**, **absents** **94,4 %**, **séparés** **4,4 %** (proche) / **83,4 %** (loin) ; un **filtre d'entités** classique fait **88,3 %** à **118 jetons** sans oracle (deux graines), contre **10,0 %** au document entier ([fiche](../../reports/rapport-r21-gist.md)).
 
 **N6.7 — le pont tient en français (03/12).** 319 observables, **0,4671** contre 0,1557 (p 0,0012) sans décomposeur anglais ; clés sales **0,3539** (p 0,0175), couverture 3,9 % ([fiche](../../reports/rapport-pont-dhatu-v14-fr.md)).
 
@@ -89,7 +89,7 @@
 |---|---|---|
 | portes | **97** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **906** / **1385** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **906** / **1386** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **136** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |

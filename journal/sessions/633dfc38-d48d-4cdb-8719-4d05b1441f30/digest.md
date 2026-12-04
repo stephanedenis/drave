@@ -8283,3 +8283,217 @@ ok
 started background job bash-656
   ```
 
+### 🤖 Assistant
+
+⏵ Réplication du filtre sur une deuxième graine
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && CUDA_VISIBLE_DEVICES=0 nohup /home/stephane/Data13TB/stephane/gpu-env/bin/python tools/r21_filtre.py --documents 30 --graine 20261204 --json reports/r21-filtre-seed2.json > work/memoire/r21-filtre-seed2.log 2>&1 &\necho lancé; sleep  … [119 caractères tronqués]`
+
+  ```
+lancé
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:   7%|▋         | 29/434 [00:00<00:01, 274.47it/s]Loading weights:  15%|█▍        | 64/434 [00:00<00:01, 304.79it/s]Loading weights:  22%|██▏       | 97/434 [00:00<00:01, 315.46it/s]Loading weights:  30%|██▉       | 129/434 [00:00<00:01, 300.39it/s]Loading weights:  37%|███▋      | 160/434 [00:00<00:00, 296.96it/s]Loading weights:  44%|████▍     | 190/434 [00:00<00:00, 297.41it/s]Loading weights:  51%|█████     | 220/434 [00:00<00:00, 282.71it/s]Loading weights:  58%|█████▊    | 251/434 [00:00<00:00, 289.36it/s]Loading weights:  65%|██████▍   | 281/434 [00:00<00:00, 272.46it/s]Loading weights:  72%|███████▏  | 314/434 [00:01<00:00, 271.93it/s]Loading weights:  79%|███████▉  | 342/434 [00:01<00:00, 272.88it/s]Loading weights:  86%|████████▌ | 374/434 [00:01<00:00, 263.51it/s]Loading weights:  95%|█████████▍| 411/434 [00:01<00:00, 282.85it/s]Loading weights: 100%|██████████| 434/434 [00:01<00:00, 287.58it/s]
+modèle chargé · 30 documents · bras ['filtre', 'filtre_section', 'bm25', 'bm25_top3', 'full', 'closed_book']
+6d9f2375a N6.3 — le chef v14 à 7 dhātu transfère : entraîné sur les états angl
+… [176 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('tools/memoire_contenu.py')\ns = p.read_text()\ns = s.replace('''    ap.add_argument(\"--modele\", default=SNAPSHOT_DEFAUT)''',\n'''    ap.add_argument(\"--modele\", default=SNAPS … [811 caractères tronqués]`
+
+  ```
+ok
+compile-ok
+  ```
+
+### 🤖 Assistant
+
+⏵ La mémoire de contenu sur le 3B, à précision égale
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > work/memoire/contenu-3b.sh <<'EOF'\n#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet\nexport CUDA_VISIBLE_DEVICES=1\nPY=/home/stephane/Data13TB/stephane/gpu-env/bin/python\nM=/home/stephane/IA/cache/huggi … [945 caractères tronqués]`
+
+  ```
+started background job bash-659
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 50; date +%H:%M; git log --oneline -1; tail -1 work/memoire/r21-filtre-seed2.log; ls work/memoire/contenu-3b-*.json 2>/dev/null | wc -l", "description": "Check the three running jobs"}`
+
+  ```
+12:08
+6d9f2375a N6.3 — le chef v14 à 7 dhātu transfère : entraîné sur les états anglais d'un 3B, il prédit la signature V14 depuis les états français (R² +0,390, p 0,005 ; 14 atomes +0,357) ; l'appariement mélangé tombe à −0,116 — c'est l'article, pas le thème
+  5/30 documents
+0
+  ```
+
+- **job_output** `{"job_id": "bash-656", "timeout_ms": 300000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+EXIT 0
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -1; git status --short | head -3; date +%H:%M; tail -1 work/memoire/r21-filtre-seed2.log; ls work/memoire/contenu-3b-*.json 2>/dev/null | wc -l", "description": "Check state and runs"}`
+
+  ```
+2c50496be R2.1 — la désambiguïsation se joue sur la séparation des concurrents : adjacents 100 %, absents 94,4 %, séparés 4,4 % ; un filtre d'entités classique fait 93,3 % à 118 jetons sans oracle (document entier 13,3 %)
+ M tools/memoire_contenu.py
+ m tools/structures
+12:09
+  10/30 documents
+1
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/contenu-3b-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'k=%s s=%s tampon=%s | gelé %.3f | entr %.3f'%(d['retard'],d['graine'],d['tampon'],d['g … [100 caractères tronqués]`
+
+  ```
+contenu-3b-k1-s0.json k=1 s=0 tampon=False | gelé 0.996 | entr 0.908
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; tail -1 work/memoire/r21-filtre-seed2.log; ls work/memoire/contenu-3b-*.json | wc -l; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/contenu-3b-*.json')):\n    d=json.load(open(f)); pr … [211 caractères tronqués]`
+
+  ```
+12:10
+  15/30 documents
+2
+contenu-3b-k1-s0.json k=1 s=0 tampon=False | gelé 0.996 | entr 0.908
+contenu-3b-k1-s1.json k=1 s=1 tampon=False | gelé 0.963 | entr 0.996
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; tail -1 work/memoire/r21-filtre-seed2.log; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/contenu-3b-k2-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'k=%s s=%s | gelé  … [147 caractères tronqués]`
+
+  ```
+12:11
+  15/30 documents
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for i in $(seq 1 60); do [ -f reports/r21-filtre-seed2.json ] && break; sleep 5; done; date +%H:%M; tail -9 work/memoire/r21-filtre-seed2.log", "description": "Wait for the filter seed-2 JSON"}`
+
+  ```
+[still running after 60000ms; moved to background job bash-665]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; ls reports/r21-filtre-seed2.json 2>/dev/null && tail -9 work/memoire/r21-filtre-seed2.log; ls work/memoire/contenu-3b-*.json | wc -l", "description": "Check the filter seed-2 result"}`
+
+  ```
+12:12
+3
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for i in $(seq 1 10); do [ -f work/memoire/contenu-3b-k2-s0.json ] && break; sleep 5; done; date +%H:%M; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/contenu-3b-k2-*.json')):\n    d=json.load(open(f)); pri … [200 caractères tronqués]`
+
+  ```
+12:13
+contenu-3b-k2-s0.json gelé 0.275 | entr 0.191
+  25/30 documents
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for i in $(seq 1 10); do [ -f reports/r21-filtre-seed2.json ] && break; sleep 5; done; date +%H:%M; ls reports/r21-filtre-seed2.json 2>/dev/null && sed -n '/| bras |/,$p' work/memoire/r21-filtre-seed2.log | tail -10", "description":  … [32 caractères tronqués]`
+
+  ```
+12:14
+[exit code: 2]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; tail -9 work/memoire/r21-filtre-seed2.log 2>/dev/null | head -9; echo \"---\"; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/contenu-3b-k2-*.json')):\n    d=json.load(open(f)); print( … [161 caractères tronqués]`
+
+  ```
+12:15
+| filtre_section | 0.833 | 0.000 | 0.000 | 0.133 | 493 |
+| bm25 | 0.833 | 0.433 | 0.000 | 0.000 | 118 |
+| bm25_top3 | 0.967 | 0.033 | 0.033 | 0.000 | 168 |
+| full | 0.067 | 0.067 | 0.933 | 0.000 | 4824 |
+| closed_book | 0.000 | 0.000 | 0.000 | 1.000 | 100 |
+
+filtre : 30/30 bonnes phrases (précision 1.000), 30 phrases exactes
+
+JSON : reports/r21-filtre-seed2.json
+---
+contenu-3b-k2-s0.json gelé 0.275 | entr 0.191
+contenu-3b-k2-s1.json gelé 0.291 | entr 0.273
+  ```
+
+### 👤 Utilisateur
+
+background job bash-665 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for i in $(seq 1 60); do [ -f reports/r21-filtre-seed2.json ] && break; sleep 5; done; date +%H:%M; tail -9 work/memoire/r21-filtre-seed2.log) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '/| bras |/,$p' work/memoire/r21-filtre-seed2.log | head -8; echo \"===\"; python3 -c \"\nimport json\nd=json.load(open('reports/r21-filtre-seed2.json'))\nprint(json.dumps({k:v for k,v in d['resume'].items() if k in ('filtre', … [130 caractères tronqués]`
+
+  ```
+| bras | correct | citation §2 | code inventé | refus | jetons |
+|---|---:|---:|---:|---:|---:|
+| filtre | 0.833 | 0.433 | 0.000 | 0.000 | 118 |
+| filtre_section | 0.833 | 0.000 | 0.000 | 0.133 | 493 |
+| bm25 | 0.833 | 0.433 | 0.000 | 0.000 | 118 |
+| bm25_top3 | 0.967 | 0.033 | 0.033 | 0.000 | 168 |
+| full | 0.067 | 0.067 | 0.933 | 0.000 | 4824 |
+| closed_book | 0.000 | 0.000 | 0.000 | 1.000 | 100 |
+===
+{
+ "filtre": {
+  "n": 30,
+  "correct": 0.8333,
+  "citation_2": 0.4333,
+  "code_invente": 0.0,
+  "refus": 0.0,
+  "entree_jetons_moyen": 118.1
+ },
+ "bm25_top3": {
+  "n": 30,
+  "correct": 0.9667,
+  "citation_2": 0.0333,
+  "code_invente": 0.0333,
+  "refus": 0.0,
+  "entree_jetons_moyen": 168.3
+ },
+ "full": {
+  "n": 30,
+  "correct": 0.0667,
+  "citation_2": 0.0667,
+  "code_invente": 0.9333,
+  "refus": 0.0,
+  "entree_jetons_moyen": 4823.6
+ },
+ "filtre_instrument": {
+  "phrases_exactes": 30,
+  "bonne_phrase": 30,
+  "n": 30,
+  "precision": 1.0
+ }
+}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for i in $(seq 1 10); do [ -f work/memoire/contenu-3b-k2-s2.json ] && break; sleep 5; done; date +%H:%M; python3 -c \"\nimport json,glob,statistics as st\nfor k in [1,2]:\n    ds=[json.load(open(f)) for f in glob.glob(f'work/memoire/ … [308 caractères tronqués]`
+
+  ```
+12:16
+3B k=1 n=3 gelé 0.977 | entr 0.962
+3B k=2 n=3 gelé 0.281 | entr 0.227
+0
+  ```
+
+### 🤖 Assistant
+
+⏵ Le filtre se réplique (88,3 % sur deux graines) — mise à jour de la fiche
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-r21-gist.md')\ns = p.read_text()\n\ns = s.replace(\"> **118 jetons** — contre 13,3 % pour le document entier (4 823). Le gist oracle (93,3 %, citation\\n> 90,0 %) … [2098 caractères tronqués]`
+
+  ```
+ok
+10:> **118 jetons** — contre 13,3 % pour le document entier (4 823) ; **88,3 % sur deux graines** (60
+172:**Réplication (graine 20261204, 30 nouveaux documents).** Le filtre **0,833**, `bm25_top3` **0,967**,
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for i in $(seq 1 10); do [ -f work/memoire/contenu-3b-tampon-k2-s0.json ] && break; sleep 5; done; date +%H:%M; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/contenu-3b-tampon-*.json')):\n    d=json.load(op … [217 caractères tronqués]`
+
+  ```
+12:17
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text()\ns = s.replace(\"un **filtre d'entités** classique fait **93,3 %** à **118 jetons** sans oracle, contre 13,3 % au document entier\" … [1634 caractères tronqués]`
+
+  ```
+started background job bash-674
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for i in $(seq 1 10); do [ -f work/memoire/contenu-3b-tampon-k2-s0.json ] && break; sleep 5; done; date +%H:%M; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/contenu-3b-tampon-*.json')):\n    d=json.load(op … [190 caractères tronqués]`

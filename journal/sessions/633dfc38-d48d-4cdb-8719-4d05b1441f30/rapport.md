@@ -7,14 +7,14 @@
 | Identifiant | `633dfc38-d48d-4cdb-8719-4d05b1441f30` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-03 22:25 |
-| Durée | 13.7 h |
+| Durée | 13.9 h |
 | Tours | 3 |
-| Messages | 650 |
-| Appels d'outils | 635 |
+| Messages | 671 |
+| Appels d'outils | 654 |
 | Fichiers touchés | 18 |
-| Commandes | 503 |
+| Commandes | 521 |
 | Sous-agents | 3 |
-| Commits | 26 |
+| Commits | 27 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -119,7 +119,7 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 
 ### Tour 3 — vas-y librement jusqu'à 17h00.
 
-*40 appels d'outils.* Actions notables :
+*59 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Check time, state, sessions and GPU
@@ -135,11 +135,11 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-chef-v14-3b.md`
 - bash — Read the current results lines
 - bash — Add the N6.3 line and trim the state
-- … et 24 autres
+- … et 41 autres
 
 **Synthèse produite :**
 
-⏵ La mémoire de contenu sur le 3B, à précision égale
+⏵ Le 3B porte le contenu : 0,977 / 0,281 contre 0,725 / 0,156 — fiche
 
 ## 3. Travail accompli
 
@@ -214,7 +214,7 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 - **T2** Aggregate memory results with graceful keys
 - **T2** Check subagent output files
 - **T2** Peek at 3B probe results
-- … et 463 autres
+- … et 481 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -342,7 +342,7 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 
 ## 5. Erreurs rencontrées
 
-14 sorties en erreur ou divergentes. Les premières :
+16 sorties en erreur ou divergentes. Les premières :
 
 - **T2** : total 28 drwxr-xr-x. 1 stephane stephane  184 22:37 . drwxr-xr-x. 1 stephane stephane 7244 22:33 .. -rw-r--r--. 1 stephane stephane  318 22:34 base-k8.json -rwxr-xr-x. 1 stephane stephane 1227 22:35 m
 - **T2** : [stderr] Traceback (most recent call last):   File "<stdin>", line 5, in <module> KeyError: 'graine' [exit code: 1]
@@ -358,6 +358,7 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 - **T2** : ok 0 [exit code: 1]
 - **T2** : ok 6:> **Contrôle de la table** : la table 14 → 7 bat 400 regroupements aléatoires de même taille à partir de la couche 12 (p 0,0025–0,055), pas à la couche 0 (p 0,26–0,32) — la structure est **constr
 - **T2** : revue de documentation · 904 fiche(s) · 1382 JSON · 136 doc(s) · 97 porte(s) · 8 chapitre(s)   ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigatio
+- **T3** : 12:14 [exit code: 2]
 
 ## 6. Commits
 
@@ -387,4 +388,5 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 - N6.3 — le chef v14 à 7 dhātu transfère : entraîné sur les états anglais d'un 3B, il prédit la signature V14 depuis les états français (R² +0,390, p 0,005 ; 14 a
 - ps aux | grep -E "session_report|journal_auto|git commit|archive_sessions" | grep -v grep | awk '{print $11, $12, $13}' | head -4; date +%H:%M
 - R2.1 — la désambiguïsation se joue sur la séparation des concurrents : adjacents 100 %, absents 94,4 %, séparés 4,4 % ; un filtre d'entités classique fait 93,3 
+- R2.1 (réplication du filtre) — 60 documents : filtre 88,3 %, bm25_top3 98,3 %, document entier 10,0 % ; instrument 30/30 sur les deux graines" -m "Graine 202612
 

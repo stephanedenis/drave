@@ -7,8 +7,9 @@
 > (fait proche + deux quasi-appariements : **4,4 %** ; document entier : **13,3 %**). La distance au
 > fait coûte 11 points, la **séparation** des concurrents **90**. Un **filtre d'entités** classique
 > (lexique de modificateurs, **sans oracle**) retrouve **30/30** la phrase exacte et rend **93,3 %** à
-> **118 jetons** — contre 13,3 % pour le document entier (4 823). Le gist oracle (93,3 %, citation
-> 90,0 %) fait aussi bien ; le filtre, lui, ne sait pas où est le fait. Closed-book **0 %** (100 % de
+> **118 jetons** — contre 13,3 % pour le document entier (4 823) ; **88,3 % sur deux graines** (60
+documents), contre 10,0 % au document entier. Le gist oracle (93,3 %, citation 90,0 %) fait aussi
+bien ; le filtre, lui, ne sait pas où est le fait. Closed-book **0 %** (100 % de
 > refus) ; wrong-gist **0 %**.
 > **Dispositif** : 30 documents français **synthétiques** de **12 sections** (~4 800 jetons) construits
 > sur des paragraphes réels de `data/corpus_fr_litterature.txt` ; un fait planté au milieu de la
@@ -167,6 +168,10 @@ sur 30 phrases exactes. Il ne connaît ni le code ni sa position : il applique u
 sait pas pourquoi c'est la bonne. `bm25_top3` donne les trois mentions **adjacentes** et le modèle
 répond **100 %** : quand les concurrents sont sous ses yeux, il compare les qualificatifs. Le
 document entier, lui, tombe à **13,3 %**.
+
+**Réplication (graine 20261204, 30 nouveaux documents).** Le filtre **0,833**, `bm25_top3` **0,967**,
+`full` **0,067** ; instrument **30/30**. Réunis sur **60 documents** : filtre **0,883**, `bm25_top3`
+**0,983**, document entier **0,100**. Le motif ne dépend pas de la graine.
 
 ## 4. Lecture
 
