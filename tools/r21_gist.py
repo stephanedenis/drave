@@ -139,11 +139,31 @@ def prompt_document(sections: list[str]) -> str:
     return "Texte :\n\n" + "\n\n".join(morceaux) + f"\n\nQuestion : {QUESTION}"
 
 
+def phrase_voisine(doc: dict, mot: str) -> str:
+    """La phrase qui contient `mot` (le quasi-appariement), ou une chaîne vide."""
+    for section in doc["sections"]:
+        for phrase in re.split(r"(?<=[.!?])\s+", section):
+            if mot in phrase:
+                return phrase.strip()
+    return ""
+
+
 def construire_bras(doc: dict, autre: dict, noms: list[str]) -> dict:
     n = len(doc["sections"])
     plein = prompt_document(doc["sections"])
+    s2 = doc["sections"][1]
+    voisin = phrase_voisine(doc, "voisine")
+    ancien = phrase_voisine(doc, "ancien sceau")
     bras = {
         "full2": plein,
+        # ISOLER LA PROXIMITÉ DES DISTRACTEURS (ajouté le 04/12) : le fait est dans la section 2
+        # seule (proche, sans distracteurs), avec les quasi-appariements (proche, avec), ou avec la
+        # dernière section seule (loin d'environ une section, sans distracteurs).
+        "court": f"Texte :\n\nSection 2. {s2}\n\nQuestion : {QUESTION}",
+        "court_distract": (f"Texte :\n\nSection 2. {s2}\n\nSection 5. {voisin}\n\n"
+                           f"Section 7. {ancien}\n\nQuestion : {QUESTION}"),
+        "loin_sans": (f"Texte :\n\nSection 2. {s2}\n\nSection {n}. " + doc["sections"][-1]
+                      + f"\n\nQuestion : {QUESTION}"),
         "full6": prompt_document(deplacer(doc, min(5, n - 1))),
         "full_last": prompt_document(deplacer(doc, n - 1)),
         "gist": ("Texte :\n\nSection 2. " + gist(doc) + f"\n\nSection {n}. " + doc["sections"][-1]
@@ -156,7 +176,8 @@ def construire_bras(doc: dict, autre: dict, noms: list[str]) -> dict:
 
 
 def section_du_fait(nom: str, n: int) -> int:
-    return {"full2": 2, "full6": min(6, n), "full_last": n, "gist": 2}.get(nom, 0)
+    return {"full2": 2, "full6": min(6, n), "full_last": n, "gist": 2,
+            "court": 2, "court_distract": 2, "loin_sans": 2}.get(nom, 0)
 
 
 def noter(sortie: str, doc: dict, nom: str, n: int) -> dict:
@@ -182,6 +203,7 @@ def main() -> int:
     ap.add_argument("--documents", type=int, default=30)
     ap.add_argument("--sections", type=int, default=12)
     ap.add_argument("--conditions", default="full2,full6,full_last,gist,closed_book,wrong_gist")
+    # ajout 04/12 : court,court_distract,loin_sans isolent proximité et distracteurs
     ap.add_argument("--jetons", type=int, default=64)
     ap.add_argument("--max-entree", type=int, default=6144,
                     help="tronque l'entrée (jetons) pour ne pas dépasser le contexte du 3B")

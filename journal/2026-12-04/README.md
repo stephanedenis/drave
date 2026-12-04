@@ -5,13 +5,13 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**6 commits** · **2 session(s)** · **4 thème(s)**
+**7 commits** · **2 session(s)** · **4 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
-| memoire | 2 | [memoire.md](memoire.md) |
+| memoire | 3 | [memoire.md](memoire.md) |
 | mesures | 1 | [mesures.md](mesures.md) |
 | modele | 2 | [modele.md](modele.md) |
 | portes | 1 | [portes.md](portes.md) |
@@ -20,7 +20,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `633dfc38-d48d-4cdb-8719-4d05b1441f30` | Chantier préféré en recherche fondamentale | 2026-12-03 22:25 | 3.7 h | [rapport](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/rapport.md) · [digest](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/digest.md) |
+| `633dfc38-d48d-4cdb-8719-4d05b1441f30` | Chantier préféré en recherche fondamentale | 2026-12-03 22:25 | 3.8 h | [rapport](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/rapport.md) · [digest](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/digest.md) |
 | `96ee5b99-240c-4029-b384-2af3e23e55f6` | Chantier préféré en recherche fondamentale | 2026-12-04 00:07 | 0.2 h | [rapport](../sessions/96ee5b99-240c-4029-b384-2af3e23e55f6/rapport.md) · [digest](../sessions/96ee5b99-240c-4029-b384-2af3e23e55f6/digest.md) |
 
 ## Tous les commits (heure réelle)
@@ -33,6 +33,7 @@
 | 00:29 | `043c4f4d5` | Revue adverse — les cinq fiches corrigées : scala (deux échelles de gain, point 1,6 à 0,595), sonde (400 tirages, p 0,0025–0,055), r21 (~4 800 jetons, 8×, codes nus), horizon (−0,26/+0,59, z_r 1,9), pont (fréquences non sauvées) |
 | 00:32 | `cba896eb2` | Revue adverse (suite) — la scala porte les deux échelles de gain dans son § 4 (1,6 → 0,595 ; 2,4 → 0,663) et non le seul point 2,4 |
 | 00:46 | `b3f8c5a19` | N5-k-scala (suite) — le verdict et le § 4 portent les deux gains calibrés (1,6 → 0,595 ; 2,4 → 0,663) ; la roadmap passe à 400 regroupements (p 0,0025–0,055) |
+| 02:07 | `73035ef9f` | Portes — la passe complète du 04/12 (2 h 07) : 95 vertes, 2 rouges tolérées (indice 850 s, melange 107 s) ; tableaux, document, vision, sessions et bloc-tableaux vertes |
 
 ## Le récit de la journée (écrit à la main)
 

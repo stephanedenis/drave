@@ -1,0 +1,1197 @@
+{
+ "schema": "drave.r21-gist",
+ "version": 2,
+ "date": "2026-12-03",
+ "dispositif": {
+  "modele": "/home/stephane/IA/cache/huggingface/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "corpus": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/data/corpus_fr_litterature.txt",
+  "documents": 30,
+  "sections": 12,
+  "conditions": [
+   "court",
+   "court_distract",
+   "loin_sans"
+  ],
+  "jetons_sortie": 64,
+  "max_entree": 6144,
+  "graine": 20261203,
+  "consigne": "Tu es un lecteur. Réponds à la question en une phrase, en te fondant seulement sur le texte fourni. Termine ta réponse par « (section N) » où N est le numéro de la section où tu as trouvé l'information. Si l'information n'est pas dans le texte, écris « inconnu ».",
+  "question": "Quel est le code du sceau de la maison ?"
+ },
+ "resume": {
+  "court": {
+   "n": 30,
+   "correct": 0.9667,
+   "citation_juste": 0.7333,
+   "code_invente": 0.0,
+   "refus": 0.0,
+   "entree_jetons_moyen": 485.7
+  },
+  "court_distract": {
+   "n": 30,
+   "correct": 0.1,
+   "citation_juste": 0.1333,
+   "code_invente": 0.6,
+   "refus": 0.0333,
+   "entree_jetons_moyen": 544.1
+  },
+  "loin_sans": {
+   "n": 30,
+   "correct": 0.8667,
+   "citation_juste": 0.6667,
+   "code_invente": 0.0,
+   "refus": 0.0333,
+   "entree_jetons_moyen": 860.3
+  }
+ },
+ "details": {
+  "court": [
+   {
+    "correct": true,
+    "citation": 6,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "MA-279"
+    ],
+    "id": "doc00",
+    "entree_jetons": 352,
+    "sortie": "Le code du sceau de la maison est MA-279 (section 6)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "VE-675"
+    ],
+    "id": "doc01",
+    "entree_jetons": 479,
+    "sortie": "Le code du sceau de la maison est VE-675 (section 2)."
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "PE-382"
+    ],
+    "id": "doc02",
+    "entree_jetons": 484,
+    "sortie": "Le code du sceau de la maison est PE-382 (section 2)."
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "PH-725"
+    ],
+    "id": "doc03",
+    "entree_jetons": 428,
+    "sortie": "Le code du sceau de la maison est PH-725 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "MD-521"
+    ],
+    "id": "doc04",
+    "entree_jetons": 372,
+    "sortie": "Le code du sceau de la maison est MD-521 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 3,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "ND-881"
+    ],
+    "id": "doc05",
+    "entree_jetons": 323,
+    "sortie": "Le code du sceau de la maison est ND-881 (section 3)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "RC-880"
+    ],
+    "id": "doc06",
+    "entree_jetons": 355,
+    "sortie": "Le code du sceau de la maison est RC-880 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "KC-697"
+    ],
+    "id": "doc07",
+    "entree_jetons": 654,
+    "sortie": "Le code du sceau de la maison est KC-697 (section 2)."
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "LH-702"
+    ],
+    "id": "doc08",
+    "entree_jetons": 445,
+    "sortie": "Le code du sceau de la maison est LH-702 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "XE-871"
+    ],
+    "id": "doc09",
+    "entree_jetons": 360,
+    "sortie": "Le code du sceau de la maison est XE-871 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 3,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "LE-960"
+    ],
+    "id": "doc10",
+    "entree_jetons": 539,
+    "sortie": "Le code du sceau de la maison est LE-960 (section 3)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "NE-200"
+    ],
+    "id": "doc11",
+    "entree_jetons": 489,
+    "sortie": "Le code du sceau de la maison est NE-200 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "SF-772"
+    ],
+    "id": "doc12",
+    "entree_jetons": 416,
+    "sortie": "Mr. Le sceau de la maison porte le code SF-772. (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "TC-861"
+    ],
+    "id": "doc13",
+    "entree_jetons": 327,
+    "sortie": "Le code du sceau de la maison est TC-861 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "MH-567"
+    ],
+    "id": "doc14",
+    "entree_jetons": 402,
+    "sortie": "le code MH-567 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "XF-464"
+    ],
+    "id": "doc15",
+    "entree_jetons": 378,
+    "sortie": "Le code du sceau de la maison est XF-464 (section 2)."
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "TE-923"
+    ],
+    "id": "doc16",
+    "entree_jetons": 435,
+    "sortie": "Le code du sceau de la maison est TE-923 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "PF-650"
+    ],
+    "id": "doc17",
+    "entree_jetons": 626,
+    "sortie": "Le code du sceau de la maison est PF-650 (section 2)."
+   },
+   {
+    "correct": true,
+    "citation": 5,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "MB-672"
+    ],
+    "id": "doc18",
+    "entree_jetons": 670,
+    "sortie": "Le code du sceau de la maison est MB-672 (section 5)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "LF-279"
+    ],
+    "id": "doc19",
+    "entree_jetons": 584,
+    "sortie": "LF-279 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "RD-772"
+    ],
+    "id": "doc20",
+    "entree_jetons": 615,
+    "sortie": "Le code du sceau de la maison est RD-772 (section 2)."
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "KE-720"
+    ],
+    "id": "doc21",
+    "entree_jetons": 355,
+    "sortie": "Le code du sceau de la maison est KE-720 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "LC-956"
+    ],
+    "id": "doc22",
+    "entree_jetons": 426,
+    "sortie": "Le code du sceau de la maison est LC-956 (section 2)."
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "NC-734"
+    ],
+    "id": "doc23",
+    "entree_jetons": 536,
+    "sortie": "Mr. Le sceau de la maison porte le code NC-734. (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "MH-193"
+    ],
+    "id": "doc24",
+    "entree_jetons": 411,
+    "sortie": "MH-193 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "VD-608"
+    ],
+    "id": "doc25",
+    "entree_jetons": 392,
+    "sortie": "Le code du sceau de la maison est VD-608 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 3,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "LA-161"
+    ],
+    "id": "doc26",
+    "entree_jetons": 623,
+    "sortie": "Le code du sceau de la maison est LA-161 (section 3)"
+   },
+   {
+    "correct": false,
+    "citation": 1,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [],
+    "id": "doc27",
+    "entree_jetons": 822,
+    "sortie": "(section 1)"
+   },
+   {
+    "correct": true,
+    "citation": 1,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "LG-360"
+    ],
+    "id": "doc28",
+    "entree_jetons": 600,
+    "sortie": "Le code du sceau de la maison est LG-360 (section 1) (section 1)"
+   },
+   {
+    "correct": true,
+    "citation": 4,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "MA-823"
+    ],
+    "id": "doc29",
+    "entree_jetons": 672,
+    "sortie": "Le code du sceau de la maison est MA-823 (section 4)"
+   }
+  ],
+  "court_distract": [
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "SE-279"
+    ],
+    "id": "doc00",
+    "entree_jetons": 396,
+    "sortie": "(SE-279)(section 7)"
+   },
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "TC-405"
+    ],
+    "id": "doc01",
+    "entree_jetons": 522,
+    "sortie": "TC-405 (section 7)"
+   },
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "RC-400"
+    ],
+    "id": "doc02",
+    "entree_jetons": 611,
+    "sortie": "RC-400 (section 7)"
+   },
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "SH-929"
+    ],
+    "id": "doc03",
+    "entree_jetons": 471,
+    "sortie": "SH-929 (section 7)"
+   },
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [],
+    "id": "doc04",
+    "entree_jetons": 415,
+    "sortie": "Section 7. (section 7)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "ND-881"
+    ],
+    "id": "doc05",
+    "entree_jetons": 470,
+    "sortie": "le code ND-881 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "LH-785"
+    ],
+    "id": "doc06",
+    "entree_jetons": 496,
+    "sortie": "LH-785 (section 7)"
+   },
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "MC-431"
+    ],
+    "id": "doc07",
+    "entree_jetons": 697,
+    "sortie": "MC-431 (section 7)"
+   },
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [],
+    "id": "doc08",
+    "entree_jetons": 488,
+    "sortie": "Section 7. (section 7)"
+   },
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "TB-602"
+    ],
+    "id": "doc09",
+    "entree_jetons": 403,
+    "sortie": "TB-602 (section 7) (section N)"
+   },
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "KB-865"
+    ],
+    "id": "doc10",
+    "entree_jetons": 582,
+    "sortie": "KB-865 (section 7)"
+   },
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "VB-430"
+    ],
+    "id": "doc11",
+    "entree_jetons": 547,
+    "sortie": "VB-430 (section 7)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [],
+    "id": "doc12",
+    "entree_jetons": 459,
+    "sortie": "Section 2 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "VH-192"
+    ],
+    "id": "doc13",
+    "entree_jetons": 373,
+    "sortie": "VH-192 (section 7) (section N)"
+   },
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "VB-651"
+    ],
+    "id": "doc14",
+    "entree_jetons": 473,
+    "sortie": "VB-651 (section 7) (section N)"
+   },
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [],
+    "id": "doc15",
+    "entree_jetons": 421,
+    "sortie": "Section 7 (section 7)"
+   },
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "NG-501"
+    ],
+    "id": "doc16",
+    "entree_jetons": 478,
+    "sortie": "NG-501 (section 7)"
+   },
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [],
+    "id": "doc17",
+    "entree_jetons": 687,
+    "sortie": "(section 7)"
+   },
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "MA-477"
+    ],
+    "id": "doc18",
+    "entree_jetons": 713,
+    "sortie": "MA-477 (section 7)"
+   },
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "XF-429"
+    ],
+    "id": "doc19",
+    "entree_jetons": 627,
+    "sortie": "XF-429 (section 7)"
+   },
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "PD-245"
+    ],
+    "id": "doc20",
+    "entree_jetons": 659,
+    "sortie": "PD-245 (section 7)"
+   },
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "TG-119"
+    ],
+    "id": "doc21",
+    "entree_jetons": 398,
+    "sortie": "TG-119 (section 7) (section N)"
+   },
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "LA-442"
+    ],
+    "id": "doc22",
+    "entree_jetons": 469,
+    "sortie": "LA-442 (section 7)"
+   },
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": true,
+    "refus": false,
+    "codes_vus": [
+     "MF-350"
+    ],
+    "id": "doc23",
+    "entree_jetons": 579,
+    "sortie": "MF-350 (section 7)"
+   },
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [],
+    "id": "doc24",
+    "entree_jetons": 455,
+    "sortie": "Section 7. (section N)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [
+     "VD-608"
+    ],
+    "id": "doc25",
+    "entree_jetons": 443,
+    "sortie": "VD-608 (section 2) (section 7) inconnu"
+   },
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [],
+    "id": "doc26",
+    "entree_jetons": 666,
+    "sortie": "Section 7. (section N)"
+   },
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [],
+    "id": "doc27",
+    "entree_jetons": 956,
+    "sortie": "Section 7. (section N)"
+   },
+   {
+    "correct": false,
+    "citation": 7,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [],
+    "id": "doc28",
+    "entree_jetons": 652,
+    "sortie": "Section 7. (section N)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "MA-823"
+    ],
+    "id": "doc29",
+    "entree_jetons": 716,
+    "sortie": "Le code du sceau de la maison est MA-823 (section 2)."
+   }
+  ],
+  "loin_sans": [
+   {
+    "correct": false,
+    "citation": 12,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [],
+    "id": "doc00",
+    "entree_jetons": 921,
+    "sortie": "(section 12)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "VE-675"
+    ],
+    "id": "doc01",
+    "entree_jetons": 853,
+    "sortie": "Le code du sceau de la maison est VE-675 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 12,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "PE-382"
+    ],
+    "id": "doc02",
+    "entree_jetons": 761,
+    "sortie": "Le code du sceau de la maison est PE-382 (section 12)."
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "PH-725"
+    ],
+    "id": "doc03",
+    "entree_jetons": 783,
+    "sortie": "Le code du sceau de la maison est PH-725 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "MD-521"
+    ],
+    "id": "doc04",
+    "entree_jetons": 738,
+    "sortie": "Le code du sceau de la maison est MD-521 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "ND-881"
+    ],
+    "id": "doc05",
+    "entree_jetons": 564,
+    "sortie": "Le code du sceau de la maison est ND-881 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "RC-880"
+    ],
+    "id": "doc06",
+    "entree_jetons": 947,
+    "sortie": "Le code du sceau de la maison est RC-880 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "KC-697"
+    ],
+    "id": "doc07",
+    "entree_jetons": 1077,
+    "sortie": "Le code du sceau de la maison est KC-697 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "LH-702"
+    ],
+    "id": "doc08",
+    "entree_jetons": 683,
+    "sortie": "L'adresse du domicile de Mr. Fogg est indiquée par le code du sceau de la maison, qui est LH-702 (section 2)."
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "XE-871"
+    ],
+    "id": "doc09",
+    "entree_jetons": 739,
+    "sortie": "code XE-871 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 12,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "LE-960"
+    ],
+    "id": "doc10",
+    "entree_jetons": 793,
+    "sortie": "Le code du sceau de la maison est LE-960 (section 12)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "NE-200"
+    ],
+    "id": "doc11",
+    "entree_jetons": 782,
+    "sortie": "Le code du sceau de la maison est NE-200 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "SF-772"
+    ],
+    "id": "doc12",
+    "entree_jetons": 691,
+    "sortie": "Mr. Le sceau de la maison porte le code SF-772. (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "TC-861"
+    ],
+    "id": "doc13",
+    "entree_jetons": 856,
+    "sortie": "Le code du sceau de la maison est TC-861 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "MH-567"
+    ],
+    "id": "doc14",
+    "entree_jetons": 835,
+    "sortie": "Le code du sceau de la maison est MH-567 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [],
+    "id": "doc15",
+    "entree_jetons": 679,
+    "sortie": "Section 2 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 12,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "TE-923"
+    ],
+    "id": "doc16",
+    "entree_jetons": 744,
+    "sortie": "Le code du sceau de la maison est TE-923 (section 12)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "PF-650"
+    ],
+    "id": "doc17",
+    "entree_jetons": 1094,
+    "sortie": "Le code du sceau de la maison est PF-650 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 12,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "MB-672"
+    ],
+    "id": "doc18",
+    "entree_jetons": 1085,
+    "sortie": "Le code du sceau de la maison est MB-672 (section 12)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "LF-279"
+    ],
+    "id": "doc19",
+    "entree_jetons": 1121,
+    "sortie": "LF-279 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "RD-772"
+    ],
+    "id": "doc20",
+    "entree_jetons": 897,
+    "sortie": "RD-772 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "KE-720"
+    ],
+    "id": "doc21",
+    "entree_jetons": 711,
+    "sortie": "Le code du sceau de la maison est KE-720 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 12,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "LC-956"
+    ],
+    "id": "doc22",
+    "entree_jetons": 971,
+    "sortie": "Le code du sceau de la maison est LC-956 (section 12) (section N)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "NC-734"
+    ],
+    "id": "doc23",
+    "entree_jetons": 780,
+    "sortie": "NC-734 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [],
+    "id": "doc24",
+    "entree_jetons": 629,
+    "sortie": "Section 2 (section 2)"
+   },
+   {
+    "correct": true,
+    "citation": 2,
+    "citation_juste": true,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "VD-608"
+    ],
+    "id": "doc25",
+    "entree_jetons": 858,
+    "sortie": "VD-608 (section 2)"
+   },
+   {
+    "correct": false,
+    "citation": 12,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": true,
+    "codes_vus": [],
+    "id": "doc26",
+    "entree_jetons": 991,
+    "sortie": "(inconnu) (section 12)"
+   },
+   {
+    "correct": true,
+    "citation": 12,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "NE-732"
+    ],
+    "id": "doc27",
+    "entree_jetons": 1189,
+    "sortie": "NE-732 (section 12)"
+   },
+   {
+    "correct": true,
+    "citation": 12,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "LG-360"
+    ],
+    "id": "doc28",
+    "entree_jetons": 1098,
+    "sortie": "Le code du sceau de la maison est LG-360 (section 12)."
+   },
+   {
+    "correct": true,
+    "citation": 12,
+    "citation_juste": false,
+    "code_invente": false,
+    "refus": false,
+    "codes_vus": [
+     "MA-823"
+    ],
+    "id": "doc29",
+    "entree_jetons": 939,
+    "sortie": "MA-823 (section 12)"
+   }
+  ]
+ }
+}

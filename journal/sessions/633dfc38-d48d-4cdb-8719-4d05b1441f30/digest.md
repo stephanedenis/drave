@@ -6812,3 +6812,193 @@ ok
 started background job bash-559
   ```
 
+### 🤖 Assistant
+
+⏵ Isolating proximity from distractors in the R2.1 bench
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '/def construire_bras/,/def section_du_fait/p' tools/r21_gist.py", "description": "Read the arm builder to extend"}`
+
+  ```
+def construire_bras(doc: dict, autre: dict, noms: list[str]) -> dict:
+    n = len(doc["sections"])
+    plein = prompt_document(doc["sections"])
+    bras = {
+        "full2": plein,
+        "full6": prompt_document(deplacer(doc, min(5, n - 1))),
+        "full_last": prompt_document(deplacer(doc, n - 1)),
+        "gist": ("Texte :\n\nSection 2. " + gist(doc) + f"\n\nSection {n}. " + doc["sections"][-1]
+                 + f"\n\nQuestion : {QUESTION}"),
+        "closed_book": f"Question : {QUESTION}",
+        "wrong_gist": ("Texte :\n\nSection 2. " + gist(autre) + f"\n\nSection {n}. "
+                       + doc["sections"][-1] + f"\n\nQuestion : {QUESTION}"),
+    }
+    return {k: bras[k] for k in noms}
+
+
+def section_du_fait(nom: str, n: int) -> int:
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('tools/r21_gist.py')\ns = p.read_text()\ns = s.replace('''def construire_bras(doc: dict, autre: dict, noms: list[str]) -> dict:\n    n = len(doc[\"sections\"])\n    plein = prompt … [2610 caractères tronqués]`
+
+  ```
+ok
+compile-ok
+court 829 car. | fait présent: True
+court_distract 955 car. | fait présent: True
+loin_sans 2739 car. | fait présent: True
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && CUDA_VISIBLE_DEVICES=1 nohup /home/stephane/Data13TB/stephane/gpu-env/bin/python tools/r21_gist.py --documents 30 --sections 12 --conditions court,court_distract,loin_sans --json reports/r21-gist-isolement.json > work/memoire/r21-iso … [149 caractères tronqués]`
+
+  ```
+started background job bash-562
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -1; date +%H:%M; tail -2 work/memoire/r21-isolement.log", "description": "Check gate commit and isolation run"}`
+
+  ```
+b3f8c5a19 N5-k-scala (suite) — le verdict et le § 4 portent les deux gains calibrés (1,6 → 0,595 ; 2,4 → 0,663) ; la roadmap passe à 400 regroupements (p 0,0025–0,055)
+02:07
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 50; date +%H:%M; tail -4 work/memoire/r21-isolement.log; git log --oneline -1", "description": "Check isolation run and gate commit"}`
+
+  ```
+02:08
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:   6%|▌         | 27/434 [00:00<00:01, 244.20it/s]Loading weights:  15%|█▍        | 63/434 [00:00<00:01, 305.01it/s]Loading weights:  22%|██▏       | 94/434 [00:00<00:01, 295.50it/s]Loading weights:  29%|██▊       | 124/434 [00:00<00:01, 293.62it/s]Loading weights:  36%|███▌      | 155/434 [00:00<00:00, 297.83it/s]Loading weights:  43%|████▎     | 185/434 [00:00<00:00, 282.03it/s]Loading weights:  50%|█████     | 219/434 [00:00<00:00, 296.10it/s]Loading weights:  57%|█████▋    | 249/434 [00:00<00:00, 286.67it/s]Loading weights:  65%|██████▍   | 280/434 [00:00<00:00, 283.63it/s]Loading weights:  71%|███████   | 309/434 [00:01<00:00, 282.71it/s]Loading weights:  78%|███████▊  | 339/434 [00:01<00:00, 282.99it/s]Loading weights:  85%|████████▍ | 368/434 [00:01<00:00, 277.65it/s]Loading weights:  92%|█████████▏| 398/434 [00:01<00:00, 281.04it/s]Loading weights:  98%|█████████▊| 427/434 [00:01<00:00, 278.57it/s]Loading weights: 100%|██████████| 434/434 [00:01<00:00, 287.66it/s]
+modèle chargé · 30 documents · 12 sections · bras ['court', 'court_distract', 'loin_sans']
+  5/30 documents
+b3f8c5a19 N
+… [156 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-562 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && CUDA_VISIBLE_DEVICES=1 nohup /home/stephane/Data13TB/stephane/gpu-env/bin/python tools/r21_gist.py --documents 30 --sections 12 --conditions court,court_distract,loin_sans --json reports/r21-gist-isolement.json > work/memoire/r21-isolement.log 2>&1 &
+echo lancé; sleep 45; tail -3 work/memoire/r21-isolement.log) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 50; date +%H:%M; tail -1 work/memoire/r21-isolement.log; git log --oneline -1", "description": "Check isolation run and gate commit"}`
+
+  ```
+02:09
+  20/30 documents
+b3f8c5a19 N5-k-scala (suite) — le verdict et le § 4 portent les deux gains calibrés (1,6 → 0,595 ; 2,4 → 0,663) ; la roadmap passe à 400 regroupements (p 0,0025–0,055)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 50; date +%H:%M; tail -8 work/memoire/r21-isolement.log; git log --oneline -1", "description": "Read isolation results"}`
+
+  ```
+02:10
+
+| bras | correct | citation juste | code inventé | refus | jetons d'entrée |
+|---|---:|---:|---:|---:|---:|
+| court | 0.967 | 0.733 | 0.000 | 0.000 | 486 |
+| court_distract | 0.100 | 0.133 | 0.600 | 0.033 | 544 |
+| loin_sans | 0.867 | 0.667 | 0.000 | 0.033 | 860 |
+
+JSON : reports/r21-gist-isolement.json
+73035ef9f Portes — la passe complète du 04/12 (2 h 07) : 95 vertes, 2 rouges tolérées (indice 850 s, melange 107 s) ; tableaux, document, vision, sessions et bloc-tableaux vertes
+  ```
+
+### 👤 Utilisateur
+
+background job bash-559 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/references-non-regression.md docs/pilotage/en-cours.md journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md journal/2026-12-04/ && git commit -q -m "Portes — la passe complète du 04/12 (2 h 07) : 95 vertes, 2 rouges tolérées (indice 850 s, melange 107 s) ; tableaux, document, vision, sessions et bloc-tableaux vertes" -m "97 portes, registre work/portes/nuit-full/registre.txt ; la rouge de circonstance du 03/12 (tableau à 7 cellules, timing sous charge) est corrigée." 2>&1 | tail -2; echo "EXIT $?") finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ The isolation result overturns the reading — rewriting the R2.1 fiche around distractors
+
+- **read** `{"file_path": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r21-gist.md", "limit": 40}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-r21-gist.md</path>
+<type>file</type>
+<content>
+1: # R2.1 — le gist : une mémoire de travail bat-elle le contexte long ?
+2: 
+3: > **Ligne de roadmap** : **R2.1** (la mémoire de travail / le gist) · **Date** : 2026-12-04
+4: > **Verdict** : ✅ **la porte est franchie par le gist, ❌ par le contexte long.** Le fait en
+5: > section 2 est retrouvé **13,3 %** du temps dans le document entier (4 823 jetons) mais **93,3 %**
+6: > du temps par le gist (587 jetons, **8,2× moins**), avec une **citation juste 90,0 %** contre 10,0 %.
+7: > Le fait déplacé en **dernière** section remonte à **76,7 %** dans le document entier : c'est la
+8: > **position**, pas la fenêtre, qui commande — et le gist gagne parce qu'il **rapproche** la bonne
+9: > section et **retire** les distracteurs. Closed-book : **0 %**, **100 % de refus** ; wrong-gist :
+10: > **0 %** de bonnes réponses et **96,7 %** de codes inventés.
+11: > **Dispositif** : 30 documents français **synthétiques** de **12 sections** (~4 800 jetons) construits
+12: > sur des paragraphes réels de `data/corpus_fr_litterature.txt` ; un fait planté au milieu de la
+13: > section 2 (« Le sceau
+… [1968 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-r21-gist.md')\ns = p.read_text()\n\ns = s.replace(\"# R2.1 — le gist : une mémoire de travail bat-elle le contexte long ?\",\n              \"# R2.1 — le gist gag … [3539 caractères tronqués]`
+
+  ```
+ok
+# R2.1 — le gist gagne en retirant les entités concurrentes, pas en rapprochant le fait
+
+> **Ligne de roadmap** : **R2.1** (la mémoire de travail / le gist) · **Date** : 2026-12-04
+> **Verdict** : ✅ **le gist gagne, mais pas pour la raison qu'on croyait : ce sont les
+> distracteurs, pas la distance.** Isolé sur les mêmes documents (§ 3 ter) : fait **proche sans
+> distracteurs 96,7 %**, fait **proche avec deux quasi-appariements 10,0 %**, fait **loin sans
+> quasi-appariements 86,7 %**. La distance coûte **10 points**, les distracteurs **87**. Le gist
+> (93,3 %, citation **90,0 %**, 587 jetons contre 4 823) gagne parce qu'il **retire les entités
+> concurrentes** : c'est un problème de **désambiguïsation**, pas de mémoire. Closed-book **0 %**
+> (100 % de refus) ; wrong-gist **0 %** (96,7 % de codes inventés).
+> **Dispositif** : 30 documents français **synthétiques** de **12 sections** (~4 800 jetons) construits
+> sur des paragraphes réels de `data/corpus_fr_litterature.txt` ; un fait planté au milieu de la
+> section 2 (« Le sceau de la maison porte le code MA-279 ») et **cinq distracteurs**, dont deux
+> **quasi-appariements** (« le sceau de la maison voisine », « l'ancien sceau de 
+… [14 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-r21-gist.md')\ns = p.read_text()\ns = s.replace(\"> **JSON** : [`r21-gist.json`](r21-gist.json) · [`r21-analyse.json`](r21-analyse.json) · **Outils** :\",\n       … [1654 caractères tronqués]`
+
+  ```
+ok
+5:> distracteurs, pas la distance.** Isolé sur les mêmes documents (§ 3 ter) : fait **proche sans
+92:### 3 ter. Proximité ou distracteurs ? (ajouté le 04/12)
+135:les mêmes documents (§ 3 ter) : le fait **proche sans distracteurs** donne **96,7 %** ; le fait
+  ✅ 2112 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 5780 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 51 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-04)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text()\nold = \"**R2.1 — le gist bat le contexte long (04/12).** Fait en section 2 : **13,3 %** (citation 10,0 %) dans le document de 4 82 … [1427 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1993 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ❌ 1 anomalie(s) :
+     · compteurs : en-cours.md dit 1378 JSON, le disque en a 1379
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text().replace(\"| fichiers / JSON de résultats | **904** / **1378** |\", \"| fichiers / JSON de résultats | **904** / **1379** |\")\ns =  … [961 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 904 fiche(s) · 1379 JSON · 136 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 🤖 Assistant
+
+⏵ Committing the isolation result that reframes R2.1
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/r21_gist.py reports/rapport-r21-gist.md reports/r21-gist-isolement.json reports/README.md reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md … [576 caractères tronqués]`
+
+  ```
+started background job bash-571
+  ```
+
+### 🤖 Assistant
+
+⏵ Replicating the isolation and headline arms on a second document seed
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && CUDA_VISIBLE_DEVICES=1 nohup /home/stephane/Data13TB/stephane/gpu-env/bin/python tools/r21_gist.py --documents 30 --sections 12 --graine 20261204 --conditions full2,gist,court,court_distract,loin_sans --json reports/r21-gist-seed2.js … [173 caractères tronqués]`
+
+  ```
+started background job bash-572
+  ```
+

@@ -1,13 +1,13 @@
-# R2.1 — le gist : une mémoire de travail bat-elle le contexte long ?
+# R2.1 — le gist gagne en retirant les entités concurrentes, pas en rapprochant le fait
 
 > **Ligne de roadmap** : **R2.1** (la mémoire de travail / le gist) · **Date** : 2026-12-04
-> **Verdict** : ✅ **la porte est franchie par le gist, ❌ par le contexte long.** Le fait en
-> section 2 est retrouvé **13,3 %** du temps dans le document entier (4 823 jetons) mais **93,3 %**
-> du temps par le gist (587 jetons, **8,2× moins**), avec une **citation juste 90,0 %** contre 10,0 %.
-> Le fait déplacé en **dernière** section remonte à **76,7 %** dans le document entier : c'est la
-> **position**, pas la fenêtre, qui commande — et le gist gagne parce qu'il **rapproche** la bonne
-> section et **retire** les distracteurs. Closed-book : **0 %**, **100 % de refus** ; wrong-gist :
-> **0 %** de bonnes réponses et **96,7 %** de codes inventés.
+> **Verdict** : ✅ **le gist gagne, mais pas pour la raison qu'on croyait : ce sont les
+> distracteurs, pas la distance.** Isolé sur les mêmes documents (§ 3 ter) : fait **proche sans
+> distracteurs 96,7 %**, fait **proche avec deux quasi-appariements 10,0 %**, fait **loin sans
+> quasi-appariements 86,7 %**. La distance coûte **10 points**, les distracteurs **87**. Le gist
+> (93,3 %, citation **90,0 %**, 587 jetons contre 4 823) gagne parce qu'il **retire les entités
+> concurrentes** : c'est un problème de **désambiguïsation**, pas de mémoire. Closed-book **0 %**
+> (100 % de refus) ; wrong-gist **0 %** (96,7 % de codes inventés).
 > **Dispositif** : 30 documents français **synthétiques** de **12 sections** (~4 800 jetons) construits
 > sur des paragraphes réels de `data/corpus_fr_litterature.txt` ; un fait planté au milieu de la
 > section 2 (« Le sceau de la maison porte le code MA-279 ») et **cinq distracteurs**, dont deux
@@ -16,7 +16,7 @@
 > **Contrôles** : `closed_book` (question seule), `wrong_gist` (le gist d'un autre document), position
 > du fait (`full6`, `full_last`), citation de la section, et le **coût en jetons d'entrée** mesuré
 > pour chaque bras.
-> **JSON** : [`r21-gist.json`](r21-gist.json) · [`r21-analyse.json`](r21-analyse.json) · **Outils** :
+> **JSON** : [`r21-gist.json`](r21-gist.json) · [`r21-analyse.json`](r21-analyse.json) · [`r21-gist-isolement.json`](r21-gist-isolement.json) · **Outils** :
 > [`../tools/r21_gist.py`](../tools/r21_gist.py), [`../tools/r21_analyse.py`](../tools/r21_analyse.py).
 > **Ce qui pourrait le rendre faux** : voir § 6 — documents synthétiques, gist **extractif** qui connaît
 > l'emplacement du fait, un seul modèle, n = 30, une seule graine.
@@ -89,6 +89,26 @@ bonnes réponses et 96,7 % de codes inventés. Ce n'est pas une loi de taille : 
 le **miroir** qui manque — sans la citation, le 0,5 B est un extracteur, pas un lecteur. La
 comparaison des deux modèles est une comparaison de deux échecs différents, pas un classement.
 
+### 3 ter. Proximité ou distracteurs ? (ajouté le 04/12)
+
+Trois bras isolent les deux facteurs sur les **mêmes 30 documents** : le fait **proche** (la section 2
+seule), le fait **proche avec les deux quasi-appariements** ajoutés (sections 5 et 7), et le fait
+**loin sans les quasi-appariements** (section 2 + section 12). Mêmes documents, même question, même
+modèle : seule la composition du contexte change.
+
+| bras | fait | quasi-appariements | correct | citation juste | jetons d'entrée |
+|---|---|---:|---:|---:|---:|
+| `court` | proche | non | **0,967** | 0,733 | 486 |
+| `court_distract` | proche | **2** | **0,100** | 0,133 | 544 |
+| `loin_sans` | loin | non | **0,867** | 0,667 | 860 |
+| `full2` (rappel) | loin | 5 | 0,133 | 0,100 | 4 823 |
+| `gist` (rappel) | proche | non | 0,933 | 0,900 | 587 |
+
+**Lecture.** La **distance** coûte **10 points** (0,967 → 0,867) ; deux **quasi-appariements** en
+coûtent **87** (0,967 → 0,100). Ce n'est donc pas la fenêtre ni la mémoire qui manquent : c'est la
+**désambiguïsation**. Le gist gagne (0,933) parce qu'il **retire les entités concurrentes**, pas
+parce qu'il rapproche le fait — `loin_sans` prouve que la proximité n'est pas nécessaire.
+
 ## 4. Lecture
 
 **Le contexte long n'est pas lu, il est traversé.** Le 3B ne retrouve le code que dans **4 cas sur
@@ -111,13 +131,19 @@ code de « l'ancien sceau » (section 7), le quasi-appariement **le plus proche 
 92,6 % des échecs tombent sur un quasi-appariement, contre 50,0 % quand le fait est en § 2. Ce n'est
 pas une mémoire qui manque, c'est une **lecture qui prend le plus proche**.
 
-**La position est le premier facteur.** Le même document, le même fait, déplacé en dernière section :
-**76,7 %** de réponses justes. Le document fait 4 823 jetons, largement dans la fenêtre du banc (6 144 jetons) et du modèle (32 k) :
-ce n'est donc pas la fenêtre qui manque, c'est l'**usage du milieu**.
+**Et ce ne sont pas les distances, ce sont les entités.** Trois bras isolent les deux facteurs sur
+les mêmes documents (§ 3 ter) : le fait **proche sans distracteurs** donne **96,7 %** ; le fait
+**proche avec deux quasi-appariements** tombe à **10,0 %** ; le fait **loin sans quasi-appariements**
+reste à **86,7 %**. La **distance** coûte 10 points, les **distracteurs** en coûtent 87. Le modèle ne
+« perd » pas l'information dans le contexte : il **résout « le sceau de la maison » sur la mention la
+plus proche**, et les quasi-appariements le trompent — c'est un échec d'**entité**, pas de fenêtre.
 
-**La compression est le second.** Le gist (587 jetons) fait **mieux que le document entier avec le
-fait à la fin** (93,3 % contre 76,7 %) : retirer les sections 3 à 11 retire les distracteurs, et le
-modèle n'a plus qu'à lire. La citation suit : 90,0 % contre 66,7 %.
+**Ce que le gist fait vraiment.** Il gagne (93,3 %) non parce qu'il **rapproche** le fait —
+`loin_sans` montre que la distance n'est pas le problème — mais parce qu'il **retire les entités
+concurrentes**. C'est un **filtre**, pas un résumé : la mémoire de travail utile est celle qui
+**désambiguïse**. La position n'est qu'un **proxy** : le fait en dernière section remonte à 76,7 %
+parce qu'il passe **après** les quasi-appariements, et le modèle prend la mention la plus récente,
+qui se trouve être la bonne.
 
 **Le coût.** 587 jetons contre 4 823 : **8,2× moins** d'entrée pour **7× plus** de réponses justes.
 C'est la courbe que R demande : la compréhension par unité de calcul, pas le débit.
