@@ -7,14 +7,14 @@
 | Identifiant | `633dfc38-d48d-4cdb-8719-4d05b1441f30` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-03 22:25 |
-| Durée | 4.1 h |
+| Durée | 4.9 h |
 | Tours | 2 |
-| Messages | 570 |
-| Appels d'outils | 562 |
-| Fichiers touchés | 13 |
-| Commandes | 447 |
+| Messages | 595 |
+| Appels d'outils | 585 |
+| Fichiers touchés | 15 |
+| Commandes | 462 |
 | Sous-agents | 3 |
-| Commits | 20 |
+| Commits | 21 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -67,7 +67,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 
 ### Tour 2 — vas-y librement jusqu'à demain 8h00. Tu as un budget boosté, donc ne tient pas compte des limitations de tarif, même si  … [141 caractères tronqués]
 
-*551 appels d'outils.* Actions notables :
+*574 appels d'outils.* Actions notables :
 
 - bash — Check time, git status and last commits
 - bash — Check session status and GPU availability
@@ -83,11 +83,11 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - job_output
 - bash — Find virtualenv with torch
 - bash — Probe python interpreters for torch
-- … et 454 autres
+- … et 471 autres
 
 **Synthèse produite :**
 
-⏵ Committing the theory alignment
+⏵ Committing the content-memory result
 
 ## 3. Travail accompli
 
@@ -108,6 +108,8 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/README.md` | 0 | 2 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-memoire-scala.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r21_analyse.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_contenu.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-memoire-contenu.md` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -157,7 +159,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - **T2** Aggregate memory results with graceful keys
 - **T2** Check subagent output files
 - **T2** Peek at 3B probe results
-- … et 407 autres
+- … et 422 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -324,4 +326,5 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - R2.1 (0,5B) — le petit modèle est moins trompé par les quasi-appariements : 0,533 contre 0,067 pour le 3B ; le gist gagne sur les deux (0,967 / 0,933)" -m "Le 0
 - R2.1 (trois graines) — 90 documents : proche sans distracteurs 94,4 %, avec deux quasi-appariements 4,4 %, loin sans 83,4 % ; la distance coûte 11 points, les d
 - Théorie — le premier pas de N6.3 n'est plus « construire la cible » mais « choisir le grain » : la sonde est positive au grain des 7 dhātu sur un 3B (R² 0,239, 
+- N5-contenu — la mémoire d'un jeton se perd plus vite que celle d'un scalaire : 0,725 (k=1), 0,156 (k=2), 0,075 (k=4) sur 16 classes (hasard 0,0625) ; le tampon 
 

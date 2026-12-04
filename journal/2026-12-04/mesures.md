@@ -19,7 +19,7 @@
 
 ## Sessions actives ce jour
 
-- `633dfc38-d48d-4cdb-8719-4d05b1441f30` — Chantier préféré en recherche fondamentale (début 2026-12-03 22:25, 4.1 h) → [rapport](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/rapport.md) · [digest](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/digest.md)
+- `633dfc38-d48d-4cdb-8719-4d05b1441f30` — Chantier préféré en recherche fondamentale (début 2026-12-03 22:25, 4.9 h) → [rapport](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/rapport.md) · [digest](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/digest.md)
 - `96ee5b99-240c-4029-b384-2af3e23e55f6` — Chantier préféré en recherche fondamentale (début 2026-12-04 00:07, 0.2 h) → [rapport](../sessions/96ee5b99-240c-4029-b384-2af3e23e55f6/rapport.md) · [digest](../sessions/96ee5b99-240c-4029-b384-2af3e23e55f6/digest.md)
 
 ## Mesures et rapports touchés

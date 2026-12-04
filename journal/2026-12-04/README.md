@@ -5,13 +5,13 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**11 commits** · **2 session(s)** · **5 thème(s)**
+**12 commits** · **2 session(s)** · **5 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
-| docs | 2 | [docs.md](docs.md) |
+| docs | 3 | [docs.md](docs.md) |
 | memoire | 3 | [memoire.md](memoire.md) |
 | mesures | 2 | [mesures.md](mesures.md) |
 | modele | 3 | [modele.md](modele.md) |
@@ -21,7 +21,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `633dfc38-d48d-4cdb-8719-4d05b1441f30` | Chantier préféré en recherche fondamentale | 2026-12-03 22:25 | 4.1 h | [rapport](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/rapport.md) · [digest](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/digest.md) |
+| `633dfc38-d48d-4cdb-8719-4d05b1441f30` | Chantier préféré en recherche fondamentale | 2026-12-03 22:25 | 4.9 h | [rapport](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/rapport.md) · [digest](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/digest.md) |
 | `96ee5b99-240c-4029-b384-2af3e23e55f6` | Chantier préféré en recherche fondamentale | 2026-12-04 00:07 | 0.2 h | [rapport](../sessions/96ee5b99-240c-4029-b384-2af3e23e55f6/rapport.md) · [digest](../sessions/96ee5b99-240c-4029-b384-2af3e23e55f6/digest.md) |
 
 ## Tous les commits (heure réelle)
@@ -39,6 +39,7 @@
 | 02:20 | `c9a480112` | R2.1 (réplication) — deux graines, 60 documents : proche sans distracteurs 95,0 %, avec deux quasi-appariements 6,7 %, loin sans 86,7 % ; la distance coûte 8 points, les distracteurs 88 |
 | 02:23 | `f2f60e3f1` | R2.1 (0,5B) — le petit modèle est moins trompé par les quasi-appariements : 0,533 contre 0,067 pour le 3B ; le gist gagne sur les deux (0,967 / 0,933) |
 | 02:26 | `ee6962889` | R2.1 (trois graines) — 90 documents : proche sans distracteurs 94,4 %, avec deux quasi-appariements 4,4 %, loin sans 83,4 % ; la distance coûte 11 points, les distracteurs 90 |
+| 02:29 | `e16ec25ac` | Théorie — le premier pas de N6.3 n'est plus « construire la cible » mais « choisir le grain » : la sonde est positive au grain des 7 dhātu sur un 3B (R² 0,239, p 0,001) et négative sur le natif |
 
 ## Le récit de la journée (écrit à la main)
 

@@ -50,19 +50,21 @@
 
 ## Ce qui est en cours
 
+**N5-contenu — la mémoire d'un jeton (04/12).** Contenu (16 classes) lu à **0,725** (k=1), **0,156** (k=2), **0,075** (k=4) : **3,5× plus vite perdu** que le scalaire ; le tampon remonte à **0,392** (0,945 pour le scalaire) ([fiche](../../reports/rapport-memoire-contenu.md)).
+
 **N5-k — l'écho de la mémoire (04/12).** Signal lisible à **r 0,891** (k=1), **0,593** (k=2), **0,125** (k=4), **0,084** (k=8) ; le LoRA rachète k=2 (**0,791**) ; le tampon lit k=8 à **0,945** ; le R² publié (−2,77) était l'**échelle**, pas le signal. **La taille n'achète pas la mémoire** : à gain calibré, le 3B lit k=2 à **0,663** comme le 0,5B (0,618) ([fiche](../../reports/rapport-memoire-horizon.md) · [scala](../../reports/rapport-memoire-scala.md)).
 
 **R2.1 — le gist gagne en retirant les entités concurrentes (04/12).** Trois graines (90 documents) : proche sans distracteurs **94,4 %**, proche avec deux quasi-appariements **4,4 %**, loin sans **83,4 %** — la **distance** coûte 11 points, les **distracteurs** 90 ; le gist fait **93,3 %** (citation 90,0 %) à 587 jetons contre 10,0 % à 4 823 ([fiche](../../reports/rapport-r21-gist.md)).
 
-**N6.7 — le pont tient en français (03/12).** 319 observables, **0,4671** contre une table permutée de **0,1557** (**p 0,0012**), sans décomposeur anglais : l'artefact de lexique (22 999 mots) sert d'atomes ; réserve : les clés sales ramènent à **0,3539** (p 0,0175), couverture 3,9 % ([fiche](../../reports/rapport-pont-dhatu-v14-fr.md)).
+**N6.7 — le pont tient en français (03/12).** 319 observables, **0,4671** contre 0,1557 (p 0,0012) sans décomposeur anglais ; réserve : clés sales **0,3539** (p 0,0175), couverture 3,9 % ([fiche](../../reports/rapport-pont-dhatu-v14-fr.md)).
 
 **N6.2 (3B) — les atomes sont dans un 3B (03/12).** Les **7 dhātu** sont dans `z` de Qwen2.5-3B (R² **+0,239**, p 0,001, couche 30, FR→EN) et la table **14 → 7** bat 500 regroupements au hasard dès L12 (p 0,003–0,02), pas à L0 : la structure est **construite par la profondeur** ; les **14 atomes** restent partiels (+0,110 au mieux) ([fiche](../../reports/rapport-sonde-atomes-3b.md)).
 
 **A6.2 — le flux (01/12).** Sur le 0,53 Go, une passe de 128 jetons **écrit 16,6 Mo** et **lit 502,7 Mio** ; la trace ne change pas la PPL (22,7321). Le joint experts du 30B est **1,097 Go/jeton** **en RAM**. [Fiche](../../reports/rapport-flux-a6.2.md).
 
-**Palier 1 (01/12).** Le 73,4 M **bat le 34 M** (V14 0,715/0,539 contre 0,188/0,067) mais **0/3 de cohérence** ; la **porte propre** est **2,7856** et outillée (`porte-n2.sh`) ; le corpus « vérifié » est **faux 3/11** ; **13 paires** de livres (8 traductions retrouvées). **Vérification croisée** : 78 chiffres, **69 concordants**, **0/6 clés discordantes**.
+**Palier 1 (01/12).** Le 73,4 M **bat le 34 M** (V14 0,715/0,539 contre 0,188/0,067) mais **0/3 de cohérence** ; la **porte propre** est **2,7856** ; le corpus « vérifié » est **faux 3/11** ; **13 paires** de livres.
 
-**OCR — le lot des « textes courts » est vide (01/12).** 645 documents ré-OCRés : **0 atteint 50 car.** (520 à 0) ; **seuil 50 inchangé** ; re-télécharger **63 lignes de bibliothèque**. [Fiche](../../reports/rapport-ocr-seuil.md).
+**OCR — le lot des « textes courts » est vide (01/12).** 645 documents ré-OCRés : **0 atteint 50 car.** (520 à 0) ; **seuil 50 inchangé**. [Fiche](../../reports/rapport-ocr-seuil.md).
 
 **Phase D — le RAG (30/11).** 50 questions « qui a écrit X ? » (3 répétitions, 0 °C, le 3 B) : retrieval@3 **70 %**, réponse@1 **60 %**, citation@1 **58 %**, fidélité@1 **98 %** ; sur 25 questions de contenu : retrieval **100 %**, réponses **84 %**, fidélité **96 %** ; le maillon faible est le **passage** (22/25). Le lexique **FR/DE** n'est pas acquis (MRR 0,1199, p 0,63) ; le **14 B** est instable. [Fiche](../../reports/rapport-banc-rag.md) · [FR/DE](../../reports/rapport-lexique-de.md).
 
@@ -85,7 +87,7 @@
 |---|---|---|
 | portes | **97** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **904** / **1382** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **905** / **1383** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **136** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |

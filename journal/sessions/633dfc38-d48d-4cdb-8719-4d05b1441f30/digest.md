@@ -7408,3 +7408,239 @@ started background job bash-604
   ```
 
 - **job_output** `{"job_id": "bash-603", "timeout_ms": 300000, "wait": true}`
+
+  ```
+ok
+  ✅ index : aucun fait stagé sans état
+EXIT 0
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -1; git status --short | head -3; python3 tools/revue_documentation.py 2>&1 | tail -2; date +%H:%M", "description": "Verify final commit and state"}`
+
+  ```
+e16ec25ac Théorie — le premier pas de N6.3 n'est plus « construire la cible » mais « choisir le grain » : la sonde est positive au grain des 7 dhātu sur un 3B (R² 0,239, p 0,001) et négative sur le natif
+ m tools/structures
+  revue de documentation · 904 fiche(s) · 1382 JSON · 136 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+02:32
+  ```
+
+- **job_output** `{"job_id": "bash-604", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/rapport-sonde-atomes-3b.md')\ns = p.read_text()\nold = \"Les regroupements gardent les tailles de la table ; une table de tailles différentes n'est pas testée, et 400 tir … [553 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 904 fiche(s) · 1382 JSON · 136 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **job_output** `{"job_id": "bash-604", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **job_output** `{"job_id": "bash-604", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+- **job_output** `{"job_id": "bash-604", "timeout_ms": 600000, "wait": true}`
+
+  ```
+(no new output)
+[status: running]
+  ```
+
+### 👤 Utilisateur
+
+You are repeating the exact same tool call with identical arguments. Carefully analyze the previous result before calling again: if the task is not complete, try a different approach or different arguments instead of repeating the call.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date +%H:%M; git log --oneline -1; ls work/portes/nuit-full/registre.txt && awk '$2 != 0' work/portes/nuit-full/registre.txt", "description": "Check time and final state"}`
+
+  ```
+03:13
+e16ec25ac Théorie — le premier pas de N6.3 n'est plus « construire la cible » mais « choisir le grain » : la sonde est positive au grain des 7 dhātu sur un 3B (R² 0,239, p 0,001) et négative sur le natif
+work/portes/nuit-full/registre.txt
+porte-indice 1 850
+porte-melange 1 107
+--- 95 vertes, 2 rouges ---
+  ```
+
+### 🤖 Assistant
+
+⏵ Extending the memory bank to content (16 tokens) instead of a scalar
+
+- **write** `{"content": "#!/usr/bin/env python3\n\"\"\"memoire_contenu.py — la mémoire d'un CONTENU, pas d'un scalaire : le modèle retient-il un jeton ?\n\nPOURQUOI. `memoire_travail.py` mesure la mémoire d'un **scalaire** injecté sur un canal : r 0,891 à\nun pas, 0,593 à deux, 0,084 à huit, et le tampon lit k= … [10212 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_contenu.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && CUDA_VISIBLE_DEVICES=0 timeout 300 /home/stephane/Data13TB/stephane/gpu-env/bin/python tools/memoire_contenu.py --pas 128 --sequences 1 --epoques 1 --retard 2 --permutations-controle 3 --apparie --json /tmp/contenu-test.json 2>&1 | t … [61 caractères tronqués]`
+
+  ```
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  45%|████▌     | 131/290 [00:00<00:00, 1301.55it/s]Loading weights:  92%|█████████▏| 267/290 [00:00<00:00, 1304.52it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1338.76it/s]
+  gelé    : exactitude 0.062 (hasard 0.062) · nul 0.052 ± 0.007
+    époque 1/1 · train 11.8377 · val 11.9816 ← meilleur
+  entraîné: exactitude 0.047 · nul 0.052 ± 0.027
+
+résumé : k=2 tampon=False · gelé 0.062 · entraîné 0.047 (hasard 0.062)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > work/memoire/contenu.sh <<'EOF'\n#!/bin/bash\nset -u\ncd /home/stephane/Data13TB/stephane/GitHub/Qtrinet\nexport CUDA_VISIBLE_DEVICES=0\nPY=/home/stephane/Data13TB/stephane/gpu-env/bin/python\nW=work/memoire\nrun() { nom=$1; sh … [524 caractères tronqués]`
+
+  ```
+started background job bash-609
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 50; date +%H:%M; ls work/memoire/contenu-*.json 2>/dev/null | wc -l; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/contenu-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'k=%s s=%s tamp … [179 caractères tronqués]`
+
+  ```
+03:15
+2
+contenu-k1-s0.json k=1 s=0 tampon=False | gelé 0.738 | entr 0.871
+contenu-k1-s1.json k=1 s=1 tampon=False | gelé 0.668 | entr 0.961
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 50; date +%H:%M; ls work/memoire/contenu-*.json | wc -l; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/contenu-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'k=%s s=%s tampon=%s | gelé … [155 caractères tronqués]`
+
+  ```
+03:16
+4
+contenu-k1-s0.json k=1 s=0 tampon=False | gelé 0.738 | entr 0.871
+contenu-k1-s1.json k=1 s=1 tampon=False | gelé 0.668 | entr 0.961
+contenu-k1-s2.json k=1 s=2 tampon=False | gelé 0.768 | entr 0.881
+contenu-k2-s0.json k=2 s=0 tampon=False | gelé 0.158 | entr 0.223
+  ```
+
+- **job_kill** `{"job_id": "bash-604", "reason": "Le travail continue avec l'expérience de mémoire de contenu ; le minuteur n'est plus utile."}`
+
+  ```
+requested cancellation of job bash-604
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; ls work/memoire/contenu-*.json | wc -l; tail -2 work/memoire/contenu.sh.log 2>/dev/null; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/contenu-*.json')):\n    d=json.load(open(f)); pr … [195 caractères tronqués]`
+
+  ```
+03:17
+6
+contenu-k1-s0.json k=1 s=0 tampon=False | gelé 0.738 | entr 0.871
+contenu-k1-s1.json k=1 s=1 tampon=False | gelé 0.668 | entr 0.961
+contenu-k1-s2.json k=1 s=2 tampon=False | gelé 0.768 | entr 0.881
+contenu-k2-s0.json k=2 s=0 tampon=False | gelé 0.158 | entr 0.223
+contenu-k2-s1.json k=2 s=1 tampon=False | gelé 0.141 | entr 0.443
+contenu-k2-s2.json k=2 s=2 tampon=False | gelé 0.170 | entr 0.252
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; ls work/memoire/contenu-*.json | wc -l; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/contenu-k4-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'gelé %.3f | entr %.3f'% … [102 caractères tronqués]`
+
+  ```
+03:18
+8
+contenu-k4-s0.json gelé 0.088 | entr 0.094
+contenu-k4-s1.json gelé 0.072 | entr 0.078
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; ls work/memoire/contenu-*.json | wc -l; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/contenu-tampon-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'gelé %.3f | entr %. … [117 caractères tronqués]`
+
+  ```
+03:19
+10
+contenu-tampon-k2-s0.json gelé 0.418 | entr 0.516
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 55; date +%H:%M; ls work/memoire/contenu-*.json | wc -l; python3 -c \"\nimport json,glob\nfor f in sorted(glob.glob('work/memoire/contenu-tampon-*.json')):\n    d=json.load(open(f)); print(f.split('/')[-1], 'gelé %.3f | entr %. … [95 caractères tronqués]`
+
+  ```
+03:20
+12
+contenu-tampon-k2-s0.json gelé 0.418 | entr 0.516
+contenu-tampon-k2-s1.json gelé 0.354 | entr 0.463
+contenu-tampon-k2-s2.json gelé 0.404 | entr 0.451
+  ```
+
+### 👤 Utilisateur
+
+background job bash-609 (bash: cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > work/memoire/contenu.sh <<'EOF'
+#!/bin/bash
+set -u
+cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet
+export CUDA_VISIBLE_DEVICES=0
+PY=/home/stephane/Data13TB/stephane/gpu-env/bin/python
+W=work/memoire
+run() { nom=$1; shift; echo "=== $nom"; $PY tools/memoire_contenu.py "$@" --permutations-controle 10 --apparie --json $W/$nom.json 2>&1 | grep -E "gelé|entraîné|résumé"; }
+for k in 1 2 4; do for s in 0 1 2; do run contenu-k${k}-s${s} --retard $k --graine $s; done; done
+for s in 0 1 2; do run contenu-tampon-k2-s${s} --retard 2 --graine $s --tampon; done
+echo "=== FIN"
+EOF
+chmod +x work/memoire/contenu.sh && bash work/memoire/contenu.sh 2>&1 | tail -60) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+### 🤖 Assistant
+
+⏵ The content memory is 3.5× weaker than the scalar — writing the fiche
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 -c \"\nimport json,glob,statistics as st\ndef m(pat, champ):\n    ds=[json.load(open(f)) for f in sorted(glob.glob(pat))]\n    xs=[d[champ] for d in ds]\n    return st.mean(xs), (st.stdev(xs) if len(xs)>1 else 0), len(xs)\nfo … [575 caractères tronqués]`
+
+  ```
+k=1 n=3 gelé 0.725 ± 0.051 | entr 0.904 ± 0.049
+k=2 n=3 gelé 0.156 ± 0.015 | entr 0.306 ± 0.120
+k=4 n=3 gelé 0.075 ± 0.012 | entr 0.092 ± 0.013
+tampon n=3 gelé 0.392 ± 0.034 | entr 0.477 ± 0.034
+nul k1 (0.06165364583333333, 0.004302789490067269, 3)
+  ```
+
+- **write** `{"content": "# N5-contenu — la mémoire d'un jeton se perd plus vite que celle d'un scalaire\n\n> **Ligne de roadmap** : **N5** (campagne cerveau) → **R2.1** · **Date** : 2026-12-04\n> **Verdict** : le **contenu** (un jeton parmi 16) se lit à **0,725** à un pas (hasard **0,0625**),\n> mais tombe à ** … [6663 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-memoire-contenu.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && mkdir -p reports/memoire-contenu && cp work/memoire/contenu-*.json reports/memoire-contenu/ && python3 - <<'PYEOF'\nimport json, glob, statistics as st, pathlib\nrows = {}\nfor f in sorted(glob.glob('reports/memoire-contenu/contenu-* … [1085 caractères tronqués]`
+
+  ```
+{'k': 1, 'tampon': False, 'n': 3, 'gele_moyen': 0.7246, 'gele_ecart': 0.0512, 'entraine_moyen': 0.9043, 'entraine_ecart': 0.0493, 'nul_moyen': 0.0617}
+{'k': 2, 'tampon': False, 'n': 3, 'gele_moyen': 0.1562, 'gele_ecart': 0.0147, 'entraine_moyen': 0.306, 'entraine_ecart': 0.1199, 'nul_moyen': 0.0626}
+{'k': 2, 'tampon': True, 'n': 3, 'gele_moyen': 0.3919, 'gele_ecart': 0.034, 'entraine_moyen': 0.4766, 'entraine_ecart': 0.0343, 'nul_moyen': 0.0602}
+{'k': 4, 'tampon': False, 'n': 3, 'gele_moyen': 0.0749, 'gele_ecart': 0.0119, 'entraine_moyen': 0.0918, 'entraine_ecart': 0.0128, 'nul_moyen': 0.0615}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\n# README\np = pathlib.Path('reports/README.md')\ns = p.read_text()\ns = s.replace(\"| [`rapport-memoire-scala.md`](rapport-memoire-scala.md)\",\n\"\"\"| [`rapport-memoire-contenu.md`](rapport-memo … [2424 caractères tronqués]`
+
+  ```
+ok
+  revue de documentation · 905 fiche(s) · 1383 JSON · 136 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  en-cours · 1991 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 🤖 Assistant
+
+⏵ Committing the content-memory result
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/memoire_contenu.py reports/rapport-memoire-contenu.md reports/memoire-contenu.json reports/memoire-contenu/ reports/README.md reports/INDEX.md docs/pilotage/en-cours.md && git commit -q -m \"N5-contenu — la mémoire d'un … [541 caractères tronqués]`
+
+  ```
+started background job bash-619
+  ```
+
+- **job_output** `{"job_id": "bash-619", "timeout_ms": 300000, "wait": true}`

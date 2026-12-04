@@ -16,6 +16,7 @@
 | fichier | ce qu'il porte |
 |---|---|
 | [`rapport-memoire-horizon.md`](rapport-memoire-horizon.md) | **N5-k** — l'écho de la mémoire : r **0,891** (k=1), **0,593** (k=2), **0,125** (k=4), **0,084** (k=8) ; le LoRA porte k=2 à **0,791** ; le R² publié (−2,77) était l'échelle d'une sonde, pas le signal |
+| [`rapport-memoire-contenu.md`](rapport-memoire-contenu.md) | **N5-contenu** — la mémoire d'un jeton : 0,725 (k=1), 0,156 (k=2), 0,075 (k=4) sur 16 classes (hasard 0,0625) ; 3,5× plus vite perdue que le scalaire ; le tampon remonte à 0,392 seulement |
 | [`rapport-memoire-scala.md`](rapport-memoire-scala.md) | **N5-k-scala** — la taille n'achète pas la mémoire : à gain 1,0 le 3B lit k=2 à 0,317 contre 0,618 pour le 0,5B, mais à gain calibré (2,4) il lit 0,663 — l'écart était l'échelle ; l'horizon appris ne tranche pas |
 | [`rapport-sonde-atomes-3b.md`](rapport-sonde-atomes-3b.md) | **N6.2 (3B)** — les **7 dhātu** dans `z` (R² **+0,239**, p 0,001, L30, FR→EN) ; la table **14 → 7** bat 500 regroupements au hasard dès L12 ; les 14 atomes restent partiels (+0,110) |
 | [`rapport-pont-dhatu-v14-fr.md`](rapport-pont-dhatu-v14-fr.md) | **N6.7 (FR)** — le pont tient **sans décomposeur anglais** : **0,4671** contre 0,1557 (p 0,0012) ; clés réparées **0,3539** |

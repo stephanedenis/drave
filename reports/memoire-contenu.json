@@ -1,0 +1,49 @@
+{
+ "schema": "drave.memoire-contenu",
+ "version": 1,
+ "date": "2026-12-04",
+ "hasard": 0.0625,
+ "classes": 16,
+ "points": [
+  {
+   "k": 1,
+   "tampon": false,
+   "n": 3,
+   "gele_moyen": 0.7246,
+   "gele_ecart": 0.0512,
+   "entraine_moyen": 0.9043,
+   "entraine_ecart": 0.0493,
+   "nul_moyen": 0.0617
+  },
+  {
+   "k": 2,
+   "tampon": false,
+   "n": 3,
+   "gele_moyen": 0.1562,
+   "gele_ecart": 0.0147,
+   "entraine_moyen": 0.306,
+   "entraine_ecart": 0.1199,
+   "nul_moyen": 0.0626
+  },
+  {
+   "k": 2,
+   "tampon": true,
+   "n": 3,
+   "gele_moyen": 0.3919,
+   "gele_ecart": 0.034,
+   "entraine_moyen": 0.4766,
+   "entraine_ecart": 0.0343,
+   "nul_moyen": 0.0602
+  },
+  {
+   "k": 4,
+   "tampon": false,
+   "n": 3,
+   "gele_moyen": 0.0749,
+   "gele_ecart": 0.0119,
+   "entraine_moyen": 0.0918,
+   "entraine_ecart": 0.0128,
+   "nul_moyen": 0.0615
+  }
+ ]
+}
