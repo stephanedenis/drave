@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **902 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **903 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -137,6 +137,7 @@
 | [rapport-cerveau-corrections.md](rapport-cerveau-corrections.md) | Corrections B12 — ce que le stress des sous-agents a changé |
 | [rapport-cerveau-modules.md](rapport-cerveau-modules.md) | Rapport — modules cerveau-langage M1–M9 |
 | [rapport-chargement-paresseux.md](rapport-chargement-paresseux.md) | Le chargement construisait 2,7 Go de « listes » que personne ne lisait |
+| [rapport-chef-v14-3b.md](rapport-chef-v14-3b.md) | N6.3 — le chef `v14` à 7 dhātu : le transfert de langue tient, et il est propre à l'article |
 | [rapport-chef-v14-lectures.md](rapport-chef-v14-lectures.md) | La lecture par mots — `z` est la pire des quatre, la fin de mot est la seule significative |
 | [rapport-chef-v14-mlp.md](rapport-chef-v14-mlp.md) | Le chef non linéaire — le MLP n'ajoute rien, et sa corrélation est nulle |
 | [rapport-chef-v14-mots.md](rapport-chef-v14-mots.md) | Le chef par token — la lecture locale n'ajoute pas, et le MRR ment |

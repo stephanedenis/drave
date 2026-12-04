@@ -1,0 +1,107 @@
+{
+ "schema": "drave.chef-v14-3b",
+ "version": 1,
+ "date": "2026-12-04",
+ "couche": 30,
+ "etats": "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/work/sonde-3b",
+ "lambda": 10.0,
+ "tirages_nul": 200,
+ "resultats": {
+  "14_atomes|acp6": {
+   "loo_en": 0.0578,
+   "nul_en": [
+    -0.1189,
+    0.0468
+   ],
+   "loo_fr": 0.0588,
+   "nul_fr": [
+    -0.1215,
+    0.0445
+   ],
+   "en_vers_fr": 0.2311,
+   "fr_vers_en": 0.2446,
+   "nul_transfert": [
+    -0.0426,
+    0.0408
+   ],
+   "p_transfert": 0.005,
+   "appariement_melange": {
+    "moyen": -0.0716,
+    "ecart": 0.0433,
+    "p": 0.005
+   }
+  },
+  "14_atomes|acp16": {
+   "loo_en": -0.0453,
+   "nul_en": [
+    -0.2328,
+    0.0823
+   ],
+   "loo_fr": 0.0505,
+   "nul_fr": [
+    -0.2706,
+    0.0889
+   ],
+   "en_vers_fr": 0.3572,
+   "fr_vers_en": 0.4386,
+   "nul_transfert": [
+    -0.1119,
+    0.0539
+   ],
+   "p_transfert": 0.005,
+   "appariement_melange": {
+    "moyen": -0.1049,
+    "ecart": 0.0501,
+    "p": 0.005
+   }
+  },
+  "7_dhatu|acp6": {
+   "loo_en": 0.2161,
+   "nul_en": [
+    -0.1202,
+    0.0669
+   ],
+   "loo_fr": 0.2388,
+   "nul_fr": [
+    -0.1229,
+    0.0635
+   ],
+   "en_vers_fr": 0.2932,
+   "fr_vers_en": 0.3045,
+   "nul_transfert": [
+    -0.0441,
+    0.0603
+   ],
+   "p_transfert": 0.005,
+   "appariement_melange": {
+    "moyen": -0.0946,
+    "ecart": 0.0637,
+    "p": 0.005
+   }
+  },
+  "7_dhatu|acp16": {
+   "loo_en": 0.0843,
+   "nul_en": [
+    -0.231,
+    0.1171
+   ],
+   "loo_fr": 0.2166,
+   "nul_fr": [
+    -0.2697,
+    0.1318
+   ],
+   "en_vers_fr": 0.3899,
+   "fr_vers_en": 0.4238,
+   "nul_transfert": [
+    -0.1104,
+    0.0742
+   ],
+   "p_transfert": 0.005,
+   "appariement_melange": {
+    "moyen": -0.116,
+    "ecart": 0.0695,
+    "p": 0.005
+   }
+  }
+ }
+}

@@ -10,8 +10,8 @@
   `tools/dhatu_v14*.py`, `reports/rapport-memoire-*.md`, `reports/rapport-pont-*.md`,
   `reports/rapport-sonde-3b*.md`, `reports/memoire-*.json`, `reports/pont-*.json`, `reports/sonde-3b*.json`,
   `work/memoire/`
-- **Heartbeat** : 2026-12-04 01:30
-- **Prochaine action** : la **courbe en k** (1, 2, 4, 8, 16) sur Qwen2.5-0.5B, gelé + entraîné, avec le
+- **Heartbeat** : 2026-12-04 12:00
+- **Prochaine action** : le **filtre d'entités** de R2.1 (un filtre classique qui désambiguïse sans oracle), puis le **chef v14 à 7 dhātu** sur les états du 3B.
   contrôle à cibles mélangées ; puis les couches du LoRA ; puis le pont français et la sonde 3B.
 - **État** : actif
 

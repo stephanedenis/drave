@@ -1624,3 +1624,181 @@ If you want to convert chinese to pinyin you can use this online tool: [Chinese 
 200
   ```
 
+
+## Tour 3
+
+### 👤 Utilisateur
+
+on en est où?
+
+### 🤖 Assistant
+
+⏵ Point d’étape avant de lancer la construction de la fonte
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/ziyin && find . -maxdepth 2 -not -path './.venv*' -not -path './.git*' -type f | sort; echo '--- data'; ls -lh data; echo '--- counts'; .venv/bin/python - <<'PY'\nimport json, glob\nwords=[]\nfor i in range(1,7):\n    d=json.load(open(f'/tmp/hs … [416 caractères tronqués]`
+
+  ```
+./data/hsk1.json
+./data/hsk2.json
+--- data
+total 60K
+-rw-r--r--. 1 stephane stephane 28K  3 déc 23:16 hsk1.json
+-rw-r--r--. 1 stephane stephane 32K  3 déc 23:16 hsk2.json
+--- counts
+mots 5000 | caractères uniques 2632
+mots multi-caractères 4296
+exemples [(1, '爱', 'ài'), (1, '八', 'bā'), (1, '爸爸', 'bà ba')] [(6, '作废', 'zuò fèi'), (6, '作风', 'zuò fēng'), (6, '作息', 'zuò xī')]
+  ```
+
+### 🤖 Assistant
+
+⏵ Point d'étape : données HSK prêtes, fonte auto-annotante à construire
+
+On est à la charnière **données → fonte**. Rien n'est encore committé, et je préfère te dire précisément où j'en suis.
+
+**Ce qui est fait**
+
+- Dépôt `ziyin` créé en local, environnement Python prêt.
+- Sources HSK 1–6 récupérées : **5 000 mots**, **2 632 caractères simplifiés uniques** (4 296 mots de plusieurs caractères).
+- Architecture choisie, conformément à ta précision : une **fonte auto-annotante**, pas une app ruby. Chaque caractère est remplacé par un glyphe composé « caractère + code pinyin sous la ligne de base ». Le texte reste du chinois : il se copie, se cherche, se lit par un lecteur d'écran ; la fonte ne change que le rendu.
+- Format du code : `pinyin + ton + lettre`, par exemple `shi4a`. La lettre est l'indice d'homophonie, attribuée par fréquence à l'intérieur du groupe `pinyin + ton` et figée dans un fichier (`data/codes.tsv`) ; au-delà de 26 homophones, `aa`, `ab`.
+- Polyphonie : lecture par défaut = la plus fréquente pour chaque caractère ; les mots HSK dont la lecture diffère (银行 *háng*, 长大 *zhǎng*, 音乐 *yuè*, 快乐 *lè*) reçoivent une règle `calt` qui remplace le glyphe par la variante annotée correcte. Hors lexique HSK, la lecture par défaut s'affiche — c'est la limite honnête de l'approche « fonte seule ».
+- Couverture : HSK 1–6, soit 2 632 caractères. La fonte sera découpée en bandes avec `unicode-range` pour ne pas charger 3 Mo d'un coup ; un caractère hors couverture tombe sur la fonte système, sans pinyin.
+
+**Ce qui n'est pas encore fait**
+
+- La table des codes figée (`data/codes.tsv`).
+- Le générateur de glyphes annotés (caractère + code sous la ligne de base) et les règles `calt` de polyphonie.
+- La fonte elle-même (`dist/*.woff2`), les rendus de contrôle et les tests.
+- La page de démonstration (lire un texte, coller un texte, tableau/quiz des codes), le README et le commit.
+
+**La prochaine étape concrète**
+
+Un prototype sur une cinquantaine de caractères — dont 是/事/试, 妈/吗, 长 et 银行 — pour valider les métriques : le pinyin tient-il sous le caractère sans élargir la ligne de façon absurde, la ligne de base et l'interlignage sont-ils bons, le code est-il lisible à 24–32 px. Si ce prototype tient, je passe à l'échelle des 2 632 caractères et je mesure la taille réelle de la WOFF2. Ensuite les règles `calt`, la démo et le commit.
+
+**Le point à confirmer**
+
+Je pars sur : la lettre après le chiffre est bien l'**indice d'homophonie** — deux caractères de même pinyin et même ton, par exemple 是 `shi4a` / 事 `shi4b` — et non un marqueur de ton ou de sens. Si c'est bien ça, j'enchaîne sur le prototype.
+
+
+## Tour 4
+
+### 👤 Utilisateur
+
+complète toute les tâches
+
+- **create_goal** `{"objective": "Construire et publier le dépôt `ziyin` : une fonte chinoise auto-annotée pour apprendre la prononciation — caractères simplifiés, pinyin sous chaque caractère avec ton en chiffre (1–5) et lettre de désambiguïsation des homophones, couverture HSK 1–6 (2 632 caractères), règles `calt` p … [154 caractères tronqués]`
+
+> **Objectif** (create) : Construire et publier le dépôt `ziyin` : une fonte chinoise auto-annotée pour apprendre la prononciation — caractères simplifiés, pinyin sous chaque caractère avec ton en chiffre (1–5) et lettre de désambiguïsation des homophones, couverture HSK 1–6 (2 632 caractères), règles `calt` pour les caractères polyphoniques, démo web (lecture, texte collé, table, quiz), tests, README, commit et dépôt GitHub avec Pages.
+
+
+  ```
+{"goal":{"id":"goal-6dd703ec-d7be-49f6-b2bd-471ad1194a05","revision":1,"objective":"Construire et publier le dépôt `ziyin` : une fonte chinoise auto-annotée pour apprendre la prononciation — caractères simplifiés, pinyin sous chaque caractère avec ton en chiffre (1–5) et lettre de désambiguïsation des homophones, couverture HSK 1–6 (2 632 caractères), règles `calt` pour les caractères polyphoniques, démo web (lecture, texte collé, table, quiz), tests, README, commit et dépôt GitHub avec Pages.","phase":"active","roundsStarted":0,"maxGoalRounds":60},"activation":"armed"}
+  ```
+
+- **todo_write** `{"todos": [{"content": "Figer les données : tableau caractères/lectures, codes pinyin+ton+lettre, règles de polyphonie", "status": "in_progress"}, {"content": "Prototype de fonte sur ~50 caractères : composites, métriques, rendu contrôlé", "status": "pending"}, {"content": "Passer la fonte à l'échel … [431 caractères tronqués]`
+
+  ```
+Updated todo list: 6 pending, 1 in progress, 0 completed.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/ziyin && mkdir -p data/hsk && cp /tmp/hsk/hsk*.json data/hsk/ && ls -lh data/hsk && .venv/bin/python - <<'PY'\nimport json, re, collections\nwords=[]\nfor i in range(1,7):\n    for e in json.load(open(f'data/hsk/hsk{i}.json')):\n        words.a … [683 caractères tronqués]`
+
+  ```
+total 864K
+-rw-r--r--. 1 stephane stephane  29K  4 déc 08:15 hsk1.json
+-rw-r--r--. 1 stephane stephane  29K  4 déc 08:15 hsk2.json
+-rw-r--r--. 1 stephane stephane  54K  4 déc 08:15 hsk3.json
+-rw-r--r--. 1 stephane stephane 108K  4 déc 08:15 hsk4.json
+-rw-r--r--. 1 stephane stephane 225K  4 déc 08:15 hsk5.json
+-rw-r--r--. 1 stephane stephane 408K  4 déc 08:15 hsk6.json
+mots 5000
+mismatch syllabes 0 / 5000
+--- key words
+1 都 dōu
+1 朋友 péng you
+1 时候 shí hou
+1 睡觉 shuì jiào
+1 谢谢 xiè xie
+1 中国 Zhōng guó
+2 长 cháng
+2 得 de
+2 得 děi
+2 还 hái
+2 还 huán
+2 觉得 jué de
+2 快乐 kuài lè
+2 便宜 pián yi
+2 长 zhǎng
+2 着 zhe
+3 地方 dì fang
+3 发现 fā xiàn
+3 方便 fāng biàn
+3 头发 tóu fa
+3 音乐 yīn yuè
+3 银行 yín háng
+3 着急 zháo jí
+3 中间 zhōng jiān
+3 重要 zhòng yào
+4 重新 chóng xīn
+4 行 xíng
+5 重复 chóng fù
+5 重 zhòng
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/lig-fr && sed -n '200,230p' src/ligfr/build.py; echo '--- transform usage'; grep -n \"transform\\|GlyphComponent(\" -n src/ligfr/build.py | head -20", "description": "Inspect fontTools composite component API"}`
+
+  ```
+font["head"].fontRevision = float(VERSION)
+    font["OS/2"].achVendID = "LIGF"
+
+
+def _add_composite(font: TTFont, name: str, parts: list[tuple[str, int]]) -> None:
+    """Ajoute un glyphe composite fait de composants placés à des offsets."""
+    glyf = font["glyf"]
+    glyph = Glyph()
+    glyph.numberOfContours = -1
+    glyph.components = []
+    for base_name, x_offset in parts:
+        if base_name not in glyf:
+            raise KeyError(f"glyphe de base absent d'Inter : {base_name}")
+        component = GlyphComponent()
+        component.glyphName = base_name
+        component.x = x_offset
+        component.y = 0
+        component.flags = 0
+        glyph.components.append(component)
+    glyf[name] = glyph
+    glyph.recalcBounds(glyf)
+    font["hmtx"][name] = (font["hmtx"][parts[-1][0]][0] + parts[-1][1], glyph.xMin)
+
+
+#: Lettres dont l'aperture doit rester ouverte dans une ligature soudée.
+APERTURE_FIRST = frozenset({"c", "e", "oe"})
+APERTURE_GAP = 60
+APERTURE_BRIDGE_Y = 90
+APERTURE_BRIDGE_THICKNESS = 90
+
+
+--- transform usage
+33:from fontTools.pens.transformPen import TransformPen
+213:        component = GlyphComponent()
+291:            path = path.transform(1, 0, 0, 1, dx, 0)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/ziyin && .venv/bin/python - <<'PY'\nfrom fontTools.ttLib.tables._g_l_y_f import GlyphComponent\nimport inspect\nprint(inspect.signature(GlyphComponent.__init__))\nprint([a for a in dir(GlyphComponent) if not a.startswith('_')])\nimport fontTool … [733 caractères tronqués]`
+
+  ```
+(self)
+['compile', 'decompile', 'fromXML', 'getComponentInfo', 'toXML']
+4.69.1
+{}
+[[0.22, 0], [0, 0.22]]
+1 儿子 | ér zi | 2 2
+1 哪 | nǎ | 1 1
+1 那 | nà | 1 1
+1 女儿 | nǚ ér | 2 2
+1 这 | zhè | 1 1
+3 一会儿 | yī huì r | 3 3
+  ```
+

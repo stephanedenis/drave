@@ -4,12 +4,13 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (2)
+## Commits du jour (3)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 00:04 | `af7e4adea` | docs — le tableau « famille auteur » avait 7 cellules d'en-tête pour 6 séparateurs : la porte tableaux refusait le tableau entier (rapport-banc-rag-contenu.md) | `en-cours.md`, `README.md`, `memoire.md` (+6) |
 | 02:11 | `c4fb450fa` | R2.1 — le gist gagne en retirant les entités concurrentes : fait proche sans distracteurs 96,7 %, avec deux quasi-appariements 10,0 %, loin sans 86,7 % — la distance coûte 10 points, les distracteurs 87 | `en-cours.md`, `roadmap.md`, `README.md` (+14) |
+| 03:24 | `f826a786d` | Sonde 3B — la réserve note le premier passage à 500 tirages (rejoué à 400, le chiffre du JSON et de la commande de reproduction) | `en-cours.md`, `README.md`, `docs.md` (+10) |
 
 ## Chiffres du jour
 
@@ -19,7 +20,8 @@
 
 ## Sessions actives ce jour
 
-- `633dfc38-d48d-4cdb-8719-4d05b1441f30` — Chantier préféré en recherche fondamentale (début 2026-12-03 22:25, 5.0 h) → [rapport](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/rapport.md) · [digest](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/digest.md)
+- `33313e24-442c-46d5-acef-7a5b38ba57cc` — Améliorer la police pour aller plus loin (début 2026-12-03 22:33, 9.8 h) → [rapport](../sessions/33313e24-442c-46d5-acef-7a5b38ba57cc/rapport.md) · [digest](../sessions/33313e24-442c-46d5-acef-7a5b38ba57cc/digest.md)
+- `633dfc38-d48d-4cdb-8719-4d05b1441f30` — Chantier préféré en recherche fondamentale (début 2026-12-03 22:25, 13.5 h) → [rapport](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/rapport.md) · [digest](../sessions/633dfc38-d48d-4cdb-8719-4d05b1441f30/digest.md)
 - `96ee5b99-240c-4029-b384-2af3e23e55f6` — Chantier préféré en recherche fondamentale (début 2026-12-04 00:07, 0.2 h) → [rapport](../sessions/96ee5b99-240c-4029-b384-2af3e23e55f6/rapport.md) · [digest](../sessions/96ee5b99-240c-4029-b384-2af3e23e55f6/digest.md)
 
 ## Mesures et rapports touchés
@@ -28,6 +30,7 @@
 - [reports/README.md](../../reports/README.md)
 - [reports/rapport-banc-rag-contenu.md](../../reports/rapport-banc-rag-contenu.md)
 - [reports/rapport-r21-gist.md](../../reports/rapport-r21-gist.md)
+- [reports/rapport-sonde-atomes-3b.md](../../reports/rapport-sonde-atomes-3b.md)
 
 <!-- notes -->
 

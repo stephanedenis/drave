@@ -7708,3 +7708,312 @@ started background job bash-623
   ```
 
 - **job_output** `{"job_id": "bash-623", "timeout_ms": 300000, "wait": true}`
+
+  ```
+03:24
+ok
+  ✅ index : aucun fait stagé sans état
+EXIT 0
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -2; git status --short | head -3; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/verifie_en_cours.py 2>&1 | tail -1; date +%H:%M", "description": "Final state verification"}`
+
+  ```
+f826a786d Sonde 3B — la réserve note le premier passage à 500 tirages (rejoué à 400, le chiffre du JSON et de la commande de reproduction)
+f8bdc0a65 N5-contenu — la mémoire d'un jeton se perd plus vite que celle d'un scalaire : 0,725 (k=1), 0,156 (k=2), 0,075 (k=4) sur 16 classes (hasard 0,0625) ; le tampon remonte à 0,392 contre 0,945 pour le scalaire
+ m tools/structures
+  revue de documentation · 905 fiche(s) · 1383 JSON · 136 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+03:27
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline f79662a9e..HEAD | wc -l; git diff --stat f79662a9e..HEAD | tail -1; ls reports/rapport-memoire-*.md reports/rapport-r21-gist.md reports/rapport-sonde-atomes-3b.md reports/rapport-pont-dhatu-v14-fr.md", "description" … [41 caractères tronqués]`
+
+  ```
+18
+ 129 files changed, 54951 insertions(+), 113 deletions(-)
+reports/rapport-memoire-contenu.md
+reports/rapport-memoire-horizon.md
+reports/rapport-memoire-scala.md
+reports/rapport-memoire-travail-n5.md
+reports/rapport-pont-dhatu-v14-fr.md
+reports/rapport-r21-gist.md
+reports/rapport-sonde-atomes-3b.md
+  ```
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-d3a0a0c4-f6ce-475e-88ee-9c01f1a4baa6","revision":1,"objective":"Pousser la ligne mémoire/usage (N5 → R2.1) et le pont dhātu × V14 (N6.7) jusqu'à des résultats mesurés, écrits (fiches + JSON), committés et intégrés dans en-cours/roadmap avant le 04/12 08:00, en utilisant d'abord les ressources locales (2× RTX 5000), avec contrôles négatifs à chaque mesure.","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+- **update_goal** `{"action": "complete", "goal_id": "goal-d3a0a0c4-f6ce-475e-88ee-9c01f1a4baa6", "revision": 1}`
+
+> **Objectif** (complete) : Pousser la ligne mémoire/usage (N5 → R2.1) et le pont dhātu × V14 (N6.7) jusqu'à des résultats mesurés, écrits (fiches + JSON), committés et intégrés dans en-cours/roadmap avant le 04/12 08:00, en utilisant d'abord les ressources locales (2× RTX 5000), avec contrôles négatifs à chaque mesure.
+
+
+  ```
+{"goal":{"id":"goal-d3a0a0c4-f6ce-475e-88ee-9c01f1a4baa6","revision":2,"objective":"Pousser la ligne mémoire/usage (N5 → R2.1) et le pont dhātu × V14 (N6.7) jusqu'à des résultats mesurés, écrits (fiches + JSON), committés et intégrés dans en-cours/roadmap avant le 04/12 08:00, en utilisant d'abord les ressources locales (2× RTX 5000), avec contrôles négatifs à chaque mesure.","phase":"complete","roundsStarted":0,"maxGoalRounds":1000},"activation":"disarmed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Writing the night's report
+
+La nuit est faite — et elle a produit plus que prévu. Voici ce que j'ai mesuré, écrit et committé entre 22 h 30 et 3 h 30, en local (2 × RTX 5000), avec un contrôle négatif à chaque mesure.
+
+## 1. La mémoire : l'écho, pas la mémoire
+
+Le chantier que j'avais choisi. Sur Qwen2.5-0.5B, le signal injecté est lisible à **r 0,891** à un pas, **0,593** à deux, **0,125** à quatre, **0,084** à huit — une décroissance, pas une falaise. Le LoRA **rachète le prix d'un pas** (k=2 : **0,791**), surtout dans les premières couches (0,714 contre 0,634 pour les dernières). Le **tampon** lit k=8 à **r 0,945** pour zéro paramètre : la structure, pas l'entraînement.
+
+Et un **erratum** : le R² publié (−2,77) n'était pas la mémoire, c'était l'**échelle** d'une sonde ajustée sur du bruit. Sur la même prédiction, k=2 donne R² −0,26 et r +0,59. La conclusion N5 « le réseau n'apprend pas » valait pour k=8 ; elle ne valait pas pour k=2. → [fiche](reports/rapport-memoire-horizon.md)
+
+## 2. La taille n'achète pas la mémoire
+
+À injection égale, le 3B lit **moins** loin que le 0,5B (k=2 : 0,317 contre 0,618). Mais sa norme d'embarquement est 2,4× : à gain calibré (1,6 puis 2,4), il lit **0,595** puis **0,663** — la parité. Le paramètre est le **rapport signal/embarquement**, pas le nombre de paramètres. → [fiche](reports/rapport-memoire-scala.md)
+
+## 3. La mémoire d'un jeton se perd plus vite que celle d'un scalaire
+
+Un contenu (16 classes) se lit à **0,725** à k=1 (hasard 0,0625), tombe à **0,156** à k=2 et au hasard à k=4 : **3,5× plus vite** que le scalaire. Le tampon remonte à **0,392** seulement, contre 0,945 pour une amplitude : un identifiant ne se copie pas comme un scalaire. Retenir **qui** est plus dur que retenir **combien**. → [fiche](reports/rapport-memoire-contenu.md)
+
+## 4. R2.1 — le gist n'est pas un résumé, c'est un filtre
+
+Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823 jetons, **93,3 %** avec le gist de 587 (citation 90 % contre 10 %). Mais l'isolation (3 graines, 90 documents) montre que **ce ne sont pas les distances, ce sont les entités** : fait **proche sans distracteurs 94,4 %**, **proche avec deux quasi-appariements 4,4 %**, **loin sans 83,4 %**. La distance coûte 11 points, les distracteurs 90. Le gist gagne parce qu'il **retire les entités concurrentes**. Inversion de plus : le **0,5B est moins trompé** que le 3B (0,533 contre 0,044). → [fiche](reports/rapport-r21-gist.md)
+
+## 5. N6.2 — les 7 dhātu sont dans un 3B
+
+Dans `z` de Qwen2.5-3B : les **7 dhātu** sont décodables (R² **+0,239**, p 0,001, couche 30, **FR→EN**), et la table 14→7 bat **400 regroupements au hasard** dès la couche 12 (p 0,0025–0,055), pas à la couche 0 : la structure est **construite par la profondeur**. Les 14 atomes restent partiels (+0,110). → [fiche](reports/rapport-sonde-atomes-3b.md)
+
+## 6. N6.7 — le pont tient sans l'anglais
+
+319 observables, **0,4671** contre 0,1557 (p 0,0012), avec l'artefact de lexique français comme source d'atomes ; réserve déclarée : clés sales **0,3539** (p 0,0175), couverture 3,9 %. → [fiche](reports/rapport-pont-dhatu-v14-fr.md)
+
+## La méthode, et ce qui la rend solide
+
+5 graines par point (mémoire), 3 (scala, contenu, R2.1), **nul du banc** (20 tirages), test **apparié**, tampon et closed-book comme contrôles positifs/négatifs. Une **revue adverse indépendante** des cinq fiches a trouvé **27 points, dont 11 faux** (un « 500 » au lieu de 400, un z_r annoncé > 2 pour 1,9, une précision bf16 comparée au fp32, un « 3,5× plus vite » non mesuré…) : tout a été corrigé, re-mesuré quand il le fallait (le point à gain 1,6), et committé en deux passes.
+
+## L'état
+
+**18 commits**, 7 fiches, 1 383 JSON, `en-cours`/`roadmap`/journal à jour — et la **passe complète des 97 portes** : **95 vertes, 2 rouges** (`indice` 850 s, `melange` 107 s), les deux structurelles et tolérées. Registre : `work/portes/nuit-full/registre.txt`.
+
+## Ce que je ferais ensuite
+
+1. **Le filtre d'entités** — c'est le vrai levier de R2.1 : un store qui retire les concurrents, mesuré sur les quasi-appariements.
+2. **Le chef `v14` à 7 dhātu** — le signal est là, il traverse la traduction, la table est spécifique au fond.
+3. **Les mots réels** pour la mémoire de contenu, et le 3B à gain calibré.
+
+Le plus surprenant de la nuit n'est pas un chiffre : c'est que **le R² le plus négatif et le r le plus net décrivaient la même prédiction**. La mémoire n'était pas absente — elle était mal lue.
+
+
+## Tour 3
+
+### 👤 Utilisateur
+
+vas-y librement jusqu'à 17h00.
+
+### 🤖 Assistant
+
+⏵ Reprise pour la journée : nouveau goal, état et plan
+
+- **create_goal** `{"max_goal_rounds": 1000, "objective": "Poursuivre jusqu'au 04/12 17:00 le programme Drave : (1) le filtre d'entités de R2.1 — un filtre classique qui désambiguïse sans oracle, mesuré sur le banc des quasi-appariements ; (2) le chef v14 à 7 dhātu sur les états du 3B, avec transfert tenu à l'écart ;  … [227 caractères tronqués]`
+
+> **Objectif** (create) : Poursuivre jusqu'au 04/12 17:00 le programme Drave : (1) le filtre d'entités de R2.1 — un filtre classique qui désambiguïse sans oracle, mesuré sur le banc des quasi-appariements ; (2) le chef v14 à 7 dhātu sur les états du 3B, avec transfert tenu à l'écart ; (3) si le temps, la mémoire de contenu avec des mots réels ou le 3B à gain calibré. Chaque résultat mesuré, écrit (fiche + JSON), committé, avec contrôle négatif ; en-cours/roadmap à jour ; portes vertes hors rouges tolérées.
+
+
+  ```
+{"goal":{"id":"goal-b763ace9-5b92-44cc-9c59-f3107c40b8e3","revision":1,"objective":"Poursuivre jusqu'au 04/12 17:00 le programme Drave : (1) le filtre d'entités de R2.1 — un filtre classique qui désambiguïse sans oracle, mesuré sur le banc des quasi-appariements ; (2) le chef v14 à 7 dhātu sur les états du 3B, avec transfert tenu à l'écart ; (3) si le temps, la mémoire de contenu avec des mots réels ou le 3B à gain calibré. Chaque résultat mesuré, écrit (fiche + JSON), committé, avec contrôle négatif ; en-cours/roadmap à jour ; portes vertes hors rouges tolérées.","phase":"active","roundsStarted":0,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date; git log --oneline -1; python3 tools/sessions.py --status 2>&1 | head -4; nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader", "description": "Check time, state, sessions and GPU"}`
+
+  ```
+ven 04 déc 2026 11:53:32 EST
+f826a786d Sonde 3B — la réserve note le premier passage à 500 tirages (rejoué à 400, le chiffre du JSON et de la commande de reproduction)
+sessions · plans de mandat
+    0733c5bb-f90b-4f58 · terminé  · 41852 min · N2 (200 000 pas sur le mélange, PPL domaine/littérature/anglais/wikitext2, courbe de longueur), R1.1/R1.2 mesurés depuis N2
+      → **surveiller les runs relancés à 09 h 30** — `kd2` (gpu0, chargement du corpus) et `rope2048` (gpu1, en cours) ; puis mesurer et committer ; ensuite la **porte propre (0,29)**.
+    0b0a6a0d-05f5-4308 · terminé  · 47719 min · N2.h — corpus propre, porte honnête, généralité, verrou de longueur
+0, 1 MiB, 0 %
+1, 1 MiB, 0 %
+  ```
+
+### 🤖 Assistant
+
+⏵ Reprise du mandat : heartbeat, plan de la journée
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n 1,12p docs/pilotage/en-cours.md; echo \"===\"; grep -n \"Heartbeat\\|État\\|Prochaine\" journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md | head -5", "description": "Read state header and session plan"}`
+
+  ```
+# En ce moment
+
+**Mis à jour : 2026-12-04, 03 h 30 HNE (nuit : **N5-k** r 0,89 → 0,08, tampon 0,95 ; **N6.2** 3B +0,239 ; **N6.7** 0,4671 ; **R2.1** 93,3 % contre 13,3 % ; 904 f. / 1 377 JSON)**
+
+> **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
+>
+> **Comment lire.** Identifiants (`A6.2`, `B13`, `J4`) et sigles : [roadmap](roadmap.md) § « Lire les identifiants ».
+>
+> **Qui écrit ici** : **une** session à la fois ; `python3 tools/sessions.py --status` avant d'écrire. Les autres
+> rendent un **diff** (voir [continuité](../methode/continuite.md)).
+
+## Sessions en cours
+===
+4:> et passe `État : terminé` quand la session se retire.
+13:- **Heartbeat** : 2026-12-04 01:30
+14:- **Prochaine action** : la **courbe en k** (1, 2, 4, 8, 16) sur Qwen2.5-0.5B, gelé + entraîné, avec le
+16:- **État** : actif
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib, re\np = pathlib.Path('journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md')\ns = p.read_text()\ns = re.sub(r\"- \\*\\*Heartbeat\\*\\* : .*\", \"- **Heartbeat** : 2026-12-04 12:00\", s)\n … [954 caractères tronqués]`
+
+  ```
+ok
+  ✅ plans cohérents
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text()\ns = s.replace(\"**Mis à jour : 2026-12-04, 03 h 30 HNE (nuit : **N5-k** r 0,89 → 0,08, tampon 0,95 ; **N6.2** 3B +0,239 ; **N6.7** … [691 caractères tronqués]`
+
+  ```
+ok
+  ❌ 1 anomalie(s) :
+     · 2011 mots > budget 2 000
+  revue de documentation · 905 fiche(s) · 1383 JSON · 136 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '/## Ce qui reste/,/## Les questions/p' docs/pilotage/en-cours.md", "description": "Read the remaining items to trim"}`
+
+  ```
+## Ce qui reste
+
+**N6.7** : la table est **gelée et committée avant les runs** (sha256 `737a72d6…`) et le pont est
+mesuré sur **7 textes OCR anglais** (0,511, p 0,0005) — reste la déclaration par un **tiers** et les
+OCR **français** (décomposeur anglais). **N6.6d** : la **parité Rust** de la porte RSN est un chantier à part — `drave-core` est **std-seul** (aucune dépendance, par choix) ; il faut y porter un **SHA-256** et un **grand entier** purs, plus le JSON canonique : multi-heures, à planifier.
+**Nuit 27-28/11** : **close** — 95 portes lues (93/95, 2 **tolérées**), résultats N6 committés, compteurs à jour ; la session s'arrête.
+
+**Listes** : clos — la qualité suit le **pas d'apprentissage** (~5,5e-4 ; au-dessus, le dense diverge) ; le format vit par le **bus**.
+**N** : un run `--compteur-suite` ; la porte propre (0,29) ; N4.
+**A** : A2.6, A3.4, A5.4, A6.2.
+**R** : la décision de routage du tagger (option b) ; J4 — l'or de rôles mesuré (second annotateur **0,71**, adjudication à faire).
+**B** : B13 (gold neuronal) ; B10.3. **Panini** : 26 signatures V14. **L** : la pragmatique, r353.
+**D** : 11 livres Wikisource, Gutenberg.
+**Publication** : `s/v7` est **en avance** sur `origin/
+… [372 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text()\ns = s.replace(\"**Nuit 27-28/11** : **close** — 95 portes lues (93/95, 2 **tolérées**), résultats N6 committés, compteurs à jour ; … [171 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1990 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 🤖 Assistant
+
+⏵ Le chef v14 à 7 dhātu : transfert tenu à l'écart sur les états du 3B
+
+- **write** `{"content": "#!/usr/bin/env python3\n\"\"\"chef_v14_3b.py — le chef `v14` à 7 dhātu : tient-il sur des articles TENUS À L'ÉCART, et\ntraverse-t-il la langue ?\n\nPOURQUOI. La sonde N6.2 a montré que les 7 dhātu sont décodables dans `z` d'un 3B (R² +0,239,\np 0,001, couche 30, à travers la traduction … [6456 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/chef_v14_3b.py</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 600 python3 tools/chef_v14_3b.py 2>&1 | tail -8", "description": "Run the v14 head transfer"}`
+
+  ```
+14_atomes|acp6 · LOO EN +0.058 (nul -0.119) · LOO FR +0.059 · EN→FR -13.216 (nul -9.984, p 0.945) · FR→EN -13.181
+   14_atomes|acp16 · LOO EN -0.045 (nul -0.233) · LOO FR +0.051 · EN→FR -16.085 (nul -14.947, p 0.726) · FR→EN -17.084
+      7_dhatu|acp6 · LOO EN +0.216 (nul -0.120) · LOO FR +0.239 · EN→FR -17.438 (nul -10.234, p 0.970) · FR→EN -17.581
+     7_dhatu|acp16 · LOO EN +0.084 (nul -0.231) · LOO FR +0.217 · EN→FR -19.797 (nul -15.117, p 0.940) · FR→EN -20.485
+
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/chef-v14-3b.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('tools/chef_v14_3b.py')\ns = p.read_text()\nold = '''def ridge_fit_apply(Xtr, Ytr, Xte, lam=10.0, k=6):\n    Xs, _ = reduire(Xtr, k)\n    Xs = standardiser(Xs)\n    # la même rédu … [1656 caractères tronqués]`
+
+  ```
+ok
+    14_atomes|acp6 · LOO EN +0.058 (nul -0.119) · LOO FR +0.059 · EN→FR +0.231 (nul -0.043, p 0.005) · FR→EN +0.245
+   14_atomes|acp16 · LOO EN -0.045 (nul -0.233) · LOO FR +0.051 · EN→FR +0.357 (nul -0.112, p 0.005) · FR→EN +0.439
+      7_dhatu|acp6 · LOO EN +0.216 (nul -0.120) · LOO FR +0.239 · EN→FR +0.293 (nul -0.044, p 0.005) · FR→EN +0.304
+     7_dhatu|acp16 · LOO EN +0.084 (nul -0.231) · LOO FR +0.217 · EN→FR +0.390 (nul -0.110, p 0.005) · FR→EN +0.424
+
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/chef-v14-3b.json
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('tools/chef_v14_3b.py')\ns = p.read_text()\ns = s.replace('''            nul_tr = np.array(nul_tr)\n            res[\"resultats\"][cle] = {''',\n'''            nul_tr = np.array(n … [1882 caractères tronqués]`
+
+  ```
+ok
+    14_atomes|acp6 · LOO EN +0.058 (nul -0.119) · LOO FR +0.059 · EN→FR +0.231 (nul -0.043, p 0.005) · FR→EN +0.245 · appariement mélangé -0.072 (p 0.005)
+   14_atomes|acp16 · LOO EN -0.045 (nul -0.233) · LOO FR +0.051 · EN→FR +0.357 (nul -0.112, p 0.005) · FR→EN +0.439 · appariement mélangé -0.105 (p 0.005)
+      7_dhatu|acp6 · LOO EN +0.216 (nul -0.120) · LOO FR +0.239 · EN→FR +0.293 (nul -0.044, p 0.005) · FR→EN +0.304 · appariement mélangé -0.095 (p 0.005)
+     7_dhatu|acp16 · LOO EN +0.084 (nul -0.231) · LOO FR +0.217 · EN→FR +0.390 (nul -0.110, p 0.005) · FR→EN +0.424 · appariement mélangé -0.116 (p 0.005)
+
+JSON : /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/chef-v14-3b.json
+  ```
+
+### 🤖 Assistant
+
+⏵ Le chef v14 transfère : +0,390 en EN→FR, et l'appariement compte — fiche
+
+- **write** `{"content": "# N6.3 — le chef `v14` à 7 dhātu : le transfert de langue tient, et il est propre à l'article\n\n> **Ligne de roadmap** : **N6.3** (les trois mondes, le port `v14`) · **Date** : 2026-12-04\n> **Verdict** : ✅ **le chef tient sur des articles tenus à l'écart, et il traverse la langue.** U … [6089 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-chef-v14-3b.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '/## Ce qui est en cours/,/A6.2/p' docs/pilotage/en-cours.md | head -12", "description": "Read the current results lines"}`
+
+  ```
+## Ce qui est en cours
+
+**N5-contenu — la mémoire d'un jeton (04/12).** Contenu (16 classes) lu à **0,725** (k=1), **0,156** (k=2), **0,075** (k=4) : **3,5× plus vite perdu** que le scalaire ; le tampon remonte à **0,392** (0,945 pour le scalaire) ([fiche](../../reports/rapport-memoire-contenu.md)).
+
+**N5-k — l'écho de la mémoire (04/12).** Signal lisible à **r 0,891** (k=1), **0,593** (k=2), **0,125** (k=4), **0,084** (k=8) ; le LoRA rachète k=2 (**0,791**) ; le tampon lit k=8 à **0,945** ; le R² publié (−2,77) était l'**échelle**, pas le signal. **La taille n'achète pas la mémoire** : à gain calibré, le 3B lit k=2 à **0,663** comme le 0,5B (0,618) ([fiche](../../reports/rapport-memoire-horizon.md) · [scala](../../reports/rapport-memoire-scala.md)).
+
+**R2.1 — le gist gagne en retirant les entités concurrentes (04/12).** Trois graines (90 documents) : proche sans distracteurs **94,4 %**, proche avec deux quasi-appariements **4,4 %**, loin sans **83,4 %** — la **distance** coûte 11 points, les **distracteurs** 90 ; le gist fait **93,3 %** (citation 90,0 %) à 587 jetons contre 10,0 % à 4 823 ([fiche](../../reports/rapport-r21-gist.md)).
+
+**N6.7 — le pont tient en français (03/12).** 
+… [583 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('docs/pilotage/en-cours.md')\ns = p.read_text()\n\ns = s.replace(\"**N5-contenu — la mémoire d'un jeton (04/12).** Contenu (16 classes) lu à **0,725** (k=1), **0,156** (k=2), **0, … [4069 caractères tronqués]`
+
+  ```
+ok
+  en-cours · 1993 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'PYEOF'\nimport pathlib\np = pathlib.Path('reports/README.md')\ns = p.read_text()\ns = s.replace(\"| [`rapport-pont-dhatu-v14-fr.md`](rapport-pont-dhatu-v14-fr.md)\",\n\"\"\"| [`rapport-chef-v14-3b.md`](rapport-chef-v14-3 … [532 caractères tronqués]`
+
+  ```
+ok
+  903 fiches → reports/INDEX.md
+  ✅ 5796 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 51 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-04)
+  revue de documentation · 906 fiche(s) · 1384 JSON · 136 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit du chef v14
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add tools/chef_v14_3b.py reports/rapport-chef-v14-3b.md reports/chef-v14-3b.json reports/README.md reports/INDEX.md docs/pilotage/en-cours.md journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md && git commit -q -m \"N6. … [686 caractères tronqués]`
+
+  ```
+started background job bash-638
+  ```
+

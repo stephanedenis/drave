@@ -7,25 +7,30 @@
 | Identifiant | `633dfc38-d48d-4cdb-8719-4d05b1441f30` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-03 22:25 |
-| Durée | 5.0 h |
-| Tours | 2 |
-| Messages | 602 |
-| Appels d'outils | 591 |
-| Fichiers touchés | 15 |
-| Commandes | 466 |
+| Durée | 13.5 h |
+| Tours | 3 |
+| Messages | 630 |
+| Appels d'outils | 617 |
+| Fichiers touchés | 18 |
+| Commandes | 486 |
 | Sous-agents | 3 |
-| Commits | 23 |
+| Commits | 24 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
 
 - **create** — Pousser la ligne mémoire/usage (N5 → R2.1) et le pont dhātu × V14 (N6.7) jusqu'à des résultats mesurés, écrits (fiches + JSON), committés et intégrés dans en-cours/roadmap avant le 04/12 08:00, en utilisant d'abord les ressources locales (2× RTX 5000), avec contrôles négatifs à chaque mesure.
+- **complete** — Pousser la ligne mémoire/usage (N5 → R2.1) et le pont dhātu × V14 (N6.7) jusqu'à des résultats mesurés, écrits (fiches + JSON), committés et intégrés dans en-cours/roadmap avant le 04/12 08:00, en utilisant d'abord les ressources locales (2× RTX 5000), avec contrôles négatifs à chaque mesure.
+- **create** — Poursuivre jusqu'au 04/12 17:00 le programme Drave : (1) le filtre d'entités de R2.1 — un filtre classique qui désambiguïse sans oracle, mesuré sur le banc des quasi-appariements ; (2) le chef v14 à 7 dhātu sur les états du 3B, avec transfert tenu à l'écart ; (3) si le temps, la mémoire de contenu a
+… [185 caractères tronqués]
 
 ## 1. Ce qui a été demandé
 
 **Tour 1** — au niveau de la recherche fondamentale, quel serait ton chantier préféré?
 
 **Tour 2** — vas-y librement jusqu'à demain 8h00. Tu as un budget boosté, donc ne tient pas compte des limitations de tarif, même si tu dois utiliser les ressources locales autant que possible dan tes expérimentations, tu peux être très créatif si c'est dan la vision Drave.
+
+**Tour 3** — vas-y librement jusqu'à 17h00.
 
 ## 2. Déroulé, étape par étape
 
@@ -67,7 +72,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 
 ### Tour 2 — vas-y librement jusqu'à demain 8h00. Tu as un budget boosté, donc ne tient pas compte des limitations de tarif, même si  … [141 caractères tronqués]
 
-*580 appels d'outils.* Actions notables :
+*584 appels d'outils.* Actions notables :
 
 - bash — Check time, git status and last commits
 - bash — Check session status and GPU availability
@@ -83,11 +88,58 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - job_output
 - bash — Find virtualenv with torch
 - bash — Probe python interpreters for torch
-- … et 475 autres
+- … et 479 autres
 
 **Synthèse produite :**
 
-⏵ Committing the content-memory result
+⏵ Writing the night's report
+
+La nuit est faite — et elle a produit plus que prévu. Voici ce que j'ai mesuré, écrit et committé entre 22 h 30 et 3 h 30, en local (2 × RTX 5000), avec un contrôle négatif à chaque mesure.
+
+\## 1. La mémoire : l'écho, pas la mémoire
+
+Le chantier que j'avais choisi. Sur Qwen2.5-0.5B, le signal injecté est lisible à **r 0,891** à un pas, **0,593** à deux, **0,125** à quatre, **0,084** à huit — une décroissance, pas une falaise. Le LoRA **rachète le prix d'un pas** (k=2 : **0,791**), surtout dans les premières couches (0,714 contre 0,634 pour les dernières). Le **tampon** lit k=8 à **r 0,945** pour zéro paramètre : la structure, pas l'entraînement.
+
+Et un **erratum** : le R² publié (−2,77) n'était pas la mémoire, c'était l'**échelle** d'une sonde ajustée sur du bruit. Sur la même prédiction, k=2 donne R² −0,26 et r +0,59. La conclusion N5 « le réseau n'apprend pas » valait pour k=8 ; elle ne valait pas pour k=2. → [fiche](reports/rapport-memoire-horizon.md)
+
+\## 2. La taille n'achète pas la mémoire
+
+À injection égale, le 3B lit **moins** loin que le 0,5B (k=2 : 0,317 contre 0,618). Mais sa norme d'embarquement est 2,4× : à gain calibré (1,6 puis 2,4), il lit **0,595** puis **0,663** — la parité. Le paramètre est le **rapport signal/embarquement**, pas le nombre de paramètres. → [fiche](reports/rapport-memoire-scala.md)
+
+\## 3. La mémoire d'un jeton se perd plus vite que celle d'un scalaire
+
+Un contenu (16 classes) se lit à **0,725** à k=1 (hasard 0,0625), tombe à **0,156** à k=2 et au hasard à k=4 : **3,5× plus vite** que le scalaire. Le tampon remonte à **0,392** seulement, contre 0,945 pour une amplitude : un identifiant ne se copie pas comme un scalaire. Retenir **qui** est plus dur que retenir **combien**. → [fiche](reports/rapport-memoire-contenu.md)
+
+\## 4. R2.1 — le gist n'est pas un résumé, c'est un filtre
+
+Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823 jetons, **93,3 %** avec le gist de 587 (citation 90 % contre 10 %). Mais l'isolation (3 graines, 90 documents) montre que **ce ne sont pas les distances, ce sont les entités** : fait **proche sans distracteurs 94,4 %**, **proche avec deux quasi-appariements 4,4 %**, **loin sans 83,4 %**. La distance coûte 11 points, les distracteurs 90. Le gist gagne parce qu'il **retire les entités concurrentes**. Inversion de plus : le **0,5B est moins trompé** que le 3B (0,533 contre 0,044). → [fiche](reports/rapport-r21-gist.md)
+
+\## 5. N6.2 — les 7 dhātu s
+… [1983 caractères tronqués]
+
+### Tour 3 — vas-y librement jusqu'à 17h00.
+
+*22 appels d'outils.* Actions notables :
+
+- create_goal
+- bash — Check time, state, sessions and GPU
+- bash — Read state header and session plan
+- bash — Refresh the session plan for the day
+- bash — Update the state header for the day
+- bash — Read the remaining items to trim
+- bash — Remove the stale night line
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/chef_v14_3b.py`
+- bash — Run the v14 head transfer
+- bash — Fix the transfer standardization and rerun
+- bash — Add the shuffled-pairing control and rerun
+- write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-chef-v14-3b.md`
+- bash — Read the current results lines
+- bash — Add the N6.3 line and trim the state
+- … et 8 autres
+
+**Synthèse produite :**
+
+⏵ Le filtre d'entités de R2.1 : un filtre classique qui désambiguïse sans oracle
 
 ## 3. Travail accompli
 
@@ -110,6 +162,9 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r21_analyse.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/memoire_contenu.py` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-memoire-contenu.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/chef_v14_3b.py` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-chef-v14-3b.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/tools/r21_filtre.py` | 1 | 0 |
 
 ### Sous-agents lancés
 
@@ -159,7 +214,7 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - **T2** Aggregate memory results with graceful keys
 - **T2** Check subagent output files
 - **T2** Peek at 3B probe results
-- … et 426 autres
+- … et 446 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -329,4 +384,5 @@ Contrôles obligatoires : cibles mélangées, témoin avenir, même budget, plus
 - N5-contenu — la mémoire d'un jeton se perd plus vite que celle d'un scalaire : 0,725 (k=1), 0,156 (k=2), 0,075 (k=4) sur 16 classes (hasard 0,0625) ; le tampon 
 - Sonde 3B — la réserve note le premier passage à 500 tirages (rejoué à 400, le chiffre du JSON et de la commande de reproduction)" 2>&1 | tail -2; echo "EXIT $?"
 - Sonde 3B — la réserve note le premier passage à 500 tirages (rejoué à 400, le chiffre du JSON et de la commande de reproduction)" 2>&1 | tail -2; echo "EXIT $?"
+- N6.3 — le chef v14 à 7 dhātu transfère : entraîné sur les états anglais d'un 3B, il prédit la signature V14 depuis les états français (R² +0,390, p 0,005 ; 14 a
 

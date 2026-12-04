@@ -7,21 +7,30 @@
 | Identifiant | `33313e24-442c-46d5-acef-7a5b38ba57cc` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-03 22:33 |
-| Durée | 1.0 h |
-| Tours | 2 |
-| Messages | 40 |
-| Appels d'outils | 52 |
+| Durée | 9.8 h |
+| Tours | 4 |
+| Messages | 48 |
+| Appels d'outils | 58 |
 | Fichiers touchés | 0 |
-| Commandes | 47 |
+| Commandes | 51 |
 | Sous-agents | 0 |
 | Commits | 0 |
 | Compactages de contexte | 0 |
+
+## Objectifs déclarés
+
+- **create** — Construire et publier le dépôt `ziyin` : une fonte chinoise auto-annotée pour apprendre la prononciation — caractères simplifiés, pinyin sous chaque caractère avec ton en chiffre (1–5) et lettre de désambiguïsation des homophones, couverture HSK 1–6 (2 632 caractères), règles `calt` pour les caractè
+… [114 caractères tronqués]
 
 ## 1. Ce qui a été demandé
 
 **Tour 1** — que pourrait faire cette font pour aller encore plus loin?
 
 **Tour 2** — maintenant, un 3e repo, pour m'apprendre le mandarin. caractères simplifiés, pin-yin en dessous avec annotation de tons en chiffres et désambiguisation en lettre après le chiffre
+
+**Tour 3** — on en est où?
+
+**Tour 4** — complète toute les tâches
 
 ## 2. Déroulé, étape par étape
 
@@ -105,6 +114,53 @@ La courbe de Pareto est excellente :
 
 ⏵ Bascule sur une fonte auto-annotante : pinyin sous chaque caractère
 
+### Tour 3 — on en est où?
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Check repo state and HSK 1-6 counts
+
+**Synthèse produite :**
+
+⏵ Point d'étape : données HSK prêtes, fonte auto-annotante à construire
+
+On est à la charnière **données → fonte**. Rien n'est encore committé, et je préfère te dire précisément où j'en suis.
+
+**Ce qui est fait**
+
+- Dépôt `ziyin` créé en local, environnement Python prêt.
+- Sources HSK 1–6 récupérées : **5 000 mots**, **2 632 caractères simplifiés uniques** (4 296 mots de plusieurs caractères).
+- Architecture choisie, conformément à ta précision : une **fonte auto-annotante**, pas une app ruby. Chaque caractère est remplacé par un glyphe composé « caractère + code pinyin sous la ligne de base ». Le texte reste du chinois : il se copie, se cherche, se lit par un lecteur d'écran ; la fonte ne change que le rendu.
+- Format du code : `pinyin + ton + lettre`, par exemple `shi4a`. La lettre est l'indice d'homophonie, attribuée par fréquence à l'intérieur du groupe `pinyin + ton` et figée dans un fichier (`data/codes.tsv`) ; au-delà de 26 homophones, `aa`, `ab`.
+- Polyphonie : lecture par défaut = la plus fréquente pour chaque caractère ; les mots HSK dont la lecture diffère (银行 *háng*, 长大 *zhǎng*, 音乐 *yuè*, 快乐 *lè*) reçoivent une règle `calt` qui remplace le glyphe par la variante annotée correcte. Hors lexique HSK, la lecture par défaut s'affiche — c'est la limite honnête de l'approche « fonte seule ».
+- Couverture : HSK 1–6, soit 2 632 caractères. La fonte sera découpée en bandes avec `unicode-range` pour ne pas charger 3 Mo d'un coup ; un caractère hors couverture tombe sur la fonte système, sans pinyin.
+
+**Ce qui n'est pas encore fait**
+
+- La table des codes figée (`data/codes.tsv`).
+- Le générateur de glyphes annotés (caractère + code sous la ligne de base) et les règles `calt` de polyphonie.
+- La fonte elle-même (`dist/*.woff2`), les rendus de contrôle et les tests.
+- La page de démonstration (lire un texte, coller un texte, tableau/quiz des codes), le README et le commit.
+
+**La prochaine étape concrète**
+
+Un prototype sur une cinquantaine de caractères — dont 是/事/试, 妈/吗, 长 et 银行 — pour valider les métriques : le pinyin tient-il sous le caractère sans élargir la ligne de façon absurde, la ligne de base et l'interlignage sont-ils bons, le code est-il lisible à 24–32 px. Si ce prototype tient, je passe à l'échelle des 2 632 caractères et je mesure la taille réelle de la WOFF2. Ensuite les règles `calt`, la démo et le commit.
+
+**Le point à confirmer**
+
+Je pars sur : la lettre après le chiffre est bien l'**indice d'homophonie** — deux caractères de même pinyin 
+… [133 caractères tronqués]
+
+### Tour 4 — complète toute les tâches
+
+*5 appels d'outils.* Actions notables :
+
+- create_goal
+- todo_write
+- bash — Analyze HSK 1-6 pinyin alignment and polyphony
+- bash — Inspect fontTools composite component API
+- bash — Check GlyphComponent transform and erhua pinyin
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
@@ -154,7 +210,7 @@ La courbe de Pareto est excellente :
 - **T2** Create ziyin repo and check GitHub name
 - **T2** Check repo name and Python
 - **T2** Install Python deps and test pinyin
-- … et 7 autres
+- … et 11 autres
 
 ## 4. Mesures et résultats marquants
 
