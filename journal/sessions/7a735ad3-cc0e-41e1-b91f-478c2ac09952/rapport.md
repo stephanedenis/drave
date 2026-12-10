@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 1.1 h |
+| Durée | 1.2 h |
 | Tours | 2 |
-| Messages | 140 |
-| Appels d'outils | 169 |
+| Messages | 148 |
+| Appels d'outils | 177 |
 | Fichiers touchés | 8 |
-| Commandes | 104 |
+| Commandes | 110 |
 | Sous-agents | 0 |
-| Commits | 3 |
+| Commits | 4 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -79,7 +79,7 @@
 
 ### Tour 2 — tu gères l'image disque du rig. a toi de gérer la clé aussi
 
-*54 appels d'outils.* Actions notables :
+*62 appels d'outils.* Actions notables :
 
 - bash — Inspect the rig disk image location
 - bash — Check permissions and NFS export
@@ -95,7 +95,7 @@
 - bash — Test lab SSH access verbosely
 - bash — Read rig check and JTAG scripts
 - bash — Inventory the rig over SSH
-- … et 35 autres
+- … et 42 autres
 
 **Synthèse produite :**
 
@@ -109,7 +109,7 @@
 |---|---|---|
 | `reports/nic-40g-hauru.json` | 1 | 0 |
 | `reports/rapport-nic-40g-hauru.md` | 1 | 1 |
-| `docs/implantation/plan-4-fpga-40g.md` | 0 | 22 |
+| `docs/implantation/plan-4-fpga-40g.md` | 0 | 23 |
 | `docs/pilotage/backlog/A5.4-fpga.md` | 0 | 5 |
 | `docs/pilotage/en-cours.md` | 0 | 13 |
 | `docs/pilotage/roadmap.md` | 0 | 4 |
@@ -158,7 +158,7 @@
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 64 autres
+- … et 70 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -298,4 +298,5 @@
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git commit -F - <<'EOF' A5.4 — la NIC 2×40G est installée : x8 Gen3 natif, deux ports 40G, NUMA 1 ; le câb
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add journal/2026-12-10/README.md journal/2026-12-10/memoire.md journal/README.md journal/THEMES.md && 
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/implantation/plan-4-fpga-40g.md docs/pilotage/backlog/A5.4-fpga.md docs/pilotage/en-cours.md 
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/implantation/plan-4-fpga-40g.md && git diff --cached --check; echo "[check $?]"; git commit -
 

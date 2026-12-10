@@ -3283,3 +3283,184 @@ reports json: 1392
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/implantation/plan-4-fpga-40g.md docs/pilotage/backlog/A5.4-fpga.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md reports/INDEX.md reports/rig-acces-jtag.json reports/rapport-rig-acces-jtag.md reports/rapport-nic-40g … [1263 caractères tronqués]`
+
+  ```
+[check 0]
+[s/v7 c21ba967c] Rig — l'accès est opérationnel par la clé dédiée (`ssh rig`) et 3/4 cartes répondent en JTAG ; le port USB 1-3.2 ne s'énumère pas
+ 16 files changed, 1437 insertions(+), 41 deletions(-)
+ create mode 100644 journal/2026-12-10/docs.md
+ create mode 100644 reports/rapport-rig-acces-jtag.md
+ create mode 100644 reports/rig-acces-jtag.json
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "ls ~/intelFPGA/21.1/ip/altera | grep -iE '40g|xl|10g|eth' | head -20; echo '--- 40g dirs ---'; find ~/intelFPGA/21.1/ip -maxdepth 3 -iname '*40g*' 2>/dev/null | head -10; echo '--- sv ip ---'; ls ~/intelFPGA/21.1/ip/altera/altera_10gbaser_phy/sv/ 2>/dev/null | head", "description": "Loo … [26 caractères tronqués]`
+
+  ```
+altera_10gbaser_phy
+altera_xcvr_10g_custom
+alt_eth_40g_100g
+ethernet
+--- 40g dirs ---
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe
+--- sv ip ---
+mentor
+sv_xcvr_10gbaser_native.sv
+sv_xcvr_10gbaser_nr.sv
+sv_xcvr_10gbaser.sv
+  ```
+
+- **bash** `{"command": "IP=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g; ls -R $IP 2>/dev/null | head -50; echo '--- example/qsys ---'; find $IP -maxdepth 4 \\( -iname '*example*' -o -iname '*.qsys' -o -iname '*.tcl' \\) 2>/dev/null | head -15; echo '--- stratixv ---'; grep -ril 'stratixv\\|stratix_v\\|5sgs' $I … [76 caractères tronqués]`
+
+  ```
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g:
+100gbe
+40gbe
+alt_e40_e100
+
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/100gbe:
+example
+example_testbenches
+rtl_src
+
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/100gbe/example:
+alt_e100_avalon_top_siv
+alt_e100_avalon_top_sv
+alt_e100_avalon_top_sv_caui4
+alt_e100_rx_top_siv
+alt_e100_rx_top_sv
+alt_e100_top_siv
+alt_e100_top_sv
+alt_e100_top_sv_caui4
+alt_e100_tx_top_siv
+alt_e100_tx_top_sv
+common
+
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/100gbe/example/alt_e100_avalon_top_siv:
+alt_e100_avalon_top_siv.qpf
+alt_e100_avalon_top_siv.qsf
+alt_e100_avalon_top_siv.v
+
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/100gbe/example/alt_e100_avalon_top_sv:
+alt_e100_avalon_top_sv.qpf
+alt_e100_avalon_top_sv.qsf
+alt_e100_avalon_top_sv.v
+
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/100gbe/example/alt_e100_avalon_top_sv_caui4:
+alt_e100_avalon_top_sv_caui4.qpf
+alt_e100_avalon_top_sv_caui4.qsf
+alt_e100_avalon_top_sv_caui4.v
+
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/100gbe/example/alt_e100_rx_top_siv:
+alt_e100_rx_top_siv.qpf
+alt_e100_rx_top_siv.qsf
+alt_e100_rx_top_siv.v
+
+/ho
+… [2359 caractères tronqués]
+  ```
+
+- **bash** `{"command": "IP=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe; ls $IP; echo '--- example ---'; ls $IP/example | head -20; echo '--- sv tops ---'; ls $IP/example | grep -i '_sv' | head; echo '--- qsf extrait ---'; Q=$(find $IP/example -name '*avalon_top_sv*.qsf' | head -1); echo \"$Q\"; grep -E ' … [159 caractères tronqués]`
+
+  ```
+example
+example_testbenches
+rtl_src
+--- example ---
+alt_e40_avalon_top_siv
+alt_e40_avalon_top_sv
+alt_e40_avalon_top_sv_kr4
+alt_e40_rx_top_siv
+alt_e40_rx_top_sv
+alt_e40_top_siv
+alt_e40_top_sv
+alt_e40_top_sv_kr4
+alt_e40_tx_top_siv
+alt_e40_tx_top_sv
+common
+--- sv tops ---
+alt_e40_avalon_top_sv
+alt_e40_avalon_top_sv_kr4
+alt_e40_rx_top_sv
+alt_e40_top_sv
+alt_e40_top_sv_kr4
+alt_e40_tx_top_sv
+--- qsf extrait ---
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/alt_e40_avalon_top_sv/alt_e40_avalon_top_sv.qsf
+  ```
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/alt_e40_avalon_top_sv; ls $D; echo '--- qsf pin count ---'; grep -c 'set_location_assignment' $D/*.qsf; echo '--- serial/refclk ---'; grep -iE 'serial|refclk|xcvr|qsfp' $D/*.qsf | head -20; echo '--- top ports ---'; grep -nE 'i … [97 caractères tronqués]`
+
+  ```
+alt_e40_avalon_top_sv.qpf
+alt_e40_avalon_top_sv.qsf
+alt_e40_avalon_top_sv.v
+--- qsf pin count ---
+0
+--- serial/refclk ---
+--- top ports ---
+3:// software and tools, and its AMPP partner logic functions, and any output 
+18:	input clk50,
+19:	input cpu_resetn,
+22:	input clk_ref_r,
+23:	input [3:0] rx_serial_r,
+24:	output [3:0] tx_serial_r,
+27:	output cfp_mdc,
+28:	inout  cfp_mdio,
+29:	input  cfp_glb_alrm,
+30:	//output [4:0] cfp_prtadr,	
+33:	output cfp_mod_lopwr,
+34:	output cfp_mod_rst,
+35:	output cfp_tx_dis,
+36:	input cfp_mod_abs,
+37:	input cfp_rx_los,
+38:	input [3:1] cfp_prg_alrm,
+39:	output [3:1] cfp_prg_cntl
+96:// input domain (from user logic toward pins)
+103:// output domain (from pins toward user logic)
+170:    .rx_clk_ref(clk_ref),//input  wire                           //           clk_ref.clk
+171:    .tx_clk_ref(clk_ref),//input  wire                           //           clk_ref.clk
+173:    .clk_ref(clk_ref),//input  wire                           //           clk_ref.clk
+209:    .reconfig_from_xcvr  (reconfig_from_xcvr[367:0]),          // output [367:0]
+210:    .reconfig_to_xcvr    (reconfig_to_xcvr[559:0])            // input [559:0]
+247:        .reconfig_busy             
+… [871 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"Le prochain geste — \\`ring_phy\\`\\|L'opération\" docs/implantation/plan-4-fpga-40g.md", "description": "Locate ring_phy section in plan"}`
+
+  ```
+544:**Le prochain geste — `ring_phy` (G3).** Les entrées du design sont maintenant connues :
+553:**L'opération.** Compiler sur Hauru (Quartus 21.1 Standard), copier le SVF sur le rig (`/tmp`),
+  ```
+
+- **read** `{"file_path": "docs/implantation/plan-4-fpga-40g.md", "limit": 10, "offset": 544}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/plan-4-fpga-40g.md</path>
+<type>file</type>
+<content>
+544: **Le prochain geste — `ring_phy` (G3).** Les entrées du design sont maintenant connues :
+545: 
+546: - **refclk 644,53125 MHz** (`CLK_QSFP_OSC`, `T7/T6`) — c'est la refclk du 10,3125 Gbps ;
+547: - **16 broches XCVR** dans le QSF de référence, commentées : QSFP0 TX `U4/R4/N4/L4`, RX `V2/T2/P2/M2` ;
+548:   QSFP1 TX `J4/G4/E4/C4`, RX `K2/H2/F2/D2` (`1.5-V PCML`) ;
+549: - **4 voies × 10,3125 Gbps** par port, **64b/66b**, PRBS en fabric (ou PRBS dur du PMA) ;
+550: - **deux cartes + un DAC** pour G3 ; BER < 1e-12 sur 1e12 bits/voie ; le DAC débranché et les voies
+551:   inversées sont les contrôles négatifs.
+552: 
+553: **L'opération.** Compiler sur Hauru (Quartus 21.1 Standard), copier le SVF sur le rig (`/tmp`),
+
+(Showing lines 544-553 of 573. Use offset=554 to continue.)
+</content>
+  ```
+
+- **edit** `{"file_path": "docs/implantation/plan-4-fpga-40g.md", "new_string": "**Le prochain geste — le 40G (G3/G4).** Les entrées du design sont maintenant connues :\n\n- **refclk 644,53125 MHz** (`CLK_QSFP_OSC`, `T7/T6`) — c'est la refclk du 10,3125 Gbps, donc du 40G ;\n- **16 broches XCVR** dans le QSF de  … [1487 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/plan-4-fpga-40g.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/implantation/plan-4-fpga-40g.md && git diff --cached --check; echo \"[check $?]\"; git commit -F - <<'EOF'\nPlan — le 40G a une IP constructeur 40GBASE-R pour Stratix V : le PCS, le deskew et le JTAG Avalon sont fournis  … [672 caractères tronqués]`

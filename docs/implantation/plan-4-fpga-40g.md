@@ -541,14 +541,20 @@ débit DMA (attendu ~6,5 Go/s) sont les deux chiffres du jour.
 4. **Le chemin critique ne bouge pas** : c'est la **PHY 40G** (G3). La NIC n'est plus un préalable,
    elle est un récepteur qui attend.
 
-**Le prochain geste — `ring_phy` (G3).** Les entrées du design sont maintenant connues :
+**Le prochain geste — le 40G (G3/G4).** Les entrées du design sont maintenant connues :
 
-- **refclk 644,53125 MHz** (`CLK_QSFP_OSC`, `T7/T6`) — c'est la refclk du 10,3125 Gbps ;
+- **refclk 644,53125 MHz** (`CLK_QSFP_OSC`, `T7/T6`) — c'est la refclk du 10,3125 Gbps, donc du 40G ;
 - **16 broches XCVR** dans le QSF de référence, commentées : QSFP0 TX `U4/R4/N4/L4`, RX `V2/T2/P2/M2` ;
   QSFP1 TX `J4/G4/E4/C4`, RX `K2/H2/F2/D2` (`1.5-V PCML`) ;
-- **4 voies × 10,3125 Gbps** par port, **64b/66b**, PRBS en fabric (ou PRBS dur du PMA) ;
-- **deux cartes + un DAC** pour G3 ; BER < 1e-12 sur 1e12 bits/voie ; le DAC débranché et les voies
-  inversées sont les contrôles négatifs.
+- **4 voies × 10,3125 Gbps** par port, **64b/66b**, **deskew** : le PCS 40G, pas un PRBS par lane.
+
+**La voie du 40GBASE-R (10/12).** Quartus 21.1 Standard livre l'IP **`alt_eth_40g_100g/40gbe`**
+avec des **exemples Stratix V** (`alt_e40_avalon_top_sv`) et un **JTAG-to-Avalon master**
+(`common/alt_e40_jtag_avalon.qsys`) : le PCS/MAC 40G, le deskew des 4 voies et l'observabilité
+sont fournis. C'est la voie de **G3/G4** : il reste à **remapper les broches QSFP** (le QSF de
+référence) et à remplacer le **CFP** de l'exemple par les deux cages QSFP+. L'observabilité vient
+du **JTAG Avalon** (compteurs PCS/MAC) **et de la NIC** (lien up, `rx_errors`), sans PRBS en
+fabric. `altera_10gbaser_phy` (par lane) reste le repli si le PCS 40G ne passe pas.
 
 **L'opération.** Compiler sur Hauru (Quartus 21.1 Standard), copier le SVF sur le rig (`/tmp`),
 programmer en SRAM par le FT232H. **Le 10/12, l'accès est opérationnel** : `ssh rig`
