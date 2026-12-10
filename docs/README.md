@@ -89,6 +89,7 @@
 | [`implantation/llm-externe.md`](implantation/llm-externe.md) | le [banc externe](theorie/glossaire/entrees/banc-externe.md), le [professeur](theorie/glossaire/entrees/professeur.md) et l'[élève](theorie/glossaire/entrees/eleve.md) |
 | [`implantation/numa-segregation.md`](implantation/numa-segregation.md) · [`implantation/configuration-nvme-raid-amd.md`](implantation/configuration-nvme-raid-amd.md) | la ségrégation [NUMA](theorie/glossaire/entrees/numa.md) mesurée · l'array [NVMe](theorie/glossaire/entrees/nvme-ssd-odirect-pread.md) |
 | [`implantation/strategies-fpga.md`](implantation/strategies-fpga.md) | les stratégies [FPGA](theorie/glossaire/entrees/fpga.md) : P0/P1/P2, M0/M1, RTL |
+| [`implantation/plan-4-fpga-40g.md`](implantation/plan-4-fpga-40g.md) | le plan des quatre cartes : les câblages 40G, les rôles, les images et les portes |
 
 ## Produit — ce qui s'utilise aujourd'hui
 

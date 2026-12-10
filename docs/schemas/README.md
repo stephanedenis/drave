@@ -85,6 +85,12 @@
 | [diehl-cook-banc.svg](diehl-cook-banc.svg) | le banc v0 pré-enregistré : hypothèses et contrôles | [le bloc D&C](../implantation/diehl-cook.md) |
 | [diehl-cook-conformite.svg](diehl-cook-conformite.svg) | la pyramide des tests et les tolérances | [le bloc D&C](../implantation/diehl-cook.md) |
 
+## Les schémas du matériel
+
+| schéma | ce qu'il montre | où il est utilisé |
+|---|---|---|
+| [fpga-ring-4-cartes.svg](fpga-ring-4-cartes.svg) | l'anneau fermé, l'anneau à cinq nœuds et l'étoile 4×10G, et les quatre rôles par étage (passerelle PCIe conditionnelle, riser) | [le plan des 4 FPGA](../implantation/plan-4-fpga-40g.md) |
+
 Le **schéma des chantiers** n'est plus un fichier : c'est un bloc **PlantUML inline** dans
 [`en-cours.md`](../pilotage/en-cours.md) (structure et états, sans axe de temps) et un **Gantt
 indicatif** inline dans la [`roadmap.md`](../pilotage/roadmap.md#le-gantt-indicatif) ; docwatch les

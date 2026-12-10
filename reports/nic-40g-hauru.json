@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-10",
+  "hote": "Hauru",
+  "carte": "Mellanox ConnectX-3 Pro MCX314A-BCCT",
+  "pci": "0000:a1:00.0",
+  "root_port": "0000:a0:02.0",
+  "slot_suppose": "Slot1_CPU2",
+  "numa_node": 1,
+  "cpulist": "10-19,30-39",
+  "pcie": {
+    "current_speed_gt_s": 8.0,
+    "current_width": 8,
+    "max_speed_gt_s": 8.0,
+    "max_width": 8,
+    "root_port_max_width": 16,
+    "brut_go_s": 7.88,
+    "utile_go_s": 6.4
+  },
+  "driver": {
+    "nom": "mlx4_en",
+    "version": "4.0-0",
+    "firmware": "2.43.7028"
+  },
+  "hca": {
+    "type": "MT4103",
+    "board_id": "MT_1090111023",
+    "link_layer": "Ethernet"
+  },
+  "ports": [
+    {
+      "netdev": "p6p1",
+      "rdma": "mlx4_0/1",
+      "state": "DOWN",
+      "physical_state": "DISABLED",
+      "carrier": 0,
+      "speed": null,
+      "rx_bytes": 0,
+      "tx_bytes": 0,
+      "rate_sysfs": "40 Gb/sec (4X QDR)",
+      "rate_ibstat": 40,
+      "supports": ["1000baseX", "10000baseKX4", "10000baseCR", "10000baseSR", "40000baseCR4", "40000baseSR4", "56000baseCR4", "56000baseSR4"],
+      "advertised": ["1000baseX", "10000baseKX4", "10000baseCR", "10000baseSR", "40000baseCR4", "40000baseSR4"]
+    },
+    {
+      "netdev": "p6p2",
+      "rdma": "mlx4_0/2",
+      "state": "DOWN",
+      "physical_state": "DISABLED",
+      "carrier": 0,
+      "speed": null,
+      "rx_bytes": 0,
+      "tx_bytes": 0,
+      "rate_sysfs": "40 Gb/sec (4X QDR)",
+      "rate_ibstat": 10,
+      "supports": ["1000baseX", "10000baseKX4", "10000baseCR", "10000baseSR", "40000baseCR4", "40000baseSR4", "56000baseCR4", "56000baseSR4"],
+      "advertised": ["1000baseX", "10000baseKX4", "10000baseCR", "10000baseSR", "40000baseCR4", "40000baseSR4"]
+    }
+  ],
+  "controles": {
+    "octets_recus": 0,
+    "octets_emes": 0,
+    "paquets": 0,
+    "liens_up": 0,
+    "autotest": "non execute : Operation not permitted (root requis)",
+    "module_eeprom": "non lisible : Operation not permitted (root requis)",
+    "reseau_controle_1gbe": "rig 10.42.0.21 joignable ; SSH publickey refuse ; aucun FTDI sur Hauru"
+  },
+  "budget_pcie": {
+    "pipeline_2x40g_par_sens_go_s": 4.8,
+    "agregation_meme_sens_go_s": 9.6,
+    "verdict": "le pipeline tient (4,8 Go/s par sens sous 6,4) ; l'agregation des deux ports dans le meme sens (9,6 Go/s) ne tient pas"
+  },
+  "lien": {
+    "etat": "down",
+    "cause_attendue": "PHY 40G des cartes non programmee (porte G3)",
+    "premier_lien": "G6b, apres G3 et G5"
+  },
+  "source_constructeur": "https://www.hypertek.nl/product/mellanox-mcx314a-bcct-connectx-3-pro-en-network-adapte-dual-port-qsfp-pcie3-0-x8-8gts/"
+}

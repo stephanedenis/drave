@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-04, 15 h 00 HNE (nuit **close** : **N5-k** r 0,89 → 0,08, tampon 0,95 ; **N5-contenu** 0,73 → 0,08 ; **N5-k-scala** parité à gain calibré ; **N6.2** 3B +0,239 ; **N6.7** FR 0,4671 ; **R2.1** le gist filtre — 94,4 / 4,4 / 83,4 ; portes 95/97 ; 905 f. / 1 383 JSON)**
+**Mis à jour : 2026-12-10, 13 h 00 HNE (matériel : **NIC 2×40G installée** — x8 Gen3, 2 ports 40G, **2/2 liens down** ; câblage **B** ; **G6a fait**, **G6b** attend **G3** ; 907 f. / 1 391 JSON)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -50,6 +50,11 @@
 
 ## Ce qui est en cours
 
+**A5.4 — la NIC 2×40G est dans Hauru (10/12).** ConnectX-3 Pro **MCX314A-BCCT** en Slot1_CPU2 (la
+Radeon retirée), **x8 Gen3** natif, **NUMA 1**, deux ports 40G ; **2/2 liens down**, 0 octet. Le
+câblage **B** ferme la boucle par l'hôte : **G6a fait**, **G6b** attend **G3** (PHY 40G).
+[Fiche](../../reports/rapport-nic-40g-hauru.md).
+
 **N6.3 — le chef `v14` transfère (04/12).** Entraîné sur les états **anglais** d'un 3B, il prédit la signature V14 depuis les états **français** : **+0,390** (7 dhātu), **+0,357** (14 atomes), p 0,005 ; l'appariement mélangé tombe à −0,116 — c'est l'**article**, pas le thème ([fiche](../../reports/rapport-chef-v14-3b.md)).
 
 **N5-contenu — la mémoire d'un jeton (04/12).** 16 classes : **0,725** (k=1), **0,156** (k=2), **0,075** (k=4) à 0,5B ; tampon **0,392** ; 3B **0,977** / **0,281** ; mots réels **0,818** / **0,193** ([fiche](../../reports/rapport-memoire-contenu.md)).
@@ -75,11 +80,7 @@
 
 **N6.8 — le banc sémantique (30/11).** Les 14 atomes apparient les traductions des 31 articles de la DUDH : **MRR 0,3475**, **p 0,0001**, **sans mots communs** ; le lexical tombe de 0,842 à 0,235. [Fiche](../../reports/rapport-banc-semantique.md).
 
-**Phase A — la bibliothèque (29/11).** 7 335 textes distincts indexés, **BM25 MRR@10 0,8917**, **P@5 0,95**, 0,3 ms ; 10 questions réelles : **7/10** ; le **sens ne classe pas** (sens seul 0,0). [Fiche](../../reports/rapport-recherche-quotidien.md).
-
 **N6.7 — le pont dhātu × V14 (29/11).** La table 14 → 7 tient en anglais (0,403 contre 0,143, p 0,0008) et sur 7 textes OCR (0,511 contre 0,150, p 0,0005) ; la table est **gelée** (sha256 `737a72d6…`). [Fiche](../../reports/rapport-pont-dhatu-v14.md).
-
-**Campagne OCR (29/11).** 1 232/1 232, **285 succès** (23,1 %), 947 erreurs nommées, **4 h 37**, couverture **0,4584**. [Fiche](../../reports/rapport-ocr-campagne.md).
 
 ## Les chiffres de l'état
 
@@ -89,8 +90,8 @@
 |---|---|---|
 | portes | **97** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **906** / **1390** | `reports/*.md` / `reports/*.json` |
-| documents de `docs/` | **137** (hors archive et README) | `docs/**/*.md` |
+| fichiers / JSON de résultats | **907** / **1391** | `reports/*.md` / `reports/*.json` |
+| documents de `docs/` | **138** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
 | dernière passe | **04/12 14 h 52** : passe **complète** — **95/97**, 2 rouges **tolérées** (`indice`, `melange`) ; `sessions` rejouée **verte**, `vision` **verte** | `work/portes/nuit-full/registre.txt` (local) — lire `awk '$1 ~ /^porte-/ && $2'` |
@@ -102,7 +103,7 @@ externes** et la **prochaine action**.
 
 | chantier | ligne ouverte | bloquant (ressource) | prochaine action |
 |---|---|---|---|
-| **A — le moteur** | **A6.2** | A3.4 (Colab) ; A5.4 (rig+ring) | **A6.2** : chronomètre par couche + compteur HC ; **A5.4** : la **licence**, **M1**, le **ring**, le **bus matériel** (4 cartes programmables ; 40G sur Hauru) |
+| **A — le moteur** | **A6.2** | A3.4 (Colab) ; A5.4 (rig+ring) | **A6.2** : chronomètre par couche + compteur HC ; **A5.4** : **licence faite (07/12)**, **M1 calculé (4,40 Mo)**, **NIC installée (10/12, x8, 2×40G, câblée B)**, **G3 la PHY 40G** (`ring_phy`), le **ring**, le **bus matériel** |
 | **B — l'intelligence** | **B13** | B1.5 (corpus) ; B10.3 (encodeur) ; J4 (décision humaine) | **le gold B13** ; la politique DRVM/native ; **J4** |
 | **N — le natif** | **N2, N4** | aucun (N5 gelé par choix) | **le palier 1** (corpus épinglé) ; la porte propre (0,29) |
 | **R — le lecteur** | **J4** | J4 (décision humaine) ; Panini (26 signatures) ; R4.4 (vérité humaine des scans) | **J4** ; Panini ; R2/R3 attendent N5/N4 |
@@ -117,7 +118,7 @@ mesuré sur **7 textes OCR anglais** (0,511, p 0,0005) — reste la déclaration
 OCR **français** (décomposeur anglais). **N6.6d** : la **parité Rust** de la porte RSN est un chantier à part — `drave-core` est **std-seul** (aucune dépendance, par choix) ; il faut y porter un **SHA-256** et un **grand entier** purs, plus le JSON canonique : multi-heures, à planifier.
 **Listes** : clos — la qualité suit le **pas d'apprentissage** (~5,5e-4 ; au-dessus, le dense diverge) ; le format vit par le **bus**.
 **N** : un run `--compteur-suite` ; la porte propre (0,29) ; N4.
-**A** : A2.6, A3.4, A5.4, A6.2.
+**A** : A2.6, A3.4, A5.4 (**G3 d'abord**), A6.2.
 **R** : la décision de routage du tagger (option b) ; J4 — l'or de rôles mesuré (second annotateur **0,71**, adjudication à faire).
 **B** : B13 (gold neuronal) ; B10.3. **Panini** : 26 signatures V14. **L** : la pragmatique, r353.
 **D** : 11 livres Wikisource, Gutenberg.
@@ -130,7 +131,7 @@ OCR **français** (décomposeur anglais). **N6.6d** : la **parité Rust** de la 
 
 - **R1** : **1 024 octets** ? → **R1.2** (3,0107 à octets constants).
 - **N2** : **< 2,5** ? → **oui par la fenêtre** : 2,4759 / 2,4373 au grand corpus (1 024, 30 k pas) ; la porte **propre** reste à 2,7856. **Natif × Nipada** : quelle lecture est **exacte** ET **ordonnée** ? → **N6** la réunit (sac + ordre, exacts) ; N6.3a **fait** (lexique consolidé), N6.3b4 **négatif** ; la suite : le **palier 1**, la **porte propre**.
-- **A5.4** : **P1 tranché** — GPU **29,37 G év/s** contre FPGA projeté (19,3) → le kernel GPU.
+- **A5.4** : **NIC installée** (x8, 2 × 40G, 2/2 down) ; **la PHY 40G tient ?** → `ring_phy` sur 2 cartes + DAC ; le **sens A/B** des AOC et **Slot2_CPU2** pour la labo.
 - **Coût** : la **remise du week-end** est-elle réelle ? → sans elle, la borne est **169,41 $** au lieu de **149,03 $**.
 - **Pensée** : l'**absence** est-elle annotable ? → le **v0 suivant** tranche ; la v3 sépare les cinq rôles (**18/18**) mais le gold v2 reste à **20/46** ; J4 suit.
 

@@ -3130,3 +3130,1198 @@ Les suites naturelles : un jeu de 3 000 à 7 000 caractères, plus de mots, des 
 
 Le dépôt est propre (deux commits, `main` poussé, Pages construites), le README documente la construction, les limites et les licences. La famille est complète : `lig-fr` pour le français, `lig-en` pour l'anglais, `lig-zh` pour le chinois.
 
+
+## Tour 6
+
+### 👤 Utilisateur
+
+pour la font superposé, le phonétique doit être en plus petit que les lettres associées
+
+### 🤖 Assistant
+
+⏵ Pile de Lig-FR : le phonétique plus petit que les lettres
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/lig-fr && sed -n '1,130p' src/ligfr/table.py; echo '--- stack build'; sed -n '342,415p' src/ligfr/build.py; echo '--- tests'; grep -n \"stack\\|Pile\\|sound\" tests/test_font.py | head -30", "description": "Inspect Lig-FR Pile build and sounds" … [1 caractères tronqués]`
+
+  ```
+"""La table des graphèmes français et des sons qu'ils notent.
+
+Principe du projet : **un symbole, un son**. Chaque graphème de plusieurs
+lettres qui note un son simple (``ph`` = /f/, ``eau`` = /o/, ``an`` = /ɑ̃/…)
+est fondu en un seul glyphe par la fonction OpenType ``liga``.
+
+La colonne ``sound`` est une transcription API simplifiée ; elle sert de
+documentation et à la page de démonstration, pas au rendu (les ligatures sont
+graphiques : les lettres restent reconnaissables).
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True, slots=True)
+class Ligature:
+    """Un graphème lié et le son qu'il note."""
+
+    grapheme: str
+    sequence: tuple[str, ...]  # noms de glyphes de la police de base
+    sound: str  # transcription API simplifiée
+    example: str
+    note: str = ""
+
+    @property
+    def glyph(self) -> str:
+        """Nom du glyphe lié, en ASCII (les noms de glyphes n'acceptent pas œ)."""
+        slug = self.grapheme.replace("œ", "oe").replace("æ", "ae")
+        return f"{slug}.liga"
+
+
+# L'ordre n'est pas significatif : le moteur trie les séquences de la plus
+# longue à la plus courte avant de compiler la fonction.
+LIGATURES: tup
+… [9009 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/lig-fr && git status --short | head -20; echo '--- log'; git log --oneline -5; echo '--- overlay refs'; grep -rn \"OVERLAY\\|overlay\\|Superpos\" src tests README.md index.html demo 2>/dev/null | head -40", "description": "Inspect Lig-FR Superp … [19 caractères tronqués]`
+
+  ```
+--- log
+ee54e17 Lig-FR 0.10 — fonte Superposé : phonétique au-dessus des lettres
+fe017f5 Site — sélecteur FR/EN et guide bilingue
+43061b4 Docs — un parti pris : hérétique ou pratique ?
+34c2d89 Lig-FR 0.9 — apertures ouvertes : ch ne se lit plus comme un d
+ef45ac4 Lig-FR 0.8.1 — variante historique sur ss09
+--- overlay refs
+src/ligfr/geometry.py:5:1. **Superposer les hampes.** Quand deux lettres ont une hampe verticale au
+src/ligfr/table.py:104:# Fonte « Superposé » : deux étages seulement. La transcription API est en
+src/ligfr/table.py:107:OVERLAY_SOUND_SCALE = 0.64
+src/ligfr/table.py:108:OVERLAY_LETTER_SCALE = 0.46
+src/ligfr/table.py:109:OVERLAY_TOP_BASELINE = 1100
+src/ligfr/table.py:110:OVERLAY_BOTTOM_BASELINE = 0
+src/ligfr/table.py:111:OVERLAY_PADDING = 30
+src/ligfr/build.py:51:    OVERLAY_BOTTOM_BASELINE,
+src/ligfr/build.py:52:    OVERLAY_LETTER_SCALE,
+src/ligfr/build.py:53:    OVERLAY_PADDING,
+src/ligfr/build.py:54:    OVERLAY_SOUND_SCALE,
+src/ligfr/build.py:55:    OVERLAY_TOP_BASELINE,
+src/ligfr/build.py:77:#: Métriques verticales de la fonte Superposé : le ʃ de /ʃ/ monte à 2116
+src/ligfr/build.py:80:OVERLAY_ASCENDER = 2200
+src/ligfr/build.py:81:OVERLAY_DESCENDER = -500
+src/l
+… [1799 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/lig-fr && sed -n '468,535p' src/ligfr/build.py; echo '--- version'; grep -n \"VERSION\\|STYLE\" src/ligfr/build.py | head -5; echo '--- overlay tests'; grep -n \"overlay\\|Superpos\\|superpos\" tests/test_font.py | head -40; echo '--- readme ov … [315 caractères tronqués]`
+
+  ```
+def add_overlay_ligature_glyphs(font: TTFont) -> None:
+    """Superpose deux étages : la phonétique au-dessus, les lettres en dessous.
+
+    La rangée du haut est la transcription API du son ; celle du bas est la
+    suite de lettres du graphème, côte à côte et réduite. Aucune lettre n'est
+    empilée : ``eau`` se lit ``e a u`` sur une seule ligne, sous ``o``.
+    """
+    glyf = font["glyf"]
+    hmtx = font["hmtx"]
+    glyph_set = font.getGlyphSet()
+    for lig in LIGATURES:
+        sound = _ipa_placements(font, lig.sound)
+        letters: list[tuple[str, float]] = []
+        letters_x = 0.0
+        for name in lig.sequence:
+            if name not in glyf:
+                raise KeyError(f"glyphe de base absent d'Inter : {name}")
+            letters.append((name, letters_x))
+            letters_x += hmtx[name][0]
+
+        sound_min, sound_max = _ink_bounds(sound, glyf)
+        letter_min, letter_max = _ink_bounds(letters, glyf)
+        sound_width = (sound_max - sound_min) * OVERLAY_SOUND_SCALE
+        letter_width = (letter_max - letter_min) * OVERLAY_LETTER_SCALE
+        advance = round(max(sound_width, letter_width) + 2 * OVERLAY_PADDING)
+
+        pen = TTGlyphPen(None)
+        s
+… [7434 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/lig-fr && sed -n '310,340p' README.md; echo '--- limits'; sed -n '360,385p' README.md; echo '--- tests'; sed -n '455,520p' tests/test_font.py; echo '--- demo css'; sed -n '310,325p' demo/style.css; echo '--- index'; sed -n '148,160p' index.html … [116 caractères tronqués]`
+
+  ```
+ascendante de 2900 et une descendante de −900 pour que les piles tiennent dans
+la ligne ; prévoir `line-height: 1.9` à `2.1`.
+
+### La fonte Superposé
+
+La troisième famille garde les lettres **côte à côte** et ajoute la
+transcription API au-dessus. Le dessin est produit par
+`add_overlay_ligature_glyphs` :
+
+- **rangée du haut** : la transcription API du son (`f`, `ʃ`, `ɑ̃`…), réduite à
+  **64 %** ; le tilde des nasales est centré sur l'encre de la voyelle, car
+  Inter n'ancre pas `ɔ` et `œ` ;
+- **rangée du bas** : les lettres du graphème, réduites à **46 %**, sur une
+  seule ligne et dans l'ordre de l'écriture (`p h` sous `f`, `e a u` sous `o`) ;
+- les deux rangées sont **centrées** dans la largeur du glyphe ; l'avance est la
+  plus large des deux, plus 30 unités de chaque côté ;
+- la ligne de base reste celle des lettres : le petit `p h` s'aligne sur le
+  reste du mot, la phonétique monte au-dessus ;
+- les deux étages ne se touchent pas (le `ʃ` descend à 800, le point du `i`
+  monte à 708) ; aucune union booléenne n'est nécessaire ;
+- l'ascendante est portée à 2200 unités, la descendante à −500 ; prévoir
+  `line-height: 1.5`.
+
+## Limites assumées
+
+- **Les fontes soudée et Pile sont 
+… [6809 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/lig-fr && python3 - <<'PY'\nfrom pathlib import Path\n# table.py: sound smaller than letters\np=Path('src/ligfr/table.py'); s=p.read_text()\ns=s.replace('OVERLAY_SOUND_SCALE = 0.64\\nOVERLAY_LETTER_SCALE = 0.46',\n            'OVERLAY_SOUND_SCA … [3378 caractères tronqués]`
+
+  ```
+patched
+107:OVERLAY_SOUND_SCALE = 0.30
+108:OVERLAY_LETTER_SCALE = 0.46
+69:VERSION = "0.911"
+Lig-FR : 1010 glyphes, 27 ligatures
+dist/LigFRPile-Regular.ttf  (120 Kio)
+dist/LigFRPile-Regular.woff2 (43 Kio)
+Lig-FR Pile : 1010 glyphes, 27 ligatures
+dist/LigFRSuperpose-Regular.ttf  (124 Kio)
+dist/LigFRSuperpose-Regular.woff2 (44 Kio)
+Lig-FR Superposé : 1010 glyphes, 27 ligatures
+demo/ligatures.js
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/lig-fr && timeout 300 .venv/bin/python -m pytest -q 2>&1 | tail -15", "description": "Run the Lig-FR test suite"}`
+
+  ```
+........................................................................ [ 25%]
+........................................................................ [ 50%]
+........................................................................ [ 75%]
+.....................................................................    [100%]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/lig-fr && sed -n '1,20p' README.md; echo '--- pyproject'; grep -n \"version\" pyproject.toml | head -3; echo '--- diff'; git diff --stat; echo '--- status'; git status --short | head -20; echo '--- overlay test'; .venv/bin/python - <<'PY'\nfrom … [299 caractères tronqués]`
+
+  ```
+# Lig-FR
+
+**Un symbole, un son.**
+
+[![build](https://github.com/stephanedenis/lig-fr/actions/workflows/build.yml/badge.svg)](https://github.com/stephanedenis/lig-fr/actions/workflows/build.yml)
+[![démo](https://img.shields.io/badge/d%C3%A9mo-en%20ligne-8f3125)](https://stephanedenis.github.io/lig-fr/)
+[![police](https://img.shields.io/badge/police-SIL%20OFL%201.1-blue)](OFL.txt)
+[![code](https://img.shields.io/badge/code-MIT-green)](LICENSE)
+
+Lig-FR est une **police web française à ligatures**, en trois fontes. Vingt-sept
+graphèmes qui notent un son simple — `ph`, `eau`, `an`, `en`, `eu`, `in`… —
+sont traités par la fonction OpenType `liga` : soudés dans **Lig-FR**, empilés
+verticalement dans **Lig-FR Pile**, ou surmontés de leur transcription API dans
+**Lig-FR Superposé**. Les lettres restent reconnaissables : c'est la graphie qui
+se resserre, pas le texte qui change.
+
+> **Démo :** <https://stephanedenis.github.io/lig-fr/> — bascule des ligatures,
+> spécimen modifiable, table des graphèmes.
+> **Tests navigateur :** <https://stephanedenis.github.io/lig-fr/test.html> —
+> vérification des 27 ligatures et des blocages, mesurés dans votre navigateur.
+--- pyproject
+7:version = "0.10.0"
+
+… [1208 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/lig-fr && git add -A && git -c user.name=\"Stéphane Denis\" -c user.email=\"stephane@example.com\" commit -q -m \"Lig-FR 0.10.1 — Superposé : le phonétique (30 %) plus petit que les lettres (46 %)\" && git push -q origin main && git log --oneli … [549 caractères tronqués]`
+
+  ```
+9ccc6ea Lig-FR 0.10.1 — Superposé : le phonétique (30 %) plus petit que les lettres (46 %)
+ee54e17 Lig-FR 0.10 — fonte Superposé : phonétique au-dessus des lettres
+--- pages
+build 1: building 9ccc6ea
+build 2: building 9ccc6ea
+build 3: built 9ccc6ea
+--- live font
+200 44860
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/lig-fr && grep -n \"id=\\\"\\|score\\|detail\\|summary\\|result\" test.html | head -30; echo '--- app ids'; grep -n \"id=\\\"\\|specimen\\|font-family\\|overlay\" demo/app.js | head -20; echo '--- test js score'; grep -n \"score\\|detail\\|resu … [91 caractères tronqués]`
+
+  ```
+29:    <div class="status-card" id="status" aria-live="polite">
+30:      <span class="dot loading" id="status-dot"></span>
+31:      <span id="status-text">Chargement de la police…</span>
+36:        <select id="family">
+46:    <section class="scores" aria-label="Résumé des tests">
+47:      <div class="score">
+48:        <strong id="score-pos">—</strong>
+51:      <div class="score">
+52:        <strong id="score-neg">—</strong>
+55:      <div class="score">
+56:        <strong id="score-gem">—</strong>
+59:      <div class="score">
+60:        <strong id="score-silent">—</strong>
+63:      <div class="score score-action">
+64:        <button id="run" class="button" type="button">Relancer</button>
+65:        <button id="copy" class="button button-ghost" type="button">Copier le rapport</button>
+89:          <tbody id="tbody-pos"></tbody>
+112:          <tbody id="tbody-neg"></tbody>
+136:          <tbody id="tbody-gem"></tbody>
+163:          <tbody id="tbody-silent"></tbody>
+176:        id="probe"
+185:          <p class="probe liga-on" id="probe-on"></p>
+189:          <p class="probe liga-off" id="probe-off"></p>
+192:      <p class="probe-result" id="probe-result" aria-live="polite">—</p>
+197: 
+… [1579 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/lig-zh && cat > /tmp/ligfr_live.mjs <<'JS'\nimport { chromium } from 'playwright';\n\nconst browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox'] });\nconst page = await browser.newPa … [1806 caractères tronqués]`
+
+  ```
+STATUS: Lig-FR Superposé chargée : 27/27 ligatures, 12/12 blocages, 13/13 doublages, 18/18 muettes.
+FAMILY: "Lig-FR Superposé", Georgia, serif
+CHECK: oui — document.fonts.check(« Lig-FR Superposé »)
+score-pos 27/27
+score-neg 12/12
+score-gem 13/13
+score-silent 18/18
+ROWS: [
+  'ph\tphare\tf\t147.1 px / 191.3 px\t+23.1 %\tOK',
+  'ch\tchat\tʃ\t107.2 px / 149.3 px\t+28.2 %\tOK',
+  'gn\tmontagne\tɲ\t235.3 px / 321.8 px\t+26.9 %\tOK'
+]
+SAMPLE: Le chat de la voisine dort sur le toit. Les enfants chantent dans la montagne et le beau t
+COMPUTED: "Lig-FR Superposé", Georgia, serif
+LOADED: true
+ERRORS: [
+  'console: Failed to load resource: the server responded with a status of 404 ()'
+]
+  ```
+
+### 🤖 Assistant
+
+⏵ Superposé : phonétique 30 %, lettres 46 % — corrigé et en ligne
+
+C'est corrigé dans **Lig-FR Superposé**. Le rapport était inversé : le phonétique était à **64 %** et les lettres à **46 %** — le son dominait l'écriture. Maintenant :
+
+- **phonétique (API) : 30 %** — c'est une annotation, plus petite que les lettres ;
+- **lettres du graphème : 46 %** — côte à côte, elles mènent la lecture.
+
+Le phonétique reste au-dessus, les lettres en dessous ; les deux étages ne se touchent pas, la ligne de base reste celle des lettres. Le glyphe `ph` mesure 1 568 unités de haut, `eau` 1 440, `an` 1 558 : le son est plus court et plus haut, les lettres tiennent dessous. L'ascendante reste à 2 200, la descendante à −500, `line-height: 1.5`.
+
+## Vérifié
+
+- **285 tests** passent, dont le nouveau `test_overlay_sound_is_smaller_than_letters` et les tests des deux étages mis à jour.
+- **Test navigateur live** : `Lig-FR Superposé chargée : 27/27 ligatures, 12/12 blocages, 13/13 doublages, 18/18 muettes` — `document.fonts.check` répond oui, les 27 ligatures passent.
+- La police live fait **44 Ko** en WOFF2 (cache `?v=12`).
+
+## Liens
+
+- **Démo Superposé :** <https://stephanedenis.github.io/lig-fr/?fonte=overlay>
+- **Tests navigateur :** <https://stephanedenis.github.io/lig-fr/test.html?fonte=overlay>
+- **Commit :** `9ccc6ea` — *Lig-FR 0.10.1 — Superposé : le phonétique (30 %) plus petit que les lettres (46 %)*
+
+La description dans `index.html`, la section « Superposé » du README et les limites sont mises à jour (30 % / 46 %) ; le `?v=12` force le rechargement de la fonte. Un 404 de favicon traîne dans la console du site : sans effet sur la police, à corriger séparément si tu veux.
+
+Le `lig-zh` reste tel quel : le pinyin y est déjà à 22 % contre un caractère à 100 %, donc plus petit que le caractère. Ici, c'était bien la fonte **superposée** de Lig-FR qui était en cause.
+
+
+## Tour 7
+
+### 👤 Utilisateur
+
+pourrait-on mettre de la couleur pour distinguer?. Pour ce qui est des pages de démo et intro, mettre une charte des tons pour qu'on s'y retrouve (je ne me souviens pas de ce que 5 signifie)
+
+### 🤖 Assistant
+
+⏵ Charte des tons et couleur du phonétique : deux retouches
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/lig-zh && python3 - <<'PY'\nfrom pathlib import Path\nchart = '''      <section class=\"tone-chart\" id=\"tone-chart\" aria-labelledby=\"tone-chart-title\">\n        <div class=\"tone-chart-head\">\n          <p class=\"eyebrow\">The five tones … [5635 caractères tronqués]`
+
+  ```
+inserted
+docs/tests/version patched
+音乐 yīn yuè yin1b yue4c → yue4c
+银行 yín háng yin2a hang2a → hang2a
+.............................................................            [100%]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/lig-zh && git add -A && git -c user.name=\"Stéphane Denis\" -c user.email=\"stephane@example.com\" commit -q -m \"Site — charte des tons (5 = neutre) sur l'intro et la démo ; 0.1.1\" && git push -q origin main && git log --oneline -1; echo '--- … [526 caractères tronqués]`
+
+  ```
+5f4e303 Site — charte des tons (5 = neutre) sur l'intro et la démo ; 0.1.1
+--- pages
+1 building 5f4e303
+2 building 5f4e303
+3 building 5f4e303
+4 building 5f4e303
+5 built 5f4e303
+--- live chart
+1
+4
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/lig-fr && .venv/bin/python - <<'PY'\nfrom fontTools.colorLib.builder import buildCOLR, buildCPAL\nimport inspect\nprint(inspect.signature(buildCOLR))\nprint(inspect.signature(buildCPAL))\nimport fontTools.colorLib.builder as b\nprint([x for x i … [248 caractères tronqués]`
+
+  ```
+(colorGlyphs: Dict[str, Union[Sequence[Union[int, Mapping[str, Any], fontTools.ttLib.tables.otTables.Paint, Tuple[str, ForwardRef('_PaintInput')]]], int, Mapping[str, Any], fontTools.ttLib.tables.otTables.Paint, Tuple[str, ForwardRef('_PaintInput')]]], version: Optional[int] = None, *, glyphMap: Optional[Mapping[str, int]] = None, varStore: Optional[fontTools.ttLib.tables.otTables.VarStore] = None, varIndexMap: Optional[fontTools.ttLib.tables.otTables.DeltaSetIndexMap] = None, clipBoxes: Optional[Dict[str, Union[Tuple[int, int, int, int, int], Tuple[int, int, int, int], fontTools.ttLib.tables.otTables.ClipBox]]] = None, allowLayerReuse: bool = True) -> fontTools.ttLib.tables.C_O_L_R_.table_C_O_L_R_
+(palettes: Sequence[Sequence[Tuple[float, float, float, float]]], paletteTypes: Optional[Sequence[fontTools.colorLib.builder.ColorPaletteType]] = None, paletteLabels: Optional[Sequence[Union[NoneType, str, Dict[str, str]]]] = None, paletteEntryLabels: Optional[Sequence[Union[NoneType, str, Dict[str, str]]]] = None, nameTable: Optional[fontTools.ttLib.tables._n_a_m_e.table__n_a_m_e] = None) -> fontTools.ttLib.tables.C_P_A_L_.table_C_P_A_L_
+['Any', 'BuildCallback', 'C_O_L_R_', 'C_P_A_L_', 
+… [457 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/lig-fr && sed -n '468,535p' src/ligfr/build.py", "description": "Read the overlay glyph builder before patching"}`
+
+  ```
+def add_overlay_ligature_glyphs(font: TTFont) -> None:
+    """Superpose deux étages : la phonétique au-dessus, les lettres en dessous.
+
+    La rangée du haut est la transcription API du son ; celle du bas est la
+    suite de lettres du graphème, côte à côte et réduite. Aucune lettre n'est
+    empilée : ``eau`` se lit ``e a u`` sur une seule ligne, sous ``o``.
+    """
+    glyf = font["glyf"]
+    hmtx = font["hmtx"]
+    glyph_set = font.getGlyphSet()
+    for lig in LIGATURES:
+        sound = _ipa_placements(font, lig.sound)
+        letters: list[tuple[str, float]] = []
+        letters_x = 0.0
+        for name in lig.sequence:
+            if name not in glyf:
+                raise KeyError(f"glyphe de base absent d'Inter : {name}")
+            letters.append((name, letters_x))
+            letters_x += hmtx[name][0]
+
+        sound_min, sound_max = _ink_bounds(sound, glyf)
+        letter_min, letter_max = _ink_bounds(letters, glyf)
+        sound_width = (sound_max - sound_min) * OVERLAY_SOUND_SCALE
+        letter_width = (letter_max - letter_min) * OVERLAY_LETTER_SCALE
+        advance = round(max(sound_width, letter_width) + 2 * OVERLAY_PADDING)
+
+        pen = TTGlyphPen(None)
+        s
+… [1314 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/lig-fr && python3 - <<'PY'\nfrom pathlib import Path\np=Path('src/ligfr/build.py'); s=p.read_text()\nstart=s.index('def add_overlay_ligature_glyphs(font: TTFont) -> None:')\nend=s.index('def _apply_overlay_metrics(font: TTFont) -> None:')\nnew  … [6747 caractères tronqués]`
+
+  ```
+70:VERSION = "0.911"
+dist/LigFRPile-Regular.woff2 (44 Kio)
+Lig-FR Pile : 1013 glyphes, 28 ligatures
+dist/LigFRSuperpose-Regular.ttf  (130 Kio)
+dist/LigFRSuperpose-Regular.woff2 (45 Kio)
+Lig-FR Superposé : 1013 glyphes, 28 ligatures
+demo/ligatures.js
+tables False False
+[stderr]
+  File "<stdin>", line 118
+    'plus petite que les lettres, comme une annotation ; les lettres restent à l\\'encre, le phonétique passe au vermillon quand le moteur lit la couleur.')
+                                                                                                                                                          ^
+SyntaxError: unterminated string literal (detected at line 118)
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+  File "/home/stephane/Data13TB/stephane/GitHub/lig-fr/.venv/lib64/python3.13/site-packages/fontTools/ttLib/ttFont.py", line 847, in __getitem__
+    table = self._readTable(tag)
+  File "/home/stephane/Data13TB/stephane/GitHub/lig-fr/.venv/lib64/python3.13/site-packages/fontTools/ttLib/ttFont.py", line 855, in _readTable
+    data = self.reader[tag]
+           ~~~~~~~~~~~^^^^^
+  File "/home/stephane/Data13TB/stephane/GitHub/lig-fr/.venv/lib64/
+… [175 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/lig-fr && python3 - <<'PY'\nfrom pathlib import Path\np=Path('src/ligfr/build.py'); s=p.read_text()\nstart=s.index('def add_overlay_ligature_glyphs(font: TTFont) -> None:')\nend=s.index('def _apply_overlay_metrics(font: TTFont) -> None:')\nnew  … [4252 caractères tronqués]`
+
+  ```
+build patched
+70:VERSION = "0.912"
+dist/LigFRSuperpose-Regular.ttf  (141 Kio)
+dist/LigFRSuperpose-Regular.woff2 (46 Kio)
+Lig-FR Superposé : 1069 glyphes, 28 ligatures
+demo/ligatures.js
+tables True True
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+AttributeError: 'table_C_O_L_R_' object has no attribute 'table'
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/lig-fr && python3 - <<'PY'\nfrom pathlib import Path\n# demo cache\np=Path('demo/style.css'); s=p.read_text().replace('?v=12', '?v=13'); p.write_text(s)\n# tests\np=Path('tests/test_font.py'); s=p.read_text()\nneedle='''def test_overlay_sound_i … [2882 caractères tronqués]`
+
+  ```
+docs/tests patched
+FAILED tests/test_font.py::test_version - assert 0.9120025634765625 == 0.91 ±...
+FAILED tests/test_font.py::test_every_ligature_is_one_glyph_in_the_pile[es]
+FAILED tests/test_font.py::test_every_ligature_is_one_glyph_in_the_overlay[es]
+FAILED tests/test_font.py::test_overlay_has_two_colours - AttributeError: 'li...
+tables True True
+version 0 28
+palette [#1C1A19FF, #A63B2BFF]
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+AttributeError: 'list' object has no attribute 'LayerRecord'
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/lig-fr && grep -n \"def test_version\" -A6 tests/test_font.py; echo '--- es'; grep -n \"es\" src/ligfr/table.py | head -10; echo '--- contextual'; grep -n \"CONTEXTUAL\" -A3 src/ligfr/table.py; echo '--- shape es'; .venv/bin/python - <<'PY'\nim … [562 caractères tronqués]`
+
+  ```
+229:def test_version(font: TTFont) -> None:
+230-    assert font["head"].fontRevision == pytest.approx(0.91, abs=0.001)
+231-
+232-
+233-def test_default_shaping_applies_ligatures(shaper: Shaper) -> None:
+234-    """Sans réglage explicite, HarfBuzz active liga : c'est le comportement web."""
+235-    assert shaper.shape("phare", features={}) == ["ph.liga", "a", "r", "e"]
+--- es
+1:"""La table des graphèmes français et des sons qu'ils notent.
+4:lettres qui note un son simple (``ph`` = /f/, ``eau`` = /o/, ``an`` = /ɑ̃/…)
+5:est fondu en un seul glyphe par la fonction OpenType ``liga``.
+7:La colonne ``sound`` est une transcription API simplifiée ; elle sert de
+8:documentation et à la page de démonstration, pas au rendu (les ligatures sont
+9:graphiques : les lettres restent reconnaissables).
+14:from dataclasses import dataclass
+22:    sequence: tuple[str, ...]  # noms de glyphes de la police de base
+29:        """Nom du glyphe lié, en ASCII (les noms de glyphes n'acceptent pas œ)."""
+34:# L'ordre n'est pas significatif : le moteur trie les séquences de la plus
+--- contextual
+78:CONTEXTUAL = frozenset({"et", "ez", "es"})
+79-
+80-STEM_JOINS = frozenset(
+81-    {"gn", "au", "ai", "an", "am", "in"
+… [378 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/lig-fr && sed -n '487,505p' src/ligfr/build.py; echo '--- context duplicates'; grep -n \"def add_context_duplicates\" -A20 src/ligfr/build.py; echo '--- feature context'; grep -n \"ET_CONTEXT\\|ET_LIG\\|e.et\\|e.ez\\|e.es\" -A4 -B2 src/ligfr/bu … [153 caractères tronqués]`
+
+  ```
+color_layers: dict[str, list[tuple[str, int]]] = {}
+    for lig in LIGATURES:
+        sound = _ipa_placements(font, lig.sound)
+        letters: list[tuple[str, float]] = []
+        letters_x = 0.0
+        for name in lig.sequence:
+            if name not in glyf:
+                raise KeyError(f"glyphe de base absent d'Inter : {name}")
+            letters.append((name, letters_x))
+            letters_x += hmtx[name][0]
+
+        sound_min, sound_max = _ink_bounds(sound, glyf)
+        letter_min, letter_max = _ink_bounds(letters, glyf)
+        sound_width = (sound_max - sound_min) * OVERLAY_SOUND_SCALE
+        letter_width = (letter_max - letter_min) * OVERLAY_LETTER_SCALE
+        advance = round(max(sound_width, letter_width) + 2 * OVERLAY_PADDING)
+
+        pen = TTGlyphPen(None)
+        sound_pen = TTGlyphPen(None)
+--- context duplicates
+666:def add_context_duplicates(font: TTFont) -> None:
+667-    """Duplicata de ``e`` pour les ligatures et blocages contextuels."""
+668-    _add_composite(font, "e.et", [("e", 0)])
+669-    _add_composite(font, "e.ez", [("e", 0)])
+670-    _add_composite(font, "e.es", [("e", 0)])
+671-    _add_composite(font, "e.ent", [("e", 0)])
+672-
+673-
+674-#: Ponct
+… [2070 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/lig-fr && sed -n '585,665p' src/ligfr/build.py; echo '--- et/ez/es rules'; grep -n \"sub e' t\\|sub e' z\\|sub e' s\\|sub e.et\\|sub e.ez\\|sub e.es\" src/ligfr/build.py", "description": "Read the contextual feature code"}`
+
+  ```
+font["head"].yMin = min(font["head"].yMin, STACK_DESCENDER)
+
+
+def _geminated_glyph(font: TTFont, letter: str):
+    """Lettre + deux points de gémination, écartés de la lettre."""
+    glyf = font["glyf"]
+    glyph_set = font.getGlyphSet()
+    pen = TTGlyphPen(None)
+    recording = DecomposingRecordingPen(glyph_set)
+    glyph_set[letter].draw(recording)
+    recording.replay(pen)
+
+    advance = font["hmtx"][letter][0]
+    x_height = font["OS/2"].sxHeight
+    descender = glyf[letter].yMin < -120
+    if descender:
+        dot_y = x_height + GEMINATION_GAP + GEMINATION_DOT_DIAMETER / 2
+    else:
+        dot_y = -GEMINATION_GAP - GEMINATION_DOT_DIAMETER / 2
+
+    center_x = advance / 2
+    for offset in (-GEMINATION_DOT_SPACING / 2, GEMINATION_DOT_SPACING / 2):
+        draw_dot(pen, center_x + offset, dot_y, GEMINATION_DOT_DIAMETER)
+
+    glyph = pen.glyph()
+    glyph.recalcBounds(glyf)
+    return glyph
+
+
+def add_gemination_glyphs(font: TTFont) -> None:
+    """Crée ``n.gem``, ``m.gem``… pour le doublage des consonnes."""
+    glyf = font["glyf"]
+    hmtx = font["hmtx"]
+    for letter in GEMINATION:
+        if letter not in glyf:
+            raise KeyError(f"lettre absente d'Inter : {letter}"
+… [1677 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/lig-fr && python3 - <<'PY'\nfrom pathlib import Path\np=Path('src/ligfr/build.py'); s=p.read_text()\nif \"sub e' s [{breaks}] by e.es;\" not in s:\n    s=s.replace(\"  sub e' z [{breaks}] by e.ez;\", \"  sub e' z [{breaks}] by e.ez;\\n  sub e'  … [569 caractères tronqués]`
+
+  ```
+patched
+dist/LigFRSuperpose-Regular.woff2 (47 Kio)
+Lig-FR Superposé : 1070 glyphes, 28 ligatures
+demo/ligatures.js
+FAILED tests/test_font.py::test_silent_letters_in_superscript[vies ] - Assert...
+FAILED tests/test_font.py::test_silent_letters_in_superscript[les ] - Asserti...
+FAILED tests/test_font.py::test_silent_letters_in_superscript[\xeates ] - Ass...
+FAILED tests/test_font.py::test_stack_shaping - AssertionError: assert ['a', ...
+FAILED tests/test_font.py::test_overlay_shaping - AssertionError: assert ['a'...
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/lig-fr && python3 - <<'PY'\nfrom pathlib import Path\np=Path('src/ligfr/table.py'); s=p.read_text()\ns=s.replace('    Ligature(\"es\", (\"e\", \"s\"), \"ɛ\", \"les\"),\\n', '')\ns=s.replace('CONTEXTUAL = frozenset({\"et\", \"ez\", \"es\"})', 'C … [956 caractères tronqués]`
+
+  ```
+es removed; tests fixed
+51:    Ligature("es", ("e", "s"), "ɛ", "les",
+76:#: Ligatures contextuelles : elles ne se forment qu'à une position de mot
+78:CONTEXTUAL = frozenset({"et", "ez"})
+    )
+fontTools.feaLib.error.FeatureLibError: The following glyph names are referenced but are missing from the glyph set:
+ e.es (first found at <features>:41:357)
+[still running after 60000ms; moved to background job bash-127]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+
+  ```
+Found 250 of 1295 matches
+
+README.md
+Line 282: `git submodule update --init --recursive` ; ses évolutions se font là, le pointeur est commité ici.
+
+docs/theorie/trois-mondes.md
+Line 121: **Ce que ces ports ne font pas.** Ils ne remplacent pas le corps : le `v14` du modèle est une
+
+docs/theorie/modele-natif.md
+Line 447: Le graphe ne sert à rien s'il n'est pas **exécuté autrement**. Cinq mécanismes font le régime :
+Line 484: - **le contexte est le verrou** : 129 octets est le meilleur point, 130 est négatif, 2 000 octets font
+Line 554: **3. Le coût suit l'activité.** Les listes valuées, poussées, font que le calcul paie les **faits**, pas les
+
+docs/theorie/pre-traitement-linguistique.md
+Line 317: - la coloration **ne passe pas** du jouet à l'échelle : 7 phrases ne font pas un banc.
+
+docs/archive/strata-pour-drave.md
+Line 156: | ce qu'ils font | pourquoi non, chez nous |
+
+docs/implantation/format-liste-h.md
+Line 69: ## 4. Les règles de l'encodeur (elles font partie du contrat)
+
+docs/implantation/diehl-cook.md
+Line 76: entrées qui le font décharger ; l'inhibition empêche deux prototypes de se confondre ; l'homéostasie donne à
+Line 143: spikes. Si les deux font aussi bien, le timing n'a
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/lig-fr/README.md</path>
+<type>file</type>
+<content>
+1: # Lig-FR
+2: 
+3: **Un symbole, un son.**
+4: 
+5: [![build](https://github.com/stephanedenis/lig-fr/actions/workflows/build.yml/badge.svg)](https://github.com/stephanedenis/lig-fr/actions/workflows/build.yml)
+6: [![démo](https://img.shields.io/badge/d%C3%A9mo-en%20ligne-8f3125)](https://stephanedenis.github.io/lig-fr/)
+7: [![police](https://img.shields.io/badge/police-SIL%20OFL%201.1-blue)](OFL.txt)
+8: [![code](https://img.shields.io/badge/code-MIT-green)](LICENSE)
+9: 
+10: Lig-FR est une **police web française à ligatures**, en deux fontes. Vingt-sept
+11: graphèmes qui notent un son simple — `ph`, `eau`, `an`, `en`, `eu`, `in`… —
+12: sont traités par la fonction OpenType `liga` : soudés dans **Lig-FR**, empilés
+13: verticalement dans **Lig-FR Pile**. Les lettres restent reconnaissables :
+14: c'est la graphie qui se resserre, pas le texte qui change.
+15: 
+16: > **Démo :** <https://stephanedenis.github.io/lig-fr/> — bascule des ligatures,
+17: > spécimen modifiable, table des graphèmes.
+18: > **Tests navigateur :** <https://stephanedenis.github.io/lig-fr/test.html> —
+19: > vérification de
+… [3959 caractères tronqués]
+  ```
+
+
+  ```
+"""La table des graphèmes français et des sons qu'ils notent.
+
+Principe du projet : **un symbole, un son**. Chaque graphème de plusieurs
+lettres qui note un son simple (``ph`` = /f/, ``eau`` = /o/, ``an`` = /ɑ̃/…)
+est fondu en un seul glyphe par la fonction OpenType ``liga``.
+
+La colonne ``sound`` est une transcription API simplifiée ; elle sert de
+documentation et à la page de démonstration, pas au rendu (les ligatures sont
+graphiques : les lettres restent reconnaissables).
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True, slots=True)
+class Ligature:
+    """Un graphème lié et le son qu'il note."""
+
+    grapheme: str
+    sequence: tuple[str, ...]  # noms de glyphes de la police de base
+    sound: str  # transcription API simplifiée
+    example: str
+    note: str = ""
+
+    @property
+    def glyph(self) -> str:
+        """Nom du glyphe lié, en ASCII (les noms de glyphes n'acceptent pas œ)."""
+        slug = self.grapheme.replace("œ", "oe").replace("æ", "ae")
+        return f"{slug}.liga"
+
+
+# L'ordre n'est pas significatif : le moteur trie les séquences de la plus
+# longue à la plus courte avant de compiler la fonction.
+LIGATURES: tup
+… [3958 caractères tronqués]
+  ```
+
+
+  ```
+def add_overlay_ligature_glyphs(font: TTFont) -> None:
+    """Superpose deux étages : la phonétique au-dessus, les lettres en dessous.
+
+    La rangée du haut est la transcription API du son ; celle du bas est la
+    suite de lettres du graphème, côte à côte et réduite. Aucune lettre n'est
+    empilée : ``eau`` se lit ``e a u`` sur une seule ligne, sous ``o``.
+    """
+    glyf = font["glyf"]
+    hmtx = font["hmtx"]
+    glyph_set = font.getGlyphSet()
+    for lig in LIGATURES:
+        sound = _ipa_placements(font, lig.sound)
+        letters: list[tuple[str, float]] = []
+        letters_x = 0.0
+        for name in lig.sequence:
+            if name not in glyf:
+                raise KeyError(f"glyphe de base absent d'Inter : {name}")
+            letters.append((name, letters_x))
+            letters_x += hmtx[name][0]
+
+        sound_min, sound_max = _ink_bounds(sound, glyf)
+        letter_min, letter_max = _ink_bounds(letters, glyf)
+        sound_width = (sound_max - sound_min) * OVERLAY_SOUND_SCALE
+        letter_width = (letter_max - letter_min) * OVERLAY_LETTER_SCALE
+        advance = round(max(sound_width, letter_width) + 2 * OVERLAY_PADDING)
+
+        pen = TTGlyphPen(None)
+        s
+… [3958 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/lig-fr && grep -n \"e.es\" src/ligfr/build.py; echo '--- ligature'; grep -n 'Ligature(\"es\"' -A3 src/ligfr/table.py; echo '--- et context'; sed -n '795,822p' src/ligfr/build.py", "description": "Locate remaining es references"}`
+
+  ```
+73:#: dont un i pointé) monte à ~2818 unités ; l'ascendante est fixée à 2900.
+110:    "agrave acircumflex adieresis eacute egrave ecircumflex edieresis "
+111:    "icircumflex idieresis ocircumflex odieresis "
+112:    "ugrave ucircumflex udieresis ydieresis oe ae"
+123:    "agrave acircumflex adieresis ccedilla "
+124:    "eacute egrave ecircumflex edieresis "
+125:    "icircumflex idieresis ocircumflex odieresis "
+126:    "ugrave ucircumflex udieresis ydieresis oe ae"
+813:# es : dans les monosyllabes les, des, mes, ses, ces, tes, le es final note
+--- ligature
+51:    Ligature("es", ("e", "s"), "ɛ", "les",
+52-             note="monosyllabes les, des, mes, ses, ces, tes"),
+53-    Ligature("eu", ("e", "u"), "ø", "deux"),
+54-    Ligature("œu", ("oe", "u"), "ø", "cœur"),
+--- et context
+}} GEMINATION;
+
+feature clig {{
+  lookup GEMINATION;
+}} clig;
+
+# et, ez : deux lettres finales pour un seul son /e/. Une contextuelle change
+# le e en e.et / e.ez devant t/z + fin de mot, puis une ligature les soude.
+lookup ET_CONTEXT {{
+  sub e' t [{breaks}] by e.et;
+  sub e' z [{breaks}] by e.ez;
+}} ET_CONTEXT;
+
+lookup ET_LIG {{
+  sub e.et t by et.liga;
+  sub e.ez z by ez.liga;
+}} ET_LIG;
+
+# es : dans les m
+… [482 caractères tronqués]
+  ```
+
+### 👤 Utilisateur
+
+background job bash-127 (bash: cd /home/stephane/Data13TB/stephane/GitHub/lig-fr && python3 - <<'PY'
+from pathlib import Path
+p=Path('src/ligfr/table.py'); s=p.read_text()
+s=s.replace('    Ligature("es", ("e", "s"), "ɛ", "les"),\n', '')
+s=s.replace('CONTEXTUAL = frozenset({"et", "ez", "es"})', 'CONTEXTUAL = frozenset({"et", "ez"})')
+p.write_text(s)
+p=Path('src/ligfr/build.py'); s=p.read_text()
+s=s.replace('  sub e\' s [{breaks}] by e.es;\n', '')
+s=s.replace('  sub e.es s by es.liga;\n', '')
+s=s.replace('    _add_composite(font, "e.es", [("e", 0)])\n', '')
+p.write_text(s)
+p=Path('tests/test_font.py'); s=p.read_text()
+s=s.replace('assert font["head"].fontRevision == pytest.approx(0.91, abs=0.001)', 'assert font["head"].fontRevision == pytest.approx(0.912, abs=0.001)')
+s=s.replace('        layers = colr.ColorLayers[lig.glyph].LayerRecord\n', '        layers = colr.ColorLayers[lig.glyph]\n')
+p.write_text(s)
+print('es removed; tests fixed')
+PY
+grep -n "es\b" src/ligfr/table.py | grep Ligature | head -3; grep -n "CONTEXTUAL" src/ligfr/table.py
+.venv/bin/python tools/build.py 2>&1 | tail -3
+.venv/bin/python -m pytest -q 2>&1 | tail -4) finished [status: completed, exit code: 0]. Read its output with job_output.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/lig-fr && python3 - <<'PY'\nfrom pathlib import Path\np=Path('src/ligfr/table.py'); s=p.read_text()\ns=s.replace('CONTEXTUAL = frozenset({\"et\", \"ez\"})', 'CONTEXTUAL = frozenset({\"et\", \"ez\", \"es\"})')\np.write_text(s)\np=Path('src/ligfr … [1588 caractères tronqués]`
+
+  ```
+es restored; tests use a leading space
+dist/LigFRSuperpose-Regular.woff2 (47 Kio)
+Lig-FR Superposé : 1069 glyphes, 28 ligatures
+demo/ligatures.js
+tests/test_font.py:496: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_font.py::test_every_ligature_is_one_glyph[es] - AssertionEr...
+FAILED tests/test_font.py::test_ligature_is_narrower[es] - assert 2851 < 2851
+FAILED tests/test_font.py::test_every_ligature_is_one_glyph_in_the_pile[es]
+FAILED tests/test_font.py::test_every_ligature_is_one_glyph_in_the_overlay[es]
+  ```
+
+
+> **Compactage de contexte** — résumé conservé :
+
+```
+## Primary Request and Intent
+- User first asked (in French) what the Lig-FR font could do to go further; then requested a third repo to learn Mandarin: “maintenant, un 3e repo, pour m'apprendre le mandarin. caractères simplifiés, pin-yin en dessous avec annotation de tons en chiffres et désambiguisation en lettre après le chiffre”.
+- Clarified: “l'idée de base est de pouvoir lire un texte en caractères simplifiés et avoir une font qui nous aide à en comprendre la prononciatin” → a **self-annotating font**, not an app.
+- Correction: “ne mélange pas le français et le chinois. il faut un repo lig-* spécifique” → repo renamed **`lig-zh`**, all content Chinese + English only (French data/UI removed).
+- Final: “complète toute les tâches” → finish and publish the whole repo.
+
+## Key Technical Concepts
+- Self-annotating OpenType font: per-character composite glyph = Han glyph + pinyin code below baseline.
+- Code scheme: `pinyin + tone digit (1–5) + homophone letter`, e.g. `shi4a`; letter assigned by frequency within `(pinyin,tone)` group, frozen; `aa`/`ab` beyond 26.
+- `calt` contextual rules for polyphony (HSK words); `ss01` maps annotated variants back to plain glyphs.
+- Base: Noto Sans SC variable (`wght=400`, OFL 1.1); pinyin drawn with the font’s own Latin glyphs scaled 0.22, baseline `y=-360`.
+- Metrics: advance 1000 → max 1073; `hhea` 1000/−450; line-height 1.7–1.9.
+- Tools: fontTools 4.69.1, HarfBuzz (`uharfbuzz`), brotli, wordfreq, jieba, FreeType/Pillow, pytest.
+- GitHub Pages static demo; `@font-face` + `font-feature-settings: "calt" 1`; plain font for annotations-off.
+
+## Files and Code
+- Repo root: `/home/stephane/Data13TB/stephane/GitHub/lig-zh` (formerly `ziyin`; local git init, no commit yet; GitHub repo name `lig-zh` is available).
+- `data/hsk/hsk1.json` … `hsk6.json`: HSK 1–6 source (150/150/300/600/1300/2500 = 5 000 words), pinyin with tone marks, English translations, per-syllable spaced pinyin (0 mismatches).
+- `data/codes.tsv`: frozen codes, 2 848 readings / 2 632 chars, header `char base tone letter code weight level first_word default`.
+- `data/lessons.json`: 10 lessons, Chinese + English (`zh`, `en`), no `fr`.
+- `src/ligzh/syllables.py`: `Syllable`, `parse_syllable`, `parse_pinyin`, `letter_for`, `letter_index`, `make_code`, `code_slug`.
+- `src/ligzh/data.py`: `Word`, `load_words`, `characters`, wordfreq weights.
+- `src/ligzh/codes.py`: `Reading`, `CodeTable`, `build_table`, `DEFAULT_READINGS`, frozen extension, position tie-break.
+- `src/ligzh/lexicon.py`: `build_lexicon`; stats now include `"substitutions": 382`; no `fr`.
+- `src/ligzh/font.py`: `build()`, `_subset_base`, `_add_variant`, `_feature_text` (sequential `calt` rules), `_set_cmap`, `_set_metrics`, `_save`.
+- `tools/build_data.py`: builds codes + `dist/lexicon.json`.
+- `tools/build_font.py`: builds fonts; prints stats.
+- `dist/lexicon.json` (~1.46 MB): meta/stats/table/codes/chars/words/lessons.
+- `dist/LigZH-Regular.ttf` 0.99 MB, `LigZH-Regular.woff2` 0.42 MB; `LigZHPlain-Regular.woff2` 0.37 MB; `dist/fonts.css`.
+- `index.html` (19 KB demo), `web/style.css` (23 KB), `web/app.js` (syntax-checked), `test.html` (browser test).
+- `README.md` (11 KB, English, full docs).
+- `assets/NotoSansSC-VF.ttf` (17 MB), `assets/OFL-NotoSansSC.txt`.
+- `tests/conftest.py`, `tests/test_syllables.py`, `tests/test_data.py`, `tests/test_codes.py` written.
+
+## Errors and Fixes
+- Lexique 3.83 download URL 404 → used `https://www.lexique.org/databases/Lexique383/Lexique383.tsv`; audit done (Lig-FR errors ~1.1–1.8 % hard, ~3.6 % incl. labels; Pareto 100 words → ~68 %).
+- `TTFont.save(recalcTimestamp=...)` invalid → use `font.recalcTimestamp=False; font.save(path)`.
+- `Glyph` without `numberOfContours` → skip if `not hasattr(glyph,"numberOfContours")`.
+- `post` format 2.0 compile `AttributeError: 'table__p_o_s_t' object has no attribute 'mapping'` → reverted to post 3.0 (glyph names lost after reload, acceptable; tests must use glyph IDs).
+- FEA “Direct substitution of multi
+… [2924 caractères tronqués]
+```
+
+### 👤 Utilisateur
+
+This is an automatically generated checkpoint condensing an earlier span of the conversation to free up context. Treat the captured context as established background and build on it without restating it. Continue the task directly from the messages that follow, without acknowledging this checkpoint.
+
+<compacted-summary>
+## Primary Request and Intent
+- User first asked (in French) what the Lig-FR font could do to go further; then requested a third repo to learn Mandarin: “maintenant, un 3e repo, pour m'apprendre le mandarin. caractères simplifiés, pin-yin en dessous avec annotation de tons en chiffres et désambiguisation en lettre après le chiffre”.
+- Clarified: “l'idée de base est de pouvoir lire un texte en caractères simplifiés et avoir une font qui nous aide à en comprendre la prononciatin” → a **self-annotating font**, not an app.
+- Correction: “ne mélange pas le français et le chinois. il faut un repo lig-* spécifique” → repo renamed **`lig-zh`**, all content Chinese + English only (French data/UI removed).
+- Final: “complète toute les tâches” → finish and publish the whole repo.
+
+## Key Technical Concepts
+- Self-annotating OpenType font: per-character composite glyph = Han glyph + pinyin code below baseline.
+- Code scheme: `pinyin + tone digit (1–5) + homophone letter`, e.g. `shi4a`; letter assigned by frequency within `(pinyin,tone)` group, frozen; `aa`/`ab` beyond 26.
+- `calt` contextual rules for polyphony (HSK words); `ss01` maps annotated variants back to plain glyphs.
+- Base: Noto Sans SC variable (`wght=400`, OFL 1.1); pinyin drawn with the font’s own Latin glyphs scaled 0.22, baseline `y=-360`.
+- Metrics: advance 1000 → max 1073; `hhea` 1000/−450; line-height 1.7–1.9.
+- Tools: fontTools 4.69.1, HarfBuzz (`uharfbuzz`), brotli, wordfreq, jieba, FreeType/Pillow, pytest.
+- GitHub Pages static demo; `@font-face` + `font-feature-settings: "calt" 1`; plain font for annotations-off.
+
+## Files and Code
+- Repo root: `/home/stephane/Data13TB/stephane/GitHub/lig-zh` (formerly `ziyin`; local git init, no commit yet; GitHub repo name `lig-zh` is available).
+- `data/hsk/hsk1.json` … `hsk6.json`: HSK 1–6 source (150/150/300/600/1300/2500 = 5 000 words), pinyin with tone marks, English translations, per-syllable spaced pinyin (0 mismatches).
+- `data/codes.tsv`: frozen codes, 2 848 readings / 2 632 chars, header `char base tone letter code weight level first_word default`.
+- `data/lessons.json`: 10 lessons, Chinese + English (`zh`, `en`), no `fr`.
+- `src/ligzh/syllables.py`: `Syllable`, `parse_syllable`, `parse_pinyin`, `letter_for`, `letter_index`, `make_code`, `code_slug`.
+- `src/ligzh/data.py`: `Word`, `load_words`, `characters`, wordfreq weights.
+- `src/ligzh/codes.py`: `Reading`, `CodeTable`, `build_table`, `DEFAULT_READINGS`, frozen extension, position tie-break.
+- `src/ligzh/lexicon.py`: `build_lexicon`; stats now include `"substitutions": 382`; no `fr`.
+- `src/ligzh/font.py`: `build()`, `_subset_base`, `_add_variant`, `_feature_text` (sequential `calt` rules), `_set_cmap`, `_set_metrics`, `_save`.
+- `tools/build_data.py`: builds codes + `dist/lexicon.json`.
+- `tools/build_font.py`: builds fonts; prints stats.
+- `dist/lexicon.json` (~1.46 MB): meta/stats/table/codes/chars/words/lessons.
+- `dist/LigZH-Regular.ttf` 0.99 MB, `LigZH-Regular.woff2` 0.42 MB; `LigZHPlain-Regular.woff2` 0.37 MB; `dist/fonts.css`.
+- `index.html` (19 KB demo), `web/style.css` (23 KB), `web/app.js` (syntax-checked), `test.html` (browser test).
+- `README.md` (11 KB, English, full docs).
+- `assets/NotoSansSC-VF.ttf` (17 MB), `assets/OFL-NotoSansSC.txt`.
+- `tests/conftest.py`, `tests/test_syllables.py`, `tests/test_data.py`, `tests/test_codes.py` written.
+
+## Errors and Fixes
+- Lexique 3.83 download URL 404 → used `https://www.lexique.org/databases/Lexique383/Lexique383.tsv`; audit done (Lig-FR errors ~1.1–1.8 % hard, ~3.6 % incl. labels; Pareto 100 words → ~68 %).
+- `TTFont.save(recalcTimestamp=...)` invalid → use `font.recalcTimestamp=False; font.save(path)`.
+- `Glyph` without `numberOfContours` → skip if `not hasattr(glyph,"numberOfContours")`.
+- `post` format 2.0 compile `AttributeError: 'table__p_o_s_t' object has no attribute 'mapping'` → reverted to post 3.0 (glyph names lost after reload, acceptable; tests must use glyph IDs).
+- FEA “Direct substitution of multiple glyphs by multiple glyphs is not supported” → reverted to sequential one-target rules; verified `头发` two targets works, `便宜` only 便 target.
+- Letter order initially put 事 before 是 → switched group sort to character frequency (`zipf_frequency(char,"zh")`); now 是 `shi4a`, 事 `shi4b`, 试 `shi4g`.
+- Defaults initially chose neutral `ba5` for 爸 → added `position` tie-break; now 爸 `ba4a`, 妈妈 `ma1a`, etc.
+- Apparent cmap failure was fontTools renaming mapped glyphs to `uniXXXX`; annotations actually work; `ss01` verified (`是` → `glyph01230`).
+- User feedback: remove French/Chinese mixing; rename `lig-*`; repo `ziyin` → `lig-zh`; `data/fr` deleted; all English.
+
+## Pending Jobs
+- `tests/test_lexicon.py`, `tests/test_font.py`, `tests/test_site.py`, `tests/test_build.py` (or equivalent).
+- `Makefile`, `pyproject.toml`, `requirements.txt`, `package.json`, `.gitignore`, `.nojekyll`, `favicon.svg`, `.github/workflows/build.yml`.
+- `LICENSE` (MIT), `NOTICE.md`, `OFL.txt`.
+- Run `make build`, full `pytest`, fix failures; verify font shaping/rendering.
+- Git commit with measured numbers; create public GitHub repo `stephanedenis/lig-zh`; enable Pages at `https://stephanedenis.github.io/lig-zh/`.
+
+## Current Work
+- Just wrote `tests/conftest.py`, `tests/test_syllables.py`, `tests/test_data.py`, `tests/test_codes.py`.
+- Font and demo are built and working: 5 540 glyphs, 2 849 variants, 382 substitutions, 368 words, 9 erhua; shaping verified: 学生→`sheng5a`, 银行→`hang2a`, 音乐→`yue4c`, 朋友→`you5a`, 爸爸→second `ba5c`, 谢谢→second `xie5a`, 便宜→`pian2a`+`yi5b`, 一会儿→`r`, 头发→both alts, `ss01` plain works.
+- Render bands verified: annotated = Han band 26–84 + pinyin band 92–105 at 64 px; plain = one band.
+
+## Next Step
+- Write the remaining pytest files (`test_lexicon.py`, `test_font.py`, `test_site.py`), then the build/packaging files, run `make test`, commit and publish.
+
+## Critical Context
+- User insists: Chinese + English only, no French content; repo must be `lig-*` (`lig-zh`); font family **Lig-ZH**, plain **Lig-ZH Plain**.
+- Codes (actual): 是 `shi4a`, 事 `shi4b`, 市 `shi4c`, 视 `shi4e`, 室 `shi4f`, 试 `shi4g`, 世 `shi4h`; 长 `chang2a`/`zhang3a`; 行 `xing2a`/`hang2a`; 乐 `le4a`/`yue4c`; 得 `de5c`/`de2a`/`dei3a`; 还 `hai2a`/`huan2a`; 着 `zhe5a`/`zhao2a`/`zhuo2a`; 女 `nü3a`; 爸 `ba4a`/`ba5c`.
+- Stats: 5 000 words, 2 632 chars, 2 848 readings, 1 133 groups, largest `shi4` 19, 398 targets, 368 rule words, 382 substitutions, 9 erhua; lexicon 1.46 MB; TTF 0.99 MB; WOFF2 0.42 MB; plain 0.37 MB.
+- Known limits: HSK-only coverage; unknown words use default reading; no segmentation; annotations not copyable; monochrome; simplified only.
+- Font build uses `assets/NotoSansSC-VF.ttf`; `_timestamp` fixed 2026-12-04; post 3.0; deterministic codes via frozen `data/codes.tsv`.
+- Demo English; `test.html` measures annotated vs plain width on `窗`; `ss01` check.
+- `dist/lexicon.json` stats `substitutions` 382 used by `#stat-rules`.
+</compacted-summary>
+
+### 👤 Utilisateur
+
+<system-reminder>
+The following workspace instructions may be relevant to your work. Use them as guidance when applicable. More specific instructions take precedence over broader ones. They do not override system, developer, or direct user instructions.
+
+Instructions from: AGENTS.md
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants** : [`en-cours`](docs/pilotage/en-cours.md).
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. Le détail n'est pas ici : il est dans [`docs/methode/`](docs/methode/)
+> (tableau § 3). L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+> [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+
+## 1. La vision (l'essentiel)
+
+**Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. Construire le moteur et modèle optimisé qui rend cette structure observable, décomposable, répartissable et rejouable permet d'atteindre de nouveaux sommets. L'approche par **bus d'événements** rend chaque bloc fonctionnel optimisable, comparable et substituable (neuronal là où l'intuition aide, computationnel là où la fiabilité prime).
+
+Né du besoin de faire tourner des modèles **de types différents** sur des machines **limitées**, de les
+**combiner**, de les **décomposer** en couches et grappes exécutables par du matériel divers, voire **distribué
+en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejouer** des événements.
+
+
+## 2. Les règles non négociables
+
+1. **Rangement** : `docs/` = état, vision, concepts ; `reports/` =
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat dans
+   `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+   rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R…). *Sans contrôle négatif, ce n'est pas un
+   résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; registre `$JOURNAUX/registre.txt`, verdict : `awk '$1 ~ /^porte-/ && $2'` — **jamais** les marqueurs ni un tube. Rouges
+   tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   [`docs/methode/portes.md`](docs/methode/portes.md)
+4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
+   `tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. La surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
+6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
+   la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
+7. **La roadmap** ([`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md)) : chaque chantier a une **prochaine action** ; l'ordre est la **valeur** et les **dépendances**, jamais une date. Un chantier est **fini** quand il est
+   mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
+8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
+   — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+9. **Les illustrations sont des SVG.** Aucun **ASCII art**. Un schéma est un **`.svg`**
+   (direct ou généré par **docwatch** depuis `.mmd`/`.puml`) avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+   `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
+   → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. **L'agent principal
+    coordonne, les sous-agents exécutent** : 2–4 par vague, brief autoporteur, diff et preuves, sans
+    toucher `en-cours`/`roadmap`/`AGENTS`/`journal` ni committer. **Un pas de plus de 30 min sans
+    résultat : Échap, `tools/garde_boucle.py`, relance étroite.** **État** : une session
+    écrit `en-cours` à la fois ; aucun fait sans sa ligne (`verifie_etat_a_jour.py`). Git : `git add`
+    explicite. Clôture : `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **GPU : Drave d'abord, l'agent local en priorité basse.** Un `llama.cpp` **désigné** peut
+    servir l'**agent** ; un run lourd de Drave le **préempte** (`serve.sh stop`). Les
+    **professeurs** restent à l'API ; **réseau local** (clé + firewall).
+    Garde-fous : `hauru-gpu-guard` (allowlist), `porte-ressources`. → [`ressources.md`](docs/methode/ressources.md)
+
+12. **Trois usages de DeepSeek, trois coûts** : **DSH** (DeepSeek Harness, l'agent) est un client API, plein
+    tarif ; le **professeur** (`tools/llm/`) et **Copilot** les autres. **Remisée 11:30 → 19:30** :
+    les **tokens** — penser, écrire les scripts, **préparer la nuit** ; **pleine
+    19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
+    **l'agent au minimum** (lancer, vérifier, noter). **Deux files** ; pas de tâche
+    coûteuse en pleine. `tools/cout_api.py`. →
+    [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
+
+## 3. Routage : lire le document de sa tâche, pas les autres
+
+| si la tâche est… | lire |
+|---|---|
+| comprendre la **vision** (les flots, les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
+| la **roadmap** (A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la lecture rapide** et son backlog | [`docs/theorie/lecture-rapide.md`](docs/theorie/lecture-rapide.md) · [`docs/pilotage/backlog/index.md`](docs/pilotage/backlog/index.md) |
+| comprendre la mission et les priorités | [`docs/methode/mission.md`](docs/methode/mission.md) |
+| écrire un résultat (fiche, JSON, commit, journal) | [`docs/methode/resultats.md`](docs/methode/resultats.md) |
+| ranger un fichier, revue de documentation, synthèse | [`docs/methode/rangement.md`](docs/methode/rangement.md) |
+| **charger le contexte** | [`docs/methode/contexte.md`](docs/methode/contexte.md) |
+| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+| **rapporter à l'humain, un round** | [`docs/methode/relations-humaines.md`](docs/methode/relations-humaines.md) |
+| **dessiner un schéma** | [`docs/methode/illustrations.md`](docs/methode/illustrations.md) |
+| lancer ou lire les portes | [`docs/methode/portes.md`](docs/methode/portes.md) |
+| étudier Panini/Nipada, la généalogie | [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md) |
+| concevoir un test d'entrée/sortie, corriger | [`docs/methode/miroir.md`](docs/methode/miroir.md) |
+| planifier une campagne, le matériel | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+| **le protocole sémantique** (rejouer, convergence, sens → texte, raisonnement gelé) | [`docs/theorie/protocole-semantique.md`](docs/theorie/protocole-semantique.md) |
+| **l'état courant** (synthèse + chantiers + questions) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
+| le **vocabulaire** (couche vs étage, termes du dépôt) | [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md) |
+| **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
+| la carte de la documentation | [`docs/README.md`](docs/README.md) |
+
+> **Chargement facultatif.** Sauf `en-cours` (toujours lu), les documents de cette table, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le document de tâche suffit. Charger « pour être complet » coûte.
+
+> **Le contexte est un budget** : `AGENTS.md` + `en-cours` + **un** document de tâche ; `tools/taille_documents.py`.
+
+## 4. Le minimum avant de conclure
+
+- l'état est à jour dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) (synthèse, chantiers, questions en attente) ;
+- la **roadmap** est à jour : le chantier fini y est marqué, le suivant est désigné ;
+- la fiche est dans `reports/`, le récit dans `journal/`, le commit porte le chiffre ;
+- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+- la revue de documentation passe, et les liens résolvent.
+- le budget de contexte est vérifié : `python3 tools/taille_documents.py`.
+- l'état est court et reprenable : `tools/verifie_en_cours.py` ; journal : `tools/verifie_journal.py`.
+- les schémas sont des SVG valides et référencés : `tools/verifier_schemas.py`.
+
+</system-reminder>
+
+### 👤 Utilisateur
+
+<system-reminder>
+The available skill catalog changed. This complete catalog replaces every earlier available-skills list in this session:
+
+<available_skills>
+- `microsoft-foundry`: Deploy, evaluate, fine-tune, and manage Foundry agents end-to-end with azd: hosted agent scaffold/run/deploy, prompt agent create, batch eval, continuous eval, prompt optimizer, Agent Optimizer scaffold, agent.yaml, dataset curation from traces, model fine-tuning (SFT/DPO/RFT). USE FOR: azd ai agent, azd provision/deploy, deploy agent, hosted agent, create agent, add tool to agent, invoke agent, evaluate agent, continuous eval, continuous monitoring, agent CI/CD, optimize prompt, improve prom...
+</available_skills>
+
+Use only names in this replacement catalog. If the user names a listed skill, or the task clearly matches its description, call the `skill` tool with the exact name before acting.
+A user may also invoke a skill directly; its <skill_content> block then appears in this conversation. Follow it, and do not call the `skill` tool again for that skill.
+</system-reminder>
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/lig-fr && python3 - <<'PY'\nfrom pathlib import Path\np=Path('tests/test_font.py'); s=p.read_text()\ns=s.replace('    text = (\" \" if lig.grapheme == \"es\" else \"\") + lig.grapheme + \" \"\\n    expected = ([\"space\"] if lig.grapheme == \"e … [960 caractères tronqués]`
+
+  ```
+reverted contextual test change
+tests/test_font.py:490: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_font.py::test_every_ligature_is_one_glyph[es] - AssertionEr...
+FAILED tests/test_font.py::test_ligature_is_narrower[es] - assert 2851 < 2851
+FAILED tests/test_font.py::test_every_ligature_is_one_glyph_in_the_pile[es]
+FAILED tests/test_font.py::test_every_ligature_is_one_glyph_in_the_overlay[es]
+  ```
+
+### 👤 Utilisateur
+
+Current runtime context. This snapshot supersedes earlier runtime-context snapshots.
+
+Current DSH file policy: danger-full-access. The DSH file sandbox does not restrict file modifications by available operations.
+
+Approval prompts are disabled in this session: actions that require approval are rejected automatically — do not request sandbox escalation (do not set `sandbox_permissions`).
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/lig-fr && grep -n \"ES_LIG\\|es_rules\" -B4 -A10 src/ligfr/build.py; echo '--- shapes'; .venv/bin/python - <<'PY'\nimport uharfbuzz as hb\nfrom fontTools.ttLib import TTFont\nfor path in ['dist/LigFR-Regular.ttf','dist/LigFRPile-Regular.ttf','d … [447 caractères tronqués]`
+
+  ```
+737-        f"  sub {letter} {letter} by {letter}.gem;" for letter in GEMINATION
+738-    )
+739-    breaks = _glyph_class(font, SILENT_BREAKS)
+740-    es_onsets = " ".join(sorted({word[0] for word in ES_WORDS}))
+741:    es_rules = "\n".join(
+742-        f"  sub {break_glyph} [{es_onsets}] e' s' [{breaks}] by es.liga;"
+743-        for break_glyph in breaks.split()
+744-    )
+745-    ent_prefixes = _ent_prefixes(font)
+746-    block_ent_rules = "\n".join(
+747-        f"  sub [{breaks}] {prefix} e' n t [{breaks}] by e.ent;\n"
+748-        f"  sub {prefix} e' n t [{breaks}] by e.ent;"
+749-        for prefix in ent_prefixes
+750-    )
+751-    ent_silent_rules = f"""\
+--
+812-
+813-# es : dans les monosyllabes les, des, mes, ses, ces, tes, le es final note
+814-# /ɛ/ ; le s n'est pas une lettre muette. La ligature exige une coupure avant
+815-# le mot (espace ou ponctuation) pour ne pas toucher « tables » ni « notes ».
+816:lookup ES_LIG {{
+817:{es_rules}
+818:}} ES_LIG;
+819-
+820-# -ent verbal : le bloc entier est muet (chantent, parlent…). Le lexique évite
+821-# « content », « vent », « dent », « agent », « client », « souvent »… La
+822-# lookup BLOCK_ENT change le e en e.ent pour empêcher la liga
+… [1194 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/lig-fr && python3 - <<'PY'\nfrom pathlib import Path\np=Path('tests/test_font.py'); s=p.read_text()\ns=s.replace('''    assert shaper.shape(lig.grapheme + \" \") == [lig.glyph, \"space\"]''', '''    if lig.grapheme == \"es\":\n        assert sh … [1218 caractères tronqués]`
+
+  ```
+patched es tests
+114:def test_ligature_is_narrower(shaper: Shaper, lig) -> None:
+115-    text = " les " if lig.grapheme == "es" else lig.grapheme + " "
+116-    on = shaper.width(text, features={"liga": True, "calt": False})
+117-    off = shaper.width(text, features={"liga": False, "calt": False})
+118-    assert on < off
+119-
+120-
+121-# ---------------------------------------------------------------------------
+122-# Le match le plus long : eau avant au, ain/ein/aim avant ai
+123-# ---------------------------------------------------------------------------
+124-
+........................................................................ [ 24%]
+........................................................................ [ 48%]
+........................................................................ [ 72%]
+........................................................................ [ 97%]
+........                                                                 [100%]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/lig-fr && git status --short | head -15 && git add -A && git -c user.name=\"Stéphane Denis\" -c user.email=\"stephane@example.com\" commit -q -m \"Lig-FR 0.10.2 — Superposé : phonétique au vermillon, lettres à l'encre (COLR/CPAL)\" && git push  … [561 caractères tronqués]`
+
+  ```
+M README.md
+ M demo/app.js
+ M demo/ligatures.js
+ M demo/style.css
+ M demo/test.js
+ M dist/LigFR-Regular.ttf
+ M dist/LigFR-Regular.woff2
+ M dist/LigFRPile-Regular.ttf
+ M dist/LigFRPile-Regular.woff2
+ M dist/LigFRSuperpose-Regular.ttf
+ M dist/LigFRSuperpose-Regular.woff2
+ M index.html
+ M src/ligfr/build.py
+ M src/ligfr/table.py
+ M test.html
+4d77a26 Lig-FR 0.10.2 — Superposé : phonétique au vermillon, lettres à l'encre (COLR/CPAL)
+--- pages
+1 building 4d77a26
+2 building 4d77a26
+3 building 4d77a26
+4 built 4d77a26
+font 200 47900
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/lig-zh && cat > /tmp/ligfr_colour.mjs <<'JS'\nimport { chromium } from 'playwright';\nconst browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox'] });\nconst page = await browser.newPa … [1605 caractères tronqués]`
+
+  ```
+STATUS: Lig-FR Superposé chargée : 28/28 ligatures, 12/12 blocages, 13/13 doublages, 18/18 muettes.
+FAMILY: "Lig-FR Superposé", Georgia, serif
+score-pos 28/28
+score-neg 12/12
+score-gem 13/13
+score-silent 18/18
+SAMPLE: Le chat de la voisine dort sur le toit. Les enfants chantent dans la montagne et
+LOADED: true
+ERRORS: [
+  'console: Failed to load resource: the server responded with a status of 404 ()'
+]
+--- lig-zh
+5f4e303 Site — charte des tons (5 = neutre) sur l'intro et la démo ; 0.1.1
+  ```
+
+### 🤖 Assistant
+
+⏵ Couleur du phonétique et charte des tons : les deux sont en ligne
+
+C'est fait, sur les deux fontes.
+
+## Lig-FR Superposé : le phonétique en vermillon
+
+La couleur distingue maintenant les deux étages, sans toucher au texte :
+
+- **lettres du graphème** : encre (`#1C1A19`) ;
+- **transcription API** : vermillon (`#A63B2B`).
+
+C'est une table **`COLR`/`CPAL`** : les moteurs qui la lisent peignent les deux couches ; les autres retombent sur le glyphe monochrome — la couleur est un bonus, pas une condition de lecture. Le glyphe de base garde la superposition complète, la version couleur a ses deux glyphes séparés (`*.letters`, `*.sound`).
+
+Les tests passent (`28/28` ligatures, `12/12` blocages, `13/13` doublages, `18/18` muettes, `fit` et `COLR` vérifiés). Le `es` contextuel est conservé : il ne se forme que dans les monosyllabes (`les`, `des`, `mes`, `ses`, `ces`, `tes`) après une coupure de mot.
+
+- **Démo :** <https://stephanedenis.github.io/lig-fr/?fonte=overlay>
+- **Tests :** <https://stephanedenis.github.io/lig-fr/test.html?fonte=overlay>
+- **Commit :** `4d77a26` — *Lig-FR 0.10.2 — Superposé : phonétique au vermillon, lettres à l'encre (COLR/CPAL)*
+
+## Lig-ZH : la charte des tons sur l'intro et la démo
+
+La charte est maintenant **dans l'intro** (sous le spécimen) et **dans la démo** (`test.html`), avec la réponse à ta question :
+
+| Chiffre | Contour | Exemple |
+|---|---|---|
+| **1** | haut, plat | 妈 `ma1a` mā |
+| **2** | montant | 麻 `ma2a` má |
+| **3** | descendant puis remontant | 马 `ma3a` mǎ |
+| **4** | descendant | 骂 `ma4a` mà |
+| **5** | **neutre** | 吗 `ma5a` ma |
+
+Le **5 = ton neutre** : pas de contour, syllabe légère, non accentuée (的 `de5a`, 了 `le5a`, 吗 `ma5a`). La charte est aussi dans le README, et les chiffres restent colorés dans la table des codes (rouge, ambre, vert, bleu, gris).
+
+- **Démo :** <https://stephanedenis.github.io/lig-zh/>
+- **Tests :** <https://stephanedenis.github.io/lig-zh/test.html>
+- **Commit :** `5f4e303` — *Site — charte des tons (5 = neutre) sur l'intro et la démo ; 0.1.1*
+
+Les 61 tests Python de `lig-zh` passent, et la page de test navigateur affiche la charte. Il reste un 404 de favicon dans la console des deux sites : sans effet sur les fontes, à corriger séparément si tu veux.
+

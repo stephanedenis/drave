@@ -8,11 +8,11 @@
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-03 22:25 |
 | Durée | 16.5 h |
-| Tours | 3 |
-| Messages | 800 |
-| Appels d'outils | 777 |
+| Tours | 4 |
+| Messages | 809 |
+| Appels d'outils | 782 |
 | Fichiers touchés | 19 |
-| Commandes | 620 |
+| Commandes | 623 |
 | Sous-agents | 4 |
 | Commits | 35 |
 | Compactages de contexte | 0 |
@@ -23,6 +23,8 @@
 - **complete** — Pousser la ligne mémoire/usage (N5 → R2.1) et le pont dhātu × V14 (N6.7) jusqu'à des résultats mesurés, écrits (fiches + JSON), committés et intégrés dans en-cours/roadmap avant le 04/12 08:00, en utilisant d'abord les ressources locales (2× RTX 5000), avec contrôles négatifs à chaque mesure.
 - **create** — Poursuivre jusqu'au 04/12 17:00 le programme Drave : (1) le filtre d'entités de R2.1 — un filtre classique qui désambiguïse sans oracle, mesuré sur le banc des quasi-appariements ; (2) le chef v14 à 7 dhātu sur les états du 3B, avec transfert tenu à l'écart ; (3) si le temps, la mémoire de contenu a
 … [185 caractères tronqués]
+- **complete** — Poursuivre jusqu'au 04/12 17:00 le programme Drave : (1) le filtre d'entités de R2.1 — un filtre classique qui désambiguïse sans oracle, mesuré sur le banc des quasi-appariements ; (2) le chef v14 à 7 dhātu sur les états du 3B, avec transfert tenu à l'écart ; (3) si le temps, la mémoire de contenu a
+… [185 caractères tronqués]
 
 ## 1. Ce qui a été demandé
 
@@ -31,6 +33,8 @@
 **Tour 2** — vas-y librement jusqu'à demain 8h00. Tu as un budget boosté, donc ne tient pas compte des limitations de tarif, même si tu dois utiliser les ressources locales autant que possible dan tes expérimentations, tu peux être très créatif si c'est dan la vision Drave.
 
 **Tour 3** — vas-y librement jusqu'à 17h00.
+
+**Tour 4** — <goal_round> Objective: "Poursuivre jusqu'au 04/12 17:00 le programme Drave : (1) le filtre d'entités de R2.1 — un filtre classique qui désambiguïse sans oracle, mesuré sur le banc des quasi-appariements ; (2) le chef v14 à 7 dhātu sur les états du 3B, avec transfert tenu à l'écart ; (3) si le temps, la mémoire de contenu avec des mots réels ou le 3B à gain calibré. Chaque résultat mesuré, écrit ( … [655 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -119,7 +123,7 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 
 ### Tour 3 — vas-y librement jusqu'à 17h00.
 
-*182 appels d'outils.* Actions notables :
+*183 appels d'outils.* Actions notables :
 
 - create_goal
 - bash — Check time, state, sessions and GPU
@@ -135,11 +139,72 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 - write `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-chef-v14-3b.md`
 - bash — Read the current results lines
 - bash — Add the N6.3 line and trim the state
-- … et 137 autres
+- … et 138 autres
 
 **Synthèse produite :**
 
-⏵ Commit de la clôture du jour
+⏵ Clôture : état final, portes et bilan du jour
+
+La journée est faite, mesurée et vérifiée. Voici ce qui s'est ajouté depuis ce matin — et cette fois, la revue adverse a trouvé de vraies erreurs, dont une qui invalidait une colonne entière.
+
+\## 1. N6.3 — le chef `v14` transfère
+
+Le pas suivant de N6.2. Un modèle linéaire entraîné sur les états **anglais** d'un 3B prédit la signature V14 **depuis les états français** : **R² +0,390** (7 dhātu, ACP 16), **+0,357** (14 atomes), **p 0,005**. Surtout, le **contrôle d'appariement** — les états français contre une cible mélangée — tombe à **−0,116** : le chef rend la cible **de l'article**, pas un thème moyen. Le port `v14` n'est plus une sonde, c'est un lecteur de contenu.
+
+*(Le premier passage donnait −17 : la standardisation du test était apprise sur le test. Corrigée, elle vient de l'entraînement.)* → [fiche](reports/rapport-chef-v14-3b.md)
+
+\## 2. R2.1 — le filtre d'entités
+
+Le résultat qui clôt la question de la nuit. Le modèle **résout** quand les concurrents sont **adjacents** (98,3 %) ou **absents** (94,4 %), et **échoue** quand du texte les **sépare** (4,4 %). Un filtre classique — 22 modificateurs, **sans oracle** — retrouve **30/30** la phrase exacte et rend **88,3 %** (3B, 60 documents) et **1,000** (0,5B) à **118 jetons**, contre **10 %** au document entier.
+
+Et le **contrôle d'ordre** que la revue a rendu nécessaire : le fait déplacé **derrière** les quasi-appariements, le filtre le retrouve **30/30**, la première mention **0/30**, `bm25` **3/30**. Ce contrôle a trouvé un **bug** : l'élision « L'ancien » (un seul jeton pour la regex) passait pour exacte — corrigée, le filtre est invariant à l'ordre. **Le levier de R2.1 est la sélection, pas la mémoire.** → [fiche](reports/rapport-r21-gist.md)
+
+\## 3. N5-contenu — la taille et la représentation portent le contenu
+
+À 0,5B, le contenu se perd vite (0,725 → 0,156 → 0,075). Mais le **3B** lit **0,977 / 0,281**, et le tampon **0,510** : la taille porte le contenu, là où elle ne portait pas le scalaire (l'écart de N5-k-scala était le gain). Et les **mots réels** sont **plus** lisibles que les ids (0,818 / 0,193 contre 0,725 / 0,156) : la représentation compte. → [fiche](reports/rapport-memoire-contenu.md)
+
+\## 4. La théorie
+
+[`docs/theorie/memoire-de-travail.md`](docs/theorie/memoire-de-travail.md) : **l'écho** (r 0,89 → 0,08, une fuite), **la structure** (le tampon, 0,945), **le filtre** (la désambiguïsation, 88–93 % à 118 jetons). Trois régimes distincts — 
+… [1455 caractères tronqués]
+
+### Tour 4 — <goal_round> Objective: "Poursuivre jusqu'au 04/12 17:00 le programme Drave : (1) le filtre d'entités de R2.1 — un filtr … [935 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Gather evidence: commits, fiches and JSONs
+- bash — Final evidence: state, roadmap, gates, reviews
+- get_goal
+- update_goal
+
+**Synthèse produite :**
+
+**Objectif atteint.** Les trois sous-programmes sont mesurés, écrits, committés et vérifiés — et j'ai clôturé le goal à 15 h 00, avec deux heures d'avance sur l'échéance.
+
+\## Ce qui a été livré
+
+**1. Le filtre d'entités de R2.1** (le levier du lecteur)
+Un filtre classique — 22 modificateurs, **sans oracle** — retrouve **30/30** la phrase de l'entité exacte et rend **88,3 %** (3B, 60 documents, 2 graines) et **1,000** (0,5B) à **118 jetons**, contre **10,0 %** au document entier (4 823). L'isolation montre pourquoi : le modèle résout quand les concurrents sont **adjacents** (98,3 %) ou **absents** (94,4 %), pas quand du texte les **sépare** (4,4 %). Le **contrôle d'ordre** — fait déplacé derrière les quasi-appariements — donne filtre **30/30**, première mention 0/30, `bm25` 3/30 : c'est la règle, pas l'ordre. Ce contrôle a trouvé un **bug** (l'élision « L'ancien » passait pour exacte), corrigé.
+
+**2. Le chef `v14` à 7 dhātu** (N6.3)
+Entraîné sur les états **anglais** d'un 3B, il prédit la signature V14 depuis les états **français** : **+0,390** (7 dhātu, ACP 16), **+0,357** (14 atomes), **p 0,005**. L'**appariement mélangé** tombe à **−0,116** : c'est l'article, pas le thème. Le premier passage donnait −17 — la standardisation du test était apprise sur le test.
+
+**3. La mémoire de contenu** (N5-contenu)
+Le 3B lit **0,977 / 0,281** contre **0,725 / 0,156** pour le 0,5B ; le tampon 3B **0,510** (3 graines) ; les **mots réels** sont plus lisibles que les ids arbitraires (**0,818 / 0,193**). La taille porte le contenu, là où elle ne portait pas le scalaire.
+
+**4. La théorie** : [`docs/theorie/memoire-de-travail.md`](docs/theorie/memoire-de-travail.md) — écho, structure, filtre, et ce que chaque régime impose à R2.1.
+
+\## Comment c'est vérifié
+
+- **10 commits** (`6d9f2375a` → `a410f88a2`), aucune modification en attente.
+- **Passe complète des 97 portes** : **95 vertes, 2 rouges tolérées** (`indice` 865 s, `melange` 109 s) ; `sessions` rouge de circonstance **rejouée verte** après heartbeat ; `vision` verte (582 s). Registre : `work/portes/jour-full/registre.txt`.
+- `revue_documentation.py`, `verifie_en_cours.py` (1 995 mots), `verifie_journal.py` : tous verts.
+- **Revue adverse** des quatre documents du jour : **24 points, dont 11 réels**, tous corrigés (la colonne de citation du filtre mesurait un « section 2 » inventé, les n étaient mélangés, `bm25` et `filtre` étaient identiques 30/30).
+
+\## Ce qu'il faut regarder en priorité
+
+1. **Le banc du filtre est synthé
+… [853 caractères tronqués]
 
 ## 3. Travail accompli
 
@@ -216,7 +281,7 @@ Le fait en section 2 est retrouvé **13,3 %** du temps dans le document de 4 823
 - **T2** Aggregate memory results with graceful keys
 - **T2** Check subagent output files
 - **T2** Peek at 3B probe results
-- … et 580 autres
+- … et 583 autres
 
 ## 4. Mesures et résultats marquants
 

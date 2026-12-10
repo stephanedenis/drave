@@ -1,0 +1,242 @@
+# Session 7a735ad3 — Ajout carte 2x 40Gbps boucle FPGA
+
+> **Journaux :** [le jour](../../2026-12-10/README.md) · [l'état](../../../docs/pilotage/en-cours.md) · [l'index des sessions](../../README.md#sessions).
+
+| | |
+|---|---|
+| Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
+| Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
+| Début | 2026-12-10 12:35 |
+| Durée | 0.3 h |
+| Tours | 1 |
+| Messages | 86 |
+| Appels d'outils | 106 |
+| Fichiers touchés | 6 |
+| Commandes | 60 |
+| Sous-agents | 0 |
+| Commits | 1 |
+| Compactages de contexte | 0 |
+
+## 1. Ce qui a été demandé
+
+**Tour 1** — La carte 2x 40Gbps est ajoutée et connectée a la boucle des cartes FPGA
+
+## 2. Déroulé, étape par étape
+
+### Tour 1 — La carte 2x 40Gbps est ajoutée et connectée a la boucle des cartes FPGA
+
+*106 appels d'outils.* Actions notables :
+
+- bash — List workspace root files
+- grep
+- read
+- bash — Check recent journal, log and status
+- bash — Identify host and network hardware
+- bash — Read NIC PCIe width and driver messages
+- bash — Check sudo and NIC port status
+- bash — Show PCIe topology around the NIC
+- bash — Read NIC PCIe width, NUMA and firmware
+- bash — Check port rate, carrier and counters
+- bash — Check physical slot, modules and kernel log
+- bash — Probe the FPGA rig on the control network
+- bash — Check session status and pending doc edits
+- bash — Check available diagnostic tools and FPGA repo
+- … et 86 autres
+
+**Synthèse produite :**
+
+⏵ Commit du résultat : la NIC mesurée, le câblage B, le plan et l'état
+
+## 3. Travail accompli
+
+### Fichiers créés ou modifiés
+
+| Fichier | Écritures | Éditions |
+|---|---|---|
+| `reports/nic-40g-hauru.json` | 1 | 0 |
+| `reports/rapport-nic-40g-hauru.md` | 1 | 0 |
+| `docs/implantation/plan-4-fpga-40g.md` | 0 | 18 |
+| `docs/pilotage/backlog/A5.4-fpga.md` | 0 | 3 |
+| `docs/pilotage/en-cours.md` | 0 | 11 |
+| `docs/pilotage/roadmap.md` | 0 | 3 |
+
+### Commandes exécutées (échantillon)
+
+- **T1** List workspace root files
+- **T1** Check recent journal, log and status
+- **T1** Identify host and network hardware
+- **T1** Read NIC PCIe width and driver messages
+- **T1** Check sudo and NIC port status
+- **T1** Show PCIe topology around the NIC
+- **T1** Read NIC PCIe width, NUMA and firmware
+- **T1** Check port rate, carrier and counters
+- **T1** Check physical slot, modules and kernel log
+- **T1** Probe the FPGA rig on the control network
+- **T1** Check session status and pending doc edits
+- **T1** Check available diagnostic tools and FPGA repo
+- **T1** Probe the FPGA rig over the control network
+- **T1** Locate Quartus and inspect FPGA RTL tree
+- **T1** Search FPGA repo for 40G/PRBS sources
+- **T1** Look up rig SSH access details
+- **T1** Trace NIC and NVMe PCIe parent topology
+- **T1** Read the latest session mandates
+- **T1** Check USB JTAG dongles and rig SSH access
+- **T1** Inspect latest session records
+- **T1** Check session commit state and tooling
+- **T1** Look for QSFP/transceiver pin assignments
+- **T1** Search FPGA docs for 40G bring-up notes
+- **T1** Read commented QSFP transceiver pin block
+- **T1** Find board oscillator and mlx4 state semantics
+- **T1** Identify root ports, GPUs and NVMe
+- **T1** Read result method and roadmap line
+- **T1** Check kernel mapping of mlx4 port physical state
+- **T1** Locate ethtool outside PATH
+- **T1** Read link status of both 40G ports
+- **T1** Read AOC module EEPROM and driver info
+- **T1** Check harness env and journal format
+- **T1** Read a recent report fiche format
+- **T1** Read A5.4 backlog status and plan
+- **T1** Read state check tool and gate list
+- **T1** Review uncommitted doc changes
+- **T1** Try NIC self-test and statistics unprivileged
+- **T1** Check RDMA link state and NUMA layout
+- **T1** Read doc review and report index tools
+- **T1** Inspect report JSON conventions
+- … et 20 autres
+
+## 4. Mesures et résultats marquants
+
+- **T1** `5fa053e2c R2.1/N5-contenu — le filtre est indépendant du modèle (1,000 au 0,5B, 88,3 % au 3B) mais le contexte long fait moins de mal au petit (0,533 contre 0,100) ; le tampon du 3B sur 3 graines vaut`
+- **T1** `f22fb19b4 R2.1 (réplication du filtre) — 60 documents : filtre 88,3 %, bm25_top3 98,3 %, document entier 10,0 % ; instrument 30/30 sur les deux graines`
+- **T1** `2c50496be R2.1 — la désambiguïsation se joue sur la séparation des concurrents : adjacents 100 %, absents 94,4 %, séparés 4,4 % ; un filtre d'entités classique fait 93,3 % à 118 jetons sans oracle (do`
+- **T1** `6d9f2375a N6.3 — le chef v14 à 7 dhātu transfère : entraîné sur les états anglais d'un 3B, il prédit la signature V14 depuis les états français (R² +0,390, p 0,005 ; 14 atomes +0,357) ; l'appariement `
+- **T1** `e16ec25ac Théorie — le premier pas de N6.3 n'est plus « construire la cible » mais « choisir le grain » : la sonde est positive au grain des 7 dhātu sur un 3B (R² 0,239, p 0,001) et négative sur le na`
+- **T1** `ee6962889 R2.1 (trois graines) — 90 documents : proche sans distracteurs 94,4 %, avec deux quasi-appariements 4,4 %, loin sans 83,4 % ; la distance coûte 11 points, les distracteurs 90`
+- **T1** `Status: Cap+ 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-`
+- **T1** `Status: Cap+ 66MHz- UDF- FastB2B+ ParErr- DEVSEL=medium >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-`
+- **T1** `Status: Cap- 66MHz- UDF- FastB2B- ParErr- DEVSEL=fast >TAbort- <TAbort- <MAbort- >SERR- <PERR- INTx-`
+- **T1** `+| **A — le moteur** | **A6.2** | A3.4 (Colab) ; A5.4 (rig+ring) | **A6.2** : chronomètre par couche + compteur HC ; **A5.4** : **licence faite (07/12)**, **M1 calculé (4,40 Mo)**, **slot Hauru condit`
+- **T1** `112:2. **Cible NIC** : **B**, trois DAC + deux AOC QSFP+ 40G OM2 3 m (les quatre cartes au rig, 2 × 40G),`
+- **T1** `318:| **AOC / PCIe** | AOC directionnel (A/B) ; 3 m impose le rig à côté de Hauru ; 2 × 40G = 80 Gbps, un slot x8 plafonne le bidirectionnel | vérifier le sens A/B et `LnkSta` ; un AOC en boucle NIC d`
+- **T1** `349:pour le 1 GbE du rig et **4,8 Go/s** pour un lien 40G. Une carte dans Hauru changerait donc le`
+- **T1** `- **T2** `Altera_Foundation_Class\quartusOpen_ProjectFileDialogGeometry="@ByteArray(\x1\xd9\xd0\xcb\0\x3\0\0\0\0\x6;\0\0\x3%\0\0\b\xb1\0\0\x4\xdf\0\0\x6;\0\0\x3\x41\0\0\b\xb1\0\0\x4\xdf\0\0\0\0\0\0\0\`
+- **T1** `- **T2** `List_Control_Widths\Project%20Navigator%20Hierarchy\ALMs%20needed%20%5B%3DA-B%2BC%5D_column_size=145``
+- **T1** `- **T2** `List_Control_Widths\Project%20Navigator%20Hierarchy\ALMs%20needed%20%5B%3DA-B%2BC%5D_column_visibility=false``
+- **T1** `- **T3** `[still running after 60000ms; moved to background job bash-31]``
+- **T1** `- **T4** `docs/implantation/plan-4-fpga-40g.md:26:| La NIC et les câbles | **2 × 40G** ; **2 AOC QSFP+ 40G OM2 3 m** (câble actif, pas de modules séparés) | confirmation du 07/12 |``
+- **T1** `- **T4** `docs/implantation/plan-4-fpga-40g.md:37:  slot de la NIC : 2 × 40G = 80 Gbps ; x16 Gen3 pour les deux ports à pleine vitesse, x8 pour un``
+- **T1** `- **T4** `docs/implantation/plan-4-fpga-40g.md:79:| **B — anneau 5 nœuds, Hauru au seam** | 5 | **3 DAC + 2 AOC QSFP+ 40G OM2 3 m** | 8/8 | **2/2** | oui, 2 × 40G | oui | **cible** : la NIC ferme la b`
+- **T1** `- **T4** `docs/implantation/plan-4-fpga-40g.md:82:| **E — étoile 4×10G (breakout)** | 8 | 2 breakout côté NIC + 8 liens 10G | 8/8 | 8/8 logiques | oui, 8 × 10G | non (tout passe par l'hôte) | repli si`
+- **T1** `- **T4** `docs/implantation/plan-4-fpga-40g.md:83:| **F — passerelle PCIe (1 carte dans Hauru)** | 4 | 2 DAC + 2 AOC | 8/8 | 0/2 | **PCIe x8 (6,5 Go/s)** | oui | **suspendu (07/12)** : Hauru n'a pas d`
+- **T1** `- **T5** `1 packets transmitted, 1 received, 0% packet loss, time 0ms``
+- **T1** `- **T5** `rtt min/avg/max/mdev = 0.348/0.348/0.348/0.000 ms``
+- **T1** `- **T5** `2 packets transmitted, 2 received, 0% packet loss, time 1056ms``
+- **T1** `- **T5** `rtt min/avg/max/mdev = 0.339/0.349/0.359/0.010 ms``
+- **T1** `- **T5** `771b599 2026-12-05 docs — renvois croisés rig, valeurs SVF testées (6 MHz/2,5 V), hack 2e HIP documenté — 11 fichiers``
+- **T1** `- **T5** `105:| **A — le moteur** | **A6.2** | A3.4 (Colab) ; A5.4 (rig+ring) | **A6.2** : chronomètre par couche + compteur HC ; **A5.4** : **licence faite (07/12)**, **M1 calculé (4,40 Mo)**, **slot`
+- **T1** `- **T5** `133:- **A5.4** : **P1 tranché** — GPU **29,37 G év/s** contre FPGA projeté (19,3) → le kernel GPU.``
+- **T1** `- **T5** `- Une programmation SRAM prend **~4 min** : le `.sof` est décompressé en 25 Mo et poussé``
+- **T1** `- **T5** `à 2 MHz. Prévoir le temps, ne pas interrompre.``
+- **T1** `- **T5** `- L'écriture flash (32 Mo) est plus longue encore : la lancer en arrière-plan et``
+- **T1** `- **T5** `- **4/4 programmées** (SVF `work/x1/otma_bringup.svf`, 53 874 245 o, md5 `a067f1ea…c4e490`, OpenOCD 6 MHz,``
+- **T1** `- **T5** `tmpfs                                    3.9G   52M  3.8G   2% /tmp``
+- **T1** `- **T5** `10.42.0.1:/srv/rig/images/trixie/rootfs  828G  230G  597G  28% /``
+- **T1** `- **T5** `docs/journal-bringup.md:233:| Images | `safe_idle.sof` (25 Mo), `safe_idle.jic` (32 Mo + en-tête, EPCQ256) |``
+- **T1** `- **T5** `**17 min** pour 32 Mo (`Device 1 silicon ID is 0x19`). Fichier obtenu :``
+- **T1** `- **T5** `[still running after 60000ms; moved to background job bash-73]``
+- **T1** `- **T7** `12-01 23:08 | 985973282491-3nmh273mbl4hr66pcvfpqhtj36afh0mo.apps.googleusercontent.com``
+- **T1** `- **T7** `13:48 Accueil – Cloud Hub – Pensine – Console Google Cloud | https://console.cloud.google.com/cloud-hub/home;board-filter=type:rlabel,key:project_id,val:pensine-504620%2Btype:APP_HU``
+- **T1** `- **T7** `[still running after 60000ms; moved to background job bash-96]``
+- **T1** `- **T7** `[still running after 60000ms; moved to background job bash-99]``
+- **T1** `4:> (622 000 ALM, 2 567 M20K, 66 transceivers, Quartus Pro) : voir l'historique git.`
+- **T1** `25:| Réseau | 2 × QSFP+ 40GbE (4 × 10,3125 Gbps par port) |`
+- **T1** `docs/carte-storey-peak.md:57:| `CLK_125M` | `PIN_M23` | 125 MHz | horloge générale |`
+- **T1** `docs/carte-storey-peak.md:58:| `CLK_PCIE1` | `PIN_AF6/AF5` | 100 MHz (période 10 ns) | refclk Hard IP PCIe n°1 |`
+- **T1** `docs/carte-storey-peak.md:59:| `CLK_PCIE2` | `PIN_AF34/AF35` | 100 MHz | refclk Hard IP PCIe n°2 |`
+- **T1** `docs/carte-storey-peak.md:60:| `CLK_QSFP_OSC` | `PIN_T7/T6` | **644,53125 MHz** (période 1,551 ns) | **refclk des transceivers 40G** |`
+- **T1** `docs/carte-storey-peak.md:62:> Le 644,53125 MHz est la refclk standard du 10,3125 Gbps : la chaîne QSFP+ dispose donc`
+- **T1** `docs/journal-bringup.md:159:Repère : à 2 bits/poids, la DDR3 ne peut nourrir que **~193 voies de MAC à 200 MHz**.`
+- **T1** `docs/journal-bringup.md:187:| Setup slack | **−3,056 ns** sur `clk` (cible 200 MHz) → fmax ≈ **124 MHz** |`
+- **T1** `docs/journal-bringup.md:198:3. **Le chemin critique ne tient pas 200 MHz** : il faut soit retravailler le pipeline`
+- **T1** `docs/journal-bringup.md:199:   du Kernel 1, soit acter ~124 MHz. C'est le premier vrai résultat de timing du projet.`
+- **T1** `docs/journal-bringup.md:232:| Setup / hold | **+6,891 ns / +0,054 ns** (125 MHz) |`
+- **T1** `docs/journal-bringup.md:254:  « Configuration succeeded — 1 device(s) configured », **3 min 52 s** (25 Mo à 2 MHz).`
+- **T1** `docs/journal-bringup.md:337:  à 2 MHz. Prévoir le temps, ne pas interrompre.`
+- **T1** `docs/journal-bringup.md:343:- **4/4 programmées** (SVF `work/x1/otma_bringup.svf`, 53 874 245 o, md5 `a067f1ea…c4e490`, OpenOCD 6 MHz,`
+- **T1** `README.md:24:  nipada_k1.sdc             Contraintes timing 200 MHz`
+- **T1** `README.md:25:  nipada_k2.sdc             Contraintes timing 200 MHz`
+- **T1** `README.md:168:| Setup slack | **−3,056 ns** → fmax ≈ **124 MHz** (cible 200 MHz) |`
+- **T1** `README.md:171:➡️ **Le chemin critique ne tient pas 200 MHz** : premier vrai résultat de timing, et`
+- **T1** `README.md:180:3. ~~Synthèse K1~~ ✅ — `.sof` produit. **Reste : tenir 200 MHz** (slack −3,056 ns, fmax ≈ 124 MHz).`
+- **T1** `- un chiffre sans dispositif (« 73 % ») ;`
+- **T1** `50:| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** (Colab) ; **A5.4** : étude faite, M0/M1 hors rig, P1 tranché ; **A2.6 clos** ; **A6.2** : le **flux`
+- **T1** `148:| **A5** | formats, matériels, énergie : SIMD, PTX, FPGA, KV | ✅ / 🧱 | **A5.4** : M0/M1 hors rig, puis rig+ring ; **`dp4a`** : `.s32.s32` **fonctionne** (×1,2–1,3, exact ; `.s8.s8` était le faux n`
+- **T1** `371:| A5.4 FPGA | l'accès au rig (4 cartes + ring 40G + Ethernet, à bringup) et le programme RTL | **P1 tranché** (GPU 29,37 G > 19,3 G projetés : le débit ne justifie pas le ring) ; **l'étude des str`
+- **T1** `| 00:13 | `b8535af06` | R2.1 — où le lecteur se trompe : les échecs de full2 sont 7 voisins, 6 anciens et 13 lointains ; à §6, 92,6 % prennent le quasi-appariement le plus proche — c'est la récence, p`
+- **T1** `| 02:11 | `c4fb450fa` | R2.1 — le gist gagne en retirant les entités concurrentes : fait proche sans distracteurs 96,7 %, avec deux quasi-appariements 10,0 %, loin sans 86,7 % — la distance coûte 10 p`
+- **T1** `| 02:20 | `c9a480112` | R2.1 (réplication) — deux graines, 60 documents : proche sans distracteurs 95,0 %, avec deux quasi-appariements 6,7 %, loin sans 86,7 % ; la distance coûte 8 points, les distra`
+- **T1** `| 02:26 | `ee6962889` | R2.1 (trois graines) — 90 documents : proche sans distracteurs 94,4 %, avec deux quasi-appariements 4,4 %, loin sans 83,4 % ; la distance coûte 11 points, les distracteurs 90 |`
+- **T1** `| 02:29 | `e16ec25ac` | Théorie — le premier pas de N6.3 n'est plus « construire la cible » mais « choisir le grain » : la sonde est positive au grain des 7 dhātu sur un 3B (R² 0,239, p 0,001) et néga`
+- **T1** `| 11:56 | `6d9f2375a` | N6.3 — le chef v14 à 7 dhātu transfère : entraîné sur les états anglais d'un 3B, il prédit la signature V14 depuis les états français (R² +0,390, p 0,005 ; 14 atomes +0,357) ; `
+- **T1** `| 12:06 | `2c50496be` | R2.1 — la désambiguïsation se joue sur la séparation des concurrents : adjacents 100 %, absents 94,4 %, séparés 4,4 % ; un filtre d'entités classique fait 93,3 % à 118 jetons s`
+- **T1** `| 12:17 | `f22fb19b4` | R2.1 (réplication du filtre) — 60 documents : filtre 88,3 %, bm25_top3 98,3 %, document entier 10,0 % ; instrument 30/30 sur les deux graines |`
+- **T1** `> **1 005×**. **60 %** du coût de l'agent est au **plein tarif** (**89,35 $**) et **74 %** tombent`
+- **T1** `> dans la fenêtre pleine (**19:30 → 11:30**). **56 %** de la facture est de la **lecture de cache** :`
+- **T1** `| part | **99,9 %** | **0,1 %** | 100 % |`
+- **T1** `| mémoire | **16 Go** (4 × 4 Go DDR3) | = 1 GPU ; 32 Go de VRAM en tout |`
+- **T1** `| bande passante agrégée | **38,6 Go/s** (4 × 9,66) | RAM 28,7 · GPU 380 |`
+- **T1** `| débit d'événements | **19,3 G év/s** *projeté* (4 × 4,83) | CPU 5,3 mesuré · 1 GPU 18,1 (dispersion) |`
+- **T1** `| ring | **4,8 Go/s par lien** | sous la DDR3 d'une carte → **seules les activations traversent** |`
+- **T1** `la vitesse ne change pas : sur le 0,5 B Q8, 4 cartes plafonnent à ~55 tok/s (DDR3-bound), quand le`
+- **T1** `**P1 est tranché (17/11)** : la dispersion GPU optimisée atteint **29,37 G év/s** sur **une** carte`
+- **T1** `natif est dominé par l'attention** (84 % de l'arithmétique, 42 % des octets), pas par le FFN`
+- **T1** `creux (6 %, 15 %). Le fichier quantifié mesuré (**3,61 Mo**, variante 11,3 M à 6 000 pas) est du`
+- **T1** `même ordre que les **4,91 Mo** de M20K, mais le point 11,8 M à fenêtre 512 n'est **pas encore`
+- **T1** `d'inférence (têtes locales retirées, positions en DDR3, fenêtre 256) et vérifier **≤ 4,4 Mo**.`
+- **T1** `- **P1 — fait (17/11)** : la dispersion GPU optimisée fait **29,37 G év/s** > 19,3 G projetés ;`
+- **T1** `- **P2 — le ring tenu ?** : 4,8 Go/s par lien, mesurés sur deux cartes (DAC 40GBASE-CR4), avant`
+- **T1** `OS), puis **P2** (le ring tient-il 4,8 Go/s ?). **P1 est tranché.** Le programme reste une`
+- **T1** `**La licence est validée le 07/12** : `safe_idle` compile **0 erreur** (24 Mo, 1:56) ; le blocage`
+- **T1** `- **La 40GbE sur Hauru** : le lien **hôte ↔ ring** ; le Slot2_CPU2 (×16, NUMA 1) est libre si les`
+- **T1** `4 cartes restent au rig ; le Slot3 est ×4 Gen2 (2 Go/s, sous le 40G).`
+- **T1** `- **Les priorités** : la licence **faite** ; **M1** (**calculé 4,40 Mo à 256, 89,7 % ; fit Quartus à`
+- **T1** `- **P1 inchangé** : le GPU garde le débit (**29,37 > 19,3 G év/s**) ; le FPGA est le`
+- **T1** `- **Câblage** : **A** (ring nu, 4 DAC) en phase 0 ; **B** (3 DAC + 2 AOC, 2 × 40G) **quand la NIC`
+- **T1** `aura un slot** ; **F/F+ conditionnels** (riser 2×NVMe x8x4x4) ; **E** (étoile 4×10G) en repli ; **C** si`
+- **T1** `+> référence** est prêt (SVF + JIC), le **fit M1** est calculé à **4,40 Mo** (89,7 % M20K) à fenêtre`
+- **T1** `+> 256 — 5,09 Mo à 512. **Hauru n'a pas de slot libre**, mais le **riser 2×NVMe x8x4x4** rouvre`
+- **T1** ``safe_idle` évite le blocage du POST, et les noyaux **K1** (distance L2 V14, 14 DSP, 2 cycles) et`
+- **T1** `Celeron G1840 (2 cœurs), **8 Go DDR3 single-channel**, **aucun disque**, 1 GbE, 3 ports PEG ×16`
+- **T1** `Gen3 + 5 slots PCH ×1 Gen2 — le **plan de contrôle**, pas un hôte de calcul. Une carte **40GbE**`
+- **T1** `va être ajoutée à Hauru (le T7910) pour relier la machine à la chaîne : le Slot2_CPU2 (×16, node`
+- **T1** `@@ -657,7 +664,8 @@ NUMA 1) est libre si les 4 cartes restent au rig ; le Slot3 est ×4 Gen2 (2 Go/s`
+- **T1** `**rejeu déterministe**. Débit : 10–40 k tok/s × 130 Ko = **1,3–5,2 Go/s** ; le ring à 4,8 Go/s`
+- **T1** `-2. **Le natif 11 M en S3, puis le 34 M/73 M en S4.** **M1** (le fit ≤ 3,7 Mo) reste la première`
+- **T1** `+2. **Le natif 11 M en S3, puis le 34 M/73 M en S4.** **M1** (le fit ; **calcul 4,40 Mo à 256**,`
+- **T1** `+   5,09 Mo à 512) reste la première`
+- **T1** `exécutables. Le 73 M (293 Mo de DRVM, ~18 Mo à 2 bits) ne tient **pas** en M20K → DDR3 et S4.`
+- **T1** `@@ -675,13 +683,13 @@ NUMA 1) est libre si les 4 cartes restent au rig ; le Slot3 est ×4 Gen2 (2 Go/s`
+- **T1** `9,7 Go/s contre la HBM), l'entraînement, et la capacité au-delà de la DDR3. Le FPGA reste un`
+- **T1** `(le risque QSFP+) ; (c) la **place du 40G** sur Hauru (Slot2_CPU2 ×16 vs Slot3 ×4 Gen2 ; NUMA :`
+- **T1** `+  **La licence est validée le 07/12** : `safe_idle` compile **0 erreur** (24 Mo, 1:56) ; le blocage`
+- **T1** `-- **Les priorités** : la licence ; **M1** (le fit du 11 M ≤ 3,7 Mo) ; **M4** (le ring : 2 cartes,`
+- **T1** `+- **Les priorités** : la licence **faite** ; **M1** (**calculé 4,40 Mo à 256, 89,7 % ; fit Quartus à`
+- **T1** `+- **Câblage** : **A** (ring nu, 4 DAC) en phase 0 ; **B** (3 DAC + 2 AOC, 2 × 40G) **quand la NIC`
+- **T1** `+  aura un slot** ; **F/F+ conditionnels** (riser 2×NVMe x8x4x4) ; **E** (étoile 4×10G) en repli ; **C** si`
+- **T1** `| A5.4 FPGA | l'accès au rig (4 cartes + ring 40G + Ethernet, à bringup) et le programme RTL | **P1 tranché** (GPU 29,37 G > 19,3 G projetés : le débit ne justifie pas le ring) ; **l'étude des stratég`
+- **T1** `| [rapport-native-tetes.md](rapport-native-tetes.md) | N1.4 — les têtes précoces de `drave-n0` : 55,2 / 60,9 / 62,1 % |`
+- **T1** `+| [rapport-nic-40g-hauru.md](rapport-nic-40g-hauru.md) | La NIC 2×40G est en place — x8 Gen3, deux ports 40G, aucun lien |`
+- … (tronqué)
+
+## 5. Erreurs rencontrées
+
+3 sorties en erreur ou divergentes. Les premières :
+
+- **T1** : total 28 -rw-r--r--. 1 stephane stephane 22400 10 déc 12:17 MANIFEST.md drwxr-xr-x. 1 stephane stephane    80  7 déc 15:18 cf85b524-9eaf-4fb6-9f6c-60e20a95c9bb drwxr-xr-x. 1 stephane stephane    80  7
+- **T1** : journal/sessions/72a69edf-037e-434b-9984-2b553012cf81: total 1808 drwxr-xr-x. 1 stephane stephane      80  7 déc 10:18 . drwxr-xr-x. 1 stephane stephane   22552  7 déc 15:17 .. -rw-r--r--. 1 stephane 
+- **T1** : (no output) [exit code: 1]
+
+## 6. Commits
+
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git commit -F - <<'EOF' A5.4 — la NIC 2×40G est installée : x8 Gen3 natif, deux ports 40G, NUMA 1 ; le câb
+

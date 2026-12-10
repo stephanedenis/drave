@@ -69,7 +69,7 @@ L'ordre est **la valeur / le coût**, pas la date. L'**état courant** est dans 
 la file « jamais en attente » est plus bas.
 
 1. **A — A6.2** : le flux est **mesuré** ; la suite : chronomètre par couche, compteur HC, frontières pesées ; **A5.4** :
-   M0/M1, puis rig+ring. **Listes** : clos — le pas décide, le format vit par le bus.
+   M0/M1 faits, **NIC installée (10/12, x8, 2 × 40G)** ; **G3 (PHY 40G)** puis le ring. **Listes** : clos — le pas décide, le format vit par le bus.
 2. **N — le palier 1** : le **banc est mesuré** (0,715/0,539 contre 0,188/0,067 ; **critère non atteint**) ; la **porte propre** est **outillée** ; le 142 M q28.
 3. **B — B13** : le **gold B13** et la **politique DRVM/native** ; **B10.3 bloqué** par l'encodeur ; **J4** (l'or
    de rôles).
@@ -77,7 +77,7 @@ la file « jamais en attente » est plus bas.
    R2/R3 attendent N5/N4.
 5. **S / L / D** : les **référents** et l'alignement de la rétro-traduction ; la **pragmatique neuronale** et
    r353 ; les **livres parallèles** (5 paires ; 4 traductions à corriger).
-6. **Bloqués, nommés** : A3.4 (Colab), A5.4 (rig/ring), B1.5 (corpus), **B10.3** (encodeur),
+6. **Bloqués, nommés** : A3.4 (Colab), A5.4 (PHY 40G), B1.5 (corpus), **B10.3** (encodeur),
    **R4.4** (vérité humaine des scans) ; **N5 gelé** jusqu'au verdict de R11.
 
 ## Le Gantt indicatif
@@ -368,7 +368,7 @@ Quand une ligne est bloquée (corpus, compte, matériel), on prend la suivante �
 |---|---|---|
 | B1.5 prose scientifique | aucun corpus parallèle humain d'articles FR/EN | un corpus (revue, actes, manuel) traduit par des humains |
 | A3.4 Colab | le compte et le runtime Colab | un compte (la recette est dans `docs/archive/colab-reparti.md`) |
-| A5.4 FPGA | l'accès au rig (4 cartes + ring 40G + Ethernet, à bringup) et le programme RTL | **P1 tranché** (GPU 29,37 G > 19,3 G projetés : le débit ne justifie pas le ring) ; **l'étude des stratégies (24/11)** : le natif 11 M est dominé par l'attention (84 %), **M0/M1 hors rig avant le RTL** ; S3 si le fit (≤ 4,4 Mo), sinon S4 ; reste P0 (le rig : les 4 cartes **programmables**, la **licence Quartus**, le QSFP+ à valider), P2 (le ring), **le bus matériel** (le codec, les identités RSN, la trace), le **40G sur Hauru** et le RTL ; le PE et le lecteur existent |
+| A5.4 FPGA | le programme RTL (**PHY 40G `ring_phy`**, `ring_gateway`) et le fit M1 réel ; l'accès au rig est partiel (JTAG ; SSH par clé refusé le 10/12) | **NIC installée (10/12)** : ConnectX-3 Pro **x8 Gen3** (la carte plafonne), **2 × 40G**, **NUMA 1**, **2/2 liens down** ([fiche](../../reports/rapport-nic-40g-hauru.md)) ; câblage **B** en place ; **G6a fait**, **G6b** attend **G3** ; **P1 tranché** (GPU 29,37 G > 19,3) ; S3 si fit ≤ 4,4 Mo ; prochaine : **`ring_phy`** (refclk 644,53125 MHz, 4 × 10,3125 Gbps) sur 2 cartes + DAC, puis le ring et le bus matériel ; le PE et le lecteur existent |
 | B10.3 raisonnement sur `z` | le décodeur est sous le plancher chrF | une attention croisée, 20–30 articles, 3 graines |
 | R4.4 les scans | pas de **vérité humaine** sur les scans réels : trois vrais scans (Internet Archive) donnent des **accords**, pas des vérités | 10 pages **scannées** avec vérité humaine ; le fax 1 bit reste une limite d'information |
 

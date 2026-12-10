@@ -636,12 +636,19 @@ c'est M1.**
 
 ## 11. Mise à jour du 2026-12-01 — les cartes deviennent programmables, le 40G arrive sur Hauru
 
+> **Mise à jour du 07/12.** La **licence est validée** (`safe_idle` compile 0 erreur), le **x8 de
+> référence** est prêt (SVF + JIC), le **fit M1** est calculé à **4,40 Mo** (89,7 % M20K) à fenêtre
+> 256 — 5,09 Mo à 512. **Hauru n'a pas de slot libre**, mais le **riser 2×NVMe x8x4x4** rouvre
+> F+ à x8 (Radeon retirée, NIC x8 + 2 NVMe, labo dans Slot2_CPU2 ou le slot NVMe libéré) — à
+> vérifier (BIOS, riser, `LnkSta`). Le ring A et la PHY 40G d'abord. Le blocage restant est le
+> **RTL** (PHY 40G, `ring_gateway`).
+
 **Les faits nouveaux.** Les 4 cartes Storey Peak du *mining rig* (`GW-B856D`) passent de
 « montées » à **programmables sous peu** : Quartus Prime Standard **21.1** est installé (la seule
 édition qui compile Stratix V), le JTAG passe par le FT232H (`tools/jtag_*.sh`), le bitstream
 `safe_idle` évite le blocage du POST, et les noyaux **K1** (distance L2 V14, 14 DSP, 2 cycles) et
-**K2** (Bellman-Ford §334) sont en RTL avec leurs testbenches. Le **seul blocage** est la
-**licence Quartus** (fichier `.dat` lié au NIC). Le rig lui-même est une carte B85 de minage :
+**K2** (Bellman-Ford §334) sont en RTL avec leurs testbenches. Le **blocage** est la
+**licence Quartus** (levée le 07/12). Le rig lui-même est une carte B85 de minage :
 Celeron G1840 (2 cœurs), **8 Go DDR3 single-channel**, **aucun disque**, 1 GbE, 3 ports PEG ×16
 Gen3 + 5 slots PCH ×1 Gen2 — le **plan de contrôle**, pas un hôte de calcul. Une carte **40GbE**
 va être ajoutée à Hauru (le T7910) pour relier la machine à la chaîne : le Slot2_CPU2 (×16, node
@@ -657,7 +664,8 @@ NUMA 1) est libre si les 4 cartes restent au rig ; le Slot3 est ×4 Gen2 (2 Go/s
    **rejeu déterministe**. Débit : 10–40 k tok/s × 130 Ko = **1,3–5,2 Go/s** ; le ring à 4,8 Go/s
    est **à la limite** au haut de la plage — la note « quasi jamais le goulot » vaut pour quelques
    centaines de Ko par itération, pas pour le flux A6.2.
-2. **Le natif 11 M en S3, puis le 34 M/73 M en S4.** **M1** (le fit ≤ 3,7 Mo) reste la première
+2. **Le natif 11 M en S3, puis le 34 M/73 M en S4.** **M1** (le fit ; **calcul 4,40 Mo à 256**,
+   5,09 Mo à 512) reste la première
    mesure ; les 4 cartes rendent le **S4** (pipeline 4 étages) et le **S5** (répliques)
    exécutables. Le 73 M (293 Mo de DRVM, ~18 Mo à 2 bits) ne tient **pas** en M20K → DDR3 et S4.
 3. **Les noyaux V14 (K1/K2) à l'ingestion.** La distance L2 aux 14 atomes (la projection V14 de
@@ -675,13 +683,13 @@ NUMA 1) est libre si les 4 cartes restent au rig ; le Slot3 est ×4 Gen2 (2 Go/s
 9,7 Go/s contre la HBM), l'entraînement, et la capacité au-delà de la DDR3. Le FPGA reste un
 **complément** : résidence, énergie, déterminisme, distribution, **bus**.
 
-**L'ordre des mesures** (le § 8, mis à jour) : **la licence Quartus d'abord** ; **M1** (le fit du
+**L'ordre des mesures** (le § 8, mis à jour) : **la licence faite** ; **M1** (le fit du
 conteneur 11 M) ; **M4** (le ring : 2 cartes, le lien QSFP+ en PRBS — **aucun exemple public** sur
 cette carte, c'est le risque n° 1 —, les 4 cartes visibles, le PCIe) ; **M0** (les événements par
 token) ; **la spécification du bus** (le format des listes sur le fil, le codec) ; **les noyaux
 K1/K2 sur le corpus** ; puis M2/M3/M5/M6.
 
-**Les décisions à prendre.** (a) la **licence** Quartus ; (b) le budget du **bringup du ring**
+**Les décisions à prendre.** (a) la **licence** est **faite** ; (b) le budget du **bringup du ring**
 (le risque QSFP+) ; (c) la **place du 40G** sur Hauru (Slot2_CPU2 ×16 vs Slot3 ×4 Gen2 ; NUMA :
 la NIC sur le node 1, les GPU sur le node 0 → le QPI) ; (d) la **nouvelle ligne « bus matériel »**
 (sous-item A5.4 ou A9) ; (e) le pilote 40G (DPDK / AF_XDP) et le switch.

@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **903 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **904 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -488,6 +488,7 @@
 | [rapport-native-tetes.md](rapport-native-tetes.md) | N1.4 — les têtes précoces de `drave-n0` : 55,2 / 60,9 / 62,1 % |
 | [rapport-nettoyage-corpus.md](rapport-nettoyage-corpus.md) | Le corpus nettoyé : 6,874 Go, `]]` à zéro, 40,4 M lignes de contenu — le test à 30 000 pas est lancé |
 | [rapport-niah-fragilite.md](rapport-niah-fragilite.md) | Le critère de `porte-indice` ne survit pas à une reconstruction de son entrée |
+| [rapport-nic-40g-hauru.md](rapport-nic-40g-hauru.md) | La NIC 2×40G est en place — x8 Gen3, deux ports 40G, aucun lien |
 | [rapport-nli-francais-dur.md](rapport-nli-francais-dur.md) | Le NLI français plus dur que XNLI : DACCORD +26,9, GQNLI +56,7 — et le 1,5 B bat le 3 B |
 | [rapport-nuit-21-22.md](rapport-nuit-21-22.md) | La nuit du 21 au 22 novembre — ce qui a été mesuré, écrit, committé |
 | [rapport-nuit-palier1-110k.md](rapport-nuit-palier1-110k.md) | La nuit du 20-21/11 : le palier 1 à 110 000 pas, et ce que les vals disent vraiment |

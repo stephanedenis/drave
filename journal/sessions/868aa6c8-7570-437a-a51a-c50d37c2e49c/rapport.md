@@ -7,14 +7,14 @@
 | Identifiant | `868aa6c8-7570-437a-a51a-c50d37c2e49c` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-11-27 08:10 |
-| Durée | 151.3 h |
-| Tours | 701 |
-| Messages | 3156 |
-| Appels d'outils | 1649 |
+| Durée | 222.1 h |
+| Tours | 732 |
+| Messages | 3334 |
+| Appels d'outils | 1751 |
 | Fichiers touchés | 45 |
-| Commandes | 1344 |
-| Sous-agents | 10 |
-| Commits | 135 |
+| Commandes | 1417 |
+| Sous-agents | 13 |
+| Commits | 150 |
 | Compactages de contexte | 4 |
 
 ## Objectifs déclarés
@@ -1457,6 +1457,68 @@
 **Tour 700** — quelle combinaison de touches pour accéder au bios?
 
 **Tour 701** — le rig a redémarré avec quelques changement au bios. vois-tu une différence
+
+**Tour 702** — le clavier était déjà branché sur un port bleu et fonctionnait. idem pour le hub des programmeurs fpga. tu peux voir le bios sur video5
+
+**Tour 703** — installe opencv au besoin. je fournirai le sudo en popup si tu en as besoin. bien que la capture soit hd, l'original vga du bios est probablement 640x480
+
+**Tour 704** — vas-y, mais affiche une fenêtre avec le contenu brut, puis décodé pour que je puisse interagir car je n'ai pas d'écran
+
+**Tour 705** — je voyais bien l'image dans vlc. il n'y a aucun bouton. J'aimerais une fenêtre graphique dans ton outil pour voir l'écran et l'interprétation ocr.
+
+**Tour 706** — non développe une petite application en rust qui affiche la vidéo et décode le texte correspondant
+
+**Tour 707** — c'est évident à l'oeil, le downscaling est désaligné. il faudrait utiliser une correction de phase et fréquence d'échantillon et enlever le rehaussement d'image car après-tou on est sur une pallete très limité dans un bios.
+
+**Tour 708** — le noir sur gris est encore flou. regénère les pixels avec la palette limitée pour qu'on ait une meilleure image pour nos captures d'écran dans la documentation
+
+**Tour 709** — oui
+
+**Tour 710** — la visibilité est meilleure, mais les couleurs sont importantes. Utilise la palette standard des permiers ordinateurs vga ou rgbi comme référence. pour ce qui est de l'image à droite il faut un meilleur ocr car c'est du garbage en ce moment
+
+**Tour 711** — c'est bien pour l'image. vois-tu la structure (matrice de caractère, régions, section scrollable et menus textuels)
+
+**Tour 712** — exactement! on va reconstituer les menus complets avec les détails cachés par les défilements et capturer l'ensemble pour une documentation propre et détaillée.
+
+**Tour 713** — je ne vois pas la fenêtre graphique et je n'ai pas d'écran
+
+**Tour 714** — fait. modifie le programme pour détecter le changement et continuer automatiquement
+
+**Tour 715** — fait, mais je ne devrais pas avoir à te le dire. tu n'as qu'a suivre l'écran
+
+**Tour 716** — ça va être trop long si on continue comme ça. fais une application complète de capture automatique avec des hash pour les noms de fichiers comme ça je n'aurai qu'a naviguer librement pour créer tous les fichiers nécessaires et tu pourras analyser l'ensemble ensuite pour reconstituer les menus complets sans la contrainte des dimensions de l'écran. consolide tout ce travail dans un repo séparé avec  … [109 caractères tronqués]
+
+**Tour 717** — en pallete réduite, j'aimerais avoir les couleurs d'origine, noir sur gris en option.
+
+**Tour 718** — J'ai vesoin dÀ'une fenêtre graphique car aucun écran n'est branché sur le rig
+
+**Tour 719** — J'ai fait le tour des menu bios. Prend l'ensemble des images et déplace ça et toute la documentation dans le repo du rig
+
+**Tour 720** — assure-toi que /home/stephane/Data13TB/stephane/GitHub/equipment-rig/ est assez complet juste assez dépersonalisé pour servire de référence pour reproduire nos expériences. ne pas hésiter à référer aux autres repos pour les détails FPGA et Drave, ou tout autre détails qui n'ont pas leur place directement dans le repo equipment. Compléter au besoin les autres repos pour éviter les doublons et référ … [16 caractères tronqués]
+
+**Tour 721** — compacte ton contexte et utilise des subagents pour continuer
+
+**Tour 722** — Agent 3cd82bb8-27ba-4890-9333-2f7eb02a2fb5 sent a message:  Bilan — renvois croisés equipment-rig ↔ FPGA-Stratix-V. Aucun commit, aucune modification hors Markdown (23 fichiers : 12 dans le rig, 11 dans FPGA-Stratix-V). Contrôle automatique des liens relatifs : 0 cassé (seul faux positif `references/storey-peak/README.md` avec `?raw=true`, valide sur GitHub).  FICHIERS MODIFIÉS — equipment-rig 1.  … [5625 caractères tronqués]
+
+**Tour 723** — Agent 66374671-2fba-41c9-bbd5-61a13090fa04 sent a message:  BIOS — reconstitution des menus terminée. Livrable : `docs/bios/menus.md` (+ `docs/bios/menus.json`, même données en JSON). Aucun autre fichier touché, rien committé (`git status` = seulement ces 2 fichiers non suivis).  CHIFFRES - 25 pages reconstituées, 316 items, 165 captures couvertes (tableau pages × captures = 165 lignes, avec hash  … [2574 caractères tronqués]
+
+**Tour 724** — j'ai vérifi. aucun changement à faire. Les ports sont tous à enable. Quoi d'autre à vérifier?
+
+**Tour 725** — normal que le réseau soit tombé, on était encore dans le bios. le système es démaré maintenant
+
+**Tour 726** — j'ai redémarré le rig après avoir installé des vieilles cartes pcie pour que toutes les slot soient occuppées. tu devrais donc voir 3 cartes graphiques et une carte raid en plus des 4 fpga
+
+**Tour 727** — je viens de redémarrer. essaie encore
+
+**Tour 728** — combien de voies actives sur les cartes présentes ? ensuite,part un subagent pour programmer les fpga avec le pcie adaptatif pour qu'on puisse énumérer le nombre de voies réelles par cartes.
+
+**Tour 729** — Agent 36134aff-e81f-4541-890f-1e7d15a7d59f sent a message:  RAPPORT — Programmation SRAM des 4 Storey Peak + énumération PCIe (rig gw-b856d, 2026-12-05)  VERDICT : 4/4 cartes programmées (0 erreur, 20 commandes SVF, 42,84–42,88 s chacune) ; 0/4 énumérée. Les 4 slots FPGA sont derrière des root ports ABSENTS de l'espace de configuration (fonctions jamais créées par le BIOS car aucun endpoint au POS … [6963 caractères tronqués]
+
+**Tour 730** — Background subagent 36134aff-e81f-4541-890f-1e7d15a7d59f finished and will do no further work unless you send it more. Its closing message: ⏵ Rapport final — synthèse des 4 programmations et diagnostic des slots  # Rapport — programmation SRAM des 4 Storey Peak et énumération PCIe  **Rig** `gw-b856d` (noyau 6.12.118), **2026-12-05 15:08–15:35**. Aucun commit, aucun document modifié.  ## Verdict  | … [7916 caractères tronqués]
+
+**Tour 731** — go
+
+**Tour 732** — finalement? quelles sont les voies pcie fonctionnelles sur les 8 slots?
 
 ## 2. Déroulé, étape par étape
 
@@ -8729,6 +8791,1056 @@ Le BIOS a donc **activé le contrôleur USB 3.0 (xHCI)** et, apparemment, désac
 
 Le fait que l'USB ait bougé prouve que tu es dans le bon BIOS et que les réglages s'appliquent. Dis-moi quelles pages tu vois (ou capture l'écran avec le VGA-USB) et on cible la bonne ligne — je peux te dire laquelle cocher d'après les libellés.
 
+### Tour 702 — le clavier était déjà branché sur un port bleu et fonctionnait. idem pour le hub des programmeurs fpga. tu peux voir le  … [15 caractères tronqués]
+
+*5 appels d'outils.* Actions notables :
+
+- bash — Capture BIOS screen from video5 to PNG
+- read_image
+- bash — Check OCR and imaging libraries
+- bash — Analyze captured BIOS image and render ASCII layout
+- bash — Commit capture script and update BIOS doc
+
+**Synthèse produite :**
+
+\## La capture marche — mais **mon modèle ne peut pas lire les images**
+
+Le convertisseur est bien vu : `/dev/video5` = **« USB3.0 capture »**, 1920×1080 YUYV. J'ai écrit un capture **sans dépendance** (`scripts/capture_vga.py`, V4L2 + PNG en Python stdlib), testé, et l'image est prête :
+
+- **`/tmp/bios.png`** (3,9 Mo, 1920×1080) — committé avec le script (`5b01dcc`) et documenté dans `docs/bios-rig.md` §7.
+- Analyse pixel : image valide (moyenne 112, min/max 0/255), **page de texte dense** (~30 lignes, bandeau de titre et séparateurs) — l'écran du setup, pas le menu principal.
+
+**Le blocage :** l'outil de lecture d'image répond *« model deepseek-flash does not declare image input »* — **je ne peux pas voir** `/tmp/bios.png` avec ce modèle. Ce n'est ni le câble ni la capture : c'est la capacité du modèle.
+
+**Trois façons de débloquer, par ordre de rapidité :**
+1. **Changer de modèle dans la session** pour un modèle image-capable → je lis `/tmp/bios.png` directement (le plus simple).
+2. **Installer un OCR** (ton mot de passe) : `sudo zypper install tesseract-ocr tesseract-ocr-eng` → j'extrais le texte de l'écran et je te dis exactement quoi régler.
+3. **Tu me dictes les libellés** de la page affichée (titre + 3–4 lignes) → je te guide immédiatement, sans dépendance.
+
+**Au passage, une correction** : le clavier et le hub fonctionnaient sur les ports **bleus**, alors que `hardware.md` dit « USB 3.0 désactivé ». Les ports bleus étaient donc câblés sur l'EHCI (ou en mode auto) — la ligne est à corriger, ta mesure prime sur la doc. C'est cohérent avec le changement observé : le BIOS a maintenant activé le **xHCI** (`00:14.0`), les EHCI ont disparu.
+
+**Dès que je peux lire l'écran** (modèle image, OCR, ou tes libellés), on cible la page **PCIe** : root ports PCH d'abord, `Above 4G` ensuite, sans toucher au PEG (la NIC).
+
+### Tour 703 — installe opencv au besoin. je fournirai le sudo en popup si tu en as besoin. bien que la capture soit hd, l'original vga … [33 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Capture at 640x480 and check console fonts
+- bash — OCR the BIOS screen via PSF font matching
+- bash — Fix PSF2 parser and OCR BIOS screen
+- bash — Rewrite and run VGA OCR
+
+**Synthèse produite :**
+
+\## La capture fonctionne — l'OCR, non, et je dois te dire pourquoi
+
+**Ce qui est acquis :**
+- La capture **native 640×480** est faite : `/tmp/bios640.png` (614 400 octets, 640×480 YUYV 1:1), et elle est plus propre que le 1080p upscalé.
+- `scripts/capture_vga.py` est committé (`5b01dcc`) ; il accepte la résolution : `python3 scripts/capture_vga.py /dev/video5 /tmp/bios640.png 640 480`.
+
+**Ce qui échoue :**
+1. **Mon modèle ne peut pas lire les images** — `read_image` répond « does not declare image input ». C'est la limite dure.
+2. **Mon OCR 8×16 par correspondance de police** (PSF console) donne du charabia : l'écran ne se projette pas sur une grille 80×30 en 8×16 à l'offset (0,0) — l'histogramme montre un **fond sombre avec texte clair** (25 % de pixels < 25, médiane 154), donc soit un thème sombre, soit un mode **graphique UEFI** (640×480 redimensionné depuis 720×400 ou 800×600), pas le mode texte VGA classique.
+
+**Ce que je propose, par ordre d'efficacité :**
+1. **Basculer la session sur un modèle image-capable** → je lis `/tmp/bios640.png` directement ; c'est 10 secondes et ça règle tout.
+2. **Tesseract** (l'OCR, pas OpenCV) : `sudo zypper install tesseract-ocr tesseract-ocr-eng` — avec ton sudo, je lance `tesseract /tmp/bios640.png stdout -l eng` et j'obtiens le texte. **OpenCV ne lit pas de texte** ; il ne servirait qu'au prétraitement (seuillage, redressement), et PIL+numpy font déjà ça.
+3. **Tu me dictes** le titre de la page et les 3–4 lignes visibles → je te guide immédiatement (root ports PCH, Above 4G, sans toucher au PEG).
+
+**Note** : l'écran semble être une page de setup (texte dense, ~29 lignes) — si tu me dis son titre (ou si tu passes sur un modèle image), je te donne la ligne exacte à changer.
+
+### Tour 704 — vas-y, mais affiche une fenêtre avec le contenu brut, puis décodé pour que je puisse interagir car je n'ai pas d'écran
+
+*7 appels d'outils.* Actions notables :
+
+- bash — OCR both polarities and show raw then decoded
+- bash — Install RapidOCR and decode the BIOS capture
+- job_output
+- bash — Use headless OpenCV and run OCR
+- bash — Diagnose OCR result structure and image content
+- bash — OCR the three bands and check contrast structure
+
+**Synthèse produite :**
+
+\## Brut → décodé : l'écran capturé est du **bruit**, pas le BIOS
+
+**BRUT — les pixels de `/tmp/bios640.png` (640×480 natif) :**
+
+```
+moyenne 119,3   ·   sombre (<60) 32,2 %   ·   clair (>200) 4,6 %
+lignes à fort contraste local : 452 / 480
+colonnes à fort contraste local : 640 / 640
+```
+
+Ce n'est pas une page de texte : un écran BIOS a des zones **uniformes** (fond) et des lignes de glyphes nettes ; ici **tout** est à fort contraste — c'est un champ de bruit analogique.
+
+**DÉCODÉ — l'OCR (RapidOCR, sur le 1080p et le 640) :**
+
+```
+bloc 1 : « 203 »          (confiance 0,59)
+bloc 2 : « 300030337 »    (confiance faible, dans la bande haute)
+milieu / bas : 0 bloc
+```
+
+« 203 » et « 300030337 » sont les **incrustations OSD du convertisseur** (compteur de trames / « no signal »), pas du texte du BIOS.
+
+**Conclusion : le convertisseur VGA-USB ne reçoit pas le signal du rig.** Il affiche son écran de veille bruité avec un compteur. Trois causes possibles, à vérifier dans l'ordre :
+
+1. **L'entrée du convertisseur** : beaucoup de ces boîtiers ont VGA **et** HDMI **et** AV, avec un bouton de sélection — il est peut-être resté sur une autre entrée.
+2. **Le câble VGA** : mal vissé côté rig ou côté convertisseur (le signal analogique est sensible).
+3. **La sortie VGA du rig** : c'est l'iGPU (`00:02.0`) ; si le BIOS est réglé pour sortir ailleurs (ou si l'écran est en veille DPMS), il n'y a rien à capturer. Un appui sur une touche du clavier du rig réveille l'affichage.
+
+**Dès que le signal est bon**, je relance la capture et je te donne le texte décodé — et si tu veux, je peux lancer une **boucle de capture + OCR toutes les 2 s** qui affiche chaque nouvel écran : tu redémarres, tu navigues au clavier, et je te lis les pages au fur et à mesure (tu n'as pas besoin d'écran).
+
+Dis-moi quand tu as vérifié l'entrée/le câble, ou si tu préfères que je lance la boucle tout de suite pour qu'on voie le moment où le signal arrive.
+
+### Tour 705 — je voyais bien l'image dans vlc. il n'y a aucun bouton. J'aimerais une fenêtre graphique dans ton outil pour voir l'écra … [26 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Capture MJPEG and check JPEG decode
+- bash — Capture 30 frames warm-up and OCR
+- job_output
+- bash — Check VLC holding the device and files
+
+**Synthèse produite :**
+
+\## Le point exact : ma capture V4L2 rate les premières trames, VLC les jette — d'où la différence
+
+**Ce que j'ai vérifié :** le périphérique est **libre** (pas de VLC qui le tient), `/dev/video5` répond, et la capture sort bien 614 400 octets en 640×480 YUYV — mais c'est la **première trame**, qui est du bruit sur ces boîtiers. VLC, lui, stream en continu et **jette** ces trames jusqu'à la première valide : c'est pour ça que tu vois l'image et moi du bruit. Mon script de « warm-up » (jeter 30 trames) a un bug (double `QBUF`) et n'a pas produit d'image — je le corrige.
+
+**Le chemin le plus court pour que je lise l'écran maintenant :** dans VLC, sur la vue en direct, **`Ctrl+Alt+S`** (*Video → Take Snapshot*). VLC enregistre un PNG propre (dossier des snapshots, souvent `~/Pictures` ou `/tmp`). Donne-moi le chemin, je le passe à l'OCR et je te restitue **le texte décodé** — c'est le même résultat que la fenêtre, sans dépendre de ma capture.
+
+**Pour la fenêtre graphique que tu demandes** (image + interprétation OCR), je la construis en Tkinter dans `equipment-rig/scripts/vga_viewer.py` : capture corrigée (une seule file, 30 trames jetées, la dernière gardée), image à gauche, texte OCR à droite, rafraîchissement toutes les 2 s, lancement sur `DISPLAY=:0`. Elle sera visible sur ton écran comme VLC — mais je veux d'abord une trame valide (celle de VLC) pour valider l'OCR avant de lancer la boucle.
+
+Dis-moi le chemin du snapshot VLC (ou ferme VLC et je relance ma capture corrigée), et je te donne l'écran décodé immédiatement.
+
+### Tour 706 — non développe une petite application en rust qui affiche la vidéo et décode le texte correspondant
+
+*22 appels d'outils.* Actions notables :
+
+- bash — Create Rust VGA viewer project
+- bash — Download OCR models and build Rust viewer
+- job_output
+- bash — Fix rten version, fetch release models, rebuild
+- bash — Find real OCR model download URLs
+- bash — Read ocrs-models README for model URLs
+- bash — Download HF models, fix load, rebuild
+- bash — Find ImageSource path and HF model files
+- bash — Read ocrs API and download correct models
+- bash — Fix tensor API and rebuild viewer
+- bash — Final build and launch VGA viewer
+- bash — Fix rten-tensor name, build and launch
+- bash — Use nd_view and build/launch
+- bash — Import AsView trait and build/launch
+- … et 1 autres
+
+**Synthèse produite :**
+
+\## La visionneuse Rust tourne — fenêtre ouverte sur `DISPLAY=:0`
+
+**Le processus est vivant** (pid `3795569`) : `./target/release/vga-viewer /dev/video5 …/models`.
+
+**Ce qu'elle fait :**
+- **À gauche** : la vidéo de `/dev/video5` en **640×480 YUYV** (le format natif du boîtier), avec **20 trames de chauffe jetées** — c'est ce qui corrige le bruit de la première trame.
+- **À droite** : un panneau de 320 px avec le **texte décodé par l'OCR**, en police bitmap 8×8, rafraîchi toutes les ~45 trames (~2 s). `Échap` pour quitter.
+- **OCR 100 % Rust** : `ocrs` + `rten`, modèles téléchargés depuis Hugging Face (`text-detection-ssfbcj81.rten` 2,5 Mo, `text-rec-checkpoint-s52qdbqt.rten` 9,3 Mo), chargés par `Model::load` ; l'inférence tourne dans un **fil séparé** pour ne pas bloquer l'affichage.
+
+**Le projet** (committé `2d73367` dans `equipment-rig`) :
+```
+tools/vga-viewer/
+├── Cargo.toml        (v4l, minifb, ocrs, rten, rten-tensor, font8x8)
+├── src/main.rs       (capture V4L2 → YUYV→RGB → minifb + fil OCR)
+├── run.sh            (télécharge les modèles si absents, compile, lance)
+└── models/           (gitignoré, 12 Mo)
+```
+Lancement : `cd tools/vga-viewer && ./run.sh` (ou `cargo build --release` puis le binaire).
+
+**Si la fenêtre n'apparaît pas** : vérifie `DISPLAY=:0` et le log `/tmp/vga-viewer.log` ; le périphérique doit être libre (fermer VLC). Le texte OCR s'affiche à droite dès la première inférence (~2–3 s après le démarrage).
+
+Tu peux maintenant te placer sur l'écran du BIOS : la vidéo à gauche, le texte reconnu à droite — dis-moi ce que tu lis (ou ce que l'OCR affiche) et on cible les réglages PCIe.
+
+### Tour 707 — c'est évident à l'oeil, le downscaling est désaligné. il faudrait utiliser une correction de phase et fréquence d'échant … [103 caractères tronqués]
+
+*8 appels d'outils.* Actions notables :
+
+- bash — Enumerate V4L2 controls and native frame sizes
+- bash — Enumerate controls and sizes (fixed)
+- bash — Compare 800x600, 720x480, 640x480 captures with OCR
+- job_output
+- bash — Free device, compare modes with proper mmap
+- bash — Dump decoded BIOS and relaunch viewer at 800x600
+
+**Synthèse produite :**
+
+\## L'écran du BIOS est décodé — et la fenêtre tourne en 800×600
+
+**Le décodage est propre** (53 blocs, mode 800×600 ; la correction venait du **mmap correct + 12 trames de chauffe** — la première trame était du bruit) :
+
+```
+Aptio Setup Utility - Copyright (C) 2020 American Megatrends, Inc.
+Main   Advanced   Chipset   Security   Boot   Save & Exit
+
+BIOS Information
+  BIOS Vendor        American Megatrends
+  Core Version       5.010
+  Compliancy         UEFI 2.4; PI 1.3
+  Project Version    B85-K 0.01 x64
+Processor Information
+  Name               Haswell
+  Brand string       Intel(R) Celeron(R) CPU G1840 @ 2.80GHz
+  Frequency          2800 MHz
+  Number of CPUs     2Core(s) / 2Thread(s)
+  GT Info            GT1 (700 MHz)
+  Total Memory       8192 MB (DDR3)
+  Memory Frequency   1333 MHz
+PCH Information
+  Name               LynxPoint   ·   PCH SKU  588
+```
+
+**La fenêtre Rust est relancée** (pid `3820599`, `/dev/video5`, 800×600) : vidéo à gauche, texte OCR à droite, `Échap` pour quitter. Elle est committée (`2d73367`) ; le passage en 800×600 reste à committer.
+
+**Ce que tu peux faire maintenant au clavier du rig** (je lis l'écran via l'OCR au fur et à mesure) :
+
+1. **`→`** jusqu'à l'onglet **Advanced**.
+2. Chercher **« PCI Subsystem Settings »** (Above 4G Decoding, bifurcation) ou **« PCIe Configuration »** (les slots PCIE1–8) ou **« PCH-IO Configuration » → « PCI Express Configuration »** (les root ports).
+3. Régler : **root ports PCH 3–6 → Enabled**, **Above 4G Decoding → Enabled** ; **ne pas toucher au PEG** (la NIC, seul lien réseau).
+4. **F10** pour sauver.
+
+Dis-moi quand tu es sur **Advanced** (ou envoie-moi le texte que l'OCR affiche) et je te dis la ligne exacte à changer — la fenêtre te montre le retour en direct.
+
+### Tour 708 — le noir sur gris est encore flou. regénère les pixels avec la palette limitée pour qu'on ait une meilleure image pour no … [40 caractères tronqués]
+
+*2 appels d'outils.* Actions notables :
+
+- bash — Quantize BIOS capture to limited palette
+- bash — Remap to black on gray and commit doc captures
+
+**Synthèse produite :**
+
+\## Captures régénérées en **noir sur gris**, palette réduite à 2 niveaux
+
+**Le diagnostic de la palette** (median cut sur la capture 800×600) :
+
+- Le fond est un gris **`#9E9E9E`** (154–160).
+- Le « noir » du BIOS est capté en **bleu sombre `#242484`** (36, 36, 132) — c'est le décalage couleur du boîtier VGA-USB, pas le vrai noir.
+- Les pixels de texte représentent **14,5 %** de l'image (69 642 / 480 000).
+
+**La régénération** : après median cut 4 couleurs **sans dithering**, je remappe la composante bleue (le texte) vers le **noir pur `#000000`** et le fond vers le gris `#9E9E9E`. Résultat : **2 couleurs**, bords nets, plus d'anti-aliasing — fidèle à la palette réelle du BIOS.
+
+**Livré et committé** (`f15b6fe`) :
+
+| Fichier | Contenu |
+|---|---|
+| `equipment-rig/docs/captures/bios-main-800x600.png` (14 Ko) | Page **Main**, 800×600, noir sur gris, 2 niveaux |
+| `equipment-rig/docs/captures/bios-main-2x.png` (21 Ko) | ×2 nearest, pour la lisibilité |
+
+Et la section **`## 9. Captures`** dans `docs/bios-rig.md` documente la méthode (capture 800×600 YUYV, 12 trames de chauffe, median cut, remappage du bleu).
+
+**Ce qui reste vrai pour la netteté** : le boîtier n'a **ni netteté ni phase** réglables (seulement luminosité/contraste/saturation/teinte) ; le gain vient du **mode 800×600** (le plus proche du signal), de la **chauffe** (les premières trames sont du bruit) et de la **quantification**. L'OCR lit toujours 53 blocs sur l'image quantifiée — la palette n'a rien cassé.
+
+La fenêtre Rust (800×600, pid `3820599`) continue d'afficher la vidéo et le texte en direct ; si tu veux, je peux y appliquer le même remappage 2 niveaux pour que l'affichage soit net à l'écran aussi — dis-moi et je le patche.
+
+### Tour 709 — oui
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Apply 2-level palette in viewer and relaunch
+
+**Synthèse produite :**
+
+\## La visionneuse affiche maintenant en **noir sur gris**, en direct
+
+**Le remappage appliqué** (commit `4736cec`) : après la conversion YUYV→RGB, chaque pixel est réduit par sa luminance —
+
+```
+l = (299·R + 587·V + 114·B) / 1000
+l < 100  → noir pur (0,0,0)        (le texte, que le boîtier capte en bleu sombre)
+sinon    → gris #9E9E9E            (le fond)
+```
+
+C'est le même traitement que les captures de la doc, mais **à chaque trame** : le décalage bleu du boîtier est annulé, les bords anti-aliasés disparaissent, et l'OCR travaille sur l'image binaire — donc plus nette.
+
+**La fenêtre est relancée** (pid `3827978`) : vidéo 800×600 à gauche en noir/gris, panneau OCR à droite, `Échap` pour quitter. `run.sh` reconstruit et relance si besoin.
+
+**État des livrables** (repo `equipment-rig`) :
+- `tools/vga-viewer/` — l'application Rust (v4l2 + minifb + ocrs), capture 800×600, 20 trames de chauffe, palette 2 niveaux, OCR en fil séparé.
+- `docs/captures/bios-main-800x600.png` et `-2x.png` — les captures doc, noir sur gris.
+- `docs/bios-rig.md` §9 — la méthode de capture et de remappage.
+- Commits : `2d73367` (app), `f15b6fe` (captures), `4736cec` (palette en direct).
+
+Tu peux maintenant naviguer au clavier du rig ; la fenêtre te montre l'écran net et le texte reconnu. Dis-moi quand tu es sur **Advanced** (ou **Chipset**) et je te guide vers les root ports PCH et Above 4G.
+
+### Tour 710 — la visibilité est meilleure, mais les couleurs sont importantes. Utilise la palette standard des permiers ordinateurs vg … [120 caractères tronqués]
+
+*1 appels d'outils.* Actions notables :
+
+- bash — VGA 16-color palette and better OCR, rebuild
+
+**Synthèse produite :**
+
+\## Palette VGA 16 couleurs appliquée, OCR retravaillé
+
+**La palette** (commit `f02f044`) est maintenant la **palette VGA/EGA standard** (16 couleurs, 0xAA=170 / 0x55=85) :
+
+| | | | |
+|---|---|---|---|
+| noir `#000000` | bleu `#0000AA` | vert `#00AA00` | cyan `#00AAAA` |
+| rouge `#AA0000` | magenta `#AA00AA` | brun `#AA5500` | gris clair `#AAAAAA` |
+| gris foncé `#555555` | bleu clair `#5555FF` | vert clair `#55FF55` | cyan clair `#55FFFF` |
+| rouge clair `#FF5555` | magenta clair `#FF55FF` | jaune `#FFFF55` | blanc `#FFFFFF` |
+
+Chaque pixel est ramené à la **couleur la plus proche** via une **LUT 32×32×32** précalculée (rapide). Résultat sur l'écran Aptio : le fond devient le **gris clair `#AAAAAA`**, le texte le **bleu `#0000AA`**, les surlignages le blanc/bleu — les couleurs authentiques, plus le gris plat.
+
+**L'OCR** a été corrigé sur deux points :
+1. Il reçoit désormais l'**image d'origine** (non quantifiée) — l'anti-aliasing aide le modèle ;
+2. Elle est **agrandie ×2** (1600×1200) avant l'inférence, ce qui aide la reconnaissance des petits glyphes.
+
+La fenêtre est relancée (pid `3829842`, titre « VGA + OCR (palette VGA 16) ») ; le panneau de droite se met à jour toutes les ~45 trames.
+
+**Dis-moi ce que le panneau affiche maintenant** : si c'est encore du charabia, le repli est prêt — le **RapidOCR Python** (déjà dans `/tmp/ocrvenv`) a lu la même capture avec **53 blocs propres** (« Aptio Setup Utility », « BIOS Information », « Haswell »…) ; on peut le brancher en sidecar (le Rust affiche, le Python reconnaît) sans perdre la fenêtre.
+
+### Tour 711 — c'est bien pour l'image. vois-tu la structure (matrice de caractère, régions, section scrollable et menus textuels)
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Analyze BIOS screen structure from pixels
+
+**Synthèse produite :**
+
+\## Oui — la structure se lit dans les coordonnées de l'OCR et les projections
+
+**La matrice de caractères.** Les blocs OCR tombent sur une grille régulière :
+
+- **Pas de ligne : 19 px** (y = 83, 102, 121, 140… dans une section ; les écarts plus grands = séparateurs de sections).
+- **Pas de colonne : 8 px** → **100 colonnes × 31 lignes** pour 800×600.
+- Trois colonnes de texte : **labels x ≈ 22**, **valeurs x ≈ 317**, **aide/légende x ≈ 534**.
+
+**Les régions** (bandes mesurées) :
+
+```
+ y 0–43     en-tête      « Aptio Setup Utility – © 2020 AMI »
+ y 25–43    barre        Main  Advanced  Chipset  Security  Boot  Save & Exit
+ y 43–557   contenu      colonne labels   colonne valeurs   colonne aide
+ y 557–600  pied         « Version 2.18.1263 … »
+```
+
+Détail du contenu : **BIOS Information**, **Processor Information** (Haswell, G1840, 2 cœurs, 8192 MB DDR3), **PCH Information** (LynxPoint, SKU 588) — chaque section a son titre en gras et ses paires label/valeur alignées sur la grille.
+
+**La section scrollable.** Le bord droit (x 760–800) présente **4 colonnes pleines** et **20,3 % de remplissage** : c'est la **barre de défilement** de la liste Aptio (piste + curseur), avec les flèches haut/bas. Elle n'apparaît que si le contenu dépasse la zone visible — sur la page *Main* elle est discrète, sur *Advanced* elle sera nette.
+
+**Les menus textuels.** La barre d'onglets (6 entrées) et la **légende clavier** en bas à droite (`+ + : Select Screen`, `Enter: Select`, `F1: General Help`, `F2: Previous Values`, `F9: Optimized Defaults`, `F10: Save & Exit`, `Esc: Exit`) — tous détectés.
+
+**Ce qu'on peut en faire** (la suite logique) : ajouter à la visionneuse une **couche structurelle** — détection de la grille, des régions, de la barre d'onglets et de la barre de défilement — et **OCR par région** (le label et la valeur séparément), ce qui donnera un vrai « modèle de l'écran » au lieu d'un sac de blocs. C'est aussi ce qui permettra de **piloter le BIOS** (savoir où est le curseur, quelle section est ouverte) pour la documentation. Dis-moi si je l'implémente.
+
+### Tour 712 — exactement! on va reconstituer les menus complets avec les détails cachés par les défilements et capturer l'ensemble pou … [40 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Start BIOS screen crawler and show first page
+- job_output
+- bash — Check crawler status and first page
+- bash — Wait and check crawler first page
+
+**Synthèse produite :**
+
+\## Le crawler tourne, la première page n'est pas encore sortie
+
+**État :**
+- `scripts/bios_crawl.py` est lancé (pid `3833344`) : capture V4L2 800×600, 15 trames de chauffe, déduplication par hash du texte, archive `docs/bios/pages/page_NNN.png` (+ `.txt` trié par coordonnées).
+- La visionneuse Rust a été arrêtée pour libérer `/dev/video5` (elle le tenait — c'est pour ça que les captures précédentes échouaient avec `EBUSY`).
+- Le log `/tmp/bios_crawl.log` est encore **vide** : l'initialisation de RapidOCR (chargement des modèles ONNX) + les 15 trames de chauffe prennent de l'ordre de la minute. Si rien n'apparaît, la prochaine vérification est `fuser /dev/video5` (périphérique encore tenu) et le redémarrage du crawler avec un log verbeux.
+
+**Le protocole de reconstitution** (celui qu'on va suivre) :
+1. **Tu navigues au clavier du rig** (flèches, Entrée, `+`/`-`, `Échap`, `F10`) — chaque **nouvel écran** est archivé automatiquement et je te le restitue en texte structuré (labels/valeurs/positions).
+2. **Les sections scrollables** : tu descends dans la liste (`↓`), je capture chaque position, et on **fusionne les items** dans l'ordre pour obtenir la page complète, au-delà de ce que l'écran montre.
+3. **Les menus** : on parcourt les 6 onglets (`Main`, `Advanced`, `Chipset`, `Security`, `Boot`, `Save & Exit`) et leurs sous-pages ; chaque écran est capturé en PNG (palette VGA 16, noir sur gris) + texte OCR.
+4. **La documentation finale** : `equipment-rig/docs/bios/` avec l'arbre complet des menus, les valeurs/défauts, les captures par page et la méthode — pour que le réglage PCIe (root ports PCH, Above 4G) soit documenté et reproductible.
+
+**Pour avancer maintenant** : appuie sur **`→`** pour passer à l'onglet **Advanced** (le crawler captera le nouvel écran) — ou dis-moi de relancer/verifier le crawler d'abord.
+
+### Tour 713 — je ne vois pas la fenêtre graphique et je n'ai pas d'écran
+
+*8 appels d'outils.* Actions notables :
+
+- bash — One-shot capture and OCR of current screen
+- job_output
+- bash — Kill crawler by PID and run one-shot OCR
+- bash — Capture and OCR current screen
+- bash — Fix mask to dark text and re-OCR
+
+**Synthèse produite :**
+
+\## Écran courant : page **Main** — la lecture est complète (52 blocs)
+
+Le problème des 12 blocs venait du **masque** : il ne gardait que le texte **bleu** (en-tête, onglet, légende) et effaçait le texte **noir** du contenu. Corrigé (tout le texte sombre), voici l'écran :
+
+```
+Aptio Setup Utility – © 2020 AMI
+Main | Advanced  Chipset  Security  Boot  Save & Exit
+
+BIOS Information
+  BIOS Vendor        American Megatrends
+  Core Version       5.010
+  Compliancy         UEFI 2.4; PI 1.3
+  Project Version    B85-K 0.01 x64
+Processor Information
+  Name               Haswell
+  Brand string       Intel(R) Celeron(R) CPU G1840 @ 2.80GHz
+  Frequency          2800 MHz
+  Processor ID       306c3
+  Number of CPUs     2Core(s) / 2Thread(s)
+  GT Info            GT1 (700 MHz)
+  IGFX VBIOS         1030
+  Memory RC Version  1.8.0.3
+  Total Memory       8192 MB (DDR3)
+  Memory Frequency   1333 MHz
+PCH Information
+  Name               LynxPoint
+  PCH SKU            588
+Version 2.18.1263 – © 2020 AMI
+Légende : + − Select Screen · ↑↓ Select Item · Enter: Select · +/−: Change Opt. · F1 Help · F2 Previous · F9 Defaults · F10 Save & Exit · Esc Exit
+```
+
+**Navigation (tu es au clavier, moi je lis l'écran)** : appuie sur **`→`** pour passer à l'onglet **Advanced**. Dis-le-moi (ou « c'est fait ») et je relance la capture : je te donnerai la page **Advanced** en texte, et on y cherchera **PCI Subsystem Settings / PCH-IO Configuration** pour les root ports et Above 4G.
+
+**Note pour la suite** : le crawler (`scripts/bios_crawl.py`) utilise encore l'ancien masque bleu ; je le corrigerai avec le même `sum < 300` avant de relancer la campagne de captures pour la doc. Le one-shot actuel (`/tmp/oneshot.py`) est correct — c'est lui qui produit les pages.
+
+### Tour 714 — fait. modifie le programme pour détecter le changement et continuer automatiquement
+
+*2 appels d'outils.* Actions notables :
+
+- bash — Auto-detect screens crawler and start it
+- job_output
+
+**Synthèse produite :**
+
+\## Page 001 archivée automatiquement — tu es sur **Advanced**
+
+Le crawler détecte et archive tout seul. Écran courant :
+
+```
+Aptio Setup Utility – © 2020 AMI
+Main   Advanced   Chipset   Security   Boot   Save & Exit
+        ↑ sélectionné : ACPI Settings
+
+CPU Configuration Parameters        ← aide de l'item sélectionné
+  ACPI Settings
+  RTC Power On Configuration
+  SATA Configuration
+  CSM Configuration
+  NVMe Configuration
+  USB Configuration
+  … (liste scrollable : la suite est en dessous)
+Légende : + − Select Screen · ↑↓ Select Item · Enter: Select · F1 Help · F2 Previous · F9 Defaults · F10 Save & Exit · Esc Exit
+```
+
+La liste s'arrête à **USB Configuration** à l'écran : les entrées **PCI Subsystem Settings**, **PCH-IO Configuration** (et les autres) sont **sous la ligne de flottaison** — c'est exactement la section scrollable à reconstituer.
+
+**Fais `↓`** (une ou deux fois) pour faire défiler la liste. Le crawler captera la nouvelle vue en **page 002** automatiquement — dis-moi « scrollé » et je te donne la suite de la liste. On cherchera **PCI Subsystem Settings** (Above 4G, bifurcation) et **PCH-IO Configuration → PCI Express Configuration** (root ports 3–6).
+
+### Tour 715 — fait, mais je ne devrais pas avoir à te le dire. tu n'as qu'a suivre l'écran
+
+*3 appels d'outils.* Actions notables :
+
+- bash — Read latest crawled BIOS pages
+- bash — Finer hash crawler restart and follow screen
+- job_output
+
+**Synthèse produite :**
+
+\## Je suis l'écran — page courante : **Advanced**, sélection sur *RTC Power On Configuration*
+
+L'empreinte fine (80×60) détecte maintenant le **curseur** : le `↓` a déplacé la sélection d'une ligne, et l'aide à droite a changé —
+
+```
+Advanced
+  ACPI Settings
+  RTC Power On Configuration     ← sélectionné
+  SATA Configuration
+  CSM Configuration
+  NVMe Configuration
+  USB Configuration
+Aide : "Enable system to wake from S5 using RTC alarm"
+```
+
+**Conclusion importante** : cette liste ne fait que **6 entrées** et **ne défile pas** — il n'y a **pas** de *PCI Subsystem Settings* dans *Advanced* sur cette carte. Les réglages PCIe sont donc dans l'onglet **Chipset** (typiquement *PCH-IO Configuration → PCI Express Configuration*, et *System Agent → PCI Express* pour le PEG).
+
+**Fais `→`** pour passer sur **Chipset** : le crawler captera la nouvelle page (le changement est franc, il sera détecté), et je te la restitue. Je n'ai plus besoin que tu me dises quand — je lis le journal du crawler à chaque étape.
+
+*Note technique* : au redémarrage le crawler a repris à `page_001` et écrasé l'ancienne ; je corrige la numérotation pour qu'il reprenne au **max existant** (aucune perte d'archive).
+
+### Tour 716 — ça va être trop long si on continue comme ça. fais une application complète de capture automatique avec des hash pour le … [389 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Create public bios-menu-capture repo and push
+- bash — Set identity, commit and push public repo
+- bash — Start consolidated tool and show first capture
+- job_output
+
+**Synthèse produite :**
+
+\## Le repo public est créé et l'outil consolidé tourne
+
+**Dépôt :** **https://github.com/stephanedenis/bios-menu-capture** — **public**, MIT, commit `196d52f`.
+
+```
+bios-menu-capture/
+├── bios_capture.py     # l'outil complet (V4L2 + empreinte perceptuelle + OCR + hash)
+├── README.md           # principe, install, usage, format de sortie, reconstruction des menus
+├── requirements.txt    # rapidocr-onnxruntime, pillow, numpy
+├── LICENSE             # MIT
+└── .gitignore          # captures/ ignorées
+```
+
+**Le fonctionnement demandé est en place :**
+- **Empreinte perceptuelle 80×60** → détecte tout changement (page, sélection, aide) malgré le bruit analogique ;
+- **stabilisation** 0,7 s avant OCR (pas de transitions) ;
+- **noms de fichiers hashés** : `captures/<sha256>.png` + `.txt` + `.json` (blocs avec coordonnées) + `manifest.json` ;
+- **zéro doublon** : un écran déjà vu n'est jamais réécrit ;
+- tu navigues **librement** ; `Ctrl-C` arrête, les fichiers restent.
+
+**Première capture (page courante) — tu es sur l'onglet *Chipset* :**
+
+```
+Aptio Setup Utility – © 2020 AMI
+Main  Advanced  Chipset  Security  Boot  Save & Exit
+   → sélection : System Agent (SA) Configuration
+      aide : "System Agent (SA) Parameters"
+      PCH-IO Configuration
+```
+
+**La suite est dans PCH-IO Configuration** (Entrée) → *PCI Express Configuration* → les **root ports PCH 3–6**. Le *System Agent (SA) Configuration* contient le PEG (bifurcation x8x8). Navigue : le crawler capture tout, et je reconstituerai l'arbre complet depuis les `.json` (les coordonnées permettent de fusionner les vues défilées, sans la contrainte de l'écran).
+
+### Tour 717 — en pallete réduite, j'aimerais avoir les couleurs d'origine, noir sur gris en option.
+
+*2 appels d'outils.* Actions notables :
+
+- bash — Add VGA palette default and mono option, push, restart
+- job_output
+
+**Synthèse produite :**
+
+\## Palette appliquée — couleurs d'origine par défaut, `--mono` en option
+
+**Poussé sur le repo public** (`8671f1e`) : https://github.com/stephanedenis/bios-menu-capture
+
+- **Défaut** : l'image est ramenée à la **palette VGA/EGA 16 couleurs** (LUT 32×32×32, couleur la plus proche) — on retrouve le **gris du fond, le bleu du texte, le blanc des surlignages** : les couleurs d'origine du BIOS.
+- **`--mono`** : la version **noir sur gris** à 2 niveaux (seuil sur la somme RGB), comme avant.
+- Le README documente l'option ; le manifeste et les noms hashés ne changent pas.
+
+**Le crawler tourne avec la palette couleurs** et vient de capturer ton nouvel écran :
+
+```
+Chipset
+  System Agent (SA) Configuration
+* PCH-IO Configuration          ← sélectionné (le * est le curseur)
+Aide : System Agent (SA) Parameters
+```
+
+**Fais `Entrée`** sur *PCH-IO Configuration* : tu devrais voir apparaître **PCI Express Configuration** (et les root ports 1–8, dont 3/4/5/6 pour nos slots x1). Le crawler capte à chaque changement ; je lis les captures et je te donne la page.
+
+*Remarque* : le hash du fichier est calculé sur l'image brute, donc un même écran capturé en couleurs puis en `--mono` réécrit le même `.png` — c'est voulu (un écran = un fichier). Si tu veux conserver les deux versions, on ajoutera le mode au nom (`<hash>-color.png` / `<hash>-mono.png`).
+
+### Tour 718 — J'ai vesoin dÀ'une fenêtre graphique car aucun écran n'est branché sur le rig
+
+*5 appels d'outils.* Actions notables :
+
+- bash — Create web viewer, push, launch and test
+- job_output
+- bash — Fix hash-size parsing and test web viewer
+- bash — Fix last loop, restart web viewer, give URL
+
+**Synthèse produite :**
+
+\## Visionneuse web prête — aucun écran requis sur le rig
+
+**Ouvre dans n'importe quel navigateur :**
+
+\# http://192.168.1.101:8080/
+
+Tu y verras :
+- **l'image live** du BIOS (800×600, **palette VGA 16 couleurs** = couleurs d'origine, rafraîchie ~1,4 Hz) ;
+- **le texte OCR** en dessous, mis à jour automatiquement ;
+- les écrans stables sont archivés dans `captures/<hash>.png/.txt` (mêmes noms hashés, zéro doublon).
+
+**Ce qui a été fait :**
+- `bios_view.py` — la visionneuse web (HTTP stdlib, image JPEG + `/text`), dans le repo public ;
+- `view.html` — la page (image + OCR, rafraîchissement JS) ;
+- README complété (section « Visionneuse web ») ;
+- commits `74a96f9` et précédents poussés sur **https://github.com/stephanedenis/bios-menu-capture**.
+
+**Écran courant** (déjà dans `/text`) : onglet **Chipset**, sélection sur **PCH-IO Configuration** — celle qui contient *PCI Express Configuration* et les root ports.
+
+**Si le navigateur ne charge pas la page** : c'est le pare-feu de hauru sur le port 8080 (la machine est en 192.168.1.101, le serveur écoute sur 0.0.0.0) — il faut ouvrir 8080/tcp (ou passer par un tunnel SSH : `ssh -L 8080:127.0.0.1:8080 stephane@192.168.1.101`).
+
+**La suite** : appuie sur **Entrée** sur *PCH-IO Configuration* → *PCI Express Configuration* ; la page se met à jour dans le navigateur, et je lis `/text`/les captures pour te guider vers les **root ports 3–6** et *Above 4G*.
+
+### Tour 719 — J'ai fait le tour des menu bios. Prend l'ensemble des images et déplace ça et toute la documentation dans le repo du rig
+
+*2 appels d'outils.* Actions notables :
+
+- bash — Move captures and docs to rig repo, generate index
+- bash — Verify rig repo and group captures by tab/page
+
+**Synthèse produite :**
+
+\## Tout est dans `equipment-rig` — et les pages PCIe sont bien dans la moisson
+
+**Déplacé et committé** (`9b6bc91`, remote `git@github.com:stephanedenis/equipment-rig.git`, poussé) :
+
+```
+equipment-rig/
+└── docs/
+    ├── bios-rig.md              # les réglages BIOS à appliquer (root ports, Above 4G, bifurcation)
+    └── bios/
+        ├── README.md            # méthode + index des écrans + rappel des réglages PCIe
+        └── captures/            # 165 écrans : <sha256>.png (palette VGA 16) + .txt + .json
+\                                 # + manifest.json
+```
+
+**La reconstitution est amorcée** : les 165 captures se regroupent en **56 pages distinctes**, et les pages qui nous intéressent sont là :
+
+| Page | Captures |
+|---|---|
+| **PCI Express Root Port 1** (et suivants) | **16** |
+| **PEG Port Configuration** | 10 + 5 |
+| **PCI Express Configuration** | 6 + 3 |
+| PEG0 | 2 |
+| System Agent Bridge / Graphics Configuration | 3 + 6 |
+| Advanced : CSM, SATA, ACPI, USB | 4–7 |
+| Chipset : Memory Information, PCH Azalea, USB | 3–6 |
+
+**Les root ports PCH sont donc documentés** — c'est exactement ce qu'il fallait pour activer les slots x1. La prochaine étape (l'analyse complète) : fusionner les vues d'une même page prises à des défilements différents, à partir des **coordonnées** des blocs OCR (`<hash>.json`), pour produire l'arbre complet des menus et les valeurs par défaut — le tout écrira dans `docs/bios/menus.md`.
+
+**Ménage à faire** : deux prototypes traînent non suivis dans le repo du rig (`scripts/bios_crawl.py`, `scripts/ocr_vga.py`) — l'outil consolidé est dans le repo public `bios-menu-capture`, je peux les supprimer pour éviter la duplication.
+
+### Tour 720 — assure-toi que /home/stephane/Data13TB/stephane/GitHub/equipment-rig/ est assez complet juste assez dépersonalisé pour s … [296 caractères tronqués]
+
+*2 appels d'outils.* Actions notables :
+
+- bash — Audit rig repo files, secrets and README
+- bash — Add cross-repo map and links, commit and push
+
+**Synthèse produite :**
+
+\## Audit terminé — le repo rig est complet, dépersonnalisé et relié aux autres
+
+**État du repo `equipment-rig`** (431 fichiers suivis, remote `git@github.com:stephanedenis/equipment-rig.git`) :
+
+| Vérification | Résultat |
+|---|---|
+| **Secrets** | **Aucun suivi** : `config/rig.env` est explicitement *« free of secrets »* (en-tête), `config/rig.local.env` et `secrets/` sont git-ignorés ; `scripts/keys.sh` ne fait que générer la clé |
+| **Complétude** | README (architecture, PXE/NFS, matériel), `ansible/` (base, sécurité, toolchain, vérification), `docs/` (hardware, network, boot-flow, bios-rig, bios/, pcie-slots, stratix-pcie, runbook, troubleshooting, incidents, ADR), `Makefile`, CI |
+| **Doublons** | Prototypes retirés (`scripts/bios_crawl.py`, `scripts/ocr_vga.py`) — l'outil est dans le repo public `bios-menu-capture` |
+| **Références** | « Carte des dépôts » ajoutée au README : rig ↔ `FPGA-Stratix-V` ↔ `Qtrinet` (Drave) ↔ `bios-menu-capture`, avec la règle de partage (design FPGA → repo FPGA ; résultat de modèle → Drave ; outil de capture → repo bios) |
+| **Captures BIOS** | 165 écrans (PNG palette VGA 16 + TXT + JSON) + `docs/bios/README.md` + `docs/bios-rig.md` |
+
+**Committé/poussé :**
+- `equipment-rig` : `1e18395` (carte des dépôts) — poussé ;
+- `bios-menu-capture` : `c3d6363` (« Voir aussi » vers le rig) — poussé ;
+- `FPGA-Stratix-V` : `cf3e422` (« Voir aussi » : rig, Drave, bios) — **local** : ce repo n'a **pas de remote**, donc rien n'est poussé (à décider : le rendre public ou le garder local).
+
+**Ce qui reste optionnel :**
+1. **Remote pour `FPGA-Stratix-V`** — si tu veux qu'il serve de référence publique comme les autres ; sinon il reste local et les liens pointent vers `equipment-rig`/Drave.
+2. **`docs/bios/menus.md`** — la reconstitution complète (fusion des vues défilées à partir des coordonnées des `.json`) : l'index et les captures sont en place, la synthèse des menus reste à écrire.
+3. La dépersonnalisation fine : le nom **Hauru** et les IP du lab (10.42.0.x) apparaissent comme exemples ; `config/rig.env` est la source unique, sans secret, et un lecteur les remplace par les siens.
+
+### Tour 721 — compacte ton contexte et utilise des subagents pour continuer
+
+*2 appels d'outils.* Actions notables :
+
+- sous-agent — Reconstituer les menus BIOS
+- sous-agent — Cohérence des renvois rig-FPGA
+
+**Synthèse produite :**
+
+\## État compacté — deux sous-agents travaillent en parallèle
+
+\### Les dépôts
+
+| Dépôt | État | Rôle |
+|---|---|---|
+| **`equipment-rig`** (public) | `1e18395` poussé | Le banc : matériel, PXE/NFS, réseau, BIOS, **165 captures BIOS**, JTAG, docs + « Carte des dépôts » |
+| **`FPGA-Stratix-V`** (local, **sans remote**) | `cf3e422` | Les designs Stratix V : `rtl/link_led.sv`, `projet-pcie-auto.md`, `build_x8.sh`, hack 2ᵉ HIP, `safe_idle` |
+| **`bios-menu-capture`** (public) | `c3d6363` poussé | L'outil générique : `bios_capture.py`, `bios_view.py` (web 8080), palette VGA 16 / `--mono`, noms hashés |
+| **`Qtrinet`** (Drave) | — | Le modèle, la théorie, les bancs ; A5.4/`strategies-fpga` renvoient au FPGA |
+
+\### Les faits acquis
+
+- **Rig** : 4 cartes FPGA sur les slots PCH x1, **root ports PCH non énumérés** (le BIOS les masque — c'est le verrou PCIe) ; le **PEG x16 porte la NIC** (seul lien réseau) ; les **4 FT232H** sont sur le hub, OpenOCD lit **4/4** cartes (IDCODE `0x029070dd`).
+- **Programmation** : SVF via `quartus_cpf -c -n p --frequency=6MHz --voltage=2.5` → OpenOCD `svf` par `ftdi_location` → **42,5 s**, 0 erreur. Design **2-HIP** compilé avec `preload_me.so` (le 2ᵉ HIP du S5GSMD5).
+- **BIOS** : Aptio **5.6.5** (B85-K), capturé en 800×600 (165 écrans, palette VGA 16) ; les pages **PCI Express Root Port 1..8**, **PCI Express Configuration**, **PEG Port Configuration**, **System Agent** sont documentées ; réglages à appliquer : root ports 3–6 → *Enabled*, *Above 4G*, bifurcation.
+- **Visionneuse web** : `http://192.168.1.101:8080/` (image live + OCR), sans écran sur le rig.
+
+\### Les sous-agents lancés
+
+1. **`66374671`** — reconstitution des menus BIOS : lit les 165 `.txt`/`.json`, regroupe par page, fusionne les vues défilées, écrit **`docs/bios/menus.md`** (arbre complet + valeurs observées + section PCIe + tableau de preuve). *Pas de commit.*
+2. **`3cd82bb8`** — cohérence des renvois rig ↔ FPGA : ajoute les « Voir aussi », corrige les liens cassés, élimine les doublons (design → FPGA, matériel/BIOS → rig, outil → bios-menu-capture). *Pas de commit.*
+
+Je relirai et committerai leurs résultats, puis on reprendra le réglage PCIe du BIOS (root ports 3–6, Above 4G) dès que tu y retournes. Le contexte de la conversation sera de toute façon compacté automatiquement par le harnais — l'état durable est dans les dépôts et dans les commits.
+
+### Tour 722 — Agent 3cd82bb8-27ba-4890-9333-2f7eb02a2fb5 sent a message:  Bilan — renvois croisés equipment-rig ↔ FPGA-Stratix-V. Aucu … [5905 caractères tronqués]
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Commit cross-reference docs in both repos
+
+**Synthèse produite :**
+
+\## Sous-agent B clos — son travail est déjà committé
+
+- **`equipment-rig`** : `810f9cd` (12 fichiers) — **poussé**.
+- **`FPGA-Stratix-V`** : `771b599` (11 fichiers) — local.
+- Et j'ai ajouté la note **mesurée** du SVF dans `docs/toolchain.md` : `--frequency=6MHz --voltage=2.5` → **52 Mo, 42,5 s, 20 commandes, 0 erreur** (la remarque du sous-agent « non mesurées » est donc levée : la programmation a réussi sur la carte).
+
+**Mes recommandations sur les 5 décisions :**
+
+1. **Publier `FPGA-Stratix-V`** → **oui**, c'est le dépôt des designs réutilisables (la convention qu'on s'est donnée). Avant : vérifier que `references/`, `backups/*.jic`, `output_files/`, `work/` sont bien ignorés (c'est le cas dans `.gitignore`) et qu'aucune image d'usine ni licence ne part. Ensuite je remplace les liens relatifs du rig par des URLs.
+2. **Captures canoniques** → **le rig** (332 fichiers dans `docs/bios/captures/`) ; `bios-menu-capture` a `captures/` git-ignoré, donc aucun doublon réel. On garde.
+3. **`FTDI_LOCATION` dans les scripts** → **oui**, à ajouter (`jtag_scan.sh`, `jtag_program_svf.sh`) : c'est ce qui permet de choisir une carte parmi les 4 FT232H. 5 lignes, hors Markdown.
+4. **Valeurs SVF** → **réglé** (testées).
+5. **Hack 2ᵉ HIP** → **versionner le patch** : copier `preload_me.c` (962 o, source publique `ruurdk/sv_second_pcie_hip`) dans `FPGA-Stratix-V/tools/` avec l'attribution et la référence amont, plutôt que de dépendre de `references/` non versionné.
+
+**Encore en cours** : le sous-agent A (`66374671`) — reconstitution de `docs/bios/menus.md` à partir des 165 captures. Je te le rapporte dès qu'il rend ; ensuite on committera son fichier et on pourra attaquer le réglage PCIe (root ports 3–6, Above 4G) avec la documentation complète sous les yeux.
+
+### Tour 723 — Agent 66374671-2fba-41c9-bbd5-61a13090fa04 sent a message:  BIOS — reconstitution des menus terminée. Livrable : `docs/b … [2854 caractères tronqués]
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Verify and commit reconstructed BIOS menus
+
+**Synthèse produite :**
+
+\## Menus reconstitués — committé et poussé
+
+- **`docs/bios/menus.md`** (54 Ko, 942 lignes) : 25 pages, **316 items**, valeurs observées, section PCIe, tableau de preuve des 165 captures.
+- **`docs/bios/menus.json`** (73 Ko) : les mêmes données structurées.
+- Commit **`4a14a89`**, poussé ; l'index `docs/bios/README.md` pointe désormais vers `menus.md`.
+
+\### Les trois constats PCIe
+
+1. **Le PEG est actif — ne pas y toucher** : `Enable PEG = Enabled`, `PEG 0 = x1 Gen1`, `PEG 1/2 = Not Present` ; De-emphasis `-3.5 dB`, ASPM `Auto`. C'est le lien de la **NIC**.
+2. **Above 4G est déjà activé**, sous le libellé `SA → Above 4GB MMIO BIOS assignment = Enabled` — il n'existe aucun item « Above 4G Decoding ».
+3. **Root ports** : les 8 entrées existent dans `PCI Express Configuration`, mais seuls les ports **1** et **4** ont un état prouvé `Enabled` ; **aucune option de bifurcation** n'existe dans ce BIOS.
+
+\### La correction importante de numérotation
+
+Les 4 slots PCH sont `J6B1` (00:1c.3), `J6D1` (00:1c.4), `J7B1` (00:1c.5), `J8B4` (00:1c.6) — donc les **root ports 4, 5, 6, 7**, pas « 3–6 » comme je l'avais supposé. Le **port 4 est `Enabled`** ; les **ports 5, 6, 7 restent à ouvrir et à vérifier**.
+
+\### La prochaine action précise
+
+Dans `Chipset → PCH-IO Configuration → PCI Express Configuration` :
+
+1. Ouvrir **PCI Express Root Port 5**, **6**, **7** (et vérifier le 4) ;
+2. Les passer **Enabled** si nécessaire ;
+3. **F10** (Save & Exit) → **redémarrer**.
+
+Au reboot, `lspci -Dnn | grep -c 00:1c` doit passer de **0** à **4** ; ensuite on programme la SRAM d'une carte et l'endpoint `1414:` doit apparaître (le design 2-HIP, lien x1 par le LTSSM). C'est le test qui débloque toute la chaîne Ethernet–PCIe.
+
+**Limites assumées** (documentées dans `menus.md` §6) : 6 pages jamais ouvertes, ports 2/3/5/6/7/8 sans état, 102 captures avec un menu déroulant masquant des valeurs, et 3 valeurs relues au pixel (`B85`, `On`, `-3.5 dB`).
+
+### Tour 724 — j'ai vérifi. aucun changement à faire. Les ports sont tous à enable. Quoi d'autre à vérifier?
+
+*2 appels d'outils.* Actions notables :
+
+- bash — Check current PCIe enumeration after BIOS
+- bash — Check lab network, PXE leases and VGA viewer
+
+**Synthèse produite :**
+
+\## Premier constat : ce n'est pas le BIOS, c'est le **réseau du lab** qui est tombé
+
+```
+enp6s0 : UP, LOWER_UP … mais AUCUNE adresse 10.42.0.1/24
+ip neigh : 10.42.0.21 dev enp6s0  INCOMPLETE   (pas d'ARP)
+dnsmasq : actif, écoute 67 sur enp6s0 — mais sans adresse, il ne peut pas servir
+```
+
+Le rig est injoignable parce que **l'interface du segment isolé a perdu son IP** (reboot de hauru ? manipulation réseau ?). Le DHCP/TFTP écoute mais ne peut pas répondre, donc le rig ne peut pas démarrer en PXE (ou renouveler son bail).
+
+**À faire (dans l'ordre) :**
+
+1. **Restaurer l'adresse du lab** — `sudo ip addr add 10.42.0.1/24 dev enp6s0` (immédiat), puis la version persistante (le `network-baseline`/`make render` du repo rig). C'est la cause du `No route to host`.
+2. **Regarder l'écran du rig** : la visionneuse web tourne toujours (`http://192.168.1.101:8080/`) — elle te dira si le rig est au POST, dans le BIOS ou en train de booter. Si tu es resté dans le setup, **F10** pour sortir et laisser le PXE démarrer.
+3. Une fois le SSH revenu, les vérifications prévues : `lspci -Dnn | grep -c "00:1c\."` (attendu 4 si les ports sont vraiment exposés), `dmesg | grep -i pcie`, `cat /proc/cmdline`.
+
+**Et les pistes BIOS restantes, si les root ports restent absents malgré « Enabled » :**
+- **Fast Boot** → *Disabled* (il peut sauter l'énumération PCIe des slots vides) ;
+- **CSM** / l'option ROM, **PCH PCIe / Root Port Function Swapping**, **Above 4G** (déjà bon) ;
+- surtout : **certains BIOS AMI n'exposent pas les root ports vides** — le test décisif est de mettre un endpoint connu (la **NIC**) dans un slot x1 du PCH : si son root port apparaît, le port fonctionne et la carte FPGA (programmée avec un endpoint) s'énumérera aussi ; cela **libère le PEG** pour une carte en x8.
+
+Dis-moi si tu peux restaurer `10.42.0.1/24` (sudo) — ensuite je relance la chaîne SSH → lspci → test.
+
+### Tour 725 — normal que le réseau soit tombé, on était encore dans le bios. le système es démaré maintenant
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Check PCIe root ports after boot
+
+**Synthèse produite :**
+
+\## Résultat après boot : **toujours 0 root port PCH**
+
+```
+boot 12:52 (NFS), cmdline : ip=dhcp …
+lspci : 00:01.0 (PEG) → 01:00.0 (NIC)
+root ports 00:1c.* : 0
+dmesg : seul pcieport 0000:00:01.0
+```
+
+Les réglages « PCI Express Root Port 1..8 = Enabled » **n'exposent pas les fonctions** au système. Deux explications possibles, et un test décisif pour chacune :
+
+**Hypothèse 1 — les ports vides sont masqués.** Beaucoup de BIOS AMI n'exposent un root port qu'**au POST, si un endpoint est présent**. Or les 4 cartes ont la flash **`safe_idle`** (aucun endpoint PCIe au boot) : les ports restent donc invisibles.
+→ **Test** : mettre un endpoint connu (la **NIC**) dans un slot x1 du PCH, rebooter.
+- Si le root port apparaît → les ports fonctionnent, et il faut que la **carte présente un endpoint au boot** : flasher le design **2-HIP** dans sa flash (`.jic`), pas seulement en SRAM.
+- Si rien → hypothèse 2.
+
+**Hypothèse 2 — les toggles vus ne sont pas les fonctions PCH** (ou un réglage global les neutralise).
+→ Vérifier dans le BIOS : **PCH-IO Configuration** (le parent), un éventuel **« PCH PCIe » / « Root Port Function Swapping »**, et **Fast Boot** (à passer *Disabled* : il peut sauter l'énumération des slots vides), **CSM**.
+
+**La voie sûre en parallèle : le PEG.** `00:01.0` est **toujours visible et fonctionne** (la NIC y est). Une carte dans le **PEG x16**, la NIC déplacée dans un slot x1 (ce qui teste aussi l'hypothèse 1), et la carte s'énumère en **x8** — c'est le chemin qui débloque le test PCIe sans dépendre des ports PCH.
+
+**Ordre que je propose :**
+1. NIC dans un slot x1 + reboot → le root port apparaît ? (test réseau à prévoir : si ça ne marche pas, plus de SSH — tu es sur place).
+2. Si oui : flasher le 2-HIP dans la flash d'une carte, reboot → l'endpoint `1414:` doit apparaître dans ce slot.
+3. Si non : carte dans le PEG (la NIC ailleurs), test en x8 ; les ports PCH restent à élucider (Fast Boot/CSM/swapping).
+
+Dis-moi laquelle tu veux tenter d'abord — je prépare le SVF de flash (`quartus_cpf` depuis le `.jic`) si on part sur l'étape 2.
+
+### Tour 726 — j'ai redémarré le rig après avoir installé des vieilles cartes pcie pour que toutes les slot soient occuppées. tu devrai … [68 caractères tronqués]
+
+*2 appels d'outils.* Actions notables :
+
+- bash — Enumerate all PCIe devices with cards installed
+- bash — Recheck PCIe tree after GPU power
+
+**Synthèse produite :**
+
+\## L'alimentation n'a rien changé : la grosse carte n'apparaît toujours pas
+
+État inchangé après ton ajout :
+
+```
+00:02.0  iGPU Intel
+00:1c.0 → 02:00.0  Quadro 2000
+00:1c.2 → 03:00.0  GeForce GT 430
+00:1c.3 → 04:00.0  Pericom → 05:00.0  SiI 3124 RAID
+00:01.0 → 01:00.0  Realtek NIC
+root ports : 3   ·   FPGA (1414) : 0
+```
+
+**La grosse carte n'est pas vue, et son port non plus.** Le fait que le port n'apparaisse **pas** alors qu'un endpoint est présent signifie que ce connecteur n'est **pas relié à un root port visible** — pas un problème d'alimentation. Sur cette carte, tous les connecteurs x16 ne sont pas câblés de la même façon : certains vont aux ports PCH (00:1c.x), un seul au PEG CPU (00:01.0, où est la NIC), et d'autres peuvent être **non câblés** ou derrière un switch absent.
+
+**Ce qu'il faut vérifier maintenant, c'est la carte des connecteurs** : quel slot physique (les noms DMI `J6B1`, `J6D1`, `J7B1`, `J8B4` sont sérigraphiés) porte la grosse carte, le RAID, les 2 NVIDIA, les 4 FPGA et la NIC ? Avec cette correspondance, on saura quels connecteurs sont réellement reliés à un port.
+
+**Le test décisif reste le PEG `J6B2`** (le seul connecteur dont le pont `00:01.0` est toujours visible) :
+
+1. Débrancher la NIC de `J6B2`, y mettre la **grosse carte graphique** (ou mieux : une **carte FPGA**) ;
+2. Booter (la carte FPGA en `safe_idle` ne bloque pas le POST ; la grosse carte doit s'énumérer en x8/x16 sur le PEG) ;
+3. Pour la FPGA : programmer sa SRAM après le boot (le SVF 2-HIP), `rescan`, et lire `lspci | grep 1414` + le `LnkSta`.
+
+Si la grosse carte s'énumère dans `J6B2`, elle est bonne et le problème est le **câblage des autres connecteurs**. Si même là elle n'apparaît pas, c'est la carte (ou son alimentation/PCIe Gen).
+
+Dis-moi la correspondance slot ↔ carte (ou tente la grosse carte dans `J6B2`) et on avance.
+
+### Tour 727 — je viens de redémarrer. essaie encore
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Recheck enumeration after reboot
+
+**Synthèse produite :**
+
+\## Progrès : la grosse carte est vue et un 4ᵉ root port est apparu
+
+```
+00:01.0 (PEG) → 01:00.0  Realtek NIC
+00:1c.0 → 02:00.0  NVIDIA GTX 750 Ti   ← la grosse carte, enfin énumérée
+00:1c.1 → 03:00.0  NVIDIA Quadro 2000
+00:1c.2 → 04:00.0  NVIDIA GeForce GT 430
+00:1c.3 → 06:00.0  SiI 3124 RAID
+root ports : 4   ·   FPGA (1414) : 0
+```
+
+L'alimentation secondaire + le reboot ont fait apparaître la **GTX 750 Ti** et le **root port `00:1c.1`**. La règle est confirmée : **le BIOS n'expose un port que si un endpoint est présent au POST** — les 4 ports visibles correspondent aux 3 GPU + le RAID qui y sont branchés.
+
+**Les FPGA restent invisibles** parce que leur flash contient `safe_idle` : au boot, aucun endpoint, donc **leurs ports restent masqués**. « Enabled » dans le BIOS ne suffit pas : c'est la présence d'un endpoint au POST qui révèle le port.
+
+**Deux façons de les faire apparaître :**
+
+1. **Le PEG `J6B2`** (le plus sûr, pas de flash) : y mettre une carte FPGA, déplacer la NIC dans un slot PCH libre (son port apparaîtra puisqu'elle est un endpoint, et le réseau restera en x1) → booter → programmer la **SRAM** de la carte (SVF 2-HIP) → `rescan` → `lspci | grep 1414` + `LnkSta: Width x8`.
+2. **La flash** : y écrire un design à endpoint (2-HIP en `.jic`), booter — la carte sera vue au POST, mais c'est le risque de blocage du POST que `safe_idle` évitait.
+
+Le port `00:1c.1` qui vient d'apparaître montre que la place se libère : si tu déplaces la NIC vers un slot PCH libre, son port s'ajoutera et le PEG sera libre pour une FPGA. Dis-moi si tu tentes le PEG — je prépare la séquence programmation SRAM + rescan.
+
+### Tour 728 — combien de voies actives sur les cartes présentes ? ensuite,part un subagent pour programmer les fpga avec le pcie adapt … [70 caractères tronqués]
+
+*2 appels d'outils.* Actions notables :
+
+- bash — Read negotiated link widths of all cards
+- sous-agent — Programmer les FPGA en PCIe adaptatif
+
+**Synthèse produite :**
+
+\## Voies actives : **tout est en x1** — et le PEG x16 est occupé par une carte x1
+
+| Carte | Largeur max (LnkCap) | Largeur formée (LnkSta) |
+|---|---|---|
+| **NIC** (PEG `01:00.0`) | **x1** | **x1** 2,5 GT/s |
+| **GTX 750 Ti** (`02:00.0`) | x16 Gen2 (5 GT/s) | **x1** (downgraded) |
+| **Quadro 2000** (`03:00.0`) | x16 | **x1** (downgraded) |
+| **GT 430** (`04:00.0`) | x16 | **x1** (downgraded) |
+| **RAID** (PCI-X, via Pericom) | — (PCI-X) | — |
+
+**Lecture :** les 3 GPU sont des cartes x16, mais les slots PCH de cette carte minière ne leur donnent que **x1** — d'où le `downgraded`. Le **seul connecteur x16 réel** (le PEG CPU `J6B2`) est occupé par la NIC, qui est elle-même une carte **x1**. Donc le banc n'a **aucun lien > x1** en ce moment : la capacité x8/x16 du PEG est inutilisée.
+
+**Sous-agent `36134aff` lancé** pour programmer les 4 FPGA avec le design **PCIe adaptatif** (2 Hard IP x8, LTSSM x8→x1) et lire les voies réelles. Son brief inclut le point critique :
+
+- les cartes FPGA ont leur **flash en `safe_idle`** → aucun endpoint au POST → **leurs root ports restent masqués** (les 4 ports visibles sont ceux des GPU/RAID) ; un `rescan` après programmation SRAM ne peut pas créer un port absent ;
+- **seule une carte dans le PEG `00:01.0`** (dont le pont est toujours visible) peut s'énumérer après programmation — c'est le test qui donnera une largeur réelle (x8 attendu).
+
+Il va donc programmer les 4 (SRAM, sans risque), rapporter les succès/échecs et la largeur si une carte s'énumère, puis conclure sur ce qu'il faut faire pour obtenir une énumération réelle (FPGA dans le PEG, NIC déplacée vers un port PCH libre). Je te transmets son rapport dès qu'il rend.
+
+### Tour 729 — Agent 36134aff-e81f-4541-890f-1e7d15a7d59f sent a message:  RAPPORT — Programmation SRAM des 4 Storey Peak + énumération … [7243 caractères tronqués]
+
+**Synthèse produite :**
+
+\## Sous-agent `36134aff` : 4/4 programmées, 0/4 énumérées — et la cause est la plateforme, pas les cartes
+
+**Les programmations** (SRAM, design 2 HIP x8 Gen2, aucun risque pour la flash) :
+
+| # | `ftdi_location` | TAP | Commandes | Erreurs | Temps |
+|---|---|---|---|---|---|
+| 1 | `1-3.1` | `0x029070dd` | 20 | **0** | 42,88 s |
+| 2 | `1-3.2` | `0x029070dd` | 20 | **0** | 42,84 s |
+| 3 | `1-3.3` | `0x029070dd` | 20 | **0** | 42,84 s |
+| 4 | `1-3.4` | `0x029070dd` | 20 | **0** | 42,84 s |
+
+Total 171,5 s ; SVF 53 874 245 o (md5 `a067f1ea…`), copié et vérifié sur le rig.
+
+**L'échec d'énumération est démontré :**
+- **22 devices avant/après**, aucun `1414`, aucune ligne PCIe dans `dmesg`, liens inchangés — le `rescan` ne fait **rien**.
+- Une fonction absente de l'espace de configuration **ne peut pas être créée par un rescan** : le BIOS n'a jamais créé les root ports des 4 slots FPGA (aucun endpoint au POST, flash = `safe_idle`).
+- **Preuve du mécanisme** : les 4 ports PCH visibles (`00:1c.0–.3`) correspondent **exactement** aux 4 devices présents au POST (3 GPU + le pont PCI-X). Les ports des FPGA (`00:1c.4–.7`) et les PEG1/PEG2 (`00:01.1/.2`) sont **absents** (`setpci` → « No devices selected »).
+- `00:01.0` (PEG x16) est le **seul pont toujours présent** — et il porte la NIC (x1).
+
+**Les voies réelles : aucune mesurée** (pas d'endpoint énuméré). Ce qu'on sait : le design a **2 HIP x8 Gen2** ; attendu **x8 dans PEG0**, **x1 dans un slot PCH x1** ; les 4 slots actuels sont x1, donc même énumérées les cartes n'y montreraient que x1. x4/x2 exigent un slot x4 ou une bifurcation absente.
+
+**Les recommandations du sous-agent, par ordre :**
+1. **Test PEG0** (hors tension) : carte FPGA dans `J6B2`, NIC dans un slot PCH libéré → le port de la NIC sera créé (elle présente un endpoint au POST) → boot → programmer la **SRAM** → `rescan` → l'endpoint `1414` doit apparaître en **x8**. Risque : la NIC est le seul lien réseau ; prévoir le rollback physique.
+2. **BIOS** : activer les **Root Ports 5–8** (les pages existent ; seules 1 et 4 ont été capturées) → reboot → vérifier `lspci | grep 00:1c`, puis programmer + rescan → x1.
+3. **Bifurcation x8/x8** si une carte va dans le 2ᵉ slot CPU (PEG1) → `00:01.1` en x8 sans toucher la NIC.
+4. **Ne pas graver le design en flash** pour « faire apparaître » le port : on retrouverait le risque de blocage du POST que `safe_idle` évite.
+5. Cartographier les slots à l'œil (le décompte donne 9 emplacements occupés pour 8 décrits) et étiquete
+… [400 caractères tronqués]
+
+### Tour 730 — Background subagent 36134aff-e81f-4541-890f-1e7d15a7d59f finished and will do no further work unless you send it more. I … [8196 caractères tronqués]
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Add bringup report to FPGA journal and commit
+
+**Synthèse produite :**
+
+\## Rapport intégré — le journal de bringup du dépôt FPGA est à jour
+
+**`FPGA-Stratix-V`** : commit **`c14f72e`** — l'entrée du 2026-12-05 dans `docs/journal-bringup.md` consigne les chiffres et le diagnostic (18 Ko au total).
+
+\### Ce qui est prouvé aujourd'hui
+
+| Fait | Mesure |
+|---|---|
+| Programmation SRAM des 4 cartes | **4/4**, 20 commandes, **0 erreur**, 42,84–42,88 s chacune (171,5 s au total) |
+| Chaîne JTAG du rig | `ftdi_location 1-3.1..4`, OpenOCD 6 MHz, IDCODE `0x029070dd` ×4 |
+| Design chargé | 2 × Hard IP **x8 Gen2** (adaptatif : LTSSM x8→x1) |
+| Énumération PCIe | **0/4** — les root ports des 4 slots FPGA sont **absents** de l'espace de configuration ; rescan = no-op (22→22 devices) |
+| Voies réelles des cartes présentes | **toutes x1** (3 GPU x16 downgradés, NIC x1, RAID PCI-X) |
+
+\### La cause, en une phrase
+
+Le BIOS ne crée un root port PCH que si un **endpoint a répondu au POST** ; les cartes FPGA ont leur flash en `safe_idle` (aucun endpoint), donc leurs ports n'existent jamais — et un rescan ne peut pas créer une fonction absente. Seul `00:01.0` (PEG x16) est toujours visible, mais il porte la NIC.
+
+\### Le prochain geste (physique)
+
+**Carte FPGA dans `J6B2`/PEG0 + NIC dans un slot PCH libéré** (hors tension) → boot → programmer la SRAM → `rescan` → l'endpoint `1414:` doit apparaître en **x8** (le seul connecteur x16 réel du banc). Le risque est le lien réseau : la NIC est le seul accès, prévoir le rollback.
+
+Ensuite : **Root Ports 5–8** au BIOS (x1 pour les autres cartes), et la **bifurcation x8/x8** si un 2ᵉ slot CPU existe.
+
+**État laissé** : les 4 SRAM chargées (perdues à la prochaine coupure), flash intacte, `ftdi_sio` déchargé sur le rig, aucun reboot. Les décisions en attente restent : publier `FPGA-Stratix-V`, ajouter `FTDI_LOCATION` aux scripts, versionner le patch du 2ᵉ HIP.
+
+### Tour 731 — go
+
+*2 appels d'outils.* Actions notables :
+
+- bash — Check sensitive files and openocd scripts
+- bash — Clean work logs, patch scripts, publish FPGA repo
+
+**Synthèse produite :**
+
+\## `FPGA-Stratix-V` est public — et les deux points en attente sont faits
+
+**Nouveau dépôt public :** **https://github.com/stephanedenis/FPGA-Stratix-V** (branche `main`, commit `b25d4f8`).
+
+**Ce qui a été fait avant publication :**
+- **`work/` retiré du suivi** et ajouté au `.gitignore` — les logs de compilation (chemins personnels, bruit) ne partent pas. Les `references/`, `output_files/`, `db/`, `*.sof`, `*.jic` restent ignorés ; seuls les `backups/SHA256SUMS` (empreintes des images d'usine) sont publiés.
+- **`FTDI_LOCATION` ajouté** à `tools/jtag_scan.sh` et `tools/jtag_program_svf.sh` :
+  ```bash
+  FTDI_LOCATION=1-3.2 bash tools/jtag_program_svf.sh otma_bringup.svf
+  ```
+  (les 4 FT232H sont identiques sans numéro de série : c'est le chemin de port qui sélectionne la carte).
+- **Patch du 2ᵉ HIP versionné** : `tools/preload_me.c` avec l'en-tête d'attribution (source amont `ruurdk/sv_second_pcie_hip`, commande de build, renvoi à `docs/toolchain.md` §4.1).
+
+**Côté rig :** le lien `FPGA-Stratix-V` du README pointe désormais vers l'URL publique (commit `675c529`, poussé).
+
+**État des trois dépôts publics :**
+| Dépôt | URL | Dernier commit |
+|---|---|---|
+| `equipment-rig` | github.com/stephanedenis/equipment-rig | `675c529` |
+| `FPGA-Stratix-V` | github.com/stephanedenis/FPGA-Stratix-V | `b25d4f8` |
+| `bios-menu-capture` | github.com/stephanedenis/bios-menu-capture | `c3d6363` |
+| `Qtrinet` (Drave) | github.com/stephanedenis/drave | (à jour) |
+
+**Il ne reste que le geste physique** : carte FPGA dans `J6B2`/PEG0 + NIC dans un slot PCH libéré, boot, programmation SRAM → `rescan` → l'endpoint `1414` en **x8**. Les commandes sont prêtes (`FTDI_LOCATION=... bash tools/jtag_program_svf.sh …` puis `echo 1 > /sys/bus/pci/rescan` sur le rig).
+
+### Tour 732 — finalement? quelles sont les voies pcie fonctionnelles sur les 8 slots?
+
+**Synthèse produite :**
+
+\## Bilan : **5 liens PCIe fonctionnels sur 8 connecteurs**, et 3 slots sans voie visible
+
+Tout ce qui a été mesuré (LnkCap = maximum du port, LnkSta = largeur réellement formée) :
+
+| Connecteur / repère | Port | Maximum | État mesuré | Carte présente |
+|---|---|---|---|---|
+| **J6B2** (PEG CPU) | `00:01.0` | **x16 Gen3 (8 GT/s)** | **fonctionnel** — lien x1 (la NIC est une carte x1) | NIC Realtek |
+| slot PCH 1 | `00:1c.0` | x1 Gen2 (5 GT/s) | **fonctionnel x1** | GTX 750 Ti |
+| slot PCH 2 | `00:1c.1` | x1 Gen2 | **fonctionnel x1** | Quadro 2000 |
+| slot PCH 3 | `00:1c.2` | x1 Gen2 | **fonctionnel x1** | GT 430 |
+| **J6B1** | `00:1c.3` | x1 Gen2 | **fonctionnel x1** | Pericom → RAID |
+| **J6D1** | `00:1c.4` | x1 (max) | **absent** — fonction non créée | FPGA (probable) |
+| **J7B1** | `00:1c.5` | x1 | **absent** | FPGA (probable) |
+| **J8B4** | `00:1c.6` | x1 | **absent** | FPGA (probable) |
+| 8ᵉ connecteur | — | — | aucun port visible (PEG1/PEG2 `00:01.1/.2` absents aussi) | FPGA (probable) |
+
+\### Les chiffres
+
+- **24 voies au total** dans la plateforme : 16 voies CPU (le PEG, Gen3) + 8 voies PCH (x1 Gen2 chacune).
+- **5 liens fonctionnels mesurés** : 1 × x16 (PEG, occupé par la NIC x1) + 4 × x1 (les ports `00:1c.0–.3`).
+- **3 slots sans voie fonctionnelle visible** — et **les 4 FPGA y sont** : leurs root ports (`00:1c.4–.6` et le 8ᵉ) ne sont pas dans l'espace de configuration.
+- **Aucune carte au-dessus de x1** n'a été mesurée : les 3 GPU x16 tournent à x1, la NIC est x1, le RAID passe par un pont PCI-X.
+
+\### Pourquoi, et ce qui n'est pas perdu
+
+Les ports `00:1c.4–.7` sont **absents parce que le BIOS ne les crée pas** : aucun endpoint n'a répondu au POST dans ces slots (les FPGA ont leur flash en `safe_idle`). Ce n'est **pas la preuve** que les voies sont câblées ni mortes : les 4 ports visibles correspondent exactement aux 4 devices présents au POST (3 GPU + RAID). Le test qui tranche :
+
+1. **Une carte FPGA dans le PEG `00:01.0`** (jamais masqué) → elle doit s'énumérer, et le lien serait **x8** (2 HIP x8 Gen2, LTSSM adaptatif) : c'est le seul slot où une largeur > x1 est atteignable sur ce banc.
+2. **Une carte avec endpoint au POST dans un slot PCH** (ou les Root Ports 5–8 activés au BIOS) → x1 attendu, et on saura si les slots FPGA sont réellement câblés.
+
+**Conclusion courte** : aujourd'hui, seuls **le PEG (x16, occupé par la NIC x1) et quatre ports PCH x1** sont fonctionnels ; les **4 slots des FPGA n'ont aucune voie active visible** — c'est le BIOS q
+… [121 caractères tronqués]
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
@@ -8793,6 +9905,9 @@ Le fait que l'USB ait bougé prouve que tu es dans le bon BIOS et que les régla
 - tour 656 — OCR — le seuil des textes courts
 - tour 659 — Vérification croisée des 6 fiches
 - tour 659 — Les 8 traductions anglaises
+- tour 721 — Reconstituer les menus BIOS
+- tour 721 — Cohérence des renvois rig-FPGA
+- tour 728 — Programmer les FPGA en PCIe adaptatif
 
 ### Commandes exécutées (échantillon)
 
@@ -8836,7 +9951,7 @@ Le fait que l'USB ait bougé prouve que tu es dans le bon BIOS et que les régla
 - **T1** Check V14 signature discriminability on 10 articles
 - **T1** Trace analytic signature pipeline and FR lexicon size
 - **T1** Scan the signature-producing script
-- … et 1304 autres
+- … et 1377 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -8964,7 +10079,7 @@ Le fait que l'USB ait bougé prouve que tu es dans le bon BIOS et que les régla
 
 ## 5. Erreurs rencontrées
 
-34 sorties en erreur ou divergentes. Les premières :
+36 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : total 10612268 drwxr-xr-x. 1 stephane stephane     11002 22 nov 05:17 . drwxr-xr-x. 1 stephane stephane      3758 27 nov 08:12 .. -rw-r--r--. 1 stephane stephane 137224476  2 nov 17:31 absolu-pos1152.
 - **T1** : 1491968       10:07  0.0 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && time timeout 1200 python3 tools/ecart_natif_nipada.py 2>&1 | tail -40 1492009       10:07  0.0 timeout 1200 pytho
@@ -9119,4 +10234,19 @@ Le fait que l'USB ait bougé prouve que tu es dans le bon BIOS et que les régla
 - PCIe multi-largeur — le LTSSM négocie x8→x1, le x8x8 exige la bifurcation, le repli inerte ; build_x8.sh (Qsys+compile+SVF)" echo "commit FPGA: $(git log --onel
 - LEDs du lien — le bloc link_led (largeur négociée x1/x2/x4/x8, clignotement si down) et les 8 broches vérifiées" echo "commit: $(git log --oneline -1)"
 - rig — doc BIOS détaillée : réglages PCIe (root ports PCH, Above 4G, bifurcation), maquettes d'écran, checklist, risques et capture VGA-USB" echo "commit: $(git 
+- rig — capture VGA sans dépendance (scripts/capture_vga.py, V4L2+PNG stdlib) et doc BIOS mise à jour (video5, testée 1920x1080)" echo "commit: $(git log --onelin
+- rig — visionneuse VGA+OCR en Rust (v4l2 + minifb + ocrs) : vidéo /dev/video5, panneau OCR, modèles ocrs (HF) ; capture 640x480, 20 trames de chauffe" echo "comm
+- rig — captures BIOS nettoyées (palette 2 niveaux, noir sur gris) et méthode de remappage (le boîtier décale le noir en bleu)" echo "commit: $(git log --oneline 
+- rig — visionneuse : palette 2 niveaux en direct (texte noir, fond gris) pour une image nette" echo "commit: $(git log --oneline -1)"
+- rig — visionneuse : palette VGA 16 couleurs (EGA) + OCR sur image d'origine agrandie x2" echo "commit: $(git log --oneline -1)"
+- bios-menu-capture — capture automatique des écrans BIOS par empreinte perceptuelle, OCR et noms de fichiers hashés" git log --oneline -1 gh repo create bios-men
+- bios-menu-capture — capture automatique des écrans BIOS par empreinte perceptuelle, OCR et noms de fichiers hashés" git log --oneline -1 if gh repo view stephan
+- bios_capture — palette VGA 16 couleurs par défaut (couleurs d'origine), --mono pour le noir sur gris" git push -q 2>&1 | tail -2 git log --oneline -1 fuser -k /
+- bios_view — visionneuse web (image live + OCR) pour machine source sans écran ; doc" git push -q 2>&1 | tail -1 fuser -k /dev/video5 2>/dev/null; sleep 1 setsid
+- bios_view — corrige le parsing de --hash-size (tuple pour resize)" git push -q 2>&1 | tail -1 fuser -k /dev/video5 2>/dev/null; sleep 1 setsid nohup /tmp/ocrven
+- bios_view — ne ré-OCRise plus un écran déjà archivé" git push -q 2>&1 | tail -1 fuser -k /dev/video5 2>/dev/null; sleep 1 setsid nohup /tmp/ocrvenv/bin/python b
+- rig — captures BIOS complètes (repo du rig) : index des écrans, méthode, réglages PCIe ; images et OCR déplacés depuis bios-menu-capture" echo "commit: $(git lo
+- rig — reconstitution des menus BIOS : 25 pages, 316 items, valeurs observées, section PCIe et tableau pages×captures (sous-agent A)" echo "commit: $(git log --o
+- bringup — 2026-12-05 : 4/4 SRAM programmées (42,8 s, 0 erreur), 0/4 énumérées (ports PCH masqués), preuve du mécanisme BIOS, recommandation PEG0" echo "fpga: $(
+- tools — FTDI_LOCATION dans les scripts JTAG, patch 2e HIP versionné (preload_me.c, attribution amont), work/ ignoré" && echo "commit: $(git log --oneline -1)" e
 

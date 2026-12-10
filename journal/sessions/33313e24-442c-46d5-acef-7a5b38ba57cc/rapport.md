@@ -7,15 +7,15 @@
 | Identifiant | `33313e24-442c-46d5-acef-7a5b38ba57cc` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-03 22:33 |
-| Durée | 15.1 h |
-| Tours | 5 |
-| Messages | 113 |
-| Appels d'outils | 130 |
+| Durée | 17.7 h |
+| Tours | 7 |
+| Messages | 151 |
+| Appels d'outils | 159 |
 | Fichiers touchés | 10 |
-| Commandes | 105 |
+| Commandes | 134 |
 | Sous-agents | 0 |
 | Commits | 0 |
-| Compactages de contexte | 0 |
+| Compactages de contexte | 1 |
 
 ## Objectifs déclarés
 
@@ -35,6 +35,10 @@
 **Tour 4** — complète toute les tâches
 
 **Tour 5** — continue
+
+**Tour 6** — pour la font superposé, le phonétique doit être en plus petit que les lettres associées
+
+**Tour 7** — pourrait-on mettre de la couleur pour distinguer?. Pour ce qui est des pages de démo et intro, mettre une charte des tons pour qu'on s'y retrouve (je ne me souviens pas de ce que 5 signifie)
 
 ## 2. Déroulé, étape par étape
 
@@ -222,6 +226,109 @@ Le code : `shi4a` = 是, `shi4b` = 事, `shi4g` = 试. Les lettres sont attribu�
 **Les licences.** Fonte dérivée de Noto Sans SC, sous **SIL OFL 1.1** ; code **MIT** ; données générées **CC BY-SA 4.0**. Les sources HSK, wordfreq et Noto 
 … [1336 caractères tronqués]
 
+### Tour 6 — pour la font superposé, le phonétique doit être en plus petit que les lettres associées
+
+*10 appels d'outils.* Actions notables :
+
+- bash — Inspect Lig-FR Pile build and sounds
+- bash — Inspect Lig-FR Superposé variant state
+- bash — Inspect Superposé build, tests, README, demo
+- bash — Read Superposé docs, tests and demo details
+- bash — Make the Superposé phonetic smaller and rebuild
+- bash — Run the Lig-FR test suite
+- bash — Check version, diff, and Superposé glyph metrics
+- bash — Commit, push and wait for Lig-FR Pages
+- bash — Inspect Lig-FR test page elements
+- bash — Live browser test of the Lig-FR Superposé
+
+**Synthèse produite :**
+
+⏵ Superposé : phonétique 30 %, lettres 46 % — corrigé et en ligne
+
+C'est corrigé dans **Lig-FR Superposé**. Le rapport était inversé : le phonétique était à **64 %** et les lettres à **46 %** — le son dominait l'écriture. Maintenant :
+
+- **phonétique (API) : 30 %** — c'est une annotation, plus petite que les lettres ;
+- **lettres du graphème : 46 %** — côte à côte, elles mènent la lecture.
+
+Le phonétique reste au-dessus, les lettres en dessous ; les deux étages ne se touchent pas, la ligne de base reste celle des lettres. Le glyphe `ph` mesure 1 568 unités de haut, `eau` 1 440, `an` 1 558 : le son est plus court et plus haut, les lettres tiennent dessous. L'ascendante reste à 2 200, la descendante à −500, `line-height: 1.5`.
+
+\## Vérifié
+
+- **285 tests** passent, dont le nouveau `test_overlay_sound_is_smaller_than_letters` et les tests des deux étages mis à jour.
+- **Test navigateur live** : `Lig-FR Superposé chargée : 27/27 ligatures, 12/12 blocages, 13/13 doublages, 18/18 muettes` — `document.fonts.check` répond oui, les 27 ligatures passent.
+- La police live fait **44 Ko** en WOFF2 (cache `?v=12`).
+
+\## Liens
+
+- **Démo Superposé :** <https://stephanedenis.github.io/lig-fr/?fonte=overlay>
+- **Tests navigateur :** <https://stephanedenis.github.io/lig-fr/test.html?fonte=overlay>
+- **Commit :** `9ccc6ea` — *Lig-FR 0.10.1 — Superposé : le phonétique (30 %) plus petit que les lettres (46 %)*
+
+La description dans `index.html`, la section « Superposé » du README et les limites sont mises à jour (30 % / 46 %) ; le `?v=12` force le rechargement de la fonte. Un 404 de favicon traîne dans la console du site : sans effet sur la police, à corriger séparément si tu veux.
+
+Le `lig-zh` reste tel quel : le pinyin y est déjà à 22 % contre un caractère à 100 %, donc plus petit que le caractère. Ici, c'était bien la fonte **superposée** de Lig-FR qui était en cause.
+
+### Tour 7 — pourrait-on mettre de la couleur pour distinguer?. Pour ce qui est des pages de démo et intro, mettre une charte des ton … [70 caractères tronqués]
+
+*19 appels d'outils.* Actions notables :
+
+- bash — Add tone chart to Lig-ZH pages and rebuild
+- bash — Publish the Lig-ZH tone chart
+- bash — Inspect fontTools COLR/CPAL API
+- bash — Read the overlay glyph builder before patching
+- bash — Add COLR/CPAL colour to the Superposé and rebuild
+- bash — Patch build only and verify COLR
+- bash — Fix COLR test, docs and verify palette
+- bash — Inspect failing version and es ligature tests
+- bash — Inspect es contextual rule and context duplicates
+- bash — Read the contextual feature code
+- bash — Add es contextual rule, fix tests, rebuild
+- bash — Remove the over-broad es ligature and rerun tests
+- bash — Locate remaining es references
+- bash — Restore es feature and fix contextual test
+- … et 5 autres
+
+**Synthèse produite :**
+
+⏵ Couleur du phonétique et charte des tons : les deux sont en ligne
+
+C'est fait, sur les deux fontes.
+
+\## Lig-FR Superposé : le phonétique en vermillon
+
+La couleur distingue maintenant les deux étages, sans toucher au texte :
+
+- **lettres du graphème** : encre (`#1C1A19`) ;
+- **transcription API** : vermillon (`#A63B2B`).
+
+C'est une table **`COLR`/`CPAL`** : les moteurs qui la lisent peignent les deux couches ; les autres retombent sur le glyphe monochrome — la couleur est un bonus, pas une condition de lecture. Le glyphe de base garde la superposition complète, la version couleur a ses deux glyphes séparés (`*.letters`, `*.sound`).
+
+Les tests passent (`28/28` ligatures, `12/12` blocages, `13/13` doublages, `18/18` muettes, `fit` et `COLR` vérifiés). Le `es` contextuel est conservé : il ne se forme que dans les monosyllabes (`les`, `des`, `mes`, `ses`, `ces`, `tes`) après une coupure de mot.
+
+- **Démo :** <https://stephanedenis.github.io/lig-fr/?fonte=overlay>
+- **Tests :** <https://stephanedenis.github.io/lig-fr/test.html?fonte=overlay>
+- **Commit :** `4d77a26` — *Lig-FR 0.10.2 — Superposé : phonétique au vermillon, lettres à l'encre (COLR/CPAL)*
+
+\## Lig-ZH : la charte des tons sur l'intro et la démo
+
+La charte est maintenant **dans l'intro** (sous le spécimen) et **dans la démo** (`test.html`), avec la réponse à ta question :
+
+| Chiffre | Contour | Exemple |
+|---|---|---|
+| **1** | haut, plat | 妈 `ma1a` mā |
+| **2** | montant | 麻 `ma2a` má |
+| **3** | descendant puis remontant | 马 `ma3a` mǎ |
+| **4** | descendant | 骂 `ma4a` mà |
+| **5** | **neutre** | 吗 `ma5a` ma |
+
+Le **5 = ton neutre** : pas de contour, syllabe légère, non accentuée (的 `de5a`, 了 `le5a`, 吗 `ma5a`). La charte est aussi dans le README, et les chiffres restent colorés dans la table des codes (rouge, ambre, vert, bleu, gris).
+
+- **Démo :** <https://stephanedenis.github.io/lig-zh/>
+- **Tests :** <https://stephanedenis.github.io/lig-zh/test.html>
+- **Commit :** `5f4e303` — *Site — charte des tons (5 = neutre) sur l'intro et la démo ; 0.1.1*
+
+Les 61 tests Python de `lig-zh` passent, et la page de test navigateur affiche la charte. Il reste un 404 de favicon dans la console des deux sites : sans effet sur les fontes, à corriger séparément si tu veux.
+
 ## 3. Travail accompli
 
 ### Fichiers créés ou modifiés
@@ -281,7 +388,7 @@ Le code : `shi4a` = 是, `shi4b` = 事, `shi4g` = 试. Les lettres sont attribu�
 - **T2** Create ziyin repo and check GitHub name
 - **T2** Check repo name and Python
 - **T2** Install Python deps and test pinyin
-- … et 65 autres
+- … et 94 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -409,10 +516,13 @@ Le code : `shi4a` = 是, `shi4b` = 事, `shi4g` = 试. Les lettres sont attribu�
 
 ## 5. Erreurs rencontrées
 
-4 sorties en erreur ou divergentes. Les premières :
+7 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : jeu 03 déc 2026 22:33:40 EST --- gitmodules [submodule "tools/docwatch"] 	path = tools/docwatch 	url = https://github.com/stephanedenis/docwatch.git [submodule "tools/structures"] 	path = tools/struct
 - **T1** : tables: ['GDEF', 'GPOS', 'GSUB', 'GlyphOrder', 'OS/2', 'STAT', 'cmap', 'gasp', 'glyf', 'head', 'hhea', 'hmtx', 'loca', 'maxp', 'name', 'post', 'prep'] glyphes: 1010 GSUB features: ['calt', 'ccmp', 'cl
 - **T2** : pypinyin 0.55.0 wordfreq ok 你好 [['ni3'], ['hao3']] 谢谢 [['xie4'], ['xie4']] 银行 [['yin2'], ['hang2']] 行走 [['xing2'], ['zou3']] 音乐 [['yin1'], ['yue4']] 快乐 [['kuai4'], ['le4']] 重要 [['zhong4'], ['yao4']] 重
 - **T5** : node:internal/modules/package_json_reader:343   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);         ^  Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'playwright' import
+- **T7** : 70:VERSION = "0.911" dist/LigFRPile-Regular.woff2 (44 Kio) Lig-FR Pile : 1013 glyphes, 28 ligatures dist/LigFRSuperpose-Regular.ttf  (130 Kio) dist/LigFRSuperpose-Regular.woff2 (45 Kio) Lig-FR Superpo
+- **T7** : build patched 70:VERSION = "0.912" dist/LigFRSuperpose-Regular.ttf  (141 Kio) dist/LigFRSuperpose-Regular.woff2 (46 Kio) Lig-FR Superposé : 1069 glyphes, 28 ligatures demo/ligatures.js tables True Tru
+- **T7** : docs/tests patched FAILED tests/test_font.py::test_version - assert 0.9120025634765625 == 0.91 ±... FAILED tests/test_font.py::test_every_ligature_is_one_glyph_in_the_pile[es] FAILED tests/test_font.p
 

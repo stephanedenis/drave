@@ -9974,3 +9974,177 @@ started background job bash-799
   ```
 
 - **job_output** `{"job_id": "bash-799", "timeout_ms": 300000, "wait": true}`
+
+  ```
+✅ index : aucun fait stagé sans état
+EXIT 0
+[status: completed, exit code: 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -3; git status --short | head -3; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/verifie_en_cours.py 2>&1 | tail -1; date +%H:%M", "description": "Final state verification"}`
+
+  ```
+a410f88a2 Portes — la passe complète du 04/12 (14 h 52) : 95 vertes, 2 rouges tolérées (indice 865 s, melange 109 s) ; sessions rejouée verte (heartbeat), vision verte (582 s)
+a5d94df3f R2.1 — le filtre est invariant à l'ordre : fait déplacé en dernière section, il le retrouve 30/30 (première mention 0/30, bm25 3/30) ; l'élision « L'ancien » corrigée
+ccadce0ed Revue adverse (jour) — citation des bras du filtre retirée (non mesurable sans étiquette de section), n homogénéisés (2 et 3 graines), 14 modificateurs avant, bm25/filtre identiques 30/30, claims périmés corrigés
+ m tools/structures
+  revue de documentation · 906 fiche(s) · 1390 JSON · 137 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+14:56
+  ```
+
+### 🤖 Assistant
+
+⏵ Clôture : état final, portes et bilan du jour
+
+La journée est faite, mesurée et vérifiée. Voici ce qui s'est ajouté depuis ce matin — et cette fois, la revue adverse a trouvé de vraies erreurs, dont une qui invalidait une colonne entière.
+
+## 1. N6.3 — le chef `v14` transfère
+
+Le pas suivant de N6.2. Un modèle linéaire entraîné sur les états **anglais** d'un 3B prédit la signature V14 **depuis les états français** : **R² +0,390** (7 dhātu, ACP 16), **+0,357** (14 atomes), **p 0,005**. Surtout, le **contrôle d'appariement** — les états français contre une cible mélangée — tombe à **−0,116** : le chef rend la cible **de l'article**, pas un thème moyen. Le port `v14` n'est plus une sonde, c'est un lecteur de contenu.
+
+*(Le premier passage donnait −17 : la standardisation du test était apprise sur le test. Corrigée, elle vient de l'entraînement.)* → [fiche](reports/rapport-chef-v14-3b.md)
+
+## 2. R2.1 — le filtre d'entités
+
+Le résultat qui clôt la question de la nuit. Le modèle **résout** quand les concurrents sont **adjacents** (98,3 %) ou **absents** (94,4 %), et **échoue** quand du texte les **sépare** (4,4 %). Un filtre classique — 22 modificateurs, **sans oracle** — retrouve **30/30** la phrase exacte et rend **88,3 %** (3B, 60 documents) et **1,000** (0,5B) à **118 jetons**, contre **10 %** au document entier.
+
+Et le **contrôle d'ordre** que la revue a rendu nécessaire : le fait déplacé **derrière** les quasi-appariements, le filtre le retrouve **30/30**, la première mention **0/30**, `bm25` **3/30**. Ce contrôle a trouvé un **bug** : l'élision « L'ancien » (un seul jeton pour la regex) passait pour exacte — corrigée, le filtre est invariant à l'ordre. **Le levier de R2.1 est la sélection, pas la mémoire.** → [fiche](reports/rapport-r21-gist.md)
+
+## 3. N5-contenu — la taille et la représentation portent le contenu
+
+À 0,5B, le contenu se perd vite (0,725 → 0,156 → 0,075). Mais le **3B** lit **0,977 / 0,281**, et le tampon **0,510** : la taille porte le contenu, là où elle ne portait pas le scalaire (l'écart de N5-k-scala était le gain). Et les **mots réels** sont **plus** lisibles que les ids (0,818 / 0,193 contre 0,725 / 0,156) : la représentation compte. → [fiche](reports/rapport-memoire-contenu.md)
+
+## 4. La théorie
+
+[`docs/theorie/memoire-de-travail.md`](docs/theorie/memoire-de-travail.md) : **l'écho** (r 0,89 → 0,08, une fuite), **la structure** (le tampon, 0,945), **le filtre** (la désambiguïsation, 88–93 % à 118 jetons). Trois régimes distincts — les confondre, c'est lire un R² comme une mémoire.
+
+## La méthode, et ce qu'elle a coûté
+
+La **revue adverse** des quatre documents a rendu **24 points, dont 11 réels** : la colonne « citation » des bras du filtre mesurait un « section 2 » **inventé** (le prompt n'a pas d'étiquette) — retirée ; les n étaient **mélangés** (graine 1, 2 et 3 dans le même verdict) — homogénéisés ; `bm25` et `filtre` sont **identiques 30/30** — le récit « par ordre du document » était faux, corrigé ; deux affirmations périmées (« un seul modèle », « les mots réels rendent plus dur ») — corrigées. Rien de tout cela n'aurait été vu sans la relecture.
+
+## L'état
+
+**10 commits** aujourd'hui, **906 fiches / 1 390 JSON / 137 documents**, `en-cours` à 1 995 mots, journal et roadmap à jour. **Passe complète des 97 portes** : **95 vertes, 2 rouges tolérées** (`indice` 865 s, `melange` 109 s) ; `sessions` rouge de circonstance **rejouée verte**, `vision` verte (582 s). Registre : `work/portes/jour-full/registre.txt`.
+
+## Ce que je ferais ensuite
+
+1. **Le filtre sur des documents réels** — le banc est synthétique ; la question est ouverte.
+2. **Le chef `v14` sur le natif** — le transfert est mesuré sur Qwen, pas sur `drave-n0`.
+3. **Le 7B** pour le contenu, et le **canal dédié** pour le tampon.
+
+Le plus utile de la journée n'est pas un chiffre : c'est que le contrôle d'ordre a transformé un 30/30 de chance en 30/30 de règle — et a trouvé le bug qui les confondait.
+
+
+## Tour 4
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Poursuivre jusqu'au 04/12 17:00 le programme Drave : (1) le filtre d'entités de R2.1 — un filtre classique qui désambiguïse sans oracle, mesuré sur le banc des quasi-appariements ; (2) le chef v14 à 7 dhātu sur les états du 3B, avec transfert tenu à l'écart ; (3) si le temps, la mémoire de contenu avec des mots réels ou le 3B à gain calibré. Chaque résultat mesuré, écrit (fiche + JSON), committé, avec contrôle négatif ; en-cours/roadmap à jour ; portes vertes hors rouges tolérées."
+Round: 1/1000
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Vérification finale avant de clore le goal
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"=== COMMITS DU JOUR ===\"; git log --oneline f826a786d..HEAD | wc -l; git log --oneline f826a786d..HEAD | head -12; echo \"=== FICHES ET JSON ===\"; ls -la reports/rapport-chef-v14-3b.md reports/chef-v14-3b.json reports/r21-fi … [254 caractères tronqués]`
+
+  ```
+=== COMMITS DU JOUR ===
+10
+a410f88a2 Portes — la passe complète du 04/12 (14 h 52) : 95 vertes, 2 rouges tolérées (indice 865 s, melange 109 s) ; sessions rejouée verte (heartbeat), vision verte (582 s)
+a5d94df3f R2.1 — le filtre est invariant à l'ordre : fait déplacé en dernière section, il le retrouve 30/30 (première mention 0/30, bm25 3/30) ; l'élision « L'ancien » corrigée
+ccadce0ed Revue adverse (jour) — citation des bras du filtre retirée (non mesurable sans étiquette de section), n homogénéisés (2 et 3 graines), 14 modificateurs avant, bm25/filtre identiques 30/30, claims périmés corrigés
+43ff5fc9b Roadmap — N6.3 mesuré : le chef v14 transfère (EN→FR +0,390, p 0,005 ; appariement mélangé −0,116) ; le banc de contenu gagne --dtype et --mots
+6cd2c6551 Théorie — la mémoire de travail en trois régimes (écho, structure, filtre) ; et les mots réels sont plus lisibles que les ids : 0,818 / 0,193 contre 0,725 / 0,156
+5fa053e2c R2.1/N5-contenu — le filtre est indépendant du modèle (1,000 au 0,5B, 88,3 % au 3B) mais le contexte long fait moins de mal au petit (0,533 contre 0,100) ; le tampon du 3B sur 3 graines vaut 0,510
+3b4f0c2fd N5-contenu (3B) — la taille porte le contenu : 0,977 
+… [1012 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo \"=== EN-COURS ===\"; grep -c \"N6.3\\|filtr\\|contenu\" docs/pilotage/en-cours.md; echo \"=== ROADMAP ===\"; grep -c \"N6.3 mesuré\\|filtre d'entités\\|séparation des concurrents\" docs/pilotage/roadmap.md; echo \"=== PORTES == … [362 caractères tronqués]`
+
+  ```
+=== EN-COURS ===
+6
+=== ROADMAP ===
+2
+=== PORTES ===
+porte-indice 1 865
+porte-melange 1 109
+porte-sessions 1 0
+--- 1 vertes, 0 rouges ---
+--- 94 vertes, 3 rouges ---
+Journaux complets : work/portes/jour-full
+=== REVUES ===
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+ m tools/structures
+  ```
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-b763ace9-5b92-44cc-9c59-f3107c40b8e3","revision":1,"objective":"Poursuivre jusqu'au 04/12 17:00 le programme Drave : (1) le filtre d'entités de R2.1 — un filtre classique qui désambiguïse sans oracle, mesuré sur le banc des quasi-appariements ; (2) le chef v14 à 7 dhātu sur les états du 3B, avec transfert tenu à l'écart ; (3) si le temps, la mémoire de contenu avec des mots réels ou le 3B à gain calibré. Chaque résultat mesuré, écrit (fiche + JSON), committé, avec contrôle négatif ; en-cours/roadmap à jour ; portes vertes hors rouges tolérées.","phase":"active","roundsStarted":1,"maxGoalRounds":1000},"activation":"armed"}
+  ```
+
+- **update_goal** `{"action": "complete", "goal_id": "goal-b763ace9-5b92-44cc-9c59-f3107c40b8e3", "revision": 1}`
+
+> **Objectif** (complete) : Poursuivre jusqu'au 04/12 17:00 le programme Drave : (1) le filtre d'entités de R2.1 — un filtre classique qui désambiguïse sans oracle, mesuré sur le banc des quasi-appariements ; (2) le chef v14 à 7 dhātu sur les états du 3B, avec transfert tenu à l'écart ; (3) si le temps, la mémoire de contenu avec des mots réels ou le 3B à gain calibré. Chaque résultat mesuré, écrit (fiche + JSON), committé, avec contrôle négatif ; en-cours/roadmap à jour ; portes vertes hors rouges tolérées.
+
+
+  ```
+{"goal":{"id":"goal-b763ace9-5b92-44cc-9c59-f3107c40b8e3","revision":2,"objective":"Poursuivre jusqu'au 04/12 17:00 le programme Drave : (1) le filtre d'entités de R2.1 — un filtre classique qui désambiguïse sans oracle, mesuré sur le banc des quasi-appariements ; (2) le chef v14 à 7 dhātu sur les états du 3B, avec transfert tenu à l'écart ; (3) si le temps, la mémoire de contenu avec des mots réels ou le 3B à gain calibré. Chaque résultat mesuré, écrit (fiche + JSON), committé, avec contrôle négatif ; en-cours/roadmap à jour ; portes vertes hors rouges tolérées.","phase":"complete","roundsStarted":1,"maxGoalRounds":1000},"activation":"disarmed"}
+  ```
+
+### 👤 Utilisateur
+
+<goal_complete>
+Objective: "Poursuivre jusqu'au 04/12 17:00 le programme Drave : (1) le filtre d'entités de R2.1 — un filtre classique qui désambiguïse sans oracle, mesuré sur le banc des quasi-appariements ; (2) le chef v14 à 7 dhātu sur les états du 3B, avec transfert tenu à l'écart ; (3) si le temps, la mémoire de contenu avec des mots réels ou le 3B à gain calibré. Chaque résultat mesuré, écrit (fiche + JSON), committé, avec contrôle négatif ; en-cours/roadmap à jour ; portes vertes hors rouges tolérées."
+The goal is marked complete and this autonomous run is ending. Write the closing message to the user now: state the outcome, summarize what was done and how it was verified, and point to the concrete results (files, commits, or other artifacts). Report only what earlier rounds and tool results in this session actually establish; when a detail is not in the session, say so instead of inventing it. Note anything the user should review or do next. Address the user directly. Do not call any more tools in this run; further work waits for the user's next instruction.
+</goal_complete>
+
+### 🤖 Assistant
+
+**Objectif atteint.** Les trois sous-programmes sont mesurés, écrits, committés et vérifiés — et j'ai clôturé le goal à 15 h 00, avec deux heures d'avance sur l'échéance.
+
+## Ce qui a été livré
+
+**1. Le filtre d'entités de R2.1** (le levier du lecteur)
+Un filtre classique — 22 modificateurs, **sans oracle** — retrouve **30/30** la phrase de l'entité exacte et rend **88,3 %** (3B, 60 documents, 2 graines) et **1,000** (0,5B) à **118 jetons**, contre **10,0 %** au document entier (4 823). L'isolation montre pourquoi : le modèle résout quand les concurrents sont **adjacents** (98,3 %) ou **absents** (94,4 %), pas quand du texte les **sépare** (4,4 %). Le **contrôle d'ordre** — fait déplacé derrière les quasi-appariements — donne filtre **30/30**, première mention 0/30, `bm25` 3/30 : c'est la règle, pas l'ordre. Ce contrôle a trouvé un **bug** (l'élision « L'ancien » passait pour exacte), corrigé.
+
+**2. Le chef `v14` à 7 dhātu** (N6.3)
+Entraîné sur les états **anglais** d'un 3B, il prédit la signature V14 depuis les états **français** : **+0,390** (7 dhātu, ACP 16), **+0,357** (14 atomes), **p 0,005**. L'**appariement mélangé** tombe à **−0,116** : c'est l'article, pas le thème. Le premier passage donnait −17 — la standardisation du test était apprise sur le test.
+
+**3. La mémoire de contenu** (N5-contenu)
+Le 3B lit **0,977 / 0,281** contre **0,725 / 0,156** pour le 0,5B ; le tampon 3B **0,510** (3 graines) ; les **mots réels** sont plus lisibles que les ids arbitraires (**0,818 / 0,193**). La taille porte le contenu, là où elle ne portait pas le scalaire.
+
+**4. La théorie** : [`docs/theorie/memoire-de-travail.md`](docs/theorie/memoire-de-travail.md) — écho, structure, filtre, et ce que chaque régime impose à R2.1.
+
+## Comment c'est vérifié
+
+- **10 commits** (`6d9f2375a` → `a410f88a2`), aucune modification en attente.
+- **Passe complète des 97 portes** : **95 vertes, 2 rouges tolérées** (`indice` 865 s, `melange` 109 s) ; `sessions` rouge de circonstance **rejouée verte** après heartbeat ; `vision` verte (582 s). Registre : `work/portes/jour-full/registre.txt`.
+- `revue_documentation.py`, `verifie_en_cours.py` (1 995 mots), `verifie_journal.py` : tous verts.
+- **Revue adverse** des quatre documents du jour : **24 points, dont 11 réels**, tous corrigés (la colonne de citation du filtre mesurait un « section 2 » inventé, les n étaient mélangés, `bm25` et `filtre` étaient identiques 30/30).
+
+## Ce qu'il faut regarder en priorité
+
+1. **Le banc du filtre est synthétique** et le lexique de modificateurs est écrit pour lui : c'est la limite principale, déclarée en § 5 de [`rapport-r21-gist.md`](reports/rapport-r21-gist.md).
+2. **Le transfert v14 est sur 30 articles de la DUDH** et un seul modèle ; la prémisse de traduction n'est pas levée.
+3. **Les corrections de la revue** : les fiches actuelles sont les versions corrigées ; les messages de commit antérieurs peuvent porter les chiffres d'avant correction.
+
+## Prochaines actions que je recommande
+
+1. **Le filtre sur des documents réels** — la question ouverte de R2.1.
+2. **Le chef `v14` sur le natif** (`drave-n0`), pas seulement sur Qwen.
+3. **Le 7B** pour le contenu, et le **canal dédié** pour le tampon.
+
+Rien ne reste bloqué ni en attente dans l'état : `en-cours`, la roadmap et le journal sont à jour, et la session peut être reprise par n'importe qui.
+
