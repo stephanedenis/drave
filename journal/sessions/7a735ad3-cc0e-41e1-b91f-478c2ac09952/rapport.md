@@ -7,25 +7,27 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 0.4 h |
-| Tours | 1 |
-| Messages | 91 |
-| Appels d'outils | 112 |
-| Fichiers touchés | 6 |
-| Commandes | 66 |
+| Durée | 1.1 h |
+| Tours | 2 |
+| Messages | 140 |
+| Appels d'outils | 169 |
+| Fichiers touchés | 8 |
+| Commandes | 104 |
 | Sous-agents | 0 |
-| Commits | 2 |
+| Commits | 3 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
 
 **Tour 1** — La carte 2x 40Gbps est ajoutée et connectée a la boucle des cartes FPGA
 
+**Tour 2** — tu gères l'image disque du rig. a toi de gérer la clé aussi
+
 ## 2. Déroulé, étape par étape
 
 ### Tour 1 — La carte 2x 40Gbps est ajoutée et connectée a la boucle des cartes FPGA
 
-*112 appels d'outils.* Actions notables :
+*115 appels d'outils.* Actions notables :
 
 - bash — List workspace root files
 - grep
@@ -41,11 +43,63 @@
 - bash — Probe the FPGA rig on the control network
 - bash — Check session status and pending doc edits
 - bash — Check available diagnostic tools and FPGA repo
-- … et 92 autres
+- … et 95 autres
 
 **Synthèse produite :**
 
-⏵ Vérification finale : revue, tableaux, état et schémas après le commit
+⏵ Bilan : NIC mesurée, plan et état à jour, commits locaux sur `s/v7`
+
+**Relevé du 10/12, 12 h 47** (`lspci`, sysfs, `ethtool`, `ibstat`, `rdma link`) :
+
+| | |
+|---|---|
+| Carte | **Mellanox ConnectX-3 Pro MCX314A-BCCT**, `0000:a1:00.0` |
+| Slot | **Slot1_CPU2** (la Radeon n'est plus énumérée), root port `a0:02.0`, **NUMA 1** (CPU 10–19/30–39) |
+| PCIe | **x8 Gen3** (`8,0 GT/s × 8`) ; `max_link_width` **8** = la carte, le root port offre **x16** |
+| Ports | `p6p1` / `p6p2`, 40GBASE-CR4/SR4, `mlx4_en` 4.0-0, firmware 2.43.7028 |
+| Liens | **2/2 down**, `carrier 0`, **0 octet / 0 paquet**, `physical_state DISABLED` |
+
+**Ce que ça veut dire.**
+
+- Les liens down sont **attendus** : aucune image des cartes ne pilote le QSFP (safe_idle ou design PCIe de référence), donc l'AOC n'a rien à recevoir. Le câblage **B** est en place, mais il ne peut pas monter avant **G3**.
+- La question x8/x16 est **close** : la carte est **x8 par construction**. Le pipeline 2×40G tient — **4,8 Go/s par sens** sous ≈ 6,4 Go/s utiles — mais pas les deux ports dans le même sens (9,6 Go/s).
+- **G6a est fait** (NIC énumérée, bon nœud NUMA) ; **G6b** (lien, echo, débit) attend la PHY 40G.
+- La Radeon partie : si **Slot2_CPU2** est libre, la carte labo y va **sans riser** (F+) ; les 4 NVMe sont restés sur `a0:03.x`.
+
+**Deux points à vérifier au premier lien** : `ibstat` donne 40 pour le port 1 mais **10** pour le port 2 (le `rate` sysfs vaut 40 pour les deux) ; et la présence des modules AOC n'est pas lisible sans root (`ethtool -m` refusé), donc `DISABLED` ne tranche pas.
+
+**Dans le dépôt** (commit `eaa19930b`, journal `fb40f9dba`, non poussés) :
+- fiche [`rapport-nic-40g-hauru.md`](reports/rapport-nic-40g-hauru.md) + JSON ;
+- [`plan-4-fpga-40g.md`](docs/implantation/plan-4-fpga-40g.md) : B câblé, G6 scindé en G6a/G6b, §11 du 10/12, entrées de `ring_phy` (refclk **644,53125 MHz** `T7/T6`, 16 broches XCVR) ;
+- [`en-cours`](docs/pilotage/en-cours.md), [`roadmap`](docs/pilotage/roadmap.md), [backlog A5.4](docs/pilotage/backlog/A5.4-fpga.md) ;
+- revue de documentation, tableaux, état, journal, schémas : **verts**.
+
+**Prochain geste : G3 — `ring_phy`** (PRBS 4 × 10,3125 Gbps, deux cartes + DAC). Pour le mener, il me faut le rig : le SSH par clé depuis Hauru est refusé (`10.42.0.21`) et les FT232H sont sur le rig — soit tu restaures la clé, soit tu lances sur le rig les commandes que je prépare. Si tu peux débrancher deux minutes, **un AOC en boucle entre les deux ports de la NIC** prouverait la
+… [69 caractères tronqués]
+
+### Tour 2 — tu gères l'image disque du rig. a toi de gérer la clé aussi
+
+*54 appels d'outils.* Actions notables :
+
+- bash — Inspect the rig disk image location
+- bash — Check permissions and NFS export
+- bash — Test write access to the rig rootfs
+- bash — Find rig management docs and scripts
+- bash — Explore the equipment-rig repository
+- bash — Find SSH and image docs in equipment-rig
+- bash — Read rig image build/deploy pipeline
+- bash — Read rig security and boot documentation
+- bash — Check existing rig SSH key material
+- bash — Read rig control and key scripts
+- bash — Query rig status with the dedicated key
+- bash — Test lab SSH access verbosely
+- bash — Read rig check and JTAG scripts
+- bash — Inventory the rig over SSH
+- … et 35 autres
+
+**Synthèse produite :**
+
+⏵ Portes ciblées : tableaux, état, journal, schémas, puis commit de l'accès rig
 
 ## 3. Travail accompli
 
@@ -54,11 +108,13 @@
 | Fichier | Écritures | Éditions |
 |---|---|---|
 | `reports/nic-40g-hauru.json` | 1 | 0 |
-| `reports/rapport-nic-40g-hauru.md` | 1 | 0 |
-| `docs/implantation/plan-4-fpga-40g.md` | 0 | 18 |
-| `docs/pilotage/backlog/A5.4-fpga.md` | 0 | 3 |
-| `docs/pilotage/en-cours.md` | 0 | 11 |
-| `docs/pilotage/roadmap.md` | 0 | 3 |
+| `reports/rapport-nic-40g-hauru.md` | 1 | 1 |
+| `docs/implantation/plan-4-fpga-40g.md` | 0 | 22 |
+| `docs/pilotage/backlog/A5.4-fpga.md` | 0 | 5 |
+| `docs/pilotage/en-cours.md` | 0 | 13 |
+| `docs/pilotage/roadmap.md` | 0 | 4 |
+| `reports/rig-acces-jtag.json` | 1 | 0 |
+| `reports/rapport-rig-acces-jtag.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -102,7 +158,7 @@
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 26 autres
+- … et 64 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -230,14 +286,16 @@
 
 ## 5. Erreurs rencontrées
 
-3 sorties en erreur ou divergentes. Les premières :
+4 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : total 28 -rw-r--r--. 1 stephane stephane 22400 10 déc 12:17 MANIFEST.md drwxr-xr-x. 1 stephane stephane    80  7 déc 15:18 cf85b524-9eaf-4fb6-9f6c-60e20a95c9bb drwxr-xr-x. 1 stephane stephane    80  7
 - **T1** : journal/sessions/72a69edf-037e-434b-9984-2b553012cf81: total 1808 drwxr-xr-x. 1 stephane stephane      80  7 déc 10:18 . drwxr-xr-x. 1 stephane stephane   22552  7 déc 15:17 .. -rw-r--r--. 1 stephane 
 - **T1** : (no output) [exit code: 1]
+- **T2** : #!/usr/bin/env bash # ============================================================================= # quartus_env.sh — environnement Quartus Prime Standard 21.1 pour la carte #                  Storey
 
 ## 6. Commits
 
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git commit -F - <<'EOF' A5.4 — la NIC 2×40G est installée : x8 Gen3 natif, deux ports 40G, NUMA 1 ; le câb
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add journal/2026-12-10/README.md journal/2026-12-10/memoire.md journal/README.md journal/THEMES.md && 
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/implantation/plan-4-fpga-40g.md docs/pilotage/backlog/A5.4-fpga.md docs/pilotage/en-cours.md 
 

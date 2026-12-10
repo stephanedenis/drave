@@ -18,8 +18,9 @@
   du module optique — les trois demandent **root**, refusé sans mot de passe (`ethtool -t` :
   « Operation not permitted »).
 - **Contexte** : les quatre cartes FPGA sont dans le rig, joignables en **1 GbE** à `10.42.0.21`
-  (réponse ICMP, SSH par clé refusé) ; les deux AOC sont branchés entre la NIC et les extrémités de
-  la boucle (**câblage B**, un AOC par port).
+  (`ssh rig`, clé dédiée ; **3 FT232H sur 4** répondent en JTAG — [fiche
+  d'accès](rapport-rig-acces-jtag.md)) ; les deux AOC sont branchés entre la NIC et les extrémités
+  de la boucle (**câblage B**, un AOC par port).
 
 ## 2. Les chiffres
 

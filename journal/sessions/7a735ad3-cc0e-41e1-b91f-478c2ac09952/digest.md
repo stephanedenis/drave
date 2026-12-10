@@ -2084,3 +2084,1202 @@ des cartes n'émet pas encore. Le câblage **B** (2 AOC + 3 DAC) est en place ; 
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add journal/2026-12-10/README.md journal/2026-12-10/memoire.md journal/README.md journal/THEMES.md && git commit -F - <<'EOF'\nJournal — le récit du 10/12 : la NIC 2×40G installée, le câblage B et G6a ; G6b attend la PHY 40G\nEOF … [162 caractères tronqués]`
+
+  ```
+[s/v7 fb40f9dba] Journal — le récit du 10/12 : la NIC 2×40G installée, le câblage B et G6a ; G6b attend la PHY 40G
+ 7 files changed, 199 insertions(+), 14 deletions(-)
+ create mode 100644 journal/2026-12-10/memoire.md
+--- log ---
+fb40f9dba Journal — le récit du 10/12 : la NIC 2×40G installée, le câblage B et G6a ; G6b attend la PHY 40G
+eaa19930b A5.4 — la NIC 2×40G est installée : x8 Gen3 natif, deux ports 40G, NUMA 1 ; le câblage B ferme la boucle, 2/2 liens down en attendant la PHY 40G
+--- status ---
+ M tools/docwatch
+ m tools/structures
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls tools/porte-*.sh | sed 's|tools/porte-||; s|\\.sh||' | tr '\\n' ' '; echo", "description": "List gate scripts"}`
+
+  ```
+a2.6-experts adaptateur-sortie audit-drapeaux b1110-hybride balayage banc-performance bloc-code bloc-linguistique bloc-maths bloc-tableaux budget bus bus-socket c4-retard cerveau cic coalescence codec-listes consolidation coupe cycle-c2 deepseek delais diff-couche document drvm-listes echange-experts episodique etat flux fusion gain greffe harnais-invariants homeostasie horloge indice jeux jumeaux lecteur lecture lexique m5-brouillon melange memoire miroir-blocs mistral n2 n3-cache n3-composition n3-court n3-deux-processus n3-deux-regions n3-generation n3-inventaire n3-moteurs n3-placement n3-pont n3-positions n3-profondeur n3-refus n3-reseau n3-route n3-routes n3-service-briques n3-service n3-seuil n3-sparsite-compte n3-sparsite n3-variante occupation-elagage occupation-moteur ocr-scans ocr pannes peripherie poids-creux pont prechargement produit profondeur-routee push-paresseux r13-bpe recurrence reflexe registre reparti-moteur ressources rsn sauvegarde-modele sessions speculatif tableaux tokenizer-kimi topologie trace vision
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && for g in etat document bloc-tableaux registre; do echo \"===== porte-$g =====\"; timeout 240 bash tools/porte-$g.sh 2>&1 | tail -4; echo \"[exit ${PIPESTATUS[0]}]\"; done", "description": "Run the documentation and state gates", "tim … [17 caractères tronqués]`
+
+  ```
+===== porte-etat =====
+  état · dernier fait eaa19930b · dernier état eaa19930b
+  ✅ aucun fait commité après le dernier état
+  ✅ autotest : 6 cas, dont 3 refus attendus et 3 passes
+✅ porte état verte : aucun fait commité après le dernier état
+[exit 0]
+===== porte-document =====
+
+✅ les 50 pages sont découpées, les partitions exactes, le rejeu identique,
+   la fidélité ≥ 0,99 et les trois contrôles négatifs se comportent comme prévu.
+✅ porte document verte
+[exit 0]
+===== porte-bloc-tableaux =====
+5. miroir      : 34/34 tableaux rendus puis relus à l'identique (1 non représentables : fusions/sans en-tête) ; contrôle plat perdu
+6. rejeu       : identique (2 tableaux)
+✅ porte bloc tableaux verte
+✅ porte bloc tableaux verte
+[exit 0]
+===== porte-registre =====
+  perplexité 113.0068 · code 0
+  ✅ registre et adresse en dur donnent le MÊME résultat (113.0068)
+=== 3. région ABSENTE du registre : refus en la nommant ===
+  ✅ région absente : refusée en la nommant (code 2), rien n'est calculé
+[exit 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/verifie_journal.py 2>&1 | tail -2; echo \"[exit ${PIPESTATUS[0]}]\"; python3 tools/revue_documentation.py 2>&1 | tail -2; echo \"[exit ${PIPESTATUS[0]}]\"", "description": "Final journal and review check", "timeoutMs":  … [7 caractères tronqués]`
+
+  ```
+journal · 68 jour(s) · 297 session(s) · 3605 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+[exit 0]
+  revue de documentation · 907 fiche(s) · 1391 JSON · 138 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[exit 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan : NIC mesurée, plan et état à jour, commits locaux sur `s/v7`
+
+**Relevé du 10/12, 12 h 47** (`lspci`, sysfs, `ethtool`, `ibstat`, `rdma link`) :
+
+| | |
+|---|---|
+| Carte | **Mellanox ConnectX-3 Pro MCX314A-BCCT**, `0000:a1:00.0` |
+| Slot | **Slot1_CPU2** (la Radeon n'est plus énumérée), root port `a0:02.0`, **NUMA 1** (CPU 10–19/30–39) |
+| PCIe | **x8 Gen3** (`8,0 GT/s × 8`) ; `max_link_width` **8** = la carte, le root port offre **x16** |
+| Ports | `p6p1` / `p6p2`, 40GBASE-CR4/SR4, `mlx4_en` 4.0-0, firmware 2.43.7028 |
+| Liens | **2/2 down**, `carrier 0`, **0 octet / 0 paquet**, `physical_state DISABLED` |
+
+**Ce que ça veut dire.**
+
+- Les liens down sont **attendus** : aucune image des cartes ne pilote le QSFP (safe_idle ou design PCIe de référence), donc l'AOC n'a rien à recevoir. Le câblage **B** est en place, mais il ne peut pas monter avant **G3**.
+- La question x8/x16 est **close** : la carte est **x8 par construction**. Le pipeline 2×40G tient — **4,8 Go/s par sens** sous ≈ 6,4 Go/s utiles — mais pas les deux ports dans le même sens (9,6 Go/s).
+- **G6a est fait** (NIC énumérée, bon nœud NUMA) ; **G6b** (lien, echo, débit) attend la PHY 40G.
+- La Radeon partie : si **Slot2_CPU2** est libre, la carte labo y va **sans riser** (F+) ; les 4 NVMe sont restés sur `a0:03.x`.
+
+**Deux points à vérifier au premier lien** : `ibstat` donne 40 pour le port 1 mais **10** pour le port 2 (le `rate` sysfs vaut 40 pour les deux) ; et la présence des modules AOC n'est pas lisible sans root (`ethtool -m` refusé), donc `DISABLED` ne tranche pas.
+
+**Dans le dépôt** (commit `eaa19930b`, journal `fb40f9dba`, non poussés) :
+- fiche [`rapport-nic-40g-hauru.md`](reports/rapport-nic-40g-hauru.md) + JSON ;
+- [`plan-4-fpga-40g.md`](docs/implantation/plan-4-fpga-40g.md) : B câblé, G6 scindé en G6a/G6b, §11 du 10/12, entrées de `ring_phy` (refclk **644,53125 MHz** `T7/T6`, 16 broches XCVR) ;
+- [`en-cours`](docs/pilotage/en-cours.md), [`roadmap`](docs/pilotage/roadmap.md), [backlog A5.4](docs/pilotage/backlog/A5.4-fpga.md) ;
+- revue de documentation, tableaux, état, journal, schémas : **verts**.
+
+**Prochain geste : G3 — `ring_phy`** (PRBS 4 × 10,3125 Gbps, deux cartes + DAC). Pour le mener, il me faut le rig : le SSH par clé depuis Hauru est refusé (`10.42.0.21`) et les FT232H sont sur le rig — soit tu restaures la clé, soit tu lances sur le rig les commandes que je prépare. Si tu peux débrancher deux minutes, **un AOC en boucle entre les deux ports de la NIC** prouverait la NIC et le câble avant de toucher au FPGA ; sinon G3 reste le chemin.
+
+
+## Tour 2
+
+### 👤 Utilisateur
+
+tu gères l'image disque du rig. a toi de gérer la clé aussi
+
+### 🤖 Assistant
+
+⏵ Je regarde l'image du rig et j'y ajoute une clé d'accès
+
+- **bash** `{"command": "ls -la /srv 2>&1 | head; echo '--- rig ---'; ls -la /srv/rig 2>&1 | head -20; echo '--- images ---'; ls -la /srv/rig/images 2>&1 | head; echo '--- trixie ---'; ls -la /srv/rig/images/trixie 2>&1 | head", "description": "Inspect the rig disk image location"}`
+
+  ```
+total 0
+drwxr-xr-x. 1 root root  22  1 déc 10:18 .
+drwxr-xr-x. 1 root root 142 11 oct 08:36 ..
+drwxr-xr-x. 1 root root  30 30 nov 13:50 rig
+drwxr-xr-x. 1 tftp tftp   0 16 nov 05:05 tftpboot
+--- rig ---
+total 0
+drwxr-xr-x. 1 root root  30 30 nov 13:50 .
+drwxr-xr-x. 1 root root  22  1 déc 10:18 ..
+drwxr-xr-x. 1 root root  12 30 nov 13:50 images
+drwxr-xr-x. 1 root root  16 30 nov 13:50 state
+drwxr-xr-x. 1 root root 156  1 déc 10:47 tftp
+--- images ---
+total 0
+drwxr-xr-x. 1 root root  12 30 nov 13:50 .
+drwxr-xr-x. 1 root root  30 30 nov 13:50 ..
+drwxr-xr-x. 1 root root 114  1 déc 11:19 trixie
+--- trixie ---
+total 0
+drwxr-xr-x. 1 root root 114  1 déc 11:19 .
+drwxr-xr-x. 1 root root  12 30 nov 13:50 ..
+drwxr-xr-x. 1 root root 216 30 nov 14:11 rootfs
+drwxr-xr-x. 1 root root 216  1 déc 07:59 rootfs.new-20261201
+drwxr-xr-x. 1 root root 216  1 déc 10:47 rootfs.new-final-20261201-111757
+  ```
+
+- **bash** `{"command": "id; echo '--- exports ---'; cat /etc/exports 2>/dev/null; echo '--- mounts ---'; mount | grep -iE 'nfs|srv' | head; echo '--- df ---'; df -h /srv 2>/dev/null", "description": "Check permissions and NFS export"}`
+
+  ```
+uid=1000(stephane) gid=1000(stephane) groups=1000(stephane),42(trusted),108(libvirt),448(docker) context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
+--- exports ---
+# See the exports(5) manpage for a description of the syntax of this file.
+# This file contains a list of all directories that are to be exported to 
+# other computers via NFS (Network File System).
+# This file used by rpc.nfsd and rpc.mountd. See their manpages for details
+# on how make changes in this file effective.
+
+--- mounts ---
+/dev/nvme0n1p2 on /srv type btrfs (rw,noatime,seclabel,compress=zstd:3,ssd,discard=async,space_cache=v2,subvolid=269,subvol=/@srv)
+sunrpc on /var/lib/nfs/rpc_pipefs type rpc_pipefs (rw,relatime)
+nfsd on /proc/fs/nfsd type nfsd (rw,relatime)
+--- df ---
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p2  828G  231G  596G  28% /srv
+  ```
+
+- **bash** `{"command": "ls -ld /srv/rig/images/trixie/rootfs /srv/rig/state; getfacl -p /srv/rig/images/trixie/rootfs 2>/dev/null | head; echo '--- test write ---'; (touch /srv/rig/images/trixie/rootfs/.test-ecriture 2>&1 && echo OK && rm /srv/rig/images/trixie/rootfs/.test-ecriture) || echo 'NON inscriptible' … [113 caractères tronqués]`
+
+  ```
+drwxr-xr-x. 1 root root 216 30 nov 14:11 /srv/rig/images/trixie/rootfs
+drwxr-xr-x. 1 root root  16 30 nov 13:50 /srv/rig/state
+# file: /srv/rig/images/trixie/rootfs
+# owner: root
+# group: root
+user::rwx
+group::r-x
+other::r-x
+
+--- test write ---
+touch: cannot touch '/srv/rig/images/trixie/rootfs/.test-ecriture': Permission denied
+NON inscriptible
+--- state ---
+total 0
+drwxr-xr-x. 1 root root 16 30 nov 13:50 .
+drwxr-xr-x. 1 root root 30 30 nov 13:50 ..
+drwxrwx---. 1 1100 1100 44  1 déc 15:54 gw-b856d
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub && ls -d */ | head -30; echo '--- equipment-rig ---'; ls equipment-rig 2>/dev/null | head; echo '--- grep qtrinet ---'; cd Qtrinet && grep -rilE 'rootfs|authorized_keys|pxe|tftp' tools docs 2>/dev/null | head -20", "description": "Find rig mana … [25 caractères tronqués]`
+
+  ```
+915-SPO (1).com/
+915-SPO.com/
+915-SPO.com-2/
+Ai_Docs/
+arduino-i2c-scanner/
+Arduino-IRremote/
+ArduinoNunchuk/
+Biblio/
+Biblio-2/
+bios-menu-capture/
+blue-pill-quickstart/
+bohemian-lab/
+contcal/
+copilotage/
+copilotage-shared/
+DeDRM_tools/
+drave-structures/
+emails/
+equipement-kindle/
+equipment-cam-IP-PTZ/
+equipment-dvr-coax/
+equipment-hauru/
+equipment-kamaji/
+equipment-mystery/
+equipment-ponyo/
+equipment-radio/
+equipment-remarkable/
+equipment-rig/
+equipment-router/
+equipment-totoro/
+--- equipment-rig ---
+ansible
+build
+config
+CONTRIBUTING.md
+docs
+experiments
+image
+inventory
+keys
+LICENSE
+--- grep qtrinet ---
+tools/tokenizer_kimi/tiktoken.model
+tools/__pycache__/essai_decharge.cpython-313.pyc
+tools/__pycache__/verifie_contamination.cpython-313.pyc
+tools/docwatch/.venv/lib/python3.13/site-packages/pip/_vendor/certifi/cacert.pem
+tools/docwatch/.venv/lib/python3.13/site-packages/pip-26.2.2.dist-info/RECORD
+tools/docwatch/.venv/lib/python3.13/site-packages/idna-3.20.dist-info/RECORD
+tools/docwatch/.venv/lib/python3.13/site-packages/docutils/utils/urischemes.py
+tools/docwatch/.venv/lib/python3.13/site-packages/docutils/utils/__pycache__/urischemes.cpython-313.pyc
+tools/docwatch/.venv/lib/python
+… [533 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/equipment-rig && ls -la; echo '--- docs ---'; ls docs; echo '--- keys ---'; ls -la keys; echo '--- image ---'; ls -la image | head; echo '--- inventory ---'; ls -la inventory; echo '--- build ---'; ls build | head", "description": "Explore the  … [26 caractères tronqués]`
+
+  ```
+total 52
+drwxr-xr-x. 1 stephane stephane   426  5 déc 10:55 .
+drwxr-xr-x. 1 stephane stephane  2710  5 déc 08:54 ..
+drwxr-xr-x. 1 stephane stephane    88 28 nov 11:33 ansible
+-rw-------. 1 stephane stephane    83 28 nov 11:32 .ansible-lint
+drwxr-xr-x. 1 stephane stephane    62 30 nov 22:38 build
+drwxr-xr-x. 1 stephane stephane    40 30 nov 13:53 config
+-rw-------. 1 stephane stephane  2644 28 nov 11:39 CONTRIBUTING.md
+-rw-------. 1 stephane stephane    90 28 nov 11:29 .dockerignore
+drwxr-xr-x. 1 stephane stephane   480  5 déc 11:06 docs
+-rw-------. 1 stephane stephane   256 28 nov 11:32 .editorconfig
+drwxr-xr-x. 1 stephane stephane    34 28 nov 11:54 experiments
+drwxr-xr-x. 1 stephane stephane   146  6 déc 10:59 .git
+-rw-------. 1 stephane stephane    96 28 nov 11:32 .gitattributes
+drwxr-xr-x. 1 stephane stephane    46 28 nov 11:39 .github
+-rw-------. 1 stephane stephane   304 28 nov 11:32 .gitignore
+drwxr-xr-x. 1 stephane stephane    66 28 nov 11:42 image
+drwxr-xr-x. 1 stephane stephane    48  1 déc 12:24 inventory
+drwxr-xr-x. 1 stephane stephane     0 28 nov 11:24 keys
+-rw-------. 1 stephane stephane  1072 28 nov 11:32 LICENSE
+-rw-------. 1 stephane stephane  3734  2 déc 20:02 Ma
+… [1603 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/equipment-rig && grep -rilE 'authorized_keys|ssh|rootfs|pxe' docs README* ansible inventory build image 2>/dev/null | head -20", "description": "Find SSH and image docs in equipment-rig"}`
+
+  ```
+docs/adr/0003-ipxe-unified-menu.md
+docs/adr/0004-docker-export-image.md
+docs/adr/0001-nfs-root-overlay.md
+docs/adr/0002-dedicated-lab-nic.md
+docs/architecture.md
+docs/security.md
+docs/INCIDENT-2026-12-01-overlayroot.md
+docs/network-baseline-2026-12-01.md
+docs/image-validation.md
+docs/bios/captures/b33bf1a22828cea69ab8420d12f146fd548e8495b3ee7d40d532b6d190a1ae0e.png
+docs/bios/captures/dc9739f4ec3c745689c813ceea3b9ab6e85d844258541bcd7a97a7ce17fc80e2.png
+docs/bios/captures/06765520c7fdca833ea14cc27f760c41f173d6d63c9e38fd6695e81d47f9367a.txt
+docs/bios/captures/0f0ae7b3b76b01d5b11ead239480fb04bdd568aeef35bb202598b0b45b4a3e4e.txt
+docs/bios/captures/2b3e8b96c8116492d702bdfdeae3d297148eb280e9894ee128e143d4884157e6.txt
+docs/bios/captures/4ffd204e6f82dff24684a466a5eb8cc8a910eee3db86743fd3c4d5d466b9c6c2.txt
+docs/bios/captures/5547bb01e95a09edd45d5389fd14b7819e4f496b3a88625836972d2e8ae5a1b8.txt
+docs/bios/captures/56ff6976ebbf8f9e6ed42fb464707b8027474eeadac4cf39d5ca604418fc7653.txt
+docs/bios/captures/d673e0736e92e785f9aa94d250ab4c8f78d3d2256645f3fca5db94694e8567aa.txt
+docs/bios/captures/e5c6cade45ccbe911ae7beb964007edb07864c7a04e67e5fe91cda67f0c4b956.txt
+docs/bios/captures/fd0514e46d2b2ae38a410
+… [47 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/equipment-rig && cat Makefile; echo '=== image/keys ==='; ls -la image/keys; echo '=== image/overlay ==='; find image/overlay -maxdepth 3 | head -20", "description": "Read rig image build/deploy pipeline"}`
+
+  ```
+SHELL := /bin/bash
+.DEFAULT_GOAL := help
+
+SCRIPTS := $(CURDIR)/scripts
+
+# User-supplied arguments, e.g. `make setup ARGS=--dry-run`, `make power ACTION=on`
+ARGS ?=
+ACTION ?=
+NAME ?=
+CMD ?=
+TIMEOUT ?= 180
+LINES ?= 120
+
+.PHONY: help doctor render keys image publish setup deploy leases status ssh logs \
+        reboot wait power ansible ansible-check lint clean distclean new check slots
+
+help: ## Show this help
+	@printf '\n  equipment-rig — GW-B856D diskless FPGA lab\n\n'
+	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) \
+	  | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[1m%-14s\033[0m %s\n", $$1, $$2}'
+	@printf '\n  Typical sequence:\n'
+	@printf '    make keys && make image        # build the diskless rootfs (rootless)\n'
+	@printf '    sudo make setup                # configure Hauru (NIC, DHCP/TFTP, NFS, NAT)\n'
+	@printf '    sudo make publish              # install image + kernel into /srv/rig\n'
+	@printf '    make leases                    # find the rig MAC, set RIG_MAC\n'
+	@printf '    make render && sudo make deploy\n'
+	@printf '    make wait && make ssh\n\n'
+
+doctor: ## Read-only health check of Hauru and the published image
+	@$(SCRIPTS)/doctor.sh
+
+render: ## Render host conf
+… [3429 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/equipment-rig && sed -n '1,120p' docs/security.md; echo '=== boot-flow ==='; sed -n '1,80p' docs/boot-flow.md", "description": "Read rig security and boot documentation"}`
+
+  ```
+# Sécurité
+
+## Modèle de menace
+
+Le banc est un **segment physiquement isolé** entre Hauru et le GW-B856D. Il
+n'est pas exposé à Internet et ne partage pas le LAN maison. Les menaces
+réalistes sont :
+
+| Menace | Probabilité | Impact |
+|---|---|---|
+| erreur de configuration qui branche le lab sur le LAN | moyenne | fuite de services, DHCP concurrent |
+| accès physique au rig ou au câble | moyenne | accès root, vol de matériel |
+| image ou outil compromis (dépôt, pip, bitstream) | faible | exécution sur le nœud |
+| clé SSH privée copiée/divulguée | faible | accès au nœud |
+| outil constructeur ou licence fuité dans git | moyenne | fuite de secrets |
+| perte du nœud (pas de disque) | élevée | aucune donnée critique |
+
+Le nœud est **jetable** : une compromission de la racine disparaît au reboot.
+Ce qui compte est le segment, l'image et le partage persistant.
+
+## Contrôles en place
+
+- **SSH clé uniquement**, root interdit, `AllowUsers lab`, pas de mot de passe,
+  pas de forwarding d'agent.
+- **Clé dédiée** `secrets/id_ed25519_rig`, privée hors git, publique seule dans
+  l'image.
+- **sudo sans mot de passe** pour `lab` : choix assumé pour un nœud
+  mono-utilisateur, isolé et réinitialis
+… [6210 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/equipment-rig && ls -la secrets 2>&1; echo '--- authorized_keys ---'; cat image/keys/authorized_keys; echo '--- key fingerprint ---'; ssh-keygen -lf image/keys/authorized_keys 2>/dev/null; echo '--- config ---'; ls config; sed -n '1,60p' config … [84 caractères tronqués]`
+
+  ```
+total 8
+drwx------. 1 stephane stephane  64 28 nov 11:34 .
+drwxr-xr-x. 1 stephane stephane 426  5 déc 10:55 ..
+-rw-------. 1 stephane stephane 419 28 nov 11:34 id_ed25519_rig
+-rw-r--r--. 1 stephane stephane 110 28 nov 11:34 id_ed25519_rig.pub
+--- authorized_keys ---
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILlfKVfZW9s0ri6jmCvpYoJ9yVcVl9epmbvW7wODhnpf lab@gw-b856d (equipment-rig)
+--- key fingerprint ---
+256 SHA256:O6BmyUSbujT0mEALxlZB6+4+CJcaH56RST+CIsziHYo lab@gw-b856d (equipment-rig) (ED25519)
+--- config ---
+rig.env
+rig.local.env
+# shellcheck shell=bash
+# ---------------------------------------------------------------------------
+# equipment-rig — single source of truth
+#
+# Everything in this repo (PXE config, NFS exports, Ansible inventory, node
+# hostname, image build) is rendered from these values by `make render`.
+# Keep this file free of secrets: it is committed to the repository.
+#
+# Copy to config/rig.local.env (git-ignored) to override on one machine:
+#   set -a; . config/rig.env; . config/rig.local.env; set +a
+# ---------------------------------------------------------------------------
+
+# --- The node ---------------------------------------------------------------
+RIG_NAME="g
+… [1572 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/equipment-rig && sed -n '1,80p' scripts/rigctl.sh; echo '=== keys.sh ==='; sed -n '1,80p' scripts/keys.sh", "description": "Read rig control and key scripts"}`
+
+  ```
+#!/usr/bin/env bash
+# Control the lab node from Hauru: status, ssh, logs, reboot, power.
+#
+#   make status | make ssh | make logs | make reboot
+#   make power ACTION=on|off|cycle|status
+set -euo pipefail
+
+# shellcheck source=lib/common.sh
+. "$(dirname "$0")/lib/common.sh"
+load_config
+
+KEY="${REPO_ROOT}/secrets/id_ed25519_rig"
+KNOWN_HOSTS="${BUILD_DIR}/known_hosts"
+TARGET="${LAB_USER}@${RIG_IP}"
+SSH_OPTS=(
+    -i "${KEY}"
+    -o IdentitiesOnly=yes
+    -o StrictHostKeyChecking=accept-new
+    -o UserKnownHostsFile="${KNOWN_HOSTS}"
+    -o ConnectTimeout=5
+    -o ServerAliveInterval=15
+    -o LogLevel=ERROR
+    -o BatchMode=yes
+    -p "${SSH_PORT}"
+)
+
+install -d -m 0755 "${BUILD_DIR}"
+
+need_key() {
+    [ -r "${KEY}" ] || die "missing SSH key ${KEY#"${REPO_ROOT}/"}; run 'make keys' and rebuild the image"
+}
+
+ping_node() {
+    command -v ping >/dev/null 2>&1 || return 1
+    ping -c 1 -W 1 "${RIG_IP}" >/dev/null 2>&1
+}
+
+ssh_node() {
+    need_key
+    # -n : ne pas laisser ssh attendre stdin pour une commande non interactive
+    # (make status se bloquait après le ping sans cette option).
+    # RIG_SSH_STDIN=1 : cas où le script distant est fourni sur stdin (make slots).
+    local stdin_opts=
+… [2059 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ La clé dédiée existe : je teste l'accès au rig en `lab`
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/equipment-rig && timeout 30 make status 2>&1 | tail -20; echo \"[exit ${PIPESTATUS[0]}]\"", "description": "Query rig status with the dedicated key"}`
+
+  ```
+==> loaded local overrides from config/rig.local.env
+  ok gw-b856d answers ping (10.42.0.21)
+
+make: *** [Makefile:61: status] Terminated
+[exit 124]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/equipment-rig && timeout 25 ssh -i secrets/id_ed25519_rig -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=build/known_hosts -o ConnectTimeout=5 -o BatchMode=yes -o LogLevel=DEBUG1 lab@10.42.0.21 'echo ok; hostnam … [102 caractères tronqués]`
+
+  ```
+debug1: kex_ext_info_client_parse: server-sig-algs=<ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,sk-ssh-ed25519@openssh.com,sk-ecdsa-sha2-nistp256@openssh.com,rsa-sha2-512,rsa-sha2-256>
+debug1: Authentications that can continue: publickey
+debug1: Next authentication method: publickey
+debug1: get_agent_identities: bound agent to hostkey
+debug1: get_agent_identities: ssh_fetch_identitylist: agent contains no identities
+debug1: Will attempt key: secrets/id_ed25519_rig ED25519 SHA256:O6BmyUSbujT0mEALxlZB6+4+CJcaH56RST+CIsziHYo explicit
+debug1: Offering public key: secrets/id_ed25519_rig ED25519 SHA256:O6BmyUSbujT0mEALxlZB6+4+CJcaH56RST+CIsziHYo explicit
+debug1: Server accepts key: secrets/id_ed25519_rig ED25519 SHA256:O6BmyUSbujT0mEALxlZB6+4+CJcaH56RST+CIsziHYo explicit
+Authenticated to 10.42.0.21 ([10.42.0.21]:22) using "publickey".
+debug1: channel 0: new session [client-session] (inactive timeout: 0.000000)
+debug1: Requesting no-more-sessions@openssh.com
+debug1: Entering interactive session.
+debug1: pledge: network
+debug1: client_input_global_request: rtype hostkeys-00@openssh.com want_reply 0
+debug1: Remote: /home/lab/.ssh/authorized_keys:1: 
+… [794 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Accès `lab@10.42.0.21` confirmé (17 s) ; j'inventorie le rig
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && sed -n '1,80p' tools/host_check.sh; echo '=== jtag_scan ==='; sed -n '1,60p' tools/jtag_scan.sh", "description": "Read rig check and JTAG scripts"}`
+
+  ```
+#!/usr/bin/env bash
+# =============================================================================
+# host_check.sh — diagnostic de l'hôte et de la carte Stratix V « Storey Peak »
+#
+# Lecture seule. Utilise sudo uniquement si `sudo -n` est déjà autorisé
+# (aucune invite de mot de passe ne sera déclenchée).
+#
+# Usage :  bash tools/host_check.sh [> rapport.txt]
+# =============================================================================
+set -uo pipefail
+
+have_sudo=0; sudo -n true 2>/dev/null && have_sudo=1
+asroot() { if [ "$have_sudo" = 1 ]; then sudo -n "$@"; else "$@"; fi; }
+hr() { printf '\n=== %s ===\n' "$1"; }
+has() { command -v "$1" >/dev/null 2>&1; }
+
+hr "MACHINE"
+cat /sys/class/dmi/id/product_name 2>/dev/null
+cat /sys/class/dmi/id/board_name 2>/dev/null
+grep -E "^(Model name|Socket|CPU\(s\)|NUMA node\(s\))" <<<"$(lscpu)" 2>/dev/null
+echo "kernel: $(uname -r)   distro: $(. /etc/os-release 2>/dev/null; echo "$PRETTY_NAME")"
+
+hr "CARTES FPGA (Microsoft 1414: / Altera 1172:)"
+found=0
+for dev in /sys/bus/pci/devices/*/; do
+    v=$(cat "$dev/vendor" 2>/dev/null)
+    case "$v" in
+      0x1414|0x1172)
+        found=1
+        printf '%s  %s:%s\n' "$(basename "$dev")" "$v" "$(cat "$
+… [3963 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/equipment-rig && timeout 60 ssh -i secrets/id_ed25519_rig -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=build/known_hosts -o ConnectTimeout=5 -o BatchMode=yes -o LogLevel=ERROR lab@10.42.0.21 'hostname; uname - … [402 caractères tronqués]`
+
+  ```
+gw-b856d
+6.12.118+deb13-amd64
+2
+               total        used        free      shared  buff/cache   available
+Mem:            7871         441        7534          99         164        7430
+root=/dev/nfs nfsroot=10.42.0.1:/srv/rig/images/trixie/rootfs,v3,tcp,ro,nolock ip=dhcp overlayroot=tmpfs net.ifnames=0 biosdevname=0 console=tty0 console=ttyS0,115200n8 panic=60
+Filesystem                               Size  Used Avail Use% Mounted on
+10.42.0.1:/srv/rig/images/trixie/rootfs  828G  231G  596G  28% /
+tmpfs                                    3.9G     0  3.9G   0% /tmp
+--- usb ---
+Bus 001 Device 004: ID 0403:6014 Future Technology Devices International, Ltd FT232H Single HS USB-UART/FIFO IC
+Bus 001 Device 009: ID 0403:6014 Future Technology Devices International, Ltd FT232H Single HS USB-UART/FIFO IC
+Bus 001 Device 017: ID 0403:6014 Future Technology Devices International, Ltd FT232H Single HS USB-UART/FIFO IC
+--- outils ---
+/usr/bin/openocd
+Open On-Chip Debugger 0.12.0
+--- pci ---
+01:00.0 Ethernet controller [0200]: Realtek Semiconductor Co., Ltd. RTL8111/8168/8211/8411 PCI Express Gigabit Ethernet Controller [10ec:8168] (rev 07)
+[exit 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/equipment-rig && timeout 60 ssh -i secrets/id_ed25519_rig -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=build/known_hosts -o ConnectTimeout=5 -o BatchMode=yes -o LogLevel=ERROR lab@10.42.0.21 'echo \"--- lsusb  … [578 caractères tronqués]`
+
+  ```
+--- lsusb -t ---
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/12p, 480M
+    |__ Port 003: Dev 002, If 0, Class=Hub, Driver=hub/4p, 480M
+        |__ Port 001: Dev 004, If 0, Class=Vendor Specific Class, Driver=ftdi_sio, 480M
+        |__ Port 003: Dev 009, If 0, Class=Vendor Specific Class, Driver=ftdi_sio, 480M
+        |__ Port 004: Dev 017, If 0, Class=Vendor Specific Class, Driver=ftdi_sio, 480M
+    |__ Port 004: Dev 003, If 0, Class=Human Interface Device, Driver=usbhid, 1.5M
+    |__ Port 004: Dev 003, If 1, Class=Human Interface Device, Driver=usbhid, 1.5M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/6p, 5000M
+--- arbre FTDI ---
+1-3.1 6014 Single RS232-HS serial=
+1-3.3 6014 Single RS232-HS serial=
+1-3.4 6014 Single RS232-HS serial=
+--- sudo ---
+SUDO_OK
+--- dmesg usb ---
+[52127.262490] usb 1-3.4: Detected FT232H
+[52127.268815] usb 1-3.4: FTDI USB Serial Device converter now attached to ttyUSB2
+[54808.551579] usb 1-3.4: USB disconnect, device number 11
+[54808.555868] ftdi_sio ttyUSB2: FTDI USB Serial Device converter now disconnected from ttyUSB2
+[54808.557955] ftdi_sio 1-3.4:1.0: device disconnected
+[54808.862272] usb 1-3.4: new high-speed USB 
+… [1699 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Le port USB 2 du hub ne s'énumère plus : je tente de le réveiller
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/equipment-rig && timeout 70 ssh -i secrets/id_ed25519_rig -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=build/known_hosts -o ConnectTimeout=5 -o BatchMode=yes -o LogLevel=ERROR lab@10.42.0.21 'echo \"--- port 2 … [492 caractères tronqués]`
+
+  ```
+--- port 2 ---
+1-3.1 1-3.3 1-3.4 1-3:1.0 authorized avoid_reset_quirk bConfigurationValue bDeviceClass bDeviceProtocol bDeviceSubClass bMaxPacketSize0 bMaxPower bNumConfigurations bNumInterfaces bcdDevice bmAttributes busnum configuration descriptors dev devnum devpath driver ep_00 firmware_node idProduct idVendor ltm_capable maxchild physical_location port power product quirks removable remove rx_lanes speed subsystem tx_lanes uevent urbnum version 
+
+disable=
+--- uhubctl ---
+absent
+--- power hook ---
+total 12
+drwx------ 1 lab  lab    62 Nov 28 12:13 .
+drwxr-xr-x 1 root root    6 Nov 28 12:13 ..
+-rw-r--r-- 1 lab  lab   220 Jul 12 12:58 .bash_logout
+-rw-r--r-- 1 lab  lab  3526 Jul 12 12:58 .bashrc
+-rw-r--r-- 1 lab  lab   807 Jul 12 12:58 .profile
+drwx------ 1 lab  lab    30 Nov 28 12:13 .ssh
+--- uptime ---
+ 13:29:27 up 2 days, 20:26,  0 users,  load average: 0.06, 0.02, 0.00
+[exit 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/equipment-rig && sed -n '1,120p' scripts/publish-image.sh; echo '=== build-image.sh (head) ==='; sed -n '1,80p' scripts/build-image.sh", "description": "Read image publish and build scripts"}`
+
+  ```
+#!/usr/bin/env bash
+# Publish the built root filesystem and boot files into /srv/rig.
+#
+#   sudo make publish
+#
+# This is the step that needs root: `docker export` produces a tar whose
+# entries are owned by uid/gid 0, and only root can restore that ownership on
+# the host. The repository stays root-free for build and lint.
+set -euo pipefail
+
+# shellcheck source=lib/common.sh
+. "$(dirname "$0")/lib/common.sh"
+load_config
+validate_config || true
+need_root publish
+
+require_build_artifact "${BUILD_DIR}/images/${IMAGE_NAME}/rootfs.tar"
+require_build_artifact "${BUILD_DIR}/images/${IMAGE_NAME}/boot/vmlinuz"
+require_build_artifact "${BUILD_DIR}/images/${IMAGE_NAME}/boot/initrd.img"
+
+[[ "${IMAGE_NAME}" =~ ^[a-z0-9][a-z0-9._-]*$ ]] || die "unsafe IMAGE_NAME: ${IMAGE_NAME}"
+case "${IMAGE_ROOT}" in
+    /*) ;;
+    *) die "IMAGE_ROOT must be an absolute path: ${IMAGE_ROOT}" ;;
+esac
+
+BASE="$(realpath -m -- "${IMAGE_ROOT}")"
+TARGET="$(realpath -m -- "${IMAGE_ROOT}/${IMAGE_NAME}/rootfs")"
+[ "${BASE}" != "/" ] || die "refusing to use / as IMAGE_ROOT"
+case "${TARGET}" in
+    "${BASE}"/*/rootfs) ;;
+    *) die "refusing to touch unexpected path: ${TARGET}" ;;
+esac
+
+if timeout 2 bash -c "exec 3<>/dev/
+… [7385 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/equipment-rig && sed -n '1,120p' scripts/doctor.sh", "description": "Read the rig health check script"}`
+
+  ```
+#!/usr/bin/env bash
+# shellcheck disable=SC2015  # pass/warnc/failc always return 0: the || branch is intentional
+# Read-only health check for the Hauru boot server and the lab node.
+#
+#   make doctor
+#   DOCTOR_REMOTE=0 make doctor     # skip the (slow) SSH checks on the node
+#
+# Exits non-zero if a hard requirement is missing. Warnings are informational:
+# the rig can still boot without a static lease or a published image.
+set -euo pipefail
+
+# shellcheck source=lib/common.sh
+. "$(dirname "$0")/lib/common.sh"
+load_config
+
+FAILS=0
+WARNS=0
+pass() { printf '  %s[ok]%s   %s\n' "${C_OK}" "${C_OFF}" "$*"; }
+warnc() { WARNS=$((WARNS + 1)); printf '  %s[warn]%s %s\n' "${C_WARN}" "${C_OFF}" "$*"; }
+failc() { FAILS=$((FAILS + 1)); printf '  %s[fail]%s %s\n' "${C_ERR}" "${C_OFF}" "$*"; }
+section() { printf '\n%s%s%s\n' "${C_INFO}" "$*" "${C_OFF}"; }
+has() { command -v "$1" >/dev/null 2>&1; }
+
+DOCTOR_REMOTE="${DOCTOR_REMOTE:-1}"
+SSH_KEY="${REPO_ROOT}/secrets/id_ed25519_rig"
+
+section "Configuration"
+[ -n "${RIG_MAC}" ] && pass "static reservation: ${RIG_MAC} -> ${RIG_IP}" \
+    || warnc "RIG_MAC is empty; the rig gets a dynamic lease (run 'make leases')"
+[ -n "${LAB_IFACE}" ] && pass "lab inte
+… [4397 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'installe l'accès `ssh rig` avec la clé dédiée, puis je teste le port USB
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cp ~/.ssh/config ~/.ssh/config.bak-20261210 && cat >> ~/.ssh/config <<'EOF'\n\n# Rig FPGA (GW-B856D) — clé dédiée du dépôt equipment-rig (2026-12-10)\nHost rig gw-b856d\n    HostName 10.42.0.21\n    User lab\n    IdentityFile /home/s … [468 caractères tronqués]`
+
+  ```
+ok
+gw-b856d
+lab
+ 13:30:11 up 2 days, 20:26,  0 users,  load average: 0.03, 0.02, 0.00
+[exit 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je redémarre le rig pour ré-énumérer le 4e FTDI, puis je vérifie
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ssh rig 'sudo -n systemctl reboot' 2>&1 || true; echo 'reboot envoyé'; sleep 40; for i in $(seq 1 12); do if timeout 15 ssh -o ConnectTimeout=8 rig 'echo ok' >/dev/null 2>&1; then echo \"rig revenu après ~$((40+i*10))s\"; break; fi;  … [369 caractères tronqués]`
+
+  ```
+Failed to set wall message, ignoring: Failed to activate service 'org.freedesktop.login1': timed out (service_start_timeout=25000ms)
+Call to Reboot failed: Connection timed out
+reboot envoyé
+rig revenu après ~140s
+[still running after 300000ms; moved to background job bash-89]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **job_kill** `{"job_id": "bash-89", "reason": "SSH bloqué après l'échec de logind ; je reprends en commande directe"}`
+
+  ```
+requested cancellation of job bash-89
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && ls docs | head -20; echo '--- inventaire ---'; sed -n '1,80p' docs/inventaire-cartes.md 2>/dev/null || echo absent; echo '--- grep ft232h locations ---'; grep -rn \"1-3\\.\" docs/*.md 2>/dev/null | head -20", "description": "R … [37 caractères tronqués]`
+
+  ```
+bellman_ford_rtl.md
+carte-storey-peak.md
+inventaire-cartes.md
+journal-bringup.md
+journal-pcie-x1.md
+leds-lien.md
+multicartes.md
+projet-pcie-auto.md
+projet-pcie-x1.md
+rapport-lecteur-ddr3.md
+rapport-pe-evenementiel.md
+resume-8-pages.md
+toolchain.md
+--- inventaire ---
+# Inventaire des cartes Storey Peak
+
+> Les quatre cartes sont **identiques du point de vue logiciel**. Ce registre
+> est la seule façon fiable de savoir laquelle est laquelle : il s'appuie sur
+> une **étiquette physique**, à poser sur le support métallique de chaque carte.
+
+## Cartes
+
+| Carte | Étiquette | Sauvegarde d'usine | Flash `safe_idle` | Emplacement |
+|---|---|---|---|---|
+| 1 | `SP-1` | `backups/storey-peak-factory-20261201-1521.jic` | 2026-12-01 15:45 | **rig**, slot à noter |
+| 2 | `SP-2` | `backups/storey-peak-factory-carte2-20261201-1826.jic` | 2026-12-01 19:11 | banc Hauru |
+| 3 | `SP-3` | `backups/storey-peak-factory-carte3-20261201-1956.jic` | 2026-12-01 20:41 | banc Hauru |
+| 4 | `SP-4` | `backups/storey-peak-factory-carte4-20261201-2224.jic` | 2026-12-01 23:09 | banc Hauru |
+
+Les sauvegardes d'usine des cartes 1, 2 et 3 sont **identiques** (sha256
+`d309759d9acecf8a91ff49bcf4e5a04605aa42d196968b58422fd
+… [2909 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ssh rig 'sudo -n /sbin/reboot -f' 2>&1 || true; echo 'reboot -f envoyé'; sleep 45; for i in $(seq 1 10); do if timeout 12 ssh -o ConnectTimeout=8 rig 'echo ok' >/dev/null 2>&1; then echo \"rig revenu (essai $i)\"; break; fi; sleep 12 … [319 caractères tronqués]`
+
+  ```
+Rebooting.
+reboot -f envoyé
+rig revenu (essai 7)
+ 13:39:43 up 2 min,  0 users,  load average: 2.14, 1.45, 0.58
+--- FTDI ---
+1-3.1 6014
+1-3.3 6014
+1-3.4 6014
+[exit 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Le port 2 reste mort après reboot (câble/port) ; je regarde le flux Quartus pour `ring_phy`
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && sed -n '1,60p' tools/quartus_env.sh; echo '--- versions ---'; ls ~/intelFPGA_std 2>/dev/null; ls ~/intelFPGA 2>/dev/null; ls ~/altera_pro 2>/dev/null; echo '--- device pinout ---'; find ~/intelFPGA_std ~/intelFPGA ~/altera_pro … [117 caractères tronqués]`
+
+  ```
+#!/usr/bin/env bash
+# =============================================================================
+# quartus_env.sh — environnement Quartus Prime Standard 21.1 pour la carte
+#                  Storey Peak sous openSUSE Tumbleweed.
+#
+# Usage :  source tools/quartus_env.sh
+#
+# Pourquoi 21.1 Standard ? C'est la seule édition installée qui contient la
+# famille de devices `stratixv` (cf. docs/toolchain.md). Ni Pro 26.1 ni
+# Lite 23.1 ne supportent Stratix V.
+# =============================================================================
+
+export QUARTUS_STD_DIR="${QUARTUS_STD_DIR:-$HOME/intelFPGA/21.1/quartus}"
+export FPGA_COMPAT_DIR="${FPGA_COMPAT_DIR:-$HOME/fpga-compat}"
+
+# Bibliothèques de compatibilité (libnsl.so.1, libgthread-2.0.so.0)
+export LD_LIBRARY_PATH="$FPGA_COMPAT_DIR/lib64:$FPGA_COMPAT_DIR/usr/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+
+export QUARTUS_ROOTDIR="$QUARTUS_STD_DIR"
+export PATH="$QUARTUS_ROOTDIR/bin:$PATH"
+
+# Licence : Quartus Prime Standard exige un fichier de licence (gratuit).
+for cand in "$HOME/.altera.quartus/license.dat" "$HOME/license.dat"; do
+    if [ -f "$cand" ] && [ -z "${LM_LICENSE_FILE:-}" ]; then
+        export LM_LICENSE_FILE="$cand"
+        ex
+… [1548 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && source tools/quartus_env.sh >/dev/null 2>&1; quartus_sh --version 2>&1 | head -4; echo '--- devinfo ---'; ls ~/intelFPGA/21.1/quartus/common/devinfo/stratixv/ 2>/dev/null | head; echo '--- xcvr ip ---'; find ~/intelFPGA/21.1/q … [229 caractères tronqués]`
+
+  ```
+Quartus Prime Shell
+Version 21.1.1 Build 850 06/23/2022 SJ Standard Edition
+Copyright (C) 2022  Intel Corporation. All rights reserved.
+--- devinfo ---
+ddb_arm_meab.dxf
+ddb_common_block.dxf
+ddb_stratixv_1_h1_part_info.ddb
+ddb_stratixv-1_h1_revprod_850mv_0c_nlspccache.ddb
+ddb_stratixv-1_h1_revprod_850mv_0c_nlspcdata.ddb
+ddb_stratixv-1_h1_revprod_850mv_85c_nlspccache.ddb
+ddb_stratixv-1_h1_revprod_850mv_85c_nlspcdata.ddb
+ddb_stratixv-1_h1_revprod_900mv_0c_nlspccache.ddb
+ddb_stratixv-1_h1_revprod_900mv_0c_nlspcdata.ddb
+ddb_stratixv-1_h1_revprod_900mv_85c_nlspccache.ddb
+--- xcvr ip ---
+/home/stephane/intelFPGA/21.1/quartus/linux64/xcvr_diffmifgen.dep
+/home/stephane/intelFPGA/21.1/quartus/linux64/xcvr_diffmifgen
+/home/stephane/intelFPGA/21.1/quartus/common/devinfo/stratixv/ddb_stratixv_hi_xcvr3if-ff-0-0_935_model.ddb
+/home/stephane/intelFPGA/21.1/quartus/common/devinfo/stratixv/ddb_stratixv_hi_xcvr3if-ss-0-0_8_model.ddb
+/home/stephane/intelFPGA/21.1/quartus/common/devinfo/stratixv/ddb_stratixv_hi_xcvr3if-ss-85-0_8_model.ddb
+/home/stephane/intelFPGA/21.1/quartus/common/devinfo/stratixv/ddb_stratixv_hi_xcvr3if-tt-0-0_8_model.ddb
+/home/stephane/intelFPGA/21.1/quartus/common/devinfo/stratixv
+… [1269 caractères tronqués]
+  ```
+
+- **bash** `{"command": "find ~/intelFPGA/21.1/quartus -iname '*xcvr_custom*' 2>/dev/null | head -10; echo '--- ip dirs ---'; ls ~/intelFPGA/21.1/ip 2>/dev/null | head; ls ~/intelFPGA/21.1/quartus/../ip/altera 2>/dev/null | head; echo '--- qsys bins ---'; find ~/intelFPGA/21.1/quartus -maxdepth 3 -name 'qsys-*' … [291 caractères tronqués]`
+
+  ```
+/home/stephane/intelFPGA/21.1/quartus/common/misc/outdated_ip/altera_xcvr_custom_phy.odip
+--- ip dirs ---
+altera
+root_wizard.lst
+altcal_dpa_pll
+altchip_id
+altdq_dqs2
+altera_10gbaser_phy
+altera_16550_uart
+altera_adv_seu_detection
+altera_asmi_parallel
+altera_avalon_i2c
+altera_avalon_mailbox
+altera_avalon_mm_passthru
+--- qsys bins ---
+/home/stephane/intelFPGA/21.1/quartus/sopc_builder/bin/qsys-edit
+/home/stephane/intelFPGA/21.1/quartus/sopc_builder/bin/qsys-generate
+/home/stephane/intelFPGA/21.1/quartus/sopc_builder/bin/qsys-script
+--- ref design qsys xcvr ---
+alt_xcvr_reconfig
+alt_xcvr_reconfig_0
+alt_xcvr_reconfig_0_reconfig_to_xcvr_reconfig_to_xcvr
+alt_xcvr_reconfig_1
+alt_xcvr_reconfig_1_reconfig_to_xcvr_reconfig_to_xcvr
+  ```
+
+- **bash** `{"command": "IP=~/intelFPGA/21.1/ip/altera/altera_10gbaser_phy; ls -R $IP 2>/dev/null | head -40; echo '--- files ---'; find $IP -maxdepth 2 -type f 2>/dev/null | head -20; echo '--- doc ---'; find $IP -iname '*.txt' -o -iname '*.md' -o -iname '*.html' 2>/dev/null | head", "description": "Inspect th … [20 caractères tronqués]`
+
+  ```
+/home/stephane/intelFPGA/21.1/ip/altera/altera_10gbaser_phy:
+a10_soft_pcs
+altera_10gbaser_phy
+av
+av_soft_pcs
+siv
+soft_pcs
+sv
+sv_soft_pcs
+
+/home/stephane/intelFPGA/21.1/ip/altera/altera_10gbaser_phy/a10_soft_pcs:
+aldec
+altera_10gbaser_phy_clockcomp.sv
+altera_10gbaser_phy_rx_fifo.sv
+altera_10gbaser_phy_soft_fifo.v
+cadence
+mentor
+synopsys
+
+/home/stephane/intelFPGA/21.1/ip/altera/altera_10gbaser_phy/a10_soft_pcs/aldec:
+altera_10gbaser_phy_clockcomp.sv
+altera_10gbaser_phy_rx_fifo.sv
+altera_10gbaser_phy_soft_fifo.v
+
+/home/stephane/intelFPGA/21.1/ip/altera/altera_10gbaser_phy/a10_soft_pcs/cadence:
+altera_10gbaser_phy_clockcomp.sv
+altera_10gbaser_phy_rx_fifo.sv
+altera_10gbaser_phy_soft_fifo.v
+
+/home/stephane/intelFPGA/21.1/ip/altera/altera_10gbaser_phy/a10_soft_pcs/mentor:
+altera_10gbaser_phy_clockcomp.sv
+altera_10gbaser_phy_rx_fifo.sv
+altera_10gbaser_phy_soft_fifo.v
+
+/home/stephane/intelFPGA/21.1/ip/altera/altera_10gbaser_phy/a10_soft_pcs/synopsys:
+altera_10gbaser_phy_clockcomp.sv
+altera_10gbaser_phy_rx_fifo.sv
+altera_10gbaser_phy_soft_fifo.v
+
+/home/stephane/intelFPGA/21.1/ip/altera/altera_10gbaser_phy/altera_10gbaser_phy:
+--- files ---
+/home/stephane/intelFPGA/21.1/ip/altera/altera_10gba
+… [1934 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Scan JTAG des trois cartes visibles depuis le rig
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 90 ssh rig 'for loc in 1-3.1 1-3.3 1-3.4; do echo \"===== $loc =====\"; timeout 20 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location $loc\" -c \"adapter speed 2000\" -c \"transport select jtag\" -c \"jtag newtap auto0 t … [266 caractères tronqués]`
+
+  ```
+===== 1-3.1 =====
+Info : JTAG tap: auto0.tap tap/device found: 0x029070dd (mfg: 0x06e (Altera), part: 0x2907, ver: 0x0)
+   TapName             Enabled  IdCode     Expected   IrLen IrCap IrMask
+ 0 auto0.tap              Y     0x029070dd 0x029070dd    10 0x01  0x03
+===== 1-3.3 =====
+Info : JTAG tap: auto0.tap tap/device found: 0x029070dd (mfg: 0x06e (Altera), part: 0x2907, ver: 0x0)
+   TapName             Enabled  IdCode     Expected   IrLen IrCap IrMask
+ 0 auto0.tap              Y     0x029070dd 0x029070dd    10 0x01  0x03
+===== 1-3.4 =====
+Info : JTAG tap: auto0.tap tap/device found: 0x029070dd (mfg: 0x06e (Altera), part: 0x2907, ver: 0x0)
+   TapName             Enabled  IdCode     Expected   IrLen IrCap IrMask
+ 0 auto0.tap              Y     0x029070dd 0x029070dd    10 0x01  0x03
+[exit 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'écris la fiche d'accès au rig et je corrige les docs qui disaient le SSH refusé
+
+- **write** `{"content": "{\n  \"date\": \"2026-12-10\",\n  \"hote\": \"Hauru\",\n  \"rig\": \"gw-b856d (10.42.0.21)\",\n  \"acces\": {\n    \"utilisateur\": \"lab\",\n    \"cle_privee\": \"equipment-rig/secrets/id_ed25519_rig\",\n    \"empreinte\": \"SHA256:O6BmyUSbujT0mEALxlZB6+4+CJcaH56RST+CIsziHYo\",\n    \" … [1057 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rig-acces-jtag.json</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"content": "# Le rig est accessible — 3/4 cartes en JTAG, le port USB 2 ne s'énumère plus\n\n> **Le chiffre.** **3 cartes sur 4** répondent en JTAG (`IDCODE 0x029070dd`) par les FT232H\n> `1-3.1`, `1-3.3` et `1-3.4` ; le port **`1-3.2`** échoue à l'énumération USB\n> (« Cannot enable. Maybe the USB … [4569 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-rig-acces-jtag.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **edit** `{"file_path": "reports/rapport-nic-40g-hauru.md", "new_string": "- **Contexte** : les quatre cartes FPGA sont dans le rig, joignables en **1 GbE** à `10.42.0.21`\n  (`ssh rig`, clé dédiée ; **3 FT232H sur 4** répondent en JTAG — [fiche\n  d'accès](rapport-rig-acces-jtag.md)) ; les deux AOC sont bran … [349 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-nic-40g-hauru.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "docs/implantation/plan-4-fpga-40g.md", "new_string": "| JTAG FT232H | **3/4** (port USB 2 HS) | OpenOCD 0.12, `interface/ftdi/um232h.cfg`, `ftdi_location` ; 2–6 MHz, ~43 s/carte ; `1-3.1`, `1-3.3`, `1-3.4` répondent (`0x029070dd`), `1-3.2` ne s'énumère pas |", "old_string": "| JTAG FT … [105 caractères tronqués]`
+
+  ```
+Error: cannot edit "/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/plan-4-fpga-40g.md": file changed since it was read — re-read the file, then retry
+  ```
+
+- **read** `{"file_path": "docs/implantation/plan-4-fpga-40g.md", "limit": 16, "offset": 190}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/plan-4-fpga-40g.md</path>
+<type>file</type>
+<content>
+190: après M1) → **3** (bus, après la PHY et le protocole). L'étage 3 est la raison de garder le ring
+191: même si le modèle reste au GPU.
+192: 
+193: ## 4. La programmation
+194: 
+195: ### 4.1 La chaîne
+196: 
+197: | pièce | état | remarque |
+198: |---|---|---|
+199: | Quartus Prime **Standard 21.1** | installé | seule édition qui compile Stratix V ; le device commercial le plus proche est `5SGSMD5K1F40C1` |
+200: | Licence `.dat` | **validée (07/12)** | `safe_idle` compile 0 erreur ; 24 Mo ; 1:56 ; aucune image bloquée |
+201: | JTAG FT232H | opérationnel | OpenOCD 0.12, `interface/ftdi/um232h.cfg`, `ftdi_location` ; 6 MHz, ~43 s/carte |
+202: | `safe_idle` | en flash | aucun PCIe, aucun QSFP ; évite le blocage du POST ; image de secours |
+203: | `otma_bringup.svf` | en SRAM | design **2 HIP x8** (référence) ; 52 Mo, md5 `a067f1ea…c4e490` ; le dossier `work/x1` est un nom de log |
+204: | script `build_x8.sh` | disponible | design de référence 2 HIP x8 ; le hack 2-HIP n'est nécessaire que pour x8x8 |
+205: | Flash 25Q256A | sauvegardée | **SP-4 a une image d'usine 
+… [133 caractères tronqués]
+  ```
+
+- **edit** `{"file_path": "docs/implantation/plan-4-fpga-40g.md", "new_string": "| JTAG FT232H | **3/4** (port USB 2 HS) | OpenOCD 0.12, `interface/ftdi/um232h.cfg`, `ftdi_location` ; 2–6 MHz, ~43 s/carte ; `1-3.1`, `1-3.3`, `1-3.4` répondent (`0x029070dd`), `1-3.2` ne s'énumère pas |", "old_string": "| JTAG FT … [105 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/plan-4-fpga-40g.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n \"Cartographier\\|L'opération\\|SSH par clé\" docs/implantation/plan-4-fpga-40g.md", "description": "Locate access-related plan lines"}`
+
+  ```
+227:3. **Cartographier** les quatre FT232H (`1-3.1`…`1-3.4` le 05/12 ; les chemins changent après un
+553:**L'opération.** Compiler sur Hauru (Quartus 21.1 Standard), copier le SVF sur le rig, programmer en
+554:SRAM par le FT232H. **Le 10/12, le SSH par clé vers le rig (`10.42.0.21`) est refusé** : la
+  ```
+
+- **read** `{"file_path": "docs/implantation/plan-4-fpga-40g.md", "limit": 6, "offset": 226}`
+- **read** `{"file_path": "docs/implantation/plan-4-fpga-40g.md", "limit": 5, "offset": 553}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/plan-4-fpga-40g.md</path>
+<type>file</type>
+<content>
+226: 2. **Copier** le SVF sur le rig (`/tmp`, tmpfs 3,9 Go), vérifier le **md5**.
+227: 3. **Cartographier** les quatre FT232H (`1-3.1`…`1-3.4` le 05/12 ; les chemins changent après un
+228:    rebranchement) vers les étiquettes `SP-1`…`SP-4`, et l'écrire dans
+229:    `FPGA-Stratix-V/docs/inventaire-cartes.md`.
+230: 4. **Décharger `ftdi_sio`** si nécessaire ; programmer en **SRAM** d'abord, à 6 MHz ; vérifier
+231:    l'IDCODE `0x029070dd`.
+
+(Showing lines 226-231 of 570. Use offset=232 to continue.)
+</content>
+  ```
+
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/plan-4-fpga-40g.md</path>
+<type>file</type>
+<content>
+553: **L'opération.** Compiler sur Hauru (Quartus 21.1 Standard), copier le SVF sur le rig, programmer en
+554: SRAM par le FT232H. **Le 10/12, le SSH par clé vers le rig (`10.42.0.21`) est refusé** : la
+555: programmation passe par la session de l'utilisateur sur le rig, ou après restauration de la clé.
+556: 
+557: **À confirmer au premier lien** : le sens A/B des deux AOC, le taux réel du port 2 (`ibstat` affiche
+
+(Showing lines 553-557 of 570. Use offset=558 to continue.)
+</content>
+  ```
+
+- **edit** `{"file_path": "docs/implantation/plan-4-fpga-40g.md", "new_string": "3. **Cartographier** les FT232H (`1-3.1`…`1-3.4` le 05/12 ; le **10/12**, `1-3.1`, `1-3.3` et\n   `1-3.4` répondent, `1-3.2` ne s'énumère pas ; les chemins changent après un rebranchement) vers\n   les étiquettes `SP-1`…`SP-4`, et  … [292 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/plan-4-fpga-40g.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "docs/implantation/plan-4-fpga-40g.md", "new_string": "**L'opération.** Compiler sur Hauru (Quartus 21.1 Standard), copier le SVF sur le rig (`/tmp`),\nprogrammer en SRAM par le FT232H. **Le 10/12, l'accès est opérationnel** : `ssh rig`\n(`lab@10.42.0.21`) avec la clé dédiée `equipment … [580 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/plan-4-fpga-40g.md has been updated successfully.
+  ```
+
+- **read** `{"file_path": "docs/pilotage/backlog/A5.4-fpga.md", "limit": 4, "offset": 1}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/backlog/A5.4-fpga.md</path>
+<type>file</type>
+<content>
+1: # A5.4 — Opérateur FPGA complet
+2: 
+3: > **Statut** : en cours (licence 07/12 ; **NIC 2×40G installée 10/12**, x8 Gen3, câblée en B) · **Priorité** : P3 · **Programme** : A · **Dépend de** : A5 · **Bloqué par** : le programme RTL (**PHY 40G `ring_phy`**, `ring_gateway`) et le fit M1 réel ; l'accès au rig est partiel (4 cartes en JTAG, SSH par clé refusé le 10/12)
+4: > **Ligne de roadmap** : A5.4 · **Fiche de résultat attendue** : rapport-a54-fpga.md (à créer dans `reports/`)
+
+(Showing lines 1-4 of 132. Use offset=5 to continue.)
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && tail -16 docs/pilotage/backlog/A5.4-fpga.md", "description": "Read backlog status and latest section"}`
+
+  ```
+- **Prochaine action** : la licence **faite**, M1 **calculé** ; le prochain geste est le **PRBS 40G**
+  sur deux cartes du rig (A), puis le ring 4 cartes ; la **NIC** attend un slot (la Radeon est la
+  candidate).
+
+## Mise à jour du 2026-12-10 — la NIC est en place
+
+- **Mesuré** : Mellanox **ConnectX-3 Pro MCX314A-BCCT** à `a1:00.0`, **x8 Gen3** (la carte
+  plafonne à x8), **NUMA 1**, deux ports **40GBASE-CR4/SR4**, `mlx4_en` 4.0-0, firmware
+  2.43.7028 ; **2/2 liens down**, 0 octet ([fiche](../../../reports/rapport-nic-40g-hauru.md)).
+- **Câblage** : **B** est en place — la NIC ferme la boucle des quatre cartes (2 AOC + 3 DAC).
+- **Portes** : **G6a fait** (NIC énumérée) ; **G6b** (lien, echo, débit) attend **G3** (PHY 40G).
+  Le x8/x16 est **tranché** : x8 natif, pipeline 4,8 Go/s par sens, pas 9,6 Go/s dans un sens.
+- **Prochaine action** : **G3 — `ring_phy`** (PRBS 4 × 10,3125 Gbps, refclk 644,53125 MHz,
+  `T7/T6`), deux cartes + DAC ; compiler sur Hauru, programmer par le FT232H du rig.
+- **Slot** : la Radeon est retirée, la NIC est dans Slot1_CPU2 ; **Slot2_CPU2 à vérifier** — s'il
+  est libre, la carte labo y va sans riser (F+).
+  ```
+
+- **edit** `{"file_path": "docs/pilotage/backlog/A5.4-fpga.md", "new_string": "> **Statut** : en cours (licence 07/12 ; **NIC 2×40G installée 10/12**, x8 Gen3, câblée en B ; **accès rig opérationnel**, 3/4 cartes en JTAG) · **Priorité** : P3 · **Programme** : A · **Dépend de** : A5 · **Bloqué par** : le program … [451 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/backlog/A5.4-fpga.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "docs/pilotage/backlog/A5.4-fpga.md", "new_string": "- **Slot** : la Radeon est retirée, la NIC est dans Slot1_CPU2 ; **Slot2_CPU2 à vérifier** — s'il\n  est libre, la carte labo y va sans riser (F+).\n- **Accès rig** : `ssh rig` (`lab@10.42.0.21`, clé `equipment-rig/secrets/id_ed25519 … [348 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/backlog/A5.4-fpga.md has been updated successfully.
+  ```
+
+- **read** `{"file_path": "docs/pilotage/roadmap.md", "limit": 3, "offset": 371}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md</path>
+<type>file</type>
+<content>
+371: | A5.4 FPGA | le programme RTL (**PHY 40G `ring_phy`**, `ring_gateway`) et le fit M1 réel ; l'accès au rig est partiel (JTAG ; SSH par clé refusé le 10/12) | **NIC installée (10/12)** : ConnectX-3 Pro **x8 Gen3** (la carte plafonne), **2 × 40G**, **NUMA 1**, **2/2 liens down** ([fiche](../../reports/rapport-nic-40g-hauru.md)) ; câblage **B** en place ; **G6a fait**, **G6b** attend **G3** ; **P1 tranché** (GPU 29,37 G > 19,3) ; S3 si fit ≤ 4,4 Mo ; prochaine : **`ring_phy`** (refclk 644,53125 MHz, 4 × 10,3125 Gbps) sur 2 cartes + DAC, puis le ring et le bus matériel ; le PE et le lecteur existent |
+372: | B10.3 raisonnement sur `z` | le décodeur est sous le plancher chrF | une attention croisée, 20–30 articles, 3 graines |
+373: | R4.4 les scans | pas de **vérité humaine** sur les scans réels : trois vrais scans (Internet Archive) donnent des **accords**, pas des vérités | 10 pages **scannées** avec vérité humaine ; le fax 1 bit reste une limite d'information |
+
+(Showing lines 371-373 of 398. Use offset=374 to continue.)
+</content>
+  ```
+
+- **edit** `{"file_path": "docs/pilotage/roadmap.md", "new_string": "| A5.4 FPGA | le programme RTL (**PHY 40G `ring_phy`**, `ring_gateway`) et le fit M1 réel ; le port USB `1-3.2` (4e carte) est HS | **NIC installée (10/12)** : ConnectX-3 Pro **x8 Gen3** (la carte plafonne), **2 × 40G**, **NUMA 1**, **2/2 lien … [1077 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/roadmap.md has been updated successfully.
+  ```
+
+- **edit** `{"file_path": "docs/pilotage/en-cours.md", "new_string": "**A5.4 — la NIC 2×40G est dans Hauru (10/12).** ConnectX-3 Pro en Slot1_CPU2, **x8 Gen3** natif,\n**NUMA 1**, deux ports 40G ; **2/2 liens down**, 0 octet ; **rig** : `ssh rig`, **3/4** cartes en\nJTAG. Le **câblage B** ferme la boucle : **G6 … [501 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| fichiers \\/ JSON de résultats | \\*\\*907\\*\\* \\/ \\*\\*1391\\*\\* |/| fichiers \\/ JSON de résultats | **908** \\/ **1392** |/' docs/pilotage/en-cours.md && python3 tools/verifie_en_cours.py; echo \"[exit $?]\"", "des … [62 caractères tronqués]`
+
+  ```
+en-cours · 2004 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · 2004 mots > budget 2 000
+[exit 1]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\")\nt = p.read_text()\nt = t.replace(\"**rig** : `ssh rig`, **3/4** cartes en JTAG. Le **câblage B** ferme la boucle : **G6a fait**, **G6b** attend **G3* … [258 caractères tronqués]`
+
+  ```
+en-cours · 2004 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · 2004 mots > budget 2 000
+[exit 1]
+  ```
+
+- **read** `{"file_path": "docs/pilotage/en-cours.md", "limit": 7, "offset": 53}`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md</path>
+<type>file</type>
+<content>
+53: **A5.4 — la NIC 2×40G est dans Hauru (10/12).** ConnectX-3 Pro en Slot1_CPU2, **x8 Gen3** natif,
+54: **NUMA 1**, deux ports 40G ; **2/2 liens down**, 0 octet ; **rig** : `ssh rig`, **3/4** cartes en
+55: JTAG. Le **câblage B** ferme la boucle : **G6a fait**, **G6b** attend **G3** (PHY 40G).
+56: [Fiche NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md).
+57: 
+58: **N6.3 — le chef `v14` transfère (04/12).** Entraîné sur les états **anglais** d'un 3B, il prédit la signature V14 depuis les états **français** : **+0,390** (7 dhātu), **+0,357** (14 atomes), p 0,005 ; l'appariement mélangé tombe à −0,116 — c'est l'**article**, pas le thème ([fiche](../../reports/rapport-chef-v14-3b.md)).
+59: 
+
+(Showing lines 53-59 of 143. Use offset=60 to continue.)
+</content>
+  ```
+
+- **edit** `{"file_path": "docs/pilotage/en-cours.md", "new_string": "**A5.4 — la NIC 2×40G est dans Hauru (10/12).** ConnectX-3 Pro en Slot1_CPU2, **x8 Gen3** natif,\n**NUMA 1**, deux ports 40G ; **2/2 liens down**, 0 octet ; **rig** : `ssh rig`, **3/4** en JTAG.\n**B** ferme la boucle : **G6a fait**, **G6b**  … [524 caractères tronqués]`
+
+  ```
+The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/pilotage/en-cours.md has been updated successfully.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/verifie_en_cours.py; echo \"[exit $?]\"; python3 tools/index_reports.py 2>&1 | tail -1; git diff --stat reports/INDEX.md", "description": "Recheck budget and refresh report index"}`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+[exit 0]
+  905 fiches → reports/INDEX.md
+ reports/INDEX.md | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\")\nt = p.read_text()\nt = t.replace(\"13 h 00 HNE\", \"13 h 50 HNE\").replace(\"907 f. / 1 391 JSON\", \"908 f. / 1 392 JSON\")\np.write_text(t)\nEOF\np … [230 caractères tronqués]`
+
+  ```
+reports md: 908
+reports json: 1392
+  revue de documentation · 908 fiche(s) · 1392 JSON · 138 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Portes ciblées : tableaux, état, journal, schémas, puis commit de l'accès rig
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo '=== tableaux ==='; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -4; echo \"[exit ${PIPESTATUS[0]}]\"; echo '=== etat ==='; python3 tools/verifie_etat_a_jour.py; echo \"[exit $?]\"; echo '=== journal ==='; python3 tools/ … [249 caractères tronqués]`
+
+  ```
+=== tableaux ===
+  ✅ 2123 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 5815 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 51 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-10)
+[exit 0]
+=== etat ===
+  état · dernier fait eaa19930b · dernier état eaa19930b
+  ✅ aucun fait commité après le dernier état
+[exit 0]
+=== journal ===
+  journal · 68 jour(s) · 297 session(s) · 3605 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+[exit 0]
+=== schemas ===
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+[exit 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/implantation/plan-4-fpga-40g.md docs/pilotage/backlog/A5.4-fpga.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md reports/INDEX.md reports/rig-acces-jtag.json reports/rapport-rig-acces-jtag.md reports/rapport-nic-40g … [1263 caractères tronqués]`

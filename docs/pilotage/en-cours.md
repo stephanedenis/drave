@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-10, 13 h 00 HNE (matériel : **NIC 2×40G installée** — x8 Gen3, 2 ports 40G, **2/2 liens down** ; câblage **B** ; **G6a fait**, **G6b** attend **G3** ; 907 f. / 1 391 JSON)**
+**Mis à jour : 2026-12-10, 13 h 50 HNE (matériel : **NIC 2×40G installée** — x8 Gen3, 2 ports 40G, **2/2 liens down** ; câblage **B** ; **G6a fait**, **G6b** attend **G3** ; 908 f. / 1 392 JSON)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -50,10 +50,10 @@
 
 ## Ce qui est en cours
 
-**A5.4 — la NIC 2×40G est dans Hauru (10/12).** ConnectX-3 Pro **MCX314A-BCCT** en Slot1_CPU2 (la
-Radeon retirée), **x8 Gen3** natif, **NUMA 1**, deux ports 40G ; **2/2 liens down**, 0 octet. Le
-câblage **B** ferme la boucle par l'hôte : **G6a fait**, **G6b** attend **G3** (PHY 40G).
-[Fiche](../../reports/rapport-nic-40g-hauru.md).
+**A5.4 — la NIC 2×40G est dans Hauru (10/12).** ConnectX-3 Pro en Slot1_CPU2, **x8 Gen3** natif,
+**NUMA 1**, deux ports 40G ; **2/2 liens down**, 0 octet ; **rig** : `ssh rig`, **3/4** en JTAG.
+**B** ferme la boucle : **G6a fait**, **G6b** attend **G3**.
+[Fiche NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md).
 
 **N6.3 — le chef `v14` transfère (04/12).** Entraîné sur les états **anglais** d'un 3B, il prédit la signature V14 depuis les états **français** : **+0,390** (7 dhātu), **+0,357** (14 atomes), p 0,005 ; l'appariement mélangé tombe à −0,116 — c'est l'**article**, pas le thème ([fiche](../../reports/rapport-chef-v14-3b.md)).
 
@@ -90,7 +90,7 @@ câblage **B** ferme la boucle par l'hôte : **G6a fait**, **G6b** attend **G3**
 |---|---|---|
 | portes | **97** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **907** / **1391** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **908** / **1392** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **138** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |

@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **904 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **905 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -828,6 +828,7 @@
 | [rapport-reutilisation-experts.md](rapport-reutilisation-experts.md) | La réutilisation des experts, mesurée |
 | [rapport-ridge-permutation-30k.md](rapport-ridge-permutation-30k.md) | Le contrôle par permutation du ridge — sur le jeu 30 k |
 | [rapport-ridge-permutation.md](rapport-ridge-permutation.md) | Le contrôle du ridge — significatif, et le nul est au hasard |
+| [rapport-rig-acces-jtag.md](rapport-rig-acces-jtag.md) | Le rig est accessible — 3/4 cartes en JTAG, le port USB 2 ne s'énumère plus |
 | [rapport-robustesse-produit.md](rapport-robustesse-produit.md) | B13 — la robustesse du produit : un surrogate ne plante plus, une entrée non-str est refusée |
 | [rapport-robustesse-semaine.md](rapport-robustesse-semaine.md) | J11.3 — les 50 textes libres : 0 plantage, 50/50 au schéma v2, 115 chevauchements en `alternative`, 0 en `filtrer` |
 | [rapport-roue.md](rapport-roue.md) | U2 — la roue : `drave-0.1.0-py3-none-any.whl`, installée hors du dépôt, les gold dedans |
