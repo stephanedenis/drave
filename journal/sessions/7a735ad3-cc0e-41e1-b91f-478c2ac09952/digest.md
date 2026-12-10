@@ -1942,3 +1942,145 @@ python3 tools/session_report.py --quiet >/dev/null || { echo "  ⛔ rapport de s
 ⏵ Commit du résultat : la NIC mesurée, le câblage B, le plan et l'état
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git commit -F - <<'EOF'\nA5.4 — la NIC 2×40G est installée : x8 Gen3 natif, deux ports 40G, NUMA 1 ; le câblage B ferme la boucle, 2/2 liens down en attendant la PHY 40G\n\nMellanox ConnectX-3 Pro MCX314A-BCCT à 0000:a1:00.0 (root po … [1062 caractères tronqués]`
+
+  ```
+[s/v7 eaa19930b] A5.4 — la NIC 2×40G est installée : x8 Gen3 natif, deux ports 40G, NUMA 1 ; le câblage B ferme la boucle, 2/2 liens down en attendant la PHY 40G
+ 34 files changed, 24759 insertions(+), 54 deletions(-)
+ create mode 100644 docs/implantation/plan-4-fpga-40g.md
+ create mode 100644 docs/schemas/fpga-ring-4-cartes.svg
+ create mode 100644 journal/2026-12-05/README.md
+ create mode 100644 journal/2026-12-07/README.md
+ create mode 100644 journal/2026-12-10/README.md
+ create mode 100644 journal/sessions/36134aff-e81f-4541-890f-1e7d15a7d59f/digest.md
+ create mode 100644 journal/sessions/36134aff-e81f-4541-890f-1e7d15a7d59f/rapport.md
+ create mode 100644 journal/sessions/3cd82bb8-27ba-4890-9333-2f7eb02a2fb5/digest.md
+ create mode 100644 journal/sessions/3cd82bb8-27ba-4890-9333-2f7eb02a2fb5/rapport.md
+ create mode 100644 journal/sessions/66374671-2fba-41c9-bbd5-61a13090fa04/digest.md
+ create mode 100644 journal/sessions/66374671-2fba-41c9-bbd5-61a13090fa04/rapport.md
+ create mode 100644 journal/sessions/72a69edf-037e-434b-9984-2b553012cf81/digest.md
+ create mode 100644 journal/sessions/72a69edf-037e-434b-9984-2b553012cf81/rapport.md
+ create mode 100644 journal/sessions/7a735ad3-
+… [439 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Vérification finale : revue, tableaux, état et schémas après le commit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo '=== revue ==='; timeout 300 python3 tools/revue_documentation.py 2>&1 | tail -8; echo \"[revue exit ${PIPESTATUS[0]}]\"; echo '=== tableaux ==='; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -6; echo \"[tableaux exit ${ … [88 caractères tronqués]`
+
+  ```
+=== revue ===
+  revue de documentation · 907 fiche(s) · 1391 JSON · 138 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[revue exit 0]
+=== tableaux ===
+  ✅ 2121 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 5811 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 51 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-10)
+[tableaux exit 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && echo '=== etat a jour ==='; python3 tools/verifie_etat_a_jour.py; echo \"[exit $?]\"; echo '=== journal ==='; python3 tools/verifie_journal.py 2>&1 | tail -3; echo \"[exit ${PIPESTATUS[0]}]\"; echo '=== schemas ==='; python3 tools/ve … [147 caractères tronqués]`
+
+  ```
+=== etat a jour ===
+  état · dernier fait eaa19930b · dernier état eaa19930b
+  ✅ aucun fait commité après le dernier état
+[exit 0]
+=== journal ===
+  journal · 68 jour(s) · 297 session(s) · 3600 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+[exit 0]
+=== schemas ===
+  schémas · 479 document(s) · 70 SVG · 2 source(s)
+  ✅ aucun ASCII art, SVG valides et référencés, blocs PlantUML inline valides,
+     sources et images relatives.
+[exit 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '1,45p' journal/2026-12-10/README.md; echo '--- status ---'; git status --short | head -12; echo '--- log ---'; git log --oneline -3", "description": "Inspect daily journal and final status"}`
+
+  ```
+# 2026-12-10
+
+> **Généré** par `tools/journal_auto.py` — index de la journée, dans le dossier
+> [`journal/2026-12-10/`](README.md). Le récit écrit à la main est conservé plus bas, dans
+> le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
+> [l'index des sessions](../README.md#sessions).
+
+**0 commits** · **1 session(s)** · **0 thème(s)**
+
+## Thèmes du jour
+
+| thème | commits | fichier |
+|---|---|---|
+
+## Sessions DSH
+
+| session | titre | début | durée | liens |
+|---|---|---|---|---|
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 0.3 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+
+## Le récit de la journée (écrit à la main)
+
+<!-- notes -->
+
+<!-- /notes -->
+--- status ---
+ M tools/docwatch
+ m tools/structures
+--- log ---
+eaa19930b A5.4 — la NIC 2×40G est installée : x8 Gen3 natif, deux ports 40G, NUMA 1 ; le câblage B ferme la boucle, 2/2 liens down en attendant la PHY 40G
+a410f88a2 Portes — la passe complète du 04/12 (14 h 52) : 95 vertes, 2 rouges tolérées (indice 865 s, melange 109 s) ; sessions rejouée
+… [217 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/journal_auto.py --jour 2026-12-10 2>&1 | tail -2; echo '--- pages ---'; ls journal/2026-12-10; echo '--- head ---'; sed -n '8,30p' journal/2026-12-10/README.md", "description": "Regenerate today's journal with the commi … [3 caractères tronqués]`
+
+  ```
+journal/THEMES.md
+3 fichiers écrits · 1 commits classés
+--- pages ---
+memoire.md
+README.md
+--- head ---
+**1 commits** · **1 session(s)** · **1 thème(s)**
+
+## Thèmes du jour
+
+| thème | commits | fichier |
+|---|---|---|
+| memoire | 1 | [memoire.md](memoire.md) |
+
+## Sessions DSH
+
+| session | titre | début | durée | liens |
+|---|---|---|---|---|
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 0.3 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+
+## Tous les commits (heure réelle)
+
+| heure | commit | fait |
+|---|---|---|
+| 12:55 | `eaa19930b` | A5.4 — la NIC 2×40G est installée : x8 Gen3 natif, deux ports 40G, NUMA 1 ; le câblage B ferme la boucle, 2/2 liens down en attendant la PHY 40G |
+
+## Le récit de la journée (écrit à la main)
+
+<!-- notes -->
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"journal/2026-12-10/README.md\")\nt = p.read_text()\nnotes = \"\"\"<!-- notes -->\n**La NIC 2×40G est installée.** Mellanox ConnectX-3 Pro MCX314A-BCCT en **Slot1_CPU2** (la Radeon … [566 caractères tronqués]`
+
+  ```
+## Le récit de la journée (écrit à la main)
+
+<!-- notes -->
+**La NIC 2×40G est installée.** Mellanox ConnectX-3 Pro MCX314A-BCCT en **Slot1_CPU2** (la Radeon
+retirée), **x8 Gen3** natif, **NUMA 1**, deux ports 40G ; les deux liens sont **down** — la PHY 40G
+des cartes n'émet pas encore. Le câblage **B** (2 AOC + 3 DAC) est en place ; **G6a** est fait,
+**G6b** attend **G3**. Fiche : [rapport-nic-40g-hauru.md](../../reports/rapport-nic-40g-hauru.md).
+<!-- /notes -->
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add journal/2026-12-10/README.md journal/2026-12-10/memoire.md journal/README.md journal/THEMES.md && git commit -F - <<'EOF'\nJournal — le récit du 10/12 : la NIC 2×40G installée, le câblage B et G6a ; G6b attend la PHY 40G\nEOF … [162 caractères tronqués]`

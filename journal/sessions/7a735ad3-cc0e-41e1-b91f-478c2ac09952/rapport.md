@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 0.3 h |
+| Durée | 0.4 h |
 | Tours | 1 |
-| Messages | 86 |
-| Appels d'outils | 106 |
+| Messages | 91 |
+| Appels d'outils | 112 |
 | Fichiers touchés | 6 |
-| Commandes | 60 |
+| Commandes | 66 |
 | Sous-agents | 0 |
-| Commits | 1 |
+| Commits | 2 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -25,7 +25,7 @@
 
 ### Tour 1 — La carte 2x 40Gbps est ajoutée et connectée a la boucle des cartes FPGA
 
-*106 appels d'outils.* Actions notables :
+*112 appels d'outils.* Actions notables :
 
 - bash — List workspace root files
 - grep
@@ -41,11 +41,11 @@
 - bash — Probe the FPGA rig on the control network
 - bash — Check session status and pending doc edits
 - bash — Check available diagnostic tools and FPGA repo
-- … et 86 autres
+- … et 92 autres
 
 **Synthèse produite :**
 
-⏵ Commit du résultat : la NIC mesurée, le câblage B, le plan et l'état
+⏵ Vérification finale : revue, tableaux, état et schémas après le commit
 
 ## 3. Travail accompli
 
@@ -102,7 +102,7 @@
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 20 autres
+- … et 26 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -239,4 +239,5 @@
 ## 6. Commits
 
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git commit -F - <<'EOF' A5.4 — la NIC 2×40G est installée : x8 Gen3 natif, deux ports 40G, NUMA 1 ; le câb
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add journal/2026-12-10/README.md journal/2026-12-10/memoire.md journal/README.md journal/THEMES.md && 
 
