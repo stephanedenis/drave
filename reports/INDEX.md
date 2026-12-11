@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **917 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **918 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -183,6 +183,7 @@
 | [rapport-corpus-v2.md](rapport-corpus-v2.md) | Le corpus v2 est promu et épinglé : 6,90 Go dans `data/`, manifeste `9861fb39…` |
 | [rapport-corpus-wiki-texte.md](rapport-corpus-wiki-texte.md) | Le texte intégral de Wikipédia — les dix langues |
 | [rapport-corpus-wikipedia.md](rapport-corpus-wikipedia.md) | Les corpus Wikipédia par langue |
+| [rapport-correction-vjtag.md](rapport-correction-vjtag.md) | Correction : l'horloge 125 MHz est vivante — le « compteur mort » était une erreur de lecture VJTAG |
 | [rapport-couche-distante.md](rapport-couche-distante.md) | A7.6 — une couche exécutée à distance : logits identiques au bit près |
 | [rapport-couche-int8-canal.md](rapport-couche-int8-canal.md) | A7.8 — int8 par canal : l'argmax tient, le bit non |
 | [rapport-couche-int8.md](rapport-couche-int8.md) | A7.7 — int8 sur le hidden : le volume baisse, la fidélité casse |

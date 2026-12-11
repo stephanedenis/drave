@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-11",
+  "correction": "le compteur CLK_125M n'est pas mort : les lectures precedentes (drscan 5 8+r) etaient mal adressees ; la bonne sequence pour les designs autonomes (VJTAG IR 3, noeud unique) est drscan 4 (8+vir)",
+  "mesure": {"design": "idtw2 (compteur libre 24 bits sur CLK_125M, M23)", "lectures": ["0x00140BC8", "0x001B7E8C", "0x002359FB"], "espacement": "sleep 1 (OpenOCD, ms)", "interpretation": "le compteur incremente : CLK_125M vivante"},
+  "corroboration": "cote e40, le local_fault passait de 0 a 1 selon le partenaire : l'horloge de statut (CLK_125M) vit",
+  "invalide": ["le 'compteur mort' du round 19 (lecture du dbg au VIR 7 par drscan 5)", "la chaine 'IDT non configure -> 125 MHz morte -> PCS en reset' (rounds 19-24)", "la necessite d'ecrire la config IDT (l'IDT est deja configure)"],
+  "consequence": "les causes du lien reviennent a la PCS/au cable/au NIC ; le NIC reste phys_state Disabled",
+  "lecon": "toujours verifier l'adresse du VIR (hub mono-noeud : drscan 4 8+vir ; hub a noeuds IP : drscan 5 8+vir) avant de conclure une panne d'horloge"
+}
