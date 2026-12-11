@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (10)
+## Commits du jour (11)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -18,10 +18,11 @@
 | 15:42 | `56a2ebff7` | A5.4 — l'IDT8NxQ001 lit quasi nul (non configuré), cohérent avec l'horloge 125 MHz morte | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+10) |
 | 16:10 | `4a6b91e61` | A5.4 — datasheet IDT inaccessible, compteur CLK_125M a 4 fronts : l'horloge ne tourne pas | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+11) |
 | 16:16 | `4839e5646` | A5.4 — CORRECTION : l'horloge 125 MHz est vivante, le « compteur mort » était une erreur d'adresse VJTAG | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+11) |
+| 16:40 | `9a71894b9` | A5.4 — tls=0 sur les deux cartes : les PLL TX ne verrouillent pas, le refclk 644 MHz suspect | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+13) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 28.1 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 28.3 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -32,6 +33,7 @@
 - [reports/rapport-idt-datasheet.md](../../reports/rapport-idt-datasheet.md)
 - [reports/rapport-qsfp-id.md](../../reports/rapport-qsfp-id.md)
 - [reports/rapport-ring-40g-phy.md](../../reports/rapport-ring-40g-phy.md)
+- [reports/rapport-tls-zero.md](../../reports/rapport-tls-zero.md)
 
 <!-- notes -->
 

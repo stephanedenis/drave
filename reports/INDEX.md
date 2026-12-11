@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **920 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **921 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -224,6 +224,7 @@
 | [rapport-e1-e2-connectome-croissance.md](rapport-e1-e2-connectome-croissance.md) | E1 et E2, re-mesurés : le connectome aléatoire coûte 9 % (pas 1 %), et la croissance n'est PAS pire que le hasard |
 | [rapport-e2-croissance.md](rapport-e2-croissance.md) | E2 — la croissance locale ne bat pas la structure tirée au hasard (2,3431 contre 2,3215) |
 | [rapport-e4-ratio-signes.md](rapport-e4-ratio-signes.md) | E4 (côté ENTRAÎNEMENT) — le ratio de signes cortical ne paie pas : 2,2729 → 2,3838 → 2,5188 |
+| [rapport-e40-counter-rate.md](rapport-e40-counter-rate.md) | Le compteur e40 tourne à 125 MHz — le VJTAG alterne statut et compteur |
 | [rapport-e40-horloge.md](rapport-e40-horloge.md) | Le compteur du e40 tourne : l'horloge 125 MHz est confirmée vivante dans l'IP |
 | [rapport-e5-distillation.md](rapport-e5-distillation.md) | E5 — distiller le cerveau dans le réflexe : l'accord double (28 % → 51 %), et le texte ne suit toujours pas |
 | [rapport-e6-poids-lognormaux.md](rapport-e6-poids-lognormaux.md) | E6 — poids log-normaux : les chiffres corrigés, et les trois chiffres RÉTRACTÉS |

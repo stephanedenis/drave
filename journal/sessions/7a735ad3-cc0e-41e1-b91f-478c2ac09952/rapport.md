@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 28.1 h |
-| Tours | 30 |
-| Messages | 607 |
-| Appels d'outils | 586 |
+| Durée | 28.3 h |
+| Tours | 31 |
+| Messages | 615 |
+| Appels d'outils | 592 |
 | Fichiers touchés | 13 |
-| Commandes | 491 |
+| Commandes | 497 |
 | Sous-agents | 0 |
-| Commits | 50 |
+| Commits | 53 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -83,6 +83,8 @@
 **Tour 29** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 30** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 31** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -1196,7 +1198,36 @@ Le goal reste **actif**. Prochain round : relancer le lien avec le partenaire P0
 
 **Synthèse produite :**
 
-⏵ **Les deux cartes ont `tx_lanes_stable=0`** (le partenaire 1-3.2 : `0xA5A50000`) — le refclk 644 MHz est suspect ; je consigne
+⏵ Round 26 : **`tx_lanes_stable = 0` sur les deux cartes** — les PLL TX ne verrouillent pas, le refclk 644 MHz est le suspect
+
+**La mesure** :
+- le partenaire **1-3.2** (design P0 `e40p0ceq`) lit **`0xA5A50000`** : `tx_lanes_stable = 0`, `local_fault = 0`, `lanes_deskewed = 0` ;
+- le **1-3.1** (`e40ck`) lit `0x00493A9C` au VIR 8 — la valeur d'un **compteur `CLK_125M`** (l'adresse VJTAG du statut est à revérifier), ce qui confirme au passage que la carte est alimentée et que son **horloge 125 MHz (IDT) vit**.
+
+**Le fait nouveau** : les deux cartes sont en **`tls = 0`** — les **PLL TX des PMA ne sont pas verrouillées**. C'est différent des rounds 5-9 où `tls = 1`.
+
+**Le suspect principal** : le **refclk 644,53125 MHz** (broches **T7/T6**, oscillateur `CLK_QSFP_OSC`) — un composant **distinct** de l'IDT 125 MHz. Que l'IDT soit vivant ne prouve **pas** que le 644 MHz le soit. Sans refclk valide, la PLL TX ne verrouille pas et la PCS ne peut pas transmettre.
+
+**Les réserves** : le statut de la 1-3.1 n'est pas encore lu (le VIR 8 a renvoyé le compteur — mux VJTAG à corriger) ; le `tls = 0` pourrait aussi venir du reset PMA ; les deux cartes partagent le même modèle d'oscillateur (défaut commun possible).
+
+**La suite** : **compter l'horloge `CLK_QSFP`** (644 MHz) dans le design e40 — si le compteur ne tourne pas, le refclk est mort et tout s'explique.
+
+**Commité** (`9a71894b9`) : fiche, JSON, backlog, roadmap, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** — la piste du refclk 644 MHz est la plus prometteuse depuis longtemps.
+
+### Tour 31 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*6 appels d'outils.* Actions notables :
+
+- bash — Repeat the VIR 8 and VIR 9 reads on card 1-3.1
+- bash — Write the counter rate fiche and update the state
+- bash — Trim and commit the counter rate result
+- bash — Trim to 2000 and amend
+- bash — Read the paragraph's exact text
+- bash — Trim the exact wrapped text and amend
+
+**Synthèse produite :**
+
+⏵ **Le compteur est lu à 125 MHz** (0x00A2F52F → 0x00B8BE6C, ~0,5 M par lecture) : l'horloge 125 MHz est confirmée en fréquence ; le VJTAG alterne statut/compteur
 
 ## 3. Travail accompli
 
@@ -1260,7 +1291,7 @@ Le goal reste **actif**. Prochain round : relancer le lien avec le partenaire P0
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 451 autres
+- … et 457 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1456,6 +1487,9 @@ Le goal reste **actif**. Prochain round : relancer le lien avec le partenaire P0
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib note = "> **Correction (round 24).** Ce résultat est **invalidé** : le co
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() old = ""
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 

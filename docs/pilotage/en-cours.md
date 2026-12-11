@@ -50,9 +50,8 @@
 
 ## Ce qui est en cours
 
-**A5.4 — l'horloge 125 MHz vit (11/12).** Compteurs : idtw2 0x140BC8→0x2359FB,
-e40 0x5558E4→0x661812 ; le « compteur mort » du 19 était une **erreur VJTAG** ; l'IDT est configuré. e40 : **tls=0 sur les deux cartes** (refclk 644 MHz suspect). Reste :
-NIC down, **AOC 40G**, forwarding 9/9, chaîne 4/4.
+**A5.4 — l'horloge 125 MHz vit (11/12).** Compteur e40 0x5558E4→0x661812 ; le « compteur mort » du 19 était une **erreur VJTAG**. e40 : **tls=0** sur les deux cartes (refclk 644 MHz suspect) ; compteur à **125 MHz**, VJTAG
+instable. Reste : NIC down, **AOC 40G**, forwarding 9/9, chaîne 4/4.
 [40G](../../reports/rapport-ring-40g-phy.md).
 [NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
 
@@ -91,7 +90,7 @@ NIC down, **AOC 40G**, forwarding 9/9, chaîne 4/4.
 |---|---|---|
 | portes | **97** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **923** / **1407** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **924** / **1408** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **138** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |

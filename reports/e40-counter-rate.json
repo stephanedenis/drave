@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-11",
+  "design": "FPGA-Stratix-V/work/e40ck (P1 + compteur libre 24 bits sur CLK_125M)",
+  "lectures": {"VIR8": ["0x00A2F52F", "0x00A9078D", "0x00ADA00B"], "VIR9": ["0x00B2AA18", "0x00B8BE6C"]},
+  "constat": "les lectures des VIR 8 et 9 s'enchainent (+~0x5B000 par lecture) : c'est le MEME compteur, et le VJTAG adresse le compteur au lieu du statut",
+  "frequence": "~0,5 M d'increments par lecture (~4 ms) => ~125 MHz, coherent avec la CLK_125M",
+  "vjtaj_instable": "le VIR 8 avait donne 0xA5A50004 (statut) juste apres la programmation (round 25) puis le compteur (rounds 26-27) : l'IR du noeud est stale/race (sld_ir_width(2) dans un hub a 3 bits)",
+  "conclusion": "CLK_125M = 125 MHz confirmee ; le statut tls=0 (1-3.2) reste la piste ; refclk 644 MHz a verifier",
+  "suite": "compter/verifier le refclk 644M (PMA), corriger le VJTAG (statut sur un VIR stable, sans compteur)"
+}

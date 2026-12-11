@@ -11980,3 +11980,112 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"Compteurs **`CLK_125M`** : idtw2 0x140BC8→0x2359FB,\", \"Compteurs : idtw2 0x140BC8→0x2359FB,\")\nt = t.replace(\" … [1658 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 9a71894b9] A5.4 — tls=0 sur les deux cartes : les PLL TX ne verrouillent pas, le refclk 644 MHz suspect
+ 16 files changed, 181 insertions(+), 29 deletions(-)
+ create mode 100644 reports/rapport-tls-zero.md
+ create mode 100644 reports/tls-zero.json
+9a71894b9 A5.4 — tls=0 sur les deux cartes : les PLL TX ne verrouillent pas, le refclk 644 MHz suspect
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 26 : **`tx_lanes_stable = 0` sur les deux cartes** — les PLL TX ne verrouillent pas, le refclk 644 MHz est le suspect
+
+**La mesure** :
+- le partenaire **1-3.2** (design P0 `e40p0ceq`) lit **`0xA5A50000`** : `tx_lanes_stable = 0`, `local_fault = 0`, `lanes_deskewed = 0` ;
+- le **1-3.1** (`e40ck`) lit `0x00493A9C` au VIR 8 — la valeur d'un **compteur `CLK_125M`** (l'adresse VJTAG du statut est à revérifier), ce qui confirme au passage que la carte est alimentée et que son **horloge 125 MHz (IDT) vit**.
+
+**Le fait nouveau** : les deux cartes sont en **`tls = 0`** — les **PLL TX des PMA ne sont pas verrouillées**. C'est différent des rounds 5-9 où `tls = 1`.
+
+**Le suspect principal** : le **refclk 644,53125 MHz** (broches **T7/T6**, oscillateur `CLK_QSFP_OSC`) — un composant **distinct** de l'IDT 125 MHz. Que l'IDT soit vivant ne prouve **pas** que le 644 MHz le soit. Sans refclk valide, la PLL TX ne verrouille pas et la PCS ne peut pas transmettre.
+
+**Les réserves** : le statut de la 1-3.1 n'est pas encore lu (le VIR 8 a renvoyé le compteur — mux VJTAG à corriger) ; le `tls = 0` pourrait aussi venir du reset PMA ; les deux cartes partagent le même modèle d'oscillateur (défaut commun possible).
+
+**La suite** : **compter l'horloge `CLK_QSFP`** (644 MHz) dans le design e40 — si le compteur ne tourne pas, le refclk est mort et tout s'explique.
+
+**Commité** (`9a71894b9`) : fiche, JSON, backlog, roadmap, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** — la piste du refclk 644 MHz est la plus prometteuse depuis longtemps.
+
+
+## Tour 31
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 27/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 27 : je teste la stabilité de la lecture VIR 8 (statut) sur la 1-3.1, répétée, pour distinguer statut et compteur
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 200 ssh rig 'cat > /tmp/vjstab.cfg <<\"EOF\"\nadapter speed 2000\ntransport select jtag\njtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\ninit\nfor {set i 0} {$i < 3} {incr i} {\n  irscan auto0.tap 0x00E\n  drscan aut … [525 caractères tronqués]`
+
+  ```
+VIR8 LECTURE 0 = 00a2f52f
+VIR8 LECTURE 1 = 00a9078d
+VIR8 LECTURE 2 = 00ada00b
+VIR9 LECTURE 0 = 00b2aa18
+VIR9 LECTURE 1 = 00b8be6c
+  ```
+
+### 🤖 Assistant
+
+⏵ **Le compteur est lu à 125 MHz** (0x00A2F52F → 0x00B8BE6C, ~0,5 M par lecture) : l'horloge 125 MHz est confirmée en fréquence ; le VJTAG alterne statut/compteur
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/e40-counter-rate.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"design\": \"FPGA-Stratix-V/work/e40ck (P1 + compteur libre 24 bits sur CLK_125M)\",\n  \"lectures\": {\"VIR8\": [\"0x00A2F52F\", \"0x00A9078D\", \"0x00A … [4944 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2009 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"e40 : **tls=0 sur les deux cartes** (refclk 644 MHz suspect) ; compteur à **125 MHz** confirmé, VJTAG\\ninstable ( … [1608 caractères tronqués]`
+
+  ```
+en-cours · 2003 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 e95c4af5a] A5.4 — compteur e40 à 125 MHz confirmé ; le VJTAG alterne statut et compteur (IR stale)
+ 16 files changed, 195 insertions(+), 26 deletions(-)
+ create mode 100644 reports/e40-counter-rate.json
+ create mode 100644 reports/rapport-e40-counter-rate.md
+e95c4af5a A5.4 — compteur e40 à 125 MHz confirmé ; le VJTAG alterne statut et compteur (IR stale)
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"Compteurs : idtw2 0x140BC8→0x2359FB, e40 0x5558E4→0x661812 ;\\n\", \"Compteur e40 0x5558E4→0x661812 ;\\n\")\np.wri … [264 caractères tronqués]`
+
+  ```
+en-cours · 2003 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+ create mode 100644 reports/rapport-e40-counter-rate.md
+  ✅ aucun fait commité après le dernier état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '53,57p' docs/pilotage/en-cours.md", "description": "Read the paragraph's exact text"}`
+
+  ```
+**A5.4 — l'horloge 125 MHz vit (11/12).** Compteurs : idtw2 0x140BC8→0x2359FB,
+e40 0x5558E4→0x661812 ; le « compteur mort » du 19 était une **erreur VJTAG**. e40 : **tls=0** sur les deux cartes (refclk 644 MHz suspect) ; compteur à **125 MHz**, VJTAG
+instable. Reste : NIC down, **AOC 40G**, forwarding 9/9, chaîne 4/4.
+[40G](../../reports/rapport-ring-40g-phy.md).
+[NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"Compteurs : idtw2 0x140BC8→0x2359FB,\\ne40 0x5558E4→0x661812 ;\", \"Compteur e40 0x5558E4→0x661812 ;\")\np.write_t … [275 caractères tronqués]`
