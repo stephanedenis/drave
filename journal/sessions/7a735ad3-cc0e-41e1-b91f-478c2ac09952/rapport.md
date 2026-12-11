@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 23.1 h |
-| Tours | 9 |
-| Messages | 347 |
-| Appels d'outils | 369 |
+| Durée | 23.7 h |
+| Tours | 10 |
+| Messages | 364 |
+| Appels d'outils | 384 |
 | Fichiers touchés | 10 |
-| Commandes | 290 |
+| Commandes | 304 |
 | Sous-agents | 0 |
-| Commits | 12 |
+| Commits | 13 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -41,6 +41,8 @@
 **Tour 8** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [558 caractères tronqués]
 
 **Tour 9** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [558 caractères tronqués]
+
+**Tour 10** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [558 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -387,7 +389,48 @@ Les deux ports émettent avec la **même refclk T7/T6** (le B1R utilise la banqu
 
 **Synthèse produite :**
 
-⏵ **Loopback série : `lanes_deskewed` reste 0** — la PCS ne s'aligne pas avec son propre TX ; c'est l'initialisation par le bus `status` qui manque
+⏵ Round 5 : le loopback série tranche — la PCS ne s'aligne pas parce qu'elle n'est pas initialisée
+
+**Trois négatifs, puis le test décisif.**
+
+| test | résultat |
+|---|---|
+| polarité RX inversée | `local_fault=1` → la polarité d'origine est bonne |
+| ordre des voies TX/RX inversé (0↔3, 1↔2) | `local_fault=1` → l'ordre d'origine est bon |
+| `STATUS_CLK_KHZ` à 125 MHz (la vraie horloge) | aucun changement |
+| **loopback série** (`rx_seriallpbken=1`, TX rebouclé sur RX) | **`0xA5A50002`** : `tx_lanes_stable=1`, **`lanes_deskewed=0`** |
+
+**Le verdict** : même avec **son propre TX**, la PCS ne deskewe pas. Le câble, l'AOC et le partenaire ne sont donc **pas la cause première** : la **PCS/MAC n'est pas initialisée**. Le bus `status` (Avalon-MM, 16 bits d'adresse) est **tiré à zéro** ; c'est lui qui porte la configuration (enable RX/TX, mode PCS, resets logiciels) et les compteurs. L'exemple constructeur le pilote par un **JTAG Avalon master** et un script.
+
+C'est un changement de diagnostic important : jusque-là on cherchait côté NIC/AOC, alors que la PCS n'émet probablement pas de flux 40GBASE-R valide (même si le PMA sérialise, `tx_lanes_stable=1`).
+
+**Prochaine piste** : un petit **maître `status`** (séquence ROM) ou le JTAG Avalon constructeur, pour lire/écrire les registres de la PCS — puis relancer le loopback : s'il deskewe, le lien externe suivra.
+
+**Commité** (`d7051dbfa`) : fiche, JSON, backlog, roadmap, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif**.
+
+### Tour 10 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [838 caractères tronqués]
+
+*15 appels d'outils.* Actions notables :
+
+- bash — Inspect the example's status register usage
+- web_search
+- bash — Verify the serial loopback was engaged in the fit
+- bash — Find the PCS loopback parameter
+- bash — Look for the installed 40G IP user guide
+- bash — Build the status register reader with VJTAG selection
+- bash — Read the current VJTAG block
+- bash — Build the status register reader design
+- bash — Read the eight status registers
+- bash — Build the loopback + MAC-enable write design
+- bash — Add the direct status on register 7 and rebuild
+- bash — Read the MAC config and direct status after the write
+- bash — Record the status reader result
+- bash — Read the current state text
+- … et 1 autres
+
+**Synthèse produite :**
+
+⏵ Le lecteur de registres fonctionne (`0x000 = 0x00E01400`) ; je consigne et je clôture le round
 
 ## 3. Travail accompli
 
@@ -448,7 +491,7 @@ Les deux ports émettent avec la **même refclk T7/T6** (le B1R utilise la banqu
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 250 autres
+- … et 264 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -608,4 +651,5 @@ Les deux ports émettent avec la **même refclk T7/T6** (le B1R utilise la banqu
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md") t = p.read_text() t = t.rep
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/\*\*RX non deskewé\*\* (polarité inversée : pire)/**RX non deskewé** (polarité inversée)/' docs/
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/Deux ports : fit refusé\./Deux ports : refusé./' docs/pilotage/en-cours.md && python3 tools/veri
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib  def repl(path, old, new):     p = pathlib.Path(path)     t = p.read_text
 

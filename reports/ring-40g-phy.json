@@ -147,5 +147,20 @@
     "ordre_voies_inverse": "negatif (local_fault=1)",
     "status_clk_125": "sans effet",
     "hypothese": "la PCS/MAC attend son initialisation par le bus status (Avalon-MM), tire a zero"
+  },
+  "status_lecteur": {
+    "methode": "8 adresses lues en round-robin, VJTAG IR=3, le VIR selectionne le registre",
+    "resultats": {
+      "0x000": "0x00E01400",
+      "0x004": 0,
+      "0x100": 0,
+      "0x104": 0,
+      "0x400": 0,
+      "0x404": 0,
+      "0x800": 0,
+      "0x804": 0
+    },
+    "ecriture_0x000": "0x3 sans effet (registre probablement en lecture seule)",
+    "vir7": "le statut direct lit 0 — selection VIR=7 a corriger"
   }
 }

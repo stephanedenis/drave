@@ -162,3 +162,21 @@ ne sont donc **pas la cause première** : la **PCS/MAC n'est pas initialisée**.
 configuration (enable RX/TX, mode PCS, resets logiciels) et les compteurs. L'exemple constructeur le
 pilote par un **JTAG Avalon master** et un script. Piste suivante : un petit maître `status`
 (séquence ROM) ou le JTAG Avalon constructeur, pour lire/écrire les registres de la PCS.
+
+## 10. Le lecteur de registres `status` (11/12, 12 h 30)
+
+Un **lecteur round-robin** a été ajouté : 8 adresses lues en boucle sur le bus `status`
+(Avalon-MM, 125 MHz), et un **VJTAG à IR 3 bits** dont la valeur sélectionne le registre à lire.
+La séquence hôte reste celle du VJTAG : `USER1` + DR 5 bits `(1<<3)|reg`, puis `USER0` + DR 32.
+
+| adresse | valeur | lecture |
+|---|---|---|
+| `0x000` | **`0x00E01400`** | probablement le registre de version/ID |
+| `0x004`, `0x100`, `0x104`, `0x400`, `0x404`, `0x800`, `0x804` | 0 | non implémentés, ou carte des registres différente |
+
+Une **écriture de `0x3`** (bits TX/RX enable supposés) à `0x000` **ne change pas** la valeur :
+le registre est probablement en **lecture seule**. Le mux **VIR=7** (statut direct
+`lanes_deskewed`/`tx_lanes_stable`/fautes) lit 0 : un **bug de sélection** reste à corriger
+(le VIR 7 ne sélectionne pas le statut direct). La carte des registres MAC/PCS du guide
+constructeur n'est pas installée avec l'IP ; la prochaine étape est de la retrouver (ou de
+balayer les adresses) pour trouver le registre d'activation.

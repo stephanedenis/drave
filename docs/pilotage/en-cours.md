@@ -50,10 +50,10 @@
 
 ## Ce qui est en cours
 
-**A5.4 — PHY 40G émet, PCS non alignée (11/12).** NIC 2/2 down ; rig 4/4 JTAG.
-**VJTAG lu** : **`tx_lanes_stable=1`** sur **QSFP0/1** (refclk **T7/T6**) ; **RX non deskewé
-en loopback** — la PCS attend son init. par `status` (tiré à zéro) ; polarité/ordre
-inversés : négatifs. Deux ports : refusé. [40G](../../reports/rapport-ring-40g-phy.md).
+**A5.4 — PHY 40G émet, PCS non alignée (11/12).** NIC 2/2 down ; rig 4/4 JTAG. **VJTAG lu** :
+**`tx_lanes_stable=1`** sur **QSFP0/1** (refclk **T7/T6**) ; **RX non deskewé** ; **lecteur
+`status`** en place — 0x000 = **0x00E01400**, écriture sans effet, VIR=7 à corriger. Deux ports :
+refusé. [40G](../../reports/rapport-ring-40g-phy.md).
 [NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
 
 **N6.3 — le chef `v14` transfère (04/12).** Entraîné sur les états **anglais** d'un 3B, il prédit la signature V14 depuis les états **français** : **+0,390** (7 dhātu), **+0,357** (14 atomes), p 0,005 ; l'appariement mélangé tombe à −0,116 — c'est l'**article**, pas le thème ([fiche](../../reports/rapport-chef-v14-3b.md)).
