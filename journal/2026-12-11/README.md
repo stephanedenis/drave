@@ -5,20 +5,21 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**21 commits** · **1 session(s)** · **2 thème(s)**
+**23 commits** · **1 session(s)** · **3 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | distribue | 14 | [distribue.md](distribue.md) |
-| mesures | 7 | [mesures.md](mesures.md) |
+| docs | 1 | [docs.md](docs.md) |
+| mesures | 8 | [mesures.md](mesures.md) |
 
 ## Sessions DSH
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 27.1 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 27.4 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -45,6 +46,8 @@
 | 14:22 | `bcdbbc5aa` | A5.4 — le NIC ne voit pas le lien : ports admin UP, sans carrier, phys_state Disabled |
 | 14:50 | `e9b14a7dd` | A5.4 — la carte des registres 40G est retrouvée (mgmt_memory_map) ; les lectures MIF via le status et via le reco rendent 0 |
 | 15:31 | `b02752065` | A5.4 — l'horloge 125 MHz est morte : la PCS/MAC tenue en reset, cause racine du lien |
+| 15:42 | `56a2ebff7` | A5.4 — l'IDT8NxQ001 lit quasi nul (non configuré), cohérent avec l'horloge 125 MHz morte |
+| 15:51 | `ddded04c4` | A5.4 — écriture de la config 125 MHz dans l'IDT : la séquence passe (état 5), l'horloge reste morte |
 
 ## Le récit de la journée (écrit à la main)
 

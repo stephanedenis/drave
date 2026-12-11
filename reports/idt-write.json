@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-11",
+  "design": "FPGA-Stratix-V/work/idtw (ecriture I2C IDT + compteur CLK_125M)",
+  "config_ecrite": {"MINT": 25, "MFRAC": 0, "N": 20, "P": 0, "ADC_ENA": 1, "CP": 0, "channels": "les 4", "octets": ["0x32 x4", "0x00 x8", "0x14 x4", "0x00,0x00", "0x80", "0x00", "0x00 x4"]},
+  "source_config": "IDT8NxQ001.c du design de reference : 125M = MINT 25 / N 20 (entree 100 MHz), 0x32 = MINT 25/CP 0, 0x14 = N 20, 0x80 = ADC_ENA",
+  "sequence": "START, 0xDC, offset 0x00, 24 octets, STOP (horloge CLK_QSFP, ~50 kHz)",
+  "etat_fsm": "5 (S_DONE) — la sequence est allee au bout",
+  "compteur_125M": "0 (toujours) — l'horloge n'est pas repartie",
+  "reserves": ["l'ACK de l'IDT et le bit done ne sont pas lisibles (le statut VJTAG lit 0x4, pas le marqueur)", "l'entree de l'IDT est supposee 100 MHz (deduit du ratio 125M=25/20)", "le canal de la CLK_125M est inconnu (les 4 sont configures en 125M)", "les FSEL/CP par defaut (0) peuvent etre insuffisants pour verrouiller la PLL", "le 125M peut aussi ne pas venir de l'IDT"],
+  "suite": "relire les 24 registres apres l'ecriture (idtr) pour voir si la config a pris, corriger l'adresse VJTAG, verifier l'entree/canal"
+}

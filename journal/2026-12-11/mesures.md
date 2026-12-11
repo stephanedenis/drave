@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (7)
+## Commits du jour (8)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -15,15 +15,17 @@
 | 13:26 | `392c00e9f` | A5.4 — pré-emphase TX + CTLE RX : toujours ld=0 ; le RTL des CSR de l'IP est chiffré | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+9) |
 | 14:06 | `1f07762cd` | A5.4 — les deux modules QSFP répondent en I2C (ACK 0xA0) : les AOC sont présents au bout FPGA, le NIC reste down | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+10) |
 | 14:19 | `b65c5509f` | A5.4 — les AOC sont des QSFP28 (0x0D) qui déclarent le 40GBASE-CR4 (octet 131 = 0x08) ; le « décalage VJTAG » était une concaténation de 30 bits | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+11) |
+| 15:42 | `56a2ebff7` | A5.4 — l'IDT8NxQ001 lit quasi nul (non configuré), cohérent avec l'horloge 125 MHz morte | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+10) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 27.1 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 27.4 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
 - [reports/INDEX.md](../../reports/INDEX.md)
 - [reports/rapport-i2c-qsfp.md](../../reports/rapport-i2c-qsfp.md)
+- [reports/rapport-idt-config.md](../../reports/rapport-idt-config.md)
 - [reports/rapport-qsfp-id.md](../../reports/rapport-qsfp-id.md)
 - [reports/rapport-ring-40g-phy.md](../../reports/rapport-ring-40g-phy.md)
 

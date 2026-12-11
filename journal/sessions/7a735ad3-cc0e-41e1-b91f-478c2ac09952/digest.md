@@ -11096,3 +11096,286 @@ possible. Suspect : l'**IDT8NxQ001** (I2C). Aussi : NIC down (`phys_state Disabl
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\ndef repl(path, old, new):\n    p = pathlib.Path(path); t = p.read_text()\n    assert old in t, f\"absent {path}: {old[:50]!r}\"\n    p.write_text(t.replace(old, new, 1))\nrepl(\"docs/pilotage/en-cou … [2775 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 1995 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 56a2ebff7] A5.4 — l'IDT8NxQ001 lit quasi nul (non configuré), cohérent avec l'horloge 125 MHz morte
+ 13 files changed, 259 insertions(+), 22 deletions(-)
+ create mode 100644 reports/idt-config.json
+ create mode 100644 reports/rapport-idt-config.md
+56a2ebff7 A5.4 — l'IDT8NxQ001 lit quasi nul (non configuré), cohérent avec l'horloge 125 MHz morte
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && cp ~/fpga-work/idtr/ring_top.v rtl/idt_read.sv && sed 's|ring_top.v|../rtl/idt_read.sv|; s|ring_top.sdc|idt_read.sdc|' ~/fpga-work/idtr/ring_top.qsf > syn/idt_read.qsf && cp ~/fpga-work/idtr/ring_top.sdc syn/idt_read.sdc && gi … [689 caractères tronqués]`
+
+  ```
+[main 0d339a4] I2C — lecteur des 24 registres de l'IDT8NxQ001 (0x6E, bus N7/P7)
+ 3 files changed, 142 insertions(+)
+ create mode 100644 rtl/idt_read.sv
+ create mode 100644 syn/idt_read.qsf
+ create mode 100644 syn/idt_read.sdc
+0d339a4 I2C — lecteur des 24 registres de l'IDT8NxQ001 (0x6E, bus N7/P7)
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 20 : l'**IDT8NxQ001** lit quasi nul — non configuré, cohérent avec l'horloge morte
+
+**Le dispositif** : un lecteur I2C des **24 registres** de l'IDT8NxQ001 (adresse **0x6E**, bus **N7/P7**, 2,5 V), horloge `CLK_QSFP` (644,53125 MHz), avec repeated START et lecture de 24 octets (ACK sauf le dernier), exposé dans le VJTAG.
+
+**La mesure** :
+
+| mot | registres | valeur |
+|---|---|---|
+| w0, w1, w2 | 0x00-0x0B | `0x00000000` |
+| **w3** | 0x0C-0x0F | **`0x00000005`** |
+| w4, w5 | 0x10-0x17 | `0x00000000` |
+| statut | — | `0x00000004` (marqueur absent) |
+
+**L'interprétation** : l'IDT est **non configuré** (les sorties d'un générateur non programmé sont désactivées) — **cohérent avec `CLK_125M` morte** et la PCS tenue en reset du round 19. La chaîne causale se referme : **IDT non configuré → pas de 125 MHz → PCS/MAC en reset → aucun lien possible**.
+
+**Les réserves** : le statut VJTAG (ACK/DONE) lit `0x4` au lieu du marqueur — l'**ACK n'est pas encore confirmé** (à corriger) ; les zéros peuvent être un artefact de lecture ; et la **config 125 MHz** dépend de l'horloge d'entrée de l'IDT (inconnue) et du plan d'horloge de la carte (la config d'usine vient du bitstream Microsoft).
+
+**La suite** : corriger le statut, **écrire une configuration** dans l'IDT (les 24 octets) et relire le compteur `CLK_125M` — s'il tourne, la PCS sort de reset et le lien redevient possible.
+
+**Commits** : `56a2ebff7` (Qtrinet : fiche, JSON, état) et `0d339a4` (dépôt FPGA : RTL, QSF, SDC).
+
+Le goal reste **actif** — on tient enfin une chaîne causale complète et une action concrète pour débloquer le lien.
+
+
+## Tour 25
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 21/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 21 : je cherche la configuration d'horloge de l'IDT (entrée, sorties) dans le design de référence
+
+- **bash** `{"command": "sed -n '130,190p' /tmp/pp-sp/software/otma_bringup/src/cli_commands.c; echo '--- header ---'; grep -nE 'MINT|MFRAC|N\\[|P\\[|CP|DSM|ADC|BYP|OD|default|125|100|input' /tmp/pp-sp/software/otma_bringup/src/IDT8NxQ001.h | head -30", "description": "Read the IDT command and header"}`
+
+  ```
+}
+}
+
+#define IDT8NxQ001_I2C_ADDR (0x6e)
+
+void cmd_idt(char *cmd, char *arg1, char *arg2) {
+  if (strcmp(arg1, "dump") == 0) {
+    uint8_t idt_tx_buf[1] = {0};
+    uint8_t idt_rx_buf[IDT8NXQ001_REG_SIZE] = {0};
+
+    alt_avalon_i2c_master_target_set(devices.i2c_dev_idt, IDT8NxQ001_I2C_ADDR);
+
+    // read from the IDT
+    ALT_AVALON_I2C_STATUS_CODE rc = alt_avalon_i2c_master_tx_rx(
+        devices.i2c_dev_idt, idt_tx_buf, 1, idt_rx_buf, IDT8NXQ001_REG_SIZE, 0);
+    if (rc != 0) {
+      alt_printf("Error: i2c error (err code = -0x%x)\n", -rc);
+      return;
+    }
+
+    // print the IDT oscillator config
+    struct idt8nxq001_conf conf;
+    idt8nxq001_decode_conf(idt_rx_buf, &conf);
+
+    // print conf
+    idt8nxq001_conf_print(&conf);
+  } else {
+    if (strlen(arg1) == 0) {
+      alt_printf("idt (dump)\n");
+    } else {
+      alt_printf("Error: unknown idt command (%s)\n", arg1);
+    }
+  }
+}
+
+static bool get_user_ok(const char *arg2, const char *msg) {
+
+  bool confirm = strcmp(arg2, "-y") == 0;
+
+  if (!confirm) {
+    alt_printf("%s. Continue [yN]?\n", msg);
+
+    char c;
+    do {
+      c = alt_getchar();
+      // very simple, it works as long as user does not reply "nay"
+      if (c == 'y
+… [736 caractères tronqués]
+  ```
+
+- **bash** `{"command": "ls /tmp/pp-sp/software/otma_bringup/src/; echo '--- freq/input ---'; grep -rnE '100M|125M|FREQ|input|xtal|MHz|MINT' /tmp/pp-sp/software/otma_bringup/src/IDT8NxQ001.c /tmp/pp-sp/software/otma_bringup/src/main.c 2>/dev/null | head -25", "description": "Find the IDT input frequency and con … [17 caractères tronqués]`
+
+  ```
+cli.c
+cli_commands.c
+cli_commands.h
+cli.h
+devices.c
+devices.h
+IDT8NxQ001.c
+IDT8NxQ001.h
+main.c
+mem_sw_check.c
+mem_sw_check.h
+mini_i2cdetect.c
+mini_i2cdetect.h
+--- freq/input ---
+/tmp/pp-sp/software/otma_bringup/src/IDT8NxQ001.c:34:  uint8_t MINT;
+/tmp/pp-sp/software/otma_bringup/src/IDT8NxQ001.c:42:    idt8nxq001_freq_confs[IDT8NXQ001_FREQ_COUNT] = {
+/tmp/pp-sp/software/otma_bringup/src/IDT8NxQ001.c:43:        [IDT8NXQ001_FREQ_100M] =
+/tmp/pp-sp/software/otma_bringup/src/IDT8NxQ001.c:44:            {.MINT = 24, .MFRAC = 0, .N = 24, .P = 0, .DSM_ENA = 0},
+/tmp/pp-sp/software/otma_bringup/src/IDT8NxQ001.c:45:        [IDT8NXQ001_FREQ_125M] =
+/tmp/pp-sp/software/otma_bringup/src/IDT8NxQ001.c:46:            {.MINT = 25, .MFRAC = 0, .N = 20, .P = 0, .DSM_ENA = 0},
+/tmp/pp-sp/software/otma_bringup/src/IDT8NxQ001.c:47:        [IDT8NXQ001_FREQ_156p25M] =
+/tmp/pp-sp/software/otma_bringup/src/IDT8NxQ001.c:48:            {.MINT = 25, .MFRAC = 0, .N = 16, .P = 0, .DSM_ENA = 0},
+/tmp/pp-sp/software/otma_bringup/src/IDT8NxQ001.c:49:        [IDT8NXQ001_FREQ_200M] =
+/tmp/pp-sp/software/otma_bringup/src/IDT8NxQ001.c:50:            {.MINT = 24, .MFRAC = 0, .N = 12, .P = 0, .DSM_ENA = 0},
+/tmp/pp-sp/s
+… [1299 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **La config IDT est là** : 125 MHz = MINT 25 / N 20 (entrée 100 MHz) — je cherche la séquence d'écriture
+
+- **bash** `{"command": "grep -nE 'idt|IDT|set_freq|FREQ|i2c_master_tx' /tmp/pp-sp/software/otma_bringup/src/main.c | head -15; echo '--- devices ---'; grep -nE 'idt|IDT|0x6e' /tmp/pp-sp/software/otma_bringup/src/devices.c | head -8; echo '--- encode ---'; sed -n '110,160p' /tmp/pp-sp/software/otma_bringup/src/ … [73 caractères tronqués]`
+
+  ```
+60:  ALT_AVALON_I2C_MASTER_CONFIG_t i2c_idt_cfg = {
+65:  rc = alt_avalon_i2c_master_config_speed_set(*i2c_dev, &i2c_idt_cfg, 400000);
+70:  alt_avalon_i2c_master_config_set(*i2c_dev, &i2c_idt_cfg);
+75:  init_i2c_single(&devices.i2c_dev_idt, I2C_IDT_OSC_NAME);
+--- devices ---
+--- encode ---
+  conf->nPLL_BYP = (conf_bytes[18] >> 5) & 0x1;
+  conf->ADC_ENA = (conf_bytes[18] >> 7) & 0x1;
+}
+
+void idt8nxq001_encode_conf(const struct idt8nxq001_conf *conf,
+                            uint8_t conf_bytes[24]) {
+
+  for (int i = 0; i < NR_CH; i++) {
+    assert(conf->MINT[i] <= MINT_MAX);
+    assert(conf->MFRAC[i] <= MFRAC_MAX);
+    assert(conf->N[i] <= N_MAX);
+    assert(conf->P[i] <= P_MAX);
+    assert(conf->DSM[i] <= DSM_MAX);
+    assert(conf->CP[i] <= CP_MAX);
+  }
+
+  for (int i = 0; i < NR_CH; i++) {
+    conf_bytes[0 + i] = (conf->CP[i] << 6) | ((conf->MINT[i] & 0x1F) << 1) |
+                        ((conf->MFRAC[i] >> 17) & 0x1);
+  }
+
+  for (int i = 0; i < NR_CH; i++) {
+    conf_bytes[4 + i] = (conf->MFRAC[i] >> 9);
+  }
+
+  for (int i = 0; i < NR_CH; i++) {
+    conf_bytes[8 + i] = (conf->MFRAC[i] >> 1);
+  }
+
+  for (int i = 0; i < NR_CH; i++) {
+    conf_bytes[12 + i] = ((conf->MFRAC[i] & 0x1)
+… [572 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **Config 125 MHz calculée** (MINT 25 / N 20, octets 0x32/0x14/0x80) : je construis l'écrivain IDT + compteur 125M
+
+- **bash** `{"command": "mkdir -p ~/fpga-work/idtw && cd ~/fpga-work/idtw && cat > ring_top.v <<'EOF'\n// idt_write — ecrit la config 125 MHz (MINT=25, N=20, entree 100 MHz) dans\n// l'IDT8NxQ001 (0x6E) puis expose un compteur libre sur CLK_125M.\n// VJTAG : VIR 0 = statut {0xA5A5, done, ack} ; VIR 1 = compteur … [6985 caractères tronqués]`
+
+  ```
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 4 warnings
+Info: Quartus Prime Fitter was successful. 0 errors, 2 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+4c21b2c6ba2f9110c6611dbd5af54029  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'printf \"1-3.1 idtw: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x0290 … [1119 caractères tronqués]`
+
+  ```
+1-3.1 idtw: programmed successfully
+REG 0 = 00000004
+REG 1 = 00000000
+REG 2 = 00000000
+2e lecture du compteur : 00000000
+  ```
+
+### 🤖 Assistant
+
+⏵ Le VJTAG des designs autonomes est mal adressé : je sonde l'adresse 0 (le hub a un seul nœud) au lieu de 1
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 200 ssh rig 'cat > /tmp/vjaddr.cfg <<\"EOF\"\nadapter speed 2000\ntransport select jtag\njtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\ninit\nforeach cand {{5 0} {5 1} {5 2} {5 8} {4 0} {4 1} {4 2}} {\n  set w [lind … [424 caractères tronqués]`
+
+  ```
+VIR w=5 v=0 -> 00000004
+VIR w=5 v=1 -> 00000000
+VIR w=5 v=2 -> 00000000
+VIR w=5 v=8 -> 00000004
+VIR w=4 v=0 -> 00000004
+VIR w=4 v=1 -> 00000000
+VIR w=4 v=2 -> 00000005
+  ```
+
+### 🤖 Assistant
+
+⏵ L'écriture IDT 125 MHz est **allée au bout** (FSM état 5) mais le compteur 125M reste 0 — je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/idt-write.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"design\": \"FPGA-Stratix-V/work/idtw (ecriture I2C IDT + compteur CLK_125M)\",\n  \"config_ecrite\": {\"MINT\": 25, \"MFRAC\": 0, \"N\": 20, \"P\": 0, \"ADC_EN … [6786 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2003 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 7253b487a] A5.4 — écriture de la config 125 MHz dans l'IDT : la séquence passe (état 5), l'horloge reste morte
+ 13 files changed, 380 insertions(+), 24 deletions(-)
+ create mode 100644 reports/idt-write.json
+ create mode 100644 reports/rapport-idt-write.md
+7253b487a A5.4 — écriture de la config 125 MHz dans l'IDT : la séquence passe (état 5), l'horloge reste morte
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"sa config\\n125M écrite (FSM au bout) ne l'a pas relancée.\", \"sa config\\n125M ne la relance pas.\")\np.write_te … [259 caractères tronqués]`
+
+  ```
+en-cours · 2003 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+ create mode 100644 reports/rapport-idt-write.md
+  ✅ aucun fait commité après le dernier état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '53,57p' docs/pilotage/en-cours.md; python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"sa config 125M écrite (FSM au bout) ne l'a pas relancée\", \"sa config  … [262 caractères tronqués]`
+
+  ```
+**A5.4 — l'horloge 125 MHz est morte (11/12).** Compteur sur **`CLK_125M`** (M23) à **0** : la PCS/MAC est **tenue en reset**, aucun lien
+possible. L'**IDT8NxQ001** se lit quasi nul ; sa config 125M écrite (FSM au bout) ne l'a pas
+relancée. Aussi : NIC down, **AOC 40G**, registres retrouvés, **forwarding 9/9**, **chaîne 4/4**.
+[40G](../../reports/rapport-ring-40g-phy.md).
+[NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
+  en-cours · 2003 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"sa config 125M écrite (FSM au bout) ne l'a pas\\nrelancée\", \"sa config 125M ne la relance pas\")\np.write_text(t … [270 caractères tronqués]`

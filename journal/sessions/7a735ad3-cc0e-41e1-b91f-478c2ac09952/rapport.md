@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 27.1 h |
-| Tours | 24 |
-| Messages | 556 |
-| Appels d'outils | 547 |
+| Durée | 27.4 h |
+| Tours | 25 |
+| Messages | 569 |
+| Appels d'outils | 558 |
 | Fichiers touchés | 13 |
-| Commandes | 456 |
+| Commandes | 467 |
 | Sous-agents | 0 |
-| Commits | 36 |
+| Commits | 40 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -71,6 +71,8 @@
 **Tour 23** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 24** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 25** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -956,7 +958,7 @@ Selon la **SFF-8636 Table 6-17**, le bit 3 de l'octet 131 est bien le **40GBASE-
 
 ### Tour 24 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
 
-*6 appels d'outils.* Actions notables :
+*7 appels d'outils.* Actions notables :
 
 - bash — Read the IDT8NxQ001 configuration and I2C address
 - bash — Build the IDT register reader
@@ -964,10 +966,51 @@ Selon la **SFF-8636 Table 6-17**, le bit 3 de l'octet 131 est bien le **40GBASE-
 - bash — Write the IDT config fiche and update the state
 - bash — Read the A5.4 paragraph for the exact update
 - bash — Commit the IDT config result
+- bash — Commit the IDT reader in the FPGA repo
 
 **Synthèse produite :**
 
-⏵ L'IDT8NxQ001 lit des registres **quasi nuls** (un seul non nul) : il est **non configuré** — je consigne
+⏵ Round 20 : l'**IDT8NxQ001** lit quasi nul — non configuré, cohérent avec l'horloge morte
+
+**Le dispositif** : un lecteur I2C des **24 registres** de l'IDT8NxQ001 (adresse **0x6E**, bus **N7/P7**, 2,5 V), horloge `CLK_QSFP` (644,53125 MHz), avec repeated START et lecture de 24 octets (ACK sauf le dernier), exposé dans le VJTAG.
+
+**La mesure** :
+
+| mot | registres | valeur |
+|---|---|---|
+| w0, w1, w2 | 0x00-0x0B | `0x00000000` |
+| **w3** | 0x0C-0x0F | **`0x00000005`** |
+| w4, w5 | 0x10-0x17 | `0x00000000` |
+| statut | — | `0x00000004` (marqueur absent) |
+
+**L'interprétation** : l'IDT est **non configuré** (les sorties d'un générateur non programmé sont désactivées) — **cohérent avec `CLK_125M` morte** et la PCS tenue en reset du round 19. La chaîne causale se referme : **IDT non configuré → pas de 125 MHz → PCS/MAC en reset → aucun lien possible**.
+
+**Les réserves** : le statut VJTAG (ACK/DONE) lit `0x4` au lieu du marqueur — l'**ACK n'est pas encore confirmé** (à corriger) ; les zéros peuvent être un artefact de lecture ; et la **config 125 MHz** dépend de l'horloge d'entrée de l'IDT (inconnue) et du plan d'horloge de la carte (la config d'usine vient du bitstream Microsoft).
+
+**La suite** : corriger le statut, **écrire une configuration** dans l'IDT (les 24 octets) et relire le compteur `CLK_125M` — s'il tourne, la PCS sort de reset et le lien redevient possible.
+
+**Commits** : `56a2ebff7` (Qtrinet : fiche, JSON, état) et `0d339a4` (dépôt FPGA : RTL, QSF, SDC).
+
+Le goal reste **actif** — on tient enfin une chaîne causale complète et une action concrète pour débloquer le lien.
+
+### Tour 25 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*10 appels d'outils.* Actions notables :
+
+- bash — Read the IDT command and header
+- bash — Find the IDT input frequency and config computation
+- bash — Find the IDT write sequence and encoding
+- bash — Build the IDT 125 MHz writer and clock counter
+- bash — Write the IDT 125 MHz config and check the clock
+- bash — Probe the correct VIR address for the standalone VJTAG
+- bash — Commit the IDT write experiment
+- bash — Trim to 2000 and amend
+- bash — Inspect and trim the paragraph
+- bash — Trim the exact wrapped text and amend
+
+**Synthèse produite :**
+
+⏵ L'écriture IDT 125 MHz est **allée au bout** (FSM état 5) mais le compteur 125M reste 0 — je consigne
 
 ## 3. Travail accompli
 
@@ -1031,7 +1074,7 @@ Selon la **SFF-8636 Table 6-17**, le bit 3 de l'octet 131 est bien le **40GBASE-
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 416 autres
+- … et 427 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1215,4 +1258,8 @@ Selon la **SFF-8636 Table 6-17**, le bit 3 de l'octet 131 est bien le **40GBASE-
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib def repl(path, old, new):     p = pathlib.Path(path); t = p.read_text()  
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib def repl(path, old, new):     p = pathlib.Path(path); t = p.read_text()  
+- cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && cp ~/fpga-work/idtr/ring_top.v rtl/idt_read.sv && sed 's|ring_top.v|../rtl/idt_read.sv|; s|ring_top
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/idt-write.json <<'EOF' {   "date": "2026-12-11",   "design": "FPGA-Stratix-V/work/idtw (ecri
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 
