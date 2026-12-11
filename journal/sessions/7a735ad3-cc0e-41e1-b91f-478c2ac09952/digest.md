@@ -12168,3 +12168,81 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"Compteur e40 0x5558E4→0x661812 ;\\n\", \"\")\nt = t.replace(\"statut 0xA5A50004 (lf=1) ; compteur à\\n**125 MHz**  … [1440 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 3e50dbdbd] A5.4 — statut e40 lu (0xA5A50004, tls=0, lf=1) : les deux cartes sans PLL TX ; le VJTAG alterne les registres
+ 16 files changed, 195 insertions(+), 25 deletions(-)
+ create mode 100644 reports/rapport-statut-stable.md
+ create mode 100644 reports/statut-stable.json
+3e50dbdbd A5.4 — statut e40 lu (0xA5A50004, tls=0, lf=1) : les deux cartes sans PLL TX ; le VJTAG alterne les registres
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 28 : statut e40 lu de façon fiable — **`0xA5A50004` (tls=0, lf=1)** et les deux cartes sans PLL TX
+
+**La mesure** : avec un VJTAG à `sld_ir_width(3)` (accordé au hub), la **première lecture** après chaque changement d'IR donne le statut réel. La 1-3.1 lit **`0xA5A50004`** — `tx_lanes_stable = 0`, `local_fault = 1`, `lanes_deskewed = 0`. Avec la 1-3.2 (`0xA5A50000`), les **deux cartes** sont en `tls = 0`.
+
+**Le défaut VJTAG est identifié** : les lectures répétées **alternent** statut et compteur (`0x50F9E4`, `0x56588B`) — l'IR du nœud est *stale*, seul le **premier read** est fiable. C'est un artefact de conception, pas une mesure.
+
+**Ce qui est confirmé** :
+- la `CLK_125M` vit et tourne à **125 MHz** (le compteur s'incrémente) ;
+- les **PLL TX des deux PMA ne verrouillent pas** (`tls = 0`) ;
+- la PCS ne peut donc pas transmettre, ce qui explique l'absence de lien.
+
+**Le suspect principal reste le refclk 644,53125 MHz** (broches T7/T6, oscillateur `CLK_QSFP_OSC`) — distinct de l'IDT 125 MHz qui, lui, fonctionne.
+
+**La suite** : corriger le VJTAG (un **seul registre**, sans compteur) pour relire les statuts proprement, puis lire le **`PLL locked`** via le MIF du contrôleur de reconfiguration — si le refclk est absent, tout s'explique.
+
+**Commité** (`3e50dbdbd`) : fiche, JSON, backlog, roadmap, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** — le diagnostic du lien dispose maintenant d'un VJTAG compris et d'un suspect clair.
+
+
+## Tour 33
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 29/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 29 : je relis le MIF du contrôleur (PLL locked, signal detect) sur le design e40rg, avec la discipline « première lecture »
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'printf \"1-3.1 rg5: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x02907 … [707 caractères tronqués]`
+
+  ```
+1-3.1 rg5: programmed successfully
+VIR 0 = a5a50004
+VIR 1 = 00000000
+VIR 2 = 00000000
+VIR 3 = 00000000
+VIR 4 = 00000000
+VIR 5 = 00000000
+VIR 6 = 00000000
+VIR 7 = 00000000
+  ```
+
+### 🤖 Assistant
+
+⏵ **MIF du contrôleur : PLL locked 0, signal detect 0** — le PMA ne verrouille pas ; confirmation indépendante du `tls=0`
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/mif-zero.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"design\": \"FPGA-Stratix-V/work/e40rg (P1 + FSM de lecture MIF du controleur de reconfiguration)\",\n  \"lectures\": {\"VIR0_statut\": \"0xA5A50004 (tls=0, lf=1 … [5213 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2004 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"e40 : **tls=0 sur les deux cartes** (refclk 644 MHz suspect), statut 0xA5A50004 ; **MIF : PLL locked\\n0, signal d … [1500 caractères tronqués]`

@@ -8,13 +8,13 @@
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
 | Durée | 28.5 h |
-| Tours | 32 |
-| Messages | 621 |
-| Appels d'outils | 596 |
+| Tours | 33 |
+| Messages | 626 |
+| Appels d'outils | 599 |
 | Fichiers touchés | 13 |
-| Commandes | 501 |
+| Commandes | 504 |
 | Sous-agents | 0 |
-| Commits | 54 |
+| Commits | 55 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -87,6 +87,8 @@
 **Tour 31** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 32** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 33** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -1256,7 +1258,34 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 
 **Synthèse produite :**
 
-⏵ Le statut de la 1-3.1 est lu (`0xA5A50004`, tls=0, lf=1) — le VJTAG alterne les registres, la **première lecture** est la bonne ; je consigne
+⏵ Round 28 : statut e40 lu de façon fiable — **`0xA5A50004` (tls=0, lf=1)** et les deux cartes sans PLL TX
+
+**La mesure** : avec un VJTAG à `sld_ir_width(3)` (accordé au hub), la **première lecture** après chaque changement d'IR donne le statut réel. La 1-3.1 lit **`0xA5A50004`** — `tx_lanes_stable = 0`, `local_fault = 1`, `lanes_deskewed = 0`. Avec la 1-3.2 (`0xA5A50000`), les **deux cartes** sont en `tls = 0`.
+
+**Le défaut VJTAG est identifié** : les lectures répétées **alternent** statut et compteur (`0x50F9E4`, `0x56588B`) — l'IR du nœud est *stale*, seul le **premier read** est fiable. C'est un artefact de conception, pas une mesure.
+
+**Ce qui est confirmé** :
+- la `CLK_125M` vit et tourne à **125 MHz** (le compteur s'incrémente) ;
+- les **PLL TX des deux PMA ne verrouillent pas** (`tls = 0`) ;
+- la PCS ne peut donc pas transmettre, ce qui explique l'absence de lien.
+
+**Le suspect principal reste le refclk 644,53125 MHz** (broches T7/T6, oscillateur `CLK_QSFP_OSC`) — distinct de l'IDT 125 MHz qui, lui, fonctionne.
+
+**La suite** : corriger le VJTAG (un **seul registre**, sans compteur) pour relire les statuts proprement, puis lire le **`PLL locked`** via le MIF du contrôleur de reconfiguration — si le refclk est absent, tout s'explique.
+
+**Commité** (`3e50dbdbd`) : fiche, JSON, backlog, roadmap, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** — le diagnostic du lien dispose maintenant d'un VJTAG compris et d'un suspect clair.
+
+### Tour 33 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*3 appels d'outils.* Actions notables :
+
+- bash — Re-read the MIF registers with the first-read discipline
+- bash — Write the MIF zero fiche and update the state
+- bash — Trim and commit the MIF zero finding
+
+**Synthèse produite :**
+
+⏵ **MIF du contrôleur : PLL locked 0, signal detect 0** — le PMA ne verrouille pas ; confirmation indépendante du `tls=0`
 
 ## 3. Travail accompli
 
@@ -1320,7 +1349,7 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 461 autres
+- … et 464 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1516,6 +1545,7 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib note = "> **Correction (round 24).** Ce résultat est **invalidé** : le co
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() old = ""
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re

@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (15)
+## Commits du jour (16)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -23,6 +23,7 @@
 | 14:50 | `e9b14a7dd` | A5.4 — la carte des registres 40G est retrouvée (mgmt_memory_map) ; les lectures MIF via le status et via le reco rendent 0 | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+10) |
 | 15:31 | `b02752065` | A5.4 — l'horloge 125 MHz est morte : la PCS/MAC tenue en reset, cause racine du lien | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+10) |
 | 16:02 | `bc72fcbe1` | A5.4 — après écriture, les registres de l'IDT n'ont pas bougé : NVM vide (MINT=0), config non prise | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+9) |
+| 17:03 | `3e50dbdbd` | A5.4 — statut e40 lu (0xA5A50004, tls=0, lf=1) : les deux cartes sans PLL TX ; le VJTAG alterne les registres | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+13) |
 
 ## Sessions actives ce jour
 
@@ -38,6 +39,7 @@
 - [reports/rapport-ring-40g-phy.md](../../reports/rapport-ring-40g-phy.md)
 - [reports/rapport-ring-chain-sim.md](../../reports/rapport-ring-chain-sim.md)
 - [reports/rapport-ring-forwarding-sim.md](../../reports/rapport-ring-forwarding-sim.md)
+- [reports/rapport-statut-stable.md](../../reports/rapport-statut-stable.md)
 
 <!-- notes -->
 

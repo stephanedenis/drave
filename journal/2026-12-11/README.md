@@ -5,13 +5,13 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**30 commits** · **1 session(s)** · **5 thème(s)**
+**31 commits** · **1 session(s)** · **5 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
-| distribue | 15 | [distribue.md](distribue.md) |
+| distribue | 16 | [distribue.md](distribue.md) |
 | docs | 1 | [docs.md](docs.md) |
 | mesures | 11 | [mesures.md](mesures.md) |
 | modele | 2 | [modele.md](modele.md) |
@@ -57,6 +57,7 @@
 | 16:33 | `a2af3406e` | A5.4 — le compteur du e40 tourne : horloge 125 MHz confirmee vivante dans l'IP ; le dbg du round 19 etait inatteignable |
 | 16:40 | `9a71894b9` | A5.4 — tls=0 sur les deux cartes : les PLL TX ne verrouillent pas, le refclk 644 MHz suspect |
 | 16:45 | `1f778707e` | A5.4 — compteur e40 à 125 MHz confirmé ; le VJTAG alterne statut et compteur (IR stale) |
+| 17:03 | `3e50dbdbd` | A5.4 — statut e40 lu (0xA5A50004, tls=0, lf=1) : les deux cartes sans PLL TX ; le VJTAG alterne les registres |
 
 ## Le récit de la journée (écrit à la main)
 

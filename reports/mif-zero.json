@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-11",
+  "design": "FPGA-Stratix-V/work/e40rg (P1 + FSM de lecture MIF du controleur de reconfiguration)",
+  "lectures": {"VIR0_statut": "0xA5A50004 (tls=0, lf=1, ld=0)", "VIR1_0x61_loopback": "0x00000000", "VIR2_0x63_signal_detect": "0x00000000", "VIR3_0x22_pll_locked": "0x00000000", "VIR4_0x21_calibration": "0x00000000", "VIR5_0x64": "0x00000000", "VIR6_0x66": "0x00000000", "VIR7_0x67": "0x00000000"},
+  "constat": "le MIF du controleur renvoie 0 partout : PLL locked = 0, signal detect = 0 ; coherent avec tls=0 (PLL TX non verrouillee) et ld=0",
+  "interpretation": "le PMA ne verrouille pas : le refclk 644 MHz (T7/T6) est la cause probable ; le signal detect 0 indique aussi l'absence de signal RX",
+  "reserves": ["le MIF peut renvoyer 0 par un chemin casse (protocole/readdata du reco) et pas par des valeurs reelles", "les adresses MIF (0x61, 0x63, 0x22) sont celles du mgmt_memory_map, pas necessairement le MIF brut", "le loopback 0 est attendu (desactive)"],
+  "suite": "verifier le refclk 644 MHz (schematique/oscillateur), puis le chemin de lecture MIF si besoin"
+}
