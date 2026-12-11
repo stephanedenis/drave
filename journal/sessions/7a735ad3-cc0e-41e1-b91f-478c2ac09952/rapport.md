@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 27.4 h |
-| Tours | 26 |
-| Messages | 575 |
-| Appels d'outils | 562 |
+| Durée | 27.6 h |
+| Tours | 27 |
+| Messages | 585 |
+| Appels d'outils | 570 |
 | Fichiers touchés | 13 |
-| Commandes | 471 |
+| Commandes | 476 |
 | Sous-agents | 0 |
-| Commits | 41 |
+| Commits | 43 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -75,6 +75,8 @@
 **Tour 25** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 26** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 27** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -1035,16 +1037,56 @@ Le goal reste **actif** — on tient enfin une chaîne causale complète et une 
 
 ### Tour 26 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
 
-*4 appels d'outils.* Actions notables :
+*5 appels d'outils.* Actions notables :
 
 - bash — Re-read the IDT registers with the corrected VIR address
 - bash — Write the post-write IDT read fiche and update the state
 - bash — Read the paragraph for the exact update
 - bash — Commit the IDT post-write read
+- bash — Commit the IDT writer RTL in the FPGA repo
 
 **Synthèse produite :**
 
-⏵ **L'IDT répond en lecture mais son NVM est vide (MINT=0) et l'écriture n'a pas pris** — je consigne
+⏵ Round 22 : l'IDT répond en lecture mais garde un **NVM vide** — la config écrite n'a pas pris
+
+**L'adresse VJTAG corrigée d'abord** : les designs autonomes (un seul nœud) se lisent à l'adresse **0** (`drscan 4 <vir>`), pas 8+vir — la relecture est donc fiable.
+
+**Les 24 registres de l'IDT, après l'écriture** :
+
+| mot | registres | valeur |
+|---|---|---|
+| w0 | 0x00-0x03 | `0x00000000` → **MINT = 0** |
+| w1 | 0x04-0x07 | `0x00000005` |
+| w3 | 0x0C-0x0F | `0x00000004` → **N = 4** |
+| w5 | 0x14-0x17 | `0x00000005` |
+| statut | — | `0x00000004` |
+
+**Le constat** : les octets écrits (`0x32` = MINT 25, `0x14` = N 20) sont **absents**. La config **n'a pas pris**, alors que la séquence avait atteint S_DONE.
+
+**Ce qui est acquis** :
+- l'IDT **répond en lecture** (motif cohérent `5/4/5`, pas des zéros de bus) — le composant et l'I2C fonctionnent ;
+- son **NVM est vide** (`MINT = 0`, un M nul ne peut pas verrouiller la PLL) → les sorties sont mortes → `CLK_125M = 0` → PCS en reset. **La chaîne causale est confirmée jusqu'au bout.**
+
+**Ce qui reste** : le **protocole d'écriture** de l'IDT8N3Q001 — EEPROM (NVM) vs SRAM, commande `EEWR`, délais, rechargement — et l'ACK/DONE (toujours illisible, `0x4`).
+
+**Commits** : `bc72fcbe1` (Qtrinet : fiche, JSON, état) et `2abf17f` (dépôt FPGA : RTL, QSF, SDC). `en-cours` à 1 998 mots, portes vertes.
+
+Le goal reste **actif** : la prochaine étape est la séquence de programmation de l'IDT (datasheet), puis la relance du lien.
+
+### Tour 27 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*7 appels d'outils.* Actions notables :
+
+- web_search
+- web_fetch
+- bash — Download the IDT8N3Q001 datasheet PDF
+- bash — Fix the status VIR and read the IDT ACK
+- bash — Write the IDT datasheet fiche and update the state
+- bash — Trim and commit the IDT datasheet negative
+
+**Synthèse produite :**
+
+⏵ Round 23 : datasheet IDT inaccessible (403/404) et compteur 125M à 4 — le témoin ne tourne pas ; je consigne
 
 ## 3. Travail accompli
 
@@ -1108,7 +1150,7 @@ Le goal reste **actif** — on tient enfin une chaîne causale complète et une 
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 431 autres
+- … et 436 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1297,4 +1339,6 @@ Le goal reste **actif** — on tient enfin une chaîne causale complète et une 
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib def repl(path, old, new):     p = pathlib.Path(path); t = p.read_text()  
+- cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && cp ~/fpga-work/idtw/ring_top.v rtl/idt_write.sv && sed 's|ring_top.v|../rtl/idt_write.sv|; s|ring_t
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 

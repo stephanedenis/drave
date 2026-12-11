@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-11",
+  "objet": "sequence de programmation de l'IDT8N3Q001 (SRAM vs EEPROM, EEWR, WP/SEL)",
+  "sources": {"renesas_document": "404", "alldatasheet": "403 Cloudflare", "4donline_ihs_pdf": "hkey expire, HTML 169 octets", "design_reference": "cmd_idt : dump seulement, pas d'ecriture"},
+  "test": {"design": "idtw2 (statut deplace au VIR 1, compteur VIR 2, etat VIR 3)", "compteur_125M": "0x00000004 apres 2 s (4 fronts) — le temoin ne tourne pas", "statut": "0x0 (marqueur absent)", "etat": "0x0"},
+  "interpretation": "la sequence d'ecriture IDT a tourne (S_DONE au round 21) mais les registres n'ont pas pris et l'horloge reste morte ; sans la datasheet, la sequence SRAM/EEPROM/EEWR reste inconnue",
+  "reserves": ["le compteur a 4 peut etre des fronts de bruit, pas une horloge", "le statut VJTAG reste illisible (VIR 0 occupe par le hub)", "la carte peut avoir un pin WP/SEL qui bloque les ecritures"],
+  "suite": "datasheet via une autre source (Renesas docs), schema de la carte (WP/SEL), ou bitstream d'usine Microsoft"
+}
