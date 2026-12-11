@@ -143,3 +143,22 @@ controllers cannot be placed in the same channel triplet ». Il faut **un seul c
 8 voies** ; le contrôleur constructeur `alt_e40_e_reco` en couvre 4, et la génération d'un
 `alt_xcvr_reconfig` à 8 voies n'a pas encore donné le bon bus (le paramètre de découpage ne
 s'applique pas en script).
+
+## 9. Loopback série : la PCS ne s'aligne pas avec son propre TX (11/12, 11 h 30)
+
+Trois tests négatifs de plus, puis le test décisif.
+
+- **Polarité RX inversée** (`pcs10g_rx_rx_polarity_inv = invert_enable`) : `local_fault = 1`,
+  deskew 0 — la polarité d'origine est correcte.
+- **Ordre des voies inversé** (TX/RX 0↔3, 1↔2) : `local_fault = 1` — l'ordre d'origine est correct.
+- **`STATUS_CLK_KHZ` à 125 MHz** (la vraie horloge) : aucun changement.
+- **Loopback série** : en forçant `rx_seriallpbken = {lanes{1'b1}}` dans le PMA (le TX est
+  rebouclé sur le RX), le statut reste **`0xA5A50002`** : `tx_lanes_stable = 1`, mais
+  **`lanes_deskewed = 0`**.
+
+**Le verdict.** Même avec son **propre TX**, la PCS ne deskewe pas. Le câble, l'AOC et le partenaire
+ne sont donc **pas la cause première** : la **PCS/MAC n'est pas initialisée**. Le bus `status`
+(Avalon-MM, 16 bits d'adresse) est **tiré à zéro** dans notre design ; c'est lui qui porte la
+configuration (enable RX/TX, mode PCS, resets logiciels) et les compteurs. L'exemple constructeur le
+pilote par un **JTAG Avalon master** et un script. Piste suivante : un petit maître `status`
+(séquence ROM) ou le JTAG Avalon constructeur, pour lire/écrire les registres de la PCS.

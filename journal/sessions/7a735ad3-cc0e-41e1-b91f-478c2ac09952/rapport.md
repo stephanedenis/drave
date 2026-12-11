@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 22.5 h |
-| Tours | 8 |
-| Messages | 326 |
-| Appels d'outils | 350 |
+| Durée | 23.1 h |
+| Tours | 9 |
+| Messages | 347 |
+| Appels d'outils | 369 |
 | Fichiers touchés | 10 |
-| Commandes | 271 |
+| Commandes | 290 |
 | Sous-agents | 0 |
-| Commits | 11 |
+| Commits | 12 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -39,6 +39,8 @@
 **Tour 7** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [558 caractères tronqués]
 
 **Tour 8** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [558 caractères tronqués]
+
+**Tour 9** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [558 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -353,7 +355,39 @@ Les deux ports émettent avec la **même refclk T7/T6** (le B1R utilise la banqu
 
 **Synthèse produite :**
 
-⏵ L'inversion de polarité aggrave (faute locale) : la polarité était bonne. Je regarde l'égalisation RX de l'exemple
+⏵ Round 4 : la polarité RX d'origine était la bonne — l'inversion est un négatif
+
+**Test du round** : inversion de la polarité **RX** dans le PCS 10G du design QSFP1 (`pcs10g_rx_rx_polarity_inv = invert_enable`), VOD 10, programmé sur 1-3.1 avec 1-3.2 en QSFP0/T7 comme partenaire.
+
+**Résultat** : `0xA5A50006` — `tx_lanes_stable = 1`, **`local_fault = 1`**, `lanes_deskewed = 0`. La faute locale **revient** (elle était à 0 sans inversion) : la polarité d'origine est correcte, l'inversion aggrave. Ce n'est donc pas la polarité.
+
+**Où en est le lien** : la PHY **émet** sur les deux ports (acquis au round 3, refclk T7/T6), le partenaire est **vu** (faute locale à 0 sans inversion), mais les **4 voies ne se deskewent pas**. Pistes restantes : ordre des voies (le PCS 40G devrait réordonner), **égalisation RX** du DAC (la CTLE/DFE est réglée par le contrôleur constructeur/Nios, pas par nos assignments statiques), ou la **PCS n'émet pas les marqueurs d'alignement** attendus faute d'initialisation par le bus `status`.
+
+**Commité** (`116b699bf`, amendé pour le budget) : fiche, JSON, `en-cours` à 1 999 mots ; revue verte. Le goal reste **actif** : prochain round, soit le **contrôleur de reconfiguration 8 voies** (pour les deux ports sur une carte), soit l'**égalisation/initialisation RX** — le lien physique reste le verrou.
+
+### Tour 9 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [838 caractères tronqués]
+
+*19 appels d'outils.* Actions notables :
+
+- bash — Set the status clock parameter to 125 MHz
+- bash — Rebuild the P1 design with the 125 MHz status parameter
+- bash — Test the 125 MHz status clock parameter
+- bash — Create the reversed RX lane order variant
+- bash — Build the reversed RX lane design
+- bash — Get the reversed RX lane fit error
+- bash — Create the fully reversed lane variant
+- bash — Swap the lane labels for a full reversal
+- bash — Build the reversed-lane design
+- bash — Test the reversed lane order
+- bash — Find the transceiver serial loopback control
+- bash — Build the serial-loopback test design
+- bash — Read the status in serial loopback
+- bash — Record the loopback and negative tests
+- … et 5 autres
+
+**Synthèse produite :**
+
+⏵ **Loopback série : `lanes_deskewed` reste 0** — la PCS ne s'aligne pas avec son propre TX ; c'est l'initialisation par le bus `status` qui manque
 
 ## 3. Travail accompli
 
@@ -414,7 +448,7 @@ Les deux ports émettent avec la **même refclk T7/T6** (le B1R utilise la banqu
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 231 autres
+- … et 250 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -542,7 +576,7 @@ Les deux ports émettent avec la **même refclk T7/T6** (le B1R utilise la banqu
 
 ## 5. Erreurs rencontrées
 
-15 sorties en erreur ou divergentes. Les premières :
+16 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : total 28 -rw-r--r--. 1 stephane stephane 22400 10 déc 12:17 MANIFEST.md drwxr-xr-x. 1 stephane stephane    80  7 déc 15:18 cf85b524-9eaf-4fb6-9f6c-60e20a95c9bb drwxr-xr-x. 1 stephane stephane    80  7
 - **T1** : journal/sessions/72a69edf-037e-434b-9984-2b553012cf81: total 1808 drwxr-xr-x. 1 stephane stephane      80  7 déc 10:18 . drwxr-xr-x. 1 stephane stephane   22552  7 déc 15:17 .. -rw-r--r--. 1 stephane 
@@ -573,4 +607,5 @@ Les deux ports émettent avec la **même refclk T7/T6** (le B1R utilise la banqu
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -2; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md") t = p.read_text() t = t.rep
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/\*\*RX non deskewé\*\* (polarité inversée : pire)/**RX non deskewé** (polarité inversée)/' docs/
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/Deux ports : fit refusé\./Deux ports : refusé./' docs/pilotage/en-cours.md && python3 tools/veri
 

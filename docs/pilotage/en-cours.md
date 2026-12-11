@@ -50,9 +50,10 @@
 
 ## Ce qui est en cours
 
-**A5.4 — la PHY 40G émet (11/12).** NIC x8, 2/2 down ; rig `ssh rig`, 4/4 JTAG. MAC/PCS
-**alt_e40_e100** ; **VJTAG lu** (USER1+VIR, m3 n2) : **`tx_lanes_stable=1`** sur **QSFP0/1** (refclk **T7/T6**) ; **RX non deskewé** (polarité inversée). Deux ports/carte : fit refusé (reconfig
-partagée). [40G](../../reports/rapport-ring-40g-phy.md).
+**A5.4 — PHY 40G émet, PCS non alignée (11/12).** NIC 2/2 down ; rig 4/4 JTAG.
+**VJTAG lu** : **`tx_lanes_stable=1`** sur **QSFP0/1** (refclk **T7/T6**) ; **RX non deskewé
+en loopback** — la PCS attend son init. par `status` (tiré à zéro) ; polarité/ordre
+inversés : négatifs. Deux ports : refusé. [40G](../../reports/rapport-ring-40g-phy.md).
 [NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
 
 **N6.3 — le chef `v14` transfère (04/12).** Entraîné sur les états **anglais** d'un 3B, il prédit la signature V14 depuis les états **français** : **+0,390** (7 dhātu), **+0,357** (14 atomes), p 0,005 ; l'appariement mélangé tombe à −0,116 — c'est l'**article**, pas le thème ([fiche](../../reports/rapport-chef-v14-3b.md)).
@@ -76,7 +77,7 @@ partagée). [40G](../../reports/rapport-ring-40g-phy.md).
 **Phase D — le RAG (30/11).** 50 questions « qui a écrit X ? » (3 répétitions, 0 °C, le 3 B) : retrieval@3 **70 %**, réponse@1 **60 %**, citation@1 **58 %**, fidélité@1 **98 %** ; sur 25 questions de contenu : retrieval **100 %**, réponses **84 %**, fidélité **96 %** ; le maillon faible est le **passage** (22/25). Le lexique **FR/DE** n'est pas acquis (MRR 0,1199, p 0,63) ; le **14 B** est instable. [Fiche](../../reports/rapport-banc-rag.md) · [FR/DE](../../reports/rapport-lexique-de.md).
 
 
-**Le modèle local 3–7 B (30/11).** Qwen2.5-3B : **23/24** et **10/10** au dur, 126 tok/s ; le 7B : mêmes scores ; le 3B est recommandé (2,1 Go, 0 $) ; le RAG local fonctionne. [Fiche](../../reports/rapport-modele-local.md).
+**Le modèle local 3–7 B (30/11).** Qwen2.5-3B : **23/24** et **10/10** au dur, 126 tok/s ; le 7B : mêmes scores ; le 3B est recommandé (2,1 Go, 0 $). [Fiche](../../reports/rapport-modele-local.md).
 
 **N6.8 — le banc sémantique (30/11).** Les 14 atomes apparient les traductions des 31 articles de la DUDH : **MRR 0,3475**, **p 0,0001**, **sans mots communs** ; le lexical tombe de 0,842 à 0,235. [Fiche](../../reports/rapport-banc-semantique.md).
 

@@ -6942,3 +6942,259 @@ en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/\\*\\*RX non deskewé\\*\\* (polarité inversée : pire)/**RX non deskewé** (polarité inversée)/' docs/pilotage/en-cours.md && python3 tools/verifie_en_cours.py 2>&1 | head -2; git add docs/pilotage/en-cours.md && git commit - … [160 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ Date: Fri Dec 11 11:03:20 2026 -0500
+ 10 files changed, 297 insertions(+), 19 deletions(-)
+ create mode 100644 journal/2026-12-11/mesures.md
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 4 : la polarité RX d'origine était la bonne — l'inversion est un négatif
+
+**Test du round** : inversion de la polarité **RX** dans le PCS 10G du design QSFP1 (`pcs10g_rx_rx_polarity_inv = invert_enable`), VOD 10, programmé sur 1-3.1 avec 1-3.2 en QSFP0/T7 comme partenaire.
+
+**Résultat** : `0xA5A50006` — `tx_lanes_stable = 1`, **`local_fault = 1`**, `lanes_deskewed = 0`. La faute locale **revient** (elle était à 0 sans inversion) : la polarité d'origine est correcte, l'inversion aggrave. Ce n'est donc pas la polarité.
+
+**Où en est le lien** : la PHY **émet** sur les deux ports (acquis au round 3, refclk T7/T6), le partenaire est **vu** (faute locale à 0 sans inversion), mais les **4 voies ne se deskewent pas**. Pistes restantes : ordre des voies (le PCS 40G devrait réordonner), **égalisation RX** du DAC (la CTLE/DFE est réglée par le contrôleur constructeur/Nios, pas par nos assignments statiques), ou la **PCS n'émet pas les marqueurs d'alignement** attendus faute d'initialisation par le bus `status`.
+
+**Commité** (`116b699bf`, amendé pour le budget) : fiche, JSON, `en-cours` à 1 999 mots ; revue verte. Le goal reste **actif** : prochain round, soit le **contrôleur de reconfiguration 8 voies** (pour les deux ports sur une carte), soit l'**égalisation/initialisation RX** — le lien physique reste le verrou.
+
+
+## Tour 9
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 5/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 5 : l'IP attend `status` à 100 MHz, je le règle à 125 MHz (la vraie horloge) et je rebuilde
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"build_qsys.tcl\")\nt = p.read_text()\nif \"STATUS_CLK_KHZ_SV\" not in t:\n    t = t.replace('set_instance_parameter_value e40 ENABLE_STATISTICS_CNTR 1',\n                  'set_instance_parameter_value e40 ENABL … [625 caractères tronqués]`
+
+  ```
+['set_instance_parameter_value e40 STATUS_CLK_KHZ_SV 125.0']
+2026.12.11.11:09:34 Error: set_interface_property clk_status EXPORT_OF e40.clk_status: No interface named e40.clk_status.
+2026.12.11.11:09:46 Info: qsys-generate succeeded.
+STATUS_CLK_KHZ         (125000
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && rm -rf output_files db incremental_db && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 900 quartus_map ring_top 2>&1 | grep -iE 'Error' | head -2; timeout 2400 quartus_fit ring_top 2>&1 | grep -iE 'Error|successful' | tail -1; timeout … [358 caractères tronqués]`
+
+  ```
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+fd3dcb7a7b41503a7ad4c597ca3498bd  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 400 ssh rig 'printf \"1-3.1 P1 s125: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x0 … [402 caractères tronqués]`
+
+  ```
+1-3.1 P1 s125: programmed successfully
+STATUS 1-3.1 : STATUS = a5a50002
+  ```
+
+### 🤖 Assistant
+
+⏵ Toujours `ld=0` ; je teste l'ordre des voies RX inversé
+
+- **bash** `{"command": "cp -a ~/fpga-work/e40 ~/fpga-work/e40rxrev && cd ~/fpga-work/e40rxrev && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"ring_top.qsf\")\nt = p.read_text()\n# inverser l'ordre des 4 RX : (K2,K1,H2,H1,F2,F1,D2,D1) -> (D2,D1,F2,F1,H2,H1,K2,K1)\nlines = t.splitlines()\npins = [(\"K2\ … [649 caractères tronqués]`
+
+  ```
+set_location_assignment PIN_D2 -to "RX[0]"
+set_location_assignment PIN_D1 -to "RX[0](n)"
+set_location_assignment PIN_F2 -to "RX[1]"
+set_location_assignment PIN_F1 -to "RX[1](n)"
+set_location_assignment PIN_H2 -to "RX[2]"
+set_location_assignment PIN_H1 -to "RX[2](n)"
+set_location_assignment PIN_K2 -to "RX[3]"
+set_location_assignment PIN_K1 -to "RX[3](n)"
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to "RX[0]"
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to "RX[1]"
+set_instan
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40rxrev && rm -rf output_files db incremental_db && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 900 quartus_map ring_top 2>&1 | grep -iE 'Error' | head -2; timeout 2400 quartus_fit ring_top 2>&1 | grep -iE 'Error|successful' | tail -1; ti … [342 caractères tronqués]`
+
+  ```
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40rxrev/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40rxrev/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+    Error: Total CPU time (on all processors): 00:00:52
+    Error: Total CPU time (on all processors): 00:00:01
+fd3dcb7a7b41503a7ad4c597ca3498bd  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40rxrev && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 1200 quartus_fit ring_top 2>&1 | grep -iE 'error' | head -8", "description": "Get the reversed RX lane fit error", "timeoutMs": 1300000}`
+
+  ```
+Error (15598): Incompatible pin pair assignment. RX pin < RX[0] > is assigned to pin location PIN_D2; TX pin < TX[0] > is assigned to pin location PIN_J4, but the pin locations are not compatible. To correct the incompatibility, assign the specified RX pin to pin location PIN_K2 or remove the pin assignments.
+Error (15598): Incompatible pin pair assignment. RX pin < RX[1] > is assigned to pin location PIN_F2; TX pin < TX[1] > is assigned to pin location PIN_G4, but the pin locations are not compatible. To correct the incompatibility, assign the specified RX pin to pin location PIN_H2 or remove the pin assignments.
+Error (15598): Incompatible pin pair assignment. RX pin < RX[2] > is assigned to pin location PIN_H2; TX pin < TX[2] > is assigned to pin location PIN_E4, but the pin locations are not compatible. To correct the incompatibility, assign the specified RX pin to pin location PIN_F2 or remove the pin assignments.
+Error (15598): Incompatible pin pair assignment. RX pin < RX[3] > is assigned to pin location PIN_K2; TX pin < TX[3] > is assigned to pin location PIN_C4, but the pin locations are not compatible. To correct the incompatibility, assign the specified RX pin to pin loc
+… [665 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ L'ordre TX/RX d'une voie est lié au canal ; je teste l'inversion complète des 4 voies (TX et RX)
+
+- **bash** `{"command": "cp -a ~/fpga-work/e40 ~/fpga-work/e40lanerev && cd ~/fpga-work/e40lanerev && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"ring_top.qsf\")\nt = p.read_text()\n# inverser l'ordre des voies : 0<->3, 1<->2 (TX et RX ensemble)\norder = {0:3, 1:2, 2:1, 3:0}\ntx = {0:(\"J4\",\"J3\"),1 … [1227 caractères tronqués]`
+
+  ```
+set_location_assignment PIN_C4 -to "TX[3]"
+set_location_assignment PIN_C3 -to "TX[3](n)"
+set_location_assignment PIN_E4 -to "TX[2]"
+set_location_assignment PIN_E3 -to "TX[2](n)"
+set_location_assignment PIN_G4 -to "TX[1]"
+set_location_assignment PIN_G3 -to "TX[1](n)"
+set_location_assignment PIN_J4 -to "TX[0]"
+set_location_assignment PIN_J3 -to "TX[0](n)"
+set_location_assignment PIN_D2 -to "RX[3]"
+set_location_assignment PIN_D1 -to "RX[3](n)"
+set_location_assignment PIN_F2 -to "RX[2]"
+set_location_assignment PIN_F1 -to "RX[2](n)"
+set_location_assignment PIN_H2 -to "RX[1]"
+set_location_assignment
+  ```
+
+- **bash** `{"command": "rm -rf ~/fpga-work/e40lanerev && cp -a ~/fpga-work/e40 ~/fpga-work/e40lanerev && cd ~/fpga-work/e40lanerev && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"ring_top.qsf\")\nt = p.read_text()\n# inverser les etiquettes de voies : TX/RX[0]<->[3], [1]<->[2]\npairs = [(0,3),(1,2)]\n … [760 caractères tronqués]`
+
+  ```
+set_location_assignment PIN_J4 -to "TX[3]"
+set_location_assignment PIN_J3 -to "TX[3](n)"
+set_location_assignment PIN_G4 -to "TX[2]"
+set_location_assignment PIN_G3 -to "TX[2](n)"
+set_location_assignment PIN_E4 -to "TX[1]"
+set_location_assignment PIN_E3 -to "TX[1](n)"
+set_location_assignment PIN_C4 -to "TX[0]"
+set_location_assignment PIN_C3 -to "TX[0](n)"
+set_location_assignment PIN_K2 -to "RX[3]"
+set_location_assignment PIN_K1 -to "RX[3](n)"
+set_location_assignment PIN_H2 -to "RX[2]"
+set_location_assignment PIN_H1 -to "RX[2](n)"
+set_location_assignment PIN_F2 -to "RX[1]"
+set_location_assignment PIN_F1 -to "RX[1](n)"
+set_location_assignment PIN_D2 -to "RX[0]"
+set_location_assignment PIN_D1 -to "RX[0](n)"
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40lanerev && rm -rf output_files db incremental_db && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 900 quartus_map ring_top 2>&1 | grep -iE 'Error' | head -2; timeout 2400 quartus_fit ring_top 2>&1 | grep -iE 'Error|successful' | tail -1;  … [343 caractères tronqués]`
+
+  ```
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40lanerev/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40lanerev/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+3a480e70942d4ce44fa8b37cccf59d0c  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 400 ssh rig 'printf \"1-3.1 P1 lanerev: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id  … [397 caractères tronqués]`
+
+  ```
+1-3.1 P1 lanerev: programmed successfully
+STATUS 1-3.1 : STATUS = a5a50006
+  ```
+
+### 🤖 Assistant
+
+⏵ Le RX voit le signal mais ne s'aligne pas ; je teste le **loopback série interne** pour valider la PCS seule
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && grep -rn 'seriallpbk\\|lpbk' e40/synthesis/submodules --include='*.sv' --include='*.v' | head -12", "description": "Find the transceiver serial loopback control"}`
+
+  ```
+e40/synthesis/submodules/sv_xcvr_low_latency_phy_nr.sv:167:   wire [lanes-1:0] 	     rx_seriallpbken;
+e40/synthesis/submodules/sv_xcvr_low_latency_phy_nr.sv:250:					    .rx_seriallpbken        (rx_seriallpbken),
+e40/synthesis/submodules/sv_xcvr_low_latency_phy_nr.sv:315:					   .rx_seriallpbken        (rx_seriallpbken),
+e40/synthesis/submodules/sv_xcvr_low_latency_phy_nr.sv:396:				.rx_seriallpbken        (rx_seriallpbken),
+e40/synthesis/submodules/sv_xcvr_low_latency_phy_nr.sv:480:   assign rx_seriallpbken = csr_phy_loopback_serial;
+e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv:88:    input	tri0	[lanes-1:0]	    rx_seriallpbken,
+e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv:416:       //.gearbox_lpbk_mode_en ("false"), ??Q?? Where is this parameter?
+e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv:446:        .seriallpbken        (rx_seriallpbken[ig +: num_bonded]),   // 1 = enable serial loopback                    
+e40/synthesis/submodules/sv_xcvr_custom_native.sv:134:  input   tri0    [lanes-1:0]     rx_seriallpbken,
+e40/synthesis/submodules/sv_xcvr_custom_native.sv:607:        .seriallpbken   (rx_seriallpbken      [ig +: num_bonded]  ),  // 1 = enable seri
+… [281 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je force le loopback série du PMA dans une copie, pour savoir si la PCS 40G s'aligne seule
+
+- **bash** `{"command": "cp -a ~/fpga-work/e40 ~/fpga-work/e40lb && cd ~/fpga-work/e40lb && sed -i 's/assign rx_seriallpbken = csr_phy_loopback_serial;/assign rx_seriallpbken = {lanes{1'\"'\"'b1}}; \\/\\/ LOOPBACK FORCE/' e40/synthesis/submodules/sv_xcvr_low_latency_phy_nr.sv && grep -n 'rx_seriallpbken =' e40/ … [663 caractères tronqués]`
+
+  ```
+480:   assign rx_seriallpbken = {lanes{1'b1}}; // LOOPBACK FORCE
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40lb/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40lb/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+dbf11501d77f4cb42e9af36970bb44e3  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 400 ssh rig 'printf \"1-3.1 loopback: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x … [396 caractères tronqués]`
+
+  ```
+1-3.1 loopback: programmed successfully
+STATUS 1-3.1 : STATUS = a5a50002
+  ```
+
+### 🤖 Assistant
+
+⏵ **Loopback série : `lanes_deskewed` reste 0** — la PCS ne s'aligne pas avec son propre TX ; c'est l'initialisation par le bus `status` qui manque
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport json, pathlib\np = pathlib.Path(\"reports/ring-40g-phy.json\")\nd = json.loads(p.read_text())\nd[\"loopback_serie\"] = {\"methode\": \"rx_seriallpbken force a 1 dans le PMA\", \"statut\": \"0xA5A50002\", \"l … [1916 caractères tronqués]`
+
+  ```
+fiche + JSON OK
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\n\ndef repl(path, old, new):\n    p = pathlib.Path(path)\n    t = p.read_text()\n    assert old in t, f\"absent dans {path}: {old[:60]!r}\"\n    p.write_text(t.replace(old, new, 1))\n\nrepl(\"docs/pi … [2339 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 9, in <module>
+  File "<stdin>", line 6, in repl
+AssertionError: absent dans docs/pilotage/en-cours.md: '**A5.4 — la PHY 40G émet (11/12).** NIC x8, 2/2 down ; rig `'
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '53,58p' docs/pilotage/en-cours.md", "description": "Read the exact A5.4 paragraph"}`
+
+  ```
+**A5.4 — la PHY 40G émet (11/12).** NIC x8, 2/2 down ; rig `ssh rig`, 4/4 JTAG. MAC/PCS
+**alt_e40_e100** ; **VJTAG lu** (USER1+VIR, m3 n2) : **`tx_lanes_stable=1`** sur **QSFP0/1** (refclk **T7/T6**) ; **RX non deskewé** (polarité inversée). Deux ports/carte : fit refusé (reconfig
+partagée). [40G](../../reports/rapport-ring-40g-phy.md).
+[NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
+
+**N6.3 — le chef `v14` transfère (04/12).** Entraîné sur les états **anglais** d'un 3B, il prédit la signature V14 depuis les états **français** : **+0,390** (7 dhātu), **+0,357** (14 atomes), p 0,005 ; l'appariement mélangé tombe à −0,116 — c'est l'**article**, pas le thème ([fiche](../../reports/rapport-chef-v14-3b.md)).
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\n\ndef repl(path, old, new):\n    p = pathlib.Path(path)\n    t = p.read_text()\n    assert old in t, f\"absent dans {path}: {old[:60]!r}\"\n    p.write_text(t.replace(old, new, 1))\n\nrepl(\"docs/pi … [2372 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2007 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\")\nt = p.read_text()\nt = t.replace(\"**A5.4 — la PHY 40G émet, la PCS ne s'aligne pas (11/12).**\", \"**A5.4 — PHY 40G émet, PCS non alignée (11/12).** … [489 caractères tronqués]`
+
+  ```
+en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/Deux ports : fit refusé\\./Deux ports : refusé./' docs/pilotage/en-cours.md && python3 tools/verifie_en_cours.py 2>&1 | head -2; python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | ta … [1505 caractères tronqués]`

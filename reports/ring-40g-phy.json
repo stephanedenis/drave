@@ -135,5 +135,17 @@
     "fit": "echec",
     "erreur": "channels with different reconfiguration controllers in the same channel triplet",
     "piste": "un controleur pour les 8 voies"
+  },
+  "loopback_serie": {
+    "methode": "rx_seriallpbken force a 1 dans le PMA",
+    "statut": "0xA5A50002",
+    "lanes_deskewed": 0,
+    "conclusion": "la PCS ne s'aligne pas meme avec son propre TX : le cable/partenaire n'est pas la cause premiere"
+  },
+  "rx": {
+    "polarite_inversee": "negatif (local_fault=1)",
+    "ordre_voies_inverse": "negatif (local_fault=1)",
+    "status_clk_125": "sans effet",
+    "hypothese": "la PCS/MAC attend son initialisation par le bus status (Avalon-MM), tire a zero"
   }
 }
