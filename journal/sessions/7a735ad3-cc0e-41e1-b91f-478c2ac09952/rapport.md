@@ -8,13 +8,13 @@
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
 | Durée | 30.2 h |
-| Tours | 41 |
-| Messages | 697 |
-| Appels d'outils | 654 |
+| Tours | 42 |
+| Messages | 702 |
+| Appels d'outils | 657 |
 | Fichiers touchés | 13 |
-| Commandes | 559 |
+| Commandes | 562 |
 | Sous-agents | 0 |
-| Commits | 68 |
+| Commits | 69 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -105,6 +105,8 @@
 **Tour 40** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 41** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 42** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -1564,7 +1566,35 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 
 **Synthèse produite :**
 
-⏵ **Trouvé** : les MIF de reconfiguration du Qsys (`channel` 164 mots, `ATX PLL` 12, `map` 128) — je consigne leur contenu
+⏵ Round 37 : **les MIF de reconfiguration du Qsys** — le flux réel est une **séquence d'opcodes**, pas un accès registre
+
+**Les fichiers trouvés** :
+
+| fichier | taille | contenu |
+|---|---|---|
+| `reconfig_mif/alt_e40_e4x10_channel.mif` | 164 × 16 | **séquence MIF** du canal : `FAMILY Stratix V`, type, refclk switch, CGB PLL switch, **PMA - TX**, puis RX… |
+| `reconfig_mif/alt_e40_e4x10_atxpll0.mif` | 12 × 16 | séquence MIF de l'**ATX PLL** |
+| `db/reconfig_map_0.mif` | 128 × 32 | **carte** des registres (groupes `{adresse, masque, valeur, 0}`) |
+
+**Ce que cela change** : le **flux réel** de reconfiguration est une **séquence d'opcodes** appliquée par le contrôleur — pas une lecture/écriture de registre PMA adressé. Nos accès `reconfig_mgmt` (`0x61`, `0x63`, `0x22`) **supposent un accès registre direct** : c'est probablement pourquoi ils rendent **0** depuis le début. La carte (`reconfig_map_0.mif`) confirme un mécanisme de configuration **par masque**, pas un registre simple.
+
+**Le contrôle** : les fichiers sont bien **générés** (le Qsys sait quoi appliquer) ; nos lectures MIF rendent 0 (rounds 18-19, 29, 33, 34, 36) ; le `tls=0` reste la mesure directe valide.
+
+**La suite** : **décoder le format MIF** (les opcodes, la séquence) pour comprendre ce que le contrôleur attend — ou trouver s'il accepte un **mode registre** documenté du `alt_xcvr_reconfig`.
+
+**Commité** (`3d55141cf`, amendé) : fiche, JSON, backlog, roadmap, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** — on a enfin une explication cohérente des zéros MIF : **on ne parlait pas le bon protocole**.
+
+### Tour 42 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*3 appels d'outils.* Actions notables :
+
+- bash — Decode the MIF section markers
+- bash — Write the MIF sections fiche and update the state
+- bash — Trim and commit the MIF sections analysis
+
+**Synthèse produite :**
+
+⏵ **Sections décodées** : le MIF canal couvre PMA-TX/RX/COM, PCS8G, PCSGEN3 et **PCS10G (TX 93, RX 118)** — je consigne
 
 ## 3. Travail accompli
 
@@ -1628,7 +1658,7 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 519 autres
+- … et 522 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1843,5 +1873,6 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib def repl(path, old, new):     p = pathlib.Path(path); t = p.read_text()  
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/roadmap.md"); t = p.read_text() old = "le
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/roadmap.md"); t = p.read_text() old = "le
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 

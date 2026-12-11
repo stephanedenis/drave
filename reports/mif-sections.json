@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-11",
+  "fichier": "FPGA-Stratix-V/work ... e40/reconfig_mif/alt_e40_e4x10_channel.mif (164 mots de 16 bits)",
+  "sections": {
+    "0-3": "Start of MIF opcode (FAMILY Stratix V), Type, RefClk switch, CGB PLL switch",
+    "4": "PMA - TX",
+    "11": "PMA - RX (PLL section)",
+    "17": "PMA - RX",
+    "26": "PMA - COM",
+    "28/30": "PCS PLD IF - TX/RX",
+    "36/41": "PCS8G - TX/RX",
+    "75/78": "PCSGEN3 - TX/RX",
+    "93/118": "PCS10G - TX/RX",
+    "156/158/160": "PCS PMA IF - TX/RX/COM"
+  },
+  "constat": "la sequence MIF couvre le PMA (TX/RX/COM) et le PCS (PLD IF, 8G, GEN3, 10G) : c'est la configuration complete du canal, pas un acces registre",
+  "interpretation": "le controleur applique une sequence d'opcodes section par section ; nos lectures/ecritures de registres PMA (0x61/0x63/0x22) ne correspondent pas a ce modele et rendent 0",
+  "reserves": ["le format des opcodes n'est pas encore decode (au-dela des marqueurs de section)", "le mode registre du alt_xcvr_reconfig peut exister mais n'est pas documente localement", "la carte reconfig_map_0.mif (128 mots) reste a decoder"],
+  "suite": "explorer le mode registre documente du alt_xcvr_reconfig, ou decoder la carte reconfig_map_0.mif"
+}

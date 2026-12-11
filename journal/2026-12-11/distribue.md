@@ -24,7 +24,7 @@
 | 15:31 | `b02752065` | A5.4 — l'horloge 125 MHz est morte : la PCS/MAC tenue en reset, cause racine du lien | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+10) |
 | 16:02 | `bc72fcbe1` | A5.4 — après écriture, les registres de l'IDT n'ont pas bougé : NVM vide (MINT=0), config non prise | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+9) |
 | 17:03 | `3e50dbdbd` | A5.4 — statut e40 lu (0xA5A50004, tls=0, lf=1) : les deux cartes sans PLL TX ; le VJTAG alterne les registres | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+13) |
-| 18:41 | `3d55141cf` | A5.4 — les MIF de reconfiguration du Qsys : sequences d'opcodes, pas registres adressables | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
+| 18:41 | `125ade9a7` | A5.4 — les MIF de reconfiguration du Qsys : sequences d'opcodes, pas registres adressables | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+13) |
 
 ## Sessions actives ce jour
 

@@ -13377,3 +13377,92 @@ roadmap OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"125 MHz morte.\", \"125 MHz morte (IDT).\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2>&1 | head - … [249 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ create mode 100644 reports/rapport-reconfig-mif.md
+ create mode 100644 reports/reconfig-mif.json
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 37 : **les MIF de reconfiguration du Qsys** — le flux réel est une **séquence d'opcodes**, pas un accès registre
+
+**Les fichiers trouvés** :
+
+| fichier | taille | contenu |
+|---|---|---|
+| `reconfig_mif/alt_e40_e4x10_channel.mif` | 164 × 16 | **séquence MIF** du canal : `FAMILY Stratix V`, type, refclk switch, CGB PLL switch, **PMA - TX**, puis RX… |
+| `reconfig_mif/alt_e40_e4x10_atxpll0.mif` | 12 × 16 | séquence MIF de l'**ATX PLL** |
+| `db/reconfig_map_0.mif` | 128 × 32 | **carte** des registres (groupes `{adresse, masque, valeur, 0}`) |
+
+**Ce que cela change** : le **flux réel** de reconfiguration est une **séquence d'opcodes** appliquée par le contrôleur — pas une lecture/écriture de registre PMA adressé. Nos accès `reconfig_mgmt` (`0x61`, `0x63`, `0x22`) **supposent un accès registre direct** : c'est probablement pourquoi ils rendent **0** depuis le début. La carte (`reconfig_map_0.mif`) confirme un mécanisme de configuration **par masque**, pas un registre simple.
+
+**Le contrôle** : les fichiers sont bien **générés** (le Qsys sait quoi appliquer) ; nos lectures MIF rendent 0 (rounds 18-19, 29, 33, 34, 36) ; le `tls=0` reste la mesure directe valide.
+
+**La suite** : **décoder le format MIF** (les opcodes, la séquence) pour comprendre ce que le contrôleur attend — ou trouver s'il accepte un **mode registre** documenté du `alt_xcvr_reconfig`.
+
+**Commité** (`3d55141cf`, amendé) : fiche, JSON, backlog, roadmap, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** — on a enfin une explication cohérente des zéros MIF : **on ne parlait pas le bon protocole**.
+
+
+## Tour 42
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 38/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 38 : je décode les sections des MIF de reconfiguration (canal et carte)
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && grep -n 'PMA\\|PLL\\|RefClk\\|CGB\\|Start of\\|Type of\\|section\\|RX\\|TX' reconfig_mif/alt_e40_e4x10_channel.mif | head -20; echo '--- sections map ---'; grep -c ':' db/reconfig_map_0.mif; sed -n '/CONTENT BEGIN/,/END/p' db/reconfig_map_0.mif | awk -F: '{print $1 … [78 caractères tronqués]`
+
+  ```
+10:	0    :   0000000001000001; -- Start of MIF opcode - FAMILY - Stratix V
+11:	1    :   0000000000000010; -- Type of MIF opcode
+12:	2    :   0000000000000011; -- RefClk switch opcode
+13:	3    :   0000000000000100; -- CGB PLL switch opcode
+14:	4    :   0011000000000000; -- PMA - TX
+21:	11   :   0010100000001100; -- PMA - RX (PLL section)
+27:	17   :   0100000000010110; -- PMA - RX
+36:	26   :   0000100000110000; -- PMA - COM
+38:	28   :   0000100111000010; -- PCS PLD IF - TX
+40:	30   :   0000100111000110; -- PCS PLD IF - RX
+46:	36   :   0010000010010110; -- PCS8G - TX
+51:	41   :   1101100010100000; -- PCS8G - RX
+85:	75   :   0001000011111010; -- PCSGEN3 - TX
+88:	78   :   0001100011111110; -- PCSGEN3 - RX
+103:	93   :   1100000100101100; -- PCS10G - TX
+128:	118  :   1001000101011110; -- PCS10G - RX
+166:	156  :   0000100001100100; -- PCS PMA IF - TX
+168:	158  :   0000100001101000; -- PCS PMA IF - RX
+170:	160  :   0001000001101100; -- PCS PMA IF - COM
+--- sections map ---
+129
+124
+125
+126
+127
+END;
+  ```
+
+### 🤖 Assistant
+
+⏵ **Sections décodées** : le MIF canal couvre PMA-TX/RX/COM, PCS8G, PCSGEN3 et **PCS10G (TX 93, RX 118)** — je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/mif-sections.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"fichier\": \"FPGA-Stratix-V/work ... e40/reconfig_mif/alt_e40_e4x10_channel.mif (164 mots de 16 bits)\",\n  \"sections\": {\n    \"0-3\": \"Start of MIF opc … [5300 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2003 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"le Qsys génère des **séquences MIF** (sections PMA/PCS dont **PCS10G**), pas des registres\", \"le Qsys génère des … [1522 caractères tronqués]`

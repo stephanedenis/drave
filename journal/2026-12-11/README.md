@@ -66,7 +66,7 @@
 | 18:17 | `8084d1a0b` | A5.4 — le chemin MIF est mort : l'ecriture du loopback 0x61 n'est pas relue, les 0 du MIF sont invalides |
 | 18:21 | `1ec6b6d68` | A5.4 — le user_reconfig_access est un passe-plat + arbitre, pas un traducteur d'adresses |
 | 18:37 | `f0b4f8ded` | A5.4 — user_reconfig_access integre : la lecture retour du loopback est 0 aussi, le MIF est mort au controleur |
-| 18:41 | `3d55141cf` | A5.4 — les MIF de reconfiguration du Qsys : sequences d'opcodes, pas registres adressables |
+| 18:41 | `125ade9a7` | A5.4 — les MIF de reconfiguration du Qsys : sequences d'opcodes, pas registres adressables |
 
 ## Le récit de la journée (écrit à la main)
 
