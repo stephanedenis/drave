@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 20.8 h |
-| Tours | 6 |
-| Messages | 270 |
-| Appels d'outils | 297 |
+| Durée | 22.2 h |
+| Tours | 7 |
+| Messages | 313 |
+| Appels d'outils | 339 |
 | Fichiers touchés | 10 |
-| Commandes | 221 |
+| Commandes | 260 |
 | Sous-agents | 0 |
-| Commits | 8 |
+| Commits | 9 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -35,6 +35,8 @@
 **Tour 5** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [558 caractères tronqués]
 
 **Tour 6** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [558 caractères tronqués]
+
+**Tour 7** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [558 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -258,7 +260,7 @@ Prochaine étape logique : générer l'exemple 40GBASE-R et le fitter sur la Str
 
 ### Tour 6 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [838 caractères tronqués]
 
-*18 appels d'outils.* Actions notables :
+*19 appels d'outils.* Actions notables :
 
 - bash — Look for NIC module temperature sensors
 - bash — Look for BSDL files and the status assignment context
@@ -274,11 +276,43 @@ Prochaine étape logique : générer l'exemple 40GBASE-R et le fitter sur la Str
 - bash — List the non-basic virtual JTAG ports
 - bash — Sweep VJTAG DR lengths to find the status marker
 - bash — Build a VJTAG constant test design
-- … et 4 autres
+- … et 5 autres
 
 **Synthèse produite :**
 
-⏵ Le VJTAG donne des lectures partielles mais pas le marqueur ; je consigne et je rends la main sur ce point
+⏵ Round 2 : le registre d'état VJTAG est dans le FPGA, mais le protocole du hub n'est pas encore décodé
+
+**Fait ce round** : ajout d'un **registre d'état 32 bits** lisible en JTAG (`sld_virtual_jtag`) au design 40G — marqueur `0xA5A5`, `lanes_deskewed`, `tx_lanes_stable`, fautes locales/distantes, `reconfig_busy`. Il compile et fit (4/4 cartes). Objectif : savoir si la PHY émet **sans root et sans yeux**.
+
+**Résultat** : les lectures OpenOCD (`irscan 0x00C`, `drscan` de 30 à 40 bits, protocole en deux temps VIR + donnée) donnent des valeurs **partielles** (`0x5`, `0xE`, `0x6`, `0x1`) mais **jamais le marqueur**. Un bitstream de contrôle avec **`0xDEADBEEF`** ne le retrouve pas : c'est le **protocole du hub** (largeur/ordre du scan, index d'instance) qui n'est pas maîtrisé, pas le registre. Le registre est conservé pour le prochain round.
+
+**État** : les cartes 1-3.2..4 tournent en deux ports, 1-3.1 en test VJTAG ; la NIC reste `Disabled` sur ses deux ports, **0/2 liens**. La piste physique (AOC côté NIC) reste la première à vérifier — les deux ports `Disabled` avant/après tous les bitstreams.
+
+**Commité** (`dbc43bc02`) : fiche, JSON, backlog et `en-cours` ; revue, tableaux et état verts. Le goal reste **actif** : prochain round, soit le protocole VJTAG (largeur/ordre), soit le forwarding deux ports — le lien physique reste le verrou.
+
+### Tour 7 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [838 caractères tronqués]
+
+*41 appels d'outils.* Actions notables :
+
+- web_search
+- bash — Look for VJTAG examples and docs locally
+- web_fetch
+- bash — Test the correct VJTAG USER1/USER0 sequence
+- bash — Read the VJTAG hub configuration register
+- bash — Test the correct m=3 n=2 VJTAG sequence
+- bash — Export the two-port reconfig buses
+- bash — Build the two-port + reconfig + VJTAG design
+- bash — Fit and build the observable two-port design
+- bash — Get the two-port fit error
+- bash — Rebuild the real-status single-port VJTAG design
+- bash — Program the real design and read the PHY status
+- bash — Build the QSFP0 variant of the observable design
+- bash — Program all four cards with the QSFP0 design
+- … et 27 autres
+
+**Synthèse produite :**
+
+⏵ Résultat majeur : **la PHY 40G émet sur les deux ports** (T7/T6), le RX ne deskewe pas encore ; je consigne
 
 ## 3. Travail accompli
 
@@ -339,7 +373,7 @@ Prochaine étape logique : générer l'exemple 40GBASE-R et le fitter sur la Str
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 181 autres
+- … et 220 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -467,7 +501,7 @@ Prochaine étape logique : générer l'exemple 40GBASE-R et le fitter sur la Str
 
 ## 5. Erreurs rencontrées
 
-13 sorties en erreur ou divergentes. Les premières :
+14 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : total 28 -rw-r--r--. 1 stephane stephane 22400 10 déc 12:17 MANIFEST.md drwxr-xr-x. 1 stephane stephane    80  7 déc 15:18 cf85b524-9eaf-4fb6-9f6c-60e20a95c9bb drwxr-xr-x. 1 stephane stephane    80  7
 - **T1** : journal/sessions/72a69edf-037e-434b-9984-2b553012cf81: total 1808 drwxr-xr-x. 1 stephane stephane      80  7 déc 10:18 . drwxr-xr-x. 1 stephane stephane   22552  7 déc 15:17 .. -rw-r--r--. 1 stephane 
@@ -482,6 +516,7 @@ Prochaine étape logique : générer l'exemple 40GBASE-R et le fitter sur la Str
 - **T5** : dfe_nios_top.v nios2_smg_regfile.hex nios2_smg.v --- dfe_nios_top ports --- 25:    input clk100, 26:    input rst100, 28:    input [NUM_LN-1:0] ena_train, // if any are high, cpu must have exclusive
 - **T6** : /sys/class/hwmon/hwmon0 name=nvme /sys/class/hwmon/hwmon1 name=nvme /sys/class/hwmon/hwmon10 name=coretemp /sys/class/hwmon/hwmon2 name=nvme /sys/class/hwmon/hwmon3 name=nvme /sys/class/hwmon/hwmon4 n
 - **T6** : Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line
+- **T7** : Error (11687): Channel TX0[2](n) is assigned to location PIN_N3, channel TX1[0](n) is assigned to location PIN_J3, however channels with different reconfiguration controllers cannot be placed in the s
 
 ## 6. Commits
 
@@ -493,4 +528,5 @@ Prochaine étape logique : générer l'exemple 40GBASE-R et le fitter sur la Str
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/ring-40g-phy.json reports/rapport-ring-40g-phy.md reports/INDEX.md docs/pilotage/en-cours.
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -2; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/\*\*VJTAG\*\* en place, protocole à régler/**VJTAG** posé, protocole à régler/' docs/pilotage/en
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -2; timeo
 

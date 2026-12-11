@@ -108,3 +108,38 @@ n'est pas maîtrisé, pas le registre. Le registre reste en place pour le procha
 
 **Ce que cela ne change pas** : la liaison 40G reste **down** (0/2 ports NIC, `Disabled`) ; les
 cartes ont été laissées en deux ports (1-3.2..4) et en test VJTAG (1-3.1).
+
+## 8. VJTAG : le protocole est craqué, la PHY 40G émet (11/12, 10 h 40)
+
+**Le protocole.** Le hub VJTAG se lit avec l'instruction **USER1** (`0x00E`) et un DR de
+**5 bits** = `(adresse << 3) | VIR`, suivi de **USER0** (`0x00C`) et d'un DR de **32 bits**. Le
+registre d'identification du hub donne **m = 3, n = 2**, et le nœud VJTAG est à l'**adresse 1**
+(le hub à 0). Un bitstream de contrôle `0xDEADBEEF` est relu **exactement** — le registre d'état
+est donc lisible, sans root et sans yeux.
+
+**Les états mesurés** (bits : 0 `lanes_deskewed`, 1 `tx_lanes_stable`, 2 `local_fault`,
+3 `remote_fault`, 4 `reconfig_busy`) :
+
+| carte / port | refclk | statut | lecture |
+|---|---|---|---|
+| 1-3.1, QSFP1 (B2R) | T7/T6 | `0xA5A50002` | **`tx_lanes_stable = 1`**, deskew 0 |
+| 1-3.2, QSFP0 (B1R) | Y7/Y6 | `0xA5A50004` | TX **0**, faute locale |
+| 1-3.2, QSFP0 (B1R) | AB6/AB5 | `0xA5A50004` | TX **0** |
+| 1-3.2, QSFP0 (B1R) | **T7/T6** | `0xA5A50002` | **`tx_lanes_stable = 1`** |
+
+**Ce que ça prouve.** La **PHY 40G émet sur les deux ports** (B2R avec T7/T6, B1R avec la
+**refclk de la banque adjacente** T7/T6) : l'ATX PLL, le sérialiseur, les 4 voies et la refclk
+644,53125 MHz fonctionnent. Les broches Y7/Y6 et AB6/AB5 ne sont **pas** alimentées par
+l'oscillateur de la carte. C'est la première preuve matérielle que le 40G de la Stratix V émet.
+
+**Ce qui manque encore** : `lanes_deskewed = 0` sur les deux cartes. La faute locale de 1-3.1 est
+tombée de 1 à 0 quand le TX de 1-3.2 est monté — le RX voit donc un partenaire — mais les 4 voies
+ne s'alignent pas. Pistes : ordre/polarité des voies, égalisation RX (le DAC), ou carte partenaire
+mal identifiée (l'ordre des FTDI n'est pas prouvé). Le réglage `XCVR_TX_VOD 10` de l'exemple a été
+ajouté, sans effet sur le deskew.
+
+**Deux ports sur une carte** : le fit échoue — « channels with different reconfiguration
+controllers cannot be placed in the same channel triplet ». Il faut **un seul contrôleur pour les
+8 voies** ; le contrôleur constructeur `alt_e40_e_reco` en couvre 4, et la génération d'un
+`alt_xcvr_reconfig` à 8 voies n'a pas encore donné le bon bus (le paramètre de découpage ne
+s'applique pas en script).

@@ -100,12 +100,36 @@
     "bitstream en evaluation limitee (IP 40G hors licence)"
   ],
   "vjtag": {
-    "but": "lire lanes_deskewed / tx_lanes_stable / fautes / reconfig_busy sans root",
-    "etat": "registre ajoute (sld_virtual_jtag, 32 bits, marqueur 0xA5A5), compile et fit",
-    "lectures": [
-      "irscan 0x00C + drscan 30..40 bits -> 0x5, 0xE, 0x6, 0x1"
-    ],
-    "test_constante": "0xDEADBEEF non retrouve",
-    "verdict": "protocole du hub VJTAG (VIR + DR) non maitrise"
+    "protocole": "USER1 (0x00E) + DR 5 bits (addr<<3 | VIR), puis USER0 (0x00C) + DR 32 bits",
+    "hub": {
+      "m": 3,
+      "n": 2,
+      "noeud_vjtag": 1,
+      "marqueur": "0xA5A5"
+    },
+    "test_constante": "0xDEADBEEF lu correctement",
+    "commande": "irscan 0x00E; drscan 5 0x8; irscan 0x00C; drscan 32 0x0"
+  },
+  "phy": {
+    "p1_b2r_refclk_T7": {
+      "tx_lanes_stable": 1,
+      "lanes_deskewed": 0
+    },
+    "p0_b1r_refclk_Y7": {
+      "tx_lanes_stable": 0
+    },
+    "p0_b1r_refclk_AB6": {
+      "tx_lanes_stable": 0
+    },
+    "p0_b1r_refclk_T7": {
+      "tx_lanes_stable": 1,
+      "lanes_deskewed": 0
+    },
+    "conclusion": "les deux ports emettent avec la refclk T7/T6 ; le B1R utilise la refclk de la banque adjacente ; le RX ne deskewe pas encore"
+  },
+  "deux_ports": {
+    "fit": "echec",
+    "erreur": "channels with different reconfiguration controllers in the same channel triplet",
+    "piste": "un controleur pour les 8 voies"
   }
 }

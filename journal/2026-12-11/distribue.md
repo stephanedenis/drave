@@ -4,16 +4,17 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (2)
+## Commits du jour (3)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 08:18 | `dce793b20` | A5.4 — le MAC/PCS 40G tient dans la Stratix V (18 366 cellules, fit 3:49) et se programme sur 4/4 cartes ; le lien reste down (0/2), l'AOC côté NIC est à vérifier | `plan-4-fpga-40g.md`, `A5.4-fpga.md`, `en-cours.md` (+9) |
 | 08:54 | `092f26e89` | A5.4 — trois bitstreams 40G (un port, deux ports, reconfig) programmés sur 4/4 cartes, toujours 0/2 liens : la NIC reste Disabled, l'AOC est à vérifier | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+9) |
+| 09:25 | `dbc43bc02` | A5.4 — le registre d'état VJTAG est en place (marqueur 0xA5A5) mais le protocole du hub n'est pas lu ; la liaison 40G reste down (0/2) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+7) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 20.8 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 22.2 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 

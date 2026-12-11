@@ -50,10 +50,10 @@
 
 ## Ce qui est en cours
 
-**A5.4 — NIC en place, 40G construit (10-11/12).** NIC x8, 2 ports, **2/2 down** ; rig `ssh rig`,
-**4/4** JTAG. MAC/PCS **alt_e40_e100** : **18 366 cellules**, **trois bitstreams** (1, 2 ports,
-reconfig), **4/4** programmées, **0/2 liens** ; **VJTAG** posé, protocole à régler — AOC/NIC à
-vérifier.
+**A5.4 — la PHY 40G émet (11/12).** NIC x8, **2/2 down** ; rig `ssh rig`, 4/4 JTAG. MAC/PCS
+**alt_e40_e100** ; **VJTAG lu** (USER1+VIR, m=3 n=2) : **`tx_lanes_stable=1`** sur **QSFP0 et
+QSFP1** (refclk **T7/T6**) ; **RX non deskewé**. Deux ports/carte : fit refusé (reconfig
+partagée). [40G](../../reports/rapport-ring-40g-phy.md).
 [NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
 
 **N6.3 — le chef `v14` transfère (04/12).** Entraîné sur les états **anglais** d'un 3B, il prédit la signature V14 depuis les états **français** : **+0,390** (7 dhātu), **+0,357** (14 atomes), p 0,005 ; l'appariement mélangé tombe à −0,116 — c'est l'**article**, pas le thème ([fiche](../../reports/rapport-chef-v14-3b.md)).
