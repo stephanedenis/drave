@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **930 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **931 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -831,6 +831,7 @@
 | [rapport-recal-pma.md](rapport-recal-pma.md) | Recalibration PMA via le reconfig : le FSM tourne, `tls = 0` inchangé |
 | [rapport-recherche-quotidien.md](rapport-recherche-quotidien.md) | La bibliothèque interrogeable — 16 278 textes, MRR 0,7617 (Phase A) |
 | [rapport-reconfig-chemin.md](rapport-reconfig-chemin.md) | Le `user_reconfig_access` est un passe-plat + arbitre — le chemin MIF reste à corriger |
+| [rapport-reconfig-mif.md](rapport-reconfig-mif.md) | Les MIF de reconfiguration du Qsys : séquence d'opcodes, pas accès registre |
 | [rapport-refclk-644.md](rapport-refclk-644.md) | Le refclk 644 MHz est vivant (LVDS) ; la 125 MHz meurt dans ce design (conflit VCCIO probable) |
 | [rapport-refclk-standards.md](rapport-refclk-standards.md) | Trois standards IO, même résultat : `tls = 0` — le refclk n'est pas le problème de niveau |
 | [rapport-registres-reconfig.md](rapport-registres-reconfig.md) | La carte des registres 40G est retrouvée ; les lectures MIF rendent 0 |

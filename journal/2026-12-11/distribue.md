@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (16)
+## Commits du jour (17)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -24,10 +24,11 @@
 | 15:31 | `b02752065` | A5.4 — l'horloge 125 MHz est morte : la PCS/MAC tenue en reset, cause racine du lien | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+10) |
 | 16:02 | `bc72fcbe1` | A5.4 — après écriture, les registres de l'IDT n'ont pas bougé : NVM vide (MINT=0), config non prise | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+9) |
 | 17:03 | `3e50dbdbd` | A5.4 — statut e40 lu (0xA5A50004, tls=0, lf=1) : les deux cartes sans PLL TX ; le VJTAG alterne les registres | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+13) |
+| 18:41 | `3d55141cf` | A5.4 — les MIF de reconfiguration du Qsys : sequences d'opcodes, pas registres adressables | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 30.0 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 30.2 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -35,6 +36,7 @@
 - [reports/rapport-horloge-125m.md](../../reports/rapport-horloge-125m.md)
 - [reports/rapport-idt-relecture.md](../../reports/rapport-idt-relecture.md)
 - [reports/rapport-nic-etat-ports.md](../../reports/rapport-nic-etat-ports.md)
+- [reports/rapport-reconfig-mif.md](../../reports/rapport-reconfig-mif.md)
 - [reports/rapport-registres-reconfig.md](../../reports/rapport-registres-reconfig.md)
 - [reports/rapport-ring-40g-phy.md](../../reports/rapport-ring-40g-phy.md)
 - [reports/rapport-ring-chain-sim.md](../../reports/rapport-ring-chain-sim.md)

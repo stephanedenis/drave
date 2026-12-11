@@ -13166,3 +13166,214 @@ AssertionError: absent docs/pilotage/roadmap.md: '**tls=0** ; le **chemin MIF es
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\ndef repl(path, old, new):\n    p = pathlib.Path(path); t = p.read_text()\n    assert old in t, f\"absent {path}: {old[:60]!r}\"\n    p.write_text(t.replace(old, new, 1))\nrepl(\"docs/pilotage/en-cou … [2488 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 1994 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 f0b4f8ded] A5.4 — user_reconfig_access integre : la lecture retour du loopback est 0 aussi, le MIF est mort au controleur
+ 16 files changed, 276 insertions(+), 27 deletions(-)
+ create mode 100644 reports/rapport-ura.md
+ create mode 100644 reports/ura.json
+f0b4f8ded A5.4 — user_reconfig_access integre : la lecture retour du loopback est 0 aussi, le MIF est mort au controleur
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 36 : **même le module de l'exemple donne 0** — le MIF est mort au niveau du contrôleur, pas de notre FSM
+
+**L'intégration** : design `e40ura` = IP `alt_e40` + contrôleur `alt_e40_e_reco` + **`user_reconfig_access`** (le module de l'exemple) + **`user_avmm_if_sm`** (son state machine Avalon). Notre FSM pilote l'`avmm` 8 bits ; le module arbitre et pilote le `reconfig_mgmt` 7 bits du contrôleur.
+
+**Le test** : écrire le **loopback PMA** (`0x61 = 1`) puis relire → **`0`**. Le statut reste `0xA5A50004`.
+
+**Ce que ça établit** :
+- le **protocole Avalon est correct** (c'est le module et le state machine de l'exemple, qui gèrent `waitrequest`/`readdata`) — le zéro n'est pas un problème de timing de ma FSM ;
+- le **même zéro** qu'avec ma FSM directe → la cause est **le contrôleur** (`alt_e40_e_reco`), pas le maître.
+
+**Les pistes** :
+1. **les paramètres du `alt_e40_e_reco`** dans le `e40.qsys`/`e40.sopcinfo` : le MIF, les groupes de reconfig, les adresses de canaux ;
+2. une **adresse MIF connue** (un registre de statut du contrôleur) pour valider le chemin ;
+3. le **bundle `reconfig_to_xcvr`** (la connexion IP ↔ contrôleur).
+
+**Ce qui reste vrai** : `tls = 0` (sortie directe de l'IP) et le **refclk 644 MHz vivant** (compteur LVDS) — indépendants du MIF.
+
+**Commité** (`f0b4f8ded`) : fiche, JSON, backlog, roadmap (avec la correction « 125 MHz vivante »), `en-cours` à 1 994 mots ; revue et tableaux verts. Le goal reste **actif** — le chemin de reconfiguration est le verrou, et il faut maintenant regarder la **configuration du contrôleur**, pas le maître.
+
+
+## Tour 41
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 37/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 37 : j'inspecte les paramètres du contrôleur `alt_e40_e_reco` dans le Qsys (MIF, groupes)
+
+- **bash** `{"command": "grep -n 'reco' ~/fpga-work/e40/build_qsys.tcl | head -10; echo '--- qsys reco ---'; python3 - <<'EOF'\nimport re, pathlib\nt = pathlib.Path(\"/home/stephane/fpga-work/e40/e40.qsys\").read_text()\n# extraire le module/dir alt_e40_e_reco\ni = t.find(\"alt_e40_e_reco\")\nprint(\"occurrence … [275 caractères tronqués]`
+
+  ```
+23:foreach {iface exp} {reconfig_to_xcvr reconfig_to reconfig_from_xcvr reconfig_from} {
+--- qsys reco ---
+occurrences: 0
+  ```
+
+- **bash** `{"command": "grep -o 'add_instance [a-zA-Z0-9_]*' ~/fpga-work/e40/build_qsys.tcl 2>/dev/null | head; echo '--- qsys instances ---'; grep -oE '<instance name=\"[^\"]+\"' ~/fpga-work/e40/e40.qsys | head; echo '--- modules ---'; grep -oE '\"moduleName\" : \"[^\"]+\"|name=\"[^\"]+\" moduleName' ~/fpga-w … [163 caractères tronqués]`
+
+  ```
+add_instance e40
+--- qsys instances ---
+--- modules ---
+<module name="e40"
+  ```
+
+- **bash** `{"command": "ls ~/fpga-work/e40/*.v 2>/dev/null; F=$(ls ~/fpga-work/e40/alt_e40_e_reco.v 2>/dev/null); echo \"F=$F\"; [ -n \"$F\" ] && head -40 \"$F\" && grep -n 'parameter\\|alt_xcvr_reconfig\\|reconfig_mgmt_address' \"$F\" | head -10", "description": "Inspect the reconfig controller wrapper"}`
+
+  ```
+/home/stephane/fpga-work/e40/ring_top.v
+F=
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "find ~/fpga-work/e40 -maxdepth 4 -name '*.v' -o -maxdepth 4 -name '*.sv' 2>/dev/null | xargs grep -ln 'alt_xcvr_reconfig' 2>/dev/null | head -5; echo '--- reco files ---'; find ~/fpga-work/e40 -maxdepth 5 -iname '*reco*' 2>/dev/null | head -10", "description": "Locate the reconfig contr … [22 caractères tronqués]`
+
+  ```
+/home/stephane/fpga-work/e40/e40/synthesis/submodules/altera_xcvr_low_latency_phy.sv
+--- reco files ---
+/home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_reconfig_bundle_to_xcvr.sv
+/home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_reconfig_bundle_to_ip.sv
+/home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_reconfig_bundle_merger.sv
+/home/stephane/fpga-work/e40/reconfig_mif
+/home/stephane/fpga-work/e40/db/reconfig_map_0.mif
+  ```
+
+- **bash** `{"command": "ls -la ~/fpga-work/e40/reconfig_mif 2>/dev/null | head; file ~/fpga-work/e40/reconfig_mif 2>/dev/null; echo '--- map mif ---'; ls -la ~/fpga-work/e40/db/reconfig_map_0.mif 2>/dev/null; head -20 ~/fpga-work/e40/db/reconfig_map_0.mif 2>/dev/null", "description": "Inspect the reconfig MIF  … [15 caractères tronqués]`
+
+  ```
+total 12
+drwxr-xr-x. 1 stephane stephane  100 11 déc 07:58 .
+drwxr-xr-x. 1 stephane stephane  316 11 déc 11:11 ..
+-rw-r--r--. 1 stephane stephane  638 11 déc 11:16 alt_e40_e4x10_atxpll0.mif
+-rw-r--r--. 1 stephane stephane 5212 11 déc 11:16 alt_e40_e4x10_channel.mif
+/home/stephane/fpga-work/e40/reconfig_mif: directory
+--- map mif ---
+-rw-r--r--. 1 stephane stephane 6647 11 déc 11:12 /home/stephane/fpga-work/e40/db/reconfig_map_0.mif
+-- Copyright (C) 2022  Intel Corporation. All rights reserved.
+-- Your use of Intel Corporation's design tools, logic functions 
+-- and other software and tools, and any partner logic 
+-- functions, and any output files from any of the foregoing 
+-- (including device programming or simulation files), and any 
+-- associated documentation or information are expressly subject 
+-- to the terms and conditions of the Intel Program License 
+-- Subscription Agreement, the Intel Quartus Prime License Agreement,
+-- the Intel FPGA IP License Agreement, or other applicable license
+-- agreement, including, without limitation, that your use is for
+-- the sole purpose of programming logic devices manufactured by
+-- Intel and sold by Intel or its authorized distributors
+… [194 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **Trouvé : `reconfig_map_0.mif`** (128 mots) et les MIF de canaux — la carte de reconfiguration du Qsys ; j'inspecte les valeurs
+
+- **bash** `{"command": "sed -n '18,50p' ~/fpga-work/e40/db/reconfig_map_0.mif; echo '--- channel mif ---'; head -20 ~/fpga-work/e40/reconfig_mif/alt_e40_e4x10_channel.mif; echo '--- atxpll ---'; head -15 ~/fpga-work/e40/reconfig_mif/alt_e40_e4x10_atxpll0.mif", "description": "Read the reconfig map and channel  … [14 caractères tronqués]`
+
+  ```
+WIDTH=32;
+DEPTH=128;
+
+ADDRESS_RADIX=UNS;
+DATA_RADIX=BIN;
+
+CONTENT BEGIN
+	0    :   00000000000000000000000000000010;
+	1    :   00000001111111111111111111100001;
+	2    :   00000000000011111111111111110011;
+	3    :   00000000000000000000000000000000;
+	4    :   00000000000000000000000000001000;
+	5    :   00000001111111111111111111100000;
+	6    :   00000000000011111111111111110011;
+	7    :   00000000000000000000000000000000;
+	8    :   00000000000000000000000000001001;
+	9    :   00000001111111111111111111100000;
+	10   :   00000000000011111111111111110011;
+	11   :   00000000000000000000000000000000;
+	12   :   00000000000000000000000000001010;
+	13   :   00000001111111111111111111100000;
+	14   :   00000000000011111111111111110011;
+	15   :   00000000000000000000000000000000;
+	16   :   00000000000000000000000000001011;
+	17   :   00000000010000011000100000100000;
+	18   :   00000000000001000011001000010000;
+	19   :   00000000000000000000000000000000;
+	20   :   00000000000000000000000000001011;
+	21   :   00000000010000011000100000100000;
+	22   :   00000000000001000011001000010000;
+	23   :   00000000000000000000000000000000;
+	24   :   00000000000000000000000000001011;
+	25   :   000000000100000110
+… [1074 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **Trouvé** : les MIF de reconfiguration du Qsys (`channel` 164 mots, `ATX PLL` 12, `map` 128) — je consigne leur contenu
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/reconfig-mif.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"fichiers_trouves\": {\n    \"reconfig_mif/alt_e40_e4x10_channel.mif\": \"WIDTH=16, DEPTH=164 — sequence MIF du canal PMA (opcodes : FAMILY Stratix V, type,  … [5610 caractères tronqués]`
+
+  ```
+en-cours · 2011 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 15, in <module>
+  File "<stdin>", line 4, in repl
+AssertionError: absent docs/pilotage/roadmap.md: '**tls=0** ; le **MIF est mort au contrôleur** (mêm'
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n 'MIF est mort' docs/pilotage/roadmap.md | head -1 | cut -c1-200; python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"le Qsys génère des **séquences MIF** (cha … [417 caractères tronqués]`
+
+  ```
+371:| A5.4 FPGA | le programme RTL (**PHY 40G `ring_phy`**, `ring_gateway`) et le fit M1 réel | **NIC installée (10/12)** : ConnectX-3 Pro **x8 Gen3** (la carte plafonne), **2 × 40G**, **NUMA 1**, **2
+  en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/roadmap.md\"); t = p.read_text()\nold = \"le **MIF est mort au contrôleur** (même avec le module de l'exemple) — configurer/valider le `alt_e40_e_reco`\"\nnew = \"le … [1506 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 3d55141cf] A5.4 — les MIF de reconfiguration du Qsys : sequences d'opcodes, pas registres adressables
+ 15 files changed, 316 insertions(+), 25 deletions(-)
+ create mode 100644 reports/rapport-reconfig-mif.md
+ create mode 100644 reports/reconfig-mif.json
+3d55141cf A5.4 — les MIF de reconfiguration du Qsys : sequences d'opcodes, pas registres adressables
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+AssertionError: absent roadmap
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/roadmap.md\"); t = p.read_text()\nold = \"le **MIF est mort au contrôleur** (même avec le module de l'exemple) — configurer le `alt_e40_e_reco`\"\nnew = \"le **MIF e … [436 caractères tronqués]`
+
+  ```
+roadmap OK
+     git add docs/pilotage/en-cours.md
+  ✅ aucun fait commité après le dernier état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"125 MHz morte.\", \"125 MHz morte (IDT).\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2>&1 | head - … [249 caractères tronqués]`

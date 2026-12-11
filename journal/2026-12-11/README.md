@@ -5,15 +5,15 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**38 commits** · **1 session(s)** · **5 thème(s)**
+**40 commits** · **1 session(s)** · **5 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
-| distribue | 16 | [distribue.md](distribue.md) |
+| distribue | 17 | [distribue.md](distribue.md) |
 | docs | 1 | [docs.md](docs.md) |
-| mesures | 18 | [mesures.md](mesures.md) |
+| mesures | 19 | [mesures.md](mesures.md) |
 | modele | 2 | [modele.md](modele.md) |
 | portes | 1 | [portes.md](portes.md) |
 
@@ -21,7 +21,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 30.0 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 30.2 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -65,6 +65,8 @@
 | 18:00 | `c9ded5653` | A5.4 — recalibration PMA via le reconfig : le FSM tourne, tls=0 inchange |
 | 18:17 | `8084d1a0b` | A5.4 — le chemin MIF est mort : l'ecriture du loopback 0x61 n'est pas relue, les 0 du MIF sont invalides |
 | 18:21 | `1ec6b6d68` | A5.4 — le user_reconfig_access est un passe-plat + arbitre, pas un traducteur d'adresses |
+| 18:37 | `f0b4f8ded` | A5.4 — user_reconfig_access integre : la lecture retour du loopback est 0 aussi, le MIF est mort au controleur |
+| 18:41 | `3d55141cf` | A5.4 — les MIF de reconfiguration du Qsys : sequences d'opcodes, pas registres adressables |
 
 ## Le récit de la journée (écrit à la main)
 

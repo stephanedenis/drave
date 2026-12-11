@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-11",
+  "fichiers_trouves": {
+    "reconfig_mif/alt_e40_e4x10_channel.mif": "WIDTH=16, DEPTH=164 — sequence MIF du canal PMA (opcodes : FAMILY Stratix V, type, refclk switch, CGB PLL switch, PMA-TX, PMA-RX, ...)",
+    "reconfig_mif/alt_e40_e4x10_atxpll0.mif": "WIDTH=16, DEPTH=12 — sequence MIF de l'ATX PLL",
+    "db/reconfig_map_0.mif": "WIDTH=32, DEPTH=128 — carte des registres de reconfiguration (groupes de 4 mots : adresse/masque/valeur/0)"
+  },
+  "map_echantillon": {"0-3": ["0x2", "0x1FFFFE1", "0x3FFF3", "0"], "4-7": ["0x8", "0x1FFFFE0", "0x3FFF3", "0"], "16-19": ["0xB", "0x418820", "0x10C210", "0"]},
+  "constat": "le Qsys genere une sequence MIF (channel + ATX PLL) et une carte de 128 mots ; c'est la configuration que le controleur applique aux transceivers",
+  "interpretation": "notre lecture MIF (0x61/0x63/0x22) suppose un acces direct aux registres PMA, alors que le flux reel est une sequence MIF d'opcodes (famille, type, sections PMA/TX/RX) ; l'acces brut via reconfig_mgmt ne suit peut-etre pas ce protocole",
+  "reserves": ["le format exact des opcodes MIF n'est pas decode", "le controleur peut exiger la sequence complete plutot qu'une lecture de registre", "les adresses 0x61/0x63 viennent du mgmt_memory_map (niveau Nios)"],
+  "suite": "comprendre le protocole MIF (sequence vs registre) ou utiliser la sequence generee comme reference pour un acces correct"
+}
