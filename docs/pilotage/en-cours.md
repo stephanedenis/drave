@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-11, 8 h 30 HNE (matériel : **MAC/PCS 40G construit** — 18 366 cellules, fit 3:49, **4/4** cartes programmées, **0/2 liens** ; NIC x8, 2 ports 40G ; 909 f. / 1 393 JSON)**
+**Mis à jour : 2026-12-11, 8 h 55 HNE (matériel : **MAC/PCS 40G construit** — 18 366 cellules, **trois bitstreams**, **4/4** cartes programmées, **0/2 liens** ; NIC x8, 2 ports 40G ; 909 f. / 1 393 JSON)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -50,9 +50,9 @@
 
 ## Ce qui est en cours
 
-**A5.4 — NIC en place, 40G construit (10-11/12).** NIC x8 Gen3, deux ports 40G, **2/2 down** ;
-rig `ssh rig`, **4/4** JTAG. MAC/PCS **alt_e40_e100** : **18 366 cellules**, fit 3:49, **4/4**
-cartes programmées, **0/2 liens** — AOC/NIC à vérifier.
+**A5.4 — NIC en place, 40G construit (10-11/12).** NIC x8, deux ports 40G, **2/2 down** ; rig
+`ssh rig`, **4/4** JTAG. MAC/PCS **alt_e40_e100** : **18 366 cellules**, **trois bitstreams** (un
+port, deux ports, + `alt_e40_e_reco`), **4/4** programmées, **0/2 liens** — AOC/NIC à vérifier.
 [NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
 
 **N6.3 — le chef `v14` transfère (04/12).** Entraîné sur les états **anglais** d'un 3B, il prédit la signature V14 depuis les états **français** : **+0,390** (7 dhātu), **+0,357** (14 atomes), p 0,005 ; l'appariement mélangé tombe à −0,116 — c'est l'**article**, pas le thème ([fiche](../../reports/rapport-chef-v14-3b.md)).

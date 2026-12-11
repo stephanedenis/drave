@@ -72,3 +72,24 @@ refclk de la carte. Ce qui manque n'est pas la place, c'est le **lien**.
    l'état du PCS sans root, et distinguer « la carte n'émet pas » de « la NIC ne voit rien ».
 3. **Puis le ring** : deux ports par carte (QSFP0 + QSFP1), forwarding P0→P1 et P1→P0, en-tête
    (TTL, src, dst), et la NIC en nœud 0. La place est là ; le lien est le verrou.
+
+## 6. Mise à jour — deux ports et contrôleur de reconfiguration (11/12, 8 h 45)
+
+Trois bitstreams ont été programmés sur les quatre cartes, **aucun** n'a donné de lien :
+
+| essai | port(s) | fit | résultat |
+|---|---|---|---|
+| 1 | QSFP1 (B2R, T7/T6) | 3:49 | **0/2** liens |
+| 2 | QSFP0 (B1R, Y7/Y6) + QSFP1 | 6:29 | **0/2** liens |
+| 3 | les deux + **`alt_e40_e_reco`** | 4:13 | **0/2** liens |
+
+Le troisième essai branche le **contrôleur de reconfiguration** constructeur sur le bus
+`reconfig_to/from_xcvr` (560/368) que le Qsys laissait **ouvert** : avec les deux premiers designs, la
+calibration des transceivers n'était pas pilotée. Le `reconfig_mgmt` est laissé à zéro : si le
+contrôleur exige un maître Avalon-MM pour lancer l'offset cancellation, la calibration n'a pas eu
+lieu. Ce point n'est pas prouvé.
+
+**Ce qui n'est toujours pas isolé** : la NIC reste `physical_state Disabled` sur **ses deux ports**,
+avant comme après les trois programmations. La lecture du module AOC (`ethtool -m`), les LEDs des
+cartes et les logs noyau demandent root ou des yeux ; sans eux, « la carte n'émet pas » et « la NIC
+ne voit rien » restent indiscernables. C'est le point de blocage du ring.

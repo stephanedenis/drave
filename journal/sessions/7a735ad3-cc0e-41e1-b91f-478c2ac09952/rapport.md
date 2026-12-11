@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 19.7 h |
-| Tours | 4 |
-| Messages | 223 |
-| Appels d'outils | 251 |
+| Durée | 20.3 h |
+| Tours | 5 |
+| Messages | 249 |
+| Appels d'outils | 277 |
 | Fichiers touchés | 10 |
-| Commandes | 177 |
+| Commandes | 202 |
 | Sous-agents | 0 |
-| Commits | 6 |
+| Commits | 7 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -31,6 +31,8 @@
 **Tour 3** — réessaie la carte 2
 
 **Tour 4** — Fais des tests de ring et de routage entre les 5 cartes
+
+**Tour 5** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [558 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -167,7 +169,7 @@ Prochaine étape logique : générer l'exemple 40GBASE-R et le fitter sur la Str
 
 ### Tour 4 — Fais des tests de ring et de routage entre les 5 cartes
 
-*65 appels d'outils.* Actions notables :
+*67 appels d'outils.* Actions notables :
 
 - bash — Check 40G example completeness and pin assignments
 - bash — Inspect example Qsys and transceiver pins
@@ -183,11 +185,58 @@ Prochaine étape logique : générer l'exemple 40GBASE-R et le fitter sur la Str
 - bash — Find the 40G example Qsys source
 - bash — Locate the generated 40G Qsys entity
 - bash — List 40G IP parameters
-- … et 49 autres
+- … et 51 autres
 
 **Synthèse produite :**
 
-⏵ Commit du jalon 40G (fit + programmation 4/4, lien down) et de l'état
+⏵ Bilan : le 40G est construit et programmé sur 4 cartes, mais le lien ne monte pas encore
+
+**Je ne peux pas encore faire le ring : aucun nœud ne parle 40G.** Les cartes étaient en `safe_idle` (aucun pilote QSFP) ; le prérequis était donc un bitstream 40G. Je l'ai construit et programmé — le lien physique reste à établir.
+
+**Ce qui marche (mesuré)**
+
+| | |
+|---|---|
+| IP | `alt_e40_e100`, **40GbE MAC & PHY**, 4 voies × 10,3125 Gbps, 64b/66b |
+| Port | **QSFP1** (bank B2R) : TX J4/G4/E4/C4, RX K2/H2/F2/D2, refclk **T7/T6** |
+| Fit | **18 366 cellules**, 12 999 registres, **3 min 49**, 0 erreur |
+| PLL | ATX `LCPLL_X202_Y72_N57`, 644,53125 → 5156,25 MHz |
+| Programmation | **4/4 cartes**, OpenOCD 6 MHz, 20 commandes SVF, **0 erreur** |
+
+**Ce qui bloque** : les deux ports de la NIC restent **down** (`carrier 0`, `physical_state Disabled`, `Link detected: no`) **avant comme après** la programmation. Aucun octet n'a circulé. L'hypothèse la plus probable est **côté NIC** : les cages ne semblent pas détecter les AOC (les deux ports sont `Disabled`, pas `Polling`). Je n'ai pas pu le vérifier : `ethtool -m` et `dmesg` demandent root sur Hauru.
+
+**Ce qu'il me faut de toi (2 minutes) :**
+1. Vérifier que les **deux AOC sont bien enfoncés à fond dans les cages de la NIC** (clic) — et le **sens A/B** s'il est marqué.
+2. Regarder les **LEDs des cartes** : LED0 = lanes deskewées, LED1 = TX stable ; si elles s'allument, la PHY émet et le problème est côté NIC.
+3. Si tu peux : `sudo ethtool -m p6p2 | head -20` et `sudo dmesg | grep -i mlx4 | tail`.
+
+**Deux réserves à connaître** : le bitstream est en **évaluation limitée** (l'IP 40G n'est pas dans la licence Quartus) — un ring durable demandera la licence ; et l'horloge client est à 125 MHz (suffisante pour le lien, pas pour 40 Gbps : il faudra 156,25 MHz pour le débit).
+
+**Commité** : [`rapport-ring-40g-phy.md`](reports/rapport-ring-40g-phy.md) + JSON, plan, backlog, roadmap, `en-cours` (9/9 portes vertes). Le design est dans `FPGA-Stratix-V/work/e40/`. Dès que le lien monte, j'enchaîne sur le **forwarding P0→P1 / P1→P0**, l'en-tête de routage et la NIC en nœud 0.
+
+### Tour 5 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [838 caractères tronqués]
+
+*24 appels d'outils.* Actions notables :
+
+- bash — Inspect the PHY→MAC status handshake
+- web_fetch
+- bash — List B1R refclk pins from IBIS
+- bash — Generate the two-port 40G Qsys system
+- bash — Rewrite and generate the two-port Qsys
+- bash — Fix Tcl and generate the two-port Qsys
+- bash — List remaining two-port Qsys ports
+- bash — Write the two-port top/QSF and synthesize
+- bash — Fix QSF syntax and re-run synthesis
+- bash — Fit the two-port 40G design
+- bash — Build and copy the two-port bitstream
+- bash — Program the two-port design and check both NIC ports
+- bash — Inspect the vendor reconfig subsystem
+- bash — Check reconfig bus connections and reco ports
+- … et 10 autres
+
+**Synthèse produite :**
+
+⏵ Commit du constat : trois bitstreams 40G, toujours aucun lien
 
 ## 3. Travail accompli
 
@@ -248,7 +297,7 @@ Prochaine étape logique : générer l'exemple 40GBASE-R et le fitter sur la Str
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 137 autres
+- … et 162 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -376,7 +425,7 @@ Prochaine étape logique : générer l'exemple 40GBASE-R et le fitter sur la Str
 
 ## 5. Erreurs rencontrées
 
-9 sorties en erreur ou divergentes. Les premières :
+11 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : total 28 -rw-r--r--. 1 stephane stephane 22400 10 déc 12:17 MANIFEST.md drwxr-xr-x. 1 stephane stephane    80  7 déc 15:18 cf85b524-9eaf-4fb6-9f6c-60e20a95c9bb drwxr-xr-x. 1 stephane stephane    80  7
 - **T1** : journal/sessions/72a69edf-037e-434b-9984-2b553012cf81: total 1808 drwxr-xr-x. 1 stephane stephane      80  7 déc 10:18 . drwxr-xr-x. 1 stephane stephane   22552  7 déc 15:17 .. -rw-r--r--. 1 stephane 
@@ -387,6 +436,8 @@ Prochaine étape logique : générer l'exemple 40GBASE-R et le fitter sur la Str
 - **T4** : Info: ******************************************************************* Info: Running Quartus Prime Convert_programming_file     Info: Version 21.1.1 Build 850 06/23/2022 SJ Standard Edition     Inf
 - **T4** : quartus_cpf [-h | --help[=<option|topic>] | -v] quartus_cpf -c [options] <input_file> <output_file> --- to convert file quartus_cpf -w <option_filename> --- to create option file for configuration dev
 - **T4** : Error: Quartus Prime Convert_programming_file was unsuccessful. 1 error, 0 warnings     Error: Peak virtual memory: 736 megabytes     Error: Processing ended: Fri Dec 11 07:59:39 2026     Error: Elaps
+- **T5** : alt_e40_e_reco alt_e40_e_reco.qip alt_e40_e_reco.v /home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/alt_e40_e_reco/alt_e40_e_reco.qip --- reco qsys instances --- Q= [exit 
+- **T5** : dfe_nios_top.v nios2_smg_regfile.hex nios2_smg.v --- dfe_nios_top ports --- 25:    input clk100, 26:    input rst100, 28:    input [NUM_LN-1:0] ena_train, // if any are high, cpu must have exclusive
 
 ## 6. Commits
 
@@ -396,4 +447,5 @@ Prochaine étape logique : générer l'exemple 40GBASE-R et le fitter sur la Str
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/implantation/plan-4-fpga-40g.md && git diff --cached --check; echo "[check $?]"; git commit -
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/implantation/plan-4-fpga-40g.md docs/pilotage/backlog/A5.4-fpga.md docs/pilotage/en-cours.md 
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/ring-40g-phy.json reports/rapport-ring-40g-phy.md reports/INDEX.md docs/pilotage/en-cours.
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -2; timeo
 

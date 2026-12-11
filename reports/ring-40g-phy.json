@@ -11,8 +11,18 @@
     "data_rate_mbps": 10312.5,
     "port": "QSFP1 (bank B2R)",
     "refclk_pin": "T7/T6 (REFCLK1B2R)",
-    "tx_pins": ["J4", "G4", "E4", "C4"],
-    "rx_pins": ["K2", "H2", "F2", "D2"]
+    "tx_pins": [
+      "J4",
+      "G4",
+      "E4",
+      "C4"
+    ],
+    "rx_pins": [
+      "K2",
+      "H2",
+      "F2",
+      "D2"
+    ]
   },
   "build": {
     "quartus": "21.1.1 Standard",
@@ -24,7 +34,12 @@
     "sof_bytes": 25070480,
     "svf_bytes": 53874157,
     "time_limited": true,
-    "atx_pll": {"location": "LCPLL_X202_Y72_N57", "refclk_mhz": 644.53125, "vco_mhz": 5156.25, "mode": 40}
+    "atx_pll": {
+      "location": "LCPLL_X202_Y72_N57",
+      "refclk_mhz": 644.53125,
+      "vco_mhz": 5156.25,
+      "mode": 40
+    }
   },
   "programmation": {
     "openocd": "0.12.0",
@@ -35,8 +50,16 @@
   "lien": {
     "nic": "Mellanox ConnectX-3 Pro MCX314A-BCCT",
     "ports": [
-      {"netdev": "p6p1", "carrier": 0, "physical_state": "Disabled"},
-      {"netdev": "p6p2", "carrier": 0, "physical_state": "Disabled"}
+      {
+        "netdev": "p6p1",
+        "carrier": 0,
+        "physical_state": "Disabled"
+      },
+      {
+        "netdev": "p6p2",
+        "carrier": 0,
+        "physical_state": "Disabled"
+      }
     ],
     "links_up": 0
   },
@@ -47,5 +70,33 @@
     "leds": "non observes",
     "dmesg": "non lisible sans root"
   },
-  "consequence": "Le MAC/PCS 40G tient dans la Stratix V et se programme sur 4/4 cartes ; le lien 40G n'est pas prouve ; verifier l'AOC cote NIC (enfoncement, sens A/B) et les LEDs des cartes"
+  "consequence": "Le MAC/PCS 40G tient dans la Stratix V et se programme sur 4/4 cartes ; le lien 40G n'est pas prouve ; verifier l'AOC cote NIC (enfoncement, sens A/B) et les LEDs des cartes",
+  "essais": [
+    {
+      "nom": "un port (QSFP1/B2R, T7/T6)",
+      "date": "2026-12-11 08:11",
+      "resultat": "0/2 liens"
+    },
+    {
+      "nom": "deux ports (QSFP0/B1R Y7/Y6 + QSFP1/B2R T7/T6)",
+      "date": "2026-12-11 08:35",
+      "resultat": "0/2 liens, fit 6:29"
+    },
+    {
+      "nom": "deux ports + alt_e40_e_reco",
+      "date": "2026-12-11 08:49",
+      "resultat": "0/2 liens, fit 4:13"
+    }
+  ],
+  "reconfig": {
+    "controleur": "alt_e40_e_reco",
+    "bus": "560/368",
+    "mgmt": "tire a zero (pas de maitre Avalon-MM)",
+    "auto_calibration": "non prouvee"
+  },
+  "hypotheses": [
+    "AOC non detecte cote NIC (physical_state Disabled sur les deux ports)",
+    "calibration des transceivers non declenchee (le controleur attend un maitre)",
+    "bitstream en evaluation limitee (IP 40G hors licence)"
+  ]
 }
