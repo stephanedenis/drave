@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 22.2 h |
-| Tours | 7 |
-| Messages | 313 |
-| Appels d'outils | 339 |
+| Durée | 22.5 h |
+| Tours | 8 |
+| Messages | 326 |
+| Appels d'outils | 350 |
 | Fichiers touchés | 10 |
-| Commandes | 260 |
+| Commandes | 271 |
 | Sous-agents | 0 |
-| Commits | 9 |
+| Commits | 11 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -37,6 +37,8 @@
 **Tour 6** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [558 caractères tronqués]
 
 **Tour 7** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [558 caractères tronqués]
+
+**Tour 8** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [558 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -312,7 +314,46 @@ Prochaine étape logique : générer l'exemple 40GBASE-R et le fitter sur la Str
 
 **Synthèse produite :**
 
-⏵ Résultat majeur : **la PHY 40G émet sur les deux ports** (T7/T6), le RX ne deskewe pas encore ; je consigne
+⏵ Round 3 : le VJTAG se lit, et **la PHY 40G émet sur les deux ports**
+
+**Deux percées ce round.**
+
+1. **Le protocole VJTAG est craqué** : `USER1` (`0x00E`) + DR **5 bits** = `(adresse << 3) | VIR`, puis `USER0` + DR 32 bits. Le hub donne **m = 3, n = 2**, le nœud VJTAG est à l'**adresse 1** ; un bitstream de contrôle **`0xDEADBEEF` est relu exactement**. L'état du PCS est désormais lisible **sans root et sans yeux**.
+
+2. **La PHY 40G émet** — première preuve matérielle :
+
+| port | refclk | `tx_lanes_stable` |
+|---|---|---|
+| QSFP1 / B2R | **T7/T6** | **1** |
+| QSFP0 / B1R | Y7/Y6 | 0 |
+| QSFP0 / B1R | AB6/AB5 | 0 |
+| QSFP0 / B1R | **T7/T6** | **1** |
+
+Les deux ports émettent avec la **même refclk T7/T6** (le B1R utilise la banque adjacente) ; Y7/Y6 et AB6/AB5 ne sont pas alimentées. C'est le verrou « la PHY est-elle vivante ? » levé.
+
+**Ce qui reste** : `lanes_deskewed = 0`. La faute locale de 1-3.1 est tombée quand le TX de 1-3.2 est monté — le partenaire est vu, mais les 4 voies ne s'alignent pas (pistes : ordre/polarité des voies, égalisation RX du DAC, carte partenaire). Et **deux ports sur une carte** échoue au fit : canaux d'un même triplet avec des contrôleurs de reconfiguration différents — il faut un contrôleur pour les 8 voies.
+
+**Commité** (`6dce53093`) : fiche, JSON, backlog, roadmap, `en-cours` ; revue et tableaux verts. Cards : 1-3.1 P1 VOD, 1-3.2 P0 VOD, les autres en P0. Le goal reste **actif** : prochain round, le deskew RX (polarité/lane/égalisation) ou le contrôleur 8 voies.
+
+### Tour 8 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [838 caractères tronqués]
+
+*11 appels d'outils.* Actions notables :
+
+- bash — Create the RX-polarity-inverted P1 variant
+- bash — Build the RX-inverted P1 design
+- bash — Get the RX polarity swap fit error
+- bash — Look for transceiver polarity controls in the generated IP
+- bash — Build the RX-polarity-inverted PCS variant
+- bash — Test RX polarity inversion on card 1
+- bash — Check the vendor RX equalization settings
+- bash — Check how the example initializes the MAC/PCS status
+- bash — Record the negative RX polarity test
+- bash — Commit the negative polarity test
+- bash — Trim en-cours and amend the commit
+
+**Synthèse produite :**
+
+⏵ L'inversion de polarité aggrave (faute locale) : la polarité était bonne. Je regarde l'égalisation RX de l'exemple
 
 ## 3. Travail accompli
 
@@ -373,7 +414,7 @@ Prochaine étape logique : générer l'exemple 40GBASE-R et le fitter sur la Str
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 220 autres
+- … et 231 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -501,7 +542,7 @@ Prochaine étape logique : générer l'exemple 40GBASE-R et le fitter sur la Str
 
 ## 5. Erreurs rencontrées
 
-14 sorties en erreur ou divergentes. Les premières :
+15 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : total 28 -rw-r--r--. 1 stephane stephane 22400 10 déc 12:17 MANIFEST.md drwxr-xr-x. 1 stephane stephane    80  7 déc 15:18 cf85b524-9eaf-4fb6-9f6c-60e20a95c9bb drwxr-xr-x. 1 stephane stephane    80  7
 - **T1** : journal/sessions/72a69edf-037e-434b-9984-2b553012cf81: total 1808 drwxr-xr-x. 1 stephane stephane      80  7 déc 10:18 . drwxr-xr-x. 1 stephane stephane   22552  7 déc 15:17 .. -rw-r--r--. 1 stephane 
@@ -517,6 +558,7 @@ Prochaine étape logique : générer l'exemple 40GBASE-R et le fitter sur la Str
 - **T6** : /sys/class/hwmon/hwmon0 name=nvme /sys/class/hwmon/hwmon1 name=nvme /sys/class/hwmon/hwmon10 name=coretemp /sys/class/hwmon/hwmon2 name=nvme /sys/class/hwmon/hwmon3 name=nvme /sys/class/hwmon/hwmon4 n
 - **T6** : Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line
 - **T7** : Error (11687): Channel TX0[2](n) is assigned to location PIN_N3, channel TX1[0](n) is assigned to location PIN_J3, however channels with different reconfiguration controllers cannot be placed in the s
+- **T8** : Error (14566): The Fitter cannot place 4 periphery component(s) due to conflicts with existing constraints (4 I/O pad(s)). Fix the errors described in the submessages, and then rerun the Fitter. The I
 
 ## 6. Commits
 
@@ -529,4 +571,6 @@ Prochaine étape logique : générer l'exemple 40GBASE-R et le fitter sur la Str
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -2; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/\*\*VJTAG\*\* en place, protocole à régler/**VJTAG** posé, protocole à régler/' docs/pilotage/en
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -2; timeo
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md") t = p.read_text() t = t.rep
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/\*\*RX non deskewé\*\* (polarité inversée : pire)/**RX non deskewé** (polarité inversée)/' docs/
 

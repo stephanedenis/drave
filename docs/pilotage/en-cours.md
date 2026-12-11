@@ -50,9 +50,8 @@
 
 ## Ce qui est en cours
 
-**A5.4 — la PHY 40G émet (11/12).** NIC x8, **2/2 down** ; rig `ssh rig`, 4/4 JTAG. MAC/PCS
-**alt_e40_e100** ; **VJTAG lu** (USER1+VIR, m=3 n=2) : **`tx_lanes_stable=1`** sur **QSFP0 et
-QSFP1** (refclk **T7/T6**) ; **RX non deskewé**. Deux ports/carte : fit refusé (reconfig
+**A5.4 — la PHY 40G émet (11/12).** NIC x8, 2/2 down ; rig `ssh rig`, 4/4 JTAG. MAC/PCS
+**alt_e40_e100** ; **VJTAG lu** (USER1+VIR, m3 n2) : **`tx_lanes_stable=1`** sur **QSFP0/1** (refclk **T7/T6**) ; **RX non deskewé** (polarité inversée). Deux ports/carte : fit refusé (reconfig
 partagée). [40G](../../reports/rapport-ring-40g-phy.md).
 [NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
 

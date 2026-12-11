@@ -6739,3 +6739,206 @@ en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -2; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/ring-40g-phy.json reports/rapport-ring-40g-phy.md reports/I … [1516 caractères tronqués]`
+
+  ```
+revue de documentation · 909 fiche(s) · 1393 JSON · 138 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 6dce53093] A5.4 — le VJTAG se lit (USER1 + VIR) et la PHY 40G émet sur les deux ports (tx_lanes_stable=1, refclk T7/T6) ; le RX ne deskewe pas encore
+ 11 files changed, 863 insertions(+), 35 deletions(-)
+6dce53093 A5.4 — le VJTAG se lit (USER1 + VIR) et la PHY 40G émet sur les deux ports (tx_lanes_stable=1, refclk T7/T6) ; le RX ne deskewe pas encore
+dbc43bc02 A5.4 — le registre d'état VJTAG est en place (marqueur 0xA5A5) mais le protocole du hub n'est pas lu ; la liaison 40G reste down (0/2)
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 3 : le VJTAG se lit, et **la PHY 40G émet sur les deux ports**
+
+**Deux percées ce round.**
+
+1. **Le protocole VJTAG est craqué** : `USER1` (`0x00E`) + DR **5 bits** = `(adresse << 3) | VIR`, puis `USER0` + DR 32 bits. Le hub donne **m = 3, n = 2**, le nœud VJTAG est à l'**adresse 1** ; un bitstream de contrôle **`0xDEADBEEF` est relu exactement**. L'état du PCS est désormais lisible **sans root et sans yeux**.
+
+2. **La PHY 40G émet** — première preuve matérielle :
+
+| port | refclk | `tx_lanes_stable` |
+|---|---|---|
+| QSFP1 / B2R | **T7/T6** | **1** |
+| QSFP0 / B1R | Y7/Y6 | 0 |
+| QSFP0 / B1R | AB6/AB5 | 0 |
+| QSFP0 / B1R | **T7/T6** | **1** |
+
+Les deux ports émettent avec la **même refclk T7/T6** (le B1R utilise la banque adjacente) ; Y7/Y6 et AB6/AB5 ne sont pas alimentées. C'est le verrou « la PHY est-elle vivante ? » levé.
+
+**Ce qui reste** : `lanes_deskewed = 0`. La faute locale de 1-3.1 est tombée quand le TX de 1-3.2 est monté — le partenaire est vu, mais les 4 voies ne s'alignent pas (pistes : ordre/polarité des voies, égalisation RX du DAC, carte partenaire). Et **deux ports sur une carte** échoue au fit : canaux d'un même triplet avec des contrôleurs de reconfiguration différents — il faut un contrôleur pour les 8 voies.
+
+**Commité** (`6dce53093`) : fiche, JSON, backlog, roadmap, `en-cours` ; revue et tableaux verts. Cards : 1-3.1 P1 VOD, 1-3.2 P0 VOD, les autres en P0. Le goal reste **actif** : prochain round, le deskew RX (polarité/lane/égalisation) ou le contrôleur 8 voies.
+
+
+## Tour 8
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 4/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 4 : le RX voit le partenaire mais ne s'aligne pas ; je teste l'inversion de polarité RX
+
+- **bash** `{"command": "cp -a ~/fpga-work/e40 ~/fpga-work/e40rxinv && cd ~/fpga-work/e40rxinv && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"ring_top.qsf\")\nt = p.read_text()\n# inverser P/N des 4 RX du QSFP1\nswaps = [(\"PIN_K2\",\"PIN_K1\"),(\"PIN_H2\",\"PIN_H1\"),(\"PIN_F2\",\"PIN_F1\"),(\"PIN_D2 … [304 caractères tronqués]`
+
+  ```
+set_location_assignment PIN_K1 -to "RX[0]"
+set_location_assignment PIN_K2 -to "RX[0](n)"
+set_location_assignment PIN_H1 -to "RX[1]"
+set_location_assignment PIN_H2 -to "RX[1](n)"
+set_location_assignment PIN_F1 -to "RX[2]"
+set_location_assignment PIN_F2 -to "RX[2](n)"
+set_location_assignment PIN_D1 -to "RX[3]"
+set_location_assignment PIN_D2 -to "RX[3](n)"
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to "RX[0]"
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to "RX[1]"
+set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to "RX[2]"
+set_instance_assignment -name IO_STANDARD "
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40rxinv && rm -rf output_files db incremental_db && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 900 quartus_map ring_top 2>&1 | grep -iE 'Error' | head -2; timeout 2400 quartus_fit ring_top 2>&1 | grep -iE 'Error|successful' | tail -1; ti … [340 caractères tronqués]`
+
+  ```
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40rxinv/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40rxinv/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+    Error: Total CPU time (on all processors): 00:00:53
+    Error: Total CPU time (on all processors): 00:00:00
+7657e4a551e33e7878547eff698794e4  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40rxinv && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 1200 quartus_fit ring_top 2>&1 | grep -iE 'error' | head -6", "description": "Get the RX polarity swap fit error", "timeoutMs": 1300000}`
+
+  ```
+Error (14566): The Fitter cannot place 4 periphery component(s) due to conflicts with existing constraints (4 I/O pad(s)). Fix the errors described in the submessages, and then rerun the Fitter. The Intel FPGA Knowledge Database may also contain articles with information on how to resolve this periphery placement failure. Review the errors and then visit the Knowledge Database at https://www.altera.com/support/support-resources/knowledge-base/search.html and search for this specific error message number.
+    Error (175019): Illegal constraint of I/O pad to the location PIN_F1
+        Error (16234): No legal location could be found out of 1 considered location(s).  Reasons why each location could not be used are summarized below:
+            Error (169290): Can't place differential I/O positive pin RX[2] at a differential I/O negative location F1(PAD_601) (1 location affected) File: /home/stephane/fpga-work/e40rxinv/ring_top.v Line: 6
+    Error (175019): Illegal constraint of I/O pad to the location PIN_D1
+        Error (16234): No legal location could be found out of 1 considered location(s).  Reasons why each location could not be used are summarized below:
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && grep -rn 'rx_polarity\\|tx_polarity' e40/synthesis/submodules --include='*.sv' --include='*.v' | head -12", "description": "Look for transceiver polarity controls in the generated IP"}`
+
+  ```
+e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv:367:       .pcs10g_tx_tx_polarity_inv       ("invert_disable"),
+e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv:427:       .pcs10g_rx_rx_polarity_inv           ("invert_disable"),
+e40/synthesis/submodules/sv_xcvr_custom_native.sv:546:          .pcs8g_rx_polarity_inversion    (INT_RX_POL_INV         ),
+e40/synthesis/submodules/sv_xcvr_custom_native.sv:581:          .pcs8g_tx_polarity_inversion    (INT_TX_POL_INV         ),
+e40/synthesis/submodules/sv_pcs.sv:121:		parameter pcs10g_rx_rx_polarity_inv = "<auto_single>", // invert_disable|invert_enable
+e40/synthesis/submodules/sv_pcs.sv:231:		parameter pcs10g_tx_tx_polarity_inv = "<auto_single>", // invert_disable|invert_enable
+e40/synthesis/submodules/sv_pcs.sv:314:		parameter pcs8g_rx_polarity_inversion = "<auto_single>", // dis_pol_inv|en_pol_inv
+e40/synthesis/submodules/sv_pcs.sv:387:		parameter pcs8g_tx_polarity_inversion = "<auto_single>", // dis_polinv|enable_polinv
+e40/synthesis/submodules/sv_pcs.sv:1065:			.pcs10g_rx_rx_polarity_inv(pcs10g_rx_rx_polarity_inv),
+e40/synthesis/submodules/sv_pcs.sv:1182:			.pcs10g_tx_tx_polarity_inv(pcs10g_tx_tx_polarity_inv),
+e40/synthesi
+… [231 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ La polarité RX est un paramètre du PCS : je l'inverse dans une copie et je rebuilde
+
+- **bash** `{"command": "cp -a ~/fpga-work/e40 ~/fpga-work/e40rxpol && cd ~/fpga-work/e40rxpol && sed -i 's/\\.pcs10g_rx_rx_polarity_inv           (\"invert_disable\")/.pcs10g_rx_rx_polarity_inv           (\"invert_enable\")/' e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv && grep -n 'pcs10g_rx_rx_polari … [682 caractères tronqués]`
+
+  ```
+427:       .pcs10g_rx_rx_polarity_inv           ("invert_enable"),
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40rxpol/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40rxpol/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+453b9571ded90be238e0e59f65c913e0  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 400 ssh rig 'printf \"1-3.1 P1 rxinv: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x … [571 caractères tronqués]`
+
+  ```
+1-3.1 P1 rxinv: programmed successfully
+STATUS 1-3.1 : STATUS = a5a50006
+STATUS 1-3.2 : STATUS = a5a50002
+  ```
+
+### 🤖 Assistant
+
+⏵ L'inversion de polarité aggrave (faute locale) : la polarité était bonne. Je regarde l'égalisation RX de l'exemple
+
+- **bash** `{"command": "Q=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/common_settings_sv.qsf; grep -iE 'XCVR_RX|CTLE|DFE|RX_EQ|EQUAL' $Q | head -15; echo '--- toutes les assignations XCVR ---'; grep -oE 'name XCVR_[A-Z_]+' $Q | sort -u", "description": "Check the vendor RX equalization set … [7 caractères tronqués]`
+
+  ```
+--- toutes les assignations XCVR ---
+name XCVR_TX_VOD
+  ```
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common; grep -nE 'status_(addr|write|writedata|read)' $D/alt_e40_packet_client.v | head -20; echo '--- top status usage ---'; grep -nE 'status_|reco_' ~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/alt_e40_avalon_top … [111 caractères tronqués]`
+
+  ```
+43:	input [15:0] status_addr,
+44:	input status_read,
+45:	input status_write,
+46:	input [31:0] status_writedata,
+47:	output reg [31:0] status_readdata,
+48:	output reg status_readdata_valid,
+327:reg status_addr_sel_r = 0;
+328:reg [5:0] status_addr_r = 0;
+330:reg status_read_r = 0, status_write_r = 0;
+331:reg [31:0] status_writedata_r = 0;
+334:initial status_readdata = 0;
+335:initial status_readdata_valid = 0;
+348:	status_addr_r <= status_addr[5:0];
+349:	status_addr_sel_r <= (status_addr[15:6] == {STATUS_ADDR_PREFIX[5:0], 4'b0});
+351:	status_read_r <= status_read;
+352:	status_write_r <= status_write;
+353:	status_writedata_r <= status_writedata;	
+354:	status_readdata_valid <= 1'b0;
+357:	if (status_read_r) begin
+358:		if (status_addr_sel_r) begin
+--- top status usage ---
+91:wire [15:0] status_addr;
+92:wire        status_read,status_write,status_readdata_valid_e40;
+93:wire [31:0] status_readdata_e40, status_writedata;
+178:    .status_addr(status_addr),
+179:    .status_read(status_read),
+180:    .status_write(status_write),
+181:    .status_writedata(status_writedata),
+182:    .status_readdata(status_readdata_e40),
+183:    .status_readdata_valid(status_readdata_valid_e40),
+216:wire    reco
+… [337 caractères tronqués]
+  ```
+
+- **bash** `{"command": "date; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport json, pathlib\np = pathlib.Path(\"reports/ring-40g-phy.json\")\nd = json.loads(p.read_text())\nd[\"phy\"][\"rx_polarite_inversee\"] = {\"essai\": \"pcs10g_rx_rx_polarity_inv = invert_enable\", \"result … [683 caractères tronqués]`
+
+  ```
+ven 11 déc 2026 11:03:09 EST
+fiche + JSON OK
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\")\nt = p.read_text()\nt = t.replace(\"NIC x8, **2/2 down** ; rig `ssh rig`, 4/4 JTAG.\", \"NIC x8, 2/2 down ; rig `ssh rig`, 4/4 JTAG.\")\nt = t.replace … [1483 caractères tronqués]`
+
+  ```
+en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[check 0]
+[s/v7 116b699bf] A5.4 — polarité RX inversée : négatif, la polarité d'origine était la bonne ; le RX ne deskewe toujours pas
+ 10 files changed, 276 insertions(+), 18 deletions(-)
+ create mode 100644 journal/2026-12-11/mesures.md
+116b699bf A5.4 — polarité RX inversée : négatif, la polarité d'origine était la bonne ; le RX ne deskewe toujours pas
+6dce53093 A5.4 — le VJTAG se lit (USER1 + VIR) et la PHY 40G émet sur les deux ports (tx_lanes_stable=1, refclk T7/T6) ; le RX ne deskewe pas encore
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/\\*\\*RX non deskewé\\*\\* (polarité inversée : pire)/**RX non deskewé** (polarité inversée)/' docs/pilotage/en-cours.md && python3 tools/verifie_en_cours.py 2>&1 | head -2; git add docs/pilotage/en-cours.md && git commit - … [160 caractères tronqués]`

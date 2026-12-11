@@ -125,7 +125,11 @@
       "tx_lanes_stable": 1,
       "lanes_deskewed": 0
     },
-    "conclusion": "les deux ports emettent avec la refclk T7/T6 ; le B1R utilise la refclk de la banque adjacente ; le RX ne deskewe pas encore"
+    "conclusion": "les deux ports emettent avec la refclk T7/T6 ; le B1R utilise la refclk de la banque adjacente ; le RX ne deskewe pas encore",
+    "rx_polarite_inversee": {
+      "essai": "pcs10g_rx_rx_polarity_inv = invert_enable",
+      "resultat": "local_fault=1, deskew 0 — la polarite d'origine etait correcte"
+    }
   },
   "deux_ports": {
     "fit": "echec",
