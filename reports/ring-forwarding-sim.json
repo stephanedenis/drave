@@ -3,9 +3,9 @@
   "rtl": "FPGA-Stratix-V/rtl/ring_node.sv",
   "testbench": "FPGA-Stratix-V/tb/tb_ring_node.sv",
   "simulateur": "Icarus Verilog 13.0 (paquet Debian extrait sans root)",
-  "cas": 8,
-  "passes": 8,
-  "compteurs": {"fwd": 5, "drop": 1, "local": 1, "bad": 1},
+  "cas": 9,
+  "passes": 9,
+  "compteurs": {"fwd": 6, "drop": 2, "local": 1, "bad": 1},
   "cas_detail": [
     {"id": 1, "attendu": "dst=2 ttl=5 -> forward P0->P1, ttl=4 hop=1", "obtenu": "PASS"},
     {"id": 2, "attendu": "dst=1 (soi) -> consomme, pas de TX, local=1", "obtenu": "PASS"},
@@ -14,8 +14,10 @@
     {"id": 5, "attendu": "P1->P0, 96 octets, ttl=4 hop=1", "obtenu": "PASS"},
     {"id": 6, "attendu": "EtherType 0x0800 -> transparent, pas de reecriture", "obtenu": "PASS"},
     {"id": 7, "attendu": "ttl=1 -> forward ttl=0", "obtenu": "PASS"},
-    {"id": 8, "attendu": "trame ring 16 octets -> bad, pas de TX", "obtenu": "PASS"}
+    {"id": 8, "attendu": "trame ring 16 octets -> bad, pas de TX", "obtenu": "PASS"},
+    {"id": 9, "attendu": "congestion : trame max 1536 o acceptee, suivante jetee (drop=2)", "obtenu": "PASS"}
   ],
+  "fifo": "64 battements, reservation d'une trame maximale (48) : la trame acceptee est entiere, la suivante est jetee et comptee (pas de troncature)",
   "bug_trouve": "la destination etait lue dans le mauvais nibble (byte16[3:0] au lieu de [7:4]) ; la simulation l'a revele, corrige",
-  "limites": ["simulation, pas le materiel", "buffer unique : une trame pendant TX occupe est perdue (non teste)", "FCS absent (ajoute par le MAC)"]
+  "limites": ["simulation, pas le materiel", "une trame max a la fois (FIFO 64, reservation 48)", "FCS absent (ajoute par le MAC)"]
 }

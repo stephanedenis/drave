@@ -831,7 +831,7 @@
 | [rapport-rig-acces-jtag.md](rapport-rig-acces-jtag.md) | Le rig est accessible — 4/4 cartes en JTAG après rebranchement du câble 2 |
 | [rapport-ring-40g-phy.md](rapport-ring-40g-phy.md) | Le 40G tient dans la Stratix V — 18 366 cellules, 4/4 cartes programmées, aucun lien |
 | [rapport-ring-chain-sim.md](rapport-ring-chain-sim.md) | Trois nœuds en chaîne : découverte, routage par destination et lien coupé — 4/4 |
-| [rapport-ring-forwarding-sim.md](rapport-ring-forwarding-sim.md) | Le nœud de ring passe 8/8 en simulation — forwarding, TTL et destination validés |
+| [rapport-ring-forwarding-sim.md](rapport-ring-forwarding-sim.md) | Le nœud de ring passe 9/9 en simulation — forwarding, TTL, destination et congestion |
 | [rapport-robustesse-produit.md](rapport-robustesse-produit.md) | B13 — la robustesse du produit : un surrogate ne plante plus, une entrée non-str est refusée |
 | [rapport-robustesse-semaine.md](rapport-robustesse-semaine.md) | J11.3 — les 50 textes libres : 0 plantage, 50/50 au schéma v2, 115 chevauchements en `alternative`, 0 en `filtrer` |
 | [rapport-roue.md](rapport-roue.md) | U2 — la roue : `drave-0.1.0-py3-none-any.whl`, installée hors du dépôt, les gold dedans |

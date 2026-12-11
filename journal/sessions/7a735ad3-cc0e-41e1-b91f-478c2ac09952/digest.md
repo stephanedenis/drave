@@ -9690,3 +9690,128 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/ring-chain-sim.json reports/rapport-ring-chain-sim.md repor … [1225 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 c3e192ffc] A5.4 — trois nœuds en chaîne : découverte [1,2,3], routage par destination et lien coupé, 4/4 en simulation
+ 13 files changed, 531 insertions(+), 27 deletions(-)
+ create mode 100644 reports/rapport-ring-chain-sim.md
+ create mode 100644 reports/ring-chain-sim.json
+c3e192ffc A5.4 — trois nœuds en chaîne : découverte [1,2,3], routage par destination et lien coupé, 4/4 en simulation
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && git add rtl/ring_node.sv tb/tb_ring_chain.sv && git commit -F - <<'EOF'\nRing — découverte : chaque nœud inscrit son ID (octet 22+hop) ; banc 3 nœuds 4/4\n\nring_node.sv : trame de type 1 (nibble bas de l'octet 14), l'ID du nœ … [489 caractères tronqués]`
+
+  ```
+[main ac15bdb] Ring — découverte : chaque nœud inscrit son ID (octet 22+hop) ; banc 3 nœuds 4/4
+ 2 files changed, 230 insertions(+), 1 deletion(-)
+ create mode 100644 tb/tb_ring_chain.sv
+ac15bdb Ring — découverte : chaque nœud inscrit son ID (octet 22+hop) ; banc 3 nœuds 4/4
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 13 : **la découverte passe 4/4** (liste [1,2,3], destination, lien coupé) et le banc 8/8 reste vert
+
+**La découverte est implémentée** : une trame diffuse (EtherType `0x88B5`, type 1) dont **chaque nœud inscrit son ID** à l'octet `22 + hop`, puis `hop+1` et `ttl−1`. La liste tient dans le premier beat (10 nœuds max).
+
+**Trois nœuds en chaîne, 4 cas sur 4** :
+
+| # | attendu | |
+|---|---|---|
+| 1 | découverte `dst=15, ttl=8` → liste **[1,2,3]**, `hop=3`, `ttl=5` | **PASS** |
+| 2 | `dst=2` → n1 forward, **n2 consomme**, n3 ne voit rien | **PASS** |
+| 3 | `dst=3` → n1, n2 forward, **n3 consomme** | **PASS** |
+| 4 | **lien n2→n3 coupé** → la découverte n'arrive pas à n3 | **PASS** |
+
+Compteurs : n1 fwd 4 ; n2 fwd 3 / local 1 ; n3 fwd 1 / local 1. Et le banc **8/8** (forward, TTL, diffusion, transparence, trame courte) **repasse 8/8** après l'ajout — non-régression vérifiée.
+
+**Limites** : simulation ; liste plafonnée à 10 nœuds (suffisant pour 5) ; chaîne logique sans MAC/PHY ni FCS.
+
+**Commits** : `c3e192ffc` (Qtrinet : fiche, JSON, état) et `ac15bdb` (dépôt FPGA : RTL + banc chaîne).
+
+Le goal reste **actif**. Il reste, dans l'ordre : le **lien 40G** (AOC côté NIC, carte des registres MAC/PCS) — le verrou ; le **ring 5 nœuds** réel ; le **FIFO de sortie** ; le protocole hôte.
+
+
+## Tour 18
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 14/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 14 : je remplace le buffer unique par un FIFO avec réservation de trame max, et je teste la congestion
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"rtl/ring_node.sv\")\nt = p.read_text()\nstart = t.index(\"module ring_chan\")\nend = t.index(\"// ring_node — deux canaux\")\nnew = '''module ring_chan #(\n    parameter [3 … [6016 caractères tronqués]`
+
+  ```
+FIFO OK
+23:    parameter int   MAXFRAME = 48
+98:    wire accept = (dec_now == DEC_FWD) && (count <= (MAXBEATS - MAXFRAME));
+99:    wire push_now = rx_valid && (rx_sop ? accept : cur_fwd);
+133:            if (push_now) begin
+140:            if (pop && !push_now)      count <= count - 1'b1;
+141:            else if (!pop && push_now) count <= count + 1'b1;
+146:    assign tx_valid = (count > 0);
+158:    parameter int   MAXFRAME = 48
+191:    ring_chan #(.NODE_ID(NODE_ID), .MAXBEATS(MAXBEATS), .MAXFRAME(MAXFRAME)) ch0 (
+200:    ring_chan #(.NODE_ID(NODE_ID), .MAXBEATS(MAXBEATS), .MAXFRAME(MAXFRAME)) ch1 (
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"rtl/ring_node.sv\")\nt = p.read_text()\nold = \"\"\"            end else if (rx_valid && rx_eop && cur_fwd) begin\n                cnt_fwd <= cnt_fwd + 16'd1;\n             … [1001 caractères tronqués]`
+
+  ```
+eop counters OK
+[iv 0]
+  PASS cas 6 (64 octets)
+  PASS cas 7 (64 octets)
+  compteurs : fwd=5 drop=1 local=1 bad=1
+RESULTAT: 8/8 cas PASS
+/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_node.sv:238: $finish called at 1492000 (1ps)
+  ```
+
+- **bash** `{"command": "cd /tmp/ring_sim && IV=~/iverilog/usr/bin; BASE=~/iverilog/usr/lib/x86_64-linux-gnu/ivl; timeout 120 $IV/iverilog -g2012 -B $BASE -o chain.vvp /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/rtl/ring_node.sv /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_chain. … [138 caractères tronqués]`
+
+  ```
+PASS cas 1 (64 octets)
+  compteurs n1 fwd=4 n2 fwd=3 local=1 n3 fwd=1 local=1
+RESULTAT: 4/4 cas PASS (dont lien coupe)
+/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_chain.sv:213: $finish called at 1388000 (1ps)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"tb/tb_ring_node.sv\")\nt = p.read_text()\n# 1) tableaux 1536\nt = t.replace(\"    reg [7:0] b   [0:255];\", \"    reg [7:0] b   [0:1535];\")\nt = t.replace(\"    reg [7:0]  … [1906 caractères tronqués]`
+
+  ```
+cas 9 OK
+[iv 0]
+  PASS cas 6 (64 octets)
+  PASS cas 7 (64 octets)
+  PASS cas 9 (1536 octets)
+  compteurs : fwd=6 drop=2 local=1 bad=1
+RESULTAT: 9/9 cas PASS
+/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_node.sv:257: $finish called at 2692000 (1ps)
+  ```
+
+### 🤖 Assistant
+
+⏵ **9/9 avec le FIFO et la congestion** : la trame max passe, la suivante est jetée sans troncature — je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/ring-forwarding-sim.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"rtl\": \"FPGA-Stratix-V/rtl/ring_node.sv\",\n  \"testbench\": \"FPGA-Stratix-V/tb/tb_ring_node.sv\",\n  \"simulateur\": \"Icarus Verilog 13.0 (paquet … [6782 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 1996 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/ring-forwarding-sim.json reports/rapport-ring-forwarding-si … [1200 caractères tronqués]`

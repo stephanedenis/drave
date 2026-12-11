@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 25.2 h |
-| Tours | 17 |
-| Messages | 467 |
-| Appels d'outils | 471 |
+| Durée | 25.3 h |
+| Tours | 18 |
+| Messages | 476 |
+| Appels d'outils | 478 |
 | Fichiers touchés | 13 |
-| Commandes | 383 |
+| Commandes | 390 |
 | Sous-agents | 0 |
-| Commits | 23 |
+| Commits | 25 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -57,6 +57,8 @@
 **Tour 16** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 17** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 18** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -683,7 +685,7 @@ Compteurs : **fwd 5, drop 1, local 1, bad 1**.
 
 ### Tour 17 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
 
-*7 appels d'outils.* Actions notables :
+*8 appels d'outils.* Actions notables :
 
 - bash — Add the discover append to the ring node
 - write `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_chain.sv`
@@ -692,10 +694,45 @@ Compteurs : **fwd 5, drop 1, local 1, bad 1**.
 - bash — Write the chain simulation fiche and JSON
 - bash — Update the state with the chain 4/4 result
 - bash — Commit the chain discovery simulation result
+- bash — Commit the discovery RTL and chain testbench
 
 **Synthèse produite :**
 
-⏵ La chaîne passe 4/4 (découverte, destination, lien coupé) ; je vérifie la non-régression du banc 8/8 puis je consigne
+⏵ Round 13 : **la découverte passe 4/4** (liste [1,2,3], destination, lien coupé) et le banc 8/8 reste vert
+
+**La découverte est implémentée** : une trame diffuse (EtherType `0x88B5`, type 1) dont **chaque nœud inscrit son ID** à l'octet `22 + hop`, puis `hop+1` et `ttl−1`. La liste tient dans le premier beat (10 nœuds max).
+
+**Trois nœuds en chaîne, 4 cas sur 4** :
+
+| # | attendu | |
+|---|---|---|
+| 1 | découverte `dst=15, ttl=8` → liste **[1,2,3]**, `hop=3`, `ttl=5` | **PASS** |
+| 2 | `dst=2` → n1 forward, **n2 consomme**, n3 ne voit rien | **PASS** |
+| 3 | `dst=3` → n1, n2 forward, **n3 consomme** | **PASS** |
+| 4 | **lien n2→n3 coupé** → la découverte n'arrive pas à n3 | **PASS** |
+
+Compteurs : n1 fwd 4 ; n2 fwd 3 / local 1 ; n3 fwd 1 / local 1. Et le banc **8/8** (forward, TTL, diffusion, transparence, trame courte) **repasse 8/8** après l'ajout — non-régression vérifiée.
+
+**Limites** : simulation ; liste plafonnée à 10 nœuds (suffisant pour 5) ; chaîne logique sans MAC/PHY ni FCS.
+
+**Commits** : `c3e192ffc` (Qtrinet : fiche, JSON, état) et `ac15bdb` (dépôt FPGA : RTL + banc chaîne).
+
+Le goal reste **actif**. Il reste, dans l'ordre : le **lien 40G** (AOC côté NIC, carte des registres MAC/PCS) — le verrou ; le **ring 5 nœuds** réel ; le **FIFO de sortie** ; le protocole hôte.
+
+### Tour 18 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*6 appels d'outils.* Actions notables :
+
+- bash — Rewrite ring_chan with a FIFO and max-frame reservation
+- bash — Fix the multi-beat counters and rerun the 8 cases
+- bash — Rerun the chain 4/4 with the FIFO
+- bash — Add the congestion test and run all 9 cases
+- bash — Update the forwarding fiche and state for 9/9
+- bash — Commit the FIFO 9/9 result
+
+**Synthèse produite :**
+
+⏵ **9/9 avec le FIFO et la congestion** : la trame max passe, la suivante est jetée sans troncature — je consigne
 
 ## 3. Travail accompli
 
@@ -759,7 +796,7 @@ Compteurs : **fwd 5, drop 1, local 1, bad 1**.
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 343 autres
+- … et 350 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -929,5 +966,7 @@ Compteurs : **fwd 5, drop 1, local 1, bad 1**.
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && git status --short rtl tb 2>&1 | head; git add rtl/ring_node.sv tb/tb_ring_node.sv 2>&1; git commit
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
+- cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && git add rtl/ring_node.sv tb/tb_ring_chain.sv && git commit -F - <<'EOF' Ring — découverte : chaque 
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 
