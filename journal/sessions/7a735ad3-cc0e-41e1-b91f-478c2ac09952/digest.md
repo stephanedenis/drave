@@ -7875,3 +7875,295 @@ refusé. [40G](../../reports/rapport-ring-40g-phy.md).
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\")\nt = p.read_text().replace(\"posé — statut direct lu, \", \"posé — \")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2>&1 | head -2; git ad … [193 caractères tronqués]`
+
+  ```
+en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ Date: Fri Dec 11 13:00:05 2026 -0500
+ 12 files changed, 273 insertions(+), 22 deletions(-)
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 8 : les écritures `status` ne donnent aucun lien ; la faute locale vient de l'absence de partenaire RX
+
+**Deux designs d'écriture testés** sur le bus `status` :
+
+1. **`0x3` sur 8 adresses candidates** (`0x000`, `0x004`, `0x008`, `0x00C`, `0x010`, `0x100`, `0x104`, `0x108`) ;
+2. **`0x00E01403`** (read-modify-write supposé : version + bits 0/1) sur `0x000` et `0x004`.
+
+**Résultat** : **aucun lien** — les deux ports NIC restent down, `lanes_deskewed = 0`. Les statuts restent `0xA5A50002` / `0xA5A50006`.
+
+**Explication de la faute locale** : quand les **quatre** cartes sont en P1, `local_fault = 1` sur les quatre — chaque P1 regarde le P0 du voisin, **non piloté** : c'est l'absence de partenaire RX, pas les écritures. (Quand une carte voisine était en P0, la faute tombait à 0.)
+
+**Le blocage restant** : la **carte des registres MAC/PCS** est inconnue — le guide constructeur n'est pas installé avec l'IP, et les PDF en ligne sont inaccessibles (403 Intel, contrôle anti-robot Mouser). Les écritures n'ont donc **pas de cible prouvée**. Pistes : vérifier l'engagement réel du loopback (`rx_seriallpbken` dynamique vs statique), retrouver le guide par une autre source, ou le **contrôle physique de l'AOC côté NIC** — toujours la seule lecture que je ne peux pas faire.
+
+**Commité** (`dde297a5f`, amendé) : fiche, JSON, backlog, roadmap, `en-cours` à 1 998 mots ; revue et tableaux verts. Le goal reste **actif**.
+
+
+## Tour 13
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 9/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 9 : la carte des registres est peut-être dans le RTL de l'IP ; je la cherche dans `rtl_src`
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/rtl_src; ls $D/mac $D/phy $D/top $D/common 2>/dev/null | head -30; echo '--- adresses/CSR ---'; grep -rnE 'localparam[^=]*ADDR|status_addr|csr_addr' $D/mac $D/phy $D/top 2>/dev/null | head -20", "description": "Inspect the IP RTL for r … [19 caractères tronqués]`
+
+  ```
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/rtl_src/common:
+alt_e40_lock_timer.v
+alt_e40_status_sync.v
+alt_e40_sticky_flag.v
+alt_e40_sync_arst.v
+alt_e40_user_mode_det.v
+mentor
+
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/rtl_src/mac:
+alt_e40_mac.ocp
+alt_e40_mac.v
+cadence
+common
+csr
+mentor
+rx
+synopsys
+tx
+
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/rtl_src/phy:
+aldec
+alt_e40_phy.v
+cadence
+csr
+mentor
+pcs
+pma_a10
+pma_siv
+pma_sv
+pma_sv_bridge
+--- adresses/CSR ---
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/rtl_src/phy/pma_sv_bridge/alt_e40_pma_sv_bridge.v:53:    input [15:0] status_addr,
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/rtl_src/phy/pma_sv_bridge/alt_e40_pma_sv_bridge.v:100:reg [15:0] status_addr_r;
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/rtl_src/phy/pma_sv_bridge/alt_e40_pma_sv_bridge.v:186:        status_addr_r <= 16'b0;
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/rtl_src/phy/pma_sv_bridge/alt_e40_pma_sv_bridge.v:192:        status_addr_r <= status_addr;
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/rtl_src/phy/pma_sv_brid
+… [3659 caractères tronqués]
+  ```
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/rtl_src; grep -rn 'PHY_ADDR_PREFIX\\|MAC_ADDR_PREFIX\\|RECO_ADDR_PREFIX' $D/top/*.v | head -10; echo '--- bridge ---'; sed -n '40,70p' $D/top/alt_e40_bridge.v; echo '--- loopback ---'; grep -rn 'loopback' $D/phy | head -10", "descripti … [57 caractères tronqués]`
+
+  ```
+--- bridge ---
+    output pma_arst_ST_out
+);
+
+// Status register bus
+assign status_readdata = status_mac_readdata | status_phy_readdata;
+assign status_readdata_valid = status_mac_readdata_valid | status_phy_readdata_valid;
+assign clk_status_mac = clk_status;
+assign status_mac_addr = status_addr;
+assign status_mac_read = status_read;
+assign status_mac_write = status_write;
+assign status_mac_writedata = status_writedata;
+assign clk_status_phy = clk_status;
+assign status_phy_addr = status_addr;
+assign status_phy_read = status_read;
+assign status_phy_write = status_write;
+assign status_phy_writedata = status_writedata;
+
+assign pma_arst_ST_out = pma_arst_ST;
+
+endmodule
+--- loopback ---
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/rtl_src/phy/pma_siv/alt_e40_phy_pma_siv.v:35:    input loopback,  // TX to RX serial loopback
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/rtl_src/phy/pma_siv/alt_e40_phy_pma_siv.v:76:// debug serial loopback
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/rtl_src/phy/pma_siv/alt_e40_phy_pma_siv.v:140:        // debug serial loopback
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/rtl_src/phy/pma
+… [91 caractères tronqués]
+  ```
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/rtl_src/phy; grep -rn 'csr_phy_loopback_serial' $D | head -6; echo '--- csr dir ---'; ls $D/csr | head; echo '--- adresses phy ---'; grep -rnE 'localparam|status_addr\\[' $D/csr/*.v 2>/dev/null | head -20", "description": "Locate the P … [26 caractères tronqués]`
+
+  ```
+--- csr dir ---
+alt_e40_frequency_monitor.v
+alt_e40_phy_csr.v
+alt_e40_status_cntr_sync.v
+alt_e40_sticky_flag_group.v
+--- adresses phy ---
+  ```
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/rtl_src/phy; grep -nE 'status_addr|loopback|LOOPBACK|localparam' $D/csr/alt_e40_phy_csr.v | head -30; echo '--- pma_sv loopback ---'; grep -rn 'loopback\\|seriallpbk' $D/pma_sv/*.v | head -10", "description": "Inspect the PHY CSR addre … [24 caractères tronqués]`
+
+  ```
+--- pma_sv loopback ---
+  ```
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/rtl_src; ls $D/phy/pma_sv | head; echo '--- loopback partout ---'; grep -rn 'loopback' $D --include='*.v' --include='*.sv' | head -12; echo '--- csr_phy ---'; grep -rn 'csr_phy' $D --include='*.v' --include='*.sv' | head -8", "descript … [45 caractères tronqués]`
+
+  ```
+alt_e40_phy_pma_sv.v
+--- loopback partout ---
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/rtl_src/kr4_sv/common_src/alt_e40_seq_sm.sv:56:                                   // stuck in ACKNOWLEDGE_DETECT - if loopback
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/rtl_src/kr4_sv/alt_e40_pma_sv_kr4.v:211:                                    // stuck in ACKNOWLEDGE_DETECT - if loopback
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/rtl_src/kr4_sv/alt_e40_pma_sv_kr4.v:994:    wire [LANES - 1 : 0] csr_phy_loopback_serial;    // to xcvr instance
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/rtl_src/kr4_sv/alt_e40_pma_sv_kr4.v:1334:        .csr_phy_loopback_serial          (csr_phy_loopback_serial),
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/rtl_src/kr4_sv/alt_e40_pma_sv_kr4.v:1412:        .rx_seriallpbken           (csr_phy_loopback_serial),
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/rtl_src/phy/pma_siv/alt_e40_phy_pma_siv.v:35:    input loopback,  // TX to RX serial loopback
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/rtl_src/phy/pma_siv/alt_e40_phy_pma_siv.v:76:
+… [867 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 9 : je cherche les réglages TX/RX (pré-emphase, CTLE) pour le DAC, absents de l'exemple
+
+- **bash** `{"command": "grep -rhoE 'XCVR_(TX|RX)_[A-Z_]+' ~/intelFPGA/21.1/quartus/common 2>/dev/null | sort -u | head -30", "description": "List the Quartus transceiver assignment names", "timeoutMs": 120000}`
+
+  ```
+(no output)
+  ```
+
+- **bash** `{"command": "timeout 90 grep -rl 'XCVR_TX_VOD' ~/intelFPGA/21.1/quartus 2>/dev/null | head -5; echo '---'; F=$(timeout 60 grep -rl 'XCVR_TX_VOD' ~/intelFPGA/21.1/quartus 2>/dev/null | head -1); [ -n \"$F\" ] && grep -ohE 'XCVR_[A-Z_]+' \"$F\" | sort -u | head -30", "description": "Find the transceiv … [49 caractères tronqués]`
+
+  ```
+/home/stephane/intelFPGA/21.1/quartus/linux64/libdb_acf.so
+---
+[stderr]
+grep: /home/stephane/intelFPGA/21.1/quartus/linux64/libdb_acf.so: binary file matches
+  ```
+
+- **bash** `{"command": "strings ~/intelFPGA/21.1/quartus/linux64/libdb_acf.so 2>/dev/null | grep -oE 'XCVR_[A-Z_]+' | sort -u | head -40", "description": "Extract the transceiver assignment names from the binary"}`
+
+  ```
+XCVR_A
+XCVR_ANALOG_SETTINGS_PROTOCOL
+XCVR_CHANNEL
+XCVR_CHANNELS
+XCVR_FAST_LOCK_MODE
+XCVR_GT_IO_PIN_TERMINATION
+XCVR_GT_RX_COMMON_MODE_VOLTAGE
+XCVR_GT_RX_CTLE
+XCVR_GT_RX_DC_GAIN
+XCVR_GT_RX_FORCE_VCO_CONST
+XCVR_GT_TX_COMMON_MODE_VOLTAGE
+XCVR_GT_TX_PRE_EMP_
+XCVR_GT_TX_PRE_EMP_INV_PRE_TAP
+XCVR_GT_TX_PRE_EMP_PRE_TAP
+XCVR_GT_TX_VOD_MAIN_TAP
+XCVR_IO_PIN_TERMINATION
+XCVR_RECONFIG
+XCVR_RECONFIG_AVMM_GROUP
+XCVR_RECONFIG_GROUP
+XCVR_REFCLK_PIN_TERMINATION
+XCVR_RX_ACGAIN_A
+XCVR_RX_ACGAIN_V
+XCVR_RX_ADCE_HSF_HFBW
+XCVR_RX_ADCE_RGEN_BW
+XCVR_RX_ADCE_RGEN_MODE
+XCVR_RX_BYPASS_EQ_STAGES_
+XCVR_RX_COMMON_MODE_VOLTAGE
+XCVR_RX_DC_GAIN
+XCVR_RX_DFE_PI_BW
+XCVR_RX_ENABLE_LINEAR_EQUALIZER_PCIEMODE
+XCVR_RX_EQ_BW_SEL
+XCVR_RX_EYEQ_BANDWIDTH
+XCVR_RX_INPUT_VCM_SEL
+XCVR_RX_LINEAR_EQUALIZER_CONTROL
+XCVR_RX_LINEAR_EQUALIZER_SETTING
+XCVR_RX_PMOS_GAIN_PEAK
+XCVR_RX_QPI_ENABLE
+XCVR_RX_SD_ENABLE
+XCVR_RX_SD_OFF
+XCVR_RX_SD_ON
+  ```
+
+### 🤖 Assistant
+
+⏵ J'essaie la pré-emphase TX et la CTLE RX (noms `XCVR_GT_*`) pour le DAC, sur les deux designs
+
+- **bash** `{"command": "for d in e40p0c e40; do cp -a ~/fpga-work/$d ~/fpga-work/${d}eq; done\nfor d in e40p0ceq e40eq; do cd ~/fpga-work/$d; python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"ring_top.qsf\")\nt = p.read_text()\nadd = \"\"\nfor i in range(4):\n    add += f'set_instance_assignment -name XCVR … [1073 caractères tronqués]`
+
+  ```
+8
+8
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40eq/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40eq/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+3091fea093c5eac232c2b75af94e3327  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40eq && grep -i 'XCVR_GT' output_files/ring_top.fit.rpt | head -6; echo \"[grep $?]\"; grep -i 'Ignored Assignments' -A 30 output_files/ring_top.fit.rpt | grep -iE 'XCVR|GT_' | head -6", "description": "Check if the EQ assignments were applied"}`
+
+  ```
+[grep 0]
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40p0ceq && rm -rf output_files db incremental_db && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 900 quartus_map ring_top 2>&1 | grep -iE 'Error' | head -2; timeout 2400 quartus_fit ring_top 2>&1 | grep -iE 'Error|successful' | tail -1; ti … [328 caractères tronqués]`
+
+  ```
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40p0ceq/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40p0ceq/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 276 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+96d359983831e75405e482f581255de3  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 900 ssh rig 'printf \"1-3.1 P1eq: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x0290 … [780 caractères tronqués]`
+
+  ```
+1-3.1 P1eq: programmed successfully
+1-3.2 P0eq: programmed successfully
+1-3.1 : STATUS = a5a50002
+1-3.2 : STATUS = a5a50002
+  ```
+
+### 🤖 Assistant
+
+⏵ Le RTL de l'IP contient les CSR : j'inspecte `alt_e40_phy_csr.v` et le CSR MAC pour la carte des registres
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/rtl_src; wc -l $D/phy/csr/alt_e40_phy_csr.v; head -40 $D/phy/csr/alt_e40_phy_csr.v; echo '--- adresses ---'; grep -nE 'localparam|addr|ADDR|16.h[0-9a-fA-F]' $D/phy/csr/alt_e40_phy_csr.v | head -40", "description": "Read the PHY CSR mod … [28 caractères tronqués]`
+
+  ```
+95 /home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/rtl_src/phy/csr/alt_e40_phy_csr.v
+��/  di���s�,�!g�X�������l'��ھ���r����pVFfj4��S(�5�4Hrp$��H0�J��wy9]t��QV!��5�h��`�6���;9ÅD#}|��1H���ї�6i읩�6����V�[�N+x.�;oT� �bCCR�n��!"��7�Jk
+��D����G��G��F����������zAO49��4��r�~2��u`���Q�9�h�����tdFM)f���a'(�*�S]Oޫ,UL�.	�3v����=�V�g1�efjl@@@�7<�<m���JЅ}^e�m��9�"�j�(��'�y0hT�T�B�qfz9߆��'�
+�x�p-�7zK�ёt��*��|\��	 <���z��OF�`�����ׯ�������9C��@��f�+�#&��\7|��K|�g�Mh莸?>��~�BM�D���'�g/s�a���z$5[ZՍ���]�6�m���'��u��t�I\36��������x���<m���z�]�3�_?���yC�0~�k�y1��=T��qд��]@5U������Ų���2Տ�\��{���J�����)"���`�vD���q�og~U���5V���'�B2CP���X���1�^�ir��qR)�̛���������Q}@l�t���&]0�W*-`b�g�D	��16��0�pGe�~��N/�������|�f��7mk��l��c�q���vYфrǔ��7�Z�f>B��@��q.؃�A�/�L�y��׭���(+�Z��8�nv��dX@�^�w�}=�v�uJ0}�r�����#��0mQ��Կ�i�4����/�|G�b�@���7���@\��� �m���T�bR�\�]=V�i�ʓh�.Ƃn�Ơ[�=�r�?!���V��6)K`C�З����"e[ꥠ�TK�.f(v����IC�ݟ��Oo"{x<ٶ�� ��k���g����t�sjiɀ�HS)$�|�v�~���TjI|�ֲ}���6z���v�n�׷4J�������3�rBx�i\��7<��+sB��N�Df��Fg�����n��vq_C��c%�� ��+�/>63u����ңnCob!Upm�?��W��5�Wd�
+R�G%�
+… [7466 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ La pré-emphase/CTLE ne change rien et le RTL des CSR de l'IP est **chiffré** — je consigne ce double négatif
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport json, pathlib\np = pathlib.Path(\"reports/ring-40g-phy.json\")\nd = json.loads(p.read_text())\nd[\"egalisation\"] = {\"tx_pre_tap\": 3, \"rx_ctle\": 6, \"vod\": 10, \"resultat\": \"0xA5A50002 (ld=0, lf=0) —  … [2567 caractères tronqués]`
+
+  ```
+fiche + JSON OK
+docs OK
+  en-cours · 2006 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '53,57p' docs/pilotage/en-cours.md", "description": "Read the paragraph to trim"}`
+
+  ```
+**A5.4 — PHY 40G émet, PCS non alignée (11/12).** NIC down ; rig 4/4 JTAG. **VJTAG lu** :
+**`tx_lanes_stable=1`** sur **QSFP0/1** (**T7/T6**) ; **RX non deskewé** (loopback invalide) ; **lecteur
+`status`** posé — **0x004 = 0x00E01400** ; **écritures** (0x3 ×8, 0x00E01403) et **EQ TX/RX** : aucun lien ; **CSR de l'IP chiffrés**. Deux
+ports : refusé. [40G](../../reports/rapport-ring-40g-phy.md).
+[NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\")\nt = p.read_text()\nt = t.replace(\"**RX non deskewé** (loopback invalide) ; **lecteur\\n`status`** posé — **0x004 = 0x00E01400**\",\n              \" … [1416 caractères tronqués]`

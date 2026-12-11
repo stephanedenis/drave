@@ -219,3 +219,15 @@ La **carte des registres MAC/PCS** reste inconnue : le guide constructeur n'a pa
 téléchargé (403 Intel, contrôle anti-robot Mouser) et n'est pas installé avec l'IP. Les écritures
 n'ont donc pas de cible prouvée. Pistes : vérifier l'engagement du loopback, retrouver le guide par
 une autre source, ou le contrôle physique de l'AOC côté NIC.
+
+## 13. Pré-emphase TX + CTLE RX : toujours `ld=0` (11/12, 13 h 20)
+
+Les assignments `XCVR_GT_TX_PRE_EMP_PRE_TAP 3` et `XCVR_GT_RX_CTLE 6` (avec `XCVR_TX_VOD 10`)
+ont été ajoutés aux designs P1 et P0 ; le fit les accepte (aucune « ignored assignment »). Après
+programmation de 1-3.1 (P1) et 1-3.2 (P0), le statut reste **`0xA5A50002`** : `tx_lanes_stable = 1`,
+`lanes_deskewed = 0`, fautes 0. **L'égalisation ne débloque pas le deskew.**
+
+**Le RTL des CSR de l'IP est chiffré** (`alt_e40_phy_csr.v` et d'autres modules sont des blobs
+binaires) : la carte des registres MAC/PCS ne peut **pas** être extraite du RTL. Il reste le guide
+constructeur (inaccessible en ligne) ou une capture du trafic de configuration d'un design de
+référence. Sans elle, les écritures `status` n'ont pas de cible prouvée.

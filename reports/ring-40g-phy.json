@@ -198,5 +198,13 @@
     },
     "faute_locale": "local_fault=1 quand les 4 cartes sont en P1 (pas de partenaire RX), pas attribuable aux ecritures",
     "carte_registres": "inconnue ; guide constructeur inaccessible (403/redirections)"
-  }
+  },
+  "egalisation": {
+    "tx_pre_tap": 3,
+    "rx_ctle": 6,
+    "vod": 10,
+    "resultat": "0xA5A50002 (ld=0, lf=0) — pas de deskew",
+    "assignments": "XCVR_GT_TX_PRE_EMP_PRE_TAP, XCVR_GT_RX_CTLE"
+  },
+  "csr_rtl": "les modules CSR de l'IP (alt_e40_phy_csr.v, ...) sont chiffres : carte des registres non extractible du RTL"
 }
