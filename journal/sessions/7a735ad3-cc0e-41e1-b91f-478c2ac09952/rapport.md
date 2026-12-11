@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 26.3 h |
-| Tours | 22 |
-| Messages | 537 |
-| Appels d'outils | 532 |
+| Durée | 27.0 h |
+| Tours | 23 |
+| Messages | 548 |
+| Appels d'outils | 541 |
 | Fichiers touchés | 13 |
-| Commandes | 441 |
+| Commandes | 450 |
 | Sous-agents | 0 |
-| Commits | 33 |
+| Commits | 35 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -67,6 +67,8 @@
 **Tour 21** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 22** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 23** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -893,7 +895,48 @@ Selon la **SFF-8636 Table 6-17**, le bit 3 de l'octet 131 est bien le **40GBASE-
 
 **Synthèse produite :**
 
-⏵ **La carte des registres est retrouvée** (`mgmt_memory_map.sv`) ; les deux lectures MIF rendent 0 — je consigne la carte et le négatif
+⏵ Round 18 : **la carte des registres 40G est retrouvée** — et les deux chemins de lecture rendent 0
+
+**La trouvaille** : le package `mgmt_memory_map.sv` de l'exemple (en clair) donne la carte complète :
+
+| registre | adresse | sens |
+|---|---|---|
+| loopback série (PHY / PMA) | **6 / 97** | boucle TX→RX |
+| calibration PDN / **PLL locked** | 33 / **34** | verrou de la PLL |
+| reset ctrl stat | 66 | bits TX/RX digital reset |
+| **signal detect** | **99** | le RX voit-il un signal ? |
+| lock to data / ref | 100-103 | verrouillage CDR |
+| **PCS10G status** | **130** | block lock, HI_BER, **RX data ready** |
+| PCS10G count status | 131 | compteurs |
+
+**Les lectures** :
+1. via le **bus status** au préfixe reconfig (`0x0E1` loopback, `0x0E3` signal detect, `0x0A2` PLL…) → **tous 0** ;
+2. via le **`reconfig_mgmt` du contrôleur** (`0x61`, `0x63`, `0x22`…) → **tous 0** ;
+3. le **statut direct** lit `0xA5A50002` — le scan VJTAG fonctionne, les zéros viennent du reconfig, pas du scan.
+
+**Les hypothèses** : dans `alt_e40_phy_pma_sv.v`, l'instance low-latency PHY a son `reconfig_mgmt_address()` **terminé** — le bridge n'est peut-être pas relié ; le protocole `waitrequest`/`readdata` ; l'adressage **7 bits** du port, alors que le PCS est à **128+** (hors de portée du bridge).
+
+**La suite** : exposer `ridx`/`wrq` pour voir où le FSM bloque, brancher le bridge sur le contrôleur, puis **écrire le loopback 97** et relire `lanes_deskewed` — le test PCS décisif.
+
+**Commité** (`e9b14a7dd`) : fiche, JSON, backlog, roadmap, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif**.
+
+### Tour 23 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*9 appels d'outils.* Actions notables :
+
+- bash — Read the MIF with a fixed 16-cycle wait
+- bash — Expose the FSM state and read the debug register
+- bash — Fix the reset ordering and read the MIF again
+- bash — Check whether the 125 MHz clock is alive
+- bash — Inspect the IDT clock generator configuration code
+- bash — Write the dead-clock fiche and update the state
+- bash — Read the current A5.4 paragraph
+- bash — Commit the dead-clock root cause
+- bash — Trim to budget and amend
+
+**Synthèse produite :**
+
+⏵ **Cause racine du lien** : `CLK_125M` morte → la PCS/MAC en reset depuis toujours — je consigne
 
 ## 3. Travail accompli
 
@@ -957,7 +1000,7 @@ Selon la **SFF-8636 Table 6-17**, le bit 3 de l'octet 131 est bien le **40GBASE-
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 401 autres
+- … et 410 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1137,5 +1180,7 @@ Selon la **SFF-8636 Table 6-17**, le bit 3 de l'octet 131 est bien le **40GBASE-
 - cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && cp ~/fpga-work/i2cq/ring_top.v rtl/i2c_qsfp.sv && git add rtl/i2c_qsfp.sv && git commit -F - <<'EOF
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/ ; rig 4\/4 JTAG\././' docs/pilotage/en-cours.md && python3 tools/verifie_en_cours.py 2>&1 | hea
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib def repl(path, old, new):     p = pathlib.Path(path); t = p.read_text()  
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 

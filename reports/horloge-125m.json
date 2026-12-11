@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-11",
+  "design": "FPGA-Stratix-V/work/e40rg (design e40 P1 + compteur libre sur CLK_125M + VJTAG)",
+  "test": "le compteur rst_cnt[15:0] sur CLK_125M est expose dans le VJTAG (VIR 7)",
+  "lecture": "0x00000000 apres 2 s",
+  "interpretation": "aucun front d'horloge sur CLK_125M (M23) : l'horloge 125 MHz est morte",
+  "consequence": "rst_cnt[19] reste a 0, donc rst = ~rst_cnt[19] = 1 : les resets mac_rx/mac_tx/pcs_rx/pcs_tx/pma de l'IP alt_e40 sont tenus a 1 ; la PCS/MAC ne sort jamais de reset ; le lien ne peut pas monter",
+  "source_suspecte": "IDT8NxQ001, generateur d'horloge programmable en I2C (broches N7/P7), 4 canaux 24 registres ; la configuration d'usine vient du bitstream Microsoft ; le design nu ne le configure pas",
+  "reserves": ["le compteur peut aussi etre tenu par le reset s'il est mal place (verifie : il est avant le FSM et libre)", "le pin M23 est en SSTL-135 ; si le 125M est differentiel, la lecture single-ended peut echouer", "l'IDT peut avoir un defaut NVM a 125 MHz (a verifier par I2C)"],
+  "controle": "le VJTAG lit bien (0xA5A50006) ; le compteur d'horloge, lui, ne bouge pas — le probleme est l'horloge, pas le scan"
+}

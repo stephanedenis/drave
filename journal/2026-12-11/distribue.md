@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (12)
+## Commits du jour (14)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -20,15 +20,19 @@
 | 13:47 | `c3e192ffc` | A5.4 — trois nœuds en chaîne : découverte [1,2,3], routage par destination et lien coupé, 4/4 en simulation | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+10) |
 | 13:52 | `cc8bbcb7e` | A5.4 — FIFO et congestion : le nœud de ring passe 9/9 en simulation | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+10) |
 | 14:22 | `bcdbbc5aa` | A5.4 — le NIC ne voit pas le lien : ports admin UP, sans carrier, phys_state Disabled | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+10) |
+| 14:50 | `e9b14a7dd` | A5.4 — la carte des registres 40G est retrouvée (mgmt_memory_map) ; les lectures MIF via le status et via le reco rendent 0 | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+10) |
+| 15:31 | `74d27fe95` | A5.4 — l'horloge 125 MHz est morte : la PCS/MAC tenue en reset, cause racine du lien | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+10) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 26.3 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 27.0 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
 - [reports/INDEX.md](../../reports/INDEX.md)
+- [reports/rapport-horloge-125m.md](../../reports/rapport-horloge-125m.md)
 - [reports/rapport-nic-etat-ports.md](../../reports/rapport-nic-etat-ports.md)
+- [reports/rapport-registres-reconfig.md](../../reports/rapport-registres-reconfig.md)
 - [reports/rapport-ring-40g-phy.md](../../reports/rapport-ring-40g-phy.md)
 - [reports/rapport-ring-chain-sim.md](../../reports/rapport-ring-chain-sim.md)
 - [reports/rapport-ring-forwarding-sim.md](../../reports/rapport-ring-forwarding-sim.md)

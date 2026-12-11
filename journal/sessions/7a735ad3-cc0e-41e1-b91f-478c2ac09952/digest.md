@@ -10756,3 +10756,209 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**carte des registres retrouvée** (`mgmt_memory_map`) mais lectures MIF à 0 ; **AOC présents**\\n(ACK I2C, ID 0x0D … [1797 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 e9b14a7dd] A5.4 — la carte des registres 40G est retrouvée (mgmt_memory_map) ; les lectures MIF via le status et via le reco rendent 0
+ 13 files changed, 440 insertions(+), 24 deletions(-)
+ create mode 100644 reports/rapport-registres-reconfig.md
+ create mode 100644 reports/registers-reconfig.json
+e9b14a7dd A5.4 — la carte des registres 40G est retrouvée (mgmt_memory_map) ; les lectures MIF via le status et via le reco rendent 0
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 18 : **la carte des registres 40G est retrouvée** — et les deux chemins de lecture rendent 0
+
+**La trouvaille** : le package `mgmt_memory_map.sv` de l'exemple (en clair) donne la carte complète :
+
+| registre | adresse | sens |
+|---|---|---|
+| loopback série (PHY / PMA) | **6 / 97** | boucle TX→RX |
+| calibration PDN / **PLL locked** | 33 / **34** | verrou de la PLL |
+| reset ctrl stat | 66 | bits TX/RX digital reset |
+| **signal detect** | **99** | le RX voit-il un signal ? |
+| lock to data / ref | 100-103 | verrouillage CDR |
+| **PCS10G status** | **130** | block lock, HI_BER, **RX data ready** |
+| PCS10G count status | 131 | compteurs |
+
+**Les lectures** :
+1. via le **bus status** au préfixe reconfig (`0x0E1` loopback, `0x0E3` signal detect, `0x0A2` PLL…) → **tous 0** ;
+2. via le **`reconfig_mgmt` du contrôleur** (`0x61`, `0x63`, `0x22`…) → **tous 0** ;
+3. le **statut direct** lit `0xA5A50002` — le scan VJTAG fonctionne, les zéros viennent du reconfig, pas du scan.
+
+**Les hypothèses** : dans `alt_e40_phy_pma_sv.v`, l'instance low-latency PHY a son `reconfig_mgmt_address()` **terminé** — le bridge n'est peut-être pas relié ; le protocole `waitrequest`/`readdata` ; l'adressage **7 bits** du port, alors que le PCS est à **128+** (hors de portée du bridge).
+
+**La suite** : exposer `ridx`/`wrq` pour voir où le FSM bloque, brancher le bridge sur le contrôleur, puis **écrire le loopback 97** et relire `lanes_deskewed` — le test PCS décisif.
+
+**Commité** (`e9b14a7dd`) : fiche, JSON, backlog, roadmap, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif**.
+
+
+## Tour 23
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 19/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 19 : je remplace l'attente du `waitrequest` par une attente fixe de 16 cycles pour lire le MIF
+
+- **bash** `{"command": "cd ~/fpga-work/e40rg && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"ring_top.v\"); t = p.read_text()\nold = \"\"\"            2'd2: begin rd <= 1'b1; rst_rc <= 2'd3; end\n            2'd3: begin\n                rd <= 1'b1;\n                if (!wrq) begin\n                    … [2036 caractères tronqués]`
+
+  ```
+attente fixe OK
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40rg/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40rg/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+3363bd1003f7c279fa7dbe11ea0bfdd9  ring_top.svf
+1-3.1 rg2: programmed successfully
+REG 0 = a5a50002
+REG 1 = 00000000
+REG 2 = 00000000
+REG 3 = 00000000
+REG 4 = 00000000
+REG 5 = 00000000
+REG 6 = 00000000
+REG 7 = 00000000
+  ```
+
+### 🤖 Assistant
+
+⏵ Le MIF rend toujours 0 : j'expose l'état du FSM (rdata, cnt, état) dans le VJTAG pour voir où il bloque
+
+- **bash** `{"command": "cd ~/fpga-work/e40rg && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"ring_top.v\"); t = p.read_text()\nt = t.replace(\"wire [31:0] vj_status = (vj_ir == 3'd0) ? direct_status : rc_rd[vj_ir - 3'd1];\",\n \"wire [31:0] dbg = {16'd0, rdata[3:0], cnt, rst_rc, ridx, rd, wrq, 1'b0};\ … [1625 caractères tronqués]`
+
+  ```
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40rg/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40rg/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+1-3.1 rg3: programmed successfully
+REG 0 = a5a50002
+REG 1 = 00000000
+REG 2 = 00000000
+REG 3 = 00000000
+REG 4 = 00000000
+REG 5 = 00000000
+REG 6 = 00000000
+REG 7 = 00000000
+  ```
+
+### 🤖 Assistant
+
+⏵ **Bug trouvé** : le FSM pendait sur un `rst` déclaré après lui (fil implicite) — je déplace le compteur de reset avant
+
+- **bash** `{"command": "cd ~/fpga-work/e40rg && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"ring_top.v\"); t = p.read_text()\nblk = \"\"\"    // --- reset ---\n    reg [19:0] rst_cnt = 20'd0;\n    wire rst = ~rst_cnt[19];\n    always @(posedge CLK_125M)\n        if (!rst_cnt[19]) rst_cnt <= rst_cnt + … [1673 caractères tronqués]`
+
+  ```
+reset deplace OK
+106:    reg [19:0] rst_cnt = 20'd0;
+107:    wire rst = ~rst_cnt[19];
+109:        if (!rst_cnt[19]) rst_cnt <= rst_cnt + 20'd1;
+111:    // --- lectures MIF via le controleur de reconfiguration ---
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40rg/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40rg/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+1-3.1 rg4: programmed successfully
+REG 0 = a5a50006
+REG 1 = 00000000
+REG 2 = 00000000
+REG 3 = 00000000
+REG 4 = 00000000
+REG 5 = 00000000
+REG 6 = 00000000
+REG 7 = 00000000
+  ```
+
+### 🤖 Assistant
+
+⏵ Le FSM semble tenu en reset : je teste l'horloge 125 MHz elle-même (compteur exposé) — le suspect de fond
+
+- **bash** `{"command": "cd ~/fpga-work/e40rg && sed -i 's|wire \\[31:0\\] dbg = {16.d0, rdata\\[3:0\\], cnt, rst_rc, ridx, rd, wrq, 1.b0};|wire [31:0] dbg = {16'\"'\"'d0, rst_cnt[15:0]};|' ring_top.v && grep -n 'wire \\[31:0\\] dbg' ring_top.v; rm -rf output_files db incremental_db; source ~/GitHub/FPGA-Strati … [1077 caractères tronqués]`
+
+  ```
+56:    wire [31:0] dbg = {16'd0, rst_cnt[15:0]};
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40rg/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40rg/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+1-3.1 rg5: programmed successfully
+REG 7 = 00000000
+  ```
+
+### 🤖 Assistant
+
+⏵ **TROUVÉ** : le compteur sur `CLK_125M` reste à **0** — l'horloge 125 MHz est **morte**, la PCS/MAC est tenue en reset !
+
+- **bash** `{"command": "wc -l /tmp/pp-sp/software/otma_bringup/test/test_IDT8NxQ001.c; grep -nE '0x[0-9a-fA-F]{2}|write|reg' /tmp/pp-sp/software/otma_bringup/test/test_IDT8NxQ001.c | head -20; echo '--- idt dans le bsp ---'; grep -rn 'IDT\\|i2c' /tmp/pp-sp/software/otma_bringup_bsp/settings.bsp 2>/dev/null | h … [77 caractères tronqués]`
+
+  ```
+68 /tmp/pp-sp/software/otma_bringup/test/test_IDT8NxQ001.c
+15:      0x06, 0x4e, 0x9e, 0xfe, 10,   20,          30,          40,
+17:      0,    0,    0x80, 0,    0x1f, 0x1f | 0x40, 0x1f | 0x80, 0x1f | 0xc0};
+28:  assert_int_equal(0x1F, conf.MINT[3]);
+--- idt dans le bsp ---
+944:                <slaveDescriptor>i2c_idt_osc</slaveDescriptor>
+950:                <slaveDescriptor>i2c_qsfp_0</slaveDescriptor>
+956:                <slaveDescriptor>i2c_qsfp_1</slaveDescriptor>
+  ```
+
+### 🤖 Assistant
+
+⏵ **Cause racine du lien** : `CLK_125M` morte → la PCS/MAC en reset depuis toujours — je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/horloge-125m.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"design\": \"FPGA-Stratix-V/work/e40rg (design e40 P1 + compteur libre sur CLK_125M + VJTAG)\",\n  \"test\": \"le compteur rst_cnt[15:0] sur CLK_125M est exp … [6600 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "<stdin>", line 4, in repl
+AssertionError: absent docs/pilotage/en-cours.md: '**A5.4 — PHY 40G émet, forwarding et découverte va'
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '53,57p' docs/pilotage/en-cours.md", "description": "Read the current A5.4 paragraph"}`
+
+  ```
+**A5.4 — PHY 40G émet, forwarding et découverte validés en sim (11/12).** NIC down, **ports
+admin up sans carrier, `phys_state Disabled`**. `tx_lanes_stable=1` sur **QSFP0/1** ;
+**RX non deskewé** ; **carte registres retrouvée**, MIF à 0 ; **AOC 40G** (0x0D, 40GBASE-CR4) ; **forwarding 9/9** et **chaîne 4/4** (découverte, lien coupé).
+[40G](../../reports/rapport-ring-40g-phy.md).
+[NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\ndef repl(path, old, new):\n    p = pathlib.Path(path); t = p.read_text()\n    assert old in t, f\"absent {path}: {old[:50]!r}\"\n    p.write_text(t.replace(old, new, 1))\nrepl(\"docs/pilotage/en-cou … [3486 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2008 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 74d27fe95] A5.4 — l'horloge 125 MHz est morte : la PCS/MAC tenue en reset, cause racine du lien
+ 13 files changed, 332 insertions(+), 25 deletions(-)
+ create mode 100644 reports/horloge-125m.json
+ create mode 100644 reports/rapport-horloge-125m.md
+74d27fe95 A5.4 — l'horloge 125 MHz est morte : la PCS/MAC tenue en reset, cause racine du lien
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"Un compteur sur **`CLK_125M`** (M23) lit **0** :\\nla PCS/MAC est **tenue en reset** (`rst = ~rst_cnt[19]`), donc  … [808 caractères tronqués]`

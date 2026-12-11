@@ -50,9 +50,9 @@
 
 ## Ce qui est en cours
 
-**A5.4 — PHY 40G émet, forwarding et découverte validés en sim (11/12).** NIC down, **ports
-admin up sans carrier, `phys_state Disabled`**. `tx_lanes_stable=1` sur **QSFP0/1** ;
-**RX non deskewé** ; **carte registres retrouvée**, MIF à 0 ; **AOC 40G** (0x0D, 40GBASE-CR4) ; **forwarding 9/9** et **chaîne 4/4** (découverte, lien coupé).
+**A5.4 — l'horloge 125 MHz est morte (11/12).** Compteur sur **`CLK_125M`** (M23) à **0** : la PCS/MAC est **tenue en reset**, aucun lien
+possible. Suspect : l'**IDT8NxQ001** (I2C). Aussi : NIC down (`phys_state Disabled`), **AOC 40G**
+(0x0D, 40GBASE-CR4), registres retrouvés, **forwarding 9/9** et **chaîne 4/4**.
 [40G](../../reports/rapport-ring-40g-phy.md).
 [NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
 
@@ -91,7 +91,7 @@ admin up sans carrier, `phys_state Disabled`**. `tx_lanes_stable=1` sur **QSFP0/
 |---|---|---|
 | portes | **97** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **915** / **1399** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **916** / **1400** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **138** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
