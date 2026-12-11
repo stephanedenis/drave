@@ -5,20 +5,20 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**16 commits** · **1 session(s)** · **2 thème(s)**
+**17 commits** · **1 session(s)** · **2 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | distribue | 11 | [distribue.md](distribue.md) |
-| mesures | 5 | [mesures.md](mesures.md) |
+| mesures | 6 | [mesures.md](mesures.md) |
 
 ## Sessions DSH
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 25.5 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 25.7 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -40,6 +40,7 @@
 | 13:43 | `476331cdc` | A5.4 — le nœud de ring passe 8/8 en simulation (Icarus 13) : forwarding, TTL, destination, diffusion, transparence, trame courte ; un bug de nibble trouvé et corrigé |
 | 13:47 | `c3e192ffc` | A5.4 — trois nœuds en chaîne : découverte [1,2,3], routage par destination et lien coupé, 4/4 en simulation |
 | 13:52 | `cc8bbcb7e` | A5.4 — FIFO et congestion : le nœud de ring passe 9/9 en simulation |
+| 14:06 | `1f07762cd` | A5.4 — les deux modules QSFP répondent en I2C (ACK 0xA0) : les AOC sont présents au bout FPGA, le NIC reste down |
 
 ## Le récit de la journée (écrit à la main)
 

@@ -1,9 +1,12 @@
 # Les deux modules QSFP répondent en I2C — les AOC sont présents au bout FPGA
 
 > **Le chiffre.** Un maître I2C lit l'adresse **0xA0** des deux cages QSFP : **les deux
-> répondent (ACK)**. Le statut VJTAG lu est `0x29694003` — les **deux bits d'ACK** (bits 0 et 1)
-> valent `1`. Les AOC sont donc **présents au bout FPGA**. Le marqueur `0xA5A5` apparaît décalé de
-> 2 bits (`0x2969`), à corriger.
+> répondent (ACK)**. Les AOC sont donc **présents au bout FPGA**.
+>
+> **Correction (11/12, 15 h).** Le « décalage de 2 bits » n'était pas la lecture VJTAG : mon
+> statut était une concaténation de **30 bits** (`{16'hA5A5, 12'd0, ack[1], ack[0]}`), le marqueur
+> se retrouvait aux bits 29:14. Corrigé en 32 bits : le statut se lit `0xA50D0D03`. Les ACK étaient
+> bons.
 >
 > **Ligne de roadmap** : A5.4 · **JSON** : [`i2c-qsfp.json`](i2c-qsfp.json) ·
 > **RTL** : `FPGA-Stratix-V/rtl/i2c_qsfp.sv` · **QSF** : `FPGA-Stratix-V/syn/i2c_qsfp.qsf`.

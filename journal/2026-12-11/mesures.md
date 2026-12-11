@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (5)
+## Commits du jour (6)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -13,13 +13,16 @@
 | 12:19 | `2505476e9` | Revue — le loopback PMA du round 5 n'était pas engagé (fit : Serializer Loopback Off) : le test est invalide, l'init de la PCS reste une hypothèse | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+6) |
 | 12:33 | `97aba36bc` | A5.4 — statut direct lu (VIR 0, 0xA5A50002) et version à 0x004 = 0x00E01400 ; loopback toujours ld=0, engagement non prouvé | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+9) |
 | 13:26 | `392c00e9f` | A5.4 — pré-emphase TX + CTLE RX : toujours ld=0 ; le RTL des CSR de l'IP est chiffré | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+9) |
+| 14:06 | `1f07762cd` | A5.4 — les deux modules QSFP répondent en I2C (ACK 0xA0) : les AOC sont présents au bout FPGA, le NIC reste down | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+10) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 25.5 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 25.7 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
+- [reports/INDEX.md](../../reports/INDEX.md)
+- [reports/rapport-i2c-qsfp.md](../../reports/rapport-i2c-qsfp.md)
 - [reports/rapport-ring-40g-phy.md](../../reports/rapport-ring-40g-phy.md)
 
 <!-- notes -->

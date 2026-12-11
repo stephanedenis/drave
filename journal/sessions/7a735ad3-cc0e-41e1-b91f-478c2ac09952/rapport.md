@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 25.5 h |
-| Tours | 19 |
-| Messages | 501 |
-| Appels d'outils | 502 |
+| Durée | 25.7 h |
+| Tours | 20 |
+| Messages | 512 |
+| Appels d'outils | 511 |
 | Fichiers touchés | 13 |
-| Commandes | 413 |
+| Commandes | 420 |
 | Sous-agents | 0 |
-| Commits | 28 |
+| Commits | 29 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -61,6 +61,8 @@
 **Tour 18** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 19** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 20** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -774,7 +776,41 @@ Le goal reste **actif**. La simulation est maintenant solide (forwarding 9/9, d�
 
 **Synthèse produite :**
 
-⏵ **Les deux EEPROM QSFP répondent (ACK)** : les AOC sont présents au bout FPGA — je consigne avec les réserves
+⏵ Round 15 : **les deux modules QSFP répondent en I2C** — les AOC sont présents au bout FPGA
+
+**Le dispositif** : un petit design `i2c_qsfp` (bit-bang ~50 kHz, 2,5 V) interroge l'adresse **0xA0** des deux cages QSFP (SCL/SDA = AB24/AC24 et AA25/AB25), séquence START + adresse + ACK + STOP, résultat dans un VJTAG 32 bits.
+
+**La mesure sur 1-3.1** : les **deux EEPROM répondent** (ACK). Le statut lu est `0x29694003` — les **deux bits d'ACK** (bits 0-1) valent `1`.
+
+**L'interprétation** : les **AOC sont présents au bout FPGA**. Le NIC reste `Disabled` : le verrou n'est donc **pas un module manquant de ce côté**, mais **le NIC** (son port ne voit toujours pas de module) ou **la PCS**.
+
+**Les réserves, à lever au prochain tour** :
+- l'**ACK seul** ne prouve pas le contenu — il faut lire l'**octet d'ID** (QSFP+ / QSFP28 / DAC) ;
+- un **SDA bloqué bas** donnerait un faux ACK ;
+- la lecture VJTAG a un **décalage de 2 bits** (le marqueur `0xA5A5` apparaît en `0x2969`) — les bits d'ACK sont en place, mais à corriger ;
+- pas de bus sans module pour le contrôle négatif.
+
+**Commits** : `1f07762cd` (Qtrinet : fiche, JSON, état) et `6a8071b` (dépôt FPGA : RTL, QSF, SDC).
+
+Le goal reste **actif**. Prochain round : lire l'ID des AOC et corriger le VJTAG ; côté lien, la balle est maintenant dans le camp du **NIC** (ou de la PCS) — et le contrôle physique de l'AOC côté Hauru reste la lecture que je ne peux pas faire.
+
+### Tour 20 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*9 appels d'outils.* Actions notables :
+
+- bash — Build the I2C ID-read design
+- bash — Read the AOC ID bytes
+- bash — Build the byte-131 compliance read
+- bash — Read the 10/40G compliance byte
+- web_search
+- web_fetch
+- bash — Download the SFF-8636 spec and find the byte 131 table
+- bash — Write the AOC ID/compliance fiche and correct the VJTAG claim
+- bash — Commit the AOC ID/compliance result
+
+**Synthèse produite :**
+
+⏵ **Octet 131 = 0x08 = 40GBASE-CR4** (SFF-8636) : les AOC sont bien compatibles 40G — je consigne et je corrige le « décalage »
 
 ## 3. Travail accompli
 
@@ -838,7 +874,7 @@ Le goal reste **actif**. La simulation est maintenant solide (forwarding 9/9, d�
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 373 autres
+- … et 380 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1013,5 +1049,6 @@ Le goal reste **actif**. La simulation est maintenant solide (forwarding 9/9, d�
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && git add rtl/ring_node.sv tb/tb_ring_node.sv && git commit -F - <<'EOF' Ring — FIFO 64 avec réservat
 - cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && cp ~/fpga-work/i2cq/ring_top.v rtl/i2c_qsfp.sv && mkdir -p syn && sed 's|ring_top.v|../rtl/i2c_qsfp
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 

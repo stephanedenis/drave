@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **909 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **910 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -777,6 +777,7 @@
 | [rapport-programme-evolutif.md](rapport-programme-evolutif.md) | Programme « journaliser, faire évoluer » — ce que la mesure autorise |
 | [rapport-protocole-date.md](rapport-protocole-date.md) | B1 — le protocole Panini à date contrôlée : 60 paires, trois strates, et les 26 signatures qui manquent |
 | [rapport-provenance-v41.md](rapport-provenance-v41.md) | DeepSeek-V4.1 : ce que le fichier dit, et ce qu'il ne dit pas |
+| [rapport-qsfp-id.md](rapport-qsfp-id.md) | Les AOC sont des QSFP28 qui déclarent le 40GBASE-CR4 |
 | [rapport-quickstart.md](rapport-quickstart.md) | T3 — le démarrage en 5 minutes : clone public, installation, trois commandes, JSON, tagger, erreurs |
 | [rapport-r0.7-decision.md](rapport-r0.7-decision.md) | R0.7 — la décision de routage du tagger : les options, les chiffres, la recommandation |
 | [rapport-r01-graphe-document.md](rapport-r01-graphe-document.md) | R0.1 — le graphe de document : 51 pages, partitions exactes, fidélité 1,000 |

@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-11",
+  "design": "FPGA-Stratix-V/rtl/i2c_qsfp.sv (lecture de l'octet d'ID puis de l'octet 131)",
+  "carte": "1-3.1",
+  "lectures": {
+    "offset_0x00": {"qsfp0": "0x0D", "qsfp1": "0x0D", "sens": "QSFP28 (100G)"},
+    "offset_0x83": {"qsfp0": "0x08", "qsfp1": "0x08", "sens": "bit 3 = 40GBASE-CR4 (SFF-8636 Table 6-17)"},
+    "ack": {"qsfp0": 1, "qsfp1": 1}
+  },
+  "reference": "SFF-8636 Rev 2.9.2, Table 6-17 : byte 131 bit 3 = 40GBASE-CR4, bit 2 = 40GBASE-SR4, bit 1 = 40GBASE-LR4, bit 0 = 40G Active Cable (XLPPI)",
+  "interpretation": "les deux AOC sont des QSFP28 qui declarent le 40GBASE-CR4 : compatibles 40G",
+  "correction": "le 'decalage VJTAG de 2 bits' du tour precedent etait une concatenation de 30 bits au lieu de 32 dans le statut ; corrige, le marqueur 0xA5 est en place",
+  "reserves": ["la conformite est une declaration du module, pas un test de donnees", "l'AOC peut declarer le 40G et echouer (optique/electrique)", "le NIC reste Disabled : cote NIC non verifie"]
+}
