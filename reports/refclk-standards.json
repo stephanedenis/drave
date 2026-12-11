@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-11",
+  "designs": {"e40ck2": "CLK_QSFP en 1.5-V PCML", "e40p25": "CLK_QSFP en 2.5-V PCML", "e40lv": "CLK_QSFP en LVDS"},
+  "lectures": {"1.5-V_PCML": "0xA5A50004", "2.5-V_PCML": "0xA5A50004", "LVDS": "0xA5A50004"},
+  "constat": "les trois standards IO du refclk donnent le meme statut : tx_lanes_stable=0, local_fault=1, lanes_deskewed=0",
+  "elimination": "le standard IO du refclk n'est pas la cause du tls=0",
+  "contexte": "refclk 644 MHz vivant en LVDS (compteur 0x532205 -> 0x5F97DD, round 30) ; MIF PLL locked=0 (round 29) ; PHY_REFCLK=1 correct pour le 40G 644,53125 MHz (fileset.tcl : phy_refclk==1 -> 10312.5)",
+  "restant": ["le chemin/qualite du refclk vers le PMA (AC-coupling, VCCR)", "la calibration du PMA (reconfig ADDR_CALIBRATION_PDN)", "la configuration PLL/PCS du e40 (diviseurs)", "un probleme materiel des deux cartes (oscillateur/REFCLK)"],
+  "suite": "explorer la calibration PMA via le reconfig, verifier le schema (AC-coupling VCCR), ou la config PLL du Qsys"
+}

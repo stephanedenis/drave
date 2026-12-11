@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 28.9 h |
-| Tours | 35 |
-| Messages | 641 |
-| Appels d'outils | 610 |
+| Durée | 29.2 h |
+| Tours | 36 |
+| Messages | 651 |
+| Appels d'outils | 618 |
 | Fichiers touchés | 13 |
-| Commandes | 515 |
+| Commandes | 523 |
 | Sous-agents | 0 |
-| Commits | 58 |
+| Commits | 60 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -93,6 +93,8 @@
 **Tour 34** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 35** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 36** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -1352,7 +1354,40 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 
 **Synthèse produite :**
 
-⏵ Le **2.5-V PCML ne change rien** (`tls=0` toujours) : le standard IO n'est pas la cause — je consigne et j'analyse
+⏵ Round 31 : le **2.5-V PCML ne change rien** — `tls=0` persiste, le standard IO n'est pas la cause
+
+**La mesure** : le design `e40p25` (refclk `CLK_QSFP` en **2.5-V PCML** au lieu de 1.5-V) lit le **même statut** : `0xA5A50004` — `tx_lanes_stable = 0`, `local_fault = 1`, `lanes_deskewed = 0`.
+
+**Ce que ça élimine** : le standard IO du refclk (1.5-V → 2.5-V PCML) n'est **pas** la variable qui débloque la PLL TX.
+
+**Ce qui est établi par ailleurs** :
+- le **refclk 644 MHz est vivant** en LVDS (compteur, round 30 : `0x532205` → `0x5F97DD`) ;
+- le **MIF confirme `PLL locked = 0`** (round 29) — deux chemins, le même verdict ;
+- l'horloge **125 MHz vit** dans les designs sans LVDS.
+
+**Les pistes restantes** :
+1. **`CLK_QSFP` en LVDS** sur le e40 (le standard du design de référence) — avec le risque de conflit VCCIO avec la 125 MHz ;
+2. le **schéma de la carte** : l'AC-coupling du refclk, la tension `VCCR` des REFCLK ;
+3. la **configuration PLL/PCS** du e40 (diviseur de refclk, data rate) dans le Qsys.
+
+**Commité** (`b4de11578`) : fiche, JSON, backlog, roadmap, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** : le refclk est présent mais le PMA ne le reçoit pas assez proprement pour verrouiller — le schéma de la carte ou la configuration PLL sont les prochains leviers.
+
+### Tour 36 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*8 appels d'outils.* Actions notables :
+
+- bash — Check the PHY_REFCLK parameter of the e40 design
+- bash — Find the PHY_REFCLK parameter definition and values
+- bash — Find the PHY_REFCLK reference value in the examples
+- bash — Build the e40 with the LVDS refclk
+- bash — Read the tls with the LVDS refclk
+- bash — Write the three-standards fiche and update the state
+- bash — Trim and commit the three-standards negative
+- bash — Trim to 2000 and amend
+
+**Synthèse produite :**
+
+⏵ **Trois standards, même résultat** : 1.5-V PCML, 2.5-V PCML, LVDS → `tls=0` — le standard IO est définitivement éliminé
 
 ## 3. Travail accompli
 
@@ -1416,7 +1451,7 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 475 autres
+- … et 483 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1612,6 +1647,8 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib note = "> **Correction (round 24).** Ce résultat est **invalidé** : le co
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() old = ""
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re

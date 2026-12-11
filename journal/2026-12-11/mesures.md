@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (13)
+## Commits du jour (15)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -21,10 +21,12 @@
 | 16:40 | `9a71894b9` | A5.4 — tls=0 sur les deux cartes : les PLL TX ne verrouillent pas, le refclk 644 MHz suspect | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+13) |
 | 17:08 | `bb2daeb25` | A5.4 — MIF du controleur : PLL locked 0 et signal detect 0, le PMA ne verrouille pas | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+9) |
 | 17:16 | `add901a84` | A5.4 — le refclk 644 MHz est vivant (compteur LVDS) ; la 125 MHz meurt avec l'entree LVDS | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+13) |
+| 17:32 | `b4de11578` | A5.4 — le 2.5-V PCML ne change rien : tls=0 persiste, le standard IO n'est pas la cause | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+13) |
+| 17:44 | `2b96318a3` | A5.4 — trois standards IO du refclk (1.5-V/2.5-V PCML, LVDS) : meme tls=0, le standard est elimine | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+13) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 28.9 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 29.2 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -34,8 +36,10 @@
 - [reports/rapport-idt-config.md](../../reports/rapport-idt-config.md)
 - [reports/rapport-idt-datasheet.md](../../reports/rapport-idt-datasheet.md)
 - [reports/rapport-mif-zero.md](../../reports/rapport-mif-zero.md)
+- [reports/rapport-pcml-25.md](../../reports/rapport-pcml-25.md)
 - [reports/rapport-qsfp-id.md](../../reports/rapport-qsfp-id.md)
 - [reports/rapport-refclk-644.md](../../reports/rapport-refclk-644.md)
+- [reports/rapport-refclk-standards.md](../../reports/rapport-refclk-standards.md)
 - [reports/rapport-ring-40g-phy.md](../../reports/rapport-ring-40g-phy.md)
 - [reports/rapport-tls-zero.md](../../reports/rapport-tls-zero.md)
 

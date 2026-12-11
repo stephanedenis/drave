@@ -12458,3 +12458,155 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**refclk 644 vivant** (LVDS) ; e40 : **tls=0**, **PLL locked 0** ; le 2.5-V PCML ne change rien ; la 125 MHz meurt … [1382 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 b4de11578] A5.4 — le 2.5-V PCML ne change rien : tls=0 persiste, le standard IO n'est pas la cause
+ 16 files changed, 189 insertions(+), 24 deletions(-)
+ create mode 100644 reports/pcml-25.json
+ create mode 100644 reports/rapport-pcml-25.md
+b4de11578 A5.4 — le 2.5-V PCML ne change rien : tls=0 persiste, le standard IO n'est pas la cause
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 31 : le **2.5-V PCML ne change rien** — `tls=0` persiste, le standard IO n'est pas la cause
+
+**La mesure** : le design `e40p25` (refclk `CLK_QSFP` en **2.5-V PCML** au lieu de 1.5-V) lit le **même statut** : `0xA5A50004` — `tx_lanes_stable = 0`, `local_fault = 1`, `lanes_deskewed = 0`.
+
+**Ce que ça élimine** : le standard IO du refclk (1.5-V → 2.5-V PCML) n'est **pas** la variable qui débloque la PLL TX.
+
+**Ce qui est établi par ailleurs** :
+- le **refclk 644 MHz est vivant** en LVDS (compteur, round 30 : `0x532205` → `0x5F97DD`) ;
+- le **MIF confirme `PLL locked = 0`** (round 29) — deux chemins, le même verdict ;
+- l'horloge **125 MHz vit** dans les designs sans LVDS.
+
+**Les pistes restantes** :
+1. **`CLK_QSFP` en LVDS** sur le e40 (le standard du design de référence) — avec le risque de conflit VCCIO avec la 125 MHz ;
+2. le **schéma de la carte** : l'AC-coupling du refclk, la tension `VCCR` des REFCLK ;
+3. la **configuration PLL/PCS** du e40 (diviseur de refclk, data rate) dans le Qsys.
+
+**Commité** (`b4de11578`) : fiche, JSON, backlog, roadmap, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** : le refclk est présent mais le PMA ne le reçoit pas assez proprement pour verrouiller — le schéma de la carte ou la configuration PLL sont les prochains leviers.
+
+
+## Tour 36
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 32/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 32 : je vérifie le paramètre `PHY_REFCLK` du e40 dans le Qsys — un mauvais choix expliquerait la PLL non verrouillée
+
+- **bash** `{"command": "grep -n 'PHY_REFCLK\\|REFCLK\\|refclk' ~/fpga-work/e40/e40.qsys 2>/dev/null | head -10; echo '--- build_qsys ---'; grep -n 'PHY_REFCLK\\|REFCLK\\|refclk\\|PHY_CONFIG' ~/fpga-work/e40/build_qsys.tcl 2>/dev/null | head -10; echo '--- qsys gen params ---'; grep -rn 'PHY_REFCLK' ~/fpga-work … [110 caractères tronqués]`
+
+  ```
+133:  <parameter name="PHY_REFCLK" value="1" />
+--- build_qsys ---
+9:set_instance_parameter_value e40 PHY_CONFIG 1
+10:set_instance_parameter_value e40 PHY_REFCLK 1
+--- qsys gen params ---
+/home/stephane/fpga-work/e40/e40/synthesis/e40.debuginfo:210:  <parameter name="PHY_REFCLK">
+  ```
+
+- **bash** `{"command": "grep -rn -A8 '\"PHY_REFCLK\"' ~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100/*.tcl 2>/dev/null | head -20; echo '---'; grep -rn -B2 -A6 'PHY_REFCLK' ~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100/*.tcl 2>/dev/null | head -25", "description": "Find the PHY_REFCLK para … [29 caractères tronqués]`
+
+  ```
+---
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100/fileset.tcl-771-
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100/fileset.tcl-772-    set     variant                   [::alt_xcvr::ip_tcl::ip_module::ip_get "parameter.VARIANT.value"      ]
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100/fileset.tcl:773:    set     phy_refclk                [::alt_xcvr::ip_tcl::ip_module::ip_get "parameter.PHY_REFCLK.value"      ]
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100/fileset.tcl-774-	set		mac_config                [::alt_xcvr::ip_tcl::ip_module::ip_get "parameter.MAC_CONFIG.value"		]
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100/fileset.tcl-775-	set     phy_config                [get_parameter_value PHY_CONFIG]
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100/fileset.tcl-776-    set     QUARTUS_ROOTDIR           $::env(QUARTUS_ROOTDIR)
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100/fileset.tcl-777-    set     TMP                       $::env(TMP)
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100/fileset.tcl-778- 
+… [2232 caractères tronqués]
+  ```
+
+- **bash** `{"command": "find ~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g -name '*.qsys' 2>/dev/null | head -5; echo '--- PHY_REFCLK dans les qsys ---'; for f in $(find ~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g -name '*.qsys' 2>/dev/null | head -5); do echo \"== $f\"; grep -n 'PHY_REFCLK' $f | head -2; done;  … [231 caractères tronqués]`
+
+  ```
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/100gbe/example/common/alt_e100_jtag_avalon.qsys
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/alt_e40_jtag_avalon.qsys
+--- PHY_REFCLK dans les qsys ---
+== /home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/100gbe/example/common/alt_e100_jtag_avalon.qsys
+== /home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/alt_e40_jtag_avalon.qsys
+--- fileset branche ---
+821-    set outfile [open $dest_file a]
+822-    	
+823:    if {$phy_refclk == 1 && $phy_config == 2 && $mac_config == "40 Gbe"} {
+824-        puts $outfile "// Retrieval info: PRIVATE: WIZ_BASE_DATA_RATE STRING \"6250\""
+825-		puts $outfile "// Retrieval info: PRIVATE: WIZ_DATA_RATE STRING \"6250\""
+826-		puts $outfile "// Retrieval info: PRIVATE: WIZ_DPRIO_REF_CLK0_FREQ STRING \"390.625\""
+827-		puts $outfile "// Retrieval info: PRIVATE: WIZ_INCLK_FREQ STRING \"390.625\""
+828-		puts $outfile "// Retrieval info: PRIVATE: WIZ_INCLK_FREQ_ARRAY STRING \"195.3125 390.625\""
+829-		puts $outfile "// Retrieval info: PRIVATE: WIZ_INPUT_A STRING \"6250\""
+830-		puts $outfile "// Retrieval info: PRIVATE: WIZ_INPUT_B STRING
+… [830 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 32 : le `PHY_REFCLK=1` est bien la config 40G (644,53125 MHz) — je teste le dernier standard : **LVDS** sur le refclk du e40
+
+- **bash** `{"command": "cp -a ~/fpga-work/e40ck2 ~/fpga-work/e40lv && cd ~/fpga-work/e40lv && sed -i 's/set_instance_assignment -name IO_STANDARD \"1.5-V PCML\" -to CLK_QSFP/set_instance_assignment -name IO_STANDARD LVDS -to CLK_QSFP/' ring_top.qsf && grep -n 'IO_STANDARD.*CLK_QSFP' ring_top.qsf; rm -rf output … [602 caractères tronqués]`
+
+  ```
+14:set_instance_assignment -name IO_STANDARD LVDS -to CLK_QSFP
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40lv/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40lv/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+366ba1f8c3cfdd5e4e4f04ad72f2d68e  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'printf \"1-3.1 lv: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x029070 … [631 caractères tronqués]`
+
+  ```
+1-3.1 lv: programmed successfully
+STATUT 1-3.1 : a5a50004
+  ```
+
+### 🤖 Assistant
+
+⏵ **Trois standards, même résultat** : 1.5-V PCML, 2.5-V PCML, LVDS → `tls=0` — le standard IO est définitivement éliminé
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/refclk-standards.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"designs\": {\"e40ck2\": \"CLK_QSFP en 1.5-V PCML\", \"e40p25\": \"CLK_QSFP en 2.5-V PCML\", \"e40lv\": \"CLK_QSFP en LVDS\"},\n  \"lectures\": {\"1.5-V_ … [5180 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2003 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"e40 : **tls=0** avec les 3 standards (1.5-V/2.5-V PCML, LVDS)\", \"e40 : **tls=0** avec les 3 standards IO\")\np.w … [1329 caractères tronqués]`
+
+  ```
+en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 2b96318a3] A5.4 — trois standards IO du refclk (1.5-V/2.5-V PCML, LVDS) : meme tls=0, le standard est elimine
+ 16 files changed, 263 insertions(+), 28 deletions(-)
+ create mode 100644 reports/rapport-refclk-standards.md
+ create mode 100644 reports/refclk-standards.json
+2b96318a3 A5.4 — trois standards IO du refclk (1.5-V/2.5-V PCML, LVDS) : meme tls=0, le standard est elimine
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"e40 : **tls=0** avec les 3 standards IO\", \"e40 : **tls=0**, 3 standards IO\")\np.write_text(t)\nEOF\npython3 too … [236 caractères tronqués]`
