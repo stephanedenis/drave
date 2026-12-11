@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-11",
+  "design": {
+    "ip": "alt_e40_e100",
+    "mac_config": "40 Gbe",
+    "core_option": "MAC & PHY",
+    "phy_config": 1,
+    "phy_refclk": 1,
+    "refclk_mhz": 644.53125,
+    "lanes": 4,
+    "data_rate_mbps": 10312.5,
+    "port": "QSFP1 (bank B2R)",
+    "refclk_pin": "T7/T6 (REFCLK1B2R)",
+    "tx_pins": ["J4", "G4", "E4", "C4"],
+    "rx_pins": ["K2", "H2", "F2", "D2"]
+  },
+  "build": {
+    "quartus": "21.1.1 Standard",
+    "device": "5SGSMD5K1F40C1",
+    "logic_cells": 18366,
+    "registers": 12999,
+    "pins": 27,
+    "fit_s": 229,
+    "sof_bytes": 25070480,
+    "svf_bytes": 53874157,
+    "time_limited": true,
+    "atx_pll": {"location": "LCPLL_X202_Y72_N57", "refclk_mhz": 644.53125, "vco_mhz": 5156.25, "mode": 40}
+  },
+  "programmation": {
+    "openocd": "0.12.0",
+    "speed_khz": 6000,
+    "cards": 4,
+    "errors": 0
+  },
+  "lien": {
+    "nic": "Mellanox ConnectX-3 Pro MCX314A-BCCT",
+    "ports": [
+      {"netdev": "p6p1", "carrier": 0, "physical_state": "Disabled"},
+      {"netdev": "p6p2", "carrier": 0, "physical_state": "Disabled"}
+    ],
+    "links_up": 0
+  },
+  "controles": {
+    "avant": "2/2 liens down",
+    "apres": "2/2 liens down",
+    "module_eeprom": "non lisible sans root (ethtool -m refuse)",
+    "leds": "non observes",
+    "dmesg": "non lisible sans root"
+  },
+  "consequence": "Le MAC/PCS 40G tient dans la Stratix V et se programme sur 4/4 cartes ; le lien 40G n'est pas prouve ; verifier l'AOC cote NIC (enfoncement, sens A/B) et les LEDs des cartes"
+}

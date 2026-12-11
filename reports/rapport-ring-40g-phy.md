@@ -1,0 +1,74 @@
+# Le 40G tient dans la Stratix V — 18 366 cellules, 4/4 cartes programmées, aucun lien
+
+> **Le chiffre.** Le MAC/PCS 40GBASE-R (IP **`alt_e40_e100`**) **tient** dans la Stratix V GS D5 :
+> **18 366 cellules**, 12 999 registres, **fit en 3 min 49**, 0 erreur. Le bitstream (25,1 Mo,
+> évaluation limitée) se programme sur **4/4 cartes** (0 erreur). Le **lien**, lui, est **down** :
+> **0/2** ports de la NIC, `physical_state Disabled`.
+>
+> **Ligne de roadmap** : A5.4 · **JSON** : [`ring-40g-phy.json`](ring-40g-phy.json) ·
+> **Design** : `FPGA-Stratix-V/work/e40/` · **Plan** : [`plan-4-fpga-40g.md`](../docs/implantation/plan-4-fpga-40g.md).
+
+## 1. Le dispositif
+
+- **IP** : `alt_e40_e100` (Quartus 21.1 Standard), `MAC_CONFIG=40 Gbe`, `CORE_OPTION=MAC & PHY`,
+  `PHY_CONFIG=1`, `PHY_REFCLK=1` : **4 voies × 10,3125 Gbps**, 64b/66b, refclk **644,53125 MHz**.
+- **Port** : **QSFP1** (bank **B2R**), TX `J4/G4/E4/C4`, RX `K2/H2/F2/D2`, refclk **T7/T6**
+  (`REFCLK1B2R`) — la même bank, donc la refclk documentée de la carte.
+- **Build** : Quartus 21.1.1 Standard, device **`5SGSMD5K1F40C1`** ; ATX PLL `LCPLL_X202_Y72_N57`,
+  644,53125 MHz → **5156,25 MHz** (×2 dans le CGB) → 10,3125 Gbps ; SDC : 1,551 ns / 8 ns.
+- **Programmation** : OpenOCD 0.12.0, 6 MHz, `1-3.1`…`1-3.4`, SVF de **53 874 157 o**
+  (md5 `54352b48…`), **20 commandes SVF, 0 erreur** par carte.
+- **Réseau** : la NIC (ConnectX-3 Pro) est dans Hauru, les deux AOC vont aux extrémités de la
+  boucle ; `p6p1` ↔ SP-1 P0, `p6p2` ↔ SP-4 P1 (câblage B supposé).
+
+## 2. Les chiffres
+
+| fait | valeur | source |
+|---|---|---|
+| Cellules / registres | **18 366** / **12 999** | `ring_top.map.rpt` |
+| Broches | **27** / 864 (3 %) | `ring_top.fit.rpt` |
+| Fit | **3 min 49**, 0 erreur | `ring_top.fit.rpt` |
+| Bitstream / SVF | **25,1 Mo** / **53,9 Mo** | `ring_top_time_limited.sof`, `ring_top.svf` |
+| Cartes programmées | **4/4**, 0 erreur, 20 commandes SVF | OpenOCD 6 MHz |
+| Lien NIC | **0/2** : `carrier 0`, `physical_state Disabled`, `Link detected: no` | `ethtool`, `ibstat` |
+| PLL | ATX, refclk **644,53125 MHz**, VCO **5156,25 MHz**, mode 40 | fit report |
+
+**Le point qui compte.** Le 40G **n'est pas un mur de fit** : le MAC/PCS complet occupe **10,6 %**
+des cellules de la D5 (18 366 / 172 600) et se place sur les broches QSFP1 de la carte, avec la
+refclk de la carte. Ce qui manque n'est pas la place, c'est le **lien**.
+
+## 3. Le contrôle négatif
+
+- **Avant** la programmation : `p6p1` et `p6p2` sont **down** (`carrier 0`, `Disabled`).
+- **Après** la programmation des quatre cartes : **identiques** — le design ne prouve pas le lien,
+  et le lien ne prouve pas le design.
+- **Aucun octet** n'a circulé ; aucun test de débit n'a été lancé.
+- **Ce qui n'est pas mesuré** : les LEDs des cartes (non observées), le module AOC
+  (`ethtool -m` demande root), les logs noyau (`dmesg` refusé). Sans ces trois lectures, la cause
+  du `down` n'est pas isolée.
+
+## 4. Ce qui pourrait le rendre faux
+
+- **L'AOC côté NIC** : les deux ports restent `Disabled` avant **et** après ; si le module AOC n'est
+  pas détecté (connecteur mal enfoncé, sens A/B, cage), le lien ne peut pas monter, même avec un
+  design correct. C'est l'hypothèse la plus probable.
+- **Le bitstream est en évaluation limitée** : l'IP 40G n'est pas dans la licence Quartus ; le
+  SOF `_time_limited` peut cesser de fonctionner (ou être refusé) au-delà de la fenêtre
+  d'évaluation. Un run de ring **durable** demandera la licence 40G ou une autre IP.
+- **Le `status`/reconfig** : l'horloge `status` est désormais pilotée (125 MHz) mais l'Avalon-MM
+  `status` est tiré à zéro ; si le contrôleur de reconfiguration l'exige, la calibration peut
+  manquer. À vérifier avec un JTAG Avalon.
+- **L'horloge client 125 MHz** : suffisante pour le lien (aucun trafic) mais **pas** pour 40 Gbps
+  (256 bits × 125 MHz = 32 Gbps) ; le ring à pleine vitesse demandera 156,25 MHz.
+- **Le câblage B est supposé** : `p6p2` ↔ SP-4 P1 n'est pas prouvé ; la carte programmée en P1 est
+  peut-être reliée à l'autre port.
+
+## 5. La suite
+
+1. **Vérifier l'AOC côté NIC** : les deux connecteurs QSFP+ enfoncés (clic), le sens A/B s'il est
+   marqué, et `sudo ethtool -m p6p2` (module) ; regarder les LEDs des cartes : LED0 = lanes
+   deskewées, LED1 = TX stable.
+2. **Ajouter le JTAG Avalon** (`altera_jtag_avalon_master`) au Qsys : lire les compteurs du MAC et
+   l'état du PCS sans root, et distinguer « la carte n'émet pas » de « la NIC ne voit rien ».
+3. **Puis le ring** : deux ports par carte (QSFP0 + QSFP1), forwarding P0→P1 et P1→P0, en-tête
+   (TTL, src, dst), et la NIC en nœud 0. La place est là ; le lien est le verrou.

@@ -556,6 +556,13 @@ référence) et à remplacer le **CFP** de l'exemple par les deux cages QSFP+. L
 du **JTAG Avalon** (compteurs PCS/MAC) **et de la NIC** (lien up, `rx_errors`), sans PRBS en
 fabric. `altera_10gbaser_phy` (par lane) reste le repli si le PCS 40G ne passe pas.
 
+**Le 11/12, le 40G est construit.** L'IP **`alt_e40_e100`** (MAC & PHY, 40GbE, **4 × 10,3125**,
+refclk 644,53125) **tient** dans la D5 : **18 366 cellules**, fit **3:49**, **QSFP1/B2R**
+(`T7/T6`) ; elle se programme sur **4/4** cartes. Le lien reste **down** (0/2 ports NIC,
+`Disabled`) : l'**AOC côté NIC** est la première chose à vérifier
+([fiche](../../reports/rapport-ring-40g-phy.md)). Le bitstream est en **évaluation limitée**
+(l'IP 40G n'est pas dans la licence Quartus).
+
 **L'opération.** Compiler sur Hauru (Quartus 21.1 Standard), copier le SVF sur le rig (`/tmp`),
 programmer en SRAM par le FT232H. **Le 10/12, l'accès est opérationnel** : `ssh rig`
 (`lab@10.42.0.21`) avec la clé dédiée `equipment-rig/secrets/id_ed25519_rig`, `sudo -n` autorisé ;

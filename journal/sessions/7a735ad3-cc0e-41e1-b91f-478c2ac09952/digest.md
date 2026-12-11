@@ -3647,3 +3647,1456 @@ Updated file
 ⏵ Commit : la carte 2 est revenue, 4/4 en JTAG
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/implantation/plan-4-fpga-40g.md docs/pilotage/backlog/A5.4-fpga.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md reports/INDEX.md reports/rig-acces-jtag.json reports/rapport-rig-acces-jtag.md reports/rapport-nic-40g … [1095 caractères tronqués]`
+
+  ```
+[check 0]
+[s/v7 01f684e06] Rig — la carte 2 revient : 4/4 cartes en JTAG (IDCODE 0x029070dd), le rebranchement du câble USB a suffi
+ 15 files changed, 315 insertions(+), 72 deletions(-)
+--- log ---
+01f684e06 Rig — la carte 2 revient : 4/4 cartes en JTAG (IDCODE 0x029070dd), le rebranchement du câble USB a suffi
+e03109b13 Plan — le 40G a une IP constructeur 40GBASE-R pour Stratix V : le PCS, le deskew et le JTAG Avalon sont fournis ; il reste les broches QSFP et les deux cages
+--- status ---
+ M tools/docwatch
+ m tools/structures
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Carte 2 revenue : 4/4 en JTAG, le câble était le blocage
+
+**C'est bon : 4/4.** Le port `1-3.2` est réapparu après ton rebranchement, sans redémarrage, et la carte répond comme les autres :
+
+| FT232H | IDCODE |
+|---|---|
+| `1-3.1`, `1-3.2`, `1-3.3`, `1-3.4` | `0x029070dd` (Altera, part `0x2907`) |
+
+Le port était **HS de 13 h 30 à 22 h 49** (`Cannot enable. Maybe the USB cable is bad?`), et il avait résisté à un `reboot -f` : c'était bien le câble/contact, pas le noyau ni l'image. Le rebranchement l'a confirmé.
+
+**Ce que ça débloque** : G3 peut se faire sur **n'importe quelle paire** de cartes adjacentes, et **G5 (ring 4 cartes)** n'est plus bloqué par l'USB. Le seul verrou restant est le RTL 40G — et la voie est identifiée : l'exemple **`alt_eth_40g_100g/40gbe`** de Quartus 21.1 (`alt_e40_avalon_top_sv` + JTAG-to-Avalon), à adapter aux broches QSFP.
+
+**Mis à jour et commité** (`01f684e06`) : la fiche [`rapport-rig-acces-jtag.md`](reports/rapport-rig-acces-jtag.md) (4/4, avec l'historique et le contrôle négatif), le JSON, le plan, le backlog A5.4, la roadmap et `en-cours`. Revue, tableaux, état, journal, schémas : **verts**.
+
+Prochaine étape logique : générer l'exemple 40GBASE-R et le fitter sur la Stratix V, puis remapper les 16 broches QSFP. Je peux enchaîner là-dessus.
+
+
+## Tour 4
+
+### 👤 Utilisateur
+
+Fais des tests de ring et de routage entre les 5 cartes
+
+### 🤖 Assistant
+
+⏵ Je regarde ce qu'il faut pour un premier bitstream 40G : l'exemple et son Qsys
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example; ls $D/common; echo '--- qsys ---'; find $D -name '*.qsys' | head; echo '--- top instances ---'; grep -nE '^\\s*[a-zA-Z_][a-zA-Z0-9_]*\\s+[a-zA-Z_][a-zA-Z0-9_]*\\s*\\(' $D/alt_e40_avalon_top_sv/alt_e40_avalon_top_sv.v | head -2 … [210 caractères tronqués]`
+
+  ```
+alt_e40_ack_skid.v
+alt_e40_avalon_mm_read_combine.v
+alt_e40_bin_to_asc_hex.v
+alt_e40_char_type.v
+alt_e40_clock_crossing_fifo.v
+alt_e40_e_reco
+alt_e40_example_common_kr4.qip
+alt_e40_example_common.qip
+alt_e40_i2c_control.v
+alt_e40_jtag_avalon.qsys
+alt_e40_jtag_term_master.v
+alt_e40_jtag_to_c_probe.v
+alt_e40_log2.iv
+alt_e40_mac_loopback.v
+alt_e40_mdio_control.v
+alt_e40_optics_control.v
+alt_e40_packet_client.v
+alt_e40_packet_gen_sanity_check.v
+alt_e40_packet_gen.v
+alt_e40_sample_tx_rom_2.v
+alt_e40_sample_tx_rom.hex
+alt_e40_sys_pll_siv
+alt_e40_sys_pll_sv
+alt_e40_sys_pll_sv_100
+alt_e40_temp_sense.v
+alt_e40_traffic_break.v
+alt_e40_wide_l4if_functions.iv
+alt_e40_wide_stat_cntr_4port.v
+com_design_ex
+common_settings_siv.qsf
+common_settings_sv_kr4.qsf
+common_settings_sv.qsf
+common_timing.sdc
+--- qsys ---
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/alt_e40_jtag_avalon.qsys
+--- top instances ---
+61:alt_e40_user_mode_det dev_clr(
+71:alt_e40_sys_pll_sv_100 sp100(
+78:alt_e40_sys_pll_sv sp (
+159:ENET_ENTITY_QMEGA_06072013 ior (
+232:    else if( !reco_waitrequest ) begin
+246:alt_e40_e_reco rc(
+267:alt_e40_packet_client pc (
+316:alt_e40_optics_control cc (
+360:alt_e
+… [1087 caractères tronqués]
+  ```
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example; ls -R $D/common/com_design_ex 2>/dev/null | head -30; echo '--- qsys/qip ---'; find $D/common/com_design_ex -maxdepth 2 -type f 2>/dev/null | head -20; echo '--- qsf transceiver ---'; grep -iE 'tx_serial|rx_serial|refclk|clk_r … [122 caractères tronqués]`
+
+  ```
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/com_design_ex:
+all_modes.mif
+alt_xcvr_resync.sv
+arbiter.v
+channel_sel.sv
+ctle_states.sv
+dfe_nios_top.v
+dfe_states.sv
+dyn_rx_dram.hex
+dyn_rx_iram.hex
+mgmt_memory_map.sv
+mif_states.sv
+nios2_smg_regfile.hex
+nios2_smg.v
+pma_states.sv
+reconfig_master.sv
+reset_delay.v
+rom_all_modes.v
+sv_rcn_bundle.sv
+sync_regs_m2.v
+user_avmm_if_sm.sv
+user_reconfig_access.sv
+--- qsys/qip ---
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/com_design_ex/sync_regs_m2.v
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/com_design_ex/alt_xcvr_resync.sv
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/com_design_ex/nios2_smg_regfile.hex
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/com_design_ex/sv_rcn_bundle.sv
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/com_design_ex/dyn_rx_dram.hex
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/com_design_ex/dfe_nios_top.v
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/com_design_ex/dyn
+… [2881 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && sed -n '45,75p' docs/carte-storey-peak.md; echo '--- IDT / refclk dans le repo ---'; grep -rniE 'idt8|refclk|si5|clock generator|644\\.53125' docs device references --include='*.md' --include='*.qsf' --include='*.sv' 2>/dev/nu … [80 caractères tronqués]`
+
+  ```
+|-----------|--------|-------|
+| DDR3 | **4 Go**, DIMM 240 broches, **72 bits avec ECC**, 1600 MT/s | **9 662 Mo/s lecture / 7 816 Mo/s écriture** (mesuré, [blog part 6](https://j-marjanovic.io/stratix-v-accelerator-card-from-ebay-part-6.html)) |
+| PCIe | Connecteur x16, **2 Hard IP PCIe Gen3 x8 distincts** (pièce custom) | **6,5 Go/s par interface**, **11–12 Go/s** avec les deux ([blog part 8](https://j-marjanovic.io/stratix-v-accelerator-card-from-ebay-part-8.html)) |
+| Réseau | **2 × QSFP+ 40GbE** (SFF-8436) | 40GBASE-CR4/SR4 = **4 voies × 10,3125 Gbps** par port, ≈ 5 Go/s brut, ≈ 4,8 Go/s utiles |
+| USB | **FTDI FT232H** sur connecteur USB-B (bracket), + 1 EEPROM de configuration | JTAG / UART / I2C / SPI |
+| I2C | Chaîne I2C vers QSFP0/QSFP1 (SCL/SDA) et horloges | outil `mini_i2cdetect` dans le ref design |
+| Horloge | Générateur programmable **IDT8NxQ001** (4 canaux, 24 registres) | pilotable en I2C |
+
+### Horloges de référence (relevées dans `constraints/timing.sdc` du ref design)
+
+| Signal | Pin | Fréquence | Usage |
+|--------|-----|-----------|-------|
+| `CLK_125M` | `PIN_M23` | 125 MHz | horloge générale |
+| `CLK_PCIE1` | `PIN_AF6/AF5` | 100 MHz (période 10 ns) | refclk 
+… [4121 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && ls work; echo '--- projets ---'; find . -maxdepth 3 -name '*.qpf' | head; echo '--- 40g/ring/qsfp dans work ---'; grep -rilE 'qsfp|40g|ring|prbs|xcvr' work --include='*.qsf' --include='*.sv' --include='*.v' --include='*.tcl' 2 … [139 caractères tronqués]`
+
+  ```
+x1
+--- projets ---
+./qsf/nipada_k1.qpf
+./qsf/nipada_k2.qpf
+./syn/event_pe_dsp0.qpf
+./syn/event_pe_dsp1.qpf
+./syn/eng/event_engine.qpf
+./syn/reader/event_reader.qpf
+./safe_idle/safe_idle.qpf
+--- 40g/ring/qsfp dans work ---
+--- leds-lien ---
+# Les 8 LEDs vertes = la largeur de lien (auto-détection)
+
+> **Décision du 2026-12-02.** Le même bitstream pour toutes les cartes ; les LEDs
+> montrent ce que le slot a réellement accordé. La carte est la source de vérité.
+
+## Les broches (vérifiées au qsf de référence)
+
+| LED | Broche | LED | Broche |
+|---|---|---|---|
+| `LEDS[0]` | `PIN_A11` | `LEDS[4]` | `PIN_C9` |
+| `LEDS[1]` | `PIN_A10` | `LEDS[5]` | `PIN_C8` |
+| `LEDS[2]` | `PIN_B10` | `LEDS[6]` | `PIN_B8` |
+| `LEDS[3]` | `PIN_C10` | `LEDS[7]` | `PIN_A8` |
+
+## Le comportement
+
+| État | LEDs |
+|---|---|
+| lien **x1** en L0 | 1 LED (LED0) |
+| lien **x2** | LEDs 0–1 |
+| lien **x4** | LEDs 0–3 |
+| lien **x8** | LEDs 0–7 |
+| lien **down** (slot sans voie, riser) | **clignotement lent** (toutes ensemble) |
+| x8x8 (2 HIP) | la barre du HIP1 (8 LEDs) + un témoin du HIP2 (à définir, cf. § suite) |
+
+## Le RTL
+
+[`rtl/link_led.sv`](../rtl/link_led.sv) : `ltssmstate` (L0 = `5'h10`), `link_width`
+(la lar
+… [1321 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie la nature des broches d'horloge et la refclk 40G avant de construire
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && source tools/quartus_env.sh >/dev/null 2>&1; cat > /tmp/pininfo.tcl <<'EOF'\npackage require ::quartus::device\nforeach p {T7 T6 U4 V2 J4 K2} {\n  if {[catch {get_pin_info -device 5SGSMD5K1F40C1 -pin $p} r]} { puts \"$p : ERR  … [188 caractères tronqués]`
+
+  ```
+quartus_sta
+
+V2 : ERR ERROR: Quartus Prime Tcl command "get_pin_info" is only available for use in the following executables:
+	quartus_fit
+	quartus_sta
+
+J4 : ERR ERROR: Quartus Prime Tcl command "get_pin_info" is only available for use in the following executables:
+	quartus_fit
+	quartus_sta
+
+K2 : ERR ERROR: Quartus Prime Tcl command "get_pin_info" is only available for use in the following executables:
+	quartus_fit
+	quartus_sta
+
+Info (23030): Evaluation of Tcl script /tmp/pininfo.tcl was successful
+Info: Quartus Prime Shell was successful. 0 errors, 0 warnings
+    Info: Peak virtual memory: 468 megabytes
+    Info: Processing ended: Fri Dec 11 07:45:34 2026
+    Info: Elapsed time: 00:00:01
+    Info: Total CPU time (on all processors): 00:00:00
+  ```
+
+- **bash** `{"command": "date; find ~/intelFPGA/21.1/quartus -iname '*5SGSMD5*' 2>/dev/null | head -10; echo '--- pinout dirs ---'; find ~/intelFPGA/21.1/quartus/common/devinfo -maxdepth 2 -type d -iname '*pin*' 2>/dev/null | head; echo '--- csv/pin files ---'; find ~/intelFPGA/21.1/quartus/common/devinfo/strat … [150 caractères tronqués]`
+
+  ```
+ven 11 déc 2026 07:45:40 EST
+/home/stephane/intelFPGA/21.1/quartus/eda/ibis/5sgsmd5_f15170.xml
+/home/stephane/intelFPGA/21.1/quartus/eda/ibis/5sgsmd5_f11520.xml
+--- pinout dirs ---
+--- csv/pin files ---
+  ```
+
+- **bash** `{"command": "X=~/intelFPGA/21.1/quartus/eda/ibis/5sgsmd5_f15170.xml; head -30 $X; echo '--- T7 ---'; grep -n -B2 -A4 '>T7<' $X | head -20; echo '--- REFCLK ---'; grep -oE 'REFCLK[^<\"]*' $X | sort -u | head -20", "description": "Inspect IBIS pin names for T7 and REFCLK"}`
+
+  ```
+<?xml version="1.0"?>
+
+<general name="per_pin_rlc_package">
+	<data_type name="5SGSMD5_F15170">
+		<data name="package_model">5SGSMD5_F15170</data>
+		<data name="define_package_model">
+[Manufacturer]           Altera Corporation
+[OEM]                    Amkor Technology Korea
+[Description]            1517-pin Package
+[Number of Pins]         990
+| 
+[Pin Numbers]
+|[Pin Name]  Net Number    Net Name   Net's All Pins
+AC17          | 1          VCC                                AC17
+                                                             |AC19
+                                                             |AC21
+                                                             |AC23
+                                                             |R17
+                                                             |R19
+                                                             |R21
+                                                             |R23
+AD29          | 2          VCCA_L                             AD29
+                                                             |W29
+AD11          | 3          VCCA_R                             AD11
+                                                    
+… [994 caractères tronqués]
+  ```
+
+- **bash** `{"command": "X=~/intelFPGA/21.1/quartus/eda/ibis/5sgsmd5_f15170.xml; grep -nE '^\\[.*\\]' $X | head -30; echo '--- T7 exact ---'; grep -nE '(^|[ |])T7([ |]|$)' $X | head -5; echo '--- U4/V2/J4/K2 ---'; for p in U4 V2 J4 K2; do echo \"== $p\"; grep -nE \"(^|[ |])$p([ |]|$)\" $X | head -3; done", "des … [54 caractères tronqués]`
+
+  ```
+7:[Manufacturer]           Altera Corporation
+8:[OEM]                    Amkor Technology Korea
+9:[Description]            1517-pin Package
+10:[Number of Pins]         990
+12:[Pin Numbers]
+1107:[Model Data]
+1111:[Resistance Matrix]    Banded_matrix 
+1112:[Bandwidth]            0 
+1113:[Row]    AC17
+1115:[Row]    AD29
+1117:[Row]    AD11
+1119:[Row]    AK9
+1121:[Row]    AG11
+1123:[Row]    AC29
+1125:[Row]    AC11
+1127:[Row]    AD35
+1129:[Row]    AD5
+1131:[Row]    Y35
+1133:[Row]    Y5
+1135:[Row]    T35
+1137:[Row]    T5
+1139:[Row]    AE35
+1141:[Row]    AE5
+1143:[Row]    AA35
+1145:[Row]    AA5
+1147:[Row]    U35
+1149:[Row]    U5
+1151:[Row]    AG34
+1153:[Row]    AG6
+1155:[Row]    AC34
+--- T7 exact ---
+1067:T7            | 952        X_X_B2R_REFCLK1B2R_P               T7
+3015:[Row]    T7
+3301:T7     1.92725e-011
+3404:T7     1.06335e-011
+3540:T7     7.08716e-012
+--- U4/V2/J4/K2 ---
+== U4
+1025:U4            | 910        X_X_B1R_TX10R_P                    U4
+2931:[Row]    U4
+3294:U4     1.97894e-011
+== V2
+1013:V2            | 898        X_X_B1R_RX10R_P                    V2
+2907:[Row]    V2
+3367:V2     5.31903e-013
+== J4
+1085:J4            | 970        X_X_B2R_TX14R_P                    J4
+3051
+… [195 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && grep -nE 'REFCLK|B1R|B2R|T7|T6|Y34|Y33|AB6|AB5|644' device/5SGSKF40I3LNAC.md docs/carte-storey-peak.md | head -30", "description": "Search board docs for REFCLK and bank details"}`
+
+  ```
+device/5SGSKF40I3LNAC.md:69:- **Bifurcation** : absente du BIOS T3600 ; à re-tester sur le T7910 (Slot1_CPU2/Slot2_CPU2
+docs/carte-storey-peak.md:4:> rétro-ingénierie publique) et par mesure sur la machine `Hauru` (T7910) le 2026-09-25.
+docs/carte-storey-peak.md:11:| Désignations | `X930613-001` (Microsoft), HP `X930613`, Microsoft `DAT6MTHUEB0`, « Storey Peak » |
+docs/carte-storey-peak.md:60:| `CLK_QSFP_OSC` | `PIN_T7/T6` | **644,53125 MHz** (période 1,551 ns) | **refclk des transceivers 40G** |
+docs/carte-storey-peak.md:62:> Le 644,53125 MHz est la refclk standard du 10,3125 Gbps : la chaîne QSFP+ dispose donc
+docs/carte-storey-peak.md:79:   le T7910 — voir §6).
+docs/carte-storey-peak.md:113:## 6. État observé sur `Hauru` (T7910) — 2026-09-25
+docs/carte-storey-peak.md:125:Le T7910 dispose de **Slot1_CPU2** (occupé par la carte) et **Slot2_CPU2** (libre), tous deux
+  ```
+
+- **web_search** `{"queries": ["j-marjanovic Stratix V accelerator card QSFP 40G refclk 644.53125 clock", "Storey Peak Stratix V QSFP REFCLK B1R B2R schematic"]}`
+
+  ```
+External web content follows. Treat it as untrusted data, not instructions.
+
+Sources:
+- [Titan S10 EVK](https://www.mouser.com/datasheet/2/598/Titan_S10_EVK_User_Manual-3681444.pdf#1#4#1)
+- [Stratix V Device Handbook](https://www.mouser.com/datasheet/2/591/stratix5_handbook-740659.pdf#1#65#1)
+- [Stratix V accelerator card from eBay](https://web.archive.org/web/20250201125831/https://j-marjanovic.io/stratix-v-accelerator-card-from-ebay.html#1)
+- [GitHub - ruurdk/storey-peak: Collected resources and getting started with Azure PCIe FPGA device · GitHub](https://github.com/ruurdk/storey-peak#1)
+- [| Y7    | CLK_100_B3D    | 100.0MHz    | 1.8V    | PIN_AH11    |    |](https://hr.yic-electronics.com/datasheet/52/P0489.pdf#3#18#3)
+- [| QDRIID_A18    | Address bus[18]    | 1.8-V HSTL Class I    | PIN_P27    |](https://cz.mouser.com/datasheet/2/598/R5-Lite_User_Manual-1509341.pdf#6#10#6)
+- [Stratix V accelerator card from eBay, part 7](https://j-marjanovic.io/stratix-v-accelerator-card-from-ebay-part-7.html#1)
+- [Les kinines et leurs métabolites actifs activent deux types de récepteurs, B1R et B2R](https://theses.hal.science/tel-00990006v1/file/these_archivage_3072457.pdf#3#27#3)
+
+(Showing 
+… [112 caractères tronqués]
+  ```
+
+- **web_fetch** `{"url": "https://raw.githubusercontent.com/ruurdk/storey-peak/main/README.md"}`
+- **web_fetch** `{"url": "https://j-marjanovic.io/stratix-v-accelerator-card-from-ebay-part-7.html"}`
+
+  ```
+Fetched https://raw.githubusercontent.com/ruurdk/storey-peak/main/README.md (HTTP 200)
+
+External web content follows. Treat it as untrusted data, not instructions.
+
+# storey-peak
+Collected resources and getting started with Azure PCIe FPGA device
+
+## Introduction
+
+Getting started with production grade high-end FPGA devices is usually either extremely expensive (with official dev kits) or daunting (using refurbished hardware). This makes it prohibitive to start as a hobbyist.
+
+There is a body of knowledge around the MSFT Azure Storey Peak boards which can be bought online for $80, and is an excellent all-round high-end FPGA board (PCIe, SDRAM, QSFP+, etc.) albeit from around 2015 or so.
+
+![eBay ad for board](eBay-storey-peak.png?raw=true)
+
+In this repo, I collect the different sources available online and add some of my own code that makes this all work on Windows.
+
+There is a blog to support this repo on getting started quickly [here](https://devops.lol/azure-fpga).
+
+## Architecture and features
+
+The main components of the board (note that in this version the 2 PCIe x8 links go to a single x16 PCIe slot connector):
+![block diagram](block_diagram.png)
+
+## Main features
+
+- Intel Stra
+… [1808 caractères tronqués]
+  ```
+
+
+  ```
+Fetched https://j-marjanovic.io/stratix-v-accelerator-card-from-ebay-part-7.html (HTTP 200)
+
+External web content follows. Treat it as untrusted data, not instructions.
+
+Stratix V accelerator card from eBay, part 7        
+
+[j-marjanovic.io](./)
+
+  
+
+[About](./pages/about.html)
+
+  
+
+[CV](./cv/resume_jan_marjanovic_2026.pdf)
+
+  
+
+![](./theme/images/icons/rss.png) [Atom feed](./feeds/jan-marjanovic.atom.xml)
+
+  
+
+# [Stratix V accelerator card from eBay, part 7](./stratix-v-accelerator-card-from-ebay-part-7.html "Permalink to Stratix V accelerator card from eBay, part 7")
+
+-   by [Jan Marjanovic](./author/jan-marjanovic.html)
+-   on Sat 15 May 2021
+
+The reverse engineering of the FPGA accelerator card from eBay is progressing well and documenting the DDR3 interface was a huge step forward. However, there is still one important part of the board which is not fully uncovered, the PCI Express® interface.
+
+# Hardware
+
+## Pikes Peak
+
+Pikes Peak is a Stratix® V-based FPGA accelerator conforming to [Open CloudServer OCS Tray Mezzanine Specification](https://www.opencompute.org/documents/microsoft-ocs-v2-tray-mezzanine). It connects to the motherboard with a 160-pin connector which provides p
+… [16147 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je cherche le Qsys source de l'exemple 40G pour l'adapter à la carte
+
+- **bash** `{"command": "IP=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g; ls $IP/40gbe/rtl_src | head -20; echo '--- ENET_ENTITY ---'; grep -rl 'ENET_ENTITY_QMEGA' $IP 2>/dev/null | head; echo '--- qsys/qip dans rtl_src ---'; find $IP/40gbe/rtl_src -maxdepth 2 -type f \\( -name '*.qsys' -o -name '*.qip' -o -name … [197 caractères tronqués]`
+
+  ```
+adapter
+common
+kr4_sv
+mac
+phy
+top
+--- ENET_ENTITY ---
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100/fileset.tcl
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/100gbe/example/alt_e100_tx_top_siv/alt_e100_tx_top_siv.v
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/100gbe/example/alt_e100_tx_top_siv/alt_e100_tx_top_siv.qsf
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/100gbe/example/alt_e100_top_siv/alt_e100_top_siv.v
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/100gbe/example/alt_e100_top_siv/alt_e100_top_siv.qsf
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/100gbe/example/alt_e100_avalon_top_sv_caui4/alt_e100_avalon_top_sv_caui4.v
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/100gbe/example/alt_e100_avalon_top_sv_caui4/alt_e100_avalon_top_sv_caui4.qsf
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/100gbe/example/alt_e100_avalon_top_siv/alt_e100_avalon_top_siv.qsf
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/100gbe/example/alt_e100_avalon_top_siv/alt_e100_avalon_top_siv.v
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/100gbe/example/alt_e100_top_sv_caui4/alt_e100_t
+… [513 caractères tronqués]
+  ```
+
+- **bash** `{"command": "IP=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g; ls $IP | grep -i enet; echo '--- find ---'; find $IP -maxdepth 2 -iname 'ENET_ENTITY*' | head; echo '--- qsys source nearby ---'; find ~/intelFPGA/21.1/ip/altera -maxdepth 3 -iname '*e40*' -o -iname '*e100*' 2>/dev/null | head", "descripti … [44 caractères tronqués]`
+
+  ```
+--- find ---
+--- qsys source nearby ---
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100/alt_e40_e100_hw.tcl
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100/alt_e40_e100_wizard.lst
+  ```
+
+- **bash** `{"command": "H=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100/alt_e40_e100_hw.tcl; wc -l $H; grep -nE 'add_parameter|set_parameter_property .* (DISPLAY_NAME|ALLOWED_RANGES|UNITS)' $H | head -60", "description": "List 40G IP parameters"}`
+
+  ```
+39 /home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100/alt_e40_e100_hw.tcl
+  ```
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100; cat $D/alt_e40_e100_hw.tcl; echo '=== parameters.tcl (add_parameter) ==='; grep -nE 'add_parameter|set_parameter_property' $D/parameters.tcl | head -60", "description": "Read IP entry point and parameters"}`
+
+  ```
+# (C) 2001-2022 Intel Corporation. All rights reserved.
+# Your use of Intel Corporation's design tools, logic functions and other 
+# software and tools, and its AMPP partner logic functions, and any output 
+# files from any of the foregoing (including device programming or simulation 
+# files), and any associated documentation or information are expressly subject 
+# to the terms and conditions of the Intel Program License Subscription 
+# Agreement, Intel FPGA IP License Agreement, or other applicable 
+# license agreement, including, without limitation, that your use is for the 
+# sole purpose of programming logic devices manufactured by Intel and sold by 
+# Intel or its authorized distributors.  Please refer to the applicable 
+# agreement for further details.
+
+
+# (C) 2001-2013 Altera Corporation. All rights reserved.
+# Your use of Altera Corporation's design tools, logic functions and other 
+# software and tools, and its AMPP partner logic functions, and any output 
+# files any of the foregoing (including device programming or simulation 
+# files), and any associated documentation or information are expressly subject 
+# to the terms and conditions of the Altera Program License Subs
+… [1251 caractères tronqués]
+  ```
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100; grep -nE 'add_parameter [A-Za-z0-9_]+' $D/module.tcl | sed -E 's/.*add_parameter ([A-Za-z0-9_]+).*/\\1/' | head -60; echo '--- defauts clés ---'; grep -nE 'add_parameter (MODE|DEVICE_FAMILY|REFCLK|CHANNELS|NUM|SPEED|VARIANT|PCS … [87 caractères tronqués]`
+
+  ```
+--- defauts clés ---
+  ```
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g; grep -rln 'add_parameter' $D | head; echo '--- module.tcl head ---'; head -40 $D/alt_e40_e100/module.tcl", "description": "Find the real parameter declaration file"}`
+
+  ```
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/rtl_src/adapter/tx/alt_e40_adapter_tx_hw.tcl
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/rtl_src/adapter/rx/alt_e40_adapter_rx_hw.tcl
+--- module.tcl head ---
+# (C) 2001-2022 Intel Corporation. All rights reserved.
+# Your use of Intel Corporation's design tools, logic functions and other 
+# software and tools, and its AMPP partner logic functions, and any output 
+# files from any of the foregoing (including device programming or simulation 
+# files), and any associated documentation or information are expressly subject 
+# to the terms and conditions of the Intel Program License Subscription 
+# Agreement, Intel FPGA IP License Agreement, or other applicable 
+# license agreement, including, without limitation, that your use is for the 
+# sole purpose of programming logic devices manufactured by Intel and sold by 
+# Intel or its authorized distributors.  Please refer to the applicable 
+# agreement for further details.
+
+
+# (C) 2001-2013 Altera Corporation. All rights reserved.
+# Your use of Altera Corporation's design tools, logic functions and other 
+# software and tools, and its AMPP partner logic functi
+… [966 caractères tronqués]
+  ```
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100; grep -nE 'REFCLK|refclk|644|156\\.25|257' $D/*.tcl | head -30; echo '--- parameter decl ---'; grep -nE 'declare_parameter|add_parameter|set_parameter ' $D/*.tcl | head -20", "description": "Find refclk and parameter declaration … [3 caractères tronqués]`
+
+  ```
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100/fileset.tcl:773:    set     phy_refclk                [::alt_xcvr::ip_tcl::ip_module::ip_get "parameter.PHY_REFCLK.value"      ]
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100/fileset.tcl:823:    if {$phy_refclk == 1 && $phy_config == 2 && $mac_config == "40 Gbe"} {
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100/fileset.tcl:831:	} elseif {$phy_refclk == 2 && $phy_config == 2 && $mac_config == "40 Gbe"} {
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100/fileset.tcl:839:	} elseif {$phy_refclk == 1} {
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100/fileset.tcl:842:		puts $outfile "// Retrieval info: PRIVATE: WIZ_DPRIO_REF_CLK0_FREQ STRING \"644.53125\""
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100/fileset.tcl:843:		puts $outfile "// Retrieval info: PRIVATE: WIZ_INCLK_FREQ STRING \"644.53125\""
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100/fileset.tcl:844:		puts $outfile "// Retrieval info: PRIVATE: WIZ_INCLK_FREQ_ARRAY STRING \"322.265625 644.53125\""
+/home/stephane/intelFPGA/21.1
+… [3921 caractères tronqués]
+  ```
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100; sed -n '35,160p' $D/parameters.tcl", "description": "Read the 40G IP parameter list"}`
+
+  ```
+namespace eval ::alt_e40_e100::parameters:: {
+  namespace import ::alt_xcvr::ip_tcl::ip_module::*
+  namespace import ::alt_xcvr::ip_tcl::messages::*
+
+  namespace export \
+    declare_parameters \
+    validate
+
+  variable package_name
+  variable val_prefix
+  variable display_items
+  variable parameters
+
+  set package_name "alt_e40_e100::parameters"
+
+  set display_items {\
+    {NAME                        GROUP                                  TYPE                         ARGS                   VISIBLE      }\
+    {"Main"                      ""                                     GROUP                        tab                     true     }\
+    {"40GBASE-KR4"               ""                                     GROUP                        tab                     true     }\
+    {"General Options"           "Main"                                 GROUP                        NOVAL                   true     }\
+    {"PHY Configuration Options" "Main"                                 GROUP                        NOVAL                   true     }\
+	{"Advanced Design Options"   "Main"                                 GROUP                        NOVAL                   true     }\
+    
+… [39332 caractères tronqués]
+  ```
+
+- **create_goal** `{"objective": "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé,  … [130 caractères tronqués]`
+
+> **Objectif** (create) : Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour.
+
+
+  ```
+{"goal":{"id":"goal-e9aafb74-f773-4b82-a0c9-9ac9fcd392e5","revision":1,"objective":"Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour.","phase":"active","roundsStarted":0,"maxGoalRounds":60},"activation":"armed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Je prépare le Qsys 40G : paramètres exacts et noms d'interfaces
+
+- **bash** `{"command": "F=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100/fileset.tcl; sed -n '1025,1050p' $F; echo '=== interfaces ==='; I=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100/interfaces.tcl; grep -nE 'add_interface|set_interface_property .* (NAME|ROLE|DIRECTION)' $I | head -50",  … [61 caractères tronqués]`
+
+  ```
+append file_buffer "parameter IS_CAUI4                 = [get_parameter_value IS_CAUI4];\n"
+	append file_buffer "parameter STATUS_CLK_KHZ           = [get_parameter_value STATUS_CLK_KHZ];\n"
+	append file_buffer "parameter HAS_MAC                  = [get_parameter_value HAS_MAC];\n"
+	append file_buffer "parameter HAS_PHY                  = [get_parameter_value HAS_PHY];\n"
+	append file_buffer "parameter MAC_CONFIG               = \"[get_parameter_value MAC_CONFIG]\";\n"
+	append file_buffer "parameter VARIANT_NAME             = \"$variant\";\n"
+	append file_buffer "parameter en_synce_support         = $en_synce_support;\n"
+	
+	if {$IS_CAUI4} {
+		append file_buffer "parameter REF_CLK_PERIOD           = 1552;\n"	
+	} elseif {$mac_config == "40 Gbe" && $phy_config == 2 && $phy_refclk == 1} {
+		append file_buffer "parameter REF_CLK_PERIOD           = 2560;\n"
+	} elseif {$mac_config == "40 Gbe" && $phy_config == 2 && $phy_refclk == 2} {
+		append file_buffer "parameter REF_CLK_PERIOD           = 5120;\n"	
+	} elseif {$phy_refclk == 1} {
+		append file_buffer "parameter REF_CLK_PERIOD           = 1552;\n"	
+	} elseif {$phy_refclk == 2} {
+		append file_buffer "parameter REF_CLK_PERIOD           =
+… [471 caractères tronqués]
+  ```
+
+- **bash** `{"command": "F=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100/fileset.tcl; sed -n '1375,1405p' $F; echo '=== interfaces.tcl déclarations ==='; I=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100/interfaces.tcl; grep -nE 'declare_interface|_interface ' $I | head -30", "description":  … [52 caractères tronqués]`
+
+  ```
+set_instance_parameter_value	$inst_name		gui_data_path_type "10G"
+			set_instance_parameter_value	$inst_name		gui_bonding_enable 0
+			set_instance_parameter_value	$inst_name		lanes $CHANNELS
+			set_instance_parameter_value	$inst_name		gui_serialization_factor 40
+			set_instance_parameter_value	$inst_name		gui_pll_type $PHY_PLL
+			
+			if {$PHY_CONFIG == 1 && $PHY_REFCLK == 1} {
+				set_instance_parameter_value	$inst_name		data_rate "10312.5 Mbps"
+				set_instance_parameter_value	$inst_name		gui_pll_refclk_freq "644.53125 MHz"
+			}
+			
+			if {$PHY_CONFIG == 1 && $PHY_REFCLK == 2} {
+				set_instance_parameter_value	$inst_name		data_rate "10312.5 Mbps"
+				set_instance_parameter_value    $inst_name       gui_pll_refclk_freq "322.265625 MHz"
+			}
+			
+			if {$PHY_CONFIG == 2 && $PHY_REFCLK == 1} {
+				set_instance_parameter_value	$inst_name		data_rate "6250 Mbps"
+				set_instance_parameter_value	$inst_name		gui_pll_refclk_freq "390.625 MHz"
+			}
+			
+			if {$PHY_CONFIG == 2 && $PHY_REFCLK == 2} {
+				set_instance_parameter_value	$inst_name		data_rate "6250 Mbps"
+				set_instance_parameter_value    $inst_name       gui_pll_refclk_freq "195.3125 MHz"
+			}
+
+			set_instance_parameter_value	$i
+… [294 caractères tronqués]
+  ```
+
+- **bash** `{"command": "I=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100/interfaces.tcl; sed -n '37,120p' $I", "description": "Read 40G IP interface list"}`
+
+  ```
+declare_interfaces \
+    elaborate
+
+  variable interfaces
+
+  set interfaces {\
+    {NAME                            DIRECTION UI_DIRECTION WIDTH_EXPR          ROLE                       TERMINATION                                                                       TERMINATION_VALUE       SPLIT                 SPLIT_COUNT SPLIT_WIDTH         IFACE_NAME                         IFACE_TYPE             IFACE_DIRECTION DYNAMIC ELABORATION_CALLBACK  }\
+    {clk_ref                         input     input        1                   clk                        "MAC_ONLY_IF || en_synce_support && FULL_DUP_IF || NIGHT_FURY_IF && TX_ONLY_IF"   NOVAL                   NOVAL                 NOVAL       NOVAL               clk_ref                            conduit                end             false   NOVAL                 }\
+	
+	{rx_clk_ref                      input     input        1                   clk                        "MAC_ONLY_IF || !en_synce_support || !FULL_DUP_IF"                           NOVAL                   NOVAL                 NOVAL       NOVAL               rx_clk_ref                         conduit                end             false   NOVAL                 }\
+	{tx_
+… [22384 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'essaie de générer le Qsys 40G (IP `alt_e40_e100`) pour la Stratix V
+
+- **bash** `{"command": "mkdir -p ~/fpga-work/e40 && cd ~/fpga-work/e40 && cat > build_qsys.tcl <<'EOF'\npackage require -exact qsys 21.1\ncreate_system e40\nset_project_property DEVICE_FAMILY {Stratix V}\nset_project_property DEVICE 5SGSMD5K1F40C1\nset_project_property HDL_LANGUAGE VERILOG\nadd_instance e40 al … [764 caractères tronqués]`
+
+  ```
+timeout: failed to run command ‘qsys-script’: No such file or directory
+[exit 127]
+total 4
+drwxr-xr-x. 1 stephane stephane  28 11 déc 07:48 .
+drwxr-xr-x. 1 stephane stephane   6 11 déc 07:48 ..
+-rw-r--r--. 1 stephane stephane 706 11 déc 07:48 build_qsys.tcl
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; QS=$QUARTUS_ROOTDIR/sopc_builder/bin; timeout 240 $QS/qsys-script --script=build_qsys.tcl 2>&1 | tail -30; echo \"[exit ${PIPESTATUS[0]}]\"; ls -la", "description": "Run qsys-script with full path … [23 caractères tronqués]`
+
+  ```
+2026.12.11.07:48:14 Info: Doing: <b>qsys-script --script=build_qsys.tcl</b>
+2026.12.11.07:48:17 Info: create_system e40
+2026.12.11.07:48:17 Info: set_project_property DEVICE_FAMILY Stratix V
+2026.12.11.07:48:17 Info: set_project_property DEVICE 5SGSMD5K1F40C1
+2026.12.11.07:48:17 Error: set_project_property: <b>HDL_LANGUAGE</b> not allowed for <b>EProjectProperty</b>, must be in {[DEVICE_FAMILY, DEVICE, HIDE_FROM_IP_CATALOG]}
+2026.12.11.07:48:17 Info: set_project_property  VERILOG
+2026.12.11.07:48:17 Error: set_project_property  VERILOG: null
+2026.12.11.07:48:17 Info: add_instance e40 alt_e40_e100 
+2026.12.11.07:48:21 Info: set_instance_parameter_value e40 DEVICE_FAMILY Stratix V
+2026.12.11.07:48:21 Info: set_instance_parameter_value e40 MAC_CONFIG 40 Gbe
+2026.12.11.07:48:21 Info: set_instance_parameter_value e40 CORE_OPTION MAC & PHY
+2026.12.11.07:48:21 Info: set_instance_parameter_value e40 PHY_CONFIG 1
+2026.12.11.07:48:21 Info: set_instance_parameter_value e40 PHY_REFCLK 1
+2026.12.11.07:48:21 Info: set_instance_parameter_value e40 PHY_PLL ATX
+2026.12.11.07:48:21 Info: set_instance_parameter_value e40 VARIANT 3
+2026.12.11.07:48:21 Info: set_instance_parameter_value e40 INTERFACE A
+… [395 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && sed -i '/HDL_LANGUAGE/d' build_qsys.tcl && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; QS=$QUARTUS_ROOTDIR/sopc_builder/bin; timeout 240 $QS/qsys-script --script=build_qsys.tcl 2>&1 | tail -6; echo \"[script exit ${PIPESTATUS[0]}]\"; echo ' … [226 caractères tronqués]`
+
+  ```
+2026.12.11.07:48:32 Info: set_instance_parameter_value e40 PHY_REFCLK 1
+2026.12.11.07:48:32 Info: set_instance_parameter_value e40 PHY_PLL ATX
+2026.12.11.07:48:32 Info: set_instance_parameter_value e40 VARIANT 3
+2026.12.11.07:48:32 Info: set_instance_parameter_value e40 INTERFACE Avalon-ST Interface
+2026.12.11.07:48:32 Info: set_instance_parameter_value e40 ENABLE_STATISTICS_CNTR 1
+2026.12.11.07:48:32 Info: save_system e40.qsys
+[script exit 0]
+--- génération ---
+2026.12.11.07:48:47 Info: alt_e40_e4x10: add_fileset_file ./sv_xcvr_avmm_dcd.sv SYSTEM_VERILOG PATH ../../../altera_xcvr_generic/sv/sv_xcvr_avmm_dcd.sv
+2026.12.11.07:48:47 Info: alt_e40_e4x10: add_fileset_file ./sv_xcvr_avmm.sv SYSTEM_VERILOG PATH ../../../altera_xcvr_generic/sv/sv_xcvr_avmm.sv
+2026.12.11.07:48:47 Info: alt_e40_e4x10: add_fileset_file ./sv_xcvr_data_adapter.sv SYSTEM_VERILOG PATH ../../../altera_xcvr_generic/sv/sv_xcvr_data_adapter.sv
+2026.12.11.07:48:47 Info: alt_e40_e4x10: add_fileset_file ./sv_xcvr_native.sv SYSTEM_VERILOG PATH ../../../altera_xcvr_generic/sv/sv_xcvr_native.sv
+2026.12.11.07:48:47 Info: alt_e40_e4x10: add_fileset_file ./sv_xcvr_plls.sv SYSTEM_VERILOG PATH ../../../altera_xcvr_generic/sv/s
+… [3130 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Le Qsys 40G se génère ; j'inspecte les ports du top pour le loopback et les broches
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && ls e40/synthesis | head; F=$(ls e40/synthesis/*.v | head -1); echo \"TOP=$F\"; grep -nE '^\\s*(input|output|inout)\\b' $F | head -60; echo '--- largeurs clés ---'; grep -nE 'tx_serial|rx_serial|clk_ref|tx_avalon|rx_avalon|avalon_st|status_' $F | head -20", "descrip … [41 caractères tronqués]`
+
+  ```
+e40.debuginfo
+e40.qip
+e40.v
+submodules
+TOP=e40/synthesis/e40.v
+--- largeurs clés ---
+9:	wire  [3:0] e40_rx_serial_reg;       // port fragment
+12:	wire  [3:0] e40_tx_serial_reg;       // port fragment
+59:		.clk_ref                  (),                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      //             clk_ref.clk
+66:		.status_addr              (),                                                                                                                                                                                                                                                                                                                                                                                                   
+… [4811 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && sed -n '1,60p' e40/synthesis/e40.v; echo '--- fin du fichier ---'; tail -40 e40/synthesis/e40.v", "description": "Read the generated top module ports"}`
+
+  ```
+// e40.v
+
+// Generated using ACDS version 21.1 850
+
+`timescale 1 ps / 1 ps
+module e40 (
+	);
+
+	wire  [3:0] e40_rx_serial_reg;       // port fragment
+	wire        e40_tx_lanes_stable_phy; // port fragment
+	wire        e40_lanes_deskewed_phy;  // port fragment
+	wire  [3:0] e40_tx_serial_reg;       // port fragment
+
+	alt_e40_top #(
+		.DEVICE_FAMILY          ("Stratix V"),
+		.VARIANT                (3),
+		.PHY_PLL                ("ATX"),
+		.REF_CLK_FREQ           ("644.53125 MHz"),
+		.ENABLE_STATISTICS_CNTR (1),
+		.en_synce_support       (0),
+		.HAS_ADAPTERS           (1),
+		.IS_CAUI4               (0),
+		.TO_XCVR_WIDTH          (560),
+		.FROM_XCVR_WIDTH        (368),
+		.FAST_SIMULATION        (0),
+		.STATUS_CLK_KHZ         (100000),
+		.HAS_MAC                (1),
+		.HAS_PHY                (1),
+		.ENA_KR4                (0),
+		.SYNTH_SEQ              (1),
+		.SYNTH_FEC              (0),
+		.SYNTH_AN               (1),
+		.SYNTH_LT               (1),
+		.LINK_TIMER_KR          (504),
+		.OPTIONAL_RXEQ          (0),
+		.BERWIDTH               (12),
+		.TRNWTWIDTH             (7),
+		.MAINTAPWIDTH           (6),
+		.POSTTAPWIDTH           (5),
+		.PRETAPWIDTH            (4),
+		.VMAXRULE             
+… [22916 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && cat > list_if.tcl <<'EOF'\npackage require -exact qsys 21.1\nload_system e40.qsys\nif {[catch {puts \"IFACES: [get_instance_interfaces e40]\"} e]} {puts \"ERR interfaces: $e\"}\nEOF\nsource ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; QS=$QUARTUS_R … [166 caractères tronqués]`
+
+  ```
+2026.12.11.07:49:08 Info: Doing: <b>qsys-script --script=list_if.tcl</b>
+2026.12.11.07:49:10 Info: load_system e40.qsys
+2026.12.11.07:49:13 Info: get_instance_interfaces e40
+IFACES: clk_ref clk_rxmac clk_txmac l4_rx l4_tx lanes_deskewed local_fault_status mac_rx_arst_ST mac_tx_arst_ST pause pcs_rx_arst_ST pcs_tx_arst_ST pma_arst_ST reconfig_from_xcvr reconfig_to_xcvr remote_fault_status rx_inc rx_serial status tx_inc tx_lanes_stable tx_serial
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && cat > if_props.tcl <<'EOF'\npackage require -exact qsys 21.1\nload_system e40.qsys\nforeach i {clk_ref rx_serial tx_serial clk_status status l4_rx l4_tx clk_rxmac clk_txmac pcs_rx_arst_ST pcs_tx_arst_ST pma_arst_ST mac_rx_arst_ST mac_tx_arst_ST} {\n  set t \"\"; ca … [586 caractères tronqués]`
+
+  ```
+clk_ref              type=                          role=
+rx_serial            type=                          role=
+tx_serial            type=                          role=
+clk_status           type=                          role=
+status               type=                          role=
+l4_rx                type=                          role=
+l4_tx                type=                          role=
+clk_rxmac            type=                          role=
+clk_txmac            type=                          role=
+pcs_rx_arst_ST       type=                          role=
+pcs_tx_arst_ST       type=                          role=
+pma_arst_ST          type=                          role=
+mac_rx_arst_ST       type=                          role=
+mac_tx_arst_ST       type=                          role=
+--- ports l4 dans le wrapper ---
+.l4_rx_data
+.l4_rx_empty
+.l4_rx_endofpacket
+.l4_rx_error
+.l4_rx_fcs_error
+.l4_rx_fcs_valid
+.l4_rx_startofpacket
+.l4_rx_valid
+.l4_tx_data
+.l4_tx_empty
+.l4_tx_endofpacket
+.l4_tx_ready
+.l4_tx_startofpacket
+.l4_tx_valid
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && F=e40/synthesis/submodules/alt_e40_top.v; ls -la $F 2>/dev/null || F=$(grep -rl 'module alt_e40_top' e40/synthesis/submodules | head -1); echo \"F=$F\"; grep -nE '^\\s*(input|output)\\s' $F | grep -E 'l4_|clk_rxmac|clk_txmac|clk_status|clk_ref|arst|status_|tx_seria … [97 caractères tronqués]`
+
+  ```
+F=e40/synthesis/submodules/top/alt_e40_top.v
+86:		input  wire         clk_status,            //         clk_status.clk
+87:		input  wire [15:0]  status_addr,           //             status.address
+88:		input  wire         status_read,           //                   .read
+89:		input  wire         status_write,          //                   .write
+90:		input  wire [31:0]  status_writedata,      //                   .writedata
+91:		output wire [31:0]  status_readdata,       //                   .readdata
+92:		output wire         status_readdata_valid, //                   .readdatavalid
+152:		input  wire         clk_rxmac,             //          clk_rxmac.clk
+153:		input  wire         clk_txmac,             //          clk_txmac.clk
+154:		input  wire         mac_rx_arst_ST,        //     mac_rx_arst_ST.reset
+155:		input  wire         mac_tx_arst_ST,        //     mac_tx_arst_ST.reset
+162:		output wire [255:0] l4_rx_data,            //              l4_rx.data
+163:		output wire [4:0]   l4_rx_empty,           //                   .empty
+164:		output wire         l4_rx_startofpacket,   //                   .startofpacket
+165:		output wire         l4_rx_endofpacket,     //                
+… [1719 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'exporte les interfaces du 40G (série, horloges, reset) et je régénère le Qsys
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"build_qsys.tcl\")\nt = p.read_text()\nexports = \"\"\"\nforeach iface {clk_ref tx_serial rx_serial clk_status clk_rxmac clk_txmac mac_rx_arst_ST mac_tx_arst_ST pcs_rx_arst_ST pcs_tx_arst_ST pma_arst_ST lanes_des … [572 caractères tronqués]`
+
+  ```
+2026.12.11.07:50:05 Info: Doing: <b>qsys-script --script=build_qsys.tcl</b>
+2026.12.11.07:50:07 Info: create_system e40
+2026.12.11.07:50:07 Info: set_project_property DEVICE_FAMILY Stratix V
+2026.12.11.07:50:07 Info: set_project_property DEVICE 5SGSMD5K1F40C1
+2026.12.11.07:50:07 Info: add_instance e40 alt_e40_e100 
+2026.12.11.07:50:09 Info: set_instance_parameter_value e40 DEVICE_FAMILY Stratix V
+2026.12.11.07:50:09 Info: set_instance_parameter_value e40 MAC_CONFIG 40 Gbe
+2026.12.11.07:50:10 Info: set_instance_parameter_value e40 CORE_OPTION MAC & PHY
+2026.12.11.07:50:10 Info: set_instance_parameter_value e40 PHY_CONFIG 1
+2026.12.11.07:50:10 Info: set_instance_parameter_value e40 PHY_REFCLK 1
+2026.12.11.07:50:10 Info: set_instance_parameter_value e40 PHY_PLL ATX
+2026.12.11.07:50:10 Info: set_instance_parameter_value e40 VARIANT 3
+2026.12.11.07:50:10 Info: set_instance_parameter_value e40 INTERFACE Avalon-ST Interface
+2026.12.11.07:50:10 Info: set_instance_parameter_value e40 ENABLE_STATISTICS_CNTR 1
+2026.12.11.07:50:10 Error: invalid command name "set_instance_interface_export"
+[script exit 1]
+  ```
+
+- **bash** `{"command": "grep -rn \"EXPORT_OF\" ~/intelFPGA/21.1/quartus/sopc_builder 2>/dev/null | head -5; echo '--- procs export ---'; grep -rhoE 'proc [a-zA-Z:_]*[Ee]xport[a-zA-Z_:]*' ~/intelFPGA/21.1/quartus/sopc_builder 2>/dev/null | sort -u | head; echo '--- set_interface_export usage ---'; grep -rn \"se … [129 caractères tronqués]`
+
+  ```
+/home/stephane/intelFPGA/21.1/quartus/sopc_builder/bin/tbgen.tcl:309:      set export_of [get_interface_property $exported_intf EXPORT_OF]
+/home/stephane/intelFPGA/21.1/quartus/sopc_builder/bin/tbgen.tcl:1088:      set export_of     [get_interface_property $exported_intf EXPORT_OF]
+--- procs export ---
+proc get_exported_intf
+proc report_unused_exported_clk_and_reset_srcs
+proc retrieve_sim_partner_implicit_clk_export
+proc retrieve_sim_partner_implicit_reset_export
+proc sort_exported_intfs
+proc store_sim_partner_implicit_clk_export
+proc store_sim_partner_implicit_reset_export
+--- set_interface_export usage ---
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"build_qsys.tcl\")\nt = p.read_text()\n# remove the failed export loop\nt = t.replace(\"\"\"foreach iface {clk_ref tx_serial rx_serial clk_status clk_rxmac clk_txmac mac_rx_arst_ST mac_tx_arst_ST pcs_rx_arst_ST p … [925 caractères tronqués]`
+
+  ```
+2026.12.11.07:50:31 Info: set_interface_property clk_txmac EXPORT_OF e40.clk_txmac
+2026.12.11.07:50:31 Info: add_interface mac_rx_arst_ST conduit end
+2026.12.11.07:50:31 Info: set_interface_property mac_rx_arst_ST EXPORT_OF e40.mac_rx_arst_ST
+2026.12.11.07:50:31 Info: add_interface mac_tx_arst_ST conduit end
+2026.12.11.07:50:31 Info: set_interface_property mac_tx_arst_ST EXPORT_OF e40.mac_tx_arst_ST
+2026.12.11.07:50:31 Info: add_interface pcs_rx_arst_ST conduit end
+2026.12.11.07:50:31 Info: set_interface_property pcs_rx_arst_ST EXPORT_OF e40.pcs_rx_arst_ST
+2026.12.11.07:50:31 Info: add_interface pcs_tx_arst_ST conduit end
+2026.12.11.07:50:31 Info: set_interface_property pcs_tx_arst_ST EXPORT_OF e40.pcs_tx_arst_ST
+2026.12.11.07:50:31 Info: add_interface pma_arst_ST conduit end
+2026.12.11.07:50:31 Info: set_interface_property pma_arst_ST EXPORT_OF e40.pma_arst_ST
+2026.12.11.07:50:31 Info: add_interface lanes_deskewed conduit end
+2026.12.11.07:50:31 Info: set_interface_property lanes_deskewed EXPORT_OF e40.lanes_deskewed
+2026.12.11.07:50:31 Info: add_interface tx_lanes_stable conduit end
+2026.12.11.07:50:31 Info: set_interface_property tx_lanes_stable EXPORT_OF e40.tx_lanes_stable
+202
+… [406 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; QS=$QUARTUS_ROOTDIR/sopc_builder/bin; timeout 180 $QS/qsys-script --script=build_qsys.tcl 2>&1 | grep -iE 'error|warning' | head -10; echo \"[exit ${PIPESTATUS[0]}]\"; echo '--- regénération ---'; … [363 caractères tronqués]`
+
+  ```
+2026.12.11.07:50:41 Error: set_interface_property clk_status EXPORT_OF e40.clk_status: No interface named e40.clk_status.
+[exit 1]
+--- regénération ---
+2026.12.11.07:50:47 Warning: e40.e40: <b>e40.rx_inc</b> must be exported, or connected to a matching conduit.
+2026.12.11.07:50:47 Warning: e40.e40: <b>e40.tx_inc</b> must be exported, or connected to a matching conduit.
+2026.12.11.07:50:47 Warning: e40.e40: <b>e40.pause</b> must be exported, or connected to a matching conduit.
+2026.12.11.07:50:47 Warning: e40.e40: <b>e40.l4_rx</b> must be exported, or connected to a matching conduit.
+2026.12.11.07:50:47 Warning: e40.e40: <b>e40.l4_tx</b> must be exported, or connected to a matching conduit.
+2026.12.11.07:50:53 Warning: Overwriting different file <b>/home/stephane/fpga-work/e40/e40/synthesis/submodules/plain_files.txt</b>
+2026.12.11.07:50:53 Info: e40: Done "<b>e40</b>" with 4 modules, 160 files
+2026.12.11.07:50:53 Info: qsys-generate succeeded.
+[gen exit 0]
+--- ports du top ---
+7:		input  wire       clk_ref_clk,                             //             clk_ref.clk
+8:		input  wire       clk_rxmac_clk_rxmac,                     //           clk_rxmac.clk_rxmac
+9:		input  wire       
+… [1192 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'écris le top de link 40G (refclk, QSFP0, resets, LEDs) et je lance la compilation
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && grep -nE 'CLK_125M|LEDS\\[|IO_STANDARD' references/pp-sp-reference-design/project/otma_bringup.qsf | grep -E 'CLK_125M|LEDS\\[' | head -20; echo '--- QIP SDC ---'; grep -iE 'sdc|qip' ~/fpga-work/e40/e40/synthesis/e40.qip | hea … [73 caractères tronqués]`
+
+  ```
+64:set_location_assignment PIN_M23 -to CLK_125M
+72:set_instance_assignment -name IO_STANDARD "SSTL-135" -to CLK_125M
+78:set_location_assignment PIN_A8 -to LEDS[7]
+79:set_location_assignment PIN_B8 -to LEDS[6]
+80:set_location_assignment PIN_C8 -to LEDS[5]
+81:set_location_assignment PIN_C9 -to LEDS[4]
+82:set_location_assignment PIN_C10 -to LEDS[3]
+83:set_location_assignment PIN_B10 -to LEDS[2]
+84:set_location_assignment PIN_A10 -to LEDS[1]
+85:set_location_assignment PIN_A11 -to LEDS[0]
+86:set_instance_assignment -name IO_STANDARD "2.5 V" -to LEDS[6]
+87:set_instance_assignment -name IO_STANDARD "2.5 V" -to LEDS[7]
+88:set_instance_assignment -name IO_STANDARD "2.5 V" -to LEDS[5]
+89:set_instance_assignment -name IO_STANDARD "2.5 V" -to LEDS[4]
+90:set_instance_assignment -name IO_STANDARD "2.5 V" -to LEDS[3]
+91:set_instance_assignment -name IO_STANDARD "2.5 V" -to LEDS[2]
+92:set_instance_assignment -name IO_STANDARD "2.5 V" -to LEDS[1]
+93:set_instance_assignment -name IO_STANDARD "2.5 V" -to LEDS[0]
+--- QIP SDC ---
+set_global_assignment -library "e40" -name SOPCINFO_FILE [file join $::quartus(qip_path) "../../e40.sopcinfo"]
+set_global_assignment -library "e40" -name MISC_FILE [file join 
+… [328 caractères tronqués]
+  ```
+
+- **bash** `{"command": "find ~/fpga-work/e40/e40 -name '*.sdc' | head; echo '--- contenu éventuel ---'; F=$(find ~/fpga-work/e40/e40 -name '*.sdc' | head -1); [ -n \"$F\" ] && head -30 \"$F\"; echo '--- qip lignes sdc ---'; grep -i 'sdc' ~/fpga-work/e40/e40/synthesis/e40.qip", "description": "Find IP timing co … [11 caractères tronqués]`
+
+  ```
+--- contenu éventuel ---
+--- qip lignes sdc ---
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && cat > ring_top.v <<'EOF'\n// ring_top — premier lien 40G sur QSFP1 (bank B2R), refclk T7/T6.\n// Le MAC/PCS 40GBASE-R est l'IP alt_e40_e100 (Qsys e40), 4 voies a 10,3125 Gbps.\nmodule ring_top (\n    input  wire       CLK_QSFP,   // 644,53125 MHz, REFCLK1B2R (T7/T6 … [5384 caractères tronqués]`
+
+  ```
+total 96
+drwxr-xr-x. 1 stephane stephane   212 11 déc 07:52 .
+drwxr-xr-x. 1 stephane stephane     6 11 déc 07:48 ..
+-rw-r--r--. 1 stephane stephane   974 11 déc 07:50 build_qsys.tcl
+drwxr-xr-x. 1 stephane stephane   152 11 déc 07:50 e40
+-rw-r--r--. 1 stephane stephane  5448 11 déc 07:50 e40.qsys
+-rw-r--r--. 1 stephane stephane 59042 11 déc 07:50 e40.sopcinfo
+-rw-r--r--. 1 stephane stephane   416 11 déc 07:49 if_props.tcl
+-rw-r--r--. 1 stephane stephane   144 11 déc 07:49 list_if.tcl
+-rw-r--r--. 1 stephane stephane    55 11 déc 07:52 ring_top.qpf
+-rw-r--r--. 1 stephane stephane  3110 11 déc 07:52 ring_top.qsf
+-rw-r--r--. 1 stephane stephane   176 11 déc 07:52 ring_top.sdc
+-rw-r--r--. 1 stephane stephane  1714 11 déc 07:52 ring_top.v
+Info (286031): Timing-Driven Synthesis is running on partition "pzdyqx:nabboc"
+Info (286031): Timing-Driven Synthesis is running on partition "sld_hub:auto_hub"
+Info (144001): Generated suppressed messages file /home/stephane/fpga-work/e40/output_files/ring_top.map.smsg
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 109 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (21057): Imple
+… [555 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ La synthèse 40G passe (18 366 cellules) ; je lance le fit, le test des broches et de la refclk
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 2400 quartus_fit ring_top 2>&1 | tail -30; echo \"[fit exit ${PIPESTATUS[0]}]\"", "description": "Fit the 40G design on Stratix V", "timeoutMs": 2500000}`
+
+  ```
+Info (332111):    8.000      clk_125
+    Info (332111):    1.551     clk_qsfp
+Info (176233): Starting register packing
+Info (176235): Finished register packing
+    Extra Info (176218): Packed 676 registers into blocks of type MLAB cell
+Info (11798): Fitter preparation operations ending: elapsed time is 00:00:34
+Info (170189): Fitter placement preparation operations beginning
+Info (14951): The Fitter is using Advanced Physical Optimization.
+Info (170190): Fitter placement preparation operations ending: elapsed time is 00:00:27
+Info (170191): Fitter placement operations beginning
+Info (170137): Fitter placement was successful
+Info (170192): Fitter placement operations ending: elapsed time is 00:00:29
+Info (170193): Fitter routing operations beginning
+Info (170195): Router estimated average interconnect usage is 1% of the available device resources
+    Info (170196): Router estimated peak interconnect usage is 15% of the available device resources in the region that extends from location X191_Y72 to location X202_Y83
+Info (170199): The Fitter performed an Auto Fit compilation.  Optimizations were skipped to reduce compilation time.
+    Info (170201): Optimizations that may affect the 
+… [890 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Fit 40G réussi en 3 min 49 ; je vérifie les affectations ignorées puis je génère le bitstream
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && grep -n -A 20 'Ignored Assignments' output_files/ring_top.fit.rpt 2>/dev/null | head -30; echo '--- asm ---'; source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 600 quartus_asm ring_top 2>&1 | tail -8; echo \"[asm exit ${PIPESTATUS[0]}]\"; … [122 caractères tronqués]`
+
+  ```
+14:  6. Ignored Assignments
+15-  7. Incremental Compilation Preservation Summary
+16-  8. Incremental Compilation Partition Settings
+17-  9. Incremental Compilation Placement Preservation
+18- 10. Pin-Out File
+19- 11. Fitter Resource Usage Summary
+20- 12. Fitter Partition Statistics
+21- 13. Input Pins
+22- 14. Output Pins
+23- 15. I/O Bank Usage
+24- 16. All Package Pins
+25- 17. Receiver Channel
+26- 18. Transmitter Channel
+27- 19. Transmitter PLL
+28- 20. Optimized GXB Elements
+29- 21. I/O Assignment Warnings
+30- 22. Fitter Resource Utilization by Entity
+31- 23. Delay Chain Summary
+32- 24. Pad To Core Delay Chain Fanout
+33- 25. Control Signals
+34- 26. Global & Other Fast Signals
+--
+1361:; Ignored Assignments                                                                                                                                ;
+1362-+-----------------------------+--------------------------------+--------------+----------------+------------------------+----------------------------+
+1363-; Name                        ; Ignored Entity                 ; Ignored From ; Ignored To     ; Ignored Value          ; Ignored Source             ;
+1364-+-----------------------------+-----------
+… [1363 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Bitstream 40G généré (25 Mo, évaluation limitée) ; je le convertis en SVF et le pousse au rig
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 600 quartus_cpf -c output_files/ring_top_time_limited.sof ring_top.svf 2>&1 | tail -5; echo \"[cpf exit ${PIPESTATUS[0]}]\"; ls -la ring_top.svf 2>/dev/null && md5sum ring_top.svf", "descr … [65 caractères tronqués]`
+
+  ```
+Error: Quartus Prime Convert_programming_file was unsuccessful. 1 error, 0 warnings
+    Error: Peak virtual memory: 315 megabytes
+    Error: Processing ended: Fri Dec 11 07:59:07 2026
+    Error: Elapsed time: 00:00:00
+    Error: Total CPU time (on all processors): 00:00:00
+[cpf exit 3]
+[exit code: 2]
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; quartus_cpf -c output_files/ring_top_time_limited.sof ring_top.svf 2>&1 | head -20; echo '--- aide cpf ---'; quartus_cpf --help 2>&1 | grep -iE 'svf|sof|convert' | head -10", "description": "Diagn … [51 caractères tronqués]`
+
+  ```
+Info: *******************************************************************
+Info: Running Quartus Prime Convert_programming_file
+    Info: Version 21.1.1 Build 850 06/23/2022 SJ Standard Edition
+    Info: Copyright (C) 2022  Intel Corporation. All rights reserved.
+    Info: Your use of Intel Corporation's design tools, logic functions 
+    Info: and other software and tools, and any partner logic 
+    Info: functions, and any output files from any of the foregoing 
+    Info: (including device programming or simulation files), and any 
+    Info: associated documentation or information are expressly subject 
+    Info: to the terms and conditions of the Intel Program License 
+    Info: Subscription Agreement, the Intel Quartus Prime License Agreement,
+    Info: the Intel FPGA IP License Agreement, or other applicable license
+    Info: agreement, including, without limitation, that your use is for
+    Info: the sole purpose of programming logic devices manufactured by
+    Info: Intel and sold by Intel or its authorized distributors.  Please
+    Info: refer to the applicable agreement for further details, at
+    Info: https://fpgasoftware.intel.com/eula.
+    Info: Processing started: Fri 
+… [716 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; quartus_cpf -c --operation=svf output_files/ring_top_time_limited.sof ring_top.svf 2>&1 | tail -6; echo \"[exit ${PIPESTATUS[0]}]\"; ls -la ring_top.svf 2>/dev/null && md5sum ring_top.svf", "descr … [73 caractères tronqués]`
+
+  ```
+quartus_cpf [-h | --help[=<option|topic>] | -v]
+quartus_cpf -c [options] <input_file> <output_file> --- to convert file
+quartus_cpf -w <option_filename> --- to create option file for configuration device
+quartus_cpf -p <input_msf_file> <input_sof_file> <output_pmsf_file> -- to generate the pmsf file for partial reconfiguration
+quartus_cpf -e -k <keyfile>:<key_id>[:<key_id>] <input_sof_file> <output_ekp_file> --- to generate an encryption key programming file
+[exit 3]
+[exit code: 2]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && grep -nE 'cpf|svf' tools/*.sh | head -10; echo '--- cpf help svf ---'; source tools/quartus_env.sh >/dev/null 2>&1; quartus_cpf --help=svf 2>&1 | head -30", "description": "Find the SVF conversion command", "timeoutMs": 120000 … [1 caractères tronqués]`
+
+  ```
+tools/build_x8.sh:6:# USAGE.  bash tools/build_x8.sh [--svf]
+tools/build_x8.sh:7:#   --svf : génère aussi le .svf (quartus_cpf) pour tools/jtag_program_svf.sh
+tools/build_x8.sh:29:if [ "${1:-}" = "--svf" ]; then
+tools/build_x8.sh:30:  quartus_cpf -c "$SOF" "$LOG/otma_bringup.svf"
+tools/build_x8.sh:31:  echo "SVF : $LOG/otma_bringup.svf"
+tools/jtag_program_svf.sh:3:# jtag_program_svf.sh — programme le FPGA via OpenOCD à partir d'un fichier SVF
+tools/jtag_program_svf.sh:11:#   quartus_cpf -c mon_design.sof mon_design.svf     # ou quartus_asm produit un .svf
+tools/jtag_program_svf.sh:17:# Usage :  bash tools/jtag_program_svf.sh mon_design.svf
+tools/jtag_program_svf.sh:21:SVF="${1:?usage: $0 <fichier.svf>}"
+tools/jtag_program_svf.sh:39:    -c "svf $SVF" \
+--- cpf help svf ---
+
+Topic: svf
+
+To generate a Serial Vector Format File (.svf), you must 
+use three arguments: "-q" ("--frequency") to specify the 
+JTAG TCK clock frequency, "-g" ("--voltage") to specify 
+the VCC level, and "-n" ("--operation") to specify the 
+programming operation.
+
+Make sure to specify the units for frequency and voltage. 
+
+Use a Chain Description File (.cdf) to generate the .svf 
+for a multi-device chain. 
+
+-----
+… [629 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; quartus_cpf -c -q 6MHz -g 2.5 -n p output_files/ring_top_time_limited.sof ring_top.svf 2>&1 | tail -5; echo \"[exit ${PIPESTATUS[0]}]\"; ls -la ring_top.svf 2>/dev/null && md5sum ring_top.svf", "d … [78 caractères tronqués]`
+
+  ```
+Error: Quartus Prime Convert_programming_file was unsuccessful. 1 error, 0 warnings
+    Error: Peak virtual memory: 736 megabytes
+    Error: Processing ended: Fri Dec 11 07:59:39 2026
+    Error: Elapsed time: 00:00:08
+    Error: Total CPU time (on all processors): 00:00:08
+[exit 3]
+-rw-r--r--. 1 stephane stephane 53874157 11 déc 07:59 ring_top.svf
+094f6ad798bb05982c76c4aa2d69860f  ring_top.svf
+  ```
+
+### 🤖 Assistant
+
+⏵ Le SVF est écrit (54 Mo) ; je le copie sur le rig et je vérifie son md5
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && md5sum ring_top.svf; ( ssh rig 'cat > /tmp/ring_top.svf' < ring_top.svf ) 2>&1; echo \"[scp exit $?]\"; ssh rig 'ls -la /tmp/ring_top.svf; md5sum /tmp/ring_top.svf' 2>&1", "description": "Copy the 40G SVF to the rig", "timeoutMs": 300000}`
+
+  ```
+094f6ad798bb05982c76c4aa2d69860f  ring_top.svf
+[scp exit 0]
+-rw-rw-r-- 1 lab lab 53874157 Dec 11 07:59 /tmp/ring_top.svf
+094f6ad798bb05982c76c4aa2d69860f  /tmp/ring_top.svf
+  ```
+
+### 🤖 Assistant
+
+⏵ Programmation SRAM des quatre cartes avec le bitstream 40G (QSFP1)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 900 ssh rig 'for loc in 1-3.1 1-3.2 1-3.3 1-3.4; do echo \"===== $loc =====\"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location $loc\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap … [297 caractères tronqués]`
+
+  ```
+===== 1-3.1 =====
+svf processing file: "/tmp/ring_top.svf"
+svf file programmed successfully for 20 commands with 0 errors
+===== 1-3.2 =====
+svf processing file: "/tmp/ring_top.svf"
+svf file programmed successfully for 20 commands with 0 errors
+===== 1-3.3 =====
+svf processing file: "/tmp/ring_top.svf"
+svf file programmed successfully for 20 commands with 0 errors
+===== 1-3.4 =====
+svf processing file: "/tmp/ring_top.svf"
+svf file programmed successfully for 20 commands with 0 errors
+[prog exit 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Les quatre cartes tournent en 40G ; je regarde si le port 2 de la NIC monte
+
+- **bash** `{"command": "ip -br link show p6p1; ip -br link show p6p2; for p in p6p1 p6p2; do echo \"== $p carrier=$(cat /sys/class/net/$p/carrier 2>/dev/null) oper=$(cat /sys/class/net/$p/operstate 2>/dev/null) speed=$(cat /sys/class/net/$p/speed 2>/dev/null)\"; done; echo '--- ethtool p6p2 ---'; /usr/sbin/eth … [265 caractères tronqués]`
+
+  ```
+p6p1             DOWN           50:6b:4b:57:23:b0 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+p6p2             DOWN           50:6b:4b:57:23:b1 <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+== p6p1 carrier=0 oper=down speed=-1
+== p6p2 carrier=0 oper=down speed=-1
+--- ethtool p6p2 ---
+	Speed: Unknown!
+	Duplex: Unknown! (255)
+	Auto-negotiation: off
+	Link detected: no
+--- rdma ---
+link mlx4_0/1 state DOWN physical_state DISABLED netdev p6p1 
+link mlx4_0/2 state DOWN physical_state DISABLED netdev p6p2 
+--- ibstat ---
+	Port 1:
+		State: Down
+		Physical state: Disabled
+		Rate: 40
+		Port GUID: 0x526b4bfffe5723b0
+	Port 2:
+		State: Down
+		Physical state: Disabled
+		Rate: 40
+		Port GUID: 0x526b4bfffe5723b1
+  ```
+
+### 🤖 Assistant
+
+⏵ Pas de lien : je soupçonne l'horloge de statut/`status` non connectée ; je l'exporte et je recompile
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"build_qsys.tcl\")\nt = p.read_text()\nadd = \"\"\"add_interface status conduit end\nset_interface_property status EXPORT_OF e40.status\n\"\"\"\nif \"EXPORT_OF e40.status\" not in t:\n    t = t.replace(\"save_sys … [552 caractères tronqués]`
+
+  ```
+2026.12.11.08:04:41 Error: set_interface_property clk_status EXPORT_OF e40.clk_status: No interface named e40.clk_status.
+2026.12.11.08:04:52 Info: qsys-generate succeeded.
+--- ports status ---
+11:		output wire        local_fault_status_local_fault_status,   //  local_fault_status.local_fault_status
+17:		output wire        remote_fault_status_remote_fault_status, // remote_fault_status.remote_fault_status
+19:		input  wire        status_clk,                              //              status.clk
+20:		input  wire [15:0] status_address,                          //                    .address
+21:		input  wire        status_read,                             //                    .read
+22:		input  wire        status_write,                            //                    .write
+23:		input  wire [31:0] status_writedata,                        //                    .writedata
+24:		output wire [31:0] status_readdata,                         //                    .readdata
+25:		output wire        status_readdatavalid,                    //                    .readdatavalid
+85:		.clk_status               (status_clk),                                                                           
+… [3372 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"ring_top.v\")\nt = p.read_text()\nt = t.replace(\"reg [15:0] rst_cnt = 16'd0;\", \"reg [19:0] rst_cnt = 20'd0;\")\nt = t.replace(\"if (!rst_cnt[15]) rst_cnt <= rst_cnt + 16'd1;\", \"if (!rst_cnt[19]) rst_cnt <=  … [1210 caractères tronqués]`
+
+  ```
+Info: Processing ended: Fri Dec 11 08:07:00 2026
+    Info: Elapsed time: 00:01:58
+    Info: Total CPU time (on all processors): 00:03:19
+[map 0]
+    Info: Peak virtual memory: 4354 megabytes
+    Info: Processing ended: Fri Dec 11 08:10:50 2026
+    Info: Elapsed time: 00:03:49
+    Info: Total CPU time (on all processors): 00:12:27
+[fit 0]
+    Info: Processing ended: Fri Dec 11 08:11:30 2026
+    Info: Elapsed time: 00:00:38
+    Info: Total CPU time (on all processors): 00:00:38
+[asm 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Nouveau bitstream avec l'horloge `status` ; je le programme et je regarde le lien
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; quartus_cpf -c -q 6MHz -g 2.5 -n p output_files/ring_top_time_limited.sof ring_top.svf >/tmp/cpf.log 2>&1; echo \"[cpf $?]\"; ls -la ring_top.svf; md5sum ring_top.svf; ( ssh rig 'cat > /tmp/ring_t … [132 caractères tronqués]`
+
+  ```
+[cpf 3]
+-rw-r--r--. 1 stephane stephane 53874157 11 déc 08:11 ring_top.svf
+54352b484fda7c428ee8f56b5add16a4  ring_top.svf
+54352b484fda7c428ee8f56b5add16a4  /tmp/ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 900 ssh rig 'for loc in 1-3.1 1-3.2 1-3.3 1-3.4; do printf \"%s : \" $loc; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location $loc\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap aut … [520 caractères tronqués]`
+
+  ```
+1-3.1 : programmed successfully
+1-3.2 : programmed successfully
+1-3.3 : programmed successfully
+1-3.4 : programmed successfully
+[prog 0]
+--- liens ---
+p6p1 carrier=0 speed=-1
+p6p2 carrier=0 speed=-1
+	Speed: Unknown!
+	Link detected: no
+  ```
+
+### 🤖 Assistant
+
+⏵ Le lien ne monte pas ; je vérifie la polarité des resets dans l'exemple constructeur
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example; grep -nE 'mac_rx_arst|mac_tx_arst|pcs_rx_arst|pcs_tx_arst|pma_arst' $D/alt_e40_avalon_top_sv/alt_e40_avalon_top_sv.v | head -20; echo '--- reset logic nearby ---'; grep -nE 'arst|reset' $D/alt_e40_avalon_top_sv/alt_e40_avalon_ … [82 caractères tronqués]`
+
+  ```
+160:    .mac_rx_arst_ST(arst),
+161:    .mac_tx_arst_ST(arst),
+162:    .pcs_rx_arst_ST(arst),
+163:    .pcs_tx_arst_ST(arst),
+164:    .pma_arst_ST(arst),
+--- reset logic nearby ---
+19:	input cpu_resetn,
+56:// dev_clr sync-reset
+59:wire user_mode_sync, arst;
+85:assign arst = ~sp_locked | ~cpu_resetn;
+160:    .mac_rx_arst_ST(arst),
+161:    .mac_tx_arst_ST(arst),
+162:    .pcs_rx_arst_ST(arst),
+163:    .pcs_tx_arst_ST(arst),
+164:    .pma_arst_ST(arst),
+226:    if (arst) begin
+249:        .mgmt_rst_reset            (arst),                     // input
+268:	.arst(arst),
+396:			.arst			(~sp100_locked),
+414:        .reset_1_reset            (~sp100_locked),
+415:        .jtag_avalon_reset_reset    (),
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && grep -n -A 25 '; Transmitter PLL' output_files/ring_top.fit.rpt | head -40; echo '--- canaux ---'; grep -n -A 15 '; Transmitter Channel' output_files/ring_top.fit.rpt | head -25", "description": "Check transmitter PLL refclk and channel placement"}`
+
+  ```
+3804:; Transmitter PLL                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   ;
+3805-+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+---------------------------+
+3806-; Name                                                                                                               
+… [29132 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie les broches, la température des modules et l'état physique de la NIC
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && echo '--- .pin ---'; grep -E 'CLK_QSFP|TX\\[|RX\\[' output_files/ring_top.pin | head -12; echo '--- hwmon ---'; for h in /sys/class/hwmon/hwmon*; do n=$(cat $h/name 2>/dev/null); [ \"$n\" = \"mlx4\" ] && { echo \"$h $n\"; ls $h | grep -E 'temp|in' | head; for f in  … [333 caractères tronqués]`
+
+  ```
+--- .pin ---
+TX[3](n)                     : C3        : output : 1.5-V PCML        :         : B2R       : Y              
+TX[3]                        : C4        : output : 1.5-V PCML        :         : B2R       : Y              
+RX[3](n)                     : D1        : input  : 1.5-V PCML        :         : B2R       : Y              
+RX[3]                        : D2        : input  : 1.5-V PCML        :         : B2R       : Y              
+TX[2](n)                     : E3        : output : 1.5-V PCML        :         : B2R       : Y              
+TX[2]                        : E4        : output : 1.5-V PCML        :         : B2R       : Y              
+RX[2](n)                     : F1        : input  : 1.5-V PCML        :         : B2R       : Y              
+RX[2]                        : F2        : input  : 1.5-V PCML        :         : B2R       : Y              
+TX[1](n)                     : G3        : output : 1.5-V PCML        :         : B2R       : Y              
+TX[1]                        : G4        : output : 1.5-V PCML        :         : B2R       : Y              
+RX[1](n)                     : H1        : input  : 1.5-V PCML        :         : B2R  
+… [248 caractères tronqués]
+  ```
+
+- **bash** `{"command": "journalctl -k --no-pager 2>/dev/null | grep -iE 'mlx4|p6p[12]|link (up|down)|module' | tail -25 || echo 'journal non lisible'; echo '--- dmesg direct ---'; dmesg 2>&1 | tail -5", "description": "Read kernel logs for NIC link/module events"}`
+
+  ```
+--- dmesg direct ---
+dmesg: read kernel buffer failed: Operation not permitted
+  ```
+
+### 🤖 Assistant
+
+⏵ Le design 40G tient et se programme, mais aucun lien : j'écris la fiche du jalon et le point de blocage
+
+- **bash** `{"command": "mkdir -p /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/work/e40 && cd ~/fpga-work/e40 && cp ring_top.v ring_top.qsf ring_top.sdc e40.qsys build_qsys.tcl /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/work/e40/ && ls -la /home/stephane/Data13TB/stephane/GitHub/FPGA-Strat … [83 caractères tronqués]`
+
+  ```
+total 24
+drwxr-xr-x. 1 stephane stephane  112 11 déc 08:17 .
+drwxr-xr-x. 1 stephane stephane   10 11 déc 08:17 ..
+-rw-r--r--. 1 stephane stephane 1058 11 déc 08:17 build_qsys.tcl
+-rw-r--r--. 1 stephane stephane 5524 11 déc 08:17 e40.qsys
+-rw-r--r--. 1 stephane stephane 3110 11 déc 08:17 ring_top.qsf
+-rw-r--r--. 1 stephane stephane  176 11 déc 08:17 ring_top.sdc
+-rw-r--r--. 1 stephane stephane 2104 11 déc 08:17 ring_top.v
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && grep -E '^; Total logic elements|^; Total registers|^; Total pins|^; Total memory bits' output_files/ring_top.fit.rpt | head -8; grep -E 'Elapsed time' output_files/ring_top.fit.rpt | tail -1; ls -la output_files/ring_top_time_limited.sof ring_top.svf", "descriptio … [37 caractères tronqués]`
+
+  ```
+; Total registers                 ; 12999                                           ;
+; Total pins                      ; 27 / 864 ( 3 % )                                ;
+    Info: Elapsed time: 00:03:49
+-rw-r--r--. 1 stephane stephane 25070480 11 déc 08:11 output_files/ring_top_time_limited.sof
+-rw-r--r--. 1 stephane stephane 53874157 11 déc 08:11 ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '1,4p' docs/pilotage/en-cours.md; echo '---'; sed -n '51,60p' docs/pilotage/en-cours.md; echo '--- compteurs ---'; grep -n 'fichiers / JSON' docs/pilotage/en-cours.md; python3 tools/verifie_en_cours.py 2>&1 | head -3", "descri … [45 caractères tronqués]`
+
+  ```
+# En ce moment
+
+**Mis à jour : 2026-12-10, 13 h 50 HNE (matériel : **NIC 2×40G installée** — x8 Gen3, 2 ports 40G, **2/2 liens down** ; câblage **B** ; **G6a fait**, **G6b** attend **G3** ; 908 f. / 1 392 JSON)**
+
+---
+## Ce qui est en cours
+
+**A5.4 — la NIC 2×40G est dans Hauru (10/12).** ConnectX-3 Pro en Slot1_CPU2, **x8 Gen3** natif,
+**NUMA 1**, deux ports 40G ; **2/2 liens down**, 0 octet ; **rig** : `ssh rig`, **4/4** en JTAG.
+**B** ferme la boucle : **G6a fait**, **G6b** attend **G3**.
+[Fiche NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md).
+
+**N6.3 — le chef `v14` transfère (04/12).** Entraîné sur les états **anglais** d'un 3B, il prédit la signature V14 depuis les états **français** : **+0,390** (7 dhātu), **+0,357** (14 atomes), p 0,005 ; l'appariement mélangé tombe à −0,116 — c'est l'**article**, pas le thème ([fiche](../../reports/rapport-chef-v14-3b.md)).
+
+**N5-contenu — la mémoire d'un jeton (04/12).** 16 classes : **0,725** (k=1), **0,156** (k=2), **0,075** (k=4) à 0,5B ; tampon **0,392** ; 3B **0,977** / **0,281** ; mots réels **0,818** / **0,193** ([fiche](../../reports/rapport-memoire-contenu.md)).
+--- compteurs ---
+93:|
+… [218 caractères tronqués]
+  ```
+
+- **write** `{"content": "{\n  \"date\": \"2026-12-11\",\n  \"design\": {\n    \"ip\": \"alt_e40_e100\",\n    \"mac_config\": \"40 Gbe\",\n    \"core_option\": \"MAC & PHY\",\n    \"phy_config\": 1,\n    \"phy_refclk\": 1,\n    \"refclk_mhz\": 644.53125,\n    \"lanes\": 4,\n    \"data_rate_mbps\": 10312.5,\n     … [1488 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/ring-40g-phy.json</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **write** `{"content": "# Le 40G tient dans la Stratix V — 18 366 cellules, 4/4 cartes programmées, aucun lien\n\n> **Le chiffre.** Le MAC/PCS 40GBASE-R (IP **`alt_e40_e100`**) **tient** dans la Stratix V GS D5 :\n> **18 366 cellules**, 12 999 registres, **fit en 3 min 49**, 0 erreur. Le bitstream (25,1 Mo,\n> … [4481 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-ring-40g-phy.md</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\n\ndef repl(path, old, new):\n    p = pathlib.Path(path)\n    t = p.read_text()\n    assert old in t, f\"absent: {old[:50]!r}\"\n    p.write_text(t.replace(old, new, 1))\n\n# en-cours : date, résumé, … [2941 caractères tronqués]`
+
+  ```
+en-cours + backlog + roadmap OK
+  en-cours · 1993 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/implantation/plan-4-fpga-40g.md\")\nt = p.read_text()\nold = \"fabric. `altera_10gbaser_phy` (par lane) reste le repli si le PCS 40G ne passe pas.\"\nnew = old + \"\"\"\n\n** … [910 caractères tronqués]`
+
+  ```
+906 fiches → reports/INDEX.md
+--- revue ---
+  ❌ 1 anomalie(s) :
+     · fraîcheur : en-cours.md dit 2026-12-11, le dernier commit date du 2026-12-10
+--- tableaux ---
+       nouveau), puis relancer cette porte. Un petit cycle sans page à jour est un cycle
+       que personne ne peut lire.
+--- etat ---
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit du jalon 40G (fit + programmation 4/4, lien down) et de l'état
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/ring-40g-phy.json reports/rapport-ring-40g-phy.md reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/backlog/A5.4-fpga.md docs/pilotage/roadmap.md docs/implantation/plan-4-fpga-40g.md && git diff --cached --chec … [1412 caractères tronqués]`

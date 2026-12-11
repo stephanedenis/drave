@@ -7,15 +7,20 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 10.3 h |
-| Tours | 3 |
-| Messages | 159 |
-| Appels d'outils | 186 |
-| Fichiers touchés | 8 |
-| Commandes | 118 |
+| Durée | 19.7 h |
+| Tours | 4 |
+| Messages | 223 |
+| Appels d'outils | 251 |
+| Fichiers touchés | 10 |
+| Commandes | 177 |
 | Sous-agents | 0 |
-| Commits | 5 |
+| Commits | 6 |
 | Compactages de contexte | 0 |
+
+## Objectifs déclarés
+
+- **create** — Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise d
+… [90 caractères tronqués]
 
 ## 1. Ce qui a été demandé
 
@@ -24,6 +29,8 @@
 **Tour 2** — tu gères l'image disque du rig. a toi de gérer la clé aussi
 
 **Tour 3** — réessaie la carte 2
+
+**Tour 4** — Fais des tests de ring et de routage entre les 5 cartes
 
 ## 2. Déroulé, étape par étape
 
@@ -142,7 +149,45 @@ Le port 2 **ne revient pas après `reboot -f`** : c'est physique (câble ou port
 
 **Synthèse produite :**
 
-⏵ Commit : la carte 2 est revenue, 4/4 en JTAG
+⏵ Carte 2 revenue : 4/4 en JTAG, le câble était le blocage
+
+**C'est bon : 4/4.** Le port `1-3.2` est réapparu après ton rebranchement, sans redémarrage, et la carte répond comme les autres :
+
+| FT232H | IDCODE |
+|---|---|
+| `1-3.1`, `1-3.2`, `1-3.3`, `1-3.4` | `0x029070dd` (Altera, part `0x2907`) |
+
+Le port était **HS de 13 h 30 à 22 h 49** (`Cannot enable. Maybe the USB cable is bad?`), et il avait résisté à un `reboot -f` : c'était bien le câble/contact, pas le noyau ni l'image. Le rebranchement l'a confirmé.
+
+**Ce que ça débloque** : G3 peut se faire sur **n'importe quelle paire** de cartes adjacentes, et **G5 (ring 4 cartes)** n'est plus bloqué par l'USB. Le seul verrou restant est le RTL 40G — et la voie est identifiée : l'exemple **`alt_eth_40g_100g/40gbe`** de Quartus 21.1 (`alt_e40_avalon_top_sv` + JTAG-to-Avalon), à adapter aux broches QSFP.
+
+**Mis à jour et commité** (`01f684e06`) : la fiche [`rapport-rig-acces-jtag.md`](reports/rapport-rig-acces-jtag.md) (4/4, avec l'historique et le contrôle négatif), le JSON, le plan, le backlog A5.4, la roadmap et `en-cours`. Revue, tableaux, état, journal, schémas : **verts**.
+
+Prochaine étape logique : générer l'exemple 40GBASE-R et le fitter sur la Stratix V, puis remapper les 16 broches QSFP. Je peux enchaîner là-dessus.
+
+### Tour 4 — Fais des tests de ring et de routage entre les 5 cartes
+
+*65 appels d'outils.* Actions notables :
+
+- bash — Check 40G example completeness and pin assignments
+- bash — Inspect example Qsys and transceiver pins
+- bash — Check board refclk and clock generator details
+- bash — Check for an existing 40G/ring design
+- bash — Query Stratix V pin functions with Quartus Tcl
+- bash — Locate Stratix V pinout data
+- bash — Inspect IBIS pin names for T7 and REFCLK
+- bash — Parse IBIS sections and locate QSFP pins
+- bash — Search board docs for REFCLK and bank details
+- web_search
+- web_fetch
+- bash — Find the 40G example Qsys source
+- bash — Locate the generated 40G Qsys entity
+- bash — List 40G IP parameters
+- … et 49 autres
+
+**Synthèse produite :**
+
+⏵ Commit du jalon 40G (fit + programmation 4/4, lien down) et de l'état
 
 ## 3. Travail accompli
 
@@ -158,6 +203,8 @@ Le port 2 **ne revient pas après `reboot -f`** : c'est physique (câble ou port
 | `docs/pilotage/roadmap.md` | 0 | 4 |
 | `reports/rig-acces-jtag.json` | 1 | 0 |
 | `reports/rapport-rig-acces-jtag.md` | 2 | 0 |
+| `reports/ring-40g-phy.json` | 1 | 0 |
+| `reports/rapport-ring-40g-phy.md` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -201,7 +248,7 @@ Le port 2 **ne revient pas après `reboot -f`** : c'est physique (câble ou port
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 78 autres
+- … et 137 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -329,12 +376,17 @@ Le port 2 **ne revient pas après `reboot -f`** : c'est physique (câble ou port
 
 ## 5. Erreurs rencontrées
 
-4 sorties en erreur ou divergentes. Les premières :
+9 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : total 28 -rw-r--r--. 1 stephane stephane 22400 10 déc 12:17 MANIFEST.md drwxr-xr-x. 1 stephane stephane    80  7 déc 15:18 cf85b524-9eaf-4fb6-9f6c-60e20a95c9bb drwxr-xr-x. 1 stephane stephane    80  7
 - **T1** : journal/sessions/72a69edf-037e-434b-9984-2b553012cf81: total 1808 drwxr-xr-x. 1 stephane stephane      80  7 déc 10:18 . drwxr-xr-x. 1 stephane stephane   22552  7 déc 15:17 .. -rw-r--r--. 1 stephane 
 - **T1** : (no output) [exit code: 1]
 - **T2** : #!/usr/bin/env bash # ============================================================================= # quartus_env.sh — environnement Quartus Prime Standard 21.1 pour la carte #                  Storey
+- **T4** : --- contenu éventuel --- --- qip lignes sdc --- [exit code: 1]
+- **T4** : Error: Quartus Prime Convert_programming_file was unsuccessful. 1 error, 0 warnings     Error: Peak virtual memory: 315 megabytes     Error: Processing ended: Fri Dec 11 07:59:07 2026     Error: Elaps
+- **T4** : Info: ******************************************************************* Info: Running Quartus Prime Convert_programming_file     Info: Version 21.1.1 Build 850 06/23/2022 SJ Standard Edition     Inf
+- **T4** : quartus_cpf [-h | --help[=<option|topic>] | -v] quartus_cpf -c [options] <input_file> <output_file> --- to convert file quartus_cpf -w <option_filename> --- to create option file for configuration dev
+- **T4** : Error: Quartus Prime Convert_programming_file was unsuccessful. 1 error, 0 warnings     Error: Peak virtual memory: 736 megabytes     Error: Processing ended: Fri Dec 11 07:59:39 2026     Error: Elaps
 
 ## 6. Commits
 
@@ -343,4 +395,5 @@ Le port 2 **ne revient pas après `reboot -f`** : c'est physique (câble ou port
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/implantation/plan-4-fpga-40g.md docs/pilotage/backlog/A5.4-fpga.md docs/pilotage/en-cours.md 
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/implantation/plan-4-fpga-40g.md && git diff --cached --check; echo "[check $?]"; git commit -
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/implantation/plan-4-fpga-40g.md docs/pilotage/backlog/A5.4-fpga.md docs/pilotage/en-cours.md 
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add reports/ring-40g-phy.json reports/rapport-ring-40g-phy.md reports/INDEX.md docs/pilotage/en-cours.
 
