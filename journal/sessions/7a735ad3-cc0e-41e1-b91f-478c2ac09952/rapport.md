@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 29.2 h |
-| Tours | 36 |
-| Messages | 651 |
-| Appels d'outils | 618 |
+| Durée | 29.5 h |
+| Tours | 37 |
+| Messages | 661 |
+| Appels d'outils | 626 |
 | Fichiers touchés | 13 |
-| Commandes | 523 |
+| Commandes | 531 |
 | Sous-agents | 0 |
-| Commits | 60 |
+| Commits | 62 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -95,6 +95,8 @@
 **Tour 35** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 36** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 37** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -1387,7 +1389,46 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 
 **Synthèse produite :**
 
-⏵ **Trois standards, même résultat** : 1.5-V PCML, 2.5-V PCML, LVDS → `tls=0` — le standard IO est définitivement éliminé
+⏵ Round 32 : **trois standards IO, même `tls=0`** — le niveau du refclk est définitivement éliminé
+
+**La mesure** : trois designs e40 identiques, seuls les **standards IO du refclk** changent — et les trois lisent le **même statut** :
+
+| design | standard | statut |
+|---|---|---|
+| `e40ck2` | 1.5-V PCML | `0xA5A50004` |
+| `e40p25` | 2.5-V PCML | `0xA5A50004` |
+| `e40lv` | **LVDS** | `0xA5A50004` |
+
+**Ce que ça élimine** : le **standard IO du refclk** n'est pas la cause. J'ai aussi vérifié que `PHY_REFCLK = 1` correspond bien au **40G 644,53125 MHz** (le `fileset.tcl` : `phy_refclk == 1` → `10312.5`) — la configuration du refclk est correcte.
+
+**Ce qui est établi** :
+- le **refclk 644 MHz est vivant** (compteur LVDS : `0x532205` → `0x5F97DD`) ;
+- le **PMA ne verrouille pas** (`PLL locked = 0` via le MIF) ;
+- ni l'absence d'horloge, ni son standard, ni la config `PHY_REFCLK` ne l'expliquent.
+
+**Les pistes restantes** :
+1. le **chemin du refclk vers le PMA** — même si le fabric le voit, le PMA peut ne pas le recevoir (AC-coupling, `VCCR`, buffer dédié) ;
+2. la **calibration du PMA** via le reconfig (`ADDR_CALIBRATION_PDN`, l'état de calibration) ;
+3. la **configuration PLL du Qsys** (les diviseurs, le data rate).
+
+**Commité** (`2b96318a3`, amendé) : fiche, JSON, backlog, roadmap, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** — le problème est désormais bien circonscrit : le refclk existe, il est correctement configuré, mais le PMA ne le reçoit pas assez pour verrouiller.
+
+### Tour 37 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*8 appels d'outils.* Actions notables :
+
+- bash — Read the refclk frequency expected by PHY_REFCLK=1
+- bash — View the e40rg MIF FSM for the calibration write
+- bash — View the e40rg FSM and VJTAG sections
+- bash — Build the PMA recalibration design
+- bash — Read the status after the PMA recalibration
+- bash — Write the recalibration negative fiche and update the state
+- bash — Trim and commit the recalibration negative
+- bash — Trim to 2000 and amend
+
+**Synthèse produite :**
+
+⏵ La recalibration PMA tourne (compteur 0x6932) mais `tls=0` inchangé — je consigne ce négatif
 
 ## 3. Travail accompli
 
@@ -1451,7 +1492,7 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 483 autres
+- … et 491 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1647,6 +1688,8 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib note = "> **Correction (round 24).** Ce résultat est **invalidé** : le co
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() old = ""
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re

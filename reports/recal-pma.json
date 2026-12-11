@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-11",
+  "design": "FPGA-Stratix-V/work/e40cal (e40rg + FSM d'ecriture MIF : PDN 0x21 = 1 puis 0)",
+  "sequence": "write 0x21 = 1 (PDN), attente ~0,5 ms, write 0x21 = 0 (relance calibration)",
+  "lectures": {"statut_1": "0xA5A50004", "cal_cnt": "0x00000000 puis 0x00006932 (via VIR 8, alternance)"},
+  "constat": "le FSM de calibration tourne (compteur), mais le statut reste 0xA5A50004 : tls=0, lf=1, ld=0",
+  "interpretation": "la relance de calibration via le MIF ne verrouille pas la PLL TX ; soit le chemin d'ecriture MIF est inoperant (comme les lectures, 0), soit le probleme est materiel (refclk vers le PMA) ou de configuration PLL",
+  "reserves": ["le chemin d'ecriture MIF (reconfig_mgmt) n'est pas valide : les lectures rendaient deja 0", "le VJTAG alterne (premiere lecture)", "la duree du PDN (0,5 ms) peut etre insuffisante"],
+  "suite": "verifier le schema (AC-coupling/VCCR du refclk), le chemin MIF, ou l'etat materiel des cartes"
+}

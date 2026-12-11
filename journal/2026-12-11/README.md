@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**35 commits** · **1 session(s)** · **5 thème(s)**
+**36 commits** · **1 session(s)** · **5 thème(s)**
 
 ## Thèmes du jour
 
@@ -13,7 +13,7 @@
 |---|---|---|
 | distribue | 16 | [distribue.md](distribue.md) |
 | docs | 1 | [docs.md](docs.md) |
-| mesures | 15 | [mesures.md](mesures.md) |
+| mesures | 16 | [mesures.md](mesures.md) |
 | modele | 2 | [modele.md](modele.md) |
 | portes | 1 | [portes.md](portes.md) |
 
@@ -21,7 +21,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 29.2 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 29.5 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -61,7 +61,8 @@
 | 17:08 | `bb2daeb25` | A5.4 — MIF du controleur : PLL locked 0 et signal detect 0, le PMA ne verrouille pas |
 | 17:16 | `add901a84` | A5.4 — le refclk 644 MHz est vivant (compteur LVDS) ; la 125 MHz meurt avec l'entree LVDS |
 | 17:32 | `b4de11578` | A5.4 — le 2.5-V PCML ne change rien : tls=0 persiste, le standard IO n'est pas la cause |
-| 17:44 | `2b96318a3` | A5.4 — trois standards IO du refclk (1.5-V/2.5-V PCML, LVDS) : meme tls=0, le standard est elimine |
+| 17:44 | `1046bfda2` | A5.4 — trois standards IO du refclk (1.5-V/2.5-V PCML, LVDS) : meme tls=0, le standard est elimine |
+| 18:00 | `e5d26724e` | A5.4 — recalibration PMA via le reconfig : le FSM tourne, tls=0 inchange |
 
 ## Le récit de la journée (écrit à la main)
 

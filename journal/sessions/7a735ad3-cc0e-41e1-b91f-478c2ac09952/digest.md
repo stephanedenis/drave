@@ -12610,3 +12610,202 @@ en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"e40 : **tls=0** avec les 3 standards IO\", \"e40 : **tls=0**, 3 standards IO\")\np.write_text(t)\nEOF\npython3 too … [236 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ create mode 100644 reports/refclk-standards.json
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 32 : **trois standards IO, même `tls=0`** — le niveau du refclk est définitivement éliminé
+
+**La mesure** : trois designs e40 identiques, seuls les **standards IO du refclk** changent — et les trois lisent le **même statut** :
+
+| design | standard | statut |
+|---|---|---|
+| `e40ck2` | 1.5-V PCML | `0xA5A50004` |
+| `e40p25` | 2.5-V PCML | `0xA5A50004` |
+| `e40lv` | **LVDS** | `0xA5A50004` |
+
+**Ce que ça élimine** : le **standard IO du refclk** n'est pas la cause. J'ai aussi vérifié que `PHY_REFCLK = 1` correspond bien au **40G 644,53125 MHz** (le `fileset.tcl` : `phy_refclk == 1` → `10312.5`) — la configuration du refclk est correcte.
+
+**Ce qui est établi** :
+- le **refclk 644 MHz est vivant** (compteur LVDS : `0x532205` → `0x5F97DD`) ;
+- le **PMA ne verrouille pas** (`PLL locked = 0` via le MIF) ;
+- ni l'absence d'horloge, ni son standard, ni la config `PHY_REFCLK` ne l'expliquent.
+
+**Les pistes restantes** :
+1. le **chemin du refclk vers le PMA** — même si le fabric le voit, le PMA peut ne pas le recevoir (AC-coupling, `VCCR`, buffer dédié) ;
+2. la **calibration du PMA** via le reconfig (`ADDR_CALIBRATION_PDN`, l'état de calibration) ;
+3. la **configuration PLL du Qsys** (les diviseurs, le data rate).
+
+**Commité** (`2b96318a3`, amendé) : fiche, JSON, backlog, roadmap, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** — le problème est désormais bien circonscrit : le refclk existe, il est correctement configuré, mais le PMA ne le reçoit pas assez pour verrouiller.
+
+
+## Tour 37
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 33/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 33 : je vérifie la fréquence de refclk **attendue** par `PHY_REFCLK=1` dans le fileset de l'IP
+
+- **bash** `{"command": "sed -n '839,880p' ~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/alt_e40_e100/fileset.tcl", "description": "Read the refclk frequency expected by PHY_REFCLK=1"}`
+
+  ```
+} elseif {$phy_refclk == 1} {
+		puts $outfile "// Retrieval info: PRIVATE: WIZ_BASE_DATA_RATE STRING \"10312.5\""
+		puts $outfile "// Retrieval info: PRIVATE: WIZ_DATA_RATE STRING \"10312.5\""
+		puts $outfile "// Retrieval info: PRIVATE: WIZ_DPRIO_REF_CLK0_FREQ STRING \"644.53125\""
+		puts $outfile "// Retrieval info: PRIVATE: WIZ_INCLK_FREQ STRING \"644.53125\""
+		puts $outfile "// Retrieval info: PRIVATE: WIZ_INCLK_FREQ_ARRAY STRING \"322.265625 644.53125\""
+		puts $outfile "// Retrieval info: PRIVATE: WIZ_INPUT_A STRING \"10312.5\""
+		puts $outfile "// Retrieval info: PRIVATE: WIZ_INPUT_B STRING \"644.53125\""
+    } elseif {$phy_refclk == 2} {
+        puts $outfile "// Retrieval info: PRIVATE: WIZ_BASE_DATA_RATE STRING \"10312.5\""
+		puts $outfile "// Retrieval info: PRIVATE: WIZ_DATA_RATE STRING \"10312.5\""
+		puts $outfile "// Retrieval info: PRIVATE: WIZ_DPRIO_REF_CLK0_FREQ STRING \"322.265625\""
+		puts $outfile "// Retrieval info: PRIVATE: WIZ_INCLK_FREQ STRING \"322.265625\""
+		puts $outfile "// Retrieval info: PRIVATE: WIZ_INCLK_FREQ_ARRAY STRING \"322.265625 644.53125\""
+		puts $outfile "// Retrieval info: PRIVATE: WIZ_INPUT_A STRING \"10312.5\""
+		puts $outfile "// Retri
+… [1185 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 33 : `PHY_REFCLK=1` attend bien 644,53125 MHz (vérifié) — j'essaie une **recalibration du PMA** (PDN via le reconfig)
+
+- **bash** `{"command": "sed -n '/lectures MIF/,/end$/p' ~/fpga-work/e40rg/ring_top.v | head -40; echo '--- u_rc ---'; grep -n 'reconfig_mgmt' ~/fpga-work/e40rg/ring_top.v | head -8", "description": "View the e40rg MIF FSM for the calibration write"}`
+
+  ```
+// --- lectures MIF via le controleur de reconfiguration ---
+    reg [2:0]  ridx;
+    reg [1:0]  rst_rc;
+    reg [3:0]  cnt;
+    reg        rd;
+    reg [6:0]  ra;
+    reg [31:0] rc_rd [0:7];
+    wire [31:0] rdata;
+    wire        wrq;
+    always @(posedge CLK_125M) begin
+        if (rst) begin
+            rst_rc <= 2'd0; rd <= 1'b0;
+        end else begin
+            rd <= 1'b0;
+            case (rst_rc)
+            2'd0: begin ridx <= 3'd0; rst_rc <= 2'd1; end
+--- u_rc ---
+154:        .reconfig_mgmt_address   (ra),
+155:        .reconfig_mgmt_read      (rd),
+156:        .reconfig_mgmt_readdata  (rdata),
+157:        .reconfig_mgmt_waitrequest(wrq),
+158:        .reconfig_mgmt_write     (1'b0),
+159:        .reconfig_mgmt_writedata (32'd0),
+  ```
+
+- **bash** `{"command": "sed -n '100,175p' ~/fpga-work/e40rg/ring_top.v", "description": "View the e40rg FSM and VJTAG sections"}`
+
+  ```
+.reconfig_to_reconfig_to_xcvr           (rc_to),
+        .reconfig_from_reconfig_from_xcvr       (rc_from),
+        .tx_serial_tx_serial                    (TX)
+    );
+
+    // --- reset ---
+    reg [19:0] rst_cnt = 20'd0;
+    wire rst = ~rst_cnt[19];
+    always @(posedge CLK_125M)
+        if (!rst_cnt[19]) rst_cnt <= rst_cnt + 20'd1;
+
+    // --- lectures MIF via le controleur de reconfiguration ---
+    reg [2:0]  ridx;
+    reg [1:0]  rst_rc;
+    reg [3:0]  cnt;
+    reg        rd;
+    reg [6:0]  ra;
+    reg [31:0] rc_rd [0:7];
+    wire [31:0] rdata;
+    wire        wrq;
+    always @(posedge CLK_125M) begin
+        if (rst) begin
+            rst_rc <= 2'd0; rd <= 1'b0;
+        end else begin
+            rd <= 1'b0;
+            case (rst_rc)
+            2'd0: begin ridx <= 3'd0; rst_rc <= 2'd1; end
+            2'd1: begin
+                case (ridx)
+                  3'd0: ra <= 7'h61; 3'd1: ra <= 7'h63; 3'd2: ra <= 7'h22; 3'd3: ra <= 7'h21;
+                  3'd4: ra <= 7'h64; 3'd5: ra <= 7'h66; 3'd6: ra <= 7'h67; default: ra <= 7'h65;
+                endcase
+                rst_rc <= 2'd2;
+            end
+            2'd2: begin rd <= 1'b1; cnt <= 4'd0; rst_rc <= 2'd3; end
+         
+… [1028 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n 'vj_status' ~/fpga-work/e40rg/ring_top.v | head -3; cp -a ~/fpga-work/e40rg ~/fpga-work/e40cal && cd ~/fpga-work/e40cal && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"ring_top.v\"); t = p.read_text()\nstart = t.index(\"    // --- lectures MIF via le controleur de recon … [2131 caractères tronqués]`
+
+  ```
+57:    wire [31:0] vj_status = (vj_ir == 3'd0) ? direct_status : (vj_ir == 3'd7) ? dbg : rc_rd[vj_ir - 3'd1];
+59:        if (vj_cdr)        vj_sr <= vj_status;
+calibration FSM OK
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40cal/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40cal/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 359 warnings
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+4b873a92456146685e85571d7078de99  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'printf \"1-3.1 cal: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x02907 … [666 caractères tronqués]`
+
+  ```
+1-3.1 cal: programmed successfully
+VIR 8 = a5a50004
+VIR 9 = 00000000
+VIR 8 = 00006932
+  ```
+
+### 🤖 Assistant
+
+⏵ La recalibration PMA tourne (compteur 0x6932) mais `tls=0` inchangé — je consigne ce négatif
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/recal-pma.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"design\": \"FPGA-Stratix-V/work/e40cal (e40rg + FSM d'ecriture MIF : PDN 0x21 = 1 puis 0)\",\n  \"sequence\": \"write 0x21 = 1 (PDN), attente ~0,5 ms, write 0x … [4554 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2003 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"e40 : **tls=0**, 3 standards IO, recalibration PMA sans effet\", \"e40 : **tls=0**, 3 standards, recalibration san … [1199 caractères tronqués]`
+
+  ```
+en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 e5d26724e] A5.4 — recalibration PMA via le reconfig : le FSM tourne, tls=0 inchange
+ 16 files changed, 306 insertions(+), 24 deletions(-)
+ create mode 100644 reports/rapport-recal-pma.md
+ create mode 100644 reports/recal-pma.json
+e5d26724e A5.4 — recalibration PMA via le reconfig : le FSM tourne, tls=0 inchange
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"la 125 MHz meurt avec le LVDS (VCCIO).\", \"la 125 MHz meurt avec le LVDS.\")\np.write_text(t)\nEOF\npython3 tools … [234 caractères tronqués]`
