@@ -9815,3 +9815,386 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/ring-forwarding-sim.json reports/rapport-ring-forwarding-si … [1200 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 cc8bbcb7e] A5.4 — FIFO et congestion : le nœud de ring passe 9/9 en simulation
+ 13 files changed, 227 insertions(+), 56 deletions(-)
+cc8bbcb7e A5.4 — FIFO et congestion : le nœud de ring passe 9/9 en simulation
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && git add rtl/ring_node.sv tb/tb_ring_node.sv && git commit -F - <<'EOF'\nRing — FIFO 64 avec réservation de trame max ; congestion testée (9/9)\n\nring_node.sv : le buffer unique devient un FIFO de 64 battements. Une trame\nn'e … [481 caractères tronqués]`
+
+  ```
+[main 0ac14d9] Ring — FIFO 64 avec réservation de trame max ; congestion testée (9/9)
+ 2 files changed, 85 insertions(+), 69 deletions(-)
+0ac14d9 Ring — FIFO 64 avec réservation de trame max ; congestion testée (9/9)
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 14 : **FIFO et congestion — 9/9 en simulation**, sans régression sur la chaîne (4/4)
+
+**Le buffer unique est remplacé par un FIFO de 64 battements** : une trame n'est acceptée que si le FIFO peut contenir une **trame maximale** (48 battements), elle est poussée **entière et jamais tronquée** ; sinon elle est **jetée et comptée**.
+
+**Le cas 9 le prouve** :
+- la trame max de **1536 octets** est acceptée pendant que `tx_ready=0` ;
+- la trame suivante est **jetée** (`drop=2`) ;
+- puis la trame max sort **entière** — 48 battements vérifiés **octet par octet**.
+
+**9/9** : forward, local, `ttl=0`, diffusion, sens inverse, non-ring, `ttl=1`, trame courte, **congestion**. Compteurs : **fwd 6, drop 2, local 1, bad 1**. Et le banc de **chaîne 4/4** (découverte, destination, lien coupé) **repasse 4/4** — non-régression vérifiée.
+
+**Limite restante, assumée** : une seule trame max à la fois (FIFO 64, réservation 48) — c'est un choix (pas de débordement), pas un débit garanti.
+
+**Commits** : `cc8bbcb7e` (Qtrinet : fiche, JSON, état) et `0ac14d9` (dépôt FPGA : RTL + banc).
+
+Le goal reste **actif**. La simulation est maintenant solide (forwarding 9/9, découverte 4/4) ; le chemin critique restant est **le lien 40G** (AOC côté NIC, carte des registres MAC/PCS), puis le **ring 5 nœuds** réel et le **protocole hôte**.
+
+
+## Tour 19
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 15/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 15 : je cherche les broches QSFP (présence module, I2C) pour vérifier l'AOC côté FPGA
+
+- **bash** `{"command": "Q=$(find /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V -name '*.qsf' | head -5); echo \"$Q\"; for f in $Q; do echo \"== $f\"; grep -inE 'qsfp|modprs|present|i2c' $f | head -12; done", "description": "Find the QSFP presence and I2C pins"}`
+
+  ```
+/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/qsf/nipada_k1.qsf
+/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/syn/event_pe_dsp0.qsf
+/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/syn/event_pe_dsp1.qsf
+/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/syn/eng/event_engine.qsf
+/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/syn/reader/event_reader.qsf
+== /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/qsf/nipada_k1.qsf
+== /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/syn/event_pe_dsp0.qsf
+== /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/syn/event_pe_dsp1.qsf
+== /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/syn/eng/event_engine.qsf
+== /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/syn/reader/event_reader.qsf
+  ```
+
+- **bash** `{"command": "grep -rl 'X930613\\|COMBINED_QSFP\\|I2C_QSFP\\|MODPRS' /home/stephane/Data13TB/stephane/GitHub /home/stephane/fpga-work 2>/dev/null | head -8", "description": "Locate the vendor board QSF with the QSFP pins", "timeoutMs": 120000}`
+
+  ```
+[still running after 120000ms; moved to background job bash-393]
+The command keeps running in the background. You will be notified when it finishes; read newer output with job_output, stop it with job_kill.
+  ```
+
+- **bash** `{"command": "grep -rn 'X930613\\|I2C_QSFP\\|MODPRS\\|ModPrs' /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/docs 2>/dev/null | head -8; echo '--- e40 qsf ---'; ls -la ~/fpga-work/e40/ring_top.qsf; grep -c 'I2C\\|QSFP' ~/fpga-work/e40/ring_ … [93 caractères tronqués]`
+
+  ```
+/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/docs/carte-storey-peak.md:11:| Désignations | `X930613-001` (Microsoft), HP `X930613`, Microsoft `DAT6MTHUEB0`, « Storey Peak » |
+/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/docs/carte-storey-peak.md:21:[TechInfoDepot](https://techinfodepot.shoutwiki.com/wiki/Microsoft_Azure_X930613-001),
+/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/docs/projet-pcie-x1.md:35:| Carte | Microsoft Storey Peak `X930613-001`, Stratix V GS `5SGSKF40I3LNAC` |
+--- e40 qsf ---
+-rw-r--r--. 1 stephane stephane 3488 11 déc 10:28 /home/stephane/fpga-work/e40/ring_top.qsf
+6
+  ```
+
+- **bash** `{"command": "grep -n 'I2C\\|QSFP' ~/fpga-work/e40/ring_top.qsf; echo '--- doc carte ---'; grep -n -i 'i2c\\|modprs\\|présence\\|present' /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/docs/carte-storey-peak.md | head -10", "description": "Show the QSFP/I2C pins in the e40 QSF"}`
+
+  ```
+12:set_location_assignment PIN_T7 -to CLK_QSFP
+13:set_location_assignment PIN_T6 -to "CLK_QSFP(n)"
+14:set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to CLK_QSFP
+15:set_instance_assignment -name INPUT_TERMINATION "OCT 100 OHMS" -to CLK_QSFP
+21:# QSFP1 TX : J4/G4/E4/C4 (P), J3/G3/E3/C3 (N)
+40:# QSFP1 RX : K2/H2/F2/D2 (P), K1/H1/F1/D1 (N)
+--- doc carte ---
+49:| USB | **FTDI FT232H** sur connecteur USB-B (bracket), + 1 EEPROM de configuration | JTAG / UART / I2C / SPI |
+50:| I2C | Chaîne I2C vers QSFP0/QSFP1 (SCL/SDA) et horloges | outil `mini_i2cdetect` dans le ref design |
+51:| Horloge | Générateur programmable **IDT8NxQ001** (4 canaux, 24 registres) | pilotable en I2C |
+117:| Présence | `a1:00.0` — Microsoft `1414:b101`, classe `ff0000`, **firmware d'usine** |
+151:| [pp-sp-reference-design](https://github.com/j-marjanovic/pp-sp-reference-design) | Design de référence complet : pins, DDR3 UniPHY, 2 PCIe HIP, I2C, Nios II, SignalTap |
+  ```
+
+- **job_kill** `{"job_id": "bash-393", "reason": "Le grep global est trop lent ; on passe au design de référence"}`
+
+  ```
+requested cancellation of job bash-393
+  ```
+
+- **bash** `{"command": "cd /tmp && rm -rf pp-sp && timeout 180 git clone --depth 1 https://github.com/j-marjanovic/pp-sp-reference-design pp-sp 2>&1 | tail -3; ls /tmp/pp-sp 2>/dev/null | head; echo '--- qsf ---'; find /tmp/pp-sp -name '*.qsf' 2>/dev/null | head -3", "description": "Clone the Storey Peak refer … [34 caractères tronqués]`
+
+  ```
+Cloning into 'pp-sp'...
+constraints
+hdl
+ip_cores
+project
+qsys
+README.md
+signal_tap
+software
+--- qsf ---
+/tmp/pp-sp/project/otma_bringup.qsf
+  ```
+
+- **bash** `{"command": "Q=/tmp/pp-sp/project/otma_bringup.qsf; grep -inE 'qsfp|modprs|i2c|present' $Q | head -20; echo '--- hdl i2c ---'; grep -rln 'i2c' /tmp/pp-sp/hdl 2>/dev/null | head -8", "description": "Inspect the reference QSF for QSFP and I2C pins"}`
+
+  ```
+68:set_location_assignment PIN_T7 -to CLK_QSFP_OSC
+69:set_location_assignment PIN_T6 -to "CLK_QSFP_OSC(n)"
+74:set_instance_assignment -name IO_STANDARD LVDS -to CLK_QSFP_OSC
+94:# I2C (IDT)
+95:set_location_assignment PIN_N7 -to I2C_IDT_SCL
+96:set_location_assignment PIN_P7 -to I2C_IDT_SDA
+97:set_instance_assignment -name IO_STANDARD "2.5 V" -to I2C_IDT_SCL
+98:set_instance_assignment -name IO_STANDARD "2.5 V" -to I2C_IDT_SDA
+99:set_instance_assignment -name SLEW_RATE 0 -to I2C_IDT_SDA
+100:set_instance_assignment -name SLEW_RATE 0 -to I2C_IDT_SCL
+101:set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to I2C_IDT_SCL
+102:set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to I2C_IDT_SDA
+104:# I2C (QSFP0)
+105:set_location_assignment PIN_AB24 -to I2C_QSFP0_SCL
+106:set_location_assignment PIN_AC24 -to I2C_QSFP0_SDA
+107:set_instance_assignment -name IO_STANDARD "2.5 V" -to I2C_QSFP0_SCL
+108:set_instance_assignment -name IO_STANDARD "2.5 V" -to I2C_QSFP0_SDA
+109:set_instance_assignment -name SLEW_RATE 0 -to I2C_QSFP0_SDA
+110:set_instance_assignment -name SLEW_RATE 0 -to I2C_QSFP0_SCL
+111:set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to I2C_QSFP0_SCL
+--- hdl i2c ---
+/tmp/pp
+… [63 caractères tronqués]
+  ```
+
+- **bash** `{"command": "Q=/tmp/pp-sp/project/otma_bringup.qsf; grep -n 'I2C_QSFP[01]_' $Q; echo '--- i2c dans le top ---'; grep -n -i 'i2c' /tmp/pp-sp/hdl/otma_bringup.sv | head -20", "description": "Get both QSFP I2C pin pairs and the reference I2C logic"}`
+
+  ```
+105:set_location_assignment PIN_AB24 -to I2C_QSFP0_SCL
+106:set_location_assignment PIN_AC24 -to I2C_QSFP0_SDA
+107:set_instance_assignment -name IO_STANDARD "2.5 V" -to I2C_QSFP0_SCL
+108:set_instance_assignment -name IO_STANDARD "2.5 V" -to I2C_QSFP0_SDA
+109:set_instance_assignment -name SLEW_RATE 0 -to I2C_QSFP0_SDA
+110:set_instance_assignment -name SLEW_RATE 0 -to I2C_QSFP0_SCL
+111:set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to I2C_QSFP0_SCL
+112:set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to I2C_QSFP0_SDA
+115:set_location_assignment PIN_AA25 -to I2C_QSFP1_SCL
+116:set_location_assignment PIN_AB25 -to I2C_QSFP1_SDA
+117:set_instance_assignment -name IO_STANDARD "2.5 V" -to I2C_QSFP1_SCL
+118:set_instance_assignment -name IO_STANDARD "2.5 V" -to I2C_QSFP1_SDA
+119:set_instance_assignment -name SLEW_RATE 0 -to I2C_QSFP1_SDA
+120:set_instance_assignment -name SLEW_RATE 0 -to I2C_QSFP1_SCL
+121:set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to I2C_QSFP1_SCL
+122:set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to I2C_QSFP1_SDA
+--- i2c dans le top ---
+11:    // I2C
+12:    inout           I2C_IDT_SCL,
+13:    inout           I2C_IDT_SDA,
+15:    inout      
+… [611 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je construis un petit design I2C qui teste la **présence de l'AOC** (ACK 0xA0) sur QSFP0 et QSFP1
+
+- **bash** `{"command": "grep -n 'CLK_125M' ~/fpga-work/e40/ring_top.qsf; echo '--- ref clk ---'; grep -n 'CLK_125\\|PIN_M23' /tmp/pp-sp/project/otma_bringup.qsf | head -4", "description": "Get the 125 MHz clock pin assignment"}`
+
+  ```
+18:set_location_assignment PIN_M23 -to CLK_125M
+19:set_instance_assignment -name IO_STANDARD "SSTL-135" -to CLK_125M
+--- ref clk ---
+63:set_location_assignment PIN_M23 -to CLK_125M
+71:set_instance_assignment -name IO_STANDARD "SSTL-135" -to CLK_125M
+  ```
+
+- **bash** `{"command": "mkdir -p ~/fpga-work/i2cq && cd ~/fpga-work/i2cq && cat > ring_top.v <<'EOF'\n// i2c_qsfp — teste la presence des modules QSFP0/QSFP1 par un ACK I2C (0xA0).\n// Resultat dans le VJTAG 32 bits : {16'hA5A5, 12'b0, ack1, ack0}.\nmodule i2c_qsfp (\n    input  wire       CLK_125M,\n    inout … [6137 caractères tronqués]`
+
+  ```
+Error (125048): Error reading Quartus Prime Settings File /home/stephane/fpga-work/i2cq/ring_top.qsf, line 29 File: /home/stephane/fpga-work/i2cq/ring_top.qsf Line: 29
+Error (125048): Error reading Quartus Prime Settings File /home/stephane/fpga-work/i2cq/ring_top.qsf, line 31 File: /home/stephane/fpga-work/i2cq/ring_top.qsf Line: 31
+Error (125080): Can't open project -- Quartus Prime Settings File contains one or more errors
+Error: Quartus Prime Analysis & Synthesis was unsuccessful. 3 errors, 0 warnings
+Error (132003): Run Analysis and Synthesis (quartus_map) with top-level entity name "ring_top" before running the current Quartus Prime software
+    Error: Total CPU time (on all processors): 00:00:00
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/i2cq && nl -ba ring_top.qsf | sed -n '25,36p'; python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"ring_top.qsf\"); t = p.read_text()\nt = \"\\n\".join(l for l in t.splitlines() if \"WEAK_PULL_UP\" not in l and \"for {\" not in l and \"set_location_assignment PIN_ \" no … [730 caractères tronqués]`
+
+  ```
+25	set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to I2C_QSFP0_SCL
+    26	set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to I2C_QSFP0_SDA
+    27	set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to I2C_QSFP1_SCL
+    28	set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to I2C_QSFP1_SDA
+    29	for {set i 0} {$i < 8} {incr i} {
+    30	    set_location_assignment PIN_ -to LEDS[$i]
+    31	}
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to I2C_QSFP0_SDA
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to I2C_QSFP1_SCL
+set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to I2C_QSFP1_SDA
+}Error (125048): Error reading Quartus Prime Settings File /home/stephane/fpga-work/i2cq/ring_top.qsf, line 25 File: /home/stephane/fpga-work/i2cq/ring_top.qsf Line: 25
+Error (125080): Can't open project -- Quartus Prime Settings File contains one or more errors
+Error: Quartus Prime Analysis & Synthesis was unsuccessful. 2 errors, 0 warnings
+    Error: Peak virtual memory: 299 megabytes
+Error (132003): Run Analysis and Synthesis (quartus_map) with top-level entity name "ring_top" before running the current Quartus Prime software
+    Error: Total CPU time (
+… [28 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/i2cq && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"ring_top.qsf\"); lines = p.read_text().splitlines()\nout = [l for l in lines if l.strip() not in (\"}\", \"\") and \"LEDS\" not in l]\np.write_text(\"\\n\".join(out) + \"\\n\")\nEOF\nnl -ba ring_top.qsf | tail  … [400 caractères tronqués]`
+
+  ```
+19	set_instance_assignment -name SLEW_RATE 0 -to I2C_QSFP1_SDA
+    20	set_instance_assignment -name SLEW_RATE 0 -to I2C_QSFP1_SCL
+    21	set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to I2C_QSFP0_SCL
+    22	set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to I2C_QSFP0_SDA
+    23	set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to I2C_QSFP1_SCL
+    24	set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to I2C_QSFP1_SDA
+Error (10170): Verilog HDL syntax error at ring_top.v(9) near text: ")";  expecting a direction. Check for and fix any syntax errors that appear immediately before or at the specified keyword. The Intel FPGA Knowledge Database contains many articles with specific details on how to resolve this error. Visit the Knowledge Database at https://www.altera.com/support/support-resources/knowledge-base/search.html and search for this specific error message number. File: /home/stephane/fpga-work/i2cq/ring_top.v Line: 9
+Error (10170): Verilog HDL syntax error at ring_top.v(16) near text: "cell";  expecting an identifier ("cell" is a reserved keyword ). Check for and fix any syntax errors that appear immediately before or at the specified keyword. The
+… [1522 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/i2cq && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"ring_top.v\"); t = p.read_text()\nt = t.replace(\"    inout  wire       I2C_QSFP1_SDA,\\n);\", \"    inout  wire       I2C_QSFP1_SDA\\n);\")\nt = t.replace(\"cell\", \"ph\")\np.write_text(t)\nEOF\nsed -n '1,12p … [437 caractères tronqués]`
+
+  ```
+// i2c_qsfp — teste la presence des modules QSFP0/QSFP1 par un ACK I2C (0xA0).
+// Resultat dans le VJTAG 32 bits : {16'hA5A5, 12'b0, ack1, ack0}.
+module i2c_qsfp (
+    input  wire       CLK_125M,
+    inout  wire       I2C_QSFP0_SCL,
+    inout  wire       I2C_QSFP0_SDA,
+    inout  wire       I2C_QSFP1_SCL,
+    inout  wire       I2C_QSFP1_SDA
+);
+    reg [15:0] div;
+    wire tick = (div == 16'd624);
+
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 3 warnings
+Info: Quartus Prime Fitter was successful. 0 errors, 1 warning
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+[exit code: 2]
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/i2cq && ls -la output_files/ | head -6; source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 300 quartus_cpf -c -q 6MHz -g 2.5 -n p output_files/ring_top.sof ring_top.svf 2>&1 | tail -2; ls -la ring_top.svf; md5sum ring_top.svf; ( ssh rig 'cat > /t … [100 caractères tronqués]`
+
+  ```
+Error: Elapsed time: 00:00:01
+    Error: Total CPU time (on all processors): 00:00:00
+[stderr]
+ls: cannot access 'output_files/': No such file or directory
+ls: cannot access 'ring_top.svf': No such file or directory
+md5sum: ring_top.svf: No such file or directory
+bash: line 1: ring_top.svf: No such file or directory
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/i2cq && ls -la; echo '--- find sof ---'; find ~/fpga-work/i2cq -name '*.sof' -o -name '*.qpf' 2>/dev/null | head", "description": "Inspect the I2C project directory"}`
+
+  ```
+total 25248
+drwxr-xr-x. 1 stephane stephane      464 11 déc 14:01 .
+drwxr-xr-x. 1 stephane stephane      200 11 déc 13:59 ..
+drwxr-xr-x. 1 stephane stephane     3398 11 déc 14:01 db
+drwxr-xr-x. 1 stephane stephane       50 11 déc 13:59 incremental_db
+-rw-r--r--. 1 stephane stephane     8469 11 déc 14:01 ring_top.asm.rpt
+-rw-r--r--. 1 stephane stephane   473026 11 déc 14:01 ring_top.fit.rpt
+-rw-r--r--. 1 stephane stephane      476 11 déc 14:00 ring_top.fit.smsg
+-rw-r--r--. 1 stephane stephane      969 11 déc 14:00 ring_top.fit.summary
+-rw-r--r--. 1 stephane stephane     7105 11 déc 14:01 ring_top.flow.rpt
+-rw-r--r--. 1 stephane stephane     7981 11 déc 14:01 ring_top.jdi
+-rw-r--r--. 1 stephane stephane    73504 11 déc 13:59 ring_top.map.rpt
+-rw-r--r--. 1 stephane stephane      673 11 déc 13:59 ring_top.map.summary
+-rw-r--r--. 1 stephane stephane   174429 11 déc 14:00 ring_top.pin
+-rw-r--r--. 1 stephane stephane     1332 11 déc 13:59 ring_top.qpf
+-rw-r--r--. 1 stephane stephane     1446 11 déc 13:59 ring_top.qsf
+-rw-r--r--. 1 stephane stephane       88 11 déc 13:59 ring_top.sdc
+-rw-r--r--. 1 stephane stephane      374 11 déc 14:01 ring_top.sld
+-rw-r--r--. 1 stephane stephane 25063844
+… [194 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/i2cq && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 600 quartus_cpf -c -q 6MHz -g 2.5 -n p ring_top.sof ring_top.svf 2>&1 | tail -2; ls -la ring_top.svf 2>/dev/null; md5sum ring_top.svf 2>/dev/null; ( ssh rig 'cat > /tmp/i2cq.svf' < ring_t … [130 caractères tronqués]`
+
+  ```
+Info: Elapsed time: 00:00:08
+    Info: Total CPU time (on all processors): 00:00:08
+-rw-r--r--. 1 stephane stephane 53874131 11 déc 14:01 ring_top.svf
+57e7e6263186c781c23e4c10d9ba4cea  ring_top.svf
+[exit code: 2]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 400 ssh rig 'ls -la /tmp/i2cq.svf; printf \"1-3.1 i2c: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 1 … [427 caractères tronqués]`
+
+  ```
+-rw-rw-r-- 1 lab lab 53874131 Dec 11 14:01 /tmp/i2cq.svf
+1-3.1 i2c: programmed successfully
+STATUS 1-3.1 : STATUS = 00000004
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/i2cq && cat ring_top.sld 2>/dev/null | head -10; echo '--- e40 sld ---'; cat ~/fpga-work/e40/ring_top.sld 2>/dev/null | head -6", "description": "Read the SLD hub parameters of both designs"}`
+
+  ```
+<sld_project_info>
+  <sld_infos>
+    <sld_info hpath="sld_hub:auto_hub|alt_sld_fab:\instrumentation_fabric_with_node_gen:instrumentation_fabric" library="alt_sld_fab" name="instrumentation_fabric">
+      <assignment_values>
+        <assignment_value text="QSYS_NAME alt_sld_fab HAS_SOPCINFO 1"/>
+      </assignment_values>
+    </sld_info>
+  </sld_infos>
+</sld_project_info>
+--- e40 sld ---
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 200 ssh rig 'cat > /tmp/vjprobe.cfg <<\"EOF\"\nadapter speed 2000\ntransport select jtag\njtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\ninit\nforeach cand {{3 0} {3 4} {2 0} {4 0} {4 8} {5 0} {5 8}} {\n  set w [lin … [416 caractères tronqués]`
+
+  ```
+VIR w=3 v=0 -> 00000000
+VIR w=3 v=4 -> 00000000
+VIR w=2 v=0 -> 00000004
+VIR w=4 v=0 -> 00000004
+VIR w=4 v=8 -> 00000000
+VIR w=5 v=0 -> 00000004
+VIR w=5 v=8 -> 00000004
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 200 ssh rig 'cat > /tmp/vjprobe2.cfg <<\"EOF\"\nadapter speed 2000\ntransport select jtag\njtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\ninit\nforeach cand {{0x00E 0x00C 2 0} {0x00C 0x00E 2 0} {0x00E 0x00C 3 0} {0x … [504 caractères tronqués]`
+
+  ```
+i1=0x00E i2=0x00C w=2 v=0 -> 00000000
+i1=0x00C i2=0x00E w=2 v=0 -> 00000002
+i1=0x00E i2=0x00C w=3 v=0 -> 00000004
+i1=0x00E i2=0x00C w=3 v=4 -> 29694003
+  ```
+
+### 🤖 Assistant
+
+⏵ **Les deux EEPROM QSFP répondent (ACK)** : les AOC sont présents au bout FPGA — je consigne avec les réserves
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && cp ~/fpga-work/i2cq/ring_top.v rtl/i2c_qsfp.sv && mkdir -p syn && sed 's|ring_top.v|../rtl/i2c_qsfp.sv|; s|ring_top.sdc|i2c_qsfp.sdc|; s|i2c_qsfp |i2c_qsfp |' ~/fpga-work/i2cq/ring_top.qsf > syn/i2c_qsfp.qsf && cp ~/fpga-work/ … [1016 caractères tronqués]`
+
+  ```
+3:set_global_assignment -name TOP_LEVEL_ENTITY i2c_qsfp
+4:set_global_assignment -name VERILOG_FILE ../rtl/i2c_qsfp.sv
+5:set_global_assignment -name SDC_FILE i2c_qsfp.sdc
+[main 6a8071b] I2C — test de presence des modules QSFP (ACK 0xA0), design i2c_qsfp
+ 3 files changed, 124 insertions(+)
+ create mode 100644 rtl/i2c_qsfp.sv
+ create mode 100644 syn/i2c_qsfp.qsf
+ create mode 100644 syn/i2c_qsfp.sdc
+6a8071b I2C — test de presence des modules QSFP (ACK 0xA0), design i2c_qsfp
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/i2c-qsfp.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"design\": \"FPGA-Stratix-V/rtl/i2c_qsfp.sv\",\n  \"qsf\": \"FPGA-Stratix-V/syn/i2c_qsfp.qsf\",\n  \"carte\": \"1-3.1\",\n  \"i2c\": {\"vitesse\": \"~50 kHz\", \ … [6010 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 1996 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-i2c-qsfp.md reports/i2c-qsfp.json reports/INDEX.md  … [1039 caractères tronqués]`

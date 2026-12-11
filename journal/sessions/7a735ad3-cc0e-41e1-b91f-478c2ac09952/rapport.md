@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 25.3 h |
-| Tours | 18 |
-| Messages | 476 |
-| Appels d'outils | 478 |
+| Durée | 25.5 h |
+| Tours | 19 |
+| Messages | 501 |
+| Appels d'outils | 502 |
 | Fichiers touchés | 13 |
-| Commandes | 390 |
+| Commandes | 413 |
 | Sous-agents | 0 |
-| Commits | 25 |
+| Commits | 28 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -59,6 +59,8 @@
 **Tour 17** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 18** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 19** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -721,7 +723,7 @@ Le goal reste **actif**. Il reste, dans l'ordre : le **lien 40G** (AOC côté NI
 
 ### Tour 18 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
 
-*6 appels d'outils.* Actions notables :
+*7 appels d'outils.* Actions notables :
 
 - bash — Rewrite ring_chan with a FIFO and max-frame reservation
 - bash — Fix the multi-beat counters and rerun the 8 cases
@@ -729,10 +731,50 @@ Le goal reste **actif**. Il reste, dans l'ordre : le **lien 40G** (AOC côté NI
 - bash — Add the congestion test and run all 9 cases
 - bash — Update the forwarding fiche and state for 9/9
 - bash — Commit the FIFO 9/9 result
+- bash — Commit the FIFO RTL and congestion test in the FPGA repo
 
 **Synthèse produite :**
 
-⏵ **9/9 avec le FIFO et la congestion** : la trame max passe, la suivante est jetée sans troncature — je consigne
+⏵ Round 14 : **FIFO et congestion — 9/9 en simulation**, sans régression sur la chaîne (4/4)
+
+**Le buffer unique est remplacé par un FIFO de 64 battements** : une trame n'est acceptée que si le FIFO peut contenir une **trame maximale** (48 battements), elle est poussée **entière et jamais tronquée** ; sinon elle est **jetée et comptée**.
+
+**Le cas 9 le prouve** :
+- la trame max de **1536 octets** est acceptée pendant que `tx_ready=0` ;
+- la trame suivante est **jetée** (`drop=2`) ;
+- puis la trame max sort **entière** — 48 battements vérifiés **octet par octet**.
+
+**9/9** : forward, local, `ttl=0`, diffusion, sens inverse, non-ring, `ttl=1`, trame courte, **congestion**. Compteurs : **fwd 6, drop 2, local 1, bad 1**. Et le banc de **chaîne 4/4** (découverte, destination, lien coupé) **repasse 4/4** — non-régression vérifiée.
+
+**Limite restante, assumée** : une seule trame max à la fois (FIFO 64, réservation 48) — c'est un choix (pas de débordement), pas un débit garanti.
+
+**Commits** : `cc8bbcb7e` (Qtrinet : fiche, JSON, état) et `0ac14d9` (dépôt FPGA : RTL + banc).
+
+Le goal reste **actif**. La simulation est maintenant solide (forwarding 9/9, découverte 4/4) ; le chemin critique restant est **le lien 40G** (AOC côté NIC, carte des registres MAC/PCS), puis le **ring 5 nœuds** réel et le **protocole hôte**.
+
+### Tour 19 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*23 appels d'outils.* Actions notables :
+
+- bash — Find the QSFP presence and I2C pins
+- bash — Locate the vendor board QSF with the QSFP pins
+- bash — Search the docs for the board pin references
+- bash — Show the QSFP/I2C pins in the e40 QSF
+- job_kill
+- bash — Clone the Storey Peak reference design
+- bash — Inspect the reference QSF for QSFP and I2C pins
+- bash — Get both QSFP I2C pin pairs and the reference I2C logic
+- bash — Get the 125 MHz clock pin assignment
+- bash — Build the I2C QSFP presence design
+- bash — Fix the QSF and rebuild the I2C design
+- bash — Clean the QSF and rebuild
+- bash — Fix the port comma and the reserved keyword, rebuild
+- bash — Convert the I2C design to SVF
+- … et 9 autres
+
+**Synthèse produite :**
+
+⏵ **Les deux EEPROM QSFP répondent (ACK)** : les AOC sont présents au bout FPGA — je consigne avec les réserves
 
 ## 3. Travail accompli
 
@@ -796,7 +838,7 @@ Le goal reste **actif**. Il reste, dans l'ordre : le **lien 40G** (AOC côté NI
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 350 autres
+- … et 373 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -924,7 +966,7 @@ Le goal reste **actif**. Il reste, dans l'ordre : le **lien 40G** (AOC côté NI
 
 ## 5. Erreurs rencontrées
 
-18 sorties en erreur ou divergentes. Les premières :
+24 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : total 28 -rw-r--r--. 1 stephane stephane 22400 10 déc 12:17 MANIFEST.md drwxr-xr-x. 1 stephane stephane    80  7 déc 15:18 cf85b524-9eaf-4fb6-9f6c-60e20a95c9bb drwxr-xr-x. 1 stephane stephane    80  7
 - **T1** : journal/sessions/72a69edf-037e-434b-9984-2b553012cf81: total 1808 drwxr-xr-x. 1 stephane stephane      80  7 déc 10:18 . drwxr-xr-x. 1 stephane stephane   22552  7 déc 15:17 .. -rw-r--r--. 1 stephane 
@@ -968,5 +1010,8 @@ Le goal reste **actif**. Il reste, dans l'ordre : le **lien 40G** (AOC côté NI
 - cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && git status --short rtl tb 2>&1 | head; git add rtl/ring_node.sv tb/tb_ring_node.sv 2>&1; git commit
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && git add rtl/ring_node.sv tb/tb_ring_chain.sv && git commit -F - <<'EOF' Ring — découverte : chaque 
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
+- cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && git add rtl/ring_node.sv tb/tb_ring_node.sv && git commit -F - <<'EOF' Ring — FIFO 64 avec réservat
+- cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && cp ~/fpga-work/i2cq/ring_top.v rtl/i2c_qsfp.sv && mkdir -p syn && sed 's|ring_top.v|../rtl/i2c_qsfp
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 
