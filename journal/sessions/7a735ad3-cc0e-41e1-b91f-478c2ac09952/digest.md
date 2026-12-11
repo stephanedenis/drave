@@ -11918,3 +11918,65 @@ en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"idtw2 0x140BC8 → 0x2359FB,\\ne40 0x5558E4 → 0x661812\", \"idtw2 0x140BC8→0x2359FB,\\ne40 0x5558E4→0x661812\")\np.w … [266 caractères tronqués]`
+
+  ```
+en-cours · 1997 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ create mode 100644 reports/rapport-e40-horloge.md
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 25 : le compteur du e40 tourne — **horloge confirmée vivante dans l'IP 40G**, et le dbg du round 19 était inatteignable
+
+**La mesure** : dans le design `e40ck` (IP `alt_e40` P1 + compteur libre de 24 bits sur `CLK_125M`), le compteur donne :
+
+`0x5558E4` → `0x5A73B0` → `0x5F3B38` → `0x661812`
+
+Il **s'incrémente** : la 125 MHz (M23) est **vivante dans le design 40G lui-même**, et le `status_clk` de l'IP aussi.
+
+**L'explication définitive du round 19** : le `dbg` était lu au **`vj_ir` 7**, mais le VJTAG du e40 a `sld_ir_width(2)` — `vj_ir` fait **2 bits** (0-3), la valeur 7 est **inatteignable**. La lecture `drscan 5 15` tombait sur `rc_rd[2]` = **0** — d'où le « compteur mort ». La correction du round 24 est **confirmée dans l'IP**.
+
+**Le nouveau fait à investiguer** : le statut e40 lit `0xA5A50004` — `local_fault = 1`, **`tx_lanes_stable = 0`**, `lanes_deskewed = 0`. C'est **différent** des rounds 5-9 où `tx_lanes_stable = 1` : quelque chose a changé (le partenaire 1-3.2 en P0 `p0_eq`, le refclk ou la PCS). C'est la piste concrète.
+
+**Commits** : `629f9962b` (fiche, JSON, état, + le journal des portes) ; `en-cours` à 1 997 mots, portes vertes.
+
+Le goal reste **actif**. Prochain round : relancer le lien avec le partenaire P0, comprendre `tx_lanes_stable = 0`, puis la PCS et le NIC (`phys_state Disabled`, lectures root côté Hauru).
+
+
+## Tour 30
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 26/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 26 : je lis le statut du partenaire 1-3.2 (P0) pour comprendre `tx_lanes_stable=0` côté 1-3.1
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 200 ssh rig 'for loc in 1-3.1 1-3.2; do printf \"%s : \" $loc; timeout 60 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location $loc\" -c \"adapter speed 2000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen … [300 caractères tronqués]`
+
+  ```
+1-3.1 : 00493a9c
+1-3.2 : a5a50000
+  ```
+
+### 🤖 Assistant
+
+⏵ **Les deux cartes ont `tx_lanes_stable=0`** (le partenaire 1-3.2 : `0xA5A50000`) — le refclk 644 MHz est suspect ; je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/tls-zero.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"mesure\": {\"1-3.1\": \"0x00493A9C (compteur CLK_125M, VIR 8)\", \"1-3.2\": \"0xA5A50000 (statut : tls=0, lf=0, ld=0)\"},\n  \"designs\": {\"1-3.1\": \"e40ck (P … [4930 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2008 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"Compteurs **`CLK_125M`** : idtw2 0x140BC8→0x2359FB,\", \"Compteurs : idtw2 0x140BC8→0x2359FB,\")\nt = t.replace(\" … [1658 caractères tronqués]`

@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-11",
+  "mesure": {"1-3.1": "0x00493A9C (compteur CLK_125M, VIR 8)", "1-3.2": "0xA5A50000 (statut : tls=0, lf=0, ld=0)"},
+  "designs": {"1-3.1": "e40ck (P1 + compteur CLK_125M)", "1-3.2": "e40p0ceq (P0 + EQ)"},
+  "constat": "les deux cartes ont tx_lanes_stable=0 — les PLL TX des PMA ne sont pas verrouillees ; c'est nouveau par rapport aux rounds 5-9 (tls=1)",
+  "suspect": "le refclk 644,53125 MHz (CLK_QSFP, broches T7/T6, oscillateur CLK_QSFP_OSC) — distinct de l'IDT 125 MHz qui, lui, est vivant (compteur)",
+  "reserves": ["le 1-3.1 n'a pas donne son statut (le VIR 8 a lu le compteur ; mux VJTAG a verifier)", "les deux cartes partagent la meme carte/oscillateur modele mais pas la meme horloge", "le tls=0 peut aussi venir du reset PMA ou de la configuration du design"],
+  "suite": "compter l'horloge CLK_QSFP (644M) dans le design e40, verifier le refclk T7/T6 et le reset PMA"
+}

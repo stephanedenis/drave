@@ -21,7 +21,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 28.0 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 28.1 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -54,7 +54,7 @@
 | 16:10 | `4a6b91e61` | A5.4 — datasheet IDT inaccessible, compteur CLK_125M a 4 fronts : l'horloge ne tourne pas |
 | 16:16 | `4839e5646` | A5.4 — CORRECTION : l'horloge 125 MHz est vivante, le « compteur mort » était une erreur d'adresse VJTAG |
 | 16:19 | `52b266234` | Correction — les fiches 19-24 (horloge « morte », IDT) portent la note d'invalidation |
-| 16:33 | `629f9962b` | A5.4 — le compteur du e40 tourne : horloge 125 MHz confirmee vivante dans l'IP ; le dbg du round 19 etait inatteignable |
+| 16:33 | `a2af3406e` | A5.4 — le compteur du e40 tourne : horloge 125 MHz confirmee vivante dans l'IP ; le dbg du round 19 etait inatteignable |
 
 ## Le récit de la journée (écrit à la main)
 

@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 28.0 h |
-| Tours | 29 |
-| Messages | 602 |
-| Appels d'outils | 583 |
+| Durée | 28.1 h |
+| Tours | 30 |
+| Messages | 607 |
+| Appels d'outils | 586 |
 | Fichiers touchés | 13 |
-| Commandes | 488 |
+| Commandes | 491 |
 | Sous-agents | 0 |
-| Commits | 49 |
+| Commits | 50 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -81,6 +81,8 @@
 **Tour 28** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 29** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 30** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -1168,7 +1170,33 @@ Les 5 fiches concernées portent désormais une **note d'invalidation** qui renv
 
 **Synthèse produite :**
 
-⏵ **Le compteur du e40 tourne** (0x5558E4 → 0x5A73B0 → 0x5F3B38 → 0x661812) : l'horloge est confirmée vivante ; le dbg du round 19 était inatteignable (VIR 2 bits)
+⏵ Round 25 : le compteur du e40 tourne — **horloge confirmée vivante dans l'IP 40G**, et le dbg du round 19 était inatteignable
+
+**La mesure** : dans le design `e40ck` (IP `alt_e40` P1 + compteur libre de 24 bits sur `CLK_125M`), le compteur donne :
+
+`0x5558E4` → `0x5A73B0` → `0x5F3B38` → `0x661812`
+
+Il **s'incrémente** : la 125 MHz (M23) est **vivante dans le design 40G lui-même**, et le `status_clk` de l'IP aussi.
+
+**L'explication définitive du round 19** : le `dbg` était lu au **`vj_ir` 7**, mais le VJTAG du e40 a `sld_ir_width(2)` — `vj_ir` fait **2 bits** (0-3), la valeur 7 est **inatteignable**. La lecture `drscan 5 15` tombait sur `rc_rd[2]` = **0** — d'où le « compteur mort ». La correction du round 24 est **confirmée dans l'IP**.
+
+**Le nouveau fait à investiguer** : le statut e40 lit `0xA5A50004` — `local_fault = 1`, **`tx_lanes_stable = 0`**, `lanes_deskewed = 0`. C'est **différent** des rounds 5-9 où `tx_lanes_stable = 1` : quelque chose a changé (le partenaire 1-3.2 en P0 `p0_eq`, le refclk ou la PCS). C'est la piste concrète.
+
+**Commits** : `629f9962b` (fiche, JSON, état, + le journal des portes) ; `en-cours` à 1 997 mots, portes vertes.
+
+Le goal reste **actif**. Prochain round : relancer le lien avec le partenaire P0, comprendre `tx_lanes_stable = 0`, puis la PCS et le NIC (`phys_state Disabled`, lectures root côté Hauru).
+
+### Tour 30 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*3 appels d'outils.* Actions notables :
+
+- bash — Read both cards' e40 status
+- bash — Write the tls=0 fiche and update the state
+- bash — Trim and commit the tls=0 finding
+
+**Synthèse produite :**
+
+⏵ **Les deux cartes ont `tx_lanes_stable=0`** (le partenaire 1-3.2 : `0xA5A50000`) — le refclk 644 MHz est suspect ; je consigne
 
 ## 3. Travail accompli
 
@@ -1232,7 +1260,7 @@ Les 5 fiches concernées portent désormais une **note d'invalidation** qui renv
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 448 autres
+- … et 451 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1428,5 +1456,6 @@ Les 5 fiches concernées portent désormais une **note d'invalidation** qui renv
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib note = "> **Correction (round 24).** Ce résultat est **invalidé** : le co
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() old = ""
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 

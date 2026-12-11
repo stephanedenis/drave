@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **919 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **920 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -899,6 +899,7 @@
 | [rapport-tagger-option.md](rapport-tagger-option.md) | R0.7 / 1A — le tagger POS en option : +8,57 pts sur 20 phrases, +8,49 sur le gold 612 ; le défaut reste hors ligne |
 | [rapport-tete-garantie.md](rapport-tete-garantie.md) | Rapport — restriction de tête GARANTIE : exacte, et sans gain |
 | [rapport-tete-restreinte.md](rapport-tete-restreinte.md) | Rapport — restreindre la tête de sortie : ce qui marche, ce qui ne marche pas |
+| [rapport-tls-zero.md](rapport-tls-zero.md) | Les deux cartes ont `tx_lanes_stable = 0` : les PLL TX ne verrouillent pas |
 | [rapport-topk-diagnostic.md](rapport-topk-diagnostic.md) | B13 — le top-k strict de l'attachement : 57 échecs, dont 45 d'emballage |
 | [rapport-topk-v8.md](rapport-topk-v8.md) | B13 — le top-k de l'attachement : 0,7406 → 0,8870, et le plafond de couverture |
 | [rapport-topologie-64-couches.md](rapport-topologie-64-couches.md) | Topologie de connectivité des 64 couches — la structure se concentre à la fin |
