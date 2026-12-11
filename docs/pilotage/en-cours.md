@@ -50,10 +50,11 @@
 
 ## Ce qui est en cours
 
-**A5.4 — PHY 40G émet, forwarding et découverte validés en sim (11/12).** NIC down ; rig 4/4
-JTAG. `tx_lanes_stable=1` sur **QSFP0/1** ; **RX non deskewé** ; **registres introuvables** ;
-**AOC présents** (ACK I2C, ID 0x0D, **40GBASE-CR4**) ; **forwarding 9/9** et **chaîne 4/4**
-(découverte, lien coupé) en simulation. [40G](../../reports/rapport-ring-40g-phy.md).
+**A5.4 — PHY 40G émet, forwarding et découverte validés en sim (11/12).** NIC down, **ports
+admin up sans carrier, `phys_state Disabled`**. `tx_lanes_stable=1` sur **QSFP0/1** ;
+**RX non deskewé** ; **registres introuvables** ; **AOC présents** (ACK I2C, ID 0x0D,
+**40GBASE-CR4**) ; **forwarding 9/9** et **chaîne 4/4** (découverte, lien coupé).
+[40G](../../reports/rapport-ring-40g-phy.md).
 [NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
 
 **N6.3 — le chef `v14` transfère (04/12).** Entraîné sur les états **anglais** d'un 3B, il prédit la signature V14 depuis les états **français** : **+0,390** (7 dhātu), **+0,357** (14 atomes), p 0,005 ; l'appariement mélangé tombe à −0,116 — c'est l'**article**, pas le thème ([fiche](../../reports/rapport-chef-v14-3b.md)).
@@ -91,7 +92,7 @@ JTAG. `tx_lanes_stable=1` sur **QSFP0/1** ; **RX non deskewé** ; **registres in
 |---|---|---|
 | portes | **97** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **913** / **1397** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **914** / **1398** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **138** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |

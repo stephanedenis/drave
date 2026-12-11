@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 25.7 h |
-| Tours | 20 |
-| Messages | 512 |
-| Appels d'outils | 511 |
+| Durée | 25.8 h |
+| Tours | 21 |
+| Messages | 520 |
+| Appels d'outils | 517 |
 | Fichiers touchés | 13 |
-| Commandes | 420 |
+| Commandes | 426 |
 | Sous-agents | 0 |
-| Commits | 29 |
+| Commits | 32 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -63,6 +63,8 @@
 **Tour 19** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 20** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 21** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -796,7 +798,7 @@ Le goal reste **actif**. Prochain round : lire l'ID des AOC et corriger le VJTAG
 
 ### Tour 20 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
 
-*9 appels d'outils.* Actions notables :
+*10 appels d'outils.* Actions notables :
 
 - bash — Build the I2C ID-read design
 - bash — Read the AOC ID bytes
@@ -807,10 +809,45 @@ Le goal reste **actif**. Prochain round : lire l'ID des AOC et corriger le VJTAG
 - bash — Download the SFF-8636 spec and find the byte 131 table
 - bash — Write the AOC ID/compliance fiche and correct the VJTAG claim
 - bash — Commit the AOC ID/compliance result
+- bash — Commit the ID-read RTL in the FPGA repo
 
 **Synthèse produite :**
 
-⏵ **Octet 131 = 0x08 = 40GBASE-CR4** (SFF-8636) : les AOC sont bien compatibles 40G — je consigne et je corrige le « décalage »
+⏵ Round 16 : **les AOC sont des QSFP28 qui déclarent le 40GBASE-CR4** — et le « décalage VJTAG » était mon bug
+
+**Les lectures I2C** (carte 1-3.1, deux passes sur chaque EEPROM) :
+
+| lecture | QSFP0 | QSFP1 | sens |
+|---|---|---|---|
+| ACK `0xA0` | 1 | 1 | module présent |
+| octet 0 (ID) | **`0x0D`** | **`0x0D`** | QSFP28 |
+| octet 131 | **`0x08`** | **`0x08`** | **40GBASE-CR4** |
+
+Selon la **SFF-8636 Table 6-17**, le bit 3 de l'octet 131 est bien le **40GBASE-CR4** : les deux AOC **déclarent le 40G**. Statuts lus : `0xA50D0D03` (ID) et `0xA5080803` (conformité).
+
+**Correction de mon erreur** : le marqueur `0xA5A5` apparaissait en `0x2969` au tour précédent — ce n'était pas la lecture VJTAG, mais mon statut qui était une **concaténation de 30 bits** (`{16'hA5A5, 12'd0, 2 ack}`), le marqueur aux bits 29:14. Corrigé en 32 bits ; les ACK et les ID sont en place. **Les ACK du tour 15 étaient donc bons.**
+
+**Ce que ça dit du lien** : le côté **AOC est compatible 40G**. Le lien ne échoue donc pas par absence ou par incompatibilité du module au bout FPGA. Restent :
+- **le NIC** — port `Disabled`, non expliqué par cette mesure ; il faut le voir de Hauru (**root** : `ip link set up`, `ethtool -m`, `dmesg`) ;
+- **la PCS/MAC** — si le NIC voit le module et que le lien reste down.
+
+**Réserves** : la conformité est **déclarative** (pas un test de données) ; un QSFP28 en mode 40G dépend de son CDR.
+
+**Commits** : `b65c5509f` (Qtrinet : fiche, JSON, correction, état) et `1dbb3c8` (dépôt FPGA : RTL). Le goal reste **actif**.
+
+### Tour 21 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*5 appels d'outils.* Actions notables :
+
+- bash — Read the NIC port mode and state from sysfs
+- bash — Check the NIC admin state and link detection
+- bash — Write the NIC port-state fiche and update the state
+- bash — Trim and commit the NIC port-state result
+- bash — Trim to 2000 words and amend
+
+**Synthèse produite :**
+
+⏵ **Les ports NIC sont admin UP mais sans carrier, `phys_state Disabled`** : le NIC ne voit pas le lien — je consigne
 
 ## 3. Travail accompli
 
@@ -874,7 +911,7 @@ Le goal reste **actif**. Prochain round : lire l'ID des AOC et corriger le VJTAG
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 380 autres
+- … et 386 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1002,7 +1039,7 @@ Le goal reste **actif**. Prochain round : lire l'ID des AOC et corriger le VJTAG
 
 ## 5. Erreurs rencontrées
 
-24 sorties en erreur ou divergentes. Les premières :
+25 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : total 28 -rw-r--r--. 1 stephane stephane 22400 10 déc 12:17 MANIFEST.md drwxr-xr-x. 1 stephane stephane    80  7 déc 15:18 cf85b524-9eaf-4fb6-9f6c-60e20a95c9bb drwxr-xr-x. 1 stephane stephane    80  7
 - **T1** : journal/sessions/72a69edf-037e-434b-9984-2b553012cf81: total 1808 drwxr-xr-x. 1 stephane stephane      80  7 déc 10:18 . drwxr-xr-x. 1 stephane stephane   22552  7 déc 15:17 .. -rw-r--r--. 1 stephane 
@@ -1051,4 +1088,7 @@ Le goal reste **actif**. Prochain round : lire l'ID des AOC et corriger le VJTAG
 - cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && cp ~/fpga-work/i2cq/ring_top.v rtl/i2c_qsfp.sv && mkdir -p syn && sed 's|ring_top.v|../rtl/i2c_qsfp
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
+- cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && cp ~/fpga-work/i2cq/ring_top.v rtl/i2c_qsfp.sv && git add rtl/i2c_qsfp.sv && git commit -F - <<'EOF
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/ ; rig 4\/4 JTAG\././' docs/pilotage/en-cours.md && python3 tools/verifie_en_cours.py 2>&1 | hea
 

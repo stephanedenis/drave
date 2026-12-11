@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-11",
+  "hote": "Hauru",
+  "nic": "mlx4_0 (ConnectX-3 Pro ?), 2 ports",
+  "lectures_sans_root": {
+    "/sys/class/infiniband/mlx4_0/ports/1/link_layer": "Ethernet",
+    "/sys/class/infiniband/mlx4_0/ports/1/state": "1: DOWN",
+    "/sys/class/infiniband/mlx4_0/ports/1/phys_state": "3: Disabled",
+    "/sys/class/infiniband/mlx4_0/ports/1/rate": "40 Gb/sec (4X QDR)",
+    "/sys/class/infiniband/mlx4_0/ports/2/...": "identiques",
+    "/sys/class/net/p6p1/flags": "0x1003 (IFF_UP + BROADCAST + MULTICAST) — admin UP",
+    "/sys/class/net/p6p1/carrier": "0",
+    "ip -d link": "<NO-CARRIER,BROADCAST,MULTICAST,UP> state DOWN",
+    "nmcli": "p6p1/p6p2 : unavailable"
+  },
+  "interpretation": "les interfaces sont administrativement UP mais sans carrier ; le phys_state Disabled du mlx4 indique que le port ne voit ni module ni lien",
+  "correction": "l'hypothese precedente d'un port admin down est fausse : le drapeau IFF_UP est present",
+  "reserves": ["phys_state Disabled : module absent ou port desactive par le firmware (semantique exacte a confirmer)", "les lectures root manquent : ethtool -m (module), dmesg (mlx4), ethtool -S", "l'AOC cote NIC n'est pas verifie physiquement"],
+  "asymetrie": "cote FPGA l'AOC repond et declare le 40GBASE-CR4 ; cote NIC le port ne voit rien"
+}

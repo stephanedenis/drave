@@ -10342,3 +10342,139 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-qsfp-id.md reports/qsfp-id.json reports/rapport-i2c … [1202 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 b65c5509f] A5.4 — les AOC sont des QSFP28 (0x0D) qui déclarent le 40GBASE-CR4 (octet 131 = 0x08) ; le « décalage VJTAG » était une concaténation de 30 bits
+ 14 files changed, 292 insertions(+), 27 deletions(-)
+ create mode 100644 reports/qsfp-id.json
+ create mode 100644 reports/rapport-qsfp-id.md
+b65c5509f A5.4 — les AOC sont des QSFP28 (0x0D) qui déclarent le 40GBASE-CR4 (octet 131 = 0x08) ; le « décalage VJTAG » était une concaténation de 30 bits
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && cp ~/fpga-work/i2cq/ring_top.v rtl/i2c_qsfp.sv && git add rtl/i2c_qsfp.sv && git commit -F - <<'EOF'\nI2C — lecture de l'octet d'ID et de la conformité (131) ; statut 32 bits corrigé\n\ni2c_qsfp.sv : séquence complète START, 0 … [458 caractères tronqués]`
+
+  ```
+[main 1dbb3c8] I2C — lecture de l'octet d'ID et de la conformité (131) ; statut 32 bits corrigé
+ 1 file changed, 48 insertions(+), 28 deletions(-)
+1dbb3c8 I2C — lecture de l'octet d'ID et de la conformité (131) ; statut 32 bits corrigé
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 16 : **les AOC sont des QSFP28 qui déclarent le 40GBASE-CR4** — et le « décalage VJTAG » était mon bug
+
+**Les lectures I2C** (carte 1-3.1, deux passes sur chaque EEPROM) :
+
+| lecture | QSFP0 | QSFP1 | sens |
+|---|---|---|---|
+| ACK `0xA0` | 1 | 1 | module présent |
+| octet 0 (ID) | **`0x0D`** | **`0x0D`** | QSFP28 |
+| octet 131 | **`0x08`** | **`0x08`** | **40GBASE-CR4** |
+
+Selon la **SFF-8636 Table 6-17**, le bit 3 de l'octet 131 est bien le **40GBASE-CR4** : les deux AOC **déclarent le 40G**. Statuts lus : `0xA50D0D03` (ID) et `0xA5080803` (conformité).
+
+**Correction de mon erreur** : le marqueur `0xA5A5` apparaissait en `0x2969` au tour précédent — ce n'était pas la lecture VJTAG, mais mon statut qui était une **concaténation de 30 bits** (`{16'hA5A5, 12'd0, 2 ack}`), le marqueur aux bits 29:14. Corrigé en 32 bits ; les ACK et les ID sont en place. **Les ACK du tour 15 étaient donc bons.**
+
+**Ce que ça dit du lien** : le côté **AOC est compatible 40G**. Le lien ne échoue donc pas par absence ou par incompatibilité du module au bout FPGA. Restent :
+- **le NIC** — port `Disabled`, non expliqué par cette mesure ; il faut le voir de Hauru (**root** : `ip link set up`, `ethtool -m`, `dmesg`) ;
+- **la PCS/MAC** — si le NIC voit le module et que le lien reste down.
+
+**Réserves** : la conformité est **déclarative** (pas un test de données) ; un QSFP28 en mode 40G dépend de son CDR.
+
+**Commits** : `b65c5509f` (Qtrinet : fiche, JSON, correction, état) et `1dbb3c8` (dépôt FPGA : RTL). Le goal reste **actif**.
+
+
+## Tour 21
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 17/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 17 : je lis le mode des ports NIC (`link_layer`, `phys_state`) en sysfs, sans root
+
+- **bash** `{"command": "for p in 1 2; do D=/sys/class/infiniband/mlx4_0/ports/$p; echo \"== port $p\"; for f in link_layer state phys_state rate lid sm_lid; do [ -r $D/$f ] && printf '  %-10s %s\\n' $f \"$(cat $D/$f 2>/dev/null)\"; done; done; echo '--- devinfo ---'; command -v ibv_devinfo && ibv_devinfo 2>&1  … [74 caractères tronqués]`
+
+  ```
+== port 1
+  link_layer Ethernet
+  state      1: DOWN
+  phys_state 3: Disabled
+  rate       40 Gb/sec (4X QDR)
+  lid        0x0
+  sm_lid     0x0
+== port 2
+  link_layer Ethernet
+  state      1: DOWN
+  phys_state 3: Disabled
+  rate       40 Gb/sec (4X QDR)
+  lid        0x0
+  sm_lid     0x0
+--- devinfo ---
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "echo '--- flags ---'; for p in p6p1 p6p2; do printf '%s flags=' $p; cat /sys/class/net/$p/flags; done; echo '--- ip -d ---'; ip -d link show p6p1 | head -3; echo '--- nmcli ---'; command -v nmcli && nmcli device status 2>&1 | head -8; echo '--- ethtool ---'; ethtool p6p1 2>&1 | grep -iE … [125 caractères tronqués]`
+
+  ```
+--- flags ---
+p6p1 flags=0x1003
+p6p2 flags=0x1003
+--- ip -d ---
+4: p6p1: <NO-CARRIER,BROADCAST,MULTICAST,UP> mtu 1500 qdisc mq state DOWN mode DEFAULT group default qlen 1000
+    link/ether 50:6b:4b:57:23:b0 brd ff:ff:ff:ff:ff:ff promiscuity 0 allmulti 0 minmtu 68 maxmtu 9900 addrgenmode none numtxqueues 256 numrxqueues 128 gso_max_size 65536 gso_max_segs 65535 tso_max_size 524280 tso_max_segs 65535 gro_max_size 65536 gso_ipv4_max_size 65536 gro_ipv4_max_size 65536 portid 506b4b03005723b0 parentbus pci parentdev 0000:a1:00.0 
+    altname enp161s0
+--- nmcli ---
+/usr/bin/nmcli
+DEVICE   TYPE      STATE                   CONNECTION         
+enp0s25  ethernet  connected               Wired connection 1 
+enp6s0   ethernet  connected               rig-lab            
+lo       loopback  connected (externally)  lo                 
+docker0  bridge    connected (externally)  docker0            
+virbr0   bridge    connected (externally)  virbr0             
+p6p1     ethernet  unavailable             --                 
+p6p2     ethernet  unavailable             --                 
+--- ethtool ---
+  ```
+
+### 🤖 Assistant
+
+⏵ **Les ports NIC sont admin UP mais sans carrier, `phys_state Disabled`** : le NIC ne voit pas le lien — je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/nic-etat-ports.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"hote\": \"Hauru\",\n  \"nic\": \"mlx4_0 (ConnectX-3 Pro ?), 2 ports\",\n  \"lectures_sans_root\": {\n    \"/sys/class/infiniband/mlx4_0/ports/1/link_layer … [6639 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2002 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**phys_state Disabled`** ; rig 4/4 JTAG. `tx_lanes_stable=1`\", \"**phys_state Disabled`**. `tx_lanes_stable=1`\") … [1448 caractères tronqués]`
+
+  ```
+en-cours · 2002 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 6ab2d2b68] A5.4 — le NIC ne voit pas le lien : ports admin UP, sans carrier, phys_state Disabled
+ 13 files changed, 272 insertions(+), 27 deletions(-)
+ create mode 100644 reports/nic-etat-ports.json
+ create mode 100644 reports/rapport-nic-etat-ports.md
+6ab2d2b68 A5.4 — le NIC ne voit pas le lien : ports admin UP, sans carrier, phys_state Disabled
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/ ; rig 4\\/4 JTAG\\././' docs/pilotage/en-cours.md && python3 tools/verifie_en_cours.py 2>&1 | head -2; git add docs/pilotage/en-cours.md && git commit --amend --no-edit 2>&1 | tail -1; python3 tools/verifie_etat_a_jour.py  … [84 caractères tronqués]`
