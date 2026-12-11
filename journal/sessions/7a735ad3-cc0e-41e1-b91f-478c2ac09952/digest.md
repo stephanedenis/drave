@@ -9038,3 +9038,273 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/ring-40g-phy.json reports/rapport-ring-40g-phy.md reports/I … [1341 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 d4f5840d5] A5.4 — le nœud de ring (forwarding, TTL, destination) est écrit et compile ; la simulation est bloquée par la licence Questa host-locked
+ 12 files changed, 760 insertions(+), 25 deletions(-)
+d4f5840d5 A5.4 — le nœud de ring (forwarding, TTL, destination) est écrit et compile ; la simulation est bloquée par la licence Questa host-locked
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 11 : le nœud de ring est écrit et compile ; la simulation est bloquée par la licence Questa
+
+**Le forwarding de ring est écrit** (la seconde moitié de l'objectif, indépendante du lien) :
+
+- **`rtl/ring_node.sv`** : deux canaux (P0→P1, P1→P0), store-and-forward, en-tête **EtherType `0x88B5`** (version, src, dst, ttl, hop, seq) ; décision sur le premier beat — `dst == NODE_ID` → local, `ttl == 0` → jeté, `0xF` → diffusion, sinon forward avec **`ttl−1`** et **`hop+1`** ; compteurs `fwd/drop/local/bad`.
+- **`tb/tb_ring_node.sv`** : **8 cas** (forward, local, ttl=0, diffusion, sens inverse, non-ring transparent, ttl=1, trame trop courte).
+- **`vlog -sv` compile les deux sans erreur** (Questa 2025.3).
+
+**Mais la simulation ne peut pas tourner** : la licence Questa Starter est **host-locked sur la MAC `b8:ca:3a:84:0e:66`**, qui n'est plus sur la machine (hostids actuels : `506b4b5723b0/b1`, `64006a551b60/97`). Le fichier `questa_lic.dat` avait été renommé `.old-…` ; le remettre en place donne « Invalid host ». Le **Quartus compile** normalement (licence `6AF7_*`).
+
+**Il te faut donc une action humaine** : **re-héberger** la licence Questa (compte Altera) sur un hostid actuel, ou rebrancher l'adaptateur d'origine — ensuite je lance les 8 cas. (Sinon je peux tenter un simulateur libre compilé localement au prochain round.)
+
+**Commité** (`d4f5840d5`) : fiche, JSON, backlog, roadmap, `en-cours` à 1 991 mots ; revue et tableaux verts. Le goal reste **actif** : la simulation du forwarding d'un côté, le lien 40G (AOC/map des registres) de l'autre.
+
+
+## Tour 16
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 12/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 12 : je compile Icarus Verilog pour lancer la simulation de forwarding sans licence Questa
+
+- **bash** `{"command": "for t in gcc g++ make autoconf bison flex gperf; do printf '%-10s %s\\n' $t \"$(command -v $t || echo absent)\"; done; echo '--- download ---'; cd /tmp && timeout 90 curl -sL -o iv.tar.gz \"https://ftp.icarus.com/pub/eda/verilog/v12/verilog-12.0.tar.gz\" 2>&1; ls -la iv.tar.gz 2>/dev/nu … [125 caractères tronqués]`
+
+  ```
+gcc        /usr/bin/gcc
+g++        /usr/bin/g++
+make       /usr/bin/make
+autoconf   absent
+bison      /usr/bin/bison
+flex       absent
+gperf      absent
+--- download ---
+cannot open `iv.tar.gz' (No such file or directory
+  ```
+
+- **bash** `{"command": "cd /tmp && for u in \\\n \"https://github.com/steveicarus/iverilog/releases/download/v12_0/verilog-12.0.tar.gz\" \\\n \"https://github.com/steveicarus/iverilog/archive/refs/tags/v12_0.tar.gz\" ; do echo \"== $u\"; timeout 90 curl -sL -o iv.tar.gz \"$u\" && ls -la iv.tar.gz && file -b iv … [105 caractères tronqués]`
+
+  ```
+== https://github.com/steveicarus/iverilog/releases/download/v12_0/verilog-12.0.tar.gz
+-rw-r--r--. 1 stephane stephane 9 11 déc 13:41 iv.tar.gz
+ASCII text, with no line terminators
+== https://github.com/steveicarus/iverilog/archive/refs/tags/v12_0.tar.gz
+-rw-r--r--. 1 stephane stephane 2995096 11 déc 13:41 iv.tar.gz
+gzip compressed data, from Unix, origina
+  ```
+
+- **bash** `{"command": "cd /tmp && timeout 60 curl -s https://download.opensuse.org/tumbleweed/repo/oss/x86_64/ | grep -oE 'href=\"iverilog[^\"]+\\.rpm\"' | head -5; echo '--- rpm2cpio ---'; command -v rpm2cpio cpio rpm", "description": "Find the openSUSE iverilog RPM", "timeoutMs": 90000}`
+
+  ```
+--- rpm2cpio ---
+/usr/bin/rpm2cpio
+/usr/bin/cpio
+/usr/bin/rpm
+  ```
+
+- **bash** `{"command": "timeout 60 curl -s \"https://api.opensuse.org/search/published/binary/id?match=contains(@name,'iverilog')\" | head -40; echo '--- zypper search ---'; timeout 60 zypper --non-interactive search iverilog 2>&1 | head -8", "description": "Search openSUSE for the iverilog package", "timeoutM … [11 caractères tronqués]`
+
+  ```
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<title>Authentication required!</title>
+<link rev="made" href="mailto:%5bno%20address%20given%5d" />
+<style type="text/css"><!--/*--><![CDATA[/*><!--*/ 
+    body { color: #000000; background-color: #FFFFFF; }
+    a:link { color: #0000CC; }
+    p, address {margin-left: 3em;}
+    span {font-size: smaller;}
+/*]]>*/--></style>
+</head>
+
+<body>
+<h1>Authentication required!</h1>
+<p>
+
+
+    This server could not verify that you are authorized to access
+    the URL "/search/published/binary/id".
+    You either supplied the wrong credentials (e.g., bad password), or your
+    browser doesn't understand how to supply the credentials required.
+
+  </p>
+<p>
+
+
+    In case you are allowed to request the document, please
+    check your user-id and password and try again.
+
+</p>
+<p>
+If you think this is a server error, please contact
+the <a href="mailto:%5bno%20address%20given%5d">webmaster</a>.
+
+</p>
+
+<h2>Error 401</h2>
+--- zypper search ---
+
+    Note: Repository 'google-chrome' 
+… [277 caractères tronqués]
+  ```
+
+- **bash** `{"command": "timeout 60 curl -s https://deb.debian.org/debian/pool/main/i/iverilog/ | grep -oE 'iverilog_[^\"]+_amd64\\.deb' | sort -u | tail -5; echo '--- ar/tar ---'; command -v ar dpkg-deb", "description": "Find the Debian iverilog package", "timeoutMs": 90000}`
+
+  ```
+iverilog_11.0-1.1+b1_amd64.deb
+iverilog_11.0-1_amd64.deb
+iverilog_12.0-2+b1_amd64.deb
+iverilog_13.0-2_amd64.deb
+--- ar/tar ---
+/usr/bin/ar
+  ```
+
+- **bash** `{"command": "cd /tmp && timeout 120 curl -sL -O https://deb.debian.org/debian/pool/main/i/iverilog/iverilog_13.0-2_amd64.deb && ls -la iverilog_13.0-2_amd64.deb; mkdir -p ~/iverilog && cd ~/iverilog && ar x /tmp/iverilog_13.0-2_amd64.deb 2>&1; ls; tar xf data.tar.* 2>&1; echo '--- bin ---'; ls usr/b … [211 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane 2351652 11 déc 13:41 iverilog_13.0-2_amd64.deb
+bin
+control.tar.xz
+data.tar.xz
+debian-binary
+include
+lib64
+share
+--- bin ---
+iverilog
+iverilog-vpi
+vvp
+Icarus Verilog version 13.0 (stable) (v13_0)
+
+Copyright (c) 2000-2026 Stephen Williams (steve@icarus.com)
+--- ldd ---
+	libc.so.6 => /lib64/libc.so.6 (0x00007f7288800000)
+  ```
+
+- **bash** `{"command": "cd ~/iverilog && find . -maxdepth 5 -type d -name 'ivl' -o -maxdepth 5 -name 'ivl.conf' -o -maxdepth 5 -name 'vpi.conf' 2>/dev/null | head; echo '--- lib64 ---'; ls lib64 2>/dev/null | head; find . -maxdepth 6 -name '*.tgt' 2>/dev/null | head -5", "description": "Locate the Icarus ivl b … [15 caractères tronqués]`
+
+  ```
+./lib64/ivl
+./usr/lib/x86_64-linux-gnu/ivl
+--- lib64 ---
+ivl
+libvpi.a
+./lib64/ivl/null.tgt
+./lib64/ivl/stub.tgt
+./lib64/ivl/vvp.tgt
+./lib64/ivl/vhdl.tgt
+./lib64/ivl/vlog95.tgt
+  ```
+
+- **bash** `{"command": "cd /tmp/ring_sim && IV=~/iverilog/usr/bin; BASE=~/iverilog/usr/lib/x86_64-linux-gnu/ivl; timeout 120 $IV/iverilog -g2012 -B $BASE -o sim.vvp /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/rtl/ring_node.sv /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_node.sv  … [128 caractères tronqués]`
+
+  ```
+/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_node.sv:93: sorry: Subroutine ports with unpacked dimensions are not yet supported.
+/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_node.sv:108: sorry: Subroutine ports with unpacked dimensions are not yet supported.
+/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_node.sv:63: sorry: Subroutine ports with unpacked dimensions are not yet supported.
+/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_node.sv:146: error: Array b needs an array index here.
+/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_node.sv:149: error: Array exp needs an array index here.
+/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_node.sv:155: error: Array b needs an array index here.
+/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_node.sv:163: error: Array b needs an array index here.
+/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_node.sv:173: error: Array b needs an array index here.
+/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_node.sv:176: error: Array exp needs an array index here.
+/home/stephane/Data
+… [879 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Icarus ne supporte pas les ports de tableau ; je refactore le testbench avec des tableaux globaux
+
+- **write** `{"content": "// tb_ring_node — forwarding, TTL, destination d'un nœud de ring 40G.\n// Trames cote client MAC (sans FCS), 256 bits par beat.\n// Version compatible Icarus Verilog : tableaux globaux, pas de ports de tableau.\n`timescale 1ns/1ps\n\nmodule tb_ring_node;\n\n    reg clk = 0;\n    always  … [8815 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_node.sv</path>
+<type>file</type>
+<content>
+Updated file
+</content>
+  ```
+
+- **bash** `{"command": "cd /tmp/ring_sim && IV=~/iverilog/usr/bin; BASE=~/iverilog/usr/lib/x86_64-linux-gnu/ivl; timeout 120 $IV/iverilog -g2012 -B $BASE -o sim.vvp /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/rtl/ring_node.sv /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_node.sv  … [225 caractères tronqués]`
+
+  ```
+[iverilog 0]
+  PASS cas 1 (64 octets)
+  ECHEC (code 2)
+/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_node.sv:71: $finish called at 396000 (1ps)
+[vvp 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ La simulation tourne et **trouve un bug** : la destination lue dans le mauvais nibble — je corrige
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && sed -i 's/wire \\[3:0\\]  dst     = rx_data\\[131:128\\];/wire [3:0]  dst     = rx_data[135:132];/' rtl/ring_node.sv && grep -n 'dst     =' rtl/ring_node.sv; cd /tmp/ring_sim && IV=~/iverilog/usr/bin; BASE=~/iverilog/usr/lib/x … [396 caractères tronqués]`
+
+  ```
+58:    wire [3:0]  dst     = rx_data[135:132];
+  PASS cas 1 (64 octets)
+  PASS cas 4 (64 octets)
+  PASS cas 5 (96 octets)
+  PASS cas 6 (64 octets)
+  PASS cas 7 (64 octets)
+  compteurs : fwd=5 drop=1 local=1 bad=1
+RESULTAT: 8/8 cas PASS
+/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_node.sv:238: $finish called at 1492000 (1ps)
+[vvp 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ **8/8 en simulation** : forwarding, TTL, destination et contrôles négatifs validés — j'écris la fiche
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls reports/*.md | wc -l; ls reports/*.json | wc -l; cat > reports/ring-forwarding-sim.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"rtl\": \"FPGA-Stratix-V/rtl/ring_node.sv\",\n  \"testbench\": \"FPGA-Stratix-V/tb/tb_ring_node.sv … [5212 caractères tronqués]`
+
+  ```
+909
+1393
+  907 fiches → reports/INDEX.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '53,57p' docs/pilotage/en-cours.md; grep -n 'fichiers / JSON' docs/pilotage/en-cours.md", "description": "Read the state lines to update"}`
+
+  ```
+**A5.4 — PHY 40G émet, PCS non alignée (11/12).** NIC down ; rig 4/4 JTAG. **VJTAG lu** :
+**`tx_lanes_stable=1`** sur **QSFP0/1** (**T7/T6**) ; **RX non deskewé** ; **registres
+introuvables** (CSR chiffrés, guide 403) ; **forwarding écrit**, **sim bloquée** (licence Questa
+host-locked). [40G](../../reports/rapport-ring-40g-phy.md).
+[NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
+94:| fichiers / JSON de résultats | **909** / **1393** | `reports/*.md` / `reports/*.json` |
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\ndef repl(path, old, new):\n    p = pathlib.Path(path); t = p.read_text()\n    assert old in t, f\"absent {path}: {old[:50]!r}\"\n    p.write_text(t.replace(old, new, 1))\n\nrepl(\"docs/pilotage/en-c … [1811 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 1994 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit du résultat de simulation 8/8, puis des sources RTL dans le dépôt FPGA
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/ring-forwarding-sim.json reports/rapport-ring-forwarding-si … [1306 caractères tronqués]`

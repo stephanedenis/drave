@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 25.0 h |
-| Tours | 15 |
-| Messages | 436 |
-| Appels d'outils | 448 |
+| Durée | 25.1 h |
+| Tours | 16 |
+| Messages | 453 |
+| Appels d'outils | 463 |
 | Fichiers touchés | 12 |
-| Commandes | 362 |
+| Commandes | 376 |
 | Sous-agents | 0 |
-| Commits | 20 |
+| Commits | 21 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -53,6 +53,8 @@
 **Tour 14** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 15** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 16** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -616,7 +618,43 @@ Le **loopback série forcé** donne toujours `lanes_deskewed=0`, mais son **enga
 
 **Synthèse produite :**
 
-⏵ Le nœud de ring est écrit et compile ; la simulation est bloquée par la licence Questa (host-locked)
+⏵ Round 11 : le nœud de ring est écrit et compile ; la simulation est bloquée par la licence Questa
+
+**Le forwarding de ring est écrit** (la seconde moitié de l'objectif, indépendante du lien) :
+
+- **`rtl/ring_node.sv`** : deux canaux (P0→P1, P1→P0), store-and-forward, en-tête **EtherType `0x88B5`** (version, src, dst, ttl, hop, seq) ; décision sur le premier beat — `dst == NODE_ID` → local, `ttl == 0` → jeté, `0xF` → diffusion, sinon forward avec **`ttl−1`** et **`hop+1`** ; compteurs `fwd/drop/local/bad`.
+- **`tb/tb_ring_node.sv`** : **8 cas** (forward, local, ttl=0, diffusion, sens inverse, non-ring transparent, ttl=1, trame trop courte).
+- **`vlog -sv` compile les deux sans erreur** (Questa 2025.3).
+
+**Mais la simulation ne peut pas tourner** : la licence Questa Starter est **host-locked sur la MAC `b8:ca:3a:84:0e:66`**, qui n'est plus sur la machine (hostids actuels : `506b4b5723b0/b1`, `64006a551b60/97`). Le fichier `questa_lic.dat` avait été renommé `.old-…` ; le remettre en place donne « Invalid host ». Le **Quartus compile** normalement (licence `6AF7_*`).
+
+**Il te faut donc une action humaine** : **re-héberger** la licence Questa (compte Altera) sur un hostid actuel, ou rebrancher l'adaptateur d'origine — ensuite je lance les 8 cas. (Sinon je peux tenter un simulateur libre compilé localement au prochain round.)
+
+**Commité** (`d4f5840d5`) : fiche, JSON, backlog, roadmap, `en-cours` à 1 991 mots ; revue et tableaux verts. Le goal reste **actif** : la simulation du forwarding d'un côté, le lien 40G (AOC/map des registres) de l'autre.
+
+### Tour 16 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*15 appels d'outils.* Actions notables :
+
+- bash — Check build tools and download Icarus
+- bash — Try the Icarus GitHub release tarball
+- bash — Find the openSUSE iverilog RPM
+- bash — Search openSUSE for the iverilog package
+- bash — Find the Debian iverilog package
+- bash — Download and extract the Debian iverilog
+- bash — Locate the Icarus ivl base directory
+- bash — Compile the ring node with Icarus
+- write `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_node.sv`
+- bash — Compile and run the ring node simulation with Icarus
+- bash — Fix the dst nibble and rerun the simulation
+- bash — Write the forwarding simulation fiche and JSON
+- bash — Read the state lines to update
+- bash — Update the state with the 8/8 simulation
+- … et 1 autres
+
+**Synthèse produite :**
+
+⏵ Commit du résultat de simulation 8/8, puis des sources RTL dans le dépôt FPGA
 
 ## 3. Travail accompli
 
@@ -635,7 +673,7 @@ Le **loopback série forcé** donne toujours `lanes_deskewed=0`, mais son **enga
 | `reports/ring-40g-phy.json` | 1 | 0 |
 | `reports/rapport-ring-40g-phy.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/rtl/ring_node.sv` | 1 | 0 |
-| `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_node.sv` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_node.sv` | 2 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -679,7 +717,7 @@ Le **loopback série forcé** donne toujours `lanes_deskewed=0`, mais son **enga
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 322 autres
+- … et 336 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -807,7 +845,7 @@ Le **loopback série forcé** donne toujours `lanes_deskewed=0`, mais son **enga
 
 ## 5. Erreurs rencontrées
 
-17 sorties en erreur ou divergentes. Les premières :
+18 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : total 28 -rw-r--r--. 1 stephane stephane 22400 10 déc 12:17 MANIFEST.md drwxr-xr-x. 1 stephane stephane    80  7 déc 15:18 cf85b524-9eaf-4fb6-9f6c-60e20a95c9bb drwxr-xr-x. 1 stephane stephane    80  7
 - **T1** : journal/sessions/72a69edf-037e-434b-9984-2b553012cf81: total 1808 drwxr-xr-x. 1 stephane stephane      80  7 déc 10:18 . drwxr-xr-x. 1 stephane stephane   22552  7 déc 15:17 .. -rw-r--r--. 1 stephane 
@@ -845,6 +883,7 @@ Le **loopback série forcé** donne toujours `lanes_deskewed=0`, mais son **enga
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/\*\*écritures testées\*\* (0x3 ×8,/\*\*écritures\*\* (0x3 ×8,/' docs/pilotage/en-cours.md && pyt
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md") t = p.read_text().replace("
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md") t = p.read_text() t = t.rep
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 

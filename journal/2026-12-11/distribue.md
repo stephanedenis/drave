@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (7)
+## Commits du jour (8)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -15,10 +15,11 @@
 | 12:16 | `43d481537` | A5.4 — un lecteur de registres `status` (VJTAG IR=3) : 0x000 = 0x00E01400, écriture sans effet ; le mux VIR=7 reste à corriger | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+9) |
 | 13:00 | `a3a6439aa` | A5.4 — écritures `status` (0x3 sur 8 adresses, 0x00E01403) : aucun lien ; la faute locale s'explique par l'absence de partenaire RX | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+9) |
 | 13:31 | `4b57a518d` | A5.4 — la carte des registres est introuvable des sources locales (sopcinfo, CSR chiffrés, exemples, guide 403) ; bascule vers le forwarding simulé | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+8) |
+| 13:37 | `d4f5840d5` | A5.4 — le nœud de ring (forwarding, TTL, destination) est écrit et compile ; la simulation est bloquée par la licence Questa host-locked | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+9) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 25.0 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 25.1 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
