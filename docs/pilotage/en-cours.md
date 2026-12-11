@@ -51,7 +51,7 @@
 ## Ce qui est en cours
 
 **A5.4 — l'horloge 125 MHz est morte (11/12).** Compteur sur **`CLK_125M`** (M23) à **0** : la PCS/MAC est **tenue en reset**, aucun lien
-possible. L'**IDT8NxQ001** se lit quasi nul ; sa config 125M ne la relance pas. Aussi : NIC down, **AOC 40G**, registres retrouvés, **forwarding 9/9**, **chaîne 4/4**.
+possible. L'**IDT8NxQ001** a son NVM **vide** (MINT=0) et l'écriture 125M n'a pas pris. Aussi : NIC down, **AOC 40G**, registres retrouvés, **forwarding 9/9**, **chaîne 4/4**.
 [40G](../../reports/rapport-ring-40g-phy.md).
 [NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
 
@@ -90,7 +90,7 @@ possible. L'**IDT8NxQ001** se lit quasi nul ; sa config 125M ne la relance pas. 
 |---|---|---|
 | portes | **97** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **918** / **1402** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **919** / **1403** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **138** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |

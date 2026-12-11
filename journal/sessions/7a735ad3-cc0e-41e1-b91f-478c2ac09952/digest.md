@@ -11379,3 +11379,89 @@ relancée. Aussi : NIC down, **AOC 40G**, registres retrouvés, **forwarding 9/9
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"sa config 125M écrite (FSM au bout) ne l'a pas\\nrelancée\", \"sa config 125M ne la relance pas\")\np.write_text(t … [270 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ create mode 100644 reports/rapport-idt-write.md
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 21 : la config 125 MHz est écrite dans l'IDT (séquence au bout) mais l'horloge ne repart pas
+
+**Le dispositif** : un maître I2C sur `CLK_QSFP` écrit **24 octets** dans l'IDT8NxQ001 (0x6E, bus N7/P7) — la config **125 MHz** déduite du design de référence : `MINT 25`, `N 20` (entrée supposée 100 MHz), `ADC_ENA`, les quatre canaux en 125 MHz (`0x32 ×4`, `0x14 ×4`, `0x80`).
+
+**La mesure** :
+- l'**état du FSM** (VIR 4/2) = **`0x5` = S_DONE** → la séquence start + adresse + 24 octets + stop est **allée au bout** ;
+- le **compteur sur `CLK_125M`** reste **`0`** (deux lectures) → **l'horloge ne repart pas**.
+
+**Ce que ça dit** : le test est **négatif** pour cette configuration — mais la séquence a bien été exécutée (ce n'est pas un FSM avorté).
+
+**Les réserves, qui sont la suite** :
+- l'**ACK de l'IDT** et le `done` ne sont pas lisibles (le statut VJTAG lit `0x4` au lieu du marqueur — l'adresse du nœud unique est à corriger) : l'IDT a peut-être ignoré l'écriture ;
+- l'**entrée** de l'IDT est **supposée** à 100 MHz (ratio 125/100) ;
+- le **canal** de `CLK_125M` est inconnu (les quatre sont configurés) ;
+- les **FSEL/CP** à 0 peuvent ne pas verrouiller la PLL ;
+- le pin **M23** est en SSTL-135 single-ended, face à un 125M peut-être différentiel.
+
+**La suite immédiate** : relire les 24 registres après l'écriture (le design `idtr` sait le faire) — la config a-t-elle pris ? — corriger l'adresse VJTAG, puis vérifier l'entrée/le canal dans le schéma de la carte.
+
+**Commité** (`7253b487a`, amendé) : fiche, JSON, backlog, roadmap, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** : la chaîne causale est claire (IDT → 125 MHz → reset PCS → lien), il reste à faire démarrer cet IDT.
+
+
+## Tour 26
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 22/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 22 : je relis les 24 registres de l'IDT après l'écriture, avec l'adresse VJTAG corrigée (nœud 0)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'printf \"1-3.1 idtr2: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x029 … [696 caractères tronqués]`
+
+  ```
+1-3.1 idtr2: programmed successfully
+REG 0 = 00000004
+REG 1 = 00000000
+REG 2 = 00000005
+REG 3 = 00000000
+REG 4 = 00000004
+REG 5 = 00000000
+REG 6 = 00000005
+  ```
+
+### 🤖 Assistant
+
+⏵ **L'IDT répond en lecture mais son NVM est vide (MINT=0) et l'écriture n'a pas pris** — je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/idt-relecture.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"design\": \"FPGA-Stratix-V/work/idtr (lecteur), VJTAG adresse 0 corrigee (drscan 4 vir)\",\n  \"lecture_apres_ecriture\": {\"reg_0\": \"0x00000004 (statut, … [5536 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "<stdin>", line 4, in repl
+AssertionError: absent docs/pilotage/en-cours.md: "possible. L'**IDT8NxQ001** se lit quasi nul ; sa c"
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '53,57p' docs/pilotage/en-cours.md", "description": "Read the paragraph for the exact update"}`
+
+  ```
+**A5.4 — l'horloge 125 MHz est morte (11/12).** Compteur sur **`CLK_125M`** (M23) à **0** : la PCS/MAC est **tenue en reset**, aucun lien
+possible. L'**IDT8NxQ001** se lit quasi nul ; sa config 125M ne la relance pas. Aussi : NIC down, **AOC 40G**, registres retrouvés, **forwarding 9/9**, **chaîne 4/4**.
+[40G](../../reports/rapport-ring-40g-phy.md).
+[NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\ndef repl(path, old, new):\n    p = pathlib.Path(path); t = p.read_text()\n    assert old in t, f\"absent {path}: {old[:50]!r}\"\n    p.write_text(t.replace(old, new, 1))\nrepl(\"docs/pilotage/en-cou … [2605 caractères tronqués]`

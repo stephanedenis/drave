@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **915 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **916 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -292,6 +292,7 @@
 | [rapport-hybride.md](rapport-hybride.md) | Rapport — hybride codec + mémoire, et le contexte |
 | [rapport-i2c-qsfp.md](rapport-i2c-qsfp.md) | Les deux modules QSFP répondent en I2C — les AOC sont présents au bout FPGA |
 | [rapport-idt-config.md](rapport-idt-config.md) | L'IDT8NxQ001 lit quasi nul : il n'est pas configuré — cohérent avec l'horloge morte |
+| [rapport-idt-relecture.md](rapport-idt-relecture.md) | Après l'écriture, les registres de l'IDT n'ont pas bougé — NVM vide, écriture non prise |
 | [rapport-idt-write.md](rapport-idt-write.md) | Écriture de la config 125 MHz dans l'IDT8NxQ001 : la séquence passe, l'horloge reste morte |
 | [rapport-ie-sous-familles.md](rapport-ie-sous-familles.md) | C3.2d — l'indo-européen à 14,7 % est un effet de composition |
 | [rapport-impulsions-activation.md](rapport-impulsions-activation.md) | Impulsions d'activation — le taux 8 bits par vecteur passe (26,86 contre 27,52), l'impulsion unique par cycle ne passe pas (N=64 : 2 412), et la désynchronisation est fatale (13 M) |

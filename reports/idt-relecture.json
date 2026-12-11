@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-11",
+  "design": "FPGA-Stratix-V/work/idtr (lecteur), VJTAG adresse 0 corrigee (drscan 4 vir)",
+  "lecture_apres_ecriture": {"reg_0": "0x00000004 (statut, marqueur absent)", "w0_regs_0_3": "0x00000000 (MINT = 0)", "w1_regs_4_7": "0x00000005 (reg 4 = 5)", "w2_regs_8_11": "0x00000000", "w3_regs_12_15": "0x00000004 (reg 12 = 4)", "w4_regs_16_19": "0x00000000", "w5_regs_20_23": "0x00000005 (reg 20 = 5)"},
+  "constat": "les registres n'ont pas change apres l'ecriture (MINT toujours 0, N = 4 au lieu de 20) ; l'IDT repond en lecture (0x6E) mais la config ecrite n'a pas pris",
+  "interpretation": "le NVM de l'IDT est vide (MINT=0) et l'ecriture SRAM/EEPROM n'a pas suivi le bon protocole ou la bonne adresse",
+  "reserves": ["le statut ACK/DONE reste illisible (0x4 au lieu du marqueur)", "l'IDT8N3Q001 a peut-etre besoin d'une sequence EEPROM (EEWR) et d'un rechargement", "les valeurs 5/4/5 peuvent etre des defauts, pas une config"],
+  "suite": "trouver la sequence de programmation IDT8N3Q001 (datasheet), verifier l'adresse SRAM vs EEPROM, corriger le statut VJTAG"
+}

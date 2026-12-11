@@ -8,13 +8,13 @@
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
 | Durée | 27.4 h |
-| Tours | 25 |
-| Messages | 569 |
-| Appels d'outils | 558 |
+| Tours | 26 |
+| Messages | 575 |
+| Appels d'outils | 562 |
 | Fichiers touchés | 13 |
-| Commandes | 467 |
+| Commandes | 471 |
 | Sous-agents | 0 |
-| Commits | 40 |
+| Commits | 41 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -73,6 +73,8 @@
 **Tour 24** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 25** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 26** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -1010,7 +1012,39 @@ Le goal reste **actif** — on tient enfin une chaîne causale complète et une 
 
 **Synthèse produite :**
 
-⏵ L'écriture IDT 125 MHz est **allée au bout** (FSM état 5) mais le compteur 125M reste 0 — je consigne
+⏵ Round 21 : la config 125 MHz est écrite dans l'IDT (séquence au bout) mais l'horloge ne repart pas
+
+**Le dispositif** : un maître I2C sur `CLK_QSFP` écrit **24 octets** dans l'IDT8NxQ001 (0x6E, bus N7/P7) — la config **125 MHz** déduite du design de référence : `MINT 25`, `N 20` (entrée supposée 100 MHz), `ADC_ENA`, les quatre canaux en 125 MHz (`0x32 ×4`, `0x14 ×4`, `0x80`).
+
+**La mesure** :
+- l'**état du FSM** (VIR 4/2) = **`0x5` = S_DONE** → la séquence start + adresse + 24 octets + stop est **allée au bout** ;
+- le **compteur sur `CLK_125M`** reste **`0`** (deux lectures) → **l'horloge ne repart pas**.
+
+**Ce que ça dit** : le test est **négatif** pour cette configuration — mais la séquence a bien été exécutée (ce n'est pas un FSM avorté).
+
+**Les réserves, qui sont la suite** :
+- l'**ACK de l'IDT** et le `done` ne sont pas lisibles (le statut VJTAG lit `0x4` au lieu du marqueur — l'adresse du nœud unique est à corriger) : l'IDT a peut-être ignoré l'écriture ;
+- l'**entrée** de l'IDT est **supposée** à 100 MHz (ratio 125/100) ;
+- le **canal** de `CLK_125M` est inconnu (les quatre sont configurés) ;
+- les **FSEL/CP** à 0 peuvent ne pas verrouiller la PLL ;
+- le pin **M23** est en SSTL-135 single-ended, face à un 125M peut-être différentiel.
+
+**La suite immédiate** : relire les 24 registres après l'écriture (le design `idtr` sait le faire) — la config a-t-elle pris ? — corriger l'adresse VJTAG, puis vérifier l'entrée/le canal dans le schéma de la carte.
+
+**Commité** (`7253b487a`, amendé) : fiche, JSON, backlog, roadmap, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** : la chaîne causale est claire (IDT → 125 MHz → reset PCS → lien), il reste à faire démarrer cet IDT.
+
+### Tour 26 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Re-read the IDT registers with the corrected VIR address
+- bash — Write the post-write IDT read fiche and update the state
+- bash — Read the paragraph for the exact update
+- bash — Commit the IDT post-write read
+
+**Synthèse produite :**
+
+⏵ **L'IDT répond en lecture mais son NVM est vide (MINT=0) et l'écriture n'a pas pris** — je consigne
 
 ## 3. Travail accompli
 
@@ -1074,7 +1108,7 @@ Le goal reste **actif** — on tient enfin une chaîne causale complète et une 
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 427 autres
+- … et 431 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1262,4 +1296,5 @@ Le goal reste **actif** — on tient enfin une chaîne causale complète et une 
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/idt-write.json <<'EOF' {   "date": "2026-12-11",   "design": "FPGA-Stratix-V/work/idtw (ecri
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib def repl(path, old, new):     p = pathlib.Path(path); t = p.read_text()  
 

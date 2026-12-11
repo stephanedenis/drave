@@ -47,7 +47,7 @@
 | 14:50 | `e9b14a7dd` | A5.4 — la carte des registres 40G est retrouvée (mgmt_memory_map) ; les lectures MIF via le status et via le reco rendent 0 |
 | 15:31 | `b02752065` | A5.4 — l'horloge 125 MHz est morte : la PCS/MAC tenue en reset, cause racine du lien |
 | 15:42 | `56a2ebff7` | A5.4 — l'IDT8NxQ001 lit quasi nul (non configuré), cohérent avec l'horloge 125 MHz morte |
-| 15:51 | `ddded04c4` | A5.4 — écriture de la config 125 MHz dans l'IDT : la séquence passe (état 5), l'horloge reste morte |
+| 15:51 | `1869f1490` | A5.4 — écriture de la config 125 MHz dans l'IDT : la séquence passe (état 5), l'horloge reste morte |
 
 ## Le récit de la journée (écrit à la main)
 

@@ -8,7 +8,7 @@
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
-| 15:51 | `ddded04c4` | A5.4 — écriture de la config 125 MHz dans l'IDT : la séquence passe (état 5), l'horloge reste morte | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+12) |
+| 15:51 | `1869f1490` | A5.4 — écriture de la config 125 MHz dans l'IDT : la séquence passe (état 5), l'horloge reste morte | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+12) |
 
 ## Sessions actives ce jour
 
