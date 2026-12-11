@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-11",
+  "rtl": "FPGA-Stratix-V/rtl/ring_node.sv (découverte : chaque nœud inscrit son ID à l'octet 22+hop)",
+  "testbench": "FPGA-Stratix-V/tb/tb_ring_chain.sv (3 nœuds en chaîne)",
+  "simulateur": "Icarus Verilog 13.0",
+  "cas": 4,
+  "passes": 4,
+  "compteurs": {"n1_fwd": 4, "n2_fwd": 3, "n2_local": 1, "n3_fwd": 1, "n3_local": 1},
+  "cas_detail": [
+    {"id": 1, "attendu": "découverte dst=15 type=1 ttl=8 -> liste [1,2,3], hop=3, ttl=5", "obtenu": "PASS"},
+    {"id": 2, "attendu": "dst=2 -> n1 forward, n2 consomme, n3 ne voit rien", "obtenu": "PASS"},
+    {"id": 3, "attendu": "dst=3 -> n1,n2 forward, n3 consomme", "obtenu": "PASS"},
+    {"id": 4, "attendu": "lien n2->n3 coupé -> la découverte n'arrive pas à n3", "obtenu": "PASS"}
+  ],
+  "non_regression": "le banc 8/8 de ring_node repasse 8/8 après l'ajout de la découverte",
+  "limites": ["simulation, pas le matériel", "liste limitée à 10 nœuds (octets 22..31 du premier beat) — suffisant pour 5", "chaîne logique, sans MAC/PHY", "FCS absent du banc"]
+}

@@ -5,20 +5,20 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**13 commits** · **1 session(s)** · **2 thème(s)**
+**14 commits** · **1 session(s)** · **2 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
-| distribue | 8 | [distribue.md](distribue.md) |
+| distribue | 9 | [distribue.md](distribue.md) |
 | mesures | 5 | [mesures.md](mesures.md) |
 
 ## Sessions DSH
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 25.1 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 25.2 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -37,6 +37,7 @@
 | 13:26 | `392c00e9f` | A5.4 — pré-emphase TX + CTLE RX : toujours ld=0 ; le RTL des CSR de l'IP est chiffré |
 | 13:31 | `4b57a518d` | A5.4 — la carte des registres est introuvable des sources locales (sopcinfo, CSR chiffrés, exemples, guide 403) ; bascule vers le forwarding simulé |
 | 13:37 | `d4f5840d5` | A5.4 — le nœud de ring (forwarding, TTL, destination) est écrit et compile ; la simulation est bloquée par la licence Questa host-locked |
+| 13:43 | `476331cdc` | A5.4 — le nœud de ring passe 8/8 en simulation (Icarus 13) : forwarding, TTL, destination, diffusion, transparence, trame courte ; un bug de nibble trouvé et corrigé |
 
 ## Le récit de la journée (écrit à la main)
 

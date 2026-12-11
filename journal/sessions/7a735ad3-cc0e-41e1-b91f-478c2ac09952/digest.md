@@ -9308,3 +9308,385 @@ docs OK
 ⏵ Commit du résultat de simulation 8/8, puis des sources RTL dans le dépôt FPGA
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/ring-forwarding-sim.json reports/rapport-ring-forwarding-si … [1306 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 476331cdc] A5.4 — le nœud de ring passe 8/8 en simulation (Icarus 13) : forwarding, TTL, destination, diffusion, transparence, trame courte ; un bug de nibble trouvé et corrigé
+ 13 files changed, 427 insertions(+), 28 deletions(-)
+ create mode 100644 reports/rapport-ring-forwarding-sim.md
+ create mode 100644 reports/ring-forwarding-sim.json
+476331cdc A5.4 — le nœud de ring passe 8/8 en simulation (Icarus 13) : forwarding, TTL, destination, diffusion, transparence, trame courte ; un bug de nibble trouvé et corrigé
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && git status --short rtl tb 2>&1 | head; git add rtl/ring_node.sv tb/tb_ring_node.sv 2>&1; git commit -F - <<'EOF'\nRing — le nœud de forwarding (ring_node) et son banc : 8/8 sous Icarus\n\nrtl/ring_node.sv : deux canaux P0<->P1 … [471 caractères tronqués]`
+
+  ```
+?? rtl/ring_node.sv
+?? tb/tb_ring_node.sv
+[main e5c6990] Ring — le nœud de forwarding (ring_node) et son banc : 8/8 sous Icarus
+ 2 files changed, 448 insertions(+)
+ create mode 100644 rtl/ring_node.sv
+ create mode 100644 tb/tb_ring_node.sv
+e5c6990 Ring — le nœud de forwarding (ring_node) et son banc : 8/8 sous Icarus
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 12 : **le nœud de ring passe 8/8 en simulation** — un vrai résultat, et un bug corrigé
+
+**Contournement de la licence** : Icarus Verilog **13.0**, extrait d'un paquet Debian (`ar` + `tar`, sans root), remplace Questa (host-locked). Le banc tourne.
+
+**8 cas sur 8** :
+
+| # | attendu | |
+|---|---|---|
+| 1 | `dst=2, ttl=5` → forward P0→P1, `ttl=4`, `hop=1` | **PASS** |
+| 2 | `dst=1` (soi) → consommé, `local=1` | **PASS** |
+| 3 | `ttl=0` → jeté, `drop=1` | **PASS** |
+| 4 | diffusion `dst=15` → forward, `ttl=2`, `hop=1` | **PASS** |
+| 5 | sens inverse P1→P0, 96 octets | **PASS** |
+| 6 | EtherType `0x0800` → transparent, pas de réécriture | **PASS** |
+| 7 | `ttl=1` → forward `ttl=0` | **PASS** |
+| 8 | trame ring de 16 octets → `bad`, pas de TX | **PASS** |
+
+Compteurs : **fwd 5, drop 1, local 1, bad 1**.
+
+**La simulation a trouvé un bug** : la destination était lue dans le **mauvais nibble** de l'octet 16 ; le RTL est corrigé — sans le banc, le forwarding aurait été faux.
+
+**Limites assumées** : c'est une simulation, pas le matériel ; le **buffer unique** perd une trame si la sortie est occupée (non testé) ; le **FCS** est absent (le MAC l'ajoute).
+
+**Commits** : `476331cdc` (Qtrinet : fiche, JSON, état) et `e5c6990` (dépôt FPGA : RTL + banc). Le goal reste **actif** : le lien 40G (AOC/map des registres), le FIFO de sortie, puis la découverte des nœuds et le test matériel.
+
+
+## Tour 17
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 13/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 13 : j'ajoute la **découverte** (chaque nœud inscrit son ID) et je teste une chaîne de 3 nœuds, lien coupé compris
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"rtl/ring_node.sv\")\nt = p.read_text()\n# 1) signal discover + app_rew (ajout de l'ID du noeud a la liste)\nold = \"\"\"    wire short_bad = rx_sop && rx_eop && (valid_last … [1197 caractères tronqués]`
+
+  ```
+discover OK
+74:    wire is_disc = is_ring && (rx_data[115:112] == 4'h1);
+75:    reg [255:0] app_rew;
+78:        app_rew = (rx_data & ~mask_ttl & ~mask_hop) | ttl_new | hop_new;
+80:            if (hop == k) app_rew[8*(22+k) +: 8] = {4'd0, NODE_ID};
+110:                    mem_data[0]  <= is_disc ? app_rew :
+  ```
+
+- **write** `{"content": "// tb_ring_chain — trois nœuds en chaîne : découverte (liste d'IDs), routage par\n// destination, et contrôle négatif « lien coupé ».\n`timescale 1ns/1ps\n\nmodule tb_ring_chain;\n\n    reg clk = 0;\n    always #4 clk = ~clk;\n    reg rst = 1;\n    reg link_en = 1;   // lien n2 -> n3\n\ … [8045 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_chain.sv</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+
+> **Compactage de contexte** — résumé conservé :
+
+```
+## Primary Request and Intent
+- Initial user statement: « La carte 2x 40Gbps est est ajoutée et connectée a la boucle des cartes FPGA » — verify NIC installed/connected, update state.
+- « tu gères l'image disque du rig. a toi de gérer la clé aussi » — agent must manage rig access/key itself (no user help).
+- « réessaie la carte 2 » — retry card 2 (FTDI port 1-3.2).
+- « Fais des tests de ring et de routage entre les 5 cartes » — hw ring/routing tests between 4 Stratix V cards + Hauru NIC.
+- Active goal (id `goal-e9aafb74-f773-4b82-a0c9-9ac9fcd392e5`, revision 1, round 5/60, max 60): "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+- Goal policy: keep active until complete; don't mark blocked before 3 consecutive rounds with the same concrete condition.
+
+## Key Technical Concepts
+- Stratix V GS D5 (`5SGSMD5K1F40C1`), Quartus Prime **Standard 21.1.1** at `~/intelFPGA/21.1/quartus`; `qsys-script`/`qsys-generate` in `$QUARTUS_ROOTDIR/sopc_builder/bin` (not in PATH).
+- 40GbE IP `alt_e40_e100` (`~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g`), MAC & PHY, PHY_CONFIG=1, PHY_REFCLK=1, 4×10.3125 Gbps, 64b/66b, refclk 644.53125 MHz.
+- Board "Storey Peak" X930613: QSFP0 = bank **B1R** (TX U4/R4/N4/L4, RX V2/T2/P2/M2), QSFP1 = bank **B2R** (TX J4/G4/E4/C4, RX K2/H2/F2/D2); refclk T7/T6 = **REFCLK1B2R**.
+- 8-channel reconfig: transceiver channels in same triplet need same reconfig controller; two 40G IPs (B1R+B2R) fit fails with two `alt_e40_e_reco` controllers.
+- Virtual JTAG protocol: IR=USER1 `0x00E`, DR 5 bits = `(addr<<3)|VIR` with addr=1, VIR=0 → 8; then IR=USER0 `0x00C`, DR 32 bits → status. Hub: m=3, n=2, VJTAG node address 1, marker `0xA5A5`.
+- Rig: gw-b856d @ 10.42.0.21, `ssh rig` alias (lab user, key `equipment-rig/secrets/id_ed25519_rig`, fp SHA256:O6BmyUSbujT0mEALxlZB6+4+CJcaH56RST+CIsziHYo); NFS ro root `/srv/rig/images/trixie/rootfs` + overlay tmpfs; passwordless `sudo -n` on rig; 4× FT232H, OpenOCD 0.12, 6 MHz.
+- Time-limited bitstreams: 40G IP not licensed → `ring_top_time_limited.sof` (25,070,480 B), SVF 53,874,157 B; `quartus_cpf -c -q 6MHz -g 2.5 -n p` exits 3 but writes valid SVF.
+- `XCVR_TX_VOD 10` from vendor example; PCS RX polarity param `pcs10g_rx_rx_polarity_inv` in `sv_xcvr_10g_custom_native.sv`.
+- Status word (single-port): bit0 `lanes_deskewed`, bit1 `tx_lanes_stable`, bit2 `local_fault`, bit3 `remote_fault`, bit4 `reconfig_busy`; bits31:16 `0xA5A5`.
+- IP parameter `STATUS_CLK_KHZ_SV` now set 125.0 (actual `clk_status` = 125 MHz CLK_125M, pin M23 SSTL-135).
+
+## Files and Code
+- `~/fpga-work/e40/` — single-port P1 (QSFP1/B2R) design: `ring_top.v` (e40 instance + `alt_e40_e_reco` + VJTAG), `ring_top.qsf` (pins P1, VOD 10), `ring_top.sdc`, `e40.qsys`, `build_qsys.tcl` (params + exports; now also `STATUS_CLK_KHZ_SV 125.0`), `e40/synthesis/` generated Qsys.
+- `~/fpga-work/e40p0c/` — QSFP0/B1R variant with refclk **T7/T6** (works: tls=1), VOD 10.
+- `~/fpga-work/e40p0/`, `~/fpga-work/e40p0b/` — QSFP0 variants with refclk Y7/Y6 resp. AB6/AB5 (both tls=0).
+- `~/fpga-work/e40rxpol/` — P1 with `pcs10g_rx_rx_polarity_inv ("invert_enable")` (negative result).
+- `~/fpga-work/ring/` — two-port design (`ring.qsys` p0+p1, VJTAG, two recos) — **fit fails**; `build_ring.tcl`.
+- `~/fpga-work/rc8/` — experiments for 8-channel `alt_xcvr_reconfig`; bus stayed 139/91 or 69/45, not 560/368 per interface.
+- `FPGA-Stratix-V/work/e40/` — copy of design sources (ring_top.v/qsf/sdc, e40.qsys, build_qsys.tcl); `work/` gitignored.
+- `reports/ring-40g-phy.json`, `reports/rapport-ring-40g-phy.md` — fiche + JSON with VJTAG protocol, PHY TX statuses, refclk findings, two-port fit error, polarity test.
+- `reports
+… [4341 caractères tronqués]
+```
+
+### 👤 Utilisateur
+
+This is an automatically generated checkpoint condensing an earlier span of the conversation to free up context. Treat the captured context as established background and build on it without restating it. Continue the task directly from the messages that follow, without acknowledging this checkpoint.
+
+<compacted-summary>
+## Primary Request and Intent
+- Initial user statement: « La carte 2x 40Gbps est est ajoutée et connectée a la boucle des cartes FPGA » — verify NIC installed/connected, update state.
+- « tu gères l'image disque du rig. a toi de gérer la clé aussi » — agent must manage rig access/key itself (no user help).
+- « réessaie la carte 2 » — retry card 2 (FTDI port 1-3.2).
+- « Fais des tests de ring et de routage entre les 5 cartes » — hw ring/routing tests between 4 Stratix V cards + Hauru NIC.
+- Active goal (id `goal-e9aafb74-f773-4b82-a0c9-9ac9fcd392e5`, revision 1, round 5/60, max 60): "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+- Goal policy: keep active until complete; don't mark blocked before 3 consecutive rounds with the same concrete condition.
+
+## Key Technical Concepts
+- Stratix V GS D5 (`5SGSMD5K1F40C1`), Quartus Prime **Standard 21.1.1** at `~/intelFPGA/21.1/quartus`; `qsys-script`/`qsys-generate` in `$QUARTUS_ROOTDIR/sopc_builder/bin` (not in PATH).
+- 40GbE IP `alt_e40_e100` (`~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g`), MAC & PHY, PHY_CONFIG=1, PHY_REFCLK=1, 4×10.3125 Gbps, 64b/66b, refclk 644.53125 MHz.
+- Board "Storey Peak" X930613: QSFP0 = bank **B1R** (TX U4/R4/N4/L4, RX V2/T2/P2/M2), QSFP1 = bank **B2R** (TX J4/G4/E4/C4, RX K2/H2/F2/D2); refclk T7/T6 = **REFCLK1B2R**.
+- 8-channel reconfig: transceiver channels in same triplet need same reconfig controller; two 40G IPs (B1R+B2R) fit fails with two `alt_e40_e_reco` controllers.
+- Virtual JTAG protocol: IR=USER1 `0x00E`, DR 5 bits = `(addr<<3)|VIR` with addr=1, VIR=0 → 8; then IR=USER0 `0x00C`, DR 32 bits → status. Hub: m=3, n=2, VJTAG node address 1, marker `0xA5A5`.
+- Rig: gw-b856d @ 10.42.0.21, `ssh rig` alias (lab user, key `equipment-rig/secrets/id_ed25519_rig`, fp SHA256:O6BmyUSbujT0mEALxlZB6+4+CJcaH56RST+CIsziHYo); NFS ro root `/srv/rig/images/trixie/rootfs` + overlay tmpfs; passwordless `sudo -n` on rig; 4× FT232H, OpenOCD 0.12, 6 MHz.
+- Time-limited bitstreams: 40G IP not licensed → `ring_top_time_limited.sof` (25,070,480 B), SVF 53,874,157 B; `quartus_cpf -c -q 6MHz -g 2.5 -n p` exits 3 but writes valid SVF.
+- `XCVR_TX_VOD 10` from vendor example; PCS RX polarity param `pcs10g_rx_rx_polarity_inv` in `sv_xcvr_10g_custom_native.sv`.
+- Status word (single-port): bit0 `lanes_deskewed`, bit1 `tx_lanes_stable`, bit2 `local_fault`, bit3 `remote_fault`, bit4 `reconfig_busy`; bits31:16 `0xA5A5`.
+- IP parameter `STATUS_CLK_KHZ_SV` now set 125.0 (actual `clk_status` = 125 MHz CLK_125M, pin M23 SSTL-135).
+
+## Files and Code
+- `~/fpga-work/e40/` — single-port P1 (QSFP1/B2R) design: `ring_top.v` (e40 instance + `alt_e40_e_reco` + VJTAG), `ring_top.qsf` (pins P1, VOD 10), `ring_top.sdc`, `e40.qsys`, `build_qsys.tcl` (params + exports; now also `STATUS_CLK_KHZ_SV 125.0`), `e40/synthesis/` generated Qsys.
+- `~/fpga-work/e40p0c/` — QSFP0/B1R variant with refclk **T7/T6** (works: tls=1), VOD 10.
+- `~/fpga-work/e40p0/`, `~/fpga-work/e40p0b/` — QSFP0 variants with refclk Y7/Y6 resp. AB6/AB5 (both tls=0).
+- `~/fpga-work/e40rxpol/` — P1 with `pcs10g_rx_rx_polarity_inv ("invert_enable")` (negative result).
+- `~/fpga-work/ring/` — two-port design (`ring.qsys` p0+p1, VJTAG, two recos) — **fit fails**; `build_ring.tcl`.
+- `~/fpga-work/rc8/` — experiments for 8-channel `alt_xcvr_reconfig`; bus stayed 139/91 or 69/45, not 560/368 per interface.
+- `FPGA-Stratix-V/work/e40/` — copy of design sources (ring_top.v/qsf/sdc, e40.qsys, build_qsys.tcl); `work/` gitignored.
+- `reports/ring-40g-phy.json`, `reports/rapport-ring-40g-phy.md` — fiche + JSON with VJTAG protocol, PHY TX statuses, refclk findings, two-port fit error, polarity test.
+- `reports/rapport-nic-40g-hauru.md` + `reports/nic-40g-hauru.json` — NIC x8 Gen3, NUMA 1, 2×40G, 2/2 down.
+- `reports/rapport-rig-acces-jtag.md` + `reports/rig-acces-jtag.json` — 4/4 JTAG after card-2 reseat.
+- `docs/implantation/plan-4-fpga-40g.md` §11 updated (40G built, VJTAG/PHY), `docs/pilotage/en-cours.md` (1999 words, A5.4 paragraph: PHY emits, RX non deskewé), `docs/pilotage/backlog/A5.4-fpga.md`, `docs/pilotage/roadmap.md`.
+- `/tmp/ring_real.svf`, `/tmp/p1_vod.svf`, `/tmp/p0_vod.svf`, `/tmp/p1_rxpol.svf`, `/tmp/p0c.svf` etc. on rig; `/tmp/vj10.cfg` reads status.
+
+## Errors and Fixes
+- Wrong SSH users `root@`/`stephane@` → only `lab` accepted; key already in image. Fixed with `ssh rig`.
+- FTDI `1-3.2` dead (`Cannot enable. Maybe the USB cable is bad?`), survived `reboot -f`; user reseated → 4/4 JTAG (commit `01f684e06`).
+- VJTAG reads partial (`0x5`, `0xE`, `0x6`) / `0xDEADBEEF` not found → fixed by USER1 5-bit VIR `(1<<3)` then USER0 32-bit; `0xDEADBEEF` read exactly.
+- Two-port fit error: `Channel TX0[2](n) ... PIN_N3, channel TX1[0](n) ... PIN_J3, ... channels with different reconfiguration controllers cannot be placed in the same channel triplet` — unresolved.
+- RX P/N pin swap → fitter `Illegal constraint ... Can't place differential I/O positive pin` (must use PCS polarity param, not pin swap).
+- RX polarity invert via PCS param → `local_fault=1` worsens; original polarity correct.
+- `quartus_cpf -c` SVF error `Programming option to create Serial Vector Format File is missing` → use `-q 6MHz -g 2.5 -n p` (still exit 3 but SVF valid).
+- `qsys-script` Tcl lacks `lassign`; QSF does not accept `foreach` (must expand assignments).
+- En-cours went 2001 words after a commit → trimmed to 1999 and `git commit --amend`.
+
+## Pending Jobs
+- RX deskew: `lanes_deskewed=0` even with partner TX up (`local_fault=0`); hypotheses: lane order, DAC RX equalization (CTLE/DFE via reconfig/Nios), PCS init via `status` Avalon-MM, card/FTDI mapping.
+- Two-port single-card design: need one 8-channel reconfig controller (or equivalent) to fit both B1R+B2R.
+- NIC link: both `p6p1`/`p6p2` down `physical_state Disabled`; AOC/NIC physical check still pending (needs user root for `ethtool -m`/`dmesg` or eyes on LEDs).
+- Forwarding/routing RTL (P0↔P1, header TTL/src/dst, discovery, negative controls) not started.
+- Card↔FTDI (SP-1..SP-4 ↔ 1-3.1..4) mapping not proven.
+
+## Current Work
+- Round 5: set `STATUS_CLK_KHZ_SV 125.0` in `~/fpga-work/e40/build_qsys.tcl`, regenerated `e40.qsys` successfully; generated wrapper now has `.STATUS_CLK_KHZ (125000` (was 100000). This is to match actual 125 MHz `clk_status` (IP default expects 100 MHz), hypothesis for PCS/RX alignment.
+- Cards currently: 1-3.1 = P1 RX-inverted negative test bitstream (`/tmp/p1_rxpol.svf`), 1-3.2 = P0 T7 VOD (`/tmp/p0_vod.svf`, tls=1), 1-3.3/1-3.4 = P0 Y7/Y6 (tls=0).
+- Last commits: `6dce53093` (VJTAG + PHY TX), `116b699bf` (RX polarity negative, amended). Gates green.
+
+## Next Step
+- Rebuild the P1 design with the regenerated 125 MHz-status Qsys (`quartus_map`, `quartus_fit`, `quartus_asm`, `quartus_cpf -c -q 6MHz -g 2.5 -n p`), copy SVF to rig, program 1-3.1, then read VJTAG status (`irscan 0x00E; drscan 5 0x8; irscan 0x00C; drscan 32 0x0`) with 1-3.2 P0 as partner; look for `0xA5A50003` (`lanes_deskewed=1`).
+
+## Critical Context
+- 40G PHY **transmits** on both QSFP1/B2R and QSFP0/B1R using refclk **T7/T6** (`tx_lanes_stable=1`); Y7/Y6 and AB6/AB5 are not fed on this board. This is the main hardware proof so far.
+- `local_fault=0` without polarity inversion and `lanes_deskewed=0`; the partner is seen but 4 lanes don't align.
+- NIC both ports `physical_state Disabled` before/after all bitstreams; NIC side cannot be inspected without root on Hauru (no sudo).
+- Bitstreams are **time-limited** (40G IP outside Quartus license); durable ring requires license.
+- Repo rules: result needs fiche/JSON + commit + journal + en-cours line + roadmap; `reports/`, `roadmap.md`, `backlog/` commits require en-cours staged (`verifie_etat_a_jour.py --index`); en-cours ≤ 2000 words; run `revue_documentation.py`, `porte-tableaux.sh`, `verifie_en_cours.py`, `verifie_journal.py`, `verifier_schemas.py`; date now 2026-12-11.
+- Do not push (local `s/v7`); `tools/docwatch`/`tools/structures` submodules show pre-existing modifications, leave untouched.
+</compacted-summary>
+
+### 👤 Utilisateur
+
+<system-reminder>
+The following workspace instructions may be relevant to your work. Use them as guidance when applicable. More specific instructions take precedence over broader ones. They do not override system, developer, or direct user instructions.
+
+Instructions from: AGENTS.md
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants** : [`en-cours`](docs/pilotage/en-cours.md).
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. Le détail n'est pas ici : il est dans [`docs/methode/`](docs/methode/)
+> (tableau § 3). L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+> [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+
+## 1. La vision (l'essentiel)
+
+**Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. Construire le moteur et modèle optimisé qui rend cette structure observable, décomposable, répartissable et rejouable permet d'atteindre de nouveaux sommets. L'approche par **bus d'événements** rend chaque bloc fonctionnel optimisable, comparable et substituable (neuronal là où l'intuition aide, computationnel là où la fiabilité prime).
+
+Né du besoin de faire tourner des modèles **de types différents** sur des machines **limitées**, de les
+**combiner**, de les **décomposer** en couches et grappes exécutables par du matériel divers, voire **distribué
+en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejouer** des événements.
+
+
+## 2. Les règles non négociables
+
+1. **Rangement** : `docs/` = état, vision, concepts ; `reports/` =
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat dans
+   `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+   rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R…). *Sans contrôle négatif, ce n'est pas un
+   résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; registre `$JOURNAUX/registre.txt`, verdict : `awk '$1 ~ /^porte-/ && $2'` — **jamais** les marqueurs ni un tube. Rouges
+   tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   [`docs/methode/portes.md`](docs/methode/portes.md)
+4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
+   `tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. La surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
+   **Carte des projets et de leurs statuts : [`../Panini/ECOSYSTEME.md`](../Panini/ECOSYSTEME.md)** (source unique côté Panini).
+6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
+   la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
+7. **La roadmap** ([`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md)) : chaque chantier a une **prochaine action** ; l'ordre est la **valeur** et les **dépendances**, jamais une date. Un chantier est **fini** quand il est
+   mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
+8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
+   — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+9. **Les illustrations sont des SVG.** Aucun **ASCII art**. Un schéma est un **`.svg`**
+   (direct ou généré par **docwatch** depuis `.mmd`/`.puml`) avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+   `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
+   → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. **L'agent principal
+    coordonne, les sous-agents exécutent** : 2–4 par vague, brief autoporteur, diff et preuves, sans
+    toucher `en-cours`/`roadmap`/`AGENTS`/`journal` ni committer. **Un pas de plus de 30 min sans
+    résultat : Échap, `tools/garde_boucle.py`, relance étroite.** **État** : une session
+    écrit `en-cours` à la fois ; aucun fait sans sa ligne (`verifie_etat_a_jour.py`). Git : `git add`
+    explicite. Clôture : `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **GPU : Drave d'abord, l'agent local en priorité basse.** Un `llama.cpp` **désigné** peut
+    servir l'**agent** ; un run lourd de Drave le **préempte** (`serve.sh stop`). Les
+    **professeurs** restent à l'API ; **réseau local** (clé + firewall).
+    Garde-fous : `hauru-gpu-guard` (allowlist), `porte-ressources`. → [`ressources.md`](docs/methode/ressources.md)
+
+12. **Trois usages de DeepSeek, trois coûts** : **DSH** (DeepSeek Harness, l'agent) est un client API, plein
+    tarif ; le **professeur** (`tools/llm/`) et **Copilot** les autres. **Remisée 11:30 → 19:30** :
+    les **tokens** — penser, écrire les scripts, **préparer la nuit** ; **pleine
+    19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
+    **l'agent au minimum** (lancer, vérifier, noter). **Deux files** ; pas de tâche
+    coûteuse en pleine. `tools/cout_api.py`. →
+    [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
+
+## 3. Routage : lire le document de sa tâche, pas les autres
+
+| si la tâche est… | lire |
+|---|---|
+| comprendre la **vision** (les flots, les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
+| la **roadmap** (A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la lecture rapide** et son backlog | [`docs/theorie/lecture-rapide.md`](docs/theorie/lecture-rapide.md) · [`docs/pilotage/backlog/index.md`](docs/pilotage/backlog/index.md) |
+| comprendre la mission et les priorités | [`docs/methode/mission.md`](docs/methode/mission.md) |
+| écrire un résultat (fiche, JSON, commit, journal) | [`docs/methode/resultats.md`](docs/methode/resultats.md) |
+| ranger un fichier, revue de documentation, synthèse | [`docs/methode/rangement.md`](docs/methode/rangement.md) |
+| **charger le contexte** | [`docs/methode/contexte.md`](docs/methode/contexte.md) |
+| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+| **rapporter à l'humain, un round** | [`docs/methode/relations-humaines.md`](docs/methode/relations-humaines.md) |
+| **dessiner un schéma** | [`docs/methode/illustrations.md`](docs/methode/illustrations.md) |
+| lancer ou lire les portes | [`docs/methode/portes.md`](docs/methode/portes.md) |
+| étudier Panini/Nipada, la généalogie | [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md) |
+| concevoir un test d'entrée/sortie, corriger | [`docs/methode/miroir.md`](docs/methode/miroir.md) |
+| planifier une campagne, le matériel | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+| **le protocole sémantique** (rejouer, convergence, sens → texte, raisonnement gelé) | [`docs/theorie/protocole-semantique.md`](docs/theorie/protocole-semantique.md) |
+| **l'état courant** (synthèse + chantiers + questions) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
+| le **vocabulaire** (couche vs étage, termes du dépôt) | [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md) |
+| **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
+| la carte de la documentation | [`docs/README.md`](docs/README.md) |
+
+> **Chargement facultatif.** Sauf `en-cours` (toujours lu), les documents de cette table, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le document de tâche suffit. Charger « pour être complet » coûte.
+
+> **Le contexte est un budget** : `AGENTS.md` + `en-cours` + **un** document de tâche ; `tools/taille_documents.py`.
+
+## 4. Le minimum avant de conclure
+
+- l'état est à jour dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) (synthèse, chantiers, questions en attente) ;
+- la **roadmap** est à jour : le chantier fini y est marqué, le suivant est désigné ;
+- la fiche est dans `reports/`, le récit dans `journal/`, le commit porte le chiffre ;
+- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+- la revue de documentation passe, et les liens résolvent.
+- le budget de contexte est vérifié : `python3 tools/taille_documents.py`.
+- l'état est court et reprenable : `tools/verifie_en_cours.py` ; journal : `tools/verifie_journal.py`.
+- les schémas sont des SVG valides et référencés : `tools/verifier_schemas.py`.
+
+</system-reminder>
+
+### 👤 Utilisateur
+
+<system-reminder>
+The available skill catalog changed. This complete catalog replaces every earlier available-skills list in this session:
+
+<available_skills>
+- `microsoft-foundry`: Deploy, evaluate, fine-tune, and manage Foundry agents end-to-end with azd: hosted agent scaffold/run/deploy, prompt agent create, batch eval, continuous eval, prompt optimizer, Agent Optimizer scaffold, agent.yaml, dataset curation from traces, model fine-tuning (SFT/DPO/RFT). USE FOR: azd ai agent, azd provision/deploy, deploy agent, hosted agent, create agent, add tool to agent, invoke agent, evaluate agent, continuous eval, continuous monitoring, agent CI/CD, optimize prompt, improve prom...
+</available_skills>
+
+Use only names in this replacement catalog. If the user names a listed skill, or the task clearly matches its description, call the `skill` tool with the exact name before acting.
+A user may also invoke a skill directly; its <skill_content> block then appears in this conversation. Follow it, and do not call the `skill` tool again for that skill.
+</system-reminder>
+
+- **bash** `{"command": "cd /tmp/ring_sim && IV=~/iverilog/usr/bin; BASE=~/iverilog/usr/lib/x86_64-linux-gnu/ivl; timeout 120 $IV/iverilog -g2012 -B $BASE -o chain.vvp /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/rtl/ring_node.sv /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_chain. … [221 caractères tronqués]`
+
+  ```
+[iverilog 0]
+  PASS cas 1 (64 octets)
+  compteurs n1 fwd=4 n2 fwd=3 local=1 n3 fwd=1 local=1
+RESULTAT: 4/4 cas PASS (dont lien coupe)
+/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_chain.sv:213: $finish called at 1388000 (1ps)
+[vvp 0]
+  ```
+
+### 👤 Utilisateur
+
+Current runtime context. This snapshot supersedes earlier runtime-context snapshots.
+
+Current DSH file policy: danger-full-access. The DSH file sandbox does not restrict file modifications by available operations.
+
+Approval prompts are disabled in this session: actions that require approval are rejected automatically — do not request sandbox escalation (do not set `sandbox_permissions`).
+
+### 🤖 Assistant
+
+⏵ La chaîne passe 4/4 (découverte, destination, lien coupé) ; je vérifie la non-régression du banc 8/8 puis je consigne
+
+- **bash** `{"command": "cd /tmp/ring_sim && IV=~/iverilog/usr/bin; BASE=~/iverilog/usr/lib/x86_64-linux-gnu/ivl; timeout 120 $IV/iverilog -g2012 -B $BASE -o sim.vvp /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/rtl/ring_node.sv /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_node.sv  … [137 caractères tronqués]`
+
+  ```
+PASS cas 7 (64 octets)
+  compteurs : fwd=5 drop=1 local=1 bad=1
+RESULTAT: 8/8 cas PASS
+/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_node.sv:238: $finish called at 1492000 (1ps)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/ring-chain-sim.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"rtl\": \"FPGA-Stratix-V/rtl/ring_node.sv (découverte : chaque nœud inscrit son ID à l'octet 22+hop)\",\n  \"testbench\": \"FPGA-Stratix-V/tb/tb_ring_chain … [4178 caractères tronqués]`
+
+  ```
+908 fiches → reports/INDEX.md
+911
+1395
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\ndef repl(path, old, new):\n    p = pathlib.Path(path); t = p.read_text()\n    assert old in t, f\"absent {path}: {old[:50]!r}\"\n    p.write_text(t.replace(old, new, 1))\n\nrepl(\"docs/pilotage/en-c … [1734 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 1994 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/ring-chain-sim.json reports/rapport-ring-chain-sim.md repor … [1225 caractères tronqués]`

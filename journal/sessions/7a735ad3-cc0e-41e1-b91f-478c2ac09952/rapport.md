@@ -7,15 +7,15 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 25.1 h |
-| Tours | 16 |
-| Messages | 453 |
-| Appels d'outils | 463 |
-| Fichiers touchés | 12 |
-| Commandes | 376 |
+| Durée | 25.2 h |
+| Tours | 17 |
+| Messages | 467 |
+| Appels d'outils | 471 |
+| Fichiers touchés | 13 |
+| Commandes | 383 |
 | Sous-agents | 0 |
-| Commits | 21 |
-| Compactages de contexte | 0 |
+| Commits | 23 |
+| Compactages de contexte | 1 |
 
 ## Objectifs déclarés
 
@@ -55,6 +55,8 @@
 **Tour 15** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 16** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 17** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -634,7 +636,7 @@ Le **loopback série forcé** donne toujours `lanes_deskewed=0`, mais son **enga
 
 ### Tour 16 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
 
-*15 appels d'outils.* Actions notables :
+*16 appels d'outils.* Actions notables :
 
 - bash — Check build tools and download Icarus
 - bash — Try the Icarus GitHub release tarball
@@ -650,11 +652,50 @@ Le **loopback série forcé** donne toujours `lanes_deskewed=0`, mais son **enga
 - bash — Write the forwarding simulation fiche and JSON
 - bash — Read the state lines to update
 - bash — Update the state with the 8/8 simulation
-- … et 1 autres
+- … et 2 autres
 
 **Synthèse produite :**
 
-⏵ Commit du résultat de simulation 8/8, puis des sources RTL dans le dépôt FPGA
+⏵ Round 12 : **le nœud de ring passe 8/8 en simulation** — un vrai résultat, et un bug corrigé
+
+**Contournement de la licence** : Icarus Verilog **13.0**, extrait d'un paquet Debian (`ar` + `tar`, sans root), remplace Questa (host-locked). Le banc tourne.
+
+**8 cas sur 8** :
+
+| # | attendu | |
+|---|---|---|
+| 1 | `dst=2, ttl=5` → forward P0→P1, `ttl=4`, `hop=1` | **PASS** |
+| 2 | `dst=1` (soi) → consommé, `local=1` | **PASS** |
+| 3 | `ttl=0` → jeté, `drop=1` | **PASS** |
+| 4 | diffusion `dst=15` → forward, `ttl=2`, `hop=1` | **PASS** |
+| 5 | sens inverse P1→P0, 96 octets | **PASS** |
+| 6 | EtherType `0x0800` → transparent, pas de réécriture | **PASS** |
+| 7 | `ttl=1` → forward `ttl=0` | **PASS** |
+| 8 | trame ring de 16 octets → `bad`, pas de TX | **PASS** |
+
+Compteurs : **fwd 5, drop 1, local 1, bad 1**.
+
+**La simulation a trouvé un bug** : la destination était lue dans le **mauvais nibble** de l'octet 16 ; le RTL est corrigé — sans le banc, le forwarding aurait été faux.
+
+**Limites assumées** : c'est une simulation, pas le matériel ; le **buffer unique** perd une trame si la sortie est occupée (non testé) ; le **FCS** est absent (le MAC l'ajoute).
+
+**Commits** : `476331cdc` (Qtrinet : fiche, JSON, état) et `e5c6990` (dépôt FPGA : RTL + banc). Le goal reste **actif** : le lien 40G (AOC/map des registres), le FIFO de sortie, puis la découverte des nœuds et le test matériel.
+
+### Tour 17 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*7 appels d'outils.* Actions notables :
+
+- bash — Add the discover append to the ring node
+- write `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_chain.sv`
+- bash — Compile and run the 3-node chain simulation
+- bash — Re-run the 8-case bank for regression
+- bash — Write the chain simulation fiche and JSON
+- bash — Update the state with the chain 4/4 result
+- bash — Commit the chain discovery simulation result
+
+**Synthèse produite :**
+
+⏵ La chaîne passe 4/4 (découverte, destination, lien coupé) ; je vérifie la non-régression du banc 8/8 puis je consigne
 
 ## 3. Travail accompli
 
@@ -674,6 +715,7 @@ Le **loopback série forcé** donne toujours `lanes_deskewed=0`, mais son **enga
 | `reports/rapport-ring-40g-phy.md` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/rtl/ring_node.sv` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_node.sv` | 2 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_chain.sv` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -717,7 +759,7 @@ Le **loopback série forcé** donne toujours `lanes_deskewed=0`, mais son **enga
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 336 autres
+- … et 343 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -885,5 +927,7 @@ Le **loopback série forcé** donne toujours `lanes_deskewed=0`, mais son **enga
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md") t = p.read_text() t = t.rep
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
+- cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && git status --short rtl tb 2>&1 | head; git add rtl/ring_node.sv tb/tb_ring_node.sv 2>&1; git commit
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 
