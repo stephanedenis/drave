@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-11",
+  "design": "FPGA-Stratix-V/work/e40p25 (e40ck2 avec CLK_QSFP en 2.5-V PCML au lieu de 1.5-V PCML)",
+  "lecture": {"statut": "0xA5A50004", "sens": "tx_lanes_stable=0, local_fault=1, lanes_deskewed=0 — identique au 1.5-V PCML"},
+  "constat": "le changement de standard IO du refclk (1.5-V -> 2.5-V PCML) ne change pas tls : le standard n'est pas la cause (ou pas la seule)",
+  "contexte": "le refclk 644 MHz est vivant en LVDS (compteur, round 30) ; le PMA ne verrouille pas (MIF PLL locked 0)",
+  "interpretation": "le niveau LVDS de l'oscillateur carte attaque l'entree REFCLK PCML du transceiver ; le fabric voit l'horloge (LVDS) mais le PMA ne la recoit pas assez proprement pour verrouiller",
+  "reserves": ["le tls=0 peut aussi venir de la configuration PLL/PCS (refclk div, data rate) ou du reset PMA", "le VJTAG alterne (premiere lecture seulement)", "le 2.5-V PCML n'est peut-etre pas le bon standard non plus"],
+  "suite": "essayer CLK_QSFP en LVDS (risque : conflit VCCIO avec la 125 MHz), verifier le schema de la carte (AC-coupling, VCCR), ou la config PLL du e40"
+}

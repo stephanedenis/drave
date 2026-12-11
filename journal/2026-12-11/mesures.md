@@ -20,11 +20,11 @@
 | 16:16 | `4839e5646` | A5.4 — CORRECTION : l'horloge 125 MHz est vivante, le « compteur mort » était une erreur d'adresse VJTAG | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+11) |
 | 16:40 | `9a71894b9` | A5.4 — tls=0 sur les deux cartes : les PLL TX ne verrouillent pas, le refclk 644 MHz suspect | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+13) |
 | 17:08 | `bb2daeb25` | A5.4 — MIF du controleur : PLL locked 0 et signal detect 0, le PMA ne verrouille pas | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+9) |
-| 17:16 | `862ee4a20` | A5.4 — le refclk 644 MHz est vivant (compteur LVDS) ; la 125 MHz meurt avec l'entree LVDS | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+13) |
+| 17:16 | `add901a84` | A5.4 — le refclk 644 MHz est vivant (compteur LVDS) ; la 125 MHz meurt avec l'entree LVDS | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+13) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 28.7 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 28.9 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 

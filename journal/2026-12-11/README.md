@@ -21,7 +21,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 28.7 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 28.9 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -59,7 +59,7 @@
 | 16:45 | `1f778707e` | A5.4 — compteur e40 à 125 MHz confirmé ; le VJTAG alterne statut et compteur (IR stale) |
 | 17:03 | `3e50dbdbd` | A5.4 — statut e40 lu (0xA5A50004, tls=0, lf=1) : les deux cartes sans PLL TX ; le VJTAG alterne les registres |
 | 17:08 | `bb2daeb25` | A5.4 — MIF du controleur : PLL locked 0 et signal detect 0, le PMA ne verrouille pas |
-| 17:16 | `862ee4a20` | A5.4 — le refclk 644 MHz est vivant (compteur LVDS) ; la 125 MHz meurt avec l'entree LVDS |
+| 17:16 | `add901a84` | A5.4 — le refclk 644 MHz est vivant (compteur LVDS) ; la 125 MHz meurt avec l'entree LVDS |
 
 ## Le récit de la journée (écrit à la main)
 

@@ -12381,3 +12381,80 @@ en-cours · 2005 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"Compteur e40 0x5558E4→0x661812 ; \", \"\")\nt = t.replace(\"**refclk 644 MHz vivant** (compteur LVDS)\", \"**refcl … [302 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ create mode 100644 reports/refclk-644.json
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 30 : **le refclk 644 MHz est vivant** — le `tls=0` n'est pas une horloge absente, c'est le standard IO du refclk
+
+**La mesure** : un design à deux compteurs libres (le refclk 644 MHz sur T7/T6 en **LVDS**, la 125 MHz sur M23 en SSTL-135) donne :
+
+| compteur | valeurs |
+|---|---|
+| **644 MHz** (LVDS) | **`0x532205` → `0x5F97DD`** — il tourne |
+| 125 MHz (SSTL-135) | `0x00000000` → `0x00000000` — immobile |
+
+**Le fait majeur** : le **refclk 644,53125 MHz est présent**. Le `tls = 0` du e40 n'est donc **pas** un refclk absent — c'est un problème de **standard IO** : le e40 déclare `CLK_QSFP` en **1.5-V PCML** (le standard du refclk transceiver), alors que la carte fournit du **LVDS** (le standard du design de référence). Les deux niveaux ne sont pas les mêmes.
+
+**Le 125 MHz immobile** est un **artefact de ce design** : le M23 (SSTL-135, 1,35 V) partage probablement le banc avec le T7/T6 (LVDS, 2,5 V) → conflit VCCIO. Dans `e40ck2` (sans LVDS), la 125 MHz **vivait** — ce n'est donc pas l'IDT qui est mort.
+
+**La suite** : refaire le design e40 avec `CLK_QSFP` en **LVDS** au lieu de 1.5-V PCML, et voir si `tls` passe à 1. Si oui, le lien redevient possible ; si non, la PLL/PCS est en cause.
+
+**Commité** (`862ee4a20`, amendé) : fiche, JSON, backlog, roadmap, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** — et le suspect s'est déplacé du refclk lui-même vers **son standard IO**, ce qui est une piste concrète et testable.
+
+
+## Tour 35
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 31/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 31 : je teste le e40 avec le refclk en **2.5-V PCML** (au lieu de 1.5-V) — le standard IO était le suspect du `tls=0`
+
+- **bash** `{"command": "cp -a ~/fpga-work/e40ck2 ~/fpga-work/e40p25 && cd ~/fpga-work/e40p25 && sed -i 's/set_instance_assignment -name IO_STANDARD \"1.5-V PCML\" -to CLK_QSFP/set_instance_assignment -name IO_STANDARD \"2.5-V PCML\" -to CLK_QSFP/' ring_top.qsf && grep -n 'CLK_QSFP' ring_top.qsf | head -3; rm - … [601 caractères tronqués]`
+
+  ```
+12:set_location_assignment PIN_T7 -to CLK_QSFP
+13:set_location_assignment PIN_T6 -to "CLK_QSFP(n)"
+14:set_instance_assignment -name IO_STANDARD "2.5-V PCML" -to CLK_QSFP
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40p25/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40p25/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+daf2692a6efbeadb8b18fca8728e175c  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'printf \"1-3.1 p25: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x02907 … [1056 caractères tronqués]`
+
+  ```
+1-3.1 p25: programmed successfully
+STATUT 1-3.1 : a5a50004
+COMPTEUR : a5a50004
+  ```
+
+### 🤖 Assistant
+
+⏵ Le **2.5-V PCML ne change rien** (`tls=0` toujours) : le standard IO n'est pas la cause — je consigne et j'analyse
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/pcml-25.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"design\": \"FPGA-Stratix-V/work/e40p25 (e40ck2 avec CLK_QSFP en 2.5-V PCML au lieu de 1.5-V PCML)\",\n  \"lecture\": {\"statut\": \"0xA5A50004\", \"sens\": \"tx_ … [4665 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2006 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**refclk 644 vivant** (LVDS) ; e40 : **tls=0**, **PLL locked 0** ; le 2.5-V PCML ne change rien ; la 125 MHz meurt … [1382 caractères tronqués]`
