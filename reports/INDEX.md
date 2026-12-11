@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **927 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **928 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -353,6 +353,7 @@
 | [rapport-memoire-horizon.md](rapport-memoire-horizon.md) | N5-k — l'écho de la mémoire : r 0,89 à un pas, 0,59 à deux, et le LoRA apprend à lire plus loin |
 | [rapport-memoire-scala.md](rapport-memoire-scala.md) | N5-k-scala — la taille n'achète pas la mémoire : le gain explique l'horizon gelé, l'horizon appris ne tranche pas |
 | [rapport-memoire-travail-n5.md](rapport-memoire-travail-n5.md) | N5 — la mémoire de travail : le réseau ne l'APPREND pas, la structure la donne (+0,96 contre −2,77) |
+| [rapport-mif-path.md](rapport-mif-path.md) | Le chemin MIF est mort : l'écriture du loopback 0x61 n'est pas relue |
 | [rapport-mif-zero.md](rapport-mif-zero.md) | MIF du contrôleur : PLL locked 0, signal detect 0 — le PMA ne verrouille pas |
 | [rapport-minimal.md](rapport-minimal.md) | Drave — test de principe : modèle minimal en ternaire / multi-bits |
 | [rapport-miroir-blocs.md](rapport-miroir-blocs.md) | Le miroir des trois blocs : 34/34 tableaux, 296/296 modules, 42/42 formules |

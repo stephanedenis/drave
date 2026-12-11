@@ -12809,3 +12809,113 @@ e5d26724e A5.4 — recalibration PMA via le reconfig : le FSM tourne, tls=0 inch
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"la 125 MHz meurt avec le LVDS (VCCIO).\", \"la 125 MHz meurt avec le LVDS.\")\np.write_text(t)\nEOF\npython3 tools … [234 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ create mode 100644 reports/recal-pma.json
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 33 : la **recalibration PMA** tourne mais `tls=0` inchangé — négatif de plus
+
+**La mesure** : le design `e40cal` écrit le registre **PDN de calibration** (`0x21`) à 1, attend ~0,5 ms, puis le remet à 0 pour relancer la calibration. Le **FSM tourne** (compteur `0x6932`), mais le statut reste **`0xA5A50004`** : `tx_lanes_stable = 0`, `local_fault = 1`, `lanes_deskewed = 0`.
+
+**Ce que ça dit** :
+- la séquence d'écriture MIF est **exécutée** (le compteur l'atteste) ;
+- mais la **recalibration ne verrouille pas** la PLL TX ;
+- le **chemin d'écriture MIF est douteux** : les lectures MIF rendaient déjà 0 (rounds 18-19, 29) — l'écriture peut être ignorée de la même façon.
+
+**Les pistes restantes** :
+1. **valider le chemin MIF** (écrire un registre connu puis le relire) — si le chemin est mort, toutes nos lectures/écritures reconfig sont aveugles ;
+2. le **schéma de la carte** : l'AC-coupling et le `VCCR` du REFCLK, le niveau de l'oscillateur — si le refclk ne parvient pas au PMA, aucune recalibration ne peut verrouiller ;
+3. l'**état matériel des cartes** : les deux donnent `tls=0` — vérifier physiquement (oscillateur, alimentation) ou essayer une autre carte.
+
+**Ce qui est éliminé au fil des rounds** : l'horloge 125 MHz (vivante à 125 MHz), le refclk 644 MHz (vivant en LVDS), le standard IO du refclk (3 standards → même résultat), la configuration `PHY_REFCLK` (correcte), la polarité/ordre des voies, l'égalisation, le loopback.
+
+**Commité** (`e5d26724e`, amendé) : fiche, JSON, backlog, roadmap, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** — le diagnostic a éliminé tout le logiciel plausible ; il reste le **chemin MIF** à valider et le **matériel** (refclk vers le PMA) à vérifier.
+
+
+## Tour 38
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 34/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 34 : je valide le **chemin MIF** — écriture du loopback PMA (0x61 = 1) puis relecture : le chemin fonctionne-t-il ?
+
+- **bash** `{"command": "cp -a ~/fpga-work/e40cal ~/fpga-work/e40mif && cd ~/fpga-work/e40mif && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"ring_top.v\"); t = p.read_text()\nold = \"\"\"            2'd0: begin ra <= 7'h21; wd <= 32'h1; wr <= 1'b1; rst_rc <= 2'd1; end\n            2'd1: begin if (!wrq … [1667 caractères tronqués]`
+
+  ```
+MIF write/read OK
+Error (10137): Verilog HDL Procedural Assignment error at ring_top.v(127): object "rd" on left-hand side of assignment must have a variable data type File: /home/stephane/fpga-work/e40mif/ring_top.v Line: 127
+Error (10137): Verilog HDL Procedural Assignment error at ring_top.v(128): object "rd" on left-hand side of assignment must have a variable data type File: /home/stephane/fpga-work/e40mif/ring_top.v Line: 128
+Error: Quartus Prime Analysis & Synthesis was unsuccessful. 2 errors, 6 warnings
+    Error: Total CPU time (on all processors): 00:00:00
+    Error: Total CPU time (on all processors): 00:00:00
+4b873a92456146685e85571d7078de99  ring_top.svf
+  ```
+
+- **bash** `{"command": "grep -n 'rd' ~/fpga-work/e40mif/ring_top.v | head -10", "description": "Find the rd declaration in the e40mif top"}`
+
+  ```
+21:    reg [31:0] st_rd [0:7];
+22:    wire [31:0] st_rdata;
+41:                st_rd[st_idx] <= st_rdata;
+99:        .status_readdata                        (st_rdata),
+127:            2'd2: begin rd <= 1'b1; rst_rc <= 2'd3; end
+128:            2'd3: begin rd <= 1'b1; if (!wrq) begin rc_val <= rdata; rd <= 1'b0; rst_rc <= 2'd4; end end
+139:        .reconfig_mgmt_read      (rd),
+140:        .reconfig_mgmt_readdata  (rdata),
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40mif && sed -i 's/    reg        wr;/    reg        wr;\\n    reg        rd;/' ring_top.v && grep -n 'reg        wr;\\|reg        rd;' ring_top.v | head; rm -rf output_files db incremental_db; source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout  … [483 caractères tronqués]`
+
+  ```
+114:    reg        wr;
+115:    reg        rd;
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40mif/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40mif/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 358 warnings
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+400a575daf417cf6f4fa900b86d43fd3  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'printf \"1-3.1 mif: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x02907 … [667 caractères tronqués]`
+
+  ```
+1-3.1 mif: programmed successfully
+VIR 8 = a5a50004
+VIR 9 = 00000000
+  ```
+
+### 🤖 Assistant
+
+⏵ **Le chemin MIF est mort** : écriture du loopback 0x61 = 1, relecture → **0** — les zéros du MIF n'étaient pas des valeurs !
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/mif-path.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"design\": \"FPGA-Stratix-V/work/e40mif (ecriture du loopback PMA 0x61=1 puis relecture, via le reconfig_mgmt)\",\n  \"sequence\": \"write 0x61 = 1 ; attente ; r … [5216 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2014 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"le « compteur mort » du 19 était une **erreur VJTAG**. \", \"\")\nt = t.replace(\"**chemin MIF mort** (loopback no … [279 caractères tronqués]`
+
+  ```
+en-cours · 1996 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-mif-path.md reports/mif-path.json reports/rapport-m … [1124 caractères tronqués]`

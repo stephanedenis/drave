@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 29.5 h |
-| Tours | 37 |
-| Messages | 661 |
-| Appels d'outils | 626 |
+| Durée | 29.7 h |
+| Tours | 38 |
+| Messages | 670 |
+| Appels d'outils | 633 |
 | Fichiers touchés | 13 |
-| Commandes | 531 |
+| Commandes | 538 |
 | Sous-agents | 0 |
-| Commits | 62 |
+| Commits | 63 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -97,6 +97,8 @@
 **Tour 36** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 37** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 38** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -1428,7 +1430,39 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 
 **Synthèse produite :**
 
-⏵ La recalibration PMA tourne (compteur 0x6932) mais `tls=0` inchangé — je consigne ce négatif
+⏵ Round 33 : la **recalibration PMA** tourne mais `tls=0` inchangé — négatif de plus
+
+**La mesure** : le design `e40cal` écrit le registre **PDN de calibration** (`0x21`) à 1, attend ~0,5 ms, puis le remet à 0 pour relancer la calibration. Le **FSM tourne** (compteur `0x6932`), mais le statut reste **`0xA5A50004`** : `tx_lanes_stable = 0`, `local_fault = 1`, `lanes_deskewed = 0`.
+
+**Ce que ça dit** :
+- la séquence d'écriture MIF est **exécutée** (le compteur l'atteste) ;
+- mais la **recalibration ne verrouille pas** la PLL TX ;
+- le **chemin d'écriture MIF est douteux** : les lectures MIF rendaient déjà 0 (rounds 18-19, 29) — l'écriture peut être ignorée de la même façon.
+
+**Les pistes restantes** :
+1. **valider le chemin MIF** (écrire un registre connu puis le relire) — si le chemin est mort, toutes nos lectures/écritures reconfig sont aveugles ;
+2. le **schéma de la carte** : l'AC-coupling et le `VCCR` du REFCLK, le niveau de l'oscillateur — si le refclk ne parvient pas au PMA, aucune recalibration ne peut verrouiller ;
+3. l'**état matériel des cartes** : les deux donnent `tls=0` — vérifier physiquement (oscillateur, alimentation) ou essayer une autre carte.
+
+**Ce qui est éliminé au fil des rounds** : l'horloge 125 MHz (vivante à 125 MHz), le refclk 644 MHz (vivant en LVDS), le standard IO du refclk (3 standards → même résultat), la configuration `PHY_REFCLK` (correcte), la polarité/ordre des voies, l'égalisation, le loopback.
+
+**Commité** (`e5d26724e`, amendé) : fiche, JSON, backlog, roadmap, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** — le diagnostic a éliminé tout le logiciel plausible ; il reste le **chemin MIF** à valider et le **matériel** (refclk vers le PMA) à vérifier.
+
+### Tour 38 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*7 appels d'outils.* Actions notables :
+
+- bash — Build the MIF write/read loopback validation design
+- bash — Find the rd declaration in the e40mif top
+- bash — Fix the rd declaration and rebuild
+- bash — Read the status and the MIF loopback read-back
+- bash — Write the MIF path dead fiche and update the state
+- bash — Trim the state to budget
+- bash — Commit the MIF path dead finding
+
+**Synthèse produite :**
+
+⏵ **Le chemin MIF est mort** : écriture du loopback 0x61 = 1, relecture → **0** — les zéros du MIF n'étaient pas des valeurs !
 
 ## 3. Travail accompli
 
@@ -1492,7 +1526,7 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 491 autres
+- … et 498 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1620,7 +1654,7 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 
 ## 5. Erreurs rencontrées
 
-26 sorties en erreur ou divergentes. Les premières :
+27 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : total 28 -rw-r--r--. 1 stephane stephane 22400 10 déc 12:17 MANIFEST.md drwxr-xr-x. 1 stephane stephane    80  7 déc 15:18 cf85b524-9eaf-4fb6-9f6c-60e20a95c9bb drwxr-xr-x. 1 stephane stephane    80  7
 - **T1** : journal/sessions/72a69edf-037e-434b-9984-2b553012cf81: total 1808 drwxr-xr-x. 1 stephane stephane      80  7 déc 10:18 . drwxr-xr-x. 1 stephane stephane   22552  7 déc 15:17 .. -rw-r--r--. 1 stephane 
@@ -1702,4 +1736,5 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 

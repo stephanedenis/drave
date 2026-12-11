@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-11",
+  "design": "FPGA-Stratix-V/work/e40mif (ecriture du loopback PMA 0x61=1 puis relecture, via le reconfig_mgmt)",
+  "sequence": "write 0x61 = 1 ; attente ; read 0x61 (rc_val)",
+  "lectures": {"statut": "0xA5A50004 (tls=0, lf=1, ld=0)", "rc_val": "0x00000000"},
+  "constat": "l'ecriture du loopback 0x61 n'est pas relue (0) : le chemin MIF (reconfig_mgmt du controleur) ne fonctionne pas dans notre design",
+  "consequence": "toutes les valeurs MIF lues (PLL locked 0, signal detect 0, lock to data/ref 0, rounds 18-19/29/33) sont INVALIDES : c'est le chemin, pas les valeurs",
+  "ce_qui_reste_vrai": "le tls=0 (sortie directe de l'IP) est une mesure valide ; le refclk 644 MHz est vivant (compteur LVDS)",
+  "suite": "corriger le protocole MIF (waitrequest/readdata, readdatavalid) ou brancher le bridge du status sur le controleur ; sinon le PMA reste aveugle"
+}

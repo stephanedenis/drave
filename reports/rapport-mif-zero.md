@@ -8,6 +8,10 @@
 > **Ligne de roadmap** : A5.4 · **JSON** : [`mif-zero.json`](mif-zero.json) ·
 > **Design** : `FPGA-Stratix-V/work/e40rg` (hors dépôt).
 
+> **Correction (round 34).** Voir [`rapport-mif-path.md`](rapport-mif-path.md) : le chemin MIF
+> est **mort** (écriture du loopback non relue). Les zéros ci-dessous ne sont **pas** des valeurs —
+> ils sont invalidés.
+
 ## 1. Le dispositif
 
 - Design `e40rg` : IP `alt_e40` P1 + FSM qui lit le `reconfig_mgmt` du contrôleur
