@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-11",
+  "fichier": "FPGA-Stratix-V/work ... e40/db/reconfig_map_0.mif (WIDTH=32, DEPTH=128)",
+  "structure": "groupes de 4 mots : {adresse/opcode, masque, donnee, 0}",
+  "groupes": {
+    "0-3": {"opcode": "0x2", "masque": "0x1FFFFE1", "donnee": "0x3FFF3"},
+    "4-7": {"opcode": "0x8", "masque": "0x1FFFFE0", "donnee": "0x3FFF3"},
+    "8-11": {"opcode": "0x9", "masque": "0x1FFFFE0", "donnee": "0x3FFF3"},
+    "12-15": {"opcode": "0xA", "masque": "0x1FFFFE0", "donnee": "0x3FFF3"},
+    "16-31": {"opcode": "0xB", "masque": "0x418820", "donnee": "0x10C210", "repetitions": 4},
+    "32-63": {"opcode": "0x3F", "masque": "0x418820", "donnee": "0x10C210", "repetitions": 8}
+  },
+  "lecture": "le mot 0 de chaque groupe est une adresse/opcode (0x2, 0x8, 0x9, 0xA, 0xB, 0x3F) ; les mots 1 et 2 sont un masque et une donnee ; le mot 3 est toujours 0",
+  "interpretation": "c'est une carte de configuration par masque (pas des registres a lire) ; les adresses 0x2-0xB et 0x3F correspondent probablement aux canaux/DPRIO du controleur",
+  "reserves": ["la semantique exacte des mots masque/donnee n'est pas decodee", "l'opcode 0x3F (63) pourrait etre un canal special/global", "le lien avec les adresses MIF 0x61/0x63 reste a etablir"],
+  "suite": "relier ces adresses/opcodes au flux MIF, ou chercher le mode registre du alt_xcvr_reconfig"
+}

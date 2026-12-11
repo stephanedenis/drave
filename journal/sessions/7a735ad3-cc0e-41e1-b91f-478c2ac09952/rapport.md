@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 30.2 h |
-| Tours | 42 |
-| Messages | 702 |
-| Appels d'outils | 657 |
+| Durée | 30.3 h |
+| Tours | 43 |
+| Messages | 708 |
+| Appels d'outils | 661 |
 | Fichiers touchés | 13 |
-| Commandes | 562 |
+| Commandes | 566 |
 | Sous-agents | 0 |
-| Commits | 69 |
+| Commits | 71 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -107,6 +107,8 @@
 **Tour 41** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 42** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 43** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -1594,7 +1596,43 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 
 **Synthèse produite :**
 
-⏵ **Sections décodées** : le MIF canal couvre PMA-TX/RX/COM, PCS8G, PCSGEN3 et **PCS10G (TX 93, RX 118)** — je consigne
+⏵ Round 38 : **les sections du MIF canal décodées** — PMA et PCS (dont **PCS10G**), une séquence complète
+
+**Le fichier** `alt_e40_e4x10_channel.mif` (164 mots de 16 bits) est structuré en **sections** :
+
+| mots | section |
+|---|---|
+| 0-3 | famille/type/refclk switch/CGB PLL switch |
+| 4 / 11 / 17 / 26 | **PMA-TX / RX (PLL) / RX / COM** |
+| 28/30 | PCS PLD IF - TX/RX |
+| 36/41 | PCS8G - TX/RX |
+| 75/78 | PCSGEN3 - TX/RX |
+| **93/118** | **PCS10G - TX/RX** |
+| 156/158/160 | PCS PMA IF - TX/RX/COM |
+
+**Ce que cela confirme** : le **flux réel** de configuration est une **séquence** section par section — PMA puis PCS, dont le **PCS10G** (le PCS des 4 voies à 10,3125 Gbps). Nos accès **registre** (`0x61`, `0x63`, `0x22`) ne correspondent pas à ce modèle : ils rendent **0** depuis le début, **quel que soit le maître** (notre FSM ou le module de l'exemple).
+
+**Les points d'appui** :
+- la séquence est **générée par le Qsys** — le contrôleur sait l'appliquer ;
+- le **PCS10G est inclus** : la configuration du PCS 40G est dans ces mots — un point d'entrée pour comprendre les réglages ;
+- le **`tls = 0`** reste la mesure directe valide.
+
+**La suite** : **décoder `reconfig_map_0.mif`** (les 128 mots — la carte adresse/masque/valeur), ou chercher le **mode registre documenté** du `alt_xcvr_reconfig`.
+
+**Commité** (`1108b4e9a`) : fiche, JSON, backlog, roadmap, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** — l'énigme des zéros MIF a maintenant une explication structurelle : **on parlait registre, le contrôleur attend une séquence**.
+
+### Tour 43 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Dump the reconfig map values
+- bash — Write the reconfig map fiche and commit
+- bash — Read the A5.4 paragraph
+- bash — Trim to budget and amend
+
+**Synthèse produite :**
+
+⏵ **Structure de la carte décodée** : groupes de 4 mots `{adresse, masque, donnée, 0}` — je consigne
 
 ## 3. Travail accompli
 
@@ -1658,7 +1696,7 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 522 autres
+- … et 526 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1874,5 +1912,7 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/roadmap.md"); t = p.read_text() old = "le
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/roadmap.md"); t = p.read_text() old = "le
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/map-reconfig.json <<'EOF' {   "date": "2026-12-11",   "fichier": "FPGA-Stratix-V/work ... e4
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 

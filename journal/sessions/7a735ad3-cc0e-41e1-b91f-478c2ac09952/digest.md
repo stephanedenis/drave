@@ -13466,3 +13466,133 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"le Qsys génère des **séquences MIF** (sections PMA/PCS dont **PCS10G**), pas des registres\", \"le Qsys génère des … [1522 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 1108b4e9a] A5.4 — sections du MIF canal : PMA et PCS (dont PCS10G), une sequence complete pas des registres
+ 12 files changed, 216 insertions(+), 16 deletions(-)
+ create mode 100644 reports/mif-sections.json
+ create mode 100644 reports/rapport-mif-sections.md
+1108b4e9a A5.4 — sections du MIF canal : PMA et PCS (dont PCS10G), une sequence complete pas des registres
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 38 : **les sections du MIF canal décodées** — PMA et PCS (dont **PCS10G**), une séquence complète
+
+**Le fichier** `alt_e40_e4x10_channel.mif` (164 mots de 16 bits) est structuré en **sections** :
+
+| mots | section |
+|---|---|
+| 0-3 | famille/type/refclk switch/CGB PLL switch |
+| 4 / 11 / 17 / 26 | **PMA-TX / RX (PLL) / RX / COM** |
+| 28/30 | PCS PLD IF - TX/RX |
+| 36/41 | PCS8G - TX/RX |
+| 75/78 | PCSGEN3 - TX/RX |
+| **93/118** | **PCS10G - TX/RX** |
+| 156/158/160 | PCS PMA IF - TX/RX/COM |
+
+**Ce que cela confirme** : le **flux réel** de configuration est une **séquence** section par section — PMA puis PCS, dont le **PCS10G** (le PCS des 4 voies à 10,3125 Gbps). Nos accès **registre** (`0x61`, `0x63`, `0x22`) ne correspondent pas à ce modèle : ils rendent **0** depuis le début, **quel que soit le maître** (notre FSM ou le module de l'exemple).
+
+**Les points d'appui** :
+- la séquence est **générée par le Qsys** — le contrôleur sait l'appliquer ;
+- le **PCS10G est inclus** : la configuration du PCS 40G est dans ces mots — un point d'entrée pour comprendre les réglages ;
+- le **`tls = 0`** reste la mesure directe valide.
+
+**La suite** : **décoder `reconfig_map_0.mif`** (les 128 mots — la carte adresse/masque/valeur), ou chercher le **mode registre documenté** du `alt_xcvr_reconfig`.
+
+**Commité** (`1108b4e9a`) : fiche, JSON, backlog, roadmap, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** — l'énigme des zéros MIF a maintenant une explication structurelle : **on parlait registre, le contrôleur attend une séquence**.
+
+
+## Tour 43
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 39/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 39 : je dumpe la carte `reconfig_map_0.mif` complète pour en décoder la structure
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && sed -n '/CONTENT BEGIN/,/END/p' db/reconfig_map_0.mif | sed 's/^[[:space:]]*//' | head -70 | awk -F: '{a=$1+0; v=$2; gsub(/[ ;]/,\"\",v); printf \"%3d %s\\n\", a, v}' | head -60", "description": "Dump the reconfig map values"}`
+
+  ```
+0 
+  0 00000000000000000000000000000010
+  1 00000001111111111111111111100001
+  2 00000000000011111111111111110011
+  3 00000000000000000000000000000000
+  4 00000000000000000000000000001000
+  5 00000001111111111111111111100000
+  6 00000000000011111111111111110011
+  7 00000000000000000000000000000000
+  8 00000000000000000000000000001001
+  9 00000001111111111111111111100000
+ 10 00000000000011111111111111110011
+ 11 00000000000000000000000000000000
+ 12 00000000000000000000000000001010
+ 13 00000001111111111111111111100000
+ 14 00000000000011111111111111110011
+ 15 00000000000000000000000000000000
+ 16 00000000000000000000000000001011
+ 17 00000000010000011000100000100000
+ 18 00000000000001000011001000010000
+ 19 00000000000000000000000000000000
+ 20 00000000000000000000000000001011
+ 21 00000000010000011000100000100000
+ 22 00000000000001000011001000010000
+ 23 00000000000000000000000000000000
+ 24 00000000000000000000000000001011
+ 25 00000000010000011000100000100000
+ 26 00000000000001000011001000010000
+ 27 00000000000000000000000000000000
+ 28 00000000000000000000000000001011
+ 29 00000000010000011000100000100000
+ 30 00000000000001000011001000010000
+ 31 00000000000000000000000000000000
+ 32 000000000
+… [1034 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **Structure de la carte décodée** : groupes de 4 mots `{adresse, masque, donnée, 0}` — je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/map-reconfig.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"fichier\": \"FPGA-Stratix-V/work ... e40/db/reconfig_map_0.mif (WIDTH=32, DEPTH=128)\",\n  \"structure\": \"groupes de 4 mots : {adresse/opcode, masque, don … [6349 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2008 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 e87398d1f] A5.4 — la carte de reconfiguration : groupes de 4 mots {opcode, masque, donnee, 0}
+ 16 files changed, 238 insertions(+), 24 deletions(-)
+ create mode 100644 reports/map-reconfig.json
+ create mode 100644 reports/rapport-map-reconfig.md
+e87398d1f A5.4 — la carte de reconfiguration : groupes de 4 mots {opcode, masque, donnee, 0}
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '53,55p' docs/pilotage/en-cours.md", "description": "Read the A5.4 paragraph"}`
+
+  ```
+**A5.4 — refclk 644 vivant, MIF mort (11/12).** e40 : **tls=0**, 3 standards, recalibration vaine ; **MIF mort au contrôleur** (0 même avec le module) ; le Qsys génère des **séquences MIF** (sections PMA/PCS) et une **carte de reconfiguration** par masque ; pas des registres ; 125 MHz morte. Reste : NIC, **AOC 40G**, forwarding 9/9, chaîne 4/4.
+[40G](../../reports/rapport-ring-40g-phy.md).
+[NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**MIF mort au contrôleur** (0 même avec le module) ; le Qsys génère des **séquences MIF** (sections PMA/PCS) et un … [489 caractères tronqués]`
