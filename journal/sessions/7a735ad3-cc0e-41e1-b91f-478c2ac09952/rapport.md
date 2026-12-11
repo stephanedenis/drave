@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 29.8 h |
-| Tours | 39 |
-| Messages | 675 |
-| Appels d'outils | 636 |
+| Durée | 30.0 h |
+| Tours | 40 |
+| Messages | 684 |
+| Appels d'outils | 643 |
 | Fichiers touchés | 13 |
-| Commandes | 541 |
+| Commandes | 548 |
 | Sous-agents | 0 |
-| Commits | 64 |
+| Commits | 65 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -101,6 +101,8 @@
 **Tour 38** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 39** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 40** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -1491,7 +1493,39 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 
 **Synthèse produite :**
 
-⏵ Round 35 : analyse du `user_reconfig_access` — c'est un **passe-plat + arbitre**, pas un traducteur d'adresses ; je consigne le plan
+⏵ Round 35 : le `user_reconfig_access` est un **passe-plat + arbitre** — pas un traducteur d'adresses
+
+**L'analyse du module de l'exemple** (en clair) :
+- il expose un **Avalon-MM 8 bits** (`avmm_*`), un **second maître** (`from_reconfig_master_*`) et un **maître vers le contrôleur** (`to_reconfig_mgmt_*`, 7 bits) ;
+- il gère l'**arbitrage** (`rc_mgmt_busy_*`, `grant`), le `busy` du contrôleur, et la logique KR4/DFE (`ctrain_*`, `dfe_*`, `user_request`) ;
+- c'est un **passe-plat** (l'adresse utilisateur 8 bits → les 7 bits du MIF, sans traduction) **+ un arbitre** — les adresses `6`/`34`/`97` du `mgmt_memory_map` sont le **niveau Nios**, pas le MIF brut.
+
+**Ce que notre FSM fait** : elle attaque **directement** le `reconfig_mgmt` du contrôleur, **sans arbitrage** ni vérification du `busy`, avec un timing `waitrequest` simple. Les lectures/écritures rendent **0**.
+
+**Les hypothèses** :
+- le contrôleur peut exiger un **`readdatavalid`** ou un décalage que notre FSM ne respecte pas ;
+- l'**écriture peut être ignorée** si le `busy` du MIF diffère du `reconfig_busy` du statut (qui est à 0) ;
+- l'**adresse brute** du loopback n'est peut-être pas `0x61`.
+
+**La suite** : **intégrer `user_reconfig_access`** dans le design e40 (l'`avmm` piloté par notre FSM, le `to_reconfig_mgmt` vers le contrôleur, le `busy` connecté) et comparer les lectures avec et sans le module.
+
+**Commité** (`1ec6b6d68`) : fiche, JSON, backlog, roadmap, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** — le chemin de reconfiguration est maintenant le verrou identifié, et le module de l'exemple donne le modèle à suivre.
+
+### Tour 40 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*7 appels d'outils.* Actions notables :
+
+- bash — Integrate user_reconfig_access and compile
+- bash — Copy the user_reconfig_access dependencies and recompile
+- bash — Build the integrated user_reconfig_access design
+- bash — Read the status and the loopback via user_reconfig_access
+- bash — Write the user_reconfig_access integration fiche and update the state
+- bash — Read the roadmap and A5.4 exact text
+- bash — Fix the roadmap, trim, and commit the integration result
+
+**Synthèse produite :**
+
+⏵ **Même le module de l'exemple donne 0** : le chemin MIF est mort **au niveau du contrôleur**, pas de notre FSM — je consigne
 
 ## 3. Travail accompli
 
@@ -1555,7 +1589,7 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 501 autres
+- … et 508 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1683,7 +1717,7 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 
 ## 5. Erreurs rencontrées
 
-27 sorties en erreur ou divergentes. Les premières :
+28 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : total 28 -rw-r--r--. 1 stephane stephane 22400 10 déc 12:17 MANIFEST.md drwxr-xr-x. 1 stephane stephane    80  7 déc 15:18 cf85b524-9eaf-4fb6-9f6c-60e20a95c9bb drwxr-xr-x. 1 stephane stephane    80  7
 - **T1** : journal/sessions/72a69edf-037e-434b-9984-2b553012cf81: total 1808 drwxr-xr-x. 1 stephane stephane      80  7 déc 10:18 . drwxr-xr-x. 1 stephane stephane   22552  7 déc 15:17 .. -rw-r--r--. 1 stephane 
@@ -1767,4 +1801,5 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib def repl(path, old, new):     p = pathlib.Path(path); t = p.read_text()  
 

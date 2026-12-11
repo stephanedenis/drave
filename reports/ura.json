@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-11",
+  "design": "FPGA-Stratix-V/work/e40ura (e40 + reco + user_reconfig_access + user_avmm_if_sm de l'exemple)",
+  "integration": "avmm 8 bits pilote par notre FSM -> user_reconfig_access -> reconfig_mgmt 7 bits -> alt_e40_e_reco",
+  "sequence": "write 0x61 = 1 (loopback PMA) ; lecture retour",
+  "lectures": {"statut": "0xA5A50004 (tls=0, lf=1, ld=0)", "rc_val": "0x00000000"},
+  "constat": "meme avec le module et le state machine Avalon de l'exemple, la lecture retour du 0x61 est 0 : le chemin MIF est mort AU NIVEAU DU CONTROLEUR, pas de notre FSM",
+  "hypotheses": ["le alt_xcvr_reconfig (alt_e40_e_reco) n'a pas le MIF active ou configure pour ces adresses", "l'adresse brute du loopback n'est pas 0x61", "le controleur attend un groupe de reconfig / un canal specifique", "le reconfig_to_xcvr bundle est mal connecte"],
+  "suite": "inspecter les parametres du alt_e40_e_reco dans le e40.qsys/sopcinfo (MIF, groupes, adresses de canaux)",
+  "reste_vrai": "tls=0 (sortie directe), refclk 644 MHz vivant (compteur LVDS)"
+}

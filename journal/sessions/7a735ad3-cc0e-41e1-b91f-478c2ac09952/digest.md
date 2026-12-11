@@ -13019,3 +13019,150 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"`user_reconfig_access` = passe-plat + arbitre\", \"`user_reconfig_access` = passe-plat/arbitre\")\nt = t.replace(\ … [1516 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 1ec6b6d68] A5.4 — le user_reconfig_access est un passe-plat + arbitre, pas un traducteur d'adresses
+ 16 files changed, 226 insertions(+), 25 deletions(-)
+ create mode 100644 reports/rapport-reconfig-chemin.md
+ create mode 100644 reports/reconfig-chemin.json
+1ec6b6d68 A5.4 — le user_reconfig_access est un passe-plat + arbitre, pas un traducteur d'adresses
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 35 : le `user_reconfig_access` est un **passe-plat + arbitre** — pas un traducteur d'adresses
+
+**L'analyse du module de l'exemple** (en clair) :
+- il expose un **Avalon-MM 8 bits** (`avmm_*`), un **second maître** (`from_reconfig_master_*`) et un **maître vers le contrôleur** (`to_reconfig_mgmt_*`, 7 bits) ;
+- il gère l'**arbitrage** (`rc_mgmt_busy_*`, `grant`), le `busy` du contrôleur, et la logique KR4/DFE (`ctrain_*`, `dfe_*`, `user_request`) ;
+- c'est un **passe-plat** (l'adresse utilisateur 8 bits → les 7 bits du MIF, sans traduction) **+ un arbitre** — les adresses `6`/`34`/`97` du `mgmt_memory_map` sont le **niveau Nios**, pas le MIF brut.
+
+**Ce que notre FSM fait** : elle attaque **directement** le `reconfig_mgmt` du contrôleur, **sans arbitrage** ni vérification du `busy`, avec un timing `waitrequest` simple. Les lectures/écritures rendent **0**.
+
+**Les hypothèses** :
+- le contrôleur peut exiger un **`readdatavalid`** ou un décalage que notre FSM ne respecte pas ;
+- l'**écriture peut être ignorée** si le `busy` du MIF diffère du `reconfig_busy` du statut (qui est à 0) ;
+- l'**adresse brute** du loopback n'est peut-être pas `0x61`.
+
+**La suite** : **intégrer `user_reconfig_access`** dans le design e40 (l'`avmm` piloté par notre FSM, le `to_reconfig_mgmt` vers le contrôleur, le `busy` connecté) et comparer les lectures avec et sans le module.
+
+**Commité** (`1ec6b6d68`) : fiche, JSON, backlog, roadmap, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** — le chemin de reconfiguration est maintenant le verrou identifié, et le module de l'exemple donne le modèle à suivre.
+
+
+## Tour 40
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 36/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 36 : j'intègre le `user_reconfig_access` (avmm → reconfig_mgmt) dans le e40 et je teste le loopback 0x61
+
+- **bash** `{"command": "cp -a ~/fpga-work/e40mif ~/fpga-work/e40ura && cd ~/fpga-work/e40ura && cp ~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/com_design_ex/user_reconfig_access.sv . && sed -i 's/input reg \\[31:0\\] \\t  from_reconfig_mgmt_readdata/input [31:0] \\t  from_reconfig_mgmt_rea … [3669 caractères tronqués]`
+
+  ```
+111:   input [31:0] 	  from_reconfig_mgmt_readdata,
+112:   input 		  from_reconfig_mgmt_waitrequest,
+425:   assign to_user_reconfig_avmm_readdata   = from_reconfig_mgmt_readdata           &  {32{grant_user}};
+integration ura OK
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40ura/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40ura/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Error (12006): Node instance "user_avmm_if_sm_ins" instantiates undefined entity "user_avmm_if_sm". Ensure that required library paths are specified correctly, define the specified entity, or change the instantiation. If this entity represents Intel FPGA or third-party IP, generate the synthesis files for the IP. File: /home/stephane/fpga-work/e40ura/user_reconfig_access.sv Line: 227
+Error: Quartus Prime Analysis & Synthesis was unsuccessful. 1 error, 32 warnings
+    Error: Peak virtual memory: 1117 megabytes
+    Error: Processing ended: Fri Dec 11
+… [20 caractères tronqués]
+  ```
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/com_design_ex; ls $D | head -30; cd ~/fpga-work/e40ura && for f in user_avmm_if_sm.sv alt_xcvr_resync.sv; do [ -f $D/$f ] && cp $D/$f . && echo \"copie $f\"; done; grep -n 'module ' user_avmm_if_sm.sv 2>/dev/null | head  … [628 caractères tronqués]`
+
+  ```
+all_modes.mif
+alt_xcvr_resync.sv
+arbiter.v
+channel_sel.sv
+ctle_states.sv
+dfe_nios_top.v
+dfe_states.sv
+dyn_rx_dram.hex
+dyn_rx_iram.hex
+mgmt_memory_map.sv
+mif_states.sv
+nios2_smg_regfile.hex
+nios2_smg.v
+pma_states.sv
+reconfig_master.sv
+reset_delay.v
+rom_all_modes.v
+sv_rcn_bundle.sv
+sync_regs_m2.v
+user_avmm_if_sm.sv
+user_reconfig_access.sv
+copie user_avmm_if_sm.sv
+copie alt_xcvr_resync.sv
+39:module user_avmm_if_sm 
+208:endmodule // user_avmm_if_sm
+sysverilog alt_xcvr_resync.sv
+sysverilog user_avmm_if_sm.sv
+sysverilog user_reconfig_access.sv
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40ura/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40ura/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 348 warnings
+[map]
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40ura && rm -rf output_files db incremental_db && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 300 quartus_map ring_top 2>&1 | grep -iE 'Error' | head -2; timeout 2400 quartus_fit ring_top 2>&1 | grep -iE 'Error|successful' | tail -1; time … [353 caractères tronqués]`
+
+  ```
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40ura/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40ura/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+ae43506f9d6e57383dfa4c2e2f54adee  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'printf \"1-3.1 ura: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x02907 … [678 caractères tronqués]`
+
+  ```
+1-3.1 ura: programmed successfully
+VIR 8 = a5a50004
+VIR 9 = 00000000
+  ```
+
+### 🤖 Assistant
+
+⏵ **Même le module de l'exemple donne 0** : le chemin MIF est mort **au niveau du contrôleur**, pas de notre FSM — je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/ura.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"design\": \"FPGA-Stratix-V/work/e40ura (e40 + reco + user_reconfig_access + user_avmm_if_sm de l'exemple)\",\n  \"integration\": \"avmm 8 bits pilote par notre FSM - … [4860 caractères tronqués]`
+
+  ```
+en-cours · 2008 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 15, in <module>
+  File "<stdin>", line 4, in repl
+AssertionError: absent docs/pilotage/roadmap.md: '**tls=0** ; le **chemin MIF est mort** ; `user_rec'
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n 'MIF' docs/pilotage/roadmap.md | head -2; sed -n '53,56p' docs/pilotage/en-cours.md", "description": "Read the roadmap and A5.4 exact text"}`
+
+  ```
+371:| A5.4 FPGA | le programme RTL (**PHY 40G `ring_phy`**, `ring_gateway`) et le fit M1 réel | **NIC installée (10/12)** : ConnectX-3 Pro **x8 Gen3** (la carte plafonne), **2 × 40G**, **NUMA 1**, **2/2 liens down** ([fiche](../../reports/rapport-nic-40g-hauru.md)) ; câblage **B** en place ; **G6a fait**, **G6b** attend **G3** ; **accès rig opérationnel** (`ssh rig`) et **4/4 cartes** en JTAG ; **PHY 40G émet** (`tx_lanes_stable=1` sur QSFP0 et QSFP1, refclk T7/T6) ; **VJTAG lu** ; **l'horloge 125 MHz est morte** (PCS tenue en reset) ; **le refclk 644 MHz est vivant** (compteur LVDS) ; **tls=0** ; le **chemin MIF est mort** ; `user_reconfig_access` = passe-plat + arbitre — l'intégrer pour corriger l'accès reconfig ; les écritures et l'égalisation ne donnent **aucun lien** ; la carte des registres est introuvable des sources locales — le **forwarding passe 9/9** et la **chaîne 4/4** en simulation ; les **AOC sont présents et 40G** (ID 0x0D, 40GBASE-CR4) ; le NIC ne voit pas le lien (`phys_state Disabled`, admin up) ([fiche](../../reports/rapport-ring-40g-phy.md)) ; **P1 tranché** (GPU 29,37 G > 19,3) ; S3 si fit ≤ 4,4 Mo ; prochaine : **`ring_phy`** (refclk 644,53125 MHz, 4 × 10,312
+… [620 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\ndef repl(path, old, new):\n    p = pathlib.Path(path); t = p.read_text()\n    assert old in t, f\"absent {path}: {old[:60]!r}\"\n    p.write_text(t.replace(old, new, 1))\nrepl(\"docs/pilotage/en-cou … [2488 caractères tronqués]`
