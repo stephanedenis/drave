@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 24.9 h |
-| Tours | 14 |
-| Messages | 419 |
-| Appels d'outils | 433 |
-| Fichiers touchés | 10 |
-| Commandes | 349 |
+| Durée | 25.0 h |
+| Tours | 15 |
+| Messages | 436 |
+| Appels d'outils | 448 |
+| Fichiers touchés | 12 |
+| Commandes | 362 |
 | Sous-agents | 0 |
-| Commits | 19 |
+| Commits | 20 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -51,6 +51,8 @@
 **Tour 13** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [558 caractères tronqués]
 
 **Tour 14** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 15** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -574,7 +576,47 @@ Le **loopback série forcé** donne toujours `lanes_deskewed=0`, mais son **enga
 
 **Synthèse produite :**
 
-⏵ La carte des registres est introuvable de toutes les sources locales ; je consigne et je bascule vers le forwarding simulé
+⏵ Round 10 : la carte des registres est introuvable ; je bascule sur le forwarding simulé
+
+**Toutes les sources locales sont négatives** :
+
+| source | résultat |
+|---|---|
+| `.sopcinfo` Qsys | interface `status` déclarée, **aucun registre** |
+| RTL des CSR (`alt_e40_mac_csr.v`, `alt_e40_phy_csr.v`) | **chiffrés** (blobs binaires) |
+| exemples constructeur | seuls les registres **utilisateur** `0x10xx` |
+| `user_reconfig_access` | les constantes `ADDR_PHY_LOOPBACK_SERIAL`/`ADDR_PLL_LOCKED` vivent dans le **firmware Nios**, pas dans le RTL |
+| guide `ug_40_100gbe` | **403** Intel, anti-robot Mouser, Wayback HTML |
+
+**Conséquence** : sans le guide ou une capture de la séquence de configuration, les écritures `status` n'ont **pas de cible prouvée**. Le lien reste bloqué par la configuration de la PCS (et, côté physique, par l'AOC que je ne peux pas vérifier).
+
+**La suite, indépendante du lien** (règle « jamais en attente ») : j'attaque le **forwarding de ring en simulation** — le protocole, l'en-tête (source, destination, TTL), le routage par destination, les contrôles négatifs. C'est la seconde moitié de l'objectif et elle est testable **sans** la carte. Le lien sera repris quand l'AOC sera vérifié ou le guide retrouvé.
+
+**Commité** (`4b57a518d`) : fiche, JSON, backlog, roadmap, `en-cours` à 1 993 mots ; revue et tableaux verts. Le goal reste **actif**.
+
+### Tour 15 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*15 appels d'outils.* Actions notables :
+
+- bash — Check simulator availability and testbench flow
+- bash — Check Questa FSE and cocotb
+- write `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/rtl/ring_node.sv`
+- bash — Append the ring_node wrapper
+- write `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_node.sv`
+- bash — Fix the eop decision and compile with Questa
+- bash — Fix and run the ring_node simulation
+- bash — Look for a license-free ModelSim/Questa
+- bash — Check the license features
+- bash — Restore the Questa starter license and run the sim
+- bash — Compare license host ID and current host IDs
+- bash — Inspect the Questa license host binding
+- bash — Compare the license hostid with the machine
+- bash — Record the forwarding RTL and the license blocker
+- … et 1 autres
+
+**Synthèse produite :**
+
+⏵ Le nœud de ring est écrit et compile ; la simulation est bloquée par la licence Questa (host-locked)
 
 ## 3. Travail accompli
 
@@ -592,6 +634,8 @@ Le **loopback série forcé** donne toujours `lanes_deskewed=0`, mais son **enga
 | `reports/rapport-rig-acces-jtag.md` | 2 | 0 |
 | `reports/ring-40g-phy.json` | 1 | 0 |
 | `reports/rapport-ring-40g-phy.md` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/rtl/ring_node.sv` | 1 | 0 |
+| `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_node.sv` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -635,7 +679,7 @@ Le **loopback série forcé** donne toujours `lanes_deskewed=0`, mais son **enga
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 309 autres
+- … et 322 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -763,7 +807,7 @@ Le **loopback série forcé** donne toujours `lanes_deskewed=0`, mais son **enga
 
 ## 5. Erreurs rencontrées
 
-16 sorties en erreur ou divergentes. Les premières :
+17 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : total 28 -rw-r--r--. 1 stephane stephane 22400 10 déc 12:17 MANIFEST.md drwxr-xr-x. 1 stephane stephane    80  7 déc 15:18 cf85b524-9eaf-4fb6-9f6c-60e20a95c9bb drwxr-xr-x. 1 stephane stephane    80  7
 - **T1** : journal/sessions/72a69edf-037e-434b-9984-2b553012cf81: total 1808 drwxr-xr-x. 1 stephane stephane      80  7 déc 10:18 . drwxr-xr-x. 1 stephane stephane   22552  7 déc 15:17 .. -rw-r--r--. 1 stephane 
@@ -801,5 +845,6 @@ Le **loopback série forcé** donne toujours `lanes_deskewed=0`, mais son **enga
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/\*\*écritures testées\*\* (0x3 ×8,/\*\*écritures\*\* (0x3 ×8,/' docs/pilotage/en-cours.md && pyt
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md") t = p.read_text().replace("
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md") t = p.read_text() t = t.rep
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 

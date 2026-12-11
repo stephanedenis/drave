@@ -214,5 +214,11 @@
     "user_reconfig_access": "ADDR_PHY_LOOPBACK_SERIAL/PLL_LOCKED seulement dans le package, pas dans le RTL ; mapping dans le firmware Nios",
     "guide_pdf": "403 Intel, anti-robot Mouser, Wayback HTML",
     "conclusion": "carte introuvable des sources locales ; ecritures status sans cible"
+  },
+  "forwarding_sim": {
+    "rtl": "FPGA-Stratix-V/rtl/ring_node.sv (2 canaux, store-and-forward, EtherType 0x88B5, TTL/destination, compteurs)",
+    "tb": "FPGA-Stratix-V/tb/tb_ring_node.sv (8 cas : forward, local, ttl=0, diffusion, sens inverse, non-ring, ttl=1, trame courte)",
+    "compile": "vlog -sv : 0 erreur (Questa 2025.3)",
+    "simulation": "bloquee : checkout intelqsimstarter impossible, licence host-locked sur b8:ca:3a:84:0e:66 (absent ; hostids actuels 506b4b5723b0/b1, 64006a551b60/97)"
   }
 }

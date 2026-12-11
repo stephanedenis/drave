@@ -248,3 +248,21 @@ Sources explorées, toutes négatives :
 référence, la carte des registres est **inaccessible** et les écritures `status` restent sans cible.
 La suite utile, indépendante du lien : le **forwarding de ring en simulation** (le protocole, le TTL,
 la destination), puis le retour au lien quand l'AOC sera vérifié ou le guide retrouvé.
+
+## 15. Le forwarding de ring est écrit, la simulation est bloquée par la licence (11/12, 13 h 45)
+
+**Le RTL** `FPGA-Stratix-V/rtl/ring_node.sv` : deux canaux (P0→P1, P1→P0), store-and-forward,
+en-tête **EtherType `0x88B5`** (version, src, dst, ttl, hop, seq), décision sur le premier beat
+(`dst == NODE_ID` → local, `ttl == 0` → jeté, `0xF` → diffusion, sinon forward avec `ttl-1` et
+`hop+1`), compteurs `fwd/drop/local/bad`.
+
+**Le testbench** `tb/tb_ring_node.sv` : 8 cas (forward, local, ttl=0, diffusion, sens inverse,
+non-ring transparent, ttl=1, trame ring trop courte). Il **compile sans erreur** avec `vlog -sv`
+(Questa 2025.3).
+
+**La simulation ne peut pas tourner** : le checkout de `intelqsimstarter` échoue. La licence Questa
+Starter est **host-locked sur la MAC `b8:ca:3a:84:0e:66`**, absente de la machine (hostids actuels :
+`506b4b5723b0`, `506b4b5723b1`, `64006a551b60`, `64006a551b97`). Le fichier `questa_lic.dat` avait
+été renommé en `.old-…` ; le remettre en place donne « Invalid host ». Le Quartus, lui, compile
+normalement (licence `6AF7_*`). **Il faut re-héberger la licence** (compte Altera) sur un hostid
+actuel, ou rebrancher l'adaptateur d'origine — une action humaine.

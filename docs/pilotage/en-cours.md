@@ -51,9 +51,9 @@
 ## Ce qui est en cours
 
 **A5.4 — PHY 40G émet, PCS non alignée (11/12).** NIC down ; rig 4/4 JTAG. **VJTAG lu** :
-**`tx_lanes_stable=1`** sur **QSFP0/1** (**T7/T6**) ; **RX non deskewé** ; **carte des registres
-introuvable** (CSR chiffrés, guide inaccessible) ; écritures/EQ : rien. **Prochain : forwarding
-simulé.** [40G](../../reports/rapport-ring-40g-phy.md).
+**`tx_lanes_stable=1`** sur **QSFP0/1** (**T7/T6**) ; **RX non deskewé** ; **registres
+introuvables** (CSR chiffrés, guide 403) ; **forwarding écrit**, **sim bloquée** (licence Questa
+host-locked). [40G](../../reports/rapport-ring-40g-phy.md).
 [NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
 
 **N6.3 — le chef `v14` transfère (04/12).** Entraîné sur les états **anglais** d'un 3B, il prédit la signature V14 depuis les états **français** : **+0,390** (7 dhātu), **+0,357** (14 atomes), p 0,005 ; l'appariement mélangé tombe à −0,116 — c'est l'**article**, pas le thème ([fiche](../../reports/rapport-chef-v14-3b.md)).
