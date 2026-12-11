@@ -1,5 +1,10 @@
 # L'IDT8NxQ001 lit quasi nul : il n'est pas configuré — cohérent avec l'horloge morte
 
+> **Correction (round 24).** Ce résultat est **invalidé** : le compteur sur `CLK_125M` tourne en
+> réalité — la lecture à 0 venait d'une **erreur d'adresse VJTAG** (`drscan 5` au lieu de
+> `drscan 4 8+vir` sur un hub mono-nœud). Voir
+> [`rapport-correction-vjtag.md`](rapport-correction-vjtag.md).
+
 > **Le chiffre.** Un lecteur I2C (bus N7/P7, adresse **0x6E**) lit les **24 registres** de
 > l'IDT8NxQ001 : **cinq mots nuls** et un seul non nul, `w3 = 0x00000005` (le registre 0x0C = 5).
 > Le statut VJTAG (ACK/DONE) lit `0x00000004` au lieu du marqueur — à corriger. L'IDT apparaît

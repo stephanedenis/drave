@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**25 commits** · **1 session(s)** · **3 thème(s)**
+**26 commits** · **1 session(s)** · **3 thème(s)**
 
 ## Thèmes du jour
 
@@ -13,7 +13,7 @@
 |---|---|---|
 | distribue | 15 | [distribue.md](distribue.md) |
 | docs | 1 | [docs.md](docs.md) |
-| mesures | 9 | [mesures.md](mesures.md) |
+| mesures | 10 | [mesures.md](mesures.md) |
 
 ## Sessions DSH
 
@@ -50,6 +50,7 @@
 | 15:51 | `1869f1490` | A5.4 — écriture de la config 125 MHz dans l'IDT : la séquence passe (état 5), l'horloge reste morte |
 | 16:02 | `bc72fcbe1` | A5.4 — après écriture, les registres de l'IDT n'ont pas bougé : NVM vide (MINT=0), config non prise |
 | 16:10 | `4a6b91e61` | A5.4 — datasheet IDT inaccessible, compteur CLK_125M a 4 fronts : l'horloge ne tourne pas |
+| 16:16 | `4839e5646` | A5.4 — CORRECTION : l'horloge 125 MHz est vivante, le « compteur mort » était une erreur d'adresse VJTAG |
 
 ## Le récit de la journée (écrit à la main)
 

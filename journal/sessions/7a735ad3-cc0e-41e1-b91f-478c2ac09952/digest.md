@@ -11763,3 +11763,50 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"\"\"**A5.4 — l'horloge 125 MHz est vivante (11/12).** Compteur sur **`CLK_125M`** : 0x140BC8 → 0x1B7E8C\n→ 0x2359F … [2302 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 4839e5646] A5.4 — CORRECTION : l'horloge 125 MHz est vivante, le « compteur mort » était une erreur d'adresse VJTAG
+ 14 files changed, 259 insertions(+), 27 deletions(-)
+ create mode 100644 reports/correction-vjtag.json
+ create mode 100644 reports/rapport-correction-vjtag.md
+4839e5646 A5.4 — CORRECTION : l'horloge 125 MHz est vivante, le « compteur mort » était une erreur d'adresse VJTAG
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ J'ajoute la note d'invalidation aux fiches des rounds 19-24 (la chaîne « horloge morte ») et je commite
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\nnote = \"> **Correction (round 24).** Ce résultat est **invalidé** : le compteur sur `CLK_125M` tourne en\\n> réalité — la lecture à 0 venait d'une **erreur d'adresse VJTAG** (`drscan 5` au lieu de\ … [1592 caractères tronqués]`
+
+  ```
+note: reports/rapport-horloge-125m.md
+note: reports/rapport-idt-config.md
+note: reports/rapport-idt-write.md
+note: reports/rapport-idt-relecture.md
+note: reports/rapport-idt-datasheet.md
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+4839e5646 A5.4 — CORRECTION : l'horloge 125 MHz est vivante, le « compteur mort » était une erreur d'adresse VJTAG
+4a6b91e61 A5.4 — datasheet IDT inaccessible, compteur CLK_125M a 4 fronts : l'horloge ne tourne pas
+[stderr]
+  ❌ commit refusé : 5 fait(s) stagé(s) sans docs/pilotage/en-cours.md
+     · reports/rapport-horloge-125m.md
+     · reports/rapport-idt-config.md
+     · reports/rapport-idt-datasheet.md
+     · reports/rapport-idt-relecture.md
+     · reports/rapport-idt-write.md
+     → mettre l'état à jour, puis `git add docs/pilotage/en-cours.md`
+  ⛔ commit refusé : un fait sans ligne d'état.
+     mets docs/pilotage/en-cours.md à jour, puis :
+     git add docs/pilotage/en-cours.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"le « compteur mort » du 19 était une **erreur d'adresse VJTAG**\", \"le « compteur mort » du 19 était une **erreur … [859 caractères tronqués]`

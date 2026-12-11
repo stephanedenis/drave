@@ -1,5 +1,10 @@
 # L'horloge 125 MHz est morte : la PCS/MAC est tenue en reset
 
+> **Correction (round 24).** Ce résultat est **invalidé** : le compteur sur `CLK_125M` tourne en
+> réalité — la lecture à 0 venait d'une **erreur d'adresse VJTAG** (`drscan 5` au lieu de
+> `drscan 4 8+vir` sur un hub mono-nœud). Voir
+> [`rapport-correction-vjtag.md`](rapport-correction-vjtag.md).
+
 > **Le chiffre.** Un compteur libre sur **`CLK_125M`** (M23), exposé dans le VJTAG, lit **`0`**
 > après 2 s. Aucun front d'horloge : la **125 MHz est morte**. Conséquence : `rst = ~rst_cnt[19]`
 > reste à **1**, donc les resets **mac_rx, mac_tx, pcs_rx, pcs_tx, pma** de l'IP `alt_e40` sont

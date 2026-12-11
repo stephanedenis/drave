@@ -1,5 +1,10 @@
 # La séquence de programmation de l'IDT reste introuvable ; le compteur 125M ne tourne pas
 
+> **Correction (round 24).** Ce résultat est **invalidé** : le compteur sur `CLK_125M` tourne en
+> réalité — la lecture à 0 venait d'une **erreur d'adresse VJTAG** (`drscan 5` au lieu de
+> `drscan 4 8+vir` sur un hub mono-nœud). Voir
+> [`rapport-correction-vjtag.md`](rapport-correction-vjtag.md).
+
 > **Le chiffre.** Trois sources de la datasheet IDT8N3Q001 échouent (**404** Renesas, **403**
 > Cloudflare alldatasheet, hkey expiré) ; le design de référence ne fait qu'un **dump** (pas
 > d'écriture). Sur la carte, après la séquence d'écriture (S_DONE), le compteur sur `CLK_125M`

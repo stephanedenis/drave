@@ -1,5 +1,10 @@
 # Écriture de la config 125 MHz dans l'IDT8NxQ001 : la séquence passe, l'horloge reste morte
 
+> **Correction (round 24).** Ce résultat est **invalidé** : le compteur sur `CLK_125M` tourne en
+> réalité — la lecture à 0 venait d'une **erreur d'adresse VJTAG** (`drscan 5` au lieu de
+> `drscan 4 8+vir` sur un hub mono-nœud). Voir
+> [`rapport-correction-vjtag.md`](rapport-correction-vjtag.md).
+
 > **Le chiffre.** Les **24 octets** de la config 125 MHz (MINT 25, N 20, entrée 100 MHz) sont
 > écrits par I2C dans l'IDT8NxQ001 (0x6E) : le FSM atteint l'état **5 (S_DONE)** — la séquence est
 > allée au bout. Mais le **compteur sur `CLK_125M` reste à 0** : l'horloge n'est pas repartie.

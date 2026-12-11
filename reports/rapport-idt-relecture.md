@@ -1,5 +1,10 @@
 # Après l'écriture, les registres de l'IDT n'ont pas bougé — NVM vide, écriture non prise
 
+> **Correction (round 24).** Ce résultat est **invalidé** : le compteur sur `CLK_125M` tourne en
+> réalité — la lecture à 0 venait d'une **erreur d'adresse VJTAG** (`drscan 5` au lieu de
+> `drscan 4 8+vir` sur un hub mono-nœud). Voir
+> [`rapport-correction-vjtag.md`](rapport-correction-vjtag.md).
+
 > **Le chiffre.** Relus avec l'adresse VJTAG corrigée (nœud 0), les **24 registres** de
 > l'IDT8NxQ001 donnent : `MINT = 0` (les octets 0-3), `N = 4` (l'octet 12), et un motif
 > `5/4/5` aux octets 4, 12, 20. Les octets écrits (`0x32`, `0x14`) sont **absents** : la

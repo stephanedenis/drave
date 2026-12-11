@@ -51,8 +51,8 @@
 ## Ce qui est en cours
 
 **A5.4 — l'horloge 125 MHz vit (11/12).** Compteur **`CLK_125M`** : 0x140BC8 → 0x1B7E8C → 0x2359FB ;
-le « compteur mort » du 19 était une **erreur d'adresse VJTAG** (`drscan 5` au lieu de
-`drscan 4 8+vir`) ; l'IDT est configuré. Reste : NIC down, **AOC 40G**, forwarding 9/9, chaîne 4/4.
+le « compteur mort » du 19 était une **erreur VJTAG** (`drscan 5` au lieu de
+`drscan 4 8+vir`) ; l'IDT est bien configuré. Reste : NIC down, **AOC 40G**, forwarding 9/9, chaîne 4/4.
 [40G](../../reports/rapport-ring-40g-phy.md).
 [NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
 

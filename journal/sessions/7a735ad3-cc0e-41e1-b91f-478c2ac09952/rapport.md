@@ -9,12 +9,12 @@
 | Début | 2026-12-10 12:35 |
 | Durée | 27.7 h |
 | Tours | 28 |
-| Messages | 593 |
-| Appels d'outils | 576 |
+| Messages | 595 |
+| Appels d'outils | 578 |
 | Fichiers touchés | 13 |
-| Commandes | 481 |
+| Commandes | 483 |
 | Sous-agents | 0 |
-| Commits | 45 |
+| Commits | 47 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -1117,17 +1117,19 @@ Le goal reste **actif** : la chaîne causale est solide (IDT → 125 MHz → res
 
 ### Tour 28 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
 
-*5 appels d'outils.* Actions notables :
+*7 appels d'outils.* Actions notables :
 
 - web_fetch
 - bash — Probe the VIR with the node address 1
 - bash — Read the counter three times to see if the clock runs
 - bash — Write the clock correction fiche and update the state
 - bash — Trim and commit the clock correction
+- bash — Add the invalidation notes to the old fiches
+- bash — Stage the state with the corrected fiches and commit
 
 **Synthèse produite :**
 
-⏵ **CORRECTION MAJEURE** : le compteur tourne (0x140BC8 → 0x1B7E8C → 0x2359FB) — l'horloge 125 MHz est **vivante** ; le « compteur mort » était une erreur de lecture VJTAG !
+⏵ J'ajoute la note d'invalidation aux fiches des rounds 19-24 (la chaîne « horloge morte ») et je commite
 
 ## 3. Travail accompli
 
@@ -1191,7 +1193,7 @@ Le goal reste **actif** : la chaîne causale est solide (IDT → 125 MHz → res
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 441 autres
+- … et 443 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1383,5 +1385,7 @@ Le goal reste **actif** : la chaîne causale est solide (IDT → 125 MHz → res
 - cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && cp ~/fpga-work/idtw/ring_top.v rtl/idt_write.sv && sed 's|ring_top.v|../rtl/idt_write.sv|; s|ring_t
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && cp ~/fpga-work/idtw/ring_top.v rtl/idt_write.sv && git add rtl/idt_write.sv && git commit -F - <<'E
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib note = "> **Correction (round 24).** Ce résultat est **invalidé** : le co
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 
