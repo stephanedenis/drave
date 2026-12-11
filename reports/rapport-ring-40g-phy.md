@@ -148,6 +148,11 @@ s'applique pas en script).
 
 Trois tests négatifs de plus, puis le test décisif.
 
+> **Correction (12 h 40).** Le rapport de fit du design de loopback indique
+> **« Serializer Loopback : Off »** : le loopback PMA n'était **pas engagé**. Ce test est donc
+> **invalide** ; il ne prouve pas que la PCS ne s'aligne pas avec son propre TX. L'hypothèse
+> « la PCS n'est pas initialisée » reste une **hypothèse**, pas un fait.
+
 - **Polarité RX inversée** (`pcs10g_rx_rx_polarity_inv = invert_enable`) : `local_fault = 1`,
   deskew 0 — la polarité d'origine est correcte.
 - **Ordre des voies inversé** (TX/RX 0↔3, 1↔2) : `local_fault = 1` — l'ordre d'origine est correct.

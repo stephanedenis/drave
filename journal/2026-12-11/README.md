@@ -5,13 +5,13 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**6 commits** · **1 session(s)** · **2 thème(s)**
+**7 commits** · **1 session(s)** · **2 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
-| distribue | 4 | [distribue.md](distribue.md) |
+| distribue | 5 | [distribue.md](distribue.md) |
 | mesures | 2 | [mesures.md](mesures.md) |
 
 ## Sessions DSH
@@ -30,6 +30,7 @@
 | 10:45 | `6dce53093` | A5.4 — le VJTAG se lit (USER1 + VIR) et la PHY 40G émet sur les deux ports (tx_lanes_stable=1, refclk T7/T6) ; le RX ne deskewe pas encore |
 | 11:03 | `a9ce1d6e8` | A5.4 — polarité RX inversée : négatif, la polarité d'origine était la bonne ; le RX ne deskewe toujours pas |
 | 11:42 | `d7051dbfa` | A5.4 — loopback série : la PCS ne s'aligne pas même avec son propre TX ; c'est l'initialisation par le bus `status` qui manque |
+| 12:16 | `43d481537` | A5.4 — un lecteur de registres `status` (VJTAG IR=3) : 0x000 = 0x00E01400, écriture sans effet ; le mux VIR=7 reste à corriger |
 
 ## Le récit de la journée (écrit à la main)
 

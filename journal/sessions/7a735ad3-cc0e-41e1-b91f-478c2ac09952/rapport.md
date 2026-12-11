@@ -9,12 +9,12 @@
 | Début | 2026-12-10 12:35 |
 | Durée | 23.7 h |
 | Tours | 10 |
-| Messages | 364 |
-| Appels d'outils | 384 |
+| Messages | 365 |
+| Appels d'outils | 385 |
 | Fichiers touchés | 10 |
-| Commandes | 304 |
+| Commandes | 305 |
 | Sous-agents | 0 |
-| Commits | 13 |
+| Commits | 14 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -410,7 +410,7 @@ C'est un changement de diagnostic important : jusque-là on cherchait côté NIC
 
 ### Tour 10 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [838 caractères tronqués]
 
-*15 appels d'outils.* Actions notables :
+*16 appels d'outils.* Actions notables :
 
 - bash — Inspect the example's status register usage
 - web_search
@@ -426,11 +426,11 @@ C'est un changement de diagnostic important : jusque-là on cherchait côté NIC
 - bash — Read the MAC config and direct status after the write
 - bash — Record the status reader result
 - bash — Read the current state text
-- … et 1 autres
+- … et 2 autres
 
 **Synthèse produite :**
 
-⏵ Le lecteur de registres fonctionne (`0x000 = 0x00E01400`) ; je consigne et je clôture le round
+⏵ Correction importante : le rapport de fit dit « Serializer Loopback: Off » — le test de loopback du round 5 était invalide
 
 ## 3. Travail accompli
 
@@ -491,7 +491,7 @@ C'est un changement de diagnostic important : jusque-là on cherchait côté NIC
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 264 autres
+- … et 265 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -651,5 +651,6 @@ C'est un changement de diagnostic important : jusque-là on cherchait côté NIC
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md") t = p.read_text() t = t.rep
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/\*\*RX non deskewé\*\* (polarité inversée : pire)/**RX non deskewé** (polarité inversée)/' docs/
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/Deux ports : fit refusé\./Deux ports : refusé./' docs/pilotage/en-cours.md && python3 tools/veri
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib  def repl(path, old, new):     p = pathlib.Path(path)     t = p.read_text
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib  def repl(path, old, new):     p = pathlib.Path(path)     t = p.read_text
 

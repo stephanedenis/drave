@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (4)
+## Commits du jour (5)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -12,6 +12,7 @@
 | 08:54 | `092f26e89` | A5.4 — trois bitstreams 40G (un port, deux ports, reconfig) programmés sur 4/4 cartes, toujours 0/2 liens : la NIC reste Disabled, l'AOC est à vérifier | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+9) |
 | 09:25 | `dbc43bc02` | A5.4 — le registre d'état VJTAG est en place (marqueur 0xA5A5) mais le protocole du hub n'est pas lu ; la liaison 40G reste down (0/2) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+7) |
 | 11:42 | `d7051dbfa` | A5.4 — loopback série : la PCS ne s'aligne pas même avec son propre TX ; c'est l'initialisation par le bus `status` qui manque | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+9) |
+| 12:16 | `43d481537` | A5.4 — un lecteur de registres `status` (VJTAG IR=3) : 0x000 = 0x00E01400, écriture sans effet ; le mux VIR=7 reste à corriger | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+9) |
 
 ## Sessions actives ce jour
 

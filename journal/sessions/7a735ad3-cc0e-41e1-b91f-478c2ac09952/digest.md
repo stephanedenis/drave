@@ -7503,3 +7503,24 @@ inversés : négatifs. Deux ports : refusé. [40G](../../reports/rapport-ring-40
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\n\ndef repl(path, old, new):\n    p = pathlib.Path(path)\n    t = p.read_text()\n    assert old in t, f\"absent dans {path}: {old[:60]!r}\"\n    p.write_text(t.replace(old, new, 1))\n\nrepl(\"docs/pi … [3388 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 1997 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 43d481537] A5.4 — un lecteur de registres `status` (VJTAG IR=3) : 0x000 = 0x00E01400, écriture sans effet ; le mux VIR=7 reste à corriger
+ 12 files changed, 411 insertions(+), 25 deletions(-)
+43d481537 A5.4 — un lecteur de registres `status` (VJTAG IR=3) : 0x000 = 0x00E01400, écriture sans effet ; le mux VIR=7 reste à corriger
+d7051dbfa A5.4 — loopback série : la PCS ne s'aligne pas même avec son propre TX ; c'est l'initialisation par le bus `status` qui manque
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Correction importante : le rapport de fit dit « Serializer Loopback: Off » — le test de loopback du round 5 était invalide
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\n\ndef repl(path, old, new):\n    p = pathlib.Path(path)\n    t = p.read_text()\n    assert old in t, f\"absent dans {path}: {old[:60]!r}\"\n    p.write_text(t.replace(old, new, 1))\n\nrepl(\"reports … [2247 caractères tronqués]`

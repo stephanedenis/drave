@@ -50,9 +50,9 @@
 
 ## Ce qui est en cours
 
-**A5.4 — PHY 40G émet, PCS non alignée (11/12).** NIC 2/2 down ; rig 4/4 JTAG. **VJTAG lu** :
-**`tx_lanes_stable=1`** sur **QSFP0/1** (refclk **T7/T6**) ; **RX non deskewé** ; **lecteur
-`status`** en place — 0x000 = **0x00E01400**, écriture sans effet, VIR=7 à corriger. Deux ports :
+**A5.4 — PHY 40G émet, PCS non alignée (11/12).** NIC down ; rig 4/4 JTAG. **VJTAG lu** :
+**`tx_lanes_stable=1`** sur **QSFP0/1** (**T7/T6**) ; **RX non deskewé** (loopback invalide) ; **lecteur
+`status`** posé — 0x000 = **0x00E01400**, écriture sans effet, VIR=7 à corriger. Deux ports :
 refusé. [40G](../../reports/rapport-ring-40g-phy.md).
 [NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
 
