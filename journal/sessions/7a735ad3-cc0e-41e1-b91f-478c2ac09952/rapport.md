@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 29.7 h |
-| Tours | 38 |
-| Messages | 670 |
-| Appels d'outils | 633 |
+| Durée | 29.8 h |
+| Tours | 39 |
+| Messages | 675 |
+| Appels d'outils | 636 |
 | Fichiers touchés | 13 |
-| Commandes | 538 |
+| Commandes | 541 |
 | Sous-agents | 0 |
-| Commits | 63 |
+| Commits | 64 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -99,6 +99,8 @@
 **Tour 37** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 38** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 39** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -1462,7 +1464,34 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 
 **Synthèse produite :**
 
-⏵ **Le chemin MIF est mort** : écriture du loopback 0x61 = 1, relecture → **0** — les zéros du MIF n'étaient pas des valeurs !
+⏵ Round 34 : **le chemin MIF est mort** — l'écriture du loopback n'est pas relue, les zéros du MIF sont **invalidés**
+
+**Le test** : le design `e40mif` écrit le **loopback PMA** (`0x61 = 1`) via le `reconfig_mgmt` du contrôleur, puis le relit. Résultat : **`0`** — alors que le loopback devrait rendre `1`. Le statut reste `0xA5A50004`.
+
+**La conséquence majeure** : **toutes les lectures MIF des rounds précédents sont invalidées** — `PLL locked = 0`, `signal detect = 0`, `lock to data/ref = 0`. C'était le **chemin**, pas les valeurs. La fiche du round 29 porte désormais la note de correction.
+
+**Ce qui reste valide** (indépendant du MIF) :
+- le **`tls = 0`** — la sortie **directe** de l'IP, une vraie mesure ;
+- le **refclk 644 MHz vivant** — le compteur LVDS sur les broches ;
+- les trois standards IO → `tls=0` (les designs, la sortie directe).
+
+**Ce que ça change** : on ne peut plus dire « le PMA ne verrouille pas parce que le MIF dit PLL locked 0 » — le MIF est aveugle. En revanche, `tls = 0` **reste** un fait : le PMA ne verrouille pas.
+
+**La suite** : **corriger le chemin de reconfig** — le protocole `waitrequest`/`readdata` du `alt_xcvr_reconfig`, le module `user_reconfig_access` de l'exemple, ou le branchement du bridge du status sur le contrôleur. Sans MIF fiable, le PMA reste aveugle.
+
+**Commité** (`8084d1a0b`) : fiche, JSON, note de correction, backlog, roadmap, `en-cours` à 1 996 mots ; revue et tableaux verts. Le goal reste **actif** — et le prochain levier est le **chemin de reconfiguration**, pas une nouvelle mesure du PMA.
+
+### Tour 39 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*3 appels d'outils.* Actions notables :
+
+- bash — Read the full user_reconfig_access interface
+- bash — Write the reconfig path analysis and update the state
+- bash — Trim and commit the reconfig path analysis
+
+**Synthèse produite :**
+
+⏵ Round 35 : analyse du `user_reconfig_access` — c'est un **passe-plat + arbitre**, pas un traducteur d'adresses ; je consigne le plan
 
 ## 3. Travail accompli
 
@@ -1526,7 +1555,7 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 498 autres
+- … et 501 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1737,4 +1766,5 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 

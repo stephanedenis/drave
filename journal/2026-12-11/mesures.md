@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (16)
+## Commits du jour (17)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -24,10 +24,11 @@
 | 17:32 | `b4de11578` | A5.4 — le 2.5-V PCML ne change rien : tls=0 persiste, le standard IO n'est pas la cause | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+13) |
 | 17:44 | `1046bfda2` | A5.4 — trois standards IO du refclk (1.5-V/2.5-V PCML, LVDS) : meme tls=0, le standard est elimine | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+13) |
 | 18:00 | `c9ded5653` | A5.4 — recalibration PMA via le reconfig : le FSM tourne, tls=0 inchange | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+13) |
+| 18:17 | `8084d1a0b` | A5.4 — le chemin MIF est mort : l'ecriture du loopback 0x61 n'est pas relue, les 0 du MIF sont invalides | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+14) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 29.7 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 29.8 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -36,6 +37,7 @@
 - [reports/rapport-i2c-qsfp.md](../../reports/rapport-i2c-qsfp.md)
 - [reports/rapport-idt-config.md](../../reports/rapport-idt-config.md)
 - [reports/rapport-idt-datasheet.md](../../reports/rapport-idt-datasheet.md)
+- [reports/rapport-mif-path.md](../../reports/rapport-mif-path.md)
 - [reports/rapport-mif-zero.md](../../reports/rapport-mif-zero.md)
 - [reports/rapport-pcml-25.md](../../reports/rapport-pcml-25.md)
 - [reports/rapport-qsfp-id.md](../../reports/rapport-qsfp-id.md)

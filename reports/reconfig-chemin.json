@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-11",
+  "module": "intelFPGA/.../com_design_ex/user_reconfig_access.sv (plaintext)",
+  "interface": {
+    "avmm": "adresse 8 bits, read/write, writedata/readdata 32, waitrequest",
+    "reconfig_master": "second maitre (Nios) : adresse 7 bits, read/write",
+    "reconfig_mgmt": "maitre vers le controleur (adresse 7 bits, readdata, waitrequest)",
+    "busy": "rc_mgmt_busy_from/to (arbitrage), from_reconfig_mgmt_reconfig_mgmt_busy",
+    "autres": "seq_pcs_mode, kr_done, tsd_vals, ctrain_*, dfe_*, user_request"
+  },
+  "analyse": "le module est un passe-plat (adresse utilisateur 8 bits -> bas 7 bits) + arbitre (busy/grant) + gestion KR4/DFE ; il ne traduit PAS les adresses (6/34/97 du mgmt_memory_map sont le niveau Nios)",
+  "constat": "notre FSM attaque directement le reconfig_mgmt du controleur sans arbitrage ni verification du busy ; les lectures/ecritures rendent 0",
+  "hypotheses": ["le controleur exige un timing waitrequest/readdata particulier (peut-etre un readdatavalid absent de notre FSM)", "l'ecriture est ignoree si le controleur est busy (reconfig_busy=0 dans le statut, mais le busy du MIF peut differer)", "l'adresse brute du loopback n'est peut-etre pas 0x61"],
+  "suite": "integrer user_reconfig_access (avmm + to_reconfig_mgmt + busy) dans le design e40, ou verifier le timing du reconfig_mgmt avec le module comme reference"
+}

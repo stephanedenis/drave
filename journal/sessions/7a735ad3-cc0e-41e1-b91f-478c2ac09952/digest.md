@@ -12919,3 +12919,103 @@ en-cours · 1996 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-mif-path.md reports/mif-path.json reports/rapport-m … [1124 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 8084d1a0b] A5.4 — le chemin MIF est mort : l'ecriture du loopback 0x61 n'est pas relue, les 0 du MIF sont invalides
+ 17 files changed, 238 insertions(+), 25 deletions(-)
+ create mode 100644 reports/mif-path.json
+ create mode 100644 reports/rapport-mif-path.md
+8084d1a0b A5.4 — le chemin MIF est mort : l'ecriture du loopback 0x61 n'est pas relue, les 0 du MIF sont invalides
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 34 : **le chemin MIF est mort** — l'écriture du loopback n'est pas relue, les zéros du MIF sont **invalidés**
+
+**Le test** : le design `e40mif` écrit le **loopback PMA** (`0x61 = 1`) via le `reconfig_mgmt` du contrôleur, puis le relit. Résultat : **`0`** — alors que le loopback devrait rendre `1`. Le statut reste `0xA5A50004`.
+
+**La conséquence majeure** : **toutes les lectures MIF des rounds précédents sont invalidées** — `PLL locked = 0`, `signal detect = 0`, `lock to data/ref = 0`. C'était le **chemin**, pas les valeurs. La fiche du round 29 porte désormais la note de correction.
+
+**Ce qui reste valide** (indépendant du MIF) :
+- le **`tls = 0`** — la sortie **directe** de l'IP, une vraie mesure ;
+- le **refclk 644 MHz vivant** — le compteur LVDS sur les broches ;
+- les trois standards IO → `tls=0` (les designs, la sortie directe).
+
+**Ce que ça change** : on ne peut plus dire « le PMA ne verrouille pas parce que le MIF dit PLL locked 0 » — le MIF est aveugle. En revanche, `tls = 0` **reste** un fait : le PMA ne verrouille pas.
+
+**La suite** : **corriger le chemin de reconfig** — le protocole `waitrequest`/`readdata` du `alt_xcvr_reconfig`, le module `user_reconfig_access` de l'exemple, ou le branchement du bridge du status sur le contrôleur. Sans MIF fiable, le PMA reste aveugle.
+
+**Commité** (`8084d1a0b`) : fiche, JSON, note de correction, backlog, roadmap, `en-cours` à 1 996 mots ; revue et tableaux verts. Le goal reste **actif** — et le prochain levier est le **chemin de reconfiguration**, pas une nouvelle mesure du PMA.
+
+
+## Tour 39
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 35/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 35 : je lis l'interface complète du `user_reconfig_access` (le module de l'exemple) pour brancher le chemin de reconfig
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/com_design_ex; sed -n '76,135p' $D/user_reconfig_access.sv; echo '--- params/import ---'; grep -n 'import\\|include\\|mgmt_memory_map' $D/user_reconfig_access.sv | head -5", "description": "Read the full user_reconfig_ac … [16 caractères tronqués]`
+
+  ```
+) (
+   input 		  clk,
+   input 		  reset,
+
+   input 		  rc_mgmt_busy_from_reconfig_master, // uses this to gate grant for user access
+//   input 	     reconfig_rc_pending_from_arbiter, // this may be used to see if there are any pending request from the arbiter
+
+   
+   output reg 		  rc_mgmt_busy_to_arbiter, // will assert this if user requests access to reconfig controller
+
+   input [CHANNELS*6-1:0] seq_pcs_mode, // for checking if any pending LT or AN sequence is active on any phy before granting user reconfig control
+
+
+   input [7:0] 		  avmm_address,
+   input 		  avmm_read,
+   input 		  avmm_write,
+   input [31:0] 	  avmm_writedata,
+   output reg [31:0] 	  avmm_readdata,
+   output reg 		  avmm_waitrequest,
+   
+
+   // AVMM reconfig_master interface (Slave)
+   input [6:0] 		  from_reconfig_master_avmm_address,
+   input 		  from_reconfig_master_avmm_read,
+   input 		  from_reconfig_master_avmm_write,
+   input [31:0] 	  from_reconfig_master_avmm_writedata,
+   output reg [31:0] 	  to_reconfig_master_avmm_readdata,
+   output reg 		  to_reconfig_master_avmm_waitrequest, 
+   
+   // AVMM xcvr reconfig controller (Master)
+   output reg [6:0] 	  to_reconfig_mgmt_address,
+   output reg 		 
+… [1430 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 35 : analyse du `user_reconfig_access` — c'est un **passe-plat + arbitre**, pas un traducteur d'adresses ; je consigne le plan
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/reconfig-chemin.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"module\": \"intelFPGA/.../com_design_ex/user_reconfig_access.sv (plaintext)\",\n  \"interface\": {\n    \"avmm\": \"adresse 8 bits, read/write, writedata … [5514 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2002 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"`user_reconfig_access` = passe-plat + arbitre\", \"`user_reconfig_access` = passe-plat/arbitre\")\nt = t.replace(\ … [1516 caractères tronqués]`
