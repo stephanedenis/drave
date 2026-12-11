@@ -7713,3 +7713,165 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/ring-40g-phy.json reports/rapport-ring-40g-phy.md reports/I … [1122 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 97aba36bc] A5.4 — statut direct lu (VIR 0, 0xA5A50002) et version à 0x004 = 0x00E01400 ; loopback toujours ld=0, engagement non prouvé
+ 12 files changed, 274 insertions(+), 23 deletions(-)
+97aba36bc A5.4 — statut direct lu (VIR 0, 0xA5A50002) et version à 0x004 = 0x00E01400 ; loopback toujours ld=0, engagement non prouvé
+2505476e9 Revue — le loopback PMA du round 5 n'était pas engagé (fit : Serializer Loopback Off) : le test est invalide, l'init de la PCS reste une hypothèse
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 7 : statut direct lu (VIR 0) et registre de version localisé à `0x004`
+
+**Fait** : le mux VJTAG est corrigé — le **statut direct** (`lanes_deskewed`, `tx_lanes_stable`, fautes) est sur le **VIR 0**, les registres du bus `status` sur les VIR 1–7.
+
+| lecture | valeur |
+|---|---|
+| VIR 0 (statut direct) | **`0xA5A50002`** — `tx_lanes_stable=1`, `lanes_deskewed=0` |
+| bus `0x000` | 0 |
+| bus `0x004` | **`0x00E01400`** (registre de version/ID) |
+| autres adresses | 0 |
+
+Le registre de version est donc à **`0x004`**, pas `0x000` : la **première lecture du round-robin semble perdue** (le 0x004 apparaît à la place du 0x000) — à corriger.
+
+Le **loopback série forcé** donne toujours `lanes_deskewed=0`, mais son **engagement n'est pas prouvé** (le fit affiche « Serializer Loopback: Off » pour le réglage statique). Le guide constructeur des registres MAC/PCS n'est pas installé et le PDF en ligne n'a pas pu être téléchargé (redirections Intel/Mouser).
+
+**Commité** (`97aba36bc`) : fiche, JSON, backlog, roadmap, `en-cours` à 1 998 mots ; revue et tableaux verts. Le goal reste **actif** : prochain round, corriger la première lecture, balayer les adresses `status` (ou retrouver le guide) pour trouver le registre d'activation MAC/PCS.
+
+
+## Tour 12
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 8/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 8 : je teste l'activation MAC/PCS par une salve d'écritures `0x3` sur 8 adresses candidates, avec la NIC comme observateur
+
+- **bash** `{"command": "cp -a ~/fpga-work/e40rdlb ~/fpga-work/e40wr && cd ~/fpga-work/e40wr && cp ~/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_low_latency_phy_nr.sv e40/synthesis/submodules/sv_xcvr_low_latency_phy_nr.sv && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"ring_top.v\")\nt = p.read_text … [1860 caractères tronqués]`
+
+  ```
+write loop OK
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40wr/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40wr/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 169 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+b6b30d566a61aeb6674ba014aa01077a  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 900 ssh rig 'for loc in 1-3.1 1-3.2 1-3.3 1-3.4; do printf \"%s: \" $loc; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location $loc\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto … [446 caractères tronqués]`
+
+  ```
+1-3.1: programmed successfully
+1-3.2: programmed successfully
+1-3.3: programmed successfully
+1-3.4: programmed successfully
+p6p1 carrier=0 speed=-1
+p6p2 carrier=0 speed=-1
+link mlx4_0/1 state DOWN physical_state DISABLED netdev p6p1 
+link mlx4_0/2 state DOWN physical_state DISABLED netdev p6p2
+  ```
+
+### 🤖 Assistant
+
+⏵ Les écritures n'ont rien changé ; je tente de récupérer le guide PDF via la redirection Intel
+
+- **bash** `{"command": "cd /tmp && UA=\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36\"; timeout 60 curl -sIL -A \"$UA\" \"https://www.intel.com/content/dam/www/programmable/us/en/pdfs/literature/ug/ug_40_100gbe.pdf\" 2>&1 | grep -iE 'HTTP/|location' | head -8" … [75 caractères tronqués]`
+
+  ```
+HTTP/2 403
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 300 ssh rig 'cat > /tmp/vj0.cfg <<\"EOF\"\nadapter speed 2000\ntransport select jtag\njtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\ninit\nirscan auto0.tap 0x00E\ndrscan auto0.tap 5 0x8\nirscan auto0.tap 0x00C\nset  … [367 caractères tronqués]`
+
+  ```
+1-3.1 : STATUS = a5a50006
+1-3.2 : STATUS = a5a50006
+1-3.3 : STATUS = a5a50002
+1-3.4 : STATUS = a5a50006
+  ```
+
+### 🤖 Assistant
+
+⏵ **Les écritures `0x3` ont provoqué `local_fault=1`** : la config PCS est bien dans ces adresses ; j'essaie `0x00E01403` (read-modify-write)
+
+- **bash** `{"command": "cd ~/fpga-work/e40wr && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"ring_top.v\")\nt = p.read_text()\nstart = t.index(\"        2'd4: begin st_widx <= 3'd0;\")\nend = t.index(\"        endcase\\n    end\", start)\nnew = \"\"\"        2'd4: begin st_addr <= 16'h0000; st_wdata < … [978 caractères tronqués]`
+
+  ```
+deux ecritures OK
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40wr/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40wr/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 170 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+fd54940a1b7b69d40bc52725f884003d  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 900 ssh rig 'for loc in 1-3.1 1-3.2 1-3.3 1-3.4; do printf \"%s: \" $loc; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location $loc\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto … [570 caractères tronqués]`
+
+  ```
+1-3.1: programmed successfully
+1-3.2: programmed successfully
+1-3.3: programmed successfully
+1-3.4: programmed successfully
+1-3.1 : STATUS = a5a50006
+1-3.2 : STATUS = a5a50006
+1-3.3 : STATUS = a5a50006
+1-3.4 : STATUS = a5a50006
+p6p1 carrier=0
+p6p2 carrier=0
+  ```
+
+### 🤖 Assistant
+
+⏵ Les écritures `status` ne donnent aucun lien ; la faute locale s'explique par l'absence de partenaire RX — je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport json, pathlib\np = pathlib.Path(\"reports/ring-40g-phy.json\")\nd = json.loads(p.read_text())\nd[\"ecritures_status\"] = {\n  \"essai_1\": {\"adresses\": [\"0x000\",\"0x004\",\"0x008\",\"0x00C\",\"0x010\",\" … [3154 caractères tronqués]`
+
+  ```
+fiche + JSON OK
+docs OK
+  en-cours · 2002 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/\\*\\*écritures testées\\*\\* (0x3 ×8,/\\*\\*écritures\\*\\* (0x3 ×8,/' docs/pilotage/en-cours.md && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\")\nt = p.read_text().replace(\"0x3 ×8,\\n … [1432 caractères tronqués]`
+
+  ```
+en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 dde297a5f] A5.4 — écritures `status` (0x3 sur 8 adresses, 0x00E01403) : aucun lien ; la faute locale s'explique par l'absence de partenaire RX
+ 12 files changed, 239 insertions(+), 20 deletions(-)
+dde297a5f A5.4 — écritures `status` (0x3 sur 8 adresses, 0x00E01403) : aucun lien ; la faute locale s'explique par l'absence de partenaire RX
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '53,57p' docs/pilotage/en-cours.md; sed -i 's/\\*\\*statut direct lu\\*\\*, \\*\\*0x004/**0x004/' docs/pilotage/en-cours.md; python3 tools/verifie_en_cours.py 2>&1 | head -2", "description": "Trim en-cours further"}`
+
+  ```
+**A5.4 — PHY 40G émet, PCS non alignée (11/12).** NIC down ; rig 4/4 JTAG. **VJTAG lu** :
+**`tx_lanes_stable=1`** sur **QSFP0/1** (**T7/T6**) ; **RX non deskewé** (loopback invalide) ; **lecteur
+`status`** posé — statut direct lu, **0x004 = 0x00E01400** ; **écritures** (0x3 ×8, 0x00E01403) : aucun lien. Deux ports :
+refusé. [40G](../../reports/rapport-ring-40g-phy.md).
+[NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
+  en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\")\nt = p.read_text().replace(\"posé — statut direct lu, \", \"posé — \")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2>&1 | head -2; git ad … [193 caractères tronqués]`

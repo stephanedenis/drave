@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 24.0 h |
-| Tours | 11 |
-| Messages | 376 |
-| Appels d'outils | 396 |
+| Durée | 24.5 h |
+| Tours | 12 |
+| Messages | 388 |
+| Appels d'outils | 406 |
 | Fichiers touchés | 10 |
-| Commandes | 312 |
+| Commandes | 322 |
 | Sous-agents | 0 |
-| Commits | 15 |
+| Commits | 17 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -45,6 +45,8 @@
 **Tour 10** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [558 caractères tronqués]
 
 **Tour 11** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [558 caractères tronqués]
+
+**Tour 12** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [558 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -463,7 +465,41 @@ Une écriture de `0x3` (bits TX/RX enable supposés) à `0x000` **ne change pas*
 
 **Synthèse produite :**
 
-⏵ Le statut direct se lit (`0xA5A50002`) ; le registre de version est à `0x004` — je consigne et je clôture
+⏵ Round 7 : statut direct lu (VIR 0) et registre de version localisé à `0x004`
+
+**Fait** : le mux VJTAG est corrigé — le **statut direct** (`lanes_deskewed`, `tx_lanes_stable`, fautes) est sur le **VIR 0**, les registres du bus `status` sur les VIR 1–7.
+
+| lecture | valeur |
+|---|---|
+| VIR 0 (statut direct) | **`0xA5A50002`** — `tx_lanes_stable=1`, `lanes_deskewed=0` |
+| bus `0x000` | 0 |
+| bus `0x004` | **`0x00E01400`** (registre de version/ID) |
+| autres adresses | 0 |
+
+Le registre de version est donc à **`0x004`**, pas `0x000` : la **première lecture du round-robin semble perdue** (le 0x004 apparaît à la place du 0x000) — à corriger.
+
+Le **loopback série forcé** donne toujours `lanes_deskewed=0`, mais son **engagement n'est pas prouvé** (le fit affiche « Serializer Loopback: Off » pour le réglage statique). Le guide constructeur des registres MAC/PCS n'est pas installé et le PDF en ligne n'a pas pu être téléchargé (redirections Intel/Mouser).
+
+**Commité** (`97aba36bc`) : fiche, JSON, backlog, roadmap, `en-cours` à 1 998 mots ; revue et tableaux verts. Le goal reste **actif** : prochain round, corriger la première lecture, balayer les adresses `status` (ou retrouver le guide) pour trouver le registre d'activation MAC/PCS.
+
+### Tour 12 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [838 caractères tronqués]
+
+*10 appels d'outils.* Actions notables :
+
+- bash — Build the 8-address write-enable test design
+- bash — Program all cards with the enable writes and check the NIC
+- bash — Follow the Intel PDF redirect chain
+- bash — Read the direct statuses after the enable burst
+- bash — Build the read-modify-write enable design
+- bash — Program the RMW design and check statuses and NIC
+- bash — Record the write-burst negative
+- bash — Trim and commit the write-burst negative
+- bash — Trim en-cours further
+- bash — Trim to budget and amend
+
+**Synthèse produite :**
+
+⏵ Les écritures `status` ne donnent aucun lien ; la faute locale s'explique par l'absence de partenaire RX — je consigne
 
 ## 3. Travail accompli
 
@@ -524,7 +560,7 @@ Une écriture de `0x3` (bits TX/RX enable supposés) à `0x000` **ne change pas*
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 272 autres
+- … et 282 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -687,4 +723,6 @@ Une écriture de `0x3` (bits TX/RX enable supposés) à `0x000` **ne change pas*
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib  def repl(path, old, new):     p = pathlib.Path(path)     t = p.read_text
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib  def repl(path, old, new):     p = pathlib.Path(path)     t = p.read_text
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/\*\*écritures testées\*\* (0x3 ×8,/\*\*écritures\*\* (0x3 ×8,/' docs/pilotage/en-cours.md && pyt
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md") t = p.read_text().replace("
 

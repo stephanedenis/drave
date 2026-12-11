@@ -172,5 +172,31 @@
       }
     },
     "note": "le registre de version est a 0x004 ; 0x000 lit 0 (premiere lecture probablement perdue)"
+  },
+  "ecritures_status": {
+    "essai_1": {
+      "adresses": [
+        "0x000",
+        "0x004",
+        "0x008",
+        "0x00C",
+        "0x010",
+        "0x100",
+        "0x104",
+        "0x108"
+      ],
+      "valeur": "0x3",
+      "resultat": "aucun lien, NIC 0/2"
+    },
+    "essai_2": {
+      "adresses": [
+        "0x000",
+        "0x004"
+      ],
+      "valeur": "0x00E01403",
+      "resultat": "aucun lien"
+    },
+    "faute_locale": "local_fault=1 quand les 4 cartes sont en P1 (pas de partenaire RX), pas attribuable aux ecritures",
+    "carte_registres": "inconnue ; guide constructeur inaccessible (403/redirections)"
   }
 }

@@ -5,20 +5,20 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**8 commits** · **1 session(s)** · **2 thème(s)**
+**10 commits** · **1 session(s)** · **2 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
-| distribue | 5 | [distribue.md](distribue.md) |
-| mesures | 3 | [mesures.md](mesures.md) |
+| distribue | 6 | [distribue.md](distribue.md) |
+| mesures | 4 | [mesures.md](mesures.md) |
 
 ## Sessions DSH
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 24.0 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 24.5 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -32,6 +32,8 @@
 | 11:42 | `d7051dbfa` | A5.4 — loopback série : la PCS ne s'aligne pas même avec son propre TX ; c'est l'initialisation par le bus `status` qui manque |
 | 12:16 | `43d481537` | A5.4 — un lecteur de registres `status` (VJTAG IR=3) : 0x000 = 0x00E01400, écriture sans effet ; le mux VIR=7 reste à corriger |
 | 12:19 | `2505476e9` | Revue — le loopback PMA du round 5 n'était pas engagé (fit : Serializer Loopback Off) : le test est invalide, l'init de la PCS reste une hypothèse |
+| 12:33 | `97aba36bc` | A5.4 — statut direct lu (VIR 0, 0xA5A50002) et version à 0x004 = 0x00E01400 ; loopback toujours ld=0, engagement non prouvé |
+| 13:00 | `dde297a5f` | A5.4 — écritures `status` (0x3 sur 8 adresses, 0x00E01403) : aucun lien ; la faute locale s'explique par l'absence de partenaire RX |
 
 ## Le récit de la journée (écrit à la main)
 

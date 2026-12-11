@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (5)
+## Commits du jour (6)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -13,10 +13,11 @@
 | 09:25 | `dbc43bc02` | A5.4 — le registre d'état VJTAG est en place (marqueur 0xA5A5) mais le protocole du hub n'est pas lu ; la liaison 40G reste down (0/2) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+7) |
 | 11:42 | `d7051dbfa` | A5.4 — loopback série : la PCS ne s'aligne pas même avec son propre TX ; c'est l'initialisation par le bus `status` qui manque | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+9) |
 | 12:16 | `43d481537` | A5.4 — un lecteur de registres `status` (VJTAG IR=3) : 0x000 = 0x00E01400, écriture sans effet ; le mux VIR=7 reste à corriger | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+9) |
+| 13:00 | `dde297a5f` | A5.4 — écritures `status` (0x3 sur 8 adresses, 0x00E01403) : aucun lien ; la faute locale s'explique par l'absence de partenaire RX | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+9) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 24.0 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 24.5 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 

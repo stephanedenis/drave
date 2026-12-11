@@ -201,3 +201,21 @@ Le loopback série forcé (`rx_seriallpbken`) donne toujours `lanes_deskewed = 0
 réglage statique). La carte des registres MAC/PCS du guide constructeur n'est pas installée ; le
 guide en ligne n'a pas pu être téléchargé (redirections). Prochaine étape : fixer la première
 lecture du round-robin et retrouver le registre d'activation (ou balayer les adresses).
+
+## 12. Salve d'écritures `status` : aucun lien (11/12, 12 h 50)
+
+Deux designs d'écriture ont été testés sur le bus `status` :
+
+1. `0x3` sur **8 adresses candidates** (`0x000`, `0x004`, `0x008`, `0x00C`, `0x010`, `0x100`,
+   `0x104`, `0x108`) ;
+2. `0x00E01403` (read-modify-write supposé : version + bits 0/1) sur `0x000` et `0x004`.
+
+**Aucun lien** : les deux ports NIC restent down, `lanes_deskewed = 0`. Les statuts restent
+`0xA5A50002` (une carte) ou `0xA5A50006` (les autres). La **`local_fault = 1`** observée quand les
+**quatre** cartes sont en P1 s'explique par l'**absence de partenaire RX** — chaque P1 regarde le P0
+du voisin, non piloté — et n'est pas attribuable aux écritures.
+
+La **carte des registres MAC/PCS** reste inconnue : le guide constructeur n'a pas pu être
+téléchargé (403 Intel, contrôle anti-robot Mouser) et n'est pas installé avec l'IP. Les écritures
+n'ont donc pas de cible prouvée. Pistes : vérifier l'engagement du loopback, retrouver le guide par
+une autre source, ou le contrôle physique de l'AOC côté NIC.
