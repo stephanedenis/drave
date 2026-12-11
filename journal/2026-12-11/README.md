@@ -21,7 +21,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 30.3 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 30.4 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -68,7 +68,7 @@
 | 18:37 | `f0b4f8ded` | A5.4 — user_reconfig_access integre : la lecture retour du loopback est 0 aussi, le MIF est mort au controleur |
 | 18:41 | `125ade9a7` | A5.4 — les MIF de reconfiguration du Qsys : sequences d'opcodes, pas registres adressables |
 | 18:48 | `1108b4e9a` | A5.4 — sections du MIF canal : PMA et PCS (dont PCS10G), une sequence complete pas des registres |
-| 18:52 | `e87398d1f` | A5.4 — la carte de reconfiguration : groupes de 4 mots {opcode, masque, donnee, 0} |
+| 18:52 | `d5a89c7e6` | A5.4 — la carte de reconfiguration : groupes de 4 mots {opcode, masque, donnee, 0} |
 
 ## Le récit de la journée (écrit à la main)
 

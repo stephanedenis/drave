@@ -50,7 +50,7 @@
 
 ## Ce qui est en cours
 
-**A5.4 — refclk 644 vivant, MIF mort (11/12).** e40 : **tls=0**, 3 standards, recalibration vaine ; **MIF mort au contrôleur** ; le Qsys génère des **séquences MIF** et une **carte par masque**, pas des registres ; 125 MHz morte. Reste : NIC, **AOC 40G**, forwarding 9/9, chaîne 4/4.
+**A5.4 — refclk 644 vivant, MIF mort (11/12).** e40 : **tls=0**, 3 standards, recalibration vaine ; **MIF mort** ; le Qsys génère des **séquences MIF** et une **carte par masque** (24 × 0x3F), pas des registres ; 125 MHz morte. Reste : NIC, **AOC 40G**, forwarding 9/9, chaîne 4/4.
 [40G](../../reports/rapport-ring-40g-phy.md).
 [NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
 

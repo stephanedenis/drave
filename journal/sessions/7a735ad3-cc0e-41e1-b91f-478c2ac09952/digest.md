@@ -13596,3 +13596,127 @@ e87398d1f A5.4 — la carte de reconfiguration : groupes de 4 mots {opcode, masq
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**MIF mort au contrôleur** (0 même avec le module) ; le Qsys génère des **séquences MIF** (sections PMA/PCS) et un … [489 caractères tronqués]`
+
+  ```
+en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ create mode 100644 reports/rapport-map-reconfig.md
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 39 : **la carte de reconfiguration décodée** — des groupes `{opcode, masque, donnée, 0}`
+
+**La structure** de `reconfig_map_0.mif` (128 mots de 32 bits) : des **groupes de 4** — un opcode, un masque, une donnée, un zéro.
+
+| mots | opcode | masque | donnée |
+|---|---|---|---|
+| 0-3 | `0x2` | `0x1FFFFE1` | `0x3FFF3` |
+| 4-7 | `0x8` | `0x1FFFFE0` | `0x3FFF3` |
+| 8-11 | `0x9` | `0x1FFFFE0` | `0x3FFF3` |
+| 12-15 | `0xA` | `0x1FFFFE0` | `0x3FFF3` |
+| 16-31 | `0xB` (×4) | `0x418820` | `0x10C210` |
+| 32-63 | `0x3F` (×8) | `0x418820` | `0x10C210` |
+
+**Ce que cela dit** : c'est une **carte de configuration par masque**, pas une table de registres à lire. Les **opcodes** `0x2`-`0xB` et `0x3F` correspondent probablement aux **canaux/DPRIO** du contrôleur ; le `0x3F` (63) pourrait être un **canal global**. Le mot 3 est **toujours 0** — une constante de structure.
+
+**Le contrôle** : la structure est **régulière** (4 mots, mot 3 nul), les opcodes sont **distincts** (une progression) — ce n'est pas du bruit.
+
+**La suite** : **relier** ces opcodes/groupes au flux MIF (les sections PMA/PCS du `channel.mif`), ou chercher le **mode registre** du `alt_xcvr_reconfig`. Si aucun mode registre n'existe, **rejouer la séquence MIF générée** est la seule voie sans Nios.
+
+**Commité** (`e87398d1f`, amendé) : fiche, JSON, backlog, roadmap, `en-cours` à 1 998 mots ; revue et tableaux verts. Le goal reste **actif** — la compréhension du protocole de reconfiguration progresse (séquence + carte par masque), ce qui est la clé pour réveiller le PMA.
+
+
+## Tour 44
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 40/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 40 : je dumpe la fin de la carte (mots 60-127) pour compléter le décodage
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && sed -n '/CONTENT BEGIN/,/END/p' db/reconfig_map_0.mif | grep -E '^\\s*[0-9]+' | awk -F: '{a=$1+0; v=$2; gsub(/[ ;]/,\"\",v); if (a>=60) printf \"%3d %s\\n\", a, v}' | head -70", "description": "Dump the tail of the reconfig map"}`
+
+  ```
+60 00000000000000000000000000111111
+ 61 00000000010000011000100000100000
+ 62 00000000000001000011001000010000
+ 63 00000000000000000000000000000000
+ 64 00000000000000000000000000111111
+ 65 00000000010000011000100000100000
+ 66 00000000000001000011001000010000
+ 67 00000000000000000000000000000000
+ 68 00000000000000000000000000111111
+ 69 00000000010000011000100000100000
+ 70 00000000000001000011001000010000
+ 71 00000000000000000000000000000000
+ 72 00000000000000000000000000111111
+ 73 00000000010000011000100000100000
+ 74 00000000000001000011001000010000
+ 75 00000000000000000000000000000000
+ 76 00000000000000000000000000111111
+ 77 00000000010000011000100000100000
+ 78 00000000000001000011001000010000
+ 79 00000000000000000000000000000000
+ 80 00000000000000000000000000111111
+ 81 00000000010000011000100000100000
+ 82 00000000000001000011001000010000
+ 83 00000000000000000000000000000000
+ 84 00000000000000000000000000111111
+ 85 00000000010000011000100000100000
+ 86 00000000000001000011001000010000
+ 87 00000000000000000000000000000000
+ 88 00000000000000000000000000111111
+ 89 00000000010000011000100000100000
+ 90 00000000000001000011001000010000
+ 91 00000000000000000000000000000000
+ 92 0000000000000
+… [1314 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ La fin de la carte est **24 groupes identiques `0x3F`** — je complète la fiche et je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport json, pathlib\np = pathlib.Path(\"reports/map-reconfig.json\"); d = json.loads(p.read_text())\nd[\"groupes\"][\"32-127\"] = {\"opcode\": \"0x3F\", \"masque\": \"0x418820\", \"donnee\": \"0x10C210\", \"repeti … [3093 caractères tronqués]`
+
+  ```
+fiche + JSON mis a jour
+  en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+d5a89c7e6 A5.4 — la carte de reconfiguration : groupes de 4 mots {opcode, masque, donnee, 0}
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "<stdin>", line 4, in repl
+AssertionError: absent docs/pilotage/en-cours.md: 'le Qsys génère des **séquences MIF** et une **cart'
+  ❌ commit refusé : 2 fait(s) stagé(s) sans docs/pilotage/en-cours.md
+     · reports/map-reconfig.json
+     · reports/rapport-map-reconfig.md
+     → mettre l'état à jour, puis `git add docs/pilotage/en-cours.md`
+  ⛔ commit refusé : un fait sans ligne d'état.
+     mets docs/pilotage/en-cours.md à jour, puis :
+     git add docs/pilotage/en-cours.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '53p' docs/pilotage/en-cours.md | cut -c1-400; python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nold = \"**séquences MIF** et une **carte par masque**, pas des registres\"\n … [296 caractères tronqués]`
+
+  ```
+**A5.4 — refclk 644 vivant, MIF mort (11/12).** e40 : **tls=0**, 3 standards, recalibration vaine ; **MIF mort au contrôleur** ; le Qsys génère des **séquences MIF** et une **carte par masque**, pas des registres ; 125 MHz morte. Reste : NIC, **AOC 40G**, forwarding 9/9, chaîne 4/4.
+en-cours OK
+  en-cours · 2003 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"(32 groupes, 24 × 0x3F)\", \"(24 × 0x3F)\")\nt = t.replace(\"**MIF mort au contrôleur** ;\", \"**MIF mort** ;\")\n … [839 caractères tronqués]`

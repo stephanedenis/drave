@@ -18,7 +18,7 @@
 | 12-15 | `0xA` | `0x1FFFFE0` | `0x3FFF3` |
 | 16-31 | `0xB` | `0x418820` | `0x10C210` (×4) |
 | 32-63 | `0x3F` | `0x418820` | `0x10C210` (×8) |
-| 64-127 | (suite) | — | — |
+
 
 ## 2. Ce que cela dit
 
@@ -41,7 +41,14 @@
 - **L'opcode 0x3F** pourrait être autre chose qu'un canal.
 - **Le fichier** est une sortie d'outil (le Qsys) : sa structure peut varier avec la version.
 
-## 5. La suite
+## 5. La fin de la carte (mots 32-127)
+
+Les **24 derniers groupes** sont **tous identiques** : opcode **`0x3F`** (63), masque `0x418820`,
+donnée `0x10C210`, zéro. La carte complète compte donc **32 groupes** : un `0x2`, un `0x8`, un
+`0x9`, un `0xA`, **quatre `0xB`** et **vingt-quatre `0x3F`**. Le `0x3F` (63 = 0b111111) est
+probablement un **canal global** ou un **broadcast** appliqué à tous les canaux.
+
+## 6. La suite
 
 1. **Relier** ces opcodes/groupes au flux MIF (les sections PMA/PCS du channel.mif).
 2. **Chercher le mode registre** du `alt_xcvr_reconfig` : s'il existe, la carte donne peut-être la

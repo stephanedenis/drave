@@ -27,11 +27,11 @@
 | 18:17 | `8084d1a0b` | A5.4 — le chemin MIF est mort : l'ecriture du loopback 0x61 n'est pas relue, les 0 du MIF sont invalides | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+14) |
 | 18:21 | `1ec6b6d68` | A5.4 — le user_reconfig_access est un passe-plat + arbitre, pas un traducteur d'adresses | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+13) |
 | 18:37 | `f0b4f8ded` | A5.4 — user_reconfig_access integre : la lecture retour du loopback est 0 aussi, le MIF est mort au controleur | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+13) |
-| 18:52 | `e87398d1f` | A5.4 — la carte de reconfiguration : groupes de 4 mots {opcode, masque, donnee, 0} | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+13) |
+| 18:52 | `d5a89c7e6` | A5.4 — la carte de reconfiguration : groupes de 4 mots {opcode, masque, donnee, 0} | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+13) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 30.3 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 30.4 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
