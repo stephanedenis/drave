@@ -10962,3 +10962,137 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"Un compteur sur **`CLK_125M`** (M23) lit **0** :\\nla PCS/MAC est **tenue en reset** (`rst = ~rst_cnt[19]`), donc  … [808 caractères tronqués]`
+
+  ```
+en-cours · 1995 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ create mode 100644 reports/rapport-horloge-125m.md
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 19 : **LA CAUSE RACINE** — l'horloge 125 MHz est morte, la PCS/MAC est tenue en reset
+
+**La mesure** : un **compteur libre de 20 bits sur `CLK_125M`** (M23), exposé dans le VJTAG, lit **`0`** après 2 s. Aucun front d'horloge : **la 125 MHz est morte.**
+
+**La conséquence** : dans tous mes designs, `rst = ~rst_cnt[19]` — si le compteur ne tourne pas, **le reset reste à 1** et les resets **`mac_rx`, `mac_tx`, `pcs_rx`, `pcs_tx`, `pma`** de l'IP `alt_e40` sont **tenus à 1**. La **PCS/MAC ne sort jamais de reset** → le lien ne peut pas monter, **quels que soient** le câble, l'AOC, la polarité, l'égalisation ou le loopback.
+
+**Cela explique rétroactivement tous les échecs** : une PCS en reset ne s'aligne jamais. Les tests « négatifs » des rounds précédents (polarité, ordre des voies, EQ, loopback) testaient une logique… gelée.
+
+**Le contrôle** : le VJTAG lit bien (`0xA5A50006`), le compteur est libre et avant le FSM — le zéro n'est pas un artefact de lecture.
+
+**Le suspect** : l'**IDT8NxQ001**, générateur d'horloge **programmable en I2C** (N7/P7, 4 canaux, 24 registres) — la carte en tire ses horloges, et sa configuration d'usine vient du **bitstream Microsoft** ; un design nu ne le configure pas. Autre piste : le pin M23 assigné en **SSTL-135 single-ended** face à un 125 MHz peut-être différentiel.
+
+**La suite** : **configurer l'IDT par I2C** (le design `i2c_qsfp` sait déjà parler I2C) et relire le compteur — s'il tourne, la PCS sort de reset et le lien devient possible.
+
+**Commité** (`74d27fe95`, amendé) : fiche, JSON, backlog, roadmap, `en-cours` à 1 995 mots ; revue et tableaux verts. Le goal reste **actif** — mais il a enfin une piste qui peut débloquer le lien.
+
+
+## Tour 24
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 20/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 20 : je lis la configuration de l'IDT8NxQ001 (le suspect de l'horloge morte) dans le design de référence
+
+- **bash** `{"command": "sed -n '1,68p' /tmp/pp-sp/software/otma_bringup/test/test_IDT8NxQ001.c; echo '--- i2c idt adresse/ecriture ---'; grep -rn '0x6c\\|0x6C\\|0xd8\\|0xD8\\|IDT\\|idt' /tmp/pp-sp/software/otma_bringup/src/*.c 2>/dev/null | head -10", "description": "Read the IDT8NxQ001 configuration and I2C a … [8 caractères tronqués]`
+
+  ```
+#include "seatest/seatest.h"
+
+#include "../src/IDT8NxQ001.h"
+
+const int IDT8NXQ001_MINT_MAX = (1 << 6) - 1;
+const int IDT8NXQ001_MFRAC_MAX = (1 << 18) - 1;
+const int IDT8NXQ001_N_MAX = (1 << 7) - 1;
+const int IDT8NXQ001_P_MAX = (1 << 2) - 1;
+const int IDT8NXQ001_DSM_MAX = (1 << 2) - 1;
+const int IDT8NXQ001_CP_MAX = (1 << 2) - 1;
+
+void test_dec_enc(void) {
+  uint8_t in_bytes[IDT8NXQ001_REG_SIZE] = {
+      0x06, 0x4e, 0x9e, 0xfe, 10,   20,          30,          40,
+      1,    2,    3,    4,    10,   12,          14,          16,
+      0,    0,    0x80, 0,    0x1f, 0x1f | 0x40, 0x1f | 0x80, 0x1f | 0xc0};
+  uint8_t out_bytes[IDT8NXQ001_REG_SIZE] = {0};
+  struct idt8nxq001_conf conf;
+
+  idt8nxq001_decode_conf(in_bytes, &conf);
+
+  idt8nxq001_conf_print(&conf);
+
+  assert_int_equal(0x3, conf.MINT[0]);
+  assert_int_equal(0x7, conf.MINT[1]);
+  assert_int_equal(0xF, conf.MINT[2]);
+  assert_int_equal(0x1F, conf.MINT[3]);
+  assert_int_equal(10 * 512 + 1 * 2, conf.MFRAC[0]);
+  assert_int_equal(20 * 512 + 2 * 2, conf.MFRAC[1]);
+  assert_int_equal(30 * 512 + 3 * 2, conf.MFRAC[2]);
+  assert_int_equal(40 * 512 + 4 * 2, conf.MFRAC[3]);
+  assert_int_equal(10, conf.N[0]);
+  assert_int_equal(12, conf.N
+… [1938 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 20 : je construis un lecteur I2C des 24 registres de l'**IDT8NxQ001** (0x6E, bus N7/P7) pour voir sa configuration
+
+- **bash** `{"command": "mkdir -p ~/fpga-work/idtr && cd ~/fpga-work/idtr && cat > ring_top.v <<'EOF'\n// idt_read — lit les 24 registres de l'IDT8NxQ001 (0x6E) sur le bus I2C N7/P7.\n// Horloge : CLK_QSFP (644,53125 MHz, T7/T6). VJTAG 32 bits :\n//   VIR 0 : {16'hA5A5, 10'd0, done, ack, 4'd0}\n//   VIR 1..6 :  … [7303 caractères tronqués]`
+
+  ```
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 3 warnings
+Info: Quartus Prime Fitter was successful. 0 errors, 2 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+1b57b00338ff14d35b334d7e41327acc  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'printf \"1-3.1 idtr: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x0290 … [686 caractères tronqués]`
+
+  ```
+1-3.1 idtr: programmed successfully
+REG 0 = 00000004
+REG 1 = 00000000
+REG 2 = 00000000
+REG 3 = 00000000
+REG 4 = 00000005
+REG 5 = 00000000
+REG 6 = 00000000
+  ```
+
+### 🤖 Assistant
+
+⏵ L'IDT8NxQ001 lit des registres **quasi nuls** (un seul non nul) : il est **non configuré** — je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/idt-config.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"design\": \"FPGA-Stratix-V/work/idtr (lecteur I2C des 24 registres de l'IDT8NxQ001, bus N7/P7)\",\n  \"i2c\": {\"adresse\": \"0x6E\", \"ecriture\": \"0xDC\",  … [5850 caractères tronqués]`
+
+  ```
+en-cours · 1995 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "<stdin>", line 4, in repl
+AssertionError: absent docs/pilotage/en-cours.md: "**A5.4 — l'horloge 125 MHz est morte (11/12).** Co"
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '53,57p' docs/pilotage/en-cours.md", "description": "Read the A5.4 paragraph for the exact update"}`
+
+  ```
+**A5.4 — l'horloge 125 MHz est morte (11/12).** Compteur sur **`CLK_125M`** (M23) à **0** : la PCS/MAC est **tenue en reset**, aucun lien
+possible. Suspect : l'**IDT8NxQ001** (I2C). Aussi : NIC down (`phys_state Disabled`), **AOC 40G**
+(0x0D, 40GBASE-CR4), registres retrouvés, **forwarding 9/9** et **chaîne 4/4**.
+[40G](../../reports/rapport-ring-40g-phy.md).
+[NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\ndef repl(path, old, new):\n    p = pathlib.Path(path); t = p.read_text()\n    assert old in t, f\"absent {path}: {old[:50]!r}\"\n    p.write_text(t.replace(old, new, 1))\nrepl(\"docs/pilotage/en-cou … [2775 caractères tronqués]`

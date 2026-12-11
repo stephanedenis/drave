@@ -21,11 +21,11 @@
 | 13:52 | `cc8bbcb7e` | A5.4 — FIFO et congestion : le nœud de ring passe 9/9 en simulation | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+10) |
 | 14:22 | `bcdbbc5aa` | A5.4 — le NIC ne voit pas le lien : ports admin UP, sans carrier, phys_state Disabled | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+10) |
 | 14:50 | `e9b14a7dd` | A5.4 — la carte des registres 40G est retrouvée (mgmt_memory_map) ; les lectures MIF via le status et via le reco rendent 0 | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+10) |
-| 15:31 | `74d27fe95` | A5.4 — l'horloge 125 MHz est morte : la PCS/MAC tenue en reset, cause racine du lien | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+10) |
+| 15:31 | `b02752065` | A5.4 — l'horloge 125 MHz est morte : la PCS/MAC tenue en reset, cause racine du lien | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+10) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 27.0 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 27.1 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 

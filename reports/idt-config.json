@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-11",
+  "design": "FPGA-Stratix-V/work/idtr (lecteur I2C des 24 registres de l'IDT8NxQ001, bus N7/P7)",
+  "i2c": {"adresse": "0x6E", "ecriture": "0xDC", "lecture": "0xDD", "registres": 24, "offset": 0},
+  "lecture": {"w0": "0x00000000", "w1": "0x00000000", "w2": "0x00000000", "w3": "0x00000005", "w4": "0x00000000", "w5": "0x00000000", "statut": "0x00000004 (marqueur 0xA5A5 absent — mux VJTAG a corriger)"},
+  "interpretation": "les 24 registres sont quasi nuls (seul le 0x0C = 5) : l'IDT8NxQ001 n'est pas configure, ses sorties sont desactivees par defaut — coherent avec CLK_125M morte",
+  "reserves": ["le statut VJTAG (ack/done) lit 0x00000004 au lieu du marqueur : la presence ACK n'est pas confirmee", "les zeros peuvent etre un artefact de lecture I2C", "la config 125M exacte (MINT/MFRAC/N) depend de l'horloge d'entree de l'IDT, inconnue"],
+  "suite": "corriger le mux VJTAG, verifier l'ACK, puis ecrire une config 125M et relire le compteur CLK_125M"
+}

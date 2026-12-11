@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 27.0 h |
-| Tours | 23 |
-| Messages | 548 |
-| Appels d'outils | 541 |
+| Durée | 27.1 h |
+| Tours | 24 |
+| Messages | 556 |
+| Appels d'outils | 547 |
 | Fichiers touchés | 13 |
-| Commandes | 450 |
+| Commandes | 456 |
 | Sous-agents | 0 |
-| Commits | 35 |
+| Commits | 36 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -69,6 +69,8 @@
 **Tour 22** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 23** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 24** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -936,7 +938,36 @@ Selon la **SFF-8636 Table 6-17**, le bit 3 de l'octet 131 est bien le **40GBASE-
 
 **Synthèse produite :**
 
-⏵ **Cause racine du lien** : `CLK_125M` morte → la PCS/MAC en reset depuis toujours — je consigne
+⏵ Round 19 : **LA CAUSE RACINE** — l'horloge 125 MHz est morte, la PCS/MAC est tenue en reset
+
+**La mesure** : un **compteur libre de 20 bits sur `CLK_125M`** (M23), exposé dans le VJTAG, lit **`0`** après 2 s. Aucun front d'horloge : **la 125 MHz est morte.**
+
+**La conséquence** : dans tous mes designs, `rst = ~rst_cnt[19]` — si le compteur ne tourne pas, **le reset reste à 1** et les resets **`mac_rx`, `mac_tx`, `pcs_rx`, `pcs_tx`, `pma`** de l'IP `alt_e40` sont **tenus à 1**. La **PCS/MAC ne sort jamais de reset** → le lien ne peut pas monter, **quels que soient** le câble, l'AOC, la polarité, l'égalisation ou le loopback.
+
+**Cela explique rétroactivement tous les échecs** : une PCS en reset ne s'aligne jamais. Les tests « négatifs » des rounds précédents (polarité, ordre des voies, EQ, loopback) testaient une logique… gelée.
+
+**Le contrôle** : le VJTAG lit bien (`0xA5A50006`), le compteur est libre et avant le FSM — le zéro n'est pas un artefact de lecture.
+
+**Le suspect** : l'**IDT8NxQ001**, générateur d'horloge **programmable en I2C** (N7/P7, 4 canaux, 24 registres) — la carte en tire ses horloges, et sa configuration d'usine vient du **bitstream Microsoft** ; un design nu ne le configure pas. Autre piste : le pin M23 assigné en **SSTL-135 single-ended** face à un 125 MHz peut-être différentiel.
+
+**La suite** : **configurer l'IDT par I2C** (le design `i2c_qsfp` sait déjà parler I2C) et relire le compteur — s'il tourne, la PCS sort de reset et le lien devient possible.
+
+**Commité** (`74d27fe95`, amendé) : fiche, JSON, backlog, roadmap, `en-cours` à 1 995 mots ; revue et tableaux verts. Le goal reste **actif** — mais il a enfin une piste qui peut débloquer le lien.
+
+### Tour 24 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*6 appels d'outils.* Actions notables :
+
+- bash — Read the IDT8NxQ001 configuration and I2C address
+- bash — Build the IDT register reader
+- bash — Read the IDT configuration registers
+- bash — Write the IDT config fiche and update the state
+- bash — Read the A5.4 paragraph for the exact update
+- bash — Commit the IDT config result
+
+**Synthèse produite :**
+
+⏵ L'IDT8NxQ001 lit des registres **quasi nuls** (un seul non nul) : il est **non configuré** — je consigne
 
 ## 3. Travail accompli
 
@@ -1000,7 +1031,7 @@ Selon la **SFF-8636 Table 6-17**, le bit 3 de l'octet 131 est bien le **40GBASE-
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 410 autres
+- … et 416 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1183,4 +1214,5 @@ Selon la **SFF-8636 Table 6-17**, le bit 3 de l'octet 131 est bien le **40GBASE-
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib def repl(path, old, new):     p = pathlib.Path(path); t = p.read_text()  
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib def repl(path, old, new):     p = pathlib.Path(path); t = p.read_text()  
 
