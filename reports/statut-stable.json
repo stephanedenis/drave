@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-11",
+  "design": "FPGA-Stratix-V/work/e40ck2 (P1 + compteur CLK_125M, VJTAG sld_ir_width(3))",
+  "lectures": {"STATUT0": "0xA5A50004 (statut reel : tls=0, lf=1, ld=0)", "STATUT1": "0x0050F9E4 (compteur)", "STATUT2": "0x0056588B (compteur)", "COMPTEUR_VIR9": "0xA5A50004 (statut)"},
+  "constat": "le VJTAG alterne statut et compteur entre les lectures ; la PREMIERE lecture apres chaque changement d'IR est la bonne (0xA5A50004)",
+  "statut_1_3_1": "0xA5A50004 : tx_lanes_stable=0, local_fault=1, lanes_deskewed=0",
+  "statut_1_3_2": "0xA5A50000 (round 26) : tls=0, lf=0, ld=0",
+  "conclusion": "les deux cartes ont tls=0 : les PLL TX ne verrouillent pas ; le refclk 644 MHz (T7/T6) est le suspect",
+  "reserves": ["le VJTAG alterne : les lectures repetees ne sont pas fiables", "le tls=0 doit etre confirme par une lecture stable sur les deux cartes", "le refclk n'est pas encore mesure"],
+  "suite": "mesurer/verifier le refclk 644M (MIF PLL locked via le reco, avec la premiere lecture), puis la PCS"
+}

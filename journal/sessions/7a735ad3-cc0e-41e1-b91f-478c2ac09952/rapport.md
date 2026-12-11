@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 28.3 h |
-| Tours | 31 |
-| Messages | 615 |
-| Appels d'outils | 592 |
+| Durée | 28.5 h |
+| Tours | 32 |
+| Messages | 621 |
+| Appels d'outils | 596 |
 | Fichiers touchés | 13 |
-| Commandes | 497 |
+| Commandes | 501 |
 | Sous-agents | 0 |
-| Commits | 53 |
+| Commits | 54 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -85,6 +85,8 @@
 **Tour 30** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 31** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 32** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -1227,7 +1229,34 @@ Le goal reste **actif**. Prochain round : relancer le lien avec le partenaire P0
 
 **Synthèse produite :**
 
-⏵ **Le compteur est lu à 125 MHz** (0x00A2F52F → 0x00B8BE6C, ~0,5 M par lecture) : l'horloge 125 MHz est confirmée en fréquence ; le VJTAG alterne statut/compteur
+⏵ Round 27 : le compteur e40 tourne à **125 MHz** — l'horloge est confirmée en existence **et** en fréquence
+
+**Les cinq lectures** du compteur libre sur `CLK_125M` (design `e40ck`) :
+
+`0x00A2F52F` → `0x00A9078D` → `0x00ADA00B` → `0x00B2AA18` → `0x00B8BE6C`
+
+Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fréquence nominale. Le doute sur l'horloge est levé **deux fois** : existence et fréquence.
+
+**Le défaut du VJTAG est identifié** : le **même VIR 8** avait donné `0xA5A50004` (le statut) juste après la programmation (round 25), et donne maintenant le **compteur**. L'IR du nœud (`ir_in` 2 bits dans un hub à 3 bits) est **stale/race** — le statut et le compteur alternent. C'est pour cela que le statut de la 1-3.1 n'a pas pu être relu de façon fiable.
+
+**Conséquence** : le `tls = 0` lu sur la 1-3.2 (round 26) reste **à confirmer** par une lecture stable — mais la piste du **refclk 644 MHz** (T7/T6, oscillateur `CLK_QSFP_OSC`), distinct de l'IDT 125 MHz, reste la meilleure explication des PLL TX non verrouillées.
+
+**La suite** : corriger le VJTAG (un seul VIR stable pour le statut, sans compteur), relire `tls`/`lf` sur les deux cartes, puis vérifier le **refclk 644 MHz** (PLL locked via le reconfig, ou mesure directe).
+
+**Commité** (`e95c4af5a`, amendé) : fiche, JSON, backlog, roadmap, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** — avec un VJTAG fiable, le diagnostic du lien peut enfin avancer sans artefact de lecture.
+
+### Tour 32 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Build the e40 with the fixed VJTAG (IR 3)
+- bash — Read the stable status and counter with the IR 3 fix
+- bash — Write the stable status fiche and update the state
+- bash — Trim and commit the stable status finding
+
+**Synthèse produite :**
+
+⏵ Le statut de la 1-3.1 est lu (`0xA5A50004`, tls=0, lf=1) — le VJTAG alterne les registres, la **première lecture** est la bonne ; je consigne
 
 ## 3. Travail accompli
 
@@ -1291,7 +1320,7 @@ Le goal reste **actif**. Prochain round : relancer le lien avec le partenaire P0
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 457 autres
+- … et 461 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1487,6 +1516,7 @@ Le goal reste **actif**. Prochain round : relancer le lien avec le partenaire P0
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib note = "> **Correction (round 24).** Ce résultat est **invalidé** : le co
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() old = ""
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re

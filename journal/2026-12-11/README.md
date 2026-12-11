@@ -21,7 +21,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 28.3 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 28.5 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -56,7 +56,7 @@
 | 16:19 | `52b266234` | Correction — les fiches 19-24 (horloge « morte », IDT) portent la note d'invalidation |
 | 16:33 | `a2af3406e` | A5.4 — le compteur du e40 tourne : horloge 125 MHz confirmee vivante dans l'IP ; le dbg du round 19 etait inatteignable |
 | 16:40 | `9a71894b9` | A5.4 — tls=0 sur les deux cartes : les PLL TX ne verrouillent pas, le refclk 644 MHz suspect |
-| 16:45 | `145bce641` | A5.4 — compteur e40 à 125 MHz confirmé ; le VJTAG alterne statut et compteur (IR stale) |
+| 16:45 | `1f778707e` | A5.4 — compteur e40 à 125 MHz confirmé ; le VJTAG alterne statut et compteur (IR stale) |
 
 ## Le récit de la journée (écrit à la main)
 
