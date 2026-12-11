@@ -161,6 +161,16 @@
       "0x804": 0
     },
     "ecriture_0x000": "0x3 sans effet (registre probablement en lecture seule)",
-    "vir7": "le statut direct lit 0 — selection VIR=7 a corriger"
+    "vir7": "le statut direct lit 0 — selection VIR=7 a corriger",
+    "correction_vir": {
+      "methode": "statut direct sur VIR 0 (au lieu de 7)",
+      "direct": "0xA5A50002 (tls=1, ld=0)",
+      "bus": {
+        "0x000": 0,
+        "0x004": "0x00E01400",
+        "0x100": 0
+      }
+    },
+    "note": "le registre de version est a 0x004 ; 0x000 lit 0 (premiere lecture probablement perdue)"
   }
 }

@@ -185,3 +185,19 @@ le registre est probablement en **lecture seule**. Le mux **VIR=7** (statut dire
 (le VIR 7 ne sélectionne pas le statut direct). La carte des registres MAC/PCS du guide
 constructeur n'est pas installée avec l'IP ; la prochaine étape est de la retrouver (ou de
 balayer les adresses) pour trouver le registre d'activation.
+
+## 11. Statut direct lu (VIR 0), version à `0x004` (11/12, 12 h 30)
+
+Le mux VJTAG a été corrigé : le **statut direct** (`lanes_deskewed`, `tx_lanes_stable`, fautes,
+`reconfig_busy`) est désormais sur le **VIR 0**, les registres du bus `status` sur les VIR 1–7.
+
+- **VIR 0** : `0xA5A50002` — `tx_lanes_stable = 1`, `lanes_deskewed = 0`, fautes 0.
+- **VIR 1** (bus `0x000`) : 0 ; **VIR 2** (bus `0x004`) : **`0x00E01400`** — le registre de
+  version/ID est donc à **`0x004`**, pas `0x000` (la première lecture du round-robin semble
+  perdue) ; les autres adresses lisent 0.
+
+Le loopback série forcé (`rx_seriallpbken`) donne toujours `lanes_deskewed = 0`, mais son
+**engagement n'est pas prouvé** (le rapport de fit affiche « Serializer Loopback: Off » pour le
+réglage statique). La carte des registres MAC/PCS du guide constructeur n'est pas installée ; le
+guide en ligne n'a pas pu être téléchargé (redirections). Prochaine étape : fixer la première
+lecture du round-robin et retrouver le registre d'activation (ou balayer les adresses).

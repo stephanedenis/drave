@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 23.7 h |
-| Tours | 10 |
-| Messages | 365 |
-| Appels d'outils | 385 |
+| Durée | 24.0 h |
+| Tours | 11 |
+| Messages | 376 |
+| Appels d'outils | 396 |
 | Fichiers touchés | 10 |
-| Commandes | 305 |
+| Commandes | 312 |
 | Sous-agents | 0 |
-| Commits | 14 |
+| Commits | 15 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -43,6 +43,8 @@
 **Tour 9** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [558 caractères tronqués]
 
 **Tour 10** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [558 caractères tronqués]
+
+**Tour 11** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [558 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -430,7 +432,38 @@ C'est un changement de diagnostic important : jusque-là on cherchait côté NIC
 
 **Synthèse produite :**
 
-⏵ Correction importante : le rapport de fit dit « Serializer Loopback: Off » — le test de loopback du round 5 était invalide
+⏵ Round 6 : un lecteur de registres `status` en place, et une correction importante
+
+**Fait** : un **lecteur round-robin** de 8 adresses sur le bus `status` (Avalon-MM 125 MHz), sélectionnées par un **VJTAG à IR 3 bits** (`USER1` + DR 5 bits `(1<<3)|reg`, puis `USER0` + 32). Lectures :
+
+| adresse | valeur |
+|---|---|
+| `0x000` | **`0x00E01400`** (registre de version/ID probable) |
+| `0x004`, `0x100`, `0x104`, `0x400`, `0x404`, `0x800`, `0x804` | 0 |
+
+Une écriture de `0x3` (bits TX/RX enable supposés) à `0x000` **ne change pas** la valeur : registre probablement en **lecture seule**. Le mux **VIR=7** (statut direct) lit 0 : **bug de sélection** à corriger. La carte des registres MAC/PCS du guide constructeur n'est pas installée avec l'IP — c'est la prochaine chose à retrouver (ou balayer les adresses) pour trouver le registre d'activation.
+
+**Correction importante** : le rapport de fit du design de loopback du round 5 dit **« Serializer Loopback: Off »** — le loopback PMA **n'était pas engagé**. Le test était donc **invalide** : il ne prouve pas que la PCS ne s'aligne pas avec son propre TX, et l'hypothèse « la PCS n'est pas initialisée » reste une **hypothèse**. La fiche, le backlog et `en-cours` portent la correction.
+
+**Commits** : `43d481537` (lecteur status) et `2505476e9` (correction du loopback). Portes vertes, `en-cours` à 1 996 mots. Le goal reste **actif** : prochain round, corriger le VIR=7, retrouver la carte des registres, et viser le registre d'activation MAC/PCS.
+
+### Tour 11 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [838 caractères tronqués]
+
+*11 appels d'outils.* Actions notables :
+
+- web_fetch
+- web_search
+- bash — Download the 40G IP user guide PDF
+- bash — Check network tools and connectivity
+- bash — Try Intel and Mouser PDF URLs
+- bash — Build the direct-status-at-0 variant
+- bash — Read direct status and bus registers after the write
+- bash — Record the direct status and version address
+- bash — Commit the direct status result
+
+**Synthèse produite :**
+
+⏵ Le statut direct se lit (`0xA5A50002`) ; le registre de version est à `0x004` — je consigne et je clôture
 
 ## 3. Travail accompli
 
@@ -491,7 +524,7 @@ C'est un changement de diagnostic important : jusque-là on cherchait côté NIC
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 265 autres
+- … et 272 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -653,4 +686,5 @@ C'est un changement de diagnostic important : jusque-là on cherchait côté NIC
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/Deux ports : fit refusé\./Deux ports : refusé./' docs/pilotage/en-cours.md && python3 tools/veri
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib  def repl(path, old, new):     p = pathlib.Path(path)     t = p.read_text
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib  def repl(path, old, new):     p = pathlib.Path(path)     t = p.read_text
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 
