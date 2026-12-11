@@ -8,13 +8,13 @@
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
 | Durée | 24.9 h |
-| Tours | 13 |
-| Messages | 406 |
-| Appels d'outils | 422 |
+| Tours | 14 |
+| Messages | 419 |
+| Appels d'outils | 433 |
 | Fichiers touchés | 10 |
-| Commandes | 338 |
+| Commandes | 349 |
 | Sous-agents | 0 |
-| Commits | 18 |
+| Commits | 19 |
 | Compactages de contexte | 0 |
 
 ## Objectifs déclarés
@@ -49,6 +49,8 @@
 **Tour 12** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [558 caractères tronqués]
 
 **Tour 13** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [558 caractères tronqués]
+
+**Tour 14** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -538,7 +540,41 @@ Le **loopback série forcé** donne toujours `lanes_deskewed=0`, mais son **enga
 
 **Synthèse produite :**
 
-⏵ La pré-emphase/CTLE ne change rien et le RTL des CSR de l'IP est **chiffré** — je consigne ce double négatif
+⏵ Round 9 : l'égalisation TX/RX ne débloque pas le deskew, et le RTL des CSR de l'IP est chiffré
+
+**Test d'égalisation** : ajout de `XCVR_GT_TX_PRE_EMP_PRE_TAP 3` et `XCVR_GT_RX_CTLE 6` (avec `XCVR_TX_VOD 10`) aux designs P1 et P0 ; le fit les accepte. Programmation 1-3.1 (P1) / 1-3.2 (P0) : statut **`0xA5A50002`** — `tx_lanes_stable=1`, `lanes_deskewed=0`, fautes 0. **L'égalisation ne change rien.**
+
+**Découverte** : le **RTL des CSR de l'IP est chiffré** (`alt_e40_phy_csr.v` et d'autres modules sont des blobs binaires). La carte des registres MAC/PCS ne peut donc **pas** être extraite du RTL livré.
+
+**Où en est le verrou** :
+- La PHY émet (`tx_lanes_stable=1` sur les deux ports, refclk T7/T6) ;
+- le partenaire est vu (faute locale à 0 quand un P0 émet), mais les **4 voies ne se deskewent pas** ;
+- l'égalisation, la polarité, l'ordre des voies et l'horloge de statut sont **tous négatifs** ;
+- les écritures `status` n'ont **pas de cible prouvée** : le guide constructeur est inaccessible (403/anti-robot) et le RTL est chiffré.
+
+**Les pistes restantes** : retrouver le guide par une autre source, capturer la séquence de configuration d'un design de référence, ou — toujours — le **contrôle physique de l'AOC côté NIC**, la seule lecture que je ne peux pas faire.
+
+**Commité** (`392c00e9f`) : fiche, JSON, backlog, roadmap, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif**.
+
+### Tour 14 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*11 appels d'outils.* Actions notables :
+
+- bash — Check the sopcinfo for a register map
+- bash — List the MAC CSR modules and their readability
+- bash — Inspect the example's status address decoding
+- bash — Check example file readability
+- bash — Try the Wayback Machine for the 40G guide
+- bash — Inspect the user reconfig access module
+- bash — Check the module parameters and includes
+- bash — Extract the raw loopback and PLL-locked sequences
+- bash — Find which module uses the loopback address
+- bash — Record the register-map negative and the pivot
+- bash — Commit the register-map negative
+
+**Synthèse produite :**
+
+⏵ La carte des registres est introuvable de toutes les sources locales ; je consigne et je bascule vers le forwarding simulé
 
 ## 3. Travail accompli
 
@@ -599,7 +635,7 @@ Le **loopback série forcé** donne toujours `lanes_deskewed=0`, mais son **enga
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 298 autres
+- … et 309 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -765,4 +801,5 @@ Le **loopback série forcé** donne toujours `lanes_deskewed=0`, mais son **enga
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/\*\*écritures testées\*\* (0x3 ×8,/\*\*écritures\*\* (0x3 ×8,/' docs/pilotage/en-cours.md && pyt
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md") t = p.read_text().replace("
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md") t = p.read_text() t = t.rep
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 

@@ -8167,3 +8167,213 @@ ports : refusé. [40G](../../reports/rapport-ring-40g-phy.md).
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\")\nt = p.read_text()\nt = t.replace(\"**RX non deskewé** (loopback invalide) ; **lecteur\\n`status`** posé — **0x004 = 0x00E01400**\",\n              \" … [1416 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 392c00e9f] A5.4 — pré-emphase TX + CTLE RX : toujours ld=0 ; le RTL des CSR de l'IP est chiffré
+ 12 files changed, 377 insertions(+), 22 deletions(-)
+392c00e9f A5.4 — pré-emphase TX + CTLE RX : toujours ld=0 ; le RTL des CSR de l'IP est chiffré
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 9 : l'égalisation TX/RX ne débloque pas le deskew, et le RTL des CSR de l'IP est chiffré
+
+**Test d'égalisation** : ajout de `XCVR_GT_TX_PRE_EMP_PRE_TAP 3` et `XCVR_GT_RX_CTLE 6` (avec `XCVR_TX_VOD 10`) aux designs P1 et P0 ; le fit les accepte. Programmation 1-3.1 (P1) / 1-3.2 (P0) : statut **`0xA5A50002`** — `tx_lanes_stable=1`, `lanes_deskewed=0`, fautes 0. **L'égalisation ne change rien.**
+
+**Découverte** : le **RTL des CSR de l'IP est chiffré** (`alt_e40_phy_csr.v` et d'autres modules sont des blobs binaires). La carte des registres MAC/PCS ne peut donc **pas** être extraite du RTL livré.
+
+**Où en est le verrou** :
+- La PHY émet (`tx_lanes_stable=1` sur les deux ports, refclk T7/T6) ;
+- le partenaire est vu (faute locale à 0 quand un P0 émet), mais les **4 voies ne se deskewent pas** ;
+- l'égalisation, la polarité, l'ordre des voies et l'horloge de statut sont **tous négatifs** ;
+- les écritures `status` n'ont **pas de cible prouvée** : le guide constructeur est inaccessible (403/anti-robot) et le RTL est chiffré.
+
+**Les pistes restantes** : retrouver le guide par une autre source, capturer la séquence de configuration d'un design de référence, ou — toujours — le **contrôle physique de l'AOC côté NIC**, la seule lecture que je ne peux pas faire.
+
+**Commité** (`392c00e9f`) : fiche, JSON, backlog, roadmap, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif**.
+
+
+## Tour 14
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 10/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 10 : je cherche la carte des registres dans le `.sopcinfo` Qsys de l'IP
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && ls -la e40.sopcinfo; grep -c '<register' e40.sopcinfo 2>/dev/null; grep -oE '<register [^>]*' e40.sopcinfo 2>/dev/null | head -5; echo '--- status blocks ---'; grep -n 'status' e40.sopcinfo | head -8", "description": "Check the sopcinfo for a register map"}`
+
+  ```
+-rw-r--r--. 1 stephane stephane 59042 11 déc 11:09 e40.sopcinfo
+0
+--- status blocks ---
+1006:  <interface name="status" kind="conduit_end" version="21.1">
+1049:    <name>clk_status</name>
+1055:    <name>status_addr</name>
+1061:    <name>status_read</name>
+1067:    <name>status_write</name>
+1073:    <name>status_writedata</name>
+1079:    <name>status_readdata</name>
+1085:    <name>status_readdata_valid</name>
+  ```
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/rtl_src/mac; ls $D/csr; echo '--- file types ---'; for f in $D/csr/*.v; do printf '%-45s %s\\n' \"$(basename $f)\" \"$(file -b $f | cut -c1-40)\"; done 2>/dev/null | head -15", "description": "List the MAC CSR modules and their readabi … [6 caractères tronqués]`
+
+  ```
+alt_e40_mac_addr_regs.v
+alt_e40_mac_csr.v
+alt_e40_status_cntr_pause_sync.v
+--- file types ---
+alt_e40_mac_addr_regs.v                       data
+alt_e40_mac_csr.v                             data
+alt_e40_status_cntr_pause_sync.v              data
+  ```
+
+### 🤖 Assistant
+
+⏵ Je cherche les adresses MAC/PCS dans le combinateur de lecture de l'exemple
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common; grep -nE 'status_addr|addr|16.h|0x' $D/alt_e40_avalon_mm_read_combine.v | head -30; echo '--- wide stat ---'; grep -nE 'status_addr|addr|16.h' $D/alt_e40_wide_stat_cntr_4port.v | head -15", "description": "Inspect the e … [34 caractères tronqués]`
+
+  ```
+--- wide stat ---
+  ```
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common; for f in alt_e40_avalon_mm_read_combine.v alt_e40_wide_stat_cntr_4port.v alt_e40_packet_client.v; do printf '%-40s %s\\n' $f \"$(file -b $D/$f | cut -c1-40)\"; done; echo '--- head packet client ---'; head -5 $D/alt_e40 … [67 caractères tronqués]`
+
+  ```
+alt_e40_avalon_mm_read_combine.v         ASCII text
+alt_e40_wide_stat_cntr_4port.v           ASCII text
+alt_e40_packet_client.v                  ASCII text
+--- head packet client ---
+// (C) 2001-2022 Intel Corporation. All rights reserved.
+// Your use of Intel Corporation's design tools, logic functions and other 
+// software and tools, and its AMPP partner logic functions, and any output 
+// files from any of the foregoing (including device programming or simulation 
+// files), and any associated documentation or information are expressly subject
+  ```
+
+- **bash** `{"command": "cd /tmp && timeout 120 curl -sL -A \"Mozilla/5.0\" -o ug40.pdf \"https://web.archive.org/web/2019id_/https://www.altera.com/content/dam/altera-www/global/en_US/pdfs/literature/ug/ug_40_100gbe.pdf\" 2>&1; ls -la ug40.pdf 2>/dev/null; file -b ug40.pdf 2>/dev/null | cut -c1-60; head -c 8 u … [108 caractères tronqués]`
+
+  ```
+-rw-r--r--. 1 stephane stephane 1867 11 déc 13:30 ug40.pdf
+HTML document, ASCII text
+<!doctyp
+  ```
+
+### 🤖 Assistant
+
+⏵ Piste concrète : le `user_reconfig_access` (non chiffré) expose le loopback et le PLL lock du transceiver ; j'inspecte ses ports
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/com_design_ex; grep -nE '^\\s*(module|input|output|inout)' $D/user_reconfig_access.sv | head -30; echo '--- adresses ---'; grep -nE 'ADDR_PHY_LOOPBACK_SERIAL|ADDR_PLL_LOCKED|ADDR_CALIBRATION_PDN' $D/user_reconfig_access. … [95 caractères tronqués]`
+
+  ```
+67:module user_reconfig_access 
+78:   input 		  clk,
+79:   input 		  reset,
+81:   input 		  rc_mgmt_busy_from_reconfig_master, // uses this to gate grant for user access
+85:   output reg 		  rc_mgmt_busy_to_arbiter, // will assert this if user requests access to reconfig controller
+87:   input [CHANNELS*6-1:0] seq_pcs_mode, // for checking if any pending LT or AN sequence is active on any phy before granting user reconfig control
+90:   input [7:0] 		  avmm_address,
+91:   input 		  avmm_read,
+92:   input 		  avmm_write,
+93:   input [31:0] 	  avmm_writedata,
+94:   output reg [31:0] 	  avmm_readdata,
+95:   output reg 		  avmm_waitrequest,
+99:   input [6:0] 		  from_reconfig_master_avmm_address,
+100:   input 		  from_reconfig_master_avmm_read,
+101:   input 		  from_reconfig_master_avmm_write,
+102:   input [31:0] 	  from_reconfig_master_avmm_writedata,
+103:   output reg [31:0] 	  to_reconfig_master_avmm_readdata,
+104:   output reg 		  to_reconfig_master_avmm_waitrequest, 
+107:   output reg [6:0] 	  to_reconfig_mgmt_address,
+108:   output reg 		  to_reconfig_mgmt_read,
+109:   output reg 		  to_reconfig_mgmt_write,
+110:   output reg [31:0] 	  to_reconfig_mgmt_writedata,
+111:   input reg [
+… [916 caractères tronqués]
+  ```
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/com_design_ex; sed -n '60,80p' $D/user_reconfig_access.sv; echo '--- params ---'; grep -nE 'parameter' $D/user_reconfig_access.sv | head -10; echo '--- includes ---'; grep -nE 'include|import|mgmt_memory' $D/user_reconfi … [139 caractères tronqués]`
+
+  ```
+`timescale 1ps/1ps
+
+
+
+
+module user_reconfig_access 
+  #(
+    parameter USER_RCFG_PRIORITY = 0,
+    parameter CHANNELS = 12,
+    parameter CTRAIN_CTRL_DEF = 32'h000d0e88,
+    parameter CTRAIN_DLY_DEF = 32'd50000,
+    parameter CTRAIN_SETCTLE_DEF = 32'b0,
+    parameter VER_MAJ = 16'd2,
+    parameter VER_MIN = 16'd0
+			      
+ ) (
+   input 		  clk,
+   input 		  reset,
+
+--- params ---
+23://    - USER_RCFG_PRIORITY parameter controls if the grant will be gated by all channel's AN/LT state or not
+69:    parameter USER_RCFG_PRIORITY = 0,
+70:    parameter CHANNELS = 12,
+71:    parameter CTRAIN_CTRL_DEF = 32'h000d0e88,
+72:    parameter CTRAIN_DLY_DEF = 32'd50000,
+73:    parameter CTRAIN_SETCTLE_DEF = 32'b0,
+74:    parameter VER_MAJ = 16'd2,
+75:    parameter VER_MIN = 16'd0
+--- includes ---
+--- map head ---
+// (C) 2001-2022 Intel Corporation. All rights reserved.
+// Your use of Intel Corporation's design tools, logic functions and other 
+// software and tools, and its AMPP partner logic functions, and any output 
+// files from any of the foregoing (including device programming or simulation 
+// files), and any associated documentation or information are expressly subject 
+// to the terms and
+… [416 caractères tronqués]
+  ```
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/com_design_ex; grep -n -A 18 'ADDR_PHY_LOOPBACK_SERIAL' $D/user_reconfig_access.sv | head -40; echo '=== PLL LOCKED ==='; grep -n -A 15 'ADDR_PLL_LOCKED' $D/user_reconfig_access.sv | head -30", "description": "Extract th … [41 caractères tronqués]`
+
+  ```
+=== PLL LOCKED ===
+  ```
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/com_design_ex; grep -rln 'ADDR_PHY_LOOPBACK_SERIAL' $D; echo '--- user_avmm_if_sm ---'; grep -nE 'LOOPBACK|PLL_LOCKED|to_reconfig_mgmt_address' $D/user_avmm_if_sm.sv 2>/dev/null | head -10", "description": "Find which mo … [32 caractères tronqués]`
+
+  ```
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/com_design_ex/mgmt_memory_map.sv
+--- user_avmm_if_sm ---
+  ```
+
+### 🤖 Assistant
+
+⏵ La carte des registres est introuvable de toutes les sources locales ; je consigne et je bascule vers le forwarding simulé
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport json, pathlib\np = pathlib.Path(\"reports/ring-40g-phy.json\")\nd = json.loads(p.read_text())\nd[\"carte_registres_sources\"] = {\n  \"sopcinfo\": \"interface status sans registres\",\n  \"rtl_csr\": \"chiff … [3657 caractères tronqués]`
+
+  ```
+fiche + JSON OK
+docs OK
+  en-cours · 1993 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/ring-40g-phy.json reports/rapport-ring-40g-phy.md reports/I … [1208 caractères tronqués]`

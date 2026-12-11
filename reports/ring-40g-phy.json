@@ -206,5 +206,13 @@
     "resultat": "0xA5A50002 (ld=0, lf=0) — pas de deskew",
     "assignments": "XCVR_GT_TX_PRE_EMP_PRE_TAP, XCVR_GT_RX_CTLE"
   },
-  "csr_rtl": "les modules CSR de l'IP (alt_e40_phy_csr.v, ...) sont chiffres : carte des registres non extractible du RTL"
+  "csr_rtl": "les modules CSR de l'IP (alt_e40_phy_csr.v, ...) sont chiffres : carte des registres non extractible du RTL",
+  "carte_registres_sources": {
+    "sopcinfo": "interface status sans registres",
+    "rtl_csr": "chiffres (alt_e40_mac_csr.v, alt_e40_phy_csr.v)",
+    "exemples": "alt_e40_packet_client : registres utilisateur 0x10xx seulement",
+    "user_reconfig_access": "ADDR_PHY_LOOPBACK_SERIAL/PLL_LOCKED seulement dans le package, pas dans le RTL ; mapping dans le firmware Nios",
+    "guide_pdf": "403 Intel, anti-robot Mouser, Wayback HTML",
+    "conclusion": "carte introuvable des sources locales ; ecritures status sans cible"
+  }
 }

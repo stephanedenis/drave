@@ -231,3 +231,20 @@ programmation de 1-3.1 (P1) et 1-3.2 (P0), le statut reste **`0xA5A50002`** : `t
 binaires) : la carte des registres MAC/PCS ne peut **pas** être extraite du RTL. Il reste le guide
 constructeur (inaccessible en ligne) ou une capture du trafic de configuration d'un design de
 référence. Sans elle, les écritures `status` n'ont pas de cible prouvée.
+
+## 14. La carte des registres reste introuvable (11/12, 13 h 40)
+
+Sources explorées, toutes négatives :
+
+| source | résultat |
+|---|---|
+| `.sopcinfo` Qsys | interface `status` déclarée, **aucun registre** |
+| RTL des CSR (`alt_e40_mac_csr.v`, `alt_e40_phy_csr.v`) | **chiffrés** (blobs binaires) |
+| exemples constructeur | `alt_e40_packet_client` ne couvre que les registres **utilisateur** `0x10xx` |
+| `user_reconfig_access` | les constantes `ADDR_PHY_LOOPBACK_SERIAL`/`ADDR_PLL_LOCKED` ne sont **pas référencées** dans le RTL ; le mapping vit dans le **firmware Nios** (hex) |
+| guide PDF `ug_40_100gbe` | **403** Intel, anti-robot Mouser, Wayback renvoie du HTML |
+
+**Conclusion** : sans le guide ou une capture de la séquence de configuration d'un design de
+référence, la carte des registres est **inaccessible** et les écritures `status` restent sans cible.
+La suite utile, indépendante du lien : le **forwarding de ring en simulation** (le protocole, le TTL,
+la destination), puis le retour au lien quand l'AOC sera vérifié ou le guide retrouvé.
