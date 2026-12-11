@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-11",
+  "design": "FPGA-Stratix-V/work/e40ck (IP alt_e40 P1 + compteur libre 24 bits sur CLK_125M, VJTAG VIR 0 = statut, VIR 1 = compteur)",
+  "lectures_compteur": ["0x005558E4", "0x005A73B0", "0x005F3B38", "0x00661812"],
+  "interpretation": "le compteur incremente dans le design e40 : la CLK_125M (M23) est vivante, le statut_clk de l'IP aussi",
+  "statut_e40": "0xA5A50004 (local_fault=1, tx_lanes_stable=0, lanes_deskewed=0)",
+  "explication_e40rg": "le dbg du round 19 etait au vj_ir 7, mais le VJTAG du e40 a sld_ir_width(2) : vj_ir fait 2 bits (0-3), le 7 est inatteignable ; la lecture tombait sur rc_rd[2] = 0",
+  "consequence": "la correction du round 24 est confirmee dans le design e40 ; la chaine 'horloge morte' est definitivement invalidee",
+  "reste": "le lien 40G : le statut e40 montre local_fault=1 et tx_lanes_stable=0 (a investiguer : partenaire P0, refclk, PCS)",
+  "suite": "relancer le lien avec le partenaire P0, lire le statut, puis la PCS/le NIC"
+}

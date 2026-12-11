@@ -11810,3 +11810,111 @@ note: reports/rapport-idt-datasheet.md
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"le « compteur mort » du 19 était une **erreur d'adresse VJTAG**\", \"le « compteur mort » du 19 était une **erreur … [859 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+[s/v7 52b266234] Correction — les fiches 19-24 (horloge « morte », IDT) portent la note d'invalidation
+ 12 files changed, 94 insertions(+), 15 deletions(-)
+52b266234 Correction — les fiches 19-24 (horloge « morte », IDT) portent la note d'invalidation
+4839e5646 A5.4 — CORRECTION : l'horloge 125 MHz est vivante, le « compteur mort » était une erreur d'adresse VJTAG
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 24 : **CORRECTION MAJEURE** — l'horloge 125 MHz est vivante ; le « compteur mort » était une erreur d'adresse VJTAG
+
+**La mesure** : le compteur libre de 24 bits sur `CLK_125M` (M23), sur le design `idtw2` (même carte, même pin), donne trois lectures successives :
+
+`0x140BC8` → `0x1B7E8C` → `0x2359FB`
+
+Il **s'incrémente** : **l'horloge est vivante**.
+
+**La cause de l'erreur** : le « compteur mort » du round 19 venait d'un `drscan 5 15` sur un **hub SLD mono-nœud** (VJTAG `sld_ir_width(3)`, sans nœud IP). La VIR fait alors **4 bits** (3 + 1 d'adresse) et il faut `drscan 4 (8+vir)`. Le `drscan 5` **décalait** la sélection et lisait le hub (0).
+
+**Corroboration** : côté e40, le `local_fault` passait de 0 à 1 selon le partenaire — la logique de statut (horloge `CLK_125M`) **vit**.
+
+**Ce que cela invalide** (et qui est corrigé dans le dépôt) :
+- « l'horloge 125 MHz est morte » (round 19) ;
+- « l'IDT8NxQ001 est non configuré, il faut écrire sa config » (rounds 20-24) — l'IDT **est** configuré, c'est lui qui fournit la 125 MHz ;
+- la chaîne « IDT vide → PCS/MAC en reset → aucun lien ».
+
+Les 5 fiches concernées portent désormais une **note d'invalidation** qui renvoie à la correction.
+
+**Ce qui reste vrai** : le NIC est `phys_state Disabled`, admin UP sans carrier ; les **AOC** sont présents et déclarent le 40GBASE-CR4 ; la PCS 40G **ne deskewe pas** quand un partenaire émet — les causes du lien sont donc à chercher dans la **PCS, le câble ou le NIC**, pas dans une horloge morte. Le forwarding 9/9 et la chaîne 4/4 en simulation restent valides.
+
+**La leçon** : vérifier l'adresse du VIR du hub SLD avant de conclure une panne d'horloge (mono-nœud : `drscan 4 8+vir` ; hub avec nœuds IP : `drscan 5 8+vir`).
+
+**Commits** : `4839e5646` (correction) et `52b266234` (notes d'invalidation) ; `en-cours` à 2 000 mots, portes vertes. Le goal reste **actif** — avec une base assainie pour reprendre le lien.
+
+
+## Tour 29
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 25/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 25 : l'horloge est vivante (idtw2) mais le compteur interne du e40 semblait bloqué — je teste l'horloge **dans le design e40** avec un compteur exposé
+
+- **bash** `{"command": "cp -a ~/fpga-work/e40 ~/fpga-work/e40ck && cd ~/fpga-work/e40ck && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"ring_top.v\"); t = p.read_text()\n# compteur libre sur CLK_125M\nanchor = \"    // --- registre d'etat lisible en JTAG (VJTAG) ---\"\nif anchor not in t:\n    anchor  … [1332 caractères tronqués]`
+
+  ```
+compteur e40 OK
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40ck/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40ck/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+8fbe5fdfa8fcbfacf76035592d5acfb1  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'printf \"1-3.1 ck: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x029070 … [886 caractères tronqués]`
+
+  ```
+1-3.1 ck: programmed successfully
+VIR 8 -> a5a50004
+VIR 9 -> 005558e4
+VIR 10 -> 005a73b0
+VIR 11 -> 005f3b38
+COMPTEUR 2 -> 00661812
+  ```
+
+### 🤖 Assistant
+
+⏵ **Le compteur du e40 tourne** (0x5558E4 → 0x5A73B0 → 0x5F3B38 → 0x661812) : l'horloge est confirmée vivante ; le dbg du round 19 était inatteignable (VIR 2 bits)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/e40-horloge.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"design\": \"FPGA-Stratix-V/work/e40ck (IP alt_e40 P1 + compteur libre 24 bits sur CLK_125M, VJTAG VIR 0 = statut, VIR 1 = compteur)\",\n  \"lectures_compteur … [5323 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2013 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nold = \"\"\"**A5.4 — l'horloge 125 MHz vit (11/12).** Compteur **`CLK_125M`** : 0x140BC8 → 0x1B7E8C → 0x2359FB ;\nle « compteur mo … [2007 caractères tronqués]`
+
+  ```
+en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 629f9962b] A5.4 — le compteur du e40 tourne : horloge 125 MHz confirmee vivante dans l'IP ; le dbg du round 19 etait inatteignable
+ 16 files changed, 254 insertions(+), 23 deletions(-)
+ create mode 100644 journal/2026-12-11/portes.md
+ create mode 100644 reports/e40-horloge.json
+ create mode 100644 reports/rapport-e40-horloge.md
+629f9962b A5.4 — le compteur du e40 tourne : horloge 125 MHz confirmee vivante dans l'IP ; le dbg du round 19 etait inatteignable
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"idtw2 0x140BC8 → 0x2359FB,\\ne40 0x5558E4 → 0x661812\", \"idtw2 0x140BC8→0x2359FB,\\ne40 0x5558E4→0x661812\")\np.w … [266 caractères tronqués]`

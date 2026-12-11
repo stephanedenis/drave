@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 27.7 h |
-| Tours | 28 |
-| Messages | 595 |
-| Appels d'outils | 578 |
+| Durée | 28.0 h |
+| Tours | 29 |
+| Messages | 602 |
+| Appels d'outils | 583 |
 | Fichiers touchés | 13 |
-| Commandes | 483 |
+| Commandes | 488 |
 | Sous-agents | 0 |
-| Commits | 47 |
+| Commits | 49 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -79,6 +79,8 @@
 **Tour 27** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 28** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 29** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -1129,7 +1131,44 @@ Le goal reste **actif** : la chaîne causale est solide (IDT → 125 MHz → res
 
 **Synthèse produite :**
 
-⏵ J'ajoute la note d'invalidation aux fiches des rounds 19-24 (la chaîne « horloge morte ») et je commite
+⏵ Round 24 : **CORRECTION MAJEURE** — l'horloge 125 MHz est vivante ; le « compteur mort » était une erreur d'adresse VJTAG
+
+**La mesure** : le compteur libre de 24 bits sur `CLK_125M` (M23), sur le design `idtw2` (même carte, même pin), donne trois lectures successives :
+
+`0x140BC8` → `0x1B7E8C` → `0x2359FB`
+
+Il **s'incrémente** : **l'horloge est vivante**.
+
+**La cause de l'erreur** : le « compteur mort » du round 19 venait d'un `drscan 5 15` sur un **hub SLD mono-nœud** (VJTAG `sld_ir_width(3)`, sans nœud IP). La VIR fait alors **4 bits** (3 + 1 d'adresse) et il faut `drscan 4 (8+vir)`. Le `drscan 5` **décalait** la sélection et lisait le hub (0).
+
+**Corroboration** : côté e40, le `local_fault` passait de 0 à 1 selon le partenaire — la logique de statut (horloge `CLK_125M`) **vit**.
+
+**Ce que cela invalide** (et qui est corrigé dans le dépôt) :
+- « l'horloge 125 MHz est morte » (round 19) ;
+- « l'IDT8NxQ001 est non configuré, il faut écrire sa config » (rounds 20-24) — l'IDT **est** configuré, c'est lui qui fournit la 125 MHz ;
+- la chaîne « IDT vide → PCS/MAC en reset → aucun lien ».
+
+Les 5 fiches concernées portent désormais une **note d'invalidation** qui renvoie à la correction.
+
+**Ce qui reste vrai** : le NIC est `phys_state Disabled`, admin UP sans carrier ; les **AOC** sont présents et déclarent le 40GBASE-CR4 ; la PCS 40G **ne deskewe pas** quand un partenaire émet — les causes du lien sont donc à chercher dans la **PCS, le câble ou le NIC**, pas dans une horloge morte. Le forwarding 9/9 et la chaîne 4/4 en simulation restent valides.
+
+**La leçon** : vérifier l'adresse du VIR du hub SLD avant de conclure une panne d'horloge (mono-nœud : `drscan 4 8+vir` ; hub avec nœuds IP : `drscan 5 8+vir`).
+
+**Commits** : `4839e5646` (correction) et `52b266234` (notes d'invalidation) ; `en-cours` à 2 000 mots, portes vertes. Le goal reste **actif** — avec une base assainie pour reprendre le lien.
+
+### Tour 29 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*5 appels d'outils.* Actions notables :
+
+- bash — Build the e40 design with a free-running clock counter
+- bash — Read the clock counter inside the e40 design
+- bash — Write the e40 clock confirmation fiche and update the state
+- bash — Trim and commit the e40 clock confirmation
+- bash — Trim to 2000 and amend
+
+**Synthèse produite :**
+
+⏵ **Le compteur du e40 tourne** (0x5558E4 → 0x5A73B0 → 0x5F3B38 → 0x661812) : l'horloge est confirmée vivante ; le dbg du round 19 était inatteignable (VIR 2 bits)
 
 ## 3. Travail accompli
 
@@ -1193,7 +1232,7 @@ Le goal reste **actif** : la chaîne causale est solide (IDT → 125 MHz → res
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 443 autres
+- … et 448 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1387,5 +1426,7 @@ Le goal reste **actif** : la chaîne causale est solide (IDT → 125 MHz → res
 - cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && cp ~/fpga-work/idtw/ring_top.v rtl/idt_write.sv && git add rtl/idt_write.sv && git commit -F - <<'E
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib note = "> **Correction (round 24).** Ce résultat est **invalidé** : le co
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() old = ""
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 

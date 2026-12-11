@@ -50,9 +50,10 @@
 
 ## Ce qui est en cours
 
-**A5.4 — l'horloge 125 MHz vit (11/12).** Compteur **`CLK_125M`** : 0x140BC8 → 0x1B7E8C → 0x2359FB ;
-le « compteur mort » du 19 était une **erreur VJTAG** (`drscan 5` au lieu de
-`drscan 4 8+vir`) ; l'IDT est bien configuré. Reste : NIC down, **AOC 40G**, forwarding 9/9, chaîne 4/4.
+**A5.4 — l'horloge 125 MHz vit (11/12).** Compteurs **`CLK_125M`** : idtw2 0x140BC8→0x2359FB,
+e40 0x5558E4→0x661812 ; le « compteur mort » du 19 était une **erreur VJTAG** (adresses
+`drscan`/`vj_ir`) ; l'IDT est configuré. Statut e40 : lf=1, tls=0. Reste : NIC down, **AOC 40G**,
+forwarding 9/9, chaîne 4/4.
 [40G](../../reports/rapport-ring-40g-phy.md).
 [NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
 
@@ -91,7 +92,7 @@ le « compteur mort » du 19 était une **erreur VJTAG** (`drscan 5` au lieu de
 |---|---|---|
 | portes | **97** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **921** / **1405** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **922** / **1406** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **138** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |
