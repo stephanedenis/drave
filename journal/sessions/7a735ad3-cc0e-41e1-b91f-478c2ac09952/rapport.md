@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 28.5 h |
-| Tours | 33 |
-| Messages | 626 |
-| Appels d'outils | 599 |
+| Durée | 28.7 h |
+| Tours | 34 |
+| Messages | 635 |
+| Appels d'outils | 606 |
 | Fichiers touchés | 13 |
-| Commandes | 504 |
+| Commandes | 511 |
 | Sous-agents | 0 |
-| Commits | 55 |
+| Commits | 57 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -89,6 +89,8 @@
 **Tour 32** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 33** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 34** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -1285,7 +1287,42 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 
 **Synthèse produite :**
 
-⏵ **MIF du contrôleur : PLL locked 0, signal detect 0** — le PMA ne verrouille pas ; confirmation indépendante du `tls=0`
+⏵ Round 29 : **le MIF du contrôleur confirme** — `PLL locked = 0`, `signal detect = 0` : le PMA ne verrouille pas
+
+**La mesure** : sur le design `e40rg` (lecture du `reconfig_mgmt` du contrôleur de reconfiguration), le statut lit `0xA5A50004` (`tls = 0`, `lf = 1`, `ld = 0`) et **tous les registres MIF sont à 0** :
+
+| registre | valeur |
+|---|---|
+| `0x22` **PLL locked** | **`0`** |
+| `0x63` **signal detect** | **`0`** |
+| `0x61` loopback | `0` (attendu, désactivé) |
+| lock to data/ref | `0` |
+
+**Ce que ça apporte** : **deux chemins indépendants** disent la même chose — la sortie directe `tls = 0` de l'IP et le `PLL locked = 0` du MIF. La PLL TX du PMA **ne verrouille pas**, et le RX **ne voit pas de signal**. Ce n'est pas un artefact d'un seul chemin de lecture.
+
+**Le contrôle** : le loopback à 0 est **attendu** (désactivé) — la lecture n'est donc pas bloquée à zéro arbitrairement.
+
+**Les réserves** : le MIF pourrait renvoyer 0 par un **chemin cassé** (le protocole `readdata`/`waitrequest`) ; les adresses viennent du `mgmt_memory_map` (niveau utilisateur), pas forcément du MIF brut ; et le **refclk 644 MHz n'est toujours pas mesuré directement** — c'est l'hypothèse la plus cohérente, pas une preuve.
+
+**La suite** : vérifier le **refclk 644 MHz** sur le schéma de la carte (l'oscillateur `CLK_QSFP_OSC`, son pin d'enable), ou valider le chemin MIF sur un registre connu (écrire puis relire).
+
+**Commité** (`bb2daeb25`) : fiche, JSON, backlog, roadmap, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** — le diagnostic converge : sans refclk 644 MHz valide, les deux PMA restent muets.
+
+### Tour 34 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*7 appels d'outils.* Actions notables :
+
+- bash — Get the reference's 644 MHz clock assignment
+- bash — Build the 644 MHz and 125 MHz clock counter design
+- bash — Read the 644 MHz and 125 MHz counters
+- bash — Write the refclk 644 fiche and update the state
+- bash — Trim and commit the refclk alive finding
+- bash — Read the paragraph for exact trimming
+- bash — Trim the exact text and amend
+
+**Synthèse produite :**
+
+⏵ **Le refclk 644 MHz est VIVANT** (compteur LVDS : 0x532205 → 0x5F97DD) ; la 125 MHz est morte dans ce design (conflit VCCIO du banc) — je consigne
 
 ## 3. Travail accompli
 
@@ -1349,7 +1386,7 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 464 autres
+- … et 471 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1545,6 +1582,8 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib note = "> **Correction (round 24).** Ce résultat est **invalidé** : le co
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() old = ""
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re

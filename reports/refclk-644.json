@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-11",
+  "design": "FPGA-Stratix-V/work/clkq (compteurs libres sur CLK_QSFP T7/T6 en LVDS et CLK_125M M23 en SSTL-135)",
+  "lectures": {"VIR8_statut": "0xA5000000", "VIR9_644M": ["0x00532205", "0x005F97DD"], "VIR10_125M": ["0x00000000", "0x00000000"]},
+  "constat": "le compteur 644 MHz (T7/T6, LVDS) s'incremente : le refclk 644,53125 MHz est VIVANT ; le compteur 125 MHz (M23) reste a 0",
+  "interpretation_refclk": "le refclk des PMA est present : le tls=0 n'est donc pas un refclk absent mais probablement un probleme de standard IO (le e40 declare 1.5-V PCML, la carte fournit du LVDS) ou de configuration PLL",
+  "interpretation_125m": "la 125 MHz est morte dans CE design : le M23 (SSTL-135, 1,35 V) partage probablement le banc avec le T7/T6 (LVDS 2,5 V), d'ou un conflit VCCIO ; dans le design e40ck2 (sans LVDS) elle vivait",
+  "reserves": ["la lecture VJTAG alterne (premiere lecture seule)", "le conflit VCCIO du banc est une hypothese (verifier dans le fit)", "le 644M peut etre lu avec un niveau LVDS alors que le PMA attend du PCML"],
+  "suite": "verifier le VCCIO du banc dans le fit, puis tester le e40 avec CLK_QSFP en LVDS au lieu de 1.5-V PCML"
+}

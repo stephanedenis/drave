@@ -12246,3 +12246,138 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"e40 : **tls=0 sur les deux cartes** (refclk 644 MHz suspect), statut 0xA5A50004 ; **MIF : PLL locked\\n0, signal d … [1500 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 bb2daeb25] A5.4 — MIF du controleur : PLL locked 0 et signal detect 0, le PMA ne verrouille pas
+ 12 files changed, 195 insertions(+), 17 deletions(-)
+ create mode 100644 reports/mif-zero.json
+ create mode 100644 reports/rapport-mif-zero.md
+bb2daeb25 A5.4 — MIF du controleur : PLL locked 0 et signal detect 0, le PMA ne verrouille pas
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 29 : **le MIF du contrôleur confirme** — `PLL locked = 0`, `signal detect = 0` : le PMA ne verrouille pas
+
+**La mesure** : sur le design `e40rg` (lecture du `reconfig_mgmt` du contrôleur de reconfiguration), le statut lit `0xA5A50004` (`tls = 0`, `lf = 1`, `ld = 0`) et **tous les registres MIF sont à 0** :
+
+| registre | valeur |
+|---|---|
+| `0x22` **PLL locked** | **`0`** |
+| `0x63` **signal detect** | **`0`** |
+| `0x61` loopback | `0` (attendu, désactivé) |
+| lock to data/ref | `0` |
+
+**Ce que ça apporte** : **deux chemins indépendants** disent la même chose — la sortie directe `tls = 0` de l'IP et le `PLL locked = 0` du MIF. La PLL TX du PMA **ne verrouille pas**, et le RX **ne voit pas de signal**. Ce n'est pas un artefact d'un seul chemin de lecture.
+
+**Le contrôle** : le loopback à 0 est **attendu** (désactivé) — la lecture n'est donc pas bloquée à zéro arbitrairement.
+
+**Les réserves** : le MIF pourrait renvoyer 0 par un **chemin cassé** (le protocole `readdata`/`waitrequest`) ; les adresses viennent du `mgmt_memory_map` (niveau utilisateur), pas forcément du MIF brut ; et le **refclk 644 MHz n'est toujours pas mesuré directement** — c'est l'hypothèse la plus cohérente, pas une preuve.
+
+**La suite** : vérifier le **refclk 644 MHz** sur le schéma de la carte (l'oscillateur `CLK_QSFP_OSC`, son pin d'enable), ou valider le chemin MIF sur un registre connu (écrire puis relire).
+
+**Commité** (`bb2daeb25`) : fiche, JSON, backlog, roadmap, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** — le diagnostic converge : sans refclk 644 MHz valide, les deux PMA restent muets.
+
+
+## Tour 34
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 30/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 30 : je mesure le **refclk 644 MHz** (T7/T6) en LVDS avec un compteur, comme le design de référence
+
+- **bash** `{"command": "grep -n -A5 'CLK_QSFP_OSC' /tmp/pp-sp/project/otma_bringup.qsf | head -12; echo '--- sdc ---'; grep -rn 'CLK_QSFP_OSC\\|1.551\\|644' /tmp/pp-sp/constraints/*.sdc 2>/dev/null | head -5; ls /tmp/pp-sp/constraints 2>/dev/null | head", "description": "Get the reference's 644 MHz clock assig … [7 caractères tronqués]`
+
+  ```
+68:set_location_assignment PIN_T7 -to CLK_QSFP_OSC
+69:set_location_assignment PIN_T6 -to "CLK_QSFP_OSC(n)"
+70-
+71-set_instance_assignment -name IO_STANDARD "SSTL-135" -to CLK_125M
+72-set_instance_assignment -name IO_STANDARD HCSL -to CLK_PCIE1
+73-set_instance_assignment -name IO_STANDARD HCSL -to CLK_PCIE2
+74:set_instance_assignment -name IO_STANDARD LVDS -to CLK_QSFP_OSC
+75-
+76-# LEDSs
+77-set_location_assignment PIN_A8 -to LEDS[7]
+78-set_location_assignment PIN_B8 -to LEDS[6]
+79-set_location_assignment PIN_C8 -to LEDS[5]
+--- sdc ---
+4:create_clock -name clk_xcvr_ref -period 1.551 [get_ports CLK_QSFP_OSC]
+timing.sdc
+  ```
+
+- **bash** `{"command": "mkdir -p ~/fpga-work/clkq && cd ~/fpga-work/clkq && cat > ring_top.v <<'EOF'\n// clkq — compteur libre sur CLK_QSFP (T7/T6, LVDS, 644,53125 MHz).\n// Témoin : le refclk 644 MHz de la carte est-il vivant ?\nmodule clkq (\n    input wire CLK_QSFP,\n    input wire CLK_125M\n);\n    reg [23 … [2442 caractères tronqués]`
+
+  ```
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 2 warnings
+Info: Quartus Prime Fitter was successful. 0 errors, 1 warning
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+b8cf160734addcfe2aae863534e6feba  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'printf \"1-3.1 clkq: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x0290 … [834 caractères tronqués]`
+
+  ```
+1-3.1 clkq: programmed successfully
+VIR 8 = a5000000
+VIR 9 = 00532205
+VIR 10 = 00000000
+VIR 9 (2) = 005f97dd
+VIR 10 (2) = 00000000
+  ```
+
+### 🤖 Assistant
+
+⏵ **Le refclk 644 MHz est VIVANT** (compteur LVDS : 0x532205 → 0x5F97DD) ; la 125 MHz est morte dans ce design (conflit VCCIO du banc) — je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/refclk-644.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"design\": \"FPGA-Stratix-V/work/clkq (compteurs libres sur CLK_QSFP T7/T6 en LVDS et CLK_125M M23 en SSTL-135)\",\n  \"lectures\": {\"VIR8_statut\": \"0xA5000 … [5544 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2005 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**A5.4 — l'horloge 125 MHz vit (11/12).**\", \"**A5.4 — horloges : refclk 644 vivant (11/12).**\")\nt = t.replace( … [1459 caractères tronqués]`
+
+  ```
+en-cours · 2005 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 862ee4a20] A5.4 — le refclk 644 MHz est vivant (compteur LVDS) ; la 125 MHz meurt avec l'entree LVDS
+ 16 files changed, 237 insertions(+), 26 deletions(-)
+ create mode 100644 reports/rapport-refclk-644.md
+ create mode 100644 reports/refclk-644.json
+862ee4a20 A5.4 — le refclk 644 MHz est vivant (compteur LVDS) ; la 125 MHz meurt avec l'entree LVDS
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '53,57p' docs/pilotage/en-cours.md", "description": "Read the paragraph for exact trimming"}`
+
+  ```
+**A5.4 — horloges : refclk 644 vivant (11/12).** Compteur e40 0x5558E4→0x661812 ; le « compteur mort » du 19 était une **erreur VJTAG**. **refclk 644 MHz vivant** (compteur LVDS) ; e40 : **tls=0**, **PLL locked 0** ; la 125 MHz meurt avec le LVDS (VCCIO). Reste : NIC down, **AOC 40G**, forwarding 9/9, chaîne 4/4.
+[40G](../../reports/rapport-ring-40g-phy.md).
+[NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
+
+**N6.3 — le chef `v14` transfère (04/12).** Entraîné sur les états **anglais** d'un 3B, il prédit la signature V14 depuis les états **français** : **+0,390** (7 dhātu), **+0,357** (14 atomes), p 0,005 ; l'appariement mélangé tombe à −0,116 — c'est l'**article**, pas le thème ([fiche](../../reports/rapport-chef-v14-3b.md)).
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"Compteur e40 0x5558E4→0x661812 ; \", \"\")\nt = t.replace(\"**refclk 644 MHz vivant** (compteur LVDS)\", \"**refcl … [302 caractères tronqués]`
