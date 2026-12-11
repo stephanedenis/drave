@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-11",
+  "source": "intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/com_design_ex/mgmt_memory_map.sv (package, plaintext)",
+  "carte_utilisateur": {
+    "phy_common": {"0": "reserved", "1": "interrupt ch bitmask", "2": "interrupt enable", "3": "interrupt source", "4": "tx invpolarity", "5": "rx invpolarity", "6": "loopback serial", "7": "loopback reverse serial"},
+    "pma": {"32": "reserved", "33": "calibration PDN", "34": "PLL locked"},
+    "reset": {"64": "reserved", "65": "reset ch bitmask", "66": "reset ctrl stat", "68": "reset fine ctrl"},
+    "pma_canal": {"97": "loopback serial", "99": "rx signal detect", "100": "rx set lock to data", "101": "rx set lock to ref", "102": "rx is locked to data", "103": "rx is locked to ref"},
+    "pcs": {"128": "lane group", "129": "pcs10g count control", "130": "pcs10g status (bit0 PCS_STATUS, bit1 HI_BER, bit2 BLOCK_LOCK, bit3 TX_FIFO_FULL, bit4 RX_FIFO_FULL, bit5 RX_SYNC_HEAD_ERROR, bit6 RX_SCRAMBLER_ERROR, bit7 RX_DATA_READY)", "131": "pcs10g count status"}
+  },
+  "tentatives_lecture": {
+    "via_status_prefix": {"adresses": ["0x0E1", "0x0E3", "0x0A2", "0x0A1", "0x0E4", "0x0E6", "0x0E7", "0x0E5"], "resultat": "tous 0"},
+    "via_reco_mif": {"adresses": ["0x61", "0x63", "0x22", "0x21", "0x64", "0x66", "0x67", "0x65"], "resultat": "tous 0"},
+    "statut_direct": "0xA5A50002 (VJTAG OK)"
+  },
+  "hypotheses": ["le chemin reconfig du bridge est termine (.reconfig_mgmt_address() sur le PHY low-latency)", "le protocole du reconfig_mgmt (waitrequest/readdata) n'est pas encore correct", "adressage 7 vs 9 bits du MIF (le PCS 128+ depasse 7 bits)"],
+  "suite": "exposer ridx/wrq dans le VJTAG pour voir ou le FSM bloque ; brancher le bridge sur le reco ; lire le PCS status 130"
+}

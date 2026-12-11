@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 25.8 h |
-| Tours | 21 |
-| Messages | 520 |
-| Appels d'outils | 517 |
+| Durée | 26.3 h |
+| Tours | 22 |
+| Messages | 537 |
+| Appels d'outils | 532 |
 | Fichiers touchés | 13 |
-| Commandes | 426 |
+| Commandes | 441 |
 | Sous-agents | 0 |
-| Commits | 32 |
+| Commits | 33 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -65,6 +65,8 @@
 **Tour 20** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 21** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 22** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -847,7 +849,51 @@ Selon la **SFF-8636 Table 6-17**, le bit 3 de l'octet 131 est bien le **40GBASE-
 
 **Synthèse produite :**
 
-⏵ **Les ports NIC sont admin UP mais sans carrier, `phys_state Disabled`** : le NIC ne voit pas le lien — je consigne
+⏵ Round 17 : **le NIC ne voit pas le lien** — ports admin UP, sans carrier, `phys_state Disabled`
+
+**Lectures sans root sur Hauru** (sysfs, `ip`, `nmcli`) :
+
+| lecture | port 1 | port 2 |
+|---|---|---|
+| `link_layer` | Ethernet | Ethernet |
+| `state` | 1: DOWN | 1: DOWN |
+| `phys_state` | **3: Disabled** | **3: Disabled** |
+| `rate` | 40 Gb/sec (4X QDR) | idem |
+| `flags` | **0x1003** (IFF_UP) | **0x1003** |
+| `carrier` | 0 | 0 |
+| `nmcli` | unavailable | unavailable |
+
+**Ce que ça corrige** : l'hypothèse « port admin down » est **fausse** — le drapeau `IFF_UP` est présent, `ip -d link` montre `UP`. Le lien n'est simplement pas établi (`NO-CARRIER`), et le `phys_state` du mlx4 est **`Disabled`** : le port ne voit **ni module ni lien**.
+
+**L'asymétrie est le fait du round** : côté **FPGA**, l'AOC **répond** (ACK I2C) et **déclare le 40GBASE-CR4** ; côté **NIC**, le port ne voit rien. Le problème est donc **au bout NIC** — module mal enfiché ou absent, ou port désactivé par le firmware — pas au bout FPGA.
+
+**Ce qui manque (root, côté Hauru)** : `ethtool -m p6p1` (le module vu par le NIC), `dmesg | grep mlx4` (les messages au chargement), `ethtool -S p6p1`. Et **la vérification physique de l'AOC dans le NIC** — toujours la seule lecture que je ne peux pas faire.
+
+**Commité** (`6ab2d2b68`, amendé) : fiche, JSON, backlog, roadmap, `en-cours` à 1 998 mots ; revue et tableaux verts. Le goal reste **actif** : la balle est clairement dans le camp du **NIC** (module/firmware), puis la PCS.
+
+### Tour 22 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*15 appels d'outils.* Actions notables :
+
+- bash — Inspect the reference design software and 40G usage
+- bash — Search for the Nios software sources
+- bash — Search the user reconfig module for the loopback mapping
+- bash — Read the memory map for the PMA loopback register
+- bash — Read the PMA loopback data bits in the map
+- bash — Check the reconfig_mgmt address width
+- bash — Locate the reco module and its port widths
+- bash — Find the module with the reconfig_mgmt port
+- bash — Get the reconfig address prefix
+- bash — Build the reconfig-register reader design
+- bash — Read the PMA reconfig registers (signal detect, PLL, lock)
+- bash — Build the reco-MIF reader design
+- bash — Read the MIF registers through the reco
+- bash — Record the register map and the zero reads
+- … et 1 autres
+
+**Synthèse produite :**
+
+⏵ **La carte des registres est retrouvée** (`mgmt_memory_map.sv`) ; les deux lectures MIF rendent 0 — je consigne la carte et le négatif
 
 ## 3. Travail accompli
 
@@ -911,7 +957,7 @@ Selon la **SFF-8636 Table 6-17**, le bit 3 de l'octet 131 est bien le **40GBASE-
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 386 autres
+- … et 401 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1039,7 +1085,7 @@ Selon la **SFF-8636 Table 6-17**, le bit 3 de l'octet 131 est bien le **40GBASE-
 
 ## 5. Erreurs rencontrées
 
-25 sorties en erreur ou divergentes. Les premières :
+26 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : total 28 -rw-r--r--. 1 stephane stephane 22400 10 déc 12:17 MANIFEST.md drwxr-xr-x. 1 stephane stephane    80  7 déc 15:18 cf85b524-9eaf-4fb6-9f6c-60e20a95c9bb drwxr-xr-x. 1 stephane stephane    80  7
 - **T1** : journal/sessions/72a69edf-037e-434b-9984-2b553012cf81: total 1808 drwxr-xr-x. 1 stephane stephane      80  7 déc 10:18 . drwxr-xr-x. 1 stephane stephane   22552  7 déc 15:17 .. -rw-r--r--. 1 stephane 
@@ -1091,4 +1137,5 @@ Selon la **SFF-8636 Table 6-17**, le bit 3 de l'octet 131 est bien le **40GBASE-
 - cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && cp ~/fpga-work/i2cq/ring_top.v rtl/i2c_qsfp.sv && git add rtl/i2c_qsfp.sv && git commit -F - <<'EOF
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/ ; rig 4\/4 JTAG\././' docs/pilotage/en-cours.md && python3 tools/verifie_en_cours.py 2>&1 | hea
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 

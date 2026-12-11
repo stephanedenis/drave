@@ -18,7 +18,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 25.8 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 26.3 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -42,7 +42,7 @@
 | 13:52 | `cc8bbcb7e` | A5.4 — FIFO et congestion : le nœud de ring passe 9/9 en simulation |
 | 14:06 | `1f07762cd` | A5.4 — les deux modules QSFP répondent en I2C (ACK 0xA0) : les AOC sont présents au bout FPGA, le NIC reste down |
 | 14:19 | `b65c5509f` | A5.4 — les AOC sont des QSFP28 (0x0D) qui déclarent le 40GBASE-CR4 (octet 131 = 0x08) ; le « décalage VJTAG » était une concaténation de 30 bits |
-| 14:22 | `6ab2d2b68` | A5.4 — le NIC ne voit pas le lien : ports admin UP, sans carrier, phys_state Disabled |
+| 14:22 | `bcdbbc5aa` | A5.4 — le NIC ne voit pas le lien : ports admin UP, sans carrier, phys_state Disabled |
 
 ## Le récit de la journée (écrit à la main)
 

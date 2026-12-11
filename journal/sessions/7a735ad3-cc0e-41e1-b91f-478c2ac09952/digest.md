@@ -10478,3 +10478,281 @@ en-cours · 2002 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/ ; rig 4\\/4 JTAG\\././' docs/pilotage/en-cours.md && python3 tools/verifie_en_cours.py 2>&1 | head -2; git add docs/pilotage/en-cours.md && git commit --amend --no-edit 2>&1 | tail -1; python3 tools/verifie_etat_a_jour.py  … [84 caractères tronqués]`
+
+  ```
+en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ create mode 100644 reports/rapport-nic-etat-ports.md
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 17 : **le NIC ne voit pas le lien** — ports admin UP, sans carrier, `phys_state Disabled`
+
+**Lectures sans root sur Hauru** (sysfs, `ip`, `nmcli`) :
+
+| lecture | port 1 | port 2 |
+|---|---|---|
+| `link_layer` | Ethernet | Ethernet |
+| `state` | 1: DOWN | 1: DOWN |
+| `phys_state` | **3: Disabled** | **3: Disabled** |
+| `rate` | 40 Gb/sec (4X QDR) | idem |
+| `flags` | **0x1003** (IFF_UP) | **0x1003** |
+| `carrier` | 0 | 0 |
+| `nmcli` | unavailable | unavailable |
+
+**Ce que ça corrige** : l'hypothèse « port admin down » est **fausse** — le drapeau `IFF_UP` est présent, `ip -d link` montre `UP`. Le lien n'est simplement pas établi (`NO-CARRIER`), et le `phys_state` du mlx4 est **`Disabled`** : le port ne voit **ni module ni lien**.
+
+**L'asymétrie est le fait du round** : côté **FPGA**, l'AOC **répond** (ACK I2C) et **déclare le 40GBASE-CR4** ; côté **NIC**, le port ne voit rien. Le problème est donc **au bout NIC** — module mal enfiché ou absent, ou port désactivé par le firmware — pas au bout FPGA.
+
+**Ce qui manque (root, côté Hauru)** : `ethtool -m p6p1` (le module vu par le NIC), `dmesg | grep mlx4` (les messages au chargement), `ethtool -S p6p1`. Et **la vérification physique de l'AOC dans le NIC** — toujours la seule lecture que je ne peux pas faire.
+
+**Commité** (`6ab2d2b68`, amendé) : fiche, JSON, backlog, roadmap, `en-cours` à 1 998 mots ; revue et tableaux verts. Le goal reste **actif** : la balle est clairement dans le camp du **NIC** (module/firmware), puis la PCS.
+
+
+## Tour 22
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 18/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 18 : le design de référence Storey Peak a peut-être le logiciel Nios du 40G — j'explore
+
+- **bash** `{"command": "ls /tmp/pp-sp/software 2>/dev/null; echo '--- fichiers ---'; find /tmp/pp-sp/software -maxdepth 2 -type f 2>/dev/null | head -10; echo '--- 40G/e40 dans hdl/qsys ---'; grep -rln 'e40\\|40g\\|40G' /tmp/pp-sp/hdl /tmp/pp-sp/qsys /tmp/pp-sp/software 2>/dev/null | head -8", "description": " … [53 caractères tronqués]`
+
+  ```
+otma_bringup
+otma_bringup_bsp
+--- fichiers ---
+/tmp/pp-sp/software/otma_bringup_bsp/settings.bsp
+/tmp/pp-sp/software/otma_bringup_bsp/Makefile
+/tmp/pp-sp/software/otma_bringup_bsp/.project
+/tmp/pp-sp/software/otma_bringup_bsp/.cproject
+/tmp/pp-sp/software/otma_bringup/Makefile
+/tmp/pp-sp/software/otma_bringup/.project
+/tmp/pp-sp/software/otma_bringup/.cproject
+--- 40G/e40 dans hdl/qsys ---
+  ```
+
+- **bash** `{"command": "find ~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g -type f \\( -name '*.c' -o -name '*.h' \\) 2>/dev/null | head -10; echo '--- dirs software ---'; find ~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g -type d -name 'software' 2>/dev/null | head; echo '--- main.c ref ---'; find /tmp/pp-sp/soft … [108 caractères tronqués]`
+
+  ```
+--- dirs software ---
+--- main.c ref ---
+/tmp/pp-sp/software/otma_bringup/test/test_IDT8NxQ001.c
+/tmp/pp-sp/software/otma_bringup/test/seatest/seatest.c
+/tmp/pp-sp/software/otma_bringup/src/mini_i2cdetect.c
+  ```
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/com_design_ex; grep -rni 'loop' $D/*.sv | head -10; echo '--- adresse 6 ---'; grep -nE \"address.*6|6'h6|8'h06|ADDR_\" $D/user_reconfig_access.sv | head -12", "description": "Search the user reconfig module for the loopb … [13 caractères tronqués]`
+
+  ```
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/com_design_ex/alt_xcvr_resync.sv:93:  end // for loop
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/com_design_ex/dfe_states.sv:88://   reg 		      vref_done;  // indicate if dfe vref loop is done in this round.
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/com_design_ex/dfe_states.sv:147:	 if (dfe_ena_vref_reg && (dfe_mode != 'd0))  // run through dfe vref loop one time per DFE request
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/com_design_ex/dfe_states.sv:522:      25: begin  // setup offset to 0x6                      // landing point for 2nd loop (write vref high)
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/com_design_ex/mgmt_memory_map.sv:41:            ADDR_PHY_LOOPBACK_SERIAL          = 6,
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/com_design_ex/mgmt_memory_map.sv:74:localparam  ADDR_PMA_LOOPBACK_SERIAL    = 97,
+--- adresse 6 ---
+184:       status_avmm_address = avmm_address[6:0];
+196:       from_user_reconfig_avmm_address = avmm_addr
+… [9 caractères tronqués]
+  ```
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/com_design_ex; sed -n '30,90p' $D/mgmt_memory_map.sv; echo '--- PMA_LOOPBACK dans le RTL ---'; grep -rn 'PMA_LOOPBACK\\|97' $D/*.sv | head -8", "description": "Read the memory map for the PMA loopback register"}`
+
+  ```
+localparam LOCAL_ADDR_XR_PLL_OFFSET = ADDR_XR_PLL_OFFSET;
+   localparam LOCAL_ADDR_XR_PLL_DATA   = ADDR_XR_PLL_DATA;
+
+
+// PHY common registers
+localparam  ADDR_RESERVED                     = 0,
+            ADDR_PHY_INTERRUPT_CH_BITMASK     = 1,
+            ADDR_PHY_INTERRUPT_ENABLE_BITMASK = 2,
+            ADDR_PHY_INTERRUPT_SOURCE         = 3,
+            ADDR_PHY_INTERRUPT_TX_INVPOLARITY = 4,
+            ADDR_PHY_INTERRUPT_RX_INVPOLARITY = 5,
+            ADDR_PHY_LOOPBACK_SERIAL          = 6,
+            ADDR_PHY_LOOBPACK_REVERSE_SERIAL  = 7;
+
+// PMA registers
+localparam  ADDR_PMA_RESEERVED      = 32,
+            ADDR_CALIBRATION_PDN    = 33,
+            ADDR_PLL_LOCKED         = 34;
+
+// Reset control and status registers
+localparam  ADDR_RESET_RESERVED     = 64,
+            ADDR_RESET_CH_BITMASK   = 65,
+            ADDR_RESET_CTRL_STAT    = 66,
+            ADDR_RESET_FINE_CTRL    = 68;
+
+// Reset control and status bits
+localparam  BIT_RESET_CTRL_STAT_RESET_TX_DIGITAL      = 0,
+            BIT_RESET_CTRL_STAT_RESET_TX_DIGITAL_MSK  = 32'h1,
+            BIT_RESET_CTRL_STAT_RESET_RX_DIGITAL      = 1,
+            BIT_RESET_CTRL_STAT_RESET_RX_DIGITAL_MSK  = 32'h2,
+            BIT_RESE
+… [1577 caractères tronqués]
+  ```
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/com_design_ex; sed -n '90,150p' $D/mgmt_memory_map.sv; echo '--- bits PMA ---'; grep -n 'BIT_PMA\\|LOOPBACK' $D/mgmt_memory_map.sv", "description": "Read the PMA loopback data bits in the map"}`
+
+  ```
+BIT_PCS10G_HI_BER                 = 1,
+            BIT_PCS10G_HI_BER_MSK             = 32'd2,
+            BIT_PCS10G_BLOCK_LOCK             = 2,
+            BIT_PCS10G_BLOCK_LOCK_MSK         = 32'd4,
+            BIT_PCS10G_TX_FIFO_FULL           = 3,
+            BIT_PCS10G_TX_FIFO_FULL_MSK       = 32'd8,
+            BIT_PCS10G_RX_FIFO_FULL           = 4,
+            BIT_PCS10G_RX_FIFO_FULL_MSK       = 32'd16,
+            BIT_PCS10G_RX_SYNC_HEAD_ERROR     = 5,
+            BIT_PCS10G_RX_SYNC_HEAD_ERROR_MSK = 32'd32,
+            BIT_PCS10G_RX_SCRAMBLER_ERROR     = 6,
+            BIT_PCS10G_RX_SCRAMBLER_ERROR_MSK = 32'd64,
+            BIT_PCS10G_RX_DATA_READY          = 7,
+            BIT_PCS10G_RX_DATA_READY_MSK      = 32'd128,
+            BIT_PCS10G_ALL_STATUS_MSK         = 32'd255;
+
+// PCS Control and status bits
+localparam  BIT_PCS10G_CLR_ERRBLK_CNT         = 2,
+            BIT_PCS10G_CLR_ERRBLK_CNT_MSK     = 32'd4,
+            BIT_PCS10G_CLR_BER_CNT            = 3,
+            BIT_PCS10G_CLR_BER_CNT_MSK        = 32'd8;
+
+endpackage
+--- bits PMA ---
+41:            ADDR_PHY_LOOPBACK_SERIAL          = 6,
+74:localparam  ADDR_PMA_LOOPBACK_SERIAL    = 97,
+  ```
+
+### 🤖 Assistant
+
+⏵ **La carte des registres est dans `mgmt_memory_map.sv`** : PCS status 130, signal detect 99, loopback 97 — je vérifie la largeur du bus reconfig
+
+- **bash** `{"command": "grep -nE 'reconfig_mgmt_address|reconfig_mgmt_read|reconfig_mgmt_waitrequest|reconfig_mgmt_readdata' ~/fpga-work/e40/e40/synthesis/submodules/alt_e40_e_reco.v 2>/dev/null | head -8; echo '--- port dans le top e40 ---'; grep -n 'reconfig_mgmt_address' ~/fpga-work/e40/ring_top.v", "descri … [48 caractères tronqués]`
+
+  ```
+--- port dans le top e40 ---
+78:        .reconfig_mgmt_address   (7'd0),
+  ```
+
+- **bash** `{"command": "ls ~/fpga-work/e40/e40/synthesis/submodules/ | grep -i 'reco\\|xcvr_reconfig' | head; F=$(ls ~/fpga-work/e40/e40/synthesis/submodules/*reco*.v 2>/dev/null | head -1); echo \"F=$F\"; [ -n \"$F\" ] && grep -n 'reconfig_mgmt' $F | head -10", "description": "Locate the reco module and its p … [12 caractères tronqués]`
+
+  ```
+sv_reconfig_bundle_merger.sv
+sv_reconfig_bundle_to_ip.sv
+sv_reconfig_bundle_to_xcvr.sv
+F=
+[exit code: 1]
+  ```
+
+- **bash** `{"command": "grep -rln 'reconfig_mgmt_address' ~/fpga-work/e40/e40/synthesis/submodules/ 2>/dev/null | head -5; D=~/fpga-work/e40/e40/synthesis/submodules; for f in $(grep -rln 'reconfig_mgmt_address' $D 2>/dev/null | head -2); do echo \"== $f\"; grep -n 'reconfig_mgmt_address' $f | head -3; done",  … [61 caractères tronqués]`
+
+  ```
+/home/stephane/fpga-work/e40/e40/synthesis/submodules/phy/pma_sv/alt_e40_phy_pma_sv.v
+/home/stephane/fpga-work/e40/e40/synthesis/submodules/phy/pma_sv_bridge/alt_e40_pma_sv_bridge.v
+/home/stephane/fpga-work/e40/e40/synthesis/submodules/altera_xcvr_low_latency_phy.sv
+== /home/stephane/fpga-work/e40/e40/synthesis/submodules/phy/pma_sv/alt_e40_phy_pma_sv.v
+156:			.reconfig_mgmt_address     (),                                     //         (terminated)
+250:			.reconfig_mgmt_address     (),                                                                                                                                                                                                                                                                                                                                                                                                                      //         (terminated)
+341:			.reconfig_mgmt_address     (),                                                                                                                                                                                                                                                  
+… [449 caractères tronqués]
+  ```
+
+- **bash** `{"command": "D=~/fpga-work/e40/e40/synthesis/submodules; grep -rn 'RECO_ADDR_PREFIX\\|PHY_ADDR_PREFIX' $D/phy/pma_sv/*.v $D/phy/pma_sv_bridge/*.v 2>/dev/null | grep -vE 'assign|input|output|parameter RECO|parameter PHY' | head -8; echo '--- defs ---'; grep -rn 'parameter.*RECO_ADDR_PREFIX\\|paramete … [136 caractères tronqués]`
+
+  ```
+--- defs ---
+/home/stephane/fpga-work/e40/e40/synthesis/submodules/phy/pma_sv_bridge/alt_e40_pma_sv_bridge.v:19:    parameter PHY_ADDR_PREFIX = 10'h001,    // 0x40-0x7f
+/home/stephane/fpga-work/e40/e40/synthesis/submodules/phy/pma_sv_bridge/alt_e40_pma_sv_bridge.v:20:    parameter RECO_ADDR_PREFIX = 9'h001,    // 0x80-0xff
+  ```
+
+### 🤖 Assistant
+
+⏵ **La carte des registres est là** : le reconfig est à `0x080+raw` (loopback 97, signal detect 99, PLL locked 34) — je construis le lecteur
+
+- **bash** `{"command": "cp -a ~/fpga-work/e40rdlb ~/fpga-work/e40rc && cd ~/fpga-work/e40rc && cp ~/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_low_latency_phy_nr.sv e40/synthesis/submodules/sv_xcvr_low_latency_phy_nr.sv && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"ring_top.v\"); t = p.read_text … [1973 caractères tronqués]`
+
+  ```
+adresses reconfig OK
+31:              3'd0: st_addr <= 16'h00E1; 3'd1: st_addr <= 16'h00E3;  // loopback, signal detect
+46:        2'd4: st <= 2'd4;  // lectures seules
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40rc/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40rc/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 175 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+4919612e0e3540f4e5021fef7f60be9e  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 900 ssh rig 'printf \"1-3.1 P1rc: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x0290 … [1053 caractères tronqués]`
+
+  ```
+1-3.1 P1rc: programmed successfully
+1-3.2 P0eq: programmed successfully
+REG 0 = a5a50002
+REG 1 = 00000000
+REG 2 = 00000000
+REG 3 = 00000000
+REG 4 = 00000000
+REG 5 = 00000000
+REG 6 = 00000000
+REG 7 = 00000000
+  ```
+
+### 🤖 Assistant
+
+⏵ Le reconfig passe par le **reco** (`reconfig_mgmt`), pas par le status : je lis le signal detect et le PLL locked par ce chemin
+
+- **bash** `{"command": "cp -a ~/fpga-work/e40rc ~/fpga-work/e40rg && cd ~/fpga-work/e40rg && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"ring_top.v\"); t = p.read_text()\n# 1) FSM reco + registres, avant l'instance u_rc\nanchor = \"    alt_e40_e_reco u_rc (\"\nfsm = \"\"\"    // --- lectures MIF via  … [2609 caractères tronqués]`
+
+  ```
+reco FSM OK
+56:    wire [31:0] vj_status = (vj_ir == 3'd0) ? direct_status : rc_rd[vj_ir - 3'd1];
+114:    reg [31:0] rc_rd [0:7];
+135:                    rc_rd[ridx] <= rdata;
+151:        .reconfig_mgmt_read      (rd),
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40rg/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40rg/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 356 warnings
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+b4e88c19629d138950995145acc54b11  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'printf \"1-3.1 P1rg: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x0290 … [349 caractères tronqués]`
+
+  ```
+1-3.1 P1rg: programmed successfully
+REG 0 = a5a50002
+REG 1 = 00000000
+REG 2 = 00000000
+REG 3 = 00000000
+REG 4 = 00000000
+REG 5 = 00000000
+REG 6 = 00000000
+REG 7 = 00000000
+  ```
+
+### 🤖 Assistant
+
+⏵ **La carte des registres est retrouvée** (`mgmt_memory_map.sv`) ; les deux lectures MIF rendent 0 — je consigne la carte et le négatif
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/registers-reconfig.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"source\": \"intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/com_design_ex/mgmt_memory_map.sv (package, plaintext)\",\n  \"carte_utilisa … [7642 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2006 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**carte des registres retrouvée** (`mgmt_memory_map`) mais lectures MIF à 0 ; **AOC présents**\\n(ACK I2C, ID 0x0D … [1797 caractères tronqués]`
