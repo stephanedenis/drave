@@ -5589,3 +5589,425 @@ docs OK
 ⏵ Commit du constat : trois bitstreams 40G, toujours aucun lien
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -2; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -2; git add reports/ring-40g-phy.json reports/rapport-ring-40g-phy.md reports/I … [1536 caractères tronqués]`
+
+  ```
+revue de documentation · 909 fiche(s) · 1393 JSON · 138 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ 5818 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 51 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 092f26e89] A5.4 — trois bitstreams 40G (un port, deux ports, reconfig) programmés sur 4/4 cartes, toujours 0/2 liens : la NIC reste Disabled, l'AOC est à vérifier
+ 12 files changed, 677 insertions(+), 28 deletions(-)
+ create mode 100644 journal/2026-12-11/distribue.md
+--- log ---
+092f26e89 A5.4 — trois bitstreams 40G (un port, deux ports, reconfig) programmés sur 4/4 cartes, toujours 0/2 liens : la NIC reste Disabled, l'AOC est à vérifier
+dce793b20 A5.4 — le MAC/PCS 40G tient dans la Stratix V (18 366 cellules, fit 3:49) et se programme sur 4/4 cartes ; le lien reste down (0/2), l'AOC côté NIC est à vérifier
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short | head -5; python3 tools/verifie_etat_a_jour.py 2>&1 | tail -1; python3 tools/verifie_journal.py 2>&1 | tail -1", "description": "Final state check"}`
+
+  ```
+M tools/docwatch
+ m tools/structures
+  ✅ aucun fait commité après le dernier état
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+  ```
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-e9aafb74-f773-4b82-a0c9-9ac9fcd392e5","revision":1,"objective":"Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour.","phase":"active","roundsStarted":1,"maxGoalRounds":60},"activation":"armed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan du round : trois bitstreams 40G, la calibration transceiver est branchée, mais la NIC ne voit toujours rien
+
+**Trois essais programmés sur les quatre cartes** (OpenOCD 6 MHz, 0 erreur) :
+
+| essai | port(s) | fit | lien |
+|---|---|---|---|
+| 1 | QSFP1 (B2R, refclk T7/T6) | 3:49 | **0/2** |
+| 2 | QSFP0 (B1R, Y7/Y6) + QSFP1 | 6:29 | **0/2** |
+| 3 | les deux + **`alt_e40_e_reco`** | 4:13 | **0/2** |
+
+**Ce que le round a trouvé** : le Qsys laissait le **bus de reconfiguration des transceivers ouvert** (`.reconfig_to_xcvr(1'b0)`), donc la calibration n'était pas pilotée. Le contrôleur constructeur est maintenant branché (560/368), mais son `reconfig_mgmt` est tiré à zéro : si l'offset cancellation exige un maître Avalon-MM, la calibration n'a pas eu lieu — ce n'est pas prouvé.
+
+**Le blocage** : la NIC reste `physical_state Disabled` sur **ses deux ports**, avant comme après les trois programmations, 0 paquet reçu. Je ne peux pas trancher entre « la carte n'émet pas » et « la NIC ne voit rien » : `ethtool -m`, les LEDs et `dmesg` demandent root ou des yeux.
+
+**Ce qu'il me faut** (2 minutes) : vérifier que les deux AOC sont **à fond dans les cages de la NIC** (clic) et le **sens A/B**, puis regarder les LEDs des cartes (LED0/1). Si tu peux, `sudo ethtool -m p6p2 | head` et `sudo dmesg | grep -i mlx4 | tail` sur Hauru.
+
+**Commité** (`092f26e89`) : la fiche [`rapport-ring-40g-phy.md`](reports/rapport-ring-40g-phy.md) avec les trois essais, le JSON, le plan, le backlog et l'état ; portes vertes. Le goal reste **actif** : prochain round, l'observabilité **VJTAG** (lire l'état du PCS sans root) et le forwarding deux ports, dès que le lien est là.
+
+
+## Tour 6
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 2/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 2 : je cherche un moyen de lire la présence des modules AOC sans root
+
+- **bash** `{"command": "for h in /sys/class/hwmon/hwmon*; do echo \"$h name=$(cat $h/name 2>/dev/null)\"; done; echo '--- device links p6p2 ---'; ls /sys/class/net/p6p2/device/ 2>/dev/null | head -20; echo '--- hwmon sous le device ---'; find /sys/class/net/p6p2/device -maxdepth 3 -name 'hwmon*' 2>/dev/null |  … [215 caractères tronqués]`
+
+  ```
+/sys/class/hwmon/hwmon0 name=nvme
+/sys/class/hwmon/hwmon1 name=nvme
+/sys/class/hwmon/hwmon10 name=coretemp
+/sys/class/hwmon/hwmon2 name=nvme
+/sys/class/hwmon/hwmon3 name=nvme
+/sys/class/hwmon/hwmon4 name=nvme
+/sys/class/hwmon/hwmon5 name=mpt3sas
+/sys/class/hwmon/hwmon6 name=dell_smm
+/sys/class/hwmon/hwmon7 name=coretemp
+/sys/class/hwmon/hwmon8 name=ucsi_source_psy_0_00081
+/sys/class/hwmon/hwmon9 name=ucsi_source_psy_1_00081
+--- device links p6p2 ---
+aer
+aer_dev_correctable
+aer_dev_fatal
+aer_dev_nonfatal
+ari_enabled
+broken_parity_status
+class
+config
+consistent_dma_mask_bits
+current_link_speed
+current_link_width
+d3cold_allowed
+device
+dma_mask_bits
+driver
+driver_override
+enable
+firmware_node
+infiniband
+infiniband_mad
+--- hwmon sous le device ---
+--- temp inputs ---
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 2 : je cherche à lire les LEDs/statuts par boundary scan pour savoir si la PHY émet
+
+- **bash** `{"command": "find ~/intelFPGA/21.1/quartus -iname '*.bsd' -o -iname '*.bsdl' 2>/dev/null | head -10; echo '--- stratix v bsd ---'; find ~/intelFPGA/21.1/quartus -path '*stratixv*' -iname '*bsd*' 2>/dev/null | head; echo '--- contexte alt_e40_top ---'; sed -n '488,502p' ~/fpga-work/e40/e40/synthesis/ … [102 caractères tronqués]`
+
+  ```
+--- stratix v bsd ---
+--- contexte alt_e40_top ---
+		.pause_time_to_tx      (pause_time_to_tx),            //                  (terminated)
+		.remote_fault_to_tx    (remote_fault_to_tx),                            //                  (terminated)
+		.local_fault_to_tx     (local_fault_to_tx)                             //                  (terminated)
+	);
+	   if(!HAS_PHY) begin
+	      assign rx_mii_valid_phy = 1'b0;
+	      assign rx_mii_d_phy = 128'b0;
+	      assign rx_mii_c_phy = 16'b0;
+	      assign tx_mii_ready_phy = 1'b0;
+	      assign tx_lanes_stable_phy = 1'b0; // bring these signals to the top level
+	      assign lanes_deskewed_phy = 1'b0;
+	   end
+	   
+	end
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V && sed -n '1,60p' tools/jtag_read_id.sh; echo '--- sld_virtual ---'; find ~/intelFPGA/21.1/quartus -iname '*sld_virtual*' 2>/dev/null | head -5; echo '--- sld lib ---'; find ~/intelFPGA/21.1/quartus -iname 'sld_virtual_jtag*' -o  … [106 caractères tronqués]`
+
+  ```
+#!/usr/bin/env bash
+# =============================================================================
+# jtag_read_id.sh — lit l'IDCODE et le USERCODE du FPGA (2 s, sans reflash)
+#
+# Intérêt : vérifier quel bitstream tourne et, à terme, identifier une carte
+# par un USERCODE distinct. Aujourd'hui tous les bitstreams du dépôt laissent
+# le USERCODE à sa valeur par défaut (0xFFFFFFFF) : ce n'est donc PAS encore
+# un identifiant par carte (cf. docs/inventaire-cartes.md).
+#
+# Opcodes JTAG Stratix V (IR de 10 bits) :
+#   0x006 = IDCODE   → 32 bits
+#   0x007 = USERCODE → 32 bits
+#
+# Usage : bash tools/jtag_read_id.sh
+# =============================================================================
+set -euo pipefail
+
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+CFG="$(mktemp /tmp/jtag_read_id.XXXXXX.cfg)"
+
+cleanup() { rm -f "$CFG"; }
+trap cleanup EXIT
+
+cat > "$CFG" <<'EOF'
+adapter speed 2000
+transport select jtag
+jtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd
+init
+irscan auto0.tap 0x006
+set id [drscan auto0.tap 32 0]
+echo "IDCODE   = $id"
+irscan auto0.tap 0x007
+set uc [drscan auto0.tap 32 0]
+echo "USERCODE = $uc"
+shutdown
+EOF
+
+# jtagd garde le FT232H ouvert : le libérer avant 
+… [999 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je prépare un registre d'état lisible en JTAG (VJTAG) pour savoir si la PHY émet
+
+- **bash** `{"command": "X=~/intelFPGA/21.1/quartus/libraries/megafunctions/xml_info/sld_virtual_jtag_info.xml; grep -oE '<(port|parameter) name=\"[^\"]+\"[^>]*' $X | head -40; echo '--- basic info ---'; head -40 ~/intelFPGA/21.1/quartus/libraries/megafunctions/xml_info/sld_virtual_jtag_basic_info.xml", "descri … [51 caractères tronqués]`
+
+  ```
+--- basic info ---
+<?xml version="1.0"?>
+<ROOT>
+	<FUNCTION_INFORMATION>
+		<VHDL_LIBRARY NAME="altera_mf.altera_mf_components" />
+	</FUNCTION_INFORMATION>
+	<PARAMETERS>
+		<PARAMETER NAME="sld_type_id" TYPE="INTEGER" DEFAULT_VALUE="0" />
+		<PARAMETER NAME="sld_instance_index" TYPE="INTEGER" DEFAULT_VALUE="0" />
+		<PARAMETER NAME="sld_sim_total_length" TYPE="INTEGER" DEFAULT_VALUE="0" />
+		<PARAMETER NAME="sld_version" TYPE="INTEGER" DEFAULT_VALUE="0" />
+		<PARAMETER NAME="sld_mfg_id" TYPE="INTEGER" DEFAULT_VALUE="0" />
+		<PARAMETER NAME="sld_sim_n_scan" TYPE="INTEGER" DEFAULT_VALUE="0" />
+		<PARAMETER NAME="sld_ir_width" TYPE="INTEGER" DEFAULT_VALUE="1" />
+		<PARAMETER NAME="sld_auto_instance_index" TYPE="STRING" VALUE="NO" DEFAULT_VALUE_INDEX="0" />
+		<PARAMETER NAME="sld_sim_action" TYPE="STRING" VALUE="UNUSED" DEFAULT_VALUE_INDEX="0" />
+		<PARAMETER NAME="lpm_hint" TYPE="STRING" VALUE="UNUSED" DEFAULT_VALUE_INDEX="0" />
+		<PARAMETER NAME="LPM_TYPE" TYPE="STRING" VALUE="sld_virtual_jtag_basic" />
+	</PARAMETERS>
+	<PORTS>
+		<PORT NAME="ir_out" TYPE="INPUT" WIDTH="sld_ir_width" />
+		<PORT NAME="tdo" TYPE="INPUT" />
+		<PORT NAME="jtag_state_sdr" TYPE="OUTPUT" />
+		<PORT NAME="jtag_stat
+… [832 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && sed -n '1,45p' ring_top.v", "description": "Read the current single-port top"}`
+
+  ```
+// ring_top — premier lien 40G sur QSFP1 (bank B2R), refclk T7/T6.
+// Le MAC/PCS 40GBASE-R est l'IP alt_e40_e100 (Qsys e40), 4 voies a 10,3125 Gbps.
+module ring_top (
+    input  wire       CLK_QSFP,   // 644,53125 MHz, REFCLK1B2R (T7/T6)
+    input  wire       CLK_125M,   // 125 MHz, statut / MAC client
+    input  wire [3:0] RX,         // QSFP1 RX : K2/H2/F2/D2
+    output wire [3:0] TX,         // QSFP1 TX : J4/G4/E4/C4
+    output wire [7:0] LEDS
+);
+    wire lanes_deskewed, tx_lanes_stable, local_fault, remote_fault;
+    wire [559:0] rc_to;
+    wire [367:0] rc_from;
+
+    reg [19:0] rst_cnt = 20'd0;
+    wire rst = ~rst_cnt[19];
+    always @(posedge CLK_125M)
+        if (!rst_cnt[19]) rst_cnt <= rst_cnt + 20'd1;
+
+    e40 u_e40 (
+        .clk_ref_clk                            (CLK_QSFP),
+        .clk_rxmac_clk_rxmac                    (CLK_125M),
+        .clk_txmac_clk_txmac                    (CLK_125M),
+        .lanes_deskewed_lanes_deskewed          (lanes_deskewed),
+        .local_fault_status_local_fault_status  (local_fault),
+        .mac_rx_arst_ST_mac_rx_arst_ST          (rst),
+        .mac_tx_arst_ST_mac_tx_arst_ST          (rst),
+        .pcs_rx_arst_ST_pcs_rx_arst_ST      
+… [954 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"ring_top.v\")\nt = p.read_text()\nt = t.replace(\"    wire [559:0] rc_to;\\n    wire [367:0] rc_from;\",\n\"\"\"    wire [559:0] rc_to;\n    wire [367:0] rc_from;\n    wire reconfig_busy;\n\n    // --- registre  … [1673 caractères tronqués]`
+
+  ```
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Error (12002): Port "capture" does not exist in macrofunction "u_vj" File: /home/stephane/fpga-work/e40/ring_top.v Line: 45
+Error (12002): Port "drck" does not exist in macrofunction "u_vj" File: /home/stephane/fpga-work/e40/ring_top.v Line: 45
+Error (12002): Port "update" does not exist in macrofunction "u_vj" File: /home/stephane/fpga-work/e40/ring_top.v Line: 45
+Error: Quartus Prime Analysis & Synthesis was unsuccessful. 3 errors, 26 warnings
+    Error: Peak virtual memory: 1207 megabytes
+    Error: Processing ended: Fri Dec 11 09:00:32 2026
+[map 3]
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && python3 - <<'EOF'\nimport pathlib, re\np = pathlib.Path(\"ring_top.v\")\nt = p.read_text()\n# replace the shift-register + instantiation block\nstart = t.index(\"    wire [1:0]  vj_ir;\")\nend = t.index(\"    );\", start) + len(\"    );\")\nnew = \"\"\"    wire [1: … [1090 caractères tronqués]`
+
+  ```
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 339 warnings
+[map 0]
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 2400 quartus_fit ring_top 2>&1 | grep -iE 'Error|successful|Elapsed' | tail -3; echo \"[fit ${PIPESTATUS[0]}]\"; timeout 600 quartus_asm ring_top 2>&1 | grep -iE 'Error|successful' | tail  … [369 caractères tronqués]`
+
+  ```
+Info (11801): Fitter post-fit operations ending: elapsed time is 00:00:23
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+    Info: Elapsed time: 00:04:04
+[fit 0]
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+[asm 0]
+[cpf 3]
+3d261bdf418106d942073a6e8a10e8f8  ring_top.svf
+3d261bdf418106d942073a6e8a10e8f8  /tmp/ring_top.svf
+  ```
+
+### 🤖 Assistant
+
+⏵ Test card-to-card : je programme 3 cartes en deux ports et 1 carte avec le VJTAG, puis je lis l'état
+
+- **bash** `{"command": "cd ~/fpga-work/ring && md5sum ring_top.svf; ( ssh rig 'cat > /tmp/ring2.svf' < ring_top.svf ) && ssh rig 'md5sum /tmp/ring2.svf'; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 900 ssh rig 'for loc in 1-3.2 1-3.3 1-3.4; do printf \"%s(2p) : \" $loc; timeout 300 openocd -f … [777 caractères tronqués]`
+
+  ```
+21b3a954605dd53be07737288e94aa13  ring_top.svf
+21b3a954605dd53be07737288e94aa13  /tmp/ring2.svf
+1-3.2(2p) : programmed successfully
+1-3.3(2p) : programmed successfully
+1-3.4(2p) : programmed successfully
+1-3.1(vj) : programmed successfully
+[prog 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 120 ssh rig 'cat > /tmp/vj.cfg <<\"EOF\"\nadapter speed 2000\ntransport select jtag\njtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\ninit\nirscan auto0.tap 0x00C\nset v [drscan auto0.tap 34 0x0]\necho \"VJTAG-0x00C = … [354 caractères tronqués]`
+
+  ```
+VJTAG-0x00C = 0000000005
+VJTAG-0x00E = 0000000000
+[exit 0]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 120 ssh rig 'cat > /tmp/vj2.cfg <<\"EOF\"\nadapter speed 2000\ntransport select jtag\njtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\ninit\nirscan auto0.tap 0x00C\ndrscan auto0.tap 2 0x0\nset a [drscan auto0.tap 32 0 … [475 caractères tronqués]`
+
+  ```
+A (IR0, 2+32) = 00000000
+B (IR1, 2+32) = 00000006
+C (IR2, 2+32) = 00000001
+[exit 0]
+  ```
+
+- **bash** `{"command": "X=~/intelFPGA/21.1/quartus/libraries/megafunctions/xml_info/sld_virtual_jtag_info.xml; grep -oE '<PORT NAME=\"[^\"]+\"[^>]*' $X | sed -E 's/<PORT NAME=\"([^\"]+)\".*TYPE=\"([^\"]*)\".*/\\1 \\2/' | head -30", "description": "List the non-basic virtual JTAG ports"}`
+
+  ```
+ir_out INPUT
+tdo INPUT
+jtag_state_sdr OUTPUT
+jtag_state_sirs OUTPUT
+jtag_state_sir OUTPUT
+jtag_state_cdr OUTPUT
+jtag_state_e2dr OUTPUT
+tms OUTPUT
+jtag_state_sdrs OUTPUT
+jtag_state_tlr OUTPUT
+ir_in OUTPUT
+virtual_state_sdr OUTPUT
+tdi OUTPUT
+jtag_state_uir OUTPUT
+jtag_state_cir OUTPUT
+virtual_state_cdr OUTPUT
+virtual_state_uir OUTPUT
+virtual_state_e2dr OUTPUT
+jtag_state_e2ir OUTPUT
+virtual_state_cir OUTPUT
+jtag_state_pir OUTPUT
+jtag_state_udr OUTPUT
+virtual_state_udr OUTPUT
+jtag_state_e1dr OUTPUT
+virtual_state_e1dr OUTPUT
+virtual_state_pdr OUTPUT
+jtag_state_rti OUTPUT
+jtag_state_e1ir OUTPUT
+jtag_state_pdr OUTPUT
+tck OUTPUT
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 120 ssh rig 'cat > /tmp/vj3.cfg <<\"EOF\"\nadapter speed 2000\ntransport select jtag\njtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\ninit\nforeach len {30 31 32 33 34 35 36 38 40} {\n  irscan auto0.tap 0x00C\n  set  … [324 caractères tronqués]`
+
+  ```
+LEN 30 = 00000008
+LEN 31 = 00000000
+LEN 32 = 00000000
+LEN 33 = 0000000000
+LEN 34 = 000000000e
+LEN 35 = 0000000006
+LEN 36 = 0000000000
+LEN 38 = 0000000004
+LEN 40 = 0000000000
+[exit 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Le VJTAG lit des bits mais pas le marqueur ; je calibre avec une constante connue
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && cp ring_top.v ring_top.v.real && sed -i \"s|wire \\[31:0\\] vj_status = {16'hA5A5.*|wire [31:0] vj_status = 32'hDEADBEEF; // TEST|\" ring_top.v && grep -n 'vj_status' ring_top.v | head -2; source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout … [539 caractères tronqués]`
+
+  ```
+18:    wire [31:0] vj_status = 32'hDEADBEEF; // TEST
+23:        if (vj_cdr)          vj_sr <= vj_status;
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 350 warnings
+Info (334004): Delay annotation completed successfully
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+0f7fd8cccac8e792f7c808f842ac2e3b  ring_top.svf
+0f7fd8cccac8e792f7c808f842ac2e3b  /tmp/ring_const.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 400 ssh rig 'printf \"prog: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\" … [771 caractères tronqués]`
+
+  ```
+prog: programmed successfully
+LEN 30 = 00000005
+LEN 31 = 00000000
+LEN 32 = 0000000e
+LEN 33 = 0000000006
+LEN 34 = 0000000000
+LEN 35 = 0000000001
+LEN 36 = 0000000008
+LEN 40 = 0000000000
+STEP A = 00000000
+[exit 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Le VJTAG donne des lectures partielles mais pas le marqueur ; je consigne et je rends la main sur ce point
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && mv ring_top.v.real ring_top.v && grep -n 'vj_status' ring_top.v | head -2; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport json, pathlib\np = pathlib.Path(\"reports/ring-40g-phy.json\")\nd = json.loads(p.read_text())\nd[\"vjtag\"] =  … [1669 caractères tronqués]`
+
+  ```
+18:    wire [31:0] vj_status = {16'hA5A5, 11'b0, reconfig_busy, remote_fault, local_fault, tx_lanes_stable, lanes_deskewed};
+23:        if (vj_cdr)          vj_sr <= vj_status;
+fiche + JSON VJTAG OK
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\n\ndef repl(path, old, new):\n    p = pathlib.Path(path)\n    t = p.read_text()\n    assert old in t, f\"absent dans {path}: {old[:50]!r}\"\n    p.write_text(t.replace(old, new, 1))\n\nrepl(\"docs/pi … [1556 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · 2001 mots > budget 2 000
+  revue de documentation · 909 fiche(s) · 1393 JSON · 138 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/\\*\\*VJTAG\\*\\* en place, protocole à régler/**VJTAG** posé, protocole à régler/' docs/pilotage/en-cours.md && python3 tools/verifie_en_cours.py 2>&1 | head -2; python3 tools/index_reports.py >/dev/null 2>&1; git add repo … [1276 caractères tronqués]`

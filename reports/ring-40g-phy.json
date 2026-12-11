@@ -98,5 +98,14 @@
     "AOC non detecte cote NIC (physical_state Disabled sur les deux ports)",
     "calibration des transceivers non declenchee (le controleur attend un maitre)",
     "bitstream en evaluation limitee (IP 40G hors licence)"
-  ]
+  ],
+  "vjtag": {
+    "but": "lire lanes_deskewed / tx_lanes_stable / fautes / reconfig_busy sans root",
+    "etat": "registre ajoute (sld_virtual_jtag, 32 bits, marqueur 0xA5A5), compile et fit",
+    "lectures": [
+      "irscan 0x00C + drscan 30..40 bits -> 0x5, 0xE, 0x6, 0x1"
+    ],
+    "test_constante": "0xDEADBEEF non retrouve",
+    "verdict": "protocole du hub VJTAG (VIR + DR) non maitrise"
+  }
 }

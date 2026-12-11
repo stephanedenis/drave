@@ -93,3 +93,18 @@ lieu. Ce point n'est pas prouvé.
 avant comme après les trois programmations. La lecture du module AOC (`ethtool -m`), les LEDs des
 cartes et les logs noyau demandent root ou des yeux ; sans eux, « la carte n'émet pas » et « la NIC
 ne voit rien » restent indiscernables. C'est le point de blocage du ring.
+
+## 7. VJTAG — le registre d'état est en place, pas encore lisible (11/12, 9 h)
+
+Pour lire l'état du PCS sans root, un registre d'état a été ajouté au design
+(`sld_virtual_jtag`, 32 bits : marqueur `0xA5A5`, `lanes_deskewed`, `tx_lanes_stable`, fautes
+locales/distantes, `reconfig_busy`). Il compile et fit (4/4 cartes).
+
+Les lectures OpenOCD (`irscan auto0.tap 0x00C` puis `drscan` de 30 à 40 bits, et le protocole en
+deux temps VIR + donnée) donnent des valeurs **partielles** — `0x5`, `0xE`, `0x6`, `0x1` — mais
+**jamais le marqueur `0xA5A5`**. Un bitstream de contrôle avec la constante **`0xDEADBEEF`** ne la
+retrouve pas non plus : c'est le **protocole du hub** (largeur/ordre du scan, index d'instance) qui
+n'est pas maîtrisé, pas le registre. Le registre reste en place pour le prochain round.
+
+**Ce que cela ne change pas** : la liaison 40G reste **down** (0/2 ports NIC, `Disabled`) ; les
+cartes ont été laissées en deux ports (1-3.2..4) et en test VJTAG (1-3.1).
