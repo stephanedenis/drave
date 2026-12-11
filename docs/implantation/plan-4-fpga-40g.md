@@ -198,7 +198,7 @@ même si le modèle reste au GPU.
 |---|---|---|
 | Quartus Prime **Standard 21.1** | installé | seule édition qui compile Stratix V ; le device commercial le plus proche est `5SGSMD5K1F40C1` |
 | Licence `.dat` | **validée (07/12)** | `safe_idle` compile 0 erreur ; 24 Mo ; 1:56 ; aucune image bloquée |
-| JTAG FT232H | **3/4** (port USB 2 HS) | OpenOCD 0.12, `interface/ftdi/um232h.cfg`, `ftdi_location` ; 2–6 MHz, ~43 s/carte ; `1-3.1`, `1-3.3`, `1-3.4` répondent (`0x029070dd`), `1-3.2` ne s'énumère pas |
+| JTAG FT232H | **4/4** (le 10/12) | OpenOCD 0.12, `interface/ftdi/um232h.cfg`, `ftdi_location` ; 2–6 MHz, ~43 s/carte ; `1-3.1`…`1-3.4` répondent (`0x029070dd`) ; le port `1-3.2` est revenu après rebranchement |
 | `safe_idle` | en flash | aucun PCIe, aucun QSFP ; évite le blocage du POST ; image de secours |
 | `otma_bringup.svf` | en SRAM | design **2 HIP x8** (référence) ; 52 Mo, md5 `a067f1ea…c4e490` ; le dossier `work/x1` est un nom de log |
 | script `build_x8.sh` | disponible | design de référence 2 HIP x8 ; le hack 2-HIP n'est nécessaire que pour x8x8 |
@@ -224,9 +224,9 @@ même si le modèle reste au GPU.
 1. **Compiler sur Hauru**, jamais sur le rig (Celeron, 8 Go, pas de disque). Produire le `.sof`,
    puis le `.svf` (SRAM) et le `.jic` (flash).
 2. **Copier** le SVF sur le rig (`/tmp`, tmpfs 3,9 Go), vérifier le **md5**.
-3. **Cartographier** les FT232H (`1-3.1`…`1-3.4` le 05/12 ; le **10/12**, `1-3.1`, `1-3.3` et
-   `1-3.4` répondent, `1-3.2` ne s'énumère pas ; les chemins changent après un rebranchement) vers
-   les étiquettes `SP-1`…`SP-4`, et l'écrire dans `FPGA-Stratix-V/docs/inventaire-cartes.md`.
+3. **Cartographier** les FT232H (`1-3.1`…`1-3.4` le 05/12 ; le **10/12**, les quatre répondent —
+   `1-3.2` après rebranchement ; les chemins changent après un rebranchement) vers les étiquettes
+   `SP-1`…`SP-4`, et l'écrire dans `FPGA-Stratix-V/docs/inventaire-cartes.md`.
 4. **Décharger `ftdi_sio`** si nécessaire ; programmer en **SRAM** d'abord, à 6 MHz ; vérifier
    l'IDCODE `0x029070dd`.
 5. **Vérifier** : LEDs de largeur de lien, compteurs JTAG, `lspci -d 1414:` pour la carte visible.
@@ -559,9 +559,9 @@ fabric. `altera_10gbaser_phy` (par lane) reste le repli si le PCS 40G ne passe p
 **L'opération.** Compiler sur Hauru (Quartus 21.1 Standard), copier le SVF sur le rig (`/tmp`),
 programmer en SRAM par le FT232H. **Le 10/12, l'accès est opérationnel** : `ssh rig`
 (`lab@10.42.0.21`) avec la clé dédiée `equipment-rig/secrets/id_ed25519_rig`, `sudo -n` autorisé ;
-**3 cartes sur 4** répondent en JTAG (`1-3.1`, `1-3.3`, `1-3.4`), le port `1-3.2` est HS
-([fiche](../../reports/rapport-rig-acces-jtag.md)). G3 se fait sur deux cartes accessibles ; le
-4e câble USB reste à vérifier.
+**4 cartes sur 4** répondent en JTAG (`1-3.1`…`1-3.4`, `0x029070dd`) ; le port `1-3.2` est
+revenu après rebranchement ([fiche](../../reports/rapport-rig-acces-jtag.md)). G3 et G5 sont
+possibles.
 
 **À confirmer au premier lien** : le sens A/B des deux AOC, le taux réel du port 2 (`ibstat` affiche
 40 pour le port 1 et 10 pour le port 2, le `rate` sysfs 40 pour les deux), et la correspondance

@@ -3464,3 +3464,186 @@ The file /home/stephane/Data13TB/stephane/GitHub/Qtrinet/docs/implantation/plan-
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/implantation/plan-4-fpga-40g.md && git diff --cached --check; echo \"[check $?]\"; git commit -F - <<'EOF'\nPlan — le 40G a une IP constructeur 40GBASE-R pour Stratix V : le PCS, le deskew et le JTAG Avalon sont fournis  … [672 caractères tronqués]`
+
+  ```
+[check 0]
+[s/v7 e03109b13] Plan — le 40G a une IP constructeur 40GBASE-R pour Stratix V : le PCS, le deskew et le JTAG Avalon sont fournis ; il reste les broches QSFP et les deux cages
+ 8 files changed, 214 insertions(+), 23 deletions(-)
+--- log ---
+e03109b13 Plan — le 40G a une IP constructeur 40GBASE-R pour Stratix V : le PCS, le deskew et le JTAG Avalon sont fournis ; il reste les broches QSFP et les deux cages
+c21ba967c Rig — l'accès est opérationnel par la clé dédiée (`ssh rig`) et 3/4 cartes répondent en JTAG ; le port USB 1-3.2 ne s'énumère pas
+fb40f9dba Journal — le récit du 10/12 : la NIC 2×40G installée, le câblage B et G6a ; G6b attend la PHY 40G
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/verifie_etat_a_jour.py 2>&1 | tail -2; python3 tools/revue_documentation.py 2>&1 | tail -2; python3 tools/verifie_journal.py 2>&1 | tail -2; echo '--- status ---'; git status --short | head", "description": "Final state … [50 caractères tronqués]`
+
+  ```
+état · dernier fait c21ba967c · dernier état c21ba967c
+  ✅ aucun fait commité après le dernier état
+  revue de documentation · 908 fiche(s) · 1392 JSON · 138 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  journal · 68 jour(s) · 297 session(s) · 3608 lien(s)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+--- status ---
+ M tools/docwatch
+ m tools/structures
+  ```
+
+### 🤖 Assistant
+
+⏵ Bilan : accès `ssh rig` opérationnel, 3/4 cartes en JTAG, et la voie du 40G identifiée
+
+**L'accès est réglé — la clé était déjà la bonne.** Le rig n'accepte que **`lab`** (clé seule) ; mes essais `root@` et `stephane@` étaient refusés, d'où le faux « clé absente ». J'ai ajouté l'alias :
+
+```bash
+ssh rig            # lab@10.42.0.21, clé equipment-rig/secrets/id_ed25519_rig
+ssh rig 'commande' # ~17 s de handshake (Celeron, racine NFS)
+```
+
+**L'image** : c'est le rootfs publié `trixie` (NFS **ro** + `overlayroot=tmpfs`) ; la clé publique y est **déjà** (empreinte `SHA256:O6Bmy…`), comme OpenOCD 0.12. Aucune reconstruction n'était nécessaire. Pour mémoire : `make image` (Docker, sans root) construit, `make publish` demande **root sur Hauru** — que je n'ai pas ; si une modification d'image devient nécessaire, il faudra ce `sudo`.
+
+**JTAG, mesuré sur le rig** :
+
+| FT232H | état | IDCODE |
+|---|---|---|
+| `1-3.1` | ✅ | `0x029070dd` |
+| `1-3.3` | ✅ | `0x029070dd` |
+| `1-3.4` | ✅ | `0x029070dd` |
+| `1-3.2` | ❌ `Cannot enable… Maybe the USB cable is bad?` | — |
+
+Le port 2 **ne revient pas après `reboot -f`** : c'est physique (câble ou port du hub), pas un état transitoire. **3/4 cartes programmables** ; G3 peut se faire sur deux cartes adjacentes sans la 4e. C'est le seul point que je ne peux pas corriger à distance : vérifie le câble USB de la carte du port 2, puis je relance le scan.
+
+**Et une trouvaille qui change le 40G** : Quartus 21.1 Standard livre **`alt_eth_40g_100g/40gbe`** avec des **exemples Stratix V** (`alt_e40_avalon_top_sv`) et un **JTAG-to-Avalon master**. Le PCS 40G (4 × 10,3125, 64b/66b, deskew) et les compteurs sont fournis : la voie de G3/G4 est l'**adaptation** de cet exemple (remapper les 16 broches QSFP du QSF de référence, remplacer le CFP par les cages), pas un PCS à écrire. L'observabilité viendra du JTAG Avalon **et** de la NIC (lien up, `rx_errors`).
+
+**Commits** : `c21ba967c` (accès + JTAG, fiche [`rapport-rig-acces-jtag.md`](reports/rapport-rig-acces-jtag.md)) et `e03109b13` (plan, voie 40GBASE-R). Revue, tableaux, état, journal, schémas : **verts** ; `en-cours` à 1 999 mots.
+
+
+## Tour 3
+
+### 👤 Utilisateur
+
+réessaie la carte 2
+
+### 🤖 Assistant
+
+⏵ Je re-teste le port `1-3.2` et la carte 2
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 60 ssh rig 'echo \"--- lsusb -t ---\"; lsusb -t; echo \"--- FTDI ---\"; for d in /sys/bus/usb/devices/*/; do v=$(cat $d/idVendor 2>/dev/null); [ \"$v\" = \"0403\" ] && echo \"$(basename $d) $(cat $d/idProduct)\"; done; echo \ … [144 caractères tronqués]`
+
+  ```
+--- lsusb -t ---
+/:  Bus 001.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/12p, 480M
+    |__ Port 003: Dev 002, If 0, Class=Hub, Driver=hub/4p, 480M
+        |__ Port 001: Dev 039, If 0, Class=Vendor Specific Class, Driver=ftdi_sio, 480M
+        |__ Port 002: Dev 036, If 0, Class=Vendor Specific Class, Driver=ftdi_sio, 480M
+        |__ Port 003: Dev 038, If 0, Class=Vendor Specific Class, Driver=ftdi_sio, 480M
+        |__ Port 004: Dev 033, If 0, Class=Vendor Specific Class, Driver=ftdi_sio, 480M
+    |__ Port 004: Dev 003, If 0, Class=Human Interface Device, Driver=usbhid, 1.5M
+    |__ Port 004: Dev 003, If 1, Class=Human Interface Device, Driver=usbhid, 1.5M
+/:  Bus 002.Port 001: Dev 001, Class=root_hub, Driver=xhci_hcd/6p, 5000M
+--- FTDI ---
+1-3.1 6014
+1-3.2 6014
+1-3.3 6014
+1-3.4 6014
+--- uptime ---
+ 22:49:33 up  9:12,  0 users,  load average: 0.13, 0.04, 0.01
+[exit 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Les quatre FT232H sont là : scan JTAG des quatre cartes
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 120 ssh rig 'for loc in 1-3.1 1-3.2 1-3.3 1-3.4; do echo \"===== $loc =====\"; timeout 20 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location $loc\" -c \"adapter speed 2000\" -c \"transport select jtag\" -c \"jtag newtap  … [272 caractères tronqués]`
+
+  ```
+===== 1-3.1 =====
+Info : JTAG tap: auto0.tap tap/device found: 0x029070dd (mfg: 0x06e (Altera), part: 0x2907, ver: 0x0)
+   TapName             Enabled  IdCode     Expected   IrLen IrCap IrMask
+===== 1-3.2 =====
+Info : JTAG tap: auto0.tap tap/device found: 0x029070dd (mfg: 0x06e (Altera), part: 0x2907, ver: 0x0)
+   TapName             Enabled  IdCode     Expected   IrLen IrCap IrMask
+===== 1-3.3 =====
+Info : JTAG tap: auto0.tap tap/device found: 0x029070dd (mfg: 0x06e (Altera), part: 0x2907, ver: 0x0)
+   TapName             Enabled  IdCode     Expected   IrLen IrCap IrMask
+===== 1-3.4 =====
+Info : JTAG tap: auto0.tap tap/device found: 0x029070dd (mfg: 0x06e (Altera), part: 0x2907, ver: 0x0)
+   TapName             Enabled  IdCode     Expected   IrLen IrCap IrMask
+[exit 0]
+  ```
+
+### 🤖 Assistant
+
+⏵ Les 4 cartes répondent ; je corrige la fiche et l'état de 3/4 à 4/4
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport json, pathlib\np = pathlib.Path(\"reports/rig-acces-jtag.json\")\nd = json.loads(p.read_text())\nfor j in d[\"jtag\"]:\n    if j[\"ftdi_location\"] == \"1-3.2\":\n        j.pop(\"erreur\", None); j[\"ok\"] = … [648 caractères tronqués]`
+
+  ```
+[
+ {
+  "ftdi_location": "1-3.1",
+  "idcode": "0x029070dd",
+  "ok": true
+ },
+ {
+  "ftdi_location": "1-3.3",
+  "idcode": "0x029070dd",
+  "ok": true
+ },
+ {
+  "ftdi_location": "1-3.4",
+  "idcode": "0x029070dd",
+  "ok": true
+ },
+ {
+  "ftdi_location": "1-3.2",
+  "ok": true,
+  "idcode": "0x029070dd"
+ }
+]
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport json, pathlib\np = pathlib.Path(\"reports/rig-acces-jtag.json\")\nd = json.loads(p.read_text())\nd[\"jtag\"].sort(key=lambda j: j[\"ftdi_location\"])\np.write_text(json.dumps(d, indent=2, ensure_ascii=False) … [118 caractères tronqués]`
+
+  ```
+['1-3.1', '1-3.2', '1-3.3', '1-3.4']
+  ```
+
+- **write** `{"content": "# Le rig est accessible — 4/4 cartes en JTAG après rebranchement du câble 2\n\n> **Le chiffre.** **4 cartes sur 4** répondent en JTAG (`IDCODE 0x029070dd`) par les FT232H\n> `1-3.1`, `1-3.2`, `1-3.3`, `1-3.4`. Le port **`1-3.2`** est resté **9 h hors service**\n> (« Cannot enable. Maybe … [4544 caractères tronqués]`
+
+  ```
+<path>/home/stephane/Data13TB/stephane/GitHub/Qtrinet/reports/rapport-rig-acces-jtag.md</path>
+<type>file</type>
+<content>
+Updated file
+</content>
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\n\ndef repl(path, old, new):\n    p = pathlib.Path(path)\n    t = p.read_text()\n    assert old in t, f\"absent dans {path}: {old[:60]!r}\"\n    p.write_text(t.replace(old, new, 1))\n\n# 1. plan : li … [3793 caractères tronqués]`
+
+  ```
+8 remplacements OK
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py 2>&1 | tail -1; python3 tools/verifie_en_cours.py 2>&1 | tail -2; python3 tools/revue_documentation.py 2>&1 | tail -2; echo '--- tableaux ---'; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -3",  … [70 caractères tronqués]`
+
+  ```
+905 fiches → reports/INDEX.md
+  en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  revue de documentation · 908 fiche(s) · 1392 JSON · 138 doc(s) · 97 porte(s) · 8 chapitre(s)
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+--- tableaux ---
+  ✅ 2124 fichier(s) : chaque tableau a le même nombre de cellules partout (en-tête, séparateur, lignes), et aucun « \| » ne s'affichera
+  ✅ 5815 lien(s) relatif(s) résolvent (docs + reports, hors blocs de code ; 51 ressource(s) externe(s) ignorée(s))
+  ✅ la page vivante date du dernier commit (2026-12-10)
+  ```
+
+### 🤖 Assistant
+
+⏵ Commit : la carte 2 est revenue, 4/4 en JTAG
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/implantation/plan-4-fpga-40g.md docs/pilotage/backlog/A5.4-fpga.md docs/pilotage/en-cours.md docs/pilotage/roadmap.md reports/INDEX.md reports/rig-acces-jtag.json reports/rapport-rig-acces-jtag.md reports/rapport-nic-40g … [1095 caractères tronqués]`

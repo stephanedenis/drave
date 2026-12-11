@@ -51,7 +51,7 @@
 ## Ce qui est en cours
 
 **A5.4 — la NIC 2×40G est dans Hauru (10/12).** ConnectX-3 Pro en Slot1_CPU2, **x8 Gen3** natif,
-**NUMA 1**, deux ports 40G ; **2/2 liens down**, 0 octet ; **rig** : `ssh rig`, **3/4** en JTAG.
+**NUMA 1**, deux ports 40G ; **2/2 liens down**, 0 octet ; **rig** : `ssh rig`, **4/4** en JTAG.
 **B** ferme la boucle : **G6a fait**, **G6b** attend **G3**.
 [Fiche NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md).
 

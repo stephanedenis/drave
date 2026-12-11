@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 1.2 h |
-| Tours | 2 |
-| Messages | 148 |
-| Appels d'outils | 177 |
+| Durée | 10.3 h |
+| Tours | 3 |
+| Messages | 159 |
+| Appels d'outils | 186 |
 | Fichiers touchés | 8 |
-| Commandes | 110 |
+| Commandes | 118 |
 | Sous-agents | 0 |
-| Commits | 4 |
+| Commits | 5 |
 | Compactages de contexte | 0 |
 
 ## 1. Ce qui a été demandé
@@ -22,6 +22,8 @@
 **Tour 1** — La carte 2x 40Gbps est ajoutée et connectée a la boucle des cartes FPGA
 
 **Tour 2** — tu gères l'image disque du rig. a toi de gérer la clé aussi
+
+**Tour 3** — réessaie la carte 2
 
 ## 2. Déroulé, étape par étape
 
@@ -79,7 +81,7 @@
 
 ### Tour 2 — tu gères l'image disque du rig. a toi de gérer la clé aussi
 
-*62 appels d'outils.* Actions notables :
+*63 appels d'outils.* Actions notables :
 
 - bash — Inspect the rig disk image location
 - bash — Check permissions and NFS export
@@ -95,11 +97,52 @@
 - bash — Test lab SSH access verbosely
 - bash — Read rig check and JTAG scripts
 - bash — Inventory the rig over SSH
-- … et 42 autres
+- … et 43 autres
 
 **Synthèse produite :**
 
-⏵ Portes ciblées : tableaux, état, journal, schémas, puis commit de l'accès rig
+⏵ Bilan : accès `ssh rig` opérationnel, 3/4 cartes en JTAG, et la voie du 40G identifiée
+
+**L'accès est réglé — la clé était déjà la bonne.** Le rig n'accepte que **`lab`** (clé seule) ; mes essais `root@` et `stephane@` étaient refusés, d'où le faux « clé absente ». J'ai ajouté l'alias :
+
+```bash
+ssh rig            # lab@10.42.0.21, clé equipment-rig/secrets/id_ed25519_rig
+ssh rig 'commande' # ~17 s de handshake (Celeron, racine NFS)
+```
+
+**L'image** : c'est le rootfs publié `trixie` (NFS **ro** + `overlayroot=tmpfs`) ; la clé publique y est **déjà** (empreinte `SHA256:O6Bmy…`), comme OpenOCD 0.12. Aucune reconstruction n'était nécessaire. Pour mémoire : `make image` (Docker, sans root) construit, `make publish` demande **root sur Hauru** — que je n'ai pas ; si une modification d'image devient nécessaire, il faudra ce `sudo`.
+
+**JTAG, mesuré sur le rig** :
+
+| FT232H | état | IDCODE |
+|---|---|---|
+| `1-3.1` | ✅ | `0x029070dd` |
+| `1-3.3` | ✅ | `0x029070dd` |
+| `1-3.4` | ✅ | `0x029070dd` |
+| `1-3.2` | ❌ `Cannot enable… Maybe the USB cable is bad?` | — |
+
+Le port 2 **ne revient pas après `reboot -f`** : c'est physique (câble ou port du hub), pas un état transitoire. **3/4 cartes programmables** ; G3 peut se faire sur deux cartes adjacentes sans la 4e. C'est le seul point que je ne peux pas corriger à distance : vérifie le câble USB de la carte du port 2, puis je relance le scan.
+
+**Et une trouvaille qui change le 40G** : Quartus 21.1 Standard livre **`alt_eth_40g_100g/40gbe`** avec des **exemples Stratix V** (`alt_e40_avalon_top_sv`) et un **JTAG-to-Avalon master**. Le PCS 40G (4 × 10,3125, 64b/66b, deskew) et les compteurs sont fournis : la voie de G3/G4 est l'**adaptation** de cet exemple (remapper les 16 broches QSFP du QSF de référence, remplacer le CFP par les cages), pas un PCS à écrire. L'observabilité viendra du JTAG Avalon **et** de la NIC (lien up, `rx_errors`).
+
+**Commits** : `c21ba967c` (accès + JTAG, fiche [`rapport-rig-acces-jtag.md`](reports/rapport-rig-acces-jtag.md)) et `e03109b13` (plan, voie 40GBASE-R). Revue, tableaux, état, journal, schémas : **verts** ; `en-cours` à 1 999 mots.
+
+### Tour 3 — réessaie la carte 2
+
+*8 appels d'outils.* Actions notables :
+
+- bash — Check if card 2 USB port re-enumerated
+- bash — JTAG scan all four cards
+- bash — Update rig JSON to 4/4 cards
+- bash — Sort JTAG entries in the JSON
+- write `reports/rapport-rig-acces-jtag.md`
+- bash — Update docs from 3/4 to 4/4 JTAG
+- bash — Refresh index and run doc gates
+- bash — Commit the 4/4 JTAG recovery
+
+**Synthèse produite :**
+
+⏵ Commit : la carte 2 est revenue, 4/4 en JTAG
 
 ## 3. Travail accompli
 
@@ -114,7 +157,7 @@
 | `docs/pilotage/en-cours.md` | 0 | 13 |
 | `docs/pilotage/roadmap.md` | 0 | 4 |
 | `reports/rig-acces-jtag.json` | 1 | 0 |
-| `reports/rapport-rig-acces-jtag.md` | 1 | 0 |
+| `reports/rapport-rig-acces-jtag.md` | 2 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -158,7 +201,7 @@
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 70 autres
+- … et 78 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -299,4 +342,5 @@
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add journal/2026-12-10/README.md journal/2026-12-10/memoire.md journal/README.md journal/THEMES.md && 
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/implantation/plan-4-fpga-40g.md docs/pilotage/backlog/A5.4-fpga.md docs/pilotage/en-cours.md 
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/implantation/plan-4-fpga-40g.md && git diff --cached --check; echo "[check $?]"; git commit -
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/implantation/plan-4-fpga-40g.md docs/pilotage/backlog/A5.4-fpga.md docs/pilotage/en-cours.md 
 
