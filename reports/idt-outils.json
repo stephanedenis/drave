@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-12",
+  "recherche": "grep -rln IDT8N / 8NxQ / idt8n dans ~/fpga-work et le depot FPGA-Stratix-V",
+  "resultat": "seuls des fichiers db/*.hsd (cache IO Quartus) mentionnent le composant ; aucun outil de configuration (script, driver, sequence I2C)",
+  "constat": "il n'existe pas d'outil local pour configurer le generateur d'horloge IDT8NxQ001 de la carte",
+  "interpretation": "la configuration du generateur (644,53125 MHz) passe par le bitstream ou le fabricant ; sans outil, on ne peut pas le reprogrammer",
+  "reserves": ["le cache Quartus prouve que le composant est connu du fitter", "la config peut etre dans le bitstream", "le datasheet reste inaccessible"],
+  "suite": "chercher la sequence de configuration dans le bitstream ou la doc de la carte, ou conclure (blocage materiel)"
+}

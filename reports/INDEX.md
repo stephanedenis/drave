@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1010 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1011 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -315,6 +315,7 @@
 | [rapport-id-registre.md](rapport-id-registre.md) | `0x2840 & 0x1F = 0` — ce n'est pas un registre ID |
 | [rapport-idt-config.md](rapport-idt-config.md) | L'IDT8NxQ001 lit quasi nul : il n'est pas configuré — cohérent avec l'horloge morte |
 | [rapport-idt-datasheet.md](rapport-idt-datasheet.md) | La séquence de programmation de l'IDT reste introuvable ; le compteur 125M ne tourne pas |
+| [rapport-idt-outils.md](rapport-idt-outils.md) | Aucun outil local pour l'IDT8NxQ001 (seulement le cache Quartus) |
 | [rapport-idt-relecture.md](rapport-idt-relecture.md) | Après l'écriture, les registres de l'IDT n'ont pas bougé — NVM vide, écriture non prise |
 | [rapport-idt-write.md](rapport-idt-write.md) | Écriture de la config 125 MHz dans l'IDT8NxQ001 : la séquence passe, l'horloge reste morte |
 | [rapport-ie-sous-familles.md](rapport-ie-sous-familles.md) | C3.2d — l'indo-européen à 14,7 % est un effet de composition |

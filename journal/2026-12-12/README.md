@@ -5,14 +5,14 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**62 commits** · **1 session(s)** · **4 thème(s)**
+**63 commits** · **1 session(s)** · **4 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | distribue | 11 | [distribue.md](distribue.md) |
-| docs | 8 | [docs.md](docs.md) |
+| docs | 9 | [docs.md](docs.md) |
 | memoire | 1 | [memoire.md](memoire.md) |
 | mesures | 42 | [mesures.md](mesures.md) |
 
@@ -20,7 +20,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 51.9 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 52.0 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -88,6 +88,7 @@
 | 16:12 | `bc35919a1` | A5.4 — correction des compteurs de l'en-tete de l'etat (959/1443 -> 1012/1496) |
 | 16:16 | `4572df803` | A5.4 — etat du depot : propre hors fichiers pre-modifies |
 | 16:26 | `9ec10e4e0` | A5.4 — backlog : l'acces direct 0x20 est perime, prochaine action = calibration/refclk |
+| 16:29 | `e7bc28c4a` | A5.4 — ligne d'etat corrigee : STATUS/DATA 0x104 -> DATA 0x2840 |
 
 ## Le récit de la journée (écrit à la main)
 

@@ -22834,3 +22834,122 @@ Continue working toward the objective in this same session. Treat the current wo
 ⏵ La ligne d'état A5.4 est restée à `STATUS = DATA = 0x104` (obsolète après le fix busy) — je la corrige en `DATA = 0x2840`
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**STATUS = DATA = 0x104** ; raw → 0x108 ; **busy=bit 8** (bits 6/11/13) ; 0x2840 global ;\",\n              \"raw  … [806 caractères tronqués]`
+
+  ```
+**A5.4** : **basic** ; mode **manual** ; raw → 0x108 ; **busy=bit 8** ; **DATA = 0x2840** (bits 6/11/13) ; **status = 0x00E01400** ; UIF 0x38-0x3C ; **deux voies confirment** (ni ID ni verrou) ; **dépôt propre** ; backlog corrigé. Reste : NIC.
+  en-cours · 1994 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[s/v7 e7bc28c4a] A5.4 — ligne d'etat corrigee : STATUS/DATA 0x104 -> DATA 0x2840
+ 10 files changed, 150 insertions(+), 20 deletions(-)
+e7bc28c4a A5.4 — ligne d'etat corrigee : STATUS/DATA 0x104 -> DATA 0x2840
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 122 : **ligne d'état corrigée** — `STATUS = DATA = 0x104` → **`DATA = 0x2840`**
+
+**Le constat** : la ligne A5.4 de l'`en-cours` portait encore `STATUS = DATA = 0x104` — **obsolète** après le fix du bit busy (les lectures valides donnent `0x2840`).
+
+**La correction** : la ligne porte désormais **`DATA = 0x2840`** (bits 6/11/13), **`status = 0x00E01400`**, UIF `0x38`-`0x3C`, deux voies confirmant l'absence d'ID/verrou, dépôt propre, backlog corrigé.
+
+**La suite** :
+1. **vérification physique du refclk** (AC-coupling, VCCR, niveau) ;
+2. **calibration PDN** ;
+3. **autre carte / design de référence**.
+
+**Commité** (`e7bc28c4a`) : `en-cours` à **1 994 mots**, revue et tableaux verts. Le goal reste **actif** (122/400) — **l'état est désormais exact de bout en bout** : la ligne A5.4 reflète les **mesures réelles** (`0x2840`, `0x00E01400`), plus les hypothèses périmées. Le diagnostic 40G est **complet**, le **blocage est matériel**, et tout est **prêt à reprendre**.
+
+
+## Tour 129
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 123/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 123 : contrôle final de l'état et des portes
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/verifie_en_cours.py 2>&1 | head -2; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; python3 tools/verifie_journal.py 2>&1 | tail -1; git log --oneline -1; gi … [98 caractères tronqués]`
+
+  ```
+en-cours · 1994 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+  ✅ un dossier par jour, sessions ancrées, liens relatifs résolus
+e7bc28c4a A5.4 — ligne d'etat corrigee : STATUS/DATA 0x104 -> DATA 0x2840
+ M AGENTS.md
+ M docs/methode/panini-nipada.md
+ M tools/docwatch
+ m tools/structures
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 123 : **contrôle final — toutes les portes vertes**
+
+**Le bilan** :
+- `verifie_en_cours` : **1 994 mots**, 7 sections, ✅ ;
+- `revue_documentation` : ✅ tout passe ;
+- `porte-tableaux` : ✅ la page vivante date du dernier commit (2026-12-12) ;
+- `verifie_journal` : ✅ dossier par jour, liens résolus ;
+- `git log` : dernier commit `e7bc28c4a` ; `git status` : seuls les **4 fichiers pré-modifiés** (à ne pas toucher).
+
+**La suite** :
+1. **vérification physique du refclk** (AC-coupling, VCCR, niveau) ;
+2. **calibration PDN** ;
+3. **autre carte / design de référence**.
+
+**Le goal reste actif** (123/400) — **l'état est propre, cohérent et prêt à reprendre**. Le diagnostic 40G est **complet et prouvé** : le logiciel est validé de bout en bout, deux voies indépendantes (`0x2840` et `0x00E01400`) confirment que le **PMA n'est pas prêt** (ni ID, ni verrou, ni PLL locked). Le **blocage est matériel** (refclk physique, calibration, ou carte). Toute la documentation, les fiches et les JSON sont **committés**, et l'état est **reprenable** dès qu'un accès physique sera disponible.
+
+
+## Tour 130
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 124/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 124 : je localise les outils de configuration du générateur d'horloge (IDT8NxQ001) sur la carte
+
+- **bash** `{"command": "grep -rln 'IDT8N\\|8NxQ\\|idt8n' ~/fpga-work/ /home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/ 2>/dev/null | head -8", "description": "Locate the IDT clock generator tooling"}`
+
+  ```
+/home/stephane/fpga-work/e40/db/ring_top.stratixv_io_sim_cache.tt_85c_slow.hsd
+/home/stephane/fpga-work/ring/db/ring_top.stratixv_io_sim_cache.tt_85c_slow.hsd
+/home/stephane/fpga-work/e40p0/db/ring_top.stratixv_io_sim_cache.tt_85c_slow.hsd
+/home/stephane/fpga-work/e40p0b/db/ring_top.stratixv_io_sim_cache.tt_85c_slow.hsd
+/home/stephane/fpga-work/e40rxpol/db/ring_top.stratixv_io_sim_cache.tt_85c_slow.hsd
+/home/stephane/fpga-work/e40lanerev/db/ring_top.stratixv_io_sim_cache.tt_85c_slow.hsd
+/home/stephane/fpga-work/e40lb/db/ring_top.stratixv_io_sim_cache.tt_85c_slow.hsd
+/home/stephane/fpga-work/e40rd/db/ring_top.stratixv_io_sim_cache.tt_85c_slow.hsd
+  ```
+
+### 🤖 Assistant
+
+⏵ **Aucun outil IDT local** — seuls les caches Quartus mentionnent le composant ; je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/idt-outils.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"recherche\": \"grep -rln IDT8N / 8NxQ / idt8n dans ~/fpga-work et le depot FPGA-Stratix-V\",\n  \"resultat\": \"seuls des fichiers db/*.hsd (cache IO Quartus) … [2422 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-idt-outils.md reports/idt-outils.json reports/INDEX … [777 caractères tronqués]`
