@@ -213,6 +213,7 @@ possible (`ls journal/*_<thème>.md`).
 | [2026-11-27](2026-11-27/distribue.md) | — |
 | [2026-12-01](2026-12-01/distribue.md) | — |
 | [2026-12-11](2026-12-11/distribue.md) | — |
+| [2026-12-12](2026-12-12/distribue.md) | — |
 
 ### `modele` — Modèles, entraînement, parcimonie, biologie
 
@@ -392,6 +393,7 @@ possible (`ls journal/*_<thème>.md`).
 | [2026-12-03](2026-12-03/mesures.md) | `0,239` · `0,001` · `0,110` |
 | [2026-12-04](2026-12-04/mesures.md) | `0,390` · `0,005` · `0,116` · `96,7 %` · `10,0 %` · `86,7 %` |
 | [2026-12-11](2026-12-11/mesures.md) | — |
+| [2026-12-12](2026-12-12/mesures.md) | — |
 
 ### `portes` — Portes et vérifications
 

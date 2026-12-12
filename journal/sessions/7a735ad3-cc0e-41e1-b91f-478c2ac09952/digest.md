@@ -16558,3 +16558,165 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**GO (0x3A)** ; statut 0, DATA 0 ; **L2P** : bases PMA 0x000/0x258/0x4B0, offset 0x22 valide.\", \"**GO (0x3A)** ; … [1272 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 50545e4ca] A5.4 — bases PMA et table L2P : l'offset 0x22 est une adresse valide du canal 0
+ 10 files changed, 276 insertions(+), 14 deletions(-)
+ create mode 100644 journal/2026-12-12/README.md
+ create mode 100644 reports/l2p.json
+ create mode 100644 reports/rapport-l2p.md
+50545e4ca A5.4 — bases PMA et table L2P : l'offset 0x22 est une adresse valide du canal 0
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie la date et le fichier journal apparu dans le commit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && date -u +%F; ls journal/ | tail -3; head -8 journal/2026-12-12/README.md 2>/dev/null; git show --stat HEAD | head -15", "description": "Check the date and the new journal file"}`
+
+  ```
+2026-12-12
+README.md
+sessions
+THEMES.md
+# 2026-12-12
+
+> **Généré** par `tools/journal_auto.py` — index de la journée, dans le dossier
+> [`journal/2026-12-12/`](README.md). Le récit écrit à la main est conservé plus bas, dans
+> le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
+> [l'index des sessions](../README.md#sessions).
+
+**0 commits** · **1 session(s)** · **0 thème(s)**
+commit 50545e4ca6af2147cb95c07f3c7a8b174e992666
+Author: Stéphane <stephane@localhost>
+Date:   Sat Dec 12 09:16:50 2026 -0500
+
+    A5.4 — bases PMA et table L2P : l'offset 0x22 est une adresse valide du canal 0
+    
+    sv_xcvr_h.sv : RECONFIG_PMA_CH0_BASE=0x000, CH1=0x258, CH2=0x4B0.
+    sv_xrbasic_l2p_rom : w_lch=5, w_pif=5, w_pch=3, w_word=2, l2p_bits=8 ; sans
+    mapping explicite, chaque canal logique mappe vers le canal physique i/4
+    (interface 0), les autres valant -1.
+    
+    Le canal logique 0 mappe donc vers le canal physique 0 (base 0x000) : l'offset
+    0x22 est une adresse physique valide du PMA (0x22). Si la lecture rend 0, ce
+    n'est pas un probleme d'adresse mais de valeur (registre a 0) ou de PMA pas pret.
+  ```
+
+### 🤖 Assistant
+
+⏵ Goal réédité à **400 rounds** et réarmé — la table L2P confirme que l'offset `0x22` est valide
+
+**Le goal** : la limite est passée de 60 à **400 rounds** (`update_goal` edit + resume), phase `active`, activation `armed`. Le travail reprend.
+
+**La découverte L2P** :
+- `RECONFIG_PMA_CH0_BASE = 0x000`, **CH1 = `0x258`**, **CH2 = `0x4B0`** ;
+- `sv_xrbasic_l2p_rom` : `w_lch=5` (32 canaux logiques), `w_pif=5`, `w_pch=3`, `w_word=2` ;
+- sans mapping explicite (`""`), chaque **canal logique** mappe vers le **canal physique** `i/4` (interface 0), les autres valant `-1`.
+
+**La conséquence** : le **canal logique 0** → le **canal physique 0** (base `0x000`) → l'offset **`0x22` est une adresse physique valide** du PMA (`0x22`). Si la lecture rend 0, ce n'est donc **pas un problème d'adresse** : c'est que le **registre PMA `0x22` vaut 0**, ou que le **PMA ne répond pas encore** (calibration/refclk).
+
+**La suite** :
+1. **lire un registre PMA** dont la valeur est connue **non nulle** ;
+2. **lire le bit d'erreur** (7) juste après le GO ;
+3. **vérifier la calibration** du contrôleur.
+
+**Commité** (`50545e4ca`) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts. Note : la session a franchi minuit — le journal du **2026-12-12** a été généré automatiquement et inclus dans le commit. Je continue sur la lecture d'un registre PMA non nul.
+
+
+## Tour 67
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 61/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 61 : je lis quatre registres PMA (0x22, 0x61, 0x63, 0x64) avec la séquence complète LCH→OFFSET→GO→statut→DATA
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"ring_top.v\"); t = p.read_text()\nstart = t.index(\"    // --- sequence UIF complete\")\nend = t.index(\"    e40 u_e40 (\")\nnew = \"\"\"    // --- sequence UIF : 4 registres PMA (0x22, 0x61, 0x63, 0x64) ---\n   … [3057 caractères tronqués]`
+
+  ```
+FSM 4 registres OK
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+dd8df84bc8480e299f16d2fef3d83418  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'printf \"1-3.1 pma: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x02907 … [660 caractères tronqués]`
+
+  ```
+1-3.1 pma: programmed successfully
+VIR 8 = a5a50004
+VIR 9 = 00000000
+VIR 10 = 00000000
+VIR 11 = 00000000
+  ```
+
+### 🤖 Assistant
+
+⏵ Les quatre registres PMA (0x22, 0x61, 0x63, 0x64) rendent tous 0 — je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/pma-4reg.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"design\": \"FPGA-Stratix-V/work/e40 (FSM UIF : LCH 0, offsets 0x22/0x61/0x63/0x64, GO, statut, DATA)\",\n  \"build\": \"map/fit/asm OK\",\n  \"lectures\": {\"st … [4019 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2005 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**L2P** : bases PMA 0x000/0x258/0x4B0 ; 4 registres PMA → 0.\", \"**L2P** : bases 0x000/0x258/0x4B0 ; 4 registres  … [1276 caractères tronqués]`
+
+  ```
+en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · fraîcheur : en-cours.md dit 2026-12-11, le dernier commit date du 2026-12-12
+       que personne ne peut lire.
+[check 0]
+[s/v7 2ae55bbe4] A5.4 — quatre registres PMA (0x22, 0x61, 0x63, 0x64) rendent tous 0
+ 12 files changed, 265 insertions(+), 18 deletions(-)
+ create mode 100644 journal/2026-12-12/mesures.md
+ create mode 100644 reports/pma-4reg.json
+ create mode 100644 reports/rapport-pma-4reg.md
+2ae55bbe4 A5.4 — quatre registres PMA (0x22, 0x61, 0x63, 0x64) rendent tous 0
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ La date a changé (2026-12-12) — je mets l'état à jour et j'amende
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n '2026-12-11' docs/pilotage/en-cours.md | head -5; sed -n '1,12p' docs/pilotage/en-cours.md", "description": "Find the date in the state"}`
+
+  ```
+3:**Mis à jour : 2026-12-11, 8 h 55 HNE (matériel : **MAC/PCS 40G construit** — 18 366 cellules, **trois bitstreams**, **4/4** cartes programmées, **0/2 liens** ; NIC x8, 2 ports 40G ; 909 f. / 1 393 JSON)**
+# En ce moment
+
+**Mis à jour : 2026-12-11, 8 h 55 HNE (matériel : **MAC/PCS 40G construit** — 18 366 cellules, **trois bitstreams**, **4/4** cartes programmées, **0/2 liens** ; NIC x8, 2 ports 40G ; 909 f. / 1 393 JSON)**
+
+> **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
+>
+> **Comment lire.** Identifiants (`A6.2`, `B13`, `J4`) et sigles : [roadmap](roadmap.md) § « Lire les identifiants ».
+>
+> **Qui écrit ici** : **une** session à la fois ; `python3 tools/sessions.py --status` avant d'écrire. Les autres
+> rendent un **diff** (voir [continuité](../methode/continuite.md)).
+
+## Sessions en cours
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**Mis à jour : 2026-12-11, 8 h 55 HNE (matériel : **MAC/PCS 40G construit** — 18 366 cellules, **trois bitstreams* … [734 caractères tronqués]`

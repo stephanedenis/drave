@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **955 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **956 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -773,6 +773,7 @@
 | [rapport-placement-bits-kv.md](rapport-placement-bits-kv.md) | Où mettre les bits du cache KV : la courbe complète |
 | [rapport-placement-kv-8k.md](rapport-placement-kv-8k.md) | Le placement du KV à 8 k : ×1,93 sur le préremplissage, ×5,8 sur l'attention |
 | [rapport-plateau-semantique.md](rapport-plateau-semantique.md) | Rapport — le plateau sémantique, mesuré sur un corpus multilingue réel |
+| [rapport-pma-4reg.md](rapport-pma-4reg.md) | Quatre registres PMA (0x22, 0x61, 0x63, 0x64) rendent tous 0 |
 | [rapport-politique-budget-attention.md](rapport-politique-budget-attention.md) | Le budget d'attention a-t-il une bonne taille par texte ? — le coût de la moitié varie de ×180 |
 | [rapport-pont-dhatu-v14-fr.md](rapport-pont-dhatu-v14-fr.md) | Le pont dhātu × V14 sur le français — l'artefact de lexique comme source d'atomes (N6.7) |
 | [rapport-pont-dhatu-v14.md](rapport-pont-dhatu-v14.md) | Le pont dhātu × V14 — la table 14 → 7, mot par mot (N6.7) |

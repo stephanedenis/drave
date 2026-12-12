@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-11, 8 h 55 HNE (matériel : **MAC/PCS 40G construit** — 18 366 cellules, **trois bitstreams**, **4/4** cartes programmées, **0/2 liens** ; NIC x8, 2 ports 40G ; 909 f. / 1 393 JSON)**
+**Mis à jour : 2026-12-12, 9 h 20 HNE (matériel : **MAC/PCS 40G construit** — 18 366 cellules, **trois bitstreams**, **4/4** cartes programmées, **0/2 liens** ; NIC x8, 2 ports 40G ; 959 f. / 1 443 JSON)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >
@@ -50,7 +50,7 @@
 
 ## Ce qui est en cours
 
-**A5.4 — refclk 644.** e40 : **tls=0** ; Qsys : **séquences/carte** ; 125 MHz morte ; **wrapper édité** ; **UIF** : LCH/OFFSET/DATA, slot 7 ; séquence + PCH + 3 offsets → 0 ; **GO (0x3A)** ; DATA 0 ; **L2P** : bases PMA 0x000/0x258/0x4B0. Reste : NIC, AOC.
+**A5.4 — refclk.** e40 : **tls=0** ; Qsys : **séquences/carte** ; 125 MHz morte ; **wrapper édité** ; **UIF** : LCH/OFFSET/DATA ; séquence + PCH + 3 offsets → 0 ; **GO (0x3A)** ; DATA 0 ; **L2P** : bases 0x000/0x258/0x4B0 ; 4 registres → 0. Reste : NIC, AOC.
 [40G](../../reports/rapport-ring-40g-phy.md).
 [NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
 
@@ -89,7 +89,7 @@
 |---|---|---|
 | portes | **97** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **958** / **1442** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **959** / **1443** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **138** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |

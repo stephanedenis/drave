@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 44.7 h |
-| Tours | 66 |
-| Messages | 872 |
-| Appels d'outils | 775 |
+| Durée | 45.0 h |
+| Tours | 67 |
+| Messages | 881 |
+| Appels d'outils | 782 |
 | Fichiers touchés | 13 |
-| Commandes | 674 |
+| Commandes | 681 |
 | Sous-agents | 0 |
-| Commits | 106 |
+| Commits | 108 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -161,6 +161,8 @@
 **Tour 65** — Continue
 
 **Tour 66** — change la limite de round pour 400 et continue
+
+**Tour 67** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -2437,7 +2439,7 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 
 ### Tour 66 — change la limite de round pour 400 et continue
 
-*7 appels d'outils.* Actions notables :
+*8 appels d'outils.* Actions notables :
 
 - get_goal
 - update_goal
@@ -2445,10 +2447,42 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 - bash — Read the PMA channel bases and the L2P default mapping
 - bash — Write the L2P fiche and update the state
 - bash — Trim and commit the L2P finding
+- bash — Check the date and the new journal file
 
 **Synthèse produite :**
 
-⏵ **Bases PMA trouvées** : CH0 = `0x000`, CH1 = `0x258`, CH2 = `0x4B0` — l'offset `0x22` est valide pour le canal 0
+⏵ Goal réédité à **400 rounds** et réarmé — la table L2P confirme que l'offset `0x22` est valide
+
+**Le goal** : la limite est passée de 60 à **400 rounds** (`update_goal` edit + resume), phase `active`, activation `armed`. Le travail reprend.
+
+**La découverte L2P** :
+- `RECONFIG_PMA_CH0_BASE = 0x000`, **CH1 = `0x258`**, **CH2 = `0x4B0`** ;
+- `sv_xrbasic_l2p_rom` : `w_lch=5` (32 canaux logiques), `w_pif=5`, `w_pch=3`, `w_word=2` ;
+- sans mapping explicite (`""`), chaque **canal logique** mappe vers le **canal physique** `i/4` (interface 0), les autres valant `-1`.
+
+**La conséquence** : le **canal logique 0** → le **canal physique 0** (base `0x000`) → l'offset **`0x22` est une adresse physique valide** du PMA (`0x22`). Si la lecture rend 0, ce n'est donc **pas un problème d'adresse** : c'est que le **registre PMA `0x22` vaut 0**, ou que le **PMA ne répond pas encore** (calibration/refclk).
+
+**La suite** :
+1. **lire un registre PMA** dont la valeur est connue **non nulle** ;
+2. **lire le bit d'erreur** (7) juste après le GO ;
+3. **vérifier la calibration** du contrôleur.
+
+**Commité** (`50545e4ca`) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts. Note : la session a franchi minuit — le journal du **2026-12-12** a été généré automatiquement et inclus dans le commit. Je continue sur la lecture d'un registre PMA non nul.
+
+### Tour 67 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [840 caractères tronqués]
+
+*6 appels d'outils.* Actions notables :
+
+- bash — Read four PMA registers and build
+- bash — Read the four PMA register values
+- bash — Write the PMA 4-register negative and update the state
+- bash — Trim and commit the PMA 4-register negative
+- bash — Find the date in the state
+- bash — Update the date and counters, trim, and amend
+
+**Synthèse produite :**
+
+⏵ La date a changé (2026-12-12) — je mets l'état à jour et j'amende
 
 ## 3. Travail accompli
 
@@ -2512,7 +2546,7 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 634 autres
+- … et 641 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -2759,6 +2793,8 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/uif-scan.json <<'EOF' {   "date": "2026-12-11",   "design": "FPGA-Stratix-V/work/e40 (FSM UI
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re

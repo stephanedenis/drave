@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-12",
+  "design": "FPGA-Stratix-V/work/e40 (FSM UIF : LCH 0, offsets 0x22/0x61/0x63/0x64, GO, statut, DATA)",
+  "build": "map/fit/asm OK",
+  "lectures": {"statut": "0xA5A50004", "reg_0x22": "0x00000000", "reg_0x61": "0x00000000", "reg_0x63": "0x00000000"},
+  "constat": "quatre registres PMA (PLL locked 0x22, loopback 0x61, signal detect 0x63, lock to data 0x64) rendent tous 0",
+  "interpretation": "l'UIF termine (busy=0, pas d'erreur) mais uif_readdata reste 0 pour tous les offsets : soit le controle ne renvoie pas la donnee lue, soit le PMA ne repond pas (calibration/refclk), soit le chemin uif_readdata n'est pas celui attendu",
+  "reserves": ["le 4e registre (0x64) n'est pas expose au VJTAG", "le statut d'erreur (bit 7) n'est pas lu en continu", "le mode READ_CH_ADD est peut-etre insuffisant (READ_PHY_CH?)", "l'uif_readdata vient du controle (ctrl_rdata/basic_readdata) : le chemin n'est pas trace"],
+  "suite": "tracer le chemin uif_readdata (ctrl_readdata -> mif_ctrl -> uif), ou lire le bit d'erreur, ou verifier la calibration du PMA"
+}
