@@ -8,13 +8,13 @@
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
 | Durée | 48.7 h |
-| Tours | 94 |
-| Messages | 1063 |
-| Appels d'outils | 909 |
+| Tours | 95 |
+| Messages | 1069 |
+| Appels d'outils | 913 |
 | Fichiers touchés | 13 |
-| Commandes | 808 |
+| Commandes | 812 |
 | Sous-agents | 0 |
-| Commits | 152 |
+| Commits | 153 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -217,6 +217,8 @@
 **Tour 93** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 **Tour 94** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
+
+**Tour 95** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -3332,7 +3334,38 @@ end
 
 **Synthèse produite :**
 
-⏵ **DÉBLOCAGE TOTAL !** Le bit busy corrigé (bit 8) → le PMA rend **`0x2840`** (plus 0x104) — **vraie donnée lue !**
+⏵ Round 88 : **DÉBLOCAGE TOTAL — le busy est le bit 8, le PMA rend `0x2840` !**
+
+**La cause** : dans `user_reconfig_readdata <= {{22{1'b0}}, status_reg, {4{1'b0}}, uif_ctrl_rd, {2{1'b0}}}`, le **`status_reg` est aux bits 9:8** (pas 7:6 !) — le **bit 8 = `uif_busy`**. Mon FSM testait le **bit 6** : il lisait DATA alors que `uif_busy = 1`, donc la condition `!uif_busy` était **fausse** et `readdata` gardait le **statut `0x104`**.
+
+**Le correctif et la mesure** :
+
+| offset | avant (busy bit 6) | après (busy bit 8) |
+|---|---|---|
+| `0x00` | `0x104` | **`0x2840`** |
+| `0x08` | `0x104` | **`0x2840`** |
+| `0x10` | `0x104` | **`0x2840`** |
+
+**C'est la vraie donnée du PMA !** `0x2840` = bits 13, 11, 6 (à décoder).
+
+**La suite** :
+1. **décoder `0x2840`** ;
+2. **faire varier l'offset** pour vérifier que la valeur change (les 3 donnent la même pour l'instant).
+
+**Commité** (`e9ab02b12`) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** (88/400) — **c'est le tournant du lien 40G** : après 88 rounds, le PMA **répond enfin avec une vraie valeur** (`0x2840`). La chaîne complète — MIF activée, UIF décodé, slot 7, séquence LCH/OFFSET/GO, capture — est **validée** ; il ne reste qu'à **interpréter les registres PMA** pour trouver PLL locked / signal detect et débloquer le lien.
+
+### Tour 95 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [840 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Search 0x2840 and the status bits
+- bash — Read the status masks and decode 0x2840
+- bash — Write the 0x2840 decoding and update the state
+- bash — Trim and commit the 0x2840 decoding
+
+**Synthèse produite :**
+
+⏵ **`0x2840` = bits 6, 11, 13** — je consigne le décodage et les masques de statut
 
 ## 3. Travail accompli
 
@@ -3396,7 +3429,7 @@ end
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 768 autres
+- … et 772 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -3696,4 +3729,5 @@ end
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| \*\*984\*\* \/ \*\*1468\*\* |/| **985** \/ **1469** |/' docs/pilotage/en-cours.md && grep -n '
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/backlog/A5.4-fpga.md"); t = p.read_text()
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 

@@ -4,13 +4,14 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (3)
+## Commits du jour (4)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 09:29 | `d67382f6b` | A5.4 — quatre registres PMA (0x22, 0x61, 0x63, 0x64) rendent tous 0 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 | 11:53 | `291daf5b3` | A5.4 — STATUS = DATA = 0x104 : la valeur vient du chemin, pas du registre DPRIO | `en-cours.md`, `README.md`, `distribue.md` (+9) |
 | 12:23 | `34a998995` | A5.4 — la DATA n'est rendue que si !busy et mode READ : le 0x104 est le statut qui persiste | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
+| 13:16 | `e9ab02b12` | A5.4 — DEBLOCAGE TOTAL : le busy est le bit 8, le PMA rend 0x2840 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 
 ## Sessions actives ce jour
 
@@ -19,6 +20,7 @@
 ## Mesures et rapports touchés
 
 - [reports/INDEX.md](../../reports/INDEX.md)
+- [reports/rapport-busy-fix.md](../../reports/rapport-busy-fix.md)
 - [reports/rapport-data-condition.md](../../reports/rapport-data-condition.md)
 - [reports/rapport-pma-4reg.md](../../reports/rapport-pma-4reg.md)
 - [reports/rapport-status-data.md](../../reports/rapport-status-data.md)

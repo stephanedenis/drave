@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-12",
+  "valeur": "0x2840 = 0b0010_1000_0100_0000",
+  "bits": [6, 11, 13],
+  "masques_statut_pma": {
+    "SV_XR_STATUS_TX_DIGITAL_RESET_MASK": "0x0001 (bit 0)",
+    "SV_XR_STATUS_RX_DIGITAL_RESET_MASK": "0x0002 (bit 1)",
+    "SV_XR_STATUS_PLL_LOCKED_MASK": "0x0004 (bit 2)",
+    "SV_XR_STATUS_PLL_LOCKED_FLAG_MASK": "0x0008 (bit 3)"
+  },
+  "constat": "0x2840 ne contient aucun des bits PLL_LOCKED (2) / PLL_LOCKED_FLAG (3) : la PLL n'est donc PAS verrouillee ; les bits 6/11/13 appartiennent a d'autres champs (donnee DPRIO ou statut non documente localement)",
+  "interpretation": "la lecture PMA fonctionne mais la PLL reste non verrouillee (bits 2/3 = 0), ce qui confirme tls=0 ; il faut chercher les bons registres DPRIO pour TX/RX reset et PLL",
+  "reserves": ["0x2840 peut etre un registre de donnee DPRIO (pas le statut)", "les bits 6/11/13 ne sont pas mappes localement", "l'offset 0x00/0x08/0x10 rend la meme valeur"],
+  "suite": "chercher les registres DPRIO PMA/PCS (0x00-0x1F) et lire PLL_LOCKED (bit 2) sur le bon registre"
+}

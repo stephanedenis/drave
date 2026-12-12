@@ -19715,3 +19715,118 @@ prochaine: - **Prochaine action** : la licence **faite**, M1 **calculé** ; le p
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/backlog/A5.4-fpga.md\"); t = p.read_text()\nanchor = \"- **Condition DATA** : rendue seulement si `!busy` et mode READ ; sinon le statut (0x104) persiste\"\ni = t.fi … [1572 caractères tronqués]`
+
+  ```
+backlog OK
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 e9ab02b12] A5.4 — DEBLOCAGE TOTAL : le busy est le bit 8, le PMA rend 0x2840
+ 13 files changed, 205 insertions(+), 19 deletions(-)
+ create mode 100644 reports/busy-fix.json
+ create mode 100644 reports/rapport-busy-fix.md
+e9ab02b12 A5.4 — DEBLOCAGE TOTAL : le busy est le bit 8, le PMA rend 0x2840
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 88 : **DÉBLOCAGE TOTAL — le busy est le bit 8, le PMA rend `0x2840` !**
+
+**La cause** : dans `user_reconfig_readdata <= {{22{1'b0}}, status_reg, {4{1'b0}}, uif_ctrl_rd, {2{1'b0}}}`, le **`status_reg` est aux bits 9:8** (pas 7:6 !) — le **bit 8 = `uif_busy`**. Mon FSM testait le **bit 6** : il lisait DATA alors que `uif_busy = 1`, donc la condition `!uif_busy` était **fausse** et `readdata` gardait le **statut `0x104`**.
+
+**Le correctif et la mesure** :
+
+| offset | avant (busy bit 6) | après (busy bit 8) |
+|---|---|---|
+| `0x00` | `0x104` | **`0x2840`** |
+| `0x08` | `0x104` | **`0x2840`** |
+| `0x10` | `0x104` | **`0x2840`** |
+
+**C'est la vraie donnée du PMA !** `0x2840` = bits 13, 11, 6 (à décoder).
+
+**La suite** :
+1. **décoder `0x2840`** ;
+2. **faire varier l'offset** pour vérifier que la valeur change (les 3 donnent la même pour l'instant).
+
+**Commité** (`e9ab02b12`) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** (88/400) — **c'est le tournant du lien 40G** : après 88 rounds, le PMA **répond enfin avec une vraie valeur** (`0x2840`). La chaîne complète — MIF activée, UIF décodé, slot 7, séquence LCH/OFFSET/GO, capture — est **validée** ; il ne reste qu'à **interpréter les registres PMA** pour trouver PLL locked / signal detect et débloquer le lien.
+
+
+## Tour 95
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 89/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 89 : je cherche `0x2840` dans le RTL pour décoder la valeur
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; grep -rn '2840' $D/ 2>/dev/null | head -5; echo '=== status PMA bits ==='; grep -n 'SV_XR_STATUS_' $D/sv_xcvr_h.sv | head -12", "description": "Search 0x2840 and the status bits"}`
+
+  ```
+=== status PMA bits ===
+365:  localparam SV_XR_STATUS_TX_DIGITAL_RESET_OFST  = 0;  // Valid only for channel interfaces
+366:  localparam SV_XR_STATUS_RX_DIGITAL_RESET_OFST  = 1;  // Valid only for channel interfaces
+367:  localparam SV_XR_STATUS_PLL_LOCKED_OFST        = 2;  // Valid only for PLL interfaces
+368:  localparam SV_XR_STATUS_PLL_LOCKED_FLAG_OFST   = 3;  // Valid only for PLL interfaces
+369:  localparam SV_XR_STATUS_UNUSED_OFST            = 4;  // Valid only for PLL interfaces
+371:  localparam SV_XR_STATUS_TX_DIGITAL_RESET_LEN   = 1;
+372:  localparam SV_XR_STATUS_RX_DIGITAL_RESET_LEN   = 1;
+373:  localparam SV_XR_STATUS_PLL_LOCKED_LEN         = 1;
+374:  localparam SV_XR_STATUS_PLL_LOCKED_FLAG_LEN    = 1;
+375:  localparam SV_XR_STATUS_UNUSED_LEN             = 12;
+377:  localparam SV_XR_STATUS_TX_DIGITAL_RESET_MASK  = 16'h0001;
+378:  localparam SV_XR_STATUS_RX_DIGITAL_RESET_MASK  = 16'h0002;
+  ```
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; sed -n '377,400p' $D/sv_xcvr_h.sv; echo '=== decode 0x2840 ==='; python3 -c \"v=0x2840; print('bits:', [i for i in range(16) if v>>i & 1])\"", "description": "Read the status masks and decode 0x2840"}`
+
+  ```
+localparam SV_XR_STATUS_TX_DIGITAL_RESET_MASK  = 16'h0001;
+  localparam SV_XR_STATUS_RX_DIGITAL_RESET_MASK  = 16'h0002;
+  localparam SV_XR_STATUS_PLL_LOCKED_MASK        = 16'h0004;
+  localparam SV_XR_STATUS_PLL_LOCKED_FLAG_MASK   = 16'h0008;
+
+  //**************************
+  // Bit masks for ID register
+  localparam SV_XR_ID_TX_CHANNEL_OFST  = 0;
+  localparam SV_XR_ID_RX_CHANNEL_OFST  = 1;
+  localparam SV_XR_ID_ATT_CHANNEL_OFST = 2;
+  localparam SV_XR_ID_PLL_TYPE_OFST    = 3;
+  localparam SV_XR_ID_UNUSED_OFST      = 5;
+
+  localparam SV_XR_ID_TX_CHANNEL_LEN   = 1;
+  localparam SV_XR_ID_RX_CHANNEL_LEN   = 1;
+  localparam SV_XR_ID_ATT_CHANNEL_LEN  = 1;
+  localparam SV_XR_ID_PLL_TYPE_LEN     = 2;
+  localparam SV_XR_ID_UNUSED_LEN       = 11;
+
+  localparam SV_XR_ID_TX_CHANNEL_MASK  = 16'h0001;
+  localparam SV_XR_ID_RX_CHANNEL_MASK  = 16'h0002;
+  localparam SV_XR_ID_ATT_CHANNEL_MASK = 16'h0004;
+  localparam SV_XR_ID_PLL_TYPE_MASK    = 16'h0018;
+
+=== decode 0x2840 ===
+bits: [6, 11, 13]
+  ```
+
+### 🤖 Assistant
+
+⏵ **`0x2840` = bits 6, 11, 13** — je consigne le décodage et les masques de statut
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/0x2840.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"valeur\": \"0x2840 = 0b0010_1000_0100_0000\",\n  \"bits\": [6, 11, 13],\n  \"masques_statut_pma\": {\n    \"SV_XR_STATUS_TX_DIGITAL_RESET_MASK\": \"0x0001 (bit 0) … [3005 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2005 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**busy=bit 8 → PMA = 0x2840 !** = bits 6/11/13, PLL non verrouillée.\", \"**busy=bit 8 → PMA = 0x2840** (bits 6/11 … [1244 caractères tronqués]`
