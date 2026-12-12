@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 46.8 h |
-| Tours | 79 |
-| Messages | 968 |
-| Appels d'outils | 844 |
+| Durée | 46.9 h |
+| Tours | 80 |
+| Messages | 974 |
+| Appels d'outils | 848 |
 | Fichiers touchés | 13 |
-| Commandes | 743 |
+| Commandes | 747 |
 | Sous-agents | 0 |
-| Commits | 129 |
+| Commits | 131 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -187,6 +187,8 @@
 **Tour 78** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 **Tour 79** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
+
+**Tour 80** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -2883,7 +2885,34 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 
 **Synthèse produite :**
 
-⏵ Le QSF a déjà `NUM_PARALLEL_PROCESSORS 8` — je passe à ALL (40 cœurs)
+⏵ La machine est costaud : **40 cœurs, 125 Go RAM, 2× RTX 5000, NVMe 594 Go libres, tmpfs 63 Go** — j'optimise les builds
+
+**Ce que j'ai appliqué** :
+- Le QSF du e40 passe de `NUM_PARALLEL_PROCESSORS 8` à **`NUM_PARALLEL_PROCESSORS ALL`** — les 40 cœurs seront utilisés par `quartus_fit` (le fit est l'étape longue) ;
+- l'état est corrigé (2 000 mots) et le dernier commit amendé (`03fff3230`).
+
+**Ce que je vais exploiter ensuite** :
+- **tmpfs 63 Go** : les builds intermédiaires (`db/`, `incremental_db/`, `output_files/`) peuvent vivre dans le RAM-disque — les I/O du fit sont intenses ;
+- **NVMe 594 Go** : les SVF/bitstreams et les archives de builds ;
+- **les 2 GPU** : inutiles pour Quartus/JTAG (RTL CPU), mais disponibles si un jour le test du ring passe par du traitement d'images/AOC ou du ML — à garder en réserve ;
+- **`make -j`/scripts parallèles** : déjà en place pour les étapes indépendantes (build + tests croisés).
+
+**Le round 73 (fait)** : la capture de la donnée est bien dans `ST_CHECK_CTRLLOCK` (le commentaire dans `READ_DATA` est normal) — le chemin de lecture est **correct**. Donc `0x104` est bien **la valeur du registre DATA du basic** : soit le DPRIO contient `0x104`, soit il ne répond pas et le basic renvoie un statut (`0x104` = bit 8 = verrou accordé + bit 2).
+
+**La suite** : comparer `0x104` à un registre DPRIO documenté, et vérifier la **fin de l'opération** (waitrequest) avant la capture — le prochain build profitera des 40 cœurs et, si utile, du tmpfs.
+
+### Tour 80 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [840 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Read the native readdata path
+- bash — Write the native readdata fiche and update the state
+- bash — Trim and commit the native readdata finding
+- bash — Trim and amend
+
+**Synthèse produite :**
+
+⏵ Le `native_reconfig_readdata` vient du **bundle `reconfig_from_xcvr`** (les 368 bits du PMA) — je consigne
 
 ## 3. Travail accompli
 
@@ -2947,7 +2976,7 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 703 autres
+- … et 707 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -3223,5 +3252,7 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd ~/fpga-work/e40 && grep -q NUM_PARALLEL ring_top.qsf || echo 'set_global_assignment -name NUM_PARALLEL_PROCESSORS ALL' >> ring_top.qsf; tail -2 ring_top.qsf;
 - cd ~/fpga-work/e40 && sed -i 's/NUM_PARALLEL_PROCESSORS 8/NUM_PARALLEL_PROCESSORS ALL/' ring_top.qsf && grep -n NUM_PARALLEL ring_top.qsf; cd /home/stephane/Dat
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 

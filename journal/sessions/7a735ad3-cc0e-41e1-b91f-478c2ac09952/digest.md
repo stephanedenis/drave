@@ -18260,3 +18260,106 @@ set_instance_assignment -name IO_STANDARD "2.5 V" -to "LEDS[7]"
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"e40 (build 40 cœurs, ALL) :\", \"e40 :\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2>&1 | head -2; … [190 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ create mode 100644 reports/read-capture.json
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ La machine est costaud : **40 cœurs, 125 Go RAM, 2× RTX 5000, NVMe 594 Go libres, tmpfs 63 Go** — j'optimise les builds
+
+**Ce que j'ai appliqué** :
+- Le QSF du e40 passe de `NUM_PARALLEL_PROCESSORS 8` à **`NUM_PARALLEL_PROCESSORS ALL`** — les 40 cœurs seront utilisés par `quartus_fit` (le fit est l'étape longue) ;
+- l'état est corrigé (2 000 mots) et le dernier commit amendé (`03fff3230`).
+
+**Ce que je vais exploiter ensuite** :
+- **tmpfs 63 Go** : les builds intermédiaires (`db/`, `incremental_db/`, `output_files/`) peuvent vivre dans le RAM-disque — les I/O du fit sont intenses ;
+- **NVMe 594 Go** : les SVF/bitstreams et les archives de builds ;
+- **les 2 GPU** : inutiles pour Quartus/JTAG (RTL CPU), mais disponibles si un jour le test du ring passe par du traitement d'images/AOC ou du ML — à garder en réserve ;
+- **`make -j`/scripts parallèles** : déjà en place pour les étapes indépendantes (build + tests croisés).
+
+**Le round 73 (fait)** : la capture de la donnée est bien dans `ST_CHECK_CTRLLOCK` (le commentaire dans `READ_DATA` est normal) — le chemin de lecture est **correct**. Donc `0x104` est bien **la valeur du registre DATA du basic** : soit le DPRIO contient `0x104`, soit il ne répond pas et le basic renvoie un statut (`0x104` = bit 8 = verrou accordé + bit 2).
+
+**La suite** : comparer `0x104` à un registre DPRIO documenté, et vérifier la **fin de l'opération** (waitrequest) avant la capture — le prochain build profitera des 40 cœurs et, si utile, du tmpfs.
+
+
+## Tour 80
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 74/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 74 : je lis le chemin `native_reconfig_readdata` (ce que le basic renvoie réellement)
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; sed -n '200,266p' $D/sv_xcvr_reconfig_basic.sv", "description": "Read the native readdata path"}`
+
+  ```
+end
+    end
+  endgenerate
+
+// -for iTrack 80226 - the core is potentially active 2592ns before the periphery - we must gate the assertion of 
+//  serial shift load for this time
+// -worst case, the maximum clock frequency of reconfig_clk is 125MHz (8ns).  Therefore, we must wait a maximum of 
+//   324 clock cycles before asserting the serial shift load.
+// -also, serial shift load counter should be gated by reset, as customers may source reconfig_clk from a PLL and would
+//   need to gate all logic in the reconfig controller until the PLL locks
+
+// UPDATE - increase wait time by 8x due to default SSM clock divisor being increased by 8x
+  localparam COUNTER_WIDTH = 12;
+  localparam NUM_SSL_CYCLES = 6;
+  localparam [COUNTER_WIDTH-1:0] SSL_WAIT_TIME = 12'd2592; // total number of cycles to wait before switching interface_sel
+
+  // register to initialize pif_interface_sel and pif_ser_shift_load
+  (* ALTERA_ATTRIBUTE = {"POWER_UP_LEVEL=LOW"} *)
+  reg [COUNTER_WIDTH-1:0] reg_init = 0; 
+  (* ALTERA_ATTRIBUTE = {"POWER_UP_LEVEL=LOW"} *)
+  reg init_done = 0; // only do the serial shift load and ifsel once
+  
+  assign ifsel_notdone = (reg_init < SSL_WAIT_TIME);
+
+// -IC design also recommende
+… [1830 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Le `native_reconfig_readdata` vient du **bundle `reconfig_from_xcvr`** (les 368 bits du PMA) — je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/native-readdata.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco/sv_xcvr_reconfig_basic.sv (lignes 246-266)\",\n  \"chemin\": \"native_reconfig_readdata <- sv_reconfig_bundle_t … [2968 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2005 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; `native_readdata` ← bundle `reconfig_from_xcvr`.\", \" ; `native_readdata` ← PMA.\")\nt = t.replace(\"séquence  … [1227 caractères tronqués]`
+
+  ```
+en-cours · 2004 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 074bb5b5f] A5.4 — le native_readdata vient du bundle reconfig_from_xcvr (PMA)
+ 11 files changed, 167 insertions(+), 15 deletions(-)
+ create mode 100644 reports/native-readdata.json
+ create mode 100644 reports/rapport-native-readdata.md
+074bb5b5f A5.4 — le native_readdata vient du bundle reconfig_from_xcvr (PMA)
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; `native_readdata` ← PMA.\", \"\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2>&1 | head -2; git  … [185 caractères tronqués]`

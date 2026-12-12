@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-12",
+  "source": "alt_e40_e_reco/alt_e40_e_reco/sv_xcvr_reconfig_basic.sv (lignes 246-266)",
+  "chemin": "native_reconfig_readdata <- sv_reconfig_bundle_to_basic (reconfig_from_xcvr 368 bits) ; le bundle extrait les readdata des interfaces natives (4 canaux 40G)",
+  "constat": "la valeur 0x104 remonte du bundle reconfig_from_xcvr, donc directement du PMA/transceiver",
+  "interpretation": "0x104 est donc une valeur du PMA (registre ou statut) ; sur 16 bits : bit 8 + bit 2 ; coherent avec un statut de verrou/etat ou une donnee DPRIO par defaut",
+  "reserves": ["le bundle ne fait qu'extraire les champs, il ne fabrique pas la valeur", "le PMA peut renvoyer un statut tant que la calibration/refclk n'est pas pret", "0x104 pourrait etre le registre 0x22 du PMA lui-meme"],
+  "suite": "comparer 0x104 au registre PMA documente (0x22 ?), ou verifier la calibration du PMA"
+}
