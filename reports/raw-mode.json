@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-12",
+  "design": "FPGA-Stratix-V/work/e40 (FSM : offsets 5 bits, GO 0x3A=0xA -> uif_ctrl=2 = raw access)",
+  "lectures": {"statut_ip": "0xA5A50004", "off_0x00": "0x00000108", "off_0x08": "0x00000108", "off_0x10": "0x00000108"},
+  "comparaison": "avec uif_ctrl=1 (0x6) : 0x104 ; avec uif_ctrl=2 (0xA) : 0x108",
+  "constat": "la valeur lue change avec uif_ctrl (0x104 -> 0x108) : elle reflete donc directement le registre de controle uif_ctrl, pas la donnee PMA",
+  "interpretation": "0x104/0x108 = 0x100 (status_reg, bit 8) + uif_ctrl decale ; c'est le mot de statut de l'UIF (status_reg + uif_ctrl_rd) et non reco_rdata",
+  "consequence": "la lecture DATA ne renvoie jamais uif_readdata dans nos tests : soit le mode n'est pas READ au moment de la lecture, soit uif_readdata est sature par le statut",
+  "reserves": ["le decalage exact de uif_ctrl_rd (bits 1:0) ne colle pas au bit 2/3", "le status_reg (bit 8) est present dans les deux cas", "il faut relire uif_ctrl_rd dans la formule"],
+  "suite": "corriger la position de uif_ctrl_rd dans le STATUT, ou lire le DATA dans un cycle ou le mode est READ et busy=0"
+}

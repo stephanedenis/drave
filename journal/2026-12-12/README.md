@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**26 commits** · **1 session(s)** · **3 thème(s)**
+**28 commits** · **1 session(s)** · **3 thème(s)**
 
 ## Thèmes du jour
 
@@ -13,13 +13,13 @@
 |---|---|---|
 | distribue | 3 | [distribue.md](distribue.md) |
 | docs | 1 | [docs.md](docs.md) |
-| mesures | 22 | [mesures.md](mesures.md) |
+| mesures | 24 | [mesures.md](mesures.md) |
 
 ## Sessions DSH
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 48.2 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 48.5 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -51,6 +51,8 @@
 | 12:33 | `ec17f0aab` | A5.4 — RECO_READ_CAPTURE_COUNT = 3'd2 : la capture native se fait au compte 2 |
 | 12:37 | `0d81e22fc` | A5.4 — chaine de capture complete : compteur 6 -> capture a 2, waitrequest DATA |
 | 12:40 | `82db51494` | A5.4 — le bundle confirme : native_reconfig_readdata = reconfig_from_xcvr[16 bits] |
+| 12:47 | `c181d560b` | A5.4 — le controleur du 100G est identique : 0x104 n'est pas un bug du 40G |
+| 13:00 | `77335c585` | A5.4 — le mode raw donne 0x108 (pas 0x104) : la valeur suit uif_ctrl |
 
 ## Le récit de la journée (écrit à la main)
 

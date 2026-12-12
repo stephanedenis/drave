@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (22)
+## Commits du jour (24)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -30,14 +30,17 @@
 | 12:33 | `ec17f0aab` | A5.4 — RECO_READ_CAPTURE_COUNT = 3'd2 : la capture native se fait au compte 2 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 | 12:37 | `0d81e22fc` | A5.4 — chaine de capture complete : compteur 6 -> capture a 2, waitrequest DATA | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
 | 12:40 | `82db51494` | A5.4 — le bundle confirme : native_reconfig_readdata = reconfig_from_xcvr[16 bits] | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
+| 12:47 | `c181d560b` | A5.4 — le controleur du 100G est identique : 0x104 n'est pas un bug du 40G | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
+| 13:00 | `77335c585` | A5.4 — le mode raw donne 0x108 (pas 0x104) : la valeur suit uif_ctrl | `en-cours.md`, `README.md`, `distribue.md` (+9) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 48.2 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 48.5 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
 - [reports/INDEX.md](../../reports/INDEX.md)
+- [reports/rapport-100g.md](../../reports/rapport-100g.md)
 - [reports/rapport-basic-map.md](../../reports/rapport-basic-map.md)
 - [reports/rapport-basic-readdata.md](../../reports/rapport-basic-readdata.md)
 - [reports/rapport-bundle-rdata.md](../../reports/rapport-bundle-rdata.md)
@@ -51,6 +54,7 @@
 - [reports/rapport-offsets-5bits.md](../../reports/rapport-offsets-5bits.md)
 - [reports/rapport-offsets-same.md](../../reports/rapport-offsets-same.md)
 - [reports/rapport-phy-ch.md](../../reports/rapport-phy-ch.md)
+- [reports/rapport-raw-mode.md](../../reports/rapport-raw-mode.md)
 - [reports/rapport-read-capture.md](../../reports/rapport-read-capture.md)
 - [reports/rapport-readdata-user.md](../../reports/rapport-readdata-user.md)
 - [reports/rapport-reco-capture.md](../../reports/rapport-reco-capture.md)

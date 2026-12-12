@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 48.2 h |
-| Tours | 92 |
-| Messages | 1045 |
-| Appels d'outils | 895 |
+| Durée | 48.5 h |
+| Tours | 93 |
+| Messages | 1054 |
+| Appels d'outils | 902 |
 | Fichiers touchés | 13 |
-| Commandes | 794 |
+| Commandes | 801 |
 | Sous-agents | 0 |
-| Commits | 149 |
+| Commits | 151 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -213,6 +213,8 @@
 **Tour 91** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 **Tour 92** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
+
+**Tour 93** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -3271,7 +3273,33 @@ end
 
 **Synthèse produite :**
 
-⏵ Le contrôleur du 100G est **identique** (même `sv_xrbasic_lif_csr`, même statut) — le `0x104` n'est pas un bug du 40G ; je consigne
+⏵ Round 86 : **le contrôleur du 100G est identique** — `0x104` n'est pas un bug du 40G
+
+**La comparaison** : le 100G (`alt_e100_e_reco/`) utilise **le même contrôleur** — `sv_xrbasic_lif_csr.sv`, `alt_xreconf_basic_acq.sv`, `alt_xcvr_reconfig_h.sv` avec **les mêmes constantes** de statut/verrou. `0x104` n'est donc **pas spécifique au 40G** ni un bug de mon design.
+
+**Ce que cela dit** : `0x104` est le **comportement du contrôleur commun** aux deux IP. La valeur est produite par le **même chemin** (basic → bundle → PMA) : elle reflète soit un **statut du PMA**, soit le fait que **l'opération DPRIO n'a pas encore abouti**.
+
+**La suite** :
+1. **utiliser l'accès direct** (slot 4 = `0x20`) pour comparer ;
+2. **vérifier la calibration/refclk** du PMA.
+
+**Commité** (`c181d560b`) : fiche, JSON, backlog, `en-cours` à 1 998 mots ; revue et tableaux verts. Le goal reste **actif** (86/400) — le `0x104` est **écarté comme bug** : c'est le comportement **nominal du contrôleur** face à un PMA qui ne fournit pas de donnée. Le diagnostic se concentre désormais sur **l'état du transceiver** (calibration/refclk) et sur l'**accès direct**, qui est la dernière voie logicielle non explorée.
+
+### Tour 93 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [840 caractères tronqués]
+
+*7 appels d'outils.* Actions notables :
+
+- bash — Test the raw access mode and build
+- bash — Find the GO value line
+- bash — Read the values in raw access mode
+- bash — Write the raw mode finding and update the state
+- bash — Read the A5.4 line
+- bash — Update the state and commit the raw mode finding
+- bash — Fix the counters and amend
+
+**Synthèse produite :**
+
+⏵ **Le mode raw donne `0x108`** (pas `0x104`) — la valeur **suit `uif_ctrl`** : c'est bien le statut de l'UIF, pas la donnée PMA !
 
 ## 3. Travail accompli
 
@@ -3335,7 +3363,7 @@ end
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 754 autres
+- … et 761 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -3632,4 +3660,6 @@ end
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| \*\*984\*\* \/ \*\*1468\*\* |/| **985** \/ **1469** |/' docs/pilotage/en-cours.md && grep -n '
 

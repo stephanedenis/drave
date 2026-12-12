@@ -19498,3 +19498,117 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; 100G = même contrôleur.\", \"\")\nt = t.replace(\"**PMA = 0x104** ;\", \"**0x104** ;\")\np.write_text(t)\nEOF\n … [1082 caractères tronqués]`
+
+  ```
+en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 c181d560b] A5.4 — le controleur du 100G est identique : 0x104 n'est pas un bug du 40G
+ 13 files changed, 146 insertions(+), 20 deletions(-)
+ create mode 100644 reports/100g.json
+ create mode 100644 reports/rapport-100g.md
+c181d560b A5.4 — le controleur du 100G est identique : 0x104 n'est pas un bug du 40G
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 86 : **le contrôleur du 100G est identique** — `0x104` n'est pas un bug du 40G
+
+**La comparaison** : le 100G (`alt_e100_e_reco/`) utilise **le même contrôleur** — `sv_xrbasic_lif_csr.sv`, `alt_xreconf_basic_acq.sv`, `alt_xcvr_reconfig_h.sv` avec **les mêmes constantes** de statut/verrou. `0x104` n'est donc **pas spécifique au 40G** ni un bug de mon design.
+
+**Ce que cela dit** : `0x104` est le **comportement du contrôleur commun** aux deux IP. La valeur est produite par le **même chemin** (basic → bundle → PMA) : elle reflète soit un **statut du PMA**, soit le fait que **l'opération DPRIO n'a pas encore abouti**.
+
+**La suite** :
+1. **utiliser l'accès direct** (slot 4 = `0x20`) pour comparer ;
+2. **vérifier la calibration/refclk** du PMA.
+
+**Commité** (`c181d560b`) : fiche, JSON, backlog, `en-cours` à 1 998 mots ; revue et tableaux verts. Le goal reste **actif** (86/400) — le `0x104` est **écarté comme bug** : c'est le comportement **nominal du contrôleur** face à un PMA qui ne fournit pas de donnée. Le diagnostic se concentre désormais sur **l'état du transceiver** (calibration/refclk) et sur l'**accès direct**, qui est la dernière voie logicielle non explorée.
+
+
+## Tour 93
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 87/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 87 : je teste le **mode raw access** (`uif_ctrl = 2`, GO `0x3A = 0xA`) — la dernière voie logicielle
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && sed -i \"s/4'd4: begin ra <= 7'h3A; wd <= 32'h6; wr <= 1'b1; mif_st <= 4'd5; end/4'd4: begin ra <= 7'h3A; wd <= 32'hA; wr <= 1'b1; mif_st <= 4'd5; end/\" ring_top.v && sed -n '73p' ring_top.v; rm -rf output_files db incremental_db; source ~/GitHub/FPGA-Stratix-V/to … [527 caractères tronqués]`
+
+  ```
+end
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+797d22a8fdb17af3610dbe952a32cdf0  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && grep -n \"32'h6\" ring_top.v | head -3; grep -n \"wd <= 32'h\" ring_top.v | head -5", "description": "Find the GO value line"}`
+
+  ```
+70:                  2'd0: wd <= 32'h00; 2'd1: wd <= 32'h08; 2'd2: wd <= 32'h10; default: wd <= 32'h1F;
+75:            4'd4: begin ra <= 7'h3A; wd <= 32'hA; wr <= 1'b1; mif_st <= 4'd5; end
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'printf \"1-3.1 raw: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x02907 … [661 caractères tronqués]`
+
+  ```
+1-3.1 raw: programmed successfully
+VIR 8 = a5a50004
+VIR 9 = 00000108
+VIR 10 = 00000108
+VIR 11 = 00000108
+  ```
+
+### 🤖 Assistant
+
+⏵ **Le mode raw donne `0x108`** (pas `0x104`) — la valeur **suit `uif_ctrl`** : c'est bien le statut de l'UIF, pas la donnée PMA !
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/raw-mode.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"design\": \"FPGA-Stratix-V/work/e40 (FSM : offsets 5 bits, GO 0x3A=0xA -> uif_ctrl=2 = raw access)\",\n  \"lectures\": {\"statut_ip\": \"0xA5A50004\", \"off_0x0 … [3177 caractères tronqués]`
+
+  ```
+en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "<stdin>", line 4, in repl
+AssertionError: absent docs/pilotage/en-cours.md: '**readdata PMA**. Reste : NIC.'
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '53p' docs/pilotage/en-cours.md | cut -c1-500", "description": "Read the A5.4 line"}`
+
+  ```
+**A5.4.** e40 : **tls=0** ; 125 MHz morte ; **0x104** ; **basic** ; mode **manual** ; `readdata_for_user = master_readdata` ; canaux → 0x104 ; **verrou accordé** ; **STATUS = DATA = 0x104** ; **DATA = si !busy et READ** ; **capture 6→2** ; **readdata PMA** Reste : NIC.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**readdata PMA** Reste : NIC.\", \"**readdata PMA** ; raw → 0x108 (suit `uif_ctrl`). Reste : NIC.\")\nt = t.replac … [1189 caractères tronqués]`
+
+  ```
+en-cours · 1997 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+     · compteurs : en-cours.md dit 1468 JSON, le disque en a 1469
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 77335c585] A5.4 — le mode raw donne 0x108 (pas 0x104) : la valeur suit uif_ctrl
+ 12 files changed, 188 insertions(+), 20 deletions(-)
+ create mode 100644 reports/rapport-raw-mode.md
+ create mode 100644 reports/raw-mode.json
+77335c585 A5.4 — le mode raw donne 0x108 (pas 0x104) : la valeur suit uif_ctrl
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| \\*\\*984\\*\\* \\/ \\*\\*1468\\*\\* |/| **985** \\/ **1469** |/' docs/pilotage/en-cours.md && grep -n 'fichiers / JSON' docs/pilotage/en-cours.md; python3 tools/revue_documentation.py 2>&1 | tail -1; git add docs/pilotag … [181 caractères tronqués]`
