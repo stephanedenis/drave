@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-11",
+  "design": "FPGA-Stratix-V/work/e40 (top edite : FSM MIF adresse 0, wrapper local enable_mif=1, QSF pointe le QIP local)",
+  "build": "map/fit/asm/cpf OK (0 erreur)",
+  "lectures": {"statut": "0xA5A50004 (tls=0, lf=1, ld=0)", "mif_val": "0x00000000"},
+  "constat": "avec enable_mif=1 et le FSM de lecture MIF, la lecture de l'adresse 0 rend 0 ; le statut est inchange",
+  "interpretation": "la MIF est bien activee (le design compile avec le wrapper edite) mais soit l'adresse 0 ne contient pas de donnee lisible, soit le protocole de lecture MIF (read/waitrequest) doit etre affine",
+  "suite": "tester les adresses 1-7 (MIF 3 bits), verifier le protocole read/waitrequest, ou lire un registre connu du PMA"
+}

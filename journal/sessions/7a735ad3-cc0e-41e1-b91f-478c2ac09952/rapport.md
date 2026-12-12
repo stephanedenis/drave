@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 31.0 h |
-| Tours | 50 |
-| Messages | 763 |
-| Appels d'outils | 702 |
+| Durée | 31.3 h |
+| Tours | 51 |
+| Messages | 770 |
+| Appels d'outils | 707 |
 | Fichiers touchés | 13 |
-| Commandes | 605 |
+| Commandes | 610 |
 | Sous-agents | 0 |
-| Commits | 84 |
+| Commits | 85 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -123,6 +123,8 @@
 **Tour 49** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 50** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 51** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -1881,7 +1883,41 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 
 **Synthèse produite :**
 
-⏵ Le wrapper local est **édité** (`enable_mif(1)`, ports MIF connectés) — je consigne et prépare le build
+⏵ Round 46 : **le wrapper local est édité** — `enable_mif(1)` et ports MIF connectés
+
+**Les éditions** dans `~/fpga-work/e40/reco/alt_e40_e_reco.v` :
+
+| élément | avant | après |
+|---|---|---|
+| `enable_mif` | 0 | **1** |
+| ports MIF | absents | **4 ports** : `reconfig_mif_address` (32 bits), `read`, `readdata` (16 bits), `waitrequest` |
+| connexions | terminées | **reliées** à l'instance `alt_xcvr_reconfig` |
+
+**Le contexte RTL** : dans `alt_xcvr_reconfig.sv`, le bloc `arb_mif` (lignes ~770-790) tirait `reconfig_mif_read = 0` et `reconfig_mif_address = 0` quand la MIF n'est pas utilisée. Avec `enable_mif(1)`, le chemin réel doit remplacer ce bloc — c'est ce que le build vérifiera.
+
+**Les étapes restantes** :
+1. **pointer le QSF** vers le QIP local (au lieu de l'IP) ;
+2. **ajouter les ports MIF au top** (`u_rc`) ;
+3. **écrire le FSM** de lecture MIF (address/read/readdata/waitrequest) ;
+4. **builder et tester** la lecture (l'adresse 0 pour commencer).
+
+**Les réserves** : le bloc `arb_mif` peut rester actif si la génération ne change pas avec `enable_mif` ; l'adresse MIF **32 bits** n'est pas documentée ; le flux peut exiger une **séquence**.
+
+**Commité** (`806abd463`, amendé) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** — l'édition est faite, il reste à câbler et builder ; c'est la première fois qu'on touche au RTL du contrôleur lui-même pour activer la MIF.
+
+### Tour 51 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*5 appels d'outils.* Actions notables :
+
+- bash — Wire the MIF to the top and compile
+- bash — Fix the mif_addr type and build the MIF design
+- bash — Read the status and MIF value with the MIF enabled
+- bash — Write the MIF active fiche and update the state
+- bash — Trim and commit the MIF active result
+
+**Synthèse produite :**
+
+⏵ La MIF est **activée** (build OK) mais la lecture de l'adresse 0 donne 0 — je consigne et j'itère sur l'adresse
 
 ## 3. Travail accompli
 
@@ -1945,7 +1981,7 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 565 autres
+- … et 570 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -2073,7 +2109,7 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 
 ## 5. Erreurs rencontrées
 
-29 sorties en erreur ou divergentes. Les premières :
+30 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : total 28 -rw-r--r--. 1 stephane stephane 22400 10 déc 12:17 MANIFEST.md drwxr-xr-x. 1 stephane stephane    80  7 déc 15:18 cf85b524-9eaf-4fb6-9f6c-60e20a95c9bb drwxr-xr-x. 1 stephane stephane    80  7
 - **T1** : journal/sessions/72a69edf-037e-434b-9984-2b553012cf81: total 1808 drwxr-xr-x. 1 stephane stephane      80  7 déc 10:18 . drwxr-xr-x. 1 stephane stephane   22552  7 déc 15:17 .. -rw-r--r--. 1 stephane 
@@ -2172,6 +2208,7 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| \*\*937\*\* \/ \*\*1421\*\* |/| **938** \/ **1422** |/' docs/pilotage/en-cours.md && python3 t
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/roadmap.md"); t = p.read_text() old = "le
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re

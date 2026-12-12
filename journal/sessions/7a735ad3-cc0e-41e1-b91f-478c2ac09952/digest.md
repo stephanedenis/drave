@@ -14551,3 +14551,113 @@ en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**`enable_mif=0`** confirmé, ports MIF terminés\", \"**`enable_mif=0`**, ports MIF terminés\")\np.write_text(t)\nE … [252 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ create mode 100644 reports/wrapper-mif.json
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 46 : **le wrapper local est édité** — `enable_mif(1)` et ports MIF connectés
+
+**Les éditions** dans `~/fpga-work/e40/reco/alt_e40_e_reco.v` :
+
+| élément | avant | après |
+|---|---|---|
+| `enable_mif` | 0 | **1** |
+| ports MIF | absents | **4 ports** : `reconfig_mif_address` (32 bits), `read`, `readdata` (16 bits), `waitrequest` |
+| connexions | terminées | **reliées** à l'instance `alt_xcvr_reconfig` |
+
+**Le contexte RTL** : dans `alt_xcvr_reconfig.sv`, le bloc `arb_mif` (lignes ~770-790) tirait `reconfig_mif_read = 0` et `reconfig_mif_address = 0` quand la MIF n'est pas utilisée. Avec `enable_mif(1)`, le chemin réel doit remplacer ce bloc — c'est ce que le build vérifiera.
+
+**Les étapes restantes** :
+1. **pointer le QSF** vers le QIP local (au lieu de l'IP) ;
+2. **ajouter les ports MIF au top** (`u_rc`) ;
+3. **écrire le FSM** de lecture MIF (address/read/readdata/waitrequest) ;
+4. **builder et tester** la lecture (l'adresse 0 pour commencer).
+
+**Les réserves** : le bloc `arb_mif` peut rester actif si la génération ne change pas avec `enable_mif` ; l'adresse MIF **32 bits** n'est pas documentée ; le flux peut exiger une **séquence**.
+
+**Commité** (`806abd463`, amendé) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** — l'édition est faite, il reste à câbler et builder ; c'est la première fois qu'on touche au RTL du contrôleur lui-même pour activer la MIF.
+
+
+## Tour 51
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 47/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 47 : je pointe le QSF vers le QIP local, je câble les ports MIF au top et je builde
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && grep -n 'reconfig_from_xcvr\\|vj_status\\|reg \\[19:0\\] rst' ring_top.v | head -6; sed -i 's|QIP_FILE /home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/alt_e40_e_reco/alt_e40_e_reco.qip|QIP_FILE /home/stephane/fpga-work/e40/reco/alt_e40 … [2234 caractères tronqués]`
+
+  ```
+18:    wire [31:0] vj_status = {16'hA5A5, 11'b0, reconfig_busy, remote_fault, local_fault, tx_lanes_stable, lanes_deskewed};
+23:        if (vj_cdr)          vj_sr <= vj_status;
+42:    reg [19:0] rst_cnt = 20'd0;
+69:        .reconfig_from_reconfig_from_xcvr       (rc_from),
+85:        .reconfig_from_xcvr      (rc_from)
+5:set_global_assignment -name QIP_FILE e40/synthesis/e40.qip
+6:set_global_assignment -name QIP_FILE /home/stephane/fpga-work/e40/reco/alt_e40_e_reco.qip
+top edite
+18:    wire [31:0] vj_status = (vj_ir == 2'd1) ? mif_val :
+53:    reg  [31:0] mif_val;
+63:                    mif_val <= {16'd0, mif_rdata};
+112:        .reconfig_mif_address    (mif_addr),
+113:        .reconfig_mif_read       (mif_rd),
+114:        .reconfig_mif_readdata   (mif_rdata),
+115:        .reconfig_mif_waitrequest(mif_wrq)
+Error (10137): Verilog HDL Procedural Assignment error at ring_top.v(60): object "mif_addr" on left-hand side of assignment must have a variable data type File: /home/stephane/fpga-work/e40/ring_top.v Line: 60
+Error: Quartus Prime Analysis & Synthesis was unsuccessful. 1 error, 0 warnings
+    Error: Peak virtual memory: 531 megabytes
+    Error: Processing ended: Fri Dec 11 19:41:0
+… [46 caractères tronqués]
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && sed -i 's/    wire \\[31:0\\] mif_addr;/    reg  [31:0] mif_addr;/' ring_top.v && grep -n 'mif_addr;' ring_top.v; rm -rf output_files db incremental_db; source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 300 quartus_map ring_top 2>&1 | gre … [461 caractères tronqués]`
+
+  ```
+49:    reg  [31:0] mif_addr;
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 350 warnings
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+e2b32b9cb4366d2de0a9077a67806ac9  ring_top.svf
+  ```
+
+### 🤖 Assistant
+
+⏵ Le design MIF est construit — je programme et je lis le statut + la valeur MIF
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'printf \"1-3.1 mif2: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x0290 … [675 caractères tronqués]`
+
+  ```
+1-3.1 mif2: programmed successfully
+VIR 8 = a5a50004
+VIR 9 = 00000000
+  ```
+
+### 🤖 Assistant
+
+⏵ La MIF est **activée** (build OK) mais la lecture de l'adresse 0 donne 0 — je consigne et j'itère sur l'adresse
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/mif-active.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"design\": \"FPGA-Stratix-V/work/e40 (top edite : FSM MIF adresse 0, wrapper local enable_mif=1, QSF pointe le QIP local)\",\n  \"build\": \"map/fit/asm/cpf OK … [3644 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2006 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**`enable_mif=0`**, ports MIF terminés, **`reconfig_mif_read` tiré à 0** ;\", \"**`enable_mif=0`**, **`reconfig_mi … [1362 caractères tronqués]`
