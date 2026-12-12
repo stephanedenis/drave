@@ -17155,3 +17155,155 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"offsets → même valeur ; **carte du basic** décodée (6 registres).\", \"offsets → même valeur ; **carte du basic**. … [1333 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 7c84db746] A5.4 — carte du basic decodee : mutex/LCH/PCH/status-control/offset/data
+ 12 files changed, 246 insertions(+), 20 deletions(-)
+ create mode 100644 reports/basic-map.json
+ create mode 100644 reports/rapport-basic-map.md
+7c84db746 A5.4 — carte du basic decodee : mutex/LCH/PCH/status-control/offset/data
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 64 : **la carte du basic est décodée** — 6 registres et 7 opcodes
+
+**La carte** (`alt_xreconf_basic_acq.sv`) :
+
+| registre | usage |
+|---|---|
+| 0 | mutex |
+| 1 | canal logique (10 bits) |
+| 2 | `physical_chnl_map` |
+| **3** | **status/control** : bit 0 busy, bit 1 read, bit 2 write, bit 3 absolute addressing |
+| **4** | **offset DPRIO** |
+| **5** | **donnée DPRIO** |
+
+**Les opcodes** : `READ_CH_ADD`, `WRITE_CH_ADD`, `READ_PHY_CH`, `WRITE_INTERNAL_REGISTER`, `READ_INTERNAL_ROM_TABLE`, `READ_PHY_ADD`, `WRITE_PHY_ADD`.
+
+**Ce que cela ajoute** : le **basic a sa propre séquence** (mutex → LCH → status/control → offset → data). La **valeur constante `0x104`** pour tous les offsets suggère que la lecture ne renvoie **pas la donnée DPRIO** mais un **statut du basic** — ou que l'offset n'atteint pas le registre 4.
+
+**La suite** :
+1. **vérifier l'écriture de l'offset** (registre 4) dans la séquence ;
+2. **utiliser `READ_PHY_CH`** (opcode 2) ;
+3. **décoder `0x104`** (bits 8 et 2).
+
+**Commité** (`7c84db746`) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** (64/400) — le PMA répond, la carte du contrôleur est complète ; il reste à faire passer la **vraie donnée DPRIO** (offset → registre 4) et à interpréter `0x104`.
+
+
+## Tour 71
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 65/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 65 : je trace les sorties `ctrl_*` du mif_ctrl vers le basic (offset, opcode, go)
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; grep -n 'ctrl_' $D/sv_xcvr_reconfig_mif_ctrl.sv | head -25; echo '=== mode/offset ==='; grep -n 'uif_addr\\b\\|uif_wdata\\|uif_rd\\|uif_wr\\|uif_mif_mode\\|uif_mode' $D/sv_xcvr_reconfig_mif_ctrl.sv | head -15", "description": "Trace mif_ctrl output … [16 caractères tronqués]`
+
+  ```
+45:    input  wire                        ctrl_chan_err, // ctrl illegal channel
+53:    output reg                          ctrl_av_go,
+54:    output wire                         ctrl_op_done,
+55:    output wire                         ctrl_op_err,
+56:    output wire [9:0]                   ctrl_lch,
+60:    input wire                          av_ctrl_req,
+71:    output reg                         ctrl_go,      // start basic block cycle
+72:    output reg  [2:0]                  ctrl_opcode,  // 0=read; 1=write;
+73:    output reg                         ctrl_lock,    // multicycle lock 
+74:    input  wire                        ctrl_wait,    // transfer in process
+75:    output reg  [CTRL_ADDR_WIDTH -1:0] ctrl_addr,
+76:    input  wire [CTRL_DATA_WIDTH -1:0] ctrl_rdata,   // data in
+77:    output reg  [CTRL_DATA_WIDTH -1:0] ctrl_wdata    // data out
+125:reg [2:0]                 ctrl_next_state;
+126:reg [2:0]                 ctrl_state;
+131:reg                         av_ctrl_req_dly;
+133:reg                         uif_ctrl_req;
+144:wire                        av_ctrl_req_re;
+150:wire                        set_uif_ctrl_req;
+151:wire                        clr_uif_ctrl_req;
+158:assi
+… [1193 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **Le mode est confirmé** : `uif_mif_mode` = 01 (manual reconfig) est le bon — je consigne les trois modes
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/uif-modes.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco/sv_xcvr_reconfig_mif_ctrl.sv (ligne 40, uif_mif_mode)\",\n  \"modes\": {\"00b\": \"Auto-stream (MIF_STREAM_MODE)\", \ … [3402 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2003 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"offsets → même valeur ; **carte du basic** ; `uif_mif_mode=01` (manual) confirmé.\", \"offsets → même valeur ; **c … [1494 caractères tronqués]`
+
+  ```
+en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+7c84db746 A5.4 — carte du basic decodee : mutex/LCH/PCH/status-control/offset/data
+[stderr]
+  ✅ index : aucun fait stagé sans état
+.git/hooks/pre-commit: line 26: 1728700 Bus error                  (core dumped) git add journal
+  ⛔ journal non ajouté à l'index
+  ```
+
+### 🤖 Assistant
+
+⏵ Le commit a échoué (bus error dans le hook `git add journal`) — je vérifie l'état et réessaie
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short | head -8; echo '--- retry ---'; git add journal/2026-12-12/ 2>&1 | tail -1; git commit -F - <<'EOF'\nA5.4 — uif_mif_mode : 00 auto-stream, 01 manual, 1x raw ; notre correctif = 01 (bon mode)\n\nsv_xcvr_reconfig_mi … [741 caractères tronqués]`
+
+  ```
+M AGENTS.md
+ M docs/methode/panini-nipada.md
+M  docs/pilotage/backlog/A5.4-fpga.md
+M  docs/pilotage/en-cours.md
+ M journal/2026-12-12/README.md
+ M journal/2026-12-12/mesures.md
+ M journal/README.md
+ M journal/sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md
+--- retry ---
+Another git process seems to be running in this repository, or the lock file may be stale
+7c84db746 A5.4 — carte du basic decodee : mutex/LCH/PCH/status-control/offset/data
+[stderr]
+fatal: Unable to create '/home/stephane/Data13TB/stephane/GitHub/Qtrinet/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, or the lock file may be stale
+  ```
+
+### 🤖 Assistant
+
+⏵ Lock git périmé (`index.lock`) — je le retire et je recommite
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ps aux | grep '[g]it' | head -3; ls -la .git/index.lock 2>/dev/null; rm -f .git/index.lock && echo \"lock retire\"; git add reports/rapport-uif-modes.md reports/uif-modes.json reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/ … [986 caractères tronqués]`
+
+  ```
+stephane 1729233 80.0  0.0   7836  4204 ?        Ss   10:17   0:00 bash -c cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ps aux | grep '[g]it' | head -3; ls -la .git/index.lock 2>/dev/null; rm -f .git/index.lock && echo "lock retire"; git add reports/rapport-uif-modes.md reports/uif-modes.json reports/INDEX.md docs/pilotage/en-cours.md docs/pilotage/backlog/A5.4-fpga.md journal/2026-12-12/ && git diff --cached --check; echo "[check $?]"; git commit -F - <<'EOF' A5.4 — uif_mif_mode : 00 auto-stream, 01 manual, 1x raw ; notre correctif = 01 (bon mode)  sv_xcvr_reconfig_mif_ctrl.sv ligne 40 : uif_mif_mode 00b = Auto-stream (MIF_STREAM_MODE), 01b = manual reconfig (acces registre), 1xb = Raw access. Notre correctif GO 0x3A=0x6 -> uif_ctrl=1 -> 01b = manual : c'est le bon mode.  Avant (0x2 -> uif_ctrl=0) : auto-stream, lecture du stream (0). Apres (0x6) : manual, lecture des registres (ctrl_rdata). La chaine est uif_go/uif_mode/ uif_mif_mode -> mif_ctrl (ctrl_go/opcode/addr/wdata) -> basic -> ctrl_rdata.  La valeur 0x104 reste identique pour tous les offsets : le probleme restant est l'acheminement de l'offset (ctrl_addr) ou la valeur lue.  Fiche : reports/rapport-uif-modes.md J
+… [539 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je trime l'état à 2000 mots et j'amende
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"mode **manual** confirmé.\", \"mode **manual**.\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2>&1 | … [252 caractères tronqués]`

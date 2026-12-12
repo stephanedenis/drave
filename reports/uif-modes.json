@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-12",
+  "source": "alt_e40_e_reco/alt_e40_e_reco/sv_xcvr_reconfig_mif_ctrl.sv (ligne 40, uif_mif_mode)",
+  "modes": {"00b": "Auto-stream (MIF_STREAM_MODE)", "01b": "manual reconfig (acces registre reel)", "1xb": "Raw access"},
+  "notre_fix": "GO 0x3A = 0x6 -> uif_ctrl = 1 -> uif_mif_mode = 01b = manual reconfig : c'est le mode correct pour lire les registres PMA",
+  "avant": "GO 0x3A = 0x2 -> uif_ctrl = 0 -> 00b = auto-stream : lecture du stream (0)",
+  "chaine": "uif_go/uif_mode/uif_mif_mode -> mif_ctrl (ctrl_go/ctrl_opcode/ctrl_addr/ctrl_wdata) -> basic (mutex/LCH/status/offset/data) -> ctrl_rdata",
+  "constat": "le mode manual (01b) est bien celui qui donne acces aux registres ; la valeur 0x104 reste neanmoins identique pour tous les offsets, donc le probleme restant est l'acheminement de l'offset (ctrl_addr) ou la valeur lue",
+  "suite": "verifier ctrl_addr (offset 12 bits) dans mif_ctrl -> basic, et la valeur 0x104"
+}
