@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 49.9 h |
-| Tours | 107 |
-| Messages | 1134 |
-| Appels d'outils | 954 |
+| Durée | 50.0 h |
+| Tours | 108 |
+| Messages | 1140 |
+| Appels d'outils | 958 |
 | Fichiers touchés | 13 |
-| Commandes | 853 |
+| Commandes | 857 |
 | Sous-agents | 0 |
-| Commits | 167 |
+| Commits | 169 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -243,6 +243,8 @@
 **Tour 106** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 107** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 108** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -3713,7 +3715,37 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 
 **Synthèse produite :**
 
-⏵ **`0x2840` : bit 8 = 0** (busy clear, lecture valide), **bits 2/3 = 0** (PLL non verrouillée) — je consigne le décodage final
+⏵ Round 101 : **`0x2840` décodé** — bit 8 = 0 (lecture valide), bits 2/3 = 0 (PLL non verrouillée)
+
+**Le décodage** :
+
+| bit | valeur | sens |
+|---|---|---|
+| 8 | **0** | `uif_busy` clear → **lecture valide** |
+| 2 | **0** | **PLL non verrouillée** |
+| 3 | 0 | PLL locked flag = 0 |
+| 6, 11, 13 | 1 | non identifiés |
+
+**Ce que cela dit** : **la lecture est valide** (`busy = 0`) et le **PMA ne verrouille pas sa PLL**. Les **bits 6/11/13** restent à identifier (registre DPRIO non documenté localement).
+
+**La suite** :
+1. **documenter `0x2840`** (bits 6/11/13) avec la doc DPRIO ;
+2. **vérifier le refclk physique / la calibration**.
+
+**Commité** (`b0fec8072`) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** (101/400) — le PMA **répond de façon valide** mais **ne verrouille pas** : le décodage confirme que ce n'est ni un problème de lecture ni de protocole, mais bien **l'état interne du transceiver**. Les prochaines étapes sont **documentaires** (doc DPRIO des bits 6/11/13) et **matérielles** (refclk, calibration).
+
+### Tour 108 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Inspect the e40 status bus wiring
+- bash — Write the status bus discovery and update the state
+- bash — Trim and commit the status bus discovery
+- bash — Trim and amend
+
+**Synthèse produite :**
+
+⏵ **DÉCOUVERTE : le bus `status` du e40 est tiré à 0** (adresse/read/write à 0, readdata non connecté) — je consigne
 
 ## 3. Travail accompli
 
@@ -3777,7 +3809,7 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 813 autres
+- … et 817 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -4084,6 +4116,8 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re

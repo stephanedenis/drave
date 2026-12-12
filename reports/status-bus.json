@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-12",
+  "source": "FPGA-Stratix-V/work/e40/ring_top.v (lignes 112-118)",
+  "cablage_status": {
+    "status_address": "16'd0 (tire)",
+    "status_read": "1'b0 (tire)",
+    "status_write": "1'b0 (tire)",
+    "status_writedata": "32'd0 (tire)",
+    "status_readdata": "() (non connecte)",
+    "status_readdatavalid": "() (non connecte)"
+  },
+  "constat": "le bus status de l'IP e40 (registres de statut PMA/PCS, adresses 0-7 et 32+) est totalement inutilise : adresse a 0, read a 0, readdata non connecte",
+  "interpretation": "voila la voie documentee (mgmt_memory_map) qui n'a jamais ete exploitee ! Le status bus de l'IP donne acces aux registres PMA/PCS (dont PLL locked, signal detect) sans passer par le controleur de reconfiguration",
+  "reserves": ["le status bus est un Avalon-MM de l'IP, pas le reconfig_mgmt", "les adresses 0-7 (PHY) et 32+ (PMA) y sont accessibles selon mgmt_memory_map", "il faut un FSM de lecture du status bus"],
+  "suite": "implementer la lecture du status bus (addresse 32+ pour le PMA, par exemple 33 = calibration PDN) et lire les registres PMA directement"
+}

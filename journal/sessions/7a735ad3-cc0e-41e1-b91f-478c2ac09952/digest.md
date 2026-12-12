@@ -20811,3 +20811,101 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; **verrou matériel** ; 0x2840 : busy=0, PLL=0.\", \" ; **verrou matériel**.\")\np.write_text(t)\nEOF\npython3 to … [975 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 b0fec8072] A5.4 — 0x2840 : bit 8 = 0 (lecture valide), bits 2/3 = 0 (PLL non verrouillee)
+ 13 files changed, 165 insertions(+), 20 deletions(-)
+ create mode 100644 reports/lock-bits.json
+ create mode 100644 reports/rapport-lock-bits.md
+b0fec8072 A5.4 — 0x2840 : bit 8 = 0 (lecture valide), bits 2/3 = 0 (PLL non verrouillee)
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 101 : **`0x2840` décodé** — bit 8 = 0 (lecture valide), bits 2/3 = 0 (PLL non verrouillée)
+
+**Le décodage** :
+
+| bit | valeur | sens |
+|---|---|---|
+| 8 | **0** | `uif_busy` clear → **lecture valide** |
+| 2 | **0** | **PLL non verrouillée** |
+| 3 | 0 | PLL locked flag = 0 |
+| 6, 11, 13 | 1 | non identifiés |
+
+**Ce que cela dit** : **la lecture est valide** (`busy = 0`) et le **PMA ne verrouille pas sa PLL**. Les **bits 6/11/13** restent à identifier (registre DPRIO non documenté localement).
+
+**La suite** :
+1. **documenter `0x2840`** (bits 6/11/13) avec la doc DPRIO ;
+2. **vérifier le refclk physique / la calibration**.
+
+**Commité** (`b0fec8072`) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** (101/400) — le PMA **répond de façon valide** mais **ne verrouille pas** : le décodage confirme que ce n'est ni un problème de lecture ni de protocole, mais bien **l'état interne du transceiver**. Les prochaines étapes sont **documentaires** (doc DPRIO des bits 6/11/13) et **matérielles** (refclk, calibration).
+
+
+## Tour 108
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 102/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 102 : j'inspecte le bus `status` du e40 (les registres de statut PMA/PCS de l'IP)
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && grep -n 'status_' ring_top.v | head -12; echo '=== e40 qsys status ==='; grep -n 'status_address\\|status_read' build_qsys.tcl | head -5", "description": "Inspect the e40 status bus wiring"}`
+
+  ```
+103:        .local_fault_status_local_fault_status  (local_fault),
+109:        .remote_fault_status_remote_fault_status(remote_fault),
+112:        .status_clk                             (CLK_125M),
+113:        .status_address                         (16'd0),
+114:        .status_read                            (1'b0),
+115:        .status_write                           (1'b0),
+116:        .status_writedata                       (32'd0),
+117:        .status_readdata                        (),
+118:        .status_readdatavalid                   (),
+=== e40 qsys status ===
+  ```
+
+### 🤖 Assistant
+
+⏵ **DÉCOUVERTE : le bus `status` du e40 est tiré à 0** (adresse/read/write à 0, readdata non connecté) — je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/status-bus.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"source\": \"FPGA-Stratix-V/work/e40/ring_top.v (lignes 112-118)\",\n  \"cablage_status\": {\n    \"status_address\": \"16'd0 (tire)\",\n    \"status_read\": \ … [3070 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2006 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; **verrou matériel** ; **bus status tiré à 0** !\", \" ; **bus status tiré à 0** !\")\nt = t.replace(\"**0x104** … [1185 caractères tronqués]`
+
+  ```
+en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 f80069104] A5.4 — DECOUVERTE : le bus status du e40 est tire a 0 (readdata non connecte)
+ 13 files changed, 178 insertions(+), 21 deletions(-)
+ create mode 100644 reports/rapport-status-bus.md
+ create mode 100644 reports/status-bus.json
+f80069104 A5.4 — DECOUVERTE : le bus status du e40 est tire a 0 (readdata non connecte)
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; **bus status tiré à 0** !\", \" ; **bus status à 0** !\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours … [262 caractères tronqués]`
