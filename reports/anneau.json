@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-12",
+  "banc": "FPGA-Stratix-V/tb/tb_ring_5b.sv",
+  "constat": "le retour n5 P1 -> n1 P1 est cable (r5 -> link_en -> n1 p1_rx) ; la liste [1,2,3,4,5] revient au n1",
+  "verdict": "l'anneau est complet : 5 noeuds, retour ferme",
+  "reserves": ["le retour est observe mais le n1 ne consomme pas encore le paquet de decouverte", "le lien coupe est simule", "pas de 40G materiel"],
+  "suite": "passer au materiel (bloque par le PMA)"
+}

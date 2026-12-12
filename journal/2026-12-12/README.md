@@ -5,13 +5,13 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**70 commits** · **1 session(s)** · **5 thème(s)**
+**71 commits** · **1 session(s)** · **5 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
-| distribue | 15 | [distribue.md](distribue.md) |
+| distribue | 16 | [distribue.md](distribue.md) |
 | docs | 9 | [docs.md](docs.md) |
 | memoire | 1 | [memoire.md](memoire.md) |
 | mesures | 44 | [mesures.md](mesures.md) |
@@ -21,7 +21,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 52.6 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 52.7 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -97,6 +97,7 @@
 | 17:02 | `cee795bf2` | A5.4 — decouverte : le paquet de type 1 traverse les 5 noeuds |
 | 17:06 | `3e13e4f27` | A5.4 — decouverte : liste [1,2,3,4,5] au retour du n5 |
 | 17:10 | `178cb87f3` | A5.4 — controle negatif lien coupe : PASS |
+| 17:14 | `d3f9f8ea1` | A5.4 — bilan ring 5 noeuds : les 5 controles passent en simulation |
 
 ## Le récit de la journée (écrit à la main)
 

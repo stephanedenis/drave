@@ -23838,3 +23838,64 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-ring5-bilan.md reports/ring5-bilan.json reports/IND … [734 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 d3f9f8ea1] A5.4 — bilan ring 5 noeuds : les 5 controles passent en simulation
+ 11 files changed, 151 insertions(+), 15 deletions(-)
+ create mode 100644 reports/rapport-ring5-bilan.md
+ create mode 100644 reports/ring5-bilan.json
+d3f9f8ea1 A5.4 — bilan ring 5 noeuds : les 5 controles passent en simulation
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 131 : **bilan ring 5 nœuds — les 5 contrôles passent en simulation**
+
+**Les 5 contrôles** :
+
+| contrôle | résultat |
+|---|---|
+| **forwarding** | ✅ n1–n4 `fwd=1`, n5 `loc=1` |
+| **TTL** | ✅ TTL=0 → drop au n1 |
+| **mauvaise destination** | ✅ dst=9 → drop en chemin |
+| **découverte** | ✅ liste `[1,2,3,4,5]` |
+| **lien coupé** | ✅ n5 ne transmet plus |
+
+**Ce que cela dit** : **toute la spécification de routage est prouvée en simulation**. Il reste **l'anneau complet** (n5 P1 → n1 P1) et **le matériel** (bloqué par le PMA).
+
+**La suite** :
+1. **boucler l'anneau complet** ;
+2. **passer au matériel** (bloqué par le PMA).
+
+**Commité** (`d3f9f8ea1`) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** (131/400) — **la partie routage du goal est validée à 100 % en simulation** : forwarding, découverte des nœuds, routage par destination et les **trois contrôles négatifs** (lien coupé, TTL, mauvaise destination). Le **lien 40G matériel** reste **bloqué par le PMA** (diagnostic complet, verrou matériel). Le ring est **prêt pour le matériel** dès que le lien sera débloqué.
+
+
+## Tour 138
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 132/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 132 : je vérifie et consigne que **l'anneau est bouclé** (n5 P1 → n1 P1, la liste revient)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/anneau.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"banc\": \"FPGA-Stratix-V/tb/tb_ring_5b.sv\",\n  \"constat\": \"le retour n5 P1 -> n1 P1 est cable (r5 -> link_en -> n1 p1_rx) ; la liste [1,2,3,4,5] revient au n1 … [1874 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2003 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; ring 5 5/5 ; anneau bouclé. Reste : NIC.\", \" ; ring 5 5/5. Reste : NIC.\")\np.write_text(t)\nEOF\npython3 too … [968 caractères tronqués]`
