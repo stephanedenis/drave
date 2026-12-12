@@ -16413,3 +16413,148 @@ en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**GO (0x3A)** ; statut 0, DATA 0 ; L2P à consulter.\", \"**GO (0x3A)** ; statut 0, DATA 0 ; L2P.\")\np.write_text( … [301 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ create mode 100644 reports/uif-lecture.json
+  ✅ aucun fait commité après le dernier état
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ **Deux découvertes dans la logique de lecture UIF** — le statut et la condition DATA étaient mal interprétés
+
+**1. Le statut** (`0x3A`) : `status_reg = {int_status_error, uif_busy}` → **bit 6 = busy**, **bit 7 = erreur** — **pas le bit 8** que mon FSM vérifiait.
+
+**2. La lecture DATA** (`0x3C`) : elle rend `uif_readdata` **seulement si `!uif_busy`** et si le mode est `READ_CH_ADD` ou `READ_PHY_CH`. Sinon elle ne rend rien.
+
+**Ce que cela dit** : le statut lu valait **0** → `busy = 0`, `erreur = 0` : l'opération se **termine sans erreur**, mais `uif_readdata` vaut **0** — le contrôle **ne rend aucune donnée** à cet offset. Ce n'est donc pas un problème de protocole (GO, busy, done) mais de **mapping** : l'offset, le canal, ou le PMA.
+
+**La piste principale** : la **table L2P** (`sv_xrbasic_l2p_addr`, `sv_xrbasic_l2p_rom`) — elle mappe le **canal logique** vers une **base physique** (`PMA_CH1_BASE`/`PMA_CH2_BASE`) et donne la carte des offsets réellement lisibles.
+
+**La suite** :
+1. **corriger les bits** busy (6) / erreur (7) dans le FSM ;
+2. **essayer les canaux 0-2** (les bases PMA) ;
+3. **chercher la table L2P** (offset → adresse physique).
+
+**Commité** (`2ffd2b1aa`, amendé) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal a consommé ses 60 rounds mais reste **actif** ; je continue sur le chemin du **mapping L2P**, qui est maintenant le seul verrou entre le protocole (entièrement décodé) et la lecture d'un vrai registre PMA.
+
+
+## Tour 66
+
+### 👤 Utilisateur
+
+change la limite de round pour 400 et continue
+
+### 🤖 Assistant
+
+⏵ Je passe la limite du goal à 400 rounds, puis je continue sur la table L2P
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-e9aafb74-f773-4b82-a0c9-9ac9fcd392e5","revision":2,"objective":"Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour.","phase":"blocked","roundsStarted":60,"maxGoalRounds":60,"blockedReason":{"code":"round-limit","message":"Goal reached its configured limit of 60 rounds."}},"activation":"disarmed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Goal bloqué par la limite de 60 rounds — je le réédite à 400 puis le réarme
+
+- **update_goal** `{"goal_id": "goal-e9aafb74-f773-4b82-a0c9-9ac9fcd392e5", "revision": 2, "action": "edit", "max_goal_rounds": 400}`
+
+> **Objectif** (edit) : Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour.
+
+
+  ```
+{"goal":{"id":"goal-e9aafb74-f773-4b82-a0c9-9ac9fcd392e5","revision":3,"objective":"Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour.","phase":"blocked","roundsStarted":60,"maxGoalRounds":400,"blockedReason":{"code":"round-limit","message":"Goal reached its configured limit of 60 rounds."}},"activation":"disarmed"}
+  ```
+
+- **update_goal** `{"action": "resume", "goal_id": "goal-e9aafb74-f773-4b82-a0c9-9ac9fcd392e5", "revision": 3}`
+
+> **Objectif** (resume) : Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour.
+
+
+  ```
+{"goal":{"id":"goal-e9aafb74-f773-4b82-a0c9-9ac9fcd392e5","revision":4,"objective":"Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour.","phase":"active","roundsStarted":60,"maxGoalRounds":400},"activation":"armed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Goal réarmé à 400 rounds — je continue sur la table L2P (canaux physiques et offsets valides)
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; sed -n '1,60p' $D/sv_xrbasic_l2p_addr.sv; echo '=== l2p rom params ==='; sed -n '24,80p' $D/sv_xrbasic_l2p_rom.sv", "description": "Read the L2P address mapping and ROM parameters"}`
+
+  ```
+// (C) 2001-2014 Altera Corporation. All rights reserved.
+// Your use of Altera Corporation's design tools, logic functions and other 
+// software and tools, and its AMPP partner logic functions, and any output 
+// files any of the foregoing (including device programming or simulation 
+// files), and any associated documentation or information are expressly subject 
+// to the terms and conditions of the Altera Program License Subscription 
+// Agreement, Altera MegaCore Function License Agreement, or other applicable 
+// license agreement, including, without limitation, that your use is for the 
+// sole purpose of programming logic devices manufactured by Altera and sold by 
+// Altera or its authorized distributors.  Please refer to the applicable 
+// agreement for further details.
+
+
+//
+// Logical offset address to physical address mapping
+//
+// $Header$
+//
+
+`timescale 1 ns / 1 ns
+
+module sv_xrbasic_l2p_addr #(
+	parameter w_pch = 3,	// bits needed to represent physical channel numbers (offsets within a physical interface)
+	parameter w_paddr = 11	// bits needed to represent physical addresses
+) (
+	input  wire clk,
+	input  wire [w_paddr-1:0] offset_addr,	// logical offset address
+	inp
+… [3583 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lis les constantes de base PMA et le mapping par défaut de la ROM L2P
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; grep -n 'RECONFIG_PMA_CH1_BASE\\|RECONFIG_PMA_CH2_BASE\\|RECONFIG_PMA_CH' $D/sv_xcvr_h.sv | head -8; echo '=== l2p rom initial ==='; sed -n '80,130p' $D/sv_xrbasic_l2p_rom.sv", "description": "Read the PMA channel bases and the L2P default mapping" … [1 caractères tronqués]`
+
+  ```
+25:   localparam RECONFIG_PMA_CH0_BASE = 11'h000;
+32:   localparam RECONFIG_PMA_CH1_BASE = 11'h258;
+33:   localparam RECONFIG_PCSPMAIF_CH1_BASE = RECONFIG_PMA_CH1_BASE + RECONFIG_PCSPMAIF_CH0_BASE;
+34:   localparam RECONFIG_PCS8G_CH1_BASE = RECONFIG_PMA_CH1_BASE + RECONFIG_PCS8G_CH0_BASE;
+35:   localparam RECONFIG_G3PCS_CH1_BASE = RECONFIG_PMA_CH1_BASE + RECONFIG_G3PCS_CH0_BASE;
+36:   localparam RECONFIG_PCS10G_CH1_BASE = RECONFIG_PMA_CH1_BASE + RECONFIG_PCS10G_CH0_BASE;
+37:   localparam RECONFIG_PCSPLDIF_CH1_BASE = RECONFIG_PMA_CH1_BASE + RECONFIG_PCSPLDIF_CH0_BASE;
+39:   localparam RECONFIG_PMA_CH2_BASE = 11'h4B0;
+=== l2p rom initial ===
+		//for (i=0; i<logical_ch_max; ++i) begin//: map
+          for (i=0; i<num_rom_entries; i=i+4) begin//: map
+			if (physical_channel_mapping == "") begin
+				// NULL mapping case when string mapping is not defined
+				// For this case, map every logical channel to its own phys interface, and use only phys ch 0 on each phys if
+                //  rom_l2p_ch[i] = (i < native_ifs)
+				//					? t_l2p_bits'(i << w_pch)	// physical channel index always 0 when no mapping data
+				//					: t_l2p_bits'(-1);	// value of -1 means logical channel does not ex
+… [2344 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **Bases PMA trouvées** : CH0 = `0x000`, CH1 = `0x258`, CH2 = `0x4B0` — l'offset `0x22` est valide pour le canal 0
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/l2p.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco/sv_xrbasic_l2p_addr.sv + sv_xrbasic_l2p_rom.sv + sv_xcvr_h.sv\",\n  \"bases_pma\": {\"CH0\": \"0x000\", \"CH1\": \"0x258\", … [3726 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2006 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**GO (0x3A)** ; statut 0, DATA 0 ; **L2P** : bases PMA 0x000/0x258/0x4B0, offset 0x22 valide.\", \"**GO (0x3A)** ; … [1272 caractères tronqués]`

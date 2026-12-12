@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-11",
+  "source": "alt_e40_e_reco/alt_e40_e_reco/sv_xrbasic_l2p_addr.sv + sv_xrbasic_l2p_rom.sv + sv_xcvr_h.sv",
+  "bases_pma": {"CH0": "0x000", "CH1": "0x258", "CH2": "0x4B0"},
+  "l2p": {"w_lch": 5, "w_pif": 5, "w_pch": 3, "w_word": 2, "w_rom": 32, "l2p_bits": 8},
+  "mapping_defaut": "physical_channel_mapping == \"\" : rom_l2p_ch[i] = (i < native_ifs*4) ? ((i/4) << w_pch) : -1 ; les 4 mots par canal logique, le canal physique = i/4 (interface 0)",
+  "constat": "le canal logique 0 mappe vers le canal physique 0 (base 0x000) ; l'offset 0x22 est donc une adresse physique valide du PMA (0x000 + 0x22 = 0x22)",
+  "interpretation": "l'offset 0x22 est dans l'espace PMA du canal 0 : si la lecture rend 0, c'est que le registre PMA 0x22 vaut 0 ou que le PMA ne repond pas encore (calibration/refclk), pas un probleme d'adresse",
+  "suite": "verifier un registre PMA dont la valeur est connue non nulle, ou lire le statut d'erreur (bit 7) apres le GO"
+}

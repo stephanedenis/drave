@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 34.1 h |
-| Tours | 65 |
-| Messages | 863 |
-| Appels d'outils | 768 |
+| Durée | 44.7 h |
+| Tours | 66 |
+| Messages | 872 |
+| Appels d'outils | 775 |
 | Fichiers touchés | 13 |
-| Commandes | 670 |
+| Commandes | 674 |
 | Sous-agents | 0 |
-| Commits | 105 |
+| Commits | 106 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -22,6 +22,10 @@
 - **create** — Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise d
 … [90 caractères tronqués]
 - **block** — Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise d
+… [90 caractères tronqués]
+- **edit** — Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise d
+… [90 caractères tronqués]
+- **resume** — Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise d
 … [90 caractères tronqués]
 
 ## 1. Ce qui a été demandé
@@ -155,6 +159,8 @@
 **Tour 64** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 65** — Continue
+
+**Tour 66** — change la limite de round pour 400 et continue
 
 ## 2. Déroulé, étape par étape
 
@@ -2412,7 +2418,37 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 
 **Synthèse produite :**
 
-⏵ **Deux découvertes** : le statut UIF = bit 6 (busy) / bit 7 (erreur) — pas bit 8 — et DATA = `uif_readdata` seulement si `!busy` et mode READ
+⏵ **Deux découvertes dans la logique de lecture UIF** — le statut et la condition DATA étaient mal interprétés
+
+**1. Le statut** (`0x3A`) : `status_reg = {int_status_error, uif_busy}` → **bit 6 = busy**, **bit 7 = erreur** — **pas le bit 8** que mon FSM vérifiait.
+
+**2. La lecture DATA** (`0x3C`) : elle rend `uif_readdata` **seulement si `!uif_busy`** et si le mode est `READ_CH_ADD` ou `READ_PHY_CH`. Sinon elle ne rend rien.
+
+**Ce que cela dit** : le statut lu valait **0** → `busy = 0`, `erreur = 0` : l'opération se **termine sans erreur**, mais `uif_readdata` vaut **0** — le contrôle **ne rend aucune donnée** à cet offset. Ce n'est donc pas un problème de protocole (GO, busy, done) mais de **mapping** : l'offset, le canal, ou le PMA.
+
+**La piste principale** : la **table L2P** (`sv_xrbasic_l2p_addr`, `sv_xrbasic_l2p_rom`) — elle mappe le **canal logique** vers une **base physique** (`PMA_CH1_BASE`/`PMA_CH2_BASE`) et donne la carte des offsets réellement lisibles.
+
+**La suite** :
+1. **corriger les bits** busy (6) / erreur (7) dans le FSM ;
+2. **essayer les canaux 0-2** (les bases PMA) ;
+3. **chercher la table L2P** (offset → adresse physique).
+
+**Commité** (`2ffd2b1aa`, amendé) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal a consommé ses 60 rounds mais reste **actif** ; je continue sur le chemin du **mapping L2P**, qui est maintenant le seul verrou entre le protocole (entièrement décodé) et la lecture d'un vrai registre PMA.
+
+### Tour 66 — change la limite de round pour 400 et continue
+
+*7 appels d'outils.* Actions notables :
+
+- get_goal
+- update_goal
+- bash — Read the L2P address mapping and ROM parameters
+- bash — Read the PMA channel bases and the L2P default mapping
+- bash — Write the L2P fiche and update the state
+- bash — Trim and commit the L2P finding
+
+**Synthèse produite :**
+
+⏵ **Bases PMA trouvées** : CH0 = `0x000`, CH1 = `0x258`, CH2 = `0x4B0` — l'offset `0x22` est valide pour le canal 0
 
 ## 3. Travail accompli
 
@@ -2476,7 +2512,7 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 630 autres
+- … et 634 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -2723,6 +2759,7 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/uif-scan.json <<'EOF' {   "date": "2026-12-11",   "design": "FPGA-Stratix-V/work/e40 (FSM UI
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re

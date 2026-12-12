@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **954 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **955 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -326,6 +326,7 @@
 | [rapport-kv-ppl-long.md](rapport-kv-ppl-long.md) | A7.13 — K/V int8 sur 512 jetons : ΔPPL exactement 0 |
 | [rapport-kv-ppl.md](rapport-kv-ppl.md) | A7.12 — K/V int8 dans un vrai modèle : ΔPPL −1,2e-6 |
 | [rapport-kv-reseau.md](rapport-kv-reseau.md) | A7.9 — le cache KV à distance coûte 24,6 ko par jeton |
+| [rapport-l2p.md](rapport-l2p.md) | Bases PMA et table L2P : l'offset `0x22` est une adresse valide du canal 0 |
 | [rapport-langues-maitres.md](rapport-langues-maitres.md) | B7/B8 — 71 langues pour les jeux, et les livres des maîtres mesurés |
 | [rapport-lecteur-multifichiers.md](rapport-lecteur-multifichiers.md) | Rapport — un modèle éclaté se lit comme un seul |
 | [rapport-lexique-consolide.md](rapport-lexique-consolide.md) | Le lexique V14 français consolidé — artefact, jeu caché, 5 folds, transfert |
