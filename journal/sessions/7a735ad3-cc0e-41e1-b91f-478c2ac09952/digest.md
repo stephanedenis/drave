@@ -17307,3 +17307,116 @@ stephane 1729233 80.0  0.0   7836  4204 ?        Ss   10:17   0:00 bash -c cd /h
 ⏵ Je trime l'état à 2000 mots et j'amende
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"mode **manual** confirmé.\", \"mode **manual**.\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2>&1 | … [252 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ create mode 100644 reports/uif-modes.json
+  ✅ aucun fait commité après le dernier état
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 65 : **le mode est confirmé** — `uif_mif_mode = 01` (manual) est le bon ; le correctif est validé
+
+**Les trois modes** (`sv_xcvr_reconfig_mif_ctrl.sv`, ligne 40) :
+
+| `uif_mif_mode` | sens |
+|---|---|
+| `00b` | **Auto-stream** (`MIF_STREAM_MODE`) — lit le stream |
+| **`01b`** | **manual reconfig** — accès registre |
+| `1xb` | Raw access |
+
+**Ce que cela confirme** :
+- **avant** (`0x2` → `uif_ctrl = 0`) : mode **auto-stream** → lecture du **stream** (0) ;
+- **après** (`0x6` → `uif_ctrl = 1`) : mode **manual** → lecture des **registres** (`ctrl_rdata`) — c'est bien le **bon mode**, le correctif est **validé**.
+
+**La chaîne** : `uif_go`/`uif_mode`/`uif_mif_mode` → `mif_ctrl` (`ctrl_go`/`ctrl_opcode`/`ctrl_addr`/`ctrl_wdata`) → basic (mutex/LCH/status/offset/data) → `ctrl_rdata`.
+
+**Ce qui reste** : la valeur **`0x104`** est identique pour tous les offsets — le problème restant est l'**acheminement de l'offset** (`ctrl_addr`) ou la **valeur lue**.
+
+**Commité** (`a4a23f306`) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Note : le hook `git add journal` a fait un **bus error** et laissé un lock périmé — j'ai retiré `.git/index.lock` et recommité proprement. Le goal reste **actif** (65/400) — le mode manuel est validé, la lecture des registres est bien engagée ; il reste l'offset à faire passer jusqu'au registre DPRIO.
+
+
+## Tour 72
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 66/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 66 : je trace `ctrl_addr` dans le mif_ctrl (comment l'offset 12 bits est transmis au basic)
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; grep -n 'ctrl_addr\\|ctrl_wdata\\|ctrl_opcode\\|ctrl_go' $D/sv_xcvr_reconfig_mif_ctrl.sv | head -25", "description": "Trace the ctrl_addr assignment"}`
+
+  ```
+71:    output reg                         ctrl_go,      // start basic block cycle
+72:    output reg  [2:0]                  ctrl_opcode,  // 0=read; 1=write;
+75:    output reg  [CTRL_ADDR_WIDTH -1:0] ctrl_addr,
+77:    output reg  [CTRL_DATA_WIDTH -1:0] ctrl_wdata    // data out
+323:        ctrl_go         <= 1'b0;
+325:        ctrl_opcode     <= 3'd0;
+332:        ctrl_go      <= (ctrl_next_state == CTRL_MIF_WR) | (ctrl_next_state == CTRL_MIF_RD) | (ctrl_next_state == CTRL_CHK_CHN);
+336:        ctrl_opcode  <= ((uif_mif_mode == UIF_PDIRECT_MODE) & (ctrl_next_state == CTRL_MIF_WR)) ||
+344:                        (ctrl_next_state == CTRL_MIF_RD) | (ctrl_next_state == CTRL_CHK_CHN)                                    ? CTRL_OP_RD : ctrl_opcode;
+354:// ctrl_address  might be sourced by user or from MIF
+358:        ctrl_addr <= {CTRL_ADDR_WIDTH{1'b0}};
+361:            ctrl_addr <= SV_XR_ABS_ADDR_ID; 
+364:            ctrl_addr <= {1'b0,av_mif_addr};  //MSB is used for PHY-IP soft registers
+367:            ctrl_addr <= uif_addr;
+380:    else if(!ctrl_wait && (ctrl_opcode==CTRL_OP_RD) && chn_chk_active)
+470:      if(!ctrl_wait && (ctrl_opcode==CTRL_OP_RD))
+487:        ctrl_wdata <= {CTRL_DAT
+… [158 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **Piste** : `ctrl_addr <= uif_addr` — je vérifie ce qu'est `uif_addr` (12 bits ? offset ?)
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; grep -n 'uif_addr\\b\\|uif_addr)' $D/sv_xcvr_reconfig_mif.sv | head -10; echo '=== uif sv ==='; grep -n 'user_reconfig_address\\|user_reconfig_writedata\\|uif_addr\\b\\|uif_addr_offset\\|uif_logical_ch_addr' $D/alt_xreconf_uif.sv | head -12; echo ' … [145 caractères tronqués]`
+
+  ```
+178:    .uif_addr               (uif_addr_offset),     // address offset
+=== uif sv ===
+34:    input wire [RECONFIG_USER_ADDR_WIDTH-1:0] user_reconfig_address,             // MM address
+35:    input wire [RECONFIG_USER_DATA_WIDTH-1:0] user_reconfig_writedata,
+44:    output reg [RECONFIG_USER_OFFSET_WIDTH-1:0] uif_addr_offset, // offset address for data control module
+47:    output reg [9:0]                            uif_logical_ch_addr, // Logical channel address for data control module
+93:            uif_addr_offset <= {RECONFIG_USER_OFFSET_WIDTH{1'b0}};
+95:            uif_logical_ch_addr <= 10'b0000000000;
+104:         case (user_reconfig_address)
+111:                 uif_logical_ch_addr <= user_reconfig_writedata[9:0];  // write logical ch address
+120:              uif_addr_offset <= user_reconfig_writedata[RECONFIG_USER_OFFSET_WIDTH-1:0];// if add offset then write txrx offset to offset_reg
+129:              uif_writedata <= user_reconfig_writedata;  // write data to register
+137:             if (user_reconfig_writedata[0] == 1'b1) // check for wr bit is 1, if yes then enable go for data_control logic
+141:                  uif_ctrl <= (RECONFIG_USER_ENABLE_CTRL == 1) ?  user_r
+… [916 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **L'offset est bien transmis** (`uif_addr_offset` → `uif_addr` → `ctrl_addr`) — le 0x104 constant vient donc de la valeur, pas de l'adresse
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/offset-transmis.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco/sv_xcvr_reconfig_mif.sv (ligne 178) + sv_xcvr_reconfig_mif_ctrl.sv (lignes 354-368) + alt_xreconf_uif.sv (ligne … [3802 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2014 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '53p' docs/pilotage/en-cours.md | cut -c1-700", "description": "Read the A5.4 line"}`
+
+  ```
+**A5.4 — refclk.** e40 : **tls=0** ; 125 MHz morte ; séquence + PCH + 3 offsets → 0 ; **GO** ; DATA 0 ; **L2P** : bases 0x000/0x258/0x4B0 ; **DÉBLOCAGE** : PMA = **0x104** ; offsets → même valeur ; **carte du basic** ; mode **manual** ; **offset transmis** (`uif_addr_offset` → `ctrl_addr`) : le 0x104 constant vient de la valeur. Reste : NIC.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"séquence + PCH + 3 offsets → 0 ; **GO** ; DATA 0 ; \", \"séquence + PCH + 3 offsets → 0 ; \")\nt = t.replace(\"**L … [1789 caractères tronqués]`

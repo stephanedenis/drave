@@ -29,7 +29,7 @@
 | 09:53 | `cac41ddbe` | A5.4 — DEBLOCAGE : uif_ctrl=1 (GO 0x3A=0x6) debloque la lecture PMA (0x104) |
 | 10:06 | `dc573a9d8` | A5.4 — offsets distincts (0x00, 0x10, 0x100) rendent la meme valeur 0x104 |
 | 10:10 | `7c84db746` | A5.4 — carte du basic decodee : mutex/LCH/PCH/status-control/offset/data |
-| 10:17 | `a4a23f306` | A5.4 — uif_mif_mode : 00 auto-stream, 01 manual, 1x raw ; notre correctif = 01 (bon mode) |
+| 10:17 | `f7ce2c6f8` | A5.4 — uif_mif_mode : 00 auto-stream, 01 manual, 1x raw ; notre correctif = 01 (bon mode) |
 
 ## Le récit de la journée (écrit à la main)
 

@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-12",
+  "source": "alt_e40_e_reco/alt_e40_e_reco/sv_xcvr_reconfig_mif.sv (ligne 178) + sv_xcvr_reconfig_mif_ctrl.sv (lignes 354-368) + alt_xreconf_uif.sv (lignes 44, 120)",
+  "chaine": {
+    "uif_addr_offset": "12 bits, ecrit par LADDR_XR_OFFSET (0x3B) = user_reconfig_writedata[11:0]",
+    "uif_addr": ".uif_addr(uif_addr_offset) dans sv_xcvr_reconfig_mif",
+    "ctrl_addr": "ctrl_addr <= uif_addr quand uif_mif_mode != MIF_STREAM_MODE && set_uif_ctrl_req",
+    "conclusion": "l'offset est bien transmis au basic via ctrl_addr"
+  },
+  "constat": "puisque l'offset est transmis et que 0x104 reste identique pour 0x00/0x10/0x100, la valeur constante vient de la donnee lue (ctrl_rdata) et non de l'adresse",
+  "interpretation": "le basic renvoie probablement un statut (0x104 = bits 8 et 2) au lieu de la donnee DPRIO, ou le registre physique lu est le meme (offset ignore par le DPRIO), ou la lecture echoue silencieusement",
+  "suite": "verifier set_uif_ctrl_req et la capture de ctrl_addr, ou decoder 0x104 (statut basic ?), ou tester un offset tres grand (0x258 = base du canal 1)"
+}
