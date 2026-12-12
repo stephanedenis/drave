@@ -15918,3 +15918,98 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-uif-pch.md reports/uif-pch.json reports/INDEX.md do … [760 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 706add624] A5.4 — le canal physique (PCH) ne debloque pas la lecture UIF : toujours 0
+ 15 files changed, 194 insertions(+), 23 deletions(-)
+ create mode 100644 reports/rapport-uif-pch.md
+ create mode 100644 reports/uif-pch.json
+706add624 A5.4 — le canal physique (PCH) ne debloque pas la lecture UIF : toujours 0
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 56 : le **canal physique (PCH) ne débloque pas** la lecture — toujours 0
+
+**La mesure** : séquence `0x38` (LCH) = 0 → **`0x39` (PCH) = 1** → `0x3B` (OFFSET) = `0x22` → `0x3C` (DATA) → **`0`**. Statut `0xA5A50004`.
+
+**Ce que cela élimine** : le **canal** (logique 0 et physique 1) n'est pas la cause — les deux donnent 0.
+
+**Les pistes restantes** :
+- **l'offset** : `0x22` est une adresse du `mgmt_memory_map` (niveau Nios), pas forcément l'offset UIF ;
+- **le mode** (`READ_CH_ADD` vs `READ_PHY_CH`) n'est pas explicitement écrit ;
+- **le `done`** (`0x3A`) n'est pas vérifié entre les étapes ;
+- **le PMA** peut ne pas répondre tant que la calibration/le refclk n'est pas prêt.
+
+**La suite** :
+1. **balayer des offsets simples** (`0x00`, `0x01`, `0x08`) pour voir si une lecture rend non-zéro ;
+2. **vérifier le statut** (`0x3A`) entre les étapes ;
+3. **sinon**, passer à l'**accès direct** (slot 4 = `0x20`), qui a son propre espace.
+
+**Commité** (`706add624`) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** — la séquence UIF est en place et testée ; le canal est éliminé, il reste l'offset/le mode/le done à ajuster, et l'accès direct comme alternative.
+
+
+## Tour 61
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 57/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 57 : je balaie quatre offsets (0x00, 0x01, 0x08, 0x22) et je builde
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"ring_top.v\"); t = p.read_text()\nstart = t.index(\"    // --- sequence UIF\")\nend = t.index(\"    e40 u_e40 (\")\nnew = \"\"\"    // --- sequence UIF : LCH/PCH puis balayage d'offsets (0x00,0x01,0x08,0x22) --- … [2729 caractères tronqués]`
+
+  ```
+FSM scan OK
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+55b111b3da4c3635a23a29150a3e3a99  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'printf \"1-3.1 scan: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x0290 … [658 caractères tronqués]`
+
+  ```
+1-3.1 scan: programmed successfully
+VIR 8 = a5a50004
+VIR 9 = 00000000
+VIR 10 = 00000000
+VIR 11 = 00000000
+  ```
+
+### 🤖 Assistant
+
+⏵ Trois offsets balayés (0x00, 0x01, 0x08) → tous 0 — je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/uif-scan.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"design\": \"FPGA-Stratix-V/work/e40 (FSM UIF : LCH/PCH puis balayage offsets)\",\n  \"sequence\": [\"write 0x38 (LCH) = 0\", \"write 0x39 (PCH) = 1\", \"pour of … [4313 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 266bd8477] A5.4 — trois offsets UIF balayes (0x00, 0x01, 0x08) rendent tous 0
+ 15 files changed, 184 insertions(+), 23 deletions(-)
+ create mode 100644 reports/rapport-uif-scan.md
+ create mode 100644 reports/uif-scan.json
+266bd8477 A5.4 — trois offsets UIF balayes (0x00, 0x01, 0x08) rendent tous 0
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"séquence + PCH + balayage 3 offsets (build OK) → 0.\", \"séquence + PCH + 3 offsets (build OK) → 0.\")\np.write_te … [251 caractères tronqués]`

@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (33)
+## Commits du jour (35)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -41,10 +41,12 @@
 | 20:28 | `f17d7d46b` | A5.4 — l'UIF est pilote par reconfig_mgmt[2:0] (slot arb_mif), reconfig_mif_* est le stream | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
 | 20:34 | `5b4d2d552` | A5.4 — carte d'adresses : le MIF est le slot 7 (0x38), sequence 0x38/0x3B/0x3C | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
 | 20:50 | `2199e193c` | A5.4 — sequence UIF implementee (build OK), lecture DATA 0x3C rend 0 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
+| 21:03 | `706add624` | A5.4 — le canal physique (PCH) ne debloque pas la lecture UIF : toujours 0 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
+| 21:16 | `266bd8477` | A5.4 — trois offsets UIF balayes (0x00, 0x01, 0x08) rendent tous 0 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 32.5 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 32.7 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -74,6 +76,8 @@
 - [reports/rapport-refclk-standards.md](../../reports/rapport-refclk-standards.md)
 - [reports/rapport-ring-40g-phy.md](../../reports/rapport-ring-40g-phy.md)
 - [reports/rapport-tls-zero.md](../../reports/rapport-tls-zero.md)
+- [reports/rapport-uif-pch.md](../../reports/rapport-uif-pch.md)
+- [reports/rapport-uif-scan.md](../../reports/rapport-uif-scan.md)
 - [reports/rapport-uif-sequence.md](../../reports/rapport-uif-sequence.md)
 - [reports/rapport-ura.md](../../reports/rapport-ura.md)
 - [reports/rapport-wrapper-mif.md](../../reports/rapport-wrapper-mif.md)

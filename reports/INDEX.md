@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **949 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **950 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -932,6 +932,7 @@
 | [rapport-typoglycemie.md](rapport-typoglycemie.md) | La typoglycémie du modèle : il lit les lettres, pas les formes |
 | [rapport-uif-pch.md](rapport-uif-pch.md) | Le canal physique (PCH) ne débloque pas la lecture — toujours 0 |
 | [rapport-uif-protocole.md](rapport-uif-protocole.md) | Protocole UIF décodé : 5 registres, une séquence d'accès |
+| [rapport-uif-scan.md](rapport-uif-scan.md) | Trois offsets UIF balayés (0x00, 0x01, 0x08) rendent tous 0 |
 | [rapport-uif-sequence.md](rapport-uif-sequence.md) | La séquence UIF est implémentée (build OK) — la lecture DATA rend 0 |
 | [rapport-universaux.md](rapport-universaux.md) | Rapport — base d'universaux typés |
 | [rapport-ura.md](rapport-ura.md) | Même le module de l'exemple donne 0 : le chemin MIF est mort au niveau du contrôleur |

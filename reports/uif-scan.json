@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-11",
+  "design": "FPGA-Stratix-V/work/e40 (FSM UIF : LCH/PCH puis balayage offsets)",
+  "sequence": ["write 0x38 (LCH) = 0", "write 0x39 (PCH) = 1", "pour offset in {0x00, 0x01, 0x08, 0x22} : write 0x3B (OFFSET), read 0x3C (DATA)"],
+  "build": "map/fit/asm OK",
+  "lectures": {"statut": "0xA5A50004", "offset_0x00": "0x00000000", "offset_0x01": "0x00000000", "offset_0x08": "0x00000000"},
+  "constat": "trois offsets balayes (0x00, 0x01, 0x08) rendent tous 0 ; le quatrieme (0x22) n'est pas expose au VJTAG",
+  "interpretation": "l'UIF ne repond pas a ces offsets : soit le protocole (mode/go) est incomplet, soit ces offsets ne sont pas l'espace du PMA, soit le PMA ne repond pas tant que la calibration/le refclk n'est pas pret",
+  "reserves": ["le mode (READ_CH_ADD/READ_PHY_CH) n'est pas ecrit", "le done/statut n'est pas verifie", "le quatrieme offset n'est pas lu", "l'espace PMA peut commencer plus haut (offset 12 bits)"],
+  "suite": "lire le quatrieme offset, verifier le statut, essayer l'acces direct (0x20) ou chercher la table des offsets PMA"
+}
