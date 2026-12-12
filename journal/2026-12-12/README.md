@@ -5,13 +5,13 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**85 commits** · **1 session(s)** · **6 thème(s)**
+**86 commits** · **1 session(s)** · **6 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
-| distribue | 21 | [distribue.md](distribue.md) |
+| distribue | 22 | [distribue.md](distribue.md) |
 | docs | 11 | [docs.md](docs.md) |
 | memoire | 2 | [memoire.md](memoire.md) |
 | mesures | 49 | [mesures.md](mesures.md) |
@@ -22,7 +22,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 53.9 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 54.0 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -113,6 +113,7 @@
 | 18:16 | `19bd87d63` | A5.4 — le SVF programme sur 1-3.3/1-3.4 est identique au bitstream local |
 | 18:20 | `0829e3210` | A5.4 — les trois cartes repondent le meme IDCODE (0x029070dd) |
 | 18:24 | `848fd8948` | A5.4 — le hub VJTAG est identique sur 1-3.3 et 1-3.1 (VIR 0-3) |
+| 18:28 | `34099cace` | A5.4 — hypothese : 0x00E01400 sur 1-3.3/1-3.4 = la valeur du bus status |
 
 ## Le récit de la journée (écrit à la main)
 

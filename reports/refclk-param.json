@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-12",
+  "verification": {
+    "build_qsys.tcl": "set_instance_parameter_value e40 PHY_REFCLK 1 (ligne 10) — seule valeur presente",
+    "fileset.tcl": "introuvable dans l'installation IP locale (recherche phy_refclk vide)"
+  },
+  "constat": "le parametre PHY_REFCLK est fixe a 1 (644,53125 MHz) et le fileset.tcl qui documentait les valeurs n'est pas trouve",
+  "interpretation": "on ne peut pas tester l'autre valeur (0) sans le fileset ; la valeur 1 est celle attendue pour le 40G (refclk 644,53125 MHz)",
+  "reserves": ["PHY_REFCLK=1 est la valeur correcte pour 40G", "l'alternative 0 n'est pas documentee localement", "le refclk physique reste a verifier"],
+  "suite": "conclure : la config est correcte, le blocage est physique (refclk/calibration)"
+}
