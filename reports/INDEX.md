@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1002 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1003 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -952,6 +952,7 @@
 | [rapport-status-exemple.md](rapport-status-exemple.md) | L'exemple Intel `alt_e40_top_siv` utilise le status bus (`status_addr`/`read`/`readdata_valid`) |
 | [rapport-status-read.md](rapport-status-read.md) | Le bus status répond : `0x00E01400` (adresses 0, 6, 7) |
 | [rapport-status-rtl.md](rapport-status-rtl.md) | Le RTL du bus `status` est introuvable (IP chiffrée) |
+| [rapport-status-timing.md](rapport-status-timing.md) | Timing corrigé : `status_read` maintenu → même `0x00E01400` |
 | [rapport-statut-stable.md](rapport-statut-stable.md) | Statut e40 lu (1-3.1) : `0xA5A50004`, `tls = 0`, `lf = 1` — les deux cartes sans PLL TX |
 | [rapport-synthese-40g.md](rapport-synthese-40g.md) | Synthèse 40G : logiciel validé de bout en bout, verrou matériel identifié |
 | [rapport-tableau-mesures.md](rapport-tableau-mesures.md) | J13.1 — la table des mesures : F1 0,7533 → 0,7902, attachement 236/237 → 238/238, base 612/602 |

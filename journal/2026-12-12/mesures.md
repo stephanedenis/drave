@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (37)
+## Commits du jour (38)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -45,10 +45,11 @@
 | 14:26 | `2f629b8cd` | A5.4 — PHY_REFCLK=1 confirme dans le Qsys (644,53125 MHz) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
 | 14:29 | `b0fec8072` | A5.4 — 0x2840 : bit 8 = 0 (lecture valide), bits 2/3 = 0 (PLL non verrouillee) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 | 14:52 | `ad5a06eb5` | A5.4 — 0x00E01400 decode : bits 10/12/21/22/23 (octets E0 14 00) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
+| 15:24 | `a34e74558` | A5.4 — timing du status corrige (read maintenu) : meme 0x00E01400 | `en-cours.md`, `README.md`, `distribue.md` (+9) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 50.6 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 50.9 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -84,6 +85,7 @@
 - [reports/rapport-reco-full.md](../../reports/rapport-reco-full.md)
 - [reports/rapport-status-0xE01400.md](../../reports/rapport-status-0xE01400.md)
 - [reports/rapport-status-bits.md](../../reports/rapport-status-bits.md)
+- [reports/rapport-status-timing.md](../../reports/rapport-status-timing.md)
 - [reports/rapport-synthese-40g.md](../../reports/rapport-synthese-40g.md)
 - [reports/rapport-translation.md](../../reports/rapport-translation.md)
 - [reports/rapport-uif-ctrl-rd.md](../../reports/rapport-uif-ctrl-rd.md)

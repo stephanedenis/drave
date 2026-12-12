@@ -21311,3 +21311,131 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; exemple Intel = `readdata_valid`.\", \"\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2>&1 | head … [1197 caractères tronqués]`
+
+  ```
+en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 967fb6d22] A5.4 — l'exemple Intel utilise le status bus (status_addr/read/readdata_valid)
+ 13 files changed, 200 insertions(+), 21 deletions(-)
+ create mode 100644 reports/rapport-status-exemple.md
+ create mode 100644 reports/status-exemple.json
+967fb6d22 A5.4 — l'exemple Intel utilise le status bus (status_addr/read/readdata_valid)
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 107 : **l'exemple Intel utilise le status bus** (`status_addr`, `status_read`, `status_readdata_valid`) — le modèle est trouvé
+
+**Le modèle** (`alt_e40_top_siv.v`, lignes 92-160) :
+
+| signal | largeur |
+|---|---|
+| `status_addr` | 16 bits |
+| `status_read` | 1 |
+| `status_readdata` | 32 |
+| **`status_readdata_valid`** | **1** (handshake) |
+
+**Ce que cela dit** :
+- l'exemple Intel **utilise** le status bus avec un **`status_readdata_valid`** : la lecture n'est **valide** que quand ce signal est haut ;
+- mon design capture `st_rdata` sur `status_readdatavalid` — mais le **nom exact du port diffère** (`status_readdata_valid` vs `status_readdatavalid`) ;
+- la valeur fixe **`0x00E01400`** suggère une **capture avant validité**.
+
+**La suite** :
+1. **vérifier la durée de `status_read`** et la capture sur `readdata_valid` ;
+2. **chercher un FSM de lecture** dans l'exemple.
+
+**Commité** (`967fb6d22`) : fiche, JSON, backlog, `en-cours` à 1 998 mots ; revue et tableaux verts. Le goal reste **actif** (107/400) — la piste status est **documentée par l'exemple Intel** : il faut **capturer sur `readdata_valid`** et **maintenir `status_read`** assez longtemps. La prochaine étape est de **corriger le FSM** et de relire les registres PMA (PLL locked, signal detect).
+
+
+## Tour 114
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 108/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 108 : je corrige le FSM status (maintien de `status_read`, capture sur `readdata_valid`) et je teste
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"ring_top.v\"); t = p.read_text()\nold = \"\"\"            4'd1: begin\n                if (st_rvalid) begin\n                    st_val[st_idx] <= st_rdata;\n                    st_rd <= 1'b0;\n                  … [1251 caractères tronqués]`
+
+  ```
+FSM status: read maintenu, capture sur valid
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 175 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+cd9e9a13e8a68bfb71b047178d62e6e4  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'printf \"1-3.1 st2: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x02907 … [671 caractères tronqués]`
+
+  ```
+1-3.1 st2: programmed successfully
+VIR 8 = a5a50004
+VIR 9 = 00e01400
+VIR 10 = 00e01400
+VIR 11 = 00e01400
+  ```
+
+### 🤖 Assistant
+
+⏵ Le timing corrigé (`status_read` maintenu) donne **le même `0x00E01400`** — la valeur ne dépend pas du timing ; je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/status-timing.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"design\": \"FPGA-Stratix-V/work/e40 (FSM status : status_read maintenu jusqu'a readdata_valid)\",\n  \"lectures\": {\"statut_ip\": \"0xA5A50004\", \"adr_0\ … [2429 caractères tronqués]`
+
+  ```
+en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "<stdin>", line 4, in repl
+AssertionError: absent docs/pilotage/en-cours.md: ' ; **status : 0x00E01400**.'
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '53p' docs/pilotage/en-cours.md | cut -c1-600", "description": "Read the A5.4 line"}`
+
+  ```
+**A5.4.** : **basic** ; mode **manual** ; canaux → 0x104 ; **STATUS = DATA = 0x104** ; **capture 6→2** ; **readdata PMA** ; raw → 0x108 ; **busy=bit 8 → PMA = 0x2840** (bits 6/11/13) ; 0x2840 global ; UIF 0x38-0x3C ; **status : 0x00E01400** Reste : NIC.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**status : 0x00E01400** Reste : NIC.\", \"**status : 0x00E01400** (ni adresse ni timing). Reste : NIC.\")\nt = t.r … [1071 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+     · compteurs : en-cours.md dit 1489 JSON, le disque en a 1490
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 f1d361706] A5.4 — timing du status corrige (read maintenu) : meme 0x00E01400
+ 12 files changed, 186 insertions(+), 19 deletions(-)
+ create mode 100644 reports/rapport-status-timing.md
+ create mode 100644 reports/status-timing.json
+f1d361706 A5.4 — timing du status corrige (read maintenu) : meme 0x00E01400
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/\\*\\*1489\\*\\*/**1490**/' docs/pilotage/en-cours.md && grep -n 'fichiers / JSON' docs/pilotage/en-cours.md; python3 tools/revue_documentation.py 2>&1 | tail -1; git add docs/pilotage/en-cours.md && git commit --amend --no … [190 caractères tronqués]`
+
+  ```
+92:| fichiers / JSON de résultats | **1005** / **1490** | `reports/*.md` / `reports/*.json` |
+     · compteurs : en-cours.md dit 1005 fichiers, le disque en a 1006
+ create mode 100644 reports/status-timing.json
+  ✅ aucun fait commité après le dernier état
+  en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| \\*\\*1005\\*\\* \\/ \\*\\*1490\\*\\* |/| **1006** \\/ **1490** |/' docs/pilotage/en-cours.md && grep -n 'fichiers / JSON' docs/pilotage/en-cours.md; python3 tools/revue_documentation.py 2>&1 | tail -1; git add docs/pilot … [234 caractères tronqués]`

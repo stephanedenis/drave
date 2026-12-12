@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 50.6 h |
-| Tours | 113 |
-| Messages | 1168 |
-| Appels d'outils | 976 |
+| Durée | 50.9 h |
+| Tours | 114 |
+| Messages | 1177 |
+| Appels d'outils | 983 |
 | Fichiers touchés | 13 |
-| Commandes | 875 |
+| Commandes | 882 |
 | Sous-agents | 0 |
-| Commits | 174 |
+| Commits | 177 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -255,6 +255,8 @@
 **Tour 112** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 113** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 114** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -3882,7 +3884,43 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 
 **Synthèse produite :**
 
-⏵ **L'exemple Intel utilise le status bus** (`status_addr`, `status_read`, `status_readdata_valid`) — je consigne le modèle
+⏵ Round 107 : **l'exemple Intel utilise le status bus** (`status_addr`, `status_read`, `status_readdata_valid`) — le modèle est trouvé
+
+**Le modèle** (`alt_e40_top_siv.v`, lignes 92-160) :
+
+| signal | largeur |
+|---|---|
+| `status_addr` | 16 bits |
+| `status_read` | 1 |
+| `status_readdata` | 32 |
+| **`status_readdata_valid`** | **1** (handshake) |
+
+**Ce que cela dit** :
+- l'exemple Intel **utilise** le status bus avec un **`status_readdata_valid`** : la lecture n'est **valide** que quand ce signal est haut ;
+- mon design capture `st_rdata` sur `status_readdatavalid` — mais le **nom exact du port diffère** (`status_readdata_valid` vs `status_readdatavalid`) ;
+- la valeur fixe **`0x00E01400`** suggère une **capture avant validité**.
+
+**La suite** :
+1. **vérifier la durée de `status_read`** et la capture sur `readdata_valid` ;
+2. **chercher un FSM de lecture** dans l'exemple.
+
+**Commité** (`967fb6d22`) : fiche, JSON, backlog, `en-cours` à 1 998 mots ; revue et tableaux verts. Le goal reste **actif** (107/400) — la piste status est **documentée par l'exemple Intel** : il faut **capturer sur `readdata_valid`** et **maintenir `status_read`** assez longtemps. La prochaine étape est de **corriger le FSM** et de relire les registres PMA (PLL locked, signal detect).
+
+### Tour 114 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*7 appels d'outils.* Actions notables :
+
+- bash — Fix the status FSM timing and build
+- bash — Read the status values with the fixed timing
+- bash — Write the status timing negative and update the state
+- bash — Read the A5.4 line
+- bash — Apply the state update and commit
+- bash — Fix the counter and amend
+- bash — Fix both counters and amend
+
+**Synthèse produite :**
+
+⏵ Le timing corrigé (`status_read` maintenu) donne **le même `0x00E01400`** — la valeur ne dépend pas du timing ; je consigne
 
 ## 3. Travail accompli
 
@@ -3946,7 +3984,7 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 835 autres
+- … et 842 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -4268,4 +4306,7 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/\*\*1489\*\*/**1490**/' docs/pilotage/en-cours.md && grep -n 'fichiers / JSON' docs/pilotage/en-
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| \*\*1005\*\* \/ \*\*1490\*\* |/| **1006** \/ **1490** |/' docs/pilotage/en-cours.md && grep -n
 

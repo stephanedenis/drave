@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-12",
+  "design": "FPGA-Stratix-V/work/e40 (FSM status : status_read maintenu jusqu'a readdata_valid)",
+  "lectures": {"statut_ip": "0xA5A50004", "adr_0": "0x00E01400", "adr_6": "0x00E01400", "adr_33": "0x00E01400"},
+  "constat": "en maintenant status_read et en capturant sur readdata_valid, la valeur reste 0x00E01400",
+  "interpretation": "la valeur 0x00E01400 ne depend ni de l'adresse ni du timing de lecture : c'est soit une valeur globale du bus status, soit la valeur par defaut quand l'IP n'est pas prete (calibration/refclk)",
+  "reserves": ["le bus status de l'IP e40 reste mal documente", "l'IP est partiellement chiffree", "la calibration n'est pas faite"],
+  "suite": "conclure la piste status (valeur globale) et documenter l'etat ; la suite est materielle"
+}
