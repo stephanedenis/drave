@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-12",
+  "source": "alt_e40_e_reco/alt_e40_e_reco/sv_xrbasic_lif_csr.sv (lignes 109-111, 293, 344-352)",
+  "compteur": {
+    "reco_read_length_cntr": "3 bits",
+    "RECO_READ_START_COUNT": "valeur de depart (selon opcode logical/physical read)",
+    "RECO_READ_CAPTURE_COUNT": "3'd2",
+    "logique": "le compteur part de RECO_READ_START_COUNT et decremente ; a 2, reg_rwdata capture reco_rdata ; le waitrequest du DATA reste actif tant que le compteur != 0"
+  },
+  "constat": "la capture se fait a un compte precis (2) apres un nombre fixe de cycles (latence 3 + 2 du bloc B) ; le waitrequest signale la fin",
+  "interpretation": "si notre FSM lit DATA sans respecter ce waitrequest/cette latence, reg_rwdata est encore l'ancienne valeur (0 ou statut) ; mais le basic gere ce timing automatiquement (lif_waitrequest)",
+  "reserves": ["le basic gere normalement le waitrequest (lif_waitrequest) donc la capture devrait etre correcte", "le probleme est peut-etre en amont : l'operation DPRIO ne lit pas le bon registre", "0x104 reste inexplique"],
+  "suite": "verifier que le waitrequest du basic est bien respecte par notre FSM et que reco_rdata change"
+}

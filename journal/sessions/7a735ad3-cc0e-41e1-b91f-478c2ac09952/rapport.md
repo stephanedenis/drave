@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 47.9 h |
-| Tours | 88 |
-| Messages | 1024 |
-| Appels d'outils | 882 |
+| Durée | 48.0 h |
+| Tours | 89 |
+| Messages | 1029 |
+| Appels d'outils | 885 |
 | Fichiers touchés | 13 |
-| Commandes | 781 |
+| Commandes | 784 |
 | Sous-agents | 0 |
-| Commits | 144 |
+| Commits | 145 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -205,6 +205,8 @@
 **Tour 87** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 **Tour 88** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
+
+**Tour 89** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -3152,7 +3154,35 @@ end
 
 **Synthèse produite :**
 
-⏵ **Découverte** : `reg_rwdata <= reco_rdata` seulement quand `reco_read_length_cntr == RECO_READ_CAPTURE_COUNT` — le compteur de capture
+⏵ Round 82 : **`reg_rwdata <= reco_rdata` seulement au compte `RECO_READ_CAPTURE_COUNT`** — le `0x104` n'est pas la donnée native
+
+**La logique** (`sv_xrbasic_lif_csr.sv`, lignes 170-190) :
+
+| condition | action |
+|---|---|
+| écriture DATA | `reg_rwdata <= writedata` |
+| **`reco_read_length_cntr == RECO_READ_CAPTURE_COUNT`** | **`reg_rwdata <= reco_rdata`** |
+| sinon | garde la valeur (0 au reset) |
+
+**Ce que cela dit** : **`0x104` n'est pas `reco_rdata`** — soit le compteur **n'atteint jamais** `RECO_READ_CAPTURE_COUNT` (l'opération DPRIO n'est **pas finie**), soit la valeur vient d'ailleurs. Le compteur dépend de la **longueur de l'opération DPRIO**.
+
+**La suite** :
+1. **trouver `RECO_READ_CAPTURE_COUNT`** et la longueur de lecture ;
+2. **vérifier que l'opération DPRIO se termine**.
+
+**Commité** (`9c8f1fb29`, amendé) : fiche, JSON, backlog, `en-cours` à 1 998 mots ; revue et tableaux verts. Le goal reste **actif** (82/400) — la chaîne est maintenant tracée jusqu'au **compteur de capture** de la donnée native : le `0x104` ne peut être la donnée DPRIO que si ce compteur atteint son seuil, ce qui pointe vers un **problème de fin d'opération** (calibration/refclk) plutôt que d'adresse ou de protocole.
+
+### Tour 89 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [840 caractères tronqués]
+
+*3 appels d'outils.* Actions notables :
+
+- bash — Find the capture count constant
+- bash — Write the reco count fiche and update the state
+- bash — Commit the reco count finding
+
+**Synthèse produite :**
+
+⏵ **`RECO_READ_CAPTURE_COUNT = 3'd2`** — la capture se fait à 2, compteur 3 bits ; je consigne
 
 ## 3. Travail accompli
 
@@ -3216,7 +3246,7 @@ end
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 741 autres
+- … et 744 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -3508,4 +3538,5 @@ end
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 
