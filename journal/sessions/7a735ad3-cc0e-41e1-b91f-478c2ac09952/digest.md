@@ -21856,3 +21856,68 @@ json OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**A5.4 — diagnostic complet (113 rounds).**\", \"**A5.4 — 113 rounds.**\")\np.write_text(t)\nEOF\npython3 tools/ve … [875 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 b6d802456] A5.4 — synthese mise a jour (113 rounds) apres la consolidation du diagnostic
+ 11 files changed, 173 insertions(+), 33 deletions(-)
+b6d802456 A5.4 — synthese mise a jour (113 rounds) apres la consolidation du diagnostic
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 113 : **synthèse mise à jour** (98 → 113 rounds) et état consolidé
+
+**La consolidation** :
+- la **synthèse 40G** passe de 98 à **113 rounds** : le logiciel est **validé de bout en bout** (MIF/UIF/slot 7/GO/busy/capture/offset/câblage/refclk) ;
+- les deux mesures : **`0x2840`** (reconfig) et **`0x00E01400`** (status), **tous deux sans ID ni verrou** ;
+- le **journal du jour** (40 commits) est à jour, le dépôt est **propre** (seuls les fichiers pré-modifiés par l'environnement restent, non touchés).
+
+**La suite** :
+1. **vérification physique du refclk** (AC-coupling, VCCR, niveau) ;
+2. **calibration PDN** ;
+3. **autre carte / design de référence**.
+
+**Commité** (`b6d802456`) : synthèse, JSON, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** (113/400) — **le diagnostic logiciel est complet, documenté et consolidé**. Le programme 40G est **bloqué matériellement**, et la suite nécessite une **intervention physique** (scope, calibration, ou carte de rechange). L'état est **prêt à reprendre** dès qu'un accès matériel sera disponible.
+
+
+## Tour 120
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 114/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 114 : je cherche `0x2840` dans le RTL du contrôleur pour tenter un dernier décodage
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; grep -rn '2840\\|28_40' $D/*.sv 2>/dev/null | head -5; echo '=== registres de statut connus ==='; grep -rn 'STATUS.*=.*16.h\\|status_reg' $D/sv_xrbasic_lif_csr.sv 2>/dev/null | head -5", "description": "Search 0x2840 and known status registers"}`
+
+  ```
+=== registres de statut connus ===
+  ```
+
+### 🤖 Assistant
+
+⏵ Le `0x2840` est **introuvable dans le RTL** (constante non documentée) — je consigne et clos le décodage
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/0x2840-introuvable.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"source\": \"fpga-work/e40/reco/alt_e40_e_reco/*.sv\",\n  \"recherche\": \"grep 0x2840 / 28_40 dans le RTL du controleur\",\n  \"resultat\": \"aucune o … [2246 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2006 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; 0x2840 introuvable dans le RTL.\", \"\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2>&1 | head - … [1020 caractères tronqués]`

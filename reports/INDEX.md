@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1005 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1006 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -18,6 +18,7 @@
 | [inventaire-donnees-entrainement.md](inventaire-donnees-entrainement.md) | L'inventaire local des données pour l'entraînement |
 | [note-panini-334.md](note-panini-334.md) | Note pour Panini/NIPADA — le §334 : votre loi reproduite, votre β époque non, et pourquoi |
 | [rapport-0x2840-global.md](rapport-0x2840-global.md) | `0x2840` est global : 6 lectures identiques (2 canaux × 3 offsets) |
+| [rapport-0x2840-introuvable.md](rapport-0x2840-introuvable.md) | `0x2840` introuvable dans le RTL (valeur interne du PMA) |
 | [rapport-0x2840.md](rapport-0x2840.md) | `0x2840` = bits 6, 11, 13 — la PLL n'est pas verrouillée (bits 2/3 = 0) |
 | [rapport-100g.md](rapport-100g.md) | Le contrôleur du 100G est identique — `0x104` n'est pas un bug du 40G |
 | [rapport-100m-30k.md](rapport-100m-30k.md) | Le 100 M à 30 000 pas — le run de nuit |

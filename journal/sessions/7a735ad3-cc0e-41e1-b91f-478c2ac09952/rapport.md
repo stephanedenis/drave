@@ -8,13 +8,13 @@
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
 | Durée | 51.3 h |
-| Tours | 119 |
-| Messages | 1205 |
-| Appels d'outils | 1001 |
+| Tours | 120 |
+| Messages | 1210 |
+| Appels d'outils | 1004 |
 | Fichiers touchés | 13 |
-| Commandes | 900 |
+| Commandes | 903 |
 | Sous-agents | 0 |
-| Commits | 184 |
+| Commits | 185 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -267,6 +267,8 @@
 **Tour 118** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 119** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 120** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -4056,7 +4058,31 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 
 **Synthèse produite :**
 
-⏵ Round 113 : je mets à jour la synthèse (98 → 113 rounds) et je commite la consolidation
+⏵ Round 113 : **synthèse mise à jour** (98 → 113 rounds) et état consolidé
+
+**La consolidation** :
+- la **synthèse 40G** passe de 98 à **113 rounds** : le logiciel est **validé de bout en bout** (MIF/UIF/slot 7/GO/busy/capture/offset/câblage/refclk) ;
+- les deux mesures : **`0x2840`** (reconfig) et **`0x00E01400`** (status), **tous deux sans ID ni verrou** ;
+- le **journal du jour** (40 commits) est à jour, le dépôt est **propre** (seuls les fichiers pré-modifiés par l'environnement restent, non touchés).
+
+**La suite** :
+1. **vérification physique du refclk** (AC-coupling, VCCR, niveau) ;
+2. **calibration PDN** ;
+3. **autre carte / design de référence**.
+
+**Commité** (`b6d802456`) : synthèse, JSON, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** (113/400) — **le diagnostic logiciel est complet, documenté et consolidé**. Le programme 40G est **bloqué matériellement**, et la suite nécessite une **intervention physique** (scope, calibration, ou carte de rechange). L'état est **prêt à reprendre** dès qu'un accès matériel sera disponible.
+
+### Tour 120 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*3 appels d'outils.* Actions notables :
+
+- bash — Search 0x2840 and known status registers
+- bash — Write the 0x2840 not found fiche and update the state
+- bash — Trim and commit the 0x2840 not found finding
+
+**Synthèse produite :**
+
+⏵ Le `0x2840` est **introuvable dans le RTL** (constante non documentée) — je consigne et clos le décodage
 
 ## 3. Travail accompli
 
@@ -4120,7 +4146,7 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 860 autres
+- … et 863 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -4450,6 +4476,7 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/backlog/A5.4-fpga.md"); t = p.read_text()
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/roadmap.md"); t = p.read_text() old = "le
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 

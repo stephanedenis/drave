@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-12",
+  "source": "fpga-work/e40/reco/alt_e40_e_reco/*.sv",
+  "recherche": "grep 0x2840 / 28_40 dans le RTL du controleur",
+  "resultat": "aucune occurrence : 0x2840 n'est pas une constante du RTL local",
+  "constat": "la valeur 0x2840 lue au DATA du PMA ne correspond a aucun masque documente localement",
+  "interpretation": "c'est une valeur interne du PMA (registre DPRIO ou statut non documente) ; le decodage local est termine",
+  "reserves": ["le PMA est un bloc hard IP (RTL non disponible)", "0x2840 et 0xE01400 restent non decodes", "la doc DPRIO est externe"],
+  "suite": "documenter via la doc DPRIO externe, ou conclure (blocage materiel)"
+}

@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**53 commits** · **1 session(s)** · **3 thème(s)**
+**54 commits** · **1 session(s)** · **4 thème(s)**
 
 ## Thèmes du jour
 
@@ -13,6 +13,7 @@
 |---|---|---|
 | distribue | 11 | [distribue.md](distribue.md) |
 | docs | 2 | [docs.md](docs.md) |
+| memoire | 1 | [memoire.md](memoire.md) |
 | mesures | 40 | [mesures.md](mesures.md) |
 
 ## Sessions DSH
@@ -78,6 +79,7 @@
 | 15:37 | `05a82ad3d` | A5.4 — comparaison 0x2840 (reconfig) et 0x00E01400 (status) : ni ID ni verrou |
 | 15:41 | `55c62d032` | A5.4 — le refclk est correctement cable et contraint (clk_ref_clk = CLK_QSFP, 1,551 ns) |
 | 15:44 | `d5de5ca6c` | A5.4 — roadmap : diagnostic logiciel complet, blocage materiel |
+| 15:52 | `b6d802456` | A5.4 — synthese mise a jour (113 rounds) apres la consolidation du diagnostic |
 
 ## Le récit de la journée (écrit à la main)
 
