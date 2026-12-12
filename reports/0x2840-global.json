@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-12",
+  "design": "FPGA-Stratix-V/work/e40 (busy=bit 8, LCH 0 et 1, offsets 0x00/0x04/0x08)",
+  "mesures": {
+    "LCH0_off0x00": "0x2840", "LCH0_off0x04": "0x2840", "LCH0_off0x08": "0x2840",
+    "LCH1_off0x00": "0x2840", "LCH1_off0x04": "0x2840", "LCH1_off0x08": "0x2840"
+  },
+  "constat": "6 lectures identiques (2 canaux x 3 offsets) : 0x2840 est une valeur globale, independante du canal et de l'offset",
+  "interpretation": "0x2840 ne peut pas etre la donnee d'un registre DPRIO (qui dependrait de l'adresse) ; c'est un statut global ou une valeur par defaut du PMA. Le bit 2 (PLL_LOCKED) = 0 confirme que la PLL ne verrouille pas",
+  "hypotheses": ["statut global du PMA (bits 6/11/13 = etats internes)", "valeur par defaut tant que la calibration/refclk n'est pas prete", "le registre cible n'est pas atteignable en 5 bits d'offset"],
+  "suite": "verifier la calibration du PMA (statut du controleur, reconfig_busy), ou chercher la doc des registres de statut DPRIO"
+}

@@ -20009,3 +20009,58 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; offsets → idem ; LCH 1 → idem.\", \" ; offsets/canal → idem.\")\nt = t.replace(\"**verrou accordé** ; \", \"\") … [1064 caractères tronqués]`
+
+  ```
+en-cours · 1997 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 88fc68459] A5.4 — le canal logique 1 rend aussi 0x2840 : ni offset ni canal ne changent la valeur
+ 13 files changed, 163 insertions(+), 20 deletions(-)
+ create mode 100644 reports/lch1.json
+ create mode 100644 reports/rapport-lch1.md
+88fc68459 A5.4 — le canal logique 1 rend aussi 0x2840 : ni offset ni canal ne changent la valeur
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 91 : le **canal logique 1** rend aussi `0x2840` — ni l'offset ni le canal ne changent la valeur
+
+**La mesure** : avec **LCH = 1** et les offsets `0x00`, `0x04`, `0x08`, la lecture rend **`0x00002840`** — exactement comme avec LCH = 0.
+
+**Ce que cela dit** : **`0x2840` est une valeur globale**, indépendante du **canal** et de l'**offset**. Soit un **registre de statut du contrôleur**, soit la **valeur par défaut du PMA** quand la lecture DPRIO n'aboutit pas (calibration non faite).
+
+**La suite** :
+1. **chercher la signification de `0x2840`** dans le RTL (registres de statut) ;
+2. **vérifier la calibration/refclk**.
+
+**Commité** (`88fc68459`) : fiche, JSON, backlog, `en-cours` à 1 997 mots ; revue et tableaux verts. Le goal reste **actif** (91/400) — la lecture PMA fonctionne (busy corrigé) mais la valeur est **constante** : elle ne dépend ni de l'offset ni du canal, ce qui **pointe vers un statut global** ou une **valeur par défaut** liée à la calibration. C'est la dernière piste logicielle avant de conclure que le PMA lui-même ne fournit pas de registres tant qu'il n'est pas calibré.
+
+
+## Tour 98
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 92/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 92 : je rassemble les mesures — `0x2840` est **global** (2 canaux × 3 offsets, 6 lectures identiques) et je vérifie la calibration
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/0x2840-global.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"design\": \"FPGA-Stratix-V/work/e40 (busy=bit 8, LCH 0 et 1, offsets 0x00/0x04/0x08)\",\n  \"mesures\": {\n    \"LCH0_off0x00\": \"0x2840\", \"LCH0_off0x04 … [3098 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2002 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; offsets/canal → idem ; 0x2840 global (6 lectures).\", \" ; 0x2840 global.\")\np.write_text(t)\nEOF\npython3 too … [1198 caractères tronqués]`

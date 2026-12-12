@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 49.2 h |
-| Tours | 97 |
-| Messages | 1082 |
-| Appels d'outils | 922 |
+| Durée | 49.3 h |
+| Tours | 98 |
+| Messages | 1086 |
+| Appels d'outils | 924 |
 | Fichiers touchés | 13 |
-| Commandes | 821 |
+| Commandes | 823 |
 | Sous-agents | 0 |
-| Commits | 156 |
+| Commits | 157 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -223,6 +223,8 @@
 **Tour 96** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 **Tour 97** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
+
+**Tour 98** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -3425,7 +3427,28 @@ end
 
 **Synthèse produite :**
 
-⏵ Le **canal logique 1** rend aussi `0x2840` — ni l'offset ni le canal ne changent la valeur ; je consigne
+⏵ Round 91 : le **canal logique 1** rend aussi `0x2840` — ni l'offset ni le canal ne changent la valeur
+
+**La mesure** : avec **LCH = 1** et les offsets `0x00`, `0x04`, `0x08`, la lecture rend **`0x00002840`** — exactement comme avec LCH = 0.
+
+**Ce que cela dit** : **`0x2840` est une valeur globale**, indépendante du **canal** et de l'**offset**. Soit un **registre de statut du contrôleur**, soit la **valeur par défaut du PMA** quand la lecture DPRIO n'aboutit pas (calibration non faite).
+
+**La suite** :
+1. **chercher la signification de `0x2840`** dans le RTL (registres de statut) ;
+2. **vérifier la calibration/refclk**.
+
+**Commité** (`88fc68459`) : fiche, JSON, backlog, `en-cours` à 1 997 mots ; revue et tableaux verts. Le goal reste **actif** (91/400) — la lecture PMA fonctionne (busy corrigé) mais la valeur est **constante** : elle ne dépend ni de l'offset ni du canal, ce qui **pointe vers un statut global** ou une **valeur par défaut** liée à la calibration. C'est la dernière piste logicielle avant de conclure que le PMA lui-même ne fournit pas de registres tant qu'il n'est pas calibré.
+
+### Tour 98 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [840 caractères tronqués]
+
+*2 appels d'outils.* Actions notables :
+
+- bash — Write the global 0x2840 synthesis and update the state
+- bash — Trim and commit the global 0x2840 synthesis
+
+**Synthèse produite :**
+
+⏵ Round 92 : je rassemble les mesures — `0x2840` est **global** (2 canaux × 3 offsets, 6 lectures identiques) et je vérifie la calibration
 
 ## 3. Travail accompli
 
@@ -3489,7 +3512,7 @@ end
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 781 autres
+- … et 783 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -3789,6 +3812,7 @@ end
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| \*\*984\*\* \/ \*\*1468\*\* |/| **985** \/ **1469** |/' docs/pilotage/en-cours.md && grep -n '
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/backlog/A5.4-fpga.md"); t = p.read_text()
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
