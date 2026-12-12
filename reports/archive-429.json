@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-12",
+  "url": "https://web.archive.org/web/2024/https://www.intel.com/content/www/us/en/docs/programmable/732147/22-2-1-0-0/tx-phy-address-map.html",
+  "resultat": "HTTP 429 Too Many Requests (Wayback Machine bloque le trafic robot)",
+  "constat": "l'archive web de la page 732147 est elle aussi inaccessible (429)",
+  "interpretation": "toutes les voies documentaires externes sont bloquees (Intel anti-bot, archive 429) ; le decodage de 0x2840/0xE01400 restera non resolu localement",
+  "reserves": ["le blocage est temporaire (429) et pourrait etre retente plus tard", "le decodage local est deja termine", "la conclusion materielle reste valable"],
+  "suite": "conclure la piste documentaire ; le diagnostic materiel reste la conclusion"
+}

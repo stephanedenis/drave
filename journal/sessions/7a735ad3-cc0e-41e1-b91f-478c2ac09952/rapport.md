@@ -8,13 +8,13 @@
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
 | Durée | 51.5 h |
-| Tours | 122 |
-| Messages | 1220 |
-| Appels d'outils | 1010 |
+| Tours | 123 |
+| Messages | 1225 |
+| Appels d'outils | 1013 |
 | Fichiers touchés | 13 |
-| Commandes | 907 |
+| Commandes | 909 |
 | Sous-agents | 0 |
-| Commits | 187 |
+| Commits | 188 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -273,6 +273,8 @@
 **Tour 121** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 122** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 123** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -4134,7 +4136,29 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 
 **Synthèse produite :**
 
-⏵ La page 732147 redirige vers `corpredirect` (anti-bot Intel) — je consigne ce négatif
+⏵ Round 116 : la page **732147 redirige vers `corpredirect`** (anti-bot Intel) — la doc reste inaccessible
+
+**Le résultat** : le fetch de la page **TX PHY Address Map** (`intel.com/.../docs/programmable/732147/.../tx-phy-address-map.html`) échoue sur une **redirection cross-origin** vers `https://corpredirect.intel.com` (anti-bot).
+
+**Ce que cela dit** : la **documentation Intel reste inaccessible** — même schéma que les autres pages (403/anti-bot). Il faut un **contournement** (archive, miroir) ou **conclure**.
+
+**La suite** :
+1. **chercher une archive** (`web.archive.org`) de la page 732147 ;
+2. **ou conclure** (blocage matériel).
+
+**Commité** (`46c3c6329`) : fiche, JSON, backlog, `en-cours` à 1 997 mots ; revue et tableaux verts. Le goal reste **actif** (116/400) — la **piste documentaire externe est bloquée** par l'anti-bot Intel. Le décodage local est **épuisé**, la doc externe **inaccessible** : il reste l'**archive web** comme dernier recours documentaire, ou la **conclusion matérielle**.
+
+### Tour 123 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*3 appels d'outils.* Actions notables :
+
+- web_fetch
+- bash — Write the archive 429 fiche and update the state
+- bash — Trim and commit the archive 429 negative
+
+**Synthèse produite :**
+
+⏵ L'archive web renvoie **429 (Too Many Requests)** — la doc externe est bloquée partout ; je consigne et clos la piste documentaire
 
 ## 3. Travail accompli
 
@@ -4198,7 +4222,7 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 867 autres
+- … et 869 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -4528,6 +4552,7 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/backlog/A5.4-fpga.md"); t = p.read_text()
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/roadmap.md"); t = p.read_text() old = "le
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re

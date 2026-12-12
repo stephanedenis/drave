@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (41)
+## Commits du jour (42)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -49,6 +49,7 @@
 | 15:37 | `05a82ad3d` | A5.4 — comparaison 0x2840 (reconfig) et 0x00E01400 (status) : ni ID ni verrou | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
 | 15:41 | `55c62d032` | A5.4 — le refclk est correctement cable et contraint (clk_ref_clk = CLK_QSFP, 1,551 ns) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 | 15:55 | `40d55534e` | A5.4 — 0x2840 introuvable dans le RTL local (valeur interne du PMA) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+9) |
+| 16:02 | `46c3c6329` | A5.4 — la page TX PHY Address Map (732147) redirige vers corpredirect (anti-bot) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+11) |
 
 ## Chiffres du jour
 
@@ -67,6 +68,7 @@
 - [reports/rapport-0x2840-introuvable.md](../../reports/rapport-0x2840-introuvable.md)
 - [reports/rapport-0x2840.md](../../reports/rapport-0x2840.md)
 - [reports/rapport-100g.md](../../reports/rapport-100g.md)
+- [reports/rapport-732147.md](../../reports/rapport-732147.md)
 - [reports/rapport-basic-map.md](../../reports/rapport-basic-map.md)
 - [reports/rapport-basic-readdata.md](../../reports/rapport-basic-readdata.md)
 - [reports/rapport-bundle-rdata.md](../../reports/rapport-bundle-rdata.md)

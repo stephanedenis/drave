@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**56 commits** · **1 session(s)** · **4 thème(s)**
+**57 commits** · **1 session(s)** · **4 thème(s)**
 
 ## Thèmes du jour
 
@@ -14,7 +14,7 @@
 | distribue | 11 | [distribue.md](distribue.md) |
 | docs | 3 | [docs.md](docs.md) |
 | memoire | 1 | [memoire.md](memoire.md) |
-| mesures | 41 | [mesures.md](mesures.md) |
+| mesures | 42 | [mesures.md](mesures.md) |
 
 ## Sessions DSH
 
@@ -82,6 +82,7 @@
 | 15:52 | `b6d802456` | A5.4 — synthese mise a jour (113 rounds) apres la consolidation du diagnostic |
 | 15:55 | `40d55534e` | A5.4 — 0x2840 introuvable dans le RTL local (valeur interne du PMA) |
 | 15:59 | `0b8734e70` | A5.4 — doc externe reperee : page TX PHY Address Map (Intel 732147) |
+| 16:02 | `46c3c6329` | A5.4 — la page TX PHY Address Map (732147) redirige vers corpredirect (anti-bot) |
 
 ## Le récit de la journée (écrit à la main)
 
