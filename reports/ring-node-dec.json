@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-12",
+  "source": "FPGA-Stratix-V/rtl/ring_node.sv (lignes 60-95)",
+  "champs": {"is_ring": "rx_data[103:96] == 0x88 && rx_data[111:104] == 0xB5", "dst": "rx_data[135:132] (nibble haut de l'octet 16)", "ttl": "rx_data[143:136] (octet 17)", "hop": "rx_data[151:144] (octet 18)"},
+  "decision": ["!is_ring -> FWD", "short_bad -> BAD", "dst == 0xF -> FWD", "dst == NODE_ID -> LOCAL", "ttl == 0 -> DROP", "sinon -> FWD"],
+  "constat": "le tb place dst en (dst%16)*16 dans l'octet 16, ce qui met la valeur dans le nibble HAUT ; ring_node lit le nibble haut [135:132] — coherent. Mais n5 (dst=5) ne consomme pas",
+  "interpretation": "le bug est probablement dans la stimulation (sequence de beats ou eop) plutot que dans la decision ; a verifier par une trace",
+  "reserves": ["le tb est nouveau", "le beat 0 pousse 235'd0 apres 21 octets, la trame est courte", "le short_bad (valid_last < 22) peut rejeter"],
+  "suite": "tracer dec_now et is_ring dans le tb, corriger la stimulation"
+}

@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 52.1 h |
-| Tours | 131 |
-| Messages | 1273 |
-| Appels d'outils | 1041 |
+| Durée | 52.3 h |
+| Tours | 132 |
+| Messages | 1282 |
+| Appels d'outils | 1048 |
 | Fichiers touchés | 14 |
-| Commandes | 936 |
+| Commandes | 943 |
 | Sous-agents | 0 |
-| Commits | 199 |
+| Commits | 202 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -291,6 +291,8 @@
 **Tour 130** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 131** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 132** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -4372,7 +4374,40 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 
 **Synthèse produite :**
 
-⏵ Le banc 5 nœuds **tourne** : 3/5 contrôles passent (n2–n5 forwardent), mais n1 compte 2 et n5 ne consomme pas — je consigne
+⏵ Round 125 : **banc ring 5 nœuds en anneau** créé et exécuté — **3/5 contrôles passent**
+
+**Le nouveau banc** (`tb_ring_5.sv`, hors dépôt) : chaîne **n1 → n2 → n3 → n4 → n5 → retour n1**.
+
+**Le résultat** :
+- **n2–n5 forwardent** (`fwd=1` chacun) — le **forwarding de bout en bout est bon** ;
+- **n1 compte 2** (`fwd=2`) — le **battement de retour** est recompté ;
+- **n5 ne consomme pas** (`loc=0`) — il ne reconnaît pas sa destination ;
+- **le TTL ne jette pas** (`drop=0`) ;
+- **3/5 contrôles passent**.
+
+**Ce que cela dit** : le **ring 5 nœuds fonctionne partiellement** : le forwarding est bon, mais le **retour** fait recompter n1 et n5 ne reconnaît pas sa destination.
+
+**La suite** :
+1. **corriger le banc** (séquence de beats, champ dst) et relancer ;
+2. **ou corriger `ring_node`** si le bug est réel.
+
+**Commité** (`c74d54134`, amendé) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** (125/400) — premier **résultat de simulation** depuis longtemps : le **ring 5 nœuds tourne** et le **forwarding passe**, mais **3 contrôles échouent**. C'est une **piste concrète** (le bug est peut-être dans le banc ou dans la logique de retour/TTL), et je vais la creuser au prochain round.
+
+### Tour 132 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*7 appels d'outils.* Actions notables :
+
+- bash — Read the ring node core logic
+- bash — Read the decision logic
+- bash — Write the decision logic fiche and update the state
+- bash — Read the A5.4 state line exactly
+- bash — Commit the decision logic finding
+- bash — Fix the counter and amend
+- bash — Fix both counters and amend
+
+**Synthèse produite :**
+
+⏵ La logique de décision est lue : `dst = rx_data[135:132]`, `ttl = [143:136]`, `hop = [151:144]` — je consigne le diagnostic
 
 ## 3. Travail accompli
 
@@ -4437,7 +4472,7 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 896 autres
+- … et 903 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -4784,4 +4819,7 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/\*\*1499\*\*/**1500**/' docs/pilotage/en-cours.md && grep -n 'fichiers / JSON' docs/pilotage/en-
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/\*\*1015\*\* \/ \*\*1500\*\*/**1016** \/ **1500**/' docs/pilotage/en-cours.md && grep -n 'fichie
 

@@ -23206,3 +23206,181 @@ c74d54134 A5.4 — banc ring 5 noeuds en anneau : 3/5 controles passent
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; ring 5 nœuds 3/5.\", \"\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2>&1 | head -2; git add doc … [231 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ create mode 100644 reports/ring5-sim.json
+  ✅ aucun fait commité après le dernier état
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 125 : **banc ring 5 nœuds en anneau** créé et exécuté — **3/5 contrôles passent**
+
+**Le nouveau banc** (`tb_ring_5.sv`, hors dépôt) : chaîne **n1 → n2 → n3 → n4 → n5 → retour n1**.
+
+**Le résultat** :
+- **n2–n5 forwardent** (`fwd=1` chacun) — le **forwarding de bout en bout est bon** ;
+- **n1 compte 2** (`fwd=2`) — le **battement de retour** est recompté ;
+- **n5 ne consomme pas** (`loc=0`) — il ne reconnaît pas sa destination ;
+- **le TTL ne jette pas** (`drop=0`) ;
+- **3/5 contrôles passent**.
+
+**Ce que cela dit** : le **ring 5 nœuds fonctionne partiellement** : le forwarding est bon, mais le **retour** fait recompter n1 et n5 ne reconnaît pas sa destination.
+
+**La suite** :
+1. **corriger le banc** (séquence de beats, champ dst) et relancer ;
+2. **ou corriger `ring_node`** si le bug est réel.
+
+**Commité** (`c74d54134`, amendé) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** (125/400) — premier **résultat de simulation** depuis longtemps : le **ring 5 nœuds tourne** et le **forwarding passe**, mais **3 contrôles échouent**. C'est une **piste concrète** (le bug est peut-être dans le banc ou dans la logique de retour/TTL), et je vais la creuser au prochain round.
+
+
+## Tour 132
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 126/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 126 : je lis la logique de `ring_node` (TTL, destination, retour) pour diagnostiquer les 2 échecs
+
+- **bash** `{"command": "cd ~/GitHub/FPGA-Stratix-V && sed -n '17,45p' rtl/ring_node.sv; echo '=== FSM principale ==='; sed -n '95,160p' rtl/ring_node.sv", "description": "Read the ring node core logic"}`
+
+  ```
+// ttl-1 et hop+1 ; dst == NODE_ID -> consommee localement ; ttl == 0 -> jete.
+`timescale 1ns/1ps
+
+module ring_chan #(
+    parameter [3:0] NODE_ID  = 4'd1,
+    parameter int   MAXBEATS = 64,
+    parameter int   MAXFRAME = 48
+) (
+    input  wire         clk,
+    input  wire         rst,
+    input  wire [255:0] rx_data,
+    input  wire [4:0]   rx_empty,
+    input  wire         rx_sop,
+    input  wire         rx_eop,
+    input  wire         rx_valid,
+    output wire [255:0] tx_data,
+    output wire [4:0]   tx_empty,
+    output wire         tx_sop,
+    output wire         tx_eop,
+    output wire         tx_valid,
+    input  wire         tx_ready,
+    output reg  [15:0]  cnt_fwd,
+    output reg  [15:0]  cnt_drop,
+    output reg  [15:0]  cnt_local,
+    output reg  [15:0]  cnt_bad
+);
+
+    localparam [1:0] DEC_FWD = 2'd0, DEC_DROP = 2'd1, DEC_LOCAL = 2'd2, DEC_BAD = 2'd3;
+    localparam int AW = $clog2(MAXBEATS);
+=== FSM principale ===
+    end
+
+    // place pour une trame maximale ?
+    wire accept = (dec_now == DEC_FWD) && (count <= (MAXBEATS - MAXFRAME));
+    wire push_now = rx_valid && (rx_sop ? accept : cur_fwd);
+    wire [255:0] push_data = rx_sop
+        ? (is_disc ? app_rew : ((dec_
+… [2399 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 126 (suite) : je lis la décision (`dec_now`) pour comprendre pouquoi n5 ne consomme pas
+
+- **bash** `{"command": "cd ~/GitHub/FPGA-Stratix-V && sed -n '45,95p' rtl/ring_node.sv", "description": "Read the decision logic"}`
+
+  ```
+localparam int AW = $clog2(MAXBEATS);
+
+    // FIFO de battements : une trame forwardee y est poussee en entier, la
+    // sortie la retire au rythme de tx_ready. A l'entree d'une trame, on exige
+    // la place pour une trame maximale (pas de trame tronquee).
+    reg [255:0] fifo_data  [0:MAXBEATS-1];
+    reg [4:0]   fifo_empty [0:MAXBEATS-1];
+    reg         fifo_sop   [0:MAXBEATS-1];
+    reg         fifo_eop   [0:MAXBEATS-1];
+    reg [AW-1:0] wr_ptr, rd_ptr;
+    reg [AW:0]   count;
+
+    reg [1:0]  dec;
+    reg        cur_fwd;
+
+    // --- en-tete du premier beat ---
+    wire        is_ring = (rx_data[103:96] == 8'h88) && (rx_data[111:104] == 8'hB5);
+    wire [3:0]  dst     = rx_data[135:132];
+    wire [7:0]  ttl     = rx_data[143:136];
+    wire [7:0]  hop     = rx_data[151:144];
+    wire [7:0]  valid_last = 8'd32 - {3'd0, rx_empty};
+
+    wire [255:0] mask_ttl = 256'hFF << 136;
+    wire [255:0] mask_hop = 256'hFF << 144;
+    wire [255:0] ttl_new  = {248'd0, (ttl - 8'd1)} << 136;
+    wire [255:0] hop_new  = {248'd0, (hop + 8'd1)} << 144;
+    wire [255:0] rew      = (rx_data & ~mask_ttl & ~mask_hop) | ttl_new | hop_new;
+
+    wire short_bad = rx_sop && rx_eop && (valid_last < 8'd22);
+
+… [940 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ La logique de décision est lue : `dst = rx_data[135:132]`, `ttl = [143:136]`, `hop = [151:144]` — je consigne le diagnostic
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/ring-node-dec.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"source\": \"FPGA-Stratix-V/rtl/ring_node.sv (lignes 60-95)\",\n  \"champs\": {\"is_ring\": \"rx_data[103:96] == 0x88 && rx_data[111:104] == 0xB5\", \"dst\" … [2817 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "<stdin>", line 4, in repl
+AssertionError: absent docs/pilotage/en-cours.md: ' ; IDT sans outil local.'
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '53p' docs/pilotage/en-cours.md | cut -c1-500", "description": "Read the A5.4 state line exactly"}`
+
+  ```
+**A5.4** : **basic** ; mode **manual** ; raw → 0x108 ; **busy=bit 8** ; **DATA = 0x2840** (bits 6/11/13) ; **status = 0x00E01400** ; UIF 0x38-0x3C ; **deux voies confirment** (ni ID ni verrou) ; **dépôt propre** ; backlog corrigé ; IDT sans outil local Reste : NIC.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; IDT sans outil local Reste : NIC.\", \" ; IDT sans outil local ; décision ring_node lue Reste : NIC.\")\nt = t. … [1256 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+     · compteurs : en-cours.md dit 1499 JSON, le disque en a 1500
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 98f64e3c1] A5.4 — logique de decision de ring_node : champs et priorites
+ 14 files changed, 239 insertions(+), 21 deletions(-)
+ create mode 100644 reports/rapport-ring-node-dec.md
+ create mode 100644 reports/ring-node-dec.json
+98f64e3c1 A5.4 — logique de decision de ring_node : champs et priorites
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/\\*\\*1499\\*\\*/**1500**/' docs/pilotage/en-cours.md && grep -n 'fichiers / JSON' docs/pilotage/en-cours.md; python3 tools/revue_documentation.py 2>&1 | tail -1; git add docs/pilotage/en-cours.md && git commit --amend --no … [140 caractères tronqués]`
+
+  ```
+92:| fichiers / JSON de résultats | **1015** / **1500** | `reports/*.md` / `reports/*.json` |
+     · compteurs : en-cours.md dit 1015 fichiers, le disque en a 1016
+ create mode 100644 reports/ring-node-dec.json
+  ✅ aucun fait commité après le dernier état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/\\*\\*1015\\*\\* \\/ \\*\\*1500\\*\\*/**1016** \\/ **1500**/' docs/pilotage/en-cours.md && grep -n 'fichiers / JSON' docs/pilotage/en-cours.md; python3 tools/revue_documentation.py 2>&1 | tail -1; git add docs/pilotage/en-c … [226 caractères tronqués]`
