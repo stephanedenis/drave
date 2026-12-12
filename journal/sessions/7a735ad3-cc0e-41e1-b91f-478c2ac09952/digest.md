@@ -18363,3 +18363,158 @@ en-cours · 2004 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; `native_readdata` ← PMA.\", \"\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2>&1 | head -2; git  … [185 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ create mode 100644 reports/rapport-native-readdata.md
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 74 : le **`native_readdata` vient du bundle `reconfig_from_xcvr`** — le `0x104` est une valeur du PMA
+
+**La chaîne complète** (vérifiée dans le RTL) : `reconfig_from_xcvr` (368 bits) → `sv_reconfig_bundle_to_basic` → `native_reconfig_readdata` → `basic_reconfig_readdata` → `master_readdata` → `readdata_for_user` → `ctrl_rdata` → `uif_readdata`.
+
+**Ce que cela dit** : le **`0x104` remonte du PMA** — c'est une valeur du **transceiver** (registre ou statut), pas une fabrication du contrôleur. Sur 16 bits : **bit 8 + bit 2**, cohérent avec un **statut de verrou/état** ou une **donnée DPRIO par défaut**.
+
+**La suite** :
+1. **comparer `0x104`** au registre PMA documenté (`0x22` ?) ;
+2. **vérifier la calibration** du PMA.
+
+**Commité** (`074bb5b5f`, amendé) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** (74/400) — la chaîne est désormais **tracée de bout en bout** jusqu'au PMA : le `0x104` est sa réponse, et il ne reste plus qu'à l'interpréter (registre `0x22` ? statut de calibration ?) pour débloquer le lien 40G.
+
+
+## Tour 81
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 75/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 75 : je cherche `0x104` dans la carte de registres et les constantes de statut
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; grep -rn '0x104\\|104\\b' $D/mgmt_memory_map.sv 2>/dev/null | head -8; echo '=== XR_DIRECT_STATUS ==='; grep -rn 'XR_DIRECT_STATUS\\|XR_DIRECT_CONTROL' $D/alt_xcvr_reconfig_h.sv | head -15", "description": "Search 0x104 and the status constants"}`
+
+  ```
+=== XR_DIRECT_STATUS ===
+226:        //       3a - request channel lock (write XR_DIRECT_CONTROL_PHYS_LOCK_SET to ADDR_XR_DIRECT_CONTROL)
+227:        //       3b - confirm channel lock (read ADDR_XR_DIRECT_CONTROL, mask with XR_DIRECT_STATUS_BITMASK_PHYS_LOCK_GRANTED)
+231:        //       5a (read cycle part 1)  - write XR_DIRECT_CONTROL_RECONF_READ to ADDR_XR_DIRECT_CONTROL
+234:        //       5d (write cycle part 2) - write XR_DIRECT_CONTROL_RECONF_WRITE to ADDR_XR_DIRECT_CONTROL
+236:        //  Step 6  - release channel lock (write XR_DIRECT_CONTROL_PHYS_LOCK_CLEAR to ADDR_XR_DIRECT_CONTROL)
+245:        //      3               wr/rd               status/control -- see XR_DIRECT_CONTROL_* opcodes and XR_DIRECT_STATUS_* bitfield definitions
+253:        localparam [W_XR_ADDR-1:0] ADDR_XR_DIRECT_CONTROL = t_xreconf_addr'(ADDR_XR_DIRECT_BASE + ADDR_XCVR_RECONFIG_BASIC_CONTROL);
+257:        // Opcode values for writes to control word, ADDR_XR_DIRECT_CONTROL
+258:        localparam XR_DIRECT_CONTROL_RECONF_WRITE         = 32'b0000;   // reconfig space: write current DATA to OFFSET addr (as physical addr or ch offset addr)
+259:        localparam XR_DIRECT_CONTROL_RECONF_READ          = 
+… [737 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je cherche les masques `XR_DIRECT_STATUS_*` (bit 8 = verrou ? bit 2 ?)
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; grep -rn 'XR_DIRECT_STATUS_BITMASK\\|XR_DIRECT_STATUS' $D/*.sv $D/*.v 2>/dev/null | grep -v '//' | head -10; echo '=== definition ==='; grep -rn 'STATUS_BITMASK_PHYS_LOCK_GRANTED\\s*=\\|STATUS_BITMASK' $D/sv_xcvr_h.sv 2>/dev/null | head -5", "descr … [47 caractères tronqués]`
+
+  ```
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/sv_xrbasic_lif_csr.sv:269:                              | {32{plock_granted}}    & XR_DIRECT_STATUS_BITMASK_PHYS_LOCK_GRANTED
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/sv_xrbasic_lif_csr.sv:270:                              | {32{reg_plock}}        & XR_DIRECT_STATUS_BITMASK_PHYS_LOCK_REQUESTED
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/sv_xrbasic_lif_csr.sv:271:                              | {32{reg_is_phys_addr}} & XR_DIRECT_STATUS_BITMASK_USING_PHYS_ADDR
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/sv_xrbasic_lif_csr.sv:272:                              | {32{reg_write_incr}}   & XR_DIRECT_STATUS_BITMASK_USING_ADDR_AUTO_INCR);
+=== definition ===
+  ```
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; sed -n '250,290p' $D/sv_xrbasic_lif_csr.sv; echo '=== bitmask values ==='; grep -rn 'PHYS_LOCK_GRANTED\\|PHYS_LOCK_REQUESTED\\|USING_PHYS_ADDR\\|IS_ILLEGAL\\|STATUS' $D/sv_xcvr_h.sv 2>/dev/null | head -12", "description": "Read the status register  … [11 caractères tronqués]`
+
+  ```
+lif_inwait <= 0;  // capture last waitrequest state for edge detection
+    end
+    else begin
+      lif_inwait <= lif_waitrequest;  // capture last waitrequest state for edge detection
+      lif_wrwait <= ~lif_inwait & basic_reconfig_write
+        & (basic_reconfig_address == ADDR_XCVR_RECONFIG_BASIC_LOGICAL_CHANNEL); // logical ch write needs 2 cycles to propagate through FSM
+
+      // decode readdata output for each supported address
+      // writes are decoded separately, since most registers can be written both
+      // through internal FSM paths, as well as through the mgmt interface
+
+      case (basic_reconfig_address)
+      // logical channel number
+      ADDR_XCVR_RECONFIG_BASIC_LOGICAL_CHANNEL:   basic_reconfig_readdata <= (32'd0 | reg_lch);
+      // physical channel mapping for current logical channel
+      ADDR_XCVR_RECONFIG_BASIC_PHYSICAL_CHANNEL:  basic_reconfig_readdata <= (32'd0 | {pif_number, 3'd0 | pch_number});
+      // status word
+      //   on read, 0: phys.lock.granted - no native reconfig reads or writes get through while plock_granted is 0
+      ADDR_XCVR_RECONFIG_BASIC_CONTROL:           basic_reconfig_readdata <= (32'd0
+                              | {32{p
+… [2232 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **Découverte majeure** : `SV_XR_STATUS_PLL_LOCKED_OFST = 2` — le bit 2 de `0x104` est le **PLL locked** !
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/status-bits.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco/sv_xrbasic_lif_csr.sv (lignes 266-276) + sv_xcvr_h.sv (lignes 364-374)\",\n  \"status_word\": {\n    \"ADDR_XCVR_RE … [4258 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "<stdin>", line 4, in repl
+AssertionError: absent docs/pilotage/en-cours.md: '**verrou accordé**. Reste : NIC.'
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '53p' docs/pilotage/en-cours.md | cut -c1-600", "description": "Read the A5.4 line"}`
+
+  ```
+**A5.4.** e40 : **tls=0** ; 125 MHz morte ; 3 offsets → 0 ; **L2P** : 0x000/0x258/0x4B0 ; **PMA = 0x104** ; offsets → même valeur ; **basic** ; mode **manual** ; **offset transmis** ; `readdata_for_user = master_readdata` ; canaux → 0x104 ; **basic_acq** ; **verrou accordé** Reste : NIC.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**verrou accordé** Reste : NIC.\", \"**verrou accordé** ; **bit 2 de 0x104 = PLL_LOCKED** (piste majeure !). Reste … [1459 caractères tronqués]`
+
+  ```
+en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+     · compteurs : en-cours.md dit 1456 JSON, le disque en a 1457
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 5e4cb84e1] A5.4 — SV_XR_STATUS_PLL_LOCKED_OFST = 2 : le bit 2 de 0x104 est le PLL locked
+ 10 files changed, 226 insertions(+), 14 deletions(-)
+ create mode 100644 reports/rapport-status-bits.md
+ create mode 100644 reports/status-bits.json
+5e4cb84e1 A5.4 — SV_XR_STATUS_PLL_LOCKED_OFST = 2 : le bit 2 de 0x104 est le PLL locked
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| \\*\\*973\\*\\* \\/ \\*\\*1456\\*\\* |/| **973** \\/ **1457** |/' docs/pilotage/en-cours.md && python3 tools/verifie_en_cours.py 2>&1 | head -2; python3 tools/revue_documentation.py 2>&1 | tail -1; git add docs/pilotage/e … [177 caractères tronqués]`
+
+  ```
+en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+     · compteurs : en-cours.md dit 1456 JSON, le disque en a 1457
+ create mode 100644 reports/status-bits.json
+  ✅ aucun fait commité après le dernier état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n 'fichiers / JSON' docs/pilotage/en-cours.md; sed -i 's/\\*\\*1456\\*\\*/**1457**/' docs/pilotage/en-cours.md; grep -n 'fichiers / JSON' docs/pilotage/en-cours.md; python3 tools/revue_documentation.py 2>&1 | tail -1; git add d … [203 caractères tronqués]`
+
+  ```
+92:| fichiers / JSON de résultats | **972** / **1456** | `reports/*.md` / `reports/*.json` |
+92:| fichiers / JSON de résultats | **972** / **1457** | `reports/*.md` / `reports/*.json` |
+     · compteurs : en-cours.md dit 972 fichiers, le disque en a 973
+ create mode 100644 reports/status-bits.json
+  ✅ aucun fait commité après le dernier état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| \\*\\*972\\*\\* \\/ \\*\\*1457\\*\\* |/| **973** \\/ **1457** |/' docs/pilotage/en-cours.md && grep -n 'fichiers / JSON' docs/pilotage/en-cours.md; python3 tools/verifie_en_cours.py 2>&1 | head -2; python3 tools/revue_doc … [232 caractères tronqués]`

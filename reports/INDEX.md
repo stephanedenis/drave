@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **969 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **970 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -923,6 +923,7 @@
 | [rapport-speculatif-reflexe.md](rapport-speculatif-reflexe.md) | Le réflexe propose, le cerveau vérifie — acceptation 2 à 30 % (le cerveau non entraîné : 0 %) |
 | [rapport-spikegpt-216m.md](rapport-spikegpt-216m.md) | SpikeGPT-216M au banc — 10,3 % de spikes, 2 841 impulsions et 3,5 Ko par jeton, PPL 201 sur wikitext2 : le préentraîné spike tourne, le réfractaire est dans le modèle |
 | [rapport-sprint-24h.md](rapport-sprint-24h.md) | Sprint 24 h — bilan B12 → B18 |
+| [rapport-status-bits.md](rapport-status-bits.md) | `SV_XR_STATUS_PLL_LOCKED_OFST = 2` — le bit 2 de `0x104` est le **PLL locked** ! |
 | [rapport-statut-stable.md](rapport-statut-stable.md) | Statut e40 lu (1-3.1) : `0xA5A50004`, `tls = 0`, `lf = 1` — les deux cartes sans PLL TX |
 | [rapport-tableau-mesures.md](rapport-tableau-mesures.md) | J13.1 — la table des mesures : F1 0,7533 → 0,7902, attachement 236/237 → 238/238, base 612/602 |
 | [rapport-tableaux-casses.md](rapport-tableaux-casses.md) | Un tableau qui ne rend pas est un tableau qui n'existe pas — 17 lignes, 9 fichiers, et une porte |

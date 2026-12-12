@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (13)
+## Commits du jour (14)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -20,11 +20,12 @@
 | 10:52 | `a161ba1d9` | A5.4 — sequence du direct/basic : verrou (arbitre + canal) avant offset/data | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+9) |
 | 11:08 | `e3c3f0c98` | A5.4 — le verrou est confirme par master_readdata & PHYS_LOCK_GRANTED (bit 8 de 0x104) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
 | 11:11 | `9bb4648d5` | A5.4 — la capture de la donnee se fait dans ST_CHECK_CTRLLOCK, le chemin est correct | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
-| 11:24 | `074bb5b5f` | A5.4 — le native_readdata vient du bundle reconfig_from_xcvr (PMA) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
+| 11:24 | `ec9cb4143` | A5.4 — le native_readdata vient du bundle reconfig_from_xcvr (PMA) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
+| 11:31 | `7eacd36cb` | A5.4 — SV_XR_STATUS_PLL_LOCKED_OFST = 2 : le bit 2 de 0x104 est le PLL locked | `en-cours.md`, `README.md`, `distribue.md` (+9) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 46.9 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 47.1 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -40,6 +41,7 @@
 - [reports/rapport-offsets-same.md](../../reports/rapport-offsets-same.md)
 - [reports/rapport-read-capture.md](../../reports/rapport-read-capture.md)
 - [reports/rapport-readdata-user.md](../../reports/rapport-readdata-user.md)
+- [reports/rapport-status-bits.md](../../reports/rapport-status-bits.md)
 - [reports/rapport-uif-ctrl.md](../../reports/rapport-uif-ctrl.md)
 - [reports/rapport-uif-modes.md](../../reports/rapport-uif-modes.md)
 

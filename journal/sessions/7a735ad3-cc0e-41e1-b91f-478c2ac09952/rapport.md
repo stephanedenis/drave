@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 46.9 h |
-| Tours | 80 |
-| Messages | 974 |
-| Appels d'outils | 848 |
+| Durée | 47.1 h |
+| Tours | 81 |
+| Messages | 985 |
+| Appels d'outils | 857 |
 | Fichiers touchés | 13 |
-| Commandes | 747 |
+| Commandes | 756 |
 | Sous-agents | 0 |
-| Commits | 131 |
+| Commits | 135 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -189,6 +189,8 @@
 **Tour 79** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 **Tour 80** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
+
+**Tour 81** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -2912,7 +2914,35 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 
 **Synthèse produite :**
 
-⏵ Le `native_reconfig_readdata` vient du **bundle `reconfig_from_xcvr`** (les 368 bits du PMA) — je consigne
+⏵ Round 74 : le **`native_readdata` vient du bundle `reconfig_from_xcvr`** — le `0x104` est une valeur du PMA
+
+**La chaîne complète** (vérifiée dans le RTL) : `reconfig_from_xcvr` (368 bits) → `sv_reconfig_bundle_to_basic` → `native_reconfig_readdata` → `basic_reconfig_readdata` → `master_readdata` → `readdata_for_user` → `ctrl_rdata` → `uif_readdata`.
+
+**Ce que cela dit** : le **`0x104` remonte du PMA** — c'est une valeur du **transceiver** (registre ou statut), pas une fabrication du contrôleur. Sur 16 bits : **bit 8 + bit 2**, cohérent avec un **statut de verrou/état** ou une **donnée DPRIO par défaut**.
+
+**La suite** :
+1. **comparer `0x104`** au registre PMA documenté (`0x22` ?) ;
+2. **vérifier la calibration** du PMA.
+
+**Commité** (`074bb5b5f`, amendé) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** (74/400) — la chaîne est désormais **tracée de bout en bout** jusqu'au PMA : le `0x104` est sa réponse, et il ne reste plus qu'à l'interpréter (registre `0x22` ? statut de calibration ?) pour débloquer le lien 40G.
+
+### Tour 81 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [840 caractères tronqués]
+
+*9 appels d'outils.* Actions notables :
+
+- bash — Search 0x104 and the status constants
+- bash — Find the status bitmask definitions
+- bash — Read the status register bitfields
+- bash — Write the status bits discovery and update the state
+- bash — Read the A5.4 line
+- bash — Trim and commit the PLL locked bit discovery
+- bash — Fix the counter and amend
+- bash — Fix the counter with the exact number
+- bash — Fix both counters and amend
+
+**Synthèse produite :**
+
+⏵ **Découverte majeure** : `SV_XR_STATUS_PLL_LOCKED_OFST = 2` — le bit 2 de `0x104` est le **PLL locked** !
 
 ## 3. Travail accompli
 
@@ -2976,7 +3006,7 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 707 autres
+- … et 716 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -3255,4 +3285,8 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| \*\*973\*\* \/ \*\*1456\*\* |/| **973** \/ **1457** |/' docs/pilotage/en-cours.md && python3 t
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n 'fichiers / JSON' docs/pilotage/en-cours.md; sed -i 's/\*\*1456\*\*/**1457**/' docs/pilotage/en-co
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| \*\*972\*\* \/ \*\*1457\*\* |/| **973** \/ **1457** |/' docs/pilotage/en-cours.md && grep -n '
 

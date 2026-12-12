@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-12",
+  "source": "alt_e40_e_reco/alt_e40_e_reco/sv_xrbasic_lif_csr.sv (lignes 266-276) + sv_xcvr_h.sv (lignes 364-374)",
+  "status_word": {
+    "ADDR_XCVR_RECONFIG_BASIC_CONTROL": "lecture = bitmask {plock_granted, reg_plock, reg_is_phys_addr, reg_write_incr} via XR_DIRECT_STATUS_BITMASK_*",
+    "ADDR_XCVR_RECONFIG_BASIC_DATA": "lecture = reg_rwdata (le registre de donnee indirect)",
+    "ADDR_XCVR_RECONFIG_BASIC_OFFSET_ADDR": "lecture = reg_addr"
+  },
+  "bits_status_pma": {
+    "SV_XR_STATUS_TX_DIGITAL_RESET_OFST": 0,
+    "SV_XR_STATUS_RX_DIGITAL_RESET_OFST": 1,
+    "SV_XR_STATUS_PLL_LOCKED_OFST": 2,
+    "SV_XR_STATUS_PLL_LOCKED_FLAG_OFST": 3,
+    "SV_XR_STATUS_UNUSED_OFST": 4
+  },
+  "constat": "0x104 = 0x0104 : bit 8 (0x100) + bit 2 (0x4) ; le bit 2 correspond a SV_XR_STATUS_PLL_LOCKED (PLL verrouillee) et le bit 8 a un bit de statut du basic",
+  "interpretation": "si 0x104 est un mot de statut PMA, le bit 2 = PLL locked = 1 : la PLL serait verrouillee ! Cela contredirait tls=0 et serait une piste majeure ; sinon le bit 8 = plock_granted",
+  "reserves": ["0x104 est lu au DATA (reg_rwdata), pas au STATUS : la correspondance n'est pas directe", "le bit 2 pourrait etre une donnee arbitraire du registre DPRIO", "il faut relire le STATUS (control) separement du DATA"],
+  "suite": "lire separement le STATUS (control 0x3A) et le DATA (0x3C) pour comparer, et chercher si le bit 2 = PLL locked"
+}
