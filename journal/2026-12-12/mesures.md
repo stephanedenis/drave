@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (10)
+## Commits du jour (12)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -18,10 +18,12 @@
 | 10:33 | `a682100ff` | A5.4 — hierarchie du basic : readdata = DPRIO natif 16 bits/interface | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+9) |
 | 10:48 | `b4378099b` | A5.4 — les bases des canaux physiques (0x258, 0x300, 0x4B0) rendent aussi 0x104 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+9) |
 | 10:52 | `a161ba1d9` | A5.4 — sequence du direct/basic : verrou (arbitre + canal) avant offset/data | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+9) |
+| 11:08 | `e3c3f0c98` | A5.4 — le verrou est confirme par master_readdata & PHYS_LOCK_GRANTED (bit 8 de 0x104) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
+| 11:11 | `95df442ad` | A5.4 — la capture de la donnee se fait dans ST_CHECK_CTRLLOCK, le chemin est correct | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 46.5 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 46.8 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -30,9 +32,11 @@
 - [reports/rapport-basic-readdata.md](../../reports/rapport-basic-readdata.md)
 - [reports/rapport-canaux.md](../../reports/rapport-canaux.md)
 - [reports/rapport-l2p.md](../../reports/rapport-l2p.md)
+- [reports/rapport-lock-confirm.md](../../reports/rapport-lock-confirm.md)
 - [reports/rapport-lock.md](../../reports/rapport-lock.md)
 - [reports/rapport-offset-transmis.md](../../reports/rapport-offset-transmis.md)
 - [reports/rapport-offsets-same.md](../../reports/rapport-offsets-same.md)
+- [reports/rapport-read-capture.md](../../reports/rapport-read-capture.md)
 - [reports/rapport-readdata-user.md](../../reports/rapport-readdata-user.md)
 - [reports/rapport-uif-ctrl.md](../../reports/rapport-uif-ctrl.md)
 - [reports/rapport-uif-modes.md](../../reports/rapport-uif-modes.md)

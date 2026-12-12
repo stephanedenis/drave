@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 46.5 h |
-| Tours | 78 |
-| Messages | 957 |
-| Appels d'outils | 836 |
+| Durée | 46.8 h |
+| Tours | 79 |
+| Messages | 968 |
+| Appels d'outils | 844 |
 | Fichiers touchés | 13 |
-| Commandes | 735 |
+| Commandes | 743 |
 | Sous-agents | 0 |
-| Commits | 125 |
+| Commits | 129 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -185,6 +185,8 @@
 **Tour 77** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 **Tour 78** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
+
+**Tour 79** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -2852,7 +2854,36 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 
 **Synthèse produite :**
 
-⏵ **Le verrou est confirmé par `master_readdata & PHYS_LOCK_GRANTED`** — le bit 8 de `0x104` est donc le verrou accordé !
+⏵ Round 72 : **le verrou est confirmé** par `master_readdata & PHYS_LOCK_GRANTED` — le bit 8 de `0x104` est le verrou accordé
+
+**La logique** (`ST_CONFIRM_RECONFIG_BASIC_CH_LOCK`, lignes 302-313) :
+- si **`master_readdata & XR_DIRECT_STATUS_BITMASK_PHYS_LOCK_GRANTED`** → passage à l'**offset** ;
+- sinon → **boucle d'attente**.
+
+**Ce que cela dit** : le **bit 8** de `0x104` (`0x100`) est le **verrou accordé** ; le **bit 2** (`0x4`) est un autre indicateur. Le **verrou est bien accordé** — donc la valeur `0x104` lue par l'utilisateur provient peut-être de l'**état de verrou** (le FSM lit le **control**) et **non de la donnée DPRIO**.
+
+**La suite** :
+1. **vérifier ce que le FSM lit** (control vs data) ;
+2. **décoder le bit 2** (`XR_DIRECT_STATUS_*`).
+
+**Commité** (`e3c3f0c98`) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** (72/400) — le `0x104` s'explique maintenant comme un **statut de verrou** (bit 8 accordé) ; la prochaine étape est de comprendre pourquoi la **donnée DPRIO** n'est pas celle qui remonte (control vs data), ce qui reste le verrou vers le vrai état du PMA.
+
+### Tour 79 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [840 caractères tronqués]
+
+*8 appels d'outils.* Actions notables :
+
+- bash — Read the basic data read state
+- bash — Write the read capture fiche and update the state
+- bash — Trim and commit the read capture finding
+- bash — Check machine resources and fix the state
+- bash — Enable parallel Quartus and amend the state
+- bash — Verify the parallel setting
+- bash — Set ALL processors and note it in the state
+- bash — Trim and amend
+
+**Synthèse produite :**
+
+⏵ Le QSF a déjà `NUM_PARALLEL_PROCESSORS 8` — je passe à ALL (40 cœurs)
 
 ## 3. Travail accompli
 
@@ -2916,7 +2947,7 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 695 autres
+- … et 703 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -3189,4 +3220,8 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n 'fichiers / JSON' docs/pilotage/en-cours.md; sed -i 's/| \*\*[0-9]*\*\* \/ \*\*1452\*\* |/| **970*
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| \*\*970\*\* \/ \*\*1453\*\* |/| **969** \/ **1453** |/' docs/pilotage/en-cours.md && python3 t
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/backlog/A5.4-fpga.md"); t = p.read_text()
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd ~/fpga-work/e40 && grep -q NUM_PARALLEL ring_top.qsf || echo 'set_global_assignment -name NUM_PARALLEL_PROCESSORS ALL' >> ring_top.qsf; tail -2 ring_top.qsf;
+- cd ~/fpga-work/e40 && sed -i 's/NUM_PARALLEL_PROCESSORS 8/NUM_PARALLEL_PROCESSORS ALL/' ring_top.qsf && grep -n NUM_PARALLEL ring_top.qsf; cd /home/stephane/Dat
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 

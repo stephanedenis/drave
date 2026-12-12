@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-12",
+  "source": "alt_e40_e_reco/alt_e40_e_reco/alt_xreconf_basic_acq.sv (lignes 537-560)",
+  "sequence_lecture": {
+    "ST_SET_RECONFIG_BASIC_READ": "write XR_DIRECT_CONTROL_RECONF_READ a ADDR_XCVR_RECONFIG_BASIC_CONTROL (3)",
+    "ST_READ_RECONFIG_BASIC_DATA": "master_address <= ADDR_XCVR_RECONFIG_BASIC_DATA (5), master_read <= 1 (la ligne readdata_for_user y est commentee, c'est normal)",
+    "ST_CHECK_CTRLLOCK": "readdata_for_user <= master_readdata quand state == ST_READ_RECONFIG_BASIC_DATA (capture reelle)"
+  },
+  "constat": "la capture de la donnee se fait dans ST_CHECK_CTRLLOCK, pas dans ST_READ_RECONFIG_BASIC_DATA ; le chemin est correct",
+  "interpretation": "la lecture est bien cablee : si 0x104 revient, c'est la valeur du registre DATA du basic a cet offset, donc soit le registre DPRIO contient 0x104, soit le DPRIO ne repond pas et le basic renvoie un statut/defaut",
+  "reserves": ["0x104 = 0x0104 : bit 8 (lock) + bit 2", "la lecture du DATA depend de la fin de l'operation DPRIO (waitrequest)", "le DPRIO peut renvoyer un code d'erreur si le canal/offset est invalide"],
+  "suite": "comparer 0x104 a un registre DPRIO documente, ou verifier que l'operation DPRIO se termine (waitrequest) avant la capture"
+}

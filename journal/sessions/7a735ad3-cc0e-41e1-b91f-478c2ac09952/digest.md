@@ -18087,3 +18087,176 @@ AssertionError: absent docs/pilotage/backlog/A5.4-fpga.md: '- **Prochaine action
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/backlog/A5.4-fpga.md\"); t = p.read_text()\nold = \"- **Prochaine action** : vérifier le bit 8, exécuter la séquence complète, ou l'opcode direct.\"\nnew = \"\"\"- * … [1457 caractères tronqués]`
+
+  ```
+backlog OK
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 e3c3f0c98] A5.4 — le verrou est confirme par master_readdata & PHYS_LOCK_GRANTED (bit 8 de 0x104)
+ 11 files changed, 195 insertions(+), 16 deletions(-)
+ create mode 100644 reports/lock-confirm.json
+ create mode 100644 reports/rapport-lock-confirm.md
+e3c3f0c98 A5.4 — le verrou est confirme par master_readdata & PHYS_LOCK_GRANTED (bit 8 de 0x104)
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 72 : **le verrou est confirmé** par `master_readdata & PHYS_LOCK_GRANTED` — le bit 8 de `0x104` est le verrou accordé
+
+**La logique** (`ST_CONFIRM_RECONFIG_BASIC_CH_LOCK`, lignes 302-313) :
+- si **`master_readdata & XR_DIRECT_STATUS_BITMASK_PHYS_LOCK_GRANTED`** → passage à l'**offset** ;
+- sinon → **boucle d'attente**.
+
+**Ce que cela dit** : le **bit 8** de `0x104` (`0x100`) est le **verrou accordé** ; le **bit 2** (`0x4`) est un autre indicateur. Le **verrou est bien accordé** — donc la valeur `0x104` lue par l'utilisateur provient peut-être de l'**état de verrou** (le FSM lit le **control**) et **non de la donnée DPRIO**.
+
+**La suite** :
+1. **vérifier ce que le FSM lit** (control vs data) ;
+2. **décoder le bit 2** (`XR_DIRECT_STATUS_*`).
+
+**Commité** (`e3c3f0c98`) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** (72/400) — le `0x104` s'explique maintenant comme un **statut de verrou** (bit 8 accordé) ; la prochaine étape est de comprendre pourquoi la **donnée DPRIO** n'est pas celle qui remonte (control vs data), ce qui reste le verrou vers le vrai état du PMA.
+
+
+## Tour 79
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 73/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 73 : je lis `ST_READ_RECONFIG_BASIC_DATA` (ce que l'utilisateur lit réellement)
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; sed -n '470,560p' $D/alt_xreconf_basic_acq.sv", "description": "Read the basic data read state"}`
+
+  ```
+master_address <= ADDR_XCVR_RECONFIG_BASIC_CONTROL; // 3
+                    master_writedata <= XR_DIRECT_CONTROL_PHYS_LOCK_SET; // opcode <= 32'b0101, set lock request for current channel
+                    master_write <= 1'b1;
+                    master_read <= 1'b0;
+                    waitrequest_to_ctrl <= 1'b1;
+                 end
+*/
+               ST_CONFIRM_RECONFIG_BASIC_CH_LOCK:
+                 begin
+                    master_address <= ADDR_XCVR_RECONFIG_BASIC_CONTROL; // 3
+                    master_write <= 1'b0;
+                    master_read <= 1'b1;
+                    waitrequest_to_ctrl <= 1'b1;
+                 end
+               ST_ACCESS_RECONFIG_BASIC_OFFSET_REG: // Write backend address to reconfig basic's offset register
+                 begin
+                    master_address <= ADDR_XCVR_RECONFIG_BASIC_OFFSET_ADDR; // 4
+                    //         master_writedata <= {{20{1'b0}, backend_add};
+                    master_writedata <= (32'd0 | ch_offset_addr);
+                    master_write <= 1'b1;
+                    master_read <= 1'b0;
+                    waitrequest_to_ctrl <= 1'b1;
+                 end
+
+              ST_SET_RECONFIG_BASIC_P
+… [3245 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **Découverte** : `readdata_for_user <= master_readdata` est dans `ST_CHECK_CTRLLOCK` (la ligne commentée est normale) — je consigne la séquence de lecture
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/read-capture.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco/alt_xreconf_basic_acq.sv (lignes 537-560)\",\n  \"sequence_lecture\": {\n    \"ST_SET_RECONFIG_BASIC_READ\": \"wri … [3617 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2007 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; capture DATA dans `ST_CHECK_CTRLLOCK` (chemin correct).\", \" ; capture DATA.\")\np.write_text(t)\nEOF\npython3 … [1267 caractères tronqués]`
+
+  ```
+en-cours · 2003 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 03fff3230] A5.4 — la capture de la donnee se fait dans ST_CHECK_CTRLLOCK, le chemin est correct
+ 13 files changed, 188 insertions(+), 21 deletions(-)
+ create mode 100644 reports/rapport-read-capture.md
+ create mode 100644 reports/read-capture.json
+03fff3230 A5.4 — la capture de la donnee se fait dans ST_CHECK_CTRLLOCK, le chemin est correct
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 👤 Utilisateur
+
+Pense à optimiser tes traitements en fonction de cette machine multi-cpu et multi-gpu. tu peux aussi utiliser le rais-ssd et énormément de ram au besoin
+
+### 🤖 Assistant
+
+⏵ Je vérifie les ressources de la machine et je corrige l'état (2003 mots)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && nproc; free -g | head -2; nvidia-smi -L 2>/dev/null | head -4; df -h /home /tmp 2>/dev/null | tail -2; python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; **verrou … [191 caractères tronqués]`
+
+  ```
+40
+               total        used        free      shared  buff/cache   available
+Mem:             125          14         108           0           4         111
+GPU 0: Quadro RTX 5000 (UUID: GPU-ff8cc368-1bb8-ccef-8a76-4d17375e212e)
+GPU 1: Quadro RTX 5000 (UUID: GPU-bd161106-3e3e-c50f-161a-2550ab688ce2)
+/dev/nvme0n1p2  828G  233G  594G  29% /home
+tmpfs            63G  696M   63G   2% /tmp
+  en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 🤖 Assistant
+
+⏵ 40 CPU, 125 Go RAM, 2× RTX 5000, NVMe 594 Go libres, tmpfs 63 Go — j'active le multi-cœur Quartus et je corrige l'état
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && grep -q NUM_PARALLEL ring_top.qsf || echo 'set_global_assignment -name NUM_PARALLEL_PROCESSORS ALL' >> ring_top.qsf; tail -2 ring_top.qsf; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_docu … [321 caractères tronqués]`
+
+  ```
+set_instance_assignment -name IO_STANDARD "2.5 V" -to "LEDS[6]"
+set_instance_assignment -name IO_STANDARD "2.5 V" -to "LEDS[7]"
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+ create mode 100644 reports/read-capture.json
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ Je vérifie que `NUM_PARALLEL_PROCESSORS` est bien dans le QSF
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && grep -n 'NUM_PARALLEL' ring_top.qsf; echo \"grep=$?\"; wc -l ring_top.qsf; tail -1 ring_top.qsf", "description": "Verify the parallel setting"}`
+
+  ```
+8:set_global_assignment -name NUM_PARALLEL_PROCESSORS 8
+grep=0
+70 ring_top.qsf
+set_instance_assignment -name IO_STANDARD "2.5 V" -to "LEDS[7]"
+  ```
+
+### 🤖 Assistant
+
+⏵ Le QSF a déjà `NUM_PARALLEL_PROCESSORS 8` — je passe à ALL (40 cœurs)
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && sed -i 's/NUM_PARALLEL_PROCESSORS 8/NUM_PARALLEL_PROCESSORS ALL/' ring_top.qsf && grep -n NUM_PARALLEL ring_top.qsf; cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read … [431 caractères tronqués]`
+
+  ```
+8:set_global_assignment -name NUM_PARALLEL_PROCESSORS ALL
+  en-cours · 2004 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+ create mode 100644 reports/read-capture.json
+  ✅ aucun fait commité après le dernier état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"e40 (build 40 cœurs, ALL) :\", \"e40 :\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2>&1 | head -2; … [190 caractères tronqués]`
