@@ -50,7 +50,7 @@
 
 ## Ce qui est en cours
 
-**A5.4 — refclk 644 vivant (11/12).** e40 : **tls=0** ; **MIF morte** ; Qsys : **séquences** et **carte** ; 125 MHz morte ; **`enable_mif=0`**, **`reconfig_mif_read=0`** ; **wrapper édité**, MIF **active** ; **MIF = flux d'enregistrements** ; chemin **UIF** (offset 12 bits), stream à 0. Reste : NIC, AOC, 9/9, 4/4.
+**A5.4 — refclk 644 vivant (11/12).** e40 : **tls=0** ; **MIF morte** ; Qsys : **séquences** et **carte** ; 125 MHz morte ; **`enable_mif=0`**, **`reconfig_mif_read=0`** ; **wrapper édité**, MIF **active** ; **UIF décodé** : LCH/OFFSET/DATA (séquence). Reste : NIC, AOC, 9/9, 4/4.
 [40G](../../reports/rapport-ring-40g-phy.md).
 [NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
 
@@ -89,7 +89,7 @@
 |---|---|---|
 | portes | **97** (dont `porte-rsn` le 27/11 et `porte-lexique` le 28/11) | `tools/porte-*.sh` |
 | chapitres de la synthèse | **8** | `docs/theorie/synthese/0*.md` |
-| fichiers / JSON de résultats | **946** / **1430** | `reports/*.md` / `reports/*.json` |
+| fichiers / JSON de résultats | **947** / **1431** | `reports/*.md` / `reports/*.json` |
 | documents de `docs/` | **138** (hors archive et README) | `docs/**/*.md` |
 | coût API (54 j) | **149,03 $** DSH · **0,148 $** professeur (**1 005×**) | `python3 tools/cout_api.py` |
 | sessions / mandats | **voir l'outil** | `python3 tools/audit_sessions.py` |

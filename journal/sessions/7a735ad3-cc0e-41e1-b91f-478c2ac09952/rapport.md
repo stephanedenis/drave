@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 31.6 h |
-| Tours | 54 |
-| Messages | 789 |
-| Appels d'outils | 720 |
+| Durée | 31.7 h |
+| Tours | 55 |
+| Messages | 795 |
+| Appels d'outils | 724 |
 | Fichiers touchés | 13 |
-| Commandes | 623 |
+| Commandes | 627 |
 | Sous-agents | 0 |
-| Commits | 89 |
+| Commits | 90 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -131,6 +131,8 @@
 **Tour 53** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 54** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 55** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -2021,7 +2023,41 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 
 **Synthèse produite :**
 
-⏵ **Le chemin réel est l'UIF** (adresse/offset/mode/go), pas le stream (tiré à 0) — je consigne
+⏵ Round 50 : **le chemin MIF réel est l'UIF** (offset 12 bits + mode), pas le stream — tiré à 0
+
+**Le chemin découvert** dans `sv_xcvr_reconfig_mif.sv` :
+
+| niveau | signaux |
+|---|---|
+| utilisateur | `mif_reconfig_address` (3 bits), read/write/readdata/waitrequest/done |
+| **UIF** | **`uif_addr_offset` (12 bits)**, `uif_mode` (0=read), `uif_logical_ch_addr`, **`uif_go`**, readdata, busy |
+| MIF ctrl | `sv_xcvr_reconfig_mif_ctrl` |
+| stream | `mif_stream_address`/`read` — **tirés à 0** (lignes 276-277) |
+| base | `mif_base_address` (32 bits) |
+
+**Ce que cela change** : la MIF utilisateur passe par l'**UIF** — un **offset de 12 bits** et un **mode read/write** avec un `go` — **pas** par le stream (tiré à 0). Nos lectures d'adresses 0-3 rendent 0 parce que **l'adresse 3 bits ne suffit pas** : le vrai accès est un offset de 12 bits.
+
+**Les points d'appui** :
+- les `assign mif_stream_address = 0` sont explicites : le stream est **inactif** ;
+- l'UIF est **instancié** avec `user_reconfig_*` : c'est bien le chemin utilisateur ;
+- l'**offset 12 bits** est cohérent avec le `mgmt_memory_map` (les adresses 0-0xFFF).
+
+**La suite** : lire **`alt_xreconf_uif.sv`** (le protocole `user_reconfig_*` : offset, mode, `go`, readdata), puis construire un accès avec l'offset 12 bits et le `go` — et tester la lecture d'un registre PMA connu.
+
+**Commité** (`54e99e7ce`) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** — la chaîne d'accès se précise round après round : MIF activée, puis **UIF identifié** comme le vrai chemin ; il reste à parler son protocole.
+
+### Tour 55 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Read the UIF protocol
+- bash — Write the UIF protocol fiche and update the state
+- bash — Trim the A5.4 paragraph
+- bash — Commit the UIF protocol discovery
+
+**Synthèse produite :**
+
+⏵ **Protocole UIF décodé** : 5 registres (LCH 0, PCH 1, STATUS 2, OFFSET 3, DATA 4) — la séquence d'accès est claire
 
 ## 3. Travail accompli
 
@@ -2085,7 +2121,7 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 583 autres
+- … et 587 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -2322,4 +2358,5 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 

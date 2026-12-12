@@ -14996,3 +14996,104 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**wrapper édité**, MIF **active** (build OK) ; **MIF = flux d'enregistrements** ; le chemin utilisateur est l'**UI … [1485 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 54e99e7ce] A5.4 — le chemin MIF reel est l'UIF (offset 12 bits + mode), pas le stream (tire a 0)
+ 11 files changed, 219 insertions(+), 16 deletions(-)
+ create mode 100644 reports/mif-uif.json
+ create mode 100644 reports/rapport-mif-uif.md
+54e99e7ce A5.4 — le chemin MIF reel est l'UIF (offset 12 bits + mode), pas le stream (tire a 0)
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 50 : **le chemin MIF réel est l'UIF** (offset 12 bits + mode), pas le stream — tiré à 0
+
+**Le chemin découvert** dans `sv_xcvr_reconfig_mif.sv` :
+
+| niveau | signaux |
+|---|---|
+| utilisateur | `mif_reconfig_address` (3 bits), read/write/readdata/waitrequest/done |
+| **UIF** | **`uif_addr_offset` (12 bits)**, `uif_mode` (0=read), `uif_logical_ch_addr`, **`uif_go`**, readdata, busy |
+| MIF ctrl | `sv_xcvr_reconfig_mif_ctrl` |
+| stream | `mif_stream_address`/`read` — **tirés à 0** (lignes 276-277) |
+| base | `mif_base_address` (32 bits) |
+
+**Ce que cela change** : la MIF utilisateur passe par l'**UIF** — un **offset de 12 bits** et un **mode read/write** avec un `go` — **pas** par le stream (tiré à 0). Nos lectures d'adresses 0-3 rendent 0 parce que **l'adresse 3 bits ne suffit pas** : le vrai accès est un offset de 12 bits.
+
+**Les points d'appui** :
+- les `assign mif_stream_address = 0` sont explicites : le stream est **inactif** ;
+- l'UIF est **instancié** avec `user_reconfig_*` : c'est bien le chemin utilisateur ;
+- l'**offset 12 bits** est cohérent avec le `mgmt_memory_map` (les adresses 0-0xFFF).
+
+**La suite** : lire **`alt_xreconf_uif.sv`** (le protocole `user_reconfig_*` : offset, mode, `go`, readdata), puis construire un accès avec l'offset 12 bits et le `go` — et tester la lecture d'un registre PMA connu.
+
+**Commité** (`54e99e7ce`) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** — la chaîne d'accès se précise round après round : MIF activée, puis **UIF identifié** comme le vrai chemin ; il reste à parler son protocole.
+
+
+## Tour 55
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 51/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 51 : je lis le protocole de l'UIF (`user_reconfig_*` : offset, mode, go, readdata)
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; grep -n 'user_reconfig_address\\|user_reconfig_read\\|user_reconfig_write\\|user_reconfig_readdata\\|user_reconfig_waitrequest\\|user_reconfig_done\\|uif_go\\|uif_mode' $D/alt_xreconf_uif.sv | head -20; echo '--- extrait ---'; sed -n '40,110p' $D/a … [59 caractères tronqués]`
+
+  ```
+34:    input wire [RECONFIG_USER_ADDR_WIDTH-1:0] user_reconfig_address,             // MM address
+35:    input wire [RECONFIG_USER_DATA_WIDTH-1:0] user_reconfig_writedata,
+36:    input wire                    user_reconfig_write,
+37:    input wire                    user_reconfig_read,
+38:    output reg [RECONFIG_USER_DATA_WIDTH-1:0] user_reconfig_readdata,      // from MM
+39:    output wire                   user_reconfig_waitrequest,
+40:    output wire                   user_reconfig_done,
+45:    output reg [RECONFIG_USER_MODE_WIDTH-1:0]   uif_mode,       // rd, write or physical rd mode of operation
+48:    output reg                                  uif_go,          // go signal for data control logic to start the operation
+84:   assign user_reconfig_done = !uif_busy;
+96:            uif_go <= 1'b0;
+97:            uif_mode <= {RECONFIG_USER_MODE_WIDTH{1'b0}};
+103:         // generae uif_mode and uif_go pulse to start the operation
+104:         case (user_reconfig_address)
+107:            uif_go <= 1'b0;
+109:            if (user_reconfig_write && !uif_busy)
+111:                 uif_logical_ch_addr <= user_reconfig_writedata[9:0];  // write logical ch address
+117:            uif_go
+… [3331 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **Protocole UIF décodé** : 5 registres (LCH 0, PCH 1, STATUS 2, OFFSET 3, DATA 4) — la séquence d'accès est claire
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/uif-protocole.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco/alt_xreconf_uif.sv (RTL en clair)\",\n  \"registres_uf\": {\"LADDR_XR_LCH\": \"0 = adresse du canal logique (writ … [4179 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2014 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nold = \"**MIF = flux d'enregistrements** ; chemin **UIF** ; **protocole UIF décodé** : 5 registres (LCH 0, PCH 1, STATUS 2, OFFSET … [469 caractères tronqués]`
+
+  ```
+en-cours · 1992 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-uif-protocole.md reports/uif-protocole.json reports … [940 caractères tronqués]`

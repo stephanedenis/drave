@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-11",
+  "source": "alt_e40_e_reco/alt_e40_e_reco/alt_xreconf_uif.sv (RTL en clair)",
+  "registres_uf": {"LADDR_XR_LCH": "0 = adresse du canal logique (writedata[9:0])", "LADDR_XR_PCH": "1 = adresse du canal physique", "LADDR_XR_STATUS": "2 = statut (busy/erreurs)", "LADDR_XR_OFFSET": "3 = offset du registre (writedata[OFFSET_WIDTH-1:0])", "LADDR_XR_DATA": "4 = donnee (lecture/ecriture)"},
+  "modes": {"READ_CH_ADD": "000", "WRITE_CH_ADD": "001", "READ_PHY_CH": "010"},
+  "done": "user_reconfig_done = !uif_busy",
+  "sequence_acces": ["ecrire LCH (0) = canal logique", "ecrire OFFSET (3) = offset du registre", "lire DATA (4) = donnee (ou ecrire)", "attendre done = !busy"],
+  "constat": "l'acces MIF utilisateur n'est pas une lecture d'adresse : c'est une sequence de 3-4 ecritures/lectures dans les 5 registres UIF",
+  "consequence": "nos lectures d'adresses 0-3 tombaient sur LCH/PCH/STATUS/OFFSET (des registres de controle) et rendaient 0",
+  "suite": "implementer la sequence (LCH, OFFSET, DATA) dans le FSM et lire un registre PMA connu"
+}

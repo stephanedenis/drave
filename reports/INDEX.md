@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **943 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **944 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -927,6 +927,7 @@
 | [rapport-transport-liste.md](rapport-transport-liste.md) | Phase 3.2 — transporter la LISTE au lieu du vecteur |
 | [rapport-travail-reel.md](rapport-travail-reel.md) | Le moteur est-il prêt pour du vrai travail ? |
 | [rapport-typoglycemie.md](rapport-typoglycemie.md) | La typoglycémie du modèle : il lit les lettres, pas les formes |
+| [rapport-uif-protocole.md](rapport-uif-protocole.md) | Protocole UIF décodé : 5 registres, une séquence d'accès |
 | [rapport-universaux.md](rapport-universaux.md) | Rapport — base d'universaux typés |
 | [rapport-ura.md](rapport-ura.md) | Même le module de l'exemple donne 0 : le chemin MIF est mort au niveau du contrôleur |
 | [rapport-v14-filtre.md](rapport-v14-filtre.md) | Le filtre de noms du lexique — il retire du signal, pas du bruit |

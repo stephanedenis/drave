@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**52 commits** · **1 session(s)** · **5 thème(s)**
+**53 commits** · **1 session(s)** · **5 thème(s)**
 
 ## Thèmes du jour
 
@@ -13,7 +13,7 @@
 |---|---|---|
 | distribue | 20 | [distribue.md](distribue.md) |
 | docs | 1 | [docs.md](docs.md) |
-| mesures | 28 | [mesures.md](mesures.md) |
+| mesures | 29 | [mesures.md](mesures.md) |
 | modele | 2 | [modele.md](modele.md) |
 | portes | 1 | [portes.md](portes.md) |
 
@@ -21,7 +21,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 31.6 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 31.7 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -79,6 +79,7 @@
 | 19:50 | `ea2c5414c` | A5.4 — MIF activee (build OK) : la lecture de l'adresse 0 rend 0 |
 | 20:03 | `774370eaf` | A5.4 — les quatre premieres adresses MIF rendent 0 : protocole a inspecter |
 | 20:06 | `59029ccc5` | A5.4 — la MIF est un flux d'enregistrements (SOM/type/data/EOM), pas un espace de registres |
+| 20:13 | `54e99e7ce` | A5.4 — le chemin MIF reel est l'UIF (offset 12 bits + mode), pas le stream (tire a 0) |
 
 ## Le récit de la journée (écrit à la main)
 

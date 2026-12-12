@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (28)
+## Commits du jour (29)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -36,10 +36,11 @@
 | 19:24 | `caded342c` | A5.4 — MIF inhibee : reconfig_mif_read tire a 0 (ligne 781), copie locale prete pour l'edition | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
 | 19:28 | `99d1f6897` | A5.4 — wrapper local edite : enable_mif(1) et ports MIF connectes | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
 | 19:50 | `ea2c5414c` | A5.4 — MIF activee (build OK) : la lecture de l'adresse 0 rend 0 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
+| 20:13 | `54e99e7ce` | A5.4 — le chemin MIF reel est l'UIF (offset 12 bits + mode), pas le stream (tire a 0) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 31.6 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 31.7 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -53,6 +54,7 @@
 - [reports/rapport-mif-disabled.md](../../reports/rapport-mif-disabled.md)
 - [reports/rapport-mif-path.md](../../reports/rapport-mif-path.md)
 - [reports/rapport-mif-tie.md](../../reports/rapport-mif-tie.md)
+- [reports/rapport-mif-uif.md](../../reports/rapport-mif-uif.md)
 - [reports/rapport-mif-wrapper.md](../../reports/rapport-mif-wrapper.md)
 - [reports/rapport-mif-zero.md](../../reports/rapport-mif-zero.md)
 - [reports/rapport-pcml-25.md](../../reports/rapport-pcml-25.md)
