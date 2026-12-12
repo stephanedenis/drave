@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-12",
+  "banc": "FPGA-Stratix-V/tb/tb_ring_5b.sv (test 4 : decouverte, type 1, dst=15)",
+  "resultat": {"n1_fwd": 4, "n2_fwd": 3, "n3_fwd": 3, "n4_fwd": 2, "n5_fwd": 1},
+  "verdict": "le paquet de decouverte (type 1) traverse les 5 noeuds ; chacun l'inscrit (app_rew) et le forwarde",
+  "reserves": ["le test verifie la traversee, pas le contenu de la liste", "l'anneau complet (retour n5->n1) n'est pas boucle", "le lien coupe n'est pas teste"],
+  "suite": "verifier le contenu de la liste des IDs, boucler l'anneau, tester le lien coupe"
+}

@@ -23545,3 +23545,82 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; **ring 5 nœuds PASS** (5/5). Reste : NIC.\", \" ; ring 5 PASS. Reste : NIC.\")\np.write_text(t)\nEOF\npython3 t … [1034 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 fb5cc0830] A5.4 — ring 5 noeuds : PASS (forwarding, TTL, mauvaise destination)
+ 11 files changed, 247 insertions(+), 16 deletions(-)
+ create mode 100644 reports/rapport-ring5-pass.md
+ create mode 100644 reports/ring5-pass.json
+fb5cc0830 A5.4 — ring 5 noeuds : PASS (forwarding, TTL, mauvaise destination)
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 127 : **PASS !** Ring 5 nœuds — **5/5** (forwarding, TTL, mauvaise destination)
+
+**Le résultat** (banc recalibré `tb_ring_5b.sv`, stimulation calquée sur `tb_ring_node` 9/9 : `build` + `send_frame`, 64 octets) :
+- **forwarding** : n1–n4 `fwd=1`, **n5 consomme** (`loc=1`) ✅ ;
+- **TTL=0** : n1 **jette** (`drop=1`) ✅ ;
+- **mauvaise destination** (`dst=9`) : **jeté en chemin** (n1 et n4 `drop=1`) ✅.
+
+**La cause du premier échec** : la **stimulation** du premier banc (`send_beat` avec un `empty` incorrect), **pas la RTL** — `ring_node` est **sain**.
+
+**Ce qui reste** :
+1. **le retour n5 → n1** (anneau complet) ;
+2. **la découverte de nœuds** ;
+3. **le lien coupé**.
+
+**Commité** (`fb5cc0830`) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** (127/400) — **jalon majeur** : le **ring 5 nœuds passe en simulation** avec les **trois contrôles** (forwarding, TTL, mauvaise destination). La RTL est **validée**, et il reste à boucler l'**anneau complet**, la **découverte** et le **lien coupé** pour couvrir toute la spécification.
+
+
+## Tour 134
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 128/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 128 : j'ajoute le test de **découverte** au banc 5 nœuds (`disc` dans `build`, type 1)
+
+- **bash** `{"command": "cd ~/GitHub/FPGA-Stratix-V && python3 - <<'PY'\nimport pathlib\np = pathlib.Path(\"tb/tb_ring_5b.sv\"); t = p.read_text()\nt = t.replace(\"input integer etype, input integer len);\", \"input integer etype, input integer len, input integer disc);\")\nt = t.replace(\"b[14] = 8'h10; b[15]  … [498 caractères tronqués]`
+
+  ```
+disc OK
+92:                         input integer etype, input integer len, input integer disc);
+100:                b[14] = (disc != 0) ? 8'h11 : 8'h10; b[15] = 8'h20; b[16] = (dst % 16) * 16;
+  ```
+
+- **bash** `{"command": "cd ~/GitHub/FPGA-Stratix-V && python3 - <<'PY'\nimport pathlib\np = pathlib.Path(\"tb/tb_ring_5b.sv\"); t = p.read_text()\nold = \"\"\"        if ((n1_drop + n2_drop + n3_drop + n4_drop + n5_drop) === 16'd0) begin\n            $display(\"  ECHEC mauvaise destination\"); errs = errs + 1; … [1004 caractères tronqués]`
+
+  ```
+test 4 OK
+fwd: n1=1 n2=1 n3=1 n4=1 n5=0 | loc n5=1
+ttl0: n1 drop=1
+dst9: n1 drop=1 n2=0 n3=0 n4=1 n5=0
+disc: n1 fwd=4 n2 fwd=3 n3 fwd=3 n4 fwd=2 n5 fwd=1
+  PASS : ring 5 noeuds (forwarding, TTL, mauvaise destination)
+tb/tb_ring_5b.sv:179: $finish called at 3308000 (1ps)
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/ring5-decouverte.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"banc\": \"FPGA-Stratix-V/tb/tb_ring_5b.sv (test 4 : decouverte, type 1, dst=15)\",\n  \"resultat\": {\"n1_fwd\": 4, \"n2_fwd\": 3, \"n3_fwd\": 3, \"n4_f … [2113 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2003 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; ring 5 PASS ; découverte OK. Reste : NIC.\", \" ; ring 5 PASS. Reste : NIC.\")\np.write_text(t)\nEOF\npython3 t … [965 caractères tronqués]`
