@@ -15584,3 +15584,113 @@ en-cours · 2002 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**MIF morte** ; Qsys :\", \"Qsys :\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2>&1 | head -2; git … [250 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ create mode 100644 reports/rapport-mif-interne.md
+  ✅ aucun fait commité après le dernier état
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 53 : **l'UIF est piloté par `reconfig_mgmt_address[2:0]`** — le `reconfig_mif_*` est le stream
+
+**Les connexions internes** (dans le `generate if(enable_mif == 1)`) :
+
+| port interne | connecté à |
+|---|---|
+| `mif_reconfig_address` | **`reconfig_mgmt_address[2:0]`** |
+| `mif_reconfig_write/read` | `reconfig_mgmt_write/read & r_decode[arb_mif]` |
+| `mif_reconfig_readdata` | `blk2mgmt_readdata[arb_mif]` |
+| **`mif_stream_*`** | **`reconfig_mif_*`** (le stream du top) |
+| `mif_base_*` | le basic |
+
+**Ce que cela change** : l'**UIF** (LCH/PCH/STATUS/OFFSET/DATA) se pilote par les **3 bits bas de `reconfig_mgmt_address`**, avec le slot d'arbitre **`arb_mif`**. Le **`reconfig_mif_*`** du top est le **stream** (le stockage du flux) — mes lectures MIF lisaient donc le **stockage**, qui rend 0 sans flux initialisé.
+
+**L'accès registre est le `reconfig_mgmt`** — un chemin que je n'ai jamais utilisé pour la MIF (mes accès `reconfig_mgmt` `0x61`/`0x63`/`0x22` visaient d'autres slots).
+
+**La suite** :
+1. **extraire `width_awa`** et la valeur de `arb_mif` (l'indice du slot MIF dans l'adresse 7 bits) ;
+2. **piloter le FSM sur `reconfig_mgmt`** : écrire LCH, OFFSET, lire DATA ;
+3. **tester** la lecture d'un registre PMA connu.
+
+**Commité** (`2195107da`, amendé) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** — la chaîne est maintenant complète : **MIF activée → UIF = `reconfig_mgmt[2:0]` → séquence LCH/OFFSET/DATA** ; il reste à extraire le slot et à l'implémenter.
+
+
+## Tour 58
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 54/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 54 : j'extrais `width_awa`, `arb_mif` et les constantes d'adresse du décodeur
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; grep -rn 'arb_mif\\|INDEX_XR\\|width_awa' $D/alt_xcvr_reconfig.sv $D/alt_xcvr_reconfig_h.sv $D/sv_xcvr_h.sv 2>/dev/null | head -20", "description": "Extract decoder constants for the MIF slot"}`
+
+  ```
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig.sv:87:  localparam arb_count  = INDEX_XR_END;
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig.sv:102:      = (enable_soc_offset[arb_count-1:0]  << INDEX_XR_OFFSET  )
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig.sv:103:      | (enable_soc_dcd   [arb_count-1:0]  << INDEX_XR_DCD     )
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig.sv:104:      | (enable_soc_lc    [arb_count-1:0]  << INDEX_XR_LC      )
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig.sv:105:      | (enable_soc_analog[arb_count-1:0]  << INDEX_XR_ANALOG  )
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig.sv:106:      | (enable_soc_eyemon[arb_count-1:0]  << INDEX_XR_EYEMON  )
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig.sv:107:      | (enable_soc_dfe   [arb_count-1:0]  << INDEX_XR_DFE     )
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig.sv:108:      | (enable_soc_adce  [arb_count-1:0]  << INDEX_XR_ADCE    )
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig.sv:109:      | (enable_soc_mif   [arb_count-1:0
+… [1408 caractères tronqués]
+  ```
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; grep -rn 'INDEX_XR_MIF\\|INDEX_XR_END\\|W_XR_FEATURE_LADDR\\|INDEX_XR_DIRECT\\|INDEX_XR_OFFSET\\|INDEX_XR_ANALOG' $D/sv_xcvr_h.sv $D/alt_xcvr_reconfig_h.sv 2>/dev/null | head -12", "description": "Read the INDEX_XR constants"}`
+
+  ```
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig_h.sv:25:        localparam W_XR_FEATURE_LADDR = 3; // address width of standard feature block, and basic logical interface
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig_h.sv:27:        typedef bit [W_XR_FEATURE_LADDR-1:0] t_xr_feature_addr;
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig_h.sv:30:  localparam INDEX_XR_OFFSET  = 0;
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig_h.sv:31:  localparam INDEX_XR_ANALOG  = 1;
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig_h.sv:34:  localparam INDEX_XR_DIRECT  = 4;
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig_h.sv:37:  localparam INDEX_XR_MIF     = 7;
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig_h.sv:40:  localparam INDEX_XR_END     = 10;  // must always mark end of address space
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig_h.sv:43:  localparam [W_XR_ADDR-1:0] ADDR_XR_OFFSET_BASE = t_xreconf_addr'(INDEX_XR_OFFSET << W_XR_FEATURE_LADDR);
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig_h.sv:44:  localparam [W_XR_AD
+… [631 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **Carte d'adresses complète** : le MIF est le **slot 7 → 0x38** (`INDEX_XR_MIF=7 << 3`) — la séquence est 0x38/0x3B/0x3C
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/adresse-mif.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco/alt_xcvr_reconfig_h.sv (lignes 25-47)\",\n  \"constantes\": {\"W_XR_FEATURE_LADDR\": 3, \"INDEX_XR_OFFSET\": 0, \"I … [4070 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2007 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**MIF = slot 7 (0x38)**, séquence 0x38/0x3B/0x3C.\", \"**MIF = slot 7 (0x38)**.\")\nt = t.replace(\"**`enable_mif= … [1327 caractères tronqués]`
+
+  ```
+en-cours · 2004 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 d60278a5d] A5.4 — carte d'adresses : le MIF est le slot 7 (0x38), sequence 0x38/0x3B/0x3C
+ 15 files changed, 211 insertions(+), 23 deletions(-)
+ create mode 100644 reports/adresse-mif.json
+ create mode 100644 reports/rapport-adresse-mif.md
+d60278a5d A5.4 — carte d'adresses : le MIF est le slot 7 (0x38), sequence 0x38/0x3B/0x3C
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**UIF sur `reconfig_mgmt[2:0]`**, `reconfig_mif_*` = stream ; **MIF = slot 7 (0x38)**.\", \"**UIF sur `reconfig_mg … [448 caractères tronqués]`

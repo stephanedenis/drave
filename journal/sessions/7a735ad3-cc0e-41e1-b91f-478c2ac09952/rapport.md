@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 31.9 h |
-| Tours | 57 |
-| Messages | 812 |
-| Appels d'outils | 733 |
+| Durée | 32.0 h |
+| Tours | 58 |
+| Messages | 819 |
+| Appels d'outils | 738 |
 | Fichiers touchés | 13 |
-| Commandes | 636 |
+| Commandes | 641 |
 | Sous-agents | 0 |
-| Commits | 94 |
+| Commits | 96 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -137,6 +137,8 @@
 **Tour 56** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 57** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 58** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -2127,7 +2129,42 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 
 **Synthèse produite :**
 
-⏵ **Découverte clé** : l'UIF est piloté par `reconfig_mgmt_address[2:0]` (slot `arb_mif`), et `reconfig_mif_*` est le **stream** — je consigne
+⏵ Round 53 : **l'UIF est piloté par `reconfig_mgmt_address[2:0]`** — le `reconfig_mif_*` est le stream
+
+**Les connexions internes** (dans le `generate if(enable_mif == 1)`) :
+
+| port interne | connecté à |
+|---|---|
+| `mif_reconfig_address` | **`reconfig_mgmt_address[2:0]`** |
+| `mif_reconfig_write/read` | `reconfig_mgmt_write/read & r_decode[arb_mif]` |
+| `mif_reconfig_readdata` | `blk2mgmt_readdata[arb_mif]` |
+| **`mif_stream_*`** | **`reconfig_mif_*`** (le stream du top) |
+| `mif_base_*` | le basic |
+
+**Ce que cela change** : l'**UIF** (LCH/PCH/STATUS/OFFSET/DATA) se pilote par les **3 bits bas de `reconfig_mgmt_address`**, avec le slot d'arbitre **`arb_mif`**. Le **`reconfig_mif_*`** du top est le **stream** (le stockage du flux) — mes lectures MIF lisaient donc le **stockage**, qui rend 0 sans flux initialisé.
+
+**L'accès registre est le `reconfig_mgmt`** — un chemin que je n'ai jamais utilisé pour la MIF (mes accès `reconfig_mgmt` `0x61`/`0x63`/`0x22` visaient d'autres slots).
+
+**La suite** :
+1. **extraire `width_awa`** et la valeur de `arb_mif` (l'indice du slot MIF dans l'adresse 7 bits) ;
+2. **piloter le FSM sur `reconfig_mgmt`** : écrire LCH, OFFSET, lire DATA ;
+3. **tester** la lecture d'un registre PMA connu.
+
+**Commité** (`2195107da`, amendé) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** — la chaîne est maintenant complète : **MIF activée → UIF = `reconfig_mgmt[2:0]` → séquence LCH/OFFSET/DATA** ; il reste à extraire le slot et à l'implémenter.
+
+### Tour 58 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*5 appels d'outils.* Actions notables :
+
+- bash — Extract decoder constants for the MIF slot
+- bash — Read the INDEX_XR constants
+- bash — Write the address map fiche and update the state
+- bash — Trim and commit the address map
+- bash — Trim and amend the commit
+
+**Synthèse produite :**
+
+⏵ **Carte d'adresses complète** : le MIF est le **slot 7 → 0x38** (`INDEX_XR_MIF=7 << 3`) — la séquence est 0x38/0x3B/0x3C
 
 ## 3. Travail accompli
 
@@ -2191,7 +2228,7 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 596 autres
+- … et 601 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -2429,6 +2466,8 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re

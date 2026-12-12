@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-11",
+  "source": "alt_e40_e_reco/alt_e40_e_reco/alt_xcvr_reconfig_h.sv (lignes 25-47)",
+  "constantes": {"W_XR_FEATURE_LADDR": 3, "INDEX_XR_OFFSET": 0, "INDEX_XR_ANALOG": 1, "INDEX_XR_DIRECT": 4, "INDEX_XR_MIF": 7, "INDEX_XR_END": 10},
+  "bases": {"OFFSET": "0x00 (0<<3)", "ANALOG": "0x08 (1<<3)", "DIRECT": "0x20 (4<<3)", "MIF": "0x38 (7<<3)"},
+  "sequence_mif": ["reconfig_mgmt_address = 0x38 (LCH, 3 bits bas = 0) : ecrire le canal logique", "reconfig_mgmt_address = 0x3B (OFFSET, 3 bits bas = 3) : ecrire l'offset", "reconfig_mgmt_address = 0x3C (DATA, 3 bits bas = 4) : lire la donnee", "attendre done (via le statut 0x3A)"],
+  "constat": "le slot MIF est l'indice 7, soit l'adresse 0x38 (7<<3) dans reconfig_mgmt ; les 3 bits bas selectionnent le registre UIF (LCH 0, PCH 1, STATUS 2, OFFSET 3, DATA 4)",
+  "interpretation": "nos acces 0x61/0x63/0x22 visaient d'autres slots (10-12) ; l'acces MIF correct est 0x38-0x3C",
+  "suite": "piloter le FSM sur 0x38/0x3B/0x3C et lire un registre PMA (offset PMA)"
+}

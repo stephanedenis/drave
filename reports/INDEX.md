@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **946 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **947 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -62,6 +62,7 @@
 | [rapport-a83c-ctx.md](rapport-a83c-ctx.md) | A8.3c.1 — le signe du mélange ne dépend pas de la taille du contexte |
 | [rapport-a83c-lot.md](rapport-a83c-lot.md) | A8.3c — le lot n'est pas neutre : la « non-monotonie » du KV était un effet de chemin |
 | [rapport-a83d-lot-threads.md](rapport-a83d-lot-threads.md) | A8.3d — le lot n'est pas les threads : l'écart de 1,90 % survit à 1 thread |
+| [rapport-adresse-mif.md](rapport-adresse-mif.md) | Carte d'adresses du contrôleur : le MIF est le slot 7 (0x38) |
 | [rapport-agent-local-qwen3.md](rapport-agent-local-qwen3.md) | L'agent local — Qwen3-30B-A3B pilote DSH : 5/5 outils, 3,2× plus vite que la frontière |
 | [rapport-agent-local-windows.md](rapport-agent-local-windows.md) | Le client Windows — le TUI DSH sur la LAN, le modèle sur Hauru |
 | [rapport-aiguille-topk.md](rapport-aiguille-topk.md) | Rapport — l'attention creuse perd-elle l'information ? (aiguille × `--attn-topk`) |
