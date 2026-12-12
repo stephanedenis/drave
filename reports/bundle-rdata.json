@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-12",
+  "source": "alt_e40_e_reco/alt_e40_e_reco/sv_reconfig_bundle_to_basic.sv (lignes 84-87)",
+  "mapping": "native_reconfig_readdata[pi*16 +: 16] = reconfig_from_xcvr[pi*w_bundle_from_xcvr +: 16] ; pif_testbus = [+16 +: 24]",
+  "constat": "le readdata natif de chaque interface (16 bits) est directement extrait du bundle reconfig_from_xcvr ; rien n'est fabrique",
+  "consequence": "reco_rdata = 16 bits venant du PMA/transceiver ; si 0x104 revient, c'est que le PMA renvoie 0x0104 sur son port reconfig readdata",
+  "interpretation": "le probleme est donc cote PMA : soit le registre cible n'est pas celui attendu, soit le PMA renvoie un statut faute de calibration/refclk, soit le bus reconfig_from_xcvr est mal connecte",
+  "reserves": ["W_S5_RECONFIG_BUNDLE_FROM_XCVR = 48 bits par interface (16 readdata + 24 testbus + 8 autres)", "le PMA peut avoir besoin d'etre calibre", "l'offset 5 bits limite l'acces aux 32 premiers registres"],
+  "suite": "verifier le registre cible du PMA (offset 5 bits) et l'etat de calibration, ou utiliser l'acces direct (0x20)"
+}

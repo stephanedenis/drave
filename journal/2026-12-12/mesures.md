@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (20)
+## Commits du jour (22)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -28,16 +28,19 @@
 | 12:16 | `e0f4f91a0` | A5.4 — les offsets 5 bits valides (0x00, 0x08, 0x10) rendent aussi 0x104 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 | 12:27 | `1a1562376` | A5.4 — reg_rwdata capture reco_rdata seulement au compte RECO_READ_CAPTURE_COUNT | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 | 12:33 | `ec17f0aab` | A5.4 — RECO_READ_CAPTURE_COUNT = 3'd2 : la capture native se fait au compte 2 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
+| 12:37 | `0d81e22fc` | A5.4 — chaine de capture complete : compteur 6 -> capture a 2, waitrequest DATA | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
+| 12:40 | `03dec0d16` | A5.4 — le bundle confirme : native_reconfig_readdata = reconfig_from_xcvr[16 bits] | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 48.0 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 48.1 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
 - [reports/INDEX.md](../../reports/INDEX.md)
 - [reports/rapport-basic-map.md](../../reports/rapport-basic-map.md)
 - [reports/rapport-basic-readdata.md](../../reports/rapport-basic-readdata.md)
+- [reports/rapport-bundle-rdata.md](../../reports/rapport-bundle-rdata.md)
 - [reports/rapport-canaux.md](../../reports/rapport-canaux.md)
 - [reports/rapport-l2p.md](../../reports/rapport-l2p.md)
 - [reports/rapport-lock-confirm.md](../../reports/rapport-lock-confirm.md)
@@ -52,6 +55,7 @@
 - [reports/rapport-readdata-user.md](../../reports/rapport-readdata-user.md)
 - [reports/rapport-reco-capture.md](../../reports/rapport-reco-capture.md)
 - [reports/rapport-reco-count.md](../../reports/rapport-reco-count.md)
+- [reports/rapport-reco-full.md](../../reports/rapport-reco-full.md)
 - [reports/rapport-status-bits.md](../../reports/rapport-status-bits.md)
 - [reports/rapport-uif-ctrl-rd.md](../../reports/rapport-uif-ctrl-rd.md)
 - [reports/rapport-uif-ctrl.md](../../reports/rapport-uif-ctrl.md)

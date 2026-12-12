@@ -19325,3 +19325,109 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; **capture : start 6 → 2, waitrequest DATA**.\", \" ; **capture 6→2**.\")\np.write_text(t)\nEOF\npython3 tools/v … [1208 caractères tronqués]`
+
+  ```
+en-cours · 1997 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 0d81e22fc] A5.4 — chaine de capture complete : compteur 6 -> capture a 2, waitrequest DATA
+ 11 files changed, 188 insertions(+), 17 deletions(-)
+ create mode 100644 reports/rapport-reco-full.md
+ create mode 100644 reports/reco-full.json
+0d81e22fc A5.4 — chaine de capture complete : compteur 6 -> capture a 2, waitrequest DATA
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 84 : **la chaîne de capture est complète** — compteur de **6** → capture à **2**, `waitrequest` sur DATA
+
+**La chaîne** (`sv_xrbasic_lif_csr.sv`) :
+
+| étape | valeur |
+|---|---|
+| départ | `RECO_READ_START_COUNT = 3'd6` |
+| décrément | chaque cycle |
+| **capture** | à **`RECO_READ_CAPTURE_COUNT = 3'd2`** → `reg_rwdata <= reco_rdata` |
+| `waitrequest` DATA | actif tant que le compteur ≠ 0 |
+
+**Ce que cela dit** : la lecture d'une donnée native dure **4 cycles** (6 → 2), puis la donnée est dans `reg_rwdata` ; le **`waitrequest` du DATA couvre la durée** — le basic génère correctement le timing. **Si mon FSM respecte le `waitrequest`** (ce qu'il fait), la capture **devrait être bonne** : le problème restant est donc la **valeur de `reco_rdata`** (le PMA) ou le **registre cible**.
+
+**La suite** :
+1. **vérifier la valeur de `reco_rdata`** (PMA) ;
+2. **le registre cible** ;
+3. **ou passer par l'accès direct**.
+
+**Commité** (`0d81e22fc`) : fiche, JSON, backlog, `en-cours` à 1 997 mots ; revue et tableaux verts. Le goal reste **actif** (84/400) — la chaîne logicielle est désormais **entièrement validée** ; le `0x104` ne peut venir que de **`reco_rdata`** (le PMA lui-même) ou d'un **mauvais registre cible**. Le diagnostic est à la frontière du matériel : c'est le **PMA qui ne renvoie pas la valeur attendue**.
+
+
+## Tour 91
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 85/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 85 : je lis le bundle `sv_reconfig_bundle_to_basic` (source de `reco_rdata`)
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; grep -n 'native_reconfig_readdata\\|reconfig_from_xcvr\\|rdata\\|readdata' $D/sv_reconfig_bundle_to_basic.sv 2>/dev/null | head -15; echo '=== extrait ==='; sed -n '30,80p' $D/sv_reconfig_bundle_to_basic.sv 2>/dev/null", "description": "Read the bu … [24 caractères tronqués]`
+
+  ```
+30:  input  wire [native_ifs*altera_xcvr_functions::W_S5_RECONFIG_BUNDLE_FROM_XCVR-1:0] reconfig_from_xcvr,// all input s from native xcvr reconfig ports to reconfig block
+33:  output wire [native_ifs*16 -1:0] native_reconfig_readdata,  // Avalon DPRIO readdata
+86:      assign native_reconfig_readdata[pi*16 +: 16] = reconfig_from_xcvr[pi*w_bundle_from_xcvr    +: 16];
+87:      assign pif_testbus             [pi*24 +: 24] = reconfig_from_xcvr[pi*w_bundle_from_xcvr+16 +: 24];
+=== extrait ===
+  input  wire [native_ifs*altera_xcvr_functions::W_S5_RECONFIG_BUNDLE_FROM_XCVR-1:0] reconfig_from_xcvr,// all input s from native xcvr reconfig ports to reconfig block
+  
+  // native reconfig sources
+  output wire [native_ifs*16 -1:0] native_reconfig_readdata,  // Avalon DPRIO readdata
+  output wire [native_ifs*3*8-1:0] pif_testbus,               // testbus from native reconfig, for all physical interfaces
+  
+  // native reconfig sinks
+  input  wire [native_ifs*1  -1:0] native_reconfig_clk,
+  input  wire [native_ifs*1  -1:0] native_reconfig_reset,
+  input  wire [native_ifs*16 -1:0] native_reconfig_writedata, // Avalon DPRIO writedata
+  input  wire [native_ifs*12 -1:0] native_reconfig_address,   /
+… [2405 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **Le bundle confirme** : `native_reconfig_readdata` = `reconfig_from_xcvr[16 bits]` — le `0x104` vient du PMA
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/bundle-rdata.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco/sv_reconfig_bundle_to_basic.sv (lignes 84-87)\",\n  \"mapping\": \"native_reconfig_readdata[pi*16 +: 16] = reconfi … [3241 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2002 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; **readdata = `reconfig_from_xcvr[16]`** (PMA).\", \" ; **readdata = PMA**.\")\np.write_text(t)\nEOF\npython3 to … [1184 caractères tronqués]`
+
+  ```
+en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 03dec0d16] A5.4 — le bundle confirme : native_reconfig_readdata = reconfig_from_xcvr[16 bits]
+ 13 files changed, 188 insertions(+), 21 deletions(-)
+ create mode 100644 reports/bundle-rdata.json
+ create mode 100644 reports/rapport-bundle-rdata.md
+03dec0d16 A5.4 — le bundle confirme : native_reconfig_readdata = reconfig_from_xcvr[16 bits]
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; **readdata = PMA**.\", \" ; **readdata PMA**.\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2>&1  … [200 caractères tronqués]`

@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **979 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **980 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -120,6 +120,7 @@
 | [rapport-budget-attention-allocation.md](rapport-budget-attention-allocation.md) | Où dépenser le budget d'attention — uniforme ou sur la moitié des couches ? (second ordre) |
 | [rapport-budget-decision.md](rapport-budget-decision.md) | Le budget d'une DÉCISION — deux monnaies, et la métrique du plan n'en voit qu'une |
 | [rapport-budget-kimi-k3.md](rapport-budget-kimi-k3.md) | Kimi-K3 Q4 : ce qu'un jeton lit vraiment, et ce que ça impose |
+| [rapport-bundle-rdata.md](rapport-bundle-rdata.md) | Le bundle confirme : `native_reconfig_readdata` = `reconfig_from_xcvr[16 bits]` |
 | [rapport-c2-recurrence.md](rapport-c2-recurrence.md) | C2 — la récurrence (boucle sur soi) : la boucle existe, elle est bornée… et elle DÉGRADE la lisibilité |
 | [rapport-c4-retard.md](rapport-c4-retard.md) | C4 — le prix d'un état en retard : **×633 pour UN pas**, et ce que ça impose à un ordonnanceur |
 | [rapport-c8-echelle.md](rapport-c8-echelle.md) | C8 à l'échelle : la courbe monte encore, mais plus de capacité NUIT — la limite est la donnée |

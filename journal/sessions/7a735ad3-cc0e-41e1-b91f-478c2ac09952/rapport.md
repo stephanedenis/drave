@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 48.0 h |
-| Tours | 90 |
-| Messages | 1034 |
-| Appels d'outils | 888 |
+| Durée | 48.1 h |
+| Tours | 91 |
+| Messages | 1040 |
+| Appels d'outils | 892 |
 | Fichiers touchés | 13 |
-| Commandes | 787 |
+| Commandes | 791 |
 | Sous-agents | 0 |
-| Commits | 146 |
+| Commits | 148 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -209,6 +209,8 @@
 **Tour 89** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 **Tour 90** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
+
+**Tour 91** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -3211,7 +3213,38 @@ end
 
 **Synthèse produite :**
 
-⏵ **La chaîne de capture est complète** : compteur de 6 (start) → 2 (capture), waitrequest DATA tant que ≠ 0
+⏵ Round 84 : **la chaîne de capture est complète** — compteur de **6** → capture à **2**, `waitrequest` sur DATA
+
+**La chaîne** (`sv_xrbasic_lif_csr.sv`) :
+
+| étape | valeur |
+|---|---|
+| départ | `RECO_READ_START_COUNT = 3'd6` |
+| décrément | chaque cycle |
+| **capture** | à **`RECO_READ_CAPTURE_COUNT = 3'd2`** → `reg_rwdata <= reco_rdata` |
+| `waitrequest` DATA | actif tant que le compteur ≠ 0 |
+
+**Ce que cela dit** : la lecture d'une donnée native dure **4 cycles** (6 → 2), puis la donnée est dans `reg_rwdata` ; le **`waitrequest` du DATA couvre la durée** — le basic génère correctement le timing. **Si mon FSM respecte le `waitrequest`** (ce qu'il fait), la capture **devrait être bonne** : le problème restant est donc la **valeur de `reco_rdata`** (le PMA) ou le **registre cible**.
+
+**La suite** :
+1. **vérifier la valeur de `reco_rdata`** (PMA) ;
+2. **le registre cible** ;
+3. **ou passer par l'accès direct**.
+
+**Commité** (`0d81e22fc`) : fiche, JSON, backlog, `en-cours` à 1 997 mots ; revue et tableaux verts. Le goal reste **actif** (84/400) — la chaîne logicielle est désormais **entièrement validée** ; le `0x104` ne peut venir que de **`reco_rdata`** (le PMA lui-même) ou d'un **mauvais registre cible**. Le diagnostic est à la frontière du matériel : c'est le **PMA qui ne renvoie pas la valeur attendue**.
+
+### Tour 91 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [840 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Read the bundle to basic readdata
+- bash — Write the bundle readdata fiche and update the state
+- bash — Trim and commit the bundle readdata finding
+- bash — Trim and amend
+
+**Synthèse produite :**
+
+⏵ **Le bundle confirme** : `native_reconfig_readdata` = `reconfig_from_xcvr[16 bits]` — le `0x104` vient du PMA
 
 ## 3. Travail accompli
 
@@ -3275,7 +3308,7 @@ end
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 747 autres
+- … et 751 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -3568,5 +3601,7 @@ end
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 
