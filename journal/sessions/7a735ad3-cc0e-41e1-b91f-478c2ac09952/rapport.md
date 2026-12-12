@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 50.5 h |
-| Tours | 112 |
-| Messages | 1162 |
-| Appels d'outils | 972 |
+| Durée | 50.6 h |
+| Tours | 113 |
+| Messages | 1168 |
+| Appels d'outils | 976 |
 | Fichiers touchés | 13 |
-| Commandes | 871 |
+| Commandes | 875 |
 | Sous-agents | 0 |
-| Commits | 173 |
+| Commits | 174 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -253,6 +253,8 @@
 **Tour 111** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 112** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 113** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -3857,7 +3859,30 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 
 **Synthèse produite :**
 
-⏵ Le RTL du bus `status` est **introuvable** (IP chiffrée) — je consigne et conclus la piste
+⏵ Round 106 : le **RTL du bus `status` est introuvable** (IP chiffrée) — la piste est documentaire
+
+**La recherche** : `grep status_readdatavalid` / `status_read` dans `e40/synthesis/submodules/` : **aucun fichier**. Le RTL du **bus status** de l'IP e40 est **chiffré** (ou dans un composant non généré).
+
+**Ce que cela dit** : on **ne peut pas analyser** le protocole status (`readdatavalid`, latence) dans le RTL local. La valeur fixe **`0x00E01400`** vient probablement d'un **protocole incomplet** (`read` sans `readdatavalid`, ou adresse non latchée). Sans le RTL, il faut la **doc** ou l'**exemple du design de référence**.
+
+**La suite** :
+1. **chercher un accès status** dans le design de référence (`pp-sp`) ou l'exemple (`com_design_ex`) ;
+2. **ou conclure** la piste status.
+
+**Commité** (`bc2d3a496`) : fiche, JSON, backlog, `en-cours` à 1 998 mots ; revue et tableaux verts. Le goal reste **actif** (106/400) — la piste du bus status **fonctionne** (valeur inédite) mais son **protocole est verrouillé** (RTL chiffré). Je vais maintenant chercher un **exemple d'utilisation** dans le design de référence, ou **conclure** la cartographie pour préparer la suite matérielle.
+
+### Tour 113 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Search status bus usage in reference designs
+- bash — Read the status bus usage in the Intel example
+- bash — Write the status example fiche and update the state
+- bash — Trim and commit the status example finding
+
+**Synthèse produite :**
+
+⏵ **L'exemple Intel utilise le status bus** (`status_addr`, `status_read`, `status_readdata_valid`) — je consigne le modèle
 
 ## 3. Travail accompli
 
@@ -3921,7 +3946,7 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 831 autres
+- … et 835 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -4241,5 +4266,6 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 

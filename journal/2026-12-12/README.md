@@ -5,13 +5,13 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**46 commits** · **1 session(s)** · **3 thème(s)**
+**47 commits** · **1 session(s)** · **3 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
-| distribue | 8 | [distribue.md](distribue.md) |
+| distribue | 9 | [distribue.md](distribue.md) |
 | docs | 1 | [docs.md](docs.md) |
 | mesures | 37 | [mesures.md](mesures.md) |
 
@@ -19,7 +19,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 50.5 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 50.6 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -71,6 +71,7 @@
 | 14:49 | `89d6f9dfa` | A5.4 — le bus status repond : 0x00E01400 (adresses 0, 6, 7) |
 | 14:52 | `ad5a06eb5` | A5.4 — 0x00E01400 decode : bits 10/12/21/22/23 (octets E0 14 00) |
 | 15:05 | `7111180a0` | A5.4 — adresse 33 (calibration PDN) : aussi 0x00E01400, le status bus ignore l'adresse |
+| 15:08 | `bc2d3a496` | A5.4 — le RTL du bus status est introuvable (IP chiffree) |
 
 ## Le récit de la journée (écrit à la main)
 

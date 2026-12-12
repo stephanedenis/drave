@@ -21210,3 +21210,104 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; **status : 0x00E01400** ; RTL status introuvable.\", \" ; **status : 0x00E01400**.\")\np.write_text(t)\nEOF\npy … [1072 caractères tronqués]`
+
+  ```
+en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 bc2d3a496] A5.4 — le RTL du bus status est introuvable (IP chiffree)
+ 11 files changed, 146 insertions(+), 17 deletions(-)
+ create mode 100644 reports/rapport-status-rtl.md
+ create mode 100644 reports/status-rtl.json
+bc2d3a496 A5.4 — le RTL du bus status est introuvable (IP chiffree)
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 106 : le **RTL du bus `status` est introuvable** (IP chiffrée) — la piste est documentaire
+
+**La recherche** : `grep status_readdatavalid` / `status_read` dans `e40/synthesis/submodules/` : **aucun fichier**. Le RTL du **bus status** de l'IP e40 est **chiffré** (ou dans un composant non généré).
+
+**Ce que cela dit** : on **ne peut pas analyser** le protocole status (`readdatavalid`, latence) dans le RTL local. La valeur fixe **`0x00E01400`** vient probablement d'un **protocole incomplet** (`read` sans `readdatavalid`, ou adresse non latchée). Sans le RTL, il faut la **doc** ou l'**exemple du design de référence**.
+
+**La suite** :
+1. **chercher un accès status** dans le design de référence (`pp-sp`) ou l'exemple (`com_design_ex`) ;
+2. **ou conclure** la piste status.
+
+**Commité** (`bc2d3a496`) : fiche, JSON, backlog, `en-cours` à 1 998 mots ; revue et tableaux verts. Le goal reste **actif** (106/400) — la piste du bus status **fonctionne** (valeur inédite) mais son **protocole est verrouillé** (RTL chiffré). Je vais maintenant chercher un **exemple d'utilisation** dans le design de référence, ou **conclure** la cartographie pour préparer la suite matérielle.
+
+
+## Tour 113
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 107/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 107 : je cherche un accès `status` dans le design de référence (`pp-sp`) pour comprendre le protocole
+
+- **bash** `{"command": "ls /tmp/pp-sp/ 2>/dev/null | head -5; grep -rn 'status_read\\|status_address' /tmp/pp-sp/ 2>/dev/null | head -8; echo '=== status dans l exemple com_design_ex ==='; grep -rln 'status_read' ~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/ 2>/dev/null | head -5", "description":  … [47 caractères tronqués]`
+
+  ```
+constraints
+hdl
+ip_cores
+project
+qsys
+=== status dans l exemple com_design_ex ===
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/alt_e40_tx_top_sv/alt_e40_tx_top_sv.v
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/alt_e40_avalon_top_sv/alt_e40_avalon_top_sv.v
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/alt_e40_top_siv/alt_e40_top_siv.v
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/alt_e40_rx_top_sv/alt_e40_rx_top_sv.v
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/alt_e40_tx_top_siv/alt_e40_tx_top_siv.v
+  ```
+
+### 🤖 Assistant
+
+⏵ Le design de référence **n'utilise pas** le status bus ; l'exemple Intel (`alt_e40_top_siv`) l'utilise — je lis son câblage
+
+- **bash** `{"command": "E=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/alt_e40_top_siv/alt_e40_top_siv.v; grep -n 'status_' $E | head -10; echo '=== contexte ==='; grep -n 'status_address\\|status_read\\|status_readdata' $E | head -6", "description": "Read the status bus usage in the Intel example … [2 caractères tronqués]`
+
+  ```
+92:wire [15:0] status_addr;
+93:wire status_read,status_write,status_readdata_valid_e40;
+94:wire [31:0] status_readdata_e40, status_writedata;
+155:    .status_addr(status_addr),
+156:    .status_read(status_read),
+157:    .status_write(status_write),
+158:    .status_writedata(status_writedata),
+159:    .status_readdata(status_readdata_e40),
+160:    .status_readdata_valid(status_readdata_valid_e40),
+177:wire [31:0] status_readdata_pc;
+=== contexte ===
+93:wire status_read,status_write,status_readdata_valid_e40;
+94:wire [31:0] status_readdata_e40, status_writedata;
+156:    .status_read(status_read),
+159:    .status_readdata(status_readdata_e40),
+160:    .status_readdata_valid(status_readdata_valid_e40),
+177:wire [31:0] status_readdata_pc;
+  ```
+
+### 🤖 Assistant
+
+⏵ **L'exemple Intel utilise le status bus** (`status_addr`, `status_read`, `status_readdata_valid`) — je consigne le modèle
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/status-exemple.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"source\": \"intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/alt_e40_top_siv/alt_e40_top_siv.v (lignes 92-160)\",\n  \"modele_intel\": {\n    \"sta … [3260 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2003 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; exemple Intel = `readdata_valid`.\", \"\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2>&1 | head … [1197 caractères tronqués]`
