@@ -1,6 +1,6 @@
 # Synthèse 40G : logiciel validé de bout en bout, verrou matériel identifié
 
-> **Le chiffre.** 98 rounds de traçage : la **MIF** est activée, l'**UIF** décodé, le **slot 7**
+> **Le chiffre.** 113 rounds de traçage : la **MIF** est activée, l'**UIF** décodé, le **slot 7**
 > (`0x38`-`0x3C`) confirmé, le **GO** (`0x3A = 0x6`), le **busy au bit 8**, la **capture 6 → 2**, le
 > **câblage** vérifié. Et une mesure : le PMA rend **`0x2840`** (global, indépendant du canal et de
 > l'offset), **`PLL_LOCKED = 0`**.

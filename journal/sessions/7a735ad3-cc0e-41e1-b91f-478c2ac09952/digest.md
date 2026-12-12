@@ -21747,3 +21747,112 @@ le **MIF est mort au contrôleur** ; le Qsys génère des **séquences MIF** (PM
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**A5.4 — diagnostic complet.** \", \"**A5.4 — diagnostic complet.**\")\np.write_text(t)\nq = pathlib.Path(\"docs/p … [989 caractères tronqués]`
+
+  ```
+roadmap OK
+  en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+ 11 files changed, 145 insertions(+), 22 deletions(-)
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 112 : **roadmap mise à jour** — diagnostic logiciel complet, **blocage matériel**
+
+**La mise à jour** : la roadmap (ligne A5.4) porte désormais le **diagnostic final** — le **contrôleur `0x2840`** et le **bus status `0x00E01400`**, **tous deux sans ID ni verrou** → **blocage matériel** (refclk/calibration), avec la synthèse en lien.
+
+**Le bilan du diagnostic** :
+- **logiciel validé** : MIF activée, UIF décodé, slot 7, séquence GO, busy bit 8, capture, offset 5 bits, câblage, refclk câblé/contraint ;
+- **deux voies indépendantes** confirment : `0x2840` (reconfig) et `0x00E01400` (status), **ni ID, ni verrou, ni PLL locked** ;
+- **toutes les causes logicielles sont éliminées** — le blocage est **matériel**.
+
+**La suite** :
+1. **vérification physique du refclk** (AC-coupling, VCCR, niveau) ;
+2. **calibration PDN** ;
+3. **autre carte / design de référence**.
+
+**Commité** (`e539f59d6`, amendé) : roadmap et `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** (112/400) — l'**état est propre et honnête** : le programme 40G est **bloqué matériellement**, le diagnostic est **complet et documenté**, et la suite nécessite une **intervention physique** (scope, calibration, ou carte de rechange).
+
+
+## Tour 119
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 113/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 113 : je vérifie le journal du jour et l'état des livrables (consolidation)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ls journal/2026-12-12/ 2>/dev/null; echo '---'; git status --short | head -8; echo '--- rapport synthese ---'; head -12 reports/rapport-synthese-40g.md", "description": "Check the journal and repository state"}`
+
+  ```
+distribue.md
+docs.md
+mesures.md
+README.md
+---
+ M AGENTS.md
+ M docs/methode/panini-nipada.md
+ M tools/docwatch
+ m tools/structures
+--- rapport synthese ---
+# Synthèse 40G : logiciel validé de bout en bout, verrou matériel identifié
+
+> **Le chiffre.** 98 rounds de traçage : la **MIF** est activée, l'**UIF** décodé, le **slot 7**
+> (`0x38`-`0x3C`) confirmé, le **GO** (`0x3A = 0x6`), le **busy au bit 8**, la **capture 6 → 2**, le
+> **câblage** vérifié. Et une mesure : le PMA rend **`0x2840`** (global, indépendant du canal et de
+> l'offset), **`PLL_LOCKED = 0`**.
+>
+> **Ligne de roadmap** : A5.4 · **JSON** : [`synthese-40g.json`](synthese-40g.json).
+
+## 1. Ce qui est validé
+
+| élément | état |
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && head -20 journal/2026-12-12/mesures.md 2>/dev/null; echo '--- taille ---'; wc -l journal/2026-12-12/mesures.md 2>/dev/null", "description": "Read the journal measures"}`
+
+  ```
+# 2026-12-12 — Campagnes et mesures
+
+> **Généré** par `tools/journal_auto.py` (sources : git + `journal/sessions/`).
+> Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
+> Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
+
+## Commits du jour (40)
+
+| heure | commit | fait | fichiers |
+|---|---|---|---|
+| 09:16 | `50545e4ca` | A5.4 — bases PMA et table L2P : l'offset 0x22 est une adresse valide du canal 0 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+7) |
+| 09:53 | `cac41ddbe` | A5.4 — DEBLOCAGE : uif_ctrl=1 (GO 0x3A=0x6) debloque la lecture PMA (0x104) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+9) |
+| 10:06 | `dc573a9d8` | A5.4 — offsets distincts (0x00, 0x10, 0x100) rendent la meme valeur 0x104 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+9) |
+| 10:10 | `7c84db746` | A5.4 — carte du basic decodee : mutex/LCH/PCH/status-control/offset/data | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+9) |
+| 10:17 | `f7ce2c6f8` | A5.4 — uif_mif_mode : 00 auto-stream, 01 manual, 1x raw ; notre correctif = 01 (bon mode) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+9) |
+| 10:24 | 
+… [795 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 113 : je mets à jour la synthèse (98 → 113 rounds) et je commite la consolidation
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/98 rounds de traçage/113 rounds de traçage/' reports/rapport-synthese-40g.md && grep -n 'rounds de traçage' reports/rapport-synthese-40g.md; python3 - <<'EOF'\nimport json, pathlib\np = pathlib.Path(\"reports/synthese-40g.j … [734 caractères tronqués]`
+
+  ```
+3:> **Le chiffre.** 113 rounds de traçage : la **MIF** est activée, l'**UIF** décodé, le **slot 7**
+json OK
+  en-cours · 2002 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**A5.4 — diagnostic complet (113 rounds).**\", \"**A5.4 — 113 rounds.**\")\np.write_text(t)\nEOF\npython3 tools/ve … [875 caractères tronqués]`

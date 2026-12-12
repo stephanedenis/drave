@@ -9,11 +9,11 @@
 | heure | commit | fait | fichiers |
 |---|---|---|---|
 | 10:55 | `e1e393c19` | A5.4 — la machine d'etats du basic_acq : 16 etats (verrou, LCH, offset, data) | `en-cours.md`, `README.md`, `distribue.md` (+10) |
-| 15:44 | `e539f59d6` | A5.4 — roadmap : diagnostic logiciel complet, blocage materiel | `en-cours.md`, `README.md`, `distribue.md` (+7) |
+| 15:44 | `d5de5ca6c` | A5.4 — roadmap : diagnostic logiciel complet, blocage materiel | `en-cours.md`, `roadmap.md`, `README.md` (+8) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 51.2 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 51.3 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
