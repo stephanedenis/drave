@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (14)
+## Commits du jour (15)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -22,6 +22,7 @@
 | 11:11 | `9bb4648d5` | A5.4 — la capture de la donnee se fait dans ST_CHECK_CTRLLOCK, le chemin est correct | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 | 11:24 | `ec9cb4143` | A5.4 — le native_readdata vient du bundle reconfig_from_xcvr (PMA) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 | 11:31 | `01294dda8` | A5.4 — SV_XR_STATUS_PLL_LOCKED_OFST = 2 : le bit 2 de 0x104 est le PLL locked | `en-cours.md`, `README.md`, `distribue.md` (+9) |
+| 11:57 | `5e5c5a763` | A5.4 — le STATUS renvoie uif_ctrl_rd : 0x104 reflete notre controle, pas le PMA | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 
 ## Sessions actives ce jour
 
@@ -42,6 +43,7 @@
 - [reports/rapport-read-capture.md](../../reports/rapport-read-capture.md)
 - [reports/rapport-readdata-user.md](../../reports/rapport-readdata-user.md)
 - [reports/rapport-status-bits.md](../../reports/rapport-status-bits.md)
+- [reports/rapport-uif-ctrl-rd.md](../../reports/rapport-uif-ctrl-rd.md)
 - [reports/rapport-uif-ctrl.md](../../reports/rapport-uif-ctrl.md)
 - [reports/rapport-uif-modes.md](../../reports/rapport-uif-modes.md)
 

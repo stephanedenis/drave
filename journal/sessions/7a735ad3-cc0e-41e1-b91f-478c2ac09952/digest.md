@@ -18663,3 +18663,107 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" : reflet de `uif_ctrl` (notre GO), pas du PMA.\", \" : reflet de `uif_ctrl`.\")\np.write_text(t)\nEOF\npython3 to … [1274 caractères tronqués]`
+
+  ```
+en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 5e5c5a763] A5.4 — le STATUS renvoie uif_ctrl_rd : 0x104 reflete notre controle, pas le PMA
+ 13 files changed, 171 insertions(+), 22 deletions(-)
+ create mode 100644 reports/rapport-uif-ctrl-rd.md
+ create mode 100644 reports/uif-ctrl-rd.json
+5e5c5a763 A5.4 — le STATUS renvoie uif_ctrl_rd : 0x104 reflete notre controle, pas le PMA
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 77 : **le STATUS renvoie `uif_ctrl_rd`** — le `0x104` reflète **notre propre contrôle**, pas le PMA !
+
+**La formule** (`alt_xreconf_uif.sv`, ligne 216) : la lecture STATUS rend `{{22{1'b0}}, status_reg, {4{1'b0}}, uif_ctrl_rd, {2{1'b0}}}` :
+- `status_reg` = bits 7:6 (`int_status_error`, `uif_busy`) ;
+- **`uif_ctrl_rd` = bits 1:0** (= `uif_ctrl`, écrit par `writedata[3:2]`) ;
+- notre **GO `0x3A = 0x6`** → `writedata[3:2] = 1` → **`uif_ctrl = 1`**.
+
+**Ce que cela dit** : **`0x104` n'est PAS la lecture du registre PMA** — c'est le **reflet du registre de contrôle/statut de l'UIF**, auquel **notre propre GO contribue** ! Et la lecture DATA renvoie le **même mot** car l'opération **n'a pas produit de donnée**. C'est une **explication cohérente** des zéros constants depuis le début.
+
+**Les réserves** : le **décalage exact** de `uif_ctrl_rd` (bits 1:0) ne colle pas au bit 2 — il faut vérifier **`RECONFIG_USER_CTRL_WIDTH`** ; les deux lectures passent par `uif_rdata`.
+
+**La suite** :
+1. **vérifier `RECONFIG_USER_CTRL_WIDTH`** et la formule exacte ;
+2. **lire un registre PMA en mode PHYS** (`READ_PHY_CH`) pour **éviter le statut de l'UIF**.
+
+**Commité** (`5e5c5a763`) : fiche, JSON, backlog, `en-cours` à 1 998 mots ; revue et tableaux verts. Le goal reste **actif** (77/400) — le `0x104` est enfin **démystifié** : c'est le miroir de notre propre `uif_ctrl`, ce qui signifie que **le PMA n'a jamais été réellement lu**. La prochaine étape est de passer en **mode PHYS** pour contourner ce statut.
+
+
+## Tour 84
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 78/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 78 : je lis le mode `READ_PHY_CH` (lecture 0x39) et `ph_readdata` du chemin physique
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; sed -n '160,200p' $D/alt_xreconf_uif.sv; echo '=== ctrl_phreaddata ==='; grep -n 'ph_readdata\\|ctrl_phreaddata\\|READ_PHY_CH' $D/alt_xreconf_basic_acq.sv | head -8", "description": "Read the physical channel mode"}`
+
+  ```
+begin
+            illegal_addr_error <= 1'b0;         
+            if (user_reconfig_read && !uif_busy)
+              begin
+             uif_go <= 1'b1;
+             uif_mode[MODE_OPCODE_LEN-1:0] <= READ_PHY_CH;
+              end
+            else
+              uif_go <= 1'b0;
+         end
+           default:  
+         begin
+            uif_go <= 1'b0;
+            if (user_reconfig_write | user_reconfig_read)
+              begin
+		 illegal_addr_error <= 1'b1; // assert the error if address is other than, lch, offset, control/status pch and data 
+		 
+             // synopsys translate_off
+             $display ("Illegal operation to reserved address %h", user_reconfig_address);
+             $display ("Time: %0t  Instance: %m", $time);
+             // synopsys translate_on
+              end
+         end // case: default
+         endcase // case (user_reconfig_address)
+      end // else: !if(reset)
+     end // always @ (posedge reconfig_clk or posedge reset)
+
+
+
+
+// Memory Mapped Read Interface - READ logic
+ //------------------------------------------------------------------
+   // Address reg     | read is allowed
+   //-----------------|------------------------------------------------
+… [851 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **Le PCH (0x39) = `READ_PHY_CH` renvoie le mapping {pif, pch}**, pas la donnée — je consigne le chemin physique
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/phy-ch.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco/alt_xreconf_uif.sv (lignes 160-167, 195-200) + alt_xreconf_basic_acq.sv (lignes 286, 459, 562)\",\n  \"mode_pch\": \"LAD … [3337 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2006 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; **PCH = mapping {pif,pch}**, pas la donnée.\", \" ; **PCH = mapping**.\")\nt = t.replace(\"**basic_acq** ; \",  … [1175 caractères tronqués]`

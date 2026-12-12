@@ -8,13 +8,13 @@
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
 | Durée | 47.4 h |
-| Tours | 83 |
-| Messages | 995 |
-| Appels d'outils | 863 |
+| Tours | 84 |
+| Messages | 1000 |
+| Appels d'outils | 866 |
 | Fichiers touchés | 13 |
-| Commandes | 762 |
+| Commandes | 765 |
 | Sous-agents | 0 |
-| Commits | 137 |
+| Commits | 138 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -195,6 +195,8 @@
 **Tour 82** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 **Tour 83** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
+
+**Tour 84** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -3001,7 +3003,34 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 
 **Synthèse produite :**
 
-⏵ **Piste décisive** : le STATUS renvoie `uif_ctrl_rd` aux bits 1:0 — le bit 2 de `0x104` est notre `uif_ctrl=1` (`0x6`), pas une donnée PMA !
+⏵ Round 77 : **le STATUS renvoie `uif_ctrl_rd`** — le `0x104` reflète **notre propre contrôle**, pas le PMA !
+
+**La formule** (`alt_xreconf_uif.sv`, ligne 216) : la lecture STATUS rend `{{22{1'b0}}, status_reg, {4{1'b0}}, uif_ctrl_rd, {2{1'b0}}}` :
+- `status_reg` = bits 7:6 (`int_status_error`, `uif_busy`) ;
+- **`uif_ctrl_rd` = bits 1:0** (= `uif_ctrl`, écrit par `writedata[3:2]`) ;
+- notre **GO `0x3A = 0x6`** → `writedata[3:2] = 1` → **`uif_ctrl = 1`**.
+
+**Ce que cela dit** : **`0x104` n'est PAS la lecture du registre PMA** — c'est le **reflet du registre de contrôle/statut de l'UIF**, auquel **notre propre GO contribue** ! Et la lecture DATA renvoie le **même mot** car l'opération **n'a pas produit de donnée**. C'est une **explication cohérente** des zéros constants depuis le début.
+
+**Les réserves** : le **décalage exact** de `uif_ctrl_rd` (bits 1:0) ne colle pas au bit 2 — il faut vérifier **`RECONFIG_USER_CTRL_WIDTH`** ; les deux lectures passent par `uif_rdata`.
+
+**La suite** :
+1. **vérifier `RECONFIG_USER_CTRL_WIDTH`** et la formule exacte ;
+2. **lire un registre PMA en mode PHYS** (`READ_PHY_CH`) pour **éviter le statut de l'UIF**.
+
+**Commité** (`5e5c5a763`) : fiche, JSON, backlog, `en-cours` à 1 998 mots ; revue et tableaux verts. Le goal reste **actif** (77/400) — le `0x104` est enfin **démystifié** : c'est le miroir de notre propre `uif_ctrl`, ce qui signifie que **le PMA n'a jamais été réellement lu**. La prochaine étape est de passer en **mode PHYS** pour contourner ce statut.
+
+### Tour 84 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [840 caractères tronqués]
+
+*3 appels d'outils.* Actions notables :
+
+- bash — Read the physical channel mode
+- bash — Write the PCH mode fiche and update the state
+- bash — Trim and commit the PCH mapping finding
+
+**Synthèse produite :**
+
+⏵ **Le PCH (0x39) = `READ_PHY_CH` renvoie le mapping {pif, pch}**, pas la donnée — je consigne le chemin physique
 
 ## 3. Travail accompli
 
@@ -3065,7 +3094,7 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 722 autres
+- … et 725 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -3349,5 +3378,6 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n 'fichiers / JSON' docs/pilotage/en-cours.md; sed -i 's/\*\*1456\*\*/**1457**/' docs/pilotage/en-co
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| \*\*972\*\* \/ \*\*1457\*\* |/| **973** \/ **1457** |/' docs/pilotage/en-cours.md && grep -n '
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n 'STATUS (0x3A)\|Prochaine action' docs/pilotage/backlog/A5.4-fpga.md | tail -3; python3 - <<'EOF' 
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 

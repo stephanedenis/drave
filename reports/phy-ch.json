@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-12",
+  "source": "alt_e40_e_reco/alt_e40_e_reco/alt_xreconf_uif.sv (lignes 160-167, 195-200) + alt_xreconf_basic_acq.sv (lignes 286, 459, 562)",
+  "mode_pch": "LADDR_XR_PCH (0x39) lu : si user_reconfig_read && !uif_busy -> uif_go=1, uif_mode=READ_PHY_CH (opcode 2) ; la valeur lue est uif_phreaddata",
+  "ph_readdata": "ph_readdata <= master_readdata quand opcode==READ_PHY_CH ; le basic renvoie {pif_number, pch_number} pour ADDR_XCVR_RECONFIG_BASIC_PHYSICAL_CHANNEL",
+  "constat": "le mode PCH ne lit pas une donnee PMA : il lit le mapping physique du canal (pif/pch). Ce n'est pas le registre DPRIO",
+  "interpretation": "pour lire un registre PMA il faut le mode READ_CH_ADD (0) avec l'offset, et lire DATA ; le PCH sert seulement a verifier le canal",
+  "reserves": ["le mode READ_CH_ADD passe par le basic qui peut renvoyer 0x104 (uif_ctrl)", "le statut de l'UIF (uif_ctrl_rd) pollue le STATUS", "l'operation DPRIO peut echouer silencieusement"],
+  "suite": "verifier RECONFIG_USER_CTRL_WIDTH, puis tenter une lecture DATA en verifiant le bit busy (bit 6) avant capture"
+}
