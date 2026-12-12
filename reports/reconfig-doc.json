@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-11",
+  "objet": "mode registre / carte MIF du alt_xcvr_reconfig (Stratix V)",
+  "sources": {"intel 654667 (technical-pdfs)": "403 / HTML 421 octets", "cdrdv2.intel.com 654667": "HTML 418 octets (anti-bot)", "manualzz (PHY IP UG)": "403 Cloudflare"},
+  "constat": "les guides du controleur de reconfiguration ne sont pas accessibles en ligne depuis cette machine",
+  "pistes_locales": ["le .sopcinfo du Qsys contient les parametres des composants (dont le reco)", "le RTL genere du reco (sv_reconfig_bundle_*) est en clair", "les MIF (channel/atxpll/map) sont deja decodees"],
+  "suite": "inspecter le .sopcinfo du e40 pour les parametres du reco, ou chercher un autre miroir du guide 654667"
+}

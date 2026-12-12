@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 30.4 h |
-| Tours | 44 |
-| Messages | 714 |
-| Appels d'outils | 665 |
+| Durée | 30.5 h |
+| Tours | 45 |
+| Messages | 723 |
+| Appels d'outils | 672 |
 | Fichiers touchés | 13 |
-| Commandes | 570 |
+| Commandes | 575 |
 | Sous-agents | 0 |
-| Commits | 73 |
+| Commits | 75 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -111,6 +111,8 @@
 **Tour 43** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 44** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 45** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -1666,7 +1668,42 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 
 **Synthèse produite :**
 
-⏵ La fin de la carte est **24 groupes identiques `0x3F`** — je complète la fiche et je consigne
+⏵ Round 40 : **la carte de reconfiguration est intégralement décodée** — 32 groupes, dont 24 × `0x3F`
+
+**La structure complète** de `reconfig_map_0.mif` (128 mots) :
+
+| opcode | groupes | masque | donnée |
+|---|---|---|---|
+| `0x2` | 1 | `0x1FFFFE1` | `0x3FFF3` |
+| `0x8` | 1 | `0x1FFFFE0` | `0x3FFF3` |
+| `0x9` | 1 | `0x1FFFFE0` | `0x3FFF3` |
+| `0xA` | 1 | `0x1FFFFE0` | `0x3FFF3` |
+| `0xB` | 4 | `0x418820` | `0x10C210` |
+| **`0x3F`** | **24** | `0x418820` | `0x10C210` |
+
+**L'interprétation** : les **24 derniers groupes sont tous identiques** — opcode `0x3F` (63 = `0b111111`), probablement un **canal global ou un broadcast** appliqué à tous les canaux. Les `0x2`/`0x8`/`0x9`/`0xA` sont des canaux individuels, les `0xB` (×4) aussi.
+
+**Ce qui est acquis** : la carte est **régulière** (groupes de 4, mot 3 nul), les opcodes sont **distincts**, et le fichier est une **carte de configuration par masque** — pas une table de registres à lire. Le lien avec les adresses MIF (`0x61`/`0x63`) reste à établir.
+
+**La suite** : relier la carte au **flux MIF** (les sections PMA/PCS du `channel.mif`), ou chercher le **mode registre** du `alt_xcvr_reconfig`. Si aucun mode registre n'existe, **rejouer la séquence MIF générée** est la seule voie sans Nios.
+
+**Commité** (`e062ebe32`) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** — le protocole de reconfiguration est maintenant entièrement cartographié (séquence + carte), ce qui est la base pour réveiller le PMA.
+
+### Tour 45 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*7 appels d'outils.* Actions notables :
+
+- web_search
+- bash — Download the reconfiguration controller guide
+- web_fetch
+- bash — Write the blocked docs fiche and update the state
+- bash — Apply the state update with exact substrings
+- bash — Trim and commit the blocked docs negative
+- bash — Fix the counters and amend
+
+**Synthèse produite :**
+
+⏵ Les docs Intel/manualzz sont bloqués (403/Cloudflare) ; je consigne ce négatif et la piste locale (`sopcinfo`)
 
 ## 3. Travail accompli
 
@@ -1730,7 +1767,7 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 530 autres
+- … et 535 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1951,4 +1988,6 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import json, pathlib p = pathlib.Path("reports/map-reconfig.json"); d = json.loads(p.rea
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/guides du contrôleur inaccessibles (403)\./guides inaccessibles (403)./' docs/pilotage/en-cours.
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n 'fichiers / JSON' docs/pilotage/en-cours.md; sed -i 's/| \*\*936\*\* \/ \*\*1420\*\* |/| **937** \
 
