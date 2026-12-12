@@ -18518,3 +18518,84 @@ en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| \\*\\*972\\*\\* \\/ \\*\\*1457\\*\\* |/| **973** \\/ **1457** |/' docs/pilotage/en-cours.md && grep -n 'fichiers / JSON' docs/pilotage/en-cours.md; python3 tools/verifie_en_cours.py 2>&1 | head -2; python3 tools/revue_doc … [232 caractères tronqués]`
+
+  ```
+92:| fichiers / JSON de résultats | **973** / **1457** | `reports/*.md` / `reports/*.json` |
+  en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+ create mode 100644 reports/status-bits.json
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 75 : **DÉCOUVERTE MAJEURE — `SV_XR_STATUS_PLL_LOCKED_OFST = 2`** : le bit 2 de `0x104` est le **PLL locked** !
+
+**Deux sources se recoupent** :
+- `sv_xrbasic_lif_csr.sv` (lignes 266-276) : le **status word** du basic (`plock_granted`, `reg_plock`, `reg_is_phys_addr`, `reg_write_incr`) et la **DATA** = `reg_rwdata` ;
+- `sv_xcvr_h.sv` (lignes 364-374) : les bits du **statut PMA** — `TX_DIGITAL_RESET = 0`, `RX_DIGITAL_RESET = 1`, **`PLL_LOCKED = 2`**, `PLL_LOCKED_FLAG = 3`, `UNUSED = 4`.
+
+**Ce que cela pourrait dire** : `0x104` = `0x0104` → **bit 8 + bit 2**. Si `0x104` est un **mot de statut PMA**, le **bit 2 = PLL locked = 1** : la PLL serait **verrouillée** — ce qui **contredirait `tls = 0`** et serait une **piste majeure** ! Sinon, le **bit 8 = `plock_granted`**.
+
+**Les réserves** : `0x104` est lu au **DATA** (`reg_rwdata`), **pas au STATUS** — la correspondance n'est pas directe ; le bit 2 pourrait être une donnée arbitraire ; il faut **relire le STATUS séparément** du DATA.
+
+**La suite** :
+1. **lire séparément** le STATUS (`0x3A`) et le DATA (`0x3C`) et comparer ;
+2. **chercher si le bit 2 = PLL locked** dans le registre de statut PMA.
+
+**Commité** (`5e4cb84e1`, amendé) : fiche, JSON, backlog, `en-cours` à 1 998 mots ; revue et tableaux verts. Le goal reste **actif** (75/400) — le `0x104` prend un **sens nouveau et prometteur** : la PLL du PMA pourrait en réalité **être verrouillée**, et c'est le `tls=0` de l'IP qui resterait à expliquer. C'est la piste la plus porteuse depuis le début du lien 40G.
+
+
+## Tour 82
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 76/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 76 : je lis séparément le STATUS (0x3A) et le DATA (0x3C) pour vérifier le bit 2 = PLL locked
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"ring_top.v\"); t = p.read_text()\nstart = t.index(\"    // --- sequence UIF\")\nend = t.index(\"    e40 u_e40 (\")\nnew = \"\"\"    // --- UIF : LCH, OFFSET 0x22, GO, lecture STATUS puis DATA ---\n    reg  [6:0] … [2683 caractères tronqués]`
+
+  ```
+FSM status+data OK
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+e81ecc139cc5ef27a831926d299a70c2  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'printf \"1-3.1 sd: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x029070 … [651 caractères tronqués]`
+
+  ```
+1-3.1 sd: programmed successfully
+VIR 8 = a5a50004
+VIR 9 = 00000104
+VIR 10 = 00000104
+  ```
+
+### 🤖 Assistant
+
+⏵ **STATUS = DATA = 0x104** — la même valeur aux deux registres ! Le 0x104 vient du chemin (verrou/statut), pas du registre de données
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/status-data.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"design\": \"FPGA-Stratix-V/work/e40 (FSM : LCH, OFFSET 0x22, GO 0x6, lecture STATUS 0x3A puis DATA 0x3C)\",\n  \"lectures\": {\"statut_ip\": \"0xA5A50004\",  … [3235 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+  File "<stdin>", line 4, in repl
+AssertionError: absent docs/pilotage/backlog/A5.4-fpga.md: '- **Prochaine action** : lire séparément STATUS (0'
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n 'STATUS (0x3A)\\|Prochaine action' docs/pilotage/backlog/A5.4-fpga.md | tail -3; python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/backlog/A5.4-fpga.md\"); t = p.read_text()\nold = \"- **Prochaine action** : … [1699 caractères tronqués]`

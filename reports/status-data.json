@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-12",
+  "design": "FPGA-Stratix-V/work/e40 (FSM : LCH, OFFSET 0x22, GO 0x6, lecture STATUS 0x3A puis DATA 0x3C)",
+  "lectures": {"statut_ip": "0xA5A50004", "val_DATA": "0x00000104", "statut_STATUS": "0x00000104"},
+  "constat": "le STATUS (0x3A) et le DATA (0x3C) rendent la MEME valeur 0x104 : les deux registres renvoient le meme contenu",
+  "interpretation": "la valeur 0x104 ne vient pas du registre de donnee mais du chemin : le STATUS du basic (plock_granted/reg_plock/reg_is_phys_addr/reg_write_incr) et le DATA renvoient 0x104, ce qui suggere que la lecture n'atteint pas le registre DPRIO et renvoie un statut constant",
+  "reserves": ["le STATUS et le DATA passent par la meme capture uif_rdata", "0x104 = bit 8 + bit 2 ; le bit 2 = PLL_LOCKED (piste) et le bit 8 = un statut", "le FSM peut lire trop tot (le DPRIO pas fini)"],
+  "suite": "verifier le timing de la lecture (attendre le waitrequest complet), ou la valeur du registre de statut PMA (0x22) separement"
+}

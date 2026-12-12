@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 47.1 h |
-| Tours | 81 |
-| Messages | 985 |
-| Appels d'outils | 857 |
+| Durée | 47.3 h |
+| Tours | 82 |
+| Messages | 991 |
+| Appels d'outils | 861 |
 | Fichiers touchés | 13 |
-| Commandes | 756 |
+| Commandes | 760 |
 | Sous-agents | 0 |
-| Commits | 135 |
+| Commits | 136 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -191,6 +191,8 @@
 **Tour 80** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 **Tour 81** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
+
+**Tour 82** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -2942,7 +2944,34 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 
 **Synthèse produite :**
 
-⏵ **Découverte majeure** : `SV_XR_STATUS_PLL_LOCKED_OFST = 2` — le bit 2 de `0x104` est le **PLL locked** !
+⏵ Round 75 : **DÉCOUVERTE MAJEURE — `SV_XR_STATUS_PLL_LOCKED_OFST = 2`** : le bit 2 de `0x104` est le **PLL locked** !
+
+**Deux sources se recoupent** :
+- `sv_xrbasic_lif_csr.sv` (lignes 266-276) : le **status word** du basic (`plock_granted`, `reg_plock`, `reg_is_phys_addr`, `reg_write_incr`) et la **DATA** = `reg_rwdata` ;
+- `sv_xcvr_h.sv` (lignes 364-374) : les bits du **statut PMA** — `TX_DIGITAL_RESET = 0`, `RX_DIGITAL_RESET = 1`, **`PLL_LOCKED = 2`**, `PLL_LOCKED_FLAG = 3`, `UNUSED = 4`.
+
+**Ce que cela pourrait dire** : `0x104` = `0x0104` → **bit 8 + bit 2**. Si `0x104` est un **mot de statut PMA**, le **bit 2 = PLL locked = 1** : la PLL serait **verrouillée** — ce qui **contredirait `tls = 0`** et serait une **piste majeure** ! Sinon, le **bit 8 = `plock_granted`**.
+
+**Les réserves** : `0x104` est lu au **DATA** (`reg_rwdata`), **pas au STATUS** — la correspondance n'est pas directe ; le bit 2 pourrait être une donnée arbitraire ; il faut **relire le STATUS séparément** du DATA.
+
+**La suite** :
+1. **lire séparément** le STATUS (`0x3A`) et le DATA (`0x3C`) et comparer ;
+2. **chercher si le bit 2 = PLL locked** dans le registre de statut PMA.
+
+**Commité** (`5e4cb84e1`, amendé) : fiche, JSON, backlog, `en-cours` à 1 998 mots ; revue et tableaux verts. Le goal reste **actif** (75/400) — le `0x104` prend un **sens nouveau et prometteur** : la PLL du PMA pourrait en réalité **être verrouillée**, et c'est le `tls=0` de l'IP qui resterait à expliquer. C'est la piste la plus porteuse depuis le début du lien 40G.
+
+### Tour 82 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [840 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Read STATUS and DATA separately and build
+- bash — Read status and data separately
+- bash — Write the status=data fiche and update the state
+- bash — Fix the backlog and commit
+
+**Synthèse produite :**
+
+⏵ **STATUS = DATA = 0x104** — la même valeur aux deux registres ! Le 0x104 vient du chemin (verrou/statut), pas du registre de données
 
 ## 3. Travail accompli
 
@@ -3006,7 +3035,7 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 716 autres
+- … et 720 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -3289,4 +3318,5 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| \*\*973\*\* \/ \*\*1456\*\* |/| **973** \/ **1457** |/' docs/pilotage/en-cours.md && python3 t
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n 'fichiers / JSON' docs/pilotage/en-cours.md; sed -i 's/\*\*1456\*\*/**1457**/' docs/pilotage/en-co
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| \*\*972\*\* \/ \*\*1457\*\* |/| **973** \/ **1457** |/' docs/pilotage/en-cours.md && grep -n '
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n 'STATUS (0x3A)\|Prochaine action' docs/pilotage/backlog/A5.4-fpga.md | tail -3; python3 - <<'EOF' 
 
