@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1027 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1028 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -316,6 +316,7 @@
 | [rapport-hc-permutation.md](rapport-hc-permutation.md) | Hyper-connexions de V4-Flash : les 16 connexions sont une PERMUTATION |
 | [rapport-hebbien-produits.md](rapport-hebbien-produits.md) | A6.1 — les produits hebbiens n'ajoutent presque rien : +0,0045 de R² |
 | [rapport-horloge-125m.md](rapport-horloge-125m.md) | L'horloge 125 MHz est morte : la PCS/MAC est tenue en reset |
+| [rapport-hub-vjtag.md](rapport-hub-vjtag.md) | Le hub VJTAG est identique sur 1-3.3 et 1-3.1 (VIR 0-3 = `00/01/04/08`) |
 | [rapport-hybride.md](rapport-hybride.md) | Rapport — hybride codec + mémoire, et le contexte |
 | [rapport-i2c-qsfp.md](rapport-i2c-qsfp.md) | Les deux modules QSFP répondent en I2C — les AOC sont présents au bout FPGA |
 | [rapport-id-registre.md](rapport-id-registre.md) | `0x2840 & 0x1F = 0` — ce n'est pas un registre ID |

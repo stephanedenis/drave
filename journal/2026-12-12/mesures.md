@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (47)
+## Commits du jour (48)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -55,6 +55,7 @@
 | 17:54 | `fac19edee` | A5.4 — consommation au n1 : loc=1, le paquet dst=1 est consomme | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
 | 18:12 | `9ca626045` | A5.4 — cartes 1-3.3 et 1-3.4 : 0x00E01400 (et non 0xA5A5) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
 | 18:16 | `19bd87d63` | A5.4 — le SVF programme sur 1-3.3/1-3.4 est identique au bitstream local | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
+| 18:20 | `0829e3210` | A5.4 — les trois cartes repondent le meme IDCODE (0x029070dd) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
 
 ## Chiffres du jour
 
@@ -64,7 +65,7 @@
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 53.7 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 53.8 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -83,6 +84,7 @@
 - [reports/rapport-comparaison.md](../../reports/rapport-comparaison.md)
 - [reports/rapport-consommation-n1.md](../../reports/rapport-consommation-n1.md)
 - [reports/rapport-decouverte-liste.md](../../reports/rapport-decouverte-liste.md)
+- [reports/rapport-idcode-cartes.md](../../reports/rapport-idcode-cartes.md)
 - [reports/rapport-illegal.md](../../reports/rapport-illegal.md)
 - [reports/rapport-l2p.md](../../reports/rapport-l2p.md)
 - [reports/rapport-lch1.md](../../reports/rapport-lch1.md)

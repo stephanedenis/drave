@@ -25308,3 +25308,93 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-idcode-cartes.md reports/idcode-cartes.json reports … [643 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 0829e3210] A5.4 — les trois cartes repondent le meme IDCODE (0x029070dd)
+ 11 files changed, 221 insertions(+), 15 deletions(-)
+ create mode 100644 reports/idcode-cartes.json
+ create mode 100644 reports/rapport-idcode-cartes.md
+0829e3210 A5.4 — les trois cartes repondent le meme IDCODE (0x029070dd)
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 151 : **les trois cartes répondent le même IDCODE** (`0x029070dd`) — le JTAG est sain partout
+
+**La vérification** : `1-3.3`, `1-3.4` et `1-3.1` répondent **`0x029070dd`** (Altera, part `0x2907`) — le **même IDCODE**. Le **JTAG et le tap sont sains** sur toutes.
+
+**Ce que cela dit** :
+- le **`0x00E01400`** de 1-3.3/1-3.4 **ne vient pas du tap** ;
+- il vient du **hub VJTAG** ou du **design qui n'y démarre pas** ;
+- le design est **le même** sur les trois cartes.
+
+**La suite** :
+1. **vérifier le hub VJTAG** (`scan_ir_hub`) ;
+2. **ou le démarrage du design** sur 1-3.3/1-3.4.
+
+**Commité** (`0829e3210`) : fiche, JSON, backlog, `en-cours` à 1 997 mots ; revue et tableaux verts. Le goal reste **actif** (151/400) — **le test croisé progresse** : le **tap JTAG est identique** sur les trois cartes, donc la divergence `0x00E01400` vient du **hub VJTAG** ou du **démarrage du design**. C'est une piste **précise** et **documentée**, indépendante du **lien 40G** (bloqué par le PMA).
+
+
+## Tour 158
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 152/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 152 : je scanne le **hub VJTAG** des cartes (hub, irlen) pour comprendre le `0x00E01400`
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 400 ssh rig 'for loc in 1-3.3 1-3.4 1-3.1; do echo \"=== $loc ===\"; timeout 100 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location $loc\" -c \"adapter speed 1000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap … [225 caractères tronqués]`
+
+  ```
+=== 1-3.3 ===
+svf file programmed successfully for 0 commands with 0 errors
+=== 1-3.4 ===
+svf file programmed successfully for 0 commands with 0 errors
+=== 1-3.1 ===
+svf file programmed successfully for 0 commands with 0 errors
+  ```
+
+### 🤖 Assistant
+
+⏵ Le `scan_ir_hub` n'existe pas dans cette version — je sonde le hub par lecture directe (VIR 0/1)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/hub.cfg <<'EOF'\nadapter speed 1000\ntransport select jtag\njtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\ninit\nforeach v {0 1 2 3} {\n  irscan auto0.tap 0x00E\n  set d [drscan auto0.tap 5 $v]\n  echo \"VIR $v = … [371 caractères tronqués]`
+
+  ```
+=== 1-3.3 ===
+VIR 0 = 00
+VIR 1 = 01
+VIR 2 = 04
+VIR 3 = 08
+=== 1-3.1 ===
+VIR 0 = 00
+VIR 1 = 01
+VIR 2 = 04
+VIR 3 = 08
+  ```
+
+### 🤖 Assistant
+
+⏵ Le **hub VJTAG est identique** sur 1-3.3 et 1-3.1 (VIR 0-3 = `00/01/04/08`) — je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/hub-vjtag.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"verification\": {\n    \"1-3.3\": {\"VIR_0\": \"0x00\", \"VIR_1\": \"0x01\", \"VIR_2\": \"0x04\", \"VIR_3\": \"0x08\"},\n    \"1-3.1\": {\"VIR_0\": \"0x00\", \ … [2008 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 1997 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-hub-vjtag.md reports/hub-vjtag.json reports/INDEX.m … [592 caractères tronqués]`

@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-12",
+  "verification": {
+    "1-3.3": {"VIR_0": "0x00", "VIR_1": "0x01", "VIR_2": "0x04", "VIR_3": "0x08"},
+    "1-3.1": {"VIR_0": "0x00", "VIR_1": "0x01", "VIR_2": "0x04", "VIR_3": "0x08"}
+  },
+  "constat": "le hub VJTAG repond exactement les memes VIR sur 1-3.3 et 1-3.1 (00/01/04/08)",
+  "interpretation": "le hub est identique ; la difference 0x00E01400 vient donc du contenu des VIR >= 8 (ou de la capture), pas du hub",
+  "reserves": ["les VIR 0-3 sont les adresses du hub, pas les valeurs", "le 0x00E01400 est lu sur le VIR 8", "le design est le meme"],
+  "suite": "lire le VIR 8 sur 1-3.3 (deja fait : 0x00E01400) et comparer au 0xA5A5 de 1-3.1"
+}
