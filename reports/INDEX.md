@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **965 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **966 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -103,6 +103,7 @@
 | [rapport-banc-semantique.md](rapport-banc-semantique.md) | Le banc sémantique — les 14 atomes apparient les traductions (N6.8) |
 | [rapport-banc-trois-mondes.md](rapport-banc-trois-mondes.md) | Le banc à trois colonnes — les trois mondes mesurés, la composition spécifiée |
 | [rapport-base-reelle.md](rapport-base-reelle.md) | B13 — la base honnête : `evaluer --reel`, 452 phrases réelles, et ce que le synthétique cachait |
+| [rapport-basic-fsm.md](rapport-basic-fsm.md) | La machine d'états du basic_acq : 16 états (verrou → LCH → offset → data) |
 | [rapport-basic-map.md](rapport-basic-map.md) | Carte du basic : mutex, LCH, PCH, status/control, offset, data |
 | [rapport-basic-readdata.md](rapport-basic-readdata.md) | Le basic renvoie le readdata des interfaces natives (DPRIO, 16 bits) |
 | [rapport-bilan-chantier.md](rapport-bilan-chantier.md) | J10.1 — le bilan du chantier : F1 0,7533 → 0,7902, attachement 236 → 238, Panini mesuré et borné |

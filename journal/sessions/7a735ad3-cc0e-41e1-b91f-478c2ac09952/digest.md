@@ -17826,3 +17826,151 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; **séquence directe** (verrou) trouvée.\", \"\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2>&1 | … [1203 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 a161ba1d9] A5.4 — sequence du direct/basic : verrou (arbitre + canal) avant offset/data
+ 12 files changed, 193 insertions(+), 20 deletions(-)
+ create mode 100644 reports/lock.json
+ create mode 100644 reports/rapport-lock.md
+a161ba1d9 A5.4 — sequence du direct/basic : verrou (arbitre + canal) avant offset/data
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 70 : **la séquence du direct/basic est décodée** — un **verrou** (arbitre + canal) précède offset/data
+
+**La séquence** (`alt_xcvr_reconfig_h.sv`, lignes 223-236) :
+
+| étape | action |
+|---|---|
+| 1 | acquérir le **verrou d'arbitre** (`ARB_ACQ`) |
+| 2 | écrire le **canal logique** (`LCH`) |
+| 3a | demander le **verrou de canal** (`PHYS_LOCK_SET`) |
+| 3b | **confirmer** (`PHYS_LOCK_GRANTED`) |
+| 4 | écrire l'**offset** |
+| 5a | demander la **lecture** (`RECONF_READ`) |
+| 5b | **lire la donnée** |
+| 6 | relâcher |
+
+**Ce que cela dit** : l'accès direct/basic exige une **séquence de verrouillage** avant toute lecture. Et **`0x104`** = `0x0104` sur 16 bits : le **bit 8** est probablement **`PHYS_LOCK_GRANTED`** — la valeur lue serait l'**état du verrou** plutôt que la donnée, ou le verrou n'est pas acquis.
+
+**La suite** :
+1. **vérifier le bit 8** (verrou accordé) ;
+2. **exécuter la séquence complète** ;
+3. **ou utiliser l'opcode direct**.
+
+**Commité** (`a161ba1d9`) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** (70/400) — le `0x104` s'explique de mieux en mieux comme un **statut de verrou** ; la prochaine étape est de **confirmer** ce bit et d'exécuter la séquence de verrouillage complète pour obtenir la vraie donnée PMA.
+
+
+## Tour 77
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 71/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 71 : je lis la machine d'états du basic_acq (séquence verrou/offset/data)
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; grep -n 'ST_[A-Z_]*\\s*=' $D/alt_xreconf_basic_acq.sv | head -20; echo '=== states ==='; sed -n '120,200p' $D/alt_xreconf_basic_acq.sv | head -60", "description": "Read the basic_acq state machine"}`
+
+  ```
+131:   localparam ST_IDLE = 4'h0,
+132:     ST_REQ_MUTEX = 4'h1,
+133:     ST_WRITE_RECONFIG_BASIC_LCH = 4'h2,
+134:     ST_READ_PHY_ADDRESS = 4'h3,
+135:     ST_CHECK_PHY_ADD_LEGAL = 4'h4,
+136:     //ST_REQ_RECONFIG_BASIC_CH_LOCK = 4'h5,
+137:     ST_SET_RECONFIG_BASIC_PADDR_MODE = 4'h5,
+138:     ST_CONFIRM_RECONFIG_BASIC_CH_LOCK = 4'h6,
+139:     ST_ACCESS_RECONFIG_BASIC_OFFSET_REG = 4'h7,
+140:     ST_WRITE_DATA_TO_RECONFIG_BASIC = 4'h8,
+141:     ST_SET_RECONFIG_BASIC_WRITE = 4'h9,
+142:     ST_SET_RECONFIG_BASIC_READ = 4'ha,
+143:     ST_READ_RECONFIG_BASIC_DATA = 4'hb,
+144:     ST_CHECK_CTRLLOCK =4'hc,
+145:     ST_START_AGAIN = 4'hd,
+146:     ST_RELEASE_REQ = 4'he,
+147:     ST_CLR_RECONFIG_BASIC_PADDR_MODE = 4'hf;
+=== states ===
+   // acquire appropriate semaphores before using an interface, and release
+   // the semaphores when done, to avoid locking out other feature blocks.
+   //   localparam [W_XR_FEATURE_LADDR-1:0] ADDR_XCVR_RECONFIG_BASIC_MUTEX = 0;
+   //   localparam [W_XR_FEATURE_LADDR-1:0] ADDR_XCVR_RECONFIG_BASIC_LOGICAL_CHANNEL = 1;
+   //   localparam [W_XR_FEATURE_LADDR-1:0] ADDR_XCVR_RECONFIG_BASIC_PHYSICAL_CHANNEL = 2;
+   //   localparam [W_XR_FEATURE_LADDR-1:0] ADDR_XCVR
+… [1813 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ La machine d'états du basic_acq est décodée (16 états : verrou, LCH, offset, data) — je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/basic-fsm.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco/alt_xreconf_basic_acq.sv (lignes 131-147)\",\n  \"etats\": {\n    \"ST_IDLE\": \"0\", \"ST_REQ_MUTEX\": \"1\", \"ST_W … [3710 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "<stdin>", line 4, in repl
+AssertionError: absent docs/pilotage/en-cours.md: '`readdata_for_user = master_readdata` ; canaux → 0'
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '53p' docs/pilotage/en-cours.md | cut -c1-500", "description": "Read the A5.4 line"}`
+
+  ```
+**A5.4.** e40 : **tls=0** ; 125 MHz morte ; séquence + PCH + 3 offsets → 0 ; **L2P** : 0x000/0x258/0x4B0 ; **PMA = 0x104** ; offsets → même valeur ; **basic** ; mode **manual** ; **offset transmis** ; `readdata_for_user = master_readdata` ; canaux → 0x104 Reste : NIC.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; canaux → 0x104 Reste : NIC.\", \" ; canaux → 0x104 ; **basic_acq** : 16 états. Reste : NIC.\")\nt = t.replace(\ … [1452 caractères tronqués]`
+
+  ```
+en-cours · 2002 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+     · compteurs : en-cours.md dit 1452 JSON, le disque en a 1453
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 15a43bf66] A5.4 — la machine d'etats du basic_acq : 16 etats (verrou, LCH, offset, data)
+ 10 files changed, 212 insertions(+), 14 deletions(-)
+ create mode 100644 reports/basic-fsm.json
+ create mode 100644 reports/rapport-basic-fsm.md
+15a43bf66 A5.4 — la machine d'etats du basic_acq : 16 etats (verrou, LCH, offset, data)
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**basic_acq** : 16 états.\", \"**basic_acq**.\")\nt = t.replace(\"| **969** / **1452** |\", \"| **970** / **1453** … [340 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+     · compteurs : en-cours.md dit 1452 JSON, le disque en a 1453
+ create mode 100644 reports/rapport-basic-fsm.md
+  ✅ aucun fait commité après le dernier état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n 'fichiers / JSON' docs/pilotage/en-cours.md; sed -i 's/| \\*\\*[0-9]*\\*\\* \\/ \\*\\*1452\\*\\* |/| **970** \\/ **1453** |/' docs/pilotage/en-cours.md; grep -n 'fichiers / JSON' docs/pilotage/en-cours.md; python3 tools/revue … [239 caractères tronqués]`
+
+  ```
+92:| fichiers / JSON de résultats | **968** / **1452** | `reports/*.md` / `reports/*.json` |
+92:| fichiers / JSON de résultats | **970** / **1453** | `reports/*.md` / `reports/*.json` |
+     · compteurs : en-cours.md dit 970 fichiers, le disque en a 969
+ create mode 100644 reports/rapport-basic-fsm.md
+  ✅ aucun fait commité après le dernier état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| \\*\\*970\\*\\* \\/ \\*\\*1453\\*\\* |/| **969** \\/ **1453** |/' docs/pilotage/en-cours.md && python3 tools/verifie_en_cours.py 2>&1 | head -2; python3 tools/revue_documentation.py 2>&1 | tail -1; git add docs/pilotage/e … [177 caractères tronqués]`
