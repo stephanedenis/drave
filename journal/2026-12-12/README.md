@@ -5,13 +5,13 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**69 commits** · **1 session(s)** · **5 thème(s)**
+**70 commits** · **1 session(s)** · **5 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
-| distribue | 14 | [distribue.md](distribue.md) |
+| distribue | 15 | [distribue.md](distribue.md) |
 | docs | 9 | [docs.md](docs.md) |
 | memoire | 1 | [memoire.md](memoire.md) |
 | mesures | 44 | [mesures.md](mesures.md) |
@@ -96,6 +96,7 @@
 | 16:55 | `fb5cc0830` | A5.4 — ring 5 noeuds : PASS (forwarding, TTL, mauvaise destination) |
 | 17:02 | `cee795bf2` | A5.4 — decouverte : le paquet de type 1 traverse les 5 noeuds |
 | 17:06 | `3e13e4f27` | A5.4 — decouverte : liste [1,2,3,4,5] au retour du n5 |
+| 17:10 | `178cb87f3` | A5.4 — controle negatif lien coupe : PASS |
 
 ## Le récit de la journée (écrit à la main)
 

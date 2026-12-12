@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-12",
+  "banc": "FPGA-Stratix-V/tb/tb_ring_5b.sv",
+  "controles": {
+    "forwarding": "PASS (n1-n4 fwd=1, n5 loc=1)",
+    "ttl": "PASS (TTL=0 -> drop au n1)",
+    "mauvaise_destination": "PASS (dst=9 -> drop en chemin)",
+    "decouverte": "PASS (liste [1,2,3,4,5])",
+    "lien_coupe": "PASS (n5 ne transmet plus)"
+  },
+  "verdict": "les 5 controles de la specification passent en simulation",
+  "reserves": ["simulation seulement (pas de 40G materiel)", "anneau complet non boucle (n5 P1 -> n1 P1)", "le lien coupe est simule par link_en"],
+  "suite": "boucler l'anneau complet, puis passer au materiel (bloque par le PMA)"
+}

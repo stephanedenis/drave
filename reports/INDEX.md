@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1017 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1018 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -912,6 +912,7 @@
 | [rapport-ring-chain-sim.md](rapport-ring-chain-sim.md) | Trois nœuds en chaîne : découverte, routage par destination et lien coupé — 4/4 |
 | [rapport-ring-forwarding-sim.md](rapport-ring-forwarding-sim.md) | Le nœud de ring passe 9/9 en simulation — forwarding, TTL, destination et congestion |
 | [rapport-ring-node-dec.md](rapport-ring-node-dec.md) | Logique de décision de `ring_node` : champs et priorités |
+| [rapport-ring5-bilan.md](rapport-ring5-bilan.md) | Bilan ring 5 nœuds : les 5 contrôles passent en simulation |
 | [rapport-ring5-decouverte.md](rapport-ring5-decouverte.md) | Découverte : le paquet de type 1 traverse les 5 nœuds |
 | [rapport-ring5-pass.md](rapport-ring5-pass.md) | Ring 5 nœuds : **PASS** (forwarding, TTL, mauvaise destination) |
 | [rapport-ring5-sim.md](rapport-ring5-sim.md) | Banc 5 nœuds en anneau : 3/5 contrôles passent |
