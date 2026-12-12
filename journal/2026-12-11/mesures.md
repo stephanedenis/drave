@@ -42,11 +42,11 @@
 | 20:34 | `5b4d2d552` | A5.4 — carte d'adresses : le MIF est le slot 7 (0x38), sequence 0x38/0x3B/0x3C | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
 | 20:50 | `2199e193c` | A5.4 — sequence UIF implementee (build OK), lecture DATA 0x3C rend 0 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
 | 21:03 | `706add624` | A5.4 — le canal physique (PCH) ne debloque pas la lecture UIF : toujours 0 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
-| 21:16 | `266bd8477` | A5.4 — trois offsets UIF balayes (0x00, 0x01, 0x08) rendent tous 0 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
+| 21:16 | `7373b17fa` | A5.4 — trois offsets UIF balayes (0x00, 0x01, 0x08) rendent tous 0 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 32.7 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 32.8 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 

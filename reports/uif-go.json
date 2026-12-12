@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-11",
+  "source": "alt_e40_e_reco/alt_e40_e_reco/alt_xreconf_uif.sv (lignes 100-180, bloc case user_reconfig_address)",
+  "protocole_ecriture": {
+    "LADDR_XR_LCH (0)": "ecrit uif_logical_ch_addr <= writedata[9:0]",
+    "LADDR_XR_OFFSET (3)": "ecrit uif_addr_offset <= writedata[OFFSET_WIDTH-1:0]",
+    "LADDR_XR_DATA (4)": "ecrit uif_writedata <= writedata",
+    "LADDR_XR_STATUS (2)": "CONTROLE : writedata[0]=1 -> uif_go=1, mode=WRITE_CH_ADD ; writedata[1]=1 -> uif_go=1, mode=READ_CH_ADD ; writedata[3:2] -> uif_ctrl",
+    "LADDR_XR_PCH (1)": "si user_reconfig_read && !busy -> uif_go=1, mode=READ_PHY_CH"
+  },
+  "constat": "le registre STATUS (0x3A) est le registre de CONTROLE : c'est en ecrivant le bit 1 (lecture) qu'on arme le uif_go et lance l'operation READ_CH_ADD",
+  "notre_erreur": "notre FSM ecrivait LCH et OFFSET puis lisait DATA directement, sans jamais ecrire le GO (STATUS bit 1) ; l'operation n'etait donc jamais lancee, d'ou les 0",
+  "sequence_correcte": ["write 0x38 (LCH) = canal", "write 0x3B (OFFSET) = offset", "write 0x3A (STATUS) = 0x2 (GO lecture)", "attendre done = !busy", "read 0x3C (DATA)"],
+  "suite": "corriger le FSM (ajouter le GO 0x3A=0x2) et tester"
+}

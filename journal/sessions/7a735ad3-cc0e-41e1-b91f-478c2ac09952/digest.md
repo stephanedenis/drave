@@ -16013,3 +16013,98 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"séquence + PCH + balayage 3 offsets (build OK) → 0.\", \"séquence + PCH + 3 offsets (build OK) → 0.\")\np.write_te … [251 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ create mode 100644 reports/uif-scan.json
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 57 : **trois offsets UIF balayés** (`0x00`, `0x01`, `0x08`) — tous 0
+
+**La mesure** : pour la séquence LCH=0, PCH=1, les offsets **`0x00`**, **`0x01`**, **`0x08`** rendent tous **`0`** ; le quatrième (`0x22`) n'est pas exposé au VJTAG (3 VIR seulement). Le build passe, le statut reste `0xA5A50004`.
+
+**Ce que cela élimine** : un **offset isolé** n'est pas le problème — **trois adresses différentes** rendent 0. L'interface UIF ne répond pas à ces adresses.
+
+**Les pistes restantes** :
+- le **mode** (`READ_CH_ADD`/`READ_PHY_CH`) n'est pas écrit ;
+- le **`done`/statut** n'est pas vérifié entre les étapes ;
+- l'**espace PMA** peut commencer à un offset plus élevé (offset 12 bits) ;
+- le **PMA** peut ne pas répondre tant que la calibration/le refclk n'est pas prêt.
+
+**La suite** :
+1. **lire le quatrième offset** (exposer un VIR supplémentaire) ;
+2. **vérifier le statut** entre les étapes ;
+3. **essayer l'accès direct** (slot 4 = `0x20`), ou chercher la table des offsets PMA dans le RTL.
+
+**Commité** (`266bd8477`, amendé) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** — le canal et les offsets simples sont éliminés ; la piste la plus prometteuse est maintenant **le mode/le done** (le protocole UIF exige une séquence avec `go`), et l'accès direct en alternative.
+
+
+## Tour 62
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 58/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 58 : je lis la suite du protocole UIF (écriture du `uif_go`, lecture du `uif_readdata`)
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; sed -n '100,200p' $D/alt_xreconf_uif.sv", "description": "Read the UIF go/readdata protocol"}`
+
+  ```
+else
+      begin
+         // decode reconfig_address and take an action accordingly
+         // generae uif_mode and uif_go pulse to start the operation
+         case (user_reconfig_address)
+           LADDR_XR_LCH :  // write logical ch address
+         begin
+            uif_go <= 1'b0;
+            illegal_addr_error <= 1'b0;         
+            if (user_reconfig_write && !uif_busy)
+              begin
+                 uif_logical_ch_addr <= user_reconfig_writedata[9:0];  // write logical ch address
+              end
+         end
+
+           LADDR_XR_OFFSET:  // write offset register
+         begin
+            uif_go <= 1'b0;
+            illegal_addr_error <= 1'b0;         
+            if (user_reconfig_write && !uif_busy)
+              uif_addr_offset <= user_reconfig_writedata[RECONFIG_USER_OFFSET_WIDTH-1:0];// if add offset then write txrx offset to offset_reg
+         end
+
+           LADDR_XR_DATA:    // write into data register
+         begin
+            uif_go <= 1'b0;
+            illegal_addr_error <= 1'b0;         
+            begin
+            if (user_reconfig_write && !uif_busy)
+              uif_writedata <= user_reconfig_writedata;  // write data to register
+        
+… [2998 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **PROTOCOLE COMPLET** : le STATUS (0x3A) est le **GO** (bit 1 = lecture) — on ne l'a jamais écrit, d'où les 0 !
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/uif-go.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco/alt_xreconf_uif.sv (lignes 100-180, bloc case user_reconfig_address)\",\n  \"protocole_ecriture\": {\n    \"LADDR_XR_LCH … [4040 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2010 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"séquence + PCH + 3 offsets → 0 ; **le GO (0x3A) n'était jamais écrit** — la pièce manquante !\", \"séquence + PCH  … [1528 caractères tronqués]`
