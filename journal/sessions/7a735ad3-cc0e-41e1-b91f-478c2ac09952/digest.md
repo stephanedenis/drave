@@ -16194,3 +16194,89 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**le GO (0x3A) manquait** ; ajouté et testé → toujours 0.\", \"**GO (0x3A) ajouté** → toujours 0.\")\np.write_text … [1022 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 aaa964071] A5.4 — le GO (0x3A=0x2) est en place, la lecture DATA rend toujours 0
+ 15 files changed, 192 insertions(+), 23 deletions(-)
+ create mode 100644 reports/rapport-uif-go-test.md
+ create mode 100644 reports/uif-go-test.json
+aaa964071 A5.4 — le GO (0x3A=0x2) est en place, la lecture DATA rend toujours 0
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 59 : le **GO est en place** (build OK) — la lecture DATA rend toujours 0
+
+**La mesure** : séquence `0x38` (LCH) = 0 → `0x3B` (OFFSET) = `0x22` → **`0x3A` (STATUS) = `0x2` (GO lecture)** → `0x3C` (DATA) → **`0`**. Statut `0xA5A50004`, build OK.
+
+**Ce que cela élimine** : le **GO seul** ne suffit pas — l'opération est peut-être rejetée (offset/canal illégal), ou il faut **attendre `done`** avant de lire DATA.
+
+**Les pistes restantes** :
+- **le `done`** (statut `0x3A` bit 8) n'est pas lu avant DATA : l'opération peut ne pas être finie ;
+- l'**offset `0x22`** peut être **illégal** (le UIF le signale via `uif_illegal_offset_error`) ;
+- le **canal** peut être illégal ;
+- le **PMA** peut ne pas répondre sans calibration/refclk.
+
+**La suite** :
+1. **lire le statut** (`0x3A`) après le GO et **attendre `done`** (`!busy`) avant DATA ;
+2. **essayer `READ_PHY_CH`** (lire `0x39`) ;
+3. **vérifier l'offset** (un offset simple `0x00`).
+
+**Commité** (`aaa964071`) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** — le protocole est complet et le GO est dans le bitstream ; la prochaine étape est de **synchroniser** la lecture sur le `done` et de trouver un offset valide. C'est le dernier verrou avant de lire un vrai registre PMA.
+
+
+## Tour 64
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 60/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 60 : je lis le statut après le GO et j'attends `done` avant DATA
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"ring_top.v\"); t = p.read_text()\nold = \"\"\"            4'd4: begin ra <= 7'h3A; wd <= 32'h2;  wr <= 1'b1; mif_st <= 4'd5; end\n            4'd5: begin if (!u_wrq) begin wr <= 1'b0; mif_st <= 4'd6; end end\n   … [2183 caractères tronqués]`
+
+  ```
+FSM done OK
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+e5dcea85ca5f084eb7b8e9092450cdc0  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'printf \"1-3.1 done: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x0290 … [671 caractères tronqués]`
+
+  ```
+1-3.1 done: programmed successfully
+VIR 8 = a5a50004
+VIR 9 = 00000000
+VIR 10 = 00000000
+  ```
+
+### 🤖 Assistant
+
+⏵ Le statut après le GO est 0 (done) et DATA reste 0 — je consigne ce dernier résultat
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/uif-done.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"design\": \"FPGA-Stratix-V/work/e40 (FSM UIF : GO puis lecture du statut et attente done)\",\n  \"sequence\": [\"write 0x38 (LCH) = 0\", \"write 0x3B (OFFSET) = … [3493 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2005 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**GO (0x3A) ajouté** ; statut UIF 0 (done) → DATA 0.\", \"**GO (0x3A)** ; statut 0, DATA 0.\")\nt = t.replace(\"** … [1254 caractères tronqués]`
