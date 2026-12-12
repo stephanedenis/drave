@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 48.1 h |
-| Tours | 91 |
-| Messages | 1040 |
-| Appels d'outils | 892 |
+| Durée | 48.2 h |
+| Tours | 92 |
+| Messages | 1045 |
+| Appels d'outils | 895 |
 | Fichiers touchés | 13 |
-| Commandes | 791 |
+| Commandes | 794 |
 | Sous-agents | 0 |
-| Commits | 148 |
+| Commits | 149 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -211,6 +211,8 @@
 **Tour 90** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 **Tour 91** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
+
+**Tour 92** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -3244,7 +3246,32 @@ end
 
 **Synthèse produite :**
 
-⏵ **Le bundle confirme** : `native_reconfig_readdata` = `reconfig_from_xcvr[16 bits]` — le `0x104` vient du PMA
+⏵ Round 85 : **le bundle confirme** — `native_reconfig_readdata` = `reconfig_from_xcvr[16 bits]`, directement du PMA
+
+**Le mapping** (`sv_reconfig_bundle_to_basic.sv`, lignes 84-87) :
+- `native_reconfig_readdata[pi*16 +: 16]` = `reconfig_from_xcvr[pi*w_bundle_from_xcvr +: 16]` ;
+- le **readdata natif de chaque interface (16 bits)** est **directement extrait** du bundle `reconfig_from_xcvr` — **rien n'est fabriqué**.
+
+**Ce que cela dit** : **`reco_rdata` = 16 bits venant du PMA/transceiver** ; si `0x104` revient, c'est que **le PMA renvoie `0x0104`** sur son port reconfig readdata. Le problème est donc **côté PMA** : le **registre cible**, la **calibration/refclk**, ou le **bus `reconfig_from_xcvr` mal connecté**.
+
+**La suite** :
+1. **vérifier le registre cible du PMA** (offset 5 bits) ;
+2. **l'état de calibration** ;
+3. **ou utiliser l'accès direct** (`0x20`).
+
+**Commité** (`03dec0d16`, amendé) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** (85/400) — la chaîne logicielle est **entièrement tracée et validée** : chaque étage du contrôleur jusqu'au PMA est compris. Le `0x104` est **la réponse du PMA lui-même** — le diagnostic est maintenant **au niveau du transceiver**, ce qui ramène à la question de **calibration/refclk** du lien 40G.
+
+### Tour 92 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [840 caractères tronqués]
+
+*3 appels d'outils.* Actions notables :
+
+- bash — Compare with the 100G controller for 0x104
+- bash — Write the 100G comparison fiche and update the state
+- bash — Trim and commit the 100G comparison
+
+**Synthèse produite :**
+
+⏵ Le contrôleur du 100G est **identique** (même `sv_xrbasic_lif_csr`, même statut) — le `0x104` n'est pas un bug du 40G ; je consigne
 
 ## 3. Travail accompli
 
@@ -3308,7 +3335,7 @@ end
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 751 autres
+- … et 754 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -3601,6 +3628,7 @@ end
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re

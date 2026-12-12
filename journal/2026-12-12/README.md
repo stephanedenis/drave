@@ -19,7 +19,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 48.1 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 48.2 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -50,7 +50,7 @@
 | 12:27 | `1a1562376` | A5.4 — reg_rwdata capture reco_rdata seulement au compte RECO_READ_CAPTURE_COUNT |
 | 12:33 | `ec17f0aab` | A5.4 — RECO_READ_CAPTURE_COUNT = 3'd2 : la capture native se fait au compte 2 |
 | 12:37 | `0d81e22fc` | A5.4 — chaine de capture complete : compteur 6 -> capture a 2, waitrequest DATA |
-| 12:40 | `03dec0d16` | A5.4 — le bundle confirme : native_reconfig_readdata = reconfig_from_xcvr[16 bits] |
+| 12:40 | `82db51494` | A5.4 — le bundle confirme : native_reconfig_readdata = reconfig_from_xcvr[16 bits] |
 
 ## Le récit de la journée (écrit à la main)
 

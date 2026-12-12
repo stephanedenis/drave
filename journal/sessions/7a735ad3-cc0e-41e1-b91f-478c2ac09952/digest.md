@@ -19431,3 +19431,70 @@ en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; **readdata = PMA**.\", \" ; **readdata PMA**.\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2>&1  … [200 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ create mode 100644 reports/rapport-bundle-rdata.md
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 85 : **le bundle confirme** — `native_reconfig_readdata` = `reconfig_from_xcvr[16 bits]`, directement du PMA
+
+**Le mapping** (`sv_reconfig_bundle_to_basic.sv`, lignes 84-87) :
+- `native_reconfig_readdata[pi*16 +: 16]` = `reconfig_from_xcvr[pi*w_bundle_from_xcvr +: 16]` ;
+- le **readdata natif de chaque interface (16 bits)** est **directement extrait** du bundle `reconfig_from_xcvr` — **rien n'est fabriqué**.
+
+**Ce que cela dit** : **`reco_rdata` = 16 bits venant du PMA/transceiver** ; si `0x104` revient, c'est que **le PMA renvoie `0x0104`** sur son port reconfig readdata. Le problème est donc **côté PMA** : le **registre cible**, la **calibration/refclk**, ou le **bus `reconfig_from_xcvr` mal connecté**.
+
+**La suite** :
+1. **vérifier le registre cible du PMA** (offset 5 bits) ;
+2. **l'état de calibration** ;
+3. **ou utiliser l'accès direct** (`0x20`).
+
+**Commité** (`03dec0d16`, amendé) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** (85/400) — la chaîne logicielle est **entièrement tracée et validée** : chaque étage du contrôleur jusqu'au PMA est compris. Le `0x104` est **la réponse du PMA lui-même** — le diagnostic est maintenant **au niveau du transceiver**, ce qui ramène à la question de **calibration/refclk** du lien 40G.
+
+
+## Tour 92
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 86/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 86 : je compare avec le contrôleur du 100G (même IP) pour comprendre `0x104`
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/100gbe/example/common/alt_e100_e_reco; grep -rn '0x104\\|0104' $D/ 2>/dev/null | head -8; echo '=== status bits e100 ==='; grep -rn 'STATUS_BITMASK\\|PLOCK\\|0x100' $D/ 2>/dev/null | head -8", "description": "Compare with the 100G controller … [12 caractères tronqués]`
+
+  ```
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/100gbe/example/common/alt_e100_e_reco/alt_e100_e_reco/alt_xcvr_reconfig_cpu_ram.hex:4::2000100010C00326100000151080010410FFFD3600000580003FFF06DEFFFD04DC40011502
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/100gbe/example/common/alt_e100_e_reco/alt_e100_e_reco/alt_xcvr_reconfig_cpu_ram.hex:21::2000980000000BC01083800C14A8B03AD520041504C0A644054010440100190400009600AF
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/100gbe/example/common/alt_e100_e_reco/alt_e100_e_reco/alt_xcvr_reconfig_cpu_ram.hex:27::2000C800E0800515E000031518800C1710001C160100104400000BC005C01084B809883AAD
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/100gbe/example/common/alt_e100_e_reco/alt_e100_e_reco/alt_xcvr_reconfig_cpu_ram.hex:50::200180000540010405800C0485400515B009883A8000031500000BC010BFFFCC858004150B
+=== status bits e100 ===
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/100gbe/example/common/alt_e100_e_reco/alt_e100_e_reco/alt_xcvr_reconfig_cpu_mm_interconnect_0_router.sv:192:    // ( 0x0 .. 0x1000 )
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/100gbe/example/common/alt_e100_e_reco/alt_e100_e_
+… [1639 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Le contrôleur du 100G est **identique** (même `sv_xrbasic_lif_csr`, même statut) — le `0x104` n'est pas un bug du 40G ; je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/100g.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"source\": \"intelFPGA/21.1/ip/altera/alt_eth_40g_100g/100gbe/example/common/alt_e100_e_reco/\",\n  \"comparaison\": \"le 100G utilise le meme controleur (sv_xrbasic … [2631 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2005 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; 100G = même contrôleur.\", \"\")\nt = t.replace(\"**PMA = 0x104** ;\", \"**0x104** ;\")\np.write_text(t)\nEOF\n … [1082 caractères tronqués]`

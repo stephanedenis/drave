@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-12",
+  "source": "intelFPGA/21.1/ip/altera/alt_eth_40g_100g/100gbe/example/common/alt_e100_e_reco/",
+  "comparaison": "le 100G utilise le meme controleur (sv_xrbasic_lif_csr.sv, alt_xreconf_basic_acq.sv, alt_xcvr_reconfig_h.sv avec les memes constantes de statut/verrou)",
+  "constat": "0x104 n'est donc pas specifique au 40G ni un bug de notre design : c'est le comportement du controleur commun aux deux IP",
+  "interpretation": "la valeur 0x104 est produite par le meme chemin (basic -> bundle -> PMA) ; elle reflete soit un statut du PMA, soit le fait que l'operation DPRIO n'a pas encore abouti",
+  "reserves": ["le 100G n'a pas ete teste sur notre carte", "le PMA du 40G peut repondre differemment", "il faudrait la doc des registres DPRIO du transceiver"],
+  "suite": "utiliser l'acces direct (slot 4 = 0x20) pour comparer, ou verifier la calibration/refclk du PMA"
+}
