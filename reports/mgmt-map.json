@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-12",
+  "source": "intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/com_design_ex/mgmt_memory_map.sv",
+  "phy_0_7": {"0": "ADDR_RESERVED", "1": "PHY_INTERRUPT_CH_BITMASK", "2": "PHY_INTERRUPT_ENABLE_BITMASK", "3": "PHY_INTERRUPT_SOURCE", "4": "PHY_INTERRUPT_TX_INVPOLARITY", "5": "PHY_INTERRUPT_RX_INVPOLARITY", "6": "PHY_LOOPBACK_SERIAL", "7": "PHY_LOOBPACK_REVERSE_SERIAL"},
+  "pma_32_plus": {"32": "ADDR_PMA_RESEERVED", "33": "ADDR_CALIBRATION_PDN"},
+  "constat": "les adresses du mgmt_memory_map (niveau Nios) sont 0-7 pour le PHY et 32+ pour le PMA ; ADDR_CALIBRATION_PDN = 33 (0x21)",
+  "interpretation": "ces adresses ne sont PAS les offsets UIF (5 bits) : 33 = 0x21 tient sur 5 bits mais 0x22 (34) aussi ; il faut la correspondance exacte entre l'adresse mgmt et l'offset UIF",
+  "reserves": ["la traduction mgmt -> UIF n'est pas documentee localement", "le Nios ecrit peut-etre une sequence specifique", "0x21/0x22 restent des adresses mgmt, pas forcement des offsets UIF"],
+  "suite": "chercher la traduction mgmt -> UIF (fonction de conversion) ou tester 0x21 (33) comme offset"
+}

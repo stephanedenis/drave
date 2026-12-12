@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**32 commits** · **1 session(s)** · **3 thème(s)**
+**33 commits** · **1 session(s)** · **3 thème(s)**
 
 ## Thèmes du jour
 
@@ -13,7 +13,7 @@
 |---|---|---|
 | distribue | 4 | [distribue.md](distribue.md) |
 | docs | 1 | [docs.md](docs.md) |
-| mesures | 27 | [mesures.md](mesures.md) |
+| mesures | 28 | [mesures.md](mesures.md) |
 
 ## Sessions DSH
 
@@ -57,6 +57,7 @@
 | 13:20 | `4a17a6a94` | A5.4 — 0x2840 decode : bits 6/11/13, la PLL n'est pas verrouillee (tls=0 confirme) |
 | 13:32 | `d34906fbe` | A5.4 — les offsets 0x00/0x04/0x08 rendent la meme valeur 0x2840 |
 | 13:48 | `88fc68459` | A5.4 — le canal logique 1 rend aussi 0x2840 : ni offset ni canal ne changent la valeur |
+| 13:51 | `df1751f37` | A5.4 — 0x2840 est global : 6 lectures identiques (2 canaux x 3 offsets) |
 
 ## Le récit de la journée (écrit à la main)
 

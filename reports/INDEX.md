@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **987 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **988 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -369,6 +369,7 @@
 | [rapport-memoire-horizon.md](rapport-memoire-horizon.md) | N5-k — l'écho de la mémoire : r 0,89 à un pas, 0,59 à deux, et le LoRA apprend à lire plus loin |
 | [rapport-memoire-scala.md](rapport-memoire-scala.md) | N5-k-scala — la taille n'achète pas la mémoire : le gain explique l'horizon gelé, l'horizon appris ne tranche pas |
 | [rapport-memoire-travail-n5.md](rapport-memoire-travail-n5.md) | N5 — la mémoire de travail : le réseau ne l'APPREND pas, la structure la donne (+0,96 contre −2,77) |
+| [rapport-mgmt-map.md](rapport-mgmt-map.md) | Carte `mgmt_memory_map` : 0-7 = PHY, 32+ = PMA, calibration PDN = 33 |
 | [rapport-mif-4addr.md](rapport-mif-4addr.md) | Les quatre premières adresses MIF rendent 0 — le protocole reste à inspecter |
 | [rapport-mif-active.md](rapport-mif-active.md) | La MIF est activée (build OK) : lecture de l'adresse 0 → 0 |
 | [rapport-mif-disabled.md](rapport-mif-disabled.md) | `enable_mif = 0` : la MIF du contrôleur est désactivée par défaut |

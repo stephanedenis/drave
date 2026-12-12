@@ -20064,3 +20064,124 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; offsets/canal → idem ; 0x2840 global (6 lectures).\", \" ; 0x2840 global.\")\np.write_text(t)\nEOF\npython3 too … [1198 caractères tronqués]`
+
+  ```
+en-cours · 1996 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 df1751f37] A5.4 — 0x2840 est global : 6 lectures identiques (2 canaux x 3 offsets)
+ 13 files changed, 149 insertions(+), 21 deletions(-)
+ create mode 100644 reports/0x2840-global.json
+ create mode 100644 reports/rapport-0x2840-global.md
+df1751f37 A5.4 — 0x2840 est global : 6 lectures identiques (2 canaux x 3 offsets)
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 92 : **`0x2840` est global** — 6 lectures identiques (2 canaux × 3 offsets)
+
+**Les mesures** :
+
+| canal | offsets | valeur |
+|---|---|---|
+| 0 | 0x00, 0x04, 0x08 | `0x2840` |
+| 1 | 0x00, 0x04, 0x08 | `0x2840` |
+
+**Ce que cela dit** : `0x2840` ne peut **pas** être la donnée d'un registre DPRIO (qui dépendrait de l'adresse) — c'est un **statut global** ou une **valeur par défaut** du PMA. Le **bit 2 (PLL_LOCKED) = 0** confirme que la **PLL ne verrouille pas**.
+
+**Les hypothèses** :
+1. **statut global du PMA** (bits 6/11/13 = états internes) ;
+2. **valeur par défaut** tant que la **calibration/refclk** n'est pas prête ;
+3. le **registre cible** n'est pas atteignable en **5 bits** d'offset.
+
+**La suite** :
+1. **vérifier la calibration** du PMA (statut du contrôleur, `reconfig_busy`) ;
+2. **chercher la doc des registres de statut DPRIO**.
+
+**Commité** (`df1751f37`) : fiche, JSON, backlog, `en-cours` à 1 996 mots ; revue et tableaux verts. Le goal reste **actif** (92/400) — la lecture PMA est **validée** (busy corrigé) et la valeur `0x2840` est **caractérisée comme globale** : ce n'est pas un registre adressable. Le diagnostic se resserre sur la **calibration du transceiver** : tant que le PMA n'est pas calibré, il renvoie ce statut par défaut, et la PLL ne verrouille pas.
+
+
+## Tour 99
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 93/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 93 : je vérifie la calibration du PMA (`mgmt_memory_map`, PDN, `reconfig_busy`)
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; grep -n 'CALIBRATION\\|PDN\\|calib' $D/mgmt_memory_map.sv 2>/dev/null | head -10; echo '=== reconfig_busy ==='; grep -rn 'reconfig_busy\\|ADDR_PMA' $D/mgmt_memory_map.sv 2>/dev/null | head -10", "description": "Check the calibration registers"}`
+
+  ```
+=== reconfig_busy ===
+  ```
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; wc -l $D/mgmt_memory_map.sv 2>/dev/null; grep -n 'ADDR_\\|localparam' $D/mgmt_memory_map.sv 2>/dev/null | head -15", "description": "Inspect the mgmt memory map registers"}`
+
+  ```
+(no output)
+  ```
+
+- **bash** `{"command": "find ~/fpga-work/e40/reco -name 'mgmt_memory_map.sv' 2>/dev/null | head -2; ls ~/fpga-work/e40/reco/alt_e40_e_reco/ | head -8; echo '=== map dans exemple ==='; find ~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example -name 'mgmt_memory_map.sv' 2>/dev/null | head -2", "description" … [31 caractères tronqués]`
+
+  ```
+alt_arbiter_acq.sv
+altera_avalon_sc_fifo.v
+altera_merlin_arbitrator.sv
+altera_merlin_burst_uncompressor.sv
+altera_merlin_master_agent.sv
+altera_merlin_master_translator.sv
+altera_merlin_slave_agent.sv
+altera_merlin_slave_translator.sv
+=== map dans exemple ===
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/com_design_ex/mgmt_memory_map.sv
+  ```
+
+- **bash** `{"command": "M=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/com_design_ex/mgmt_memory_map.sv; grep -n 'ADDR_' $M | head -20", "description": "Read the mgmt memory map addresses"}`
+
+  ```
+20:   localparam LOCAL_ADDR_XR_MIF_LCH    = ADDR_XR_MIF_LCH;
+21:   localparam LOCAL_ADDR_XR_MIF_PCH    = ADDR_XR_MIF_PCH;
+22:   localparam LOCAL_ADDR_XR_MIF_STATUS = ADDR_XR_MIF_STATUS;
+23:   localparam LOCAL_ADDR_XR_MIF_OFFSET = ADDR_XR_MIF_OFFSET;
+24:   localparam LOCAL_ADDR_XR_MIF_DATA   = ADDR_XR_MIF_DATA;
+27:   localparam LOCAL_ADDR_XR_PLL_LCH    = ADDR_XR_PLL_LCH;
+28:   localparam LOCAL_ADDR_XR_PLL_PCH    = ADDR_XR_PLL_PCH;
+29:   localparam LOCAL_ADDR_XR_PLL_STATUS = ADDR_XR_PLL_STATUS;
+30:   localparam LOCAL_ADDR_XR_PLL_OFFSET = ADDR_XR_PLL_OFFSET;
+31:   localparam LOCAL_ADDR_XR_PLL_DATA   = ADDR_XR_PLL_DATA;
+35:localparam  ADDR_RESERVED                     = 0,
+36:            ADDR_PHY_INTERRUPT_CH_BITMASK     = 1,
+37:            ADDR_PHY_INTERRUPT_ENABLE_BITMASK = 2,
+38:            ADDR_PHY_INTERRUPT_SOURCE         = 3,
+39:            ADDR_PHY_INTERRUPT_TX_INVPOLARITY = 4,
+40:            ADDR_PHY_INTERRUPT_RX_INVPOLARITY = 5,
+41:            ADDR_PHY_LOOPBACK_SERIAL          = 6,
+42:            ADDR_PHY_LOOBPACK_REVERSE_SERIAL  = 7;
+45:localparam  ADDR_PMA_RESEERVED      = 32,
+46:            ADDR_CALIBRATION_PDN    = 33,
+  ```
+
+### 🤖 Assistant
+
+⏵ **La carte `mgmt_memory_map` est lue** : 0-7 = PHY (loopback 6), 32+ = PMA (calibration PDN = 33) — je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/mgmt-map.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"source\": \"intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/com_design_ex/mgmt_memory_map.sv\",\n  \"phy_0_7\": {\"0\": \"ADDR_RESERVED\", \"1\": … [3027 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2006 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; 0x2840 global ; mgmt map : 0-7 PHY, 32+ PMA (calib PDN=33).\", \" ; 0x2840 global.\")\np.write_text(t)\nEOF\npy … [969 caractères tronqués]`
