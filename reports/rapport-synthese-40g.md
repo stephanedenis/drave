@@ -31,9 +31,9 @@ verrouille pas** (`bits 2/3 = 0`). **Le verrou est matériel.**
 
 ## 4. Le ring 5 nœuds (simulation)
 
-Le banc `tb_ring_5b.sv` valide les **5 contrôles** : forwarding, TTL, mauvaise destination,
-**découverte `[1,2,3,4,5]`**, **lien coupé** — **5/5 reproductible**
-([fiche](rapport-ring5-bilan.md)).
+Le banc `tb_ring_5b.sv` valide **7 tests** : forwarding, TTL, mauvaise destination,
+**découverte `[1,2,3,4,5]`**, **anneau bouclé**, **lien coupé**, **consommation au n1** —
+**reproductible** ([bilan](rapport-ring5-bilan.md), [consommation](rapport-consommation-n1.md)).
 
 ## 5. Le bus status (voie documentée)
 

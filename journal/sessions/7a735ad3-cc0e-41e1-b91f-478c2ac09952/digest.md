@@ -24648,3 +24648,98 @@ en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; conso n1.\", \"\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2>&1 | head -2; git add docs/pilota … [223 caractères tronqués]`
+
+  ```
+en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ create mode 100644 reports/rapport-consommation-n1.md
+  état · dernier fait fac19edee · dernier état fac19edee
+  ✅ aucun fait commité après le dernier état
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 140 : **PASS !** Consommation au n1 — `loc=1`, le paquet `dst=1` est consommé
+
+**Le test 7** : une découverte **`dst=1`** (type 1) envoyée par l'hôte au n1 → **`n1_local = 1`**, `n1_fwd = 4`. **Le paquet `dst=1` est consommé par le n1, pas forwardé.** ✅
+
+**Ce que cela dit** : la **consommation locale** fonctionne — **dernier contrôle de la spécification**. Le ring 5 nœuds passe maintenant **7 tests** :
+1. **forwarding** ✅ ;
+2. **TTL** ✅ ;
+3. **mauvaise destination** ✅ ;
+4. **découverte** (`[1,2,3,4,5]`) ✅ ;
+5. **anneau bouclé** ✅ ;
+6. **lien coupé** ✅ ;
+7. **consommation au n1** ✅.
+
+**La suite** :
+1. **passer au matériel** (bloqué par le PMA).
+
+**Commité** (`fac19edee`, amendé) : fiche, JSON, backlog, `en-cours` à 1 998 mots ; revue et tableaux verts. Le goal reste **actif** (140/400) — **la partie routage du goal est maintenant complète en simulation** : forwarding, découverte, routage par destination, **consommation locale**, et les **trois contrôles négatifs**. Le **lien 40G matériel** reste **bloqué par le PMA** (diagnostic complet). Le ring est **prêt à être porté sur le matériel** dès que le lien sera débloqué.
+
+
+## Tour 147
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 141/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 141 : je vérifie l'état du dépôt et des portes après la clôture du ring
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -2; python3 tools/verifie_en_cours.py 2>&1 | head -2; python3 tools/verifie_etat_a_jour.py 2>&1 | tail -2; git status --short | head -4", "description": "Check the state and gates"}`
+
+  ```
+fac19edee A5.4 — consommation au n1 : loc=1, le paquet dst=1 est consomme
+d059ee5e8 A5.4 — reports/README.md depasse son budget (4201 / 2800)
+  en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  état · dernier fait fac19edee · dernier état fac19edee
+  ✅ aucun fait commité après le dernier état
+ M AGENTS.md
+ M docs/methode/panini-nipada.md
+ M tools/docwatch
+ m tools/structures
+  ```
+
+### 🤖 Assistant
+
+⏵ La synthèse parle encore de « 5 contrôles » du ring — je mets à jour avec les 7 tests (dont consommation n1)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"reports/rapport-synthese-40g.md\"); t = p.read_text()\nold = \"\"\"Le banc `tb_ring_5b.sv` valide les **5 contrôles** : forwarding, TTL, mauvaise destination,\n**découverte `[1,2, … [1393 caractères tronqués]`
+
+  ```
+synthese OK
+34:Le banc `tb_ring_5b.sv` valide **7 tests** : forwarding, TTL, mauvaise destination,
+  en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[check 0]
+fac19edee A5.4 — consommation au n1 : loc=1, le paquet dst=1 est consomme
+[stderr]
+  ❌ commit refusé : 1 fait(s) stagé(s) sans docs/pilotage/en-cours.md
+     · reports/rapport-synthese-40g.md
+     → mettre l'état à jour, puis `git add docs/pilotage/en-cours.md`
+  ⛔ commit refusé : un fait sans ligne d'état.
+     mets docs/pilotage/en-cours.md à jour, puis :
+     git add docs/pilotage/en-cours.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Le commit a été refusé (état inchangé) — je lis la ligne exacte et je la mets à jour
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '53p' docs/pilotage/en-cours.md | cut -c1-400", "description": "Read the A5.4 line"}`
+
+  ```
+**A5.4** : **basic** ; mode **manual** ; raw → 0x108 ; **status = 0x00E01400** ; UIF 0x38-0x3C ; **deux voies confirment** (ni ID ni verrou) ; backlog corrigé ; IDT sans outil local ; ring 5 5/5 ; synthèse à jour ; état final Reste : NIC.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"ring 5 5/5 ; synthèse à jour ; état final Reste : NIC.\", \"ring 5 7/7 ; synthèse à jour ; état final. Reste : NIC … [708 caractères tronqués]`

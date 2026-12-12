@@ -105,7 +105,7 @@
 | 17:44 | `33eec4e18` | A5.4 — synthese 40G mise a jour : 137 rounds et ring 5 noeuds |
 | 17:47 | `42161338e` | A5.4 — etat final : ring 5 valide, lien 40G bloque, documentation a jour |
 | 17:51 | `d059ee5e8` | A5.4 — reports/README.md depasse son budget (4201 / 2800) |
-| 17:54 | `2ea3650ca` | A5.4 — consommation au n1 : loc=1, le paquet dst=1 est consomme |
+| 17:54 | `fac19edee` | A5.4 — consommation au n1 : loc=1, le paquet dst=1 est consomme |
 
 ## Le récit de la journée (écrit à la main)
 

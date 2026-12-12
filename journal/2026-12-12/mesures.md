@@ -52,7 +52,7 @@
 | 16:02 | `46c3c6329` | A5.4 — la page TX PHY Address Map (732147) redirige vers corpredirect (anti-bot) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+11) |
 | 16:45 | `eec23c5e5` | A5.4 — logique de decision de ring_node : champs et priorites | `en-cours.md`, `README.md`, `distribue.md` (+11) |
 | 17:06 | `3e13e4f27` | A5.4 — decouverte : liste [1,2,3,4,5] au retour du n5 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
-| 17:54 | `2ea3650ca` | A5.4 — consommation au n1 : loc=1, le paquet dst=1 est consomme | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
+| 17:54 | `fac19edee` | A5.4 — consommation au n1 : loc=1, le paquet dst=1 est consomme | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
 
 ## Chiffres du jour
 
