@@ -50,7 +50,7 @@
 
 ## Ce qui est en cours
 
-**A5.4** : **basic** ; mode **manual** ; raw → 0x108 ; **status = 0x00E01400** ; UIF 0x38-0x3C ; **deux voies confirment** (ni ID ni verrou) ; backlog corrigé ; IDT sans outil local ; ring 5 7/7 ; synthèse à jour ; état final. Reste : NIC.
+**A5.4** : **basic** ; mode **manual** ; raw → 0x108 ; **status = 0x00E01400** ; UIF 0x38-0x3C ; **deux voies confirment** (ni ID ni verrou) ; backlog corrigé ; IDT sans outil local ; ring 5 7/7 ; roadmap, synthèse et état à jour. Reste : NIC.
 [40G](../../reports/rapport-ring-40g-phy.md).
 [NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
 

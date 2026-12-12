@@ -24743,3 +24743,66 @@ fac19edee A5.4 — consommation au n1 : loc=1, le paquet dst=1 est consomme
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"ring 5 5/5 ; synthèse à jour ; état final Reste : NIC.\", \"ring 5 7/7 ; synthèse à jour ; état final. Reste : NIC … [708 caractères tronqués]`
+
+  ```
+ring 5 7/7
+  en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[check 0]
+[s/v7 4bdf7718d] A5.4 — synthese : le ring 5 passe de 5 a 7 tests (consommation n1)
+ 8 files changed, 143 insertions(+), 15 deletions(-)
+4bdf7718d A5.4 — synthese : le ring 5 passe de 5 a 7 tests (consommation n1)
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 141 : **synthèse mise à jour** — le ring 5 passe de **5 à 7 tests**
+
+**La mise à jour** : la synthèse 40G dit maintenant que `tb_ring_5b.sv` valide **7 tests** :
+1. **forwarding** ✅ ;
+2. **TTL** ✅ ;
+3. **mauvaise destination** ✅ ;
+4. **découverte `[1,2,3,4,5]`** ✅ ;
+5. **anneau bouclé** ✅ ;
+6. **lien coupé** ✅ ;
+7. **consommation au n1** ✅.
+
+**Ce que cela dit** : la synthèse reflète **l'état réel** — le ring 5 est **validé sur les 7 tests**, reproductible.
+
+**La suite** :
+1. **passer au matériel** (bloqué par le PMA).
+
+**Commité** (`4bdf7718d`) : synthèse et `en-cours` à 1 998 mots ; revue et tableaux verts. Le goal reste **actif** (141/400) — **la documentation est synchronisée** : la synthèse, le bilan, la fiche de consommation et l'état disent la **même chose** (7 tests, ring validé, lien 40G bloqué). Le **ring 5 est prêt pour le matériel**, et le **lien 40G** attend un **accès physique** (refclk, calibration, carte).
+
+
+## Tour 148
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 142/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 142 : je vérifie que la roadmap mentionne bien les 7 tests du ring
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -o 'ring 5 nœuds[^|]*' docs/pilotage/roadmap.md | head -2; grep -o 'forwarding[^|]*' docs/pilotage/roadmap.md | head -2", "description": "Check the roadmap ring mention"}`
+
+  ```
+ring 5 nœuds 5/5 en simulation** (forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, lien coupé), lien 40G **bloqué** (PMA, verrou matériel) ; **A2.6 clos** ; **A6.2** : le **flux mesuré** (16,6 Mo = 3,12 % du fichier, 5 400 o/bloc/jeton, trace sans effet), le joint experts 30B **1,097 Go/jeton** (11,4× le fichier) **en RAM** — le disque ne voit que le chargement ([A6.2](../../reports/rapport-flux-a6.2.md)) ; **coalescence, map-fold, impulsions** mesurés ([fiche](../../reports/rapport-consolidation-efferente.md)) ; **SpikeGPT-216M** (PPL 201), **Nord** 1,088B (458), **lot GPU** tête 2–3× la série et 14× le CPU ([fiche](../../reports/rapport-gpu-lot.md)) ; **`dp4a` vivant** (`.s32.s32`, ×1,2–1,3, exact) après un faux négatif de mesure ([fiche](../../reports/rapport-dp4a-sm75.md)) ; **listes** : le signe suit le **pas** (bascule ~5,5e-4), le format vit par le **bus** (÷2,67) et le **code d'adresses** (−38 %) ([fiche](../../reports/rapport-campagne-w2048.md)) 
+forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, lien coupé), lien 40G **bloqué** (PMA, verrou matériel) ; **A2.6 clos** ; **A6.2** : le **flux mesuré** (16,6 Mo = 3,12 % du fichier, 5 400 o/bloc/je
+… [1177 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ La roadmap porte « ring 5 nœuds 5/5 » — je la passe à **7/7** avec les tests ajoutés
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/roadmap.md\"); t = p.read_text()\nold = \"**ring 5 nœuds 5/5 en simulation** (forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, lien coupé)\"\nnew = \ … [1136 caractères tronqués]`
