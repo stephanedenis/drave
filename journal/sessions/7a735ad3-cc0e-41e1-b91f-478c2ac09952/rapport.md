@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 30.6 h |
-| Tours | 46 |
-| Messages | 733 |
-| Appels d'outils | 680 |
+| Durée | 30.7 h |
+| Tours | 47 |
+| Messages | 740 |
+| Appels d'outils | 685 |
 | Fichiers touchés | 13 |
-| Commandes | 583 |
+| Commandes | 588 |
 | Sous-agents | 0 |
-| Commits | 77 |
+| Commits | 78 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -115,6 +115,8 @@
 **Tour 45** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 46** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 47** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -1741,7 +1743,35 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 
 **Synthèse produite :**
 
-⏵ **Protocole trouvé** : `reconfig_mgmt` = 7 bits décodés par bits hauts, MIF = slave 3 bits — je consigne
+⏵ Round 42 : **le RTL du contrôleur est en clair** — le protocole `reconfig_mgmt` décodé
+
+**La découverte** : le répertoire `alt_e40_e_reco/alt_e40_e_reco/` contient le **RTL en clair** du contrôleur — `alt_xcvr_reconfig.sv` (top), **`sv_xcvr_reconfig_mif.sv`** (MIF), `alt_xcvr_reconfig_pll.sv`, `analog`, `cal_seq`, `uif`… et un `plain_files.txt` qui liste les fichiers non chiffrés.
+
+**Le protocole** :
+- `reconfig_mgmt` : adresse **7 bits**, read/write, readdata 32, `waitrequest` — **décodé par les bits hauts** (`r_decode[i] = address[6:width_awa] == i`) ;
+- le `waitrequest` vient de l'**arbitre** ;
+- une constante `XR_STATUS_OFST` compare les bits bas ;
+- la **MIF** (`sv_xcvr_reconfig_mif.sv`) est un **slave Avalon 3 bits distinct**, avec son interface PLL (busy/err/go/type/lch/data).
+
+**Ce que cela change** : le contrôleur n'est **pas une boîte noire**. Nos accès `0x61`/`0x63`/`0x22` visent peut-être un **esclave qui n'est pas celui attendu** — le décodage se fait sur les bits hauts, pas sur l'adresse brute — et la MIF (3 bits) est un espace **séparé**.
+
+**La suite** : lire le **décodeur** (`width_awa`, `XR_STATUS_OFST`, la table des esclaves) dans `alt_xcvr_reconfig.sv`, puis la **MIF** (les 8 adresses de 3 bits) — et construire un accès correct, enfin.
+
+**Commité** (`a59358209`, amendé pour les compteurs) : fiche, JSON, backlog, roadmap, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** — on a remplacé une documentation inaccessible par le **code source du contrôleur lui-même**, ce qui est bien mieux.
+
+### Tour 47 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*5 appels d'outils.* Actions notables :
+
+- bash — Read the reconfig_mgmt decoder parameters
+- bash — Write the MIF disabled fiche and update the state
+- bash — Read the paragraph and backlog lines
+- bash — Apply the trims and add the backlog bullet
+- bash — Commit the MIF disabled root cause
+
+**Synthèse produite :**
+
+⏵ **TROUVÉ : `enable_mif = 0`** dans le RTL du contrôleur — la MIF est **désactivée** par défaut, d'où les zéros !
 
 ## 3. Travail accompli
 
@@ -1805,7 +1835,7 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 543 autres
+- … et 548 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -2030,4 +2060,5 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n 'fichiers / JSON' docs/pilotage/en-cours.md; sed -i 's/| \*\*936\*\* \/ \*\*1420\*\* |/| **937** \
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| \*\*937\*\* \/ \*\*1421\*\* |/| **938** \/ **1422** |/' docs/pilotage/en-cours.md && python3 t
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 

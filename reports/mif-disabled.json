@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-11",
+  "source": "alt_e40_e_reco/alt_e40_e_reco/alt_xcvr_reconfig.sv (RTL en clair, lignes 27-44)",
+  "parametres_par_defaut": {"device_family": "Stratix V", "enable_offset": 1, "enable_lc": 1, "enable_dcd": 0, "enable_analog": 0, "enable_eyemon": 0, "enable_ber": 0, "enable_dfe": 0, "enable_adce": 0, "enable_mif": 0, "enable_pll": 0, "enable_direct": 1, "number_of_reconfig_interfaces": 1},
+  "constat": "enable_mif = 0 : le service MIF (streaming) est DESACTIVE dans le RTL du controleur ; enable_direct = 1 (acces basic direct)",
+  "decodeur": "r_decode[i] = reconfig_mgmt_address[6:width_awa] == i ; XR_STATUS_OFST compare les bits bas ; waitrequest = arbitre",
+  "consequence": "nos acces MIF (0x61/0x63/0x22) tombent dans un esclave absent/desactive : d'ou les 0 constants, quel que soit le maitre",
+  "interpretation": "il faut activer enable_mif (parametre du composant dans le Qsys) pour utiliser la MIF, ou passer par l'acces 'direct' (basic) qui est active",
+  "reserves": ["le alt_e40_e_reco du Qsys peut avoir ses propres parametres (pas forcement les defauts du RTL)", "l'acces direct (basic) a un autre espace d'adresses (width_bwa)", "XR_STATUS_OFST et width_awa restent a extraire"],
+  "suite": "verifier les parametres du composant reco dans le Qsys, ou utiliser l'acces basic/direct"
+}

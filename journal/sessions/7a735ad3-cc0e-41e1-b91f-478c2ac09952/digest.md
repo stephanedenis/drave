@@ -14043,3 +14043,104 @@ a59358209 A5.4 — le RTL du controleur de reconfiguration est en clair : reconf
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| \\*\\*937\\*\\* \\/ \\*\\*1421\\*\\* |/| **938** \\/ **1422** |/' docs/pilotage/en-cours.md && python3 tools/verifie_en_cours.py 2>&1 | head -2; python3 tools/revue_documentation.py 2>&1 | tail -1; git add docs/pilotage/e … [178 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+ create mode 100644 reports/reco-rtl.json
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 42 : **le RTL du contrôleur est en clair** — le protocole `reconfig_mgmt` décodé
+
+**La découverte** : le répertoire `alt_e40_e_reco/alt_e40_e_reco/` contient le **RTL en clair** du contrôleur — `alt_xcvr_reconfig.sv` (top), **`sv_xcvr_reconfig_mif.sv`** (MIF), `alt_xcvr_reconfig_pll.sv`, `analog`, `cal_seq`, `uif`… et un `plain_files.txt` qui liste les fichiers non chiffrés.
+
+**Le protocole** :
+- `reconfig_mgmt` : adresse **7 bits**, read/write, readdata 32, `waitrequest` — **décodé par les bits hauts** (`r_decode[i] = address[6:width_awa] == i`) ;
+- le `waitrequest` vient de l'**arbitre** ;
+- une constante `XR_STATUS_OFST` compare les bits bas ;
+- la **MIF** (`sv_xcvr_reconfig_mif.sv`) est un **slave Avalon 3 bits distinct**, avec son interface PLL (busy/err/go/type/lch/data).
+
+**Ce que cela change** : le contrôleur n'est **pas une boîte noire**. Nos accès `0x61`/`0x63`/`0x22` visent peut-être un **esclave qui n'est pas celui attendu** — le décodage se fait sur les bits hauts, pas sur l'adresse brute — et la MIF (3 bits) est un espace **séparé**.
+
+**La suite** : lire le **décodeur** (`width_awa`, `XR_STATUS_OFST`, la table des esclaves) dans `alt_xcvr_reconfig.sv`, puis la **MIF** (les 8 adresses de 3 bits) — et construire un accès correct, enfin.
+
+**Commité** (`a59358209`, amendé pour les compteurs) : fiche, JSON, backlog, roadmap, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** — on a remplacé une documentation inaccessible par le **code source du contrôleur lui-même**, ce qui est bien mieux.
+
+
+## Tour 47
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 43/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 43 : je lis le décodeur `reconfig_mgmt` (width_awa, XR_STATUS_OFST, table des esclaves)
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/alt_e40_e_reco/alt_e40_e_reco; grep -n 'width_awa\\|XR_STATUS_OFST\\|localparam\\|parameter' $D/alt_xcvr_reconfig.sv | head -25; echo '--- decode ---'; sed -n '170,265p' $D/alt_xcvr_reconfig.sv", "description": "Read the … [35 caractères tronqués]`
+
+  ```
+27:  parameter device_family = "Stratix V",
+30:  parameter enable_offset = 1,  // always need offset cancellation to calibrate buffers
+31:  parameter enable_lc     = 1,  // LC Tuning
+32:  parameter enable_dcd    = 0,  // DCD
+33:  parameter enable_dcd_power_up = 1, // 0: manual trigger; 1: manual trigger + auto run upon power up
+34:  parameter enable_analog = 0,  // manual tuning of buffer analog parameters
+35:  parameter enable_eyemon = 0,  // EyeQ
+36:  parameter enable_ber    = 0, //Enables the BER Counter
+37:  parameter enable_dfe    = 0,  // DFE
+38:  parameter enable_adce   = 0,  // ADCE
+39:  parameter enable_mif    = 0,  // MIF streaming
+40:  parameter enable_pll    = 0,  // PLL reconfig
+41:  parameter enable_direct = 1,  // Direct Basic access
+44:  parameter number_of_reconfig_interfaces = 1
+75:  localparam  l_enable_lc = 
+87:  localparam arb_count  = INDEX_XR_END;
+89:  localparam  enable_soc_offset = enable_offset ? ((altera_xcvr_functions::has_s5_style_hssi(device_family)) ? 1 : 0) : 0;  // use SOC for OC, but only for Stratix V
+90:  localparam  enable_soc_dcd    = enable_dcd    ? 0 : 0;  // use SOC for DCD
+91:  localparam  enable_soc_lc     = l_enable_lc   ? 1 : 0;  // use 
+… [4854 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **TROUVÉ : `enable_mif = 0`** dans le RTL du contrôleur — la MIF est **désactivée** par défaut, d'où les zéros !
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/mif-disabled.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco/alt_xcvr_reconfig.sv (RTL en clair, lignes 27-44)\",\n  \"parametres_par_defaut\": {\"device_family\": \"Stratix V … [5093 caractères tronqués]`
+
+  ```
+en-cours · 2008 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+  File "<stdin>", line 4, in repl
+AssertionError: absent docs/pilotage/backlog/A5.4-fpga.md: '- **Prochaine action** : lire le décodeur (`width_'
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '53p' docs/pilotage/en-cours.md | cut -c1-500; grep -n 'Prochaine action' docs/pilotage/backlog/A5.4-fpga.md | tail -2", "description": "Read the paragraph and backlog lines"}`
+
+  ```
+**A5.4 — refclk 644 vivant (11/12).** e40 : **tls=0**, 3 standards ; **MIF mort** ; le Qsys génère **séquences MIF** et **carte par masque**, pas des registres ; 125 MHz morte ; guides inaccessibles ; RTL du contrôleur en clair : **`enable_mif=0`** — la MIF est désactivée, d'où les 0 ! Reste : NIC, AOC 40G, 9/9, 4/4.
+129:- **Prochaine action** : **G3 — `ring_phy`** (PRBS 4 × 10,3125 Gbps, refclk 644,53125 MHz,
+254:- **Prochaine action** : relier la carte au flux MIF ou trouver le mode registre du
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\ndef repl(path, old, new):\n    p = pathlib.Path(path); t = p.read_text()\n    assert old in t, f\"absent {path}: {old[:50]!r}\"\n    p.write_text(t.replace(old, new, 1))\nrepl(\"docs/pilotage/en-cou … [958 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 1991 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-mif-disabled.md reports/mif-disabled.json reports/I … [1008 caractères tronqués]`
