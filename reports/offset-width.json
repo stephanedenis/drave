@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-12",
+  "source": "alt_e40_e_reco/alt_e40_e_reco/alt_xreconf_uif.sv (lignes 24-27)",
+  "parametres": {
+    "RECONFIG_USER_CTRL_WIDTH": 2,
+    "RECONFIG_USER_MODE_WIDTH": 3,
+    "RECONFIG_USER_OFFSET_WIDTH": 5
+  },
+  "consequence": "uif_addr_offset est sur 5 bits (0-31) : les offsets 0x22 (34), 0x258, 0x300, 0x4B0 sont TRONQUES aux 5 bits (0x02, 0x18, 0x00, 0x10) ; le PMA ne recoit jamais l'offset 0x22 complet",
+  "interpretation": "voila pourquoi 0x104 ne change pas : les offsets testes etaient tronques et/ou ne correspondaient pas aux 5 bits reels ; il faut utiliser des offsets 0-31 et verifier leur effet",
+  "reserves": ["la largeur 5 bits vient des parametres par defaut du module (le wrapper peut surcharger)", "0x104 reste a expliquer (bit 8 + bit 2)", "il faut verifier l'effet d'offsets 0-31 distincts"],
+  "suite": "tester des offsets 0x00, 0x08, 0x10, 0x1F (5 bits) et voir si la valeur change"
+}

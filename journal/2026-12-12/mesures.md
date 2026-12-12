@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (15)
+## Commits du jour (16)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -23,10 +23,11 @@
 | 11:24 | `ec9cb4143` | A5.4 — le native_readdata vient du bundle reconfig_from_xcvr (PMA) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 | 11:31 | `01294dda8` | A5.4 — SV_XR_STATUS_PLL_LOCKED_OFST = 2 : le bit 2 de 0x104 est le PLL locked | `en-cours.md`, `README.md`, `distribue.md` (+9) |
 | 11:57 | `5e5c5a763` | A5.4 — le STATUS renvoie uif_ctrl_rd : 0x104 reflete notre controle, pas le PMA | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
+| 12:00 | `bff0d8449` | A5.4 — le PCH (0x39) = READ_PHY_CH renvoie le mapping {pif, pch}, pas la donnee PMA | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 47.4 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 47.5 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -40,6 +41,7 @@
 - [reports/rapport-native-readdata.md](../../reports/rapport-native-readdata.md)
 - [reports/rapport-offset-transmis.md](../../reports/rapport-offset-transmis.md)
 - [reports/rapport-offsets-same.md](../../reports/rapport-offsets-same.md)
+- [reports/rapport-phy-ch.md](../../reports/rapport-phy-ch.md)
 - [reports/rapport-read-capture.md](../../reports/rapport-read-capture.md)
 - [reports/rapport-readdata-user.md](../../reports/rapport-readdata-user.md)
 - [reports/rapport-status-bits.md](../../reports/rapport-status-bits.md)

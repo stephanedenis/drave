@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**18 commits** · **1 session(s)** · **3 thème(s)**
+**19 commits** · **1 session(s)** · **3 thème(s)**
 
 ## Thèmes du jour
 
@@ -13,13 +13,13 @@
 |---|---|---|
 | distribue | 2 | [distribue.md](distribue.md) |
 | docs | 1 | [docs.md](docs.md) |
-| mesures | 15 | [mesures.md](mesures.md) |
+| mesures | 16 | [mesures.md](mesures.md) |
 
 ## Sessions DSH
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 47.4 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 47.5 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -43,6 +43,7 @@
 | 11:31 | `01294dda8` | A5.4 — SV_XR_STATUS_PLL_LOCKED_OFST = 2 : le bit 2 de 0x104 est le PLL locked |
 | 11:53 | `291daf5b3` | A5.4 — STATUS = DATA = 0x104 : la valeur vient du chemin, pas du registre DPRIO |
 | 11:57 | `5e5c5a763` | A5.4 — le STATUS renvoie uif_ctrl_rd : 0x104 reflete notre controle, pas le PMA |
+| 12:00 | `bff0d8449` | A5.4 — le PCH (0x39) = READ_PHY_CH renvoie le mapping {pif, pch}, pas la donnee PMA |
 
 ## Le récit de la journée (écrit à la main)
 

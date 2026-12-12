@@ -18767,3 +18767,82 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; **PCH = mapping {pif,pch}**, pas la donnée.\", \" ; **PCH = mapping**.\")\nt = t.replace(\"**basic_acq** ; \",  … [1175 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 bff0d8449] A5.4 — le PCH (0x39) = READ_PHY_CH renvoie le mapping {pif, pch}, pas la donnee PMA
+ 11 files changed, 193 insertions(+), 16 deletions(-)
+ create mode 100644 reports/phy-ch.json
+ create mode 100644 reports/rapport-phy-ch.md
+bff0d8449 A5.4 — le PCH (0x39) = READ_PHY_CH renvoie le mapping {pif, pch}, pas la donnee PMA
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 78 : **le PCH (`0x39`) = `READ_PHY_CH` renvoie le mapping `{pif, pch}`**, pas la donnée PMA
+
+**La découverte** (`alt_xreconf_uif.sv` lignes 160-167 + `alt_xreconf_basic_acq.sv`) :
+- la lecture du **PCH** (`0x39`) arme `uif_go` et `uif_mode = READ_PHY_CH` (opcode 2) ;
+- la valeur rendue est `uif_phreaddata` = `master_readdata`, et le basic renvoie **`{pif_number, pch_number}`** pour `PHYSICAL_CHANNEL`.
+
+**Ce que cela dit** : le PCH ne lit **pas** une donnée PMA — il lit le **mapping physique du canal**. Pour lire un registre PMA, il faut le mode **`READ_CH_ADD` (0)** avec l'**offset**, puis lire **DATA**. Le mode `READ_CH_ADD` passe par le basic qui peut renvoyer **`0x104`** (le `uif_ctrl`) ; le statut de l'UIF (`uif_ctrl_rd`) **pollue le STATUS** et l'opération DPRIO peut échouer silencieusement.
+
+**La suite** :
+1. **vérifier `RECONFIG_USER_CTRL_WIDTH`** ;
+2. **tenter une lecture DATA** en vérifiant le **bit busy** (bit 6) avant capture.
+
+**Commité** (`bff0d8449`) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** (78/400) — le PCH est écarté comme voie de lecture ; la prochaine étape est de **maîtriser le mot de statut de l'UIF** (le `uif_ctrl_rd` qui pollue) pour enfin voir la vraie donnée DPRIO.
+
+
+## Tour 85
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 79/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 79 : je vérifie `RECONFIG_USER_CTRL_WIDTH` et la formule exacte du STATUS
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; grep -rn 'RECONFIG_USER_CTRL_WIDTH\\|RECONFIG_USER_OFFSET_WIDTH\\|RECONFIG_USER_MODE_WIDTH' $D/alt_xreconf_uif.sv | head -8; echo '=== params ==='; grep -rn 'RECONFIG_USER_CTRL_WIDTH\\s*=' $D/*.sv | head -5; echo '=== format status ==='; grep -n 'u … [122 caractères tronqués]`
+
+  ```
+24:    parameter RECONFIG_USER_CTRL_WIDTH    = 2,
+26:    parameter RECONFIG_USER_MODE_WIDTH    = 3,
+27:    parameter RECONFIG_USER_OFFSET_WIDTH  = 5
+44:    output reg [RECONFIG_USER_OFFSET_WIDTH-1:0] uif_addr_offset, // offset address for data control module
+45:    output reg [RECONFIG_USER_MODE_WIDTH-1:0]   uif_mode,       // rd, write or physical rd mode of operation
+46:    output reg [RECONFIG_USER_CTRL_WIDTH-1:0]   uif_ctrl,       //spare control register bits
+79:   wire [RECONFIG_USER_CTRL_WIDTH-1:0]  uif_ctrl_rd;
+93:            uif_addr_offset <= {RECONFIG_USER_OFFSET_WIDTH{1'b0}};
+=== params ===
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xreconf_uif.sv:24:    parameter RECONFIG_USER_CTRL_WIDTH    = 2,
+=== format status ===
+222:                   user_reconfig_readdata <= {{22{1'b0}}, status_reg, {4{1'b0}},uif_ctrl_rd, {2{1'b0}}};
+223:                   //user_reconfig_readdata <= {{22{1'b0}}, status_reg, {8{1'b0}}};
+  ```
+
+### 🤖 Assistant
+
+⏵ **DÉCOUVERTE CAPITALE : `RECONFIG_USER_OFFSET_WIDTH = 5`** — l'offset UIF est sur **5 bits (0-31)**, pas 12 ! Les offsets `0x258`/`0x4B0` étaient tronqués
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/offset-width.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco/alt_xreconf_uif.sv (lignes 24-27)\",\n  \"parametres\": {\n    \"RECONFIG_USER_CTRL_WIDTH\": 2,\n    \"RECONFIG_US … [3159 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2002 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**STATUS = DATA = 0x104** ; **`RECONFIG_USER_OFFSET_WIDTH = 5`** : les offsets étaient tronqués ! Reste : NIC.\",  … [1314 caractères tronqués]`
