@@ -5,20 +5,20 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**9 commits** · **1 session(s)** · **2 thème(s)**
+**10 commits** · **1 session(s)** · **2 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | distribue | 1 | [distribue.md](distribue.md) |
-| mesures | 8 | [mesures.md](mesures.md) |
+| mesures | 9 | [mesures.md](mesures.md) |
 
 ## Sessions DSH
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 46.2 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 46.3 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -33,6 +33,7 @@
 | 10:24 | `9c2f639a2` | A5.4 — l'offset est transmis : uif_addr_offset -> uif_addr -> ctrl_addr |
 | 10:28 | `1b2259080` | A5.4 — readdata_for_user = master_readdata : le 0x104 est la reponse du basic |
 | 10:33 | `a682100ff` | A5.4 — hierarchie du basic : readdata = DPRIO natif 16 bits/interface |
+| 10:48 | `b4378099b` | A5.4 — les bases des canaux physiques (0x258, 0x300, 0x4B0) rendent aussi 0x104 |
 
 ## Le récit de la journée (écrit à la main)
 

@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-12",
+  "source": "alt_e40_e_reco/alt_e40_e_reco/alt_xcvr_reconfig_h.sv (lignes 223-236)",
+  "sequence_direct": [
+    "Step 1 : acquerir le verrou d'arbitre (write 1 a ADDR_XR_DIRECT_ARB_ACQ)",
+    "Step 2 : ecrire le canal logique (ADDR_XR_DIRECT_LCH)",
+    "Step 3a : demander le verrou de canal (write XR_DIRECT_CONTROL_PHYS_LOCK_SET a ADDR_XR_DIRECT_CONTROL)",
+    "Step 3b : confirmer le verrou (read ADDR_XR_DIRECT_CONTROL, mask XR_DIRECT_STATUS_BITMASK_PHYS_LOCK_GRANTED)",
+    "Step 4 : ecrire l'offset (ADDR_XR_DIRECT_OFFSET)",
+    "Step 5a : demander la lecture (write XR_DIRECT_CONTROL_RECONF_READ a ADDR_XR_DIRECT_CONTROL)",
+    "Step 5b : lire la donnee (ADDR_XR_DIRECT_DATA)",
+    "Step 6 : relacher le verrou (XR_DIRECT_CONTROL_PHYS_LOCK_CLEAR)"
+  ],
+  "constat": "l'acces direct/basic exige une sequence de verrouillage (arbitre + canal) avant toute lecture/ecriture de registre",
+  "interpretation": "0x104 = 0x0104 sur 16 bits, avec le bit 8 = XR_DIRECT_STATUS_BITMASK_PHYS_LOCK_GRANTED probable : la valeur lue serait l'etat du verrou plutot que la donnee, ou le verrou n'est pas acquis",
+  "suite": "verifier si le verrou est acquis (bit 8) et executer la sequence complete, ou utiliser l'opcode direct"
+}

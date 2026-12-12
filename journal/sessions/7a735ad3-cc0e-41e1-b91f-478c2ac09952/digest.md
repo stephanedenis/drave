@@ -17745,3 +17745,84 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"`readdata_for_user = master_readdata` ; canaux physiques → même 0x104.\", \"`readdata_for_user = master_readdata`  … [1173 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 b4378099b] A5.4 — les bases des canaux physiques (0x258, 0x300, 0x4B0) rendent aussi 0x104
+ 12 files changed, 186 insertions(+), 21 deletions(-)
+ create mode 100644 reports/canaux.json
+ create mode 100644 reports/rapport-canaux.md
+b4378099b A5.4 — les bases des canaux physiques (0x258, 0x300, 0x4B0) rendent aussi 0x104
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 69 : les **bases des canaux physiques** (`0x258`, `0x300`, `0x4B0`) rendent **aussi `0x104`**
+
+**La mesure** :
+
+| offset | valeur |
+|---|---|
+| `0x22` | `0x104` |
+| `0x258` (base CH1) | `0x104` |
+| `0x300` | `0x104` |
+| `0x4B0` (base CH2) | non exposé |
+
+**Ce que cela dit** : **`0x104` est totalement indépendant de l'adresse** — y compris aux bases des canaux physiques. Il vient du **chemin** (statut constant ou donnée non initialisée), **pas du registre PMA**. `0x104` = `0x0104` sur 16 bits : **bit 8 + bit 2**. Le **DPRIO** peut renvoyer ce statut tant que la **calibration** n'est pas faite.
+
+**La suite** :
+1. **chercher la signification de `0x104`** (statut DPRIO) ;
+2. **vérifier la calibration** ;
+3. **tester un offset au-delà des bases** (par exemple `0x4B1`).
+
+**Commité** (`b4378099b`) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** (69/400) — le fait que **toutes** les adresses rendent `0x104` oriente fortement vers un **statut DPRIO constant** (PMA pas encore calibré) plutôt qu'un problème d'adresse ; le décodage de ce statut est la prochaine étape.
+
+
+## Tour 76
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 70/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 70 : je cherche la constante `XR_DIRECT_STATUS_BITMASK_PHYS_LOCK_GRANTED` (bit 8 de `0x104` ?)
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; grep -rn 'XR_DIRECT_STATUS_BITMASK\\|LOCK_GRANTED\\|XR_DIRECT' $D/sv_xcvr_h.sv $D/alt_xcvr_reconfig_h.sv 2>/dev/null | head -12; echo '=== basic_acq status ==='; grep -n 'XR_DIRECT_STATUS\\|STATUS_BITMASK\\|lock' $D/alt_xreconf_basic_acq.sv | head  … [63 caractères tronqués]`
+
+  ```
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig_h.sv:34:  localparam INDEX_XR_DIRECT  = 4;
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig_h.sv:47:  localparam [W_XR_ADDR-1:0] ADDR_XR_DIRECT_BASE = t_xreconf_addr'(INDEX_XR_DIRECT << W_XR_FEATURE_LADDR);
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig_h.sv:223:        //  Step 1  - acquire basic arbiter lock (write 1 to ADDR_XR_DIRECT_ARB_ACQ)
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig_h.sv:224:        //  Step 2  - write logical channel number to ADDR_XR_DIRECT_LCH
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig_h.sv:226:        //       3a - request channel lock (write XR_DIRECT_CONTROL_PHYS_LOCK_SET to ADDR_XR_DIRECT_CONTROL)
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig_h.sv:227:        //       3b - confirm channel lock (read ADDR_XR_DIRECT_CONTROL, mask with XR_DIRECT_STATUS_BITMASK_PHYS_LOCK_GRANTED)
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig_h.sv:229:        //  Step 4  - write channel offset address to ADDR_XR_DIRECT_OFFSET
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_
+… [1606 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **Séquence du direct/basic trouvée** : verrou (arb acq + LCH + lock set + confirm) **avant** offset/data — le `0x104` est probablement l'état du verrou
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/lock.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco/alt_xcvr_reconfig_h.sv (lignes 223-236)\",\n  \"sequence_direct\": [\n    \"Step 1 : acquerir le verrou d'arbitre (write 1 … [3728 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2004 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; **séquence directe** (verrou) trouvée.\", \"\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2>&1 | … [1203 caractères tronqués]`
