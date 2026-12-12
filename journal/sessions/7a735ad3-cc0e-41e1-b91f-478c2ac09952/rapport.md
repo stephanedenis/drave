@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 45.0 h |
-| Tours | 67 |
-| Messages | 881 |
-| Appels d'outils | 782 |
+| Durée | 45.3 h |
+| Tours | 68 |
+| Messages | 892 |
+| Appels d'outils | 791 |
 | Fichiers touchés | 13 |
-| Commandes | 681 |
+| Commandes | 690 |
 | Sous-agents | 0 |
-| Commits | 108 |
+| Commits | 109 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -163,6 +163,8 @@
 **Tour 66** — change la limite de round pour 400 et continue
 
 **Tour 67** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
+
+**Tour 68** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -2482,7 +2484,41 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 
 **Synthèse produite :**
 
-⏵ La date a changé (2026-12-12) — je mets l'état à jour et j'amende
+⏵ Round 61 : **quatre registres PMA** (`0x22`, `0x61`, `0x63`, `0x64`) rendent tous 0
+
+**La mesure** : le FSM exécute la séquence complète (LCH 0 → OFFSET → GO `0x3A=0x2` → lecture du statut → attente `done` → lecture DATA) pour **PLL locked** (`0x22`), **loopback** (`0x61`), **signal detect** (`0x63`) et **lock to data** (`0x64`) — **tous `0`**. Statut IP `0xA5A50004`, build OK.
+
+**Ce que cela élimine** : ce n'est **ni l'adresse ni le protocole** (le GO, le statut et le `done` fonctionnent, l'opération est acceptée sans erreur) — c'est le **chemin de données**.
+
+**Les trois hypothèses** :
+1. le **contrôle ne renvoie pas** la donnée lue (`uif_readdata` reste 0) ;
+2. le **PMA ne répond pas** (calibration/refclk non prêts) ;
+3. le chemin `uif_readdata` (`ctrl_rdata`/`basic_readdata`) n'est pas celui attendu.
+
+**La suite** :
+1. **tracer `uif_readdata`** (contrôle → `mif_ctrl` → `uif`) dans le RTL ;
+2. **lire le bit d'erreur** (7) juste après le GO ;
+3. **vérifier la calibration** du PMA.
+
+**Commité** (`2ae55bbe4`, amendé) : fiche, JSON, backlog, `en-cours` à 2 000 mots daté **2026-12-12** (la session a franchi minuit) ; revue et tableaux verts. Le goal reste **actif** (61/400) — le protocole est bon, l'adresse est valide, le PMA est le dernier maillon : il faut maintenant **tracer la donnée** dans le contrôleur.
+
+### Tour 68 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [840 caractères tronqués]
+
+*9 appels d'outils.* Actions notables :
+
+- bash — Trace the uif_readdata path in the controller
+- bash — Read the ctrl_rdata capture state and the cif readdata
+- bash — Find the MIF_STREAM_MODE value and uif_mif_mode source
+- bash — Set uif_ctrl=1 in the GO and build
+- bash — Inspect the exact GO line
+- bash — Fix the GO value to 0x6 and build
+- bash — Read the PMA registers with uif_ctrl=1
+- bash — Write the uif_ctrl breakthrough fiche and update the state
+- bash — Trim and commit the uif_ctrl breakthrough
+
+**Synthèse produite :**
+
+⏵ **DÉBLOCAGE !** `uif_ctrl=1` → les registres PMA rendent **`0x00000104`** (plus 0) — le PMA répond !
 
 ## 3. Travail accompli
 
@@ -2546,7 +2582,7 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 641 autres
+- … et 650 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -2793,6 +2829,7 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/uif-scan.json <<'EOF' {   "date": "2026-12-11",   "design": "FPGA-Stratix-V/work/e40 (FSM UI
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re

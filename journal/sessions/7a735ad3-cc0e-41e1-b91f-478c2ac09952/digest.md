@@ -16720,3 +16720,203 @@ en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**Mis à jour : 2026-12-11, 8 h 55 HNE (matériel : **MAC/PCS 40G construit** — 18 366 cellules, **trois bitstreams* … [734 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+ create mode 100644 reports/rapport-pma-4reg.md
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 61 : **quatre registres PMA** (`0x22`, `0x61`, `0x63`, `0x64`) rendent tous 0
+
+**La mesure** : le FSM exécute la séquence complète (LCH 0 → OFFSET → GO `0x3A=0x2` → lecture du statut → attente `done` → lecture DATA) pour **PLL locked** (`0x22`), **loopback** (`0x61`), **signal detect** (`0x63`) et **lock to data** (`0x64`) — **tous `0`**. Statut IP `0xA5A50004`, build OK.
+
+**Ce que cela élimine** : ce n'est **ni l'adresse ni le protocole** (le GO, le statut et le `done` fonctionnent, l'opération est acceptée sans erreur) — c'est le **chemin de données**.
+
+**Les trois hypothèses** :
+1. le **contrôle ne renvoie pas** la donnée lue (`uif_readdata` reste 0) ;
+2. le **PMA ne répond pas** (calibration/refclk non prêts) ;
+3. le chemin `uif_readdata` (`ctrl_rdata`/`basic_readdata`) n'est pas celui attendu.
+
+**La suite** :
+1. **tracer `uif_readdata`** (contrôle → `mif_ctrl` → `uif`) dans le RTL ;
+2. **lire le bit d'erreur** (7) juste après le GO ;
+3. **vérifier la calibration** du PMA.
+
+**Commité** (`2ae55bbe4`, amendé) : fiche, JSON, backlog, `en-cours` à 2 000 mots daté **2026-12-12** (la session a franchi minuit) ; revue et tableaux verts. Le goal reste **actif** (61/400) — le protocole est bon, l'adresse est valide, le PMA est le dernier maillon : il faut maintenant **tracer la donnée** dans le contrôleur.
+
+
+## Tour 68
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 62/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 62 : je trace `uif_readdata` dans le contrôleur (uif → mif_ctrl → ctrl/basic)
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; grep -n 'uif_readdata\\|uif_phreaddata\\|ctrl_rdata\\|basic_readdata\\|mif_ctrl\\|ctrl_phreaddata' $D/sv_xcvr_reconfig_mif.sv | head -20; echo '=== mif_ctrl ==='; grep -n 'uif_readdata\\|ctrl_rdata\\|basic_readdata\\|user_reconfig_readdata\\|mif_st … [135 caractères tronqués]`
+
+  ```
+85:wire [31:0] uif_readdata;
+96:wire [31:0] ctrl_phreaddata;
+152:    .uif_readdata(uif_readdata),// from data control logic
+153:    .uif_phreaddata(ctrl_phreaddata),// from cif logic             
+161:sv_xcvr_reconfig_mif_ctrl  #(
+169:inst_mif_ctrl (
+180:    .uif_rdata              (uif_readdata),  // data out
+213:    .ctrl_rdata    (ctrl_readdata[31:0]), // data in
+314:   .ctrl_phreaddata                (ctrl_phreaddata),  
+=== mif_ctrl ===
+76:    input  wire [CTRL_DATA_WIDTH -1:0] ctrl_rdata,   // data in
+204:            uif_rdata <= ctrl_rdata;
+381:      channel_id <= ctrl_rdata[SV_XR_ID_PLL_TYPE_OFST+SV_XR_ID_PLL_TYPE_LEN-1:SV_XR_ID_TX_CHANNEL_OFST]; 
+471:        saved_read_data <= ctrl_rdata[15:0];
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lis l'état qui capture `ctrl_rdata` et la source `ctrl_readdata`
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; sed -n '170,230p' $D/sv_xcvr_reconfig_mif_ctrl.sv; echo '=== cif ==='; grep -n 'ctrl_readdata\\|ctrl_rdata\\|readdata' $D/alt_xreconf_cif.sv 2>/dev/null | head -12", "description": "Read the ctrl_rdata capture state and the cif readdata"}`
+
+  ```
+mif_addr_mode  <= 1'b0;
+        mif_clr_error  <= 1'b0;
+    end
+    else begin
+        if(uif_go && (uif_mode == UIF_MODE_WR) && (uif_mif_mode == MIF_STREAM_MODE)) begin
+            case(uif_addr[2:0])
+            MIF_ADDR_OFFSET: mif_base_addr                      <= uif_wdata[MIF_ADDR_WIDTH-1:0];
+            MIF_CTRL_OFFSET: {mif_clr_error,mif_addr_mode,mif_strm_start}     <= uif_wdata[2:0];
+            endcase
+        end
+        else begin
+            mif_base_addr   <= mif_base_addr;
+            mif_strm_start  <= 1'b0; //self clear bit to create a start strobe
+            mif_addr_mode   <= mif_addr_mode;
+            mif_clr_error   <= 1'b0; //self clear
+        end
+    end 
+end
+
+
+// user read data
+always @(posedge clk or posedge reset)
+begin
+    if(reset)
+        uif_rdata <= {CTRL_DATA_WIDTH{1'b0}};
+    else begin
+        if(uif_go && (uif_mode == UIF_MODE_RD) && (uif_mif_mode == MIF_STREAM_MODE)) begin
+            case(uif_addr[2:0])
+            MIF_ADDR_OFFSET:    uif_rdata <= mif_base_addr[MIF_ADDR_WIDTH-1:0];
+            MIF_ERR_OFFSET:     uif_rdata <= {11'd0,mif_err_reg};
+            default :           uif_rdata <= {CTRL_DATA_WIDTH{1'b0}};
+            endcase
+       
+… [1403 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **Piste majeure** : `uif_rdata <= ctrl_rdata` seulement si `uif_mif_mode != MIF_STREAM_MODE` — je cherche la valeur du mode
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; grep -rn 'MIF_STREAM_MODE\\|MIF_ADDR_OFFSET\\|MIF_ERR_OFFSET\\|UIF_MODE_RD\\b' $D/sv_xcvr_reconfig_mif_ctrl.sv $D/sv_xcvr_h.sv $D/alt_xcvr_reconfig_h.sv 2>/dev/null | head -12; echo '=== uif_mif_mode source ==='; grep -n 'uif_mif_mode\\|uif_ctrl' $ … [110 caractères tronqués]`
+
+  ```
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/sv_xcvr_reconfig_mif_ctrl.sv:92:localparam UIF_MODE_RD   = 3'h0;
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/sv_xcvr_reconfig_mif_ctrl.sv:96:localparam MIF_ADDR_OFFSET = 3'd0;
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/sv_xcvr_reconfig_mif_ctrl.sv:98:localparam MIF_ERR_OFFSET  = 3'd2;
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/sv_xcvr_reconfig_mif_ctrl.sv:100:localparam MIF_STREAM_MODE  = 2'b00; //MIF stream mode to read ROM image
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/sv_xcvr_reconfig_mif_ctrl.sv:161:assign uif_rd    = uif_go & (uif_mode == UIF_MODE_RD);
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/sv_xcvr_reconfig_mif_ctrl.sv:174:        if(uif_go && (uif_mode == UIF_MODE_WR) && (uif_mif_mode == MIF_STREAM_MODE)) begin
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/sv_xcvr_reconfig_mif_ctrl.sv:176:            MIF_ADDR_OFFSET: mif_base_addr                      <= uif_wdata[MIF_ADDR_WIDTH-1:0];
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/sv_xcvr_reconfig_mif_ctrl.sv:196:        if(uif_go && (uif_mode == UIF_MODE_RD) && (uif_mif_mode == MIF_STREAM_MODE)) begin
+/home/stephane/fpga-work/e40/reco/al
+… [747 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **CAUSE RACINE TROUVÉE** : `MIF_STREAM_MODE = 2'b00`, notre `uif_ctrl = 0` → mode stream → `uif_rdata` lit le stream (0) au lieu de `ctrl_rdata` !
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"ring_top.v\"); t = p.read_text()\nold = \"4'd4: begin ra <= 7'h3A; wd <= 32'h2;  wr <= 1'b1; mif_st <= 4'd5; end\"\nnew = \"4'd4: begin ra <= 7'h3A; wd <= 32'h6;  wr <= 1'b1; mif_st <= 4'd5; end\"\nassert old in … [719 caractères tronqués]`
+
+  ```
+69:                  2'd0: wd <= 32'h22; 2'd1: wd <= 32'h61; 2'd2: wd <= 32'h63; default: wd <= 32'h64;
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+868a1f4ec6bf34620ec254a4db38aded  ring_top.svf
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+AssertionError
+  ```
+
+### 🤖 Assistant
+
+⏵ Le remplacement a échoué (texte exact différent) — je corrige la ligne du GO
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && grep -n \"3A.*wd <= 32\" ring_top.v | head -3; sed -n '72,78p' ring_top.v | cat -A | head -8", "description": "Inspect the exact GO line"}`
+
+  ```
+74:            4'd4: begin ra <= 7'h3A; wd <= 32'h2; wr <= 1'b1; mif_st <= 4'd5; end
+            end$
+            4'd3: begin if (!u_wrq) begin wr <= 1'b0; mif_st <= 4'd4; end end$
+            4'd4: begin ra <= 7'h3A; wd <= 32'h2; wr <= 1'b1; mif_st <= 4'd5; end$
+            4'd5: begin if (!u_wrq) begin wr <= 1'b0; mif_st <= 4'd6; end end$
+            4'd6: begin ra <= 7'h3A; rd <= 1'b1; mif_st <= 4'd7; end$
+            4'd7: begin$
+                if (!u_wrq) begin$
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && sed -i \"s/wd <= 32'h2; wr <= 1'b1; mif_st <= 4'd5/wd <= 32'h6; wr <= 1'b1; mif_st <= 4'd5/\" ring_top.v && sed -n '74p' ring_top.v; rm -rf output_files db incremental_db; source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 300 quartus_map  … [467 caractères tronqués]`
+
+  ```
+4'd4: begin ra <= 7'h3A; wd <= 32'h6; wr <= 1'b1; mif_st <= 4'd5; end
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+264ba61fb2185ea96766fa5e15bdca51  ring_top.svf
+  ```
+
+### 🤖 Assistant
+
+⏵ Le correctif est buildé (`0x3A=0x6` → `uif_ctrl=1`, hors mode stream) — je teste
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'printf \"1-3.1 ctrl: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x0290 … [669 caractères tronqués]`
+
+  ```
+1-3.1 ctrl: programmed successfully
+VIR 8 = a5a50004
+VIR 9 = 00000104
+VIR 10 = 00000104
+VIR 11 = 00000104
+  ```
+
+### 🤖 Assistant
+
+⏵ **DÉBLOCAGE !** `uif_ctrl=1` → les registres PMA rendent **`0x00000104`** (plus 0) — le PMA répond !
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/uif-ctrl.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco/sv_xcvr_reconfig_mif_ctrl.sv (lignes 92-100, 196-205) + test carte 1-3.1\",\n  \"cause_racine\": {\n    \"MIF_STREAM_M … [4356 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2007 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**DÉBLOCAGE** : `uif_ctrl=1` (GO 0x3A=0x6) → registres PMA = **0x104** !\", \"**DÉBLOCAGE** : `uif_ctrl=1` → PMA = … [1273 caractères tronqués]`

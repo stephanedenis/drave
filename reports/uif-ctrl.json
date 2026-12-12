@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-12",
+  "source": "alt_e40_e_reco/alt_e40_e_reco/sv_xcvr_reconfig_mif_ctrl.sv (lignes 92-100, 196-205) + test carte 1-3.1",
+  "cause_racine": {
+    "MIF_STREAM_MODE": "2'b00",
+    "uif_mif_mode": "= uif_ctrl (2 bits), ecrit par writedata[3:2] lors de l'ecriture du STATUS 0x3A",
+    "notre_go": "0x3A = 0x2 (writedata[3:2] = 0) -> uif_ctrl = 0 = MIF_STREAM_MODE",
+    "consequence": "uif_rdata <= mif_base_addr ou mif_err_reg (mode stream) au lieu de ctrl_rdata -> lectures 0"
+  },
+  "correctif": "GO = 0x3A = 0x6 (bit 2 = 1 -> uif_ctrl = 1, hors mode stream) -> uif_rdata <= ctrl_rdata",
+  "mesure": {"statut": "0xA5A50004", "reg_0x22": "0x00000104", "reg_0x61": "0x00000104", "reg_0x63": "0x00000104"},
+  "constat": "le correctif debloque la lecture : les registres rendent 0x104 au lieu de 0 ; le PMA repond enfin",
+  "reserves": ["les trois registres rendent la meme valeur 0x104 : l'offset n'est peut-etre pas transmis (a verifier)", "le 4e registre (0x64) n'est pas expose", "0x104 = bits 8 et 2 : signification a decoder"],
+  "suite": "verifier que l'offset change la valeur lue, decoder 0x104, puis lire le PLL locked / signal detect"
+}
