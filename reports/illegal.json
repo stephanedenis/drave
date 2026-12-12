@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-12",
+  "source": "alt_e40_e_reco/alt_e40_e_reco/alt_xreconf_basic_acq.sv (lignes 194, 274-292)",
+  "constante": "ILLEGAL_PHYSICAL_CHNL = 3'b111 (7) : les 3 bits bas de l'adresse physique a 7 signalent un canal illégal",
+  "verification": "0x2840 & 0x7 = 0x0, donc les 3 bits bas ne valent pas 7 : le canal physique n'est PAS illégal",
+  "constat": "l'absence d'erreur de canal est confirmee par le statut (pas de bit illegal_phy_ch)",
+  "interpretation": "le chemin est donc valide : le PMA repond 0x2840 sans signaler d'erreur de canal ; le probleme restant est la valeur elle-meme (statut global) et le verrouillage PLL",
+  "reserves": ["0x2840 peut etre un etat interne legitime du PMA", "le canal physique 0 n'est peut-etre pas celui du QSFP", "la calibration n'est pas faite"],
+  "suite": "conclure : le chemin est valide, le PMA repond, la PLL ne verrouille pas (bits 2/3 = 0)"
+}

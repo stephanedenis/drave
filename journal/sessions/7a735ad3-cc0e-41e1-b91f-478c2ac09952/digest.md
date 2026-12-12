@@ -20371,3 +20371,64 @@ e186fa7db A5.4 — le cablage reconfig_from_xcvr est correct (IP <-> controleur)
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; UIF 0x38-0x3C ; câblage OK.\", \" ; UIF 0x38-0x3C.\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py  … [258 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ create mode 100644 reports/wiring.json
+  ✅ aucun fait commité après le dernier état
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 95 : **le câblage `reconfig_from_xcvr` est correct** — la cartographie est close
+
+**La vérification** : dans `ring_top.v`, `u_e40.reconfig_to/from_reconfig_to/from_xcvr(rc_to/rc_from)` et `u_rc.reconfig_to/from_xcvr(rc_to/rc_from)` — le **bundle 560/368 bits** est **correctement connecté** entre l'IP et le contrôleur.
+
+**Ce que cela dit** : le **câblage n'est pas en cause** — `0x2840` est la **réponse du PMA lui-même** : **statut global**, **PLL non verrouillée**.
+
+**La suite** :
+1. **interpréter `0x2840`** (bits 6/11/13) ;
+2. **la calibration matérielle**.
+
+**Commité** (`e186fa7db`, amendé) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** (95/400) — la **cartographie logicielle est complète** : UIF, MIF, mgmt, contrôleur, capture, câblage — **tout est vérifié**. Le seul verrou restant est **matériel** : le PMA renvoie `0x2840` (statut global) avec la **PLL non verrouillée**, et la calibration PDN n'est pas atteignable par le chemin UIF. Les prochaines pistes sont l'**interprétation fine de `0x2840`** et une **vérification physique** du refclk vers le PMA.
+
+
+## Tour 102
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 96/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; grep -rn 'ILLEGAL_PHYSICAL_CHNL' $D/*.sv 2>/dev/null | head -5; echo '=== valeur ==='; grep -rn 'ILLEGAL_PHYSICAL_CHNL\\s*=' $D/*.sv 2>/dev/null | head -3", "description": "Find the illegal physical channel constant"}`
+
+  ```
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig_offset_cancellation_sv.sv:117:localparam ILLEGAL_PHYSICAL_CHNL  = 3'b111; // lower 3 bits of the physical address will be all 1 - the channel index within the triplet
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig_offset_cancellation_sv.sv:292:        if (master_read_data[2:0] == ILLEGAL_PHYSICAL_CHNL) begin
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xreconf_basic_acq.sv:194:   localparam ILLEGAL_PHYSICAL_CHNL = 3'b111;
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xreconf_basic_acq.sv:274:               if (master_readdata[2:0] == ILLEGAL_PHYSICAL_CHNL)
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xreconf_basic_acq.sv:292:                 end // else: !if(master_readdata[2:0] = ILLEGAL_PHYSICAL_CHNL)
+=== valeur ===
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig_offset_cancellation_sv.sv:117:localparam ILLEGAL_PHYSICAL_CHNL  = 3'b111; // lower 3 bits of the physical address will be all 1 - the channel index within the triplet
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xreconf_basic_acq.sv:194:   localparam ILLEGAL_PHYSICAL_CHNL = 3'b111;
+  ```
+
+### 🤖 Assistant
+
+⏵ **`ILLEGAL_PHYSICAL_CHNL = 3'b111`** (7) — le `0x2840 & 7 = 0`, donc le canal physique n'est **pas illégal** ; je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/illegal.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco/alt_xreconf_basic_acq.sv (lignes 194, 274-292)\",\n  \"constante\": \"ILLEGAL_PHYSICAL_CHNL = 3'b111 (7) : les 3 bits b … [2580 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2004 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; UIF 0x38-0x3C ; canal physique non illégal.\", \" ; UIF 0x38-0x3C.\")\np.write_text(t)\nEOF\npython3 tools/veri … [1070 caractères tronqués]`
