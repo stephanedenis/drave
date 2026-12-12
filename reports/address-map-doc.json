@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-12",
+  "source": "recherche web : intel.com/content/www/us/en/docs/programmable/732147/22-2-1-0-0/tx-phy-address-map.html",
+  "trouvaille": "page 'TX PHY Address Map' de la documentation Intel (732147, version 22.2.1) : carte des adresses du PHY TX (DPRIO)",
+  "constat": "il existe une documentation Intel publique de la carte d'adresses du PHY (TX PHY Address Map)",
+  "interpretation": "c'est la doc qui peut decoder 0x2840/0xE01400 et donner les adresses de PLL locked / signal detect",
+  "reserves": ["la page n'a pas ete lue (pas de fetch)", "elle concerne peut-etre une autre famille (Arria 10 ?)", "0x2840 n'est pas dans les masques locaux"],
+  "suite": "fetcher la page TX PHY Address Map (732147) et chercher 0x2840 / les bits de statut"
+}

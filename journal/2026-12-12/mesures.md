@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (40)
+## Commits du jour (41)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -48,6 +48,7 @@
 | 15:24 | `243a32284` | A5.4 — timing du status corrige (read maintenu) : meme 0x00E01400 | `en-cours.md`, `README.md`, `distribue.md` (+9) |
 | 15:37 | `05a82ad3d` | A5.4 — comparaison 0x2840 (reconfig) et 0x00E01400 (status) : ni ID ni verrou | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
 | 15:41 | `55c62d032` | A5.4 — le refclk est correctement cable et contraint (clk_ref_clk = CLK_QSFP, 1,551 ns) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
+| 15:55 | `40d55534e` | A5.4 — 0x2840 introuvable dans le RTL local (valeur interne du PMA) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+9) |
 
 ## Chiffres du jour
 
@@ -57,12 +58,13 @@
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 51.3 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 51.4 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
 - [reports/INDEX.md](../../reports/INDEX.md)
 - [reports/rapport-0x2840-global.md](../../reports/rapport-0x2840-global.md)
+- [reports/rapport-0x2840-introuvable.md](../../reports/rapport-0x2840-introuvable.md)
 - [reports/rapport-0x2840.md](../../reports/rapport-0x2840.md)
 - [reports/rapport-100g.md](../../reports/rapport-100g.md)
 - [reports/rapport-basic-map.md](../../reports/rapport-basic-map.md)
