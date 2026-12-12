@@ -5,13 +5,13 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**49 commits** · **1 session(s)** · **3 thème(s)**
+**50 commits** · **1 session(s)** · **3 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
-| distribue | 10 | [distribue.md](distribue.md) |
+| distribue | 11 | [distribue.md](distribue.md) |
 | docs | 1 | [docs.md](docs.md) |
 | mesures | 38 | [mesures.md](mesures.md) |
 
@@ -74,6 +74,7 @@
 | 15:08 | `bc2d3a496` | A5.4 — le RTL du bus status est introuvable (IP chiffree) |
 | 15:12 | `967fb6d22` | A5.4 — l'exemple Intel utilise le status bus (status_addr/read/readdata_valid) |
 | 15:24 | `243a32284` | A5.4 — timing du status corrige (read maintenu) : meme 0x00E01400 |
+| 15:33 | `cbef23025` | A5.4 — synthese 40G mise a jour : le bus status confirme le diagnostic |
 
 ## Le récit de la journée (écrit à la main)
 

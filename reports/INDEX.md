@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1003 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1004 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -169,6 +169,7 @@
 | [rapport-coherence-fiches.md](rapport-coherence-fiches.md) | Cohérence des fiches B13 du 2026-11-05 — vérification |
 | [rapport-coherence-vision.md](rapport-coherence-vision.md) | Cohérence des `docs/` avec la vision Drave — révision du 02/10 |
 | [rapport-compacite-trace.md](rapport-compacite-trace.md) | Compacité de la trace — le disque paie trois fois le câble |
+| [rapport-comparaison.md](rapport-comparaison.md) | Comparaison `0x2840` (reconfig) vs `0x00E01400` (status) : ni ID ni verrou |
 | [rapport-composition-sans-perte.md](rapport-composition-sans-perte.md) | B13 — les compositions ne perdent plus : cascade = heuristique (0,8383, 235/236) |
 | [rapport-composition-sens.md](rapport-composition-sens.md) | La composition exécutée — un texte traverse les trois mondes |
 | [rapport-consolidation-balayage.md](rapport-consolidation-balayage.md) | Le balayage de la consolidation — un optimum INTÉRIEUR de capacité (rang 4) et de pas (3e-4), qui ne composent PAS |

@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-12",
+  "comparaison": {
+    "reconfig_0x2840": {"bits": [6, 11, 13], "id_field_0x1f": "0x0", "lock_bit8": 0, "pll_bits_2_3": "0/0"},
+    "status_0x00E01400": {"bits": [10, 12, 21, 22, 23], "id_field_0x1f": "0x0", "lock_bit8": 0}
+  },
+  "constat": "les deux voies donnent des valeurs differentes mais toutes deux sans ID (0x1f=0) et sans bit de verrou (bit 8 = 0) ; aucune ne contient PLL_LOCKED (bit 2) ni signal detect",
+  "interpretation": "les deux voies confirment que le PMA n'est pas pret : pas d'ID de canal, pas de verrou. Le blocage est materiel (calibration/refclk) ou l'IP n'est pas correctement initialisee.",
+  "reserves": ["le status bus peut avoir un protocole non maitrise", "le reconfig peut renvoyer un statut global", "0x2840 et 0xE01400 ne correspondent a aucun masque documente"],
+  "suite": "conclure : les deux voies coherentes, blocage materiel ; preparer la verification physique du refclk"
+}

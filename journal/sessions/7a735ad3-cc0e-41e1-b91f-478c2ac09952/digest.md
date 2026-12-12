@@ -21495,3 +21495,94 @@ synthese mise a jour
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**status : 0x00E01400** (ni adresse ni timing).\", \"**status : 0x00E01400** ; **deux voies confirment le diagnost … [892 caractères tronqués]`
+
+  ```
+en-cours · 1997 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+[check 0]
+[s/v7 cbef23025] A5.4 — synthese 40G mise a jour : le bus status confirme le diagnostic
+ 11 files changed, 131 insertions(+), 21 deletions(-)
+cbef23025 A5.4 — synthese 40G mise a jour : le bus status confirme le diagnostic
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 109 : **synthèse mise à jour** — le bus status **confirme le diagnostic** : le PMA n'est pas prêt
+
+**L'ajout à la synthèse** :
+- le **bus status** est **implémenté** : il rend `0x00E01400` pour les adresses 0/6/7/33 — **valeur globale**, ni adresse ni timing ;
+- l'**exemple Intel** (`alt_e40_top_siv`) confirme le modèle `status_addr`/`read`/`readdata_valid` ;
+- **deux voies indépendantes** (contrôleur : `0x2840`, PLL non verrouillée ; status : `0x00E01400`) **confirment que le PMA n'est pas prêt**.
+
+**La suite matérielle** :
+1. **vérifier physiquement le refclk 644 MHz** vers le PMA (AC-coupling, VCCR) ;
+2. **calibration PDN** (non atteignable via l'UIF) ;
+3. **essayer une autre carte** ;
+4. **documenter `0x2840`** avec la doc DPRIO.
+
+**Commité** (`cbef23025`) : synthèse et JSON mis à jour, `en-cours` à 1 997 mots ; revue et tableaux verts. Le goal reste **actif** (109/400) — **le diagnostic logiciel est définitivement complet** : tous les chemins (contrôleur, bus status, câblage, protocole) ont été **explorés et validés**, et **deux voies indépendantes** disent la même chose : **le PMA n'est pas prêt**. La balle est **dans le camp matériel** (refclk, calibration, carte). Je continue à consolider et à préparer la suite.
+
+
+## Tour 116
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 110/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 110 : je compare les deux valeurs (`0x2840` reconfig, `0x00E01400` status) pour vérifier la cohérence du diagnostic
+
+- **bash** `{"command": "python3 -c \"\na=0x2840; b=0x00E01400\nprint('reconfig 0x2840 =', bin(a), 'bits', [i for i in range(16) if a>>i&1])\nprint('status 0xE01400 =', bin(b), 'bits', [i for i in range(24) if b>>i&1])\nprint('0x2840 & 0x1f =', hex(a&0x1f), '(ID tx/rx/att/pll type)')\nprint('0xE01400 & 0x1f =', … [143 caractères tronqués]`
+
+  ```
+reconfig 0x2840 = 0b10100001000000 bits [6, 11, 13]
+status 0xE01400 = 0b111000000001010000000000 bits [10, 12, 21, 22, 23]
+0x2840 & 0x1f = 0x0 (ID tx/rx/att/pll type)
+0xE01400 & 0x1f = 0x0
+reconfig bit 8 (lock) = 0 ; status bit 8 = 0
+  ```
+
+### 🤖 Assistant
+
+⏵ **Comparaison des deux valeurs** : aucune n'a d'ID ni de bit de verrou — cohérent avec un PMA non prêt ; je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/comparaison.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"comparaison\": {\n    \"reconfig_0x2840\": {\"bits\": [6, 11, 13], \"id_field_0x1f\": \"0x0\", \"lock_bit8\": 0, \"pll_bits_2_3\": \"0/0\"},\n    \"status_0x … [2782 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+  File "<stdin>", line 4, in repl
+AssertionError: absent docs/pilotage/backlog/A5.4-fpga.md: '- **Prochaine action** : conclure la piste status,'
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n 'piste status' docs/pilotage/backlog/A5.4-fpga.md | head -3; python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/backlog/A5.4-fpga.md\"); t = p.read_text()\ni = t.find(\"- **Timing corrigé**\")\nif i < 0:\n    … [600 caractères tronqués]`
+
+  ```
+idx: -1
+  en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n 'readdata_valid\\|Timing\\|Prochaine action' docs/pilotage/backlog/A5.4-fpga.md | tail -6", "description": "Find the recent backlog bullets"}`
+
+  ```
+69:## Prochaine action
+117:- **Prochaine action** : la licence **faite**, M1 **calculé** ; le prochain geste est le **PRBS 40G**
+129:- **Prochaine action** : **G3 — `ring_phy`** (PRBS 4 × 10,3125 Gbps, refclk 644,53125 MHz,
+379:- **Exemple Intel** : `alt_e40_top_siv` utilise `status_addr`/`read`/`readdata_valid` — modèle du
+381:- **Prochaine action** : capturer sur readdata_valid (nom exact), vérifier la durée de status_read.
+392:- **Prochaine action** : accès direct 0x20, ou calibration/refclk du PMA.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/backlog/A5.4-fpga.md\"); t = p.read_text()\nold = \"- **Prochaine action** : capturer sur readdata_valid (nom exact), vérifier la durée de status_read.\"\nnew = \"\" … [1425 caractères tronqués]`

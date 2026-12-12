@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (10)
+## Commits du jour (11)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -18,6 +18,7 @@
 | 15:05 | `7111180a0` | A5.4 — adresse 33 (calibration PDN) : aussi 0x00E01400, le status bus ignore l'adresse | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 | 15:08 | `bc2d3a496` | A5.4 — le RTL du bus status est introuvable (IP chiffree) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
 | 15:12 | `967fb6d22` | A5.4 — l'exemple Intel utilise le status bus (status_addr/read/readdata_valid) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
+| 15:33 | `cbef23025` | A5.4 — synthese 40G mise a jour : le bus status confirme le diagnostic | `en-cours.md`, `README.md`, `distribue.md` (+8) |
 
 ## Sessions actives ce jour
 
@@ -36,6 +37,7 @@
 - [reports/rapport-status-exemple.md](../../reports/rapport-status-exemple.md)
 - [reports/rapport-status-read.md](../../reports/rapport-status-read.md)
 - [reports/rapport-status-rtl.md](../../reports/rapport-status-rtl.md)
+- [reports/rapport-synthese-40g.md](../../reports/rapport-synthese-40g.md)
 
 <!-- notes -->
 
