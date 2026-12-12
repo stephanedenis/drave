@@ -33,11 +33,11 @@
 | 12:47 | `c181d560b` | A5.4 — le controleur du 100G est identique : 0x104 n'est pas un bug du 40G | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 | 13:00 | `3bd2874ae` | A5.4 — le mode raw donne 0x108 (pas 0x104) : la valeur suit uif_ctrl | `en-cours.md`, `README.md`, `distribue.md` (+9) |
 | 13:20 | `4a17a6a94` | A5.4 — 0x2840 decode : bits 6/11/13, la PLL n'est pas verrouillee (tls=0 confirme) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
-| 13:32 | `892344374` | A5.4 — les offsets 0x00/0x04/0x08 rendent la meme valeur 0x2840 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
+| 13:32 | `d34906fbe` | A5.4 — les offsets 0x00/0x04/0x08 rendent la meme valeur 0x2840 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 49.0 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 49.2 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 

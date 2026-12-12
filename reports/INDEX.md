@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **985 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **986 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -337,6 +337,7 @@
 | [rapport-kv-reseau.md](rapport-kv-reseau.md) | A7.9 — le cache KV à distance coûte 24,6 ko par jeton |
 | [rapport-l2p.md](rapport-l2p.md) | Bases PMA et table L2P : l'offset `0x22` est une adresse valide du canal 0 |
 | [rapport-langues-maitres.md](rapport-langues-maitres.md) | B7/B8 — 71 langues pour les jeux, et les livres des maîtres mesurés |
+| [rapport-lch1.md](rapport-lch1.md) | Le canal logique 1 rend aussi `0x2840` — ni offset ni canal ne changent la valeur |
 | [rapport-lecteur-multifichiers.md](rapport-lecteur-multifichiers.md) | Rapport — un modèle éclaté se lit comme un seul |
 | [rapport-lexique-consolide.md](rapport-lexique-consolide.md) | Le lexique V14 français consolidé — artefact, jeu caché, 5 folds, transfert |
 | [rapport-lexique-de.md](rapport-lexique-de.md) | Le lexique FR/DE — deux tentatives, un blocage et un négatif (N6.8) |

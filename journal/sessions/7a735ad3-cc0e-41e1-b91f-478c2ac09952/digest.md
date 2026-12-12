@@ -19930,3 +19930,82 @@ en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" (bits 6/11/13) ; offsets → même valeur.\", \" (bits 6/11/13) ; offsets → idem.\")\np.write_text(t)\nEOF\npython3  … [284 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ create mode 100644 reports/rapport-offsets-0x2840.md
+  ✅ aucun fait commité après le dernier état
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 90 : les offsets `0x00/0x04/0x08` rendent la **même** valeur `0x2840` — l'adresse n'est pas discriminante
+
+**La mesure** :
+
+| offset | valeur |
+|---|---|
+| `0x00` | `0x2840` |
+| `0x04` | `0x2840` |
+| `0x08` | `0x2840` |
+
+**Ce que cela dit** : soit l'**offset n'atteint pas le registre DPRIO** (le basic renvoie un registre fixe), soit `0x2840` est un **statut global indépendant de l'offset**, soit le **canal logique** n'est pas le bon.
+
+**La suite** :
+1. **essayer d'autres canaux logiques** (`LCH 1`, `2`) ;
+2. **vérifier la valeur du registre de statut PMA** (`0x22` dans la doc).
+
+**Commité** (`892344374`, amendé) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** (90/400) — la lecture PMA fonctionne (busy corrigé) mais **l'offset n'est pas encore discriminant** : c'est le **canal logique** qu'il faut maintenant faire varier. La prochaine étape est de **sortir du canal 0** et de balayer les canaux physiques du PMA.
+
+
+## Tour 97
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 91/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 91 : je passe au **canal logique 1** (LCH=1) pour vérifier si la valeur change
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && sed -i \"s/4'd0: begin ra <= 7'h38; wd <= 32'd0; wr <= 1'b1; mif_st <= 4'd1; end/4'd0: begin ra <= 7'h38; wd <= 32'd1; wr <= 1'b1; mif_st <= 4'd1; end/\" ring_top.v && grep -n \"7'h38\" ring_top.v | head -2; rm -rf output_files db incremental_db; source ~/GitHub/FP … [541 caractères tronqués]`
+
+  ```
+65:            4'd0: begin ra <= 7'h38; wd <= 32'd1; wr <= 1'b1; mif_st <= 4'd1; end
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+28bd51b40af9a9c9be55d3452cc23f8b  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'printf \"1-3.1 lch1: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x0290 … [669 caractères tronqués]`
+
+  ```
+1-3.1 lch1: programmed successfully
+VIR 8 = a5a50004
+VIR 9 = 00002840
+VIR 10 = 00002840
+VIR 11 = 00002840
+  ```
+
+### 🤖 Assistant
+
+⏵ Le **canal logique 1** rend aussi `0x2840` — ni l'offset ni le canal ne changent la valeur ; je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/lch1.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"design\": \"FPGA-Stratix-V/work/e40 (LCH=1, offsets 0x00/0x04/0x08, busy=bit 8)\",\n  \"lectures\": {\"statut_ip\": \"0xA5A50004\", \"off_0x00\": \"0x00002840\", \" … [2598 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2005 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; offsets → idem ; LCH 1 → idem.\", \" ; offsets/canal → idem.\")\nt = t.replace(\"**verrou accordé** ; \", \"\") … [1064 caractères tronqués]`
