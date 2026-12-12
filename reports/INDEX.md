@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **975 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **976 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -200,6 +200,7 @@
 | [rapport-cycle-c2.md](rapport-cycle-c2.md) | C2 — le cycle à deux régions : exact au premier pas, **divergent** ensuite (14,65 → 2 988 en 4 pas) |
 | [rapport-cycle-entraine.md](rapport-cycle-entraine.md) | C2 bis — le cycle ENTRAÎNÉ : ×228 au pas 4, mais il dégrade encore (et le moteur le confirme) |
 | [rapport-cycle-rapide.md](rapport-cycle-rapide.md) | Le cycle rapide : l'article 1 de l'UDHR dans 399 langues |
+| [rapport-data-condition.md](rapport-data-condition.md) | La DATA n'est rendue que si `!busy` **et** mode `READ` — le `0x104` est le statut qui persiste |
 | [rapport-decision-par-couche.md](rapport-decision-par-couche.md) | La décision par couche : à 20-56 % de densité, le dense gagne (2 %) ; le push est pour les couches creuses |
 | [rapport-decodage-r1.md](rapport-decodage-r1.md) | Le décodage du 73 M à 13 000 pas : top-40 à T=0,5 bat le greedy sur tous les axes |
 | [rapport-decoupage-moe.md](rapport-decoupage-moe.md) | Rapport — découpage des MoE en clusters, pour notre mode d'opération |

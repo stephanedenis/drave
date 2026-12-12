@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-12",
+  "source": "alt_e40_e_reco/alt_e40_e_reco/alt_xreconf_uif.sv (lignes 211-235)",
+  "condition_data": "LADDR_XR_DATA : if (!uif_busy) { if (uif_mode == WRITE_CH_ADD) readdata <= uif_writedata ; else if (mode == READ_CH_ADD || mode == READ_PHY_CH) readdata <= uif_readdata ; }",
+  "modes": {"UIF_MODE_RD": "3'h0 (READ_CH_ADD)", "UIF_MODE_WR": "3'h1 (WRITE_CH_ADD)", "UIF_MODE_PHYS": "3'h2 (READ_PHY_CH)"},
+  "constat": "la DATA n'est rendue que si !busy et mode READ ; sinon user_reconfig_readdata garde sa valeur precedente (statut UIF 0x104)",
+  "interpretation": "notre FSM lit DATA alors que le mode n'est pas READ au bon moment (ou busy), donc le readdata garde le mot de statut (0x104) : la lecture DPRIO ne se fait pas",
+  "reserves": ["le mode est arme par le bit 1 du STATUS (GO) et reste READ ensuite", "le busy (bit 6) est verifie mais peut l'etre trop tot", "le meme readdata est utilise pour STATUS et DATA (registre unique)"],
+  "suite": "attendre explicitement la fin (busy=0 stable) avant de lire DATA, ou relire le STATUS apres le GO"
+}

@@ -18949,3 +18949,105 @@ db0650637 A5.4 — les offsets 5 bits valides (0x00, 0x08, 0x10) rendent aussi 0
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**offset UIF = 5 bits** → même 0x104.\", \"**offset 5 bits** → même 0x104.\")\np.write_text(t)\nEOF\npython3 tools … [226 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ create mode 100644 reports/rapport-offsets-5bits.md
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 80 : les **offsets 5 bits valides** (0x00, 0x08, 0x10) rendent **aussi `0x104`**
+
+**La mesure** :
+
+| offset (5 bits) | valeur |
+|---|---|
+| `0x00` | `0x104` |
+| `0x08` | `0x104` |
+| `0x10` | `0x104` |
+
+**Ce que cela dit** : même avec les **bons offsets**, la valeur reste `0x104` — **l'offset n'est pas la cause** de l'invariance. Le `0x104` est bien le **mot de statut de l'UIF** (`uif_ctrl_rd` + `status_reg`) qui **pollue la lecture**, ou la **lecture DPRIO n'est pas déclenchée correctement**.
+
+**Les réserves** : le 4e offset (`0x1F`) n'est pas exposé ; le mode `READ_CH_ADD` passe par le basic ; il faudrait peut-être **écrire l'offset puis lire le DATA sans relancer le GO** à chaque fois.
+
+**La suite** :
+1. **vérifier le séquencement exact** du basic (offset puis control READ) ;
+2. **la valeur du statut de l'UIF**.
+
+**Commité** (`db0650637`, amendé) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** (80/400) — la piste « offset tronqué » est **testée et écartée** ; le verrou est désormais le **mot de statut de l'UIF** qui masque la donnée. La prochaine étape est de **séparer** le statut de l'UIF de la donnée DPRIO dans le séquencement.
+
+
+## Tour 87
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 81/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 81 : je relis la logique de lecture DATA de l'UIF (condition `!busy` et mode)
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; sed -n '200,235p' $D/alt_xreconf_uif.sv; echo '=== mode read ==='; grep -n 'UIF_MODE_RD\\|UIF_MODE_WR\\|UIF_MODE_PHYS\\|localparam.*UIF_MODE' $D/alt_xreconf_uif.sv $D/sv_xcvr_reconfig_mif_ctrl.sv | head -8", "description": "Re-read the UIF DATA rea … [13 caractères tronqués]`
+
+  ```
+assign uif_ctrl_rd = (RECONFIG_USER_ENABLE_CTRL == 1) ? uif_ctrl : {RECONFIG_USER_CTRL_WIDTH{1'b0}};
+   always @(posedge reconfig_clk or posedge reset)
+     begin
+    if (reset)
+      begin
+         user_reconfig_readdata <= {RECONFIG_USER_DATA_WIDTH{1'b0}};
+      end
+    else
+      begin
+         if (user_reconfig_read == 1'b1)
+           begin
+          case (user_reconfig_address)
+            LADDR_XR_LCH:
+                      user_reconfig_readdata <= (32'd0 | uif_logical_ch_addr);
+            LADDR_XR_PCH:
+              begin
+             if (!uif_busy)
+               user_reconfig_readdata <= uif_phreaddata;
+              end
+            LADDR_XR_STATUS:
+              begin
+                   user_reconfig_readdata <= {{22{1'b0}}, status_reg, {4{1'b0}},uif_ctrl_rd, {2{1'b0}}};
+                   //user_reconfig_readdata <= {{22{1'b0}}, status_reg, {8{1'b0}}};
+              end
+            LADDR_XR_OFFSET:
+                      user_reconfig_readdata <= (32'd0 | uif_addr_offset);
+            LADDR_XR_DATA:
+              if (!uif_busy)
+            begin
+               if (uif_mode[MODE_OPCODE_LEN-1:0] == WRITE_CH_ADD)
+                 user_reconfig_readdata <= (32'd0 | uif_wri
+… [1345 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **La condition DATA est confirmée** : `!uif_busy` + mode `READ_CH_ADD`/`READ_PHY_CH` — le `0x104` signifie que le mode n'est pas READ au moment de la lecture
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/data-condition.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco/alt_xreconf_uif.sv (lignes 211-235)\",\n  \"condition_data\": \"LADDR_XR_DATA : if (!uif_busy) { if (uif_mode == … [3187 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2010 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '53p' docs/pilotage/en-cours.md | cut -c1-700", "description": "Read the A5.4 line"}`
+
+  ```
+**A5.4.** e40 : **tls=0** ; 125 MHz morte ; **L2P** ; **PMA = 0x104** ; **basic** ; mode **manual** ; **offset transmis** ; `readdata_for_user = master_readdata` ; canaux → 0x104 ; **verrou accordé** ; **STATUS = DATA = 0x104** ; **offset 5 bits** → même 0x104 ; **DATA = si !busy et mode READ** (sinon statut persiste). Reste : NIC.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**DATA = si !busy et mode READ** (sinon statut persiste).\", \"**DATA = si !busy et READ**.\")\nt = t.replace(\"** … [1351 caractères tronqués]`
