@@ -39,11 +39,11 @@
 | 20:13 | `54e99e7ce` | A5.4 — le chemin MIF reel est l'UIF (offset 12 bits + mode), pas le stream (tire a 0) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
 | 20:21 | `d2324293d` | A5.4 — la MIF est en lecture seule : deux interfaces distinctes (MIF et UIF) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
 | 20:28 | `f17d7d46b` | A5.4 — l'UIF est pilote par reconfig_mgmt[2:0] (slot arb_mif), reconfig_mif_* est le stream | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
-| 20:34 | `d60278a5d` | A5.4 — carte d'adresses : le MIF est le slot 7 (0x38), sequence 0x38/0x3B/0x3C | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
+| 20:34 | `5b4d2d552` | A5.4 — carte d'adresses : le MIF est le slot 7 (0x38), sequence 0x38/0x3B/0x3C | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 32.0 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 32.2 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 

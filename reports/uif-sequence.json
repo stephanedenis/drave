@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-11",
+  "design": "FPGA-Stratix-V/work/e40 (top : FSM UIF, reconfig_mgmt pilote)",
+  "sequence": ["write 0x38 (LCH) = 0", "write 0x3B (OFFSET) = 0x22", "read 0x3C (DATA)"],
+  "build": "map/fit/asm/cpf OK",
+  "lectures": {"statut": "0xA5A50004", "mif_val": "0x00000000"},
+  "constat": "la sequence UIF est implementee et build, mais la lecture DATA (0x3C) apres LCH=0/OFFSET=0x22 rend 0",
+  "interpretation": "soit l'offset 0x22 n'est pas un registre lisible de ce canal, soit le canal logique (LCH) n'est pas 0, soit il manque le mode (READ_CH_ADD/READ_PHY_CH) ou le done",
+  "reserves": ["le LCH 0 n'est peut-etre pas le bon canal", "le mode READ_PHY_CH (2) pourrait etre necessaire", "le done (statut) n'est pas verifie entre les etapes", "l'offset 0x22 vient du mgmt_memory_map (niveau Nios)"],
+  "suite": "essayer le mode READ_PHY_CH, le LCH 1, ou d'autres offsets ; verifier le statut entre les etapes"
+}

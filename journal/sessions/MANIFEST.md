@@ -117,7 +117,7 @@ trace brute (`session*.jsonl.zstd`) reste sur disque et n'est pas suivie par git
 | `778e50a5` | 2026-12-01 14:50 | 0.5 Mo | 112 Ko | 1 | 69 | 86 | 0 | 0 |
 | `77d26bc7` | 2026-11-07 00:49 | 0.6 Mo | 120 Ko | 1 | 66 | 94 | 0 | 0 |
 | `7a63b441` | 2026-10-27 12:03 | 0.6 Mo | 106 Ko | 1 | 71 | 81 | 0 | 0 |
-| `7a735ad3` | 2026-12-10 12:35 | 5.6 Mo | 908 Ko | 58 | 819 | 738 | 5 | 4 |
+| `7a735ad3` | 2026-12-10 12:35 | 5.7 Mo | 916 Ko | 59 | 827 | 744 | 5 | 4 |
 | `7b1200d5` | 2026-11-26 18:13 | 0.4 Mo | 90 Ko | 1 | 50 | 63 | 0 | 0 |
 | `7c876089` | 2026-09-30 13:10 | 0.6 Mo | 93 Ko | 1 | 45 | 62 | 0 | 0 |
 | `7d0c7158` | 2026-11-26 17:47 | 0.3 Mo | 92 Ko | 2 | 43 | 48 | 0 | 0 |
@@ -302,4 +302,4 @@ trace brute (`session*.jsonl.zstd`) reste sur disque et n'est pas suivie par git
 | `session-` | 2026-11-15 12:05 | 0.7 Mo | 153 Ko | 1 | 115 | 136 | 1 | 0 |
 | `session-` | 2026-11-15 23:16 | 0.5 Mo | 129 Ko | 1 | 103 | 121 | 0 | 0 |
 
-Total : 469.6 Mo de traces brutes.
+Total : 469.7 Mo de traces brutes.

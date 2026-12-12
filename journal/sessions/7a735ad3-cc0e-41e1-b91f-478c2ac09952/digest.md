@@ -15694,3 +15694,140 @@ d60278a5d A5.4 — carte d'adresses : le MIF est le slot 7 (0x38), sequence 0x38
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**UIF sur `reconfig_mgmt[2:0]`**, `reconfig_mif_*` = stream ; **MIF = slot 7 (0x38)**.\", \"**UIF sur `reconfig_mg … [448 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ create mode 100644 reports/rapport-adresse-mif.md
+  ✅ aucun fait commité après le dernier état
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 54 : **carte d'adresses complète** — le MIF est le **slot 7 (0x38)**, séquence `0x38/0x3B/0x3C`
+
+**La carte des slots** (`alt_xcvr_reconfig_h.sv`) :
+
+| slot | base | usage |
+|---|---|---|
+| `INDEX_XR_OFFSET` = 0 | `0x00` | offset cancellation |
+| `INDEX_XR_ANALOG` = 1 | `0x08` | analog |
+| `INDEX_XR_DIRECT` = 4 | `0x20` | accès direct/basic |
+| **`INDEX_XR_MIF` = 7** | **`0x38`** | **MIF (UIF)** |
+
+Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** sélectionnent le registre UIF.
+
+**La séquence d'accès MIF** :
+
+| adresse | registre | action |
+|---|---|---|
+| **`0x38`** | LCH (0) | écrire le canal logique |
+| **`0x3B`** | OFFSET (3) | écrire l'offset |
+| **`0x3C`** | DATA (4) | lire la donnée |
+| `0x3A` | STATUS (2) | statut/busy |
+
+**Ce que cela explique** : mes accès `0x61`/`0x63`/`0x22` visaient des **slots au-delà de `INDEX_XR_END` = 10** ou hors MIF — **jamais le slot 7**. L'accès MIF correct est **`0x38`-`0x3C`**.
+
+**La suite** :
+1. **piloter le FSM** sur `0x38`/`0x3B`/`0x3C` (LCH, OFFSET, DATA) ;
+2. **lire un registre PMA** (un offset PMA connu) ;
+3. **comparer** avec l'état attendu (PLL locked, signal detect).
+
+**Commité** (`d60278a5d`, amendé) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** — la chaîne est enfin **numériquement complète** : MIF activée, UIF sur `reconfig_mgmt[2:0]`, slot 7 = `0x38`, séquence `0x38`/`0x3B`/`0x3C`. Il ne reste qu'à l'implémenter et lire le premier registre réel.
+
+
+## Tour 59
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 55/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 55 : j'implémente la séquence UIF (0x38 LCH → 0x3B OFFSET → 0x3C DATA) dans le top
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && grep -n 'reconfig_mgmt\\|mif_st\\|mif_val\\|u_rc' ring_top.v | head -20; echo '--- u_rc ---'; sed -n '95,120p' ring_top.v", "description": "Inspect the top's reconfig wiring"}`
+
+  ```
+18:    wire [31:0] vj_status = (vj_ir == 2'd1) ? mif_val[0] :
+19:                        (vj_ir == 2'd2) ? mif_val[1] :
+20:                        (vj_ir == 2'd3) ? mif_val[2] :
+55:    reg  [31:0] mif_val [0:3];
+56:    reg  [1:0]  mif_st;
+60:            mif_st <= 2'd0; mif_rd <= 1'b0; mif_idx <= 2'd0;
+62:            case (mif_st)
+63:            2'd0: begin mif_addr <= {30'd0, mif_idx}; mif_rd <= 1'b1; mif_st <= 2'd1; end
+66:                    mif_val[mif_idx] <= {16'd0, mif_rdata};
+68:                    mif_st  <= 2'd2;
+72:                if (mif_idx == 2'd3) mif_st <= 2'd3;
+73:                else begin mif_idx <= mif_idx + 2'd1; mif_st <= 2'd0; end
+75:            default: mif_st <= 2'd3;
+107:    alt_e40_e_reco u_rc (
+111:        .reconfig_mgmt_address   (7'd0),
+112:        .reconfig_mgmt_read      (1'b0),
+113:        .reconfig_mgmt_readdata  (),
+114:        .reconfig_mgmt_waitrequest(),
+115:        .reconfig_mgmt_write     (1'b0),
+116:        .reconfig_mgmt_writedata (32'd0),
+--- u_rc ---
+        .status_address                         (16'd0),
+        .status_read                            (1'b0),
+        .status_write                           (1'b0),
+        .status_writeda
+… [971 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 55 : j'implémente la séquence UIF (0x38 → 0x3B → 0x3C) et je builde
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"ring_top.v\"); t = p.read_text()\n\n# 1) VJTAG : VIR 1 = mif_val (scalaire)\nold_vj = \"\"\"wire [31:0] vj_status = (vj_ir == 2'd1) ? mif_val[0] :\n                        (vj_ir == 2'd2) ? mif_val[1] :\n        … [2993 caractères tronqués]`
+
+  ```
+FSM UIF OK
+18:    wire [31:0] vj_status = (vj_ir == 2'd1) ? mif_val :
+52:    reg  [31:0] mif_val;
+61:            3'd0: begin ra <= 7'h38; wd <= 32'd0;  wr <= 1'b1; mif_st <= 3'd1; end
+66:            3'd5: begin if (!u_wrq) begin mif_val <= u_rdata; rd <= 1'b0; mif_st <= 3'd6; end end
+103:        .reconfig_mgmt_address   (ra),
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 354 warnings
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+afb75843016f8a48a26e13b75710c4c0  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'printf \"1-3.1 uif: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x02907 … [663 caractères tronqués]`
+
+  ```
+1-3.1 uif: programmed successfully
+VIR 8 = a5a50004
+VIR 9 = 00000000
+  ```
+
+### 🤖 Assistant
+
+⏵ La séquence UIF est implémentée et buildée — lecture 0x3C → 0 ; je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/uif-sequence.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"design\": \"FPGA-Stratix-V/work/e40 (top : FSM UIF, reconfig_mgmt pilote)\",\n  \"sequence\": [\"write 0x38 (LCH) = 0\", \"write 0x3B (OFFSET) = 0x22\", \"r … [3560 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2011 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '53p' docs/pilotage/en-cours.md | cut -c1-700", "description": "Read the A5.4 line"}`
+
+  ```
+**A5.4 — refclk 644 (11/12).** e40 : **tls=0** ; Qsys : **séquences** et **carte** ; 125 MHz morte ; **`enable_mif=0`** ; **wrapper édité**, MIF **active** ; **UIF décodé** : LCH/OFFSET/DATA (séquence) ; **MIF read-only** ; **UIF sur `reconfig_mgmt[2:0]`** ; **MIF = slot 7 (0x38)** ; séquence UIF implémentée (build OK), lecture DATA 0x3C → 0. Reste : NIC, AOC, 9/9, 4/4.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**UIF décodé** : LCH/OFFSET/DATA (séquence) ; **MIF read-only** ; **UIF sur `reconfig_mgmt[2:0]`** ; **MIF = slot  … [1247 caractères tronqués]`
