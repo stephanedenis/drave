@@ -17016,3 +17016,142 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**DÉBLOCAGE** : `uif_ctrl=1` → PMA = **0x104** ; offsets distincts → même 0x104 (offset non transmis ?).\", \"**DÉ … [1317 caractères tronqués]`
+
+  ```
+en-cours · 1996 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 dc573a9d8] A5.4 — offsets distincts (0x00, 0x10, 0x100) rendent la meme valeur 0x104
+ 12 files changed, 208 insertions(+), 22 deletions(-)
+ create mode 100644 reports/offsets-same.json
+ create mode 100644 reports/rapport-offsets-same.md
+dc573a9d8 A5.4 — offsets distincts (0x00, 0x10, 0x100) rendent la meme valeur 0x104
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 63 : les offsets distincts (`0x00`, `0x10`, `0x100`) rendent la **même** valeur `0x104` — l'offset n'est pas transmis
+
+**La mesure** : avec `uif_ctrl = 1` (GO `0x3A = 0x6`), les offsets **`0x00`**, **`0x10`** et **`0x100`** rendent **exactement `0x00000104`**. La valeur lue **ne dépend pas** de l'offset.
+
+**Les hypothèses** :
+- **l'offset n'est pas transmis** au contrôle (`uif_addr_offset` perdu dans le chemin) ;
+- **le contrôle renvoie un statut constant** (`0x104`) au lieu de la donnée du registre ;
+- **le registre lu est le même** (adresse non décodée) — le PMA renverrait un registre par défaut.
+
+**Le contrôle** : trois offsets très différents → même valeur : ce n'est pas un registre à 0 par hasard, c'est un **chemin d'adresse** ou un **statut**. La valeur est **non nulle** (`0x104`), donc le PMA **répond** enfin — c'est le progrès majeur du round 62.
+
+**La suite** :
+1. **vérifier `uif_addr_offset`** (l'écriture `0x3B`) dans le RTL ;
+2. **essayer `READ_PHY_CH`** (lire `0x39`) ;
+3. **décoder `0x104`** (bits 8 et 2).
+
+**Commité** (`dc573a9d8`) : fiche, JSON, backlog, `en-cours` à 1 996 mots ; revue et tableaux verts. Le goal reste **actif** (63/400) — la lecture du PMA est **débloquée** ; il reste à faire varier l'offset pour lire de vrais registres et interpréter `0x104`.
+
+
+## Tour 70
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 64/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 64 : je lis le chemin `ctrl_readdata` (cif → readdata_for_user) pour comprendre la valeur constante
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; sed -n '80,150p' $D/alt_xreconf_cif.sv 2>/dev/null; echo '=== master_readdata ==='; grep -n 'master_readdata\\|readdata_for_user\\|uif_readdata\\|ctrl_readdata' $D/alt_xreconf_cif.sv $D/sv_xcvr_reconfig_basic.sv 2>/dev/null | head -15", "descriptio … [33 caractères tronqués]`
+
+  ```
+#(
+       .OFFSET_ADDR_WIDTH(CIF_OFFSET_ADDR_WIDTH),
+       .MASTER_ADDR_WIDTH(CIF_MASTER_ADDR_WIDTH)
+       ) inst_basic_acq (
+
+			 .clk(reconfig_clk),
+			 .reset(reset),
+			 .ctrl_go(ctrl_go),
+			 .ctrl_lock(ctrl_lock),
+			 .opcode(ctrl_opcode),
+			 .ctrl_writedata(ctrl_writedata),
+			 .illegal_phy_ch(ctrl_illegal_phy_ch),
+			 .waitrequest_to_ctrl(ctrl_waitrequest),
+
+			 // to/from uif block
+			 .logical_ch_addr(uif_logical_ch_addr),
+			 .ch_offset_addr(ctrl_addr_offset),
+			 .waitrequest_from_basic(reconfig_waitrequest_from_base),
+			 .readdata_for_user(ctrl_readdata),
+			 .ph_readdata(ctrl_phreaddata),
+
+			 //arb_acq block interface
+			 .mutex_grant(mutex_grant),
+			 .mutex_req(mutex_req),
+			 .master_read(master_read),
+			 .master_write(master_write),
+			 .master_writedata(master_writedata),
+			 .master_address(master_address),
+			 .master_readdata(master_readdata)
+
+			 );
+
+   // Arbiter acq block which talks with basic and generates request and reads grant from basic
+
+   alt_arbiter_acq #(
+		     .addr_width(CIF_RECONFIG_ADDR_WIDTH),
+		     .data_width(CIF_RECONFIG_DATA_WIDTH)
+		     )
+   mutex_inst (
+	       .clk(reconfig_clk),
+	       .reset(reset),
+	       // inputs to the
+… [1842 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je lis `alt_xreconf_basic_acq` (source de `readdata_for_user`) : offset, canal, donnée
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; grep -n 'readdata_for_user\\|ph_readdata\\|ctrl_addr_offset\\|logical_ch_addr\\|readdata\\|offset' $D/alt_xreconf_basic_acq.sv | head -20; echo '=== extrait ==='; sed -n '55,120p' $D/alt_xreconf_basic_acq.sv", "description": "Read the basic_acq off … [24 caractères tronqués]`
+
+  ```
+28://  Step 4  - write channel offset address to ADDR_XCVR_RECONFIG_BASIC_OFFSET_ADDR
+42://       5c read cycle part 3)   - read and shift the data read from master_readdata
+68:    input wire [9:0]  logical_ch_addr,
+69:    input wire [OFFSET_ADDR_WIDTH-1:0] ch_offset_addr,      // same as backend address
+71:    output reg [31:0]                  readdata_for_user = 32'h00000000,   // Actual readdaa
+72:    output reg [31:0]                  ph_readdata = 32'h00000000,   // Actual readdaa       
+76:    input wire [31:0]                 master_readdata,
+102:   //      1               wr/rd               logical_ch_addr (10 bits)
+105:   //      4               wr/rd               DPRIO addr_offset
+162:          lch_dly <= logical_ch_addr;
+166:  assign lch_changed = lch_dly != logical_ch_addr;
+274:               if (master_readdata[2:0] == ILLEGAL_PHYSICAL_CHNL)
+277:                    $display ("Illegal physical address: 10'h%h", master_readdata);
+292:                 end // else: !if(master_readdata[2:0] = ILLEGAL_PHYSICAL_CHNL)
+306:                    if (master_readdata & XR_DIRECT_STATUS_BITMASK_PHYS_LOCK_GRANTED) // that means the LOCK is granted
+313:          ST_ACCESS_RECONFIG_B
+… [3705 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **Carte du basic décodée** : mutex/LCH/PCH/status-control/offset/data — et les opcodes READ_CH_ADD, READ_PHY_CH, etc.
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/basic-map.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco/alt_xreconf_basic_acq.sv (lignes 60-120)\",\n  \"carte_basic\": {\n    \"0\": \"mutex : bit[0]\",\n    \"1\": \"logic … [3495 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2003 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"offsets → même valeur ; **carte du basic** décodée (6 registres).\", \"offsets → même valeur ; **carte du basic**. … [1333 caractères tronqués]`

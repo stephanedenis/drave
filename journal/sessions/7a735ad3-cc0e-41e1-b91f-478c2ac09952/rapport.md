@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 45.5 h |
-| Tours | 69 |
-| Messages | 898 |
-| Appels d'outils | 795 |
+| Durée | 45.6 h |
+| Tours | 70 |
+| Messages | 904 |
+| Appels d'outils | 799 |
 | Fichiers touchés | 13 |
-| Commandes | 694 |
+| Commandes | 698 |
 | Sous-agents | 0 |
-| Commits | 110 |
+| Commits | 111 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -167,6 +167,8 @@
 **Tour 68** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 **Tour 69** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
+
+**Tour 70** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -2559,7 +2561,36 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 
 **Synthèse produite :**
 
-⏵ Les offsets distincts (0x00, 0x10, 0x100) rendent la **même** valeur 0x104 — l'offset n'est pas transmis ; je consigne
+⏵ Round 63 : les offsets distincts (`0x00`, `0x10`, `0x100`) rendent la **même** valeur `0x104` — l'offset n'est pas transmis
+
+**La mesure** : avec `uif_ctrl = 1` (GO `0x3A = 0x6`), les offsets **`0x00`**, **`0x10`** et **`0x100`** rendent **exactement `0x00000104`**. La valeur lue **ne dépend pas** de l'offset.
+
+**Les hypothèses** :
+- **l'offset n'est pas transmis** au contrôle (`uif_addr_offset` perdu dans le chemin) ;
+- **le contrôle renvoie un statut constant** (`0x104`) au lieu de la donnée du registre ;
+- **le registre lu est le même** (adresse non décodée) — le PMA renverrait un registre par défaut.
+
+**Le contrôle** : trois offsets très différents → même valeur : ce n'est pas un registre à 0 par hasard, c'est un **chemin d'adresse** ou un **statut**. La valeur est **non nulle** (`0x104`), donc le PMA **répond** enfin — c'est le progrès majeur du round 62.
+
+**La suite** :
+1. **vérifier `uif_addr_offset`** (l'écriture `0x3B`) dans le RTL ;
+2. **essayer `READ_PHY_CH`** (lire `0x39`) ;
+3. **décoder `0x104`** (bits 8 et 2).
+
+**Commité** (`dc573a9d8`) : fiche, JSON, backlog, `en-cours` à 1 996 mots ; revue et tableaux verts. Le goal reste **actif** (63/400) — la lecture du PMA est **débloquée** ; il reste à faire varier l'offset pour lire de vrais registres et interpréter `0x104`.
+
+### Tour 70 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [840 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Read the cif readdata path
+- bash — Read the basic_acq offset and readdata logic
+- bash — Write the basic map fiche and update the state
+- bash — Trim and commit the basic map
+
+**Synthèse produite :**
+
+⏵ **Carte du basic décodée** : mutex/LCH/PCH/status-control/offset/data — et les opcodes READ_CH_ADD, READ_PHY_CH, etc.
 
 ## 3. Travail accompli
 
@@ -2623,7 +2654,7 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 654 autres
+- … et 658 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -2870,6 +2901,7 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/uif-scan.json <<'EOF' {   "date": "2026-12-11",   "design": "FPGA-Stratix-V/work/e40 (FSM UI
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re

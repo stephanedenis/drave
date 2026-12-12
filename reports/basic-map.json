@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-12",
+  "source": "alt_e40_e_reco/alt_e40_e_reco/alt_xreconf_basic_acq.sv (lignes 60-120)",
+  "carte_basic": {
+    "0": "mutex : bit[0]",
+    "1": "logical_ch_addr (10 bits)",
+    "2": "physical_chnl_map (lecture)",
+    "3": "status/control : bit0 busy, bit1 read, bit2 write, bit3 absolute addressing",
+    "4": "DPRIO addr_offset",
+    "5": "DPRIO data"
+  },
+  "opcodes": {"READ_CH_ADD": "000", "WRITE_CH_ADD": "001", "READ_PHY_CH": "010", "WRITE_INTERNAL_REGISTER": "011", "READ_INTERNAL_ROM_TABLE": "100", "READ_PHY_ADD": "101", "WRITE_PHY_ADD": "110"},
+  "constat": "le basic expose 6 registres internes (mutex, LCH, PCH map, status/control, offset, data) ; readdata_for_user <= master_readdata pour une lecture de donnee, 0 sinon",
+  "interpretation": "la valeur 0x104 constante pour tous les offsets suggere que la lecture lue n'est pas la donnee DPRIO mais un statut du basic (ou que l'offset n'atteint pas le registre 4)",
+  "suite": "verifier l'ecriture de l'offset (registre 4) et la sequence de lecture du basic, ou utiliser READ_PHY_CH"
+}
