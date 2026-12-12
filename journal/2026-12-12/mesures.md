@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (33)
+## Commits du jour (34)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -41,6 +41,7 @@
 | 14:03 | `d4f7995af` | A5.4 — le cablage reconfig_from_xcvr est correct (IP <-> controleur) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 | 14:10 | `1ddb3bd17` | A5.4 — ILLEGAL_PHYSICAL_CHNL = 7 : 0x2840 & 7 = 0, pas de canal illegal | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 | 14:17 | `e9da71300` | A5.4 — synthese 40G : logiciel valide de bout en bout, verrou materiel identifie | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
+| 14:22 | `986264b9f` | A5.4 — carte 1-3.2 : meme 0x2840 (statut 0xA5A50006, rf=1) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 
 ## Sessions actives ce jour
 
@@ -56,6 +57,7 @@
 - [reports/rapport-basic-readdata.md](../../reports/rapport-basic-readdata.md)
 - [reports/rapport-bundle-rdata.md](../../reports/rapport-bundle-rdata.md)
 - [reports/rapport-canaux.md](../../reports/rapport-canaux.md)
+- [reports/rapport-carte132.md](../../reports/rapport-carte132.md)
 - [reports/rapport-illegal.md](../../reports/rapport-illegal.md)
 - [reports/rapport-l2p.md](../../reports/rapport-l2p.md)
 - [reports/rapport-lch1.md](../../reports/rapport-lch1.md)

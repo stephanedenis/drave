@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-12",
+  "source": "FPGA-Stratix-V/work/e40/build_qsys.tcl (ligne 10) + e40.qsys",
+  "config": {"PHY_REFCLK": 1, "signification": "644.53125 MHz (40G, fileset.tcl : phy_refclk==1 -> 10312.5/644.53125)"},
+  "constat": "la configuration du refclk dans le Qsys est correcte (PHY_REFCLK=1 pour le 644,53125 MHz)",
+  "interpretation": "la piste 'mauvaise config refclk' est eliminee ; la condition commune aux deux cartes est ailleurs (calibration, alimentation, ou refclk physique)",
+  "reserves": ["PHY_REFCLK=1 est correct mais le refclk physique peut etre absent/degrade", "la calibration PDN n'est pas accessible", "les deux cartes donnent 0x2840"],
+  "suite": "verification physique du refclk (AC-coupling/VCCR) ou calibration, ou autre carte/design de reference"
+}

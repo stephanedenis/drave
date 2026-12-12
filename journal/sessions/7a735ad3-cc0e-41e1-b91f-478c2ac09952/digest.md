@@ -20663,3 +20663,73 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; **verrou matériel** ; 1-3.2 = même 0x2840.\", \" ; **verrou matériel**.\")\np.write_text(t)\nEOF\npython3 tools … [1100 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 986264b9f] A5.4 — carte 1-3.2 : meme 0x2840 (statut 0xA5A50006, rf=1)
+ 13 files changed, 188 insertions(+), 21 deletions(-)
+ create mode 100644 reports/carte132.json
+ create mode 100644 reports/rapport-carte132.md
+986264b9f A5.4 — carte 1-3.2 : meme 0x2840 (statut 0xA5A50006, rf=1)
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 99 : **carte 1-3.2 = même `0x2840`** (statut `0xA5A50006`, `rf=1`) — les **deux cartes** donnent la même valeur
+
+**La comparaison** :
+
+| carte | statut | valeurs |
+|---|---|---|
+| 1-3.1 | `0xA5A50004` (`rf=0`) | `0x2840` |
+| **1-3.2** | **`0xA5A50006`** (`rf=1`) | **`0x2840`** |
+
+**Ce que cela dit** : **`0x2840` est identique sur deux cartes et deux canaux** — c'est une valeur du **design/contrôleur**, pas une spécificité de la 1-3.1. **La PLL ne verrouille sur aucune des deux** ; seul le **statut** diffère (`remote_fault = 1` sur 1-3.2).
+
+**La suite** : les deux cartes étant identiques, le problème est **commun** (design ou condition matérielle globale : **refclk, alimentation, calibration**).
+
+**Commité** (`986264b9f`) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** (99/400) — le **test croisé sur deux cartes** confirme que le blocage est **systémique** : ce n'est ni une carte défaillante ni un bug de design, mais une **condition commune** (refclk/alimentation/calibration) ou un **paramétrage de l'IP** qui empêche la PLL de verrouiller. La prochaine piste est le **refclk 644 MHz** lui-même et la **configuration du PLL dans le Qsys**.
+
+
+## Tour 106
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 100/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 100 : je vérifie la configuration du refclk/PLL dans le Qsys du e40 (piste « condition commune »)
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && grep -n 'PHY_REFCLK\\|REFCLK\\|refclk\\|REF_CLK' build_qsys.tcl | head -10; echo '=== qsys ==='; grep -o 'REFCLK[^\"]*' e40.qsys 2>/dev/null | head -5; grep -o 'REF_CLK[^\"]*' e40.qsys 2>/dev/null | head -5", "description": "Check the refclk configuration in the Qs … [4 caractères tronqués]`
+
+  ```
+10:set_instance_parameter_value e40 PHY_REFCLK 1
+=== qsys ===
+REFCLK
+  ```
+
+### 🤖 Assistant
+
+⏵ **`PHY_REFCLK = 1` confirmé** dans le Qsys (644,53125 MHz, la config correcte) — je consigne et clôture la piste config
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/qsys-refclk.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"source\": \"FPGA-Stratix-V/work/e40/build_qsys.tcl (ligne 10) + e40.qsys\",\n  \"config\": {\"PHY_REFCLK\": 1, \"signification\": \"644.53125 MHz (40G, files … [2424 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2002 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; **verrou matériel** ; PHY_REFCLK=1 correct.\", \" ; **verrou matériel**.\")\np.write_text(t)\nEOF\npython3 tool … [1022 caractères tronqués]`
