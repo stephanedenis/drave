@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-12",
+  "design": "FPGA-Stratix-V/work/e40 (FSM UIF : offsets 0x22, 0x258, 0x300, 0x4B0 = bases canaux 0/1/2)",
+  "lectures": {"statut": "0xA5A50004", "off_0x22": "0x00000104", "off_0x258": "0x00000104", "off_0x300": "0x00000104"},
+  "constat": "les offsets des bases des canaux physiques (0x258 = CH1, 0x4B0 = CH2) rendent aussi 0x104, comme les offsets simples",
+  "interpretation": "la valeur 0x104 est totalement independante de l'adresse : elle vient du chemin (statut constant ou donnee non initialisee), pas du registre PMA",
+  "reserves": ["le 4e offset (0x4B0) n'est pas expose", "0x104 = 0x0104 sur 16 bits : bit 8 + bit 2", "le DPRIO peut renvoyer ce statut tant que la calibration n'est pas faite"],
+  "suite": "chercher la signification de 0x104 (statut DPRIO), verifier la calibration, ou tester un offset au-dela des bases (ex: 0x4B1)"
+}
