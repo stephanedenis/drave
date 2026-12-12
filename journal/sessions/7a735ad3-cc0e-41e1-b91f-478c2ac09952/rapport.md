@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 52.7 h |
-| Tours | 138 |
-| Messages | 1314 |
-| Appels d'outils | 1068 |
+| Durée | 53.0 h |
+| Tours | 139 |
+| Messages | 1324 |
+| Appels d'outils | 1076 |
 | Fichiers touchés | 15 |
-| Commandes | 962 |
+| Commandes | 970 |
 | Sous-agents | 0 |
-| Commits | 208 |
+| Commits | 213 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -305,6 +305,8 @@
 **Tour 137** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 138** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 139** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -4584,7 +4586,32 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 
 **Synthèse produite :**
 
-⏵ Round 132 : je vérifie et consigne que **l'anneau est bouclé** (n5 P1 → n1 P1, la liste revient)
+⏵ Round 132 : **l'anneau est bouclé** — n5 P1 → n1 P1, la liste `[1,2,3,4,5]` revient
+
+**La vérification** : le banc `tb_ring_5b.sv` relie déjà le retour **n5 P1 → n1 P1** (via `r5` puis `link_en`) — le paquet de découverte traverse les 5 nœuds et sa liste `[1,2,3,4,5]` **revient au n1**. **L'anneau est complet** (5 nœuds, retour fermé).
+
+**Ce que cela dit** : le retour **n5 → n1** est **câblé** et la liste **revient** — l'**anneau est fonctionnel**. Le n1 **observe** le retour mais ne **consomme** pas encore le paquet de découverte (il faudra le terminer).
+
+**La suite** :
+1. **terminer la consommation** du paquet de découverte au n1 ;
+2. **passer au matériel** (bloqué par le PMA).
+
+**Commité** (`c8af1420e`) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** (132/400) — **la partie simulation du goal est quasi complète** : ring 5 nœuds **bouclé**, forwarding, découverte (`[1,2,3,4,5]`), TTL, mauvaise destination, lien coupé. Le **lien 40G matériel** reste **bloqué par le PMA** (diagnostic complet). Le ring est **prêt à être porté sur le matériel** dès que le lien sera débloqué.
+
+### Tour 139 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*8 appels d'outils.* Actions notables :
+
+- bash — Read the roadmap A5.4 line
+- bash — Update the roadmap with the ring status
+- bash — Trim and amend
+- bash — Check the last commit and state
+- bash — Re-check the state freshness
+- bash — Add the roadmap line to the state and amend
+
+**Synthèse produite :**
+
+⏵ Le contrôle exige une ligne d'état pour le commit roadmap — je l'ajoute et j'amende
 
 ## 3. Travail accompli
 
@@ -4650,7 +4677,7 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 922 autres
+- … et 930 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -5005,5 +5032,10 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/roadmap.md"); t = p.read_text() old = "**
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 

@@ -23899,3 +23899,145 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; ring 5 5/5 ; anneau bouclé. Reste : NIC.\", \" ; ring 5 5/5. Reste : NIC.\")\np.write_text(t)\nEOF\npython3 too … [968 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 c8af1420e] A5.4 — l'anneau est boucle : n5 P1 -> n1 P1, la liste [1,2,3,4,5] revient
+ 15 files changed, 146 insertions(+), 22 deletions(-)
+ create mode 100644 reports/anneau.json
+ create mode 100644 reports/rapport-anneau.md
+c8af1420e A5.4 — l'anneau est boucle : n5 P1 -> n1 P1, la liste [1,2,3,4,5] revient
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 132 : **l'anneau est bouclé** — n5 P1 → n1 P1, la liste `[1,2,3,4,5]` revient
+
+**La vérification** : le banc `tb_ring_5b.sv` relie déjà le retour **n5 P1 → n1 P1** (via `r5` puis `link_en`) — le paquet de découverte traverse les 5 nœuds et sa liste `[1,2,3,4,5]` **revient au n1**. **L'anneau est complet** (5 nœuds, retour fermé).
+
+**Ce que cela dit** : le retour **n5 → n1** est **câblé** et la liste **revient** — l'**anneau est fonctionnel**. Le n1 **observe** le retour mais ne **consomme** pas encore le paquet de découverte (il faudra le terminer).
+
+**La suite** :
+1. **terminer la consommation** du paquet de découverte au n1 ;
+2. **passer au matériel** (bloqué par le PMA).
+
+**Commité** (`c8af1420e`) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** (132/400) — **la partie simulation du goal est quasi complète** : ring 5 nœuds **bouclé**, forwarding, découverte (`[1,2,3,4,5]`), TTL, mauvaise destination, lien coupé. Le **lien 40G matériel** reste **bloqué par le PMA** (diagnostic complet). Le ring est **prêt à être porté sur le matériel** dès que le lien sera débloqué.
+
+
+## Tour 139
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 133/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 133 : je vérifie la roadmap et l'état de la ligne A5.4 (cohérence de clôture)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n 'A5.4' docs/pilotage/roadmap.md | head -3 | cut -c1-400", "description": "Read the roadmap A5.4 line"}`
+
+  ```
+50:| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** (Colab) ; **A5.4** : étude faite, M0/M1 hors rig, P1 tranché ; **A2.6 clos** ; **A6.2** : le **flux mesuré** (16,6 Mo = 3,12 % du fichier, 5 400 o/bloc/jeton, trace sans effet), le joint experts 30B **1,097 Go/jeton** (11,4× le fichier) **en RAM** — le disque ne voit que le chargement ([A6.2](../..
+71:1. **A — A6.2** : le flux est **mesuré** ; la suite : chronomètre par couche, compteur HC, frontières pesées ; **A5.4** :
+80:6. **Bloqués, nommés** : A3.4 (Colab), A5.4 (PHY 40G), B1.5 (corpus), **B10.3** (encodeur),
+  ```
+
+### 🤖 Assistant
+
+⏵ La roadmap porte encore « étude faite, M0/M1 hors rig » pour A5.4 — je la mets à jour avec le ring 5/5 et le blocage PMA
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/roadmap.md\"); t = p.read_text()\nold = \"**A5.4** : étude faite, M0/M1 hors rig, P1 tranché\"\nnew = \"**A5.4** : **ring 5 nœuds 5/5 en simulation** (forwarding, dé … [1200 caractères tronqués]`
+
+  ```
+roadmap OK
+  en-cours · 2004 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 ac372955b] A5.4 — roadmap mise a jour : ring 5 noeuds 5/5 en simulation, lien 40G bloque
+ 12 files changed, 108 insertions(+), 21 deletions(-)
+ac372955b A5.4 — roadmap mise a jour : ring 5 noeuds 5/5 en simulation, lien 40G bloque
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; ring 5 5/5 ; roadmap à jour. Reste : NIC.\", \" ; ring 5 5/5. Reste : NIC.\")\np.write_text(t)\nEOF\npython3 to … [282 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ 11 files changed, 129 insertions(+), 22 deletions(-)
+     → ajouter la ligne dans docs/pilotage/en-cours.md, puis committer
+     · fraîcheur : 1 fait(s) commité(s) après le dernier état (c8af1420e) — mettre en-cours.md à jour
+  ```
+
+### 🤖 Assistant
+
+⏵ Le contrôle de fraîcheur signale un écart — je vérifie l'état du dernier commit
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -2; echo '--- status ---'; git status --short | head -6; echo '--- en-cours ligne A5.4 ---'; sed -n '53p' docs/pilotage/en-cours.md | cut -c1-300", "description": "Check the last commit and state"}`
+
+  ```
+00ed50f9e A5.4 — roadmap mise a jour : ring 5 noeuds 5/5 en simulation, lien 40G bloque
+c8af1420e A5.4 — l'anneau est boucle : n5 P1 -> n1 P1, la liste [1,2,3,4,5] revient
+--- status ---
+ M AGENTS.md
+ M docs/methode/panini-nipada.md
+ M tools/docwatch
+ m tools/structures
+--- en-cours ligne A5.4 ---
+**A5.4** : **basic** ; mode **manual** ; raw → 0x108 ; **DATA = 0x2840** (bits 6/11/13) ; **status = 0x00E01400** ; UIF 0x38-0x3C ; **deux voies confirment** (ni ID ni verrou) ; **dépôt propre** ; backlog corrigé ; IDT sans outil local ; ring 5 5/5. Reste : NIC.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/verifie_etat_a_jour.py 2>&1 | tail -3; python3 tools/verifie_en_cours.py 2>&1 | head -2; python3 tools/revue_documentation.py 2>&1 | tail -1", "description": "Re-check the state freshness"}`
+
+  ```
+❌ état en retard : 1 fait(s) commité(s) après c8af1420e « A5.4 — l'anneau est boucle : n5 P1 -> n1 P1, la liste [1,2,3,4,5 »
+     · 00ed50f9e A5.4 — roadmap mise a jour : ring 5 noeuds 5/5 en simulation, lien 40G bloque
+     → ajouter la ligne dans docs/pilotage/en-cours.md, puis committer
+  en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+     · fraîcheur : 1 fait(s) commité(s) après le dernier état (c8af1420e) — mettre en-cours.md à jour
+  ```
+
+### 🤖 Assistant
+
+⏵ Le contrôle exige une ligne d'état pour le commit roadmap — je l'ajoute et j'amende
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; ring 5 5/5. Reste : NIC.\", \" ; ring 5 5/5 ; roadmap à jour. Reste : NIC.\")\np.write_text(t)\nEOF\npython3 to … [311 caractères tronqués]`
+
+  ```
+en-cours · 2004 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+ 12 files changed, 177 insertions(+), 23 deletions(-)
+  état · dernier fait 2668ba30c · dernier état 2668ba30c
+  ✅ aucun fait commité après le dernier état
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**dépôt propre** ; \", \"\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2>&1 | head -2; git add docs … [280 caractères tronqués]`
+
+  ```
+en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+ 12 files changed, 189 insertions(+), 23 deletions(-)
+  état · dernier fait 444a41e61 · dernier état 444a41e61
+  ✅ aucun fait commité après le dernier état
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; roadmap à jour.\", \" ; roadmap.\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2>&1 | head -2; gi … [290 caractères tronqués]`
