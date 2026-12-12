@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **999 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1000 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -572,6 +572,7 @@
 | [rapport-passe-honnetete.md](rapport-passe-honnetete.md) | Passe d'honnêteté — 19 fiches portent « instantané historique », les quatre chiffres dépassés ne se lisent plus comme l'état courant |
 | [rapport-passe-k3-disque.md](rapport-passe-k3-disque.md) | Où passe le temps d'une passe Kimi-K3 : le disque, et rien d'autre |
 | [rapport-pcml-25.md](rapport-pcml-25.md) | Le 2.5-V PCML ne change rien : `tls = 0` persiste |
+| [rapport-pdn.md](rapport-pdn.md) | Adresse 33 (calibration PDN) : aussi `0x00E01400` — le status bus ignore l'adresse |
 | [rapport-pensee-absents.md](rapport-pensee-absents.md) | B13 — les absents : 0, les quatre étaient des faux |
 | [rapport-pensee-ac3-alphabeta.md](rapport-pensee-ac3-alphabeta.md) | B13 — AC-3 et alpha-bêta : la contrainte propage, le jeu coupe |
 | [rapport-pensee-adaptive.md](rapport-pensee-adaptive.md) | B13 — la fenêtre adaptative : v = 0,8, le régime courant |

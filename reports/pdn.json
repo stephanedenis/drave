@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-12",
+  "design": "FPGA-Stratix-V/work/e40 (status bus, adresses 0, 6, 7, 33)",
+  "lectures": {"statut_ip": "0xA5A50004", "adr_0": "0x00E01400", "adr_6": "0x00E01400", "adr_33": "0x00E01400"},
+  "constat": "l'adresse 33 (ADDR_CALIBRATION_PDN) rend la meme valeur 0x00E01400 que 0, 6 et 7 : le status bus ignore l'adresse",
+  "interpretation": "soit le status_read n'est pas capture au bon moment (readdatavalid), soit l'IP renvoie un registre fixe tant qu'un acces valide n'est pas fait, soit le bus status n'est pas celui attendu",
+  "reserves": ["le readdatavalid est peut-etre necessaire pour valider la lecture", "le status bus est peut-etre un acces memoire indirect", "l'adresse 16 bits peut demander un offset specifique"],
+  "suite": "verifier le protocole status (readdatavalid, latence) dans le RTL de l'IP, ou la doc du bus status"
+}

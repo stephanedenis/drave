@@ -21066,3 +21066,81 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-status-0xE01400.md reports/status-0xE01400.json rep … [699 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 ad5a06eb5] A5.4 — 0x00E01400 decode : bits 10/12/21/22/23 (octets E0 14 00)
+ 13 files changed, 169 insertions(+), 21 deletions(-)
+ create mode 100644 reports/rapport-status-0xE01400.md
+ create mode 100644 reports/status-0xE01400.json
+ad5a06eb5 A5.4 — 0x00E01400 decode : bits 10/12/21/22/23 (octets E0 14 00)
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 104 : **`0x00E01400` décodé** — bits 10, 12, 21, 22, 23 (octets `E0 14 00`)
+
+**Le décodage** : `0x00E01400` = bits **10, 12, 21, 22, 23** ; octets `[23:16] = 0xE0`, `[15:8] = 0x14`, `[7:0] = 0x00`. Les adresses **0**, **6**, **7** du status bus rendent **la même valeur**.
+
+**Ce que cela dit** : la valeur **ne dépend pas de l'adresse** — soit un **registre global** du status bus, soit une **capture trop tôt** (`readdatavalid` non géré).
+
+**La suite** :
+1. **exposer `st_val[3]`** (adresse **33 = calibration PDN**) ;
+2. **vérifier le `readdatavalid`**.
+
+**Commité** (`ad5a06eb5`) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** (104/400) — le **bus status fonctionne** et rend des valeurs inédites (`0x00E01400`), mais **identiques pour toutes les adresses testées** : la prochaine étape est de **l'adresse 33 (calibration PDN)** et la **gestion fine du `readdatavalid`** pour distinguer les registres. C'est la piste la plus prometteuse pour réveiller le PMA.
+
+
+## Tour 111
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 105/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 105 : j'expose le **`st_val[3]` = adresse 33 (calibration PDN)** et je teste
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && sed -i \"s/(vj_ir == 2'd3) ? st_val\\[2\\] :/(vj_ir == 2'd3) ? st_val[3] :/\" ring_top.v && grep -n 'st_val\\[3\\]' ring_top.v | head -3; rm -rf output_files db incremental_db; source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 300 quartus … [465 caractères tronqués]`
+
+  ```
+20:                        (vj_ir == 2'd3) ? st_val[3] :
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 175 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+21f38e19f886a3aa4494139f108fc585  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'printf \"1-3.1 pdn: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x02907 … [660 caractères tronqués]`
+
+  ```
+1-3.1 pdn: programmed successfully
+VIR 8 = a5a50004
+VIR 9 = 00e01400
+VIR 10 = 00e01400
+VIR 11 = 00e01400
+  ```
+
+### 🤖 Assistant
+
+⏵ **Adresse 33 (calibration PDN) : aussi `0x00E01400`** — le status bus ignore l'adresse ; je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/pdn.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"design\": \"FPGA-Stratix-V/work/e40 (status bus, adresses 0, 6, 7, 33)\",\n  \"lectures\": {\"statut_ip\": \"0xA5A50004\", \"adr_0\": \"0x00E01400\", \"adr_6\": \"0x … [2496 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-pdn.md reports/pdn.json reports/INDEX.md docs/pilot … [710 caractères tronqués]`
