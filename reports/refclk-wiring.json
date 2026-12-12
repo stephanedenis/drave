@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-12",
+  "source": "FPGA-Stratix-V/work/e40/ring_top.v + ring_top.sdc",
+  "cablage": {"CLK_QSFP": "644,53125 MHz, REFCLK1B2R (T7/T6)", "clk_ref_clk": "CLK_QSFP"},
+  "contraintes": {"clk_qsfp": "create_clock -period 1.551 ns (644,53125 MHz)", "clk_125": "create_clock -period 8.000 ns (125 MHz)"},
+  "constat": "le refclk est correctement cable (clk_ref_clk = CLK_QSFP) et contraint a 1,551 ns (644,53125 MHz)",
+  "interpretation": "la configuration temporelle est correcte ; si la PLL ne verrouille pas, c'est le signal physique (AC-coupling/niveau) ou la calibration, pas le cablage/la contrainte",
+  "reserves": ["la contrainte est correcte mais le signal physique peut etre absent/degrade", "la calibration PDN n'est pas accessible", "les deux cartes donnent le meme resultat"],
+  "suite": "verification physique du refclk (AC-coupling, VCCR, niveau) ou calibration"
+}

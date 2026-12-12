@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**50 commits** · **1 session(s)** · **3 thème(s)**
+**51 commits** · **1 session(s)** · **3 thème(s)**
 
 ## Thèmes du jour
 
@@ -13,13 +13,13 @@
 |---|---|---|
 | distribue | 11 | [distribue.md](distribue.md) |
 | docs | 1 | [docs.md](docs.md) |
-| mesures | 38 | [mesures.md](mesures.md) |
+| mesures | 39 | [mesures.md](mesures.md) |
 
 ## Sessions DSH
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 51.0 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 51.1 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -75,6 +75,7 @@
 | 15:12 | `967fb6d22` | A5.4 — l'exemple Intel utilise le status bus (status_addr/read/readdata_valid) |
 | 15:24 | `243a32284` | A5.4 — timing du status corrige (read maintenu) : meme 0x00E01400 |
 | 15:33 | `cbef23025` | A5.4 — synthese 40G mise a jour : le bus status confirme le diagnostic |
+| 15:37 | `05a82ad3d` | A5.4 — comparaison 0x2840 (reconfig) et 0x00E01400 (status) : ni ID ni verrou |
 
 ## Le récit de la journée (écrit à la main)
 
