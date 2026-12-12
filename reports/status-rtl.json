@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-12",
+  "source": "FPGA-Stratix-V/work/e40/e40/synthesis/submodules/",
+  "recherche": "grep status_readdatavalid / status_read dans les submodules du e40",
+  "resultat": "aucun fichier : le RTL du bus status de l'IP e40 est chiffre (ou dans un composant non genere)",
+  "constat": "on ne peut pas analyser le protocole status (readdatavalid, latence) dans le RTL local",
+  "interpretation": "la valeur fixe 0x00E01400 vient probablement d'un protocole incomplet (read sans readdatavalid, ou adresse non latchée) ; sans le RTL, il faut la doc ou l'exemple du design de reference",
+  "reserves": ["l'IP e40 est partiellement chiffree", "le design de reference (pp-sp) utilise peut-etre ce bus", "l'exemple com_design_ex contient peut-etre un acces status"],
+  "suite": "chercher un acces status dans le design de reference ou l'exemple, ou conclure"
+}

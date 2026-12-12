@@ -5,13 +5,13 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**45 commits** · **1 session(s)** · **3 thème(s)**
+**46 commits** · **1 session(s)** · **3 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
-| distribue | 7 | [distribue.md](distribue.md) |
+| distribue | 8 | [distribue.md](distribue.md) |
 | docs | 1 | [docs.md](docs.md) |
 | mesures | 37 | [mesures.md](mesures.md) |
 
@@ -70,6 +70,7 @@
 | 14:33 | `f33ccdbe8` | A5.4 — DECOUVERTE : le bus status du e40 est tire a 0 (readdata non connecte) |
 | 14:49 | `89d6f9dfa` | A5.4 — le bus status repond : 0x00E01400 (adresses 0, 6, 7) |
 | 14:52 | `ad5a06eb5` | A5.4 — 0x00E01400 decode : bits 10/12/21/22/23 (octets E0 14 00) |
+| 15:05 | `7111180a0` | A5.4 — adresse 33 (calibration PDN) : aussi 0x00E01400, le status bus ignore l'adresse |
 
 ## Le récit de la journée (écrit à la main)
 

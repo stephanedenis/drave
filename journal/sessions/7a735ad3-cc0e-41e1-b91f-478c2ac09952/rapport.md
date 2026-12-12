@@ -8,13 +8,13 @@
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
 | Durée | 50.5 h |
-| Tours | 111 |
-| Messages | 1157 |
-| Appels d'outils | 969 |
+| Tours | 112 |
+| Messages | 1162 |
+| Appels d'outils | 972 |
 | Fichiers touchés | 13 |
-| Commandes | 868 |
+| Commandes | 871 |
 | Sous-agents | 0 |
-| Commits | 172 |
+| Commits | 173 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -251,6 +251,8 @@
 **Tour 110** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 111** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 112** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -3830,7 +3832,32 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 
 **Synthèse produite :**
 
-⏵ **Adresse 33 (calibration PDN) : aussi `0x00E01400`** — le status bus ignore l'adresse ; je consigne
+⏵ Round 105 : **adresse 33 (calibration PDN) = `0x00E01400` aussi** — le status bus **ignore l'adresse**
+
+**La mesure** : l'adresse **33** (`ADDR_CALIBRATION_PDN`) rend **`0x00E01400`** — la même valeur que les adresses **0**, **6** et **7**.
+
+**Ce que cela dit** :
+- soit le **`status_read`** n'est pas capturé au bon moment (`readdatavalid`) ;
+- soit l'IP renvoie un **registre fixe** tant qu'un accès valide n'est pas fait ;
+- soit le **bus status** n'est pas celui attendu.
+
+**La suite** :
+1. **vérifier le protocole status** (`readdatavalid`, latence) dans le RTL de l'IP ;
+2. **la doc du bus status**.
+
+**Commité** (`7111180a0`) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** (105/400) — le status bus **répond** mais **ignore l'adresse** : la piste est **réelle** mais il faut **maîtriser son protocole** (`readdatavalid`, latence) pour lire les vrais registres PMA. La prochaine étape est l'**analyse du RTL de l'IP** sur ce bus, puis la lecture de `PLL locked` / `signal detect`.
+
+### Tour 112 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*3 appels d'outils.* Actions notables :
+
+- bash — Inspect the status bus protocol in the IP RTL
+- bash — Write the status RTL negative and update the state
+- bash — Trim and commit the status RTL negative
+
+**Synthèse produite :**
+
+⏵ Le RTL du bus `status` est **introuvable** (IP chiffrée) — je consigne et conclus la piste
 
 ## 3. Travail accompli
 
@@ -3894,7 +3921,7 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 828 autres
+- … et 831 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -4214,4 +4241,5 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 

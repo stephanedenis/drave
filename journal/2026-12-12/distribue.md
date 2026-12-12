@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (7)
+## Commits du jour (8)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -15,6 +15,7 @@
 | 14:14 | `60fd27fa4` | A5.4 — 0x2840 & 0x1F = 0 : ce n'est pas un registre ID | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
 | 14:33 | `f33ccdbe8` | A5.4 — DECOUVERTE : le bus status du e40 est tire a 0 (readdata non connecte) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 | 14:49 | `89d6f9dfa` | A5.4 — le bus status repond : 0x00E01400 (adresses 0, 6, 7) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
+| 15:05 | `7111180a0` | A5.4 — adresse 33 (calibration PDN) : aussi 0x00E01400, le status bus ignore l'adresse | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 
 ## Sessions actives ce jour
 
@@ -26,6 +27,7 @@
 - [reports/rapport-busy-fix.md](../../reports/rapport-busy-fix.md)
 - [reports/rapport-data-condition.md](../../reports/rapport-data-condition.md)
 - [reports/rapport-id-registre.md](../../reports/rapport-id-registre.md)
+- [reports/rapport-pdn.md](../../reports/rapport-pdn.md)
 - [reports/rapport-pma-4reg.md](../../reports/rapport-pma-4reg.md)
 - [reports/rapport-status-bus.md](../../reports/rapport-status-bus.md)
 - [reports/rapport-status-data.md](../../reports/rapport-status-data.md)
