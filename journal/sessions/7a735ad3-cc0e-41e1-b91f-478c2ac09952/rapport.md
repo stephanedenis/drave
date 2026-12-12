@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 45.9 h |
-| Tours | 73 |
-| Messages | 925 |
-| Appels d'outils | 814 |
+| Durée | 46.0 h |
+| Tours | 74 |
+| Messages | 931 |
+| Appels d'outils | 818 |
 | Fichiers touchés | 13 |
-| Commandes | 713 |
+| Commandes | 717 |
 | Sous-agents | 0 |
-| Commits | 117 |
+| Commits | 118 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -175,6 +175,8 @@
 **Tour 72** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 **Tour 73** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
+
+**Tour 74** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -2692,7 +2694,33 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 
 **Synthèse produite :**
 
-⏵ **`readdata_for_user <= master_readdata`** (ligne 559) — le 0x104 vient directement du basic ; je consigne
+⏵ Round 67 : **`readdata_for_user <= master_readdata`** — le `0x104` est la réponse du basic, pas un artefact
+
+**La découverte** (`alt_xreconf_basic_acq.sv`, ligne 559) : `readdata_for_user <= master_readdata` — la valeur rendue à l'utilisateur est **directement** le `master_readdata` du **basic** (le reset la met à 0).
+
+**Ce que cela dit** : le **`0x104`** est la **réponse du basic** pour ces lectures. Soit un **statut** (bit 8), soit une **donnée par défaut** quand le registre **DPRIO n'est pas accessible** — le DPRIO n'est peut-être pas initialisé/calibré.
+
+**Le contrôle** : l'assignation est explicite, le reset met à 0 (donc `0x104` est bien une valeur **lue**), et trois offsets différents donnent la même valeur : c'est la **réponse du basic**.
+
+**La suite** :
+1. **inspecter `alt_xcvr_reconfig_basic`** (ce que `master_readdata` renvoie) ;
+2. **décoder `0x104`** (bits 8 et 2) ;
+3. **comparer** avec la documentation des registres PMA.
+
+**Commité** (`1b2259080`) : fiche, JSON, backlog, `en-cours` à 1 995 mots ; revue et tableaux verts. Le goal reste **actif** (67/400) — la chaîne est tracée jusqu'au basic : le `0x104` est sa réponse, et le prochain verrou est de savoir **ce que le basic renvoie** (statut ? donnée DPRIO par défaut ?).
+
+### Tour 74 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [840 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Inspect the basic readdata source
+- bash — Inspect sv_xcvr_reconfig_basic readdata
+- bash — Write the basic readdata hierarchy fiche and update the state
+- bash — Trim and commit the basic readdata hierarchy
+
+**Synthèse produite :**
+
+⏵ Le basic : `basic_reconfig_readdata` ← `native_reconfig_readdata` (16 bits/interface) — je consigne la hiérarchie
 
 ## 3. Travail accompli
 
@@ -2756,7 +2784,7 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 673 autres
+- … et 677 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -3018,6 +3046,7 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git status --short | head -8; echo '--- retry ---'; git add journal/2026-12-12/ 2>&1 | tail -1; git commit
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ps aux | grep '[g]it' | head -3; ls -la .git/index.lock 2>/dev/null; rm -f .git/index.lock && echo "lock r
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re

@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **962 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **963 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -104,6 +104,7 @@
 | [rapport-banc-trois-mondes.md](rapport-banc-trois-mondes.md) | Le banc à trois colonnes — les trois mondes mesurés, la composition spécifiée |
 | [rapport-base-reelle.md](rapport-base-reelle.md) | B13 — la base honnête : `evaluer --reel`, 452 phrases réelles, et ce que le synthétique cachait |
 | [rapport-basic-map.md](rapport-basic-map.md) | Carte du basic : mutex, LCH, PCH, status/control, offset, data |
+| [rapport-basic-readdata.md](rapport-basic-readdata.md) | Le basic renvoie le readdata des interfaces natives (DPRIO, 16 bits) |
 | [rapport-bilan-chantier.md](rapport-bilan-chantier.md) | J10.1 — le bilan du chantier : F1 0,7533 → 0,7902, attachement 236 → 238, Panini mesuré et borné |
 | [rapport-bilan-exploitable-2.md](rapport-bilan-exploitable-2.md) | V3 — la clôture de la nuit exploitable : les neuf tâches T1–T6 · U1–U3, deux vérifications, 86 portes, le tag `exploitable-2026-11-16` |
 | [rapport-bilan-exploitable.md](rapport-bilan-exploitable.md) | T6 — le bilan exploitable : installable, rejouable, mesuré, mais pas encore général |

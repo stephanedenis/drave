@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-12",
+  "source": "alt_e40_e_reco/alt_e40_e_reco/sv_xcvr_reconfig_basic.sv (266 lignes)",
+  "hierarchie": {
+    "basic_reconfig_readdata": "basic_ifs*32 bits, sortie du bloc basic",
+    "native_reconfig_readdata": "native_ifs*16 bits, readdata DPRIO des interfaces natives (concatener)",
+    "native_rdata": "readdata par interface",
+    "lien": "basic_reconfig_readdata[32*i +:32] <- interface i (16 bits DPRIO + statut)"
+  },
+  "constat": "le basic renvoie le readdata des interfaces natives (DPRIO) sur 16 bits par interface, etendu a 32 ; 0x104 est donc la valeur DPRIO/statut de l'interface 0",
+  "interpretation": "0x104 sur 16 bits = 0x0104 : soit le statut DPRIO (bit 8 = lock?), soit une donnee par defaut ; le DPRIO n'est peut-etre pas pret (calibration/refclk)",
+  "reserves": ["le format exact du readdata natif (statut vs donnee) n'est pas decode", "le PMA peut repondre un statut tant que la calibration n'est pas faite", "0x104 est identique pour tous les offsets : coherent avec un statut"],
+  "suite": "decoder 0x104 avec le format DPRIO (statut bit 8?), ou verifier la calibration du PMA"
+}

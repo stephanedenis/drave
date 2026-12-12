@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (6)
+## Commits du jour (7)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -14,10 +14,11 @@
 | 10:10 | `7c84db746` | A5.4 — carte du basic decodee : mutex/LCH/PCH/status-control/offset/data | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+9) |
 | 10:17 | `f7ce2c6f8` | A5.4 — uif_mif_mode : 00 auto-stream, 01 manual, 1x raw ; notre correctif = 01 (bon mode) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+9) |
 | 10:24 | `9c2f639a2` | A5.4 — l'offset est transmis : uif_addr_offset -> uif_addr -> ctrl_addr | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
+| 10:28 | `1b2259080` | A5.4 — readdata_for_user = master_readdata : le 0x104 est la reponse du basic | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+9) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 45.9 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 46.0 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -26,6 +27,7 @@
 - [reports/rapport-l2p.md](../../reports/rapport-l2p.md)
 - [reports/rapport-offset-transmis.md](../../reports/rapport-offset-transmis.md)
 - [reports/rapport-offsets-same.md](../../reports/rapport-offsets-same.md)
+- [reports/rapport-readdata-user.md](../../reports/rapport-readdata-user.md)
 - [reports/rapport-uif-ctrl.md](../../reports/rapport-uif-ctrl.md)
 - [reports/rapport-uif-modes.md](../../reports/rapport-uif-modes.md)
 

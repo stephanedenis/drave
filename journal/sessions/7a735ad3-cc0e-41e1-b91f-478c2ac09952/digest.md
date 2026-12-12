@@ -17558,3 +17558,103 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"`readdata_for_user = master_readdata` → le 0x104 vient du basic.\", \"`readdata_for_user = master_readdata`.\")\np … [1128 caractères tronqués]`
+
+  ```
+en-cours · 1995 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 1b2259080] A5.4 — readdata_for_user = master_readdata : le 0x104 est la reponse du basic
+ 12 files changed, 230 insertions(+), 20 deletions(-)
+ create mode 100644 reports/rapport-readdata-user.md
+ create mode 100644 reports/readdata-user.json
+1b2259080 A5.4 — readdata_for_user = master_readdata : le 0x104 est la reponse du basic
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 67 : **`readdata_for_user <= master_readdata`** — le `0x104` est la réponse du basic, pas un artefact
+
+**La découverte** (`alt_xreconf_basic_acq.sv`, ligne 559) : `readdata_for_user <= master_readdata` — la valeur rendue à l'utilisateur est **directement** le `master_readdata` du **basic** (le reset la met à 0).
+
+**Ce que cela dit** : le **`0x104`** est la **réponse du basic** pour ces lectures. Soit un **statut** (bit 8), soit une **donnée par défaut** quand le registre **DPRIO n'est pas accessible** — le DPRIO n'est peut-être pas initialisé/calibré.
+
+**Le contrôle** : l'assignation est explicite, le reset met à 0 (donc `0x104` est bien une valeur **lue**), et trois offsets différents donnent la même valeur : c'est la **réponse du basic**.
+
+**La suite** :
+1. **inspecter `alt_xcvr_reconfig_basic`** (ce que `master_readdata` renvoie) ;
+2. **décoder `0x104`** (bits 8 et 2) ;
+3. **comparer** avec la documentation des registres PMA.
+
+**Commité** (`1b2259080`) : fiche, JSON, backlog, `en-cours` à 1 995 mots ; revue et tableaux verts. Le goal reste **actif** (67/400) — la chaîne est tracée jusqu'au basic : le `0x104` est sa réponse, et le prochain verrou est de savoir **ce que le basic renvoie** (statut ? donnée DPRIO par défaut ?).
+
+
+## Tour 74
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 68/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 68 : j'inspecte `alt_xcvr_reconfig_basic` (source de `master_readdata`)
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; grep -n 'master_readdata\\|readdata\\|status\\|basic_rdata\\|rdata' $D/alt_xcvr_reconfig_basic.sv 2>/dev/null | head -20; echo '=== taille ==='; wc -l $D/alt_xcvr_reconfig_basic.sv 2>/dev/null", "description": "Inspect the basic readdata source"}`
+
+  ```
+34:    output reg  [basic_ifs*32-1:0] basic_reconfig_readdata,
+77:            .basic_reconfig_readdata(basic_reconfig_readdata),
+103:            .basic_reconfig_readdata(basic_reconfig_readdata),
+=== taille ===
+125 /home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig_basic.sv
+  ```
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; grep -n 'master_readdata\\|readdata\\|status\\|rdata' $D/sv_xcvr_reconfig_basic.sv 2>/dev/null | head -20; echo '=== taille ==='; wc -l $D/sv_xcvr_reconfig_basic.sv 2>/dev/null; echo '=== extrait ==='; sed -n '1,45p' $D/sv_xcvr_reconfig_basic.sv 2> … [80 caractères tronqués]`
+
+  ```
+41:  output  reg  [basic_ifs*32-1:0] basic_reconfig_readdata,
+77:  wire [native_ifs*16     -1:0] native_reconfig_readdata; // Avalon DPRIO readdata
+95:  // readdata return from native interfaces
+96:  wire [native_ifs*16-1:0] native_rdata;
+133:        .basic_reconfig_readdata(basic_reconfig_readdata[32*i +:32]),
+138:        .native_reconfig_readdata(native_reconfig_readdata), // Avalon DPRIO readdata, concatenation of readdata from all phys ifs
+249:    .native_reconfig_readdata(native_reconfig_readdata),
+=== taille ===
+266 /home/stephane/fpga-work/e40/reco/alt_e40_e_reco/sv_xcvr_reconfig_basic.sv
+=== extrait ===
+import altera_xcvr_functions::*;
+//  -The PMA testbus ends up clocking some registers that are being used for edge detection circuitry,
+//  -Note that the frequency assignment is somewhat arbitrary (matching nominal reconfig_clk frequency), since the testbus is effectively asyncrhonous.
+
+ module sv_xcvr_reconfig_basic #(
+  parameter basic_ifs = 1,  // post-merge, allow multiple basic interfaces
+  parameter native_ifs = 1, // number of native reconfig interfaces
+  parameter physical_channel_mapping = ""
+) (
+  // avalon clock interface
+  input   wire reconfig_clk,
+  input   wi
+… [594 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Le basic : `basic_reconfig_readdata` ← `native_reconfig_readdata` (16 bits/interface) — je consigne la hiérarchie
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/basic-readdata.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco/sv_xcvr_reconfig_basic.sv (266 lignes)\",\n  \"hierarchie\": {\n    \"basic_reconfig_readdata\": \"basic_ifs*32  … [3369 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"`readdata_for_user = master_readdata` ; basic ← DPRIO 16 bits/interface.\", \"`readdata_for_user = master_readdata … [1162 caractères tronqués]`
