@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1022 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1023 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -884,6 +884,7 @@
 | [rapport-re-test-produit.md](rapport-re-test-produit.md) | B13 — re-test produit : 50 textes libres, la vue linéaire supprime les chevauchements |
 | [rapport-read-capture.md](rapport-read-capture.md) | La capture de la donnée se fait dans `ST_CHECK_CTRLLOCK` — le chemin de lecture est correct |
 | [rapport-readdata-user.md](rapport-readdata-user.md) | `readdata_for_user <= master_readdata` : le `0x104` vient directement du basic |
+| [rapport-readme-budget.md](rapport-readme-budget.md) | `reports/README.md` dépasse son budget (4 201 / 2 800) |
 | [rapport-recal-pma.md](rapport-recal-pma.md) | Recalibration PMA via le reconfig : le FSM tourne, `tls = 0` inchangé |
 | [rapport-recherche-quotidien.md](rapport-recherche-quotidien.md) | La bibliothèque interrogeable — 16 278 textes, MRR 0,7617 (Phase A) |
 | [rapport-reco-capture.md](rapport-reco-capture.md) | `reg_rwdata <= reco_rdata` seulement au compte de capture `RECO_READ_CAPTURE_COUNT` |

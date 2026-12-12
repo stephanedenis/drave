@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-12",
+  "constat": "reports/README.md fait 4201 mots pour un budget de 2800 (T1) : la section 'Les fiches courantes' (lignes 14-249) contient une centaine d'entrees",
+  "cause": "chaque nouveau resultat ajoute une ligne au tableau des fiches courantes ; le fichier a grossi au fil des campagnes",
+  "options": ["deplacer les fiches anciennes vers un index par theme", "reduire les descriptions a une ligne courte", "accepter le depassement (README = index, pas document de fond)"],
+  "reserves": ["le budget T1 est une regle de contexte, pas une verite absolue", "le README reste utile comme index complet"],
+  "suite": "arbitrer : index thematique ou descriptions courtes"
+}
