@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-11",
+  "source": "alt_e40_e_reco/alt_e40_e_reco/alt_xreconf_uif.sv (lignes 200-240, logique de lecture)",
+  "lecture_data": "LADDR_XR_DATA : si !uif_busy, mode WRITE_CH_ADD -> uif_writedata ; mode READ_CH_ADD ou READ_PHY_CH -> uif_readdata",
+  "lecture_statut": "LADDR_XR_STATUS -> {{22{1'b0}}, status_reg, {4{1'b0}}, uif_ctrl_rd, {2{1'b0}}} ; status_reg = {int_status_error, uif_busy} donc bit6=busy, bit7=erreur",
+  "erreur_dans_notre_fsm": "nous verifions le bit 8 (faux) ; le busy est le bit 6 et l'erreur le bit 7",
+  "constat": "le statut lu valait 0 : busy=0 et erreur=0, donc l'operation se termine sans erreur, mais uif_readdata vaut 0",
+  "interpretation": "le controle ne rend aucune donnee a cet offset : soit l'offset n'est pas mappe (L2P), soit le canal logique 0 n'est pas le bon, soit le PMA ne fournit rien",
+  "l2p": "sv_xrbasic_l2p_addr : le canal logique mappe vers une base physique (PMA_CH1_BASE/PMA_CH2_BASE) ; sv_xrbasic_l2p_rom : la table L2P (rom_l2p_ch, init par chaine)",
+  "suite": "corriger les bits busy/erreur, essayer les canaux 0-2 et chercher la table L2P (offset -> adresse physique)"
+}

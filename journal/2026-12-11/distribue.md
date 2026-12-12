@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (22)
+## Commits du jour (23)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -30,10 +30,11 @@
 | 20:06 | `59029ccc5` | A5.4 — la MIF est un flux d'enregistrements (SOM/type/data/EOM), pas un espace de registres | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
 | 20:17 | `4af491c8e` | A5.4 — protocole UIF decode : 5 registres (LCH/PCH/STATUS/OFFSET/DATA), sequence d'acces | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
 | 21:22 | `d81c7bf70` | A5.4 — PROTOCOLE COMPLET : le STATUS (0x3A) est le GO, jamais ecrit jusqu'ici | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
+| 22:40 | `2ffd2b1aa` | A5.4 — lecture UIF : statut bit6=busy/bit7=erreur, DATA=uif_readdata si !busy et mode READ | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 33.2 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 34.1 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -51,6 +52,7 @@
 - [reports/rapport-ring-forwarding-sim.md](../../reports/rapport-ring-forwarding-sim.md)
 - [reports/rapport-statut-stable.md](../../reports/rapport-statut-stable.md)
 - [reports/rapport-uif-go.md](../../reports/rapport-uif-go.md)
+- [reports/rapport-uif-lecture.md](../../reports/rapport-uif-lecture.md)
 - [reports/rapport-uif-protocole.md](../../reports/rapport-uif-protocole.md)
 
 <!-- notes -->

@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **953 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **954 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -933,6 +933,7 @@
 | [rapport-uif-done.md](rapport-uif-done.md) | Statut UIF 0 (done) après le GO — mais DATA toujours 0 |
 | [rapport-uif-go-test.md](rapport-uif-go-test.md) | Le GO est en place (build OK) — la lecture DATA rend toujours 0 |
 | [rapport-uif-go.md](rapport-uif-go.md) | PROTOCOLE COMPLET : le STATUS (0x3A) est le GO — on ne l'a jamais écrit |
+| [rapport-uif-lecture.md](rapport-uif-lecture.md) | Lecture UIF : le statut est bit 6 (busy) / bit 7 (erreur), DATA = uif_readdata si !busy |
 | [rapport-uif-pch.md](rapport-uif-pch.md) | Le canal physique (PCH) ne débloque pas la lecture — toujours 0 |
 | [rapport-uif-protocole.md](rapport-uif-protocole.md) | Protocole UIF décodé : 5 registres, une séquence d'accès |
 | [rapport-uif-scan.md](rapport-uif-scan.md) | Trois offsets UIF balayés (0x00, 0x01, 0x08) rendent tous 0 |

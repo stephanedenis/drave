@@ -5,15 +5,15 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**62 commits** · **1 session(s)** · **5 thème(s)**
+**64 commits** · **1 session(s)** · **5 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
-| distribue | 22 | [distribue.md](distribue.md) |
+| distribue | 23 | [distribue.md](distribue.md) |
 | docs | 1 | [docs.md](docs.md) |
-| mesures | 36 | [mesures.md](mesures.md) |
+| mesures | 37 | [mesures.md](mesures.md) |
 | modele | 2 | [modele.md](modele.md) |
 | portes | 1 | [portes.md](portes.md) |
 
@@ -21,7 +21,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 33.2 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 34.1 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -89,6 +89,8 @@
 | 21:16 | `7373b17fa` | A5.4 — trois offsets UIF balayes (0x00, 0x01, 0x08) rendent tous 0 |
 | 21:22 | `d81c7bf70` | A5.4 — PROTOCOLE COMPLET : le STATUS (0x3A) est le GO, jamais ecrit jusqu'ici |
 | 21:35 | `aaa964071` | A5.4 — le GO (0x3A=0x2) est en place, la lecture DATA rend toujours 0 |
+| 21:48 | `5d8b3dbfd` | A5.4 — statut UIF 0 (done) apres le GO, mais DATA toujours 0 |
+| 22:40 | `2ffd2b1aa` | A5.4 — lecture UIF : statut bit6=busy/bit7=erreur, DATA=uif_readdata si !busy et mode READ |
 
 ## Le récit de la journée (écrit à la main)
 

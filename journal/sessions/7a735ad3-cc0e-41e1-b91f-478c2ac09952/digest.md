@@ -16280,3 +16280,136 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**GO (0x3A) ajouté** ; statut UIF 0 (done) → DATA 0.\", \"**GO (0x3A)** ; statut 0, DATA 0.\")\nt = t.replace(\"** … [1254 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 5d8b3dbfd] A5.4 — statut UIF 0 (done) apres le GO, mais DATA toujours 0
+ 15 files changed, 194 insertions(+), 23 deletions(-)
+ create mode 100644 reports/rapport-uif-done.md
+ create mode 100644 reports/uif-done.json
+5d8b3dbfd A5.4 — statut UIF 0 (done) apres le GO, mais DATA toujours 0
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 60 : dernier round du goal — je vérifie l'état du goal avant de conclure
+
+- **get_goal** `{}`
+
+  ```
+{"goal":{"id":"goal-e9aafb74-f773-4b82-a0c9-9ac9fcd392e5","revision":1,"objective":"Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour.","phase":"active","roundsStarted":60,"maxGoalRounds":60},"activation":"armed"}
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 60/60 : dernier round — **statut UIF 0 (done), DATA toujours 0** ; le goal atteint sa limite de rounds
+
+**Le résultat du round 60** : séquence complète LCH=0 → OFFSET=`0x22` → **GO (`0x3A=0x2`)** → lecture du statut (`0x3A`) → attente `done` (bit 8 = 0) → lecture DATA (`0x3C`). Le **statut UIF est 0** (`uif_busy`=0, done), mais **`mif_val = 0`**. Statut IP `0xA5A50004`. Build OK.
+
+**Ce que cela dit** : l'opération se **termine sans erreur visible** mais **ne rend pas de donnée** — l'offset `0x22` est probablement hors de l'espace du canal, ou le canal 0 n'est pas le PMA, ou le PMA ne répond pas sans calibration.
+
+---
+
+## Le bilan du goal (60 rounds)
+
+**Acquis et mesurés** :
+- le **ring 40G en simulation** : forwarding **9/9**, chaîne 3 nœuds **4/4**, découverte, TTL, lien coupé ;
+- le **refclk 644 MHz vivant** (compteur LVDS), la **125 MHz vivante** (125 MHz mesurés) ;
+- la **MIF activée dans le bitstream** (wrapper local édité, `enable_mif(1)`, QIP local) ;
+- le **contrôleur entièrement cartographié** : MIF read-only, UIF sur `reconfig_mgmt[2:0]`, slot 7 = `0x38`, registres LCH/PCH/STATUS/OFFSET/DATA, **GO sur `0x3A`** ;
+- la **carte de reconfiguration** décodée (32 groupes, 24 × `0x3F`), les **MIF de séquence** (PMA/PCS/PCS10G) ;
+- les **négatifs éliminés** : 3 standards IO, recalibration, canaux LCH/PCH, 3 offsets.
+
+**Non atteint** : le **lien 40G réel** (le PMA ne verrouille pas : `tls=0`) et donc le **ring 5 nœuds matériel**. Le verrou est le **chemin de données PMA** : l'UIF répond « done » mais sans donnée.
+
+**Les prochaines pistes** (dans l'état) : lire les **bits d'erreur** du statut (`uif_illegal_offset_error`), essayer **`READ_PHY_CH`**, chercher la **table des offsets PMA** (`sv_xrbasic_l2p_addr`), ou vérifier physiquement le refclk vers le PMA.
+
+**État et commits** : `en-cours` à 1 999 mots, revue et tableaux verts, dernier commit `5d8b3dbfd`. Le goal a consommé ses **60/60 rounds** : je le laisse **actif** (l'objectif n'est **pas** atteint) — le prochain cycle reprendra sur le **chemin de données PMA** avec tout le protocole de reconfiguration désormais décodé.
+
+
+> **Objectif** (block) : Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour.
+
+
+## Tour 65
+
+### 👤 Utilisateur
+
+Continue
+
+### 🤖 Assistant
+
+⏵ Je continue : j'inspecte la logique de lecture UIF et la table L2P (canaux/offsets valides)
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; sed -n '200,280p' $D/alt_xreconf_uif.sv; echo '=== l2p rom ==='; grep -n 'module\\|localparam\\|init_file\\|INIT\\|rom' $D/sv_xrbasic_l2p_rom.sv 2>/dev/null | head -15; echo '=== l2p addr ==='; grep -n 'module\\|localparam\\|case\\|addr' $D/sv_xrba … [108 caractères tronqués]`
+
+  ```
+assign uif_ctrl_rd = (RECONFIG_USER_ENABLE_CTRL == 1) ? uif_ctrl : {RECONFIG_USER_CTRL_WIDTH{1'b0}};
+   always @(posedge reconfig_clk or posedge reset)
+     begin
+    if (reset)
+      begin
+         user_reconfig_readdata <= {RECONFIG_USER_DATA_WIDTH{1'b0}};
+      end
+    else
+      begin
+         if (user_reconfig_read == 1'b1)
+           begin
+          case (user_reconfig_address)
+            LADDR_XR_LCH:
+                      user_reconfig_readdata <= (32'd0 | uif_logical_ch_addr);
+            LADDR_XR_PCH:
+              begin
+             if (!uif_busy)
+               user_reconfig_readdata <= uif_phreaddata;
+              end
+            LADDR_XR_STATUS:
+              begin
+                   user_reconfig_readdata <= {{22{1'b0}}, status_reg, {4{1'b0}},uif_ctrl_rd, {2{1'b0}}};
+                   //user_reconfig_readdata <= {{22{1'b0}}, status_reg, {8{1'b0}}};
+              end
+            LADDR_XR_OFFSET:
+                      user_reconfig_readdata <= (32'd0 | uif_addr_offset);
+            LADDR_XR_DATA:
+              if (!uif_busy)
+            begin
+               if (uif_mode[MODE_OPCODE_LEN-1:0] == WRITE_CH_ADD)
+                 user_reconfig_readdata <= (32'd0 | uif_wri
+… [2614 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **Deux découvertes** : le statut UIF = bit 6 (busy) / bit 7 (erreur) — pas bit 8 — et DATA = `uif_readdata` seulement si `!busy` et mode READ
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/uif-lecture.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco/alt_xreconf_uif.sv (lignes 200-240, logique de lecture)\",\n  \"lecture_data\": \"LADDR_XR_DATA : si !uif_busy, mod … [3975 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2007 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**GO (0x3A)** ; statut 0 (busy bit6=0, erreur bit7=0), DATA 0 ; L2P à consulter.\", \"**GO (0x3A)** ; statut 0, DA … [1318 caractères tronqués]`
+
+  ```
+en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 2ffd2b1aa] A5.4 — lecture UIF : statut bit6=busy/bit7=erreur, DATA=uif_readdata si !busy et mode READ
+ 15 files changed, 235 insertions(+), 25 deletions(-)
+ create mode 100644 reports/rapport-uif-lecture.md
+ create mode 100644 reports/uif-lecture.json
+2ffd2b1aa A5.4 — lecture UIF : statut bit6=busy/bit7=erreur, DATA=uif_readdata si !busy et mode READ
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**GO (0x3A)** ; statut 0, DATA 0 ; L2P à consulter.\", \"**GO (0x3A)** ; statut 0, DATA 0 ; L2P.\")\np.write_text( … [301 caractères tronqués]`
