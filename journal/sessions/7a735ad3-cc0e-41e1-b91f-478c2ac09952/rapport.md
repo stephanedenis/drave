@@ -8,13 +8,13 @@
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
 | Durée | 30.7 h |
-| Tours | 47 |
-| Messages | 740 |
-| Appels d'outils | 685 |
+| Tours | 48 |
+| Messages | 746 |
+| Appels d'outils | 689 |
 | Fichiers touchés | 13 |
-| Commandes | 588 |
+| Commandes | 592 |
 | Sous-agents | 0 |
-| Commits | 78 |
+| Commits | 79 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -117,6 +117,8 @@
 **Tour 46** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 47** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 48** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -1771,7 +1773,41 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 
 **Synthèse produite :**
 
-⏵ **TROUVÉ : `enable_mif = 0`** dans le RTL du contrôleur — la MIF est **désactivée** par défaut, d'où les zéros !
+⏵ Round 43 : **TROUVÉ — `enable_mif = 0`** : la MIF du contrôleur est désactivée par défaut, d'où les zéros !
+
+**Les paramètres du contrôleur** (RTL en clair, `alt_xcvr_reconfig.sv` lignes 27-44) :
+
+| paramètre | valeur |
+|---|---|
+| `enable_offset` | 1 |
+| `enable_lc` | 1 |
+| **`enable_mif`** | **0** — MIF streaming **désactivé** |
+| `enable_pll` | 0 |
+| **`enable_direct`** | **1** — accès basic direct **actif** |
+| analog/dfe/adce/eyemon/ber | 0 |
+
+**La conséquence** : nos accès **MIF** (`0x61`, `0x63`, `0x22`) tombent dans un **esclave absent** — d'où les **`0` constants**, **quel que soit le maître** (notre FSM ou le module de l'exemple). Ce n'était **pas** un problème de protocole Avalon : **le service n'est pas activé**.
+
+**Le décodeur** confirme : `r_decode[i] = reconfig_mgmt_address[6:width_awa] == i` — les **bits hauts** sélectionnent l'esclave, et un service désactivé ne répond pas.
+
+**Les deux voies possibles** :
+1. **activer `enable_mif`** (le paramètre du composant dans le Qsys) pour retrouver la MIF ;
+2. utiliser **`enable_direct = 1`** (l'accès basic direct), qui est déjà actif — un autre espace d'adresses (`width_bwa`).
+
+**Commité** (`d3da37ab3`) : fiche, JSON, backlog, roadmap, `en-cours` à 1 991 mots ; revue et tableaux verts. Le goal reste **actif** — après des rounds de zéros MIF, on a enfin la **cause exacte** : un paramètre à 0. La prochaine étape est de l'activer (ou de passer par l'accès direct) et de relire le PMA.
+
+### Tour 48 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Inspect the reconfig controller wrapper parameters
+- bash — Write the wrapper confirmation fiche and update the state
+- bash — Locate the roadmap text around enable_mif
+- bash — Fix the roadmap and commit the wrapper confirmation
+
+**Synthèse produite :**
+
+⏵ **Le wrapper confirme** : `enable_mif(0)` et les ports `reconfig_mif_*` **terminés** ; `enable_direct` non surchargé (=1) — je consigne et prépare la correction
 
 ## 3. Travail accompli
 
@@ -1835,7 +1871,7 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 548 autres
+- … et 552 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -2061,4 +2097,5 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| \*\*937\*\* \/ \*\*1421\*\* |/| **938** \/ **1422** |/' docs/pilotage/en-cours.md && python3 t
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/roadmap.md"); t = p.read_text() old = "le
 

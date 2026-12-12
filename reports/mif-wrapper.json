@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-11",
+  "source": "alt_e40_e_reco/alt_e40_e_reco.v (wrapper genere, en clair)",
+  "parametres_effectifs": {"device_family": "Stratix V", "number_of_reconfig_interfaces": 8, "enable_offset": 1, "enable_lc": 1, "enable_dcd": 0, "enable_analog": 1, "enable_eyemon": 0, "enable_ber": 0, "enable_dfe": 0, "enable_adce": 0, "enable_mif": 0, "enable_pll": 0},
+  "enable_direct": "non surcharge dans le wrapper : reste 1 (defaut du RTL) — acces basic actif",
+  "ports_mif": "reconfig_mif_address/read/readdata/waitrequest : TERMINES dans le wrapper (address/read non connectes, readdata=0, waitrequest=0)",
+  "constat": "le composant e40 reco a bien enable_mif=0 et ses ports MIF sont termines : la MIF n'est pas seulement desactivee, elle est hors du design",
+  "consequence": "pour utiliser la MIF il faut modifier le wrapper (enable_mif=1) ET connecter les ports reconfig_mif_* (address 3 bits, readdata 16 bits) a un maitre",
+  "alternative": "utiliser l'acces basic/direct (enable_direct=1) dont l'espace d'adresses est width_bwa",
+  "suite": "soit activer la MIF dans le wrapper + connecter les ports, soit attaquer l'acces basic"
+}

@@ -14144,3 +14144,94 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-mif-disabled.md reports/mif-disabled.json reports/I … [1008 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 d3da37ab3] A5.4 — TROUVE : enable_mif = 0 dans le RTL du controleur, la MIF est desactivee par defaut
+ 15 files changed, 215 insertions(+), 22 deletions(-)
+ create mode 100644 reports/mif-disabled.json
+ create mode 100644 reports/rapport-mif-disabled.md
+d3da37ab3 A5.4 — TROUVE : enable_mif = 0 dans le RTL du controleur, la MIF est desactivee par defaut
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 43 : **TROUVÉ — `enable_mif = 0`** : la MIF du contrôleur est désactivée par défaut, d'où les zéros !
+
+**Les paramètres du contrôleur** (RTL en clair, `alt_xcvr_reconfig.sv` lignes 27-44) :
+
+| paramètre | valeur |
+|---|---|
+| `enable_offset` | 1 |
+| `enable_lc` | 1 |
+| **`enable_mif`** | **0** — MIF streaming **désactivé** |
+| `enable_pll` | 0 |
+| **`enable_direct`** | **1** — accès basic direct **actif** |
+| analog/dfe/adce/eyemon/ber | 0 |
+
+**La conséquence** : nos accès **MIF** (`0x61`, `0x63`, `0x22`) tombent dans un **esclave absent** — d'où les **`0` constants**, **quel que soit le maître** (notre FSM ou le module de l'exemple). Ce n'était **pas** un problème de protocole Avalon : **le service n'est pas activé**.
+
+**Le décodeur** confirme : `r_decode[i] = reconfig_mgmt_address[6:width_awa] == i` — les **bits hauts** sélectionnent l'esclave, et un service désactivé ne répond pas.
+
+**Les deux voies possibles** :
+1. **activer `enable_mif`** (le paramètre du composant dans le Qsys) pour retrouver la MIF ;
+2. utiliser **`enable_direct = 1`** (l'accès basic direct), qui est déjà actif — un autre espace d'adresses (`width_bwa`).
+
+**Commité** (`d3da37ab3`) : fiche, JSON, backlog, roadmap, `en-cours` à 1 991 mots ; revue et tableaux verts. Le goal reste **actif** — après des rounds de zéros MIF, on a enfin la **cause exacte** : un paramètre à 0. La prochaine étape est de l'activer (ou de passer par l'accès direct) et de relire le PMA.
+
+
+## Tour 48
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 44/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 44 : je lis le wrapper `alt_e40_e_reco.v` pour trouver les paramètres effectifs (enable_mif, enable_direct)
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/alt_e40_e_reco; grep -n 'enable_mif\\|enable_direct\\|enable_pll\\|alt_xcvr_reconfig' $D/alt_e40_e_reco.v | head -15; echo '--- head ---'; head -60 $D/alt_e40_e_reco.v | tail -40", "description": "Inspect the reconfig co … [29 caractères tronqués]`
+
+  ```
+22:	alt_xcvr_reconfig #(
+34:		.enable_mif                    (0),
+35:		.enable_pll                    (0)
+84:// Retrieval info: <instance entity-name="alt_xcvr_reconfig" version="14.1" >
+96:// Retrieval info: 	<generic name="enable_mif" value="0" />
+97:// Retrieval info: 	<generic name="gui_enable_pll" value="0" />
+102:// RELATED_FILES: alt_e40_e_reco.v, altera_xcvr_functions.sv, sv_xcvr_h.sv, alt_xcvr_resync.sv, alt_xcvr_reconfig_h.sv, sv_xcvr_dfe_cal_sweep_h.sv, alt_xcvr_reconfig.sv, alt_xcvr_reconfig_sv.sv, alt_xcvr_reconfig_cal_seq.sv, alt_xreconf_cif.sv, alt_xreconf_uif.sv, alt_xreconf_basic_acq.sv, alt_xcvr_reconfig_analog.sv, alt_xcvr_reconfig_analog_sv.sv, alt_xreconf_analog_datactrl.sv, alt_xreconf_analog_rmw.sv, alt_xreconf_analog_ctrlsm.sv, alt_xcvr_reconfig_offset_cancellation.sv, alt_xcvr_reconfig_offset_cancellation_sv.sv, alt_xcvr_reconfig_eyemon.sv, alt_xcvr_reconfig_eyemon_sv.sv, alt_xcvr_reconfig_eyemon_ctrl_sv.sv, alt_xcvr_reconfig_eyemon_ber_sv.sv, ber_reader_dcfifo.v, step_to_mon_sv.sv, mon_to_step_sv.sv, alt_xcvr_reconfig_dfe.sv, alt_xcvr_reconfig_dfe_sv.sv, alt_xcvr_reconfig_dfe_reg_sv.sv, alt_xcvr_reconfig_dfe_cal_sv.sv, alt_xcvr_reconfig_dfe_cal_sweep_sv.sv
+… [4641 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **Le wrapper confirme** : `enable_mif(0)` et les ports `reconfig_mif_*` **terminés** ; `enable_direct` non surchargé (=1) — je consigne et prépare la correction
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/mif-wrapper.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco.v (wrapper genere, en clair)\",\n  \"parametres_effectifs\": {\"device_family\": \"Stratix V\", \"number_of_reconfi … [4755 caractères tronqués]`
+
+  ```
+en-cours · 1995 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 15, in <module>
+  File "<stdin>", line 4, in repl
+AssertionError: absent docs/pilotage/roadmap.md: 'le **RTL du contrôleur est en clair** : **`enable_'
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -o 'le \\*\\*RTL du contrôleur[^|]*' docs/pilotage/roadmap.md | head -1 | cut -c1-200; python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/roadmap.md\"); t = p.read_text()\ni = t.find(\"enable_mif\")\nprint(repr( … [83 caractères tronqués]`
+
+  ```
+''
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/roadmap.md\"); t = p.read_text()\nold = \"le **RTL du contrôleur est en clair** (bus 7 bits, MIF 3 bits) — construire l'accès correct\"\nnew = \"le **wrapper du reco … [1474 caractères tronqués]`

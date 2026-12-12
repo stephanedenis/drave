@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (23)
+## Commits du jour (24)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -31,6 +31,7 @@
 | 18:58 | `e062ebe32` | A5.4 — carte de reconfiguration complete : 32 groupes, dont 24 x 0x3F (canal global) | `en-cours.md`, `README.md`, `distribue.md` (+10) |
 | 19:02 | `e940a38c0` | A5.4 — les guides du controleur de reconfiguration restent inaccessibles (403/Cloudflare) | `en-cours.md`, `README.md`, `distribue.md` (+11) |
 | 19:10 | `582a940bb` | A5.4 — le RTL du controleur de reconfiguration est en clair : reconfig_mgmt 7 bits, MIF 3 bits | `en-cours.md`, `README.md`, `distribue.md` (+11) |
+| 19:16 | `d3da37ab3` | A5.4 — TROUVE : enable_mif = 0 dans le RTL du controleur, la MIF est desactivee par defaut | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
 
 ## Sessions actives ce jour
 
@@ -44,6 +45,7 @@
 - [reports/rapport-idt-config.md](../../reports/rapport-idt-config.md)
 - [reports/rapport-idt-datasheet.md](../../reports/rapport-idt-datasheet.md)
 - [reports/rapport-map-reconfig.md](../../reports/rapport-map-reconfig.md)
+- [reports/rapport-mif-disabled.md](../../reports/rapport-mif-disabled.md)
 - [reports/rapport-mif-path.md](../../reports/rapport-mif-path.md)
 - [reports/rapport-mif-zero.md](../../reports/rapport-mif-zero.md)
 - [reports/rapport-pcml-25.md](../../reports/rapport-pcml-25.md)
