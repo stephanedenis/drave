@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-12",
+  "banc": "FPGA-Stratix-V/tb/tb_ring_5b.sv (stimulation calquee sur tb_ring_node 9/9 : build+send_frame, 64 octets)",
+  "resultat": {
+    "forwarding": "n1=1 n2=1 n3=1 n4=1 n5=0 | loc n5=1 -> PASS",
+    "ttl0": "n1 drop=1 -> PASS",
+    "dst9": "n1 drop=1 n4 drop=1 -> PASS"
+  },
+  "verdict": "PASS : ring 5 noeuds (forwarding, TTL, mauvaise destination)",
+  "cause_du_premier_echec": "la stimulation du premier banc (send_beat avec empty incorrect) et non la RTL : ring_node est sain",
+  "reserves": ["5 noeuds en chaine (pas anneau complet) : n5 n'a pas de retour vers n1", "la decouverte de noeuds n'est pas testee ici", "le lien coupe n'est pas teste"],
+  "suite": "ajouter le retour n5->n1 (anneau complet), la decouverte et le lien coupe"
+}

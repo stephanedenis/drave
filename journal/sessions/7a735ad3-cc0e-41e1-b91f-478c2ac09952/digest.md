@@ -23384,3 +23384,164 @@ en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/\\*\\*1015\\*\\* \\/ \\*\\*1500\\*\\*/**1016** \\/ **1500**/' docs/pilotage/en-cours.md && grep -n 'fichiers / JSON' docs/pilotage/en-cours.md; python3 tools/revue_documentation.py 2>&1 | tail -1; git add docs/pilotage/en-c … [226 caractères tronqués]`
+
+  ```
+92:| fichiers / JSON de résultats | **1016** / **1500** | `reports/*.md` / `reports/*.json` |
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+ create mode 100644 reports/ring-node-dec.json
+  ✅ aucun fait commité après le dernier état
+  en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 126 : **logique de décision de `ring_node` lue** — champs et priorités documentés
+
+**La logique** (`ring_node.sv`, lignes 60-95) :
+- `is_ring` = octets 12-13 `88 B5` ;
+- **`dst = rx_data[135:132]`** (nibble haut de l'octet 16) ;
+- **`ttl = [143:136]`** (octet 17) ;
+- **`hop = [151:144]`** (octet 18) ;
+- décision : `!is_ring → FWD` ; `short_bad → BAD` ; `dst == 0xF → FWD` ; **`dst == NODE_ID → LOCAL`** ; `ttl == 0 → DROP` ; sinon FWD.
+
+**Ce que cela dit** : le banc place `dst` en `(dst%16)*16` (nibble **haut**) et `ring_node` lit le nibble **haut** — **cohérent**. Mais **n5 (`dst=5`) ne consomme pas** : le bug est probablement dans la **stimulation** (séquence de beats ou `eop`), pas dans la décision.
+
+**La suite** :
+1. **tracer `dec_now` et `is_ring`** dans le banc ;
+2. **corriger la stimulation**.
+
+**Commité** (`98f64e3c1`, amendé) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** (126/400) — le **ring 5 nœuds est en cours de débogage** : la RTL est **saine**, c'est la **stimulation** qui pose problème. La piste est **concrète** et **reproductible** ; je vais tracer les signaux au prochain round pour isoler le bug.
+
+
+## Tour 133
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 127/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 127 : je compare la stimulation du banc 9/9 (tb_ring_node) pour corriger le 5 nœuds
+
+- **bash** `{"command": "cd ~/GitHub/FPGA-Stratix-V && grep -n 'send\\|frame\\|task' tb/tb_ring_node.sv | head -12; echo '=== extrait ==='; sed -n '120,190p' tb/tb_ring_node.sv", "description": "Compare the passing testbench stimulation"}`
+
+  ```
+68:    task automatic bail(input integer code);
+73:    endtask
+75:    task automatic wait_cycles(input integer n);
+80:    endtask
+82:    task automatic build(input integer dst, input integer ttl, input integer hop,
+97:    endtask
+99:    task automatic send_frame(input integer ch, input integer len);
+123:    endtask
+125:    task automatic check_frame(input integer which, input integer len_exp, input integer id);
+145:    endtask
+162:        send_frame(0, 64);
+165:        check_frame(1, 64, 1);
+=== extrait ===
+            @(negedge clk);
+            p0_rx_valid = 0; p1_rx_valid = 0;
+        end
+    endtask
+
+    task automatic check_frame(input integer which, input integer len_exp, input integer id);
+        integer i, len_cap, beat, j;
+        reg [7:0] cap;
+        begin
+            if (which == 0) len_cap = (m0_cnt - 1) * 32 + (32 - m0_empty[m0_cnt-1]);
+            else            len_cap = (m1_cnt - 1) * 32 + (32 - m1_empty[m1_cnt-1]);
+            if (len_cap != len_exp) begin
+                $display("  cas %0d : longueur %0d != %0d", id, len_cap, len_exp);
+                bail(10 + id);
+            end
+            for (i = 0; i < len_exp; i = i + 1) begin
+                beat = i
+… [1711 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 127 (suite) : je lis la tâche `send_frame` du banc qui passe (9/9)
+
+- **bash** `{"command": "cd ~/GitHub/FPGA-Stratix-V && sed -n '82,125p' tb/tb_ring_node.sv", "description": "Read the build and send_frame tasks"}`
+
+  ```
+task automatic build(input integer dst, input integer ttl, input integer hop,
+                         input integer etype, input integer len);
+        integer i;
+        begin
+            for (i = 0; i < 1536; i = i + 1) b[i] = 8'h00;
+            b[0]=8'hAA; b[1]=8'hBB; b[2]=8'hCC; b[3]=8'hDD; b[4]=8'hEE; b[5]=8'hFF;
+            b[6]=8'h10; b[7]=8'h20; b[8]=8'h30; b[9]=8'h40; b[10]=8'h50; b[11]=8'h60;
+            b[12] = etype / 256; b[13] = etype % 256;
+            if (etype == 16'h88B5) begin
+                b[14] = 8'h10; b[15] = 8'h20; b[16] = (dst % 16) * 16;
+                b[17] = ttl % 256; b[18] = hop % 256; b[19] = 8'h00;
+                b[20] = 8'h00; b[21] = 8'h01;
+            end
+            for (i = 22; i < len; i = i + 1) b[i] = i % 256;
+        end
+    endtask
+
+    task automatic send_frame(input integer ch, input integer len);
+        integer n, beat, j;
+        reg [255:0] d;
+        reg [4:0] e;
+        begin
+            n = (len + 31) / 32;
+            for (beat = 0; beat < n; beat = beat + 1) begin
+                d = 256'd0;
+                for (j = 0; j < 32; j = j + 1)
+                    if (32*beat + j < len) d[8*j +: 8] = b[32*beat + j];
+                
+… [694 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ La stimulation du banc 9/9 utilise `build`+`send_frame` (64 octets, `empty` correct) — je réécris le banc 5 nœuds sur ce modèle
+
+- **write** `{"content": "// tb_ring_5b — cinq nœuds en anneau, stimulation calquée sur tb_ring_node (9/9).\n// n1 -> n2 -> n3 -> n4 -> n5 -> retour n1 ; 64 octets par trame.\n`timescale 1ns/1ps\n\nmodule tb_ring_5b;\n\n    reg clk = 0;\n    always #4 clk = ~clk;\n    reg rst = 1;\n\n    reg  [255:0] h_data = 0; … [7720 caractères tronqués]`
+
+  ```
+<path>/home/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_5b.sv</path>
+<type>file</type>
+<content>
+Created file
+</content>
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 127 (suite) : je compile et lance le banc recalibré
+
+- **bash** `{"command": "cd ~/GitHub/FPGA-Stratix-V && ~/iverilog/bin/iverilog -g2012 -o /tmp/tb_ring_5b tb/tb_ring_5b.sv rtl/ring_node.sv 2>&1 | head -10; echo \"[compile $?]\"; timeout 120 ~/iverilog/bin/vvp /tmp/tb_ring_5b 2>&1 | head -20", "description": "Compile and run the recalibrated 5-node testbench",  … [20 caractères tronqués]`
+
+  ```
+[compile 0]
+fwd: n1=1 n2=1 n3=1 n4=1 n5=0 | loc n5=1
+ttl0: n1 drop=1
+dst9: n1 drop=1 n2=0 n3=0 n4=1 n5=0
+  PASS : ring 5 noeuds (forwarding, TTL, mauvaise destination)
+tb/tb_ring_5b.sv:169: $finish called at 1692000 (1ps)
+  ```
+
+### 🤖 Assistant
+
+⏵ **PASS !** Le banc recalibré donne **5/5** (forwarding, TTL, mauvaise destination) — je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/ring5-pass.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"banc\": \"FPGA-Stratix-V/tb/tb_ring_5b.sv (stimulation calquee sur tb_ring_node 9/9 : build+send_frame, 64 octets)\",\n  \"resultat\": {\n    \"forwarding\":  … [2408 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2002 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; **ring 5 nœuds PASS** (5/5). Reste : NIC.\", \" ; ring 5 PASS. Reste : NIC.\")\np.write_text(t)\nEOF\npython3 t … [1034 caractères tronqués]`

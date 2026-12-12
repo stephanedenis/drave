@@ -92,7 +92,7 @@
 | 16:29 | `e7bc28c4a` | A5.4 — ligne d'etat corrigee : STATUS/DATA 0x104 -> DATA 0x2840 |
 | 16:34 | `bd0794792` | A5.4 — aucun outil local pour le generateur d'horloge IDT8NxQ001 |
 | 16:39 | `ba3b0bfe9` | A5.4 — banc ring 5 noeuds en anneau : 3/5 controles passent |
-| 16:45 | `9e79b7f8d` | A5.4 — logique de decision de ring_node : champs et priorites |
+| 16:45 | `eec23c5e5` | A5.4 — logique de decision de ring_node : champs et priorites |
 
 ## Le récit de la journée (écrit à la main)
 

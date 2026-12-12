@@ -50,7 +50,7 @@
 | 15:41 | `55c62d032` | A5.4 — le refclk est correctement cable et contraint (clk_ref_clk = CLK_QSFP, 1,551 ns) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 | 15:55 | `40d55534e` | A5.4 — 0x2840 introuvable dans le RTL local (valeur interne du PMA) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+9) |
 | 16:02 | `46c3c6329` | A5.4 — la page TX PHY Address Map (732147) redirige vers corpredirect (anti-bot) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+11) |
-| 16:45 | `9e79b7f8d` | A5.4 — logique de decision de ring_node : champs et priorites | `en-cours.md`, `README.md`, `distribue.md` (+11) |
+| 16:45 | `eec23c5e5` | A5.4 — logique de decision de ring_node : champs et priorites | `en-cours.md`, `README.md`, `distribue.md` (+11) |
 
 ## Chiffres du jour
 
