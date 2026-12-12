@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-11",
+  "source": "intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/alt_e40_e_reco/alt_e40_e_reco/ (RTL en clair)",
+  "fichiers": ["alt_xcvr_reconfig.sv (top)", "sv_xcvr_reconfig_mif.sv (MIF)", "alt_xcvr_reconfig_pll.sv", "alt_xcvr_reconfig_analog.sv", "alt_xcvr_reconfig_cal_seq.sv", "alt_xreconf_uif.sv", "plain_files.txt (liste des fichiers en clair)"],
+  "protocole": {
+    "reconfig_mgmt": "adresse 7 bits, read/write, readdata 32, waitrequest ; decodage par les bits hauts (r_decode[i] = address[6:width_awa] == i) ; waitrequest = wmgmt_waitrequest[arb_count-1]",
+    "XR_STATUS_OFST": "offset de statut comparé aux bits bas de l'adresse",
+    "mif": "sv_xcvr_reconfig_mif : slave Avalon 3 bits (mif_reconfig_address), readdata, waitrequest, done ; interface PLL (busy/err/go/type/lch 10 bits/data 4 bits)"
+  },
+  "constat": "le controleur n'est pas une boite noire : son RTL est en clair et montre que reconfig_mgmt est un bus decode (plusieurs esclaves) avec un arbitre, et que la MIF a un espace d'adressage de 3 bits",
+  "interpretation": "nos acces 0x61/0x63/0x22 visent peut-etre un esclave qui n'est pas celui attendu (le decodage par bits hauts) ; la MIF (3 bits) est distincte",
+  "suite": "lire le decodeur (width_awa, XR_STATUS_OFST, la table des esclaves) et la MIF (3 bits) pour construire un acces correct"
+}

@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **934 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **935 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -832,6 +832,7 @@
 | [rapport-re-test-produit.md](rapport-re-test-produit.md) | B13 — re-test produit : 50 textes libres, la vue linéaire supprime les chevauchements |
 | [rapport-recal-pma.md](rapport-recal-pma.md) | Recalibration PMA via le reconfig : le FSM tourne, `tls = 0` inchangé |
 | [rapport-recherche-quotidien.md](rapport-recherche-quotidien.md) | La bibliothèque interrogeable — 16 278 textes, MRR 0,7617 (Phase A) |
+| [rapport-reco-rtl.md](rapport-reco-rtl.md) | Le RTL du contrôleur de reconfiguration est en clair — le protocole `reconfig_mgmt` décodé |
 | [rapport-reconfig-chemin.md](rapport-reconfig-chemin.md) | Le `user_reconfig_access` est un passe-plat + arbitre — le chemin MIF reste à corriger |
 | [rapport-reconfig-doc.md](rapport-reconfig-doc.md) | Le guide du contrôleur de reconfiguration reste inaccessible |
 | [rapport-reconfig-mif.md](rapport-reconfig-mif.md) | Les MIF de reconfiguration du Qsys : séquence d'opcodes, pas accès registre |

@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 30.5 h |
-| Tours | 45 |
-| Messages | 723 |
-| Appels d'outils | 672 |
+| Durée | 30.6 h |
+| Tours | 46 |
+| Messages | 733 |
+| Appels d'outils | 680 |
 | Fichiers touchés | 13 |
-| Commandes | 575 |
+| Commandes | 583 |
 | Sous-agents | 0 |
-| Commits | 75 |
+| Commits | 77 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -113,6 +113,8 @@
 **Tour 44** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 45** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 46** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -1703,7 +1705,43 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 
 **Synthèse produite :**
 
-⏵ Les docs Intel/manualzz sont bloqués (403/Cloudflare) ; je consigne ce négatif et la piste locale (`sopcinfo`)
+⏵ Round 41 : les **guides du contrôleur de reconfiguration restent inaccessibles** (403/Cloudflare)
+
+**Les trois tentatives** :
+
+| source | résultat |
+|---|---|
+| `intel.com/.../654667.pdf` | **403** (HTML 421 octets) |
+| `cdrdv2.intel.com/.../654667` | HTML **anti-bot** |
+| `manualzz.com` (guide PHY) | **403 Cloudflare** |
+
+**Aucun guide n'a pu être lu** — les trois échouent de façon cohérente (anti-bot, pas une erreur de frappe).
+
+**Ce qui reste disponible localement**, et qui contient déjà beaucoup :
+- le **`.sopcinfo`** du Qsys (les paramètres des composants, dont le contrôleur) ;
+- le **RTL généré** (`sv_reconfig_bundle_*`, en clair) ;
+- les **MIF** (`channel` 164 mots, `atxpll` 12, `map` 128) — déjà décodées aux rounds 37-40.
+
+**La suite** : inspecter le **`.sopcinfo`** du e40 pour les paramètres du contrôleur (le MIF, les groupes), ou chercher un **autre miroir** du guide 654667. Si aucun guide n'est accessible, les fichiers locaux (séquence + carte) suffisent peut-être à rejouer la configuration.
+
+**Commité** (`88301237b`, amendé pour les compteurs) : fiche, JSON, backlog, roadmap, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** — la documentation est bloquée, mais les fichiers générés par le Qsys sont une source d'information équivalente, et c'est là que se trouve la clé du réveil du PMA.
+
+### Tour 46 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*8 appels d'outils.* Actions notables :
+
+- bash — Locate the definition of the alt_e40_e_reco module
+- bash — Find the reconfig controller IP location
+- bash — Inspect the reconfig controller RTL sources
+- bash — Inspect the reconfig_mgmt protocol in the plaintext RTL
+- bash — Write the reconfig RTL fiche and update the state
+- bash — Apply the state update and trim
+- bash — Trim and commit the reconfig RTL discovery
+- bash — Fix the counters and amend
+
+**Synthèse produite :**
+
+⏵ **Protocole trouvé** : `reconfig_mgmt` = 7 bits décodés par bits hauts, MIF = slave 3 bits — je consigne
 
 ## 3. Travail accompli
 
@@ -1767,7 +1805,7 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 535 autres
+- … et 543 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -1990,4 +2028,6 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/guides du contrôleur inaccessibles (403)\./guides inaccessibles (403)./' docs/pilotage/en-cours.
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n 'fichiers / JSON' docs/pilotage/en-cours.md; sed -i 's/| \*\*936\*\* \/ \*\*1420\*\* |/| **937** \
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| \*\*937\*\* \/ \*\*1421\*\* |/| **938** \/ **1422** |/' docs/pilotage/en-cours.md && python3 t
 

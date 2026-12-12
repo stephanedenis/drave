@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (22)
+## Commits du jour (23)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -29,11 +29,12 @@
 | 18:37 | `f0b4f8ded` | A5.4 — user_reconfig_access integre : la lecture retour du loopback est 0 aussi, le MIF est mort au controleur | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+13) |
 | 18:52 | `d5a89c7e6` | A5.4 — la carte de reconfiguration : groupes de 4 mots {opcode, masque, donnee, 0} | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+13) |
 | 18:58 | `e062ebe32` | A5.4 — carte de reconfiguration complete : 32 groupes, dont 24 x 0x3F (canal global) | `en-cours.md`, `README.md`, `distribue.md` (+10) |
-| 19:02 | `88301237b` | A5.4 — les guides du controleur de reconfiguration restent inaccessibles (403/Cloudflare) | `en-cours.md`, `README.md`, `distribue.md` (+11) |
+| 19:02 | `e940a38c0` | A5.4 — les guides du controleur de reconfiguration restent inaccessibles (403/Cloudflare) | `en-cours.md`, `README.md`, `distribue.md` (+11) |
+| 19:10 | `a59358209` | A5.4 — le RTL du controleur de reconfiguration est en clair : reconfig_mgmt 7 bits, MIF 3 bits | `en-cours.md`, `README.md`, `distribue.md` (+11) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 30.5 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 30.6 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -48,6 +49,7 @@
 - [reports/rapport-pcml-25.md](../../reports/rapport-pcml-25.md)
 - [reports/rapport-qsfp-id.md](../../reports/rapport-qsfp-id.md)
 - [reports/rapport-recal-pma.md](../../reports/rapport-recal-pma.md)
+- [reports/rapport-reco-rtl.md](../../reports/rapport-reco-rtl.md)
 - [reports/rapport-reconfig-chemin.md](../../reports/rapport-reconfig-chemin.md)
 - [reports/rapport-reconfig-doc.md](../../reports/rapport-reconfig-doc.md)
 - [reports/rapport-refclk-644.md](../../reports/rapport-refclk-644.md)

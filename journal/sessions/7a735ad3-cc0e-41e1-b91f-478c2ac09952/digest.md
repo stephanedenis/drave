@@ -13869,3 +13869,177 @@ en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n 'fichiers / JSON' docs/pilotage/en-cours.md; sed -i 's/| \\*\\*936\\*\\* \\/ \\*\\*1420\\*\\* |/| **937** \\/ **1421** |/' docs/pilotage/en-cours.md; python3 tools/verifie_en_cours.py 2>&1 | head -2; python3 tools/revue_docum … [229 caractères tronqués]`
+
+  ```
+92:| fichiers / JSON de résultats | **936** / **1420** | `reports/*.md` / `reports/*.json` |
+  en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+ create mode 100644 reports/reconfig-doc.json
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 41 : les **guides du contrôleur de reconfiguration restent inaccessibles** (403/Cloudflare)
+
+**Les trois tentatives** :
+
+| source | résultat |
+|---|---|
+| `intel.com/.../654667.pdf` | **403** (HTML 421 octets) |
+| `cdrdv2.intel.com/.../654667` | HTML **anti-bot** |
+| `manualzz.com` (guide PHY) | **403 Cloudflare** |
+
+**Aucun guide n'a pu être lu** — les trois échouent de façon cohérente (anti-bot, pas une erreur de frappe).
+
+**Ce qui reste disponible localement**, et qui contient déjà beaucoup :
+- le **`.sopcinfo`** du Qsys (les paramètres des composants, dont le contrôleur) ;
+- le **RTL généré** (`sv_reconfig_bundle_*`, en clair) ;
+- les **MIF** (`channel` 164 mots, `atxpll` 12, `map` 128) — déjà décodées aux rounds 37-40.
+
+**La suite** : inspecter le **`.sopcinfo`** du e40 pour les paramètres du contrôleur (le MIF, les groupes), ou chercher un **autre miroir** du guide 654667. Si aucun guide n'est accessible, les fichiers locaux (séquence + carte) suffisent peut-être à rejouer la configuration.
+
+**Commité** (`88301237b`, amendé pour les compteurs) : fiche, JSON, backlog, roadmap, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** — la documentation est bloquée, mais les fichiers générés par le Qsys sont une source d'information équivalente, et c'est là que se trouve la clé du réveil du PMA.
+
+
+## Tour 46
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 42/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 42 : je cherche où est défini le module `alt_e40_e_reco` (le contrôleur) dans l'installation
+
+- **bash** `{"command": "grep -rln 'module alt_e40_e_reco' ~/fpga-work ~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g 2>/dev/null | head -5; echo '--- dans le e40 ---'; find ~/fpga-work/e40 -name '*.v' -o -name '*.sv' 2>/dev/null | xargs grep -ln 'alt_e40_e_reco' 2>/dev/null | head -5", "description": "Locate the  … [62 caractères tronqués]`
+
+  ```
+/home/stephane/fpga-work/e40/db/ring_top.map.qmsg
+/home/stephane/fpga-work/ring/db/ring_top.map.qmsg
+/home/stephane/fpga-work/e40p0/db/ring_top.map.qmsg
+/home/stephane/fpga-work/e40p0b/db/ring_top.map.qmsg
+/home/stephane/fpga-work/e40p0c/db/ring_top.map.qmsg
+--- dans le e40 ---
+/home/stephane/fpga-work/e40/ring_top.v
+  ```
+
+- **bash** `{"command": "grep -rn 'alt_e40_e_reco' ~/fpga-work/e40/e40/synthesis/ 2>/dev/null | head -5; echo '--- reco dans le ip ---'; find ~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g -name '*reco*' 2>/dev/null | head -5; echo '--- dans quartus ---'; find ~/intelFPGA/21.1/quartus -maxdepth 3 -name '*xcvr_reco … [110 caractères tronqués]`
+
+  ```
+--- reco dans le ip ---
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/100gbe/example/common/alt_e100_e_reco
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/100gbe/example/common/alt_e100_e_reco/alt_e100_e_reco
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/100gbe/example/common/alt_e100_e_reco/alt_e100_e_reco/alt_xcvr_reconfig_soc.sv
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/100gbe/example/common/alt_e100_e_reco/alt_e100_e_reco/alt_xcvr_reconfig_offset_cancellation.sv
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/100gbe/example/common/alt_e100_e_reco/alt_e100_e_reco/alt_xreconf_analog_ctrlsm.sv
+--- dans quartus ---
+  ```
+
+### 🤖 Assistant
+
+⏵ **Trouvé : le contrôleur de reconfiguration est en RTL clair** (`alt_e40_e_reco/`, comme le 100G) — j'inspecte
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/alt_e40_e_reco; ls $D 2>/dev/null; echo '--- fichiers ---'; find $D -maxdepth 2 -name '*.sv' -o -maxdepth 2 -name '*.v' -o -maxdepth 2 -name '*.qsys' 2>/dev/null | head -20; echo '--- reconfig_mgmt/MIF ---'; grep -rln 'r … [108 caractères tronqués]`
+
+  ```
+alt_e40_e_reco
+alt_e40_e_reco.qip
+alt_e40_e_reco.v
+--- fichiers ---
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/alt_e40_e_reco/alt_e40_e_reco/alt_xcvr_resync.sv
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/alt_e40_e_reco/alt_e40_e_reco/alt_arbiter_acq.sv
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/alt_e40_e_reco/alt_e40_e_reco/alt_xcvr_reconfig_soc.sv
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/alt_e40_e_reco/alt_e40_e_reco/alt_xcvr_reconfig_offset_cancellation.sv
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/alt_e40_e_reco/alt_e40_e_reco/alt_xreconf_analog_ctrlsm.sv
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/alt_e40_e_reco/alt_e40_e_reco/alt_xcvr_reconfig_cpu_id_router_001.sv
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/alt_e40_e_reco/alt_e40_e_reco/alt_xcvr_reconfig_dcd_datapath.sv
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/alt_e40_e_reco/alt_e40_e_reco/alt_xcvr_reconfig_dcd_get_sum.sv
+/home/stephane/intelFPGA/21.1
+… [2812 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **Le RTL du contrôleur est en clair** (`alt_xcvr_reconfig.sv`, `sv_xcvr_reconfig_mif.sv`) — j'inspecte le protocole `reconfig_mgmt`
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/alt_e40_e_reco/alt_e40_e_reco; grep -n 'reconfig_mgmt' $D/alt_xcvr_reconfig.sv | head -12; echo '--- mif head ---'; head -50 $D/sv_xcvr_reconfig_mif.sv | sed -n '25,50p'; echo '--- plain files ---'; head -10 $D/plain_fil … [94 caractères tronqués]`
+
+  ```
+50:  input  wire [6:0]  reconfig_mgmt_address,
+51:  output wire        reconfig_mgmt_waitrequest,
+52:  input  wire        reconfig_mgmt_read,
+53:  output wire [31:0] reconfig_mgmt_readdata,
+54:  input  wire        reconfig_mgmt_write,
+55:  input  wire [31:0] reconfig_mgmt_writedata,
+175:  // Decoder for multiple slaves of reconfig_mgmt interface
+229:    assign r_decode[i] = (reconfig_mgmt_address[6:width_awa] == i);
+231:    // reconfig_mgmt output generation is muxing of decoded slave output
+254:  assign reconfig_mgmt_readdata    = (reconfig_mgmt_address[width_awa-1:0] == XR_STATUS_OFST) ?
+258:  //assign reconfig_mgmt_readdata    = wmgmt_readdata[arb_count-1];
+259:  assign reconfig_mgmt_waitrequest = wmgmt_waitrequest[arb_count-1];
+--- mif head ---
+input wire reset,
+
+////////////////////////////////
+// User Avalon Slave interface
+// User input MM slave
+input wire [2:0]    mif_reconfig_address,             
+input wire [31:0]   mif_reconfig_writedata,
+input wire          mif_reconfig_write,
+input wire          mif_reconfig_read,
+
+// User output MM slave
+output wire [31:0]  mif_reconfig_readdata,      
+output wire         mif_reconfig_waitrequest,
+output wire         mif_reconfig_done
+… [622 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **Protocole trouvé** : `reconfig_mgmt` = 7 bits décodés par bits hauts, MIF = slave 3 bits — je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/reco-rtl.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"source\": \"intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/alt_e40_e_reco/alt_e40_e_reco/ (RTL en clair)\",\n  \"fichiers\": [\"alt_xcvr_reconfi … [5593 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "<stdin>", line 4, in repl
+AssertionError: absent docs/pilotage/en-cours.md: 'les guides inaccessibles (403) ; fichiers locaux s'
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nold = \"guides inaccessibles (403).\"\nassert old in t, \"absent\"\nt = t.replace(old, \"guides inaccessibles ; le RTL du contrôle … [451 caractères tronqués]`
+
+  ```
+en-cours · 2004 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"le Qsys génère des **séquences MIF** et une **carte par masque**\", \"le Qsys génère **séquences MIF** et **carte  … [1357 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+     · compteurs : en-cours.md dit 1421 JSON, le disque en a 1422
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 a59358209] A5.4 — le RTL du controleur de reconfiguration est en clair : reconfig_mgmt 7 bits, MIF 3 bits
+ 14 files changed, 279 insertions(+), 20 deletions(-)
+ create mode 100644 reports/rapport-reco-rtl.md
+ create mode 100644 reports/reco-rtl.json
+a59358209 A5.4 — le RTL du controleur de reconfiguration est en clair : reconfig_mgmt 7 bits, MIF 3 bits
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| \\*\\*937\\*\\* \\/ \\*\\*1421\\*\\* |/| **938** \\/ **1422** |/' docs/pilotage/en-cours.md && python3 tools/verifie_en_cours.py 2>&1 | head -2; python3 tools/revue_documentation.py 2>&1 | tail -1; git add docs/pilotage/e … [178 caractères tronqués]`
