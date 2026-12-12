@@ -14893,3 +14893,106 @@ cc7b0a837 A5.4 — la MIF est un flux d'enregistrements (SOM/type/data/EOM), pas
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**MIF = flux d'enregistrements**, pas des registres — rejouer la séquence.\", \"**MIF = flux d'enregistrements** — … [297 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ create mode 100644 reports/rapport-mif-protocole.md
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 49 : **la MIF est un flux d'enregistrements**, pas un espace de registres — l'explication des zéros
+
+**La structure révélée** (`sv_xcvr_reconfig_mif_avmm.sv`) : une machine à états Avalon —
+
+| état | rôle |
+|---|---|
+| `AV_IDLE` | attente |
+| **`AV_RD_HDR`** | lecture de l'**en-tête** depuis le stream |
+| **`AV_DEC_HDR`** | décodage de l'**opcode** |
+| **`AV_RD_DATA`** | lecture de la **donnée** |
+| `AV_WF_DONE` | attente de fin |
+
+**Les opcodes** : `SOM=0x1` (start), `TYPE=0x2`, `EOM=0x1F` (end), `RC=0x3` (refclk), `CGB=0x4`. **Les types** : DUPLEX, TXPLL, RX_CHN, TX_CHN, ATX_PLL. **Les champs** : `len`, `addr` (11 bits), `data` (16 bits), `op_data`.
+
+**L'explication des zéros** : la MIF **n'est pas un espace de registres adressés** — c'est un **flux d'enregistrements** que le contrôleur lit via `stream_address`/`stream_readdata`/`stream_waitrequest`. Nos lectures d'adresses 0-3 rendent 0 parce que l'interface attend **une séquence** (les fichiers `channel.mif`/`atxpll.mif`), pas des adresses. Et les **opcodes `SOM`/`EOM` sont exactement ceux** des MIF décodées aux rounds 37-38 : tout se recoupe.
+
+**La suite** :
+1. **rejouer la séquence** du `channel.mif` (164 mots) via l'interface stream ;
+2. **tracer** le chemin `reconfig_mif_*` (32 bits) → `stream_*` (11 bits) dans le RTL ;
+3. **ou** attaquer l'accès **basic/direct** (`enable_direct=1`).
+
+**Commité** (`cc7b0a837`, amendé) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** — le protocole MIF est enfin compris, et la voie vers le PMA est tracée : **on ne lit pas des registres, on rejoue une séquence**.
+
+
+## Tour 54
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 50/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 50 : je trace le chemin `mif_reconfig_*` → `stream_*` dans le `sv_xcvr_reconfig_mif.sv`
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; grep -n 'mif_reconfig_address\\|mif_reconfig_read\\|mif_stream_address\\|mif_stream_read\\|stream_address\\|mif_base_addr' $D/sv_xcvr_reconfig_mif.sv | head -20; echo '--- user/stream ---'; sed -n '130,175p' $D/sv_xcvr_reconfig_mif.sv", "descriptio … [40 caractères tronqués]`
+
+  ```
+30:input wire [2:0]    mif_reconfig_address,             
+33:input wire          mif_reconfig_read,
+36:output wire [31:0]  mif_reconfig_readdata,      
+56:output wire [31:0]  mif_stream_address,   
+57:output wire         mif_stream_read,
+61:input  wire [15:0]  mif_stream_readdata,                         
+67:output wire [2:0]   mif_base_address,   
+105:wire [31:0] mif_base_addr;
+137:    .user_reconfig_address(mif_reconfig_address),
+140:    .user_reconfig_read(mif_reconfig_read),
+141:    .user_reconfig_readdata(mif_reconfig_readdata),
+187:    .mif_base_addr      (mif_base_addr),
+238:    .stream_address     (mif_stream_address),   
+239:    .stream_read        (mif_stream_read),
+241:    .stream_readdata    (mif_stream_readdata),
+244:    .mif_base_addr      (mif_base_addr),
+276:  assign mif_stream_address = 32'd0;
+277:  assign mif_stream_read    = 1'd0;
+319:   .reconfig_address_base          (mif_base_address),
+--- user/stream ---
+    .RECONFIG_USER_DATA_WIDTH(32),
+    .RECONFIG_USER_ENABLE_CTRL(1),
+    .RECONFIG_USER_OFFSET_WIDTH(12)
+ ) 
+inst_xreconf_uif (
+    .reconfig_clk(reconfig_clk),
+    .reset(reset),
+    .user_reconfig_address(mif_reconfig_address),
+    .user_reconfig_writedata
+… [1434 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **Le chemin réel est l'UIF** (adresse/offset/mode/go), pas le stream (tiré à 0) — je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/mif-uif.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco/sv_xcvr_reconfig_mif.sv (RTL en clair)\",\n  \"chemin\": {\n    \"mif_reconfig_*\": \"adresse 3 bits -> inst_xreconf_ui … [4461 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2010 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '53p' docs/pilotage/en-cours.md | cut -c1-700", "description": "Read the A5.4 paragraph for trimming"}`
+
+  ```
+**A5.4 — refclk 644 vivant (11/12).** e40 : **tls=0**, 3 standards ; **MIF morte** ; Qsys : **séquences** et **carte** ; 125 MHz morte ; **`enable_mif=0`**, **`reconfig_mif_read=0`** ; **wrapper édité**, MIF **active** (build OK) ; **MIF = flux d'enregistrements** ; le chemin utilisateur est l'**UIF** (offset 12 bits), le stream est tiré à 0. Reste : NIC, AOC, 9/9, 4/4.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**wrapper édité**, MIF **active** (build OK) ; **MIF = flux d'enregistrements** ; le chemin utilisateur est l'**UI … [1485 caractères tronqués]`

@@ -8,13 +8,13 @@
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
 | Durée | 31.6 h |
-| Tours | 53 |
-| Messages | 783 |
-| Appels d'outils | 716 |
+| Tours | 54 |
+| Messages | 789 |
+| Appels d'outils | 720 |
 | Fichiers touchés | 13 |
-| Commandes | 619 |
+| Commandes | 623 |
 | Sous-agents | 0 |
-| Commits | 88 |
+| Commits | 89 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -129,6 +129,8 @@
 **Tour 52** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 53** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 54** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -1985,7 +1987,41 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 
 **Synthèse produite :**
 
-⏵ **Le protocole MIF est un flux d'enregistrements** (SOM/type/data/EOM), pas des registres — la révélation du round
+⏵ Round 49 : **la MIF est un flux d'enregistrements**, pas un espace de registres — l'explication des zéros
+
+**La structure révélée** (`sv_xcvr_reconfig_mif_avmm.sv`) : une machine à états Avalon —
+
+| état | rôle |
+|---|---|
+| `AV_IDLE` | attente |
+| **`AV_RD_HDR`** | lecture de l'**en-tête** depuis le stream |
+| **`AV_DEC_HDR`** | décodage de l'**opcode** |
+| **`AV_RD_DATA`** | lecture de la **donnée** |
+| `AV_WF_DONE` | attente de fin |
+
+**Les opcodes** : `SOM=0x1` (start), `TYPE=0x2`, `EOM=0x1F` (end), `RC=0x3` (refclk), `CGB=0x4`. **Les types** : DUPLEX, TXPLL, RX_CHN, TX_CHN, ATX_PLL. **Les champs** : `len`, `addr` (11 bits), `data` (16 bits), `op_data`.
+
+**L'explication des zéros** : la MIF **n'est pas un espace de registres adressés** — c'est un **flux d'enregistrements** que le contrôleur lit via `stream_address`/`stream_readdata`/`stream_waitrequest`. Nos lectures d'adresses 0-3 rendent 0 parce que l'interface attend **une séquence** (les fichiers `channel.mif`/`atxpll.mif`), pas des adresses. Et les **opcodes `SOM`/`EOM` sont exactement ceux** des MIF décodées aux rounds 37-38 : tout se recoupe.
+
+**La suite** :
+1. **rejouer la séquence** du `channel.mif` (164 mots) via l'interface stream ;
+2. **tracer** le chemin `reconfig_mif_*` (32 bits) → `stream_*` (11 bits) dans le RTL ;
+3. **ou** attaquer l'accès **basic/direct** (`enable_direct=1`).
+
+**Commité** (`cc7b0a837`, amendé) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** — le protocole MIF est enfin compris, et la voie vers le PMA est tracée : **on ne lit pas des registres, on rejoue une séquence**.
+
+### Tour 54 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Trace the MIF user to stream path
+- bash — Write the MIF UIF path fiche and update the state
+- bash — Read the A5.4 paragraph for trimming
+- bash — Trim and commit the MIF UIF path
+
+**Synthèse produite :**
+
+⏵ **Le chemin réel est l'UIF** (adresse/offset/mode/go), pas le stream (tiré à 0) — je consigne
 
 ## 3. Travail accompli
 
@@ -2049,7 +2085,7 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 579 autres
+- … et 583 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -2283,6 +2319,7 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 

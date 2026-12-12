@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **942 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **943 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -361,6 +361,7 @@
 | [rapport-mif-protocole.md](rapport-mif-protocole.md) | La MIF est un flux d'enregistrements (SOM/type/data/EOM), pas un espace de registres |
 | [rapport-mif-sections.md](rapport-mif-sections.md) | Le MIF canal couvre PMA et PCS (dont PCS10G) — une séquence, pas des registres |
 | [rapport-mif-tie.md](rapport-mif-tie.md) | Le e40 inclut le QIP de l'IP ; `reconfig_mif_read` est tiré à 0 dans le RTL |
+| [rapport-mif-uif.md](rapport-mif-uif.md) | Le chemin MIF réel est l'UIF (offset 12 bits + mode), pas le stream (tiré à 0) |
 | [rapport-mif-wrapper.md](rapport-mif-wrapper.md) | Le wrapper du contrôleur confirme : `enable_mif(0)` et ports MIF terminés |
 | [rapport-mif-zero.md](rapport-mif-zero.md) | MIF du contrôleur : PLL locked 0, signal detect 0 — le PMA ne verrouille pas |
 | [rapport-minimal.md](rapport-minimal.md) | Drave — test de principe : modèle minimal en ternaire / multi-bits |

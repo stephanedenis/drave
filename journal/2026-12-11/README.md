@@ -78,7 +78,7 @@
 | 19:28 | `99d1f6897` | A5.4 — wrapper local edite : enable_mif(1) et ports MIF connectes |
 | 19:50 | `ea2c5414c` | A5.4 — MIF activee (build OK) : la lecture de l'adresse 0 rend 0 |
 | 20:03 | `774370eaf` | A5.4 — les quatre premieres adresses MIF rendent 0 : protocole a inspecter |
-| 20:06 | `cc7b0a837` | A5.4 — la MIF est un flux d'enregistrements (SOM/type/data/EOM), pas un espace de registres |
+| 20:06 | `59029ccc5` | A5.4 — la MIF est un flux d'enregistrements (SOM/type/data/EOM), pas un espace de registres |
 
 ## Le récit de la journée (écrit à la main)
 

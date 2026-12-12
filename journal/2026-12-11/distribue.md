@@ -27,7 +27,7 @@
 | 18:41 | `125ade9a7` | A5.4 — les MIF de reconfiguration du Qsys : sequences d'opcodes, pas registres adressables | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+13) |
 | 18:48 | `1108b4e9a` | A5.4 — sections du MIF canal : PMA et PCS (dont PCS10G), une sequence complete pas des registres | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+9) |
 | 20:03 | `774370eaf` | A5.4 — les quatre premieres adresses MIF rendent 0 : protocole a inspecter | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
-| 20:06 | `cc7b0a837` | A5.4 — la MIF est un flux d'enregistrements (SOM/type/data/EOM), pas un espace de registres | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
+| 20:06 | `59029ccc5` | A5.4 — la MIF est un flux d'enregistrements (SOM/type/data/EOM), pas un espace de registres | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
 
 ## Sessions actives ce jour
 

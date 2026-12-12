@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-11",
+  "source": "alt_e40_e_reco/alt_e40_e_reco/sv_xcvr_reconfig_mif.sv (RTL en clair)",
+  "chemin": {
+    "mif_reconfig_*": "adresse 3 bits -> inst_xreconf_uif (alt_xreconf_uif) : user_reconfig_address/read/write/readdata/waitrequest/done",
+    "uif": "uif_addr_offset (12 bits), uif_mode (0=read), uif_logical_ch_addr, uif_go, uif_readdata, uif_busy",
+    "mif_ctrl": "sv_xcvr_reconfig_mif_ctrl (uif + stream)",
+    "stream": "mif_stream_address/read : TIRES A 0 (lignes 276-277) — le stream n'est pas le chemin utilise",
+    "base": "mif_base_address / mif_base_addr (32 bits)"
+  },
+  "constat": "l'interface utilisateur MIF (mif_reconfig_*) passe par l'UIF (alt_xreconf_uif) avec un offset de 12 bits et un mode read/write, pas par le stream (tire a 0)",
+  "interpretation": "nos lectures d'adresses 0-3 rendent 0 parce que le vrai chemin est l'UIF (offset 12 bits + controle go/mode) ; l'adresse 3 bits ne suffit pas",
+  "suite": "lire alt_xreconf_uif.sv (protocole user_reconfig_* : offset, mode, go, readdata) pour construire le bon acces"
+}
