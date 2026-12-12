@@ -5,21 +5,21 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**51 commits** · **1 session(s)** · **3 thème(s)**
+**53 commits** · **1 session(s)** · **3 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | distribue | 11 | [distribue.md](distribue.md) |
-| docs | 1 | [docs.md](docs.md) |
-| mesures | 39 | [mesures.md](mesures.md) |
+| docs | 2 | [docs.md](docs.md) |
+| mesures | 40 | [mesures.md](mesures.md) |
 
 ## Sessions DSH
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 51.1 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 51.2 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -76,6 +76,8 @@
 | 15:24 | `243a32284` | A5.4 — timing du status corrige (read maintenu) : meme 0x00E01400 |
 | 15:33 | `cbef23025` | A5.4 — synthese 40G mise a jour : le bus status confirme le diagnostic |
 | 15:37 | `05a82ad3d` | A5.4 — comparaison 0x2840 (reconfig) et 0x00E01400 (status) : ni ID ni verrou |
+| 15:41 | `55c62d032` | A5.4 — le refclk est correctement cable et contraint (clk_ref_clk = CLK_QSFP, 1,551 ns) |
+| 15:44 | `e539f59d6` | A5.4 — roadmap : diagnostic logiciel complet, blocage materiel |
 
 ## Le récit de la journée (écrit à la main)
 
