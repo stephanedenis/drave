@@ -14750,3 +14750,146 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-mif-4addr.md reports/mif-4addr.json reports/INDEX.m … [802 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 774370eaf] A5.4 — les quatre premieres adresses MIF rendent 0 : protocole a inspecter
+ 15 files changed, 206 insertions(+), 23 deletions(-)
+ create mode 100644 reports/mif-4addr.json
+ create mode 100644 reports/rapport-mif-4addr.md
+774370eaf A5.4 — les quatre premieres adresses MIF rendent 0 : protocole a inspecter
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 48 : les **quatre premières adresses MIF rendent 0** — le protocole reste à inspecter
+
+**La mesure** : le design lit séquentiellement les adresses MIF **0, 1, 2, 3** et expose les valeurs (VIR 1-3) :
+
+| lecture | valeur |
+|---|---|
+| statut (VIR 0) | `0xA5A50004` |
+| adresse 0 | `0x00000000` |
+| adresse 1 | `0x00000000` |
+| adresse 2 | `0x00000000` |
+
+**Ce qui est acquis** : le build passe avec la MIF activée (`enable_mif(1)`, ports connectés, QIP local) — le chemin est **synthétisé** — et le statut est inchangé.
+
+**L'interprétation** : ce n'est pas une adresse isolée qui serait vide — **les quatre** rendent 0. Deux hypothèses :
+1. l'**espace MIF est vide/non initialisé** sans séquence préalable (le flux MIF est une **machine à états**, pas une mémoire de registres) ;
+2. le **protocole** (`read` maintenu ? `waitrequest` ? timing du `readdata` ?) diffère de notre FSM.
+
+**La suite** : inspecter **`sv_xcvr_reconfig_mif.sv`** (le protocole `read`/`waitrequest`/`readdata`) et `sv_xcvr_reconfig_mif_avmm.sv`, comparer avec notre FSM — ou, si le flux MIF est une **séquence**, rejouer la séquence générée (rounds 37-38) plutôt que des lectures de registres.
+
+**Commité** (`774370eaf`) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** — l'activation de la MIF est un progrès réel (le chemin existe dans le bitstream), il reste à parler son protocole.
+
+
+## Tour 53
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 49/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 49 : j'inspecte le protocole de lecture du `sv_xcvr_reconfig_mif.sv` (readdata/waitrequest/done)
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; grep -n 'readdata\\|waitrequest\\|mif_done\\|state\\|read' $D/sv_xcvr_reconfig_mif.sv | head -25; echo '--- avmm ---'; head -40 $D/sv_xcvr_reconfig_mif_avmm.sv 2>/dev/null | tail -25", "description": "Inspect the MIF read protocol"}`
+
+  ```
+33:input wire          mif_reconfig_read,
+36:output wire [31:0]  mif_reconfig_readdata,      
+37:output wire         mif_reconfig_waitrequest,
+57:output wire         mif_stream_read,
+60:input  wire         mif_stream_waitrequest, 
+61:input  wire [15:0]  mif_stream_readdata,                         
+70:output wire         mif_base_read,                          
+73:input wire [31:0]   mif_base_readdata,         
+74:input wire          mif_base_waitrequest,   
+85:wire [31:0] uif_readdata;
+96:wire [31:0] ctrl_phreaddata;
+98:wire [31:0] ctrl_readdata;
+101:wire        ctrl_waitrequest;
+140:    .user_reconfig_read(mif_reconfig_read),
+141:    .user_reconfig_readdata(mif_reconfig_readdata),
+142:    .user_reconfig_waitrequest(mif_reconfig_waitrequest),
+152:    .uif_readdata(uif_readdata),// from data control logic
+153:    .uif_phreaddata(ctrl_phreaddata),// from cif logic             
+175:    .uif_mode               (uif_mode),            // 0=read; 1=write;
+180:    .uif_rdata              (uif_readdata),  // data out
+209:    .ctrl_opcode   (ctrl_opcode),         // 0=read; 1=write;
+211:    .ctrl_wait     (ctrl_waitrequest),    // transfer in process
+213:    .ctrl_rdata    (ctrl_readdata[31
+… [916 caractères tronqués]
+  ```
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; grep -n 'state\\|start\\|addr\\|readdata\\|waitreq\\|done' $D/sv_xcvr_reconfig_mif_avmm.sv | head -30; echo '--- extrait ---'; sed -n '55,120p' $D/sv_xcvr_reconfig_mif_avmm.sv", "description": "Inspect the MIF avmm engine state machine"}`
+
+  ```
+17:// It receives a start indication from the MIF control block
+44:    output reg [MIF_ADDR_WIDTH - 1:0]   stream_address,   
+48:    input  wire                         stream_waitrequest, 
+49:    input  wire [MIF_DATA_WIDTH - 1:0]  stream_readdata,
+52:    input wire [MIF_ADDR_WIDTH -1:0]    mif_base_addr,
+53:    input wire                          mif_addr_mode,
+55:    input wire                          ctrl_op_done,
+59:    output reg   [MIF_ADDR_LEN-1:0]     av_mif_addr,
+62:    output reg                          av_addr_burst,
+69:    output reg                          av_done
+95:// register addresses
+99:// state machine declarations
+100:reg [2:0]                 av_next_state;
+101:reg [2:0]                 av_state;
+105:reg [MIF_ADDR_LEN-1:0]    mif_rec_addr;      // MIF address field
+126:wire [1:0]                mif_addr_incr;
+130:// Avalon master state machine
+133:// next state logic
+135:    case(av_state)
+138:            av_next_state = AV_RD_HDR;
+140:            av_next_state = AV_IDLE;
+146:            av_next_state = AV_DEC_HDR;
+148:            av_next_state = AV_RD_HDR;
+153:            av_next_state = AV_IDLE;
+154:        //valid start of MIF go to WF state then read th
+… [2819 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **Le protocole MIF est un flux d'enregistrements** (SOM/type/data/EOM), pas des registres — la révélation du round
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/mif-protocole.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco/sv_xcvr_reconfig_mif_avmm.sv (RTL en clair)\",\n  \"opcodes_mif\": {\"OP_SOM\": \"0x1 (start of MIF record)\", \" … [4893 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2003 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**MIF = flux d'enregistrements** (SOM/type/data/EOM), pas des registres — rejouer la séquence.\", \"**MIF = flux d … [1351 caractères tronqués]`
+
+  ```
+en-cours · 2002 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 cc7b0a837] A5.4 — la MIF est un flux d'enregistrements (SOM/type/data/EOM), pas un espace de registres
+ 11 files changed, 244 insertions(+), 16 deletions(-)
+ create mode 100644 reports/mif-protocole.json
+ create mode 100644 reports/rapport-mif-protocole.md
+cc7b0a837 A5.4 — la MIF est un flux d'enregistrements (SOM/type/data/EOM), pas un espace de registres
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**MIF = flux d'enregistrements**, pas des registres — rejouer la séquence.\", \"**MIF = flux d'enregistrements** — … [297 caractères tronqués]`

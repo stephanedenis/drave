@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (18)
+## Commits du jour (20)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -26,16 +26,20 @@
 | 17:03 | `3e50dbdbd` | A5.4 — statut e40 lu (0xA5A50004, tls=0, lf=1) : les deux cartes sans PLL TX ; le VJTAG alterne les registres | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+13) |
 | 18:41 | `125ade9a7` | A5.4 — les MIF de reconfiguration du Qsys : sequences d'opcodes, pas registres adressables | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+13) |
 | 18:48 | `1108b4e9a` | A5.4 — sections du MIF canal : PMA et PCS (dont PCS10G), une sequence complete pas des registres | `A5.4-fpga.md`, `en-cours.md`, `roadmap.md` (+9) |
+| 20:03 | `774370eaf` | A5.4 — les quatre premieres adresses MIF rendent 0 : protocole a inspecter | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
+| 20:06 | `cc7b0a837` | A5.4 — la MIF est un flux d'enregistrements (SOM/type/data/EOM), pas un espace de registres | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 31.5 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 31.6 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
 - [reports/INDEX.md](../../reports/INDEX.md)
 - [reports/rapport-horloge-125m.md](../../reports/rapport-horloge-125m.md)
 - [reports/rapport-idt-relecture.md](../../reports/rapport-idt-relecture.md)
+- [reports/rapport-mif-4addr.md](../../reports/rapport-mif-4addr.md)
+- [reports/rapport-mif-protocole.md](../../reports/rapport-mif-protocole.md)
 - [reports/rapport-mif-sections.md](../../reports/rapport-mif-sections.md)
 - [reports/rapport-nic-etat-ports.md](../../reports/rapport-nic-etat-ports.md)
 - [reports/rapport-reconfig-mif.md](../../reports/rapport-reconfig-mif.md)

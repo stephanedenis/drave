@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 31.5 h |
-| Tours | 52 |
-| Messages | 776 |
-| Appels d'outils | 711 |
+| Durée | 31.6 h |
+| Tours | 53 |
+| Messages | 783 |
+| Appels d'outils | 716 |
 | Fichiers touchés | 13 |
-| Commandes | 614 |
+| Commandes | 619 |
 | Sous-agents | 0 |
-| Commits | 86 |
+| Commits | 88 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -127,6 +127,8 @@
 **Tour 51** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 52** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 53** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -1950,7 +1952,40 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 
 **Synthèse produite :**
 
-⏵ Les 4 adresses MIF rendent 0 — je consigne et j'identifie le protocole à inspecter
+⏵ Round 48 : les **quatre premières adresses MIF rendent 0** — le protocole reste à inspecter
+
+**La mesure** : le design lit séquentiellement les adresses MIF **0, 1, 2, 3** et expose les valeurs (VIR 1-3) :
+
+| lecture | valeur |
+|---|---|
+| statut (VIR 0) | `0xA5A50004` |
+| adresse 0 | `0x00000000` |
+| adresse 1 | `0x00000000` |
+| adresse 2 | `0x00000000` |
+
+**Ce qui est acquis** : le build passe avec la MIF activée (`enable_mif(1)`, ports connectés, QIP local) — le chemin est **synthétisé** — et le statut est inchangé.
+
+**L'interprétation** : ce n'est pas une adresse isolée qui serait vide — **les quatre** rendent 0. Deux hypothèses :
+1. l'**espace MIF est vide/non initialisé** sans séquence préalable (le flux MIF est une **machine à états**, pas une mémoire de registres) ;
+2. le **protocole** (`read` maintenu ? `waitrequest` ? timing du `readdata` ?) diffère de notre FSM.
+
+**La suite** : inspecter **`sv_xcvr_reconfig_mif.sv`** (le protocole `read`/`waitrequest`/`readdata`) et `sv_xcvr_reconfig_mif_avmm.sv`, comparer avec notre FSM — ou, si le flux MIF est une **séquence**, rejouer la séquence générée (rounds 37-38) plutôt que des lectures de registres.
+
+**Commité** (`774370eaf`) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** — l'activation de la MIF est un progrès réel (le chemin existe dans le bitstream), il reste à parler son protocole.
+
+### Tour 53 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*5 appels d'outils.* Actions notables :
+
+- bash — Inspect the MIF read protocol
+- bash — Inspect the MIF avmm engine state machine
+- bash — Write the MIF protocol revelation and update the state
+- bash — Trim and commit the MIF protocol revelation
+- bash — Trim to budget and amend
+
+**Synthèse produite :**
+
+⏵ **Le protocole MIF est un flux d'enregistrements** (SOM/type/data/EOM), pas des registres — la révélation du round
 
 ## 3. Travail accompli
 
@@ -2014,7 +2049,7 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 574 autres
+- … et 579 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -2248,4 +2283,6 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 

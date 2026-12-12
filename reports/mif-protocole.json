@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-11",
+  "source": "alt_e40_e_reco/alt_e40_e_reco/sv_xcvr_reconfig_mif_avmm.sv (RTL en clair)",
+  "opcodes_mif": {"OP_SOM": "0x1 (start of MIF record)", "OP_TYPE": "0x2", "OP_EOM": "0x1F (end of MIF record)", "OP_RC": "0x3 (refclk)", "OP_CGB": "0x4"},
+  "types_fichier": ["DUPLEX (0)", "TXPLL (1)", "RX_CHN (2)", "TX_CHN (3)", "ATX_PLL (4)"],
+  "fsm_avalon": ["AV_IDLE", "AV_RD_HDR (lit l'entete depuis stream)", "AV_DEC_HDR (decode l'opcode)", "AV_RD_DATA (lit la donnee)", "AV_WF_DONE (attend la fin)", "AV_REC_ERR"],
+  "champs_record": ["mif_rec_len", "mif_rec_addr (11 bits)", "mif_rec_data (16 bits)", "mif_op_data (4 bits)"],
+  "constat": "la MIF n'est pas un espace de registres adresses : c'est un flux d'enregistrements (entete opcode/type puis donnee) que le controleur lit via stream_address/stream_readdata/stream_waitrequest",
+  "consequence": "nos lectures d'adresses (0-3) rendent 0 parce que l'interface MIF attend un flux d'enregistrements (la sequence des fichiers channel.mif/atxpll.mif), pas des adresses de registres",
+  "suite": "rejouer la sequence du MIF (channel.mif 164 mots) via l'interface stream, ou utiliser l'acces basic/direct"
+}
