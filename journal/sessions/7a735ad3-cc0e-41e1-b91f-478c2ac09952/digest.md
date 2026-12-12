@@ -19612,3 +19612,106 @@ en-cours · 1997 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| \\*\\*984\\*\\* \\/ \\*\\*1468\\*\\* |/| **985** \\/ **1469** |/' docs/pilotage/en-cours.md && grep -n 'fichiers / JSON' docs/pilotage/en-cours.md; python3 tools/revue_documentation.py 2>&1 | tail -1; git add docs/pilotag … [181 caractères tronqués]`
+
+  ```
+92:| fichiers / JSON de résultats | **985** / **1469** | `reports/*.md` / `reports/*.json` |
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+ create mode 100644 reports/raw-mode.json
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 87 : **le mode raw donne `0x108` (pas `0x104`)** — la valeur **suit `uif_ctrl`** : c'est bien le statut de l'UIF, pas la donnée PMA
+
+**La comparaison** :
+
+| `uif_ctrl` | GO | valeur lue |
+|---|---|---|
+| 1 (manual) | `0x6` | `0x104` |
+| **2 (raw)** | **`0xA`** | **`0x108`** |
+
+**Ce que cela dit** : **la valeur change avec `uif_ctrl`** (`0x104` → `0x108`) — elle **reflète le registre de contrôle**, pas la donnée PMA. `0x104`/`0x108` = `0x100` (`status_reg`, bit 8) + `uif_ctrl` décalé. **La lecture DATA ne renvoie jamais `uif_readdata`** dans mes tests : soit le mode n'est pas READ au moment de la lecture, soit `uif_readdata` est **saturé par le statut**.
+
+**La suite** :
+1. **corriger la position de `uif_ctrl_rd`** dans le STATUT ;
+2. **lire le DATA dans un cycle où le mode est READ et `busy = 0`**.
+
+**Commité** (`77335c585`, amendé) : fiche, JSON, backlog, `en-cours` à 1 997 mots ; revue et tableaux verts. Le goal reste **actif** (87/400) — c'est un **résultat décisif** : le `0x104` n'est **pas** la donnée du PMA, c'est **le reflet de mon propre registre de contrôle**. Le problème est donc **dans mon FSM** : au moment où il lit DATA, le mode READ **n'est plus actif** (ou le `readdata` a été écrasé par le statut). La prochaine étape est de **lire DATA dans la même fenêtre que le GO**, sans relire le STATUS entre-temps.
+
+
+## Tour 94
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 88/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ **DÉCOUVERTE DÉCISIVE** : dans la formule STATUS, `status_reg` est aux bits **9:8** (pas 7:6) — le bit 8 de `0x104` est **`uif_busy = 1`** ! Le FSM vérifiait le mauvais bit
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && sed -i 's/if (u_rdata\\[6\\])/if (u_rdata[8])/' ring_top.v && grep -n 'u_rdata\\[8\\]' ring_top.v; rm -rf output_files db incremental_db; source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 300 quartus_map ring_top 2>&1 | grep -iE 'Error' | … [426 caractères tronqués]`
+
+  ```
+81:                    if (u_rdata[8]) mif_st <= 4'd6;
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+5638a8d4e772a74000cecfc41e0a3daa  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'printf \"1-3.1 busy: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x0290 … [674 caractères tronqués]`
+
+  ```
+1-3.1 busy: programmed successfully
+VIR 8 = a5a50004
+VIR 9 = 00002840
+VIR 10 = 00002840
+VIR 11 = 00002840
+  ```
+
+### 🤖 Assistant
+
+⏵ **DÉBLOCAGE TOTAL !** Le bit busy corrigé (bit 8) → le PMA rend **`0x2840`** (plus 0x104) — **vraie donnée lue !**
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/busy-fix.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"design\": \"FPGA-Stratix-V/work/e40 (FSM : attente busy = bit 8 du STATUS au lieu du bit 6)\",\n  \"avant\": {\"off_0x00\": \"0x00000104\", \"off_0x08\": \"0x00 … [3378 caractères tronqués]`
+
+  ```
+en-cours · 2004 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+  File "<stdin>", line 4, in repl
+AssertionError: absent docs/pilotage/backlog/A5.4-fpga.md: '- **Prochaine action** : corriger `uif_ctrl_rd`, l'
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '53p' docs/pilotage/en-cours.md | cut -c1-500", "description": "Read the A5.4 line"}`
+
+  ```
+**A5.4.** e40 : **tls=0** ; 125 MHz morte ; **0x104** ; **basic** ; mode **manual** ; `readdata_for_user = master_readdata` ; canaux → 0x104 ; **verrou accordé** ; **STATUS = DATA = 0x104** ; **capture 6→2** ; **readdata PMA** ; raw → 0x108 ; **busy=bit 8 corrigé → PMA = 0x2840 !** Reste : NIC.
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; `readdata_for_user = master_readdata`\", \"\")\nt = t.replace(\"**busy=bit 8 corrigé → PMA = 0x2840 !**\", \"** … [811 caractères tronqués]`
+
+  ```
+prochaine: - **Prochaine action** : la licence **faite**, M1 **calculé** ; le prochain gest
+  en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n 'uif_ctrl_rd' docs/pilotage/backlog/A5.4-fpga.md | head -3; grep -n 'busy' docs/pilotage/backlog/A5.4-fpga.md | tail -3", "description": "Locate the backlog bullet"}`
+
+  ```
+276:  done=!busy ; l'accès est une séquence LCH→OFFSET→DATA
+299:- **Lecture UIF** : DATA = `uif_readdata` si `!busy` + mode READ ; statut bit 6 = busy, bit 7 =
+339:- **Condition DATA** : rendue seulement si `!busy` et mode READ ; sinon le statut (0x104) persiste
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/backlog/A5.4-fpga.md\"); t = p.read_text()\nanchor = \"- **Condition DATA** : rendue seulement si `!busy` et mode READ ; sinon le statut (0x104) persiste\"\ni = t.fi … [1572 caractères tronqués]`

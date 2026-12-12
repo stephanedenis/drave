@@ -31,11 +31,11 @@
 | 12:37 | `0d81e22fc` | A5.4 — chaine de capture complete : compteur 6 -> capture a 2, waitrequest DATA | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
 | 12:40 | `82db51494` | A5.4 — le bundle confirme : native_reconfig_readdata = reconfig_from_xcvr[16 bits] | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 | 12:47 | `c181d560b` | A5.4 — le controleur du 100G est identique : 0x104 n'est pas un bug du 40G | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
-| 13:00 | `77335c585` | A5.4 — le mode raw donne 0x108 (pas 0x104) : la valeur suit uif_ctrl | `en-cours.md`, `README.md`, `distribue.md` (+9) |
+| 13:00 | `3bd2874ae` | A5.4 — le mode raw donne 0x108 (pas 0x104) : la valeur suit uif_ctrl | `en-cours.md`, `README.md`, `distribue.md` (+9) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 48.5 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 48.7 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 

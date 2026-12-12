@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 48.5 h |
-| Tours | 93 |
-| Messages | 1054 |
-| Appels d'outils | 902 |
+| Durée | 48.7 h |
+| Tours | 94 |
+| Messages | 1063 |
+| Appels d'outils | 909 |
 | Fichiers touchés | 13 |
-| Commandes | 801 |
+| Commandes | 808 |
 | Sous-agents | 0 |
-| Commits | 151 |
+| Commits | 152 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -215,6 +215,8 @@
 **Tour 92** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 **Tour 93** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
+
+**Tour 94** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -3299,7 +3301,38 @@ end
 
 **Synthèse produite :**
 
-⏵ **Le mode raw donne `0x108`** (pas `0x104`) — la valeur **suit `uif_ctrl`** : c'est bien le statut de l'UIF, pas la donnée PMA !
+⏵ Round 87 : **le mode raw donne `0x108` (pas `0x104`)** — la valeur **suit `uif_ctrl`** : c'est bien le statut de l'UIF, pas la donnée PMA
+
+**La comparaison** :
+
+| `uif_ctrl` | GO | valeur lue |
+|---|---|---|
+| 1 (manual) | `0x6` | `0x104` |
+| **2 (raw)** | **`0xA`** | **`0x108`** |
+
+**Ce que cela dit** : **la valeur change avec `uif_ctrl`** (`0x104` → `0x108`) — elle **reflète le registre de contrôle**, pas la donnée PMA. `0x104`/`0x108` = `0x100` (`status_reg`, bit 8) + `uif_ctrl` décalé. **La lecture DATA ne renvoie jamais `uif_readdata`** dans mes tests : soit le mode n'est pas READ au moment de la lecture, soit `uif_readdata` est **saturé par le statut**.
+
+**La suite** :
+1. **corriger la position de `uif_ctrl_rd`** dans le STATUT ;
+2. **lire le DATA dans un cycle où le mode est READ et `busy = 0`**.
+
+**Commité** (`77335c585`, amendé) : fiche, JSON, backlog, `en-cours` à 1 997 mots ; revue et tableaux verts. Le goal reste **actif** (87/400) — c'est un **résultat décisif** : le `0x104` n'est **pas** la donnée du PMA, c'est **le reflet de mon propre registre de contrôle**. Le problème est donc **dans mon FSM** : au moment où il lit DATA, le mode READ **n'est plus actif** (ou le `readdata` a été écrasé par le statut). La prochaine étape est de **lire DATA dans la même fenêtre que le GO**, sans relire le STATUS entre-temps.
+
+### Tour 94 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [840 caractères tronqués]
+
+*7 appels d'outils.* Actions notables :
+
+- bash — Fix the busy bit and build
+- bash — Read the values with the corrected busy bit
+- bash — Write the busy fix breakthrough and update the state
+- bash — Read the A5.4 line
+- bash — Trim the state and fix the backlog
+- bash — Locate the backlog bullet
+- bash — Commit the busy fix breakthrough
+
+**Synthèse produite :**
+
+⏵ **DÉBLOCAGE TOTAL !** Le bit busy corrigé (bit 8) → le PMA rend **`0x2840`** (plus 0x104) — **vraie donnée lue !**
 
 ## 3. Travail accompli
 
@@ -3363,7 +3396,7 @@ end
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 761 autres
+- … et 768 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -3662,4 +3695,5 @@ end
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| \*\*984\*\* \/ \*\*1468\*\* |/| **985** \/ **1469** |/' docs/pilotage/en-cours.md && grep -n '
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/backlog/A5.4-fpga.md"); t = p.read_text()
 

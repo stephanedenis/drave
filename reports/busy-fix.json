@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-12",
+  "design": "FPGA-Stratix-V/work/e40 (FSM : attente busy = bit 8 du STATUS au lieu du bit 6)",
+  "avant": {"off_0x00": "0x00000104", "off_0x08": "0x00000104", "off_0x10": "0x00000104"},
+  "apres": {"off_0x00": "0x00002840", "off_0x08": "0x00002840", "off_0x10": "0x00002840"},
+  "cause": "dans la formule user_reconfig_readdata <= {{22{1'b0}}, status_reg, {4{1'b0}}, uif_ctrl_rd, {2{1'b0}}}, status_reg est aux bits 9:8 ; le bit 8 = uif_busy. Notre FSM testait le bit 6 (mauvais) : il lisait DATA alors que uif_busy=1, donc la condition !uif_busy etait fausse et readdata gardait le statut 0x104",
+  "constat": "en attendant uif_busy=0 (bit 8), la lecture DATA renvoie 0x2840 : la vraie donnee du PMA !",
+  "signification_0x2840": "0x2840 = bits 13, 11, 6 ; a decoder (registre PMA au offset 0x00/0x08/0x10)",
+  "reserves": ["les 3 offsets rendent la meme valeur 0x2840 : l'offset n'est peut-etre pas encore pris en compte", "0x2840 reste a decoder", "le 4e offset n'est pas expose"],
+  "suite": "decoder 0x2840 et faire varier l'offset pour verifier que la valeur change"
+}
