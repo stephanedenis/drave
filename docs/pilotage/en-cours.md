@@ -50,7 +50,7 @@
 
 ## Ce qui est en cours
 
-**A5.4****basic** ; mode **manual** ; **STATUS = DATA = 0x104** ; **readdata PMA** ; raw → 0x108 ; **busy=bit 8 → PMA = 0x2840** (bits 6/11/13) ; 0x2840 global ; UIF 0x38-0x3C ; **status : 0x00E01400** ; **deux voies confirment** (ni ID ni verrou) Reste : NIC.
+**A5.4** : **basic** ; mode **manual** ; **STATUS = DATA = 0x104** ; **readdata PMA** ; raw → 0x108 ; **busy=bit 8 → PMA = 0x2840** (bits 6/11/13) ; 0x2840 global ; UIF 0x38-0x3C ; **status : 0x00E01400** ; **deux voies confirment** (ni ID ni verrou) Reste : NIC.
 [40G](../../reports/rapport-ring-40g-phy.md).
 [NIC](../../reports/rapport-nic-40g-hauru.md) · [rig](../../reports/rapport-rig-acces-jtag.md) · [40G](../../reports/rapport-ring-40g-phy.md).
 

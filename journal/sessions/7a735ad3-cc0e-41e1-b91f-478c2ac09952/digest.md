@@ -22144,3 +22144,74 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; doc externe bloquée (403/429)\", \"\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2>&1 | head -2; … [955 caractères tronqués]`
+
+  ```
+en-cours · 1997 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 7896bbf77] A5.4 — l'archive web renvoie 429 : la doc externe est bloquee partout
+ 11 files changed, 153 insertions(+), 16 deletions(-)
+ create mode 100644 reports/archive-429.json
+ create mode 100644 reports/rapport-archive.md
+7896bbf77 A5.4 — l'archive web renvoie 429 : la doc externe est bloquee partout
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 117 : **l'archive web renvoie 429** — la documentation externe est bloquée partout
+
+**Le résultat** : `web.archive.org` pour la page **732147** → **HTTP 429** (Too Many Requests) — la Wayback Machine bloque le trafic robot.
+
+**Ce que cela dit** :
+- **toutes les voies documentaires externes sont bloquées** : Intel anti-bot (403/redirect), archive (429) ;
+- le décodage de `0x2840`/`0x00E01400` **restera non résolu localement** ;
+- le blocage 429 est **temporaire** (nouvelle tentative possible plus tard).
+
+**La suite** :
+1. **conclure la piste documentaire** : le **diagnostic matériel** reste la conclusion ;
+2. **réessayer l'archive plus tard** si nécessaire.
+
+**Commité** (`7896bbf77`) : fiche, JSON, backlog, `en-cours` à 1 997 mots ; revue et tableaux verts. Le goal reste **actif** (117/400) — **les trois voies de décodage sont épuisées** : le RTL local (valeur introuvable), la doc Intel (anti-bot), l'archive (429). Le diagnostic est **complet et bloqué matériellement** : les deux valeurs `0x2840` et `0x00E01400` resteront non décodées jusqu'à un accès à la doc DPRIO ou une vérification physique. L'état est **propre, documenté et prêt à reprendre**.
+
+
+## Tour 124
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 118/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 118 : je consolide l'état final (A5.4, diagnostic logiciel complet, blocage matériel)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n 'A5.4' docs/pilotage/en-cours.md | head -3; echo '---'; grep -n 'A5.4' docs/pilotage/backlog/A5.4-fpga.md | tail -3; echo '--- git log ---'; git log --oneline -5", "description": "Check the state and recent commits"}`
+
+  ```
+53:**A5.4****basic** ; mode **manual** ; **STATUS = DATA = 0x104** ; **readdata PMA** ; raw → 0x108 ; **busy=bit 8 → PMA = 0x2840** (bits 6/11/13) ; 0x2840 global ; UIF 0x38-0x3C ; **status : 0x00E01400** ; **deux voies confirment** (ni ID ni verrou) Reste : NIC.
+105:| **A — le moteur** | **A6.2** | A3.4 (Colab) ; A5.4 (rig+ring) | **A6.2** : chronomètre par couche + compteur HC ; **A5.4** : **licence faite (07/12)**, **M1 calculé (4,40 Mo)**, **NIC installée (10/12, x8, 2×40G, câblée B)**, **G3 la PHY 40G** (`ring_phy`), le **ring**, le **bus matériel** |
+120:**A** : A2.6, A3.4, A5.4 (**G3 d'abord**), A6.2.
+---
+1:# A5.4 — Opérateur FPGA complet
+4:> **Ligne de roadmap** : A5.4 · **Fiche de résultat attendue** : rapport-a54-fpga.md (à créer dans `reports/`)
+--- git log ---
+7896bbf77 A5.4 — l'archive web renvoie 429 : la doc externe est bloquee partout
+46c3c6329 A5.4 — la page TX PHY Address Map (732147) redirige vers corpredirect (anti-bot)
+0b8734e70 A5.4 — doc externe reperee : page TX PHY Address Map (Intel 732147)
+40d55534e A5.4 — 0x2840 introuvable dans le RTL local (valeur interne du PMA)
+b6d802456 A5.4 — synthese mise a jour (113 rounds) apres la consolidation du diagnostic
+  ```
+
+### 🤖 Assistant
+
+⏵ Le markdown de l'état est cassé (`**A5.4****basic**`) — je corrige et je commite
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**A5.4****basic**\", \"**A5.4** : **basic**\")\np.write_text(t)\nEOF\ngrep -n 'A5.4' docs/pilotage/en-cours.md | h … [464 caractères tronqués]`

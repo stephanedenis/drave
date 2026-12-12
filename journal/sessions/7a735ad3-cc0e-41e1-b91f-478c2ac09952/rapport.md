@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 51.5 h |
-| Tours | 123 |
-| Messages | 1225 |
-| Appels d'outils | 1013 |
+| Durée | 51.6 h |
+| Tours | 124 |
+| Messages | 1229 |
+| Appels d'outils | 1015 |
 | Fichiers touchés | 13 |
-| Commandes | 909 |
+| Commandes | 911 |
 | Sous-agents | 0 |
-| Commits | 188 |
+| Commits | 189 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -275,6 +275,8 @@
 **Tour 122** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 123** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 124** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -4158,7 +4160,31 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 
 **Synthèse produite :**
 
-⏵ L'archive web renvoie **429 (Too Many Requests)** — la doc externe est bloquée partout ; je consigne et clos la piste documentaire
+⏵ Round 117 : **l'archive web renvoie 429** — la documentation externe est bloquée partout
+
+**Le résultat** : `web.archive.org` pour la page **732147** → **HTTP 429** (Too Many Requests) — la Wayback Machine bloque le trafic robot.
+
+**Ce que cela dit** :
+- **toutes les voies documentaires externes sont bloquées** : Intel anti-bot (403/redirect), archive (429) ;
+- le décodage de `0x2840`/`0x00E01400` **restera non résolu localement** ;
+- le blocage 429 est **temporaire** (nouvelle tentative possible plus tard).
+
+**La suite** :
+1. **conclure la piste documentaire** : le **diagnostic matériel** reste la conclusion ;
+2. **réessayer l'archive plus tard** si nécessaire.
+
+**Commité** (`7896bbf77`) : fiche, JSON, backlog, `en-cours` à 1 997 mots ; revue et tableaux verts. Le goal reste **actif** (117/400) — **les trois voies de décodage sont épuisées** : le RTL local (valeur introuvable), la doc Intel (anti-bot), l'archive (429). Le diagnostic est **complet et bloqué matériellement** : les deux valeurs `0x2840` et `0x00E01400` resteront non décodées jusqu'à un accès à la doc DPRIO ou une vérification physique. L'état est **propre, documenté et prêt à reprendre**.
+
+### Tour 124 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*2 appels d'outils.* Actions notables :
+
+- bash — Check the state and recent commits
+- bash — Fix the broken markdown and commit
+
+**Synthèse produite :**
+
+⏵ Le markdown de l'état est cassé (`**A5.4****basic**`) — je corrige et je commite
 
 ## 3. Travail accompli
 
@@ -4222,7 +4248,7 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 869 autres
+- … et 871 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -4552,6 +4578,7 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/backlog/A5.4-fpga.md"); t = p.read_text()
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/roadmap.md"); t = p.read_text() old = "le
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
