@@ -5,13 +5,13 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**67 commits** · **1 session(s)** · **5 thème(s)**
+**68 commits** · **1 session(s)** · **5 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
-| distribue | 13 | [distribue.md](distribue.md) |
+| distribue | 14 | [distribue.md](distribue.md) |
 | docs | 9 | [docs.md](docs.md) |
 | memoire | 1 | [memoire.md](memoire.md) |
 | mesures | 43 | [mesures.md](mesures.md) |
@@ -94,6 +94,7 @@
 | 16:39 | `ba3b0bfe9` | A5.4 — banc ring 5 noeuds en anneau : 3/5 controles passent |
 | 16:45 | `eec23c5e5` | A5.4 — logique de decision de ring_node : champs et priorites |
 | 16:55 | `fb5cc0830` | A5.4 — ring 5 noeuds : PASS (forwarding, TTL, mauvaise destination) |
+| 17:02 | `cee795bf2` | A5.4 — decouverte : le paquet de type 1 traverse les 5 noeuds |
 
 ## Le récit de la journée (écrit à la main)
 

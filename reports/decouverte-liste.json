@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-12",
+  "banc": "FPGA-Stratix-V/tb/tb_ring_5b.sv (test 4-5 : decouverte + liste au retour)",
+  "resultat": {
+    "disc_fwd": {"n1": 4, "n2": 3, "n3": 3, "n4": 2, "n5": 1},
+    "retour_n5": {"cnt": 2, "done": 1, "b22": "01", "b23": "02", "b24": "03", "b25": "04", "b26": "05"}
+  },
+  "verdict": "la liste de decouverte au retour du n5 est [1,2,3,4,5] : chaque noeud a bien inscrit son ID",
+  "controles": {"forwarding": "PASS", "ttl": "PASS", "mauvaise_destination": "PASS", "decouverte": "PASS (liste [1,2,3,4,5])"},
+  "reserves": ["le retour n5->n1 est observe mais pas encore boucle en anneau complet", "le lien coupe n'est pas teste", "le noeud 5 ne renvoie pas vers n1 (p1_tx du n5 est le retour, p1_rx est libre)"],
+  "suite": "boucler l'anneau complet (n5 P1 -> n1 P1) et tester le lien coupe"
+}

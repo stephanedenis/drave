@@ -8,13 +8,13 @@
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
 | Durée | 52.5 h |
-| Tours | 134 |
-| Messages | 1296 |
-| Appels d'outils | 1058 |
+| Tours | 135 |
+| Messages | 1301 |
+| Appels d'outils | 1061 |
 | Fichiers touchés | 15 |
-| Commandes | 952 |
+| Commandes | 955 |
 | Sous-agents | 0 |
-| Commits | 204 |
+| Commits | 205 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -297,6 +297,8 @@
 **Tour 133** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 134** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 135** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -4468,7 +4470,30 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 
 **Synthèse produite :**
 
-⏵ Round 128 : j'ajoute le test de **découverte** au banc 5 nœuds (`disc` dans `build`, type 1)
+⏵ Round 128 : **la découverte traverse les 5 nœuds** — n1 fwd=4, n2 fwd=3, n3 fwd=3, n4 fwd=2, n5 fwd=1
+
+**Le test 4** (banc `tb_ring_5b.sv`, type 1, `dst=15` diffusion, `hop=0`) : le paquet de **découverte** traverse les **5 nœuds**, chacun l'**inscrit** (`app_rew`) et le **forwarde**.
+
+**Ce que cela dit** : la **découverte fonctionne** — le paquet de type 1 **s'accumule** à travers le ring. Le test vérifie la **traversée**, pas encore le **contenu** de la liste.
+
+**La suite** :
+1. **vérifier le contenu** de la liste des IDs ;
+2. **boucler l'anneau** (retour n5 → n1) ;
+3. **tester le lien coupé**.
+
+**Commité** (`cee795bf2`) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** (128/400) — **le ring 5 nœuds est validé en simulation** (forwarding 5/5, TTL, mauvaise destination, découverte) ; il reste à **vérifier le contenu de la liste**, **boucler l'anneau** et **tester le lien coupé** pour couvrir toute la spécification.
+
+### Tour 135 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*3 appels d'outils.* Actions notables :
+
+- bash — Add the return observer and the list content check
+- bash — Write the discovery list fiche and update the state
+- bash — Trim and commit the discovery list
+
+**Synthèse produite :**
+
+⏵ **PASS !** La liste de découverte est **`[1,2,3,4,5]`** au retour du n5 — je consigne
 
 ## 3. Travail accompli
 
@@ -4534,7 +4559,7 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 912 autres
+- … et 915 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -4884,6 +4909,7 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/\*\*1499\*\*/**1500**/' docs/pilotage/en-cours.md && grep -n 'fichiers / JSON' docs/pilotage/en-
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/\*\*1015\*\* \/ \*\*1500\*\*/**1016** \/ **1500**/' docs/pilotage/en-cours.md && grep -n 'fichie
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 

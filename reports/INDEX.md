@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1015 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1016 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -216,6 +216,7 @@
 | [rapport-decodage-r1.md](rapport-decodage-r1.md) | Le décodage du 73 M à 13 000 pas : top-40 à T=0,5 bat le greedy sur tous les axes |
 | [rapport-decoupage-moe.md](rapport-decoupage-moe.md) | Rapport — découpage des MoE en clusters, pour notre mode d'opération |
 | [rapport-decoupage-v41.md](rapport-decoupage-v41.md) | Rapport — Le découpage de V4.1 : la couture exacte, et l'instrument innocenté |
+| [rapport-decouverte-liste.md](rapport-decouverte-liste.md) | Découverte : la liste `[1,2,3,4,5]` au retour du n5 |
 | [rapport-dedup-blocs.md](rapport-dedup-blocs.md) | N — dédoublonner 7,50 Go par blocs : 954 Mio de RSS, 0 bloc écarté, 5,2 % de shingles déjà vus |
 | [rapport-dedup-lignes.md](rapport-dedup-lignes.md) | N — dédoublonner 7,50 Go par ligne : 24,7 M lignes retirées, 603 Mo (8,04 %), 1 054 Mio de RSS |
 | [rapport-deepseek-v41.md](rapport-deepseek-v41.md) | DeepSeek — tout est passé à V4.1 (`deepseek-flash`), le V4 Pro sorti des configs |

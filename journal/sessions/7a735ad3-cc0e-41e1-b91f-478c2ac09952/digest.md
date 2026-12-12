@@ -23624,3 +23624,76 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; ring 5 PASS ; découverte OK. Reste : NIC.\", \" ; ring 5 PASS. Reste : NIC.\")\np.write_text(t)\nEOF\npython3 t … [965 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 cee795bf2] A5.4 — decouverte : le paquet de type 1 traverse les 5 noeuds
+ 15 files changed, 164 insertions(+), 22 deletions(-)
+ create mode 100644 reports/rapport-ring5-decouverte.md
+ create mode 100644 reports/ring5-decouverte.json
+cee795bf2 A5.4 — decouverte : le paquet de type 1 traverse les 5 noeuds
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 128 : **la découverte traverse les 5 nœuds** — n1 fwd=4, n2 fwd=3, n3 fwd=3, n4 fwd=2, n5 fwd=1
+
+**Le test 4** (banc `tb_ring_5b.sv`, type 1, `dst=15` diffusion, `hop=0`) : le paquet de **découverte** traverse les **5 nœuds**, chacun l'**inscrit** (`app_rew`) et le **forwarde**.
+
+**Ce que cela dit** : la **découverte fonctionne** — le paquet de type 1 **s'accumule** à travers le ring. Le test vérifie la **traversée**, pas encore le **contenu** de la liste.
+
+**La suite** :
+1. **vérifier le contenu** de la liste des IDs ;
+2. **boucler l'anneau** (retour n5 → n1) ;
+3. **tester le lien coupé**.
+
+**Commité** (`cee795bf2`) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** (128/400) — **le ring 5 nœuds est validé en simulation** (forwarding 5/5, TTL, mauvaise destination, découverte) ; il reste à **vérifier le contenu de la liste**, **boucler l'anneau** et **tester le lien coupé** pour couvrir toute la spécification.
+
+
+## Tour 135
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 129/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 129 : j'ajoute l'**observateur du retour n5→n1** et je vérifie le **contenu de la liste de découverte**
+
+- **bash** `{"command": "cd ~/GitHub/FPGA-Stratix-V && python3 - <<'PY'\nimport pathlib\np = pathlib.Path(\"tb/tb_ring_5b.sv\"); t = p.read_text()\nold = \"    reg [7:0] b [0:255];\"\nnew = \"\"\"    // observateur du retour n5 -> n1\n    reg [255:0] r5_cap [0:63];\n    integer r5_cnt = 0;\n    reg r5_done = 0; … [1672 caractères tronqués]`
+
+  ```
+observer + test 5 OK
+fwd: n1=1 n2=1 n3=1 n4=1 n5=0 | loc n5=1
+ttl0: n1 drop=1
+dst9: n1 drop=1 n2=0 n3=0 n4=1 n5=0
+disc: n1 fwd=4 n2 fwd=3 n3 fwd=3 n4 fwd=2 n5 fwd=1
+r5: cnt=2 done=1 b22=01 b23=02 b24=03 b25=04 b26=05
+  PASS : ring 5 noeuds (forwarding, TTL, mauvaise destination)
+tb/tb_ring_5b.sv:204: $finish called at 4908000 (1ps)
+  ```
+
+### 🤖 Assistant
+
+⏵ **PASS !** La liste de découverte est **`[1,2,3,4,5]`** au retour du n5 — je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/decouverte-liste.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"banc\": \"FPGA-Stratix-V/tb/tb_ring_5b.sv (test 4-5 : decouverte + liste au retour)\",\n  \"resultat\": {\n    \"disc_fwd\": {\"n1\": 4, \"n2\": 3, \"n3 … [2442 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2003 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; ring 5 PASS ; liste [1,2,3,4,5]. Reste : NIC.\", \" ; ring 5 PASS. Reste : NIC.\")\np.write_text(t)\nEOF\npytho … [1042 caractères tronqués]`

@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (13)
+## Commits du jour (14)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -21,6 +21,7 @@
 | 15:33 | `cbef23025` | A5.4 — synthese 40G mise a jour : le bus status confirme le diagnostic | `en-cours.md`, `README.md`, `distribue.md` (+8) |
 | 16:39 | `ba3b0bfe9` | A5.4 — banc ring 5 noeuds en anneau : 3/5 controles passent | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
 | 16:55 | `fb5cc0830` | A5.4 — ring 5 noeuds : PASS (forwarding, TTL, mauvaise destination) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
+| 17:02 | `cee795bf2` | A5.4 — decouverte : le paquet de type 1 traverse les 5 noeuds | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
 
 ## Sessions actives ce jour
 
@@ -34,6 +35,7 @@
 - [reports/rapport-id-registre.md](../../reports/rapport-id-registre.md)
 - [reports/rapport-pdn.md](../../reports/rapport-pdn.md)
 - [reports/rapport-pma-4reg.md](../../reports/rapport-pma-4reg.md)
+- [reports/rapport-ring5-decouverte.md](../../reports/rapport-ring5-decouverte.md)
 - [reports/rapport-ring5-pass.md](../../reports/rapport-ring5-pass.md)
 - [reports/rapport-ring5-sim.md](../../reports/rapport-ring5-sim.md)
 - [reports/rapport-status-bus.md](../../reports/rapport-status-bus.md)
