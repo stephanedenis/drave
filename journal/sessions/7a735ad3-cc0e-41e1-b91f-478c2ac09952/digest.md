@@ -20909,3 +20909,78 @@ f80069104 A5.4 — DECOUVERTE : le bus status du e40 est tire a 0 (readdata non 
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; **bus status tiré à 0** !\", \" ; **bus status à 0** !\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours … [262 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ create mode 100644 reports/status-bus.json
+  ✅ aucun fait commité après le dernier état
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 102 : **DÉCOUVERTE — le bus `status` du e40 est tiré à 0** (readdata non connecté) !
+
+**La découverte** (`ring_top.v`, lignes 112-118) :
+- `.status_address(16'd0)`, `.status_read(1'b0)`, `.status_write(1'b0)`, `.status_writedata(32'd0)` — **tous tirés à 0** ;
+- `.status_readdata()` et `.status_readdatavalid()` — **non connectés**.
+
+**Ce que cela dit** : le **bus status** de l'IP e40 (registres **PMA/PCS**, adresses **0-7** et **32+** selon `mgmt_memory_map`) **n'a jamais été exploité** ! C'est la **voie documentée** qui donne accès aux registres touchés au **PLL locked**, **signal detect**, **calibration PDN (33)** — **sans passer par le contrôleur de reconfiguration**.
+
+**La suite** :
+1. **implémenter la lecture du status bus** (adresse 32+ pour le PMA, par exemple **33 = calibration PDN**) ;
+2. **lire les registres PMA directement**.
+
+**Commité** (`f80069104`, amendé) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** (102/400) — c'est **la piste la plus prometteuse depuis longtemps** : le bus status est **la voie officielle documentée** par `mgmt_memory_map`, et il est **totalement inutilisé** dans notre design. La calibration PDN (`33`), le **PLL locked**, le **signal detect** sont **accessibles par ce bus**. La prochaine étape est de **l'implémenter et de lire le PMA directement**.
+
+
+## Tour 109
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 103/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 103 : j'implémente la **lecture du bus status** (adresses 0, 6, 7, 33) — la voie documentée vers le PMA
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"ring_top.v\"); t = p.read_text()\n# 1) ajouter le FSM status avant le FSM UIF\nanchor = \"    // --- UIF : 4 offsets 5 bits\"\nfsm = \"\"\"    // --- lecture du bus status (adresses PMA/PCS) ---\n    reg  [15:0] … [3256 caractères tronqués]`
+
+  ```
+status bus OK
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 175 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+63c511484849d596239f04bf9442a74d  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'printf \"1-3.1 st: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x029070 … [652 caractères tronqués]`
+
+  ```
+1-3.1 st: programmed successfully
+VIR 8 = a5a50004
+VIR 9 = 00e01400
+VIR 10 = 00e01400
+VIR 11 = 00e01400
+  ```
+
+### 🤖 Assistant
+
+⏵ **Le bus status répond !** `0x00E01400` (adresses 0/6/7) — la voie documentée donne enfin une valeur différente
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/status-read.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"design\": \"FPGA-Stratix-V/work/e40 (FSM status bus : adresses 0, 6, 7, 33)\",\n  \"lectures\": {\"statut_ip\": \"0xA5A50004\", \"adr_0\": \"0x00E01400\", \" … [2747 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; **bus status : 0x00E01400** (fonctionnel !).\", \" ; **status : 0x00E01400** !\")\np.write_text(t)\nEOF\npython … [1019 caractères tronqués]`

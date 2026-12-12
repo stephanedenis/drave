@@ -19,7 +19,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 50.0 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 50.2 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -67,7 +67,7 @@
 | 14:22 | `986264b9f` | A5.4 — carte 1-3.2 : meme 0x2840 (statut 0xA5A50006, rf=1) |
 | 14:26 | `2f629b8cd` | A5.4 — PHY_REFCLK=1 confirme dans le Qsys (644,53125 MHz) |
 | 14:29 | `b0fec8072` | A5.4 — 0x2840 : bit 8 = 0 (lecture valide), bits 2/3 = 0 (PLL non verrouillee) |
-| 14:33 | `f80069104` | A5.4 — DECOUVERTE : le bus status du e40 est tire a 0 (readdata non connecte) |
+| 14:33 | `f33ccdbe8` | A5.4 — DECOUVERTE : le bus status du e40 est tire a 0 (readdata non connecte) |
 
 ## Le récit de la journée (écrit à la main)
 

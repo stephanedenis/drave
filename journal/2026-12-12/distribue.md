@@ -13,11 +13,11 @@
 | 12:23 | `34a998995` | A5.4 — la DATA n'est rendue que si !busy et mode READ : le 0x104 est le statut qui persiste | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 | 13:16 | `e9ab02b12` | A5.4 — DEBLOCAGE TOTAL : le busy est le bit 8, le PMA rend 0x2840 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 | 14:14 | `60fd27fa4` | A5.4 — 0x2840 & 0x1F = 0 : ce n'est pas un registre ID | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
-| 14:33 | `f80069104` | A5.4 — DECOUVERTE : le bus status du e40 est tire a 0 (readdata non connecte) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
+| 14:33 | `f33ccdbe8` | A5.4 — DECOUVERTE : le bus status du e40 est tire a 0 (readdata non connecte) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 50.0 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 50.2 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 

@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-12",
+  "design": "FPGA-Stratix-V/work/e40 (FSM status bus : adresses 0, 6, 7, 33)",
+  "lectures": {"statut_ip": "0xA5A50004", "adr_0": "0x00E01400", "adr_6": "0x00E01400", "adr_7": "0x00E01400"},
+  "constat": "le bus status repond 0x00E01400 pour les adresses 0 (reserved), 6 (loopback serial) et 7 (reverse serial) — une valeur differente de 0x2840 et de 0x104",
+  "interpretation": "le status bus est fonctionnel ; les 3 adresses rendent la meme valeur, soit un registre global, soit un timing de lecture (readdatavalid) mal capture",
+  "reserves": ["l'adresse 33 (calibration PDN) n'est pas exposee (seulement 3 VIR)", "0x00E01400 = bits 22/21/20/18/10/9 a decoder", "la capture depend du readdatavalid"],
+  "suite": "exposer l'adresse 33 (calibration PDN), decoder 0x00E01400, verifier le readdatavalid"
+}
