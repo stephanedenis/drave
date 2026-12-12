@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-11",
+  "source": "alt_e40_e_reco/alt_e40_e_reco/alt_xcvr_reconfig.sv (lignes 63-67, 724-753, 781-782)",
+  "ports_mif_top": {"reconfig_mif_address": "output 32 bits", "reconfig_mif_read": "output", "reconfig_mif_waitrequest": "input", "reconfig_mif_readdata": "input 16 bits", "reconfig_mif_write": "ABSENT"},
+  "interne": "alt_xcvr_reconfig_mif : mif_stream_address/read/waitrequest/readdata (le flux MIF est lu, pas ecrit)",
+  "deux_interfaces": {"mif": "lecture du flux (address/read/readdata/waitrequest) - read only", "uif": "mif_reconfig_* 3 bits + read/write/readdata/waitrequest/done - acces registre via LCH/OFFSET/DATA"},
+  "constat": "la MIF du top est un flux en LECTURE SEULE ; les ecritures passent par l'UIF (mif_reconfig_*), qui a read ET write",
+  "interpretation": "nos tests precedents utilisaient la MIF (read only) pour lire des adresses, alors que l'acces registre read/write est l'UIF ; la MIF sert a relire une sequence de configuration",
+  "suite": "utiliser l'UIF (mif_reconfig_*) pour la sequence LCH/OFFSET/DATA, ou lire le flux MIF a l'adresse 0 pour verifier les opcodes"
+}
