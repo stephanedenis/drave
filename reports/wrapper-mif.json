@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-11",
+  "fichier": "~/fpga-work/e40/reco/alt_e40_e_reco.v (copie locale editee)",
+  "editions": {
+    "enable_mif": "0 -> 1",
+    "ports_ajoutes": ["reconfig_mif_address (output 32)", "reconfig_mif_read (output)", "reconfig_mif_readdata (input 16)", "reconfig_mif_waitrequest (input)"],
+    "connexions": "les ports MIF du wrapper sont maintenant relies a l'instance alt_xcvr_reconfig (plus de terminaison)"
+  },
+  "contexte_rtl": "dans alt_xcvr_reconfig.sv, le bloc arb_mif (lignes ~770-790) tire reconfig_mif_read=0 et address=0 quand la MIF n'est pas utilisee ; avec enable_mif=1, le chemin reel doit remplacer ce bloc",
+  "etapes_restantes": ["pointer le QSF vers le QIP local", "ajouter les ports MIF au top (u_rc)", "FSM de lecture MIF (address/read/readdata/waitrequest)", "build + test"],
+  "reserves": ["le bloc arb_mif peut rester actif si la generation ne change pas avec enable_mif", "l'adresse MIF 32 bits n'est pas documentee", "le test devra partir d'une adresse simple (0) pour voir si le chemin repond"],
+  "suite": "pointer le QSF, cabler le top, builder et tester la lecture MIF"
+}

@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (25)
+## Commits du jour (27)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -33,10 +33,12 @@
 | 19:10 | `582a940bb` | A5.4 — le RTL du controleur de reconfiguration est en clair : reconfig_mgmt 7 bits, MIF 3 bits | `en-cours.md`, `README.md`, `distribue.md` (+11) |
 | 19:16 | `d3da37ab3` | A5.4 — TROUVE : enable_mif = 0 dans le RTL du controleur, la MIF est desactivee par defaut | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
 | 19:20 | `16c6fd81c` | A5.4 — le wrapper du reco confirme enable_mif(0) et des ports MIF termines | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
+| 19:24 | `caded342c` | A5.4 — MIF inhibee : reconfig_mif_read tire a 0 (ligne 781), copie locale prete pour l'edition | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
+| 19:28 | `806d50415` | A5.4 — wrapper local edite : enable_mif(1) et ports MIF connectes | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 30.8 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 31.0 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -48,6 +50,7 @@
 - [reports/rapport-map-reconfig.md](../../reports/rapport-map-reconfig.md)
 - [reports/rapport-mif-disabled.md](../../reports/rapport-mif-disabled.md)
 - [reports/rapport-mif-path.md](../../reports/rapport-mif-path.md)
+- [reports/rapport-mif-tie.md](../../reports/rapport-mif-tie.md)
 - [reports/rapport-mif-wrapper.md](../../reports/rapport-mif-wrapper.md)
 - [reports/rapport-mif-zero.md](../../reports/rapport-mif-zero.md)
 - [reports/rapport-pcml-25.md](../../reports/rapport-pcml-25.md)
@@ -61,6 +64,7 @@
 - [reports/rapport-ring-40g-phy.md](../../reports/rapport-ring-40g-phy.md)
 - [reports/rapport-tls-zero.md](../../reports/rapport-tls-zero.md)
 - [reports/rapport-ura.md](../../reports/rapport-ura.md)
+- [reports/rapport-wrapper-mif.md](../../reports/rapport-wrapper-mif.md)
 
 <!-- notes -->
 
