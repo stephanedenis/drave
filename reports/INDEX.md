@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1023 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1024 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -182,6 +182,7 @@
 | [rapport-consolidation-c7.md](rapport-consolidation-c7.md) | C7 — la consolidation : le rejeu met bien l'expérience dans les poids (−16,4 % en domaine, **+1,3 % hors domaine**) |
 | [rapport-consolidation-efferente.md](rapport-consolidation-efferente.md) | Consolidation efférente — une liste par destination, sans perte : ÷886 d'adresses (793 958 → 896) et ÷355 d'octets sur le frame de poids, mais 1,7×/9× le frame d'activation quand le destinataire a les poids |
 | [rapport-consolidation-structure-partagee.md](rapport-consolidation-structure-partagee.md) | Ce qui se consolide, c'est la STRUCTURE PARTAGÉE — même mémorisation (−22,5 %), transfert −7,4 % ou +1,2 % |
+| [rapport-consommation-n1.md](rapport-consommation-n1.md) | Consommation au n1 : `loc=1` — PASS |
 | [rapport-contrat-json.md](rapport-contrat-json.md) | T2 — l'API du JSON : candidats d'attachement en objets, rôles normalisés |
 | [rapport-contrat-s.md](rapport-contrat-s.md) | B13 — Contrat d'interface L ↔ S : les subordonnées REL/SUB |
 | [rapport-convention-gv.md](rapport-convention-gv.md) | B13 — la convention des GV : le sujet hors du GV, F1 0,7549 → 0,7902 |

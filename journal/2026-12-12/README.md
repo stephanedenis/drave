@@ -5,23 +5,23 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**77 commits** · **1 session(s)** · **5 thème(s)**
+**79 commits** · **1 session(s)** · **5 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
-| distribue | 20 | [distribue.md](distribue.md) |
+| distribue | 21 | [distribue.md](distribue.md) |
 | docs | 10 | [docs.md](docs.md) |
 | memoire | 2 | [memoire.md](memoire.md) |
-| mesures | 44 | [mesures.md](mesures.md) |
+| mesures | 45 | [mesures.md](mesures.md) |
 | outils | 1 | [outils.md](outils.md) |
 
 ## Sessions DSH
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 53.3 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 53.4 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -104,6 +104,8 @@
 | 17:40 | `be3ee614c` | A5.4 — coherence de l'etat : les trois sources disent la meme chose |
 | 17:44 | `33eec4e18` | A5.4 — synthese 40G mise a jour : 137 rounds et ring 5 noeuds |
 | 17:47 | `42161338e` | A5.4 — etat final : ring 5 valide, lien 40G bloque, documentation a jour |
+| 17:51 | `d059ee5e8` | A5.4 — reports/README.md depasse son budget (4201 / 2800) |
+| 17:54 | `2ea3650ca` | A5.4 — consommation au n1 : loc=1, le paquet dst=1 est consomme |
 
 ## Le récit de la journée (écrit à la main)
 

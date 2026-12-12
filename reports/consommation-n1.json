@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-12",
+  "banc": "FPGA-Stratix-V/tb/tb_ring_5b.sv (test 7 : consommation au n1)",
+  "dispositif": "une decouverte dst=1 (type 1) envoyee par l'hote au n1 -> LOCAL",
+  "resultat": {"n1_local": 1, "n1_fwd": 4},
+  "verdict": "PASS : le paquet dst=1 est consomme par le n1 (loc=1), pas forwarde",
+  "reserves": ["simulation seulement", "le test verifie la consommation, pas la duree de vie"],
+  "suite": "ring 5 complet (7 tests PASS), puis materiel"
+}

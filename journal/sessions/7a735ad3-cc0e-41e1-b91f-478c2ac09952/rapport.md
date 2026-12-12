@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 53.3 h |
-| Tours | 145 |
-| Messages | 1354 |
-| Appels d'outils | 1094 |
+| Durée | 53.4 h |
+| Tours | 146 |
+| Messages | 1361 |
+| Appels d'outils | 1099 |
 | Fichiers touchés | 15 |
-| Commandes | 988 |
+| Commandes | 993 |
 | Sous-agents | 0 |
-| Commits | 218 |
+| Commits | 220 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -319,6 +319,8 @@
 **Tour 144** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 145** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 146** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -4776,7 +4778,33 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 
 **Synthèse produite :**
 
-⏵ `reports/README.md` dépasse son budget (4 201 / 2 800) : la liste des fiches a grossi — je consigne le constat
+⏵ Round 139 : **`reports/README.md` dépasse son budget** — 4 201 mots pour 2 800
+
+**Le constat** : la section **« Les fiches courantes »** (lignes 14-249) contient une **centaine d'entrées** — chaque nouveau résultat ajoute une ligne, et le fichier **a grossi** au fil des campagnes.
+
+**Les options** :
+1. **déplacer les fiches anciennes** vers un **index par thème** ;
+2. **réduire les descriptions** à une ligne courte ;
+3. **accepter le dépassement** (le README est un index, pas un document de fond).
+
+**La suite** :
+1. **arbitrer** : index thématique ou descriptions courtes.
+
+**Commité** (`d059ee5e8`) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** (139/400) — le **budget de contexte** signale un **dépassement structurel** du README des rapports, qui n'affecte pas le fond mais **coûte du contexte** à chaque chargement. C'est une **dette documentaire** à traiter (index par thème ou descriptions courtes), indépendante du **ring 5** (validé) et du **lien 40G** (bloqué matériellement).
+
+### Tour 146 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*5 appels d'outils.* Actions notables :
+
+- bash — Read the end of the reports README
+- bash — Add the n1 consumption test and run
+- bash — Write the n1 consumption fiche and update the state
+- bash — Trim and commit the n1 consumption result
+- bash — Trim and amend
+
+**Synthèse produite :**
+
+⏵ **PASS !** Consommation au n1 : `loc=1` — le paquet `dst=1` revient au n1 et y est consommé
 
 ## 3. Travail accompli
 
@@ -4842,7 +4870,7 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 948 autres
+- … et 953 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -5207,5 +5235,7 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("reports/rapport-synthese-40g.md"); t = p.read_text() t 
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 
