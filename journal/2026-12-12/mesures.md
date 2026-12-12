@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (32)
+## Commits du jour (33)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -40,10 +40,11 @@
 | 14:00 | `bea900443` | A5.4 — traduction mgmt -> UIF confirmee : ADDR_XR_MIF_BASE = 0x38 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 | 14:03 | `d4f7995af` | A5.4 — le cablage reconfig_from_xcvr est correct (IP <-> controleur) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 | 14:10 | `1ddb3bd17` | A5.4 — ILLEGAL_PHYSICAL_CHNL = 7 : 0x2840 & 7 = 0, pas de canal illegal | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
+| 14:17 | `e9da71300` | A5.4 — synthese 40G : logiciel valide de bout en bout, verrou materiel identifie | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 49.7 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 49.8 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -75,6 +76,7 @@
 - [reports/rapport-reco-count.md](../../reports/rapport-reco-count.md)
 - [reports/rapport-reco-full.md](../../reports/rapport-reco-full.md)
 - [reports/rapport-status-bits.md](../../reports/rapport-status-bits.md)
+- [reports/rapport-synthese-40g.md](../../reports/rapport-synthese-40g.md)
 - [reports/rapport-translation.md](../../reports/rapport-translation.md)
 - [reports/rapport-uif-ctrl-rd.md](../../reports/rapport-uif-ctrl-rd.md)
 - [reports/rapport-uif-ctrl.md](../../reports/rapport-uif-ctrl.md)
