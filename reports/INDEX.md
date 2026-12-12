@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **992 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **993 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -944,6 +944,7 @@
 | [rapport-status-bits.md](rapport-status-bits.md) | `SV_XR_STATUS_PLL_LOCKED_OFST = 2` — le bit 2 de `0x104` est le **PLL locked** ! |
 | [rapport-status-data.md](rapport-status-data.md) | STATUS et DATA rendent la même valeur `0x104` |
 | [rapport-statut-stable.md](rapport-statut-stable.md) | Statut e40 lu (1-3.1) : `0xA5A50004`, `tls = 0`, `lf = 1` — les deux cartes sans PLL TX |
+| [rapport-synthese-40g.md](rapport-synthese-40g.md) | Synthèse 40G : logiciel validé de bout en bout, verrou matériel identifié |
 | [rapport-tableau-mesures.md](rapport-tableau-mesures.md) | J13.1 — la table des mesures : F1 0,7533 → 0,7902, attachement 236/237 → 238/238, base 612/602 |
 | [rapport-tableaux-casses.md](rapport-tableaux-casses.md) | Un tableau qui ne rend pas est un tableau qui n'existe pas — 17 lignes, 9 fichiers, et une porte |
 | [rapport-tagger-612.md](rapport-tagger-612.md) | R0.7 — le tagger API sur le gold 612 : POS 0,9572 contre 0,8625 (heuristique), +9,47 |

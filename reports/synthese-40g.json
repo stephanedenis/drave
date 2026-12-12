@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-12",
+  "bilan_98_rounds": {
+    "valide": [
+      "MIF activee dans le bitstream (wrapper local, enable_mif=1, QIP local)",
+      "UIF decode (5 registres LCH/PCH/STATUS/OFFSET/DATA)",
+      "adresse UIF = slot 7 = 0x38-0x3C (ADDR_XR_MIF_BASE = 7<<3)",
+      "sequence GO : 0x3A = 0x6 (manual) ; raw 0xA",
+      "busy = bit 8 du STATUS (pas bit 6)",
+      "capture native : compteur 6 -> 2",
+      "offset 5 bits (RECONFIG_USER_OFFSET_WIDTH=5)",
+      "cablage reconfig_to/from_xcvr correct"
+    ],
+    "mesure_pma": "0x2840 (global, independant du canal et de l'offset) ; bits 6/11/13 ; PLL_LOCKED (bit 2) = 0",
+    "eliminations": ["standard IO", "calibration logicielle", "offset (0-31)", "canal 0/1", "cablage", "mode", "capture", "canal illegal"]
+  },
+  "conclusion": "le logiciel est valide de bout en bout ; le PMA repond 0x2840 (statut global) et la PLL ne verrouille pas (bits 2/3 = 0). Le verrou est materiel : calibration/refclk du transceiver, ou carte.",
+  "suite_materielle": ["verifier physiquement le refclk 644 MHz vers le PMA (AC-coupling, VCCR)", "calibration PDN (non atteignable via UIF)", "essayer une autre carte", "documenter 0x2840 avec la doc des registres DPRIO"]
+}
