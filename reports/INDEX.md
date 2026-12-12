@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1007 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1008 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -26,6 +26,7 @@
 | [rapport-150m-lr.md](rapport-150m-lr.md) | Le 150 M : à lr 3e-4 le palier ne casse pas, à 1e-4 il casse vers 1 550 pas |
 | [rapport-150m-nuit.md](rapport-150m-nuit.md) | Le palier 1 : deux 142 M, deux corpus, 110 000 pas — v1 garde la PPL, v2 gagne l'échantillonnage |
 | [rapport-32b-couche-confondant.md](rapport-32b-couche-confondant.md) | Le 32 B : le pont à 0,49 — et le confondant de la couche relative |
+| [rapport-732147.md](rapport-732147.md) | La page 732147 redirige vers `corpredirect` (anti-bot Intel) |
 | [rapport-8bits.md](rapport-8bits.md) | Drave — 8 bits : la perfection est-elle atteignable ? |
 | [rapport-a2.6-bande-experts.md](rapport-a2.6-bande-experts.md) | A2.6 — la bande des experts : 7,0 Go/s à 8 fils, saturation à 8, PPL 37,2013 invariante |
 | [rapport-a2.6-branchement.md](rapport-a2.6-branchement.md) | A2.6 — la règle des experts est branchée (trace sous opt-in) : 1,10 Go/jeton, 6,99 Go/s, 156,9 ms → VRAM |

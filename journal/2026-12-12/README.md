@@ -5,14 +5,14 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**55 commits** · **1 session(s)** · **4 thème(s)**
+**56 commits** · **1 session(s)** · **4 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | distribue | 11 | [distribue.md](distribue.md) |
-| docs | 2 | [docs.md](docs.md) |
+| docs | 3 | [docs.md](docs.md) |
 | memoire | 1 | [memoire.md](memoire.md) |
 | mesures | 41 | [mesures.md](mesures.md) |
 
@@ -20,7 +20,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 51.4 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 51.5 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -81,6 +81,7 @@
 | 15:44 | `d5de5ca6c` | A5.4 — roadmap : diagnostic logiciel complet, blocage materiel |
 | 15:52 | `b6d802456` | A5.4 — synthese mise a jour (113 rounds) apres la consolidation du diagnostic |
 | 15:55 | `40d55534e` | A5.4 — 0x2840 introuvable dans le RTL local (valeur interne du PMA) |
+| 15:59 | `0b8734e70` | A5.4 — doc externe reperee : page TX PHY Address Map (Intel 732147) |
 
 ## Le récit de la journée (écrit à la main)
 

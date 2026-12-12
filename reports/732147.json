@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-12",
+  "url": "https://www.intel.com/content/www/us/en/docs/programmable/732147/22-2-1-0-0/tx-phy-address-map.html",
+  "resultat": "Error: cross-origin redirect to https://corpredirect.intel.com is not followed",
+  "constat": "la page TX PHY Address Map redirige vers corpredirect.intel.com (anti-bot) : impossible a lire directement",
+  "interpretation": "la documentation Intel reste inaccessible (meme schema que les autres pages) ; il faut un contournement (archive, miroir) ou conclure",
+  "reserves": ["la page existe (elle est listee par la recherche)", "le contenu est peut-etre disponible via une archive", "le decodage local est deja termine"],
+  "suite": "chercher une archive (web.archive.org) de la page 732147, ou conclure"
+}

@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 51.4 h |
-| Tours | 121 |
-| Messages | 1215 |
-| Appels d'outils | 1007 |
+| Durée | 51.5 h |
+| Tours | 122 |
+| Messages | 1220 |
+| Appels d'outils | 1010 |
 | Fichiers touchés | 13 |
-| Commandes | 905 |
+| Commandes | 907 |
 | Sous-agents | 0 |
-| Commits | 186 |
+| Commits | 187 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -271,6 +271,8 @@
 **Tour 120** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 121** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 122** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -4109,7 +4111,30 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 
 **Synthèse produite :**
 
-⏵ **Documentation externe trouvée** : « TX PHY Address Map » (Intel 732147) — je la consigne comme piste DPRIO
+⏵ Round 115 : **documentation externe trouvée** — « TX PHY Address Map » (Intel 732147) repérée
+
+**La trouvaille** : une recherche web pointe la page **« TX PHY Address Map »** de la documentation Intel (`intel.com/.../docs/programmable/732147/.../tx-phy-address-map.html`) — la **carte des adresses du PHY TX** (DPRIO).
+
+**Ce que cela dit** : il existe une **documentation Intel publique** de la carte d'adresses du PHY. C'est la doc qui peut **décoder `0x2840`/`0x00E01400`** et donner les adresses de **PLL locked** / **signal detect**.
+
+**Les réserves** : la page n'a **pas encore été lue** ; elle concerne peut-être une **autre famille** (Arria 10 ?) ; `0x2840` n'est pas dans les masques locaux.
+
+**La suite** :
+1. **fetcher la page** TX PHY Address Map (732147) et chercher `0x2840` / les bits de statut.
+
+**Commité** (`0b8734e70`) : fiche, JSON, backlog, `en-cours` à 1 997 mots ; revue et tableaux verts. Le goal reste **actif** (115/400) — après l'épuisement du décodage local, une **piste documentaire externe** s'ouvre : la carte d'adresses du PHY Intel. La prochaine étape est de **lire cette page** et d'y chercher la signification de nos deux valeurs (`0x2840`, `0x00E01400`) et les adresses de statut PMA.
+
+### Tour 122 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*3 appels d'outils.* Actions notables :
+
+- web_fetch
+- bash — Write the 732147 negative and update the state
+- bash — Trim and commit the 732147 negative
+
+**Synthèse produite :**
+
+⏵ La page 732147 redirige vers `corpredirect` (anti-bot Intel) — je consigne ce négatif
 
 ## 3. Travail accompli
 
@@ -4173,7 +4198,7 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 865 autres
+- … et 867 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -4503,6 +4528,7 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/backlog/A5.4-fpga.md"); t = p.read_text()
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/roadmap.md"); t = p.read_text() old = "le
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
