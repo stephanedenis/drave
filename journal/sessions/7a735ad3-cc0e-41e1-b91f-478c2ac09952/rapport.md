@@ -8,13 +8,13 @@
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
 | Durée | 53.7 h |
-| Tours | 155 |
-| Messages | 1398 |
-| Appels d'outils | 1118 |
+| Tours | 157 |
+| Messages | 1406 |
+| Appels d'outils | 1122 |
 | Fichiers touchés | 15 |
-| Commandes | 1012 |
+| Commandes | 1016 |
 | Sous-agents | 0 |
-| Commits | 225 |
+| Commits | 226 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -339,6 +339,10 @@
 **Tour 154** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 155** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 156** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 157** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -5042,7 +5046,56 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 
 **Synthèse produite :**
 
-⏵ Le SVF programmé sur 1-3.3/1-3.4 est **identique** (md5 `cd9e9a13…` = bitstream local) — je consigne
+⏵ Round 149 : **le SVF programmé sur 1-3.3/1-3.4 est identique** au bitstream local (md5 `cd9e9a13…`)
+
+**La vérification** : le SVF utilisé (`/tmp/p1_st2.svf`, **53 874 157 octets**, md5 `cd9e9a13e8a68bfb71b047178d62e6e4`) est **exactement** le bitstream local (`~/fpga-work/e40/ring_top.svf`, même md5).
+
+**Ce que cela dit** :
+- le **chargement n'est pas la cause** du `0x00E01400` sur 1-3.3/1-3.4 ;
+- les cartes répondent **différemment au VJTAG** malgré le **même design** ;
+- soit le **hub VJTAG** y est différent, soit le **design n'y démarre pas**.
+
+**La suite** :
+1. **tester le VJTAG** des cartes 1-3.3/1-3.4 (hub, irlen) ;
+2. **ou vérifier le sof** par `quartus_pgm`.
+
+**Commité** (`19bd87d63`) : fiche, JSON, backlog, `en-cours` à 1 997 mots ; revue et tableaux verts. Le goal reste **actif** (149/400) — **le test croisé sur les quatre cartes** a révélé une **divergence** : 1-3.3 et 1-3.4 rendent `0x00E01400` avec le **même bitstream**. C'est un **signe que le VJTAG ou le démarrage du design diffère** sur ces cartes — une piste concrète à creuser, mais qui **ne change pas** le diagnostic du lien 40G (bloqué par le PMA).
+
+### Tour 156 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Check the state at round 150
+
+**Synthèse produite :**
+
+⏵ Round 150 : **jalon des 150 rounds — état stable et cohérent**
+
+**Le contrôle** :
+- dernier commit **`19bd87d63`** (SVF identique) ;
+- `en-cours` à **1 997 mots**, 7 sections, ✅ ;
+- `verifie_etat_a_jour` : ✅ (dernier fait = dernier état) ;
+- `git status` : seuls les **fichiers pré-modifiés** (à ne pas toucher).
+
+**Le bilan après 150 rounds** :
+- **ring 5 nœuds** : **7/7 en simulation** — forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, anneau bouclé, lien coupé, consommation n1 ;
+- **lien 40G** : **bloqué par le PMA** (`0x2840`, PLL non verrouillée) — diagnostic complet, verrou matériel ;
+- **test croisé** : 1-3.1/1-3.2 → `0xA5A5…` + `0x2840` ; 1-3.3/1-3.4 → `0x00E01400` (même bitstream) — **divergence VJTAG/démarrage** à creuser ;
+- **documentation** : synthèse, fiches, JSON, backlog et roadmap **alignés**.
+
+**Le goal reste actif** (150/400) — **la partie routage/ring est entièrement validée en simulation** et **la partie lien 40G est bloquée matériellement**. L'état est **propre, cohérent et prêt à reprendre**.
+
+### Tour 157 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*3 appels d'outils.* Actions notables :
+
+- bash — Probe the JTAG IDCODE on the cards
+- bash — Write the IDCODE check fiche and update the state
+- bash — Commit the IDCODE check
+
+**Synthèse produite :**
+
+⏵ Les trois cartes répondent le **même IDCODE** (`0x029070dd`) — le JTAG est sain ; je consigne
 
 ## 3. Travail accompli
 
@@ -5108,7 +5161,7 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 972 autres
+- … et 976 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -5479,6 +5532,7 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("reports/rapport-synthese-40g.md"); t = p.read_text() ol
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/roadmap.md"); t = p.read_text() old = "**
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 

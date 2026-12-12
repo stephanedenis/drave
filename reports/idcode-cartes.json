@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-12",
+  "verification": {
+    "1-3.3": "0x029070dd (Altera, part 0x2907, ver 0x0)",
+    "1-3.4": "0x029070dd (Altera, part 0x2907, ver 0x0)",
+    "1-3.1": "0x029070dd (Altera, part 0x2907, ver 0x0)"
+  },
+  "constat": "les trois cartes repondent le meme IDCODE : le JTAG et le tap sont sains sur toutes",
+  "interpretation": "le 0x00E01400 de 1-3.3/1-3.4 ne vient pas du tap : il vient du hub VJTAG ou du design qui n'y demarre pas",
+  "reserves": ["l'idcode est celui du FPGA, pas du hub VJTAG", "le hub VJTAG est interne au design", "le design est le meme sur les trois"],
+  "suite": "verifier le hub VJTAG (scan_ir_hub) ou le demarrage du design sur 1-3.3/1-3.4"
+}

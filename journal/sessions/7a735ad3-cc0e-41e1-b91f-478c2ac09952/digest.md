@@ -25191,3 +25191,120 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-svf-identique.md reports/svf-identique.json reports … [727 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 19bd87d63] A5.4 — le SVF programme sur 1-3.3/1-3.4 est identique au bitstream local
+ 16 files changed, 159 insertions(+), 24 deletions(-)
+ create mode 100644 reports/rapport-svf-identique.md
+ create mode 100644 reports/svf-identique.json
+19bd87d63 A5.4 — le SVF programme sur 1-3.3/1-3.4 est identique au bitstream local
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 149 : **le SVF programmé sur 1-3.3/1-3.4 est identique** au bitstream local (md5 `cd9e9a13…`)
+
+**La vérification** : le SVF utilisé (`/tmp/p1_st2.svf`, **53 874 157 octets**, md5 `cd9e9a13e8a68bfb71b047178d62e6e4`) est **exactement** le bitstream local (`~/fpga-work/e40/ring_top.svf`, même md5).
+
+**Ce que cela dit** :
+- le **chargement n'est pas la cause** du `0x00E01400` sur 1-3.3/1-3.4 ;
+- les cartes répondent **différemment au VJTAG** malgré le **même design** ;
+- soit le **hub VJTAG** y est différent, soit le **design n'y démarre pas**.
+
+**La suite** :
+1. **tester le VJTAG** des cartes 1-3.3/1-3.4 (hub, irlen) ;
+2. **ou vérifier le sof** par `quartus_pgm`.
+
+**Commité** (`19bd87d63`) : fiche, JSON, backlog, `en-cours` à 1 997 mots ; revue et tableaux verts. Le goal reste **actif** (149/400) — **le test croisé sur les quatre cartes** a révélé une **divergence** : 1-3.3 et 1-3.4 rendent `0x00E01400` avec le **même bitstream**. C'est un **signe que le VJTAG ou le démarrage du design diffère** sur ces cartes — une piste concrète à creuser, mais qui **ne change pas** le diagnostic du lien 40G (bloqué par le PMA).
+
+
+## Tour 156
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 150/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 150 : je vérifie l'état et le dépôt (jalon des 150 rounds)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -1; python3 tools/verifie_en_cours.py 2>&1 | head -2; python3 tools/verifie_etat_a_jour.py 2>&1 | tail -2; git status --short | head -2", "description": "Check the state at round 150"}`
+
+  ```
+19bd87d63 A5.4 — le SVF programme sur 1-3.3/1-3.4 est identique au bitstream local
+  en-cours · 1997 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  état · dernier fait 19bd87d63 · dernier état 19bd87d63
+  ✅ aucun fait commité après le dernier état
+ M AGENTS.md
+ M docs/methode/panini-nipada.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 150 : **jalon des 150 rounds — état stable et cohérent**
+
+**Le contrôle** :
+- dernier commit **`19bd87d63`** (SVF identique) ;
+- `en-cours` à **1 997 mots**, 7 sections, ✅ ;
+- `verifie_etat_a_jour` : ✅ (dernier fait = dernier état) ;
+- `git status` : seuls les **fichiers pré-modifiés** (à ne pas toucher).
+
+**Le bilan après 150 rounds** :
+- **ring 5 nœuds** : **7/7 en simulation** — forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, anneau bouclé, lien coupé, consommation n1 ;
+- **lien 40G** : **bloqué par le PMA** (`0x2840`, PLL non verrouillée) — diagnostic complet, verrou matériel ;
+- **test croisé** : 1-3.1/1-3.2 → `0xA5A5…` + `0x2840` ; 1-3.3/1-3.4 → `0x00E01400` (même bitstream) — **divergence VJTAG/démarrage** à creuser ;
+- **documentation** : synthèse, fiches, JSON, backlog et roadmap **alignés**.
+
+**Le goal reste actif** (150/400) — **la partie routage/ring est entièrement validée en simulation** et **la partie lien 40G est bloquée matériellement**. L'état est **propre, cohérent et prêt à reprendre**.
+
+
+## Tour 157
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 151/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 151 : je teste le VJTAG des cartes 1-3.3/1-3.4 (idcode, hub)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 400 ssh rig 'for loc in 1-3.3 1-3.4 1-3.1; do echo \"=== $loc ===\"; timeout 100 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location $loc\" -c \"adapter speed 1000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap … [232 caractères tronqués]`
+
+  ```
+=== 1-3.3 ===
+Info : JTAG tap: auto0.tap tap/device found: 0x029070dd (mfg: 0x06e (Altera), part: 0x2907, ver: 0x0)
+=== 1-3.4 ===
+Info : JTAG tap: auto0.tap tap/device found: 0x029070dd (mfg: 0x06e (Altera), part: 0x2907, ver: 0x0)
+=== 1-3.1 ===
+Info : JTAG tap: auto0.tap tap/device found: 0x029070dd (mfg: 0x06e (Altera), part: 0x2907, ver: 0x0)
+  ```
+
+### 🤖 Assistant
+
+⏵ Les trois cartes répondent le **même IDCODE** (`0x029070dd`) — le JTAG est sain ; je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/idcode-cartes.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"verification\": {\n    \"1-3.3\": \"0x029070dd (Altera, part 0x2907, ver 0x0)\",\n    \"1-3.4\": \"0x029070dd (Altera, part 0x2907, ver 0x0)\",\n    \"1-3. … [2110 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 1997 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-idcode-cartes.md reports/idcode-cartes.json reports … [643 caractères tronqués]`

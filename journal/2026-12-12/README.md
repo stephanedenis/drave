@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**82 commits** · **1 session(s)** · **6 thème(s)**
+**83 commits** · **1 session(s)** · **6 thème(s)**
 
 ## Thèmes du jour
 
@@ -14,7 +14,7 @@
 | distribue | 21 | [distribue.md](distribue.md) |
 | docs | 11 | [docs.md](docs.md) |
 | memoire | 2 | [memoire.md](memoire.md) |
-| mesures | 46 | [mesures.md](mesures.md) |
+| mesures | 47 | [mesures.md](mesures.md) |
 | outils | 1 | [outils.md](outils.md) |
 | portes | 1 | [portes.md](portes.md) |
 
@@ -110,6 +110,7 @@
 | 18:01 | `4bdf7718d` | A5.4 — synthese : le ring 5 passe de 5 a 7 tests (consommation n1) |
 | 18:04 | `4cec29647` | A5.4 — roadmap : le ring 5 passe de 5/5 a 7/7 |
 | 18:12 | `9ca626045` | A5.4 — cartes 1-3.3 et 1-3.4 : 0x00E01400 (et non 0xA5A5) |
+| 18:16 | `19bd87d63` | A5.4 — le SVF programme sur 1-3.3/1-3.4 est identique au bitstream local |
 
 ## Le récit de la journée (écrit à la main)
 

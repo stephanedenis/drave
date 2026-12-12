@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1026 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1027 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -319,6 +319,7 @@
 | [rapport-hybride.md](rapport-hybride.md) | Rapport — hybride codec + mémoire, et le contexte |
 | [rapport-i2c-qsfp.md](rapport-i2c-qsfp.md) | Les deux modules QSFP répondent en I2C — les AOC sont présents au bout FPGA |
 | [rapport-id-registre.md](rapport-id-registre.md) | `0x2840 & 0x1F = 0` — ce n'est pas un registre ID |
+| [rapport-idcode-cartes.md](rapport-idcode-cartes.md) | Les trois cartes répondent le même IDCODE (`0x029070dd`) |
 | [rapport-idt-config.md](rapport-idt-config.md) | L'IDT8NxQ001 lit quasi nul : il n'est pas configuré — cohérent avec l'horloge morte |
 | [rapport-idt-datasheet.md](rapport-idt-datasheet.md) | La séquence de programmation de l'IDT reste introuvable ; le compteur 125M ne tourne pas |
 | [rapport-idt-outils.md](rapport-idt-outils.md) | Aucun outil local pour l'IDT8NxQ001 (seulement le cache Quartus) |

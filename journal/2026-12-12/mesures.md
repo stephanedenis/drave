@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (46)
+## Commits du jour (47)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -54,6 +54,7 @@
 | 17:06 | `3e13e4f27` | A5.4 — decouverte : liste [1,2,3,4,5] au retour du n5 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
 | 17:54 | `fac19edee` | A5.4 — consommation au n1 : loc=1, le paquet dst=1 est consomme | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
 | 18:12 | `9ca626045` | A5.4 — cartes 1-3.3 et 1-3.4 : 0x00E01400 (et non 0xA5A5) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
+| 18:16 | `19bd87d63` | A5.4 — le SVF programme sur 1-3.3/1-3.4 est identique au bitstream local | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
 
 ## Chiffres du jour
 
@@ -108,6 +109,7 @@
 - [reports/rapport-status-0xE01400.md](../../reports/rapport-status-0xE01400.md)
 - [reports/rapport-status-bits.md](../../reports/rapport-status-bits.md)
 - [reports/rapport-status-timing.md](../../reports/rapport-status-timing.md)
+- [reports/rapport-svf-identique.md](../../reports/rapport-svf-identique.md)
 - [reports/rapport-synthese-40g.md](../../reports/rapport-synthese-40g.md)
 - [reports/rapport-translation.md](../../reports/rapport-translation.md)
 - [reports/rapport-uif-ctrl-rd.md](../../reports/rapport-uif-ctrl-rd.md)
