@@ -14661,3 +14661,92 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**`enable_mif=0`**, ports MIF terminés, **`reconfig_mif_read` tiré à 0** ;\", \"**`enable_mif=0`**, **`reconfig_mi … [1362 caractères tronqués]`
+
+  ```
+en-cours · 1995 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 ea2c5414c] A5.4 — MIF activee (build OK) : la lecture de l'adresse 0 rend 0
+ 15 files changed, 226 insertions(+), 24 deletions(-)
+ create mode 100644 reports/mif-active.json
+ create mode 100644 reports/rapport-mif-active.md
+ea2c5414c A5.4 — MIF activee (build OK) : la lecture de l'adresse 0 rend 0
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 47 : **la MIF est activée** (build OK) — la lecture de l'adresse 0 rend 0
+
+**Le dispositif** :
+- wrapper local édité (`enable_mif(1)`, 4 ports MIF connectés, round 46) ;
+- QSF pointant le **QIP local** (`~/fpga-work/e40/reco/alt_e40_e_reco.qip`) ;
+- top avec **FSM de lecture MIF** (adresse 0, `read`/`waitrequest`), valeur exposée au VIR 1 du VJTAG.
+
+**Le build passe** (map/fit/asm/cpf, **0 erreur**) : le chemin MIF est **synthétisé**.
+
+**La mesure** : statut `0xA5A50004`, **`mif_val = 0`**.
+
+**Ce que ça dit** : l'activation est **effective** (le design compile avec le wrapper modifié et `enable_mif(1)`), mais la lecture de l'**adresse 0** rend 0 — soit cette adresse ne contient pas de donnée lisible (l'espace MIF est de **3 bits** dans `sv_xcvr_reconfig_mif`), soit le protocole `read`/`waitrequest` doit être affiné, soit le flux attend une **séquence** (comme les MIF du round 37).
+
+**La suite** :
+1. **tester les adresses 1 à 7** (les 3 bits de la MIF) ;
+2. **affiner le protocole** (`read` maintenu, gestion du `waitrequest`) ;
+3. **lire un registre PMA connu** si l'espace MIF le permet.
+
+**Commité** (`ea2c5414c`) : fiche, JSON, backlog, `en-cours` à 1 995 mots ; revue et tableaux verts. Le goal reste **actif** — pour la première fois, la MIF est **réellement activée dans le bitstream** ; il ne reste qu'à trouver la bonne adresse/le bon protocole.
+
+
+## Tour 52
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 48/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 48 : je lis les **4 adresses MIF** (0-3) au lieu d'une seule, pour trouver une valeur
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"ring_top.v\"); t = p.read_text()\nold = \"\"\"    reg  [31:0] mif_val;\n    reg  [1:0]  mif_st;\n    always @(posedge CLK_125M) begin\n        if (rst) begin\n            mif_st <= 2'd0; mif_rd <= 1'b0;\n        … [2546 caractères tronqués]`
+
+  ```
+FSM 4 adresses OK
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 350 warnings
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+1d0e3ec9fa60fe89d085f9fbb0638006  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'printf \"1-3.1 mif3: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x0290 … [658 caractères tronqués]`
+
+  ```
+1-3.1 mif3: programmed successfully
+VIR 8 = a5a50004
+VIR 9 = 00000000
+VIR 10 = 00000000
+VIR 11 = 00000000
+  ```
+
+### 🤖 Assistant
+
+⏵ Les 4 adresses MIF rendent 0 — je consigne et j'identifie le protocole à inspecter
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/mif-4addr.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"design\": \"FPGA-Stratix-V/work/e40 (FSM lisant les adresses MIF 0-3, valeurs aux VIR 1-3)\",\n  \"lectures\": {\"statut\": \"0xA5A50004\", \"mif_adr0\": \"0x0 … [3540 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-mif-4addr.md reports/mif-4addr.json reports/INDEX.m … [802 caractères tronqués]`

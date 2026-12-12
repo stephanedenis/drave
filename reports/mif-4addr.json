@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-11",
+  "design": "FPGA-Stratix-V/work/e40 (FSM lisant les adresses MIF 0-3, valeurs aux VIR 1-3)",
+  "lectures": {"statut": "0xA5A50004", "mif_adr0": "0x00000000", "mif_adr1": "0x00000000", "mif_adr2": "0x00000000"},
+  "constat": "les quatre premieres adresses MIF rendent 0 ; le build est OK et la MIF est activee",
+  "interpretation": "soit l'espace MIF est vide/non initialise sans sequence prealable, soit le protocole de lecture (read maintenu, waitrequest, readdata) n'est pas celui de notre FSM",
+  "suite": "inspecter sv_xcvr_reconfig_mif.sv (protocole read/waitrequest/readdata) et sv_xcvr_reconfig_mif_avmm.sv"
+}

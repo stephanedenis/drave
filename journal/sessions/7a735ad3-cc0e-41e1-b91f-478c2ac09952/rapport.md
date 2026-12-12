@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 31.3 h |
-| Tours | 51 |
-| Messages | 770 |
-| Appels d'outils | 707 |
+| Durée | 31.5 h |
+| Tours | 52 |
+| Messages | 776 |
+| Appels d'outils | 711 |
 | Fichiers touchés | 13 |
-| Commandes | 610 |
+| Commandes | 614 |
 | Sous-agents | 0 |
-| Commits | 85 |
+| Commits | 86 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -125,6 +125,8 @@
 **Tour 50** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 51** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 52** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -1917,7 +1919,38 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 
 **Synthèse produite :**
 
-⏵ La MIF est **activée** (build OK) mais la lecture de l'adresse 0 donne 0 — je consigne et j'itère sur l'adresse
+⏵ Round 47 : **la MIF est activée** (build OK) — la lecture de l'adresse 0 rend 0
+
+**Le dispositif** :
+- wrapper local édité (`enable_mif(1)`, 4 ports MIF connectés, round 46) ;
+- QSF pointant le **QIP local** (`~/fpga-work/e40/reco/alt_e40_e_reco.qip`) ;
+- top avec **FSM de lecture MIF** (adresse 0, `read`/`waitrequest`), valeur exposée au VIR 1 du VJTAG.
+
+**Le build passe** (map/fit/asm/cpf, **0 erreur**) : le chemin MIF est **synthétisé**.
+
+**La mesure** : statut `0xA5A50004`, **`mif_val = 0`**.
+
+**Ce que ça dit** : l'activation est **effective** (le design compile avec le wrapper modifié et `enable_mif(1)`), mais la lecture de l'**adresse 0** rend 0 — soit cette adresse ne contient pas de donnée lisible (l'espace MIF est de **3 bits** dans `sv_xcvr_reconfig_mif`), soit le protocole `read`/`waitrequest` doit être affiné, soit le flux attend une **séquence** (comme les MIF du round 37).
+
+**La suite** :
+1. **tester les adresses 1 à 7** (les 3 bits de la MIF) ;
+2. **affiner le protocole** (`read` maintenu, gestion du `waitrequest`) ;
+3. **lire un registre PMA connu** si l'espace MIF le permet.
+
+**Commité** (`ea2c5414c`) : fiche, JSON, backlog, `en-cours` à 1 995 mots ; revue et tableaux verts. Le goal reste **actif** — pour la première fois, la MIF est **réellement activée dans le bitstream** ; il ne reste qu'à trouver la bonne adresse/le bon protocole.
+
+### Tour 52 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Read four MIF addresses and build
+- bash — Read the four MIF addresses
+- bash — Write the MIF 4-address fiche and update the state
+- bash — Commit the MIF 4-address negative
+
+**Synthèse produite :**
+
+⏵ Les 4 adresses MIF rendent 0 — je consigne et j'identifie le protocole à inspecter
 
 ## 3. Travail accompli
 
@@ -1981,7 +2014,7 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 570 autres
+- … et 574 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -2214,4 +2247,5 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 
