@@ -20260,3 +20260,114 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-translation.md reports/translation.json reports/IND … [848 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 bea900443] A5.4 — traduction mgmt -> UIF confirmee : ADDR_XR_MIF_BASE = 0x38
+ 13 files changed, 179 insertions(+), 21 deletions(-)
+ create mode 100644 reports/rapport-translation.md
+ create mode 100644 reports/translation.json
+bea900443 A5.4 — traduction mgmt -> UIF confirmee : ADDR_XR_MIF_BASE = 0x38
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 94 : **traduction mgmt → UIF confirmée** — `ADDR_XR_MIF_BASE = 0x38`
+
+**La traduction** (`alt_xcvr_reconfig_h.sv`, lignes 50 et 179-183) :
+
+| adresse MIF | valeur |
+|---|---|
+| LCH | `0x38` |
+| PCH | `0x39` |
+| STATUS | `0x3A` |
+| OFFSET | `0x3B` |
+| DATA | `0x3C` |
+
+avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**.
+
+**Ce que cela dit** :
+- les adresses **mgmt** du MIF (`LOCAL_ADDR_XR_MIF_*`) sont **exactement** les adresses **`0x38`-`0x3C`** de l'UIF : la **traduction est directe** ;
+- les adresses **0-7** et **32+** du `mgmt_memory_map` (PHY/PMA) sont un **autre espace** (Nios), **pas l'UIF** : mon FSM utilise déjà le **bon espace** `0x38`-`0x3C` ;
+- la **calibration PDN (33)** n'est **pas accessible** par cette voie.
+
+**La suite** : la traduction étant directe, le problème restant est la **valeur `0x2840`** (statut global) et la **calibration du PMA**.
+
+**Commité** (`bea900443`) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** (94/400) — la **cartographie documentaire est complète** : adresses UIF, MIF, mgmt, contrôleur, capture. Le seul verrou restant est **matériel** : le PMA renvoie `0x2840` (statut global, PLL non verrouillée) tant qu'il n'est pas **calibré**, et la calibration PDN (33) n'est **pas atteignable** par le chemin UIF.
+
+
+## Tour 101
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 95/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 95 : je vérifie le câblage `reconfig_from_xcvr` dans le top (chemin de la donnée PMA)
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && grep -n 'reconfig_from\\|reconfig_to' ring_top.v | head -8; echo '=== u_e40 ==='; sed -n '95,110p' ring_top.v", "description": "Check the reconfig bundle wiring in the top"}`
+
+  ```
+119:        .reconfig_to_reconfig_to_xcvr           (rc_to),
+120:        .reconfig_from_reconfig_from_xcvr       (rc_from),
+135:        .reconfig_to_xcvr        (rc_to),
+136:        .reconfig_from_xcvr      (rc_from),
+=== u_e40 ===
+        end
+    end
+
+    e40 u_e40 (
+        .clk_ref_clk                            (CLK_QSFP),
+        .clk_rxmac_clk_rxmac                    (CLK_125M),
+        .clk_txmac_clk_txmac                    (CLK_125M),
+        .lanes_deskewed_lanes_deskewed          (lanes_deskewed),
+        .local_fault_status_local_fault_status  (local_fault),
+        .mac_rx_arst_ST_mac_rx_arst_ST          (rst),
+        .mac_tx_arst_ST_mac_tx_arst_ST          (rst),
+        .pcs_rx_arst_ST_pcs_rx_arst_ST          (rst),
+        .pcs_tx_arst_ST_pcs_tx_arst_ST          (rst),
+        .pma_arst_ST_pma_arst_ST                (rst),
+        .remote_fault_status_remote_fault_status(remote_fault),
+        .rx_serial_rx_serial                    (RX),
+  ```
+
+### 🤖 Assistant
+
+⏵ Le câblage `reconfig_from_xcvr` est **correct** (IP ↔ contrôleur) — je consigne et clos la cartographie
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/wiring.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"source\": \"FPGA-Stratix-V/work/e40/ring_top.v (lignes 119-120, 135-136)\",\n  \"cablage\": {\n    \"u_e40.reconfig_to_reconfig_to_xcvr\": \"rc_to\",\n    \"u_e40 … [2480 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2003 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; UIF 0x38-0x3C ; câblage IP↔contrôleur correct.\", \" ; UIF 0x38-0x3C ; câblage OK.\")\np.write_text(t)\nEOF\npy … [994 caractères tronqués]`
+
+  ```
+en-cours · 2002 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 e186fa7db] A5.4 — le cablage reconfig_from_xcvr est correct (IP <-> controleur)
+ 13 files changed, 190 insertions(+), 21 deletions(-)
+ create mode 100644 reports/rapport-wiring.md
+ create mode 100644 reports/wiring.json
+e186fa7db A5.4 — le cablage reconfig_from_xcvr est correct (IP <-> controleur)
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; UIF 0x38-0x3C ; câblage OK.\", \" ; UIF 0x38-0x3C.\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py  … [258 caractères tronqués]`

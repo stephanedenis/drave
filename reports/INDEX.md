@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **989 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **990 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -993,5 +993,6 @@
 | [rapport-vision-qwen2vl.md](rapport-vision-qwen2vl.md) | La vision n'est plus bloquée — elle est MESURÉE, et elle a tort |
 | [rapport-vitesse-v41.md](rapport-vitesse-v41.md) | Rapport — La nuit des optimisations V4.1 : ×3,54 sur la passe, et pas un chiffre changé |
 | [rapport-vram-transfert.md](rapport-vram-transfert.md) | La VRAM : ce qui coûte n'est pas le lien, c'est l'allocation |
+| [rapport-wiring.md](rapport-wiring.md) | Le câblage `reconfig_from_xcvr` est correct (IP ↔ contrôleur) |
 | [rapport-wrapper-mif.md](rapport-wrapper-mif.md) | Le wrapper local est édité : `enable_mif(1)` et ports MIF connectés |
 | [toutes-langues.md](toutes-langues.md) | Extension à toutes les langues, puis aux grands corpus |

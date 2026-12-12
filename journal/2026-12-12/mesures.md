@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (29)
+## Commits du jour (31)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -37,10 +37,12 @@
 | 13:48 | `88fc68459` | A5.4 — le canal logique 1 rend aussi 0x2840 : ni offset ni canal ne changent la valeur | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 | 13:51 | `df1751f37` | A5.4 — 0x2840 est global : 6 lectures identiques (2 canaux x 3 offsets) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 | 13:56 | `668d0a339` | A5.4 — carte mgmt_memory_map : 0-7 PHY, 32+ PMA, calibration PDN = 33 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
+| 14:00 | `bea900443` | A5.4 — traduction mgmt -> UIF confirmee : ADDR_XR_MIF_BASE = 0x38 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
+| 14:03 | `e186fa7db` | A5.4 — le cablage reconfig_from_xcvr est correct (IP <-> controleur) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 49.4 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 49.5 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -71,9 +73,11 @@
 - [reports/rapport-reco-count.md](../../reports/rapport-reco-count.md)
 - [reports/rapport-reco-full.md](../../reports/rapport-reco-full.md)
 - [reports/rapport-status-bits.md](../../reports/rapport-status-bits.md)
+- [reports/rapport-translation.md](../../reports/rapport-translation.md)
 - [reports/rapport-uif-ctrl-rd.md](../../reports/rapport-uif-ctrl-rd.md)
 - [reports/rapport-uif-ctrl.md](../../reports/rapport-uif-ctrl.md)
 - [reports/rapport-uif-modes.md](../../reports/rapport-uif-modes.md)
+- [reports/rapport-wiring.md](../../reports/rapport-wiring.md)
 
 <!-- notes -->
 

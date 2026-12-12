@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**34 commits** · **1 session(s)** · **3 thème(s)**
+**36 commits** · **1 session(s)** · **3 thème(s)**
 
 ## Thèmes du jour
 
@@ -13,13 +13,13 @@
 |---|---|---|
 | distribue | 4 | [distribue.md](distribue.md) |
 | docs | 1 | [docs.md](docs.md) |
-| mesures | 29 | [mesures.md](mesures.md) |
+| mesures | 31 | [mesures.md](mesures.md) |
 
 ## Sessions DSH
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 49.4 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 49.5 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -59,6 +59,8 @@
 | 13:48 | `88fc68459` | A5.4 — le canal logique 1 rend aussi 0x2840 : ni offset ni canal ne changent la valeur |
 | 13:51 | `df1751f37` | A5.4 — 0x2840 est global : 6 lectures identiques (2 canaux x 3 offsets) |
 | 13:56 | `668d0a339` | A5.4 — carte mgmt_memory_map : 0-7 PHY, 32+ PMA, calibration PDN = 33 |
+| 14:00 | `bea900443` | A5.4 — traduction mgmt -> UIF confirmee : ADDR_XR_MIF_BASE = 0x38 |
+| 14:03 | `e186fa7db` | A5.4 — le cablage reconfig_from_xcvr est correct (IP <-> controleur) |
 
 ## Le récit de la journée (écrit à la main)
 

@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-12",
+  "source": "FPGA-Stratix-V/work/e40/ring_top.v (lignes 119-120, 135-136)",
+  "cablage": {
+    "u_e40.reconfig_to_reconfig_to_xcvr": "rc_to",
+    "u_e40.reconfig_from_reconfig_from_xcvr": "rc_from",
+    "u_rc.reconfig_to_xcvr": "rc_to",
+    "u_rc.reconfig_from_xcvr": "rc_from"
+  },
+  "constat": "le bundle reconfig_to/from_xcvr est correctement connecte entre l'IP e40 et le controleur alt_e40_e_reco",
+  "interpretation": "le 0x2840 ne vient donc pas d'un cablage errone : c'est la reponse du PMA lui-meme (statut global, PLL non verrouillee)",
+  "reserves": ["le bundle est un conduit 560/368 bits, verifie au niveau top", "le PMA peut necessiter une calibration", "les bits 6/11/13 restent a decoder"],
+  "suite": "conclure la cartographie et passer a l'interpretation de 0x2840 ou a la calibration materielle"
+}

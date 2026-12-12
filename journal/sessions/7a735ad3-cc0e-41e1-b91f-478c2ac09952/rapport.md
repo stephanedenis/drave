@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 49.4 h |
-| Tours | 100 |
-| Messages | 1099 |
-| Appels d'outils | 933 |
+| Durée | 49.5 h |
+| Tours | 101 |
+| Messages | 1105 |
+| Appels d'outils | 937 |
 | Fichiers touchés | 13 |
-| Commandes | 832 |
+| Commandes | 836 |
 | Sous-agents | 0 |
-| Commits | 159 |
+| Commits | 161 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -229,6 +229,8 @@
 **Tour 99** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 **Tour 100** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
+
+**Tour 101** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -3514,7 +3516,41 @@ end
 
 **Synthèse produite :**
 
-⏵ **La traduction mgmt → UIF est confirmée** : `ADDR_XR_MIF_BASE = 0x38` (7<<3) ; LCH `0x38`, PCH `0x39`, STATUS `0x3A`, OFFSET `0x3B`, DATA `0x3C`
+⏵ Round 94 : **traduction mgmt → UIF confirmée** — `ADDR_XR_MIF_BASE = 0x38`
+
+**La traduction** (`alt_xcvr_reconfig_h.sv`, lignes 50 et 179-183) :
+
+| adresse MIF | valeur |
+|---|---|
+| LCH | `0x38` |
+| PCH | `0x39` |
+| STATUS | `0x3A` |
+| OFFSET | `0x3B` |
+| DATA | `0x3C` |
+
+avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**.
+
+**Ce que cela dit** :
+- les adresses **mgmt** du MIF (`LOCAL_ADDR_XR_MIF_*`) sont **exactement** les adresses **`0x38`-`0x3C`** de l'UIF : la **traduction est directe** ;
+- les adresses **0-7** et **32+** du `mgmt_memory_map` (PHY/PMA) sont un **autre espace** (Nios), **pas l'UIF** : mon FSM utilise déjà le **bon espace** `0x38`-`0x3C` ;
+- la **calibration PDN (33)** n'est **pas accessible** par cette voie.
+
+**La suite** : la traduction étant directe, le problème restant est la **valeur `0x2840`** (statut global) et la **calibration du PMA**.
+
+**Commité** (`bea900443`) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** (94/400) — la **cartographie documentaire est complète** : adresses UIF, MIF, mgmt, contrôleur, capture. Le seul verrou restant est **matériel** : le PMA renvoie `0x2840` (statut global, PLL non verrouillée) tant qu'il n'est pas **calibré**, et la calibration PDN (33) n'est **pas atteignable** par le chemin UIF.
+
+### Tour 101 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [840 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Check the reconfig bundle wiring in the top
+- bash — Write the wiring fiche and update the state
+- bash — Trim and commit the wiring finding
+- bash — Trim and amend
+
+**Synthèse produite :**
+
+⏵ Le câblage `reconfig_from_xcvr` est **correct** (IP ↔ contrôleur) — je consigne et clos la cartographie
 
 ## 3. Travail accompli
 
@@ -3578,7 +3614,7 @@ end
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 792 autres
+- … et 796 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -3885,4 +3921,6 @@ end
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 
