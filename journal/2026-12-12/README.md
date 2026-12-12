@@ -5,13 +5,13 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**16 commits** · **1 session(s)** · **3 thème(s)**
+**17 commits** · **1 session(s)** · **3 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
-| distribue | 1 | [distribue.md](distribue.md) |
+| distribue | 2 | [distribue.md](distribue.md) |
 | docs | 1 | [docs.md](docs.md) |
 | mesures | 14 | [mesures.md](mesures.md) |
 
@@ -19,7 +19,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 47.3 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 47.4 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -41,6 +41,7 @@
 | 11:11 | `9bb4648d5` | A5.4 — la capture de la donnee se fait dans ST_CHECK_CTRLLOCK, le chemin est correct |
 | 11:24 | `ec9cb4143` | A5.4 — le native_readdata vient du bundle reconfig_from_xcvr (PMA) |
 | 11:31 | `01294dda8` | A5.4 — SV_XR_STATUS_PLL_LOCKED_OFST = 2 : le bit 2 de 0x104 est le PLL locked |
+| 11:53 | `291daf5b3` | A5.4 — STATUS = DATA = 0x104 : la valeur vient du chemin, pas du registre DPRIO |
 
 ## Le récit de la journée (écrit à la main)
 

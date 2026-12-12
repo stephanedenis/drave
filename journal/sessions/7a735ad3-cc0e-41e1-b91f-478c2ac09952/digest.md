@@ -18599,3 +18599,67 @@ AssertionError: absent docs/pilotage/backlog/A5.4-fpga.md: '- **Prochaine action
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n 'STATUS (0x3A)\\|Prochaine action' docs/pilotage/backlog/A5.4-fpga.md | tail -3; python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/backlog/A5.4-fpga.md\"); t = p.read_text()\nold = \"- **Prochaine action** : … [1699 caractères tronqués]`
+
+  ```
+117:- **Prochaine action** : la licence **faite**, M1 **calculé** ; le prochain geste est le **PRBS 40G**
+129:- **Prochaine action** : **G3 — `ring_phy`** (PRBS 4 × 10,3125 Gbps, refclk 644,53125 MHz,
+331:- **Prochaine action** : comparer 0x104 au registre PMA 0x22, vérifier la calibration.
+recherche: absent
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 291daf5b3] A5.4 — STATUS = DATA = 0x104 : la valeur vient du chemin, pas du registre DPRIO
+ 12 files changed, 172 insertions(+), 19 deletions(-)
+ create mode 100644 reports/rapport-status-data.md
+ create mode 100644 reports/status-data.json
+291daf5b3 A5.4 — STATUS = DATA = 0x104 : la valeur vient du chemin, pas du registre DPRIO
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 76 : **STATUS = DATA = `0x104`** — la même valeur aux deux registres !
+
+**La mesure** (lecture séparée dans la même séquence LCH → OFFSET → GO) :
+
+| registre | valeur |
+|---|---|
+| STATUS (`0x3A`) | `0x00000104` |
+| DATA (`0x3C`) | `0x00000104` |
+
+**Ce que cela dit** : les **deux registres renvoient la même valeur** — elle ne vient donc **pas du registre de donnée** mais du **chemin**. Le STATUS du basic (`plock_granted`, `reg_plock`, `reg_is_phys_addr`, `reg_write_incr`) et le DATA renvoient `0x104` : la **lecture n'atteint pas le registre DPRIO** et renvoie un **statut constant**.
+
+**Les réserves** : le STATUS et le DATA passent par la **même capture** `uif_rdata` ; `0x104` = bit 8 + bit 2 ; le FSM peut **lire trop tôt** (le DPRIO pas fini).
+
+**La suite** :
+1. **vérifier le timing** (attendre la fin complète de l'opération) ;
+2. **lire le registre de statut PMA** (`0x22`) séparément.
+
+**Commité** (`291daf5b3`) : fiche, JSON, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** (76/400) — le `0x104` est maintenant identifié comme **constant au STATUS comme au DATA** : c'est un **statut de chemin**, pas la donnée du PMA. La prochaine étape est de **synchroniser** la lecture sur la fin réelle de l'opération DPRIO et de relire le statut PMA `0x22` séparément.
+
+
+## Tour 83
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 77/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ **Piste décisive** : le STATUS renvoie `uif_ctrl_rd` aux bits 1:0 — le bit 2 de `0x104` est notre `uif_ctrl=1` (`0x6`), pas une donnée PMA !
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/uif-ctrl-rd.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco/alt_xreconf_uif.sv (ligne 216, lecture STATUS)\",\n  \"formule_status\": \"user_reconfig_readdata <= {{22{1'b0}}, s … [3835 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2003 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" : reflet de `uif_ctrl` (notre GO), pas du PMA.\", \" : reflet de `uif_ctrl`.\")\np.write_text(t)\nEOF\npython3 to … [1274 caractères tronqués]`

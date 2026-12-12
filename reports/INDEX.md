@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **971 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **972 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -945,6 +945,7 @@
 | [rapport-transport-liste.md](rapport-transport-liste.md) | Phase 3.2 — transporter la LISTE au lieu du vecteur |
 | [rapport-travail-reel.md](rapport-travail-reel.md) | Le moteur est-il prêt pour du vrai travail ? |
 | [rapport-typoglycemie.md](rapport-typoglycemie.md) | La typoglycémie du modèle : il lit les lettres, pas les formes |
+| [rapport-uif-ctrl-rd.md](rapport-uif-ctrl-rd.md) | Le STATUS renvoie `uif_ctrl_rd` — le `0x104` reflète notre propre contrôle, pas le PMA |
 | [rapport-uif-ctrl.md](rapport-uif-ctrl.md) | DÉBLOCAGE : `uif_ctrl = 1` (GO `0x3A=0x6`) — les registres PMA répondent `0x104` |
 | [rapport-uif-done.md](rapport-uif-done.md) | Statut UIF 0 (done) après le GO — mais DATA toujours 0 |
 | [rapport-uif-go-test.md](rapport-uif-go-test.md) | Le GO est en place (build OK) — la lecture DATA rend toujours 0 |

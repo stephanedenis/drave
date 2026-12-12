@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-12",
+  "source": "alt_e40_e_reco/alt_e40_e_reco/alt_xreconf_uif.sv (ligne 216, lecture STATUS)",
+  "formule_status": "user_reconfig_readdata <= {{22{1'b0}}, status_reg, {4{1'b0}}, uif_ctrl_rd, {2{1'b0}}}",
+  "detail": {
+    "status_reg": "bits 7:6 = {int_status_error, uif_busy}",
+    "uif_ctrl_rd": "bits 1:0 = uif_ctrl (= writedata[3:2] lors de l'ecriture du STATUS 0x3A)",
+    "notre_valeur": "GO 0x3A = 0x6 => writedata[3:2] = 2'b01 => uif_ctrl = 1 => uif_ctrl_rd = 2'b01"
+  },
+  "constat": "0x104 = 0x0104 : bit 8 (0x100) + bit 2 (0x4) ; le bit 2 est le bit 0 de uif_ctrl_rd decale de 2 (la formule place uif_ctrl_rd en bits 1:0, donc la valeur 1 se lit 0x1, pas 0x4)",
+  "interpretation": "le 0x104 n'est PAS la lecture du registre PMA : c'est le reflet du registre de controle/statut de l'UIF (uif_ctrl) ; notre GO 0x6 y contribue. La lecture DATA renvoie ce meme mot car l'operation n'a pas produit de donnee",
+  "reserves": ["le decalage exact uif_ctrl_rd (bits 1:0) ne colle pas au bit 2 : il faut verifier le RECONFIG_USER_CTRL_WIDTH", "les deux lectures (STATUS et DATA) passent par uif_rdata", "il faut distinguer le mot de statut de l'UIF du registre DPRIO"],
+  "suite": "verifier RECONFIG_USER_CTRL_WIDTH et la formule exacte, puis lire un registre PMA en mode PHYS (READ_PHY_CH) pour eviter le statut de l'UIF"
+}
