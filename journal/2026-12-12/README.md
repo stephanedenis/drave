@@ -5,14 +5,14 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**74 commits** · **1 session(s)** · **5 thème(s)**
+**75 commits** · **1 session(s)** · **5 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
 | distribue | 18 | [distribue.md](distribue.md) |
-| docs | 9 | [docs.md](docs.md) |
+| docs | 10 | [docs.md](docs.md) |
 | memoire | 2 | [memoire.md](memoire.md) |
 | mesures | 44 | [mesures.md](mesures.md) |
 | outils | 1 | [outils.md](outils.md) |
@@ -101,6 +101,7 @@
 | 17:17 | `c8af1420e` | A5.4 — l'anneau est boucle : n5 P1 -> n1 P1, la liste [1,2,3,4,5] revient |
 | 17:21 | `d2284391e` | A5.4 — roadmap mise a jour : ring 5 noeuds 5/5 en simulation, lien 40G bloque |
 | 17:37 | `1a2238ec3` | A5.4 — ring 5 noeuds : 5/5 reproductible (re-execution) |
+| 17:40 | `be3ee614c` | A5.4 — coherence de l'etat : les trois sources disent la meme chose |
 
 ## Le récit de la journée (écrit à la main)
 

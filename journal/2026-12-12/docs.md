@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (9)
+## Commits du jour (10)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -17,6 +17,7 @@
 | 16:16 | `4572df803` | A5.4 — etat du depot : propre hors fichiers pre-modifies | `en-cours.md`, `README.md`, `distribue.md` (+10) |
 | 16:26 | `9ec10e4e0` | A5.4 — backlog : l'acces direct 0x20 est perime, prochaine action = calibration/refclk | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+5) |
 | 16:29 | `e7bc28c4a` | A5.4 — ligne d'etat corrigee : STATUS/DATA 0x104 -> DATA 0x2840 | `en-cours.md`, `README.md`, `distribue.md` (+7) |
+| 17:40 | `be3ee614c` | A5.4 — coherence de l'etat : les trois sources disent la meme chose | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
 
 ## Sessions actives ce jour
 
@@ -28,6 +29,7 @@
 - [reports/rapport-address-map-doc.md](../../reports/rapport-address-map-doc.md)
 - [reports/rapport-archive.md](../../reports/rapport-archive.md)
 - [reports/rapport-basic-fsm.md](../../reports/rapport-basic-fsm.md)
+- [reports/rapport-coherence.md](../../reports/rapport-coherence.md)
 - [reports/rapport-etat-repo.md](../../reports/rapport-etat-repo.md)
 
 <!-- notes -->
