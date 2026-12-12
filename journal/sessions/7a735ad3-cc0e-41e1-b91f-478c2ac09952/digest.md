@@ -22215,3 +22215,73 @@ b6d802456 A5.4 — synthese mise a jour (113 rounds) apres la consolidation du d
 ⏵ Le markdown de l'état est cassé (`**A5.4****basic**`) — je corrige et je commite
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**A5.4****basic**\", \"**A5.4** : **basic**\")\np.write_text(t)\nEOF\ngrep -n 'A5.4' docs/pilotage/en-cours.md | h … [464 caractères tronqués]`
+
+  ```
+53:**A5.4** : **basic** ; mode **manual** ; **STATUS = DATA = 0x104** ; **readdata PMA** ; raw → 0x108 ; **busy=bit 8 → PMA = 0x2840** (bits 6/11/13) ; 0x2840 global ; UIF 0x38-0x3C ; **status : 0x00E01400** ; **deux voies confirment** (ni ID ni verrou) Reste : NIC.
+105:| **A — le moteur** | **A6.2** | A3.4 (Colab) ; A5.4 (rig+ring) | **A6.2** : chronomètre par couche + compteur HC ; **A5.4** : **licence faite (07/12)**, **M1 calculé (4,40 Mo)**, **NIC installée (10/12, x8, 2×40G, câblée B)**, **G3 la PHY 40G** (`ring_phy`), le **ring**, le **bus matériel** |
+  en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+[s/v7 d672e4010] A5.4 — correction du markdown de l'etat (A5.4 et basic colles)
+ 10 files changed, 120 insertions(+), 19 deletions(-)
+d672e4010 A5.4 — correction du markdown de l'etat (A5.4 et basic colles)
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 118 : **correction du markdown de l'état** (`**A5.4****basic**` → `**A5.4** : **basic**`)
+
+**Le constat** : le paragraphe A5.4 de l'`en-cours` avait deux gras collés (`**A5.4****basic**`) — un défaut d'affichage.
+
+**La correction** : `**A5.4** : **basic**` — et l'état est revenu à **1 999 mots**.
+
+**La suite** :
+1. **vérification physique du refclk** (AC-coupling, VCCR, niveau) ;
+2. **calibration PDN** ;
+3. **autre carte / design de référence**.
+
+**Commité** (`d672e4010`) : correction de l'état, revue et tableaux verts. Le goal reste **actif** (118/400) — l'**état est propre et relisible** : la ligne A5.4 résume la chaîne complète (basic, mode manual, STATUS/DATA 0x104, busy bit 8 → 0x2840, UIF 0x38-0x3C, status 0x00E01400, deux voies confirmant l'absence d'ID/verrou). Le diagnostic logiciel est **complet**, le **blocage est matériel**, et l'état est **prêt à reprendre**.
+
+
+## Tour 125
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 119/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 119 : je vérifie la taille et la structure de l'état (consolidation finale)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && wc -w docs/pilotage/en-cours.md; head -12 docs/pilotage/en-cours.md; echo '--- sections ---'; grep -c '^## ' docs/pilotage/en-cours.md", "description": "Check the state size and structure"}`
+
+  ```
+1999 docs/pilotage/en-cours.md
+# En ce moment
+
+**Mis à jour : 2026-12-12, 9 h 20 HNE (matériel : **MAC/PCS 40G construit** — 18 366 cellules, **trois bitstreams**, **4/4** cartes programmées, **0/2 liens** ; NIC x8, 2 ports 40G ; 959 f. / 1 443 JSON)**
+
+> **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
+>
+> **Comment lire.** Identifiants (`A6.2`, `B13`, `J4`) et sigles : [roadmap](roadmap.md) § « Lire les identifiants ».
+>
+> **Qui écrit ici** : **une** session à la fois ; `python3 tools/sessions.py --status` avant d'écrire. Les autres
+> rendent un **diff** (voir [continuité](../methode/continuite.md)).
+
+## Sessions en cours
+--- sections ---
+7
+  ```
+
+### 🤖 Assistant
+
+⏵ L'en-tête de l'état porte des compteurs **obsolètes** (959/1443 au lieu de 1012/1496) — je corrige
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/959 f\\. \\/ 1 443 JSON/1 012 f. \\/ 1 496 JSON/' docs/pilotage/en-cours.md && head -3 docs/pilotage/en-cours.md | tail -1; python3 tools/verifie_en_cours.py 2>&1 | head -2; python3 tools/revue_documentation.py 2>&1 | tail  … [394 caractères tronqués]`

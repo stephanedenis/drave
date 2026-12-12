@@ -1,6 +1,6 @@
 # En ce moment
 
-**Mis à jour : 2026-12-12, 9 h 20 HNE (matériel : **MAC/PCS 40G construit** — 18 366 cellules, **trois bitstreams**, **4/4** cartes programmées, **0/2 liens** ; NIC x8, 2 ports 40G ; 959 f. / 1 443 JSON)**
+**Mis à jour : 2026-12-12, 9 h 20 HNE (matériel : **MAC/PCS 40G construit** — 18 366 cellules, **trois bitstreams**, **4/4** cartes programmées, **0/2 liens** ; NIC x8, 2 ports 40G ; 1 012 f. / 1 496 JSON)**
 
 > **État courant, pas histoire** : une sous-section par session active ; preuves et plan plus bas (**La carte**).
 >

@@ -8,13 +8,13 @@
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
 | Durée | 51.6 h |
-| Tours | 124 |
-| Messages | 1229 |
-| Appels d'outils | 1015 |
+| Tours | 125 |
+| Messages | 1233 |
+| Appels d'outils | 1017 |
 | Fichiers touchés | 13 |
-| Commandes | 911 |
+| Commandes | 913 |
 | Sous-agents | 0 |
-| Commits | 189 |
+| Commits | 190 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -277,6 +277,8 @@
 **Tour 123** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 124** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 125** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -4184,7 +4186,29 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 
 **Synthèse produite :**
 
-⏵ Le markdown de l'état est cassé (`**A5.4****basic**`) — je corrige et je commite
+⏵ Round 118 : **correction du markdown de l'état** (`**A5.4****basic**` → `**A5.4** : **basic**`)
+
+**Le constat** : le paragraphe A5.4 de l'`en-cours` avait deux gras collés (`**A5.4****basic**`) — un défaut d'affichage.
+
+**La correction** : `**A5.4** : **basic**` — et l'état est revenu à **1 999 mots**.
+
+**La suite** :
+1. **vérification physique du refclk** (AC-coupling, VCCR, niveau) ;
+2. **calibration PDN** ;
+3. **autre carte / design de référence**.
+
+**Commité** (`d672e4010`) : correction de l'état, revue et tableaux verts. Le goal reste **actif** (118/400) — l'**état est propre et relisible** : la ligne A5.4 résume la chaîne complète (basic, mode manual, STATUS/DATA 0x104, busy bit 8 → 0x2840, UIF 0x38-0x3C, status 0x00E01400, deux voies confirmant l'absence d'ID/verrou). Le diagnostic logiciel est **complet**, le **blocage est matériel**, et l'état est **prêt à reprendre**.
+
+### Tour 125 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*2 appels d'outils.* Actions notables :
+
+- bash — Check the state size and structure
+- bash — Fix the header counters and commit
+
+**Synthèse produite :**
+
+⏵ L'en-tête de l'état porte des compteurs **obsolètes** (959/1443 au lieu de 1012/1496) — je corrige
 
 ## 3. Travail accompli
 
@@ -4248,7 +4272,7 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 871 autres
+- … et 873 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -4585,4 +4609,5 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/959 f\. \/ 1 443 JSON/1 012 f. \/ 1 496 JSON/' docs/pilotage/en-cours.md && head -3 docs/pilotag
 
