@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **937 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **938 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -357,6 +357,7 @@
 | [rapport-mif-disabled.md](rapport-mif-disabled.md) | `enable_mif = 0` : la MIF du contrôleur est désactivée par défaut |
 | [rapport-mif-path.md](rapport-mif-path.md) | Le chemin MIF est mort : l'écriture du loopback 0x61 n'est pas relue |
 | [rapport-mif-sections.md](rapport-mif-sections.md) | Le MIF canal couvre PMA et PCS (dont PCS10G) — une séquence, pas des registres |
+| [rapport-mif-tie.md](rapport-mif-tie.md) | Le e40 inclut le QIP de l'IP ; `reconfig_mif_read` est tiré à 0 dans le RTL |
 | [rapport-mif-wrapper.md](rapport-mif-wrapper.md) | Le wrapper du contrôleur confirme : `enable_mif(0)` et ports MIF terminés |
 | [rapport-mif-zero.md](rapport-mif-zero.md) | MIF du contrôleur : PLL locked 0, signal detect 0 — le PMA ne verrouille pas |
 | [rapport-minimal.md](rapport-minimal.md) | Drave — test de principe : modèle minimal en ternaire / multi-bits |

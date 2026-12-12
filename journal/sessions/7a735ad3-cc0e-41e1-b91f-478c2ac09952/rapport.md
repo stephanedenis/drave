@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 30.7 h |
-| Tours | 48 |
-| Messages | 746 |
-| Appels d'outils | 689 |
+| Durée | 30.8 h |
+| Tours | 49 |
+| Messages | 753 |
+| Appels d'outils | 694 |
 | Fichiers touchés | 13 |
-| Commandes | 592 |
+| Commandes | 597 |
 | Sous-agents | 0 |
-| Commits | 79 |
+| Commits | 80 |
 | Compactages de contexte | 1 |
 
 ## Objectifs déclarés
@@ -119,6 +119,8 @@
 **Tour 47** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 **Tour 48** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
+
+**Tour 49** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [559 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -1807,7 +1809,42 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 
 **Synthèse produite :**
 
-⏵ **Le wrapper confirme** : `enable_mif(0)` et les ports `reconfig_mif_*` **terminés** ; `enable_direct` non surchargé (=1) — je consigne et prépare la correction
+⏵ Round 44 : le **wrapper du contrôleur confirme** `enable_mif(0)` et des ports MIF **terminés** — la MIF est hors du design
+
+**Les paramètres effectifs** du wrapper `alt_e40_e_reco.v` :
+
+| paramètre | valeur |
+|---|---|
+| `number_of_reconfig_interfaces` | 8 |
+| `enable_offset` / `enable_lc` | 1 / 1 |
+| `enable_analog` | 1 |
+| **`enable_mif`** | **0** |
+| `enable_pll` | 0 |
+| `enable_direct` (non surchargé) | **1** — accès basic actif |
+
+**Les ports MIF** : `reconfig_mif_address`/`read` **non connectés**, `readdata = 0`, `waitrequest = 0` — la MIF n'est pas seulement désactivée, elle est **hors du design**.
+
+**Ce que cela implique** :
+- pour utiliser la MIF, il faut **modifier le wrapper** (`enable_mif(1)`) **et connecter** les ports `reconfig_mif_*` — adresse **3 bits**, readdata **16 bits** — à un maître ;
+- l'**accès basic/direct** (`enable_direct = 1`) est déjà actif — c'est une alternative concrète, avec son propre espace d'adresses (`width_bwa`).
+
+**La suite** : soit **activer la MIF** dans le wrapper et câbler ses ports, soit **attaquer l'accès basic** (lire `sv_xcvr_reconfig_basic`/`sv_xrbasic_l2p_addr`).
+
+**Commité** (`16c6fd81c`) : fiche, JSON, backlog, `en-cours` à 1 995 mots ; revue et tableaux verts. Le goal reste **actif** — la cause des zéros MIF est maintenant prouvée **dans le design réel** (paramètre + ports terminés), et deux chemins de correction sont identifiés.
+
+### Tour 49 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [839 caractères tronqués]
+
+*5 appels d'outils.* Actions notables :
+
+- bash — Locate the e40 design's reconfig sources
+- bash — Find how the e40 project includes the reconfig controller
+- bash — Check the MIF ports and copy the controller locally
+- bash — Write the MIF tie fiche and update the state
+- bash — Trim, fix the roadmap, and commit
+
+**Synthèse produite :**
+
+⏵ **Détail clé** : `reconfig_mif_read` est **tiré à 0** (ligne 781) et les ports MIF sont 32/16 bits — je consigne et prépare l'édition locale
 
 ## 3. Travail accompli
 
@@ -1871,7 +1908,7 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 552 autres
+- … et 557 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -2098,4 +2135,5 @@ Elles **s'enchaînent** (+~`0x5B000` par lecture, ~4 ms) → **~125 MHz**, la fr
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| \*\*937\*\* \/ \*\*1421\*\* |/| **938** \/ **1422** |/' docs/pilotage/en-cours.md && python3 t
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/roadmap.md"); t = p.read_text() old = "le
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 

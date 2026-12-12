@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**46 commits** · **1 session(s)** · **5 thème(s)**
+**47 commits** · **1 session(s)** · **5 thème(s)**
 
 ## Thèmes du jour
 
@@ -13,7 +13,7 @@
 |---|---|---|
 | distribue | 18 | [distribue.md](distribue.md) |
 | docs | 1 | [docs.md](docs.md) |
-| mesures | 24 | [mesures.md](mesures.md) |
+| mesures | 25 | [mesures.md](mesures.md) |
 | modele | 2 | [modele.md](modele.md) |
 | portes | 1 | [portes.md](portes.md) |
 
@@ -21,7 +21,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 30.7 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 30.8 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -73,6 +73,7 @@
 | 19:02 | `e940a38c0` | A5.4 — les guides du controleur de reconfiguration restent inaccessibles (403/Cloudflare) |
 | 19:10 | `582a940bb` | A5.4 — le RTL du controleur de reconfiguration est en clair : reconfig_mgmt 7 bits, MIF 3 bits |
 | 19:16 | `d3da37ab3` | A5.4 — TROUVE : enable_mif = 0 dans le RTL du controleur, la MIF est desactivee par defaut |
+| 19:20 | `16c6fd81c` | A5.4 — le wrapper du reco confirme enable_mif(0) et des ports MIF termines |
 
 ## Le récit de la journée (écrit à la main)
 

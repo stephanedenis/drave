@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (24)
+## Commits du jour (25)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -32,10 +32,11 @@
 | 19:02 | `e940a38c0` | A5.4 — les guides du controleur de reconfiguration restent inaccessibles (403/Cloudflare) | `en-cours.md`, `README.md`, `distribue.md` (+11) |
 | 19:10 | `582a940bb` | A5.4 — le RTL du controleur de reconfiguration est en clair : reconfig_mgmt 7 bits, MIF 3 bits | `en-cours.md`, `README.md`, `distribue.md` (+11) |
 | 19:16 | `d3da37ab3` | A5.4 — TROUVE : enable_mif = 0 dans le RTL du controleur, la MIF est desactivee par defaut | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
+| 19:20 | `16c6fd81c` | A5.4 — le wrapper du reco confirme enable_mif(0) et des ports MIF termines | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 30.7 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 30.8 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -47,6 +48,7 @@
 - [reports/rapport-map-reconfig.md](../../reports/rapport-map-reconfig.md)
 - [reports/rapport-mif-disabled.md](../../reports/rapport-mif-disabled.md)
 - [reports/rapport-mif-path.md](../../reports/rapport-mif-path.md)
+- [reports/rapport-mif-wrapper.md](../../reports/rapport-mif-wrapper.md)
 - [reports/rapport-mif-zero.md](../../reports/rapport-mif-zero.md)
 - [reports/rapport-pcml-25.md](../../reports/rapport-pcml-25.md)
 - [reports/rapport-qsfp-id.md](../../reports/rapport-qsfp-id.md)

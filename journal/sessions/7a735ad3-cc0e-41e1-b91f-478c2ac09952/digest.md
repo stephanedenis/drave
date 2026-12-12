@@ -14235,3 +14235,147 @@ AssertionError: absent docs/pilotage/roadmap.md: 'le **RTL du contrôleur est en
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/roadmap.md\"); t = p.read_text()\nold = \"le **RTL du contrôleur est en clair** (bus 7 bits, MIF 3 bits) — construire l'accès correct\"\nnew = \"le **wrapper du reco … [1474 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 16c6fd81c] A5.4 — le wrapper du reco confirme enable_mif(0) et des ports MIF termines
+ 11 files changed, 213 insertions(+), 15 deletions(-)
+ create mode 100644 reports/mif-wrapper.json
+ create mode 100644 reports/rapport-mif-wrapper.md
+16c6fd81c A5.4 — le wrapper du reco confirme enable_mif(0) et des ports MIF termines
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+AssertionError: absent
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 44 : le **wrapper du contrôleur confirme** `enable_mif(0)` et des ports MIF **terminés** — la MIF est hors du design
+
+**Les paramètres effectifs** du wrapper `alt_e40_e_reco.v` :
+
+| paramètre | valeur |
+|---|---|
+| `number_of_reconfig_interfaces` | 8 |
+| `enable_offset` / `enable_lc` | 1 / 1 |
+| `enable_analog` | 1 |
+| **`enable_mif`** | **0** |
+| `enable_pll` | 0 |
+| `enable_direct` (non surchargé) | **1** — accès basic actif |
+
+**Les ports MIF** : `reconfig_mif_address`/`read` **non connectés**, `readdata = 0`, `waitrequest = 0` — la MIF n'est pas seulement désactivée, elle est **hors du design**.
+
+**Ce que cela implique** :
+- pour utiliser la MIF, il faut **modifier le wrapper** (`enable_mif(1)`) **et connecter** les ports `reconfig_mif_*` — adresse **3 bits**, readdata **16 bits** — à un maître ;
+- l'**accès basic/direct** (`enable_direct = 1`) est déjà actif — c'est une alternative concrète, avec son propre espace d'adresses (`width_bwa`).
+
+**La suite** : soit **activer la MIF** dans le wrapper et câbler ses ports, soit **attaquer l'accès basic** (lire `sv_xcvr_reconfig_basic`/`sv_xrbasic_l2p_addr`).
+
+**Commité** (`16c6fd81c`) : fiche, JSON, backlog, `en-cours` à 1 995 mots ; revue et tableaux verts. Le goal reste **actif** — la cause des zéros MIF est maintenant prouvée **dans le design réel** (paramètre + ports terminés), et deux chemins de correction sont identifiés.
+
+
+## Tour 49
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 45/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 45 : je localise les sources du contrôleur dans le design e40 (pour l'édition du wrapper)
+
+- **bash** `{"command": "find ~/fpga-work/e40 -name '*reco*' -o -name '*xcvr_reconfig*' 2>/dev/null | head -10; echo '--- module ---'; grep -rn 'module alt_xcvr_reconfig\\b' ~/fpga-work/e40 ~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/alt_e40_e_reco 2>/dev/null | head -3; echo '--- qip ---'; … [207 caractères tronqués]`
+
+  ```
+/home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_reconfig_bundle_to_xcvr.sv
+/home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_reconfig_bundle_to_ip.sv
+/home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_reconfig_bundle_merger.sv
+/home/stephane/fpga-work/e40/reconfig_mif
+/home/stephane/fpga-work/e40/db/reconfig_map_0.mif
+--- module ---
+/home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/alt_e40_e_reco/alt_e40_e_reco/alt_xcvr_reconfig.sv:26:module alt_xcvr_reconfig #(
+--- qip ---
+set_global_assignment -entity "alt_e40_e_reco" -library "alt_e40_e_reco" -name IP_TOOL_NAME "alt_xcvr_reconfig"
+set_global_assignment -entity "alt_e40_e_reco" -library "alt_e40_e_reco" -name IP_TOOL_VERSION "14.1"
+set_global_assignment -entity "alt_e40_e_reco" -library "alt_e40_e_reco" -name IP_TOOL_ENV "mwpim"
+set_global_assignment -library "alt_e40_e_reco" -name MISC_FILE [file join $::quartus(qip_path) "alt_e40_e_reco.cmp"]
+set_global_assignment -entity "alt_e40_e_reco" -library "alt_e40_e_reco" -name IP_TARGETED_DEVICE_FAMILY "Stratix V"
+set_global_assignment -entity "alt_e40_e_reco" -library "alt_e40_e_reco" -name IP_GENERATED_DEVICE_FAMILY "{Stratix V}"
+set
+… [148 caractères tronqués]
+  ```
+
+- **bash** `{"command": "grep -n 'reco\\|SEARCH_PATH\\|QIP\\|source' ~/fpga-work/e40/ring_top.qsf | head -10; echo '--- project ---'; grep -n 'SEARCH_PATH\\|reco' ~/fpga-work/e40/*.qpf 2>/dev/null | head; echo '--- fichiers e40 ---'; ls ~/fpga-work/e40/ | head -15", "description": "Find how the e40 project incl … [30 caractères tronqués]`
+
+  ```
+5:set_global_assignment -name QIP_FILE e40/synthesis/e40.qip
+6:set_global_assignment -name QIP_FILE /home/stephane/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/alt_e40_e_reco/alt_e40_e_reco.qip
+--- project ---
+--- fichiers e40 ---
+build_qsys.tcl
+db
+e40
+e40.qsys
+e40.sopcinfo
+if_props.tcl
+incremental_db
+list_if.tcl
+output_files
+reconfig_mif
+ring_top.qpf
+ring_top.qsf
+ring_top.sdc
+ring_top.svf
+ring_top.v
+  ```
+
+### 🤖 Assistant
+
+⏵ **Trouvé** : le e40 inclut le `.qip` de l'IP — je copie le contrôleur localement et je vérifie les ports MIF pour l'édition
+
+- **bash** `{"command": "D=~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/alt_e40_e_reco; grep -n 'reconfig_mif' $D/alt_e40_e_reco/alt_xcvr_reconfig.sv | head -10; echo '--- copy ---'; mkdir -p ~/fpga-work/e40/reco && cp -a $D/* ~/fpga-work/e40/reco/ && ls ~/fpga-work/e40/reco/ | head; ls ~/fp … [112 caractères tronqués]`
+
+  ```
+64:  output wire [31:0] reconfig_mif_address,   
+65:  output wire        reconfig_mif_read,
+66:  input wire         reconfig_mif_waitrequest, 
+67:  input wire [15:0]  reconfig_mif_readdata,
+724:    alt_xcvr_reconfig_mif #(
+750:      .mif_stream_address         ( reconfig_mif_address     ),   
+751:      .mif_stream_read            ( reconfig_mif_read        ),
+752:      .mif_stream_waitrequest     ( reconfig_mif_waitrequest ), 
+753:      .mif_stream_readdata        ( reconfig_mif_readdata    ),  
+781:    assign reconfig_mif_read       = 1'b0;
+--- copy ---
+alt_e40_e_reco
+alt_e40_e_reco.qip
+alt_e40_e_reco.v
+124
+  ```
+
+### 🤖 Assistant
+
+⏵ **Détail clé** : `reconfig_mif_read` est **tiré à 0** (ligne 781) et les ports MIF sont 32/16 bits — je consigne et prépare l'édition locale
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/mif-tie.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco/alt_xcvr_reconfig.sv (RTL en clair) + copie locale ~/fpga-work/e40/reco/ (124 fichiers)\",\n  \"constats\": {\n    \"in … [5172 caractères tronqués]`
+
+  ```
+en-cours · 2002 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 15, in <module>
+  File "<stdin>", line 4, in repl
+AssertionError: absent docs/pilotage/roadmap.md: 'le **wrapper du reco** confirme **`enable_mif=0`**'
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"copie locale prête pour l'édition.\", \"copie locale prête.\")\np.write_text(t)\nq = pathlib.Path(\"docs/pilotage/ … [1512 caractères tronqués]`
