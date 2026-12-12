@@ -20984,3 +20984,85 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; **bus status : 0x00E01400** (fonctionnel !).\", \" ; **status : 0x00E01400** !\")\np.write_text(t)\nEOF\npython … [1019 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 89d6f9dfa] A5.4 — le bus status repond : 0x00E01400 (adresses 0, 6, 7)
+ 13 files changed, 164 insertions(+), 21 deletions(-)
+ create mode 100644 reports/rapport-status-read.md
+ create mode 100644 reports/status-read.json
+89d6f9dfa A5.4 — le bus status repond : 0x00E01400 (adresses 0, 6, 7)
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 103 : **le bus status répond !** `0x00E01400` (adresses 0, 6, 7) — la voie documentée donne enfin une valeur différente
+
+**La mesure** : en connectant le **bus status** du e40 (adresses **0**, **6**, **7**, **33**), la lecture rend **`0x00E01400`** — une valeur **différente** de `0x2840` et de `0x104` ! Le bus est **fonctionnel**.
+
+| adresse | valeur |
+|---|---|
+| 0 (reserved) | `0x00E01400` |
+| 6 (loopback serial) | `0x00E01400` |
+| 7 (reverse serial) | `0x00E01400` |
+
+**Ce que cela dit** :
+- **le status bus est fonctionnel** : il rend une valeur, différente du contrôleur de reconfiguration ;
+- les **3 adresses rendent la même valeur** : soit un **registre global**, soit un **timing de capture** (`readdatavalid`) mal géré.
+
+**La suite** :
+1. **exposer l'adresse 33** (calibration PDN) ;
+2. **décoder `0x00E01400`** (bits 22/21/20/18/10/9) ;
+3. **vérifier le `readdatavalid`**.
+
+**Commité** (`89d6f9dfa`) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** (103/400) — **la piste du bus status est ouverte et fonctionne** : c'est la voie **officielle documentée** vers les registres PMA/PCS, et elle donne déjà des valeurs inédites. La prochaine étape est **l'adresse 33 (calibration PDN)** et le décodage de `0x00E01400`.
+
+
+## Tour 110
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 104/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 104 : je vérifie le câblage VJTAG des `st_val` et j'expose l'adresse 33 (calibration PDN)
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && grep -n 'vj_status\\|st_val' ring_top.v | head -8; echo '=== decode 0x00E01400 ==='; python3 -c \"\nv=0x00E01400\nprint('bits:', [i for i in range(24) if v>>i & 1])\nprint('octets:', hex(v>>16), hex((v>>8)&0xff), hex(v&0xff))\"", "description": "Check the VJTAG wir … [33 caractères tronqués]`
+
+  ```
+18:    wire [31:0] vj_status = (vj_ir == 2'd1) ? st_val[0] :
+19:                        (vj_ir == 2'd2) ? st_val[1] :
+20:                        (vj_ir == 2'd3) ? st_val[2] :
+26:        if (vj_cdr)          vj_sr <= vj_status;
+53:    reg  [31:0] st_val [0:3];
+74:                    st_val[st_idx] <= st_rdata;
+=== decode 0x00E01400 ===
+bits: [10, 12, 21, 22, 23]
+octets: 0xe0 0x14 0x0
+  ```
+
+### 🤖 Assistant
+
+⏵ **`0x00E01400` décodé** : bits 10, 12, 21, 22, 23 (octets `E0 14 00`) — je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/status-0xE01400.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"valeur\": \"0x00E01400\",\n  \"bits\": [10, 12, 21, 22, 23],\n  \"octets\": {\"[23:16]\": \"0xE0\", \"[15:8]\": \"0x14\", \"[7:0]\": \"0x00\"},\n  \"cons … [2203 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-status-0xE01400.md reports/status-0xE01400.json rep … [699 caractères tronqués]`

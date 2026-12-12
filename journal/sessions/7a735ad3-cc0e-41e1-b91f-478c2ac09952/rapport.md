@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 50.2 h |
-| Tours | 109 |
-| Messages | 1146 |
-| Appels d'outils | 962 |
+| Durée | 50.3 h |
+| Tours | 110 |
+| Messages | 1151 |
+| Appels d'outils | 965 |
 | Fichiers touchés | 13 |
-| Commandes | 861 |
+| Commandes | 864 |
 | Sous-agents | 0 |
-| Commits | 170 |
+| Commits | 171 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -247,6 +247,8 @@
 **Tour 108** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 109** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 110** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -3772,7 +3774,38 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 
 **Synthèse produite :**
 
-⏵ **Le bus status répond !** `0x00E01400` (adresses 0/6/7) — la voie documentée donne enfin une valeur différente
+⏵ Round 103 : **le bus status répond !** `0x00E01400` (adresses 0, 6, 7) — la voie documentée donne enfin une valeur différente
+
+**La mesure** : en connectant le **bus status** du e40 (adresses **0**, **6**, **7**, **33**), la lecture rend **`0x00E01400`** — une valeur **différente** de `0x2840` et de `0x104` ! Le bus est **fonctionnel**.
+
+| adresse | valeur |
+|---|---|
+| 0 (reserved) | `0x00E01400` |
+| 6 (loopback serial) | `0x00E01400` |
+| 7 (reverse serial) | `0x00E01400` |
+
+**Ce que cela dit** :
+- **le status bus est fonctionnel** : il rend une valeur, différente du contrôleur de reconfiguration ;
+- les **3 adresses rendent la même valeur** : soit un **registre global**, soit un **timing de capture** (`readdatavalid`) mal géré.
+
+**La suite** :
+1. **exposer l'adresse 33** (calibration PDN) ;
+2. **décoder `0x00E01400`** (bits 22/21/20/18/10/9) ;
+3. **vérifier le `readdatavalid`**.
+
+**Commité** (`89d6f9dfa`) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** (103/400) — **la piste du bus status est ouverte et fonctionne** : c'est la voie **officielle documentée** vers les registres PMA/PCS, et elle donne déjà des valeurs inédites. La prochaine étape est **l'adresse 33 (calibration PDN)** et le décodage de `0x00E01400`.
+
+### Tour 110 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*3 appels d'outils.* Actions notables :
+
+- bash — Check the VJTAG wiring and decode the status value
+- bash — Write the status value decode and update the state
+- bash — Commit the status value decode
+
+**Synthèse produite :**
+
+⏵ **`0x00E01400` décodé** : bits 10, 12, 21, 22, 23 (octets `E0 14 00`) — je consigne
 
 ## 3. Travail accompli
 
@@ -3836,7 +3869,7 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 821 autres
+- … et 824 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -4154,4 +4187,5 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 

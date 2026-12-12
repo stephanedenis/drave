@@ -5,13 +5,13 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**43 commits** · **1 session(s)** · **3 thème(s)**
+**44 commits** · **1 session(s)** · **3 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
-| distribue | 6 | [distribue.md](distribue.md) |
+| distribue | 7 | [distribue.md](distribue.md) |
 | docs | 1 | [docs.md](docs.md) |
 | mesures | 36 | [mesures.md](mesures.md) |
 
@@ -19,7 +19,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 50.2 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 50.3 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -68,6 +68,7 @@
 | 14:26 | `2f629b8cd` | A5.4 — PHY_REFCLK=1 confirme dans le Qsys (644,53125 MHz) |
 | 14:29 | `b0fec8072` | A5.4 — 0x2840 : bit 8 = 0 (lecture valide), bits 2/3 = 0 (PLL non verrouillee) |
 | 14:33 | `f33ccdbe8` | A5.4 — DECOUVERTE : le bus status du e40 est tire a 0 (readdata non connecte) |
+| 14:49 | `89d6f9dfa` | A5.4 — le bus status repond : 0x00E01400 (adresses 0, 6, 7) |
 
 ## Le récit de la journée (écrit à la main)
 

@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-12",
+  "valeur": "0x00E01400",
+  "bits": [10, 12, 21, 22, 23],
+  "octets": {"[23:16]": "0xE0", "[15:8]": "0x14", "[7:0]": "0x00"},
+  "constat": "0x00E01400 : bits 10/12/21/22/23 ; les adresses 0/6/7 du status bus rendent la meme valeur",
+  "interpretation": "la valeur ne depend pas de l'adresse : soit un registre global du status bus, soit une capture trop tot (readdatavalid non gere)",
+  "reserves": ["le VJTAG n'expose pas st_val[3] (adresse 33)", "0xE01400 ne correspond a aucun masque connu", "le status bus peut avoir une latence de lecture"],
+  "suite": "exposer st_val[3] (adresse 33 = calibration PDN) et verifier le readdatavalid"
+}

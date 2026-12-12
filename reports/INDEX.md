@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **998 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **999 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -944,6 +944,7 @@
 | [rapport-speculatif-reflexe.md](rapport-speculatif-reflexe.md) | Le réflexe propose, le cerveau vérifie — acceptation 2 à 30 % (le cerveau non entraîné : 0 %) |
 | [rapport-spikegpt-216m.md](rapport-spikegpt-216m.md) | SpikeGPT-216M au banc — 10,3 % de spikes, 2 841 impulsions et 3,5 Ko par jeton, PPL 201 sur wikitext2 : le préentraîné spike tourne, le réfractaire est dans le modèle |
 | [rapport-sprint-24h.md](rapport-sprint-24h.md) | Sprint 24 h — bilan B12 → B18 |
+| [rapport-status-0xE01400.md](rapport-status-0xE01400.md) | `0x00E01400` décodé : bits 10, 12, 21, 22, 23 (octets `E0 14 00`) |
 | [rapport-status-bits.md](rapport-status-bits.md) | `SV_XR_STATUS_PLL_LOCKED_OFST = 2` — le bit 2 de `0x104` est le **PLL locked** ! |
 | [rapport-status-bus.md](rapport-status-bus.md) | DÉCOUVERTE : le bus `status` du e40 est tiré à 0 (readdata non connecté) |
 | [rapport-status-data.md](rapport-status-data.md) | STATUS et DATA rendent la même valeur `0x104` |
