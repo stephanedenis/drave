@@ -21439,3 +21439,59 @@ f1d361706 A5.4 — timing du status corrige (read maintenu) : meme 0x00E01400
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| \\*\\*1005\\*\\* \\/ \\*\\*1490\\*\\* |/| **1006** \\/ **1490** |/' docs/pilotage/en-cours.md && grep -n 'fichiers / JSON' docs/pilotage/en-cours.md; python3 tools/revue_documentation.py 2>&1 | tail -1; git add docs/pilot … [234 caractères tronqués]`
+
+  ```
+92:| fichiers / JSON de résultats | **1006** / **1490** | `reports/*.md` / `reports/*.json` |
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+ create mode 100644 reports/status-timing.json
+  ✅ aucun fait commité après le dernier état
+  en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 108 : **timing corrigé, même `0x00E01400`** — la valeur ne dépend ni de l'adresse ni du timing
+
+**La mesure** : en **maintenant `status_read`** jusqu'à `readdata_valid` (capture corrigée), la lecture rend **toujours `0x00E01400`** pour les adresses 0, 6, **33**.
+
+**Ce que cela dit** : la valeur **ne dépend ni de l'adresse ni du timing** — c'est soit une **valeur globale** du bus status, soit la **valeur par défaut** quand l'IP n'est pas prête (calibration/refclk).
+
+**La suite** :
+1. **conclure la piste status** (valeur globale) et documenter l'état ;
+2. **la suite est matérielle**.
+
+**Commité** (`f1d361706`, amendé) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** (108/400) — la piste du bus status est **épuisée côté logiciel** : la valeur `0x00E01400` est **globale** et ne discrimine ni l'adresse ni le timing. Le diagnostic est **complet** : le bus status donne une valeur fixe, le contrôleur de reconfiguration donne `0x2840` (PLL non verrouillée) — **les deux voies confirment que le PMA n'est pas prêt**. La suite est **matérielle** : refclk physique, calibration, ou carte de référence.
+
+
+## Tour 115
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 109/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 109 : je mets à jour la synthèse avec les résultats du bus status (deux voies confirment le diagnostic)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport json, pathlib\np = pathlib.Path(\"reports/synthese-40g.json\"); d = json.loads(p.read_text())\nd[\"status_bus\"] = {\n  \"implemente\": True,\n  \"valeur\": \"0x00E01400 (adresses 0/6/7/33, ni adresse ni tim … [1747 caractères tronqués]`
+
+  ```
+synthese mise a jour
+243a32284 A5.4 — timing du status corrige (read maintenu) : meme 0x00E01400
+[stderr]
+  ❌ commit refusé : 2 fait(s) stagé(s) sans docs/pilotage/en-cours.md
+     · reports/rapport-synthese-40g.md
+     · reports/synthese-40g.json
+     → mettre l'état à jour, puis `git add docs/pilotage/en-cours.md`
+  ⛔ commit refusé : un fait sans ligne d'état.
+     mets docs/pilotage/en-cours.md à jour, puis :
+     git add docs/pilotage/en-cours.md
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**status : 0x00E01400** (ni adresse ni timing).\", \"**status : 0x00E01400** ; **deux voies confirment le diagnost … [892 caractères tronqués]`

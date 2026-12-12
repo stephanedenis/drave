@@ -19,7 +19,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 50.9 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 51.0 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -73,7 +73,7 @@
 | 15:05 | `7111180a0` | A5.4 — adresse 33 (calibration PDN) : aussi 0x00E01400, le status bus ignore l'adresse |
 | 15:08 | `bc2d3a496` | A5.4 — le RTL du bus status est introuvable (IP chiffree) |
 | 15:12 | `967fb6d22` | A5.4 — l'exemple Intel utilise le status bus (status_addr/read/readdata_valid) |
-| 15:24 | `a34e74558` | A5.4 — timing du status corrige (read maintenu) : meme 0x00E01400 |
+| 15:24 | `243a32284` | A5.4 — timing du status corrige (read maintenu) : meme 0x00E01400 |
 
 ## Le récit de la journée (écrit à la main)
 

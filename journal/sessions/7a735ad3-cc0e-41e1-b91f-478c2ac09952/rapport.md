@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 50.9 h |
-| Tours | 114 |
-| Messages | 1177 |
-| Appels d'outils | 983 |
+| Durée | 51.0 h |
+| Tours | 115 |
+| Messages | 1181 |
+| Appels d'outils | 985 |
 | Fichiers touchés | 13 |
-| Commandes | 882 |
+| Commandes | 884 |
 | Sous-agents | 0 |
-| Commits | 177 |
+| Commits | 179 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -257,6 +257,8 @@
 **Tour 113** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 114** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 115** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -3920,7 +3922,28 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 
 **Synthèse produite :**
 
-⏵ Le timing corrigé (`status_read` maintenu) donne **le même `0x00E01400`** — la valeur ne dépend pas du timing ; je consigne
+⏵ Round 108 : **timing corrigé, même `0x00E01400`** — la valeur ne dépend ni de l'adresse ni du timing
+
+**La mesure** : en **maintenant `status_read`** jusqu'à `readdata_valid` (capture corrigée), la lecture rend **toujours `0x00E01400`** pour les adresses 0, 6, **33**.
+
+**Ce que cela dit** : la valeur **ne dépend ni de l'adresse ni du timing** — c'est soit une **valeur globale** du bus status, soit la **valeur par défaut** quand l'IP n'est pas prête (calibration/refclk).
+
+**La suite** :
+1. **conclure la piste status** (valeur globale) et documenter l'état ;
+2. **la suite est matérielle**.
+
+**Commité** (`f1d361706`, amendé) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** (108/400) — la piste du bus status est **épuisée côté logiciel** : la valeur `0x00E01400` est **globale** et ne discrimine ni l'adresse ni le timing. Le diagnostic est **complet** : le bus status donne une valeur fixe, le contrôleur de reconfiguration donne `0x2840` (PLL non verrouillée) — **les deux voies confirment que le PMA n'est pas prêt**. La suite est **matérielle** : refclk physique, calibration, ou carte de référence.
+
+### Tour 115 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*2 appels d'outils.* Actions notables :
+
+- bash — Update the synthesis with the status bus findings
+- bash — Update the state and commit the synthesis update
+
+**Synthèse produite :**
+
+⏵ Round 109 : je mets à jour la synthèse avec les résultats du bus status (deux voies confirment le diagnostic)
 
 ## 3. Travail accompli
 
@@ -3984,7 +4007,7 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 842 autres
+- … et 844 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -4309,4 +4332,6 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/\*\*1489\*\*/**1490**/' docs/pilotage/en-cours.md && grep -n 'fichiers / JSON' docs/pilotage/en-
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| \*\*1005\*\* \/ \*\*1490\*\* |/| **1006** \/ **1490** |/' docs/pilotage/en-cours.md && grep -n
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import json, pathlib p = pathlib.Path("reports/synthese-40g.json"); d = json.loads(p.rea
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 

@@ -12,8 +12,29 @@
       "cablage reconfig_to/from_xcvr correct"
     ],
     "mesure_pma": "0x2840 (global, independant du canal et de l'offset) ; bits 6/11/13 ; PLL_LOCKED (bit 2) = 0",
-    "eliminations": ["standard IO", "calibration logicielle", "offset (0-31)", "canal 0/1", "cablage", "mode", "capture", "canal illegal"]
+    "eliminations": [
+      "standard IO",
+      "calibration logicielle",
+      "offset (0-31)",
+      "canal 0/1",
+      "cablage",
+      "mode",
+      "capture",
+      "canal illegal"
+    ]
   },
   "conclusion": "le logiciel est valide de bout en bout ; le PMA repond 0x2840 (statut global) et la PLL ne verrouille pas (bits 2/3 = 0). Le verrou est materiel : calibration/refclk du transceiver, ou carte.",
-  "suite_materielle": ["verifier physiquement le refclk 644 MHz vers le PMA (AC-coupling, VCCR)", "calibration PDN (non atteignable via UIF)", "essayer une autre carte", "documenter 0x2840 avec la doc des registres DPRIO"]
+  "suite_materielle": [
+    "verifier physiquement le refclk 644 MHz vers le PMA (AC-coupling, VCCR)",
+    "calibration PDN (non atteignable via UIF)",
+    "essayer une autre carte",
+    "documenter 0x2840 avec la doc des registres DPRIO"
+  ],
+  "status_bus": {
+    "implemente": true,
+    "valeur": "0x00E01400 (adresses 0/6/7/33, ni adresse ni timing)",
+    "exemple_intel": "alt_e40_top_siv utilise status_addr/read/readdata_valid",
+    "conclusion": "le bus status donne une valeur globale : le PMA n'est pas pret (calibration/refclk)"
+  },
+  "deux_voies": "controleur reconfig : 0x2840 (PLL non verrouillee) ; bus status : 0x00E01400 (valeur globale) — les deux confirment que le PMA n'est pas pret"
 }

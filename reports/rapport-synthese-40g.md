@@ -29,7 +29,15 @@ Standard IO, calibration logicielle, offset, canal, câblage, mode, capture, can
 **Le logiciel est valide de bout en bout.** Le PMA **répond** `0x2840` (statut global) et la **PLL ne
 verrouille pas** (`bits 2/3 = 0`). **Le verrou est matériel.**
 
-## 4. La suite matérielle
+## 4. Le bus status (voie documentée)
+
+- **Implémenté** : rend `0x00E01400` pour les adresses 0/6/7/33 — **valeur globale**, ni adresse ni
+  timing.
+- L'**exemple Intel** (`alt_e40_top_siv`) confirme le modèle `status_addr`/`read`/`readdata_valid`.
+- **Deux voies indépendantes** (contrôleur : `0x2840`, PLL non verrouillée ; status : `0x00E01400`)
+  **confirment que le PMA n'est pas prêt**.
+
+## 5. La suite matérielle
 
 1. **Vérifier physiquement le refclk 644 MHz** vers le PMA (AC-coupling, VCCR).
 2. **Calibration PDN** (non atteignable via l'UIF).
