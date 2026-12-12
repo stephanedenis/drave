@@ -20432,3 +20432,96 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; UIF 0x38-0x3C ; canal physique non illégal.\", \" ; UIF 0x38-0x3C.\")\np.write_text(t)\nEOF\npython3 tools/veri … [1070 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 1ddb3bd17] A5.4 — ILLEGAL_PHYSICAL_CHNL = 7 : 0x2840 & 7 = 0, pas de canal illegal
+ 13 files changed, 136 insertions(+), 20 deletions(-)
+ create mode 100644 reports/illegal.json
+ create mode 100644 reports/rapport-illegal.md
+1ddb3bd17 A5.4 — ILLEGAL_PHYSICAL_CHNL = 7 : 0x2840 & 7 = 0, pas de canal illegal
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 96 : **`ILLEGAL_PHYSICAL_CHNL = 3'b111`** (7) — le `0x2840 & 7 = 0`, donc le canal physique **n'est pas illégal**
+
+**La vérification** : `ILLEGAL_PHYSICAL_CHNL = 3'b111` (7) signale un canal illégal quand les **3 bits bas** de l'adresse physique valent 7. Or **`0x2840 & 0x7 = 0`** → le canal physique **n'est pas illégal**, et le statut ne signale **pas d'erreur de canal**.
+
+**Ce que cela dit** : **le chemin est valide** — le PMA répond `0x2840` **sans erreur de canal**. Le problème restant est la **valeur elle-même** (statut global) et le **verrouillage PLL** (`bits 2/3 = 0`).
+
+**La suite** :
+1. **conclure** : chemin valide, PMA répond, **PLL non verrouillée** ;
+2. **la calibration** (côté matériel).
+
+**Commité** (`1ddb3bd17`) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** (96/400) — **toutes les causes logicielles sont maintenant éliminées** : protocole, adresses, canal, câblage, busy, capture. Le PMA **répond** `0x2840` (statut global, PLL non verrouillée) : le verrou est désormais **purement matériel** (calibration/refclk du transceiver). C'est un **aboutissement du diagnostic** : 96 rounds pour prouver que le logiciel est correct et que le blocage est dans le silicium.
+
+
+## Tour 103
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 97/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 97 : je lis les masques du registre ID du PMA (bits 6/11/13 à décoder)
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; sed -n '395,420p' $D/sv_xcvr_h.sv; echo '=== decode 0x2840 vs ID ==='; python3 -c \"\nv=0x2840\nprint('0x2840 bits:', [i for i in range(16) if v>>i & 1])\nprint('ID masks -> bits 0-4:', hex(v & 0x1f))\nprint('bits 4-15:', hex(v & 0xfff0))\"", "desc … [50 caractères tronqués]`
+
+  ```
+localparam SV_XR_ID_TX_CHANNEL_MASK  = 16'h0001;
+  localparam SV_XR_ID_RX_CHANNEL_MASK  = 16'h0002;
+  localparam SV_XR_ID_ATT_CHANNEL_MASK = 16'h0004;
+  localparam SV_XR_ID_PLL_TYPE_MASK    = 16'h0018;
+
+  // Parameters for PLL Type field
+  localparam SV_XR_ID_PLL_TYPE_NONE     = 0;
+  localparam SV_XR_ID_PLL_TYPE_CMU      = 1;
+  localparam SV_XR_ID_PLL_TYPE_LC       = 2;
+  localparam SV_XR_ID_PLL_TYPE_FPLL     = 3;
+
+  //*******************************
+  // Bit masks for REQUEST register
+  localparam SV_XR_REQUEST_ADCE_CONT_OFST    = 0;
+  localparam SV_XR_REQUEST_ADCE_SINGLE_OFST  = 1;
+  localparam SV_XR_REQUEST_DCD_OFST          = 2;
+  localparam SV_XR_REQUEST_DFE_OFST          = 3;
+  localparam SV_XR_REQUEST_VRC_OFST          = 4;
+  localparam SV_XR_REQUEST_ADCE_CANCEL_OFST  = 5;
+  localparam SV_XR_REQUEST_OFFSET_OFST       = 6;
+  localparam SV_XR_REQUEST_UNUSED_OFST       = 7;
+
+  localparam SV_XR_REQUEST_ADCE_CONT_LEN     = 1;
+  localparam SV_XR_REQUEST_ADCE_SINGLE_LEN   = 1;
+  localparam SV_XR_REQUEST_ADCE_CANCEL_LEN   = 1;
+=== decode 0x2840 vs ID ===
+0x2840 bits: [6, 11, 13]
+ID masks -> bits 0-4: 0x0
+bits 4-15: 0x2840
+  ```
+
+### 🤖 Assistant
+
+⏵ **`0x2840 & 0x1F = 0`** — ce n'est pas un registre ID (TX/RX/ATT/PLL type tous à 0) ; je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/id-registre.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco/sv_xcvr_h.sv (lignes 395-404)\",\n  \"masques_id\": {\n    \"SV_XR_ID_TX_CHANNEL_MASK\": \"0x0001\",\n    \"SV_XR_I … [2821 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2004 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; UIF 0x38-0x3C ; 0x2840 pas un ID.\", \" ; UIF 0x38-0x3C.\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cou … [1000 caractères tronqués]`

@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (31)
+## Commits du jour (32)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -39,6 +39,7 @@
 | 13:56 | `668d0a339` | A5.4 — carte mgmt_memory_map : 0-7 PHY, 32+ PMA, calibration PDN = 33 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
 | 14:00 | `bea900443` | A5.4 — traduction mgmt -> UIF confirmee : ADDR_XR_MIF_BASE = 0x38 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 | 14:03 | `d4f7995af` | A5.4 — le cablage reconfig_from_xcvr est correct (IP <-> controleur) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
+| 14:10 | `1ddb3bd17` | A5.4 — ILLEGAL_PHYSICAL_CHNL = 7 : 0x2840 & 7 = 0, pas de canal illegal | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 
 ## Sessions actives ce jour
 
@@ -54,6 +55,7 @@
 - [reports/rapport-basic-readdata.md](../../reports/rapport-basic-readdata.md)
 - [reports/rapport-bundle-rdata.md](../../reports/rapport-bundle-rdata.md)
 - [reports/rapport-canaux.md](../../reports/rapport-canaux.md)
+- [reports/rapport-illegal.md](../../reports/rapport-illegal.md)
 - [reports/rapport-l2p.md](../../reports/rapport-l2p.md)
 - [reports/rapport-lch1.md](../../reports/rapport-lch1.md)
 - [reports/rapport-lock-confirm.md](../../reports/rapport-lock-confirm.md)

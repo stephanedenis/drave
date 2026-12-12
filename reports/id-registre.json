@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-12",
+  "source": "alt_e40_e_reco/alt_e40_e_reco/sv_xcvr_h.sv (lignes 395-404)",
+  "masques_id": {
+    "SV_XR_ID_TX_CHANNEL_MASK": "0x0001",
+    "SV_XR_ID_RX_CHANNEL_MASK": "0x0002",
+    "SV_XR_ID_ATT_CHANNEL_MASK": "0x0004",
+    "SV_XR_ID_PLL_TYPE_MASK": "0x0018 (bits 3:4)"
+  },
+  "decode_0x2840": {"bits_0_4": "0x0 (TX/RX/ATT/PLL type tous a 0)", "bits_4_15": "0x2840"},
+  "constat": "0x2840 & 0x1F = 0 : ce n'est pas un registre ID (le PLL type serait non nul pour un canal) ; ce n'est pas non plus le statut PMA (bits 2/3 = 0)",
+  "interpretation": "0x2840 est une valeur d'un autre registre (donnee DPRIO quelconque ou statut interne), pas un ID ni le statut PLL",
+  "reserves": ["le registre cible (offset) n'est pas identifie", "0x2840 = bits 6/11/13 sans masque connu", "la lecture est globale (independante de l'offset)"],
+  "suite": "conclure la cartographie et documenter l'etat : le PMA repond mais la PLL ne verrouille pas (bits 2/3 = 0)"
+}

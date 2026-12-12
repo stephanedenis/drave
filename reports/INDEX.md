@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **991 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **992 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -305,6 +305,7 @@
 | [rapport-horloge-125m.md](rapport-horloge-125m.md) | L'horloge 125 MHz est morte : la PCS/MAC est tenue en reset |
 | [rapport-hybride.md](rapport-hybride.md) | Rapport — hybride codec + mémoire, et le contexte |
 | [rapport-i2c-qsfp.md](rapport-i2c-qsfp.md) | Les deux modules QSFP répondent en I2C — les AOC sont présents au bout FPGA |
+| [rapport-id-registre.md](rapport-id-registre.md) | `0x2840 & 0x1F = 0` — ce n'est pas un registre ID |
 | [rapport-idt-config.md](rapport-idt-config.md) | L'IDT8NxQ001 lit quasi nul : il n'est pas configuré — cohérent avec l'horloge morte |
 | [rapport-idt-datasheet.md](rapport-idt-datasheet.md) | La séquence de programmation de l'IDT reste introuvable ; le compteur 125M ne tourne pas |
 | [rapport-idt-relecture.md](rapport-idt-relecture.md) | Après l'écriture, les registres de l'IDT n'ont pas bougé — NVM vide, écriture non prise |
