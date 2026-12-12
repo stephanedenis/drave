@@ -25398,3 +25398,57 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-hub-vjtag.md reports/hub-vjtag.json reports/INDEX.m … [592 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 848fd8948] A5.4 — le hub VJTAG est identique sur 1-3.3 et 1-3.1 (VIR 0-3)
+ 16 files changed, 175 insertions(+), 23 deletions(-)
+ create mode 100644 reports/hub-vjtag.json
+ create mode 100644 reports/rapport-hub-vjtag.md
+848fd8948 A5.4 — le hub VJTAG est identique sur 1-3.3 et 1-3.1 (VIR 0-3)
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 152 : **le hub VJTAG est identique** sur 1-3.3 et 1-3.1 (VIR 0-3 = `00/01/04/08`)
+
+**La vérification** : les VIR **0-3** du hub VJTAG rendent **`0x00`, `0x01`, `0x04`, `0x08`** sur **1-3.3** **et** sur **1-3.1** — **identiques**.
+
+**Ce que cela dit** :
+- le **hub est identique** ;
+- la différence **`0x00E01400`** vient donc du **contenu des VIR ≥ 8** (ou de la capture), **pas du hub**.
+
+**La suite** :
+1. **lire le VIR 8** sur 1-3.3 (déjà fait : `0x00E01400`) et le comparer au `0xA5A5` de 1-3.1.
+
+**Commité** (`848fd8948`) : fiche, JSON, backlog, `en-cours` à 1 997 mots ; revue et tableaux verts. Le goal reste **actif** (152/400) — **le test croisé se resserre** : le **tap**, l'**IDCODE** et le **hub VJTAG** sont **identiques** sur les cartes ; la divergence `0x00E01400` vient donc du **contenu des VIR ≥ 8**, c'est-à-dire du **design lui-même** (ou de la capture du banc). C'est une piste **précise**, indépendante du **lien 40G** (bloqué par le PMA).
+
+
+## Tour 159
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 153/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Les cartes 1-3.3/1-3.4 rendent `0x00E01400` — la **même valeur que le bus status** ; je consigne l'hypothèse
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/hypothese-e01400.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"constat\": \"1-3.3 et 1-3.4 rendent 0x00E01400 sur le VIR 8 et 9 ; 1-3.1 et 1-3.2 rendent 0xA5A50004/0xA5A50006 (statut) et 0x2840 (DATA)\",\n  \"coinci … [2480 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 1997 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-hypothese-e01400.md reports/hypothese-e01400.json r … [801 caractères tronqués]`
