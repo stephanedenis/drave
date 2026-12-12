@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-12",
+  "design": "FPGA-Stratix-V/work/e40 (meme design) programme sur les cartes 1-3.3 et 1-3.4",
+  "lectures": {
+    "1-3.3": {"VIR_8": "0x00E01400", "VIR_9": "0x00E01400"},
+    "1-3.4": {"VIR_8": "0x00E01400", "VIR_9": "0x00E01400"}
+  },
+  "comparaison": "1-3.1 et 1-3.2 donnaient 0xA5A50004/0xA5A50006 (statut IP) et 0x2840 (DATA) ; 1-3.3 et 1-3.4 donnent 0x00E01400",
+  "constat": "les deux autres cartes rendent 0x00E01400 au lieu du statut 0xA5A5... et du DATA 0x2840",
+  "interpretation": "soit le design n'est pas correctement charge sur ces cartes (bitstream/ID), soit le VJTAG y repond differemment ; 0x00E01400 est la meme valeur que le bus status",
+  "reserves": ["les cartes 1-3.3/1-3.4 n'ont jamais ete utilisees pour le 40G", "le bitstream est le meme que 1-3.1", "0x00E01400 au lieu de 0xA5A5 suggere que le hub VJTAG n'est pas le bon"],
+  "suite": "verifier le chargement (sof) sur 1-3.3/1-3.4 ou le hub VJTAG de ces cartes"
+}

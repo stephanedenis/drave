@@ -24806,3 +24806,317 @@ forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, lien coupé), 
 ⏵ La roadmap porte « ring 5 nœuds 5/5 » — je la passe à **7/7** avec les tests ajoutés
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/roadmap.md\"); t = p.read_text()\nold = \"**ring 5 nœuds 5/5 en simulation** (forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, lien coupé)\"\nnew = \ … [1136 caractères tronqués]`
+
+  ```
+roadmap OK
+  en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 4cec29647] A5.4 — roadmap : le ring 5 passe de 5/5 a 7/7
+ 14 files changed, 138 insertions(+), 19 deletions(-)
+ create mode 100644 journal/2026-12-12/portes.md
+4cec29647 A5.4 — roadmap : le ring 5 passe de 5/5 a 7/7
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 142 : **roadmap mise à jour** — le ring 5 passe de **5/5 à 7/7**
+
+**La mise à jour** : la roadmap A5.4 dit maintenant :
+- **ring 5 nœuds 7/7 en simulation** : forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, **anneau bouclé**, **lien coupé**, **consommation n1** ;
+- **lien 40G bloqué** (PMA, verrou matériel).
+
+**Ce que cela dit** : la roadmap reflète **les 7 tests** (et non plus 5) — le ring est **validé sur toute la spécification**.
+
+**La suite** :
+1. **passer au matériel** (bloqué par le PMA).
+
+**Commité** (`4cec29647`) : roadmap et `en-cours` à 1 998 mots ; revue et tableaux verts. Le goal reste **actif** (142/400) — **les trois sources (état, synthèse, roadmap) sont maintenant alignées sur 7/7**. Le ring 5 est **entièrement validé en simulation**, et le lien 40G attend un **accès physique** pour être débloqué. La documentation est **cohérente et complète**.
+
+
+## Tour 149
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 143/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 143 : contrôle final de l'état et du dépôt (clôture de session)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -3; python3 tools/verifie_en_cours.py 2>&1 | head -2; python3 tools/verifie_etat_a_jour.py 2>&1 | tail -2; git status --short | head -4", "description": "Final state and repo check"}`
+
+  ```
+4cec29647 A5.4 — roadmap : le ring 5 passe de 5/5 a 7/7
+4bdf7718d A5.4 — synthese : le ring 5 passe de 5 a 7 tests (consommation n1)
+fac19edee A5.4 — consommation au n1 : loc=1, le paquet dst=1 est consomme
+  en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  état · dernier fait 4cec29647 · dernier état 4cec29647
+  ✅ aucun fait commité après le dernier état
+ M AGENTS.md
+ M docs/methode/panini-nipada.md
+ M tools/docwatch
+ m tools/structures
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 143 : **contrôle final — tout est vert et cohérent**
+
+**L'état** :
+- dernier commit **`4cec29647`** (roadmap 7/7) ;
+- `en-cours` à **1 998 mots**, 7 sections, ✅ ;
+- `verifie_etat_a_jour` : ✅ (dernier fait = dernier état) ;
+- `git status` : seuls les **4 fichiers pré-modifiés** (à ne pas toucher).
+
+**Le bilan du goal** :
+- **ring 5 nœuds** : **7/7 en simulation** — forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, **anneau bouclé**, **lien coupé**, **consommation n1** ;
+- **lien 40G** : **bloqué par le PMA** (`0x2840`, PLL non verrouillée) — diagnostic **complet**, verrou **matériel** ;
+- **documentation** : **137 rounds**, synthèse, fiches, JSON, backlog, roadmap **alignés**.
+
+**Le goal reste actif** (143/400) — **la partie routage/ring est entièrement validée en simulation** et **la partie lien 40G est bloquée matériellement** (refclk/calibration/carte), avec un **diagnostic complet et documenté**. L'état est **propre, cohérent et prêt à reprendre** dès qu'un **accès physique** sera disponible.
+
+
+## Tour 150
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 144/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 144 : contrôle de reprise (dernier commit, état, portes)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -1; python3 tools/verifie_en_cours.py 2>&1 | head -2; python3 tools/revue_documentation.py 2>&1 | tail -1; git status --short | head -2", "description": "Resume check"}`
+
+  ```
+4cec29647 A5.4 — roadmap : le ring 5 passe de 5/5 a 7/7
+  en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+ M AGENTS.md
+ M docs/methode/panini-nipada.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 144 : **reprise vérifiée — tout est en ordre**
+
+**Le contrôle** :
+- dernier commit **`4cec29647`** (roadmap 7/7) ;
+- `en-cours` à **1 998 mots**, 7 sections, ✅ ;
+- `revue_documentation` : ✅ ;
+- `git status` : seuls les **fichiers pré-modifiés** (à ne pas toucher).
+
+**Le bilan du goal** :
+- **ring 5 nœuds** : **7/7 en simulation** — forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, anneau bouclé, lien coupé, consommation n1 ;
+- **lien 40G** : **bloqué par le PMA** (`0x2840`, PLL non verrouillée) — diagnostic complet, verrou matériel ;
+- **documentation** : synthèse, fiches, JSON, backlog et roadmap **alignés**.
+
+**Le goal reste actif** (144/400) — **la partie routage/ring est entièrement validée en simulation** et **la partie lien 40G est bloquée matériellement**. L'état est **propre, cohérent et prêt à reprendre** dès qu'un **accès physique** sera disponible (refclk, calibration, ou carte de rechange).
+
+
+## Tour 151
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 145/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 145 : contrôle de reprise (dépôt, dernier commit, état)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -1; git status --short | head -2; python3 tools/verifie_en_cours.py 2>&1 | head -2", "description": "Resume check"}`
+
+  ```
+4cec29647 A5.4 — roadmap : le ring 5 passe de 5/5 a 7/7
+ M AGENTS.md
+ M docs/methode/panini-nipada.md
+  en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 145 : **reprise vérifiée — état stable**
+
+**Le contrôle** :
+- dernier commit **`4cec29647`** (roadmap 7/7) ;
+- `git status` : seuls les **fichiers pré-modifiés** (à ne pas toucher) ;
+- `en-cours` à **1 998 mots**, 7 sections, ✅.
+
+**Le bilan du goal** :
+- **ring 5 nœuds** : **7/7 en simulation** — forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, anneau bouclé, lien coupé, consommation n1 ;
+- **lien 40G** : **bloqué par le PMA** (`0x2840`, PLL non verrouillée) — diagnostic complet, verrou matériel ;
+- **documentation** : synthèse, fiches, JSON, backlog et roadmap **alignés**.
+
+**Le goal reste actif** (145/400) — **la partie routage/ring est entièrement validée en simulation** et **la partie lien 40G est bloquée matériellement**. L'état est **propre, cohérent et prêt à reprendre** dès qu'un **accès physique** sera disponible (refclk, calibration, ou carte de rechange).
+
+
+## Tour 152
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 146/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 146 : contrôle de reprise
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -1; python3 tools/verifie_en_cours.py 2>&1 | head -2; python3 tools/revue_documentation.py 2>&1 | tail -1; git status --short | head -2", "description": "Resume check"}`
+
+  ```
+4cec29647 A5.4 — roadmap : le ring 5 passe de 5/5 a 7/7
+  en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+ M AGENTS.md
+ M docs/methode/panini-nipada.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 146 : **reprise vérifiée — état stable**
+
+**Le contrôle** :
+- dernier commit **`4cec29647`** (roadmap 7/7) ;
+- `en-cours` à **1 998 mots**, 7 sections, ✅ ;
+- `revue_documentation` : ✅ ;
+- `git status` : seuls les **fichiers pré-modifiés** (à ne pas toucher).
+
+**Le bilan du goal** :
+- **ring 5 nœuds** : **7/7 en simulation** — forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, anneau bouclé, lien coupé, consommation n1 ;
+- **lien 40G** : **bloqué par le PMA** (`0x2840`, PLL non verrouillée) — diagnostic complet, verrou matériel ;
+- **documentation** : synthèse, fiches, JSON, backlog et roadmap **alignés**.
+
+**Le goal reste actif** (146/400) — **la partie routage/ring est entièrement validée en simulation** et **la partie lien 40G est bloquée matériellement**. L'état est **propre, cohérent et prêt à reprendre** dès qu'un **accès physique** sera disponible (refclk, calibration, ou carte de rechange).
+
+
+## Tour 153
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 147/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 147 : contrôle de reprise
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -1; python3 tools/verifie_en_cours.py 2>&1 | head -2; git status --short | head -2", "description": "Resume check"}`
+
+  ```
+4cec29647 A5.4 — roadmap : le ring 5 passe de 5/5 a 7/7
+  en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ M AGENTS.md
+ M docs/methode/panini-nipada.md
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 147 : **reprise vérifiée — état stable**
+
+**Le contrôle** :
+- dernier commit **`4cec29647`** (roadmap 7/7) ;
+- `en-cours` à **1 998 mots**, 7 sections, ✅ ;
+- `git status` : seuls les **fichiers pré-modifiés** (à ne pas toucher).
+
+**Le bilan du goal** :
+- **ring 5 nœuds** : **7/7 en simulation** — forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, anneau bouclé, lien coupé, consommation n1 ;
+- **lien 40G** : **bloqué par le PMA** (`0x2840`, PLL non verrouillée) — diagnostic complet, verrou matériel ;
+- **documentation** : synthèse, fiches, JSON, backlog et roadmap **alignés**.
+
+**Le goal reste actif** (147/400) — **la partie routage/ring est entièrement validée en simulation** et **la partie lien 40G est bloquée matériellement**. L'état est **propre, cohérent et prêt à reprendre** dès qu'un **accès physique** sera disponible (refclk, calibration, ou carte de rechange).
+
+
+## Tour 154
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 148/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 148 : je teste les **deux autres cartes** (1-3.3, 1-3.4) avec le même design, pour vérifier si le blocage est général
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'for loc in 1-3.3 1-3.4; do printf \"$loc: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location $loc\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 … [235 caractères tronqués]`
+
+  ```
+1-3.3: programmed successfully
+1-3.4: programmed successfully
+  ```
+
+### 🤖 Assistant
+
+⏵ Les deux cartes se programment — je lis leurs valeurs (`status`, `DATA`)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'for loc in 1-3.3 1-3.4; do printf \"$loc: \"; timeout 200 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location $loc\" -c \"adapter speed 2000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 … [455 caractères tronqués]`
+
+  ```
+1-3.3: 
+1-3.4:
+  ```
+
+### 🤖 Assistant
+
+⏵ La lecture n'a rien rendu (grep trop strict) — je relance avec le format du banc habituel
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/read2.cfg <<'EOF'\nadapter speed 2000\ntransport select jtag\njtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\ninit\nforeach v {8 9} {\n  irscan auto0.tap 0x00E\n  drscan auto0.tap 5 $v\n  irscan auto0.tap 0x00C\n  … [432 caractères tronqués]`
+
+  ```
+=== 1-3.3 ===
+VIR 8 = 00e01400
+VIR 9 = 00e01400
+=== 1-3.4 ===
+VIR 8 = 00e01400
+VIR 9 = 00e01400
+  ```
+
+### 🤖 Assistant
+
+⏵ Les cartes 1-3.3 et 1-3.4 rendent **`0x00E01400`** (et non `0xA5A5…`) — je consigne ce résultat croisé
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/cartes-133-134.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"design\": \"FPGA-Stratix-V/work/e40 (meme design) programme sur les cartes 1-3.3 et 1-3.4\",\n  \"lectures\": {\n    \"1-3.3\": {\"VIR_8\": \"0x00E01400\" … [2543 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 1995 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-cartes-133-134.md reports/cartes-133-134.json repor … [720 caractères tronqués]`

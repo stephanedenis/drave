@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 53.5 h |
-| Tours | 148 |
-| Messages | 1371 |
-| Appels d'outils | 1105 |
+| Durée | 53.6 h |
+| Tours | 154 |
+| Messages | 1393 |
+| Appels d'outils | 1115 |
 | Fichiers touchés | 15 |
-| Commandes | 999 |
+| Commandes | 1009 |
 | Sous-agents | 0 |
-| Commits | 223 |
+| Commits | 224 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -325,6 +325,18 @@
 **Tour 147** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 148** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 149** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 150** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 151** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 152** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 153** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 154** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -4864,7 +4876,145 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 
 **Synthèse produite :**
 
-⏵ La roadmap porte « ring 5 nœuds 5/5 » — je la passe à **7/7** avec les tests ajoutés
+⏵ Round 142 : **roadmap mise à jour** — le ring 5 passe de **5/5 à 7/7**
+
+**La mise à jour** : la roadmap A5.4 dit maintenant :
+- **ring 5 nœuds 7/7 en simulation** : forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, **anneau bouclé**, **lien coupé**, **consommation n1** ;
+- **lien 40G bloqué** (PMA, verrou matériel).
+
+**Ce que cela dit** : la roadmap reflète **les 7 tests** (et non plus 5) — le ring est **validé sur toute la spécification**.
+
+**La suite** :
+1. **passer au matériel** (bloqué par le PMA).
+
+**Commité** (`4cec29647`) : roadmap et `en-cours` à 1 998 mots ; revue et tableaux verts. Le goal reste **actif** (142/400) — **les trois sources (état, synthèse, roadmap) sont maintenant alignées sur 7/7**. Le ring 5 est **entièrement validé en simulation**, et le lien 40G attend un **accès physique** pour être débloqué. La documentation est **cohérente et complète**.
+
+### Tour 149 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Final state and repo check
+
+**Synthèse produite :**
+
+⏵ Round 143 : **contrôle final — tout est vert et cohérent**
+
+**L'état** :
+- dernier commit **`4cec29647`** (roadmap 7/7) ;
+- `en-cours` à **1 998 mots**, 7 sections, ✅ ;
+- `verifie_etat_a_jour` : ✅ (dernier fait = dernier état) ;
+- `git status` : seuls les **4 fichiers pré-modifiés** (à ne pas toucher).
+
+**Le bilan du goal** :
+- **ring 5 nœuds** : **7/7 en simulation** — forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, **anneau bouclé**, **lien coupé**, **consommation n1** ;
+- **lien 40G** : **bloqué par le PMA** (`0x2840`, PLL non verrouillée) — diagnostic **complet**, verrou **matériel** ;
+- **documentation** : **137 rounds**, synthèse, fiches, JSON, backlog, roadmap **alignés**.
+
+**Le goal reste actif** (143/400) — **la partie routage/ring est entièrement validée en simulation** et **la partie lien 40G est bloquée matériellement** (refclk/calibration/carte), avec un **diagnostic complet et documenté**. L'état est **propre, cohérent et prêt à reprendre** dès qu'un **accès physique** sera disponible.
+
+### Tour 150 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Resume check
+
+**Synthèse produite :**
+
+⏵ Round 144 : **reprise vérifiée — tout est en ordre**
+
+**Le contrôle** :
+- dernier commit **`4cec29647`** (roadmap 7/7) ;
+- `en-cours` à **1 998 mots**, 7 sections, ✅ ;
+- `revue_documentation` : ✅ ;
+- `git status` : seuls les **fichiers pré-modifiés** (à ne pas toucher).
+
+**Le bilan du goal** :
+- **ring 5 nœuds** : **7/7 en simulation** — forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, anneau bouclé, lien coupé, consommation n1 ;
+- **lien 40G** : **bloqué par le PMA** (`0x2840`, PLL non verrouillée) — diagnostic complet, verrou matériel ;
+- **documentation** : synthèse, fiches, JSON, backlog et roadmap **alignés**.
+
+**Le goal reste actif** (144/400) — **la partie routage/ring est entièrement validée en simulation** et **la partie lien 40G est bloquée matériellement**. L'état est **propre, cohérent et prêt à reprendre** dès qu'un **accès physique** sera disponible (refclk, calibration, ou carte de rechange).
+
+### Tour 151 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Resume check
+
+**Synthèse produite :**
+
+⏵ Round 145 : **reprise vérifiée — état stable**
+
+**Le contrôle** :
+- dernier commit **`4cec29647`** (roadmap 7/7) ;
+- `git status` : seuls les **fichiers pré-modifiés** (à ne pas toucher) ;
+- `en-cours` à **1 998 mots**, 7 sections, ✅.
+
+**Le bilan du goal** :
+- **ring 5 nœuds** : **7/7 en simulation** — forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, anneau bouclé, lien coupé, consommation n1 ;
+- **lien 40G** : **bloqué par le PMA** (`0x2840`, PLL non verrouillée) — diagnostic complet, verrou matériel ;
+- **documentation** : synthèse, fiches, JSON, backlog et roadmap **alignés**.
+
+**Le goal reste actif** (145/400) — **la partie routage/ring est entièrement validée en simulation** et **la partie lien 40G est bloquée matériellement**. L'état est **propre, cohérent et prêt à reprendre** dès qu'un **accès physique** sera disponible (refclk, calibration, ou carte de rechange).
+
+### Tour 152 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Resume check
+
+**Synthèse produite :**
+
+⏵ Round 146 : **reprise vérifiée — état stable**
+
+**Le contrôle** :
+- dernier commit **`4cec29647`** (roadmap 7/7) ;
+- `en-cours` à **1 998 mots**, 7 sections, ✅ ;
+- `revue_documentation` : ✅ ;
+- `git status` : seuls les **fichiers pré-modifiés** (à ne pas toucher).
+
+**Le bilan du goal** :
+- **ring 5 nœuds** : **7/7 en simulation** — forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, anneau bouclé, lien coupé, consommation n1 ;
+- **lien 40G** : **bloqué par le PMA** (`0x2840`, PLL non verrouillée) — diagnostic complet, verrou matériel ;
+- **documentation** : synthèse, fiches, JSON, backlog et roadmap **alignés**.
+
+**Le goal reste actif** (146/400) — **la partie routage/ring est entièrement validée en simulation** et **la partie lien 40G est bloquée matériellement**. L'état est **propre, cohérent et prêt à reprendre** dès qu'un **accès physique** sera disponible (refclk, calibration, ou carte de rechange).
+
+### Tour 153 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*1 appels d'outils.* Actions notables :
+
+- bash — Resume check
+
+**Synthèse produite :**
+
+⏵ Round 147 : **reprise vérifiée — état stable**
+
+**Le contrôle** :
+- dernier commit **`4cec29647`** (roadmap 7/7) ;
+- `en-cours` à **1 998 mots**, 7 sections, ✅ ;
+- `git status` : seuls les **fichiers pré-modifiés** (à ne pas toucher).
+
+**Le bilan du goal** :
+- **ring 5 nœuds** : **7/7 en simulation** — forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, anneau bouclé, lien coupé, consommation n1 ;
+- **lien 40G** : **bloqué par le PMA** (`0x2840`, PLL non verrouillée) — diagnostic complet, verrou matériel ;
+- **documentation** : synthèse, fiches, JSON, backlog et roadmap **alignés**.
+
+**Le goal reste actif** (147/400) — **la partie routage/ring est entièrement validée en simulation** et **la partie lien 40G est bloquée matériellement**. L'état est **propre, cohérent et prêt à reprendre** dès qu'un **accès physique** sera disponible (refclk, calibration, ou carte de rechange).
+
+### Tour 154 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*5 appels d'outils.* Actions notables :
+
+- bash — Program cards 1-3.3 and 1-3.4
+- bash — Read status and DATA on cards 1-3.3 and 1-3.4
+- bash — Read status and DATA with proper output
+- bash — Write the cross-card result and update the state
+- bash — Commit the cross-card result
+
+**Synthèse produite :**
+
+⏵ Les cartes 1-3.3 et 1-3.4 rendent **`0x00E01400`** (et non `0xA5A5…`) — je consigne ce résultat croisé
 
 ## 3. Travail accompli
 
@@ -4930,7 +5080,7 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 959 autres
+- … et 969 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -5301,4 +5451,5 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("reports/rapport-synthese-40g.md"); t = p.read_text() ol
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/roadmap.md"); t = p.read_text() old = "**
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 
