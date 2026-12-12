@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (19)
+## Commits du jour (20)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -27,6 +27,7 @@
 | 12:04 | `a61d34d9f` | A5.4 — RECONFIG_USER_OFFSET_WIDTH = 5 : l'offset UIF est sur 5 bits, les offsets testes etaient tronques | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 | 12:16 | `e0f4f91a0` | A5.4 — les offsets 5 bits valides (0x00, 0x08, 0x10) rendent aussi 0x104 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 | 12:27 | `1a1562376` | A5.4 — reg_rwdata capture reco_rdata seulement au compte RECO_READ_CAPTURE_COUNT | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
+| 12:33 | `ec17f0aab` | A5.4 — RECO_READ_CAPTURE_COUNT = 3'd2 : la capture native se fait au compte 2 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 
 ## Sessions actives ce jour
 
@@ -50,6 +51,7 @@
 - [reports/rapport-read-capture.md](../../reports/rapport-read-capture.md)
 - [reports/rapport-readdata-user.md](../../reports/rapport-readdata-user.md)
 - [reports/rapport-reco-capture.md](../../reports/rapport-reco-capture.md)
+- [reports/rapport-reco-count.md](../../reports/rapport-reco-count.md)
 - [reports/rapport-status-bits.md](../../reports/rapport-status-bits.md)
 - [reports/rapport-uif-ctrl-rd.md](../../reports/rapport-uif-ctrl-rd.md)
 - [reports/rapport-uif-ctrl.md](../../reports/rapport-uif-ctrl.md)

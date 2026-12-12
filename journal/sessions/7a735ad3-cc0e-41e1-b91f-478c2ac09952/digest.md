@@ -19234,3 +19234,94 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-reco-count.md reports/reco-count.json reports/INDEX … [885 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 ec17f0aab] A5.4 — RECO_READ_CAPTURE_COUNT = 3'd2 : la capture native se fait au compte 2
+ 13 files changed, 175 insertions(+), 20 deletions(-)
+ create mode 100644 reports/rapport-reco-count.md
+ create mode 100644 reports/reco-count.json
+ec17f0aab A5.4 — RECO_READ_CAPTURE_COUNT = 3'd2 : la capture native se fait au compte 2
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 83 : **`RECO_READ_CAPTURE_COUNT = 3'd2`** — la capture native se fait au **compte 2**
+
+**Le mécanisme** (`sv_xrbasic_lif_csr.sv`) :
+- `reco_read_length_cntr` (3 bits) part de `RECO_READ_START_COUNT`, **décrémente** ;
+- à **`RECO_READ_CAPTURE_COUNT = 3'd2`** → **`reg_rwdata <= reco_rdata`** ;
+- le **`waitrequest`** du DATA reste actif tant que le compteur ≠ 0.
+
+**Ce que cela dit** : la capture se fait à un **compte précis** (2) après une **latence fixe** (3 + 2 cycles). Si mon FSM lit DATA **sans respecter ce `waitrequest`**, `reg_rwdata` est encore l'**ancienne valeur** (0 ou statut) — mais le basic gère normalement ce timing (`lif_waitrequest`).
+
+**Les réserves** : le basic gère normalement le `waitrequest` : la capture **devrait** être correcte ; le problème est peut-être **en amont** (l'opération DPRIO ne lit pas le bon registre) ; `0x104` reste inexpliqué.
+
+**La suite** :
+1. **vérifier que le `waitrequest` du basic est bien respecté** par mon FSM ;
+2. **vérifier que `reco_rdata` change**.
+
+**Commité** (`ec17f0aab`) : fiche, JSON, backlog, `en-cours` à 1 998 mots ; revue et tableaux verts. Le goal reste **actif** (83/400) — le timing de capture est maintenant **précisément connu** ; si le `waitrequest` est bien respecté, alors le problème n'est plus le contrôleur mais **l'opération DPRIO elle-même** (calibration/refclk), ce qui ramène au cœur matériel du problème.
+
+
+## Tour 90
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 84/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 84 : je lis `lif_waitrequest` et `RECO_READ_START_COUNT` (fin de la chaîne de capture)
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; sed -n '280,300p' $D/sv_xrbasic_lif_csr.sv; echo '=== start count ==='; grep -rn 'RECO_READ_START_COUNT\\|RECO_READ_LEN' $D/sv_xrbasic_lif_csr.sv $D/sv_xcvr_h.sv 2>/dev/null | head -8", "description": "Read the waitrequest and start count"}`
+
+  ```
+end
+
+  // generate waitrequest for all reads, and for select writes
+  assign lif_waitrequest = 
+    // 2 cycles for write to logical channel
+    // 2 cycles for write to native reconfig offset address
+    // 1 cycle  for write to is_phys_addr bit
+    // 0 cycles for other writes
+        basic_reconfig_write & (~lif_inwait | lif_wrwait) & (basic_reconfig_address == ADDR_XCVR_RECONFIG_BASIC_LOGICAL_CHANNEL)
+      | basic_reconfig_write & ~lif_inwait & (basic_reconfig_address == ADDR_XCVR_RECONFIG_BASIC_OFFSET_ADDR)
+    // 1 cycle  for all reads, except
+    // (variable) for read of native reconfig data after issuing a READ opcode
+      | basic_reconfig_read & ~lif_inwait
+      | basic_reconfig_read & (reco_read_length_cntr != 3'd0) & (basic_reconfig_address == ADDR_XCVR_RECONFIG_BASIC_DATA);
+
+  assign basic_reconfig_waitrequest = lif_waitrequest;  // show wait on basic (logical) interface
+
+
+  ////////////////////////////////////////////
+  // Internal register write interface,
+  // mainly for testbus control
+=== start count ===
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/sv_xrbasic_lif_csr.sv:110:  localparam RECO_READ_START_COUNT = 3'd6;  // assert native reconfig read when 6, 5
+… [187 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **La chaîne de capture est complète** : compteur de 6 (start) → 2 (capture), waitrequest DATA tant que ≠ 0
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/reco-full.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco/sv_xrbasic_lif_csr.sv (lignes 109-111, 283-293, 348)\",\n  \"chain\": {\n    \"RECO_READ_START_COUNT\": \"3'd6 : le c … [3305 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2003 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; **capture : start 6 → 2, waitrequest DATA**.\", \" ; **capture 6→2**.\")\np.write_text(t)\nEOF\npython3 tools/v … [1208 caractères tronqués]`

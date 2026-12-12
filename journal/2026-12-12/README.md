@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**23 commits** · **1 session(s)** · **3 thème(s)**
+**24 commits** · **1 session(s)** · **3 thème(s)**
 
 ## Thèmes du jour
 
@@ -13,7 +13,7 @@
 |---|---|---|
 | distribue | 3 | [distribue.md](distribue.md) |
 | docs | 1 | [docs.md](docs.md) |
-| mesures | 19 | [mesures.md](mesures.md) |
+| mesures | 20 | [mesures.md](mesures.md) |
 
 ## Sessions DSH
 
@@ -48,6 +48,7 @@
 | 12:16 | `e0f4f91a0` | A5.4 — les offsets 5 bits valides (0x00, 0x08, 0x10) rendent aussi 0x104 |
 | 12:23 | `34a998995` | A5.4 — la DATA n'est rendue que si !busy et mode READ : le 0x104 est le statut qui persiste |
 | 12:27 | `1a1562376` | A5.4 — reg_rwdata capture reco_rdata seulement au compte RECO_READ_CAPTURE_COUNT |
+| 12:33 | `ec17f0aab` | A5.4 — RECO_READ_CAPTURE_COUNT = 3'd2 : la capture native se fait au compte 2 |
 
 ## Le récit de la journée (écrit à la main)
 

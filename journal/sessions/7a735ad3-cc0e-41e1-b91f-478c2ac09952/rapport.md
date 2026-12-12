@@ -8,13 +8,13 @@
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
 | Durée | 48.0 h |
-| Tours | 89 |
-| Messages | 1029 |
-| Appels d'outils | 885 |
+| Tours | 90 |
+| Messages | 1034 |
+| Appels d'outils | 888 |
 | Fichiers touchés | 13 |
-| Commandes | 784 |
+| Commandes | 787 |
 | Sous-agents | 0 |
-| Commits | 145 |
+| Commits | 146 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -207,6 +207,8 @@
 **Tour 88** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 **Tour 89** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
+
+**Tour 90** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -3182,7 +3184,34 @@ end
 
 **Synthèse produite :**
 
-⏵ **`RECO_READ_CAPTURE_COUNT = 3'd2`** — la capture se fait à 2, compteur 3 bits ; je consigne
+⏵ Round 83 : **`RECO_READ_CAPTURE_COUNT = 3'd2`** — la capture native se fait au **compte 2**
+
+**Le mécanisme** (`sv_xrbasic_lif_csr.sv`) :
+- `reco_read_length_cntr` (3 bits) part de `RECO_READ_START_COUNT`, **décrémente** ;
+- à **`RECO_READ_CAPTURE_COUNT = 3'd2`** → **`reg_rwdata <= reco_rdata`** ;
+- le **`waitrequest`** du DATA reste actif tant que le compteur ≠ 0.
+
+**Ce que cela dit** : la capture se fait à un **compte précis** (2) après une **latence fixe** (3 + 2 cycles). Si mon FSM lit DATA **sans respecter ce `waitrequest`**, `reg_rwdata` est encore l'**ancienne valeur** (0 ou statut) — mais le basic gère normalement ce timing (`lif_waitrequest`).
+
+**Les réserves** : le basic gère normalement le `waitrequest` : la capture **devrait** être correcte ; le problème est peut-être **en amont** (l'opération DPRIO ne lit pas le bon registre) ; `0x104` reste inexpliqué.
+
+**La suite** :
+1. **vérifier que le `waitrequest` du basic est bien respecté** par mon FSM ;
+2. **vérifier que `reco_rdata` change**.
+
+**Commité** (`ec17f0aab`) : fiche, JSON, backlog, `en-cours` à 1 998 mots ; revue et tableaux verts. Le goal reste **actif** (83/400) — le timing de capture est maintenant **précisément connu** ; si le `waitrequest` est bien respecté, alors le problème n'est plus le contrôleur mais **l'opération DPRIO elle-même** (calibration/refclk), ce qui ramène au cœur matériel du problème.
+
+### Tour 90 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [840 caractères tronqués]
+
+*3 appels d'outils.* Actions notables :
+
+- bash — Read the waitrequest and start count
+- bash — Write the full capture chain fiche and update the state
+- bash — Trim and commit the full capture chain
+
+**Synthèse produite :**
+
+⏵ **La chaîne de capture est complète** : compteur de 6 (start) → 2 (capture), waitrequest DATA tant que ≠ 0
 
 ## 3. Travail accompli
 
@@ -3246,7 +3275,7 @@ end
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 744 autres
+- … et 747 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -3539,4 +3568,5 @@ end
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 

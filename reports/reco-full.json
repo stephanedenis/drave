@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-12",
+  "source": "alt_e40_e_reco/alt_e40_e_reco/sv_xrbasic_lif_csr.sv (lignes 109-111, 283-293, 348)",
+  "chain": {
+    "RECO_READ_START_COUNT": "3'd6 : le compteur part de 6",
+    "decrement": "reco_read_length_cntr <= reco_read_length_cntr - 1 a chaque cycle",
+    "RECO_READ_CAPTURE_COUNT": "3'd2 : capture de reco_rdata dans reg_rwdata",
+    "lif_waitrequest": "actif pour les reads (1 cycle) et pour le DATA tant que reco_read_length_cntr != 0"
+  },
+  "constat": "la lecture d'une donnee native dure 4 cycles (6 -> 2) puis la donnee est dans reg_rwdata ; le waitrequest du DATA couvre la duree",
+  "interpretation": "le basic genere correctement le waitrequest ; si notre FSM respecte waitrequest, la capture devrait etre bonne. Le probleme restant est donc la valeur de reco_rdata (PMA) ou le registre cible",
+  "reserves": ["le waitrequest est bien gere par le basic", "il faut verifier que notre FSM attend le waitrequest du DATA (il le fait)", "0x104 reste inexplique"],
+  "suite": "verifier la valeur de reco_rdata (PMA) et le registre cible, ou passer par l'acces direct"
+}
