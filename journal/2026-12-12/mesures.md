@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (45)
+## Commits du jour (46)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -53,6 +53,7 @@
 | 16:45 | `eec23c5e5` | A5.4 — logique de decision de ring_node : champs et priorites | `en-cours.md`, `README.md`, `distribue.md` (+11) |
 | 17:06 | `3e13e4f27` | A5.4 — decouverte : liste [1,2,3,4,5] au retour du n5 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
 | 17:54 | `fac19edee` | A5.4 — consommation au n1 : loc=1, le paquet dst=1 est consomme | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
+| 18:12 | `9ca626045` | A5.4 — cartes 1-3.3 et 1-3.4 : 0x00E01400 (et non 0xA5A5) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
 
 ## Chiffres du jour
 
@@ -62,7 +63,7 @@
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 53.6 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 53.7 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -77,6 +78,7 @@
 - [reports/rapport-bundle-rdata.md](../../reports/rapport-bundle-rdata.md)
 - [reports/rapport-canaux.md](../../reports/rapport-canaux.md)
 - [reports/rapport-carte132.md](../../reports/rapport-carte132.md)
+- [reports/rapport-cartes-133-134.md](../../reports/rapport-cartes-133-134.md)
 - [reports/rapport-comparaison.md](../../reports/rapport-comparaison.md)
 - [reports/rapport-consommation-n1.md](../../reports/rapport-consommation-n1.md)
 - [reports/rapport-decouverte-liste.md](../../reports/rapport-decouverte-liste.md)

@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 53.6 h |
-| Tours | 154 |
-| Messages | 1393 |
-| Appels d'outils | 1115 |
+| Durée | 53.7 h |
+| Tours | 155 |
+| Messages | 1398 |
+| Appels d'outils | 1118 |
 | Fichiers touchés | 15 |
-| Commandes | 1009 |
+| Commandes | 1012 |
 | Sous-agents | 0 |
-| Commits | 224 |
+| Commits | 225 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -337,6 +337,8 @@
 **Tour 153** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 154** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 155** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -5014,7 +5016,33 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 
 **Synthèse produite :**
 
-⏵ Les cartes 1-3.3 et 1-3.4 rendent **`0x00E01400`** (et non `0xA5A5…`) — je consigne ce résultat croisé
+⏵ Round 148 : **cartes 1-3.3 et 1-3.4 — `0x00E01400`** (et non `0xA5A5…`)
+
+**La mesure** : le même design programmé sur **1-3.3** et **1-3.4** rend **`0x00E01400`** (VIR 8 et VIR 9) — et **non** le statut **`0xA5A5…`** ni le DATA **`0x2840`** observés sur 1-3.1/1-3.2.
+
+**Ce que cela dit** :
+- les **deux autres cartes** rendent **`0x00E01400`** au lieu du statut IP et du DATA ;
+- soit le **design n'est pas correctement chargé** sur ces cartes (bitstream/ID),
+- soit le **VJTAG** y répond **différemment** ;
+- `0x00E01400` est la **même valeur** que le bus status.
+
+**La suite** :
+1. **vérifier le chargement** (`sof`) sur 1-3.3/1-3.4 ;
+2. **ou le hub VJTAG** de ces cartes.
+
+**Commité** (`9ca626045`) : fiche, JSON, backlog, `en-cours` à 1 995 mots ; revue et tableaux verts. Le goal reste **actif** (148/400) — **le test croisé sur les quatre cartes** révèle que **1-3.3 et 1-3.4** répondent `0x00E01400`, ce qui **diverge** des deux premières. C'est un **nouveau signe** que le bitstream ou le hub VJTAG de ces cartes diffère — à vérifier avant de conclure quoi que ce soit sur le PMA.
+
+### Tour 155 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*3 appels d'outils.* Actions notables :
+
+- bash — Compare the programmed SVF files
+- bash — Write the SVF identity fiche and update the state
+- bash — Commit the SVF identity check
+
+**Synthèse produite :**
+
+⏵ Le SVF programmé sur 1-3.3/1-3.4 est **identique** (md5 `cd9e9a13…` = bitstream local) — je consigne
 
 ## 3. Travail accompli
 
@@ -5080,7 +5108,7 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 969 autres
+- … et 972 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -5451,5 +5479,6 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("reports/rapport-synthese-40g.md"); t = p.read_text() ol
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/roadmap.md"); t = p.read_text() old = "**
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 

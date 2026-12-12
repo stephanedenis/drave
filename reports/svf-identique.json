@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-12",
+  "verification": {
+    "svf_1-3.3/1-3.4": "/tmp/p1_st2.svf (53 874 157 octets, md5 cd9e9a13e8a68bfb71b047178d62e6e4)",
+    "svf_local": "~/fpga-work/e40/ring_top.svf (md5 identique)"
+  },
+  "constat": "le bitstream programme sur 1-3.3/1-3.4 est exactement le meme que celui de 1-3.1 : le chargement n'est pas la cause du 0x00E01400",
+  "interpretation": "les cartes 1-3.3/1-3.4 repondent differemment au VJTAG malgre le meme design ; soit le hub VJTAG y est different, soit le design n'y demarre pas",
+  "reserves": ["le md5 est identique mais le contenu programme peut differer si le SVF est mal recu", "le VJTAG des cartes n'a pas ete teste individuellement"],
+  "suite": "tester le VJTAG des cartes 1-3.3/1-3.4 (hub, irlen) ou verifier le sof par quartus_pgm"
+}

@@ -25120,3 +25120,74 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-cartes-133-134.md reports/cartes-133-134.json repor … [720 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 9ca626045] A5.4 — cartes 1-3.3 et 1-3.4 : 0x00E01400 (et non 0xA5A5)
+ 16 files changed, 527 insertions(+), 25 deletions(-)
+ create mode 100644 reports/cartes-133-134.json
+ create mode 100644 reports/rapport-cartes-133-134.md
+9ca626045 A5.4 — cartes 1-3.3 et 1-3.4 : 0x00E01400 (et non 0xA5A5)
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 148 : **cartes 1-3.3 et 1-3.4 — `0x00E01400`** (et non `0xA5A5…`)
+
+**La mesure** : le même design programmé sur **1-3.3** et **1-3.4** rend **`0x00E01400`** (VIR 8 et VIR 9) — et **non** le statut **`0xA5A5…`** ni le DATA **`0x2840`** observés sur 1-3.1/1-3.2.
+
+**Ce que cela dit** :
+- les **deux autres cartes** rendent **`0x00E01400`** au lieu du statut IP et du DATA ;
+- soit le **design n'est pas correctement chargé** sur ces cartes (bitstream/ID),
+- soit le **VJTAG** y répond **différemment** ;
+- `0x00E01400` est la **même valeur** que le bus status.
+
+**La suite** :
+1. **vérifier le chargement** (`sof`) sur 1-3.3/1-3.4 ;
+2. **ou le hub VJTAG** de ces cartes.
+
+**Commité** (`9ca626045`) : fiche, JSON, backlog, `en-cours` à 1 995 mots ; revue et tableaux verts. Le goal reste **actif** (148/400) — **le test croisé sur les quatre cartes** révèle que **1-3.3 et 1-3.4** répondent `0x00E01400`, ce qui **diverge** des deux premières. C'est un **nouveau signe** que le bitstream ou le hub VJTAG de ces cartes diffère — à vérifier avant de conclure quoi que ce soit sur le PMA.
+
+
+## Tour 155
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 149/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 149 : je vérifie le chargement des cartes 1-3.3/1-3.4 (le sof doit être le même que 1-3.1)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && ssh rig 'ls -la /tmp/p1_st2.svf /tmp/p1_lch1.svf /tmp/p1_pdn.svf 2>/dev/null | head -3; md5sum /tmp/p1_st2.svf 2>/dev/null' 2>&1 | head -5; md5sum ~/fpga-work/e40/ring_top.svf 2>/dev/null", "description": "Compare the programmed SVF  … [28 caractères tronqués]`
+
+  ```
+-rw-rw-r-- 1 lab lab 53874157 Dec 12 13:45 /tmp/p1_lch1.svf
+-rw-rw-r-- 1 lab lab 53874157 Dec 12 15:02 /tmp/p1_pdn.svf
+-rw-rw-r-- 1 lab lab 53874157 Dec 12 15:22 /tmp/p1_st2.svf
+cd9e9a13e8a68bfb71b047178d62e6e4  /tmp/p1_st2.svf
+cd9e9a13e8a68bfb71b047178d62e6e4  /home/stephane/fpga-work/e40/ring_top.svf
+  ```
+
+### 🤖 Assistant
+
+⏵ Le SVF programmé sur 1-3.3/1-3.4 est **identique** (md5 `cd9e9a13…` = bitstream local) — je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/svf-identique.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"verification\": {\n    \"svf_1-3.3/1-3.4\": \"/tmp/p1_st2.svf (53 874 157 octets, md5 cd9e9a13e8a68bfb71b047178d62e6e4)\",\n    \"svf_local\": \"~/fpga-wor … [2298 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 1997 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-svf-identique.md reports/svf-identique.json reports … [727 caractères tronqués]`
