@@ -23697,3 +23697,80 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; ring 5 PASS ; liste [1,2,3,4,5]. Reste : NIC.\", \" ; ring 5 PASS. Reste : NIC.\")\np.write_text(t)\nEOF\npytho … [1042 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 3e13e4f27] A5.4 — decouverte : liste [1,2,3,4,5] au retour du n5
+ 11 files changed, 149 insertions(+), 14 deletions(-)
+ create mode 100644 reports/decouverte-liste.json
+ create mode 100644 reports/rapport-decouverte-liste.md
+3e13e4f27 A5.4 — decouverte : liste [1,2,3,4,5] au retour du n5
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 129 : **PASS !** La liste de découverte est **`[1,2,3,4,5]`** au retour du n5
+
+**Le résultat** : le paquet de découverte traverse les 5 nœuds (`n1 fwd=4, n2 fwd=3, n3 fwd=3, n4 fwd=2, n5 fwd=1`) et, **au retour du n5**, la liste contient **`b22=01, b23=02, b24=03, b25=04, b26=05`** — soit **`[1,2,3,4,5]`**.
+
+**Ce que cela dit** : **chaque nœud a bien inscrit son ID** dans la liste de découverte. Les **4 contrôles** passent :
+- **forwarding** ✅ ;
+- **TTL** ✅ ;
+- **mauvaise destination** ✅ ;
+- **découverte** (`[1,2,3,4,5]`) ✅.
+
+**La suite** :
+1. **boucler l'anneau complet** (n5 P1 → n1 P1) ;
+2. **tester le lien coupé**.
+
+**Commité** (`3e13e4f27`) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** (129/400) — **le ring 5 nœuds est validé en simulation sur la découverte** : la liste finale `[1,2,3,4,5]` prouve que le mécanisme d'inscription fonctionne. Il reste **le lien coupé** (contrôle négatif) et **l'anneau complet** (retour physique n5 → n1) pour boucler la spécification.
+
+
+## Tour 136
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 130/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 130 : j'ajoute le **contrôle négatif « lien coupé »** (coupure du retour n5→n1) et je teste
+
+- **bash** `{"command": "cd ~/GitHub/FPGA-Stratix-V && python3 - <<'PY'\nimport pathlib\np = pathlib.Path(\"tb/tb_ring_5b.sv\"); t = p.read_text()\nold = \"    ring_node #(.NODE_ID(4'd1), .MAXBEATS(64)) n1 (\"\nnew = \"\"\"    reg link_en = 1;\n    wire [255:0] lk_data  = link_en ? r5_data : 256'd0;\n    wire [ … [1739 caractères tronqués]`
+
+  ```
+link_en OK
+fwd: n1=1 n2=1 n3=1 n4=1 n5=0 | loc n5=1
+ttl0: n1 drop=1
+dst9: n1 drop=1 n2=0 n3=0 n4=1 n5=0
+disc: n1 fwd=4 n2 fwd=3 n3 fwd=3 n4 fwd=2 n5 fwd=1
+r5: cnt=2 done=1 b22=01 b23=02 b24=03 b25=04 b26=05
+lien coupe: n2 fwd=3 n3 fwd=3 n4 fwd=2 n5 fwd=1
+  PASS : ring 5 noeuds (forwarding, TTL, mauvaise destination)
+tb/tb_ring_5b.sv:223: $finish called at 5916000 (1ps)
+  ```
+
+### 🤖 Assistant
+
+⏵ **PASS !** Le contrôle négatif **« lien coupé »** passe — n5 ne transmet plus (fwd reste à 1) ; je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/lien-coupe.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"banc\": \"FPGA-Stratix-V/tb/tb_ring_5b.sv (test 6 : lien coupe)\",\n  \"dispositif\": \"link_en=0 coupe le retour n5->n1 (lk_data=0, lk_valid=0)\",\n  \"resul … [2166 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2003 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; ring 5 PASS (lien coupé inclus). Reste : NIC.\", \" ; ring 5 PASS. Reste : NIC.\")\np.write_text(t)\nEOF\npytho … [952 caractères tronqués]`

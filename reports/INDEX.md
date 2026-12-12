@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1016 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1017 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -353,6 +353,7 @@
 | [rapport-lecteur-multifichiers.md](rapport-lecteur-multifichiers.md) | Rapport — un modèle éclaté se lit comme un seul |
 | [rapport-lexique-consolide.md](rapport-lexique-consolide.md) | Le lexique V14 français consolidé — artefact, jeu caché, 5 folds, transfert |
 | [rapport-lexique-de.md](rapport-lexique-de.md) | Le lexique FR/DE — deux tentatives, un blocage et un négatif (N6.8) |
+| [rapport-lien-coupe.md](rapport-lien-coupe.md) | Contrôle négatif « lien coupé » : PASS |
 | [rapport-listes-huffman.md](rapport-listes-huffman.md) | Listes — l'adressage Huffman est dominé (×2,10) ; le gain est le préfixe partagé, et il faut l'imposer (−38 %, qualité au moins égale) |
 | [rapport-listes-modele-natif.md](rapport-listes-modele-natif.md) | Listes — sur les vrais modèles natifs, le prix ne dépend que de la densité (0,571 b/poids à 10 %) |
 | [rapport-livres-paralleles.md](rapport-livres-paralleles.md) | D — Les livres parallèles Wikisource/Gutenberg : inventaire et extraction |

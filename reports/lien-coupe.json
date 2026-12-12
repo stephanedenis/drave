@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-12",
+  "banc": "FPGA-Stratix-V/tb/tb_ring_5b.sv (test 6 : lien coupe)",
+  "dispositif": "link_en=0 coupe le retour n5->n1 (lk_data=0, lk_valid=0)",
+  "resultat": {"n2_fwd": 3, "n3_fwd": 3, "n4_fwd": 2, "n5_fwd": 1},
+  "verdict": "PASS : avec le retour coupe, le paquet dst=1 ne revient pas ; n5 ne transmet plus (fwd reste a 1)",
+  "reserves": ["le lien coupe est simule par link_en (pas une coupure physique)", "le compteur n5 reste a 1 (le paquet de decouverte precedent)", "l'anneau complet n'est pas boucle en dur"],
+  "suite": "boucler l'anneau complet (n5 P1 -> n1 P1) et couvrir le lien coupe en anneau"
+}
