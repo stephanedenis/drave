@@ -86,7 +86,7 @@
 | 16:06 | `7896bbf77` | A5.4 — l'archive web renvoie 429 : la doc externe est bloquee partout |
 | 16:09 | `d672e4010` | A5.4 — correction du markdown de l'etat (A5.4 et basic colles) |
 | 16:12 | `bc35919a1` | A5.4 — correction des compteurs de l'en-tete de l'etat (959/1443 -> 1012/1496) |
-| 16:16 | `61ba95043` | A5.4 — etat du depot : propre hors fichiers pre-modifies |
+| 16:16 | `4572df803` | A5.4 — etat du depot : propre hors fichiers pre-modifies |
 
 ## Le récit de la journée (écrit à la main)
 

@@ -14,7 +14,7 @@
 | 16:06 | `7896bbf77` | A5.4 — l'archive web renvoie 429 : la doc externe est bloquee partout | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
 | 16:09 | `d672e4010` | A5.4 — correction du markdown de l'etat (A5.4 et basic colles) | `en-cours.md`, `README.md`, `distribue.md` (+7) |
 | 16:12 | `bc35919a1` | A5.4 — correction des compteurs de l'en-tete de l'etat (959/1443 -> 1012/1496) | `en-cours.md`, `README.md`, `docs.md` (+4) |
-| 16:16 | `61ba95043` | A5.4 — etat du depot : propre hors fichiers pre-modifies | `en-cours.md`, `README.md`, `distribue.md` (+10) |
+| 16:16 | `4572df803` | A5.4 — etat du depot : propre hors fichiers pre-modifies | `en-cours.md`, `README.md`, `distribue.md` (+10) |
 
 ## Sessions actives ce jour
 

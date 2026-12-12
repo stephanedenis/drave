@@ -22403,3 +22403,334 @@ en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/\\*\\*1012\\*\\* \\/ \\*\\*1497\\*\\*/**1013** \\/ **1497**/; s/1 012 f\\. \\/ 1 497 JSON/1 013 f. \\/ 1 497 JSON/' docs/pilotage/en-cours.md && grep -n 'fichiers / JSON' docs/pilotage/en-cours.md; python3 tools/revue_docum … [280 caractères tronqués]`
+
+  ```
+92:| fichiers / JSON de résultats | **1013** / **1497** | `reports/*.md` / `reports/*.json` |
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+ create mode 100644 reports/rapport-etat-repo.md
+  ✅ aucun fait commité après le dernier état
+  en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+
+> **Compactage de contexte** — résumé conservé :
+
+```
+## Primary Request and Intent
+- Initial: « La carte 2x 40Gbps est est ajoutée et connectée a la boucle des cartes FPGA » — verify the 2×40G card (Hauru's NIC) is installed/connected.
+- « tu gères l'image disque du rig. a toi de gérer la clé aussi » — agent manages rig access/key alone (no user help).
+- « réessaie la carte 2 » — retry card 2 (FTDI 1-3.2); resolved (reseated, 4/4 JTAG).
+- « Fais des tests de ring et de routage entre les 5 cartes » — ring/routing tests across 4 Stratix V cards + Hauru NIC.
+- Active goal id `goal-e9aafb74-f773-4b82-a0c9-9ac9fcd392e5`, revision 4, phase `active`, activation `armed`, `maxGoalRounds=400`, `roundsStarted=90` (round 91 next): obtain a 40G link card↔NIC (PHY/PCS 40GBASE-R), then a 5-node ring with forwarding, node discovery, destination routing and negative controls (cut link, TTL, wrong destination); each step measured, written in `reports/`, committed, state updated.
+- « change la limite de round pour 400 et continue » — goal limit edited 60→400 and resumed.
+- « Pense à optimiser tes traitements en fonction de cette machine multi-cpu et multi-gpu. tu peux aussi utiliser le rais-ssd et énormément de ram au besoin » — optimize for 40 CPUs / 125 GB RAM / 2× GPU / NVMe / tmpfs.
+
+## Key Technical Concepts
+- Stratix V GS D5 `5SGSMD5K1F40C1`; Quartus Prime Standard 21.1.1 (`~/intelFPGA/21.1/quartus`, env `~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh`); qsys tools in `$QUARTUS_ROOTDIR/sopc_builder/bin`.
+- Machine: 40 cores, 125 GB RAM, 2× Quadro RTX 5000, `/home` NVMe 828G (594G free), `/tmp` tmpfs 63G. `NUM_PARALLEL_PROCESSORS ALL` now in `ring_top.qsf` (was 8).
+- 40GbE IP `alt_e40_e100` (MAC+PHY, `PHY_CONFIG=1`, `PHY_REFCLK=1` = 644.53125 MHz confirmed via fileset.tcl, 4×10.3125 Gbps, 64b/66b).
+- Time-limited bitstreams (IP unlicensed): `*_time_limited.sof` → `quartus_cpf -c -q 6MHz -g 2.5 -n p` writes valid SVF (exit 3 ignored).
+- Virtual JTAG: IR=USER1 `0x00E`, DR = `(addr<<m)|vir`, USER0 `0x00C` + 32-bit data; hub n=1, m=3 in standalone e40 → `drscan 4` for VIR? In practice reads use `drscan 5 8+v` (hub m=3/n=2) and decode VIR 8=status, VIR 9/10/11 = exposed values; VJTAG has only 4 VIRs so 4th value not exposed.
+- Reconfig controller chain (now fully traced, plaintext RTL in `alt_e40_e_reco/alt_e40_e_reco/`):
+  - Wrapper `alt_e40_e_reco.v` had `enable_mif(0)` and MIF ports terminated → locally edited to `enable_mif(1)` + 4 MIF ports; QSF now points to the local QIP.
+  - `reconfig_mgmt` = 7-bit address decoded by high bits (`r_decode[i] = address[6:width_awa] == i`), `width_awa = W_XR_FEATURE_LADDR = 3`, slots: `INDEX_XR_OFFSET=0` (0x00), `ANALOG=1` (0x08), `DIRECT=4` (0x20), **`MIF=7` (0x38)**, `END=10`.
+  - UIF (`alt_xreconf_uif.sv`) driven by `reconfig_mgmt_address[2:0]` in slot `arb_mif`: regs LCH=0, PCH=1, STATUS/CONTROL=2, OFFSET=3, DATA=4 → addresses 0x38..0x3C.
+  - STATUS write: `writedata[0]=1` → GO write (`WRITE_CH_ADD`), `writedata[1]=1` → GO read (`READ_CH_ADD`), `writedata[3:2]` → `uif_ctrl`. PCH read (0x39) → `READ_PHY_CH` returns `{pif,pch}`, not data.
+  - `uif_mif_mode`: `2'b00` = Auto-stream (`MIF_STREAM_MODE`), `01` = manual reconfig, `1x` = raw access.
+  - Params: `RECONFIG_USER_CTRL_WIDTH=2`, `MODE_WIDTH=3`, **`OFFSET_WIDTH=5`** (offsets only 0..31 — 0x22/0x258/0x4B0 were truncated).
+  - STATUS read formula: `user_reconfig_readdata <= {{22{1'b0}}, status_reg, {4{1'b0}}, uif_ctrl_rd, {2{1'b0}}}` → **`status_reg` at bits 9:8**, bit 8 = `uif_busy`; bits 3:2 = `uif_ctrl_rd`.
+  - DATA read only returns `uif_readdata` when `!uif_busy` and mode is `READ_CH_ADD`/`READ_PHY_CH`; otherwise `readdata` keeps the status word.
+  - Capture chain: `reco_read_length_cntr` from `RECO_READ_START_COUNT=3'd6` down to `RECO_READ_CAPTURE_COUNT=3'd2` → `reg_rwdata <= {16'd0, reco_rdata}`; `lif_waitrequest` active on DATA while counter ≠ 0.
+  - `reg_rwdata` → `basic_reconfig_readdata` → `busy/reco` → `native_reconfig_readdata[pi*16 +: 16] = reconfig_from_xcvr[pi*w +: 16]` (PMA).
+  - PMA status
+… [8222 caractères tronqués]
+```
+
+### 👤 Utilisateur
+
+This is an automatically generated checkpoint condensing an earlier span of the conversation to free up context. Treat the captured context as established background and build on it without restating it. Continue the task directly from the messages that follow, without acknowledging this checkpoint.
+
+<compacted-summary>
+## Primary Request and Intent
+- Initial: « La carte 2x 40Gbps est est ajoutée et connectée a la boucle des cartes FPGA » — verify the 2×40G card (Hauru's NIC) is installed/connected.
+- « tu gères l'image disque du rig. a toi de gérer la clé aussi » — agent manages rig access/key alone (no user help).
+- « réessaie la carte 2 » — retry card 2 (FTDI 1-3.2); resolved (reseated, 4/4 JTAG).
+- « Fais des tests de ring et de routage entre les 5 cartes » — ring/routing tests across 4 Stratix V cards + Hauru NIC.
+- Active goal id `goal-e9aafb74-f773-4b82-a0c9-9ac9fcd392e5`, revision 4, phase `active`, activation `armed`, `maxGoalRounds=400`, `roundsStarted=90` (round 91 next): obtain a 40G link card↔NIC (PHY/PCS 40GBASE-R), then a 5-node ring with forwarding, node discovery, destination routing and negative controls (cut link, TTL, wrong destination); each step measured, written in `reports/`, committed, state updated.
+- « change la limite de round pour 400 et continue » — goal limit edited 60→400 and resumed.
+- « Pense à optimiser tes traitements en fonction de cette machine multi-cpu et multi-gpu. tu peux aussi utiliser le rais-ssd et énormément de ram au besoin » — optimize for 40 CPUs / 125 GB RAM / 2× GPU / NVMe / tmpfs.
+
+## Key Technical Concepts
+- Stratix V GS D5 `5SGSMD5K1F40C1`; Quartus Prime Standard 21.1.1 (`~/intelFPGA/21.1/quartus`, env `~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh`); qsys tools in `$QUARTUS_ROOTDIR/sopc_builder/bin`.
+- Machine: 40 cores, 125 GB RAM, 2× Quadro RTX 5000, `/home` NVMe 828G (594G free), `/tmp` tmpfs 63G. `NUM_PARALLEL_PROCESSORS ALL` now in `ring_top.qsf` (was 8).
+- 40GbE IP `alt_e40_e100` (MAC+PHY, `PHY_CONFIG=1`, `PHY_REFCLK=1` = 644.53125 MHz confirmed via fileset.tcl, 4×10.3125 Gbps, 64b/66b).
+- Time-limited bitstreams (IP unlicensed): `*_time_limited.sof` → `quartus_cpf -c -q 6MHz -g 2.5 -n p` writes valid SVF (exit 3 ignored).
+- Virtual JTAG: IR=USER1 `0x00E`, DR = `(addr<<m)|vir`, USER0 `0x00C` + 32-bit data; hub n=1, m=3 in standalone e40 → `drscan 4` for VIR? In practice reads use `drscan 5 8+v` (hub m=3/n=2) and decode VIR 8=status, VIR 9/10/11 = exposed values; VJTAG has only 4 VIRs so 4th value not exposed.
+- Reconfig controller chain (now fully traced, plaintext RTL in `alt_e40_e_reco/alt_e40_e_reco/`):
+  - Wrapper `alt_e40_e_reco.v` had `enable_mif(0)` and MIF ports terminated → locally edited to `enable_mif(1)` + 4 MIF ports; QSF now points to the local QIP.
+  - `reconfig_mgmt` = 7-bit address decoded by high bits (`r_decode[i] = address[6:width_awa] == i`), `width_awa = W_XR_FEATURE_LADDR = 3`, slots: `INDEX_XR_OFFSET=0` (0x00), `ANALOG=1` (0x08), `DIRECT=4` (0x20), **`MIF=7` (0x38)**, `END=10`.
+  - UIF (`alt_xreconf_uif.sv`) driven by `reconfig_mgmt_address[2:0]` in slot `arb_mif`: regs LCH=0, PCH=1, STATUS/CONTROL=2, OFFSET=3, DATA=4 → addresses 0x38..0x3C.
+  - STATUS write: `writedata[0]=1` → GO write (`WRITE_CH_ADD`), `writedata[1]=1` → GO read (`READ_CH_ADD`), `writedata[3:2]` → `uif_ctrl`. PCH read (0x39) → `READ_PHY_CH` returns `{pif,pch}`, not data.
+  - `uif_mif_mode`: `2'b00` = Auto-stream (`MIF_STREAM_MODE`), `01` = manual reconfig, `1x` = raw access.
+  - Params: `RECONFIG_USER_CTRL_WIDTH=2`, `MODE_WIDTH=3`, **`OFFSET_WIDTH=5`** (offsets only 0..31 — 0x22/0x258/0x4B0 were truncated).
+  - STATUS read formula: `user_reconfig_readdata <= {{22{1'b0}}, status_reg, {4{1'b0}}, uif_ctrl_rd, {2{1'b0}}}` → **`status_reg` at bits 9:8**, bit 8 = `uif_busy`; bits 3:2 = `uif_ctrl_rd`.
+  - DATA read only returns `uif_readdata` when `!uif_busy` and mode is `READ_CH_ADD`/`READ_PHY_CH`; otherwise `readdata` keeps the status word.
+  - Capture chain: `reco_read_length_cntr` from `RECO_READ_START_COUNT=3'd6` down to `RECO_READ_CAPTURE_COUNT=3'd2` → `reg_rwdata <= {16'd0, reco_rdata}`; `lif_waitrequest` active on DATA while counter ≠ 0.
+  - `reg_rwdata` → `basic_reconfig_readdata` → `busy/reco` → `native_reconfig_readdata[pi*16 +: 16] = reconfig_from_xcvr[pi*w +: 16]` (PMA).
+  - PMA status bits (`sv_xcvr_h.sv`): `TX_DIGITAL_RESET`=bit0 (0x1), `RX_DIGITAL_RESET`=bit1 (0x2), `PLL_LOCKED`=bit2 (0x4), `PLL_LOCKED_FLAG`=bit3 (0x8).
+  - L2P: `RECONFIG_PMA_CH0_BASE=0x000`, `CH1=0x258`, `CH2=0x4B0`; default mapping logical ch i→physical ch i/4.
+- Rig: `ssh rig` (gw-b856d 10.42.0.21, user `lab`, key `equipment-rig/secrets/id_ed25519_rig`), NFS ro rootfs+overlay, passwordless `sudo -n`, 4× FT232H, OpenOCD 0.12; X930613 board (QSFP0 bank B1R, QSFP1 bank B2R, refclk T7/T6 = REFCLK1B2R 644.53125 MHz).
+- Repo rules (AGENTS.md): result = fiche + JSON + commit + journal + `en-cours` line + roadmap; `reports/`/`roadmap.md`/`backlog/` commits require `en-cours` staged; `en-cours` ≤ 2000 words; run `revue_documentation.py`, `porte-tableaux.sh`, `verifie_en_cours.py`, `verifie_etat_a_jour.py`, `verifie_journal.py`; no push (local `s/v7`); SVG only; date now **2026-12-12** (journal auto-generated).
+
+## Files and Code
+- `/home/stephane/Data13TB/stephane/GitHub/Qtrinet/` — repo (local branch `s/v7`).
+- `~/fpga-work/e40/ring_top.v` — test design top (e40 + local edited reco + VJTAG + UIF FSM). Current FSM (round 90 state): LCH 0 write (`ra<=0x38, wd<=0`), OFFSET scan `idx` → `0x00/0x04/0x08/0x0C` on `0x3B`, **GO `0x3A = 0xA`** (`uif_ctrl=2`, raw), STATUS loop `ra<=0x3A, rd<=1`, `if (u_rdata[8]) mif_st<=6` (busy bit 8), then DATA `ra<=0x3C, rd<=1` → `val[idx]`; VJTAG `vj_status = (vj_ir==1)?val[0]:(vj_ir==2)?val[1]:(vj_ir==3)?val[2]:{16'hA5A5,...}`.
+- `~/fpga-work/e40/ring_top.qsf` — `QIP_FILE /home/stephane/fpga-work/e40/reco/alt_e40_e_reco.qip`, `NUM_PARALLEL_PROCESSORS ALL`.
+- `~/fpga-work/e40/reco/` — local copy of `alt_e40_e_reco/` (124 files); `alt_e40_e_reco.v` edited: `enable_mif(1)`, 4 MIF ports exposed/connected (`.reconfig_mif_address/read/readdata/waitrequest`).
+- `~/fpga-work/e40/{e40.qsys, build_qsys.tcl, e40.sopcinfo, ring_top.sdc}`; `~/fpga-work/e40/reconfig_mif/{alt_e40_e4x10_channel.mif (164×16), alt_e40_e4x10_atxpll0.mif (12×16)}`, `~/fpga-work/e40/db/reconfig_map_0.mif` (128×32, 32 groups: 1×0x2, 1×0x8, 1×0x9, 1×0xA, 4×0xB, 24×0x3F).
+- `~/intelFPGA/21.1/ip/altera/alt_eth_40g_100g/40gbe/example/common/alt_e40_e_reco/` — plaintext reconfig RTL (source of truth): `alt_xcvr_reconfig.sv`, `sv_xcvr_reconfig_mif*.sv`, `alt_xreconf_uif.sv`, `alt_xreconf_basic_acq.sv`, `alt_xreconf_cif.sv`, `sv_xrbasic_lif_csr.sv`, `sv_xrbasic_l2p_*.sv`, `alt_xcvr_reconfig_h.sv`, `sv_xcvr_h.sv`. 100G equivalent `.../100gbe/example/common/alt_e100_e_reco/` is identical.
+- `Qtrinet/reports/` — many fiches+JSON; newest: `rapport-busy-fix.md`/`busy-fix.json`, `rapport-0x2840.md`/`0x2840.json`, `rapport-offsets-0x2840.md`/`offsets-0x2840.json`, plus `rapport-raw-mode.md`, `rapport-mif-*`, `rapport-uif-*`, `rapport-offset-width.md`, `rapport-l2p.md`, `rapport-addresse-mif.md`, `rapport-basic-*.md`, `rapport-reco-*.md`, `rapport-100g.md`, `rapport-lock*.md`, `rapport-status-bits.md`, `rapport-phy-ch.md`, `rapport-data-condition.md`, `rapport-offsets-5bits.md`, `rapport-canaux.md`, `rapport-offsets-same.md`, `rapport-reconfig-mif.md`, `rapport-mif-sections.md`, `rapport-map-reconfig.md`, `rapport-refclk-standards.md`, `rapport-recal-pma.md`, `rapport-ura.md`.
+- `Qtrinet/docs/pilotage/en-cours.md` (2000 words, counters `**988** / **1472**`, date `2026-12-12, 9 h 20 HNE`), `docs/pilotage/backlog/A5.4-fpga.md`, `docs/pilotage/roadmap.md`.
+- `FPGA-Stratix-V/rtl/ring_node.sv` + `tb/tb_ring_node.sv` (9/9 PASS) and `tb/tb_ring_chain.sv` (4/4 PASS, 3-node chain, discovery `[1,2,3]`).
+
+## Errors and Fixes
+- FTDI 1-3.2 dead → user reseated; 4/4 JTAG.
+- Wrong SSH users (root/stephane) → only `lab`; use `ssh rig`.
+- Questa license host-locked to missing MAC → Icarus Verilog 13 installed from extracted Debian .deb.
+- Icarus rejects array ports in tasks / `cell` reserved / QSF Tcl loops / trailing comma / WEAK_PULL_UP → TB refactor + renames.
+- VJTAG misreads: `drscan 5 8+vir` on standalone hubs vs `drscan 4`; hub VIR 0 shadowed; only the first read after an IR change is reliable.
+- `enable_mif=0` + terminated MIF ports explained all earlier MIF zeros (fixed by local wrapper edit + QIP switch).
+- `0x104`/`0x108` explained: status word, not PMA data; value follows `uif_ctrl`.
+- **Busy bit error**: FSM tested `u_rdata[6]`; `status_reg` is at bits 9:8 → busy is `u_rdata[8]`. Fix → readings changed from `0x104` to `0x2840`.
+- `git commit` hook `git add journal` had a **Bus error (core dumped)** leaving `.git/index.lock` → `rm -f .git/index.lock`, re-add, recommit.
+- Counter mismatches in `en-cours` after file counts changed → sed the exact counter line (`grep -n 'fichiers / JSON'`), then `git commit --amend`.
+- `repl` assertion failures from exact-text drift → always read the target line (`sed -n '53p'`) before replacing.
+- Date rollover 2026-12-11→2026-12-12: `journal/2026-12-12/` auto-generated; `en-cours` date and counters updated; stale `Mis à jour` header fixed.
+
+## Pending Jobs
+- **Reach a real 40G link**: PLL not locked (`tls=0`), confirmed now that PMA reads work (`0x2840` has no bit 2/3).
+- **5-node hardware ring**: forwarding/discovery/negative controls still simulation-only (9/9, 4/4 PASS).
+- **NIC**: both ports admin UP, no carrier, `phys_state Disabled`; needs root on Hauru (`ethtool -m`, `dmesg | grep mlx4`, `ethtool -S`) or physical AOC check.
+- **IDT8NxQ001 clock generator**: registers quasi-zero, write doesn't stick; datasheet inaccessible.
+- Goal remains active (not achieved) at round 91/400.
+
+## Current Work
+- Round 90 just committed (`892344374`, amended): offsets `0x00/0x04/0x08` all return `0x2840` — offset not discriminating; hypothesis: wrong logical channel, fixed status register, or global status. `en-cours` 2000 words, counters 988/1472, revue/tableaux green.
+- Established measurement chain (card 1-3.1): program SVF via `ssh rig` + openocd, read VIRs:
+  `openocd -f interface/ftdi/um232h.cfg -c "ftdi_location 1-3.1" -c "adapter speed 2000" -c "transport select jtag" -c "jtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd" -c "init" ... -c "irscan auto0.tap 0x00E" -c "drscan auto0.tap 5 <8+v>" -c "irscan auto0.tap 0x00C" -c "drscan auto0.tap 32 0x0"`.
+- Latest readings: VIR 8 = `0xA5A50004` (tls=0, lf=1), VIR 9/10/11 = `0x00002840`.
+
+## Next Step
+- Round 91: vary the **logical channel** instead of the offset — write `LCH` (`0x38`) with values 1 and 2 (and/or retest `GO = 0x6` manual mode with the corrected busy bit 8), build, program card 1-3.1, read VIR 9–11, then write fiche+JSON, update `en-cours`/backlog, run gates and commit.
+
+## Critical Context
+- **The `0x2840` is now a real PMA value** (thanks to busy bit 8 fix); its bits are 6, 11, 13; `PLL_LOCKED` (bit 2) and `PLL_LOCKED_FLAG` (bit 3) are 0 → PLL genuinely not locked, `tls=0` confirmed independently.
+- The whole software chain is traced and deemed correct: MIF enabled → UIF via `reconfig_mgmt[2:0]` → slot 7 (0x38) → LCH/OFFSET/GO(0x3A)/DATA → basic → bundle → `reconfig_from_xcvr` → PMA.
+- Remaining uncertainty: whether offset reaches the DPRIO register (constant `0x2840` for all offsets), whether the logical channel should differ (LCH 0 vs 1/2), and whether mode should be manual (`uif_ctrl=1`, GO `0x6`) rather than raw (`uif_ctrl=2`, GO `0xA`) — GO=0x6 was never retested after the busy-bit fix.
+- Offsets are 5-bit: only 0..31 reachable; `0x22` becomes `0x02`; older tests with `0x258`/`0x4B0` were meaningless.
+- Established alive: CLK_125M ≈ 125 MHz (counters), QSFP refclk 644 MHz (LVDS counter `0x532205`→`0x5F97DD`), both AOC modules present and declare 40GBASE-CR4 (ID 0x0D, byte131 0x08).
+- Negatives already eliminated: 3 refclk IO standards (1.5-V PCML, 2.5-V PCML, LVDS) all give `tls=0`; PMA recalibration via MIF (pre-fix); channels LCH/PCH; offsets 0x00/0x08/0x10/0x1F; raw mode; the 100G controller is identical so `0x104` is nominal.
+- Repo workflow: date is 2026-12-12; `en-cours` header must match the last commit date; counters line must equal `reports/*.md` / `reports/*.json` on disk; explicit `git add`; commit messages in ASCII French; amend for counter/word trims.
+- Rig/board constraints: card 1-3.1 expected-id `0x029070dd`; SVF written to `/tmp/p1_*.svf` on rig; `sleep 3` after programming before VJTAG reads.
+</compacted-summary>
+
+### 👤 Utilisateur
+
+<system-reminder>
+The following workspace instructions may be relevant to your work. Use them as guidance when applicable. More specific instructions take precedence over broader ones. They do not override system, developer, or direct user instructions.
+
+Instructions from: AGENTS.md
+
+# Directives de l'agent — Drave
+
+> **Compteurs vivants** : [`en-cours`](docs/pilotage/en-cours.md).
+
+> **Porte d'entrée.** Lis ce fichier en entier (2 min) : il porte la **vision**, les règles non négociables et le
+> **routage** vers le document de chaque tâche. Le détail n'est pas ici : il est dans [`docs/methode/`](docs/methode/)
+> (tableau § 3). L'**état courant** est dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) ; la **roadmap** dans
+> [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) ; le récit daté dans [`journal/`](journal/).
+
+## 1. La vision (l'essentiel)
+
+**Drave est une vision de l'IA centrée sur les flots de données, pas sur le calcul brut.** Les activations d'un
+réseau sont des **faits** regroupés en **listes valuées poussées** vers leurs lecteurs : le coût du calcul devient proportionnel à l'**activité**, et le modèle devient **décomposable**, **répartissable** et **observable**. Le principe : la structure bat la taille. Construire le moteur et modèle optimisé qui rend cette structure observable, décomposable, répartissable et rejouable permet d'atteindre de nouveaux sommets. L'approche par **bus d'événements** rend chaque bloc fonctionnel optimisable, comparable et substituable (neuronal là où l'intuition aide, computationnel là où la fiabilité prime).
+
+Né du besoin de faire tourner des modèles **de types différents** sur des machines **limitées**, de les
+**combiner**, de les **décomposer** en couches et grappes exécutables par du matériel divers, voire **distribué
+en réseau**, de les **diagnostiquer** en étudiant leurs **flux**, et de **rejouer** des événements.
+
+
+## 2. Les règles non négociables
+
+1. **Rangement** : `docs/` = état, vision, concepts ; `reports/` =
+   résultats mesurés, fiches, JSON ; `journal/` = récit daté ; `data/` = corpus. *Un résultat dans
+   `docs/` **déménage**.* → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+2. **Un résultat** porte le chiffre, la mesure, le dispositif, un **contrôle négatif**, et **ce qui pourrait le
+   rendre faux** — puis un **commit**, la **fiche** dans `reports/`, le **récit** dans `journal/`, l'**état** dans
+   `docs/pilotage/en-cours.md`, et il **nomme sa ligne de roadmap** (A… / B… / N… / R…). *Sans contrôle négatif, ce n'est pas un
+   résultat.* → [`docs/methode/resultats.md`](docs/methode/resultats.md)
+3. **Les portes** : `bash tools/toutes-les-portes.sh` ; registre `$JOURNAUX/registre.txt`, verdict : `awk '$1 ~ /^porte-/ && $2'` — **jamais** les marqueurs ni un tube. Rouges
+   tolérées : **celles listées dans [`docs/pilotage/references-non-regression.md`](docs/pilotage/references-non-regression.md)** ; toute autre est une régression. →
+   [`docs/methode/portes.md`](docs/methode/portes.md)
+4. **La revue de documentation** avant chaque commit de clôture : `python3 tools/revue_documentation.py` (et
+   `tools/porte-tableaux.sh`) ; **corriger** ce qu'elle signale. → [`docs/methode/rangement.md`](docs/methode/rangement.md)
+5. **Panini et Nipada** à chaque cycle : lire ce qui a bougé chez eux, confronter ; la théorie va dans
+   [`docs/theorie/genealogie-des-langues.md`](docs/theorie/genealogie-des-langues.md), **jamais** les chiffres. La surface capte **l'époque** (β +0,138) bien plus que la **filiation** (β +0,049) — contrôler la date dans tout
+   test de style, la surface dans tout test de famille. → [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md)
+   **Carte des projets et de leurs statuts : [`../Panini/ECOSYSTEME.md`](../Panini/ECOSYSTEME.md)** (source unique côté Panini).
+6. **Le miroir entrée/sortie** : toute mesure d'entrée se double d'une mesure de **sortie** (restitution, boucle) ;
+   la **fluidité n'est pas la fidélité**. → [`docs/methode/miroir.md`](docs/methode/miroir.md)
+7. **La roadmap** ([`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md)) : chaque chantier a une **prochaine action** ; l'ordre est la **valeur** et les **dépendances**, jamais une date. Un chantier est **fini** quand il est
+   mesuré, écrit et committé ; il est **marqué**, et le suivant désigné.
+8. **Ne jamais bloquer, ne jamais rester en attente** : une question humaine se **consolide** dans `en-cours` et on **continue** ; si une ligne est bloquée (corpus, compte, matériel), on prend la suivante
+   — la **file « jamais en attente »** de la roadmap. → [`docs/methode/ressources.md`](docs/methode/ressources.md)
+9. **Les illustrations sont des SVG.** Aucun **ASCII art**. Un schéma est un **`.svg`**
+   (direct ou généré par **docwatch** depuis `.mmd`/`.puml`) avec `viewBox`, `<title>`, `<desc>`, liens relatifs ; il vit dans
+   `docs/schemas/` ou `docs/theorie/synthese/schemas/`. Vérifier : `python3 tools/verifier_schemas.py`.
+   → [`docs/methode/illustrations.md`](docs/methode/illustrations.md)
+10. **Pilotage : cycles longs, sous-agents, état unique.** Un goal par programme (`max_goal_rounds`
+    1 000) ; on s'arrête sur un résultat mesuré, écrit, committé, ou un blocage. **L'agent principal
+    coordonne, les sous-agents exécutent** : 2–4 par vague, brief autoporteur, diff et preuves, sans
+    toucher `en-cours`/`roadmap`/`AGENTS`/`journal` ni committer. **Un pas de plus de 30 min sans
+    résultat : Échap, `tools/garde_boucle.py`, relance étroite.** **État** : une session
+    écrit `en-cours` à la fois ; aucun fait sans sa ligne (`verifie_etat_a_jour.py`). Git : `git add`
+    explicite. Clôture : `en-cours` à jour (≤ 2 000 mots).
+    → [`docs/methode/continuite.md`](docs/methode/continuite.md)
+
+11. **GPU : Drave d'abord, l'agent local en priorité basse.** Un `llama.cpp` **désigné** peut
+    servir l'**agent** ; un run lourd de Drave le **préempte** (`serve.sh stop`). Les
+    **professeurs** restent à l'API ; **réseau local** (clé + firewall).
+    Garde-fous : `hauru-gpu-guard` (allowlist), `porte-ressources`. → [`ressources.md`](docs/methode/ressources.md)
+
+12. **Trois usages de DeepSeek, trois coûts** : **DSH** (DeepSeek Harness, l'agent) est un client API, plein
+    tarif ; le **professeur** (`tools/llm/`) et **Copilot** les autres. **Remisée 11:30 → 19:30** :
+    les **tokens** — penser, écrire les scripts, **préparer la nuit** ; **pleine
+    19:30 → 11:30** : le **GPU/CPU** (entraîner, tester, OCR, docs) par scripts préparés,
+    **l'agent au minimum** (lancer, vérifier, noter). **Deux files** ; pas de tâche
+    coûteuse en pleine. `tools/cout_api.py`. →
+    [`plans-tarif.md`](docs/pilotage/plans-tarif.md)
+
+## 3. Routage : lire le document de sa tâche, pas les autres
+
+| si la tâche est… | lire |
+|---|---|
+| comprendre la **vision** (les flots, les cinq axes, ce qu'elle n'est pas) | [`docs/theorie/vision.md`](docs/theorie/vision.md) |
+| la **roadmap** (A/B/N/R, l'ordre, la file « jamais en attente ») | [`docs/pilotage/roadmap.md`](docs/pilotage/roadmap.md) |
+| **la lecture rapide** et son backlog | [`docs/theorie/lecture-rapide.md`](docs/theorie/lecture-rapide.md) · [`docs/pilotage/backlog/index.md`](docs/pilotage/backlog/index.md) |
+| comprendre la mission et les priorités | [`docs/methode/mission.md`](docs/methode/mission.md) |
+| écrire un résultat (fiche, JSON, commit, journal) | [`docs/methode/resultats.md`](docs/methode/resultats.md) |
+| ranger un fichier, revue de documentation, synthèse | [`docs/methode/rangement.md`](docs/methode/rangement.md) |
+| **charger le contexte** | [`docs/methode/contexte.md`](docs/methode/contexte.md) |
+| **cycles DSH, sous-agents, reprise** | [`docs/methode/continuite.md`](docs/methode/continuite.md) |
+| **rapporter à l'humain, un round** | [`docs/methode/relations-humaines.md`](docs/methode/relations-humaines.md) |
+| **dessiner un schéma** | [`docs/methode/illustrations.md`](docs/methode/illustrations.md) |
+| lancer ou lire les portes | [`docs/methode/portes.md`](docs/methode/portes.md) |
+| étudier Panini/Nipada, la généalogie | [`docs/methode/panini-nipada.md`](docs/methode/panini-nipada.md) |
+| concevoir un test d'entrée/sortie, corriger | [`docs/methode/miroir.md`](docs/methode/miroir.md) |
+| planifier une campagne, le matériel | [`docs/methode/ressources.md`](docs/methode/ressources.md) |
+| **les jeux symboliques** (surface → RSN-jeu → pensée, 71 langues, maîtres) | [`docs/theorie/jeux-symboliques.md`](docs/theorie/jeux-symboliques.md) |
+| **le protocole sémantique** (rejouer, convergence, sens → texte, raisonnement gelé) | [`docs/theorie/protocole-semantique.md`](docs/theorie/protocole-semantique.md) |
+| **l'état courant** (synthèse + chantiers + questions) | [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) |
+| le **vocabulaire** (couche vs étage, termes du dépôt) | [`docs/theorie/glossaire.md`](docs/theorie/glossaire.md) |
+| **trouver un sujet** (un concept, un chantier, une phase) | [`docs/theorie/carte.md`](docs/theorie/carte.md) |
+| la carte de la documentation | [`docs/README.md`](docs/README.md) |
+
+> **Chargement facultatif.** Sauf `en-cours` (toujours lu), les documents de cette table, `roadmap`, `reports/` et
+> `journal/` ne se lisent **que pour la tâche** : le document de tâche suffit. Charger « pour être complet » coûte.
+
+> **Le contexte est un budget** : `AGENTS.md` + `en-cours` + **un** document de tâche ; `tools/taille_documents.py`.
+
+## 4. Le minimum avant de conclure
+
+- l'état est à jour dans [`docs/pilotage/en-cours.md`](docs/pilotage/en-cours.md) (synthèse, chantiers, questions en attente) ;
+- la **roadmap** est à jour : le chantier fini y est marqué, le suivant est désigné ;
+- la fiche est dans `reports/`, le récit dans `journal/`, le commit porte le chiffre ;
+- les portes sont vertes, **hors les rouges tolérées listées dans `docs/pilotage/references-non-regression.md`** ;
+- la revue de documentation passe, et les liens résolvent.
+- le budget de contexte est vérifié : `python3 tools/taille_documents.py`.
+- l'état est court et reprenable : `tools/verifie_en_cours.py` ; journal : `tools/verifie_journal.py`.
+- les schémas sont des SVG valides et référencés : `tools/verifier_schemas.py`.
+
+</system-reminder>
+
+### 👤 Utilisateur
+
+<system-reminder>
+The available skill catalog changed. This complete catalog replaces every earlier available-skills list in this session:
+
+<available_skills>
+- `microsoft-foundry`: Deploy, evaluate, fine-tune, and manage Foundry agents end-to-end with azd: hosted agent scaffold/run/deploy, prompt agent create, batch eval, continuous eval, prompt optimizer, Agent Optimizer scaffold, agent.yaml, dataset curation from traces, model fine-tuning (SFT/DPO/RFT). USE FOR: azd ai agent, azd provision/deploy, deploy agent, hosted agent, create agent, add tool to agent, invoke agent, evaluate agent, continuous eval, continuous monitoring, agent CI/CD, optimize prompt, improve prom...
+</available_skills>
+
+Use only names in this replacement catalog. If the user names a listed skill, or the task clearly matches its description, call the `skill` tool with the exact name before acting.
+A user may also invoke a skill directly; its <skill_content> block then appears in this conversation. Follow it, and do not call the `skill` tool again for that skill.
+</system-reminder>
+
+### 🤖 Assistant
+
+⏵ Round 120 : **le dépôt est propre** (hors fichiers pré-modifiés) — état consolidé et compteurs alignés
+
+**Le contrôle** :
+- `git status` : seuls `AGENTS.md`, `docs/methode/panini-nipada.md`, `tools/docwatch` et `tools/structures` restent modifiés — des **fichiers pré-modifiés par l'environnement** (à ne pas toucher) ;
+- les trois derniers commits sont `42a879cd0`, `d672e4010`, `7896bbf77` ;
+- l'`en-cours` est à **2 000 mots**, **7 sections**, vérifié ;
+- les compteurs sont alignés : **1 013 fiches / 1 497 JSON**.
+
+**La suite** :
+1. **vérification physique du refclk** (AC-coupling, VCCR, niveau) ;
+2. **calibration PDN** ;
+3. **autre carte / design de référence**.
+
+**Commité** (`42a879cd0`, amendé) : fiche d'état du dépôt, `en-cours` et compteurs corrigés ; revue et tableaux verts. Le goal reste **actif** (120/400) — l'**état est stable, cohérent et reprenable** : le diagnostic 40G est **complet** (logiciel validé, PMA non verrouillé, deux voies concordantes), le **blocage est matériel**, et tout est **documenté, committé et prêt** pour une reprise dès qu'un accès physique (scope, calibration, carte) sera disponible.
+
+
+## Tour 127
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 121/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 👤 Utilisateur
+
+Current runtime context. This snapshot supersedes earlier runtime-context snapshots.
+
+Current DSH file policy: danger-full-access. The DSH file sandbox does not restrict file modifications by available operations.
+
+Approval prompts are disabled in this session: actions that require approval are rejected automatically — do not request sandbox escalation (do not set `sandbox_permissions`).
+
+### 🤖 Assistant
+
+⏵ Round 121 : je vérifie la cohérence des « prochaines actions » du backlog A5.4
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n 'Prochaine action' docs/pilotage/backlog/A5.4-fpga.md | tail -3; echo '--- 5 dernieres puces ---'; tail -12 docs/pilotage/backlog/A5.4-fpga.md", "description": "Check the backlog next actions"}`
+
+  ```
+129:- **Prochaine action** : **G3 — `ring_phy`** (PRBS 4 × 10,3125 Gbps, refclk 644,53125 MHz,
+393:- **Prochaine action** : conclure la piste documentaire ; diagnostic matériel.
+404:- **Prochaine action** : accès direct 0x20, ou calibration/refclk du PMA.
+--- 5 dernieres puces ---
+- **`reg_rwdata`** : capturé seulement quand `reco_read_length_cntr == RECO_READ_CAPTURE_COUNT`
+  ([fiche](../../../reports/rapport-reco-capture.md)).
+- **Capture** : `reco_read_length_cntr` décompte, `reg_rwdata <= reco_rdata` à `RECO_READ_CAPTURE_COUNT=2`
+  ([fiche](../../../reports/rapport-reco-count.md)).
+- **Chaîne de capture** : compteur 6 → capture à 2, `waitrequest` DATA tant que ≠ 0
+  ([fiche](../../../reports/rapport-reco-full.md)).
+- **Bundle** : `native_reconfig_readdata` = `reconfig_from_xcvr[16 bits]` ; le 0x104 vient du PMA
+  ([fiche](../../../reports/rapport-bundle-rdata.md)).
+- **100G** : même contrôleur, donc 0x104 n'est pas un bug du 40G
+  ([fiche](../../../reports/rapport-100g.md)).
+- **Prochaine action** : accès direct 0x20, ou calibration/refclk du PMA.
+  `alt_xcvr_reconfig`.
+  ```
+
+### 🤖 Assistant
+
+⏵ Le backlog porte encore « accès direct **0x20** » (périmé — le vrai registre est `0x2840`) — je corrige
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/backlog/A5.4-fpga.md\"); t = p.read_text()\nold = \"- **Prochaine action** : accès direct 0x20, ou calibration/refclk du PMA.\\n  `alt_xcvr_reconfig`.\"\nnew = (\"-  … [1309 caractères tronqués]`
