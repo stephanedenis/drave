@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-11",
+  "design": "FPGA-Stratix-V/work/e40 (FSM UIF avec etape PCH)",
+  "sequence": ["write 0x38 (LCH) = 0", "write 0x39 (PCH) = 1", "write 0x3B (OFFSET) = 0x22", "read 0x3C (DATA)"],
+  "build": "map/fit/asm OK",
+  "lectures": {"statut": "0xA5A50004", "mif_val": "0x00000000"},
+  "constat": "l'ajout du canal physique (PCH=1) ne change pas le resultat : la lecture DATA rend toujours 0",
+  "interpretation": "le probleme n'est pas le canal (LCH/PCH) mais peut-etre l'offset (niveau Nios vs offset UIF), le mode (READ_CH_ADD/READ_PHY_CH), le done non attendu, ou l'absence de reponse du PMA a cet offset",
+  "reserves": ["l'offset 0x22 est une adresse du mgmt_memory_map (niveau Nios), pas forcement l'offset UIF", "le done (statut) n'est pas verifie", "le mode n'est pas explicitement ecrit", "le PMA peut ne pas repondre tant que la calibration/le refclk n'est pas pret"],
+  "suite": "balayer des offsets simples (0x00, 0x01, 0x08) et verifier le statut entre les etapes ; sinon passer a l'acces direct (0x20)"
+}

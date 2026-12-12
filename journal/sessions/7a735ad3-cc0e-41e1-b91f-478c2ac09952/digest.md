@@ -15831,3 +15831,90 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**UIF décodé** : LCH/OFFSET/DATA (séquence) ; **MIF read-only** ; **UIF sur `reconfig_mgmt[2:0]`** ; **MIF = slot  … [1247 caractères tronqués]`
+
+  ```
+en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 2199e193c] A5.4 — sequence UIF implementee (build OK), lecture DATA 0x3C rend 0
+ 15 files changed, 262 insertions(+), 23 deletions(-)
+ create mode 100644 reports/rapport-uif-sequence.md
+ create mode 100644 reports/uif-sequence.json
+2199e193c A5.4 — sequence UIF implementee (build OK), lecture DATA 0x3C rend 0
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 55 : **la séquence UIF est implémentée** (build OK) — la lecture DATA `0x3C` rend 0
+
+**Le dispositif** : le top pilote maintenant le `reconfig_mgmt` — **écrire `0x38` (LCH) = 0** → **écrire `0x3B` (OFFSET) = `0x22`** → **lire `0x3C` (DATA)**. Le build passe (map/fit/asm), la valeur est exposée au VIR 1.
+
+**La mesure** : statut `0xA5A50004`, **`mif_val = 0`**.
+
+**Ce qui est acquis** : la séquence est **synthétisée et exécutée**, le statut est inchangé (le PMA n'est pas perturbé).
+
+**Les hypothèses restantes** :
+- le **LCH 0** n'est peut-être pas le bon canal logique ;
+- le **mode** (`READ_CH_ADD` = 0 vs `READ_PHY_CH` = 2) n'est pas fixé ;
+- le **`done`** (statut `0x3A`) n'est pas vérifié entre les étapes ;
+- l'**offset `0x22`** vient du `mgmt_memory_map` (niveau Nios) et n'est peut-être pas l'offset UIF.
+
+**La suite** :
+1. essayer **`READ_PHY_CH`** (mode 2) et/ou le **LCH 1** ;
+2. **vérifier le statut** (`0x3A`) entre les étapes ;
+3. **balayer quelques offsets** PMA (`0x00`, `0x10`, `0x22`…) pour voir si une lecture rend non-zéro.
+
+**Commité** (`2199e193c`) : fiche, JSON, backlog, `en-cours` à 1 998 mots ; revue et tableaux verts. Le goal reste **actif** — la séquence d'accès est **dans le bitstream** ; il reste à trouver le bon couple canal/mode/offset pour que la lecture réponde.
+
+
+## Tour 60
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 56/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 56 : j'essaie le canal physique (LCH + PCH) et le balayage d'offsets PMA
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"ring_top.v\"); t = p.read_text()\nold = \"\"\"            3'd0: begin ra <= 7'h38; wd <= 32'd0;  wr <= 1'b1; mif_st <= 3'd1; end\n            3'd1: begin if (!u_wrq) begin wr <= 1'b0; mif_st <= 3'd2; end end\n   … [1782 caractères tronqués]`
+
+  ```
+FSM PCH OK
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+943028d74b86fa12de56dbc21422d4ba  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'printf \"1-3.1 pch: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x02907 … [669 caractères tronqués]`
+
+  ```
+1-3.1 pch: programmed successfully
+VIR 8 = a5a50004
+VIR 9 = 00000000
+  ```
+
+### 🤖 Assistant
+
+⏵ Le canal physique non plus ne débloque pas la lecture (0) — je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/uif-pch.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"design\": \"FPGA-Stratix-V/work/e40 (FSM UIF avec etape PCH)\",\n  \"sequence\": [\"write 0x38 (LCH) = 0\", \"write 0x39 (PCH) = 1\", \"write 0x3B (OFFSET) = 0x2 … [3397 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-uif-pch.md reports/uif-pch.json reports/INDEX.md do … [760 caractères tronqués]`
