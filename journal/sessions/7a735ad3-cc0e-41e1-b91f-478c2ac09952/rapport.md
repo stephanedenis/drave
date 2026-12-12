@@ -8,13 +8,13 @@
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
 | Durée | 46.5 h |
-| Tours | 77 |
-| Messages | 951 |
-| Appels d'outils | 832 |
+| Tours | 78 |
+| Messages | 957 |
+| Appels d'outils | 836 |
 | Fichiers touchés | 13 |
-| Commandes | 731 |
+| Commandes | 735 |
 | Sous-agents | 0 |
-| Commits | 124 |
+| Commits | 125 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -183,6 +183,8 @@
 **Tour 76** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 **Tour 77** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
+
+**Tour 78** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -2824,7 +2826,33 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 
 **Synthèse produite :**
 
-⏵ La machine d'états du basic_acq est décodée (16 états : verrou, LCH, offset, data) — je consigne
+⏵ Round 71 : **la machine d'états du `basic_acq` est décodée** — 16 états, du verrou à la lecture
+
+**Les 16 états** (`alt_xreconf_basic_acq.sv`, lignes 131-147) : `ST_IDLE` → `ST_REQ_MUTEX` → `ST_WRITE_RECONFIG_BASIC_LCH` → `ST_READ_PHY_ADDRESS` → `ST_CHECK_PHY_ADD_LEGAL` → `ST_SET_RECONFIG_BASIC_PADDR_MODE` → **`ST_CONFIRM_RECONFIG_BASIC_CH_LOCK`** → `ST_ACCESS_RECONFIG_BASIC_OFFSET_REG` → `ST_WRITE_DATA_TO_RECONFIG_BASIC` → `ST_SET_RECONFIG_BASIC_WRITE` → **`ST_SET_RECONFIG_BASIC_READ`** → **`ST_READ_RECONFIG_BASIC_DATA`** → `ST_CHECK_CTRLLOCK` → `ST_START_AGAIN` → `ST_RELEASE_REQ` → `ST_CLR_RECONFIG_BASIC_PADDR_MODE`.
+
+**Ce que cela dit** :
+- la **séquence est entièrement automatisée** dans le RTL : le FSM utilisateur n'a qu'à fournir l'**opcode**, l'**offset** et la **donnée** ;
+- la valeur **`0x104`** pourrait venir d'un **état** ou d'une **erreur** de cette séquence (canal physique illégal, verrou non confirmé, données non prêtes).
+
+**La suite** :
+1. **vérifier la confirmation du verrou** (`ST_CONFIRM`) ;
+2. **la lecture** (`ST_READ_RECONFIG_BASIC_DATA`) ;
+3. **l'erreur de canal physique**.
+
+**Commité** (`15a43bf66`, amendé) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** (71/400) — la séquence du basic est maintenant **entièrement cartographiée** ; il reste à vérifier son **état interne** (verrou, erreur) pour comprendre pourquoi la donnée lue reste `0x104`.
+
+### Tour 78 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [840 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Read the lock confirmation state
+- bash — Write the lock confirmation fiche and update the state
+- bash — Locate the backlog line and trim the state
+- bash — Commit the lock confirmation finding
+
+**Synthèse produite :**
+
+⏵ **Le verrou est confirmé par `master_readdata & PHYS_LOCK_GRANTED`** — le bit 8 de `0x104` est donc le verrou accordé !
 
 ## 3. Travail accompli
 
@@ -2888,7 +2916,7 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 691 autres
+- … et 695 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -3160,4 +3188,5 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n 'fichiers / JSON' docs/pilotage/en-cours.md; sed -i 's/| \*\*[0-9]*\*\* \/ \*\*1452\*\* |/| **970*
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| \*\*970\*\* \/ \*\*1453\*\* |/| **969** \/ **1453** |/' docs/pilotage/en-cours.md && python3 t
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/backlog/A5.4-fpga.md"); t = p.read_text()
 

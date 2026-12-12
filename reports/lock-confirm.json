@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-12",
+  "source": "alt_e40_e_reco/alt_e40_e_reco/alt_xreconf_basic_acq.sv (lignes 302-313, ST_CONFIRM_RECONFIG_BASIC_CH_LOCK)",
+  "logique": "if (master_readdata & XR_DIRECT_STATUS_BITMASK_PHYS_LOCK_GRANTED) next_state = ST_ACCESS_RECONFIG_BASIC_OFFSET_REG ; else next_state = ST_CONFIRM_RECONFIG_BASIC_CH_LOCK (boucle d'attente)",
+  "constat": "le bit PHYS_LOCK_GRANTED du master_readdata confirme le verrou ; 0x104 = 0x0104 : bit 8 (0x100) = verrou accordé, bit 2 (0x4) = autre indicateur",
+  "interpretation": "le verrou est bien accordé (bit 8 = 1) ; la valeur 0x104 lue par l'utilisateur provient donc peut-etre de l'etat de verrou, pas de la donnee DPRIO (le FSM lit le control, pas le data)",
+  "suite": "verifier ce que le FSM lit exactement (control vs data) et si le bit 2 a une signification (XR_DIRECT_STATUS_*)"
+}

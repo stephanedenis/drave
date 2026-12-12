@@ -36,7 +36,7 @@
 | 10:33 | `a682100ff` | A5.4 — hierarchie du basic : readdata = DPRIO natif 16 bits/interface |
 | 10:48 | `b4378099b` | A5.4 — les bases des canaux physiques (0x258, 0x300, 0x4B0) rendent aussi 0x104 |
 | 10:52 | `a161ba1d9` | A5.4 — sequence du direct/basic : verrou (arbitre + canal) avant offset/data |
-| 10:55 | `91384f1ff` | A5.4 — la machine d'etats du basic_acq : 16 etats (verrou, LCH, offset, data) |
+| 10:55 | `e1e393c19` | A5.4 — la machine d'etats du basic_acq : 16 etats (verrou, LCH, offset, data) |
 
 ## Le récit de la journée (écrit à la main)
 

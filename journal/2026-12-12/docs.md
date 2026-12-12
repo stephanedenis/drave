@@ -8,7 +8,7 @@
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
-| 10:55 | `91384f1ff` | A5.4 — la machine d'etats du basic_acq : 16 etats (verrou, LCH, offset, data) | `en-cours.md`, `README.md`, `distribue.md` (+10) |
+| 10:55 | `e1e393c19` | A5.4 — la machine d'etats du basic_acq : 16 etats (verrou, LCH, offset, data) | `en-cours.md`, `README.md`, `distribue.md` (+10) |
 
 ## Sessions actives ce jour
 

@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **966 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **967 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -341,6 +341,7 @@
 | [rapport-livres-traductions.md](rapport-livres-traductions.md) | Les traductions anglaises retrouvées — 13 paires de livres parallèles (D) |
 | [rapport-localite-activation.md](rapport-localite-activation.md) | Localité d'activation : ce que PowerInfer apporte, et ce qu'on en garde |
 | [rapport-localite-poids-27b.md](rapport-localite-poids-27b.md) | Localité et structure des poids — rien dans le bf16, rien à compacter dans le ternaire |
+| [rapport-lock-confirm.md](rapport-lock-confirm.md) | Le verrou est confirmé par `master_readdata & PHYS_LOCK_GRANTED` — bit 8 de `0x104` |
 | [rapport-lock.md](rapport-lock.md) | Séquence du direct/basic : verrou (arbitre + canal) avant offset/data |
 | [rapport-logits-gpu-vs-cpu.md](rapport-logits-gpu-vs-cpu.md) | Rapport — pourquoi le déport des projections change (ou non) la perplexité |
 | [rapport-loi-frontiere-fenetre.md](rapport-loi-frontiere-fenetre.md) | La frontière de la fenêtre : pas de loi en N, un régime sûr (la moitié des clés) et un régime imprévisible en dessous |

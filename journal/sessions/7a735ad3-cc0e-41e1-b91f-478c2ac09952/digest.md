@@ -17974,3 +17974,116 @@ en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -i 's/| \\*\\*970\\*\\* \\/ \\*\\*1453\\*\\* |/| **969** \\/ **1453** |/' docs/pilotage/en-cours.md && python3 tools/verifie_en_cours.py 2>&1 | head -2; python3 tools/revue_documentation.py 2>&1 | tail -1; git add docs/pilotage/e … [177 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+ create mode 100644 reports/rapport-basic-fsm.md
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 71 : **la machine d'états du `basic_acq` est décodée** — 16 états, du verrou à la lecture
+
+**Les 16 états** (`alt_xreconf_basic_acq.sv`, lignes 131-147) : `ST_IDLE` → `ST_REQ_MUTEX` → `ST_WRITE_RECONFIG_BASIC_LCH` → `ST_READ_PHY_ADDRESS` → `ST_CHECK_PHY_ADD_LEGAL` → `ST_SET_RECONFIG_BASIC_PADDR_MODE` → **`ST_CONFIRM_RECONFIG_BASIC_CH_LOCK`** → `ST_ACCESS_RECONFIG_BASIC_OFFSET_REG` → `ST_WRITE_DATA_TO_RECONFIG_BASIC` → `ST_SET_RECONFIG_BASIC_WRITE` → **`ST_SET_RECONFIG_BASIC_READ`** → **`ST_READ_RECONFIG_BASIC_DATA`** → `ST_CHECK_CTRLLOCK` → `ST_START_AGAIN` → `ST_RELEASE_REQ` → `ST_CLR_RECONFIG_BASIC_PADDR_MODE`.
+
+**Ce que cela dit** :
+- la **séquence est entièrement automatisée** dans le RTL : le FSM utilisateur n'a qu'à fournir l'**opcode**, l'**offset** et la **donnée** ;
+- la valeur **`0x104`** pourrait venir d'un **état** ou d'une **erreur** de cette séquence (canal physique illégal, verrou non confirmé, données non prêtes).
+
+**La suite** :
+1. **vérifier la confirmation du verrou** (`ST_CONFIRM`) ;
+2. **la lecture** (`ST_READ_RECONFIG_BASIC_DATA`) ;
+3. **l'erreur de canal physique**.
+
+**Commité** (`15a43bf66`, amendé) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** (71/400) — la séquence du basic est maintenant **entièrement cartographiée** ; il reste à vérifier son **état interne** (verrou, erreur) pour comprendre pourquoi la donnée lue reste `0x104`.
+
+
+## Tour 78
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 72/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 72 : je lis l'état `ST_CONFIRM_RECONFIG_BASIC_CH_LOCK` (ce qui décide du verrou)
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; sed -n '250,340p' $D/alt_xreconf_basic_acq.sv", "description": "Read the lock confirmation state"}`
+
+  ```
+end
+
+
+          ST_WRITE_RECONFIG_BASIC_LCH: // send logical channel address  // step 2
+          begin
+             if (!waitrequest_from_basic && !lch_legal)
+               begin
+                  next_state = ST_READ_PHY_ADDRESS;
+               end
+            //new
+             else if (!waitrequest_from_basic && lch_legal)
+               begin
+                  next_state = ST_CONFIRM_RECONFIG_BASIC_CH_LOCK;
+               end
+          end
+
+          ST_READ_PHY_ADDRESS:
+            begin
+               if (!waitrequest_from_basic)
+                 next_state = ST_CHECK_PHY_ADD_LEGAL;
+            end
+
+          ST_CHECK_PHY_ADD_LEGAL:
+            begin
+               if (master_readdata[2:0] == ILLEGAL_PHYSICAL_CHNL)
+                 begin
+                    //synopsys translate_off
+                    $display ("Illegal physical address: 10'h%h", master_readdata);
+                    $display ("Time: %0t  Instance: %m", $time);
+                    // synopsys translate_on
+                    next_state = ST_IDLE;
+                 end
+               else
+                 begin
+                    if (!waitrequest_from_basic)
+                      begin
+                      
+… [2605 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **Le verrou est confirmé par `master_readdata & PHYS_LOCK_GRANTED`** — le bit 8 de `0x104` est donc le verrou accordé !
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/lock-confirm.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco/alt_xreconf_basic_acq.sv (lignes 302-313, ST_CONFIRM_RECONFIG_BASIC_CH_LOCK)\",\n  \"logique\": \"if (master_readd … [2890 caractères tronqués]`
+
+  ```
+en-cours · 2006 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+[stderr]
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+  File "<stdin>", line 4, in repl
+AssertionError: absent docs/pilotage/backlog/A5.4-fpga.md: '- **Prochaine action** : vérifier la confirmation '
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n 'verrou\\|Prochaine action' docs/pilotage/backlog/A5.4-fpga.md | tail -4; python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; **verrou accordé** (bit 8 de  … [243 caractères tronqués]`
+
+  ```
+225:  avec `tls = 0` ; deux chemins indépendants disent que le PMA ne verrouille pas
+323:- **Séquence directe** : verrou d'arbitre + canal (lock set/confirm) avant offset/data ; 0x104 =
+324:  peut-être l'état du verrou (bit 8) ([fiche](../../../reports/rapport-lock.md)).
+325:- **Prochaine action** : vérifier le bit 8, exécuter la séquence complète, ou l'opcode direct.
+  en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/backlog/A5.4-fpga.md\"); t = p.read_text()\nold = \"- **Prochaine action** : vérifier le bit 8, exécuter la séquence complète, ou l'opcode direct.\"\nnew = \"\"\"- * … [1457 caractères tronqués]`
