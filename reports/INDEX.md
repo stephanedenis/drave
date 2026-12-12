@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1009 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1010 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -257,6 +257,7 @@
 | [rapport-etat-a.md](rapport-etat-a.md) | État du chantier A — le moteur : deux bloqués réels, un faux bloqué, une frontière à requalifier |
 | [rapport-etat-n2.md](rapport-etat-n2.md) | N2 — l'état du chantier et de sa porte : inventaire, vérification, proposition |
 | [rapport-etat-r.md](rapport-etat-r.md) | État du chantier R — le lecteur : le tagger n'est pas à 0,944 contre 0,85, R1.2-1024 est mesuré, R4.4 attend la vérité humaine |
+| [rapport-etat-repo.md](rapport-etat-repo.md) | Le dépôt est propre (hors fichiers pré-modifiés) |
 | [rapport-etat-s.md](rapport-etat-s.md) | S — 9/9 paragraphes jugés (19/19), 150 verdicts de banque ; la page `/` sert encore l'ancien arbre plat et la rétro-traduction n'existe pas |
 | [rapport-evaluer-langue.md](rapport-evaluer-langue.md) | J11.2 — la mesure par langue : l'anglais devant, mais le gold n'est pas le même |
 | [rapport-evaluer-strict.md](rapport-evaluer-strict.md) | V1 — `evaluer --strict` : les quatre modes locaux, la cascade à 86,25 % / 88,91 %, le plancher 0,70 qui mord |
