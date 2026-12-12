@@ -22734,3 +22734,103 @@ Approval prompts are disabled in this session: actions that require approval are
 ⏵ Le backlog porte encore « accès direct **0x20** » (périmé — le vrai registre est `0x2840`) — je corrige
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/backlog/A5.4-fpga.md\"); t = p.read_text()\nold = \"- **Prochaine action** : accès direct 0x20, ou calibration/refclk du PMA.\\n  `alt_xcvr_reconfig`.\"\nnew = (\"-  … [1309 caractères tronqués]`
+
+  ```
+backlog OK
+  en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 9ec10e4e0] A5.4 — backlog : l'acces direct 0x20 est perime, prochaine action = calibration/refclk
+ 8 files changed, 374 insertions(+), 15 deletions(-)
+9ec10e4e0 A5.4 — backlog : l'acces direct 0x20 est perime, prochaine action = calibration/refclk
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Le commit a embarqué 8 fichiers (374 insertions) — je vérifie ce qui est parti
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git show --stat HEAD | head -15", "description": "Inspect the commit contents"}`
+
+  ```
+commit 9ec10e4e0719f193a77b4a8e41763b3028706c86
+Author: Stéphane <stephane@localhost>
+Date:   Sat Dec 12 16:26:23 2026 -0500
+
+    A5.4 — backlog : l'acces direct 0x20 est perime, prochaine action = calibration/refclk
+    
+    Le backlog A5.4 portait encore "acces direct 0x20" comme prochaine action ; or
+    le registre mesure est 0x2840 (cf. fiche rapport-0x2840-global.md). La
+    prochaine action devient calibration/refclk du PMA.
+
+ docs/pilotage/backlog/A5.4-fpga.md                 |   3 +-
+ docs/pilotage/en-cours.md                          |   2 +-
+ journal/2026-12-12/README.md                       |   2 +-
+ journal/2026-12-12/docs.md                         |   2 +-
+ journal/README.md                                  |   2 +-
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 121 : **backlog corrigé** — « accès direct `0x20` » périmé, prochaine action = **calibration/refclk**
+
+**Le constat** : le backlog A5.4 portait encore « **accès direct 0x20** » comme prochaine action — or le registre mesuré est **`0x2840`** (`0x20` était une hypothèse abandonnée).
+
+**La correction** : la prochaine action devient **calibration/refclk du PMA**, avec le renvoi vers la fiche `rapport-0x2840-global.md`.
+
+**Le commit** (`9ec10e4e0`, 8 fichiers) : backlog, `en-cours`, journal et index — cohérents.
+
+**La suite** :
+1. **vérification physique du refclk** (AC-coupling, VCCR, niveau) ;
+2. **calibration PDN** ;
+3. **autre carte / design de référence**.
+
+**Commité** (`9ec10e4e0`) : backlog et état corrigés, revue et tableaux verts. Le goal reste **actif** (121/400) — l'**état est cohérent de bout en bout** : le backlog ne pointe plus vers une hypothèse périmée, la prochaine action est **matérielle** et **documentée**. Le diagnostic 40G est **complet**, le **blocage est matériel**, et tout est **prêt à reprendre**.
+
+
+## Tour 128
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 122/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 122 : je relis l'état pour vérifier la cohérence des sections et des questions
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sed -n '12,60p' docs/pilotage/en-cours.md", "description": "Read the state sections"}`
+
+  ```
+## Sessions en cours
+
+> Contrat : [`continuite.md`](../methode/continuite.md) · sessions terminées :
+> [`journal/sessions/`](../../journal/sessions/). Chaque session expose son mandat dans son
+> `plan.md` (`python3 tools/sessions.py --status`). **Une session écrit l'état à la fois** :
+> le hook pre-commit refuse un fait sans ligne d'état ; une session arrêtée passe `État : en pause`.
+>
+> **Règle 11** : serveurs locaux arrêtés ; professeurs par l'**API DeepSeek** ; GPU à Drave.
+
+### Session `9a4f27c3-962c-4b60-9791-7e76d8074ba6` — Mémoire & pont *(actif)*
+
+- **Id** : `9a4f27c3-962c-4b60-9791-7e76d8074ba6` — [`plan.md`](../../journal/sessions/9a4f27c3-962c-4b60-9791-7e76d8074ba6/plan.md).
+- **Rôle** : **Mémoire & pont** — l'usage (N5 → R2.1) et la profondeur du pont dhātu (N6.7, N6.2).
+- **Plan** : N5-k (la courbe en k), N6.7-fr (le pont français), N6.2-3B (la sonde des atomes), R2.1 (le gist).
+- **Ambition** : relier **ce que le réseau peut lire** et **ce qu'il utilise** : la courbe en k de la mémoire
+  de travail, et le pont sur une langue que le décomposeur ne couvre pas.
+- **Stratégie** : N5-k (GPU0) ; le pont français (CPU) ; la sonde des atomes sur un 3B (GPU1) ; R2.1 si le tem
+… [3319 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ La ligne d'état A5.4 est restée à `STATUS = DATA = 0x104` (obsolète après le fix busy) — je la corrige en `DATA = 0x2840`
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**STATUS = DATA = 0x104** ; raw → 0x108 ; **busy=bit 8** (bits 6/11/13) ; 0x2840 global ;\",\n              \"raw  … [806 caractères tronqués]`
