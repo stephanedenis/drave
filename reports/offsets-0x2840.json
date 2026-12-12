@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-12",
+  "design": "FPGA-Stratix-V/work/e40 (FSM : offsets 0x00, 0x04, 0x08, 0x0C, busy=bit 8)",
+  "lectures": {"statut_ip": "0xA5A50004", "off_0x00": "0x00002840", "off_0x04": "0x00002840", "off_0x08": "0x00002840"},
+  "constat": "les offsets 0x00, 0x04 et 0x08 rendent tous 0x2840, comme les precedents",
+  "interpretation": "soit l'offset n'atteint pas le registre DPRIO (le basic renvoie un registre fixe), soit la valeur 0x2840 est un statut global independant de l'offset, soit le canal logique n'est pas le bon",
+  "reserves": ["le canal logique 0 n'est peut-etre pas le bon", "le registre DPRIO lu peut etre un registre global (status)", "0x2840 = bits 6/11/13, aucun bit PLL_LOCKED"],
+  "suite": "essayer d'autres canaux logiques (LCH 1, 2), ou verifier la valeur du registre de statut PMA (0x22 dans la doc)"
+}

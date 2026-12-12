@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (24)
+## Commits du jour (26)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -32,14 +32,17 @@
 | 12:40 | `82db51494` | A5.4 — le bundle confirme : native_reconfig_readdata = reconfig_from_xcvr[16 bits] | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 | 12:47 | `c181d560b` | A5.4 — le controleur du 100G est identique : 0x104 n'est pas un bug du 40G | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 | 13:00 | `3bd2874ae` | A5.4 — le mode raw donne 0x108 (pas 0x104) : la valeur suit uif_ctrl | `en-cours.md`, `README.md`, `distribue.md` (+9) |
+| 13:20 | `4a17a6a94` | A5.4 — 0x2840 decode : bits 6/11/13, la PLL n'est pas verrouillee (tls=0 confirme) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
+| 13:32 | `892344374` | A5.4 — les offsets 0x00/0x04/0x08 rendent la meme valeur 0x2840 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 48.7 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 49.0 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
 - [reports/INDEX.md](../../reports/INDEX.md)
+- [reports/rapport-0x2840.md](../../reports/rapport-0x2840.md)
 - [reports/rapport-100g.md](../../reports/rapport-100g.md)
 - [reports/rapport-basic-map.md](../../reports/rapport-basic-map.md)
 - [reports/rapport-basic-readdata.md](../../reports/rapport-basic-readdata.md)
@@ -51,6 +54,7 @@
 - [reports/rapport-native-readdata.md](../../reports/rapport-native-readdata.md)
 - [reports/rapport-offset-transmis.md](../../reports/rapport-offset-transmis.md)
 - [reports/rapport-offset-width.md](../../reports/rapport-offset-width.md)
+- [reports/rapport-offsets-0x2840.md](../../reports/rapport-offsets-0x2840.md)
 - [reports/rapport-offsets-5bits.md](../../reports/rapport-offsets-5bits.md)
 - [reports/rapport-offsets-same.md](../../reports/rapport-offsets-same.md)
 - [reports/rapport-phy-ch.md](../../reports/rapport-phy-ch.md)

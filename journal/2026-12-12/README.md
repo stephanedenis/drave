@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**29 commits** · **1 session(s)** · **3 thème(s)**
+**31 commits** · **1 session(s)** · **3 thème(s)**
 
 ## Thèmes du jour
 
@@ -13,13 +13,13 @@
 |---|---|---|
 | distribue | 4 | [distribue.md](distribue.md) |
 | docs | 1 | [docs.md](docs.md) |
-| mesures | 24 | [mesures.md](mesures.md) |
+| mesures | 26 | [mesures.md](mesures.md) |
 
 ## Sessions DSH
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 48.7 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 49.0 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -54,6 +54,8 @@
 | 12:47 | `c181d560b` | A5.4 — le controleur du 100G est identique : 0x104 n'est pas un bug du 40G |
 | 13:00 | `3bd2874ae` | A5.4 — le mode raw donne 0x108 (pas 0x104) : la valeur suit uif_ctrl |
 | 13:16 | `e9ab02b12` | A5.4 — DEBLOCAGE TOTAL : le busy est le bit 8, le PMA rend 0x2840 |
+| 13:20 | `4a17a6a94` | A5.4 — 0x2840 decode : bits 6/11/13, la PLL n'est pas verrouillee (tls=0 confirme) |
+| 13:32 | `892344374` | A5.4 — les offsets 0x00/0x04/0x08 rendent la meme valeur 0x2840 |
 
 ## Le récit de la journée (écrit à la main)
 

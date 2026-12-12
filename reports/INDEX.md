@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **984 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **985 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -538,6 +538,7 @@
 | [rapport-ocr-seuil.md](rapport-ocr-seuil.md) | Le seuil des textes courts — 645 documents, 1 909 caractères, aucun au-delà de 48 : garder 50 |
 | [rapport-offset-transmis.md](rapport-offset-transmis.md) | L'offset est transmis : `uif_addr_offset` → `uif_addr` → `ctrl_addr` |
 | [rapport-offset-width.md](rapport-offset-width.md) | DÉCOUVERTE : `RECONFIG_USER_OFFSET_WIDTH = 5` — l'offset UIF est sur 5 bits ! |
+| [rapport-offsets-0x2840.md](rapport-offsets-0x2840.md) | Les offsets `0x00`, `0x04`, `0x08` rendent la même valeur `0x2840` |
 | [rapport-offsets-5bits.md](rapport-offsets-5bits.md) | Les offsets 5 bits valides (0x00, 0x08, 0x10) rendent aussi `0x104` |
 | [rapport-offsets-same.md](rapport-offsets-same.md) | Offsets distincts (0x00, 0x10, 0x100) → même valeur `0x104` |
 | [rapport-operateur-negation.md](rapport-operateur-negation.md) | B4.1 — la négation n'est pas une opération portée par l'état |
