@@ -16108,3 +16108,89 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"séquence + PCH + 3 offsets → 0 ; **le GO (0x3A) n'était jamais écrit** — la pièce manquante !\", \"séquence + PCH  … [1528 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 d81c7bf70] A5.4 — PROTOCOLE COMPLET : le STATUS (0x3A) est le GO, jamais ecrit jusqu'ici
+ 15 files changed, 212 insertions(+), 23 deletions(-)
+ create mode 100644 reports/rapport-uif-go.md
+ create mode 100644 reports/uif-go.json
+d81c7bf70 A5.4 — PROTOCOLE COMPLET : le STATUS (0x3A) est le GO, jamais ecrit jusqu'ici
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 58 : **PROTOCOLE COMPLET — le STATUS `0x3A` est le GO**, jamais écrit jusqu'ici
+
+**La révélation** (`alt_xreconf_uif.sv`) : le registre **STATUS (`0x3A`)** est le **registre de contrôle** —
+- écrire `writedata[0] = 1` → arme **`uif_go`** en mode `WRITE_CH_ADD` ;
+- écrire `writedata[1] = 1` → arme **`uif_go`** en mode `READ_CH_ADD` ;
+- le `PCH` (`0x39`) lu arme `READ_PHY_CH`.
+
+**L'explication des zéros** : mon FSM écrivait LCH et OFFSET, **puis lisait DATA directement** — sans jamais écrire le **GO**. L'opération n'était donc **jamais lancée** : le contrôleur ne lisait rien et rendait 0. C'est **la pièce manquante** après l'activation de la MIF, l'UIF et la carte d'adresses.
+
+**La séquence correcte** :
+1. **écrire `0x38`** (LCH) = canal ;
+2. **écrire `0x3B`** (OFFSET) = offset ;
+3. **écrire `0x3A` = `0x2`** (GO lecture) ;
+4. **attendre `done = !busy`** ;
+5. **lire `0x3C`** (DATA).
+
+**La suite** : corriger le FSM (ajouter le GO) et tester la lecture — c'est **la dernière étape** avant le premier registre PMA réel.
+
+**Commité** (`d81c7bf70`) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** — le protocole est maintenant **entièrement décodé** (MIF → UIF → slot 7 → LCH/OFFSET/GO/DATA) ; il ne reste qu'à ajouter le GO et lire.
+
+
+## Tour 63
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 59/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 59 : j'ajoute le **GO** (`0x3A = 0x2`) au FSM et je teste la lecture
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"ring_top.v\"); t = p.read_text()\nstart = t.index(\"    // --- sequence UIF\")\nend = t.index(\"    e40 u_e40 (\")\nnew = \"\"\"    // --- sequence UIF complete : LCH, OFFSET, GO (0x3A=0x2), DATA ---\n    reg  [ … [2300 caractères tronqués]`
+
+  ```
+FSM GO OK
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+d19cf0d33b626ba8bf92247023c1306b  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'printf \"1-3.1 go: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x029070 … [646 caractères tronqués]`
+
+  ```
+1-3.1 go: programmed successfully
+VIR 8 = a5a50004
+VIR 9 = 00000000
+  ```
+
+### 🤖 Assistant
+
+⏵ Le GO est ajouté et buildé mais la lecture rend toujours 0 — je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/uif-go-test.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"design\": \"FPGA-Stratix-V/work/e40 (FSM UIF avec GO 0x3A=0x2)\",\n  \"sequence\": [\"write 0x38 (LCH) = 0\", \"write 0x3B (OFFSET) = 0x22\", \"write 0x3A (S … [3148 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2005 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**le GO (0x3A) manquait** ; ajouté et testé → toujours 0.\", \"**GO (0x3A) ajouté** → toujours 0.\")\np.write_text … [1022 caractères tronqués]`
