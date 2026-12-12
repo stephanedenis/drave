@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-12",
+  "source": "alt_e40_e_reco/alt_e40_e_reco/alt_xreconf_basic_acq.sv (lignes 540-560)",
+  "constat": "readdata_for_user <= master_readdata (ligne 559) : la valeur lue par l'utilisateur est directement le master_readdata du basic ; le reset la met a 0",
+  "consequence": "0x104 est donc la valeur que le basic renvoie pour ces lectures : ce n'est pas un artefact du chemin utilisateur, c'est la reponse du basic",
+  "interpretation": "le basic renvoie 0x104 (bits 8 et 2) : soit un statut (bit 8), soit une donnee par defaut quand le registre DPRIO n'est pas accessible ; le DPRIO n'est peut-etre pas initialise/calibre",
+  "reserves": ["0x104 pourrait etre le contenu reel d'un registre PMA (a comparer a la doc)", "le basic peut renvoyer la meme valeur si l'acces DPRIO echoue", "le master_readdata vient du bloc basic (alt_xcvr_reconfig_basic), pas encore inspecte"],
+  "suite": "inspecter alt_xcvr_reconfig_basic (ce que master_readdata renvoie) ou decoder 0x104"
+}

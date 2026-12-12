@@ -17420,3 +17420,141 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"séquence + PCH + 3 offsets → 0 ; **GO** ; DATA 0 ; \", \"séquence + PCH + 3 offsets → 0 ; \")\nt = t.replace(\"**L … [1789 caractères tronqués]`
+
+  ```
+en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 9c2f639a2] A5.4 — l'offset est transmis : uif_addr_offset -> uif_addr -> ctrl_addr
+ 11 files changed, 218 insertions(+), 16 deletions(-)
+ create mode 100644 reports/offset-transmis.json
+ create mode 100644 reports/rapport-offset-transmis.md
+9c2f639a2 A5.4 — l'offset est transmis : uif_addr_offset -> uif_addr -> ctrl_addr
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 66 : **l'offset est bien transmis** — le `0x104` constant vient de la valeur, pas de l'adresse
+
+**La chaîne** (vérifiée dans le RTL) :
+- `sv_xcvr_reconfig_mif.sv` ligne 178 : **`.uif_addr(uif_addr_offset)`** (12 bits) ;
+- `sv_xcvr_reconfig_mif_ctrl.sv` lignes 354-368 : **`ctrl_addr <= uif_addr`** quand `uif_mif_mode != MIF_STREAM_MODE` et `set_uif_ctrl_req` ;
+- l'offset écrit en `0x3B` est donc **bien transmis** au basic via `ctrl_addr`.
+
+**Ce que cela dit** : puisque l'offset est transmis et que **`0x104` reste identique** pour `0x00`/`0x10`/`0x100`, la valeur constante vient de la **donnée lue** (`ctrl_rdata`), **pas de l'adresse**. Le basic renvoie probablement un **statut** (`0x104` = bits 8 et 2) au lieu de la donnée DPRIO, ou le registre physique lu est le même, ou la lecture échoue silencieusement.
+
+**La suite** :
+1. **vérifier `set_uif_ctrl_req`** et la capture de `ctrl_addr` ;
+2. **décoder `0x104`** (statut basic ?) ;
+3. **tester un offset très grand** (`0x258`, la base du canal 1).
+
+**Commité** (`9c2f639a2`) : fiche, JSON, backlog, `en-cours` à 1 998 mots ; revue et tableaux verts. Le goal reste **actif** (66/400) — le chemin d'adresse est **invalidé** comme cause : la valeur `0x104` est le dernier verrou avant la vraie donnée PMA, et son décodage (statut ? donnée ?) est la prochaine étape.
+
+
+## Tour 73
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 67/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 67 : je lis la logique de `readdata_for_user` (ce qui produit 0x104)
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; sed -n '395,470p' $D/alt_xreconf_basic_acq.sv", "description": "Read the readdata_for_user logic"}`
+
+  ```
+default:
+            next_state = ST_IDLE;
+        endcase // case (state)
+     end // always @ (*)
+
+
+   // Assign outputs (registered outputs), these are the outputs to the master reconfig_basic
+   always @(posedge clk or posedge reset)
+     begin
+        if (reset)
+          begin
+             master_address <= {MASTER_ADDR_WIDTH{1'b0}};
+             master_write  <= 1'b0;
+             master_read <= 1'b0;
+             illegal_phy_ch <= 1'b0;
+             mutex_req <= 1'b0;
+             master_writedata <= 32'd0;
+             readdata_for_user <= 32'd0;
+             ph_readdata <= 32'd0;
+             waitrequest_to_ctrl <= 1'b0;
+          end
+        else
+          begin
+             master_address <= {MASTER_ADDR_WIDTH{1'b0}};
+             master_write  <= 1'b0;
+             master_read <= 1'b0;
+             master_writedata <= 32'd0;
+             case (next_state)
+               ST_IDLE:
+                 begin
+                    master_address <= {MASTER_ADDR_WIDTH{1'b0}};
+                    master_write  <= 1'b0;
+                    master_read <= 1'b0;
+                    waitrequest_to_ctrl <= 1'b0;
+                    master_writedata <= 32'd0;
+                    mutex_r
+… [1771 caractères tronqués]
+  ```
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; grep -n 'readdata_for_user' $D/alt_xreconf_basic_acq.sv; echo '=== contexte ==='; sed -n '560,620p' $D/alt_xreconf_basic_acq.sv", "description": "Find the readdata_for_user assignment"}`
+
+  ```
+71:    output reg [31:0]                  readdata_for_user = 32'h00000000,   // Actual readdaa
+412:             readdata_for_user <= 32'd0;
+540://                  readdata_for_user <= master_readdata;
+559:                           readdata_for_user <= master_readdata;
+=== contexte ===
+                         if (state == ST_CHECK_PHY_ADD_LEGAL)
+                           begin
+                              ph_readdata <= master_readdata;
+                              if (master_readdata[2:0]== ILLEGAL_PHYSICAL_CHNL)
+                                illegal_phy_ch <= 1'b1;
+                              else
+                                illegal_phy_ch <= 1'b0;
+                           end
+                      end // if (state == ST_READ_RECONFIG_BASIC_DATA || state == ST_CHECK_PHY_ADD_LEGAL)
+                    
+                    if (ctrl_lock)
+                      waitrequest_to_ctrl <= 1'b0;
+                    else
+                      waitrequest_to_ctrl <= 1'b1;
+                 end
+
+               ST_START_AGAIN:
+                 begin
+                    if (ctrl_go)
+                      waitrequest_to_ctrl <= 1'b1;
+                    else
+                      
+… [588 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **`readdata_for_user <= master_readdata`** (ligne 559) — le 0x104 vient directement du basic ; je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/readdata-user.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco/alt_xreconf_basic_acq.sv (lignes 540-560)\",\n  \"constat\": \"readdata_for_user <= master_readdata (ligne 559) : … [3300 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"`readdata_for_user = master_readdata` → le 0x104 vient du basic.\", \"`readdata_for_user = master_readdata`.\")\np … [1128 caractères tronqués]`
