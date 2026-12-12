@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1021 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1022 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -258,6 +258,7 @@
 | [rapport-engram-etat.md](rapport-engram-etat.md) | Engram de DeepSeek-V4.1 : ce qui est établi, ce qui manque, et pourquoi on s'arrête là |
 | [rapport-eparsite.md](rapport-eparsite.md) | Drave — élagage et approche par événement |
 | [rapport-etat-a.md](rapport-etat-a.md) | État du chantier A — le moteur : deux bloqués réels, un faux bloqué, une frontière à requalifier |
+| [rapport-etat-final.md](rapport-etat-final.md) | État final : ring 5 validé, lien 40G bloqué, documentation à jour |
 | [rapport-etat-n2.md](rapport-etat-n2.md) | N2 — l'état du chantier et de sa porte : inventaire, vérification, proposition |
 | [rapport-etat-r.md](rapport-etat-r.md) | État du chantier R — le lecteur : le tagger n'est pas à 0,944 contre 0,85, R1.2-1024 est mesuré, R4.4 attend la vérité humaine |
 | [rapport-etat-repo.md](rapport-etat-repo.md) | Le dépôt est propre (hors fichiers pré-modifiés) |

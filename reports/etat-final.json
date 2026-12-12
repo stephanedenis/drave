@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-12",
+  "dernier_commit": "33eec4e18",
+  "en_cours": "1995 mots, 7 sections",
+  "portes": {"verifie_en_cours": "PASS", "verifie_etat_a_jour": "PASS", "revue_documentation": "PASS"},
+  "etat": {
+    "ring_5": "5/5 reproductible (forwarding, TTL, mauvaise destination, decouverte [1,2,3,4,5], lien coupe)",
+    "lien_40g": "bloque par le PMA (0x2840, PLL non verrouillee), diagnostic complet",
+    "documentation": "synthese 137 rounds, fiches, JSON, backlog, roadmap a jour"
+  },
+  "prochaine_action": "terminer la consommation du paquet de decouverte au n1, puis materiel",
+  "reserves": ["le lien 40G est bloque physiquement", "le n1 ne consomme pas encore le paquet de decouverte"]
+}
