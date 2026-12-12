@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-12",
+  "design": "FPGA-Stratix-V/work/e40 (FSM : 4 offsets 5 bits 0x00/0x08/0x10/0x1F, LCH, GO 0x6, STATUS, DATA)",
+  "lectures": {"statut_ip": "0xA5A50004", "off_0x00": "0x00000104", "off_0x08": "0x00000104", "off_0x10": "0x00000104"},
+  "constat": "meme avec les offsets 5 bits valides (0x00, 0x08, 0x10), la valeur reste 0x104 pour tous",
+  "interpretation": "l'offset n'est pas la cause de l'invariance : 0x104 est bien le mot de statut de l'UIF (uif_ctrl_rd + status_reg) qui pollue la lecture, ou la lecture DPRIO n'est pas declenchee correctement",
+  "reserves": ["le 4e offset (0x1F) n'est pas expose", "le mode READ_CH_ADD passe par le basic", "il faudrait peut-etre ecrire l'offset puis lire le DATA sans relancer le GO a chaque fois"],
+  "suite": "verifier le sequencement exact du basic (offset puis control READ) et la valeur du statut de l'UIF"
+}

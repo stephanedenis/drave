@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (16)
+## Commits du jour (18)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -24,10 +24,12 @@
 | 11:31 | `01294dda8` | A5.4 — SV_XR_STATUS_PLL_LOCKED_OFST = 2 : le bit 2 de 0x104 est le PLL locked | `en-cours.md`, `README.md`, `distribue.md` (+9) |
 | 11:57 | `5e5c5a763` | A5.4 — le STATUS renvoie uif_ctrl_rd : 0x104 reflete notre controle, pas le PMA | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 | 12:00 | `bff0d8449` | A5.4 — le PCH (0x39) = READ_PHY_CH renvoie le mapping {pif, pch}, pas la donnee PMA | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
+| 12:04 | `a61d34d9f` | A5.4 — RECONFIG_USER_OFFSET_WIDTH = 5 : l'offset UIF est sur 5 bits, les offsets testes etaient tronques | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
+| 12:16 | `db0650637` | A5.4 — les offsets 5 bits valides (0x00, 0x08, 0x10) rendent aussi 0x104 | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 47.5 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 47.7 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -40,6 +42,8 @@
 - [reports/rapport-lock.md](../../reports/rapport-lock.md)
 - [reports/rapport-native-readdata.md](../../reports/rapport-native-readdata.md)
 - [reports/rapport-offset-transmis.md](../../reports/rapport-offset-transmis.md)
+- [reports/rapport-offset-width.md](../../reports/rapport-offset-width.md)
+- [reports/rapport-offsets-5bits.md](../../reports/rapport-offsets-5bits.md)
 - [reports/rapport-offsets-same.md](../../reports/rapport-offsets-same.md)
 - [reports/rapport-phy-ch.md](../../reports/rapport-phy-ch.md)
 - [reports/rapport-read-capture.md](../../reports/rapport-read-capture.md)

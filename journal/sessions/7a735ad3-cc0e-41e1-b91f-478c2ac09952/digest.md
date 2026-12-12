@@ -18846,3 +18846,106 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**STATUS = DATA = 0x104** ; **`RECONFIG_USER_OFFSET_WIDTH = 5`** : les offsets étaient tronqués ! Reste : NIC.\",  … [1314 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 a61d34d9f] A5.4 — RECONFIG_USER_OFFSET_WIDTH = 5 : l'offset UIF est sur 5 bits, les offsets testes etaient tronques
+ 13 files changed, 175 insertions(+), 21 deletions(-)
+ create mode 100644 reports/offset-width.json
+ create mode 100644 reports/rapport-offset-width.md
+a61d34d9f A5.4 — RECONFIG_USER_OFFSET_WIDTH = 5 : l'offset UIF est sur 5 bits, les offsets testes etaient tronques
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 79 : **DÉCOUVERTE CAPITALE — `RECONFIG_USER_OFFSET_WIDTH = 5`** : l'offset UIF est sur **5 bits (0-31)**, pas 12 !
+
+**Les paramètres** (`alt_xreconf_uif.sv`, lignes 24-27) :
+
+| paramètre | largeur |
+|---|---|
+| `RECONFIG_USER_CTRL_WIDTH` | 2 |
+| `RECONFIG_USER_MODE_WIDTH` | 3 |
+| **`RECONFIG_USER_OFFSET_WIDTH`** | **5** |
+
+**La conséquence** : l'offset UIF est sur **5 bits (0-31)** — le PMA ne reçoit **jamais** l'offset `0x22` (34) complet. Les offsets testés (`0x22`, `0x258`, `0x300`, `0x4B0`) étaient **tronqués** (`0x02`, `0x18`, `0x00`, `0x10`). **Voilà pourquoi `0x104` ne changeait pas** : les offsets testés ne correspondaient pas aux 5 bits réels.
+
+**La suite** :
+1. **tester des offsets `0x00`, `0x08`, `0x10`, `0x1F`** (5 bits) ;
+2. **vérifier si la valeur change**.
+
+**Commité** (`a61d34d9f`) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** (79/400) — c'est la **première fois** qu'une cause concrète de l'invariance de `0x104` est identifiée : **les offsets étaient hors de l'espace adressable de 5 bits**. La prochaine étape est immédiate et décisive : **tester les bons offsets**.
+
+
+## Tour 86
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 80/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 80 : je teste les **bons offsets 5 bits** (0x00, 0x08, 0x10, 0x1F) — l'étape décisive
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"ring_top.v\"); t = p.read_text()\nstart = t.index(\"    // --- UIF : LCH, OFFSET 0x22\")\nend = t.index(\"    e40 u_e40 (\")\nnew = \"\"\"    // --- UIF : 4 offsets 5 bits (0x00, 0x08, 0x10, 0x1F) ---\n    reg   … [3090 caractères tronqués]`
+
+  ```
+FSM offsets 5 bits OK
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+884b69d147b7c923708421a01666caee  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'printf \"1-3.1 o5: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x029070 … [654 caractères tronqués]`
+
+  ```
+1-3.1 o5: programmed successfully
+VIR 8 = a5a50004
+VIR 9 = 00000104
+VIR 10 = 00000104
+VIR 11 = 00000104
+  ```
+
+### 🤖 Assistant
+
+⏵ Les offsets 5 bits (0x00, 0x08, 0x10) rendent **aussi** 0x104 — l'offset n'est pas la cause ; je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/offsets-5bits.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"design\": \"FPGA-Stratix-V/work/e40 (FSM : 4 offsets 5 bits 0x00/0x08/0x10/0x1F, LCH, GO 0x6, STATUS, DATA)\",\n  \"lectures\": {\"statut_ip\": \"0xA5A5000 … [2909 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2005 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**offset UIF = 5 bits** ; offsets 5 bits → même 0x104.\", \"**offset UIF = 5 bits** → même 0x104.\")\nt = t.replac … [1096 caractères tronqués]`
+
+  ```
+en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 db0650637] A5.4 — les offsets 5 bits valides (0x00, 0x08, 0x10) rendent aussi 0x104
+ 13 files changed, 186 insertions(+), 21 deletions(-)
+ create mode 100644 reports/offsets-5bits.json
+ create mode 100644 reports/rapport-offsets-5bits.md
+db0650637 A5.4 — les offsets 5 bits valides (0x00, 0x08, 0x10) rendent aussi 0x104
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**offset UIF = 5 bits** → même 0x104.\", \"**offset 5 bits** → même 0x104.\")\np.write_text(t)\nEOF\npython3 tools … [226 caractères tronqués]`
