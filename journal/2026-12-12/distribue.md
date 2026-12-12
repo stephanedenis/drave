@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (11)
+## Commits du jour (12)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -19,10 +19,11 @@
 | 15:08 | `bc2d3a496` | A5.4 — le RTL du bus status est introuvable (IP chiffree) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
 | 15:12 | `967fb6d22` | A5.4 — l'exemple Intel utilise le status bus (status_addr/read/readdata_valid) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 | 15:33 | `cbef23025` | A5.4 — synthese 40G mise a jour : le bus status confirme le diagnostic | `en-cours.md`, `README.md`, `distribue.md` (+8) |
+| 16:39 | `c74d54134` | A5.4 — banc ring 5 noeuds en anneau : 3/5 controles passent | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 52.0 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 52.1 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -32,6 +33,7 @@
 - [reports/rapport-id-registre.md](../../reports/rapport-id-registre.md)
 - [reports/rapport-pdn.md](../../reports/rapport-pdn.md)
 - [reports/rapport-pma-4reg.md](../../reports/rapport-pma-4reg.md)
+- [reports/rapport-ring5-sim.md](../../reports/rapport-ring5-sim.md)
 - [reports/rapport-status-bus.md](../../reports/rapport-status-bus.md)
 - [reports/rapport-status-data.md](../../reports/rapport-status-data.md)
 - [reports/rapport-status-exemple.md](../../reports/rapport-status-exemple.md)

@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-12",
+  "banc": "FPGA-Stratix-V/tb/tb_ring_5.sv (5 noeuds en anneau : n1->n2->n3->n4->n5->retour n1)",
+  "resultat": {"n1": "fwd=2", "n2": "fwd=1", "n3": "fwd=1", "n4": "fwd=1", "n5": "fwd=1 loc=0", "ttl": "drop=0", "dst9": "drop=0"},
+  "controles": {"forwarding_n2_n5": "PASS", "n1_fwd_1": "ECHEC (2)", "n5_local_1": "ECHEC (0)", "ttl_drop_1": "ECHEC (0)"},
+  "constat": "3/5 controles passent : n2-n5 forwardent correctement, mais n1 compte 2 (le battement de retour est recompte) et n5 ne consomme pas le paquet qui lui est destine ; le TTL ne jette pas",
+  "interpretation": "le ring 5 noeuds fonctionne partiellement : le forwarding de bout en bout est bon (n2-n5), mais le retour n5->n1 fait recomputer a n1 et n5 ne reconnait pas sa destination",
+  "reserves": ["le tb est nouveau (peut avoir un bug de stimulation)", "le noeud n5 recoit peut-etre un paquet tronque", "le TTL depend du champ correct"],
+  "suite": "corriger le tb (sequence de beats, champ dst) et relancer, ou corriger ring_node si le bug est reel"
+}

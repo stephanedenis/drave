@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 52.0 h |
-| Tours | 130 |
-| Messages | 1261 |
-| Appels d'outils | 1031 |
-| Fichiers touchés | 13 |
-| Commandes | 927 |
+| Durée | 52.1 h |
+| Tours | 131 |
+| Messages | 1273 |
+| Appels d'outils | 1041 |
+| Fichiers touchés | 14 |
+| Commandes | 936 |
 | Sous-agents | 0 |
-| Commits | 197 |
+| Commits | 199 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -289,6 +289,8 @@
 **Tour 129** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 130** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 131** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -4339,7 +4341,38 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 
 **Synthèse produite :**
 
-⏵ **Aucun outil IDT local** — seuls les caches Quartus mentionnent le composant ; je consigne
+⏵ Round 124 : **aucun outil local pour l'IDT8NxQ001** — seuls les caches Quartus le mentionnent
+
+**La recherche** : `grep -rln 'IDT8N|8NxQ|idt8n'` dans `~/fpga-work` et le dépôt FPGA-Stratix-V → seuls des fichiers **`db/*.hsd`** (cache IO Quartus) mentionnent le composant — **aucun outil de configuration** (script, driver, séquence I2C).
+
+**Ce que cela dit** :
+- il **n'existe pas d'outil local** pour configurer le générateur d'horloge **IDT8NxQ001** de la carte ;
+- la configuration (644,53125 MHz) passe par le **bitstream** ou le **fabricant** ; sans outil, on ne peut pas le **reprogrammer** ;
+- le **datasheet** reste inaccessible.
+
+**La suite** :
+1. **chercher la séquence de configuration** dans le bitstream ou la doc de la carte ;
+2. **ou conclure** (blocage matériel).
+
+**Commité** (`bd0794792`) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** (124/400) — la piste du **générateur d'horloge** est également **fermée** : pas d'outil local, datasheet inaccessible. Les **trois voies matérielles** (refclk, calibration, générateur) sont **documentées et bloquées** par l'**absence d'accès physique**. Le diagnostic est **complet** ; la suite exige une **intervention matérielle**.
+
+### Tour 131 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*10 appels d'outils.* Actions notables :
+
+- bash — Inspect the ring chain testbench
+- bash — Read the rest of the chain testbench
+- bash — Check the ring node parameters and ports
+- write `/home/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_5.sv`
+- bash — Compile and run the 5-node ring testbench
+- bash — Locate the Icarus Verilog installation
+- bash — Write the 5-node sim fiche and update the state
+- bash — Trim and commit the 5-node sim result
+- bash — Trim and amend
+
+**Synthèse produite :**
+
+⏵ Le banc 5 nœuds **tourne** : 3/5 contrôles passent (n2–n5 forwardent), mais n1 compte 2 et n5 ne consomme pas — je consigne
 
 ## 3. Travail accompli
 
@@ -4360,6 +4393,7 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 | `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/rtl/ring_node.sv` | 1 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_node.sv` | 2 | 0 |
 | `/home/stephane/Data13TB/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_chain.sv` | 1 | 0 |
+| `/home/stephane/GitHub/FPGA-Stratix-V/tb/tb_ring_5.sv` | 1 | 0 |
 
 ### Commandes exécutées (échantillon)
 
@@ -4403,7 +4437,7 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 887 autres
+- … et 896 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -4531,7 +4565,7 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 
 ## 5. Erreurs rencontrées
 
-30 sorties en erreur ou divergentes. Les premières :
+32 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : total 28 -rw-r--r--. 1 stephane stephane 22400 10 déc 12:17 MANIFEST.md drwxr-xr-x. 1 stephane stephane    80  7 déc 15:18 cf85b524-9eaf-4fb6-9f6c-60e20a95c9bb drwxr-xr-x. 1 stephane stephane    80  7
 - **T1** : journal/sessions/72a69edf-037e-434b-9984-2b553012cf81: total 1808 drwxr-xr-x. 1 stephane stephane      80  7 déc 10:18 . drwxr-xr-x. 1 stephane stephane   22552  7 déc 15:17 .. -rw-r--r--. 1 stephane 
@@ -4748,4 +4782,6 @@ avec **`ADDR_XR_MIF_BASE = INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38`**
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/backlog/A5.4-fpga.md"); t = p.read_text()
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 

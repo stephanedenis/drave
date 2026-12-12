@@ -534,6 +534,7 @@ possible (`ls journal/*_<thème>.md`).
 | [2026-11-19](2026-11-19/outils.md) | — |
 | [2026-11-21](2026-11-21/outils.md) | — |
 | [2026-11-23](2026-11-23/outils.md) | `55,6 Go` |
+| [2026-12-12](2026-12-12/outils.md) | — |
 
 ### `divers` — Ce qui ne rentre dans aucun thème
 
