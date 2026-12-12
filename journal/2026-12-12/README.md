@@ -5,21 +5,21 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**21 commits** · **1 session(s)** · **3 thème(s)**
+**23 commits** · **1 session(s)** · **3 thème(s)**
 
 ## Thèmes du jour
 
 | thème | commits | fichier |
 |---|---|---|
-| distribue | 2 | [distribue.md](distribue.md) |
+| distribue | 3 | [distribue.md](distribue.md) |
 | docs | 1 | [docs.md](docs.md) |
-| mesures | 18 | [mesures.md](mesures.md) |
+| mesures | 19 | [mesures.md](mesures.md) |
 
 ## Sessions DSH
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 47.8 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 47.9 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -46,6 +46,8 @@
 | 12:00 | `bff0d8449` | A5.4 — le PCH (0x39) = READ_PHY_CH renvoie le mapping {pif, pch}, pas la donnee PMA |
 | 12:04 | `a61d34d9f` | A5.4 — RECONFIG_USER_OFFSET_WIDTH = 5 : l'offset UIF est sur 5 bits, les offsets testes etaient tronques |
 | 12:16 | `e0f4f91a0` | A5.4 — les offsets 5 bits valides (0x00, 0x08, 0x10) rendent aussi 0x104 |
+| 12:23 | `34a998995` | A5.4 — la DATA n'est rendue que si !busy et mode READ : le 0x104 est le statut qui persiste |
+| 12:27 | `9c8f1fb29` | A5.4 — reg_rwdata capture reco_rdata seulement au compte RECO_READ_CAPTURE_COUNT |
 
 ## Le récit de la journée (écrit à la main)
 

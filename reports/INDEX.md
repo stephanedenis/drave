@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **976 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **977 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -859,6 +859,7 @@
 | [rapport-readdata-user.md](rapport-readdata-user.md) | `readdata_for_user <= master_readdata` : le `0x104` vient directement du basic |
 | [rapport-recal-pma.md](rapport-recal-pma.md) | Recalibration PMA via le reconfig : le FSM tourne, `tls = 0` inchangé |
 | [rapport-recherche-quotidien.md](rapport-recherche-quotidien.md) | La bibliothèque interrogeable — 16 278 textes, MRR 0,7617 (Phase A) |
+| [rapport-reco-capture.md](rapport-reco-capture.md) | `reg_rwdata <= reco_rdata` seulement au compte de capture `RECO_READ_CAPTURE_COUNT` |
 | [rapport-reco-rtl.md](rapport-reco-rtl.md) | Le RTL du contrôleur de reconfiguration est en clair — le protocole `reconfig_mgmt` décodé |
 | [rapport-reconfig-chemin.md](rapport-reconfig-chemin.md) | Le `user_reconfig_access` est un passe-plat + arbitre — le chemin MIF reste à corriger |
 | [rapport-reconfig-doc.md](rapport-reconfig-doc.md) | Le guide du contrôleur de reconfiguration reste inaccessible |

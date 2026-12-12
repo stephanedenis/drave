@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-12",
+  "source": "alt_e40_e_reco/alt_e40_e_reco/sv_xrbasic_lif_csr.sv (lignes 170-190)",
+  "logique": "reg_rwdata <= {16'd0, reco_rdata} seulement quand reco_read_length_cntr == RECO_READ_CAPTURE_COUNT ; sinon reg_rwdata garde sa valeur (0 au reset, ou la derniere ecriture)",
+  "constat": "le registre DATA du basic ne capture reco_rdata qu'a un instant precis (compteur de longueur de lecture) ; si la lecture n'atteint pas ce compte, reg_rwdata reste a 0 ou a sa valeur precedente",
+  "interpretation": "0x104 n'est donc pas reco_rdata : soit le compteur n'atteint jamais RECO_READ_CAPTURE_COUNT (operation DPRIO pas finie), soit la valeur vient d'ailleurs (peut-etre l'ecriture precedente ou le statut)",
+  "reserves": ["RECO_READ_CAPTURE_COUNT n'est pas encore lu", "le compteur reco_read_length_cntr depend de la longueur de l'operation DPRIO", "0x104 = bit 8 + bit 2 reste a expliquer"],
+  "suite": "trouver RECO_READ_CAPTURE_COUNT et la longueur de lecture, ou verifier que l'operation DPRIO se termine"
+}

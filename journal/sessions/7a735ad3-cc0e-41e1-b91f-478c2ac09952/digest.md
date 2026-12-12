@@ -19051,3 +19051,114 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**DATA = si !busy et mode READ** (sinon statut persiste).\", \"**DATA = si !busy et READ**.\")\nt = t.replace(\"** … [1351 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 34a998995] A5.4 — la DATA n'est rendue que si !busy et mode READ : le 0x104 est le statut qui persiste
+ 13 files changed, 197 insertions(+), 20 deletions(-)
+ create mode 100644 reports/data-condition.json
+ create mode 100644 reports/rapport-data-condition.md
+34a998995 A5.4 — la DATA n'est rendue que si !busy et mode READ : le 0x104 est le statut qui persiste
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 81 : **la DATA n'est rendue que si `!busy` ET mode `READ`** — le `0x104` est le statut qui **persiste**
+
+**La condition** (`alt_xreconf_uif.sv`, lignes 211-235) :
+```
+if (!uif_busy) begin
+  if (mode == WRITE_CH_ADD) readdata <= uif_writedata;
+  else if (mode == READ_CH_ADD || mode == READ_PHY_CH) readdata <= uif_readdata;
+end
+```
+
+**Ce que cela dit** : mon FSM lit DATA alors que le **mode n'est pas READ au bon moment** (ou `busy`), donc le `readdata` **garde le mot de statut** (`0x104`). **La lecture DPRIO ne se fait pas** — c'est un problème de **séquencement**, pas d'adresse.
+
+**La suite** :
+1. **attendre explicitement la fin** (`busy = 0` stable) avant de lire DATA ;
+2. **relire le STATUS** après le GO.
+
+**Commité** (`34a998995`) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** (81/400) — le diagnostic est maintenant **très précis** : la donnée DPRIO n'est jamais capturée parce que le **moment** de lecture ne respecte pas la condition `!busy` + mode READ. La prochaine étape est un **FSM qui attend la fin stable** de l'opération avant de lire.
+
+
+## Tour 88
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 82/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 82 : je trace `reg_rwdata` (le registre DATA du basic) pour voir ce qui est vraiment lu
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; grep -n 'reg_rwdata' $D/sv_xrbasic_lif_csr.sv | head -10; echo '=== extrait ==='; sed -n '150,200p' $D/sv_xrbasic_lif_csr.sv", "description": "Trace the reg_rwdata register"}`
+
+  ```
+52:  output reg  [32    -1:0] reg_rwdata,    // storage for indirect read/write data
+124:    reg_rwdata = 0; // storage for indirect write data
+176:      reg_rwdata <= 0;
+179:      reg_rwdata <= basic_reconfig_writedata; // write from mgmt interface
+184:      reg_rwdata <= l2p_rom_word; //capture ROM L2P information
+187:      reg_rwdata <= {16'd0,reco_rdata}; // output of native reconfig readdata for current phys interface
+193:    //  reg_rwdata <= 32'd0 | testbus_sel;  // read testbus_sel value
+276:      ADDR_XCVR_RECONFIG_BASIC_DATA:         basic_reconfig_readdata <= (32'd0 | reg_rwdata);
+317:            testbus_sel           <= reg_rwdata[3:0]; // set testbus_sel output from data reg
+=== extrait ===
+  always @(posedge reconfig_clk) begin
+    if (reset == 1) begin
+      reg_lch <= 0;
+    end
+    else if (basic_reconfig_write && basic_reconfig_address == ADDR_XCVR_RECONFIG_BASIC_LOGICAL_CHANNEL) begin
+      // write from mgmt interface is only way to modify value
+      reg_lch <= basic_reconfig_writedata[w_lch-1:0];
+    end
+  end
+
+  // native reconfig address register, can be interpretted as channel offset address, or physical address
+  always @(posedge reconfig_clk) begin
+    if
+… [1847 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **Découverte** : `reg_rwdata <= reco_rdata` seulement quand `reco_read_length_cntr == RECO_READ_CAPTURE_COUNT` — le compteur de capture
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/reco-capture.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco/sv_xrbasic_lif_csr.sv (lignes 170-190)\",\n  \"logique\": \"reg_rwdata <= {16'd0, reco_rdata} seulement quand reco … [3130 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2008 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; **`reg_rwdata` = `reco_rdata` au compte de capture**.\", \" ; **`reg_rwdata` = capture**.\")\nt = t.replace(\"* … [1228 caractères tronqués]`
+
+  ```
+en-cours · 2002 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 9c8f1fb29] A5.4 — reg_rwdata capture reco_rdata seulement au compte RECO_READ_CAPTURE_COUNT
+ 13 files changed, 188 insertions(+), 21 deletions(-)
+ create mode 100644 reports/rapport-reco-capture.md
+ create mode 100644 reports/reco-capture.json
+9c8f1fb29 A5.4 — reg_rwdata capture reco_rdata seulement au compte RECO_READ_CAPTURE_COUNT
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**offset 5 bits** ; \", \"\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2>&1 | head -2; git add doc … [231 caractères tronqués]`
