@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (34)
+## Commits du jour (35)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -42,10 +42,11 @@
 | 14:10 | `1ddb3bd17` | A5.4 — ILLEGAL_PHYSICAL_CHNL = 7 : 0x2840 & 7 = 0, pas de canal illegal | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 | 14:17 | `e9da71300` | A5.4 — synthese 40G : logiciel valide de bout en bout, verrou materiel identifie | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
 | 14:22 | `986264b9f` | A5.4 — carte 1-3.2 : meme 0x2840 (statut 0xA5A50006, rf=1) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+10) |
+| 14:26 | `2f629b8cd` | A5.4 — PHY_REFCLK=1 confirme dans le Qsys (644,53125 MHz) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 49.8 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 49.9 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -71,6 +72,7 @@
 - [reports/rapport-offsets-5bits.md](../../reports/rapport-offsets-5bits.md)
 - [reports/rapport-offsets-same.md](../../reports/rapport-offsets-same.md)
 - [reports/rapport-phy-ch.md](../../reports/rapport-phy-ch.md)
+- [reports/rapport-qsys-refclk.md](../../reports/rapport-qsys-refclk.md)
 - [reports/rapport-raw-mode.md](../../reports/rapport-raw-mode.md)
 - [reports/rapport-read-capture.md](../../reports/rapport-read-capture.md)
 - [reports/rapport-readdata-user.md](../../reports/rapport-readdata-user.md)

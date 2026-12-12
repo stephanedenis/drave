@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-12",
+  "valeur": "0x2840",
+  "bits": {"8_phys_lock_granted": 0, "2_pll_locked": 0, "3_pll_locked_flag": 0, "6_11_13": "1"},
+  "constat": "0x2840 : bit 8 = 0 (uif_busy clear, la lecture DATA est valide), bits 2/3 = 0 (PLL non verrouillee), bits 6/11/13 = 1 (non identifies)",
+  "interpretation": "la lecture est bien valide (busy=0) et le PMA ne verrouille pas sa PLL ; les bits 6/11/13 restent a identifier (registre DPRIO non documente localement)",
+  "suite": "documenter 0x2840 (bits 6/11/13) avec la doc des registres DPRIO, ou verifier le refclk physique / la calibration"
+}

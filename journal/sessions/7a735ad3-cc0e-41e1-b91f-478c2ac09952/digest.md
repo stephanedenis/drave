@@ -20733,3 +20733,81 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; **verrou matériel** ; PHY_REFCLK=1 correct.\", \" ; **verrou matériel**.\")\np.write_text(t)\nEOF\npython3 tool … [1022 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 2f629b8cd] A5.4 — PHY_REFCLK=1 confirme dans le Qsys (644,53125 MHz)
+ 11 files changed, 148 insertions(+), 15 deletions(-)
+ create mode 100644 reports/qsys-refclk.json
+ create mode 100644 reports/rapport-qsys-refclk.md
+2f629b8cd A5.4 — PHY_REFCLK=1 confirme dans le Qsys (644,53125 MHz)
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 100 : **`PHY_REFCLK = 1` confirmé** (644,53125 MHz) — la piste « configuration » est éliminée
+
+**La vérification** : `build_qsys.tcl` (ligne 10) : **`set_instance_parameter_value e40 PHY_REFCLK 1`** — soit, d'après `fileset.tcl`, le **644,53125 MHz** (40G, `phy_refclk == 1` → `10312.5`). La **configuration du refclk est correcte**.
+
+**Ce que cela dit** : la piste « **mauvaise configuration du refclk** » est **éliminée**. La **condition commune** aux deux cartes est **ailleurs** : **calibration**, **alimentation**, ou **refclk physique** (absent/dégradé).
+
+**La suite** :
+1. **vérification physique du refclk** (AC-coupling/VCCR) ;
+2. **la calibration** ;
+3. **autre carte / design de référence**.
+
+**Commité** (`2f629b8cd`) : fiche, JSON, backlog, `en-cours` à 1 999 mots ; revue et tableaux verts.
+
+**Bilan du round 100** : la **cartographie logicielle est complète et validée** (MIF, UIF, slot 7, GO, busy bit 8, capture, offset 5 bits, câblage, refclk config). Les **deux cartes** donnent le même `0x2840` avec la **PLL non verrouillée**. Le diagnostic a **éliminé toutes les causes logicielles** et pointe vers une **condition matérielle commune** (refclk physique, calibration, alimentation). Le goal reste **actif** (100/400) — le prochain levier est **physique** : vérifier le **refclk 644 MHz** au niveau carte (AC-coupling, VCCR) et tenter la **calibration PDN** par un autre chemin.
+
+
+## Tour 107
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 101/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 101 : je vérifie l'état de `reconfig_busy` et du statut du contrôleur (calibration)
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && grep -n 'reconfig_busy\\|status_' ring_top.v | head -6; echo '=== decode 0x2840 vs busy ==='; python3 -c \"\nv=0x2840\nprint('bit 8 (lock granted) :', (v>>8)&1)\nprint('bit 2 (PLL locked) :', (v>>2)&1)\nprint('bit 3 (PLL locked flag) :', (v>>3)&1)\nprint('bits 6/11 … [108 caractères tronqués]`
+
+  ```
+13:    wire reconfig_busy;
+17:    // bit2 local_fault, bit3 remote_fault, bit4 reconfig_busy.
+21:                        {16'hA5A5, 11'b0, reconfig_busy, remote_fault, local_fault, tx_lanes_stable, lanes_deskewed};
+103:        .local_fault_status_local_fault_status  (local_fault),
+109:        .remote_fault_status_remote_fault_status(remote_fault),
+112:        .status_clk                             (CLK_125M),
+=== decode 0x2840 vs busy ===
+bit 8 (lock granted) : 0
+bit 2 (PLL locked) : 0
+bit 3 (PLL locked flag) : 0
+bits 6/11/13 : [6, 11, 13]
+  ```
+
+### 🤖 Assistant
+
+⏵ **`0x2840` : bit 8 = 0** (busy clear, lecture valide), **bits 2/3 = 0** (PLL non verrouillée) — je consigne le décodage final
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/lock-bits.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"valeur\": \"0x2840\",\n  \"bits\": {\"8_phys_lock_granted\": 0, \"2_pll_locked\": 0, \"3_pll_locked_flag\": 0, \"6_11_13\": \"1\"},\n  \"constat\": \"0x2840 :  … [2336 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2004 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; **verrou matériel** ; 0x2840 : busy=0, PLL=0.\", \" ; **verrou matériel**.\")\np.write_text(t)\nEOF\npython3 to … [975 caractères tronqués]`
