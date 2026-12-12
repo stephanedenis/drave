@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1020 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1021 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -173,6 +173,7 @@
 | [rapport-coherence-fiches-v8.md](rapport-coherence-fiches-v8.md) | Cohérence des fiches B13 du 2026-11-05 — v2 → v8 (état `f908d7b0`) |
 | [rapport-coherence-fiches.md](rapport-coherence-fiches.md) | Cohérence des fiches B13 du 2026-11-05 — vérification |
 | [rapport-coherence-vision.md](rapport-coherence-vision.md) | Cohérence des `docs/` avec la vision Drave — révision du 02/10 |
+| [rapport-coherence.md](rapport-coherence.md) | Cohérence de l'état : les trois sources disent la même chose |
 | [rapport-compacite-trace.md](rapport-compacite-trace.md) | Compacité de la trace — le disque paie trois fois le câble |
 | [rapport-comparaison.md](rapport-comparaison.md) | Comparaison `0x2840` (reconfig) vs `0x00E01400` (status) : ni ID ni verrou |
 | [rapport-composition-sans-perte.md](rapport-composition-sans-perte.md) | B13 — les compositions ne perdent plus : cascade = heuristique (0,8383, 235/236) |

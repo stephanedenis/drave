@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (17)
+## Commits du jour (18)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -25,10 +25,11 @@
 | 17:10 | `178cb87f3` | A5.4 — controle negatif lien coupe : PASS | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
 | 17:14 | `d3f9f8ea1` | A5.4 — bilan ring 5 noeuds : les 5 controles passent en simulation | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
 | 17:21 | `d2284391e` | A5.4 — roadmap mise a jour : ring 5 noeuds 5/5 en simulation, lien 40G bloque | `en-cours.md`, `roadmap.md`, `README.md` (+9) |
+| 17:37 | `1a2238ec3` | A5.4 — ring 5 noeuds : 5/5 reproductible (re-execution) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 53.0 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 53.1 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -42,6 +43,7 @@
 - [reports/rapport-ring5-bilan.md](../../reports/rapport-ring5-bilan.md)
 - [reports/rapport-ring5-decouverte.md](../../reports/rapport-ring5-decouverte.md)
 - [reports/rapport-ring5-pass.md](../../reports/rapport-ring5-pass.md)
+- [reports/rapport-ring5-run2.md](../../reports/rapport-ring5-run2.md)
 - [reports/rapport-ring5-sim.md](../../reports/rapport-ring5-sim.md)
 - [reports/rapport-status-bus.md](../../reports/rapport-status-bus.md)
 - [reports/rapport-status-data.md](../../reports/rapport-status-data.md)

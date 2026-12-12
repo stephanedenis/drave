@@ -24133,3 +24133,74 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-ring5-run2.md reports/ring5-run2.json reports/INDEX … [694 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 1a2238ec3] A5.4 — ring 5 noeuds : 5/5 reproductible (re-execution)
+ 11 files changed, 171 insertions(+), 14 deletions(-)
+ create mode 100644 reports/rapport-ring5-run2.md
+ create mode 100644 reports/ring5-run2.json
+1a2238ec3 A5.4 — ring 5 noeuds : 5/5 reproductible (re-execution)
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 134 : **5/5 reproductible** — la ré-exécution donne exactement les mêmes chiffres
+
+**Le résultat** : la ré-exécution du banc `tb_ring_5b.sv` donne **les mêmes chiffres** :
+- forwarding (`n1=1 n2=1 n3=1 n4=1`, `n5 loc=1`) ✅ ;
+- TTL (`n1 drop=1`) ✅ ;
+- mauvaise destination (`n1 drop=1 n4 drop=1`) ✅ ;
+- découverte (`n1 fwd=4 n2 fwd=3 n3 fwd=3 n4 fwd=2 n5 fwd=1`) ✅ ;
+- retour n5 (`[1,2,3,4,5]`) ✅ ;
+- lien coupé ✅.
+
+**Ce que cela dit** : le **5/5 est stable et reproductible** — la simulation est **fiable** pour la suite.
+
+**La suite** :
+1. **terminer la consommation** au n1 ;
+2. **passer au matériel**.
+
+**Commité** (`1a2238ec3`) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** (134/400) — **la simulation du ring 5 nœuds est validée et reproductible** sur les **cinq contrôles** de la spécification. Le **lien 40G matériel** reste **bloqué par le PMA** (diagnostic complet). Le ring est **prêt à être porté sur le matériel** dès que le lien sera débloqué.
+
+
+## Tour 141
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 135/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 135 : je vérifie la cohérence finale de l'état (ligne A5.4, ring, roadmap)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -n 'ring 5' docs/pilotage/en-cours.md docs/pilotage/backlog/A5.4-fpga.md docs/pilotage/roadmap.md 2>/dev/null | head -6 | cut -c1-200", "description": "Check the ring 5 mentions across the state"}`
+
+  ```
+docs/pilotage/en-cours.md:53:**A5.4** : **basic** ; mode **manual** ; raw → 0x108 ; **DATA = 0x2840** (bits 6/11/13) ; **status = 0x00E01400** ; UIF 0x38-0x3C ; **deux voies confirment** (ni ID ni ver
+docs/pilotage/backlog/A5.4-fpga.md:408:- **Bilan ring 5** : 5/5 contrôles PASS en simulation
+docs/pilotage/roadmap.md:50:| **A — le moteur** | formats, placement, transport, rejeu, matériels | ✅ A1–A8 ; **A3.4 bloqué** (Colab) ; **A5.4** : **ring 5 nœuds 5/5 en simulation** (forwarding, décou
+  ```
+
+### 🤖 Assistant
+
+⏵ Les trois sources (en-cours, backlog, roadmap) disent bien la même chose — je consigne la cohérence
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/coherence.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"verification\": {\n    \"en-cours_L53\": \"ring 5 5/5 (reproductible) + roadmap\",\n    \"backlog_L408\": \"Bilan ring 5 : 5/5 controles PASS en simulation\",\ … [2149 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-coherence.md reports/coherence.json reports/INDEX.m … [655 caractères tronqués]`
