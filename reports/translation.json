@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-12",
+  "source": "alt_e40_e_reco/alt_e40_e_reco/alt_xcvr_reconfig_h.sv (lignes 50, 179-183)",
+  "traduction": {
+    "ADDR_XR_MIF_BASE": "INDEX_XR_MIF << W_XR_FEATURE_LADDR = 7 << 3 = 0x38",
+    "ADDR_XR_MIF_LCH": "BASE + 0 = 0x38",
+    "ADDR_XR_MIF_PCH": "BASE + 1 = 0x39",
+    "ADDR_XR_MIF_STATUS": "BASE + 2 = 0x3A",
+    "ADDR_XR_MIF_OFFSET": "BASE + 3 = 0x3B",
+    "ADDR_XR_MIF_DATA": "BASE + 4 = 0x3C"
+  },
+  "constat": "les adresses mgmt du MIF (LOCAL_ADDR_XR_MIF_*) sont exactement les adresses 0x38-0x3C de l'UIF : la traduction est directe",
+  "interpretation": "les adresses 0-7 et 32+ du mgmt_memory_map (PHY/PMA) sont un AUTRE espace (Nios), pas l'UIF ; notre FSM utilise deja le bon espace 0x38-0x3C",
+  "reserves": ["le mgmt 0-7/32+ sert au Nios pour le PHY/PMA, pas a l'UIF", "0x38-0x3C sont les seules adresses du MIF", "la calibration PDN (33) n'est pas accessible par cette voie"],
+  "suite": "la traduction etant directe, le probleme restant est la valeur 0x2840 (statut global) et la calibration du PMA"
+}

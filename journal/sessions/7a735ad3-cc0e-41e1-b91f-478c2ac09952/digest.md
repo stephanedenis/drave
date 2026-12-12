@@ -20185,3 +20185,78 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; 0x2840 global ; mgmt map : 0-7 PHY, 32+ PMA (calib PDN=33).\", \" ; 0x2840 global.\")\np.write_text(t)\nEOF\npy … [969 caractères tronqués]`
+
+  ```
+en-cours · 1996 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 668d0a339] A5.4 — carte mgmt_memory_map : 0-7 PHY, 32+ PMA, calibration PDN = 33
+ 11 files changed, 218 insertions(+), 16 deletions(-)
+ create mode 100644 reports/mgmt-map.json
+ create mode 100644 reports/rapport-mgmt-map.md
+668d0a339 A5.4 — carte mgmt_memory_map : 0-7 PHY, 32+ PMA, calibration PDN = 33
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 93 : **carte `mgmt_memory_map` lue** — 0-7 = PHY, 32+ = PMA, calibration PDN = 33
+
+**La carte** (`mgmt_memory_map.sv`) :
+
+| adresses | domaine |
+|---|---|
+| **0-7** | **PHY** (loopback serial 6, reverse 7) |
+| **32+** | **PMA** (reserved 32, **calibration PDN 33**) |
+
+**Ce que cela dit** : les adresses **mgmt** (niveau Nios) sont **0-7** et **32+**. **`ADDR_CALIBRATION_PDN = 33`** (`0x21`) tient sur 5 bits, comme `0x22` (34) — mais **ces adresses mgmt ne sont pas forcément les offsets UIF** : il faut la **correspondance exacte** entre l'adresse mgmt et l'offset UIF.
+
+**La suite** :
+1. **chercher la traduction mgmt → UIF** (fonction de conversion) ;
+2. **tester `0x21` (33) comme offset**.
+
+**Commité** (`668d0a339`) : fiche, JSON, backlog, `en-cours` à 1 996 mots ; revue et tableaux verts. Le goal reste **actif** (93/400) — la carte du `mgmt_memory_map` est la **dernière pièce documentaire** : elle confirme que le Nios accède au PMA via des adresses **0-7 / 32+**, alors que l'UIF attend des **offsets sur 5 bits**. La traduction entre les deux est la clé qui manque pour atteindre **`CALIBRATION_PDN`** et relancer la calibration du PMA.
+
+
+## Tour 100
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 94/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; grep -rn 'ADDR_XR_MIF_LCH\\|ADDR_XR_MIF_BASE\\|ADDR_XR_MIF_OFFSET' $D/*.sv 2>/dev/null | head -8; echo '=== dans h ==='; grep -n 'ADDR_XR_MIF' $D/sv_xcvr_h.sv 2>/dev/null | head -8; grep -n 'ADDR_XR_MIF' $D/alt_xcvr_reconfig_h.sv 2>/dev/null | head … [64 caractères tronqués]`
+
+  ```
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig_h.sv:50:  localparam [W_XR_ADDR-1:0] ADDR_XR_MIF_BASE    = t_xreconf_addr'(INDEX_XR_MIF    << W_XR_FEATURE_LADDR);
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig_h.sv:179:        localparam [W_XR_ADDR-1:0] ADDR_XR_MIF_LCH     = t_xreconf_addr'(ADDR_XR_MIF_BASE + 0);
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig_h.sv:180:        localparam [W_XR_ADDR-1:0] ADDR_XR_MIF_PCH     = t_xreconf_addr'(ADDR_XR_MIF_BASE + 1);
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig_h.sv:181:        localparam [W_XR_ADDR-1:0] ADDR_XR_MIF_STATUS  = t_xreconf_addr'(ADDR_XR_MIF_BASE + 2);
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig_h.sv:182:        localparam [W_XR_ADDR-1:0] ADDR_XR_MIF_OFFSET  = t_xreconf_addr'(ADDR_XR_MIF_BASE + 3);
+/home/stephane/fpga-work/e40/reco/alt_e40_e_reco/alt_xcvr_reconfig_h.sv:183:        localparam [W_XR_ADDR-1:0] ADDR_XR_MIF_DATA    = t_xreconf_addr'(ADDR_XR_MIF_BASE + 4);
+=== dans h ===
+50:  localparam [W_XR_ADDR-1:0] ADDR_XR_MIF_BASE    = t_xreconf_addr'(INDEX_XR_MIF    << W_XR_FEATURE_LADDR);
+179:        localparam [W_XR_ADDR
+… [466 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **La traduction mgmt → UIF est confirmée** : `ADDR_XR_MIF_BASE = 0x38` (7<<3) ; LCH `0x38`, PCH `0x39`, STATUS `0x3A`, OFFSET `0x3B`, DATA `0x3C`
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/translation.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco/alt_xcvr_reconfig_h.sv (lignes 50, 179-183)\",\n  \"traduction\": {\n    \"ADDR_XR_MIF_BASE\": \"INDEX_XR_MIF << W_ … [3068 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-translation.md reports/translation.json reports/IND … [848 caractères tronqués]`

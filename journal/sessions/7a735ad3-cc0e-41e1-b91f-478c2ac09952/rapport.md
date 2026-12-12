@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 49.3 h |
-| Tours | 99 |
-| Messages | 1094 |
-| Appels d'outils | 930 |
+| Durée | 49.4 h |
+| Tours | 100 |
+| Messages | 1099 |
+| Appels d'outils | 933 |
 | Fichiers touchés | 13 |
-| Commandes | 829 |
+| Commandes | 832 |
 | Sous-agents | 0 |
-| Commits | 158 |
+| Commits | 159 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -227,6 +227,8 @@
 **Tour 98** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 **Tour 99** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
+
+**Tour 100** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -3485,7 +3487,34 @@ end
 
 **Synthèse produite :**
 
-⏵ **La carte `mgmt_memory_map` est lue** : 0-7 = PHY (loopback 6), 32+ = PMA (calibration PDN = 33) — je consigne
+⏵ Round 93 : **carte `mgmt_memory_map` lue** — 0-7 = PHY, 32+ = PMA, calibration PDN = 33
+
+**La carte** (`mgmt_memory_map.sv`) :
+
+| adresses | domaine |
+|---|---|
+| **0-7** | **PHY** (loopback serial 6, reverse 7) |
+| **32+** | **PMA** (reserved 32, **calibration PDN 33**) |
+
+**Ce que cela dit** : les adresses **mgmt** (niveau Nios) sont **0-7** et **32+**. **`ADDR_CALIBRATION_PDN = 33`** (`0x21`) tient sur 5 bits, comme `0x22` (34) — mais **ces adresses mgmt ne sont pas forcément les offsets UIF** : il faut la **correspondance exacte** entre l'adresse mgmt et l'offset UIF.
+
+**La suite** :
+1. **chercher la traduction mgmt → UIF** (fonction de conversion) ;
+2. **tester `0x21` (33) comme offset**.
+
+**Commité** (`668d0a339`) : fiche, JSON, backlog, `en-cours` à 1 996 mots ; revue et tableaux verts. Le goal reste **actif** (93/400) — la carte du `mgmt_memory_map` est la **dernière pièce documentaire** : elle confirme que le Nios accède au PMA via des adresses **0-7 / 32+**, alors que l'UIF attend des **offsets sur 5 bits**. La traduction entre les deux est la clé qui manque pour atteindre **`CALIBRATION_PDN`** et relancer la calibration du PMA.
+
+### Tour 100 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [840 caractères tronqués]
+
+*3 appels d'outils.* Actions notables :
+
+- bash — Find the mgmt to UIF address translation
+- bash — Write the translation fiche and update the state
+- bash — Commit the translation finding
+
+**Synthèse produite :**
+
+⏵ **La traduction mgmt → UIF est confirmée** : `ADDR_XR_MIF_BASE = 0x38` (7<<3) ; LCH `0x38`, PCH `0x39`, STATUS `0x3A`, OFFSET `0x3B`, DATA `0x3C`
 
 ## 3. Travail accompli
 
@@ -3549,7 +3578,7 @@ end
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 789 autres
+- … et 792 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -3855,4 +3884,5 @@ end
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 
