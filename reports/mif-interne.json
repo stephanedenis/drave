@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-11",
+  "source": "alt_e40_e_reco/alt_e40_e_reco/alt_xcvr_reconfig.sv (lignes 720-762, generate if(enable_mif==1))",
+  "connexions_internes": {
+    "mif_reconfig_address": "reconfig_mgmt_address[2:0]",
+    "mif_reconfig_writedata": "reconfig_mgmt_writedata",
+    "mif_reconfig_write": "reconfig_mgmt_write & r_decode[arb_mif]",
+    "mif_reconfig_read": "reconfig_mgmt_read & r_decode[arb_mif]",
+    "mif_reconfig_readdata": "blk2mgmt_readdata[arb_mif]",
+    "mif_reconfig_done": "done[arb_mif]",
+    "mif_stream_*": "reconfig_mif_address/read/waitrequest/readdata (le stream du top)",
+    "mif_base_*": "blk2basic_address/writedata/write/read/readdata/waitrequest (le basic du top)"
+  },
+  "constat": "l'interface UIF (LCH/PCH/STATUS/OFFSET/DATA) est pilotee par les 3 bits bas de reconfig_mgmt_address, avec le slot d'arbitre arb_mif ; le reconfig_mif_* du top est le STREAM (stockage MIF), pas l'acces registre",
+  "interpretation": "nos lectures MIF (reconfig_mif_*) lisaient le stream (stockage) qui rend 0 ; l'acces registre est le reconfig_mgmt (7 bits) avec l'adresse 2:0 = le registre UIF et le slot arb_mif",
+  "suite": "piloter le FSM sur reconfig_mgmt (pas reconfig_mif) avec la sequence LCH/OFFSET/DATA"
+}

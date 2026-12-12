@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **945 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **946 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -357,6 +357,7 @@
 | [rapport-mif-4addr.md](rapport-mif-4addr.md) | Les quatre premières adresses MIF rendent 0 — le protocole reste à inspecter |
 | [rapport-mif-active.md](rapport-mif-active.md) | La MIF est activée (build OK) : lecture de l'adresse 0 → 0 |
 | [rapport-mif-disabled.md](rapport-mif-disabled.md) | `enable_mif = 0` : la MIF du contrôleur est désactivée par défaut |
+| [rapport-mif-interne.md](rapport-mif-interne.md) | L'UIF est piloté par `reconfig_mgmt_address[2:0]` — le `reconfig_mif_*` est le stream |
 | [rapport-mif-path.md](rapport-mif-path.md) | Le chemin MIF est mort : l'écriture du loopback 0x61 n'est pas relue |
 | [rapport-mif-protocole.md](rapport-mif-protocole.md) | La MIF est un flux d'enregistrements (SOM/type/data/EOM), pas un espace de registres |
 | [rapport-mif-readonly.md](rapport-mif-readonly.md) | La MIF est en lecture seule : deux interfaces distinctes (MIF et UIF) |

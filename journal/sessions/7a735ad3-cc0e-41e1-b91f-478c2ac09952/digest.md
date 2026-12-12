@@ -15478,3 +15478,109 @@ Approval prompts are disabled in this session: actions that require approval are
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**MIF read-only** (pas de write) — 2 interfaces.\", \"**MIF read-only** — 2 interfaces.\")\np.write_text(t)\nEOF\n … [260 caractères tronqués]`
+
+  ```
+en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ create mode 100644 reports/rapport-mif-readonly.md
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 52 : **la MIF est en lecture seule** — deux interfaces distinctes (MIF et UIF)
+
+**La mesure** : le top `alt_xcvr_reconfig.sv` expose `reconfig_mif_address` (32 bits), `reconfig_mif_read`, `reconfig_mif_waitrequest`, `reconfig_mif_readdata` (16 bits) — et **aucun `reconfig_mif_write`**.
+
+**Les deux interfaces** :
+
+| interface | adresse | read | write | usage |
+|---|---|---|---|---|
+| **MIF** (top) | 32 bits | oui | **non** | lire le flux de configuration |
+| **UIF** (`mif_reconfig_*`) | 3 bits | oui | oui | accès registre (LCH/OFFSET/DATA) |
+
+**Ce que cela change** : mes tests précédents utilisaient la **MIF (read-only)** pour lire des adresses — alors que l'**accès registre est l'UIF**, qui a read **et** write. La MIF sert à **relire une séquence de configuration** (les records), pas à écrire des registres ; la séquence d'écriture (LCH → OFFSET → DATA) passe par l'UIF.
+
+**La suite** :
+1. **utiliser l'UIF** (`mif_reconfig_*`) pour la séquence LCH/OFFSET/DATA ;
+2. **ou lire le flux MIF** à l'adresse 0 pour vérifier les opcodes (SOM/TYPE) ;
+3. **comparer** les deux chemins sur un registre connu.
+
+**Commité** (`773c653fc`, amendé) : fiche, JSON, backlog, `en-cours` à 1 998 mots ; revue et tableaux verts. Le goal reste **actif** — la cartographie du contrôleur est maintenant complète : **MIF = lecture du flux, UIF = accès registre read/write**, et la séquence d'accès est spécifiée.
+
+
+## Tour 57
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 53/60
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 53 : j'inspecte l'instanciation interne du MIF (lignes 720-760) pour relier les ports du top au bon chemin
+
+- **bash** `{"command": "D=~/fpga-work/e40/reco/alt_e40_e_reco; sed -n '720,762p' $D/alt_xcvr_reconfig.sv", "description": "Read the internal MIF instantiation and ports"}`
+
+  ```
+generate if(enable_mif == 1) begin:mif
+
+    assign busy[arb_mif] = ~done[arb_mif];
+
+    alt_xcvr_reconfig_mif #(
+        .device_family                 ( device_family ),
+        .enable_mif                    ( enable_mif    )
+    ) sc_mif (
+
+      //User interface
+      .reconfig_clk               ( mgmt_clk_clk                            ),        
+      .reset                      ( reconfig_subblock_reset                 ),
+      .mif_reconfig_address       ( reconfig_mgmt_address[2:0]              ),             
+      .mif_reconfig_writedata     ( reconfig_mgmt_writedata                 ),
+      .mif_reconfig_write         ( reconfig_mgmt_write & r_decode[arb_mif] ),
+      .mif_reconfig_read          ( reconfig_mgmt_read & r_decode[arb_mif]  ),
+      .mif_reconfig_readdata      ( blk2mgmt_readdata[arb_mif]              ),      
+      .mif_reconfig_waitrequest   ( blk2mgmt_waitrequest[arb_mif]           ),
+      .mif_reconfig_done          ( done[arb_mif]                           ),
+
+      //PLL reconfig interface
+      .mif_pll_busy               ( pll_mif_busy    ),
+      .mif_pll_err                ( pll_mif_err     ),
+      .mif_pll_go                 ( mif_pll_go      )
+… [1114 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ **Découverte clé** : l'UIF est piloté par `reconfig_mgmt_address[2:0]` (slot `arb_mif`), et `reconfig_mif_*` est le **stream** — je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/mif-interne.json <<'EOF'\n{\n  \"date\": \"2026-12-11\",\n  \"source\": \"alt_e40_e_reco/alt_e40_e_reco/alt_xcvr_reconfig.sv (lignes 720-762, generate if(enable_mif==1))\",\n  \"connexions_internes\": {\n    \"mif_recon … [4926 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2006 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"l'**UIF est piloté par `reconfig_mgmt_address[2:0]`** (slot `arb_mif`), `reconfig_mif_*` = stream.\", \"**UIF sur  … [1303 caractères tronqués]`
+
+  ```
+en-cours · 2002 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-11)
+[check 0]
+[s/v7 2195107da] A5.4 — l'UIF est pilote par reconfig_mgmt[2:0] (slot arb_mif), reconfig_mif_* est le stream
+ 15 files changed, 216 insertions(+), 22 deletions(-)
+ create mode 100644 reports/mif-interne.json
+ create mode 100644 reports/rapport-mif-interne.md
+2195107da A5.4 — l'UIF est pilote par reconfig_mgmt[2:0] (slot arb_mif), reconfig_mif_* est le stream
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**MIF morte** ; Qsys :\", \"Qsys :\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2>&1 | head -2; git … [250 caractères tronqués]`
