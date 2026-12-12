@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 45.3 h |
-| Tours | 68 |
-| Messages | 892 |
-| Appels d'outils | 791 |
+| Durée | 45.5 h |
+| Tours | 69 |
+| Messages | 898 |
+| Appels d'outils | 795 |
 | Fichiers touchés | 13 |
-| Commandes | 690 |
+| Commandes | 694 |
 | Sous-agents | 0 |
-| Commits | 109 |
+| Commits | 110 |
 | Compactages de contexte | 2 |
 
 ## Objectifs déclarés
@@ -165,6 +165,8 @@
 **Tour 67** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 **Tour 68** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
+
+**Tour 69** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [560 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -2518,7 +2520,46 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 
 **Synthèse produite :**
 
-⏵ **DÉBLOCAGE !** `uif_ctrl=1` → les registres PMA rendent **`0x00000104`** (plus 0) — le PMA répond !
+⏵ Round 62 : **DÉBLOCAGE MAJEUR** — `uif_ctrl=1` et le PMA répond enfin **`0x104`** !
+
+**La cause racine** (`sv_xcvr_reconfig_mif_ctrl.sv`) :
+- **`MIF_STREAM_MODE = 2'b00`** ;
+- `uif_mif_mode` = **`uif_ctrl`** (2 bits, écrits par `writedata[3:2]` lors du STATUS `0x3A`) ;
+- mon GO `0x3A = 0x2` laissait **`uif_ctrl = 0` = mode stream** → la lecture prenait `mif_base_addr`/`mif_err_reg` au lieu de **`ctrl_rdata`** → **0**.
+
+**Le correctif** : `0x3A = 0x6` (bit 2 → `uif_ctrl = 1`, hors mode stream).
+
+**Le résultat** :
+
+| registre | avant (`0x2`) | après (`0x6`) |
+|---|---|---|
+| `0x22` | `0x00000000` | **`0x00000104`** |
+| `0x61` | `0x00000000` | **`0x00000104`** |
+| `0x63` | `0x00000000` | **`0x00000104`** |
+
+**Le contrôle** : même design, seule la valeur du GO change — `0x2` → 0, `0x6` → `0x104`. **La cause est bien `uif_ctrl`**, et **le PMA répond enfin** après 60 rounds de zéros.
+
+**Les réserves** : les trois registres rendent la **même** valeur `0x104` — l'offset n'est peut-être pas transmis (à vérifier) ; `0x104` = bits 8 et 2, à décoder ; le 4e registre n'est pas exposé.
+
+**La suite** :
+1. **vérifier que l'offset change la valeur** (deux offsets très différents) ;
+2. **décoder `0x104`** ;
+3. **lire PLL locked / signal detect** et comparer à `tls=0`.
+
+**Commité** (`cac41ddbe`) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** (62/400) — le verrou de lecture est **cassé** : le PMA est désormais lisible, et la route vers le lien 40G passe par l'interprétation de ces registres.
+
+### Tour 69 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [840 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Test distinct offsets and build
+- bash — Read the distinct offset values
+- bash — Write the same-value offsets fiche and update the state
+- bash — Trim and commit the same-value offsets finding
+
+**Synthèse produite :**
+
+⏵ Les offsets distincts (0x00, 0x10, 0x100) rendent la **même** valeur 0x104 — l'offset n'est pas transmis ; je consigne
 
 ## 3. Travail accompli
 
@@ -2582,7 +2623,7 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 650 autres
+- … et 654 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -2829,6 +2870,7 @@ Chaque base est `index << 3` (`W_XR_FEATURE_LADDR = 3`), et les **3 bits bas** s
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/uif-scan.json <<'EOF' {   "date": "2026-12-11",   "design": "FPGA-Stratix-V/work/e40 (FSM UI
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re

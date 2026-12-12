@@ -16920,3 +16920,99 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**DÉBLOCAGE** : `uif_ctrl=1` (GO 0x3A=0x6) → registres PMA = **0x104** !\", \"**DÉBLOCAGE** : `uif_ctrl=1` → PMA = … [1273 caractères tronqués]`
+
+  ```
+en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 cac41ddbe] A5.4 — DEBLOCAGE : uif_ctrl=1 (GO 0x3A=0x6) debloque la lecture PMA (0x104)
+ 12 files changed, 325 insertions(+), 21 deletions(-)
+ create mode 100644 reports/rapport-uif-ctrl.md
+ create mode 100644 reports/uif-ctrl.json
+cac41ddbe A5.4 — DEBLOCAGE : uif_ctrl=1 (GO 0x3A=0x6) debloque la lecture PMA (0x104)
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 62 : **DÉBLOCAGE MAJEUR** — `uif_ctrl=1` et le PMA répond enfin **`0x104`** !
+
+**La cause racine** (`sv_xcvr_reconfig_mif_ctrl.sv`) :
+- **`MIF_STREAM_MODE = 2'b00`** ;
+- `uif_mif_mode` = **`uif_ctrl`** (2 bits, écrits par `writedata[3:2]` lors du STATUS `0x3A`) ;
+- mon GO `0x3A = 0x2` laissait **`uif_ctrl = 0` = mode stream** → la lecture prenait `mif_base_addr`/`mif_err_reg` au lieu de **`ctrl_rdata`** → **0**.
+
+**Le correctif** : `0x3A = 0x6` (bit 2 → `uif_ctrl = 1`, hors mode stream).
+
+**Le résultat** :
+
+| registre | avant (`0x2`) | après (`0x6`) |
+|---|---|---|
+| `0x22` | `0x00000000` | **`0x00000104`** |
+| `0x61` | `0x00000000` | **`0x00000104`** |
+| `0x63` | `0x00000000` | **`0x00000104`** |
+
+**Le contrôle** : même design, seule la valeur du GO change — `0x2` → 0, `0x6` → `0x104`. **La cause est bien `uif_ctrl`**, et **le PMA répond enfin** après 60 rounds de zéros.
+
+**Les réserves** : les trois registres rendent la **même** valeur `0x104` — l'offset n'est peut-être pas transmis (à vérifier) ; `0x104` = bits 8 et 2, à décoder ; le 4e registre n'est pas exposé.
+
+**La suite** :
+1. **vérifier que l'offset change la valeur** (deux offsets très différents) ;
+2. **décoder `0x104`** ;
+3. **lire PLL locked / signal detect** et comparer à `tls=0`.
+
+**Commité** (`cac41ddbe`) : fiche, JSON, backlog, `en-cours` à 2 000 mots ; revue et tableaux verts. Le goal reste **actif** (62/400) — le verrou de lecture est **cassé** : le PMA est désormais lisible, et la route vers le lien 40G passe par l'interprétation de ces registres.
+
+
+## Tour 69
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 63/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 63 : je teste des offsets très différents (0x00, 0x10, 0x100) pour voir si la valeur change
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && sed -i \"s/2'd0: wd <= 32'h22; 2'd1: wd <= 32'h61; 2'd2: wd <= 32'h63; default: wd <= 32'h64;/2'd0: wd <= 32'h00; 2'd1: wd <= 32'h10; 2'd2: wd <= 32'h100; default: wd <= 32'h22;/\" ring_top.v && sed -n '69p' ring_top.v; rm -rf output_files db incremental_db; source … [551 caractères tronqués]`
+
+  ```
+2'd0: wd <= 32'h00; 2'd1: wd <= 32'h10; 2'd2: wd <= 32'h100; default: wd <= 32'h22;
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+37ea6aa08b50168600b283ef2a43e1b9  ring_top.svf
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 500 ssh rig 'printf \"1-3.1 off: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location 1-3.1\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap auto0 tap -irlen 10 -expected-id 0x02907 … [658 caractères tronqués]`
+
+  ```
+1-3.1 off: programmed successfully
+VIR 8 = a5a50004
+VIR 9 = 00000104
+VIR 10 = 00000104
+VIR 11 = 00000104
+  ```
+
+### 🤖 Assistant
+
+⏵ Les offsets distincts (0x00, 0x10, 0x100) rendent la **même** valeur 0x104 — l'offset n'est pas transmis ; je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/offsets-same.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"design\": \"FPGA-Stratix-V/work/e40 (FSM UIF : offsets 0x00/0x10/0x100/0x22, GO 0x6)\",\n  \"lectures\": {\"statut\": \"0xA5A50004\", \"off_0x00\": \"0x0000 … [3353 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2009 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\"**DÉBLOCAGE** : `uif_ctrl=1` → PMA = **0x104** ; offsets distincts → même 0x104 (offset non transmis ?).\", \"**DÉ … [1317 caractères tronqués]`

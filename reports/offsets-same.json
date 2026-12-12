@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-12",
+  "design": "FPGA-Stratix-V/work/e40 (FSM UIF : offsets 0x00/0x10/0x100/0x22, GO 0x6)",
+  "lectures": {"statut": "0xA5A50004", "off_0x00": "0x00000104", "off_0x10": "0x00000104", "off_0x100": "0x00000104"},
+  "constat": "trois offsets tres differents rendent exactement la meme valeur 0x104 : la valeur lue ne depend pas de l'offset",
+  "interpretation": "soit l'offset n'est pas transmis au controle (uif_addr_offset perdu), soit le controle renvoie un statut constant (0x104) au lieu de la donnee du registre, soit le registre lu est le meme (adresse non decodee)",
+  "reserves": ["le 4e offset (0x22) n'est pas expose", "0x104 = bits 8 et 2 : peut etre un statut (bit 8) et un code (bit 2)", "le mode READ_CH_ADD est peut-etre inadapte (il faudrait READ_PHY_CH)"],
+  "suite": "verifier uif_addr_offset (ecriture 0x3B) dans le RTL, ou essayer READ_PHY_CH (lire 0x39)"
+}
