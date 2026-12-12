@@ -24041,3 +24041,95 @@ en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; roadmap à jour.\", \" ; roadmap.\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2>&1 | head -2; gi … [290 caractères tronqués]`
+
+  ```
+en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ 12 files changed, 203 insertions(+), 23 deletions(-)
+  état · dernier fait d2284391e · dernier état d2284391e
+  ✅ aucun fait commité après le dernier état
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 133 : **roadmap mise à jour** — A5.4 porte désormais le **ring 5/5 en simulation** et le **lien 40G bloqué**
+
+**La mise à jour** : la roadmap (ligne A5.4) ne dit plus « étude faite, M0/M1 hors rig » mais :
+- **ring 5 nœuds 5/5 en simulation** (forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, lien coupé) ;
+- **lien 40G bloqué** (PMA, verrou matériel).
+
+**Ce que cela dit** : la roadmap reflète maintenant **l'état réel** — la partie **routage** est **prouvée**, la partie **lien 40G** est **bloquée matériellement**.
+
+**La suite** :
+1. **terminer la consommation** du paquet de découverte au n1 ;
+2. **passer au matériel** (bloqué par le PMA).
+
+**Commité** (`d2284391e`, amendé) : roadmap et `en-cours` à 1 999 mots ; revue et tableaux verts. Le goal reste **actif** (133/400) — **l'état est cohérent de bout en bout** : roadmap, backlog, en-cours et fiches disent la **même chose**. Le ring 5 nœuds est **validé en simulation**, le lien 40G est **bloqué par le PMA** (diagnostic complet), et tout est **prêt pour la suite matérielle**.
+
+
+## Tour 140
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 134/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 134 : je vérifie l'état du dépôt après les nombreuses corrections d'état
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git log --oneline -3; echo '--- status ---'; git status --short | head -6; echo '--- en-cours ---'; python3 tools/verifie_en_cours.py 2>&1 | head -2; python3 tools/verifie_etat_a_jour.py 2>&1 | tail -2", "description": "Check the rep … [9 caractères tronqués]`
+
+  ```
+d2284391e A5.4 — roadmap mise a jour : ring 5 noeuds 5/5 en simulation, lien 40G bloque
+c8af1420e A5.4 — l'anneau est boucle : n5 P1 -> n1 P1, la liste [1,2,3,4,5] revient
+d3f9f8ea1 A5.4 — bilan ring 5 noeuds : les 5 controles passent en simulation
+--- status ---
+ M AGENTS.md
+ M docs/methode/panini-nipada.md
+ M tools/docwatch
+ m tools/structures
+--- en-cours ---
+  en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  état · dernier fait d2284391e · dernier état d2284391e
+  ✅ aucun fait commité après le dernier état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 134 : je rejoue le banc 5 nœuds pour confirmer la stabilité du 5/5
+
+- **bash** `{"command": "cd ~/GitHub/FPGA-Stratix-V && ~/iverilog/bin/iverilog -g2012 -o /tmp/tb_ring_5b tb/tb_ring_5b.sv rtl/ring_node.sv 2>&1 | head -3; timeout 120 ~/iverilog/bin/vvp /tmp/tb_ring_5b 2>&1 | tail -8", "description": "Re-run the 5-node ring testbench", "timeoutMs": 200000}`
+
+  ```
+fwd: n1=1 n2=1 n3=1 n4=1 n5=0 | loc n5=1
+ttl0: n1 drop=1
+dst9: n1 drop=1 n2=0 n3=0 n4=1 n5=0
+disc: n1 fwd=4 n2 fwd=3 n3 fwd=3 n4 fwd=2 n5 fwd=1
+r5: cnt=2 done=1 b22=01 b23=02 b24=03 b25=04 b26=05
+lien coupe: n2 fwd=3 n3 fwd=3 n4 fwd=2 n5 fwd=1
+  PASS : ring 5 noeuds (forwarding, TTL, mauvaise destination)
+tb/tb_ring_5b.sv:223: $finish called at 5916000 (1ps)
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 134 : **5/5 confirmé** à la ré-exécution — le banc est stable ; je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/ring5-run2.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"banc\": \"FPGA-Stratix-V/tb/tb_ring_5b.sv (re-execution)\",\n  \"resultat\": {\n    \"forwarding\": \"n1=1 n2=1 n3=1 n4=1 n5=0 | loc n5=1\",\n    \"ttl0\": \" … [2230 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2000 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-ring5-run2.md reports/ring5-run2.json reports/INDEX … [694 caractères tronqués]`

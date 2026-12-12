@@ -24,7 +24,7 @@
 | 17:02 | `cee795bf2` | A5.4 — decouverte : le paquet de type 1 traverse les 5 noeuds | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
 | 17:10 | `178cb87f3` | A5.4 — controle negatif lien coupe : PASS | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
 | 17:14 | `d3f9f8ea1` | A5.4 — bilan ring 5 noeuds : les 5 controles passent en simulation | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
-| 17:21 | `444a41e61` | A5.4 — roadmap mise a jour : ring 5 noeuds 5/5 en simulation, lien 40G bloque | `en-cours.md`, `roadmap.md`, `README.md` (+9) |
+| 17:21 | `d2284391e` | A5.4 — roadmap mise a jour : ring 5 noeuds 5/5 en simulation, lien 40G bloque | `en-cours.md`, `roadmap.md`, `README.md` (+9) |
 
 ## Sessions actives ce jour
 

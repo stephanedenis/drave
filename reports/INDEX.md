@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1019 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1020 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -916,6 +916,7 @@
 | [rapport-ring5-bilan.md](rapport-ring5-bilan.md) | Bilan ring 5 nœuds : les 5 contrôles passent en simulation |
 | [rapport-ring5-decouverte.md](rapport-ring5-decouverte.md) | Découverte : le paquet de type 1 traverse les 5 nœuds |
 | [rapport-ring5-pass.md](rapport-ring5-pass.md) | Ring 5 nœuds : **PASS** (forwarding, TTL, mauvaise destination) |
+| [rapport-ring5-run2.md](rapport-ring5-run2.md) | Ring 5 nœuds : 5/5 **reproductible** (ré-exécution) |
 | [rapport-ring5-sim.md](rapport-ring5-sim.md) | Banc 5 nœuds en anneau : 3/5 contrôles passent |
 | [rapport-robustesse-produit.md](rapport-robustesse-produit.md) | B13 — la robustesse du produit : un surrogate ne plante plus, une entrée non-str est refusée |
 | [rapport-robustesse-semaine.md](rapport-robustesse-semaine.md) | J11.3 — les 50 textes libres : 0 plantage, 50/50 au schéma v2, 115 chevauchements en `alternative`, 0 en `filtrer` |

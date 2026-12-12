@@ -99,7 +99,7 @@
 | 17:10 | `178cb87f3` | A5.4 — controle negatif lien coupe : PASS |
 | 17:14 | `d3f9f8ea1` | A5.4 — bilan ring 5 noeuds : les 5 controles passent en simulation |
 | 17:17 | `c8af1420e` | A5.4 — l'anneau est boucle : n5 P1 -> n1 P1, la liste [1,2,3,4,5] revient |
-| 17:21 | `444a41e61` | A5.4 — roadmap mise a jour : ring 5 noeuds 5/5 en simulation, lien 40G bloque |
+| 17:21 | `d2284391e` | A5.4 — roadmap mise a jour : ring 5 noeuds 5/5 en simulation, lien 40G bloque |
 
 ## Le récit de la journée (écrit à la main)
 
