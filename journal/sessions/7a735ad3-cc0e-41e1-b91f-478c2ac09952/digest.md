@@ -29212,3 +29212,170 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-deux-ports-3.md reports/deux-ports-3.json reports/I … [1146 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 784c2e62f] A5.4 — design 2 ports bloque par l'horloge : R5/R6 illegaux comme entree fabric
+ 16 files changed, 342 insertions(+), 25 deletions(-)
+ create mode 100644 reports/deux-ports-3.json
+ create mode 100644 reports/rapport-deux-ports-3.md
+784c2e62f A5.4 — design 2 ports bloque par l'horloge : R5/R6 illegaux comme entree fabric
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 187 : **le design 2 ports est bloqué par l'horloge** — R5/R6 sont illégaux comme entrée fabric
+
+**Ce que j'ai monté** : 2 ports complets — deux instances `e40`, **une seule** instanciation `u_e40` avec les ports `_b` (le module contient déjà les deux), **second contrôleur** `alt_e40_e_reco` (mgmt en tie-off), refclk QSFP0 sur `R5/R6`.
+
+**Le résultat** :
+- **map OK** (0 erreur) ;
+- **fit en échec** : **`Can't place node "CLK_QSFP0" -- illegal location assignment PIN_R6`** (puis `PIN_R5`), et en cascade `Can't fit design in device`.
+
+**Ce que cela dit** :
+- les broches **`R5/R6`** (`REFCLK2R` de `GXB_R1`) sont dans la base de broches du **die** mais **ne peuvent pas être assignées** comme **entrée d'horloge fabric** sur ce package ;
+- le refclk **`T7/T6`** (B2R) ne peut **pas** alimenter la bank R1 (l'erreur `REFIQCLK0` d'avant) ;
+- donc **le refclk de QSFP0 n'est pas utilisable en l'état**.
+
+**Le verdict** : le **design 2 ports est infaisable** avec l'horloge disponible — et comme un **nœud de ring a besoin de 2 ports**, **le ring 2 ports par carte est bloqué par l'horloge**. Le design **1 port est restauré et refit** (0 erreur).
+
+**Deux voies** :
+
+- **A. Trouver une horloge utilisable pour QSFP0** : regarder le **schéma de la carte** (quelle horloge arrive sur QSFP0 ?) et/ou la programmation de l'**IDT8NxQ001**. Si une horloge arrive sur une broche utilisable, le 2 ports redevient possible.
+- **B. Accepter 1 port par carte** : le ring 5 nœuds reste **validé en simulation (7/7)**, mais ne pourra pas être porté sur 4 cartes.
+
+**Et le geste physique MPO** reste ce qui débloque le lien 40G lui-même.
+
+Dis-moi si tu peux regarder le **schéma** (horloge de QSFP0), ou si on acte l'**option B**.
+
+
+## Tour 196
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 188/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 188 : je teste **la légalité de R6/R5 seule** (entrée d'horloge + compteur, standard LVDS) sur le design 1 port
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && cp ring_top.v ring_top_1p_v2.v.bak && cp ring_top.qsf ring_top_1p_v2.qsf.bak && python3 - <<'PY'\nimport pathlib\np = pathlib.Path(\"ring_top.v\"); t = p.read_text()\nt = t.replace(\"    input  wire [3:0] RX,         // QSFP1 RX : K2/H2/F2/D2\",\n              \"   … [941 caractères tronqués]`
+
+  ```
+test pin OK
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Error (171016): Can't place node "CLK_QSFP0" -- illegal location assignment PIN_R6 File: /home/stephane/fpga-work/e40/ring_top.v Line: 6
+Error (11802): Can't fit design in device. Modify your design to reduce resources, or choose a larger device. The Intel FPGA Knowledge Database contains many articles with specific details on how to resolve this error. Visit the Knowledge Database at https://www.altera.com/support/support-resources/knowledge-base/search.html and search for this specific error message number.
+Error: Quartus Prime Fitter was unsuccessful. 2 errors, 2 warnings
+    Error: Peak virtual memory: 915 megabytes
+  ```
+
+### 🤖 Assistant
+
+⏵ R6/R5 est **illégal même en LVDS** — je teste s'il est au moins **utilisable en donnée** (pin bondé ou non)
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && python3 - <<'PY'\nimport pathlib\np = pathlib.Path(\"ring_top.v\"); t = p.read_text()\nt = t.replace(\"    reg  [6:0] cnt0;\\n    always @(posedge CLK_QSFP0) cnt0 <= cnt0 + 7'd1;\",\n              \"    reg  [6:0] cnt0;\\n    always @(posedge CLK_125M) cnt0 <= {cnt … [395 caractères tronqués]`
+
+  ```
+data test OK
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Error (171016): Can't place node "CLK_QSFP0" -- illegal location assignment PIN_R6 File: /home/stephane/fpga-work/e40/ring_top.v Line: 6
+Error (11802): Can't fit design in device. Modify your design to reduce resources, or choose a larger device. The Intel FPGA Knowledge Database contains many articles with specific details on how to resolve this error. Visit the Knowledge Database at https://www.altera.com/support/support-resources/knowledge-base/search.html and search for this specific error message number.
+Error: Quartus Prime Fitter was unsuccessful. 2 errors, 2 warnings
+    Error: Peak virtual memory: 918 megabytes
+  ```
+
+### 🤖 Assistant
+
+⏵ R6/R5 est illégal **même en donnée** — la broche n'est pas bondée sur ce package. Je reviens au 1 port et je consigne
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && cp ring_top_1p_v2.v.bak ring_top.v && cp ring_top_1p_v2.qsf.bak ring_top.qsf && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; rm -rf output_files db incremental_db; timeout 300 quartus_map ring_top 2>&1 | grep -iE 'Error' | head -2; timeout 2 … [358 caractères tronqués]`
+
+  ```
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+6cf33033965ddaef6510296b8e194eee  ring_top.svf
+  ```
+
+### 🤖 Assistant
+
+⏵ Je teste l'autre refclk de la bank R1 : **N7/N6** (`REFCLK3R`) — est-il bondé ?
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && cp ring_top.v ring_top_1p_v3.v.bak && cp ring_top.qsf ring_top_1p_v3.qsf.bak && python3 - <<'PY'\nimport pathlib\np = pathlib.Path(\"ring_top.v\"); t = p.read_text()\nt = t.replace(\"    input  wire [3:0] RX,         // QSFP1 RX : K2/H2/F2/D2\",\n              \"   … [936 caractères tronqués]`
+
+  ```
+test N7/N6 OK
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Error (169291): Differential input pin CLK_QSFP0 is assigned to location N7(PAD_622). However, the pin location does not support differential input. File: /home/stephane/fpga-work/e40/ring_top.v Line: 6
+Error (11802): Can't fit design in device. Modify your design to reduce resources, or choose a larger device. The Intel FPGA Knowledge Database contains many articles with specific details on how to resolve this error. Visit the Knowledge Database at https://www.altera.com/support/support-resources/knowledge-base/search.html and search for this specific error message number.
+Error: Quartus Prime Fitter was unsuccessful. 2 errors, 4 warnings
+    Error: Peak virtual memory: 920 megabytes
+  ```
+
+### 🤖 Assistant
+
+⏵ **N7 est bondé** mais pas différentiel (`PAD_622`) — je teste en **single-ended**
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && sed -i '/PIN_N6 -to \"CLK_QSFP0(n)\"/d; s/set_instance_assignment -name IO_STANDARD LVDS -to CLK_QSFP0/set_instance_assignment -name IO_STANDARD \"LVCMOS25\" -to CLK_QSFP0/' ring_top.qsf && grep -n 'CLK_QSFP0' ring_top.qsf | head -3; rm -rf output_files db incremen … [297 caractères tronqués]`
+
+  ```
+84:set_location_assignment PIN_N7 -to CLK_QSFP0
+85:set_instance_assignment -name IO_STANDARD "LVCMOS25" -to CLK_QSFP0
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Error (169216): I/O standard assignment 'LVCMOS25' to pin CLK_QSFP0 is not supported by the device. The name 'LVCMOS25' is not a valid I/O standard name. File: /home/stephane/fpga-work/e40/ring_top.v Line: 6
+Error (11802): Can't fit design in device. Modify your design to reduce resources, or choose a larger device. The Intel FPGA Knowledge Database contains many articles with specific details on how to resolve this error. Visit the Knowledge Database at https://www.altera.com/support/support-resources/knowledge-base/search.html and search for this specific error message number.
+Error: Quartus Prime Fitter was unsuccessful. 2 errors, 4 warnings
+    Error: Peak v
+… [28 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Le standard s'appelle `"2.5 V"` sur Stratix V — je corrige et reteste N7
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && sed -i 's/set_instance_assignment -name IO_STANDARD \"LVCMOS25\" -to CLK_QSFP0/set_instance_assignment -name IO_STANDARD \"2.5 V\" -to CLK_QSFP0/' ring_top.qsf && grep -n 'CLK_QSFP0' ring_top.qsf | head -2; rm -rf output_files db incremental_db; source ~/GitHub/FPG … [271 caractères tronqués]`
+
+  ```
+84:set_location_assignment PIN_N7 -to CLK_QSFP0
+85:set_instance_assignment -name IO_STANDARD "2.5 V" -to CLK_QSFP0
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info (170137): Fitter placement was successful
+Info (334004): Delay annotation completed successfully
+Info (334004): Delay annotation completed successfully
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+  ```
+
+### 🤖 Assistant
+
+⏵ **N7 est utilisable en single-ended** (fit OK, `PAD_622`) — la piste QSFP0 refclk revit. Je restaure et consigne
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && cp ring_top_1p_v3.v.bak ring_top.v && cp ring_top_1p_v3.qsf.bak ring_top.qsf && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; rm -rf output_files db incremental_db; timeout 300 quartus_map ring_top 2>&1 | grep -iE 'Error' | head -2; timeout 2 … [2983 caractères tronqués]`
+
+  ```
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+c30aa935051e946b832afadcdf5837d5  ring_top.svf
+docs OK
+  en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-pin-n7.md reports/pin-n7.json reports/INDEX.md docs … [771 caractères tronqués]`

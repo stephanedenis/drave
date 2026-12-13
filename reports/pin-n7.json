@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-12",
+  "tests": {
+    "R6/R5 (REFCLK2R, differentiel)": "ILLEGAL en horloge ET en donnee -> non bonde",
+    "N7/N6 (REFCLK3R, differentiel)": "N7 (PAD_622) ne supporte PAS le differentiel",
+    "N7 seul (single-ended, 2.5 V)": "FIT OK : N7 est bonde et utilisable en entree single-ended"
+  },
+  "constat": "N7 est un pin reel et utilisable en single-ended ; N6/N7 en differentiel est refuse ; R5/R6 n'est pas bonde",
+  "interpretation": "le refclk de QSFP0 pourrait passer par N7 en single-ended, a condition que l'IP alt_e40 accepte un refclk single-ended (a tester)",
+  "reserves": ["N7 est en 2.5 V, pas en PCML differentiel", "le 644 MHz en LVCMOS single-ended est exigeant", "le 2 ports complet reste a tester avec N7"],
+  "suite": "tenter le design 2 ports avec CLK_QSFP0 sur N7 single-ended"
+}

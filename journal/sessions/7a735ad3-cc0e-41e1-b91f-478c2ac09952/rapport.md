@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 58.8 h |
-| Tours | 195 |
-| Messages | 1627 |
-| Appels d'outils | 1267 |
+| Durée | 59.4 h |
+| Tours | 196 |
+| Messages | 1637 |
+| Appels d'outils | 1275 |
 | Fichiers touchés | 15 |
-| Commandes | 1158 |
+| Commandes | 1166 |
 | Sous-agents | 0 |
-| Commits | 248 |
+| Commits | 249 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -423,6 +423,8 @@
 **Tour 194** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 195** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 196** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -6315,7 +6317,46 @@ Je poursuis sur le second contrôleur au prochain round.
 
 **Synthèse produite :**
 
-⏵ R5/R6 sont **illégaux** pour `CLK_QSFP0` — le refclk de QSFP0 n'est pas utilisable en entrée fabric. Je consigne
+⏵ Round 187 : **le design 2 ports est bloqué par l'horloge** — R5/R6 sont illégaux comme entrée fabric
+
+**Ce que j'ai monté** : 2 ports complets — deux instances `e40`, **une seule** instanciation `u_e40` avec les ports `_b` (le module contient déjà les deux), **second contrôleur** `alt_e40_e_reco` (mgmt en tie-off), refclk QSFP0 sur `R5/R6`.
+
+**Le résultat** :
+- **map OK** (0 erreur) ;
+- **fit en échec** : **`Can't place node "CLK_QSFP0" -- illegal location assignment PIN_R6`** (puis `PIN_R5`), et en cascade `Can't fit design in device`.
+
+**Ce que cela dit** :
+- les broches **`R5/R6`** (`REFCLK2R` de `GXB_R1`) sont dans la base de broches du **die** mais **ne peuvent pas être assignées** comme **entrée d'horloge fabric** sur ce package ;
+- le refclk **`T7/T6`** (B2R) ne peut **pas** alimenter la bank R1 (l'erreur `REFIQCLK0` d'avant) ;
+- donc **le refclk de QSFP0 n'est pas utilisable en l'état**.
+
+**Le verdict** : le **design 2 ports est infaisable** avec l'horloge disponible — et comme un **nœud de ring a besoin de 2 ports**, **le ring 2 ports par carte est bloqué par l'horloge**. Le design **1 port est restauré et refit** (0 erreur).
+
+**Deux voies** :
+
+- **A. Trouver une horloge utilisable pour QSFP0** : regarder le **schéma de la carte** (quelle horloge arrive sur QSFP0 ?) et/ou la programmation de l'**IDT8NxQ001**. Si une horloge arrive sur une broche utilisable, le 2 ports redevient possible.
+- **B. Accepter 1 port par carte** : le ring 5 nœuds reste **validé en simulation (7/7)**, mais ne pourra pas être porté sur 4 cartes.
+
+**Et le geste physique MPO** reste ce qui débloque le lien 40G lui-même.
+
+Dis-moi si tu peux regarder le **schéma** (horloge de QSFP0), ou si on acte l'**option B**.
+
+### Tour 196 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*8 appels d'outils.* Actions notables :
+
+- bash — Test the R6/R5 pin legality as a clock input
+- bash — Test the pin as a data input
+- bash — Restore the single-port design
+- bash — Test the N7/N6 pin availability
+- bash — Test N7 as a single-ended input
+- bash — Retry N7 with the 2.5 V standard
+- bash — Restore the design, write the N7 finding and update the state
+- bash — Commit the N7 finding
+
+**Synthèse produite :**
+
+⏵ **N7 est utilisable en single-ended** (fit OK, `PAD_622`) — la piste QSFP0 refclk revit. Je restaure et consigne
 
 ## 3. Travail accompli
 
@@ -6381,7 +6422,7 @@ Je poursuis sur le second contrôleur au prochain round.
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 1118 autres
+- … et 1126 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -6509,7 +6550,7 @@ Je poursuis sur le second contrôleur au prochain round.
 
 ## 5. Erreurs rencontrées
 
-39 sorties en erreur ou divergentes. Les premières :
+43 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : total 28 -rw-r--r--. 1 stephane stephane 22400 10 déc 12:17 MANIFEST.md drwxr-xr-x. 1 stephane stephane    80  7 déc 15:18 cf85b524-9eaf-4fb6-9f6c-60e20a95c9bb drwxr-xr-x. 1 stephane stephane    80  7
 - **T1** : journal/sessions/72a69edf-037e-434b-9984-2b553012cf81: total 1808 drwxr-xr-x. 1 stephane stephane      80  7 déc 10:18 . drwxr-xr-x. 1 stephane stephane   22552  7 déc 15:17 .. -rw-r--r--. 1 stephane 
@@ -6774,6 +6815,7 @@ Je poursuis sur le second contrôleur au prochain round.
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
