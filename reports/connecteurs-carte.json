@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-13",
+  "sources": ["https://retrocorelabs.github.io/nd-120/Verilog/fpga/azure-x930613/index.html", "https://raw.githubusercontent.com/ruurdk/storey-peak/main/BOM.md"],
+  "carte": "X930613-001 (Storey Peak, Catapult v2)",
+  "connecteurs": {
+    "J3": "USB (interne)",
+    "J5": "JTAG (header)",
+    "J4": "PCIe x16 (2 x8 bifurques)",
+    "CN1": "USB (externe)",
+    "JP1": "jumpers (usage inconnu)",
+    "XCVR1": "cage QSFP+ 40G (I2C 0x50)",
+    "XCVR2": "cage QSFP+ 40G (I2C 0x50)"
+  },
+  "aiguillage_usb": "U75 = TI TS3USB221 (USB 2.0 1:2 mux/demux) : choisit entre J3 (interne) et CN1 (externe) pour le FT232H U3",
+  "consequence": "si l'aiguillage est positionne sur CN1, le FT232H n'apparait PAS sur le J3 interne -> la carte est invisible sur le bus USB du rig (aucun TAP JTAG)",
+  "piste": "les 2 cartes muettes (1-3.2, 1-3.3) peuvent avoir l'aiguillage sur CN1 ou le jumper JP1 dans la mauvaise position, ou un cable USB defaillant",
+  "reserves": ["le role exact de JP1 n'est pas documente", "le sens de SEL du TS3USB221 n'est pas documente (S=0/1)", "aucun acces physique depuis l'agent"],
+  "suite": "verifier JP1 et l'aiguillage U75 sur les 2 cartes muettes ; sinon utiliser le header J5 avec un programmateur JTAG externe"
+}

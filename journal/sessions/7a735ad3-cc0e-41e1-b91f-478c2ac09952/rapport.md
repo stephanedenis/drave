@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 71.6 h |
-| Tours | 209 |
-| Messages | 1727 |
-| Appels d'outils | 1335 |
+| Durée | 77.1 h |
+| Tours | 212 |
+| Messages | 1748 |
+| Appels d'outils | 1349 |
 | Fichiers touchés | 15 |
-| Commandes | 1215 |
+| Commandes | 1224 |
 | Sous-agents | 0 |
-| Commits | 259 |
+| Commits | 260 |
 | Compactages de contexte | 4 |
 
 ## Objectifs déclarés
@@ -38,6 +38,8 @@
 - **block** — Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise d
 … [90 caractères tronqués]
 - **resume** — Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise d
+… [90 caractères tronqués]
+- **block** — Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise d
 … [90 caractères tronqués]
 
 ## 1. Ce qui a été demandé
@@ -459,6 +461,12 @@
 **Tour 208** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 209** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 210** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 211** — le gros connecteur usb est fragile ou les cables ont des problèmes . que sais-tu sue les petits connecteurs sur la carte fpga
+
+**Tour 212** — cherche sur internet il semble y avoir un connecteur jtag et un autre série jst
 
 ## 2. Déroulé, étape par étape
 
@@ -6875,7 +6883,138 @@ Sans le lien, l'intégration du `ring_chan` ne serait mesurable que en boucle lo
 
 **Synthèse produite :**
 
-⏵ Round 198 : je consigne l'interface `ring_chan` ↔ `l4` (intégration directe, sans adaptateur)
+⏵ Round 198 : **l'interface `ring_chan` ↔ `l4` est exacte** — consigné et committé (`ffc30b864`)
+
+**Ce qui est acquis** : le module `ring_chan` (hors dépôt, `rtl/ring_node.sv`) expose **exactement** les signaux du MAC :
+
+- `rx_data[255:0]`, `rx_empty[4:0]`, `rx_sop`, `rx_eop`, `rx_valid` → **`l4_rx_*`** ;
+- `tx_data[255:0]`, `tx_empty[4:0]`, `tx_sop`, `tx_eop`, `tx_valid`, `tx_ready` → **`l4_tx_*`** ;
+- les compteurs `cnt_fwd`/`cnt_drop`/`cnt_local`/`cnt_bad`.
+
+**Aucun adaptateur à écrire.** Et la trame est déjà définie (`0x88B5`, `src_node`/`dst_node`/`ttl`/`hop`/`seq`), avec store-and-forward, décision sur le premier beat, `ttl-1`, consommation locale et jet — ce que la **simulation exerce en 7/7**.
+
+**C'est le morceau le plus incertain du portage qui disparaît.** Il ne reste qu'à instancier un `ring_chan` sur le `l4` et exposer les 4 compteurs dans le statut.
+
+**Mais l'état matériel n'a pas bougé** :
+- **2 JTAG sur 4** (`1-3.2`, `1-3.3` toujours injoignables) ;
+- **NIC** : `carrier 0` sur les deux ports ;
+- la voie 1 est **éteinte des deux côtés** depuis ta correction.
+
+**Et la limite de fond** : avec **un port par carte**, un `ring_chan` **boucle** le port sur lui-même — il ne fait pas un ring. Il en faut **deux**.
+
+**Ce dont j'ai besoin pour continuer** :
+1. **Rebrancher les 2 JTAG** ;
+2. **Un DAC ou un module avec CDR** ;
+3. **haut/bas = QSFP0 ou QSFP1 ?**
+
+Sans ça, je ne peux plus rien mesurer de neuf — seulement écrire du code qui n'aura pas de lien pour l'exercer.
+
+### Tour 210 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*5 appels d'outils.* Actions notables :
+
+- bash — Final hardware state check
+- get_goal
+- bash — Read the roadmap never-waiting queue
+- bash — Read the never-waiting queue contents
+- update_goal
+
+**Synthèse produite :**
+
+\## Le point
+
+**A5.4 est bloqué par le matériel**, et la roadmap le classe déjà elle-même en « bloqué, nommé ». Tout ce qui était faisable en logiciel l'a été, mesuré et committé.
+
+\### Ce qui est acquis
+
+**Ring 5 nœuds — 7/7 en simulation** (banc `tb_ring_5b.sv`) : forwarding, découverte `[1,2,3,4,5]`, TTL, mauvaise destination, anneau bouclé, lien coupé, consommation n1.
+
+**Design FPGA** : lecture de statut fiable, I2C des deux cages, **`l4_tx`/`l4_rx` exportés**, et — le résultat le plus utile de ces derniers rounds — le module **`ring_chan` correspond exactement** au `l4` du MAC (mêmes signaux, même largeur 256 bits). **Aucun adaptateur à écrire** : l'intégration du ring est directe.
+
+**Mesures** : les 4 cartes cartographiées, les voies optiques du NIC lues une par une, le self-test du NIC, le `dmesg` du driver.
+
+\### Les trois blocages, et ce que j'ai essayé
+
+**1. Deux adaptateurs JTAG ont disparu.** `lsusb` ne montre que `1-3.1` et `1-3.4` ; les cartes **1-3.2** et **1-3.3** répondent `no device found ... at bus location 1-3.2`. Je n'ai **pas** de moyen logiciel de les récupérer.
+
+**2. Le lien 40G ne verrouille pas.** Après tes deux corrections de câblage :
+- `p6p1` : ch1 **−40**, ch2 −22,8, ch3 −22,6, ch4 −16,6 ;
+- `p6p2` : ch1 **−40**, ch2 −22,5, ch3 −22,6, ch4 −18,4.
+
+**La voie 1 est éteinte des deux côtés** — et elle était à **−4,7 dBm** sur `p6p2` avant ta dernière correction. `carrier 0`. Le driver `mlx4` est **propre**, le self-test échoue **uniquement** sur `Link Test` (loopback, registre, speed, interrupt passent), et les modules déclarent **`No CDR in TX/RX`**.
+
+**Essayé sans succès** : inversion de l'ordre des voies, export du client Avalon-ST, `ethtool -s` (forçage 40G), bascule down/up.
+
+**3. Le ring 2 ports est infaisable sur cette carte.** Deux erreurs du fitter : les canaux QSFP0 et QSFP1 sont dans le **même triplet de transceiver** (deux contrôleurs de reconfiguration interdits) et le **refclk de QSFP0 n'est pas un refclk HSSI** (`R5/R6` non bondé, `N7` une `DIFFIO`).
+
+\### Ce qu'il me faut de toi
+
+1. **Rebrancher les deux adaptateurs JTAG** des cartes 1-3.2 et 1-3.3.
+2. **Un DAC 40G passif** ou un **module SR4 avec CDR** — c'est le test qui tranche entre optique et FPGA/NIC.
+3. **La réponse** : le port du **haut** d'une carte, c'est `QSFP0` ou `QSFP1` ? Mon design ne pilote que `QSFP1`.
+
+**Et une décision de fond** : le ring à 2 ports par carte **ne peut pas** être porté sur cette carte. Soit tu as une **autre carte** avec deux ports in
+… [313 caractères tronqués]
+
+### Tour 211 — le gros connecteur usb est fragile ou les cables ont des problèmes . que sais-tu sue les petits connecteurs sur la carte … [5 caractères tronqués]
+
+*4 appels d'outils.* Actions notables :
+
+- bash — Look up the board connectors in the docs
+- bash — Look up the board connectors in the FPGA repo doc
+- bash — Read the JTAG and USB pitfalls sections
+- bash — Read the IO and observed-state sections
+
+**Synthèse produite :**
+
+⏵ **Le JTAG de chaque carte EST son FT232H embarqué sur le USB-B** — donc les 4 FTDI du rig sont les 4 cartes
+
+\## Ce que la doc établit
+
+D'après `docs/carte-storey-peak.md` (§3, §5) :
+
+- **« Pas de USB-Blaster »** : la carte utilise son **FTDI FT232H embarqué sur un connecteur USB-B** (sur un bracket).
+- Ce même FT232H sert à **JTAG / UART / I2C / SPI**.
+- **Aucun connecteur JTAG séparé n'est documenté** — et aucun « petit connecteur » de debug n'apparaît dans la fiche.
+
+Les connecteurs listés sur la carte sont : **USB-B** (FT232H), **PCIe x16**, **2 × QSFP+**, **DIMM DDR3 240 broches**. C'est tout.
+
+**Donc** : les **4 FT232H** que le rig voit (`1-3.1` à `1-3.4`) sont **les 4 cartes elles-mêmes**, pas des adaptateurs externes. Et **les 2 qui ont disparu sont les 2 cartes dont le lien USB ne s'énumère plus** — c'est-à-dire **leur USB-B ou leur câble**, exactement ce que tu soupçonnes.
+
+\## Sur « les petits connecteurs »
+
+**Je n'ai pas d'information** dans la session ni dans la doc sur un petit connecteur de la carte. Si tu parles d'un **header JTAG 10 broches** ou d'un connecteur de debug, il **n'est pas documenté** dans ce que j'ai — je ne vais pas inventer sa broche.
+
+\## Ce que la doc dit des pièges USB (utile ici)
+
+Le §7 rapporte un cas réel : `device descriptor read/64, error -71` (`EPROTO`), avec trois causes par ordre de probabilité :
+
+1. **câble « charge seule »** (sans D+/D−) — le plus fréquent ;
+2. **port hôte défectueux** ou façade mal câblée ;
+3. **FT232H non alimenté / en reset**.
+
+Le diagnostic recommandé : `tools/host_check.sh`, puis `journalctl -k -f` pendant un **débranchement/rebranchement**, en essayant **un autre câble** et un **port USB 2.0 arrière**.
+
+\## Ce que je te suggère, concrètement
+
+1. **Échange les câbles USB** des deux cartes muettes (`1-3.2`, `1-3.3`) avec ceux des deux qui marchent — si les muettes reviennent, c'est le **câble**.
+2. **Débranche/rebranche** le USB-B de chaque carte muette en surveillant `journalctl -k -f` sur le rig — si tu vois `-71`, c'est le **contact** ou le **câble**, pas la carte.
+3. Si une carte reste muette **avec un câble et un port connus bons** → c'est son **FT232H** ou son **USB-B** qui est en cause.
+
+**Attention** : ces 4 liens USB sont **le seul accès JTAG** aux cartes. Sans eux, je ne peux ni programmer ni lire les cartes muettes — c'est bien le verrou actuel.
+
+### Tour 212 — cherche sur internet il semble y avoir un connecteur jtag et un autre série jst
+
+*5 appels d'outils.* Actions notables :
+
+- web_search
+- web_fetch
+- bash — Write the board connectors finding
+- bash — Commit the board connectors finding
+
+**Synthèse produite :**
+
+⏵ **Confirmé par le BOM communautaire** : la carte a **J5 = JTAG**, **J3 = USB interne**, **CN1 = USB externe**, et le **TS3USB221 (U75)** qui **aiguille** le FT232H entre les deux
 
 ## 3. Travail accompli
 
@@ -6941,7 +7080,7 @@ Sans le lien, l'intégration du `ring_chan` ne serait mesurable que en boucle lo
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 1175 autres
+- … et 1184 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -7347,5 +7486,6 @@ Sans le lien, l'intégration du `ring_chan` ne serait mesurable que en boucle lo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && git add docs/pilotage/roadmap.md docs/pilotage/en-cours.md && git diff --cached --check; echo "[check $?]"
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 
