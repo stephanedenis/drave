@@ -1,6 +1,6 @@
 # Index des fiches de reports/
 
-> **Généré** par `tools/index_reports.py` — **1032 fiches**. Les fichiers
+> **Généré** par `tools/index_reports.py` — **1033 fiches**. Les fichiers
 > d'infrastructure (`README.md`, `INDEX.md`, `historique-*`) sont exclus du tableau ;
 > la page d'état, elle, compte tous les `.md` de `reports/`.
 
@@ -981,6 +981,7 @@
 | [rapport-status-read.md](rapport-status-read.md) | Le bus status répond : `0x00E01400` (adresses 0, 6, 7) |
 | [rapport-status-rtl.md](rapport-status-rtl.md) | Le RTL du bus `status` est introuvable (IP chiffrée) |
 | [rapport-status-timing.md](rapport-status-timing.md) | Timing corrigé : `status_read` maintenu → même `0x00E01400` |
+| [rapport-statut-fiable.md](rapport-statut-fiable.md) | Statut enfin fiable : 1-3.2 et 1-3.3 saines, 1-3.1 TX mort |
 | [rapport-statut-stable.md](rapport-statut-stable.md) | Statut e40 lu (1-3.1) : `0xA5A50004`, `tls = 0`, `lf = 1` — les deux cartes sans PLL TX |
 | [rapport-svf-identique.md](rapport-svf-identique.md) | Le SVF programmé sur 1-3.3/1-3.4 est identique au bitstream local |
 | [rapport-synthese-40g.md](rapport-synthese-40g.md) | Synthèse 40G : logiciel validé de bout en bout, verrou matériel identifié |

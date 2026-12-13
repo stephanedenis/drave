@@ -26608,3 +26608,200 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-re-test-132.md reports/re-test-132.json reports/IND … [723 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 053cae0b2] A5.4 — 1-3.2 : tx_lanes_stable=1 (contre 0 sur 1-3.1)
+ 16 files changed, 95 insertions(+), 23 deletions(-)
+ create mode 100644 reports/rapport-re-test-132.md
+ create mode 100644 reports/re-test-132.json
+053cae0b2 A5.4 — 1-3.2 : tx_lanes_stable=1 (contre 0 sur 1-3.1)
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 172 : **premier signe matériel** — 1-3.2 a un TX stable, 1-3.1 non
+
+**Ce que je viens de mesurer** (même design sur les deux cartes) :
+
+| carte | statut | `tx_lanes_stable` | `lanes_deskewed` | `local_fault` |
+|---|---|---|---|---|
+| **1-3.1** | `0xA5A50004` | **0** | 0 | 1 |
+| **1-3.2** | `0xA5A50006` | **1** | 0 | 1 |
+
+**C'est la première différence réelle entre les cartes** : le TX démarre sur **1-3.2** mais pas sur **1-3.1**. La carte **1-3.1** (ou son horloge) est donc **suspecte**.
+
+**Ce que je viens de faire** : j'ai **reprogrammé 1-3.2** avec le design courant. Elle est prête à émettre.
+
+**Ce que tu peux faire, dans l'ordre** :
+
+1. **Où est branché le câble 40G ?** Sur quelle carte (l'étiquette à côté), et dans quel cage : **QSFP0** ou **QSFP1** ? Décris-moi ce que tu vois.
+2. **Si le câble est sur 1-3.1** (la carte qui ne démarre pas), débranche-le et mets-le sur **1-3.2**, dans le cage **QSFP1** — c'est celui que le design utilise (broches de la banque B2R).
+3. **Dis-moi ce qui est écrit sur les deux modules** (modèle, « AOC » ou « DAC », longueur).
+
+**Ce que je mesurerai derrière** : je relis le statut. Si `lanes_deskewed` passe à **1** et `local_fault` à **0**, le lien RX est aligné — et on saura que la carte 1-3.2 émet correctement.
+
+Dis-moi ce que tu vois (carte + cage + modules), et je relance la mesure immédiatement.
+
+
+## Tour 181
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 173/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 173 : je programme les **quatre cartes** avec le design courant et je cartographie leur statut
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 900 ssh rig 'for loc in 1-3.1 1-3.2 1-3.3 1-3.4; do printf \"$loc prog: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location $loc\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap au … [470 caractères tronqués]`
+
+  ```
+1-3.1 prog: programmed successfully
+1-3.2 prog: programmed successfully
+1-3.3 prog: programmed successfully
+1-3.4 prog: programmed successfully
+1-3.1: VIR 8 = a5a50004
+1-3.2: VIR 8 = a5a50006
+1-3.3: VIR 8 = a5a50002
+1-3.4: VIR 8 = a5a50006
+  ```
+
+### 🤖 Assistant
+
+⏵ **Résultat majeur** : après reprogrammation, les **quatre cartes** donnent un statut valide — et **1-3.3 a `local_fault=0`**. Je re-lis pour vérifier la stabilité
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && sleep 8; timeout 600 ssh rig 'for loc in 1-3.1 1-3.2 1-3.3 1-3.4; do printf \"$loc: \"; timeout 200 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location $loc\" -f /tmp/read2.cfg 2>&1 | grep -E \"VIR 8\" | head -1; done' 2>&1; echo … [339 caractères tronqués]`
+
+  ```
+1-3.1: VIR 8 = 00e01400
+1-3.2: VIR 8 = 00e01400
+1-3.3: VIR 8 = 00e01400
+1-3.4: VIR 8 = 00e01400
+=== decodage ===
+1-3.1 deskewed 0 tx_stable 0 local_fault 1 remote_fault 0 busy 0
+1-3.2 deskewed 0 tx_stable 1 local_fault 1 remote_fault 0 busy 0
+1-3.3 deskewed 0 tx_stable 1 local_fault 0 remote_fault 0 busy 0
+1-3.4 deskewed 0 tx_stable 1 local_fault 1 remote_fault 0 busy 0
+  ```
+
+### 🤖 Assistant
+
+⏵ Attention : la **relecture** donne `0x00E01400` partout — le VJTAG n'est fiable qu'une fois. Je teste la répétabilité dans une même session
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/read3.cfg <<'EOF'\nadapter speed 2000\ntransport select jtag\njtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\ninit\nfor {set i 0} {$i < 3} {incr i} {\n  irscan auto0.tap 0x00E\n  drscan auto0.tap 5 8\n  irscan aut … [456 caractères tronqués]`
+
+  ```
+=== 1-3.1 ===
+lecture 0 : 00e01400
+lecture 1 : 00e01400
+lecture 2 : 00e01400
+=== 1-3.3 ===
+lecture 0 : 00e01400
+lecture 1 : 00e01400
+lecture 2 : 00e01400
+  ```
+
+### 🤖 Assistant
+
+⏵ Le VIR 8 est **shadowé** (seule la 1re lecture après programmation est fiable). Je déplace le statut sur le VIR 9 (non shadowé), rebuild et relecture
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && grep -n 'vj_status' ring_top.v | head -4; sed -n '18,25p' ring_top.v", "description": "Read the current VJTAG mux"}`
+
+  ```
+18:    wire [31:0] vj_status = (vj_ir == 2'd1) ? st_val[0] :
+26:        if (vj_cdr)          vj_sr <= vj_status;
+    wire [31:0] vj_status = (vj_ir == 2'd1) ? st_val[0] :
+                        (vj_ir == 2'd2) ? st_val[1] :
+                        (vj_ir == 2'd3) ? st_val[3] :
+                        {16'hA5A5, 11'b0, reconfig_busy, remote_fault, local_fault, tx_lanes_stable, lanes_deskewed};
+    wire [1:0]  vj_ir;
+    wire        vj_tck, vj_tdi, vj_tdo, vj_cdr, vj_sdr;
+    reg  [31:0] vj_sr;
+    always @(posedge vj_tck) begin
+  ```
+
+### 🤖 Assistant
+
+⏵ Je déplace le statut sur le VIR 9 (non shadowé), rebuild et programme
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && python3 - <<'PY'\nimport pathlib\np = pathlib.Path(\"ring_top.v\"); t = p.read_text()\nold = \"\"\"    wire [31:0] vj_status = (vj_ir == 2'd1) ? st_val[0] :\n                        (vj_ir == 2'd2) ? st_val[1] :\n                        (vj_ir == 2'd3) ? st_val[3]  … [1112 caractères tronqués]`
+
+  ```
+mux OK
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 175 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+8407b3b98567d455b14d9238b4bdf993  ring_top.svf
+  ```
+
+### 🤖 Assistant
+
+⏵ Build OK — je programme 1-3.3 et lis le statut sur VIR 9 **trois fois** (test de répétabilité)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/read9.cfg <<'EOF'\nadapter speed 2000\ntransport select jtag\njtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\ninit\nfor {set i 0} {$i < 3} {incr i} {\n  irscan auto0.tap 0x00E\n  drscan auto0.tap 5 9\n  irscan aut … [757 caractères tronqués]`
+
+  ```
+1-3.3 prog: programmed successfully
+VIR9 lecture 0 : 00000123
+VIR9 lecture 1 : a5a50002
+VIR9 lecture 2 : a5a50002
+  ```
+
+### 🤖 Assistant
+
+⏵ **Ça marche !** Sur VIR 9, la 2e/3e lecture donne le même statut stable : **`0xA5A50002`** (1-3.3). Je cartographie les quatre cartes proprement
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 900 ssh rig 'for loc in 1-3.1 1-3.2 1-3.3 1-3.4; do printf \"$loc prog: \"; timeout 300 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location $loc\" -c \"adapter speed 6000\" -c \"transport select jtag\" -c \"jtag newtap au … [475 caractères tronqués]`
+
+  ```
+1-3.1 prog: programmed successfully
+1-3.2 prog: programmed successfully
+1-3.3 prog: programmed successfully
+1-3.4 prog: programmed successfully
+1-3.1: VIR9 lecture 2 : a5a50004
+1-3.2: VIR9 lecture 2 : a5a50002
+1-3.3: VIR9 lecture 2 : a5a50002
+1-3.4: VIR9 lecture 2 : a5a50006
+  ```
+
+### 🤖 Assistant
+
+⏵ **Statut fiable enfin** : 1-3.2 et 1-3.3 sont **saines** (`0xA5A50002`), 1-3.1 a le TX mort, 1-3.4 un local fault. Je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/statut-fiable.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"correctif\": \"le statut est deplace du VIR 8 (shadowe) au VIR 9 (non shadowe) ; la 1re lecture est invalide, les suivantes sont stables\",\n  \"cartograph … [2945 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2003 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; statut fiable (VIR 9) : 1-3.2/1-3.3 saines\", \" ; statut fiable : 1-3.2/1-3.3 saines\")\np.write_text(t)\nEOF\ … [1130 caractères tronqués]`
+
+  ```
+en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 ba53c23bf] A5.4 — statut fiable : 1-3.2 et 1-3.3 saines, 1-3.1 TX mort
+ 16 files changed, 291 insertions(+), 23 deletions(-)
+ create mode 100644 reports/rapport-statut-fiable.md
+ create mode 100644 reports/statut-fiable.json
+ba53c23bf A5.4 — statut fiable : 1-3.2 et 1-3.3 saines, 1-3.1 TX mort
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; statut fiable : 1-3.2/1-3.3 saines\", \" ; statut fiable\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cou … [264 caractères tronqués]`

@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-12",
+  "correctif": "le statut est deplace du VIR 8 (shadowe) au VIR 9 (non shadowe) ; la 1re lecture est invalide, les suivantes sont stables",
+  "cartographie": {
+    "1-3.1": {"statut": "0xA5A50004", "tx_lanes_stable": 0, "local_fault": 1, "remote_fault": 0, "deskewed": 0},
+    "1-3.2": {"statut": "0xA5A50002", "tx_lanes_stable": 1, "local_fault": 0, "remote_fault": 0, "deskewed": 0},
+    "1-3.3": {"statut": "0xA5A50002", "tx_lanes_stable": 1, "local_fault": 0, "remote_fault": 0, "deskewed": 0},
+    "1-3.4": {"statut": "0xA5A50006", "tx_lanes_stable": 1, "local_fault": 1, "remote_fault": 0, "deskewed": 0}
+  },
+  "constat": "1-3.2 et 1-3.3 sont saines (tx stable, pas de local fault) ; 1-3.1 a le TX mort ; 1-3.4 a un local fault",
+  "interpretation": "le statut est enfin fiable et repetable ; le local_fault=0 de 1-3.2/1-3.3 indique une chaine RX saine",
+  "reserves": ["lanes_deskewed=0 partout (pas encore d'alignement RX, donc pas de lien)", "le cable est sur une seule carte", "la NIC n'a pas de carrier"],
+  "suite": "mettre le cable sur 1-3.2 ou 1-3.3 (QSFP1) et mesurer lanes_deskewed"
+}

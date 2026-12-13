@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (50)
+## Commits du jour (52)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -58,6 +58,8 @@
 | 18:20 | `0829e3210` | A5.4 — les trois cartes repondent le meme IDCODE (0x029070dd) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+8) |
 | 18:24 | `848fd8948` | A5.4 — le hub VJTAG est identique sur 1-3.3 et 1-3.1 (VIR 0-3) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
 | 18:32 | `db07b0c90` | A5.4 — PHY_REFCLK fixe a 1 (644,53125 MHz), fileset.tcl introuvable | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
+| 19:45 | `053cae0b2` | A5.4 — 1-3.2 : tx_lanes_stable=1 (contre 0 sur 1-3.1) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
+| 20:08 | `ba53c23bf` | A5.4 — statut fiable : 1-3.2 et 1-3.3 saines, 1-3.1 TX mort | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
 
 ## Chiffres du jour
 
@@ -67,7 +69,7 @@
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 55.2 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 55.6 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 
@@ -104,6 +106,7 @@
 - [reports/rapport-phy-ch.md](../../reports/rapport-phy-ch.md)
 - [reports/rapport-qsys-refclk.md](../../reports/rapport-qsys-refclk.md)
 - [reports/rapport-raw-mode.md](../../reports/rapport-raw-mode.md)
+- [reports/rapport-re-test-132.md](../../reports/rapport-re-test-132.md)
 - [reports/rapport-read-capture.md](../../reports/rapport-read-capture.md)
 - [reports/rapport-readdata-user.md](../../reports/rapport-readdata-user.md)
 - [reports/rapport-reco-capture.md](../../reports/rapport-reco-capture.md)
@@ -115,6 +118,7 @@
 - [reports/rapport-status-0xE01400.md](../../reports/rapport-status-0xE01400.md)
 - [reports/rapport-status-bits.md](../../reports/rapport-status-bits.md)
 - [reports/rapport-status-timing.md](../../reports/rapport-status-timing.md)
+- [reports/rapport-statut-fiable.md](../../reports/rapport-statut-fiable.md)
 - [reports/rapport-svf-identique.md](../../reports/rapport-svf-identique.md)
 - [reports/rapport-synthese-40g.md](../../reports/rapport-synthese-40g.md)
 - [reports/rapport-translation.md](../../reports/rapport-translation.md)

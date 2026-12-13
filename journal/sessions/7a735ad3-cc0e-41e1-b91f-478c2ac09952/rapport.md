@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 55.2 h |
-| Tours | 180 |
-| Messages | 1490 |
-| Appels d'outils | 1160 |
+| Durée | 55.6 h |
+| Tours | 181 |
+| Messages | 1502 |
+| Appels d'outils | 1170 |
 | Fichiers touchés | 15 |
-| Commandes | 1051 |
+| Commandes | 1061 |
 | Sous-agents | 0 |
-| Commits | 232 |
+| Commits | 234 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -393,6 +393,8 @@
 **Tour 179** — j'ai accès au matériel et je peux manipuler les connecteurs spf.
 
 **Tour 180** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 181** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -5730,7 +5732,47 @@ Dès que tu as fait le point 1, je relance la mesure (statut + `0x2840`) et on c
 
 **Synthèse produite :**
 
-⏵ Résultat : **1-3.2 → `tx_lanes_stable = 1`** (contre 0 sur 1-3.1), VIR 9 = `0x00E01400`. Je consigne
+⏵ Round 172 : **premier signe matériel** — 1-3.2 a un TX stable, 1-3.1 non
+
+**Ce que je viens de mesurer** (même design sur les deux cartes) :
+
+| carte | statut | `tx_lanes_stable` | `lanes_deskewed` | `local_fault` |
+|---|---|---|---|---|
+| **1-3.1** | `0xA5A50004` | **0** | 0 | 1 |
+| **1-3.2** | `0xA5A50006` | **1** | 0 | 1 |
+
+**C'est la première différence réelle entre les cartes** : le TX démarre sur **1-3.2** mais pas sur **1-3.1**. La carte **1-3.1** (ou son horloge) est donc **suspecte**.
+
+**Ce que je viens de faire** : j'ai **reprogrammé 1-3.2** avec le design courant. Elle est prête à émettre.
+
+**Ce que tu peux faire, dans l'ordre** :
+
+1. **Où est branché le câble 40G ?** Sur quelle carte (l'étiquette à côté), et dans quel cage : **QSFP0** ou **QSFP1** ? Décris-moi ce que tu vois.
+2. **Si le câble est sur 1-3.1** (la carte qui ne démarre pas), débranche-le et mets-le sur **1-3.2**, dans le cage **QSFP1** — c'est celui que le design utilise (broches de la banque B2R).
+3. **Dis-moi ce qui est écrit sur les deux modules** (modèle, « AOC » ou « DAC », longueur).
+
+**Ce que je mesurerai derrière** : je relis le statut. Si `lanes_deskewed` passe à **1** et `local_fault` à **0**, le lien RX est aligné — et on saura que la carte 1-3.2 émet correctement.
+
+Dis-moi ce que tu vois (carte + cage + modules), et je relance la mesure immédiatement.
+
+### Tour 181 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*10 appels d'outils.* Actions notables :
+
+- bash — Program all four cards and read their status
+- bash — Re-read all four cards and decode the status
+- bash — Test the repeatability of the VJTAG read
+- bash — Read the current VJTAG mux
+- bash — Move the status to VIR 9 and rebuild
+- bash — Program 1-3.3 and read VIR 9 three times
+- bash — Map the status of all four cards with VIR 9
+- bash — Write the reliable status fiche and update the state
+- bash — Trim and commit the reliable status map
+- bash — Trim and amend
+
+**Synthèse produite :**
+
+⏵ **Statut fiable enfin** : 1-3.2 et 1-3.3 sont **saines** (`0xA5A50002`), 1-3.1 a le TX mort, 1-3.4 un local fault. Je consigne
 
 ## 3. Travail accompli
 
@@ -5796,7 +5838,7 @@ Dès que tu as fait le point 1, je relance la mesure (statut + `0x2840`) et on c
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 1011 autres
+- … et 1021 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -6176,4 +6218,6 @@ Dès que tu as fait le point 1, je relance la mesure (statut + `0x2840`) et on c
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 
