@@ -4,7 +4,7 @@
 > Seul le bloc « notes » en fin de fichier est écrit à la main et préservé.
 > Heures en **HAE** (EDT, UTC−4), lues dans git. Index du jour : [README.md](README.md). Convention : `docs/methode/organisation-du-depot.md`.
 
-## Commits du jour (53)
+## Commits du jour (54)
 
 | heure | commit | fait | fichiers |
 |---|---|---|---|
@@ -61,6 +61,7 @@
 | 19:45 | `053cae0b2` | A5.4 — 1-3.2 : tx_lanes_stable=1 (contre 0 sur 1-3.1) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
 | 20:08 | `fc09e0331` | A5.4 — statut fiable : 1-3.2 et 1-3.3 saines, 1-3.1 TX mort | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
 | 20:16 | `494772961` | A5.4 — surveillance : 1-3.2 et 1-3.3 stables a 0xA5A50002 sur ~100 s | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
+| 20:20 | `9d6a9a4c5` | A5.4 — je suis sur Hauru : NIC locale, phys_state Disabled sur les 2 ports | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+14) |
 
 ## Chiffres du jour
 
@@ -89,6 +90,7 @@
 - [reports/rapport-comparaison.md](../../reports/rapport-comparaison.md)
 - [reports/rapport-consommation-n1.md](../../reports/rapport-consommation-n1.md)
 - [reports/rapport-decouverte-liste.md](../../reports/rapport-decouverte-liste.md)
+- [reports/rapport-hauru-local.md](../../reports/rapport-hauru-local.md)
 - [reports/rapport-hub-vjtag.md](../../reports/rapport-hub-vjtag.md)
 - [reports/rapport-idcode-cartes.md](../../reports/rapport-idcode-cartes.md)
 - [reports/rapport-illegal.md](../../reports/rapport-illegal.md)

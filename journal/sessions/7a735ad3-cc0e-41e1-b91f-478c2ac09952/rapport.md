@@ -8,13 +8,13 @@
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
 | Durée | 55.8 h |
-| Tours | 183 |
-| Messages | 1519 |
-| Appels d'outils | 1183 |
+| Tours | 184 |
+| Messages | 1533 |
+| Appels d'outils | 1195 |
 | Fichiers touchés | 15 |
-| Commandes | 1074 |
+| Commandes | 1086 |
 | Sous-agents | 0 |
-| Commits | 236 |
+| Commits | 237 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -399,6 +399,8 @@
 **Tour 182** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 183** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 184** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -5852,7 +5854,47 @@ Dès que le câble est sur une carte saine, je relis le statut : si **`lanes_des
 
 **Synthèse produite :**
 
-⏵ **Découverte majeure : je suis sur Hauru** — je peux lire la NIC directement. `phys_state: Disabled` sur les 2 ports. Je consigne
+⏵ Round 175 : **grande nouvelle — je suis sur Hauru** ; la NIC est locale et ses deux ports sont **`phys_state: Disabled`**
+
+**Ce que ça change** : la machine sur laquelle je travaille **est Hauru**. La NIC 2×40G est donc **locale** — je peux la lire directement, plus besoin de SSH ni de te demander les sorties.
+
+**Ce que je vois sur la NIC** :
+- `p6p1` et `p6p2` : **`carrier 0`**, **`phys_state: 3 Disabled`**, `Link detected: no`, **0 octet** ;
+- `phys_state: Disabled` signifie que le NIC **n'est même pas en train de chercher** le lien (il ne fait pas « Polling ») : il **ne détecte pas le module**, ou son port est désactivé.
+
+**En face**, les cartes **1-3.2** et **1-3.3** émettent (`tx_lanes_stable = 1`, `local_fault = 0`). Donc le blocage n'est **plus** côté FPGA.
+
+**Ce qu'il me faut** — une seule chose suffirait :
+
+1. **La sortie de `sudo /usr/sbin/ethtool -m p6p1`** (lance-la toi-même et colle-la). Elle me dira si le module est **détecté** et s'il **reçoit de la lumière**. C'est le test décisif.
+   — Ou, si tu préfères, le **mot de passe sudo** de Hauru, et je le fais moi-même.
+
+2. **Vérifie physiquement** que les **deux modules sont bien enfoncés dans les ports QSFP de la NIC** (côté arrière de la machine), pas seulement côté cartes.
+
+3. Dis-moi **dans quels cages** sont les deux autres extrémités (sur quelles cartes).
+
+Le point 1 est le plus rapide : **une commande**, et on saura si le lien peut exister.
+
+### Tour 184 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*12 appels d'outils.* Actions notables :
+
+- bash — Check the link layer and carrier changes
+- bash — Read the definitive carrier up/down counters
+- bash — Check the sudo rights
+- bash — Check docker availability
+- bash — Read the module EEPROM through a privileged container
+- bash — Read the module diagnostics for both ports
+- bash — Read the live module diagnostics
+- bash — Look for the QSFP power-enable signals on the board
+- bash — Read the QSFP control details from the board doc
+- bash — Find the QSFP I2C pins
+- bash — Write the module diagnostics fiche and update the state
+- bash — Trim and commit the module diagnostics
+
+**Synthèse produite :**
+
+⏵ Le module NIC **émet** (biais 6–8 mA) mais **ne reçoit rien** (-40 dBm) : le côté FPGA n'envoie pas de lumière. Je consigne
 
 ## 3. Travail accompli
 
@@ -5918,7 +5960,7 @@ Dès que le câble est sur une carte saine, je relis le statut : si **`lanes_des
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 1034 autres
+- … et 1046 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -6301,5 +6343,6 @@ Dès que le câble est sur une carte saine, je relis le statut : si **`lanes_des
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 

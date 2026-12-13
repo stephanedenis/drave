@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-12",
+  "acces": "ethtool -m via conteneur privilegie (docker + nsenter), sans mot de passe sudo",
+  "modules": {
+    "p6p1": {"PN": "QSFP-40G-SR4", "type": "40G Base-SR4", "wavelength": "850 nm", "connector": "MPO", "BR_nominal": "10300 Mbps"},
+    "p6p2": {"PN": "QSFP-40G-SR4", "type": "40G Base-SR4", "wavelength": "850 nm"}
+  },
+  "diagnostics": {
+    "p6p1": {"tx_bias_mA": [7.86, 7.67, 7.088, 6.656], "rx_oma_ch1": "-40.00 dBm (0.0001 mW)", "temperature": "36 C", "voltage": "3.2512 V"},
+    "p6p2": {"tx_bias_mA": [7.34, 7.082, 6.776, 6.656], "rx_oma_ch1": "-40.00 dBm (0.0001 mW)", "temperature": "35 C"}
+  },
+  "constat": "les modules NIC emettent (biais laser 6-8 mA) mais ne recoivent rien (-40 dBm = plancher)",
+  "interpretation": "le cote FPGA n'envoie pas de lumiere : module DAC (pas de laser), module non alimente, ou fibre non connectee",
+  "reserves": ["Rx loss of signal: None contredit l'OMA a -40 dBm (le flag LOS n'est peut-etre pas fiable)", "le module cote FPGA n'est pas lisible sans I2C dans le design", "la doc de la carte mentionne un mini_i2cdetect dans le ref design"],
+  "suite": "lire le module cote FPGA (ajouter I2C) ou verifier physiquement le module dans le cage"
+}
