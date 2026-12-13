@@ -5,7 +5,7 @@
 > le bloc « notes » (marqueurs HTML). Retour : [l'index du journal](../README.md) ·
 > [l'index des sessions](../README.md#sessions).
 
-**99 commits** · **1 session(s)** · **6 thème(s)**
+**100 commits** · **1 session(s)** · **6 thème(s)**
 
 ## Thèmes du jour
 
@@ -14,7 +14,7 @@
 | distribue | 22 | [distribue.md](distribue.md) |
 | docs | 12 | [docs.md](docs.md) |
 | memoire | 3 | [memoire.md](memoire.md) |
-| mesures | 60 | [mesures.md](mesures.md) |
+| mesures | 61 | [mesures.md](mesures.md) |
 | outils | 1 | [outils.md](outils.md) |
 | portes | 1 | [portes.md](portes.md) |
 
@@ -22,7 +22,7 @@
 
 | session | titre | début | durée | liens |
 |---|---|---|---|---|
-| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 57.8 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
+| `7a735ad3-cc0e-41e1-b91f-478c2ac09952` | Ajout carte 2x 40Gbps boucle FPGA | 2026-12-10 12:35 | 58.1 h | [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md) |
 
 ## Tous les commits (heure réelle)
 
@@ -127,6 +127,7 @@
 | 21:48 | `42994c5e7` | A5.4 — la direction NIC->FPGA est morte : le module du FPGA ne recoit rien |
 | 22:01 | `c0b6d0f53` | A5.4 — diagnostic physique consolide : la fibre passe dans un sens, pas dans l'autre |
 | 22:17 | `b587e34f0` | A5.4 — base de mesure : statut + modules par cage sur les quatre cartes |
+| 22:21 | `8332bbb4b` | A5.4 — plan 40G/ring : mesures, trois verrous, cinq etapes |
 
 ## Le récit de la journée (écrit à la main)
 

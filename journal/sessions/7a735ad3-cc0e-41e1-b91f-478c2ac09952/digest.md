@@ -28374,3 +28374,383 @@ docs OK
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-plan-40g-ring.md reports/plan-40g-ring.json reports … [901 caractères tronqués]`
+
+  ```
+✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ✅ la page vivante date du dernier commit (2026-12-12)
+[check 0]
+[s/v7 8332bbb4b] A5.4 — plan 40G/ring : mesures, trois verrous, cinq etapes
+ 16 files changed, 185 insertions(+), 23 deletions(-)
+ create mode 100644 reports/plan-40g-ring.json
+ create mode 100644 reports/rapport-plan-40g-ring.md
+8332bbb4b A5.4 — plan 40G/ring : mesures, trois verrous, cinq etapes
+[stderr]
+  ✅ index : aucun fait stagé sans état
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 183 : **plan 40G/ring écrit** — mesures, trois verrous, cinq étapes
+
+**Le bilan de ce qui est mesuré** :
+
+| | état |
+|---|---|
+| **FPGA → NIC** | lumière sur **2/4** et **3/4** voies |
+| **NIC → FPGA** | **0/4** voie |
+| **TX FPGA** | stable sur 1-3.2/1-3.3/1-3.4, **arrêté sur 1-3.1** |
+| **modules** | FPGA `0x06` (fibre attachée) ≠ NIC `0x0C` (MPO/SR4) |
+| **cages** | 1-3.1/1-3.2 ont **2 modules**, 1-3.3/1-3.4 **un seul** |
+
+**Les trois verrous** :
+1. **optique** — la fibre ne passe qu'en partie dans un sens, pas du tout dans l'autre ;
+2. **topologie** — le ring exige **2 liens par carte**, il en manque sur 1-3.3/1-3.4 ;
+3. **design** — **un seul `e40`** (QSFP1) alors qu'un nœud de ring en demande **deux**.
+
+**Le plan (5 étapes)** : réparer la fibre → câbler la boucle → ajouter un **second `e40` sur QSFP0** → intégrer `ring_node` → mesurer.
+
+**Ce qui est déjà fait et solide** : le ring 5 nœuds **validé en simulation (7/7)**, le statut FPGA **fiable**, l'I2C des cages **fonctionnel**, les deux directions **mesurées voie par voie**.
+
+**Ce qu'il me faut de toi** : le geste **fibre** (nettoyer/rebrancher les MPO) — c'est le seul verrou que je ne peux pas lever.
+
+**Pendant ce temps**, je peux **commencer l'étape 3** (le second `e40` sur QSFP0) — c'est du logiciel, ça ne dépend pas de la fibre. Dis-moi si je m'y mets, ou si tu préfères que j'attende ton retour sur la fibre.
+
+
+## Tour 192
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 184/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 184 : je vérifie la faisabilité du **second `e40` sur QSFP0** — broches et refclk de la bank B1R
+
+- **bash** `{"command": "cd ~/GitHub/FPGA-Stratix-V && grep -n 'REFCLK\\|QSFP' docs/carte-storey-peak.md | head -20; echo '=== pins QSFP0 ref qsf ==='; grep -n 'QSFP0' references/pp-sp-reference-design/project/*.qsf 2>/dev/null | head -10", "description": "Check the QSFP0 pins and refclk on the board"}`
+
+  ```
+12:| Variante | « Pikes Peak » = même carte en version PCIe seule (sans QSFP) |
+48:| Réseau | **2 × QSFP+ 40GbE** (SFF-8436) | 40GBASE-CR4/SR4 = **4 voies × 10,3125 Gbps** par port, ≈ 5 Go/s brut, ≈ 4,8 Go/s utiles |
+50:| I2C | Chaîne I2C vers QSFP0/QSFP1 (SCL/SDA) et horloges | outil `mini_i2cdetect` dans le ref design |
+60:| `CLK_QSFP_OSC` | `PIN_T7/T6` | **644,53125 MHz** (période 1,551 ns) | **refclk des transceivers 40G** |
+62:> Le 644,53125 MHz est la refclk standard du 10,3125 Gbps : la chaîne QSFP+ dispose donc
+63:> bien de son horloge, fournie par un oscillateur dédié (`QSFP_OSC`) et/ou l'IDT8NxQ001.
+111:  mais **aucun exemple d'utilisation des connecteurs QSFP+ n'est publié** à ce jour.
+=== pins QSFP0 ref qsf ===
+105:# I2C (QSFP0)
+106:set_location_assignment PIN_AB24 -to I2C_QSFP0_SCL
+107:set_location_assignment PIN_AC24 -to I2C_QSFP0_SDA
+108:set_instance_assignment -name IO_STANDARD "2.5 V" -to I2C_QSFP0_SCL
+109:set_instance_assignment -name IO_STANDARD "2.5 V" -to I2C_QSFP0_SDA
+110:set_instance_assignment -name SLEW_RATE 0 -to I2C_QSFP0_SDA
+111:set_instance_assignment -name SLEW_RATE 0 -to I2C_QSFP0_SCL
+112:set_instance_assignment -name CURRENT_STRENGTH_NEW 8MA -to I2C_
+… [144 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Le ref design a les broches QSFP0 **commentées** — je les lis
+
+- **bash** `{"command": "cd ~/GitHub/FPGA-Stratix-V && sed -n '135,180p' references/pp-sp-reference-design/project/*.qsf", "description": "Read the commented QSFP0 pin assignments"}`
+
+  ```
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to I2C_MON_SDA
+
+# QSFP 0
+# set_location_assignment PIN_U4 -to XCVR_QSFP0_TX[0]
+# set_location_assignment PIN_R4 -to XCVR_QSFP0_TX[1]
+# set_location_assignment PIN_N4 -to XCVR_QSFP0_TX[2]
+# set_location_assignment PIN_L4 -to XCVR_QSFP0_TX[3]
+# set_location_assignment PIN_V2 -to XCVR_QSFP0_RX[0]
+# set_location_assignment PIN_T2 -to XCVR_QSFP0_RX[1]
+# set_location_assignment PIN_P2 -to XCVR_QSFP0_RX[2]
+# set_location_assignment PIN_M2 -to XCVR_QSFP0_RX[3]
+
+# set_location_assignment PIN_M1 -to "XCVR_QSFP0_RX[3](n)"
+# set_location_assignment PIN_P1 -to "XCVR_QSFP0_RX[2](n)"
+# set_location_assignment PIN_T1 -to "XCVR_QSFP0_RX[1](n)"
+# set_location_assignment PIN_V1 -to "XCVR_QSFP0_RX[0](n)"
+# set_location_assignment PIN_L3 -to "XCVR_QSFP0_TX[3](n)"
+# set_location_assignment PIN_N3 -to "XCVR_QSFP0_TX[2](n)"
+# set_location_assignment PIN_R3 -to "XCVR_QSFP0_TX[1](n)"
+# set_location_assignment PIN_U3 -to "XCVR_QSFP0_TX[0](n)"
+
+# set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to XCVR_QSFP0_RX[3]
+# set_instance_assignment -name IO_STANDARD "1.5-V PCML" -to XCVR_QSFP0_RX[2]
+# set_instance_assignment -name IO_STANDARD "1.5-V PCML" 
+… [1207 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Les broches QSFP0 sont connues (U4…, V2…). Je vérifie le refclk disponible pour la bank B1R
+
+- **bash** `{"command": "cd ~/GitHub/FPGA-Stratix-V && grep -n 'CLK_QSFP_OSC\\|REFCLK\\|refclk' references/pp-sp-reference-design/project/*.qsf 2>/dev/null | head -12; echo '=== top ref design ==='; grep -n 'CLK_QSFP_OSC\\|refclk' references/pp-sp-reference-design/hdl/otma_bringup.sv | head -6", "description":  … [48 caractères tronqués]`
+
+  ```
+69:set_location_assignment PIN_T7 -to CLK_QSFP_OSC
+70:set_location_assignment PIN_T6 -to "CLK_QSFP_OSC(n)"
+75:set_instance_assignment -name IO_STANDARD LVDS -to CLK_QSFP_OSC
+=== top ref design ===
+7:    input           CLK_QSFP_OSC,
+86:wire [7:0] clk_cntr_meas = {1'b0, 1'b0, 1'b0, 1'b0, CLK_PCIE2, CLK_PCIE1, CLK_QSFP_OSC, clk_125_int};
+205:    .pcie1_refclk_clk                   ( CLK_PCIE1                             ),
+227:    .pcie2_refclk_clk                   ( CLK_PCIE2                             ),
+  ```
+
+### 🤖 Assistant
+
+⏵ Le board n'a qu'un refclk 644 MHz (T7/T6, B2R). J'inspecte le QSys pour tenter un **second `e40`** sur QSFP0
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && head -c 2500 e40.qsys 2>/dev/null; echo; echo '=== taille ==='; wc -l e40.qsys", "description": "Inspect the QSys file structure"}`
+
+  ```
+<?xml version="1.0" encoding="UTF-8"?>
+<system name="$${FILENAME}">
+ <component
+   name="$${FILENAME}"
+   displayName="$${FILENAME}"
+   version="1.0"
+   description=""
+   tags=""
+   categories="" />
+ <parameter name="bonusData"><![CDATA[bonusData 
+{
+   element e40
+   {
+      datum _sortIndex
+      {
+         value = "0";
+         type = "int";
+      }
+   }
+}
+]]></parameter>
+ <parameter name="clockCrossingAdapter" value="HANDSHAKE" />
+ <parameter name="device" value="5SGSMD5K1F40C1" />
+ <parameter name="deviceFamily" value="Stratix V" />
+ <parameter name="deviceSpeedGrade" value="1_H1" />
+ <parameter name="fabricMode" value="QSYS" />
+ <parameter name="generateLegacySim" value="false" />
+ <parameter name="generationId" value="0" />
+ <parameter name="globalResetBus" value="false" />
+ <parameter name="hdlLanguage" value="VERILOG" />
+ <parameter name="hideFromIPCatalog" value="false" />
+ <parameter name="lockedInterfaceDefinition" value="" />
+ <parameter name="maxAdditionalLatency" value="1" />
+ <parameter name="projectName" value="" />
+ <parameter name="sopcBorderPoints" value="false" />
+ <parameter name="systemHash" value="0" />
+ <parameter name="testBenchDutName" value="" />
+ <parame
+… [1328 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Le QSys est généré par `build_qsys.tcl` — je le lis pour ajouter un second `e40`
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && cat build_qsys.tcl 2>/dev/null | head -40", "description": "Read the QSys build script"}`
+
+  ```
+package require -exact qsys 21.1
+create_system e40
+set_project_property DEVICE_FAMILY {Stratix V}
+set_project_property DEVICE 5SGSMD5K1F40C1
+add_instance e40 alt_e40_e100
+set_instance_parameter_value e40 DEVICE_FAMILY {Stratix V}
+set_instance_parameter_value e40 MAC_CONFIG {40 Gbe}
+set_instance_parameter_value e40 CORE_OPTION {MAC & PHY}
+set_instance_parameter_value e40 PHY_CONFIG 1
+set_instance_parameter_value e40 PHY_REFCLK 1
+set_instance_parameter_value e40 PHY_PLL ATX
+set_instance_parameter_value e40 VARIANT 3
+set_instance_parameter_value e40 INTERFACE {Avalon-ST Interface}
+set_instance_parameter_value e40 ENABLE_STATISTICS_CNTR 1
+set_instance_parameter_value e40 STATUS_CLK_KHZ_SV 125.0
+
+foreach iface {clk_ref tx_serial rx_serial clk_status clk_rxmac clk_txmac mac_rx_arst_ST mac_tx_arst_ST pcs_rx_arst_ST pcs_tx_arst_ST pma_arst_ST lanes_deskewed tx_lanes_stable local_fault_status remote_fault_status} {
+  add_interface $iface conduit end
+  set_interface_property $iface EXPORT_OF e40.$iface
+}
+add_interface status conduit end
+set_interface_property status EXPORT_OF e40.status
+foreach {iface exp} {reconfig_to_xcvr reconfig_to reconfig_from_xcvr reconfig_from} {
+  add_interface $exp
+… [86 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 184 : je prépare le **second `e40`** (QSFP0) — je regarde comment le QSys est généré
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && ls | head -20; echo '=== scripts ==='; ls *.sh *.py 2>/dev/null; echo '=== qsys bin ==='; ls ~/intelFPGA/21.1/quartus/sopc_builder/bin/ 2>/dev/null | grep -i 'qsys\\|ip-generate' | head -5", "description": "Find the QSys generation command"}`
+
+  ```
+build_qsys.tcl
+db
+e40
+e40.qsys
+e40.sopcinfo
+i2c_qsfp.v
+if_props.tcl
+incremental_db
+list_if.tcl
+output_files
+reco
+reconfig_mif
+ring_top.qpf
+ring_top.qsf
+ring_top.sdc
+ring_top.svf
+ring_top.v
+=== scripts ===
+=== qsys bin ===
+ip-generate
+qsys-edit
+qsys-generate
+qsys-script
+  ```
+
+### 🤖 Assistant
+
+⏵ Je sauvegarde le design 1 port, puis j'écris le QSys à **deux instances** `e40` (QSFP1 + QSFP0)
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && cp build_qsys.tcl build_qsys_1port.tcl.bak && cp ring_top.qsf ring_top_1port.qsf.bak && cp ring_top.v ring_top_1port.v.bak && echo \"backups OK\"; cat > build_qsys2.tcl <<'EOF'\npackage require -exact qsys 21.1\ncreate_system e40\nset_project_property DEVICE_FAMILY … [1828 caractères tronqués]`
+
+  ```
+backups OK
+	at com.altera.jdbcsqlite.JDBC.connect(JDBC.java:130)
+	at java.sql.DriverManager.getConnection(DriverManager.java:664)
+	at java.sql.DriverManager.getConnection(DriverManager.java:208)
+	at com.altera.infrastructure.devices.SQLQueryRunner.initializeUnencryptedConnection(Unknown Source)
+	... 30 more
+[script 0]
+0
+[exit code: 1]
+  ```
+
+### 🤖 Assistant
+
+⏵ `qsys-script` échoue (JDBC) sans l'environnement Quartus — je réessaie avec l'env sourcé
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; echo \"QSYS=$QUARTUS_ROOTDIR\"; $QUARTUS_ROOTDIR/sopc_builder/bin/qsys-script --script=build_qsys2.tcl 2>&1 | tail -4; echo \"[script $?]\"; grep -c 'e40b' e40.qsys 2>/dev/null", "description": "R … [64 caractères tronqués]`
+
+  ```
+QSYS=/home/stephane/intelFPGA/21.1/quartus
+2026.12.12.22:25:46 Info: set_interface_property reconfig_from EXPORT_OF e40.reconfig_from_xcvr
+2026.12.12.22:25:46 Info: add_interface reconfig_from_b conduit end
+2026.12.12.22:25:46 Info: set_interface_property reconfig_from_b EXPORT_OF e40b.reconfig_from_xcvr
+2026.12.12.22:25:46 Info: save_system e40.qsys
+[script 0]
+19
+  ```
+
+### 🤖 Assistant
+
+⏵ Le QSys à deux instances est écrit — je le **génère**
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 1200 $QUARTUS_ROOTDIR/sopc_builder/bin/qsys-generate e40.qsys --synthesis=VERILOG --output-directory=e40 2>&1 | tail -8; echo \"[gen $?]\"; ls e40/synthesis/*.v 2>/dev/null | head -3; grep … [159 caractères tronqués]`
+
+  ```
+2026.12.12.22:26:08 Info: alt_e40_e4x10: add_fileset_file ./sv_hssi_tx_pld_pcs_interface_rbc.sv SYSTEM_VERILOG PATH ../../../altera_xcvr_generic/sv/rbc/sv_hssi_tx_pld_pcs_interface_rbc.sv
+2026.12.12.22:26:08 Info: alt_e40_e4x10: add_fileset_file ./alt_xcvr_arbiter.sv SYSTEM_VERILOG PATH ../../../altera_xcvr_generic/ctrl/alt_xcvr_arbiter.sv
+2026.12.12.22:26:08 Info: alt_e40_e4x10: add_fileset_file ./alt_xcvr_m2s.sv SYSTEM_VERILOG PATH ../../../altera_xcvr_generic/ctrl/alt_xcvr_m2s.sv
+2026.12.12.22:26:08 Info: alt_e40_e4x10: "<b>alt_e40_e4x10</b>" instantiated <b>altera_xcvr_low_latency_phy</b> "<b>alt_e40_e4x10</b>"
+2026.12.12.22:26:08 Warning: Overwriting different file <b>/home/stephane/fpga-work/e40/e40/synthesis/submodules/plain_files.txt</b>
+2026.12.12.22:26:08 Info: e40: Done "<b>e40</b>" with 4 modules, 160 files
+2026.12.12.22:26:08 Info: qsys-generate succeeded.
+2026.12.12.22:26:08 Info: Finished: <b>Create HDL design files for synthesis</b>
+[gen 0]
+e40/synthesis/e40.v
+23
+  ```
+
+### 🤖 Assistant
+
+⏵ QSys généré (23 ports `_b`). Je lis les noms exacts des ports du second `e40`
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && grep -oE '(input|output|inout) wire[^,;]*_b_[a-zA-Z0-9_]+' e40/synthesis/e40.v | head -30", "description": "List the second instance ports"}`
+
+  ```
+output wire         lanes_deskewed_b_lanes_deskewed
+output wire         local_fault_status_b_local_fault_status
+output wire [367:0] reconfig_from_b_reconfig_from_xcvr
+output wire         remote_fault_status_b_remote_fault_status
+output wire [31:0]  status_b_readdata
+output wire         status_b_readdatavalid
+output wire         tx_lanes_stable_b_tx_lanes_stable
+output wire [3:0]   tx_serial_b_tx_serial
+  ```
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && grep -nE '^\\s+(input|output|inout)' e40/synthesis/e40.v | grep '_b' | sed 's/^\\s*//' | cut -c1-90", "description": "List all second instance ports"}`
+
+  ```
+8:		input  wire         clk_ref_b_clk,                             //             clk_ref_
+10:		input  wire         clk_rxmac_b_clk_rxmac,                     //           clk_rxmac
+12:		input  wire         clk_txmac_b_clk_txmac,                     //           clk_txmac
+14:		output wire         lanes_deskewed_b_lanes_deskewed,           //      lanes_deskewed
+16:		output wire         local_fault_status_b_local_fault_status,   //  local_fault_status
+18:		input  wire         mac_rx_arst_ST_b_mac_rx_arst_ST,           //      mac_rx_arst_ST
+20:		input  wire         mac_tx_arst_ST_b_mac_tx_arst_ST,           //      mac_tx_arst_ST
+22:		input  wire         pcs_rx_arst_ST_b_pcs_rx_arst_ST,           //      pcs_rx_arst_ST
+24:		input  wire         pcs_tx_arst_ST_b_pcs_tx_arst_ST,           //      pcs_tx_arst_ST
+26:		input  wire         pma_arst_ST_b_pma_arst_ST,                 //         pma_arst_ST
+28:		output wire [367:0] reconfig_from_b_reconfig_from_xcvr,        //       reconfig_from
+30:		input  wire [559:0] reconfig_to_b_reconfig_to_xcvr,            //         reconfig_to
+32:		output wire         remote_fault_status_b_remote_fault_status, // remote_fault_status
+34:		input  wire 
+… [892 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ J'ajoute les broches QSFP0 et j'instancie le second `e40` (reconfig du second laissée non connectée)
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && python3 - <<'PY'\nimport pathlib\np = pathlib.Path(\"ring_top.v\"); t = p.read_text()\nt = t.replace(\"\"\"    input  wire [3:0] RX,         // QSFP1 RX : K2/H2/F2/D2\n    output wire [3:0] TX,         // QSFP1 TX : J4/G4/E4/C4\"\"\",\n\"\"\"    input  wire [3:0] R … [3832 caractères tronqués]`
+
+  ```
+top 2 ports OK
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Error: HSSI PMA TX Buffer node 'e40:u_e40b|alt_e40_top:e40|alt_e40_phy:GEN_PHY.phy|alt_e40_phy_pma_sv:GEN_40BIT_PMA_SV.pma|alt_e40_e4x10:BLD_PMA_SV_FULLDUP.sv_pma_full|altera_xcvr_low_latency_phy:alt_e40_e4x10|sv_xcvr_low_latency_phy_nr:sv_xcvr_low_latency_phy_nr_inst|sv_xcvr_10g_custom_native:sv_xcvr_10g_custom_native_inst|sv_xcvr_native:sv_xcvr_native_insts[3].gen_bonded_group_native.sv_xcvr_native_inst|sv_pma:inst_sv_pma|sv_tx_pma:tx_pma.sv_tx_pma_inst|sv_tx_pma_ch:tx_pma_insts[0].sv_tx_pma_ch_inst|tx_pma_ch.tx_pma_buf.tx_pma_buf' is not properly connected on the 'DATAOUT' port. It must be connected to one of the valid ports listed below. File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_tx_pma_ch.sv Line: 603
+Error: HSSI PMA RX Buffer node 'e40:u
+… [1448 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Le second `e40` échoue au fit : le refclk de la bank B1R manque et le bundle reconfig est requis. Je **reviens au design 1 port** et je consigne
+
+- **bash** `{"command": "cd ~/fpga-work/e40 && cp build_qsys_1port.tcl.bak build_qsys.tcl && cp ring_top_1port.qsf.bak ring_top.qsf && cp ring_top_1port.v.bak ring_top.v && source ~/GitHub/FPGA-Stratix-V/tools/quartus_env.sh >/dev/null 2>&1; timeout 600 $QUARTUS_ROOTDIR/sopc_builder/bin/qsys-script --script=bui … [645 caractères tronqués]`
+
+  ```
+2026.12.12.22:31:20 Info: save_system e40.qsys
+2026.12.12.22:31:31 Info: qsys-generate succeeded.
+2026.12.12.22:31:31 Info: Finished: <b>Create HDL design files for synthesis</b>
+Warning (10034): Output port "rx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(101) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 101
+Warning (10034): Output port "tx_phase_comp_fifo_error" at sv_xcvr_10g_custom_native.sv(102) has no driver File: /home/stephane/fpga-work/e40/e40/synthesis/submodules/sv_xcvr_10g_custom_native.sv Line: 102
+Info: Quartus Prime Fitter was successful. 0 errors, 274 warnings
+Info: Quartus Prime Assembler was successful. 0 errors, 1 warning
+7394b2b8ec647176ab1429944ad765ac  ring_top.svf
+  ```
+
+### 🤖 Assistant
+
+⏵ Le design 1 port est **restauré et refit** (0 erreur). Je consigne l'échec du 2 ports et ses causes
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/deux-ports.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"essai\": \"QSys a deux instances alt_e40_e100 (QSFP1 + QSFP0), broches QSFP0 U4/V2, reconfig du second non connectee\",\n  \"resultat\": {\n    \"qsys_generat … [2999 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 2003 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ❌ 1 anomalie(s) :
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; 2 ports : fit echoue (refclk B1R)\", \" ; 2 ports KO\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.p … [1106 caractères tronqués]`

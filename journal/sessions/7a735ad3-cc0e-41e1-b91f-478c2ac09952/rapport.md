@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 57.8 h |
-| Tours | 191 |
-| Messages | 1583 |
-| Appels d'outils | 1231 |
+| Durée | 58.1 h |
+| Tours | 192 |
+| Messages | 1600 |
+| Appels d'outils | 1246 |
 | Fichiers touchés | 15 |
-| Commandes | 1122 |
+| Commandes | 1137 |
 | Sous-agents | 0 |
-| Commits | 244 |
+| Commits | 245 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -415,6 +415,8 @@
 **Tour 190** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 191** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 192** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -6164,7 +6166,54 @@ Avec ça, je saurai s'il faut **recâbler** la boucle et **ajouter le second por
 
 **Synthèse produite :**
 
-⏵ Round 183 : je consolide le **plan 40G/ring** — ce qui est mesuré, les deux verrous physiques, et les changements de design nécessaires
+⏵ Round 183 : **plan 40G/ring écrit** — mesures, trois verrous, cinq étapes
+
+**Le bilan de ce qui est mesuré** :
+
+| | état |
+|---|---|
+| **FPGA → NIC** | lumière sur **2/4** et **3/4** voies |
+| **NIC → FPGA** | **0/4** voie |
+| **TX FPGA** | stable sur 1-3.2/1-3.3/1-3.4, **arrêté sur 1-3.1** |
+| **modules** | FPGA `0x06` (fibre attachée) ≠ NIC `0x0C` (MPO/SR4) |
+| **cages** | 1-3.1/1-3.2 ont **2 modules**, 1-3.3/1-3.4 **un seul** |
+
+**Les trois verrous** :
+1. **optique** — la fibre ne passe qu'en partie dans un sens, pas du tout dans l'autre ;
+2. **topologie** — le ring exige **2 liens par carte**, il en manque sur 1-3.3/1-3.4 ;
+3. **design** — **un seul `e40`** (QSFP1) alors qu'un nœud de ring en demande **deux**.
+
+**Le plan (5 étapes)** : réparer la fibre → câbler la boucle → ajouter un **second `e40` sur QSFP0** → intégrer `ring_node` → mesurer.
+
+**Ce qui est déjà fait et solide** : le ring 5 nœuds **validé en simulation (7/7)**, le statut FPGA **fiable**, l'I2C des cages **fonctionnel**, les deux directions **mesurées voie par voie**.
+
+**Ce qu'il me faut de toi** : le geste **fibre** (nettoyer/rebrancher les MPO) — c'est le seul verrou que je ne peux pas lever.
+
+**Pendant ce temps**, je peux **commencer l'étape 3** (le second `e40` sur QSFP0) — c'est du logiciel, ça ne dépend pas de la fibre. Dis-moi si je m'y mets, ou si tu préfères que j'attende ton retour sur la fibre.
+
+### Tour 192 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*15 appels d'outils.* Actions notables :
+
+- bash — Check the QSFP0 pins and refclk on the board
+- bash — Read the commented QSFP0 pin assignments
+- bash — Check the refclk pins in the reference design
+- bash — Inspect the QSys file structure
+- bash — Read the QSys build script
+- bash — Find the QSys generation command
+- bash — Build a two-instance QSys
+- bash — Retry the QSys script with the environment
+- bash — Generate the two-instance QSys
+- bash — List the second instance ports
+- bash — List all second instance ports
+- bash — Add the second e40 and build
+- bash — Revert to the single-port design and rebuild
+- bash — Write the two-port failure fiche and update the state
+- … et 1 autres
+
+**Synthèse produite :**
+
+⏵ Le design 1 port est **restauré et refit** (0 erreur). Je consigne l'échec du 2 ports et ses causes
 
 ## 3. Travail accompli
 
@@ -6230,7 +6279,7 @@ Avec ça, je saurai s'il faut **recâbler** la boucle et **ajouter le second por
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 1082 autres
+- … et 1097 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -6358,7 +6407,7 @@ Avec ça, je saurai s'il faut **recâbler** la boucle et **ajouter le second por
 
 ## 5. Erreurs rencontrées
 
-33 sorties en erreur ou divergentes. Les premières :
+35 sorties en erreur ou divergentes. Les premières :
 
 - **T1** : total 28 -rw-r--r--. 1 stephane stephane 22400 10 déc 12:17 MANIFEST.md drwxr-xr-x. 1 stephane stephane    80  7 déc 15:18 cf85b524-9eaf-4fb6-9f6c-60e20a95c9bb drwxr-xr-x. 1 stephane stephane    80  7
 - **T1** : journal/sessions/72a69edf-037e-434b-9984-2b553012cf81: total 1808 drwxr-xr-x. 1 stephane stephane      80  7 déc 10:18 . drwxr-xr-x. 1 stephane stephane   22552  7 déc 15:17 .. -rw-r--r--. 1 stephane 
@@ -6622,4 +6671,5 @@ Avec ça, je saurai s'il faut **recâbler** la boucle et **ajouter le second por
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 

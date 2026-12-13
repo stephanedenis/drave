@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-12",
+  "essai": "QSys a deux instances alt_e40_e100 (QSFP1 + QSFP0), broches QSFP0 U4/V2, reconfig du second non connectee",
+  "resultat": {
+    "qsys_generation": "OK (23 ports _b)",
+    "fit": "ECHEC : 3 erreurs",
+    "erreurs": [
+      "HSSI PMA TX/RX Buffer not properly connected (DATAOUT/DATAIN) pour u_e40b",
+      "Input port REFIQCLK0 must be connected (cdr_refclk_select = ref_iqclk0) pour u_e40b"
+    ]
+  },
+  "causes": [
+    "le bundle reconfig_to/from est requis par la PMA : le second e40 a besoin d'un vrai controleur alt_e40_e_reco",
+    "la bank B1R (QSFP0) n'a pas de refclk cable : le board ne documente que T7/T6 (B2R), un seul 644 MHz"
+  ],
+  "verdict": "le design 2 ports est infaisable en l'etat sans un second refclk et un second controleur ; le design 1 port est restaure et refit (0 erreur)",
+  "reserves": ["un refclk B1R existe peut-etre sur d'autres broches, non documentees", "l'IDT8NxQ001 pourrait distribuer 2 refclks", "le ring 5 noeuds reste valide en simulation"],
+  "suite": "trouver le refclk B1R (schematique) ou utiliser 2 cartes par lien"
+}
