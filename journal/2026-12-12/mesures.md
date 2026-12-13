@@ -59,7 +59,7 @@
 | 18:24 | `848fd8948` | A5.4 — le hub VJTAG est identique sur 1-3.3 et 1-3.1 (VIR 0-3) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
 | 18:32 | `db07b0c90` | A5.4 — PHY_REFCLK fixe a 1 (644,53125 MHz), fileset.tcl introuvable | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
 | 19:45 | `053cae0b2` | A5.4 — 1-3.2 : tx_lanes_stable=1 (contre 0 sur 1-3.1) | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
-| 20:08 | `ba53c23bf` | A5.4 — statut fiable : 1-3.2 et 1-3.3 saines, 1-3.1 TX mort | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
+| 20:08 | `fc09e0331` | A5.4 — statut fiable : 1-3.2 et 1-3.3 saines, 1-3.1 TX mort | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
 
 ## Chiffres du jour
 
@@ -69,7 +69,7 @@
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 55.6 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 55.7 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 

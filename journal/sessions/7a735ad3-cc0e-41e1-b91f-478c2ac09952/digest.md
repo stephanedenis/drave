@@ -26805,3 +26805,146 @@ ba53c23bf A5.4 — statut fiable : 1-3.2 et 1-3.3 saines, 1-3.1 TX mort
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; statut fiable : 1-3.2/1-3.3 saines\", \" ; statut fiable\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cou … [264 caractères tronqués]`
+
+  ```
+en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ create mode 100644 reports/statut-fiable.json
+  état · dernier fait fc09e0331 · dernier état fc09e0331
+  ✅ aucun fait commité après le dernier état
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 173 : **le VJTAG est réparé** — statut fiable et répétable ; 1-3.2 et 1-3.3 sont saines
+
+**Deux nouvelles importantes.**
+
+**1. Le mystère `0x00E01400` est résolu.** Ce n'était pas une différence entre cartes : le **VIR 8 est shadowé** par le hub, donc seule la première lecture après programmation était valide, et les suivantes renvoyaient n'importe quoi. J'ai **déplacé le statut sur le VIR 9** (non shadowé) : la 1re lecture est invalide, les **suivantes sont stables et répétables**.
+
+**2. Cartographie fiable des quatre cartes** (même design, toutes programmées) :
+
+| carte | statut | `tx_lanes_stable` | `local_fault` | `deskewed` | verdict |
+|---|---|---|---|---|---|
+| 1-3.1 | `0xA5A50004` | **0** | 1 | 0 | **TX mort** |
+| 1-3.2 | `0xA5A50002` | 1 | **0** | 0 | **saine** |
+| 1-3.3 | `0xA5A50002` | 1 | **0** | 0 | **saine** |
+| 1-3.4 | `0xA5A50006` | 1 | 1 | 0 | local fault |
+
+**Ce que ça veut dire** : **1-3.2 et 1-3.3 émettent correctement** (TX stable, pas de défaut local). `lanes_deskewed = 0` partout : rien n'est encore reçu, donc **pas de lien** — normal, le câble n'est pas sur la bonne carte (ou pas dans le bon cage).
+
+**Ce que tu peux faire maintenant** :
+
+1. **Dis-moi où est branché le câble 40G** : sur quelle carte, et dans quel cage (QSFP0 ou QSFP1) ?
+2. **S'il est sur 1-3.1 ou 1-3.4** (les deux fautives), débranche-le et mets-le sur **1-3.2** ou **1-3.3**, dans le cage **QSFP1**.
+3. Dis-moi ce qui est écrit sur les modules (modèle, AOC/DAC).
+
+Dès que c'est fait, je relis le statut : si **`lanes_deskewed` passe à 1**, le lien est aligné — et on aura enfin la première brique du 40G.
+
+
+## Tour 182
+
+### 👤 Utilisateur
+
+<goal_round>
+Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'état mis à jour."
+Round: 174/400
+
+Continue working toward the objective in this same session. Treat the current workspace, tool results, and durable session state as authoritative; inspect them instead of assuming earlier narration is still current. Make concrete progress and verify the result. Before claiming completion, gather evidence that the whole objective is achieved, read the current goal, and mark it complete. If work remains, leave the goal active for the next round. Follow the configured goal-tool policy before reporting a blocker.
+</goal_round>
+
+### 🤖 Assistant
+
+⏵ Round 174 : je cherche l'accès à Hauru pour lire le carrier NIC (côté logiciel, sans root)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && head -40 reports/rapport-nic-40g-hauru.md 2>/dev/null | cut -c1-200; echo '=== ssh config ==='; grep -iA3 'host hauru' ~/.ssh/config 2>/dev/null | head -8", "description": "Find the Hauru access details"}`
+
+  ```
+# La NIC 2×40G est en place — x8 Gen3, deux ports 40G, aucun lien
+
+> **Le chiffre.** La carte est une **Mellanox ConnectX-3 Pro MCX314A-BCCT** à `0000:a1:00.0`,
+> **x8 Gen3** (`8,0 GT/s × 8`), **NUMA 1**, deux ports **40GBASE-CR4/SR4** ; elle est dans le slot
+> de l'ancienne Radeon (**Slot1_CPU2**). Les deux liens sont **down** (`carrier 0`, **0 octet**,
+> **0 paquet**) : le 40G n'est **pas** prouvé — la PHY 40G des cartes FPGA n'émet pas encore.
+>
+> **Ligne de roadmap** : A5.4 · **Porte** : **G6a** (NIC énumérée et caractérisée) — **G6b** (lien,
+> echo, débit) attend **G3** (PHY 40G). **JSON** : [`nic-40g-hauru.json`](nic-40g-hauru.json) ·
+> **Plan** : [`plan-4-fpga-40g.md`](../docs/implantation/plan-4-fpga-40g.md).
+
+## 1. Le dispositif
+
+- **Hôte** : Hauru, noyau 7.3.0-1 (SUSE), le 2026-12-10 à 12 h 47 HNE.
+- **Lecture** : `lspci -s a1:00.0`, `/sys/bus/pci/devices/0000:a1:00.0/*`, `/sys/class/infiniband/mlx4_0/*`,
+  `rdma link show`, `/usr/sbin/ethtool` (hors `PATH`), `/usr/sbin/ibstat`, `/proc/net/dev`.
+- **Ce que la mesure ne fait pas** : aucun test de bande passante, aucun autotest, aucune lecture
+  du module optique — les trois demandent **root**, refusé sans mot de passe (`et
+… [1741 caractères tronqués]
+  ```
+
+### 🤖 Assistant
+
+⏵ Je cherche la commande d'accès à Hauru (les fiches disent que les lectures sysfs y sont possibles sans root)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && grep -rn 'ssh ' reports/rapport-nic-40g-hauru.md reports/rapport-nic-*.md 2>/dev/null | head -4; echo '=== ssh config ==='; head -30 ~/.ssh/config 2>/dev/null; echo '=== test acces ==='; timeout 15 ssh -o ConnectTimeout=6 -o BatchMod … [153 caractères tronqués]`
+
+  ```
+reports/rapport-nic-40g-hauru.md:21:  (`ssh rig`, clé dédiée ; **4/4** cartes en JTAG — [fiche d'accès](rapport-rig-acces-jtag.md)) ; les deux AOC sont branchés entre la NIC et les extrémités
+reports/rapport-nic-40g-hauru.md:21:  (`ssh rig`, clé dédiée ; **4/4** cartes en JTAG — [fiche d'accès](rapport-rig-acces-jtag.md)) ; les deux AOC sont branchés entre la NIC et les extrémités
+=== ssh config ===
+
+# GitHub — clé dédiée Hauru (2026-09-07)
+Host github.com
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_ed25519_github
+  IdentitiesOnly yes
+  AddKeysToAgent yes
+
+# Rig FPGA (GW-B856D) — clé dédiée du dépôt equipment-rig (2026-12-10)
+Host rig gw-b856d
+    HostName 10.42.0.21
+    User lab
+    IdentityFile /home/stephane/Data13TB/stephane/GitHub/equipment-rig/secrets/id_ed25519_rig
+    IdentitiesOnly yes
+    StrictHostKeyChecking accept-new
+    UserKnownHostsFile /home/stephane/Data13TB/stephane/GitHub/equipment-rig/build/known_hosts
+    ConnectTimeout 10
+    ServerAliveInterval 15
+    LogLevel ERROR
+=== test acces ===
+ssh: Could not resolve hostname hauru: Name or service not known
+  ```
+
+### 🤖 Assistant
+
+⏵ Round 174 : je surveille l'état des cartes saines dans le temps (est-ce que `lanes_deskewed` bouge ?)
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && timeout 700 ssh rig 'for t in 1 2 3 4 5; do for loc in 1-3.2 1-3.3; do printf \"t$t $loc: \"; timeout 120 openocd -f interface/ftdi/um232h.cfg -c \"ftdi_location $loc\" -f /tmp/read9.cfg 2>&1 | grep -E \"VIR9 lecture\" | tail -1 | se … [131 caractères tronqués]`
+
+  ```
+t1 1-3.2: a5a50002
+t1 1-3.3: a5a50002
+t2 1-3.2: a5a50002
+t2 1-3.3: a5a50002
+t3 1-3.2: a5a50002
+t3 1-3.3: a5a50002
+t4 1-3.2: a5a50002
+t4 1-3.3: a5a50002
+t5 1-3.2: a5a50002
+t5 1-3.3: a5a50002
+  ```
+
+### 🤖 Assistant
+
+⏵ **Stable sur ~100 s** : 1-3.2 et 1-3.3 restent à `0xA5A50002` — TX sain, mais rien reçu. Je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/surveillance-cartes.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"dispositif\": \"5 echantillons sur ~100 s, cartes 1-3.2 et 1-3.3, VIR 9\",\n  \"resultat\": {\"1-3.2\": [\"0xA5A50002\"] , \"1-3.3\": [\"0xA5A50002\" … [2249 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 1999 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-surveillance-cartes.md reports/surveillance-cartes. … [707 caractères tronqués]`

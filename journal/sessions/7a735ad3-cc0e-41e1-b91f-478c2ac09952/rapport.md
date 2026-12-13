@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 55.6 h |
-| Tours | 181 |
-| Messages | 1502 |
-| Appels d'outils | 1170 |
+| Durée | 55.7 h |
+| Tours | 182 |
+| Messages | 1509 |
+| Appels d'outils | 1175 |
 | Fichiers touchés | 15 |
-| Commandes | 1061 |
+| Commandes | 1066 |
 | Sous-agents | 0 |
-| Commits | 234 |
+| Commits | 235 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -395,6 +395,8 @@
 **Tour 180** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 **Tour 181** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
+
+**Tour 182** — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru) : obtenir un lien 40G entre une carte et la NIC (PHY/PCS 40GBASE-R), puis un ring 5 nœuds avec forwarding, découverte des nœuds, routage par destination et contrôles négatifs (lien coupé, TTL, mauvaise destination) ; chaque étape mesurée, écrite dans reports/, committée, et l'é … [561 caractères tronqués]
 
 ## 2. Déroulé, étape par étape
 
@@ -5772,7 +5774,44 @@ Dis-moi ce que tu vois (carte + cage + modules), et je relance la mesure immédi
 
 **Synthèse produite :**
 
-⏵ **Statut fiable enfin** : 1-3.2 et 1-3.3 sont **saines** (`0xA5A50002`), 1-3.1 a le TX mort, 1-3.4 un local fault. Je consigne
+⏵ Round 173 : **le VJTAG est réparé** — statut fiable et répétable ; 1-3.2 et 1-3.3 sont saines
+
+**Deux nouvelles importantes.**
+
+**1. Le mystère `0x00E01400` est résolu.** Ce n'était pas une différence entre cartes : le **VIR 8 est shadowé** par le hub, donc seule la première lecture après programmation était valide, et les suivantes renvoyaient n'importe quoi. J'ai **déplacé le statut sur le VIR 9** (non shadowé) : la 1re lecture est invalide, les **suivantes sont stables et répétables**.
+
+**2. Cartographie fiable des quatre cartes** (même design, toutes programmées) :
+
+| carte | statut | `tx_lanes_stable` | `local_fault` | `deskewed` | verdict |
+|---|---|---|---|---|---|
+| 1-3.1 | `0xA5A50004` | **0** | 1 | 0 | **TX mort** |
+| 1-3.2 | `0xA5A50002` | 1 | **0** | 0 | **saine** |
+| 1-3.3 | `0xA5A50002` | 1 | **0** | 0 | **saine** |
+| 1-3.4 | `0xA5A50006` | 1 | 1 | 0 | local fault |
+
+**Ce que ça veut dire** : **1-3.2 et 1-3.3 émettent correctement** (TX stable, pas de défaut local). `lanes_deskewed = 0` partout : rien n'est encore reçu, donc **pas de lien** — normal, le câble n'est pas sur la bonne carte (ou pas dans le bon cage).
+
+**Ce que tu peux faire maintenant** :
+
+1. **Dis-moi où est branché le câble 40G** : sur quelle carte, et dans quel cage (QSFP0 ou QSFP1) ?
+2. **S'il est sur 1-3.1 ou 1-3.4** (les deux fautives), débranche-le et mets-le sur **1-3.2** ou **1-3.3**, dans le cage **QSFP1**.
+3. Dis-moi ce qui est écrit sur les modules (modèle, AOC/DAC).
+
+Dès que c'est fait, je relis le statut : si **`lanes_deskewed` passe à 1**, le lien est aligné — et on aura enfin la première brique du 40G.
+
+### Tour 182 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
+
+*5 appels d'outils.* Actions notables :
+
+- bash — Find the Hauru access details
+- bash — Find and test the Hauru access
+- bash — Sample the status of the healthy cards over time
+- bash — Write the monitoring fiche and update the state
+- bash — Commit the monitoring result
+
+**Synthèse produite :**
+
+⏵ **Stable sur ~100 s** : 1-3.2 et 1-3.3 restent à `0xA5A50002` — TX sain, mais rien reçu. Je consigne
 
 ## 3. Travail accompli
 
@@ -5838,7 +5877,7 @@ Dis-moi ce que tu vois (carte + cage + modules), et je relance la mesure immédi
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 1021 autres
+- … et 1026 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -6220,4 +6259,5 @@ Dis-moi ce que tu vois (carte + cage + modules), et je relance la mesure immédi
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 
