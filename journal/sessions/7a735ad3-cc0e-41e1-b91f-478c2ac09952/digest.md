@@ -26572,3 +26572,39 @@ en-cours · 2001 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
   ```
 
 - **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF'\nimport pathlib\np = pathlib.Path(\"docs/pilotage/en-cours.md\"); t = p.read_text()\nt = t.replace(\" ; 0x2840 = UNUSED\", \"\")\np.write_text(t)\nEOF\npython3 tools/verifie_en_cours.py 2>&1 | head -2; git add docs/ … [229 caractères tronqués]`
+
+  ```
+en-cours · 1997 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+ create mode 100644 reports/refclk-fitter.json
+  état · dernier fait 9118c5e3d · dernier état 9118c5e3d
+  ✅ aucun fait commité après le dernier état
+  ✅ tout passe : classement, structure, annotation, fraîcheur, compteurs, cohérence, vocabulaire, navigation
+  ```
+
+### 🤖 Assistant
+
+⏵ Je re-teste **1-3.2** (celle qui avait `tx_lanes_stable=1`) avec le design courant — si la PLL y verrouille, la carte 1-3.1 est en cause
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > /tmp/read2.cfg <<'EOF'\nadapter speed 2000\ntransport select jtag\njtag newtap auto0 tap -irlen 10 -expected-id 0x029070dd\ninit\nforeach v {8 9} {\n  irscan auto0.tap 0x00E\n  drscan auto0.tap 5 $v\n  irscan auto0.tap 0x00C\n  … [770 caractères tronqués]`
+
+  ```
+1-3.2 prog: programmed successfully
+--- lecture ---
+VIR 8 = a5a50006
+VIR 9 = 00e01400
+  ```
+
+### 🤖 Assistant
+
+⏵ Résultat : **1-3.2 → `tx_lanes_stable = 1`** (contre 0 sur 1-3.1), VIR 9 = `0x00E01400`. Je consigne
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && cat > reports/re-test-132.json <<'EOF'\n{\n  \"date\": \"2026-12-12\",\n  \"design\": \"FPGA-Stratix-V/work/e40 (design courant, bus status)\",\n  \"lectures\": {\"1-3.2\": {\"VIR_8\": \"0xA5A50006\", \"VIR_9\": \"0x00E01400\"}},\n   … [2325 caractères tronqués]`
+
+  ```
+docs OK
+  en-cours · 1998 mots · 7 sections · 2 session(s) · 0 puces · 5 questions
+  ✅ état court, structuré, multi-session et reprenable
+  ```
+
+- **bash** `{"command": "cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeout 300 bash tools/porte-tableaux.sh 2>&1 | tail -1; git add reports/rapport-re-test-132.md reports/re-test-132.json reports/IND … [723 caractères tronqués]`

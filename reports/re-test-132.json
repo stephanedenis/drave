@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-12",
+  "design": "FPGA-Stratix-V/work/e40 (design courant, bus status)",
+  "lectures": {"1-3.2": {"VIR_8": "0xA5A50006", "VIR_9": "0x00E01400"}},
+  "decodage": {"1-3.1": {"tx_lanes_stable": 0, "local_fault": 1}, "1-3.2": {"tx_lanes_stable": 1, "local_fault": 1}},
+  "constat": "avec le design courant, 1-3.2 donne 0xA5A50006 (tx_lanes_stable=1) alors que 1-3.1 donne 0xA5A50004 (tx_lanes_stable=0)",
+  "interpretation": "le TX demarre sur 1-3.2 mais pas sur 1-3.1 : c'est le premier signe materiel qui distingue les deux cartes ; la carte 1-3.1 (ou son horloge) est suspecte",
+  "reserves": ["le VIR 9 (0x00E01400) est le bus status, pas 0x2840", "les deux cartes ont le meme bitstream", "le cable/cage reste a verifier"],
+  "suite": "mettre le cable sur 1-3.2 (tx stable) et mesurer le lien NIC, ou echanger les cartes"
+}

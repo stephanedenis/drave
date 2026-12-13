@@ -19,11 +19,11 @@
 | 16:29 | `e7bc28c4a` | A5.4 — ligne d'etat corrigee : STATUS/DATA 0x104 -> DATA 0x2840 | `en-cours.md`, `README.md`, `distribue.md` (+7) |
 | 17:40 | `be3ee614c` | A5.4 — coherence de l'etat : les trois sources disent la meme chose | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+12) |
 | 18:04 | `4cec29647` | A5.4 — roadmap : le ring 5 passe de 5/5 a 7/7 | `en-cours.md`, `roadmap.md`, `README.md` (+11) |
-| 19:37 | `8b4941fb0` | A5.4 — 0x2840 hors statut documente ; refclk route ; tx_lanes_stable differe | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
+| 19:37 | `9118c5e3d` | A5.4 — 0x2840 hors statut documente ; refclk route ; tx_lanes_stable differe | `A5.4-fpga.md`, `en-cours.md`, `README.md` (+13) |
 
 ## Sessions actives ce jour
 
-- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 55.1 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
+- `7a735ad3-cc0e-41e1-b91f-478c2ac09952` — Ajout carte 2x 40Gbps boucle FPGA (début 2026-12-10 12:35, 55.2 h) → [rapport](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/rapport.md) · [digest](../sessions/7a735ad3-cc0e-41e1-b91f-478c2ac09952/digest.md)
 
 ## Mesures et rapports touchés
 

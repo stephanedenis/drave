@@ -7,14 +7,14 @@
 | Identifiant | `7a735ad3-cc0e-41e1-b91f-478c2ac09952` |
 | Dossier | `/home/stephane/Data13TB/stephane/GitHub/Qtrinet` |
 | Début | 2026-12-10 12:35 |
-| Durée | 55.1 h |
+| Durée | 55.2 h |
 | Tours | 180 |
-| Messages | 1487 |
-| Appels d'outils | 1157 |
+| Messages | 1490 |
+| Appels d'outils | 1160 |
 | Fichiers touchés | 15 |
-| Commandes | 1048 |
+| Commandes | 1051 |
 | Sous-agents | 0 |
-| Commits | 231 |
+| Commits | 232 |
 | Compactages de contexte | 3 |
 
 ## Objectifs déclarés
@@ -5717,17 +5717,20 @@ Dès que tu as fait le point 1, je relance la mesure (statut + `0x2840`) et on c
 
 ### Tour 180 — <goal_round> Objective: "Tester le ring 40G et le routage entre les 5 nœuds (4 cartes Stratix V du rig + la NIC de Hauru … [841 caractères tronqués]
 
-*5 appels d'outils.* Actions notables :
+*8 appels d'outils.* Actions notables :
 
 - bash — Check the PMA status masks and refclk warnings
 - bash — Check the reset logic and decode the status words
 - bash — Write the refclk/fitter fiche and update the state
 - bash — Trim and commit the refclk/fitter findings
 - bash — Trim and amend
+- bash — Program and read card 1-3.2 with the current design
+- bash — Write the re-test fiche and update the state
+- bash — Commit the re-test result
 
 **Synthèse produite :**
 
-⏵ Résultats nouveaux : `0x2840` tombe dans les bits **non documentés** du statut, et le fitter route bien le refclk aux 4 canaux. Je consigne
+⏵ Résultat : **1-3.2 → `tx_lanes_stable = 1`** (contre 0 sur 1-3.1), VIR 9 = `0x00E01400`. Je consigne
 
 ## 3. Travail accompli
 
@@ -5793,7 +5796,7 @@ Dès que tu as fait le point 1, je relance la mesure (statut + `0x2840`) et on c
 - **T1** Check RDMA link state and NUMA layout
 - **T1** Read doc review and report index tools
 - **T1** Inspect report JSON conventions
-- … et 1008 autres
+- … et 1011 autres
 
 ## 4. Mesures et résultats marquants
 
@@ -6172,4 +6175,5 @@ Dès que tu as fait le point 1, je relance la mesure (statut + `0x2840`) et on c
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
 - cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 - <<'EOF' import pathlib p = pathlib.Path("docs/pilotage/en-cours.md"); t = p.read_text() t = t.re
+- cd /home/stephane/Data13TB/stephane/GitHub/Qtrinet && python3 tools/index_reports.py >/dev/null 2>&1; python3 tools/revue_documentation.py 2>&1 | tail -1; timeo
 
